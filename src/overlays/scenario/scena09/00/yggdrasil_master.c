@@ -96,7 +96,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             break;
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                UI_ModeSet(5);
+                UI_ModeSet(UI_MODE_SLOW_FADE_IN);
                 g_AreaDrawFlags      = 0x1F;
                 g_ScenarioState.step = 2;
             }
@@ -151,12 +151,12 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             if (g_ScriptVars[0] == 4) {
                 g_ScenarioState.step = 8;
                 SYS_SetFlag(g_SceneFlags, 5);
-                Game_RequestAreaChange(0x37, 0x250000, 0x130000, 0x81);
+                Game_RequestAreaChange(AREA_ID_YGGDRASIL_MASTER, 0x250000, 0x130000, 0x81);
             }
             break;
         case 8:
             if (g_ScriptVars[0] == 0x16) {
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 9;
             }
             break;
@@ -184,7 +184,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
         case 12:
             if (g_GameStateIndex == 0) {
                 g_ScenarioState.step = 0xD;
-                Game_RequestAreaChange(0x37, 0x160000, 0x130000, 0x82);
+                Game_RequestAreaChange(AREA_ID_YGGDRASIL_MASTER, 0x160000, 0x130000, 0x82);
                 SND_BGMPlay(0x79, 0x64, 8);
             }
             break;

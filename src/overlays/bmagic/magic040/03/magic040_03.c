@@ -26,18 +26,18 @@ MATCH void BMagic_EnlightenStart(void) {
     battler                   = g_BattleEffectBattler;
     work                      = SELF(PartyMember);
     WorldPos_Copy(&work->pos, &battler->pos);
-    work->param.unk_0B = 0;
+    work->param.tick = 0;
     SELF(PartyMember)->header.mode++;
     slot                               = Battle_AllocEffect(1, 60);
     task                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = task;
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
     slot                               = Battle_AllocEffect(1, 60);
     owner                              = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = owner;
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
     BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
     do {
         dst[i]      = src[i];
@@ -53,7 +53,7 @@ MATCH void BMagic_EnlightenApply(void) {
     PartyMember* work;
     u8           slot;
 
-    if (SELF(PartyMember)->param.unk_0B != 0) {
+    if (SELF(PartyMember)->param.tick != 0) {
         return;
     }
     if ((Battle_CanTarget(3, g_Battle.target_selector) & BYTE_MASK) != 0) {
@@ -63,7 +63,7 @@ MATCH void BMagic_EnlightenApply(void) {
         g_BattleEffects[slot].arg.unk_09   = 1;
         g_BattleEffects[slot].unk_0A       = 0;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     } else {
         slot                               = Battle_AllocEffect(1, 72);
         work                               = SELF(PartyMember);
@@ -71,7 +71,7 @@ MATCH void BMagic_EnlightenApply(void) {
         g_BattleEffects[slot].arg.unk_09   = 1;
         g_BattleEffects[slot].unk_0A       = 0;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
     SELF(PartyMember)->header.mode += 1;
 }
@@ -135,18 +135,18 @@ MATCH void BMagic_EnlightenRingStart(void) {
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     BMagic_EnlightenAnchorToActor(g_Self);
-    SELF(PartyMember)->param.unk_0B = 0xB;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 128;
+    SELF(PartyMember)->param.tick = 0xB;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 128;
     SELF(PartyMember)->header.step += 1;
 }
 
 MATCH void func_801EF388(void) {
-    SELF(PartyMember)->param.unk_0B -= 1;
-    SELF(PartyMember)->unk_09 += SELF(PartyMember)->param.unk_0B;
+    SELF(PartyMember)->param.tick -= 1;
+    SELF(PartyMember)->unk_09 += SELF(PartyMember)->param.tick;
     SELF(PartyMember)->timer -= 12;
-    if (SELF(PartyMember)->param.unk_0B == 0) {
-        BATTLE_ACTIVE_WORK->param.unk_0B -= 1;
+    if (SELF(PartyMember)->param.tick == 0) {
+        BATTLE_ACTIVE_WORK->param.tick -= 1;
         Effect_Reset();
     }
 }

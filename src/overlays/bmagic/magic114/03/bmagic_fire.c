@@ -20,15 +20,15 @@ MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
     setVector(&g_ScratchPadVectors[1], SELF(PartyMember)->unk_0C >> 9, SELF(PartyMember)->unk_10 >> 9, 0);
     g_ScratchPadVectors[2].vx = 0;
     g_ScratchPadVectors[2].vy = 0;
-    if (SELF(PartyMember)->param.unk_0B < 4) {
+    if (SELF(PartyMember)->param.tick < 4) {
         g_ScratchPadVectors[2].vz = SELF(PartyMember)->timer * 3;
     } else {
         g_ScratchPadVectors[2].vz = -(SELF(PartyMember)->timer * 6) / 2;
     }
 
-    values[SELF(PartyMember)->param.unk_0B] = RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &flag);
+    values[SELF(PartyMember)->param.tick] = RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &flag);
 
-    switch (SELF(PartyMember)->param.unk_0B) {
+    switch (SELF(PartyMember)->param.tick) {
         case 0:
         case 2:
             setRGB0(prim, 0x36, 0x36, 0xB0);
@@ -57,9 +57,9 @@ MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
 
     if (SELF(PartyMember)->header.mode == 2) {
         frame = g_FrameCount;
-        if ((frame & 0x18) == 0 && SELF(PartyMember)->param.unk_0B >= 4) {
+        if ((frame & 0x18) == 0 && SELF(PartyMember)->param.tick >= 4) {
             phase = frame & 6;
-            if ((SELF(PartyMember)->param.unk_0B & 3) == phase >> 1) {
+            if ((SELF(PartyMember)->param.tick & 3) == phase >> 1) {
                 setRGB0(prim, 0x80, 0x80, 0xC0);
                 setRGB1(prim, 0x80, 0x80, 0xC0);
                 setRGB2(prim, 0x80, 0x80, 0xC0);
@@ -68,7 +68,7 @@ MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
     }
 
     if (SELF(PartyMember)->header.mode == 3 || SELF(PartyMember)->header.mode == 4) {
-        switch (SELF(PartyMember)->param.unk_0B) {
+        switch (SELF(PartyMember)->param.tick) {
             case 1:
                 prim->r1 = SELF(PartyMember)->unk_09 * 5 + 0x40;
                 prim->g1 = SELF(PartyMember)->unk_09 * 4 + 0x40;
@@ -214,7 +214,7 @@ MATCH void func_801EFDD8(void) {
     SYS_DISPATCH_BYTE(D_801F1230, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_FireWhipDrawBeamGlow();
-        func_801F04D4(SELF(PartyMember)->param.unk_0B);
+        func_801F04D4(SELF(PartyMember)->param.tick);
         func_801F0004();
     }
 }
@@ -234,19 +234,19 @@ MATCH void func_801EFE70(void) {
     timer_task->unk_09 = timer;
     if (timer == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
-        position_task               = SELF(PartyMember);
-        x                           = g_AreaScrollTargetCoordX.fixed;
-        x_offset                    = position_task->unk_0C;
-        position_task->pos.x.fixed  = x + x_offset;
-        y                           = g_AreaScrollTargetCoordY.fixed;
-        y_offset                    = position_task->unk_10;
-        position_task->param.unk_0B = 0;
-        position_task->pos.y.fixed  = y + y_offset;
-        SELF(PartyMember)->unk_09   = 16;
-        clear_task                  = SELF(PartyMember);
-        clear_task->unk_14          = 0;
-        clear_task->unk_20          = 0;
-        clear_task->header.step     = clear_task->header.step + 1;
+        position_task              = SELF(PartyMember);
+        x                          = g_AreaScrollTargetCoordX.fixed;
+        x_offset                   = position_task->unk_0C;
+        position_task->pos.x.fixed = x + x_offset;
+        y                          = g_AreaScrollTargetCoordY.fixed;
+        y_offset                   = position_task->unk_10;
+        position_task->param.tick  = 0;
+        position_task->pos.y.fixed = y + y_offset;
+        SELF(PartyMember)->unk_09  = 16;
+        clear_task                 = SELF(PartyMember);
+        clear_task->unk_14         = 0;
+        clear_task->unk_20         = 0;
+        clear_task->header.step    = clear_task->header.step + 1;
     }
 }
 
@@ -261,7 +261,7 @@ MATCH void BMagic_ApplyDamageFlags(void) {
     value                     = SELF(PartyMember)->unk_14 + 2;
     SELF(PartyMember)->unk_14 = value;
     if (value == 0xC0) {
-        SELF(PartyMember)->param.unk_0B = 1;
+        SELF(PartyMember)->param.tick = 1;
         SELF(PartyMember)->header.step += 1;
     }
 }

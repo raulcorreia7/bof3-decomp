@@ -16,19 +16,19 @@ MATCH void BMagic_CombustionInit(void) {
 
     Battle_CenterCamera();
     Battle_ProjectRange();
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 16;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 16;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].arg.unk_09   = 16;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.unk_09   = 16;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     /* Copies arena palette rows 26 and 2 into the work copy with STP set, then restores the first color of each. */
     for (i = 0, dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors, src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors; i < AREA_PALETTE_COLORS; i++) {
         *dst++ = *src++ | PSX_COLOR_STP_BIT;
@@ -112,7 +112,7 @@ MATCH void BMagic_CombustionActorFall(void) {
             g_BattleEffects[slot].target.party = g_BattleEffectBattler;
             g_BattleEffects[slot].header.mode  = 2;
             g_BattleEffects[slot].unk_0B       = i;
-            g_BattleEffectBattler->param.unk_0B += 1;
+            g_BattleEffectBattler->param.tick += 1;
         }
         g_AreaCameraAngle.vx += 20;
         SELF(PartyMember)->unk_09 = 8;
@@ -139,7 +139,7 @@ MATCH void BMagic_CombustionActorSpawnWave(void) {
         work                               = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = 3;
         g_BattleEffects[slot].target.party = work;
-        g_BattleEffectBattler->param.unk_0B += 1;
+        g_BattleEffectBattler->param.tick += 1;
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(PartyMember)->unk_5C = 1;
         SELF(PartyMember)->unk_5D = 0x40;
@@ -159,7 +159,7 @@ MATCH void BMagic_CombustionActorFade(void) {
     SELF(PartyMember)->unk_5F -= 0x10;
     SELF(PartyMember)->scale.x += 0x1800;
     if ((s8)SELF(PartyMember)->unk_5D == -0x80) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }

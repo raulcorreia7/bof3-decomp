@@ -15,11 +15,11 @@ MATCH void BMagic_PurifyStart(void) {
     u16*         dst;
     u16*         src;
 
-    actor                           = g_Battle.selected_actor;
-    SELF(PartyMember)->pos.x.fixed  = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = actor->pos.z.fixed;
-    SELF(PartyMember)->param.unk_0B = 0;
+    actor                          = g_Battle.selected_actor;
+    SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     i = 0;
     do {
@@ -43,10 +43,10 @@ MATCH void BMagic_PurifyStart(void) {
 
 /* func_801EEDE0 */
 MATCH void BMagic_PurifyGlow(void) {
-    g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->param.unk_0B * 2;
-    g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->param.unk_0B * 2;
-    g_PaletteFades[SELF(PartyMember)->timer].offset.b = SELF(PartyMember)->param.unk_0B * 2;
-    if (SELF(PartyMember)->param.unk_0B == 7) {
+    g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->param.tick * 2;
+    g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->param.tick * 2;
+    g_PaletteFades[SELF(PartyMember)->timer].offset.b = SELF(PartyMember)->param.tick * 2;
+    if (SELF(PartyMember)->param.tick == 7) {
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -89,7 +89,7 @@ MATCH void BMagic_PurifyMotePlace(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (count == 0) {
-        angle                                 = (SELF(PartyMember)->param.unk_0B & 0x7) << 9;
+        angle                                 = (SELF(PartyMember)->param.tick & 0x7) << 9;
         angle_cell                            = &g_ScratchPad;
         *angle_cell                           = angle;
         SELF(PartyMember)->pos.x.fixed        = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(angle), 0xA000);
@@ -109,7 +109,7 @@ MATCH void BMagic_PurifyMotePlace(void) {
         work                                  = SELF(PartyMember);
         work->unk_2B                          = 1;
         work->unk_2C.value                    = 0;
-        Script_Select((SELF(PartyMember)->param.unk_0B / 3) & BYTE_MASK);
+        Script_Select((SELF(PartyMember)->param.tick / 3) & BYTE_MASK);
         SELF(PartyMember)->header.step++;
     }
 }
@@ -118,8 +118,8 @@ MATCH void func_801EF2A8(void) {
     PartyMember* work;
 
     if (Script_AnimStepOnce() != 0u) {
-        work               = (PartyMember*)g_BattleEffectBattler;
-        work->param.unk_0B = work->param.unk_0B + 1;
+        work             = (PartyMember*)g_BattleEffectBattler;
+        work->param.tick = work->param.tick + 1;
         Effect_Reset();
     }
 }

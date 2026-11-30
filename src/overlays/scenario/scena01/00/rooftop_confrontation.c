@@ -114,7 +114,7 @@ MATCH void Scene_RooftopConfrontationRun(void) {
         }
         case 17:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                UI_ModeSet(0xE);
+                UI_ModeSet(UI_MODE_LONG_FADE_IN);
                 g_AreaDrawFlags      = 0x1F;
                 g_ScenarioState.step = 18;
             }

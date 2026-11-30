@@ -14,13 +14,13 @@ MATCH void BMagic_MolassesStart(void) {
     u16*         src;
     u16*         dst;
 
-    actor                           = g_Battle.selected_actor;
-    SELF(PartyMember)->pos.x.fixed  = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = actor->pos.z.fixed;
-    SELF(PartyMember)->unk_04       = func_801EF34C();
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 16;
+    actor                          = g_Battle.selected_actor;
+    SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+    SELF(PartyMember)->unk_04      = func_801EF34C();
+    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->unk_09      = 16;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 32);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -30,7 +30,7 @@ MATCH void BMagic_MolassesStart(void) {
     g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     slot                               = Battle_AllocEffect(1, 32);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
@@ -40,7 +40,7 @@ MATCH void BMagic_MolassesStart(void) {
     g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     for (i = 0, dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors, src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors; i < 16; i++) {
         dst[i]      = src[i];
         dst[i + 16] = src[i + 16];
@@ -100,7 +100,7 @@ MATCH void BMagic_MolassesLighten(void) {
 MATCH void BMagic_MolassesApply(void) {
     u32 slot;
 
-    if (SELF(PartyMember)->param.unk_0B != 0) {
+    if (SELF(PartyMember)->param.tick != 0) {
         return;
     }
     if (Battle_CanTarget(D_800B6BF0[SELF(PartyMember)->unk_04], g_Battle.target_selector) & BYTE_MASK) {
@@ -109,14 +109,14 @@ MATCH void BMagic_MolassesApply(void) {
         g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04 + 4;
         g_BattleEffects[slot].arg.unk_09   = 1;
         g_BattleEffects[slot].unk_0A       = 0;
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
     } else {
         slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].unk_04       = 8;
         g_BattleEffects[slot].arg.unk_09   = 1;
         g_BattleEffects[slot].unk_0A       = 0;
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
     }
     SELF(PartyMember)->header.mode++;
 }
@@ -227,7 +227,7 @@ MATCH void func_801EFA2C(void) {
     timer_next               = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer_next;
     if (!(timer_next & BYTE_MASK)) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }

@@ -1486,7 +1486,7 @@ MATCH void Fairy_RevealWordPhrase(void) {
 MATCH void Fairy_WaitWordPhraseKey(void) {
     Fairy_DrawWordPhrase();
     if (g_PadStates[0].pressed != 0) {
-        UI_ModeSet(0U);
+        UI_ModeSet(UI_MODE_FADE_OUT);
         D_801F294D += 1;
     }
 }
@@ -1506,7 +1506,7 @@ MATCH void Fairy_RestoreWordPhraseBgm(void) {
         }
         SND_BGMPlay(g_Commu02SavedBgm, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         g_AreaDrawFlags = 0x1F;
-        UI_ModeSet(1U);
+        UI_ModeSet(UI_MODE_FADE_IN);
         D_801F294D += 1;
         return;
     }

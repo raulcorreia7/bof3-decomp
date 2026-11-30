@@ -15,7 +15,7 @@ MATCH void BMagic_TimedBlowStart(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     index  = Battle_AllocEffect(1, 84);
@@ -41,13 +41,13 @@ MATCH void BMagic_TimedBlowStart(void) {
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = 84;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 
 /* func_801EEE9C */
 MATCH void BMagic_TimedBlowWait(void) {
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_SelectActiveBattlerScript(0x18, 0);
         SELF(PartyMember)->header.mode += 1;

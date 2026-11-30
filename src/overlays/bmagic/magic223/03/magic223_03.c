@@ -23,19 +23,19 @@ MATCH void BMagic_TempestStart(void) {
         i++;
     } while (i < BMAGIC_EFFECT_COUNT);
 
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x        = g_BattleEffectBattler->pos.x;
-    SELF(PartyMember)->pos.y        = g_BattleEffectBattler->pos.y;
-    SELF(PartyMember)->pos.z        = g_BattleEffectBattler->pos.z;
-    SELF(PartyMember)->unk_09       = 8;
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x      = g_BattleEffectBattler->pos.x;
+    SELF(PartyMember)->pos.y      = g_BattleEffectBattler->pos.y;
+    SELF(PartyMember)->pos.z      = g_BattleEffectBattler->pos.z;
+    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode++;
 
     slot                               = Battle_AllocEffect(1, 99) & BYTE_MASK;
     target                             = g_Self;
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = target;
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
 
     for (i = 0; i < 0x30; i++) {
         slot = BMagic_AllocEffect() & BYTE_MASK;
@@ -47,7 +47,7 @@ MATCH void BMagic_TempestStart(void) {
             BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
             BMAGIC_EFFECT_SLOTS[slot].target.party = target;
             BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = ((i >> 3) << 4) + RANDOM_MASK(0xF) + 1;
-            SELF(PartyMember)->param.unk_0B++;
+            SELF(PartyMember)->param.tick++;
         }
     }
 
@@ -72,7 +72,7 @@ MATCH void BMagic_TempestStart(void) {
 MATCH void func_801EEFB4(void) {
     u16* flags;
 
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         BATTLE_RAISE_STATE(BATTLE_STATE_DAMAGE_APPLIED | BATTLE_STATE_EFFECT_PLAYING);
         func_800A9820(g_Battle.target_selector);
         Effect_Reset();
@@ -147,7 +147,7 @@ MATCH void BMagic_TempestGustLaunch(void) {
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
         Battle_ProjectRange();
         angle_cell  = &D_1F800004;
-        phase       = (SELF(PartyMember)->param.unk_0B & 7) << 8;
+        phase       = (SELF(PartyMember)->param.tick & 7) << 8;
         *angle_cell = phase;
         phase += ANGLE_90;
         *angle_cell = phase + D_801EFC50[SELF(PartyMember)->facing];
@@ -155,9 +155,9 @@ MATCH void BMagic_TempestGustLaunch(void) {
         SELF(PartyMember)->screen_y.value += FIXED_MUL(rcos(*angle_cell), 72);
         SELF(PartyMember)->unk_14 = D_801EFC50[SELF(PartyMember)->facing];
         if (g_Battle.action_id == ABILITY_TEMPEST) {
-            SELF(PartyMember)->param.unk_0B = 0;
+            SELF(PartyMember)->param.tick = 0;
         } else {
-            SELF(PartyMember)->param.unk_0B = 0x10;
+            SELF(PartyMember)->param.tick = 0x10;
         }
         SELF(PartyMember)->unk_09 = 0;
         SELF(PartyMember)->timer  = 0;
@@ -188,7 +188,7 @@ MATCH void func_801EF6E0(void) {
     SELF(PartyMember)->screen_y.value += FIXED_MUL(cosine, 0x18);
     SELF(PartyMember)->unk_09 += 1;
     if (SELF(PartyMember)->unk_09 == 0x14) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Actor_Clear();
     }
 }
@@ -218,7 +218,7 @@ MATCH void BMagic_TempestGustDraw(void) {
     prim->x3                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
     prim->y3                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
     prim->tpage                 = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
-    prim->clut                  = GetClut(SELF(PartyMember)->param.unk_0B, 506);
+    prim->clut                  = GetClut(SELF(PartyMember)->param.tick, 506);
     setUV4(prim, 8, (SELF(PartyMember)->unk_09 & 3) * 32 + 8, 0x98, (SELF(PartyMember)->unk_09 & 3) * 32 + 8, 8, (SELF(PartyMember)->unk_09 & 3) * 32 + 0x28, 0x98,
            (SELF(PartyMember)->unk_09 & 3) * 32 + 0x28);
     setRGB0(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);

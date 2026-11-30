@@ -135,7 +135,7 @@ MATCH void Scene_RhapalaDockPart2Run(void) {
         case 0:
             g_ScenarioState.step = 1;
             Game_RequestAreaChange(AREA_ID_WYNDIA_HONEY_BALCONY, TO_COORD(113) + COORD_HALF, TO_COORD(9), AREA_ENTRY_MAP_LOADING);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 1:
             if (WINDOW_EFFECT_BUSY()) {
@@ -321,7 +321,7 @@ MATCH void Scene_RhapalaDockPart3Run(void) {
             break;
         case 4:
             if (g_ScriptVars[0] == 0xA) {
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 5;
             }
             break;
@@ -470,7 +470,7 @@ MATCH void Scene_RhapalaDockPart5Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            UI_ModeSet(5);
+            UI_ModeSet(UI_MODE_SLOW_FADE_IN);
             g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 4;
             break;

@@ -24,7 +24,7 @@ MATCH void func_801EED30(void) {
     u32           i;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     index  = Battle_AllocEffect(1, 9) & BYTE_MASK;
@@ -50,7 +50,7 @@ MATCH void func_801EED30(void) {
     g_BattleEffects[index].header.step  = 0;
     g_BattleEffects[index].effect_type  = 9;
     g_BattleEffects[index].target.party = work;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 
@@ -87,14 +87,14 @@ MATCH void func_801EF104(void) {
         return;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < 12; i++) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
         work                                   = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = (i >> 1) * 3 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
     SELF(PartyMember)->header.step += 1;
 }
@@ -116,8 +116,8 @@ MATCH void func_801EF260(void) {
 }
 
 MATCH void func_801EF2CC(void) {
-    if (SELF(PartyMember)->param.unk_0B == 0) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+    if (SELF(PartyMember)->param.tick == 0) {
+        g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -183,8 +183,8 @@ MATCH void func_801EF7A0(void) {
     work        = SELF(PartyMember);
     work->timer = work->timer - 2;
     if (work->timer == 0) {
-        work               = (PartyMember*)g_BattleEffectBattler;
-        work->param.unk_0B = work->param.unk_0B - 1;
+        work             = (PartyMember*)g_BattleEffectBattler;
+        work->param.tick = work->param.tick - 1;
         Actor_Clear();
     }
 }

@@ -20,20 +20,20 @@ MATCH void BMagic_CoronaStart(void) {
     void*            effect_slots;
     u8*              effects;
 
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0x18;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 0x18;
     SELF(PartyMember)->header.mode += 1;
     slot                               = (u8)Battle_AllocEffect(1, 0x4B);
     g_BattleEffects[slot].target.party = g_Self;
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].unk_08       = g_BattleEffectBattler->facing;
 
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     slot                               = (u8)Battle_AllocEffect(1, 0x4B);
     g_BattleEffects[slot].target.party = g_Self;
     g_BattleEffects[slot].header.mode  = 1;
 
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
         *dst++ = *src++ | PSX_COLOR_STP_BIT;
@@ -96,7 +96,7 @@ MATCH void BMagic_CoronaRayStart(void) {
     SELF(PartyMember)->pos.z.part.integer = Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed) + 0x200;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     work                      = SELF(PartyMember);
-    work->param.unk_0B        = 0x34;
+    work->param.tick          = 0x34;
     work->unk_14              = 0x2FFF;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0x10;
@@ -158,7 +158,7 @@ MATCH void BMagic_CoronaRayDraw(void) {
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09;
     g_ScratchPad.cells.halves[2] = 128;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer;
-    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.unk_0B & 0x3F) << 6;
+    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.tick & 0x3F) << 6;
     setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0x580), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x580), g_ScratchPad.cells.halves[2]),
               FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
@@ -168,7 +168,7 @@ MATCH void BMagic_CoronaRayDraw(void) {
         SetPolyGT4(prim);
         SetSemiTrans(prim, 1);
         g_ScratchPad.cells.halves[2] = (i << 5) + 128;
-        g_ScratchPad.cells.halves[4] = ((SELF(PartyMember)->param.unk_0B + i) & 0x3F) << 6;
+        g_ScratchPad.cells.halves[4] = ((SELF(PartyMember)->param.tick + i) & 0x3F) << 6;
         g_ScratchPadVectors[2].vx    = g_ScratchPadVectors[0].vx;
         g_ScratchPadVectors[2].vy    = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[2].vz    = g_ScratchPadVectors[0].vz;

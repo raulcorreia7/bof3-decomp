@@ -21,8 +21,8 @@ MATCH void BMagic_SacrificeInit(void) {
     PartyMember*     member;
 
     Battle_CenterCamera();
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(8, 0);
     index  = Battle_AllocEffect(1, BMAGIC_EFFECT_SACRIFICE) & BYTE_MASK;
@@ -43,7 +43,7 @@ MATCH void BMagic_SacrificeInit(void) {
     g_BattleEffects[index].header.step  = 0;
     g_BattleEffects[index].effect_type  = BMAGIC_EFFECT_SACRIFICE;
     g_BattleEffects[index].target.party = work;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     dst = MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW));
     src = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW));
     for (i = 1; i < 16; i++) {
@@ -62,7 +62,7 @@ MATCH void BMagic_SacrificeInit(void) {
 
 /* func_801EEF3C */
 MATCH s32 BMagic_SacrificeEnd(void) {
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         func_800AFC54();
         Battle_SelectActiveBattlerScript(0x1C, 0);
@@ -121,7 +121,7 @@ MATCH void BMagic_SacrificeDomeEnd(void) {
     count                     = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = count;
     if ((count & BYTE_MASK) == 0x28) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }
@@ -316,11 +316,11 @@ MATCH void BMagic_SacrificeCloneCast(void) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SACRIFICE);
         g_BattleEffects[slot].target.party = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = BMAGIC_SACRIFICE_EFFECT_DOME;
-        g_BattleEffectBattler->param.unk_0B += 1;
+        g_BattleEffectBattler->param.tick += 1;
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SACRIFICE);
         g_BattleEffects[slot].target.party = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = BMAGIC_SACRIFICE_EFFECT_SHADOW;
-        g_BattleEffectBattler->param.unk_0B += 1;
+        g_BattleEffectBattler->param.tick += 1;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
             saved       = g_GameState;
@@ -392,12 +392,12 @@ MATCH void BMagic_SacrificeCloneVanish(void) {
 
 /* func_801F0658 */
 MATCH void BMagic_SacrificeCloneReturn(void) {
-    if (g_BattleEffectBattler->param.unk_0B == 1) {
+    if (g_BattleEffectBattler->param.tick == 1) {
         SELF(PartyMember)->unk_5D += 0x10;
         SELF(PartyMember)->unk_5E += 0x10;
         SELF(PartyMember)->unk_5F += 0x10;
         if ((s8)SELF(PartyMember)->unk_5D == 0) {
-            g_BattleEffectBattler->param.unk_0B -= 1;
+            g_BattleEffectBattler->param.tick -= 1;
             SELF(PartyMember)->header.step += 1;
         }
     }

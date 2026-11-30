@@ -25,8 +25,8 @@ MATCH void BMagic_HolocaustStart(void) {
 
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 56;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 56;
     SELF(PartyMember)->header.mode += 1;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         SELF(PartyMember)->header.mode = 2;
@@ -42,7 +42,7 @@ MATCH void BMagic_HolocaustStart(void) {
             g_BattleEffects[slot].unk_04       = i;
             g_BattleEffects[slot].arg.unk_09   = 60;
             g_BattleEffects[slot].target.party = work;
-            SELF(PartyMember)->param.unk_0B += 1;
+            SELF(PartyMember)->param.tick += 1;
         }
     }
 }
@@ -57,7 +57,7 @@ MATCH void BMagic_HolocaustStart(void) {
 
 MATCH void func_801EEFC4(void) {
     SYS_DISPATCH_BYTE(D_801F05B8, SELF(PartyMember)->header.step);
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EF54C();
     }
@@ -116,7 +116,7 @@ MATCH void func_801EF3DC(void) {
         BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = RANDOM_MASK(0x1F);
         BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = 1;
-        g_BattleEffectBattler->param.unk_0B += 1;
+        g_BattleEffectBattler->param.tick += 1;
     }
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
@@ -133,8 +133,8 @@ MATCH void func_801EF4F0(void) {
     timer        = work->unk_5D - 1;
     work->unk_5D = timer;
     if (timer == 0) {
-        work               = g_BattleEffectBattler;
-        work->param.unk_0B = work->param.unk_0B - 1;
+        work             = g_BattleEffectBattler;
+        work->param.tick = work->param.tick - 1;
         Effect_Reset();
     }
 }
@@ -172,7 +172,7 @@ MATCH void func_801EF54C(void) {
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value + SELF(PartyMember)->unk_10 * i;
         angle                        = (SELF(PartyMember)->unk_14 + ANGLE_90) & ANGLE_MASK;
         sway                         = FIXED_MUL(rsin(i << 7), 48);
-        sway                         = FIXED_MUL(rsin(((i + SELF(PartyMember)->param.unk_0B) & 0x3F) << 6), sway);
+        sway                         = FIXED_MUL(rsin(((i + SELF(PartyMember)->param.tick) & 0x3F) << 6), sway);
         g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(angle), sway);
         g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(angle), sway);
         g_ScratchPad.cells.halves[2] = g_ScratchPad.cells.halves[3];
@@ -313,7 +313,7 @@ MATCH void func_801F00D4(void) {
         SELF(PartyMember)->unk_14      = 0x40000;
         SELF(PartyMember)->unk_20      = 0x20000;
         value2                         = RANDOM_MASK(0xF) + 0x1C;
-        value                          = (SELF(PartyMember)->param.unk_0B & 0x1F) << 7;
+        value                          = (SELF(PartyMember)->param.tick & 0x1F) << 7;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(value) * value2);
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(value) * value2);
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
@@ -346,7 +346,7 @@ MATCH void func_801F029C(void) {
     work->unk_14       = value;
     work->pos.z.fixed += value;
     if (timer == 0) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Actor_Clear();
     }
 }

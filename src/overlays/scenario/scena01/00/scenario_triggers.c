@@ -16,7 +16,7 @@ MATCH void func_801FCEC0(void) {
 
             if (vars[0] == 0x64) {
                 vars[0] = 0;
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0x14;
             }
             if (vars[0] == 0x65) {
@@ -48,7 +48,7 @@ MATCH void func_801FCEC0(void) {
             if (party_size == 2) {
                 g_ScriptVars[2]      = 8;
                 g_ScenarioState.step = 0x18;
-                Game_RequestAreaChange(0xA, 0x500000, 0x50000, 0x88);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, 0x500000, 0x50000, 0x88);
                 SND_BGMPlay(7, 0x64, 8);
             } else {
                 goto party_size_not_two;
@@ -91,7 +91,7 @@ MATCH void func_801FCEC0(void) {
                 g_ScenarioState.step = 1;
                 g_ScriptVars[0]      = 0;
                 g_ScriptVars[2]      = 2;
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0xA;
             }
             if (g_ScriptVars[0] == 0x65) {
@@ -139,13 +139,13 @@ MATCH void func_801FCEC0(void) {
         party_size_two:
             g_ScriptVars[2]      = 8;
             g_ScenarioState.step = 0x18;
-            Game_RequestAreaChange(0xA, 0x500000, 0x50000, 0x88);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, 0x500000, 0x50000, 0x88);
             SND_BGMPlay(7, 0x64, 8);
             break;
         party_size_three:
             g_ScriptVars[2]      = 8;
             g_ScenarioState.step = 0x18;
-            Game_RequestAreaChange(0xA, 0x510000, 0x80000, 0x89);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, 0x510000, 0x80000, 0x89);
             SND_BGMPlay(7, 0x64, 8);
             break;
     }

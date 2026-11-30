@@ -42,7 +42,7 @@ MATCH void BMagic_BoneDartStart(void) {
             first++;
         } while (first < 16);
         g_AreaPaletteCopy->rows[26].colors[0] = g_AreaPaletteArena->rows[26].colors[0];
-        SELF(PartyMember)->param.unk_0B       = 2;
+        SELF(PartyMember)->param.tick         = 2;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -196,14 +196,14 @@ MATCH void BMagic_BoneDartShadowFollow(void) {
     s32 y;
 
     Script_AnimStepLoop();
-    SELF(PartyMember)->pos.x.fixed        = g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.x.fixed;
-    y                                     = g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.y.fixed;
+    SELF(PartyMember)->pos.x.fixed        = g_BattleEffects[SELF(PartyMember)->param.tick].pos.x.fixed;
+    y                                     = g_BattleEffects[SELF(PartyMember)->param.tick].pos.y.fixed;
     SELF(PartyMember)->pos.y.fixed        = y;
     SELF(PartyMember)->pos.z.part.integer = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
-    if (g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.z.part.integer < SELF(PartyMember)->pos.z.part.integer) {
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.z.fixed;
+    if (g_BattleEffects[SELF(PartyMember)->param.tick].pos.z.part.integer < SELF(PartyMember)->pos.z.part.integer) {
+        SELF(PartyMember)->pos.z.fixed = g_BattleEffects[SELF(PartyMember)->param.tick].pos.z.fixed;
     }
-    if (g_BattleEffects[SELF(PartyMember)->param.unk_0B].header.step == 2) {
+    if (g_BattleEffects[SELF(PartyMember)->param.tick].header.step == 2) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -219,13 +219,13 @@ MATCH void BMagic_BoneDartShadowFade(void) {
     SELF(PartyMember)->unk_5E -= 3;
     SELF(PartyMember)->unk_5F -= 3;
     work                                = SELF(PartyMember);
-    work->pos.x.fixed                   = g_BattleEffects[work->param.unk_0B].pos.x.fixed;
-    work->pos.y.fixed                   = g_BattleEffects[work->param.unk_0B].pos.y.fixed;
+    work->pos.x.fixed                   = g_BattleEffects[work->param.tick].pos.x.fixed;
+    work->pos.y.fixed                   = g_BattleEffects[work->param.tick].pos.y.fixed;
     COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
-    if (g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.z.part.integer < COORD_INT(SELF(PartyMember)->pos.z)) {
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.z.fixed;
+    if (g_BattleEffects[SELF(PartyMember)->param.tick].pos.z.part.integer < COORD_INT(SELF(PartyMember)->pos.z)) {
+        SELF(PartyMember)->pos.z.fixed = g_BattleEffects[SELF(PartyMember)->param.tick].pos.z.fixed;
     }
-    if (g_BattleEffects[SELF(PartyMember)->param.unk_0B].header.step == 3) {
+    if (g_BattleEffects[SELF(PartyMember)->param.tick].header.step == 3) {
         SELF(PartyMember)->header.step += 1;
     }
 }

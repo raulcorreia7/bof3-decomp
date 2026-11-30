@@ -26,7 +26,7 @@ MATCH void func_801EED28(void) {
 
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     i       = 0;
     row_dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
@@ -56,7 +56,7 @@ MATCH void BMagic_MagmaBreathSpawn(void) {
             D_801EFA14[slot].unk_0B       = i;
             D_801EFA14[slot].target.party = (PartyMember*)task;
             D_801EFA14[slot].arg.unk_09   = D_801EF9E8[i] + (RANDOM_MASK(0x1)) + 1;
-            SELF(PartyMember)->param.unk_0B++;
+            SELF(PartyMember)->param.tick++;
         }
     }
     SELF(PartyMember)->unk_09 = 8;
@@ -110,8 +110,8 @@ MATCH void BMagic_MagmaBreathRecordLaunch(void) {
         SELF(PartyMember)->pos.x.fixed  = cell->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed  = cell->pos.y.fixed + SELF(PartyMember)->unk_10;
         SELF(PartyMember)->pos.z.fixed  = cell->pos.z.fixed + 0x800000;
-        MAGIC219_RING_RADIUS            = (SELF(PartyMember)->param.unk_0B >> 3) * 16 + 32;
-        MAGIC219_ORBIT_ANGLE            = (((SELF(PartyMember)->param.unk_0B & 7) * 2 + (SELF(PartyMember)->param.unk_0B >> 3)) & 0xF) << 8;
+        MAGIC219_RING_RADIUS            = (SELF(PartyMember)->param.tick >> 3) * 16 + 32;
+        MAGIC219_ORBIT_ANGLE            = (((SELF(PartyMember)->param.tick & 7) * 2 + (SELF(PartyMember)->param.tick >> 3)) & 0xF) << 8;
         SELF(PartyMember)->unk_0C       = g_BattleEffectBattler->pos.x.fixed + rsin(MAGIC219_ORBIT_ANGLE) * MAGIC219_RING_RADIUS;
         SELF(PartyMember)->unk_10       = g_BattleEffectBattler->pos.y.fixed + rcos(MAGIC219_ORBIT_ANGLE) * MAGIC219_RING_RADIUS;
         SELF(PartyMember)->unk_14       = g_BattleEffectBattler->pos.z.fixed;
@@ -205,7 +205,7 @@ MATCH void func_801EF5DC(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (!(count & BYTE_MASK)) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Actor_Clear();
     }
 }

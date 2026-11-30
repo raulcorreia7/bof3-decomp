@@ -32,13 +32,13 @@ MATCH void BMagic_LightningBoltRun(void) {
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
         BMagic_LightningBoltDrawBand(24, 32, 3);
-        SELF(PartyMember)->param.unk_0B += 8;
+        SELF(PartyMember)->param.tick += 8;
         BMagic_LightningBoltDrawBand(16, 80, 0xF);
-        SELF(PartyMember)->param.unk_0B += 2;
+        SELF(PartyMember)->param.tick += 2;
         BMagic_LightningBoltDrawArcs();
-        SELF(PartyMember)->param.unk_0B += 6;
+        SELF(PartyMember)->param.tick += 6;
         BMagic_LightningBoltDrawBand(16, 128, 0x1F);
-        SELF(PartyMember)->param.unk_0B -= 16;
+        SELF(PartyMember)->param.tick -= 16;
         SELF(PartyMember)->screen_x.value += 24;
         BMagic_LightningBoltDrawFlash();
         SELF(PartyMember)->screen_x.value -= 48;
@@ -55,7 +55,7 @@ MATCH void BMagic_LightningBoltRise(void) {
     PartyMember* battler;
 
     SELF(PartyMember)->timer = SELF(PartyMember)->timer + 4;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     if (SELF(PartyMember)->timer == 16) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
             battler = (PartyMember*)&g_BattleEnemyBattlers[SELF(PartyMember)->unk_03];

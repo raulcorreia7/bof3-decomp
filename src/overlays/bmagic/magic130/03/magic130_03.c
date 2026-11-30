@@ -15,22 +15,22 @@ MATCH void BMagic_VenomStart(void) {
     u16*         src;
 
     Battle_CenterCamera();
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 30;
+    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 30;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 102) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = work;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     for (i = 0; i < 6; i++) {
         slot                               = Battle_AllocEffect(1, 102) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
@@ -118,7 +118,7 @@ MATCH void func_801EF1E0(void) {
     SELF(PartyMember)->unk_5E -= 8;
     SELF(PartyMember)->unk_5F -= 8;
     if ((s8)SELF(PartyMember)->unk_5D == -0x80) {
-        BATTLE_ACTIVE_WORK->param.unk_0B -= 1;
+        BATTLE_ACTIVE_WORK->param.tick -= 1;
         Effect_Reset();
     }
 }
@@ -139,8 +139,8 @@ MATCH void BMagic_VenomRingStart(void) {
     u16          value;
 
     task                     = SELF(PartyMember);
-    task->screen_x.value     = task->param.unk_0B * 26 + 0x98;
-    value                    = D_801EFA6C[task->param.unk_0B];
+    task->screen_x.value     = task->param.tick * 26 + 0x98;
+    value                    = D_801EFA6C[task->param.tick];
     task->unk_14             = 0x20;
     task->unk_09             = 0x3C;
     task->screen_y.value     = value + 0x50;

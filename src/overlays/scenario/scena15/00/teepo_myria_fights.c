@@ -84,7 +84,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             }
             SYS_SetFlag(g_SceneFlags, 0x12);
             Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD(23) + COORD_HALF, TO_COORD(33), 0x8C);
-            g_GameRequestType    = 0xFF;
+            g_GameRequestType    = GAME_NONE;
             g_ScenarioState.step = 0xF;
             break;
         case 15:
@@ -98,7 +98,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 0x11;
             g_ScriptVars[0]++;
             break;
@@ -121,7 +121,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 break;
             }
             SND_SeqStop(0, 0);
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0x13;
             break;
         case 19:
@@ -160,7 +160,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (!(g_PadStates[0].held & PADstart)) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0x19;
             break;
         case 25:
@@ -193,7 +193,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (g_ScriptVars[0] != 0x31) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x21;
             break;
         case 33:
@@ -226,9 +226,9 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 break;
             }
             Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(22), TO_COORD(18), 0x80);
-            g_GameEntryMode          = 0xFF;
-            g_GameRequestType        = 0xFF;
-            g_GamePrevSelection      = 0xFF;
+            g_GameEntryMode          = GAME_NONE;
+            g_GameRequestType        = GAME_NONE;
+            g_GamePrevSelection      = GAME_NONE;
             D_801FE750               = 0;
             g_ScenarioState.state_04 = 6;
             g_ScenarioState.step     = 0;

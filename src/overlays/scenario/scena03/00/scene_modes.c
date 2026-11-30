@@ -591,7 +591,7 @@ MATCH void func_801F9338(void) {
                 SYS_SetFlag(g_SceneFlags, 1);
                 Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(0x28), TO_COORD(0x35), 0x86);
                 g_GamePrevSelection  = 0x2F;
-                g_GameRequestType    = 0xFF;
+                g_GameRequestType    = GAME_NONE;
                 g_ScenarioState.step = 5;
             }
             break;
@@ -627,7 +627,7 @@ MATCH void func_801F9338(void) {
                 SYS_SetFlag(g_SceneFlags, 2);
                 g_GameFlags |= 0x80;
                 Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD(0x29), TO_COORD(0x27), 5);
-                g_GameRequestType        = 0xFF;
+                g_GameRequestType        = GAME_NONE;
                 g_GameEntryMode          = 0;
                 g_ScenarioState.state_04 = 3;
                 g_ScenarioState.step     = 0;
@@ -675,7 +675,7 @@ MATCH void func_801F9880(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             Scene_SetupParty(0);
             Area_ScrollStartRoute(0);
@@ -704,7 +704,7 @@ MATCH void func_801F9880(void) {
                 break;
             }
             if (g_ScenarioState.timer_06 == 0) {
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScriptVars[0]      = 1;
                 g_ScenarioState.step = 5;
@@ -792,7 +792,7 @@ MATCH void func_801F9880(void) {
                 g_AreaScrollTargetX  = g_Game.members[1].pos.x.fixed;
                 g_AreaScrollTargetY  = g_Game.members[1].pos.y.fixed;
             } else {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 20;
             }
             break;
@@ -848,7 +848,7 @@ MATCH void func_801F9880(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             Char_RebuildPartyStats();
             g_ScriptVars[0]      = 0x51;

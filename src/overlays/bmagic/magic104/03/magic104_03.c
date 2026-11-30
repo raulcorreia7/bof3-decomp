@@ -25,7 +25,7 @@ MATCH void BMagic_SiroccoStart(void) {
         }
     }
     Battle_CenterCamera();
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
         slot                               = Battle_AllocEffect(1, 11);
@@ -46,7 +46,7 @@ MATCH void BMagic_SiroccoStart(void) {
 
 /* func_801EEE7C */
 MATCH void BMagic_SiroccoWaitFirstRing(void) {
-    if (SELF(PartyMember)->param.unk_0B == 7) {
+    if (SELF(PartyMember)->param.tick == 7) {
         SELF(PartyMember)->unk_09 = 8;
         SELF(PartyMember)->header.mode += 1;
     }
@@ -61,7 +61,7 @@ MATCH void BMagic_SiroccoSecondRing(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
-        SELF(PartyMember)->param.unk_0B = 0;
+        SELF(PartyMember)->param.tick = 0;
         SELF(PartyMember)->header.mode += 1;
         for (i = 0; i < 8; i++) {
             slot                               = Battle_AllocEffect(1, 11);
@@ -82,7 +82,7 @@ MATCH void BMagic_SiroccoSecondRing(void) {
 
 /* func_801EF03C */
 MATCH void BMagic_SiroccoEnd(void) {
-    if (SELF(PartyMember)->param.unk_0B == 7) {
+    if (SELF(PartyMember)->param.tick == 7) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
@@ -113,7 +113,7 @@ MATCH void func_801EF178(void) {
     SELF(PartyMember)->timer = timer_next;
     if (!(timer_next & BYTE_MASK)) {
         cue = 0x100;
-        if (SELF(PartyMember)->param.unk_0B & 0x1) {
+        if (SELF(PartyMember)->param.tick & 0x1) {
             cue = 0x101;
         }
         SND_SEQueueSelection(cue);
@@ -158,8 +158,8 @@ MATCH void BMagic_SiroccoWhirlEnd(void) {
     work         = SELF(PartyMember);
     work->unk_09 = work->unk_09 + 1;
     if (work->unk_09 == 0x18) {
-        active               = BATTLE_ACTIVE_WORK;
-        active->param.unk_0B = SELF(PartyMember)->param.unk_0B;
+        active             = BATTLE_ACTIVE_WORK;
+        active->param.tick = SELF(PartyMember)->param.tick;
         Effect_Reset();
     }
 }
@@ -387,7 +387,7 @@ MATCH void func_801F034C(void) {
     COORD_INT(work->pos.z) -= 64;
     work->unk_09 = next;
     if (next == 0) {
-        g_BattleEffectBattler->param.unk_0B = SELF(PartyMember)->param.unk_0B;
+        g_BattleEffectBattler->param.tick = SELF(PartyMember)->param.tick;
         Effect_Reset();
     }
 }

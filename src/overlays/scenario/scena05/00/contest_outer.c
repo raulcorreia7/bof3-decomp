@@ -15,7 +15,7 @@ MATCH void Scene_ContestOuterPart1Run(void) {
             g_ScriptVars[2]      = 2;
             g_ScenarioState.step = 1;
             func_8019FA28(0x34, TO_COORD(0x3E), TO_COORD(0x27), 0x84);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 1:
             if (g_ScriptVars[0] == 3) {
@@ -191,7 +191,7 @@ MATCH void Scene_ContestOuterPart2Run(void) {
         case 31:
             if (g_ScriptVars[0] == 0x50) {
                 SND_SeqStop(0, 1);
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0x20;
             }
             break;
@@ -316,8 +316,8 @@ MATCH void Scene_ContestOuterPart5Run(void) {
                 SYS_SetFlag(g_SceneFlags, 0xF);
                 SYS_ClearFlag(g_SceneFlags, 0x3F);
                 g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
-                Game_RequestAreaChange(0x45, TO_COORD(0x1E), TO_COORD(0x19), 0x80);
-                g_GamePrevSelection = 0xFF;
+                Game_RequestAreaChange(AREA_ID_EYGNOCK_ROAD, TO_COORD(0x1E), TO_COORD(0x19), 0x80);
+                g_GamePrevSelection = GAME_NONE;
             }
             break;
         case 7:
@@ -425,12 +425,12 @@ MATCH void Scene_ContestOuterPart7Run(void) {
                 if (SYS_TestFlag(g_SceneFlags, 23) == 0) {
                     g_ScriptVars[2] = 4;
                     Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, 0x270000, 0xAD0000, FACING_RIGHT);
-                    g_GamePrevSelection = 0xFF;
+                    g_GamePrevSelection = GAME_NONE;
                 }
                 if (SYS_TestFlag(g_SceneFlags, 22) == 0) {
                     g_ScriptVars[2] = 1;
                     Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, 0x270000, 0xAD0000, 0x83);
-                    g_GamePrevSelection = 0xFF;
+                    g_GamePrevSelection = GAME_NONE;
                 }
             }
             break;

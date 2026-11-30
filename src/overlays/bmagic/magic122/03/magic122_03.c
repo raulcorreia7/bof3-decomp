@@ -62,7 +62,7 @@ MATCH void BMagic_FlameBreathStart(void) {
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[16] = 0;
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[32] = 0;
     g_GfxPalettePending                                           = 1;
-    SELF(PartyMember)->param.unk_0B                               = 0;
+    SELF(PartyMember)->param.tick                                 = 0;
     SELF(PartyMember)->unk_09                                     = 0;
     SELF(PartyMember)->header.mode++;
 }
@@ -76,7 +76,7 @@ MATCH void BMagic_FlameBreathStart(void) {
 /* func_801EEEA0 */
 MATCH void BMagic_FlameBreathBeamRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicFlameBreathBeamRoutines, SELF(PartyMember)->header.step);
-    if (g_BattleEffectBattler->param.unk_0B != 0xFF) {
+    if (g_BattleEffectBattler->param.tick != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {
             BMagic_FlameBreathBeamDrawGlow();
             BMagic_FlameBreathBeamDrawTextured();
@@ -123,13 +123,13 @@ MATCH void BMagic_FlameBreathBeamAim(void) {
         }
         SELF(PartyMember)->screen_x.value += SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->screen_y.value += SELF(PartyMember)->unk_10;
-        g_ScratchPad.cells.halves[4]    = SELF(PartyMember)->screen_x.value;
-        g_ScratchPad.cells.halves[5]    = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->unk_14       = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
-        SELF(PartyMember)->unk_04       = 16;
-        SELF(PartyMember)->param.unk_0B = 17;
-        SELF(PartyMember)->unk_09       = 0;
-        SELF(PartyMember)->timer        = 1;
+        g_ScratchPad.cells.halves[4]  = SELF(PartyMember)->screen_x.value;
+        g_ScratchPad.cells.halves[5]  = SELF(PartyMember)->screen_y.value;
+        SELF(PartyMember)->unk_14     = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
+        SELF(PartyMember)->unk_04     = 16;
+        SELF(PartyMember)->param.tick = 17;
+        SELF(PartyMember)->unk_09     = 0;
+        SELF(PartyMember)->timer      = 1;
         SELF(PartyMember)->header.step++;
         SND_SEQueueSelection(0x100);
     }
@@ -183,12 +183,12 @@ MATCH void BMagic_FlameBreathBeamDrawTextured(void) {
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + ANGLE_90) & ANGLE_MASK;
         swing                        = FIXED_MUL(rsin(inner), 2) + 4;
         g_ScratchPad.cells.halves[0] = (i - 1) * 9 + swing;
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.unk_0B + 1;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.tick + 1;
         prim->x1                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y1                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         swing                        = FIXED_MUL(rsin(outer), 2) + 4;
         g_ScratchPad.cells.halves[0] = i * 9 + swing;
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.unk_0B + 1;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.tick + 1;
         prim->x3                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y3                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         setXY0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
@@ -211,12 +211,12 @@ MATCH void BMagic_FlameBreathBeamDrawTextured(void) {
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] - ANGLE_90) & ANGLE_MASK;
         swing                        = FIXED_MUL(rsin(inner), 2) + 4;
         g_ScratchPad.cells.halves[0] = (i - 1) * 9 + swing;
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.unk_0B + 1;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.tick + 1;
         setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
                g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         swing                        = FIXED_MUL(rsin(outer), 2) + 4;
         g_ScratchPad.cells.halves[0] = i * 9 + swing;
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.unk_0B + 1;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.tick + 1;
         prim->x2                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y2                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->x1                     = g_ScratchPad.cells.halves[6];
@@ -271,13 +271,13 @@ MATCH void BMagic_FlameBreathBeamDrawGlow(void) {
             previous_iteration           = iteration - 1;
             radius                       = FIXED_MUL((radius * 3) << 1, previous_iteration) + 4;
             g_ScratchPad.cells.halves[0] = previous_iteration * 18 + radius;
-            g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.unk_0B + 1;
+            g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.tick + 1;
             prim->x1                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
             prim->y1                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
             radius                       = rsin(outer_angle);
             radius                       = FIXED_MUL((radius * 3) << 1, iteration) + 4;
             g_ScratchPad.cells.halves[0] = iteration * 18 + radius;
-            g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.unk_0B + 1;
+            g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.tick + 1;
             prim->x3                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
             prim->y3                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
             setXY0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
@@ -296,13 +296,13 @@ MATCH void BMagic_FlameBreathBeamDrawGlow(void) {
             radius                       = rsin(inner_angle);
             radius                       = FIXED_MUL((radius * 3) << 1, previous_iteration) + 4;
             g_ScratchPad.cells.halves[0] = previous_iteration * 18 + radius;
-            g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.unk_0B + 1;
+            g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.tick + 1;
             setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
                    g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
             radius                       = rsin(outer_angle);
             radius                       = FIXED_MUL((radius * 3) << 1, iteration) + 4;
             g_ScratchPad.cells.halves[0] = iteration * 18 + radius;
-            g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.unk_0B + 1;
+            g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.tick + 1;
             prim->x2                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
             prim->y2                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
             iteration++;

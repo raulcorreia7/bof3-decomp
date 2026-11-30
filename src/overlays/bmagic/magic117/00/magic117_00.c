@@ -12,18 +12,18 @@ MATCH void BMagic_RestTintSet(void) {
 
     actor = &g_Battle.selected_actor;
     GFX_PaletteFreeFadeTarget(*actor);
-    SELF(PartyMember)->param.unk_0B = GFX_PaletteAllocFade(*actor, 0, 0, 0, 1);
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 2;
+    SELF(PartyMember)->param.tick = GFX_PaletteAllocFade(*actor, 0, 0, 0, 1);
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 2;
     SELF(PartyMember)->header.mode += 1;
 }
 
 /* func_801EED2C */
 MATCH void Effect_BrightenPalette(void) {
     /* kept: a helper taking the step shares func_801EF0F8's body but drops retail's 16-byte frame here, 4 bytes short; the channels need ++ and --. */
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r++;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.g++;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.b++;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.r++;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.g++;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.b++;
     if (++SELF(PartyMember)->unk_09 == 0x10) {
         SELF(PartyMember)->header.mode++;
     }
@@ -31,9 +31,9 @@ MATCH void Effect_BrightenPalette(void) {
 
 /* func_801EEE40 */
 MATCH void BMagic_RestDim(void) {
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r--;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.g--;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.b--;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.r--;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.g--;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.b--;
     if (--SELF(PartyMember)->unk_09 == 0) {
         if (--SELF(PartyMember)->timer != 0) {
             SELF(PartyMember)->header.mode--;
@@ -58,9 +58,9 @@ MATCH void BMagic_RestTaskB(void) {
 #include "overlays/bmagic/shared/Effect_StartPaletteFade.h"
 
 MATCH void func_801EF0F8(void) {
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r--;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.g--;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.b--;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.r--;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.g--;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.b--;
     if (++SELF(PartyMember)->unk_09 == 0x10) {
         SELF(PartyMember)->header.mode++;
     }
@@ -68,9 +68,9 @@ MATCH void func_801EF0F8(void) {
 
 /* func_801EF20C */
 MATCH void BMagic_RestLighten(void) {
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r++;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.g++;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.b++;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.r++;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.g++;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.b++;
     if (--SELF(PartyMember)->unk_09 == 0) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);

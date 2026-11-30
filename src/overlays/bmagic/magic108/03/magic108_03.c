@@ -21,7 +21,7 @@ MATCH void func_801EEC5C(void) {
     g_BattleEffects[slot].pos.x.fixed  = src->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed  = src->pos.y.fixed;
     g_BattleEffects[slot].pos.z        = src->pos.z;
-    SELF(PartyMember)->param.unk_0B    = 0;
+    SELF(PartyMember)->param.tick      = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -60,12 +60,12 @@ MATCH void BMagic_HypnotizeChildInit(void) {
     } else {
         battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
     }
-    SELF(PartyMember)->pos.x.fixed  = battler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = battler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = battler->pos.z.fixed + TO_COORD(192);
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed + TO_COORD(192);
+    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
     SND_SEQueueSelection(0x100);
 }
@@ -118,7 +118,7 @@ MATCH void BMagic_HypnotizeChildEnd(void) {
     timer_next               = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer = timer_next;
     if ((timer_next & BYTE_MASK) == 0x80) {
-        g_BattleEffectBattler->param.unk_0B = 0xFF;
+        g_BattleEffectBattler->param.tick = 0xFF;
         Effect_Reset();
     }
 }

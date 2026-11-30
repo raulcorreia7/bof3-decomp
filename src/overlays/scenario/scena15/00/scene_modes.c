@@ -972,7 +972,7 @@ MATCH void Scene_ModeEnterArea(void) {
         g_AreaCameraOffsetZ      = 0x5DC;
         g_AreaCameraRefreshCount = 2;
     }
-    if (g_GameAreaId == 0x9E) {
+    if (g_GameAreaId == AREA_ID_BOSS_LOOKALIKE_SAMPLE_1) {
         if (g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x20)) {
             func_801FA6BC(0);
         }
@@ -980,7 +980,7 @@ MATCH void Scene_ModeEnterArea(void) {
             SYS_SetFlag(g_SceneFlags, 0x21);
         }
     }
-    if (g_GameAreaId == 0x9F) {
+    if (g_GameAreaId == AREA_ID_BOSS_LOOKALIKE_SAMPLE_2) {
         if (g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x22)) {
             func_801FA6BC(1);
         }
@@ -988,7 +988,7 @@ MATCH void Scene_ModeEnterArea(void) {
             SYS_SetFlag(g_SceneFlags, 0x23);
         }
     }
-    if (g_GameAreaId == 0xA0) {
+    if (g_GameAreaId == AREA_ID_BOSS_LOOKALIKE_SAMPLE_3) {
         if (g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x24)) {
             SYS_SetFlag(g_SceneFlags, 0x24);
         }
@@ -996,7 +996,7 @@ MATCH void Scene_ModeEnterArea(void) {
             func_801FA6BC(2);
         }
     }
-    if (g_GameAreaId == 0xA1) {
+    if (g_GameAreaId == AREA_ID_BOSS_LOOKALIKE_SAMPLE_4) {
         if (g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x26)) {
             SYS_SetFlag(g_SceneFlags, 0x26);
         }
@@ -1004,7 +1004,7 @@ MATCH void Scene_ModeEnterArea(void) {
             func_801FA6BC(3);
         }
     }
-    if (g_GameAreaId == 0xA2) {
+    if (g_GameAreaId == AREA_ID_BOSS_LOOKALIKE_SAMPLE_5_6) {
         if (g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x28)) {
             func_801FA6BC(4);
         }
@@ -1012,7 +1012,7 @@ MATCH void Scene_ModeEnterArea(void) {
             func_801FA6BC(5);
         }
     }
-    if (g_GameAreaId == 0xA3) {
+    if (g_GameAreaId == AREA_ID_BOSS_LOOKALIKE_SAMPLE_7) {
         if (g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x2A)) {
             func_801FA6BC(6);
         }
@@ -1020,10 +1020,10 @@ MATCH void Scene_ModeEnterArea(void) {
             SYS_SetFlag(g_SceneFlags, 0x2B);
         }
     }
-    if (g_GameAreaId == 0xA4 && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x2C)) {
+    if (g_GameAreaId == AREA_ID_BOSS_LOOKALIKE_SAMPLE_8 && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x2C)) {
         func_801FA6BC(7);
     }
-    if (g_GameAreaId == 0xA5) {
+    if (g_GameAreaId == AREA_ID_BOSS_LOOKALIKE_SAMPLE_9) {
         if (g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x2D)) {
             SYS_SetFlag(g_SceneFlags, 0x2D);
         }
@@ -1031,7 +1031,7 @@ MATCH void Scene_ModeEnterArea(void) {
             func_801FA6BC(8);
         }
     }
-    if (g_GameAreaId == 0xA6 && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x2F)) {
+    if (g_GameAreaId == AREA_ID_BOSS_LOOKALIKE_SAMPLE_10_11_12 && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x2F)) {
         func_801FA6BC(9);
     }
     if (g_GameAreaId == AREA_ID_EDEN_TEEPO_FIGHT && SYS_TestFlag(g_SceneFlags, 0x12)) {
@@ -1228,11 +1228,11 @@ MATCH void func_801FA9DC(void) {
                     SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 2);
                     SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 3);
                     func_8019FA28(0xC1, 0x1A8000, 0x1C0000, 0x84);
-                    g_GameEntryMode = 0xFF;
+                    g_GameEntryMode = GAME_NONE;
                 }
                 SYS_SetFlag(g_SceneEventFlags, 0x8A);
                 D_80143F1D               = 0xFF;
-                g_GamePrevSelection      = 0xFF;
+                g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.flags_01 &= ~1;
@@ -1398,7 +1398,7 @@ MATCH void func_801FAFA8(void) {
             break;
         case 21:
             if (g_ScriptVars[0] == 3) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 0x16;
             }
             break;
@@ -1416,7 +1416,7 @@ MATCH void func_801FAFA8(void) {
         case 24:
             SYS_SetFlag(g_SceneFlags, 2);
             func_8019FA28(0x58, 0x3E0000, 0x210000, 0x82);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             D_80143F1D           = 0xFF;
             g_GamePrevSelection  = 0x8E;
             g_ScenarioState.step = 0x19;
@@ -1424,7 +1424,7 @@ MATCH void func_801FAFA8(void) {
         case 25:
             if (!WINDOW_EFFECT_BUSY()) {
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaCameraOffsetZ      = 0x5DC;
                 g_AreaCameraRefreshCount = 2;
                 g_ScenarioState.step     = 0x1A;
@@ -1497,7 +1497,7 @@ MATCH void func_801FAFA8(void) {
         case 51:
             if (g_ScriptVars[0] == 1) {
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 0x34;
             }
             break;

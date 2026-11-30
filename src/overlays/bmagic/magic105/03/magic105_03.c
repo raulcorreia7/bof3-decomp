@@ -43,17 +43,17 @@ MATCH void BMagic_KyrieStart(void) {
     SELF(PartyMember)->unk_0C = -0x80000;
     SELF(PartyMember)->unk_10 = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed  = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->pos.y.fixed  = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->unk_10;
-    SELF(PartyMember)->unk_0C       = ratan2(g_AreaScrollTargetCoordX.fixed - SELF(PartyMember)->pos.x.fixed, g_AreaScrollTargetCoordY.fixed - SELF(PartyMember)->pos.y.fixed);
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->unk_0C;
+    SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->unk_10;
+    SELF(PartyMember)->unk_0C      = ratan2(g_AreaScrollTargetCoordX.fixed - SELF(PartyMember)->pos.x.fixed, g_AreaScrollTargetCoordY.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->param.tick  = 0;
     for (i = 0; i < 7; i++) {
         slot                               = Battle_AllocEffect(1, 51);
         owner                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].unk_04       = i;
         g_BattleEffects[slot].target.party = owner;
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
     }
     for (i = 0; i < 16; i++) {
         MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] | PSX_COLOR_STP_BIT;
@@ -94,7 +94,7 @@ MATCH void func_801EF06C(void) {
     work->pos.z               = src->pos.z;
     work->unk_0C              = src->unk_0C + D_801F004C[work->unk_04];
     work->unk_10              = src->unk_0C + D_801F004E[work->unk_04];
-    work->param.unk_0B        = 0;
+    work->param.tick          = 0;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0;
     SELF(PartyMember)->header.step += 1;
@@ -113,7 +113,7 @@ MATCH void BMagic_KyrieOrbEmit(void) {
             BMAGIC_EFFECT_SLOTS[slot].header.step  = 0;
             BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = SELF(PartyMember)->unk_09;
             BMAGIC_EFFECT_SLOTS[slot].unk_10       = SELF(PartyMember)->unk_10;
-            SELF(PartyMember)->param.unk_0B += 1;
+            SELF(PartyMember)->param.tick += 1;
         }
     }
     if (g_FrameCount & 0x1) {
@@ -256,7 +256,7 @@ MATCH void BMagic_KyrieMoteDrift(void) {
     SELF(PartyMember)->pos.y.fixed += (rcos((SELF(PartyMember)->timer & 0x3F) << 8) * 8) >> 3;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) - 8;
     if ((Script_AnimStepOnce() & BYTE_MASK) || (COORD_INT(SELF(PartyMember)->pos.z) < SELF(PartyMember)->unk_14)) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;

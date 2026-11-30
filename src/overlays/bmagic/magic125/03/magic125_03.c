@@ -24,18 +24,18 @@ MATCH void BMagic_DivineBreathStart(void) {
 
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 92);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.unk_09   = 1;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     slot                               = Battle_AllocEffect(1, 92);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].arg.unk_09   = 9;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
 
@@ -228,7 +228,7 @@ MATCH void BMagic_DivineBreathBurstShrink(void) {
             BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
             BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
             BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = (i / 6) * 8 + RANDOM_MASK(7) + 1;
-            g_BattleEffectBattler->param.unk_0B += 1;
+            g_BattleEffectBattler->param.tick += 1;
         }
         SELF(PartyMember)->header.step += 1;
     }
@@ -246,7 +246,7 @@ MATCH void func_801EFAB0(void) {
         counter                   = SELF(PartyMember)->unk_09 - 1;
         SELF(PartyMember)->unk_09 = counter;
         if (!(counter & BYTE_MASK)) {
-            BATTLE_ACTIVE_WORK->param.unk_0B -= 1;
+            BATTLE_ACTIVE_WORK->param.tick -= 1;
             Effect_Reset();
         }
     }
@@ -285,7 +285,7 @@ MATCH void BMagic_DivineBreathMoteLaunch(void) {
         SELF(PartyMember)->unk_14      = TO_COORD(8);
         SELF(PartyMember)->unk_20      = TO_COORD(4);
         g_ScratchPad.cells.halves[0]   = SELF(PartyMember)->unk_0C;
-        phase                          = (SELF(PartyMember)->param.unk_0B & 7) * 8 + SELF(PartyMember)->unk_09;
+        phase                          = (SELF(PartyMember)->param.tick & 7) * 8 + SELF(PartyMember)->unk_09;
         g_ScratchPad.cells.halves[2]   = BMAGIC_PHASE_ANGLE(phase);
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]);
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
@@ -307,13 +307,13 @@ MATCH void func_801EFE8C(void) {
     SELF(PartyMember)->unk_0C -= SELF(PartyMember)->unk_18;
     SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_0C;
-    phase                        = (SELF(PartyMember)->param.unk_0B & 7) * 8 + SELF(PartyMember)->unk_09;
+    phase                        = (SELF(PartyMember)->param.tick & 7) * 8 + SELF(PartyMember)->unk_09;
     g_ScratchPad.cells.halves[2] = BMAGIC_PHASE_ANGLE(phase);
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]);
     SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
     SELF(PartyMember)->pos.z.fixed += SELF(PartyMember)->unk_14;
     if (SELF(PartyMember)->unk_0C == 0) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Actor_Clear();
     }
 }

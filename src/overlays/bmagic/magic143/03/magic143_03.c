@@ -27,7 +27,7 @@ MATCH void BMagic_ThunderClapStart(void) {
     g_BattleEffects[slot].pos.x.fixed  = src->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed  = src->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = src->pos.z.fixed;
-    SELF(PartyMember)->param.unk_0B    = 1;
+    SELF(PartyMember)->param.tick      = 1;
     SND_SEQueueSelection(0x100);
     SELF(PartyMember)->header.mode += 1;
 }
@@ -45,13 +45,13 @@ MATCH void BMagic_ThunderClapBoltRun(void) {
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
         BMagic_ThunderClapBoltDrawBand(48, 16, 0x3);
-        SELF(PartyMember)->param.unk_0B += 4;
+        SELF(PartyMember)->param.tick += 4;
         BMagic_ThunderClapBoltDrawBand(32, 80, 0xF);
-        SELF(PartyMember)->param.unk_0B += 2;
+        SELF(PartyMember)->param.tick += 2;
         Effect_DrawBolt();
-        SELF(PartyMember)->param.unk_0B += 4;
+        SELF(PartyMember)->param.tick += 4;
         BMagic_ThunderClapBoltDrawBand(24, BOLT_RADIUS, BOLT_FLICKER_MASK);
-        SELF(PartyMember)->param.unk_0B -= 10;
+        SELF(PartyMember)->param.tick -= 10;
         SELF(PartyMember)->screen_x.value += 16;
         BMagic_ThunderClapBoltDrawFlash();
         SELF(PartyMember)->screen_x.value -= 32;
@@ -62,9 +62,9 @@ MATCH void BMagic_ThunderClapBoltRun(void) {
 
 /* func_801EEF10 */
 MATCH void BMagic_ThunderClapBoltStart(void) {
-    SELF(PartyMember)->param.unk_0B = RANDOM_MASK(15);
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->param.tick = RANDOM_MASK(15);
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.step++;
 }
 
@@ -73,7 +73,7 @@ MATCH void BMagic_ThunderClapBoltRise(void) {
     u8 timer;
 
     SELF(PartyMember)->timer += 4;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     timer = SELF(PartyMember)->timer;
     if (timer == 16) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
@@ -89,7 +89,7 @@ MATCH void BMagic_ThunderClapBoltFade(void) {
     u8  timer;
     u8* selector;
 
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
@@ -115,7 +115,7 @@ MATCH void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitte
     s32      i;
 
     g_ScratchPad.cells.words[0] = radius / 2;
-    g_ScratchPad.cells.words[1] = (SELF(PartyMember)->param.unk_0B & 0xF) * 256;
+    g_ScratchPad.cells.words[1] = (SELF(PartyMember)->param.tick & 0xF) * 256;
     g_ScratchPad.cells.words[2] = SELF(PartyMember)->timer * 8;
     g_ScratchPad.cells.words[3] = SELF(PartyMember)->timer * 13;
     g_ScratchPadVectors[0].vy   = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
@@ -124,7 +124,7 @@ MATCH void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitte
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     for (i = 1; i < 24; i++) {
-        g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->param.unk_0B + i) & 0xF) << 8;
+        g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->param.tick + i) & 0xF) << 8;
         if RANDOM_MASK (1) {
             g_ScratchPad.cells.words[0] = radius + (rand() & jitter_mask);
         } else {

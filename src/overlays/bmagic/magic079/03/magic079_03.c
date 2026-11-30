@@ -17,7 +17,7 @@ MATCH void BMagic_DrainStart(void) {
     u32          slot;
     PartyMember* work;
 
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < 4; i++) {
         slot                               = Battle_AllocEffect(1, 43) & BYTE_MASK;
         work                               = SELF(PartyMember);
@@ -25,7 +25,7 @@ MATCH void BMagic_DrainStart(void) {
         g_BattleEffects[slot].header.step  = 0;
         g_BattleEffects[slot].arg.unk_09   = 0x10;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B    = SELF(PartyMember)->param.unk_0B + 1;
+        SELF(PartyMember)->param.tick      = SELF(PartyMember)->param.tick + 1;
     }
     SND_SEQueueSelection(0x100);
     SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
@@ -44,12 +44,12 @@ MATCH void BMagic_DrainOrbATask(void) {
 
 /* func_801EEE64 */
 MATCH void BMagic_DrainOrbAPlace(void) {
-    SELF(PartyMember)->pos.x.fixed  = g_BattleSelectedActor->pos.x.fixed - 0x4000;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleSelectedActor->pos.y.fixed - 0x4000;
-    SELF(PartyMember)->pos.z.fixed  = g_BattleSelectedActor->pos.z.fixed + 0x04000000;
-    SELF(PartyMember)->param.unk_0B = 0x10;
-    SELF(PartyMember)->unk_09       = 0x10;
-    SELF(PartyMember)->timer        = 176;
+    SELF(PartyMember)->pos.x.fixed = g_BattleSelectedActor->pos.x.fixed - 0x4000;
+    SELF(PartyMember)->pos.y.fixed = g_BattleSelectedActor->pos.y.fixed - 0x4000;
+    SELF(PartyMember)->pos.z.fixed = g_BattleSelectedActor->pos.z.fixed + 0x04000000;
+    SELF(PartyMember)->param.tick  = 0x10;
+    SELF(PartyMember)->unk_09      = 0x10;
+    SELF(PartyMember)->timer       = 176;
     SELF(PartyMember)->header.step++;
 }
 
@@ -95,7 +95,7 @@ MATCH void BMagic_DrainOrbASignal(void) {
     timer_next               = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer_next;
     if ((timer_next & BYTE_MASK) == 16) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -103,11 +103,11 @@ MATCH void BMagic_DrainOrbASignal(void) {
 MATCH void func_801EF048(void) {
     PartyMember* work;
 
-    work               = SELF(PartyMember);
-    work->timer        = work->timer - 1;
-    work               = SELF(PartyMember);
-    work->param.unk_0B = work->param.unk_0B - 1;
-    if (work->param.unk_0B == 0) {
+    work             = SELF(PartyMember);
+    work->timer      = work->timer - 1;
+    work             = SELF(PartyMember);
+    work->param.tick = work->param.tick - 1;
+    if (work->param.tick == 0) {
         Effect_Reset();
     }
 }
@@ -122,12 +122,12 @@ MATCH void func_801EF130(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
-        SELF(PartyMember)->pos.x.fixed  = g_BattleActiveActor->pos.x.fixed - 0x4000;
-        SELF(PartyMember)->pos.y.fixed  = g_BattleActiveActor->pos.y.fixed - 0x4000;
-        SELF(PartyMember)->pos.z.fixed  = g_BattleActiveActor->pos.z.fixed + 0x04000000;
-        SELF(PartyMember)->param.unk_0B = 0x10;
-        SELF(PartyMember)->unk_09       = 0x10;
-        SELF(PartyMember)->timer        = 0;
+        SELF(PartyMember)->pos.x.fixed = g_BattleActiveActor->pos.x.fixed - 0x4000;
+        SELF(PartyMember)->pos.y.fixed = g_BattleActiveActor->pos.y.fixed - 0x4000;
+        SELF(PartyMember)->pos.z.fixed = g_BattleActiveActor->pos.z.fixed + 0x04000000;
+        SELF(PartyMember)->param.tick  = 0x10;
+        SELF(PartyMember)->unk_09      = 0x10;
+        SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -175,7 +175,7 @@ MATCH void func_801EF2BC(void) {
     timer_next               = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer = timer_next;
     if ((timer_next & BYTE_MASK) == 160) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -183,11 +183,11 @@ MATCH void func_801EF2BC(void) {
 MATCH void func_801EF348(void) {
     PartyMember* work;
 
-    work               = SELF(PartyMember);
-    work->timer        = work->timer + 1;
-    work               = SELF(PartyMember);
-    work->param.unk_0B = work->param.unk_0B - 1;
-    if (work->param.unk_0B == 0) {
+    work             = SELF(PartyMember);
+    work->timer      = work->timer + 1;
+    work             = SELF(PartyMember);
+    work->param.tick = work->param.tick - 1;
+    if (work->param.tick == 0) {
         Effect_Reset();
     }
 }
@@ -212,7 +212,7 @@ MATCH void BMagic_DrainOrbDraw(void) {
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256), 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
     angle                        = &g_ScratchPad.cells.halves[7];
-    tick                         = SELF(PartyMember)->param.unk_0B << 1;
+    tick                         = SELF(PartyMember)->param.tick << 1;
     g_ScratchPad.cells.halves[2] = 0;
     *angle                       = tick;
     sway.vx                      = FIXED_MUL(3, rsin((g_FrameCount & 0x3F) << 6));
@@ -326,7 +326,7 @@ MATCH void BMagic_DrainOrbCPlace(void) {
 
 MATCH void func_801EFD2C(void) {
     SELF(PartyMember)->timer -= 1;
-    if (g_BattleEffectBattler->param.unk_0B == SELF(PartyMember)->header.mode) {
+    if (g_BattleEffectBattler->param.tick == SELF(PartyMember)->header.mode) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -340,8 +340,8 @@ MATCH void func_801EFD84(void) {
     work         = SELF(PartyMember);
     work->unk_09 = work->unk_09 - 1;
     if (work->unk_09 == 4) {
-        active               = BATTLE_ACTIVE_WORK;
-        active->param.unk_0B = active->param.unk_0B - 1;
+        active             = BATTLE_ACTIVE_WORK;
+        active->param.tick = active->param.tick - 1;
         Effect_Reset();
     }
 }
@@ -375,7 +375,7 @@ MATCH void Effect_CountUpAndStep_801EFF08(void) {
 
 MATCH void func_801EFF58(void) {
     SELF(PartyMember)->timer += 1;
-    if (g_BattleEffectBattler->param.unk_0B == SELF(PartyMember)->header.mode) {
+    if (g_BattleEffectBattler->param.tick == SELF(PartyMember)->header.mode) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -389,8 +389,8 @@ MATCH void func_801EFFB0(void) {
     work         = SELF(PartyMember);
     work->unk_09 = work->unk_09 - 1;
     if (work->unk_09 == 4) {
-        active               = BATTLE_ACTIVE_WORK;
-        active->param.unk_0B = active->param.unk_0B - 1;
+        active             = BATTLE_ACTIVE_WORK;
+        active->param.tick = active->param.tick - 1;
         Effect_Reset();
     }
 }

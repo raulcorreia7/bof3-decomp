@@ -85,10 +85,10 @@ MATCH void func_801FC45C(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (!WINDOW_EFFECT_BUSY()) {
-                Game_RequestAreaChange(0xB, 0x138000, 0x238000, 0x84);
-                g_GameRequestType    = 0xFF;
-                g_GameEntryMode      = 0xFF;
-                g_GamePrevSelection  = 0xFF;
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, 0x138000, 0x238000, 0x84);
+                g_GameRequestType    = GAME_NONE;
+                g_GameEntryMode      = GAME_NONE;
+                g_GamePrevSelection  = GAME_NONE;
                 g_ScenarioState.step = 1;
             }
             break;
@@ -103,7 +103,7 @@ MATCH void func_801FC45C(void) {
             if (g_GameStateIndex != 2) {
                 g_AreaDrawFlags = 0x1F;
                 SND_BGMStart(0xC, 100, 0x20);
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 3;
             }
             break;
@@ -130,7 +130,7 @@ MATCH void func_801FC45C(void) {
             break;
         case 5:
             if (g_ScriptVars[0] == 5) {
-                UI_ModeSet(6);
+                UI_ModeSet(UI_MODE_LAYER_FADE_OUT);
                 g_ScenarioState.step = 6;
             }
             break;
@@ -143,15 +143,15 @@ MATCH void func_801FC45C(void) {
         case 7:
             if (g_GameStateIndex != 2) {
                 SYS_SetFlag(g_SceneFlags, 0xC);
-                Game_RequestAreaChange(0xC, D_801FEA74, D_801FEA78, D_801FEA70);
-                g_GameEntryMode      = 0xFF;
-                g_GameRequestType    = 0xFF;
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_AFTER_BALIO_SUNDER, D_801FEA74, D_801FEA78, D_801FEA70);
+                g_GameEntryMode      = GAME_NONE;
+                g_GameRequestType    = GAME_NONE;
                 g_ScenarioState.step = 8;
             }
             break;
         case 8:
             if (!WINDOW_EFFECT_BUSY() && g_GameStateIndex != 5) {
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaDrawFlags = 0x1F;
                 g_ScriptVars[0] = 0;
                 Game_ClearScriptActive();
@@ -387,7 +387,7 @@ MATCH void func_801FD1A4(void) {
                 break;
             }
             Game_ClearScriptActive();
-            Game_RequestAreaChange(0xD, TO_COORD(25), TO_COORD(16), 0x84);
+            Game_RequestAreaChange(AREA_ID_FARM, TO_COORD(25), TO_COORD(16), 0x84);
             SYS_SetFlag(g_SceneFlags, 0xF);
             goto reset;
         case 4:
@@ -422,7 +422,7 @@ MATCH void func_801FD1A4(void) {
             Game_ClearScriptActive();
             SND_SEPlay(0x203);
             SYS_SetFlag(g_SceneFlags, 0x10);
-            Game_RequestAreaChange(0xF, TO_COORD_HALF(25), TO_COORD(81), 1);
+            Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_AREA, TO_COORD_HALF(25), TO_COORD(81), 1);
         reset:
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
@@ -614,7 +614,7 @@ MATCH void func_801FD704(void) {
             }
             Scene_SetupParty(2);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             func_801BFE34(TO_COORD(21), TO_COORD(25), 0x22);
             g_ScenarioState.step = 10;
             break;
@@ -635,7 +635,7 @@ MATCH void func_801FD704(void) {
             if (g_ScriptVars[0] != 0x1E) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 14;
             break;
         case 14:
@@ -645,7 +645,7 @@ MATCH void func_801FD704(void) {
             g_AreaDrawFlags = 0;
             Scene_RunScenario(6);
             Game_RequestAreaChange(AREA_ID_MIKBA_CHECKPOINT, TO_COORD(17), TO_COORD(23), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
-            g_GamePrevSelection      = 0xFF;
+            g_GamePrevSelection      = GAME_NONE;
             g_ScenarioState.timer_06 = 0x78;
             g_ScenarioState.step     = 15;
             break;
@@ -655,7 +655,7 @@ MATCH void func_801FD704(void) {
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             SND_BGMStart(0x73, BGM_CUE_LEVEL_DEFAULT, 0x20);
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 16;
             g_ScriptVars[0]++;
             break;
@@ -671,7 +671,7 @@ MATCH void func_801FD704(void) {
             if ((u8)SND_XAIsIdle() == 0) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 18;
             break;
         case 18:
@@ -700,7 +700,7 @@ MATCH void func_801FD704(void) {
             }
             SND_BGMStart(100, BGM_CUE_LEVEL_DEFAULT, 0x20);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaScrollTargetX = g_Game.members[0].pos.x.fixed;
             x                   = g_AreaScrollTargetX;
             g_AreaScrollTargetY = g_Game.members[0].pos.y.fixed;

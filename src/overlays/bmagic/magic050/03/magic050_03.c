@@ -14,13 +14,13 @@ MATCH void BMagic_PollenStart(void) {
     u32          slot;
     u8           i;
 
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     Battle_CenterCamera();
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     i = 0;
     do {
@@ -34,7 +34,7 @@ MATCH void BMagic_PollenStart(void) {
         g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
         g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
         g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
         i++;
     } while (i < 10);
     SND_SEQueueSelection(0x100);
@@ -100,13 +100,13 @@ MATCH void BMagic_PollenMoteStart(void) {
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
         next         = SELF(PartyMember);
-        next->unk_0C = D_801EFAA0[next->param.unk_0B].x;
-        next->unk_10 = D_801EFAA0[next->param.unk_0B].y;
+        next->unk_0C = D_801EFAA0[next->param.tick].x;
+        next->unk_10 = D_801EFAA0[next->param.tick].y;
         Effect_RotatePosition(next);
         work              = SELF(PartyMember);
         work->pos.x.fixed = g_AreaScrollTargetX + work->unk_0C;
         work->pos.y.fixed = g_AreaScrollTargetY + work->unk_10;
-        if (work->param.unk_0B == 0) {
+        if (work->param.tick == 0) {
             Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         }
         SELF(PartyMember)->unk_09 = 32;
@@ -127,7 +127,7 @@ MATCH void func_801EF138(void) {
     count        = work->unk_09 - 1;
     work->unk_09 = count;
     if (count == 0) {
-        BATTLE_ACTIVE_WORK->param.unk_0B--;
+        BATTLE_ACTIVE_WORK->param.tick--;
         Effect_Reset();
     }
 }

@@ -39,7 +39,7 @@ void               BMagic_FireblastDrawGlow(void);
 extern Callback    g_BMagicFireblastGlowStepRoutines[];
 extern MagicModule g_BMagicModule;
 
-/* The pixels BMagic_FireblastGlowUpdate moves a glow each frame: toward the side param.unk_0B picks, and up. */
+/* The pixels BMagic_FireblastGlowUpdate moves a glow each frame: toward the side param.tick picks, and up. */
 #define BMAGIC_FIREBLAST_GLOW_DRIFT_X 16
 #define BMAGIC_FIREBLAST_GLOW_RISE_Y  12
 

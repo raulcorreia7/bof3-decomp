@@ -14,8 +14,8 @@ MATCH void BMagic_FocusStart(void) {
     u16* src;
 
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->unk_04       = BMagic_FocusPickVariant();
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->unk_04     = BMagic_FocusPickVariant();
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     slot = Battle_AllocEffect(1, 59);
     {
@@ -26,7 +26,7 @@ MATCH void BMagic_FocusStart(void) {
         g_BattleEffects[slot].target.party = work;
         g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04 - 2;
     }
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     for (i = 0; i < 8; i++) {
         PartyMember* work;
 
@@ -37,7 +37,7 @@ MATCH void BMagic_FocusStart(void) {
         g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04 - 2;
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].arg.unk_09   = D_801F041C[i] + 9;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
     for (; i < 16; i++) {
@@ -116,7 +116,7 @@ MATCH void BMagic_FocusAuraSwell(void) {
     if ((timer_next & BYTE_MASK) == 0x18) {
         selected = &g_Battle.selected_actor;
         GFX_PaletteFreeFadeTarget(*selected);
-        SELF(PartyMember)->param.unk_0B = GFX_PaletteAllocFade(*selected, 0, 0, 0, 1);
+        SELF(PartyMember)->param.tick = GFX_PaletteAllocFade(*selected, 0, 0, 0, 1);
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -124,10 +124,10 @@ MATCH void BMagic_FocusAuraSwell(void) {
 /* func_801EF1F4 */
 MATCH void BMagic_FocusAuraBrighten(void) {
     SELF(PartyMember)->unk_09 += 1;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r += 2;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.g += 2;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.b += 2;
-    if (g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r == 0x10) {
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.r += 2;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.g += 2;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.b += 2;
+    if (g_PaletteFades[SELF(PartyMember)->param.tick].offset.r == 0x10) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -135,10 +135,10 @@ MATCH void BMagic_FocusAuraBrighten(void) {
 /* Counts the effect counter up and fades the palette row the effect claimed down to zero, then steps. */
 MATCH void func_801EF320(void) {
     SELF(PartyMember)->unk_09 += 1;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r -= 2;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.g -= 2;
-    g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.b -= 2;
-    if (g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r == 0) {
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.r -= 2;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.g -= 2;
+    g_PaletteFades[SELF(PartyMember)->param.tick].offset.b -= 2;
+    if (g_PaletteFades[SELF(PartyMember)->param.tick].offset.r == 0) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -153,7 +153,7 @@ MATCH void BMagic_FocusAuraEnd(void) {
     if (!(timer_next & BYTE_MASK)) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }
@@ -180,7 +180,7 @@ MATCH void BMagic_FocusMoteStart(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (count == 0) {
-        phase                                   = SELF(PartyMember)->param.unk_0B;
+        phase                                   = SELF(PartyMember)->param.tick;
         angle_cell                              = &g_ScratchPad.cells.halves[5];
         *angle_cell                             = phase << 9;
         SELF(PartyMember)->pos.x.fixed          = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rcos((s16)(phase << 9)), 0xC000);

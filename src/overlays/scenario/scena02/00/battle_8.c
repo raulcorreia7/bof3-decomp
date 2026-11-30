@@ -214,7 +214,7 @@ MATCH void Scene_Battle8Part2Run(void) {
             func_801C1E3C(0);
             g_ScenarioState.step = 7;
             D_80146258 ^= 0x80;
-            Game_RequestAreaChange(0x1B, TO_COORD(0x22), TO_COORD(0x26), 0x80);
+            Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x22), TO_COORD(0x26), 0x80);
             break;
         case 7:
             SYS_SetFlag(g_SceneFlags, 0x3F);

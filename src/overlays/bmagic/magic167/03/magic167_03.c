@@ -15,13 +15,13 @@ MATCH void BMagic_LastResortStart(void) {
     u8           i;
     u8           slot;
 
-    battler                         = g_BattleSelectedActor;
-    SELF(PartyMember)->facing       = battler->facing;
-    SELF(PartyMember)->pos.x        = battler->pos.x;
-    SELF(PartyMember)->pos.y        = battler->pos.y;
-    SELF(PartyMember)->pos.z        = battler->pos.z;
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 16;
+    battler                       = g_BattleSelectedActor;
+    SELF(PartyMember)->facing     = battler->facing;
+    SELF(PartyMember)->pos.x      = battler->pos.x;
+    SELF(PartyMember)->pos.y      = battler->pos.y;
+    SELF(PartyMember)->pos.z      = battler->pos.z;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 16;
     SELF(PartyMember)->header.mode += 1;
     first_slot                                   = Battle_AllocEffect(1, 0x47) & BYTE_MASK;
     g_BattleEffects[first_slot].target.party     = SELF(PartyMember);
@@ -30,7 +30,7 @@ MATCH void BMagic_LastResortStart(void) {
     g_BattleEffects[first_slot].pos.x            = SELF(PartyMember)->pos.x;
     g_BattleEffects[first_slot].pos.y            = SELF(PartyMember)->pos.y;
     COORD_INT(g_BattleEffects[first_slot].pos.z) = COORD_INT(SELF(PartyMember)->pos.z);
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     i = 0;
     do {
         slot                               = Battle_AllocEffect(1, 0x47);
@@ -42,7 +42,7 @@ MATCH void BMagic_LastResortStart(void) {
         g_BattleEffects[slot].pos.x        = SELF(PartyMember)->pos.x;
         g_BattleEffects[slot].pos.y        = SELF(PartyMember)->pos.y;
         g_BattleEffects[slot].pos.z        = SELF(PartyMember)->pos.z;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
         i++;
     } while (i < 8);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));

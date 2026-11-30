@@ -49,8 +49,8 @@ MATCH void func_801EEC5C(void) {
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[32] = 0;
     g_GfxPalettePending                                           = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -103,18 +103,18 @@ MATCH void BMagic_DragonBreathBeamAim(void) {
         Battle_ProjectRange();
         SELF(PartyMember)->screen_x.value += SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->screen_y.value += SELF(PartyMember)->unk_10;
-        D_1F800008[0]                   = SELF(PartyMember)->screen_x.value;
-        D_1F800008[1]                   = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->unk_14       = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]);
-        SELF(PartyMember)->unk_5D       = RANDOM_MASK(1);
-        SELF(PartyMember)->unk_5E       = RANDOM_MASK(3);
-        SELF(PartyMember)->unk_5F       = RANDOM_MASK(3);
-        effect                          = SELF(PartyMember);
-        effect->unk_04                  = 0;
-        effect->unk_0C                  = 0;
-        SELF(PartyMember)->param.unk_0B = 0;
-        SELF(PartyMember)->unk_09       = 16;
-        SELF(PartyMember)->timer        = 0;
+        D_1F800008[0]                 = SELF(PartyMember)->screen_x.value;
+        D_1F800008[1]                 = SELF(PartyMember)->screen_y.value;
+        SELF(PartyMember)->unk_14     = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]);
+        SELF(PartyMember)->unk_5D     = RANDOM_MASK(1);
+        SELF(PartyMember)->unk_5E     = RANDOM_MASK(3);
+        SELF(PartyMember)->unk_5F     = RANDOM_MASK(3);
+        effect                        = SELF(PartyMember);
+        effect->unk_04                = 0;
+        effect->unk_0C                = 0;
+        SELF(PartyMember)->param.tick = 0;
+        SELF(PartyMember)->unk_09     = 16;
+        SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -130,8 +130,8 @@ MATCH void BMagic_DragonBreathBeamWiden(void) {
 MATCH void BMagic_DragonBreathBeamHit(void) {
     u8 timer;
 
-    timer                           = SELF(PartyMember)->param.unk_0B + 1;
-    SELF(PartyMember)->param.unk_0B = timer;
+    timer                         = SELF(PartyMember)->param.tick + 1;
+    SELF(PartyMember)->param.tick = timer;
     if (timer == 8) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
@@ -165,14 +165,14 @@ MATCH void BMagic_DragonBreathBeamEnd(void) {
     u8 ticks;
     u8 count;
 
-    ticks = SELF(PartyMember)->param.unk_0B;
+    ticks = SELF(PartyMember)->param.tick;
     if (ticks != 0) {
-        SELF(PartyMember)->param.unk_0B = ticks - 1;
+        SELF(PartyMember)->param.tick = ticks - 1;
     }
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (!(count & BYTE_MASK)) {
-        g_BattleEffectBattler->param.unk_0B = 0xFF;
+        g_BattleEffectBattler->param.tick = 0xFF;
         Effect_Reset();
     }
 }
@@ -195,12 +195,12 @@ MATCH void BMagic_DrawDragonBreath(void) {
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
         g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(SELF(PartyMember)->unk_14), 12);
         g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(SELF(PartyMember)->unk_14), 12);
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.unk_0B * 4;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.tick * 4;
         if (i - 1 < 4) {
-            g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.unk_0B * (i - 1);
+            g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.tick * (i - 1);
         }
         if (i < 4) {
-            g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.unk_0B * i;
+            g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.tick * i;
         }
         g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 15;
         prev_jitter                  = jitter;
@@ -248,12 +248,12 @@ MATCH void BMagic_DrawDragonBreath(void) {
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
         g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 + ANGLE_90) & ANGLE_MASK;
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.unk_0B + 4) * 4;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.tick + 4) * 4;
         if (i - 1 < 4) {
-            g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->param.unk_0B + 4) * (i - 1);
+            g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->param.tick + 4) * (i - 1);
         }
         if (i < 4) {
-            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.unk_0B + 4) * i;
+            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.tick + 4) * i;
         }
         g_ScratchPad.cells.halves[0] += prev_jitter;
         g_ScratchPad.cells.halves[1] += jitter;
@@ -261,12 +261,12 @@ MATCH void BMagic_DrawDragonBreath(void) {
         prim->y1                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->x3                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
         prim->y3                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.unk_0B * 4;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.tick * 4;
         if (i - 1 < 4) {
-            g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.unk_0B * (i - 1);
+            g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.tick * (i - 1);
         }
         if (i < 4) {
-            g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.unk_0B * i;
+            g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.tick * i;
         }
         g_ScratchPad.cells.halves[0] += prev_jitter;
         g_ScratchPad.cells.halves[1] += jitter;
@@ -284,12 +284,12 @@ MATCH void BMagic_DrawDragonBreath(void) {
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
         g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 - ANGLE_90) & ANGLE_MASK;
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.unk_0B + 4) * 4;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.tick + 4) * 4;
         if (i - 1 < 4) {
-            g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->param.unk_0B + 4) * (i - 1);
+            g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->param.tick + 4) * (i - 1);
         }
         if (i < 4) {
-            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.unk_0B + 4) * i;
+            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.tick + 4) * i;
         }
         g_ScratchPad.cells.halves[0] += prev_jitter;
         g_ScratchPad.cells.halves[1] += jitter;
@@ -297,12 +297,12 @@ MATCH void BMagic_DrawDragonBreath(void) {
         prim->y0                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->x2                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
         prim->y2                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.unk_0B * 4;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.tick * 4;
         if (i - 1 < 4) {
-            g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.unk_0B * (i - 1);
+            g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.tick * (i - 1);
         }
         if (i < 4) {
-            g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.unk_0B * i;
+            g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.tick * i;
         }
         g_ScratchPad.cells.halves[0] += prev_jitter;
         g_ScratchPad.cells.halves[1] += jitter;

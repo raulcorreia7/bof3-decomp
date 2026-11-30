@@ -40,7 +40,7 @@ MATCH void Scene_GenmelPart1Run(void) {
                 g_GameFlags |= 0x80;
                 Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(40), TO_COORD(34), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                 g_GameRequestType    = 1;
-                g_GameEntryMode      = 0xFF;
+                g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 4;
             } else {
                 g_ScenarioState.timer_06--;
@@ -68,7 +68,7 @@ MATCH void Scene_GenmelPart1Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.timer_06 = 0x3C;
             g_ScenarioState.step     = 7;
@@ -122,7 +122,7 @@ MATCH void Scene_GenmelPart1Run(void) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             Scene_RunScenario(1);
             Scene_SetupParty(3);
             g_ScriptVars[0]      = 1;
@@ -206,7 +206,7 @@ MATCH void Scene_GenmelPart2Run(void) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0;
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 1;
             }
             break;
@@ -252,13 +252,13 @@ MATCH void Scene_GenmelPart2Run(void) {
             } else {
                 g_AreaDrawFlags = 0x1F;
                 g_ScriptVars[0] = 1;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 7;
             }
             break;
         case 7:
             if (g_ScriptVars[0] == 5) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 8;
             }
             break;
@@ -284,7 +284,7 @@ MATCH void Scene_GenmelPart2Run(void) {
                 g_AreaDrawFlags = 0x1F;
                 g_ScenarioState.flags_01 &= 0xFE;
                 Area_BundleRunOpcodes();
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 11;
             }
             break;
@@ -327,8 +327,8 @@ MATCH void Scene_GenmelPart2Run(void) {
             break;
         case 17:
             func_8019FA28(0x63, TO_COORD_HALF(6), TO_COORD(35), 0x83);
-            g_GameRequestType    = 0xFF;
-            g_GameEntryMode      = 0xFF;
+            g_GameRequestType    = GAME_NONE;
+            g_GameEntryMode      = GAME_NONE;
             g_ScenarioState.step = 18;
             break;
         case 18:

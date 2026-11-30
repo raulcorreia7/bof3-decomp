@@ -13,16 +13,16 @@ MATCH void BMagic_BurstUpdate(void) {
 MATCH void BMagic_BurstInit(void) {
     u32 slot;
 
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_BURST) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     SND_SEQueueSelection(0x100);
 }
 
@@ -41,9 +41,9 @@ MATCH void BMagic_BurstFlareUpdate(void) {
     if (SELF(PartyMember)->header.flags & 0x1 && SELF(PartyMember)->header.step != 0) {
         BMagic_BurstDrawGlow();
         BMagic_BurstDrawRays(0, SELF(PartyMember)->unk_09);
-        BMagic_BurstDrawSpokes(SELF(PartyMember)->param.unk_0B + 8, SELF(PartyMember)->timer);
-        BMagic_BurstDrawSpokes(SELF(PartyMember)->param.unk_0B + 0x10, SELF(PartyMember)->timer);
-        BMagic_BurstDrawSpokes(SELF(PartyMember)->param.unk_0B + 0x18, SELF(PartyMember)->timer);
+        BMagic_BurstDrawSpokes(SELF(PartyMember)->param.tick + 8, SELF(PartyMember)->timer);
+        BMagic_BurstDrawSpokes(SELF(PartyMember)->param.tick + 0x10, SELF(PartyMember)->timer);
+        BMagic_BurstDrawSpokes(SELF(PartyMember)->param.tick + 0x18, SELF(PartyMember)->timer);
     }
 }
 
@@ -54,9 +54,9 @@ MATCH void BMagic_BurstFlareStart(void) {
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     BMagic_BurstFlareOffset();
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -65,7 +65,7 @@ MATCH void BMagic_BurstFlareOpen(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->param.unk_0B++;
+    work->param.tick++;
     work = SELF(PartyMember);
     work->timer++;
     if (work->timer == 4) {
@@ -79,7 +79,7 @@ MATCH void BMagic_BurstFlareLengthen(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->param.unk_0B++;
+    work->param.tick++;
     work = SELF(PartyMember);
     work->unk_09 += 8;
     if (work->unk_09 == 80) {
@@ -92,7 +92,7 @@ MATCH void BMagic_BurstFlareLengthen(void) {
 MATCH void BMagic_BurstFlareGrow(void) {
     u8 timer;
 
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     SELF(PartyMember)->unk_09 += 4;
     timer                    = SELF(PartyMember)->timer + 4;
     SELF(PartyMember)->timer = timer;
@@ -106,7 +106,7 @@ MATCH void BMagic_BurstFlareEnd(void) {
     u8 count;
     u8 timer_next;
 
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     count = SELF(PartyMember)->unk_09;
     if (count != 0) {
         SELF(PartyMember)->unk_09 = count - 0xC;
@@ -114,7 +114,7 @@ MATCH void BMagic_BurstFlareEnd(void) {
     timer_next               = SELF(PartyMember)->timer - 4;
     SELF(PartyMember)->timer = timer_next;
     if (!(timer_next & BYTE_MASK)) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }

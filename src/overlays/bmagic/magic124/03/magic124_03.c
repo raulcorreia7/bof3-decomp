@@ -35,9 +35,9 @@ MATCH void BMagic_ThundrBreathStart(void) {
     func_800B0118();
     SELF(PartyMember)->screen_x.value += SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->screen_y.value += SELF(PartyMember)->unk_10;
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 8;
-    SELF(PartyMember)->timer        = 16;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->timer      = 16;
     SELF(PartyMember)->header.mode++;
     for (i = 0; i < 32; i++) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
@@ -47,7 +47,7 @@ MATCH void BMagic_ThundrBreathStart(void) {
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = 0;
         BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 4 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = task;
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
     }
     SND_SEQueueSelection(0x100);
 }
@@ -57,7 +57,7 @@ MATCH void BMagic_ThundrBreathStart(void) {
 MATCH void func_801EEFF0(void) {
     u8 timer_next;
 
-    if (SELF(PartyMember)->param.unk_0B < 3U) {
+    if (SELF(PartyMember)->param.tick < 3U) {
         timer_next               = SELF(PartyMember)->timer - 1;
         SELF(PartyMember)->timer = timer_next;
         if (!(timer_next & BYTE_MASK)) {
@@ -110,9 +110,9 @@ MATCH void BMagic_ThundrBreathThunderBoltTask(void) {
 
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 2, 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
         BMagic_ThundrBreathThunderBoltDraw();
-        if ((SELF(PartyMember)->param.unk_0B & 3) == 0) {
+        if ((SELF(PartyMember)->param.tick & 3) == 0) {
             if (SELF(PartyMember)->header.step == 1) {
                 if (SELF(PartyMember)->timer != 0) {
                     slot = BMagic_AllocEffect();
@@ -122,7 +122,7 @@ MATCH void BMagic_ThundrBreathThunderBoltTask(void) {
                         BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
                         BMAGIC_EFFECT_SLOTS[slot].screen_x     = g_ScratchPad.cells.halves[4];
                         BMAGIC_EFFECT_SLOTS[slot].screen_y     = g_ScratchPad.cells.halves[5];
-                        g_BattleEffectBattler->param.unk_0B++;
+                        g_BattleEffectBattler->param.tick++;
                     }
                 }
             }
@@ -148,10 +148,10 @@ MATCH void BMagic_ThundrBreathThunderBoltAim(void) {
         } else {
             SELF(PartyMember)->unk_14 -= RANDOM_MASK(7) << 6;
         }
-        SELF(PartyMember)->unk_0C       = 0;
-        SELF(PartyMember)->param.unk_0B = RANDOM_MASK(0x3F);
-        SELF(PartyMember)->unk_09       = 0x10;
-        SELF(PartyMember)->timer        = 0;
+        SELF(PartyMember)->unk_0C     = 0;
+        SELF(PartyMember)->param.tick = RANDOM_MASK(0x3F);
+        SELF(PartyMember)->unk_09     = 0x10;
+        SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -164,7 +164,7 @@ MATCH void BMagic_ThundrBreathThunderBoltGrow(void) {
 }
 
 MATCH void func_801EF5D8(void) {
-    SELF(PartyMember)->timer = 16 + FIXED_MUL(rsin((SELF(PartyMember)->param.unk_0B & 0x3F) << 6), 4);
+    SELF(PartyMember)->timer = 16 + FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 4);
     SELF(PartyMember)->unk_0C++;
     if (SELF(PartyMember)->unk_0C == 0x10) {
         SELF(PartyMember)->header.step++;
@@ -174,11 +174,11 @@ MATCH void func_801EF5D8(void) {
 MATCH void func_801EF654(void) {
     u8 timer;
 
-    SELF(PartyMember)->timer  = FIXED_MUL(rsin((SELF(PartyMember)->param.unk_0B & 0x3F) << 6), 4) + 16;
+    SELF(PartyMember)->timer  = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 4) + 16;
     timer                     = SELF(PartyMember)->unk_09 - 2;
     SELF(PartyMember)->unk_09 = timer;
     if (!(timer & BYTE_MASK)) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Actor_Clear();
     }
 }
@@ -209,7 +209,7 @@ MATCH void BMagic_ThundrBreathThunderBoltDraw(void) {
     g_ScratchPadVectors[0].vx = RIBBON_PREV_X = SELF(PartyMember)->screen_x.value;
     g_ScratchPadVectors[0].vy = RIBBON_PREV_Y = SELF(PartyMember)->screen_y.value;
     angle                                     = SELF(PartyMember)->unk_14 - ANGLE_90;
-    sway                                      = FIXED_MUL(rsin((SELF(PartyMember)->param.unk_0B & 0x1F) << 7), 4);
+    sway                                      = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x1F) << 7), 4);
     RIBBON_NEXT_X                             = g_ScratchPadVectors[0].vx + FIXED_MUL(rsin(angle), sway);
     RIBBON_NEXT_Y                             = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);
     RIBBON_NEXT_ANGLE                         = ratan2(RIBBON_PREV_X - RIBBON_NEXT_X, RIBBON_PREV_Y - RIBBON_NEXT_Y) - ANGLE_90;
@@ -222,7 +222,7 @@ MATCH void BMagic_ThundrBreathThunderBoltDraw(void) {
         RIBBON_PREV_Y = RIBBON_NEXT_Y;
         g_ScratchPadVectors[0].vx += FIXED_MUL(rsin(SELF(PartyMember)->unk_14), 16);
         g_ScratchPadVectors[0].vy += FIXED_MUL(rcos(SELF(PartyMember)->unk_14), 16);
-        sway              = FIXED_MUL(rsin(((SELF(PartyMember)->param.unk_0B + i) & 0x1F) << 7), FIXED_MUL(rsin(i * (ANGLE_180 / SELF(PartyMember)->timer)), RANDOM_MASK(0xF) + 0x18));
+        sway              = FIXED_MUL(rsin(((SELF(PartyMember)->param.tick + i) & 0x1F) << 7), FIXED_MUL(rsin(i * (ANGLE_180 / SELF(PartyMember)->timer)), RANDOM_MASK(0xF) + 0x18));
         RIBBON_NEXT_X     = g_ScratchPadVectors[0].vx + FIXED_MUL(rsin(angle), sway);
         RIBBON_NEXT_Y     = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);
         RIBBON_PREV_ANGLE = RIBBON_NEXT_ANGLE + ANGLE_90;
@@ -355,7 +355,7 @@ MATCH void func_801F0368(void) {
     count        = work->unk_09 - 4;
     work->unk_09 = count;
     if (count == 0) {
-        BATTLE_ACTIVE_WORK->param.unk_0B--;
+        BATTLE_ACTIVE_WORK->param.tick--;
         Actor_Clear();
     }
 }

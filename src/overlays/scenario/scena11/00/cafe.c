@@ -29,7 +29,7 @@ MATCH void Scene_CafeRun(void) {
             SND_SeqFadeOut(0, 0, 4, 0x1E);
             SYS_SetFlag(g_SceneFlags, 7);
             g_ScenarioState.step = 2;
-            Game_RequestAreaChange(0x44, 0x300000, 0x198000, 0x82);
+            Game_RequestAreaChange(AREA_ID_CAFE, 0x300000, 0x198000, 0x82);
             g_GamePrevSelection = 0x7D;
             break;
         }
@@ -118,7 +118,7 @@ MATCH void Scene_CafeRun(void) {
                 break;
             }
             g_ScenarioState.step = 0xD;
-            Game_RequestAreaChange(0x44, 0x2E8000, 0x178000, 0x84);
+            Game_RequestAreaChange(AREA_ID_CAFE, 0x2E8000, 0x178000, 0x84);
             g_GamePrevSelection = 0x7C;
             break;
         case 0xD:
@@ -157,7 +157,7 @@ MATCH void Scene_CafeRun(void) {
             *progress            = 0;
             g_ScenarioState.step = 0x13;
             SYS_SetFlag(g_SceneFlags, 8);
-            Game_RequestAreaChange(0x44, 0x2E8000, 0x178000, 0x86);
+            Game_RequestAreaChange(AREA_ID_CAFE, 0x2E8000, 0x178000, 0x86);
             g_GamePrevSelection = 0x7C;
             break;
         }
@@ -221,7 +221,7 @@ MATCH void Scene_CafeRun(void) {
             *progress            = 0;
             g_ScenarioState.step = 0x2A;
             SND_SeqFadeOut(0, 0, 4, 0x1E);
-            Game_RequestAreaChange(0x44, 0x300000, 0x198000, 0x88);
+            Game_RequestAreaChange(AREA_ID_CAFE, 0x300000, 0x198000, 0x88);
             g_GamePrevSelection = 0x7D;
             break;
         }

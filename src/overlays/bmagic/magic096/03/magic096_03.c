@@ -15,17 +15,17 @@ MATCH void BMagic_BlizzardStart(void) {
 
     func_801F0164();
     func_800AF764();
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 8;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 16; i++) {
         slot                               = Battle_AllocEffect(1, 76) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].arg.unk_09   = D_801F0498[i] + 1;
         g_BattleEffects[slot].unk_04       = i;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
     do {
@@ -127,9 +127,9 @@ MATCH void func_801EEFB8(void) {
                 }
                 break;
         }
-        SELF(PartyMember)->param.unk_0B = 30 - D_801F0498[SELF(PartyMember)->unk_04];
-        SELF(PartyMember)->unk_09       = 0;
-        SELF(PartyMember)->timer        = 0;
+        SELF(PartyMember)->param.tick = 30 - D_801F0498[SELF(PartyMember)->unk_04];
+        SELF(PartyMember)->unk_09     = 0;
+        SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }

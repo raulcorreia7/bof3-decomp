@@ -15,7 +15,7 @@ MATCH void func_801EED04(void) {
     u8           i;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -26,8 +26,8 @@ MATCH void func_801EED04(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].unk_04       = index;
                 g_BattleEffects[slot].target.party = work;
-                g_BattleEffects[slot].arg.unk_09   = SELF(PartyMember)->param.unk_0B * 16 + 1;
-                SELF(PartyMember)->param.unk_0B += 1;
+                g_BattleEffects[slot].arg.unk_09   = SELF(PartyMember)->param.tick * 16 + 1;
+                SELF(PartyMember)->param.tick += 1;
             }
         }
     } else {
@@ -38,8 +38,8 @@ MATCH void func_801EED04(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].unk_04       = i;
                 g_BattleEffects[slot].target.party = work;
-                g_BattleEffects[slot].arg.unk_09   = SELF(PartyMember)->param.unk_0B * 16 + 1;
-                SELF(PartyMember)->param.unk_0B += 1;
+                g_BattleEffects[slot].arg.unk_09   = SELF(PartyMember)->param.tick * 16 + 1;
+                SELF(PartyMember)->param.tick += 1;
             }
         }
     }
@@ -78,12 +78,12 @@ MATCH void func_801EF048(void) {
     } else {
         battler = &g_Game.members[SELF(PartyMember)->unk_04];
     }
-    SELF(PartyMember)->pos.x.fixed  = battler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = battler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = battler->pos.z.fixed;
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0x10;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->unk_09      = 0x10;
+    SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.step += 1;
     for (i = 0; i < 7; i++) {
         slot = BMagic_AllocEffect();
@@ -93,7 +93,7 @@ MATCH void func_801EF048(void) {
             BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
             BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 4 + 1;
             BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-            SELF(PartyMember)->param.unk_0B += 1;
+            SELF(PartyMember)->param.tick += 1;
         }
     }
     GFX_PaletteFreeFadeTarget(battler);
@@ -143,7 +143,7 @@ MATCH void func_801EF5BC(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (count == 0) {
-        angle                          = SELF(PartyMember)->param.unk_0B & 0x7;
+        angle                          = SELF(PartyMember)->param.tick & 0x7;
         g_ScratchPad.cells.halves[0]   = angle << 9;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(g_ScratchPad.cells.halves[0]) * 0xC;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(g_ScratchPad.cells.halves[0]) * 0xC;
@@ -162,7 +162,7 @@ MATCH void func_801EF5BC(void) {
         work                           = SELF(PartyMember);
         work->unk_2B                   = 1;
         work->unk_2C.value             = 0;
-        Script_Select((SELF(PartyMember)->param.unk_0B % 3) & BYTE_MASK);
+        Script_Select((SELF(PartyMember)->param.tick % 3) & BYTE_MASK);
         SELF(PartyMember)->header.step++;
     }
 }
@@ -171,8 +171,8 @@ MATCH void func_801EF7A0(void) {
     PartyMember* work;
 
     if (Script_AnimStepOnce() != 0u) {
-        work               = (PartyMember*)g_BattleEffectBattler;
-        work->param.unk_0B = work->param.unk_0B - 1;
+        work             = (PartyMember*)g_BattleEffectBattler;
+        work->param.tick = work->param.tick - 1;
         Actor_Clear();
     }
 }

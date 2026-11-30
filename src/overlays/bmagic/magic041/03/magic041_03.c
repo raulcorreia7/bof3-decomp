@@ -13,13 +13,13 @@ MATCH void BMagic_BerserkStart(void) {
     u8           slot;
     u8           count;
 
-    battler                         = g_BattleEffectBattler;
-    SELF(PartyMember)->pos.x.fixed  = battler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = battler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = battler->pos.z.fixed;
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0xA;
-    SELF(PartyMember)->timer        = 0;
+    battler                        = g_BattleEffectBattler;
+    SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->unk_09      = 0xA;
+    SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
 
     for (count = 0; count < 8; count++) {
@@ -27,12 +27,12 @@ MATCH void BMagic_BerserkStart(void) {
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].arg.unk_09   = count * 8 + 1;
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
     }
     slot                               = Battle_AllocEffect(1, 61);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
     SND_SEQueueSelection(0x100);
 }
 
@@ -131,7 +131,7 @@ MATCH void func_801EF358(void) {
     work->timer = count;
     if (count == 0) {
         active = BATTLE_ACTIVE_WORK;
-        active->param.unk_0B--;
+        active->param.tick--;
         Effect_Reset();
     }
 }

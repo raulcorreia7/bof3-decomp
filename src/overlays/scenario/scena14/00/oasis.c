@@ -39,7 +39,7 @@ MATCH void Scene_OasisRun(void) {
             if (g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags      = 0x1F;
             g_ScenarioState.step = 4;
             g_ScriptVars[0]++;
@@ -70,7 +70,7 @@ MATCH void Scene_OasisRun(void) {
             if (g_ScriptVars[0] != 0x24) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 8;
             break;
         case 8:
@@ -108,7 +108,7 @@ MATCH void Scene_OasisRun(void) {
                 break;
             }
             g_AreaDrawFlags = 0x1F;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 12;
             break;
         case 12:

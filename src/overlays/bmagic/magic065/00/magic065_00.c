@@ -15,12 +15,12 @@ MATCH void BMagic_PilferStart(void) {
     u32              slot;
     s32              item;
 
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0x1E;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->unk_09      = 0x1E;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(12, 2);
     slot                                             = func_801E590C(1, 0x45);
@@ -31,7 +31,7 @@ MATCH void BMagic_PilferStart(void) {
     D_801EC330[slot & BYTE_MASK].header.mode         = 0;
     D_801EC330[slot & BYTE_MASK].header.step         = 0;
     D_801EC330[slot & BYTE_MASK].effect_type         = 69;
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
     g_BattleEffectBattler->header.flags |= ACTOR_FLAG_HIDDEN;
 
     value = g_Game.members[g_Battle.active_battler].chr.stats.agility - D_801EB6C8[g_Battle.target_selector - 3].agility;
@@ -87,7 +87,7 @@ MATCH void BMagic_PilferStart(void) {
 MATCH void BMagic_PilferWait(void) {
     u8 counter;
 
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         if (SELF(PartyMember)->unk_09 == 0x1E) {
             Battle_SelectActiveBattlerScript(4, 0);
             BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
@@ -159,7 +159,7 @@ MATCH void BMagic_PilferCloneRun(void) {
 MATCH void BMagic_PilferCloneMarkDamaged(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
-        BATTLE_ACTIVE_WORK->param.unk_0B -= 1;
+        BATTLE_ACTIVE_WORK->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }

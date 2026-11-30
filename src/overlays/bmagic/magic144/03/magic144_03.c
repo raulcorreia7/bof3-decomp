@@ -24,7 +24,7 @@ MATCH void BMagic_WallOfFireInit(void) {
     u16*         src;
     u16*         dst;
 
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     BMAGIC_CLEAR_EFFECTS(i);
     actor                              = g_Battle.selected_actor;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WALL_OF_FIRE) & BYTE_MASK;
@@ -37,7 +37,7 @@ MATCH void BMagic_WallOfFireInit(void) {
     g_BattleEffects[slot].pos.x.fixed  = actor->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed  = actor->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = actor->pos.z.fixed;
-    SELF(PartyMember)->param.unk_0B    = 1;
+    SELF(PartyMember)->param.tick      = 1;
     for (; i < 16; i++) {
         *dst++ = *src++ | PSX_COLOR_STP_BIT;
     }
@@ -63,8 +63,8 @@ MATCH void BMagic_WallOfFireTargetSpawn(void) {
     u8           i;
     u8           slot;
 
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < 3; i++) {
         slot = BMagic_AllocEffect();
         if (slot != GAME_NONE) {
@@ -74,7 +74,7 @@ MATCH void BMagic_WallOfFireTargetSpawn(void) {
             BMAGIC_EFFECT_SLOTS[slot].unk_0B      = i;
             BMAGIC_EFFECT_SLOTS[slot].header.flags |= BMAGIC_EFFECT_IN_USE | ACTOR_FLAG_HIDDEN;
             BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-            SELF(PartyMember)->param.unk_0B += 1;
+            SELF(PartyMember)->param.tick += 1;
         }
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
@@ -106,10 +106,10 @@ MATCH void BMagic_WallOfFireTargetEnd(void) {
     if (count != 0) {
         SELF(PartyMember)->unk_09 = count - 1;
     }
-    if (SELF(PartyMember)->param.unk_0B == 0x80) {
+    if (SELF(PartyMember)->param.tick == 0x80) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
-        BATTLE_ACTIVE_WORK->param.unk_0B -= 1;
+        BATTLE_ACTIVE_WORK->param.tick -= 1;
         Effect_Reset();
     }
 }

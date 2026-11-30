@@ -34,9 +34,9 @@ MATCH void BMagic_TyphoonStart(void) {
         }
     }
     Battle_CenterCamera();
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0x30;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 0x30;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode += 1;
     counter = 0;
     do {
@@ -45,7 +45,7 @@ MATCH void BMagic_TyphoonStart(void) {
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].unk_04       = counter;
         g_BattleEffects[slot].arg.unk_09   = (((counter >> 2) * 3) << 2) + 1;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
         counter += 1;
     } while (counter < 0x10);
     SND_SEQueueSelection(0x100);
@@ -132,18 +132,18 @@ MATCH void func_801EF3DC(void) {
     counter                   = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = counter;
     if (counter == 0) {
-        SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed + 0x01800000;
-        SELF(PartyMember)->param.unk_0B = SELF(PartyMember)->unk_04 * 0x4 & 0x3F;
-        work                            = SELF(PartyMember);
-        value                           = D_801EFCC0[work->unk_04];
-        work->unk_10                    = 0x60;
-        work->unk_14                    = 0x20;
-        work->unk_09                    = work->unk_04 * 4 + 1;
-        work->unk_0C                    = value << 8;
-        SELF(PartyMember)->timer        = 0;
+        SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x01800000;
+        SELF(PartyMember)->param.tick  = SELF(PartyMember)->unk_04 * 0x4 & 0x3F;
+        work                           = SELF(PartyMember);
+        value                          = D_801EFCC0[work->unk_04];
+        work->unk_10                   = 0x60;
+        work->unk_14                   = 0x20;
+        work->unk_09                   = work->unk_04 * 4 + 1;
+        work->unk_0C                   = value << 8;
+        SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -154,7 +154,7 @@ MATCH void BMagic_TyphoonSpiralGrow(void) {
     s32          wave;
     u8           timer;
 
-    SELF(PartyMember)->param.unk_0B += 8;
+    SELF(PartyMember)->param.tick += 8;
     wave                       = ((rsin((g_FrameCount & 0x1F) << 7) << 5) >> 12) + 384;
     effect                     = SELF(PartyMember);
     effect->pos.z.part.integer = (u16)g_BattleEffectBattler->pos.z.part.integer + wave;
@@ -173,7 +173,7 @@ MATCH void BMagic_TyphoonSpiralHold(void) {
     s32          wave;
     u8           ticksRemaining;
 
-    SELF(PartyMember)->param.unk_0B += 8;
+    SELF(PartyMember)->param.tick += 8;
     wave                       = ((rsin((g_FrameCount & 0x1F) << 7) << 5) >> 12) + 384;
     effect                     = SELF(PartyMember);
     effect->pos.z.part.integer = (u16)g_BattleEffectBattler->pos.z.part.integer + wave;
@@ -185,13 +185,13 @@ MATCH void BMagic_TyphoonSpiralHold(void) {
     if (SELF(PartyMember)->unk_04 == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
-    effectForFacing               = SELF(PartyMember);
-    effectForFacing->param.unk_0B = D_801EFCE0[effectForFacing->facing];
-    effectForSetup                = SELF(PartyMember);
-    effectForSetup->unk_10        = 128;
-    effectForSetup->unk_14        = 128;
-    effectForSetup->unk_09        = 16;
-    effectForSetup->unk_1C        = 24;
+    effectForFacing             = SELF(PartyMember);
+    effectForFacing->param.tick = D_801EFCE0[effectForFacing->facing];
+    effectForSetup              = SELF(PartyMember);
+    effectForSetup->unk_10      = 128;
+    effectForSetup->unk_14      = 128;
+    effectForSetup->unk_09      = 16;
+    effectForSetup->unk_1C      = 24;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -199,7 +199,7 @@ MATCH void func_801EF690(void) {
     u8           counter;
     PartyMember* work;
 
-    SELF(PartyMember)->param.unk_0B += 4;
+    SELF(PartyMember)->param.tick += 4;
     work = SELF(PartyMember);
     work->unk_10 += work->unk_1C;
     counter      = work->unk_09 - 1;
@@ -214,7 +214,7 @@ MATCH void func_801EF700(void) {
     s32          value;
     PartyMember* work;
 
-    SELF(PartyMember)->param.unk_0B += SELF(PartyMember)->timer >> 1;
+    SELF(PartyMember)->param.tick += SELF(PartyMember)->timer >> 1;
     work         = SELF(PartyMember);
     counter      = work->timer - 1;
     value        = work->unk_1C - 2;
@@ -222,7 +222,7 @@ MATCH void func_801EF700(void) {
     work->unk_1C = value;
     work->unk_10 += value;
     if (!(counter & BYTE_MASK)) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }
@@ -255,7 +255,7 @@ MATCH void BMagic_TyphoonSpiralDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_10 + FIXED_MUL(rsin(0), SELF(PartyMember)->unk_14);
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_10;
-    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->param.unk_0B;
+    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->param.tick;
     g_ScratchPad.cells.halves[3] = (g_ScratchPad.cells.halves[2] & 0x3F) << 6;
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[0]);

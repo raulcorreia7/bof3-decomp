@@ -24,7 +24,7 @@ MATCH void func_801EEC5C(void) {
     work->pos.x               = battler->pos.x;
     work->pos.y               = battler->pos.y;
     work->pos.z               = battler->pos.z;
-    work->param.unk_0B        = 0;
+    work->param.tick          = 0;
     delay                     = 1;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -35,7 +35,7 @@ MATCH void func_801EEC5C(void) {
                 g_BattleEffects[slot].unk_03       = side;
                 g_BattleEffects[slot].unk_04       = i;
                 g_BattleEffects[slot].arg.unk_09   = delay;
-                SELF(PartyMember)->param.unk_0B++;
+                SELF(PartyMember)->param.tick++;
                 delay += 8;
             }
         }
@@ -47,7 +47,7 @@ MATCH void func_801EEC5C(void) {
                 g_BattleEffects[slot].unk_03       = i;
                 g_BattleEffects[slot].unk_04       = i;
                 g_BattleEffects[slot].arg.unk_09   = delay;
-                SELF(PartyMember)->param.unk_0B++;
+                SELF(PartyMember)->param.tick++;
                 delay += 8;
             }
         }
@@ -61,7 +61,7 @@ MATCH void func_801EEC5C(void) {
 }
 
 MATCH void func_801EEEAC(void) {
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
             g_Game.members[g_Battle.active_battler].chr.hp >>= 1;
             if (g_Game.members[g_Battle.active_battler].chr.hp == 0) {
@@ -101,7 +101,7 @@ MATCH void BMagic_BlitzBoltStart(void) {
         SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
         COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
-        SELF(PartyMember)->param.unk_0B     = RANDOM_MASK(7);
+        SELF(PartyMember)->param.tick       = RANDOM_MASK(7);
         SELF(PartyMember)->unk_09           = 0x10;
         SELF(PartyMember)->timer            = 0;
         SELF(PartyMember)->header.step += 1;
@@ -139,7 +139,7 @@ MATCH void BMagic_BlitzBoltSeek(void) {
         SELF(PartyMember)->header.step += 1;
     }
     Battle_ProjectRange();
-    BMagic_BlitzBoltDraw(SELF(PartyMember)->param.unk_0B, 0);
+    BMagic_BlitzBoltDraw(SELF(PartyMember)->param.tick, 0);
 }
 
 /* func_801EF3C4 */
@@ -163,7 +163,7 @@ MATCH void BMagic_BlitzBoltBounce(void) {
         SELF(PartyMember)->header.step++;
     }
     Battle_ProjectRange();
-    BMagic_BlitzBoltDraw(SELF(PartyMember)->param.unk_0B, 1);
+    BMagic_BlitzBoltDraw(SELF(PartyMember)->param.tick, 1);
 }
 
 /* func_801EF4B8 */
@@ -195,7 +195,7 @@ MATCH void BMagic_BlitzBoltNext(void) {
         SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
         COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
-        SELF(PartyMember)->param.unk_0B     = RANDOM_MASK(7);
+        SELF(PartyMember)->param.tick       = RANDOM_MASK(7);
         SELF(PartyMember)->unk_09           = 0x10;
         SELF(PartyMember)->timer            = 0;
         SELF(PartyMember)->header.step += 1;
@@ -220,7 +220,7 @@ MATCH void BMagic_BlitzBoltDrift(void) {
         SELF(PartyMember)->header.step -= 1;
     }
     func_800AF764();
-    BMagic_BlitzBoltDraw(SELF(PartyMember)->param.unk_0B, 0);
+    BMagic_BlitzBoltDraw(SELF(PartyMember)->param.tick, 0);
 }
 
 /* func_801EF79C */
@@ -252,7 +252,7 @@ MATCH void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
     prim->y3                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
     prim->tpage                 = GetTPage(TPAGE_DEPTH_8BIT, trans, 832, 256);
     prim->clut                  = GetClut(0, 506);
-    setUV4(prim, SELF(PartyMember)->param.unk_0B << 5, 0, (SELF(PartyMember)->param.unk_0B << 5) + 31, 0, SELF(PartyMember)->param.unk_0B << 5, 64, (SELF(PartyMember)->param.unk_0B << 5) + 31, 64);
+    setUV4(prim, SELF(PartyMember)->param.tick << 5, 0, (SELF(PartyMember)->param.tick << 5) + 31, 0, SELF(PartyMember)->param.tick << 5, 64, (SELF(PartyMember)->param.tick << 5) + 31, 64);
     setRGB0(prim, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }

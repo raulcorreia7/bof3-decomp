@@ -8,14 +8,14 @@ MATCH void BMagic_RingBandWait(void) {
     delay                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = delay;
     if (delay == 0) {
-        src                             = BATTLE_ACTIVE_WORK;
-        work                            = SELF(PartyMember);
-        work->pos.x                     = src->pos.x;
-        work->pos.y                     = src->pos.y;
-        work->pos.z                     = src->pos.z;
-        work->unk_09                    = BMAGIC_RING_BAND_RADIUS;
-        SELF(PartyMember)->timer        = 0;
-        SELF(PartyMember)->param.unk_0B = 0;
-        SELF(PartyMember)->header.mode  = SELF(PartyMember)->header.mode + 1;
+        src                            = BATTLE_ACTIVE_WORK;
+        work                           = SELF(PartyMember);
+        work->pos.x                    = src->pos.x;
+        work->pos.y                    = src->pos.y;
+        work->pos.z                    = src->pos.z;
+        work->unk_09                   = BMAGIC_RING_BAND_RADIUS;
+        SELF(PartyMember)->timer       = 0;
+        SELF(PartyMember)->param.tick  = 0;
+        SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
     }
 }

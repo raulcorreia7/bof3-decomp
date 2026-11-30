@@ -104,7 +104,7 @@ MATCH void Menu_PartySwapOpenInit(void) {
     D_80148659 = 0;
     D_80148654 = 3;
     D_80148652 += 1;
-    UI_ModeSet(2U);
+    UI_ModeSet(UI_MODE_FAST_FADE_OUT);
 }
 
 /* File-local declaration. */

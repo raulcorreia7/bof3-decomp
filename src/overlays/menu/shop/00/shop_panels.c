@@ -377,8 +377,8 @@ MATCH void func_801E37F4(MenuPanelTask* task) {
     s16   offset;
 
     discount = task->flags;
-    category = task->v.addr.unk_0A;
-    item_id  = task->v.addr.unk_0B;
+    category = task->v.sale.category;
+    item_id  = task->v.sale.item_id;
     price    = Shop_GetSellPrice(category, item_id, discount);
     record   = Item_GetRecord(category, item_id);
     UI_WindowDraw((task->pos.vx + SHOP_DESC_SHADOW_OFFSET) & HALF_MASK, (task->pos.vy + SHOP_DESC_SHADOW_OFFSET) & HALF_MASK, SHOP_DESC_PANEL_WIDTH, SHOP_DESC_PANEL_HEIGHT, 0, g_WindowStyle);
@@ -387,9 +387,9 @@ MATCH void func_801E37F4(MenuPanelTask* task) {
     buffer = (char*)g_UITextFormatBuffer;
     TEXT_Format(buffer, D_801D0E88, price);
     UI_TextDrawGlyphString(task->pos.vx + SHOP_DESC_PRICE_X, task->pos.vy + SHOP_DESC_PRICE_Y, 0, buffer);
-    TEXT_Format(buffer, D_801D0E90, price * task->v.addr.unk_0C);
+    TEXT_Format(buffer, D_801D0E90, price * task->v.sale.count);
     UI_TextDrawGlyphString(task->pos.vx + SHOP_DESC_TOTAL_X, task->pos.vy + SHOP_DESC_LINE2_Y, 0, buffer);
-    TEXT_Format(buffer, D_801D0E98, task->v.addr.unk_0C);
+    TEXT_Format(buffer, D_801D0E98, task->v.sale.count);
     UI_TextDrawGlyphString(task->pos.vx + SHOP_DESC_QUANTITY_X, task->pos.vy + SHOP_DESC_LINE2_Y, 0, buffer);
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256) & HALF_MASK);
     for (i = 0; i < SHOP_DESC_BORDER_COLUMNS; i++) {
