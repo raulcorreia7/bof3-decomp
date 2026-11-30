@@ -2,7 +2,8 @@
 #include "shop_00.h"
 
 /* Draws the ability stock panel. */
-MATCH void func_801E112C(MenuPanelTask* task) {
+/* func_801E112C */
+MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
     u8       row_offset;
     u8       count;
     u8       offset;
@@ -69,7 +70,8 @@ MATCH void func_801E112C(MenuPanelTask* task) {
 }
 
 /* Draws the skill-ability list panel of one character. */
-MATCH void func_801E1710(MenuPanelTask* task) {
+/* func_801E1710 */
+MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
     Ability* ability;
     u8*      list;
     u8*      record;
@@ -205,7 +207,8 @@ MATCH void Menu_SortAbilityStockByCostAscending(void) {
     }
 }
 
-MATCH void func_801E1E80(s16 panel_x, s16 panel_y) {
+/* func_801E1E80 */
+MATCH void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y) {
     s16 x;
     s16 y;
     s16 base_x;

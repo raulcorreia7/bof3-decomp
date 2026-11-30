@@ -249,7 +249,7 @@ MATCH void func_801D78FC(void) {
                 return;
             }
             if (g_Abilities[ability_id].targeting_flags & ABILITY_TARGET_FLAG_ALL) {
-                result     = func_801E7D20(g_CharSlot[g_PartyFieldOrder[panel->unk_0A]], 0, Party_GetAbilities(panel->unk_0A, panel->unk_0B, 0)[panel->unk_0C], 0);
+                result     = Menu_Ability_Use(g_CharSlot[g_PartyFieldOrder[panel->unk_0A]], 0, Party_GetAbilities(panel->unk_0A, panel->unk_0B, 0)[panel->unk_0C], 0);
                 D_801ED654 = result;
                 if (result == 1 || result == 5) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));
@@ -348,8 +348,8 @@ MATCH void func_801D7E4C(void) {
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x30;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         /* D_8014857A stays its own symbol: a g_UIPanelTasks[16] view shifts the base registers */
-        result =
-            func_801E7D20(g_CharSlot[g_PartyFieldOrder[D_8014857A]], g_CharSlot[g_PartyFieldOrder[*sel]], Party_GetAbilities(D_8014857A, g_UIPanelTasks[16].unk_0B, 0)[g_UIPanelTasks[16].unk_0C], 0);
+        result     = Menu_Ability_Use(g_CharSlot[g_PartyFieldOrder[D_8014857A]], g_CharSlot[g_PartyFieldOrder[*sel]],
+                                      Party_GetAbilities(D_8014857A, g_UIPanelTasks[16].unk_0B, 0)[g_UIPanelTasks[16].unk_0C], 0);
         D_801ED654 = result;
         if (result == 1 || result == 5) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));

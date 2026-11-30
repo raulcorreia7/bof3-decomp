@@ -1,7 +1,8 @@
 /* The effect steps that follow the effect dispatch. */
 #include "battle_15.h"
 
-MATCH void func_800ADE6C(void) {
+/* func_800ADE6C */
+MATCH void Battle_CommandGridIconUpdate(void) {
     PartyMember* work;
     BattleSlot*  entries;
     BattleSlot*  entry;
@@ -38,20 +39,23 @@ MATCH void Battle_EndEffect_800ADF9C(void) {
     Effect_Reset();
 }
 
-MATCH void func_800ADFBC(void) {
+/* func_800ADFBC */
+MATCH void Battle_RunActionEffect(void) {
     if (g_Battle.flags & BATTLE_STATE_AP_PAID) {
         D_800B65FC[SELF(PartyMember)->slot].handler();
     }
 }
 
-MATCH void func_800AE014(void) {
-    Callback handlers[2] = {func_800AE06C, func_800AE09C};
+/* func_800AE014 */
+MATCH void Battle_UpdateDamageDelay(void) {
+    Callback handlers[2] = {Battle_DamageDelayStart, Battle_DamageDelayWait};
 
     handlers[SELF(Actor)->header.mode]();
 }
 
 /* Stores 60 in byte 9 and increments byte 1 of the scratchpad buffer at slots[0x11]. */
-MATCH void func_800AE06C(void) {
+/* func_800AE06C */
+MATCH void Battle_DamageDelayStart(void) {
     void** slots;
     void*  sp_ptr;
 
@@ -64,7 +68,8 @@ MATCH void func_800AE06C(void) {
 
 /* Main-executable battle-selection cell consumed by the countdown arm. */
 
-MATCH void func_800AE09C(void) {
+/* func_800AE09C */
+MATCH void Battle_DamageDelayWait(void) {
     u8 count;
 
     count = SELF(Actor)->timer;
@@ -77,7 +82,8 @@ MATCH void func_800AE09C(void) {
     }
 }
 
-MATCH void func_800AE108(s32 battler_index, s32 work_ptr) {
+/* func_800AE108 */
+MATCH void Battle_StartActionEffect(s32 battler_index, s32 work_ptr) {
     s32           linked_slot;
     s32           work_cell;
     s32           queued_slot;

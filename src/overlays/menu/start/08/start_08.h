@@ -490,7 +490,8 @@ bool        func_801B6470();
 void        Menu_StartStep0(void);
 /* func_801D1B24 */
 void        Menu_StartStep1(void);
-extern void func_801D1FDC(void);
+/* func_801D1FDC */
+extern void Menu_StartOpenCharacterPanels(void);
 s32         func_801D2190(void);
 void        func_801D21F4(void);
 /* func_801D2410 */
@@ -505,7 +506,8 @@ void        Menu_StartStep6Step2(void);
 void        Menu_StartStep6Step3(void);
 /* func_801D28C8 */
 void        Menu_StartStep6Step4(void);
-extern void func_801D2AC8(void);
+/* func_801D2AC8 */
+extern void Menu_StartOpenEquipmentPanel(void);
 /* func_801D2DAC */
 void        Menu_RunStartStep2(void);
 /* func_801D2DE8 */
@@ -548,10 +550,14 @@ void        Menu_StartSortStep6(void);
 extern void func_801D528C(void);
 /* func_801D52AC */
 void        Menu_StartStep4(void);
-void        func_801D6AC4(u8 character);
-void        func_801D6E6C(void);
-void        func_801D6FBC(void);
-bool        func_801D70EC(void);
+/* func_801D6AC4 */
+void        Menu_PreviewLightestEquipment(u8 character);
+/* func_801D6E6C */
+void        Menu_EquipApplyPreview(void);
+/* func_801D6FBC */
+void        Menu_EquipLoadPreview(void);
+/* func_801D70EC */
+bool        Menu_EquipClearSelectedSlot(void);
 /* func_801D7204 */
 void        Menu_StartStep3(void);
 /* Menu_StartSkillsListStep0 */
@@ -609,7 +615,8 @@ extern void Menu_DrawInventoryWindow(MenuPanelTask* task);
 extern void Menu_DrawAbilitiesPanel(MenuPanelTask* task);
 /* func_801E0A70 */
 extern void Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
-extern void func_801E14A8(s32 x, s32 y, u8 flags, u8 row, u8 active);
+/* func_801E14A8 */
+extern void Menu_DrawCardPanel(s32 x, s32 y, u8 flags, u8 row, u8 active);
 /* func_801E16BC */
 void        Menu_CampSubStep0(void);
 void        SAVE_DrawSlot(u8 index, s32 x, s32 y, SaveSlotRow* slot);
@@ -656,21 +663,35 @@ void        Menu_CampStep2Sub2(void);
 void        Menu_CampStep2Sub3(void);
 /* func_801E4ED4 */
 void        Menu_CampStep3(void);
-void        func_801E4F10(void);
-void        func_801E4F50(void);
-void        func_801E4FFC(void);
-void        func_801E5078(void);
-void        func_801E524C(void);
-void        func_801E5320(void);
-void        func_801E54A4(void);
-void        func_801E55B8(void);
-void        func_801E5674(void);
-void        func_801E5738(void);
+/* func_801E4F10 */
+void        Menu_LoadGameFadeIn(void);
+/* func_801E4F50 */
+void        Menu_LoadGameHeaderIn(void);
+/* func_801E4FFC */
+void        Menu_LoadGameShowChecking(void);
+/* func_801E5078 */
+void        Menu_LoadGameScanCards(void);
+/* func_801E524C */
+void        Menu_LoadGameCardPanelIn(void);
+/* func_801E5320 */
+void        Menu_LoadGameChooseCard(void);
+/* func_801E54A4 */
+void        Menu_LoadGameReadDirectory(void);
+/* func_801E55B8 */
+void        Menu_LoadGameCardPanelOut(void);
+/* func_801E5674 */
+void        Menu_LoadGameSlotsIn(void);
+/* func_801E5738 */
+void        Menu_LoadGameChooseSlot(void);
 void        SAVE_RunLoadVerify(void);
-void        func_801E5BCC(void);
-void        func_801E5C68(void);
-void        func_801E5E30(void);
-void        func_801E5F34(void);
+/* func_801E5BCC */
+void        Menu_LoadGameSlotsOut(void);
+/* func_801E5C68 */
+void        Menu_LoadGameReportStatus(void);
+/* func_801E5E30 */
+void        Menu_LoadGameShowMessage(void);
+/* func_801E5F34 */
+void        Menu_LoadGameFadeOut(void);
 void        SAVE_RunLoadRestore(void);
 void        Menu_ExitCamp(void);
 /* Menu_DrawCampMember */
@@ -678,10 +699,13 @@ extern void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y);
 extern void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y);
 /* func_801E6784 */
 extern s32  Menu_DrawNameEntryControls(u8 page, s32 x, s32 y);
-extern u8   func_801E715C(s32 range_low, s32 range_high, s32 draw_count);
+/* func_801E715C */
+extern u8   Menu_RollSum(s32 range_low, s32 range_high, s32 draw_count);
 extern void func_801E7210(u32 panel_index);
-s32         func_801E7D20(s32 character_index, s32 target_index, s32 ability_id, s32 use_battle_record);
-s32         func_801E8C9C(u8 save_slot, u8 item_id, u8 record_value);
+/* func_801E7D20 */
+s32         Menu_Ability_Use(s32 character_index, s32 target_index, s32 ability_id, s32 use_battle_record);
+/* func_801E8C9C */
+s32         Menu_Item_Use(u8 save_slot, u8 item_id, u8 record_value);
 /* func_801E8D58 */
 void        Menu_PanelIdle(void);
 /* func_801E8D60 */
@@ -832,7 +856,8 @@ void        UI_PanelSlideLeft_801EA9D4(void);
 extern void func_801EAA14(MenuPanelTask* task);
 /* func_801EAEC4 */
 void        Menu_StartPanelMode20(void);
-extern void func_801EAF98(MenuPanelTask* task);
+/* func_801EAF98 */
+extern void Menu_DrawGenePanel(MenuPanelTask* task);
 extern s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
 extern s32  func_801EFCA8(char* prefix, u8 length);
 
@@ -896,8 +921,10 @@ extern char            D_801D0F18[];
 extern char            D_801D0F1C[];
 extern char            D_801D0F24[];
 void                   Party_InitDefaults(void);
-void                   func_801D29A4(void);
-extern void            func_801D2C7C(void);
+/* func_801D29A4 */
+void                   Menu_StartOpenStatsPanels(void);
+/* func_801D2C7C */
+extern void            Menu_StartCardsHighlight(void);
 void                   func_801D2D74(void);
 void                   func_801D4884(void);
 void                   func_801D667C(void);
@@ -910,10 +937,12 @@ void                   Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y);
 void                   Menu_OpenPartyChange(u16 buttons);
 void                   Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u16 icon_clut, u8 icon_shade);
 void                   Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hide_changes, MenuPanelTask* task);
-extern void            func_801E30FC(u16 caption_x, u16 caption_y, s32 flags);
+/* func_801E30FC */
+extern void            Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags);
 void                   func_801E6D88(s32 prompt_x);
 void                   func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend);
-void                   func_801E7000(void);
+/* func_801E7000 */
+void                   Menu_DrawNameEntryScreen(void);
 /* Menu_ScanSaveCards */
 extern s32             Menu_ScanSaveCards(void);
 /* Menu_ClearSaveSlots */
@@ -1000,8 +1029,10 @@ void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 u8   Menu_SwapPartyMembers(void);
 /* Menu_DrawConfigLabels */
 void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s32 mode);
-void func_801E2D84(s16 x, s32 y);
-void func_801E2E90(s32 x, s32 y, s32 row_index);
+/* func_801E2D84 */
+void Menu_DrawButtonConfigWindow(s16 x, s32 y);
+/* func_801E2E90 */
+void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index);
 
 /* func_801E3E34 */
 void Menu_SetGlyphPage(u16 line_index);

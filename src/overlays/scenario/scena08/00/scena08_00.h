@@ -45,11 +45,16 @@ ASSERT_SIZE(Scena08Billboard, 0x28);
 
 extern void (*D_801FE8FC[])(FallingSpark* spark);
 
-void          func_801F7DE8(void);
-s32           func_801F7E14(void);
-void          func_801F8AE8(void);
-u8            func_801F8BF8(void);
-FallingSpark* func_801F8B14(void);
+/* func_801F7DE8 */
+void          Scene_BillboardsClear(void);
+/* func_801F7E14 */
+s32           Scene_BillboardsRun(void);
+/* func_801F8AE8 */
+void          Scene_SparkPoolClear(void);
+/* func_801F8BF8 */
+u8            Scene_SparksRun(void);
+/* func_801F8B14 */
+FallingSpark* Scene_SparkFindFree(void);
 void          Scene_InitSpark(FallingSpark* spark);
 void          func_801F81F4(u16 value);
 void          func_801F823C(s16 x, s16 y, s16 half_height, s16 half_width);
@@ -76,7 +81,8 @@ extern u8       D_801FEA7C[2];
 /* func_801FE800 */
 void Party_JoinRyuNinaReiAdult(void);
 
-void func_801F8964(FallingSpark* spark);
+/* func_801F8964 */
+void Scene_SparkDraw(FallingSpark* spark);
 /* func_801F8D98 */
 void Trail_Update(Trail* trail);
 

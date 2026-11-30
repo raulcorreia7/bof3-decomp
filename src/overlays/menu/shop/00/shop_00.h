@@ -681,8 +681,10 @@ void Menu_SkillInkSub3Step2(void);
 /* func_801E0F28 */
 void Menu_SkillInkStep4(void);
 void func_801E0F78(void);
-void func_801E112C(MenuPanelTask* task);
-void func_801E1710(MenuPanelTask* task);
+/* func_801E112C */
+void Shop_DrawAbilityStock(MenuPanelTask* task);
+/* func_801E1710 */
+void Shop_DrawSkillList(MenuPanelTask* task);
 /* func_801E1B80 */
 void Menu_RunAbilityStockSort(s32 cursor_row);
 void Menu_SwapBytes_801E1BB8(u8* first, u8* second);
@@ -692,7 +694,8 @@ void Menu_PackAbilityStock(void);
 void Menu_SortAbilityStockByCostDescending(void);
 /* func_801E1D84 */
 void Menu_SortAbilityStockByCostAscending(void);
-void func_801E1E80(s16 panel_x, s16 panel_y);
+/* func_801E1E80 */
+void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y);
 /* func_801E200C */
 void Shop_RunStep9(void);
 /* func_801E2048 */

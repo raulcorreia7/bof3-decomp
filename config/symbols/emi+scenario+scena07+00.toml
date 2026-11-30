@@ -8,10 +8,16 @@ jtbl_801F6D74 = { addr = 0x801F6D74, type = "Callback", source = "The switch tab
 Scene_DispatchEntity = { addr = 0x801F6DCC, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6DD4 = { addr = 0x801F6DD4, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_RunActorStep = { addr = 0x801F6E10, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_SparkEmitterInit = { addr = 0x801F6E54, type = "func", source = "runs the actor event callback and starts the 0x40 frame countdown" }
+Scene_SparkEmitterRun = { addr = 0x801F6E90, type = "func", source = "every 8th frame takes a free spark and starts it" }
+Scene_SparkEmitterEnd = { addr = 0x801F6F14, type = "func", source = "clears the actor once no spark is alive" }
 func_801F6F48 = { addr = 0x801F6F48, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorStep_801F700C = { addr = 0x801F700C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor = { addr = 0x801F73A4, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunActorStep_801F73C4 = { addr = 0x801F73C4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_EffectEmitterInit = { addr = 0x801F7408, type = "func", source = "puts the actor on the ground height and clears the effect rows" }
+Scene_EffectEmitterRun = { addr = 0x801F7480, type = "func", source = "spawns effect rows by the timer tables until the actor timer ends" }
+Scene_EffectEmitterEnd = { addr = 0x801F75C0, type = "func", source = "clears the actor once no effect row is active" }
 Scene_RunActorStep_801F75F4 = { addr = 0x801F75F4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorStep_801F786C = { addr = 0x801F786C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorStep_801F79EC = { addr = 0x801F79EC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
@@ -19,12 +25,23 @@ Scene_RunActorStep_801F7B9C = { addr = 0x801F7B9C, type = "func", source = "disp
 Scene_RunActorStep_801F7D28 = { addr = 0x801F7D28, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorStep_801F7E24 = { addr = 0x801F7E24, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor_801F81B4 = { addr = 0x801F81B4, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_SparkDraw = { addr = 0x801F81D4, type = "func", source = "draws one spark as a projected disc by its shade" }
+Scene_RunActorEvent = { addr = 0x801F8358, type = "func", source = "calls the event callback of the actor by callback_index" }
+Scene_SparkFindFree = { addr = 0x801F8394, type = "func", source = "returns the first inactive FallingSpark of 8 or NULL" }
 Scene_InitSpark = { addr = 0x801F83D0, type = "func", source = "Starts one spark at a random point near the actor position, falling from rest; one body shared by scena07, scena08 and area088." }
+Scene_SparkStart = { addr = 0x801F8478, type = "func", source = "sets a spark active with type 0, life 8, shade 0" }
+Scene_SparksRun = { addr = 0x801F85D8, type = "func", source = "runs every active spark step by type and reports whether any is alive" }
+Scene_SparkStepGlow = { addr = 0x801F86BC, type = "func", source = "brightens the shade for life frames, then advances the spark type" }
 Actor_Wait = { addr = 0x801F8730, type = "func", source = "Counts the actor wait byte down reloads it at zero and advances the handler index." }
+Scene_DrawScreenDarken = { addr = 0x801F8804, type = "func", source = "subtractive full-screen tile" }
 Trail_Update = { addr = 0x801F88B8, type = "func", source = "Pushes the task position onto a chain of 32 points, projects every point to the screen with its width, and sets each point's angle from the headings to its neighbours." }
 Trail_Draw = { addr = 0x801F8BE8, type = "func", source = "Draws the trail as a ribbon: a fan at each end and two shaded POLY_G4 quads between each pair of points that differ on screen; one body shared by scena07, scena08 and area088." }
 MATH_AverageAngle = { addr = 0x801F8F40, type = "func", source = "Averages two 12-bit angles along the shorter arc." }
 GFX_DrawFan = { addr = 0x801F8F90, type = "func", source = "Draws a fan of eight semi-transparent POLY_G3 triangles from a screen point, the centre corner shaded by the colour byte; one body shared by scena07, scena08 and area088" }
+Scene_EffectRowsClear = { addr = 0x801F9DA8, type = "func", source = "zeroes the active byte of the 64 effect rows" }
+Scene_EffectRowFindFree = { addr = 0x801F9DD4, type = "func", source = "returns the first unused 32-byte effect row" }
+Scene_EffectRowStart = { addr = 0x801F9E10, type = "func", source = "fills a free effect row" }
+Scene_EffectRowsRun = { addr = 0x801F9EFC, type = "func", source = "draws and steps every active effect row" }
 Scene_RunFrame = { addr = 0x801FA65C, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeEnterArea = { addr = 0x801FA6B4, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801FAA2C, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
@@ -35,6 +52,7 @@ Scene_Battle30Part2Run = { addr = 0x801FC1C4, type = "func", source = "scene mod
 Scene_DispatchActor = { addr = 0x801FD3BC, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_Scenario7TestStepTrigger = { addr = 0x801FD67C, type = "func", source = "Scenario 7's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Battle30Part1Begin = { addr = 0x801FD960, type = "func", source = "trigger that sets the scene mode to 4 at step 0" }
+Scene_PartyHasGarr = { addr = 0x801FDA34, type = "func", source = "returns 1 when a party member is Garr" }
 Scene_DispatchByPosition = { addr = 0x801FDA98, type = "func", source = "dispatches a scene handler by position index" }
 Scene_SetPartyRyuYoungNinaYoungMomo = { addr = 0x801FDB34, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Momo, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_SetPartyRyuYoungNinaYoungGarr = { addr = 0x801FDB80, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Garr, empties g_Game.party_size and joins the three in that order with Party_MemberJoin." }

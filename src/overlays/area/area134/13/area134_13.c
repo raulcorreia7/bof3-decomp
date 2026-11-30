@@ -580,7 +580,8 @@ MATCH void Area_RunMode_801F41D0(void) {
     SYS_DISPATCH_BYTE(D_801F581C, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F4214(void) {
+/* func_801F4214 */
+MATCH void Area_QuadEmitterInit(void) {
     s32 count;
 
     if (D_801F5818 == 0) {
@@ -593,21 +594,23 @@ MATCH void func_801F4214(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH void func_801F4288(void) {
+/* func_801F4288 */
+MATCH void Area_QuadEmitterRun(void) {
     u8 timer;
 
     if (!(SELF(Actor)->timer & 0x3)) {
-        func_801F48B0();
+        Area_QuadSpriteStart();
     }
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if (!(timer & BYTE_MASK)) {
         SELF(Actor)->header.mode += 1;
     }
-    func_801F49A0();
+    Area_QuadSpritesRun();
 }
 
-MATCH void func_801F4310(void) {
-    if (!(func_801F49A0() & BYTE_MASK)) {
+/* func_801F4310 */
+MATCH void Area_QuadEmitterEnd(void) {
+    if (!(Area_QuadSpritesRun() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
@@ -733,7 +736,8 @@ MATCH void Area_ClearActor_801F46CC(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F46EC(AreaQuadSprite* sprite) {
+/* func_801F46EC */
+MATCH void Area_QuadSpriteDraw(AreaQuadSprite* sprite) {
     DVECTOR   screen;
     u16       size[2];
     s32*      object;
@@ -764,7 +768,8 @@ MATCH void func_801F46EC(AreaQuadSprite* sprite) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-MATCH void func_801F48B0(void) {
+/* func_801F48B0 */
+MATCH void Area_QuadSpriteStart(void) {
     AreaQuadSprite* record;
 
     record = (AreaQuadSprite*)Area_FindFreeEffectRow();
@@ -802,7 +807,8 @@ MATCH u8* Area_FindFreeEffectRow(void) {
 #include "shared/Area_ClearWorkColumn.h"
 
 /* Steps the quad sprites whose owner byte is the acting row: grow, fade, shrink, then free. */
-MATCH s32 func_801F49A0(void) {
+/* func_801F49A0 */
+MATCH s32 Area_QuadSpritesRun(void) {
     MATRIX          matrix;
     AreaQuadSprite* work;
     u8              found;
@@ -852,7 +858,7 @@ MATCH s32 func_801F49A0(void) {
 
             work->unk_10 = Area_HeightSample(sample_x.fixed, sample_y.fixed) << 16;
         }
-        func_801F46EC(work);
+        Area_QuadSpriteDraw(work);
     next:
         work++;
         i++;

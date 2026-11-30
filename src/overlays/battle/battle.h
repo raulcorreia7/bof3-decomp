@@ -35,7 +35,7 @@
  * @source: wiki:data/battle#where-the-records-are. */
 
 /* Camera scroll step per direction: func_8009B488, func_8009B700, func_8009B794
- * and func_800A8678 add one entry to the x/y phase scroll words, indexed by
+ * and Battle_JumpAttackAscend add one entry to the x/y phase scroll words, indexed by
  * g_Battle.scroll_dir. */
 typedef Step2 BattleScrollDelta;
 
@@ -120,9 +120,9 @@ void              Battle_RunItemCommand(void);
 void              Battle_RunEscapeCommand(void);
 void              Battle_TriggerEnemyEvents(void);
 void              func_800A4688(void);
-void              func_800A8540(void);
+void              Battle_UpdateJumpAttack(void);
 void              func_800A8C60(void);
-void              func_800A8D80(void);
+void              Battle_UpdateAfterimage(void);
 u8                func_800A94A8(void);
 u8                Battle_PickRandomEnemySlot(void);
 s32               func_800A99AC(void);
@@ -133,7 +133,7 @@ void              Battle_PlayActionSound(void);
 void              func_800AD69C(void);
 void              func_800AD9CC(void);
 void              func_800ADCC4(void);
-void              func_800ADFBC(void);
+void              Battle_RunActionEffect(void);
 void              Battle_LoadSelectionEffect(s32);
 void              Battle_AllocActionEffect(u16, u32);
 void              func_800AE2D4(u32);

@@ -274,17 +274,24 @@ extern u32 g_BattleWorkCell;
 extern StepRoutines3         D_80096994;
 extern StepRoutines3         D_800969A0;
 extern StepRoutines3         D_800969AC;
-extern StepRoutines3         D_800969B8;
-extern ModeRoutines5         D_800969E4;
-extern StepRoutines3         D_800969F8;
+/* D_800969B8 */
+extern StepRoutines3         g_BattleCommandGridIconStepRoutines;
+/* D_800969E4 */
+extern ModeRoutines5         g_BattleChoicePanelModeRoutines;
+/* D_800969F8 */
+extern StepRoutines3         g_BattleApPanelStepRoutines;
 extern volatile u8           D_80096A04[4];
-extern StepRoutines3         D_80096A08;
-extern StepRoutines5         D_80096A14;
+/* D_80096A08 */
+extern StepRoutines3         g_BattleChoiceBoxesStepRoutines;
+/* D_80096A14 */
+extern StepRoutines5         g_BattleGeneListStepRoutines;
 /* Main-executable battle state consumed by target-local lifts. */
 extern char                  D_80096A28[];
 extern char                  D_80096A2C[];
-extern StepRoutines3         D_80096A34;
-extern StepRoutines3         D_80096A40;
+/* D_80096A34 */
+extern StepRoutines3         g_BattleCommandListStepRoutines;
+/* D_80096A40 */
+extern StepRoutines3         g_BattleCommandGridStepRoutines;
 extern char                  D_80096A54[];
 extern Callback              func_800B43B8[];
 extern Callback              D_800B43D4[17];
@@ -340,7 +347,8 @@ extern u8                    D_800B5008[21][8];
 extern u16                   D_800B51E8[4][2];
 extern u8                    D_800B70AC[];
 extern PartyMember           s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
-extern Callback              D_800B50B0[7];
+/* D_800B50B0 */
+extern Callback              g_BattleJumpAttackStepRoutines[7];
 extern Callback              D_800B50CC[2];
 extern Callback              D_800B50D4[];
 extern u8                    D_800B50DC[];
@@ -394,10 +402,14 @@ extern u8                    s_BattlePanelSelectedMarker[6];
 extern u8                    s_BattlePanelUnselectedMarker[6];
 /* D_800B6DDC */
 extern u8                    s_BattlePanelValueRun[42];
-extern Callback              D_800B6E08[6];
-extern Callback              D_800B6E20[5];
-extern Callback              D_800B6E34[3];
-extern Callback              D_800B6E40[4];
+/* D_800B6E08 */
+extern Callback              g_BattlePanelModeRoutines[6];
+/* D_800B6E20 */
+extern Callback              g_BattleInventoryPanelStepRoutines[5];
+/* D_800B6E34 */
+extern Callback              g_BattleAbilityListPanelStepRoutines[3];
+/* D_800B6E40 */
+extern Callback              g_BattleEquipComparePanelStepRoutines[4];
 extern Callback              D_800B6E50[];
 extern char*                 D_800B6EC4[];
 extern char*                 D_800B6ED4;
@@ -966,16 +978,26 @@ extern u8   func_800A805C(void);
 /* func_800A82A0 */
 extern bool Battle_HasGene(u8 selection_id);
 extern void Battle_SetGeneCount(void);
-void        func_800A83F8(void);
-void        func_800A8450(void);
-void        func_800A84FC(void);
-void        func_800A85A8(void);
-void        func_800A8610(void);
-void        func_800A8678(void);
-void        func_800A87D4(void);
-void        func_800A8A28(void);
-void        func_800A8B40(void);
-void        func_800A8BD0(void);
+/* func_800A83F8 */
+void        Battle_UpdateMemberActEffect(void);
+/* func_800A8450 */
+void        Battle_EffectActivateMember(void);
+/* func_800A84FC */
+void        Battle_EffectWaitPending(void);
+/* func_800A85A8 */
+void        Battle_JumpAttackTakeOff(void);
+/* func_800A8610 */
+void        Battle_JumpAttackWaitTakeOff(void);
+/* func_800A8678 */
+void        Battle_JumpAttackAscend(void);
+/* func_800A87D4 */
+void        Battle_JumpAttackStrike(void);
+/* func_800A8A28 */
+void        Battle_JumpAttackReturnStart(void);
+/* func_800A8B40 */
+void        Battle_JumpAttackReturnArc(void);
+/* func_800A8BD0 */
+void        Battle_JumpAttackEnd(void);
 void        func_800A8CC8(void);
 void        func_800A8D3C(void);
 /* func_800AA874 */
@@ -1012,40 +1034,67 @@ void        func_800ADB74(void);
 /* func_800ADCA4 */
 void        Battle_EndEffect_800ADCA4(void);
 void        func_800ADD44(void);
-void        func_800ADE6C(void);
+/* func_800ADE6C */
+void        Battle_CommandGridIconUpdate(void);
 /* func_800ADF9C */
 void        Battle_EndEffect_800ADF9C(void);
-void        func_800AE06C(void);
-void        func_800AE09C(void);
+/* func_800AE06C */
+void        Battle_DamageDelayStart(void);
+/* func_800AE09C */
+void        Battle_DamageDelayWait(void);
 void        func_800AE9C4(u8 texture_index);
-void        func_800B01F0(void);
-void        func_800B0250(void);
-void        func_800B0398(void);
-void        func_800B0410(void);
-void        func_800B0498(void);
-void        func_800B06F4(s16 x, s16 y, u8 width, u8 height);
-void        func_800B09CC(void);
-void        func_800B0A2C(void);
-void        func_800B0A54(void);
-void        func_800B0AB0(void);
+/* func_800B01F0 */
+void        Battle_RunApPanelStep(void);
+/* func_800B0250 */
+void        Battle_ApPanelOpen(void);
+/* func_800B0398 */
+void        Battle_ApPanelSlideIn(void);
+/* func_800B0410 */
+void        Battle_ApPanelSlideOut(void);
+/* func_800B0498 */
+void        Battle_DrawApPanel(void);
+/* func_800B06F4 */
+void        Battle_DrawPanelFrame(s16 x, s16 y, u8 width, u8 height);
+/* func_800B09CC */
+void        Battle_RunChoiceBoxesStep(void);
+/* func_800B0A2C */
+void        Battle_ChoiceBoxesOpen(void);
+/* func_800B0A54 */
+void        Battle_ChoiceBoxesSlideIn(void);
+/* func_800B0AB0 */
+void        Battle_ChoiceBoxesSlideOut(void);
 /* func_800B0B0C */
 void        Battle_DrawChoiceBoxes(s16 base_x, s16 base_y);
-void        func_800B0CE4(void);
-void        func_800B0D54(void);
-void        func_800B0E24(void);
-void        func_800B0E6C(void);
-void        func_800B0EC4(void);
-void        func_800B0F30(void);
+/* func_800B0CE4 */
+void        Battle_RunGeneListStep(void);
+/* func_800B0D54 */
+void        Battle_GeneListOpen(void);
+/* func_800B0E24 */
+void        Battle_GeneListSlideIn(void);
+/* func_800B0E6C */
+void        Battle_GeneListSlideOut(void);
+/* func_800B0EC4 */
+void        Battle_GeneListSlideLeft(void);
+/* func_800B0F30 */
+void        Battle_GeneListSlideRight(void);
 /* func_800B0F9C */
 extern void Battle_DrawGeneList(void);
-void        func_800B138C(void);
-void        func_800B13EC(void);
-void        func_800B14BC(void);
-void        func_800B1504(void);
-void        func_800B155C(void);
-void        func_800B15BC(void);
-void        func_800B1664(void);
-void        func_800B16D0(void);
+/* func_800B138C */
+void        Battle_RunCommandListStep(void);
+/* func_800B13EC */
+void        Battle_CommandListOpen(void);
+/* func_800B14BC */
+void        Battle_CommandListSlideIn(void);
+/* func_800B1504 */
+void        Battle_CommandListSlideOut(void);
+/* func_800B155C */
+void        Battle_RunCommandGridStep(void);
+/* func_800B15BC */
+void        Battle_CommandGridOpen(void);
+/* func_800B1664 */
+void        Battle_CommandGridSlideIn(void);
+/* func_800B16D0 */
+void        Battle_CommandGridSlideOut(void);
 /* func_800B1728 */
 extern void Battle_DrawCommandList(void);
 /* func_800B1A74 */
@@ -1056,14 +1105,18 @@ void        Battle_DoNothing_800B20CC(void);
 void        Battle_DrawInventoryPanel(void);
 /* func_800B2158 */
 void        Battle_PanelSlideLeft(void);
-void        func_800B2198(void);
-void        func_800B21D8(void);
+/* func_800B2198 */
+void        Battle_InventoryPanelSlideRight(void);
+/* func_800B21D8 */
+void        Battle_InventoryPanelSlideSettle(void);
 /* func_800B2258 */
 void        Battle_RunAbilityListPanel(void);
-void        func_800B22EC(void);
+/* func_800B22EC */
+void        Battle_AbilityListPanelSlideIn(void);
 /* func_800B232C */
 void        Battle_RunEquipComparePanel(void);
-void        func_800B2438(void);
+/* func_800B2438 */
+void        Battle_EquipComparePanelSlideIn(void);
 /* func_800B2478 */
 void        Battle_RunEquipChoicePanel(void);
 /* func_800B250C */
@@ -1300,7 +1353,7 @@ static inline void BattleRunHandlerQuad(s32 offset) {
     ModeRoutines4 handlers;
     PartyMember*  work;
 
-    handlers = *(ModeRoutines4*)((Callback*)&D_800969B8 + offset);
+    handlers = *(ModeRoutines4*)((Callback*)&g_BattleCommandGridIconStepRoutines + offset);
     handlers.modes[SELF(PartyMember)->header.mode]();
     work = SELF(PartyMember);
     if ((work->header.flags != 0u) && (work->header.mode != 0u)) {

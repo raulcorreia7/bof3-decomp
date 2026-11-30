@@ -85,7 +85,8 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
 #include "overlays/menu/shared/SAVE_DrawSlot.h"
 
 /* Draws the start-menu row and its two flag indicators. */
-MATCH void func_801E14A8(s32 x, s32 y, u8 flags, u8 row, u8 active) {
+/* func_801E14A8 */
+MATCH void Menu_DrawCardPanel(s32 x, s32 y, u8 flags, u8 row, u8 active) {
     u8  color;
     s32 col;
     u8* resource;

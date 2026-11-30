@@ -232,7 +232,7 @@ MATCH void Menu_StartStep0(void) {
         g_MenuStep.step     = 5;
         g_MenuStep.sub_step = 5;
     } else {
-        func_801D1FDC();
+        Menu_StartOpenCharacterPanels();
         g_MenuStep.sub_step = 0;
         g_MenuStep.step++;
     }
@@ -243,7 +243,8 @@ MATCH void Menu_StartStep1(void) {
     SYS_DISPATCH_BYTE(D_801EC380, g_MenuStep.sub_step);
 }
 
-MATCH void func_801D1B60(void) {
+/* func_801D1B60 */
+MATCH void Menu_StartChooseCampIcon(void) {
     u8*  saved_work;
     u8*  step;
     u16* counter;
@@ -334,7 +335,8 @@ MATCH void func_801D1B60(void) {
     }
 }
 
-MATCH void func_801D1F38(void) {
+/* func_801D1F38 */
+MATCH void Menu_StartEnterCommand(void) {
     u8* timer;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -352,7 +354,8 @@ MATCH void func_801D1FB4(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
 
-MATCH void func_801D1FDC(void) {
+/* func_801D1FDC */
+MATCH void Menu_StartOpenCharacterPanels(void) {
     s32            i;
     u8             count;
     u32            index;
@@ -489,7 +492,7 @@ MATCH void Menu_RunStartStep6(void) {
 MATCH void Menu_StartStep6Step0(void) {
     EXTERN_PARTY_CURSOR_U8;
     Menu_DrawClutStrip(g_WindowClut);
-    func_801D29A4();
+    Menu_StartOpenStatsPanels();
     D_80148656 = 0;
     D_80148654 = 8;
     D_80148651 += 1;
@@ -558,7 +561,7 @@ MATCH void Menu_StartStep6Step2(void) {
     if (pad_buttons & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-        func_801D2AC8();
+        Menu_StartOpenEquipmentPanel();
         g_UIPanelTasks[19].active = 0;
         D_80148654                = 8;
         D_80148651 += 1;
@@ -597,7 +600,7 @@ MATCH void Menu_StartStep6Step3(void) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-            func_801D2C7C();
+            Menu_StartCardsHighlight();
             D_80148654 = 8;
             D_80148651 -= 2;
         }
@@ -634,7 +637,8 @@ MATCH void Menu_StartStep6Step4(void) {
     }
 }
 
-MATCH void func_801D29A4(void) {
+/* func_801D29A4 */
+MATCH void Menu_StartOpenStatsPanels(void) {
     s32            i;
     u8             count;
     u32            index;
@@ -673,7 +677,8 @@ MATCH void func_801D29A4(void) {
     panel->unk_0B = 1;
 }
 
-MATCH void func_801D2AC8(void) {
+/* func_801D2AC8 */
+MATCH void Menu_StartOpenEquipmentPanel(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8  i;
     s8* panel;

@@ -744,7 +744,7 @@ MATCH void func_801EAA14(MenuPanelTask* task) {
 /* func_801EAEC4 */
 MATCH void Menu_StartPanelMode20(void) {
     g_MenuStartPanel20StepRoutines[g_UIPanelCurrent->state]();
-    func_801EAF98(g_UIPanelCurrent);
+    Menu_DrawGenePanel(g_UIPanelCurrent);
 }
 
 /* func_801EAF18 */
@@ -760,8 +760,9 @@ MATCH void UI_PanelSlideLeft_801EAF58(void) {
 }
 
 /* Draws the inventory panel of the character menu. */
+/* func_801EAF98 */
 #ifdef NON_MATCHING
-NON_MATCHING void func_801EAF98(MenuPanelTask* task) {
+NON_MATCHING void Menu_DrawGenePanel(MenuPanelTask* task) {
     u8   scroll_y;
     u8   scroll_rows;
     u8   first;
@@ -833,5 +834,5 @@ NON_MATCHING void func_801EAF98(MenuPanelTask* task) {
     UI_ListDrawScrollbar(D_801ED878, task->unk_0A, ((u16)task->pos.vx + 0x90), ((u16)task->pos.vy + 0x18), 9, 0x12, 0x74);
 }
 #else
-INCLUDE_ASM(func_801EAF98);
+INCLUDE_ASM(Menu_DrawGenePanel);
 #endif

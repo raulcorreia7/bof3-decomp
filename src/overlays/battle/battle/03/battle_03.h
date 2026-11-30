@@ -395,7 +395,7 @@ s32                func_800ABBA4(void);
 /* func_800AC964 */
 void               Battle_PlaceEnemyPanels(void);
 void               func_800AD074(u8 bit_index);
-s32                func_800AE108(u8 battler_index, s32 work_ptr);
+s32                Battle_StartActionEffect(u8 battler_index, s32 work_ptr);
 /* func_800AE1F8 */
 /* defined by the battle/battle/15 chain */
 extern s32         D_80145FB4;
@@ -680,7 +680,8 @@ void               func_801DDB7C(void);
 /* func_801DDCB4 */
 u8                 Battle_RollStatusRecovery(u32 battler_index);
 u8                 func_801DDE7C(u32 counter_index, u32 packed_value);
-void               func_801DE1D4(void);
+/* func_801DE1D4 */
+void               Battle_StartBattlerGhosts(void);
 /* func_801DE43C */
 void               Battle_UpdateEvents(void);
 /* func_801DE60C */

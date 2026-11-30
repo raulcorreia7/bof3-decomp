@@ -12,13 +12,19 @@ Area_ClearActor_801F3D68 = { addr = 0x801F3D68, type = "func", source = "same bo
 Area_DispatchMode = { addr = 0x801F3E0C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearActor_801F41B0 = { addr = 0x801F41B0, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_RunMode_801F41D0 = { addr = 0x801F41D0, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_QuadEmitterInit = { addr = 0x801F4214, type = "func", source = "clears the work column on first use, sets timer 128 and counts the emitter" }
+Area_QuadEmitterRun = { addr = 0x801F4288, type = "func", source = "every 4th frame starts a quad sprite until the timer ends" }
+Area_QuadEmitterEnd = { addr = 0x801F4310, type = "func", source = "clears the actor once no quad sprite is left" }
 Area_RunMode_801F4344 = { addr = 0x801F4344, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ClearActor_801F453C = { addr = 0x801F453C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_RunMode_801F455C = { addr = 0x801F455C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ClearActor_801F46AC = { addr = 0x801F46AC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ClearActor_801F46CC = { addr = 0x801F46CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_QuadSpriteDraw = { addr = 0x801F46EC, type = "func", source = "projects one quad sprite and draws it as a semi-transparent POLY_FT4" }
+Area_QuadSpriteStart = { addr = 0x801F48B0, type = "func", source = "takes a free effect row and fills it as a quad sprite" }
 Area_FindFreeEffectRow = { addr = 0x801F4938, type = "func", source = "first work row whose in-use byte is zero" }
 Area_ClearWorkColumn = { addr = 0x801F4974, type = "func", source = "Zeroes byte 0 of each of the 0x80 work rows, 0x14 bytes apart." }
+Area_QuadSpritesRun = { addr = 0x801F49A0, type = "func", source = "draws and steps every quad sprite of this emitter and reports whether any is alive" }
 Area_AddCameraOffsetX2 = { addr = 0x801F5194, type = "func", source = "Adds 2 to g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SubCameraOffsetX2 = { addr = 0x801F51BC, type = "func", source = "Subtracts 2 from g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetX = { addr = 0x801F51E4, type = "func", source = "Zeroes g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
