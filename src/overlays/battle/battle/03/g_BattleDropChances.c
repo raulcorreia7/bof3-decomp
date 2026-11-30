@@ -24,18 +24,18 @@ BattleEffectModeRoutines g_BattleEffectModeRoutines = {
  * slot's effect_type (+0x05) here; 19 handlers, indices 0..0x12. */
 /* D_801D0CD0 */
 BattleBattlerEffectStepRoutines g_BattleBattlerEffectStepRoutines = {
-    (Callback)func_801E5AEC,
+    (Callback)Battle_DoNothing_801E5AEC,
     (Callback)Battle_UpdateDamageNumber,
     (Callback)Battle_UpdateScreenFlash,
     (Callback)Battle_UpdatePoseActor,
     (Callback)Battle_UpdateScreenFade,
-    (Callback)func_801E6AA0,
+    (Callback)Battle_DispatchScreenEffectMode,
     (Callback)Battle_UpdateAilmentActor,
     (Callback)Battle_UpdateBattlerGhost,
     (Callback)func_800C2FF4,
     (Callback)func_800AD26C,
     (Callback)func_800AD69C,
-    (Callback)func_801E74B8,
+    (Callback)Battle_DispatchAilmentMode,
     (Callback)Battle_UpdateFormChange,
     (Callback)func_800AD9CC,
     (Callback)func_800ADCC4,
@@ -49,7 +49,7 @@ BattleBattlerEffectStepRoutines g_BattleBattlerEffectStepRoutines = {
  * slot's effect_type (+0x05) here; 110 handlers; BMagicEffectType names the used indices. */
 /* D_801D0D1C */
 BattleMagicEffectStepRoutines g_BattleMagicEffectStepRoutines = {
-    (Callback)func_801E5AEC,
+    (Callback)Battle_DoNothing_801E5AEC,
     (Callback)func_801EF2CC,
     (Callback)func_800AE788,
     (Callback)func_801EF75C,
@@ -165,8 +165,14 @@ BattleMagicEffectStepRoutines g_BattleMagicEffectStepRoutines = {
  * slot's effect_type (+0x05) here; eight handlers. */
 /* D_801D0ED4 */
 BattleBossEffectStepRoutines g_BattleBossEffectStepRoutines = {
-    (Callback)func_801E5AEC, (Callback)func_801EEE64, (Callback)func_800C1BEC, (Callback)func_800C1EA0,
-    (Callback)func_800C1D54, (Callback)func_800C26D4, (Callback)func_800C1E2C, (Callback)func_800C1AA8,
+    (Callback)Battle_DoNothing_801E5AEC,
+    (Callback)func_801EEE64,
+    (Callback)func_800C1BEC,
+    (Callback)func_800C1EA0,
+    (Callback)func_800C1D54,
+    (Callback)func_800C26D4,
+    (Callback)func_800C1E2C,
+    (Callback)func_800C1AA8,
 };
 
 /* 0x801D0EF4 */

@@ -185,7 +185,8 @@ MATCH void func_8009DAB4(void) {
  * declares it volatile, whose byte load cannot feed the index arithmetic
  * without an extra mask. */
 
-MATCH void func_8009DBA4(void) {
+/* func_8009DBA4 */
+MATCH void Battle_CastThunderStrike(void) {
     u32 index;
     u16 base;
     s16 value;
@@ -203,7 +204,8 @@ MATCH void func_8009DBA4(void) {
     }
 }
 
-MATCH void func_8009DC6C(void) {
+/* func_8009DC6C */
+MATCH void Battle_CastBoneDart(void) {
     BattleApplyHalfDamage(0x20);
 }
 
@@ -228,7 +230,8 @@ MATCH void Battle_CurePoison(void) {
     Battle_MarkDamageApplied();
 }
 
-MATCH void func_8009DD50(void) {
+/* func_8009DD50 */
+MATCH void Battle_CastWhelpBreath(void) {
     s16              value;
     BattlePanelTask* panel;
 
@@ -355,7 +358,8 @@ MATCH void Battle_ReviveOneHP(void) {
     }
 }
 
-MATCH void func_8009E184(void) {
+/* func_8009E184 */
+MATCH void Battle_CastChlorine(void) {
     BattleApplyHalfDamage(0x80);
 }
 

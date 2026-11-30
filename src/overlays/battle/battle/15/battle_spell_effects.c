@@ -1,7 +1,8 @@
 /* The spell effects: the casts, the fixed damage and heal effects. */
 #include "battle_15.h"
 
-MATCH void func_8009EA30(void) {
+/* func_8009EA30 */
+MATCH void Battle_CastBlind(void) {
     BattleApplyHalfDamage(0x8);
 }
 
@@ -11,7 +12,8 @@ MATCH void func_8009EA8C(void) {
     g_Battle.target_record->hp_change = new_var;
 }
 
-MATCH void func_8009EACC(void) {
+/* func_8009EACC */
+MATCH void Battle_CastSnap(void) {
     volatile u16* flags;
     s16           result;
     u32           new_var;
@@ -26,7 +28,8 @@ MATCH void func_8009EACC(void) {
     g_Battle.target_record->hp_change = (result >> 1) + 1;
 }
 
-MATCH void func_8009EB28(void) {
+/* func_8009EB28 */
+MATCH void Battle_CastAirRaid(void) {
     volatile u16* flagp;
     volatile u8*  battlerp;
     volatile u16* scaledp;
@@ -104,7 +107,8 @@ MATCH void func_8009EC48(void) {
     ENEMY_COMBATANT(slot).status |= saved;
 }
 
-MATCH void func_8009EDB4(void) {
+/* func_8009EDB4 */
+MATCH void Battle_CastCharge(void) {
     volatile u16* flags;
     u16           flag_value;
     u32           action;
@@ -146,7 +150,8 @@ MATCH void func_8009EDB4(void) {
     g_Battle.target_record->hp_change = result;
 }
 
-MATCH void func_8009EECC(void) {
+/* func_8009EECC */
+MATCH void Battle_CastChill(void) {
     g_Battle.target_record->hp_change = Battle_RollActionDamage(g_Battle.active_battler, g_Battle.target, 0x14, 0);
 }
 
@@ -209,7 +214,8 @@ MATCH void func_8009EFB8(void) {
  * 0xFFFF materialization out of the load-delay path, so it lands in the jal
  * delay slot as retail has it.
  */
-MATCH void func_8009F010(void) {
+/* func_8009F010 */
+MATCH void Battle_CastMindSword(void) {
     /* FAKE: retail keeps the enemy row index in v0. */
     FAKE_REG(s32, enemy_index, "v0");
     u8  index;
@@ -234,7 +240,8 @@ MATCH void func_8009F010(void) {
     g_Battle.target_record->hp_change = selection;
 }
 
-MATCH void func_8009F0A4(void) {
+/* func_8009F0A4 */
+MATCH void Battle_CastFlyingKick(void) {
     volatile u16* flags;
     u16           flag_value;
     u32           action;
@@ -283,7 +290,8 @@ MATCH void func_8009F0A4(void) {
  * type-0x20 materialization out of the load-delay path, so it lands in the jal
  * delay slot as retail has it.
  */
-MATCH void func_8009F1BC(void) {
+/* func_8009F1BC */
+MATCH void Battle_CastAura(void) {
     u8  battler;
     u16 value;
     u8  battler_index;
@@ -426,7 +434,8 @@ MATCH void Battle_CastJolt(void) {
     Battle_ApplyAbilityDamage();
 }
 
-MATCH void func_8009F644(void) {
+/* func_8009F644 */
+MATCH void Battle_CastHeal(void) {
     g_Battle.action_type = BATTLE_ACTION_ABILITY;
     g_Battle.action_id   = ABILITY_HEAL;
     Battle_ApplyHeal();
@@ -446,7 +455,8 @@ MATCH void Battle_CastBarrier(void) {
     Battle_HalveDamage();
 }
 
-MATCH void func_8009F6EC(void) {
+/* func_8009F6EC */
+MATCH void Battle_CastBonebreak(void) {
     volatile u16* flags;
     s16           result;
     u16           flag_value;
@@ -493,7 +503,8 @@ MATCH void Battle_InflictParalysis(void) {
     Battle_InflictStatus(0x4);
 }
 
-MATCH void func_8009F884(void) {
+/* func_8009F884 */
+MATCH void Battle_CastFrostStrike(void) {
     u8  mode;
     u16 base;
     u16 flags;
@@ -530,12 +541,14 @@ MATCH void Battle_InflictPoison(void) {
     Battle_InflictStatus(0x80);
 }
 
-MATCH void func_8009F9B8(void) {
+/* func_8009F9B8 */
+MATCH void Battle_CastHowling(void) {
     Battle_MarkDamageApplied();
     Battle_TryAddStatus(0x20);
 }
 
-MATCH void func_8009F9E0(void) {
+/* func_8009F9E0 */
+MATCH void Battle_CastRest(void) {
     BattleTurn* ptr;
 
     g_Battle.target_record->target_flags |= BATTLE_HIT_AP;
@@ -569,7 +582,8 @@ MATCH void func_8009FA20(void) {
     g_Battle.target_record->hp_change = res;
 }
 
-MATCH void func_8009FAE4(void) {
+/* func_8009FAE4 */
+MATCH void Battle_CastInfluence(void) {
     volatile u16* flags;
     u16           value;
     u8            a;
@@ -586,7 +600,8 @@ MATCH void func_8009FAE4(void) {
 }
 
 /* Rebuilds the target's stats, then refreshes every party member's equipment, stats and battle scaling. */
-MATCH void func_8009FB38(void) {
+/* func_8009FB38 */
+MATCH void Battle_CastWeretiger(void) {
     Character* chr;
     u8*        dst;
     u8*        count;
@@ -639,7 +654,8 @@ MATCH void func_8009FB38(void) {
     }
 }
 
-MATCH void func_8009FE10(void) {
+/* func_8009FE10 */
+MATCH void Battle_CastSnooze(void) {
     Battle_AddStatus(g_Battle.target, 0x40);
     g_Battle.target_record->target_flags |= BATTLE_HIT_AP;
     g_Battle.target_record->hp_change = -0x14;
@@ -677,7 +693,8 @@ MATCH void func_8009FED0(void) {
     g_Battle.target_record->ap_change    = -0x28;
 }
 
-MATCH void func_8009FEF4(void) {
+/* func_8009FEF4 */
+MATCH void Battle_UseAngler(void) {
     BattleTurn* record;
     s16         value;
 
@@ -708,5 +725,6 @@ MATCH void Battle_Heal5HP(void) {
     g_Battle.target_record->hp_change = -5;
 }
 
-MATCH void func_8009FFF8(void) {
+/* func_8009FFF8 */
+MATCH void Battle_DoNothing(void) {
 }

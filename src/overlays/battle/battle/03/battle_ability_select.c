@@ -78,7 +78,8 @@ MATCH void Battle_SelectAbility(void) {
  * 0-2, enemy records for 3+) and copies its position words into the 0x80146386
  * pair.
  */
-MATCH void func_801D3624(void) {
+/* func_801D3624 */
+MATCH void Battle_TurnsStep1Sub4Ui1(void) {
     u16* setup_flags;
     /* FAKE: allocator tie, record pointer in a1. */
     FAKE_REG(PartyMember*, work, "a1");
@@ -185,7 +186,8 @@ MATCH u8 Battle_PickTarget(void) {
 /* once the overlay loader is ready, starts the selection sound from the pending slot's type byte and the
  * panel record, arms the panel state bytes and clears the scene stage counter.
  */
-MATCH void func_801D39BC(void) {
+/* func_801D39BC */
+MATCH void Battle_TurnsStep1Sub4Ui2(void) {
     if (EMI_IsReady() != 0) {
         func_800AE108(g_Battle.action->unk_02, g_BattleActiveActor);
         g_Battle.phase.mode     = BATTLE_MODE_TURNS;
@@ -195,14 +197,16 @@ MATCH void func_801D39BC(void) {
     }
 }
 
-MATCH void func_801D3A28(void) {
+/* func_801D3A28 */
+MATCH void Battle_RunTurnsStep1Sub5(void) {
     D_801EAC98[g_Battle.ui_step]();
 }
 
 /* arms the queued selection from the pending slot: when already resolved it seeds the active battler's work
  * record and advances the panel state, otherwise it resolves the selection resource and queues the 30-frame event.
  */
-MATCH void func_801D3A64(void) {
+/* func_801D3A64 */
+MATCH void Battle_TurnsStep1Sub5Ui0(void) {
     u16 packed;
 
     g_Battle.action_id = g_Battle.action->unk_02;
@@ -224,7 +228,8 @@ MATCH void func_801D3A64(void) {
     g_Battle.ui_step += 1;
 }
 
-MATCH void func_801D3BB4(void) {
+/* func_801D3BB4 */
+MATCH void Battle_TurnsStep1Sub5Ui1(void) {
     g_BattleActiveActor->header.mode = 0xC;
     Battle_SetSlotPending(g_Battle.active_battler);
     func_800AE2D4(g_Battle.action->unk_02);
@@ -234,7 +239,8 @@ MATCH void func_801D3BB4(void) {
 /* once the overlay loader is ready, starts the selection sound from the pending slot's 16-bit value and the
  * panel record, arms the panel state bytes and clears the scene stage counter.
  */
-MATCH void func_801D3C1C(void) {
+/* func_801D3C1C */
+MATCH void Battle_TurnsStep1Sub5Ui2(void) {
     if (EMI_IsReady() != 0) {
         Battle_AllocActionEffect(g_Battle.action->unk_02, g_BattleActiveActor);
         g_Battle.phase.mode     = BATTLE_MODE_TURNS;
@@ -244,7 +250,8 @@ MATCH void func_801D3C1C(void) {
     }
 }
 
-MATCH void func_801D3C88(void) {
+/* func_801D3C88 */
+MATCH void Battle_RunTurnsStep2(void) {
     D_801EACA4[g_Battle.phase.sub_step]();
 }
 
@@ -252,7 +259,8 @@ MATCH void func_801D3C88(void) {
  * slot that is still claimed, then arms the escape timer while nothing else
  * holds the phase.
  */
-MATCH void func_801D3CC4(void) {
+/* func_801D3CC4 */
+MATCH void Battle_TurnsStep2Sub0(void) {
     u8 i;
 
     for (i = 0; (i & BYTE_MASK) < BATTLE_PARTY_CHARACTERS_COUNT; i += 1) {
@@ -278,7 +286,8 @@ MATCH void func_801D3CC4(void) {
     }
 }
 
-MATCH void func_801D3E80(void) {
+/* func_801D3E80 */
+MATCH void Battle_TurnsStep2Sub1(void) {
     s32 voice;
     u16 selection;
     u32 entry_index;

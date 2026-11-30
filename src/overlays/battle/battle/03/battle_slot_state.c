@@ -49,7 +49,8 @@ MATCH s16 Battle_ScaleStat(s32 stat, s32 percent) {
     return value;
 }
 
-MATCH s16 func_801DE0F8(s32 base, s32 percent) {
+/* func_801DE0F8 */
+MATCH s16 Battle_ScaleByPercent(s32 base, s32 percent) {
     s32 value;
 
     value = (base * percent) / 100;

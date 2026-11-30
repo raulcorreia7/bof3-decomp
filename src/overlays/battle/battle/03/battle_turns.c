@@ -9,7 +9,8 @@ MATCH void Battle_UpdateTurnSetup(void) {
     D_801EAC04[g_Battle.phase.step]();
 }
 
-MATCH void func_801D277C(void) {
+/* func_801D277C */
+MATCH void Battle_TurnSetupStep0(void) {
     u32  index;
     u8   slot;
     u16  rank;
@@ -52,7 +53,8 @@ MATCH void func_801D277C(void) {
     g_Battle.phase.step += 1;
 }
 
-MATCH void func_801D28E8(void) {
+/* func_801D28E8 */
+MATCH void Battle_TurnSetupStep1(void) {
     u8 i;
 
     if (D_801EC2E4 == 0) {
@@ -74,7 +76,8 @@ MATCH void func_801D28E8(void) {
     }
 }
 
-MATCH void func_801D2A24(void) {
+/* func_801D2A24 */
+MATCH void Battle_TurnSetupStep2(void) {
     u16 count;
 
     if (EMI_IsReady() != 0) {
@@ -99,7 +102,8 @@ MATCH void Battle_UpdateTurns(void) {
     }
 }
 
-MATCH void func_801D2B1C(void) {
+/* func_801D2B1C */
+MATCH void Battle_RunTurnsStep0(void) {
     D_801EAC24[g_Battle.phase.sub_step]();
 }
 
@@ -117,8 +121,9 @@ MATCH void func_801D2B1C(void) {
 /* Advances the battle actor: takes the next actor from the turn table, writes the panel rows of
  * the actor and of its target, and copies the actor's stats into the damage-calculation pair.
  */
+/* func_801D2B58 */
 #ifdef NON_MATCHING
-NON_MATCHING void func_801D2B58(void) {
+NON_MATCHING void Battle_TurnsStep0Sub0(void) {
     PartyMember*  actor;
     BattleAction* action;
     u8            id;
@@ -200,10 +205,11 @@ NON_MATCHING void func_801D2B58(void) {
     g_Battle.phase.step = 0;
 }
 #else
-INCLUDE_ASM(func_801D2B58);
+INCLUDE_ASM(Battle_TurnsStep0Sub0);
 #endif
 
-MATCH void func_801D2FC0(void) {
+/* func_801D2FC0 */
+MATCH void Battle_TurnsStep0Sub1(void) {
     if (BATTLE_IS_SCRIPTED()) {
         g_Battle.boss_event_hook(BOSS_EVENT_ACTION_START);
     }
@@ -211,11 +217,13 @@ MATCH void func_801D2FC0(void) {
     g_Battle.phase.sub_step = g_Battle.action_type;
 }
 
-MATCH void func_801D3014(void) {
+/* func_801D3014 */
+MATCH void Battle_RunTurnsStep1(void) {
     D_801EAC2C[g_Battle.phase.sub_step]();
 }
 
-MATCH void func_801D3050(void) {
+/* func_801D3050 */
+MATCH void Battle_TurnsStep1Sub0(void) {
     volatile u8* battler;
     u8           i;
 
@@ -241,7 +249,8 @@ MATCH void func_801D3050(void) {
     g_Battle.phase.sub_step = 0;
 }
 
-MATCH void func_801D3168(void) {
+/* func_801D3168 */
+MATCH void Battle_TurnsStep1Sub1(void) {
     Battle_SetSlotPending(g_Battle.active_battler);
     g_BattleActiveActor->header.mode = 4;
     g_Battle.phase.mode              = BATTLE_MODE_TURNS;
@@ -249,11 +258,13 @@ MATCH void func_801D3168(void) {
     g_Battle.phase.sub_step          = 0;
 }
 
-MATCH void func_801D31C0(void) {
+/* func_801D31C0 */
+MATCH void Battle_RunTurnsStep1Sub3(void) {
     D_801EAC44[g_Battle.ui_step]();
 }
 
-MATCH void func_801D31FC(void) {
+/* func_801D31FC */
+MATCH void Battle_TurnsStep1Sub3Ui0(void) {
     func_801D4850();
     Battle_QueueEvent(1, 0, 0, 30, D_801EB082);
     g_BattleMessageState = 1;
@@ -262,7 +273,8 @@ MATCH void func_801D31FC(void) {
     g_Battle.ui_step += 1;
 }
 
-MATCH void func_801D3280(void) {
+/* func_801D3280 */
+MATCH void Battle_TurnsStep1Sub3Ui1(void) {
     if (D_801463C2 == 0) {
         g_Battle.phase.step     = 3;
         g_Battle.phase.sub_step = 0;
@@ -271,6 +283,7 @@ MATCH void func_801D3280(void) {
     }
 }
 
-MATCH void func_801D32C8(void) {
+/* func_801D32C8 */
+MATCH void Battle_RunTurnsStep1Sub4(void) {
     D_801EAC4C[g_Battle.ui_step]();
 }

@@ -208,7 +208,8 @@ MATCH void Battle_CopyBattlerGhost(void) {
     }
 }
 
-MATCH void func_801E74B8(void) {
+/* func_801E74B8 */
+MATCH void Battle_DispatchAilmentMode(void) {
     StepRoutines5 handlers;
 
     handlers = D_801D0F58;
@@ -264,7 +265,7 @@ MATCH void func_801E7634(void) {
         Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
         GFX_PaletteUploadRows();
         g_Game.current->u.turn.action_flags.value &= ~BATTLER_ACTION_DRAGON_FORM_QUEUED;
-        func_801E0B64();
+        Battle_RebuildPartyStats();
         SELF_SET(saved);
         saved->header.mode++;
     }

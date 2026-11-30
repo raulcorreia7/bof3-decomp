@@ -124,14 +124,6 @@ CI has no disc and runs no byte check: the local `check` on every touched image 
 `meson test -C build/meson` runs the Python tool tests (needs `tools/setup.sh --dev`). To start over,
 delete `build/meson` and run `meson setup build/meson`; the extracted disc stays in `build/disc`.
 
-| Tool                                | Does                                                                                 |
-| ----------------------------------- | ------------------------------------------------------------------------------------ |
-| `bin/rz <target> [query...]`        | Open or query the rizin project for one image ([rizin](#rizin)).                     |
-| `bin/coddog <verb> ...`             | Twin search ([coddog](#coddog)).                                                     |
-| `tools/permuter_import.py <file.c>` | Import one unit into the permuter ([permuter](#permuter)).                           |
-| `tools/match.sh <target> <func>`    | Build one unit's object and compare the function with retail ([match.sh](#matchsh)). |
-| `tools/<name>.py`                   | Find type loss, rename and scan ([tools](../tools/README.md)).                       |
-
 ### match.sh
 
 `tools/match.sh exe/slus_004_22 Actor_ApplyVelocity` (or `exe/slus_004_22@0x8015C9CC`) answers
@@ -192,7 +184,6 @@ how each is made. `meson.build` turns that into one Ninja edge per object, link 
   No tracked path contains `+`; the split rejects one that does.
 - `tools/cc.py` is the compile wrapper. It runs from the repository root and writes the depfile
   that Ninja reads.
-- `meson.build` defines the compile flags once and writes them to `build/meson/tools/build/emit/cflags.txt`.
 
 ## Data files
 
@@ -212,17 +203,9 @@ serves every image. maspsx runs with `--aspsx-version=2.56 --expand-div` for eve
 expands each `div`/`divu` with the zero-divisor (`bnez`/`break 7`) and overflow (`break 6`) guards
 wherever the source divides, and code without a division is unchanged, so the flag is global.
 
-Every object compiles with the same compiler and flags. A trial in November 2026
-compiled the 137 open drafts under 22 old-gcc 0.17 builds (2.5.7 to
-2.95.2, plain and `-psx`), PsyQ `CC1PSX` 4.0, 4.1 and 4.3 through wibo, 46 flag settings and 14
-maspsx settings, then 182 pairs on 103 of them, and 334 matches with their helpers removed. No
-setting matched an open draft or brought one within 3 instructions. Every flag that matched a
-helper-free function broke other matched functions of its image (`-fno-schedule-insns2` keeps 3 of
-84 in `scena02`), so it steers and is no history. GCC 2.7.2.1 to 2.7.2.3 matched the area sprite
-body without its 32 `FAKE_VOLATILE` reads, but the plain body with a non-`const` record pointer
-matches under 2.7.2 too: a wrong type, not another compiler. PsyQ 4.0 `CC1PSX`
-(`2.7.2.SN32.3.7.0002`), plain GCC 2.7.1 and 2.7.2 give the pinned compiler's bytes on every open
-draft.
+Every object compiles with the same compiler and flags: the November 2026 trial of 22 older GCC
+builds, PsyQ `CC1PSX` 4.0 to 4.3, 46 flag settings and 14 maspsx settings matched no open draft, and
+every flag that matched a helper-free function broke other matched functions of its image.
 
 The global `--expand-div` covers every division trap; C is never rewritten to fake an
 assembler expansion.
@@ -475,8 +458,7 @@ is a starting point; only `check-<image>` accepts it.
 
 `.venv/bin/python tools/permuter_import.py <source.c>` imports the unit's first `NON_MATCHING`
 definition, else its first `MATCH` definition, into `third_party/decomp-permuter`
-(`tools/setup.sh --matching`), with the flags in `build/meson/tools/build/emit/cflags.txt`. A unit that links
-the split assembly (`MATCH INCLUDE_ASM(name)`) imports its C model. The settings call the repo's
+(`tools/setup.sh --matching`), with the flags in `build/meson/tools/build/emit/cflags.txt`. The settings call the repo's
 `bin/internal/binutils/objdump` and `as`, so the permuter needs no MIPS binutils on `PATH`. Search the
 imported function with:
 
@@ -525,9 +507,8 @@ Environment variables the tools read:
 
 ## Python code
 
-The Python build chain is the scripts in `tools/`, `tools/bof3/` (layout, manifests, link inputs,
-source scans) and `tools/psxdecomp/dmpsx.py` (the DMPSX rewrite). [`tools/README.md`](../tools/README.md)
-lists every tool by task. `tools/tests/` guards the build steps (split, link, symbols, layout, DMPSX), the gates (`check_asm`, `quality`, `typeloss`) and the report data; a matching helper needs no test, because `tools/match.sh` and `check` verify its output.
+`tools/`, `tools/bof3/` and `tools/psxdecomp/dmpsx.py` are the build chain; [`tools/README.md`](../tools/README.md)
+lists every tool by task. `tools/tests/` guards the build steps, the gates and the report data.
 `ruff` owns Python format; `pyright` checks `tools/bof3` (basic).
 
 ## Sources

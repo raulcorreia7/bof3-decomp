@@ -6,11 +6,13 @@ MATCH void Battle_RunItemCommand(void) {
     D_800B4428[g_Battle.ui_step]();
 }
 
-MATCH void func_80098388(void) {
+/* func_80098388 */
+MATCH void Battle_RunItemCommandMode(void) {
     D_800B4428[g_Battle.ui_mode + 10]();
 }
 
-MATCH void func_800983C4(void) {
+/* func_800983C4 */
+MATCH void Battle_AddMessageAndStep_800983C4(void) {
     u8* temp;
 
     BATTLE_ADD_MESSAGE_AND_STEP();
@@ -193,7 +195,8 @@ MATCH void Battle_RouteItemTarget(void) {
     g_Battle.ui_mode = 3u;
 }
 
-MATCH void func_80098B08(void) {
+/* func_80098B08 */
+MATCH void Battle_RunItemTargetMode(void) {
     D_800B4458[g_Battle.ui_mode]();
 }
 
@@ -341,7 +344,8 @@ MATCH void Battle_CancelItem(void) {
     g_Battle.ui_mode = 1u;
 }
 
-MATCH void func_80099178(void) {
+/* func_80099178 */
+MATCH void Battle_RunItemTargetSideMode(void) {
     D_800B446C[g_Battle.ui_mode]();
 }
 
@@ -379,6 +383,7 @@ MATCH void Battle_ToggleItemTargetSide(void) {
     }
 }
 
-MATCH void func_80099328(void) {
+/* func_80099328 */
+MATCH void Battle_RunEquipChoiceMode(void) {
     D_800B447C[g_Battle.ui_mode]();
 }

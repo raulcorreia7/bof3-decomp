@@ -17,8 +17,6 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 | Write rows for another program           | `<tool> --jsonl` (worklist, quality `--queue`, symbol refs) | `--help`                                                  |
 | Run every check before a push            | `meson compile -C build/meson pre-push`                                  | [pre-push](#pre-push)                                     |
 | Compare one function with retail         | `tools/match.sh <target>@0x<ADDR>`                                       | [match.sh](../docs/toolchain.md#matchsh)                  |
-| Preprocess the context for m2c or a scratch | `tools/m2ctx.py include/common.h -o ctx.c`                            | [m2c](../docs/toolchain.md#m2c)                           |
-| Draft and upload                         | m2c draft, then a decomp.me scratch with the project flags               | [m2c](../docs/toolchain.md#m2c), [decomp.me](../docs/toolchain.md#decompme) |
 | Permute a near match                     | `tools/permuter_import.py src/<path>/<Name>.c`                           | [permuter](../docs/toolchain.md#permuter)                 |
 | Run the near-miss loop                   | `tools/near_miss.sh <target>@0x<ADDR> src/<path>/<Name>.c [SECONDS]`     | [permuter](../docs/toolchain.md#permuter)                 |
 | Compare one function by opcode, registers ignored | `tools/opcode_diff.py <target>@0x<ADDR> [context]`                | [match tools](#match-tools)                               |
@@ -28,9 +26,8 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 | Print assembly, attempts and C file      | `tools/match_context.sh <target>@0x<ADDR>`                               | same                                                      |
 | Append an attempts row                   | `tools/attempts.py add --function <target>@0x<ADDR> --tried TEXT`        | `--help`                                                  |
 | Try one C body for an assembly function  | `tools/try_body.py <target>@<func> body.c`                               | [try body](#try-body)                                     |
-| Write the seed bundle of one function    | `tools/seed.py <target>@<func>`                                          | [seed](#seed)                                             |
+| Draft one function with m2c, write its seed bundle | `tools/seed.py <target>@<func>`                                          | [seed](#seed)                                             |
 | Find twins in one image                  | `bin/coddog match <target> <func> -t 0.95`                               | [coddog](../docs/toolchain.md#coddog)                     |
-| Find repeated C bodies in the source     | `ripwire src --clones`                                                   | `--help`                                                  |
 | Rename a function or global everywhere   | `tools/symbol.py rename OLD NEW` (an address name: `--image <target> --local`); its layout rows and unit file follow, unless the unit holds other functions: it keeps its name | [rename steps](../docs/naming.md#rename-steps)  |
 | Rename parameters                        | `tools/symbol.py params <func> old=new ...`                              | same                                                      |
 | Rank units to name first                 | `tools/symbol.py refs src/<path>`                                        | same                                                      |
@@ -41,7 +38,6 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 | Add a symbol row                         | `tools/symbol.py add <target> <Name> 0x<ADDR> --source "<description>"`     | [symbols](../docs/layout.md#symbols-and-the-link)    |
 | Check the symbol table                   | `tools/symbol.py check`                                                  | [symbols](../docs/layout.md#symbols-and-the-link)    |
 | Generate the message-id header           | `tools/message_ids.py` (`--check`, `--rewrite`, `--seed`, `--list`)    | [messages](../docs/conventions.md#message-ids)            |
-| Split a data unit                        | add a `[0xOFFSET, type, name]` row to `config/<target>/splat.yaml`       | [split](../docs/toolchain.md#split)                       |
 | Count readability debt, gate touched files | `tools/quality.py`, `--queue`, `--diff BASE`, `--markdown [--update]`                         | [quality](#quality)                                       |
 | Check type loss between two revisions    | `tools/typeloss.py HEAD~5 HEAD`                                          | `--help`                                                  |
 | Format                                   | `meson compile -C build/meson format` (or `tools/format.sh`)             | [toolchain: commands](../docs/toolchain.md#commands)      |
@@ -151,19 +147,14 @@ that checkout while the worktree exists.
 
 ## Build plumbing
 
-Meson, setup or another tool calls these. A contributor does not run them.
-
-| File                                         | Job                                                                     |
-| -------------------------------------------- | ----------------------------------------------------------------------- |
-| `setup.py`, `setup.sh`, `psyq.sh`, `psyq_lib.py`, `fetch_verified.sh` | Install the toolchain and extract the disc                |
-| `split.py`, `link_symbols.py`                | Split an image (one `<function>.s` per function of a row) and write its link script |
-| `cc.py`, `psxdecomp/dmpsx.py`                | The compiler wrapper (it caches objects in `~/.cache/bof3-cc`, bounded, `--prune` and `--stats` run by hand; `BOF3_CC_CACHE=0` turns that off) and the DMPSX rewrite |
-| `objdiff_config.py`, `rzproject.py`          | Build the objdiff project and the Rizin projects                        |
-| `check_addrs.py`, `check_kept.py`, `check_matches.py`, `check_markers.py`, `check_names.py`, `check_asm.sh`, `check_externs.sh`, `check_configured.sh`, `check_plain.sh`, `check_tree.sh`, `check_sources.py` | The bodies of the `addrs`, `kept`, `matches`, `markers`, `names`, `check-asm`, `externs`, `check-headers`, `check-plain` and `check-tree` gates |
-| `format.sh`                                  | The body of `format` and `format-check`                                 |
-
-`decomp_yaml.py` writes coddog's manifest and is called by `bin/coddog`, not by the build.
-`bin/coddog` finds twins and `bin/rz` reads retail bytes; no other tool does either. `bin/internal/` holds `find-tool` and the binutils wrappers (`as`, `ld`, `nm`, `objcopy`, `objdump`) that the build uses.
+Meson, setup or another tool calls these; a contributor does not run them: `setup.py`, `setup.sh`,
+`psyq.sh`, `psyq_lib.py` and `fetch_verified.sh` (toolchain and disc), `split.py` and
+`link_symbols.py` (the split and the link scripts), `cc.py` and `psxdecomp/dmpsx.py` (the compiler
+wrapper, its object cache in `~/.cache/bof3-cc` with `--prune` and `--stats`, and the DMPSX
+rewrite), `objdiff_config.py` and `rzproject.py` (the objdiff and Rizin projects), `format.sh`, and
+the `check_*` scripts that are the bodies of the [pre-push](#pre-push) checks. `decomp_yaml.py`
+writes coddog's manifest for `bin/coddog`. `bin/internal/` holds `find-tool` and the binutils
+wrappers the build uses.
 
 ## Layout
 

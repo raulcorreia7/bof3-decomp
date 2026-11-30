@@ -7,7 +7,8 @@ MATCH void Battle_LoadScriptedEncounter(void) {
     D_800B5108[g_Battle.encounter]();
 }
 
-MATCH void func_800ABC28(void) {
+/* func_800ABC28 */
+MATCH void Battle_DoNothing_800ABC28(void) {
 }
 
 /* func_800ABC30 */

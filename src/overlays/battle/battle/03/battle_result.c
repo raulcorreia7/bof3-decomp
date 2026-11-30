@@ -6,11 +6,13 @@ MATCH void Battle_UpdateResult(void) {
     D_801EACD4[g_Battle.phase.step]();
 }
 
-MATCH void func_801D67B0(void) {
+/* func_801D67B0 */
+MATCH void Battle_RunResultStep0(void) {
     D_801EACE8[g_Battle.phase.sub_step]();
 }
 
-MATCH void func_801D67EC(void) {
+/* func_801D67EC */
+MATCH void Battle_ResultStep0Sub0(void) {
     u8 count = g_BattleSubStep;
 
     g_UIPanelMode           = 0;
@@ -21,7 +23,8 @@ MATCH void func_801D67EC(void) {
 /* finds the next local battler record with neither the 1 nor the 2 flag, marks it 0x2000, clears the first
  * three slot flags when its state is not 4, records it in the group slot and advances the selection counters.
  */
-MATCH void func_801D6818(void) {
+/* func_801D6818 */
+MATCH void Battle_ResultStep0Sub1(void) {
     u8 index;
     u8 slot;
 
@@ -117,11 +120,13 @@ MATCH void Battle_LoadEndOverlay(void) {
     g_Battle.phase.sub_step = 0u;
 }
 
-MATCH void func_801D6C84(void) {
+/* func_801D6C84 */
+MATCH void Battle_RunResultStep1(void) {
     D_801EACF4[g_Battle.phase.sub_step]();
 }
 
-MATCH void func_801D6CC0(void) {
+/* func_801D6CC0 */
+MATCH void Battle_ResultStep1Sub0(void) {
     if (ACTOR_IN_USE(g_Game.members[0])) {
         g_Game.members[0].header.mode = 2u;
     }
@@ -140,7 +145,8 @@ MATCH void func_801D6CC0(void) {
     g_Battle.phase.sub_step += 1u;
 }
 
-MATCH void func_801D6D90(void) {
+/* func_801D6D90 */
+MATCH void Battle_ResultStep1Sub1(void) {
     if ((EMI_IsReady() != 0) && (g_PadStates[0].pressed != 0)) {
         volatile u8* state = &g_Battle.phase.sub_step;
 
@@ -148,11 +154,13 @@ MATCH void func_801D6D90(void) {
     }
 }
 
-MATCH void func_801D6DE4(void) {
+/* func_801D6DE4 */
+MATCH void Battle_RunResultStep2(void) {
     D_801EAD00[g_Battle.phase.sub_step]();
 }
 
-MATCH void func_801D6E20(void) {
+/* func_801D6E20 */
+MATCH void Battle_ResultStep2Sub0(void) {
     if ((g_Battle.outcome.options & BATTLE_OPT_KEEP_BGM) == 0u) {
         SND_SeqStopAll();
         SND_SeqPlay(0, 2, 0x64, 0x64);
@@ -162,7 +170,8 @@ MATCH void func_801D6E20(void) {
     g_Battle.phase.sub_step += 1u;
 }
 
-MATCH void func_801D6EAC(void) {
+/* func_801D6EAC */
+MATCH void Battle_ResultStep2Sub1(void) {
     if (EMI_IsReady() != 0) {
         volatile u8* state = &g_Battle.phase.sub_step;
 
@@ -170,7 +179,8 @@ MATCH void func_801D6EAC(void) {
     }
 }
 
-MATCH void func_801D6EEC(void) {
+/* func_801D6EEC */
+MATCH void Battle_RunResultStep3(void) {
     D_801EAD0C[g_Battle.phase.sub_step]();
 }
 
@@ -234,7 +244,8 @@ MATCH void Battle_WaitAreaReload(void) {
     }
 }
 
-MATCH void func_801D71A4(void) {
+/* func_801D71A4 */
+MATCH void Battle_RunResultStep4(void) {
     D_801EAD20[g_Battle.phase.sub_step]();
 }
 
@@ -335,7 +346,8 @@ MATCH void Battle_WriteBackParty(void) {
     *counter                     = count + 1;
 }
 
-MATCH void func_801D74D4(void) {
+/* func_801D74D4 */
+MATCH void Battle_ResultStep4Sub3(void) {
     volatile u8* counter;
     u8           value;
 
