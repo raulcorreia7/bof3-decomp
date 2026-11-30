@@ -266,7 +266,7 @@ MATCH void func_801D78FC(void) {
                 panel->panel                = 6;
                 panel->active               = 1;
                 panel->state                = 10;
-                panel->pos.vx               = 320;
+                panel->pos.vx               = SCREEN_WIDTH;
                 panel->mode                 = 0;
                 panel->v.addr.unk_0B        = 0;
                 panel->v.addr.unk_0C        = 0;

@@ -106,16 +106,17 @@ MATCH void func_801F0428(void) {
     prim                        = GFX_BeginPolyG4(1);
     g_ScratchPad.cells.words[0] = SELF(PartyMember)->unk_09 * 3 + 18;
     g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->unk_09 + 6) & 0x1F) << 7;
-    setXY0(prim, FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + 160, FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + 120);
+    setXY0(prim, FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH,
+           FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT);
     g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->unk_09 + 14) & 0x1F) << 7;
-    prim->x1                    = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + 160;
-    prim->y1                    = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + 120;
+    prim->x1                    = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH;
+    prim->y1                    = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT;
     g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->unk_09 + 30) & 0x1F) << 7;
-    prim->x2                    = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + 160;
-    prim->y2                    = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + 120;
+    prim->x2                    = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH;
+    prim->y2                    = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT;
     g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->unk_09 + 22) & 0x1F) << 7;
-    prim->x3                    = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + 160;
-    prim->y3                    = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + 120;
+    prim->x3                    = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH;
+    prim->y3                    = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT;
     shade                       = SELF(PartyMember)->unk_09 / 3;
     g_ScratchPad.cells.words[1] = shade * 6;
     GFX_SET_RGB_ALL(prim, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);

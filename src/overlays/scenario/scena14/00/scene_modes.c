@@ -200,9 +200,9 @@ MATCH void func_801F7960(void) {
         do {
             cell    = MEM_PTR(u16, (col & 0xFFFF) * 2 + row_base);
             color   = *cell;
-            red     = color & 0x1F;
+            red     = PSX_COLOR_R(color);
             rgb     = color & 0xFFFF;
-            average = (red + ((rgb >> 5) & 0x1F) + ((rgb >> 10) & 0x1F)) / 3;
+            average = (red + PSX_COLOR_G(rgb) + ((rgb >> 10) & 0x1F)) / 3;
             packed  = color & 0x8000;
             packed |= average << 10;
             packed |= average << 5;
@@ -261,7 +261,7 @@ MATCH void func_801F7BA0(void) {
             break;
         case 3:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, -0x200, 0x20, 0);
+                Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, -ANGLE_45, 0x20, 0);
                 g_ScenarioState.step = 4;
             } else {
                 UI_CursorDraw(0x98, 0x28, 0);
@@ -274,7 +274,7 @@ MATCH void func_801F7BA0(void) {
             break;
         case 5:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, 0x400, 0x20, 0);
+                Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, ANGLE_90, 0x20, 0);
                 g_ScenarioState.step = 6;
             } else {
                 UI_CursorDraw(0x98, 0x38, 0);

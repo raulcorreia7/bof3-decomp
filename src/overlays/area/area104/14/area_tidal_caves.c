@@ -212,7 +212,7 @@ MATCH void func_801F555C(s16 x, s16 y, u8 row) {
     sprite->clut = WORLD_SPRITE_CLUT;
     setXY0(sprite, x, y);
     setUV0(sprite, 0, row * 0x20 + 0x78);
-    setRGB0(sprite, 128, 128, 128);
+    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 }
 
@@ -381,8 +381,8 @@ MATCH void func_801F6368(void) {
 
     x        = g_Game.members[0].pos.x.part.integer - 0x25;
     y        = g_Game.members[0].pos.y.part.integer - 0x2D;
-    centre_x = FIXED_MUL((x - y), rcos(0x200)) + 0xFA;
-    centre_y = FIXED_MUL((x + y), rcos(0x200)) + 0xAF;
+    centre_x = FIXED_MUL((x - y), rcos(ANGLE_45)) + 0xFA;
+    centre_y = FIXED_MUL((x + y), rcos(ANGLE_45)) + 0xAF;
 
     tpage = getTPage(0, 1, 896, 256);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);

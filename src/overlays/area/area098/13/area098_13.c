@@ -165,7 +165,7 @@ MATCH void Area_DeisDissolveTwinkle(void) {
             tile = (TILE_1*)g_GfxPrimCursor;
             SetTile1(tile);
             setXY0(tile, dot->x, dot->y);
-            setRGB0(tile, (dot->color & 0x1F) << 3, (dot->color & 0x3E0) >> 2, (dot->color & 0x7C00) >> 7);
+            setRGB0(tile, PSX_COLOR_R(dot->color) << 3, (dot->color & 0x3E0) >> 2, (dot->color & 0x7C00) >> 7);
             GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE_1));
         }
         dot->active ^= 1;
@@ -507,7 +507,7 @@ MATCH void Area_DeisSpawnRay(s32 unused) {
             slot->active     = 1;
             slot->type       = 0;
             slot->life       = 8;
-            angle            = RANDOM_MASK(0xFFF);
+            angle            = RANDOM_MASK(ANGLE_MASK);
             speed            = (RANDOM_MASK(0xFFF) << 5) + 0x10000;
             shade            = speed / 0x300;
             slot->tail_shade = shade;

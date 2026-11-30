@@ -211,7 +211,7 @@ MATCH void BMagic_DrawDragonBreath(void) {
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
         /* Lit lip: the near side swings off both spine points at heading + 0x400. */
-        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 + 0x400) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 + ANGLE_90) & ANGLE_MASK;
         prim->x1                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y1                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->x3                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
@@ -229,7 +229,7 @@ MATCH void BMagic_DrawDragonBreath(void) {
         prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
-        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 - 0x400) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 - ANGLE_90) & ANGLE_MASK;
         prim->x0                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y0                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->x2                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
@@ -247,7 +247,7 @@ MATCH void BMagic_DrawDragonBreath(void) {
         prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
-        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 + 0x400) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 + ANGLE_90) & ANGLE_MASK;
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.unk_0B + 4) * 4;
         if (i - 1 < 4) {
             g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->param.unk_0B + 4) * (i - 1);
@@ -283,7 +283,7 @@ MATCH void BMagic_DrawDragonBreath(void) {
         prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
-        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 - 0x400) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 - ANGLE_90) & ANGLE_MASK;
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.unk_0B + 4) * 4;
         if (i - 1 < 4) {
             g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->param.unk_0B + 4) * (i - 1);

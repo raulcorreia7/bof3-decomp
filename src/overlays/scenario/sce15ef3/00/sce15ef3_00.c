@@ -140,7 +140,7 @@ MATCH void Scene_Scenario15BeamStart(void) {
     Camera_ProjectPoint(point, &start);
     point[2] -= TO_COORD(256);
     Camera_ProjectPoint(point, &end);
-    SELF(Actor)->unk_32 = ratan2(end.vy - start.vy, end.vx - start.vx) + 0x400;
+    SELF(Actor)->unk_32 = ratan2(end.vy - start.vy, end.vx - start.vx) + ANGLE_90;
     SND_SEPlay(0x202);
 }
 
@@ -308,7 +308,7 @@ MATCH void Scene_Scenario15SparkDraw(SpriteSpark* spark) {
     SetSemiTrans(dot, 1);
     setXY0(dot, xy.vx, xy.vy);
     if (spark->blink != 0) {
-        setRGB0(dot, 128, 128, 128);
+        setRGB0(dot, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     } else {
         setRGB0(dot, 128, 0, 0);
     }

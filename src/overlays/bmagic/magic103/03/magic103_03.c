@@ -180,9 +180,9 @@ MATCH void BMagic_SimoonDrawRing(void) {
     s32      tpage;
     s32      scale;
 
-    scale                        = rcos(0x800) * 6;
+    scale                        = rcos(ANGLE_180) * 6;
     g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->unk_09 + 0xE1);
-    scale                        = rcos(0x800) * 6;
+    scale                        = rcos(ANGLE_180) * 6;
     g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->unk_09 + 0xE0);
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
@@ -368,9 +368,9 @@ MATCH void BMagic_SimoonDrawShadow(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     if (SELF(PartyMember)->header.step >= 2) {
-        g_ScratchPad.cells.halves[0] = FIXED_MUL(SELF(PartyMember)->unk_09 * 4 + 0x160, rcos(0x800));
+        g_ScratchPad.cells.halves[0] = FIXED_MUL(SELF(PartyMember)->unk_09 * 4 + 0x160, rcos(ANGLE_180));
     } else {
-        scale                        = rcos(0x800) * 48;
+        scale                        = rcos(ANGLE_180) * 48;
         g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->unk_09);
     }
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer << 3;

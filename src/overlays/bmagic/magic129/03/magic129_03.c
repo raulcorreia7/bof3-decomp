@@ -157,7 +157,7 @@ MATCH void func_801EF54C(void) {
     power                        = (s8)SELF(PartyMember)->unk_5D;
     g_ScratchPad.cells.halves[1] = 8;
     grey                         = power * 15;
-    g_ScratchPad.cells.halves[3] = (SELF(PartyMember)->unk_14 + 0x800) & ANGLE_MASK;
+    g_ScratchPad.cells.halves[3] = (SELF(PartyMember)->unk_14 + ANGLE_180) & ANGLE_MASK;
     red                          = power * 12;
     green                        = power * 6;
     blue                         = grey;
@@ -170,7 +170,7 @@ MATCH void func_801EF54C(void) {
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
         g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value + SELF(PartyMember)->unk_0C * i;
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value + SELF(PartyMember)->unk_10 * i;
-        angle                        = (SELF(PartyMember)->unk_14 + 0x400) & ANGLE_MASK;
+        angle                        = (SELF(PartyMember)->unk_14 + ANGLE_90) & ANGLE_MASK;
         sway                         = FIXED_MUL(rsin(i << 7), 48);
         sway                         = FIXED_MUL(rsin(((i + SELF(PartyMember)->param.unk_0B) & 0x3F) << 6), sway);
         g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(angle), sway);
@@ -180,10 +180,10 @@ MATCH void func_801EF54C(void) {
         prim                         = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
-        sway     = (g_ScratchPad.cells.halves[2] + 0x400) & ANGLE_MASK;
+        sway     = (g_ScratchPad.cells.halves[2] + ANGLE_90) & ANGLE_MASK;
         prim->x1 = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), 8);
         prim->y1 = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), 8);
-        sway     = (g_ScratchPad.cells.halves[3] + 0x400) & ANGLE_MASK;
+        sway     = (g_ScratchPad.cells.halves[3] + ANGLE_90) & ANGLE_MASK;
         prim->x3 = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(sway), 8);
         prim->y3 = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(sway), 8);
         setXY0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
@@ -205,11 +205,11 @@ MATCH void func_801EF54C(void) {
         prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
-        sway     = (g_ScratchPad.cells.halves[2] + 0x400) & ANGLE_MASK;
+        sway     = (g_ScratchPad.cells.halves[2] + ANGLE_90) & ANGLE_MASK;
         prim->x1 = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), g_ScratchPad.cells.halves[0]);
         prim->y1 = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), g_ScratchPad.cells.halves[0]);
         setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), 8), g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), 8));
-        sway     = (g_ScratchPad.cells.halves[3] + 0x400) & ANGLE_MASK;
+        sway     = (g_ScratchPad.cells.halves[3] + ANGLE_90) & ANGLE_MASK;
         prim->x3 = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(sway), g_ScratchPad.cells.halves[1]);
         prim->y3 = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(sway), g_ScratchPad.cells.halves[1]);
         prim->x2 = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(sway), 8);
@@ -230,9 +230,9 @@ MATCH void func_801EF54C(void) {
         prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
-        sway = (g_ScratchPad.cells.halves[2] - 0x400) & ANGLE_MASK;
+        sway = (g_ScratchPad.cells.halves[2] - ANGLE_90) & ANGLE_MASK;
         setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), 8), g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), 8));
-        sway     = (g_ScratchPad.cells.halves[3] - 0x400) & ANGLE_MASK;
+        sway     = (g_ScratchPad.cells.halves[3] - ANGLE_90) & ANGLE_MASK;
         prim->x2 = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(sway), 8);
         prim->y2 = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(sway), 8);
         prim->x1 = g_ScratchPad.cells.halves[6];
@@ -255,10 +255,10 @@ MATCH void func_801EF54C(void) {
         prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
-        sway = (g_ScratchPad.cells.halves[2] - 0x400) & ANGLE_MASK;
+        sway = (g_ScratchPad.cells.halves[2] - ANGLE_90) & ANGLE_MASK;
         setXY2(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), g_ScratchPad.cells.halves[0]),
                g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), 8), g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), 8));
-        sway     = (g_ScratchPad.cells.halves[3] - 0x400) & ANGLE_MASK;
+        sway     = (g_ScratchPad.cells.halves[3] - ANGLE_90) & ANGLE_MASK;
         prim->x2 = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(sway), g_ScratchPad.cells.halves[1]);
         prim->y2 = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(sway), g_ScratchPad.cells.halves[1]);
         prim->x3 = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(sway), 8);

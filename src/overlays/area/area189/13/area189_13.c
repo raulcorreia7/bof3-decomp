@@ -401,7 +401,7 @@ MATCH void Area_DesertMapSkyDraw(void) {
     shade = MIN(0x80, shade);
     shade = MAX(0, shade);
     if (shade != 0) {
-        Area_DesertMapSkyDrawGlow(shade, ((((g_AreaCameraAngle.vz + 0x800) & 0xFFF) - 0x400) * 5 >> 4) - 0x28);
+        Area_DesertMapSkyDrawGlow(shade, ((((g_AreaCameraAngle.vz + ANGLE_180) & ANGLE_MASK) - ANGLE_90) * 5 >> 4) - 0x28);
     }
 
     if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 4) != 0) {
@@ -411,7 +411,7 @@ MATCH void Area_DesertMapSkyDraw(void) {
         shade = MIN(0x80, shade);
         shade = MAX(0, shade);
         if (shade != 0) {
-            Area_DesertMapSkyDrawGlow(shade, ((((g_AreaCameraAngle.vz + ratan2(dx, -dy) - 0x400) & 0xFFF) - 0x200) * 10 >> 5) - 0x28);
+            Area_DesertMapSkyDrawGlow(shade, ((((g_AreaCameraAngle.vz + ratan2(dx, -dy) - ANGLE_90) & ANGLE_MASK) - ANGLE_45) * 10 >> 5) - 0x28);
         }
     }
 }
@@ -466,7 +466,7 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
     tile = (TILE_1*)g_GfxPrimCursor;
     SetTile1(tile);
     SetSemiTrans(tile, 1);
-    tile->x0 = (((g_AreaCameraAngle.vz + 0x200) & 0xFFFu) * 5) >> 4;
+    tile->x0 = (((g_AreaCameraAngle.vz + ANGLE_45) & 0xFFFu) * 5) >> 4;
     tile->y0 = 0x2D;
     tile->r0 = ((scale << 8) - scale) / 128;
     tile->g0 = (rand() & 0x7F) * scale / 128;
@@ -481,7 +481,7 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
     if ((u16)y < 0x5A) {
         SetTile1(tile);
         SetSemiTrans(tile, 1);
-        tile->x0 = (((g_AreaCameraAngle.vz + 0x400) & 0xFFFu) * 5) >> 4;
+        tile->x0 = (((g_AreaCameraAngle.vz + ANGLE_90) & 0xFFFu) * 5) >> 4;
         tile->r0 = ((scale << 8) - scale) / 128;
         tile->g0 = (rand() & 0x7F) * scale / 128;
         tile->b0 = (rand() & 0x7F) * scale / 128;
@@ -503,7 +503,7 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
     if ((u16)y < 0x5A) {
         SetTile1(tile);
         SetSemiTrans(tile, 1);
-        tile->x0 = (((g_AreaCameraAngle.vz - 0x200) * 5) >> 4) + (g_AreaTargetCellY - 0x1480) / 17;
+        tile->x0 = (((g_AreaCameraAngle.vz - ANGLE_45) * 5) >> 4) + (g_AreaTargetCellY - 0x1480) / 17;
         tile->r0 = ((rand() + 0x80) & 0xFF) * scale / 128;
         tile->g0 = ((rand() + 0x80) & 0xFF) * scale / 128;
         tile->b0 = ((rand() + 0x80) & 0xFF) * scale / 128;
@@ -534,7 +534,7 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
             SetTile1(tile);
             SetSemiTrans(tile, 1);
             angle    = g_AreaCameraAngle.vz + ratan2(cy - 0x1380, x - 0x1480) + 0x633;
-            tile->x0 = ((angle & 0xFFF) * 5 >> 4) - step;
+            tile->x0 = ((angle & ANGLE_MASK) * 5 >> 4) - step;
             tile->r0 = (rand() & 0x7F) * scale / 128;
             tile->g0 = (rand() & 0x7F) * scale / 128;
             tile->b0 = ((scale << 8) - scale) / 128;
@@ -820,7 +820,7 @@ MATCH void Area_DesertMapLeaderTurn(void) {
 
     work   = SELF(Actor);
     angle  = &D_801492DC;
-    *angle = (*angle + (s8)work->param.unk_0B) & 0xFFF;
+    *angle = (*angle + (s8)work->param.unk_0B) & ANGLE_MASK;
     if ((((0x12 - work->direction) & 0xF) << 8) == *angle) {
         g_Game.current->u.field.mode.value = 0;
         SELF(Actor)->header.step           = 2;

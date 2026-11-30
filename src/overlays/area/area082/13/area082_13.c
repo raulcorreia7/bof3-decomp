@@ -95,7 +95,7 @@ MATCH void Area_AngelTowerRingAim(void) {
         Camera_ProjectPoint(pos, from);
         pos[1] += 0x10000;
         Camera_ProjectPoint(pos, to);
-        SELF(Actor)->angle.z = ratan2(to[0].vy - from[0].vy, to[0].vx - from[0].vx) + 0x400;
+        SELF(Actor)->angle.z = ratan2(to[0].vy - from[0].vy, to[0].vx - from[0].vx) + ANGLE_90;
         SELF(Actor)->unk_2C  = 30;
         SELF(Actor)->vel.y   = 0;
         SELF(Actor)->header.mode += 1;
@@ -884,7 +884,7 @@ MATCH void Area_AngelTowerSkyWhiteOut(void) {
     POLY_F4* poly = (POLY_F4*)g_GfxPrimCursor;
 
     SetPolyF4(poly);
-    setXY4(poly, 0, 0, 320, 0, 0, 240, 320, 240);
+    setXY4(poly, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
     setRGB0(poly, 0xFF, 0xFF, 0xFF);
     GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, 24);
     SND_SEPlay(0x202);
@@ -913,7 +913,7 @@ MATCH void Area_AngelTowerShadePalette(s32 scale) {
     src = (const u16*)(AREA_PALETTE_ARENA + 0x800);
     do {
         color = *src++;
-        red   = ((s32)(color & 0x1F) * scale) >> 7;
+        red   = ((s32)(PSX_COLOR_R(color)) * scale) >> 7;
         green = ((s32)((color & 0xFFFF) >> 5 & 0x1F) * scale) >> 7;
         blue  = ((s32)((color & 0xFFFF) >> 10 & 0x1F) * scale) >> 7;
         *dst  = (u16)((color & PSX_COLOR_STP_BIT) | (blue << 10) | (green << 5) | red);

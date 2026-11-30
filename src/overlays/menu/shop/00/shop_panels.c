@@ -449,7 +449,7 @@ MATCH void Shop_PanelMode12(void) {
 
 /* func_801E3D4C */
 MATCH void UI_PanelSlideOutOption_801E3D4C(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
+    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_801E3D8C */
@@ -582,7 +582,7 @@ MATCH void Shop_PanelMode17(void) {
 
 /* func_801E4460 */
 MATCH void UI_PanelSlideDown_801E4460(void) {
-    MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 240);
+    MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, SCREEN_HEIGHT);
 }
 
 /* func_801E44A0 */

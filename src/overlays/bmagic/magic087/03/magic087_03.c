@@ -391,7 +391,7 @@ MATCH void BMagic_SilenceDrawTriangle(void) {
     } else {
         g_ScratchPad.cells.words[0] = SELF(PartyMember)->unk_09 * 4 + 0x80;
     }
-    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0x200), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0x200), g_ScratchPad.cells.words[0]), 0);
+    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.words[0]), 0);
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x600), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0x600), g_ScratchPad.cells.words[0]), 0);
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]), 0);
     RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
@@ -406,7 +406,7 @@ MATCH void BMagic_SilenceDrawTriangle(void) {
     PSX_SET_SEMI_TRANSPARENT(prim);
     setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]), 0);
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0xE00), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0xE00), g_ScratchPad.cells.words[0]), 0);
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0x200), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0x200), g_ScratchPad.cells.words[0]), 0);
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.words[0]), 0);
     RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
     setRGB0(prim, g_ScratchPad.cells.words[2], 1, g_ScratchPad.cells.words[2]);
     setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], 1);
