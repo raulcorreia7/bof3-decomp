@@ -73,20 +73,20 @@ MATCH static void func_800C19C0(void) {
 }
 
 MATCH static void func_800C1AB4(void) {
-    PartyMember* work;
+    PartyMember* self;
     PartyMember* spad;
 
     func_800C236C(SELF(PartyMember)->arg.count);
-    work = SELF(PartyMember);
-    if (work->arg.count == 0x30) {
-        work->unk_48  = 2;
+    self = SELF(PartyMember);
+    if (self->arg.count == 0x30) {
+        self->unk_48  = 2;
         spad          = SELF(PartyMember);
         spad->scale.x = COORD_ONE;
         spad->scale.y = COORD_ONE;
         SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
         SELF(PartyMember)->pick.work++;
     } else {
-        work->arg.count += 4;
+        self->arg.count += 4;
     }
 }
 

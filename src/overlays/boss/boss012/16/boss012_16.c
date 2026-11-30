@@ -122,7 +122,7 @@ MATCH static void Boss_EndBattle(void) {
 
 MATCH static void func_800C1C08(s32 mode) {
     SPRT*  sprt;
-    Actor* task;
+    Actor* self;
     s32    y1;
     s32    y2;
 
@@ -130,10 +130,10 @@ MATCH static void func_800C1C08(s32 mode) {
 
     sprt = GFX_CURSOR(SPRT);
     setRGB0(sprt, 0x80, 0x80, 0x80);
-    task     = SELF(PartyMember);
-    sprt->x0 = task->unk_18 - 0x28;
-    y1       = task->unk_1C;
-    y2       = task->gravity - 0x3C;
+    self     = SELF(PartyMember);
+    sprt->x0 = self->unk_18 - 0x28;
+    y1       = self->unk_1C;
+    y2       = self->gravity - 0x3C;
     sprt->w  = 0x68;
     setUV0(sprt, 0, mode);
     sprt->h  = 0x56;
@@ -145,20 +145,20 @@ MATCH static void func_800C1C08(s32 mode) {
 MATCH void func_800C1CD8(s32 shade) {
     POLY_FT4* poly;
     s32       bottom;
-    Actor*    task;
+    Actor*    self;
 
     GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100));
 
     poly        = GFX_CURSOR(POLY_FT4);
     poly->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
     setRGB0(poly, 0x80, 0x80, 0x80);
-    task = SELF(PartyMember);
-    setXY2(poly, task->unk_18 - 0x28, 0, task->unk_18 + 0x40, 0);
-    poly->x2 = task->unk_18 - 0x28;
-    bottom   = task->gravity - 0x3C;
-    poly->y2 = task->unk_1C + bottom;
-    poly->x3 = task->unk_18 + 0x40;
-    poly->y3 = (task->unk_1C - 0x3C) + task->gravity;
+    self = SELF(PartyMember);
+    setXY2(poly, self->unk_18 - 0x28, 0, self->unk_18 + 0x40, 0);
+    poly->x2 = self->unk_18 - 0x28;
+    bottom   = self->gravity - 0x3C;
+    poly->y2 = self->unk_1C + bottom;
+    poly->x3 = self->unk_18 + 0x40;
+    poly->y3 = (self->unk_1C - 0x3C) + self->gravity;
     setUV4(poly, 0, shade, 0x68, shade, 0, shade, 0x68, shade);
     SetPolyFT4(poly);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));

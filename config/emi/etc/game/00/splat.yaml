@@ -29,7 +29,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x58, .data, Area_RunSetupBranch_data]
-      - [0x64, .rodata, engine/area/map/Area_RunSetupBranch]
+      - [0x64, .rodata, engine/area/map/area_run_setup_branch]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_4
     type: code
@@ -39,7 +39,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x90, .data, Area_SkipSetupBranch_data]
-      - [0x94, .rodata, engine/area/map/Area_SkipSetupBranch]
+      - [0x94, .rodata, engine/area/map/area_skip_setup_branch]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_5
     type: code
@@ -49,7 +49,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0xC0, .data, Area_RunSetupChainBody_data]
-      - [0xC4, .rodata, engine/area/map/Area_RunSetupChainBody]
+      - [0xC4, .rodata, engine/area/map/area_run_setup_chain_body]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_6
     type: code
@@ -59,7 +59,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0xF0, .data, Area_SkipSetupChainBody_data]
-      - [0xF4, .rodata, engine/area/map/Area_SkipSetupChainBody]
+      - [0xF4, .rodata, engine/area/map/area_skip_setup_chain_body]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_7
     type: code
@@ -69,7 +69,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x120, .data, Area_SkipSetupIfChain_data]
-      - [0x124, .rodata, engine/area/map/Area_SkipSetupIfChain]
+      - [0x124, .rodata, engine/area/map/area_skip_setup_if_chain]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_8
     type: code
@@ -79,12 +79,12 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x150, .data, Area_RunSetupRecord_data]
-      - [0x154, .rodata, engine/area/map/Area_RunSetupRecord]
-      - [0x190, .rodata, engine/ui/menu/UI_PanelOpenMaster]
-      - [0x1A8, .rodata, engine/state/scene/Scene_RunMineEntry]
-      - [0x1D8, .rodata, engine/state/scene/Scene_RunInn]
+      - [0x154, .rodata, engine/area/map/area_run_setup_record]
+      - [0x190, .rodata, engine/ui/menu/ui_panel_open_master]
+      - [0x1A8, .rodata, engine/state/scene/scene_run_mine_entry]
+      - [0x1D8, .rodata, engine/state/scene/scene_run_inn]
       - [0x238, .rodata, func_801A8728]
-      - [0x4C0, .rodata, engine/actor/ops/Script_OpsRunFlow]
+      - [0x4C0, .rodata, engine/actor/ops/script_ops_flow]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_9
     type: code
@@ -94,7 +94,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x4FC, .data, Script_OpsRunSound_data]
-      - [0x500, .rodata, engine/actor/ops/Script_OpsRunSound]
+      - [0x500, .rodata, engine/actor/ops/script_ops_sound]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_10
     type: code
@@ -104,10 +104,10 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x53C, .data, Script_OpsRunControl_data]
-      - [0x540, .rodata, engine/actor/ops/Script_OpsRunControl]
-      - [0x580, .rodata, engine/actor/ops/Script_OpsRunMotion]
-      - [0x5C0, .rodata, engine/actor/ops/Script_OpsRunWait]
-      - [0x600, .rodata, engine/actor/ops/Script_OpsRunAppearance]
+      - [0x540, .rodata, engine/actor/ops/script_ops_control]
+      - [0x580, .rodata, engine/actor/ops/script_ops_motion]
+      - [0x5C0, .rodata, engine/actor/ops/script_ops_wait]
+      - [0x600, .rodata, engine/actor/ops/script_ops_appearance]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_11
     type: code
@@ -117,7 +117,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x63C, .data, Script_OpsRunStage_data]
-      - [0x640, .rodata, engine/actor/ops/Script_OpsRunStage]
+      - [0x640, .rodata, engine/actor/ops/script_ops_stage]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_12
     type: code
@@ -127,8 +127,8 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x674, .data, Script_OpsRunSpawn_data]
-      - [0x678, .rodata, engine/actor/ops/Script_OpsRunSpawn]
-      - [0x6B8, .rodata, engine/actor/ops/Script_OpsRunFace]
+      - [0x678, .rodata, engine/actor/ops/script_ops_spawn]
+      - [0x6B8, .rodata, engine/actor/ops/script_ops_face]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_13
     type: code
@@ -138,7 +138,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x6D4, .data, g_AreaActionStepHandlers]
-      - [0x6EC, .rodata, engine/area/action/AreaAction_RollStep]
+      - [0x6EC, .rodata, engine/area/action/area_action_roll_step]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_14
     type: code
@@ -148,7 +148,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x70C, .data, AreaAction_RollAltStep_data]
-      - [0x724, .rodata, engine/area/action/AreaAction_RollAltStep]
+      - [0x724, .rodata, engine/area/action/area_action_roll_alt_step]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_15
     type: code
@@ -158,8 +158,8 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x744, .data, g_AreaActionFadeStepHandlers]
-      - [0x75C, .rodata, engine/area/action/AreaAction_RollFade]
-      - [0x77C, .rodata, engine/party/item/Item_PassesTest]
+      - [0x75C, .rodata, engine/area/action/area_action_roll_fade]
+      - [0x77C, .rodata, engine/party/item/item_passes_test]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_16
     type: code
@@ -197,15 +197,15 @@ segments:
       - [0x26FC, c, engine/state/mode/game_camera_look]
       - [0x2A34, c, engine/state/mode/game_menu_modes]
       - [0x32C4, c, engine/state/mode/game_scene_camera]
-      - [0x33C4, c, engine/area/map/Area_WaitWindowEffect]
-      - [0x3438, c, engine/ui/menu/UI_WindowWaitEffect]
+      - [0x33C4, c, engine/area/map/area_wait_window_effect]
+      - [0x3438, c, engine/ui/menu/ui_window_wait_effect]
       - [0x34AC, c, engine/state/mode/game_clock]
       - [0x39B8, c, engine/area/map/area_frame]
       - [0x3B08, c, engine/state/mode/game_frame]
-      - [0x3C40, c, engine/party/party/Party_RunFrame]
+      - [0x3C40, c, engine/party/party/party_run_frame]
       - [0x3D58, c, engine/ui/menu/ui_panel_mode]
       - [0x3EA8, c, engine/ui/menu/ui_panel_slide]
-      - [0x48E4, c, engine/actor/task/Actor_DispatchAll]
+      - [0x48E4, c, engine/actor/task/actor_dispatch_all]
       - [0x4994, c, engine/worldmap/worldmap_steps]
       - [0x50B4, c, engine/camera/camera_pan_angle]
       - [0x535C, c, engine/state/scene/scene_toggle_lock]
@@ -219,97 +219,97 @@ segments:
       - [0xA228, c, engine/state/mode/game_area_change]
       - [0xA848, c, engine/area/map/area_link_request]
       - [0xAC90, c, engine/area/encounter/area_encounter_zone]
-      - [0xAED8, c, engine/actor/task/Actor_RunInteractions]
+      - [0xAED8, c, engine/actor/task/actor_run_interactions]
       - [0xB2E4, c, engine/actor/motion/actor_motion_modes]
       - [0xC8F8, c, engine/area/collision/area_cell_blocked]
       - [0xCA5C, c, engine/actor/motion/actor_pace]
-      - [0xCD3C, c, engine/area/map/Area_SetXFixed]
+      - [0xCD3C, c, engine/area/map/area_set_x_fixed]
       - [0xCF1C, c, engine/actor/motion/actor_route_wait]
-      - [0xD410, c, engine/actor/task/Actor_TurnRandom]
+      - [0xD410, c, engine/actor/task/actor_turn_random]
       - [0xD494, c, engine/actor/motion/actor_facing_pick]
       - [0xDD94, c, engine/state/mode/game_fade]
       - [0xE2C8, c, engine/actor/motion/actor_turn]
-      - [0xE51C, c, engine/actor/task/Actor_TurnRampStep]
+      - [0xE51C, c, engine/actor/task/actor_turn_ramp_step]
       - [0xE650, c, engine/area/map/area_setup_script]
-      - [0xEC00, c, engine/area/map/Area_RunSetupBranch]
-      - [0xECA4, c, engine/area/map/Area_SkipSetupBranch]
+      - [0xEC00, c, engine/area/map/area_run_setup_branch]
+      - [0xECA4, c, engine/area/map/area_skip_setup_branch]
       - [0xED18, c, engine/area/map/area_setup_skip_branch]
-      - [0xEE40, c, engine/area/map/Area_RunSetupChainBody]
-      - [0xEEE8, c, engine/area/map/Area_SkipSetupChainBody]
+      - [0xEE40, c, engine/area/map/area_run_setup_chain_body]
+      - [0xEEE8, c, engine/area/map/area_skip_setup_chain_body]
       - [0xEF98, c, engine/area/map/area_setup_skip_chain]
-      - [0xF044, c, engine/area/map/Area_SkipSetupIfChain]
+      - [0xF044, c, engine/area/map/area_skip_setup_if_chain]
       - [0xF114, c, engine/actor/task/actor_facing_script]
-      - [0xF2A8, c, engine/actor/motion/Actor_ResetMotion]
-      - [0xF380, c, engine/actor/task/Actor_TurnRampClear]
+      - [0xF2A8, c, engine/actor/motion/actor_reset_motion]
+      - [0xF380, c, engine/actor/task/actor_turn_ramp_clear]
       - [0xF3C0, c, engine/area/map/area_setup_record]
-      - [0xF3F8, c, engine/area/map/Area_RunSetupRecord]
+      - [0xF3F8, c, engine/area/map/area_run_setup_record]
       - [0xF554, c, engine/actor/task/actor_spawn_record]
-      - [0x110C0, c, engine/actor/task/Actor_SpawnFromDefRow]
+      - [0x110C0, c, engine/actor/task/actor_spawn_from_def_row]
       - [0x11498, c, engine/actor/task/actor_spawn_party]
       - [0x11AB0, c, engine/area/map/area_scroll_route]
-      - [0x11B30, c, engine/actor/task/Actor_SpawnSearchSpot]
+      - [0x11B30, c, engine/actor/task/actor_spawn_search_spot]
       - [0x11F04, c, engine/state/scene/scene_start]
       - [0x1202C, c, engine/state/mode/game_scenario_update]
-      - [0x120F8, c, engine/state/scene/Scene_RequestChapterAdvance]
+      - [0x120F8, c, engine/state/scene/scene_request_chapter_advance]
       - [0x12114, c, engine/area/collision/area_step_blocked]
       - [0x12234, c, engine/state/mode/game_scenario_call]
       - [0x1242C, c, engine/state/scene/scene_event]
-      - [0x124F0, c, engine/ui/menu/UI_PanelOpenMaster]
-      - [0x12654, c, engine/state/scene/Scene_RunMineEntry]
-      - [0x1282C, c, engine/state/scene/Scene_RunInn]
-      - [0x12AF8, c, engine/ui/message/UI_MessageRunArea]
-      - [0x12B9C, c, engine/worldmap/WorldMap_RunLocationGuide]
-      - [0x12BDC, c, engine/state/scene/Scene_RunGeneFound]
-      - [0x12D2C, c, engine/worldmap/WorldMap_RunFairyEntry]
+      - [0x124F0, c, engine/ui/menu/ui_panel_open_master]
+      - [0x12654, c, engine/state/scene/scene_run_mine_entry]
+      - [0x1282C, c, engine/state/scene/scene_run_inn]
+      - [0x12AF8, c, engine/ui/message/ui_message_run_area]
+      - [0x12B9C, c, engine/worldmap/world_map_run_location_guide]
+      - [0x12BDC, c, engine/state/scene/scene_run_gene_found]
+      - [0x12D2C, c, engine/worldmap/world_map_run_fairy_entry]
       - [0x12ED4, c, engine/state/scene/scene_object]
       - [0x12F28, c, func_801A8728]
       - [0x13298, c, engine/state/scene/scene_object_2]
-      - [0x134B4, c, engine/state/mode/Game_CallArea]
-      - [0x13538, c, engine/actor/script/Script_Run]
-      - [0x13794, c, engine/actor/ops/Script_OpsRunFlow]
-      - [0x13EE4, c, engine/actor/ops/Script_OpsRunSound]
-      - [0x14144, c, engine/actor/ops/Script_OpsRunControl]
-      - [0x145E8, c, engine/actor/ops/Script_OpsRunMotion]
-      - [0x14C70, c, engine/actor/ops/Script_OpsRunWait]
-      - [0x15300, c, engine/actor/ops/Script_OpsRunAppearance]
-      - [0x15C58, c, engine/actor/ops/Script_OpsRunStage]
-      - [0x160B0, c, engine/actor/ops/Script_OpsRunSpawn]
-      - [0x16224, c, engine/actor/ops/Script_OpsRunFace]
+      - [0x134B4, c, engine/state/mode/game_call_area]
+      - [0x13538, c, engine/actor/script/script_run]
+      - [0x13794, c, engine/actor/ops/script_ops_flow]
+      - [0x13EE4, c, engine/actor/ops/script_ops_sound]
+      - [0x14144, c, engine/actor/ops/script_ops_control]
+      - [0x145E8, c, engine/actor/ops/script_ops_motion]
+      - [0x14C70, c, engine/actor/ops/script_ops_wait]
+      - [0x15300, c, engine/actor/ops/script_ops_appearance]
+      - [0x15C58, c, engine/actor/ops/script_ops_stage]
+      - [0x160B0, c, engine/actor/ops/script_ops_spawn]
+      - [0x16224, c, engine/actor/ops/script_ops_face]
       - [0x163A8, c, engine/area/map/area_move_route]
       - [0x170F0, c, engine/actor/script/script_labels]
       - [0x171D0, c, engine/actor/script/script_tint]
       - [0x17610, c, engine/area/action/area_action_steps]
-      - [0x1772C, c, engine/area/action/AreaAction_RollStep]
+      - [0x1772C, c, engine/area/action/area_action_roll_step]
       - [0x178EC, c, engine/area/action/area_action_steps_2]
-      - [0x17CDC, c, engine/area/action/AreaAction_RollAltStep]
+      - [0x17CDC, c, engine/area/action/area_action_roll_alt_step]
       - [0x17E9C, c, engine/area/action/area_action_alt_steps]
-      - [0x17F34, c, engine/area/action/AreaAction_RollFade]
+      - [0x17F34, c, engine/area/action/area_action_roll_fade]
       - [0x1810C, c, engine/area/action/area_action_fade]
       - [0x182C0, c, engine/actor/task/actor_spawn_scene]
-      - [0x185D4, c, engine/party/character/Char_ApplyLevelUps]
+      - [0x185D4, c, engine/party/character/char_apply_level_ups]
       - [0x18A14, c, engine/ui/menu/ui_cursor_name]
       - [0x18BF0, c, engine/ui/text/ui_window_draw]
-      - [0x198F4, c, engine/gfx/prim/GFX_DrawLine]
-      - [0x19A0C, c, engine/state/mode/Game_ReadCommand]
+      - [0x198F4, c, engine/gfx/prim/gfx_draw_line]
+      - [0x19A0C, c, engine/state/mode/game_read_command]
       - [0x19A70, c, engine/ui/text/ui_sprite_draw]
-      - [0x19C94, c, engine/party/item/Item_PassesTest]
-      - [0x19DB0, c, engine/party/character/Char_CanUseAbility]
+      - [0x19C94, c, engine/party/item/item_passes_test]
+      - [0x19DB0, c, engine/party/character/char_can_use_ability]
       - [0x1A000, c, engine/ui/text/ui_list_draw]
-      - [0x1A510, c, engine/ui/menu/UI_ScrollList]
+      - [0x1A510, c, engine/ui/menu/ui_scroll_list]
       - [0x1A618, c, engine/camera/camera_matrix]
       - [0x1A764, c, engine/sys/math/math_vector]
-      - [0x1A7D8, c, engine/state/mode/Game_ProjectWorldPoint]
+      - [0x1A7D8, c, engine/state/mode/game_project_world_point]
       - [0x1A8F8, c, engine/party/party/party_leader]
       - [0x1B5FC, c, engine/actor/motion/actor_movement]
       - [0x1B644, c, func_801B0E44]
       - [0x1BBBC, c, engine/actor/motion/actor_movement_2]
       - [0x1C2E8, c, engine/state/mode/game_leader_switch]
       - [0x1D500, c, engine/actor/task/actor_turn_step]
-      - [0x1DA60, c, engine/area/collision/Area_Climb]
-      - [0x1DAA4, c, engine/area/map/Area_GrabLadder]
+      - [0x1DA60, c, engine/area/collision/area_climb]
+      - [0x1DAA4, c, engine/area/map/area_grab_ladder]
       - [0x1DAD0, c, engine/area/collision/area_climb_steps]
       - [0x1E43C, c, engine/area/encounter/area_encounter_check]
-      - [0x1FDC0, c, engine/party/party/Party_CanSwitchLeader]
+      - [0x1FDC0, c, engine/party/party/party_can_switch_leader]
       - [0x1FE84, c, engine/state/mode/game_requests]
       - [0x203DC, c, engine/actor/motion/actor_route_request]
       - [0x20658, c, engine/state/mode/game_action_requests]
@@ -321,7 +321,7 @@ segments:
       - [0x22A34, c, engine/party/party/party_walk_transit]
       - [0x22F0C, c, engine/party/party/party_cell_walk]
       - [0x239CC, c, engine/party/party/party_field_walk]
-      - [0x2606C, c, engine/area/map/Area_IsStepTooHigh]
+      - [0x2606C, c, engine/area/map/area_is_step_too_high]
       - [0x260E8, c, engine/actor/motion/actor_snap_facing]
       - [0x261B4, c, engine/area/map/area_walk_turn]
       - [0x26648, c, engine/party/party/party_follower]
@@ -331,20 +331,20 @@ segments:
       - [0x27FF8, c, engine/area/collision/area_climb_follower]
       - [0x2837C, c, engine/party/party/party_order]
       - [0x28558, c, engine/actor/motion/actor_in_range]
-      - [0x28708, c, engine/area/map/Area_GetActorFacingStepX]
-      - [0x288C0, c, engine/state/mode/Game_GetPartySize]
+      - [0x28708, c, engine/area/map/area_actor_facing_step_x]
+      - [0x288C0, c, engine/state/mode/game_party_size]
       - [0x289B0, c, engine/state/scene/scene_setup_party]
       - [0x28F38, c, engine/party/party/party_swap]
       - [0x295D0, c, engine/state/battle/game_battle_start]
       - [0x2BA54, c, engine/party/party/party_sprites]
       - [0x2BEB8, c, engine/party/character/char_rebuild_stats]
       - [0x2C07C, c, engine/party/party/party_join]
-      - [0x2C5F0, c, engine/state/scene/Scene_RunScenario]
+      - [0x2C5F0, c, engine/state/scene/scene_run_scenario]
       - [0x2C63C, c, engine/state/mode/game_scenario_dispatch]
-      - [0x2CC38, c, engine/actor/task/Actor_SetSemiTransparent]
+      - [0x2CC38, c, engine/actor/task/actor_set_semi_transparent]
       - [0x2CCD0, c, engine/area/map/area_walk]
       - [0x2D2AC, c, engine/party/party/party_walk_start]
-      - [0x2E0F4, c, engine/party/character/Char_CountEquipped]
+      - [0x2E0F4, c, engine/party/character/char_count_equipped]
       - [0x2E1D8, c, engine/state/progress/game_placement_test]
       - [0x2EF2C, c, engine/area/map/area_cell_corners]
       - [0x2F51C, c, engine/area/collision/area_climb_start]
@@ -361,11 +361,11 @@ segments:
     section_order: [.text, .data, .rodata, .bss]
     subsegments:
       - [0x319C4, c, engine/area/collision/Area_ProjectPosition]
-      - [0x31A44, c, engine/camera/Camera_SetEncounter]
+      - [0x31A44, c, engine/camera/camera_set_encounter]
       - [0x31C98, c, engine/area/collision/Area_IsWithinReach]
       - [0x31D18, c, func_801C7518]
       - [0x31E08, c, engine/area/collision/Area_CanStepBetween]
       - [0x32024, c, engine/area/collision/Area_CanWalkBetween]
-      - [0x32254, c, engine/state/battle/Game_BattleStartScripted]
+      - [0x32254, c, engine/state/battle/game_battle_start_scripted]
       - [0x322C0, .data, data]
   - [0x38158]

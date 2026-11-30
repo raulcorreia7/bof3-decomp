@@ -172,10 +172,10 @@ MATCH static void func_800C1E70(void) {
 }
 
 MATCH static void func_800C1ED8(void) {
-    Actor* work;
+    Actor* self;
 
-    work          = SELF(Actor);
-    work->gravity = work->pos.z.fixed + 0x4000000;
+    self          = SELF(Actor);
+    self->gravity = self->pos.z.fixed + 0x4000000;
     Script_Select(2);
     SELF(Actor)->param.unk_0B = 0x10;
     SELF(Actor)->header.step++;
@@ -189,25 +189,25 @@ MATCH static void func_800C1F38(void) {
 }
 
 MATCH static void func_800C1F88(void) {
-    Actor* work;
+    Actor* self;
     u32    offset;
     u32    value;
 
-    work = SELF(PartyMember);
-    if (work->pos.z.fixed < work->gravity) {
-        work->pos.z.fixed = work->pos.z.fixed + 0x01000000;
+    self = SELF(PartyMember);
+    if (self->pos.z.fixed < self->gravity) {
+        self->pos.z.fixed = self->pos.z.fixed + 0x01000000;
     } else {
         if (g_Battle.target_selector >= 3u) {
-            work->pos.x.fixed = g_AreaScrollTargetX + ((s8*)g_BattleScrollDeltas)[g_Battle.scroll_dir * 2];
+            self->pos.x.fixed = g_AreaScrollTargetX + ((s8*)g_BattleScrollDeltas)[g_Battle.scroll_dir * 2];
             offset            = g_Battle.scroll_dir * 2;
         } else {
-            work->direction ^= 2u;
+            self->direction ^= 2u;
             value             = g_AreaScrollTargetX + ((s8*)g_BattleScrollDeltas)[(g_Battle.scroll_dir ^ 0x2) * 2];
-            work              = SELF(PartyMember);
-            work->pos.x.fixed = value;
+            self              = SELF(PartyMember);
+            self->pos.x.fixed = value;
             offset            = (g_Battle.scroll_dir ^ 0x2) * 2;
         }
-        work->pos.y.fixed = g_AreaScrollTargetY + ((s8*)g_BattleScrollDeltas)[offset + 1];
+        self->pos.y.fixed = g_AreaScrollTargetY + ((s8*)g_BattleScrollDeltas)[offset + 1];
         Script_Select(4);
         SELF(PartyMember)->header.step++;
     }
@@ -261,7 +261,7 @@ MATCH static void func_800C20CC(void) {
 
 MATCH static void func_800C2310(void) {
     volatile u8* battler;
-    PartyMember* work;
+    PartyMember* self;
     u8           index;
     s32          delta_x;
     s32          delta_y;
@@ -270,40 +270,40 @@ MATCH static void func_800C2310(void) {
     if ((Script_AnimStepOnce() & BYTE_MASK) != 0) {
         battler = &g_Battle.active_battler;
         index   = *battler;
-        work    = SELF(PartyMember);
-        delta_x = g_BattleEnemyBattlers[index - 3].pos.x.fixed - work->pos.x.fixed;
+        self    = SELF(PartyMember);
+        delta_x = g_BattleEnemyBattlers[index - 3].pos.x.fixed - self->pos.x.fixed;
         if (delta_x < 0) {
             delta_x += 0xF;
         }
-        work->work[0] = delta_x >> 4;
-        delta_y       = g_BattleEnemyBattlers[*battler - 3].pos.y.fixed - work->pos.y.fixed;
+        self->work[0] = delta_x >> 4;
+        delta_y       = g_BattleEnemyBattlers[*battler - 3].pos.y.fixed - self->pos.y.fixed;
         if (delta_y < 0) {
             delta_y += 0xF;
         }
-        work->work[1] = delta_y >> 4;
-        work->work[2] = 0x40;
-        work->work[5] = -8;
-        delta_z       = g_BattleEnemyBattlers[*battler - 3].pos.z.fixed - work->pos.z.fixed;
+        self->work[1] = delta_y >> 4;
+        self->work[2] = 0x40;
+        self->work[5] = -8;
+        delta_z       = g_BattleEnemyBattlers[*battler - 3].pos.z.fixed - self->pos.z.fixed;
         if (delta_z < 0) {
             delta_z += 0xF;
         }
-        work->work[3] = delta_z >> 4;
-        work->header.step++;
+        self->work[3] = delta_z >> 4;
+        self->header.step++;
         Script_AnimStepOnce();
     }
 }
 
 MATCH static void func_800C244C(void) {
-    PartyMember* work;
+    PartyMember* self;
 
-    work = SELF(PartyMember);
-    work->pos.x.fixed += work->work[0];
-    work->pos.y.fixed += work->work[1];
-    COORD_INT(work->pos.z) += work->work[2];
-    work->pos.z.fixed += work->work[3];
-    work->work[2] += work->work[5];
-    if (work->work[2] == -0x40) {
-        work->header.step++;
+    self = SELF(PartyMember);
+    self->pos.x.fixed += self->work[0];
+    self->pos.y.fixed += self->work[1];
+    COORD_INT(self->pos.z) += self->work[2];
+    self->pos.z.fixed += self->work[3];
+    self->work[2] += self->work[5];
+    if (self->work[2] == -0x40) {
+        self->header.step++;
     }
     Script_AnimStepOnce();
 }
@@ -329,22 +329,22 @@ MATCH static void func_800C256C(void) {
 }
 
 MATCH static void func_800C25D4(void) {
-    PartyMember* work;
+    PartyMember* self;
 
-    work = SELF(PartyMember);
-    work->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    work            = SELF(PartyMember);
-    work->unk_5C    = 3u;
-    work            = SELF(PartyMember);
-    work->unk_5D    = -(work->param.tick * 16);
-    work            = SELF(PartyMember);
-    work->unk_5F    = -(work->param.tick * 16);
-    work            = SELF(PartyMember);
-    work->unk_5E    = -(work->param.tick * 16);
-    work            = SELF(PartyMember);
-    work->arg.count = 8u;
-    work            = SELF(PartyMember);
-    work->header.step++;
+    self = SELF(PartyMember);
+    self->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    self            = SELF(PartyMember);
+    self->unk_5C    = 3u;
+    self            = SELF(PartyMember);
+    self->unk_5D    = -(self->param.tick * 16);
+    self            = SELF(PartyMember);
+    self->unk_5F    = -(self->param.tick * 16);
+    self            = SELF(PartyMember);
+    self->unk_5E    = -(self->param.tick * 16);
+    self            = SELF(PartyMember);
+    self->arg.count = 8u;
+    self            = SELF(PartyMember);
+    self->header.step++;
     Script_AnimStepOnce();
 }
 
