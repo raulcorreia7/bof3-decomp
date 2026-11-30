@@ -126,7 +126,7 @@ Fishing_CatchChoose = { addr = 0x801DC0CC, type = "func", source = "step 13; up 
 Fishing_CatchSlideOut = { addr = 0x801DC248, type = "func", source = "step 14; slides the catch panels out" }
 Fishing_RunSubStep_801DC474 = { addr = 0x801DC474, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Fishing_LureConsume = { addr = 0x801DC4B8, type = "func", source = "removes one lure from the inventory and clears the equipment when none is left" }
-Fishing_FailWaitBanner = { addr = 0x801DC514, type = "func", source = "waits for banner mode 3 then requests banner kind 3" }
+Fishing_FailWaitBanner = { addr = 0x801DC514, type = "func", source = "waits for banner mode 3 then requests banner type 3" }
 Fishing_EndWait = { addr = 0x801DC568, type = "func", source = "waits for the confirm button while the animation loops" }
 Fishing_RunSubStep_801DC590 = { addr = 0x801DC590, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Fishing_RunSubStep_801DC64C = { addr = 0x801DC64C, type = "func", source = "dispatch table indexed by the actor unk_03" }
@@ -148,7 +148,7 @@ Fishing_RunSubStep_801DDBC8 = { addr = 0x801DDBC8, type = "func", source = "disp
 Fishing_ReelPlaySE = { addr = 0x801DDD4C, type = "func", source = "plays the area SE of the reel state when it changes" }
 Fishing_FailStart = { addr = 0x801DDDBC, type = "func", source = "starts script 9, plays area SE 4 and raises the banner" }
 Fishing_SelectGear = { addr = 0x801DDE2C, type = "func", source = "points g_FishingLureRow and g_FishingRodRow at the rows of the equipped lure (g_FishingLure) and rod (g_FishingRod) when each is set" }
-Fishing_BannerRequest = { addr = 0x801DDE94, type = "func", source = "sets the banner kind and advances the banner actor when idle" }
+Fishing_BannerRequest = { addr = 0x801DDE94, type = "func", source = "sets the banner type and advances the banner actor when idle" }
 Fishing_EndOnButton = { addr = 0x801DDF7C, type = "func", source = "switches to UI mode 2 and mode 8 when the button is pressed" }
 Fishing_SpawnFish = { addr = 0x801DE1C0, type = "func", source = "fills the pond's fish rows: per species the g_FishingSpawnCounts count, rolls each fish's length (roll_90) up to the species maximum and sets stamina and stamina_max from the species stamina scaled by length" }
 Fishing_UpdateFish = { addr = 0x801DE4AC, type = "func", source = "runs g_FishingFishStepRoutines[mode] for each of the 30 live pond fish rows, then sets the fish's blend bytes (0x5D..0x5F) from its depth" }

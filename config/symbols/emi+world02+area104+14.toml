@@ -27,6 +27,9 @@ Area_DrawHUDBanner = { addr = 0x801F4188, type = "func", source = "Draws the HUD
 Area_RunStepGauge = { addr = 0x801F45BC, type = "func", source = "runs a step table row then Area_UpdateRunGauge" }
 Area_TidalCavesWalkLeaderByPad = { addr = 0x801F4608, type = "func", source = "area104 routine; role read from the body, the PC port routine at the same address agrees" }
 Actor_FacingToward = { addr = 0x801F4A34, type = "func", source = "Returns the eight-way facing code (a g_FacingStepOffsets row) that points from the actor row to the given position: the signs of dx and dy against the row's x and y select 0 to 7, and equal positions give 1 (func_801F4A34 in area104/14, func_801F4F78 in area121/14)." }
+Area_TurnToFreeFacing = { addr = 0x801F4AE4, type = "func", source = "turns the actor to a free facing" }
+Area_InteractStep = { addr = 0x801F4BB0, type = "func", source = "interact step of the facing probe" }
+Area_ProbeStep = { addr = 0x801F4D24, type = "func", source = "probe step of the facing probe" }
 Area_TidalCavesWalkLeaderStep = { addr = 0x801F4E3C, type = "func", source = "area104 routine; role read from the body, the PC port routine at the same address agrees" }
 Game_RequestMenuOnInput = { addr = 0x801F5034, type = "func", source = "When the FIELD_INPUT_MENU button is pressed and GAME_FLAG_MENU_LOCK is clear: plays SE EMI_SE_ID(1, 5), sets g_GameStateIndex to GAME_REQUEST_MENU, clears the actor step and returns 1; otherwise returns 0." }
 Area_TestViewInput = { addr = 0x801F50A8, type = "func", source = "WORLD_INPUT_VIEW press starts game state 4" }
@@ -35,11 +38,15 @@ Actor_TurnByPad = { addr = 0x801F5140, type = "func", source = "Turns the task f
 Area_UpdatePanelRun = { addr = 0x801F51F0, type = "func", source = "Sets the panel step counter (g_Game.current u.field.counter_11C) to 4 while the run button (WORLD_INPUT_RUN) is held and the actor's byte 0x0B is under 0x40, and to 3 otherwise." }
 Area_UpdateRunGauge = { addr = 0x801F5254, type = "func", source = "Steps the run gauge (byte 0x0B of g_Self, 0 to 0x40) once the re-arm timer at byte 0x0A is spent: while g_InputMasks[WORLD_INPUT_RUN] is held in g_PadStates[0].held it adds 1 per frame and at 0x40 re-arms the timer to 0x1E; on release it lowers the gauge by 3, 2 or 1 for levels from 0x31, from 0x21 and below, halved when header.step (byte 0x02) is nonzero." }
 Area_RunMode_801F53D4 = { addr = 0x801F53D4, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_TorchGaugeDrawBar = { addr = 0x801F5418, type = "func", source = "torch gauge bar quad" }
+Area_TorchGaugeDrawSprite = { addr = 0x801F555C, type = "func", source = "torch gauge sprite" }
+Area_TorchGaugeUpdate = { addr = 0x801F564C, type = "func", source = "updates the gauge while the script is idle" }
 Area_FollowLeaderDraw = { addr = 0x801F5738, type = "func", source = "copies the leader position and projects for draw" }
 Area_SpawnSpinEffect = { addr = 0x801F578C, type = "func", source = "Starts the effect row's scene step: stores the party facing, seeds the panel, tints the row, advances its mode and spawns four rows of type 0x5C eight frames apart, each drawing a rotating semi-transparent quad above the party; at the Tidal Caves entrance without the Sea Charts it spawns none." }
 Area_EndTurn = { addr = 0x801F58E8, type = "func", source = "Stores direction into the last-heading byte D_80145E98 unless a turn to it or to its opposite is refused, then runs the image's step." }
 Area_StartTurn = { addr = 0x801F5988, type = "func", source = "Begins one turning step: when direction is within two steps of the stored direction D_80145E98, moves direction one step toward it, sets the turn velocity at +0x14 to -0x40 or +0x40, the 8-frame timer at +0x09 and state_01 to 2, stores the new direction in D_80145E98, runs Area_UpdateTurn once and returns 1, else returns 0; Area_EndTurn calls it for the direction and for its opposite (direction ^ 4)." }
 Area_UpdateTurn = { addr = 0x801F5AB4, type = "func", source = "Runs one frame of a turning step: adds the velocity at +0x14 to the angle at +0x6C (masked to 0xFFF), counts the timer at +0x09 down and, at zero, sets state_01 to 1 and calls Area_EndTurn, else calls the image's per-frame sync; Area_StartTurn calls it." }
+Area_DrawRisingGroundQuad = { addr = 0x801F5BB0, type = "func", source = "rising ground quad" }
 g_AreaModeRoutines = { addr = 0x801F6A78, source = "same reads as g_AreaModeRoutines in emi/world01/area042/13" }
 g_AreaStepRoutines = { addr = 0x801F6A80, source = "table of Area_RunStep" }
 g_AreaSubStepRoutines = { addr = 0x801F6A90, source = "table of Area_RunSubStep" }

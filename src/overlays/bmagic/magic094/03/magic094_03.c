@@ -1,8 +1,5 @@
 /* magic094: one source file; the bytes show no boundary inside this image. */
 #include "magic094_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC04 */
 MATCH void BMagic_FrostTask(void) {
@@ -27,7 +24,7 @@ MATCH void func_801EEC5C(void) {
     g_BattleEffects[effect_slot].pos.z.fixed  = actor->pos.z.fixed;
     SELF(PartyMember)->param.tick             = 0;
     SELF(PartyMember)->header.mode++;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 /* Copies the selected actor's unk_2E and unk_30 - 0x10; at unk_0B 0xFF releases the target and plays. */

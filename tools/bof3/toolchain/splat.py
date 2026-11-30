@@ -143,11 +143,6 @@ def _close_functions(base: Path) -> None:
 
 
 _TWO_ARG_INCLUDE = re.compile(r'INCLUDE_ASM\(\s*"[^"]*"\s*,\s*([A-Za-z_]\w*)\s*\)')
-_MACRO_PROLOGUE = (
-    "\n#if BOF3_USE_ASM\n"
-    '__asm__(".include \\"include/match/macro.inc\\"\\n");\n'
-    "#endif\n"
-)
 _IDENTIFIER = re.compile(r"^[A-Za-z_]\w*$")
 
 
@@ -162,9 +157,6 @@ def _normalize_stubs(srcdir: Path, before: set[Path]) -> None:
             updated = head + f"INCLUDE_ASM({path.stem});\n"
         else:
             updated = _TWO_ARG_INCLUDE.sub(r"INCLUDE_ASM(\1)", text)
-            if "macro.inc" not in updated:
-                anchor = '#include "common.h"\n'
-                updated = updated.replace(anchor, anchor + _MACRO_PROLOGUE, 1)
         if updated != text:
             path.write_text(updated, encoding="utf-8")
 

@@ -2,10 +2,6 @@
 #include "overlays/commu/shared/Commu_CursorTriangle.h"
 #include "common/util.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "shared/Menu_DrawPortrait.h"
 
 /* func_801D90D8 */
@@ -340,7 +336,7 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
     pressed = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (INPUT_DIRECTIONAL | PADL1 | PADL2 | PADR1 | PADR2));
     cell    = &D_801DAAAC[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn];
     if (pressed & PADLup) {
-        SND_SEPlay(0x100);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         do {
             g_NameEntryRow -= 1;
             if ((s8)g_NameEntryRow < 0) {
@@ -348,7 +344,7 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
             }
         } while (D_801DAAAC[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
     } else if (pressed & PADLdown) {
-        SND_SEPlay(0x100);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         do {
             g_NameEntryRow += 1;
             if ((s8)g_NameEntryRow >= 8) {
@@ -356,7 +352,7 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
             }
         } while (D_801DAAAC[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
     } else if (pressed & PADLleft) {
-        SND_SEPlay(0x100);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         if (*cell != 0 && *cell < 6) {
             g_NameEntryColumn = 9;
         } else {
@@ -368,7 +364,7 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
             } while (D_801DAAAC[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
         }
     } else if (pressed & PADLright) {
-        SND_SEPlay(0x100);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         if (*cell != 0 && *cell < 6) {
             g_NameEntryColumn = 0;
         } else {
@@ -387,18 +383,18 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
         switch (*cell) {
             case 1:
                 if (g_NameEntryPosition < 4) {
-                    SND_SEPlay(0x103);
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                     g_NameEntryPosition += 1;
                 } else {
-                    SND_SEPlay(0x107);
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 }
                 break;
             case 2:
                 if (g_NameEntryPosition != 0) {
-                    SND_SEPlay(0x103);
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                     g_NameEntryPosition -= 1;
                 } else {
-                    SND_SEPlay(0x107);
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 }
                 break;
             case 3:
@@ -408,7 +404,7 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
                 g_PadStates[0].pressed = pad | PADstart;
                 break;
             default:
-                SND_SEPlay(0x103);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                 g_Commu02Scratch.bytes[g_NameEntryPosition] = *cell;
                 if (g_NameEntryPosition < 4) {
                     g_NameEntryPosition += 1;
@@ -419,25 +415,25 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
 
     if ((g_PadStates[0].pressed & PADRright) || (pressed & (PADR1 | PADR2))) {
         if (g_NameEntryPosition < 4) {
-            SND_SEPlay(0x101);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
             g_NameEntryPosition += 1;
         }
         return 0;
     } else if (g_PadStates[0].pressed & PADRleft) {
         if (g_NameEntryPosition != 0) {
-            SND_SEPlay(0x101);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
             g_NameEntryPosition -= 1;
         }
         return 0;
     } else if (pressed & PADL1) {
         if (g_NameEntryPosition != 0) {
-            SND_SEPlay(0x101);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
             g_NameEntryPosition -= 1;
         }
         return 0;
     } else if (pressed & PADL2) {
         if (g_NameEntryPosition != 0) {
-            SND_SEPlay(0x101);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
             g_NameEntryPosition -= 1;
         }
         return 0;
@@ -448,10 +444,10 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
         if (slot != 0 && (g_Commu02Scratch.bytes[slot] == 0xFF || g_Commu02Scratch.bytes[slot] == 0)) {
             g_NameEntryPosition = slot - 1;
         }
-        SND_SEPlay(0x106);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_Commu02Scratch.bytes[g_NameEntryPosition] = 0xFF;
     } else if (g_PadStates[0].pressed & PADstart) {
-        SND_SEPlay(0x104);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         count = 5;
         for (i = 4; i >= 0; i--) {
             if (g_Commu02Scratch.bytes[i] != 0xFF) {

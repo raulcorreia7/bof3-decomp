@@ -295,7 +295,7 @@ MATCH void Boss_EndBattleSet4(void) {
     BOSS008_END_BATTLE_FINISH();
 }
 
-/* Draws a 64-triangle ring of radius phase around the current enemy, white at its centre and the enemy kind's D_800C2640 colour at the rim. */
+/* Draws a 64-triangle ring of radius phase around the current enemy, white at its centre and the enemy type's D_800C2640 colour at the rim. */
 MATCH void func_800C236C(u8 phase) {
     s32           ring[64][2];
     EnemyBattler* enemy;

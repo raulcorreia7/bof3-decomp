@@ -5,13 +5,15 @@ MATCH void Area_RunMode_801F2C18(void) {
     SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C5C(void) {
+/* func_801F2C5C */
+MATCH void Area_TrialStart(void) {
     SELF(Actor)->timer       = 0;
     D_801F53F4               = 0;
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void func_801F2C88(void) {
+/* func_801F2C88 */
+MATCH void Area_TrialBegin(void) {
     volatile Actor* previous;
 
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -29,7 +31,8 @@ MATCH void func_801F2C88(void) {
     previous->header.mode = 2;
 }
 
-MATCH void func_801F2D24(void) {
+/* func_801F2D24 */
+MATCH void Area_TrialWaitPose4(void) {
     volatile Actor* previous;
 
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -52,7 +55,8 @@ MATCH void func_801F2D24(void) {
     }
 }
 
-MATCH void func_801F2E1C(void) {
+/* func_801F2E1C */
+MATCH void Area_TrialCountdown(void) {
     volatile Actor* previous;
     u8              tmp;
 
@@ -85,7 +89,8 @@ MATCH void Area_DrawSelectMode(void) {
     FieldSelectDrawMode();
 }
 
-MATCH void func_801F2F78(void) {
+/* func_801F2F78 */
+MATCH void Area_TrialCooldown(void) {
     u8   tmp;
     u16* halfword;
 
@@ -107,7 +112,8 @@ MATCH void func_801F2F78(void) {
     }
 }
 
-MATCH void func_801F3010(void) {
+/* func_801F3010 */
+MATCH void Area_TrialHit(void) {
     volatile Actor* previous;
 
     SELF(Actor)->timer = 0;
@@ -125,7 +131,8 @@ MATCH void func_801F3010(void) {
     previous->header.mode = 7;
 }
 
-MATCH void func_801F30B8(void) {
+/* func_801F30B8 */
+MATCH void Area_TrialWaitPose8(void) {
     volatile Actor* previous;
 
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -148,7 +155,8 @@ MATCH void Area_DrawSelectMode_801F317C(void) {
     FieldSelectDrawMode();
 }
 
-MATCH void func_801F31D0(void) {
+/* func_801F31D0 */
+MATCH void Area_TrialEnd(void) {
     volatile Actor* previous;
     u8*             table;
 
@@ -167,12 +175,14 @@ MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F46B0, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F3288(void) {
+/* func_801F3288 */
+MATCH void Area_TargetStart(void) {
     SELF(Actor)->timer       = 0;
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void func_801F32AC(void) {
+/* func_801F32AC */
+MATCH void Area_TargetArm(void) {
     Actor* e;
     u8     index;
 
@@ -188,7 +198,8 @@ MATCH void func_801F32AC(void) {
     }
 }
 
-MATCH void func_801F3344(void) {
+/* func_801F3344 */
+MATCH void Area_TargetCue(void) {
     Actor* s;
     Actor* e;
     u8     index;
@@ -209,7 +220,8 @@ MATCH void func_801F3344(void) {
     g_Self = s;
 }
 
-MATCH void func_801F33F0(void) {
+/* func_801F33F0 */
+MATCH void Area_TargetStrike(void) {
     Actor* s;
     Actor* e;
     u8*    flag;
@@ -240,7 +252,8 @@ MATCH void func_801F33F0(void) {
     g_Self = s;
 }
 
-MATCH void func_801F34FC(void) {
+/* func_801F34FC */
+MATCH void Area_TargetWaitPose2(void) {
     Actor* s;
     Actor* e;
     u8     index;
@@ -257,7 +270,8 @@ MATCH void func_801F34FC(void) {
     g_Self = s;
 }
 
-MATCH void func_801F357C(void) {
+/* func_801F357C */
+MATCH void Area_TargetRearm(void) {
     FieldActivateActor();
 }
 
@@ -265,7 +279,8 @@ MATCH void func_801F357C(void) {
 MATCH void Area_DoNothing(void) {
 }
 
-MATCH void func_801F365C(void) {
+/* func_801F365C */
+MATCH void Area_TargetWaitPose8(void) {
     Actor* s;
     Actor* e;
     u8     index;
@@ -290,7 +305,8 @@ MATCH void func_801F36DC(void) {
 MATCH void Area_DoNothing_801F37B4(void) {
 }
 
-MATCH void func_801F37BC(void) {
+/* func_801F37BC */
+MATCH void Area_TargetRecoil(void) {
     Actor* s;
     Actor* e;
     u8     index;
@@ -333,7 +349,8 @@ MATCH void func_801F38DC(void) {
 MATCH void Area_DoNothing_801F39B4(void) {
 }
 
-MATCH void func_801F39BC(void) {
+/* func_801F39BC */
+MATCH void Area_TargetEnd(void) {
     Actor* s;
     Actor* e;
     s32    index;
@@ -354,18 +371,20 @@ MATCH void Area_RunMode2(void) {
     SYS_DISPATCH_BYTE(g_AreaMode2Routines, SELF(Actor)->header.mode);
 }
 
-/* Thirty-second field countdown: func_801F3AA8 starts it, func_801F3AE8
- * advances it at 30 frames per second, and func_801F3C2C draws
+/* Thirty-second field countdown: Area_TimerStart starts it, Area_TimerTick
+ * advances it at 30 frames per second, and Area_TimerDrawTime draws
  * seconds/hundredths. The work row's tint bytes hold it (0x5D and 0x5E). */
-MATCH void func_801F3AA8(void) {
+/* func_801F3AA8 */
+MATCH void Area_TimerStart(void) {
     SELF(Actor)->tint.steps.delta.r = 0;
     SELF(Actor)->tint.steps.delta.g = 30;
     SELF(Actor)->header.mode        = SELF(Actor)->header.mode + 1;
 }
 
-MATCH void func_801F3AE8(void) {
-    func_801F3C2C();
-    func_801F3D18();
+/* func_801F3AE8 */
+MATCH void Area_TimerTick(void) {
+    Area_TimerDrawTime();
+    Area_TimerDrawCount();
 
     SELF(Actor)->tint.steps.delta.r = (SELF(Actor)->tint.steps.delta.r - 1);
     if (SELF(Actor)->tint.steps.delta.r < 0) {
@@ -396,7 +415,8 @@ MATCH void func_801F3BB4(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F3C2C(void) {
+/* func_801F3C2C */
+MATCH void Area_TimerDrawTime(void) {
     Actor* scratch;
     char*  buf;
 
@@ -415,7 +435,8 @@ MATCH void func_801F3C2C(void) {
     UI_TextDraw(151, 57, 0, TEXT_LENGTH_MAX, buf);
 }
 
-MATCH void func_801F3D18(void) {
+/* func_801F3D18 */
+MATCH void Area_TimerDrawCount(void) {
     char* buffer;
     char* fmt;
     u8    value;

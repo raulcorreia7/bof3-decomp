@@ -1,8 +1,5 @@
 /* magic050: one source file; the bytes show no boundary inside this image. */
 #include "magic050_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC10 */
 
@@ -37,7 +34,7 @@ MATCH void BMagic_PollenStart(void) {
         SELF(PartyMember)->param.tick += 1;
         i++;
     } while (i < 10);
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 /* func_801EEDF8 */

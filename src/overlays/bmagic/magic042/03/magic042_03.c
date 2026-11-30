@@ -1,8 +1,5 @@
 /* magic042: one source file; the bytes show no boundary inside this image. */
 #include "magic042_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC18 */
 MATCH void BMagic_BurstUpdate(void) {
@@ -23,7 +20,7 @@ MATCH void BMagic_BurstInit(void) {
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     SELF(PartyMember)->param.tick += 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"

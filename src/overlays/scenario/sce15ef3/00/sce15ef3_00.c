@@ -1,10 +1,6 @@
 /* sce15ef3: one source file; the bytes show no boundary inside this image. */
 #include "sce15ef3_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 /* func_801D0C48 */
@@ -141,7 +137,7 @@ MATCH void Scene_Scenario15BeamStart(void) {
     point[2] -= TO_COORD(256);
     Camera_ProjectPoint(point, &end);
     SELF(Actor)->unk_32 = ratan2(end.vy - start.vy, end.vx - start.vx) + ANGLE_90;
-    SND_SEPlay(0x202);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
 }
 
 /* func_801D11C8 */

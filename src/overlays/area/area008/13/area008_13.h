@@ -29,35 +29,60 @@ extern char        WORLD00_AREA008_D_801F2C04[];
 extern char        WORLD00_AREA008_D_801F2C10[];
 extern Callback    g_AreaModeRoutines[10];
 
-void func_801F2D24(void);
+/* func_801F2C5C */
+void Area_TrialStart(void);
+/* func_801F2C88 */
+void Area_TrialBegin(void);
+/* func_801F2D24 */
+void Area_TrialWaitPose4(void);
+/* func_801F2E1C */
+void Area_TrialCountdown(void);
+/* func_801F39BC */
+void Area_TargetEnd(void);
 /* func_801F2F24 */
 void Area_DrawSelectMode(void);
-void func_801F2F78(void);
-void func_801F3010(void);
-void func_801F30B8(void);
+/* func_801F2F78 */
+void Area_TrialCooldown(void);
+/* func_801F3010 */
+void Area_TrialHit(void);
+/* func_801F30B8 */
+void Area_TrialWaitPose8(void);
 /* func_801F317C */
 void Area_DrawSelectMode_801F317C(void);
-void func_801F31D0(void);
-void func_801F3288(void);
-void func_801F32AC(void);
-void func_801F3344(void);
-void func_801F33F0(void);
-void func_801F34FC(void);
-void func_801F357C(void);
+/* func_801F31D0 */
+void Area_TrialEnd(void);
+/* func_801F3288 */
+void Area_TargetStart(void);
+/* func_801F32AC */
+void Area_TargetArm(void);
+/* func_801F3344 */
+void Area_TargetCue(void);
+/* func_801F33F0 */
+void Area_TargetStrike(void);
+/* func_801F34FC */
+void Area_TargetWaitPose2(void);
+/* func_801F357C */
+void Area_TargetRearm(void);
 /* func_801F3654 */
 void Area_DoNothing(void);
-void func_801F365C(void);
+/* func_801F365C */
+void Area_TargetWaitPose8(void);
 void func_801F36DC(void);
 /* func_801F37B4 */
 void Area_DoNothing_801F37B4(void);
-void func_801F37BC(void);
+/* func_801F37BC */
+void Area_TargetRecoil(void);
 /* func_801F39B4 */
 void Area_DoNothing_801F39B4(void);
-void func_801F3AA8(void);
-void func_801F3AE8(void);
+/* func_801F3AA8 */
+void Area_TimerStart(void);
+/* func_801F3AE8 */
+void Area_TimerTick(void);
 void func_801F3BB4(void);
-void func_801F3C2C(void);
-void func_801F3D18(void);
+/* func_801F3C2C */
+void Area_TimerDrawTime(void);
+/* func_801F3D18 */
+void Area_TimerDrawCount(void);
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 /* func_801F42D4 */
 void Area_AnswerPickMessageScript(void);
@@ -71,7 +96,8 @@ void func_801F4424(void);
 /* func_801F450C */
 void Area_AddCameraOffsetX20(void);
 void Area_ResetCameraOffsetY(void);
-void func_801F4600(void);
+/* func_801F4600 */
+void Area_Actor6StepLeft(void);
 /* func_801F461C */
 void Area_ClearCellCodes(void);
 

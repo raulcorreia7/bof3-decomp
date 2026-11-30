@@ -60,9 +60,12 @@ void                   func_801F3084(void);
 void                   Area_ClearEffectRows(void);
 s32                    Area_UpdateEffectRows(void);
 s32                    Area_GetCursor(s32* x, s32* y);
-void                   func_801F3A14(s32 x, s32 y);
-void                   func_801F3BA0(s32 x, s32 y);
-void                   func_801F3C4C(s32 x, s32 y);
+/* func_801F3A14 */
+void                   Area_BlockShiftX(s32 x, s32 y);
+/* func_801F3BA0 */
+void                   Area_BlockDropColumn(s32 x, s32 y);
+/* func_801F3C4C */
+void                   Area_BlockRestore(s32 x, s32 y);
 void                   func_801A4BC0(s32 x, s32 y, s32 value);
 
 void func_801F431C(void);
@@ -82,11 +85,11 @@ void func_801F431C(void);
         if (ok != 0) {                                                       \
             if (g_ScriptVars[3] == 10) {                                     \
                 if (SELF(Actor)->pos.x.fixed != (stop_x)) {                  \
-                    func_801F3BA0(x, y);                                     \
+                    Area_BlockDropColumn(x, y);                              \
                     g_ScriptState->cursor += 6;                              \
                 }                                                            \
             } else if (g_ScriptVars[3] == 20) {                              \
-                func_801F3A14(x, y);                                         \
+                Area_BlockShiftX(x, y);                                      \
                 if (SELF(Actor)->pos.x.fixed == TO_COORD_HALF(133)) {        \
                     g_ScriptState->cursor += 3;                              \
                     /* FAKE: keeps the step store after the cursor store. */ \

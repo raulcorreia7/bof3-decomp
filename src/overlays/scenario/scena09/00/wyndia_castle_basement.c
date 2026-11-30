@@ -1,10 +1,6 @@
 /* scena09: wyndia castle basement. */
 #include "scena09_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FAE0C */
 MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
     u8* request;

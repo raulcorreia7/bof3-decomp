@@ -1,8 +1,5 @@
 /* magic082: code that recurs in other battle magic overlays. */
 #include "magic082_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F0260 */
 MATCH void BMagic_SteroidsSpikeOrbit(void) {

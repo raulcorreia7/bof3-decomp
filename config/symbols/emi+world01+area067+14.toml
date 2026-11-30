@@ -1,16 +1,37 @@
 ["emi/world01/area067/14"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RippleStart = { addr = 0x801F2C48, type = "func", source = "sets up the ripple quad and its draw link" }
+Area_RippleSpin = { addr = 0x801F2DA0, type = "func", source = "radius grows while the rays spin" }
+Area_RipplePause = { addr = 0x801F2E48, type = "func", source = "90 frame pause" }
+Area_RippleOpen = { addr = 0x801F2E98, type = "func", source = "opens the quad" }
+Area_RipplePour = { addr = 0x801F2F5C, type = "func", source = "pours the drops" }
+Area_RippleClose = { addr = 0x801F3048, type = "func", source = "closes the quad by 8 per frame" }
+Area_RippleLift = { addr = 0x801F30EC, type = "func", source = "lifts the quad" }
+Area_RippleEnd = { addr = 0x801F318C, type = "func", source = "sets the window channel bit and clears the actor" }
+Area_RippleDrawRays = { addr = 0x801F31C8, type = "func", source = "eight rays" }
+Area_RippleDrawDisc = { addr = 0x801F3394, type = "func", source = "disc rows" }
+Area_RippleDrawRings = { addr = 0x801F358C, type = "func", source = "rings" }
+Area_DropDraw = { addr = 0x801F38A0, type = "func", source = "one drop quad" }
 Area_ClearEffectRows = { addr = 0x801F39AC, type = "func", source = "clears the in-use word of each of the 128 work rows" }
+Area_DropsDraw = { addr = 0x801F39D8, type = "func", source = "steps and draws the 128 drop rows" }
 Area_FindFreeEffectRow = { addr = 0x801F3A9C, type = "func", source = "first work row whose in-use word is zero" }
+Area_RippleDrawCurtain = { addr = 0x801F3AD8, type = "func", source = "curtain band" }
+Area_DropLaunch = { addr = 0x801F3D54, type = "func", source = "sets a drop moving at a random angle" }
 Area_AnswerPickMessageScript = { addr = 0x801F3E04, type = "func", source = "choice selects the message and script variable" }
 UI_MessageAnswerSet = { addr = 0x801F3E50, type = "func", source = "Stores the message id the answer table D_801F5390 holds for the menu choice g_UIMessageChoice in g_UIMessageRequest." }
 Area_AnswerPickMessageScript_801F3E7C = { addr = 0x801F3E7C, type = "func", source = "choice selects the message and script variable" }
+Area_Actor0StepRight = { addr = 0x801F3EE4, type = "func", source = "actor 0 x + 0x800" }
+Area_SpawnType2DAtFocus = { addr = 0x801F3F00, type = "func", source = "spawns actor type 2D" }
 Area_ProbePartySlot0Type3 = { addr = 0x801F4124, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_ProbePartySlot1Type3 = { addr = 0x801F41A4, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_ProbePartySlot2Type3 = { addr = 0x801F4224, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_ProbePartySlot0Type1 = { addr = 0x801F42A4, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_ProbePartySlot1Type1 = { addr = 0x801F4324, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_ProbePartySlot2Type1 = { addr = 0x801F43A4, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+Area_Actor0StepLeft = { addr = 0x801F4424, type = "func", source = "actor 0 x - 0x800" }
+Area_Actor1StepRight = { addr = 0x801F4440, type = "func", source = "actor 1 x + 0x800" }
+Area_Actor1StepLeft = { addr = 0x801F445C, type = "func", source = "actor 1 x - 0x800" }
+Area_StopSequence = { addr = 0x801F4478, type = "func", source = "stops the sequence" }
 Area_ProbePartySlot0Type4 = { addr = 0x801F449C, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_StartGeneFoundEvent = { addr = 0x801F45E4, type = "func", source = "Scene_StartEvent(44) is SCENE_EVENT_GENE_FOUND" }

@@ -1,8 +1,5 @@
 /* magic124: one source file; the bytes show no boundary inside this image. */
 #include "magic124_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC14 */
 MATCH void BMagic_ThundrBreathTask(void) {
@@ -49,7 +46,7 @@ MATCH void BMagic_ThundrBreathStart(void) {
         BMAGIC_EFFECT_SLOTS[slot].target.party = task;
         SELF(PartyMember)->param.tick++;
     }
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 #include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"

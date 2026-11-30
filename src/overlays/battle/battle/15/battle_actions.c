@@ -1,8 +1,5 @@
 /* The action queue: queueing and committing a command, the random picks and the action sound. */
 #include "battle_15.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* queues one battler action: allocates a queued slot, points it at
  *           the local or enemy work record, stores the signed magnitude and

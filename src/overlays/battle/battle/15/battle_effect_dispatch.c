@@ -1,4 +1,4 @@
-/* The effect dispatch: the effect steps by kind and the tables that route them. */
+/* The effect dispatch: the effect steps by type and the tables that route them. */
 #include "battle_15.h"
 
 MATCH void func_800AD26C(void) {

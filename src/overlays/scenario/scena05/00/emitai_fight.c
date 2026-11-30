@@ -4,10 +4,6 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FB66C */
 MATCH void Scene_EmitaiFightRun(void) {
     u8*  mode;
@@ -63,16 +59,16 @@ MATCH void Scene_EmitaiFightRun(void) {
             SYS_SetFlag(g_SceneFlags, 0x28);
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Game_RequestAreaChange(0x51, TO_COORD(53), TO_COORD(7), 0x81);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), 0x81);
                     break;
                 case 2:
-                    Game_RequestAreaChange(0x51, TO_COORD(53), TO_COORD(7), 0x80);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), 0x80);
                     break;
             }
             break;
         case 8:
             SND_SeqStop(0, 0);
-            SND_SEPlay(0x208);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
             g_SndVoiceTargetVolume[16] = 0x7F;
             g_SndVoiceVolume[16]       = 0;
             g_ScenarioState.step       = 9;
@@ -94,14 +90,14 @@ MATCH void Scene_EmitaiFightRun(void) {
             timer = &g_ScenarioState.timer_06;
             (*timer)++;
             if (*timer >= 200) {
-                SND_SEPlay(0x209);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
                 *timer               = 0;
                 g_ScenarioState.step = 12;
             }
             SND_VoiceDecreaseTargetVolume(0x10, 4);
             SND_StartVolumeSweep(0x10);
             if ((s8)g_SndVoiceTargetVolume[16] < 9) {
-                SND_SEPlay(0x209);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
                 *timer               = 0;
                 g_ScenarioState.step = 12;
             }
@@ -121,17 +117,17 @@ MATCH void Scene_EmitaiFightRun(void) {
             SYS_SetFlag(g_SceneFlags, 0x29);
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Game_RequestAreaChange(0x51, TO_COORD(53), TO_COORD(7), 0x83);
-                    g_GamePrevSelection = 0xFF;
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), 0x83);
+                    g_GamePrevSelection = GAME_NONE;
                     break;
                 case 2:
-                    Game_RequestAreaChange(0x51, TO_COORD(53), TO_COORD(7), 0x82);
-                    g_GamePrevSelection = 0xFF;
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), 0x82);
+                    g_GamePrevSelection = GAME_NONE;
                     break;
             }
             break;
         case 16:
-            SND_SEPlay(0x208);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
             g_ScenarioState.step = 21;
             break;
         case 21:
@@ -140,8 +136,8 @@ MATCH void Scene_EmitaiFightRun(void) {
             }
             g_ScenarioState.step = 22;
             SYS_SetFlag(g_SceneFlags, 0x2A);
-            Game_RequestAreaChange(0x51, TO_COORD(90), TO_COORD(6), 0x84);
-            g_GamePrevSelection = 0xFF;
+            Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(90), TO_COORD(6), 0x84);
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 22:
             if (g_ScriptVars[0] != 0x10) {
@@ -151,12 +147,12 @@ MATCH void Scene_EmitaiFightRun(void) {
             g_ScriptVars[2]      = 2;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Game_RequestAreaChange(0x51, TO_COORD(197), TO_COORD(14), 0x86);
-                    g_GamePrevSelection = 0xFF;
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(197), TO_COORD(14), 0x86);
+                    g_GamePrevSelection = GAME_NONE;
                     break;
                 case 2:
-                    Game_RequestAreaChange(0x51, TO_COORD(197), TO_COORD(14), 0x85);
-                    g_GamePrevSelection = 0xFF;
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(197), TO_COORD(14), 0x85);
+                    g_GamePrevSelection = GAME_NONE;
                     break;
             }
             break;
@@ -164,7 +160,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             if (g_ScriptVars[0] != 6) {
                 break;
             }
-            SND_SEPlay(0x209);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
             Game_BattleStartScripted(0x15);
             g_ScenarioState.step = 25;
             break;
@@ -190,11 +186,11 @@ MATCH void Scene_EmitaiFightRun(void) {
             g_ScenarioState.step = 27;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Game_RequestAreaChange(0x51, TO_COORD(52), TO_COORD(9), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(52), TO_COORD(9), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
                     g_GamePrevSelection = 0x4E;
                     break;
                 case 2:
-                    Game_RequestAreaChange(0x51, TO_COORD(52), TO_COORD(9), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(52), TO_COORD(9), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP);
                     g_GamePrevSelection = 0x4E;
                     break;
             }
@@ -204,7 +200,7 @@ MATCH void Scene_EmitaiFightRun(void) {
                 break;
             }
             g_ScenarioState.step = 28;
-            Game_RequestAreaChange(0x4E, TO_COORD(40), TO_COORD(173), 0x88);
+            Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(40), TO_COORD(173), 0x88);
             g_GamePrevSelection = 0x4F;
             break;
         case 28:
@@ -223,10 +219,10 @@ MATCH void Scene_EmitaiFightRun(void) {
             SYS_SetFlag(g_SceneFlags, 0x2B);
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Game_RequestAreaChange(0x51, TO_COORD(52), TO_COORD(7), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(52), TO_COORD(7), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_RIGHT);
                     break;
                 case 2:
-                    Game_RequestAreaChange(0x51, TO_COORD(52), TO_COORD(7), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(52), TO_COORD(7), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_RIGHT);
                     break;
             }
             break;

@@ -1,8 +1,5 @@
 /* magic054: one source file; the bytes show no boundary inside this image. */
 #include "magic054_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC2C */
 MATCH void BMagic_HowlingTask(void) {
@@ -82,7 +79,7 @@ MATCH void BMagic_HowlingStart(void) {
             g_Game.members[i].header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
         }
     }
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 #include "overlays/bmagic/shared/Effect_Hit.h"

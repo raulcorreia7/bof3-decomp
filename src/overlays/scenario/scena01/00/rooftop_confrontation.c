@@ -5,10 +5,6 @@
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* The Wyndia rooftop confrontation: the shop hand-off, the party-size choice and the escape route. */
 /* func_801FA24C */
 MATCH void Scene_RooftopConfrontationRun(void) {
@@ -50,14 +46,14 @@ MATCH void Scene_RooftopConfrontationRun(void) {
                 g_ScriptVars[0]          = 5;
                 g_ScenarioState.timer_06 = 0;
                 g_ScenarioState.step     = 3;
-                SND_SEPlay(0x200);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
                 g_AreaSceneMode = 2;
             }
             break;
         case 3:
             g_ScenarioState.timer_06++;
             if (g_ScenarioState.timer_06 >= 180) {
-                SND_SEPlay(0x207);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
                 g_ScenarioState.timer_06 = 0;
                 g_ScriptVars[0]          = 8;
                 g_ScenarioState.step     = 4;
@@ -105,7 +101,7 @@ MATCH void Scene_RooftopConfrontationRun(void) {
             timer                    = g_ScenarioState.timer_06;
             g_ScenarioState.timer_06 = timer - 1;
             if (timer == 0) {
-                SND_SEPlay(0x204);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
                 UI_MessageStartArea(MSG_SCENA01_019);
                 g_GameStateIndex     = 2;
                 g_ScenarioState.step = 17;
@@ -114,8 +110,8 @@ MATCH void Scene_RooftopConfrontationRun(void) {
         }
         case 17:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                UI_ModeSet(0xE);
-                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
+                UI_ModeSet(UI_MODE_LONG_FADE_IN);
+                g_AreaDrawFlags      = 0x1F;
                 g_ScenarioState.step = 18;
             }
             break;

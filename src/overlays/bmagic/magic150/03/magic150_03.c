@@ -1,8 +1,5 @@
 /* magic150: one source file; the bytes show no boundary inside this image. */
 #include "magic150_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/bmagic/shared/func_801EEC20.h"
 
@@ -15,7 +12,7 @@ MATCH void BMagic_EyeBeamStart(void) {
     func_801EF6B0();
     SELF(PartyMember)->unk_09 = 0x3C;
     SELF(PartyMember)->header.mode += 1;
-    SND_SEPlay(0x100);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 /* func_801EED60 */

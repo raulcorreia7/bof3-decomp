@@ -2,10 +2,6 @@
 #include "scena04_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 MATCH void func_801F6D44(void) {
@@ -659,7 +655,7 @@ MATCH void func_801F8680(void) {
                 break;
             }
             Area_CellSetPalette(0x57, 0x12);
-            SND_SEPlay(0x103);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             g_ScenarioState.step = 3;
             break;
         case 3:
@@ -689,7 +685,7 @@ MATCH void func_801F8680(void) {
                 *timer = *timer - 1;
                 break;
             }
-            SND_SEPlay(0x200);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
             *timer               = 0x3C;
             g_ScenarioState.step = 6;
             g_ScriptVars[0]++;
@@ -826,7 +822,7 @@ MATCH void func_801F8680(void) {
             g_ScriptVars[0] = 0;
             Game_RequestAreaChange(AREA_ID_MOMO_TOWER_OUTSIDE, TO_COORD(0x1E), TO_COORD(0x24), FACING_RIGHT);
             g_GamePrevSelection  = 0x54;
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             g_ScenarioState.step = 0x13;
             break;
         }
@@ -851,7 +847,7 @@ MATCH void func_801F8680(void) {
             g_ScriptVars[0] = 0;
             SYS_SetFlag(g_SceneFlags, 4);
             Game_RequestAreaChange(AREA_ID_MOMO_TOWER_FIRST_FLOOR, TO_COORD(0xAC), TO_COORD(0x21), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             g_ScenarioState.step = 0x15;
             break;
         }

@@ -1,10 +1,6 @@
 /* scena13: one object of the overlay link; its role is not known yet. */
 #include "scena13_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Step script: camera-actor cuts, area changes and scene flags 0x11 to 0x16. */
 MATCH void func_801F9F18(void) {
     switch (g_ScenarioState.step) {
@@ -44,8 +40,8 @@ MATCH void func_801F9F18(void) {
                 SYS_SetFlag(g_SceneFlags, 0x11);
                 SYS_SetFlag(g_SceneFlags, 0x21);
                 func_8019FA28(0x8F, 0x350000, 0x330000, 0x84);
-                g_GameRequestType    = 0xFF;
-                g_GamePrevSelection  = 0xFF;
+                g_GameRequestType    = GAME_NONE;
+                g_GamePrevSelection  = GAME_NONE;
                 g_ScenarioState.step = 5;
             }
             break;
@@ -58,8 +54,8 @@ MATCH void func_801F9F18(void) {
             break;
         case 6:
             if (--g_ScenarioState.timer_06 == 0) {
-                UI_ModeSet(1);
-                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
+                UI_ModeSet(UI_MODE_FADE_IN);
+                g_AreaDrawFlags      = 0x1F;
                 g_AreaCameraAngle.vx = -0x1CE;
                 g_AreaCameraOffsetZ  = -0x780;
                 D_801FBFEC           = func_8019601C();
@@ -93,7 +89,7 @@ MATCH void func_801F9F18(void) {
             break;
         case 9:
             if (g_ScriptVars[0] == 0xC) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 10;
             }
             break;
@@ -115,15 +111,15 @@ MATCH void func_801F9F18(void) {
                 SYS_SetFlag(g_SceneFlags, 0x22);
                 SYS_ClearFlag(g_SceneFlags, 0x21);
                 func_8019FA28(0x8F, 0x90000, 0x4C0000, 0x85);
-                g_GameEntryMode      = 0xFF;
-                g_GameRequestType    = 0xFF;
+                g_GameEntryMode      = GAME_NONE;
+                g_GameRequestType    = GAME_NONE;
                 g_ScenarioState.step = 13;
             }
             break;
         case 13:
             if (g_SysThreads[2].state == 0) {
-                UI_ModeSet(1);
-                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
+                UI_ModeSet(UI_MODE_FADE_IN);
+                g_AreaDrawFlags      = 0x1F;
                 g_ScenarioState.step = 14;
             }
             break;
@@ -168,8 +164,8 @@ MATCH void func_801F9F18(void) {
                 SYS_SetFlag(g_SceneFlags, 0x14);
                 SYS_ClearFlag(g_SceneFlags, 0x22);
                 func_8019FA28(0x8F, 0x78000, 0x508000, 0x88);
-                g_GameEntryMode      = 0xFF;
-                g_GameRequestType    = 0xFF;
+                g_GameEntryMode      = GAME_NONE;
+                g_GameRequestType    = GAME_NONE;
                 g_AreaDrawFlags      = 0;
                 g_ScenarioState.step = 27;
             }

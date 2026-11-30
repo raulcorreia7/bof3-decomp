@@ -2,10 +2,6 @@
 #include "scena04_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Spawns one actor of type 0x13 at the camera angle (angle_x, angle_y, angle_z) on layer_id. */
 #define SCENE_SPAWN_AT(angle_x, angle_y, angle_z, layer_id)                       \
     g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();                        \
@@ -184,7 +180,7 @@ MATCH void func_801F8F98(void) {
             }
             g_GameFlags |= 0x80;
             Game_RequestAreaChange(AREA_ID_MOMO_TOWER_WORLD_MAP, TO_COORD(46), TO_COORD(33), 1);
-            g_GameRequestType = 0xFF;
+            g_GameRequestType = GAME_NONE;
             SYS_SetFlag(g_SceneFlags, 7);
             g_ScenarioState.step = 17;
             break;
@@ -245,10 +241,6 @@ MATCH void func_801F8F98(void) {
         func_801F9CFC();
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F9CFC(void) {
     s32 offset = D_801FA220[(g_FrameCount >> 1) & 0x3];

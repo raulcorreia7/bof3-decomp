@@ -3,10 +3,6 @@
 #include "area/map.h"
 #include "engine/game/00/game_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FB914 */
 MATCH void Scene_Battle30Part1Run(void) {
     u8 slot;
@@ -139,10 +135,6 @@ MATCH void Scene_Battle30Part1Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FC094(void) {
     u8 i;

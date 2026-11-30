@@ -15,7 +15,8 @@
 extern u32      D_80117000;
 extern u8       D_80144ED0[];
 extern u16      D_80146258;
-void            func_80117B60(s32 scale);
+/* func_80117B60 */
+void            Area_DimPalette(s32 scale);
 extern Callback D_8011818C[];
 extern Callback D_80118194[];
 extern Callback D_8011819C[];
@@ -34,11 +35,16 @@ extern u8          D_801181D4[][4];
 extern AreaSprite* D_801181DC;
 extern u16         D_1F800034_U16[2];
 
-void func_801170D8(AreaSprite* sprite);
-void func_801172D0(void);
-u8   func_80117410(void);
+/* func_801170D8 */
+void Area_SparkDraw(AreaSprite* sprite);
+/* func_801172D0 */
+void Area_SparkScatter(void);
+/* func_80117410 */
+u8   Area_SparksDraw(void);
 
-u8   func_80117900(void);
-void func_80117E78(s32 brightness, s32 unused);
+/* func_80117900 */
+u8   Area_ShardsDraw(void);
+/* func_80117E78 */
+void Area_GlowDraw(s32 brightness, s32 unused);
 
 #endif

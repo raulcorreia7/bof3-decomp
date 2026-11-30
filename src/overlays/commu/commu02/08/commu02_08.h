@@ -197,7 +197,7 @@ s8   Fairy_UpdateNameEntry();
 /* func_801DA8E8 */
 void Fairy_ApplyFairyName(void);
 /* func_801D830C */
-void Fairy_DrawFairyBox(s32 x, s32 y, u8 kind, u8 mode);
+void Fairy_DrawFairyBox(s32 x, s32 y, u8 fairy_id, u8 mode);
 /* The area text bank indexes of the tables the fairy name halves come from. */
 #define FAIRY_NAME_FIRST_HALF_INDEX  496
 #define FAIRY_NAME_SECOND_HALF_INDEX 560

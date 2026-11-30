@@ -2,10 +2,6 @@
 #include "scena05_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 void func_801FC808(void);
 
 /* func_801F98A4 */

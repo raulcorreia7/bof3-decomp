@@ -62,7 +62,7 @@ MATCH s32 func_801F3A6C(s32 x, s32 y) {
 MATCH void func_801F3B20(void) {
     SYS_SetFlag(g_SceneEventFlags, 69);
     Area_CellSetPalette(74, 30);
-    SND_SEPlay(265);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));
     Area_CellSetCode(73, 30, 161);
     Area_CellSetCode(73, 31, 161);
     Area_CellSetCode(77, 51, 161);

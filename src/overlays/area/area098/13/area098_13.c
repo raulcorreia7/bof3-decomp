@@ -189,7 +189,7 @@ MATCH void Area_DeisRayStart(void) {
     SELF(Actor)->unk_0A = 0;
     SELF(Actor)->unk_06 = 16;
     SELF(Actor)->header.mode++;
-    SND_SEPlay(516);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
 
 MATCH void func_801F35B0(void) {
@@ -441,7 +441,7 @@ MATCH void Area_DeisMoteWall(void) {
     s32 fade;
 
     if (SELF(Actor)->screen_y == 90) {
-        SND_SEPlay(0x201);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
     }
     level                 = SELF(Actor)->screen_y;
     SELF(Actor)->screen_y = level + 1;

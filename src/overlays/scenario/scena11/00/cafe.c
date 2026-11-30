@@ -2,10 +2,6 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F83C8 */
 MATCH void Scene_CafeRun(void) {
     u8           index;
@@ -29,7 +25,7 @@ MATCH void Scene_CafeRun(void) {
             SND_SeqFadeOut(0, 0, 4, 0x1E);
             SYS_SetFlag(g_SceneFlags, 7);
             g_ScenarioState.step = 2;
-            Game_RequestAreaChange(0x44, 0x300000, 0x198000, 0x82);
+            Game_RequestAreaChange(AREA_ID_CAFE, 0x300000, 0x198000, 0x82);
             g_GamePrevSelection = 0x7D;
             break;
         }
@@ -82,7 +78,7 @@ MATCH void Scene_CafeRun(void) {
             g_GameState = &g_Game.members[0];
             SELF_SET(&g_Game.members[0]);
             D_80145FA8 &= 0xBF;
-            SND_SEPlay(0x201);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             SND_SeqFadeOut(0, 1, 4, 0x1E);
             g_ScenarioState.step = 9;
             break;
@@ -118,7 +114,7 @@ MATCH void Scene_CafeRun(void) {
                 break;
             }
             g_ScenarioState.step = 0xD;
-            Game_RequestAreaChange(0x44, 0x2E8000, 0x178000, 0x84);
+            Game_RequestAreaChange(AREA_ID_CAFE, 0x2E8000, 0x178000, 0x84);
             g_GamePrevSelection = 0x7C;
             break;
         case 0xD:
@@ -157,7 +153,7 @@ MATCH void Scene_CafeRun(void) {
             *progress            = 0;
             g_ScenarioState.step = 0x13;
             SYS_SetFlag(g_SceneFlags, 8);
-            Game_RequestAreaChange(0x44, 0x2E8000, 0x178000, 0x86);
+            Game_RequestAreaChange(AREA_ID_CAFE, 0x2E8000, 0x178000, 0x86);
             g_GamePrevSelection = 0x7C;
             break;
         }
@@ -174,7 +170,7 @@ MATCH void Scene_CafeRun(void) {
             } else {
                 UI_MessageStartArea(MSG_SCENA11_050);
                 g_GameStateIndex = 2;
-                SND_SEPlay(0x106);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 g_ScenarioState.step = 0x14;
             }
             break;
@@ -221,7 +217,7 @@ MATCH void Scene_CafeRun(void) {
             *progress            = 0;
             g_ScenarioState.step = 0x2A;
             SND_SeqFadeOut(0, 0, 4, 0x1E);
-            Game_RequestAreaChange(0x44, 0x300000, 0x198000, 0x88);
+            Game_RequestAreaChange(AREA_ID_CAFE, 0x300000, 0x198000, 0x88);
             g_GamePrevSelection = 0x7D;
             break;
         }

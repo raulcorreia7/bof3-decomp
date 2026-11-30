@@ -7,10 +7,6 @@
 #include "menu/gameui.h"
 #include "psx/mem.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 /* func_801F6F8C */
@@ -1071,12 +1067,12 @@ MATCH void Scene_ModeEnterArea(void) {
     u8  slot;
     u8* flags;
 
-    if (g_GameAreaId == 0 && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 10)) {
+    if (g_GameAreaId == AREA_ID_MCNEIL && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 10)) {
         SYS_SetFlag(g_SceneFlags, 10);
         Scene_RunScenario(3);
         Scene_SetupParty(5);
     }
-    if (g_GameAreaId == 1) {
+    if (g_GameAreaId == AREA_ID_DAUNA_MINE_ADULT) {
         if (g_GameCellType == 2 && !SYS_TestFlag(g_SceneFlags, 6)) {
             Game_SetScriptActive();
             Scene_SetupParty(3);
@@ -1090,7 +1086,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_ScenarioState.step     = 10;
         }
     }
-    if (g_GameAreaId == 2 && SYS_TestFlag(g_SceneFlags, 6) && !SYS_TestFlag(g_SceneFlags, 7)) {
+    if (g_GameAreaId == AREA_ID_DAUNA_MINE_WORKER && SYS_TestFlag(g_SceneFlags, 6) && !SYS_TestFlag(g_SceneFlags, 7)) {
         slot                        = Actor_FindFreeSpawned();
         g_ScratchPad.cells.bytes[0] = slot;
         g_AreaCameraAngle.vx        = -0x23C;
@@ -1103,14 +1099,14 @@ MATCH void Scene_ModeEnterArea(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0xFF;
         }
     }
-    if (g_GameAreaId == 3) {
+    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_BUNYAN) {
         if (!SYS_TestFlag(g_SceneFlags, 14)) {
             Scene_RunScenario(3);
             flags = &g_Game.members[1].header.flags;
             *flags |= 0x40;
         }
     }
-    if (g_GameAreaId == 12 && !SYS_TestFlag(g_SceneFlags, 12) && SYS_TestFlag(g_SceneFlags, 11)) {
+    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE_AFTER_BALIO_SUNDER && !SYS_TestFlag(g_SceneFlags, 12) && SYS_TestFlag(g_SceneFlags, 11)) {
         Game_SetScriptActive();
         g_AreaDrawFlags          = 0;
         g_ScenarioState.state_04 = 8;
@@ -1119,7 +1115,7 @@ MATCH void Scene_ModeEnterArea(void) {
         D_801FEA74               = g_Game.members[0].pos.x.fixed;
         D_801FEA78               = g_Game.members[0].pos.y.fixed;
     }
-    if (g_GameAreaId == 15) {
+    if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_AREA) {
         if (SYS_TestFlag(g_SceneFlags, 14) && !SYS_TestFlag(g_SceneFlags, 15)) {
             Game_SetScriptActive();
             g_ScriptVars[0]          = 0;
@@ -1129,14 +1125,14 @@ MATCH void Scene_ModeEnterArea(void) {
             Scene_SetupParty(10);
         }
     }
-    if (g_GameAreaId == 18 && !SYS_TestFlag(g_SceneFlags, 23)) {
+    if (g_GameAreaId == AREA_ID_YRAAL_ROAD && !SYS_TestFlag(g_SceneFlags, 23)) {
         i = 0;
         do {
             Area_CellSetCode(i + 26, 24, 16);
             i++;
         } while (i < 11);
     }
-    if (g_GameAreaId == 21 && g_GameCellType == 0) {
+    if (g_GameAreaId == AREA_ID_SYN_CITY && g_GameCellType == 0) {
         g_ScriptVars[3] = 0;
         if (SYS_TestFlag(g_SceneFlags, 15)) {
             if (!SYS_TestFlag(g_SceneFlags, 17)) {
@@ -1161,7 +1157,7 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (g_GameAreaId == 32) {
+    if (g_GameAreaId == AREA_ID_DAUNA_MINE_GARR) {
         if (g_GameCellType == 5) {
             if (!SYS_TestFlag(g_SceneFlags, 0)) {
                 Game_SetScriptActive();
@@ -1200,10 +1196,6 @@ MATCH void Scene_ModeRun(void) {
 /* func_801FAB98 */
 MATCH void Scene_ModeIdle(void) {
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FABA0(void) {
     SpawnedActor* actor;
@@ -1266,7 +1258,7 @@ MATCH void func_801FABA0(void) {
             if (g_ScriptVars[0] != 0x10) {
                 break;
             }
-            UI_ModeSet(4);
+            UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
             g_ScenarioState.step = 5;
             break;
         case 5:
@@ -1293,7 +1285,7 @@ MATCH void func_801FABA0(void) {
             g_Characters[D_80181B18].base.evasion         = 0xC;
             Scene_RunScenario(0);
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, TO_COORD(101), TO_COORD(8), FACING_UP);
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 7;
             break;
         case 7:
@@ -1301,7 +1293,7 @@ MATCH void func_801FABA0(void) {
                 break;
             }
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, TO_COORD(100), TO_COORD(18), FACING_UP);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             SYS_SetFlag(g_SceneFlags, 0);
             g_ScenarioState.step = 8;
             break;
@@ -1316,9 +1308,9 @@ MATCH void func_801FABA0(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            SND_SEPlay(0x204);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 0xA;
             break;
         case 10:
@@ -1348,10 +1340,6 @@ MATCH void func_801FABA0(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FB168(void) {
     u8* step;

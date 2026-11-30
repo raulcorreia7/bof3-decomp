@@ -16,7 +16,7 @@ Effect_BrightenPalette = { addr = 0x801EEFB4, type = "func", source = "Raises th
 Effect_NextStep = { addr = 0x801EF0C4, type = "func", source = "While the effect ticker (byte 0x0B) is under 2, reloads the effect timer (byte 0x09) with 8 and advances header.mode (byte 0x01) in magic082 (Steroids, Magic Belt, Protect…)." }
 BMagic_SteroidsFade = { addr = 0x801EF10C, type = "func", source = "Steroids effect routine: fade. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EF354, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic082 (Steroids, Magic Belt, Protect…)." }
-BMagic_SteroidsPickVariant = { addr = 0x801EF3A0, type = "func", source = "Steroids effect routine: kind. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_SteroidsPickVariant = { addr = 0x801EF3A0, type = "func", source = "Steroids effect routine: picks the effect variant. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetActorMatrix = { addr = 0x801EF4BC, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic082 (Steroids, Magic Belt, Protect…)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF56C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic082." }
 Effect_CountUpAndStep = { addr = 0x801EF630, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic082 (Steroids, Magic Belt, Protect…)." }
