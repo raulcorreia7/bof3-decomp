@@ -215,3 +215,5 @@ MATCH void func_801D12FC(void) {
         g_MenuMasterSubStep += 1;
     }
 }
+
+MasterMenuOverlayHeader g_MasterMenuOverlayHeader = {{0x1F}, "%3d", "%3d/   ", "   /%3d"};

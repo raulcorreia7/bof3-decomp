@@ -161,3 +161,10 @@ MATCH static void Battle_ScaleEnemyStat(EnemyBattler* battler, s32 rate_type, s3
             return;
     }
 }
+
+static u8 s_gap_80096910[4] = {
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+};

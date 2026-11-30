@@ -7,7 +7,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x0, .data, menu_start_data]
+      - [0x0, .data, menu_start]
       - [0x4, .rodata, menu_start_items]
       - [0x34, .rodata, menu_start_skills]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
@@ -57,7 +57,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x2C8, .data, menu_load_game_data]
+      - [0x2C8, .data, menu_load_game]
       - [0x2E0, .rodata, menu_load_game]
   # Placement: a source shared with the earlier segment must claim its sections first.
   - name: main
@@ -67,7 +67,7 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x300, .data, menu_name_entry_screen_data]
+      - [0x300, .data, menu_name_entry_screen]
       - [0x32C, c, menu_start]
       - [0x207C, c, menu_start_party_cards]
       - [0x2174, c, menu_start_items]

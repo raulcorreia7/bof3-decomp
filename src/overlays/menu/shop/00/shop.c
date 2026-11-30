@@ -1110,3 +1110,5 @@ MATCH static void Shop_Equip(u8 character_id, u8 slot, u8 item_id) {
             break;
     }
 }
+
+u32 D_801D0C00 = 19;

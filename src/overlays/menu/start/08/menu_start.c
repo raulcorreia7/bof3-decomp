@@ -717,3 +717,10 @@ MATCH static void Menu_StartOpenEquipmentPanel(void) {
     g_UIPanelTasks[17].pos.vy         = 168;
     g_UIPanelTasks[17].v.member.order = D_80148656;
 }
+
+static u8 s_gap_801D0C00[4] = {
+    0x12,
+    0x00,
+    0x00,
+    0x00,
+};

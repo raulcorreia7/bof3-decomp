@@ -906,3 +906,7 @@ MATCH void Menu_SaveAskNext(void) {
         *panel_state = 1;
     }
 }
+
+char D_801D0C1C[4]    = "%d";
+char D_801D0C20[0x18] = "BASLUS-00422BOF3%02d";
+char D_801D0C38[4]    = "";

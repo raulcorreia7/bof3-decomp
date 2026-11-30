@@ -62,3 +62,10 @@ MATCH void Battle_MergeEnemyPanels(void) {
         D_801ED9B0[i] = entries[i];
     }
 }
+
+static u8 s_gap_80096950[4] = {
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+};

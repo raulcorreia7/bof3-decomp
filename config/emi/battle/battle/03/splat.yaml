@@ -7,7 +7,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x0, .data, battle_round_end_data]
+      - [0x0, .data, battle_round_end]
       - [0x2C, .rodata, battle_round_end]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_2

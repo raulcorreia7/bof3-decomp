@@ -251,3 +251,5 @@ MATCH void Menu_ClearSaveSlots(void) {
         slot++;
     }
 }
+
+char D_801D0C68[] = "BOF3-%02d/%02d/%02d";

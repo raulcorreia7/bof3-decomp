@@ -11,7 +11,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x0, .data, battle_enemy_events_data]
+      - [0x0, .data, battle_enemy_events]
       - [0x4, .rodata, battle_enemy_events]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_2
@@ -21,7 +21,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x110, .data, battle_enemy_event_effects_data]
+      - [0x110, .data, battle_enemy_event_effects]
       - [0x114, .rodata, battle_enemy_event_effects]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_3
@@ -30,7 +30,7 @@ segments:
     vram: 0x80096950
     align: 4
     subsegments:
-      - [0x150, .data, battle_enemy_records_data]
+      - [0x150, .data, battle_enemy_records]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: rodata
     type: code
@@ -40,7 +40,7 @@ segments:
     subsegments:
       - [0x154, .rodata, battle_enemy_records]
       - [0x174, .rodata, battle_gene_menu]
-      - [0x194, .data, battle_effect_dispatch_data]
+      - [0x194, .data, battle_effect_dispatch]
   # Placement: .rodata resumes after another section in the retail bytes; one segment would group both .rodata runs.
   - name: rodata_2
     type: code
