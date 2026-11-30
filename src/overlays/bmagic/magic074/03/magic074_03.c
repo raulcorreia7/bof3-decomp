@@ -1,0 +1,49 @@
+/* magic074: the overlay's own code, ahead of the first recurring or proven edge. */
+#include "magic074_03.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.h"
+
+#include "overlays/bmagic/shared/Effect_SpawnTargetFades.h"
+
+/* func_801EEC28 */
+MATCH void BMagic_VigorTask(void) {
+    PartyMember* saved;
+    u8           i;
+
+    BMagic_DispatchTaskPair(BMagic_VigorSpawn, Effect_StartOnZeroTick);
+
+    for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
+        if (BMAGIC_EFFECT_SLOTS[i].header.flags & BMAGIC_EFFECT_IN_USE) {
+            saved                 = g_BattleEffectBattler;
+            D_801F20DC            = &BMAGIC_EFFECT_SLOTS[i];
+            g_BattleEffectBattler = BMAGIC_EFFECT_SLOTS[i].battler;
+            BMagic_DispatchEffectModeAt1();
+            g_BattleEffectBattler = saved;
+        }
+    }
+}
+
+/* func_801EED18 */
+MATCH void BMagic_VigorSpawn(void) {
+    u32 slot;
+    u8  i;
+    u8  battler;
+    u8  count;
+
+    EFFECT_SPAWN_TARGET_FADES(0x24, 1);
+}
+
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+
+/* func_801EEF9C */
+
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+
+MATCH void func_801EEFE0(void) {
+    StepRoutines6 handlers;
+
+    BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC04, header.step);
+}
