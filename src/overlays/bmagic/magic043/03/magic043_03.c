@@ -146,27 +146,27 @@ MATCH static void BMagic_WardOfLightMoteLaunch(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if ((count & BYTE_MASK) == 0) {
-        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->unk_0C = 0x20000;
-        SELF(PartyMember)->unk_10 = 0;
+        SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->work[0] = 0x20000;
+        SELF(PartyMember)->work[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + TO_COORD(256);
-        SELF(PartyMember)->unk_0C      = -0x1000;
-        SELF(PartyMember)->unk_10      = 0;
+        SELF(PartyMember)->work[0]     = -0x1000;
+        SELF(PartyMember)->work[1]     = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->unk_14 = ratan2(g_BattleEffectBattler->pos.x.fixed - g_AreaScrollTargetX, g_BattleEffectBattler->pos.y.fixed - g_AreaScrollTargetY);
-        SELF(PartyMember)->unk_09 = 0;
-        SELF(PartyMember)->timer  = 0;
+        SELF(PartyMember)->work[2] = ratan2(g_BattleEffectBattler->pos.x.fixed - g_AreaScrollTargetX, g_BattleEffectBattler->pos.y.fixed - g_AreaScrollTargetY);
+        SELF(PartyMember)->unk_09  = 0;
+        SELF(PartyMember)->timer   = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
 
 /* func_801EF55C */
 MATCH static void BMagic_WardOfLightMoteGrow(void) {
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
+    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
     SELF(PartyMember)->unk_09 += 1;
     SELF(PartyMember)->timer += 2;
     if (SELF(PartyMember)->timer == 16) {
@@ -182,16 +182,16 @@ MATCH static void BMagic_WardOfLightMoteFly(void) {
     work         = SELF(PartyMember);
     count        = work->unk_09 + 1;
     work->unk_09 = count;
-    work->pos.x.fixed += work->unk_0C;
-    work->pos.y.fixed += work->unk_10;
+    work->pos.x.fixed += work->work[0];
+    work->pos.y.fixed += work->work[1];
     if (count == 24) {
         SELF(PartyMember)->header.step++;
     }
 }
 
 MATCH static void func_801EF64C(void) {
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
+    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
     SELF(PartyMember)->unk_09 += 1;
     SELF(PartyMember)->timer -= 2;
     if (SELF(PartyMember)->timer == 0) {
