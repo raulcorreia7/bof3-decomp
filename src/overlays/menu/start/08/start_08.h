@@ -919,7 +919,7 @@ extern u8              D_801ED5D4[];
 extern u8              D_801ED5DC[];
 extern SpriteRunPart   g_MenuGeneBarLeft[4];
 extern SpriteRunPart   g_MenuGeneBarRight[4];
-extern u8              g_MenuGeneTitle[5];
+extern u8              g_MenuGeneTitle[8];
 extern s8              D_801ED654;
 extern u8              D_801ED660;
 extern u8              D_801ED664;

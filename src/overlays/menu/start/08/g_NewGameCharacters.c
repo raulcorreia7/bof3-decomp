@@ -659,8 +659,10 @@ SpriteRunPart g_MenuGeneBarLeft[4] = {
 SpriteRunPart g_MenuGeneBarRight[4] = {
     {15, 0, 9}, {17, 0, 10}, {18, 0, 21}, {0, 0, SPRITE_RUN_END},
 };
-u8 g_MenuGeneTitle[5] = "GENE" T_END;
-static u8 s_gap_801ED60D[3] = {0x66, 0x6C, 0x61};
+u8 g_MenuGeneTitle[8] = {
+    'G', 'E', 'N', 'E', 0x00,
+    0x66, 0x6C, 0x61, /* retail bytes after the terminator */
+};
 u8 s_PartyCharacterIds[3] = {0x00, 0x00, 0x00};
 static u8 s_gap_801ED613 = 0x00;
 static u8 s_gap_801ED614 = 0x00;
