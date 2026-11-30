@@ -693,20 +693,20 @@ MATCH static u8 Menu_SwapPartyMembers(void) {
 
     if (D_80148658[0] == D_80148658[2]) {
         if (D_80148658[0] == 0) {
-            temp                                               = g_UIPanelTasks[D_80148658[1] + 4].v.member.shaded;
+            temp                                              = g_UIPanelTasks[D_80148658[1] + 4].v.member.shaded;
             g_UIPanelTasks[D_80148658[1] + 4].v.member.shaded = g_UIPanelTasks[D_80148658[5] + 4].v.member.shaded;
             g_UIPanelTasks[D_80148658[5] + 4].v.member.shaded = temp;
             Menu_SwapBytes_801DAC08(&g_PartyFieldOrder[D_80148658[1]], &g_PartyFieldOrder[D_80148658[5]]);
             for (i = 0; i < 4; i++) {
-                temp                                   = s_SkillOrderCursors[D_80148658[1]][i];
+                temp                                  = s_SkillOrderCursors[D_80148658[1]][i];
                 s_SkillOrderCursors[D_80148658[1]][i] = s_SkillOrderCursors[D_80148658[5]][i];
                 s_SkillOrderCursors[D_80148658[5]][i] = temp;
             }
             for (i = 0; i < 6; i++) {
-                temp                                  = s_SkillOrderTypes[D_80148658[1]][i];
+                temp                                 = s_SkillOrderTypes[D_80148658[1]][i];
                 s_SkillOrderTypes[D_80148658[1]][i]  = s_SkillOrderTypes[D_80148658[5]][i];
                 s_SkillOrderTypes[D_80148658[5]][i]  = temp;
-                temp                                  = s_SkillOrderGroups[D_80148658[1]][i];
+                temp                                 = s_SkillOrderGroups[D_80148658[1]][i];
                 s_SkillOrderGroups[D_80148658[1]][i] = s_SkillOrderGroups[D_80148658[5]][i];
                 s_SkillOrderGroups[D_80148658[5]][i] = temp;
             }

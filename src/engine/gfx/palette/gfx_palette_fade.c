@@ -20,9 +20,9 @@ MATCH s32 GFX_PaletteAllocFade(void* owner, s32 red, s32 green, s32 blue, s32 fa
             }
             result                           = slot & BYTE_MASK;
             g_PaletteFades[slot].cell_index  = GFX_PaletteMarkCells(PALETTE_OWNER(owner)->palette_type, result, 1);
-            temp_a                            = PALETTE_OWNER(owner)->saved_byte;
+            temp_a                           = PALETTE_OWNER(owner)->saved_byte;
             g_PaletteFades[slot].saved_byte  = temp_a;
-            temp_b                            = PALETTE_OWNER(owner)->palette_type;
+            temp_b                           = PALETTE_OWNER(owner)->palette_type;
             g_PaletteFades[slot].target      = owner;
             g_PaletteFades[slot].offset.r    = red;
             g_PaletteFades[slot].offset.g    = green;

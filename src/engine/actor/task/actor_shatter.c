@@ -82,7 +82,7 @@ MATCH void Actor_ShatterSpinShards(void) {
         work[4]                = (a + 2);
         dest[0]                = (dest[0] + b);
         t0                     = work[-1];
-        temp                    = work[3];
+        temp                   = work[3];
         t1                     = work[0];
         t2                     = work[4];
         work[-1]               = (t0 + temp);

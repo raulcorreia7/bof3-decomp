@@ -203,8 +203,8 @@ MATCH void func_801B0568(void) {
             Script_Request(SELF(Actor)->direction);
             SELF(Actor)->header.mode = 2;
             SELF(Actor)->header.step = PARTY_MOVE_STEP_LADDER_TRANSIT;
-            temp7                     = SELF(Actor);
-            temp2                     = temp7->direction;
+            temp7                    = SELF(Actor);
+            temp2                    = temp7->direction;
             if ((temp2 == FACING_UP) || (temp2 == FACING_LEFT)) {
                 temp7->work[0] = PARTY_LADDER_TRANSIT_UP;
             } else {
@@ -238,8 +238,8 @@ MATCH void func_801B0568(void) {
             Script_Request(SELF(Actor)->direction);
             g_Game.current->u.field.mode.value = 3;
             SELF(Actor)->header.mode           = FIELD_TASK_MODE_CLIMB;
-            temp8                               = SELF(Actor);
-            temp3                               = temp8->direction;
+            temp8                              = SELF(Actor);
+            temp3                              = temp8->direction;
             if ((temp3 == FACING_UP) || (temp3 == FACING_LEFT)) {
                 temp8->header.step = 0;
                 return;

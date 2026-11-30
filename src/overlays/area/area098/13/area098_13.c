@@ -116,7 +116,7 @@ MATCH void Area_DeisDissolveShuffle(void) {
                 a = RANDOM_MASK(0xF);
                 j++;
                 b        = RANDOM_MASK(0xF);
-                temp      = order[b];
+                temp     = order[b];
                 order[b] = order[a];
                 order[a] = temp;
             } while (j < 16);

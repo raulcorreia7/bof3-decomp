@@ -70,7 +70,7 @@ MATCH void Area_TrialCountdown(void) {
         SELF(Actor)->header.mode = 6;
         return;
     }
-    temp        = (D_801F53F4 - 1);
+    temp       = (D_801F53F4 - 1);
     D_801F53F4 = temp;
     if ((temp & BYTE_MASK) < 2) {
         g_ScriptVars[2]           = 2;
@@ -104,7 +104,7 @@ MATCH void Area_TrialCooldown(void) {
         halfword[0] = 0;
         D_801F53F4  = 2;
     }
-    temp        = (D_801F53F4 - 1);
+    temp       = (D_801F53F4 - 1);
     D_801F53F4 = temp;
     if (temp < 2) {
         g_ScriptVars[1]          = 0;

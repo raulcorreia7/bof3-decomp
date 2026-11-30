@@ -17,10 +17,10 @@ MATCH bool Area_CanStepBetween(s16 x0, s16 y0, s16 x1, s16 y1) {
     }
     if (x0 > x1 || (x0 == x1 && y0 > y1)) {
         temp = x0;
-        x0  = x1;
-        x1  = temp;
+        x0   = x1;
+        x1   = temp;
         temp = y0;
-        y0  = y1;
+        y0   = y1;
         /* FAKE: the block steers regalloc */
         do {
             y1 = temp;

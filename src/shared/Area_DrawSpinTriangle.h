@@ -30,7 +30,7 @@ static inline void Area_DrawSpinTriangleOn(const SpinEffect* spin, u32 order) {
     Camera_ProjectPoint(point, POLY_XY(prim, 2));
 
     fade = work->fade;
-    temp  = fade;
+    temp = fade;
     if (fade < 0) {
         shade = 0;
     } else {

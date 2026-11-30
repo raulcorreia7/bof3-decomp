@@ -30,9 +30,9 @@ MATCH void func_80161454(u32 index) {
 
     val3 = 0;
     if (g_Game.walk_flags & AREA_WALK_TRANSITION) {
-        work = SELF(Actor);
+        work  = SELF(Actor);
         temp0 = work->screen_y;
-        val0 = (temp0 + 0x40) * 0x2C;
+        val0  = (temp0 + 0x40) * 0x2C;
         if (temp0 < -0x40) {
             val0 = 0;
         }
@@ -42,7 +42,7 @@ MATCH void func_80161454(u32 index) {
         val1 = val0;
         if (g_SndMono == 0) {
             temp1 = (s16)work->screen_x;
-            pan  = (temp1 + 40) / 4;
+            pan   = (temp1 + 40) / 4;
             if (temp1 < -40) {
                 pan = 0;
             }
@@ -90,7 +90,7 @@ MATCH void func_80161454(u32 index) {
         return;
     }
     do {
-        q    = ((s32)SELF(Actor)->voice_flags.raw >> val4) & 0x1F;
+        q     = ((s32)SELF(Actor)->voice_flags.raw >> val4) & 0x1F;
         temp4 = q;
         if (q != 0x1F) {
             val8 = SPU_KEYCH(temp4);

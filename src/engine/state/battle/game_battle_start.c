@@ -327,9 +327,9 @@ MATCH void Game_BattleScrollToLeader(void) {
         dest  = 0;
         do {
             index++;
-            temp                                                   = *(s32*)((u8*)g_AreaEncounterPlacement.party + src);
+            temp                                                  = *(s32*)((u8*)g_AreaEncounterPlacement.party + src);
             *((s32*)((u8*)&g_Game.members[0].pos.x.fixed + dest)) = temp;
-            temp                                                   = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + src);
+            temp                                                  = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + src);
             *((s32*)((u8*)&g_Game.members[0].pos.y.fixed + dest)) = temp;
             src += 2 * sizeof(s32);
             dest += BATTLE_PARTY_STRIDE;

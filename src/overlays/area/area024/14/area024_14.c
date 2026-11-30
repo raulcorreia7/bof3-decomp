@@ -450,7 +450,7 @@ MATCH void func_801F362C(void) {
         work[4]  = (work[4] + (g_FrameCount & 0x1));
         state[0] = (state[0] + work[2]);
         t0       = work[-1];
-        temp      = work[3];
+        temp     = work[3];
         t1       = work[0];
         t2       = work[4];
         work[-1] = (t0 + temp);
@@ -551,7 +551,7 @@ MATCH void Area_DebrisDrawPiece(const SpinEffect* spin) {
     Camera_ProjectPoint(point, POLY_XY(prim, 2));
 
     fade = work->fade;
-    temp  = fade;
+    temp = fade;
     if (fade < 0) {
         shade = 0;
     } else {

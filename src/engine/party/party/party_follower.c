@@ -81,10 +81,10 @@ MATCH void Party_FollowerWalk(void) {
         goto block_26;
     }
     if (g_Game.walk_flags & AREA_WALK_TRANSITION) {
-        temp5->header.mode        = 5;
+        temp5->header.mode       = 5;
         SELF(Actor)->header.step = 0;
-        temp9                     = SELF(Actor);
-        temp9->param.unk_0B       = 0;
+        temp9                    = SELF(Actor);
+        temp9->param.unk_0B      = 0;
         return;
     }
     bit = g_Game.walk_flags & AREA_WALK_LEADER_SWITCH_ACTIVE;
@@ -143,8 +143,8 @@ MATCH void Party_FollowerWalk(void) {
                     temp11->timer = (temp11->timer - 1);
                     Actor_MovementUpdate();
                     g_Game.current->u.field.mode.value = 1;
-                    temp6                               = SELF(Actor);
-                    temp6->header.step                  = 1;
+                    temp6                              = SELF(Actor);
+                    temp6->header.step                 = 1;
                     return;
                 case_b:
                     Actor_ClearVelocity();
@@ -159,16 +159,16 @@ MATCH void Party_FollowerWalk(void) {
                     Script_Request(SELF(Actor)->direction);
                     g_Game.current->u.field.mode.value = 4;
                     SELF(Actor)->header.mode           = 2;
-                    temp8                               = SELF(Actor);
-                    temp8->header.step                  = PARTY_MOVE_STEP_JUMP;
+                    temp8                              = SELF(Actor);
+                    temp8->header.step                 = PARTY_MOVE_STEP_JUMP;
                     return;
                 case_6:
                     g_Game.current->u.field.counter.value = 3;
                     Script_Request(SELF(Actor)->direction);
                     g_Game.current->u.field.mode.value = 3;
                     SELF(Actor)->header.mode           = FIELD_TASK_MODE_CLIMB;
-                    temp12                              = SELF(Actor);
-                    temp4                               = temp12->direction;
+                    temp12                             = SELF(Actor);
+                    temp4                              = temp12->direction;
                     if ((temp4 == FACING_UP) || (temp4 == FACING_LEFT)) {
                         temp12->header.step = 0;
                         return;
