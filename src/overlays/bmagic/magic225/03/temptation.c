@@ -300,7 +300,7 @@ MATCH static void BMagic_TemptationActorUpdate(void) {
 /* func_801EFEE8 */
 MATCH static void BMagic_TemptationActorPlace(void) {
     PartyMember* caster;
-    PartyMember* work;
+    PartyMember* member;
     PartyMember* battler;
     PartyMember* task;
     u8           timer;
@@ -313,12 +313,12 @@ MATCH static void BMagic_TemptationActorPlace(void) {
         SELF(PartyMember)->work[0] = 0x10000;
         SELF(PartyMember)->work[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        work                       = SELF(PartyMember);
+        member                     = SELF(PartyMember);
         battler                    = g_BattleEffectBattler;
-        work->pos.x.fixed          = caster->pos.x.fixed + work->work[0];
-        work->pos.y.fixed          = caster->pos.y.fixed + work->work[1];
-        work->pos.z.fixed          = caster->pos.z.fixed + TO_COORD(256);
-        SELF(PartyMember)->work[2] = ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed);
+        member->pos.x.fixed        = caster->pos.x.fixed + member->work[0];
+        member->pos.y.fixed        = caster->pos.y.fixed + member->work[1];
+        member->pos.z.fixed        = caster->pos.z.fixed + TO_COORD(256);
+        SELF(PartyMember)->work[2] = ratan2(battler->pos.x.fixed - member->pos.x.fixed, battler->pos.y.fixed - member->pos.y.fixed);
         if (SELF(PartyMember)->param.tick & 1) {
             SELF(PartyMember)->work[2] += RANDOM_MASK(0xFF);
         } else {

@@ -77,13 +77,13 @@ MATCH static void BMagic_MindSwordBladeAppear(void) {
 
 /* func_801EF04C */
 MATCH static void BMagic_MindSwordBladeSpin(void) {
-    PartyMember* work = SELF(PartyMember);
+    PartyMember* member = SELF(PartyMember);
     u8           timer;
 
-    work->work[2] += 0x80;
+    member->work[2] += 0x80;
 
-    timer           = work->arg.count - 1;
-    work->arg.count = timer;
+    timer             = member->arg.count - 1;
+    member->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->arg.count = SELF(PartyMember)->param.tick + 0xC;
         SELF(PartyMember)->header.step += 1;

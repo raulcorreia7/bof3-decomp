@@ -104,29 +104,29 @@ MATCH static void BMagic_BurnFlameStart(void) {
 }
 
 MATCH static void func_801EF0A4(void) {
-    PartyMember* work;
+    PartyMember* member;
     s32          sum;
 
-    work          = SELF(PartyMember);
-    sum           = work->work[5] + work->timer;
-    work->work[5] = sum;
-    work->work[2] += sum;
-    work->arg.count -= 2;
+    member          = SELF(PartyMember);
+    sum             = member->work[5] + member->timer;
+    member->work[5] = sum;
+    member->work[2] += sum;
+    member->arg.count -= 2;
     if (SELF(PartyMember)->arg.count == 16) {
         SELF(PartyMember)->header.mode++;
     }
 }
 
 MATCH void func_801EF108(void) {
-    PartyMember* work;
+    PartyMember* member;
     u8           timer;
 
     SELF(PartyMember)->param.tick--;
-    work            = SELF(PartyMember);
-    timer           = work->arg.count - 1;
-    work->arg.count = timer;
-    work->work[5] += work->timer;
-    work->work[2] += work->work[5];
+    member            = SELF(PartyMember);
+    timer             = member->arg.count - 1;
+    member->arg.count = timer;
+    member->work[5] += member->timer;
+    member->work[2] += member->work[5];
     if (timer == 0) {
         g_BattleEffectBattler->param.tick--;
         Effect_Reset();

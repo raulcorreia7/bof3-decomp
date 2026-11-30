@@ -113,7 +113,7 @@ MATCH static void BMagic_MeteorStrikeStart(void) {
 
 /* func_801EF310 */
 MATCH static void BMagic_MeteorStrikeFall(void) {
-    PartyMember* work;
+    PartyMember* member;
     PartyMember* owner;
     PartyMember* battler;
     u8           count;
@@ -122,12 +122,12 @@ MATCH static void BMagic_MeteorStrikeFall(void) {
     u8           shade;
     u8           slot;
 
-    work = SELF(PartyMember);
-    work->pos.x.fixed += work->work[0];
-    work->pos.y.fixed += work->work[1];
-    work->work[2] -= work->work[5];
-    work->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + work->work[2];
-    work->param.tick += 6;
+    member = SELF(PartyMember);
+    member->pos.x.fixed += member->work[0];
+    member->pos.y.fixed += member->work[1];
+    member->work[2] -= member->work[5];
+    member->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + member->work[2];
+    member->param.tick += 6;
     if ((g_FrameCount & 3) == 0) {
         slot = BMagic_AllocEffect();
         if (slot != GAME_NONE) {

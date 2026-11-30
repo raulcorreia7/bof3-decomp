@@ -112,7 +112,7 @@ MATCH static void BMagic_MagicBallCoreUpdate(void) {
 /* func_801EF158 */
 MATCH static void BMagic_MagicBallCorePlace(void) {
     PartyMember* actor;
-    PartyMember* work;
+    PartyMember* member;
     s32          angle;
 
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
@@ -120,9 +120,9 @@ MATCH static void BMagic_MagicBallCorePlace(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x800000;
     actor                          = g_Battle.selected_actor;
     angle                          = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
-    work                           = SELF(PartyMember);
-    work->param.tick               = 0;
-    work->work[0]                  = angle;
+    member                         = SELF(PartyMember);
+    member->param.tick             = 0;
+    member->work[0]                = angle;
     SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.step += 1;
@@ -205,7 +205,7 @@ MATCH static void BMagic_MagicBallTrailUpdate(void) {
 /* func_801EF590 */
 MATCH static void BMagic_MagicBallTrailPlace(void) {
     PartyMember* actor;
-    PartyMember* work;
+    PartyMember* member;
     s32          angle;
 
     if (--SELF(PartyMember)->arg.count == 0) {
@@ -214,9 +214,9 @@ MATCH static void BMagic_MagicBallTrailPlace(void) {
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x800000;
         actor                          = g_Battle.selected_actor;
         angle                          = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
-        work                           = SELF(PartyMember);
-        work->arg.count                = 0;
-        work->work[0]                  = angle;
+        member                         = SELF(PartyMember);
+        member->arg.count              = 0;
+        member->work[0]                = angle;
         SELF(PartyMember)->header.step += 1;
     }
 }

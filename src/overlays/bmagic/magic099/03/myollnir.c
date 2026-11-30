@@ -146,7 +146,7 @@ MATCH static void BMagic_MyollnirOrbRun(void) {
 
 /* func_801EF554 */
 MATCH static void BMagic_MyollnirOrbStart(void) {
-    PartyMember* work;
+    PartyMember* member;
     s32          temp;
     s32          angle;
     s32*         angle_cell;
@@ -155,17 +155,17 @@ MATCH static void BMagic_MyollnirOrbStart(void) {
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0;
 
-    work                        = SELF(PartyMember);
-    temp                        = work->sub.work << 5;
+    member                      = SELF(PartyMember);
+    temp                        = member->sub.work << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     angle                       = (temp & 0x7F) << 5;
-    work->work[0]               = temp;
+    member->work[0]             = temp;
     *angle_cell                 = angle;
     g_ScratchPad.cells.words[0] = 0x28;
 
-    velocity          = rcos(angle) * g_ScratchPad.cells.words[0];
-    work              = SELF(PartyMember);
-    work->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
+    velocity            = rcos(angle) * g_ScratchPad.cells.words[0];
+    member              = SELF(PartyMember);
+    member->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
 
     velocity                       = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed + velocity;
@@ -184,7 +184,7 @@ MATCH static void BMagic_MyollnirOrbCircle(void) {
 }
 
 MATCH static void func_801EF7D8(void) {
-    PartyMember* work;
+    PartyMember* member;
     s32          counter;
     s32          angle;
     s32*         angle_cell;
@@ -192,17 +192,17 @@ MATCH static void func_801EF7D8(void) {
 
     SELF(PartyMember)->param.tick++;
 
-    work                        = SELF(PartyMember);
-    counter                     = work->work[0] + 1;
-    work->work[0]               = counter;
+    member                      = SELF(PartyMember);
+    counter                     = member->work[0] + 1;
+    member->work[0]             = counter;
     angle                       = (counter & 0x7F) << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;
     g_ScratchPad.cells.words[0] = 0x28;
 
-    velocity          = rcos(angle) * g_ScratchPad.cells.words[0];
-    work              = SELF(PartyMember);
-    work->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
+    velocity            = rcos(angle) * g_ScratchPad.cells.words[0];
+    member              = SELF(PartyMember);
+    member->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
 
     velocity                       = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed + velocity;
@@ -341,7 +341,7 @@ MATCH static void BMagic_MyollnirRingRun(void) {
 
 /* func_801F0090 */
 MATCH static void BMagic_MyollnirRingStart(void) {
-    PartyMember* work;
+    PartyMember* member;
     s32          counter;
     s32          angle;
     s32*         angle_cell;
@@ -351,10 +351,10 @@ MATCH static void BMagic_MyollnirRingStart(void) {
     SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->timer      = 0;
 
-    work                        = SELF(PartyMember);
-    counter                     = (work->sub.work << 5) + 0x10;
+    member                      = SELF(PartyMember);
+    counter                     = (member->sub.work << 5) + 0x10;
     angle                       = (counter & 0x7F) << 5;
-    work->work[0]               = counter;
+    member->work[0]             = counter;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;
     g_ScratchPad.cells.words[0] = 0x18;

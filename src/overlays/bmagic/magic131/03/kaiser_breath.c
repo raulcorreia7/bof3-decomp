@@ -259,7 +259,7 @@ MATCH static void BMagic_KaiserBreathRunDragon(void) {
 
 /* func_801EF7FC */
 MATCH static void BMagic_KaiserBreathDragonStart(void) {
-    PartyMember* work;
+    PartyMember* member;
     PartyMember* task;
     PartyMember* actor;
     u8           count;
@@ -287,12 +287,12 @@ MATCH static void BMagic_KaiserBreathDragonStart(void) {
         SELF(PartyMember)->work[4]        = -1;
         SELF(PartyMember)->unk_2A         = 0;
     }
-    work = SELF(PartyMember);
+    member = SELF(PartyMember);
     for (i = 0; i < 16; i++) {
-        work->work[0] += work->work[3];
-        work->work[1] += work->work[4];
-        work->screen_x.value += work->work[0];
-        work->screen_y.value += work->work[1];
+        member->work[0] += member->work[3];
+        member->work[1] += member->work[4];
+        member->screen_x.value += member->work[0];
+        member->screen_y.value += member->work[1];
     }
     task                      = SELF(PartyMember);
     task->work[0]             = ~task->work[0] + 1;
@@ -350,13 +350,13 @@ MATCH static void BMagic_KaiserBreathDragonFlyIn(void) {
 
 /* func_801EFB64 */
 MATCH static void BMagic_KaiserBreathDragonSettle(void) {
-    PartyMember* work  = SELF(PartyMember);
-    u8           timer = work->arg.count - 1;
-    work->work[0] += work->work[3];
-    work->arg.count = timer;
-    work->work[1] += work->work[4];
-    work->screen_x.value += work->work[0];
-    work->screen_y.value += work->work[1];
+    PartyMember* member = SELF(PartyMember);
+    u8           timer  = member->arg.count - 1;
+    member->work[0] += member->work[3];
+    member->arg.count = timer;
+    member->work[1] += member->work[4];
+    member->screen_x.value += member->work[0];
+    member->screen_y.value += member->work[1];
     if (timer == 0) {
         SELF(PartyMember)->arg.count = 0x24;
         SELF(PartyMember)->header.step += 1;
@@ -471,7 +471,7 @@ MATCH static void BMagic_KaiserBreathDragonLeave(void) {
 MATCH static void BMagic_KaiserBreathDragonEnd(void) {
     u8           timer;
     u8           count;
-    PartyMember* work;
+    PartyMember* member;
 
     if (g_FrameCount & 0x1) {
         count = SELF(PartyMember)->arg.count;
@@ -480,11 +480,11 @@ MATCH static void BMagic_KaiserBreathDragonEnd(void) {
             SELF(PartyMember)->work[1] += SELF(PartyMember)->work[4];
         }
     }
-    work        = SELF(PartyMember);
-    timer       = work->timer - 1;
-    work->timer = timer;
-    work->screen_x.value += work->work[0];
-    work->screen_y.value += work->work[1];
+    member        = SELF(PartyMember);
+    timer         = member->timer - 1;
+    member->timer = timer;
+    member->screen_x.value += member->work[0];
+    member->screen_y.value += member->work[1];
     if (!(timer & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
@@ -644,16 +644,16 @@ MATCH static void BMagic_KaiserBreathRunBeam(void) {
 
 /* func_801F0BCC */
 MATCH static void BMagic_KaiserBreathBeamStart(void) {
-    PartyMember* work;
+    PartyMember* member;
     PartyMember* source;
 
-    work                         = SELF(PartyMember);
+    member                       = SELF(PartyMember);
     source                       = g_BattleEffectBattler;
-    work->pos.x.fixed            = g_AreaScrollTargetCoordX.fixed;
-    work->pos.y.fixed            = g_AreaScrollTargetCoordY.fixed;
-    work->pos.z.fixed            = source->pos.z.fixed;
-    work->work[2]                = 0x40;
-    work->param.tick             = 0;
+    member->pos.x.fixed          = g_AreaScrollTargetCoordX.fixed;
+    member->pos.y.fixed          = g_AreaScrollTargetCoordY.fixed;
+    member->pos.z.fixed          = source->pos.z.fixed;
+    member->work[2]              = 0x40;
+    member->param.tick           = 0;
     SELF(PartyMember)->arg.count = 0x10;
     SELF(PartyMember)->timer     = 1;
     SELF(PartyMember)->header.step++;
@@ -677,13 +677,13 @@ MATCH static void BMagic_KaiserBreathBeamHold(void) {
 
 /* func_801F0CE4 */
 MATCH static void BMagic_KaiserBreathBeamEnd(void) {
-    PartyMember* work = SELF(PartyMember);
+    PartyMember* member = SELF(PartyMember);
     u8           timer;
 
-    work->work[2] += 0x10;
+    member->work[2] += 0x10;
 
-    timer           = work->arg.count - 2;
-    work->arg.count = timer;
+    timer             = member->arg.count - 2;
+    member->arg.count = timer;
     if (timer == 0) {
         g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();

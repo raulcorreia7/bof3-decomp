@@ -118,7 +118,7 @@ MATCH static void BMagic_WhelpBreathStreamUpdate(void) {
 /* func_801EF0D8 */
 MATCH static void BMagic_WhelpBreathStreamStart(void) {
     u8           timer;
-    PartyMember* work;
+    PartyMember* member;
     s32          angle;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -137,9 +137,9 @@ MATCH static void BMagic_WhelpBreathStreamStart(void) {
         g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
         angle                        = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
-        work                         = SELF(PartyMember);
-        work->param.tick             = 17;
-        work->work[2]                = angle;
+        member                       = SELF(PartyMember);
+        member->param.tick           = 17;
+        member->work[2]              = angle;
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 1;
         SELF(PartyMember)->pick.work = 16;
@@ -400,7 +400,7 @@ MATCH static void BMagic_WhelpBreathShadeFadeOut(void) {
 /* Draws the puffs in three rows over each selectable enemy, then ages them. */
 /* func_801F0274 */
 MATCH static void BMagic_WhelpBreathDrawPuffRows(void) {
-    PartyMember* work;
+    PartyMember* member;
     s32          tpage;
     u32          j;
     u32          i;
@@ -416,10 +416,10 @@ MATCH static void BMagic_WhelpBreathDrawPuffRows(void) {
             }
             SELF(PartyMember)->param.tick = j;
             SELF(PartyMember)->timer      = enemy;
-            work                          = SELF(PartyMember);
-            work->work[0]                 = g_BMagicWhelpBreathPuffOffsets[j].x;
-            work->work[1]                 = g_BMagicWhelpBreathPuffOffsets[j].y;
-            Effect_RotatePosition(work);
+            member                        = SELF(PartyMember);
+            member->work[0]               = g_BMagicWhelpBreathPuffOffsets[j].x;
+            member->work[1]               = g_BMagicWhelpBreathPuffOffsets[j].y;
+            Effect_RotatePosition(member);
             SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[i].pos.x.fixed + SELF(PartyMember)->work[0];
             SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[i].pos.y.fixed + SELF(PartyMember)->work[1];
             SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[i].pos.z.fixed + g_BMagicWhelpBreathPuffOffsets[j].z;

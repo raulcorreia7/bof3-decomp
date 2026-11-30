@@ -65,7 +65,7 @@ MATCH static void func_801EEE44(void) {
 MATCH static void func_801EEEFC(void) {
     PartyMember* source;
     PartyMember* record;
-    PartyMember* work;
+    PartyMember* member;
     s32          heading;
 
     source                    = g_BattleSelectedActor;
@@ -96,11 +96,11 @@ MATCH static void func_801EEEFC(void) {
     }
     Effect_RotatePosition(SELF(PartyMember));
     record                     = g_BattleEffectBattler;
-    work                       = SELF(PartyMember);
-    work->pos.x.fixed          = record->pos.x.fixed + work->work[0];
-    work->pos.y.fixed          = record->pos.y.fixed + work->work[1];
-    work->pos.z.fixed          = record->pos.z.fixed + work->work[2];
-    heading                    = ratan2(source->pos.x.fixed - work->pos.x.fixed, source->pos.y.fixed - work->pos.y.fixed);
+    member                     = SELF(PartyMember);
+    member->pos.x.fixed        = record->pos.x.fixed + member->work[0];
+    member->pos.y.fixed        = record->pos.y.fixed + member->work[1];
+    member->pos.z.fixed        = record->pos.z.fixed + member->work[2];
+    heading                    = ratan2(source->pos.x.fixed - member->pos.x.fixed, source->pos.y.fixed - member->pos.y.fixed);
     SELF(PartyMember)->work[0] = heading;
     SELF(PartyMember)->work[1] = 0;
     Battle_ProjectRange();

@@ -76,19 +76,19 @@ MATCH void func_801EEF74(void) {
 
 /* func_801EF008 */
 MATCH static void BMagic_SanctuaryRingStart(void) {
-    PartyMember* work;
+    PartyMember* member;
     PartyMember* actor;
     s32          z;
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
-    work                      = SELF(PartyMember);
+    member                    = SELF(PartyMember);
     actor                     = g_BattleEffectBattler;
-    work->pos.x.fixed         = actor->pos.x.fixed;
-    work->pos.y.fixed         = actor->pos.y.fixed;
+    member->pos.x.fixed       = actor->pos.x.fixed;
+    member->pos.y.fixed       = actor->pos.y.fixed;
     z                         = actor->pos.z.fixed;
-    work->timer               = 16;
-    work->work[0]             = 8;
-    work->pos.z.fixed         = z;
+    member->timer             = 16;
+    member->work[0]           = 8;
+    member->pos.z.fixed       = z;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -174,24 +174,24 @@ MATCH static void BMagic_SanctuaryMoteWait(void) {
 
 /* func_801EF5D4 */
 MATCH static void BMagic_SanctuaryMoteSlow(void) {
-    PartyMember* work;
+    PartyMember* member;
 
-    work          = SELF(PartyMember);
-    work->work[0] = work->work[0] + work->work[3];
-    if (--work->work[3] == 0x10) {
-        work->header.step++;
+    member          = SELF(PartyMember);
+    member->work[0] = member->work[0] + member->work[3];
+    if (--member->work[3] == 0x10) {
+        member->header.step++;
     }
 }
 
 MATCH static void func_801EF61C(void) {
-    PartyMember* work;
+    PartyMember* member;
     u8           timer;
-    work = SELF(PartyMember);
-    work->work[0] += work->work[3];
+    member = SELF(PartyMember);
+    member->work[0] += member->work[3];
     if (g_FrameCount & 1) {
-        work->work[3] -= 1;
-        timer       = work->timer - 1;
-        work->timer = timer;
+        member->work[3] -= 1;
+        timer         = member->timer - 1;
+        member->timer = timer;
         if (timer == 0) {
             g_BattleEffectBattler->param.tick -= 1;
             Actor_Clear();

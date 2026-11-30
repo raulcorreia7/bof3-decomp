@@ -272,11 +272,11 @@ MATCH static void BMagic_ApplyDamageFlags(void) {
 
 /* func_801EFFB0 */
 MATCH static void BMagic_FireWhipBeamFade(void) {
-    PartyMember* work  = SELF(PartyMember);
-    u8           timer = work->arg.count - 1;
-    work->arg.count    = timer;
-    work->work[5] -= 5;
-    work->work[2] += 2;
+    PartyMember* member = SELF(PartyMember);
+    u8           timer  = member->arg.count - 1;
+    member->arg.count   = timer;
+    member->work[5] -= 5;
+    member->work[2] += 2;
     if (timer == 0) {
         Effect_Reset();
     }
@@ -555,7 +555,7 @@ MATCH static void func_801F0E90(void) {
     MATRIX       matrix;
     long         flags;
     PartyMember* battler;
-    PartyMember* work;
+    PartyMember* member;
 
     PushMatrix();
     if (SELF(PartyMember)->facing & 1) {
@@ -569,12 +569,12 @@ MATCH static void func_801F0E90(void) {
     SELF(PartyMember)->work[0] = 0xC000;
     SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    battler                = g_BattleEffectBattler;
-    work                   = SELF(PartyMember);
-    work->pos.x.fixed      = battler->pos.x.fixed + work->work[0];
-    work->pos.y.fixed      = battler->pos.y.fixed + work->work[1];
-    COORD_INT(work->pos.z) = COORD_INT(battler->pos.z) + 0x200;
-    setVector(&pos, (work->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (work->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(work->pos.z) / 2);
+    battler                  = g_BattleEffectBattler;
+    member                   = SELF(PartyMember);
+    member->pos.x.fixed      = battler->pos.x.fixed + member->work[0];
+    member->pos.y.fixed      = battler->pos.y.fixed + member->work[1];
+    COORD_INT(member->pos.z) = COORD_INT(battler->pos.z) + 0x200;
+    setVector(&pos, (member->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (member->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(member->pos.z) / 2);
     RotTrans(&pos, (VECTOR*)matrix.t, &flags);
     RotMatrix(&rot, &matrix);
     MulMatrix2(&g_CameraMatrix, &matrix);

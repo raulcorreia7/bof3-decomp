@@ -86,7 +86,7 @@ MATCH static void func_801EF018(void) {
 
 /* func_801EF090 */
 MATCH static void BMagic_CoronaRayStart(void) {
-    PartyMember* work;
+    PartyMember* member;
 
     SELF(PartyMember)->work[0] = -TO_COORD_HALF(2);
     SELF(PartyMember)->work[1] = 0;
@@ -95,9 +95,9 @@ MATCH static void BMagic_CoronaRayStart(void) {
     SELF(PartyMember)->pos.y.fixed      = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->work[1];
     COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed) + 0x200;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-    work                         = SELF(PartyMember);
-    work->param.tick             = 0x34;
-    work->work[2]                = 0x2FFF;
+    member                       = SELF(PartyMember);
+    member->param.tick           = 0x34;
+    member->work[2]              = 0x2FFF;
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0x10;
     SELF(PartyMember)->header.step += 1;

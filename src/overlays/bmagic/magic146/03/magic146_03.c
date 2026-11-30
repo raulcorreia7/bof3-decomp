@@ -123,16 +123,16 @@ MATCH static void func_801EF340(void) {
 
 MATCH static void func_801EF3B8(void) {
     PartyMember* battler;
-    PartyMember* work;
+    PartyMember* member;
 
     if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
         battler                   = g_BattleEffectBattler;
-        work                      = SELF(PartyMember);
-        WorldPos_Copy(&work->pos, &battler->pos);
-        work->work[0] = D_801EF9D0[work->param.tick].x;
-        work->work[1] = D_801EF9D0[work->param.tick].y;
-        Effect_RotatePosition(work);
+        member                    = SELF(PartyMember);
+        WorldPos_Copy(&member->pos, &battler->pos);
+        member->work[0] = D_801EF9D0[member->param.tick].x;
+        member->work[1] = D_801EF9D0[member->param.tick].y;
+        Effect_RotatePosition(member);
         SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
         SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
         SELF(PartyMember)->pos.z.fixed += D_801EF9D0[SELF(PartyMember)->param.tick].z;
