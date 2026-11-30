@@ -7,7 +7,7 @@
 MATCH static void BMagic_FocusStart(void) {
     u8   i;
     u8   slot;
-    u16* dst;
+    u16* dest;
     u16* src;
 
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
@@ -36,10 +36,10 @@ MATCH static void BMagic_FocusStart(void) {
         g_BattleEffects[slot].arg.unk_09   = D_801F041C[i] + 9;
         SELF(PartyMember)->param.tick += 1;
     }
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 16; i++) {
-        dst[i]      = src[i];
-        dst[i + 16] = src[i + 16];
+        dest[i]      = src[i];
+        dest[i + 16] = src[i + 16];
     }
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));

@@ -97,15 +97,15 @@ MATCH void BMagic_BerserkRingRun(void) {
 
 MATCH void func_801EF27C(void) {
     PartyMember* src;
-    PartyMember* dst;
+    PartyMember* dest;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
         src                      = g_BattleEffectBattler;
-        dst                      = SELF(PartyMember);
-        dst->pos.x.fixed         = src->pos.x.fixed;
-        dst->pos.y.fixed         = src->pos.y.fixed;
-        dst->pos.z               = src->pos.z;
-        dst->unk_09              = 0;
+        dest                     = SELF(PartyMember);
+        dest->pos.x.fixed        = src->pos.x.fixed;
+        dest->pos.y.fixed        = src->pos.y.fixed;
+        dest->pos.z              = src->pos.z;
+        dest->unk_09             = 0;
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step++;
     }

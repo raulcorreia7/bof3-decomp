@@ -23,27 +23,27 @@ MATCH static u8 Menu_RollSum(s32 range_low, s32 range_high, s32 draw_count) {
 
 MATCH void func_801E7210(u32 panel_index) {
     u8* src;
-    u8* dst;
+    u8* dest;
     u8  a;
     u8  b;
     u8  c;
 
     panel_index &= BYTE_MASK;
-    src    = &s_PanelIconSelectors[panel_index * 3];
-    dst    = &D_8014866C[panel_index * 5];
-    a      = src[0];
-    b      = src[1];
-    c      = src[2];
-    dst[0] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
-    dst[1] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
-    dst[2] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
-    dst[3] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
-    dst[4] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
-    dst[0] = 0;
-    dst[1] = 0;
-    dst[2] = 0;
-    dst[3] = 0;
-    dst[4] = 0;
+    src     = &s_PanelIconSelectors[panel_index * 3];
+    dest    = &D_8014866C[panel_index * 5];
+    a       = src[0];
+    b       = src[1];
+    c       = src[2];
+    dest[0] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dest[1] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dest[2] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dest[3] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dest[4] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dest[0] = 0;
+    dest[1] = 0;
+    dest[2] = 0;
+    dest[3] = 0;
+    dest[4] = 0;
 }
 
 /* func_801E7348 */

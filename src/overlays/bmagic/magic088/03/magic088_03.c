@@ -14,7 +14,7 @@ MATCH static void BMagic_MolassesStart(void) {
     u8           slot;
     u8           i;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
 
     actor                          = g_Battle.selected_actor;
     SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
@@ -43,9 +43,9 @@ MATCH static void BMagic_MolassesStart(void) {
     g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
     SELF(PartyMember)->param.tick += 1;
-    for (i = 0, dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors, src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors; i < 16; i++) {
-        dst[i]      = src[i];
-        dst[i + 16] = src[i + 16];
+    for (i = 0, dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors, src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors; i < 16; i++) {
+        dest[i]      = src[i];
+        dest[i + 16] = src[i + 16];
     }
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));

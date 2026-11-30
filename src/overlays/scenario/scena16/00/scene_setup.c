@@ -711,7 +711,7 @@ MATCH static void Scene_RestorePalette(void) {
 
     i = 0;
     do {
-        g_GraphicsPaletteDst[i] = SCENA16_PALETTE_SRC[i];
+        g_GraphicsPaletteDest[i] = SCENA16_PALETTE_SRC[i];
         i++;
     } while (i < 16);
     SCENA16_D_80145988 = (SCENA16_D_80145988 + 1u);

@@ -12,7 +12,7 @@ MATCH void BMagic_NotingUpdate(void) {
 /* func_801EECE0 */
 MATCH static void BMagic_NotingInit(void) {
     u8   i;
-    u16* dst;
+    u16* dest;
     u16* src;
 
     if ((g_Battle.target_selector < BATTLE_PARTY_CHARACTERS_COUNT && g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) ||
@@ -23,10 +23,10 @@ MATCH static void BMagic_NotingInit(void) {
     } else {
         i = 0;
         WorldPos_Copy(&SELF(PartyMember)->pos, &g_Battle.selected_actor->pos);
-        dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-        src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+        dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+        src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
         for (; i < 16; i++) {
-            dst[i] = src[i] | PSX_COLOR_STP_BIT;
+            dest[i] = src[i] | PSX_COLOR_STP_BIT;
         }
         g_GfxPalettePending           = 1;
         SELF(PartyMember)->param.tick = 0;

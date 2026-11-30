@@ -387,50 +387,50 @@ MATCH void Area_AdvanceSpriteStage_801F32F4(void) {
 MATCH void func_801F3314(void) {
     s32               args[3];
     s32               count;
-    AreaVertex*       dst;
+    AreaVertex*       dest;
     u16*              state;
     const AreaVertex* in;
 
-    dst   = (AreaVertex*)WORLD00_AREA024_VERTEX_DST;
+    dest  = (AreaVertex*)WORLD00_AREA024_VERTEX_DEST;
     state = (u16*)WORLD00_AREA024_STATE_BASE;
     count = 0;
     in    = (const AreaVertex*)g_PartyActors[0].script;
     do {
-        *dst     = *in;
-        state[0] = ((dst->points[0].x + dst->points[1].x + dst->points[2].x + dst->points[3].x) >> 2);
-        state[1] = ((dst->points[0].y + dst->points[1].y + dst->points[2].y + dst->points[3].y) >> 2);
-        state[2] = ((dst->points[0].z + dst->points[1].z + dst->points[2].z + dst->points[3].z) >> 2);
+        *dest    = *in;
+        state[0] = ((dest->points[0].x + dest->points[1].x + dest->points[2].x + dest->points[3].x) >> 2);
+        state[1] = ((dest->points[0].y + dest->points[1].y + dest->points[2].y + dest->points[3].y) >> 2);
+        state[2] = ((dest->points[0].z + dest->points[1].z + dest->points[2].z + dest->points[3].z) >> 2);
         args[0]  = (s16)state[0];
         args[1]  = (s16)state[1];
         args[2]  = (s16)state[2];
         VectorNormalS((VECTOR*)args, (SVECTOR*)(state + 4));
-        state[8]         = 0;
-        state[9]         = 0;
-        state[10]        = 0;
-        state[4]         = ((s32)(state[4] << 16) >> 24);
-        state[5]         = ((state[5] << 16) >> 24);
-        state[6]         = ((state[6] << 16) >> 24);
-        dst->points[0].x = (dst->points[0].x - state[0]);
-        dst->points[0].y = (dst->points[0].y - state[1]);
-        dst->points[0].z = (dst->points[0].z - state[2]);
-        dst->points[1].x = (dst->points[1].x - state[0]);
-        dst->points[1].y = (dst->points[1].y - state[1]);
-        dst->points[1].z = (dst->points[1].z - state[2]);
-        dst->points[2].x = (dst->points[2].x - state[0]);
-        dst->points[2].y = (dst->points[2].y - state[1]);
-        dst->points[2].z = (dst->points[2].z - state[2]);
-        dst->points[3].x = (dst->points[3].x - state[0]);
-        dst->points[3].y = (dst->points[3].y - state[1]);
-        dst->points[3].z = (dst->points[3].z - state[2]);
+        state[8]          = 0;
+        state[9]          = 0;
+        state[10]         = 0;
+        state[4]          = ((s32)(state[4] << 16) >> 24);
+        state[5]          = ((state[5] << 16) >> 24);
+        state[6]          = ((state[6] << 16) >> 24);
+        dest->points[0].x = (dest->points[0].x - state[0]);
+        dest->points[0].y = (dest->points[0].y - state[1]);
+        dest->points[0].z = (dest->points[0].z - state[2]);
+        dest->points[1].x = (dest->points[1].x - state[0]);
+        dest->points[1].y = (dest->points[1].y - state[1]);
+        dest->points[1].z = (dest->points[1].z - state[2]);
+        dest->points[2].x = (dest->points[2].x - state[0]);
+        dest->points[2].y = (dest->points[2].y - state[1]);
+        dest->points[2].z = (dest->points[2].z - state[2]);
+        dest->points[3].x = (dest->points[3].x - state[0]);
+        dest->points[3].y = (dest->points[3].y - state[1]);
+        dest->points[3].z = (dest->points[3].z - state[2]);
         state += 12;
-        dst++;
+        dest++;
         in++;
         count += 1;
     } while (((count & BYTE_MASK)) < 27u);
 }
 
 MATCH void func_801F362C(void) {
-    u8*           dst;
+    u8*           dest;
     u16*          state;
     s32           count;
     u8*           src;
@@ -442,7 +442,7 @@ MATCH void func_801F362C(void) {
     u16           t2;
 
     src   = g_PartyActors[0].script;
-    dst   = (u8*)WORLD00_AREA024_VERTEX_DST;
+    dest  = (u8*)WORLD00_AREA024_VERTEX_DEST;
     state = (u16*)WORLD00_AREA024_STATE_BASE;
     count = 0;
     work  = (u16*)(WORLD00_AREA024_STATE_OFFSET);
@@ -456,8 +456,8 @@ MATCH void func_801F362C(void) {
         work[-1] = (t0 + tmp);
         base     = (u16*)work;
         *base    = (t1 + t2);
-        func_801F3708(dst, src, (s16*)state);
-        dst += 0x28;
+        func_801F3708(dest, src, (s16*)state);
+        dest += 0x28;
         src += 0x28;
         state += 12;
         count += 1;
@@ -469,7 +469,7 @@ MATCH void func_801F362C(void) {
 
 MATCH void func_801F3708(void* vertices, const void* rotated, s16* transform) {
     AreaVertex*    src;
-    AreaVertex*    dst;
+    AreaVertex*    dest;
     AreaTransform* state;
     MATRIX         matrix;
     SVECTOR        vec;
@@ -480,7 +480,7 @@ MATCH void func_801F3708(void* vertices, const void* rotated, s16* transform) {
     SVECTOR*       v;
 
     src   = (AreaVertex*)vertices;
-    dst   = (AreaVertex*)rotated;
+    dest  = (AreaVertex*)rotated;
     state = (AreaTransform*)transform;
 
     setVector(&state->rotation, RANDOM_MASK(0xFC0), RANDOM_MASK(0xFC0), RANDOM_MASK(0xFC0));
@@ -496,27 +496,27 @@ MATCH void func_801F3708(void* vertices, const void* rotated, s16* transform) {
 
     setVector(&vec, src->points[0].x, src->points[0].y, src->points[0].z);
     RotTrans(v, o, f);
-    dst->points[0].x = (state->base_x + out.vx);
-    dst->points[0].y = (state->base_y + out.vy);
-    dst->points[0].z = (state->base_z + out.vz);
+    dest->points[0].x = (state->base_x + out.vx);
+    dest->points[0].y = (state->base_y + out.vy);
+    dest->points[0].z = (state->base_z + out.vz);
 
     setVector(&vec, src->points[1].x, src->points[1].y, src->points[1].z);
     RotTrans(v, o, f);
-    dst->points[1].x = (state->base_x + out.vx);
-    dst->points[1].y = (state->base_y + out.vy);
-    dst->points[1].z = (state->base_z + out.vz);
+    dest->points[1].x = (state->base_x + out.vx);
+    dest->points[1].y = (state->base_y + out.vy);
+    dest->points[1].z = (state->base_z + out.vz);
 
     setVector(&vec, src->points[2].x, src->points[2].y, src->points[2].z);
     RotTrans(v, o, f);
-    dst->points[2].x = (state->base_x + out.vx);
-    dst->points[2].y = (state->base_y + out.vy);
-    dst->points[2].z = (state->base_z + out.vz);
+    dest->points[2].x = (state->base_x + out.vx);
+    dest->points[2].y = (state->base_y + out.vy);
+    dest->points[2].z = (state->base_z + out.vz);
 
     setVector(&vec, src->points[3].x, src->points[3].y, src->points[3].z);
     RotTrans(v, o, f);
-    dst->points[3].x = (state->base_x + out.vx);
-    dst->points[3].y = (state->base_y + out.vy);
-    dst->points[3].z = (state->base_z + out.vz);
+    dest->points[3].x = (state->base_x + out.vx);
+    dest->points[3].y = (state->base_y + out.vy);
+    dest->points[3].z = (state->base_z + out.vz);
 }
 
 /* func_801F3944 */

@@ -18,7 +18,7 @@ MATCH static void BMagic_InfluenceInit(void) {
     u8           i;
     u8           slot;
     PartyMember* actor;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
 
     actor                             = g_Battle.selected_actor;
@@ -49,11 +49,11 @@ MATCH static void BMagic_InfluenceInit(void) {
         SELF(PartyMember)->param.tick += 1;
     }
     /* Copies the first three CLUTs of arena palette row 26 into the work copy. */
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 16; i++) {
-        dst[i]      = src[i];
-        dst[i + 16] = src[i + 16];
-        dst[i + 32] = src[i + 32];
+        dest[i]      = src[i];
+        dest[i + 16] = src[i + 16];
+        dest[i + 32] = src[i + 32];
     }
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -92,15 +92,15 @@ MATCH static void BMagic_InfluenceRightRingUpdate(void) {
 /* func_801EF034 */
 MATCH static void BMagic_InfluenceRightRingStart(void) {
     PartyMember* src;
-    PartyMember* dst;
+    PartyMember* dest;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
-        dst                      = SELF(PartyMember);
+        dest                     = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dst->work[0]             = 0xB;
-        dst->screen_x.value      = src->screen_x.value + 0x37;
-        dst->screen_y.value      = src->screen_y.value - 0x10;
-        dst->unk_09              = 0;
+        dest->work[0]            = 0xB;
+        dest->screen_x.value     = src->screen_x.value + 0x37;
+        dest->screen_y.value     = src->screen_y.value - 0x10;
+        dest->unk_09             = 0;
         SELF(PartyMember)->timer = 32;
         SELF(PartyMember)->header.step++;
     }
@@ -196,15 +196,15 @@ MATCH static void BMagic_InfluenceLeftRingUpdate(void) {
 /* func_801EF430 */
 MATCH static void BMagic_InfluenceLeftRingStart(void) {
     PartyMember* src;
-    PartyMember* dst;
+    PartyMember* dest;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
-        dst                      = SELF(PartyMember);
+        dest                     = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dst->work[0]             = 0xB;
-        dst->screen_x.value      = src->screen_x.value - 0x37;
-        dst->screen_y.value      = src->screen_y.value - 0x10;
-        dst->unk_09              = 0;
+        dest->work[0]            = 0xB;
+        dest->screen_x.value     = src->screen_x.value - 0x37;
+        dest->screen_y.value     = src->screen_y.value - 0x10;
+        dest->unk_09             = 0;
         SELF(PartyMember)->timer = 32;
         SELF(PartyMember)->header.step++;
     }

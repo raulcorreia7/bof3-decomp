@@ -9,7 +9,7 @@ MATCH static void BMagic_PurifyStart(void) {
     PartyMember* work;
     u32          slot;
     u8           i;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
 
     actor                          = g_Battle.selected_actor;
@@ -30,9 +30,9 @@ MATCH static void BMagic_PurifyStart(void) {
     } while (i < 7);
     GFX_PaletteFreeFadeTarget(actor);
     SELF(PartyMember)->timer = GFX_PaletteAllocFade(actor, 0, 0, 0, 1);
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 16; i++) {
-        dst[i] = src[i];
+        dest[i] = src[i];
     }
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));

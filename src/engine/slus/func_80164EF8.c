@@ -9,11 +9,11 @@ MATCH void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values) {
     s32*      src;
     /* FAKE: retail computes the record base in v0. */
     FAKE_REG(s32*, record, "v0");
-    s32* dst;
+    s32* dest;
     s32* end;
     u8   i;
 
-    dst    = (s32*)&copy;
+    dest   = (s32*)&copy;
     record = (s32*)(&g_Characters[index & BYTE_MASK]);
     src    = record;
     end    = record + 0x28;
@@ -26,11 +26,11 @@ MATCH void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values) {
     loc[2] = &copy.stats.intelligence;
     loc[3] = &copy.stats.agility;
     do {
-        *(Cpy16*)dst = *(Cpy16*)src;
+        *(Cpy16*)dest = *(Cpy16*)src;
         src += 4;
-        dst += 4;
+        dest += 4;
     } while (src != end);
-    *dst                      = *src;
+    *dest                     = *src;
     copy.equip.weapon         = patch[0];
     copy.equip.shield         = patch[1];
     copy.equip.helmet         = patch[2];

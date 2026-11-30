@@ -8,7 +8,7 @@
 MATCH static void BMagic_CombustionInit(void) {
     u32  slot;
     s32  i;
-    u16* dst;
+    u16* dest;
     u16* src;
 
     Battle_CenterCamera();
@@ -27,15 +27,15 @@ MATCH static void BMagic_CombustionInit(void) {
     g_BattleEffects[slot].arg.unk_09   = 16;
     SELF(PartyMember)->param.tick += 1;
     /* Copies arena palette rows 26 and 2 into the work copy with STP set, then restores the first color of each. */
-    for (i = 0, dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors, src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors; i < AREA_PALETTE_COLORS; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+    for (i = 0, dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors, src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors; i < AREA_PALETTE_COLORS; i++) {
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     {
-        u16* row_dst;
+        u16* row_dest;
         u16* row_src;
 
-        for (i = 0, row_dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors, row_src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors; i < 16; i++) {
-            *row_dst++ = *row_src++ | PSX_COLOR_STP_BIT;
+        for (i = 0, row_dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors, row_src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors; i < 16; i++) {
+            *row_dest++ = *row_src++ | PSX_COLOR_STP_BIT;
         }
     }
     g_GfxPalettePending                                          = 1;
@@ -175,16 +175,16 @@ MATCH static void BMagic_CombustionShadowUpdate(void) {
 /* func_801EF634 */
 MATCH static void BMagic_CombustionShadowPlace(void) {
     PartyMember* src;
-    PartyMember* dst;
+    PartyMember* dest;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
         src                      = g_BattleEffectBattler;
-        dst                      = SELF(PartyMember);
-        dst->pos.x.fixed         = src->pos.x.fixed;
-        dst->pos.y.fixed         = src->pos.y.fixed;
-        dst->pos.z               = src->pos.z;
-        dst->work[2]             = 0;
-        dst->unk_09              = 0;
+        dest                     = SELF(PartyMember);
+        dest->pos.x.fixed        = src->pos.x.fixed;
+        dest->pos.y.fixed        = src->pos.y.fixed;
+        dest->pos.z              = src->pos.z;
+        dest->work[2]            = 0;
+        dest->unk_09             = 0;
         SELF(PartyMember)->timer = 38;
         SELF(PartyMember)->header.step++;
     }

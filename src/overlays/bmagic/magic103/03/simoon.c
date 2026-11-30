@@ -7,7 +7,7 @@
 MATCH static void BMagic_SimoonInit(void) {
     u32  slot;
     u32  i;
-    u16* dst;
+    u16* dest;
     u16* src;
 
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SIMOON) & BYTE_MASK;
@@ -27,11 +27,11 @@ MATCH static void BMagic_SimoonInit(void) {
     g_BattleEffects[slot].header.mode  = BMAGIC_SIMOON_EFFECT_DOME;
     SELF(PartyMember)->param.tick += 1;
     /* Copies the first two colour rows of arena palette 26 into the work copy with STP set, then clears colour 0 of each. */
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (i = 1; i < 16; i++) {
-        dst[i]      = src[i] | PSX_COLOR_STP_BIT;
-        dst[i + 16] = src[i + 16] | PSX_COLOR_STP_BIT;
+        dest[i]      = src[i] | PSX_COLOR_STP_BIT;
+        dest[i + 16] = src[i + 16] | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0]  = 0;
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[16] = 0;

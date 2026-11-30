@@ -7,7 +7,7 @@
 /* func_801EEC94 */
 MATCH static void BMagic_SacrificeInit(void) {
     PartyMember*     work;
-    u16*             dst;
+    u16*             dest;
     u16*             src;
     u32              i;
     u32              index;
@@ -41,11 +41,11 @@ MATCH static void BMagic_SacrificeInit(void) {
     g_BattleEffects[index].effect_type  = BMAGIC_EFFECT_SACRIFICE;
     g_BattleEffects[index].target.party = work;
     SELF(PartyMember)->param.tick += 1;
-    dst = MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW));
-    src = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW));
+    dest = MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW));
+    src  = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW));
     for (i = 1; i < 16; i++) {
-        dst[i]      = src[i] | PSX_COLOR_STP_BIT;
-        dst[i + 16] = src[i + 16] | PSX_COLOR_STP_BIT;
+        dest[i]      = src[i] | PSX_COLOR_STP_BIT;
+        dest[i + 16] = src[i + 16] | PSX_COLOR_STP_BIT;
     }
     *MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))        = 0;
     *MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW) + 0x20) = 0;

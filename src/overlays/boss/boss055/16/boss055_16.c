@@ -282,21 +282,21 @@ MATCH static void Boss_StartEffectAction(u8 mode, u8 index, u8 value) {
 MATCH static void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
     u32    effect_slot;
     Cpy16* src;
-    Cpy16* dst;
+    Cpy16* dest;
     /* FAKE: retail's loop limit uses t1. */
     FAKE_REG(Cpy16*, end, "t1");
 
     effect_slot = Battle_AllocEffect(3, 5);
-    dst         = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
+    dest        = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
     src         = (Cpy16*)g_BattleEnemyBattlers;
     end         = src + 7;
     do {
-        *dst = *src;
+        *dest = *src;
         src += 1;
-        dst += 1;
+        dest += 1;
     } while (src != end);
     /* FAKE: the final word completes the 0x74-byte record copy. */
-    COPY_TAIL_WORD(dst, src);
+    COPY_TAIL_WORD(dest, src);
     g_BattleEffects[effect_slot & BYTE_MASK].unk_06       = 3;
     g_BattleEffects[effect_slot & BYTE_MASK].effect_type  = 5;
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = mode;

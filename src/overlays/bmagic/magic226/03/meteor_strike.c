@@ -6,7 +6,7 @@
 
 /* func_801EED18 */
 MATCH static void BMagic_MeteorStrikeInit(void) {
-    u16* dst;
+    u16* dest;
     u16* src;
     u32  slot;
     s32  i;
@@ -33,15 +33,15 @@ MATCH static void BMagic_MeteorStrikeInit(void) {
     g_BattleEffects[slot].header.mode  = 0;
     SELF(PartyMember)->param.tick += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
-    i   = 0;
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    i    = 0;
+    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     for (; i < 16; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
     g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors[0]   = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors[0];

@@ -95,25 +95,25 @@ MATCH void Party_FlashDamage(s32 color_index) {
     volatile Actor* work;
     s32             index;
     s32             off;
-    u32             base_dst;
+    u32             base_dest;
     u32             page;
     u32             row;
-    u32             addr_dst;
+    u32             addr_dest;
     u8              sel;
 
-    seed     = g_PartyDamageColors;
-    index    = 1;
-    work     = SELF(Actor);
+    seed      = g_PartyDamageColors;
+    index     = 1;
+    work      = SELF(Actor);
     /* CLUT block base as a literal keeps the lui+ori codegen. */
-    base_dst = AREA_PALETTE_WORK;
+    base_dest = AREA_PALETTE_WORK;
     do {
         off = index << 1;
         sel = work->clut_select;
         index += 1;
-        page                            = (sel >> 3) << 9;
-        addr_dst                        = page + base_dst;
-        row                             = (sel & 0x7) << 6;
-        *(u16*)(off + (row + addr_dst)) = seed.colors[color_index & BYTE_MASK];
+        page                             = (sel >> 3) << 9;
+        addr_dest                        = page + base_dest;
+        row                              = (sel & 0x7) << 6;
+        *(u16*)(off + (row + addr_dest)) = seed.colors[color_index & BYTE_MASK];
     } while (index < 32);
     g_GfxPalettePending = 1;
     /* FAKE: hold cue arg after store. */
@@ -127,28 +127,28 @@ MATCH void Party_FlashDamage(s32 color_index) {
 
 MATCH void func_801C3154(void) {
     volatile Actor* work;
-    u32             base_dst;
+    u32             base_dest;
     u32             base_src;
     u32             page;
     u32             row;
-    u32             addr_dst;
+    u32             addr_dest;
     s32             index;
     s32             off;
     u8              sel;
 
     if ((g_Game.current->status.field.flags.unsigned_value & 0x8) != 0) {
-        index    = 1;
-        work     = SELF(Actor);
-        base_dst = AREA_PALETTE_WORK;
-        base_src = CLUT_BLOCK_SRC;
+        index     = 1;
+        work      = SELF(Actor);
+        base_dest = AREA_PALETTE_WORK;
+        base_src  = CLUT_BLOCK_SRC;
         do {
             off = index << 1;
             sel = work->clut_select;
             index += 1;
-            page                            = (sel >> 3) << 9;
-            addr_dst                        = page + base_dst;
-            row                             = (sel & 0x7) << 6;
-            *(u16*)(off + (row + addr_dst)) = *(const u16*)(off + (row + (page + base_src)));
+            page                             = (sel >> 3) << 9;
+            addr_dest                        = page + base_dest;
+            row                              = (sel & 0x7) << 6;
+            *(u16*)(off + (row + addr_dest)) = *(const u16*)(off + (row + (page + base_src)));
         } while (index < 32);
         g_GfxPalettePending = 1;
         g_Game.current->status.field.flags.unsigned_value &= 0xF7u;

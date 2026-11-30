@@ -13,7 +13,7 @@ MATCH static void BMagic_RingStart(void) {
     PartyMember* task;
     PartyMember* work;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
 
     actor                     = g_Battle.selected_actor;
     SELF(PartyMember)->facing = actor->facing;
@@ -28,11 +28,11 @@ MATCH static void BMagic_RingStart(void) {
         SELF(PartyMember)->param.tick += 1;
         delay += BMAGIC_RING_STAGGER;
     }
-    i   = 1;
-    dst = MEM_PTR(u16, 0x8003AC02u);
-    src = MEM_PTR(u16, 0x80036C02u);
+    i    = 1;
+    dest = MEM_PTR(u16, 0x8003AC02u);
+    src  = MEM_PTR(u16, 0x80036C02u);
     for (; i < 16; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     *MEM_PTR(u16, 0x8003AC00u) = 0;
     g_GfxPalettePending        = 1;

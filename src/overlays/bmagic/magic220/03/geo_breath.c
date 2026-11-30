@@ -5,7 +5,7 @@
 
 /* Mode entry: clears the effect slots, moves the task to the scroll target, spawns effect 0x61 and brightens the palette rows. */
 MATCH static void func_801EED18(void) {
-    u16* dst;
+    u16* dest;
     u16* src;
     u32  slot;
     s32  i;
@@ -22,12 +22,12 @@ MATCH static void func_801EED18(void) {
     g_BattleEffects[slot].target.party = g_Self;
     g_BattleEffects[slot].header.mode  = 0;
     SELF(PartyMember)->param.tick += 1;
-    BMAGIC_BRIGHTEN_PALETTE_ROW(dst, src, i);
-    i   = 0;
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
+    i    = 0;
+    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     for (; i < 16; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
     g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors[0]   = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors[0];

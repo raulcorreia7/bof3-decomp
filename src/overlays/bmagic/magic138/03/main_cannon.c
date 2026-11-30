@@ -7,17 +7,17 @@ MATCH static void func_801EEC88(void) {
     PartyMember* work;
     PartyMember* saved_work;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
     u8           i;
 
     work                 = SELF(PartyMember);
     work->screen_x.value = 240;
     work->screen_y.value = 250;
     i                    = 0;
-    dst                  = g_AreaPaletteCopy->rows[26].colors;
+    dest                 = g_AreaPaletteCopy->rows[26].colors;
     src                  = g_AreaPaletteArena->rows[26].colors;
     for (; i < 16; i++) {
-        dst[i] = src[i];
+        dest[i] = src[i];
     }
     g_GfxPalettePending           = 1;
     SELF(PartyMember)->param.tick = 0;

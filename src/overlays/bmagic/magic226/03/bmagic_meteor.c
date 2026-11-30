@@ -124,19 +124,19 @@ MATCH static void BMagic_MeteorStrikeRingUpdate(void) {
 /* func_801F055C */
 MATCH static void BMagic_MeteorStrikeRingPlace(void) {
     PartyMember* src;
-    PartyMember* dst;
+    PartyMember* dest;
     s32          z;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
         SELF(PartyMember)->facing = BATTLE_ACTIVE_WORK->facing;
         src                       = BATTLE_ACTIVE_WORK;
-        dst                       = SELF(PartyMember);
-        dst->pos.x.fixed          = src->pos.x.fixed;
-        dst->pos.y.fixed          = src->pos.y.fixed;
+        dest                      = SELF(PartyMember);
+        dest->pos.x.fixed         = src->pos.x.fixed;
+        dest->pos.y.fixed         = src->pos.y.fixed;
         z                         = src->pos.z.fixed;
-        dst->work[2]              = 0x60000;
-        dst->unk_09               = 8;
-        dst->pos.z.fixed          = z - (3 << 24);
+        dest->work[2]             = 0x60000;
+        dest->unk_09              = 8;
+        dest->pos.z.fixed         = z - (3 << 24);
         SELF(PartyMember)->timer  = 16;
         SELF(PartyMember)->header.step++;
     }

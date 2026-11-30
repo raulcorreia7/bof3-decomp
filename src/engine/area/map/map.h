@@ -38,7 +38,7 @@ extern void Area_DrawActors(void);
 /* func_8014C4D4 */
 extern void Area_DrawObjectSprite(void);
 /* func_8014CE78 */
-extern void Area_BuildClut(u16* dst);
+extern void Area_BuildClut(u16* dest);
 /* func_8014D260 */
 void        Area_SetDrawMode(void);
 /* func_8014D290 */

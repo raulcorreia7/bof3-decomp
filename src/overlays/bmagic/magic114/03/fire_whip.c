@@ -22,22 +22,22 @@ MATCH static void BMagic_FireWhipTask(void) {
 MATCH void func_801EEDA0(void) {
     PartyMember* work;
     PartyMember* battler;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
-    u16*         row_dst;
+    u16*         row_dest;
     u16*         row_src;
     u32          i;
 
-    i       = 0;
-    dst     = g_AreaPaletteCopy->rows[26].colors;
-    src     = g_AreaPaletteArena->rows[26].colors;
-    row_dst = g_AreaPaletteCopy->rows[2].colors;
-    row_src = g_AreaPaletteArena->rows[2].colors;
+    i        = 0;
+    dest     = g_AreaPaletteCopy->rows[26].colors;
+    src      = g_AreaPaletteArena->rows[26].colors;
+    row_dest = g_AreaPaletteCopy->rows[2].colors;
+    row_src  = g_AreaPaletteArena->rows[2].colors;
     for (; i < AREA_PALETTE_COLORS; i++) {
-        *row_dst = *row_src++ | PSX_COLOR_STP_BIT;
-        *dst     = *src++;
-        row_dst += 1;
-        dst += 1;
+        *row_dest = *row_src++ | PSX_COLOR_STP_BIT;
+        *dest     = *src++;
+        row_dest += 1;
+        dest += 1;
     }
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));

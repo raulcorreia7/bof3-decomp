@@ -90,7 +90,7 @@ MATCH void func_801999F8(MenuPanelTask* task) {
     s32  slot;
     u8** slotp;
     u8*  src;
-    u8*  dst;
+    u8*  dest;
     u16  field;
     s32  offset;
 
@@ -98,7 +98,7 @@ MATCH void func_801999F8(MenuPanelTask* task) {
     value = UI_ScrollList(&task->v.items.first, &row, &count, (u8*)&task->u.list.scroll) & BYTE_MASK;
     y     = task->pos.vy + (s8)row;
     src   = g_ItemCategoryIds[task->v.items.group] + value;
-    dst   = g_ItemCategoryCounts[task->v.items.group] + value;
+    dest  = g_ItemCategoryCounts[task->v.items.group] + value;
     for (i = 0; i < count + 9; i++) {
         byte = *src;
         if (byte != 0) {
@@ -115,7 +115,7 @@ MATCH void func_801999F8(MenuPanelTask* task) {
             flip8 = flip;
             shade = 1;
             if (task->v.items.group != 4) {
-                shade = *dst;
+                shade = *dest;
             }
             if (slot == task->flags || slot == task->v.items.cursor) {
                 if (flip8 != 7) {
@@ -127,7 +127,7 @@ MATCH void func_801999F8(MenuPanelTask* task) {
             }
         }
         src++;
-        dst++;
+        dest++;
         y += 13;
     }
     /* FAKE: retail reads g_WindowStyle as s8. */

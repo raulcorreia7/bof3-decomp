@@ -7,7 +7,7 @@
 MATCH static void BMagic_DoomBreathStart(void) {
     u8            slot;
     u32           i;
-    u16*          dst;
+    u16*          dest;
     u16*          src;
     PartyMember*  work;
     PartyMember** selected;
@@ -19,8 +19,8 @@ MATCH static void BMagic_DoomBreathStart(void) {
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.unk_09   = 24;
     g_BattleEffects[slot].target.party = work;
-    for (i = 0, dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors, src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors; i < AREA_PALETTE_COLORS; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+    for (i = 0, dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors, src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors; i < AREA_PALETTE_COLORS; i++) {
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     selected            = &g_BattleActiveActor;
     g_GfxPalettePending = 1;

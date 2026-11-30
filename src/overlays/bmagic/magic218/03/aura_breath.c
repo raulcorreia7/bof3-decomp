@@ -15,7 +15,7 @@ MATCH static void func_801EEC5C(void) {
     PartyMember* task;
     PartyMember* target;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
     u16          i;
     u32          slot;
 
@@ -33,7 +33,7 @@ MATCH static void func_801EEC5C(void) {
     g_BattleEffects[slot].arg.unk_09   = 1;
     g_BattleEffects[slot].target.party = target;
     SELF(PartyMember)->param.tick += 1;
-    BMAGIC_BRIGHTEN_PALETTE_ROW(dst, src, i);
+    BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
@@ -51,15 +51,15 @@ MATCH static void BMagic_AuraBreathDomeRun(void) {
 
 MATCH void func_801EEEE4(void) {
     PartyMember* src;
-    PartyMember* dst;
+    PartyMember* dest;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
         src                       = BATTLE_ACTIVE_WORK;
-        dst                       = SELF(PartyMember);
-        dst->pos.x.fixed          = src->pos.x.fixed;
-        dst->pos.y.fixed          = src->pos.y.fixed;
-        dst->pos.z                = src->pos.z;
-        dst->unk_5D               = 0x10;
+        dest                      = SELF(PartyMember);
+        dest->pos.x.fixed         = src->pos.x.fixed;
+        dest->pos.y.fixed         = src->pos.y.fixed;
+        dest->pos.z               = src->pos.z;
+        dest->unk_5D              = 0x10;
         SELF(PartyMember)->unk_09 = 0x10;
         SELF(PartyMember)->timer  = 4;
         SELF(PartyMember)->header.step++;

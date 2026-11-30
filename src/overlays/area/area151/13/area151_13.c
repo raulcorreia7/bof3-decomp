@@ -6,7 +6,7 @@
 MATCH void func_801F2C38(void) {
     s8* state;
     u8* src;
-    u8* dst;
+    u8* dest;
     s32 slot;
     s32 from;
     s32 index;
@@ -29,7 +29,7 @@ MATCH void func_801F2C38(void) {
                 blank = 0x5C;
                 slot  = 0;
                 from  = 0;
-                dst   = (u8*)g_TextVariables;
+                dest  = (u8*)g_TextVariables;
                 while (slot < 0xA0) {
                     id = D_801F5419[from];
                     if ((id & BYTE_MASK) == GAME_NONE) {
@@ -42,17 +42,17 @@ MATCH void func_801F2C38(void) {
                             src = Item_GetRecord(ITEM_CATEGORY_ITEM, (id + 0x38) & BYTE_MASK);
                         }
                         for (i = 0; i < 12; i++) {
-                            dst[i] = src[i];
+                            dest[i] = src[i];
                         }
                     } else {
                         for (i = 11; i >= 0; i--) {
-                            dst[i] = blank;
+                            dest[i] = blank;
                         }
                     }
                     D_801490E4[slot] = 0;
                     slot += 32;
                     from++;
-                    dst += 0x20;
+                    dest += 0x20;
                 }
                 UI_MessageStartArea(MSG_AREA151_TARGET_FISH_NOTICE);
             }

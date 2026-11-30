@@ -15,7 +15,7 @@ MATCH static void BMagic_GloomInit(void) {
     PartyMember* work;
     PartyMember* target;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
     u16          i;
     u32          slot;
 
@@ -31,7 +31,7 @@ MATCH static void BMagic_GloomInit(void) {
     g_BattleEffects[slot].arg.unk_09   = 8;
     g_BattleEffects[slot].target.party = target;
     SELF(PartyMember)->param.tick += 1;
-    BMAGIC_BRIGHTEN_PALETTE_ROW(dst, src, i);
+    BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
     g_GfxPalettePending = 1;
     Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
@@ -57,15 +57,15 @@ MATCH static void BMagic_GloomFlareUpdate(void) {
 /* func_801EEEC8 */
 MATCH static void BMagic_GloomFlareWait(void) {
     PartyMember* src;
-    PartyMember* dst;
+    PartyMember* dest;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
         src                      = g_BattleEffectBattler;
-        dst                      = SELF(PartyMember);
-        dst->pos.x.fixed         = src->pos.x.fixed;
-        dst->pos.y.fixed         = src->pos.y.fixed;
-        dst->pos.z               = src->pos.z;
-        dst->unk_09              = 0x10;
+        dest                     = SELF(PartyMember);
+        dest->pos.x.fixed        = src->pos.x.fixed;
+        dest->pos.y.fixed        = src->pos.y.fixed;
+        dest->pos.z              = src->pos.z;
+        dest->unk_09             = 0x10;
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step++;
     }

@@ -263,7 +263,7 @@ MATCH static void Menu_LoadGameConfirm(void) {
 MATCH static void SAVE_RunLoadVerify(void) {
     u32* clear;
     u8*  src;
-    u8*  dst;
+    u8*  dest;
     /* FAKE: retail keeps the byte count in a0. */
     FAKE_REG(u16, i, "a0");
     u16 stored;
@@ -286,11 +286,11 @@ MATCH static void SAVE_RunLoadVerify(void) {
             D_800C1A70 = 0;
             sum        = 0;
             src        = MEM_PTR(u8, SAVE_IMAGE_ADDR);
-            dst        = &D_801448D8;
+            dest       = &D_801448D8;
             for (i = 0; i < SAVE_CHECKSUM_LENGTH; i++) {
-                *dst = *src;
+                *dest = *src;
                 sum += *src++;
-                dst++;
+                dest++;
             }
             g_Game.flags = D_80145025;
             if ((sum & SAVE_CHECKSUM_MASK) != stored) {
@@ -439,12 +439,12 @@ MATCH static void SAVE_RunLoadRestore(void) {
         Party_BattlersBuild(PARTY_ORDER_FIELD);
         {
             u8* src;
-            s8* dst;
+            s8* dest;
 
-            src = (u8*)&g_SaveData;
-            dst = &g_ScenarioState;
-            memcpy(dst, src, 0x10);
-            g_SceneFlags = (u32*)g_SaveData.scene_flag_rows[*dst];
+            src  = (u8*)&g_SaveData;
+            dest = &g_ScenarioState;
+            memcpy(dest, src, 0x10);
+            g_SceneFlags = (u32*)g_SaveData.scene_flag_rows[*dest];
         }
         g_ScriptVars[0] = g_SavedScriptVars[0];
         g_ScriptVars[1] = g_SavedScriptVars[1];

@@ -21,14 +21,14 @@ MATCH static void BMagic_WallOfFireInit(void) {
     u32          i;
     u32          slot;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
 
     SELF(PartyMember)->param.tick = 0;
     BMAGIC_CLEAR_EFFECTS(i);
     actor                              = g_Battle.selected_actor;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WALL_OF_FIRE) & BYTE_MASK;
     i                                  = 1;
-    dst                                = BATTLE_EFFECT_PALETTE_COLORS;
+    dest                               = BATTLE_EFFECT_PALETTE_COLORS;
     src                                = BATTLE_PALETTE_SOURCE_COLORS;
     task                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_WALL_OF_FIRE_EFFECT_TARGET;
@@ -38,7 +38,7 @@ MATCH static void BMagic_WallOfFireInit(void) {
     g_BattleEffects[slot].pos.z.fixed  = actor->pos.z.fixed;
     SELF(PartyMember)->param.tick      = 1;
     for (; i < 16; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = 0;
     g_GfxPalettePending                                          = 1;

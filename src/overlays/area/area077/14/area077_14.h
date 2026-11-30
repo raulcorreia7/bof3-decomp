@@ -97,7 +97,7 @@ void Actor_InitSlot(s32 type);
 void Area_LighthouseDrawFan(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
 
 /* func_801F529C */
-void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dst_x, s32 dst_y);
+void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest_y);
 
 /* func_801F54B8 */
 extern void Area_LighthouseSlideDraw(void);

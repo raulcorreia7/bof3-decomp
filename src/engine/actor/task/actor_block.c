@@ -44,7 +44,7 @@ MATCH void Actor_BlockWait(void) {
     s32 copy_index;
     s32 move_x;
     s32 move_y;
-    u8* copy_dst;
+    u8* copy_dest;
     u8  step;
 
     if (g_SysThreads[0].tail.game_entry.state != GAME_MODE_AREA_LOAD) {
@@ -64,15 +64,15 @@ MATCH void Actor_BlockWait(void) {
             move_y += SELF(Actor)->vel.y * step;
             Actor_BlockReleaseCells();
             if (Actor_BlockIsPathBlocked(move_x, move_y) & BYTE_MASK) {
-                copy_dst   = (u8*)BATTLE_SCRIPT_TABLE;
+                copy_dest  = (u8*)BATTLE_SCRIPT_TABLE;
                 copy_count = *SELF(Actor)->range_54.table * 0x28;
                 copy_index = 0;
                 if (copy_count > 0) {
                     do {
-                        *copy_dst = *SELF(Actor)->script;
+                        *copy_dest = *SELF(Actor)->script;
                         copy_index += 1;
                         SELF(Actor)->script = (u8*)SELF(Actor)->script + 1;
-                        copy_dst += 1;
+                        copy_dest += 1;
                     } while (copy_index < copy_count);
                 }
                 SELF(Actor)->script = (u8*)BATTLE_SCRIPT_TABLE;

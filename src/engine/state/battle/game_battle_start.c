@@ -132,7 +132,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
     s32          j;
     u8           order;
     s32          clut_offset;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
     Actor*       actor;
     u16          color;
@@ -169,11 +169,11 @@ MATCH bool Game_BattleWalkMembersIn(void) {
                 actor = SELF(Actor);
                 for (j = 0; j < 32; j++) {
                     clut_offset    = actor->work[2] << 6;
-                    dst            = (u16*)(GAME_PALETTE_MIRROR + clut_offset);
+                    dest           = (u16*)(GAME_PALETTE_MIRROR + clut_offset);
                     src            = (u16*)(GAME_PALETTE_STAGE + clut_offset);
                     palette_offset = j << 1;
                     color          = MEM(u16, (u32)src + palette_offset + 0xC0);
-                    palette_offset += (s32)dst;
+                    palette_offset += (s32)dest;
                     MEM(u16, palette_offset) = color;
                 }
                 g_GfxPalettePending = 1;
@@ -306,7 +306,7 @@ MATCH void Game_BattleScrollToLeader(void) {
     s32 tmp;
     s32 index;
     s32 src;
-    s32 dst;
+    s32 dest;
     /* FAKE: dx pinned to a0, retail's register for the x delta; pure-C best 81.82%. */
     FAKE_REG(s32, dx, "a0");
     s32  dy;
@@ -324,27 +324,27 @@ MATCH void Game_BattleScrollToLeader(void) {
     if (limit > 0) {
         count = limit;
         src   = 0;
-        dst   = 0;
+        dest  = 0;
         do {
             index++;
-            tmp                                                  = *(s32*)((u8*)g_AreaEncounterPlacement.party + src);
-            *((s32*)((u8*)&g_Game.members[0].pos.x.fixed + dst)) = tmp;
-            tmp                                                  = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + src);
-            *((s32*)((u8*)&g_Game.members[0].pos.y.fixed + dst)) = tmp;
+            tmp                                                   = *(s32*)((u8*)g_AreaEncounterPlacement.party + src);
+            *((s32*)((u8*)&g_Game.members[0].pos.x.fixed + dest)) = tmp;
+            tmp                                                   = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + src);
+            *((s32*)((u8*)&g_Game.members[0].pos.y.fixed + dest)) = tmp;
             src += 2 * sizeof(s32);
-            dst += BATTLE_PARTY_STRIDE;
+            dest += BATTLE_PARTY_STRIDE;
         } while (index < count);
     }
     index = 0;
     limit = g_Game.party_size;
     if (limit > 0) {
-        key = g_PartyFieldOrder[0];
-        src = limit;
-        dst = 0;
+        key  = g_PartyFieldOrder[0];
+        src  = limit;
+        dest = 0;
     loop:
-        if (key != FIELD(u8, &g_Game.members[0].chr.character_id, dst)) {
+        if (key != FIELD(u8, &g_Game.members[0].chr.character_id, dest)) {
             index++;
-            dst += BATTLE_PARTY_STRIDE;
+            dest += BATTLE_PARTY_STRIDE;
             if (index < src) {
                 goto loop;
             }
@@ -524,7 +524,7 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
     FAKE_REG(u8*, work, "s1"); /* FAKE: work pointer stays in s1. */
     u8* base;
     u8* order;
-    u8* dst;
+    u8* dest;
     FAKE_REG(u8*, feed, "t1"); /* FAKE: record base reloads into t1. */
     u8* mask;
     FAKE_REG(u32, addr, "v0"); /* FAKE: work base staged in v0. */
@@ -612,11 +612,11 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
                     SELF(Actor)->pos.z.fixed                  = 0;
                     type                                      = g_CharSlot[*order];
                     feed                                      = D_80145F04;
-                    dst                                       = feed + off;
+                    dest                                      = feed + off;
                     koff                                      = (type & BYTE_MASK) * PARTY_RECORD_STRIDE;
                     rec                                       = (Character*)(koff + (u32)base);
                     (&g_Game.members[0].character_index)[off] = type;
-                    *(Character*)dst                          = *rec;
+                    *(Character*)dest                         = *rec;
                     if (!(SELF(Actor)->active_flags & 0x1)) {
                         Party_MemberLoadSprite(*order, i & BYTE_MASK);
                         FAKE_BARRIER(); /* FAKE: keeps order++ past the call. */

@@ -106,7 +106,7 @@ MATCH void Fishing_RunSubStep(void) {
  * scratchpad state byte 0x03. */
 MATCH void func_801D0F5C(void) {
     u8* selected;
-    u8* dst;
+    u8* dest;
     u32 palette;
     u32 row;
     u32 offset;
@@ -117,15 +117,15 @@ MATCH void func_801D0F5C(void) {
     i        = 1;
     selected = &g_Game.members[0].unk_27;
     palette  = AREA_PALETTE_WORK;
-    dst      = MEM_PTR(u8, 0x80039602u);
+    dest     = MEM_PTR(u8, 0x80039602u);
     do {
         entry  = *selected;
         offset = i * 2;
         row    = ((entry >> 3) << 9) + palette;
         color  = *(u16*)(offset + (((entry & 0x7) << 6) + row));
         i += 1;
-        *(u16*)(dst + 0xC0) = color | PSX_COLOR_STP_BIT;
-        dst += 2;
+        *(u16*)(dest + 0xC0) = color | PSX_COLOR_STP_BIT;
+        dest += 2;
     } while (i < 31);
 
     D_800396C0                 = 0;
@@ -206,7 +206,7 @@ MATCH void Fishing_RunSubStep_801D12C8(void) {
 MATCH void func_801D130C(void) {
     s32           i;
     u8*           selected;
-    u16*          dst;
+    u16*          dest;
     u32           palette;
     u32           row;
     u32           offset;
@@ -217,15 +217,15 @@ MATCH void func_801D130C(void) {
     i        = 1;
     selected = &g_Game.members[0].unk_27;
     palette  = AREA_PALETTE_WORK;
-    dst      = MEM_PTR(u16, 0x80039602u);
+    dest     = MEM_PTR(u16, 0x80039602u);
     do {
         entry  = *selected;
         offset = i * 2;
         row    = ((entry >> 3) << 9) + palette;
         color  = *(u16*)(offset + (((entry & 0x7) << 6) + row));
         i += 1;
-        dst[96] = color | PSX_COLOR_STP_BIT;
-        dst += 1;
+        dest[96] = color | PSX_COLOR_STP_BIT;
+        dest += 1;
     } while (i < 31);
 
     D_800396C0                      = 0;
@@ -7039,7 +7039,7 @@ MATCH void Fishing_DrawCatchIcon(s16 sprite_x, s16 sprite_y, u8 icon_index) {
 MATCH void Fishing_DrawCatchRow(s32 item, s32 count, s32 column) {
     FishingAnchors anchors;
     s32            i;
-    u8*            dst;
+    u8*            dest;
     u8*            src;
 
     anchors = D_801D0C30;
@@ -7061,30 +7061,30 @@ MATCH void Fishing_DrawCatchRow(s32 item, s32 count, s32 column) {
         Fishing_DrawSprite((i + 3) & BYTE_MASK, 1, x, y);
     }
 
-    dst = g_UITextFormatBuffer;
+    dest = g_UITextFormatBuffer;
     if ((item & BYTE_MASK) == 0x16) {
         for (i = 0; i < 12; i++) {
-            *dst++ = D_801E28C4[i];
+            *dest++ = D_801E28C4[i];
         }
     } else if ((item & BYTE_MASK) == GAME_NONE) {
         for (i = 0; i < 12; i++) {
-            *dst++ = D_801E28D0[i];
+            *dest++ = D_801E28D0[i];
         }
     } else {
         i   = 0;
         src = (u8*)g_Items + (((item & BYTE_MASK) + ITEM_JELLYFISH) * ITEM_STRIDE);
         while (i < 12) {
-            *dst = *src;
+            *dest = *src;
             if (*src == 0) {
                 i++;
                 break;
             }
             i++;
-            dst++;
+            dest++;
             src++;
         }
     }
-    *dst = 0;
+    *dest = 0;
     UI_TextDraw(112, 69 - ((u8)column * 20), UI_TEXT_NORMAL, 15, g_UITextFormatBuffer);
 
     if ((item & BYTE_MASK) != GAME_NONE) {

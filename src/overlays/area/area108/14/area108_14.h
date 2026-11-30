@@ -10,7 +10,7 @@
 #include <rand.h>
 
 /* The vertex rows and the per-row transform state the stage animates. */
-#define AREA108_VERTEX_DST   MEM_PTR(u8, AREA_WORK + 0x7A8)
+#define AREA108_VERTEX_DEST  MEM_PTR(u8, AREA_WORK + 0x7A8)
 #define AREA108_STATE_BASE   MEM_PTR(AreaTransform, AREA_WORK + 0x280)
 #define AREA108_STATE_OFFSET MEM_PTR(u16, AREA_WORK + 0x284)
 
@@ -29,7 +29,7 @@ ASSERT_SIZE(AreaFacingCell, 0x03);
 extern AreaFacingCell D_801F636C[];
 
 /* func_801F3588 */
-void Area_ZombieDragonTurnPiece(u8* dst, u8* src, AreaTransform* state);
+void Area_ZombieDragonTurnPiece(u8* dest, u8* src, AreaTransform* state);
 
 /* The variant byte the cancel path stores in the game-overlay state. */
 #define AREA_RESET_VARIANT 0x04

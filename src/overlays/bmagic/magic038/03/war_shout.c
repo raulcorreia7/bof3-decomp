@@ -9,9 +9,9 @@ MATCH static void BMagic_WarShoutStart(void) {
     u8           slot;
     PartyMember* task;
     PartyMember* work;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
-    u16*         row_dst;
+    u16*         row_dest;
     u16*         row_src;
 
     Battle_CenterCamera();
@@ -30,16 +30,16 @@ MATCH static void BMagic_WarShoutStart(void) {
         SELF(PartyMember)->param.tick += 1;
     }
     /* Copies the first two CLUTs of arena palette row 26 into the work copy as they are, then row 2 with STP set. */
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 16; i++) {
-        dst[i]      = src[i];
-        dst[i + 16] = src[i + 16];
+        dest[i]      = src[i];
+        dest[i + 16] = src[i + 16];
     }
-    i       = 0;
-    row_dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    row_src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    i        = 0;
+    row_dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    row_src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     for (; i < 16; i++) {
-        row_dst[i] = row_src[i] | PSX_COLOR_STP_BIT;
+        row_dest[i] = row_src[i] | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors[0];
     g_GfxPalettePending                                        = 1;

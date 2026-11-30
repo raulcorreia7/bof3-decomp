@@ -9,28 +9,28 @@ MATCH void Actor_ShatterBuildShards(void) {
     /* FAKE: retail keeps the source row in s1. */
     FAKE_REG(s16*, src, "s1");
     u16* base;
-    u16* dst;
+    u16* dest;
     /* FAKE: retail keeps the auxiliary base in s0. */
     FAKE_REG(u16*, aux, "s0");
     s32  row;
     u16* current;
-    s16* dst_next;
+    s16* dest_next;
     s16* out;
 
-    dst  = MEM_PTR(u16, AREA_WORK);
+    dest = MEM_PTR(u16, AREA_WORK);
     row  = 0;
     base = (u16*)SELF(Actor)->script;
     aux  = MEM_PTR(u16, 0x800E4814u);
     src  = (s16*)(base + 12);
     do {
-        *dst    = ((src[-11] + src[-8] + src[-5] + src[-2]) >> 2);
+        *dest   = ((src[-11] + src[-8] + src[-5] + src[-2]) >> 2);
         aux[-9] = ((src[-10] + src[-7] + src[-4] + src[-1]) >> 2);
         current = base + 1;
         count   = 0;
         aux[-8] = ((src[-9] + src[-6] + src[-3] + src[0]) >> 2);
         do {
-            out     = (s16*)(dst + (count & BYTE_MASK) * 4);
-            out[12] = (current[0] - *dst);
+            out     = (s16*)(dest + (count & BYTE_MASK) * 4);
+            out[12] = (current[0] - *dest);
             current += 1;
             out[13] = (current[0] - aux[-9]);
             current += 1;
@@ -40,13 +40,13 @@ MATCH void Actor_ShatterBuildShards(void) {
         } while ((count & BYTE_MASK) < 4u);
         src += 20;
         base += 20;
-        args[0]  = (s16)*dst;
-        dst_next = (s16*)(dst + 4);
-        args[1]  = (s16)aux[-9];
-        dst += 28;
+        args[0]   = (s16)*dest;
+        dest_next = (s16*)(dest + 4);
+        args[1]   = (s16)aux[-9];
+        dest += 28;
         args[2] = (s16)aux[-8];
         /* retail passes the count as a third word, which libgte.h's two-argument prototype lacks */
-        ((void (*)(s32*, void*, s32))VectorNormalS)(args, dst_next, count);
+        ((void (*)(s32*, void*, s32))VectorNormalS)(args, dest_next, count);
         row += 1;
         aux[-2] = 0;
         aux[-1] = 0;
@@ -62,7 +62,7 @@ MATCH void Actor_ShatterBuildShards(void) {
 /* Moves the 24 shards and writes their vertices. */
 MATCH void Actor_ShatterSpinShards(void) {
     s16*          src;
-    volatile u16* dst;
+    volatile u16* dest;
     volatile u16* work;
     s32           count;
     u16           tmp;
@@ -72,7 +72,7 @@ MATCH void Actor_ShatterSpinShards(void) {
     u16           a;
     u16           b;
 
-    dst   = MEM_PTR(u16, AREA_WORK);
+    dest  = MEM_PTR(u16, AREA_WORK);
     count = 0;
     work  = MEM_PTR(u16, 0x800E4804u);
     src   = (s16*)SELF(Actor)->script;
@@ -80,15 +80,15 @@ MATCH void Actor_ShatterSpinShards(void) {
         a                      = work[4];
         b                      = work[2];
         work[4]                = (a + 2);
-        dst[0]                 = (dst[0] + b);
+        dest[0]                = (dest[0] + b);
         t0                     = work[-1];
         tmp                    = work[3];
         t1                     = work[0];
         t2                     = work[4];
         work[-1]               = (t0 + tmp);
         *(u16*)(void*)&work[0] = (t1 + t2);
-        Actor_ShatterWriteShard((ShatterShard*)dst, src);
-        dst += 0x1C;
+        Actor_ShatterWriteShard((ShatterShard*)dest, src);
+        dest += 0x1C;
         src += 0x14;
         count += 1;
         if (((u32)(count & BYTE_MASK)) >= 0x18) {
@@ -103,12 +103,12 @@ MATCH void Actor_ShatterWriteShard(ShatterShard* quad, s16* out) {
     MATRIX rot;
     VECTOR vtx;
     long   flag;
-    s16*   dst;
+    s16*   dest;
     s32    index;
 
-    dst = out;
+    dest = out;
     PushMatrix();
-    dst += 1;
+    dest += 1;
     setVector(&quad->rotation, (RANDOM_MASK(0xFC0)), (RANDOM_MASK(0xFC0)), (RANDOM_MASK(0xFC0)));
     RotMatrix(&quad->rotation, &rot);
     rot.t[0] = 0;
@@ -120,12 +120,12 @@ MATCH void Actor_ShatterWriteShard(ShatterShard* quad, s16* out) {
     do {
         RotTrans(&quad->corners[index & BYTE_MASK], &vtx, &flag);
         index += 1;
-        *dst = quad->pos.x + vtx.vx;
-        dst += 1;
-        *dst = quad->pos.y + vtx.vy;
-        dst += 1;
-        *dst = quad->pos.z + vtx.vz;
-        dst += 1;
+        *dest = quad->pos.x + vtx.vx;
+        dest += 1;
+        *dest = quad->pos.y + vtx.vy;
+        dest += 1;
+        *dest = quad->pos.z + vtx.vz;
+        dest += 1;
     } while (((index & BYTE_MASK)) < 4U);
     PopMatrix();
 }
@@ -134,29 +134,29 @@ MATCH void Actor_ShatterWriteShard(ShatterShard* quad, s16* out) {
 /* Starts the eight dust puffs at the actor with random velocities. */
 MATCH void Actor_ShatterStartDust(void) {
     Actor* work;
-    s32*   dst;
+    s32*   dest;
     s32    count;
-    s32*   dst2;
+    s32*   dest2;
 
-    dst        = MEM_PTR(s32, 0x800E4D44u);
+    dest       = MEM_PTR(s32, 0x800E4D44u);
     count      = 0;
-    dst2       = MEM_PTR(s32, 0x800E4D5Cu);
+    dest2      = MEM_PTR(s32, 0x800E4D5Cu);
     D_800E4D40 = 0x40;
     D_800E4D42 = 0;
 loop:
-    work        = SELF(Actor);
-    *dst        = work->pos.x.fixed;
-    *(dst2 - 5) = work->pos.y.fixed;
+    work         = SELF(Actor);
+    *dest        = work->pos.x.fixed;
+    *(dest2 - 5) = work->pos.y.fixed;
     /* The third coord word follows y.fixed with no named field. */
-    *(dst2 - 4) = ((s32*)&work->pos.x.fixed)[2];
+    *(dest2 - 4) = ((s32*)&work->pos.x.fixed)[2];
     count += 1;
-    *(dst2 - 2) = RANDOM_MASK(0xFF) - 0x80;
-    *(dst2 - 1) = RANDOM_MASK(0xFF) - 0x80;
-    *dst2       = RANDOM_MASK(0x7F);
-    VectorNormal((VECTOR*)(dst + 4), (VECTOR*)(dst + 4));
-    *dst2 = *dst2 << 9;
-    dst += 8;
-    dst2 += 8;
+    *(dest2 - 2) = RANDOM_MASK(0xFF) - 0x80;
+    *(dest2 - 1) = RANDOM_MASK(0xFF) - 0x80;
+    *dest2       = RANDOM_MASK(0x7F);
+    VectorNormal((VECTOR*)(dest + 4), (VECTOR*)(dest + 4));
+    *dest2 = *dest2 << 9;
+    dest += 8;
+    dest2 += 8;
     if (((count & BYTE_MASK)) < 8U) {
         goto loop;
     }

@@ -26,7 +26,7 @@ MATCH static void BMagic_SpawnBurnFlames(void) {
     PartyMember* task;
     PartyMember* work;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
 
     actor = g_Battle.selected_actor;
     task  = SELF(PartyMember);
@@ -39,12 +39,12 @@ MATCH static void BMagic_SpawnBurnFlames(void) {
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick++;
     }
-    i   = 1;
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    i    = 1;
+    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (; i < 16; i++) {
-        dst[i]      = src[i] | PSX_COLOR_STP_BIT;
-        dst[i + 16] = src[i + 16] | PSX_COLOR_STP_BIT;
+        dest[i]      = src[i] | PSX_COLOR_STP_BIT;
+        dest[i + 16] = src[i + 16] | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0]             = 0;
     *MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW) + 0x20) = 0;
@@ -84,19 +84,19 @@ MATCH static void BMagic_UpdateBurnSprites(void) {
 /* func_801EEFF4 */
 MATCH static void BMagic_BurnFlameStart(void) {
     PartyMember* src;
-    PartyMember* dst;
+    PartyMember* dest;
     s32          z;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
         src                           = BATTLE_ACTIVE_WORK;
-        dst                           = SELF(PartyMember);
-        dst->pos.x.fixed              = src->pos.x.fixed;
-        dst->pos.y.fixed              = src->pos.y.fixed;
+        dest                          = SELF(PartyMember);
+        dest->pos.x.fixed             = src->pos.x.fixed;
+        dest->pos.y.fixed             = src->pos.y.fixed;
         z                             = src->pos.z.fixed;
-        dst->work[5]                  = 8;
-        dst->timer                    = 2;
-        dst->pos.z.fixed              = z;
-        dst->work[2]                  = 0;
+        dest->work[5]                 = 8;
+        dest->timer                   = 2;
+        dest->pos.z.fixed             = z;
+        dest->work[2]                 = 0;
         SELF(PartyMember)->param.tick = 0x10;
         SELF(PartyMember)->unk_09     = 0x20;
         SELF(PartyMember)->header.mode++;

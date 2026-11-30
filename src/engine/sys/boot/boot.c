@@ -289,7 +289,7 @@ MATCH void SYS_ThreadStopAll(void) {
 MATCH void SYS_ShowException(void) {
     u32*         exception_frame;
     Cpy16*       src;
-    Cpy16*       dst;
+    Cpy16*       dest;
     Cpy16*       end;
     u32          saved_context[48];
     u32          exception_code;
@@ -301,10 +301,10 @@ MATCH void SYS_ShowException(void) {
 
     exception_frame = **(u32***)0x108;
     src             = (Cpy16*)exception_frame;
-    dst             = (Cpy16*)saved_context;
+    dest            = (Cpy16*)saved_context;
     end             = (Cpy16*)(exception_frame + 48);
     do {
-        *dst++ = *src++;
+        *dest++ = *src++;
     } while (src != end);
 
     exception_code = exception_frame[0x26];

@@ -1009,9 +1009,9 @@ MATCH static void FairyCasino_NumbersScoreGuess(void) {
 MATCH static void FairyCasino_NumbersNextGuess(void) {
     u8* state;
     u8* src_base;
-    u8* dst_base;
+    u8* dest_base;
     u8* src_item;
-    u8* dst_item;
+    u8* dest_item;
     u8  value;
     s32 i;
     s32 offset;
@@ -1020,16 +1020,16 @@ MATCH static void FairyCasino_NumbersNextGuess(void) {
     if (*state != 2) {
         g_Commu02Selection += 1;
         if ((s8)g_Commu02Selection < 8) {
-            dst_base = &g_Commu02Scratch.bytes[3];
-            src_base = dst_base - 5;
-            i        = 0;
+            dest_base = &g_Commu02Scratch.bytes[3];
+            src_base  = dest_base - 5;
+            i         = 0;
             do {
-                offset   = (s8)g_Commu02Selection * 5;
-                dst_item = (u8*)(offset + (s32)dst_base + i);
-                src_item = (u8*)(offset + (s32)src_base + i);
-                value    = *src_item;
+                offset    = (s8)g_Commu02Selection * 5;
+                dest_item = (u8*)(offset + (s32)dest_base + i);
+                src_item  = (u8*)(offset + (s32)src_base + i);
+                value     = *src_item;
                 i++;
-                *dst_item = value;
+                *dest_item = value;
             } while (i < 3);
             D_801F294D = 1;
         } else {
@@ -1794,7 +1794,7 @@ MATCH static void Fairy_RunNameFairyEntry(void) {
 /* func_801D6634 */
 MATCH static void Fairy_NameFairyEntrySlideIn(void) {
     s32 i;
-    u8* dst;
+    u8* dest;
     u8(*tbl)[5];
     s32 letter;
 
@@ -1804,16 +1804,16 @@ MATCH static void Fairy_NameFairyEntrySlideIn(void) {
     Fairy_DrawNameGrid(g_NameEntryPage, 0x18, g_Commu02Tick * 30 + 0x67, g_NameEntryColumn, g_NameEntryRow);
     g_Commu02Tick -= 1;
     if (g_Commu02Tick == 0) {
-        tbl = D_801457E8;
-        dst = g_Commu02Scratch.bytes;
-        for (i = 0; i < 5; i++, dst++) {
+        tbl  = D_801457E8;
+        dest = g_Commu02Scratch.bytes;
+        for (i = 0; i < 5; i++, dest++) {
             letter = tbl[Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK][i];
             if (letter == 0) {
                 letter = 0xFF;
             } else {
                 letter = tbl[Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK][i];
             }
-            *dst = letter;
+            *dest = letter;
         }
         g_NameEntryPosition = 0;
         g_NameEntryColumn   = 0;
@@ -2121,7 +2121,7 @@ MATCH static void Fairy_RunNameMemberEntry(void) {
 /* func_801D769C */
 MATCH static void Fairy_NameMemberEntrySlideIn(void) {
     s32        i;
-    u8*        dst;
+    u8*        dest;
     Character* chars;
     s32        letter;
 
@@ -2132,15 +2132,15 @@ MATCH static void Fairy_NameMemberEntrySlideIn(void) {
     Fairy_DrawNameGrid(g_NameEntryPage, 0x18, g_Commu02Tick * 30 + 0x67, g_NameEntryColumn, g_NameEntryRow);
     if (g_Commu02Tick == 0) {
         chars = g_Characters;
-        dst   = g_Commu02Scratch.bytes;
-        for (i = 0; i < 5; i++, dst++) {
+        dest  = g_Commu02Scratch.bytes;
+        for (i = 0; i < 5; i++, dest++) {
             letter = chars[Party_GetJoinedCharacter(g_Commu02Selection) & BYTE_MASK].name[i];
             if (letter == 0) {
                 letter = 0xFF;
             } else {
                 letter = chars[Party_GetJoinedCharacter(g_Commu02Selection) & BYTE_MASK].name[i];
             }
-            *dst = letter;
+            *dest = letter;
         }
         g_NameEntryPosition = 0;
         g_NameEntryColumn   = 0;
@@ -2450,15 +2450,15 @@ MATCH static void Fairy_GenerateName(void) {
     u8  count;
     s32 i;
     u8* src;
-    u8* dst;
+    u8* dest;
 
     count = 0;
     i     = 5;
-    dst   = &g_Commu02Scratch.bytes[i];
+    dest  = &g_Commu02Scratch.bytes[i];
     do {
-        *dst = 0;
+        *dest = 0;
         i -= 1;
-        dst -= 1;
+        dest -= 1;
     } while (i >= 0);
 
     src = MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FAIRY_NAME_FIRST_HALF_INDEX + RANDOM_MASK(0x3F));

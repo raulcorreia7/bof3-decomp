@@ -17,9 +17,9 @@ MATCH void BMagic_MagmaBreathTask(void) {
 
 /* Clears the effect slots, centers the camera and reloads palette rows 2 and 26 of the work copy with the STP bit set. */
 MATCH static void func_801EED28(void) {
-    u16* dst;
+    u16* dest;
     u16* src;
-    u16* row_dst;
+    u16* row_dest;
     u16* row_src;
     u16  i;
 
@@ -27,14 +27,14 @@ MATCH static void func_801EED28(void) {
     Battle_CenterCamera();
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
-    i       = 0;
-    row_dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    row_src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    dst     = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src     = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    i        = 0;
+    row_dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    row_src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    dest     = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src      = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (; i < AREA_PALETTE_COLORS; i++) {
-        row_dst[i] = row_src[i] | PSX_COLOR_STP_BIT;
-        dst[i]     = src[i] | PSX_COLOR_STP_BIT;
+        row_dest[i] = row_src[i] | PSX_COLOR_STP_BIT;
+        dest[i]     = src[i] | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors[0]   = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors[0];
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];

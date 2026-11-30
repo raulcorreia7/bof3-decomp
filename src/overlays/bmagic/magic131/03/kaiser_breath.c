@@ -39,7 +39,7 @@ MATCH static void BMagic_KaiserBreathUpdate(void) {
 MATCH static void BMagic_KaiserBreathInit(void) {
     PartyMember* target;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
     u16          i;
     u32          slot;
 
@@ -59,7 +59,7 @@ MATCH static void BMagic_KaiserBreathInit(void) {
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_FLASH;
     g_BattleEffects[slot].target.party = target;
     SELF(PartyMember)->param.tick += 1;
-    BMAGIC_BRIGHTEN_PALETTE_ROW(dst, src, i);
+    BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x02));
 }
@@ -232,7 +232,7 @@ MATCH static void BMagic_KaiserBreathShowParty(void) {
 /* Runs the effect step with g_Scripts on the character sprites, then cycles nine colours of the battle magic palette row every fourth frame. */
 /* func_801EF6AC */
 MATCH static void BMagic_KaiserBreathRunDragon(void) {
-    u16* dst;
+    u16* dest;
     u16* src;
     u8   i;
 
@@ -241,11 +241,11 @@ MATCH static void BMagic_KaiserBreathRunDragon(void) {
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
         if ((g_FrameCount & 3) == 0) {
-            i   = 0;
-            dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-            src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+            i    = 0;
+            dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+            src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
             for (; i < 9; i++) {
-                dst[i + 0x21] = src[SELF(PartyMember)->unk_04 + i] | PSX_COLOR_STP_BIT;
+                dest[i + 0x21] = src[SELF(PartyMember)->unk_04 + i] | PSX_COLOR_STP_BIT;
             }
             g_GfxPalettePending = 1;
             SELF(PartyMember)->unk_04 += 9;

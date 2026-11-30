@@ -326,18 +326,18 @@ MATCH void Area_DimPalette(s32 scale) {
     s32  red;
     s32  green;
     s32  blue;
-    u16* dst;
+    u16* dest;
     s32  i;
 
-    i   = 0;
-    dst = MEM_PTR(u16, AREA_PALETTE_WORK + 0x740u);
+    i    = 0;
+    dest = MEM_PTR(u16, AREA_PALETTE_WORK + 0x740u);
     do {
-        color = dst[-0x2000];
+        color = dest[-0x2000];
         red   = ((s32)(PSX_COLOR_R(color)) * scale) / 0x80;
         green = (color & 0xFFFF) >> 5 & 0x1F;
         blue  = ((s32)((color & 0xFFFF) >> 10 & 0x1F) * scale) / 0x80;
-        *dst  = (u16)((color & PSX_COLOR_STP_BIT) | (blue << 10) | (green << 5) | red);
-        dst++;
+        *dest = (u16)((color & PSX_COLOR_STP_BIT) | (blue << 10) | (green << 5) | red);
+        dest++;
         i++;
     } while (i < 0x10);
     g_GfxPalettePending = 1;
