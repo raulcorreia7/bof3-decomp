@@ -176,11 +176,14 @@ Menu_SkillInkSub3Step0 = { addr = 0x801E0968, type = "func", source = "Step 0 of
 Menu_SkillInkSub3Step1 = { addr = 0x801E09F4, type = "func", source = "Step 1 of g_SkillInkSub3StepRoutines, referenced nowhere else; its role is the index" }
 Menu_SkillInkSub3Step2 = { addr = 0x801E0BAC, type = "func", source = "Step 2 of g_SkillInkSub3StepRoutines, referenced nowhere else; its role is the index" }
 Menu_SkillInkStep4 = { addr = 0x801E0F28, type = "func", source = "Step 4 of g_SkillInkStepRoutines, referenced nowhere else; its role is the index" }
+Shop_DrawAbilityStock = { addr = 0x801E112C, type = "func", source = "panel mode 11 draw; lists the character's ability slots" }
+Shop_DrawSkillList = { addr = 0x801E1710, type = "func", source = "panel mode 12 draw; lists abilities.skill with the cursor rows" }
 Menu_RunAbilityStockSort = { addr = 0x801E1B80, type = "func", source = "runs the stock command the cursor row selects through g_AbilityStockCommands" }
 Menu_SwapBytes_801E1BB8 = { addr = 0x801E1BB8, type = "func", source = "Swaps the two bytes that two pointers address; same bytes as Menu_SwapBytes at 0x801D7E08." }
 Menu_PackAbilityStock = { addr = 0x801E1BCC, type = "func", source = "moves the empty slots of the 128-entry ability stock to its end" }
 Menu_SortAbilityStockByCostDescending = { addr = 0x801E1C88, type = "func", source = "packs the ability stock, then orders it by the ability cost, highest first" }
 Menu_SortAbilityStockByCostAscending = { addr = 0x801E1D84, type = "func", source = "packs the ability stock, then orders it by the ability cost, lowest first" }
+Shop_DrawSkillInkCount = { addr = 0x801E1E80, type = "func", source = "panel mode 18 draw; window with the Skill Ink item count" }
 Shop_RunStep9 = { addr = 0x801E200C, type = "func", source = "step 9 of g_MenuScreenStepRoutines: runs the g_ShopStep9StepRoutines step the sub-step byte selects" }
 Shop_RunStep9Sub0 = { addr = 0x801E2048, type = "func", source = "step 0 of g_ShopStep9StepRoutines: runs the g_ShopStep9Sub0StepRoutines step the sub-step byte selects" }
 Shop_Step9Sub0Step0 = { addr = 0x801E2084, type = "func", source = "Step 0 of g_ShopStep9Sub0StepRoutines, referenced nowhere else; its role is the index" }

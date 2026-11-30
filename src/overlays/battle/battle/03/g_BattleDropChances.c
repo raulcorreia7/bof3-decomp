@@ -16,7 +16,7 @@ DropChances g_BattleDropChances = {
 BattleEffectModeRoutines g_BattleEffectModeRoutines = {
     (Callback)Battle_RunBattlerEffect,
     (Callback)Battle_RunMagicEffect,
-    (Callback)func_800ADFBC,
+    (Callback)Battle_RunActionEffect,
     (Callback)Battle_RunBossEffect,
 };
 
@@ -39,10 +39,10 @@ BattleBattlerEffectStepRoutines g_BattleBattlerEffectStepRoutines = {
     (Callback)Battle_UpdateFormChange,
     (Callback)func_800AD9CC,
     (Callback)func_800ADCC4,
-    (Callback)func_800A8540,
+    (Callback)Battle_UpdateJumpAttack,
     (Callback)func_800A8C60,
     (Callback)Battle_UpdateFormRestore,
-    (Callback)func_800A8D80,
+    (Callback)Battle_UpdateAfterimage,
 };
 
 /* 0x801D0D1C: mode 1 handler (Battle_RunMagicEffect) dispatches the queued

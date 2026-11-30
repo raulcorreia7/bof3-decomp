@@ -5,7 +5,8 @@
 extern s8 D_8014854F;
 extern s8 D_80148656;
 
-MATCH void func_801D2C7C(void) {
+/* func_801D2C7C */
+MATCH void Menu_StartCardsHighlight(void) {
     u8 i;
 
     i = 0;

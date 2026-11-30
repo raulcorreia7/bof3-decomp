@@ -419,7 +419,7 @@ MATCH void Shop_PanelMode10(void) {
 /* func_801E3BA4 */
 MATCH void Shop_PanelMode11(void) {
     g_ShopPanel11StepRoutines[g_UIPanelCurrent->state]();
-    func_801E112C(g_UIPanelCurrent);
+    Shop_DrawAbilityStock(g_UIPanelCurrent);
 }
 
 /* func_801E3BF8 */
@@ -445,7 +445,7 @@ MATCH void UI_PanelSlideLeft(void) {
 /* func_801E3CF8 */
 MATCH void Shop_PanelMode12(void) {
     g_ShopPanel12StepRoutines[g_UIPanelCurrent->state]();
-    func_801E1710(g_UIPanelCurrent);
+    Shop_DrawSkillList(g_UIPanelCurrent);
 }
 
 /* func_801E3D4C */
@@ -608,7 +608,7 @@ MATCH void Shop_Panel17Step2(void) {
 /* func_801E44E0 */
 MATCH void Shop_PanelMode18(void) {
     g_ShopPanel18StepRoutines[g_UIPanelCurrent->state]();
-    func_801E1E80(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
+    Shop_DrawSkillInkCount(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
 }
 
 /* func_801E4540 */

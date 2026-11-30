@@ -42,7 +42,7 @@ void        Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 
 /* func_800ACF80 */
 extern void Battle_ClearEnemyBattlers(void);
 void        func_800AD26C(void);
-void        func_800AE014(void);
+void        Battle_UpdateDamageDelay(void);
 /* func_800AEEC8 */
 void        Battle_QueueModeEffect(s32 effect_mode, u8 target_slot);
 /* func_800AEF98 */

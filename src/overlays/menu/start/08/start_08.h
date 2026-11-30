@@ -897,7 +897,8 @@ extern char            D_801D0F1C[];
 extern char            D_801D0F24[];
 void                   Party_InitDefaults(void);
 void                   func_801D29A4(void);
-extern void            func_801D2C7C(void);
+/* func_801D2C7C */
+extern void            Menu_StartCardsHighlight(void);
 void                   func_801D2D74(void);
 void                   func_801D4884(void);
 void                   func_801D667C(void);

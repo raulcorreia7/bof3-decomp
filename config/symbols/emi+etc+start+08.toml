@@ -38,6 +38,7 @@ Menu_StartStep6Step1 = { addr = 0x801D24AC, type = "func", source = "Step 1 of g
 Menu_StartStep6Step2 = { addr = 0x801D2564, type = "func", source = "Step 2 of g_MenuStartStep6StepRoutines, referenced nowhere else; its role is the index" }
 Menu_StartStep6Step3 = { addr = 0x801D27CC, type = "func", source = "Step 3 of g_MenuStartStep6StepRoutines, referenced nowhere else; its role is the index" }
 Menu_StartStep6Step4 = { addr = 0x801D28C8, type = "func", source = "Step 4 of g_MenuStartStep6StepRoutines, referenced nowhere else; its role is the index" }
+Menu_StartCardsHighlight = { addr = 0x801D2C7C, type = "func", source = "sets the panel states of the field party cards by the selected one" }
 Menu_RunStartStep2 = { addr = 0x801D2DAC, type = "func", source = "step 2 of g_MenuStartStepRoutines: runs the g_MenuStartStep2StepRoutines step the sub-step byte selects" }
 Menu_StartStep2Step0 = { addr = 0x801D2DE8, type = "func", source = "Step 0 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
 Menu_StartStep2Step1 = { addr = 0x801D2E48, type = "func", source = "Step 1 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
@@ -63,6 +64,7 @@ Menu_StartStep4 = { addr = 0x801D52AC, type = "func", source = "Step 4 of g_Menu
 Menu_SwapBytes_801D6668 = { addr = 0x801D6668, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs. Same bytes as Menu_SwapBytes at 0x801D4A30." }
 Menu_PreviewStrongestEquipment = { addr = 0x801D67D8, type = "func", source = "Fills g_EquipPreview for the party member at the slot: the weapon, shield, helmet and armor of most power in the inventory that the member can equip (a tie keeps the lower id), then the member's two accessories." }
 Menu_StartStep3 = { addr = 0x801D7204, type = "func", source = "Step 3 of g_MenuStartStepRoutines, referenced nowhere else; its role is the index" }
+Menu_StartCursorReset = { addr = 0x801D7240, type = "func", source = "clears the window palette strip, plays SE 2 and re-latches the cursor" }
 Menu_ReorderSkills = { addr = 0x801D8908, type = "func", source = "moves the skill list cursor and swaps two picked skills in a character's ability list (SkillOrder work area)" }
 Menu_RunStartSkillsListStep = { addr = 0x801D8C8C, type = "func", source = "dispatches D_801EC4B0 by g_MenuStep.state" }
 Menu_StartSkillsListStep0 = { addr = 0x801D8CC8, type = "func", source = "slot 0 of D_801EC4B0, the skills list step table" }

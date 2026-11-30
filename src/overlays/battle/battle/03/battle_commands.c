@@ -17,7 +17,7 @@ MATCH void Battle_StartCommands(void) {
         g_Battle.phase.mode = BATTLE_MODE_TURN_SETUP;
         return;
     }
-    func_801DE1D4();
+    Battle_StartBattlerGhosts();
     g_Battle.phase.step++;
 }
 

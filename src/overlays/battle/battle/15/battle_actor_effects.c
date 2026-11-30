@@ -2,7 +2,8 @@
 #include "battle_15.h"
 
 /* Opens the battle choice panel (panel task 16) on its first entry and its cursor frame (panel task 19). */
-MATCH void func_800A8360(void) {
+/* func_800A8360 */
+MATCH void Battle_ChoicePanelOpen(void) {
     MenuChoicePanel* panel;
 
     panel               = &g_BattleChoicePanel.items;
@@ -24,13 +25,15 @@ MATCH void func_800A8360(void) {
     panel->mode   = 0;
 }
 
-MATCH void func_800A83F8(void) {
-    Callback handlers[2] = {func_800A8450, func_800A84FC};
+/* func_800A83F8 */
+MATCH void Battle_UpdateMemberActEffect(void) {
+    Callback handlers[2] = {Battle_EffectActivateMember, Battle_EffectWaitPending};
 
     handlers[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_800A8450(void) {
+/* func_800A8450 */
+MATCH void Battle_EffectActivateMember(void) {
     volatile u8* selection_index;
     u8           value;
 
@@ -43,21 +46,24 @@ MATCH void func_800A8450(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-MATCH void func_800A84FC(void) {
+/* func_800A84FC */
+MATCH void Battle_EffectWaitPending(void) {
     if (D_801463C2 == 0) {
         g_BattleState |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
     }
 }
 
-MATCH void func_800A8540(void) {
-    D_800B50B0[SELF(PartyMember)->header.mode]();
+/* func_800A8540 */
+MATCH void Battle_UpdateJumpAttack(void) {
+    g_BattleJumpAttackStepRoutines[SELF(PartyMember)->header.mode]();
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
 }
 
-MATCH void func_800A85A8(void) {
+/* func_800A85A8 */
+MATCH void Battle_JumpAttackTakeOff(void) {
     PartyMember* work;
 
     work         = SELF(PartyMember);
@@ -67,14 +73,16 @@ MATCH void func_800A85A8(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-MATCH void func_800A8610(void) {
+/* func_800A8610 */
+MATCH void Battle_JumpAttackWaitTakeOff(void) {
     if (func_801DEE4C() & BYTE_MASK) {
         Script_Select((SELF(PartyMember)->facing + 0x3C) & BYTE_MASK);
         SELF(PartyMember)->header.mode++;
     }
 }
 
-MATCH void func_800A8678(void) {
+/* func_800A8678 */
+MATCH void Battle_JumpAttackAscend(void) {
     u8* work;
     u32 offset;
     u32 value;
@@ -101,7 +109,8 @@ MATCH void func_800A8678(void) {
 }
 
 /* Copies the battle work record into a queued slot and arms the active actor. */
-MATCH void func_800A87D4(void) {
+/* func_800A87D4 */
+MATCH void Battle_JumpAttackStrike(void) {
     u8*              type;
     u8*              work;
     BattleWorkImage* slot;
@@ -146,7 +155,8 @@ MATCH void func_800A87D4(void) {
     func_801DEE4C();
 }
 
-MATCH void func_800A8A28(void) {
+/* func_800A8A28 */
+MATCH void Battle_JumpAttackReturnStart(void) {
     volatile u8* battler;
     PartyMember* work;
     u8           index;
@@ -180,7 +190,8 @@ MATCH void func_800A8A28(void) {
     }
 }
 
-MATCH void func_800A8B40(void) {
+/* func_800A8B40 */
+MATCH void Battle_JumpAttackReturnArc(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -195,7 +206,8 @@ MATCH void func_800A8B40(void) {
     func_801DEE4C();
 }
 
-MATCH void func_800A8BD0(void) {
+/* func_800A8BD0 */
+MATCH void Battle_JumpAttackEnd(void) {
     u8*   work;
     void* saved;
 
@@ -233,14 +245,16 @@ MATCH void func_800A8D3C(void) {
     }
 }
 
-MATCH void func_800A8D80(void) {
+/* func_800A8D80 */
+MATCH void Battle_UpdateAfterimage(void) {
     D_800B50D4[SELF(PartyMember)->header.mode]();
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
 }
 
-MATCH void func_800A8DE8(void) {
+/* func_800A8DE8 */
+MATCH void Battle_AfterimageStart(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);

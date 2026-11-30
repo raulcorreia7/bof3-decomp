@@ -597,7 +597,7 @@ MATCH void Menu_StartStep6Step3(void) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-            func_801D2C7C();
+            Menu_StartCardsHighlight();
             D_80148654 = 8;
             D_80148651 -= 2;
         }

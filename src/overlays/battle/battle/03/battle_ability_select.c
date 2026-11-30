@@ -189,7 +189,7 @@ MATCH u8 Battle_PickTarget(void) {
 /* func_801D39BC */
 MATCH void Battle_TurnsStep1Sub4Ui2(void) {
     if (EMI_IsReady() != 0) {
-        func_800AE108(g_Battle.action->unk_02, g_BattleActiveActor);
+        Battle_StartActionEffect(g_Battle.action->unk_02, g_BattleActiveActor);
         g_Battle.phase.mode     = BATTLE_MODE_TURNS;
         g_Battle.phase.step     = 2;
         g_Battle.phase.sub_step = 0;

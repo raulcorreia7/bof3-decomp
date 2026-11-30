@@ -198,7 +198,7 @@ typedef struct BattleEffect {
     u8                  pad_25[2];
     u8                  unk_27;
     u8                  unk_28;
-    u8                  unk_29; /* +0x29 func_801DE1D4 stores an action step here */
+    u8                  unk_29; /* +0x29 Battle_StartBattlerGhosts stores an action step here */
     u8                  pad_2A[4];
     s16                 screen_x;
     s16                 screen_y;
@@ -212,7 +212,7 @@ typedef struct BattleEffect {
     u8                  pad_50[8];
     u16                 unk_58;
     u8                  pad_5A[2];
-    u8                  unk_5C; /* +0x5C func_801DE1D4 clears it with the byte row below */
+    u8                  unk_5C; /* +0x5C Battle_StartBattlerGhosts clears it with the byte row below */
     u8                  unk_5D;
     u8                  unk_5E;
     u8                  unk_5F;

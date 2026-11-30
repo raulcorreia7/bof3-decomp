@@ -88,7 +88,8 @@ MATCH void Battle_ClearSlotPending(u32 slot) {
 /* Arms a queued action for every live battler: copies the battler's work
  * record into the next free queued slot and seeds the slot's handler-index bytes.
  */
-MATCH void func_801DE1D4(void) {
+/* func_801DE1D4 */
+MATCH void Battle_StartBattlerGhosts(void) {
     u8  index;
     u32 slot;
     s32 enemy;

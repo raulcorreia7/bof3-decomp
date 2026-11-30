@@ -17,21 +17,24 @@ MATCH void func_800B0118(void) {
     work->unk_10 = D_800B6C90[table_index].values[work->unk_08 & 0x3][1];
 }
 
-MATCH void func_800B0180(void) {
+/* func_800B0180 */
+MATCH void Battle_RunChoicePanelMode(void) {
     ModeRoutines5 handlers;
 
-    handlers = D_800969E4;
+    handlers = g_BattleChoicePanelModeRoutines;
     handlers.modes[g_UIPanelCurrent->mode]();
 }
 
-MATCH void func_800B01F0(void) {
+/* func_800B01F0 */
+MATCH void Battle_RunApPanelStep(void) {
     StepRoutines3 handlers;
 
-    handlers = D_800969F8;
+    handlers = g_BattleApPanelStepRoutines;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
-MATCH void func_800B0250(void) {
+/* func_800B0250 */
+MATCH void Battle_ApPanelOpen(void) {
     u8  i;
     u8  j;
     u32 slot;
@@ -54,10 +57,11 @@ MATCH void func_800B0250(void) {
     g_UIPanelCurrent->state++;
 }
 
-MATCH void func_800B0398(void) {
+/* func_800B0398 */
+MATCH void Battle_ApPanelSlideIn(void) {
     BattlePanelTask* panel;
 
-    func_800B0498();
+    Battle_DrawApPanel();
     panel = BATTLE_PANEL_TASK;
     if (panel->selection.mode == 0) {
         if (panel->x.signed_value < 0x43) {
@@ -74,10 +78,11 @@ MATCH void func_800B0398(void) {
     }
 }
 
-MATCH void func_800B0410(void) {
+/* func_800B0410 */
+MATCH void Battle_ApPanelSlideOut(void) {
     BattlePanelTask* panel;
 
-    func_800B0498();
+    Battle_DrawApPanel();
     panel = BATTLE_PANEL_TASK;
     if (panel->selection.mode == 0) {
         if (panel->x.signed_value < 0x142) {
@@ -104,7 +109,8 @@ MATCH void func_800B0410(void) {
 #define SEL_SUBSTATE (*MEM_PTR(s8, &g_Battle.cursor.panel_entry))
 #define SEL_SLOT     (*MEM_PTR(u8, &D_801462E7))
 
-MATCH void func_800B0498(void) {
+/* func_800B0498 */
+MATCH void Battle_DrawApPanel(void) {
     u8*  style;
     s32  sel_substate;
     s32  panel_count;
@@ -113,7 +119,7 @@ MATCH void func_800B0498(void) {
     s32  entry_index;
     /* FAKE: pin shared fourth argument in a3. */
     FAKE_REG(s32, selection, "a3");
-    func_800B06F4(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->unk_08, g_UIPanelCurrent->unk_09);
+    Battle_DrawPanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->unk_08, g_UIPanelCurrent->unk_09);
 
     style = &g_WindowStyle;
     UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 6u), (u16)(g_UIPanelCurrent->pos.vy + 33u), (u16)(g_UIPanelCurrent->unk_08 * 8u - 15u), (u16)(g_UIPanelCurrent->unk_09 * 8u - 39u), 0, *style);
@@ -147,7 +153,8 @@ MATCH void func_800B0498(void) {
 #define BATTLE_PANEL_TEXTURE_X 0x340
 #define BATTLE_PANEL_TEXTURE_Y 0x100
 
-MATCH void func_800B06F4(s16 x, s16 y, u8 width, u8 height) {
+/* func_800B06F4 */
+MATCH void Battle_DrawPanelFrame(s16 x, s16 y, u8 width, u8 height) {
     s16 px;
     u8  i;
     u8  j;
@@ -176,14 +183,16 @@ MATCH void func_800B06F4(s16 x, s16 y, u8 width, u8 height) {
     UI_SpriteDraw(px, y + (height - 2) * BATTLE_PANEL_STEP, 0x29, UI_SPRITE_ALT_PAGE);
 }
 
-MATCH void func_800B09CC(void) {
+/* func_800B09CC */
+MATCH void Battle_RunChoiceBoxesStep(void) {
     StepRoutines3 handlers;
 
-    handlers = D_80096A08;
+    handlers = g_BattleChoiceBoxesStepRoutines;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
-MATCH void func_800B0A2C(void) {
+/* func_800B0A2C */
+MATCH void Battle_ChoiceBoxesOpen(void) {
     BattlePanelTask* panel;
     u8               cursor;
 
@@ -194,7 +203,8 @@ MATCH void func_800B0A2C(void) {
     panel->state          = cursor + 1;
 }
 
-MATCH void func_800B0A54(void) {
+/* func_800B0A54 */
+MATCH void Battle_ChoiceBoxesSlideIn(void) {
     s16 value;
 
     value                    = g_UIPanelCurrent->pos.vy;
@@ -202,7 +212,8 @@ MATCH void func_800B0A54(void) {
     Battle_DrawChoiceBoxes(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
 }
 
-MATCH void func_800B0AB0(void) {
+/* func_800B0AB0 */
+MATCH void Battle_ChoiceBoxesSlideOut(void) {
     s16 value;
 
     value                             = BATTLE_PANEL_TASK->y.signed_value;
@@ -241,19 +252,22 @@ MATCH void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y) {
     }
 }
 
-MATCH void func_800B0CE4(void) {
+/* func_800B0CE4 */
+MATCH void Battle_RunGeneListStep(void) {
     StepRoutines5 handlers;
 
-    handlers = D_80096A14;
+    handlers = g_BattleGeneListStepRoutines;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
-MATCH void func_800B0D54(void) {
+/* func_800B0D54 */
+MATCH void Battle_GeneListOpen(void) {
     BattleFillEffectGrid(0xD);
     Battle_SeedQueuedSlotPanel(6, 0x10);
 }
 
-MATCH void func_800B0E24(void) {
+/* func_800B0E24 */
+MATCH void Battle_GeneListSlideIn(void) {
     s16 current;
 
     Battle_DrawGeneList();
@@ -261,7 +275,8 @@ MATCH void func_800B0E24(void) {
     g_UIPanelCurrent->pos.vx = (current < 91 ? current + 32 : 91);
 }
 
-MATCH void func_800B0E6C(void) {
+/* func_800B0E6C */
+MATCH void Battle_GeneListSlideOut(void) {
     s16 value;
 
     Battle_DrawGeneList();
@@ -273,7 +288,8 @@ MATCH void func_800B0E6C(void) {
     }
 }
 
-MATCH void func_800B0EC4(void) {
+/* func_800B0EC4 */
+MATCH void Battle_GeneListSlideLeft(void) {
     Battle_DrawGeneList();
     if (g_UIPanelCurrent->pos.vx >= 18) {
         g_UIPanelCurrent->pos.vx = g_UIPanelCurrent->pos.vx - 32;
@@ -283,7 +299,8 @@ MATCH void func_800B0EC4(void) {
     }
 }
 
-MATCH void func_800B0F30(void) {
+/* func_800B0F30 */
+MATCH void Battle_GeneListSlideRight(void) {
     Battle_DrawGeneList();
     if (g_UIPanelCurrent->pos.vx < 91) {
         g_UIPanelCurrent->pos.vx = g_UIPanelCurrent->pos.vx + 32;
@@ -350,26 +367,29 @@ MATCH void Battle_DrawGeneList(void) {
     step = g_Battle.ui_step;
     if ((step == 6) && (g_Battle.ui_mode != 5)) {
         cursor = g_UIPanelCurrent->u.battle.cursor;
-        func_800B1F04(((u16)g_UIPanelCurrent->pos.vx + 5) & HALF_MASK, ((u16)g_UIPanelCurrent->pos.vy + (cursor * 32 + 0x18)) & HALF_MASK, 121, 32, 0, step);
+        Battle_DrawSelectionFrame(((u16)g_UIPanelCurrent->pos.vx + 5) & HALF_MASK, ((u16)g_UIPanelCurrent->pos.vy + (cursor * 32 + 0x18)) & HALF_MASK, 121, 32, 0, step);
     } else {
         cursor = g_UIPanelCurrent->u.battle.cursor;
         UI_CursorDraw((g_UIPanelCurrent->pos.vx + 7) & HALF_MASK, ((u16)g_UIPanelCurrent->pos.vy + 0x20 + cursor * 32) & HALF_MASK, 0);
     }
 }
 
-MATCH void func_800B138C(void) {
+/* func_800B138C */
+MATCH void Battle_RunCommandListStep(void) {
     StepRoutines3 handlers;
 
-    handlers = D_80096A34;
+    handlers = g_BattleCommandListStepRoutines;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
-MATCH void func_800B13EC(void) {
+/* func_800B13EC */
+MATCH void Battle_CommandListOpen(void) {
     BattleFillEffectGrid(0xE);
     Battle_SeedQueuedSlotPanel(0xC, 0x18);
 }
 
-MATCH void func_800B14BC(void) {
+/* func_800B14BC */
+MATCH void Battle_CommandListSlideIn(void) {
     s16 current;
 
     Battle_DrawCommandList();
@@ -377,7 +397,8 @@ MATCH void func_800B14BC(void) {
     g_UIPanelCurrent->pos.vx = (current >= 92 ? current - 32 : 91);
 }
 
-MATCH void func_800B1504(void) {
+/* func_800B1504 */
+MATCH void Battle_CommandListSlideOut(void) {
     MenuPanelTask* task;
     s16            x;
 
@@ -391,14 +412,16 @@ MATCH void func_800B1504(void) {
     }
 }
 
-MATCH void func_800B155C(void) {
+/* func_800B155C */
+MATCH void Battle_RunCommandGridStep(void) {
     StepRoutines3 handlers;
 
-    handlers = D_80096A40;
+    handlers = g_BattleCommandGridStepRoutines;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
-MATCH void func_800B15BC(void) {
+/* func_800B15BC */
+MATCH void Battle_CommandGridOpen(void) {
     s32 offset;
     s32 slot;
     s32 row;
@@ -414,7 +437,8 @@ MATCH void func_800B15BC(void) {
     g_UIPanelCurrent->state         = (g_UIPanelCurrent->state + 1);
 }
 
-MATCH void func_800B1664(void) {
+/* func_800B1664 */
+MATCH void Battle_CommandGridSlideIn(void) {
     Battle_DrawCommandList();
     if (g_UIPanelCurrent->pos.vx >= 164) {
         g_UIPanelCurrent->pos.vx = g_UIPanelCurrent->pos.vx - 32;
@@ -424,7 +448,8 @@ MATCH void func_800B1664(void) {
     }
 }
 
-MATCH void func_800B16D0(void) {
+/* func_800B16D0 */
+MATCH void Battle_CommandGridSlideOut(void) {
     s16 value;
 
     Battle_DrawCommandList();
@@ -541,7 +566,8 @@ MATCH void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-MATCH void func_800B1F04(s16 x, s16 y, s32 width, s16 height, u8 color, u8 mask) {
+/* func_800B1F04 */
+MATCH void Battle_DrawSelectionFrame(s16 x, s16 y, s32 width, s16 height, u8 color, u8 mask) {
     u8       rgb[3];
     u8       base;
     u8       i;
@@ -594,7 +620,7 @@ MATCH void func_800B1F04(s16 x, s16 y, s32 width, s16 height, u8 color, u8 mask)
 
 /* func_800B2088 */
 MATCH void Battle_RunPanelMode(void) {
-    D_800B6E08[g_UIPanelCurrent->mode]();
+    g_BattlePanelModeRoutines[g_UIPanelCurrent->mode]();
 }
 
 /* func_800B20CC */
@@ -608,7 +634,7 @@ MATCH void UI_CursorDrawPanel(void) {
 
 /* func_800B2104 */
 MATCH void Battle_DrawInventoryPanel(void) {
-    D_800B6E20[g_UIPanelCurrent->state]();
+    g_BattleInventoryPanelStepRoutines[g_UIPanelCurrent->state]();
     Menu_DrawInventoryWindow(g_UIPanelCurrent);
 }
 
@@ -624,7 +650,8 @@ MATCH void Battle_PanelSlideLeft(void) {
     }
 }
 
-MATCH void func_800B2198(void) {
+/* func_800B2198 */
+MATCH void Battle_InventoryPanelSlideRight(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -635,7 +662,8 @@ MATCH void func_800B2198(void) {
     }
 }
 
-MATCH void func_800B21D8(void) {
+/* func_800B21D8 */
+MATCH void Battle_InventoryPanelSlideSettle(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -653,7 +681,7 @@ MATCH void Battle_PanelSlideOutOption(void) {
 
 /* func_800B2258 */
 MATCH void Battle_RunAbilityListPanel(void) {
-    D_800B6E34[g_UIPanelCurrent->state]();
+    g_BattleAbilityListPanelStepRoutines[g_UIPanelCurrent->state]();
     func_800B2C90(g_UIPanelCurrent);
 }
 
@@ -662,7 +690,8 @@ MATCH void Battle_PanelSlideOutOption_800B22AC(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
 }
 
-MATCH void func_800B22EC(void) {
+/* func_800B22EC */
+MATCH void Battle_AbilityListPanelSlideIn(void) {
     MenuPanelTask* panel;
 
     panel = g_UIPanelCurrent;
@@ -679,7 +708,7 @@ MATCH void func_800B22EC(void) {
  */
 /* func_800B232C */
 MATCH void Battle_RunEquipComparePanel(void) {
-    D_800B6E40[BATTLE_PANEL_TASK->state]();
+    g_BattleEquipComparePanelStepRoutines[BATTLE_PANEL_TASK->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
     Battle_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyBattleOrder[g_UIPanelCurrent->unk_0C]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, ((s32*)g_UIPanelCurrent)[8],
                                   BATTLE_PANEL_TASK->cursor, g_UIPanelCurrent);
@@ -696,7 +725,8 @@ MATCH void Menu_SetPosX_800B23F8(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
-MATCH void func_800B2438(void) {
+/* func_800B2438 */
+MATCH void Battle_EquipComparePanelSlideIn(void) {
     MenuPanelTask* task = g_UIPanelCurrent;
     s16            value;
 
@@ -714,7 +744,8 @@ MATCH void Battle_RunEquipChoicePanel(void) {
     Menu_DrawEquipChoiceWindow(g_UIPanelCurrent);
 }
 
-MATCH void func_800B24CC(void) {
+/* func_800B24CC */
+MATCH void Battle_EquipChoicePanelSlideIn(void) {
     MenuPanelTask* task = g_UIPanelCurrent;
     s16            value;
 
