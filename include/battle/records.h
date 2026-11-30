@@ -519,7 +519,7 @@ typedef struct FieldEntry {
 
 ASSERT_SIZE(FieldEntry, 0x08);
 
-/* The byte at +0x07: the palette fade slot the task allocated, or an index into the effect's tables. */
+/* The byte at +0x07: the palette fade slot the task allocated, or the routine's own use. */
 typedef union PartyMemberFade {
     u8 slot;
     u8 work; /* neither: the routine's own use */
