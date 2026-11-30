@@ -168,11 +168,11 @@ void Master_StartOffer(void);
 /* func_801D282C */
 void Master_WaitOfferReply(void);
 /* func_801D28B0 */
-void Master_CheckAllEnrolled(void);
+void Master_TestAllEnrolled(void);
 /* func_801D29C8 */
 void Master_WaitAllEnrolledReply(void);
 /* func_801D2A4C */
-void Master_CheckPupils(void);
+void Master_TestPupils(void);
 void Master_StartFarewell(void);
 /* func_801D2BE8 */
 void Master_RunEnroll(void);

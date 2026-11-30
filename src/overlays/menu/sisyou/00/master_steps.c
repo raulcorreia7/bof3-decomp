@@ -85,7 +85,7 @@ MATCH void Master_WaitOfferReply(void) {
 /* Work-entry count and the two strided per-entry tables (0x140-byte work records, 0xA4-byte stock records); the 2-D form keeps the original's symbol+index addressing. */
 
 /* func_801D28B0 */
-MATCH void Master_CheckAllEnrolled(void) {
+MATCH void Master_TestAllEnrolled(void) {
     s32 i;
 
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -115,7 +115,7 @@ MATCH void Master_WaitAllEnrolledReply(void) {
 /* Work-entry count and the two strided per-entry tables (0x140-byte work records, 0xA4-byte stock records); the 2-D form keeps the original's symbol+index addressing. */
 
 /* func_801D2A4C */
-MATCH void Master_CheckPupils(void) {
+MATCH void Master_TestPupils(void) {
     s32 i;
 
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {

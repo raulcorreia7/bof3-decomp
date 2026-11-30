@@ -21,9 +21,9 @@ Master_GreetingEnd = { addr = 0x801D2738, type = "func", source = "Step 1 of g_M
 Master_RunOffer = { addr = 0x801D278C, type = "func", source = "step 2 of g_MasterMenuStepRoutines: runs the g_MasterOfferStepRoutines step the sub-step byte selects" }
 Master_StartOffer = { addr = 0x801D27C8, type = "func", source = "starts the master skill offer message in the sisyou menu" }
 Master_WaitOfferReply = { addr = 0x801D282C, type = "func", source = "Step 1 of g_MasterOfferStepRoutines, referenced nowhere else; its role is the index" }
-Master_CheckAllEnrolled = { addr = 0x801D28B0, type = "func", source = "Step 2 of g_MasterOfferStepRoutines, referenced nowhere else; its role is the index" }
+Master_TestAllEnrolled = { addr = 0x801D28B0, type = "func", source = "Step 2 of g_MasterOfferStepRoutines, referenced nowhere else; its role is the index" }
 Master_WaitAllEnrolledReply = { addr = 0x801D29C8, type = "func", source = "Step 3 of g_MasterOfferStepRoutines, referenced nowhere else; its role is the index" }
-Master_CheckPupils = { addr = 0x801D2A4C, type = "func", source = "Step 4 of g_MasterOfferStepRoutines, referenced nowhere else; its role is the index" }
+Master_TestPupils = { addr = 0x801D2A4C, type = "func", source = "Step 4 of g_MasterOfferStepRoutines, referenced nowhere else; its role is the index" }
 Master_StartFarewell = { addr = 0x801D2B64, type = "func", source = "Starts the master's farewell message (g_MenuMasterMessageIds + MASTER_MESSAGE_FAREWELL) once and moves the master menu to step 6; the last entry of g_MasterOfferStepRoutines, which starts with Master_StartOffer." }
 Master_RunEnroll = { addr = 0x801D2BE8, type = "func", source = "step 3 of g_MasterMenuStepRoutines: runs the g_MasterEnrollStepRoutines step the sub-step byte selects" }
 Master_PickApprentice = { addr = 0x801D2C24, type = "func", source = "Step 2 of g_MasterEnrollStepRoutines, referenced nowhere else; its role is the index" }

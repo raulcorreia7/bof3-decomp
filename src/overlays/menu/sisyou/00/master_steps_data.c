@@ -113,7 +113,7 @@ Callback g_MasterGreetingStepRoutines[MASTER_MENU_SUBSTEP_COUNT] = {
 };
 
 Callback g_MasterOfferStepRoutines[SISYOU_SUB2_HANDLER_COUNT] = {
-    Master_StartOffer, Master_WaitOfferReply, Master_CheckAllEnrolled, Master_WaitAllEnrolledReply, Master_CheckPupils, Master_StartFarewell,
+    Master_StartOffer, Master_WaitOfferReply, Master_TestAllEnrolled, Master_WaitAllEnrolledReply, Master_TestPupils, Master_StartFarewell,
 };
 
 Callback g_MasterEnrollStepRoutines[SISYOU_SUB3_HANDLER_COUNT] = {
