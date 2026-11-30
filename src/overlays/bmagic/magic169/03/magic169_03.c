@@ -3,7 +3,7 @@
 
 /* func_801EEC38 */
 MATCH void BMagic_BenedictionTask(void) {
-    StepRoutines4 handlers;
+    StepHandlers4 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -106,7 +106,7 @@ MATCH void BMagic_BenedictionDrawHalo(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF254(void) {
-    StepRoutines6 handlers;
+    StepHandlers6 handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC14, header.step);
 }

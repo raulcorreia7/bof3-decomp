@@ -160,23 +160,23 @@ extern u8       s_PaletteSlotStrides[8];
 /* D_801C7B08 */
 extern Callback g_GameCampMenuLoad[];
 /* D_801C7B14 */
-extern Callback g_GameModeRoutines[];
+extern Callback g_GameModeHandlers[];
 /* D_801C7B44 */
-extern Callback g_GameMenuStepRoutines[3];
+extern Callback g_GameMenuStepHandlers[3];
 /* D_801C7B50 */
 extern u8       s_DirectionJitters[4];
 /* D_801C7B54 */
-extern Callback g_GameBattleStepRoutines[8];
+extern Callback g_GameBattleStepHandlers[8];
 /* D_801C7B7C */
-extern Callback g_GameShopStepRoutines[3];
+extern Callback g_GameShopStepHandlers[3];
 /* D_801C7B88 */
-extern Callback g_GameFishingStepRoutines[4];
+extern Callback g_GameFishingStepHandlers[4];
 /* D_801C7B98 */
 extern Callback g_MenuAbilityOpen[3];
 /* D_801C7BA4 */
-extern Callback g_GameShisuStepRoutines[3];
+extern Callback g_GameShisuStepHandlers[3];
 /* D_801C7BB0 */
-extern Callback g_GameSceneCameraStepRoutines[3];
+extern Callback g_GameSceneCameraStepHandlers[3];
 /* D_801C7BBC */
 extern u8       s_MenuLine1Run[12];
 /* D_801C7BC8 */
@@ -186,36 +186,36 @@ extern u8       s_MenuLine1FlagRun[12];
 /* D_801C7BE0 */
 extern u8       s_MenuLine2FlagRun[12];
 /* D_801C7BEC */
-extern Callback g_UIPanelModeRoutines[5];
+extern Callback g_UIPanelModeHandlers[5];
 /* D_801C7C00 */
-extern Callback g_UIPanelStepRoutines[3];
+extern Callback g_UIPanelStepHandlers[3];
 /* D_801C7C0C */
-extern Callback g_MenuOptionStepRoutines[3];
+extern Callback g_MenuOptionStepHandlers[3];
 /* D_801C7C18 */
-extern Callback g_MenuActionStepRoutines[3];
+extern Callback g_MenuActionStepHandlers[3];
 /* D_801C7C24 */
-extern Callback g_UIPanelTaskStepRoutines[4];
+extern Callback g_UIPanelTaskStepHandlers[4];
 extern char     g_ItemCategoryLabels[5][8];
 extern u8*      g_ItemCategoryLabelPointers[5];
 /* D_801C7C70 */
 extern Callback g_ActorTypes[187];
 extern u8       D_801C7F74[];
-/* g_ActorScreenSpriteModeRoutines */
-extern Callback g_ActorScreenSpriteModeRoutines[3];
+/* g_ActorScreenSpriteModeHandlers */
+extern Callback g_ActorScreenSpriteModeHandlers[3];
 /* D_801C809C */
 extern u8       s_ActorScreenSpriteScripts[8];
-/* g_ActorScreenSpriteTypeRoutines */
-extern Callback g_ActorScreenSpriteTypeRoutines[6];
-/* g_ActorScreenSpriteDriftModeRoutines */
-extern Callback g_ActorScreenSpriteDriftModeRoutines[3];
-/* g_ActorScreenSpriteDriftTypeRoutines */
-extern Callback g_ActorScreenSpriteDriftTypeRoutines[6];
+/* g_ActorScreenSpriteTypeHandlers */
+extern Callback g_ActorScreenSpriteTypeHandlers[6];
+/* g_ActorScreenSpriteDriftModeHandlers */
+extern Callback g_ActorScreenSpriteDriftModeHandlers[3];
+/* g_ActorScreenSpriteDriftTypeHandlers */
+extern Callback g_ActorScreenSpriteDriftTypeHandlers[6];
 /* D_801C80E0 */
-extern Callback g_CameraAnglePanModeRoutines[3];
+extern Callback g_CameraAnglePanModeHandlers[3];
 /* D_801C80EC */
-extern Callback g_CameraZoomPanModeRoutines[3];
+extern Callback g_CameraZoomPanModeHandlers[3];
 /* D_801C80F8 */
-extern Callback g_ActorTossModeRoutines[4];
+extern Callback g_ActorTossModeHandlers[4];
 
 /* Launch of a tossed actor: initial vertical speed and the gravity pulling it back, both 16.16. */
 typedef struct ActorToss {
@@ -240,7 +240,7 @@ typedef enum ActorRockMode {
     ACTOR_ROCK_MODE_COUNT
 } ActorRockMode;
 
-extern Callback g_ActorRockModeRoutines[ACTOR_ROCK_MODE_COUNT];
+extern Callback g_ActorRockModeHandlers[ACTOR_ROCK_MODE_COUNT];
 extern Callback D_801C8144[4];
 
 /* D_801C8154 */
@@ -253,26 +253,26 @@ typedef enum ActorBlockMode {
     ACTOR_BLOCK_MODE_COUNT
 } ActorBlockMode;
 
-extern Callback           g_ActorBlockModeRoutines[ACTOR_BLOCK_MODE_COUNT];
-/* g_ActorDebrisModeRoutines */
-extern Callback           g_ActorDebrisModeRoutines[6];
-/* g_ActorDebrisBurstStepRoutines */
-extern Callback           g_ActorDebrisBurstStepRoutines[4];
+extern Callback           g_ActorBlockModeHandlers[ACTOR_BLOCK_MODE_COUNT];
+/* g_ActorDebrisModeHandlers */
+extern Callback           g_ActorDebrisModeHandlers[6];
+/* g_ActorDebrisBurstStepHandlers */
+extern Callback           g_ActorDebrisBurstStepHandlers[4];
 /* D_801C818C */
 extern u8                 s_AreaSEIds[12];
-/* g_ActorDebrisHopStepRoutines */
-extern Callback           g_ActorDebrisHopStepRoutines[2];
-/* g_ActorDebrisRainStepRoutines */
-extern Callback           g_ActorDebrisRainStepRoutines[4];
-/* g_ActorDebrisFallStepRoutines */
-extern Callback           g_ActorDebrisFallStepRoutines[2];
-/* g_ActorDebrisDriftStepRoutines */
-extern Callback           g_ActorDebrisDriftStepRoutines[2];
+/* g_ActorDebrisHopStepHandlers */
+extern Callback           g_ActorDebrisHopStepHandlers[2];
+/* g_ActorDebrisRainStepHandlers */
+extern Callback           g_ActorDebrisRainStepHandlers[4];
+/* g_ActorDebrisFallStepHandlers */
+extern Callback           g_ActorDebrisFallStepHandlers[2];
+/* g_ActorDebrisDriftStepHandlers */
+extern Callback           g_ActorDebrisDriftStepHandlers[2];
 /* D_801C81C0 */
-extern Callback           g_ActorFacingProbeModeRoutines[3];
+extern Callback           g_ActorFacingProbeModeHandlers[3];
 /* D_801C81CC */
-extern Callback           g_ActorValuePopupModeRoutines[4];
-extern Callback           g_TaskModeRoutines[105];
+extern Callback           g_ActorValuePopupModeHandlers[4];
+extern Callback           g_TaskModeHandlers[105];
 /* D_801C8380 */
 extern u8                 s_EntityModes[4];
 extern u16                D_801C8384[28];
@@ -280,13 +280,13 @@ extern u16                D_801C8384[28];
 extern u8                 s_EntityRouteIndices[8][4];
 extern u16                g_ActorFacingAngles[8];
 /* D_801C8434 */
-extern Callback           g_GameFadeWhiteStepRoutines[2];
+extern Callback           g_GameFadeWhiteStepHandlers[2];
 /* D_801C843C */
-extern Callback           g_GameFadeBlackStepRoutines[2];
+extern Callback           g_GameFadeBlackStepHandlers[2];
 /* D_801C8444 */
 extern u8                 s_ScriptOpcodeLengths[16];
 /* D_801C84A4 */
-extern Callback           g_SceneStepRoutines[2];
+extern Callback           g_SceneStepHandlers[2];
 /* D_801C84AC */
 extern u8                 s_EventFlagsReset[16];
 /* D_801C84BC */
@@ -302,9 +302,9 @@ extern u8                 s_TalkMessageIds[36];
 /* D_801C87FC */
 extern u8                 s_ActorScriptLengths[256];
 /* D_801C88FC */
-extern Callback           g_ScriptTintLightenStepRoutines[2];
+extern Callback           g_ScriptTintLightenStepHandlers[2];
 /* D_801C8904 */
-extern Callback           g_ScriptTintDarkenStepRoutines[2];
+extern Callback           g_ScriptTintDarkenStepHandlers[2];
 /* D_801C8938 */
 extern u8                 g_FindZenny[4];
 extern u8                 D_801CA624[232];
@@ -318,20 +318,20 @@ extern u8                 s_RouteStepScratch[32];
 /* D_801CD08C */
 extern s8                 s_EntityPlacementOffsets[32];
 /* D_801CD0AC */
-extern Callback           g_PartyLeaderModeRoutines[15];
+extern Callback           g_PartyLeaderModeHandlers[15];
 extern Callback           D_801CD0E8[3];
 extern u16                D_801CD0F4[4];
 /* D_801CD0FC */
-extern Callback           g_GameLeaderSwitchStepRoutines[5];
+extern Callback           g_GameLeaderSwitchStepHandlers[5];
 extern Callback           D_801CD110[2];
 extern Callback           D_801CD118[2];
 extern Callback           D_801CD120[4];
 /* D_801CD130 */
-extern Callback           g_AreaClimbStepRoutines[4];
+extern Callback           g_AreaClimbStepHandlers[4];
 /* D_801CD140 */
-extern Callback           g_AreaClimbMountStepRoutines[5];
+extern Callback           g_AreaClimbMountStepHandlers[5];
 /* D_801CD154 */
-extern Callback           g_AreaClimbDismountStepRoutines[4];
+extern Callback           g_AreaClimbDismountStepHandlers[4];
 /* D_801CD164 */
 extern Callback           g_PersonalActions[19];
 extern Callback           D_801CD1B0[2];
@@ -348,7 +348,7 @@ extern u8                 s_AreaScenePositions[8];
 /* D_801CD2A4 */
 extern u8                 s_AreaCellTypes[12];
 
-/* The steps of mode 2 of the leader and follower (header.step), the rows of g_PartyMoveStepRoutines. */
+/* The steps of mode 2 of the leader and follower (header.step), the rows of g_PartyMoveStepHandlers. */
 typedef enum PartyMoveStep {
     PARTY_MOVE_STEP_SCRIPT_WALK    = 0,
     PARTY_MOVE_STEP_ATTACH         = 1,
@@ -362,7 +362,7 @@ typedef enum PartyMoveStep {
     PARTY_MOVE_STEP_COUNT
 } PartyMoveStep;
 
-/* The sub-steps of the jump step (unk_03), the rows of g_PartyJumpStepRoutines. */
+/* The sub-steps of the jump step (unk_03), the rows of g_PartyJumpStepHandlers. */
 typedef enum PartyJumpStep {
     PARTY_JUMP_STEP_START,
     PARTY_JUMP_STEP_LAUNCH,
@@ -380,33 +380,33 @@ typedef enum PartyLadderTransit {
 } PartyLadderTransit;
 
 /* D_801CD2B0 */
-extern Callback  g_PartyMoveStepRoutines[PARTY_MOVE_STEP_COUNT];
+extern Callback  g_PartyMoveStepHandlers[PARTY_MOVE_STEP_COUNT];
 /* D_801CD2D4 */
-extern Callback  g_PartyScriptWalkStepRoutines[6];
+extern Callback  g_PartyScriptWalkStepHandlers[6];
 /* D_801CD2EC */
-extern Callback  g_PartyFadeInStepRoutines[2];
+extern Callback  g_PartyFadeInStepHandlers[2];
 /* D_801CD2F4 */
-extern Callback  g_PartyJumpStepRoutines[PARTY_JUMP_STEP_COUNT];
+extern Callback  g_PartyJumpStepHandlers[PARTY_JUMP_STEP_COUNT];
 /* D_801CD308 */
 extern Callback  g_PartyLadderTransits[PARTY_LADDER_TRANSIT_COUNT];
 /* D_801CD310 */
-extern Callback  g_PartyLadderUpStepRoutines[8];
+extern Callback  g_PartyLadderUpStepHandlers[8];
 /* D_801CD330 */
-extern Callback  g_PartyLadderDownStepRoutines[10];
+extern Callback  g_PartyLadderDownStepHandlers[10];
 /* D_801CD358 */
-extern Callback  g_PartyWalkTransitStepRoutines[5];
+extern Callback  g_PartyWalkTransitStepHandlers[5];
 /* D_801CD36C */
-extern Callback  g_PartyCellWalkStepRoutines[2];
+extern Callback  g_PartyCellWalkStepHandlers[2];
 /* D_801CD374 */
-extern Callback  g_PartyFallThroughStepRoutines[2];
+extern Callback  g_PartyFallThroughStepHandlers[2];
 /* D_801CD37C */
-extern Callback  g_PartyFloorDamageStepRoutines[2];
+extern Callback  g_PartyFloorDamageStepHandlers[2];
 extern u8        D_801CD384[128];
 /* D_801CD404 */
-extern Callback  g_PartyFollowerModeRoutines[15];
+extern Callback  g_PartyFollowerModeHandlers[15];
 extern Callback  D_801CD440[2];
 /* D_801CD448 */
-extern Callback  g_AreaClimbFollowerStepRoutines[4];
+extern Callback  g_AreaClimbFollowerStepHandlers[4];
 /* D_801CD458 */
 /* D_801CD460 */
 extern u8        s_BattleStartOffsets[12][2];

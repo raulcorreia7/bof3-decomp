@@ -605,22 +605,22 @@ extern u8                         D_80149341;
 extern const char                 g_ExceptionHexFormat[];
 extern const u32                  g_UIModeLocals[];
 /* D_80149A5C */
-extern const StepRoutines8        g_UIMessageStateStepRoutines;
-extern const StepRoutines8        g_UIMessageChoiceStateStepRoutines;
-extern const StepRoutines6        g_UIMessageScrollStateStepRoutines;
+extern const StepHandlers8        g_UIMessageStateStepHandlers;
+extern const StepHandlers8        g_UIMessageChoiceStateStepHandlers;
+extern const StepHandlers6        g_UIMessageScrollStateStepHandlers;
 /* D_80149AB4 */
-extern const StepRoutines6        g_UIMessageChoiceModeRoutines;
+extern const StepHandlers6        g_UIMessageChoiceModeHandlers;
 /* The 16-entry handler table (code addresses 0x80152370..0x801526C8, the step handlers that follow UI_MessageDispatchStep): the shared step byte's indices at and above 0x80 dispatch through it. */
 /* D_80149ACC */
-extern const StepRoutines16       g_UIMessageStepRoutines;
+extern const StepHandlers16       g_UIMessageStepHandlers;
 /* D_80149B30 */
-extern const struct ModeRoutines3 g_UIMessagePanelModeRoutines;
+extern const struct ModeHandlers3 g_UIMessagePanelModeHandlers;
 /* D_80149B3C */
-extern const struct StepRoutines5 g_UIMessageWindowStepRoutines;
+extern const struct StepHandlers5 g_UIMessageWindowStepHandlers;
 /* D_80149B50 */
-extern const struct StepRoutines5 g_UIMessageChoiceStepRoutines;
+extern const struct StepHandlers5 g_UIMessageChoiceStepHandlers;
 /* D_80149B64 */
-extern const struct StepRoutines5 g_UIMessagePresetStepRoutines;
+extern const struct StepHandlers5 g_UIMessagePresetStepHandlers;
 extern const VECTOR               D_80149BF0;
 extern const Callback             g_CDStateHandlers[CD_STATE_COUNT];
 extern const EmiRingSteps         g_EmiRingSteps;
@@ -813,7 +813,7 @@ extern u32                  D_80190C60; /* end of the BSS stup2 clears */
 extern u8                   D_801C839C[];
 extern u8                   D_801C839D[];
 /* D_801C83D8 */
-extern ActorModeCallback    g_ActorModeRoutines[];
+extern ActorModeCallback    g_ActorModeHandlers[];
 extern u8*                  g_ItemCategoryIds[];
 extern u8*                  g_ItemCategoryCounts[];
 /* Ability elements and flags share a 16-bit mask in this image. */

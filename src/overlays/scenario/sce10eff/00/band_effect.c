@@ -1,13 +1,13 @@
 #include "sce10eff_00.h"
 
 /* The overlay's three entry points. @source: read:Scene_UpdateEffect@0x801D0C10 */
-static StepRoutines3 D_801D0C04 = {
+static StepHandlers3 D_801D0C04 = {
     {Scene_EffectBegin, Scene_EffectEnd, Scene_UpdateEffectState},
 };
 
 /* func_801D0C10 */
 MATCH void Scene_UpdateEffect(void) { /* func_801D0C10 */
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = D_801D0C04;
     handlers.steps[SELF_BYTES[1]]();

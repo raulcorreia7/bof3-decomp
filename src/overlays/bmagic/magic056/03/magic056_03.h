@@ -13,7 +13,7 @@ typedef enum BMagicSacrificeEffectMode {
 } BMagicSacrificeEffectMode;
 
 /* D_801EEC10 */
-extern StepRoutines9 g_BMagicSacrificeCloneStepRoutines;
+extern StepHandlers9 g_BMagicSacrificeCloneStepRoutines;
 /* D_801F0754 */
 extern Callback      g_BMagicSacrificeDomeStepRoutines[];
 /* func_801EF4C0 */

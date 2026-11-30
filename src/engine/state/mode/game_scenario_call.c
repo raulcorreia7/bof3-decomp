@@ -61,5 +61,5 @@ MATCH s8 func_801A7AD8(u8* entry, u8 count, u8 x, u8 y) {
 }
 
 MATCH void Game_UpdateScene(void) {
-    SYS_DISPATCH_BYTE(g_SceneStepRoutines, D_801448EA[0]);
+    SYS_DISPATCH_BYTE(g_SceneStepHandlers, D_801448EA[0]);
 }

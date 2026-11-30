@@ -3,7 +3,7 @@
 
 /* func_801B1AE8 */
 MATCH void Game_LeaderSwitchRun(void) {
-    g_GameLeaderSwitchStepRoutines[SELF(Actor)->header.step]();
+    g_GameLeaderSwitchStepHandlers[SELF(Actor)->header.step]();
 }
 
 MATCH s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags) {

@@ -8,10 +8,10 @@
 /* The timer reloads from the second table. */
 #define EFFECT_TIMER_RELOAD func_800B0058
 
-extern StepRoutines5 D_801EEC04;
+extern StepHandlers5 D_801EEC04;
 
 /* D_801EEC18 */
-extern StepRoutines4 g_BMagicChlorineCopyStepRoutines;
+extern StepHandlers4 g_BMagicChlorineCopyStepRoutines;
 extern Callback      D_801EF8A4[];
 /* The per-ticker position offset BMagic_ChlorineCloudStart adds to the selected actor. */
 extern Vec3S32       D_801EF8B0[];

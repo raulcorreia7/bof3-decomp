@@ -124,7 +124,8 @@ game's own records owns keeps its meaning (`Callback`, `Bank`, `Slot`, `Cell`); 
 
 | Concept                       | Word                                        | Definition                                                                              | Rejected                                                                                                                                                           |
 | ----------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Data table                    | the element plural                          | An indexed sequence in memory, named for the plural of what its index selects           | `Table`, `Array`, `Set`, `Pool`, `Funcs`, `States`, `Handlers`; `List` for a data table; `Steps`/`Modes` for a table of functions (`StepRoutines`, `ModeRoutines`) |
+| Data table                    | the element plural                          | An indexed sequence in memory, named for the plural of what its index selects           | `Table`, `Array`, `Set`, `Pool`, `States`; `List` for a data table                                                                                                 |
+| Table of functions            | `Handlers`                                  | The functions a step or mode byte selects: `StepHandlers`, `ModeHandlers`; one entry is a `handler` | `Routines`, `Funcs`, `Procs`, `Steps`/`Modes` alone                                                                                                                |
 | Sound bank                    | `Bank`                                      | A VAB loaded into one SPU bank slot                                                     | —                                                                                                                                                                  |
 | Buffer                        | `Buffer`                                    | A byte region that data passes through                                                  | `Buf`                                                                                                                                                              |
 | Queue                         | `Queue`                                     | A first-in first-out list of requests                                                   | —                                                                                                                                                                  |
@@ -135,7 +136,7 @@ game's own records owns keeps its meaning (`Callback`, `Bank`, `Slot`, `Cell`); 
 | Size                          | `Size`                                      | Bytes of storage a record, buffer or primitive takes                                    | `Len` for bytes                                                                                                                                                    |
 | Length                        | `Length`                                    | The number of elements or characters in a run                                           | `Len`                                                                                                                                                              |
 | Max and limit                 | `Max`, `Limit`                              | The largest value of a quantity; a bound one operation stays within                     | —                                                                                                                                                                  |
-| Function-pointer element      | `<Role>Callback`                            | A function pointer typed for one signature, named for what the pointed-to function does | `Handler`, `Func`, `Proc`, `Routine`, `Fn`, `Cb`                                                                                                                   |
+| Function-pointer element      | `<Role>Callback`                            | A function pointer typed for one signature, named for what the pointed-to function does | `Func`, `Proc`, `Routine`, `Fn`, `Cb`                                                                                                                        |
 | Callback type                 | `Callback`                                  | The no-argument `void (*)(void)` entry                                                  | —                                                                                                                                                                  |
 | Scheduler thread              | `Thread`                                    | One cooperative task the main loop runs each frame                                      | `CallbackSlot`, `Callback` for the slot                                                                                                                            |
 | Event hook                    | `Hook`                                      | A function pointer the engine calls at one event                                        | `Callback` for the pointer                                                                                                                                         |
@@ -190,7 +191,7 @@ name, rename the other two in the same change. A qualifier goes last when two fu
 (`UI_MessageAnswerSelect`). One verb per concept: the [vocabulary](#vocabulary) fixes each verb's meaning. `NextStep` advances a step counter and `SetState` sets a state; `Play`, `Stop`, `Wait` and `Apply` mean what they say.
 
 A function the game calls through a table or a hook takes a plain name for what it does, never a
-`Cb`, `Callback` or `Handler` suffix: in PsyQ, `Callback` names the function that registers one. One
+`Cb`, `Callback`, `Handler` or `Routine` suffix: in PsyQ, `Callback` names the function that registers one. One
 function pointer the engine calls at an event is `g_<Tag><Event>Hook`.
 
 **Do**
@@ -392,9 +393,9 @@ the player sees, the PlayStation `Scratchpad`, an SDK name.
 - A table is the plural of what its index selects, in game terms: `g_Weapons`, `g_AreaEncounters`,
   `g_BattleTurnPhases`, `g_SceneEvents`.
 - A sequence is named for what happens.
-- A table of the functions a step byte selects is `g_<Owner>StepRoutines`; one a mode byte selects is
-  `g_<Owner>ModeRoutines`. A step table that must stay a record to match is the record
-  `<Owner>StepRoutines` with the member `steps`. A table of data keeps the plural of what it
+- A table of the functions a step byte selects is `g_<Owner>StepHandlers`; one a mode byte selects is
+  `g_<Owner>ModeHandlers`. A step table that must stay a record to match is the record
+  `<Owner>StepHandlers` with the member `steps`. A table of data keeps the plural of what it
   holds (`g_FacingOffsets`); `Steps` and `Modes` alone name no table.
 - No wrapper type and none of the [rejected words](#vocabulary) for a data table. A player-visible menu
   list keeps `List`; a map's grid data keeps `Map` (`MapCell`, `AreaMapBundle`).

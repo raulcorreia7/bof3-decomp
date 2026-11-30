@@ -197,7 +197,7 @@ extern DamageSpread               g_BattleDamageSpread;
 
 /* D_801D0C84 */
 
-extern StepRoutines5                   g_BattleEvents;
+extern StepHandlers5                   g_BattleEvents;
 /* D_801D0C98 */
 extern u8                              s_BattleSEIds[];
 extern DropChances                     g_BattleDropChances;
@@ -210,39 +210,39 @@ extern BattleMagicEffectStepRoutines   g_BattleMagicEffectStepRoutines;
 /* D_801D0ED4 */
 extern BattleBossEffectStepRoutines    g_BattleBossEffectStepRoutines;
 /* D_801D0EF4 */
-extern StepRoutines5                   g_BattleDamageNumberStepRoutines;
+extern StepHandlers5                   g_BattleDamageNumberStepRoutines;
 /* D_801D0F20 */
-extern StepRoutines3                   g_BattleScreenFlashStepRoutines;
+extern StepHandlers3                   g_BattleScreenFlashStepRoutines;
 /* D_801D0F2C */
-extern StepRoutines3                   g_BattleScreenFadeStepRoutines;
+extern StepHandlers3                   g_BattleScreenFadeStepRoutines;
 /* D_801D0F38 */
-extern StepRoutines3                   g_BattleScreenEffectModeStepRoutines;
+extern StepHandlers3                   g_BattleScreenEffectModeStepRoutines;
 /* D_801D0F44 */
-extern StepRoutines5                   g_BattleAilmentActorStepRoutines;
+extern StepHandlers5                   g_BattleAilmentActorStepRoutines;
 /* D_801D0F58 */
-extern StepRoutines5                   g_BattleAilmentModeStepRoutines;
+extern StepHandlers5                   g_BattleAilmentModeStepRoutines;
 /* D_801D0F6C */
 extern BattleFormChangeStepRoutines    g_BattleFormChangeStepRoutines;
 /* D_801D0F80 */
 extern BattlePanelModeRoutines         g_BattlePanelModeRoutines;
 /* D_801D0FA0 */
-extern StepRoutines3                   g_BattlePartyPanelStepRoutines;
+extern StepHandlers3                   g_BattlePartyPanelStepRoutines;
 /* D_801D0FAC */
-extern StepRoutines3                   g_BattleMenuRowsPanelStepRoutines;
-extern StepRoutines3                   D_801D0FB8;
-extern StepRoutines3                   D_801D0FC4;
+extern StepHandlers3                   g_BattleMenuRowsPanelStepRoutines;
+extern StepHandlers3                   D_801D0FB8;
+extern StepHandlers3                   D_801D0FC4;
 /* The panel's four state handlers; Battle_UpdateEnemyPanel copies them to the stack
  * before the indexed call. */
 /* D_801D0FD0 */
 extern Callback                        g_BattleEnemyPanelStepRoutines[4];
 /* D_801D0FE0 */
-extern StepRoutines3                   g_BattleMemberPanelStepRoutines;
+extern StepHandlers3                   g_BattleMemberPanelStepRoutines;
 /* D_801D0FEC */
 extern BattlePanelTaskStepRoutines     g_BattlePanelTaskForwarders;
 /* D_801D0FF8 */
-extern StepRoutines3                   g_BattleEventPanelStepRoutines;
+extern StepHandlers3                   g_BattleEventPanelStepRoutines;
 /* D_801D1004 */
-extern StepRoutines4                   g_BattleMessagePanelStepRoutines;
+extern StepHandlers4                   g_BattleMessagePanelStepRoutines;
 /* D_801EABB8 */
 extern Callback                        g_BattleCommandStepRoutines[];
 extern u16                             D_801EABCC[];

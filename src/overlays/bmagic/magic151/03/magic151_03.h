@@ -37,12 +37,12 @@ void               BMagic_AccessionSoloUpdate(void);
 void               BMagic_AccessionMergeUpdate(void);
 
 /* D_801EEC10 */
-extern StepRoutines5 g_BMagicAccessionSoloStepRoutines;
+extern StepHandlers5 g_BMagicAccessionSoloStepRoutines;
 /* D_801EEC24 */
-extern StepRoutines5 g_BMagicAccessionMergeStepRoutines;
+extern StepHandlers5 g_BMagicAccessionMergeStepRoutines;
 
 /* D_801EEC38 */
-extern StepRoutines6 g_BMagicAccessionSequenceStepRoutines;
+extern StepHandlers6 g_BMagicAccessionSequenceStepRoutines;
 void                 func_800A68A4(void);
 void                 func_801DE190(u8 slot);
 void                 func_801DE1B0(u8 slot);

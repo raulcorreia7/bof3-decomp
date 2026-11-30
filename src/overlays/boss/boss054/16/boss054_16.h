@@ -17,7 +17,7 @@ ASSERT_SIZE(Boss054ModeRoutines, 0x28);
 
 extern Boss054ModeRoutines D_800C1804;
 
-extern StepRoutines3 D_800C182C;
+extern StepHandlers3 D_800C182C;
 extern u8            D_800C2078[];
 extern u16           D_800C2084[];
 /* D_800C2090 */

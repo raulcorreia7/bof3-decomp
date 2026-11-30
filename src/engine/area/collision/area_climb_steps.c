@@ -3,7 +3,7 @@
 
 /* func_801B32D0 */
 MATCH void Area_ClimbMount(void) {
-    g_AreaClimbMountStepRoutines[SELF(Actor)->unk_03]();
+    g_AreaClimbMountStepHandlers[SELF(Actor)->unk_03]();
 }
 
 /* func_801B3314 */
@@ -67,7 +67,7 @@ MATCH void Area_ClimbLadder(void) {
 
 /* func_801B3540 */
 MATCH void Area_ClimbDismount(void) {
-    Callback handler = g_AreaClimbDismountStepRoutines[SELF(Actor)->unk_03];
+    Callback handler = g_AreaClimbDismountStepHandlers[SELF(Actor)->unk_03];
     handler();
 }
 

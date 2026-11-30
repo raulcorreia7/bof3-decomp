@@ -3,7 +3,7 @@
 
 /* func_801E6C84 */
 MATCH void Battle_UpdateAilmentActor(void) {
-    StepRoutines5 handlers;
+    StepHandlers5 handlers;
 
     handlers = g_BattleAilmentActorStepRoutines;
     if (g_Battle.phase.mode != BATTLE_MODE_RESULT) {
@@ -210,7 +210,7 @@ MATCH void Battle_CopyBattlerGhost(void) {
 
 /* func_801E74B8 */
 MATCH void Battle_DispatchAilmentMode(void) {
-    StepRoutines5 handlers;
+    StepHandlers5 handlers;
 
     handlers = g_BattleAilmentModeStepRoutines;
     handlers.steps[SELF(PartyMember)->header.mode]();

@@ -3,7 +3,7 @@
 
 /* func_801E5CA4 */
 MATCH void Battle_UpdateDamageNumber(void) {
-    StepRoutines5 handlers;
+    StepHandlers5 handlers;
     BattleEffect* slot;
     BattleEffect* work;
 

@@ -3,7 +3,7 @@
 
 /* func_8019F2CC */
 MATCH void Actor_ValuePopupRun(void) {
-    g_ActorValuePopupModeRoutines[SELF(Actor)->header.mode]();
+    g_ActorValuePopupModeHandlers[SELF(Actor)->header.mode]();
 }
 
 MATCH void Actor_ValuePopupStart(void) {
@@ -187,7 +187,7 @@ MATCH void func_8019F840(void) {
 
 /* func_8019F98C */
 MATCH void Actor_RunTaskMode(void) {
-    g_TaskModeRoutines[SELF(Actor)->header.mode]();
+    g_TaskModeHandlers[SELF(Actor)->header.mode]();
 }
 
 MATCH void Actor_SelectModeFromParam(void) {

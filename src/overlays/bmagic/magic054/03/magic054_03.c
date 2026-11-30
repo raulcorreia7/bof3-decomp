@@ -3,7 +3,7 @@
 
 /* func_801EEC2C */
 MATCH void BMagic_HowlingTask(void) {
-    StepRoutines4 table;
+    StepHandlers4 table;
 
     table = g_BMagicHowlingStepRoutines;
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
@@ -94,7 +94,7 @@ MATCH void BMagic_HowlingStart(void) {
 
 /* func_801EF19C */
 MATCH void BMagic_HowlingChildRun(void) {
-    StepRoutines6 handlers;
+    StepHandlers6 handlers;
 
     handlers = g_BMagicHowlingChildStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

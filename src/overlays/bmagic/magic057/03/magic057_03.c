@@ -19,7 +19,7 @@ MATCH void BMagic_BoneDanceInit(void) {
 /* Runs the task step that header.step (byte 0x02) selects from g_BMagicBoneDanceTaskStepRoutines. */
 /* func_801EED2C */
 MATCH void BMagic_BoneDanceTaskUpdate(void) {
-    StepRoutines4 table;
+    StepHandlers4 table;
 
     table = g_BMagicBoneDanceTaskStepRoutines;
     SYS_DISPATCH_TASK(table.steps, 2, g_Self);
@@ -107,7 +107,7 @@ MATCH void BMagic_BoneDanceEnd(void) {
 /* Runs the effect routine that header.mode (byte 0x01) selects from g_BMagicBoneDanceEffectModeRoutines. */
 /* func_801EF02C */
 MATCH void BMagic_BoneDanceEffectUpdate(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BMagicBoneDanceEffectModeRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -116,7 +116,7 @@ MATCH void BMagic_BoneDanceEffectUpdate(void) {
 /* Runs the bone step that header.step selects with the battle script table set, and draws the bone while its effect is in use. */
 /* func_801EF08C */
 MATCH void BMagic_BoneDanceBoneUpdate(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers  = g_BMagicBoneDanceBoneStepRoutines;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
@@ -210,7 +210,7 @@ MATCH void BMagic_BoneDanceBoneEnd(void) {
 /* Runs the shake step that header.step selects from g_BMagicBoneDanceShakeStepRoutines. */
 /* func_801EF55C */
 MATCH void BMagic_BoneDanceShakeUpdate(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BMagicBoneDanceShakeStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
@@ -296,7 +296,7 @@ MATCH void Effect_End_801EF81C(void) {
 /* Runs the ground step that header.step selects with the battle script table set, and draws it until the first bone has ended (the task's byte 0x0A is 0). */
 /* func_801EF83C */
 MATCH void BMagic_BoneDanceGroundUpdate(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers  = g_BMagicBoneDanceGroundStepRoutines;
     g_Scripts = BMAGIC_SCRIPT_TABLE;

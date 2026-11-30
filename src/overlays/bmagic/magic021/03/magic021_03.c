@@ -3,7 +3,7 @@
 
 /* func_801EEC28 */
 MATCH void BMagic_BonebreakTask(void) {
-    StepRoutines3 handlers = g_BMagicBonebreakStepRoutines;
+    StepHandlers3 handlers = g_BMagicBonebreakStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -60,7 +60,7 @@ MATCH void func_801EED30(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF020(void) {
-    StepRoutines6 handlers;
+    StepHandlers6 handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

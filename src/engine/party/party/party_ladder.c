@@ -11,7 +11,7 @@ MATCH void Party_LadderTransitRun(void) {
 /* func_801B790C */
 /* Runs the up-ladder sub-step the actor's unk_04 selects. */
 MATCH void Party_LadderUpRun(void) {
-    Callback handler = g_PartyLadderUpStepRoutines[SELF(Actor)->unk_04];
+    Callback handler = g_PartyLadderUpStepHandlers[SELF(Actor)->unk_04];
     handler();
 }
 
@@ -104,7 +104,7 @@ MATCH void Party_LadderUpExit(void) {
 /* func_801B7D00 */
 /* Runs the down-ladder sub-step the actor's unk_04 selects. */
 MATCH void Party_LadderDownRun(void) {
-    g_PartyLadderDownStepRoutines[SELF(Actor)->unk_04]();
+    g_PartyLadderDownStepHandlers[SELF(Actor)->unk_04]();
 }
 
 /* func_801B7D44 */

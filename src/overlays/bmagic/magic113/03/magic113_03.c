@@ -3,7 +3,7 @@
 
 /* func_801EEC24 */
 MATCH void BMagic_NotingUpdate(void) {
-    StepRoutines8 handlers;
+    StepHandlers8 handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicNotingStepRoutines, header.mode);
     BMAGIC_DRAW_IF_ALIVE(BMagic_NotingDrawShadow);

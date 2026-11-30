@@ -3,7 +3,7 @@
 
 /* func_801EEC18 */
 MATCH void BMagic_TyphoonTask(void) {
-    StepRoutines5 handlers;
+    StepHandlers5 handlers;
 
     handlers = g_BMagicTyphoonStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);

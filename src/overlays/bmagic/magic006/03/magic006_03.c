@@ -34,7 +34,7 @@ MATCH void BMagic_MindSwordStart(void) {
 
 /* func_801EEE48 */
 MATCH void BMagic_MindSwordBladeRun(void) {
-    StepRoutines6 handlers;
+    StepHandlers6 handlers;
 
     handlers = g_BMagicMindSwordBladeStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -296,7 +296,7 @@ MATCH void BMagic_MindSwordBladeDraw(void) {
 
 /* func_801F0064 */
 MATCH void BMagic_MindSwordSparkRun(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BMagicMindSwordSparkStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -376,7 +376,7 @@ MATCH void BMagic_MindSwordSparkDraw(void) {
 
 /* func_801F04F4 */
 MATCH void BMagic_MindSwordFlashRun(void) {
-    StepRoutines4 handlers;
+    StepHandlers4 handlers;
 
     handlers = g_BMagicMindSwordFlashStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

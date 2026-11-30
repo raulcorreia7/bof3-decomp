@@ -3,7 +3,7 @@
 
 /* func_801EEC14 */
 MATCH void BMagic_TemptationUpdate(void) {
-    ModeRoutines4 handlers = g_BMagicTemptationModeRoutines;
+    ModeHandlers4 handlers = g_BMagicTemptationModeRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

@@ -8,7 +8,7 @@
 
 /* The twelve step callbacks at D_801EEC10, copied to the stack and indexed by the work state byte. */
 
-extern StepRoutines12 D_801EEC10;
+extern StepHandlers12 D_801EEC10;
 
 /* The battle work image a party member's record begins with. */
 static inline BattleWorkImage* BMagic_MemberImage(PartyMember* member) {
@@ -16,13 +16,13 @@ static inline BattleWorkImage* BMagic_MemberImage(PartyMember* member) {
 }
 
 /* D_801EEC40 */
-extern StepRoutines4 g_BMagicWeretigerChildStepRoutines;
+extern StepHandlers4 g_BMagicWeretigerChildStepRoutines;
 /* D_801EEC50 */
-extern StepRoutines3 g_BMagicWeretigerCopyStepRoutines;
+extern StepHandlers3 g_BMagicWeretigerCopyStepRoutines;
 /* The five step handlers of func_801F009C, copied to the stack and run by header.step. */
-extern StepRoutines5 D_801EEC5C;
+extern StepHandlers5 D_801EEC5C;
 /* D_801EEC70 */
-extern StepRoutines3 g_BMagicWeretigerImageStepRoutines;
+extern StepHandlers3 g_BMagicWeretigerImageStepRoutines;
 
 /* The screen offset of the ring centre from a battler, by facing. */
 extern s8 D_801F138C[][2];

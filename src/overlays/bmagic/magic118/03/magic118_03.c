@@ -3,7 +3,7 @@
 
 /* func_801EEC18 */
 MATCH void BMagic_UpdateBurn(void) {
-    StepRoutines5 handlers;
+    StepHandlers5 handlers;
 
     handlers = g_BMagicBurnStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);

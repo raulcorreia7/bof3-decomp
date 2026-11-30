@@ -89,21 +89,21 @@ MATCH void UI_PanelResetTasks(void) {
     g_UIPanelMode = 0;
 }
 
-/* Dispatches through a stack copy of the three-entry g_UIMessagePanelModeRoutines table, using the menu panel task's byte at +2. */
+/* Dispatches through a stack copy of the three-entry g_UIMessagePanelModeHandlers table, using the menu panel task's byte at +2. */
 /* func_80158F80 */
 MATCH void UI_MessageUpdatePanel(void) {
-    struct ModeRoutines3 table;
+    struct ModeHandlers3 table;
 
-    table = g_UIMessagePanelModeRoutines;
+    table = g_UIMessagePanelModeHandlers;
     table.modes[g_UIPanelCurrent->mode]();
 }
 
 /* Dispatches through a stack copy of the five-entry table using the menu panel task's state byte at +3. */
 /* func_80158FE0 */
 MATCH void UI_MessageUpdateWindow(void) {
-    struct StepRoutines5 table;
+    struct StepHandlers5 table;
 
-    table = g_UIMessageWindowStepRoutines;
+    table = g_UIMessageWindowStepHandlers;
     table.steps[g_UIPanelCurrent->state]();
 }
 
@@ -307,9 +307,9 @@ MATCH void UI_PanelClose(void) {
 /* Dispatches through a stack copy of the five-entry table using the menu panel task's state byte at +3. */
 /* func_801598F4 */
 MATCH void UI_MessageUpdateChoicePanel(void) {
-    struct StepRoutines5 table;
+    struct StepHandlers5 table;
 
-    table = g_UIMessageChoiceStepRoutines;
+    table = g_UIMessageChoiceStepHandlers;
     table.steps[g_UIPanelCurrent->state]();
 }
 
@@ -336,9 +336,9 @@ MATCH void UI_MessageReleasePanel(void) {
 /* Dispatches through a stack copy of the five-entry table using the menu panel task's state byte at +3. */
 /* func_80159A20 */
 MATCH void UI_MessageUpdatePresetPanel(void) {
-    struct StepRoutines5 table;
+    struct StepHandlers5 table;
 
-    table = g_UIMessagePresetStepRoutines;
+    table = g_UIMessagePresetStepHandlers;
     table.steps[g_UIPanelCurrent->state]();
 }
 

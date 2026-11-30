@@ -35,7 +35,7 @@ MATCH void BMagic_DispatchEffectModeAt1(void) {
 }
 
 MATCH void func_801EF754(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
     u8            radius;
 
     handlers = D_801EEC1C;

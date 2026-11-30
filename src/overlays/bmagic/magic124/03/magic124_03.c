@@ -3,7 +3,7 @@
 
 /* func_801EEC14 */
 MATCH void BMagic_ThundrBreathTask(void) {
-    StepRoutines4 handlers;
+    StepHandlers4 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     s32           tpage;

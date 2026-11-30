@@ -19,7 +19,7 @@ extern BattleEffect D_801EFA14[];
 u32 func_800AF720(s32 start, s32 end, s32 value);
 
 /* D_801EEC04 */
-extern StepRoutines4 g_BMagicMagmaBreathStepRoutines;
+extern StepHandlers4 g_BMagicMagmaBreathStepRoutines;
 extern u8            D_801EF9E8[];
 extern MagicModule   g_BMagicModule;
 

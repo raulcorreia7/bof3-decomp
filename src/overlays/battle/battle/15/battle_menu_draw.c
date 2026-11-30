@@ -19,7 +19,7 @@ MATCH void func_800B0118(void) {
 
 /* func_800B0180 */
 MATCH void Battle_RunChoicePanelMode(void) {
-    ModeRoutines5 handlers;
+    ModeHandlers5 handlers;
 
     handlers = g_BattleChoicePanelModeRoutines;
     handlers.modes[g_UIPanelCurrent->mode]();
@@ -27,7 +27,7 @@ MATCH void Battle_RunChoicePanelMode(void) {
 
 /* func_800B01F0 */
 MATCH void Battle_RunApPanelStep(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BattleApPanelStepRoutines;
     handlers.steps[g_UIPanelCurrent->state]();
@@ -185,7 +185,7 @@ MATCH void Battle_DrawPanelFrame(s16 x, s16 y, u8 width, u8 height) {
 
 /* func_800B09CC */
 MATCH void Battle_RunChoiceBoxesStep(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BattleChoiceBoxesStepRoutines;
     handlers.steps[g_UIPanelCurrent->state]();
@@ -254,7 +254,7 @@ MATCH void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y) {
 
 /* func_800B0CE4 */
 MATCH void Battle_RunGeneListStep(void) {
-    StepRoutines5 handlers;
+    StepHandlers5 handlers;
 
     handlers = g_BattleGeneListStepRoutines;
     handlers.steps[g_UIPanelCurrent->state]();
@@ -374,7 +374,7 @@ MATCH void Battle_DrawGeneList(void) {
 
 /* func_800B138C */
 MATCH void Battle_RunCommandListStep(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BattleCommandListStepRoutines;
     handlers.steps[g_UIPanelCurrent->state]();
@@ -412,7 +412,7 @@ MATCH void Battle_CommandListSlideOut(void) {
 
 /* func_800B155C */
 MATCH void Battle_RunCommandGridStep(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BattleCommandGridStepRoutines;
     handlers.steps[g_UIPanelCurrent->state]();

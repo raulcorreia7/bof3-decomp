@@ -3,7 +3,7 @@
 
 /* func_801EEC14 */
 MATCH void BMagic_MagmaBreathTask(void) {
-    StepRoutines4 handlers = g_BMagicMagmaBreathStepRoutines;
+    StepHandlers4 handlers = g_BMagicMagmaBreathStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

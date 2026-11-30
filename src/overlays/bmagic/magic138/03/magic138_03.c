@@ -80,7 +80,7 @@ MATCH void BMagic_MainCannonEnd(void) {
 
 /* func_801EEFA4 */
 MATCH void BMagic_MainCannonShellRun(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers  = g_BMagicMainCannonShellStepRoutines;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
@@ -178,7 +178,7 @@ MATCH void Effect_End(void) {
 
 /* func_801EF52C */
 MATCH void BMagic_MainCannonBlastRun(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers  = g_BMagicMainCannonBlastStepRoutines;
     g_Scripts = BATTLE_SCRIPT_TABLE;

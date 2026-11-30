@@ -3,7 +3,7 @@
 
 /* func_801EEC24 */
 MATCH void BMagic_ChillTask(void) {
-    StepRoutines5 handlers;
+    StepHandlers5 handlers;
 
     handlers = g_BMagicChillStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -310,7 +310,7 @@ MATCH void BMagic_DispatchEffectStepAt12(void) {
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
 
 MATCH void func_801F038C(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = D_801EEC18;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);

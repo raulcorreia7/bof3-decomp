@@ -1,7 +1,7 @@
 /* Runs the step that header.step of the current sparkle selects. */
 /* func_801EF380 (magic070), func_801EF380 (magic071), func_801EF380 (magic072) */
 MATCH void Effect_SparkleStep(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
     u8            radius;
 
     handlers = g_BMagicSparkleStepRoutines;

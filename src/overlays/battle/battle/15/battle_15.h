@@ -271,27 +271,27 @@ ASSERT_SIZE(BattleTemplateStats, 0x78);
  * the retail `lui`/`sw` pairs; the address is an `alias:true` row of the image's table in config/symbols/<image>.toml. */
 extern u32 g_BattleWorkCell;
 
-extern StepRoutines3         D_80096994;
-extern StepRoutines3         D_800969A0;
-extern StepRoutines3         D_800969AC;
+extern StepHandlers3         D_80096994;
+extern StepHandlers3         D_800969A0;
+extern StepHandlers3         D_800969AC;
 /* D_800969B8 */
-extern StepRoutines3         g_BattleCommandGridIconStepRoutines;
+extern StepHandlers3         g_BattleCommandGridIconStepRoutines;
 /* D_800969E4 */
-extern ModeRoutines5         g_BattleChoicePanelModeRoutines;
+extern ModeHandlers5         g_BattleChoicePanelModeRoutines;
 /* D_800969F8 */
-extern StepRoutines3         g_BattleApPanelStepRoutines;
+extern StepHandlers3         g_BattleApPanelStepRoutines;
 extern volatile u8           D_80096A04[4];
 /* D_80096A08 */
-extern StepRoutines3         g_BattleChoiceBoxesStepRoutines;
+extern StepHandlers3         g_BattleChoiceBoxesStepRoutines;
 /* D_80096A14 */
-extern StepRoutines5         g_BattleGeneListStepRoutines;
+extern StepHandlers5         g_BattleGeneListStepRoutines;
 /* Main-executable battle state consumed by target-local lifts. */
 extern char                  D_80096A28[];
 extern char                  D_80096A2C[];
 /* D_80096A34 */
-extern StepRoutines3         g_BattleCommandListStepRoutines;
+extern StepHandlers3         g_BattleCommandListStepRoutines;
 /* D_80096A40 */
-extern StepRoutines3         g_BattleCommandGridStepRoutines;
+extern StepHandlers3         g_BattleCommandGridStepRoutines;
 extern char                  D_80096A54[];
 extern Callback              func_800B43B8[];
 /* D_800B43D4 */
@@ -1257,8 +1257,8 @@ static inline s32 BattleCompareStatusByte(s32 battler_index, s32 compare_value, 
 }
 
 /* Run the handler the spad step byte selects out of the caller's table. */
-static inline void Battle_DispatchEffect(StepRoutines3* table) {
-    StepRoutines3 handlers;
+static inline void Battle_DispatchEffect(StepHandlers3* table) {
+    StepHandlers3 handlers;
     PartyMember*  work;
 
     handlers  = *table;
@@ -1367,10 +1367,10 @@ static inline void BattleSetSelectionFlag(u32 flag) {
 
 /* Run the handler quad at offset with the spad step. */
 static inline void BattleRunHandlerQuad(s32 offset) {
-    ModeRoutines4 handlers;
+    ModeHandlers4 handlers;
     PartyMember*  work;
 
-    handlers = *(ModeRoutines4*)((Callback*)&g_BattleCommandGridIconStepRoutines + offset);
+    handlers = *(ModeHandlers4*)((Callback*)&g_BattleCommandGridIconStepRoutines + offset);
     handlers.modes[SELF(PartyMember)->header.mode]();
     work = SELF(PartyMember);
     if ((work->header.flags != 0u) && (work->header.mode != 0u)) {

@@ -363,12 +363,12 @@ extern u8                  D_8018E268[];
 extern char                D_80195858[]; /* 0x80195858 */
 extern char                D_80195860[]; /* 0x80195860 */
 /* D_80195ED4 */
-extern StepRoutines5       g_AreaActionStepRoutines; /* 0x80195ED4 */
+extern StepHandlers5       g_AreaActionStepHandlers; /* 0x80195ED4 */
 extern char                D_80195F0C[];             /* 0x80195F0C */
 /* D_80195F10 */
-extern StepRoutines5       g_AreaActionAltStepRoutines; /* 0x80195F10 */
+extern StepHandlers5       g_AreaActionAltStepHandlers; /* 0x80195F10 */
 /* D_80195F44 */
-extern StepRoutines6       g_AreaActionFadeStepRoutines; /* 0x80195F44 */
+extern StepHandlers6       g_AreaActionFadeStepHandlers; /* 0x80195F44 */
 extern char                D_80195F90[];
 /* The format that prints an ability row's cost. */
 /* D_80195F98 */
