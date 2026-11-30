@@ -192,5 +192,24 @@ s32 PlChar_ProbeCellSpawn(s16 x, s16 y);
         return 0;                                                                                                            \
     }
 
+extern Callback g_PlCharRyuRouteModeStepHandlers[];
+extern Callback g_PlCharWalkProbeModeHandlers[];
+extern Callback g_PlCharNinaRouteModeHandlers[];
+extern Callback g_PlCharSpawnedActorTurnModeHandlers[];
+extern Callback g_PlCharGarrRouteModeHandlers[];
+extern Callback g_PlCharGarrFieldTaskModeHandlers[];
+extern Callback g_PlCharRouteModeHandlers[];
+extern Callback g_PlCharCharacterModeHandlers[];
+extern Callback g_PlCharMomoRouteModeHandlers[];
+extern Callback g_PlCharLinkSlotModeHandlers[];
+extern Callback g_PlCharPecoRouteModeHandlers[];
+extern Callback g_PlCharPersonalActionModeHandlers[];
+extern Callback g_PlCharPersonalActionSubModeHandlers[];
+extern Callback g_PlCharFacingTurnSubModeHandlers[];
+extern Callback g_PlCharReiRouteModeHandlers[];
+extern Callback g_PlCharRyuAdultRouteModeHandlers[];
+extern Callback g_PlCharNinaAdultRouteModeHandlers[];
+
 /* The retail caller passes the cue word unmasked (the delay slot holds the add, not a zero-extend), so this unit sees the resident dispatcher's argument as a full word. */
+
 #endif
