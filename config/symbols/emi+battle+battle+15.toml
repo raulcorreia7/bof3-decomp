@@ -504,6 +504,7 @@ s_BattlePanelEquipLabel = { addr = 0x800B6F40, source = "Label for the equip ent
 s_BattleEquipment = { addr = 0x800B6F50, source = "The six equipment item ids of the battle panel character: weapon, shield, helmet, armor and two accessories." }
 g_MenuEquipChoiceIds = { addr = 0x800B6F70, source = "the item ids of the equip list: the inventory rows the party member can equip in the chosen slot, then zeros" }
 g_MenuEquipChoiceCounts = { addr = 0x800B6FF0, source = "the held counts of the g_MenuEquipChoiceIds rows" }
+g_BattleBossModule = { addr = 0x800C19A8, source = "start of the boss image an archive loads; selection rows call entries at offsets into it." }
 g_BattleEnemyEvents = { addr = 0x800E407C, source = "The event packets of each enemy type record of the encounter block, one 0x88-byte record per type; Battle_TriggerEnemyEvents walks them." }
 D_801454F4 = { addr = 0x801454F4, source = "Group index of each battle selection row, 3 bytes per row, row number D_8014857A." }
 D_80145F04 = { addr = 0x80145F04, source = "The battle panel records, stride 0x140, one per party slot: Battle_RescaleStats and the battle overlays read a member's stats, name and command state from a row." }

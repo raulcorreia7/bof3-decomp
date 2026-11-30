@@ -370,9 +370,10 @@ extern u8              D_800B50E4[];
 extern u16             D_800B50EC[][7];
 /* D_800B5108 */
 extern Callback        g_BattleLoadScriptedEncounterHandlers[];
-/* The entry `offset` bytes into the effect module an archive loads at 0x801EEC00, or the boss image at 0x800C19A8. */
+/* The entry `offset` bytes into the effect module an archive loads at 0x801EEC00, or in the boss image g_BattleBossModule. */
 #define BATTLE_EFFECT_ENTRY(offset) ((Callback)(0x801EEC00 + (offset)))
-#define BATTLE_BOSS_ENTRY(offset)   ((Callback)(0x800C19A8 + (offset)))
+extern u8 g_BattleBossModule[];
+#define BATTLE_BOSS_ENTRY(offset) ((Callback)(g_BattleBossModule + (offset)))
 /* D_800B65F8 */
 extern BattleSelection       g_BattleSelections[];
 extern BattleSelectionAction D_800B65FC[];
