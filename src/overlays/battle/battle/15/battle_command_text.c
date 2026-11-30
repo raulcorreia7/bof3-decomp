@@ -733,30 +733,67 @@ static u8    s_gap_800B6D81_2             = 0x80;
  * ending in a 0xFF glyph. func_800B2C90 picks the flag variants by
  * task->v.abilities.tabs. */
 /* D_800B6D84 */
-u8        s_BattleAbilityLine1Run[12]      = {0x00, 0x00, 0x0B, 0x01, 0x00, 0x14, 0x02, 0x00, 0x0C, 0x00, 0x00, 0xFF};
+SpriteRunPart s_BattleAbilityLine1Run[4] = {
+    {0, 0, 11},
+    {1, 0, 20},
+    {2, 0, 12},
+    {0, 0, SPRITE_RUN_END},
+};
 /* D_800B6D90 */
-u8        s_BattleAbilityLine2Run[12]      = {0x0F, 0x00, 0x09, 0x11, 0x00, 0x0A, 0x12, 0x00, 0x15, 0x00, 0x00, 0xFF};
+SpriteRunPart s_BattleAbilityLine2Run[4] = {
+    {15, 0, 9},
+    {17, 0, 10},
+    {18, 0, 21},
+    {0, 0, SPRITE_RUN_END},
+};
 /* D_800B6D9C */
-u8        s_BattleAbilityLine1FlagRun[12]  = {0x00, 0x00, 0x0B, 0x01, 0x00, 0x2D, 0x02, 0x00, 0x0C, 0x00, 0x00, 0xFF};
+SpriteRunPart s_BattleAbilityLine1FlagRun[4] = {
+    {0, 0, 11},
+    {1, 0, 45},
+    {2, 0, 12},
+    {0, 0, SPRITE_RUN_END},
+};
 /* D_800B6DA8 */
-u8        s_BattleAbilityLine2FlagRun[12]  = {0x0F, 0x00, 0x09, 0x11, 0x00, 0x0A, 0x12, 0x00, 0x2E, 0x00, 0x00, 0xFF};
-static u8 s_BattleAbilityLine3Run[12]      = {0x0F, 0x00, 0x09, 0x11, 0x00, 0x0A, 0x12, 0x00, 0x1F, 0x00, 0x00, 0xFF};
-static u8 s_BattleAbilityLine3FlagRun[12]  = {0x0F, 0x00, 0x09, 0x11, 0x00, 0x0A, 0x12, 0x00, 0x2F, 0x00, 0x00, 0xFF};
+SpriteRunPart s_BattleAbilityLine2FlagRun[4] = {
+    {15, 0, 9},
+    {17, 0, 10},
+    {18, 0, 46},
+    {0, 0, SPRITE_RUN_END},
+};
+static SpriteRunPart s_BattleAbilityLine3Run[4] = {
+    {15, 0, 9},
+    {17, 0, 10},
+    {18, 0, 31},
+    {0, 0, SPRITE_RUN_END},
+};
+static SpriteRunPart s_BattleAbilityLine3FlagRun[4] = {
+    {15, 0, 9},
+    {17, 0, 10},
+    {18, 0, 47},
+    {0, 0, SPRITE_RUN_END},
+};
 /* Panel-slot glyph runs for the selected (1) and unselected (0) slot labels. */
 /* D_800B6DCC */
-u8        s_BattlePanelSelectedMarker[6]   = {0x00, 0x00, 0x31, 0x00, 0x00, 0xFF};
-static u8 s_gap_800B6DD2_0                 = 0x00;
-static u8 s_gap_800B6DD2_1                 = 0x00;
+SpriteRunPart s_BattlePanelSelectedMarker[2] = {
+    {0, 0, 49},
+    {0, 0, SPRITE_RUN_END},
+};
+static u8     s_gap_800B6DD2_0                 = 0x00;
+static u8     s_gap_800B6DD2_1                 = 0x00;
 /* D_800B6DD4 */
-u8        s_BattlePanelUnselectedMarker[6] = {0x00, 0x00, 0x30, 0x00, 0x00, 0xFF};
-static u8 s_gap_800B6DDA_0                 = 0x00;
-static u8 s_gap_800B6DDA_1                 = 0x00;
+SpriteRunPart s_BattlePanelUnselectedMarker[2] = {
+    {0, 0, 48},
+    {0, 0, SPRITE_RUN_END},
+};
+static u8     s_gap_800B6DDA_0          = 0x00;
+static u8     s_gap_800B6DDA_1          = 0x00;
 /* Panel value glyph run passed to UI_SpriteDrawRun by Battle_DrawEquipCompareWindow. */
 /* D_800B6DDC */
-u8        s_BattlePanelValueRun[42]        = {0x00, 0x00, 0x0B, 0x01, 0x00, 0x0C, 0x04, 0x00, 0x01, 0x05, 0x00, 0x01, 0x06, 0x00, 0x01, 0x07, 0x00, 0x01, 0x08, 0x00, 0x01,
-                                              0x09, 0x00, 0x01, 0x0A, 0x00, 0x01, 0x0B, 0x00, 0x01, 0x0C, 0x00, 0x09, 0x0E, 0x00, 0x0A, 0x0F, 0x00, 0x03, 0x00, 0x00, 0xFF};
-static u8 s_gap_800B6E06_0                 = 0x00;
-static u8 s_gap_800B6E06_1                 = 0x00;
+SpriteRunPart s_BattlePanelValueRun[14] = {
+    {0, 0, 11}, {1, 0, 12}, {4, 0, 1}, {5, 0, 1}, {6, 0, 1}, {7, 0, 1}, {8, 0, 1}, {9, 0, 1}, {10, 0, 1}, {11, 0, 1}, {12, 0, 9}, {14, 0, 10}, {15, 0, 3}, {0, 0, SPRITE_RUN_END},
+};
+static u8 s_gap_800B6E06_0             = 0x00;
+static u8 s_gap_800B6E06_1             = 0x00;
 Callback  g_BattlePanelModeHandlers[6] = {UI_CursorDrawPanel, Battle_DrawInventoryPanel, Battle_RunAbilityListPanel, Battle_RunEquipComparePanel, Battle_RunEquipChoicePanel, Battle_RunUseEquipPanel};
 Callback  g_BattleInventoryPanelStepHandlers[5]    = {Battle_DoNothing_800B20CC, Battle_PanelSlideLeft, Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle, Battle_PanelSlideOutOption};
 Callback  g_BattleAbilityListPanelStepHandlers[3]  = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutOption_800B22AC, Battle_AbilityListPanelSlideIn};
