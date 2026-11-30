@@ -16,13 +16,13 @@ extern Callback g_BossStepRoutines[];
 extern Callback g_BossEnemyScriptModeRoutines[];
 /* D_800C2000 */
 extern Callback g_BossModeEnemy2Routines[];
-extern Callback D_800C2030[];
-extern Callback D_800C2048[];
-extern Callback D_800C2054[];
-extern Callback D_800C2084[];
+/* D_800C2030 */
 extern Callback g_BossEnemy2StepRoutines[];
+/* D_800C2048 */
 extern Callback g_BossEnemyScriptEnemy2ModeRoutines[];
+/* D_800C2054 */
 extern Callback g_BossEnemy3ModeRoutines[];
+/* D_800C2084 */
 extern Callback g_BossEnemyScriptEnemy3ModeRoutines[];
 /* D_801EB630 */
 

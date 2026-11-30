@@ -7,7 +7,8 @@
 #include "overlays/area/worlds/world02.h"
 
 extern u8  D_801F407C[];
-extern u8  D_801F4084[];
+/* D_801F4084 */
+extern u8  g_AreaModeRoutines[];
 extern u16 D_801F4F5C[];
 extern u8  D_801F4F68[];
 

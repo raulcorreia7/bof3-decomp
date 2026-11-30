@@ -962,7 +962,7 @@ MATCH void Area_StartGeneFoundEvent(void) {
 
 /* func_801F59DC */
 MATCH void UI_MessageAnswerSet(void) {
-    g_UIMessageRequest = D_801F6B1C[g_UIMessageChoice];
+    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
 /* func_801F5A08 */

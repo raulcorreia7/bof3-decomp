@@ -21,4 +21,5 @@ BMagic_MolassesDrawFan = { addr = 0x801EF68C, type = "func", source = "Molasses 
 Effect_CountDownTimerStep = { addr = 0x801EF990, type = "func", source = "Counts the effect timer (byte 0x09) down and advances header.step (byte 0x02) at zero in magic088 (Molasses, Tarbaby, Slow…)." }
 Effect_CountUpAndStepAt32 = { addr = 0x801EF9DC, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 32 in magic088 (Molasses, Tarbaby, Slow…)." }
 BMagic_MolassesDrawWave = { addr = 0x801EFB34, type = "func", source = "Molasses effect routine: draw wave. Role read from the body, with the port's routine at the same address as evidence." }
+g_BMagicMolassesDrawWaveStepRoutines = { addr = 0x801EFFE0, source = "routine table dispatched by BMagic_MolassesDrawWave (Step byte)" }
 g_BMagicEffectModeRoutines = { addr = 0x801F0028, source = "Handlers of magic088 (Molasses, Tarbaby, Slow…), run by header.mode (byte 0x01)." }

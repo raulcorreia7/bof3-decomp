@@ -6,7 +6,7 @@
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C90 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F5434, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2CD4(void) {

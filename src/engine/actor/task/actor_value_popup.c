@@ -3,7 +3,7 @@
 
 /* func_8019F2CC */
 MATCH void Actor_ValuePopupRun(void) {
-    D_801C81CC[SELF(Actor)->header.mode]();
+    g_ActorValuePopupModeRoutines[SELF(Actor)->header.mode]();
 }
 
 MATCH void func_8019F310(void) {

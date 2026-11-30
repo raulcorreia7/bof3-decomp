@@ -359,7 +359,7 @@ MATCH void* Area_FindFreeSpark(void) {
 
 /* func_801F3BF4 */
 MATCH void Area_AnswerPickMessageScript(void) {
-    g_UIMessageRequest = D_801F4494[g_UIMessageChoice];
+    g_UIMessageRequest = g_AreaAnswerScriptMessages[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
             g_ScriptVars[0] = 1;

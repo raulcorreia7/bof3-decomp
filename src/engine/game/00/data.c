@@ -334,9 +334,9 @@ Callback D_801C81B0[2] = {func_8019E7C4, func_8019E884};
 
 Callback D_801C81B8[2] = {func_8019E95C, func_8019EA60};
 
-Callback D_801C81C0[3] = {func_8019EB38, func_8019EC20, func_8019ED40};
+Callback g_ActorFacingProbeModeRoutines[3] = {func_8019EB38, func_8019EC20, func_8019ED40};
 
-Callback D_801C81CC[4] = {func_8019F310, func_8019F384, func_8019F430, func_8019F4F8};
+Callback g_ActorValuePopupModeRoutines[4] = {func_8019F310, func_8019F384, func_8019F430, func_8019F4F8};
 
 Callback g_TaskModeRoutines[105] = {
     func_8019F9D0,           func_801F7D04,           WorldMap_DrawClouds,     WorldMap_DrawClouds,     func_801F3120,           func_801F4CDC,           (Callback)func_801F2C04,
@@ -393,9 +393,9 @@ u16 g_ActorFacingAngles[8] = {
     0x0600, 0x0800, 0x0A00, 0x0C00, 0x0E00, 0x0000, 0x0200, 0x0400,
 };
 
-Callback D_801C8434[2] = {Game_FadeStartWhite, func_801A3648};
+Callback g_GameFadeWhiteStepRoutines[2] = {Game_FadeStartWhite, func_801A3648};
 
-Callback D_801C843C[2] = {Game_FadeStartBlack, func_801A386C};
+Callback g_GameFadeBlackStepRoutines[2] = {Game_FadeStartBlack, func_801A386C};
 
 u8 s_ScriptOpcodeLengths[16] = {0x11, 0x10, 0x13, 0x12, 0x11, 0x12, 0x10, 0x11, 0x0C, 0x0D, 0x0E, 0x0E, 0x02, 0x04, 0x07, 0x00};
 

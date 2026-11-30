@@ -44,7 +44,8 @@ ASSERT_SIZE(AreaSparkSlot, 0x60);
 
 extern WorldPos       D_80146954;
 extern u8             D_801F3DAC[];
-extern u16            D_801F4494[];
+/* D_801F4494 */
+extern u16            g_AreaAnswerScriptMessages[];
 extern u16            D_801F4498[];
 extern u16            D_801F449C[];
 extern AreaRing*      D_801F44A0;

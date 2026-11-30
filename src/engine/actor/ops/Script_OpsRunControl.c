@@ -37,7 +37,7 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             state->direction = SELF(Actor)->direction;
             Script_DispatchSelector(SCRIPT_ARG8(target_bytes, state, 1));
             state->message_id = SCRIPT_ARG8(target_bytes, state, 2);
-            Actor_StartMessage((u8*)state);
+            Actor_StartMessage(state);
             state->flags  = ((state->flags & ~ACTOR_INTERACTION_SCRIPT_REQUEST) | ACTOR_INTERACTION_SCRIPT_PENDING);
             state->cursor = (state->cursor + 2);
             return ACTOR_SCRIPT_NO_FACING;
@@ -53,7 +53,7 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             next_cursor_e0e3  = state->cursor + 1;
             state->cursor     = next_cursor_e0e3;
             state->message_id = *(target_bytes + (next_cursor_e0e3 & HALF_MASK));
-            Actor_StartMessage((u8*)state);
+            Actor_StartMessage(state);
             state_flags   = state->flags;
             updated_flags = state_flags & ~ACTOR_INTERACTION_SCRIPT_REQUEST;
             state->flags  = updated_flags;

@@ -12,7 +12,8 @@
 #define BMAGIC_SKILL_STRIKE_FOLLOW_UP_NONE      0xFF
 #define BMAGIC_SKILL_STRIKE_FOLLOW_UP_MIND_FLAY 7
 
-extern u8            D_800B6BF0[];
+/* D_800B6BF0 */
+extern u8            g_BMagicSkillStrikeSpawnFollowUpStepRoutines[];
 extern StepRoutines4 D_801EEC04;
 
 extern StepRoutines3 D_801EEC14;

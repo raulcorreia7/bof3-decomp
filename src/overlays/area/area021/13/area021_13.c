@@ -26,7 +26,7 @@ MATCH void Area_AnswerPayZenny(void) {
 
 /* func_801F2C6C */
 MATCH void UI_MessageAnswerSet(void) {
-    g_UIMessageRequest = D_801F33B4[g_UIMessageChoice];
+    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
 MATCH void func_801F2C98(void) {

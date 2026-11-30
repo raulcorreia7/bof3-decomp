@@ -6,7 +6,8 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u8          D_801F58DC[];
+/* D_801F58DC */
+extern u8          g_AreaModeRoutines[];
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey D_801F5900[7];
 extern u8          D_801F591C[];

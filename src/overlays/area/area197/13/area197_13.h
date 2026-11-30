@@ -7,7 +7,8 @@
 #include "overlays/area/worlds/world04.h"
 #include "area/effects.h"
 /* The state handler banks the step dispatchers index. */
-extern u8       D_801F431C[];
+/* D_801F431C */
+extern u8       g_AreaChimeraShardsModeRoutines[];
 /* D_801F4368 */
 extern Callback g_AreaChimeraFloorRoutines[];
 

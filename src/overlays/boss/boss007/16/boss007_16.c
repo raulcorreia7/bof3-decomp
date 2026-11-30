@@ -45,7 +45,7 @@ MATCH void func_800C1950(void) {
 
 /* func_800C19B4 */
 MATCH void Boss_EnemyScriptModeEnemy2(s32 mode) {
-    D_800C1E0C[(u8)mode]();
+    g_BossEnemyScriptEnemy2ModeRoutines[(u8)mode]();
 }
 
 /* func_800C19EC */

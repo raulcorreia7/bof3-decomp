@@ -5,7 +5,7 @@
 static const Callback s_SpinEffectModeRoutines[4];
 static const s32      D_801F33FC[4];
 static const s32      D_801F340C[4];
-static u16            D_801F4CDC[2];
+static u16            g_AreaAnswerScriptMessages[2];
 static u8             D_801F4CE0[4];
 
 /* func_801F2C04 */
@@ -128,7 +128,7 @@ MATCH void Area_AnswerPickMessageScript(void) {
     s8 state;
 
     state              = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F4CDC[state];
+    g_UIMessageRequest = g_AreaAnswerScriptMessages[state];
     switch (state) {
         case 0:
             g_ScriptVars[0] = 0xBE;
@@ -455,5 +455,5 @@ u8 D_801F341C[6336] = {
 };
 
 /* Request codes for state 0/1, and the party-order byte table. */
-static u16 D_801F4CDC[2] = {0x0031, 0xFFFF};
-static u8  D_801F4CE0[4] = {0x1C, 0x00, 0x00, 0x1C};
+static u16 g_AreaAnswerScriptMessages[2] = {0x0031, 0xFFFF};
+static u8  D_801F4CE0[4]                 = {0x1C, 0x00, 0x00, 0x1C};

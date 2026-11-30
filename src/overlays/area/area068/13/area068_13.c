@@ -56,7 +56,7 @@ MATCH void func_801F2D88(void) {
 
 /* func_801F2DA4 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F4004, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 /* func_801F2DE8 */
@@ -355,7 +355,7 @@ MATCH void Area_AnswerPickMessageScript(void) {
     s8 state;
 
     state              = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F4D64[state];
+    g_UIMessageRequest = g_AreaAnswerScriptMessages[state];
     switch (state) {
         case 0:
             g_ScriptVars[0] = 0x14;

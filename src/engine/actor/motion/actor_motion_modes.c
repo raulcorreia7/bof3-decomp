@@ -274,7 +274,7 @@ MATCH void Actor_RunRoute(void* entity) {
             sub = rec + 0x74;
         } while (0); /* FAKE: the block holds the pointer setup. */
         if (mode != 0) {
-            sel = Script_Run((ScriptState*)sub, (*(s32**)((u8*)g_AreaLoads[g_GameAreaId] + 0x10))[rec[0x77]]);
+            sel = Script_Run((ScriptState*)sub, (ScriptStream)(*(s32**)((u8*)g_AreaLoads[g_GameAreaId] + 0x10))[rec[0x77]]);
             if (rec[0x75] != 0) {
                 Actor_StartRouteWait(sub);
             }
@@ -325,7 +325,7 @@ MATCH void Actor_RunRoute(void* entity) {
         }
         SELF(Actor)->unk_0A = (0x10 / rate);
         rec[0x7B]--;
-        Area_MoveActorRoute(rec + 0x74, SELF(Actor)->direction & 0x7);
+        Area_MoveActorRoute((ScriptState*)(rec + 0x74), SELF(Actor)->direction & 0x7);
         SELF(Actor)->direction |= 8;
         rec[0x74] |= ACTOR_INTERACTION_MOVING;
     }
@@ -335,7 +335,7 @@ only_update:
 }
 
 /* func_801A17A0 */
-MATCH s32 Actor_StartMessage(u8* entry_record) {
+MATCH s32 Actor_StartMessage(ScriptState* entry_record) {
     u16    flags;
     u8*    entry;
     s32*   list;
@@ -343,8 +343,8 @@ MATCH s32 Actor_StartMessage(u8* entry_record) {
     s32    result;
     Actor* work;
 
-    flags = FIELD(u16, entry_record, 0x8u);
-    entry_record[0] &= 0xEF;
+    flags = entry_record->message_id;
+    entry_record->flags &= ~ACTOR_INTERACTION_SCRIPT_REQUEST;
     if (flags == 0xFFFF) {
         return 0;
     }
@@ -352,11 +352,11 @@ MATCH s32 Actor_StartMessage(u8* entry_record) {
         entry = g_AreaLoads[g_GameAreaId];
         list  = FIELD(s32*, entry, 0x4u);
         Area_RunSetupRecords((u8*)list[flags & 0xFFF]);
-        if (FIELD(u16, entry_record, 0x8u) & 0x8000) {
+        if ((u16)entry_record->message_id & 0x8000) {
             goto stored;
         }
     }
-    mode = FIELD(u16, entry_record, 0x8u);
+    mode = entry_record->message_id;
     if ((mode & 0x2000) == 0) {
         UI_MessageStartArea((s16)mode);
     } else {
@@ -364,10 +364,10 @@ MATCH s32 Actor_StartMessage(u8* entry_record) {
     }
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
 stored:
-    work                           = SELF(Actor);
-    FIELD(u16, entry_record, 0x8u) = flags;
+    work                     = SELF(Actor);
+    entry_record->message_id = flags;
     if (work->option_flags & ACTOR_OPT_NO_SCRIPT_START) {
-        entry_record[0] &= 0xDF;
+        entry_record->flags &= ~ACTOR_INTERACTION_SCRIPT_PENDING;
         result = 1;
     } else {
         result = 1;

@@ -18,7 +18,7 @@ MATCH s32 Area_AnswerPickScript(void) {
 
 /* func_801F2C44 */
 MATCH void Area_AnswerPickMessageScript(void) {
-    g_UIMessageRequest = D_801F37FC[g_UIMessageChoice];
+    g_UIMessageRequest = g_AreaAnswerScriptMessages[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
             g_ScriptVars[0] = 3;

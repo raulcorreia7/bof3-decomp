@@ -5,8 +5,10 @@
 
 #include "overlays/boss/boss.h"
 
-extern u8       D_800C19A8[];
-extern u16      D_800C19B4[];
+/* D_800C19A8 */
+extern u8       g_BossEnemyScript[];
+/* D_800C19B4 */
+extern u16      g_BossEnemyActions[];
 /* D_800C19BC */
 extern Callback g_BossModeRoutines[];
 /* D_800C19EC */

@@ -268,7 +268,7 @@ MATCH void func_801F3D18(s32 column) {
 
 /* func_801F3D90 */
 MATCH void UI_MessageAnswerSet(void) {
-    g_UIMessageRequest = D_801F56C4[g_UIMessageChoice];
+    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
 MATCH void func_801F3DBC(void) {

@@ -7,7 +7,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801D0C04 */
 MATCH void Scene_Scenario15GlowRun(void) {
-    D_801D1B1C[SELF(Actor)->header.mode]();
+    g_SceneEntityDispatch[SELF(Actor)->header.mode]();
     if (SELF(Actor)->header.mode != 0) {
         Scene_Scenario15GlowDraw(&SELF(Actor)->pos, (s16)SELF(Actor)->vel.x, 7);
     }

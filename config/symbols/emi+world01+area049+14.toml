@@ -17,3 +17,4 @@ Area_ResetCameraOffsetY_801F3750 = { addr = 0x801F3750, type = "func", source = 
 Area_ProbePartySlot2Type3 = { addr = 0x801F376C, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_ConfirmInteract = { addr = 0x801F3884, type = "func", source = "AREA_INTERACT_CONFIRM macro" }
 Area_ConfirmInteract_801F3908 = { addr = 0x801F3908, type = "func", source = "AREA_INTERACT_CONFIRM macro" }
+g_AreaAnswerMessages = { addr = 0x801F5CD8, source = "message id chosen by the answer in UI_MessageAnswerSet" }

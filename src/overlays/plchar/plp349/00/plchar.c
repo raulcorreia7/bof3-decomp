@@ -8,7 +8,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CE404 */
 MATCH void PlChar_RunTeepoRouteMode(void) {
-    D_801CF5EC[SELF(Actor)->header.step]();
+    g_PlCharTeepoRouteModeRoutines[SELF(Actor)->header.step]();
 }
 
 MATCH void PlChar_StartTurnTeepo(void) {

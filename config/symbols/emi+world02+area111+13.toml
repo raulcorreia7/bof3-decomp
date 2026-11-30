@@ -9,3 +9,5 @@ Area_RelayPlatformSlideWaitFlag = { addr = 0x801F319C, type = "func", source = "
 Area_RelayPlatformSlideMove = { addr = 0x801F31F0, type = "func", source = "Moves the slide until its limit, then ends the effect; port routine as evidence" }
 Area_RelayPlatformDrawSlide = { addr = 0x801F3244, type = "func", source = "Draws the slide as a textured quad; port routine as evidence" }
 UI_MessageAnswerSelect = { addr = 0x801F33D0, type = "func", source = "Sets g_UIMessageRequest to 3 when g_UIMessageChoice is nonzero, otherwise to 2." }
+g_AreaModeRoutines = { addr = 0x801F4890, source = "routine table dispatched by Area_RunMode (Mode byte)" }
+g_AreaRelayPlatformSlideStepRoutines = { addr = 0x801F489C, source = "routine table dispatched by Area_RelayPlatformSlideRun (Step byte)" }

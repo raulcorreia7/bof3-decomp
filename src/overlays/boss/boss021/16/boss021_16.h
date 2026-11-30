@@ -17,6 +17,8 @@ extern Callback g_BossStepRoutines[];
 extern Callback g_BossEnemyScriptModeRoutines[];
 extern Callback g_BossModeEnemy2Routines[];
 extern Callback g_BossEnemyScriptEnemy2Routines[];
+extern u16      g_BossEnemyActions[];
+extern u8       g_BossEnemyScript[];
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss021+16.toml. */
 

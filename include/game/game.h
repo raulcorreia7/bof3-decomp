@@ -258,8 +258,10 @@ extern Callback           D_801C8198[2];
 extern Callback           D_801C81A0[4];
 extern Callback           D_801C81B0[2];
 extern Callback           D_801C81B8[2];
-extern Callback           D_801C81C0[3];
-extern Callback           D_801C81CC[4];
+/* D_801C81C0 */
+extern Callback           g_ActorFacingProbeModeRoutines[3];
+/* D_801C81CC */
+extern Callback           g_ActorValuePopupModeRoutines[4];
 extern Callback           g_TaskModeRoutines[105];
 /* D_801C8380 */
 extern u8                 s_EntityModes[4];
@@ -267,8 +269,10 @@ extern u16                D_801C8384[28];
 /* D_801C8404 */
 extern u8                 s_EntityRouteIndices[8][4];
 extern u16                g_ActorFacingAngles[8];
-extern Callback           D_801C8434[2];
-extern Callback           D_801C843C[2];
+/* D_801C8434 */
+extern Callback           g_GameFadeWhiteStepRoutines[2];
+/* D_801C843C */
+extern Callback           g_GameFadeBlackStepRoutines[2];
 /* D_801C8444 */
 extern u8                 s_ScriptOpcodeLengths[16];
 /* D_801C84A4 */

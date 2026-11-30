@@ -4,7 +4,7 @@
 
 /* func_801F2C80 */
 MATCH void Area_DesertCampTintRun(void) {
-    SYS_DISPATCH_BYTE(D_801F3C54, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaDesertCampTintModeRoutines, SELF(Actor)->header.mode);
 }
 
 /* func_801F2CC4 */

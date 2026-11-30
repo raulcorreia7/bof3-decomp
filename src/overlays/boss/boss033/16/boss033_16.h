@@ -20,6 +20,8 @@ extern Callback g_BossEnemyScriptModeRoutines[];
 extern Callback g_BossModeEnemy2Routines[];
 extern Callback D_800C27B4[];
 extern Callback D_800C27D0[];
+extern u16      g_BossEnemyActions[];
+extern Callback g_BossEnemyScript[];
 
 /* The battle target calls the battle image defines. */
 

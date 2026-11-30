@@ -71,3 +71,4 @@ Area_LighthouseInitActor4A = { addr = 0x801F6084, type = "func", source = "area0
 Area_LighthouseInitActor4C = { addr = 0x801F60A4, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SetSceneMode2 = { addr = 0x801F61DC, type = "func", source = "Sets g_AreaSceneMode to 2." }
 Actor_InitSlot = { addr = 0x801F61F0, type = "func", source = "finds a free actor slot and sets its flags and type (called by func_801F6084 and func_801F60A4)" }
+g_AreaAnswerMessages = { addr = 0x801F6B1C, source = "message id chosen by the answer in UI_MessageAnswerSet" }

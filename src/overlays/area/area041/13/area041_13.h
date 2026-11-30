@@ -16,7 +16,8 @@ extern u8  D_801F42CC[];
 extern u8  D_801F42D0[];
 extern u32 D_801F42D4[];
 extern u8  D_801F42DC[];
-extern u8  D_801F42EC[];
+/* D_801F42EC */
+extern u8  g_AreaStepRoutines[];
 extern u8  D_801F4308[];
 extern u8  D_801F4334[];
 extern u8  D_801F4344[];

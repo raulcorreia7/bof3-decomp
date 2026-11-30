@@ -21,9 +21,9 @@ segments:
     vram: 0x800C1CB0
     align: 4
     subsegments:
-      - [0x4B0, bin, D_800C1CB0]
+      - [0x4B0, bin, g_BossEnemyScript]
       - [0x4BC, bin, D_800C1CBC]
-      - [0x4C8, bin, D_800C1CC8]
+      - [0x4C8, bin, g_BossEnemyActions]
       - [0x4D0, bin, D_800C1CD0]
       - [0x4D8, bin, g_BossModeRoutines]
       - [0x508, bin, g_BossStepRoutines]

@@ -136,7 +136,7 @@ MATCH void Boss_InitEnemyActionEnemy2(void) {
 
 /* func_800C1D40 */
 MATCH void Boss_EnemyScriptModeEnemy2(s32 mode) {
-    D_800C20B0[(u8)mode]();
+    g_BossEnemyScriptEnemy2ModeRoutines[(u8)mode]();
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
@@ -170,7 +170,7 @@ MATCH void Boss_EndBattleSet2(void) {
 
 /* func_800C1EA0 */
 MATCH void Boss_RunModeEnemy3(void) {
-    SYS_DISPATCH_TASK(D_800C20BC, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossEnemy3ModeRoutines, 1, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_RunSubStep.h"

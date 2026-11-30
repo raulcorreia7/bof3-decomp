@@ -8,7 +8,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CE404 */
 MATCH void PlChar_RunPecoRouteMode(void) {
-    D_801D0564[SELF(Actor)->header.step]();
+    g_PlCharPecoRouteModeRoutines[SELF(Actor)->header.step]();
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

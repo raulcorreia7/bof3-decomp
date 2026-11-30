@@ -16,6 +16,8 @@ Boss_ChooseBattleEnding = { addr = 0x800C1B80, type = "func", source = "Chooses 
 Boss_EndBattle = { addr = 0x800C1BCC, type = "func", source = "Ends the boss battle of boss028: the battle-end hook (g_BattleEndHook) of this set, which runs func_800AC934(0)." }
 Boss_RunModeEnemy2 = { addr = 0x800C1BEC, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_ResetEffect = { addr = 0x800C2120, type = "func", source = "calls Effect_Reset" }
+g_BossEnemyScript = { addr = 0x800C2140, source = "enemy script passed to Boss_StartEnemyScript" }
+g_BossEnemyActions = { addr = 0x800C214C, source = "enemy actions passed to Boss_StartEnemyScript" }
 g_BossModeRoutines = { addr = 0x800C2154, source = "table of Boss_RunMode" }
 g_BossStepRoutines = { addr = 0x800C2184, source = "table of Boss_RunStep" }
 g_BossStep2Routines = { addr = 0x800C2190, source = "table Boss_RunStep2 dispatches by its mode, step or sub-step index" }

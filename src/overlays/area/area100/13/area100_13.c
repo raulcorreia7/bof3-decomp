@@ -40,7 +40,7 @@ MATCH void Area_DrawActorLightPillar_801F2D18(void) {
 
 /* func_801F3070 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F4084, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F30B4(void) {
