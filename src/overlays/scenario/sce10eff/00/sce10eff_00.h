@@ -25,10 +25,10 @@
                                                                                      \
     velocity     = rcos(angle) * g_ScratchPad.cells.words[0];                        \
     work         = g_Self;                                                           \
-    work->proj.x = g_SceneBandParent->proj.x + velocity;                                    \
+    work->proj.x = g_SceneBandParent->proj.x + velocity;                             \
                                                                                      \
     velocity                      = rsin(*angle_cell) * g_ScratchPad.cells.words[0]; \
-    SELF(SceneBandEffect)->proj.y = g_SceneBandParent->proj.y + velocity;                   \
+    SELF(SceneBandEffect)->proj.y = g_SceneBandParent->proj.y + velocity;            \
                                                                                      \
     if (TIMER_EXPIRED(SELF(SceneBandEffect)->timer)) {                               \
         SELF(SceneBandEffect)->step_index++;                                         \
