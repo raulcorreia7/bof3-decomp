@@ -17,4 +17,6 @@ segments:
     align: 4
     subsegments:
       - [0x186C, bin, g_BMagicEffectModeRoutines]
+      - [0x1878, bin, g_BMagicRagnarokSpriteChildRoutines]
+      - [0x18A4, bin, magic110_03_data]
   - [0x18D4]

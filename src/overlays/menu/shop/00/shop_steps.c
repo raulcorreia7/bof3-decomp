@@ -971,12 +971,12 @@ MATCH void Shop_RunSellOnlySell(void) {
 /* func_801D352C */
 MATCH void Shop_SellOnlyClose(void) {
     volatile u8* timer;
-    u8           temp;
+    u8           remaining;
 
-    timer  = &D_80148654;
-    temp   = *timer - 1;
-    *timer = temp;
-    if (temp == 0) {
+    timer     = &D_80148654;
+    remaining = *timer - 1;
+    *timer    = remaining;
+    if (remaining == 0) {
         g_MenuStep.step = 1;
     }
 }

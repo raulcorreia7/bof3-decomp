@@ -8,6 +8,7 @@ segments:
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
+      - [0x4, bin, g_BMagicIdentifyStepRoutines]
       - [0x1C, .rodata, func_801EFCE8]
       - [0x34, c, BMagic_IdentifyTask]
       - [0x10E8, c, func_801EFCE8]

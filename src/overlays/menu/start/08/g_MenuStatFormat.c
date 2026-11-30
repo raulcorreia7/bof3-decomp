@@ -2,14 +2,14 @@
 
 /* clang-format off */
 /* The stat format strings the item, party and save panels print numbers with. */
-char g_MenuStatFormat[4] = "%3d";
-char g_MenuCurrentValueFormat[8] = "%3d/   ";
-char g_MenuMaxValueFormat[8] = "   /%3d";
-char g_MenuExperienceFormat[4] = "%8d";
+char g_MenuStatFormat[] = "%3d";
+char g_MenuCurrentValueFormat[] = "%3d/   ";
+char g_MenuMaxValueFormat[] = "   /%3d";
+char g_MenuExperienceFormat[] = "%8d";
 char g_MenuExperienceBlank[12] = "--------";
 
-char g_MenuZennyFormat[4] = "%7d";
-char g_MenuNextExpBlank[8] = "-------";
+char g_MenuZennyFormat[] = "%7d";
+char g_MenuNextExpBlank[] = "-------";
 
 /* The ten formation layouts of the party formation menu (Menu_DrawFormationPreview copies them to the stack). */
 FormationLayout g_MenuFormations[FORMATION_COUNT] = {

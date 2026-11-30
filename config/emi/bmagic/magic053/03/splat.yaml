@@ -8,6 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
+      - [0x4, bin, g_BMagicLavaburstStepRoutines]
       - [0x10, c, magic053_03]
       - [0xBE0, c, bmagic_dark_ring]
       - [0x121C, c, bmagic_combustion_sparks]

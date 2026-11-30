@@ -76,7 +76,7 @@ MATCH void UI_PanelResetTasks(void) {
         g_UIPanelTasks[i].v.addr.unk_0B = 0;
         g_UIPanelTasks[i].v.addr.unk_0C = 0;
         g_UIPanelTasks[i].flags         = 0;
-        g_UIPanelTasks[i].unk_0E        = 0;
+        g_UIPanelTasks[i].ap_extra_bar  = 0;
         g_UIPanelTasks[i].u.addr.unk_10 = 0;
         g_UIPanelTasks[i].u.addr.unk_12 = 0;
         g_UIPanelTasks[i].u.addr.unk_14 = 0;

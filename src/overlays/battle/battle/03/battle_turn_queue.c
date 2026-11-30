@@ -13,9 +13,9 @@ MATCH void Battle_CancelTurn(u8 battler_index) {
         g_Game.members[battler_index].u.turn.command.type = 0u;
         g_Game.members[battler_index].u.turn.action_flags.value &= ~BATTLER_ACTION_ABILITY_ALT_POSE;
     } else {
-        u32 f                                                  = ENEMY_COMBATANT(battler_index).turn.damage_flags.value;
+        u32 damage_flags                                       = ENEMY_COMBATANT(battler_index).turn.damage_flags.value;
         ENEMY_COMBATANT(battler_index).turn.command.type       = 0u;
-        ENEMY_COMBATANT(battler_index).turn.damage_flags.value = f & ~2u;
+        ENEMY_COMBATANT(battler_index).turn.damage_flags.value = damage_flags & ~2u;
     }
 
     index = 0u;
@@ -29,10 +29,10 @@ MATCH void Battle_CancelTurn(u8 battler_index) {
 
 /* func_801DD26C */
 MATCH void Battle_InsertTurnFirst(s8 battler) {
-    volatile u8* b                        = &g_Battle.turn_cursor;
-    s32          temp                     = b[0] - 1;
-    b[0]                                  = temp;
-    g_Battle.turn_order[temp & BYTE_MASK] = battler;
+    volatile u8* cursor_cell                = &g_Battle.turn_cursor;
+    s32          cursor                     = cursor_cell[0] - 1;
+    cursor_cell[0]                          = cursor;
+    g_Battle.turn_order[cursor & BYTE_MASK] = battler;
 }
 
 MATCH void func_801DD29C(void) {

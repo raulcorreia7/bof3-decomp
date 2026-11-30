@@ -178,7 +178,7 @@ MATCH void Battle_UpdateEnemyPanel(void) {
 
     task = BATTLE_PANEL_TASK;
     cell = D_801EB35C + task->selection.slot * 0x118;
-    Battle_DispatchPanelTaskStep(&task->ratio, (cell + 0x2C), &task->max_hp, &task->hp, (cell + 0x20), &task->cursor, &task->pad_16[2], &task->unk_08);
+    Battle_DispatchPanelTaskStep(&task->hp_bar, (cell + 0x2C), &task->max_hp, &task->hp, (cell + 0x20), &task->cursor, &task->pad_16[2], &task->w);
 
     if (Battle_SlotIsBlocked(BATTLE_PANEL_TASK->selection.slot) != 0) {
         panel = BATTLE_PANEL_TASK;
@@ -202,9 +202,9 @@ MATCH void Battle_UpdateEnemyPanel(void) {
 MATCH void Battle_StartEnemyPanel(void) {
     BattlePanelTask* task;
 
-    BATTLE_PANEL_TASK->ratio = (ENEMY_COMBATANT(BATTLE_PANEL_TASK->selection.slot).hp * 0x37 / ENEMY_COMBATANT(BATTLE_PANEL_TASK->selection.slot).stats.max_hp);
-    if (ENEMY_COMBATANT(BATTLE_PANEL_TASK->selection.slot).hp != 0 && BATTLE_PANEL_TASK->ratio == 0) {
-        BATTLE_PANEL_TASK->ratio = 1;
+    BATTLE_PANEL_TASK->hp_bar = (ENEMY_COMBATANT(BATTLE_PANEL_TASK->selection.slot).hp * 0x37 / ENEMY_COMBATANT(BATTLE_PANEL_TASK->selection.slot).stats.max_hp);
+    if (ENEMY_COMBATANT(BATTLE_PANEL_TASK->selection.slot).hp != 0 && BATTLE_PANEL_TASK->hp_bar == 0) {
+        BATTLE_PANEL_TASK->hp_bar = 1;
     }
     task         = BATTLE_PANEL_TASK;
     task->hp     = ENEMY_COMBATANT(task->selection.slot).hp;
@@ -340,7 +340,7 @@ MATCH void Battle_SetPanelGauges(void) {
     slot                = p4->v.gauge.slot;
     p4->u.battle.ap     = g_Game.members[slot].chr.ap;
     p4->u.battle.max_ap = g_Game.members[p4->v.gauge.slot].chr.stats.max_ap;
-    p4->unk_0E          = 0;
+    p4->ap_extra_bar    = 0;
     g_UIPanelCurrent->state += 1;
 }
 

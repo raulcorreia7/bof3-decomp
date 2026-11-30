@@ -18,4 +18,8 @@ segments:
     align: 4
     subsegments:
       - [0x2154, bin, g_BMagicEffectModeRoutines]
+      - [0x2164, bin, g_BMagicCombustionActorStepRoutines]
+      - [0x217C, bin, g_BMagicCombustionShadowStepRoutines]
+      - [0x218C, bin, g_BMagicCombustionSparkStepRoutines]
+      - [0x2198, bin, g_BMagicCombustionWaveStepRoutines]
   - [0x21AC]
