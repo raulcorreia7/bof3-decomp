@@ -116,7 +116,7 @@ NON_MATCHING u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u
             CUR(sub) += 1;
             break;
         case ACTOR_SCRIPT_APPEARANCE_SET_UNK_94:
-            g_CurrentActor->unk_94 = (code + CUR(sub))[1];
+            g_CurrentActor->action_index = (code + CUR(sub))[1];
             CUR(sub) += 1;
             break;
         case ACTOR_SCRIPT_APPEARANCE_SELECT_SCENE_SCRIPT: {

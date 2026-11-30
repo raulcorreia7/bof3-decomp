@@ -304,7 +304,7 @@ MATCH static void func_801F3DBC(void) {
 }
 
 MATCH static void func_801F3E80(void) {
-    SYS_ClearFlag(g_SceneEventFlags, (g_CurrentActor->unk_94 + 0x10) & BYTE_MASK);
+    SYS_ClearFlag(g_SceneEventFlags, (g_CurrentActor->action_index + 0x10) & BYTE_MASK);
 }
 
 /* func_801F3EB8 */

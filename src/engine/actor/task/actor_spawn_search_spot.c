@@ -48,8 +48,8 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
     SELF(Actor)->direction = data[0] & 0xF;
     SELF(Actor)->work[3]   = data[0] >> 4;
 
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_78 = 0;
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_94 = 0x7F;
+    g_Actors[g_ScratchPad.cells.halves[0]].unk_78       = 0;
+    g_Actors[g_ScratchPad.cells.halves[0]].action_index = 0x7F;
 
     Actor_SetOptionFlags((u8*)(data + 0xB));
 

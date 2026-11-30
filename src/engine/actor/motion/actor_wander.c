@@ -24,7 +24,7 @@ MATCH void Actor_RunWander(Actor* record) {
     if (spad_b->timer == 0) {
         mode  = record->unk_78;
         param = g_RouteSpeedScale[mode];
-        if (record->unk_7B == 0) {
+        if (record->move_timer == 0) {
             if ((mode != 0) && (g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
                 Actor_TurnRandom(record);
                 if (SELF(Actor)->timer != 0) {
@@ -34,9 +34,9 @@ MATCH void Actor_RunWander(Actor* record) {
             }
         } else {
             g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2);
-            timer = record->unk_7B - 1;
+            timer = record->move_timer - 1;
         block_7:
-            record->unk_7B = timer;
+            record->move_timer = timer;
         }
         result = Actor_FindFreeFacing(record);
         if (((result & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0)) {
@@ -84,14 +84,14 @@ MATCH void Actor_RunFlee(Actor* entity) {
     }
     mode  = entity->unk_78;
     param = g_RouteSpeedScale[mode];
-    if (entity->unk_7B == 0) {
+    if (entity->move_timer == 0) {
         if (mode == 0) {
             return;
         }
         if (g_ActorPaceStepHandlers[SELF(Actor)->header.step](entity, param, 2) != 0) {
             value = ((s32 (*)(Actor*))Actor_PickFleeFacing)(entity);
             if (SELF(Actor)->timer != 0) {
-                entity->unk_7B = (RANDOM_MASK(3) + 3);
+                entity->move_timer = (RANDOM_MASK(3) + 3);
             }
         } else {
             value = 0xFF;
@@ -99,7 +99,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
     } else {
         g_ActorPaceStepHandlers[SELF(Actor)->header.step](entity, param, 2);
         value = ((s32 (*)(Actor*, s32))Actor_PickFacingByLeaderDistance)(entity, 1);
-        entity->unk_7B -= 1;
+        entity->move_timer -= 1;
     }
     if (((value & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0)) {
         SELF(Actor)->work[0]     = SELF(Actor)->header.mode;
@@ -142,12 +142,12 @@ MATCH void Actor_RunChase(Actor* record) {
     if (spad_b->timer == 0) {
         mode  = record->unk_78;
         param = g_RouteSpeedScale[mode];
-        if (record->unk_7B == 0) {
+        if (record->move_timer == 0) {
             if (mode != 0) {
                 if (g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2) & BYTE_MASK) {
                     result = Actor_PickChaseFacing(record);
                     if (SELF(Actor)->timer != 0) {
-                        record->unk_7B = RANDOM_MASK(3) + 3;
+                        record->move_timer = RANDOM_MASK(3) + 3;
                     }
                 } else {
                     result = 0xFF;
@@ -157,7 +157,7 @@ MATCH void Actor_RunChase(Actor* record) {
         } else {
             g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2);
             result = Actor_PickFacingByLeaderDistance(record, 0U);
-            record->unk_7B -= 1;
+            record->move_timer -= 1;
         block_8:
             if (((result & BYTE_MASK) != GAME_NONE) && (spad_c = SELF(Actor), (spad_c->timer != 0))) {
                 spad_c->work[0]          = spad_c->header.mode;
@@ -208,7 +208,7 @@ MATCH void Actor_RunWanderHome(Actor* record) {
     if (spad_b->timer == 0) {
         mode  = record->unk_78;
         param = g_RouteSpeedScale[mode];
-        if (record->unk_7B == 0) {
+        if (record->move_timer == 0) {
             if ((mode != 0) && (g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
                 Actor_TurnRandom(record);
                 if (SELF(Actor)->timer != 0) {
@@ -218,9 +218,9 @@ MATCH void Actor_RunWanderHome(Actor* record) {
             }
         } else {
             g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2);
-            timer = record->unk_7B - 1;
+            timer = record->move_timer - 1;
         block_7:
-            record->unk_7B = timer;
+            record->move_timer = timer;
         }
         result = Actor_FindFreeFacing(record);
         if (((result & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0) && (Actor_IsAheadInHomeBox(record) & BYTE_MASK)) {
