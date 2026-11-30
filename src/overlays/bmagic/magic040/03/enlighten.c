@@ -79,7 +79,8 @@ MATCH static void BMagic_EnlightenApply(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EEF8C(void) {
+/* func_801EEF8C */
+MATCH static void BMagic_EnlightenRaysRun(void) {
     StepHandlers4 handlers = D_801EEC10;
     u8            next_09;
 
@@ -92,7 +93,8 @@ MATCH static void func_801EEF8C(void) {
     }
 }
 
-MATCH static void func_801EF074(void) {
+/* func_801EF074 */
+MATCH static void BMagic_EnlightenRaysPlace(void) {
     SELF(PartyMember)->facing      = BATTLE_ACTIVE_WORK->facing;
     SELF(PartyMember)->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed;
@@ -112,10 +114,11 @@ MATCH static void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
-void func_801EF388(void);
+void BMagic_EnlightenRingShrink(void);
 
-MATCH static void func_801EF248(void) {
-    Callback handlers[2] = {BMagic_EnlightenRingStart, func_801EF388};
+/* func_801EF248 */
+MATCH static void BMagic_EnlightenRingRun(void) {
+    Callback handlers[2] = {BMagic_EnlightenRingStart, BMagic_EnlightenRingShrink};
 
     handlers[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags & 0x1) {
@@ -138,7 +141,8 @@ MATCH static void BMagic_EnlightenRingStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF388(void) {
+/* func_801EF388 */
+MATCH static void BMagic_EnlightenRingShrink(void) {
     SELF(PartyMember)->param.tick -= 1;
     SELF(PartyMember)->arg.count += SELF(PartyMember)->param.tick;
     SELF(PartyMember)->timer -= 12;

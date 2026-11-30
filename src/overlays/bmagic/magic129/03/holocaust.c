@@ -2,7 +2,7 @@
 #include "magic129_03.h"
 
 static void BMagic_DispatchEffectModeAt5(void);
-static void func_801F030C(void);
+static void BMagic_HolocaustSparkDraw(void);
 
 /* func_801EEC10 */
 MATCH void BMagic_HolocaustTask(void) {
@@ -55,11 +55,12 @@ MATCH static void BMagic_HolocaustStart(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EEFC4(void) {
-    SYS_DISPATCH_BYTE(D_801F05B8, SELF(PartyMember)->header.step);
+/* func_801EEFC4 */
+MATCH static void BMagic_HolocaustBeamRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicHolocaustBeamStepHandlers, SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.tick += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801EF54C();
+        BMagic_HolocaustBeamDraw();
     }
 }
 
@@ -104,7 +105,8 @@ MATCH static void BMagic_HolocaustBeamAim(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpTimerByTwoAndStep.h"
 
-MATCH static void func_801EF3DC(void) {
+/* func_801EF3DC */
+MATCH static void BMagic_HolocaustBeamSpawnSparks(void) {
     PartyMember* battler;
     u8           slot;
     u8           timer;
@@ -125,7 +127,8 @@ MATCH static void func_801EF3DC(void) {
     }
 }
 
-MATCH static void func_801EF4F0(void) {
+/* func_801EF4F0 */
+MATCH static void BMagic_HolocaustBeamEnd(void) {
     PartyMember* work;
     s8           timer;
 
@@ -140,7 +143,8 @@ MATCH static void func_801EF4F0(void) {
 }
 
 /* Draws the magic129 whip. */
-MATCH static void func_801EF54C(void) {
+/* func_801EF54C */
+MATCH static void BMagic_HolocaustBeamDraw(void) {
     POLY_G4* prim;
     s32      tpage;
     u8       grey;
@@ -286,7 +290,8 @@ MATCH static void BMagic_DispatchEffectModeAt5(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), 1, g_Self);
 }
 
-MATCH static void func_801EFF84(void) {
+/* func_801EFF84 */
+MATCH static void BMagic_HolocaustSparkRun(void) {
     s32 tpage;
 
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
@@ -295,14 +300,15 @@ MATCH static void func_801EFF84(void) {
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
         func_800AF764();
-        func_801F030C();
+        BMagic_HolocaustSparkDraw();
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     }
 }
 
-MATCH static void func_801F00D4(void) {
+/* func_801F00D4 */
+MATCH static void BMagic_HolocaustSparkPlace(void) {
     s32 value;
     s32 value2;
     u8  value3;
@@ -326,7 +332,8 @@ MATCH static void func_801F00D4(void) {
     }
 }
 
-MATCH static void func_801F023C(void) {
+/* func_801F023C */
+MATCH static void BMagic_HolocaustSparkRise(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->arg.count - 1;
     s32          value  = member->work[2] + member->work[5];
@@ -338,7 +345,8 @@ MATCH static void func_801F023C(void) {
     }
 }
 
-MATCH static void func_801F029C(void) {
+/* func_801F029C */
+MATCH static void BMagic_HolocaustSparkEnd(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->timer - 1;
     s32          value  = member->work[2] + member->work[5];
@@ -351,7 +359,8 @@ MATCH static void func_801F029C(void) {
     }
 }
 
-MATCH static void func_801F030C(void) {
+/* func_801F030C */
+MATCH static void BMagic_HolocaustSparkDraw(void) {
     POLY_G3* prim;
     SVECTOR* edge;
     s32      radius;

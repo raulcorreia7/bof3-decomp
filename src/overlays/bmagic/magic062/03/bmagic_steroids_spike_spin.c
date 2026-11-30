@@ -2,7 +2,8 @@
 #include "magic062_03.h"
 #include "menu/clock.h"
 
-MATCH static void func_801EFF68(void) {
+/* func_801EFF68 */
+MATCH static void BMagic_SteroidsSpikeSpin(void) {
     s32 value;
     s32 value2;
     u8  value3;
@@ -13,8 +14,8 @@ MATCH static void func_801EFF68(void) {
     } else {
         value2 = RANDOM_MASK(3) | 0x18;
     }
-    func_801F0910(value2);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801F026C);
+    BMagic_SteroidsSpikeDrawGlow(value2);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     if (SELF(PartyMember)->work[0] < 4) {
         value                      = SELF(PartyMember)->work[1] + 1;
         SELF(PartyMember)->work[1] = value;

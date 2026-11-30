@@ -2,7 +2,7 @@
 #include "magic105_03.h"
 
 static void BMagic_DispatchEffectModeAt11(void);
-static void func_801EFCF0(void);
+static void BMagic_KyrieMoteDraw(void);
 static void BMagic_KyrieDrawOrb(void);
 
 void BMagic_KyrieStart(void);
@@ -24,7 +24,7 @@ MATCH static void BMagic_KyrieTask(void) {
             g_Self                = MEM_PTR(PartyMember, &BMAGIC_EFFECT_SLOTS[(u8)count]);
             g_BattleEffectBattler = swap;
             BMagic_DispatchEffectModeAt11();
-            func_801EFCF0();
+            BMagic_KyrieMoteDraw();
             g_BattleEffectBattler = saved_active;
             g_Self                = saved_work;
         }
@@ -71,19 +71,21 @@ MATCH static void BMagic_KyrieStart(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EEFBC(void) {
+/* func_801EEFBC */
+MATCH static void BMagic_KyrieOrbRun(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 3) {
-        func_801EF2F0();
+        BMagic_KyrieOrbSetMatrix();
         BMagic_KyrieDrawOrb();
         PopMatrix();
     }
 }
 
-MATCH static void func_801EF06C(void) {
+/* func_801EF06C */
+MATCH static void BMagic_KyrieOrbPlace(void) {
     PartyMember* src;
     PartyMember* member;
     FAKE_STACK_PADS(u8, 8);
@@ -135,7 +137,8 @@ MATCH static void BMagic_KyrieOrbHold(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
 
-MATCH void func_801EF2F0(void) {
+/* func_801EF2F0 */
+MATCH void BMagic_KyrieOrbSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -268,7 +271,8 @@ MATCH static void BMagic_KyrieMoteDrift(void) {
 
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
-MATCH static void func_801EFCF0(void) {
+/* func_801EFCF0 */
+MATCH static void BMagic_KyrieMoteDraw(void) {
     SPRT*        prim;
     u8*          cell;
     u8*          head;

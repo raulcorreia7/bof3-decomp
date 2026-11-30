@@ -6,14 +6,14 @@
 #include "overlays/bmagic/shared/Effect_SpawnTargetFades.h"
 
 static void BMagic_VitalizeSpawn(void);
-static void func_801EEF50(void);
+static void BMagic_VitalizeEnd(void);
 
 /* func_801EEC28 */
 MATCH static void BMagic_VitalizeTask(void) {
     PartyMember* saved;
     u8           i;
 
-    BMagic_DispatchTaskPair(BMagic_VitalizeSpawn, func_801EEF50);
+    BMagic_DispatchTaskPair(BMagic_VitalizeSpawn, BMagic_VitalizeEnd);
 
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
         if (BMAGIC_EFFECT_SLOTS[i].header.flags & BMAGIC_EFFECT_IN_USE) {
@@ -36,7 +36,8 @@ MATCH static void BMagic_VitalizeSpawn(void) {
     EFFECT_SPAWN_TARGET_FADES(0x26, 0);
 }
 
-MATCH static void func_801EEF50(void) {
+/* func_801EEF50 */
+MATCH static void BMagic_VitalizeEnd(void) {
     u16* flags;
 
     if (SELF(PartyMember)->param.tick == 0 && func_801F04A4() == 0) {
@@ -49,8 +50,9 @@ MATCH static void func_801EEF50(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEFF4(void) {
+/* func_801EEFF4 */
+MATCH void BMagic_VitalizeRunStep(void) {
     StepHandlers6 handlers;
 
-    BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC04, header.step);
+    BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicVitalizeRunStepHandlers, header.step);
 }

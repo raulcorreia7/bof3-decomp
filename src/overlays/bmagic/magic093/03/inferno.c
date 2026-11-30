@@ -1,12 +1,13 @@
 /* magic093: one source file; the bytes show no boundary inside this image. */
 #include "magic093_03.h"
 
-static void func_801EED04(void);
+static void BMagic_InfernoStart(void);
 static void BMagic_InfernoFlameSparkDraw(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
 
-MATCH static void func_801EED04(void) {
+/* func_801EED04 */
+MATCH static void BMagic_InfernoStart(void) {
     PartyMember* owner;
     u16*         dest;
     u16*         src;
@@ -14,7 +15,7 @@ MATCH static void func_801EED04(void) {
     u32          slot;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    func_801F0670();
+    BMagic_InfernoTargetCenter();
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode++;
@@ -69,7 +70,8 @@ MATCH static void func_801EED04(void) {
 }
 
 /* Starts the effect once bytes 0x09 and 0x0B of the work record are both zero. */
-MATCH void func_801EF02C(void) {
+/* func_801EF02C */
+MATCH void BMagic_InfernoEnd(void) {
     u16* flags;
 
     if ((PARTY_MEMBER_WORD_08(SELF(PartyMember)) & 0xFF00FF00u) == 0) {
@@ -82,12 +84,14 @@ MATCH void func_801EF02C(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
+/* BMagic_InfernoScorchRun */
 /* func_801EF0C4 */
-MATCH static void func_801EF0C4(void) {
+MATCH static void BMagic_InfernoScorchRun(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 2, g_Self);
 }
 
-MATCH void func_801EF108(void) {
+/* func_801EF108 */
+MATCH void BMagic_InfernoScorchStart(void) {
     void* battler;
     u8    count;
 
@@ -125,7 +129,8 @@ MATCH static void BMagic_InfernoScorchHit(void) {
     }
 }
 
-MATCH static void func_801EF3A4(void) {
+/* func_801EF3A4 */
+MATCH static void BMagic_InfernoScorchEnd(void) {
     BATTLE_ACTIVE_WORK->arg.count--;
     Effect_Reset();
 }
@@ -135,7 +140,8 @@ MATCH static void BMagic_DispatchEffectModeAt4(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 4), 1, g_Self);
 }
 
-MATCH static void func_801EF41C(void) {
+/* func_801EF41C */
+MATCH static void BMagic_InfernoFlameColumnRun(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.tick += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -166,7 +172,8 @@ MATCH static void BMagic_InfernoFlameColumnStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF600(void) {
+/* func_801EF600 */
+MATCH static void BMagic_InfernoFlameColumnPlace(void) {
     s16 angle;
     s16 phase;
     u8  mask;
@@ -198,7 +205,8 @@ MATCH static void BMagic_InfernoFlameColumnHold(void) {
     }
 }
 
-MATCH static void func_801EF750(void) {
+/* func_801EF750 */
+MATCH static void BMagic_InfernoFlameColumnEnd(void) {
     PartyMember* work;
 
     work            = SELF(PartyMember);
@@ -367,7 +375,8 @@ MATCH static void BMagic_InfernoFlameSparkStretch(void) {
     }
 }
 
-MATCH static void func_801F015C(void) {
+/* func_801F015C */
+MATCH static void BMagic_InfernoFlameSparkEnd(void) {
     u8 ticks;
 
     SELF(PartyMember)->arg.count += 1;
@@ -431,7 +440,8 @@ MATCH static void BMagic_InfernoFlameSparkDraw(void) {
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
 
-MATCH static void func_801F0670(void) {
+/* func_801F0670 */
+MATCH static void BMagic_InfernoTargetCenter(void) {
     s32 count;
     s32 x;
     s32 y;

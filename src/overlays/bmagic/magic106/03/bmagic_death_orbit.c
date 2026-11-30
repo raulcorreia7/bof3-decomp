@@ -29,10 +29,11 @@ MATCH static void BMagic_DeathSparkConverge(void) {
 
 #include "overlays/bmagic/shared/Effect_StepOrbit.h"
 
-static void func_801EF970(void);
+static void BMagic_DeathSparkClear(void);
 
-MATCH static void func_801EF418(void) {
-    BMAGIC_ORBIT_BATTLER_AND_CLEAR(func_801EF970);
+/* func_801EF418 */
+MATCH static void BMagic_DeathSparkRun(void) {
+    BMAGIC_ORBIT_BATTLER_AND_CLEAR(BMagic_DeathSparkClear);
 }
 
 /* func_801EF52C */
@@ -91,7 +92,8 @@ MATCH u32 BMagic_DeathSparkAlloc(void) {
     return 0xFFu;
 }
 
-MATCH static void func_801EF970(void) {
+/* func_801EF970 */
+MATCH static void BMagic_DeathSparkClear(void) {
     g_BMagicOrbit->header.flags = 0;
     g_BMagicOrbit->header.mode  = 0;
     g_BMagicOrbit->header.step  = 0;

@@ -1,7 +1,7 @@
 /* magic087: one source file; the bytes show no boundary inside this image. */
 #include "magic087_03.h"
 
-static void func_801EED04(void);
+static void BMagic_SilenceStart(void);
 static void BMagic_SilenceDrawColumn(s32 phase);
 static void func_801EFF50(void);
 static void BMagic_SilenceDrawTriangle(void);
@@ -9,7 +9,8 @@ static void BMagic_SilenceDrawTriangle(void);
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
 
 /* Clears the effect slot table and spawns one effect 0x27 at each selectable battler, the enemies (raised by the enemy type's height) when the target selector holds 0x40 and the party otherwise, each starting 8 frames after the one before by slot. */
-MATCH static void func_801EED04(void) {
+/* func_801EED04 */
+MATCH static void BMagic_SilenceStart(void) {
     u8 i;
     u8 slot;
     u8 battler;
@@ -303,7 +304,8 @@ MATCH static void BMagic_SilenceOrbitWait(void) {
     }
 }
 
-MATCH static void func_801EFCE0(void) {
+/* func_801EFCE0 */
+MATCH static void BMagic_SilenceOrbitEnd(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer - 1;

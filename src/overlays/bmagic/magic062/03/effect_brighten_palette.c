@@ -24,7 +24,7 @@ MATCH static void BMagic_CelerityApply(void) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
         for (i = 0; i < 4; i++) {
-            func_801EF2F0(D_800B6BF0[i]);
+            BMagic_CelerityAddStat(D_800B6BF0[i]);
             slot                               = Battle_AllocEffect(1, 72);
             owner                              = SELF(PartyMember);
             g_BattleEffects[slot].pick.work    = i;
@@ -49,7 +49,8 @@ MATCH static void BMagic_CelerityEnd(void) {
     }
 }
 
-MATCH void func_801EF2F0(s32 stat) {
+/* func_801EF2F0 */
+MATCH void BMagic_CelerityAddStat(s32 stat) {
     s16 change;
     s32 delta;
 
@@ -79,15 +80,16 @@ MATCH void func_801EF2F0(s32 stat) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-static void func_801EF678();
-static void func_801EF934(void);
+static void BMagic_CelerityAuraDrawSpokes();
+static void BMagic_CelerityAuraDrawRing(void);
 
-MATCH static void func_801EF508(void) {
-    SYS_DISPATCH_BYTE(D_801F0C18, SELF(PartyMember)->header.step);
+/* func_801EF508 */
+MATCH static void BMagic_CelerityAuraRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicCelerityAuraStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
-        func_801EF678();
-        func_801EF934();
+        BMagic_CelerityAuraDrawSpokes();
+        BMagic_CelerityAuraDrawRing();
         PopMatrix();
     }
 }
@@ -98,7 +100,8 @@ MATCH static void func_801EF508(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-MATCH static void func_801EF678(void) {
+/* func_801EF678 */
+MATCH static void BMagic_CelerityAuraDrawSpokes(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -131,7 +134,8 @@ MATCH static void func_801EF678(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-MATCH static void func_801EF934(void) {
+/* func_801EF934 */
+MATCH static void BMagic_CelerityAuraDrawRing(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -188,8 +192,8 @@ MATCH static void func_801EFD80(void) {
     PartyMember* reset;
 
     Battle_ProjectRange();
-    func_801F0910((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801F026C);
+    BMagic_SteroidsSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->arg.count += 1;
     }
@@ -214,8 +218,8 @@ MATCH static void func_801EFE74(void) {
     PartyMember* task;
 
     Battle_ProjectRange();
-    func_801F0910((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801F026C);
+    BMagic_SteroidsSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->arg.count += 1;
     }

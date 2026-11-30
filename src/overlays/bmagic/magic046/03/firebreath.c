@@ -1,9 +1,9 @@
 /* magic046: one source file; the bytes show no boundary inside this image. */
 #include "magic046_03.h"
 
-static void func_801EED28(void);
-static void func_801EF324(void);
-static void func_801EFB90();
+static void BMagic_FirebreathBreathStart(void);
+static void BMagic_FirebreathBreathMoteRun(void);
+static void BMagic_FirebreathBreathMoteSetMatrix();
 static void BMagic_FirebreathBreathMoteDrawFlare(void);
 static void BMagic_FirebreathBreathMoteDraw(void);
 
@@ -13,12 +13,13 @@ MATCH static void BMagic_FirebreathBreathTask(void) {
     PartyMember* saved_battler;
     u8           i;
 
-    BMagic_DispatchTaskPair(func_801EED28, Effect_MarkDamagedOnZeroTick);
+    BMagic_DispatchTaskPair(BMagic_FirebreathBreathStart, Effect_MarkDamagedOnZeroTick);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801EFF3C, func_801EF324);
+    BMAGIC_RUN_EFFECT_SLOTS(D_801EFF3C, BMagic_FirebreathBreathMoteRun);
 }
 
-MATCH static void func_801EED28(void) {
+/* func_801EED28 */
+MATCH static void BMagic_FirebreathBreathStart(void) {
     PartyMember* task;
     PartyMember* battler;
     u8           i;
@@ -55,7 +56,8 @@ MATCH static void func_801EED28(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EEFB4(void) {
+/* func_801EEFB4 */
+MATCH static void BMagic_FirebreathBreathRun(void) {
     /* Retail dispatches a stack copy of the handlers. */
     StepHandlers3 handlers;
 
@@ -63,7 +65,8 @@ MATCH static void func_801EEFB4(void) {
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
 }
 
-MATCH void func_801EF014(void) {
+/* func_801EF014 */
+MATCH void BMagic_FirebreathBreathPlace(void) {
     PartyMember* work;
     PartyMember* actor;
     s32          z;
@@ -80,7 +83,8 @@ MATCH void func_801EF014(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF090(void) {
+/* func_801EF090 */
+MATCH static void BMagic_FirebreathBreathSpawnMotes(void) {
     u8 slot;
     u8 tick;
 
@@ -124,14 +128,15 @@ MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
-MATCH static void func_801EF324(void) {
+/* func_801EF324 */
+MATCH static void BMagic_FirebreathBreathMoteRun(void) {
     /* Retail dispatches a stack copy of the handlers. */
     StepHandlers3 handlers;
 
     handlers = D_801EEC1C;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
-        func_801EFB90();
+        BMagic_FirebreathBreathMoteSetMatrix();
         BMagic_FirebreathBreathMoteDrawFlare();
         PopMatrix();
     }
@@ -255,7 +260,8 @@ MATCH static void BMagic_FirebreathBreathMoteDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_GT4));
 }
 
-MATCH static void func_801EFB90(void) {
+/* func_801EFB90 */
+MATCH static void BMagic_FirebreathBreathMoteSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

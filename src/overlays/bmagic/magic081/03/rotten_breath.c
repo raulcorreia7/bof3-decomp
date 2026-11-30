@@ -48,7 +48,8 @@ MATCH static void BMagic_RottenBreathStart(void) {
     saved->header.mode++;
 }
 
-MATCH static void func_801EEE74(void) {
+/* func_801EEE74 */
+MATCH static void BMagic_RottenBreathWaitScript(void) {
     PartyMember* saved;
 
     saved  = SELF(PartyMember);
@@ -59,7 +60,8 @@ MATCH static void func_801EEE74(void) {
     g_Self = saved;
 }
 
-MATCH static void func_801EEEDC(void) {
+/* func_801EEEDC */
+MATCH static void BMagic_RottenBreathCloudSpawn(void) {
     PartyMember* published;
     PartyMember* saved;
     u8           index;
@@ -95,7 +97,8 @@ MATCH static void BMagic_RottenBreathEnd(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EF058(void) {
+/* func_801EF058 */
+MATCH static void BMagic_RottenBreathCloudRun(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC14;
@@ -123,7 +126,8 @@ MATCH static void BMagic_RottenBreathCloudStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF18C(void) {
+/* func_801EF18C */
+MATCH static void BMagic_RottenBreathCloudSpawnMotes(void) {
     u8 slot;
     u8 tick;
 

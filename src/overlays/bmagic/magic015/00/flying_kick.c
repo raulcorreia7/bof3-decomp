@@ -70,7 +70,8 @@ MATCH void BMagic_RestTaskB(void) {
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
 
-MATCH static void func_801EF2B4(void) {
+/* func_801EF2B4 */
+MATCH static void BMagic_ChargeCopyBattler(void) {
     PartyMember* work;
     u32          index;
     u8           i;
@@ -375,7 +376,8 @@ static void BMagic_PushGroundMatrix(void);
 static void BMagic_PushTargetMatrix(void);
 static void BMagic_DrawShadow(void);
 
-MATCH static void func_801F0334(void) {
+/* func_801F0334 */
+MATCH static void BMagic_ChargeImageUpdate(void) {
     Callback handlers[7];
 
     __builtin_memcpy(handlers, D_801EEC68, sizeof(handlers));
@@ -394,7 +396,8 @@ MATCH static void func_801F0334(void) {
     }
 }
 
-MATCH static void func_801F045C(void) {
+/* func_801F045C */
+MATCH static void BMagic_ChargeImageStart(void) {
     PartyMember* task;
     s8           tint;
     u8           timer;
@@ -424,7 +427,8 @@ MATCH static void func_801F045C(void) {
     }
 }
 
-MATCH static void func_801F0570(void) {
+/* func_801F0570 */
+MATCH static void BMagic_ChargeImageRise(void) {
     PartyMember** selected;
     PartyMember*  member;
     s32           dz;
@@ -449,7 +453,8 @@ MATCH static void func_801F0570(void) {
     }
 }
 
-MATCH static void func_801F0654(void) {
+/* func_801F0654 */
+MATCH static void BMagic_ChargeImageStrike(void) {
     PartyMember* task;
     s8           tint;
     u8           timer;
@@ -476,7 +481,8 @@ MATCH static void func_801F0654(void) {
     }
 }
 
-MATCH static void func_801F0770(void) {
+/* func_801F0770 */
+MATCH static void BMagic_ChargeImageFall(void) {
     PartyMember* work;
     PartyMember* member;
     PartyMember* flag;
@@ -506,7 +512,8 @@ MATCH static void func_801F0770(void) {
     }
 }
 
-MATCH static void func_801F0864(void) {
+/* func_801F0864 */
+MATCH static void BMagic_ChargeImageRejoin(void) {
     s32 speed;
 
     if (SELF(PartyMember)->param.tick != 0) {
@@ -553,7 +560,8 @@ MATCH static void BMagic_FlyingKickImageRejoin_801F0A94(void) {
 
 #include "overlays/bmagic/shared/Effect_RampTintAndFinish.h"
 
-MATCH static void func_801F0B8C(void) {
+/* func_801F0B8C */
+MATCH static void BMagic_ChargeImageFade(void) {
     EFFECT_RAMP_TINT_AND_END();
 }
 

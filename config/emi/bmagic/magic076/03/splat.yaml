@@ -9,7 +9,7 @@ segments:
     subsegments:
       - [0x0, bin, g_BMagicModule]
       - [0x1C, bin, BMagic_EffectStepHandlers]
-      - [0x28, c, magic076_03]
+      - [0x28, c, revive]
       - [0x40C, c, effect_brighten_palette]
       - [0x17D4, c, bmagic_alloc_effect]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.

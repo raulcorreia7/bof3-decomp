@@ -5,12 +5,15 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepHandlers6 D_801EEC04;
+/* g_BMagicVigorRunStepHandlers */
+/* D_801EEC04 */
+extern StepHandlers6 g_BMagicVigorRunStepHandlers;
 extern BMagicEffect* D_801F20DC;
 
 /* func_801EF710 */
 void BMagic_DispatchEffectModeAt1(void);
-void func_801F0440(void);
+/* func_801F0440 */
+void BMagic_VigorEffectClear(void);
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BMagicEffect D_801F055C[];

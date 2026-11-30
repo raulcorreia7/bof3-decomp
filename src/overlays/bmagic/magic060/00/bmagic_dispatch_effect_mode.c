@@ -3,19 +3,21 @@
 /* func_801EFF44 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-static void func_801F012C(void);
-static void func_801F0428(void);
+static void BMagic_IdentifyDimDraw(void);
+static void BMagic_IdentifySquareDraw(void);
 
-MATCH static void func_801EFF88(void) {
-    SYS_DISPATCH_BYTE(D_801F0BBC, SELF(PartyMember)->header.step);
+/* func_801EFF88 */
+MATCH static void BMagic_IdentifyDimRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicIdentifyDimStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801F012C();
+        BMagic_IdentifyDimDraw();
     }
 }
 
 #include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"
 
-MATCH static void func_801F0030(void) {
+/* func_801F0030 */
+MATCH static void BMagic_IdentifyDimIn(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count + 1;
@@ -26,7 +28,8 @@ MATCH static void func_801F0030(void) {
     }
 }
 
-MATCH static void func_801F0090(void) {
+/* func_801F0090 */
+MATCH static void BMagic_IdentifyDimHold(void) {
     PartyMember* work;
 
     MAGIC060_ADVANCE_AT_EFFECT_PARAM(0x83);
@@ -37,7 +40,8 @@ MATCH static void func_801F0090(void) {
 /* The shade the screen tile fades to. */
 #define SCREEN_SHADE g_ScratchPad.cells.words[1]
 
-MATCH static void func_801F012C(void) {
+/* func_801F012C */
+MATCH static void BMagic_IdentifyDimDraw(void) {
     TILE* tile;
 
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
@@ -54,21 +58,24 @@ MATCH static void func_801F012C(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-MATCH static void func_801F0254(void) {
-    SYS_DISPATCH_BYTE(D_801F0BCC, SELF(PartyMember)->header.step);
+/* func_801F0254 */
+MATCH static void BMagic_IdentifySquareRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicIdentifySquareStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801F0428();
+        BMagic_IdentifySquareDraw();
     }
 }
 
-MATCH static void func_801F02CC(void) {
+/* func_801F02CC */
+MATCH static void BMagic_IdentifySquareWait(void) {
     if (g_BattleEffectBattler->param.tick == 1) {
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
 
-MATCH static void func_801F031C(void) {
+/* func_801F031C */
+MATCH static void BMagic_IdentifySquareSpin(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count + 1;
@@ -79,13 +86,15 @@ MATCH static void func_801F031C(void) {
     }
 }
 
-MATCH static void func_801F037C(void) {
+/* func_801F037C */
+MATCH static void BMagic_IdentifySquareHold(void) {
     PartyMember* work;
 
     MAGIC060_ADVANCE_AT_EFFECT_PARAM(0x83);
 }
 
-MATCH static void func_801F03BC(void) {
+/* func_801F03BC */
+MATCH static void BMagic_IdentifyEffectEnd(void) {
     PartyMember* active;
 
     SELF(PartyMember)->arg.count = SELF(PartyMember)->arg.count - 2;
@@ -97,7 +106,8 @@ MATCH static void func_801F03BC(void) {
 }
 
 /* Draws the turning grey square at the screen centre: four corners a quarter turn apart on a circle that grows with byte 0x09, shaded by a third of it. */
-MATCH static void func_801F0428(void) {
+/* func_801F0428 */
+MATCH static void BMagic_IdentifySquareDraw(void) {
     POLY_G4* prim;
     u8       shade;
 
@@ -128,7 +138,8 @@ MATCH static void BMagic_DispatchEffectStepAt11(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 11, 2, g_Self);
 }
 
-MATCH static void func_801F082C(void) {
+/* func_801F082C */
+MATCH static void BMagic_IdentifyFadeStart(void) {
     PartyMember** actor;
 
     actor = &g_Battle.selected_actor;
@@ -138,7 +149,8 @@ MATCH static void func_801F082C(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801F08B8(void) {
+/* func_801F08B8 */
+MATCH static void BMagic_IdentifyFadeUp(void) {
     if (g_FrameCount & 1) {
         g_PaletteFades[SELF(PartyMember)->param.tick].offset.r += 1;
         g_PaletteFades[SELF(PartyMember)->param.tick].offset.g += 1;
@@ -149,7 +161,8 @@ MATCH static void func_801F08B8(void) {
     }
 }
 
-MATCH static void func_801F09E0(void) {
+/* func_801F09E0 */
+MATCH static void BMagic_IdentifyFadeDown(void) {
     if (g_FrameCount & 1) {
         g_PaletteFades[SELF(PartyMember)->param.tick].offset.r -= 1;
         g_PaletteFades[SELF(PartyMember)->param.tick].offset.g -= 1;

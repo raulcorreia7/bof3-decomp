@@ -118,7 +118,8 @@ MATCH static void BMagic_DispatchEffectStepAt3(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 3), 2, g_Self);
 }
 
-MATCH static void func_801EF7FC(void) {
+/* func_801EF7FC */
+MATCH static void BMagic_FireWhipTrailStart(void) {
     PartyMember* work;
 
     func_800AFD9C();
@@ -521,7 +522,8 @@ MATCH static void BMagic_FireWhipRunScript(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH static void func_801F0D6C(void) {
+/* func_801F0D6C */
+MATCH static void BMagic_FireWhipInitActor(void) {
     PartyMember* work;
 
     SELF(PartyMember)->unk_25    = 0x1D;
@@ -549,7 +551,8 @@ MATCH static void BMagic_FireWhipAnimStep(void) {
     Area_AddGridActor();
 }
 
-MATCH static void func_801F0E90(void) {
+/* func_801F0E90 */
+MATCH static void BMagic_FireWhipSetRaysMatrix(void) {
     SVECTOR      pos;
     SVECTOR      rot;
     MATRIX       matrix;
@@ -597,7 +600,7 @@ MATCH void BMagic_FireWhipDrawRays(void) {
     s32      tpage;
 
     if (SELF(PartyMember)->arg.count >= 0x19) {
-        func_801F0E90();
+        BMagic_FireWhipSetRaysMatrix();
         i      = 0;
         x      = SELF(PartyMember)->pos.x.fixed;
         y      = SELF(PartyMember)->pos.y.fixed;

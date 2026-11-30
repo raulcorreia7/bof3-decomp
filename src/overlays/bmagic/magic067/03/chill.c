@@ -133,14 +133,15 @@ MATCH static void BMagic_ChillSpawnMarks(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void Effect_SetFacingMatrix(void);
-static void func_801EF79C(void);
+static void BMagic_ChillRayDraw(void);
 static void BMagic_ChillFlashDraw(void);
 
-MATCH static void func_801EF314(void) {
-    SYS_DISPATCH_BYTE(D_801F04C8, SELF(PartyMember)->header.step);
+/* func_801EF314 */
+MATCH static void BMagic_ChillRayRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicChillRayStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetFacingMatrix();
-        func_801EF79C();
+        BMagic_ChillRayDraw();
         PopMatrix();
     }
 }
@@ -203,7 +204,8 @@ MATCH static void func_801EF4F4(void) {
 
 #include "overlays/bmagic/shared/Effect_SetFacingMatrix.h"
 
-MATCH static void func_801EF79C(void) {
+/* func_801EF79C */
+MATCH static void BMagic_ChillRayDraw(void) {
     POLY_GT4* prim;
     long      depth;
     long      flag;
@@ -268,8 +270,9 @@ MATCH static void func_801EF79C(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
-MATCH static void func_801EFF24(void) {
-    D_801F04D8[SELF(PartyMember)->header.step]();
+/* func_801EFF24 */
+MATCH static void BMagic_ChillFlashRun(void) {
+    g_BMagicChillFlashStepHandlers[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_ChillFlashDraw();
     }
@@ -313,7 +316,8 @@ MATCH static void BMagic_DispatchEffectStepAt12(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
 
-MATCH static void func_801F038C(void) {
+/* func_801F038C */
+MATCH static void BMagic_ChillEnemyRun(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC18;

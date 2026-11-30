@@ -10,10 +10,13 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_FrostTask = { addr = 0x801EEC04, type = "func", source = "Frost effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FrostStart = { addr = 0x801EEC5C, type = "func", source = "Mode 0 start of magic094 (Frost): places the task at the selected actor and spawns the ring effect." }
 BMagic_FrostWait = { addr = 0x801EED60, type = "func", source = "Frost effect routine: wait. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostRingTask = { addr = 0x801EEE4C, type = "func", source = "Frost effect routine: ring task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostRingHit = { addr = 0x801EEF1C, type = "func", source = "Frost effect routine: ring mark. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostRingGrow = { addr = 0x801EEF7C, type = "func", source = "Frost effect routine: ring grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostRingSpin = { addr = 0x801EF078, type = "func", source = "Frost effect routine: ring spin. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostRingFade = { addr = 0x801EF0FC, type = "func", source = "Frost effect routine: ring fade. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FrostRingDraw = { addr = 0x801EF14C, type = "func", source = "Draws the effect's six rings of Gouraud triangles in magic094 (Frost)." }
+BMagic_FrostRingSetMatrix = { addr = 0x801EF654, type = "func", source = "Pushes the ring's rotation by its timer as the GTE matrix in magic094 (Frost)." }
 g_BMagicFrostRingTaskHandlers = { addr = 0x801EF988, source = "table BMagic_FrostRingTask dispatches by its mode, step or sub-step index" }

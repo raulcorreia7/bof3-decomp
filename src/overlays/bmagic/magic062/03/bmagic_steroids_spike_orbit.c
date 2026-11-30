@@ -1,14 +1,15 @@
 /* magic062: code that recurs in other battle magic overlays. */
 #include "magic062_03.h"
 
-MATCH static void func_801F00EC(void) {
+/* func_801F00EC */
+MATCH static void BMagic_SteroidsSpikeOrbit(void) {
     s16* angle;
     u16  phase;
     u8   count;
 
     Battle_ProjectRange();
-    func_801F0910(RANDOM_MASK(3) | 0x20);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801F026C);
+    BMagic_SteroidsSpikeDrawGlow(RANDOM_MASK(3) | 0x20);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     SELF(PartyMember)->work[1] += 4;
     SELF(PartyMember)->arg.count += SELF(PartyMember)->work[0];
     phase                         = SELF(PartyMember)->param.tick + 2;

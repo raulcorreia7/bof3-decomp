@@ -1,16 +1,17 @@
 /* magic044: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic044_03.h"
 
-static void func_801EEC5C(void);
+static void BMagic_EvilEyeStart(void);
 static void Effect_RecordTrail();
 static void Effect_ClearTrail();
 
 /* func_801EEC04 */
 MATCH static void BMagic_EvilEyeTask(void) {
-    BMagic_DispatchTaskPair(func_801EEC5C, func_801EEDA0);
+    BMagic_DispatchTaskPair(BMagic_EvilEyeStart, func_801EEDA0);
 }
 
-MATCH static void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH static void BMagic_EvilEyeStart(void) {
     PartyMember* task;
     PartyMember* work;
     u16*         src;
@@ -49,8 +50,9 @@ MATCH static void func_801EEC5C(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EEE44(void) {
-    SYS_DISPATCH_BYTE(D_801F0A1C, SELF(PartyMember)->header.step);
+/* func_801EEE44 */
+MATCH static void BMagic_EvilEyeBeamRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicEvilEyeBeamStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->pick.variant != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
             BMagic_EvilEyeBeamDrawThin();
@@ -62,7 +64,8 @@ MATCH static void func_801EEE44(void) {
     }
 }
 
-MATCH static void func_801EEEFC(void) {
+/* func_801EEEFC */
+MATCH static void BMagic_EvilEyeBeamAim(void) {
     PartyMember* source;
     PartyMember* record;
     PartyMember* member;

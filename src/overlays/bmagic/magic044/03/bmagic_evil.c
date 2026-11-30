@@ -3,8 +3,9 @@
 
 static void BMagic_EvilEyeSparkDraw(void);
 
-MATCH static void func_801F0478(void) {
-    SYS_DISPATCH_BYTE(D_801F0A2C, SELF(PartyMember)->header.step);
+/* func_801F0478 */
+MATCH static void BMagic_EvilEyeSparkRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicEvilEyeSparkStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_EvilEyeSparkDraw();
     }

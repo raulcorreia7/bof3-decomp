@@ -66,7 +66,8 @@ MATCH static void BMagic_TempestStart(void) {
 #include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
 
 /* When the effect ticker is zero, marks the hit applied and the effect playing, tells the battle UI and runs the effect player's follow-up. */
-MATCH static void func_801EEFB4(void) {
+/* func_801EEFB4 */
+MATCH static void BMagic_TempestEnd(void) {
     u16* flags;
 
     if (SELF(PartyMember)->param.tick == 0) {
@@ -83,7 +84,8 @@ MATCH static void func_801EEFB4(void) {
 static void BMagic_TempestFlashDraw(void);
 static void BMagic_TempestGustDraw(void);
 
-MATCH static void func_801EF050(void) {
+/* func_801EF050 */
+MATCH static void BMagic_TempestFlashRun(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_TempestFlashDraw();
@@ -124,12 +126,14 @@ MATCH static void BMagic_TempestFlashDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
-MATCH static void func_801EF3C0(void) {
-    SYS_DISPATCH_TASK(D_801EFC40, 1, g_Self);
+/* func_801EF3C0 */
+MATCH static void BMagic_TempestGustRun(void) {
+    SYS_DISPATCH_TASK(g_BMagicTempestGustModeHandlers, 1, g_Self);
 }
 
-MATCH static void func_801EF404(void) {
-    SYS_DISPATCH_BYTE(D_801EFC44, SELF(PartyMember)->header.step);
+/* func_801EF404 */
+MATCH static void BMagic_TempestGustStep(void) {
+    SYS_DISPATCH_BYTE(g_BMagicTempestGustStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_TempestGustDraw();
     }
@@ -165,7 +169,8 @@ MATCH static void BMagic_TempestGustLaunch(void) {
     }
 }
 
-MATCH static void func_801EF628(void) {
+/* func_801EF628 */
+MATCH static void BMagic_TempestGustDrift(void) {
     s32 offset;
     u8  timer;
 
@@ -180,7 +185,8 @@ MATCH static void func_801EF628(void) {
     }
 }
 
-MATCH static void func_801EF6E0(void) {
+/* func_801EF6E0 */
+MATCH static void BMagic_TempestGustSweep(void) {
     s32 cosine;
 
     SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(SELF(PartyMember)->work[2]), 0x18);

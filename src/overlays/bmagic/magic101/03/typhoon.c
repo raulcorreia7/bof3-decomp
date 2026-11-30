@@ -51,7 +51,8 @@ MATCH static void BMagic_TyphoonStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-MATCH void func_801EEE68(void) {
+/* func_801EEE68 */
+MATCH void BMagic_TyphoonHit(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer + 1;
@@ -64,7 +65,8 @@ MATCH void func_801EEE68(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.h"
 
-MATCH static void func_801EEF20(void) {
+/* func_801EEF20 */
+MATCH static void BMagic_TyphoonWait(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer - 1;
@@ -121,10 +123,11 @@ MATCH static void BMagic_TyphoonDrawFan(void) {
 /* BMagic_TyphoonSpiralRun */
 /* func_801EF354 */
 MATCH static void BMagic_TyphoonSpiralRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFCE8, func_801EF78C, BMagic_TyphoonSpiralDraw);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFCE8, BMagic_TyphoonSpiralSetMatrix, BMagic_TyphoonSpiralDraw);
 }
 
-MATCH static void func_801EF3DC(void) {
+/* func_801EF3DC */
+MATCH static void BMagic_TyphoonSpiralStart(void) {
     PartyMember* member;
     u8           counter;
     s32          value;
@@ -227,7 +230,8 @@ MATCH static void func_801EF700(void) {
     }
 }
 
-MATCH void func_801EF78C(void) {
+/* func_801EF78C */
+MATCH void BMagic_TyphoonSpiralSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

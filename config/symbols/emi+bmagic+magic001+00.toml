@@ -30,6 +30,8 @@ BMagic_NueStompChildCrouch = { addr = 0x801EF324, type = "func", source = "NueSt
 BMagic_NueStompChildBounce = { addr = 0x801EF37C, type = "func", source = "NueStomp effect routine: child bounce. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_NueStompChildStomp = { addr = 0x801EF468, type = "func", source = "NueStomp effect routine: child stomp. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_NueStompChildLand = { addr = 0x801EF518, type = "func", source = "NueStomp effect routine: child land. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_NueStompChildDim = { addr = 0x801EF5CC, type = "func", source = "Lowers the child's tint 16 a frame to its floor in magic001 (Nue Stomp)." }
+BMagic_NueStompChildFade = { addr = 0x801EF688, type = "func", source = "Ramps the tint and ends the effect in magic001 (Nue Stomp)." }
 BMagic_NueStompJumpTask = { addr = 0x801EF72C, type = "func", source = "NueStomp effect routine: jump task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_NueStompJumpStart = { addr = 0x801EF78C, type = "func", source = "NueStomp effect routine: jump start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_NueStompEndWhenChildDone_801EFA14 = { addr = 0x801EFA14, type = "func", source = "same body as emi/bmagic/magic001/00@0x801EEF34 BMagic_NueStompEndWhenChildDone" }
@@ -41,5 +43,7 @@ BMagic_NueStompJumpChildRise = { addr = 0x801EFC54, type = "func", source = "Nue
 BMagic_NueStompJumpChildHover = { addr = 0x801EFD28, type = "func", source = "NueStomp effect routine: jump child hover. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_NueStompJumpChildReturn = { addr = 0x801EFE38, type = "func", source = "NueStomp effect routine: jump child return. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_PrimeTintOnScriptReady = { addr = 0x801EFF28, type = "func", source = "Once the script stream reports ready (Script_AnimStepOnce) makes the actor semi-transparent, starts its tint at zero and advances header.step (byte 0x02) in magic001 (Nue Stomp, Jump)." }
+BMagic_NueStompJumpChildDim = { addr = 0x801EFFCC, type = "func", source = "Lowers the child's tint 16 a frame to its floor in magic001 (Nue Stomp, Jump)." }
+BMagic_NueStompJumpChildFade = { addr = 0x801F00A8, type = "func", source = "Ramps the tint and ends the effect in magic001 (Nue Stomp, Jump)." }
 BMagic_NueStompJumpChildDrawShadow = { addr = 0x801F0238, type = "func", source = "NueStomp effect routine: jump child draw shadow. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F04B4, source = "Handlers of magic001 (Nue Stomp, Jump), run by header.mode (byte 0x01)." }

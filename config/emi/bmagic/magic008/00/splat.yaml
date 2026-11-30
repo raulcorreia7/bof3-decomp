@@ -10,12 +10,12 @@ segments:
       - [0x0, bin, g_BMagicModule]
       - [0x40, bin, g_BMagicSkillStrikeThreeBlowsStepHandlers]
       - [0x4C, bin, g_BMagicSkillStrikeModeHandlers]
-      - [0x58, bin, magic008_00_data]
-      - [0x70, bin, magic008_00_data_2]
+      - [0x58, bin, skill_strike_data]
+      - [0x70, bin, skill_strike_data_2]
       - [0x84, bin, g_BMagicSkillStrikeStepHandlers]
       - [0xAC, bin, g_BMagicSkillStrikeTwoBlowsStepHandlers]
-      - [0xC8, bin, magic008_00_data_3]
-      - [0xF0, c, magic008_00]
+      - [0xC8, bin, skill_strike_data_3]
+      - [0xF0, c, skill_strike]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
@@ -24,5 +24,5 @@ segments:
     align: 4
     subsegments:
       - [0x2FEC, bin, g_BMagicEffectModeHandlers]
-      - [0x3004, bin, magic008_00_data_4]
+      - [0x3004, bin, skill_strike_data_4]
   - [0x301C]

@@ -13,7 +13,7 @@ MATCH static void BMagic_SteroidsSpikeSpin(void) {
     } else {
         value2 = RANDOM_MASK(3) | 0x18;
     }
-    BMagic_SetXFixed(value2);
+    BMagic_SteroidsSpikeDrawGlow(value2);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     if (SELF(PartyMember)->work[0] < 4) {
         value                      = SELF(PartyMember)->work[1] + 1;

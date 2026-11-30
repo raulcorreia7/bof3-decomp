@@ -9,9 +9,9 @@ segments:
     subsegments:
       - [0x0, bin, g_BMagicModule]
       - [0x4, bin, g_BMagicIdentifyStepHandlers]
-      - [0x1C, .rodata, func_801EFCE8]
+      - [0x1C, .rodata, BMagic_IdentifyDrawResistances]
       - [0x34, c, identify]
-      - [0x10E8, c, func_801EFCE8]
+      - [0x10E8, c, BMagic_IdentifyDrawResistances]
       - [0x1344, c, bmagic_dispatch_effect_mode]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -29,7 +29,7 @@ segments:
       - [0x1F8C, bin, D_801F0B8C]
       - [0x1F98, bin, D_801F0B98]
       - [0x1FB0, bin, D_801F0BB2]
-      - [0x1FBC, bin, D_801F0BBC]
-      - [0x1FCC, bin, D_801F0BCC]
+      - [0x1FBC, bin, g_BMagicIdentifyDimStepHandlers]
+      - [0x1FCC, bin, g_BMagicIdentifySquareStepHandlers]
       - [0x1FDC, bin, D_801F0BDC]
   - [0x1FE8]

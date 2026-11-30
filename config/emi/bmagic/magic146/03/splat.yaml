@@ -8,8 +8,8 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x4, bin, magic146_03_data]
-      - [0x10, c, magic146_03]
+      - [0x4, bin, noting_data]
+      - [0x10, c, noting]
       - [0xA04, c, effect_draw_textured_quad]
       - [0xD00, c, bmagic_alloc_effect]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
@@ -20,9 +20,9 @@ segments:
     align: 4
     subsegments:
       - [0xDB4, bin, g_BMagicEffectModeHandlers]
-      - [0xDB8, bin, D_801EF9B8]
-      - [0xDC0, bin, D_801EF9C0]
-      - [0xDC4, bin, D_801EF9C4]
+      - [0xDB8, bin, g_BMagicNotingTargetStepHandlers]
+      - [0xDC0, bin, g_BMagicNotingQuadModeHandlers]
+      - [0xDC4, bin, g_BMagicNotingQuadStepHandlers]
       - [0xDD0, bin, D_801EF9D0]
       - [0xDD4, bin, D_801EF9D4]
       - [0xDD8, bin, D_801EF9D8]

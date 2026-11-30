@@ -17,10 +17,13 @@ BMagic_ChillWaitChildren = { addr = 0x801EEFA4, type = "func", source = "Chill e
 BMagic_ChillSpawnMarks = { addr = 0x801EF010, type = "func", source = "Chill effect routine: spawn marks. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EF284, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic067 (Chill)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF2D0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic067." }
+BMagic_ChillRayRun = { addr = 0x801EF314, type = "func", source = "Runs the ray's step handler and draws it in the facing matrix in magic067 (Chill)." }
 BMagic_ChillRayStart = { addr = 0x801EF38C, type = "func", source = "Chill effect routine: ray start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ChillRayGrow = { addr = 0x801EF44C, type = "func", source = "Chill effect routine: ray grow. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_Drift = { addr = 0x801EF59C, type = "func", source = "Drifts the effect actor each frame along its phase (header.param.phase) and at effect timer (byte 0x09) value 0x30 lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic067 (Chill)." }
 Effect_SetFacingMatrix = { addr = 0x801EF688, type = "func", source = "Sets the GTE model matrix from the effect's facing and its position, half its height span deep, viewed through the camera in magic067." }
+BMagic_ChillRayDraw = { addr = 0x801EF79C, type = "func", source = "Draws the ray as additive Gouraud textured quads in magic067 (Chill)." }
+BMagic_ChillFlashRun = { addr = 0x801EFF24, type = "func", source = "Runs the flash's step handler and draws the flash once it has a flag in magic067 (Chill)." }
 Effect_ArmCounterNextStep = { addr = 0x801EFF8C, type = "func", source = "Clears the effect timer (byte 0x09), loads the effect counter (byte 0x0A) with 0x88 and runs the next-step routine in magic067 (Chill)." }
 Effect_CountUpAndStep = { addr = 0x801EFFCC, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic067 (Chill)." }
 Effect_CountDownAndStep = { addr = 0x801F001C, type = "func", source = "Counts the effect counter (byte 0x0A) down and advances header.step (byte 0x02) at zero in magic067 (Chill)." }
@@ -29,7 +32,10 @@ BMagic_ChillFlashDraw = { addr = 0x801F00C4, type = "func", source = "Chill effe
 BMagic_DispatchEffectStepAt12 = { addr = 0x801F02A0, type = "func", source = "dispatches g_BMagicEffectModeHandlers+12 by header.step" }
 Effect_QueueEntry = { addr = 0x801F02E4, type = "func", source = "Writes a battle queue entry from bytes 0x04 and 0x03 (func_800AEEC8), sets the effect ticker (byte 0x0B) to 1 and advances header.step (byte 0x02) in magic067 (Chill)." }
 Effect_TickOnZeroTick = { addr = 0x801F033C, type = "func", source = "When the effect ticker (byte 0x0B) is zero lowers the ticker of g_BattleEffectBattler and clears the effect in magic067 (Chill)." }
+BMagic_ChillEnemyRun = { addr = 0x801F038C, type = "func", source = "Runs the enemy-side effect's step handler from a stack copy of the three handlers in magic067 (Chill)." }
 BMagic_ChillEnemyStart = { addr = 0x801F03EC, type = "func", source = "Chill effect routine: enemy start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_AddActor = { addr = 0x801F043C, type = "func", source = "Adds the effect's actor and advances header.step (byte 0x02) once BATTLE_STATE_EFFECT_PLAYING is set in magic067 (Chill)." }
 Effect_End = { addr = 0x801F0498, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 g_BMagicEffectModeHandlers = { addr = 0x801F04B8, source = "Handlers of magic067 (Chill), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicChillRayStepHandlers = { addr = 0x801F04C8, source = "Handlers that BMagic_ChillRayRun runs by the step byte (header.step) in magic067." }
+g_BMagicChillFlashStepHandlers = { addr = 0x801F04D8, source = "Handlers that BMagic_ChillFlashRun runs by the step byte (header.step) in magic067." }

@@ -8,7 +8,7 @@ MATCH static void BMagic_SteroidsSpikeOrbit(void) {
     u8   count;
 
     Battle_ProjectRange();
-    BMagic_SetXFixed(RANDOM_MASK(3) | 0x20);
+    BMagic_SteroidsSpikeDrawGlow(RANDOM_MASK(3) | 0x20);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     SELF(PartyMember)->work[1] += 4;
     SELF(PartyMember)->arg.count += SELF(PartyMember)->work[0];

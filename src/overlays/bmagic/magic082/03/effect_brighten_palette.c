@@ -98,8 +98,9 @@ MATCH s32 BMagic_SteroidsPickVariant(void) {
 static void BMagic_SteroidsRingDrawBand(void);
 static void BMagic_SteroidsRingDrawDisc(void);
 
-MATCH static void func_801EF5B0(void) {
-    SYS_DISPATCH_BYTE(D_801F0D1C, SELF(PartyMember)->header.step);
+/* func_801EF5B0 */
+MATCH static void BMagic_SteroidsRingRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicSteroidsRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
         BMagic_SteroidsRingDrawBand();
@@ -218,7 +219,7 @@ MATCH static void func_801EFEF4(void) {
     PartyMember* reset;
 
     Battle_ProjectRange();
-    BMagic_SetXFixed((RANDOM_MASK(3)) | 0x18);
+    BMagic_SteroidsSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->arg.count += 1;
@@ -244,7 +245,7 @@ MATCH static void func_801EFFE8(void) {
     PartyMember* task;
 
     Battle_ProjectRange();
-    BMagic_SetXFixed((RANDOM_MASK(3)) | 0x18);
+    BMagic_SteroidsSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->arg.count += 1;

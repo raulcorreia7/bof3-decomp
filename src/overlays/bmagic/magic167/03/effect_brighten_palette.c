@@ -6,7 +6,8 @@
 #include "overlays/bmagic/shared/Effect_Pause.h"
 
 /* Darkens the palette fade row the effect timer indexes and, when its red reaches zero, releases the selected battler's fades and advances the mode. */
-MATCH void func_801EF080(void) {
+/* func_801EF080 */
+MATCH void BMagic_LastResortFadeDown(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
@@ -25,8 +26,9 @@ MATCH void func_801EF080(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EF31C(void) {
-    SYS_DISPATCH_BYTE(D_801F08B8, SELF(PartyMember)->header.step);
+/* func_801EF31C */
+MATCH static void BMagic_LastResortRingRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicLastResortRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
         D_1F800004 = SELF(PartyMember)->arg.count * 5;
@@ -133,7 +135,8 @@ MATCH static void BMagic_LastResortBeamRun(void) {
     }
 }
 
-MATCH static void func_801EFA70(void) {
+/* func_801EFA70 */
+MATCH static void BMagic_LastResortBeamWait(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;

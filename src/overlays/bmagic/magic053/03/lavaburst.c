@@ -179,7 +179,8 @@ MATCH static void BMagic_LavaburstChildRise(void) {
     }
 }
 
-MATCH static void func_801EF5C0(void) {
+/* func_801EF5C0 */
+MATCH static void BMagic_LavaburstChildQuake(void) {
     s16* state;
     u16  angle;
     u8   timer;
@@ -201,7 +202,8 @@ MATCH static void func_801EF5C0(void) {
     }
 }
 
-MATCH static void func_801EF674(void) {
+/* func_801EF674 */
+MATCH static void BMagic_LavaburstChildSettle(void) {
     u8 timer;
 
     timer = SELF(PartyMember)->timer;
@@ -213,7 +215,8 @@ MATCH static void func_801EF674(void) {
     }
 }
 
-MATCH static void func_801EF6D8(void) {
+/* func_801EF6D8 */
+MATCH static void BMagic_LavaburstChildEnd(void) {
     PartyMember* work;
 
     if (SELF(PartyMember)->pick.work == 0) {

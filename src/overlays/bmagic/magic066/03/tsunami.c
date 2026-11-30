@@ -84,7 +84,8 @@ MATCH static void BMagic_TsunamiWaveStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_801EEFF8(void) {
+/* func_801EEFF8 */
+MATCH void BMagic_TsunamiWaveRise(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
 
@@ -231,8 +232,8 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-static void func_801EF984(void);
-static void func_801EFFB0(void);
+static void BMagic_TsunamiRingsDraw(void);
+static void BMagic_TsunamiRingSetMatrix(void);
 static void BMagic_TsunamiRingDrawQuads(void);
 
 /* func_801EF834 */
@@ -240,7 +241,8 @@ MATCH static void BMagic_DispatchEffectStepAt7(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), 2, g_Self);
 }
 
-MATCH static void func_801EF878(void) {
+/* func_801EF878 */
+MATCH static void BMagic_TsunamiRingsStart(void) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -254,7 +256,7 @@ MATCH static void func_801EF878(void) {
 MATCH static void BMagic_TsunamiRingsGrow(void) {
     u8 timer;
 
-    func_801EF984();
+    BMagic_TsunamiRingsDraw();
     timer                        = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = timer;
     if (timer == 96) {
@@ -266,7 +268,7 @@ MATCH static void BMagic_TsunamiRingsGrow(void) {
 MATCH static void BMagic_TsunamiRingsEnd(void) {
     u8 timer;
 
-    func_801EF984();
+    BMagic_TsunamiRingsDraw();
     timer                        = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = timer;
     if ((timer & BYTE_MASK) == 128) {
@@ -275,7 +277,8 @@ MATCH static void BMagic_TsunamiRingsEnd(void) {
 }
 
 /* Draws the effect's three layers over every selectable enemy and party member, then advances the four staggered frame counters. */
-MATCH static void func_801EF984(void) {
+/* func_801EF984 */
+MATCH static void BMagic_TsunamiRingsDraw(void) {
     PartyMember* work;
     s32          tpage;
     u32          j;
@@ -296,7 +299,7 @@ MATCH static void func_801EF984(void) {
             work->pos.x.fixed             = g_BattleEnemyBattlers[i].pos.x.fixed + D_801F008C[j].x;
             work->pos.y.fixed             = g_BattleEnemyBattlers[i].pos.y.fixed + D_801F008C[j].y;
             work->pos.z.fixed             = g_BattleEnemyBattlers[i].pos.z.fixed + D_801F008C[j].z;
-            func_801EFFB0();
+            BMagic_TsunamiRingSetMatrix();
             BMagic_TsunamiRingDrawQuads();
             PopMatrix();
         }
@@ -312,7 +315,7 @@ MATCH static void func_801EF984(void) {
             work->pos.x.fixed             = g_Game.members[i].pos.x.fixed + D_801F008C[j].x;
             work->pos.y.fixed             = g_Game.members[i].pos.y.fixed + D_801F008C[j].y;
             work->pos.z.fixed             = g_Game.members[i].pos.z.fixed + D_801F008C[j].z;
-            func_801EFFB0();
+            BMagic_TsunamiRingSetMatrix();
             BMagic_TsunamiRingDrawQuads();
             PopMatrix();
         }
@@ -361,7 +364,8 @@ MATCH static void BMagic_TsunamiRingDrawQuads(void) {
     }
 }
 
-MATCH static void func_801EFFB0(void) {
+/* func_801EFFB0 */
+MATCH static void BMagic_TsunamiRingSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

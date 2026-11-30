@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The scratch words func_801F0164 sums the screen x, y and height of the living targets into, and their count; the effect view names only halfwords there, so the words go through the scratch math word view. */
+/* The scratch words BMagic_BlizzardTargetCenter sums the screen x, y and height of the living targets into, and their count; the effect view names only halfwords there, so the words go through the scratch math word view. */
 #define MAGIC096_SUM_X     g_ScratchPad.cells.words[0]
 #define MAGIC096_SUM_Y     g_ScratchPad.cells.words[1]
 #define MAGIC096_SUM_Z     g_ScratchPad.cells.words[2]

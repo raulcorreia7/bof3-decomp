@@ -2,7 +2,7 @@
 #include "magic169_03.h"
 
 static void BMagic_BenedictionDrawHalo(void);
-static void func_801EF860(void);
+static void BMagic_BenedictionMemberRun(void);
 static void BMagic_DrawRingQuads(void);
 static void BMagic_DrawRingTriangles(void);
 
@@ -19,10 +19,11 @@ MATCH void BMagic_BenedictionTask(void) {
         func_800AF764();
         BMagic_BenedictionDrawHalo();
     }
-    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, func_801EF860);
+    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_BenedictionMemberRun);
 }
 
-MATCH static void func_801EED8C(void) {
+/* func_801EED8C */
+MATCH static void BMagic_BenedictionStart(void) {
     u16* src;
     u16* dest;
     u16  i;
@@ -66,7 +67,8 @@ MATCH static void BMagic_BenedictionSpawn(void) {
     }
 }
 
-MATCH static void func_801EEFE0(void) {
+/* func_801EEFE0 */
+MATCH static void BMagic_BenedictionWait(void) {
     u8 timer;
 
     if (SELF(PartyMember)->param.tick == 0) {
@@ -110,10 +112,11 @@ MATCH static void BMagic_BenedictionDrawHalo(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EF254(void) {
+/* func_801EF254 */
+MATCH static void BMagic_BenedictionRunStep(void) {
     StepHandlers6 handlers;
 
-    BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC14, header.step);
+    BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicBenedictionRunStepHandlers, header.step);
 }
 
 /* func_801EF2CC */
@@ -150,7 +153,8 @@ MATCH static void BMagic_BenedictionChildStart(void) {
     }
 }
 
-MATCH static void func_801EF444(void) {
+/* func_801EF444 */
+MATCH static void BMagic_BenedictionMemberFadeStart(void) {
     PartyMember* battler;
     u8           timer;
     PartyMember* work;
@@ -167,7 +171,8 @@ MATCH static void func_801EF444(void) {
     }
 }
 
-MATCH static void func_801EF4FC(void) {
+/* func_801EF4FC */
+MATCH static void BMagic_BenedictionMemberFadeUp(void) {
     s32 cue;
 
     g_PaletteFades[SELF(PartyMember)->timer].offset.r++;
@@ -206,7 +211,8 @@ MATCH static void BMagic_BenedictionChildFade(void) {
     }
 }
 
-MATCH static void func_801EF7D0(void) {
+/* func_801EF7D0 */
+MATCH static void BMagic_BenedictionMemberEnd(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         BATTLE_ACTIVE_WORK->param.tick -= 1;
         if (Battle_SlotIsBlocked(SELF(PartyMember)->pick.battler) & BYTE_MASK) {
@@ -216,8 +222,9 @@ MATCH static void func_801EF7D0(void) {
     }
 }
 
-MATCH static void func_801EF860(void) {
-    SYS_DISPATCH_TASK(D_801F0420, 1, g_Self);
+/* func_801EF860 */
+MATCH static void BMagic_BenedictionMemberRun(void) {
+    SYS_DISPATCH_TASK(g_BMagicBenedictionMemberModeHandlers, 1, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_DrawRings.h"

@@ -48,7 +48,8 @@ MATCH static void BMagic_PurifyGlow(void) {
     }
 }
 
-MATCH static void func_801EEEB0(void) {
+/* func_801EEEB0 */
+MATCH static void BMagic_PurifyFadeDown(void) {
     u16* flags;
 
     g_PaletteFades[SELF(PartyMember)->timer].offset.r -= 2;
@@ -111,7 +112,8 @@ MATCH static void BMagic_PurifyMotePlace(void) {
     }
 }
 
-MATCH static void func_801EF2A8(void) {
+/* func_801EF2A8 */
+MATCH static void BMagic_PurifyMoteEnd(void) {
     PartyMember* work;
 
     if (Script_AnimStepOnce() != 0u) {
@@ -121,7 +123,8 @@ MATCH static void func_801EF2A8(void) {
     }
 }
 
-MATCH static void func_801EF2F4(s32 radius) {
+/* func_801EF2F4 */
+MATCH static void BMagic_PurifyDrawFan(s32 radius) {
     POLY_G3* prim;
     s32      i;
     s32      tpage;
@@ -144,7 +147,8 @@ MATCH static void func_801EF2F4(s32 radius) {
     }
 }
 
-MATCH static void func_801EF500(s32 outer, s32 inner) {
+/* func_801EF500 */
+MATCH static void BMagic_PurifyDrawRing(s32 outer, s32 inner) {
     POLY_G4* prim;
     s32      i;
     s32      tpage;

@@ -38,7 +38,8 @@ MATCH void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 1, D_801F21F0);
 }
 
-MATCH static void func_801EF768(void) {
+/* func_801EF768 */
+MATCH static void BMagic_VitalizeSparkleRun(void) {
     StepHandlers3 handlers;
     u8            radius;
 
@@ -56,7 +57,8 @@ MATCH static void func_801EF768(void) {
 
 #include "overlays/bmagic/shared/Effect_SparkleLaunch.h"
 
-MATCH static void func_801EFA64(void) {
+/* func_801EFA64 */
+MATCH static void BMagic_VitalizeSparkleSway(void) {
     s32 wave;
     u16 phase;
     u8  tick;
@@ -64,11 +66,12 @@ MATCH static void func_801EFA64(void) {
     BMAGIC_SWAY_ADVANCE_WORK(D_801F21F0)
 }
 
-MATCH static void func_801EFB14(void) {
+/* func_801EFB14 */
+MATCH static void BMagic_VitalizeSparkleSwayEnd(void) {
     u16 phase;
     u8  timer;
 
-    BMAGIC_SWAY_EFFECT_WORK(D_801F21F0, func_801F0454)
+    BMAGIC_SWAY_EFFECT_WORK(D_801F21F0, BMagic_VitalizeEffectClear)
 }
 
 #include "overlays/bmagic/shared/Effect_SparkleDrawRays.h"

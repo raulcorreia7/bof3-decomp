@@ -1,7 +1,8 @@
 /* magic076: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic076_03.h"
 
-MATCH static void func_801EEC28(void) {
+/* func_801EEC28 */
+MATCH static void BMagic_ReviveRun(void) {
     StepHandlers6 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -13,14 +14,15 @@ MATCH static void func_801EEC28(void) {
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectModeAt6);
 }
 
-MATCH static void func_801EED48(void) {
+/* func_801EED48 */
+MATCH static void BMagic_ReviveStart(void) {
     PartyMember* actor;
     PartyMember* owner;
     u16          i;
     u8           slot;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->pick.work   = func_801EF2E8();
+    SELF(PartyMember)->pick.work   = BMagic_ActionIsNotRaiseDead();
     actor                          = g_Battle.selected_actor;
     SELF(PartyMember)->facing      = actor->facing;
     SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
