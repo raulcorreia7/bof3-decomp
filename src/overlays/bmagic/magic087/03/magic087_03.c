@@ -76,7 +76,7 @@ MATCH static void BMagic_SilenceChildSpawn(void) {
         work                                   = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].pick.variant = i;
-        BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
+        BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 2 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = work;
         SELF(PartyMember)->param.tick++;

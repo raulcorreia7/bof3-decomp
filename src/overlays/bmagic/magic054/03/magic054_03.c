@@ -44,7 +44,7 @@ MATCH static void BMagic_HowlingStart(void) {
             D_801EC330[index & BYTE_MASK].header.mode  = 0;
             D_801EC330[index & BYTE_MASK].header.step  = 0;
             D_801EC330[index & BYTE_MASK].effect_type  = 0x2C;
-            D_801EC330[index & BYTE_MASK].unk_0B       = i;
+            D_801EC330[index & BYTE_MASK].param.tick   = i;
             D_801EC330[index & BYTE_MASK].target.party = work;
             SELF(PartyMember)->param.tick++;
             g_BattleEnemyBattlers[i].header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
@@ -73,7 +73,7 @@ MATCH static void BMagic_HowlingStart(void) {
             D_801EC330[index & BYTE_MASK].header.mode  = 0;
             D_801EC330[index & BYTE_MASK].header.step  = 0;
             D_801EC330[index & BYTE_MASK].effect_type  = 0x2C;
-            D_801EC330[index & BYTE_MASK].unk_0B       = i;
+            D_801EC330[index & BYTE_MASK].param.tick   = i;
             D_801EC330[index & BYTE_MASK].target.party = work;
             SELF(PartyMember)->param.tick++;
             g_Game.members[i].header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;

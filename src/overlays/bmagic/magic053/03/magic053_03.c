@@ -44,7 +44,7 @@ MATCH static void BMagic_LavaburstStart(void) {
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].target.party = owner;
         g_BattleEffects[slot].pick.work    = D_801F0548[i] >> 4;
-        g_BattleEffects[slot].unk_0B       = i;
+        g_BattleEffects[slot].param.tick   = i;
         g_BattleEffects[slot].arg.count    = D_801F0548[i] + 1;
         SELF(PartyMember)->param.tick += 1;
     }
@@ -167,7 +167,7 @@ MATCH static void BMagic_LavaburstChildRise(void) {
             if (slot != GAME_NONE) {
                 owner                                  = SELF(PartyMember);
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-                BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
+                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
                 SELF(PartyMember)->pick.work++;
             }

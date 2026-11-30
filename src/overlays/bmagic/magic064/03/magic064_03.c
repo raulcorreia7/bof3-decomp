@@ -329,9 +329,9 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     g_BattleEffects[slot].header.step  = 0;
     g_BattleEffects[slot].effect_type  = 0x3A;
     g_BattleEffects[slot].header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_BattleEffects[slot].unk_0B   = SELF(PartyMember)->facing + 0x38;
-    g_BattleEffects[slot].screen_x = 0x20;
-    g_BattleEffects[slot].screen_y = 0x40;
+    g_BattleEffects[slot].param.tick = SELF(PartyMember)->facing + 0x38;
+    g_BattleEffects[slot].screen_x   = 0x20;
+    g_BattleEffects[slot].screen_y   = 0x40;
     g_BattleEffects[slot].active_flags |= 0x88;
     g_BattleEffects[slot].palette = 0x7B;
     saved                         = SELF(PartyMember);
@@ -350,9 +350,9 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     g_BattleEffects[slot].header.step  = 0;
     g_BattleEffects[slot].effect_type  = 0x3A;
     g_BattleEffects[slot].header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_BattleEffects[slot].unk_0B   = SELF(PartyMember)->facing + 0x38;
-    g_BattleEffects[slot].screen_x = 0x20;
-    g_BattleEffects[slot].screen_y = 0x90;
+    g_BattleEffects[slot].param.tick = SELF(PartyMember)->facing + 0x38;
+    g_BattleEffects[slot].screen_x   = 0x20;
+    g_BattleEffects[slot].screen_y   = 0x90;
     g_BattleEffects[slot].active_flags |= 0x88;
     g_BattleEffects[slot].palette = 0x7D;
 
@@ -365,9 +365,9 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     g_BattleEffects[slot].header.step  = 0;
     g_BattleEffects[slot].effect_type  = 0x3A;
     g_BattleEffects[slot].header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_BattleEffects[slot].unk_0B   = SELF(PartyMember)->facing + 0x3C;
-    g_BattleEffects[slot].screen_x = 0x80;
-    g_BattleEffects[slot].screen_y = 0x40;
+    g_BattleEffects[slot].param.tick = SELF(PartyMember)->facing + 0x3C;
+    g_BattleEffects[slot].screen_x   = 0x80;
+    g_BattleEffects[slot].screen_y   = 0x40;
     g_BattleEffects[slot].active_flags |= 0x88;
     g_BattleEffects[slot].palette = 0x7C;
     saved                         = SELF(PartyMember);
@@ -386,9 +386,9 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     g_BattleEffects[slot].header.step  = 0;
     g_BattleEffects[slot].effect_type  = 0x3A;
     g_BattleEffects[slot].header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_BattleEffects[slot].unk_0B   = SELF(PartyMember)->facing + 0x3C;
-    g_BattleEffects[slot].screen_x = 0x80;
-    g_BattleEffects[slot].screen_y = 0x90;
+    g_BattleEffects[slot].param.tick = SELF(PartyMember)->facing + 0x3C;
+    g_BattleEffects[slot].screen_x   = 0x80;
+    g_BattleEffects[slot].screen_y   = 0x90;
     g_BattleEffects[slot].active_flags |= 0x88;
     g_BattleEffects[slot].palette = 0x7D;
     SELF(PartyMember)->sub.step += 1;

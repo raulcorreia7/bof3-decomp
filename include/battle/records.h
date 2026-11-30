@@ -175,6 +175,14 @@ typedef union BattleTaskPick {
 
 ASSERT_SIZE(BattleTaskPick, 1);
 
+typedef union BattlerParam {
+    u8 work; /* the byte of a task that is not an effect counter; each routine uses it for its own purpose */
+    u8 tick; /* an effect's counter: the effect routines count it up or down and test it against a limit, zero or a flag bit */
+    u8 phase;
+} BattlerParam;
+
+ASSERT_SIZE(BattlerParam, 1);
+
 /* What a queued effect acts on: a party or enemy battler, another effect, or a payload address. */
 typedef union BattleEffectTarget {
     struct PartyMember*  party;
@@ -214,8 +222,8 @@ typedef struct BattleEffect {
     BattleEffectDetail  detail;      /* +0x07 */
     u8                  facing;      /* +0x08 the facing of the battler the effect follows */
     BattleEffectArg     arg;
-    u8                  unk_0A;
-    u8                  unk_0B;
+    u8                  timer;        /* +0x0A */
+    BattlerParam        param;        /* +0x0B */
     s32                 work[6];      /* +0x0C the cells of the routine that owns the effect; each routine uses them for its own purpose */
     u8                  active_flags; /* +0x24 the task's ActorActiveFlags byte; magic064 sets 0x88 on the effects it queues */
     u8                  pad_25[2];
@@ -557,14 +565,6 @@ typedef enum PartyMemberFlags {
     PARTY_MEMBER_FLAG_OCCUPIED     = 1 << 0,
     PARTY_MEMBER_FLAG_HANDLER_BUSY = 1 << 6,
 } PartyMemberFlags;
-
-typedef union BattlerParam {
-    u8 work; /* the byte of a task that is not an effect counter; each routine uses it for its own purpose */
-    u8 tick; /* an effect's counter: the effect routines count it up or down and test it against a limit, zero or a flag bit */
-    u8 phase;
-} BattlerParam;
-
-ASSERT_SIZE(BattlerParam, 1);
 
 /* A one-byte counter that field code reads signed or unsigned. */
 typedef union PanelCounter {

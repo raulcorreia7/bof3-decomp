@@ -29,7 +29,7 @@ MATCH static void BMagic_CelerityApply(void) {
             owner                              = SELF(PartyMember);
             g_BattleEffects[slot].pick.work    = i;
             g_BattleEffects[slot].arg.count    = i * 5 + 1;
-            g_BattleEffects[slot].unk_0A       = i * 12 + 1;
+            g_BattleEffects[slot].timer        = i * 12 + 1;
             g_BattleEffects[slot].target.party = owner;
             SELF(PartyMember)->param.tick++;
         }

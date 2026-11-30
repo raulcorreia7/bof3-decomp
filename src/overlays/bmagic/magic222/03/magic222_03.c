@@ -108,7 +108,7 @@ MATCH static void BMagic_CombustionActorFall(void) {
             slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
             g_BattleEffects[slot].target.party = g_BattleEffectBattler;
             g_BattleEffects[slot].header.mode  = 2;
-            g_BattleEffects[slot].unk_0B       = i;
+            g_BattleEffects[slot].param.tick   = i;
             g_BattleEffectBattler->param.tick += 1;
         }
         g_AreaCameraAngle.vx += 20;

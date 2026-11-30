@@ -152,10 +152,10 @@ MATCH static void BMagic_MeteorStrikeFall(void) {
             BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
             index                                  = i;
             shade                                  = g_BMagicMeteorStrikeFragmentTints[index >> 3];
-            BMAGIC_EFFECT_SLOTS[slot].unk_0B       = index & 7;
+            BMAGIC_EFFECT_SLOTS[slot].param.tick   = index & 7;
             BMAGIC_EFFECT_SLOTS[slot].arg.count    = (index >> 3) * 3 + 1;
             BMAGIC_EFFECT_SLOTS[slot].unk_5D       = shade;
-            BMAGIC_EFFECT_SLOTS[slot].unk_0A       = D_801F0C5C[index >> 3];
+            BMAGIC_EFFECT_SLOTS[slot].timer        = D_801F0C5C[index >> 3];
             g_BattleEffectBattler->param.tick += 1;
         }
         i++;

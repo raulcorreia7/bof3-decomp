@@ -25,7 +25,7 @@ MATCH static void BMagic_MyollnirStart(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].sub.work     = i;
         g_BattleEffects[slot].header.mode  = 1;
-        g_BattleEffects[slot].unk_0B       = i * 4;
+        g_BattleEffects[slot].param.tick   = i * 4;
         g_BattleEffects[slot].target.party = work;
     }
     for (i = 0; i < 4; i++) {

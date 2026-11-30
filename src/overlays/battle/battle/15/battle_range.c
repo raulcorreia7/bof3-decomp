@@ -58,7 +58,7 @@ MATCH static void Battle_QueueModeEffect(s32 effect_mode, u8 target_slot) {
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].pick.work    = mode;
     g_BattleEffects[slot].arg.count    = 1;
-    g_BattleEffects[slot].unk_0A       = 0;
+    g_BattleEffects[slot].timer        = 0;
 }
 
 /* The retail leaves this unit's payload word in $a1 at the call. The callee

@@ -63,7 +63,7 @@ MATCH static void BMagic_TemptationSpawnActors(void) {
             if (slot != GAME_NONE) {
                 work                                   = SELF(PartyMember);
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-                BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
+                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
                 BMAGIC_EFFECT_SLOTS[slot].arg.count    = ((i & BYTE_MASK) * 4) + 8;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = work;
                 SELF(PartyMember)->param.tick += 1;
@@ -95,8 +95,8 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                                 g_BattleEffects[slot].pick.work    = j + 4;
                                 g_BattleEffects[slot].arg.count    = (j & BYTE_MASK) * 5 + 1;
-                                g_BattleEffects[slot].unk_0B       = battler;
-                                g_BattleEffects[slot].unk_0A       = (j & BYTE_MASK) * 12;
+                                g_BattleEffects[slot].param.tick   = battler;
+                                g_BattleEffects[slot].timer        = (j & BYTE_MASK) * 12;
                                 SELF(PartyMember)->param.tick += 1;
                             }
                         } else {
@@ -105,8 +105,8 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                                 g_BattleEffects[slot].pick.work    = 8;
                                 g_BattleEffects[slot].arg.count    = (j & BYTE_MASK) * 5 + 1;
-                                g_BattleEffects[slot].unk_0B       = battler;
-                                g_BattleEffects[slot].unk_0A       = (j & BYTE_MASK) * 12;
+                                g_BattleEffects[slot].param.tick   = battler;
+                                g_BattleEffects[slot].timer        = (j & BYTE_MASK) * 12;
                                 SELF(PartyMember)->param.tick += 1;
                             }
                         }
@@ -127,8 +127,8 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                                 g_BattleEffects[slot].pick.work    = j + 4;
                                 g_BattleEffects[slot].arg.count    = (j & BYTE_MASK) * 5 + 1;
-                                g_BattleEffects[slot].unk_0B       = i;
-                                g_BattleEffects[slot].unk_0A       = (j & BYTE_MASK) * 12;
+                                g_BattleEffects[slot].param.tick   = i;
+                                g_BattleEffects[slot].timer        = (j & BYTE_MASK) * 12;
                                 SELF(PartyMember)->param.tick += 1;
                             }
                         } else {
@@ -137,8 +137,8 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                                 g_BattleEffects[slot].pick.work    = 8;
                                 g_BattleEffects[slot].arg.count    = (j & BYTE_MASK) * 5 + 1;
-                                g_BattleEffects[slot].unk_0B       = i;
-                                g_BattleEffects[slot].unk_0A       = (j & BYTE_MASK) * 12;
+                                g_BattleEffects[slot].param.tick   = i;
+                                g_BattleEffects[slot].timer        = (j & BYTE_MASK) * 12;
                                 SELF(PartyMember)->param.tick += 1;
                             }
                         }

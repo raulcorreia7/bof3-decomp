@@ -70,7 +70,7 @@ MATCH static void BMagic_ChlorineRelease(void) {
             slot                               = Battle_AllocEffect(1, 42) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
-            g_BattleEffects[slot].unk_0B       = i;
+            g_BattleEffects[slot].param.tick   = i;
             g_BattleEffects[slot].arg.count    = i * 4 + 1;
             SELF(PartyMember)->param.tick += 1;
             i++;

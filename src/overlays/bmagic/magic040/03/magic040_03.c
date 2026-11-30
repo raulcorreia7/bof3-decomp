@@ -58,7 +58,7 @@ MATCH static void BMagic_EnlightenApply(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].pick.work    = 3;
         g_BattleEffects[slot].arg.count    = 1;
-        g_BattleEffects[slot].unk_0A       = 0;
+        g_BattleEffects[slot].timer        = 0;
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
     } else {
@@ -66,7 +66,7 @@ MATCH static void BMagic_EnlightenApply(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].pick.work    = 8;
         g_BattleEffects[slot].arg.count    = 1;
-        g_BattleEffects[slot].unk_0A       = 0;
+        g_BattleEffects[slot].timer        = 0;
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
     }

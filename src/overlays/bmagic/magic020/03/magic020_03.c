@@ -29,7 +29,7 @@ MATCH static void BMagic_DisembowelStart(void) {
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
         g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
         g_BattleEffects[index & BYTE_MASK].arg.count    = (i ^ 3) + 1;
-        g_BattleEffects[index & BYTE_MASK].unk_0B       = i ^ 3;
+        g_BattleEffects[index & BYTE_MASK].param.tick   = i ^ 3;
     }
     index = Battle_AllocEffect(1, 46);
     Effect_CopyActiveBattlerToSlot(index);
@@ -68,7 +68,7 @@ MATCH static void BMagic_DisembowelDarken(void) {
                 work                               = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 2;
                 g_BattleEffects[slot].header.step  = 0;
-                g_BattleEffects[slot].unk_0B       = i;
+                g_BattleEffects[slot].param.tick   = i;
                 g_BattleEffects[slot].arg.count    = (i * 8) + 1;
                 g_BattleEffects[slot].target.party = work;
                 SELF(PartyMember)->param.tick += 1;

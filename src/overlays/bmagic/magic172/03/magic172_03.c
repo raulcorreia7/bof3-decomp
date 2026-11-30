@@ -43,7 +43,7 @@ MATCH static void BMagic_MagicBallInit(void) {
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].pick.variant = first_slot;
         g_BattleEffects[slot].arg.count    = i + 1;
-        g_BattleEffects[slot].unk_0B       = i;
+        g_BattleEffects[slot].param.tick   = i;
         g_BattleEffects[slot].target.party = target;
         SELF(PartyMember)->param.tick += 1;
         i++;

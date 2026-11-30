@@ -46,8 +46,8 @@ MATCH static void BMagic_IceblastStart(void) {
         g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
         g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
         g_BattleEffects[slot].arg.count    = 48 - i * 4;
-        g_BattleEffects[slot].unk_0B       = i;
-        g_BattleEffects[slot].unk_0A       = 0;
+        g_BattleEffects[slot].param.tick   = i;
+        g_BattleEffects[slot].timer        = 0;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->arg.count = 0;

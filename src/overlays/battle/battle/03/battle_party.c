@@ -1390,7 +1390,7 @@ MATCH void Battle_PartyStartFormEffect(void) {
     g_BattleEffects[effect_slot & BYTE_MASK].header.step  = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].sub.step     = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].pick.variant = 0;
-    g_BattleEffects[effect_slot & BYTE_MASK].unk_0B       = effect_slot;
+    g_BattleEffects[effect_slot & BYTE_MASK].param.tick   = effect_slot;
     g_BattleEffects[effect_slot & BYTE_MASK].target.party = SELF(PartyMember);
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_HIDDEN;
     SELF(PartyMember)->arg.count      = 0x10;

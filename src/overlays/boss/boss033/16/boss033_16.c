@@ -47,7 +47,7 @@ MATCH static void func_800C18E4(void) {
     g_BattleEffects[slot & BYTE_MASK].header.step  = 0;
     g_BattleEffects[slot & BYTE_MASK].sub.work     = 0;
     g_BattleEffects[slot & BYTE_MASK].pick.work    = 0;
-    g_BattleEffects[slot & BYTE_MASK].unk_0B       = slot;
+    g_BattleEffects[slot & BYTE_MASK].param.tick   = slot;
     g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
     SELF(PartyMember)->arg.count                   = slot;
     SELF(PartyMember)->timer                       = 16;
@@ -234,7 +234,7 @@ MATCH static void func_800C20CC(void) {
         g_BattleEffects[index & BYTE_MASK].header.flags = g_BattleEffects[index & BYTE_MASK].header.flags & 0xBF;
         work                                            = SELF_BYTES;
         g_BattleEffects[index & BYTE_MASK].target.bytes = work;
-        g_BattleEffects[index & BYTE_MASK].unk_0B       = work[0xB];
+        g_BattleEffects[index & BYTE_MASK].param.tick   = work[0xB];
         work                                            = SELF_BYTES;
         if (work[0xB] != 0) {
             work[0xB]--;
