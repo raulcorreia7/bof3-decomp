@@ -2,6 +2,10 @@
 g_SceneEventStep_u8 = { addr = 0x801448EC, type = "u8", alias = true, source = "The scene event step byte (0x801448EC) as a u8 array; Fishing_ShowLocation and func_801F3EE8 read and step it." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_TrailStart = { addr = 0x801F2C48, type = "func", source = "places the actor and starts the trail" }
+Area_TrailRise = { addr = 0x801F2CE4, type = "func", source = "steps the trail and plays the sound when the timer starts" }
+Area_TrailHold = { addr = 0x801F2D80, type = "func", source = "steps the trail and counts the timer down" }
+Area_TrailFade = { addr = 0x801F2E04, type = "func", source = "steps the trail and counts the timer down to the next mode" }
 Area_AdvanceMode = { addr = 0x801F2E88, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AdvanceMode_801F2EA8 = { addr = 0x801F2EA8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AdvanceMode_801F2EC8 = { addr = 0x801F2EC8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }

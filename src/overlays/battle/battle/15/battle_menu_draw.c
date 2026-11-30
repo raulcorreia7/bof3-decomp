@@ -942,8 +942,8 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
         text_table = D_800B6EC4[task->v.abilities.ability_type];
     }
     UI_TextDraw((s16)((u16)task->pos.vx + 0x4E - strlen(text_table) * 4), (s16)(task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, text_table);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->v.abilities.tabs & 2) ? &s_BattleAbilityLine1FlagRun : &s_BattleAbilityLine1Run, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->v.abilities.tabs & 1) ? &s_BattleAbilityLine2FlagRun : &s_BattleAbilityLine2Run, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->v.abilities.tabs & 2) ? s_BattleAbilityLine1FlagRun : s_BattleAbilityLine1Run, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->v.abilities.tabs & 1) ? s_BattleAbilityLine2FlagRun : s_BattleAbilityLine2Run, UI_SPRITE_ALT_PAGE);
     flags = task->v.abilities.tabs;
     if (!(flags & 0xF0)) {
         task->v.abilities.tabs = 0;
@@ -1230,10 +1230,10 @@ MATCH static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected) {
     style = &g_WindowStyle;
     UI_WindowDraw((u16)x, (u16)y, 45u, 20u, 0u, *style);
     UI_TextDraw((x + 12), (y + 3), selected != GAME_NONE && selected != 0 ? 7 : 0, MENU_LABEL_LENGTH, (u8*)&s_BattlePanelUseLabel);
-    UI_SpriteDrawRun(x, y, selected == 0 ? &s_BattlePanelUnselectedMarker : &s_BattlePanelSelectedMarker, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(x, y, selected == 0 ? s_BattlePanelUnselectedMarker : s_BattlePanelSelectedMarker, UI_SPRITE_ALT_PAGE);
 
     slot_x = (x + 0x30);
     UI_WindowDraw((u16)slot_x, (u16)y, 45u, 20u, 0u, *style);
     UI_TextDraw((x + 55), (y + 3), selected != GAME_NONE && selected != 1 ? 7 : 0, MENU_LABEL_LENGTH, (u8*)&s_BattlePanelEquipLabel);
-    UI_SpriteDrawRun(slot_x, y, selected == 1 ? &s_BattlePanelUnselectedMarker : &s_BattlePanelSelectedMarker, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(slot_x, y, selected == 1 ? s_BattlePanelUnselectedMarker : s_BattlePanelSelectedMarker, UI_SPRITE_ALT_PAGE);
 }

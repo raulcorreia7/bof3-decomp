@@ -407,21 +407,21 @@ extern u8                    s_BattleFrameTitles[2][5];
 /* D_800B6D68 */
 extern u8                    s_BattleAbilityIcon[25];
 /* D_800B6D84 */
-extern u8                    s_BattleAbilityLine1Run[12];
+extern SpriteRunPart         s_BattleAbilityLine1Run[4];
 /* D_800B6D90 */
-extern u8                    s_BattleAbilityLine2Run[12];
+extern SpriteRunPart         s_BattleAbilityLine2Run[4];
 /* D_800B6D9C */
-extern u8                    s_BattleAbilityLine1FlagRun[12];
+extern SpriteRunPart         s_BattleAbilityLine1FlagRun[4];
 /* D_800B6DA8 */
-extern u8                    s_BattleAbilityLine2FlagRun[12];
+extern SpriteRunPart         s_BattleAbilityLine2FlagRun[4];
 /* The panel slots' palette and sprite blocks; Battle_DrawUseEquipBoxes hands their
  * addresses to func_8014F800 and UI_SpriteDrawRun. */
 /* D_800B6DCC */
-extern u8                    s_BattlePanelSelectedMarker[6];
+extern SpriteRunPart         s_BattlePanelSelectedMarker[2];
 /* D_800B6DD4 */
-extern u8                    s_BattlePanelUnselectedMarker[6];
+extern SpriteRunPart         s_BattlePanelUnselectedMarker[2];
 /* D_800B6DDC */
-extern u8                    s_BattlePanelValueRun[42];
+extern SpriteRunPart         s_BattlePanelValueRun[14];
 /* D_800B6E08 */
 extern Callback              g_BattlePanelModeHandlers[6];
 /* D_800B6E20 */

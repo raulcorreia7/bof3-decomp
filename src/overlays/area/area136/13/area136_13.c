@@ -49,7 +49,8 @@ MATCH static void Area_BoostCounterSetCellCode51(void) {
     Area_CellSetCode(9, 91, 0x51);
 }
 
-MATCH static void func_801F2E50(void) {
+/* func_801F2E50 */
+MATCH static void Area_SpawnMember1Effect2(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -69,7 +70,8 @@ MATCH static void func_801F2E50(void) {
     }
 }
 
-MATCH static void func_801F2ED0(void) {
+/* func_801F2ED0 */
+MATCH static void Area_SpawnMember2Effect2(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -89,7 +91,8 @@ MATCH static void func_801F2ED0(void) {
     }
 }
 
-MATCH static void func_801F2F50(void) {
+/* func_801F2F50 */
+MATCH static void Area_SpawnMember1Effect1(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -127,7 +130,8 @@ MATCH static void func_801F3018(void) {
     }
 }
 
-MATCH static void func_801F3048(void) {
+/* func_801F3048 */
+MATCH static void Area_SpawnMember1Effect3(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -147,7 +151,8 @@ MATCH static void func_801F3048(void) {
     }
 }
 
-MATCH void func_801F30C8(void) {
+/* func_801F30C8 */
+MATCH void Area_SpawnLeaderEffect1(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -171,7 +176,8 @@ MATCH void func_801F30C8(void) {
 
 #include "overlays/area/shared/Area_AddCameraOffsetY2.h"
 
-MATCH void func_801F3198(void) {
+/* func_801F3198 */
+MATCH void Area_BoostCounterEvent(void) {
     u8* state;
 
     switch (g_SceneEventState.step) {

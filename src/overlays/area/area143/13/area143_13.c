@@ -5,7 +5,7 @@
 
 static void Area_SparkEmittersSeed(void);
 static s32  Area_SparksStep();
-static void func_801F3584(s32 height, s32 y, s32 flag);
+static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag);
 static void Area_DrawLightPillar(s32* pos);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
@@ -187,7 +187,7 @@ MATCH static void func_801F3278(void) {
     bottom = z - 0x18;
     CLAMP_MIN(bottom, 0);
 
-    func_801F3584(top, bottom, 1);
+    Area_DragnierSurfaceDrawRing(top, bottom, 1);
 
     if (bottom >= 0x100) {
         SELF(Actor)->pos.z.fixed = 0;
@@ -283,14 +283,14 @@ MATCH void func_801F3304(void) {
     }
     point8 = value;
 
-    func_801F3584(top, point1, 1);
-    func_801F3584(point1, point2, 0);
-    func_801F3584(point2, point3, 1);
-    func_801F3584(point3, point4, 0);
-    func_801F3584(point4, point5, 1);
-    func_801F3584(point5, point6, 0);
-    func_801F3584(point6, point7, 1);
-    func_801F3584(point7, point8, 0);
+    Area_DragnierSurfaceDrawRing(top, point1, 1);
+    Area_DragnierSurfaceDrawRing(point1, point2, 0);
+    Area_DragnierSurfaceDrawRing(point2, point3, 1);
+    Area_DragnierSurfaceDrawRing(point3, point4, 0);
+    Area_DragnierSurfaceDrawRing(point4, point5, 1);
+    Area_DragnierSurfaceDrawRing(point5, point6, 0);
+    Area_DragnierSurfaceDrawRing(point6, point7, 1);
+    Area_DragnierSurfaceDrawRing(point7, point8, 0);
 
     if (top >= 0x100 && SELF(Actor)->param.unk_0B == 0) {
         Area_CellSetPalette(0xB, 0x22);
@@ -304,7 +304,8 @@ MATCH void func_801F3304(void) {
 
 /* Draws the light beam's ring band: thirty-two textured quads between the rim at radius height and
  * the rim at radius y. */
-MATCH static void func_801F3584(s32 height, s32 y, s32 flag) {
+/* func_801F3584 */
+MATCH static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag) {
     POLY_FT4* prim;
     s32       i;
     s32       j;

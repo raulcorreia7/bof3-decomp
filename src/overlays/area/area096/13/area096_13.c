@@ -1,7 +1,7 @@
 /* area096: one source file; the bytes show no boundary inside this image. */
 #include "area096_13.h"
 
-static void func_801F2ECC(s32 depth, s32 height);
+static void Area_FloorTilesDrawDeep(s32 depth, s32 height);
 
 /* area096's code in link order: one translation unit for the whole .text run. */
 
@@ -10,7 +10,8 @@ MATCH static s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_FloorTilesStartDeep(void) {
     u8* width;
 
     if (SYS_TestFlag(g_SceneEventFlags, 32) != 0) {
@@ -20,26 +21,28 @@ MATCH void func_801F2C48(void) {
         width                               = &AREA_MAP_BUNDLE->width;
         g_AreaCellCodes[*width * 60 + 0x45] = 0x10;
         g_AreaCellCodes[*width * 60 + 0x46] = 0x10;
-        func_801F2ECC(-0x100, 0x80);
+        Area_FloorTilesDrawDeep(-0x100, 0x80);
         SELF(Actor)->header.step += 1;
     }
 }
 
-MATCH static void func_801F2D04(void) {
+/* func_801F2D04 */
+MATCH static void Area_FloorTilesWaitDeep(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 32) != 0) {
         g_AreaSceneMode           = 1;
         SELF(Actor)->pos.z.fixed  = -0x100;
         SELF(Actor)->param.unk_0B = 0x80;
         SELF(Actor)->timer        = 10;
         SELF(Actor)->header.step++;
-        func_801F2ECC(-0x100, 0x80);
+        Area_FloorTilesDrawDeep(-0x100, 0x80);
     }
 }
 
-MATCH static void func_801F2D84(void) {
+/* func_801F2D84 */
+MATCH static void Area_FloorTilesTimer(void) {
     u8* width;
 
-    func_801F2ECC(SELF(Actor)->pos.z.fixed, 0x80);
+    Area_FloorTilesDrawDeep(SELF(Actor)->pos.z.fixed, 0x80);
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer == 0) {
         width                               = &AREA_MAP_BUNDLE->width;
@@ -55,10 +58,11 @@ MATCH static void func_801F2D84(void) {
 /* Area_SweepDepthStep */
 /* func_801F2E50 */
 MATCH static void Area_SweepDepthStep(void) {
-    AREA_DEPTH_SWEEP_STEP(func_801F2ECC);
+    AREA_DEPTH_SWEEP_STEP(Area_FloorTilesDrawDeep);
 }
 
-MATCH static void func_801F2ECC(s32 depth, s32 height) {
+/* func_801F2ECC */
+MATCH static void Area_FloorTilesDrawDeep(s32 depth, s32 height) {
     SVECTOR* vectors;
     u8*      prim;
     long     p;
@@ -136,7 +140,8 @@ MATCH static void func_801F32FC(void) {
 
 #include "overlays/area/shared/Area_StartDirectionalScript.h"
 
-MATCH static void func_801F34AC(void) {
+/* func_801F34AC */
+MATCH static void Area_TurnAtCellPreNue(void) {
     Actor* actor = SELF(Actor);
 
     if (COORD_INT(actor->pos.y) == 58) {
