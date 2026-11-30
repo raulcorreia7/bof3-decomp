@@ -15,8 +15,8 @@ PAIR = re.compile(r"^Renamed:\s*(\w+)\s*->\s*(\w+)", re.M)
 
 
 def pairs(log: str) -> dict[str, str]:
-    """Old name -> new name, for each `Renamed:` line of a commit log."""
-    return dict(PAIR.findall(log))
+    """Old name -> new name, for each `Renamed:` line of a commit log; the newest line for a name wins."""
+    return dict(reversed(PAIR.findall(log)))
 
 
 def since(base: str, head: str = "HEAD") -> dict[str, str]:
