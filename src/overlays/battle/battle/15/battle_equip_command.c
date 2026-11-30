@@ -7,7 +7,7 @@ MATCH void Battle_ChooseEquipAction(void) {
     u8* choice;
     u8  mode;
 
-    option                                        = &g_UIPanelTasks[21].unk_0A;
+    option                                        = &g_UIPanelTasks[21].v.choice.option;
     g_BattleMessages[(D_801EC328 - 1) & 0xF].text = UI_MessageGetText(*option == 0 ? 0x2F : 0x31);
     if (g_UIPanelTasks[21].state == 0) {
         g_UIPanelTasks[19].active = 1;
@@ -16,11 +16,11 @@ MATCH void Battle_ChooseEquipAction(void) {
     } else {
         g_UIPanelTasks[19].active = 0;
     }
-    choice  = &g_UIPanelTasks[21].unk_0B;
+    choice  = &g_UIPanelTasks[21].v.choice.choice;
     *choice = 0xFF;
     if ((g_PadStates[0].pressed & (PADLleft | PADLright)) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-        g_UIPanelTasks[21].unk_0A ^= 1;
+        g_UIPanelTasks[21].v.choice.option ^= 1;
     }
     if ((g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0) {
         g_UIPanelTasks[21].active = 0;
@@ -29,16 +29,16 @@ MATCH void Battle_ChooseEquipAction(void) {
         g_Battle.ui_step          = 1;
     } else if ((g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-        *choice = g_UIPanelTasks[21].unk_0A;
-        if (g_UIPanelTasks[21].unk_0A == 0) {
+        *choice = g_UIPanelTasks[21].v.choice.option;
+        if (g_UIPanelTasks[21].v.choice.option == 0) {
             Battle_InitEquipUsePanel();
             g_Battle.ui_mode += 3;
         } else {
             Battle_InitEquipChangePanel();
-            mode                      = g_Battle.ui_mode;
-            g_UIPanelTasks[17].unk_09 = g_BattleEquipSlot;
-            g_UIPanelTasks[17].unk_0C = g_UIPanelTasks[18].unk_0C;
-            g_Battle.ui_mode          = mode + 1;
+            mode                              = g_Battle.ui_mode;
+            g_UIPanelTasks[17].v.equip.slot   = g_BattleEquipSlot;
+            g_UIPanelTasks[17].v.equip.member = g_UIPanelTasks[18].v.slots.member;
+            g_Battle.ui_mode                  = mode + 1;
         }
     } else if ((g_PadStates[0].pressed & PADLdown) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -101,16 +101,16 @@ MATCH void Battle_SelectEquipSlot(void) {
     }
     if ((held & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0u) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-        cursor_value              = g_UIPanelTasks[17].unk_0A;
-        g_UIPanelTasks[17].unk_08 = 0;
-        g_UIPanelTasks[17].flags  = 0;
-        D_80148654                = 0;
-        counter                   = (u8*)&g_Battle.ui_mode;
-        counter_value             = *counter + 1;
-        selection_value           = g_BattleEquipSlot;
-        g_BattleListCursor        = cursor_value;
-        g_UIPanelTasks[18].unk_0B = selection_value;
-        *counter                  = counter_value;
+        cursor_value                        = g_UIPanelTasks[17].v.equip.first;
+        g_UIPanelTasks[17].v.equip.category = 0;
+        g_UIPanelTasks[17].flags            = 0;
+        D_80148654                          = 0;
+        counter                             = (u8*)&g_Battle.ui_mode;
+        counter_value                       = *counter + 1;
+        selection_value                     = g_BattleEquipSlot;
+        g_BattleListCursor                  = cursor_value;
+        g_UIPanelTasks[18].v.slots.selected = selection_value;
+        *counter                            = counter_value;
         return;
     }
     if ((trigger & PADLup) != 0) {
@@ -127,7 +127,7 @@ MATCH void Battle_SelectEquipSlot(void) {
             MEM(u8, (u32)&g_BattleEquipSlot) = 0;
         }
     }
-    g_UIPanelTasks[17].unk_09 = g_BattleEquipSlot;
+    g_UIPanelTasks[17].v.equip.slot = g_BattleEquipSlot;
 }
 
 /* Runs the equipment choice list: moves the cursor by row or page, shows the item description and applies or cancels the choice. */
@@ -144,7 +144,7 @@ MATCH void Battle_SelectEquipChoice(void) {
     if (g_UIPanelTasks[17].state == 0) {
         g_UIPanelTasks[19].active = 1;
         g_UIPanelTasks[19].pos.vx = g_UIPanelTasks[17].pos.vx + 7;
-        g_UIPanelTasks[19].pos.vy = (u16)(g_UIPanelTasks[17].pos.vy + ((g_UIPanelTasks[17].unk_0B - g_UIPanelTasks[17].unk_0A) * 13 + 26));
+        g_UIPanelTasks[19].pos.vy = (u16)(g_UIPanelTasks[17].pos.vy + ((g_UIPanelTasks[17].v.equip.cursor - g_UIPanelTasks[17].v.equip.first) * 13 + 26));
     } else {
         g_UIPanelTasks[19].active = 0;
     }
@@ -152,50 +152,50 @@ MATCH void Battle_SelectEquipChoice(void) {
     INPUT_REPEATED(*pad_state, (INPUT_DIRECTIONAL | PADL1 | PADR1));
     panel      = &g_UIPanelTasks[17];
     buttons    = INPUT_REPEATED(*pad_state, (PADLup | PADLdown | PADL1 | PADR1));
-    old_cursor = g_UIPanelTasks[17].unk_0B;
+    old_cursor = g_UIPanelTasks[17].v.equip.cursor;
     if (buttons & PADLup) {
         if (old_cursor != 0) {
-            g_UIPanelTasks[17].unk_0B = old_cursor - 1;
+            g_UIPanelTasks[17].v.equip.cursor = old_cursor - 1;
         }
-        if (g_UIPanelTasks[17].unk_0B < g_UIPanelTasks[17].unk_0A) {
+        if (g_UIPanelTasks[17].v.equip.cursor < g_UIPanelTasks[17].v.equip.first) {
             g_UIPanelTasks[17].u.addr.unk_10 = 0xF0;
         }
     } else if (buttons & PADLdown) {
         if (old_cursor < 0x7F) {
-            g_UIPanelTasks[17].unk_0B = old_cursor + 1;
+            g_UIPanelTasks[17].v.equip.cursor = old_cursor + 1;
         }
-        if (g_UIPanelTasks[17].unk_0B >= g_UIPanelTasks[17].unk_0A + 7) {
+        if (g_UIPanelTasks[17].v.equip.cursor >= g_UIPanelTasks[17].v.equip.first + 7) {
             g_UIPanelTasks[17].u.addr.unk_10 = 0x10;
         }
     } else if (buttons & PADL1) {
-        first_row = g_UIPanelTasks[17].unk_0A;
+        first_row = g_UIPanelTasks[17].v.equip.first;
         if (first_row == 0) {
-            g_UIPanelTasks[17].unk_0B = 0;
+            g_UIPanelTasks[17].v.equip.cursor = 0;
         } else if (first_row < 7) {
-            g_UIPanelTasks[17].unk_0B = old_cursor - first_row;
-            g_UIPanelTasks[17].unk_0A = 0;
+            g_UIPanelTasks[17].v.equip.cursor = old_cursor - first_row;
+            g_UIPanelTasks[17].v.equip.first  = 0;
         } else {
-            g_UIPanelTasks[17].unk_0B = old_cursor - 7;
-            g_UIPanelTasks[17].unk_0A = first_row - 7;
+            g_UIPanelTasks[17].v.equip.cursor = old_cursor - 7;
+            g_UIPanelTasks[17].v.equip.first  = first_row - 7;
         }
     } else if (buttons & PADR1) {
-        last_row = g_UIPanelTasks[17].unk_0A;
+        last_row = g_UIPanelTasks[17].v.equip.first;
         if (last_row == 0x79) {
-            g_UIPanelTasks[17].unk_0B = 0x7F;
+            g_UIPanelTasks[17].v.equip.cursor = 0x7F;
         } else if (last_row >= 0x73) {
-            next                      = old_cursor + 0x79;
-            g_UIPanelTasks[17].unk_0B = next - last_row;
-            g_UIPanelTasks[17].unk_0A = 0x79;
+            next                              = old_cursor + 0x79;
+            g_UIPanelTasks[17].v.equip.cursor = next - last_row;
+            g_UIPanelTasks[17].v.equip.first  = 0x79;
         } else {
-            g_UIPanelTasks[17].unk_0B = old_cursor + 7;
-            g_UIPanelTasks[17].unk_0A = last_row + 7;
+            g_UIPanelTasks[17].v.equip.cursor = old_cursor + 7;
+            g_UIPanelTasks[17].v.equip.first  = last_row + 7;
         }
     }
-    if (old_cursor != panel->unk_0B) {
+    if (old_cursor != panel->v.equip.cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
     item_id                                         = g_UIPanelTasks[17].flags;
-    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(Item_GetDescription(g_UIPanelTasks[17].unk_08, item_id) & 0xFFFF);
+    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(Item_GetDescription(g_UIPanelTasks[17].v.equip.category, item_id) & 0xFFFF);
     pad_state                                       = &g_PadStates[0].pressed;
     if (*pad_state & g_InputMasks[BATTLE_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -207,9 +207,9 @@ MATCH void Battle_SelectEquipChoice(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             Battle_ApplyEquipment();
         equip_exit:
-            g_UIPanelTasks[17].unk_0B = 0xFF;
-            g_UIPanelTasks[18].unk_0B = 0xFF;
-            g_UIPanelTasks[18].flags  = 1;
+            g_UIPanelTasks[17].v.equip.cursor   = 0xFF;
+            g_UIPanelTasks[18].v.slots.selected = 0xFF;
+            g_UIPanelTasks[18].flags            = 1;
             g_Battle.ui_mode -= 1;
             return;
         }
@@ -231,11 +231,11 @@ MATCH void Battle_SelectEquipItem(void) {
     if (g_UIPanelTasks[18].state == 0) {
         g_UIPanelTasks[19].active = 1;
         g_UIPanelTasks[19].pos.vx = g_UIPanelTasks[18].pos.vx + 6;
-        g_UIPanelTasks[19].pos.vy = (u16)(g_UIPanelTasks[18].pos.vy + ((g_UIPanelTasks[18].unk_0A * 0xD) + 0x57));
+        g_UIPanelTasks[19].pos.vy = (u16)(g_UIPanelTasks[18].pos.vy + ((g_UIPanelTasks[18].v.slots.cursor * 0xD) + 0x57));
     } else {
         g_UIPanelTasks[19].active = 0;
     }
-    g_BattleMessages[((D_801EC328 - 1) & BATTLE_RING_SLOT_MASK)].text = UI_MessageGetText(g_UIPanelTasks[21].unk_0A == 0 ? 0x30 : 0x32);
+    g_BattleMessages[((D_801EC328 - 1) & BATTLE_RING_SLOT_MASK)].text = UI_MessageGetText(g_UIPanelTasks[21].v.choice.option == 0 ? 0x30 : 0x32);
     pad_state                                                         = &g_PadStates[0].pressed;
     repeated                                                          = INPUT_REPEATED(*pad_state, (PADLup | PADLdown));
     pressed                                                           = *pad_state;
@@ -271,16 +271,16 @@ MATCH void Battle_SelectEquipItem(void) {
     }
     if (repeated & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        g_UIPanelTasks[18].unk_0A--;
-        if ((s8)g_UIPanelTasks[18].unk_0A < 0) {
-            g_UIPanelTasks[18].unk_0A = 5;
+        g_UIPanelTasks[18].v.slots.cursor--;
+        if ((s8)g_UIPanelTasks[18].v.slots.cursor < 0) {
+            g_UIPanelTasks[18].v.slots.cursor = 5;
         }
     }
     if (repeated & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        g_UIPanelTasks[18].unk_0A++;
-        if ((s8)g_UIPanelTasks[18].unk_0A >= 6) {
-            g_UIPanelTasks[18].unk_0A = 0;
+        g_UIPanelTasks[18].v.slots.cursor++;
+        if ((s8)g_UIPanelTasks[18].v.slots.cursor >= 6) {
+            g_UIPanelTasks[18].v.slots.cursor = 0;
         }
     }
 }
@@ -513,7 +513,7 @@ MATCH void Battle_ApplyEquipment(void) {
     u32 member_offset;
     u32 party_slot;
 
-    record   = (u8*)&g_Characters[g_CharSlot[g_PartyBattleOrder[g_UIPanelTasks[18].unk_0C]]];
+    record   = (u8*)&g_Characters[g_CharSlot[g_PartyBattleOrder[g_UIPanelTasks[18].v.slots.member]]];
     slots[0] = record + 0xE;
     slots[1] = record + 0xF;
     slots[2] = record + 0x10;
@@ -587,8 +587,8 @@ MATCH void Battle_PreviewEquipment(void) {
     u32 selectBit;
 
     saveBuf   = g_UIPanelTasks[17].flags;
-    selectBit = g_CharSlot[g_PartyBattleOrder[g_UIPanelTasks[18].unk_0C]];
-    if (((Item_GetEquipability(g_UIPanelTasks[17].unk_08, saveBuf) & BYTE_MASK) >> selectBit) & 0x1) {
+    selectBit = g_CharSlot[g_PartyBattleOrder[g_UIPanelTasks[18].v.slots.member]];
+    if (((Item_GetEquipability(g_UIPanelTasks[17].v.equip.category, saveBuf) & BYTE_MASK) >> selectBit) & 0x1) {
         g_UIPanelTasks[18].flags = 0;
         bitIndex                 = selectBit & BYTE_MASK;
     } else {
@@ -616,7 +616,7 @@ MATCH bool Battle_Unequip(void) {
     u32 i;
     u32 member_offset;
     u32 party_slot;
-    record   = (u8*)&g_Characters[g_CharSlot[g_PartyBattleOrder[g_UIPanelTasks[18].unk_0C]]];
+    record   = (u8*)&g_Characters[g_CharSlot[g_PartyBattleOrder[g_UIPanelTasks[18].v.slots.member]]];
     slots[0] = record + 0xE;
     slots[1] = record + 0xF;
     slots[2] = record + 0x10;
@@ -715,19 +715,19 @@ MATCH void Battle_InitEquipChangePanel(void) {
     u16            saved_x;
     u16            saved_y;
 
-    panel         = &g_UIPanelTasks[18];
-    panel->active = 1;
-    slot          = g_BattleMessageSlot;
-    panel->panel  = 8;
-    panel->mode   = 3;
-    panel->state  = 2;
-    panel->unk_0A = 0;
-    panel->unk_0B = 0xFF;
-    panel->unk_0C = slot[5];
-    D_801485D8    = &s_BattleEquipment[0];
-    panel->pos.vx = -0xAA;
-    panel->flags  = 1;
-    panel->pos.vy = 0x3F;
+    panel                   = &g_UIPanelTasks[18];
+    panel->active           = 1;
+    slot                    = g_BattleMessageSlot;
+    panel->panel            = 8;
+    panel->mode             = 3;
+    panel->state            = 2;
+    panel->v.slots.cursor   = 0;
+    panel->v.slots.selected = 0xFF;
+    panel->v.slots.member   = slot[5];
+    D_801485D8              = &s_BattleEquipment[0];
+    panel->pos.vx           = -0xAA;
+    panel->flags            = 1;
+    panel->pos.vy           = 0x3F;
     panel--;
     panel->active                    = 1;
     saved_x                          = g_UIPanelTasks[16].pos.vx;
@@ -735,12 +735,12 @@ MATCH void Battle_InitEquipChangePanel(void) {
     saved_y                          = g_UIPanelTasks[16].pos.vy;
     panel->mode                      = 4;
     panel->panel                     = 8;
-    panel->unk_0C                    = 0;
-    panel->unk_0A                    = 0;
-    panel->unk_0B                    = 0;
-    panel->unk_08                    = 0;
+    panel->v.slots.member            = 0;
+    panel->v.slots.cursor            = 0;
+    panel->v.slots.selected          = 0;
+    panel->v.slots.unk_08            = 0;
     panel->flags                     = 0;
-    panel->unk_09                    = 0;
+    panel->v.slots.unk_09            = 0;
     g_BattleChoicePanel.items.active = 0;
     g_BattleChoicePanel.items.pos.vx = SCREEN_WIDTH;
     panel->pos.vx                    = saved_x;
@@ -765,22 +765,22 @@ MATCH void Battle_InitEquipUsePanel(void) {
         three = 3;
     } while (0);
 
-    g_UIPanelTasks[18].panel  = eight;
-    g_UIPanelTasks[18].active = one;
-    g_UIPanelTasks[18].mode   = three;
-    g_BattlePanelMode         = three;
-    g_BattleEquipSlot         = 0;
-    g_UIPanelTasks[18].unk_0B = 0xFF;
-    entry_index               = slot[5];
-    D_801485D8                = &s_BattleEquipment[0];
-    g_UIPanelTasks[18].pos.vx = -0xAA;
-    g_UIPanelTasks[18].pos.vy = 0x3F;
-    g_UIPanelTasks[18].flags  = one;
-    g_BattleChoicePhase       = 4;
-    g_UIPanelTasks[18].unk_0C = entry_index;
-    tail_index                = slot[5];
-    g_UIPanelTasks[18].flags  = three;
-    D_80148656                = tail_index;
+    g_UIPanelTasks[18].panel            = eight;
+    g_UIPanelTasks[18].active           = one;
+    g_UIPanelTasks[18].mode             = three;
+    g_BattlePanelMode                   = three;
+    g_BattleEquipSlot                   = 0;
+    g_UIPanelTasks[18].v.slots.selected = 0xFF;
+    entry_index                         = slot[5];
+    D_801485D8                          = &s_BattleEquipment[0];
+    g_UIPanelTasks[18].pos.vx           = -0xAA;
+    g_UIPanelTasks[18].pos.vy           = 0x3F;
+    g_UIPanelTasks[18].flags            = one;
+    g_BattleChoicePhase                 = 4;
+    g_UIPanelTasks[18].v.slots.member   = entry_index;
+    tail_index                          = slot[5];
+    g_UIPanelTasks[18].flags            = three;
+    D_80148656                          = tail_index;
 }
 
 /* func_8009B20C */

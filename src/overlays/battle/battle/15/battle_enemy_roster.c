@@ -279,9 +279,9 @@ MATCH void Battle_PlaceEnemyPanels(void) {
                     (&g_UIPanelTasks[panel])->u.addr.unk_12 = y;
                     g_UIPanelTasks[panel].pos.vy            = y;
                     y                                       = y + 8;
-                    g_UIPanelTasks[panel].unk_0A            = k + 3;
-                    g_UIPanelTasks[panel].unk_08            = 0;
-                    g_UIPanelTasks[panel].unk_09            = 0;
+                    g_UIPanelTasks[panel].v.gauge.slot      = k + 3;
+                    g_UIPanelTasks[panel].v.gauge.w         = 0;
+                    g_UIPanelTasks[panel].v.gauge.h         = 0;
                 }
             }
             y = saved_y - 2;
@@ -322,9 +322,9 @@ MATCH void Battle_PlaceEnemyPanels(void) {
                     (&g_UIPanelTasks[panel])->u.addr.unk_12 = y;
                     g_UIPanelTasks[panel].pos.vy            = y;
                     y                                       = y + 8;
-                    g_UIPanelTasks[panel].unk_0A            = k + 3;
-                    g_UIPanelTasks[panel].unk_08            = 0;
-                    g_UIPanelTasks[panel].unk_09            = 0;
+                    g_UIPanelTasks[panel].v.gauge.slot      = k + 3;
+                    g_UIPanelTasks[panel].v.gauge.w         = 0;
+                    g_UIPanelTasks[panel].v.gauge.h         = 0;
                 }
             }
             y = saved_y - 2;

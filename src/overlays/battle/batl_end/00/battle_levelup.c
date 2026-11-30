@@ -105,68 +105,68 @@ MATCH void Battle_DrawLevelUpRows(void) {
     s32 y;
 
     y = 0x2C;
-    Battle_DrawResultWindow(0x14, 0x28, 0x118, g_UIPanelCurrent->unk_09);
-    if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 1) != 0) {
-        sprintf((char*)g_TextVariables[2], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 1));
-        if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 1) == 1) {
+    Battle_DrawResultWindow(0x14, 0x28, 0x118, g_UIPanelCurrent->v.result.height);
+    if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 1) != 0) {
+        sprintf((char*)g_TextVariables[2], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 1));
+        if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 1) == 1) {
             UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x7C));
         } else {
             UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xC));
         }
         y += 0x10;
     }
-    if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 2) != 0) {
-        sprintf((char*)g_TextVariables[3], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 2));
-        if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 2) == 1) {
+    if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 2) != 0) {
+        sprintf((char*)g_TextVariables[3], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 2));
+        if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 2) == 1) {
             UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x7D));
         } else {
             UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xD));
         }
         y += 0x10;
     }
-    if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 3) != 0) {
-        sprintf((char*)g_TextVariables[4], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 3));
-        if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 3) == 1) {
+    if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 3) != 0) {
+        sprintf((char*)g_TextVariables[4], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 3));
+        if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 3) == 1) {
             UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x78));
         } else {
             UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(8));
         }
         y += 0x10;
     }
-    if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 4) != 0) {
-        sprintf((char*)g_TextVariables[5], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 4));
-        if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 4) == 1) {
+    if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 4) != 0) {
+        sprintf((char*)g_TextVariables[5], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 4));
+        if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 4) == 1) {
             UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x79));
         } else {
             UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(9));
         }
         y += 0x10;
     }
-    if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 5) != 0) {
-        sprintf((char*)g_TextVariables[6], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 5));
-        if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 5) == 1) {
+    if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 5) != 0) {
+        sprintf((char*)g_TextVariables[6], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 5));
+        if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 5) == 1) {
             UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x7A));
         } else {
             UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xA));
         }
         y += 0x10;
     }
-    if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 6) != 0) {
-        sprintf((char*)g_TextVariables[7], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 6));
-        if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 6) == 1) {
+    if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 6) != 0) {
+        sprintf((char*)g_TextVariables[7], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 6));
+        if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 6) == 1) {
             UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x7B));
         } else {
             UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xB));
         }
         y += 0x10;
     }
-    if (g_LevelGrowth[g_UIPanelCurrent->unk_0A][g_UIPanelCurrent->unk_0B].ability != 0) {
-        SYS_CopyString(g_TextVariables[8], (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->unk_0A][g_UIPanelCurrent->unk_0B].ability].name, ABILITY_NAME_LENGTH);
+    if (g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].ability != 0) {
+        SYS_CopyString(g_TextVariables[8], (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].ability].name, ABILITY_NAME_LENGTH);
         UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x12));
         y += 0x10;
     }
-    if (g_LevelGrowth[g_UIPanelCurrent->unk_0A][g_UIPanelCurrent->unk_0B].extra_ability != 0) {
-        SYS_CopyString(g_TextVariables[9], (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->unk_0A][g_UIPanelCurrent->unk_0B].extra_ability].name, ABILITY_NAME_LENGTH);
+    if (g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].extra_ability != 0) {
+        SYS_CopyString(g_TextVariables[9], (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].extra_ability].name, ABILITY_NAME_LENGTH);
         UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x13));
     }
 }
@@ -211,7 +211,7 @@ MATCH void func_801F0650(void) {
     u16 x_offset;
     u16 y_offset;
 
-    Battle_DrawResultWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, 280, g_UIPanelCurrent->unk_09);
+    Battle_DrawResultWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, 280, g_UIPanelCurrent->v.result.height);
     for (slot = 0; slot < g_Battle.outcome.drop_count; slot++) {
         item = g_Battle.outcome.drops.items[slot];
         if (item != 0) {
@@ -240,7 +240,7 @@ MATCH void func_801F07E0(void) {
     u8* text;
 
     y = 0x2C;
-    Battle_DrawResultWindow(0x14, 0x28, 0x118, g_UIPanelCurrent->unk_09);
+    Battle_DrawResultWindow(0x14, 0x28, 0x118, g_UIPanelCurrent->v.result.height);
     /* FAKE: keep the row coordinate live across the panel call. */
     FAKE_USE(y);
     if (g_Battle.party_count != 0) {
