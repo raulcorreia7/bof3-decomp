@@ -25,7 +25,7 @@ extern Callback D_801FDDC8[];
 extern Callback D_801FDDD0[];
 extern void (*D_801FDDF0[])(FallingSpark* spark);
 
-/* One 32-byte row of Scena07Work.effects; a row is free while active is 0. */
+/* One 32-byte row of SceneSphereWork.effects; a row is free while active is 0. */
 typedef struct SceneEffectRow {
     u8  active; /* +0x00 */
     u8  unk_1;  /* +0x01 */
@@ -78,7 +78,7 @@ typedef struct Scena07Burst {
 ASSERT_SIZE(Scena07Burst, 0x14);
 
 /* The burst position record the start step fills. */
-#define SCENA07_BURST_RECORD (&SCENA07_WORK->burst)
+#define SCENA07_BURST_RECORD (&SCENE_SPHERE_WORK->burst)
 
 extern Scena07Burst* D_801FDFBC;
 
@@ -101,7 +101,7 @@ ASSERT_OFFSET(Scena07BurstBuffer, unk_514, 0x514);
 ASSERT_SIZE(Scena07BurstBuffer, 0x520);
 
 /* The area work memory (AREA_WORK) of this overlay: each table sits where its code puts it; the vertex and quad tables are the burst sphere. */
-typedef struct Scena07Work {
+typedef struct SceneSphereWork {
     FallingSpark       sparks[8];   /* 0x000 */
     Trail              panel_trail; /* 0x0E0 32 points of 0x18 bytes */
     u8                 pad_420[4];
@@ -115,19 +115,19 @@ typedef struct Scena07Work {
     u8                 shade[482];    /* 0x37F4 one tone per vertex; D_800E81D8 follows after 2 pad bytes */
     u8                 pad_39D6[2];
     s32                normal[3]; /* 0x39D8 the light direction D_800E81D8..D_800E81E0 */
-} Scena07Work;
+} SceneSphereWork;
 
-ASSERT_OFFSET(Scena07Work, panel_trail, 0x0E0);
-ASSERT_OFFSET(Scena07Work, burst_buffer, 0x424);
-ASSERT_OFFSET(Scena07Work, burst, 0x948);
-ASSERT_OFFSET(Scena07Work, effects, 0x95C);
-ASSERT_OFFSET(Scena07Work, vertices, 0x115C);
-ASSERT_OFFSET(Scena07Work, screen, 0x206C);
-ASSERT_OFFSET(Scena07Work, quads, 0x27F4);
-ASSERT_OFFSET(Scena07Work, shade, 0x37F4);
-ASSERT_OFFSET(Scena07Work, normal, 0x39D8);
+ASSERT_OFFSET(SceneSphereWork, panel_trail, 0x0E0);
+ASSERT_OFFSET(SceneSphereWork, burst_buffer, 0x424);
+ASSERT_OFFSET(SceneSphereWork, burst, 0x948);
+ASSERT_OFFSET(SceneSphereWork, effects, 0x95C);
+ASSERT_OFFSET(SceneSphereWork, vertices, 0x115C);
+ASSERT_OFFSET(SceneSphereWork, screen, 0x206C);
+ASSERT_OFFSET(SceneSphereWork, quads, 0x27F4);
+ASSERT_OFFSET(SceneSphereWork, shade, 0x37F4);
+ASSERT_OFFSET(SceneSphereWork, normal, 0x39D8);
 
-#define SCENA07_WORK MEM_PTR(Scena07Work, AREA_WORK)
+#define SCENE_SPHERE_WORK MEM_PTR(SceneSphereWork, AREA_WORK)
 
 extern s16                 D_800E595C;
 extern s16                 D_800E595E;
@@ -171,7 +171,7 @@ void      Trail_Draw(Trail* trail);
 extern u8 D_801FDFC8;
 
 /* The panel's trail in the work memory: 32 points of 0x18 bytes. kept: a folded constant, so a symbol cannot replace it without growing every panel step. */
-#define SCENA07_TRAIL (&SCENA07_WORK->panel_trail)
+#define SCENA07_TRAIL (&SCENE_SPHERE_WORK->panel_trail)
 
 /* The panel fade step func_801F72E0 and func_801F80F0 share. Every change must keep both members matching. */
 #define SCENA07_PANEL_FADE_STEP()    \

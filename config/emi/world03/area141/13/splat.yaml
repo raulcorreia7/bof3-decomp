@@ -20,5 +20,5 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0x1BD4, .data, payload]
+      - [0x1BD4, bin, area141_13_payload]
   - [0x2261]

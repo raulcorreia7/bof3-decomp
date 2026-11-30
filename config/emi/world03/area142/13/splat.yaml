@@ -16,5 +16,5 @@ segments:
     vram: 0x801F3554
     align: 4
     subsegments:
-      - [0x954, .data, payload]
+      - [0x954, bin, area142_13_payload]
   - [0xF84]

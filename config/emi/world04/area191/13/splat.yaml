@@ -17,5 +17,5 @@ segments:
     vram: 0x801F3C54
     align: 4
     subsegments:
-      - [0x1054, .data, g_AreaDesertCampTintModeHandlers]
+      - [0x1054, bin, area191_13_payload]
   - [0x17E4]
