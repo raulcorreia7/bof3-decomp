@@ -9,7 +9,8 @@
 
 #define SPARK_EMITTER_COUNT 8
 
-#define g_ScanBars          ((ScanBar*)(AREA_WORK + 0x18A0))
+/* The scan bars follow the sprite sparks and the emitters. */
+#define g_ScanBars          MEM_PTR(ScanBar, AREA_WORK + SPRITE_SPARK_COUNT * sizeof(SpriteSpark) + SPARK_EMITTER_COUNT * sizeof(SparkEmitter))
 
 /* D_801D27B0 */
 extern s8       g_SceneSparkEmitterOffsets[][2];

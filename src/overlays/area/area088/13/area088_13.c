@@ -16,7 +16,7 @@ MATCH void func_801F2C48(void) {
     FAKE_BARRIER(); /* FAKE: keeps the D_800E4B3E store below the work stores */
     D_800E4B3E = 0x60;
     do {
-        Trail_Update((Trail*)AREA_WORK);
+        Trail_Update(AREA_TRAIL);
         i += 1;
     } while ((i & BYTE_MASK) < 0x20U);
     SELF(Actor)->timer = 0;
@@ -32,8 +32,8 @@ MATCH s32 func_801F2CE4(void) {
     if (tick == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
     }
-    Trail_Update((Trail*)AREA_WORK);
-    Trail_Draw(MEM_PTR(Trail, AREA_WORK));
+    Trail_Update(AREA_TRAIL);
+    Trail_Draw(AREA_TRAIL);
     x                        = SELF(Actor)->pos.x.fixed + TO_COORD(1);
     SELF(Actor)->pos.x.fixed = x;
     if (x == TO_COORD(23)) {
@@ -45,8 +45,8 @@ MATCH s32 func_801F2CE4(void) {
 MATCH static void func_801F2D80(void) {
     u8 remaining;
 
-    Trail_Update((Trail*)AREA_WORK);
-    Trail_Draw(MEM_PTR(Trail, AREA_WORK));
+    Trail_Update(AREA_TRAIL);
+    Trail_Draw(AREA_TRAIL);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         SELF(Actor)->timer = 16;
@@ -55,8 +55,8 @@ MATCH static void func_801F2D80(void) {
 }
 
 MATCH static void func_801F2E04(void) {
-    Trail_Update(MEM_PTR(Trail, AREA_WORK));
-    Trail_Draw(MEM_PTR(Trail, AREA_WORK));
+    Trail_Update(AREA_TRAIL);
+    Trail_Draw(AREA_TRAIL);
     D_800E4B3E -= 6;
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->header.mode++;
