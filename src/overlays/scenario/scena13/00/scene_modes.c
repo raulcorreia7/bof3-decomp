@@ -421,8 +421,8 @@ MATCH void func_801F84B8(void) {
                 g_ScriptVars[0] = 0;
                 SYS_SetFlag(g_SceneFlags, 0);
                 func_8019FA28(0x7E, 0x4E0000, 0x2C8000, 1);
-                g_GameRequestType    = 0xFF;
-                g_GameEntryMode      = 0xFF;
+                g_GameRequestType    = GAME_NONE;
+                g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 4;
             }
             break;
@@ -469,8 +469,8 @@ MATCH void func_801F873C(void) {
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 2);
                 func_8019FA28(0xC2, TO_COORD(60) + COORD_HALF, TO_COORD(11), 0x81);
-                g_GameEntryMode      = 0xFF;
-                g_GamePrevSelection  = 0xFF;
+                g_GameEntryMode      = GAME_NONE;
+                g_GamePrevSelection  = GAME_NONE;
                 g_ScenarioState.step = 3;
             }
             break;
@@ -506,7 +506,7 @@ MATCH void func_801F873C(void) {
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 4);
                 func_8019FA28(0xC2, TO_COORD(60) + COORD_HALF, TO_COORD(11), 0x83);
-                g_GamePrevSelection  = 0xFF;
+                g_GamePrevSelection  = GAME_NONE;
                 g_ScenarioState.step = 7;
             }
             break;
@@ -536,8 +536,8 @@ MATCH void func_801F873C(void) {
             if ((u8)SND_XAIsIdle() != 0) {
                 func_801C16B8();
                 func_8019FA28(0x97, TO_COORD(51), TO_COORD(55), 1);
-                g_GameRequestType    = 0xFF;
-                g_GameEntryMode      = 0xFF;
+                g_GameRequestType    = GAME_NONE;
+                g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 11;
             }
             break;

@@ -36,7 +36,7 @@ MATCH void func_801F9570(void) {
         case 20:
             g_ScriptVars[0] = 0;
             func_8019FA28(0x56, TO_COORD(12), TO_COORD(9) + COORD_HALF, 3);
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 21;
             break;
         case 21:
@@ -55,7 +55,7 @@ MATCH void func_801F9570(void) {
             if (g_ScriptVars[0] == 8) {
                 SYS_SetFlag(g_SceneFlags, 0xE);
                 func_8019FA28(0x58, TO_COORD(36), TO_COORD(32), 0x81);
-                g_GamePrevSelection  = 0xFF;
+                g_GamePrevSelection  = GAME_NONE;
                 g_GameRequestType    = 1;
                 g_ScenarioState.step = 24;
             }
@@ -102,8 +102,8 @@ MATCH void func_801F9570(void) {
                 g_ScriptVars[0] = 0;
                 SYS_SetFlag(g_SceneFlags, 0xF);
                 func_8019FA28(0x56, TO_COORD(16), TO_COORD(9) + COORD_HALF, 3);
-                g_GameRequestType    = 0xFF;
-                g_GameEntryMode      = 0xFF;
+                g_GameRequestType    = GAME_NONE;
+                g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 30;
             }
             break;

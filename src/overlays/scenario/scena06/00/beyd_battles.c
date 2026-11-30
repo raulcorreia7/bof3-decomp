@@ -240,7 +240,7 @@ MATCH void Scene_BeydBattlesPart2Run(void) {
             g_ScenarioState.step = 10;
             SYS_SetFlag(g_SceneFlags, 31);
             Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(24), TO_COORD(60), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 10:
             if (g_ScriptVars[0] != 0x14) {

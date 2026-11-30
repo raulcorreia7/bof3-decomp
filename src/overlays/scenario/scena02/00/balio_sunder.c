@@ -300,7 +300,7 @@ MATCH void Scene_BalioSunderPart3Run(void) {
             g_ScriptVars[2] = 0;
             SYS_SetFlag(g_SceneFlags, 0x1E);
             Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN, TO_COORD(0x4F), TO_COORD(0x1A), AREA_ENTRY_MAP_LOADING);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 18:
         case 19:

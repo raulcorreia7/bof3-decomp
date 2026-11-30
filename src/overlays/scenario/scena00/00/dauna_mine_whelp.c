@@ -195,7 +195,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             SYS_SetFlag(g_SceneFlags, 4u);
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_WHELP, TO_COORD(99), TO_COORD(17), FACING_RIGHT);
             g_GameRequestType    = 9u;
-            g_GameEntryMode      = 0xFFu;
+            g_GameEntryMode      = GAME_NONE;
             g_ScenarioState.step = 0xBu;
             return;
         }

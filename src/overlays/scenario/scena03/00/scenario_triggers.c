@@ -29,8 +29,8 @@ MATCH void func_801FB268(void) {
             break;
         case 2:
             Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x68000, 0x230000, 1);
-            g_GameRequestType    = 0xFF;
-            g_GameEntryMode      = 0xFF;
+            g_GameRequestType    = GAME_NONE;
+            g_GameEntryMode      = GAME_NONE;
             g_ScenarioState.step = 3;
             break;
         case 3:

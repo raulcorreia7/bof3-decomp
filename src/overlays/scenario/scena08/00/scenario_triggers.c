@@ -86,9 +86,9 @@ MATCH void func_801FC45C(void) {
         case 0:
             if (!WINDOW_EFFECT_BUSY()) {
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, 0x138000, 0x238000, 0x84);
-                g_GameRequestType    = 0xFF;
-                g_GameEntryMode      = 0xFF;
-                g_GamePrevSelection  = 0xFF;
+                g_GameRequestType    = GAME_NONE;
+                g_GameEntryMode      = GAME_NONE;
+                g_GamePrevSelection  = GAME_NONE;
                 g_ScenarioState.step = 1;
             }
             break;
@@ -144,8 +144,8 @@ MATCH void func_801FC45C(void) {
             if (g_GameStateIndex != 2) {
                 SYS_SetFlag(g_SceneFlags, 0xC);
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_AFTER_BALIO_SUNDER, D_801FEA74, D_801FEA78, D_801FEA70);
-                g_GameEntryMode      = 0xFF;
-                g_GameRequestType    = 0xFF;
+                g_GameEntryMode      = GAME_NONE;
+                g_GameRequestType    = GAME_NONE;
                 g_ScenarioState.step = 8;
             }
             break;
@@ -645,7 +645,7 @@ MATCH void func_801FD704(void) {
             g_AreaDrawFlags = 0;
             Scene_RunScenario(6);
             Game_RequestAreaChange(AREA_ID_MIKBA_CHECKPOINT, TO_COORD(17), TO_COORD(23), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
-            g_GamePrevSelection      = 0xFF;
+            g_GamePrevSelection      = GAME_NONE;
             g_ScenarioState.timer_06 = 0x78;
             g_ScenarioState.step     = 15;
             break;

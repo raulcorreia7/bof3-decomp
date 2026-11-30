@@ -496,7 +496,7 @@ MATCH void func_801F86D8(void) {
             }
             g_AreaDrawFlags = 0;
             func_8019FA28(0x42, 0x190000, 0x120000, 0x80);
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 7;
             break;
         case 7:
@@ -547,7 +547,7 @@ MATCH void func_801F86D8(void) {
             }
             SYS_SetFlag(g_SceneFlags, 5);
             func_8019FA28(0x52, 0x480000, 0x580000, 0x81);
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 11;
             break;
         case 11:
@@ -632,7 +632,7 @@ MATCH void func_801F8C00(void) {
         case 5:
             if (g_ScriptVars[0] == 8) {
                 func_8019FA28(0x62, TO_COORD(56), TO_COORD(36), 1);
-                g_GamePrevSelection      = 0xFF;
+                g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.timer_06 = 0x55;
                 g_ScenarioState.step     = 6;
             }
@@ -1335,8 +1335,8 @@ MATCH void func_801FA98C(void) {
             break;
         case 2:
             func_8019FA28(0x80, 0x580000, 0x390000, 0x85);
-            g_GameRequestType    = 0xFF;
-            g_GameEntryMode      = 0xFF;
+            g_GameRequestType    = GAME_NONE;
+            g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x88;
             g_ScenarioState.step = 3;
             break;
@@ -1544,8 +1544,8 @@ MATCH void func_801FA98C(void) {
             g_AreaDrawFlags = 0;
             func_801C1DF0(2);
             func_8019FA28(0x84, 0x50000, 0x460000, 0x82);
-            g_GameRequestType        = 0xFF;
-            g_GameEntryMode          = 0xFF;
+            g_GameRequestType        = GAME_NONE;
+            g_GameEntryMode          = GAME_NONE;
             g_ScenarioState.timer_06 = 4;
             g_ScenarioState.step     = 0x16;
             break;
@@ -1868,7 +1868,7 @@ MATCH void func_801FA98C(void) {
             SYS_SetFlag(g_SceneFlags, 0x16);
             g_GameFlags &= ~0x80;
             func_8019FA28(0x5E, 0x320000, 0x210000, 0x8D);
-            g_GameRequestType    = 0xFF;
+            g_GameRequestType    = GAME_NONE;
             g_GameEntryMode      = 0;
             g_ScenarioState.step = 0x30;
             break;
@@ -1954,8 +1954,8 @@ MATCH void func_801FC280(void) {
         case 3:
             SYS_SetFlag(g_SceneFlags, 0x12);
             func_8019FA28(0x79, TO_COORD(43), TO_COORD(57), 0x80);
-            g_GameRequestType    = 0xFF;
-            g_GameEntryMode      = 0xFF;
+            g_GameRequestType    = GAME_NONE;
+            g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x86;
             g_ScenarioState.step = 4;
             break;
@@ -2032,7 +2032,7 @@ MATCH void func_801FC280(void) {
             g_ScriptVars[0] = 0;
             SYS_SetFlag(g_SceneFlags, 0x12);
             func_8019FA28(0x79, TO_COORD(39), TO_COORD(55), 7);
-            g_GameEntryMode = 0xFF;
+            g_GameEntryMode = GAME_NONE;
             Game_ClearScriptActive();
             if (SYS_TestFlag(g_SceneFlags, 0x1A)) {
                 SYS_SetFlag(D_8014554F, 9);
@@ -2248,8 +2248,8 @@ MATCH void func_801FCD80(void) {
         case 21:
             SYS_SetFlag(g_SceneFlags, 0x3C);
             func_8019FA28(0x78, TO_COORD(31) + COORD_HALF, TO_COORD(116) + COORD_HALF, 7);
-            g_GameRequestType    = 0xFF;
-            g_GameEntryMode      = 0xFF;
+            g_GameRequestType    = GAME_NONE;
+            g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x49;
             g_ScriptVars[0]      = 0;
             g_ScenarioState.step = 22;
@@ -2469,7 +2469,7 @@ MATCH s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
                 Game_SetScriptActive();
                 SYS_SetFlag(g_SceneFlags, 0x37);
                 func_8019FA28(0x78, 0x260000, 0x710000, 0x80);
-                g_GamePrevSelection      = 0xFF;
+                g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.state_04 = 0xD;
                 g_ScenarioState.step     = 0;
                 return 1;

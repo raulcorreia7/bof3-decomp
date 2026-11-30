@@ -1293,7 +1293,7 @@ MATCH void func_801FABA0(void) {
             g_Characters[D_80181B18].base.evasion         = 0xC;
             Scene_RunScenario(0);
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, TO_COORD(101), TO_COORD(8), FACING_UP);
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 7;
             break;
         case 7:
@@ -1301,7 +1301,7 @@ MATCH void func_801FABA0(void) {
                 break;
             }
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, TO_COORD(100), TO_COORD(18), FACING_UP);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             SYS_SetFlag(g_SceneFlags, 0);
             g_ScenarioState.step = 8;
             break;

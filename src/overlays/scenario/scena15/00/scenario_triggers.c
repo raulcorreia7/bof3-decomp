@@ -203,8 +203,8 @@ MATCH void func_801FCBAC(void) {
             }
             SYS_SetFlag(g_SceneFlags, 0x13);
             func_8019FA28(0xAE, TO_COORD(0x35), TO_COORD(0x27), 0);
-            g_GameEntryMode      = 0xFF;
-            g_GamePrevSelection  = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
+            g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 0x17;
             break;
         case 23:
@@ -298,7 +298,7 @@ MATCH void func_801FCBAC(void) {
         case 33:
             SYS_SetFlag(g_SceneFlags, 0x14);
             func_8019FA28(0xAE, TO_COORD(0x34), TO_COORD(0x27), 0x94);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x5F;
             g_ScenarioState.step = 0x22;
             break;
@@ -326,7 +326,7 @@ MATCH void func_801FCBAC(void) {
             break;
         case 37:
             func_8019FA28(0xC6, TO_COORD(0x17), TO_COORD(0x12), 0x82);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x5F;
             g_ScenarioState.step = 0x26;
             break;
@@ -357,7 +357,7 @@ MATCH void func_801FCBAC(void) {
             SYS_SetFlag(g_SceneFlags, 0x15);
             SYS_SetFlag(g_SceneEventFlags, 0x58);
             func_8019FA28(0xAD, TO_COORD(0x2E), TO_COORD(0x61), 0);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0xA1;
             g_ScenarioState.step = 0x2A;
             break;
@@ -393,7 +393,7 @@ MATCH void func_801FCBAC(void) {
             break;
         case 46:
             func_8019FA28(0xC6, TO_COORD(0x17), TO_COORD(0x12), 0x82);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x5F;
             g_ScenarioState.step = 0x2F;
             break;

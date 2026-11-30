@@ -40,7 +40,7 @@ MATCH void Scene_GenmelPart1Run(void) {
                 g_GameFlags |= 0x80;
                 Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(40), TO_COORD(34), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                 g_GameRequestType    = 1;
-                g_GameEntryMode      = 0xFF;
+                g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 4;
             } else {
                 g_ScenarioState.timer_06--;
@@ -327,8 +327,8 @@ MATCH void Scene_GenmelPart2Run(void) {
             break;
         case 17:
             func_8019FA28(0x63, TO_COORD_HALF(6), TO_COORD(35), 0x83);
-            g_GameRequestType    = 0xFF;
-            g_GameEntryMode      = 0xFF;
+            g_GameRequestType    = GAME_NONE;
+            g_GameEntryMode      = GAME_NONE;
             g_ScenarioState.step = 18;
             break;
         case 18:

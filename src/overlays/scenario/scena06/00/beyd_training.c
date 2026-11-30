@@ -25,7 +25,7 @@ MATCH void Scene_BeydTrainingRun(void) {
                 g_ScenarioState.step = 2;
                 g_ScenarioState.flags_01 |= 1;
                 Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(14), TO_COORD(60), 0x80);
-                g_GamePrevSelection = 0xFF;
+                g_GamePrevSelection = GAME_NONE;
             }
             break;
         case 2:

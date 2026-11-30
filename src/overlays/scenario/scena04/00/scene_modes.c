@@ -826,7 +826,7 @@ MATCH void func_801F8680(void) {
             g_ScriptVars[0] = 0;
             Game_RequestAreaChange(AREA_ID_MOMO_TOWER_OUTSIDE, TO_COORD(0x1E), TO_COORD(0x24), FACING_RIGHT);
             g_GamePrevSelection  = 0x54;
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             g_ScenarioState.step = 0x13;
             break;
         }
@@ -851,7 +851,7 @@ MATCH void func_801F8680(void) {
             g_ScriptVars[0] = 0;
             SYS_SetFlag(g_SceneFlags, 4);
             Game_RequestAreaChange(AREA_ID_MOMO_TOWER_FIRST_FLOOR, TO_COORD(0xAC), TO_COORD(0x21), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             g_ScenarioState.step = 0x15;
             break;
         }

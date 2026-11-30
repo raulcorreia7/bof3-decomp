@@ -104,7 +104,7 @@ MATCH void Scene_ParchPart1Run(void) {
             if (g_ScriptVars[3] == 1) {
                 g_ScenarioState.step = 0x1E;
                 Game_RequestAreaChange(AREA_ID_PARCH, 0x290000, 0x540000, 0x83);
-                g_GamePrevSelection = 0xFF;
+                g_GamePrevSelection = GAME_NONE;
             } else {
                 g_ScenarioState.step = 0x28;
                 Game_RequestAreaChange(AREA_ID_PARCH, 0x290000, 0x540000, 0x84);

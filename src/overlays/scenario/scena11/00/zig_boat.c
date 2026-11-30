@@ -48,7 +48,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             g_ScriptVars[2]      = 2;
             g_ScenarioState.step = 4;
             Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x50000, 0x5D0000, 0x83);
-            g_GameEntryMode = 0xFF;
+            g_GameEntryMode = GAME_NONE;
             break;
         }
         case 4: {

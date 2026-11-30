@@ -48,11 +48,11 @@ MATCH void Scene_GarrFightPart1Run(void) {
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(7), 0x85);
-                    g_GamePrevSelection = 0xFF;
+                    g_GamePrevSelection = GAME_NONE;
                     break;
                 case 2:
                     Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(7), 0x84);
-                    g_GamePrevSelection = 0xFF;
+                    g_GamePrevSelection = GAME_NONE;
                     break;
             }
             break;
@@ -83,7 +83,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             g_ScriptVars[2]      = 1;
             g_ScenarioState.step = 7;
             Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(198), TO_COORD(15) + COORD_HALF, 0x82);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 7:
             g_AreaDrawFlags      = 0x1F;

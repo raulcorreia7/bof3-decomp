@@ -560,7 +560,7 @@ MATCH void func_801F8A04(void) {
             g_ScenarioState.step = 22;
             SYS_SetFlag(g_SceneFlags, 0x17);
             Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, TO_COORD(68), TO_COORD_HALF(8), 0x82);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 22:
             if (WINDOW_EFFECT_BUSY()) {
@@ -1104,7 +1104,7 @@ MATCH void func_801F9F0C(void) {
             g_ScenarioState.step = 1;
             g_GameFlags ^= 0x20;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x68000, 0x598000, 0x80);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 1:
             g_AreaDrawFlags = 0x1F;
@@ -1122,7 +1122,7 @@ MATCH void func_801F9F0C(void) {
             g_ScenarioState.step = 3;
             SYS_SetFlag(g_SceneFlags, 0x15);
             Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, 0x238000, 0x310000, 6);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         }
         case 3:
@@ -1172,7 +1172,7 @@ MATCH void func_801F9F0C(void) {
             g_ScriptVars[2]      = 3;
             g_ScriptVars[1]      = 2;
             g_ScenarioState.step = 7;
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x100000, 0x490000, 0x82);
             g_GamePrevSelection = 0x90;
             break;
@@ -1190,7 +1190,7 @@ MATCH void func_801F9F0C(void) {
             g_ScriptVars[2]      = 4;
             g_ScriptVars[1]      = 3;
             g_ScenarioState.step = 9;
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x3C0000, 0x2F0000, 0x83);
             g_GamePrevSelection = 0x90;
             break;
@@ -1208,7 +1208,7 @@ MATCH void func_801F9F0C(void) {
             g_ScriptVars[2]      = 4;
             g_ScriptVars[1]      = 4;
             g_ScenarioState.step = 0xB;
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_GameFlags ^= 8;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x68000, 0x88000, 0x84);
             g_GamePrevSelection = 0x90;
@@ -1223,7 +1223,7 @@ MATCH void func_801F9F0C(void) {
             g_ScriptVars[1]      = 5;
             g_ScenarioState.step = 0xC;
             g_ScriptVars[2]      = 0;
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_GameFlags ^= 8;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x78000, 0x1F0000, 0x85);
             g_GamePrevSelection = 0x90;
@@ -1239,7 +1239,7 @@ MATCH void func_801F9F0C(void) {
             g_ScriptVars[2]      = 4;
             g_ScriptVars[1]      = 6;
             g_ScenarioState.step = 0xD;
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_GameFlags |= 8;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x120000, 0x340000, 0x89);
             g_GamePrevSelection = 0x90;
@@ -1258,7 +1258,7 @@ MATCH void func_801F9F0C(void) {
             g_ScriptVars[1]      = 7;
             g_ScenarioState.step = 0xF;
             g_ScriptVars[2]      = 0;
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_GameFlags ^= 8;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x1D8000, 0x98000, 0x8A);
             g_GamePrevSelection = 0x90;
@@ -1273,7 +1273,7 @@ MATCH void func_801F9F0C(void) {
             g_ScriptVars[1]      = 8;
             g_ScenarioState.step = 0x10;
             g_ScriptVars[2]      = 0;
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x40000, 0x3E0000, 0x8B);
             g_GamePrevSelection = 0x90;
             break;
@@ -1287,7 +1287,7 @@ MATCH void func_801F9F0C(void) {
             g_ScenarioState.step = 0x11;
             g_ScriptVars[2]      = 0;
             g_ScriptVars[1]      = 0;
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0xA0000, 0x5A0000, 0x8C);
             g_GamePrevSelection = 0x90;
             break;
@@ -1301,7 +1301,7 @@ MATCH void func_801F9F0C(void) {
             g_ScriptVars[2]      = 5;
             g_ScriptVars[1]      = 9;
             g_ScenarioState.step = 0x12;
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x120000, 0x400000, 0x8D);
             g_GamePrevSelection = 0x90;
             break;
@@ -1343,7 +1343,7 @@ MATCH void func_801F9F0C(void) {
             g_ScenarioState.step = 0x16;
             SYS_SetFlag(g_SceneFlags, 0x29);
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x120000, 0x400000, 0x8E);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 22:
             if (g_ScriptVars[0] != 4) {

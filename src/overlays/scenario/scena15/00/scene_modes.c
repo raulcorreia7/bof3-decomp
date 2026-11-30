@@ -1228,11 +1228,11 @@ MATCH void func_801FA9DC(void) {
                     SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 2);
                     SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 3);
                     func_8019FA28(0xC1, 0x1A8000, 0x1C0000, 0x84);
-                    g_GameEntryMode = 0xFF;
+                    g_GameEntryMode = GAME_NONE;
                 }
                 SYS_SetFlag(g_SceneEventFlags, 0x8A);
                 D_80143F1D               = 0xFF;
-                g_GamePrevSelection      = 0xFF;
+                g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.flags_01 &= ~1;
@@ -1416,7 +1416,7 @@ MATCH void func_801FAFA8(void) {
         case 24:
             SYS_SetFlag(g_SceneFlags, 2);
             func_8019FA28(0x58, 0x3E0000, 0x210000, 0x82);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             D_80143F1D           = 0xFF;
             g_GamePrevSelection  = 0x8E;
             g_ScenarioState.step = 0x19;

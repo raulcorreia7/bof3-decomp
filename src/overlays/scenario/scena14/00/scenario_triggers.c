@@ -724,7 +724,7 @@ MATCH void func_801FA9C8(void) {
             break;
         case 15:
             Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD_HALF(32), TO_COORD_HALF(38), 0x89);
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 16;
             break;
         case 16:

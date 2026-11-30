@@ -311,7 +311,7 @@ MATCH void func_801F7BA0(void) {
                     SYS_SetFlag(g_SceneFlags, 2);
                     SYS_SetFlag(g_SceneFlags, 3);
                     Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, TO_COORD_HALF(26), TO_COORD(28), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
-                    g_GameEntryMode = 0xFF;
+                    g_GameEntryMode = GAME_NONE;
                 }
                 SYS_SetFlag(g_SceneEventFlags, 0x8A);
                 g_GameRequestType        = GAME_NONE;
@@ -475,8 +475,8 @@ MATCH void func_801F7FB8(void) {
             break;
         case 15:
             Game_RequestAreaChange(AREA_ID_DESERT_CAMP_FIRST, TO_COORD(73), TO_COORD(13), AREA_ENTRY_MAP_LOADING | FACING_UP);
-            g_GameEntryMode      = 0xFF;
-            g_GameRequestType    = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
+            g_GameRequestType    = GAME_NONE;
             g_ScenarioState.step = 16;
             break;
         case 16:

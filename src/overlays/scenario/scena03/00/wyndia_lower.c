@@ -36,7 +36,7 @@ MATCH void Scene_WyndiaLowerRun(void) {
         case 3:
             if (g_GameStateIndex != 2) {
                 Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD(45), TO_COORD(40), 0x81);
-                g_GameEntryMode      = 0xFF;
+                g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 4;
             }
             break;

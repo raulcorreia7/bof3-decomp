@@ -135,7 +135,7 @@ MATCH void Scene_RhapalaDockPart2Run(void) {
         case 0:
             g_ScenarioState.step = 1;
             Game_RequestAreaChange(AREA_ID_WYNDIA_HONEY_BALCONY, TO_COORD(113) + COORD_HALF, TO_COORD(9), AREA_ENTRY_MAP_LOADING);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 1:
             if (WINDOW_EFFECT_BUSY()) {
