@@ -1,5 +1,5 @@
 #!/bin/sh
-# Reject tracked retail media, files over 1 MiB (config/symbols/<image>.toml and config/attempts.jsonl, the append-only tables: 4 MiB), relative includes or imports, relative splat rows, struct members of enum type, old-style (K&R) definitions, prototypes that differ from their definition, and sources no image layout compiles. Needs no build inputs.
+# Reject tracked retail media, files over 1 MiB (config/symbols/<image>.toml and config/attempts.jsonl, the append-only tables: 4 MiB), relative includes or imports, relative splat rows, old-style (K&R) definitions, and what check_sources.py rejects: struct members of enum type, prototypes that differ from their definition, sources no image layout compiles. Needs no build inputs.
 set -eu
 case "${1:-}" in
 -h | --help) sed -n '2,2p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
@@ -215,7 +215,5 @@ if [ -n "$base" ]; then
 	fi
 	[ "$bad" = 0 ] || exit 1
 fi
-python3 tools/check_enum_members.py
 python3 tools/check_sources.py
-python3 tools/check_signatures.py
 echo "check-tree: ok"

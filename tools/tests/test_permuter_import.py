@@ -4,13 +4,7 @@ import subprocess
 from pathlib import Path
 
 from bof3.core.paths import ROOT
-from permuter_import import PERMUTER_FLAGS, function_name
-
-
-def test_an_assembly_unit_gives_the_macro_argument(tmp_path: Path) -> None:
-    source = tmp_path / "a.c"
-    source.write_text("#if BOF3_USE_ASM\nMATCH INCLUDE_ASM(func_801642F4);\n#endif\n")
-    assert function_name(source) == "func_801642F4"
+from permuter_import import PERMUTER_FLAGS
 
 
 def test_psyq_register_names_stay_out_of_the_preprocessed_source(

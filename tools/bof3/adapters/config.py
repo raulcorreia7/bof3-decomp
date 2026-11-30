@@ -7,7 +7,7 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-from bof3.adapters.git import git
+from bof3.adapters.git import cat_files, git
 from bof3.core.paths import CONFIG
 from bof3.symbols import SPLIT, parse
 
@@ -27,7 +27,7 @@ def symbols_text(root: Path, rev: str | None = None) -> str:
     if rev is None:
         return "".join(p.read_text(encoding="utf-8") for p in symbol_files(root))
     names = git("ls-tree", "--name-only", rev, f"{SPLIT}/", root=root).split()
-    return "".join(git("show", f"{rev}:{name}", root=root) for name in names)
+    return "".join(cat_files(rev, names, root=root).values())
 
 
 def split_tables(text: str) -> dict[str, str]:

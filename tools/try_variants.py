@@ -19,17 +19,17 @@ from pathlib import Path
 
 from bof3.adapters.match import run_match
 from bof3.core.paths import ROOT
+from bof3.status.claims import MARKED_DEF_RE
+
+BODY = re.compile(r"[^{]*\{\n.*?^\}\n", re.S | re.M)
 
 
 def function_span(source, name):
     """Return the start and end of the definition to replace, else of the INCLUDE_ASM line."""
-    found = re.search(
-        rf"^(?:MATCH|NON_MATCHING)[^\n]*\b{name}\([^{{]*\{{\n.*?^\}}\n",
-        source,
-        re.S | re.M,
-    )
-    if not found:
-        found = re.search(rf"INCLUDE_ASM\({name}\);\n", source)
+    for found in MARKED_DEF_RE.finditer(source):
+        if found[2] == name and (body := BODY.match(source, found.end())):
+            return found.start(), body.end()
+    found = re.search(rf"INCLUDE_ASM\({name}\);\n", source)
     return found.start(), found.end()
 
 

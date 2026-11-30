@@ -54,6 +54,7 @@ from bof3.adapters.git import git, tree_texts
 from bof3.adapters.git import merge_base as branch_point
 from bof3.core.paths import ROOT
 from bof3.source.ctext import mask
+from bof3.status.claims import MARKED_DEF_RE, MATCH
 
 METRICS = ("addr", "names", "casts", "harmful", "blocks", "notes", "twins", "pasted")
 GATED = ("casts", "harmful", "pasted", "addr", "names")
@@ -101,7 +102,7 @@ WEIGHT = {
     "pasted": 4,
 }
 
-FUNC = re.compile(r"^MATCH\s[^;{}()]*?\b(\w+)\s*\([^;{}]*\)\s*\{", re.M)
+PARAMS = re.compile(r"[^;{}]*\)\s*\{")
 ADDR_NAME = re.compile(r"func_[0-9A-Fa-f]{8}")
 PLACEHOLDER = re.compile(r"\b(?:D_[0-9A-Fa-f]{8}|unk_[0-9A-Fa-f]+|FIELD(?=\s*\())\b")
 WIDTH = r"(?:volatile\s+)?(?:u|s)(?:8|16|32)\s*\*\s*"
@@ -133,12 +134,15 @@ MACRO_CALL = re.compile(r"[A-Z][A-Z0-9_]*\s*\(.*\)", re.S)
 
 def bodies(text: str) -> Iterator[tuple[str, str]]:
     """Yield ``(name, body)`` for each ``MATCH`` definition in comment-free ``text``."""
-    for found in FUNC.finditer(text):
-        depth, end = 1, found.end()
+    for found in MARKED_DEF_RE.finditer(text):
+        opened = PARAMS.match(text, found.end())
+        if found[1] != MATCH or not opened:
+            continue
+        depth, end = 1, opened.end()
         while depth and end < len(text):
             depth += (text[end] == "{") - (text[end] == "}")
             end += 1
-        yield found.group(1), text[found.end() : end - 1]
+        yield found[2], text[opened.end() : end - 1]
 
 
 def block_depths(body: str) -> Iterator[int]:

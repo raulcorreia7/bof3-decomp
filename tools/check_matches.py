@@ -28,12 +28,12 @@ import tarfile
 from pathlib import Path
 
 from bof3.adapters.config import symbols_text
-from bof3.adapters.git import git, merge_base
+from bof3.adapters.git import cat_files, git, merge_base
 from bof3.core.paths import ROOT
 from bof3.resolve.ids import source_folder
+from bof3.status.claims import MATCH, marked_names
 from bof3.symbols import parse
 
-DEFINITION = re.compile(r"^MATCH\b[^;{}]*?\b(\w+)\s*\(", re.M)
 INCLUDE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
 ADDRESS_NAME = re.compile(r"func_([0-9A-Fa-f]{8})$")
 ENGINE_IMAGES = ("exe/slus_004_22", "emi/etc/game/00")
@@ -41,11 +41,18 @@ VRAM = re.compile(r"^\s*vram:\s*(0x[0-9A-Fa-f]+)", re.M)
 REMOVED = re.compile(r"^Match-Removed:\s*(\S+@0x[0-9A-Fa-f]+)", re.M)
 
 
-def address_range(root: Path, rev: str, image: str) -> tuple[int, int] | None:
-    """The lowest and highest address the image's `splat.yaml` places, or None without one."""
-    text = git("show", f"{rev}:config/{image}/splat.yaml", root=root, check=False)
-    starts = [int(v, 16) for v in VRAM.findall(text)]
-    return (min(starts), max(starts)) if starts else None
+def address_ranges(
+    root: Path, rev: str, images: list[str]
+) -> dict[str, tuple[int, int] | None]:
+    """Each image's lowest and highest address its `splat.yaml` places, or None without one."""
+    files = cat_files(
+        rev, [f"config/{image}/splat.yaml" for image in images], root=root
+    )
+    spans = {}
+    for image in images:
+        starts = [int(v, 16) for v in VRAM.findall(files[f"config/{image}/splat.yaml"])]
+        spans[image] = (min(starts), max(starts)) if starts else None
+    return spans
 
 
 def lifted(root: Path, rev: str) -> dict[str, str]:
@@ -79,11 +86,9 @@ def lifted(root: Path, rev: str) -> dict[str, str]:
         return reach[path]
 
     found: dict[str, str] = {}
-    spans: dict[str, tuple[int, int] | None] = {}
+    spans = address_ranges(root, rev, list(tables))
 
     def holds(image: str, addr: int) -> bool:
-        if image not in spans:
-            spans[image] = address_range(root, rev, image)
         span = spans[image]
         return span is None or span[0] <= addr < span[1]
 
@@ -111,7 +116,7 @@ def lifted(root: Path, rev: str) -> dict[str, str]:
             for file in reached(path):
                 owned.setdefault(file, set()).add(image)
     for path, body in text.items():
-        for name in DEFINITION.findall(body):
+        for name in marked_names(body, MATCH):
             images = owned.get(path) or tables
             for image in images:
                 shared = image in ENGINE_IMAGES and len(images) > 1
