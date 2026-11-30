@@ -86,7 +86,7 @@ NON_MATCHING void BMagic_TornadoStart(void) {
     SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
     /* The Coord reads keep the y load behind the x store. */
-    SELF(PartyMember)->unk_18      = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->unk_0C;
+    SELF(PartyMember)->work[3]     = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->unk_1C      = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->unk_10;
     SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->unk_18 + (rsin(0) << 6);
     SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->unk_1C + (rcos(0) << 6);
