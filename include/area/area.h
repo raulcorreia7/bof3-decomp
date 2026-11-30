@@ -80,7 +80,7 @@
 #define AREA_PALETTE_ARENA_35800                         \
     0x80035800u /* +0x2000, 1024-3584 B, no literal    \
                                         * reader: reached through the base */
-/* The working copy of the palette banks (g_GraphicsPaletteDst): palette animations and fades write it, and the pending
+/* The working copy of the palette banks (g_GraphicsPaletteDest): palette animations and fades write it, and the pending
  * flag g_GfxPalettePending asks the next frame to upload it. */
 #define AREA_PALETTE_WORK                0x80037800u
 /* The script tables g_Scripts alternates between: the field's, the battle's and the battle magic's. */

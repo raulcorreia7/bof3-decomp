@@ -8,7 +8,7 @@ MATCH static void BMagic_VenomStart(void) {
     PartyMember* work;
     u32          slot;
     s32          i;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
 
     Battle_CenterCamera();
@@ -29,9 +29,9 @@ MATCH static void BMagic_VenomStart(void) {
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
     }
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
     g_GfxPalettePending                                          = 1;

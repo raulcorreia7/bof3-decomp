@@ -21,7 +21,7 @@ MATCH static void func_801EED30(void) {
     PartyMember* actor;
     PartyMember* work;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
     u8           slot;
     u8           i;
 
@@ -44,10 +44,10 @@ MATCH static void func_801EED30(void) {
             SELF(PartyMember)->param.tick += 1;
         }
     }
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 16; i++) {
-        dst[i]      = src[i];
-        dst[i + 16] = src[i + 16];
+        dest[i]      = src[i];
+        dest[i + 16] = src[i + 16];
     }
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));

@@ -8,7 +8,7 @@ static void BMagic_DrawGlowRing(void);
 
 /* func_801EEC84 */
 MATCH static void BMagic_BlizzardStart(void) {
-    u16* dst;
+    u16* dest;
     u16* src;
     u32  i;
     u32  slot;
@@ -27,9 +27,9 @@ MATCH static void BMagic_BlizzardStart(void) {
         g_BattleEffects[slot].unk_04       = i;
         SELF(PartyMember)->param.tick += 1;
     }
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     do {
-        *dst++ = *src++;
+        *dest++ = *src++;
         i++;
     } while (i < AREA_PALETTE_COLORS);
     g_GfxPalettePending = 1;

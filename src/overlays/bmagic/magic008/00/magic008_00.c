@@ -248,7 +248,7 @@ MATCH static void BMagic_SkillStrikeInit(void) {
     u32           index;
     u8            active;
     u8            i;
-    u16*          dst;
+    u16*          dest;
     u16*          src;
     PartyMember*  actor;
 
@@ -271,10 +271,10 @@ MATCH static void BMagic_SkillStrikeInit(void) {
     g_BattleEffects[index & BYTE_MASK].target.party = work;
     SELF(PartyMember)->param.tick += 1;
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 16; i++) {
-        dst[i]      = src[i];
-        dst[i + 16] = src[i + 16];
+        dest[i]      = src[i];
+        dest[i + 16] = src[i + 16];
     }
     g_GfxPalettePending = 1;
 }

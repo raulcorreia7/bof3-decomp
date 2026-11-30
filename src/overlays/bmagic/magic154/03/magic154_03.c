@@ -10,13 +10,13 @@ MATCH static void BMagic_MightyChopStart(void) {
     PartyMember* work;
     u32          slot;
     u32          i;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
 
     Battle_SelectActiveBattlerScript(12, 2);
     slot = Battle_AllocEffect(1, 82) & BYTE_MASK;
     Effect_CopyActiveBattlerToSlot(slot);
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].unk_06       = 1;
@@ -24,7 +24,7 @@ MATCH static void BMagic_MightyChopStart(void) {
     g_BattleEffects[slot].effect_type  = 82;
     g_BattleEffects[slot].target.party = work;
     for (; i < 16; i++) {
-        *dst++ = *src++;
+        *dest++ = *src++;
     }
     g_GfxPalettePending = 1;
     g_BattleEffectBattler->header.flags |= 0x40;

@@ -7,7 +7,7 @@ static void func_801EED04(void);
 
 MATCH static void func_801EED04(void) {
     PartyMember* work;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
     u32          slot;
     u8           index;
@@ -42,9 +42,9 @@ MATCH static void func_801EED04(void) {
             }
         }
     }
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 16; i++) {
-        dst[i] = src[i];
+        dest[i] = src[i];
     }
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));

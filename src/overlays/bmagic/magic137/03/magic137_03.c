@@ -6,7 +6,7 @@
 /* Starts the spell's effects and prepares the palette. */
 /* func_801EEC7C */
 MATCH static void BMagic_CoronaStart(void) {
-    u16*             dst;
+    u16*             dest;
     u16*             src;
     s32              slot;
     u32              i;
@@ -31,9 +31,9 @@ MATCH static void BMagic_CoronaStart(void) {
     g_BattleEffects[slot].header.mode  = 1;
 
     SELF(PartyMember)->param.tick += 1;
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
     if (g_Battle.encounter != 0) {

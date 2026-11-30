@@ -2,7 +2,7 @@
 /* func_801EFD4C (magic003), func_801EFAD4 (magic008) */
 
 static inline void Effect_CopyActiveBattlerToSlot(u32 slot) {
-    BattleWorkImage* dst;
+    BattleWorkImage* dest;
     BattleWorkImage* src;
     u32              offset;
     u8               battler;
@@ -10,11 +10,11 @@ static inline void Effect_CopyActiveBattlerToSlot(u32 slot) {
     battler = g_Battle.active_battler;
     if (battler < BATTLE_PARTY_CHARACTERS_COUNT) {
         src  = (BattleWorkImage*)&g_Game.members[battler];
-        dst  = (BattleWorkImage*)&g_BattleEffects[slot & BYTE_MASK];
-        *dst = *src;
+        dest  = (BattleWorkImage*)&g_BattleEffects[slot & BYTE_MASK];
+        *dest = *src;
     } else {
         offset = (battler - BATTLE_PARTY_CHARACTERS_COUNT) * BATTLE_ENEMY_STRIDE;
-        dst    = (BattleWorkImage*)&g_BattleEffects[slot & BYTE_MASK];
-        *dst   = *(BattleWorkImage*)((u8*)g_BattleEnemyBattlers + offset);
+        dest    = (BattleWorkImage*)&g_BattleEffects[slot & BYTE_MASK];
+        *dest   = *(BattleWorkImage*)((u8*)g_BattleEnemyBattlers + offset);
     }
 }
