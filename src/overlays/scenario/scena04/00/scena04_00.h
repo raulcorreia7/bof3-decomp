@@ -5,7 +5,7 @@
 
 #include "overlays/scenario/scenario.h"
 
-/* One 0x28-byte row of the particle table at AREA_WORK; a row is free while life is 0. */
+/* One 0x28-byte row of SceneParticlePathWork.particles; a row is free while life is 0. */
 typedef struct SceneParticle {
     VECTOR pos;      /* +0x00 */
     VECTOR velocity; /* +0x10 */
@@ -54,6 +54,16 @@ typedef struct ScenePath {
 
 ASSERT_OFFSET(ScenePath, points, 0x10);
 ASSERT_SIZE(ScenePath, 0x90);
+
+/* The particles fly from the path's focus toward its points: the particle pool, then the path. */
+typedef struct SceneParticlePathWork {
+    SceneParticle particles[128]; /* 0x0000, 128 rows of 0x28, ends at 0x1400 */
+    ScenePath     path;           /* 0x1400 */
+} SceneParticlePathWork;
+
+ASSERT_OFFSET(SceneParticlePathWork, path, 0x1400);
+
+#define SCENE_PARTICLE_PATH_WORK AREA_WORK_AS(SceneParticlePathWork)
 extern s8 D_80144EA8;
 
 /* The eight 16-byte path points the scene's quad draws from: func_801F7084 stamps the box's eight corners into D_801FA240 and func_801F732C draws them. */
