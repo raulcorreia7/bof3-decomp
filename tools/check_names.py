@@ -83,7 +83,6 @@ REJECTED = {
     "cb": "name the action",
     "data": "the game noun",
     "info": "the game noun",
-    "work": "self for the current record, a game noun otherwise",
     "misc": "the game noun",
     "rec": "the game noun",
     "buf": "buffer",

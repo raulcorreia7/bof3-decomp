@@ -361,9 +361,9 @@ def test_a_table_of_functions_is_handlers_and_routine_is_rejected() -> None:
 
 
 def test_period_words_are_allowed_and_the_rare_ones_are_rejected() -> None:
-    allowed = "u8 Menu_Setup; u8 Foo_Check; u8 Foo_Make; u8 Foo_Process; u8 temp; u8 sel; u8 self;"
+    allowed = "u8 Menu_Setup; u8 Foo_Check; u8 Foo_Make; u8 Foo_Process; u8 temp; u8 sel; u8 work;"
     assert check_names.rejected_names(allowed) == set()
-    rare = "u8 Foo_Probe; u8 foo_variant; u8 FooHelper; u8 FooManager; u8 dst; u8 tmp; u8 work;"
+    rare = "u8 Foo_Probe; u8 foo_variant; u8 FooHelper; u8 FooManager; u8 dst; u8 tmp;"
     assert check_names.rejected_names(rare) == {
         "Foo_Probe",
         "foo_variant",
@@ -371,5 +371,4 @@ def test_period_words_are_allowed_and_the_rare_ones_are_rejected() -> None:
         "FooManager",
         "dst",
         "tmp",
-        "work",
     }
