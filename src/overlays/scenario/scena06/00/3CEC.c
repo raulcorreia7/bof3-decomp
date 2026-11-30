@@ -118,7 +118,7 @@ MATCH void func_801FAB08(void) {
             break;
         case 6:
             if (g_ScriptVars[0] == 0x1D) {
-                UI_ModeSet(4);
+                UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
                 g_ScenarioState.step = 7;
             }
             break;
@@ -174,7 +174,7 @@ MATCH void func_801FAB08(void) {
                 func_801BE1B0(3);
                 SYS_SetFlag(g_SceneFlags, 0);
                 g_ScenarioState.step = 16;
-                UI_ModeSet(13);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             }
             break;
         case 16:

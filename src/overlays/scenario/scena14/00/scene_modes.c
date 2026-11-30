@@ -457,7 +457,7 @@ MATCH void func_801F7FB8(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 13;
             break;
         case 13:
@@ -484,7 +484,7 @@ MATCH void func_801F7FB8(void) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 17;
             break;
         case 17:

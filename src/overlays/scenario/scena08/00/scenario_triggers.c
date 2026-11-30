@@ -103,7 +103,7 @@ MATCH void func_801FC45C(void) {
             if (g_GameStateIndex != 2) {
                 g_AreaDrawFlags = 0x1F;
                 SND_BGMStart(0xC, 100, 0x20);
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 3;
             }
             break;
@@ -130,7 +130,7 @@ MATCH void func_801FC45C(void) {
             break;
         case 5:
             if (g_ScriptVars[0] == 5) {
-                UI_ModeSet(6);
+                UI_ModeSet(UI_MODE_LAYER_FADE_OUT);
                 g_ScenarioState.step = 6;
             }
             break;
@@ -151,7 +151,7 @@ MATCH void func_801FC45C(void) {
             break;
         case 8:
             if (!WINDOW_EFFECT_BUSY() && g_GameStateIndex != 5) {
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaDrawFlags = 0x1F;
                 g_ScriptVars[0] = 0;
                 Game_ClearScriptActive();
@@ -614,7 +614,7 @@ MATCH void func_801FD704(void) {
             }
             Scene_SetupParty(2);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             func_801BFE34(TO_COORD(21), TO_COORD(25), 0x22);
             g_ScenarioState.step = 10;
             break;
@@ -635,7 +635,7 @@ MATCH void func_801FD704(void) {
             if (g_ScriptVars[0] != 0x1E) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 14;
             break;
         case 14:
@@ -655,7 +655,7 @@ MATCH void func_801FD704(void) {
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             SND_BGMStart(0x73, BGM_CUE_LEVEL_DEFAULT, 0x20);
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 16;
             g_ScriptVars[0]++;
             break;
@@ -671,7 +671,7 @@ MATCH void func_801FD704(void) {
             if ((u8)SND_XAIsIdle() == 0) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 18;
             break;
         case 18:
@@ -700,7 +700,7 @@ MATCH void func_801FD704(void) {
             }
             SND_BGMStart(100, BGM_CUE_LEVEL_DEFAULT, 0x20);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaScrollTargetX = g_Game.members[0].pos.x.fixed;
             x                   = g_AreaScrollTargetX;
             g_AreaScrollTargetY = g_Game.members[0].pos.y.fixed;

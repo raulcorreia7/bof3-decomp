@@ -98,7 +98,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 0x11;
             g_ScriptVars[0]++;
             break;
@@ -121,7 +121,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 break;
             }
             SND_SeqStop(0, 0);
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0x13;
             break;
         case 19:
@@ -160,7 +160,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (!(g_PadStates[0].held & PADstart)) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0x19;
             break;
         case 25:
@@ -193,7 +193,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (g_ScriptVars[0] != 0x31) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x21;
             break;
         case 33:

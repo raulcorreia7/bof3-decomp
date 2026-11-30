@@ -96,7 +96,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             break;
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                UI_ModeSet(5);
+                UI_ModeSet(UI_MODE_SLOW_FADE_IN);
                 g_AreaDrawFlags      = 0x1F;
                 g_ScenarioState.step = 2;
             }
@@ -156,7 +156,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             break;
         case 8:
             if (g_ScriptVars[0] == 0x16) {
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 9;
             }
             break;

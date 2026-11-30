@@ -132,7 +132,7 @@ MATCH void func_801F9184(void) {
             if (g_ScriptVars[0] != 0x14) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0xA;
             break;
 
@@ -229,7 +229,7 @@ MATCH void func_801F9184(void) {
             if (g_GameStateIndex == 2) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0x11;
             break;
 
@@ -408,7 +408,7 @@ MATCH void func_801F9184(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            UI_ModeSet(4);
+            UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
             g_ScenarioState.step = 0x24;
             break;
 
@@ -499,7 +499,7 @@ MATCH void func_801FA3A4(void) {
             break;
         case 7:
             if (g_ScriptVars[0] == 0xF) {
-                UI_ModeSet(4);
+                UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
                 g_ScenarioState.step = 8;
             }
             break;

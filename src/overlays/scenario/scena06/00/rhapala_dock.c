@@ -321,7 +321,7 @@ MATCH void Scene_RhapalaDockPart3Run(void) {
             break;
         case 4:
             if (g_ScriptVars[0] == 0xA) {
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 5;
             }
             break;
@@ -470,7 +470,7 @@ MATCH void Scene_RhapalaDockPart5Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            UI_ModeSet(5);
+            UI_ModeSet(UI_MODE_SLOW_FADE_IN);
             g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 4;
             break;

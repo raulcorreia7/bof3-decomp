@@ -60,7 +60,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 5;
             break;
         case 5:
@@ -126,7 +126,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             }
             g_ScenarioState.step = 13;
             SYS_SetFlag(g_SceneFlags, 0x2F);
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             break;
         case 13:
             if (g_SysThreads[2].state != 0) {

@@ -83,7 +83,7 @@ MATCH void Scene_ManorCourtyardPart1Run(void) {
             if (vars[0] == 0x64) {
                 vars[0]              = 0;
                 g_ScenarioState.step = 0x1F;
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 Char_RebuildPartyStats();
                 SND_SeqFadeOut(0, 1, 4, 0x1E);
             } else if (vars[0] == 0x65) {
@@ -107,7 +107,7 @@ MATCH void Scene_ManorCourtyardPart1Run(void) {
             }
             break;
         case 33:
-            UI_ModeSet(0xE);
+            UI_ModeSet(UI_MODE_LONG_FADE_IN);
             g_AreaDrawFlags      = 0x1F;
             g_ScenarioState.step = 0x22;
             break;

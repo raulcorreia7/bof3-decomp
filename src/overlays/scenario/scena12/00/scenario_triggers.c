@@ -100,7 +100,7 @@ MATCH void func_801FA7DC(void) {
             if (g_ScriptVars[0] != 5) {
                 return;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0x11;
             return;
         case 17:
@@ -265,7 +265,7 @@ MATCH void func_801FAE04(void) {
             if (g_ScriptVars[0] == 0xA) {
                 g_ScriptVars[0]      = 0;
                 g_ScenarioState.step = 2;
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 func_801C16B8();
                 SND_SeqFadeOut(0, 1, 4, 0x1E);
                 break;
@@ -291,7 +291,7 @@ MATCH void func_801FAE04(void) {
             }
             break;
         case 4:
-            UI_ModeSet(0xE);
+            UI_ModeSet(UI_MODE_LONG_FADE_IN);
             g_AreaDrawFlags      = 0x1F;
             g_ScenarioState.step = 5;
             break;
@@ -718,7 +718,7 @@ MATCH void func_801FB864(void) {
             break;
         case 43:
             if (g_ScriptVars[0] == 2) {
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0x2C;
             }
             break;

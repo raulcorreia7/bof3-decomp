@@ -191,7 +191,7 @@ MATCH void Scene_ContestOuterPart2Run(void) {
         case 31:
             if (g_ScriptVars[0] == 0x50) {
                 SND_SeqStop(0, 1);
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0x20;
             }
             break;

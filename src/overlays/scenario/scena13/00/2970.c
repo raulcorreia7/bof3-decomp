@@ -76,7 +76,7 @@ MATCH void func_801F9570(void) {
             break;
         case 26:
             if (g_ScriptVars[0] == 0x18) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 SND_StartDecrescendo(0, 1, 100, 0x20);
                 g_ScenarioState.step = 27;
             }
@@ -110,7 +110,7 @@ MATCH void func_801F9570(void) {
         case 30:
             if (g_GameStateIndex == 0) {
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 31;
             }
             break;

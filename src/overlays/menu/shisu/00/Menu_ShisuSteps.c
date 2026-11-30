@@ -63,7 +63,7 @@ MATCH void Menu_RunShisuStep3(void) {
 
 MATCH void func_801D0F60(void) {
     Menu_DrawClutStrip(g_WindowClut);
-    UI_ModeSet(2U);
+    UI_ModeSet(UI_MODE_FAST_FADE_OUT);
     func_801D1E34();
     {
         u8* step = &g_MenuStep.sub_step;

@@ -231,7 +231,7 @@ MATCH void func_801FBC6C(void) {
                 }
                 g_ScriptVars[2]      = 1;
                 g_ScenarioState.step = 20;
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             }
             break;
 

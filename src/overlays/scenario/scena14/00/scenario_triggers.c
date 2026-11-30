@@ -298,7 +298,7 @@ MATCH void func_801F9834(void) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 0x10;
             break;
         case 16:
@@ -318,7 +318,7 @@ MATCH void func_801F9834(void) {
             if (g_ScriptVars[0] != 0) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, 0x64, 0x20);
             g_ScenarioState.step = 0x13;
             break;
@@ -352,7 +352,7 @@ MATCH void func_801F9834(void) {
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             func_801F7960();
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step++;
             break;
         case 23:
@@ -375,7 +375,7 @@ MATCH void func_801F9834(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step++;
             break;
         case 25:
@@ -799,7 +799,7 @@ MATCH void func_801FA9C8(void) {
                 g_Game.members[g_ScratchPad.cells.bytes[0]].chr = g_Characters[g_CharSlot[g_PartyFieldOrder[g_ScratchPad.cells.bytes[0]]]];
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.timer_06 = 0x40;
             g_ScenarioState.step     = 24;
             SCENE_SPAWN_ON_GROUND(0x98);

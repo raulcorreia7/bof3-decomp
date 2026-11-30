@@ -602,7 +602,7 @@ MATCH void func_801F8A04(void) {
             if (g_ScriptVars[0] != 4) {
                 break;
             }
-            UI_ModeSet(4);
+            UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
             g_ScenarioState.step = 26;
             break;
         case 26:
@@ -1029,7 +1029,7 @@ MATCH void func_801F9680(void) {
             if (g_ScriptVars[0] != 5) {
                 break;
             }
-            UI_ModeSet(4);
+            UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
             g_ScenarioState.step = 44;
             break;
         case 44:
@@ -1325,7 +1325,7 @@ MATCH void func_801F9F0C(void) {
                 break;
             }
             SND_SeqFadeOut(0, 1, 4, 0x1E);
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0x14;
             break;
         case 20:

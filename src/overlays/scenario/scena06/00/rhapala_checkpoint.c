@@ -100,7 +100,7 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
             Game_RequestAreaChange(0x2E, 0xF8000, 0x2B0000, 0x80);
             break;
         case 1:
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags      = 0x1F;
             g_ScenarioState.step = 2;
             break;

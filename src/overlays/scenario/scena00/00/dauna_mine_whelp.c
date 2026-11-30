@@ -149,7 +149,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             counter = &g_ScenarioState.timer_06;
             (*counter)--;
             if (*counter == 32u) {
-                UI_ModeSet(8u);
+                UI_ModeSet(UI_MODE_WHITE_OUT);
                 g_ScenarioState.step = 8u;
                 return;
             }

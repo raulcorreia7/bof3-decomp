@@ -584,14 +584,14 @@ MATCH void func_801F8C0C(void) {
             break;
         case 3:
             if (g_ScriptVars[0] == 1) {
-                UI_ModeSet(0xF);
+                UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
                 SND_SEPlay(0x201);
                 g_ScenarioState.step = 4;
             }
             break;
         case 4:
             if (WINDOW_EFFECT_IDLE()) {
-                UI_ModeSet(0x10);
+                UI_ModeSet(UI_MODE_LONG_WHITE_IN);
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = 0;
                 g_ScenarioState.step                                      = 8;
             }

@@ -345,7 +345,7 @@ MATCH void func_801FB8A4(void) {
                 g_ScenarioState.timer_06--;
             } else {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScriptVars[0]++;
                 SND_BGMPlay(0x49, 100, 8);
                 g_ScenarioState.step = 19;

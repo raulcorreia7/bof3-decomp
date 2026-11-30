@@ -189,7 +189,7 @@ MATCH void Scene_CharacterSwapRun(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE && EMI_IsReady()) {
                 SND_BGMPlay(0xA2, 0x64, 8);
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScriptVars[0]      = 1;
                 g_ScenarioState.step = 19;
             }

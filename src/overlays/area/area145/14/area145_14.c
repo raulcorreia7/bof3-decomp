@@ -534,7 +534,7 @@ MATCH void func_801F45EC(void) {
             }
             break;
         case 30:
-            UI_ModeSet(8);
+            UI_ModeSet(UI_MODE_WHITE_OUT);
             g_AreaScrollTargetX    = TO_COORD_HALF(48);
             g_AreaScrollTargetY    = TO_COORD_HALF(99);
             g_SceneEventState.step = 0x1F;
@@ -543,7 +543,7 @@ MATCH void func_801F45EC(void) {
             if (g_UIWindowEffectBusy != 0) {
                 break;
             }
-            UI_ModeSet(9);
+            UI_ModeSet(UI_MODE_WHITE_IN);
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if (slot != GAME_NONE) {

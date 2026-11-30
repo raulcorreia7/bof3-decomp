@@ -260,7 +260,7 @@ MATCH void Scene_BeydBattlesPart2Run(void) {
             if (g_ScriptVars[0] != 0x14) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             SYS_SetFlag(g_SceneFlags, 32);
             g_ScenarioState.step = 17;
             break;
@@ -289,7 +289,7 @@ MATCH void Scene_BeydBattlesPart2Run(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             SYS_SetFlag(g_SceneFlags, 32);
             g_ScenarioState.step = 22;
             break;

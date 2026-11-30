@@ -16,7 +16,7 @@ MATCH void func_801FCEC0(void) {
 
             if (vars[0] == 0x64) {
                 vars[0] = 0;
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0x14;
             }
             if (vars[0] == 0x65) {
@@ -91,7 +91,7 @@ MATCH void func_801FCEC0(void) {
                 g_ScenarioState.step = 1;
                 g_ScriptVars[0]      = 0;
                 g_ScriptVars[2]      = 2;
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0xA;
             }
             if (g_ScriptVars[0] == 0x65) {

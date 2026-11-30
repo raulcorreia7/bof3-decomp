@@ -18,7 +18,7 @@ MATCH void Scene_WyndiaLowerRun(void) {
 
         case 1:
             if (g_ScriptVars[0] == 4) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.timer_06 = 60;
                 g_ScenarioState.step     = 2;
             }

@@ -58,7 +58,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
         case 15:
             if (g_ScriptVars[0] == 0x19) {
                 SND_SEPlay(0x201);
-                UI_ModeSet(0xF);
+                UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
                 g_ScenarioState.step = 0x10;
             }
             break;
@@ -72,7 +72,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
         case 17:
             if (g_ScriptVars[0] == 0x1B) {
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(0x10);
+                UI_ModeSet(UI_MODE_LONG_WHITE_IN);
                 g_ScenarioState.step = 0x12;
                 func_801BFE34(0x1C0000, 0x5B0000, 0xC);
                 g_ScriptVars[0] = 0x1C;
@@ -94,7 +94,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
             break;
         case 20:
             if (g_ScriptVars[0] == 0x2B) {
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0x15;
             }
             break;
@@ -122,7 +122,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
             break;
         case 25:
             if (g_ScriptVars[0] == 1) {
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0x1A;
             }
             break;
@@ -227,7 +227,7 @@ MATCH void Scene_BalioSunderPart3Run(void) {
             Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, TO_COORD(0x20), TO_COORD(0x11), AREA_ENTRY_MAP_LOADING);
             break;
         case 11:
-            UI_ModeSet(5);
+            UI_ModeSet(UI_MODE_SLOW_FADE_IN);
             g_AreaDrawFlags      = 0x1F;
             g_ScenarioState.step = 0xC;
             break;

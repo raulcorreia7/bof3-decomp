@@ -487,7 +487,7 @@ MATCH void func_801F86D8(void) {
             if (g_ScriptVars[0] != 0x19) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 6;
             break;
         case 6:
@@ -529,7 +529,7 @@ MATCH void func_801F86D8(void) {
                 break;
             }
             g_AreaDrawFlags = 0x1F;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 9;
             break;
         case 9:
@@ -734,7 +734,7 @@ MATCH void func_801F8C00(void) {
             break;
         case 13:
             if (--g_ScenarioState.timer_06 == 0) {
-                UI_ModeSet(8);
+                UI_ModeSet(UI_MODE_WHITE_OUT);
                 g_ScenarioState.step = 14;
             }
             break;
@@ -747,7 +747,7 @@ MATCH void func_801F8C00(void) {
             break;
         case 15:
             if (--g_ScenarioState.timer_06 == 0) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 16;
             }
             break;
@@ -759,7 +759,7 @@ MATCH void func_801F8C00(void) {
         case 17:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 18;
             }
             break;
@@ -1147,7 +1147,7 @@ MATCH void func_801FA010(void) {
             Game_ClearScriptActive();
             break;
         case 20:
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 21;
             break;
         case 21:
@@ -1322,7 +1322,7 @@ MATCH void func_801FA98C(void) {
     switch (g_ScenarioState.step) {
         case 0:
             D_801FE9DC = 0;
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 1;
             break;
         case 1:
@@ -1345,7 +1345,7 @@ MATCH void func_801FA98C(void) {
                 break;
             }
             g_AreaDrawFlags = 0x1F;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScriptVars[0]      = 1;
             g_ScenarioState.step = 4;
             break;
@@ -1363,7 +1363,7 @@ MATCH void func_801FA98C(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 6;
             break;
         case 6:
@@ -1371,7 +1371,7 @@ MATCH void func_801FA98C(void) {
                 break;
             }
             D_801FE9DC = 0;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaScrollTargetX = 0x1F0000;
             g_AreaScrollTargetY = 0x360000;
             Area_InitMapRenderer();
@@ -1414,7 +1414,7 @@ MATCH void func_801FA98C(void) {
             if (g_SpawnedActors[D_801FE9D8].header.flags & 1) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0xB;
             break;
         case 11:
@@ -1422,7 +1422,7 @@ MATCH void func_801FA98C(void) {
                 break;
             }
             D_801FE9DC = 1;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaScrollTargetX = 0x510000;
             g_PartyX            = 0x510000;
             g_AreaScrollTargetY = 0x80000;
@@ -1444,7 +1444,7 @@ MATCH void func_801FA98C(void) {
             if (g_ScriptVars[0] != 0xD) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             SND_BGMPlay(0x86, 0x64, 0x10);
             g_ScenarioState.step = 0xE;
             break;
@@ -1452,7 +1452,7 @@ MATCH void func_801FA98C(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaScrollTargetX = 0x580000;
             g_PartyX            = 0x580000;
             g_AreaScrollTargetY = 0x390000;
@@ -1771,14 +1771,14 @@ MATCH void func_801FA98C(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x29;
             break;
         case 41:
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaScrollTargetX = 0x240000;
             g_PartyX            = 0x240000;
             g_AreaScrollTargetY = 0x2F0000;
@@ -1808,7 +1808,7 @@ MATCH void func_801FA98C(void) {
             if (g_ScriptVars[0] != 0x13) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x2B;
             break;
         case 43:
@@ -1885,7 +1885,7 @@ MATCH void func_801FA98C(void) {
                 break;
             }
             g_AreaDrawFlags = 0x1F;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScriptVars[0]++;
             g_ScenarioState.step = 0x32;
             break;
@@ -1937,7 +1937,7 @@ MATCH void func_801FC280(void) {
             break;
         case 1:
             if (g_ScriptVars[0] == 2) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 for (i = 0; i < g_PartySize; i++) {
                     D_80144908[i] = g_Game.members[i].chr.character_id;
                 }
@@ -1963,7 +1963,7 @@ MATCH void func_801FC280(void) {
             if (g_SysThreads[2].state == 0) {
                 g_AreaSceneMode = 2;
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaCameraAngle.vx = -0x3B2;
                 g_AreaCameraAngle.vz = ANGLE_45;
                 g_AreaCameraOffsetZ  = 0x55C;
@@ -2017,7 +2017,7 @@ MATCH void func_801FC280(void) {
             break;
         case 13:
             if (g_ScriptVars[0] == 5) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 14;
             }
             break;
@@ -2257,7 +2257,7 @@ MATCH void func_801FCD80(void) {
         case 22:
             if (g_SysThreads[2].state == 0) {
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 23;
             }
             break;

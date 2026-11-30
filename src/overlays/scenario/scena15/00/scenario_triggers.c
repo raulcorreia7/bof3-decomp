@@ -15,7 +15,7 @@ MATCH void func_801FCBAC(void) {
                 break;
             }
             g_AreaDrawFlags = 0xFB;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 1;
             g_ScriptVars[0]++;
             EMI_ArchiveLoad(0x293);
@@ -183,7 +183,7 @@ MATCH void func_801FCBAC(void) {
             break;
         case 20:
             if (--g_ScenarioState.timer_06 == 0) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 0x15;
             }
             func_801FDB84();
@@ -277,7 +277,7 @@ MATCH void func_801FCBAC(void) {
             if (g_ScriptVars[0] != 0) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x1F;
             break;
         case 31:
@@ -306,7 +306,7 @@ MATCH void func_801FCBAC(void) {
             if (g_ScriptVars[0] != 3) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x23;
             break;
         case 35:
@@ -335,7 +335,7 @@ MATCH void func_801FCBAC(void) {
                 break;
             }
             g_ScriptVars[0] = 0;
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x27;
             break;
         case 39:
@@ -373,7 +373,7 @@ MATCH void func_801FCBAC(void) {
                 break;
             }
             g_ScriptVars[0] = 0;
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x2C;
             break;
         case 44:
@@ -434,7 +434,7 @@ MATCH void func_801FCBAC(void) {
             if (g_ScriptVars[0] == 0x15) {
                 SND_StartDecrescendo(0, 0, 100, 8);
                 SND_SEPlay(2);
-                UI_ModeSet(0xF);
+                UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
                 g_ScenarioState.step = 0x34;
             }
             func_801F32D4();
@@ -445,7 +445,7 @@ MATCH void func_801FCBAC(void) {
             }
             SND_SeqStop(0, 0);
             g_AreaDrawFlags = 0;
-            UI_ModeSet(0x10);
+            UI_ModeSet(UI_MODE_LONG_WHITE_IN);
             g_ScenarioState.step = 0x35;
             break;
         case 53:

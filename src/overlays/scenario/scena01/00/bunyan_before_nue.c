@@ -61,7 +61,7 @@ MATCH void Scene_BunyanBeforeNuePart1Run(void) {
         case 12:
             if (g_ScriptVars[0] == 0x1A) {
                 g_ScenarioState.step = 0xF;
-                UI_ModeSet(4);
+                UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
             }
             break;
         case 15:

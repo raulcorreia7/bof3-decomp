@@ -42,7 +42,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             if (g_ScriptVars[3] != 0x18) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0xC;
             break;
         case 12:
@@ -77,7 +77,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             }
             func_801F924C();
             g_AreaDrawFlags = 0x1F;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 0x10;
             break;
         case 16:
@@ -105,7 +105,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
         case 19:
             g_ScenarioState.timer_06--;
             if (g_ScenarioState.timer_06 == 0) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 0x14;
             }
             func_801F924C();
@@ -135,7 +135,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             if (g_SysThreads[2].state) {
                 break;
             }
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags = 0x1F;
             SND_BGMRequest(0x8C);
             g_ScenarioState.step = 0x18;

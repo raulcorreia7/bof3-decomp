@@ -1266,7 +1266,7 @@ MATCH void func_801FABA0(void) {
             if (g_ScriptVars[0] != 0x10) {
                 break;
             }
-            UI_ModeSet(4);
+            UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
             g_ScenarioState.step = 5;
             break;
         case 5:
@@ -1318,7 +1318,7 @@ MATCH void func_801FABA0(void) {
             }
             SND_SEPlay(0x204);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 0xA;
             break;
         case 10:

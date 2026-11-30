@@ -28,7 +28,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 2;
             break;
         case 2:
@@ -115,7 +115,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0xD;
             break;
         case 13:

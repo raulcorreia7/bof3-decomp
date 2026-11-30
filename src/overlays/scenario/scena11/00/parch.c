@@ -60,7 +60,7 @@ MATCH void Scene_ParchPart1Run(void) {
             if (g_GameStateIndex == 2) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             SND_SeqFadeOut(0, 0, 4, 0x1E);
             g_ScenarioState.step = 0xB;
             break;
@@ -173,7 +173,7 @@ MATCH void Scene_ParchPart1Run(void) {
             SND_SeqFadeOut(0, 1, 4, 0x1E);
             *progress            = 0;
             g_ScenarioState.step = 0x2B;
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             break;
         }
         case 43:
