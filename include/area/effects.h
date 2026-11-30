@@ -123,6 +123,9 @@ typedef union AreaWork {
 #define AREA_CAPTURE_IMAGE                   AREA_WORK_AS(u16)
 #define AREA_CAPTURE_PARTICLES(Type, pixels) MEM_PTR(Type, AREA_WORK + (pixels) * sizeof(u16))
 
+/* The spin triangles of the effects that keep nothing else: 32 rows of 0x2C from the base. */
+#define AREA_SPIN_EFFECTS                    AREA_WORK_AS(SpinEffect)
+
 #define AREA_BURST_WORK                      AREA_WORK_AS(AreaBurstWork)
 #define AREA_SPARKS                          (AREA_WORK_AS(AreaWork)->sparks)
 #define AREA_SPRITE_SPARKS                   (AREA_WORK_AS(AreaWork)->sprite_sparks)
