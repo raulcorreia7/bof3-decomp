@@ -7,7 +7,7 @@
 #include "overlays/area/shared/WorldAreaRequest.h"
 
 /* The variant byte the cancel path stores in the game-overlay state. */
-#define AREA_RESET_VARIANT    0xFF
+#define AREA_RESET_SELECTION  0xFF
 
 /* The work-window byte offset, row stride and row count this overlay clears. */
 #define SCRATCH_COLUMN_COUNT  8

@@ -5,5 +5,5 @@ Area_NudgeActorX = { addr = 0x801F2C74, type = "func", source = "moves the actor
 Area_ChoiceSetGateFlag11 = { addr = 0x801F2D28, type = "func", source = "answer sets flag 11, sets the gate, plays the sound" }
 Area_ChoiceSetGateFlag10 = { addr = 0x801F2D7C, type = "func", source = "same with flag 10" }
 Area_ChoiceSetGateFlag9 = { addr = 0x801F2DD0, type = "func", source = "same with flag 9" }
-UI_MessageClearRequest = { addr = 0x801F3034, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_VARIANT." }
+UI_MessageClearRequest = { addr = 0x801F3034, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 UI_MessageClear = { addr = 0x801F3074, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }

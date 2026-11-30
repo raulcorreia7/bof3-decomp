@@ -24,7 +24,7 @@ Area_MainHallCondLiftRun = { addr = 0x801F44B0, type = "func", source = "Dispatc
 Area_MainHallCondLiftPlace = { addr = 0x801F44F4, type = "func", source = "Places the lift like Area_MainHallCellLiftPlace; port routine as evidence" }
 Area_MainHallCondLiftWait = { addr = 0x801F4634, type = "func", source = "Waits for a scene mode bit, then changes the cells; port routine as evidence" }
 Area_AnswerTestKeyCard = { addr = 0x801F46F8, type = "func", source = "AREA168_TEST_KEY_CARD" }
-UI_MessageClearRequest = { addr = 0x801F4808, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_VARIANT." }
+UI_MessageClearRequest = { addr = 0x801F4808, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 Area_AnswerTestKeyCard_801F4848 = { addr = 0x801F4848, type = "func", source = "AREA168_TEST_KEY_CARD" }
 Area_AnswerTestKeyCard_801F48B4 = { addr = 0x801F48B4, type = "func", source = "VITAL_ITEM_CARD_KEY_B check" }
 Area_StartEvent3BStepA = { addr = 0x801F4980, type = "func", source = "Clears the message request, then starts scene event 0x3B at step 0xA once the menu selection is idle." }

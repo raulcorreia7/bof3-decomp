@@ -39,7 +39,7 @@ Fairy_ShowDrawerRecordMessage = { addr = 0x801F13B8, type = "func", source = "Sc
 Fairy_StartGiftScene = { addr = 0x801F1444, type = "func", source = "Scene object handler: starts scene event mode 21 (the gift scene) for the object's job." }
 Fairy_StartExploreRewardScene = { addr = 0x801F1484, type = "func", source = "Scene object handler: starts scene event mode 22 (the explore reward scene) for the object's job." }
 Fairy_StartCommu02Scene = { addr = 0x801F14C4, type = "func", source = "Scene object handler: starts scene event mode 23 (the commu02 scene)." }
-Fairy_StartCommu02SceneVariant1 = { addr = 0x801F14F8, type = "func", source = "Scene object handler: starts scene event mode 23 with the casino table selector D_801448F2 set to 1." }
+Fairy_StartCommu02SceneSetPayout = { addr = 0x801F14F8, type = "func", source = "Scene object handler: starts scene event mode 23 with the casino table selector D_801448F2 set to 1." }
 Fairy_StartNicknameScene = { addr = 0x801F1538, type = "func", source = "Scene object handler: starts scene event mode 23 with selection 3 (the nickname event of commu02)." }
 Fairy_StartCommu03Scene = { addr = 0x801F1578, type = "func", source = "Scene object handler: starts scene event mode 24 (the commu03 scene) for the object's job." }
 Fairy_StartFarewellStream = { addr = 0x801F15B8, type = "func", source = "Scene object handler: starts scene event mode 60 (the farewell stream scene) for the object's job." }

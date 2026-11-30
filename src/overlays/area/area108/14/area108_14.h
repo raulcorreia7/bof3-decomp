@@ -29,7 +29,7 @@ ASSERT_SIZE(AreaFacingCell, 0x03);
 extern AreaFacingCell D_801F636C[];
 
 /* The variant byte the cancel path stores in the game-overlay state. */
-#define AREA_RESET_VARIANT 0x04
+#define AREA_RESET_SELECTION 0x04
 
 /* One placement row: a whole coordinate per axis and whether it sits half a cell on. */
 typedef struct AreaPosEntry {

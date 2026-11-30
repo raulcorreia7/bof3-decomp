@@ -10,7 +10,7 @@
 #define ACTOR_SCREEN_X_THRESHOLD 0x10
 
 /* The variant byte the cancel path stores in the game-overlay state. */
-#define AREA_RESET_VARIANT       0xFF
+#define AREA_RESET_SELECTION     0xFF
 #define g_MenuMasterSubStep      (*(s8*)&g_MenuMasterSubStep)
 
 #include "overlays/area/shared/UI_MessageAnswerSelectValue.h"

@@ -30,7 +30,7 @@ extern u8  D_801F55F3[];
 s32 func_801F4534(s32 x, s32 y);
 
 /* The variant byte the cancel path stores in the game-overlay state. */
-#define AREA_RESET_VARIANT 0x1C
+#define AREA_RESET_SELECTION 0x1C
 
 /* The game-overlay state bytes the cancel path resets. */
 
