@@ -102,7 +102,8 @@ MATCH void Area_ClimbDismountExitStep(void) {
     Area_ClimbDismountExit();
 }
 
-MATCH void func_801B3690(void) {
+/* func_801B3690 */
+MATCH void Area_PersonalActionRun(void) {
     u8 hint;
 
     hint = g_EmiLoadedCharacterIndex;
@@ -114,8 +115,9 @@ MATCH void func_801B3690(void) {
     }
 }
 
-MATCH void func_801B371C(void) {
-    Callback handler = D_801CD1B0[SELF(Actor)->header.step];
+/* func_801B371C */
+MATCH void Area_SearchRun(void) {
+    Callback handler = g_AreaSearchStepHandlers[SELF(Actor)->header.step];
 
     handler();
     Script_AnimStepLoop();
@@ -123,7 +125,8 @@ MATCH void func_801B371C(void) {
 
 /* Spawn counter with no registry row. */
 
-MATCH void func_801B3768(void) {
+/* func_801B3768 */
+MATCH void Area_SearchGive(void) {
     Actor* work;
     Actor* saved_work;
     s32    index;
@@ -190,7 +193,8 @@ MATCH void func_801B3768(void) {
 
 /* Per-slot field columns over the work-area array; one shared byte offset, each column keeping its own absolute base for slot addressing. */
 
-MATCH void func_801B3A3C(void) {
+/* func_801B3A3C */
+MATCH void Area_SearchEnd(void) {
     Actor* saved;
     /* FAKE: pin armed work pointer to v0 so the constant keeps v1. */
     FAKE_REG(Actor*, work, "v0");

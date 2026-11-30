@@ -17,9 +17,12 @@ u32               Char_GetExpToNextLevel(s32 slot);
 extern const char D_801EEC04[];
 extern const char D_801EEC4C[];
 extern const char D_801EEC50[];
-u8                func_801EEDA8(void);
+/* The battle panel helpers of BATTLE.EMI: a corner or edge shape and the two frame lines. */
+void              func_801D9AB4(s16 x, s16 y, s32 shape, s32 shade);
+void              func_801DA5A8(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 /* Sets the reward list's first entry. */
 void              func_801DE9A8(u8 entry);
+u8                func_801EEDA8(void);
 /* func_801EF6C0 */
 s32               Battle_HasMidasStone(void);
 /* func_801EF928 */
@@ -28,12 +31,11 @@ u16               Battle_GetLevelUpGain(s32 id, s32 flag);
 extern void       Battle_DrawLevelUpRows(void);
 /* func_801F039C */
 void              Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height);
-/* The battle panel helpers of BATTLE.EMI: a corner or edge shape and the two frame lines. */
-void              func_801D9AB4(s16 x, s16 y, s32 shape, s32 shade);
-void              func_801DA5A8(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 void              Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
-extern void       func_801F07C0(void);
-extern void       func_801F07E0(void);
+/* func_801F07C0 */
+extern void       Battle_ResultPanelAdvance(void);
+/* func_801F07E0 */
+extern void       Battle_DrawResultText(void);
 extern Callback   g_BattleVictoryStepRoutines[];
 extern Callback   g_BattleVictoryExpStepRoutines[];
 extern Callback   g_BattleVictoryLevelUpStepRoutines[];

@@ -3,12 +3,12 @@
 
 static s32 Scene_BeginStep6WhenFourFlagsSet(void);
 static s8  Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y);
-static s32 func_801FC8AC(s32 entry_x, s32 entry_y);
+static s32 Scene_WyndiaCastleBasementBeginAtStep10(s32 entry_x, s32 entry_y);
 static s8  Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y);
-static s32 func_801FC7EC(s32 entry_x, s32 entry_y);
-static s8  func_801FC9DC(s32 entry_x, s32 entry_y);
-static s8  func_801FCB4C(s32 entry_x, s32 entry_y);
-static s8  func_801FCD1C(s32 x, s32 y);
+static s32 Scene_MountMyrnegBegin(s32 entry_x, s32 entry_y);
+static s8  Scene_EygnockRoadBegin(s32 entry_x, s32 entry_y);
+static s8  Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y);
+static s8  Scene_MountBoumoreSecondBegin(s32 x, s32 y);
 #include "area/map.h"
 
 /* func_801FB268 */
@@ -492,7 +492,8 @@ MATCH static s32 Scene_BeginStep6WhenFourFlagsSet(void) {
     return 0;
 }
 
-MATCH static void func_801FC5FC(void) {
+/* func_801FC5FC */
+MATCH static void Scene_GiveFlier(void) {
     Item_VitalAdd(VITAL_ITEM_FLIER);
     MESSAGE_START_WAIT(MSG_SCENA03_047);
     SND_BGMPause(g_SndBGMId);
@@ -532,20 +533,21 @@ MATCH static s8 Scene_Scenario3TestStepTrigger(s32 entry_x, s32 entry_y) {
         case AREA_ID_WYNDIA_LOWER:
             return Scene_WyndiaLowerBeginAtStep5(entry_x, entry_y);
         case AREA_ID_WYNDIA_CASTLE_BASEMENT:
-            return func_801FC8AC(entry_x, entry_y);
+            return Scene_WyndiaCastleBasementBeginAtStep10(entry_x, entry_y);
         case AREA_ID_GENMEL:
             return Scene_GenmelPart1BeginAtStep16(entry_x, entry_y);
         case AREA_ID_MOUNT_MYRNEG:
-            return func_801FC7EC(entry_x, entry_y);
+            return Scene_MountMyrnegBegin(entry_x, entry_y);
         case AREA_ID_EYGNOCK_ROAD:
-            return func_801FC9DC(entry_x, entry_y);
+            return Scene_EygnockRoadBegin(entry_x, entry_y);
         case AREA_ID_MOUNT_BOUMORE_FIRST:
-            return func_801FCB4C(entry_x, entry_y);
+            return Scene_MountBoumoreFirstBegin(entry_x, entry_y);
     }
     return 0;
 }
 
-MATCH static s32 func_801FC7EC(s32 entry_x, s32 entry_y) {
+/* func_801FC7EC */
+MATCH static s32 Scene_MountMyrnegBegin(s32 entry_x, s32 entry_y) {
     u8 state;
 
     if (SYS_TestFlag(g_SceneFlags, 1) == 0) {
@@ -567,7 +569,8 @@ MATCH static s32 func_801FC7EC(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH static s32 func_801FC8AC(s32 entry_x, s32 entry_y) {
+/* func_801FC8AC */
+MATCH static s32 Scene_WyndiaCastleBasementBeginAtStep10(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 7) == 0) {
         if (((entry_y >> 0x10) - 7) < 2U) {
             if (entry_x == TO_COORD(92)) {
@@ -599,7 +602,8 @@ MATCH static s8 Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH static s8 func_801FC9DC(s32 entry_x, s32 entry_y) {
+/* func_801FC9DC */
+MATCH static s8 Scene_EygnockRoadBegin(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 24) == 0) {
         if (entry_x == TO_COORD(58) + COORD_HALF) {
             if (((entry_y >> 0x10) - 60) >= 2U) {
@@ -645,7 +649,8 @@ MATCH static s8 Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH static s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
+/* func_801FCB4C */
+MATCH static s8 Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 0x1B) == 0) {
         if (g_GameCellType != 2) {
             return 0;
@@ -681,12 +686,13 @@ MATCH static s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
 /* func_801FCCDC */
 MATCH static s8 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_MOUNT_BOUMORE_SECOND) {
-        return func_801FCD1C(x, y);
+        return Scene_MountBoumoreSecondBegin(x, y);
     }
     return 0;
 }
 
-MATCH static s8 func_801FCD1C(s32 x, s32 y) {
+/* func_801FCD1C */
+MATCH static s8 Scene_MountBoumoreSecondBegin(s32 x, s32 y) {
     if (SYS_TestFlag(g_SceneFlags, 30) == 0) {
         if (y == TO_COORD(73)) {
             if ((FIX_INT(x) - 14) < 4U) {

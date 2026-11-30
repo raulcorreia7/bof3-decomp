@@ -14,7 +14,8 @@ MATCH void Actor_RequestRoute(u8 route_index) {
     SELF(Actor)->mirror = s_RouteStepScratch[index + 1];
 }
 
-MATCH void* func_801B5C54(void) {
+/* func_801B5C54 */
+MATCH void* Actor_FindExamineRecord(void) {
     Actor*    work;
     TileRuns* entry;
     TileRun*  run;

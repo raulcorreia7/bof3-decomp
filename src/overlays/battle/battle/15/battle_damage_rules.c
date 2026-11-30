@@ -192,7 +192,8 @@ MATCH s16 func_800A2EF0(u8 battler_index, u16 element_mask) {
 /* Player flag rows (stride 0x140) and enemy flag rows (stride 0x118) hold the
  * byte read here at record offset 0. */
 
-MATCH s16 func_800A3060(u8 battler_index, u16 rule_mask) {
+/* func_800A3060 */
+MATCH s16 Battle_GetRuleResistance(u8 battler_index, u16 rule_mask) {
     u8  index;
     s32 value;
 
@@ -493,10 +494,11 @@ MATCH u8 func_800A3B6C(u8 battler_index, u8 selection_type, u16 input_mask) {
     return ret;
 }
 
-s16 func_800A3060(u8 battler_index, u16 rule_mask);
+s16 Battle_GetRuleResistance(u8 battler_index, u16 rule_mask);
 
-MATCH u8 func_800A3C9C(u8 battler_index, u8 selection_type) {
-    return BattleRollHitChance(selection_type, func_800A3060);
+/* func_800A3C9C */
+MATCH u8 Battle_RollKyrieHit(u8 battler_index, u8 selection_type) {
+    return BattleRollHitChance(selection_type, Battle_GetRuleResistance);
 }
 
 s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
@@ -568,7 +570,8 @@ MATCH u8 Battle_ApplyStatChange(u8 battler_index) {
     return 0;
 }
 
-MATCH u8 func_800A40D0(u8 battler_index) {
+/* func_800A40D0 */
+MATCH u8 Battle_AddAbilityStat(u8 battler_index) {
     u16 index;
 
     if (Battle_PickAbility(g_BattleActiveBattler, g_BattleTarget) != 0) {
@@ -581,7 +584,8 @@ MATCH u8 func_800A40D0(u8 battler_index) {
     return false;
 }
 
-MATCH s32 func_800A4160(s32 selection_type, s32 battler_index) {
+/* func_800A4160 */
+MATCH s32 Battle_AddStatDirect(s32 selection_type, s32 battler_index) {
     u8 type;
 
     type = selection_type;

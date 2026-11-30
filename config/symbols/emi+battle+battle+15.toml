@@ -74,6 +74,8 @@ Battle_RunEquipItemMode = { addr = 0x80099F90, type = "func", source = "dispatch
 Battle_SetEquipTarget = { addr = 0x80099FCC, type = "func", source = "Sets the equipped item's action target from its flags (the first enemy for show-name items, the first party slot otherwise) and sets the selection latch." }
 Battle_ConfirmEquipItem = { addr = 0x8009A468, type = "func", source = "Plays SE 4, sets the command type to Item, clears the menu panels and returns the battle to phase step 1." }
 Battle_CancelEquipItem = { addr = 0x8009A518, type = "func", source = "Plays SE 6, shows the active message slot and returns the battle to phase step 4." }
+Battle_RunEquipCommandMode = { addr = 0x8009A590, type = "func", source = "runs the equip command routine of the ui mode" }
+Battle_SetItemCommandTarget = { addr = 0x8009A5CC, type = "func", source = "sets the command target side from the item flags" }
 Battle_ApplyEquipment = { addr = 0x8009A744, type = "func", source = "Applies the equipment chosen in the item list: moves the six equipment slots through Item_Remove and Item_Add and rebuilds the stats." }
 Battle_PreviewEquipment = { addr = 0x8009AAE8, type = "func", source = "Records whether the character can equip the selected item and fills s_BattleEquipment with the equipment changed at the row." }
 Battle_Unequip = { addr = 0x8009AC18, type = "func", source = "Removes the equipment at the row back to the inventory and rebuilds the stats." }
@@ -209,18 +211,23 @@ Battle_CastBerserk = { addr = 0x800A22CC, type = "func", source = "g_BattleItemE
 Battle_CastVenom = { addr = 0x800A23CC, type = "func", source = "g_BattleItemEffects slot 122, selected by A:VENOM" }
 Battle_CastDeath = { addr = 0x800A2404, type = "func", source = "The Belladonna effect: sets the battle action to the Death ability and applies its damage; the retail description reads Destroy one target." }
 Battle_CastDragonBreath = { addr = 0x800A243C, type = "func", source = "g_BattleItemEffects slot 124, selected by A:DRAGON_BREATH, A:METEOR_STRIKE, A:METEOR_STRIKE_2" }
+Battle_LeechPowerDrain = { addr = 0x800A2560, type = "func", source = "selects the Leech Power ability and drains AP" }
 Battle_CastDemonbane = { addr = 0x800A2598, type = "func", source = "g_BattleItemEffects slot 127, selected by A:DEMONBANE" }
 Battle_CastParalyzer = { addr = 0x800A2668, type = "func", source = "g_BattleItemEffects slot 128, selected by A:PARALYZER" }
 Battle_RollActionDamage = { addr = 0x800A2880, type = "func", source = "the body returns g_Battle.action_id" }
 Battle_GetFireResistance = { addr = 0x800A2AE0, type = "func", source = "the body returns g_Game.members[battler_index].chr.stats.resistances[0]" }
 Battle_GetElementResistance = { addr = 0x800A2D70, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_GetRuleResistance = { addr = 0x800A3060, type = "func", source = "reads the holy resistance table value for the rule mask" }
 Battle_CalcHeal = { addr = 0x800A30E8, type = "func", source = "Computes the heal an action gives: the ability's power row scaled by the rate byte and the target's holy resistance, returned as a negative hp change." }
 Battle_AddStatus = { addr = 0x800A31E0, type = "func", source = "Adds the status bits of the mask to one battler (players below 3, enemies from 3): each bit goes into g_Battle.pending_status unless the battler already has it or a blocking status, then the merged word is stored back and published." }
 Battle_CureStatus = { addr = 0x800A36F0, type = "func", source = "Cures the status bits of the mask on one battler: clears them from its status word, restores a confused battler's position and publishes the new status through the work cell." }
 Battle_AddStatClamped = { addr = 0x800A39B4, type = "func", source = "the body stores into g_Battle.target_record" }
 Battle_PickAbility = { addr = 0x800A3A10, type = "func", source = "picks an ability for the battler and selection type, using g_Abilities and rand" }
+Battle_RollKyrieHit = { addr = 0x800A3C9C, type = "func", source = "rolls the hit chance against the rule resistance" }
 Battle_MarkDamageApplied = { addr = 0x800A3F28, type = "func", source = "existing bottom-up proposal: ORs BATTLE_STATE_DAMAGE_APPLIED into g_Battle.state and marks the damage row" }
 Battle_ApplyStatChange = { addr = 0x800A403C, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_AddAbilityStat = { addr = 0x800A40D0, type = "func", source = "adds the ability power to the stat and rescales the target" }
+Battle_AddStatDirect = { addr = 0x800A4160, type = "func", source = "adds the given amount to the stat and rescales the target" }
 Battle_InflictStatus = { addr = 0x800A41D8, type = "func", source = "Marks the battle damage applied, then adds the given status mask to the action target through Battle_AddStatus unless the ability picker still holds the action." }
 Battle_TryAddStatus = { addr = 0x800A4238, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_RollHPDamage = { addr = 0x800A4294, type = "func", source = "Rolls the damage of the active battler's hp divided by the divisor, scaled by the random percent table D_800B498C and the target's resistance to the action's element; 0 when the target is damage-immune." }
@@ -259,6 +266,12 @@ Battle_GeneRightListReturn = { addr = 0x800A5E54, type = "func", source = "slot 
 Battle_GeneRightListApply = { addr = 0x800A5E98, type = "func", source = "slot 5 of D_800B4D14, the gene step 5 mode table" }
 Battle_GeneRightListQuit = { addr = 0x800A5F80, type = "func", source = "slot 6 of D_800B4D14, the gene step 5 mode table" }
 Battle_RunGeneStep6 = { addr = 0x800A5FF0, type = "func", source = "dispatches the table at D_800B4D30 by ui_mode; slot 6 of the gene step table" }
+Battle_GeneEditOpen = { addr = 0x800A602C, type = "func", source = "opens panel task 0x13 and advances the ui mode" }
+Battle_GeneEditWaitSlide = { addr = 0x800A60A8, type = "func", source = "advances once the panel slid to x 0xA3" }
+Battle_GeneEditConfirmPrompt = { addr = 0x800A632C, type = "func", source = "toggles the yes/no cursor with message 0x62" }
+Battle_GeneEditCopyRow = { addr = 0x800A6488, type = "func", source = "copies the picked left row into the right list slot" }
+Battle_GeneEditLeftListPick = { addr = 0x800A65BC, type = "func", source = "picks a left list row with message 0x60" }
+Battle_GeneEditClose = { addr = 0x800A6870, type = "func", source = "sets panel mode 4 and returns the ui to step 3" }
 Battle_AppendComboIds = { addr = 0x800A7B40, type = "func", source = "appends the combo ids of one gene combination to the active battler's queued action list, skipping duplicates, and returns the new count" }
 Battle_HasGene = { addr = 0x800A82A0, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_SetGeneCount = { addr = 0x800A82F8, type = "func", source = "the body stores into g_Battle.gene_count" }
@@ -278,19 +291,27 @@ Battle_UpdateAfterimage = { addr = 0x800A8D80, type = "func", source = "type 18 
 Battle_AfterimageStart = { addr = 0x800A8DE8, type = "func", source = "sets semi-transparent and darkens the tint by the param" }
 Effect_ShakeScreen = { addr = 0x800A8EB8, type = "func", source = "Sets the three screen shake offsets (bytes 0x5D to 0x5F) to -16 times the effect ticker (byte 0x0B) and counts the effect timer (byte 0x09) down, clearing the effect at the wrap past zero in the shared battle effects." }
 Battle_RollDeathTouch = { addr = 0x800A8F58, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_PickRandomLivingSlot = { addr = 0x800A94A8, type = "func", source = "picks a random unblocked party slot" }
 Battle_PickRandomEnemySlot = { addr = 0x800A955C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_ApplyDamageFlags = { addr = 0x800A9610, type = "func", source = "Applies the damage flags to the selected battlers." }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
+Battle_AnyDamagePending = { addr = 0x800A99AC, type = "func", source = "true when a battler still has pending damage flags" }
+Battle_CanUseAbilityOnTarget = { addr = 0x800A9A84, type = "func", source = "checks the ability targeting against the selected slot" }
+Battle_CanUseItemOnTarget = { addr = 0x800A9B44, type = "func", source = "checks the item flags against the selected slot" }
 Battle_RescaleStats = { addr = 0x800A9BD8, type = "func", source = "Rescales one battler's stats." }
 Battle_RescalePanel = { addr = 0x800A9FC4, type = "func", source = "Rescales the local battler panel." }
+Battle_SlotTargetsActive = { addr = 0x800AA5F4, type = "func", source = "true when the slot is unblocked with a command aimed at the active battler" }
 Battle_HasLearnedAbility = { addr = 0x800AA874, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_SkillListFull = { addr = 0x800AA8A4, type = "func", source = "true when all ten skill slots hold a skill" }
 Battle_ApplyFormationStats = { addr = 0x800AAA74, type = "func", source = "Applies the formation's stat changes to the party." }
 Battle_QueueAction = { addr = 0x800AAC88, type = "func", source = "Queues one battler action." }
 Battle_QueueActionEffect = { addr = 0x800AAEBC, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_CommitCommand = { addr = 0x800AB0B8, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_PickEnemyTarget = { addr = 0x800AB4F8, type = "func", source = "sets the target selector to a random party slot or the next target" }
 Battle_PickRandomPartySlot = { addr = 0x800AB68C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_PickRandomTarget = { addr = 0x800AB760, type = "func", source = "Picks a random selectable target for a command." }
 Battle_PlayActionSound = { addr = 0x800AB834, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_InitEncounter = { addr = 0x800ABBA4, type = "func", source = "loads the scripted encounter or the enemies" }
 Battle_LoadScriptedEncounter = { addr = 0x800ABBE0, type = "func", source = "Loads the encounter enemies with Battle_LoadEncounterEnemies and runs the setup handler D_800B5108[g_Battle.encounter]; func_800ABBA4 calls it when BATTLE_IS_SCRIPTED and func_800ABC30 otherwise." }
 Battle_DoNothing_800ABC28 = { addr = 0x800ABC28, type = "func", source = "empty; byte twin of Battle_DoNothing" }
 Battle_InitEnemies = { addr = 0x800ABC30, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -310,6 +331,8 @@ Actor_Clear = { addr = 0x800ACFF4, type = "func", source = "Clears an actor reco
 Battle_IsEnemyDefeated = { addr = 0x800AD044, type = "func", source = "Tests the bit of an enemy type in the bit set D_80144F60 that Battle_DefeatEnemy fills; Battle_InitEnemy stores the result in the battler's unk_7F, which the enemy name panel reads." }
 Battle_SetEnemyDefeated = { addr = 0x800AD074, type = "func", source = "Sets the bit of an enemy type in the bit set D_80144F60; Battle_DefeatEnemy calls it and Battle_IsEnemyDefeated reads it." }
 Battle_SetEnemyPanelOffset = { addr = 0x800AD0A8, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_GeneIconRun = { addr = 0x800AD434, type = "func", source = "runs the icon step and returns to mode 2 when panel 21 closes" }
+Battle_GeneIconPlace = { addr = 0x800AD4D4, type = "func", source = "places the icon at the column of its tick on panel 21" }
 Battle_EndEffect = { addr = 0x800AD67C, type = "func", source = "Effect_Reset only; byte twin of the named bmagic Effect_End routines" }
 Battle_EndEffect_800AD9AC = { addr = 0x800AD9AC, type = "func", source = "Effect_Reset only; byte twin of the named bmagic Effect_End routines" }
 Battle_EndEffect_800ADCA4 = { addr = 0x800ADCA4, type = "func", source = "Effect_Reset only; byte twin of the named bmagic Effect_End routines" }
@@ -322,13 +345,16 @@ Battle_DamageDelayWait = { addr = 0x800AE09C, type = "func", source = "counts th
 Battle_StartActionEffect = { addr = 0x800AE108, type = "func", source = "allocates the mode 2 action effect for the chosen action and its linked mode 1 effect" }
 Battle_LoadSelectionEffect = { addr = 0x800AE1F8, type = "func", source = "Loads the effect module of a battle selection: the row of g_BattleSelections that the action selects gives the EMI slot, which the loader streams in." }
 Battle_AllocActionEffect = { addr = 0x800AE260, type = "func", source = "sets the action id, allocates a battle action effect from the action table and stores its target" }
+Battle_RunEffectMode = { addr = 0x800AE34C, type = "func", source = "runs the effect routine of the actor mode" }
 Battle_StartScreenFade_800AE390 = { addr = 0x800AE390, type = "func", source = "same body as emi/battle/battle/03@0x801E6990 Battle_StartScreenFade. Same body as emi/battle/battle/03@0x801E6990 Battle_StartScreenFade." }
 Battle_CanTarget = { addr = 0x800AED5C, type = "func", source = "Tells whether the battler can be a target of the selector: it makes the battler the current target, runs the selector's target test and restores the target; true when the test passes." }
 Battle_QueueModeEffect = { addr = 0x800AEEC8, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", source = "Selects the active battler's actor script for a step and payload; a party member's facing offsets the step." }
+Battle_DrawScreenGradient = { addr = 0x800AF014, type = "func", source = "draws a full screen gradient quad" }
 Battle_MoveRangeToward = { addr = 0x800AF2B4, type = "func", source = "moves the range work toward the target along a normalized vector by the step" }
 Battle_StepRangeToward = { addr = 0x800AF3A0, type = "func", source = "Moves the battle range one step toward a point: the range's x and y axes and its vertical span each move by the step along the unit direction to the point." }
 Battle_StepRangeTowardOffset = { addr = 0x800AF4A0, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_RangeStepToward = { addr = 0x800AF550, type = "func", source = "moves the range position by the step toward the target angle" }
 Battle_IsInRangeDepth = { addr = 0x800AF5FC, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_IsInRange = { addr = 0x800AF66C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_IsPointInRangeDepth = { addr = 0x800AF6B8, type = "func", source = "battle routine; role read from the body and its callers" }

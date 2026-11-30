@@ -383,7 +383,8 @@ MATCH static void Scene_ModeRun(void) {
 MATCH static void Scene_ModeIdle(void) {
 }
 
-MATCH static void func_801F84B8(void) {
+/* func_801F84B8 */
+MATCH static void Scene_Mode1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             D_801FBFEC = func_8019601C();
@@ -439,7 +440,8 @@ MATCH static void func_801F84B8(void) {
     }
 }
 
-MATCH static void func_801F873C(void) {
+/* func_801F873C */
+MATCH static void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             func_8019FA28(0xC2, TO_COORD(19), TO_COORD(25), 1);
@@ -553,7 +555,8 @@ MATCH static void func_801F8D0C(void) {
     SCENE_START_SCRIPT_PAIR(D_801FBF98);
 }
 
-MATCH static void func_801F8DFC(void) {
+/* func_801F8DFC */
+MATCH static void Scene_Mode3Run(void) {
     u8* state;
     u8  slot;
     s32 x;

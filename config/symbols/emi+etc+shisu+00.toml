@@ -17,19 +17,41 @@ g_SaveSlotTimeColon = { addr = 0x801D0D74, source = "Colon glyphs between the ho
 g_SaveCardPortLabelFirst = { addr = 0x801D0D78, source = "Label of memory card port 1 in the port tabs." }
 g_SaveCardPortLabelSecond = { addr = 0x801D0D7C, source = "Label of memory card port 2 in the port tabs." }
 Menu_RunShisuStep = { addr = 0x801D0D80, type = "func", source = "dispatches g_ShisuStepHandlers by g_MenuStep.step" }
+Shisu_Begin = { addr = 0x801D0DBC, type = "func", source = "counts the ingredients and clears the dish state" }
 Menu_RunShisuStep1 = { addr = 0x801D0E4C, type = "func", source = "dispatches g_ShisuStep1StepHandlers" }
+Shisu_FadeInStart = { addr = 0x801D0E88, type = "func", source = "sets fast fade in and opens the panels" }
+Shisu_FadeInWait = { addr = 0x801D0EC4, type = "func", source = "draws the window clut until the fade thread ends" }
 Menu_RunShisuStep3 = { addr = 0x801D0F24, type = "func", source = "dispatches g_ShisuStep3StepHandlers" }
+Shisu_FadeOutStart = { addr = 0x801D0F60, type = "func", source = "sets fast fade out and closes the panels" }
+Shisu_FadeOutWait = { addr = 0x801D0FAC, type = "func", source = "clears the panels when the fade thread ends" }
+Shisu_End = { addr = 0x801D1018, type = "func", source = "removes the used ingredients and scores the dish" }
 Menu_RunShisuStep2 = { addr = 0x801D11A4, type = "func", source = "dispatches g_ShisuStep2StepHandlers" }
+Shisu_RunCommandMenu = { addr = 0x801D11F4, type = "func", source = "toggles the command with left or right and confirms" }
+Shisu_RunIngredientMenu = { addr = 0x801D14C0, type = "func", source = "moves the ingredient cursor with up and down" }
 Menu_RunShisuStep2Sub2 = { addr = 0x801D1898, type = "func", source = "dispatches g_ShisuStep2Sub2StepHandlers" }
 Menu_SetState = { addr = 0x801D18E4, type = "func", source = "the body stores into g_MenuStep.state" }
+Shisu_StartColorFade = { addr = 0x801D1964, type = "func", source = "copies topping and base colors for the fade" }
+Shisu_StepColorFade = { addr = 0x801D1B58, type = "func", source = "raises the colors to the fade level, level minus 8 per frame" }
 Shisu_CountIngredients = { addr = 0x801D1CA4, type = "func", source = "fills g_ShisuIngredients.held with Item_Count of each ingredient" }
+Shisu_OpenPanels = { addr = 0x801D1D1C, type = "func", source = "sets the four panel tasks of the screen" }
+Shisu_ClosePanels = { addr = 0x801D1E34, type = "func", source = "sets panel states to 1 and clears the first" }
+Shisu_GetToppingSize = { addr = 0x801D1E60, type = "func", source = "maps the flag value to the topping size" }
+Shisu_ScoreDish = { addr = 0x801D1EE8, type = "func", source = "computes the score percent from the topping size and rounds" }
+Shisu_InitModels = { addr = 0x801D27BC, type = "func", source = "seeds the dish model records" }
+Shisu_UpdateBaseScale = { addr = 0x801D2978, type = "func", source = "picks the base scale from the shaly seed count" }
+Shisu_UpdateToppingScale = { addr = 0x801D2ADC, type = "func", source = "picks the topping scale and darkens the color by horseradish" }
 Shisu_RunBase = { addr = 0x801D2C0C, type = "func", source = "runs the base object by its header mode" }
 Menu_DoNothing = { addr = 0x801D2C48, type = "func", source = "empty body" }
 Shisu_TurnBaseRight = { addr = 0x801D2C50, type = "func", source = "adds 0x20 to g_ShisuBaseAngle and redraws" }
+Shisu_TurnBaseStep = { addr = 0x801D2C84, type = "func", source = "turns the base angle by 0x40 until it is a full turn" }
 Shisu_DropBase = { addr = 0x801D2CE4, type = "func", source = "adds 0x200000 to the base height until it reaches the ground sample" }
+Shisu_BaseHold = { addr = 0x801D2D88, type = "func", source = "keeps the base scale in step" }
 Shisu_RunTopping = { addr = 0x801D2DA8, type = "func", source = "runs the topping object by its header mode" }
 Menu_DoNothing_801D2DE4 = { addr = 0x801D2DE4, type = "func", source = "empty body" }
 Shisu_TurnToppingLeft = { addr = 0x801D2DEC, type = "func", source = "subtracts 0x20 from g_ShisuToppingAngle and redraws" }
+Shisu_TurnToppingStep = { addr = 0x801D2E20, type = "func", source = "turns the topping angle by 0x40 until it is a full turn" }
+Shisu_ToppingFall = { addr = 0x801D2E80, type = "func", source = "lowers the topping toward its height target" }
+Shisu_ToppingHold = { addr = 0x801D2F48, type = "func", source = "keeps the topping scale in step" }
 Shisu_TurnToppingRight = { addr = 0x801D2F68, type = "func", source = "adds 0x20 to g_ShisuToppingAngle and redraws" }
 Menu_RunShisuTask = { addr = 0x801D2F9C, type = "func", source = "dispatches g_ShisuTaskStepHandlers" }
 Menu_DoNothing_801D2FE0 = { addr = 0x801D2FE0, type = "func", source = "empty body" }

@@ -94,7 +94,8 @@ MATCH static void Scene_RunActorMode(void) {
 
 #include "overlays/Actor_StartFadePair.h"
 
-MATCH static void func_801F754C(void) {
+/* func_801F754C */
+MATCH static void Scene_FadePairStart(void) {
     ACTOR_START_FADE_PAIR(D_801FCF5C);
 }
 

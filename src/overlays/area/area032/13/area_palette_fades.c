@@ -55,7 +55,7 @@ MATCH void func_801F378C(void) {
     Actor* slot;
     u16    counter;
 
-    if ((func_801C29A0(8) & BYTE_MASK) == 0) {
+    if ((Area_StepFadeOut(8) & BYTE_MASK) == 0) {
         counter                         = (g_Game.current->u.field.unk_122 - 2);
         slot                            = SELF(Actor);
         g_Game.current->u.field.unk_122 = counter;

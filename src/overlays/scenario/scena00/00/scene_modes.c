@@ -4,22 +4,23 @@
 
 static void func_801F6E04(void);
 static void func_801F6E48(void);
-static void func_801F7264(void);
-static void func_801F72A0(void);
-static void func_801F7350(void);
-static void func_801F73A8(void);
+static void Scene_ChapterFadeStart(void);
+static void Scene_ChapterFadeIn(void);
+static void Scene_ChapterFadeHold(void);
+static void Scene_ChapterFadeOut(void);
 static void func_801F7484(void);
 static void Scene_ClearActor(void);
-static void func_801F7670(void);
+static void Scene_TraceLinesDraw(void);
+void        Scene_TraceGreyLineDraw(void);
 static void func_801F7A5C(void);
-static void func_801F7B0C(void);
-static void func_801F7B80(void);
-static void func_801F7C34(void);
-static void func_801F7DC8(void);
-static void func_801F7EE0(void);
-static void func_801F8014(void);
-static void func_801F8140(void);
-static void func_801F82B4(void);
+static void Scene_BladesGrowFans1(void);
+static void Scene_BladesGrowFans2(void);
+static void Scene_BladesGrowFans3(void);
+static void Scene_BladesGrowFans5(void);
+static void Scene_BladesGrowFans6(void);
+static void Scene_BladesGrowFans7(void);
+static void Scene_BladesGrowFans8(void);
+static void Scene_BladesSpin(void);
 static void func_801F878C(void);
 static void func_801F882C(void);
 static void func_801F8930(void);
@@ -34,9 +35,9 @@ static void Scene_ModeIdle_801F9BDC(void);
 static void func_801F9BE4(void);
 static void func_801F9FB8(void);
 static void func_801FA27C(void);
-static void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color);
+static void Scene_DrawLine(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color);
 static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z);
-static void func_801F8360(void);
+static void Scene_BladesDraw(void);
 static void func_801F8BCC(void);
 static void func_801F8D90(void);
 static void func_801F9644(void);
@@ -44,9 +45,15 @@ static void func_801F9868(void);
 
 static Scene00Tables D_801FC980_Tables = {
     {
-        func_801F6E04, func_801F6E48,    func_801F7264, func_801F72A0, func_801F7350, func_801F7350, func_801F73A8, func_801F7484, (Callback)func_801F74EC,
-        func_801F7670, Scene_ClearActor, func_801F7A5C, func_801F7B0C, func_801F7B80, func_801F7C34, func_801F7CF0, func_801F7DC8, func_801F7EE0,
-        func_801F8014, func_801F8140,    func_801F82B4, func_801F878C, func_801F882C, func_801F8930, func_801F89F0, func_801F8AB8,
+        func_801F6E04,         func_801F6E48,         Scene_ChapterFadeStart,
+        Scene_ChapterFadeIn,   Scene_ChapterFadeHold, Scene_ChapterFadeHold,
+        Scene_ChapterFadeOut,  func_801F7484,         (Callback)Scene_TraceGreyLineDraw,
+        Scene_TraceLinesDraw,  Scene_ClearActor,      func_801F7A5C,
+        Scene_BladesGrowFans1, Scene_BladesGrowFans2, Scene_BladesGrowFans3,
+        Scene_BladesGrowFans4, Scene_BladesGrowFans5, Scene_BladesGrowFans6,
+        Scene_BladesGrowFans7, Scene_BladesGrowFans8, Scene_BladesSpin,
+        func_801F878C,         func_801F882C,         func_801F8930,
+        func_801F89F0,         func_801F8AB8,
     },
     0x0C,
     (s8)0xC8,
@@ -197,7 +204,8 @@ MATCH static void Scene_RunActorStep(void) {
     g_SceneActorStepHandlers[work->step]();
 }
 
-MATCH static void func_801F7134(s32 chapter_id) {
+/* func_801F7134 */
+MATCH static void Scene_ChapterFadeDraw(s32 chapter_id) {
     SPRT* prim;
     s32   tpage;
 
@@ -217,7 +225,8 @@ MATCH static void func_801F7134(s32 chapter_id) {
     GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(SPRT));
 }
 
-MATCH static void func_801F7264(void) {
+/* func_801F7264 */
+MATCH static void Scene_ChapterFadeStart(void) {
     u8* first;
     u8* second;
     u8* third;
@@ -234,10 +243,11 @@ MATCH static void func_801F7264(void) {
     third[1] = 1;
 }
 
-MATCH static void func_801F72A0(void) {
+/* func_801F72A0 */
+MATCH static void Scene_ChapterFadeIn(void) {
     SceneEffect* work;
 
-    func_801F7134(1);
+    Scene_ChapterFadeDraw(1);
 
     SELF(Actor)->tint.bytes.rgb.r += 2;
     SELF(Actor)->tint.bytes.rgb.g += 2;
@@ -251,11 +261,12 @@ MATCH static void func_801F72A0(void) {
     }
 }
 
-MATCH static void func_801F7350(void) {
+/* func_801F7350 */
+MATCH static void Scene_ChapterFadeHold(void) {
     u8* work;
     u8  timer;
 
-    func_801F7134(1);
+    Scene_ChapterFadeDraw(1);
 
     work  = SELF(u8);
     timer = work[9];
@@ -266,10 +277,11 @@ MATCH static void func_801F7350(void) {
     work[9] = timer ? timer - 1 : 0xFF;
 }
 
-MATCH static void func_801F73A8(void) {
+/* func_801F73A8 */
+MATCH static void Scene_ChapterFadeOut(void) {
     SceneEffect* work;
 
-    func_801F7134(1);
+    Scene_ChapterFadeDraw(1);
 
     work = SELF(SceneEffect);
     work->color.r -= 2;
@@ -305,7 +317,8 @@ MATCH static void func_801F7484(void) {
 }
 
 /* Draws the forward scenario line from the active work point toward the actor point in 0x8000 steps. */
-MATCH void func_801F74EC(void) {
+/* func_801F74EC */
+MATCH void Scene_TraceGreyLineDraw(void) {
     SceneEffect*   work;
     Actor*         actor;
     SceneLinePoint point;
@@ -337,7 +350,7 @@ MATCH void func_801F74EC(void) {
         } else {
             COORD_INT(next.z) = Area_HeightSample(point.x, next.y);
         }
-        func_801F78EC(next, point, color);
+        Scene_DrawLine(next, point, color);
         point = next;
     } while (stop);
 
@@ -347,7 +360,8 @@ MATCH void func_801F74EC(void) {
 }
 
 /* Draws the scenario line forward from the active point to the actor point in 0x8000 steps, then back from the far corner to the actor point. */
-MATCH static void func_801F7670(void) {
+/* func_801F7670 */
+MATCH static void Scene_TraceLinesDraw(void) {
     FAKE_STACK_PADS(u8, 8);
     SceneEffect*   work;
     Actor*         actor;
@@ -377,7 +391,7 @@ MATCH static void func_801F7670(void) {
         } else {
             COORD_INT(next.z) = Area_HeightSample(point.x, next.y);
         }
-        func_801F78EC(next, point, color);
+        Scene_DrawLine(next, point, color);
         point = next;
     } while (stop);
 
@@ -398,7 +412,7 @@ MATCH static void func_801F7670(void) {
         } else {
             COORD_INT(next.z) = Area_HeightSample(point.x, next.y);
         }
-        func_801F78EC(point, next, color);
+        Scene_DrawLine(point, next, color);
         point = next;
     } while (stop);
 
@@ -413,7 +427,8 @@ MATCH static void Scene_ClearActor(void) {
 }
 
 /* Draws the scenario line between two transformed points with the given color and appends one LINE_F2 primitive. */
-MATCH static void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color) {
+/* func_801F78EC */
+MATCH static void Scene_DrawLine(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color) {
     LINE_F2* prim;
     SVECTOR  vec;
     long     p;
@@ -480,7 +495,8 @@ MATCH static void func_801F7A5C(void) {
     SELF(SceneEffect)->step = 1;
 }
 
-MATCH static void func_801F7B0C(void) {
+/* func_801F7B0C */
+MATCH static void Scene_BladesGrowFans1(void) {
     s32          step;
     SceneEffect* work;
 
@@ -494,7 +510,8 @@ MATCH static void func_801F7B0C(void) {
     }
 }
 
-MATCH static void func_801F7B80(void) {
+/* func_801F7B80 */
+MATCH static void Scene_BladesGrowFans2(void) {
     s32          channel;
     SceneEffect* work;
 
@@ -512,7 +529,8 @@ MATCH static void func_801F7B80(void) {
     }
 }
 
-MATCH static void func_801F7C34(void) {
+/* func_801F7C34 */
+MATCH static void Scene_BladesGrowFans3(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -526,7 +544,8 @@ MATCH static void func_801F7C34(void) {
     }
 }
 
-MATCH void func_801F7CF0(void) {
+/* func_801F7CF0 */
+MATCH void Scene_BladesGrowFans4(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -541,7 +560,8 @@ MATCH void func_801F7CF0(void) {
     }
 }
 
-MATCH static void func_801F7DC8(void) {
+/* func_801F7DC8 */
+MATCH static void Scene_BladesGrowFans5(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -560,7 +580,8 @@ MATCH static void func_801F7DC8(void) {
     }
 }
 
-MATCH static void func_801F7EE0(void) {
+/* func_801F7EE0 */
+MATCH static void Scene_BladesGrowFans6(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -580,7 +601,8 @@ MATCH static void func_801F7EE0(void) {
     }
 }
 
-MATCH static void func_801F8014(void) {
+/* func_801F8014 */
+MATCH static void Scene_BladesGrowFans7(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -598,7 +620,8 @@ MATCH static void func_801F8014(void) {
     }
 }
 
-MATCH static void func_801F8140(void) {
+/* func_801F8140 */
+MATCH static void Scene_BladesGrowFans8(void) {
     s32          channel;
     SceneEffect* work;
 
@@ -626,9 +649,10 @@ MATCH static void func_801F8140(void) {
     }
 }
 
-MATCH static void func_801F82B4(void) {
+/* func_801F82B4 */
+MATCH static void Scene_BladesSpin(void) {
     if (SELF(Actor)->timer != 0) {
-        func_801F8360();
+        Scene_BladesDraw();
 
         if (SELF(SceneEffect)->counter_0C < 0x80) {
             SELF(SceneEffect)->counter_0C += 4;
@@ -646,7 +670,8 @@ MATCH static void func_801F82B4(void) {
     }
 }
 
-MATCH static void func_801F8360(void) {
+/* func_801F8360 */
+MATCH static void Scene_BladesDraw(void) {
     MATRIX       matrix;
     SVECTOR      v[6];
     long         depth;

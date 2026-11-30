@@ -45,7 +45,7 @@
         u8* counter;                                 \
         u8  count;                                   \
                                                      \
-        func_801D6E94();                             \
+        Shop_ClearScreenTile();                      \
         counter = &D_80148654;                       \
         count   = *counter;                          \
         if (count != 0) {                            \
@@ -568,11 +568,15 @@ void Shop_CampRestDone(void);
 /* func_801D66C8 */
 void Shop_CampRestWaitMessage(void);
 s32  func_801D66F8(u8* cursor_byte, s32 palette_index);
-void func_801D68D0(s32 reset_slots);
+/* func_801D68D0 */
+void Shop_RestoreParty(s32 reset_slots);
 void SAVE_BuildSlotImage(void);
-void func_801D6CE4(u8 slot_index, u8* source_record);
-void func_801D6D6C(s32 strip_x, s32 strip_y);
-void func_801D6E94(void);
+/* func_801D6CE4 */
+void Menu_SaveCopySlotRow(u8 slot_index, u8* source_record);
+/* func_801D6D6C */
+void Menu_InnDrawChoiceWindow(s32 strip_x, s32 strip_y);
+/* func_801D6E94 */
+void Shop_ClearScreenTile(void);
 void func_801D6F00(void);
 /* func_801D7080 */
 void SAVE_FormatSlot(void);
@@ -599,8 +603,10 @@ void Menu_InoculationRefuseMessage(void);
 void Menu_SwapBytes(u8* first, u8* second);
 /* func_801D7E1C */
 void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 cursor);
-void func_801D8050(s32 panel_x);
-u8   func_801D81B4(u8* cursor_byte, s32 palette_index);
+/* func_801D8050 */
+void Menu_InoculationDrawPanel(s32 panel_x);
+/* func_801D81B4 */
+u8   Menu_InoculationDrawCursor(u8* cursor_byte, s32 palette_index);
 void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused);
 void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
 void Menu_DrawEquipmentPanel(s16 x, s16 y, u8 record_index);
@@ -646,12 +652,16 @@ void Menu_PartySwapReplaceWait(void);
 void Menu_PartySwapReplaceChoose(void);
 /* func_801DEE20 */
 void Menu_PartySwapReplaceEnd(void);
-void func_801DEE64(void);
+/* func_801DEE64 */
+void Menu_PartySwapSlideRows(void);
 void func_801DF00C(s32 panel_x, s32 panel_y);
 void Menu_SwapBytes_801DF464(u8* first, u8* second);
-s32  func_801DF478(void);
-void func_801DF6A8(void);
-void func_801DF90C(void);
+/* func_801DF478 */
+s32  Menu_PartySwapApply(void);
+/* func_801DF6A8 */
+void Menu_PartySwapDrawRows(void);
+/* func_801DF90C */
+void Menu_PartySwapClearScreen(void);
 /* func_801DF978 */
 void Menu_RunSkillInk(void);
 /* func_801DF9B4 */
@@ -722,7 +732,8 @@ void Shop_Step9Sub2Step1(void);
 void Shop_Step9Sub2Step2(void);
 void func_801E2650(void);
 void func_801E2724(void);
-void func_801E27BC(void);
+/* func_801E27BC */
+void Shop_RunPanelMode(void);
 void Menu_IdleStep(void);
 /* func_801E2808 */
 void Menu_MessagePanel(void);
@@ -837,12 +848,15 @@ void UI_PanelSlideOutOption_801E4540(void);
 /* func_801E4580 */
 void UI_PanelSlideLeft_801E4580(void);
 void func_801E45C0(MenuPanelTask* task);
-s32  func_801E4C2C(s32 item_class);
+/* func_801E4C2C */
+s32  Shop_IsTypeEnabled(s32 item_class);
 bool Party_HasSkill(s32 item_id);
 /* func_801E4DF4 */
 void Menu_DrawCuePanel(MenuPanelTask* panel_task);
-void func_801E4E9C(MenuPanelTask* panel_task);
-void func_801E4FC8(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_mode);
+/* func_801E4E9C */
+void Shop_DrawPortraitPanel(MenuPanelTask* panel_task);
+/* func_801E4FC8 */
+void Shop_DrawPortraitSprite(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_mode);
 /* Returns the save probe's signed byte result; its caller tests it against -1. */
 s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
 u32  func_801EF200(void);

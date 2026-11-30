@@ -142,23 +142,27 @@ void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
 /* func_801AF930; sig-kept: the retail callers narrow x and y to s16 and pass the ability record. */
 void UI_ListDrawAbilityRow(s16 x, s16 y, u8 shade, u8 element, volatile Ability* ability, u8 cost, u8 flags);
+void func_801AE3F0(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u8 palette);
 /* func_801AF494 */
 
 /* func_801D73B4 */
 void Menu_DrawAbilityList(MenuListPanel* panel);
-/* func_801D78A8 */
-void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
 
+/* Menu_BateDrawEquipPreview */
 /* func_801D165C */
-void func_801D165C(s32 panel_x, s32 panel_y, u8 category, u8 item_id);
+void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 category, u8 item_id);
+/* Menu_BateCalcPreviewStats */
 /* func_801D1AB8 */
-void func_801D1AB8(u16* base, u16* current, u16* trial, u8* change, u8* equipped, u8 swap, u8 slot);
+void Menu_BateCalcPreviewStats(u16* base, u16* current, u16* trial, u8* change, u8* equipped, u8 swap, u8 slot);
 
 void func_801D2304(s32 x, s32 y);
-void func_801D259C(void);
-void func_801D26E0(s16 x, s16 y);
+/* func_801D259C */
+void Menu_BateStatsInit(void);
+/* func_801D26E0 */
+void Menu_BateDrawTick(s16 x, s16 y);
 void func_801D31B0(s16 x, s16 y, u8 index, u8 flag);
-void func_801AE3F0(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u8 palette);
+/* func_801D78A8 */
+void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
 
 /* The stat, empty and blank cell formats. */
 extern char D_801D0C04[];

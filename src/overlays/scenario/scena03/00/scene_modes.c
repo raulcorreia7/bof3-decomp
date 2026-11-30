@@ -3,9 +3,9 @@
 #include "area/map.h"
 #include "common/palette_fades.h"
 
-static void func_801F8170(s32* vertices);
-static void func_801F8200(s32* vertices, s32 v0, s32 v1, s32 v2);
-static void func_801F88FC(Scena03Line* line);
+static void Scene_ArmDraw(s32* vertices);
+static void Scene_ArmDrawTriangle(s32* vertices, s32 v0, s32 v1, s32 v2);
+static void Scene_RayDrawLine(Scena03Line* line);
 
 MATCH static void Scene_FreePaletteFades(void) {
     ACTOR_FREE_PALETTE_FADES();
@@ -32,8 +32,8 @@ MATCH static void func_801F7B10(void) {
 
     actor = SELF(Actor);
     ptr   = &actor->vel.x;
-    func_801F7FFC((Scena03Quad*)ptr);
-    func_801F8170(ptr);
+    Scene_ArmBuildQuad((Scena03Quad*)ptr);
+    Scene_ArmDraw(ptr);
     actor->tint.halves.unk_5E += 1;
     value              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = value;
@@ -50,8 +50,8 @@ MATCH static void func_801F7BB0(void) {
 
     actor = SELF(Actor);
     ptr   = &actor->vel.x;
-    func_801F7FFC((Scena03Quad*)ptr);
-    func_801F8170(ptr);
+    Scene_ArmBuildQuad((Scena03Quad*)ptr);
+    Scene_ArmDraw(ptr);
     actor->script_pc += 4;
     value              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = value;
@@ -66,8 +66,8 @@ MATCH static void func_801F7C50(void) {
     u8   value;
 
     ptr = &SELF(Actor)->vel.x;
-    func_801F7FFC((Scena03Quad*)ptr);
-    func_801F8170(ptr);
+    Scene_ArmBuildQuad((Scena03Quad*)ptr);
+    Scene_ArmDraw(ptr);
     value              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = value;
     if (!(value & BYTE_MASK)) {
@@ -83,8 +83,8 @@ MATCH static void func_801F7CE0(void) {
 
     work = SELF(Actor);
     pos  = &work->vel.x;
-    func_801F7FFC((Scena03Quad*)pos);
-    func_801F8170(pos);
+    Scene_ArmBuildQuad((Scena03Quad*)pos);
+    Scene_ArmDraw(pos);
     work->frame_cells -= 8;
     work->tint.halves.unk_5C -= 0x40;
     remaining          = SELF(Actor)->timer - 1;
@@ -101,8 +101,8 @@ MATCH static void func_801F7D80(void) {
 
     work = SELF(Actor);
     pos  = &work->vel.x;
-    func_801F7FFC((Scena03Quad*)pos);
-    func_801F8170(pos);
+    Scene_ArmBuildQuad((Scena03Quad*)pos);
+    Scene_ArmDraw(pos);
     script_pc       = work->script_pc - 8;
     work->script_pc = script_pc;
     if (script_pc < 0) {
@@ -116,7 +116,8 @@ MATCH static void Scene_RunActorMode_801F7DF0(void) {
     SYS_DISPATCH_TASK(D_801FCF88, 1, g_Self);
 }
 
-MATCH static void func_801F7E34(void) {
+/* func_801F7E34 */
+MATCH static void Scene_BurstStart(void) {
     Actor* work;
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
@@ -124,7 +125,8 @@ MATCH static void func_801F7E34(void) {
     work->header.mode += 1;
 }
 
-MATCH static void func_801F7E6C(void) {
+/* func_801F7E6C */
+MATCH static void Scene_BurstSpawn(void) {
     SpawnedActor** effects;
     SpawnedActor*  spawned;
     Actor*         record;
@@ -155,7 +157,8 @@ MATCH static void func_801F7E6C(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH static void func_801F7F84(void) {
+/* func_801F7F84 */
+MATCH static void Scene_BurstWait(void) {
     SpawnedActor** effects; /* the five effect slots spawned at +0x0C */
     u8             i;
 
@@ -169,7 +172,8 @@ MATCH static void func_801F7F84(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F7FFC(Scena03Quad* quad) {
+/* func_801F7FFC */
+MATCH void Scene_ArmBuildQuad(Scena03Quad* quad) {
     MATRIX mat;
     VECTOR in;
     VECTOR out;
@@ -213,16 +217,18 @@ MATCH void func_801F7FFC(Scena03Quad* quad) {
     } while (i < 4);
 }
 
-MATCH static void func_801F8170(s32* vertices) {
+/* func_801F8170 */
+MATCH static void Scene_ArmDraw(s32* vertices) {
     MATRIX camera;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Camera_SetMatrix(&camera);
-    func_801F8200(vertices, 0, 1, 2);
-    func_801F8200(vertices, 0, 3, 2);
+    Scene_ArmDrawTriangle(vertices, 0, 1, 2);
+    Scene_ArmDrawTriangle(vertices, 0, 3, 2);
 }
 
-MATCH static void func_801F8200(s32* vertices, s32 v0, s32 v1, s32 v2) {
+/* func_801F8200 */
+MATCH static void Scene_ArmDrawTriangle(s32* vertices, s32 v0, s32 v1, s32 v2) {
     POLY_G3* primitive;
     s32*     point_0;
     s32*     point_1;
@@ -282,7 +288,8 @@ MATCH static void Scene_RunActorMode_801F844C(void) {
     SYS_DISPATCH_TASK(D_801FCFA0, 1, g_Self);
 }
 
-MATCH static void func_801F8490(void) {
+/* func_801F8490 */
+MATCH static void Scene_RayStart(void) {
     Scena03Work* work;
 
     work                   = SELF(Scena03Work);
@@ -303,12 +310,13 @@ MATCH static void func_801F8490(void) {
     SELF(Actor)->header.mode++;
 }
 
-MATCH static void func_801F853C(void) {
+/* func_801F853C */
+MATCH static void Scene_RayDraw(void) {
     Scena03Work* work;
     s16          value;
 
     work = SELF(Scena03Work);
-    func_801F88FC(&work->line);
+    Scene_RayDrawLine(&work->line);
     value                  = work->line.start_scale - 0x10;
     work->line.start_scale = value;
     if (value < 0) {
@@ -335,7 +343,8 @@ MATCH static void Scene_RunActorMode_801F85FC(void) {
 
 #include "shared/Actor_TrackFocus.h"
 
-MATCH static void func_801F8710(void) {
+/* func_801F8710 */
+MATCH static void Scene_DiscGrow(void) {
     GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer, 0x80, 0);
     SELF(Actor)->timer += 15;
     if (SELF(Actor)->timer >= 61) {
@@ -344,7 +353,8 @@ MATCH static void func_801F8710(void) {
     }
 }
 
-MATCH static void func_801F87A4(void) {
+/* func_801F87A4 */
+MATCH static void Scene_DiscPulse(void) {
     u8 count;
 
     GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (SELF(Actor)->timer & 0x1) | 0x3C, 0x80, 0);
@@ -373,7 +383,8 @@ MATCH static void Scene_ClearActor_801F88DC(void) {
     Actor_Clear();
 }
 
-MATCH static void func_801F88FC(Scena03Line* line) {
+/* func_801F88FC */
+MATCH static void Scene_RayDrawLine(Scena03Line* line) {
     VECTOR   point;
     VECTOR   rot;
     VECTOR   prev;

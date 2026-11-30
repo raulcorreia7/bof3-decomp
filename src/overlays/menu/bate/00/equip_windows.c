@@ -1,6 +1,7 @@
 #include "bate_00.h"
 
-MATCH void func_801D1244(void) {
+/* func_801D1244 */
+MATCH void Menu_BateEquipChooseItem(void) {
     s32 cursor_x;
     s32 row;
     s32 first;
@@ -25,7 +26,7 @@ MATCH void func_801D1244(void) {
     g_UIPanelTasks[2].u.message.id = Item_GetDescription(category, g_UIPanelTasks[0].flags);
     g_UIPanelTasks[3].u.message.id = 221;
     buttons                        = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADR1));
-    func_801D1FA0();
+    Menu_BateSetEquipability();
     old_cursor = g_UIPanelTasks[0].v.equip.cursor;
     if (buttons & PADLup) {
         if (old_cursor != 0) {
@@ -93,7 +94,8 @@ MATCH void Menu_RunBateStep2Sub2(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2Sub2StepHandlers, D_80148652);
 }
 
-MATCH void func_801D1578(void) {
+/* func_801D1578 */
+MATCH void Menu_BateFadeOutCountdown(void) {
     u8* timer = &D_80148654;
     u8  count;
 
@@ -106,7 +108,8 @@ MATCH void func_801D1578(void) {
     }
 }
 
-MATCH void func_801D15E4(void) {
+/* func_801D15E4 */
+MATCH void Menu_BateFadeOutEnd(void) {
     if (g_SysThreads[2].state == 0) {
         D_80148654 = 0;
         D_80148650 = 1;
@@ -119,7 +122,8 @@ MATCH void func_801D15E4(void) {
 }
 
 /* Draws the equip menu's four stat rows, the six slot icons and the two equipped item names. */
-MATCH void func_801D165C(s32 panel_x, s32 panel_y, u8 category, u8 item_id) {
+/* func_801D165C */
+MATCH void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 category, u8 item_id) {
     Character* character;
     u8*        name;
     u16        base[EQUIP_PREVIEW_STAT_COUNT];
@@ -150,7 +154,7 @@ MATCH void func_801D165C(s32 panel_x, s32 panel_y, u8 category, u8 item_id) {
     current[EQUIP_PREVIEW_AGILITY]      = character->stats.agility;
     equipped[0]                         = character->equip.weapon;
     equipped[1]                         = character->equip.armor;
-    func_801D1AB8(base, current, D_801D8ECC, change, equipped, category, item_id);
+    Menu_BateCalcPreviewStats(base, current, D_801D8ECC, change, equipped, category, item_id);
     for (i = 0; i < EQUIP_PREVIEW_STAT_COUNT; i++) {
         row     = i * 13 + 0x13;
         value_y = top + row;
@@ -183,7 +187,8 @@ MATCH void func_801D165C(s32 panel_x, s32 panel_y, u8 category, u8 item_id) {
 }
 
 /* Totals the equipment menu's current and trial stat rows and marks each stat up (2), down (1) or equal (0). */
-MATCH void func_801D1AB8(u16* base, u16* current, u16* trial, u8* change, u8* equipped, u8 swap, u8 slot) {
+/* func_801D1AB8 */
+MATCH void Menu_BateCalcPreviewStats(u16* base, u16* current, u16* trial, u8* change, u8* equipped, u8 swap, u8 slot) {
     Weapon* weapon;
     Armor*  armor;
     s32     i;
@@ -314,7 +319,8 @@ MATCH void Menu_ApplyEquipment(void) {
     Char_RebuildStats(&g_Characters[MENU_BATE_CHARACTER_RECORD]);
 }
 
-MATCH void func_801D1FA0(void) {
+/* func_801D1FA0 */
+MATCH void Menu_BateSetEquipability(void) {
     u8 slot;
 
     slot = g_UIPanelTasks[0].flags;
@@ -352,11 +358,12 @@ MATCH void Menu_StartFadeIn_801D20E8(void) {
     *count += 1;
 }
 
-MATCH void func_801D211C(void) {
+/* func_801D211C */
+MATCH void Menu_BateStatsOpen(void) {
     Menu_DrawClutStrip(g_WindowClut);
     func_801D2304(0x37, 0x37);
     if (g_SysThreads[2].state == 0) {
-        func_801D259C();
+        Menu_BateStatsInit();
         D_80148658 = 0;
         D_80148652 = 0;
         D_80148651 += 1;
@@ -364,7 +371,8 @@ MATCH void func_801D211C(void) {
 }
 
 /* Counts each shown stat gain up to its target in turn; a press jumps to the target, the last press leaves. */
-MATCH void func_801D2190(void) {
+/* func_801D2190 */
+MATCH void Menu_BateStatsCount(void) {
     s8*  stat;
     s32* shown;
     s32* counter;
@@ -387,7 +395,8 @@ MATCH void func_801D2190(void) {
     }
 }
 
-MATCH void func_801D2298(void) {
+/* func_801D2298 */
+MATCH void Menu_BateStatsEnd(void) {
     if (g_SysThreads[2].state == 0) {
         D_80148654 = 0;
         D_80148650 = 1;
@@ -425,7 +434,7 @@ NON_MATCHING void func_801D2304(s32 x, s32 y) {
         sprintf(g_UITextFormatBuffer, D_801D0C1C, D_801D8F00[i + 3]);
         value_y = top + (line + 0x2B);
         UI_TextDrawAscii((s16)(left + 0x94), (s16)value_y, 0, g_UITextFormatBuffer);
-        func_801D26E0((s16)(left + 0x94), (s16)value_y);
+        Menu_BateDrawTick((s16)(left + 0x94), (s16)value_y);
         i += 1;
     } while (i < 3);
     UI_TextDraw((s16)(left + 0x5A), (s16)(top + 0x2B), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xF0));
@@ -436,7 +445,8 @@ NON_MATCHING void func_801D2304(s32 x, s32 y) {
 INCLUDE_ASM(func_801D2304);
 #endif
 
-MATCH void func_801D259C(void) {
+/* func_801D259C */
+MATCH void Menu_BateStatsInit(void) {
     Character* character;
     u8         i;
 
@@ -466,7 +476,8 @@ MATCH void func_801D259C(void) {
     Char_AddStat(&character->stats.power, (s16)D_801D8EE8[5]);
 }
 
-MATCH void func_801D26E0(s16 x, s16 y) {
+/* func_801D26E0 */
+MATCH void Menu_BateDrawTick(s16 x, s16 y) {
     LINE_F2* line;
 
     line = GFX_CURSOR(LINE_F2);

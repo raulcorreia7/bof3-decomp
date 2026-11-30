@@ -577,7 +577,8 @@ void        Menu_ItemSortArmorsByPower(void);
 void        Menu_ItemSortAccessoriesByIcon(void);
 /* Menu_ItemSortEquippableFirst */
 void        Menu_ItemSortEquippableFirst(void);
-extern void func_801D528C(void);
+/* func_801D528C */
+extern void Menu_ItemsClosePanels(void);
 /* func_801D52AC */
 void        Menu_RunEquip(void);
 /* func_801D6AC4 */
@@ -955,13 +956,19 @@ void                   Party_InitDefaults(void);
 void                   Menu_StartOpenStatsPanels(void);
 /* func_801D2C7C */
 extern void            Menu_StartCardsHighlight(void);
-void                   func_801D2D74(void);
-void                   func_801D4884(void);
-void                   func_801D667C(void);
+/* func_801D2D74 */
+void                   Menu_StatsClosePanels(void);
+/* func_801D4884 */
+void                   Menu_ItemsOpenPanels(void);
+/* func_801D667C */
+void                   Menu_EquipOpenPanels(void);
 void                   Menu_PreviewStrongestEquipment(u8 character);
-void                   func_801D71EC(void);
-void                   func_801D9664(void);
-void                   func_801D96D4(void);
+/* func_801D71EC */
+void                   Menu_EquipClosePanels(void);
+/* func_801D9664 */
+void                   Menu_SkillsListOpenPanel(void);
+/* func_801D96D4 */
+void                   Menu_SkillsClosePanels(void);
 void                   Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y);
 /* func_801DAE14 */
 void                   Menu_OpenPartyChange(u16 buttons);

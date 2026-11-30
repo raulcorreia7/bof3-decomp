@@ -4,7 +4,7 @@
  * result handler tables the overlay dispatches through. */
 
 /* In-overlay dispatch targets (split assembly units). */
-extern void func_801EA254(void), func_801EA530(void);
+extern void Battle_StepGaugeScale(void), func_801EA530(void);
 
 /* 0x801D0F20 */
 StepHandlers3 g_BattleScreenFlashStepRoutines = {
@@ -23,8 +23,8 @@ StepHandlers3 g_BattleScreenFadeStepRoutines = {
 /* 0x801D0F38 */
 StepHandlers3 g_BattleScreenEffectModeStepRoutines = {
     (Callback)func_801E6B28,
-    (Callback)func_801E6BC8,
-    (Callback)func_801E6C20,
+    (Callback)Battle_ScreenFlashWaitAnim,
+    (Callback)Battle_ScreenFlashCountdown,
 };
 
 /* 0x801D0F44 */
@@ -95,7 +95,7 @@ StepHandlers3 g_BattleMemberPanelStepRoutines = {
 /* 0x801D0FEC */
 /* D_801D0FEC */
 BattlePanelTaskStepRoutines g_BattlePanelTaskForwarders = {
-    (BattlePanelTaskCallback)func_801EA254,
+    (BattlePanelTaskCallback)Battle_StepGaugeScale,
     (BattlePanelTaskCallback)func_801EA530,
     (BattlePanelTaskCallback)func_801EA59C,
 };

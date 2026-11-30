@@ -24,14 +24,16 @@ MATCH void func_801B2D54(void) {
     }
 }
 
-MATCH void func_801B2D90(void) {
-    Callback handler = D_801CD120[SELF(Actor)->header.step];
+/* func_801B2D90 */
+MATCH void Actor_LeaderExamineRun(void) {
+    Callback handler = g_ActorLeaderExamineStepHandlers[SELF(Actor)->header.step];
 
     handler();
     Script_AnimStepLoop();
 }
 
-MATCH void func_801B2DDC(void) {
+/* func_801B2DDC */
+MATCH void Actor_LeaderExamineStart(void) {
     Actor  rec;
     Actor* state;
     Actor* work;
@@ -43,7 +45,7 @@ MATCH void func_801B2DDC(void) {
     u8     type;
     u16    result;
 
-    sel = func_801B5C54();
+    sel = Actor_FindExamineRecord();
     if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
         Actor_RequestRoute(SELF(Actor)->direction);
     } else {
@@ -83,7 +85,7 @@ MATCH void func_801B2DDC(void) {
     SELF(Actor)->header.step++;
 }
 
-/* Active selector record func_801B5C54 returns; the item key at 0x4 is read as a halfword so its high byte arrives in one load. */
+/* Active selector record Actor_FindExamineRecord returns; the item key at 0x4 is read as a halfword so its high byte arrives in one load. */
 typedef struct GameSelection {
     u8 pad_00[4];
     u8 index; /* bit index into the D_80145004 marks */
@@ -91,7 +93,8 @@ typedef struct GameSelection {
     u8 category; /* ITEM_CATEGORY_* of the selected record */
 } GameSelection;
 
-MATCH void func_801B2FC8(void) {
+/* func_801B2FC8 */
+MATCH void Actor_LeaderExamineChest(void) {
     GameSelection* sel;
     u8*            marks;
     u8*            item;
@@ -100,7 +103,7 @@ MATCH void func_801B2FC8(void) {
     s32            i;
 
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
-        sel      = func_801B5C54();
+        sel      = Actor_FindExamineRecord();
         marks    = (u8*)&D_80145004;
         marked   = SYS_TestFlag(marks, sel->index);
         resource = 1;
@@ -137,7 +140,8 @@ MATCH void func_801B2FC8(void) {
     }
 }
 
-MATCH void func_801B315C(void) {
+/* func_801B315C */
+MATCH void Actor_LeaderExamineEnd(void) {
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
         if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
             Actor_RequestRoute(SELF(Actor)->direction);
@@ -157,7 +161,8 @@ typedef struct {
     u8  pad_7E[0x18]; /* 0x7E-0x95 (frame-size evidence) */
 } ScenarioRecord;
 
-MATCH void func_801B31F0(void) {
+/* func_801B31F0 */
+MATCH void Actor_LeaderExamineRecord(void) {
     ScenarioRecord record;
     u8             type;
 

@@ -1,6 +1,7 @@
-#include "game_00.h"
+#include "engine/game/00/game_00.h"
 
-MATCH s32 func_801C7824(s16 from_x, s16 from_y, s16 to_x, s16 to_y) {
+/* func_801C7824 */
+MATCH s32 Area_CanWalkBetween(s16 from_x, s16 from_y, s16 to_x, s16 to_y) {
     s16 step_x;
     s16 step_y;
     s16 dx;
@@ -13,16 +14,16 @@ MATCH s32 func_801C7824(s16 from_x, s16 from_y, s16 to_x, s16 to_y) {
 
     for (tries = 0; tries < 2; tries++) {
         dx     = to_x - from_x;
-        step_x = func_801C71AC(dx);
+        step_x = Area_SignOfDelta(dx);
         dy     = to_y - from_y;
-        step_y = func_801C71AC(dy);
+        step_y = Area_SignOfDelta(dy);
         x      = from_x;
         y      = from_y;
-        total  = func_801C7188(dx) + func_801C7188(dy);
+        total  = Area_AbsDelta(dx) + Area_AbsDelta(dy);
         while (total >= 0) {
             moved = 0;
             if ((s16)x != to_x) {
-                if (func_801C7608(x, y, x + step_x, y) & BYTE_MASK) {
+                if (Area_CanStepBetween(x, y, x + step_x, y) & BYTE_MASK) {
                     x += step_x;
                     total--;
                     moved = 1;
@@ -32,7 +33,7 @@ MATCH s32 func_801C7824(s16 from_x, s16 from_y, s16 to_x, s16 to_y) {
                 return 1;
             }
             if ((s16)y != to_y) {
-                if (func_801C7608(x, y, x, y + step_y) & BYTE_MASK) {
+                if (Area_CanStepBetween(x, y, x, y + step_y) & BYTE_MASK) {
                     y += step_y;
                     total--;
                     moved = 1;

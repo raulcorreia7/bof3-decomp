@@ -86,13 +86,15 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
 
 extern ModeHandlers6 D_801EEC28;
 
-MATCH void func_801EFD98(void) {
+/* func_801EFD98 */
+MATCH void Battle_RunLevelUpPanelMode(void) {
     ModeHandlers6 handlers = D_801EEC28;
 
     handlers.modes[g_UIPanelCurrent->mode]();
 }
 
-MATCH void func_801EFE10(void) {
+/* func_801EFE10 */
+MATCH void Battle_RunLevelUpRowsState(void) {
     Callback handlers[2];
 
     handlers[0] = Battle_DrawLevelUpRows;
@@ -205,7 +207,8 @@ MATCH void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height) {
     Battle_DrawBlendedLine(x + 2, y + height, x + width - 3, y + height, r, g, b);
 }
 
-MATCH void func_801F0650(void) {
+/* func_801F0650 */
+MATCH void Battle_DrawResultDrops(void) {
     u8  slot;
     u16 item;
     u16 x_offset;
@@ -222,17 +225,20 @@ MATCH void func_801F0650(void) {
     }
 }
 
-MATCH void func_801F0768(void) {
-    Callback table[2] = {func_801F07C0, func_801F07E0};
+/* func_801F0768 */
+MATCH void Battle_RunResultPanelState(void) {
+    Callback table[2] = {Battle_ResultPanelAdvance, Battle_DrawResultText};
 
     table[BATTLE_PANEL_TASK->state]();
 }
 
-MATCH void func_801F07C0(void) {
+/* func_801F07C0 */
+MATCH void Battle_ResultPanelAdvance(void) {
     g_UIPanelCurrent->state += 1;
 }
 
-MATCH void func_801F07E0(void) {
+/* func_801F07E0 */
+MATCH void Battle_DrawResultText(void) {
     u8 i;
     /* FAKE: retail keeps the row coordinate in s5 across the panel call. */
     FAKE_REG(u8, y, "s5");

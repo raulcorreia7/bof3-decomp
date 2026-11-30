@@ -1,6 +1,7 @@
-#include "game_00.h"
+#include "engine/game/00/game_00.h"
 
-MATCH bool func_801C7608(s16 x0, s16 y0, s16 x1, s16 y1) {
+/* func_801C7608 */
+MATCH bool Area_CanStepBetween(s16 x0, s16 y0, s16 x1, s16 y1) {
     s16 tmp;
     s16 dx;
     s16 dy;

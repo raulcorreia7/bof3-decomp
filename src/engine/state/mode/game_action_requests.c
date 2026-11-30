@@ -95,7 +95,8 @@ MATCH void func_801B60DC(s32 actor_index) {
     }
 }
 
-MATCH bool func_801B6258(void) {
+/* func_801B6258 */
+MATCH bool Game_RequestInteract(void) {
     s8     prev;
     s32    cur;
     u8     saved;
@@ -126,7 +127,7 @@ MATCH bool func_801B6258(void) {
           (((s32 (*)(s32))func_801B4494)(0x52) & BYTE_MASK))) {
         return 0;
     }
-    sel  = FIELD(u8, func_801B5C54(), 0x2u) & 0xF;
+    sel  = FIELD(u8, Actor_FindExamineRecord(), 0x2u) & 0xF;
     work = SELF(Actor);
     if ((work->direction == sel) || (sel == 8)) {
         work->header.mode = 7;
@@ -137,7 +138,8 @@ MATCH bool func_801B6258(void) {
     return 0;
 }
 
-MATCH void func_801B6418(void) {
+/* func_801B6418 */
+MATCH void Game_SetBattlefieldEntry(void) {
     u16 world_id;
     s32 offset;
 

@@ -131,7 +131,7 @@ MATCH void Shop_CampRestRestoreArea(void) {
     if (WINDOW_EFFECT_BUSY()) {
         return;
     }
-    func_801D6E94();
+    Shop_ClearScreenTile();
     if (g_GameAreaId == AREA_ID_ADULT_CAMP || g_GameAreaId == AREA_ID_DESERT_ENTRANCE_CAMP ||
         (g_GameAreaId == AREA_ID_DESERT_CAMP_FIRST && g_ScenarioState.scenario_id == 0xE && SYS_TestFlag(g_SceneFlags[0], 5) != 0)) {
         for (track = 0; track < 4; track++) {
@@ -183,7 +183,7 @@ MATCH void Shop_CampRestRestoreArea(void) {
 MATCH void Shop_CampRestPlayJingle(void) {
     u8 count;
 
-    func_801D6E94();
+    Shop_ClearScreenTile();
     SND_XAStartStream(0, 1);
     count      = D_80148651;
     D_80148654 = 0x96;
@@ -200,7 +200,7 @@ MATCH void Shop_CampRestWaitFade(void) {
     volatile u8* state;
 
     if (WINDOW_EFFECT_IDLE()) {
-        func_801D68D0(0);
+        Shop_RestoreParty(0);
         state = &g_MenuStep.sub_step;
         *state += 1;
     }

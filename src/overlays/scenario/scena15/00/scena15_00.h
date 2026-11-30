@@ -8,9 +8,10 @@
 #include "area/effects.h"
 
 bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx);
-s32  func_801FDC6C(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
+/* func_801FDC6C */
+s32  Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
 
-/* The sprite quad func_801F7FFC and func_801F81D8 draw. */
+/* The sprite quad Scene_GlowDrawBright and Scene_GlowDraw draw. */
 #define SCENA15_SPRITE_GEOMETRY(prim, x, y)                                                                                                                                      \
     setXY4(prim, x, y, (x) + 24, y, x, (y) + 48, (x) + 24, (y) + 48);                                                                                                            \
     setUV4(prim, (u8)SELF(Actor)->screen_x - 12, (u8)SELF(Actor)->screen_y - 37, (u8)SELF(Actor)->screen_x + 12, (u8)SELF(Actor)->screen_y - 37, (u8)SELF(Actor)->screen_x - 12, \
@@ -45,7 +46,8 @@ extern Scena15SpriteCell D_801FE5E8[];
 
 /* func_801F75D8 */
 void            Area_AddSpark(void);
-void            func_801F7FFC(s16 x, s16 y);
+/* func_801F7FFC */
+void            Scene_GlowDrawBright(s16 x, s16 y);
 /* D_801FE6EC */
 extern u8       D_80143F1D;
 extern u8       D_80143F49;

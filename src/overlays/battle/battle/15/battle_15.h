@@ -636,7 +636,8 @@ void        func_8009A254(void);
 void        Battle_ConfirmEquipItem(void);
 /* func_8009A518 */
 void        Battle_CancelEquipItem(void);
-void        func_8009A590(void);
+/* func_8009A590 */
+void        Battle_RunEquipCommandMode(void);
 /* func_8009AF84 */
 void        Battle_InitItemPanel(void);
 /* func_8009B20C */
@@ -894,7 +895,8 @@ void        Battle_ApplyAbilityDamage(void);
 /* func_800A243C */
 void        Battle_CastDragonBreath(void);
 void        func_800A250C(void);
-void        func_800A2560(void);
+/* func_800A2560 */
+void        Battle_LeechPowerDrain(void);
 /* func_800A2598 */
 void        Battle_CastDemonbane(void);
 /* func_800A2668 */
@@ -913,7 +915,8 @@ u8          func_800A36BC(s32 battler_index, s32 compare_value);
 u16         Battle_CureStatus(u8 battler_index, u16 status_mask);
 extern void Battle_AddStatClamped(s16 delta, u8 battler_index);
 u8          Battle_PickAbility(u8 battler_index, u8 selection_type);
-u8          func_800A3C9C(u8 battler_index, u8 selection_type);
+/* func_800A3C9C */
+u8          Battle_RollKyrieHit(u8 battler_index, u8 selection_type);
 void        Battle_MarkDamageApplied(void);
 /* func_800A403C */
 u8          Battle_ApplyStatChange(u8 battler_index);
@@ -1019,7 +1022,8 @@ void        func_800A8CC8(void);
 void        func_800A8D3C(void);
 /* func_800AA874 */
 extern u32  Battle_HasLearnedAbility(u32 bit_index);
-bool        func_800AA8A4(s32 battler_index);
+/* func_800AA8A4 */
+bool        Battle_SkillListFull(s32 battler_index);
 bool        func_800AB470(u8 battler_index);
 bool        func_800AB4BC(s32 type_index);
 void        func_800AB570(s32 battler_index);
@@ -1035,8 +1039,10 @@ extern void Battle_LoadEncounterEnemies(void);
 /* func_800AD0A8 */
 void        Battle_SetEnemyPanelOffset(s32 enemy_slot, s32 enemy_id);
 void        func_800AD2EC(void);
-void        func_800AD434(void);
-extern void func_800AD4D4(void);
+/* func_800AD434 */
+void        Battle_GeneIconRun(void);
+/* func_800AD4D4 */
+extern void Battle_GeneIconPlace(void);
 extern void func_800AD5C8(void);
 /* func_800AD67C */
 void        Battle_EndEffect(void);
@@ -1204,7 +1210,8 @@ u8          func_800A6C2C(void);
 s32         Battle_AppendComboIds(u8 combination, u8 count);
 /* func_800A9FC4 */
 void        Battle_RescalePanel(Character* rec, s32 slot);
-bool        func_800AA5F4(s32 slot);
+/* func_800AA5F4 */
+bool        Battle_SlotTargetsActive(s32 slot);
 bool        func_800AA7A0(u8 slot);
 /* func_800AD044 */
 extern u32  Battle_IsEnemyDefeated(u32 bit_index);
@@ -1386,7 +1393,8 @@ static inline void Battle_SeedQueuedSlotPanel(u8 unk14, u8 unk08) {
     g_UIPanelCurrent->state         = (u8)(g_UIPanelCurrent->state + 1);
 }
 
-u8 func_800A40D0(u8 battler_index);
+/* func_800A40D0 */
+u8 Battle_AddAbilityStat(u8 battler_index);
 
 /* func_800AED5C */
 u8 Battle_CanTarget(s32 selector, u32 battler_index);

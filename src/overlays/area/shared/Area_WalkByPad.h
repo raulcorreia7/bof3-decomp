@@ -36,7 +36,7 @@
         if (Game_RequestMenuOnInput() & 0xFF) {                                                                                                       \
             return;                                                                                                                                   \
         }                                                                                                                                             \
-        if (func_801B6258() & 0xFF) {                                                                                                                 \
+        if (Game_RequestInteract() & 0xFF) {                                                                                                          \
             return;                                                                                                                                   \
         }                                                                                                                                             \
         if (is_interrupted() & 0xFF) {                                                                                                                \

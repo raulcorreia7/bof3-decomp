@@ -209,7 +209,8 @@ MATCH void Battle_ShowMessage(s32 message_slot) {
     Battle_SetSlotEvent(0u, 1u, 1u, 0u, 255u, table);
 }
 
-MATCH void func_801DEAE0(void) {
+/* func_801DEAE0 */
+MATCH void Battle_PlayVictorySE(void) {
     u8  local_18[6];
     u32 x;
     u32 mode;
@@ -250,7 +251,8 @@ MATCH void Battle_QueueScriptMessage(u32 script_index, u32 event_index) {
     Battle_QueueEvent(2u, 0u, 0u, 45u, UI_MessageGetText(event_id));
 }
 
-MATCH void func_801DEC28(u8* out, u8* text, s32 width, s32 max_chars) {
+/* func_801DEC28 */
+MATCH void Battle_CopyTextPadded(u8* out, u8* text, s32 width, s32 max_chars) {
     s32 used;
     s32 pad;
     u32 copy_len;

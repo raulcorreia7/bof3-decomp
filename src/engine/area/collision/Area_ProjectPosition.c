@@ -1,6 +1,7 @@
-#include "game_00.h"
+#include "engine/game/00/game_00.h"
 
-MATCH u16* func_801C71C4(u16* out, s32 pos_x, s32 pos_y, s32 view_height) {
+/* func_801C71C4 */
+MATCH u16* Area_ProjectPosition(u16* out, s32 pos_x, s32 pos_y, s32 view_height) {
     SVECTOR input;
     VECTOR  projection;
 

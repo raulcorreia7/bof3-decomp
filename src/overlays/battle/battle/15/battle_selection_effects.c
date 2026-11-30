@@ -42,7 +42,8 @@ MATCH void func_800AE2D4(u32 selection) {
     }
 }
 
-MATCH void func_800AE34C(void) {
+/* func_800AE34C */
+MATCH void Battle_RunEffectMode(void) {
     D_800B6BF4[SELF(PartyMember)->header.mode]();
 }
 

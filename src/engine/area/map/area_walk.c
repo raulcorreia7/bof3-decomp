@@ -65,8 +65,9 @@ MATCH void Area_ScrollUpdateWalk(void) {
     g_AreaCameraHeightDelta     = state->vel.z;
 }
 
-MATCH bool func_801C27E0(s8 tuning_delta) {
-    if (func_801C2894(tuning_delta) & BYTE_MASK) {
+/* func_801C27E0 */
+MATCH bool Area_StepFadeIn(s8 tuning_delta) {
+    if (Area_StepTintUp(tuning_delta) & BYTE_MASK) {
         GFX_PaletteLoad(((SELF(Actor)->unk_05 << 6) + GAME_PALETTE_STAGE), 0);
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
         ACTOR_CLEAR_TINT();
@@ -76,7 +77,8 @@ MATCH bool func_801C27E0(s8 tuning_delta) {
     return false;
 }
 
-MATCH bool func_801C2894(s8 tuning_delta) {
+/* func_801C2894 */
+MATCH bool Area_StepTintUp(s8 tuning_delta) {
     /* FAKE: delta pinned to a2; retail keeps tuning_delta in a0 for block 1. */
     s8 next;
 
@@ -104,7 +106,8 @@ MATCH bool func_801C2894(s8 tuning_delta) {
     return (SELF(Actor)->tint.raw & ~0xFF) == 0xC0C0C000;
 }
 
-MATCH bool func_801C29A0(s8 tuning_delta) {
+/* func_801C29A0 */
+MATCH bool Area_StepFadeOut(s8 tuning_delta) {
     s8  value;
     s16 next;
 

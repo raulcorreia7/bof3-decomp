@@ -3,7 +3,8 @@
 
 static void GFX_PaletteCopyCapped(u32);
 
-MATCH static void func_801FA844(void) {
+/* func_801FA844 */
+MATCH static void Scene_Mode7Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -25,7 +26,7 @@ MATCH static void func_801FA844(void) {
             g_ScenarioState.step     = 2;
             break;
         case 2:
-            func_801FAFA0(6, 5);
+            Scene_ShowCaption(6, 5);
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
                 break;
@@ -56,7 +57,7 @@ MATCH static void func_801FA844(void) {
             g_ScenarioState.step     = 4;
             break;
         case 4:
-            func_801FAFA0(7, 5);
+            Scene_ShowCaption(7, 5);
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
                 break;
@@ -74,7 +75,7 @@ MATCH static void func_801FA844(void) {
             g_ScenarioState.step     = 6;
             break;
         case 6:
-            func_801FAFA0(8, 0xA);
+            Scene_ShowCaption(8, 0xA);
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
                 break;
@@ -98,7 +99,7 @@ MATCH static void func_801FA844(void) {
             UI_ModeSet(UI_MODE_LAYER_FADE_OUT);
             break;
         case 9:
-            func_801FAFA0(9, 5);
+            Scene_ShowCaption(9, 5);
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
             } else {
@@ -206,7 +207,8 @@ MATCH static void func_801FA844(void) {
 }
 
 /* Draws the area message and fades the palette in over its first 0x20 frames and out over its last 0x20. */
-MATCH static void func_801FAFA0(s32 message, u8 frames) {
+/* func_801FAFA0 */
+MATCH static void Scene_ShowCaption(s32 message, u8 frames) {
     u16  elapsed;
     u16  limit;
     s32  total;
@@ -249,7 +251,8 @@ MATCH static void Scene_RestorePalette(void) {
     g_GfxPalettePending = (g_GfxPalettePending + 1u);
 }
 
-MATCH static void func_801FB1B4(void) {
+/* func_801FB1B4 */
+MATCH static void Scene_Mode8Run(void) {
     u8* progress;
 
     switch (g_ScenarioState.step) {

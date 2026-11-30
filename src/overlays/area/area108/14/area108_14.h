@@ -69,7 +69,8 @@ extern u8*      D_801F63EC;
 
 /* func_801F2D40 */
 void Area_ZombieDragonDrawShard(void* sprite);
-void func_801F2F1C(AreaSprite* work);
+/* func_801F2F1C */
+void Area_ZombieDragonShardInit(AreaSprite* work);
 /* func_801F2FC8 */
 void Area_ZombieDragonInitShards(void);
 /* func_801F321C */
@@ -87,11 +88,13 @@ s32 Area_ZombieDragonDrawShards(void);
 
 /* func_801F34B8 */
 void Area_ZombieDragonStepPieces(void);
-void func_801F4160(s32 step, s32 shade);
+/* func_801F4160 */
+void Area_DrawExpandQuad(s32 step, s32 shade);
 
 /* func_801F4F60 */
 u8   Area_TestCellFacing(s32 x, s32 y);
-void func_801F55F0(u8 raise);
+/* func_801F55F0 */
+void Area_SetCellsRaised(u8 raise);
 
 extern AreaPosEntry D_801F637C[];
 
