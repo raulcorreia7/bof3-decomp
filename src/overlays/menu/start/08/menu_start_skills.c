@@ -657,11 +657,13 @@ MATCH void func_801D8BA0(void) {
     }
 }
 
-MATCH void func_801D8C8C(void) {
+/* func_801D8C8C */
+MATCH void Menu_RunStartSkillsListStep(void) {
     SYS_DISPATCH_BYTE(D_801EC4B0, g_MenuStep.state);
 }
 
-MATCH void func_801D8CC8(void) {
+/* func_801D8CC8 */
+MATCH void Menu_StartSkillsListStep0(void) {
     u8* counter;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -677,7 +679,8 @@ MATCH void func_801D8CC8(void) {
     }
 }
 
-MATCH void func_801D8D64(void) {
+/* func_801D8D64 */
+MATCH void Menu_StartSkillsListStep1(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
     u8* timer = &D_80148654;
     u8  count;
@@ -702,7 +705,8 @@ MATCH void func_801D8D64(void) {
 /* The base of the message ids of the marked entry's description (panel 11 unk_10). */
 #define START_LIST_DESCRIPTION_ID 0x4183
 
-MATCH void func_801D8DC8(void) {
+/* func_801D8DC8 */
+MATCH void Menu_StartSkillsListStep2(void) {
     MenuPanelTask* panel;
     s32            buttons;
     u8             old;
@@ -772,7 +776,8 @@ MATCH void func_801D8DC8(void) {
     }
 }
 
-MATCH void func_801D902C(void) {
+/* func_801D902C */
+MATCH void Menu_StartSkillsListStep3(void) {
     u8* timer;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -785,7 +790,8 @@ MATCH void func_801D902C(void) {
     }
 }
 
-MATCH void func_801D90A8(void) {
+/* func_801D90A8 */
+MATCH void Menu_StartSkillsListStep4(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
     u8* timer = &D_80148654;
     u8  count;

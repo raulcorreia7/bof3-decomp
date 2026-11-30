@@ -229,7 +229,8 @@ MATCH void Menu_ExitCamp(void) {
 
 /* Start-overlay state bytes and the prompt bank this unit walks. */
 
-MATCH void func_801E6388(s32 overlay_x, s32 overlay_y) {
+/* func_801E6388 */
+MATCH void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
     s32 base_x = overlay_x;
     s32 base_y = overlay_y;
 
@@ -472,7 +473,7 @@ MATCH void func_801E7000(void) {
         resource = 0xBA;
     }
     WinDrawCueText(28, 21, resource);
-    func_801E6388(0x20, 0x2B);
+    Menu_DrawCampMember(0x20, 0x2B);
     Menu_DrawNameEntryControls(D_801ED7E8, 0xA8, 0x2B);
     Menu_DrawWindowFrame(18, 97, 36, 17);
     Menu_DrawNameEntryGrid(D_801ED7E8, 0x18, 0x67);
@@ -530,7 +531,8 @@ MATCH void func_801E7210(u32 panel_index) {
     dst[4] = 0;
 }
 
-MATCH s32 func_801E7348(void) {
+/* func_801E7348 */
+MATCH s32 Menu_ScanSaveCards(void) {
     u8   buffer[2];
     u8   count;
     u8   matched;
@@ -627,7 +629,8 @@ MATCH void func_801E7720(s16 tile_x, s8 tile_type) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-MATCH void func_801E77F0(void) {
+/* func_801E77F0 */
+MATCH void Menu_ClearSaveSlots(void) {
     SaveSlotRow* slot;
     u8*          first;
     u8           i;

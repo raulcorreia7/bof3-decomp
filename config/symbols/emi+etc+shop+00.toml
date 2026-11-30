@@ -45,6 +45,7 @@ Shop_Step2Sub3Step2 = { addr = 0x801D2D64, type = "func", source = "Step 2 of g_
 Shop_Step2Sub3Step3 = { addr = 0x801D3014, type = "func", source = "Step 3 of g_ShopStep2Sub3StepRoutines, referenced nowhere else; its role is the index" }
 Shop_Step2Sub3Step4 = { addr = 0x801D3280, type = "func", source = "Step 4 of g_ShopStep2Sub3StepRoutines, referenced nowhere else; its role is the index" }
 Shop_Step2Step4 = { addr = 0x801D32C0, type = "func", source = "Step 4 of g_ShopStep2StepRoutines, referenced nowhere else; its role is the index" }
+Master_PickQuitter = { addr = 0x801D3310, type = "func", source = "byte twin of the sisyou routine" }
 Shop_Step8Step0 = { addr = 0x801D334C, type = "func", source = "Step 0 of g_ShopStep8StepRoutines, referenced nowhere else; its role is the index" }
 Shop_Step8Step1 = { addr = 0x801D349C, type = "func", source = "Step 1 of g_ShopStep8StepRoutines, referenced nowhere else; its role is the index" }
 Shop_RunStep8Sub2 = { addr = 0x801D34F0, type = "func", source = "step 2 of g_ShopStep8StepRoutines: runs the g_ShopStep8Sub2StepRoutines step the sub-step byte selects" }
@@ -103,6 +104,7 @@ Shop_Step10Step6 = { addr = 0x801D66C8, type = "func", source = "Step 6 of g_Sho
 SAVE_DrawSlots = { addr = 0x801D67B0, type = "func", source = "Draws the visible rows of the shop stock list from g_SaveSlotFirst for g_SaveSlotCount rows, and the panel header." }
 SAVE_BuildSlotImage = { addr = 0x801D69E0, type = "func", source = "Builds the save image at D_801448D8: copies g_ScenarioState, the party order and the five-byte name, sums the image and stores the sum in D_800C1A70." }
 SAVE_FormatSlot = { addr = 0x801D7080, type = "func", source = "Formats the play time and leader level line of a save slot." }
+Menu_ClearSaveSlots = { addr = 0x801D7208, type = "func", source = "byte twin of the start/08 routine" }
 Menu_RunInoculation = { addr = 0x801D7344, type = "func", source = "Inoculation screen: runs g_InoculationStepRoutines by sub step; the window lists the Character inoculations bits at 10 zenny per level." }
 Menu_InoculationStep0 = { addr = 0x801D7380, type = "func", source = "Step 0 of g_InoculationStepRoutines, referenced nowhere else; its role is the index" }
 Menu_InoculationStep1 = { addr = 0x801D7444, type = "func", source = "Step 1 of g_InoculationStepRoutines, referenced nowhere else; its role is the index" }

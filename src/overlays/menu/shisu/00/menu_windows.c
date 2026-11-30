@@ -43,10 +43,12 @@ MATCH void func_801D2C0C(void) {
     SYS_DISPATCH_BYTE(D_801D9720, D_801DA048.header.mode);
 }
 
-MATCH void func_801D2C48(void) {
+/* func_801D2C48 */
+MATCH void Menu_DoNothing(void) {
 }
 
-MATCH void func_801D2C50(void) {
+/* func_801D2C50 */
+MATCH void Shisu_TurnBaseRight(void) {
     s32* value;
 
     value = &g_ShisuBaseAngle;
@@ -90,10 +92,12 @@ MATCH void func_801D2DA8(void) {
     SYS_DISPATCH_BYTE(D_801D9734, D_801DA0C0.header.mode);
 }
 
-MATCH void func_801D2DE4(void) {
+/* func_801D2DE4 */
+MATCH void Menu_DoNothing_801D2DE4(void) {
 }
 
-MATCH void func_801D2DEC(void) {
+/* func_801D2DEC */
+MATCH void Shisu_TurnToppingLeft(void) {
     s32* value;
 
     value = &g_ShisuToppingAngle;
@@ -135,7 +139,8 @@ MATCH void func_801D2F48(void) {
     func_801D2ADC();
 }
 
-MATCH void func_801D2F68(void) {
+/* func_801D2F68 */
+MATCH void Shisu_TurnToppingRight(void) {
     s32* value;
 
     value = &g_ShisuToppingAngle;
@@ -143,18 +148,21 @@ MATCH void func_801D2F68(void) {
     func_801D2ADC();
 }
 
-MATCH void func_801D2F9C(void) {
+/* func_801D2F9C */
+MATCH void Menu_RunShisuTask(void) {
     SYS_DISPATCH_TASK(g_ShisuTaskStepRoutines, 2, g_UIPanelCurrent);
 }
 
-MATCH void func_801D2FE0(void) {
+/* func_801D2FE0 */
+MATCH void Menu_DoNothing_801D2FE0(void) {
 }
 
 MATCH void UI_CursorDrawPanel(void) {
     UI_CursorDraw(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, 0);
 }
 
-MATCH void func_801D3018(void) {
+/* func_801D3018 */
+MATCH void Menu_RunShisuTask1(void) {
     s16 id;
 
     g_ShisuTask1StepRoutines[g_UIPanelCurrent->state]();
@@ -205,7 +213,8 @@ MATCH void Menu_AdvancePanelY(void) {
     }
 }
 
-MATCH void func_801D324C(void) {
+/* func_801D324C */
+MATCH void Menu_RunShisuTask3(void) {
     g_ShisuTask3StepRoutines[g_UIPanelCurrent->state]();
     func_801D3320(g_UIPanelCurrent);
 }

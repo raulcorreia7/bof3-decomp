@@ -33,6 +33,7 @@ Master_Step3Step6 = { addr = 0x801D30C4, type = "func", source = "Step 6 of g_Me
 Master_Step3Step7 = { addr = 0x801D3148, type = "func", source = "Step 7 of g_MenuMasterStep3StepRoutines, referenced nowhere else; its role is the index" }
 Master_Step3Step8 = { addr = 0x801D3258, type = "func", source = "Step 8 of g_MenuMasterStep3StepRoutines, referenced nowhere else; its role is the index" }
 Master_RunStep4 = { addr = 0x801D32D4, type = "func", source = "step 4 of g_MasterMenuStepRoutines: runs the g_MenuMasterStep4StepRoutines step the sub-step byte selects" }
+Master_PickQuitter = { addr = 0x801D3310, type = "func", source = "calls the pick routine with MASTER_MESSAGE_PICK_QUITTER plus the message id of the selection" }
 Master_Step4Step3 = { addr = 0x801D3350, type = "func", source = "Step 3 of g_MenuMasterStep4StepRoutines, referenced nowhere else; its role is the index" }
 Master_Step4Step5 = { addr = 0x801D3390, type = "func", source = "Step 5 of g_MenuMasterStep4StepRoutines, referenced nowhere else; its role is the index" }
 Master_Step4Step6 = { addr = 0x801D3714, type = "func", source = "Step 6 of g_MenuMasterStep4StepRoutines, referenced nowhere else; its role is the index" }

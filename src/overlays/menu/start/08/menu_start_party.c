@@ -767,16 +767,20 @@ MATCH void Menu_StartStep8(void) {
     SYS_DISPATCH_BYTE(D_801EC578, g_MenuStep.sub_step);
 }
 
-MATCH void func_801DB58C(void) {
+/* func_801DB58C */
+MATCH void Menu_DoNothing(void) {
 }
 
-MATCH void func_801DB594(void) {
+/* func_801DB594 */
+MATCH void Menu_DoNothing_801DB594(void) {
 }
 
-MATCH void func_801DB59C(void) {
+/* func_801DB59C */
+MATCH void Menu_DoNothing_801DB59C(void) {
 }
 
-MATCH void func_801DB5A4(void) {
+/* func_801DB5A4 */
+MATCH void Menu_DoNothing_801DB5A4(void) {
 }
 
 /* func_801DB5AC */
@@ -800,7 +804,7 @@ MATCH void func_801DB5E8(void) {
 }
 
 MATCH void func_801DB65C(void) {
-    func_801E1680();
+    Menu_RunCampSubStep();
 }
 
 MATCH void func_801DB67C(void) {

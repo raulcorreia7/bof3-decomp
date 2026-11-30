@@ -165,7 +165,8 @@ extern s8 D_80144E5E;
 extern u8               D_80144FF9;
 extern s16              D_80148364;
 extern u8               D_8014839C;
-extern void             func_801D1CA4(void);
+/* Shisu_CountIngredients */
+extern void             Shisu_CountIngredients(void);
 extern s32              func_801D1E60(void);
 extern u8               func_801D1EE8(void);
 extern void             func_801D2308(void* record);

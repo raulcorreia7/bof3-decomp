@@ -1,7 +1,7 @@
 #include "shop_00.h"
 
 Callback g_MenuScreenStepRoutines[MENU_SCREEN_COUNT] = {
-    Menu_SelectScreen, Menu_ScreenStep1, Shop_RunStep2, Menu_RunInn, Menu_ScreenStep1, Menu_RunInoculation, Menu_RunPartySwap, Menu_RunSkillInk, func_801D3310, Shop_RunStep9, Shop_RunStep10,
+    Menu_SelectScreen, Menu_ScreenStep1, Shop_RunStep2, Menu_RunInn, Menu_ScreenStep1, Menu_RunInoculation, Menu_RunPartySwap, Menu_RunSkillInk, Master_PickQuitter, Shop_RunStep9, Shop_RunStep10,
 };
 
 Callback g_ShopStep2StepRoutines[SHOP_STEP2_COUNT] = {

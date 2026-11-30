@@ -121,7 +121,7 @@ Callback g_MenuMasterStep3StepRoutines[SISYOU_SUB3_HANDLER_COUNT] = {
 };
 
 Callback g_MenuMasterStep4StepRoutines[SISYOU_SUB4_HANDLER_COUNT] = {
-    Master_Step3Step0, Master_Step3Step1, func_801D3310, Master_Step4Step3, func_801D12FC, Master_Step4Step5, Master_Step4Step6, Master_Step4Step7, Master_Step4Step8,
+    Master_Step3Step0, Master_Step3Step1, Master_PickQuitter, Master_Step4Step3, func_801D12FC, Master_Step4Step5, Master_Step4Step6, Master_Step4Step7, Master_Step4Step8,
 };
 
 Callback g_MenuMasterStep5StepRoutines[SISYOU_SUB5_HANDLER_COUNT] = {

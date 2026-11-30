@@ -479,7 +479,7 @@ MATCH void Menu_SaveStep5(void) {
     if (g_SaveCardStatus == CARD_EVENT_OK) {
         func_801D6F00();
         if (g_SaveSlotCount != 0) {
-            func_801D7208();
+            Menu_ClearSaveSlots();
             mode            = &g_MenuStep.state;
             count           = *mode;
             g_SaveSlotCount = 3;

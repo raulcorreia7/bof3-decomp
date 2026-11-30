@@ -5,12 +5,13 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* The shisu overlay entry: the shared menu step byte selects the handler. */
-MATCH void func_801D0D80(void) {
+/* func_801D0D80 */
+MATCH void Menu_RunShisuStep(void) {
     SYS_DISPATCH_BYTE(g_ShisuStepRoutines, g_MenuStep.step);
 }
 
 MATCH void func_801D0DBC(void) {
-    func_801D1CA4();
+    Shisu_CountIngredients();
     g_ShisuIngredients.command      = 0;
     g_ShisuIngredients.cursor       = 0;
     g_ShisuIngredients.rounds       = 0;
@@ -30,7 +31,8 @@ MATCH void func_801D0DBC(void) {
     }
 }
 
-MATCH void func_801D0E4C(void) {
+/* func_801D0E4C */
+MATCH void Menu_RunShisuStep1(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep1StepRoutines, g_MenuStep.sub_step);
 }
 
@@ -54,7 +56,8 @@ MATCH void func_801D0EC4(void) {
     }
 }
 
-MATCH void func_801D0F24(void) {
+/* func_801D0F24 */
+MATCH void Menu_RunShisuStep3(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep3StepRoutines, g_MenuStep.sub_step);
 }
 
@@ -120,7 +123,8 @@ MATCH void func_801D1018(void) {
     }
 }
 
-MATCH void func_801D11A4(void) {
+/* func_801D11A4 */
+MATCH void Menu_RunShisuStep2(void) {
     Menu_DrawClutStrip(g_WindowClut);
     g_ShisuStep2StepRoutines[g_MenuStep.sub_step]();
 }
@@ -301,7 +305,8 @@ MATCH void func_801D14C0(void) {
     func_801D2DA8();
 }
 
-MATCH void func_801D1898(void) {
+/* func_801D1898 */
+MATCH void Menu_RunShisuStep2Sub2(void) {
     Callback handler;
 
     handler = g_ShisuStep2Sub2StepRoutines[g_MenuStep.state];
@@ -432,7 +437,8 @@ MATCH void func_801D1B58(void) {
     }
 }
 
-MATCH void func_801D1CA4(void) {
+/* func_801D1CA4 */
+MATCH void Shisu_CountIngredients(void) {
     g_ShisuIngredients.held[0] = Item_Count(ITEM_CATEGORY_ITEM, ITEM_MACKEREL, 0);
     g_ShisuIngredients.held[1] = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, 0);
     g_ShisuIngredients.held[2] = Item_Count(ITEM_CATEGORY_ITEM, ITEM_VINEGAR, 0);

@@ -576,7 +576,8 @@ void func_801D6E94(void);
 void func_801D6F00(void);
 /* func_801D7080 */
 void SAVE_FormatSlot(void);
-void func_801D7208(void);
+/* Menu_ClearSaveSlots */
+void Menu_ClearSaveSlots(void);
 /* func_801D7344 */
 void Menu_RunInoculation(void);
 /* func_801D7380 */

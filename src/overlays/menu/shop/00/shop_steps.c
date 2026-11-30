@@ -898,7 +898,8 @@ MATCH void Shop_Step2Step4(void) {
 
 /* Step table dispatched by the shop state counter. */
 
-MATCH void func_801D3310(void) {
+/* func_801D3310 */
+MATCH void Master_PickQuitter(void) {
     SYS_DISPATCH_BYTE(g_ShopStep8StepRoutines, g_MenuStep.sub_step);
 }
 

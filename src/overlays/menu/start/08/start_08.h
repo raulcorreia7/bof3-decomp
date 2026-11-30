@@ -531,13 +531,20 @@ void        Menu_StartStep2Step9(void);
 /* func_801D485C */
 void        Menu_StartStep2Step10(void);
 extern void Menu_SwapBytes(u8* first, u8* second);
-void        func_801D4A44(void);
-void        func_801D4B44(void);
-void        func_801D4C68(void);
-void        func_801D4D8C(void);
-void        func_801D4EA4(void);
-void        func_801D4FCC(void);
-void        func_801D5114(void);
+/* Menu_StartSortStep0 */
+void        Menu_StartSortStep0(void);
+/* Menu_StartSortStep1 */
+void        Menu_StartSortStep1(void);
+/* Menu_StartSortStep2 */
+void        Menu_StartSortStep2(void);
+/* Menu_StartSortStep3 */
+void        Menu_StartSortStep3(void);
+/* Menu_StartSortStep4 */
+void        Menu_StartSortStep4(void);
+/* Menu_StartSortStep5 */
+void        Menu_StartSortStep5(void);
+/* Menu_StartSortStep6 */
+void        Menu_StartSortStep6(void);
 extern void func_801D528C(void);
 /* func_801D52AC */
 void        Menu_StartStep4(void);
@@ -547,11 +554,16 @@ void        func_801D6FBC(void);
 bool        func_801D70EC(void);
 /* func_801D7204 */
 void        Menu_StartStep3(void);
-void        func_801D8CC8(void);
-void        func_801D8D64(void);
-void        func_801D8DC8(void);
-void        func_801D902C(void);
-void        func_801D90A8(void);
+/* Menu_StartSkillsListStep0 */
+void        Menu_StartSkillsListStep0(void);
+/* Menu_StartSkillsListStep1 */
+void        Menu_StartSkillsListStep1(void);
+/* Menu_StartSkillsListStep2 */
+void        Menu_StartSkillsListStep2(void);
+/* Menu_StartSkillsListStep3 */
+void        Menu_StartSkillsListStep3(void);
+/* Menu_StartSkillsListStep4 */
+void        Menu_StartSkillsListStep4(void);
 void        func_801D9110(void);
 extern void Menu_SwapBytes_801D933C(u8* first, u8* second);
 /* func_801D9350 */
@@ -610,26 +622,38 @@ void        Menu_CampSubStep3(void);
 /* func_801E2408 */
 void        Menu_CampSubStep4(void);
 extern void func_801E2668(s32 icon_type, s32 icon_x, s32 icon_y);
-extern void func_801E26A8(s32 x, s32 y);
+/* Menu_DrawConfigWindow */
+extern void Menu_DrawConfigWindow(s32 x, s32 y);
 void        Menu_DrawConfigRow(s32 x, s32 y, s32 option_index, s32 select_step);
 u8*         Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_left, u8 glyph_right);
 /* func_801E3EC4 */
 void        Menu_CampStep0(void);
 /* func_801E4024 */
 void        Menu_CampStep1(void);
-void        func_801E4060(void);
-void        func_801E40A0(void);
-void        func_801E411C(void);
-void        func_801E4288(void);
-void        func_801E4318(void);
-void        func_801E441C(void);
-void        func_801E45CC(void);
+/* Menu_CampStep1Sub0 */
+void        Menu_CampStep1Sub0(void);
+/* Menu_CampStep1Sub1 */
+void        Menu_CampStep1Sub1(void);
+/* Menu_CampStep1Sub2 */
+void        Menu_CampStep1Sub2(void);
+/* Menu_CampStep1Sub3 */
+void        Menu_CampStep1Sub3(void);
+/* Menu_CampStep1Sub4 */
+void        Menu_CampStep1Sub4(void);
+/* Menu_CampStep1Sub5 */
+void        Menu_CampStep1Sub5(void);
+/* Menu_CampStep1Sub6 */
+void        Menu_CampStep1Sub6(void);
 /* func_801E462C */
 void        Menu_UpdateCamp(void);
-void        func_801E4670(void);
-void        func_801E46F8(void);
-void        func_801E4744(void);
-void        func_801E4E8C(void);
+/* Menu_CampStep2Sub0 */
+void        Menu_CampStep2Sub0(void);
+/* Menu_CampStep2Sub1 */
+void        Menu_CampStep2Sub1(void);
+/* Menu_CampStep2Sub2 */
+void        Menu_CampStep2Sub2(void);
+/* Menu_CampStep2Sub3 */
+void        Menu_CampStep2Sub3(void);
 /* func_801E4ED4 */
 void        Menu_CampStep3(void);
 void        func_801E4F10(void);
@@ -649,7 +673,8 @@ void        func_801E5E30(void);
 void        func_801E5F34(void);
 void        SAVE_RunLoadRestore(void);
 void        Menu_ExitCamp(void);
-extern void func_801E6388(s32 overlay_x, s32 overlay_y);
+/* Menu_DrawCampMember */
+extern void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y);
 extern void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y);
 /* func_801E6784 */
 extern s32  Menu_DrawNameEntryControls(u8 page, s32 x, s32 y);
@@ -889,8 +914,10 @@ extern void            func_801E30FC(u16 caption_x, u16 caption_y, s32 flags);
 void                   func_801E6D88(s32 prompt_x);
 void                   func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend);
 void                   func_801E7000(void);
-extern s32             func_801E7348(void);
-extern void            func_801E77F0(void);
+/* Menu_ScanSaveCards */
+extern s32             Menu_ScanSaveCards(void);
+/* Menu_ClearSaveSlots */
+extern void            Menu_ClearSaveSlots(void);
 /* func_801E9350 */
 void                   Menu_DrawCampIcons(void);
 /* func_801EAF18 */
@@ -961,7 +988,8 @@ void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 s
 /* func_801AF930 */
 void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 
-void func_801D49F8(s32 step_index);
+/* Menu_RunStartSortStep */
+void Menu_RunStartSortStep(s32 step_index);
 
 void func_801D9304(s32 step_index);
 /* No prototype: the retail callers pass a byte the callee ignores. */
@@ -970,7 +998,8 @@ void Menu_OpenFormation();
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 /* func_801DB04C */
 u8   Menu_SwapPartyMembers(void);
-void func_801E2C00(u16 x, s32 y, s32 group, s32 selected, s32 mode);
+/* Menu_DrawConfigLabels */
+void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s32 mode);
 void func_801E2D84(s16 x, s32 y);
 void func_801E2E90(s32 x, s32 y, s32 row_index);
 
