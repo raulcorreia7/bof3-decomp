@@ -371,7 +371,7 @@ extern u16             D_800B50EC[][7];
 /* D_800B5108 */
 extern Callback        g_BattleLoadScriptedEncounterHandlers[];
 /* The entry `offset` bytes into the effect module g_BattleEffectModule, where an archive loads,, or in the boss image g_BattleBossModule. */
-extern u8 g_BattleEffectModule[];
+extern u8              g_BattleEffectModule[];
 #define BATTLE_EFFECT_ENTRY(offset) ((Callback)(g_BattleEffectModule + (offset)))
 extern u8 g_BattleBossModule[];
 #define BATTLE_BOSS_ENTRY(offset) ((Callback)(g_BattleBossModule + (offset)))
