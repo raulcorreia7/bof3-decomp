@@ -2,6 +2,8 @@
 #include "start_08.h"
 #include "sys/actor.h"
 
+static void Menu_SetGlyphPage(u16 line_index);
+
 #ifdef NON_MATCHING
 #define GLYPH_COL(c) ((u8)((c) % 21))
 #define GLYPH_ROW(c) ((u8)((c) / 21))
@@ -100,6 +102,6 @@ INCLUDE_ASM(Menu_DrawGlyphAt);
 #endif
 
 /* func_801E3E34 */
-MATCH void Menu_SetGlyphPage(u16 line_index) {
+MATCH static void Menu_SetGlyphPage(u16 line_index) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, line_index));
 }

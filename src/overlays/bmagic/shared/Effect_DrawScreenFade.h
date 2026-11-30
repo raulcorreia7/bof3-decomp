@@ -1,4 +1,4 @@
-MATCH void Effect_DrawScreenFade(void) {
+MATCH static void Effect_DrawScreenFade(void) {
     s8       shade;
     POLY_G4* prim;
 

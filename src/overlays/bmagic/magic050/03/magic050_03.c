@@ -6,7 +6,7 @@
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* func_801EEC70 */
-MATCH void BMagic_PollenStart(void) {
+MATCH static void BMagic_PollenStart(void) {
     PartyMember* work;
     u32          slot;
     u8           i;
@@ -38,7 +38,7 @@ MATCH void BMagic_PollenStart(void) {
 }
 
 /* func_801EEDF8 */
-MATCH void BMagic_PollenSounds(void) {
+MATCH static void BMagic_PollenSounds(void) {
     s32 cue;
     s32 timer;
     u8  timer_next;
@@ -76,8 +76,10 @@ MATCH void BMagic_PollenSounds(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
+static void BMagic_PollenMoteDrawSparks(void);
+
 /* func_801EEF4C */
-MATCH void BMagic_PollenMoteRun(void) {
+MATCH static void BMagic_PollenMoteRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicPollenMoteRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Battle_ProjectRange();
@@ -88,7 +90,7 @@ MATCH void BMagic_PollenMoteRun(void) {
 }
 
 /* func_801EEFDC */
-MATCH void BMagic_PollenMoteStart(void) {
+MATCH static void BMagic_PollenMoteStart(void) {
     PartyMember* work;
     PartyMember* next;
     u8           timer;
@@ -114,7 +116,7 @@ MATCH void BMagic_PollenMoteStart(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpTimerByTwoAndStep.h"
 
-MATCH void func_801EF138(void) {
+MATCH static void func_801EF138(void) {
     PartyMember* work;
     u8           count;
 
@@ -131,7 +133,7 @@ MATCH void func_801EF138(void) {
 
 /* Draws the ring of sixteen glowing triangles around the caster, sized by the timer. */
 /* func_801EF1B0 */
-MATCH void BMagic_PollenMoteDrawFan(void) {
+MATCH static void BMagic_PollenMoteDrawFan(void) {
     POLY_G3* prim;
     s32      i;
     s32      tpage;
@@ -169,7 +171,7 @@ MATCH void BMagic_PollenMoteDrawFan(void) {
 
 /* Draws the ring of sixteen glowing quads around the caster, from the timer out to half again its size. */
 /* func_801EF4C4 */
-MATCH void BMagic_PollenMoteDrawRing(void) {
+MATCH static void BMagic_PollenMoteDrawRing(void) {
     POLY_G4* prim;
     s32      i;
     s32      tpage;
@@ -209,7 +211,7 @@ MATCH void BMagic_PollenMoteDrawRing(void) {
 }
 
 /* func_801EF898 */
-MATCH void BMagic_PollenMoteDrawSparks(void) {
+MATCH static void BMagic_PollenMoteDrawSparks(void) {
     TILE_1* prim;
     s32     i;
     s32     tpage;

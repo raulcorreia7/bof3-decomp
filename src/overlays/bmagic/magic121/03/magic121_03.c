@@ -1,13 +1,18 @@
 /* magic121: one source file; the bytes show no boundary inside this image. */
 #include "magic121_03.h"
 
+static void func_801EEC5C(void);
+static void func_801F0198(u8 count);
+static void func_801F06E8(u8 count);
+static void BMagic_DrawDragonBreath(void);
+
 /* func_801EEC04 */
-MATCH void BMagic_DragonBreathTask(void) {
+MATCH static void BMagic_DragonBreathTask(void) {
     Callback handlers[2] = {func_801EEC5C, func_801EEE08};
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
-MATCH void func_801EEC5C(void) {
+MATCH static void func_801EEC5C(void) {
     PartyMember* task;
     PartyMember* battler;
     u32          slot;
@@ -57,7 +62,7 @@ MATCH void func_801EEC5C(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void BMagic_UpdateDragonBreath(void) {
+MATCH static void BMagic_UpdateDragonBreath(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x7) == 0) {
@@ -76,7 +81,7 @@ MATCH void BMagic_UpdateDragonBreath(void) {
 }
 
 /* func_801EF03C */
-MATCH void BMagic_DragonBreathBeamAim(void) {
+MATCH static void BMagic_DragonBreathBeamAim(void) {
     PartyMember* task;
     PartyMember* battler;
     PartyMember* work;
@@ -117,14 +122,14 @@ MATCH void BMagic_DragonBreathBeamAim(void) {
 }
 
 /* func_801EF218 */
-MATCH void BMagic_DragonBreathBeamWiden(void) {
+MATCH static void BMagic_DragonBreathBeamWiden(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 8, 32);
 }
 
 /* func_801EF268 */
-MATCH void BMagic_DragonBreathBeamHit(void) {
+MATCH static void BMagic_DragonBreathBeamHit(void) {
     u8 timer;
 
     timer                         = SELF(PartyMember)->param.tick + 1;
@@ -138,7 +143,7 @@ MATCH void BMagic_DragonBreathBeamHit(void) {
 #include "overlays/bmagic/shared/Effect_CountUpWorkByteAndStep.h"
 
 /* func_801EF324 */
-MATCH void BMagic_DragonBreathBeamHold(void) {
+MATCH static void BMagic_DragonBreathBeamHold(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -147,7 +152,7 @@ MATCH void BMagic_DragonBreathBeamHold(void) {
     }
 }
 
-MATCH void func_801EF35C(void) {
+MATCH static void func_801EF35C(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_04 - 2;
@@ -158,7 +163,7 @@ MATCH void func_801EF35C(void) {
 }
 
 /* func_801EF3A8 */
-MATCH void BMagic_DragonBreathBeamEnd(void) {
+MATCH static void BMagic_DragonBreathBeamEnd(void) {
     u8 ticks;
     u8 count;
 
@@ -175,7 +180,7 @@ MATCH void BMagic_DragonBreathBeamEnd(void) {
 }
 
 /* Lays the dragon breath on the caster's screen point. */
-MATCH void BMagic_DrawDragonBreath(void) {
+MATCH static void BMagic_DrawDragonBreath(void) {
     POLY_G4* prim;
     s32      tpage;
     s16      i;
@@ -317,7 +322,7 @@ MATCH void BMagic_DrawDragonBreath(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-MATCH void func_801F0198(u8 count) {
+MATCH static void func_801F0198(u8 count) {
     LINE_F2* line;
     s32      tpage;
     s32      i;
@@ -327,7 +332,7 @@ MATCH void func_801F0198(u8 count) {
     MAGIC121_DRAW_BOLT(count, 0x400);
 }
 
-MATCH void func_801F06E8(u8 count) {
+MATCH static void func_801F06E8(u8 count) {
     LINE_F2* line;
     s32      tpage;
     s32      i;

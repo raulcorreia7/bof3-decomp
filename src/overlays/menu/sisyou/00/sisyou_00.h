@@ -136,8 +136,6 @@ extern u8                 g_MenuMasterCursor;
 extern Callback           g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT];
 extern Callback           g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
 
-/* Functions, in address order. */
-void Menu_ResetMasterPanel(void);
 /* func_801D0C48 */
 void Master_PartyListOpen(void);
 /* func_801D0C88 */
@@ -146,14 +144,11 @@ void func_801D0DD4(s32 message_id, s32 confirm);
 void func_801D10AC(u32 message_id);
 void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon);
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
-void Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade);
-void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
 #ifndef MENU_STAT_PANEL_DEFINITION
 /* sig-kept: the retail callers pass the panel position as words; the definition narrows it to s16. */
 #define Menu_DrawStatPanel ((void (*)(s32, s32, u8))Menu_DrawStatPanel)
 #endif
-void Menu_UpdateMaster(void);
 /* func_801D2614 */
 void Master_Start(void);
 /* func_801D2688 */
@@ -204,7 +199,6 @@ void Master_WaitQuitMessage(void);
 void Master_RunLesson(void);
 /* func_801D3960 */
 void Master_LessonStart(void);
-void func_801D39CC(u32 entry);
 /* func_801D3A24 */
 void Master_LessonGrant(void);
 /* func_801D3E70 */

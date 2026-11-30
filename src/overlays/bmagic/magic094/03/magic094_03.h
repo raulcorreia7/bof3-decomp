@@ -12,7 +12,4 @@ extern s32 D_1F800000_WORD[];
 extern Callback    g_BMagicFrostRingTaskRoutines[];
 extern MagicModule g_BMagicModule;
 
-/* func_801EED60 */
-void BMagic_FrostWait(void);
-
 #endif

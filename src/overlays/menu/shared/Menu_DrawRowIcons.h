@@ -1,6 +1,6 @@
 /* Draw the row's equipment and item icons. */
 /* func_801D5E90 (bate), func_801D6E38 (shisu), func_801DB938 (shop), func_801DEE30 (start) */
-MATCH void Menu_DrawRowIcons(u8* entry, s32 palette_index) {
+MATCH static void Menu_DrawRowIcons(u8* entry, s32 palette_index) {
     u8 palette;
 
     palette = palette_index & BYTE_MASK;

@@ -38,7 +38,7 @@
 #define MENU_LIST_SPRITE_MARK_LEFT      0x32
 #define MENU_LIST_SPRITE_MARK_RIGHT     0x34
 
-MATCH void Menu_DrawAbilityList(MenuListPanel* panel) {
+MATCH static void Menu_DrawAbilityList(MenuListPanel* panel) {
     volatile Ability* ability;
     u8*               list;
     s32               element;

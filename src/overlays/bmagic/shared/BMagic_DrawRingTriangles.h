@@ -1,5 +1,5 @@
 /* Draws the ring of eight Gouraud triangles around the effect position, shaded by the work bytes 0x5D to 0x5F. */
-MATCH void BMagic_DrawRingTriangles(void) {
+MATCH static void BMagic_DrawRingTriangles(void) {
     POLY_G3* prim;
     s16      i;
     s16      x;

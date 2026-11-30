@@ -2,7 +2,7 @@
 #include "magic063_03.h"
 
 /* func_801EFD7C */
-MATCH void BMagic_SuddenDeathOrbitRun(void) {
+MATCH static void BMagic_SuddenDeathOrbitRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicSuddenDeathOrbitRoutines, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();
@@ -12,7 +12,7 @@ MATCH void BMagic_SuddenDeathOrbitRun(void) {
 }
 
 /* func_801EFE04 */
-MATCH void BMagic_SuddenDeathOrbitStart(void) {
+MATCH static void BMagic_SuddenDeathOrbitStart(void) {
     g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(0) << 5);
     g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(0) << 5);
     g_BMagicOrbit->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
@@ -28,7 +28,7 @@ MATCH void BMagic_SuddenDeathOrbitStart(void) {
 }
 
 /* func_801EFF18 */
-MATCH void BMagic_SuddenDeathOrbitBrighten(void) {
+MATCH static void BMagic_SuddenDeathOrbitBrighten(void) {
     g_BMagicOrbit->angle       = (g_BMagicOrbit->angle + 0x20) & ANGLE_MASK;
     g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin((s16)g_BMagicOrbit->angle) << 5);
     g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos((s16)g_BMagicOrbit->angle) << 5);
@@ -40,7 +40,7 @@ MATCH void BMagic_SuddenDeathOrbitBrighten(void) {
 }
 
 /* func_801EFFE8 */
-MATCH void BMagic_SuddenDeathOrbitCircle(void) {
+MATCH static void BMagic_SuddenDeathOrbitCircle(void) {
     g_BMagicOrbit->angle       = (g_BMagicOrbit->angle + 0x20) & ANGLE_MASK;
     g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(g_BMagicOrbit->angle) << 5);
     g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos((s16)g_BMagicOrbit->angle) << 5);
@@ -56,7 +56,7 @@ MATCH void BMagic_SuddenDeathOrbitCircle(void) {
 }
 
 /* func_801F00F0 */
-MATCH void BMagic_SuddenDeathOrbitSpin(void) {
+MATCH static void BMagic_SuddenDeathOrbitSpin(void) {
     if (g_BattleEffectBattler->header.step == 3) {
         g_BMagicOrbit->unk_0B += 4;
         g_BMagicOrbit->angle = (g_BMagicOrbit->angle + 0x40) & ANGLE_MASK;
@@ -72,7 +72,7 @@ MATCH void BMagic_SuddenDeathOrbitSpin(void) {
 }
 
 /* func_801F0220 */
-MATCH void BMagic_SuddenDeathOrbitFade(void) {
+MATCH static void BMagic_SuddenDeathOrbitFade(void) {
     if (g_BattleEffectBattler->header.step == 3) {
         g_BMagicOrbit->unk_0B += 2;
         g_BMagicOrbit->angle = (g_BMagicOrbit->angle + 0x40) & ANGLE_MASK;

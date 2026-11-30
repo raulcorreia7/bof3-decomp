@@ -1,6 +1,9 @@
 /* magic101: one source file; the bytes show no boundary inside this image. */
 #include "magic101_03.h"
 
+static void BMagic_TyphoonDrawFan(void);
+static void BMagic_TyphoonSpiralDraw(void);
+
 /* func_801EEC18 */
 MATCH void BMagic_TyphoonTask(void) {
     StepHandlers5 handlers;
@@ -13,7 +16,7 @@ MATCH void BMagic_TyphoonTask(void) {
 }
 
 /* func_801EECCC */
-MATCH void BMagic_TyphoonStart(void) {
+MATCH static void BMagic_TyphoonStart(void) {
     u32 slot;
     u32 counter;
 
@@ -61,7 +64,7 @@ MATCH void func_801EEE68(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.h"
 
-MATCH void func_801EEF20(void) {
+MATCH static void func_801EEF20(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer - 1;
@@ -76,7 +79,7 @@ MATCH void func_801EEF20(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* func_801EF07C */
-MATCH void BMagic_TyphoonDrawFan(void) {
+MATCH static void BMagic_TyphoonDrawFan(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -117,11 +120,11 @@ MATCH void BMagic_TyphoonDrawFan(void) {
 /* BMagic_TyphoonSpiralRun */
 /* BMagic_TyphoonSpiralRun */
 /* func_801EF354 */
-MATCH void BMagic_TyphoonSpiralRun(void) {
+MATCH static void BMagic_TyphoonSpiralRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFCE8, func_801EF78C, BMagic_TyphoonSpiralDraw);
 }
 
-MATCH void func_801EF3DC(void) {
+MATCH static void func_801EF3DC(void) {
     PartyMember* work;
     u8           counter;
     s32          value;
@@ -146,7 +149,7 @@ MATCH void func_801EF3DC(void) {
 }
 
 /* func_801EF4DC */
-MATCH void BMagic_TyphoonSpiralGrow(void) {
+MATCH static void BMagic_TyphoonSpiralGrow(void) {
     PartyMember* effect;
     s32          wave;
     u8           timer;
@@ -163,7 +166,7 @@ MATCH void BMagic_TyphoonSpiralGrow(void) {
 }
 
 /* func_801EF580 */
-MATCH void BMagic_TyphoonSpiralHold(void) {
+MATCH static void BMagic_TyphoonSpiralHold(void) {
     PartyMember* effect;
     PartyMember* effectForFacing;
     PartyMember* effectForSetup;
@@ -192,7 +195,7 @@ MATCH void BMagic_TyphoonSpiralHold(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF690(void) {
+MATCH static void func_801EF690(void) {
     u8           counter;
     PartyMember* work;
 
@@ -206,7 +209,7 @@ MATCH void func_801EF690(void) {
     }
 }
 
-MATCH void func_801EF700(void) {
+MATCH static void func_801EF700(void) {
     u8           counter;
     s32          value;
     PartyMember* work;
@@ -240,7 +243,7 @@ MATCH void func_801EF78C(void) {
 }
 
 /* func_801EF88C */
-MATCH void BMagic_TyphoonSpiralDraw(void) {
+MATCH static void BMagic_TyphoonSpiralDraw(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;

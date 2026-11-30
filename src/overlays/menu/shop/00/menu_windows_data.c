@@ -35,51 +35,51 @@ u8 g_MenuCaptionIcon[4] = "`" T_END;
 
 u8 g_MenuClockColon[4] = ">" T_END;
 
-u8 D_801E58B8[4] = "Use" T_END;
+static u8 D_801E58B8[4] = "Use" T_END;
 
-u8 D_801E58BC[8] = "Sort" T_END;
+static u8 D_801E58BC[8] = "Sort" T_END;
 
-u8 D_801E58C4[8] = "Drop" T_END;
+static u8 D_801E58C4[8] = "Drop" T_END;
 
-u8 D_801E58CC[8] = "Eqip" T_END;
+static u8 D_801E58CC[8] = "Eqip" T_END;
 
-u8 D_801E58D4[8] = "Opti" T_END;
+static u8 D_801E58D4[8] = "Opti" T_END;
 
-u8 D_801E58DC[8] = "Abil" T_END;
+static u8 D_801E58DC[8] = "Abil" T_END;
 
-u8 D_801E58E4[4] = "Buy" T_END;
+static u8 D_801E58E4[4] = "Buy" T_END;
 
-u8 D_801E58E8[8] = "Sell" T_END;
+static u8 D_801E58E8[8] = "Sell" T_END;
 
-u8 D_801E58F0[8] = "Chng" T_END;
+static u8 D_801E58F0[8] = "Chng" T_END;
 
-u8 D_801E58F8[8] = "Read" T_END;
+static u8 D_801E58F8[8] = "Read" T_END;
 
-u8 D_801E5900[8] = "Vtal" T_END;
+static u8 D_801E5900[8] = "Vtal" T_END;
 
-u8 D_801E5908[8] = "Quit" T_END;
+static u8 D_801E5908[8] = "Quit" T_END;
 
-u8 D_801E5910[8] = "Form" T_END;
+static u8 D_801E5910[8] = "Form" T_END;
 
-u8 D_801E5918[8] = "Bttn" T_END;
+static u8 D_801E5918[8] = "Bttn" T_END;
 
-u8 D_801E5920[8] = "Init" T_END;
+static u8 D_801E5920[8] = "Init" T_END;
 
-u8 D_801E5928[8] = "Note" T_END;
+static u8 D_801E5928[8] = "Note" T_END;
 
-u8 D_801E5930[8] = "Fast" T_END;
+static u8 D_801E5930[8] = "Fast" T_END;
 
-u8 D_801E5938[8] = "Pool" T_END;
+static u8 D_801E5938[8] = "Pool" T_END;
 
-u8 D_801E5940[8] = "Ally" T_END;
+static u8 D_801E5940[8] = "Ally" T_END;
 
-u8 D_801E5948[8] = "Gene" T_END;
+static u8 D_801E5948[8] = "Gene" T_END;
 
-u8 D_801E5950[8] = "Knd" T_END;
+static u8 D_801E5950[8] = "Knd" T_END;
 
-u8 D_801E5958[8] = "Look" T_END;
+static u8 D_801E5958[8] = "Look" T_END;
 
-u8 D_801E5960[4] = "End" T_END;
+static u8 D_801E5960[4] = "End" T_END;
 
 u8* g_MenuCommandLabels[23] = {
     D_801E58B8, D_801E58BC, D_801E58C4, D_801E58CC, D_801E58D4, D_801E58DC, D_801E58E4, D_801E58E8, D_801E58F0, D_801E58F8, D_801E5900, D_801E5908,

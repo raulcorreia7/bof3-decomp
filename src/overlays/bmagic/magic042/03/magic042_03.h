@@ -5,12 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* func_801EEC70 */
-void BMagic_BurstInit(void);
-
-/* func_801EF1B0 */
-void BMagic_BurstFlareOffset(void);
-
 /* D_801EEC04 */
 extern StepHandlers5 g_BMagicBurstFlareStepRoutines;
 /* D_801EFB74 */
@@ -20,11 +14,5 @@ extern Pos2          g_BMagicBurstFormOffsets[][2];
 /* D_801EFC24 */
 extern u8            g_BMagicBurstFormTypes[];
 extern MagicModule   g_BMagicModule;
-/* func_801EF380 */
-void                 BMagic_BurstDrawRays(u8 start, u16 radius);
-/* func_801EF71C */
-void                 BMagic_BurstDrawSpokes(u8 start, u16 radius);
-/* func_801EF920 */
-void                 BMagic_BurstDrawGlow(void);
 
 #endif

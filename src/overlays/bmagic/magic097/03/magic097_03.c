@@ -1,14 +1,16 @@
 /* magic097: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic097_03.h"
 
+static void func_801EEC5C(void);
+
 /* func_801EEC04 */
-MATCH void BMagic_JoltTask(void) {
+MATCH static void BMagic_JoltTask(void) {
     BMagic_DispatchTaskPair(func_801EEC5C, func_801EEF38);
 }
 
 #include "overlays/bmagic/shared/BMagic_SpawnAtTargets.h"
 
-MATCH void func_801EEC5C(void) {
+MATCH static void func_801EEC5C(void) {
     u32          i;
     u32          slot;
     PartyMember* work;
@@ -23,7 +25,7 @@ MATCH void func_801EEC5C(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEFC8 */
-MATCH void BMagic_JoltBoltRun(void) {
+MATCH static void BMagic_JoltBoltRun(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 1), SELF(PartyMember)->header.step);
     func_800AF764();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
@@ -47,7 +49,7 @@ MATCH void BMagic_JoltBoltRun(void) {
 #include "overlays/bmagic/shared/Effect_CountDownAndPickRandom.h"
 
 /* func_801EF1A4 */
-MATCH void BMagic_JoltBoltRise(void) {
+MATCH static void BMagic_JoltBoltRise(void) {
     void* battler;
 
     SELF(PartyMember)->param.tick += 1;

@@ -1,7 +1,7 @@
 /* magic076: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic076_03.h"
 
-MATCH void func_801EEC28(void) {
+MATCH static void func_801EEC28(void) {
     StepHandlers6 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -13,7 +13,7 @@ MATCH void func_801EEC28(void) {
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectModeAt6);
 }
 
-MATCH void func_801EED48(void) {
+MATCH static void func_801EED48(void) {
     PartyMember* actor;
     PartyMember* owner;
     u16          i;

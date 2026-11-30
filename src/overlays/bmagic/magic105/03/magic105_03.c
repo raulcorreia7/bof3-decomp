@@ -1,10 +1,14 @@
 /* magic105: one source file; the bytes show no boundary inside this image. */
 #include "magic105_03.h"
 
+static void BMagic_DispatchEffectModeAt11(void);
+static void func_801EFCF0(void);
+static void BMagic_KyrieDrawOrb(void);
+
 void BMagic_KyrieStart(void);
 
 /* func_801EEC14 */
-MATCH void BMagic_KyrieTask(void) {
+MATCH static void BMagic_KyrieTask(void) {
     PartyMember* saved_work;
     PartyMember* saved_active;
     PartyMember* swap;
@@ -29,7 +33,7 @@ MATCH void BMagic_KyrieTask(void) {
 }
 
 /* func_801EED1C */
-MATCH void BMagic_KyrieStart(void) {
+MATCH static void BMagic_KyrieStart(void) {
     PartyMember* owner;
     u8           i;
     u8           slot;
@@ -67,7 +71,7 @@ MATCH void BMagic_KyrieStart(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEFBC(void) {
+MATCH static void func_801EEFBC(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC04;
@@ -79,7 +83,7 @@ MATCH void func_801EEFBC(void) {
     }
 }
 
-MATCH void func_801EF06C(void) {
+MATCH static void func_801EF06C(void) {
     PartyMember* src;
     PartyMember* work;
     FAKE_STACK_PADS(u8, 8);
@@ -98,7 +102,7 @@ MATCH void func_801EF06C(void) {
 }
 
 /* func_801EF124 */
-MATCH void BMagic_KyrieOrbEmit(void) {
+MATCH static void BMagic_KyrieOrbEmit(void) {
     u8 slot;
     u8 tick;
 
@@ -123,7 +127,7 @@ MATCH void BMagic_KyrieOrbEmit(void) {
 }
 
 /* func_801EF250 */
-MATCH void BMagic_KyrieOrbHold(void) {
+MATCH static void BMagic_KyrieOrbHold(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 1, 64);
@@ -145,7 +149,7 @@ MATCH void func_801EF2F0(void) {
 }
 
 /* func_801EF3A0 */
-MATCH void BMagic_KyrieDrawOrb(void) {
+MATCH static void BMagic_KyrieDrawOrb(void) {
     POLY_G4*     prim;
     long         depth;
     long         flag;
@@ -198,12 +202,12 @@ MATCH void BMagic_KyrieDrawOrb(void) {
 }
 
 /* func_801EF880 */
-MATCH void BMagic_DispatchEffectModeAt11(void) {
+MATCH static void BMagic_DispatchEffectModeAt11(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 11), 1, g_Self);
 }
 
 /* func_801EF8C4 */
-MATCH void BMagic_KyrieMoteRun(void) {
+MATCH static void BMagic_KyrieMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicKyrieMoteRoutines, SELF(PartyMember)->header.step);
     Battle_ProjectRange();
@@ -211,7 +215,7 @@ MATCH void BMagic_KyrieMoteRun(void) {
 }
 
 /* func_801EF930 */
-MATCH void BMagic_KyrieMoteStart(void) {
+MATCH static void BMagic_KyrieMoteStart(void) {
     u16*         cell;
     s8           tint;
     s32          height;
@@ -247,7 +251,7 @@ MATCH void BMagic_KyrieMoteStart(void) {
 }
 
 /* func_801EFB68 */
-MATCH void BMagic_KyrieMoteDrift(void) {
+MATCH static void BMagic_KyrieMoteDrift(void) {
     SELF(PartyMember)->timer += 1;
     SELF(PartyMember)->pos.x.fixed += (rsin((SELF(PartyMember)->timer & 0x3F) << 8) * 8) >> 3;
     SELF(PartyMember)->pos.y.fixed += (rcos((SELF(PartyMember)->timer & 0x3F) << 8) * 8) >> 3;
@@ -264,7 +268,7 @@ MATCH void BMagic_KyrieMoteDrift(void) {
 
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
-MATCH void func_801EFCF0(void) {
+MATCH static void func_801EFCF0(void) {
     SPRT*        prim;
     u8*          cell;
     u8*          head;

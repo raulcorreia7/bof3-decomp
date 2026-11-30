@@ -1,8 +1,13 @@
 /* magic166: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic166_03.h"
 
+static void func_801EED04(void);
+static void BMagic_DispatchEffectMode(void);
+static void func_801EF284(void);
+static void func_801EF380(void);
+
 /* func_801EEC04 */
-MATCH void BMagic_MonopolizeTask(void) {
+MATCH static void BMagic_MonopolizeTask(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
     u8           i;
@@ -20,12 +25,12 @@ MATCH void BMagic_MonopolizeTask(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEF34(void) {
+MATCH static void func_801EEF34(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EF71C, func_801EF284, func_801EF380);
 }
 
 /* At the ticker's zero, places the effect on the battler offset by the angle byte 0x0B and starts its fall from a random tint row. */
-MATCH void func_801EEFBC(void) {
+MATCH static void func_801EEFBC(void) {
     u8   count;
     s32  phase;
     s32  entry;
@@ -53,7 +58,7 @@ MATCH void func_801EEFBC(void) {
     }
 }
 
-MATCH void func_801EF138(void) {
+MATCH static void func_801EF138(void) {
     s16* angle_cell;
     u8   phase;
     u8   count;
@@ -80,12 +85,12 @@ MATCH void func_801EF138(void) {
 
 #include "overlays/bmagic/shared/BMagic_SetupEffectMatrix.h"
 
-MATCH void func_801EF284(void) {
+MATCH static void func_801EF284(void) {
     BMAGIC_SETUP_EFFECT_MATRIX();
 }
 
 /* Draw the magic166 star as five flat quads round the effect. */
-MATCH void func_801EF380(void) {
+MATCH static void func_801EF380(void) {
     POLY_F4* prim;
     long     depth;
     long     flag;

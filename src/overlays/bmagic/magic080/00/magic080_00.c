@@ -1,16 +1,19 @@
 /* magic080: one source file; the bytes show no boundary inside this image. */
 #include "magic080_00.h"
 
+static void BMagic_RecallDrawGlyphs(void);
+static void func_801EED94(void);
+
 void BMagic_RecallRun(void);
 void BMagic_RecallStart(void);
 
 /* func_801EEC04 */
-MATCH void BMagic_RecallTask(void) {
+MATCH static void BMagic_RecallTask(void) {
     ACTOR_RUN_MODE_HANDLER(BMagic_RecallStart, BMagic_RecallRun);
 }
 
 /* func_801EEC5C */
-MATCH void BMagic_RecallStart(void) {
+MATCH static void BMagic_RecallStart(void) {
     PartyMember* work;
     s32*         channel;
     s32          y;
@@ -28,7 +31,7 @@ MATCH void BMagic_RecallStart(void) {
 
 /* The two handlers read the variant byte already loaded in a0, so the calls pass no argument: a call with an argument adds a zero-extension the retail code folds away. */
 /* func_801EECE4 */
-MATCH void BMagic_RecallRun(void) {
+MATCH static void BMagic_RecallRun(void) {
     u8 ticks;
     u8 count;
 
@@ -49,7 +52,7 @@ MATCH void BMagic_RecallRun(void) {
     }
 }
 
-MATCH void func_801EED94(void) {
+MATCH static void func_801EED94(void) {
     POLY_FT4* prim;
     s32       i;
 
@@ -57,7 +60,7 @@ MATCH void func_801EED94(void) {
 }
 
 /* func_801EEF5C */
-MATCH void BMagic_RecallDrawGlyphs(void) {
+MATCH static void BMagic_RecallDrawGlyphs(void) {
     POLY_FT4* prim;
     s32       i;
 

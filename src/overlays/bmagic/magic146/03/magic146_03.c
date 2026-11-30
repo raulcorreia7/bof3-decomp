@@ -1,7 +1,7 @@
 /* magic146: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic146_03.h"
 
-MATCH void func_801EEC10(void) {
+MATCH static void func_801EEC10(void) {
     StepHandlers3 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -12,7 +12,7 @@ MATCH void func_801EEC10(void) {
     BMAGIC_RUN_EFFECT_SLOTS(D_801EF9F4, func_801EF2FC);
 }
 
-MATCH void func_801EED18(void) {
+MATCH static void func_801EED18(void) {
     PartyMember* owner;
     u16*         dst;
     u16*         src;
@@ -70,11 +70,11 @@ MATCH void func_801EED18(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF090(void) {
+MATCH static void func_801EF090(void) {
     SYS_DISPATCH_TASK(D_801EF9B8, 2, g_Self);
 }
 
-MATCH void func_801EF0D4(void) {
+MATCH static void func_801EF0D4(void) {
     PartyMember* battler;
     PartyMember* task;
     PartyMember* owner;
@@ -110,18 +110,18 @@ MATCH void func_801EF0D4(void) {
 
 #include "overlays/bmagic/shared/Effect_EndOnZeroTick.h"
 
-MATCH void func_801EF2FC(void) {
+MATCH static void func_801EF2FC(void) {
     SYS_DISPATCH_TASK(D_801EF9C0, 1, g_Self);
 }
 
-MATCH void func_801EF340(void) {
+MATCH static void func_801EF340(void) {
     SYS_DISPATCH_BYTE(D_801EF9C4, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_DrawTexturedQuad();
     }
 }
 
-MATCH void func_801EF3B8(void) {
+MATCH static void func_801EF3B8(void) {
     PartyMember* battler;
     PartyMember* work;
 
@@ -145,7 +145,7 @@ MATCH void func_801EF3B8(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.h"
 
-MATCH void func_801EF58C(void) {
+MATCH static void func_801EF58C(void) {
     PartyMember* work;
     PartyMember* active;
     u8           count;

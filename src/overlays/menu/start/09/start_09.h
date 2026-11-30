@@ -183,14 +183,6 @@ extern u8       D_801EFF54[]; /* icon 1 image.data */
 extern u8       D_801F0014[]; /* icon 2 image.data */
 
 /* SDK and cross-unit functions used by this image. */
-extern s32  func_801EEEC8(void);
-extern s32  SAVE_TestHardwareEvents(void);
-extern void SAVE_PollSoftwareEvents(void);
-extern void SAVE_PollHardwareEvents(void);
-extern void SAVE_PollCard(void);
-extern void SAVE_PollCardLoad(void);
-extern void func_801EF148(void);
-extern s32  SAVE_OpenFile(u8 port, char* name, s32 mode);
-extern s32  SAVE_TransferFile(s32 fd, s32 mode, s32 size, s32 offset);
+extern s32 func_801EEEC8(void);
 
 #endif

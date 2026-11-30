@@ -5,7 +5,7 @@
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* func_801EEC70 */
-MATCH void BMagic_CombustionInit(void) {
+MATCH static void BMagic_CombustionInit(void) {
     u32  slot;
     s32  i;
     u16* dst;
@@ -52,7 +52,7 @@ MATCH void BMagic_CombustionInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEF24 */
-MATCH void BMagic_CombustionActorUpdate(void) {
+MATCH static void BMagic_CombustionActorUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicCombustionActorStepRoutines, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step != 0) {
@@ -63,7 +63,7 @@ MATCH void BMagic_CombustionActorUpdate(void) {
 }
 
 /* func_801EEFC8 */
-MATCH void BMagic_CombustionActorPlace(void) {
+MATCH static void BMagic_CombustionActorPlace(void) {
     PartyMember* work;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
@@ -96,7 +96,7 @@ MATCH void BMagic_CombustionActorPlace(void) {
 }
 
 /* func_801EF148 */
-MATCH void BMagic_CombustionActorFall(void) {
+MATCH static void BMagic_CombustionActorFall(void) {
     u32 slot;
     u8  i;
 
@@ -118,12 +118,12 @@ MATCH void BMagic_CombustionActorFall(void) {
 }
 
 /* func_801EF274 */
-MATCH void Effect_SwingCameraAngle(void) {
+MATCH static void Effect_SwingCameraAngle(void) {
     BMAGIC_SWING_CAMERA(22);
 }
 
 /* func_801EF324 */
-MATCH void BMagic_CombustionActorSpawnWave(void) {
+MATCH static void BMagic_CombustionActorSpawnWave(void) {
     u8           count;
     u32          slot;
     PartyMember* work;
@@ -150,7 +150,7 @@ MATCH void BMagic_CombustionActorSpawnWave(void) {
 #include "overlays/bmagic/shared/Effect_StartTint.h"
 
 /* func_801EF4F0 */
-MATCH void BMagic_CombustionActorFade(void) {
+MATCH static void BMagic_CombustionActorFade(void) {
     SELF(PartyMember)->unk_5D -= 0x10;
     SELF(PartyMember)->unk_5E -= 0x10;
     SELF(PartyMember)->unk_5F -= 0x10;
@@ -162,7 +162,7 @@ MATCH void BMagic_CombustionActorFade(void) {
 }
 
 /* func_801EF5A4 */
-MATCH void BMagic_CombustionShadowUpdate(void) {
+MATCH static void BMagic_CombustionShadowUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicCombustionShadowStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
@@ -173,7 +173,7 @@ MATCH void BMagic_CombustionShadowUpdate(void) {
 }
 
 /* func_801EF634 */
-MATCH void BMagic_CombustionShadowPlace(void) {
+MATCH static void BMagic_CombustionShadowPlace(void) {
     PartyMember* src;
     PartyMember* dst;
 
@@ -191,7 +191,7 @@ MATCH void BMagic_CombustionShadowPlace(void) {
 }
 
 /* func_801EF6C8 */
-MATCH void BMagic_CombustionShadowGrow(void) {
+MATCH static void BMagic_CombustionShadowGrow(void) {
     SELF(PartyMember)->unk_09 += 1;
     SELF(PartyMember)->unk_14 += 6;
     if (SELF(PartyMember)->unk_09 == 0x10) {
@@ -206,7 +206,7 @@ MATCH void BMagic_CombustionShadowGrow(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* func_801EF87C */
-MATCH void BMagic_CombustionDrawShadow(void) {
+MATCH static void BMagic_CombustionDrawShadow(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -244,6 +244,6 @@ MATCH void BMagic_DrawDarkRing(void) {
 }
 
 /* func_801EFDEC */
-MATCH void BMagic_CombustionSparkUpdate(void) {
+MATCH static void BMagic_CombustionSparkUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicCombustionSparkStepRoutines, Effect_SetActorMatrix_801F0168, BMagic_CombustionDrawSpark);
 }

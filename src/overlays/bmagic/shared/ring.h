@@ -21,8 +21,6 @@ extern StepHandlers3 g_BMagicRingModeRoutines;
 /* D_801EFC64 */
 extern Callback      g_BMagicRingBandModeRoutines[];
 
-/* func_801EF240 */
-void BMagic_RingBandDraw(void);
 /* func_801EF7B0 */
 void BMagic_RingDrawDisc(void);
 /* func_801EF9E4 */

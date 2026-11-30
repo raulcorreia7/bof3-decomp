@@ -1,15 +1,17 @@
 /* magic159: one source file; the bytes show no boundary inside this image. */
 #include "magic159_03.h"
 
+static void BMagic_GloomInit(void);
+
 /* func_801EEC04 */
-MATCH void BMagic_GloomUpdate(void) {
+MATCH static void BMagic_GloomUpdate(void) {
     Callback handlers[2] = {BMagic_GloomInit, Effect_MarkDamagedOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
 /* func_801EEC5C */
-MATCH void BMagic_GloomInit(void) {
+MATCH static void BMagic_GloomInit(void) {
     PartyMember* work;
     PartyMember* target;
     u16*         src;
@@ -42,7 +44,7 @@ MATCH void BMagic_GloomInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEE28 */
-MATCH void BMagic_GloomFlareUpdate(void) {
+MATCH static void BMagic_GloomFlareUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicGloomFlareStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -53,7 +55,7 @@ MATCH void BMagic_GloomFlareUpdate(void) {
 }
 
 /* func_801EEEC8 */
-MATCH void BMagic_GloomFlareWait(void) {
+MATCH static void BMagic_GloomFlareWait(void) {
     PartyMember* src;
     PartyMember* dst;
 
@@ -70,7 +72,7 @@ MATCH void BMagic_GloomFlareWait(void) {
 }
 
 /* func_801EEF58 */
-MATCH void BMagic_GloomFlareGrow(void) {
+MATCH static void BMagic_GloomFlareGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -84,7 +86,7 @@ MATCH void BMagic_GloomFlareGrow(void) {
 }
 
 /* func_801EEFC4 */
-MATCH void BMagic_GloomFlareHold(void) {
+MATCH static void BMagic_GloomFlareHold(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 + 1;
@@ -95,7 +97,7 @@ MATCH void BMagic_GloomFlareHold(void) {
 }
 
 /* func_801EF014 */
-MATCH void BMagic_GloomFlareEnd(void) {
+MATCH static void BMagic_GloomFlareEnd(void) {
     PartyMember* work;
     PartyMember* active;
     u8           count;
@@ -113,7 +115,7 @@ MATCH void BMagic_GloomFlareEnd(void) {
 }
 
 /* func_801EF08C */
-MATCH void BMagic_GloomDrawFlare(void) {
+MATCH static void BMagic_GloomDrawFlare(void) {
     POLY_GT4* prim;
     s32       tpage;
 

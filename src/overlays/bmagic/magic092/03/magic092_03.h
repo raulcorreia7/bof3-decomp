@@ -5,15 +5,11 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* func_801EED04 */
-void BMagic_FireblastInit(void);
 /* func_801EF7FC */
 void BMagic_FireblastSlotUpdate(void);
 
 /* D_801F07C0 */
 extern Callback g_BMagicFireblastTargetStepRoutines[];
-/* func_801EFB04 */
-void            Effect_DrawFlameColumn(void);
 
 /* D_801F07D0 */
 extern Callback g_BMagicFireblastSlotModeRoutines[];
@@ -33,8 +29,6 @@ extern BattleEffect g_BMagicFireblastEffects[];
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
 /* func_801EF580 */
 void               BMagic_FireblastDrawShadow(void);
-/* func_801F04BC */
-void               BMagic_FireblastDrawGlow(void);
 /* D_801F07E8 */
 extern Callback    g_BMagicFireblastGlowStepRoutines[];
 extern MagicModule g_BMagicModule;

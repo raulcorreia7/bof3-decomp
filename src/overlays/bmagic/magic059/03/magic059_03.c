@@ -1,8 +1,14 @@
 /* magic059: one source file; the bytes show no boundary inside this image. */
 #include "magic059_03.h"
 
+static void func_801EF118(void);
+static void BMagic_DispatchEffectModeAt5(void);
+static void func_801EF638(void);
+static void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius);
+static void BMagic_TornadoMoteDraw(void);
+
 /* func_801EEC04 */
-MATCH void BMagic_TornadoTask(void) {
+MATCH static void BMagic_TornadoTask(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
     u8           i;
@@ -100,7 +106,7 @@ INCLUDE_ASM(BMagic_TornadoStart);
 #endif
 
 /* Moves the effect one step around a circle. */
-MATCH void func_801EF118(void) {
+MATCH static void func_801EF118(void) {
     u8           angle;
     s16*         cell;
     PartyMember* work;
@@ -123,7 +129,7 @@ MATCH void func_801EF118(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF224(void) {
+MATCH static void func_801EF224(void) {
     SYS_DISPATCH_BYTE(D_801F0670, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EF638();
@@ -154,7 +160,7 @@ MATCH void func_801EF4C4(void) {
 }
 
 /* func_801EF504 */
-MATCH void BMagic_TornadoFunnelGrow(void) {
+MATCH static void BMagic_TornadoFunnelGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -168,18 +174,18 @@ MATCH void BMagic_TornadoFunnelGrow(void) {
 }
 
 /* func_801EF570 */
-MATCH void BMagic_TornadoHold_801EF570(void) {
+MATCH static void BMagic_TornadoHold_801EF570(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(unk_09, 1, 160);
 }
 
 /* func_801EF5C0 */
-MATCH void Effect_CountDownTimer(void) {
+MATCH static void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
-MATCH void func_801EF638(void) {
+MATCH static void func_801EF638(void) {
     PartyMember* src;
     SVECTOR      pos;
     SVECTOR      rot;
@@ -199,7 +205,7 @@ MATCH void func_801EF638(void) {
 
 /* Draws fifteen steps of two quads each. */
 /* func_801EF70C */
-MATCH void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
+MATCH static void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
     POLY_G4* prim;
     SVECTOR  inner;
     SVECTOR  outer;
@@ -294,12 +300,12 @@ MATCH void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
 }
 
 /* func_801EFE48 */
-MATCH void BMagic_DispatchEffectModeAt5(void) {
+MATCH static void BMagic_DispatchEffectModeAt5(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 5, 1, g_Self);
 }
 
 /* func_801EFE8C */
-MATCH void BMagic_TornadoMoteTask(void) {
+MATCH static void BMagic_TornadoMoteTask(void) {
     s16* angle;
 
     SYS_DISPATCH_BYTE(g_BMagicTornadoMoteTaskRoutines, SELF(PartyMember)->header.step);
@@ -324,7 +330,7 @@ MATCH void func_801F0018(void) {
 }
 
 /* func_801F0070 */
-MATCH void BMagic_TornadoMoteRise(void) {
+MATCH static void BMagic_TornadoMoteRise(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -338,13 +344,13 @@ MATCH void BMagic_TornadoMoteRise(void) {
 }
 
 /* func_801F00DC */
-MATCH void BMagic_TornadoHold(void) {
+MATCH static void BMagic_TornadoHold(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(unk_09, 1, 160);
 }
 
-MATCH void func_801F012C(void) {
+MATCH static void func_801F012C(void) {
     PartyMember* work;
     u8           count;
 
@@ -360,7 +366,7 @@ MATCH void func_801F012C(void) {
 }
 
 /* func_801F01A4 */
-MATCH void BMagic_TornadoMoteDraw(void) {
+MATCH static void BMagic_TornadoMoteDraw(void) {
     POLY_FT4* prim;
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
@@ -390,7 +396,7 @@ MATCH void BMagic_TornadoMoteDraw(void) {
 #include "overlays/bmagic/shared/Actor_Clear.h"
 
 /* Sets the effect height to the mean z of the unblocked battlers on the side opposite the active battler. */
-MATCH void func_801F0544(void) {
+MATCH static void func_801F0544(void) {
     s32 count;
     s32 sum;
     s32 i;

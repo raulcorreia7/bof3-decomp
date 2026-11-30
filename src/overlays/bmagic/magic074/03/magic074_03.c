@@ -5,8 +5,10 @@
 
 #include "overlays/bmagic/shared/Effect_SpawnTargetFades.h"
 
+static void BMagic_VigorSpawn(void);
+
 /* func_801EEC28 */
-MATCH void BMagic_VigorTask(void) {
+MATCH static void BMagic_VigorTask(void) {
     PartyMember* saved;
     u8           i;
 
@@ -24,7 +26,7 @@ MATCH void BMagic_VigorTask(void) {
 }
 
 /* func_801EED18 */
-MATCH void BMagic_VigorSpawn(void) {
+MATCH static void BMagic_VigorSpawn(void) {
     u32 slot;
     u8  i;
     u8  battler;
@@ -39,7 +41,7 @@ MATCH void BMagic_VigorSpawn(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEFE0(void) {
+MATCH static void func_801EEFE0(void) {
     StepHandlers6 handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC04, header.step);

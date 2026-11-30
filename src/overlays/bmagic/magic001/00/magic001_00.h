@@ -17,9 +17,6 @@ extern StepHandlers3  g_BMagicNueStompJumpStepRoutines;
 extern Callback       D_801EEC48[];
 extern MagicModule    g_BMagicModule;
 
-/* func_801F0238 */
-void BMagic_NueStompJumpChildDrawShadow(void);
-
 static inline void BMagic_ClearWorkFlagsAndStep(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         func_800AFC54();

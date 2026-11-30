@@ -2,6 +2,10 @@
 #include "start_08.h"
 #include "sys/actor.h"
 
+static void Menu_DrawConfigRow(s32 x, s32 y, s32 option_index, s32 select_step);
+static void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s32 mode);
+static void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags);
+
 /* The config rows' option labels, then the button-row table and the six caption rows (a length byte, then the text). */
 static char s_ConfigLabelMsgSpeed[12]   = "Msg" T_SP "Speed";
 static char s_ConfigLabelWindowClr[12]  = "Window" T_SP "Clr";
@@ -77,7 +81,7 @@ typedef union {
 } ConfigRow;
 
 /* Draws one config-menu row: its window, the chosen setting's text, the cursor and a line. */
-MATCH void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index, s32 select_step) {
+MATCH static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index, s32 select_step) {
     s16       x            = raw_x;
     s16       y            = raw_y;
     u8        option_index = raw_option_index;
@@ -120,7 +124,7 @@ MATCH void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index, s32 se
 /* Per-group first label row and label count. */
 
 /* func_801E2C00 */
-MATCH void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s32 mode) {
+MATCH static void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s32 mode) {
     StartLabel* label;
     u8          flag;
     s16         i;
@@ -214,7 +218,7 @@ INCLUDE_ASM(Menu_DrawButtonConfigRow);
 #endif
 
 /* func_801E30FC */
-MATCH void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {
+MATCH static void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {
     char captions[8][3] = {"\x80", "\x81", "\x82", "\x83", "L", "R", "1", "2"};
     /* FAKE: retail keeps the row y in s0. */
     FAKE_REG(u16, y, "s0");

@@ -10,8 +10,6 @@
 #define MAGIC096_SUM_Y     g_ScratchPad.cells.words[1]
 #define MAGIC096_SUM_Z     g_ScratchPad.cells.words[2]
 #define MAGIC096_SUM_COUNT g_ScratchPad.cells.words[3]
-void BMagic_DrawGlowRing(void);
-void func_801F0164(void);
 
 extern StepHandlers5 D_801EEC10;
 

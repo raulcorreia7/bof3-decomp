@@ -2,7 +2,7 @@
 #include "magic222_03.h"
 
 /* func_801EFE74 */
-MATCH void BMagic_CombustionSparkPlace(void) {
+MATCH static void BMagic_CombustionSparkPlace(void) {
     s32  r;
     s32  phase;
     s16* angle = &D_1F800004;
@@ -20,7 +20,7 @@ MATCH void BMagic_CombustionSparkPlace(void) {
 }
 
 /* func_801EFF7C */
-MATCH void BMagic_CombustionSparkFly(void) {
+MATCH static void BMagic_CombustionSparkFly(void) {
     PartyMember* task;
     s16*         angle_cell;
     s32          direction;
@@ -41,7 +41,7 @@ MATCH void BMagic_CombustionSparkFly(void) {
 }
 
 /* func_801F0070 */
-MATCH void BMagic_CombustionSparkEnd(void) {
+MATCH static void BMagic_CombustionSparkEnd(void) {
     s16* angle_cell;
     s32  phase;
     u8   count;
@@ -99,7 +99,7 @@ MATCH void BMagic_CombustionDrawSpark(void) {
 }
 
 /* func_801F0504 */
-MATCH void BMagic_CombustionWaveUpdate(void) {
+MATCH static void BMagic_CombustionWaveUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicCombustionWaveStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_CombustionDrawWave();
@@ -108,7 +108,7 @@ MATCH void BMagic_CombustionWaveUpdate(void) {
 }
 
 /* func_801F0584 */
-MATCH void BMagic_CombustionWavePlace(void) {
+MATCH static void BMagic_CombustionWavePlace(void) {
     PartyMember* src;
 
     src                               = g_BattleEffectBattler;
@@ -124,7 +124,7 @@ MATCH void BMagic_CombustionWavePlace(void) {
 #include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
 
 /* func_801F066C */
-MATCH void BMagic_CombustionWaveWait(void) {
+MATCH static void BMagic_CombustionWaveWait(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer - 1;
@@ -136,7 +136,7 @@ MATCH void BMagic_CombustionWaveWait(void) {
 }
 
 /* func_801F06C8 */
-MATCH void BMagic_CombustionWaveRise(void) {
+MATCH static void BMagic_CombustionWaveRise(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -150,7 +150,7 @@ MATCH void BMagic_CombustionWaveRise(void) {
 }
 
 /* func_801F0730 */
-MATCH void BMagic_CombustionWaveEnd(void) {
+MATCH static void BMagic_CombustionWaveEnd(void) {
     PartyMember* work;
     PartyMember* active;
     u8           count;
@@ -168,7 +168,7 @@ MATCH void BMagic_CombustionWaveEnd(void) {
 }
 
 /* func_801F07A8 */
-MATCH void BMagic_CombustionDrawWave(void) {
+MATCH static void BMagic_CombustionDrawWave(void) {
     POLY_G4*     prim;
     PartyMember* work;
     s32          tpage;

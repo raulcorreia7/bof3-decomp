@@ -48,24 +48,6 @@ ASSERT_SIZE(ShadowBreathMote, 0x20);
 #define BMAGIC_EFFECT_SLOTS g_BMagicShadowBreathMotes
 #define BMAGIC_EFFECT_COUNT 128
 
-/* func_801EECE4 */
-void BMagic_ShadowBreathInit(void);
-/* func_801EF1C8 */
-void BMagic_ShadowBreathDrawShadow(void);
-void BMagic_DrawGlowRingOuter(void);
-void BMagic_DrawGlowRingInner(void);
-/* func_801EFD5C */
-void BMagic_ShadowBreathDrawPillar(void);
-/* func_801F06AC */
-void BMagic_ShadowBreathDrawOrb(void);
-/* func_801F091C */
-void BMagic_ShadowBreathMoteDispatch(void);
-void BMagic_DrawMote(void);
-/* func_801F116C */
-void BMagic_ShadowBreathMoteFree(void);
-/* func_801F11AC */
-void BMagic_ShadowBreathMoteProject(void);
-
 /* D_801F1268 */
 extern Callback         g_BMagicShadowBreathGlowStepRoutines[];
 /* D_801F1278 */

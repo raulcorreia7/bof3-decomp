@@ -32,9 +32,4 @@ extern Callback   g_BattleVictoryRewardsStepHandlers[];
 extern char       g_BattleZennyUnitText[];
 extern u8         g_BattleItemIconTextures[]; /* item icon texture index, by Item_GetIcon result */
 
-/* The panel cells this unit gives a role: each names the panel record it reads. */
-#define PANEL_RESULT_HEIGHT(panel) ((panel).v.work[1])
-#define PANEL_RESULT_COLUMN(panel) ((panel).v.work[2])
-#define PANEL_RESULT_LEVEL(panel)  ((panel).v.work[3])
-
 #endif

@@ -1,14 +1,16 @@
 /* magic098: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic098_03.h"
 
+static void func_801EEC5C(void);
+
 /* func_801EEC04 */
-MATCH void BMagic_LightningTask(void) {
+MATCH static void BMagic_LightningTask(void) {
     BMagic_DispatchTaskPair(func_801EEC5C, func_801EEF38);
 }
 
 #include "overlays/bmagic/shared/BMagic_SpawnAtTargets.h"
 
-MATCH void func_801EEC5C(void) {
+MATCH static void func_801EEC5C(void) {
     u32          i;
     u32          slot;
     PartyMember* work;
@@ -23,7 +25,7 @@ MATCH void func_801EEC5C(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEFC8 */
-MATCH void BMagic_LightningBoltRun(void) {
+MATCH static void BMagic_LightningBoltRun(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 1), SELF(PartyMember)->header.step);
     func_800AF764();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
@@ -48,7 +50,7 @@ MATCH void BMagic_LightningBoltRun(void) {
 
 /* Counts up and, at sixteen, swaps the target battler's palette fade for a black one. */
 /* func_801EF1B4 */
-MATCH void BMagic_LightningBoltRise(void) {
+MATCH static void BMagic_LightningBoltRise(void) {
     PartyMember* battler;
 
     SELF(PartyMember)->timer = SELF(PartyMember)->timer + 4;

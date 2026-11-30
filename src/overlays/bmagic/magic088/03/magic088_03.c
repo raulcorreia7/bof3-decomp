@@ -3,8 +3,13 @@
 
 #include "overlays/bmagic/shared/func_801EEC20.h"
 
+static s32  func_801EF34C(void);
+static void BMagic_MolassesDrawFan(void);
+static void func_801EFAE8(void);
+static void BMagic_MolassesDrawWave(void);
+
 /* func_801EECA4 */
-MATCH void BMagic_MolassesStart(void) {
+MATCH static void BMagic_MolassesStart(void) {
     PartyMember* actor;
     u8           slot;
     u8           i;
@@ -47,7 +52,7 @@ MATCH void BMagic_MolassesStart(void) {
 }
 
 /* func_801EEEF4 */
-MATCH void BMagic_MolassesTintOn(void) {
+MATCH static void BMagic_MolassesTintOn(void) {
     PartyMember* battler;
     u8           value;
 
@@ -63,7 +68,7 @@ MATCH void BMagic_MolassesTintOn(void) {
     }
 }
 
-MATCH void func_801EEFA0(void) {
+MATCH static void func_801EEFA0(void) {
     u8 timer;
 
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
@@ -78,7 +83,7 @@ MATCH void func_801EEFA0(void) {
 #include "overlays/bmagic/shared/Effect_Pause.h"
 
 /* func_801EF0A8 */
-MATCH void BMagic_MolassesLighten(void) {
+MATCH static void BMagic_MolassesLighten(void) {
     PartyMember* actor;
 
     actor = g_Battle.selected_actor;
@@ -94,7 +99,7 @@ MATCH void BMagic_MolassesLighten(void) {
 }
 
 /* func_801EF1AC */
-MATCH void BMagic_MolassesApply(void) {
+MATCH static void BMagic_MolassesApply(void) {
     u32 slot;
 
     if (SELF(PartyMember)->param.tick != 0) {
@@ -120,7 +125,7 @@ MATCH void BMagic_MolassesApply(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-MATCH s32 func_801EF34C(void) {
+MATCH static s32 func_801EF34C(void) {
     s32 result;
 
     if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) {
@@ -158,7 +163,7 @@ MATCH s32 func_801EF34C(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF524(void) {
+MATCH static void func_801EF524(void) {
     SYS_DISPATCH_BYTE(D_801F0030, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_MolassesDrawFan);
 }
@@ -170,7 +175,7 @@ MATCH void func_801EF524(void) {
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
 /* func_801EF68C */
-MATCH void BMagic_MolassesDrawFan(void) {
+MATCH static void BMagic_MolassesDrawFan(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -204,7 +209,7 @@ MATCH void BMagic_MolassesDrawFan(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-MATCH void func_801EF900(void) {
+MATCH static void func_801EF900(void) {
     SYS_DISPATCH_BYTE(D_801F005C, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
@@ -218,7 +223,7 @@ MATCH void func_801EF900(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpAndStepAt32.h"
 
-MATCH void func_801EFA2C(void) {
+MATCH static void func_801EFA2C(void) {
     u8 timer_next;
 
     timer_next               = SELF(PartyMember)->timer - 1;
@@ -229,7 +234,7 @@ MATCH void func_801EFA2C(void) {
     }
 }
 
-MATCH void func_801EFA94(void) {
+MATCH static void func_801EFA94(void) {
     PartyMember* work;
 
     work         = SELF(PartyMember);
@@ -239,7 +244,7 @@ MATCH void func_801EFA94(void) {
     }
 }
 
-MATCH void func_801EFAE8(void) {
+MATCH static void func_801EFAE8(void) {
     s32 i;
 
     for (i = 0; i < 6; i++) {
@@ -252,7 +257,7 @@ MATCH void func_801EFAE8(void) {
 }
 
 /* func_801EFB34 */
-MATCH void BMagic_MolassesDrawWave(void) {
+MATCH static void BMagic_MolassesDrawWave(void) {
     POLY_F4* prim;
     long     depth;
     long     flag;

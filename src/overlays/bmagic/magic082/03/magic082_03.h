@@ -11,18 +11,14 @@ extern s16 g_ScratchPadHalves;
 extern s16 D_1F800004;
 
 extern Callback D_801F0D1C[];
-/* func_801EF720 */
-void            BMagic_SteroidsRingDrawDisc(void);
-/* func_801EFA00 */
-void            BMagic_SteroidsRingDrawBand(void);
+/* func_801EF3A0 */
+s32             BMagic_SteroidsPickVariant(void);
 
 /* func_801F03E0 */
 void BMagic_SteroidsSpikeDraw(void);
 
 /* func_801F0A84 */
 void BMagic_SetXFixed(s32 radius);
-/* func_801EF3A0 */
-s32  BMagic_SteroidsPickVariant(void);
 
 /* battle/battle/15: the target selector of each effect side, and the test of a selector against the target. */
 extern u8 D_800B6BF0[];

@@ -1,6 +1,10 @@
 /* magic118: one source file; the bytes show no boundary inside this image. */
 #include "magic118_03.h"
 
+static void BMagic_DrawBurnFlameQuads(void);
+static void BMagic_DrawBurnFlameTris(void);
+static void BMagic_DrawBurnSprites(void);
+
 /* func_801EEC18 */
 MATCH void BMagic_UpdateBurn(void) {
     StepHandlers5 handlers;
@@ -15,7 +19,7 @@ MATCH void BMagic_UpdateBurn(void) {
     }
 }
 
-MATCH void BMagic_SpawnBurnFlames(void) {
+MATCH static void BMagic_SpawnBurnFlames(void) {
     u32          i;
     u8           slot;
     PartyMember* actor;
@@ -52,7 +56,7 @@ MATCH void BMagic_SpawnBurnFlames(void) {
 
 /* Counts the effect timer up; at 16 applies the damage flags 0x10 to the battlers of the target selector and advances the mode. */
 /* func_801EEE20 */
-MATCH void BMagic_ApplyBurnDamage(void) {
+MATCH static void BMagic_ApplyBurnDamage(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 + 1;
@@ -70,7 +74,7 @@ MATCH void BMagic_ApplyBurnDamage(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEF6C */
-MATCH void BMagic_UpdateBurnSprites(void) {
+MATCH static void BMagic_UpdateBurnSprites(void) {
     SYS_DISPATCH_BYTE(g_BMagicUpdateBurnSpritesRoutines, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_DrawBurnSprites);
@@ -78,7 +82,7 @@ MATCH void BMagic_UpdateBurnSprites(void) {
 }
 
 /* func_801EEFF4 */
-MATCH void BMagic_BurnFlameStart(void) {
+MATCH static void BMagic_BurnFlameStart(void) {
     PartyMember* src;
     PartyMember* dst;
     s32          z;
@@ -99,7 +103,7 @@ MATCH void BMagic_BurnFlameStart(void) {
     }
 }
 
-MATCH void func_801EF0A4(void) {
+MATCH static void func_801EF0A4(void) {
     PartyMember* work;
     s32          sum;
 
@@ -130,7 +134,7 @@ MATCH void func_801EF108(void) {
 }
 
 /* Draws the flame's ring of 32 textured quads around the effect cell, its texture row scrolling with the frame count. */
-MATCH void BMagic_DrawBurnSprites(void) {
+MATCH static void BMagic_DrawBurnSprites(void) {
     POLY_GT4* prim;
     long      depth;
     long      flag;
@@ -191,7 +195,7 @@ MATCH void BMagic_DrawBurnSprites(void) {
 #define DARK_RING_SHADE g_ScratchPad.cells.halves[5]
 
 /* A ring of 32 subtractive quads from radius 128 to 192 that darkens toward its inner edge by six times the effect counter (byte 0x09), then the draw mode back to plain blending. */
-MATCH void BMagic_DrawBurnFlameQuads(void) {
+MATCH static void BMagic_DrawBurnFlameQuads(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -228,7 +232,7 @@ MATCH void BMagic_DrawBurnFlameQuads(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-MATCH void BMagic_DrawBurnFlameTris(void) {
+MATCH static void BMagic_DrawBurnFlameTris(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
