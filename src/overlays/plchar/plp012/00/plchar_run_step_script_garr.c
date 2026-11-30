@@ -30,10 +30,12 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 #include "overlays/plchar/shared/PlChar_ProbeFacingFollower.h"
 
-MATCH void func_801CFCF8(void) {
+/* func_801CFCF8 */
+MATCH void PlChar_RunCharacterRouteMode(void) {
     D_801CFDC0[SELF(Actor)->unk_2C]();
 }
 
-MATCH void func_801CFD3C(void) {
+/* func_801CFD3C */
+MATCH void PlChar_RunCharacterMode(void) {
     D_801CFDCC[SELF(Actor)->unk_2C]();
 }

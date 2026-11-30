@@ -57,7 +57,7 @@ MATCH void func_801F78D8(void) {
 
 MATCH void func_801F78E0(void) {
     SYS_DISPATCH_BYTE(D_801F9758, (s8)g_ScenarioState.state_04);
-    func_801F8EF0();
+    Scene_EndingDrawTopBar();
 }
 
 MATCH void func_801F7924(void) {
@@ -280,7 +280,7 @@ MATCH void func_801F7FF0(void) {
 
 MATCH void func_801F8088(void) {
     SYS_DISPATCH_BYTE(D_801F9798, (s8)g_ScenarioState.state_04);
-    func_801F8EF0();
+    Scene_EndingDrawTopBar();
 }
 
 /* func_801F80CC */
@@ -307,7 +307,8 @@ MATCH void Scene_WaitEndingXA(void) {
     }
 }
 
-MATCH void func_801F8170(void) {
+/* func_801F8170 */
+MATCH void Scene_EndingRollRun(void) {
     s8* stage;
 
     if (g_SysThreads[2].state == 0) {
@@ -497,7 +498,8 @@ MATCH void func_801F8710(void) {
     func_801F8FAC(0xE0, 0xBE, 0x80, 1);
 }
 
-MATCH void func_801F87D0(void) {
+/* func_801F87D0 */
+MATCH void Scene_EndingStartFrontend(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         if (g_ScenarioState.step == 0) {
             g_ScenarioState.state_04 += 1;
@@ -508,7 +510,8 @@ MATCH void func_801F87D0(void) {
     }
 }
 
-MATCH void func_801F8844(void) {
+/* func_801F8844 */
+MATCH void Scene_EndingOpenSaveMenu(void) {
     D_80146873               = 0;
     g_ScenarioState.state_04 = 0;
     SYS_ThreadReplace(Scene_RunSaveMenu);
@@ -632,7 +635,8 @@ MATCH void func_801F8B10(s32 scale, s32 shade) {
     PopMatrix();
 }
 
-MATCH void func_801F8EF0(void) {
+/* func_801F8EF0 */
+MATCH void Scene_EndingDrawTopBar(void) {
     TILE* prim;
     s16   width;
     s16   height;

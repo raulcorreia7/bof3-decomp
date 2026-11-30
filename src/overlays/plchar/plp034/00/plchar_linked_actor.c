@@ -20,7 +20,8 @@ MATCH s32 func_801CF940(s16 x, s16 y) {
 /* func_801CFB4C */
 #include "overlays/plchar/shared/PlChar_SpawnLinkedActor.h"
 
-MATCH void func_801CFC38(void) {
+/* func_801CFC38 */
+MATCH void PlChar_RunFacingTurnSubMode(void) {
     SYS_DISPATCH_TASK(D_801D0334, 3, g_Self);
 }
 

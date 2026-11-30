@@ -24,7 +24,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 /* func_801D0354 */
 #include "overlays/plchar/shared/PlChar_SpawnLinkedActor.h"
 
-MATCH void func_801D0440(void) {
+/* func_801D0440 */
+MATCH void PlChar_RunFacingTurnSubMode(void) {
     SYS_DISPATCH_TASK(D_801D0AA8, 3, g_Self);
 }
 

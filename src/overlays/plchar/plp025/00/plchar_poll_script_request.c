@@ -32,10 +32,12 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/plchar/shared/PlChar_PollScriptRequest.h"
 
-MATCH void func_801CFF20(void) {
+/* func_801CFF20 */
+MATCH void PlChar_RunCharacterRouteMode(void) {
     D_801CFFEC[SELF(Actor)->unk_2C]();
 }
 
-MATCH void func_801CFF64(void) {
+/* func_801CFF64 */
+MATCH void PlChar_RunCharacterMode(void) {
     D_801CFFF8[SELF(Actor)->unk_2C]();
 }
