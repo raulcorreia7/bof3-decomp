@@ -70,7 +70,7 @@ MATCH void Scene_MomoTowerPart1Run(void) {
                 break;
             }
             UI_ModeSet(5);
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             SND_SEPlay(0x20C);
             g_ScenarioState.step = 7;
             break;

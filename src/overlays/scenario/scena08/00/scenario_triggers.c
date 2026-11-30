@@ -49,7 +49,7 @@ MATCH void func_801FC21C(void) {
         case 13:
             if (SND_XAIsIdle() != 0) {
                 SND_BGMResume(g_SndBGMId);
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 14;
             }
@@ -101,7 +101,7 @@ MATCH void func_801FC45C(void) {
             break;
         case 2:
             if (g_GameStateIndex != 2) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 SND_BGMStart(0xC, 100, 0x20);
                 UI_ModeSet(1);
                 g_ScenarioState.step = 3;
@@ -152,7 +152,7 @@ MATCH void func_801FC45C(void) {
         case 8:
             if (!WINDOW_EFFECT_BUSY() && g_GameStateIndex != 5) {
                 UI_ModeSet(1);
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 g_ScriptVars[0] = 0;
                 Game_ClearScriptActive();
                 g_ScenarioState.state_04 = 0;

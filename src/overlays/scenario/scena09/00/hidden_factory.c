@@ -153,7 +153,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
                 g_ScriptVars[3] = 0;
                 g_ScriptVars[0] = 1;
                 UI_ModeSet(5);
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 0x23;
             }
             break;
@@ -166,7 +166,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             break;
         case 36:
             if (g_ScriptVars[0] == 2) {
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScriptVars[0]      = 0;
                 g_ScenarioState.step = 0x25;
                 Game_RequestAreaChange(0x75, 0x560000, 0x2B0000, 0x89);
@@ -217,7 +217,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
                 g_ScriptVars[3] = 0;
                 g_ScriptVars[0] = 1;
                 UI_ModeSet(5);
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 0x2D;
             }
             break;
@@ -281,7 +281,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             break;
         case 55:
             UI_ModeSet(5);
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x38;
             break;
         case 56:
@@ -346,7 +346,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             break;
         case 104:
             UI_ModeSet(0xE);
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x69;
             break;
         case 105:

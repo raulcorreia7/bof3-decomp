@@ -292,11 +292,11 @@ MATCH void func_801F8050(void) {
                 }
                 break;
             case 2:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 g_GameFlags ^= 7;
                 break;
             case 5:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
             case 4:
                 g_ScenarioState.step     = 3;
@@ -337,7 +337,7 @@ MATCH void func_801F8050(void) {
                 SCRIPT_VARS_CLEAR_ALL();
                 g_ScenarioState.timer_06 = 0;
                 SND_SeqStop(0, 0);
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
         }
     }
@@ -355,7 +355,7 @@ MATCH void func_801F8050(void) {
         switch (g_ScriptVars[2]) {
             case 0:
                 if (!SYS_TestFlag(g_SceneFlags, 1)) {
-                    g_AreaDrawFlags          = 0x1F;
+                    g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
                     g_ScenarioState.state_04 = 2;
                 }
                 break;
@@ -375,7 +375,7 @@ MATCH void func_801F8050(void) {
                 }
                 break;
             case 8:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
         }
     }
@@ -384,7 +384,7 @@ MATCH void func_801F8050(void) {
             u8* script_phase = &g_ScriptVars[2];
 
             if (*script_phase == 1) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             }
             if (SYS_TestFlag(g_SceneFlags, 0x3C) && !SYS_TestFlag(g_SceneFlags, 0x3E) && g_GameCellType == 1) {
                 g_AreaDrawFlags = 0;

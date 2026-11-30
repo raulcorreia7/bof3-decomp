@@ -231,7 +231,7 @@ MATCH void func_801FC2D0(void) {
                 g_AreaScrollTargetX = 0x258000;
                 g_AreaScrollTargetY = 0x410000;
                 Area_InitMapRenderer();
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 29;
                 g_ScriptVars[0]++;
             }
@@ -246,7 +246,7 @@ MATCH void func_801FC2D0(void) {
             break;
         case 30:
             if (g_GameStateIndex != 2) {
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 31;
                 g_ScriptVars[0]++;
             }

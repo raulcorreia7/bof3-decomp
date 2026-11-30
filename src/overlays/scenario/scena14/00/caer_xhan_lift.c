@@ -76,7 +76,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
                 g_SpawnedActors[D_801FC4C0].type         = 0x8D;
             }
             func_801F924C();
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(1);
             g_ScenarioState.step = 0x10;
             break;
@@ -136,7 +136,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
                 break;
             }
             UI_ModeSet(1);
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             SND_BGMRequest(0x8C);
             g_ScenarioState.step = 0x18;
             break;

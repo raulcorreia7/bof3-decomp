@@ -1505,7 +1505,7 @@ MATCH void Fairy_RestoreWordPhraseBgm(void) {
             goto loop_2;
         }
         SND_BGMPlay(g_Commu02SavedBgm, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-        g_AreaDrawFlags = 0x1F;
+        g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
         UI_ModeSet(1U);
         D_801F294D += 1;
         return;

@@ -97,7 +97,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(5);
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 2;
             }
             break;
@@ -189,7 +189,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             }
             break;
         case 13:
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             Game_ClearScriptActive();
             g_ScriptVars[0]          = 0;
             g_ScenarioState.step     = 0;

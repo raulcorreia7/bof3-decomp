@@ -428,7 +428,7 @@ MATCH void func_801F84B8(void) {
             break;
         case 4:
             if (g_GameStateIndex == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(1);
                 g_ScenarioState.step = 5;
             }
@@ -543,7 +543,7 @@ MATCH void func_801F873C(void) {
             break;
         case 11:
             if (g_SysThreads[2].state == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(0xB);
                 g_GameFlags &= 0xFFF7;
                 Game_ClearScriptActive();
@@ -661,7 +661,7 @@ MATCH void func_801F8DFC(void) {
                 UI_MessageStartArea(MSG_SCENA13_025);
                 *state = GAME_REQUEST_MESSAGE;
                 UI_ModeSet(1);
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_AreaCameraAngle.vx = -0x344;
                 g_AreaCameraAngle.vz = 0x3A2;
                 D_801FBFEC           = func_8019601C();

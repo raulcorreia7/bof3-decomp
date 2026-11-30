@@ -17,7 +17,7 @@ MATCH void Scene_ManorRoofRun(void) {
         case 1:
             if (g_ScriptVars[0] == 1) {
                 UI_ModeSet(UI_MODE_FADE_IN);
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 2;
             }
             break;

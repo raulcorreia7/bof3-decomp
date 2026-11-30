@@ -48,7 +48,7 @@ MATCH void Scene_FairyVillageDolphinRun(void) {
             break;
         case 5:
             if (g_SysThreads[2].state == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 6;
             }

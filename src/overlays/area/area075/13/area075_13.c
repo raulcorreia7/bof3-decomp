@@ -280,7 +280,7 @@ MATCH void func_801F37EC(void) {
             break;
         case 3:
             if (!g_SysThreads[2].state) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(1);
                 g_SceneEventStep = 4;
             }
@@ -427,7 +427,7 @@ MATCH void func_801F37EC(void) {
             break;
         case 35:
             if (!g_SysThreads[2].state) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(1);
                 g_ScriptVars[0] = 1;
                 Game_ClearScriptActive();

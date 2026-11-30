@@ -59,7 +59,7 @@ MATCH void func_801F9F18(void) {
         case 6:
             if (--g_ScenarioState.timer_06 == 0) {
                 UI_ModeSet(1);
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_AreaCameraAngle.vx = -0x1CE;
                 g_AreaCameraOffsetZ  = -0x780;
                 D_801FBFEC           = func_8019601C();
@@ -123,7 +123,7 @@ MATCH void func_801F9F18(void) {
         case 13:
             if (g_SysThreads[2].state == 0) {
                 UI_ModeSet(1);
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 14;
             }
             break;
@@ -176,7 +176,7 @@ MATCH void func_801F9F18(void) {
             break;
         case 27:
             if (g_SysThreads[2].state == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA13_042, 28);
             }
             break;

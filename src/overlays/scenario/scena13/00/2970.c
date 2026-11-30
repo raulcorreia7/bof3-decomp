@@ -109,7 +109,7 @@ MATCH void func_801F9570(void) {
             break;
         case 30:
             if (g_GameStateIndex == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(1);
                 g_ScenarioState.step = 31;
             }

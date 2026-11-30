@@ -34,7 +34,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
     if (g_GameAreaId == AREA_ID_MCNEIL) {
         if (!SYS_TestFlag(g_SceneFlags, 0x37)) {
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
         }
         if (SYS_TestFlag(g_SceneFlags, 0x19)) {
             SYS_SetFlag(g_SceneFlags, 3);
@@ -71,7 +71,7 @@ MATCH void Scene_ModeEnterArea(void) {
             case 3:
                 break;
             case 5:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
             case 4:
                 g_ScenarioState.step     = 3;
@@ -80,7 +80,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
             case 6:
                 if (!SYS_TestFlag(g_SceneFlags, 0x19)) {
-                    g_AreaDrawFlags          = 0x1F;
+                    g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
                     g_ScriptVars[0]          = 0;
                     g_ScriptVars[1]          = 0;
                     g_ScriptVars[3]          = 0;
@@ -116,7 +116,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 }
                 break;
             case 1:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
         }
     }
@@ -180,7 +180,7 @@ MATCH void Scene_ModeEnterArea(void) {
             case 1:
                 break;
             case 2:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
             case 3:
                 break;

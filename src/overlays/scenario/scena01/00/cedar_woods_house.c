@@ -438,7 +438,7 @@ MATCH void Scene_CedarWoodsHousePart3Run(void) {
             Game_RequestAreaChange(AREA_ID_MCNEIL_BEFORE_NUE, TO_COORD(2), TO_COORD(0x14), AREA_ENTRY_MAP_LOADING);
             break;
         case 1:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 2;
             break;
         case 2:
@@ -572,7 +572,7 @@ MATCH void Scene_CedarWoodsHousePart4Run(void) {
         case 2:
             if (g_ScriptVars[0] == 2) {
                 UI_ModeSet(UI_MODE_LONG_FADE_IN);
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 3;
             }
             break;

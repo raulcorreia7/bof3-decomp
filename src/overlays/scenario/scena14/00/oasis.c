@@ -40,7 +40,7 @@ MATCH void Scene_OasisRun(void) {
                 break;
             }
             UI_ModeSet(1);
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 4;
             g_ScriptVars[0]++;
             break;
@@ -107,7 +107,7 @@ MATCH void Scene_OasisRun(void) {
             if (g_GameStateIndex != 0) {
                 break;
             }
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(1);
             g_ScenarioState.step = 12;
             break;

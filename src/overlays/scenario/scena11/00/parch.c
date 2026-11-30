@@ -41,7 +41,7 @@ MATCH void Scene_ParchPart1Run(void) {
             Game_RequestAreaChange(0x82, 0x290000, 0x540000, 0x82);
             break;
         case 6:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 7;
             break;
         case 7:
@@ -81,7 +81,7 @@ MATCH void Scene_ParchPart1Run(void) {
             Game_RequestAreaChange(0x82, 0x290000, 0x540000, 0x82);
             break;
         case 13:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0xE;
             break;
         case 14:
@@ -111,7 +111,7 @@ MATCH void Scene_ParchPart1Run(void) {
             }
             break;
         case 30:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x1F;
             break;
         case 31:
@@ -154,7 +154,7 @@ MATCH void Scene_ParchPart1Run(void) {
             g_ScenarioState.state_04 = 0;
             break;
         case 40:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x29;
             break;
         case 41:

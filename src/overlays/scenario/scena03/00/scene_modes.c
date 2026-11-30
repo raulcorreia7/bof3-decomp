@@ -424,7 +424,7 @@ MATCH void func_801F8DE4(void) {
 /* func_801F8E00 */
 MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER && !SYS_TestFlag(g_SceneFlags, 0x15)) {
-        g_AreaDrawFlags = 0x1F;
+        g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     }
     if (g_GameAreaId == AREA_ID_WYNDIA_UPPER) {
         Area_CellSetCode(0xC, 0x1C, 0);
@@ -456,7 +456,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_AreaCameraAngle.vx = -0x2EC;
             g_AreaCameraAngle.vz = 0x376;
             Area_ScrollStartRoute(2);
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
         }
     }
     if (g_GameAreaId == AREA_ID_GENMEL) {
@@ -497,7 +497,7 @@ MATCH void Scene_ModeEnterArea(void) {
     }
     if (g_GameAreaId == AREA_ID_MOUNT_BOUMORE_FIRST && !SYS_TestFlag(g_SceneFlags, 0x1B)) {
         if (g_GameCellType == 2) {
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
         }
         if (g_GameCellType == 3) {
             Game_SetScriptActive();

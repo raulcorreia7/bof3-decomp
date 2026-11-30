@@ -71,7 +71,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
             break;
         case 17:
             if (g_ScriptVars[0] == 0x1B) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(0x10);
                 g_ScenarioState.step = 0x12;
                 func_801BFE34(0x1C0000, 0x5B0000, 0xC);
@@ -228,7 +228,7 @@ MATCH void Scene_BalioSunderPart3Run(void) {
             break;
         case 11:
             UI_ModeSet(5);
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0xC;
             break;
         case 12:

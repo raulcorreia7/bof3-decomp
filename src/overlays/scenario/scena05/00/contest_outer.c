@@ -306,7 +306,7 @@ MATCH void Scene_ContestOuterPart5Run(void) {
             break;
         case 5:
             g_ScenarioState.step = 6;
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             break;
         case 6:
             if (g_ScriptVars[0] == 0x28) {

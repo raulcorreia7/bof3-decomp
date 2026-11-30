@@ -88,7 +88,7 @@ MATCH void Scene_ModeEnterArea(void) {
             SCRIPT_VARS_CLEAR_ALL();
         }
         if (SYS_TestFlag(g_SceneFlags, 0xE) && !SYS_TestFlag(g_SceneFlags, 0x11)) {
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             func_801FCD38();
         }
     }
@@ -107,7 +107,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
             case 1:
                 if (!SYS_TestFlag(g_SceneFlags, 0x1F)) {
-                    g_AreaDrawFlags = 0x1F;
+                    g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                     Game_ClearScriptActive();
                     g_ScriptVars[0]          = 0;
                     g_ScriptVars[1]          = 0;
@@ -141,7 +141,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 }
                 break;
             case 2:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
             case 3:
                 break;
@@ -156,7 +156,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
             case 1:
                 if (!SYS_TestFlag(g_SceneFlags, 0xF)) {
-                    g_AreaDrawFlags = 0x1F;
+                    g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 }
                 break;
             case 2:

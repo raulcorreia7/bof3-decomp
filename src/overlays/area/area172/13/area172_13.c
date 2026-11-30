@@ -247,7 +247,7 @@ MATCH void Area_TeepoBurstFlash(void) {
     scratch->vel.x  = 256;
     scratch->vel.y  = 256;
     check->header.mode++;
-    g_AreaDrawFlags = 0x1F;
+    g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
 }
 
 /* func_801F34D8 */

@@ -142,7 +142,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 }
                 break;
             case 1:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
             case 2:
                 g_AreaDrawFlags = 0;
@@ -163,7 +163,7 @@ MATCH void Scene_ModeEnterArea(void) {
             case 0:
                 break;
             case 1:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
         }
     }
@@ -176,11 +176,11 @@ MATCH void Scene_ModeEnterArea(void) {
                 g_AreaCameraRefreshCount = 2;
                 break;
             case 2:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 g_GameFlags |= 0x16;
                 break;
             case 3:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
         }
     }
@@ -193,7 +193,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 g_GameFlags |= 0x16;
                 break;
             case 2:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
         }
     }

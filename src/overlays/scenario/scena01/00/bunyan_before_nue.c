@@ -54,7 +54,7 @@ MATCH void Scene_BunyanBeforeNuePart1Run(void) {
             break;
         case 11:
             if (g_ScriptVars[0] == 3) {
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 0xC;
             }
             break;

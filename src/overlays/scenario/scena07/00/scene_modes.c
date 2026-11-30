@@ -1141,7 +1141,7 @@ MATCH void func_801FAA70(void) {
                 g_AreaScrollTargetX = 0x2D8000;
                 g_AreaScrollTargetY = 0x5D0000;
                 Area_InitMapRenderer();
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 *step           = 2;
             }
             break;
@@ -1211,7 +1211,7 @@ MATCH void func_801FABD8(void) {
             break;
         case 6:
             if (g_SysThreads[2].state == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(1);
                 g_ScenarioState.step = 7;
             }
@@ -1315,7 +1315,7 @@ MATCH void func_801FABD8(void) {
         case 17:
             if (g_ScriptVars[0] == 0x12) {
                 UI_ModeSet(1);
-                g_AreaDrawFlags          = 0x1F;
+                g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
                 g_AreaCameraAngle.vx     = -0x2AA;
                 g_AreaCameraAngle.vz     = ANGLE_45;
                 g_AreaCameraRefreshCount = 2;
