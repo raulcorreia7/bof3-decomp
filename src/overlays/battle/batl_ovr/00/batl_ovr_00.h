@@ -9,10 +9,10 @@ extern u16      D_801463B0;
 extern void     func_801EF180(s32 shade);
 extern void     func_801EF3B4(s32 shade);
 extern void     func_801EF47C(s32 x);
-extern Callback D_801EF5F8[];
+extern Callback g_BattleGameOverStepRoutines[];
 
 /* The party's start screen positions: one 24-byte row per party size, three (x, y) s32 pairs
  * copied to each member's unk_2E and unk_30. */
-extern s32 D_801EF60C[3][3][2];
+extern s32 g_BattleGameOverPartyPositions[3][3][2];
 
 #endif

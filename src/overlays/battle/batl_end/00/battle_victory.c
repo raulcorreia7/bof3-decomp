@@ -1,19 +1,21 @@
 /* The victory screen: the experience and zenny split, the item drops and the step to the level-up panel. */
 #include "batl_end_00.h"
 
-MATCH void func_801EEC60(void) {
+/* func_801EEC60 */
+MATCH void Battle_DispatchVictoryStep(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
-    SYS_DISPATCH_INDEX(D_801F0C98, index);
+    SYS_DISPATCH_INDEX(g_BattleVictoryStepRoutines, index);
 }
 
 /* func_801EEC94 */
 MATCH void Battle_DispatchUIMode(void) {
-    D_801F0CA4[g_Battle.ui_mode]();
+    g_BattleVictoryStep0ModeRoutines[g_Battle.ui_mode]();
 }
 
-MATCH void func_801EECD0(void) {
+/* func_801EECD0 */
+MATCH void Battle_VictoryStep0Mode0(void) {
     u32* pool = &g_Battle.outcome.reward_exp;
     u8   count;
 
@@ -43,7 +45,8 @@ MATCH u8 func_801EEDA8(void) {
     return count;
 }
 
-MATCH void func_801EEE4C(void) {
+/* func_801EEE4C */
+MATCH void Battle_VictoryStep0Mode1(void) {
     UI_PanelOpenTask(1, 4);
 
     g_UIPanelTasks[1].mode   = 4;
@@ -72,7 +75,8 @@ MATCH void Battle_AdvanceUIModeOnPress(void) {
 
 /* Adds the battle's reward experience a step at a time; a held input pays the rest
  * at once, and either branch clears the amount and advances the UI state. */
-MATCH void func_801EEF14(void) {
+/* func_801EEF14 */
+MATCH void Battle_VictoryStep0Mode3(void) {
     if (g_PadStates[0].held != 0 && EMI_IsReady()) {
         Battle_GivePartyExp(g_Battle.outcome.reward_exp);
         g_Battle.outcome.reward_exp = 0;
@@ -96,8 +100,9 @@ MATCH void Battle_WaitVictoryLoad(void) {
     }
 }
 
-MATCH void func_801EF018(void) {
-    D_801F0CB8[g_Battle.ui_mode]();
+/* func_801EF018 */
+MATCH void Battle_DispatchVictoryStep1Mode(void) {
+    g_BattleVictoryStep1ModeRoutines[g_Battle.ui_mode]();
 }
 
 /* Steps g_Battle.selection over the party members, asking Battle_GetLevelUpGain about each member's id. On
@@ -173,8 +178,9 @@ MATCH void Battle_OpenLevelUpPanel(void) {
     g_Battle.ui_mode         = step - 1;
 }
 
-MATCH void func_801EF30C(void) {
-    D_801F0CC0[g_Battle.ui_mode]();
+/* func_801EF30C */
+MATCH void Battle_DispatchVictoryStep2Mode(void) {
+    g_BattleVictoryStep2ModeRoutines[g_Battle.ui_mode]();
 }
 
 /* Ends the battle on the victory screen: applies each member's level-ups, pays out the reward zenny
@@ -257,7 +263,8 @@ MATCH s32 Battle_HasMidasStone(void) {
     return 0;
 }
 
-MATCH void func_801EF77C(void) {
+/* func_801EF77C */
+MATCH void Battle_VictoryStep2Mode1(void) {
     if (g_PadStates[0].held != 0) {
         g_Battle.selection = 0;
         g_Battle.ui_mode += 1;

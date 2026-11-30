@@ -279,7 +279,7 @@ MATCH void Battle_DrawVictoryZenny(void) {
     func_801D8270(0x6E, 0x28);
     TEXT_Format(D_80149118, D_801EEC4C, g_Zenny);
     UI_TextDrawAscii(126, 42, 0, D_80149118);
-    UI_TextDraw(182, 42, 0, TEXT_LENGTH_MAX, D_801F0CD0);
+    UI_TextDraw(182, 42, 0, TEXT_LENGTH_MAX, g_BattleZennyUnitText);
 }
 
 MATCH void func_801F0A74(s16 x, s16 y, u8 clut, u8 category, u8 item, u8 amount, u8 shade) {
@@ -291,7 +291,7 @@ MATCH void func_801F0A74(s16 x, s16 y, u8 clut, u8 category, u8 item, u8 amount,
     if (amount == 0) {
         return;
     }
-    UI_IconDraw((u16)x, (u16)(y + 2), D_801F0CD4[Item_GetIcon(category, item) & BYTE_MASK], shade);
+    UI_IconDraw((u16)x, (u16)(y + 2), g_BattleItemIconTextures[Item_GetIcon(category, item) & BYTE_MASK], shade);
     record = Item_GetRecord(category, item);
     UI_TextDraw(x + 10, y, clut, Game_ReadCommand(record) & BYTE_MASK, record);
     if (amount < 2) {
