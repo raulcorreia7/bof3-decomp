@@ -263,13 +263,13 @@ MATCH static void func_801F78B0(void) {
     Coord               y = {SELF(Actor)->pos.y.fixed};
 
     SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(x.fixed, y.fixed));
-    buffer                   = &SCENA07_WORK->burst_buffer;
+    buffer                   = &SCENE_SPHERE_WORK->burst_buffer;
     D_801FDFC0               = buffer;
     buffer->pos.vx           = SELF(Actor)->pos.x.fixed;
     buffer->pos.vy           = SELF(Actor)->pos.y.fixed;
     buffer->pos.vz           = SELF(Actor)->pos.z.fixed + TO_COORD(0x200);
     buffer->angle            = 0;
-    func_801F90F4(&SCENA07_WORK->burst_buffer);
+    func_801F90F4(&SCENE_SPHERE_WORK->burst_buffer);
     SELF(Actor)->vel.x = 0x28;
     SELF(Actor)->header.step++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
@@ -333,13 +333,13 @@ MATCH static void func_801F7BE0(void) {
 
         SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(x.fixed, y.fixed));
     }
-    buffer         = &SCENA07_WORK->burst_buffer;
+    buffer         = &SCENE_SPHERE_WORK->burst_buffer;
     buffer->pos.vx = SELF(Actor)->pos.x.fixed;
     D_801FDFC0     = buffer;
     buffer->pos.vy = SELF(Actor)->pos.y.fixed;
     buffer->pos.vz = SELF(Actor)->pos.z.fixed + TO_COORD(0x200);
     buffer->angle  = ANGLE_180;
-    func_801F90F4(&SCENA07_WORK->burst_buffer);
+    func_801F90F4(&SCENE_SPHERE_WORK->burst_buffer);
     SELF(Actor)->vel.x = 0x28;
     SELF(Actor)->header.step++;
 }
@@ -445,7 +445,7 @@ MATCH void Scene_RunActorEvent(void) {
     FallingSpark* spark;
     u8            i;
 
-    spark = SCENA07_WORK->sparks;
+    spark = SCENE_SPHERE_WORK->sparks;
     i     = 0;
     do {
         spark->header.active = 0;
@@ -461,7 +461,7 @@ MATCH static FallingSpark* Scene_SparkFindFree(void) {
     FallingSpark* spark;
     u8            i;
 
-    spark = SCENA07_WORK->sparks;
+    spark = SCENE_SPHERE_WORK->sparks;
     for (i = 0; i < 8; i++) {
         if (spark->header.active == 0) {
             return spark;
@@ -504,7 +504,7 @@ MATCH static u8 Scene_SparksRun(void) {
     active = 0;
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Camera_SetMatrix(&matrix);
-    spark = SCENA07_WORK->sparks;
+    spark = SCENE_SPHERE_WORK->sparks;
     i     = 0;
     do {
         if (spark->header.active != 0) {
@@ -819,7 +819,7 @@ MATCH static void Scene_EffectRowsClear(void) {
     s32 index;
     s8* effect;
 
-    effect = (s8*)SCENA07_WORK->effects;
+    effect = (s8*)SCENE_SPHERE_WORK->effects;
     index  = 0;
     do {
         *effect = 0;
@@ -833,7 +833,7 @@ MATCH static u8* Scene_EffectRowFindFree(void) {
     u8* effect;
     u8  i;
 
-    effect = (u8*)SCENA07_WORK->effects;
+    effect = (u8*)SCENE_SPHERE_WORK->effects;
     for (i = 0; i < 64; i++) {
         if (effect[0] == 0) {
             return effect;
@@ -881,7 +881,7 @@ MATCH static u8 Scene_EffectRowsRun(void) {
     tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, tpage & HALF_MASK);
     Camera_SetMatrix(&matrix);
-    effect = SCENA07_WORK->effects;
+    effect = SCENE_SPHERE_WORK->effects;
     for (i = 0; i < 64; effect++, i++) {
         if (effect->active != 0) {
             if (func_801F9A80(effect) & BYTE_MASK) {
@@ -914,7 +914,7 @@ NON_MATCHING void func_801FA01C(void) {
     D_800E595C = 0;
     D_800E595E = 0;
     D_800E5960 = 0x1000;
-    vertex     = &SCENA07_WORK->vertices[1];
+    vertex     = &SCENE_SPHERE_WORK->vertices[1];
     angle      = 0;
     for (ring = 0; ring < 15; ring++) {
         angle += 0x80;
@@ -926,7 +926,7 @@ NON_MATCHING void func_801FA01C(void) {
         }
     }
     angle -= 0x80;
-    quad = (u16*)SCENA07_WORK->quads;
+    quad = (u16*)SCENE_SPHERE_WORK->quads;
     /* FAKE: the loop weight lifts the ring vertex pointer over the phase counter in the allocator (s5 above s6); pure C best 17 rows. */
     do {
         vertex->vx = 0;
@@ -974,9 +974,9 @@ NON_MATCHING void func_801FA01C(void) {
     D_800E81D8 = 0;
     D_800E81DC = 0x1000;
     D_800E81E0 = 0x1000;
-    VectorNormal(SCENA07_WORK->normal, SCENA07_WORK->normal);
-    shade  = SCENA07_WORK->shade;
-    vertex = SCENA07_WORK->vertices;
+    VectorNormal(SCENE_SPHERE_WORK->normal, SCENE_SPHERE_WORK->normal);
+    shade  = SCENE_SPHERE_WORK->shade;
+    vertex = SCENE_SPHERE_WORK->vertices;
     for (col = 0; col < 482; col++) {
         dot = D_800E81D8 * vertex->vx + D_800E81DC * vertex->vy + D_800E81E0 * vertex->vz;
         if (dot <= 0) {
@@ -1009,9 +1009,9 @@ MATCH static void func_801FA38C(void) {
     s16*     depth;
 
     Camera_SetMatrix(&camera);
-    screen = SCENA07_WORK->screen;
-    vertex = &SCENA07_WORK->vertices[0].vx;
-    for (i = 0, depth = &SCENA07_WORK->vertices[0].vz; i < 482; i++) {
+    screen = SCENE_SPHERE_WORK->screen;
+    vertex = &SCENE_SPHERE_WORK->vertices[0].vx;
+    for (i = 0, depth = &SCENE_SPHERE_WORK->vertices[0].vz; i < 482; i++) {
         pos[0] = SELF(Actor)->pos.x.fixed + (vertex[0] << 5);
         pos[1] = SELF(Actor)->pos.y.fixed + (depth[-1] << 5);
         pos[2] = SELF(Actor)->pos.z.fixed + (depth[0] << 13) + TO_COORD(0x200);
@@ -1021,9 +1021,9 @@ MATCH static void func_801FA38C(void) {
         screen++;
     }
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
-    quad   = (u16*)SCENA07_WORK->quads;
-    shade  = SCENA07_WORK->shade;
-    screen = SCENA07_WORK->screen;
+    quad   = (u16*)SCENE_SPHERE_WORK->quads;
+    shade  = SCENE_SPHERE_WORK->shade;
+    screen = SCENE_SPHERE_WORK->screen;
     for (i = 0; i < 512; i++) {
         poly = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
