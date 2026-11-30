@@ -47,7 +47,7 @@ typedef enum ActorScriptStage {
     ACTOR_SCRIPT_STAGE_START_XA            = 0x89, /* args: [xa_id_u16]; SND_XAStartStream */
     ACTOR_SCRIPT_STAGE_SOUND_STUB          = 0x8A, /* args: [id_u16]; the empty sound stub func_80164020 */
     ACTOR_SCRIPT_STAGE_WAIT_XA_IDLE        = 0x8B, /* wait while the XA stream is not idle */
-    ACTOR_SCRIPT_STAGE_SPAWN_AT        = 0x8C, /* args: [flag]; Actor_SpawnAt claims a slot at the actor */
+    ACTOR_SCRIPT_STAGE_SPAWN_AT            = 0x8C, /* args: [flag]; Actor_SpawnAt claims a slot at the actor */
 } ActorScriptStage;
 
 /* Opcodes 0x90 to 0x9F of the actor script: spawn a helper actor. */

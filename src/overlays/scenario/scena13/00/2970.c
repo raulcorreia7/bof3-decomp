@@ -20,7 +20,7 @@ MATCH static void Scene_Mode4Run(void) {
             break;
         case 10:
             if (g_ScriptVars[0] == 0x10) {
-                D_801FBFEC = Actor_SpawnAt(4, 5, D_80181B28[g_Game.members[0].chr.character_id], g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, g_Game.members[0].pos.z.fixed);
+                D_801FBFEC           = Actor_SpawnAt(4, 5, D_80181B28[g_Game.members[0].chr.character_id], g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, g_Game.members[0].pos.z.fixed);
                 g_ScenarioState.step = 11;
             }
             break;
