@@ -274,58 +274,58 @@ MATCH static u8 Battle_PickEnemyTarget(u8 enemy_index) {
 
 /* func_801E2CA4 */
 MATCH static u8 Battle_PickLowestHPTarget(void) {
-    u8  result;
-    u16 best;
+    u8  best_slot;
+    u16 best_hp;
     u8  slot;
-    u16 value;
+    u16 hp;
 
-    result = 0u;
-    best   = 0xFFFFu;
+    best_slot = 0u;
+    best_hp   = 0xFFFFu;
     for (slot = 3u; slot < 11u; slot++) {
         if (Battle_SlotIsBlocked(slot) == 0u) {
-            value = ENEMY_COMBATANT(slot).hp;
-            if (value < best) {
-                best   = value;
-                result = slot;
+            hp = ENEMY_COMBATANT(slot).hp;
+            if (hp < best_hp) {
+                best_hp   = hp;
+                best_slot = slot;
             }
         }
     }
 
-    return result;
+    return best_slot;
 }
 
 MATCH static u8 Battle_PickFormationOrRandom(u8 slot_offset) {
-    u8 value;
+    u8 slot;
 
     if (g_Battle.living_enemy_count == 1u) {
-        value = Battle_PickFormationTarget();
+        slot = Battle_PickFormationTarget();
     } else {
-        value = Battle_PickRandomTarget((slot_offset + 3));
+        slot = Battle_PickRandomTarget((slot_offset + 3));
     }
 
-    return value;
+    return slot;
 }
 
 /* func_801E2D90 */
 MATCH static u8 Battle_PickWeakestPartySlot(u8 slot_offset) {
-    u8  result;
-    u16 best;
+    u8  best_slot;
+    u16 best_hp;
     u8  slot;
-    u16 value;
+    u16 hp;
 
-    result = 0u;
-    best   = 10000u;
+    best_slot = 0u;
+    best_hp   = 10000u;
     for (slot = 0u; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
         if (Battle_SlotIsBlocked(slot) == 0u) {
-            value = g_Game.members[slot].chr.hp;
-            if (value < best) {
-                best   = value;
-                result = slot;
+            hp = g_Game.members[slot].chr.hp;
+            if (hp < best_hp) {
+                best_hp   = hp;
+                best_slot = slot;
             }
         }
     }
 
-    return result;
+    return best_slot;
 }
 
 /* The battler counts the two weight tables are sized for. */
@@ -602,11 +602,11 @@ MATCH void Battle_EnemyRunIdle(void) {
 
 /* func_801E383C */
 MATCH void Battle_EnemyStartTargetFlash(void) {
-    u8 value;
+    u8 target;
 
     if (g_Battle.selection_latch != 0) {
-        value = g_BattleActorTurn->command.target;
-        if ((value == SELF(PartyMember)->slot) || (value & BATTLE_TARGET_ENEMY_SIDE)) {
+        target = g_BattleActorTurn->command.target;
+        if ((target == SELF(PartyMember)->slot) || (target & BATTLE_TARGET_ENEMY_SIDE)) {
             SELF(PartyMember)->fade.slot   = GFX_PaletteAllocFade(SELF(void), 0, 0, 0, 0);
             SELF(PartyMember)->header.step = 1;
         }

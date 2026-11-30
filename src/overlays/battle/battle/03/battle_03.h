@@ -702,11 +702,14 @@ u8                 Battle_CanBattlerAct(u32 battler_index);
 u32                Battle_ApplyDamage(u8 attacker_slot, u8 target_slot);
 /* func_801DCEF8 */
 void               Battle_SetPoisonDamage(u32 battler_index);
-void               func_801DD08C(void);
-void               func_801DD29C(void);
+/* func_801DD08C */
+void               Battle_CopyCharactersToMembers(void);
+/* func_801DD29C */
+void               Battle_QueueAttackCommands(void);
 void               func_801DD3CC(PartyMember* work);
 u8                 Battle_CanPartyReprisal(void);
-void               func_801DD800(void);
+/* func_801DD800 */
+void               Battle_UpdateBlink(void);
 /* func_801DD8AC */
 void               Battle_SaveMemberStats(u32 battler_index);
 void               Battle_SpawnActorEffects(void);

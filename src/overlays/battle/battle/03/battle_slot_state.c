@@ -39,38 +39,38 @@ MATCH void Battle_GetTurnCursor(u32 battler_index) {
 
 /* func_801DE0AC */
 MATCH s16 Battle_ScaleStat(s32 stat, s32 percent) {
-    s32 value;
+    s32 scaled;
 
-    value = (stat * percent) / PERCENT_FULL;
-    if (value >= 1000) {
-        value = 999;
+    scaled = (stat * percent) / PERCENT_FULL;
+    if (scaled >= 1000) {
+        scaled = 999;
     }
-    CLAMP_MIN(value, 0);
-    return value;
+    CLAMP_MIN(scaled, 0);
+    return scaled;
 }
 
 /* func_801DE0F8 */
 MATCH static s16 Battle_ScaleByPercent(s32 base, s32 percent) {
-    s32 value;
+    s32 scaled;
 
-    value = (base * percent) / PERCENT_FULL;
-    if (value >= 10000) {
-        value = 9999;
+    scaled = (base * percent) / PERCENT_FULL;
+    if (scaled >= 10000) {
+        scaled = 9999;
     }
-    CLAMP_MIN(value, 0);
-    return value;
+    CLAMP_MIN(scaled, 0);
+    return scaled;
 }
 
 /* func_801DE144 */
 MATCH s16 Battle_ScaleRate(s32 base, s32 percent) {
-    s32 value;
+    s32 scaled;
 
-    value = (base * percent) / PERCENT_FULL;
-    if (value >= 101) {
-        value = 100;
+    scaled = (base * percent) / PERCENT_FULL;
+    if (scaled >= 101) {
+        scaled = 100;
     }
-    CLAMP_MIN(value, 0);
-    return value;
+    CLAMP_MIN(scaled, 0);
+    return scaled;
 }
 
 MATCH void Battle_SetSlotPending(u32 slot) {

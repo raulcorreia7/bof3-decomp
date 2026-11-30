@@ -593,7 +593,8 @@ void        Menu_StartStep8(void);
 void        Menu_RunConfig(void);
 /* func_801DBF04 */
 extern void Menu_DrawEquipmentPanel(s16 x, s16 y, u8 record_index);
-extern void func_801DC150(s16 x, s16 y, u8 index, u8 flag);
+/* func_801DC150 */
+extern void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag);
 /* func_801DCDB8 */
 void        Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
 extern void Menu_DrawCommandRow(s16 x, s16 y, u8 row, u8 selected, s32 unused);

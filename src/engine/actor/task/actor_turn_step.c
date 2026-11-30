@@ -3,16 +3,16 @@
 
 MATCH s32 Actor_GetTurnStep(s32 target_facing) {
     s32 field;
-    s32 value;
+    s32 facing;
 
     field = SELF(Actor)->direction;
     target_facing &= BYTE_MASK;
-    value = field & BYTE_MASK;
+    facing = field & BYTE_MASK;
     if ((u32)field < target_facing) {
         field += 8;
-        value = field & BYTE_MASK;
+        facing = field & BYTE_MASK;
     }
-    if ((value >= target_facing + 1) && (target_facing + 4 >= value)) {
+    if ((facing >= target_facing + 1) && (target_facing + 4 >= facing)) {
         return -1;
     }
     return 1;

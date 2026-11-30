@@ -459,7 +459,7 @@ MATCH static void Scene_Mode6Run(void) {
             func_8019FA28(0xC7, TO_COORD(0xB6), TO_COORD_HALF(0x12), 7);
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
-            D_80143F49               = 0;
+            g_AreaScrollMode         = 0;
             D_80146258 &= 0xFFF7;
             func_801A78F8();
             break;

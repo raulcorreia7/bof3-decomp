@@ -28,13 +28,13 @@ MATCH void Battle_StartScreenFlash(void) {
 /* func_801E64B4 */
 MATCH void Battle_RaiseScreenFlash(void) {
     BattleEffect* slot;
-    s32           value;
+    s32           shade;
 
     g_AreaCameraOffsetZ -= D_801EC2E0->work[0];
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
-        value = D_801EC2E0->work[1];
-        Battle_DrawTile(0, 0, 11, ((value << 10) + (value << 5) + value) & HALF_MASK, 1);
+        shade = D_801EC2E0->work[1];
+        Battle_DrawTile(0, 0, 11, ((shade << 10) + (shade << 5) + shade) & HALF_MASK, 1);
     } else {
         Battle_DrawTile(0, 0, 11, (D_801EC2E0->work[1] << 10) & 0xFC00, 1);
     }
@@ -52,15 +52,15 @@ MATCH void Battle_RaiseScreenFlash(void) {
 /* func_801E65F8 */
 MATCH void Battle_LowerScreenFlash(void) {
     BattleEffect* slot;
-    s32           value;
+    s32           shade;
     u8            count;
 
     g_AreaCameraOffsetZ += D_801EC2E0->work[0];
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
         /* Replicates the slot's +0x10 cell into all three 5-bit color channels. */
-        value = D_801EC2E0->work[1];
-        Battle_DrawTile(0, 0, 11, ((value << 0xA) + (value << 5) + value) & HALF_MASK, 1);
+        shade = D_801EC2E0->work[1];
+        Battle_DrawTile(0, 0, 11, ((shade << 0xA) + (shade << 5) + shade) & HALF_MASK, 1);
     } else {
         /* Only the red channel of the scaled color is kept. */
         Battle_DrawTile(0, 0, 11, (D_801EC2E0->work[1] << 0xA) & 0xFC00, 1);
@@ -144,13 +144,13 @@ MATCH void Battle_StartScreenFade(void) {
 
 /* func_801E69C0 */
 MATCH void Battle_RaiseScreenFade(void) {
-    u8 value;
+    u8 shade;
     u8 next;
 
-    value                       = SELF(PartyMember)->arg.count;
-    D_1F800002                  = value;
-    D_1F800001                  = value;
-    g_ScratchPad.cells.bytes[0] = value;
+    shade                       = SELF(PartyMember)->arg.count;
+    D_1F800002                  = shade;
+    D_1F800001                  = shade;
+    g_ScratchPad.cells.bytes[0] = shade;
     Battle_DrawFadeTile(0, 0, 11);
     next                         = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = next;
@@ -162,16 +162,16 @@ MATCH void Battle_RaiseScreenFade(void) {
 /* func_801E6A54 */
 MATCH void Battle_HoldScreenFade(void) {
     volatile PartyMember* work;
-    u8                    value;
+    u8                    shade;
 
     ScratchPad* sp;
 
     work               = SELF(PartyMember);
-    value              = work->arg.count;
+    shade              = work->arg.count;
     sp                 = SPAD(0u);
-    sp->cells.bytes[2] = value;
-    sp->cells.bytes[1] = value;
-    sp->cells.bytes[0] = value;
+    sp->cells.bytes[2] = shade;
+    sp->cells.bytes[1] = shade;
+    sp->cells.bytes[0] = shade;
     Battle_DrawFadeTile(0, 0, 11);
 }
 

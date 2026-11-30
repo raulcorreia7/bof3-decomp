@@ -42,7 +42,8 @@ extern WorldMapMarker D_801F6AF8[6];
 #define AREA_HUD_MASK_TABLE D_801F6AF8
 
 /* sig-kept: the retail walk step tests the result unextended; the engine's s8 return adds an sll/sra. */
-s32 func_801A79A4(s32 handler_x, s32 handler_y);
+/* func_801A79A4 */
+s32 Area_TestStepHooks(s32 handler_x, s32 handler_y);
 
 /* The area CLUT: the first 32 entries of the palette mirror at GAME_PALETTE_MIRROR. */
 extern u16 D_800396C0[];

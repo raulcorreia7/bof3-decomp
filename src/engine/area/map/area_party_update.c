@@ -46,7 +46,7 @@ MATCH void func_8015A7E8(void) {
             }
         }
         if ((g_CurrentActor[0x74] & ACTOR_INTERACTION_PENDING) != 0) {
-            func_801A3A08();
+            Game_RunAreaAction();
             continue;
         }
         g_ActorModeHandlers[SELF(Actor)->header.mode]((u8*)((i & BYTE_MASK) * ACTOR_SIZE + (u32)base));

@@ -21,7 +21,7 @@ NON_MATCHING bool func_801B6674(void) {
             if (!(flags & AREA_LOAD_FLAG_NO_ACTOR_SCRIPT)) {
                 Actor_RequestRoute(SELF(Actor)->direction);
             }
-            func_801B690C();
+            Game_SetEntryFromWorldMapPoint();
             g_AreaWalkFlags &= ~AREA_WALK_TRANSITION;
             Game_RequestAreaChange(g_GameEntryAreaId, g_GameEntryPosX, g_GameEntryPosY, g_GameEntryFacing);
             return 1;

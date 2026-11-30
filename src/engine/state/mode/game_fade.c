@@ -71,7 +71,8 @@ MATCH void Game_FadeBlackUpdate(void) {
     }
 }
 
-MATCH void func_801A3A08(void) {
+/* func_801A3A08 */
+MATCH void Game_RunAreaAction(void) {
     Actor* actor;
     u16    mode;
 

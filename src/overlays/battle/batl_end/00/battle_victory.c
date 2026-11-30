@@ -1,7 +1,7 @@
 /* The victory screen: the experience and zenny split, the item drops and the step to the level-up panel. */
 #include "batl_end_00.h"
 
-static u8  func_801EEDA8(void);
+static u8  Battle_CountExpShareMembers(void);
 static s32 Battle_HasMidasStone(void);
 
 /* func_801EEC60 */
@@ -22,7 +22,7 @@ MATCH static void Battle_VictoryExpSplit(void) {
     u32* pool = &g_Battle.outcome.reward_exp;
     u8   count;
 
-    if (*pool != 0 && (count = func_801EEDA8()) != 0) {
+    if (*pool != 0 && (count = Battle_CountExpShareMembers()) != 0) {
         *pool = (*pool + count - 1) / count;
     } else {
         *pool = 0;
@@ -33,7 +33,8 @@ MATCH static void Battle_VictoryExpSplit(void) {
     g_Battle.ui_mode += 1;
 }
 
-MATCH static u8 func_801EEDA8(void) {
+/* func_801EEDA8 */
+MATCH static u8 Battle_CountExpShareMembers(void) {
     u8 count = 0;
     u8 slot;
 

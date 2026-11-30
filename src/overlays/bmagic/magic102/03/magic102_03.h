@@ -41,7 +41,7 @@ extern s16 D_801F0F50[8];
 #define MAP_BUNDLE_WIDTH                (AREA_MAP_BUNDLE->width)
 #define MAP_CELL_CORNER(row, col, k)    (((u8*)(MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE))[((col) + (row) * MAP_BUNDLE_WIDTH) * 4 + (k)])
 
-/* The command byte of a scene part word picks the cell record's callback (D_8017F668[command]). */
+/* The command byte of a scene part word picks the cell record's callback (g_AreaCellDrawHandlers[command]). */
 #define PART_COMMAND(word)              ((u8)((word) >> 24))
 #define PART_COMMAND_SET(word, command) (((word) & 0xFFFFFF) | ((command) << 24))
 

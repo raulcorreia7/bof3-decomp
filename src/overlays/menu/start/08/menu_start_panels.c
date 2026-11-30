@@ -324,7 +324,7 @@ MATCH void UI_PanelSlideLeft_801E99B4(void) {
 /* func_801E99F4 */
 MATCH void Menu_ExperiencePanel(void) {
     g_MenuExperienceStepHandlers[g_UIPanelCurrent->state]();
-    func_801DC150(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]], 0);
+    Menu_DrawExpWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]], 0);
 }
 
 /* func_801E9A70 */
@@ -351,7 +351,7 @@ MATCH void UI_PanelSlideRight_801E9AB0(void) {
 /* func_801E9AF0 */
 MATCH void Menu_ExperienceNextPanel(void) {
     g_MenuExperienceNextStepHandlers[g_UIPanelCurrent->state]();
-    func_801DC150(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]], 1);
+    Menu_DrawExpWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]], 1);
 }
 
 /* func_801E9B6C */

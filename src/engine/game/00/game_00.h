@@ -268,8 +268,10 @@ extern s16                 D_80143F16;  /* 0x80143F16; signed high halfword of t
 extern s16                 D_80143F1A;  /* 0x80143F1A */
 extern s16                 D_80143F2A;  /* integer half of g_EncounterOriginY */
 /* Scene step byte, countdown halfword and the slot index cached in the scratchpad byte at 0x1F800000. */
-extern u8                  D_80143F49;
-extern volatile u8         D_80143F4A;
+/* D_80143F49 */
+extern u8                  g_AreaScrollMode;
+/* D_80143F4A */
+extern volatile u8         g_AreaScrollStep;
 extern volatile u8         D_80143F4B; /* 0x80143F4B */
 extern s8                  D_80143F4E; /* 0x80143F4E */
 extern u8                  D_80143F51;
@@ -349,18 +351,22 @@ extern u8                  D_8018214C[];          /* 0x8018214C */
 extern u8                  s_ScriptCopyBlock[16]; /* 0x8018216C */
 /* D_8018217C */
 extern u8                  g_AreaScriptTests; /* 0x8018217C */
-extern ScriptVarOpCallback D_801821C0[];
+/* D_801821C0 */
+extern ScriptVarOpCallback g_ScriptFlowOperandHandlers[];
 extern u8                  D_8018E268[];
 extern char                D_80195858[]; /* 0x80195858 */
-extern char                D_80195860[]; /* 0x80195860 */
+/* D_80195860 */
+extern char                g_ActorValueDigitsFormat[]; /* 0x80195860 */
 /* D_80195ED4 */
 extern StepHandlers5       g_AreaActionStepHandlers; /* 0x80195ED4 */
-extern char                D_80195F0C[];             /* 0x80195F0C */
+/* D_80195F0C */
+extern char                g_AreaActionFindFormat[]; /* 0x80195F0C */
 /* D_80195F10 */
 extern StepHandlers5       g_AreaActionAltStepHandlers; /* 0x80195F10 */
 /* D_80195F44 */
 extern StepHandlers6       g_AreaActionFadeStepHandlers; /* 0x80195F44 */
-extern char                D_80195F90[];
+/* D_80195F90 */
+extern char                g_UIListCountFormat[];
 /* The format that prints an ability row's cost. */
 /* D_80195F98 */
 extern char                g_UIListAbilityRowFormat[]; /* 0x80195F98 */
@@ -503,10 +509,13 @@ void func_8015A7E8(void);
 void func_80164020();
 void func_80167910(void);
 
-void    func_80167E00(void);
+/* func_80167E00 */
+void    Area_AssignDrawLayers(void);
 void    func_801979D4(void);
-void    func_80198F1C(void);
-void    func_80199230(void);
+/* func_80198F1C */
+void    Game_CameraOrbitByPad(void);
+/* func_80199230 */
+void    Area_RunScenarioFrame(void);
 /* func_80199398 */
 void    Game_RunFieldFrame(void);
 void    func_801999F8(MenuPanelTask* task);
@@ -600,12 +609,15 @@ void    func_801A3080(Actor* actor, u8 facing);
 void    Game_FadeWhiteUpdate(void);
 /* func_801A386C */
 void    Game_FadeBlackUpdate(void);
-s8      func_801A79A4(s32 handler_x, s32 handler_y);
+/* func_801A79A4 */
+s8      Area_TestStepHooks(s32 handler_x, s32 handler_y);
 s32     func_801A8714(void);
-s8      func_801A8728(s32 entry_x, s32 entry_y);
+/* func_801A8728 */
+s8      Area_RunCellHook(s32 entry_x, s32 entry_y);
 /* func_801A8A98 */
 bool    Scene_TestReturnPoint(s32 candidate_x, s32 candidate_y);
-s8      func_801A8B84(s32 handler_x, s32 handler_y);
+/* func_801A8B84 */
+s8      Scene_RunReturnPointHook(s32 handler_x, s32 handler_y);
 /* func_801ABF30 */
 VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type);
 /* func_801AC33C */
@@ -669,9 +681,12 @@ void  Area_SearchGive(void);
 void  Area_SearchEnd(void);
 /* func_801B3BFC */
 void  Area_RunLadderStep(void);
-s32   func_801B4150(void);
-u8    func_801B4494(u8 wanted_code);
-u8    func_801B4D7C(u8 wanted_code);
+/* func_801B4150 */
+s32   Area_FindInteractTarget(void);
+/* func_801B4494 */
+u8    Area_TestCellCodeAhead(u8 wanted_code);
+/* func_801B4D7C */
+u8    Area_TestCellCodeAheadWide(u8 wanted_code);
 bool  func_801B544C(void);
 /* func_801B5C54 */
 void* Actor_FindExamineRecord(void);
@@ -1244,7 +1259,8 @@ static inline void AreaAction_Roll(s32 actor_slot) {
 
 s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags);
 
-void func_801B690C(void);
+/* func_801B690C */
+void Game_SetEntryFromWorldMapPoint(void);
 
 /* func_801BBCCC */
 void Area_FillWideWalkCells(s16 from_x, s16 from_y, s16 to_x, s16 to_y);

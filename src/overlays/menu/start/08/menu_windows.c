@@ -91,7 +91,8 @@ MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shad
 
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.h"
 
-MATCH void func_801DC150(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(g_MenuLabelEquip + 8, g_MenuLabelEquip + 12, g_MenuExperienceSprites)}
+/* func_801DC150 */
+MATCH void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(g_MenuLabelEquip + 8, g_MenuLabelEquip + 12, g_MenuExperienceSprites)}
 #include "overlays/menu/shared/Menu_DrawCursorFrame.h"
 
 /* Start-panel sprite atlas records: u, v, clut x, clut y (4-byte stride). */

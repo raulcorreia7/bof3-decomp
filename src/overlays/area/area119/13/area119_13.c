@@ -37,12 +37,12 @@ MATCH static void Area_HugeSlugShakeNudgeY(void) {
 /* func_801F2CE0 */
 MATCH static void Area_HugeSlugShakeHoldY(void) {
     Actor* work;
-    u8     value;
+    u8     timer;
 
     work        = SELF(Actor);
-    value       = work->timer;
-    work->timer = value + 0xFF;
-    if (value == 0) {
+    timer       = work->timer;
+    work->timer = timer + 0xFF;
+    if (timer == 0) {
         SELF(Actor)->header.mode = 3;
     }
 }
@@ -88,12 +88,12 @@ MATCH static void Area_HugeSlugShakeNudgeX(void) {
 /* func_801F2DC4 */
 MATCH static void Area_HugeSlugShakeHoldX(void) {
     Actor* work;
-    u8     value;
+    u8     timer;
 
     work        = SELF(Actor);
-    value       = work->timer;
-    work->timer = value + 0xFF;
-    if (value == 0) {
+    timer       = work->timer;
+    work->timer = timer + 0xFF;
+    if (timer == 0) {
         SELF(Actor)->header.mode = 6;
     }
 }

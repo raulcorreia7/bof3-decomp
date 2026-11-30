@@ -5,12 +5,12 @@
 MATCH u8* UI_MessageGetText(u32 resource_id) {
     u8*           base;
     volatile u32* entry;
-    u8*           ptr;
+    u8*           group;
     u16           offset;
 
     base   = (u8*)RESOURCE_TABLE_BASE;
     entry  = (volatile u32*)(base + (RESOURCE_ID_GROUP_WORD(resource_id)));
-    ptr    = base + *entry;
-    offset = *(u16*)(ptr + (RESOURCE_ID_INDEX(resource_id) * 2));
-    return ptr + offset;
+    group  = base + *entry;
+    offset = *(u16*)(group + (RESOURCE_ID_INDEX(resource_id) * 2));
+    return group + offset;
 }

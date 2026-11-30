@@ -16,7 +16,8 @@ MATCH void Area_RunFrame(void) {
     Area_SceneDraw();
 }
 
-MATCH void func_80199230(void) {
+/* func_80199230 */
+MATCH void Area_RunScenarioFrame(void) {
     Game_ScenarioUpdate();
     UI_PanelUpdateTasks();
     Actor_RunScrollMode();

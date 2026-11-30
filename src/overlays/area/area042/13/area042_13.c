@@ -18,12 +18,12 @@ MATCH static void Area_BeamBarrierStart(void) {
     Coord x = {SELF(Actor)->vel.x};
     Coord y = {SELF(Actor)->vel.y};
     s16   height;
-    s32   value;
+    s32   beam_z;
 
     height                        = Area_HeightSample(x.fixed, y.fixed);
-    value                         = (height << 0x10) + TO_COORD(0x100);
-    SELF(Actor)->vel.z            = value;
-    SELF(Actor)->gravity          = value;
+    beam_z                        = (height << 0x10) + TO_COORD(0x100);
+    SELF(Actor)->vel.z            = beam_z;
+    SELF(Actor)->gravity          = beam_z;
     COORD_INT(SELF(Actor)->pos.z) = height;
     SELF(Actor)->voice_flags.raw  = 0;
     if (SYS_TestFlag(g_SceneEventFlags, 0xB) == 0) {

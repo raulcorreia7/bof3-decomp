@@ -257,15 +257,15 @@ MATCH static void func_801EFE70(void) {
 
 /* func_801EFF1C */
 MATCH static void BMagic_ApplyDamageFlags(void) {
-    s32 value;
+    s32 phase;
 
     SELF(PartyMember)->work[5] -= 5;
     if (SELF(PartyMember)->work[2] == 0x30) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
     }
-    value                      = SELF(PartyMember)->work[2] + 2;
-    SELF(PartyMember)->work[2] = value;
-    if (value == 0xC0) {
+    phase                      = SELF(PartyMember)->work[2] + 2;
+    SELF(PartyMember)->work[2] = phase;
+    if (phase == 0xC0) {
         SELF(PartyMember)->param.tick = 1;
         SELF(PartyMember)->header.step += 1;
     }

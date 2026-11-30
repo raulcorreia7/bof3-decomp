@@ -142,13 +142,13 @@ MATCH static void BMagic_InfluenceRightRingSpawnMarks(void) {
 /* Right ring step 3: pulses its shade until the effect battler's count of live pieces is 1, then plays the sound and advances. */
 /* func_801EF1D0 */
 MATCH static void BMagic_InfluenceRightRingPulse(void) {
-    u8 value;
+    u8 count;
     u8 value2;
 
     if (SELF(PartyMember)->param.tick != 0) {
-        value                        = SELF(PartyMember)->arg.count + 4;
-        SELF(PartyMember)->arg.count = value;
-        if ((value & BYTE_MASK) == 0x10) {
+        count                        = SELF(PartyMember)->arg.count + 4;
+        SELF(PartyMember)->arg.count = count;
+        if ((count & BYTE_MASK) == 0x10) {
             SELF(PartyMember)->param.tick = 0;
         }
     } else {

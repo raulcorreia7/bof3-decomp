@@ -27,17 +27,17 @@ MATCH static void func_801F7AE0(void) {
 
 MATCH static void func_801F7B10(void) {
     Actor* actor;
-    s32*   ptr;
-    u8     value;
+    s32*   quad;
+    u8     frames_left;
 
     actor = SELF(Actor);
-    ptr   = &actor->vel.x;
-    Scene_ArmBuildQuad((Scena03Quad*)ptr);
-    Scene_ArmDraw(ptr);
+    quad  = &actor->vel.x;
+    Scene_ArmBuildQuad((Scena03Quad*)quad);
+    Scene_ArmDraw(quad);
     actor->tint.halves.unk_5E += 1;
-    value              = SELF(Actor)->timer - 1;
-    SELF(Actor)->timer = value;
-    if (!(value & BYTE_MASK)) {
+    frames_left        = SELF(Actor)->timer - 1;
+    SELF(Actor)->timer = frames_left;
+    if (!(frames_left & BYTE_MASK)) {
         SELF(Actor)->timer = 8;
         SELF(Actor)->header.mode += 1;
     }
@@ -45,32 +45,32 @@ MATCH static void func_801F7B10(void) {
 
 MATCH static void func_801F7BB0(void) {
     Actor* actor;
-    s32*   ptr;
-    u8     value;
+    s32*   quad;
+    u8     frames_left;
 
     actor = SELF(Actor);
-    ptr   = &actor->vel.x;
-    Scene_ArmBuildQuad((Scena03Quad*)ptr);
-    Scene_ArmDraw(ptr);
+    quad  = &actor->vel.x;
+    Scene_ArmBuildQuad((Scena03Quad*)quad);
+    Scene_ArmDraw(quad);
     actor->script_pc += 4;
-    value              = SELF(Actor)->timer - 1;
-    SELF(Actor)->timer = value;
-    if (!(value & BYTE_MASK)) {
+    frames_left        = SELF(Actor)->timer - 1;
+    SELF(Actor)->timer = frames_left;
+    if (!(frames_left & BYTE_MASK)) {
         SELF(Actor)->timer = 8;
         SELF(Actor)->header.mode += 1;
     }
 }
 
 MATCH static void func_801F7C50(void) {
-    s32* ptr;
-    u8   value;
+    s32* quad;
+    u8   frames_left;
 
-    ptr = &SELF(Actor)->vel.x;
-    Scene_ArmBuildQuad((Scena03Quad*)ptr);
-    Scene_ArmDraw(ptr);
-    value              = SELF(Actor)->timer - 1;
-    SELF(Actor)->timer = value;
-    if (!(value & BYTE_MASK)) {
+    quad = &SELF(Actor)->vel.x;
+    Scene_ArmBuildQuad((Scena03Quad*)quad);
+    Scene_ArmDraw(quad);
+    frames_left        = SELF(Actor)->timer - 1;
+    SELF(Actor)->timer = frames_left;
+    if (!(frames_left & BYTE_MASK)) {
         SELF(Actor)->timer = 128;
         SELF(Actor)->header.mode += 1;
     }

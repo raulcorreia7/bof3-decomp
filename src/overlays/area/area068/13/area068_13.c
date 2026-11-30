@@ -189,12 +189,12 @@ MATCH static void Well_ReadSwishInput(void) {
 
 MATCH static void func_801F32CC(void) {
     Actor* work;
-    u8     value;
+    u8     timer;
 
     work        = SELF(Actor);
-    value       = work->timer;
-    work->timer = value + 0xFF;
-    if (value == 0) {
+    timer       = work->timer;
+    work->timer = timer + 0xFF;
+    if (timer == 0) {
         SELF(Actor)->header.mode = WELL_MODE_SWISH_STEP;
     }
 }

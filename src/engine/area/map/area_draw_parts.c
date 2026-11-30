@@ -296,7 +296,7 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
         v[1].vz = v[3].vz - 128;
         RotTransPers4(&v[0], &v[1], &v[2], &v[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p, &flag);
         count--;
-        Area_ApplyTileToQuad(D_8017F8E0[side], prim, 1);
+        Area_ApplyTileToQuad(g_AreaCellSideParts[side], prim, 1);
         side++;
         GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_FT4));
     }
@@ -364,7 +364,7 @@ typedef union PaletteTint {
 } PaletteTint;
 
 MATCH void Area_ReadTintRecord(u8* record) {
-    PaletteTint value;
+    PaletteTint tint;
     u32         masks;
     u32         lo;
     u32         hi;
@@ -380,10 +380,10 @@ MATCH void Area_ReadTintRecord(u8* record) {
     lo = masks & HALF_MASK;
     hi = masks >> 16;
     if (found) {
-        value.raw = *(u32*)record;
-        red       = value.deltas[0];
-        green     = value.deltas[1];
-        blue      = value.deltas[2];
+        tint.raw = *(u32*)record;
+        red      = tint.deltas[0];
+        green    = tint.deltas[1];
+        blue     = tint.deltas[2];
     } else {
         blue  = 0;
         green = 0;

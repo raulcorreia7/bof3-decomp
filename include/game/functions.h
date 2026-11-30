@@ -69,8 +69,9 @@ void Area_QueueBattleActors(void);
 void func_801A18C8(Actor* record);
 /* func_801A1AE4 */
 bool Actor_IsAheadBlocked(Actor* arg);
+/* Game_RunAreaAction */
 /* func_801A3A08 */
-void func_801A3A08(void);
+void Game_RunAreaAction(void);
 /* func_801A3D1C */
 void Actor_TurnRampStep(void* unused);
 /* func_801A6C98 */

@@ -924,17 +924,17 @@ INCLUDE_ASM(func_801BB2B8);
 #endif
 
 MATCH static bool func_801BB6F0(s32 command) {
-    u32 value;
+    u32 facing_code;
     u8  route;
 
     if ((command & 0xF0) == 0xB0) {
-        value = command & 0xF;
-        if (value < 6U) {
+        facing_code = command & 0xF;
+        if (facing_code < 6U) {
             route = SELF(Actor)->direction;
-            if (value == route) {
+            if (facing_code == route) {
                 return 1;
             }
-        } else if (value == 8) {
+        } else if (facing_code == 8) {
             route = SELF(Actor)->direction;
             if ((route == FACING_RIGHT) || (route == FACING_DOWN)) {
                 return 1;
@@ -946,20 +946,20 @@ MATCH static bool func_801BB6F0(s32 command) {
 
 /* func_801BB760 */
 MATCH s32 Party_IsStepTooHighRead(s32 x, s32 y) {
-    s32 value;
+    s32 step_height;
 
-    value = ((s32 (*)(s32, s32, u8))Area_HeightReadStep)(x, y, SELF(Actor)->direction);
-    if (SP_REF(u8, 0x0u) != 0 && (value << 0x10) > 0x400000) {
+    step_height = ((s32 (*)(s32, s32, u8))Area_HeightReadStep)(x, y, SELF(Actor)->direction);
+    if (SP_REF(u8, 0x0u) != 0 && (step_height << 0x10) > 0x400000) {
         return 1;
     }
     return 0;
 }
 
 MATCH static s32 func_801BB7B0(s32 selector) {
-    s32 value;
+    s32 cell_code;
 
-    value = ((u8*)&g_ScratchPad)[selector & BYTE_MASK] & 0xF;
-    switch (value) {
+    cell_code = ((u8*)&g_ScratchPad)[selector & BYTE_MASK] & 0xF;
+    switch (cell_code) {
         case 0x0F:
             return 2;
         case 2:

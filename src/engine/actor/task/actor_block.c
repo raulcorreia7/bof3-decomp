@@ -123,10 +123,10 @@ MATCH void Actor_BlockSlide(void) {
 /* func_8019CFCC */
 /* Spins the shards and puffs of a broken block until the timer ends, then clears the actor. */
 MATCH void Actor_BlockShatter(void) {
-    u8 value;
+    u8 timer_left;
 
-    ACTOR_COUNT_DOWN(SELF(Actor), value, timer);
-    if ((value & BYTE_MASK) == 0) {
+    ACTOR_COUNT_DOWN(SELF(Actor), timer_left, timer);
+    if ((timer_left & BYTE_MASK) == 0) {
         if (LOHU(g_GameAreaId) == AREA_ID_CONTAINER_YARD) {
             SYS_SetFlag(g_SceneEventFlags, 68);
         }
@@ -192,10 +192,10 @@ MATCH bool Actor_BlockIsPathBlocked(s32 point_x, s32 point_y) {
 /* func_8019D20C */
 /* Returns whether one map cell code stops the block. */
 MATCH s32 Actor_BlockIsCellSolid(s16 map_x, s16 map_y) {
-    s32 value = Area_CellGetCode(map_x, map_y);
-    s32 low   = value & BYTE_MASK;
+    s32 code     = Area_CellGetCode(map_x, map_y);
+    s32 low_code = code & BYTE_MASK;
 
-    if (low != 0 && low != 0xC0 && (value & 0xF0) != 0x80 && (value & 0xF0) != 0xA0 && low != 0x20) {
+    if (low_code != 0 && low_code != 0xC0 && (code & 0xF0) != 0x80 && (code & 0xF0) != 0xA0 && low_code != 0x20) {
         return 1;
     }
     return 0;

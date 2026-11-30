@@ -323,18 +323,18 @@ MATCH static void Area_ToppleDrawTilted(s32 angle) {
 /* func_801F3A48 */
 MATCH static void Area_AnswerSetupParty(void) {
     s32 sel;
-    u8  value;
+    u8  step;
 
     sel = g_UIMessageChoice;
     MESSAGE_REQUEST_CLEAR();
     if (sel == 0) {
         Scene_SetupParty(1);
-        value = 0xA;
+        step = 0xA;
     } else {
         Scene_SetupParty(2);
-        value = 0x14;
+        step = 0x14;
     }
-    g_ScriptVars[1] = value;
+    g_ScriptVars[1] = step;
 }
 
 /* func_801F3AA0 */

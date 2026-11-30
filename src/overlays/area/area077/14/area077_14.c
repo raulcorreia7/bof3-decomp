@@ -795,17 +795,17 @@ MATCH static void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest
     s32* src;
     s32* dest;
     s32  i;
-    s32  temp;
+    s32  word;
 
     base = 0x80037800;
     i    = 0;
     dest = (s32*)((dest_x << 9) + ((dest_y << 5) + base));
     src  = (s32*)((src_x << 9) + ((src_y << 5) + base));
     do {
-        temp = *src;
+        word = *src;
         src += 1;
         i += 1;
-        *dest = temp;
+        *dest = word;
         dest += 1;
     } while (i < 8);
     g_GfxPalettePending = 1;

@@ -210,7 +210,7 @@ segments:
       - [0xCE028, c, engine/cd/lz77/lz77_decode_begin]
       - [0xCE064, c, engine/cd/lz77/lz77_decode_step]
       - [0xCE2CC, c, func_801642CC]
-      - [0xCE2F4, c, func_801642F4]
+      - [0xCE2F4, c, LZ77_CopyBytes]
       - [0xCE4D8, c, engine/ui/text/ui_icon_draw_cell]
       - [0xCE7C4, c, engine/ui/menu/ui_cursor_draw]
       - [0xCE8A0, c, engine/party/character/char_apply_master]

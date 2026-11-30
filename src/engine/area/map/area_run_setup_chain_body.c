@@ -4,13 +4,13 @@
 /* Runs the records of one if-chain branch up to its end code and returns the cursor after it. */
 MATCH u8* Area_RunSetupChainBody(u8* cursor) {
     u8 keep_going;
-    u8 value;
+    u8 opcode;
 
     keep_going = 1;
     while (keep_going) {
-        value = *cursor;
-        if (value >= AREA_SETUP_CONTROL_IF) {
-            switch (value) {
+        opcode = *cursor;
+        if (opcode >= AREA_SETUP_CONTROL_IF) {
+            switch (opcode) {
                 case AREA_SETUP_CONTROL_IF:
                 case AREA_SETUP_CONTROL_IF_NOT:
                 case AREA_SETUP_CONTROL_IF_CHAIN:

@@ -401,23 +401,24 @@ MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_val
 
 /* func_801DCEF8 */
 MATCH void Battle_SetPoisonDamage(u32 battler_index) {
-    s32 value;
+    s32 damage;
 
     battler_index &= BYTE_MASK;
     if (BATTLER_IS_PLAYER(battler_index)) {
         if (HAS_STATUS(g_Game.members[battler_index], STATUS_POISONED)) {
-            value                                          = (g_Game.members[battler_index].chr.hp + 5) / 10;
-            g_Game.members[battler_index].u.turn.hp_change = value;
+            damage                                         = (g_Game.members[battler_index].chr.hp + 5) / 10;
+            g_Game.members[battler_index].u.turn.hp_change = damage;
         }
     } else {
         if ((ENEMY_COMBATANT(battler_index).status & STATUS_POISONED) != 0u) {
-            value                                         = (ENEMY_COMBATANT(battler_index).hp + 5) / 10;
-            ENEMY_COMBATANT(battler_index).turn.hp_change = value;
+            damage                                        = (ENEMY_COMBATANT(battler_index).hp + 5) / 10;
+            ENEMY_COMBATANT(battler_index).turn.hp_change = damage;
         }
     }
 }
 
-MATCH static void func_801DCFD0(void) {
+/* func_801DCFD0 */
+MATCH static void Battle_CopyMembersToCharacters(void) {
     Cpy16* src;
     Cpy16* dest;
     Cpy16* end;
@@ -449,7 +450,8 @@ MATCH static void func_801DCFD0(void) {
 /* Byte-displacement views over the active-count byte, the local-work array
  * (stride 0x140) and the ability template records (stride 0xA4). */
 
-MATCH void func_801DD08C(void) {
+/* func_801DD08C */
+MATCH void Battle_CopyCharactersToMembers(void) {
     u8 index;
 
     index = 0u;

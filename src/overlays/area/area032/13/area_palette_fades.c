@@ -152,10 +152,10 @@ MATCH void func_801F3A78(void) {
 }
 
 MATCH static void func_801F3C18(void) {
-    u8 value;
+    u8 slot;
 
-    value                     = Actor_FindFreeSpawned();
-    SELF(Actor)->param.unk_0B = value;
+    slot                      = Actor_FindFreeSpawned();
+    SELF(Actor)->param.unk_0B = slot;
     if (SELF(Actor)->param.unk_0B != GAME_NONE) {
         g_SpawnedActors[SELF(Actor)->param.unk_0B].header.flags = 1;
         g_SpawnedActors[SELF(Actor)->param.unk_0B].type         = 0x4F;
@@ -164,10 +164,10 @@ MATCH static void func_801F3C18(void) {
 }
 
 MATCH void func_801F3D28(void) {
-    u8 value;
+    u8 slot;
 
-    value                     = Actor_FindFreeSpawned();
-    SELF(Actor)->param.unk_0B = value;
+    slot                      = Actor_FindFreeSpawned();
+    SELF(Actor)->param.unk_0B = slot;
     if (SELF(Actor)->param.unk_0B != GAME_NONE) {
         g_SpawnedActors[SELF(Actor)->param.unk_0B].header.flags = 1;
         g_SpawnedActors[SELF(Actor)->param.unk_0B].type         = 0x4E;

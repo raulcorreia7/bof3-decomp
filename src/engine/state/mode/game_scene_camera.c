@@ -21,7 +21,7 @@ MATCH void Game_RunScene(void) {
 
 /* func_80198B44 */
 MATCH void Game_SceneCameraOrbit(void) {
-    func_80198F1C();
+    Game_CameraOrbitByPad();
     Game_RunSceneFrame();
 }
 

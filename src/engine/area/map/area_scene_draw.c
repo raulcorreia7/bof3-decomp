@@ -1,7 +1,7 @@
 /* The area scene draw: the actor and grid actor swap and draw. */
 #include "engine/slus/slus.h"
 
-/* Switches the stack to the top of the scratchpad, runs the three front-end frame steps, clears the gameui bytes D_8014832C and g_AreaGridActorCount, then restores the interrupted stack pointer. */
+/* Switches the stack to the top of the scratchpad, runs the three front-end frame steps, clears the gameui bytes g_AreaDrawActorCount and g_AreaGridActorCount, then restores the interrupted stack pointer. */
 MATCH void Area_SceneDraw(void) {
     unsigned long stack;
 
@@ -10,7 +10,7 @@ MATCH void Area_SceneDraw(void) {
     Area_BundleRunRecords();
     Area_DrawActors();
     Area_DrawGridActors();
-    D_8014832C           = 0;
+    g_AreaDrawActorCount = 0;
     g_AreaGridActorCount = 0;
     SetSp(stack);
 }
@@ -22,33 +22,33 @@ MATCH void Area_SwapGridActors(s32 first, s32 second) {
     s32* base;
     s32  index1;
     s32  index0;
-    s32  temp;
+    s32  held;
 
     index1 = second & BYTE_MASK;
     base   = g_AreaGridActors;
     b      = &base[index1];
     index0 = first & BYTE_MASK;
     a      = &base[index0];
-    temp   = *b;
+    held   = *b;
     *b     = *a;
-    *a     = temp;
+    *a     = held;
 }
 
-/* Swaps the two indexed words of the D_80148214 table. */
+/* Swaps the two indexed words of the g_AreaDrawActors table. */
 MATCH void Area_SwapActors(s32 first, s32 second) {
     Actor** table;
     Actor** a;
     Actor** b;
     s32     ib;
-    Actor*  temp;
+    Actor*  held;
 
     ib    = second & BYTE_MASK;
-    table = D_80148214;
+    table = g_AreaDrawActors;
     b     = &table[ib];
     a     = &table[first & BYTE_MASK];
-    temp  = *b;
+    held  = *b;
     *b    = *a;
-    *a    = temp;
+    *a    = held;
 }
 
 /* Sorts the active work-record table by its 0x3E key with a descending bubble pass. */
@@ -60,7 +60,7 @@ MATCH void Area_DrawActors(void) {
     FAKE_REG(s32, index, "a2"); /* FAKE: retail keeps the row index in a2. */
 
     if (g_AreaDrawFlags & AREA_DRAW_SORTED_RECORDS) {
-        count = D_8014832C;
+        count = g_AreaDrawActorCount;
         i     = 0;
         if ((count - 1) > 0) {
             do {
@@ -69,7 +69,7 @@ MATCH void Area_DrawActors(void) {
                 if (index >= (i & BYTE_MASK) + 1) {
                     start = (i & BYTE_MASK) + 1;
                     do {
-                        if (COORD_INT(D_80148214[index]->pos.z) < COORD_INT(D_80148214[index - 1]->pos.z)) {
+                        if (COORD_INT(g_AreaDrawActors[index]->pos.z) < COORD_INT(g_AreaDrawActors[index - 1]->pos.z)) {
                             Area_SwapActors(index, (j - 1) & BYTE_MASK);
                         }
                         j--;
@@ -77,16 +77,16 @@ MATCH void Area_DrawActors(void) {
                     } while (index >= start);
                 }
                 i++;
-                count = D_8014832C;
+                count = g_AreaDrawActorCount;
             } while ((i & BYTE_MASK) < (count - 1));
         }
-        if (D_8014832C != 0) {
+        if (g_AreaDrawActorCount != 0) {
             i = 0;
             do {
-                SELF_SET(D_80148214[i & BYTE_MASK]);
+                SELF_SET(g_AreaDrawActors[i & BYTE_MASK]);
                 i++;
                 Area_DrawObjectSprite();
-            } while ((u8)i < D_8014832C);
+            } while ((u8)i < g_AreaDrawActorCount);
         }
     }
 }

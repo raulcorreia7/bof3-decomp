@@ -47,18 +47,18 @@ MATCH static void Menu_DoNothing(void) {
 
 /* func_801D2C50 */
 MATCH static void Shisu_TurnBaseRight(void) {
-    s32* value;
+    s32* angle;
 
-    value = &g_ShisuBaseAngle;
-    *value += 0x20;
+    angle = &g_ShisuBaseAngle;
+    *angle += 0x20;
     Shisu_UpdateBaseScale();
 }
 
 MATCH static void Shisu_TurnBaseStep(void) {
-    s32* value = &g_ShisuBaseAngle;
+    s32* angle = &g_ShisuBaseAngle;
 
-    if ((*value & 0xFFF) != 0) {
-        *value     = (*value + 0x40) & 0xFC0;
+    if ((*angle & 0xFFF) != 0) {
+        *angle     = (*angle + 0x40) & 0xFC0;
         D_801DA04E = 0;
     } else {
         D_801DA04E = 1;
@@ -98,18 +98,18 @@ MATCH static void Menu_DoNothing_801D2DE4(void) {
 
 /* func_801D2DEC */
 MATCH static void Shisu_TurnToppingLeft(void) {
-    s32* value;
+    s32* angle;
 
-    value = &g_ShisuToppingAngle;
-    *value -= 0x20;
+    angle = &g_ShisuToppingAngle;
+    *angle -= 0x20;
     Shisu_UpdateToppingScale();
 }
 
 MATCH static void Shisu_TurnToppingStep(void) {
-    s32* value = &g_ShisuToppingAngle;
+    s32* angle = &g_ShisuToppingAngle;
 
-    if ((*value & 0xFFF) != 0) {
-        *value     = (*value - 0x40) & 0xFC0;
+    if ((*angle & 0xFFF) != 0) {
+        *angle     = (*angle - 0x40) & 0xFC0;
         D_801DA0C6 = 0;
     } else {
         D_801DA0C6 = 1;
@@ -141,10 +141,10 @@ MATCH static void Shisu_ToppingHold(void) {
 
 /* func_801D2F68 */
 MATCH static void Shisu_TurnToppingRight(void) {
-    s32* value;
+    s32* angle;
 
-    value = &g_ShisuToppingAngle;
-    *value += 0x20;
+    angle = &g_ShisuToppingAngle;
+    *angle += 0x20;
     Shisu_UpdateToppingScale();
 }
 

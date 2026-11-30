@@ -38,12 +38,12 @@ MATCH static void func_800C19C4(void) {
 }
 
 MATCH static void func_800C1A08(void) {
-    s32 value;
+    s32 y;
 
     if (D_801463BE == 0) {
-        value                               = SELF(PartyMember)->pos.y.fixed + COORD_HALF;
-        SELF(PartyMember)->pos.y.fixed      = value;
-        COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, value);
+        y                                   = SELF(PartyMember)->pos.y.fixed + COORD_HALF;
+        SELF(PartyMember)->pos.y.fixed      = y;
+        COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
         Area_SceneSelectRecord(0x5F);
         g_BattleCurrentEnemy->script = &D_800C2188;
         SELF(PartyMember)->unk_2A    = 0;
@@ -114,15 +114,15 @@ MATCH static void func_800C1CE4(void) {
 MATCH static void func_800C1D24(void) {
     volatile u16* counter;
     u16           timer;
-    s32           value;
+    s32           y;
 
     counter  = &D_801463BE;
     timer    = *counter - 1;
     *counter = timer;
     if (timer == 0) {
-        value                               = SELF(PartyMember)->pos.y.fixed + COORD_HALF;
-        SELF(PartyMember)->pos.y.fixed      = value;
-        COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, value);
+        y                                   = SELF(PartyMember)->pos.y.fixed + COORD_HALF;
+        SELF(PartyMember)->pos.y.fixed      = y;
+        COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
         Area_SceneSelectRecord(0x5F);
         g_BattleCurrentEnemy->script = &D_800C21A0;
         SELF(PartyMember)->unk_2A    = 0;

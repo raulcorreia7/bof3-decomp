@@ -90,7 +90,7 @@ MATCH void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
     u8    ch;
 
     index = 0;
-    TEXT_Format(g_UITextFormatBuffer, D_80195860, SELF(Actor)->work[3]);
+    TEXT_Format(g_UITextFormatBuffer, g_ActorValueDigitsFormat, SELF(Actor)->work[3]);
     GFX_ADD_LAYER_DRAW_MODE(SELF(Actor)->draw_layer, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     do {
         ch = g_UITextFormatBuffer[index & BYTE_MASK];

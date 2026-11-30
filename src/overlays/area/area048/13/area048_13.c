@@ -31,16 +31,16 @@ MATCH static void Area_BeamBarrierStart(void) {
 
 /* func_801F2CA4 */
 MATCH static void Area_BeamBarrierOneBeam(void) {
-    s32 value;
+    s32 beam_z;
 
     SELF(Actor)->work[3] = 1;
     SELF(Actor)->vel.x   = 6324224;
     SELF(Actor)->vars[0] = 0x6B8000;
     SELF(Actor)->vars[1] = 0x118000;
     SELF(Actor)->vel.y   = 1146880;
-    value                = (Area_HeightSample(SELF(Actor)->vel.x, 0x118000) << 0x10) + 0x01000000;
-    SELF(Actor)->gravity = value;
-    SELF(Actor)->vel.z   = value;
+    beam_z               = (Area_HeightSample(SELF(Actor)->vel.x, 0x118000) << 0x10) + 0x01000000;
+    SELF(Actor)->gravity = beam_z;
+    SELF(Actor)->vel.z   = beam_z;
     Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0], SELF(Actor));
     Area_BeamBarrierTurnParty();
     if (SYS_TestFlag(g_SceneEventFlags, 13) == 0) {
@@ -518,12 +518,12 @@ MATCH static void Area_PoseByLightCount(void) {
 /* func_801F4B40 */
 MATCH static void Area_LightCountReset(void) {
     u8* flags;
-    u8  value;
+    u8  current;
 
     flags      = &g_ActorTurnRamps[1].flags;
-    value      = *flags;
+    current    = *flags;
     D_8014686B = 0;
-    *flags     = value | 0x1;
+    *flags     = current | 0x1;
 }
 
 MATCH void func_801F4B60(void) {

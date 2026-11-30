@@ -328,12 +328,12 @@ MATCH void Area_AddActor(void) {
     u32    index;
     Actor* work;
 
-    byte  = D_8014832C;
+    byte  = g_AreaDrawActorCount;
     index = byte;
     if (index < 30) {
-        work              = SELF(Actor);
-        D_8014832C        = byte + 1;
-        D_80148214[index] = work;
+        work                    = SELF(Actor);
+        g_AreaDrawActorCount    = byte + 1;
+        g_AreaDrawActors[index] = work;
         if (work->header.flags & ACTOR_FLAG_SELECTION_EFFECT) {
             func_80161454(index);
         }

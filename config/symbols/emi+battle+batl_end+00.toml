@@ -9,6 +9,7 @@ D_801EEC40 = { addr = 0x801EEC40, size = 0x4, source = "The decimal number forma
 Battle_DispatchVictoryStep = { addr = 0x801EEC60, type = "func", source = "dispatches g_BattleVictoryStepHandlers" }
 Battle_DispatchVictoryExp = { addr = 0x801EEC94, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_VictoryExpSplit = { addr = 0x801EECD0, type = "func", source = "slot 0 of g_BattleVictoryExpStepHandlers" }
+Battle_CountExpShareMembers = { addr = 0x801EEDA8, type = "func", source = "counts the party members that are not blocked and not excluded from the selection" }
 Battle_VictoryExpPanel = { addr = 0x801EEE4C, type = "func", source = "slot 1 of g_BattleVictoryExpStepHandlers" }
 Battle_AdvanceUIModeOnPress = { addr = 0x801EEEE0, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_VictoryExpGive = { addr = 0x801EEF14, type = "func", source = "slot 3 of g_BattleVictoryExpStepHandlers" }
@@ -32,6 +33,7 @@ Battle_RunResultPanelState = { addr = 0x801F0768, type = "func", source = "runs 
 Battle_ResultPanelAdvance = { addr = 0x801F07C0, type = "func", source = "moves the result panel to its next state" }
 Battle_DrawResultText = { addr = 0x801F07E0, type = "func", source = "draws the result window with its text rows" }
 Battle_DrawVictoryZenny = { addr = 0x801F09F4, type = "func", source = "Draws the zenny reward of the battle victory screen: formats g_Zenny with TEXT_Format and draws the amount and its caption; the second entry of the table in func_801F097C." }
+Battle_DrawResultDropRow = { addr = 0x801F0A74, type = "func", source = "draws one result drop row: item icon, item name and, for two or more, the amount" }
 Char_GetExpToNextLevel = { addr = 0x801F0BB0, type = "func", source = "Returns the experience a party member still needs for its next level; 0 once its exp already covers it." }
 g_BattleVictoryStepHandlers = { addr = 0x801F0C98, source = "dispatch table of the three victory steps; its slots 0 to 2 are Battle_DispatchVictoryExp, func_801EF018, func_801EF30C" }
 g_BattleVictoryExpStepHandlers = { addr = 0x801F0CA4, source = "five-slot table dispatched by g_Battle.ui_mode in Battle_DispatchVictoryExp (slot 0 of the step table)" }

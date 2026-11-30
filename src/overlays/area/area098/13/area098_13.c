@@ -370,11 +370,11 @@ MATCH static void Area_DeisBurstFly(void) {
 
 /* func_801F3CDC */
 MATCH static void Area_DeisBurstFlyWait(void) {
-    u8 value;
+    u8 tick;
 
-    value                = SELF(Actor)->work[3];
-    SELF(Actor)->work[3] = value + 1;
-    if (!(value & 0x3)) {
+    tick                 = SELF(Actor)->work[3];
+    SELF(Actor)->work[3] = tick + 1;
+    if (!(tick & 0x3)) {
         Area_ClaimSpawnSlot();
     }
     Area_UpdateSpawnSlots();

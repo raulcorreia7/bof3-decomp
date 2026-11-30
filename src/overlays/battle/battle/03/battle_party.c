@@ -128,7 +128,8 @@ MATCH void Battle_PartyDoNothing(void) {
 /* stages the battle script record selected by the active battler's status flags and action state
  * into the battle script table, or arms the record already staged.
  */
-MATCH static void func_801DEFE4(void) {
+/* func_801DEFE4 */
+MATCH static void Battle_PartyPickAnimScript(void) {
     PartyMember* work;
     PartyMember* battler;
     u16          flags;
@@ -229,7 +230,7 @@ MATCH static void Battle_PartyRequestFacingAnim(void) {
 MATCH void func_801DF3B8(void) {
     PartyMember* work;
 
-    func_801DEFE4();
+    Battle_PartyPickAnimScript();
     Battle_StepActorAnim();
     work = SELF(PartyMember);
     work->header.mode += 1;
@@ -598,7 +599,7 @@ MATCH void Battle_PartyWaitHitAnim(void) {
     if (Script_AnimStepOnce() != 0u) {
         SELF(PartyMember)->sub.step += 1u;
         if (!HAS_STATUS(*g_Game.current, STATUS_PARALYZED)) {
-            func_801DEFE4();
+            Battle_PartyPickAnimScript();
         }
     }
 }
@@ -745,7 +746,7 @@ MATCH void Battle_PartyRecoilWaitAnim(void) {
     work->sub.step += 1;
     battle_work = g_Game.current;
     if (!HAS_STATUS(*battle_work, STATUS_PARALYZED)) {
-        func_801DEFE4();
+        Battle_PartyPickAnimScript();
     }
 }
 

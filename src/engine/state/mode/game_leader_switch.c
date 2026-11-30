@@ -326,7 +326,7 @@ MATCH void Game_LeaderSwitchEnd(void) {
 
 /* func_801B29BC */
 MATCH void Game_MenuRun(void) {
-    D_801CD110[SELF(Actor)->header.step]();
+    g_GameMenuRunHandlers[SELF(Actor)->header.step]();
 }
 
 /* func_801B2A00 */

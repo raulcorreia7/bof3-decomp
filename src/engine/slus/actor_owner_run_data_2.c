@@ -46,7 +46,7 @@ const u16 g_AnswerMessages[32] = {
 
 /* Callback table read by Area_CellDrawLayer. */
 
-const CellDrawCallback D_8017F668[77] = {
+const CellDrawCallback g_AreaCellDrawHandlers[77] = {
     (CellDrawCallback)Area_DrawPartQuads,
     func_8015642C,
     func_8015642C,
@@ -164,7 +164,7 @@ const u8 g_SpriteCellCluts[12] = {
     0x00, 0x00, 0x00, 0x00, 0xE0, 0x00, 0xB0, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-const u32 D_8017F8E0[4] = {
+const u32 g_AreaCellSideParts[4] = {
     0xB1800007,
     0xB1810007,
     0xBD800006,

@@ -459,11 +459,11 @@ MATCH static void Area_AdvanceActorStepOp(void) {
 
 /* func_801F405C */
 MATCH static void Area_ExpandQuadRun(void) {
-    u8 value;
+    u8 frame;
 
     if (*g_ScriptVars == 0xE) {
-        value = SELF(Actor)->timer;
-        Area_DrawExpandQuad(value, value);
+        frame = SELF(Actor)->timer;
+        Area_DrawExpandQuad(frame, frame);
         SELF(Actor)->timer += 1;
         if (SELF(Actor)->timer >= 109U) {
             g_AreaSceneMode = 1;

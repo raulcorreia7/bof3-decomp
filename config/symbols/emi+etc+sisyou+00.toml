@@ -41,6 +41,7 @@ Master_NextQuit = { addr = 0x801D3798, type = "func", source = "Step 7 of g_Mast
 Master_WaitQuitMessage = { addr = 0x801D38A8, type = "func", source = "Step 8 of g_MasterQuitStepHandlers, referenced nowhere else; its role is the index" }
 Master_RunLesson = { addr = 0x801D3924, type = "func", source = "step 5 of g_MasterMenuStepHandlers: runs the g_MasterLessonStepHandlers step the sub-step byte selects" }
 Master_LessonStart = { addr = 0x801D3960, type = "func", source = "Step 0 of g_MasterLessonStepHandlers, referenced nowhere else; its role is the index" }
+Master_SetNameVariable = { addr = 0x801D39CC, type = "func", source = "copies the 5 name bytes of a character into text variable 0 and terminates it; caller Master_LessonGrant" }
 Master_LessonGrant = { addr = 0x801D3A24, type = "func", source = "Step 1 of g_MasterLessonStepHandlers, referenced nowhere else; its role is the index" }
 Master_LessonNext = { addr = 0x801D3E70, type = "func", source = "Step 2 of g_MasterLessonStepHandlers, referenced nowhere else; its role is the index" }
 Menu_ApplyMasterMode = { addr = 0x801D3ED0, type = "func", source = "Writes the actor mode g_MenuMasterActorModes[g_SceneEventSelection] into the header of g_Actors[g_ScriptVars[3]] and closes the panel." }

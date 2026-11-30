@@ -497,13 +497,13 @@ MATCH void Actor_DebrisRainPieceStart(void) {
 
 MATCH void Actor_DebrisRainPieceFall(void) {
     Actor* work;
-    s32    value;
+    s32    vel_z;
 
     Script_AnimStepLoop();
     work        = SELF(Actor);
-    value       = work->vel.z + work->gravity;
-    work->vel.z = value;
-    COORD_INT(work->pos.z) += value;
+    vel_z       = work->vel.z + work->gravity;
+    work->vel.z = vel_z;
+    COORD_INT(work->pos.z) += vel_z;
     if (Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed) >= (s16)COORD_INT(work->pos.z)) {
         Actor_Clear();
         return;

@@ -34,11 +34,11 @@ MATCH void Fairy_InitMusicRoom(void) {
 
 /* func_801D0D60 */
 MATCH void Fairy_SlideInMusicRoom(void) {
-    u8 value;
+    u8 tick;
 
-    value      = D_801D1948 - 1;
-    D_801D1948 = value;
-    Fairy_DrawMusicRoom(0x32, (s16)(0x28 - ((value & BYTE_MASK) * 0x32)));
+    tick       = D_801D1948 - 1;
+    D_801D1948 = tick;
+    Fairy_DrawMusicRoom(0x32, (s16)(0x28 - ((tick & BYTE_MASK) * 0x32)));
     if (D_801D1948 == 0) {
         D_801F294D = 0;
         D_801F294C += 1;

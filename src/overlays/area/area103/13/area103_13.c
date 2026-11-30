@@ -726,12 +726,12 @@ MATCH static void Area_ColumnGrow(void) {
 /* Area_ColumnHold */
 /* func_801F4FD4 */
 MATCH static void Area_ColumnHold(void) {
-    u8 value;
+    u8 frame;
 
     Area_ColumnDraw(7, 0x80);
-    value = SELF(Actor)->timer;
-    if (value < 0x10U) {
-        Area_ColumnDrawRing(value);
+    frame = SELF(Actor)->timer;
+    if (frame < 0x10U) {
+        Area_ColumnDrawRing(frame);
     }
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 32U) {
@@ -927,9 +927,9 @@ MATCH static void Area_ZubloShakeCameraHeight(void) {
 
 /* func_801F57FC */
 MATCH static void Actor_SetGroundHeight(void) {
-    s32 value = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    s32 ground_z = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
 
-    COORD_INT(SELF(Actor)->pos.z) = value;
+    COORD_INT(SELF(Actor)->pos.z) = ground_z;
 }
 
 /* Area_SpawnType4DAtActor */

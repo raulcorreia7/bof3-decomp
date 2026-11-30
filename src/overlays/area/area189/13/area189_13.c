@@ -557,17 +557,7 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
     }
 }
 
-/* func_801F497C */
-MATCH static void Area_ReservePrimBytes(u8 size) {
-    u8* prim;
-
-    prim = g_GfxPrimCursor;
-    if ((u8*)(g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) > (prim + size)) {
-        g_GfxPrimCursor = prim + size;
-        setaddr(D_80143534[g_GfxBufferIndex + 4][0], prim);
-        D_80143534[g_GfxBufferIndex + 4][0] = (u32*)prim;
-    }
-}
+#include "overlays/area/shared/Area_ReservePrimBytes.h"
 
 /* Bilinear height of the map cell at the 16.16 point from its four corner heights. */
 MATCH static s16 func_801F4A04(s32 x, s32 y) {
@@ -923,7 +913,7 @@ MATCH static void Area_DesertMapStepArrive(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 4) == 0 && (u32)((COORD_INT(SELF(Actor)->pos.x) >> 8) - 0x16) < 2 && (COORD_INT(SELF(Actor)->pos.y) >> 8) < 0x11) {
             func_801F8850();
-        } else if (func_801A79A4(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) == 0) {
+        } else if (Area_TestStepHooks(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) == 0) {
             if ((COORD_INT(SELF(Actor)->pos.x) >> 8) < 10) {
                 COORD_INT(SELF(Actor)->pos.x) += 0x100;
             }

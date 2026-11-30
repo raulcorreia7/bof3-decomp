@@ -2,8 +2,11 @@
 g_AreaClimbHeightOffsets = { addr = 0x80181B70, source = "Per character id: how far the climbing actor's z sits from the ground height at the ladder; Area_ClimbMountLower holds that z and Area_ClimbUp ends the climb there." }
 g_AreaClimbRiseSteps = { addr = 0x80181B88, source = "Per character id: the z step per frame of the ladder mount and dismount rise." }
 g_BGMTracks = { addr = 0x80181EB8, size = 0x294, source = "Music tracks: the BGM archive slot, SEP package and sequence of each track id." }
+g_ScriptFlowOperandHandlers = { addr = 0x801821C0, source = "Script_OpsRunFlow calls the entry of opcode & 3 for the operand length" }
+g_ActorMovementHandlers = { addr = 0x801821D0, source = "Actor_Run calls the entry of work[1] as an ActorMovementCallback" }
 jtbl_80195804 = { addr = 0x80195804, type = "Callback", source = "The switch table of GFX_PaletteMarkCells: the jump targets of its jr dispatch." }
 jtbl_80195830 = { addr = 0x80195830, type = "Callback", source = "The switch table of Game_UpdateField: the jump targets of its jr dispatch." }
+g_ActorValueDigitsFormat = { addr = 0x80195860, source = "format string Actor_DrawValueDigits gives TEXT_Format with the actor's value" }
 jtbl_80195864 = { addr = 0x80195864, type = "Callback", source = "The switch table of func_801A4400: the jump targets of its jr dispatch." }
 jtbl_80195894 = { addr = 0x80195894, type = "Callback", source = "The switch table of func_801A44A4: the jump targets of its jr dispatch." }
 jtbl_80195954 = { addr = 0x80195954, type = "Callback", source = "The switch table of func_801A4BF8: the jump targets of its jr dispatch." }
@@ -11,7 +14,7 @@ jtbl_80195990 = { addr = 0x80195990, type = "Callback", source = "The switch tab
 jtbl_801959A8 = { addr = 0x801959A8, type = "Callback", source = "The switch table of Scene_RunMineEntry: the jump targets of its jr dispatch." }
 jtbl_801959C0 = { addr = 0x801959C0, type = "Callback", source = "The switch table of Scene_RunMineEntry: the jump targets of its jr dispatch." }
 jtbl_801959D8 = { addr = 0x801959D8, type = "Callback", source = "The switch table of Scene_RunInn: the jump targets of its jr dispatch." }
-jtbl_80195A38 = { addr = 0x80195A38, type = "Callback", source = "The switch table of func_801A8728: the jump targets of its jr dispatch." }
+jtbl_80195A38 = { addr = 0x80195A38, type = "Callback", source = "The switch table of Area_RunCellHook: the jump targets of its jr dispatch." }
 jtbl_80195CC0 = { addr = 0x80195CC0, type = "Callback", source = "The switch table of func_801A8F94: the jump targets of its jr dispatch." }
 jtbl_80195D00 = { addr = 0x80195D00, type = "Callback", source = "The switch table of func_801A96E4: the jump targets of its jr dispatch." }
 jtbl_80195D40 = { addr = 0x80195D40, type = "Callback", source = "The switch table of func_801A9944: the jump targets of its jr dispatch." }
@@ -23,11 +26,13 @@ jtbl_80195E78 = { addr = 0x80195E78, type = "Callback", source = "The switch tab
 jtbl_80195EB8 = { addr = 0x80195EB8, type = "Callback", source = "The switch table of func_801ABA24: the jump targets of its jr dispatch." }
 g_AreaActionStepHandlers = { addr = 0x80195ED4, source = "The field action's step table: roll, small find, large find, none, message." }
 jtbl_80195EEC = { addr = 0x80195EEC, type = "Callback", source = "The switch table of AreaAction_RollStep: the jump targets of its jr dispatch." }
+g_AreaActionFindFormat = { addr = 0x80195F0C, source = "format string AreaAction_FindLarge, FindSmall and ShowFind give TEXT_Format with the message id" }
 g_AreaActionAltStepHandlers = { addr = 0x80195F10, source = "The alternate field action's step table." }
 jtbl_80195F24 = { addr = 0x80195F24, type = "Callback", source = "The switch table of AreaAction_RollAltStep: the jump targets of its jr dispatch." }
 g_AreaActionFadeStepHandlers = { addr = 0x80195F44, source = "The fading field action's step table." }
 jtbl_80195F5C = { addr = 0x80195F5C, type = "Callback", source = "The switch table of AreaAction_RollFade: the jump targets of its jr dispatch." }
 jtbl_80195F7C = { addr = 0x80195F7C, type = "Callback", source = "The switch table of Item_PassesTest: the jump targets of its jr dispatch." }
+g_UIListCountFormat = { addr = 0x80195F90, source = "format string UI_ListDrawItemRow gives TEXT_Format with the item count" }
 g_UIListAbilityRowFormat = { addr = 0x80195F98, source = "The %2d format UI_ListDrawAbilityRow prints the cost with." }
 jtbl_80195F9C = { addr = 0x80195F9C, type = "Callback", source = "The switch table of func_801B0E44: the jump targets of its jr dispatch." }
 g_GameRewardZennyFormat = { addr = 0x80195FBC, source = "The %d format Game_RewardZenny prints the amount with." }
@@ -82,8 +87,10 @@ Game_SceneCameraEnd = { addr = 0x80198B6C, type = "func", source = "Step 2 of g_
 Area_WaitWindowEffect = { addr = 0x80198BC4, type = "func", source = "Runs area frames until the window effect is idle." }
 UI_WindowWaitEffect = { addr = 0x80198C38, type = "func", source = "Runs menu frames until the window effect is idle; the menu twin of Area_WaitWindowEffect." }
 Game_UpdateClock = { addr = 0x80198CAC, type = "func", source = "Advances the play clock by frame, second, minute and hour." }
+Game_CameraOrbitByPad = { addr = 0x80198F1C, type = "func", source = "the d-pad turns the camera angle by AREA_CAMERA_STEP within its limits" }
 Game_EaseCameraToRest = { addr = 0x801990D0, type = "func", source = "Steps the camera pitch and its mirror toward the resting pitch and eases the yaw back, one frame at a time." }
 Area_RunFrame = { addr = 0x801991B8, type = "func", source = "Runs one field frame: Area_UpdateParty, Actor_DispatchAll and Area_SceneDraw." }
+Area_RunScenarioFrame = { addr = 0x80199230, type = "func", source = "runs the scenario update and the panel tasks, then the same steps as Area_RunFrame" }
 Area_RunLoadingFrame = { addr = 0x801992B8, type = "func", source = "runs one field update-and-draw frame (camera, party, actors, scene) in the overlay and archive wait loops" }
 Game_RunSceneFrame = { addr = 0x80199308, type = "func", source = "The scene-camera frame: the scenario update, the camera, the party, the actors and the scene draw, without the pad-driven walk." }
 Game_MenuUpdateFrame = { addr = 0x80199368, type = "func", source = "Middle entry of g_GameMenuStepHandlers, between Game_MenuLoad and Game_MenuReturn: each frame updates the scenario, dispatches the menu step and updates the panel tasks; UI_WindowWaitEffect also calls it while a window effect is busy." }
@@ -109,7 +116,7 @@ UI_PanelSlideInTaskTop = { addr = 0x80199978, type = "func", source = "Moves the
 UI_PanelSlideInTaskLow = { addr = 0x801999B8, type = "func", source = "Moves the task panel down by 16 pixels to y 40 and returns it to state 0." }
 Actor_DispatchAll = { addr = 0x8019A0E4, type = "func", source = "Runs g_ActorTypes[type] for each of the g_SpawnedActors entries whose header.flags is set." }
 WorldMap_FindRegion = { addr = 0x8019A194, type = "func", source = "Returns the index of the WorldMapRegion whose area id equals g_GameAreaId, or WORLD_MAP_REGION_COUNT (11) when none matches." }
-WorldMap_GetPoints = { addr = 0x8019A1D4, type = "func", source = "Returns map_points of the current world map region (g_WorldMapRegions indexed by WorldMap_FindRegion); func_801B690C searches those rows by actor cell." }
+WorldMap_GetPoints = { addr = 0x8019A1D4, type = "func", source = "Returns map_points of the current world map region (g_WorldMapRegions indexed by WorldMap_FindRegion); Game_SetEntryFromWorldMapPoint searches those rows by actor cell." }
 Actor_ScreenSpriteRun = { addr = 0x8019A3B8, type = "func", source = "Runs the screen sprite by its mode." }
 Actor_ScreenSpriteStart = { addr = 0x8019A3FC, type = "func", source = "Sets the screen sprite's position, tint, timer and animation by its type." }
 Actor_ScreenSpriteTypeRun = { addr = 0x8019A53C, type = "func", source = "Runs the screen sprite's mode handler by its type." }
@@ -250,6 +257,7 @@ Game_FadeWhiteUpdate = { addr = 0x801A3648, type = "func", source = "lowers the 
 Game_FadeDispatchBlack = { addr = 0x801A37D4, type = "func", source = "calls the fade-to-black step selected by the step byte" }
 Game_FadeStartBlack = { addr = 0x801A3818, type = "func", source = "Step 0 of the g_GameFadeBlackStepHandlers table, followed by Game_FadeBlackUpdate: starts a black palette fade (GFX_PaletteAllocFade 0, 0, 0) on the running task." }
 Game_FadeBlackUpdate = { addr = 0x801A386C, type = "func", source = "raises the fade offsets to the maximum and frees the fade" }
+Game_RunAreaAction = { addr = 0x801A3A08, type = "func", source = "runs AreaAction_Run for the leader's character unless the action index is the empty 0x7F, then clears the pending interaction" }
 Actor_IsAheadOccupied = { addr = 0x801A3AC8, type = "func", source = "True when Actor_FindInRange finds an actor or Game_GetPartySize finds a party member on the cell one facing step ahead." }
 Actor_RunTurn = { addr = 0x801A3B7C, type = "func", source = "Mode 10 of g_ActorModeHandlers: waits unk_0A frames, then turns one facing toward unk_79 every 3 frames; on arrival restores unk_03 as the mode and starts the move." }
 Actor_TurnRampStep = { addr = 0x801A3D1C, type = "func", source = "Applies one frame of the current party actor's turn ramp to its angles." }
@@ -291,7 +299,8 @@ Scene_LoadOverlay = { addr = 0x801A7804, type = "func", source = "Streams the ov
 Game_ScenarioUpdate = { addr = 0x801A782C, type = "func", source = "Calls entry_00 of the g_ScenarioHandlers handler table of the active scenario, then Game_UpdateScene." }
 Game_ScenarioDispatchRecord = { addr = 0x801A7878, type = "func", source = "Passes an actor to entry_04 of the scenario, or to Scene_DispatchObject when bit 0x4000 of the actor is set." }
 Scene_RequestChapterAdvance = { addr = 0x801A78F8, type = "func", source = "Sets bit 0x80 of g_ScenarioState.flags_01 to request the next chapter." }
-Area_IsStepBlocked = { addr = 0x801A7914, type = "func", source = "Runs entry_08 of the scenario and calls func_801A8728 when it returns 0; returns whether the step is blocked." }
+Area_IsStepBlocked = { addr = 0x801A7914, type = "func", source = "Runs entry_08 of the scenario and calls Area_RunCellHook when it returns 0; returns whether the step is blocked." }
+Area_TestStepHooks = { addr = 0x801A79A4, type = "func", source = "runs the scenario's cell test, then the return point hook when it answers 0" }
 Game_ScenarioCall = { addr = 0x801A7A34, type = "func", source = "Calls entry_10 of the scenario when it exists, else Game_CallArea." }
 Game_UpdateScene = { addr = 0x801A7BF0, type = "func", source = "Runs the g_SceneStepHandlers callback selected by the scene state byte D_801448EA." }
 Scene_ResetEventState = { addr = 0x801A7C2C, type = "func", source = "Resets the scene state bytes and copies the 16-byte D_801C84AC table to g_SceneEventFlags." }
@@ -305,7 +314,9 @@ WorldMap_RunLocationGuide = { addr = 0x801A839C, type = "func", source = "Scene 
 Scene_RunGeneFound = { addr = 0x801A83DC, type = "func", source = "Scene event 44: sets the found gene's flag, shows the found-gene message with its name and plays the XA stream with the BGM paused until both finish." }
 WorldMap_RunFairyEntry = { addr = 0x801A852C, type = "func", source = "Scene event 55: shows the entry message, then requests the Fairy Village area picked from the highest set progress flag (185 down)." }
 Scene_DispatchObject = { addr = 0x801A86D4, type = "func", source = "Runs the g_SceneObjects callback selected by unk_7A of the actor, with the actor and g_SceneEventFlags." }
+Area_RunCellHook = { addr = 0x801A8728, type = "func", source = "Area_IsStepBlocked: the return point test, then the area's own cell hook by area id" }
 Scene_TestReturnPoint = { addr = 0x801A8A98, type = "func", source = "on flag 119 at the exit cell requests the area change to the saved return point" }
+Scene_RunReturnPointHook = { addr = 0x801A8B84, type = "func", source = "by area id runs the area's return point hook, 0 for other areas" }
 Game_CallArea = { addr = 0x801A8CB4, type = "func", source = "Finds the entry of g_GameAreaId in the 28-entry area handler table g_AreaHooks and calls its handler with the two coordinates; returns 0 when the area has none. Called by Game_ScenarioCall." }
 Script_Run = { addr = 0x801A8D38, type = "func", source = "Runs the actor script record at the cursor: flow ops first, then the group handler its high nibble selects; returns the facing selection." }
 Script_OpsRunFlow = { addr = 0x801A8F94, type = "func", source = "Runs the flow opcodes of an actor script: jumps, branches on flags, loops, script calls, facing offsets; hands 0xB0 sound opcodes on." }
@@ -418,6 +429,11 @@ Area_RunLadderStep = { addr = 0x801B3BFC, type = "func", source = "runs the Tida
 Area_EncounterFindZone = { addr = 0x801B3C3C, type = "func", source = "Returns the encounter zone entry of the current area whose bounds contain the cell; Area_EncounterRollThreshold and Area_EncounterCanStart read it." }
 Area_EncounterRollThreshold = { addr = 0x801B3CCC, type = "func", source = "Rolls the steps until the next encounter: s_EncounterStepThresholds[entry[4] * 2] plus a random roll capped at D_801CD1B9, stored in D_80145FB8." }
 Area_EncounterCanStart = { addr = 0x801B3EB0, type = "func", source = "Returns 0 when D_80145FB8 is 0 or above the limit; otherwise starts an encounter with Area_EncounterBuild(4, 0)." }
+Area_FindInteractTarget = { addr = 0x801B4150, type = "func", source = "Game_RequestInteract caller: looks for an actor in front of the leader, then at the neighbouring facings" }
+Area_FindInteractTargetAt = { addr = 0x801B43D0, type = "func", source = "actor in range at a position with a usable action and within 0x100 of the leader's height" }
+Area_TestCellCodeAhead = { addr = 0x801B4494, type = "func", source = "tests the cell ahead for a code; the wide walk uses the wide test, otherwise the single" }
+Area_TestCellCodeAheadSingle = { addr = 0x801B44DC, type = "func", source = "single-cell walk: tests the cell ahead of the actor for the wanted code" }
+Area_TestCellCodeAheadWide = { addr = 0x801B4D7C, type = "func", source = "wide walk: tests the cells ahead of the actor for the wanted code" }
 Party_CanSwitchLeader = { addr = 0x801B55C0, type = "func", source = "Reports whether the leader may be switched: false while a walk-busy flag is set or a party row of type 2 holds none of s_MenuBattlerTypes" }
 Game_LeaderSwitchRequest = { addr = 0x801B5684, type = "func", source = "Starts the leader switch when FIELD_INPUT_SWITCH_LEADER is pressed with two or more party members: sets FIELD_TASK_MODE_LEADER_SWITCH, whose last step scrolls to the new lead" }
 Game_MenuRequestField = { addr = 0x801B5758, type = "func", source = "Opens the field menu when the menu button is pressed and the menu is not locked; true when requested." }
@@ -431,8 +447,10 @@ Game_RewardZenny = { addr = 0x801B5E58, type = "func", source = "Plays common SE
 Game_RequestPersonalAction = { addr = 0x801B5EBC, type = "func", source = "Starts the lead character's personal action when FIELD_INPUT_PERSONAL_ACTION is pressed outside the world map, except for Garr, Rei, Ryu in pajamas and Whelp: sets FIELD_TASK_MODE_PERSONAL_ACTION, whose handler is picked from g_PersonalActions" }
 Game_RequestRockKick = { addr = 0x801B5F68, type = "func", source = "Starts the Teepo or Peco personal action when the leader runs (walk speed index 4) into a rock actor (a type 0x17 actor) on the facing cell: records its actor slot in the work byte +0x0B and sets FIELD_TASK_MODE_PERSONAL_ACTION at step 1 (Teepo Kick, Peco Bump)" }
 Game_RequestGarrPush = { addr = 0x801B6044, type = "func", source = "Starts Garr's personal action when the leader is Garr and has walked 16 frames against an object facing a cardinal direction: counts the frames in the work byte +0x0B, then sets FIELD_TASK_MODE_PERSONAL_ACTION at step 0 (Garr Push)" }
+Game_StartInteract = { addr = 0x801B60DC, type = "func", source = "starts the interaction with the found actor: route request, script pending flag or the leader's examine script" }
 Game_RequestInteract = { addr = 0x801B6258, type = "func", source = "on the interact button probes the facing and starts the talk" }
 Game_SetBattlefieldEntry = { addr = 0x801B6418, type = "func", source = "looks the world map area up in the battlefield table and sets the entry area" }
+Game_SetEntryFromWorldMapPoint = { addr = 0x801B690C, type = "func", source = "on cell code 0xA0, finds the world map point at the leader's cell and stages its area, facing and entry position" }
 Party_RunMoveStep = { addr = 0x801B69C0, type = "func", source = "Runs the g_PartyMoveStepHandlers handler the actor's step selects: mode 2 of the leader and follower tables." }
 Party_ScriptWalkRun = { addr = 0x801B6A04, type = "func", source = "Step 0 of g_PartyMoveStepHandlers: runs the g_PartyScriptWalkStepHandlers sub-step the actor's unk_03 selects, then advances its animation." }
 Party_ScriptWalkAlign = { addr = 0x801B6AB0, type = "func", source = "Script walk sub-step 0: snaps the actor onto the half-cell grid, then starts reading its script." }
@@ -690,8 +708,8 @@ g_GameShopStock = { addr = 0x801CA28C, size = 0x398, source = "The ShopStock rec
 D_801CA624 = { addr = 0x801CA624, size = 0xE8, source = "232 zeroed bytes of GAME.EMI data; no matched code reads them." }
 g_Abilities = { addr = 0x801CA70C, size = 0x11D0, source = "The 228 Ability records of GAME.EMI." }
 g_LevelGrowth = { addr = 0x801CB8DC, size = 0x15A8, source = "The LevelGrowth records of GAME.EMI: 0x318 bytes per character, with the experience of each level at 8-byte stride." }
-D_801CCE84 = { addr = 0x801CCE84, size = 0xF8, source = "The 62 sprite UV rectangles UI_SpriteGetRect returns by sprite id, one per menu sprite." }
-D_801CCF7C = { addr = 0x801CCF7C, size = 0xD4, source = "The 53 sprite UV rectangles UI_SpriteGetRect returns by sprite id, one per battle sprite." }
+g_UISpriteRects896 = { addr = 0x801CCE84, size = 0xF8, source = "UI_SpriteGetRect returns its entry when flags bit 0 is clear (page 896, 256)" }
+g_UISpriteRects832 = { addr = 0x801CCF7C, size = 0xD4, source = "UI_SpriteGetRect returns its entry when flags bit 0 is set (page 832, 256)" }
 s_ItemSpriteIds = { addr = 0x801CD050, size = 0x10, source = "Sprite id indexed by the item icon; UI_ListDrawItemRow passes the entry to UI_IconDraw." }
 s_ItemIconIds = { addr = 0x801CD060, size = 0xC, source = "Icon id by icon index; UI_ListDrawAbilityRow passes the entry to UI_IconDraw." }
 s_RouteStepScratch = { addr = 0x801CD06C, size = 0x20, source = "Actor_RequestRoute splits each two-byte entry into a route step and the scratch byte at unk_2A" }
@@ -701,7 +719,7 @@ g_PartyLeaderModeHandlers = { addr = 0x801CD0AC, source = "The 15 field task mod
 g_PartyLeaderStepHandlers = { addr = 0x801CD0E8, size = 0xC, source = "wait, walk by pad, walk end steps of the leader" }
 D_801CD0F4 = { addr = 0x801CD0F4, size = 0x8, source = "The four sound SE func_801B0E44 plays by the route byte: 0x103, 0x109, 0x10A and the silent 0." }
 g_GameLeaderSwitchStepHandlers = { addr = 0x801CD0FC, source = "The five steps of the leader switch; Game_LeaderSwitchRun runs the one header.step selects." }
-D_801CD110 = { addr = 0x801CD110, size = 0x8, source = "The two step handlers Game_MenuRun runs by g_Self->header.step." }
+g_GameMenuRunHandlers = { addr = 0x801CD110, size = 0x8, source = "Game_MenuRun calls the entry of the actor's header.step" }
 g_GameBattleGatherStepHandlers = { addr = 0x801CD118, size = 0x8, source = "start, wait steps" }
 g_ActorLeaderExamineStepHandlers = { addr = 0x801CD120, size = 0x10, source = "start, chest, end, record steps" }
 g_AreaClimbStepHandlers = { addr = 0x801CD130, size = 0x10, source = "the four step handlers of field task mode 8 (Area_Climb) indexed by header.step: grab, mount (Area_ClimbMount), climb with up, down and Interact, dismount (Area_ClimbDismount)" }
@@ -712,10 +730,10 @@ g_AreaSearchStepHandlers = { addr = 0x801CD1B0, size = 0x8, source = "give, end 
 s_EncounterStepThresholds = { addr = 0x801CD1B8, size = 0x10, source = "Pairs of total steps and random cap per menu entry, read by Area_EncounterRollThreshold." }
 D_801CD1B9 = { addr = 0x801CD1B9, size = 0x1, alias = true, source = "The encounter caps Area_EncounterRollThreshold reads by the entry's fifth byte times two." }
 s_MenuBattlerTypes = { addr = 0x801CD1C8, size = 0x4, source = "The three battler types Party_CanSwitchLeader accepts; it rejects a party whose status byte is none of them." }
-s_RouteSlotAlternates = { addr = 0x801CD1CC, size = 0xC, source = "func_801B60DC selects the alternate route step for a slot with this flag" }
+s_RouteSlotAlternates = { addr = 0x801CD1CC, size = 0xC, source = "Game_StartInteract selects the alternate route step for a slot with this flag" }
 D_801CD1D8 = { addr = 0x801CD1D8, size = 0x4C, source = "The 19 handlers func_801B2C38 and func_801BD394 run by the loaded EMIs character index." }
-D_801CD224 = { addr = 0x801CD224, size = 0x28, source = "The world-map battlefield pairs (AREA_ID, battle area) Game_SetBattlefieldEntry scans for the world the party is on." }
-D_801CD226 = { addr = 0x801CD226, size = 0x1, alias = true, source = "The second half of D_801CD224, read as a byte array by Game_SetBattlefieldEntry for the context seed of the world." }
+g_WorldMapBattlefields = { addr = 0x801CD224, size = 0x28, source = "Game_SetBattlefieldEntry compares the world id with its words" }
+D_801CD226 = { addr = 0x801CD226, size = 0x1, alias = true, source = "The second half of g_WorldMapBattlefields, read as a byte array by Game_SetBattlefieldEntry for the context seed of the world." }
 D_801CD24C = { addr = 0x801CD24C, size = 0x50, source = "The ten world-map destinations (area id, map id, entry position) func_801B6470 selects by the world id." }
 s_AreaScenePositions = { addr = 0x801CD29C, size = 0x8, source = "Map id and x, y pair per scene, read by func_801B6470." }
 D_801CD29D = { addr = 0x801CD29D, size = 0x1, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
@@ -756,7 +774,7 @@ D_801CD5BD = { addr = 0x801CD5BD, alias = true, source = "s_EncounterSpawnOffset
 s_EncounterEnemyOffsets = { addr = 0x801CD620, source = "Area_EncounterPlaceEnemies places each encounter enemy at its slot offset from the formation origin, rotated by facing", size = 0x120 }
 s_EncounterOriginNudges = { addr = 0x801CD740, source = "Area_EncounterPlaceParty tries each one-cell nudge of the formation origin until the cell is walkable", size = 0x30 }
 s_EncounterSpawnChances = { addr = 0x801CD770, size = 0x8, source = "Chance per slot; Area_EncounterRollEnemies keeps an entity when its random roll is within the entry." }
-D_801CD778 = { addr = 0x801CD778, size = 0x14, source = "The five encounter camera offsets Camera_SetEncounter adds to the origin, one per scroll direction." }
+g_CameraEncounterOffsets = { addr = 0x801CD778, size = 0x14, source = "Camera_SetEncounter reads the x and y offset of the encounter mode" }
 D_801CD77A = { addr = 0x801CD77A, size = 0x1, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
 s_BattleModeRecords = { addr = 0x801CD78C, size = 0xE0, source = "Four bytes per battle mode: the first is the battle options byte, and the seed is read by Game_BattleStartScripted and func_801BFE34." }
 D_801CD78D = { addr = 0x801CD78D, size = 0x1, alias = true, source = "A column of s_BattleModeRecords: func_801BFE34 reads every fourth byte as the work mode." }

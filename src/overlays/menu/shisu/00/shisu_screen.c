@@ -321,13 +321,13 @@ MATCH static void Menu_RunShisuStep2Sub2(void) {
 /* func_801D18E4 */
 MATCH static void Menu_SetState(void) {
     u8* count;
-    u8  value;
+    u8  state;
 
     count                  = &g_MenuStep.state;
-    value                  = *count;
+    state                  = *count;
     D_801DA0C0.header.mode = 2;
     D_801DA048.header.mode = 2;
-    *count                 = value + 1;
+    *count                 = state + 1;
 }
 
 MATCH static void func_801D1910(void) {

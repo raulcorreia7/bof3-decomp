@@ -5,13 +5,13 @@
 MATCH void Char_HPAdd(s32 amount, u8 char_id) {
     Character* record;
     s32        slot;
-    u16        value;
+    u16        hp;
 
     record = &g_Characters[g_CharSlot[char_id]];
-    value  = record->hp;
-    if (value < record->stats.max_hp) {
-        record->hp = value + amount;
-        if (record->stats.max_hp < (u16)(value + amount)) {
+    hp     = record->hp;
+    if (hp < record->stats.max_hp) {
+        record->hp = hp + amount;
+        if (record->stats.max_hp < (u16)(hp + amount)) {
             record->hp = record->stats.max_hp;
         }
         slot = g_GameState->unk_13A[2];

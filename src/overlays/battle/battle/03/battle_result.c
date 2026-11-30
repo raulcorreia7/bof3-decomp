@@ -334,7 +334,7 @@ MATCH void Battle_WriteBackParty(void) {
             i += 1;
         } while ((u32)(i & BYTE_MASK) < g_Battle.party_count);
     }
-    func_801DD08C();
+    Battle_CopyCharactersToMembers();
     counter                      = &g_GameEntrySubstate;
     count                        = *counter;
     g_Battle.outcome.event_flags = 0;
@@ -349,12 +349,12 @@ MATCH void Battle_WriteBackParty(void) {
 /* func_801D74D4 */
 MATCH void Battle_ResultWaitWindow(void) {
     volatile u8* counter;
-    u8           value;
+    u8           steps;
 
     if (WINDOW_EFFECT_IDLE()) {
         counter         = &g_Battle.phase.sub_step;
-        value           = *counter;
+        steps           = *counter;
         g_AreaDrawFlags = 0;
-        *counter        = value - 1;
+        *counter        = steps - 1;
     }
 }

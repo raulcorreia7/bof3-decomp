@@ -2,7 +2,7 @@
 #include "area092_13.h"
 
 /* func_801F2C1C */
-MATCH void Area_AnswerRunStep(void) {
+MATCH void Area_AnswerSetScenarioStep(void) {
     s8 choice = g_UIMessageChoice;
 
     g_UIMessageRequest = D_801F41B0[choice];

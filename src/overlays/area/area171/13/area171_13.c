@@ -168,22 +168,7 @@ MATCH void Area_DrawEntryCellQuads(s32 sample_ground) {
     }
 }
 
-MATCH void Area_PlantPulseDraw(void) {
-    POLY_F4* prim;
-    s32      mode;
-
-    mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, mode);
-    prim = GFX_CURSOR(POLY_F4);
-    SetPolyF4(prim);
-    PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
-    setRGB0(prim, 0, 0x30, D_801F3F88[SELF(Actor)->header.step] * 8);
-    GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_F4));
-    if ((g_FrameCount & 7) == 0) {
-        SELF(Actor)->header.step = (SELF(Actor)->header.step + 1) & 3;
-    }
-}
+#include "overlays/area/shared/Area_PlantPulseDraw.h"
 
 /* func_801F34F8 */
 MATCH static void Area_AnswerStartInn(void) {

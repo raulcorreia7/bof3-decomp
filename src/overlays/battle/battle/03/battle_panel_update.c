@@ -27,15 +27,15 @@ MATCH void Battle_UpdatePartyPanel(void) {
 /* func_801E915C */
 MATCH void Battle_SlideInPartyPanel(void) {
     MenuPanelTask* panel;
-    s16            value;
+    s16            y;
 
     panel = g_UIPanelCurrent;
-    value = panel->pos.vy;
-    if (value < 0xC9) {
+    y     = panel->pos.vy;
+    if (y < 0xC9) {
         panel->pos.vy = 200;
         panel->state += 1;
     } else {
-        panel->pos.vy = (value - 4);
+        panel->pos.vy = (y - 4);
     }
     Battle_DrawPartyPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
 }
@@ -681,17 +681,17 @@ MATCH void Battle_DoNothing(void) {
 /* func_801EAB6C */
 MATCH static u8 Battle_CountMessageChars(u8* message) {
     u8  count;
-    u32 value;
+    u32 code;
 
     count = 0;
-    value = *message;
-    while (value != 0u) {
-        if (((value - 0x12u) < 2u) || (value == 0x15u)) {
+    code  = *message;
+    while (code != 0u) {
+        if (((code - 0x12u) < 2u) || (code == 0x15u)) {
             message += 1;
         }
         message += 1;
         count += 1;
-        value = *message;
+        code = *message;
     }
     return count;
 }

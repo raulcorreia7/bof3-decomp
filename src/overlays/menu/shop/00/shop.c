@@ -2,7 +2,7 @@
 #include "shop_00.h"
 
 static void func_801D3710(void);
-static void func_801D3560(u16* result_code);
+static void Shop_PickPricePercent(u16* result_code);
 static void Shop_Equip(u8 character_id, u8 slot, u8 item_id);
 
 /* Step table dispatched by the shop state counter. */
@@ -116,7 +116,7 @@ MATCH void Shop_OpenSlideIn(void) {
             break;
         }
     }
-    func_801D3560(&g_ShopPricePercent);
+    Shop_PickPricePercent(&g_ShopPricePercent);
 }
 
 /* func_801D1254 */
@@ -984,7 +984,8 @@ MATCH void Shop_SellOnlyClose(void) {
 
 /* Stock list (stride 0x140 per entry) and item-name table (stride 0xA4). */
 
-MATCH static void func_801D3560(u16* result_code) {
+/* func_801D3560 */
+MATCH static void Shop_PickPricePercent(u16* result_code) {
     u8         i;
     u8         item;
     Character* entry;

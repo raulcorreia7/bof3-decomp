@@ -171,6 +171,7 @@ Battle_DrawTile = { addr = 0x801D9DBC, type = "func", source = "battle routine; 
 Battle_DrawGaugeBar = { addr = 0x801D9E9C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawStatLabel = { addr = 0x801DA078, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawTileSprite = { addr = 0x801DA14C, type = "func", source = "Draws the battle tile sprite." }
+Battle_DrawGlyph = { addr = 0x801DA328, type = "func", source = "draws one 8x8 sprite from the font page at u and v with a clut" }
 Battle_DrawLine = { addr = 0x801DA408, type = "func", source = "Queues one flat-coloured LINE_F2 from (x0, y0) to (x1, y1) in the given r, g, b; draws the panel edges in func_801D8690 and func_801D8DF8 (UI_WindowDrawLine is the grey-level resident variant)." }
 Battle_DrawBlendedLine = { addr = 0x801DA4B4, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawPanelLine = { addr = 0x801DA5A8, type = "func", source = "draws one semi-transparent coloured line of a battle panel frame with the font texture page" }
@@ -196,8 +197,11 @@ Battle_RollBaseDamage = { addr = 0x801DCAD8, type = "func", source = "Rolls the 
 Battle_CalcPartyDefense = { addr = 0x801DCCB0, type = "func", source = "Averages the party defense for the damage reduction." }
 Battle_ScaleDamage = { addr = 0x801DCD50, type = "func", source = "Scales the base damage Battle_RollBaseDamage computed: a falloff for large values, the random spread D_801EAFA0, the element resistance and the holy resistance of the target; returns the result rounded to 16 bits." }
 Battle_SetPoisonDamage = { addr = 0x801DCEF8, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_CopyMembersToCharacters = { addr = 0x801DCFD0, type = "func", source = "copies each party member's 0xA0-byte character record into g_Characters by character index" }
+Battle_CopyCharactersToMembers = { addr = 0x801DD08C, type = "func", source = "copies each party member's character record from g_Characters into the member record" }
 Battle_CancelTurn = { addr = 0x801DD14C, type = "func", source = "Cancels a battler's queued command and removes it from the turn order by overwriting its g_BattleTurnOrder entry with 0xFF." }
 Battle_InsertTurnFirst = { addr = 0x801DD26C, type = "func", source = "Puts battler arg0 at the head of the turn order: steps g_BattleTurnCursor back one and stores the battler there." }
+Battle_QueueAttackCommands = { addr = 0x801DD29C, type = "func", source = "gives each listed member an attack command at target 3 until three commands are queued" }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "the symbols source says it integrates the effect velocity pairs that func_801F0E54 reads by the ticker; body moves the work record" }
 Battle_CanPartyReprisal = { addr = 0x801DD448, type = "func", source = "The party member answers an enemy attack." }
 Battle_GivePartyExp = { addr = 0x801DD59C, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -205,6 +209,7 @@ Battle_IsExpRecipient = { addr = 0x801DD704, type = "func", source = "not blocke
 Battle_GetBattlerRecord = { addr = 0x801DD760, type = "func", source = "party row or enemy row by battler index" }
 Battle_GetCharacterSlot = { addr = 0x801DD7AC, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_WrapTargetIndex = { addr = 0x801DD7D8, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_UpdateBlink = { addr = 0x801DD800, type = "func", source = "steps g_Battle.blink by 2 between 0 and 0x1F, turning at both ends" }
 Battle_PlayEffectSE = { addr = 0x801DD858, type = "func", source = "plays the SE of one battle effect for the current character from the effect SE table" }
 Battle_SaveMemberStats = { addr = 0x801DD8AC, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_GetMaxEnemyLevel = { addr = 0x801DD978, type = "func", source = "highest level over the live enemy rows" }
@@ -247,6 +252,7 @@ Battle_IsPartyMemberBlocked = { addr = 0x801DEE4C, type = "func", source = "retu
 Battle_DispatchPartyMode = { addr = 0x801DEEB4, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_PartyModeInit = { addr = 0x801DEF0C, type = "func", source = "slot 0 of g_BattlePartyModeHandlers; re-arms the work record" }
 Battle_PartyDoNothing = { addr = 0x801DEFDC, type = "func", source = "empty; slot 1 of g_BattlePartyModeHandlers" }
+Battle_PartyPickAnimScript = { addr = 0x801DEFE4, type = "func", source = "picks the pose script from the facing and the victory or KO state" }
 Battle_PartyRequestFacingAnim = { addr = 0x801DF34C, type = "func", source = "Script_Request of the facing animation (status 0x800 picks another)" }
 Battle_PartyRunIdle = { addr = 0x801DF3F8, type = "func", source = "Party mode 3 steps." }
 Battle_PartyStartTargetFlash = { addr = 0x801DF768, type = "func", source = "selection latch on the party member: GFX_PaletteAllocFade, step 1" }

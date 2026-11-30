@@ -6,7 +6,7 @@ static s32 Area_SwitchPatternState(void);
 /* area109's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH void Area_SwitchPatternDraw(void) {
+MATCH void Area_SwitchPatternUpdate(void) {
     u8  step;
     u16 height;
     s32 shade;

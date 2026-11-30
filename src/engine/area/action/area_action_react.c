@@ -7,7 +7,7 @@ MATCH void AreaAction_FindSmall(void) {
 
     ui_mode = GAME_REQUEST_MESSAGE;
     if (!ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot])) {
-        TEXT_Format(&g_TextVariables[0], D_80195F0C, 2);
+        TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, 2);
         UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
         g_SysThreads[0].tail.game_entry.request = ui_mode;
         SELF(Actor)->work[1]                    = 4;
@@ -17,7 +17,7 @@ MATCH void AreaAction_FindSmall(void) {
 /* func_801AD184 */
 MATCH void AreaAction_FindLarge(void) {
     if (!ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot])) {
-        TEXT_Format(&g_TextVariables[0], D_80195F0C, 5);
+        TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, 5);
         UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
         g_SysThreads[0].tail.game_entry.request = GAME_REQUEST_MESSAGE;
         SELF(Actor)->work[1]                    = 4;

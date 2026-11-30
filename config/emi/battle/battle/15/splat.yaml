@@ -79,7 +79,7 @@ segments:
       - [0x154E0, c, battle_init_enemy]
       - [0x1575C, c, battle_enemy_roster]
       - [0x16A6C, c, battle_effect_dispatch]
-      - [0x17544, c, func_800ADD44]
+      - [0x17544, c, Battle_CommandGridIconStart]
       - [0x1766C, c, battle_action_effect]
       - [0x179F8, c, battle_selection_effects]
       - [0x1855C, c, battle_range]

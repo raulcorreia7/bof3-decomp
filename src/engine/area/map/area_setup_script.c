@@ -134,16 +134,16 @@ MATCH void Area_RunSetupIfNot(u8* cursor) {
 /* func_801A42F0 */
 /* Runs the next record or control code of an if block: its end code counts down, its else code sets the flag. */
 MATCH u8* Area_RunSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) {
-    u8 value;
+    u8 opcode;
 
-    value = *cursor;
-    if (value >= AREA_SETUP_CONTROL_IF) {
-        if (value < AREA_SETUP_CONTROL_BLOCK_ELSE) {
+    opcode = *cursor;
+    if (opcode >= AREA_SETUP_CONTROL_IF) {
+        if (opcode < AREA_SETUP_CONTROL_BLOCK_ELSE) {
             cursor = Area_RunSetupBranch(cursor);
-        } else if (value == AREA_SETUP_CONTROL_BLOCK_END) {
+        } else if (opcode == AREA_SETUP_CONTROL_BLOCK_END) {
             *ends_left -= 1;
         } else {
-            if (value == AREA_SETUP_CONTROL_BLOCK_ELSE) {
+            if (opcode == AREA_SETUP_CONTROL_BLOCK_ELSE) {
                 *in_else = 1;
             }
             cursor += 1;
@@ -157,22 +157,22 @@ MATCH u8* Area_RunSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) {
 /* func_801A4374 */
 /* Steps over the next record or control code of an if block: its end code counts down, its else code sets the flag. */
 MATCH u8* Area_SkipSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) {
-    u8 value;
+    u8 opcode;
 
-    value = *cursor;
-    if (value >= AREA_SETUP_CONTROL_IF) {
-        if (value < AREA_SETUP_CONTROL_BLOCK_ELSE) {
+    opcode = *cursor;
+    if (opcode >= AREA_SETUP_CONTROL_IF) {
+        if (opcode < AREA_SETUP_CONTROL_BLOCK_ELSE) {
             cursor = Area_SkipSetupBranch(cursor);
-        } else if (value == AREA_SETUP_CONTROL_BLOCK_END) {
+        } else if (opcode == AREA_SETUP_CONTROL_BLOCK_END) {
             *ends_left -= 1;
         } else {
-            if (value == AREA_SETUP_CONTROL_BLOCK_ELSE) {
+            if (opcode == AREA_SETUP_CONTROL_BLOCK_ELSE) {
                 *in_else = 1;
             }
             cursor += 1;
         }
     } else {
-        cursor = &cursor[s_ScriptOpcodeLengths[value >> 4]];
+        cursor = &cursor[s_ScriptOpcodeLengths[opcode >> 4]];
     }
     return cursor;
 }
