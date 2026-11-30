@@ -21,9 +21,9 @@ extern u8 D_80146871;
 extern Callback           g_SceneModeTasks[];
 extern u8                 D_801FE280[];
 /* D_801FE29C */
-extern Callback           g_SceneFrameRoutines[];
+extern Callback           g_SceneFrameHandlers[];
 /* D_801FE2A8 */
-extern Callback           g_SceneStateRoutines[];
+extern Callback           g_SceneStateHandlers[];
 extern SceneActorCallback D_801FE308[66];
 
 extern u8 D_801FE350;

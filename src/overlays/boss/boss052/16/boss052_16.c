@@ -8,7 +8,7 @@ static void Boss_EndBattle(void);
 
 /* func_800C1810 */
 MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
 }
 
 /* func_800C1854 */
@@ -18,7 +18,7 @@ MATCH static void Boss_InitEnemyAction(void) {
 
 /* func_800C18B8 */
 MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
 }
 
 /* func_800C18FC */
@@ -35,7 +35,7 @@ MATCH void Boss_StartDeath(void) {
 
 /* func_800C1984 */
 MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeRoutines[(u8)mode]();
+    g_BossEnemyScriptModeHandlers[(u8)mode]();
 }
 
 /* func_800C19BC */
@@ -105,7 +105,7 @@ MATCH static void Boss_EndBattle(void) {
 
 /* func_800C1D54 */
 MATCH static void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(g_BossModeEnemy2Routines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeEnemy2Handlers, 1, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_RunSubStep.h"

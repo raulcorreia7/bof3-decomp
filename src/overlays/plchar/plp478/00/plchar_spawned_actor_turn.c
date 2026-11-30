@@ -5,7 +5,7 @@
 
 /* func_801CF488 */
 MATCH static void PlChar_RunSpawnedActorTurnMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeHandlers, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_ClaimHelperSlotStep.h"
@@ -19,10 +19,10 @@ MATCH static void PlChar_StartSpawnedActorTurn(void) {
 
 /* func_801CF650 */
 MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
+    g_PlCharRouteModeHandlers[SELF(Actor)->unk_2C]();
 }
 
 /* func_801CF694 */
 MATCH static void PlChar_RunCharacterMode(void) {
-    g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
+    g_PlCharCharacterModeHandlers[SELF(Actor)->unk_2C]();
 }

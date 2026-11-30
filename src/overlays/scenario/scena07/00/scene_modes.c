@@ -18,8 +18,8 @@ static void          func_801FA38C(void);
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 /* func_801F6E10 */
-MATCH static void Scene_RunActorStep(void) {
-    SYS_DISPATCH_TASK(g_SceneActorStepRoutines, 2, g_Self);
+MATCH void Scene_RunActorStep(void) {
+    SYS_DISPATCH_TASK(g_SceneActorStepHandlers, 2, g_Self);
 }
 
 /* func_801F6E54 */
@@ -1044,8 +1044,8 @@ MATCH static void func_801FA38C(void) {
 }
 
 /* func_801FA65C */
-MATCH static void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
+MATCH void Scene_RunFrame(void) {
+    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
 MATCH static void func_801FA698(void) {
@@ -1126,8 +1126,8 @@ MATCH static void Scene_ModeEnterArea(void) {
 }
 
 /* func_801FAA2C */
-MATCH static void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
+MATCH void Scene_ModeRun(void) {
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801FAA68 */

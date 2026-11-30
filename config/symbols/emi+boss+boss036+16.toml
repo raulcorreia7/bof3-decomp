@@ -22,13 +22,13 @@ Boss_RunModeEnemy3 = { addr = 0x800C1EA0, type = "func", source = "body runs the
 Boss_RunSubStep = { addr = 0x800C1EE4, type = "func", source = "Runs the sub-step handler that the actor step byte (byte 0x02) selects from the three callbacks at D_800C1804 in boss036." }
 Effect_AddActor = { addr = 0x800C1FA4, type = "func", source = "Adds the effect's actor and advances header.step (byte 0x02) once BATTLE_STATE_EFFECT_PLAYING is set." }
 Boss_ResetEffect = { addr = 0x800C2000, type = "func", source = "calls Effect_Reset" }
-g_BossModeRoutines = { addr = 0x800C2034, source = "table of Boss_RunMode" }
-g_BossStepRoutines = { addr = 0x800C2064, source = "table of Boss_RunStep" }
-g_BossStep2Routines = { addr = 0x800C206C, source = "table Boss_RunStep2 dispatches by its mode, step or sub-step index" }
-g_BossEnemyScriptModeRoutines = { addr = 0x800C2074, source = "table of Boss_EnemyScriptMode" }
-g_BossModeEnemy2Routines = { addr = 0x800C2080, source = "table Boss_RunModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossEnemyScriptEnemy2ModeRoutines = { addr = 0x800C20B0, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
-g_BossEnemy3ModeRoutines = { addr = 0x800C20BC, source = "table of Boss_RunModeEnemy3: the routine its mode byte selects" }
+g_BossModeHandlers = { addr = 0x800C2034, source = "table of Boss_RunMode" }
+g_BossStepHandlers = { addr = 0x800C2064, source = "table of Boss_RunStep" }
+g_BossStep2Handlers = { addr = 0x800C206C, source = "table Boss_RunStep2 dispatches by its mode, step or sub-step index" }
+g_BossEnemyScriptModeHandlers = { addr = 0x800C2074, source = "table of Boss_EnemyScriptMode" }
+g_BossModeEnemy2Handlers = { addr = 0x800C2080, source = "table Boss_RunModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossEnemyScriptEnemy2ModeHandlers = { addr = 0x800C20B0, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
+g_BossEnemy3ModeHandlers = { addr = 0x800C20BC, source = "table of Boss_RunModeEnemy3: the routine its mode byte selects" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }
 Battle_RequestEnemyScript = { addr = 0x801E2314, type = "func", source = "Requests the script at index script_index of the current enemy (g_BattleCurrentEnemy) for the task actor, by its facing; bit 0x80 of the script byte sets the actor flag unk_2A.", alias = true }

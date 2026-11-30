@@ -5,7 +5,7 @@
 
 /* func_801CE610 */
 MATCH static void PlChar_RunGarrFieldTaskMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskModeHandlers, 2, g_Self);
 }
 
 /* func_801CE654 */
@@ -26,7 +26,7 @@ MATCH static void PlChar_RunGarrFieldTask(void) {
 
 /* func_801CEBFC */
 MATCH static void PlChar_RunMomoRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharMomoRouteModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharMomoRouteModeHandlers, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

@@ -45,13 +45,13 @@ extern u8 D_8014554F[];
 
 /* D_801FE80C */
 /* D_801FE820 */
-extern Callback        g_SceneActorModeRoutines[];
+extern Callback        g_SceneActorModeHandlers[];
 extern SceneTriggerRow D_801FE894[16];
 /* D_801FE8F4 */
-extern Callback        g_SceneFrameRoutines[];
+extern Callback        g_SceneFrameHandlers[];
 
 /* D_801FE900 */
-extern Callback g_SceneStateRoutines[];
+extern Callback g_SceneStateHandlers[];
 extern u8       D_801FE938[];
 
 extern s8  D_801FE94C[4];

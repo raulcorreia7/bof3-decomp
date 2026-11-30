@@ -27,11 +27,11 @@ PlChar_StartSpawnedActorTurn = { addr = 0x801CFAA8, type = "func", source = "sam
 PlChar_ClearModeIfSlotFree = { addr = 0x801CFBC0, type = "func", source = "Clears the panel mode byte of g_Game.current when the actor slot in param.actor_slot has header.flags 0; always runs Script_AnimStepLoop." }
 PlChar_RunCharacterRouteMode = { addr = 0x801CFC2C, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801CFC70, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrFieldTaskMode, PlChar_RunWalkProbeMode, PlChar_RunSpawnedActorTurnMode" }
-g_PlCharGarrRouteModeRoutines = { addr = 0x801CFCB4, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharGarrFieldTaskModeRoutines = { addr = 0x801CFCC0, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
-g_PlCharRyuAdultRouteModeRoutines = { addr = 0x801CFCC8, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharWalkProbeModeRoutines = { addr = 0x801CFCD4, source = "table PlChar_RunWalkProbeMode dispatches by its mode, step or sub-step index" }
-g_PlCharNinaAdultRouteModeRoutines = { addr = 0x801CFCE0, source = "table PlChar_RunNinaAdultRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharSpawnedActorTurnModeRoutines = { addr = 0x801CFCEC, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
-g_PlCharRouteModeRoutines = { addr = 0x801CFCF4, source = "table of PlChar_RunCharacterRouteMode" }
-g_PlCharCharacterModeRoutines = { addr = 0x801CFD00, source = "table of PlChar_RunCharacterMode" }
+g_PlCharGarrRouteModeHandlers = { addr = 0x801CFCB4, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharGarrFieldTaskModeHandlers = { addr = 0x801CFCC0, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
+g_PlCharRyuAdultRouteModeHandlers = { addr = 0x801CFCC8, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharWalkProbeModeHandlers = { addr = 0x801CFCD4, source = "table PlChar_RunWalkProbeMode dispatches by its mode, step or sub-step index" }
+g_PlCharNinaAdultRouteModeHandlers = { addr = 0x801CFCE0, source = "table PlChar_RunNinaAdultRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharSpawnedActorTurnModeHandlers = { addr = 0x801CFCEC, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
+g_PlCharRouteModeHandlers = { addr = 0x801CFCF4, source = "table of PlChar_RunCharacterRouteMode" }
+g_PlCharCharacterModeHandlers = { addr = 0x801CFD00, source = "table of PlChar_RunCharacterMode" }

@@ -10,7 +10,7 @@
 
 /* func_801CF12C */
 MATCH static void PlChar_RunTeepoRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharTeepoRouteModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharTeepoRouteModeHandlers, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

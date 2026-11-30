@@ -3,7 +3,7 @@
 
 /* func_801CE404 */
 MATCH static void PlChar_RunRyuRouteMode(void) {
-    g_PlCharRyuRouteModeStepRoutines[SELF(Actor)->header.step]();
+    g_PlCharRyuRouteModeStepHandlers[SELF(Actor)->header.step]();
 }
 
 #include "overlays/plchar/shared/func_801CE448.h"
@@ -12,7 +12,7 @@ MATCH static void PlChar_RunRyuRouteMode(void) {
 
 /* func_801CE72C */
 MATCH static void PlChar_RunWalkProbeMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharWalkProbeModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharWalkProbeModeHandlers, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/func_801CE770.h"

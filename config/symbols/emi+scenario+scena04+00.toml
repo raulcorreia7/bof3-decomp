@@ -22,9 +22,9 @@ Party_ResetToRyuNinaYoung = { addr = 0x801FA0B4, type = "func", source = "Loads 
 Scene_SetPartyRyuYoungNinaYoungMomo = { addr = 0x801FA12C, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Momo, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_ModeIdle_801FA178 = { addr = 0x801FA178, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_SceneEntityDispatch = { addr = 0x801FA180, source = "scenario entity dispatch table" }
-g_SceneActorModeRoutines = { addr = 0x801FA198, source = "table Scene_RunActorMode dispatches by its mode, step or sub-step index" }
-g_SceneFrameRoutines = { addr = 0x801FA204, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
-g_SceneStateRoutines = { addr = 0x801FA210, source = "table of Scene_ModeRun" }
+g_SceneActorModeHandlers = { addr = 0x801FA198, source = "table Scene_RunActorMode dispatches by its mode, step or sub-step index" }
+g_SceneFrameHandlers = { addr = 0x801FA204, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
+g_SceneStateHandlers = { addr = 0x801FA210, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FA224, source = "scenario actor dispatch table" }
 g_ScenePositions = { addr = 0x801FA228, source = "scene position lookup table" }
 g_ScenePositionDispatch = { addr = 0x801FA230, source = "scene position dispatch handlers" }

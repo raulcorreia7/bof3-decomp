@@ -57,8 +57,8 @@ MATCH static void func_801F7200(void) {
 }
 
 /* func_801F7288 */
-MATCH static void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
+MATCH void Scene_RunFrame(void) {
+    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
 /* func_801F72C4 */
@@ -239,8 +239,8 @@ MATCH static void Scene_ModeEnterArea(void) {
 }
 
 /* func_801F7748 */
-MATCH static void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
+MATCH void Scene_ModeRun(void) {
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F7784 */

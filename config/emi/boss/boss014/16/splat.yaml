@@ -22,6 +22,6 @@ segments:
     subsegments:
       - [0x328, bin, boss014_16_data]
       - [0x334, bin, g_BossEnemyActions]
-      - [0x344, bin, g_BossModeRoutines]
-      - [0x374, bin, g_BossEnemyScriptModeRoutines]
+      - [0x344, bin, g_BossModeHandlers]
+      - [0x374, bin, g_BossEnemyScriptModeHandlers]
   - [0x3BC]

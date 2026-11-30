@@ -28,6 +28,6 @@ segments:
     align: 4
     subsegments:
       - [0x5804, bin, g_Scenario14Handlers]
-      - [0x5824, bin, g_SceneStateRoutines]
+      - [0x5824, bin, g_SceneStateHandlers]
       - [0x5868, bin, g_SceneActorDispatch]
   - [0x58C4]

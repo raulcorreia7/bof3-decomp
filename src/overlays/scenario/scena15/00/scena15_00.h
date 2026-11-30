@@ -23,7 +23,7 @@ s32  func_801FDC6C(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
 
 /* D_801FE57C */
 /* D_801FE590 */
-extern Callback g_SceneActorModeRoutines[];
+extern Callback g_SceneActorModeHandlers[];
 extern Callback D_801FE5A0[];
 extern Callback D_801FE5B0[];
 extern Callback D_801FE5C0[];
@@ -56,10 +56,25 @@ extern s16      D_801492DC;
 extern Callback D_801FE5CC[];
 extern u8       D_801FE608[];
 /* D_801FE66C */
-extern Callback g_SceneFrameRoutines[];
+extern Callback g_SceneFrameHandlers[];
 /* D_801FE678 */
-extern Callback g_SceneStateRoutines[];
-extern u8       D_801FE694[];
+extern Callback g_SceneStateHandlers[];
+extern s8       D_801FE6E8[];
+/* D_801FE6EC */
+void            func_801F83AC(Vec2U16* out);
+/* func_801F8704 */
+void            Scene_TintPartyExceptRyu(void);
+extern u8       D_80143F1D;
+extern u8       D_80148660;
+extern u8       D_801FE608[];
+extern u8       D_801FE71C[];
+/* The scene band's velocity. */
+extern Vec3S32  D_801FE738;
+extern u8       D_801FE748;
+extern u8       D_801FE74C;
+void            func_801F8958(void);
+void            func_801F9020(Coord* position, s32* step);
+void            func_801F92F0(Coord* position, s32* step);
 
 extern u8      D_801FE6C8[];
 extern s8      D_801FE6E8[];

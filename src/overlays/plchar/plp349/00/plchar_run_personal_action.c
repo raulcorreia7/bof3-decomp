@@ -6,12 +6,12 @@
 
 /* func_801CE610 */
 MATCH static void PlChar_RunPersonalActionMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPersonalActionModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPersonalActionModeHandlers, 2, g_Self);
 }
 
 /* func_801CE654 */
 MATCH static void PlChar_RunPersonalActionSubMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPersonalActionSubModeRoutines, 3, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPersonalActionSubModeHandlers, 3, g_Self);
 }
 
 MATCH static void func_801CE698(void) {

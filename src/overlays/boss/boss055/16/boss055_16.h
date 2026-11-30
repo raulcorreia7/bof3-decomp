@@ -30,16 +30,16 @@ extern u8               D_800C34F0[];
 extern u16              D_800C34FC[];
 extern u8               D_800C352C[];
 /* D_800C356C */
-extern Callback         g_BossModeRoutines[];
+extern Callback         g_BossModeHandlers[];
 /* D_800C359C */
-extern Callback         g_BossStepRoutines[];
+extern Callback         g_BossStepHandlers[];
 /* D_800C35A4 */
-extern Callback         g_BossStep2Routines[];
+extern Callback         g_BossStep2Handlers[];
 extern Callback         D_800C35AC[];
 extern Callback         D_800C35B4[];
 extern Callback         D_800C35CC[];
 /* D_800C35EC */
-extern Callback         g_BossEnemyScriptModeRoutines[];
+extern Callback         g_BossEnemyScriptModeHandlers[];
 extern Callback         D_800C35F8[];
 /* D_801EB630 */
 
@@ -48,6 +48,6 @@ u8 Battle_IsEnemyBlockedOnce(void);
 
 extern Pos2     D_800C34D4[];
 extern Callback D_800C35D8[];
-extern Callback g_BossEffectModeRoutines[];
+extern Callback g_BossEffectModeHandlers[];
 
 #endif

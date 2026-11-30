@@ -232,8 +232,8 @@ MATCH void func_801F75BC(u8 weight, u8 shade) {
 }
 
 /* func_801F77A8 */
-MATCH static void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneActorModeRoutines, 1, g_Self);
+MATCH void Scene_RunActorMode(void) {
+    SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
 MATCH static void func_801F77EC(void) {
@@ -514,8 +514,8 @@ MATCH static void func_801F8034(s32 x, s32 y, s32 depth, s32 size, u32 tag) {
 }
 
 /* func_801F8124 */
-MATCH static void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
+MATCH void Scene_RunFrame(void) {
+    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
 MATCH static void func_801F8160(void) {
@@ -624,8 +624,8 @@ MATCH static void func_801F817C(void) {
 }
 
 /* func_801F863C */
-MATCH static void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
+MATCH void Scene_ModeRun(void) {
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F8678 */

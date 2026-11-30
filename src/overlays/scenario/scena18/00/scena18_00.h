@@ -8,7 +8,7 @@
 
 extern Callback D_801F6D6C[];
 /* D_801F6D78 */
-extern Callback g_SceneStateRoutines[];
+extern Callback g_SceneStateHandlers[];
 
 /* D_801F6D7C */
 
