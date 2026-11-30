@@ -358,20 +358,32 @@ extern u8              D_800B4E9E[5];
 extern DragonFormStats g_DragonFormStats[21];
 extern u8              D_800B5008[21][8];
 extern u16             D_800B51E8[4][2];
-extern u8              D_800B70AC[];
-extern PartyMember     s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
+extern u8              g_BattleAiActionSlots[36];
+
+/* One voice line of a g_BattleVoiceLists list: the stream, started as stream + 0x1000, and the id it answers. */
+typedef struct BattleVoiceLine {
+    u16 stream;
+    u16 id;
+} BattleVoiceLine;
+
+ASSERT_SIZE(BattleVoiceLine, 0x4);
+
+extern BattleVoiceLine  s_BattleVoiceLines[983];
+extern BattleVoiceLine* g_BattleVoiceLists[217];
+extern u8               D_800B70AC[];
+extern PartyMember      s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 /* D_800B50B0 */
-extern Callback        g_BattleJumpAttackStepHandlers[7];
-extern Callback        D_800B50CC[2];
+extern Callback         g_BattleJumpAttackStepHandlers[7];
+extern Callback         D_800B50CC[2];
 /* D_800B50D4 */
-extern Callback        g_BattleUpdateAfterimageHandlers[];
-extern u8              D_800B50DC[];
-extern u8              D_800B50E4[];
-extern u16             D_800B50EC[][7];
+extern Callback         g_BattleUpdateAfterimageHandlers[];
+extern u8               D_800B50DC[];
+extern u8               D_800B50E4[];
+extern u16              D_800B50EC[][7];
 /* D_800B5108 */
-extern Callback        g_BattleLoadScriptedEncounterHandlers[];
+extern Callback         g_BattleLoadScriptedEncounterHandlers[];
 /* The entry `offset` bytes into the effect module g_BattleEffectModule, where an archive loads,, or in the boss image g_BattleBossModule. */
-extern u8              g_BattleEffectModule[];
+extern u8               g_BattleEffectModule[];
 #define BATTLE_EFFECT_ENTRY(offset) ((Callback)(g_BattleEffectModule + (offset)))
 extern u8 g_BattleBossModule[];
 #define BATTLE_BOSS_ENTRY(offset) ((Callback)(g_BattleBossModule + (offset)))
