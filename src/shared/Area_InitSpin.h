@@ -6,7 +6,7 @@ MATCH void Area_InitSpin(SpinEffect* spin) {
     s16         rot[3];
 
     work           = spin;
-    self        = SELF(Actor);
+    self           = SELF(Actor);
     work->origin.x = self->pos.x.fixed;
     work->origin.y = self->pos.y.fixed;
     work->origin.z = self->pos.z.fixed;
