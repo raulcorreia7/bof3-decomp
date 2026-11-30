@@ -84,7 +84,9 @@ def _extract_functions(base: Path) -> None:
     A function of a multi-function unit gets the unit file's header (`macro.inc`, `.set`, the
     section), so its file assembles alone, as the file of a one-function unit does.
     """
-    for path in sorted(base.glob("*.s")):
+    for path in sorted(base.rglob("*.s")):
+        if path.relative_to(base).parts[0] == _DATA_DIR:
+            continue
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines(
             keepends=True
         )
@@ -116,7 +118,7 @@ def _extract_functions(base: Path) -> None:
                 index += 1
                 continue
             destination = base / f"{name}.s"
-            if not destination.exists():
+            if name != path.stem and not destination.exists():
                 destination.write_text(
                     header + "".join(lines[index : end + 1]), encoding="utf-8"
                 )
