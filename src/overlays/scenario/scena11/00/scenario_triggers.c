@@ -353,7 +353,7 @@ MATCH void func_801F9184(void) {
             g_ScenarioState.step = 0x1D;
             SYS_SetFlag(g_SceneFlags, 0xF);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
-            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000, 0x84);
+            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             break;
         }
 

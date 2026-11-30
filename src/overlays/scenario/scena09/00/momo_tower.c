@@ -66,7 +66,7 @@ MATCH void Scene_MomoTowerPart1Run(void) {
                 break;
             }
             UI_ModeSet(UI_MODE_SLOW_FADE_IN);
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
             g_ScenarioState.step = 7;
             break;

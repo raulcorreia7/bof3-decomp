@@ -286,7 +286,7 @@ MATCH void Scene_ContestOuterPart5Run(void) {
         case 4:
             g_ScenarioState.step = 5;
             Game_RequestAreaChange(AREA_ID_PLANT, TO_COORD(0x44), TO_COORD(0x21), AREA_ENTRY_MAP_LOADING);
-            SND_BGMPlay(0x10, 0x64, 8);
+            SND_BGMPlay(0x10, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             break;
         case 5:
             g_ScenarioState.step = 6;
@@ -300,7 +300,7 @@ MATCH void Scene_ContestOuterPart5Run(void) {
                 SYS_SetFlag(g_SceneFlags, 0xF);
                 SYS_ClearFlag(g_SceneFlags, 0x3F);
                 g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
-                Game_RequestAreaChange(AREA_ID_EYGNOCK_ROAD, TO_COORD(0x1E), TO_COORD(0x19), 0x80);
+                Game_RequestAreaChange(AREA_ID_EYGNOCK_ROAD, TO_COORD(0x1E), TO_COORD(0x19), AREA_ENTRY_MAP_LOADING);
                 g_GamePrevSelection = GAME_NONE;
             }
             break;
@@ -405,7 +405,7 @@ MATCH void Scene_ContestOuterPart7Run(void) {
                 }
                 if (SYS_TestFlag(g_SceneFlags, 22) == 0) {
                     g_ScriptVars[2] = 1;
-                    Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, 0x270000, 0xAD0000, 0x83);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, 0x270000, 0xAD0000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                     g_GamePrevSelection = GAME_NONE;
                 }
             }

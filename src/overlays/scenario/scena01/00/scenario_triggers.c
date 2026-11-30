@@ -49,7 +49,7 @@ MATCH void func_801FCEC0(void) {
                 g_ScriptVars[2]      = 8;
                 g_ScenarioState.step = 0x18;
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, 0x500000, 0x50000, 0x88);
-                SND_BGMPlay(7, 0x64, 8);
+                SND_BGMPlay(7, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             } else {
                 goto party_size_not_two;
             }
@@ -140,13 +140,13 @@ MATCH void func_801FCEC0(void) {
             g_ScriptVars[2]      = 8;
             g_ScenarioState.step = 0x18;
             Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, 0x500000, 0x50000, 0x88);
-            SND_BGMPlay(7, 0x64, 8);
+            SND_BGMPlay(7, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             break;
         party_size_three:
             g_ScriptVars[2]      = 8;
             g_ScenarioState.step = 0x18;
             Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, 0x510000, 0x80000, 0x89);
-            SND_BGMPlay(7, 0x64, 8);
+            SND_BGMPlay(7, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             break;
     }
 }

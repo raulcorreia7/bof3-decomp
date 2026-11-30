@@ -104,7 +104,7 @@ MATCH void Scene_ManorCourtyardPart1Run(void) {
             break;
         case 33:
             UI_ModeSet(UI_MODE_LONG_FADE_IN);
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x22;
             break;
         case 34:

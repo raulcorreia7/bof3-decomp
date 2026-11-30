@@ -311,7 +311,7 @@ MATCH void func_801F9834(void) {
                 break;
             }
             UI_ModeSet(UI_MODE_FADE_OUT);
-            SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, 0x64, 0x20);
+            SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
             g_ScenarioState.step = 0x13;
             break;
         case 19:

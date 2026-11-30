@@ -180,7 +180,7 @@ MATCH void Scene_Mode2Run(void) {
                 break;
             }
             g_GameFlags |= 0x80;
-            Game_RequestAreaChange(AREA_ID_MOMO_TOWER_WORLD_MAP, TO_COORD(46), TO_COORD(33), 1);
+            Game_RequestAreaChange(AREA_ID_MOMO_TOWER_WORLD_MAP, TO_COORD(46), TO_COORD(33), FACING_UP);
             g_GameRequestType = GAME_NONE;
             SYS_SetFlag(g_SceneFlags, 7);
             g_ScenarioState.step = 17;

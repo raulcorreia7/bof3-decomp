@@ -79,7 +79,7 @@ MATCH void Scene_Mode8Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (!WINDOW_EFFECT_BUSY()) {
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, 0x138000, 0x238000, 0x84);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, 0x138000, 0x238000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                 g_GameRequestType    = GAME_NONE;
                 g_GameEntryMode      = GAME_NONE;
                 g_GamePrevSelection  = GAME_NONE;
@@ -96,7 +96,7 @@ MATCH void Scene_Mode8Run(void) {
         case 2:
             if (g_GameStateIndex != 2) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-                SND_BGMStart(0xC, 100, 0x20);
+                SND_BGMStart(0xC, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 3;
             }
@@ -146,7 +146,7 @@ MATCH void Scene_Mode8Run(void) {
         case 8:
             if (!WINDOW_EFFECT_BUSY() && g_GameStateIndex != 5) {
                 UI_ModeSet(UI_MODE_FADE_IN);
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 g_ScriptVars[0] = 0;
                 Game_ClearScriptActive();
                 g_ScenarioState.state_04 = 0;
@@ -179,7 +179,7 @@ MATCH void Scene_Mode8Run(void) {
             break;
         case 12:
             if (g_ScenarioState.timer_06-- == 0) {
-                SND_BGMFadeOut(g_SndBGMId, 100, 0x20);
+                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 g_ScenarioState.step = 13;
                 g_ScriptVars[0]++;

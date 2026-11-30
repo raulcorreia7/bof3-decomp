@@ -281,7 +281,7 @@ MATCH void func_801F37EC(void) {
             break;
         case 3:
             if (!g_SysThreads[2].state) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_SceneEventStep = 4;
             }
@@ -402,7 +402,7 @@ MATCH void func_801F37EC(void) {
         case 31:
             if (g_ScriptVars[0] == 0x1A) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], 0x64, 0x20);
+                SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_SceneEventStep = 0x20;
             }
             break;
@@ -428,7 +428,7 @@ MATCH void func_801F37EC(void) {
             break;
         case 35:
             if (!g_SysThreads[2].state) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScriptVars[0] = 1;
                 Game_ClearScriptActive();
