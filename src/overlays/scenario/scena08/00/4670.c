@@ -59,7 +59,7 @@ MATCH void func_801FB270(void) {
             }
             g_ScenarioState.timer_06 = 0x20;
             g_ScenarioState.step     = 4;
-            SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], ((u8*)g_SelectionSequences)[g_SndBGMId * 4], 0x64, 0x20);
+            SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], ((u8*)g_SelectionSequences)[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
             break;
         case 4:
             if (g_ScenarioState.timer_06-- != 0) {
@@ -159,7 +159,7 @@ MATCH void func_801FB270(void) {
             if (g_ScenarioState.timer_06-- != 0) {
                 break;
             }
-            SND_BGMPlay(0x6D, 0x64, 0x10);
+            SND_BGMPlay(0x6D, BGM_CUE_LEVEL_DEFAULT, 0x10);
             g_ScenarioState.timer_06 = 0xA;
             g_ScriptVars[0]++;
             g_ScenarioState.step = 17;

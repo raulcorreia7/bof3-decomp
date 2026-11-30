@@ -48,7 +48,7 @@ MATCH void Scene_YggdrasilMasterPart1Run(void) {
                 break;
             }
             *g_ScriptVars = 0x12;
-            SND_BGMPlay(0x10, 0x64, 8);
+            SND_BGMPlay(0x10, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.step = 7;
             break;
         case 7:
@@ -185,7 +185,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             if (g_GameStateIndex == 0) {
                 g_ScenarioState.step = 0xD;
                 Game_RequestAreaChange(0x37, 0x160000, 0x130000, 0x82);
-                SND_BGMPlay(0x79, 0x64, 8);
+                SND_BGMPlay(0x79, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             }
             break;
         case 13:

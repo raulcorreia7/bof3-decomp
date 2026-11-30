@@ -275,7 +275,7 @@ MATCH void Scene_ModeEnterArea(void) {
                     while (!EMI_IsReady()) {
                         SYS_ThreadWait(1);
                     }
-                    SND_BGMPlay(0x4B, 0x64, 8);
+                    SND_BGMPlay(0x4B, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                     g_ScenarioState.state_04 = 0xA;
                     g_ScenarioState.step     = 0;
                     SCRIPT_VARS_CLEAR_ALL();
@@ -297,7 +297,7 @@ MATCH void Scene_ModeEnterArea(void) {
                     while (!EMI_IsReady()) {
                         SYS_ThreadWait(1);
                     }
-                    SND_BGMPlay(0x4B, 0x64, 8);
+                    SND_BGMPlay(0x4B, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                     g_ScenarioState.state_04 = 0xA;
                     g_ScenarioState.step     = 0;
                     SCRIPT_VARS_CLEAR_ALL();
@@ -311,7 +311,7 @@ MATCH void Scene_ModeEnterArea(void) {
                     while (!EMI_IsReady()) {
                         SYS_ThreadWait(1);
                     }
-                    SND_BGMPlay(0x4B, 0x64, 8);
+                    SND_BGMPlay(0x4B, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                     g_ScenarioState.state_04 = 0xA;
                     g_ScenarioState.step     = 0;
                     SCRIPT_VARS_CLEAR_ALL();

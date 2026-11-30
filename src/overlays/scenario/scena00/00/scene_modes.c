@@ -1223,7 +1223,7 @@ MATCH void func_801F9BE4(void) {
             }
             SsSetMVol(0, 0);
             MESSAGE_START_WAIT(MSG_SCENA00_016);
-            SND_BGMPlay(6, 0x5A, 8);
+            SND_BGMPlay(6, 0x5A, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.timer_06 = 0;
             g_ScenarioState.step     = 1;
             g_GameFlags |= 0x80;
@@ -1353,7 +1353,7 @@ MATCH void func_801F9FB8(void) {
 
         case 3:
             if (g_ScriptVars[2] == 0x38) {
-                SND_BGMPlay(2, 0x64, 0x20);
+                SND_BGMPlay(2, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 Game_RequestAreaChange(AREA_ID_DAUNA_MINE_WORKER, TO_COORD(52), TO_COORD(67), FACING_RIGHT);
                 g_ScenarioState.state_04 = 4;
                 *state                   = 0;
@@ -1473,7 +1473,7 @@ MATCH void func_801FA27C(void) {
             }
             g_AreaDrawFlags = 0;
             MESSAGE_START_WAIT(MSG_SCENA00_004);
-            SND_BGMFadeOut(2, 0x64, 0x20);
+            SND_BGMFadeOut(2, BGM_CUE_LEVEL_DEFAULT, 0x20);
             g_ScenarioState.step = 0xA;
             break;
 

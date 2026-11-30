@@ -401,7 +401,7 @@ MATCH void func_801F37EC(void) {
         case 31:
             if (g_ScriptVars[0] == 0x1A) {
                 UI_ModeSet(0);
-                SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], 0x64, 0x20);
+                SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_SceneEventStep = 0x20;
             }
             break;

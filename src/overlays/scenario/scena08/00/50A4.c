@@ -13,13 +13,13 @@ MATCH void func_801FBCA4(void) {
 
     switch (g_ScenarioState.step) {
         case 0:
-            SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, 100, 0x20);
+            SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
             g_ScenarioState.timer_06 = 0x20;
             g_ScenarioState.step     = 1;
             break;
         case 1:
             if (g_ScenarioState.timer_06-- == 0) {
-                SND_BGMFadeOut(g_SndBGMId, 100, 0x20);
+                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScriptVars[0] = 0;
                 func_801BE1B0(0);
                 g_ScenarioState.step = 2;

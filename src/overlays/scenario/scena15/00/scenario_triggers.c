@@ -64,7 +64,7 @@ MATCH void func_801FCBAC(void) {
             if (!(u8)Scene_SpawnActor(0x31, g_AreaCameraAngle.vx, D_801492DA, D_801492DC, 0x20, 0x380)) {
                 break;
             }
-            SND_BGMPlay(0x5F, 100, 8);
+            SND_BGMPlay(0x5F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.step = 6;
             break;
         case 6:
@@ -101,7 +101,7 @@ MATCH void func_801FCBAC(void) {
             if (g_ScriptVars[0] != 0xE) {
                 break;
             }
-            SND_StartDecrescendo(0, 0, 100, 0x10);
+            SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x10);
             g_ScenarioState.step = 0xB;
             break;
         case 11:
@@ -230,7 +230,7 @@ MATCH void func_801FCBAC(void) {
             if (g_ScriptVars[0] != 7) {
                 break;
             }
-            SND_BGMPlay(0x5F, 100, 8);
+            SND_BGMPlay(0x5F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             D_801FE750           = 1;
             D_801FE754           = 3;
             g_ScenarioState.step = 0x1A;
@@ -432,7 +432,7 @@ MATCH void func_801FCBAC(void) {
             break;
         case 51:
             if (g_ScriptVars[0] == 0x15) {
-                SND_StartDecrescendo(0, 0, 100, 8);
+                SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 8);
                 SND_SEPlay(2);
                 UI_ModeSet(0xF);
                 g_ScenarioState.step = 0x34;

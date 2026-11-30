@@ -91,7 +91,7 @@ MATCH void func_801F7A08(void) {
     timer = &g_ScenarioState.step;
     *timer -= 1;
     if (*timer == 0) {
-        SND_BGMPlay(0x96, 0x64, 0x8);
+        SND_BGMPlay(0x96, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         *timer = 30;
         g_ScenarioState.state_04 += 1;
     }
@@ -337,7 +337,7 @@ MATCH void func_801F81F8(void) {
     UI_ModeSet(UI_MODE_FADE_IN);
     SYS_ThreadWait(1);
     g_AreaDrawFlags = 0x1F;
-    SND_BGMPlay(0xA0, 0x64, 0x8);
+    SND_BGMPlay(0xA0, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
     step = &g_ScenarioState.state_04;
     *step += 1;
 }
@@ -472,7 +472,7 @@ MATCH void func_801F8664(void) {
     s8* state;
 
     if ((g_PadStates[0].pressed & PADRdown) || D_801F9DD8 != 0) {
-        SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, 100, 16);
+        SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, BGM_CUE_LEVEL_DEFAULT, 16);
         UI_ModeSet(UI_MODE_LONG_FADE_OUT);
         state = &g_ScenarioState.state_04;
         (*state)++;

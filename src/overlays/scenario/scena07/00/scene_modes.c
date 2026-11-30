@@ -1063,7 +1063,7 @@ MATCH void Scene_ModeEnterArea(void) {
             Area_InitMapRenderer();
             func_801BE1B0(0);
             bgm = &g_SndBGMId;
-            SND_StartDecrescendo(g_BGMTracks[*bgm].sep_slot, g_BGMTracks[*bgm].sequence, 100, 0x20);
+            SND_StartDecrescendo(g_BGMTracks[*bgm].sep_slot, g_BGMTracks[*bgm].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
             *bgm = 1;
         }
     } else if (!SYS_TestFlag(g_SceneFlags, 4)) {
@@ -1187,7 +1187,7 @@ MATCH void func_801FABD8(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(0);
                 if (g_SndBGMId != 0xFF) {
-                    SND_BGMFadeOut(g_SndBGMId, 0x64, 8);
+                    SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 }
                 g_ScenarioState.step = 4;
             }
@@ -1244,7 +1244,7 @@ MATCH void func_801FABD8(void) {
             break;
         case 10:
             if (g_ScriptVars[0] == 4 && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                SND_BGMPlay(0x60, 0x64, 8);
+                SND_BGMPlay(0x60, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 0xB;
             }
             break;
@@ -1264,8 +1264,8 @@ MATCH void func_801FABD8(void) {
             break;
         case 12:
             if (g_ScriptVars[0] == 0xA) {
-                SND_BGMFadeOut(0x60, 0x64, 8);
-                SND_BGMPlay(0x63, 0x64, 8);
+                SND_BGMFadeOut(0x60, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+                SND_BGMPlay(0x63, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 0xD;
             }
             break;
@@ -1307,7 +1307,7 @@ MATCH void func_801FABD8(void) {
             break;
         case 16:
             if (g_SysThreads[2].state == 0) {
-                SND_BGMFadeOut(0x63, 0x64, 8);
+                SND_BGMFadeOut(0x63, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_AreaDrawFlags      = 0;
                 g_ScenarioState.step = 0x11;
             }

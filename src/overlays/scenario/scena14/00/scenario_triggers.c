@@ -319,7 +319,7 @@ MATCH void func_801F9834(void) {
                 break;
             }
             UI_ModeSet(0);
-            SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, 0x64, 0x20);
+            SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
             g_ScenarioState.step = 0x13;
             break;
         case 19:
@@ -574,7 +574,7 @@ MATCH void func_801F9834(void) {
                 break;
             }
             Game_ClearScriptActive();
-            SND_BGMPlay(0x50, 0x64, 8);
+            SND_BGMPlay(0x50, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
             break;
@@ -677,7 +677,7 @@ MATCH void func_801FA9C8(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            SND_BGMFadeOut(g_SndBGMId, 100, 4);
+            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, 4);
             g_ScenarioState.timer_06 = 8;
             g_ScenarioState.step     = 7;
             break;
@@ -695,7 +695,7 @@ MATCH void func_801FA9C8(void) {
                 break;
             }
             Scene_SetupParty(3);
-            SND_BGMPlay(0x9F, 100, 8);
+            SND_BGMPlay(0x9F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.step = 11;
             break;
         case 11:

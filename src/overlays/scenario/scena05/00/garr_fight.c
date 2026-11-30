@@ -101,7 +101,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
                 break;
             }
             SND_SEPlay(0x209);
-            SND_BGMPlay(0x66, 0x64, 8);
+            SND_BGMPlay(0x66, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.step = 10;
             break;
         case 10:
@@ -117,7 +117,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
                 break;
             }
             Scene_SetupParty(3);
-            SND_BGMPlay(0x6A, 0x64, 0x10);
+            SND_BGMPlay(0x6A, BGM_CUE_LEVEL_DEFAULT, 0x10);
             g_ScenarioState.step = 12;
             break;
         case 12:

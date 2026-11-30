@@ -168,7 +168,7 @@ MATCH void func_801FB8A4(void) {
             }
             break;
         case 3:
-            SND_StartDecrescendo(0, 0, 100, 0x20);
+            SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x20);
             func_801BE1B0(0);
             g_ScenarioState.step = 4;
             break;
@@ -330,7 +330,7 @@ MATCH void func_801FB8A4(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            SND_BGMFadeOut(g_SndBGMId, 100, 8);
+            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.step = 17;
             break;
         case 17:
@@ -347,7 +347,7 @@ MATCH void func_801FB8A4(void) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(1);
                 g_ScriptVars[0]++;
-                SND_BGMPlay(0x49, 100, 8);
+                SND_BGMPlay(0x49, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 19;
             }
             break;
@@ -367,8 +367,8 @@ MATCH void func_801FB8A4(void) {
             if (g_ScriptVars[0] != 0x27) {
                 break;
             }
-            SND_BGMFadeOut(0x49, 100, 8);
-            SND_BGMPlay(0x51, 100, 8);
+            SND_BGMFadeOut(0x49, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+            SND_BGMPlay(0x51, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             SYS_SetFlag(g_SceneFlags, 0x1E);
             SYS_SetFlag(&g_SaveData.found_genes, 6);
             Game_ClearScriptActive();

@@ -220,7 +220,7 @@ MATCH void Scene_ModeEnterArea(void) {
             while (!EMI_IsReady()) {
                 SYS_ThreadWait(1);
             }
-            SND_BGMPlay(0x4D, 0x64, 8);
+            SND_BGMPlay(0x4D, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         }
     }
     if (g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP) {
@@ -235,7 +235,7 @@ MATCH void Scene_ModeEnterArea(void) {
             while (!EMI_IsReady()) {
                 SYS_ThreadWait(1);
             }
-            SND_BGMPlay(0x11, 0x64, 8);
+            SND_BGMPlay(0x11, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         }
     }
     g_ScenarioState.mode_02 = 2;

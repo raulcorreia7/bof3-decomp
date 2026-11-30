@@ -1217,7 +1217,7 @@ MATCH void func_801FABA0(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            SND_BGMStart(0x2B, 0x64, 0x40);
+            SND_BGMStart(0x2B, BGM_CUE_LEVEL_DEFAULT, 0x40);
             g_ScenarioState.timer_06 = 0x3C;
             g_ScenarioState.step     = 1;
             /* fallthrough */
@@ -1276,7 +1276,7 @@ MATCH void func_801FABA0(void) {
             g_AreaDrawFlags          = 0;
             g_ScenarioState.timer_06 = 0x40;
             /* FAKE: a writable table read keeps the slot load below the two stores, as retail has it. */
-            SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], 0x64, 0x40);
+            SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0x40);
             g_ScenarioState.step = 6;
             break;
         case 6:

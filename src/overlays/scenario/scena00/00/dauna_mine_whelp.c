@@ -210,7 +210,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
 
         case 12:
             if ((g_ScriptVarsReq.byte == 4u) && (EMI_IsReady() != 0)) {
-                SND_BGMPlay(3u, 0x69, 8);
+                SND_BGMPlay(3u, 0x69, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 0xDu;
                 return;
             }

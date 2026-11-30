@@ -196,7 +196,7 @@ MATCH void Scene_ParchPart1Run(void) {
             g_ScriptVars[2]      = 1;
             SYS_SetFlag(g_SceneFlags, 0xB);
             Game_RequestAreaChange(0x82, 0x290000, 0x530000, 0x85);
-            SND_BGMPlay(0x83, 0x64, 8);
+            SND_BGMPlay(0x83, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             break;
         case 46:
             if (g_ScriptVars[0] != 4) {

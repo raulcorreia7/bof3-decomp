@@ -703,7 +703,7 @@ MATCH void func_801F8C00(void) {
                 }
                 g_ScenarioState.timer_06 = 0xC8;
                 g_ScenarioState.step     = 11;
-                SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], 0x64, 0xC8);
+                SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0xC8);
             }
             break;
         case 11:
@@ -1243,7 +1243,7 @@ MATCH void func_801FA6BC(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScriptVars[0] == 0x1F) {
-                SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, 0x64, 0x20);
+                SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScenarioState.step = 1;
             }
             break;
@@ -1353,7 +1353,7 @@ MATCH void func_801FA98C(void) {
             if (g_ScriptVars[0] != 6) {
                 break;
             }
-            SND_BGMFadeOut(0x88, 0x64, 4);
+            SND_BGMFadeOut(0x88, BGM_CUE_LEVEL_DEFAULT, 4);
             SND_SEPlay(0x204);
             D_801FE9DC               = 1;
             g_ScenarioState.timer_06 = 0x1E;
@@ -1445,7 +1445,7 @@ MATCH void func_801FA98C(void) {
                 break;
             }
             UI_ModeSet(0);
-            SND_BGMPlay(0x86, 0x64, 0x10);
+            SND_BGMPlay(0x86, BGM_CUE_LEVEL_DEFAULT, 0x10);
             g_ScenarioState.step = 0xE;
             break;
         case 14:
@@ -1699,7 +1699,7 @@ MATCH void func_801FA98C(void) {
             g_ScriptVars[0]++;
             SND_SEPlay(0x205);
             SND_SEPlay(0x200);
-            SND_StartDecrescendo(0, 0, 0x64, 8);
+            SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 8);
             slot       = func_8019601C();
             D_801FE9D8 = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
