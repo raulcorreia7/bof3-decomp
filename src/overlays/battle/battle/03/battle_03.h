@@ -673,7 +673,6 @@ void               Battle_DrawPanelShape(s16 x, s16 y, s32 shape_index, s32 shad
 void               Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade);
 bool               Battle_EndRound(void);
 s32                Battle_StepBattlers(void);
-void               func_801EA59C(u8* counter, s16* budget_max, u32 unused_a, u32 unused_b, s16* share, u8* budget, s16* step, u8* clear_flag);
 /* func_801D9DBC */
 void               Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
 /* func_801D9E9C */
@@ -684,6 +683,7 @@ void               Battle_DrawStatLabel(s32 x, s32 y, s32 label);
 void               Battle_DrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 /* func_801DA4B4 */
 void               Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
+void               func_801EA59C(u8* counter, s16* budget_max, u32 unused_a, u32 unused_b, s16* share, u8* budget, s16* step, u8* clear_flag);
 void               Battle_DrawPanelLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 u8                 func_801DA69C(u32 enemy_index);
 void               Battle_BuildCommandOrder(void);
@@ -752,7 +752,8 @@ void               Battle_SetTextPartyName(u32 party_slot);
 void               Battle_SetTextEnemyName(u32 enemy_index);
 /* func_801DEA64 */
 void               Battle_ShowMessage(s32 message_slot);
-void               func_801DEAE0(void);
+/* func_801DEAE0 */
+void               Battle_PlayVictorySE(void);
 /* func_801DEBC4 */
 void               Battle_QueueScriptMessage(u32 script_index, u32 event_index);
 /* func_801DECE0 */
@@ -845,7 +846,8 @@ extern void        Battle_PartyPayCommandAp(void);
 extern void        Battle_PartyDoNothing_801E1ADC(void);
 /* func_801E1AE4 */
 extern void        Battle_PartyStepAnim(void);
-extern void        func_801E1B04(void);
+/* func_801E1B04 */
+extern void        Battle_PartySetBlocked(void);
 /* func_801E1B2C */
 void               Battle_PartyResetWhenEffectPlaying(void);
 /* func_801E1B5C */
@@ -1010,8 +1012,10 @@ extern void        Battle_HoldScreenFade(void);
 /* func_801E6AA0 */
 extern void        Battle_DispatchScreenEffectMode(void);
 extern void        func_801E6B28(void);
-extern void        func_801E6BC8(void);
-extern void        func_801E6C20(void);
+/* func_801E6BC8 */
+extern void        Battle_ScreenFlashWaitAnim(void);
+/* func_801E6C20 */
+extern void        Battle_ScreenFlashCountdown(void);
 /* func_801E6C84 */
 void               Battle_UpdateAilmentActor(void);
 /* func_801E6D28 */

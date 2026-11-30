@@ -140,7 +140,8 @@ copy_selection:
     return false;
 }
 
-MATCH u8 func_800A94A8(void) {
+/* func_800A94A8 */
+MATCH u8 Battle_PickRandomLivingSlot(void) {
     u8  choices[8];
     u8  count;
     u8  slot;
@@ -277,7 +278,8 @@ MATCH void Battle_MarkDamaged(u8 target_mask) {
 /* scans the three local battler slots (0x140 stride) and enemy slots 3-10 (0x118 stride) for an entry with
  * its +0x00 flag and damage-status nibble 0xF0 both set; returns 1 if one exists, else 0.
  */
-MATCH s32 func_800A99AC(void) {
+/* func_800A99AC */
+MATCH s32 Battle_AnyDamagePending(void) {
     u8 i;
 
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
@@ -298,7 +300,8 @@ MATCH s32 func_800A99AC(void) {
     return 0;
 }
 
-MATCH s32 func_800A9A84(void) {
+/* func_800A9A84 */
+MATCH s32 Battle_CanUseAbilityOnTarget(void) {
     u32 id;
 
     id = g_Battle.action->unk_02;
@@ -329,7 +332,8 @@ MATCH s32 func_800A9A84(void) {
     return 1;
 }
 
-MATCH s32 func_800A9B44(void) {
+/* func_800A9B44 */
+MATCH s32 Battle_CanUseItemOnTarget(void) {
     u16 packed;
     u32 value;
 

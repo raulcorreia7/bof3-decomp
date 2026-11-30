@@ -95,7 +95,8 @@ MATCH void Actor_RockWait(void) {
 }
 
 /* Steps a sliding rock: moves it along its push axis, settles it on the ground and stops it when blocked. */
-MATCH void func_8019B704(void) {
+/* func_8019B704 */
+MATCH void Actor_RockRoll(void) {
     s32    saved;
     s32    acc;
     s32    gap;
@@ -578,17 +579,19 @@ MATCH s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y, s32 stale_a2, s32 stale_
     return 0;
 }
 
-MATCH void func_8019C620(void) {
-    D_801C8144[SELF(Actor)->header.mode]();
+/* func_8019C620 */
+MATCH void Actor_ProjectileRun(void) {
+    g_ActorProjectileModeHandlers[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_8019C664(void) {
+/* func_8019C664 */
+MATCH void Actor_ProjectileStart(void) {
     Actor* work;
     void*  flags;
     Actor* state;
 
     SELF(Actor)->direction = (u8)g_Game.members[0].facing;
-    func_8019EE10();
+    Actor_CopyLeaderSprite();
     SELF(Actor)->clut_select = 0x7B;
     Script_Select(((u8)SELF(Actor)->direction >> 1) + 0x4A);
     GFX_PaletteLoad(GAME_PALETTE_STAGE + 0xC0, 1);
@@ -609,7 +612,8 @@ MATCH void func_8019C664(void) {
     state->header.mode = (u8)(state->header.mode + 1);
 }
 
-MATCH void func_8019C794(void) {
+/* func_8019C794 */
+MATCH void Actor_ProjectileFly(void) {
     Actor* work;
     u8     code;
     u8     index;
@@ -622,7 +626,7 @@ MATCH void func_8019C794(void) {
         code = 0x4E;
         goto report;
     }
-    if (func_8019CAB4() != 0) {
+    if (Actor_ProjectileTestHit() != 0) {
         code = 0x4F;
     report:
         Script_Select(code);
@@ -639,7 +643,8 @@ MATCH void func_8019C794(void) {
     Area_SetDrawMode();
 }
 
-MATCH void func_8019C910(void) {
+/* func_8019C910 */
+MATCH void Actor_ProjectileEnd(void) {
     if (Script_AnimStepOnce() != 0u) {
         Actor_Clear();
         return;
@@ -647,7 +652,8 @@ MATCH void func_8019C910(void) {
     Area_AddGridActor();
 }
 
-MATCH void func_8019C954(void) {
+/* func_8019C954 */
+MATCH void Actor_ProjectileTrailStart(void) {
     Actor* record;
     s32    index;
     s16    counter;
@@ -684,7 +690,8 @@ MATCH void func_8019C954(void) {
     SELF(Actor)->header.mode = 2;
 }
 
-MATCH u8 func_8019CAB4(void) {
+/* func_8019CAB4 */
+MATCH u8 Actor_ProjectileTestHit(void) {
     Actor* work;
     s8     id;
     u8     walkable;

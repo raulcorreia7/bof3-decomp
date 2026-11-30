@@ -620,7 +620,7 @@ MATCH void Menu_StatsClose(void) {
     count--;
     *counter = count;
     if (count == 0) {
-        func_801D2D74();
+        Menu_StatsClosePanels();
         i = 0;
         while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
             g_UIPanelTasks[i + 4].state = 4;

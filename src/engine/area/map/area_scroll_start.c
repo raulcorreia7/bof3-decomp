@@ -35,7 +35,7 @@ MATCH void Area_ScrollStartRoute(s8 route_index) {
     s32 first;
     s16 dist;
 
-    func_801BE710((GameReset*)&D_80143FBC);
+    Scene_ClearMemberState((GameReset*)&D_80143FBC);
     first      = g_AreaCamera.scroll_x.fixed;
     D_80143FC0 = 3;
     D_80143FBF = route_index;

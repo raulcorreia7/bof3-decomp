@@ -5,10 +5,10 @@ static void Shop_DrawItems(MenuListPanel* panel);
 static void func_801E3F5C(MenuPanelTask* panel);
 static void func_801E45C0(MenuPanelTask* task);
 static void Menu_DrawCuePanel(MenuPanelTask* panel_task);
-static void func_801E4E9C(MenuPanelTask* panel_task);
-static s32  func_801E4C2C(s32 item_class);
+static void Shop_DrawPortraitPanel(MenuPanelTask* panel_task);
+static s32  Shop_IsTypeEnabled(s32 item_class);
 static bool Party_HasSkill(s32 item_id);
-static void func_801E4FC8(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_mode);
+static void Shop_DrawPortraitSprite(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_mode);
 
 MATCH void Menu_IdleStep(void) {
 }
@@ -586,7 +586,7 @@ MATCH void UI_PanelSlideLeft_801E43CC(void) {
 /* func_801E440C */
 MATCH void Shop_PanelMode17(void) {
     g_ShopPanel17StepHandlers[g_UIPanelCurrent->state]();
-    func_801E4E9C(g_UIPanelCurrent);
+    Shop_DrawPortraitPanel(g_UIPanelCurrent);
 }
 
 /* func_801E4460 */
@@ -669,7 +669,7 @@ MATCH static void func_801E45C0(MenuPanelTask* task) {
     row_y = (s8)row_offset + ((u16)task->pos.vy + 0x1A);
     for (i = start; i < start + (count + rows); i++) {
         if (entries[i] != 0) {
-            enabled = func_801E4C2C((entries[i] - 1) & BYTE_MASK);
+            enabled = Shop_IsTypeEnabled((entries[i] - 1) & BYTE_MASK);
             if (first == i) {
                 UI_TextDraw(((u16)task->pos.vx + 0x13), (s16)row_y, UI_TEXT_DIM, TEXT_LENGTH_MAX, UI_MessageGetText(entries[i] + 0x110));
                 if ((enabled & BYTE_MASK) == 0) {
@@ -720,7 +720,7 @@ MATCH static void func_801E45C0(MenuPanelTask* task) {
     UI_ListDrawScrollbar(entries, task->v.rows.first, ((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x18), 9, 0x11, 0x74);
 }
 
-MATCH static s32 func_801E4C2C(s32 item_class) {
+MATCH static s32 Shop_IsTypeEnabled(s32 item_class) {
     u8* entry;
     u8  value;
     s32 enabled;
@@ -801,7 +801,7 @@ MATCH static void Menu_DrawCuePanel(MenuPanelTask* panel_task) {
     WinDrawCueText((panel_task->pos.vx + 14), (panel_task->pos.vy + 4), bytes[0xA] | 0x100);
 }
 
-MATCH static void func_801E4E9C(MenuPanelTask* panel_task) {
+MATCH static void Shop_DrawPortraitPanel(MenuPanelTask* panel_task) {
     s16          col;
     s32          row;
     s32          i;
@@ -819,7 +819,7 @@ MATCH static void func_801E4E9C(MenuPanelTask* panel_task) {
         /* FAKE: steer item read through base. */
         base = (u8*)slot;
         if ((slot[2] & 0x1) && (slot[0x16] == g_UIPanelTasks[1].flags)) {
-            func_801E4FC8((u16)(panel_task->pos.vx + col + 4), (u16)(panel_task->pos.vy + row + 5), base[0], 0);
+            Shop_DrawPortraitSprite((u16)(panel_task->pos.vx + col + 4), (u16)(panel_task->pos.vy + row + 5), base[0], 0);
             col += 0x25;
             if (col >= 75) {
                 col = 0;
@@ -834,7 +834,7 @@ MATCH static void func_801E4E9C(MenuPanelTask* panel_task) {
 
 /* Shop sprite atlas records: u, v, clut x, clut y (4-byte stride). */
 
-MATCH static void func_801E4FC8(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_mode) {
+MATCH static void Shop_DrawPortraitSprite(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_mode) {
     SPRT*               sprt;
     MenuPortraitSprite* entry;
     s32                 shade;

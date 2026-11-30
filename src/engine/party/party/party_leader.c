@@ -15,7 +15,7 @@ MATCH void Party_RunLeader(void) {
     g_PartyLeaderModeHandlers[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_801B016C(void) {
+MATCH void Party_LeaderStart(void) {
     Actor* work;
     Actor* work2;
     Actor* pos;
@@ -53,15 +53,15 @@ MATCH void func_801B016C(void) {
     ACTOR_CLEAR_STEP();
 }
 
-MATCH void func_801B0320(void) {
-    Callback handler = D_801CD0E8[SELF(Actor)->header.step];
+MATCH void Party_LeaderRun(void) {
+    Callback handler = g_PartyLeaderStepHandlers[SELF(Actor)->header.step];
     handler();
     Script_AnimStepLoop();
 }
 
 MATCH void func_801B036C(void) {
-    if (!(g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) && !(func_801C3790(1) & BYTE_MASK) &&
-        !(func_801C37DC(1) & BYTE_MASK)) {
+    if (!(g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) && !(Party_TestFloorDamageHeavy(1) & BYTE_MASK) &&
+        !(Party_TestFloorDamageMedium(1) & BYTE_MASK)) {
         if (func_801B544C() & BYTE_MASK) {
             g_Game.current->u.field.step.value = 0;
             return;
@@ -69,7 +69,7 @@ MATCH void func_801B036C(void) {
         if ((g_Game.input != 0) && !(g_Characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {
             g_Game.current->u.field.step.value = 0;
         }
-        if (!(func_801B6674() & BYTE_MASK) && !(func_801B6258() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) && !(Game_MenuRequestField() & BYTE_MASK) &&
+        if (!(func_801B6674() & BYTE_MASK) && !(Game_RequestInteract() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) && !(Game_MenuRequestField() & BYTE_MASK) &&
             !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK) && (g_Game.input != 0)) {
             Game_GetInput();
             SELF(Actor)->option_flags = 0;
@@ -95,7 +95,7 @@ MATCH void func_801B0568(void) {
     Actor* tmp8;
     Actor* tmp9;
 
-    if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && !(func_801B6258() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) &&
+    if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && !(Game_RequestInteract() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) &&
         !(Game_MenuRequestField() & BYTE_MASK) && !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK)) {
         tmp9 = SELF(Actor);
         tmp4 = tmp9->unk_0A;
@@ -170,7 +170,7 @@ MATCH void func_801B0568(void) {
                         Area_EncounterRollThreshold(0U);
                     }
                 } else if (Area_EncounterCanStart() & BYTE_MASK) {
-                    func_801B6418();
+                    Game_SetBattlefieldEntry();
                     g_GameEntryPosX      = TO_COORD(25);
                     g_GameEntryPosY      = TO_COORD(25);
                     g_GameEntryFacing    = 4;

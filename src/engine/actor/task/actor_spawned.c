@@ -56,7 +56,8 @@ MATCH void Actor_Create(u8* request) {
     }
 }
 
-MATCH void func_8019625C(void) {
+/* func_8019625C */
+MATCH void Actor_PaletteFadesApply(void) {
     PaletteFade* fade;
     s32          i;
     s32          j;

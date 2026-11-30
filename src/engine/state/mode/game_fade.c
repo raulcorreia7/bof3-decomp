@@ -13,7 +13,8 @@ MATCH void Game_FadeStartWhite(void) {
     SELF(Actor)->work[1] = 1;
 }
 
-MATCH void func_801A3648(void) {
+/* func_801A3648 */
+MATCH void Game_FadeWhiteUpdate(void) {
     u8 index;
 
     index = g_CurrentActor->unk_93;
@@ -48,7 +49,8 @@ MATCH void Game_FadeStartBlack(void) {
     SELF(Actor)->work[1]   = 1;
 }
 
-MATCH void func_801A386C(void) {
+/* func_801A386C */
+MATCH void Game_FadeBlackUpdate(void) {
     u8 index;
 
     if (g_PaletteFades[g_CurrentActor->unk_93].offset.r < COLOR_CHANNEL_MAX) {

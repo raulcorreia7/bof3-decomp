@@ -68,7 +68,7 @@ MATCH void Party_WalkEnterBegin(void) {
 /* func_801B8578 */
 /* Waits for the fade-in to end, then advances the sub-step. */
 MATCH void Party_WalkEnterFadeWait(void) {
-    if (func_801C27E0(8) & BYTE_MASK) {
+    if (Area_StepFadeIn(8) & BYTE_MASK) {
         SELF(Actor)->work[0] = (SELF(Actor)->work[0] + 1);
     }
 }

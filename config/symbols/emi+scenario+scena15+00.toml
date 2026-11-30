@@ -9,6 +9,7 @@ jtbl_801F6E5C = { addr = 0x801F6E5C, type = "Callback", source = "The switch tab
 Scene_DispatchEntity = { addr = 0x801F6F38, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6F40 = { addr = 0x801F6F40, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_InitTaskArea = { addr = 0x801F6F7C, type = "func", source = "sets the task screen position and timer, clears the work column and advances the task mode" }
+Scene_LightPillarGrow = { addr = 0x801F6FCC, type = "func", source = "draws the light pillar and sparks, timer up 4" }
 Scene_LightPillarHold = { addr = 0x801F7078, type = "func", source = "draws the light pillar at full strength with sparks" }
 Scene_LightPillarFade = { addr = 0x801F7100, type = "func", source = "draws the pillar and sparks while the timer falls by 4, then advances the mode" }
 Scene_LightPillarEnd = { addr = 0x801F717C, type = "func", source = "clears the actor once no spark is alive" }
@@ -18,14 +19,29 @@ Area_ClearWorkColumn = { addr = 0x801F75AC, type = "func", source = "Clears one 
 Area_AddSpark = { addr = 0x801F75D8, type = "func", source = "Adds one falling spark to the first free row of the 128-spark work table: marks it active, sets its fall speed and places it around the work position at a random angle and radius." }
 Scene_DrawSparks = { addr = 0x801F7748, type = "func", source = "Falls and draws every active light pillar spark, retiring one below the task; returns whether any remain." }
 Scene_RunActorMode = { addr = 0x801F77F8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_DarkenRun = { addr = 0x801F7900, type = "func", source = "draws the darken layer" }
 Scene_ModeIdle_801F79BC = { addr = 0x801F79BC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_DrawDarkenLayer = { addr = 0x801F79C4, type = "func", source = "screen tint layer 3 with a subtractive tpage" }
 Scene_RunActorMode_801F7AA8 = { addr = 0x801F7AA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_GlowFollow = { addr = 0x801F7D1C, type = "func", source = "follows the actor until the request leaves" }
+Scene_GlowFadeIn = { addr = 0x801F7E2C, type = "func", source = "raises the glow channels while drawing" }
+Scene_GlowFadeOut = { addr = 0x801F7F5C, type = "func", source = "lowers the glow channels while drawing" }
+Scene_GlowDrawBright = { addr = 0x801F7FFC, type = "func", source = "draws the glow quad lightened by 0x20" }
+Scene_GlowDraw = { addr = 0x801F81D8, type = "func", source = "draws the glow POLY_GT4 with the tint corners" }
+Scene_GlowProject = { addr = 0x801F83AC, type = "func", source = "projects the glow actor to the screen" }
 Scene_RunActorMode_801F8488 = { addr = 0x801F8488, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_DarkenPartyRun = { addr = 0x801F85F0, type = "func", source = "draws the darken layer and tints the party except Ryu" }
 Scene_TintPartyExceptRyu = { addr = 0x801F8704, type = "func", source = "shades every party member that is not the adult Ryu by the actor tint" }
 Scene_RunActorMode_801F87B4 = { addr = 0x801F87B4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorMode_801F8A5C = { addr = 0x801F8A5C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_BandStart = { addr = 0x801F8AA0, type = "func", source = "clears the speeds and sets the half extent" }
+Scene_BandGrow = { addr = 0x801F8BC4, type = "func", source = "raises the extent by its speed and draws the lines" }
+Scene_BandFlash = { addr = 0x801F8C78, type = "func", source = "draws the lines and the white flash quad" }
+Scene_BandShrink = { addr = 0x801F8F4C, type = "func", source = "lowers the extent by its speed and draws the lines" }
 Scene_ClearActor = { addr = 0x801F9000, type = "func", source = "clears the current actor" }
+Scene_BandDrawLines = { addr = 0x801F9020, type = "func", source = "draws the band edge as LINE_F4 and LINE_F2 from a position and a step" }
+Scene_BandDrawFlash = { addr = 0x801F92F0, type = "func", source = "draws the opaque white POLY_F4 of the flash" }
+Scene_BandDrawWall = { addr = 0x801F97CC, type = "func", source = "draws the opaque POLY_F4 wall of the band" }
 Scene_RunFrame = { addr = 0x801F9CAC, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeEnterArea = { addr = 0x801F9CFC, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_SpawnActor = { addr = 0x801FA854, type = "func", source = "Claims a free actor slot and seeds its type, camera angles, scene step and layer; returns whether a slot was free; one role shared by scena14 and scena15." }
@@ -35,6 +51,8 @@ Scene_Mode2Run = { addr = 0x801FADFC, type = "func", source = "run table entry 2
 Scene_CharacterSwapRun = { addr = 0x801FB788, type = "func", source = "scene mode 4 of the state_04 table, in the character_swap unit" }
 Scene_TeepoMyriaFightsRun = { addr = 0x801FC1D8, type = "func", source = "scene mode 5 of the state_04 table, in the teepo_myria_fights unit" }
 Scene_Mode6Run = { addr = 0x801FCBAC, type = "func", source = "run table entry 6, 55 steps" }
+Scene_ShakeCameraY = { addr = 0x801FDC10, type = "func", source = "shifts the camera y by the shake step table entry while shaking" }
+Scene_BandSpawn = { addr = 0x801FDC6C, type = "func", source = "spawns the type 0x9E band actor at x, y" }
 Scene_DispatchActor = { addr = 0x801FDD80, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_ShowEntityMessage = { addr = 0x801FDDC0, type = "func", source = "starts the entity callback-indexed area message for the current desert camp area and enters the message state" }
 Scene_Mode3BeginAtStep50 = { addr = 0x801FDE2C, type = "func", source = "trigger that sets the scene mode to 3 at step 50" }

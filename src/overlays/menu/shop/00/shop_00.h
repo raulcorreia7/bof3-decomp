@@ -45,7 +45,7 @@
         u8* counter;                                 \
         u8  count;                                   \
                                                      \
-        func_801D6E94();                             \
+        Shop_ClearScreenTile();                      \
         counter = &D_80148654;                       \
         count   = *counter;                          \
         if (count != 0) {                            \
@@ -562,11 +562,11 @@ void Shop_CampRestWaitFade(void);
 void Shop_CampRestDone(void);
 /* func_801D66C8 */
 void Shop_CampRestWaitMessage(void);
-void func_801D68D0(s32 reset_slots);
+void Shop_RestoreParty(s32 reset_slots);
 void SAVE_BuildSlotImage(void);
-void func_801D6CE4(u8 slot_index, u8* source_record);
-void func_801D6D6C(s32 strip_x, s32 strip_y);
-void func_801D6E94(void);
+void Menu_SaveCopySlotRow(u8 slot_index, u8* source_record);
+void Menu_InnDrawChoiceWindow(s32 strip_x, s32 strip_y);
+void Shop_ClearScreenTile(void);
 void func_801D6F00(void);
 /* Menu_ClearSaveSlots */
 void Menu_ClearSaveSlots(void);

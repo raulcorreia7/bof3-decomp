@@ -45,9 +45,10 @@ MATCH void func_800AD2EC(void) {
     Area_AddActor();
 }
 
-MATCH void func_800AD434(void) {
+/* func_800AD434 */
+MATCH void Battle_GeneIconRun(void) {
     PartyMember* work;
-    Callback     funcs[2] = {func_800AD4D4, func_800AD5C8};
+    Callback     funcs[2] = {Battle_GeneIconPlace, func_800AD5C8};
     u8           two;
 
     work = SELF(PartyMember);
@@ -62,7 +63,8 @@ MATCH void func_800AD434(void) {
     Area_AddActor();
 }
 
-MATCH void func_800AD4D4(void) {
+/* func_800AD4D4 */
+MATCH void Battle_GeneIconPlace(void) {
     volatile PartyMember* work;
     PartyMember*          ptr;
     u32                   first;
