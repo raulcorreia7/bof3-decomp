@@ -1,6 +1,11 @@
 /* The memory card access routines of the save overlay. */
 #include "start_09.h"
 
+/* Card-name strings and patterns used by the save-card directory scan. */
+static const CardNames s_CardNames = {
+    0x00000141, "bu00:", "bu10:", "BASLUS", "bu00:*", "bu10:*", "*",
+};
+
 MATCH s32 SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset) {
     u8  tries;
     u8  retry;
@@ -225,9 +230,9 @@ MATCH s32 SAVE_FormatCard(void) { /* func_801EF200 */
     char name[16];
 
     if (g_SaveCardPort == 0) {
-        memcpy(name, &D_801EEC04, 6);
+        memcpy(name, s_CardNames.port0_prefix, 6);
     } else {
-        memcpy(name, &D_801EEC0C, 6);
+        memcpy(name, s_CardNames.port1_prefix, 6);
     }
     if (format(name) == 1) {
         return 0;
@@ -283,9 +288,9 @@ MATCH s32 SAVE_OpenFile(u8 port, char* name, s32 mode) { /* func_801EF96C */
         mode = (port << 16) | 0x200;
     }
     if (g_SaveCardPort == 0) {
-        memcpy(path, &D_801EEC04, 6);
+        memcpy(path, s_CardNames.port0_prefix, 6);
     } else {
-        memcpy(path, &D_801EEC0C, 6);
+        memcpy(path, s_CardNames.port1_prefix, 6);
     }
     strcat(path, name);
     retries = 0;
@@ -307,7 +312,7 @@ MATCH s32 SAVE_OpenFile(u8 port, char* name, s32 mode) { /* func_801EF96C */
         g_SaveCardStatus = CARD_EVENT_ERROR;
         return -1;
     }
-    SAVE_ScanDirectory(D_801EEC14, 6);
+    SAVE_ScanDirectory(s_CardNames.game_id, 6);
     retries = 0;
     do {
         total += g_SaveCardDirectory[retries & BYTE_MASK].size;
@@ -402,13 +407,13 @@ MATCH s32 SAVE_ScanDirectory(char* prefix, u8 length) { /* func_801EFCA8 */
     }
     i = 0;
     if (g_SaveCardPort == 0) {
-        memcpy(pattern, &D_801EEC1C, 7);
+        memcpy(pattern, s_CardNames.port0_pattern, 7);
     } else {
-        memcpy(pattern, &D_801EEC24, 7);
+        memcpy(pattern, s_CardNames.port1_pattern, 7);
     }
     if (firstfile(pattern, &dir) == &dir) {
         do {
-            if (strncmp(prefix, D_801EEC2C, 1) == 0 || strncmp(dir.name, prefix, length) == 0) {
+            if (strncmp(prefix, s_CardNames.wildcard, 1) == 0 || strncmp(dir.name, prefix, length) == 0) {
                 strcpy(g_SaveCardDirectory[i].name, dir.name);
                 g_SaveCardDirectory[i].size = dir.size;
                 i++;
