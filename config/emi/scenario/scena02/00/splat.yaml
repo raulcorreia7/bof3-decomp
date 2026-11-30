@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, .rodata, scene_modes]
+      - [0x4, .rodata, scene_frame]
       - [0x38, .rodata, scene_modes_fill]
       - [0x3C, .rodata, manor_courtyard]
       - [0xF0, .rodata, manor_courtyard_fill]
@@ -34,7 +34,7 @@ segments:
       - [0x448, .rodata, scena02_00_fill]
       - [0x44C, .rodata, scenario_triggers]
       - [0x59C, .rodata, scenario_triggers_fill]
-      - [0x5A4, c, scene_modes]
+      - [0x5A4, c, scene_frame]
       - [0x1038, c, manor_courtyard]
       - [0x16F4, c, manor_area]
       - [0x1B40, c, battle_8]

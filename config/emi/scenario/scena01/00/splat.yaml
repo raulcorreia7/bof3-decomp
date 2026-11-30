@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, .rodata, scene_modes]
+      - [0x4, .rodata, scene_frame]
       - [0x108, .rodata, scene_modes_fill]
       - [0x10C, .rodata, bunyan_plate]
       - [0x140, .rodata, bunyan_plate_fill]
@@ -23,7 +23,7 @@ segments:
       - [0x4B4, .rodata, farm]
       - [0x558, .rodata, farm_fill]
       - [0x55C, .rodata, scenario_triggers]
-      - [0x5C0, c, scene_modes]
+      - [0x5C0, c, scene_frame]
       - [0x2C74, c, bunyan_plate]
       - [0x2EA0, c, bunyan_before_nue]
       - [0x364C, c, rooftop_confrontation]

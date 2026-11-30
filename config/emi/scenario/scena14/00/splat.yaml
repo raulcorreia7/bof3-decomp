@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, .rodata, scene_modes]
+      - [0x4, .rodata, scene_frame]
       - [0x100, .rodata, scene_modes_fill]
       - [0x104, .rodata, oasis]
       - [0x138, .rodata, oasis_fill]
@@ -16,7 +16,7 @@ segments:
       - [0x1A0, .rodata, caer_xhan_lift_fill]
       - [0x1A4, .rodata, scenario_triggers]
       - [0x3D8, .rodata, scenario_triggers_fill]
-      - [0x3E0, c, scene_modes]
+      - [0x3E0, c, scene_frame]
       - [0x1CDC, c, oasis]
       - [0x20E4, c, caer_xhan_lift]
       - [0x2720, c, scenario_triggers]
