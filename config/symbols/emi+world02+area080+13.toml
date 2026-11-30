@@ -1,9 +1,19 @@
 ["emi/world02/area080/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_ContestRingStart = { addr = 0x801F2C48, type = "func", source = "copies the point and allocates the ring" }
+Area_ContestRingFadeIn = { addr = 0x801F2D34, type = "func", source = "raises the ring shade by 3 and draws it" }
+Area_ContestRingSparks = { addr = 0x801F2DE0, type = "func", source = "draws the ring and runs the sparks" }
+Area_ContestRingWiden = { addr = 0x801F2E7C, type = "func", source = "widens the ring by 48 up to 384" }
+Area_ContestRingFollow = { addr = 0x801F2F50, type = "func", source = "moves the ring centre to the point and draws it" }
+Area_ContestRingFadeOut = { addr = 0x801F3018, type = "func", source = "lowers the ring shade by 3 and draws it" }
 Area_ProjectRing = { addr = 0x801F30B0, type = "func", source = "Projects the 16 points of a glow ring onto the screen: each point lies at the ring radius around the centre, 0x100 angle units apart, and its screen position lands in the record's point row; one body shared with the other area overlays" }
+Area_ContestRingDraw = { addr = 0x801F31A0, type = "func", source = "draws the ring edges as tiles" }
+Area_ContestRingDrawCone = { addr = 0x801F33DC, type = "func", source = "draws the additive cone of the ring" }
 Area_DrawSpark = { addr = 0x801F352C, type = "func", source = "Draws one spark slot: shifts its four origin and four position trail points one place, projects both heads, then draws the head line and a three-quad fading ribbon in the slot colour, semi-transparent; the frame pass calls it for every active slot." }
 Area_ClearSparks = { addr = 0x801F3834, type = "func", source = "clears the active byte of every spark slot" }
+Area_ContestSparksStep = { addr = 0x801F3870, type = "func", source = "steps every spark" }
+Area_ContestSparkEmit = { addr = 0x801F395C, type = "func", source = "emits a spark with random scratch values" }
 Area_FindFreeSpark = { addr = 0x801F3B98, type = "func", source = "first spark slot whose active byte is zero" }
 Area_AnswerPickMessageScript = { addr = 0x801F3BF4, type = "func", source = "choice selects the message and script variable" }
 Area_AnswerPickMessageScript_801F3C44 = { addr = 0x801F3C44, type = "func", source = "choice selects the message and script variable" }

@@ -7,7 +7,8 @@ MATCH static void Area_RunStep_801F35D8(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH static void func_801F361C(void) {
+/* func_801F361C */
+MATCH static void Area_LiftBeamArm(void) {
     s32 mode;
     s32 value;
 
@@ -19,40 +20,48 @@ MATCH static void func_801F361C(void) {
     } else {
         SELF(Actor)->screen_y = 0;
         SELF(Actor)->header.step += 1;
-        func_801F37B8(0, 1);
+        Area_LiftBeamDraw(0, 1);
         mode  = 1;
         value = 1;
     }
-    func_801F37B8(mode, value);
+    Area_LiftBeamDraw(mode, value);
 }
 
-MATCH static void func_801F36A0(void) {
+/* Area_LiftBeamWaitFlag */
+/* func_801F36A0 */
+MATCH static void Area_LiftBeamWaitFlag(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 90) != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
         }
         SELF(Actor)->header.step += 1;
     }
-    func_801F37B8(0, 1);
-    func_801F37B8(1, 1);
+    Area_LiftBeamDraw(0, 1);
+    Area_LiftBeamDraw(1, 1);
 }
 
-MATCH static void func_801F3720(void) {
+/* Area_LiftBeamOpen */
+/* func_801F3720 */
+MATCH static void Area_LiftBeamOpen(void) {
     SELF(Actor)->screen_y = (SELF(Actor)->screen_y + 8);
     if (SELF(Actor)->screen_y >= 0x80) {
         SELF(Actor)->header.step++;
     }
-    func_801F37B8(0, -1);
-    func_801F37B8(1, 1);
+    Area_LiftBeamDraw(0, -1);
+    Area_LiftBeamDraw(1, 1);
 }
 
-MATCH static void func_801F3788(void) {
+/* Area_LiftBeamHold */
+/* func_801F3788 */
+MATCH static void Area_LiftBeamHold(void) {
     g_AreaSceneMode = 1;
-    func_801F37B8(2, 0);
+    Area_LiftBeamDraw(2, 0);
 }
 
+/* Area_LiftBeamDraw */
+/* func_801F37B8 */
 #ifdef NON_MATCHING
-NON_MATCHING void func_801F37B8(s32 mode, s32 value) {
+NON_MATCHING void Area_LiftBeamDraw(s32 mode, s32 value) {
     POLY_FT4* prim;
     s32       i;
     s32       j;
@@ -83,7 +92,7 @@ NON_MATCHING void func_801F37B8(s32 mode, s32 value) {
     } while (i < 3);
 }
 #else
-INCLUDE_ASM(func_801F37B8);
+INCLUDE_ASM(Area_LiftBeamDraw);
 #endif
 
 /* func_801F3990 */
@@ -99,7 +108,7 @@ static void Area_HeightSampleForward(void);
 static void func_801F45C8(void);
 static void Area_LiftDrawBeam(void* first, void* second);
 static void Area_LiftBeamTurnMembers(void);
-static void func_801F4DF0(s32 x, s32 y, s16 radius, u16 angle);
+static void Area_LiftBeamDrawFan(s32 x, s32 y, s16 radius, u16 angle);
 static void Area_LiftDrawBeamBand(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
 
 /* func_801F3A0C */
@@ -411,7 +420,7 @@ MATCH static void Area_LiftDrawBeam(void* first, void* second) {
         radius1 = scale[0] + (g_FrameCount & 1);
         Game_ProjectWorldPoint(second, size, scale);
         radius2 = scale[0] + (g_FrameCount & 1);
-        func_801F4DF0(line->x1, line->y1, radius2, angle + ANGLE_270);
+        Area_LiftBeamDrawFan(line->x1, line->y1, radius2, angle + ANGLE_270);
         Area_LiftDrawBeamBand(line->x0, line->y0, radius1, angle + ANGLE_90, line->x1, line->y1, radius2, angle + ANGLE_270);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
         {
@@ -457,7 +466,9 @@ MATCH static void Area_LiftDrawBeamBand(s16 x1, s16 y1, s16 radius1, u16 angle1,
     }
 }
 
-MATCH static void func_801F4DF0(s32 x, s32 y, s16 radius, u16 angle) {
+/* Area_LiftBeamDrawFan */
+/* func_801F4DF0 */
+MATCH static void Area_LiftBeamDrawFan(s32 x, s32 y, s16 radius, u16 angle) {
     POLY_G3* prim;
     u8       i;
 

@@ -29,7 +29,7 @@ BMagic_FocusMoteDraw = { addr = 0x801EF758, type = "func", source = "Focus effec
 Effect_SetActorMatrix = { addr = 0x801EF9F4, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic039 (Focus, Meditation)." }
 BMagic_FocusAuraDrawRing = { addr = 0x801EFAA4, type = "func", source = "Focus effect routine: aura draw ring. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FocusAuraDrawDisc = { addr = 0x801F0054, type = "func", source = "Focus effect routine: aura draw disc. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicFocusAuraDrawDiscStepHandlers = { addr = 0x801F0404, source = "routine table dispatched by BMagic_FocusAuraDrawDisc (Step byte)" }
-g_BMagicFocusMoteDrawStepHandlers = { addr = 0x801F040C, source = "routine table dispatched by BMagic_FocusMoteDraw (Step byte)" }
-g_BMagicFocusAuraDrawRingStepHandlers = { addr = 0x801F0414, source = "routine table dispatched by BMagic_FocusAuraDrawRing (Step byte)" }
+g_BMagicFocusAuraDiscColors = { addr = 0x801F0404, source = "red, green and blue of each aura disc colour row, indexed by the effect variant" }
+g_BMagicFocusMoteColors = { addr = 0x801F040C, source = "red, green and blue of each mote colour row, indexed by the effect variant" }
+g_BMagicFocusAuraRingColors = { addr = 0x801F0414, source = "red, green and blue of each aura ring colour row, indexed by the effect variant" }
 g_BMagicEffectModeHandlers = { addr = 0x801F0424, source = "Handlers of magic039 (Focus, Meditation), run by header.mode (byte 0x01)." }

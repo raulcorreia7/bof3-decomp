@@ -22,7 +22,7 @@ MATCH static void func_801F2C50(void) {
     }
 }
 
-MATCH void func_801F2C7C(void) {
+MATCH void Area_EndSaveOverlaySlide(void) {
     s32 x;
 
     x                        = SELF(Actor)->pos.x.fixed - ((g_FrameCount & 0x3) < 1);
@@ -238,7 +238,7 @@ MATCH static void Area_DrawRisingGlow(void) {
         size = 0x80;
     }
     size = MIN(0xFF, size);
-    func_801F3EA0(0x82, SELF(Actor)->timer + 0xA, radius, size);
+    Area_EndSaveDiscDraw(0x82, SELF(Actor)->timer + 0xA, radius, size);
 
     size = SELF(Actor)->timer * 12;
     size = MIN(0x30, size);
@@ -282,7 +282,7 @@ MATCH static void Area_DrawShadedRing(s32 x, s32 y, s32 radius, s32 shade) {
     } while (i < 64);
 }
 
-MATCH static void func_801F3EA0(s32 x, s32 y, s32 radius, u8 shade) {
+MATCH static void Area_EndSaveDiscDraw(s32 x, s32 y, s32 radius, u8 shade) {
     POLY_G3* prim;
     s32      i;
 

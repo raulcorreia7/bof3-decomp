@@ -13,11 +13,11 @@ extern u8            D_801EFE10[];
 extern u8            D_801EFE11[];
 extern u8            D_801EFE12[];
 extern u8            D_801EFE34[];
-extern u16           D_801EFE40[];
+/* D_801EFE40 */
+extern u16           g_BMagicThundrStrikeHitCues[];
 
 /* D_801EFE60 */
 extern Callback BMagic_StepHandlers[];
-extern u16      g_BMagicThundrStrikeHitStepHandlers[];
 extern u8       g_BMagicThundrStrikePlaceAtActorStepHandlers[];
 
 #endif

@@ -12,8 +12,12 @@ Area_SceneResumeAfterMessage = { addr = 0x801F2F40, type = "func", source = "Cle
 Area_AnswerPickRecordPair = { addr = 0x801F2F94, type = "func", source = "choice selects two record bytes" }
 Area_AnswerSelectMessage_801F2FEC = { addr = 0x801F2FEC, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
 Area_RunSelectEventStep = { addr = 0x801F3014, type = "func", source = "calls WorldMap_SelectEventStep" }
+Area_AnswerBreakCamp = { addr = 0x801F3054, type = "func", source = "answer picks the camp event or the scenario step" }
 Area_CloseTalk = { addr = 0x801F30DC, type = "func", source = "Reactivates the script (Game_SetScriptActive), clears the current actor's ACTOR_FLAG_INTERACTION_PENDING bit and advances its counter at 0x7E." }
 Area_RunSubStep = { addr = 0x801F31A0, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_BreakCampEvent = { addr = 0x801F33C8, type = "func", source = "event tail that asks to break camp and runs the answer" }
 Area_DesertCampFirstStartEntryEvent35 = { addr = 0x801F3658, type = "func", source = "area191 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_CampTalkMessage = { addr = 0x801F37AC, type = "func", source = "returns the camp talk message for a character" }
 Area_SelectIndexedEntry = { addr = 0x801F3924, type = "func", source = "AREA_INDEXED_ENTRY" }
+Area_CampInit = { addr = 0x801F3964, type = "func", source = "sets the camp scenes up from the scenario and flags on entry" }
 g_AreaDesertCampTintModeHandlers = { addr = 0x801F3C54, source = "routine table dispatched by Area_DesertCampTintRun (Mode byte)" }

@@ -81,7 +81,7 @@ MATCH static void BMagic_ThundrStrikeHit(void) {
     u16 cue;
 
     if (SELF(PartyMember)->param.tick == 0) {
-        cue = D_801EFE40[SELF(PartyMember)->pick.variant];
+        cue = g_BMagicThundrStrikeHitCues[SELF(PartyMember)->pick.variant];
         if (cue != 0) {
             SND_SEQueueSelection(cue);
         }

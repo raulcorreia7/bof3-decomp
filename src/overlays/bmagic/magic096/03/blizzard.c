@@ -141,7 +141,7 @@ MATCH static void BMagic_BlizzardShardStart(void) {
 MATCH static void BMagic_BlizzardShardGrow(void) {
     SELF(PartyMember)->arg.count += 2;
     SELF(PartyMember)->timer += 2;
-    if (SELF(PartyMember)->arg.count == g_BMagicBlizzardShardGrowStepHandlers[SELF(PartyMember)->pick.variant]) {
+    if (SELF(PartyMember)->arg.count == g_BMagicBlizzardShardGrowLimits[SELF(PartyMember)->pick.variant]) {
         SELF(PartyMember)->header.step += 1;
     }
 }

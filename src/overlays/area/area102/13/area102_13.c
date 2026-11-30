@@ -1,15 +1,16 @@
 /* area102: one source file; the bytes show no boundary inside this image. */
 #include "area102_13.h"
 
-static void func_801F2F44(s32 steps);
-static void func_801F36B4(s32 steps);
+static void Area_PillarDraw(s32 steps);
+static void Area_LeaningPillarDraw(s32 steps);
 
 /* func_801F2C04 */
 MATCH static s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_PillarStart(void) {
     Actor* work;
 
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
@@ -25,8 +26,9 @@ MATCH static void Area_TickTaskTimer(void) {
     AREA_TICK_TASK_TIMER();
 }
 
-MATCH static void func_801F2D84(void) {
-    func_801F2F44(SELF(Actor)->timer);
+/* func_801F2D84 */
+MATCH static void Area_PillarRise(void) {
+    Area_PillarDraw(SELF(Actor)->timer);
     SELF(Actor)->timer += 1;
     if ((u8)SELF(Actor)->timer >= 8U) {
         Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0x8A);
@@ -35,8 +37,9 @@ MATCH static void func_801F2D84(void) {
     }
 }
 
-MATCH static void func_801F2E28(void) {
-    func_801F2F44(7);
+/* func_801F2E28 */
+MATCH static void Area_PillarHold(void) {
+    Area_PillarDraw(7);
     SELF(Actor)->timer += 1;
     if ((u8)SELF(Actor)->timer >= 31U) {
         Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0);
@@ -45,8 +48,9 @@ MATCH static void func_801F2E28(void) {
     }
 }
 
-MATCH static void func_801F2EC0(void) {
-    func_801F2F44(SELF(Actor)->timer >> 2);
+/* func_801F2EC0 */
+MATCH static void Area_PillarSink(void) {
+    Area_PillarDraw(SELF(Actor)->timer >> 2);
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer < 8U) {
         SELF(Actor)->timer       = SELF(Actor)->unk_0A;
@@ -55,7 +59,8 @@ MATCH static void func_801F2EC0(void) {
 }
 
 /* Draws eight stacked, widening quads over the task's cell, swaying with the frame count. */
-MATCH static void func_801F2F44(s32 steps) {
+/* func_801F2F44 */
+MATCH static void Area_PillarDraw(s32 steps) {
     POLY_FT4* prim;
     /* FAKE: retail keeps the scratchpad vector base in s7; a plain pointer or direct members move every saved register. */
     FAKE_REG(SVECTOR*, corners, "s7");
@@ -170,12 +175,13 @@ MATCH static void Area_TickTaskTimer_801F3388(void) {
 /* Area_DrawTimedStep */
 /* func_801F3408 */
 MATCH static void Area_DrawTimedStep(void) {
-    AREA_TIMED_DRAW_STEP(func_801F36B4);
+    AREA_TIMED_DRAW_STEP(Area_LeaningPillarDraw);
 }
 
 /* Points the game at the party member each of the two cells behind the actor
  * holds, applies that member's status change, then advances the step timer. */
-MATCH static void func_801F3490(void) {
+/* func_801F3490 */
+MATCH static void Area_LeaningPillarHurt(void) {
     Actor*       work;
     PartyMember* member;
     Actor*       saved;
@@ -206,7 +212,7 @@ MATCH static void func_801F3490(void) {
         }
         SELF_SET(saved);
     }
-    func_801F36B4(7);
+    Area_LeaningPillarDraw(7);
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 0x1F) {
         SELF(Actor)->timer = 0x1F;
@@ -214,8 +220,9 @@ MATCH static void func_801F3490(void) {
     }
 }
 
-MATCH static void func_801F3630(void) {
-    func_801F36B4(SELF(Actor)->timer >> 2);
+/* func_801F3630 */
+MATCH static void Area_LeaningPillarSink(void) {
+    Area_LeaningPillarDraw(SELF(Actor)->timer >> 2);
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer < 8U) {
         SELF(Actor)->timer       = SELF(Actor)->unk_0A;
@@ -225,7 +232,8 @@ MATCH static void func_801F3630(void) {
 
 /* Draws eight stacked quads over the task's cell, each row raised by the task's
  * velocity and swaying with the frame count. */
-MATCH static void func_801F36B4(s32 steps) {
+/* func_801F36B4 */
+MATCH static void Area_LeaningPillarDraw(s32 steps) {
     POLY_FT4* prim;
     /* FAKE: retail keeps the scratchpad vector base in s7; a plain pointer or direct members move every saved register. */
     FAKE_REG(SVECTOR*, corners, "s7");

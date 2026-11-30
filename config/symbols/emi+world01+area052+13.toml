@@ -2,6 +2,10 @@
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0xC0, source = "The switch table of func_801F3F34: 48 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2CC4, type = "func", source = "body runs the table the task mode or step selects" }
+Area_EffectBurstRun = { addr = 0x801F2DCC, type = "func", source = "spawns a row burst every fourth frame up to its count while updating the rows" }
+Area_EffectRowsEnd = { addr = 0x801F2E94, type = "func", source = "updates the rows and ends the actor once none are active" }
+Area_EffectRowDraw = { addr = 0x801F2EC8, type = "func", source = "draws one effect row as an additive sprite" }
+Area_EffectRowsSpawn = { addr = 0x801F3084, type = "func", source = "takes four free work rows and starts them at spread angles" }
 Area_FindFreeWorkRow = { addr = 0x801F3158, type = "func", source = "Finds the first work-window row whose byte is zero or returns NULL." }
 Area_ClearEffectRows = { addr = 0x801F3194, type = "func", source = "clears the in-use byte of each of the 16 work rows" }
 Area_UpdateEffectRows = { addr = 0x801F31C0, type = "func", source = "Ages the sixteen effect rows at the work window: draws each active row, raises its z by 0x3000, shrinks its 0x14 byte by 0x18, frees the row when its life byte reaches zero, and returns whether any row was active." }
@@ -13,6 +17,7 @@ Area_GetCursor = { addr = 0x801F3980, type = "func", source = "the body returns 
 Area_BlockShiftX = { addr = 0x801F3A14, type = "func", source = "shifts the block along x" }
 Area_BlockDropColumn = { addr = 0x801F3BA0, type = "func", source = "drops the block column" }
 Area_BlockRestore = { addr = 0x801F3C4C, type = "func", source = "restores the block cells" }
+Area_IsPartyInRect = { addr = 0x801F3D44, type = "func", source = "true when any party member stands inside the rectangle picked by the scene step" }
 Area_ClearSceneFlag37 = { addr = 0x801F4268, type = "func", source = "clears scene flag 37" }
 Area_BlockShiftXBack = { addr = 0x801F43B0, type = "func", source = "shifts the block back along x" }
 g_AreaModeHandlers = { addr = 0x801F44B8, source = "routine table dispatched by Area_RunMode (Mode byte)" }

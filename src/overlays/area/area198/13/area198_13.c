@@ -1,7 +1,7 @@
 /* area198: one source file; the bytes show no boundary inside this image. */
 #include "area198_13.h"
 
-static void func_801F2D28(s32 scale);
+static void Area_MyriaFightFadePalette(s32 scale);
 
 /* area198's code in link order: one translation unit for the whole .text run. */
 
@@ -10,8 +10,9 @@ MATCH static s32 Area_MyriaFightFadeRun(void) {
     SYS_DISPATCH_BYTE(g_AreaMyriaFightFadeStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F2C48(void) {
-    func_801F2D28(0);
+/* func_801F2C48 */
+MATCH void Area_MyriaFightFadeStart(void) {
+    Area_MyriaFightFadePalette(0);
     SELF(Actor)->header.step += 1;
 }
 
@@ -30,13 +31,14 @@ MATCH static void Area_MyriaFightFadeWait(void) {
 /* func_801F2CB8 */
 MATCH static void Area_MyriaFightFadeIn(void) {
     SELF(Actor)->timer += 1;
-    func_801F2D28(SELF(Actor)->timer);
+    Area_MyriaFightFadePalette(SELF(Actor)->timer);
     if (SELF(Actor)->timer >= 128) {
         Actor_Clear();
     }
 }
 
-MATCH static void func_801F2D28(s32 scale) {
+/* func_801F2D28 */
+MATCH static void Area_MyriaFightFadePalette(s32 scale) {
     s32        block;
     u16*       destination;
     const u16* source;

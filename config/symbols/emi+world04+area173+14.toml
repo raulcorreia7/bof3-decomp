@@ -36,6 +36,9 @@ Area_SetSceneMode1 = { addr = 0x801F48B0, type = "func", source = "Sets g_AreaSc
 UI_MessageShowParty = { addr = 0x801F48C4, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }
 Area_MyriaStationShowPartyMessage = { addr = 0x801F4988, type = "func", source = "Shows the first party message of the leader's party; port routine as evidence" }
 Area_SkipIfGarr = { addr = 0x801F4A9C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_AfterSamplesEvent = { addr = 0x801F4C84, type = "func", source = "event tail that sets the party up and runs the scene by script var" }
+Area_MyriaStationArriveHook = { addr = 0x801F4DF8, type = "func", source = "starts the event when arriving on one of the two entry rows" }
+Area_MyriaStationInit = { addr = 0x801F4E90, type = "func", source = "resumes the event at step 10 when flag 88 is set" }
 D_801F4F15 = { addr = 0x801F4F15, type = "u8", source = "D_801F4ED4+0x41: the per-cell rows a part draw walks, tile x and y then four corner triples, 20 bytes each.", alias = true }
 D_801F4F16 = { addr = 0x801F4F16, type = "u8", source = "D_801F4ED4+0x42: the corner x offsets of each per-cell row, a value shifted left 6 into the vertex.", alias = true }
 D_801F4F17 = { addr = 0x801F4F17, type = "u8", source = "D_801F4ED4+0x43: the corner y offsets of each per-cell row, a value shifted left 6 into the vertex.", alias = true }

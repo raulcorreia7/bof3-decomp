@@ -36,7 +36,8 @@ ASSERT_OFFSET(AreaRingEffect, active, 0x14);
 ASSERT_OFFSET(AreaRingEffect, shade, 0x17);
 ASSERT_SIZE(AreaRingEffect, 0x18);
 
-void func_801F2DB4(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
+/* func_801F2DB4 */
+void Area_RingEffectDrawFan(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
 
 extern s16 D_801492DC;
 

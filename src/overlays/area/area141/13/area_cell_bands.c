@@ -215,7 +215,8 @@ MATCH static void Area_SpawnOneAnimated(void) {
     }
 }
 
-MATCH void func_801F4584(void) {
+/* func_801F4584 */
+MATCH void Area_SpawnPair(void) {
     s32 first;
     s32 second;
     s32 first_index;
@@ -263,7 +264,8 @@ MATCH void func_801F4674(void) {
     }
 }
 
-MATCH void func_801F4764(void) {
+/* func_801F4764 */
+MATCH void Area_SpawnOne(void) {
     u8 slot;
 
     slot = Actor_FindFreeField();

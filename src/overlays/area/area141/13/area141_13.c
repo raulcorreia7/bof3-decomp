@@ -252,7 +252,8 @@ MATCH void func_801F3A38(void) {
 
 #include "overlays/area/shared/UI_MessageClear.h"
 
-MATCH static void func_801F3B04(void) {
+/* func_801F3B04 */
+MATCH static void Area_RyuDreamInitCells(void) {
     u8 i;
 
     if (g_GameCellType == 0) {

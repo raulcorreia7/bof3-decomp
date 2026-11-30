@@ -17,7 +17,7 @@ extern u8 g_AreaDesertCampTintModeHandlers[];
 extern u8 D_801F41D0[];
 extern u8 D_801F41D1[];
 
-/* func_801F37AC: the table of character ids has five entries; each message table
+/* Area_CampTalkMessage: the table of character ids has five entries; each message table
  * holds a row of nine entries per character, one per area column 0 to 8. */
 #define CAMP_MESSAGE_CHARACTER_COUNT 5
 #define CAMP_MESSAGE_ROW_SIZE        9
@@ -26,7 +26,7 @@ extern u8 D_801F41E8[];
 extern u8 D_801F4218[];
 
 /* The five character ids, the per-area row offsets and the two result rows
- * func_801F37AC picks between. */
+ * Area_CampTalkMessage picks between. */
 extern u8 D_801F4248[];
 extern u8 D_801F4250[];
 

@@ -29,7 +29,7 @@ BMagic_MolassesWaveWait = { addr = 0x801EFA2C, type = "func", source = "Counts t
 BMagic_MolassesWaveEnd = { addr = 0x801EFA94, type = "func", source = "Counts the counter down by two and clears the effect at zero in magic088 (Molasses)." }
 BMagic_MolassesWaveShift = { addr = 0x801EFAE8, type = "func", source = "Moves the six wave offsets one unit each frame, odd ones down and even ones up, in magic088 (Molasses)." }
 BMagic_MolassesDrawWave = { addr = 0x801EFB34, type = "func", source = "Molasses effect routine: draw wave. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicMolassesDrawWaveStepHandlers = { addr = 0x801EFFE0, source = "routine table dispatched by BMagic_MolassesDrawWave (Step byte)" }
+g_BMagicMolassesWaveBandColors = { addr = 0x801EFFE0, source = "red, green and blue of each wave band, per variant, scaled by the effect count in BMagic_MolassesDrawWave" }
 g_BMagicEffectModeHandlers = { addr = 0x801F0028, source = "Handlers of magic088 (Molasses, Tarbaby, Slow…), run by header.mode (byte 0x01)." }
 g_BMagicMolassesFanStepHandlers = { addr = 0x801F0030, source = "Handlers that BMagic_MolassesFanRun runs by the step byte (header.step) in magic088." }
 g_BMagicMolassesWaveStepHandlers = { addr = 0x801F005C, source = "Handlers that BMagic_MolassesWaveRun runs by the step byte (header.step) in magic088." }

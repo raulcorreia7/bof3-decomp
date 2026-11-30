@@ -212,9 +212,9 @@ MATCH static void BMagic_FocusMoteDraw(void) {
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_y.value;
-    g_ScratchPad.cells.halves[0] = D_801F040C[SELF(PartyMember)->pick.variant][0];
-    g_ScratchPad.cells.halves[1] = D_801F040C[SELF(PartyMember)->pick.variant][1];
-    g_ScratchPad.cells.halves[2] = D_801F040C[SELF(PartyMember)->pick.variant][2];
+    g_ScratchPad.cells.halves[0] = g_BMagicFocusMoteColors[SELF(PartyMember)->pick.variant][0];
+    g_ScratchPad.cells.halves[1] = g_BMagicFocusMoteColors[SELF(PartyMember)->pick.variant][1];
+    g_ScratchPad.cells.halves[2] = g_BMagicFocusMoteColors[SELF(PartyMember)->pick.variant][2];
     tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
@@ -252,13 +252,13 @@ MATCH static void BMagic_FocusAuraDrawRing(void) {
     wobble                       = FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]) << 2, g_ScratchPad.cells.halves[4]) - 0x80;
     g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[4] * 8 - wobble;
     if (SELF(PartyMember)->arg.count < 16) {
-        g_ScratchPad.cells.halves[0] = D_801F0414[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
-        g_ScratchPad.cells.halves[1] = D_801F0414[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
-        g_ScratchPad.cells.halves[2] = D_801F0414[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
+        g_ScratchPad.cells.halves[0] = g_BMagicFocusAuraRingColors[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
+        g_ScratchPad.cells.halves[1] = g_BMagicFocusAuraRingColors[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
+        g_ScratchPad.cells.halves[2] = g_BMagicFocusAuraRingColors[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
     } else {
-        g_ScratchPad.cells.halves[0] = D_801F0414[SELF(PartyMember)->pick.variant][0] * 16;
-        g_ScratchPad.cells.halves[1] = D_801F0414[SELF(PartyMember)->pick.variant][1] * 16;
-        g_ScratchPad.cells.halves[2] = D_801F0414[SELF(PartyMember)->pick.variant][2] * 16;
+        g_ScratchPad.cells.halves[0] = g_BMagicFocusAuraRingColors[SELF(PartyMember)->pick.variant][0] * 16;
+        g_ScratchPad.cells.halves[1] = g_BMagicFocusAuraRingColors[SELF(PartyMember)->pick.variant][1] * 16;
+        g_ScratchPad.cells.halves[2] = g_BMagicFocusAuraRingColors[SELF(PartyMember)->pick.variant][2] * 16;
     }
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[7]), FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[3]);
     g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[6]);
@@ -309,13 +309,13 @@ MATCH static void BMagic_FocusAuraDrawDisc(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[3] = 0x88;
     if (SELF(PartyMember)->arg.count < 16) {
-        g_ScratchPad.cells.halves[0] = D_801F0404[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
-        g_ScratchPad.cells.halves[1] = D_801F0404[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
-        g_ScratchPad.cells.halves[2] = D_801F0404[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
+        g_ScratchPad.cells.halves[0] = g_BMagicFocusAuraDiscColors[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
+        g_ScratchPad.cells.halves[1] = g_BMagicFocusAuraDiscColors[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
+        g_ScratchPad.cells.halves[2] = g_BMagicFocusAuraDiscColors[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
     } else {
-        g_ScratchPad.cells.halves[0] = D_801F0404[SELF(PartyMember)->pick.variant][0] * 16;
-        g_ScratchPad.cells.halves[1] = D_801F0404[SELF(PartyMember)->pick.variant][1] * 16;
-        g_ScratchPad.cells.halves[2] = D_801F0404[SELF(PartyMember)->pick.variant][2] * 16;
+        g_ScratchPad.cells.halves[0] = g_BMagicFocusAuraDiscColors[SELF(PartyMember)->pick.variant][0] * 16;
+        g_ScratchPad.cells.halves[1] = g_BMagicFocusAuraDiscColors[SELF(PartyMember)->pick.variant][1] * 16;
+        g_ScratchPad.cells.halves[2] = g_BMagicFocusAuraDiscColors[SELF(PartyMember)->pick.variant][2] * 16;
     }
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[3]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[3]), 0);
     g_ScratchPadVectors[1].vz = 0;

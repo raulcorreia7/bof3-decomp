@@ -573,7 +573,8 @@ MATCH static void func_801F4BB0(void) {
     }
 }
 
-MATCH void func_801F4C84(void) {
+/* func_801F4C84 */
+MATCH void Area_AfterSamplesEvent(void) {
     switch (g_SceneEventState.step) {
         case 0:
             Scene_SetupParty(0);
@@ -614,7 +615,8 @@ MATCH void func_801F4C84(void) {
     }
 }
 
-MATCH s32 func_801F4DF8(s32 entry_x, s32 entry_y) {
+/* func_801F4DF8 */
+MATCH s32 Area_MyriaStationArriveHook(s32 entry_x, s32 entry_y) {
     if ((g_GameCellType == 1 && entry_y == TO_COORD(70) && FIX_INT(entry_x) >= 17 && FIX_INT(entry_x) <= 19) ||
         (g_GameCellType == 2 && entry_y == TO_COORD(96) && FIX_INT(entry_x) >= 48 && FIX_INT(entry_x) <= 50)) {
         Scene_StartEvent(0x26, 0);
@@ -623,7 +625,8 @@ MATCH s32 func_801F4DF8(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH static void func_801F4E90(void) {
+/* func_801F4E90 */
+MATCH static void Area_MyriaStationInit(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 88) != 0) {
         g_SceneEventState.mode = 0x26;
         g_SceneEventState.step = 0xA;

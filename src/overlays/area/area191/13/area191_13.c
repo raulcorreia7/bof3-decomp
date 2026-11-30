@@ -90,7 +90,8 @@ MATCH static void Area_RunSelectEventStep(void) {
     WorldMap_SelectEventStep();
 }
 
-MATCH static void func_801F3054(void) {
+/* func_801F3054 */
+MATCH static void Area_AnswerBreakCamp(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
         Scene_StartEvent(0x35, 0x1E);
@@ -211,7 +212,8 @@ MATCH static void func_801F3320(void) {
     }
 }
 
-MATCH void func_801F33C8(void) {
+/* func_801F33C8 */
+MATCH void Area_BreakCampEvent(void) {
     switch (g_SceneEventState.step) {
         case 0:
             MESSAGE_START_WAIT(MSG_AREA191_ASK_BREAK_CAMP);
@@ -310,7 +312,8 @@ MATCH static u8 Area_DesertCampFirstStartEntryEvent35(s32 x, s32 y) {
     AREA_START_ENTRY_EVENT(0x35);
 }
 
-MATCH u16 func_801F37AC(u8 character_id) {
+/* func_801F37AC */
+MATCH u16 Area_CampTalkMessage(u8 character_id) {
     u8  area;
     u8  slot;
     u8  fatigue;
@@ -356,7 +359,8 @@ MATCH static u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s3
     AREA_INDEXED_ENTRY(D_801F4290, D_801F4260);
 }
 
-MATCH static void func_801F3964(void) {
+/* func_801F3964 */
+MATCH static void Area_CampInit(void) {
     if (g_ScenarioState.scenario_id == 0xE) {
         if (SYS_TestFlag(g_SceneFlags, 5)) {
             return;

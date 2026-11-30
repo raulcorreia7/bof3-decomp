@@ -50,7 +50,8 @@ ASSERT_SIZE(AreaStart, 0x4);
 
 extern AreaStart D_801F47F4[];
 
-u8 func_801F4380(s32 x, s32 y);
+/* func_801F4380 */
+u8 Area_BlockRoomCellHook(s32 x, s32 y);
 
 /* The party proximity check's row count. */
 
@@ -74,7 +75,7 @@ typedef struct Area140Trigger {
 
 ASSERT_SIZE(Area140Trigger, 0x06);
 
-/* The trigger cell count func_801F4380 walks. */
+/* The trigger cell count Area_BlockRoomCellHook walks. */
 #define AREA140_TRIGGER_COUNT 8
 
 extern Area140Trigger D_801F4A84[AREA140_TRIGGER_COUNT];

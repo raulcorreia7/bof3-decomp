@@ -16,7 +16,7 @@ segments:
     vram: 0x801EFFE0
     align: 4
     subsegments:
-      - [0x13E0, bin, g_BMagicMolassesDrawWaveStepHandlers]
+      - [0x13E0, bin, g_BMagicMolassesWaveBandColors]
       - [0x1428, bin, g_BMagicEffectModeHandlers]
       - [0x1430, bin, g_BMagicMolassesFanStepHandlers]
       - [0x143C, bin, D_801F003C]

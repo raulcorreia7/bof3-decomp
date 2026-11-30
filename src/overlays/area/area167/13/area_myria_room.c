@@ -524,7 +524,9 @@ MATCH s32 Area_MyriaStationWorkersStartTrigger(s32 x, s32 y) {
     return 1;
 }
 
-MATCH static void func_801F49F0(void) {
+/* Area_MyriaWorkersInit */
+/* func_801F49F0 */
+MATCH static void Area_MyriaWorkersInit(void) {
     if ((g_GameCellType == 0) && (SYS_TestFlag(g_SceneEventFlags, 143) != 0) && (SYS_TestFlag(g_SceneEventFlags, 144) == 0)) {
         g_AreaCameraOffsetZ    = 0x980;
         g_SceneEventState.mode = 0x20;

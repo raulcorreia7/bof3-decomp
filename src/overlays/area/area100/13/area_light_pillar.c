@@ -1,7 +1,8 @@
 /* area100: a second object, set off by its own .rodata. */
 #include "area100_13.h"
 
-MATCH void func_801F38D8(void) {
+/* func_801F38D8 */
+MATCH void Area_WyndiaBasementPillarSequence(void) {
     SpawnedActor* slot;
     u8            index;
 
@@ -48,7 +49,8 @@ MATCH void func_801F38D8(void) {
     }
 }
 
-MATCH s32 func_801F3A6C(s32 x, s32 y) {
+/* func_801F3A6C */
+MATCH s32 Area_WyndiaBasementStepTrigger(s32 x, s32 y) {
     if (g_GameCellType == 3 && SYS_TestFlag(g_SceneEventFlags, 51) != 0 && (u32)(FIX_INT(x) - 69) < 3) {
         if ((u32)(FIX_INT(y) - 51) < 3 && (g_Game.members[0].facing == FACING_UP_LEFT || (u32)(g_Game.members[0].facing - 6) < 2)) {
             *g_ScriptVars = 0;
@@ -81,7 +83,8 @@ MATCH static void Area_WyndiaBasementStartEvent2CSelection2(void) {
     g_SceneEventState.selection = 2;
 }
 
-MATCH static void func_801F3C2C(void) {
+/* func_801F3C2C */
+MATCH static void Area_WyndiaBasementInitCells(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 69) == 0) {
         Area_CellSetCode(73, 30, 0x50);
         Area_CellSetCode(73, 31, 0x50);

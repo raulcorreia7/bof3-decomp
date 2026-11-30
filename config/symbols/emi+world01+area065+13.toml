@@ -7,11 +7,17 @@ Actor_ZoomOut = { addr = 0x801F3398, type = "func", source = "Centres the actor 
 Actor_SetScreenOrigin = { addr = 0x801F3438, type = "func", source = "Sets the actor screen_x to 0xA0 and screen_y to 0x50." }
 Area_RunMode = { addr = 0x801F3454, type = "func", source = "body runs the table the task mode or step selects" }
 Actor_NextStep = { addr = 0x801F3498, type = "func", source = "Zeroes the work bytes 0x09 and 0x0B and adds 1 to header.mode (byte 0x01)." }
+Area_RunStepAndSubStep = { addr = 0x801F34D8, type = "func", source = "runs the step then the sub-step handler" }
+Area_RunStep = { addr = 0x801F3500, type = "func", source = "dispatches the actor step byte" }
 Actor_SlideScreenLeft = { addr = 0x801F3544, type = "func", source = "Sets the actor screen_x to -0x30 and adds 1 to header.step (byte 0x02), when D_801454F2 is not 2 and no script is active." }
 Actor_SlideScreenX = { addr = 0x801F3594, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
 Area_Update = { addr = 0x801F35F0, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
 Area_SlideHUDBannerLeft = { addr = 0x801F3640, type = "func", source = "Moves the HUD banner screen_x 16 pixels left per frame and sets header.step (byte 0x02) to 0 below -47; sets it to 1 when D_801454F2 is not 2; draws HUD record 0x10 at the banner x." }
+Area_RunSubStep = { addr = 0x801F36C4, type = "func", source = "dispatches the work byte as sub-step" }
 Actor_SetScreenBottom = { addr = 0x801F3708, type = "func", source = "Sets the actor screen_y to 0xF0 and adds 1 to byte 0x03, when D_801454F2 is 0 or byte 0x0B is 0, no message is requested and no script is active." }
+Area_HudBoxSlideIn = { addr = 0x801F3788, type = "func", source = "moves the box up by 10 per frame until it reaches y 201" }
+Area_HudBoxHold = { addr = 0x801F3860, type = "func", source = "holds the box for 90 frames" }
+Area_HudBoxSlideOut = { addr = 0x801F3960, type = "func", source = "moves the box down by 10 per frame until it leaves the screen" }
 Area_DrawHUDSprite = { addr = 0x801F3A10, type = "func", source = "Draws one sprite at (x, y) from the four-byte (w, h, u0, v0) cell selected by sprite_id, clut WORLD_SPRITE_CLUT; Area_DrawHUD calls it with ids 0 to 3 and the WorldMapMarker step." }
 Area_DrawHUD = { addr = 0x801F3B38, type = "func", source = "Draws the area HUD at (x, y) while a draw flag in g_AreaDrawFlags is set: the base sprite, the interact and personal-action button sprites each showing the pad mask held in g_InputMasks (FIELD_INPUT_INTERACT, FIELD_INPUT_PERSONAL_ACTION), a fourth sprite when the target cell is blocked or in transition, then the gradient diamond at (x + 0x18, y + 0x18)." }
 Area_DrawGradientDiamond = { addr = 0x801F3F04, type = "func", source = "Builds the diamond (-10,0), (0,-4), (0,4), (10,0), turns it by g_AreaCameraAngle, projects it and queues one POLY_G4 at (x - 0x9E, y - 0x76); Area_DrawHUD calls it with its x and y plus 0x18." }

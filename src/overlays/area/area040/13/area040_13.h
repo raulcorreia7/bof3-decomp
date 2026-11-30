@@ -18,7 +18,7 @@ extern u8 D_80144EA8[];
 extern u8 D_80144EA9;
 extern s8 D_80181B00[][2];
 
-/* The 4x4 cell palette func_801F3570 tests each cell's value against. */
+/* The 4x4 cell palette Area_IsPuzzleSolved tests each cell's value against. */
 extern u8 D_801F4960[4][4];
 extern u8 D_801F4970[];
 

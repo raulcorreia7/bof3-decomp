@@ -10,6 +10,7 @@ extern u8       D_801468E4[];
 extern Callback g_AreaModeHandlers[];
 
 /* func_801F2EE4 */
-void func_801F30EC(void);
+/* func_801F30EC */
+void Area_StartRecordFadePair(void);
 
 #endif

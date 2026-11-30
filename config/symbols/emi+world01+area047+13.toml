@@ -1,7 +1,15 @@
 ["emi/world01/area047/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RingEffectStart = { addr = 0x801F2C48, type = "func", source = "sets the 60-frame wait and advances the mode" }
+Area_RingEffectWait = { addr = 0x801F2C6C, type = "func", source = "counts down, then clears the rings and sets the glow time" }
+Area_RingEffectGlow = { addr = 0x801F2CC8, type = "func", source = "draws the glow and steps the rings, adding one ring every eighth frame" }
+Area_RingEffectFade = { addr = 0x801F2D44, type = "func", source = "draws the glow at a shrinking scale" }
+Area_RingEffectDrawFan = { addr = 0x801F2DB4, type = "func", source = "draws a gouraud fan around a point from centre and rim shades" }
 Area_DrawRingQuads = { addr = 0x801F2F60, type = "func", source = "Draws the two ring passes of quads the fading trail row leaves around the lead member." }
+Area_RingEffectDrawGlow = { addr = 0x801F31F4, type = "func", source = "draws the additive glow fan above the leader at a scale" }
 Area_ClearEffectRows = { addr = 0x801F3298, type = "func", source = "clears the in-use byte of each of the 16 work rows" }
 Area_AllocRing = { addr = 0x801F32C4, type = "func", source = "first ring whose flag byte is zero is marked used" }
+Area_RingEffectStep = { addr = 0x801F330C, type = "func", source = "steps the ring table" }
+Area_PlaceAtStart = { addr = 0x801F38F4, type = "func", source = "puts the actor and the scroll at the start cell" }
 g_AreaModeHandlers = { addr = 0x801F39C8, source = "routine table dispatched by Area_RunMode (Mode byte)" }

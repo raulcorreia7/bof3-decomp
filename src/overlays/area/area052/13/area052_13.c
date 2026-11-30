@@ -2,7 +2,7 @@
 #include "area052_13.h"
 
 static void Area_ClearEffectRows(void);
-static void func_801F3084(void);
+static void Area_EffectRowsSpawn(void);
 static s32  Area_UpdateEffectRows(void);
 static s32  Area_GetCursor(s32* x, s32* y);
 static void Area_BlockRestore(s32 x, s32 y);
@@ -32,9 +32,10 @@ MATCH static void func_801F2D08(void) {
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_801F2DCC(void) {
+/* func_801F2DCC */
+MATCH void Area_EffectBurstRun(void) {
     if (SELF(Actor)->timer == 0) {
-        func_801F3084();
+        Area_EffectRowsSpawn();
     }
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer == 4) {
@@ -47,13 +48,15 @@ MATCH void func_801F2DCC(void) {
     }
 }
 
-MATCH static void func_801F2E94(void) {
+/* func_801F2E94 */
+MATCH static void Area_EffectRowsEnd(void) {
     if (!(Area_UpdateEffectRows() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-MATCH static void func_801F2EC8(AreaEffectRow* row) {
+/* func_801F2EC8 */
+MATCH static void Area_EffectRowDraw(AreaEffectRow* row) {
     DVECTOR   screen;
     u16       size[2];
     VECTOR    object;
@@ -84,7 +87,8 @@ MATCH static void func_801F2EC8(AreaEffectRow* row) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-MATCH static void func_801F3084(void) {
+/* func_801F3084 */
+MATCH static void Area_EffectRowsSpawn(void) {
     AreaEffectRow* row;
     u16            angle;
     u8             i;
@@ -134,7 +138,7 @@ MATCH static s32 Area_UpdateEffectRows(void) {
     row = MEM_PTR(AreaEffectRow, AREA_WORK);
     for (i = 0; i < 16; i++) {
         if (row->active != 0) {
-            func_801F2EC8(row);
+            Area_EffectRowDraw(row);
             life = row->unk_16 - 1;
             row->pos.z.fixed += 0x3000;
             row->unk_14 -= 0x18;
@@ -351,7 +355,8 @@ MATCH static void func_801F3D24(void) {
     func_801F431C();
 }
 
-MATCH static bool func_801F3D44(void) {
+/* func_801F3D44 */
+MATCH static bool Area_IsPartyInRect(void) {
     u8  i;
     s32 rect_index;
 
@@ -383,7 +388,7 @@ MATCH u8 func_801F3E14(u8 x, u8 y) {
     mode                   = &g_SceneEventState.mode;
     *mode                  = 15;
     g_SceneEventState.step = D_801F5114[i].step;
-    if (func_801F3D44() & BYTE_MASK) {
+    if (Area_IsPartyInRect() & BYTE_MASK) {
         g_SceneEventState.step = 10;
     } else {
         SYS_ToggleFlag(mode + 0x63D, D_801F5114[i].flag);
@@ -580,6 +585,6 @@ MATCH static void Area_BlockShiftXBack(void) {
 
 Callback g_AreaModeHandlers[] = {
     func_801F2D08,
-    func_801F2DCC,
-    func_801F2E94,
+    Area_EffectBurstRun,
+    Area_EffectRowsEnd,
 };

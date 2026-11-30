@@ -67,12 +67,13 @@ typedef struct CellZone {
 } CellZone;
 
 ASSERT_SIZE(CellZone, 0x04);
-/* The four zones func_801F3CF0 tests the party against. */
+/* The four zones Area_IsMemberNearBoxes tests the party against. */
 extern CellZone D_801F492C[4];
 
 /* The height-table byte offset as the scalar retail reads: one lui per access.
  * Same cell as AreaMapBundle.height_offset. */
 extern u16 g_AreaMapHeightOffset;
-bool       func_801F3CF0(void);
+/* func_801F3CF0 */
+bool       Area_IsMemberNearBoxes(void);
 
 #endif

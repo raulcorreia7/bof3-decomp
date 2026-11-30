@@ -24,8 +24,11 @@ Well_RaiseCount = { addr = 0x801F3658, type = "func", source = "raising phase, m
 Well_RaiseRepeat = { addr = 0x801F36CC, type = "func", source = "raising phase, mode WELL_MODE_RAISE_REPEAT: ticks g_WellRaiseTimer; an X press counts and sets WELL_MODE_RAISE_READY, otherwise WELL_MODE_RAISE_COUNT, running out sets WELL_MODE_RAISE_CHECK" }
 Area_DoNothing_801F375C = { addr = 0x801F375C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Well_TestRaiseCount = { addr = 0x801F3764, type = "func", source = "mode WELL_MODE_RAISE_CHECK: sets WELL_MODE_SUCCESS when g_WellPressCount is within one of g_WellLowerCount, else WELL_MODE_FAIL" }
+Well_EndPass = { addr = 0x801F37BC, type = "func", source = "clears the script var, sets the scenario step to 15 and ends the actor" }
+Well_EndFail = { addr = 0x801F37F0, type = "func", source = "sets the scenario step to 8 and ends the actor" }
 Area_AnswerPickMessageScript = { addr = 0x801F381C, type = "func", source = "choice selects the message and script variable" }
 Area_AnswerPickMessageScript_801F386C = { addr = 0x801F386C, type = "func", source = "choice selects the message and script variable" }
+Area_AnswerMasterApprentice = { addr = 0x801F38C8, type = "func", source = "yes with 15 or more of item 1 accepts the apprentice, otherwise asks for the item" }
 Area_AnswerMasterSubStep3 = { addr = 0x801F3930, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F3960, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterFarewell = { addr = 0x801F3990, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA068_MASTER_FAREWELL and arms the master panel step, else clears the request." }

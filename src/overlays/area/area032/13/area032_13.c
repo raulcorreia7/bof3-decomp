@@ -2,14 +2,15 @@
 
 static void Area_ClearActor(void);
 static void Area_ShrinkDisc(void);
-static void func_801F2DAC(void);
+static void Area_DiscGlow(void);
+void        Area_DiscGrow(void);
 
 /* The loader-verified payload id. */
 u32 D_801F2C00 = 84;
 
 /* Work-state handlers; Area_RunMode enters the same table at its sixth entry (g_AreaModeHandlers). */
 static const Callback s_MarkerModeHandlers[8] = {
-    Actor_TrackFocus, func_801F2D18, func_801F2DAC, Area_ShrinkDisc, Area_ClearActor, func_801F30EC, Actor_Reveal, Actor_FreePaletteFades,
+    Actor_TrackFocus, Area_DiscGrow, Area_DiscGlow, Area_ShrinkDisc, Area_ClearActor, Area_StartRecordFadePair, Actor_Reveal, Actor_FreePaletteFades,
 };
 
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
@@ -99,7 +100,8 @@ MATCH static s32 Area_RunMarker(void) {
 
 #include "shared/Actor_TrackFocus.h"
 
-MATCH void func_801F2D18(void) {
+/* func_801F2D18 */
+MATCH void Area_DiscGrow(void) {
     GFX_DrawShadedDisc(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer, 0x80, 0);
     SELF(Actor)->timer += 15;
     if (SELF(Actor)->timer >= 61) {
@@ -108,7 +110,8 @@ MATCH void func_801F2D18(void) {
     }
 }
 
-MATCH static void func_801F2DAC(void) {
+/* func_801F2DAC */
+MATCH static void Area_DiscGlow(void) {
     u8 count;
 
     GFX_DrawShadedDisc(SELF(Actor)->screen_x, SELF(Actor)->screen_y, (SELF(Actor)->timer & 0x1) | 0x3C, 0x80, 0);
@@ -146,7 +149,8 @@ MATCH static void Area_RunMode(void) {
 
 #include "overlays/Actor_StartFadePair.h"
 
-MATCH void func_801F30EC(void) {
+/* func_801F30EC */
+MATCH void Area_StartRecordFadePair(void) {
     ACTOR_START_FADE_PAIR(D_801F3F8C);
 }
 
