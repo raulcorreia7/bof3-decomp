@@ -3,11 +3,11 @@
 
 /* func_801AC8F0 */
 /* Seeks the label record the cursor refers to and returns its offset. */
-MATCH u16 Script_FindLabel(ScriptState* state, u8 wanted_id, u8* base) {
-    s32 offset = 0;
-    u16 cursor;
-    u8* record;
-    s32 opcode;
+MATCH u16 Script_FindLabel(ScriptState* state, u8 wanted_id, ScriptStream base) {
+    s32          offset = 0;
+    u16          cursor;
+    ScriptStream record;
+    s32          opcode;
 
     cursor = state->cursor;
     if (!(cursor & ACTOR_SCRIPT_LABEL_FLAG)) {
