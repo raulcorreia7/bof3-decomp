@@ -19,33 +19,33 @@ MATCH void func_800AD2EC(void) {
     u16          label;
     u8           count;
 
-    SELF(PartyMember)->unk_29 = 1;
+    SELF(Actor)->draw_layer   = 1;
     SELF(Actor)->sheet_page   = 0x1E;
     SELF(Actor)->sheet_row    = 0;
     SELF(Actor)->active_flags = 0x80;
     SELF(Actor)->clut_select  = 0x1B;
-    SELF(PartyMember)->unk_28 = 1;
+    SELF(Actor)->palette_8bit = 1;
     {
         u8* record;
         u8* other;
 
-        record                                      = SELF_BYTES;
-        ((PartyMember*)record)->unk_2B              = 0;
-        other                                       = SELF_BYTES;
-        ((PartyMember*)record)->unk_2C.signed_value = 2;
-        ((PartyMember*)other)->unk_2A               = 0;
+        record                  = SELF_BYTES;
+        record[0x2B]            = 0;
+        other                   = SELF_BYTES;
+        *(s16*)(record + 0x2C)  = 2;
+        ((Actor*)other)->mirror = 0;
     }
     record                                               = SELF_BYTES;
     first                                                = record[0xB];
     remainder                                            = (u8)first % 6;
     *(volatile s32*)&((PartyMember*)record)->pos.z.fixed = 0;
     second                                               = ((PartyMember*)record)->param.work;
-    *(u16*)(record + 0x2E)                               = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
-    count                                                = record[1];
+    ((PartyMember*)record)->screen_x.value               = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
+    count                                                = ((PartyMember*)record)->header.mode;
     label                                                = g_UIPanelTasks[21].pos.vy;
-    record[1]                                            = count + 1;
+    ((PartyMember*)record)->header.mode                  = count + 1;
     ptr                                                  = SELF(PartyMember);
-    *(u16*)(record + 0x30)                               = (second / 3 * 0x10 & 0x1FE0) + (0x30 + label);
+    ((PartyMember*)record)->screen_y.value               = (second / 3 * 0x10 & 0x1FE0) + (0x30 + label);
     Script_Select(ptr->unk_4B);
     Area_AddActor();
 }
@@ -130,12 +130,12 @@ MATCH void func_800AD71C(void) {
     s16                   label;
     u8                    count;
 
-    SELF(PartyMember)->unk_29 = 1;
+    SELF(Actor)->draw_layer   = 1;
     SELF(PartyMember)->unk_25 = 0x1E;
     SELF(PartyMember)->unk_26 = 0;
     SELF(PartyMember)->unk_24 = 0x80;
     SELF(PartyMember)->unk_27 = 0x1B;
-    SELF(PartyMember)->unk_28 = 1;
+    SELF(Actor)->palette_8bit = 1;
     {
         PartyMember* self;
         PartyMember* other;
@@ -227,12 +227,12 @@ MATCH void func_800ADA4C(void) {
     u8*  row;
     u8   slot;
 
-    SELF(PartyMember)->unk_29 = 1;
+    SELF(Actor)->draw_layer   = 1;
     SELF(PartyMember)->unk_25 = 0x1E;
     SELF(PartyMember)->unk_26 = 0;
     SELF(PartyMember)->unk_24 = 0x80;
     SELF(PartyMember)->unk_27 = 0x1B;
-    SELF(PartyMember)->unk_28 = 1;
+    SELF(Actor)->palette_8bit = 1;
     self                      = SELF(PartyMember);
     self->unk_2B              = 0;
     next                      = SELF(PartyMember);
