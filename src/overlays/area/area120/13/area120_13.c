@@ -193,7 +193,7 @@ MATCH void Area_GaistTilesFall(void) {
                         }
                         break;
                 }
-                prim = (TILE_1*)g_GfxPrimCursor;
+                prim = GFX_CURSOR(TILE_1);
                 SetTile1(prim);
                 setXY0(prim, (s16)tile->x >> 4, (s16)tile->y >> 4);
                 setRGB0(prim, PSX_COLOR_R(tile->color) << 3, (tile->color & 0x3E0) >> 2, (tile->color & 0x7C00) >> 7);
@@ -220,9 +220,9 @@ MATCH void Area_GaistDrawSpark(AreaEffect* effect) {
     Area_CellAddPrim(effect->x, effect->z, 0, 0xC);
     Camera_ProjectPoint(&effect->x, (DVECTOR*)&screen[0]);
 
-    dot = (TILE_1*)g_GfxPrimCursor;
+    dot = GFX_CURSOR(TILE_1);
     SetTile1(dot);
-    SetSemiTrans(dot, 1);
+    PSX_SET_SEMI_TRANSPARENT(dot);
     setXY0(dot, screen[0].vx, screen[0].vy);
     dot->g0 = 0x80;
     dot->r0 = 0x80;
@@ -230,9 +230,9 @@ MATCH void Area_GaistDrawSpark(AreaEffect* effect) {
     dot->b0 = blue;
     Area_CellAddPrim(effect->x, effect->z, 0, 0xC);
 
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, screen[0].vx - 1, screen[0].vy - 1);
     setWH(tile, 3, 3);
     tile->g0 = 0x20;
@@ -352,7 +352,7 @@ MATCH void Area_GaistPulseRun(void) {
 MATCH void Area_GaistPulsePlace(void) {
     s16 index;
 
-    index                    = SELF(Actor)->pos.x.part.integer;
+    index                    = COORD_INT(SELF(Actor)->pos.x);
     SELF(Actor)->pos.x.fixed = TO_COORD(D_801F4404[index * 2]);
     SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4405[index * 2]);
     SELF(Actor)->vel.x       = (s32)(D_801EB748 + index * 0x118);
@@ -486,13 +486,13 @@ MATCH void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 offset) {
         part_words[i] = (((u32)part << 16) | AREA_EFFECT_PART_WORD) + part_words[i];
     }
 
-    y = ((SELF(Actor)->pos.y.part.integer - 0x80) << 7) + 0x10;
-    x = ((SELF(Actor)->pos.x.part.integer - 0x80) << 7) + 0x10;
+    y = ((COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7) + 0x10;
+    x = ((COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7) + 0x10;
     for (i = 0; i < 2; i++) {
         tpage = getTPage(1, 0, 320, 256);
         GFX_SET_DRAW_MODE(tpage);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0xC);
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
 

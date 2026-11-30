@@ -416,7 +416,7 @@ MATCH s32 func_801FC1D0(s32 member_index) {
     height                        = Area_HeightSample(task->pos.x.fixed, task->pos.y.fixed);
     task2                         = SELF(Actor);
     task2->header.mode            = 4;
-    task2->pos.z.part.integer     = height;
+    COORD_INT(task2->pos.z)       = height;
     SELF(Actor)->header.step      = 0;
     SELF(Actor)->direction        = 0;
     SELF(Actor)->unk_06           = 0;

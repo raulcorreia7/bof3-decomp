@@ -142,7 +142,7 @@ MATCH void Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u16 rot
     u16      tpage;
 
     tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     angle = 0;
     i     = 0;
     rot   = rotation;
@@ -226,16 +226,16 @@ MATCH void Area_MyriaRoomCellLiftPlace(void) {
     s32    entry;
     s32    pair;
     s16    screen_y;
-    work                     = SELF(Actor);
-    entry                    = work->pos.x.part.integer;
-    pair                     = entry * 2;
-    work->direction          = work->pos.y.part.integer == 0;
-    cell                     = SELF(Actor);
-    cell->pos.x.part.integer = AREA_PAYLOAD_FIELD(D_801F4FAC, u8, 0x34, pair);
-    cell->pos.y.part.integer = AREA_PAYLOAD_FIELD(D_801F4FAC, u8, 0x35, pair);
-    cell->pos.z.part.integer = AREA_PAYLOAD_FIELD(D_801F4FAC, u16, 0x24, pair);
-    cell->gravity            = AREA_PAYLOAD_FIELD(D_801F4FAC, s32, 0x2C, entry * 4);
-    cell->screen_x           = AREA_PAYLOAD_FIELD(D_801F4FAC, u16, 0x28, pair);
+    work                   = SELF(Actor);
+    entry                  = COORD_INT(work->pos.x);
+    pair                   = entry * 2;
+    work->direction        = COORD_INT(work->pos.y) == 0;
+    cell                   = SELF(Actor);
+    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F4FAC, u8, 0x34, pair);
+    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F4FAC, u8, 0x35, pair);
+    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F4FAC, u16, 0x24, pair);
+    cell->gravity          = AREA_PAYLOAD_FIELD(D_801F4FAC, s32, 0x2C, entry * 4);
+    cell->screen_x         = AREA_PAYLOAD_FIELD(D_801F4FAC, u16, 0x28, pair);
     cell->header.step += 1;
     cell->screen_y = 0;
     AREA_ENTRY_CELL_AWAY_STEP(128, 1)

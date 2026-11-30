@@ -77,7 +77,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
                 value = D_801FCA4C[g_FrameCount & 0xFu];
             } while (0);
             (*fade)--;
-            accum = &g_AreaFocus.z.part.integer;
+            accum = &COORD_INT(g_AreaFocus.z);
             goto accumulate;
         }
 
@@ -97,7 +97,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             do {
                 index_raw = g_FrameCount;
             } while (0);
-            accum      = &g_AreaFocus.z.part.integer;
+            accum      = &COORD_INT(g_AreaFocus.z);
             D_80146866 = (D_80146866 - 1u);
             /* FAKE: the barrier is the schedule wall after the fade store. */
             FAKE_BARRIER();

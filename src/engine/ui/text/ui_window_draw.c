@@ -14,15 +14,15 @@ MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u
     style = frame_flags & 0xF;
     color = (style == 1) ? 0x48 : 0xAC;
 
-    texture_window    = (RECT*)g_GfxPrimCursor;
+    texture_window    = GFX_CURSOR(RECT);
     g_GfxPrimCursor   = (u8*)(texture_window + 1);
     texture_window->y = 240;
     texture_window->x = 0;
     setWH(texture_window, 16, 16);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y), texture_window);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y), texture_window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 
-    primitive = (POLY_FT4*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(primitive);
     if (style == 2) {
         clut_x = (palette << 5) | 0x10;
@@ -79,13 +79,13 @@ MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u
     }
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 
-    texture_window    = (RECT*)g_GfxPrimCursor;
+    texture_window    = GFX_CURSOR(RECT);
     g_GfxPrimCursor   = (u8*)(texture_window + 1);
     texture_window->x = 0;
     texture_window->y = 0;
     texture_window->h = 256;
     texture_window->w = 256;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y), texture_window);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y), texture_window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 }
 
@@ -93,7 +93,7 @@ MATCH void func_801AE984(s32 sprite_x, s32 sprite_y, s32 texture_index, s32 dimm
     SPRT_8* sprite;
 
     GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    sprite = (SPRT_8*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT_8);
     SetSprt8(sprite);
     if ((dimmed & BYTE_MASK) == 0) {
         setRGB0(sprite, 127, 127, 127);
@@ -114,7 +114,7 @@ MATCH void UI_IconDraw(s32 sprite_x, s32 sprite_y, s32 icon_id, s32 dimmed) {
     s16     clut;
 
     GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    sprite = (SPRT_8*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT_8);
     SetSprt8(sprite);
     if ((dimmed & BYTE_MASK) == 0) {
         setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);

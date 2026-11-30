@@ -298,13 +298,13 @@ MATCH void func_801FC45C(void) {
                 D_80146258 &= ~0x20;
                 g_Actors[D_801FEA70].header.flags = 0;
                 Scene_RunScenario(2);
-                g_PartyBattleOrder[0]                = D_801FEA7C[0];
-                g_PartyBattleOrder[1]                = D_801FEA7C[1];
-                g_Game.members[1].pos.x.fixed        = D_801FEA74;
-                g_Game.members[1].pos.y.fixed        = D_801FEA78;
-                g_Game.members[1].pos.z.part.integer = Area_HeightSample(D_801FEA74, D_801FEA78);
-                g_ScenarioState.state_04             = 0;
-                g_ScenarioState.step                 = 0;
+                g_PartyBattleOrder[0]              = D_801FEA7C[0];
+                g_PartyBattleOrder[1]              = D_801FEA7C[1];
+                g_Game.members[1].pos.x.fixed      = D_801FEA74;
+                g_Game.members[1].pos.y.fixed      = D_801FEA78;
+                COORD_INT(g_Game.members[1].pos.z) = Area_HeightSample(D_801FEA74, D_801FEA78);
+                g_ScenarioState.state_04           = 0;
+                g_ScenarioState.step               = 0;
             }
             break;
     }

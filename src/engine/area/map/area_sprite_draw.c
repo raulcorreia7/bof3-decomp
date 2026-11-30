@@ -38,7 +38,7 @@ MATCH void Area_DrawObjectSprite(void) {
     }
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN;
     if (SELF(Actor)->active_flags & 0x8) {
-        RECT* rect = (RECT*)g_GfxPrimCursor;
+        RECT* rect = GFX_CURSOR(RECT);
         g_GfxPrimCursor += sizeof(RECT);
         rect->x = 832;
         rect->y = 256;
@@ -78,7 +78,7 @@ MATCH void Area_DrawObjectSprite(void) {
                     page_offset = cell->u >= 0xA1;
                 }
             }
-            prim   = (POLY_FT4*)g_GfxPrimCursor;
+            prim   = GFX_CURSOR(POLY_FT4);
             width  = g_SpriteSizes[cell->size & GFX_SPRITE_SIZE_MASK][0];
             height = g_SpriteSizes[cell->size & GFX_SPRITE_SIZE_MASK][1];
             SetPolyFT4(prim);
@@ -148,10 +148,10 @@ MATCH void Area_DrawObjectSprite(void) {
         }
     }
     if (SELF(Actor)->active_flags & 0x8) {
-        RECT* rect = (RECT*)g_GfxPrimCursor;
+        RECT* rect = GFX_CURSOR(RECT);
         g_GfxPrimCursor += sizeof(RECT);
         *rect = g_GfxCurrentBuffer->draw.clip;
-        SetDrawArea((DR_AREA*)g_GfxPrimCursor, rect);
+        SetDrawArea(GFX_CURSOR(DR_AREA), rect);
         GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(DR_AREA));
     }
 }
@@ -209,7 +209,7 @@ MATCH void Area_DrawSpriteCell(s32 mirror, SpriteCell* cell, u16 clut) {
 
     tpage = getTPage(SELF(Actor)->palette_8bit != PALETTE_TYPE_CELL, SELF(Actor)->tint.bytes.flags, SELF(Actor)->sheet_page << 6, (SELF(Actor)->sheet_page >> 4) << 8);
     GFX_ADD_LAYER_DRAW_MODE(SPAD_CURSOR->draw_layer, tpage);
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setWH(sprite, g_SpriteSizes[sprite_cell->size & GFX_SPRITE_SIZE_MASK][0], g_SpriteSizes[sprite_cell->size & GFX_SPRITE_SIZE_MASK][1]);
     sprite->y0 = SPAD_CURSOR->screen_y + (s8)sprite_cell->y;

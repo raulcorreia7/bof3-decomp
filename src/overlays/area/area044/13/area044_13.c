@@ -19,18 +19,18 @@ MATCH void func_801F2CB0(void) {
         index = (g_ScriptVars[3] & 3) * 2;
         row   = (g_ScriptVars[3] & 0x30) >> 3;
 
-        g_PartyActors[0].pos.x.part.integer  = D_801F3FB4[index];
-        g_PartyActors[0].pos.x.part.fraction = COORD_HALF;
-        g_PartyActors[0].pos.y.part.integer  = D_801F3FB4[index + 1];
-        g_PartyActors[0].pos.y.part.fraction = COORD_HALF;
-        g_PartyActors[0].pos.z.part.integer  = 0x80;
+        COORD_INT(g_PartyActors[0].pos.x)  = D_801F3FB4[index];
+        COORD_FRAC(g_PartyActors[0].pos.x) = COORD_HALF;
+        COORD_INT(g_PartyActors[0].pos.y)  = D_801F3FB4[index + 1];
+        COORD_FRAC(g_PartyActors[0].pos.y) = COORD_HALF;
+        COORD_INT(g_PartyActors[0].pos.z)  = 0x80;
         g_PartyActors[0].interaction_flags |= 0x80;
 
-        g_PartyActors[1].pos.x.part.integer  = D_801F3FBC[row];
-        g_PartyActors[1].pos.x.part.fraction = COORD_HALF;
-        g_PartyActors[1].pos.y.part.integer  = D_801F3FBC[row + 1];
-        g_PartyActors[1].pos.y.part.fraction = COORD_HALF;
-        g_PartyActors[1].pos.z.part.integer  = 0x80;
+        COORD_INT(g_PartyActors[1].pos.x)  = D_801F3FBC[row];
+        COORD_FRAC(g_PartyActors[1].pos.x) = COORD_HALF;
+        COORD_INT(g_PartyActors[1].pos.y)  = D_801F3FBC[row + 1];
+        COORD_FRAC(g_PartyActors[1].pos.y) = COORD_HALF;
+        COORD_INT(g_PartyActors[1].pos.z)  = 0x80;
         g_PartyActors[1].interaction_flags |= 0x80;
         func_801F2DF4();
     }

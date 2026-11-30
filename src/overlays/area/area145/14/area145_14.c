@@ -85,7 +85,7 @@ MATCH void func_801F2F30(s32* first, s32* second) {
     do {
         prim = GFX_CURSOR(LINE_F2);
         SetLineF2(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, screen.vx, screen.vy);
         delta = second[0] - first[0];
         if (delta < 0) {
@@ -121,7 +121,7 @@ MATCH void func_801F311C(s16 x0, s16 y0, s16 x1, s16 y1) {
     normal.vy = FIXED_MUL(normal.vy, 5);
     prim      = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x0, y0, x0 + normal.vx, y0 + normal.vy, x1, y1, x1 + normal.vx, y1 + normal.vy);
     setRGB0(prim, 64, 64, 64);
     setRGB1(prim, 0, 0, 0);
@@ -191,9 +191,9 @@ MATCH void func_801F34C8(s16 x, s16 y, s16 radius, u16 angle) {
 MATCH void func_801F3618(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
 
-    poly = (POLY_G4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
     setXY4(poly, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
            y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
     setRGB0(poly, 0x80, 0x80, 0);
@@ -382,7 +382,7 @@ MATCH void Area_ColonyStartEvent2CSelection15(void) {
 }
 
 MATCH s32 func_801F43DC(s32 entry_x, s32 entry_y) {
-    if ((g_GameCellType == 0) && (entry_y == TO_COORD(9) + COORD_HALF) && (((entry_x >> 0x10) - 27) < 2U) && (((u16)g_Game.members[0].pos.x.part.integer - 0x1B) < 2U)) {
+    if ((g_GameCellType == 0) && (entry_y == TO_COORD(9) + COORD_HALF) && (((entry_x >> 0x10) - 27) < 2U) && (((u16)COORD_INT(g_Game.members[0].pos.x) - 0x1B) < 2U)) {
         Scene_StartEvent(0x14, 0x19);
         return 1;
     }
@@ -780,7 +780,7 @@ MATCH void Area_ColonyDrawGradient(void) {
     }
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BACKDROP, tpage);
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     SetSemiTrans(prim, 0);
     setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);

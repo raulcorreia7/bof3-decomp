@@ -30,9 +30,9 @@ MATCH void Area_Update(void) {
 
     scale = D_801F4A68 + AREA_ROW_SCALE_OFFSET;
     for (i = 0; i < 2; i++) {
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), NULL);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), NULL);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, -1, sizeof(DR_MODE));
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         if (SELF(Actor)->direction != 0) {
@@ -62,12 +62,12 @@ MATCH void Area_Update(void) {
         }
         x                         = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
         y                         = (g_ScratchPadVectors[0].vy + 0x4000) << 9;
-        g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 - (u16)SELF(Actor)->pos.z.part.integer - 0x180;
-        g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 - (u16)SELF(Actor)->pos.z.part.integer;
+        g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z) - 0x180;
+        g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z);
         x1                        = (g_ScratchPadVectors[1].vx + 0x4000) << 9;
         y1                        = (g_ScratchPadVectors[1].vy + 0x4000) << 9;
-        g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 - (u16)SELF(Actor)->pos.z.part.integer - 0x180;
-        g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 - (u16)SELF(Actor)->pos.z.part.integer;
+        g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z) - 0x180;
+        g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad((SELF(Actor)->direction << 21) | (SELF(Actor)->gravity + i), prim, 1);

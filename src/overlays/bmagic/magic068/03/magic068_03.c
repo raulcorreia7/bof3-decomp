@@ -257,7 +257,7 @@ MATCH void BMagic_ForetellDrawTiles(void) {
     g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_09;
     for (i = 0; i < 6; i++) {
         if ((SELF(PartyMember)->param.unk_0B >> i) & 1) {
-            prim = (TILE*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(TILE);
             SetTile(prim);
             setXY0(prim, g_ScratchPad.cells.words[0], g_ScratchPad.cells.words[1]);
             g_ScratchPad.cells.words[0] += 10;
@@ -267,7 +267,7 @@ MATCH void BMagic_ForetellDrawTiles(void) {
         }
     }
     if (SELF(PartyMember)->param.unk_0B == 0) {
-        prim = (TILE*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(TILE);
         SetTile(prim);
         setXY0(prim, g_ScratchPad.cells.words[0], g_ScratchPad.cells.words[1]);
         setWH(prim, 8, 12);
@@ -345,7 +345,7 @@ MATCH void BMagic_ForetellOrbDraw(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     setXY4(prim, SELF(PartyMember)->screen_x.value - 12, SELF(PartyMember)->screen_y.value - 12, SELF(PartyMember)->screen_x.value + 12, SELF(PartyMember)->screen_y.value - 12,
            SELF(PartyMember)->screen_x.value - 12, SELF(PartyMember)->screen_y.value + 12, SELF(PartyMember)->screen_x.value + 12, SELF(PartyMember)->screen_y.value + 12);

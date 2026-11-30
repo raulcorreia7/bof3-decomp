@@ -127,17 +127,17 @@ MATCH void func_801F4158_area168(s32 index, s32 row) {
     g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) + row) << 7) - h;
     g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = (FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)layer, sizeof(DR_MODE));
     x                         = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
     y                         = (g_ScratchPadVectors[0].vy + 0x4000) << 9;
-    g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 - SELF(Actor)->pos.z.part.integer - 0x180;
-    g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 - SELF(Actor)->pos.z.part.integer;
+    g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 - COORD_INT(SELF(Actor)->pos.z) - 0x180;
+    g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 - COORD_INT(SELF(Actor)->pos.z);
     x1                        = (g_ScratchPadVectors[1].vx + 0x4000) << 9;
     y1                        = (g_ScratchPadVectors[1].vy + 0x4000) << 9;
-    g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 - SELF(Actor)->pos.z.part.integer - 0x180;
-    g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 - SELF(Actor)->pos.z.part.integer;
-    prim                      = (POLY_FT4*)g_GfxPrimCursor;
+    g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 - COORD_INT(SELF(Actor)->pos.z) - 0x180;
+    g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 - COORD_INT(SELF(Actor)->pos.z);
+    prim                      = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
@@ -158,21 +158,21 @@ MATCH void Area_MainHallCondLiftPlace(void) {
     s32  quad;
     s32* code;
 
-    entry                  = SELF(Actor)->pos.x.part.integer;
+    entry                  = COORD_INT(SELF(Actor)->pos.x);
     pair                   = entry * 2;
-    SELF(Actor)->direction = SELF(Actor)->pos.y.part.integer == 0;
+    SELF(Actor)->direction = COORD_INT(SELF(Actor)->pos.y) == 0;
 
-    SELF(Actor)->pos.x.part.integer = AREA168_ENTRY_TABLE(u8, 0x50, pair);
-    SELF(Actor)->pos.y.part.integer = AREA168_ENTRY_TABLE(u8, 0x51, pair);
-    SELF(Actor)->pos.z.part.integer = -Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - AREA168_ENTRY_TABLE(u16, 0x30, pair);
-    quad                            = entry * 4;
-    SELF(Actor)->gravity            = AREA168_ENTRY_TABLE(s32, 0x3C, quad);
-    SELF(Actor)->screen_y           = 0;
-    SELF(Actor)->param.unk_0B       = AREA168_ENTRY_TABLE(s32, 0x9C, quad);
+    COORD_INT(SELF(Actor)->pos.x) = AREA168_ENTRY_TABLE(u8, 0x50, pair);
+    COORD_INT(SELF(Actor)->pos.y) = AREA168_ENTRY_TABLE(u8, 0x51, pair);
+    COORD_INT(SELF(Actor)->pos.z) = -Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - AREA168_ENTRY_TABLE(u16, 0x30, pair);
+    quad                          = entry * 4;
+    SELF(Actor)->gravity          = AREA168_ENTRY_TABLE(s32, 0x3C, quad);
+    SELF(Actor)->screen_y         = 0;
+    SELF(Actor)->param.unk_0B     = AREA168_ENTRY_TABLE(s32, 0x9C, quad);
 
     code = &AREA168_ENTRY_TABLE(s32, 0xB0, quad);
-    func_801A4BC0(SELF(Actor)->pos.x.part.integer, SELF(Actor)->pos.y.part.integer, *code);
-    func_801A4BC0(SELF(Actor)->pos.x.part.integer, SELF(Actor)->pos.y.part.integer + 1, *code);
+    func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), *code);
+    func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y) + 1, *code);
     SELF(Actor)->header.step += 1;
     Area_Update();
 }
@@ -184,8 +184,8 @@ MATCH void Area_MainHallCondLiftWait(void) {
     if (g_AreaSceneMode & SELF(Actor)->param.unk_0B) {
         state = &g_GameStateIndex;
         if (*state != 2) {
-            func_801A4BC0(SELF(Actor)->pos.x.part.integer, SELF(Actor)->pos.y.part.integer, 0xA1);
-            func_801A4BC0(SELF(Actor)->pos.x.part.integer, SELF(Actor)->pos.y.part.integer + 1, 0xA1);
+            func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0xA1);
+            func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y) + 1, 0xA1);
             if (*state == 0) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
             }

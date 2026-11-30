@@ -66,7 +66,7 @@ next:
 MATCH void Fairy_DrawReportStrip(s16 x, s16 y, u16 u, u16 v, u8 width) {
     SPRT* sprite;
 
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setXY0(sprite, x, y);
     setUV0(sprite, u, v);

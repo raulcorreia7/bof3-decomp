@@ -145,7 +145,7 @@ MATCH void BMagic_BoneDartShaftBounce(void) {
     task->unk_09 = count;
     dz           = task->unk_14 + task->unk_20;
     task->unk_14 = dz;
-    task->pos.z.part.integer += dz;
+    COORD_INT(task->pos.z) += dz;
     if (count == 0) {
         SELF(PartyMember)->header.step++;
     }
@@ -165,18 +165,18 @@ MATCH void BMagic_BoneDartShadowRun(void) {
 
 /* func_801EF4A4 */
 MATCH void BMagic_BoneDartShadowStart(void) {
-    s8 c                                  = -0x40;
-    SELF(PartyMember)->pos.x.fixed        = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed        = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.part.integer = g_BattleEffectBattler->pos.z.part.integer;
-    SELF(PartyMember)->unk_25             = 0x1D;
-    SELF(PartyMember)->unk_26             = 0;
-    SELF(PartyMember)->scale.x            = 0x10000;
-    SELF(PartyMember)->scale.y            = 0x10000;
-    SELF(PartyMember)->unk_48             = 1;
-    SELF(PartyMember)->unk_27             = 0xA0;
-    SELF(PartyMember)->unk_28             = 0;
-    SELF(PartyMember)->unk_24             = 4;
+    s8 c                                = -0x40;
+    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed;
+    COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z);
+    SELF(PartyMember)->unk_25           = 0x1D;
+    SELF(PartyMember)->unk_26           = 0;
+    SELF(PartyMember)->scale.x          = 0x10000;
+    SELF(PartyMember)->scale.y          = 0x10000;
+    SELF(PartyMember)->unk_48           = 1;
+    SELF(PartyMember)->unk_27           = 0xA0;
+    SELF(PartyMember)->unk_28           = 0;
+    SELF(PartyMember)->unk_24           = 4;
     SELF(PartyMember)->header.flags |= 0x20;
     SELF(PartyMember)->unk_5C       = 2;
     SELF(PartyMember)->unk_5D       = c;
@@ -196,11 +196,11 @@ MATCH void BMagic_BoneDartShadowFollow(void) {
     s32 y;
 
     Script_AnimStepLoop();
-    SELF(PartyMember)->pos.x.fixed        = g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.x.fixed;
-    y                                     = g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.y.fixed;
-    SELF(PartyMember)->pos.y.fixed        = y;
-    SELF(PartyMember)->pos.z.part.integer = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
-    if (g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.z.part.integer < SELF(PartyMember)->pos.z.part.integer) {
+    SELF(PartyMember)->pos.x.fixed      = g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.x.fixed;
+    y                                   = g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.y.fixed;
+    SELF(PartyMember)->pos.y.fixed      = y;
+    COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
+    if (COORD_INT(g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.z) < COORD_INT(SELF(PartyMember)->pos.z)) {
         SELF(PartyMember)->pos.z.fixed = g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.z.fixed;
     }
     if (g_BattleEffects[SELF(PartyMember)->param.unk_0B].header.step == 2) {
@@ -222,7 +222,7 @@ MATCH void BMagic_BoneDartShadowFade(void) {
     work->pos.x.fixed                   = g_BattleEffects[work->param.unk_0B].pos.x.fixed;
     work->pos.y.fixed                   = g_BattleEffects[work->param.unk_0B].pos.y.fixed;
     COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
-    if (g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.z.part.integer < COORD_INT(SELF(PartyMember)->pos.z)) {
+    if (COORD_INT(g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.z) < COORD_INT(SELF(PartyMember)->pos.z)) {
         SELF(PartyMember)->pos.z.fixed = g_BattleEffects[SELF(PartyMember)->param.unk_0B].pos.z.fixed;
     }
     if (g_BattleEffects[SELF(PartyMember)->param.unk_0B].header.step == 3) {

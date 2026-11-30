@@ -404,7 +404,7 @@ MATCH s32 GFX_FadeUpdateScreen(u16* level, s32 delta, char semi_trans, u32 order
     tpage = GetTPage(TPAGE_DEPTH_8BIT, blend_mode, 320, 0);
 
     GFX_ADD_LAYER_DRAW_MODE(order & BYTE_MASK, tpage);
-    sprite = (TILE*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(TILE);
     SetTile(sprite);
     mask      = semi_trans & BYTE_MASK;
     shade     = (*level >> 7);

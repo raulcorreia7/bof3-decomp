@@ -445,7 +445,7 @@ MATCH void func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend) {
     gray = shade;
     if (blend != 0) {
         GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 0) & HALF_MASK);
-        sprite = (SPRT*)g_GfxPrimCursor;
+        sprite = GFX_CURSOR(SPRT);
         SetSprt(sprite);
         setXY0(sprite, x, y);
         setUV0(sprite, 0, row * 16);
@@ -456,7 +456,7 @@ MATCH void func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend) {
         GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
     }
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 896, 0) & HALF_MASK);
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setXY0(sprite, x, y);
     setUV0(sprite, 0, row * 16);
@@ -596,7 +596,7 @@ MATCH void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette) {
     SPRT* sprite;
     u32   geom;
 
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setRGB0(sprite, 32, 32, 32);
     geom = (u8)icon * START08_ICON_STRIDE;
@@ -625,7 +625,7 @@ MATCH void func_801E7720(s16 tile_x, s8 tile_type) {
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 704, 256);
     GFX_AddDrawMode(tpage);
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, 0, tile_x);

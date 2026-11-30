@@ -21,7 +21,7 @@ MATCH void Area_BlackShipDrawLine(s32* pos_a, s32* pos_b, u8 shade) {
     LINE_F2* prim;
     DVECTOR  xy;
 
-    prim = (LINE_F2*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(LINE_F2);
     SetLineF2(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     Camera_ProjectPoint(pos_a, &xy);

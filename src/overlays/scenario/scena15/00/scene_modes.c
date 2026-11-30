@@ -100,7 +100,7 @@ MATCH void Scene_DrawLightPillar(u8 fade) {
         point[2] = SELF(Actor)->pos.z.fixed + TO_COORD(SELF(Actor)->screen_y);
         Camera_ProjectPoint(point, &outer);
 
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
         if ((u8)(i - 11) >= 17) {
             GFX_AddPrim(GFX_LAYER_UI, 12);
         }
@@ -130,7 +130,7 @@ MATCH void Scene_DrawSparkDot(AreaSpark* spark) {
     u8      shade;
 
     Camera_ProjectPoint(&spark->pos.vx, &screen);
-    tile = (TILE_1*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE_1);
     SetTile1(tile);
     SetSemiTrans(tile, 0);
     setXY0(tile, screen.vx, screen.vy);
@@ -270,10 +270,10 @@ MATCH void func_801F7AEC(void) {
     ((RECT*)cursor)->y = 0x100;
     ((RECT*)cursor)->w = 0xC0;
     ((RECT*)cursor)->h = 0x100;
-    SetDrawArea((DR_AREA*)g_GfxPrimCursor, (RECT*)cursor);
+    SetDrawArea(GFX_CURSOR(DR_AREA), (RECT*)cursor);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_AREA));
 
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
     {
         Actor* task;
@@ -288,7 +288,7 @@ MATCH void func_801F7AEC(void) {
     cursor          = g_GfxPrimCursor;
     g_GfxPrimCursor = cursor + sizeof(RECT);
     memcpy(cursor, &g_GfxCurrentBuffer->draw.clip, sizeof(RECT));
-    SetDrawArea((DR_AREA*)g_GfxPrimCursor, (RECT*)cursor);
+    SetDrawArea(GFX_CURSOR(DR_AREA), (RECT*)cursor);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_AREA));
 
     if (SELF(Actor)->unk_06 == 0) {
@@ -357,7 +357,7 @@ MATCH void func_801F7FFC(s16 x, s16 y) {
     u8        red;
     u8        green;
 
-    prim  = (POLY_GT4*)g_GfxPrimCursor;
+    prim  = GFX_CURSOR(POLY_GT4);
     red   = SELF(Actor)->tint.bytes.rgb.r + 0x20;
     green = SELF(Actor)->tint.bytes.rgb.g + 0x20;
     SetPolyGT4(prim);
@@ -375,7 +375,7 @@ MATCH void func_801F81D8(s16 x, s16 y) {
     u8        red;
     u8        green;
 
-    prim  = (POLY_GT4*)g_GfxPrimCursor;
+    prim  = GFX_CURSOR(POLY_GT4);
     red   = SELF(Actor)->tint.bytes.rgb.r;
     green = SELF(Actor)->tint.bytes.rgb.g;
     SetPolyGT4(prim);
@@ -704,7 +704,7 @@ MATCH void func_801F9020(Coord* position, s32* step) {
     point[2] = position[2].fixed - step[2];
     Camera_ProjectPoint(point, &screen[3]);
 
-    line4 = (LINE_F4*)g_GfxPrimCursor;
+    line4 = GFX_CURSOR(LINE_F4);
     SetLineF4(line4);
     SetSemiTrans(line4, 0);
     setXY4(line4, screen[0].vx, screen[0].vy, screen[1].vx, screen[1].vy, screen[3].vx, screen[3].vy, screen[2].vx, screen[2].vy);
@@ -716,7 +716,7 @@ MATCH void func_801F9020(Coord* position, s32* step) {
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(LINE_F4));
     }
 
-    line2 = (LINE_F2*)g_GfxPrimCursor;
+    line2 = GFX_CURSOR(LINE_F2);
     SetLineF2(line2);
     SetSemiTrans(line2, 0);
     setXY2(line2, screen[0].vx, screen[0].vy, screen[2].vx, screen[2].vy);
@@ -735,7 +735,7 @@ MATCH void func_801F92F0(Coord* position, s32* step) {
     Coord*   origin;
     s32      point[4];
 
-    poly   = (POLY_F4*)g_GfxPrimCursor;
+    poly   = GFX_CURSOR(POLY_F4);
     delta  = step;
     origin = position;
     SetPolyF4(poly);
@@ -788,9 +788,9 @@ MATCH void func_801F9500(WorldPos* pos, s32* vx) {
     if (SELF(Actor)->unk_06 & 0x4) {
         cell++;
     }
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
 
     if (!(SELF(Actor)->unk_06 & 1)) {
         point[0] = pos->x.fixed - vx[0];
@@ -840,7 +840,7 @@ MATCH void func_801F97CC(WorldPos* pos, s32* arg) {
     POLY_F4* poly;
     s32      point[3];
     s32      lift;
-    poly = (POLY_F4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_F4);
     SetPolyF4(poly);
     SetSemiTrans(poly, 0);
     point[0] = pos->x.fixed + arg[0];
@@ -885,16 +885,16 @@ MATCH void func_801F9A20(WorldPos* pos, s32* vx) {
     POLY_F4* poly;
     s32      point[3];
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y) & 0xFFFF, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y) & 0xFFFF, 0);
     {
         Coord cell_x = {pos->x.fixed};
         Coord cell_y = {pos->y.fixed};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(DR_MODE));
     }
-    poly = (POLY_F4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_F4);
     SetPolyF4(poly);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
 
     point[0] = pos->x.fixed + vx[0];
     point[1] = pos->y.fixed + vx[1];

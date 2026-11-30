@@ -18,17 +18,17 @@ MATCH void Area_MyriaWorkersLiftStart(void) {
     s16    screen_y;
     s32    height;
 
-    work                            = SELF(Actor);
-    entry                           = work->pos.x.part.integer;
-    pair                            = entry * 2;
-    work->direction                 = work->pos.y.part.integer == 0;
-    cell                            = SELF(Actor);
-    cell->pos.x.part.integer        = AREA167_ENTRY_TABLE(u8, 0x18, pair);
-    cell->pos.y.part.integer        = AREA167_ENTRY_TABLE(u8, 0x19, pair);
-    height                          = Area_HeightSample(cell->pos.x.fixed, cell->pos.y.fixed);
-    SELF(Actor)->pos.z.part.integer = -height / 2 - AREA167_ENTRY_TABLE(u16, 0x00, pair);
-    SELF(Actor)->gravity            = AREA167_ENTRY_TABLE(s32, 0x08, entry * 4);
-    SELF(Actor)->screen_y           = 0;
+    work                          = SELF(Actor);
+    entry                         = COORD_INT(work->pos.x);
+    pair                          = entry * 2;
+    work->direction               = COORD_INT(work->pos.y) == 0;
+    cell                          = SELF(Actor);
+    COORD_INT(cell->pos.x)        = AREA167_ENTRY_TABLE(u8, 0x18, pair);
+    COORD_INT(cell->pos.y)        = AREA167_ENTRY_TABLE(u8, 0x19, pair);
+    height                        = Area_HeightSample(cell->pos.x.fixed, cell->pos.y.fixed);
+    COORD_INT(SELF(Actor)->pos.z) = -height / 2 - AREA167_ENTRY_TABLE(u16, 0x00, pair);
+    SELF(Actor)->gravity          = AREA167_ENTRY_TABLE(s32, 0x08, entry * 4);
+    SELF(Actor)->screen_y         = 0;
     SELF(Actor)->header.step += 1;
     AREA_ENTRY_CELL_AWAY_STEP(0x80, 1)
     Area_Update();

@@ -444,8 +444,8 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
                 Coord sample_x = {g_Game.members[i].pos.x.fixed};
                 Coord sample_y = {value};
 
-                g_Game.members[i].pos.y.fixed        = value;
-                g_Game.members[i].pos.z.part.integer = Area_HeightRead(sample_x.fixed, sample_y.fixed);
+                g_Game.members[i].pos.y.fixed      = value;
+                COORD_INT(g_Game.members[i].pos.z) = Area_HeightRead(sample_x.fixed, sample_y.fixed);
             }
             i++;
             size = g_PartySize;

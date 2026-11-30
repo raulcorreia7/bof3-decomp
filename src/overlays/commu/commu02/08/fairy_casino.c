@@ -597,7 +597,7 @@ MATCH void FairyCasino_DrawCard(s32 x, s32 y, s32 icon) {
     u8    index;
 
     GFX_ADD_DRAW_MODE(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256));
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setXY0(sprite, x, y);
     setWH(sprite, 32, 40);
@@ -625,7 +625,7 @@ MATCH void FairyCasino_HighLowDecline(void) {
 MATCH void FairyCasino_DrawCellUnderline(s16 x, s16 y) {
     LINE_F2* primitive;
 
-    primitive = (LINE_F2*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(LINE_F2);
     SetLineF2(primitive);
     primitive->x0 = x;
     primitive->x1 = x + 8;
@@ -1446,9 +1446,9 @@ MATCH void Fairy_RevealWordPhrase(void) {
 
     Fairy_DrawWordPhrase();
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_TOP, GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 0x140, 0));
-    g4 = (POLY_G4*)g_GfxPrimCursor;
+    g4 = GFX_CURSOR(POLY_G4);
     SetPolyG4(g4);
-    SetSemiTrans(g4, 1);
+    PSX_SET_SEMI_TRANSPARENT(g4);
     d      = 0x140;
     c      = g_Commu02Tick;
     g4->x0 = 0;
@@ -1465,7 +1465,7 @@ MATCH void Fairy_RevealWordPhrase(void) {
     g4->y2 = c;
     g4->y3 = c;
     GFX_AddPrim(GFX_LAYER_TOP, sizeof(POLY_G4));
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
     t = g_Commu02Tick;
     setXY0(tile, 0, t + 0x10);
@@ -2372,7 +2372,7 @@ MATCH void Fairy_DrawStatBar(s16 x, s16 y, s32 width, u8 index) {
     s16      middle;
 
     memcpy(colors, D_801D0C30, sizeof(colors));
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     prim->x0 = x;
     prim->x1 = x + width;
@@ -2389,7 +2389,7 @@ MATCH void Fairy_DrawStatBar(s16 x, s16 y, s32 width, u8 index) {
     setRGB3(prim, prim->r2, prim->g2, prim->b2);
     setRGB1(prim, prim->r0, prim->g0, prim->b0);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     setXY0(prim, x, middle);
     prim->x1 = x + width;
@@ -2414,7 +2414,7 @@ MATCH void Fairy_DrawCellSprite(s16 x, s16 y, s32 index) {
     slot  = index;
     tpage = getTPage(0, 0, 896, 256);
     GFX_ADD_DRAW_MODE(tpage);
-    sprt = (SPRT*)g_GfxPrimCursor;
+    sprt = GFX_CURSOR(SPRT);
     SetSprt(sprt);
     setXY0(sprt, x, y);
     setUV0(sprt, D_801DAE88[slot][0], D_801DAE88[slot][1]);

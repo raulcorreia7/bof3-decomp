@@ -162,7 +162,7 @@ MATCH void Area_DeisDissolveTwinkle(void) {
                 dot->x += dot->dx;
                 dot->y += dot->dy;
             }
-            tile = (TILE_1*)g_GfxPrimCursor;
+            tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);
             setXY0(tile, dot->x, dot->y);
             setRGB0(tile, PSX_COLOR_R(dot->color) << 3, (dot->color & 0x3E0) >> 2, (dot->color & 0x7C00) >> 7);
@@ -533,9 +533,9 @@ MATCH void Area_DeisDrawRay(AreaStreakSlot* slot) {
     LINE_G2* prim;
     DVECTOR  xy;
 
-    prim = (LINE_G2*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(LINE_G2);
     SetLineG2(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     Camera_ProjectPoint(&slot->head.vx, &xy);
     setXY0(prim, xy.vx, xy.vy);
     Camera_ProjectPoint(&slot->tail.vx, &xy);

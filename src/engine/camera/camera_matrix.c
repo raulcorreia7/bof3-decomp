@@ -10,7 +10,7 @@ MATCH void* Camera_SetMatrix(void* out_matrix) {
     scale.vx = ((u32)g_AreaCamera.x >> 1);
     scale.vy = (g_AreaCamera.y >> 1);
     /* FAKE: retail reads the camera height as u32. */
-    scale.vz = ((*(u32*)&g_AreaCamera.height) >> 1);
+    scale.vz = ((LOWU(g_AreaCamera.height)) >> 1);
     ApplyMatrix(&matrix, &scale, &projected);
     matrix.t[0] = projected.vx + g_AreaCameraOffsetX;
     matrix.t[1] = projected.vy + g_AreaCameraOffsetY;

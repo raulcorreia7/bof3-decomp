@@ -50,7 +50,7 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
         D_80145FB8 = 0;
         return;
     }
-    entry = Area_EncounterFindZone(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+    entry = Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     total = s_EncounterStepThresholds[entry[4] * 2];
     if (total == 0) {
         D_80145FB8 = 0;
@@ -117,7 +117,7 @@ MATCH s32 Area_EncounterCanStart(void) {
     if (g_Game.flags & 0x20) {
         D_80145FB8 = 0;
     }
-    if (FIELD(u8, Area_EncounterFindZone(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer), 0x4u) == 0) {
+    if (FIELD(u8, Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)), 0x4u) == 0) {
         D_80145FB8 = 0;
     }
     if (D_80145FB8 == 0) {
@@ -384,10 +384,10 @@ MATCH u8 func_801B4BE4(u8 mode, u8 code) {
 
     delta                         = D_80181B00[mode][0];
     /* FAKE: the scratchpad cell is stored through a volatile halfword view, as retail. */
-    *(volatile s16*)&g_ScratchPad = (SELF(Actor)->pos.x.part.integer + ((delta == 1) ? 2 : delta));
+    *(volatile s16*)&g_ScratchPad = (COORD_INT(SELF(Actor)->pos.x) + ((delta == 1) ? 2 : delta));
 
     delta      = D_80181B00[mode][1];
-    D_1F800002 = (SELF(Actor)->pos.y.part.integer + ((delta == 1) ? 2 : delta));
+    D_1F800002 = (COORD_INT(SELF(Actor)->pos.y) + ((delta == 1) ? 2 : delta));
 
     index = mode;
     if ((index == 1) || (index == 5)) {

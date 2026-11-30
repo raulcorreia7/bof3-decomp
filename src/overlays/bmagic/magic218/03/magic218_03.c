@@ -163,11 +163,11 @@ MATCH void BMagic_AuraBreathDomeDraw(void) {
             x                            = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y                            = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
             tpage                        = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-            SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
             Area_CellAddPrim(x, y, 1, sizeof(DR_MODE));
-            poly = (POLY_FT4*)g_GfxPrimCursor;
+            poly = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(poly);
-            SetSemiTrans(poly, 1);
+            PSX_SET_SEMI_TRANSPARENT(poly);
             poly->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 0x340, 0x100);
             poly->clut  = GetClut(0, 0x1FA);
             setUV4(poly, ((i & 1) + (ring - 1) / 4 * 2) << 6, D_801EF780[ring - 1], (((i & 1) + (ring - 1) / 4 * 2) << 6) + 0x3F, D_801EF780[ring - 1], ((i & 1) + (ring - 1) / 4 * 2) << 6,

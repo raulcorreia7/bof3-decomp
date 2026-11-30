@@ -840,7 +840,7 @@ MATCH void func_801E4FC8(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_m
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256);
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, tpage);
 
-    sprt = (SPRT*)g_GfxPrimCursor;
+    sprt = GFX_CURSOR(SPRT);
     SetSprt(sprt);
 
     shade = shade_mode & BYTE_MASK;

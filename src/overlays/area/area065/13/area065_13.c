@@ -25,8 +25,8 @@ MATCH void func_801F2C6C(void) {
     switch (*state) {
         case 0:
             Game_SetScriptActive();
-            pos = &g_Game.members[0].pos.x.part.integer;
-            if ((Area_CellGetCode(pos[0], g_Game.members[0].pos.y.part.integer) & BYTE_MASK) == 0xA1) {
+            pos = &COORD_INT(g_Game.members[0].pos.x);
+            if ((Area_CellGetCode(pos[0], COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) == 0xA1) {
                 for (index = 0; index < 11; index++) {
                     if (g_GameEntryAreaId == D_801F50FC[index][0]) {
                         break;
@@ -83,7 +83,7 @@ MATCH void func_801F2C6C(void) {
                 UI_MessageStartArea((s16)(index + 22));
             }
             g_GameStateIndex = GAME_REQUEST_MESSAGE;
-            (*(u8*)&g_SceneEventState.step)++;
+            (LOBU(g_SceneEventState.step))++;
             break;
 
         case 1:

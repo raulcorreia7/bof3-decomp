@@ -104,13 +104,13 @@ MATCH void Fairy_DrawCursorFrame(u16 x, u16 y, s32 color, s32 frame_mode) {
 
     x += 2;
     right = x;
-    line3 = (LINE_F3*)g_GfxPrimCursor;
+    line3 = GFX_CURSOR(LINE_F3);
     SetLineF3(line3);
     setXY3(line3, right + 4, y, x, y + 4, x, y + 0x34);
     setRGB0(line3, rgb[2], rgb[1], rgb[0]);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F3));
 
-    line4 = (LINE_F4*)g_GfxPrimCursor;
+    line4 = GFX_CURSOR(LINE_F4);
     SetLineF4(line4);
     setXY0(line4, right + 4, y);
     line4->x3 = x;
@@ -245,9 +245,9 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     window.x = 112;
     window.y = 152;
     window.w = window.h = 8;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setXY0(sprite, x + 16, y);
     setUV0(sprite, 0, 0);
@@ -260,9 +260,9 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     window.x = 152;
     window.y = 160;
     window.w = window.h = edge;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setXY0(sprite, x + 16, y + ((u8)height - 1) * 8);
     setUV0(sprite, 0, 0);
@@ -275,9 +275,9 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     window.x = 176;
     window.y = 152;
     window.w = window.h = edge;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setXY0(sprite, x, y + 16);
     setUV0(sprite, 0, 0);
@@ -290,9 +290,9 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     window.x = 176;
     window.y = 160;
     window.w = window.h = edge;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setXY0(sprite, x + ((u8)width - 1) * 8, y + 16);
     setUV0(sprite, 0, 0);
@@ -305,9 +305,9 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     window.x = 112;
     window.y = 160;
     window.w = window.h = edge;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setXY0(sprite, x + 8, y + 8);
     setUV0(sprite, 0, 0);
@@ -318,7 +318,7 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
 
     window.x = window.y = 0;
     window.w = window.h = 256;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 
     UI_SpriteDraw((s16)x, (s16)y, 0x23, UI_SPRITE_ALT_PAGE);

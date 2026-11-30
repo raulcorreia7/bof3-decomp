@@ -110,7 +110,7 @@ MATCH void Area_FactoryEntranceDrawGate(void) {
         return;
     }
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = -0x3F40;
@@ -215,7 +215,7 @@ MATCH void Area_FactoryEntranceDrawPanel(s32 tile, s32 offset) {
     y1                            = (vectors[1].vy + 0x4000) << 9;
     vectors[1].vz                 = -Area_HeightSample(x1, y1) / 2 - lower + 8;
     vectors[3].vz                 = -Area_HeightSample(x1, y1) / 2 + upper;
-    prim                          = (POLY_FT4*)g_GfxPrimCursor;
+    prim                          = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
@@ -233,11 +233,11 @@ MATCH void Area_FactoryEntranceDrawPanelLine(void) {
     s32      tpage;
 
     tpage = getTPage(1, 0, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
-    prim = (LINE_F2*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(LINE_F2);
     SetLineF2(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     shade                     = (g_FrameCount & 1) << 7;
     prim->b0                  = shade;
     prim->g0                  = shade;
@@ -248,7 +248,7 @@ MATCH void Area_FactoryEntranceDrawPanelLine(void) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(LINE_F2));
 
     tpage = getTPage(1, 0, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 

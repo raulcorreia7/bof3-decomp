@@ -21,7 +21,7 @@ MATCH void Area_ClimbFollowerLadder(void) {
 
     offset   = SELF(Actor)->unk_06 * BATTLE_PARTY_STRIDE;
     mode     = (&g_Game.members[0].u.field.mode.unsigned_value)[offset];
-    screen_y = FIELD(u16, &g_Game.members[0].pos.z.part.integer, offset);
+    screen_y = FIELD(u16, &COORD_INT(g_Game.members[0].pos.z), offset);
     if (mode == 3) {
         value = COORD_INT(SELF(Actor)->pos.z);
         diff  = value - (s16)screen_y;

@@ -86,12 +86,12 @@ MATCH void func_801F3474(void) {
     D_1F800034[1] = -0x3A00;
 
     mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, mode, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, mode, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 
     for (i = 0; i < 32; i++) {
         for (j = 0; j < 8; j++) {
-            tile = (TILE_1*)g_GfxPrimCursor;
+            tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);
             PSX_SET_SEMI_TRANSPARENT(tile);
             value = (0x17F - ((i << 3) + (g_FrameCount & 0x7))) >> 1;

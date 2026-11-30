@@ -186,9 +186,9 @@ MATCH void func_801F77B4(Scena08Billboard* sprite) {
     DVECTOR   scale;
     VECTOR    pos;
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     screen.vx = sprite->size >> 6;
     pos       = sprite->pos;
     pos.vz <<= 8;
@@ -451,7 +451,7 @@ MATCH void func_801F8108(s32 x, s32 y) {
     rect.y  = y + frame_y;
     rect.w  = width;
     rect.h  = height;
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 832, 256);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 832, 256);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
 
     rect.x  = x;
@@ -459,7 +459,7 @@ MATCH void func_801F8108(s32 x, s32 y) {
     rect.y  = y + frame_y;
     rect.w  = width;
     rect.h  = height;
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 832, 384);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 832, 384);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
 }
 
@@ -580,7 +580,7 @@ MATCH void func_801F85F0(s16 x, s16 y, s16 radius) {
     count = 0;
     angle = 0xFC00;
     do {
-        prim = (POLY_GT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_GT4);
         SetPolyGT4(prim);
         SetSemiTrans(prim, 0);
         a        = angle;
@@ -612,7 +612,7 @@ MATCH void func_801F85F0(s16 x, s16 y, s16 radius) {
         setTPage(prim, TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_GT4));
 
-        prim = (POLY_GT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_GT4);
         SetPolyGT4(prim);
         SetSemiTrans(prim, 0);
         prim->x0 = x;
@@ -778,9 +778,9 @@ MATCH void func_801F9688(void) {
     angle    = 0;
     i        = 0;
     do {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY2(prim, inner.vx, inner.vy, outer.vx, outer.vy);
         angle += 0x100;
         inner.vx = SCREEN_HALF_WIDTH + FIXED_MUL(rcos((u16)angle), 80);
@@ -982,7 +982,7 @@ MATCH void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer) {
     s32      depth;
     s32      root;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x3C0, 0x100) & 0xFFFF, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x3C0, 0x100) & 0xFFFF, 0);
     {
         Coord cell_x = {pos->x.fixed};
         Coord cell_y = {pos->y.fixed};
@@ -997,9 +997,9 @@ MATCH void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer) {
     depth = layer;
     for (i = -scale.vx; i <= scale.vx; i++) {
         root = SquareRoot0((scale.vx * scale.vx) - (i * i));
-        line = (LINE_F2*)g_GfxPrimCursor;
+        line = GFX_CURSOR(LINE_F2);
         SetLineF2(line);
-        SetSemiTrans(line, 1);
+        PSX_SET_SEMI_TRANSPARENT(line);
         line->x0 = jitter + (screen.vx + FIXED_MUL(rsin((u16)angle), 16)) - root;
         line->x1 = root + (jitter + (screen.vx + FIXED_MUL(rsin((u16)angle), 16)));
         line->y0 = line->y1 = screen.vy + i;
@@ -1022,9 +1022,9 @@ MATCH void func_801FA19C(WorldPos* pos, s32* vx) {
 
     GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 256));
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    prim = (LINE_G2*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(LINE_G2);
     SetLineG2(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     Camera_SetMatrix(&camera);
     Camera_ProjectPoint(&pos->x.fixed, &xy);
     setXY0(prim, xy.vx, xy.vy);

@@ -125,10 +125,10 @@ MATCH void Area_LighthouseTraceEnd(void) {
 }
 
 MATCH void func_801F30E8(s16 x0, s16 y0, s16 x1, s16 y1) {
-    LINE_F2* line = (LINE_F2*)g_GfxPrimCursor;
+    LINE_F2* line = GFX_CURSOR(LINE_F2);
 
     SetLineF2(line);
-    SetSemiTrans(line, 1);
+    PSX_SET_SEMI_TRANSPARENT(line);
     line->r0 = D_801F6B6C;
     line->g0 = D_801F6B70;
     setXY2(line, x0, y0, x1, y1);
@@ -330,10 +330,10 @@ MATCH void Area_DrawLine(Pos2 first, Pos2 second, u8 shade) {
 
 /* func_801F3B48 */
 MATCH void Area_LighthousePlotPoint(Pos2* pos, u8 shade) {
-    TILE_1* tile = (TILE_1*)g_GfxPrimCursor;
+    TILE_1* tile = GFX_CURSOR(TILE_1);
 
     SetTile1(tile);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, pos->vx, pos->vy);
     setRGB0(tile, shade, shade, shade);
     GFX_AddPrim(GFX_LAYER_UI, 12);
@@ -341,10 +341,10 @@ MATCH void Area_LighthousePlotPoint(Pos2* pos, u8 shade) {
 
 /* func_801F3BC4 */
 MATCH void Area_LighthouseFillRect(s16 x, s16 y, s16 w, s16 h) {
-    TILE* tile = (TILE*)g_GfxPrimCursor;
+    TILE* tile = GFX_CURSOR(TILE);
 
     SetTile(tile);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     tile->r0 = D_801F6B6C;
     tile->g0 = D_801F6B70;
     setXY0(tile, x, y);
@@ -561,10 +561,10 @@ MATCH void Area_LighthouseDrawTrail(void) {
     shade = 0x40;
     i     = 0;
     do {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         slot++;
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         i++;
         setXY2(prim, first.vx, first.vy, second.vx, second.vy);
         prim->r0 = prim->r1 = shade;
@@ -659,7 +659,7 @@ MATCH void Area_LighthouseDrawSpark(void) {
 
     PushMatrix();
     Camera_SetMatrix(&camera);
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
     SetSemiTrans(line, 0);
     Camera_ProjectPoint(&first.vx, &screen);
@@ -862,7 +862,7 @@ MATCH void Area_LighthouseSlideDraw(void) {
     s32       x;
     s32       y;
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     x    = SELF(Actor)->pos.x.fixed >> 9;
     y    = SELF(Actor)->pos.y.fixed >> 9;
     SetPolyFT4(prim);

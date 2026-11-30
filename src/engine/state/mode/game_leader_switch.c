@@ -51,15 +51,15 @@ MATCH s32 func_801B1C18(s32 x, s32 y, s32 mode) {
 
     span_x = abs(x - g_Game.members[0].pos.x.fixed) >> 15;
     span_y = abs(y - g_Game.members[0].pos.y.fixed) >> 15;
-    if (FIX_INT(x) > g_Game.members[0].pos.x.part.integer) {
+    if (FIX_INT(x) > COORD_INT(g_Game.members[0].pos.x)) {
         dir_x = 1;
     } else {
-        dir_x = -(FIX_INT(x) < g_Game.members[0].pos.x.part.integer);
+        dir_x = -(FIX_INT(x) < COORD_INT(g_Game.members[0].pos.x));
     }
-    if (FIX_INT(y) > g_Game.members[0].pos.y.part.integer) {
+    if (FIX_INT(y) > COORD_INT(g_Game.members[0].pos.y)) {
         dir_y = 1;
     } else {
-        dir_y = -(FIX_INT(y) < g_Game.members[0].pos.y.part.integer);
+        dir_y = -(FIX_INT(y) < COORD_INT(g_Game.members[0].pos.y));
     }
     for (i = 0; i <= span_x; i++) {
         /* The tracked height cell is the s16 at +0xA of the pair base; both probes read it through the pair they walk, hence the two offsets. */

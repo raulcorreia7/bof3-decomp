@@ -387,9 +387,9 @@ MATCH void func_801F88FC(Scena03Line* line) {
     setVector(&rot, (rsin(line->yaw) * rcos(line->pitch)) >> 8, (rsin(line->yaw) * rsin(line->pitch)) >> 8, rcos(line->yaw) << 4);
     Camera_SetMatrix(&camera);
     do {
-        primitive = (LINE_G2*)g_GfxPrimCursor;
+        primitive = GFX_CURSOR(LINE_G2);
         SetLineG2(primitive);
-        SetSemiTrans(primitive, 1);
+        PSX_SET_SEMI_TRANSPARENT(primitive);
 
         scale = (line->radius * line->start_scale) >> 8;
         setVector(&point, g_Game.members[0].pos.x.fixed + ((scale * rot.vx) >> 8), g_Game.members[0].pos.y.fixed + ((scale * rot.vy) >> 8), g_Game.members[0].pos.z.fixed + (scale * rot.vz));

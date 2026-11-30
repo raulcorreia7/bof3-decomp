@@ -73,7 +73,7 @@ MATCH void Menu_ConfigChooseHeader(void) {
     if (pressed & (PADLright | PADLleft)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         /* Retail reads this byte signed for the toggle test. */
-        if (*(s8*)&D_80148655 == 0) {
+        if (LOB(D_80148655) == 0) {
             D_80148655 = 1;
         } else {
             D_80148655 = 0;
@@ -510,7 +510,7 @@ MATCH void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index, s32 se
     } else {
         UI_TextDrawString((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y + 2), 0, TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
     }
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
     line_x   = x + 0x74;
     line->x1 = line_x;

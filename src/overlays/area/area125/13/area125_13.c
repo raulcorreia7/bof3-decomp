@@ -109,7 +109,7 @@ MATCH void func_801F2FC4(void* sprite) {
 
     work      = sprite;
     object    = &work->origin.x;
-    primitive = (POLY_FT4*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(POLY_FT4);
 
     SetPolyFT4(primitive);
     PSX_SET_SEMI_TRANSPARENT(primitive);

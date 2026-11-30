@@ -73,9 +73,9 @@ MATCH void func_801F2DB4(s32* pos, s16 radius, u8 center_shade, u8 rim_shade) {
     screen_radius = projected.x + ((g_FrameCount & 1) * 2);
     angle         = 0;
     do {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         next  = angle + (ONE / 32);
         other = next & ANGLE_MASK;
         setXY0(prim, screen.vx, screen.vy);
@@ -257,7 +257,7 @@ MATCH void func_801F34A0(void) {
     i = 0;
     u = 40;
     for (; i < 16; i++) {
-        quad = (POLY_GT4*)g_GfxPrimCursor;
+        quad = GFX_CURSOR(POLY_GT4);
         SetPolyGT4(quad);
         SetShadeTex(quad, 0);
         quad->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);

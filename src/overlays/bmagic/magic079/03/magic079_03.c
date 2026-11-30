@@ -57,7 +57,7 @@ MATCH void func_801EEEE4(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
 
-    work->pos.z.part.integer -= 0x40;
+    COORD_INT(work->pos.z) -= 0x40;
 
     timer        = work->unk_09 - 1;
     work->unk_09 = timer;
@@ -209,7 +209,7 @@ MATCH void BMagic_DrainOrbDraw(void) {
     s16*     angle;
     s32      tick;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256), 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
     angle                        = &g_ScratchPad.cells.halves[7];
     tick                         = SELF(PartyMember)->param.unk_0B << 1;
@@ -289,7 +289,7 @@ MATCH void BMagic_DrainOrbDraw(void) {
             g_ScratchPadVectors[3].vx = sway2.vx + FIXED_MUL(rcos(step << 9), g_ScratchPad.cells.halves[1]);
             g_ScratchPadVectors[3].vy = FIXED_MUL(rsin(step << 9), g_ScratchPad.cells.halves[1]);
             g_ScratchPadVectors[3].vz = g_ScratchPad.cells.halves[3];
-            prim                      = (POLY_G4*)g_GfxPrimCursor;
+            prim                      = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
             setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4] / 3, g_ScratchPad.cells.halves[4] / 2);
             setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4] / 3, g_ScratchPad.cells.halves[4] / 2);

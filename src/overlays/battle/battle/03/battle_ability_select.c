@@ -26,7 +26,7 @@ MATCH void Battle_SelectAbility(void) {
         }
         if (*battle_half != 0x97) {
             /* a plain store: the volatile one blocks the func_801501E4 delay-slot fill */
-            *(u8*)&g_BattleMessageState = 1;
+            LOBU(g_BattleMessageState) = 1;
             SYS_CopyString((u8*)&D_80149298, (u8*)&g_Abilities[*battle_half], 12);
             Battle_QueueEvent(1, 1, 0, 60, (u8*)&D_80149298);
         }
@@ -38,7 +38,7 @@ MATCH void Battle_SelectAbility(void) {
         ap     = ENEMY_COMBATANT(g_Battle.active_battler).ap;
         status = ENEMY_COMBATANT(g_Battle.active_battler).status;
     }
-    if ((status & STATUS_SILENCED) != 0 && (D_801CA71C[*(u16*)&g_Battle.action_id].mask & 0x400)) {
+    if ((status & STATUS_SILENCED) != 0 && (D_801CA71C[LOHU(g_Battle.action_id)].mask & 0x400)) {
         Battle_OpenPanel();
         Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0x37));
         g_Battle.phase.step     = 0;
@@ -120,7 +120,7 @@ MATCH void Battle_TurnAbilityLoad(void) {
         }
         D_8014638A = work->depth;
     }
-    Battle_LoadSelectionEffect((*(u8*)&g_Battle.action_id));
+    Battle_LoadSelectionEffect((LOBU(g_Battle.action_id)));
     g_Battle.ui_step += 1;
 }
 

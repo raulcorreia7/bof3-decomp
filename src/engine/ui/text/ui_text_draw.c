@@ -50,10 +50,10 @@ MATCH u8* UI_TextDrawGlyphs(u8 palette, u8 byte_count, u8* text) {
                 break;
             case STRING_NUM:
                 str++;
-                ((SPRT*)g_GfxPrimCursor)->u0 = (((*str + 91) % 21) * 12);
-                glyph_y                      = ((*str + 0x5B) / 21) * 0xC;
-                ((SPRT*)g_GfxPrimCursor)->v0 = (shade + glyph_y);
-                setWH(((SPRT*)g_GfxPrimCursor), 8, height);
+                (GFX_CURSOR(SPRT))->u0 = (((*str + 91) % 21) * 12);
+                glyph_y                = ((*str + 0x5B) / 21) * 0xC;
+                (GFX_CURSOR(SPRT))->v0 = (shade + glyph_y);
+                setWH((GFX_CURSOR(SPRT)), 8, height);
                 UI_TextQueueGlyph(D_80145ACA, D_80145ACC, clut, shade);
                 D_80145ACA += 8;
                 break;
@@ -67,10 +67,10 @@ MATCH u8* UI_TextDrawGlyphs(u8 palette, u8 byte_count, u8* text) {
             case STRING_END:
                 break;
             default:
-                ((SPRT*)g_GfxPrimCursor)->u0 = (((*str - '0') % 31) * 8);
-                glyph_y                      = (((*str - '0') / 31) * 0xC) + 0x48;
-                ((SPRT*)g_GfxPrimCursor)->v0 = (shade + glyph_y);
-                setWH(((SPRT*)g_GfxPrimCursor), 8, height);
+                (GFX_CURSOR(SPRT))->u0 = (((*str - '0') % 31) * 8);
+                glyph_y                = (((*str - '0') / 31) * 0xC) + 0x48;
+                (GFX_CURSOR(SPRT))->v0 = (shade + glyph_y);
+                setWH((GFX_CURSOR(SPRT)), 8, height);
                 UI_TextQueueGlyph(D_80145ACA, D_80145ACC, clut, shade);
                 D_80145ACA += 8;
                 break;
@@ -85,15 +85,15 @@ MATCH void UI_TextQueueGlyph(s16 x, s16 y, u16 clut, u8 shade) {
     SPRT* sprite;
     SPRT* position;
 
-    sprite                       = (SPRT*)g_GfxPrimCursor;
-    sprite->r0                   = GFX_COLOR_NEUTRAL;
-    sprite->clut                 = clut;
-    ((SPRT*)g_GfxPrimCursor)->g0 = GFX_COLOR_NEUTRAL;
-    ((SPRT*)g_GfxPrimCursor)->b0 = GFX_COLOR_NEUTRAL;
-    position                     = (SPRT*)g_GfxPrimCursor;
+    sprite                 = GFX_CURSOR(SPRT);
+    sprite->r0             = GFX_COLOR_NEUTRAL;
+    sprite->clut           = clut;
+    (GFX_CURSOR(SPRT))->g0 = GFX_COLOR_NEUTRAL;
+    (GFX_CURSOR(SPRT))->b0 = GFX_COLOR_NEUTRAL;
+    position               = GFX_CURSOR(SPRT);
     setXY0(position, x, y + shade);
     SetSprt(position);
-    PSX_SET_SEMI_TRANSPARENT((SPRT*)g_GfxPrimCursor);
+    PSX_SET_SEMI_TRANSPARENT(GFX_CURSOR(SPRT));
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
@@ -151,16 +151,16 @@ MATCH const u8* UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, cons
                 break;
             case 0x15:
                 str++;
-                setUV0(((SPRT*)g_GfxPrimCursor), (((*str + 64) % 32) * 8), (shade + ((*str + 64) / 32) * 8));
-                setWH(((SPRT*)g_GfxPrimCursor), 8, 8 - trim);
+                setUV0((GFX_CURSOR(SPRT)), (((*str + 64) % 32) * 8), (shade + ((*str + 64) / 32) * 8));
+                setWH((GFX_CURSOR(SPRT)), 8, 8 - trim);
                 UI_TextQueueGlyph(x, y, clut, shade);
                 x += 8;
                 break;
             default:
-                ((SPRT*)g_GfxPrimCursor)->u0 = (((*str - 48) % 31) * 8);
-                glyph_y                      = (((*str - 0x30) / 31) * 8) + 0x78;
-                ((SPRT*)g_GfxPrimCursor)->v0 = (shade + glyph_y);
-                setWH(((SPRT*)g_GfxPrimCursor), 8, 8 - trim);
+                (GFX_CURSOR(SPRT))->u0 = (((*str - 48) % 31) * 8);
+                glyph_y                = (((*str - 0x30) / 31) * 8) + 0x78;
+                (GFX_CURSOR(SPRT))->v0 = (shade + glyph_y);
+                setWH((GFX_CURSOR(SPRT)), 8, 8 - trim);
                 UI_TextQueueGlyph(x, y, clut, shade);
                 x += 8;
                 break;
@@ -196,7 +196,7 @@ MATCH void UI_TextDrawAscii(s16 left, s16 top, s32 flags, u8* text) {
     }
     x0     = x;
     shade  = 0x80;
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     do {
         if (*str == '\n') {
             x = x0;
@@ -212,7 +212,7 @@ MATCH void UI_TextDrawAscii(s16 left, s16 top, s32 flags, u8* text) {
             SetSprt(sprite);
             PSX_SET_SEMI_TRANSPARENT(sprite);
             GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
-            sprite = (SPRT*)g_GfxPrimCursor;
+            sprite = GFX_CURSOR(SPRT);
         }
         str++;
         x += 8;
@@ -240,7 +240,7 @@ MATCH void UI_TextDrawGlyphString(s16 x, s16 y, u32 clut, const u8* text) {
     Y  = y;
     cl = clut;
     UI_TextAddDrawMode(0);
-    sprite  = (SPRT_8*)g_GfxPrimCursor;
+    sprite  = GFX_CURSOR(SPRT_8);
     cl      = cl & 0x3Fu;
     color   = (cl | STAGE_PALETTE_CLUT);
     start_x = X;
@@ -271,7 +271,7 @@ MATCH void UI_TextDrawGlyphString(s16 x, s16 y, u32 clut, const u8* text) {
             SetSprt8(sprite);
             PSX_SET_SEMI_TRANSPARENT(sprite);
             GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT_8));
-            sprite = (SPRT_8*)g_GfxPrimCursor;
+            sprite = GFX_CURSOR(SPRT_8);
         }
         p += 1;
         X += 8;

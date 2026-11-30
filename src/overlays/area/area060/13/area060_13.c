@@ -33,15 +33,15 @@ MATCH void func_801F2C90(void) {
     s32       width;
     s32       y;
 
-    rect = (RECT*)g_GfxPrimCursor;
+    rect = GFX_CURSOR(RECT);
     g_GfxPrimCursor += sizeof(RECT);
     rect->x = 0xE0;
     rect->y = 0;
     rect->w = rect->h = 0x20;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95, rect);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95, rect);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
-    poly = (POLY_FT4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
     SetShadeTex(poly, 1);
     setXY4(poly, 0, 0x38, 0x140, 0x38, 0, 0x58, 0x140, 0x58);
@@ -50,16 +50,16 @@ MATCH void func_801F2C90(void) {
     poly->clut  = getClut(0, 484);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
 
-    rect = (RECT*)g_GfxPrimCursor;
+    rect = GFX_CURSOR(RECT);
     g_GfxPrimCursor += sizeof(RECT);
     rect->x = 0;
     rect->y = 0;
     rect->w = rect->h = 0x100;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95, rect);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95, rect);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
     for (i = 0; i < 3; i++) {
-        poly = (POLY_FT4*)g_GfxPrimCursor;
+        poly = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(poly);
         SetShadeTex(poly, 1);
         phase       = g_FrameCount >> 3;
@@ -85,18 +85,18 @@ MATCH void func_801F2C90(void) {
         func_801F3288(sizeof(POLY_FT4));
     }
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, 0);
     func_801F3288(sizeof(DR_MODE));
 
     /* The step table's payload: the band's x stops at +8 and its top and bottom rows at +0x14. */
     x_stops     = (u16*)(D_801F3330 + 8);
     band_offset = -((g_AreaScrollTargetX - 0x2D0000) >> 15);
     x_next      = x_stops + 1;
-    quads       = (POLY_G4*)g_GfxPrimCursor;
+    quads       = GFX_CURSOR(POLY_G4);
     for (i = 0; i < 4; i++) {
         quad = &quads[i];
         SetPolyG4(quad);
-        SetSemiTrans(quad, 1);
+        PSX_SET_SEMI_TRANSPARENT(quad);
         setXY4(quad, x_stops[i], 0x40, x_next[i], 0x40, x_stops[i], D_801F3330[0x14 + i] + band_offset, x_next[i], D_801F3330[0x15 + i] + band_offset);
         setRGB0(quad, 0xFF, 0xFF, 0xFF);
         setRGB1(quad, 0xFF, 0xFF, 0xFF);
@@ -105,13 +105,13 @@ MATCH void func_801F2C90(void) {
         func_801F3288(sizeof(POLY_G4));
     }
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, 0);
     func_801F3288(sizeof(DR_MODE));
 
     for (i = 0; i < 10; i++) {
         s32 row = i + 4;
 
-        y = g_AreaScrollTargetCoordY.part.integer;
+        y = COORD_INT(g_AreaScrollTargetCoordY);
         for (col = 0x2D; col < 0x31; col++) {
             width                               = AREA_MAP_BUNDLE->width;
             CELL_COLUMN(col)[(y + 3) * width]   = CELL_SHADES(0x20, 0x20);
@@ -121,7 +121,7 @@ MATCH void func_801F2C90(void) {
     for (i = 0; i < 14; i++) {
         s32 row = i + 4;
 
-        y = g_AreaScrollTargetCoordY.part.integer;
+        y = COORD_INT(g_AreaScrollTargetCoordY);
         for (col = 0x2D; col < 0x31; col++) {
             width                               = AREA_MAP_BUNDLE->width;
             CELL_COLUMN(col)[(y - 3) * width]   = CELL_SHADES(0x20, 0x20);

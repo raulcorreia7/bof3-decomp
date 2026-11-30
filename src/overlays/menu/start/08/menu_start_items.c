@@ -624,8 +624,8 @@ MATCH void Menu_ItemsChooseTarget(void) {
     } else {
         return;
     }
-    g_UIPanelTasks[19].active       = 0;
-    *(u8*)&g_UIPanelTasks[13].flags = 0xFF;
+    g_UIPanelTasks[19].active      = 0;
+    LOBU(g_UIPanelTasks[13].flags) = 0xFF;
     D_80148651 -= 4;
 }
 

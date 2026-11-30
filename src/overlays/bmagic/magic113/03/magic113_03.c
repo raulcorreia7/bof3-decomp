@@ -241,10 +241,10 @@ MATCH void BMagic_NotingDrawRing(void) {
     setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0), s_BMagicNotingRadius), FIXED_MUL(rcos(0), s_BMagicNotingRadius), 0);
     for (i = 1; i <= 32; i++) {
         if (i < SELF(PartyMember)->unk_09) {
-            prim = (LINE_F2*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(LINE_F2);
             SetLineF2(prim);
             if (SELF(PartyMember)->header.step == 2) {
-                SetSemiTrans(prim, 1);
+                PSX_SET_SEMI_TRANSPARENT(prim);
             }
             RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x0, &depth, &flag);
             setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 7), s_BMagicNotingRadius), FIXED_MUL(rcos(i << 7), s_BMagicNotingRadius), 0);
@@ -310,10 +310,10 @@ MATCH void BMagic_NotingDrawStar(void) {
             if (left < 8) {
                 length = left;
             }
-            prim = (LINE_F2*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(LINE_F2);
             SetLineF2(prim);
             if (SELF(PartyMember)->header.step == 2) {
-                SetSemiTrans(prim, 1);
+                PSX_SET_SEMI_TRANSPARENT(prim);
             }
             g_ScratchPadVectors[0].vx = FIXED_MUL(rsin(g_BMagicNotingStarCorners[i] * 273), 288);
             g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(g_BMagicNotingStarCorners[i] * 273), 288);
@@ -415,11 +415,11 @@ MATCH void BMagic_NotingDrawWall(void) {
             x                         = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y                         = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
             tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-            SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
             Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
-            prim = (POLY_G4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             g_ScratchPad.cells.words[1] = 32 - SELF(PartyMember)->timer * 2;
             setRGB0(prim, 1, 1, 1);
             setRGB1(prim, 1, 1, 1);
@@ -450,9 +450,9 @@ MATCH void BMagic_NotingActorPlace(void) {
     PartyMember* task;
     s8           tint;
 
-    SELF(PartyMember)->pos.x.fixed        = SELF(PartyMember)->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed        = SELF(PartyMember)->pos.y.fixed;
-    SELF(PartyMember)->pos.z.part.integer = (s16)SELF(PartyMember)->pos.z.part.integer;
+    SELF(PartyMember)->pos.x.fixed      = SELF(PartyMember)->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed      = SELF(PartyMember)->pos.y.fixed;
+    COORD_INT(SELF(PartyMember)->pos.z) = (s16)COORD_INT(SELF(PartyMember)->pos.z);
     if (SELF(PartyMember)->param.unk_0B == 2) {
         SELF(PartyMember)->pos.z.fixed += 0x01800000;
     }

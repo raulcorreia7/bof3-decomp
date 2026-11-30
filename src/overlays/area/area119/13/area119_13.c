@@ -232,7 +232,7 @@ MATCH void Area_HugeSlugDrawSlide(void) {
         return;
     }
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = -0x1F40;
@@ -472,7 +472,7 @@ MATCH void Area_HugeSlugDrawColumn(s32 steps) {
     top   = -0x80;
     i     = 0;
     do {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         setVector(&g_ScratchPadVectors[0], x, y, top - step - i * steps * 8);

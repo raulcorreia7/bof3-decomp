@@ -7,7 +7,7 @@ MATCH s8 Game_CallArea(s32 handler_x, s32 handler_y) {
     s32 cur;
 
     count  = 0;
-    cur    = *(u16*)&g_GameAreaId;
+    cur    = LOHU(g_GameAreaId);
     offset = 0;
 loop_1:
     if (g_AreaHooks.bytes[offset] != cur) {

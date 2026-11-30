@@ -92,11 +92,11 @@ MATCH void func_801F4768(void) {
         COORD_INT(SELF(Actor)->pos.y) = -8;
     }
 
-    if (abs(g_AreaCamera.scroll_x.part.integer - COORD_INT(SELF(Actor)->pos.x)) >= 0x1A && abs(g_AreaCamera.scroll_y.part.integer - COORD_INT(SELF(Actor)->pos.y)) >= 0x1A) {
+    if (abs(COORD_INT(g_AreaCamera.scroll_x) - COORD_INT(SELF(Actor)->pos.x)) >= 0x1A && abs(COORD_INT(g_AreaCamera.scroll_y) - COORD_INT(SELF(Actor)->pos.y)) >= 0x1A) {
         return;
     }
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     quad     = g_ScratchPadVectors;
@@ -128,16 +128,16 @@ MATCH void func_801F4768(void) {
             if (cell == NULL) {
                 continue;
             }
-            prim = (POLY_FT4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            *(u32*)&prim->x0 = *(u32*)&cell->x0;
-            *(u32*)&prim->x1 = *(u32*)&cell->x1;
-            *(u32*)&prim->x2 = *(u32*)&cell->x2;
-            *(u32*)&prim->x3 = *(u32*)&cell->x3;
-            prim->clut       = getClut(176, 483);
-            prim->tpage      = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 704, 256);
+            LOWU(prim->x0) = LOWU(cell->x0);
+            LOWU(prim->x1) = LOWU(cell->x1);
+            LOWU(prim->x2) = LOWU(cell->x2);
+            LOWU(prim->x3) = LOWU(cell->x3);
+            prim->clut     = getClut(176, 483);
+            prim->tpage    = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 704, 256);
             setRGB0(prim, 40, 40, 40);
             setUV4(prim, D_801F51D8[width] + col * D_801F51E0[width], D_801F51DC[width] + row * D_801F51E0[width] - D_801F51E0[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000,
                    D_801F51E0[width] + (D_801F51D8[width] + D_801F51E0[width] * col), D_801F51DC[width] + row * D_801F51E0[width] - D_801F51E0[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000,

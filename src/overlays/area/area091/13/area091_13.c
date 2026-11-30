@@ -89,7 +89,7 @@ MATCH void func_801F2ED4(u16 radius, u16 color) {
 
     cell_x = TO_COORD(31) + COORD_HALF;
     cell_y = TO_COORD(26);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 896, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 896, 256), 0);
     Area_CellAddPrim(cell_x, cell_y, 2, sizeof(DR_MODE));
 
     i = 0;
@@ -106,9 +106,9 @@ MATCH void func_801F2ED4(u16 radius, u16 color) {
         i++;
         angle = i << 7;
         setVector(&g_ScratchPadVectors[2], (s16)FIXED_MUL(radius, rcos(angle)), (s16)FIXED_MUL(radius, rsin(angle)), 0);
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         setPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &otz);
         setRGB0(prim, color, color, 0);
         setRGB1(prim, 0, 0, 0);
@@ -151,11 +151,11 @@ MATCH void func_801F3228(void) {
     u16*   colors;
 
     if (g_AreaCameraMoving == 0) {
-        task                     = SELF(Actor);
-        task->pos.x.fixed        = TO_COORD_HALF(31);
-        task->voice_flags.raw    = 0;
-        task->pos.y.fixed        = TO_COORD(26);
-        task->pos.z.part.integer = -0x100;
+        task                   = SELF(Actor);
+        task->pos.x.fixed      = TO_COORD_HALF(31);
+        task->voice_flags.raw  = 0;
+        task->pos.y.fixed      = TO_COORD(26);
+        COORD_INT(task->pos.z) = -0x100;
         task->header.flags &= ~0x40;
         SELF(Actor)->unk_04++;
         i = 0;
@@ -255,7 +255,7 @@ MATCH void func_801F35F4(void) {
     D_1F800016                = (SELF(Actor)->pos.y.fixed >> 9) - 0x4000;
     D_1F800018                = 0x80;
     RotTransPers(g_ScratchPadVectors, (long*)D_1F800034, &depth, &flag);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(DR_MODE));
     SELF(Actor)->timer += 4;
     for (ring = 0; ring < 3; ring++) {
@@ -266,9 +266,9 @@ MATCH void func_801F35F4(void) {
         shade  = MIN(0xFF, shade);
         shade  = MAX(0, shade);
         for (i = 0; i < 0x40; i++) {
-            line = (LINE_F2*)g_GfxPrimCursor;
+            line = GFX_CURSOR(LINE_F2);
             SetLineF2(line);
-            SetSemiTrans(line, 1);
+            PSX_SET_SEMI_TRANSPARENT(line);
             setRGB0(line, shade / 2, shade / 2, shade);
             setXY0(line, D_1F800034[0] + ((rsin(i << 6) * radius) >> 14), D_1F800034[1] + ((rcos(i << 6) * radius) >> 15));
             line->x1 = D_1F800034[0] + ((rsin((i + 1) << 6) * radius) >> 14);
@@ -276,16 +276,16 @@ MATCH void func_801F35F4(void) {
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(LINE_F2));
         }
         for (i = 0; i < 0x10; i++) {
-            tile = (TILE_1*)g_GfxPrimCursor;
+            tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);
-            SetSemiTrans(tile, 1);
+            PSX_SET_SEMI_TRANSPARENT(tile);
             setRGB0(tile, shade, shade, shade);
             setXY0(tile, D_1F800034[0] + ((rsin((i << 8) + ((g_FrameCount << 4) & 0xFF) * D_801F3BA4[ring]) * radius) >> 13),
                    D_1F800034[1] + ((rcos((i << 8) + ((g_FrameCount << 4) & 0xFF) * D_801F3BA4[ring]) * radius) >> 14) - radius / 2);
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(TILE_1));
         }
     }
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(DR_MODE));
     if (shade == 0) {
         g_AreaSceneMode = 0;

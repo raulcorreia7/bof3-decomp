@@ -17,10 +17,10 @@ MATCH void func_801F2C04(void) {
     }
     if (g_AreaDrawFlags & 0x4) {
         cell_index = SELF(Actor)->param.unk_0B;
-        dx         = g_AreaCamera.scroll_x.part.integer + 6;
+        dx         = COORD_INT(g_AreaCamera.scroll_x) + 6;
         dx -= D_801F3B34[cell_index];
         if (ABS(dx) < 0xB) {
-            dy = g_AreaCamera.scroll_y.part.integer + 6;
+            dy = COORD_INT(g_AreaCamera.scroll_y) + 6;
             dy -= D_801F3B38[cell_index];
             if (ABS(dy) < 0xB) {
                 func_801F2D44();
@@ -58,7 +58,7 @@ MATCH void func_801F2D44(void) {
     SetTransMatrix(&matrix);
 
     for (i = 0; i < 16; i++) {
-        quad = (POLY_GT4*)g_GfxPrimCursor;
+        quad = GFX_CURSOR(POLY_GT4);
         SetPolyGT4(quad);
         SetShadeTex(quad, 0);
         quad->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
@@ -109,18 +109,18 @@ MATCH void func_801F31B0(void) {
     s32     j;
     s32     value;
 
-    if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) && abs(g_AreaCamera.scroll_x.part.integer - 0x2D) < 0xB && abs(g_AreaCamera.scroll_y.part.integer - 0x23) < 0xB) {
+    if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) && abs(COORD_INT(g_AreaCamera.scroll_x) - 0x2D) < 0xB && abs(COORD_INT(g_AreaCamera.scroll_y) - 0x23) < 0xB) {
         D_1F800034[0] = -0x2980;
         D_1F800034[1] = -0x2E80;
         for (j = 0; j < 8; j++) {
             if ((j & 3) == 0) {
-                SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+                SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
                 Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (j >> 3) == 0, sizeof(DR_MODE));
             }
             for (i = 0; i < 32; i++) {
-                tile = (TILE_1*)g_GfxPrimCursor;
+                tile = GFX_CURSOR(TILE_1);
                 SetTile1(tile);
-                SetSemiTrans(tile, 1);
+                PSX_SET_SEMI_TRANSPARENT(tile);
                 value = (0x17F - ((i << 3) + (g_FrameCount & 0x7))) >> 1;
                 setRGB0(tile, value / 4, value / 4, value);
                 g_ScratchPadVectors[0].vx = D_1F800034[0] + ((u32)(rsin(j * 0x200 - 0x100) * ((i << 4) + (g_FrameCount & 0xF)) * 5) >> 16);

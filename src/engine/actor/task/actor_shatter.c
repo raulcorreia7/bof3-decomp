@@ -169,7 +169,7 @@ MATCH s32 Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness) {
     u16       size[2];
     POLY_FT4* primitive;
 
-    primitive = (POLY_FT4*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(POLY_FT4);
 
     SetPolyFT4(primitive);
     PSX_SET_SEMI_TRANSPARENT(primitive);

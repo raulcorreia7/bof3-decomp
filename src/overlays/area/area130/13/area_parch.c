@@ -70,7 +70,7 @@ MATCH void func_801F3400(s16 x, s16 y, s16 radius_x, s16 radius_y) {
     point.y = FIXED_MUL(radius_y, rsin(angle));
     i       = 0;
     do {
-        prim = (POLY_F3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_F3);
         SetPolyF3(prim);
         angle += 128;
         setXY2(prim, x, y, x + point.x, y + point.y);

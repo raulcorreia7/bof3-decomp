@@ -171,9 +171,9 @@ MATCH void Area_DragnierDrawPane(u8* data) {
 
     GFX_ADD_DITHERED_DRAW_MODE(data[0x1B], GetTPage(0, 1, 0x380, 0x100));
 
-    poly = (POLY_G3*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
     *(DVECTOR*)&poly->x0 = **(DVECTOR**)(data + 0x10);
     *(DVECTOR*)&poly->x1 = **(DVECTOR**)(data + 0x00);
     *(DVECTOR*)&poly->x2 = **(DVECTOR**)(data + 0x04);
@@ -189,9 +189,9 @@ MATCH void Area_DragnierDrawPane(u8* data) {
     poly->b1   = half_color;
     GFX_AddPrim(data[0x1B], sizeof(POLY_G3));
 
-    poly = (POLY_G3*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
     *(DVECTOR*)&poly->x0 = **(DVECTOR**)(data + 0x10);
     *(DVECTOR*)&poly->x1 = **(DVECTOR**)(data + 0x04);
     *(DVECTOR*)&poly->x2 = **(DVECTOR**)(data + 0x0C);
@@ -207,9 +207,9 @@ MATCH void Area_DragnierDrawPane(u8* data) {
     poly->b1   = half_color;
     GFX_AddPrim(data[0x1B], sizeof(POLY_G3));
 
-    poly = (POLY_G3*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
     *(DVECTOR*)&poly->x0 = **(DVECTOR**)(data + 0x10);
     *(DVECTOR*)&poly->x1 = **(DVECTOR**)(data + 0x0C);
     *(DVECTOR*)&poly->x2 = **(DVECTOR**)(data + 0x08);
@@ -225,9 +225,9 @@ MATCH void Area_DragnierDrawPane(u8* data) {
     poly->b1   = half_color;
     GFX_AddPrim(data[0x1B], sizeof(POLY_G3));
 
-    poly = (POLY_G3*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
     *(DVECTOR*)&poly->x0 = **(DVECTOR**)(data + 0x10);
     *(DVECTOR*)&poly->x1 = **(DVECTOR**)(data + 0x08);
     *(DVECTOR*)&poly->x2 = **(DVECTOR**)(data + 0x00);

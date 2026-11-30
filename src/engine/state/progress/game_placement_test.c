@@ -232,73 +232,73 @@ MATCH s32 func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range) {
 
     if (func_801C3E80(pos_x, pos_y, 1) & BYTE_MASK)
         return 1;
-    b.part.integer  = FIX_INT(pos_y);
-    a.part.integer  = FIX_INT(pos_x);
-    a.part.fraction = COORD_HALF;
-    b.part.fraction = COORD_HALF;
+    COORD_INT(b)  = FIX_INT(pos_y);
+    COORD_INT(a)  = FIX_INT(pos_x);
+    COORD_FRAC(a) = COORD_HALF;
+    COORD_FRAC(b) = COORD_HALF;
     if (BLOCKED(a.fixed, b.fixed, 4))
         return 1;
-    a.part.fraction = COORD_HALF;
-    b.part.fraction = 0;
+    COORD_FRAC(a) = COORD_HALF;
+    COORD_FRAC(b) = 0;
     if (BLOCKED(a.fixed, b.fixed, 3))
         return 1;
-    a.part.fraction = 0;
-    b.part.fraction = COORD_HALF;
+    COORD_FRAC(a) = 0;
+    COORD_FRAC(b) = COORD_HALF;
     if (BLOCKED(a.fixed, b.fixed, 5))
         return 1;
     if ((FIX_FRAC(pos_x)) == 0) {
-        a.part.integer  = FIX_INT(pos_x) - 1;
-        b.part.fraction = 0;
-        a.part.fraction = COORD_HALF;
-        b.part.integer  = FIX_INT(pos_y);
+        COORD_INT(a)  = FIX_INT(pos_x) - 1;
+        COORD_FRAC(b) = 0;
+        COORD_FRAC(a) = COORD_HALF;
+        COORD_INT(b)  = FIX_INT(pos_y);
         if (BLOCKED(a.fixed, b.fixed, 7))
             return 1;
-        b.part.integer = FIX_INT(pos_y) + 1;
+        COORD_INT(b) = FIX_INT(pos_y) + 1;
         if (BLOCKED(a.fixed, b.fixed, 7))
             return 1;
-        a.part.integer = FIX_INT(pos_x);
-        b.part.integer = FIX_INT(pos_y) + 1;
+        COORD_INT(a) = FIX_INT(pos_x);
+        COORD_INT(b) = FIX_INT(pos_y) + 1;
         if (BLOCKED(a.fixed, b.fixed, 7))
             return 1;
-        b.part.integer  = FIX_INT(pos_y);
-        a.part.fraction = 0;
-        a.part.integer  = FIX_INT(pos_x) - 1;
-        b.part.fraction = COORD_HALF;
+        COORD_INT(b)  = FIX_INT(pos_y);
+        COORD_FRAC(a) = 0;
+        COORD_INT(a)  = FIX_INT(pos_x) - 1;
+        COORD_FRAC(b) = COORD_HALF;
         if (BLOCKED(a.fixed, b.fixed, 1))
             return 1;
-        a.part.integer = FIX_INT(pos_x) + 1;
+        COORD_INT(a) = FIX_INT(pos_x) + 1;
         if (BLOCKED(a.fixed, b.fixed, 1))
             return 1;
     }
     if ((FIX_FRAC(pos_y)) == 0) {
-        b.part.integer  = FIX_INT(pos_y) - 1;
-        a.part.fraction = 0;
-        b.part.fraction = COORD_HALF;
-        a.part.integer  = FIX_INT(pos_x);
+        COORD_INT(b)  = FIX_INT(pos_y) - 1;
+        COORD_FRAC(a) = 0;
+        COORD_FRAC(b) = COORD_HALF;
+        COORD_INT(a)  = FIX_INT(pos_x);
         if (BLOCKED(a.fixed, b.fixed, 1))
             return 1;
-        a.part.integer = FIX_INT(pos_x) + 1;
+        COORD_INT(a) = FIX_INT(pos_x) + 1;
         if (BLOCKED(a.fixed, b.fixed, 1))
             return 1;
-        b.part.integer = FIX_INT(pos_y);
-        a.part.integer = FIX_INT(pos_x) + 1;
+        COORD_INT(b) = FIX_INT(pos_y);
+        COORD_INT(a) = FIX_INT(pos_x) + 1;
         if (BLOCKED(a.fixed, b.fixed, 1))
             return 1;
-        a.part.integer  = FIX_INT(pos_x);
-        b.part.fraction = 0;
-        a.part.fraction = COORD_HALF;
-        b.part.integer  = FIX_INT(pos_y) - 1;
+        COORD_INT(a)  = FIX_INT(pos_x);
+        COORD_FRAC(b) = 0;
+        COORD_FRAC(a) = COORD_HALF;
+        COORD_INT(b)  = FIX_INT(pos_y) - 1;
         if (BLOCKED(a.fixed, b.fixed, 3))
             return 1;
-        b.part.integer = FIX_INT(pos_y) + 1;
+        COORD_INT(b) = FIX_INT(pos_y) + 1;
         if (BLOCKED(a.fixed, b.fixed, 3))
             return 1;
     }
     if ((FIX_FRAC(pos_x)) == 0 && (FIX_FRAC(pos_y)) == 0) {
-        a.part.fraction = 0;
-        a.part.integer  = FIX_INT(pos_x) - 1;
-        b.part.fraction = 0;
-        b.part.integer  = FIX_INT(pos_y) - 1;
+        COORD_FRAC(a) = 0;
+        COORD_INT(a)  = FIX_INT(pos_x) - 1;
+        COORD_FRAC(b) = 0;
+        COORD_INT(b)  = FIX_INT(pos_y) - 1;
         if (BLOCKED(a.fixed | COORD_HALF, b.fixed | COORD_HALF, 0))
             return 1;
     }

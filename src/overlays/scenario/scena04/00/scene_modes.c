@@ -210,9 +210,9 @@ MATCH void func_801F75BC(u8 weight, u8 shade) {
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     ((void (*)(void))Camera_SetMatrix)();
     for (i = 0; i < 5; i++) {
-        line = (LINE_G2*)g_GfxPrimCursor;
+        line = GFX_CURSOR(LINE_G2);
         SetLineG2(line);
-        SetSemiTrans(line, 1);
+        PSX_SET_SEMI_TRANSPARENT(line);
         off      = i << 5;
         point[0] = (((KEY_WORD(off, 4) - KEY_WORD(off, 0)) * weight) >> 4) + KEY_WORD(off, 0);
         point[1] = (((KEY_WORD(off, 5) - KEY_WORD(off, 1)) * weight) >> 4) + KEY_WORD(off, 1);
@@ -378,16 +378,16 @@ MATCH void func_801F7CF0(SceneParticle* particle) {
     DVECTOR   scale;
     VECTOR    pos;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256) & HALF_MASK, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256) & HALF_MASK, 0);
     {
         Coord cell_x = {particle->pos.vx};
         Coord cell_y = {particle->pos.vy};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 1, sizeof(DR_MODE));
     }
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     screen.vx = (u32)particle->unk_20 >> 6;
     pos       = particle->pos;
     pos.vz <<= 8;

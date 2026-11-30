@@ -89,26 +89,26 @@ MATCH void BMagic_PurifyMotePlace(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (count == 0) {
-        angle                                 = (SELF(PartyMember)->param.unk_0B & 0x7) << 9;
-        angle_cell                            = &g_ScratchPad;
-        *angle_cell                           = angle;
-        SELF(PartyMember)->pos.x.fixed        = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(angle), 0xA000);
-        SELF(PartyMember)->pos.y.fixed        = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0xA000);
-        SELF(PartyMember)->pos.z.part.integer = g_BattleEffectBattler->pos.z.part.integer + 0x180;
-        SELF(PartyMember)->unk_25             = 0x1D;
-        SELF(PartyMember)->unk_26             = 0;
-        SELF(PartyMember)->unk_27             = 0xA0;
-        SELF(PartyMember)->unk_28             = 0;
-        SELF(PartyMember)->unk_5D             = 0;
-        SELF(PartyMember)->unk_5E             = 0;
-        SELF(PartyMember)->unk_5F             = 0;
-        SELF(PartyMember)->unk_5C             = 0;
-        SELF(PartyMember)->unk_2A             = 0;
-        SELF(PartyMember)->unk_29             = 4;
-        SELF(PartyMember)->unk_24             = 4;
-        work                                  = SELF(PartyMember);
-        work->unk_2B                          = 1;
-        work->unk_2C.value                    = 0;
+        angle                               = (SELF(PartyMember)->param.unk_0B & 0x7) << 9;
+        angle_cell                          = &g_ScratchPad;
+        *angle_cell                         = angle;
+        SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(angle), 0xA000);
+        SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0xA000);
+        COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x180;
+        SELF(PartyMember)->unk_25           = 0x1D;
+        SELF(PartyMember)->unk_26           = 0;
+        SELF(PartyMember)->unk_27           = 0xA0;
+        SELF(PartyMember)->unk_28           = 0;
+        SELF(PartyMember)->unk_5D           = 0;
+        SELF(PartyMember)->unk_5E           = 0;
+        SELF(PartyMember)->unk_5F           = 0;
+        SELF(PartyMember)->unk_5C           = 0;
+        SELF(PartyMember)->unk_2A           = 0;
+        SELF(PartyMember)->unk_29           = 4;
+        SELF(PartyMember)->unk_24           = 4;
+        work                                = SELF(PartyMember);
+        work->unk_2B                        = 1;
+        work->unk_2C.value                  = 0;
         Script_Select((SELF(PartyMember)->param.unk_0B / 3) & BYTE_MASK);
         SELF(PartyMember)->header.step++;
     }
@@ -132,11 +132,11 @@ MATCH void func_801EF2F4(s32 radius) {
     radius += g_FrameCount & 1;
     for (i = 0; i < 16; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), radius), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 8), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 8), radius));
@@ -156,11 +156,11 @@ MATCH void func_801EF500(s32 outer, s32 inner) {
     inner += g_FrameCount & 1;
     for (i = 0; i < 16; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), outer), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), outer),
                SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 8), outer), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 8), outer),
                SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), inner), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), inner),

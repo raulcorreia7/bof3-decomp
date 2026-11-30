@@ -68,7 +68,7 @@ MATCH void UI_ListDrawScrollbar(u8* marks, u8 thumb_top, s16 x, s16 y, u8 thumb_
     if (n != 0) {
         do {
             if (marks[(u16)i] != 0) {
-                tile = (TILE*)g_GfxPrimCursor;
+                tile = GFX_CURSOR(TILE);
                 SetTile(tile);
                 mark_y = (track_size * (u16)i) / total + 3;
                 setXY0(tile, x + 4, y + mark_y);
@@ -80,7 +80,7 @@ MATCH void UI_ListDrawScrollbar(u8* marks, u8 thumb_top, s16 x, s16 y, u8 thumb_
             i++;
         } while ((u16)i < total);
     }
-    poly = (POLY_FT4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
     top      = (u8)((track_size * thumb_top * 2 + total) / (total * 2)) + 3;
     poly->x0 = x;

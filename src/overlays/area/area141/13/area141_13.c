@@ -100,11 +100,11 @@ MATCH void func_801F3234(void) {
         SELF(Actor)->header.step++;
     }
 
-    if (abs(g_AreaCamera.scroll_x.part.integer - COORD_INT(SELF(Actor)->pos.x)) + abs(g_AreaCamera.scroll_y.part.integer - COORD_INT(SELF(Actor)->pos.y)) >= 0x15) {
+    if (abs(COORD_INT(g_AreaCamera.scroll_x) - COORD_INT(SELF(Actor)->pos.x)) + abs(COORD_INT(g_AreaCamera.scroll_y) - COORD_INT(SELF(Actor)->pos.y)) >= 0x15) {
         return;
     }
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 
     SELF(Actor)->timer += 2;
@@ -112,9 +112,9 @@ MATCH void func_801F3234(void) {
     for (i = 0; i < 16; i++) {
         shade = ~(SELF(Actor)->timer - i * 16) & 0xFF;
         for (j = 0; j < 16; j++) {
-            tile = (TILE_1*)g_GfxPrimCursor;
+            tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);
-            SetSemiTrans(tile, 1);
+            PSX_SET_SEMI_TRANSPARENT(tile);
             setRGB0(tile, shade, shade, shade);
             g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - 0x4000 + (rsin((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;
             g_ScratchPadVectors[0].vy = (SELF(Actor)->pos.y.fixed >> 9) - 0x4000 + (rcos((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;

@@ -89,7 +89,7 @@ MATCH void Game_FishingEnd(void) {
     rect.x = 0;
     rect.h = 120;
     rect.y = (g_GfxBufferIndex * SCREEN_HEIGHT) + 80;
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 0x340, 0x100);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 0x340, 0x100);
     GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(DR_MOVE));
     Fishing_RunFrame();
     g_EncounterSteps = 0;
@@ -124,7 +124,7 @@ MATCH void Game_FishingReturn(void) {
         Fishing_RunSceneFrame();
         SYS_ThreadWait(1);
     }
-    Game_RequestAreaChange(*(u16*)&g_GameLastAreaId, *(u32*)&g_GameLastX, *(u32*)&g_GameLastY, FACING_DOWN_RIGHT);
+    Game_RequestAreaChange(LOHU(g_GameLastAreaId), LOWU(g_GameLastX), LOWU(g_GameLastY), FACING_DOWN_RIGHT);
     selection = g_SndBGMId;
     if (selection != GAME_NONE && g_GamePrevSelection != selection) {
         SND_SeqStop(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence);

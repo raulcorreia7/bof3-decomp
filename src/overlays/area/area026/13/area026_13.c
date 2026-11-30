@@ -105,9 +105,9 @@ MATCH void func_801F2E04(s32* center, s32 radius, u16 angle, s32 offset_x, s32 o
 
     i = 0;
     do {
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 256) & HALF_MASK, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 256) & HALF_MASK, 0);
         Area_CellAddPrim(center[0] + offset_x, center[1] + offset_y, 0, 0x18);
-        packet = (POLY_F3*)g_GfxPrimCursor;
+        packet = GFX_CURSOR(POLY_F3);
         SetPolyF3(packet);
         PSX_SET_SEMI_TRANSPARENT(packet);
         setXY2(packet, (u16)screen0.vx, (u16)screen0.vy, (u16)screen1.vx, (u16)screen1.vy);

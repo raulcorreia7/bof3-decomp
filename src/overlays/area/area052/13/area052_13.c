@@ -53,9 +53,9 @@ MATCH void func_801F2EC8(AreaEffectRow* row) {
     POLY_FT4* primitive;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256));
-    primitive = (POLY_FT4*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(primitive);
-    SetSemiTrans(primitive, 1);
+    PSX_SET_SEMI_TRANSPARENT(primitive);
 
     screen.vx = row->unk_10 >> 6;
     /* The row's four leading words are the projection input; retail copies them whole, and no

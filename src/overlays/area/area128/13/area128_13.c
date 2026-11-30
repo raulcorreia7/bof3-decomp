@@ -12,9 +12,9 @@ MATCH void func_801F2C04(void) {
     g_AreaSceneMode = 1;
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5);
     for (quad = 0; quad < AREA128_GLOW_QUAD_COUNT; quad++) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         for (i = 0; i < 2; i++) {
             g_ScratchPadVectors[i].vx = D_801F32E0[D_801F334C[quad] + i].pos.x;
             g_ScratchPadVectors[i].vy = D_801F32E0[D_801F334C[quad] + i].pos.y;

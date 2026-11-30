@@ -168,7 +168,7 @@ MATCH void func_801F2D3C(void) {
         }
     } while (i < 32u);
 
-    prim = (TILE_1*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(TILE_1);
     SetTile1(prim);
     SetSemiTrans(prim, 0);
     setXY0(prim, D_801F3E00->screen.x, D_801F3E00->screen.y);

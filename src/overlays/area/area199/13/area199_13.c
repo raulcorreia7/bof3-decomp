@@ -104,16 +104,16 @@ MATCH void func_801F2E80(s32 y_offset) {
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) == 0) {
         return;
     }
-    window          = (RECT*)g_GfxPrimCursor;
+    window          = GFX_CURSOR(RECT);
     g_GfxPrimCursor = (u8*)(window + 1);
     window->x       = 0x10;
     window->y       = 0;
     window->h       = 0x10;
     window->w       = 0x10;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256), window);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256), window);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 1);
     setXY4(prim, 0, 0, 0x100, 0, 0, 0x100, 0x100, 0x100);
@@ -122,7 +122,7 @@ MATCH void func_801F2E80(s32 y_offset) {
     prim->clut  = getClut(0, 487);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 1);
     setXY4(prim, 0x100, 0, 0x140, 0, 0x100, 0x100, 0x140, 0x100);
@@ -131,17 +131,17 @@ MATCH void func_801F2E80(s32 y_offset) {
     prim->clut  = getClut(0, 487);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
 
-    window          = (RECT*)g_GfxPrimCursor;
+    window          = GFX_CURSOR(RECT);
     g_GfxPrimCursor = (u8*)(window + 1);
     window->x       = 0;
     window->y       = 0;
     window->h       = 0x100;
     window->w       = 0x100;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256), window);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256), window);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
     for (i = 0; i < 8; i++) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 1);
         setXY4(prim, D_801F44D4[i].x, D_801F44D4[i].y + y_offset, D_801F44D4[i].x + D_801F44D4[i].w, D_801F44D4[i].y + y_offset, D_801F44D4[i].x, D_801F44D4[i].y + y_offset + D_801F44D4[i].h,
@@ -180,7 +180,7 @@ MATCH void func_801F3398(void) {
             if (quad == NULL) {
                 continue;
             }
-            prim = (POLY_FT4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(prim);
             SetShadeTex(prim, 1);
             LOWU(prim->x0) = LOWU(quad->x0);
@@ -194,7 +194,7 @@ MATCH void func_801F3398(void) {
             if (below == NULL) {
                 continue;
             }
-            prim = (POLY_FT4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(prim);
             SetShadeTex(prim, 1);
             LOWU(prim->x0) = LOWU(below->x0);
@@ -248,9 +248,9 @@ MATCH void func_801F3AB0(s32 x, s32 y, s32 radius, s32 shade) {
 
     i = 0;
     do {
-        quad = (POLY_G4*)g_GfxPrimCursor;
+        quad = GFX_CURSOR(POLY_G4);
         SetPolyG4(quad);
-        SetSemiTrans(quad, 1);
+        PSX_SET_SEMI_TRANSPARENT(quad);
         setXY4(quad, x + rsin(i * 64) * (radius + 2) / ONE, y + rcos(i * 64) * (radius + 2) / ONE, x + rsin((i + 1) * 64) * (radius + 2) / ONE, y + rcos((i + 1) * 64) * (radius + 2) / ONE,
                x + rsin(i * 64) * radius / ONE, y + rcos(i * 64) * radius / ONE, x + rsin((i + 1) * 64) * radius / ONE, y + rcos((i + 1) * 64) * radius / ONE);
         setRGB0(quad, 0, 0, 0);
@@ -259,9 +259,9 @@ MATCH void func_801F3AB0(s32 x, s32 y, s32 radius, s32 shade) {
         setRGB3(quad, shade, shade, shade);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_G4));
 
-        quad = (POLY_G4*)g_GfxPrimCursor;
+        quad = GFX_CURSOR(POLY_G4);
         SetPolyG4(quad);
-        SetSemiTrans(quad, 1);
+        PSX_SET_SEMI_TRANSPARENT(quad);
         setXY4(quad, x + rsin(i * 64) * radius / ONE, y + rcos(i * 64) * radius / ONE, x + rsin((i + 1) * 64) * radius / ONE, y + rcos((i + 1) * 64) * radius / ONE,
                x + rsin(i * 64) * (radius - 8) / ONE, y + rcos(i * 64) * (radius - 8) / ONE, x + rsin((i + 1) * 64) * (radius - 8) / ONE, y + rcos((i + 1) * 64) * (radius - 8) / ONE);
         setRGB0(quad, shade, shade, shade);
@@ -279,9 +279,9 @@ MATCH void func_801F3EA0(s32 x, s32 y, s32 radius, u8 shade) {
 
     i = 0;
     do {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY3(prim, x, y, x + rsin(i << 6) * radius / ONE, y + rcos(i << 6) * radius / ONE, x + rsin((i + 1) << 6) * radius / ONE, y + rcos((i + 1) << 6) * radius / ONE);
         setRGB0(prim, shade, shade, shade);
         setRGB1(prim, 0, 0, 0);
@@ -312,19 +312,19 @@ MATCH void func_801F400C(void) {
     size[1] = (SELF(Actor)->header.step * 2) & 0x3F;
 
     for (i = 0; i < 2; i++) {
-        window          = (RECT*)g_GfxPrimCursor;
+        window          = GFX_CURSOR(RECT);
         g_GfxPrimCursor = (u8*)(window + 1);
         window->x       = 0;
         window->y       = 0;
         window->h       = 0x40;
         window->w       = 0x40;
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(DR_MODE));
 
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY4(prim, -size[i], size[i] - 0x20, -size[i] + 0x100, size[i] - 0x20, -size[i], size[i] + 0xE0, -size[i] + 0x100, size[i] + 0xE0);
         setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
         setRGB0(prim, shade[i], shade[i], shade[i]);
@@ -332,10 +332,10 @@ MATCH void func_801F400C(void) {
         prim->clut  = getClut(0, 483);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
 
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY4(prim, 0x100 - size[i], size[i] - 0x20, 0x200 - size[i], size[i] - 0x20, 0x100 - size[i], size[i] + 0xE0, 0x200 - size[i], size[i] + 0xE0);
         setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
         setRGB0(prim, shade[i], shade[i], shade[i]);
@@ -343,13 +343,13 @@ MATCH void func_801F400C(void) {
         prim->clut  = getClut(0, 483);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
 
-        window          = (RECT*)g_GfxPrimCursor;
+        window          = GFX_CURSOR(RECT);
         g_GfxPrimCursor = (u8*)(window + 1);
         window->x       = 0;
         window->y       = 0;
         window->h       = 0x100;
         window->w       = 0x100;
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(DR_MODE));
     }
     SELF(Actor)->header.step += 4;

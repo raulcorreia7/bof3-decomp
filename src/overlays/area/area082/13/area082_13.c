@@ -141,9 +141,9 @@ MATCH void func_801F2F50(Vec3S32* pos, s16 radius_a, s16 radius_b, u16 angle_b, 
     angle = 0;
     i     = 0;
     do {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, screen.vx, screen.vy);
         rot.vx   = FIXED_MUL(scale.vx, rcos(angle));
         rot.vy   = FIXED_MUL(scale.vy, rsin(angle));
@@ -285,7 +285,7 @@ MATCH void Area_AngelTowerSparkDraw(void) {
         point[2] = SELF(Actor)->pos.z.fixed + TO_COORD(SELF(Actor)->screen_y);
         Camera_ProjectPoint(point, &outer);
 
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
         prim = GFX_BeginPolyG4(1);
         setXY4(prim, last_inner.vx, last_inner.vy, last_outer.vx, last_outer.vy, inner.vx, inner.vy, outer.vx, outer.vy);
@@ -299,7 +299,7 @@ MATCH void Area_AngelTowerSparkDraw(void) {
         setRGB2(prim, shade, shade, shade);
         setRGB3(prim, shade, shade, shade);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(POLY_G4));
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
     }
 }
@@ -568,7 +568,7 @@ MATCH void Area_AngelTowerSpinDrawImage(void) {
     i    = 0;
     quad = g_ScratchPadVectors;
     do {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
 
@@ -637,9 +637,9 @@ MATCH void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 height) 
         j    = 0;
         side = -1;
         do {
-            prim = (POLY_G4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (long*)&prim->x0, (long*)&prim->x1, (long*)D_1F800034, &depth, &flag);
             setRGB0(prim, 0xC8, 0xB4, 0x0A);
             setRGB1(prim, 0xC8, 0xB4, 0x0A);
@@ -881,7 +881,7 @@ MATCH void Area_DrawGradientWait_801F527C(void) {
 
 /* func_801F52D8 */
 MATCH void Area_AngelTowerSkyWhiteOut(void) {
-    POLY_F4* poly = (POLY_F4*)g_GfxPrimCursor;
+    POLY_F4* poly = GFX_CURSOR(POLY_F4);
 
     SetPolyF4(poly);
     setXY4(poly, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -932,7 +932,7 @@ MATCH void Area_DrawGradient(s32 colors) {
 
     texturePage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_FIELD_SCENE, texturePage);
-    polygon = (POLY_G4*)g_GfxPrimCursor;
+    polygon = GFX_CURSOR(POLY_G4);
     SetPolyG4(polygon);
     topRed      = (packedColors & 31) << 3;
     topGreen    = (packedColors >> 2) & 0xF8;
