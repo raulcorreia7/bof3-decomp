@@ -294,9 +294,9 @@ MATCH void BMagic_RagnarokDrawDisc(void) {
         prim = GFX_BeginPolyG3(1);
         GFX_STEP_TRIANGLE_FAN(i << 6, g_ScratchPad.cells.halves[0]);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-        setRGB0(prim, LOHU(g_ScratchPad.cells.halves[2]), LOHU(g_ScratchPad.cells.halves[2]), LOHU(g_ScratchPad.cells.halves[2]));
-        setRGB1(prim, LOHU(g_ScratchPad.cells.halves[2]), LOHU(g_ScratchPad.cells.halves[2]), LOHU(g_ScratchPad.cells.halves[2]));
-        setRGB2(prim, LOHU(g_ScratchPad.cells.halves[2]), LOHU(g_ScratchPad.cells.halves[2]), LOHU(g_ScratchPad.cells.halves[2]));
+        setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
+        setRGB1(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
+        setRGB2(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G3));
     }
 }
@@ -374,7 +374,7 @@ MATCH void BMagic_RagnarokDrawSpark(void) {
     /* FAKE: a volatile store keeps the clut write ahead of the texture-point stores; the plain setClut sinks it below them. */
     *FAKE_VOLATILE_PTR(u16, &prim->clut) = GetClut(0, 482);
     setUVWH(prim, 0, 128, 32, 32);
-    setRGB0(prim, LOHU(g_ScratchPad.cells.halves[2]), LOHU(g_ScratchPad.cells.halves[2]), LOHU(g_ScratchPad.cells.halves[2]));
+    setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
                   &flag);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));

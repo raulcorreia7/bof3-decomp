@@ -310,24 +310,24 @@ MATCH void func_801F7AC8(void) {
 MATCH void func_801F7B00(void) {
     /* FAKE: unused frame, 16 bytes; `particle` and `shade` also stay uninitialized when the frame count skips the spawn, as in retail. */
     FAKE_STACK_PADS(u8, 16);
-    u8* particle;
-    s32 shade;
-    s32 height;
+    SceneParticle* particle;
+    s32            shade;
+    s32            height;
 
     if ((g_FrameCount & 0x7) == 0) {
         particle = func_801F7FF8();
         shade    = 0x80;
         if (particle != NULL) {
-            FIELD(s32, particle, 0x00) = D_80146954;
-            FIELD(s32, particle, 0x04) = g_Actors[1].pos.y.fixed;
-            height                     = g_Actors[1].pos.z.fixed;
-            FIELD(s32, particle, 0x10) = 0;
-            FIELD(s32, particle, 0x14) = 0;
-            FIELD(s32, particle, 0x18) = 0;
-            FIELD(s8, particle, 0x24)  = shade;
-            FIELD(s32, particle, 0x20) = 0x800;
-            FIELD(s8, particle, 0x25)  = shade;
-            FIELD(s32, particle, 0x08) = height >> 8;
+            particle->pos.vx      = D_80146954;
+            particle->pos.vy      = g_Actors[1].pos.y.fixed;
+            height                = g_Actors[1].pos.z.fixed;
+            particle->velocity.vx = 0;
+            particle->velocity.vy = 0;
+            particle->velocity.vz = 0;
+            particle->unk_24      = shade;
+            particle->unk_20      = 0x800;
+            particle->life        = shade;
+            particle->pos.vz      = height >> 8;
         }
     }
     func_801F7EC0(shade, particle);
@@ -337,26 +337,26 @@ MATCH void func_801F7B00(void) {
 }
 
 MATCH void func_801F7BC0(void) {
-    u8*  particle;
-    u8   i;
-    s32  angle;
-    s32* spot;
+    SceneParticle* particle;
+    u8             i;
+    s32            angle;
+    s32*           spot;
 
     i    = 0;
     spot = &D_80146954;
     for (; i < 16; i++) {
         particle = func_801F7FF8();
         if (particle != NULL) {
-            FIELD(s32, particle, 0x00) = spot[0];
-            angle                      = i << 8;
-            FIELD(s32, particle, 0x04) = spot[1];
-            FIELD(s32, particle, 0x08) = spot[2] >> 8;
-            FIELD(s32, particle, 0x10) = rsin(angle) >> 2;
-            FIELD(s32, particle, 0x14) = rcos(angle) >> 2;
-            FIELD(s32, particle, 0x18) = 0;
-            FIELD(s8, particle, 0x24)  = 0x40;
-            FIELD(s32, particle, 0x20) = 0x800;
-            FIELD(s8, particle, 0x25)  = 0x40;
+            particle->pos.vx      = spot[0];
+            angle                 = i << 8;
+            particle->pos.vy      = spot[1];
+            particle->pos.vz      = spot[2] >> 8;
+            particle->velocity.vx = rsin(angle) >> 2;
+            particle->velocity.vy = rcos(angle) >> 2;
+            particle->velocity.vz = 0;
+            particle->unk_24      = 0x40;
+            particle->unk_20      = 0x800;
+            particle->life        = 0x40;
         }
     }
     func_801F7EC0();

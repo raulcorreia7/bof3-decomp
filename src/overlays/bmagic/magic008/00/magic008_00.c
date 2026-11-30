@@ -319,7 +319,7 @@ MATCH void BMagic_SkillStrikeSpawnFollowUp(void) {
 
 /* func_801F0230 */
 MATCH u32 BMagic_SkillStrikeFollowUp(void) {
-    return LOHU(g_Battle.action_id) == ABILITY_MIND_FLAY ? BMAGIC_SKILL_STRIKE_FOLLOW_UP_MIND_FLAY : BMAGIC_SKILL_STRIKE_FOLLOW_UP_NONE;
+    return g_Battle.action_id == ABILITY_MIND_FLAY ? BMAGIC_SKILL_STRIKE_FOLLOW_UP_MIND_FLAY : BMAGIC_SKILL_STRIKE_FOLLOW_UP_NONE;
 }
 
 /* func_801F0250 */

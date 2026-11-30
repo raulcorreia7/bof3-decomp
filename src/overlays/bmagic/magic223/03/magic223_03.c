@@ -154,7 +154,7 @@ MATCH void BMagic_TempestGustLaunch(void) {
         SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(*angle_cell), 72);
         SELF(PartyMember)->screen_y.value += FIXED_MUL(rcos(*angle_cell), 72);
         SELF(PartyMember)->unk_14 = D_801EFC50[SELF(PartyMember)->facing];
-        if (LOHU(g_Battle.action_id) == ABILITY_TEMPEST) {
+        if (g_Battle.action_id == ABILITY_TEMPEST) {
             SELF(PartyMember)->param.unk_0B = 0;
         } else {
             SELF(PartyMember)->param.unk_0B = 0x10;

@@ -296,7 +296,7 @@ MATCH void BMagic_SilenceOrbitWait(void) {
 
     active = BATTLE_ACTIVE_WORK;
     if (active->param.unk_0B == 130) {
-        work              = SP_REF(PartyMember*, 0x44u);
+        work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;
     }
 }

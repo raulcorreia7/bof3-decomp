@@ -162,12 +162,12 @@ MATCH void Scene_Scenario15RedGradientRun(void) {
 
 /* func_801D10E8 */
 MATCH void Scene_Scenario15RedGradientStart(void) {
-    u8* work;
+    Actor* work;
 
-    work    = SELF(u8);
-    work[9] = 0x10;
-    work    = SELF(u8);
-    work[1]++;
+    work        = SELF(Actor);
+    work->timer = 0x10;
+    work        = SELF(Actor);
+    work->header.mode++;
 }
 
 /* func_801D1118 */

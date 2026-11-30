@@ -233,7 +233,7 @@ MATCH void Scene_WyndiaCastleBasementPart1BeginAtStep1(void) {
 }
 
 MATCH void func_801FC748(void) {
-    *SP_REF(s8*, 0x44) = 0;
+    *SELF(s8) = 0;
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 0xD;
     g_ScenarioState.step     = 5;
@@ -292,7 +292,7 @@ MATCH void Scene_WyndiaCastleBasementPart2BeginAtStep40(void) {
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
 /* func_801FC91C */
 MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
-    if (LOHU(g_GameAreaId) == AREA_ID_WYNDIA_LOWER) {
+    if (g_GameAreaId == AREA_ID_WYNDIA_LOWER) {
         if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x38) && (u32)(x - TO_COORD(32)) <= TO_COORD_HALF(3) && (u32)(y - TO_COORD(65)) <= COORD_HALF) {
             Game_SetScriptActive();
             g_ScriptVars[0]          = 0;
@@ -304,7 +304,7 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_WYNDIA_CASTLE) {
+    if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE) {
         if ((x == TO_COORD(49) || x == TO_COORD_HALF(49)) && (u32)(y - TO_COORD(39)) <= TO_COORD_HALF(2)) {
             Game_SetScriptActive();
             g_ScenarioState.step     = 0x1E;
@@ -313,7 +313,7 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_WYNDIA_CASTLE_BASEMENT) {
+    if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE_BASEMENT) {
         if (SYS_TestFlag(g_SceneFlags, 0x38) && !SYS_TestFlag(g_SceneFlags, 0x23)) {
             if ((x == TO_COORD(64) || x <= TO_COORD_HALF(64)) && (u32)(y - TO_COORD(39)) <= TO_COORD_HALF(1)) {
                 Game_SetScriptActive();
@@ -338,7 +338,7 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             }
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_RHAPALA_CHECKPOINT) {
+    if (g_GameAreaId == AREA_ID_RHAPALA_CHECKPOINT) {
         if (SYS_TestFlag(g_SceneFlags, 0x23) && !SYS_TestFlag(g_SceneFlags, 0x24) && (u32)(x - TO_COORD(15)) <= TO_COORD_HALF(1) && (y == TO_COORD(34) || y == TO_COORD_HALF(34))) {
             Game_SetScriptActive();
             g_ScriptVars[0]          = 1;
@@ -350,7 +350,7 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_PLANT) {
+    if (g_GameAreaId == AREA_ID_PLANT) {
         if (!SYS_TestFlag(g_SceneFlags, 2)) {
             if ((u32)(x - TO_COORD_HALF(38)) <= TO_COORD(5) && (u32)(y - TO_COORD(43)) <= TO_COORD_HALF(4)) {
                 SYS_SetFlag(g_SceneFlags, 0x25);
@@ -382,7 +382,7 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_DURANDAL) {
+    if (g_GameAreaId == AREA_ID_DURANDAL) {
         if (SYS_TestFlag(g_SceneFlags, 0x3A)) {
             if (!SYS_TestFlag(g_SceneFlags, 0x22)) {
                 if ((u32)(x - TO_COORD(71)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(9)) <= TO_COORD_HALF(1)) {
@@ -407,7 +407,7 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             }
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_HIDDEN_FACTORY_HUGE_SLUG) {
+    if (g_GameAreaId == AREA_ID_HIDDEN_FACTORY_HUGE_SLUG) {
         if (SYS_TestFlag(g_SceneFlags, 0x3D) && !SYS_TestFlag(g_SceneFlags, 0x15) && (u32)(x - TO_COORD(66)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(60)) <= TO_COORD_HALF(2)) {
             SYS_SetFlag(g_SceneFlags, 0x15);
             Game_SetScriptActive();
@@ -445,7 +445,7 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_ANGEL_TOWER_OUTSIDE && g_GameCellType == 0) {
+    if (g_GameAreaId == AREA_ID_ANGEL_TOWER_OUTSIDE && g_GameCellType == 0) {
         if (SYS_TestFlag(g_SceneFlags, 0x20) && !SYS_TestFlag(g_SceneFlags, 0x21) && (u32)(FIX_INT(y) - 0x40) < 5 && (u32)(FIX_INT(x) - 0x22) < 4) {
             SYS_SetFlag(g_SceneFlags, 0x21);
             Game_SetScriptActive();

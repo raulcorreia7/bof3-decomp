@@ -53,7 +53,7 @@ MATCH void func_801F7554(void) {
     Actor*        actor;
     u8            slot;
 
-    if ((SP_REF(Actor*, 0x44)->vel.x & 0xF) == 0) {
+    if ((SELF(Actor)->vel.x & 0xF) == 0) {
         slot = Actor_FindFreeSpawned();
         if (slot != GAME_NONE) {
             spawned               = &g_SpawnedActors[slot];

@@ -1,0 +1,921 @@
+/* The area cell palette, tile to quad, quad find, add and tint. */
+#include "engine/slus/slus.h"
+#include <inline_c.h>
+
+/* Probes the bundle cell grid. */
+MATCH s32 Area_CellSetPalette(s32 x, s32 y) {
+    s16  dx;
+    s16  dy;
+    s32  row;
+    s32  col;
+    s32  one;
+    s32  next;
+    u16  cell;
+    u8*  map;
+    u8*  entry;
+    u8*  end;
+    s32  word;
+    s32  command;
+    s32  value;
+    s32  changed;
+    s32* object;
+    dx      = x - g_AreaMap.tile_origin_x;
+    dy      = y - g_AreaMap.tile_origin_y;
+    changed = 0;
+    row     = dx + dy;
+    if (((u32)row) >= AREA_CELL_GRID_ROWS) {
+        return 0;
+    }
+    next = row + 1;
+    row  = g_AreaMap.grid_row + next;
+    row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : (row);
+    col  = dx - dy;
+    one  = 1;
+    if (((u32)col) >= AREA_CELL_GRID_ROWS) {
+        return 0;
+    }
+    col  = g_AreaMap.grid_column + ((col / 2) + one);
+    col  = (col >= AREA_CELL_GRID_COLS) ? (col - AREA_CELL_GRID_COLS) : (col);
+    cell = g_AreaCellGrid[row][col];
+    if (cell == 0) {
+        return 0;
+    }
+    map   = (u8*)MAP_BUNDLE_BASE;
+    entry = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (s32)(map + cell * 4));
+    end   = entry + (((*((u16*)(entry - 2))) * 4) - 4);
+    if (entry != end) {
+        do {
+            word = *((s32*)entry);
+            if ((word & 0xFF000000) == 0x23000000) {
+                command        = (word & 0xFFFFFF) | 0x24000000;
+                *((s32*)entry) = command;
+                /* kept: the folded constant address keeps retail's own base load; the member form shares the register of map. */
+                object         = (s32*)((*MEM_PTR(u16, (MAP_BUNDLE_BASE + 0x28)) * 4) + MAP_BUNDLE_BASE + (command & HALF_MASK) * 4);
+                value          = *object;
+                if ((value & 0xF001) == 0x8000) {
+                    *object = value | 0x1;
+                    changed = 1;
+                }
+            }
+            entry += entry[2] * 4;
+        } while (entry != end);
+    }
+    return changed;
+}
+
+/* Probes the bundle cell grid. */
+MATCH u8 Area_CellClearPalette(s32 x, s32 y) {
+    u8*  map;
+    u8*  entry;
+    u8*  end;
+    s16  dx;
+    s16  dy;
+    s32  row;
+    s32  col;
+    s32  next;
+    s32  one;
+    s32  word;
+    s32  command;
+    s32  value;
+    s32  changed;
+    s32* object;
+    u16  cell;
+
+    dx      = (x - g_AreaMap.tile_origin_x);
+    dy      = (y - g_AreaMap.tile_origin_y);
+    changed = 0;
+    row     = dx + dy;
+    if ((u32)row >= AREA_CELL_GRID_ROWS) {
+        return 0;
+    }
+    next = row + 1;
+    row  = g_AreaMap.grid_row + next;
+    row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
+    col  = dx - dy;
+    one  = 1;
+    if ((u32)col >= AREA_CELL_GRID_ROWS) {
+        return 0;
+    }
+    col  = g_AreaMap.grid_column + (col / 2 + one);
+    col  = (col >= AREA_CELL_GRID_COLS) ? (col - AREA_CELL_GRID_COLS) : col;
+    cell = g_AreaCellGrid[row][col];
+    if (cell == 0) {
+        return 0;
+    }
+    map   = (u8*)MAP_BUNDLE_BASE;
+    entry = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (s32)(map + cell * 4));
+    end   = entry + (*(u16*)(entry - 2) * 4 - 4);
+    if (entry != end) {
+        do {
+            word = *(s32*)entry;
+            if ((word & 0xFF000000) == 0x23000000) {
+                command      = (word & 0xFFFFFF) | 0x24000000;
+                *(s32*)entry = command;
+                /* kept: the folded constant address keeps retail's own base load; the member form shares the register of map. */
+                object       = (s32*)((*MEM_PTR(u16, (MAP_BUNDLE_BASE + 0x28)) * 4) + MAP_BUNDLE_BASE + (command & HALF_MASK) * 4);
+                value        = *object;
+                if ((value & 0xF001) == 0x8001) {
+                    *object = value & (~1);
+                    changed = 1;
+                }
+            }
+            entry += entry[2] * 4;
+        } while (entry != end);
+    }
+    return changed;
+}
+
+/* Clears the cell byte in the map's byte-code table, maps the cell through the grid table g_AreaCellGrid, then walks the cell's primitive list and rewrites the render code of every quad command to 0x30. */
+MATCH void Area_CellClear(s32 x, s32 y) {
+    AreaMapBundle* map;
+    u8*            prim;
+    u8*            end;
+    s16            dx;
+    s16            dy;
+    s32            row;
+    s32            col;
+    s32            next;
+    s32            one;
+    u16            cell;
+
+    map                                                         = AREA_MAP_BUNDLE;
+    *(u8*)((u8*)g_AreaCellCodes + (s16)y * map->width + (s16)x) = 0;
+    dx                                                          = (x - ((u16)g_AreaMap.tile_origin_x - 1));
+    dy                                                          = (y - g_AreaMap.tile_origin_y);
+    row                                                         = dx + dy;
+    if ((u32)row >= AREA_CELL_GRID_ROWS)
+        return;
+    next = row + 1;
+    row  = g_AreaMap.grid_row + next;
+    row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
+    col  = dx - dy;
+    if ((u32)col >= AREA_CELL_GRID_ROWS)
+        return;
+    one  = 1;
+    col  = g_AreaMap.grid_column + (col / 2 + one);
+    col  = (col >= AREA_CELL_GRID_COLS) ? (col - AREA_CELL_GRID_COLS) : col;
+    cell = g_AreaCellGrid[row][col];
+    if (cell != 0) {
+        prim = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (s32)((u8*)map + cell * 4));
+        end  = prim + (*(u16*)(prim - 2) * 4 - 4);
+        while (prim != end) {
+            if ((*(u32*)prim & 0xFF000000) == 0x03000000 || (*(u32*)prim & 0xFF000000) == 0x09000000 || (*(u32*)prim & 0xFF000000) == 0x27000000) {
+                *(u32*)prim = (*(u32*)prim & 0xFFFFFF) | 0x30000000;
+            }
+            prim += *(u8*)(prim + 2) * 4;
+        }
+    }
+}
+
+/* Retail keeps four of them eight bytes apart at sp+0x18, one cell above the array it declares. */
+typedef union AreaTileCorner {
+    s32 word;
+
+    struct {
+        u16 u;
+        u16 v;
+    } at;
+
+    RECT rect;
+} AreaTileCorner;
+
+/* Each tile table entry is one word: u in its signed top byte, then v, then the width and height (table A) or the far corner (table B). */
+
+/* func_80155560 */
+MATCH s32 Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode) {
+    AreaTileCorner uv[5];
+    s32*           rect;
+    AreaMapBundle* bundle;
+    POLY_FT4*      poly;
+    s32            flag;
+    s32            sel;
+    s32            pal;
+    s32            clut;
+    s32            tpage;
+    s32            swap;
+    s32            i;
+    s32            u;
+    s32            v;
+    s32            lum;
+
+    flag = !((s32)part_word >> 31);
+    sel  = ((s32)part_word >> 28) & 3;
+    if (part_word & 0xF00) {
+        if (part_word & 0x800) {
+            bundle     = AREA_MAP_BUNDLE;
+            rect       = (s32*)(bundle->tile_offsets[sel][1] * 4 + ((part_word & 0x7FF) * 8 + (u32)bundle));
+            uv[1].at.u = *rect >> 24;
+            uv[1].at.v = (*rect >> 16) & 0xFF;
+            uv[2].at.u = (*rect >> 8) & 0xFF;
+            uv[2].at.v = *rect & 0xFF;
+            rect++;
+            uv[3].at.u = *rect >> 24;
+            uv[3].at.v = (*rect >> 16) & 0xFF;
+            uv[4].at.u = (*rect >> 8) & 0xFF;
+            uv[4].at.v = *rect & 0xFF;
+        } else {
+            bundle     = AREA_MAP_BUNDLE;
+            rect       = (s32*)(bundle->tile_offsets[sel][0] * 4 + ((part_word & 0xFF) * 4 + (u32)bundle));
+            uv[1].at.u = uv[3].at.u = *rect >> 24;
+            uv[1].at.v = uv[2].at.v = (*rect >> 16) & 0xFF;
+            uv[2].at.u = uv[4].at.u = uv[1].at.u + ((*rect >> 8) & 0xFF);
+            uv[3].at.v = uv[4].at.v = uv[1].at.v + (*rect & 0xFF);
+        }
+    } else {
+        u          = (part_word & 0xF) << 4;
+        v          = part_word & 0xF0;
+        uv[1].at.u = uv[3].at.u = u;
+        uv[1].at.v = uv[2].at.v = v;
+        uv[2].at.u = uv[4].at.u = u | 0xF;
+        uv[3].at.v = uv[4].at.v = v | 0xF;
+    }
+    if (part_word & 0x40000) {
+        swap       = uv[1].word;
+        uv[1].word = uv[3].word;
+        uv[3].word = uv[4].word;
+        uv[4].word = uv[2].word;
+        uv[2].word = swap;
+    }
+    if (part_word & 0x10000) {
+        swap       = uv[1].word;
+        uv[1].word = uv[2].word;
+        uv[2].word = swap;
+        swap       = uv[3].word;
+        uv[3].word = uv[4].word;
+        uv[4].word = swap;
+    }
+    if (part_word & 0x20000) {
+        swap       = uv[1].word;
+        uv[1].word = uv[3].word;
+        uv[3].word = swap;
+        swap       = uv[2].word;
+        uv[2].word = uv[4].word;
+        uv[4].word = swap;
+    }
+    pal  = ((s32)part_word >> 24) & 0xF;
+    clut = (pal * flag + 0x1E3) << 6;
+    lum  = ((s32)part_word >> 16) & 0xF8;
+    if (!flag) {
+        clut |= pal;
+    }
+    tpage = getTPage(flag, (s32)part_word >> 12, (sel << 7) + SCREEN_WIDTH, 256);
+    for (i = 0; i < mode; i++) {
+        poly = &prim[i];
+        SetSemiTrans(poly, ((s32)part_word >> 15) & 1);
+        poly->r0 = poly->g0 = poly->b0 = lum;
+        poly->clut                     = clut;
+        poly->tpage                    = tpage;
+        setUV4(poly, uv[1].at.u, uv[1].at.v, uv[2].at.u, uv[2].at.v, uv[3].at.u, uv[3].at.v, uv[4].at.u, uv[4].at.v);
+    }
+}
+
+/* Probes the bundle cell grid. */
+
+MATCH s32 Area_CellGetId(s32 x, s32 y) {
+    s32 dx;
+    s32 dy;
+    s32 row;
+    s32 col;
+    s32 one; /* FAKE: the addend must live in its own local; inlining the 1 measures 97.87. */
+    s32 next;
+
+    dx  = x - g_AreaMap.tile_origin_x;
+    dy  = y - g_AreaMap.tile_origin_y;
+    row = dx + dy;
+    if ((u32)row >= AREA_CELL_GRID_ROWS) {
+        return 0;
+    }
+    next = row + 1;
+    row  = g_AreaMap.grid_row + next;
+    row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
+    col  = dx - dy;
+    one  = 1;
+    if ((u32)col >= AREA_CELL_GRID_ROWS) {
+        return 0;
+    }
+    col = g_AreaMap.grid_column + (col / 2 + one);
+    col = (col >= AREA_CELL_GRID_COLS) ? (col - AREA_CELL_GRID_COLS) : col;
+    return g_AreaCells[row][col].prim_slot & AREA_CELL_PRIM_MASK;
+}
+
+/* Maps the screen cell (column, row) through the cell lookup and returns the pool record for the current display buffer (g_GfxBufferIndex). */
+MATCH POLY_FT4* Area_CellFindQuad(s32 column, s32 row) {
+    POLY_FT4* primitive;
+    s32       index;
+
+    index = Area_CellGetId(column, row);
+    if (index == 0) {
+        primitive = 0;
+    } else {
+        primitive = &g_AreaCellPrims[index][g_GfxBufferIndex];
+    }
+    return primitive;
+}
+
+/* Claims a packet slot for the map cell at the packed (x, y) position: an in-range slot under the buffer's packet limit takes a 0x30-byte record whose tag address becomes the cursor. */
+MATCH void Area_CellAddPrim(s32 x, s32 y, s32 depth, s32 size) {
+    u8* cursor;
+    u8* next;
+    u8* packet;
+    u32 offset;
+    u32 limit;
+    s32 index;
+    s32 value;
+    s32 cell;
+    s32 seed;
+    s32 count;
+    s32 addend;
+
+    index = FIX_INT(x) - g_AreaMap.tile_origin_x;
+    value = FIX_INT(y) - g_AreaMap.tile_origin_y;
+    if (x & HALF_MASK) {
+        value += 1;
+    }
+    /* FAKE: keeps index in its own pseudo so the sum lands in a fresh register; pure C best 93.33. */
+    index++;
+    index--;
+    cell = index;
+    cell += value;
+    seed = (s8)depth;
+    if (y & HALF_MASK) {
+        addend = seed + 1;
+        count  = cell + addend;
+    } else {
+        count = cell + seed;
+    }
+    if ((u32)count < 56) {
+        cursor = g_GfxPrimCursor;
+        limit  = g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE;
+        next   = cursor + (size & BYTE_MASK);
+        if (next < limit) {
+            offset = (g_GfxBufferIndex + 4) * 8 + count * 0x30;
+            packet = *(u8**)(D_80142CC4 + offset);
+            setaddr(packet, cursor);
+            g_GfxPrimCursor              = next;
+            *(u32*)(D_80142CC4 + offset) = cursor;
+        }
+    }
+}
+
+/* Unless bit 0 of g_ScenarioState.flags_01 is set, re-tints the palette working copy via Area_PaletteApplyTint (row seeds 0xFFFF and 0xFFF, the cue in delta as the red/green/blue delta) and walks the palette record list g_AreaMapBundle.record_list_offset through Area_PaletteCycle, which marks the palette dirty. */
+MATCH void Area_PaletteUpdateTint(s32 delta) {
+    if ((g_ScenarioState.flags_01 & 0x1) == 0) {
+        Area_PaletteApplyTint(0xFFFF, 0xFFF, delta, delta, delta);
+        Area_PaletteCycle();
+    }
+}
+
+/* Rotates the row/column cursors, walks a segment of the g_AreaCellGrid cell table and dispatches every populated cell's record list through the D_8017F668 callbacks. */
+MATCH void Area_CellDrawLayer(s32 layer) {
+    /* FAKE: unused frame, 8 bytes. */
+    FAKE_STACK_PADS(u8, 8);
+    u32* packet;
+    u32  entry;
+    s32  col;
+    /* FAKE: Retail keeps the column offset in s6 across the callback calls. */
+    FAKE_REG(s32, col_offset, "s6");
+    u16* row_base;
+    u8*  base;
+    u8*  record;
+    u8*  end;
+    s32  offset;
+    s32  next;
+    s32  row;
+    s32  index;
+    s32  cell;
+    s32  cell_x;
+    s32  cell_y;
+    u32  header;
+
+    offset = g_GfxBufferIndex * 8 + layer * 0x30;
+    entry  = *(u32*)(D_80142CC0 + offset);
+    if (entry != 0) {
+        packet = (u32*)D_801459E8;
+        setaddr(packet, entry);
+        D_801459E8 = *(u32*)(D_80142CC4 + offset);
+    }
+
+    next = layer + 1;
+    row  = g_AreaMap.grid_row + next;
+    row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
+
+    col_offset = D_80149341;
+    if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+        col_offset = (col_offset < 2) ? 0 : col_offset - 2;
+    }
+
+    col = row ^ 0x1;
+    col &= 1;
+    col += g_AreaMap.grid_column + col_offset;
+    col = (col >= AREA_CELL_GRID_COLS) ? (col - AREA_CELL_GRID_COLS) : col;
+
+    index = 0;
+    if ((AREA_CELL_GRID_COLS - col_offset * 2) > 0) {
+        base     = (u8*)&g_AreaCellGrid;
+        row_base = (u16*)(base + row * AREA_CELL_GRID_COLS * 2);
+        do {
+            col  = (col == AREA_CELL_GRID_COLS - 1) ? 0 : col + 1;
+            cell = row_base[col];
+            if (cell != 0) {
+                record = (u8*)MAP_BUNDLE_BASE + g_AreaMapBundle.cell_record_offset * 4 + cell * 4;
+                header = *(u32*)(record - 4);
+                end    = record + ((header >> 16) * 4 - 4);
+                cell_x = (header >> 8) & BYTE_MASK;
+                cell_y = header & BYTE_MASK;
+                while (record != end) {
+                    D_8017F668[record[3]](record, cell_x, cell_y);
+                    record += record[2] * 4;
+                }
+            }
+            index++;
+        } while (index < (AREA_CELL_GRID_COLS - col_offset * 2));
+    }
+}
+
+/* Chooses the draw mode for the current scene, appends a 12-byte primitive, then re-links the scene's cached packet into the ordering-table slot selected by g_AreaDrawMode when the scene entry is live. */
+MATCH void Area_SceneAddPrim(s32 scene) {
+    u32* slot;
+    u32* packet;
+    u32  entry;
+    s32  mode;
+    s32  offset;
+
+    mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, mode);
+    offset = (g_GfxBufferIndex + 2) * 8 + scene * 0x30;
+    entry  = *(u32*)(D_80142CC0 + offset);
+    if (entry != 0) {
+        slot   = (u32*)&g_GfxOtHeads[g_AreaDrawMode];
+        packet = (u32*)*slot;
+        setaddr(packet, entry);
+        *slot = *(u32*)(D_80142CC4 + offset);
+    }
+}
+
+/* Resolves a palette-tint request word (bits 8-15 the class, bit 0 the polarity): classes FA/FF compare the low byte with a reference byte, FC00 folds in the entry-0 UI state, FB00 tests g_AreaCameraAngle.vz against a 0x801-frame window at 0x200, and the low classes test a bit of the g_SceneFlagRows row the class byte names. */
+MATCH s8 Area_TestCondition(s32 request) {
+    s16 tag     = request;
+    s32 shifted = request << 16;
+
+    if ((tag & 0xFF00) == 0x4000) {
+        return tag & 0x1;
+    }
+    if ((tag & 0xFF00) == 0xFF00) {
+        return D_8014933C ^ (tag & 0x1);
+    }
+    if ((tag & 0xFF00) == 0xFE00) {
+        return ((request & BYTE_MASK) ^ g_AreaSceneMode) == 0;
+    }
+    if ((tag & 0xFF00) == 0xFD00) {
+        return ((request & BYTE_MASK) ^ g_GameCellType) != 0;
+    }
+    if ((tag & 0xFF00) == 0xFC00) {
+        return (tag & 0x1) ^ ((g_SysThreads[0].tail.game_entry.request == GAME_REQUEST_CAMERA_LOOK) | (g_SysThreads[0].tail.game_entry.state == GAME_MODE_SHOP));
+    }
+    if ((tag & 0xFF00) == 0xFB00) {
+        s32 bit = request & 0x1;
+
+        if (((g_AreaCamera.angle.vz - 0x200) & ANGLE_MASK) < 0x801) {
+            return bit ^ 0x1;
+        }
+        return bit;
+    }
+    if ((tag & 0xFF00) == 0xFA00) {
+        return ((request & BYTE_MASK) ^ g_SceneRecord.sbyte) == 0;
+    }
+    if ((tag & 0xFF00) < 0x2000) {
+        return SYS_TestFlag(g_SceneFlagRows[shifted >> 24], request & BYTE_MASK);
+    }
+    if ((tag & 0xFF00) < 0x4000) {
+        return SYS_TestFlag(g_SceneFlagRows[(shifted >> 24) & 0x1F], request & BYTE_MASK) == 0;
+    }
+    return tag & 0x1;
+}
+
+/* Projects the anchor vertex of each five-record part in the list at parts and, when it lands on screen, builds a textured quadrangle from the part's four vertex offsets and packed colour word, appending it to the ordering-table bucket its flag bits select. */
+MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
+    SVECTOR    verts[4];
+    ScenePart* p;
+    POLY_FT4*  prim;
+    s32        i;
+    s32        n;
+    u32        mask;
+    u8         ot;
+
+    if ((Area_TestCondition(parts->head.id) << 24) == 0) {
+        return;
+    }
+    shift_x = (shift_x - 0x80) << 7;
+    shift_y = (shift_y - 0x80) << 7;
+    for (n = 1; n != parts->head.count; n += 5) {
+        setVector(&verts[0], shift_x + parts[n].vertex.x * 2, shift_y + parts[n].vertex.y * 2, parts[n].raw);
+        gte_ldv0(&verts[0]);
+        gte_rtps();
+        p    = &parts[n];
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        gte_stsxy2(&prim->x0);
+        if ((u16)(prim->x0 + 0x63) < 0x207U && (u16)(prim->y0 + 0x95) < 0x1C1U) {
+            SetPolyFT4(prim);
+            SetShadeTex(prim, 0);
+            for (i = 1; i < 4; i++) {
+                setVector(&verts[i], shift_x + p[i].vertex.x * 2, shift_y + p[i].vertex.y * 2, p[i].raw);
+            }
+            gte_ldv3c(&verts[1]);
+            Area_ApplyTileToQuad(parts[n + 4].raw, prim, 1);
+            gte_rtpt();
+            if (parts[n + 4].raw & 0x4000) {
+                /* Per-arm: keeps the constant's load inside the loop. */
+                mask = 0x40000000;
+                ot   = 4;
+                if (parts[n + 4].raw & mask) {
+                    ot = 7;
+                }
+            } else {
+                mask = 0x40000000;
+                ot   = 6;
+                if (!(parts[n + 4].raw & mask)) {
+                    ot = g_AreaDrawMode;
+                }
+            }
+            GFX_AddPrim(ot, sizeof(POLY_FT4));
+            gte_stsxy3(&prim->x1, &prim->x2, &prim->x3);
+        }
+    }
+}
+
+/* Draws one textured quadrangle per five-word part in the list at parts: four vertices built from signed byte offsets around the projected origin, and a primitive code chosen from the part texture word. */
+MATCH void Area_DrawQuad(ScenePart* parts, s32 origin_x, s32 origin_y) {
+    SVECTOR    verts[4];
+    ScenePart* rec;
+    POLY_FT4*  prim;
+    s32        i;
+    s32        n;
+
+    if ((Area_TestCondition(parts->head.id) << 24) == 0) {
+        return;
+    }
+    origin_x = (origin_x - 0x80) << 7;
+    origin_y = (origin_y - 0x80) << 7;
+    n        = 1;
+    if (parts->head.count != 1) {
+        do {
+            rec = &parts[n];
+            setVector(&verts[0], origin_x + rec[0].vertex.x * 2, origin_y + rec[0].vertex.y * 2, rec[0].raw);
+            gte_ldv0(&verts[0]);
+            gte_rtps();
+            prim = (POLY_FT4*)g_GfxPrimCursor;
+            gte_stsxy(&prim->x0);
+            if (((u16)(prim->x0 + 0x3B) < 0x1B7) && ((u16)(prim->y0 + 0x95) < 0x1C1)) {
+                SetPolyFT4(prim);
+                SetShadeTex(prim, 0);
+                for (i = 1; i < 4; i++) {
+                    setVector(&verts[i], origin_x + rec[i].vertex.x * 2, origin_y + rec[i].vertex.y * 2, rec[i].raw);
+                }
+                gte_ldv3c(&verts[1]);
+                Area_ApplyTileToQuad(rec[4].raw, prim, 1);
+                gte_rtpt();
+                GFX_AddPrim((rec[4].raw & 0x40000000) ? 7 : 4, sizeof(POLY_FT4));
+                gte_stsxy3(&prim->x1, &prim->x2, &prim->x3);
+            }
+            n += 5;
+        } while (n != parts->head.count);
+    }
+}
+
+/* Draws the shadowed sprite pairs of the field object at obj, positioned from the (x, y) map cell. */
+#ifdef NON_MATCHING
+NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
+    s32       depth;
+    s32       flag;
+    s32       order;
+    s32       index;
+    s32       tpage;
+    u8        shade;
+    u8        value;
+    s32       part;
+    s32       j;
+    s32       z;
+    s16*      screen;
+    POLY_FT4* prim;
+    POLY_FT4* p;
+    u8*       top;
+    u8*       bottom;
+
+    if ((*(u32*)obj >> 28) != 0) {
+        order = 6;
+    } else {
+        order = g_AreaDrawMode;
+    }
+    index                             = (FIELD(u8, obj, 3u) & 0xF) - 1;
+    *(s32*)(g_ScratchPad.cells.bytes) = (x - 0x81) << 7;
+    g_ScratchPad.cells.words[1]       = (y - 0x80) << 7;
+    z                                 = (s16) - ((s16)Area_HeightSample((x - 1) << 0x10, y << 0x10) / 2);
+    screen                            = D_1F800034;
+    g_ScratchPad.cells.words[2]       = z;
+    g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = *(s32*)(g_ScratchPad.cells.bytes);
+    g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = g_ScratchPad.cells.words[1];
+    g_ScratchPadVectors[1].vz = g_ScratchPadVectors[3].vz = z;
+    g_ScratchPadVectors[0].vz = g_ScratchPadVectors[2].vz = z - D_8017F880[index];
+    RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (s32*)screen, (s32*)(screen + 2), (s32*)(screen + 4), &depth, &flag);
+    if (((u16)(screen[0] + 0x50) < 0x1E1U) && (D_1F800034[3] >= -0x14) && (D_1F800034[1] < 0x105)) {
+        for (part = 0; part < g_SpriteCellPartCounts[index]; part++) {
+            j      = 0;
+            bottom = &((u8*)g_SpriteCellBottomV)[index * 2];
+            prim   = (POLY_FT4*)g_GfxPrimCursor;
+            top    = &((u8*)g_SpriteCellTopV)[index * 2];
+            for (; j < 2; j++) {
+                p = &prim[j];
+                SetPolyFT4(p);
+                SetShadeTex(p, 0);
+                p->x2 = D_1F800034[0];
+                p->y2 = D_1F800034[1];
+                p->x3 = D_1F800034[2];
+                p->y3 = D_1F800034[3];
+                value = ((u8*)g_SpriteCellLeftU)[index];
+                p->u0 = p->u2 = value;
+                value         = ((u8*)g_SpriteCellRightU)[index];
+                p->u1 = p->u3 = value;
+                value         = *top;
+                p->v0 = p->v1 = value;
+                shade         = *bottom;
+                value         = GFX_COLOR_NEUTRAL;
+                setRGB0(p, value, value, value);
+                p->v2 = p->v3 = shade;
+                p->clut       = (((u8*)g_SpriteCellCluts)[index] >> 4) | 0x78C0;
+                tpage         = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
+                p->tpage      = tpage;
+                GFX_AddPrim((u8)order, sizeof(POLY_FT4));
+                bottom++;
+                top++;
+            }
+            for (j = 0; j < 4; j++) {
+                g_ScratchPadVectors[j].vx = ((u16(*)[6])D_8017F7A8)[index][part * 2 + (j >> 1)] + *(s32*)(g_ScratchPad.cells.bytes);
+                g_ScratchPadVectors[j].vy = ((u16(*)[6])D_8017F814)[index][part * 2 + (j >> 1)] + g_ScratchPad.cells.words[1];
+            }
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (s32*)&prim[0].x0, (s32*)&prim[0].x1, (s32*)&prim[1].x0,
+                          (s32*)&prim[1].x1, &depth, &flag);
+        }
+    }
+}
+#else
+INCLUDE_ASM(func_8015642C);
+#endif
+
+/* Builds the projected quad for one map cell's texture entry, stages the primitive, and appends it to the ordering table. */
+MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
+    AreaCellCorners* cell;
+    AreaCellCorners* row;
+    POLY_FT4*        prim;
+    SVECTOR*         vert;
+    SVECTOR          v[4];
+    u16              flag;
+    s32              p;
+    s32              x;
+    s32              y;
+    u16              y_edge;
+    s32              z;
+    u8               state;
+
+    if ((*record >> 0x1C) != 0) {
+        state = GFX_LAYER_FIELD_SCENE;
+    } else {
+        state = g_AreaDrawMode;
+    }
+    row     = (AreaCellCorners*)(MAP_BUNDLE_BASE + 0x30) + cell_y * g_AreaMapBundle.width;
+    cell    = (AreaCellCorners*)(cell_x * 4 + (u32)row);
+    x       = (cell_x - 128) << 7;
+    v[0].vx = v[2].vx = x - AREA_CELL_HALF;
+    prim              = (POLY_FT4*)g_GfxPrimCursor;
+    y                 = (cell_y - 128) << 7;
+    y_edge            = y - AREA_CELL_HALF;
+    v[0].vy = v[2].vy = y | AREA_CELL_HALF;
+    z                 = cell->corner_pair[1];
+    v[1].vx = v[3].vx = x | AREA_CELL_HALF;
+    v[1].vy = v[3].vy = y_edge;
+    z                 = -((z & BYTE_MASK) << 4);
+    vert              = &v[0];
+    v[2].vz           = z;
+    v[0].vz           = z - 128;
+    z                 = -((u8)cell->corner_height[1] << 4);
+    v[3].vz           = z;
+    v[1].vz           = z - 128;
+    SetPolyFT4(prim);
+    SetShadeTex(prim, 0);
+    RotTransPers4(vert, &v[1], &v[2], &v[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p, &flag);
+    Area_ApplyTileToQuad(0xB1800110u, prim, 1);
+    GFX_AddPrim(state, sizeof(POLY_FT4));
+}
+
+/* Draws eight stacked quads over a cell, each wider and lower than the last, swaying with the frame count. */
+MATCH void func_801569B8(u8* record, s32 cell_x, s32 cell_y) {
+    long      p;
+    long      flag;
+    POLY_FT4* prim;
+    s32       i;
+    s32       phase;
+    s32       spread;
+    s32       sway;
+    s32       swing;
+    s32       step;
+    s32       jitter;
+    s32       height;
+    SVECTOR*  corners;
+    s32       z;
+    s32       wave;
+
+    height  = Area_HeightSample((cell_x - 1) << 16, cell_y << 16) / 2;
+    height  = -height;
+    cell_x  = (cell_x - 0x81) << 7;
+    cell_y  = (cell_y - 0x80) << 7;
+    i       = 0;
+    corners = g_ScratchPadVectors;
+    phase   = g_FrameCount & 7;
+    z       = (s16)height - phase * 8;
+    wave    = phase;
+    for (; i < 8; i++) {
+        prim = g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        jitter = RANDOM_MASK(3);
+        swing  = abs(16 - ((g_FrameCount & 0x1FFF) >> 8));
+        step   = i * 32;
+        step += 32;
+        spread                 = phase * 4 + step + jitter;
+        sway                   = wave * swing / 10;
+        SPAD(0)->vectors[0].vz = z;
+        SPAD(0)->vectors[1].vz = z;
+        SPAD(0)->vectors[2].vz = z;
+        SPAD(0)->vectors[3].vz = z;
+        corners[0].vx          = cell_x - spread + sway;
+        SPAD(0)->vectors[0].vy = cell_y - spread - sway;
+        corners[1].vx          = cell_x + spread + sway;
+        SPAD(0)->vectors[1].vy = cell_y - spread - sway;
+        corners[2].vx          = cell_x - spread + sway;
+        SPAD(0)->vectors[2].vy = cell_y + spread - sway;
+        corners[3].vx          = cell_x + spread + sway;
+        SPAD(0)->vectors[3].vy = cell_y + spread - sway;
+        RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, (long*)&prim->x0, &p, &flag);
+        Area_ApplyTileToQuad((((7 - i) * 8 + (7 - phase)) / 4) << 19 | 0xBA009124, prim, 1);
+        GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_FT4));
+        z -= 0x40;
+        wave += 8;
+    }
+}
+
+/* Draws the part list of one scene record: per run it builds an FT4 primitive from four packed cells (byte offsets around the origin), projects the quad, picks one of the run's animation frames from g_FrameCount modulo the run length and queues it. */
+MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) {
+    SVECTOR    verts[4];
+    ScenePart* run;
+    POLY_FT4*  prim;
+    long       depth;
+    long       flag;
+    s32        i;
+    s32        n;
+    u32        skip;
+
+    if ((Area_TestCondition(parts->head.id) << 24) == 0) {
+        return;
+    }
+    origin_x = (origin_x - 0x80) << 7;
+    origin_y = (origin_y - 0x80) << 7;
+    n        = 1;
+    if (parts->head.count != 1) {
+        do {
+            prim = (POLY_FT4*)g_GfxPrimCursor;
+            SetPolyFT4(prim);
+            SetShadeTex(prim, 0);
+            for (i = 0; i < 4; i++) {
+                setVector(&verts[i], origin_x + parts[n].vertex.x * 2, origin_y + parts[n].vertex.y * 2, parts[n].raw);
+                n++;
+            }
+            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, (long*)&prim->x0, &depth, &flag);
+            i    = 0;
+            skip = g_FrameCount % parts[n].pick.table;
+            run  = &parts[n];
+        scan:
+            if ((s32)skip >= *(i + run->pick.limit)) {
+                i++;
+                goto scan;
+            }
+            skip = (u32)(run->pick.extra + 5) >> 2;
+            Area_ApplyTileToQuad((run + skip)[i].raw, prim, 1);
+            n += skip + run->pick.extra;
+            GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_FT4));
+        } while (n != parts->head.count);
+    }
+}
+
+/* When the low 12 bits of the prim_slot of the rotated g_AreaCells entry are set they go to Area_CellDrawQuad with the slot byte minus 0x10. */
+
+MATCH void Area_CellDrawAtPoint(u8* unit, s32 x, s32 y) {
+    s32 dx;
+    s32 dy;
+    s32 row;
+    s32 col;
+    s32 one;
+    s32 next;
+    s32 cell;
+
+    dx  = x - g_AreaMap.tile_origin_x;
+    dy  = y - g_AreaMap.tile_origin_y;
+    row = dx + dy;
+    if ((u32)row >= AREA_CELL_GRID_ROWS) {
+        return;
+    }
+    next = row + 1;
+    row  = g_AreaMap.grid_row + next;
+    row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
+    col  = dx - dy;
+    one  = 1;
+    if ((u32)col >= AREA_CELL_GRID_ROWS) {
+        return;
+    }
+    col  = g_AreaMap.grid_column + (col / 2 + one);
+    col  = (col >= AREA_CELL_GRID_COLS) ? (col - AREA_CELL_GRID_COLS) : col;
+    cell = g_AreaCells[row][col].prim_slot & AREA_CELL_PRIM_MASK;
+    if (cell != 0) {
+        Area_CellDrawQuad(unit[3] - 0x10, cell);
+    }
+}
+
+/* Copies the four vertex pairs of the g_AreaCellPrims rows that the mask bits select (1, 2, 4: the row, its pad2 and pad1 links) into one flat quad. */
+MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
+    POLY_F4*  primitive;
+    u16*      color;
+    POLY_FT4* record;
+    s32       bit;
+
+    for (bit = 1; bit < 8; bit <<= 1) {
+        if (!(mask & bit)) {
+            continue;
+        }
+        primitive = (POLY_F4*)g_GfxPrimCursor;
+        SetPolyF4(primitive);
+        switch (bit) {
+            case 1:
+                record = &g_AreaCellPrims[index][g_GfxBufferIndex];
+                break;
+            case 2:
+                record = &g_AreaCellPrims[g_AreaCellPrims[index][1].pad2][g_GfxBufferIndex];
+                break;
+            default:
+                record = &g_AreaCellPrims[g_AreaCellPrims[index][1].pad1][g_GfxBufferIndex];
+                break;
+        }
+        *(u32*)&primitive->x0 = *(u32*)&record->x0;
+        *(u32*)&primitive->x1 = *(u32*)&record->x1;
+        *(u32*)&primitive->x2 = *(u32*)&record->x2;
+        *(u32*)&primitive->x3 = *(u32*)&record->x3;
+        /* FAKE: the constant address form keeps the retail base materialization (the symbol form changes it). */
+        color                 = AREA_MAP_BUNDLE->color + (mask >> 3);
+        setRGB0(primitive, ((*color & 0x1F) * 8), ((*color >> 2) & 0xF8), ((*color >> 7) & 0xF8));
+        GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_F4));
+    }
+}
+
+/* Draws one Gouraud-shaded quadrangle per eight-record part in the list at parts: four vertices built from signed byte offsets around the projected origin, four packed RGBA colours, and a draw mode selected from the first colour's tpage bits. */
+MATCH void Area_DrawGouraudQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
+    SVECTOR    verts[4];
+    SVECTOR*   v;
+    long       flag;
+    long       p;
+    ScenePart* rec;
+    POLY_G4*   prim;
+    s32        n;
+    s32        i;
+    s32        mode;
+
+    if ((Area_TestCondition(parts->head.id) << 24) == 0) {
+        return;
+    }
+    shift_x = (shift_x - 0x80) << 7;
+    shift_y = (shift_y - 0x80) << 7;
+    n       = 1;
+    if (parts->head.count != 1) {
+        v   = verts;
+        rec = &parts[1];
+        do {
+            mode = getTPage(TPAGE_DEPTH_8BIT, rec[4].color.tpage, 320, 256);
+            GFX_ADD_DITHERED_DRAW_MODE(g_AreaDrawMode, mode);
+            prim = (POLY_G4*)g_GfxPrimCursor;
+            SetPolyG4(prim);
+            for (i = 0; i < 4; i++, rec++, n++) {
+                setVector(&v[i], shift_x + parts[n].vertex.x * 2, shift_y + parts[n].vertex.y * 2, parts[n].raw);
+            }
+            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, (long*)&prim->x0, &p, &flag);
+            SetSemiTrans(prim, (rec[0].raw >> 31));
+            setRGB0(prim, (rec[0].raw >> 16), (rec[0].raw >> 8), rec[0].raw);
+            rec++;
+            setRGB1(prim, (rec[0].raw >> 16), (rec[0].raw >> 8), rec[0].raw);
+            rec++;
+            setRGB2(prim, (rec[0].raw >> 16), (rec[0].raw >> 8), rec[0].raw);
+            rec++;
+            setRGB3(prim, (rec[0].raw >> 16), (rec[0].raw >> 8), rec[0].raw);
+            rec++;
+            n += 4;
+            GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_G4));
+        } while (n != parts->head.count);
+    }
+    mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
+    GFX_ADD_LAYER_DRAW_MODE(g_AreaDrawMode, mode);
+}

@@ -127,7 +127,7 @@ MATCH s32 func_801EF34C(void) {
     s32 result;
 
     if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) {
-        switch (LOHU(g_Battle.action_id)) {
+        switch (g_Battle.action_id) {
             case ABILITY_WEAKEN:
             case ABILITY_WEAKEN_SKILL:
                 result = 0;
@@ -146,7 +146,7 @@ MATCH s32 func_801EF34C(void) {
                 result = 3;
                 break;
         }
-    } else if (LOHU(g_Battle.action_id) == 0x112) {
+    } else if (g_Battle.action_id == 0x112) {
         g_Battle.action_id = ABILITY_WEAKEN;
         result             = 0;
     } else {

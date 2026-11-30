@@ -50,7 +50,7 @@ MATCH s32 BMagic_SteroidsPickVariant(void) {
     s32 result;
 
     if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) {
-        switch (LOHU(g_Battle.action_id)) {
+        switch (g_Battle.action_id) {
             case ABILITY_PROTECT:
             case ABILITY_PROTECT_SKILL:
                 result = 0;
@@ -70,7 +70,7 @@ MATCH s32 BMagic_SteroidsPickVariant(void) {
                 break;
         }
     } else {
-        switch (LOHU(g_Battle.action_id)) {
+        switch (g_Battle.action_id) {
             case 0x10B:
                 g_Battle.action_id = ABILITY_PROTECT;
                 result             = 0;

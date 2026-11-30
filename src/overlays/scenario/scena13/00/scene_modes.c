@@ -11,20 +11,20 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 MATCH void func_801F6EE8(void) {
-    u8* first;
-    u8* second;
-    u8* third;
+    u8*    first;
+    Actor* second;
+    Actor* third;
 
     first       = SELF(u8);
     first[0x5F] = 0;
     first[0x5E] = 0;
     first[0x5D] = 0;
 
-    second    = SELF(u8);
-    second[9] = 0x0F;
+    second        = SELF(Actor);
+    second->timer = 0x0F;
 
-    third    = SELF(u8);
-    third[1] = 1;
+    third              = SELF(Actor);
+    third->header.mode = 1;
 }
 
 MATCH void func_801F6F24(void) {
@@ -168,12 +168,12 @@ MATCH void Scene_RunActorMode_801F75F8(void) {
 }
 
 MATCH void func_801F763C(void) {
-    u8*  work;
-    u8*  data;
-    u8*  cell;
-    u8   cell4;
-    u32  cell3;
-    s16* scratch;
+    u8*    work;
+    u8*    data;
+    Actor* cell;
+    u8     cell4;
+    u32    cell3;
+    s16*   scratch;
 
     SELF(Actor)->unk_03 = Actor_FindFreeField();
     if (SELF(Actor)->unk_03 == GAME_NONE) {
@@ -195,15 +195,15 @@ MATCH void func_801F763C(void) {
     Actor_SpawnFromRecord(data);
     *scratch = work[4];
     Actor_SpawnFromRecord(data);
-    SP_REF(u8*, 0x44) = work;
+    SELF_SET(work);
 
     g_Actors[work[3]].pos.y.fixed -= TO_COORD(1);
     g_Actors[work[4]].pos.y.fixed += TO_COORD(1);
     g_Actors[work[3]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     g_Actors[SELF(Actor)->unk_04].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    cell                                      = SELF(u8);
-    cell4                                     = cell[4];
-    cell3                                     = cell[3];
+    cell                                      = SELF(Actor);
+    cell4                                     = cell->unk_04;
+    cell3                                     = cell->unk_03;
     FIELD(u8, D_801468E4, cell4 * ACTOR_SIZE) = 1;
     FIELD(u8, D_801468E4, cell3 * ACTOR_SIZE) = 1;
     GFX_PaletteAllocFade(&g_Actors[work[3]], 15, 0, 0, 1);
@@ -265,7 +265,7 @@ MATCH void Scene_ModeStart(void) {
 
 /* func_801F7DBC */
 MATCH void Scene_ModeEnterArea(void) {
-    if (LOHU(g_GameAreaId) == AREA_ID_STEEL_BEACH_FREIGHTER) {
+    if (g_GameAreaId == AREA_ID_STEEL_BEACH_FREIGHTER) {
         if (g_GameCellType == 1 && g_GameLastAreaId == AREA_ID_RELAY_POINT_A_PORTAL && SYS_TestFlag(g_SceneFlags, 0xC) != 0 && SYS_TestFlag(g_SceneFlags, 0xD) == 0) {
             Game_SetScriptActive();
             g_ScenarioState.state_04 = 4;
@@ -277,16 +277,16 @@ MATCH void Scene_ModeEnterArea(void) {
         }
     }
 
-    if (LOHU(g_GameAreaId) == AREA_ID_URKAN_TAPA_WORLD_MAP && g_GameLastAreaId == AREA_ID_COLONY_OUTSIDE && SYS_TestFlag(g_SceneFlags, 0xB) == 0) {
+    if (g_GameAreaId == AREA_ID_URKAN_TAPA_WORLD_MAP && g_GameLastAreaId == AREA_ID_COLONY_OUTSIDE && SYS_TestFlag(g_SceneFlags, 0xB) == 0) {
         g_AreaCameraAngle.vx = -0x2D6;
         g_AreaCameraAngle.vz = 0x2F2;
         g_AreaCameraOffsetZ  = 0x5DC;
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_RELAY_POINT_A_PORTAL && g_GameCellType == 4 && SYS_TestFlag(g_SceneFlags, 0xC) == 0) {
+    if (g_GameAreaId == AREA_ID_RELAY_POINT_A_PORTAL && g_GameCellType == 4 && SYS_TestFlag(g_SceneFlags, 0xC) == 0) {
         func_801BE1B0(2);
         SYS_SetFlag(g_SceneFlags, 0xC);
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_KOMBINAT_ARRIVAL && SYS_TestFlag(g_SceneFlags, 0) == 0) {
+    if (g_GameAreaId == AREA_ID_KOMBINAT_ARRIVAL && SYS_TestFlag(g_SceneFlags, 0) == 0) {
         func_801BE1B0(0);
         g_AreaCameraAngle.vx     = -0x386;
         g_AreaCameraAngle.vz     = 0x150;
@@ -294,7 +294,7 @@ MATCH void Scene_ModeEnterArea(void) {
         g_ScenarioState.step     = 0;
     }
 
-    if (LOHU(g_GameAreaId) == AREA_ID_DRAGNIER_SURFACE) {
+    if (g_GameAreaId == AREA_ID_DRAGNIER_SURFACE) {
         if (g_GameCellType == 0) {
             if (SYS_TestFlag(g_SceneFlags, 0x11) == 0) {
                 g_AreaCameraAngle.vx = -0x2C0;
@@ -328,7 +328,7 @@ MATCH void Scene_ModeEnterArea(void) {
         }
     }
 
-    if (LOHU(g_GameAreaId) == AREA_ID_DRAGNIER_ELDER_FIGHT) {
+    if (g_GameAreaId == AREA_ID_DRAGNIER_ELDER_FIGHT) {
         SYS_SetFlag(g_SceneFlags, 0x1F);
         if (g_GameCellType == 2 && SYS_TestFlag(g_SceneFlags, 0x17) == 0) {
             SND_StartDecrescendo(0, 0, 0x64, 0x10);
@@ -338,7 +338,7 @@ MATCH void Scene_ModeEnterArea(void) {
         }
     }
 
-    if (LOHU(g_GameAreaId) == AREA_ID_COLONY_OUTSIDE) {
+    if (g_GameAreaId == AREA_ID_COLONY_OUTSIDE) {
         if (g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 7) == 0) {
             func_801BE1B0(5);
             g_ScenarioState.state_04 = 3;
@@ -350,7 +350,7 @@ MATCH void Scene_ModeEnterArea(void) {
         }
     }
 
-    if (LOHU(g_GameAreaId) == AREA_ID_KOMBINAT_CAMP) {
+    if (g_GameAreaId == AREA_ID_KOMBINAT_CAMP) {
         if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
             func_801C1DF0(1);
             func_801BE1B0(0);

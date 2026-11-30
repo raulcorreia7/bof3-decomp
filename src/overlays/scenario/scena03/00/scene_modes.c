@@ -17,12 +17,12 @@ MATCH void Scene_RunActorMode_801F7A9C(void) {
 }
 
 MATCH void func_801F7AE0(void) {
-    u8* work;
+    Actor* work;
 
-    work    = SELF(u8);
-    work[9] = 0xF;
-    work    = SELF(u8);
-    work[1]++;
+    work        = SELF(Actor);
+    work->timer = 0xF;
+    work        = SELF(Actor);
+    work->header.mode++;
 }
 
 MATCH void func_801F7B10(void) {

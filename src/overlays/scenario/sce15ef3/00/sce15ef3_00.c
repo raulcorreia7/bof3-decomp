@@ -9,18 +9,18 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801D0C48 */
 MATCH void Scene_Scenario15SparksStart(void) {
-    u8* work;
+    Actor* work;
 
-    work                   = SELF(u8);
-    FIELD(s32, work, 0x34) = g_Game.members[0].pos.x.fixed;
-    FIELD(s32, work, 0x38) = g_Game.members[0].pos.y.fixed;
-    FIELD(s32, work, 0x3C) = g_Game.members[0].pos.z.fixed;
+    work              = SELF(Actor);
+    work->pos.x.fixed = g_Game.members[0].pos.x.fixed;
+    work->pos.y.fixed = g_Game.members[0].pos.y.fixed;
+    work->pos.z.fixed = g_Game.members[0].pos.z.fixed;
     Scene_Scenario15SparksClear();
     Scene_Scenario15SparksSeed();
-    work    = SELF(u8);
-    work[9] = 0x78;
-    work    = SELF(u8);
-    work[1]++;
+    work        = SELF(Actor);
+    work->timer = 0x78;
+    work        = SELF(Actor);
+    work->header.mode++;
 }
 
 /* func_801D0CC4 */
@@ -45,12 +45,12 @@ MATCH void Scene_Scenario15RedGradientRun(void) {
 
 /* func_801D0D7C */
 MATCH void Scene_Scenario15RedGradientStart(void) {
-    u8* work;
+    Actor* work;
 
-    work    = SELF(u8);
-    work[9] = 8;
-    work    = SELF(u8);
-    work[1]++;
+    work        = SELF(Actor);
+    work->timer = 8;
+    work        = SELF(Actor);
+    work->header.mode++;
 }
 
 /* func_801D0DAC */

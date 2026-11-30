@@ -343,7 +343,7 @@ MATCH void func_801EFD80(void) {
 
     active = BATTLE_ACTIVE_WORK;
     if (active->header.mode == 2) {
-        work              = SP_REF(PartyMember*, 0x44u);
+        work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;
     }
 }

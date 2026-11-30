@@ -855,12 +855,12 @@ MATCH void func_801FB374(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
 /* Starts the area message `message`: the area overlay's own lookup (func_801F326C for the second desert camp, func_801F37AC otherwise) maps it to a message index. */
-#define SCENA14_START_AREA_MESSAGE(message)                 \
-    if (LOHU(g_GameAreaId) == AREA_ID_DESERT_CAMP_SECOND) { \
-        UI_MessageStartArea(func_801F326C(message));        \
-    } else {                                                \
-        UI_MessageStartArea(func_801F37AC(message));        \
-    }                                                       \
+#define SCENA14_START_AREA_MESSAGE(message)           \
+    if (g_GameAreaId == AREA_ID_DESERT_CAMP_SECOND) { \
+        UI_MessageStartArea(func_801F326C(message));  \
+    } else {                                          \
+        UI_MessageStartArea(func_801F37AC(message));  \
+    }                                                 \
     g_GameStateIndex = GAME_REQUEST_MESSAGE
 
 MATCH void func_801FB3BC(void) {
@@ -917,14 +917,14 @@ MATCH s8 Scene_Scenario14TestStepTrigger(s32 x, s32 y) {
     u8  origin_hit;
     s32 cell_code;
 
-    if (LOHU(g_GameAreaId) == 0x94 && g_GameCellType == 4 && !SYS_TestFlag(g_SceneFlags, 0x10) && x == 0x738000 && (u32)(FIX_INT(y) - 0x36) < 2) {
+    if (g_GameAreaId == 0x94 && g_GameCellType == 4 && !SYS_TestFlag(g_SceneFlags, 0x10) && x == 0x738000 && (u32)(FIX_INT(y) - 0x36) < 2) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 4;
         g_ScenarioState.step     = 0;
         return 1;
     }
 
-    if (LOHU(g_GameAreaId) == 0xBF && SYS_TestFlag(g_SceneFlags, 5)) {
+    if (g_GameAreaId == 0xBF && SYS_TestFlag(g_SceneFlags, 5)) {
         map_x      = FIX_INT(x);
         map_y      = FIX_INT(y);
         cell_count = origin_hit = (u8)Area_CellGetCode(map_x, map_y) == 0xA6;
@@ -950,7 +950,7 @@ MATCH s8 Scene_Scenario14TestStepTrigger(s32 x, s32 y) {
 
 /* func_801FB84C */
 MATCH s8 Scene_Scenario14TestArriveTrigger(s32 x, s32 y) {
-    if (LOHU(g_GameAreaId) == AREA_ID_RYU_DREAM_FIRST) {
+    if (g_GameAreaId == AREA_ID_RYU_DREAM_FIRST) {
         if (g_GameCellType == 0) {
             if (!SYS_TestFlag(g_SceneFlags, 21)) {
                 if (x < TO_COORD_HALF(79) && (u32)(FIX_INT(y) - 7) < 8) {
@@ -988,7 +988,7 @@ MATCH s8 Scene_Scenario14TestArriveTrigger(s32 x, s32 y) {
             }
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_RYU_DREAM_LAST) {
+    if (g_GameAreaId == AREA_ID_RYU_DREAM_LAST) {
         if (g_GameCellType == 1) {
             if (!SYS_TestFlag(g_SceneFlags, 28) && y < TO_COORD_HALF(29) && (u32)(FIX_INT(x) - 0x13) < 4) {
                 Game_SetScriptActive();
@@ -1004,20 +1004,20 @@ MATCH s8 Scene_Scenario14TestArriveTrigger(s32 x, s32 y) {
             g_ScenarioState.step     = 10;
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_CAER_XHAN_LIFT_AREA && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 17) && FIX_INT(y) == 0x1C && (u32)(FIX_INT(x) - 0x12) < 3) {
+    if (g_GameAreaId == AREA_ID_CAER_XHAN_LIFT_AREA && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 17) && FIX_INT(y) == 0x1C && (u32)(FIX_INT(x) - 0x12) < 3) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 4;
         g_ScenarioState.step     = 10;
         return 1;
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_EDEN_TEEPO_FIGHT && g_GameCellType == 0) {
+    if (g_GameAreaId == AREA_ID_EDEN_TEEPO_FIGHT && g_GameCellType == 0) {
         if (!SYS_TestFlag(g_SceneFlags, 19) && x < TO_COORD_HALF(11) && (u32)(FIX_INT(y) - 0x3F) < 2) {
             Game_SetScriptActive();
             g_ScenarioState.state_04 = 6;
             g_ScenarioState.step     = 10;
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_DESERT_CAMP_FIRST && g_GameCellType == 0) {
+    if (g_GameAreaId == AREA_ID_DESERT_CAMP_FIRST && g_GameCellType == 0) {
         if ((u32)(FIX_INT(x) - 0x1D) < 5 && (u32)(FIX_INT(y) - 0x14) < 2 && SYS_TestFlag(g_SceneFlags, 8) && !SYS_TestFlag(g_SceneFlags, 9)) {
             Game_SetScriptActive();
             g_ScenarioState.state_04 = 2;

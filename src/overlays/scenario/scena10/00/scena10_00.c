@@ -2419,7 +2419,7 @@ MATCH void func_801FDA9C(void) {
 }
 
 MATCH void func_801FDAD4(void) {
-    *SP_REF(s8*, 0x44) = 0;
+    *SELF(s8) = 0;
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 0xD;
     g_ScenarioState.step     = 5;
@@ -2430,13 +2430,13 @@ MATCH void func_801FDAD4(void) {
 MATCH s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
     u8 i;
 
-    if (LOHU(g_GameAreaId) == AREA_ID_STEEL_BEACH && g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x10) && x <= TO_COORD(4) && (u32)(FIX_INT(y) - 0x6B) < 4) {
+    if (g_GameAreaId == AREA_ID_STEEL_BEACH && g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x10) && x <= TO_COORD(4) && (u32)(FIX_INT(y) - 0x6B) < 4) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 4;
         g_ScenarioState.step     = 0x1E;
         return 1;
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_ANGEL_TOWER_OUTSIDE && g_GameCellType == 0) {
+    if (g_GameAreaId == AREA_ID_ANGEL_TOWER_OUTSIDE && g_GameCellType == 0) {
         if ((u32)(FIX_INT(y) - 0x3C) < 5 && (u32)(FIX_INT(x) - 0x22) < 4) {
             g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;
             if (g_ScratchPad.cells.bytes[0] != 5 && g_ScratchPad.cells.bytes[0] != 6 && g_ScratchPad.cells.bytes[0] != 4) {
@@ -2458,7 +2458,7 @@ MATCH s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
             SYS_SetFlag(g_SceneFlags, 7);
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_CLIFF_GAIST) {
+    if (g_GameAreaId == AREA_ID_CLIFF_GAIST) {
         if (g_GameCellType == 0 && x == 0x58000 && (u32)(FIX_INT(y) - 0x11) < 4 && !SYS_TestFlag(g_SceneFlags, 0x37)) {
             for (i = 0; i < g_Game.party_size; i++) {
                 if (g_Game.members[i].chr.character_id == CHAR_ID_GARR) {
@@ -2482,7 +2482,7 @@ MATCH s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_MACHINE_GUILD_DOCK) {
+    if (g_GameAreaId == AREA_ID_MACHINE_GUILD_DOCK) {
         if (g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0xB) && !SYS_TestFlag(g_SceneFlags, 0xE) && y == 0x118000 && (u32)(FIX_INT(x) - 0x18) < 5) {
             g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;
             if (g_ScratchPad.cells.bytes[0] < 2 || g_ScratchPad.cells.bytes[0] == 2) {
