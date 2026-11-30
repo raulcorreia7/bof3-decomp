@@ -423,7 +423,8 @@ MATCH void func_801F7F78(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP || g_GameAreaId == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameAreaId == AREA_ID_RHAPALA_WORLD_MAP || g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP || g_GameAreaId == AREA_ID_DAUNA_WORLD_MAP) {
+    if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP || g_GameAreaId == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameAreaId == AREA_ID_RHAPALA_WORLD_MAP || g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP ||
+        g_GameAreaId == AREA_ID_DAUNA_WORLD_MAP) {
         SCRIPT_VARS_CLEAR_ALL();
         g_ScenarioState.step     = 0;
         g_ScenarioState.state_04 = 0;
