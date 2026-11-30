@@ -95,12 +95,12 @@ MATCH void Game_FishingEnd(void) {
     g_EncounterSteps = 0;
     g_GameStateIndex = GAME_REQUEST_IDLE;
     {
-        u16 tmp_3B92 = g_GameEntrySubstate;
-        u16 tmp_625A = g_AreaWalkFlags;
-        tmp_3B92 += 1;
-        tmp_625A &= 0xFFBF;
-        g_Game.walk_flags   = tmp_625A;
-        g_GameEntrySubstate = tmp_3B92;
+        u16 temp_3B92 = g_GameEntrySubstate;
+        u16 temp_625A = g_AreaWalkFlags;
+        temp_3B92 += 1;
+        temp_625A &= 0xFFBF;
+        g_Game.walk_flags   = temp_625A;
+        g_GameEntrySubstate = temp_3B92;
     }
 }
 

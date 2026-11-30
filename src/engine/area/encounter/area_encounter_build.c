@@ -169,7 +169,7 @@ MATCH bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 s
     s32 sub;
     s32 count;
     s32 new_var;
-    s32 tmp;
+    s32 temp;
     s32 neg_a;
     s32 mask_a;
     s32 neg_b;
@@ -197,15 +197,15 @@ MATCH bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 s
     sel = selection;
     if ((sel & BYTE_MASK) != 2) {
         s32 two = 2;
-        tmp     = current_a;
+        temp     = current_a;
         do {
             current_a = current_b;
-            current_b = -tmp;
-            tmp       = step_a;
+            current_b = -temp;
+            temp       = step_a;
             step_a    = step_b;
-            step_b    = -tmp;
+            step_b    = -temp;
             sel       = (sel + 1) & 0x3;
-            tmp       = current_a;
+            temp       = current_a;
         } while (sel != two);
     }
     flip = RANDOM_MASK(1);
@@ -351,7 +351,7 @@ MATCH bool Area_EncounterPlaceEnemies(void) {
     s16             slot;
     s32             x;
     s32             y;
-    s32             tmp;
+    s32             temp;
 
     entry      = D_801463DC;
     index      = 0;
@@ -364,9 +364,9 @@ MATCH bool Area_EncounterPlaceEnemies(void) {
             x    = s_EncounterEnemyOffsets[slot].x + TO_COORD(5);
             type = ENCOUNTER_ENEMIES + entry->id;
             while (i != 0) {
-                tmp = x;
+                temp = x;
                 x   = y;
-                y   = -tmp;
+                y   = -temp;
                 i   = (i + 1) & 0x3;
             }
             for (i = 0; i < ENTITY_SPAWN_SEARCH_COUNT; i++) {
