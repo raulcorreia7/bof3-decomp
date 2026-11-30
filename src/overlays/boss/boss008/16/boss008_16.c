@@ -56,25 +56,11 @@ MATCH static void func_800C19C0(void) {
     u32 b2;
     u32 color;
 
-<<<<<<< HEAD
     if (SELF(PartyMember)->arg.count == SELF(PartyMember)->timer) {
-        idx   = g_BattleCurrentEnemy->unk_F0 - 8;
-        b0    = D_800C2640[idx].r >> 3;
-        b1    = D_800C2640[idx].g >> 3;
-        b2    = D_800C2640[idx].b >> 3;
-||||||| afff912381
-    if (SELF(PartyMember)->unk_09 == SELF(PartyMember)->timer) {
-        idx   = g_BattleCurrentEnemy->unk_F0 - 8;
-        b0    = D_800C2640[idx].r >> 3;
-        b1    = D_800C2640[idx].g >> 3;
-        b2    = D_800C2640[idx].b >> 3;
-=======
-    if (SELF(PartyMember)->unk_09 == SELF(PartyMember)->timer) {
         index = g_BattleCurrentEnemy->unk_F0 - 8;
         b0    = D_800C2640[index].r >> 3;
         b1    = D_800C2640[index].g >> 3;
         b2    = D_800C2640[index].b >> 3;
->>>>>>> public/main
         color = (b0 << 10) + (b1 << 5);
         func_801D9DBC(0, 0, 11, b2 | color, 1);
         SELF(PartyMember)->timer >>= 1;
