@@ -13,10 +13,8 @@ NON_MATCHING u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_l
     int       code;
     u8        left8;
     u8        right8;
-    s16       right_a;
     s16       right_b;
     s16       right_c;
-    s16       bottom_a;
     s16       bottom_b;
     s16       bottom_c;
 
@@ -33,9 +31,7 @@ NON_MATCHING u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_l
             return cursor + 1;
         case 21:
             cursor += 1;
-            right_a  = x + (right8 - left8);
-            bottom_a = y + 12;
-            setXY4(poly, x, y, right_a, y, x, bottom_a, right_a, bottom_a);
+            setXYWH(poly, x, y, right8 - left8, 12);
             poly->u0 = glyph_left + ((*cursor + 0x64) % 21) * 12;
             poly->v0 = ((*cursor + 0x64) / 21) * 12;
             poly->u1 = glyph_right + ((*cursor + 0x64) % 21) * 12;

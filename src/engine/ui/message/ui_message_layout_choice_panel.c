@@ -48,7 +48,8 @@ NON_MATCHING void UI_MessageLayoutChoicePanel(void) {
     g_UIPanelCurrent->v.box.h       = (s32)height + 8 + g_UIMessageWindow.last_row * 2;
     g_UIPanelCurrent->u.addr.unk_18 = 48;
     g_UIPanelCurrent->pos.vx        = ((g_UIPanelCurrent->v.box.w >> 1) + 48) * 16;
-    g_UIPanelCurrent->pos.vy        = ((((u32)g_UIPanelCurrent->v.box.h >> 1) + 120) - (height >> 1)) * 16;
+    base                            = ((u32)g_UIPanelCurrent->v.box.h >> 1) + 120;
+    g_UIPanelCurrent->pos.vy        = ((s16)base - (height >> 1)) << 4;
     g_UIPanelCurrent->u.addr.unk_1A = 120 - ((s32)height + g_UIMessageWindow.last_row) / 2;
     g_UIPanelCurrent->u.addr.unk_10 = 0;
     g_UIPanelCurrent->u.addr.unk_12 = 0;
