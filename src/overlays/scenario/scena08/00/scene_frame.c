@@ -353,7 +353,7 @@ MATCH static AreaSprite* Scene_BillboardFindFree(void) {
     u8* p;
     u8  i;
 
-    p = MEM_PTR(u8, AREA_WORK);
+    p = (u8*)SCENE_BILLBOARDS;
     for (i = 0; i < 64; i++) {
         if (p[SCRATCH_ROW_OFFSET] == 0) {
             return (AreaSprite*)p;
@@ -368,7 +368,7 @@ MATCH static void Scene_BillboardsClear(void) {
     s32 index;
     s8* cell;
 
-    cell  = (s8*)AREA_WORK;
+    cell  = (s8*)SCENE_BILLBOARDS;
     index = 0;
     do {
         *cell = 0;
@@ -389,7 +389,7 @@ MATCH static s32 Scene_BillboardsRun(void) {
     GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100) & 0xFFFF);
     Camera_SetMatrix(&camera);
     drawn     = 1;
-    billboard = MEM_PTR(Scena08Billboard, AREA_WORK);
+    billboard = SCENE_BILLBOARDS;
     for (i = 0; i < 0x40; billboard++, i++) {
         if (billboard->unk_00[0] != 0) {
             drawn = 0;

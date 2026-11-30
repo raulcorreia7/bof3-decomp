@@ -814,7 +814,7 @@ MATCH u8* Area_FindFreeEffectRow(void) {
     u8* p;
     u8  i;
 
-    p = MEM_PTR(u8, AREA_WORK);
+    p = (u8*)AREA_QUAD_SPRITES;
     for (i = 0; i < 32; i++) {
         if (p[0] == 0) {
             return p;
@@ -836,7 +836,7 @@ MATCH static s32 Area_QuadSpritesRun(void) {
 
     Camera_SetMatrix(&matrix);
     found = 0;
-    work  = (AreaQuadSprite*)AREA_WORK;
+    work  = AREA_QUAD_SPRITES;
     i     = 0;
     do {
         if (work->unk_00[0] != SELF(Actor)->work[3]) {

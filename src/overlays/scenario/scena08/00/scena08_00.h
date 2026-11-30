@@ -37,6 +37,8 @@ typedef struct Scena08Billboard {
 ASSERT_OFFSET(Scena08Billboard, size, 0x24);
 ASSERT_SIZE(Scena08Billboard, 0x28);
 
+#define SCENE_BILLBOARDS    AREA_WORK_AS(Scena08Billboard)
+
 /* The SCENA08_SPARK_COUNT falling sparks at AREA_WORK; FallingSpark is in scenario.h. */
 #define SCENA08_SPARK_COUNT 8U
 

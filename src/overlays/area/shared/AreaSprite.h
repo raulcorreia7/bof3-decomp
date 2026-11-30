@@ -22,4 +22,7 @@ ASSERT_OFFSET(AreaSprite, half_size, 0x24);
 ASSERT_OFFSET(AreaSprite, unk_26, 0x26);
 ASSERT_SIZE(AreaSprite, 0x28);
 
+/* The sprite rows the world00 to world02 programs keep in the area work memory. */
+#define AREA_SPRITES AREA_WORK_AS(AreaSprite)
+
 #endif

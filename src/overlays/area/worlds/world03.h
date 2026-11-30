@@ -38,6 +38,8 @@ ASSERT_OFFSET(AreaQuadSprite, half_size, 0x04);
 ASSERT_OFFSET(AreaQuadSprite, origin, 0x08);
 ASSERT_SIZE(AreaQuadSprite, 0x28);
 
+#define AREA_QUAD_SPRITES AREA_WORK_AS(AreaQuadSprite)
+
 /* A box of map cells: the first and last column and row, all included. */
 typedef struct CellBlock {
     u8 x0;

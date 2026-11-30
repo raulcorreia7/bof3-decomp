@@ -26,8 +26,8 @@ extern Callback g_Scenario15ReformModes[];
 
 extern AreaSpawnSlot D_801D39A8[EFFECT_SLOT_COUNT];
 
-/* The captured image takes 0x2D00 pixels of work memory; D_801D40A8 dots of 10 bytes follow it. */
-#define SCENE_CAPTURE_PIXELS 0x2D00
+/* The captured image is 96 x 120 pixels (the larger rect of D_801D393C); D_801D40A8 dots of 10 bytes follow it. */
+#define SCENE_CAPTURE_PIXELS 96 * 120
 #define SCENE_DOT_TRAIL      AREA_CAPTURE_PARTICLES(TrailDot, SCENE_CAPTURE_PIXELS)
 
 extern RECT      D_801D393C[];

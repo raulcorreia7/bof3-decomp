@@ -10,7 +10,7 @@
 #include "overlays/area/worlds/world00.h"
 #include "area/effects.h"
 
-#define WORLD00_AREA024_WORK_BASE      MEM_PTR(volatile AreaSprite, AREA_WORK)
+#define WORLD00_AREA024_WORK_BASE      AREA_WORK_AS(volatile AreaSprite)
 #define WORLD00_AREA024_SPIN_WORK_BASE MEM_PTR(u8, 0x800E5000u)
 #define WORLD00_AREA024_STATE_BASE     MEM_PTR(volatile s16, 0x800E4940u)
 #define WORLD00_AREA024_STATE_OFFSET   MEM_PTR(volatile s16, 0x800E4944u)

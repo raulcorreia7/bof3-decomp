@@ -86,7 +86,7 @@ MATCH static void Area_SparkScatter(void) {
     s32         speed;
     u16         angle;
 
-    D_801181DC = MEM_PTR(AreaSprite, AREA_WORK);
+    D_801181DC = AREA_SPRITES;
     i          = 0;
     do {
         actor                 = SELF(Actor);
@@ -120,7 +120,7 @@ MATCH static u8 Area_SparksDraw(void) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 12);
 
     result     = 0;
-    D_801181DC = MEM_PTR(AreaSprite, AREA_WORK);
+    D_801181DC = AREA_SPRITES;
     i          = 0;
 
     do {
@@ -277,7 +277,7 @@ MATCH static u8 Area_ShardsDraw(void) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 12);
 
     result     = 0;
-    D_801181DC = MEM_PTR(AreaSprite, AREA_WORK);
+    D_801181DC = AREA_SPRITES;
     i          = 0;
 
     do {
