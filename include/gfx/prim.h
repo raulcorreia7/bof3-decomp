@@ -19,6 +19,18 @@ typedef struct UvRect {
 
 ASSERT_SIZE(UvRect, 0x4);
 
+/* One sprite of a run: its offset from the run's origin in 8-pixel units and its UI_SpriteDraw sprite id. A run ends
+ * at the part whose sprite id is SPRITE_RUN_END. */
+typedef struct SpriteRunPart {
+    s8 dx;
+    s8 dy;
+    u8 sprite_id;
+} SpriteRunPart;
+
+ASSERT_SIZE(SpriteRunPart, 0x3);
+
+#define SPRITE_RUN_END 0xFF
+
 /* One 0x28-byte textured-quad record of a panel's quad table: clut index, four vertices, the face
  * normal and four packed uv pairs. */
 typedef struct PanelPiece {

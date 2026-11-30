@@ -3,6 +3,7 @@
 
 #include "common/geometry.h"
 #include "game/character.h"
+#include "gfx/prim.h"
 #include "types.h"
 
 #define PARTY_FLAGS             0x80144F59u
@@ -79,8 +80,8 @@ extern FormationOrder  g_MenuFormationOrder;
 extern s32             g_MenuFormationArrow[3][2];
 extern s32             g_MenuFormationArrowTurned[3][2];
 extern s32             g_MenuFormationSpots[PARTY_SLOT_COUNT][2];
-extern u8              g_MenuFormationFrameLeft[];
-extern u8              g_MenuFormationFrameMiddle[];
-extern u8              g_MenuFormationFrameRight[];
+extern SpriteRunPart   g_MenuFormationFrameLeft[11];
+extern SpriteRunPart   g_MenuFormationFrameMiddle[3];
+extern SpriteRunPart   g_MenuFormationFrameRight[7];
 
 #endif

@@ -19,38 +19,38 @@ extern u8  D_80148654;
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
-extern s8   D_80144DE4;
-extern char g_MenuStatFormat[];
-extern char g_MenuExperienceFormat[];
-extern char g_MenuExperienceBlank[];
-extern char g_MenuZennyFormat[];
-extern s8   D_80148511;
-extern u8   D_80148656;
-extern s8   D_80148658;
-extern u8   D_8018E244;
+extern s8            D_80144DE4;
+extern char          g_MenuStatFormat[];
+extern char          g_MenuExperienceFormat[];
+extern char          g_MenuExperienceBlank[];
+extern char          g_MenuZennyFormat[];
+extern s8            D_80148511;
+extern u8            D_80148656;
+extern s8            D_80148658;
+extern u8            D_8018E244;
 /* D_801D0C48 */
-extern char g_MenuClockFormat[];
+extern char          g_MenuClockFormat[];
 /* g_EmiOverlayHeader */
 /* D_801D0D80 */
-extern u8   g_SaveSlotLevelFormat[];
+extern u8            g_SaveSlotLevelFormat[];
 /* D_801D0D84 */
-extern u8   g_SaveSlotTimeFormat[];
-extern u8*  D_801D8744[4];
+extern u8            g_SaveSlotTimeFormat[];
+extern u8*           D_801D8744[4];
 /* The icon of each equipment slot. */
-extern u8   D_801D8754[];
+extern u8            D_801D8754[];
 /* The item category of each equipment slot. */
-extern u8   D_801D875C[];
-extern u16  D_801D8ECC[];
-extern u8   g_MenuCaptionRight[];
-extern u8   g_MenuClockCaption[];
-extern u8   g_MenuCommandFrame[];
-extern u8   g_MenuCommandFrameSelected[];
+extern u8            D_801D875C[];
+extern u16           D_801D8ECC[];
+extern SpriteRunPart g_MenuCaptionRight[4];
+extern SpriteRunPart g_MenuClockCaption[6];
+extern SpriteRunPart g_MenuCommandFrame[8];
+extern SpriteRunPart g_MenuCommandFrameSelected[8];
 /* D_801D0D90 */
-extern u8   g_SaveSlotTimeColon[];
+extern u8            g_SaveSlotTimeColon[];
 /* D_801D0D94 */
-extern u8   g_SaveCardPortLabelFirst[];
+extern u8            g_SaveCardPortLabelFirst[];
 /* D_801D0D98 */
-extern u8   g_SaveCardPortLabelSecond[];
+extern u8            g_SaveCardPortLabelSecond[];
 
 /* The eighth character record is the equipment menu's work record. */
 #define MENU_BATE_CHARACTER_RECORD 7
@@ -66,49 +66,49 @@ extern u8   g_SaveCardPortLabelSecond[];
 
 /* The overlay's step and sub-step handler pools; the tables are views into one callback run, selected by the shared menu step bytes. */
 /* D_801D86E0 */
-extern Callback g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT];
-extern s8       D_801D86F0;
-extern u8       g_MenuLabelAgility[];
-extern u8       D_801D8B18[];
-extern u8       D_801D8B20[];
+extern Callback      g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT];
+extern s8            D_801D86F0;
+extern u8            g_MenuLabelAgility[];
+extern u8            D_801D8B18[];
+extern u8            D_801D8B20[];
 /* D_801D8B38 */
-extern u8       g_MenuEquipRowIcons[];
+extern u8            g_MenuEquipRowIcons[];
 /* D_801D8B40 */
-extern u8       g_MenuLabelEquip[];
-extern u8       D_801D8B48[];
-extern u8       D_801D8B4C[];
-extern u8       g_MenuPortraitAtlas[];
+extern u8            g_MenuLabelEquip[];
+extern u8            D_801D8B48[];
+extern u8            D_801D8B4C[];
+extern u8            g_MenuPortraitAtlas[];
 /* D_801D8700 */
-extern Callback g_MenuBateStep2StepHandlers[MENU_BATE_STEP2_COUNT];
-extern u8       g_MenuCaptionIcon[];
-extern u8       g_MenuClockColon[];
-extern u8*      g_MenuCommandLabels[];
-extern u8       g_MenuCommandRows[][5];
-extern u8*      g_ItemCategoryIds[];
-extern u8*      g_ItemCategoryCounts[];
+extern Callback      g_MenuBateStep2StepHandlers[MENU_BATE_STEP2_COUNT];
+extern u8            g_MenuCaptionIcon[];
+extern u8            g_MenuClockColon[];
+extern u8*           g_MenuCommandLabels[];
+extern u8            g_MenuCommandRows[][5];
+extern u8*           g_ItemCategoryIds[];
+extern u8*           g_ItemCategoryCounts[];
 /* D_801D870C */
-extern Callback g_MenuBateStep2Sub0StepHandlers[MENU_BATE_STEP2_SUB0_COUNT];
+extern Callback      g_MenuBateStep2Sub0StepHandlers[MENU_BATE_STEP2_SUB0_COUNT];
 /* D_801D8718 */
-extern Callback g_MenuBateStep2Sub1StepHandlers[MENU_BATE_STEP2_SUB1_COUNT];
+extern Callback      g_MenuBateStep2Sub1StepHandlers[MENU_BATE_STEP2_SUB1_COUNT];
 /* D_801D8720 */
-extern Callback g_MenuBateStep2Sub2StepHandlers[MENU_BATE_STEP2_SUB2_COUNT];
+extern Callback      g_MenuBateStep2Sub2StepHandlers[MENU_BATE_STEP2_SUB2_COUNT];
 /* D_801D8764 */
-extern Callback g_MenuBateStep3StepHandlers[MENU_BATE_STEP3_COUNT];
+extern Callback      g_MenuBateStep3StepHandlers[MENU_BATE_STEP3_COUNT];
 /* D_801D8770 */
-extern Callback g_MenuBateStep3Sub0StepHandlers[MENU_BATE_STEP3_SUB0_COUNT];
-extern u8       D_801D8778[];
+extern Callback      g_MenuBateStep3Sub0StepHandlers[MENU_BATE_STEP3_SUB0_COUNT];
+extern u8            D_801D8778[];
 /* D_801D893C */
-extern u8       g_MenuListTab2OffSprites[];
+extern SpriteRunPart g_MenuListTab2OffSprites[4];
 /* D_801D8954 */
-extern u8       g_MenuListTab2OnSprites[];
+extern SpriteRunPart g_MenuListTab2OnSprites[4];
 /* D_801D896C */
-extern u8       g_MenuListTab1OffSprites[];
+extern SpriteRunPart g_MenuListTab1OffSprites[4];
 /* D_801D8978 */
-extern u8       g_MenuListTab1OnSprites[];
+extern SpriteRunPart g_MenuListTab1OnSprites[4];
 /* D_801D8984 */
-extern u8       D_801D8984[];
+extern u8            D_801D8984[];
 /* D_801D8E80 */
-extern u8*      g_MenuAbilityListNames[];
+extern u8*           g_MenuAbilityListNames[];
 
 extern const char g_MenuInventoryCountFormat[];
 
