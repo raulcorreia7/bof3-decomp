@@ -346,22 +346,22 @@ extern Callback g_MenuStartStep8Handlers[];
 /* D_801EC58C */
 extern Callback g_MenuConfigScreenStepHandlers[];
 /* A glyph row is a run of 3-byte records {s8 dx, s8 dy, u8 glyph} in 8-pixel units that UI_SpriteDrawRun draws until glyph 0xFF; g_MenuCaptionRight packs several such runs and the label strings in one row. */
-extern u8       g_MenuCaptionRight[688];
+extern SpriteRunPart g_MenuCaptionRight[4];
 /* D_801EC754 */
-extern u8       g_MenuListTab2OffSprites[];
+extern SpriteRunPart g_MenuListTab2OffSprites[4];
 /* D_801EC76C */
-extern u8       g_MenuListTab2OnSprites[];
+extern SpriteRunPart g_MenuListTab2OnSprites[4];
 extern char     g_MenuInventoryCountFormat[];
 /* D_801EC784 */
-extern u8       g_MenuListTab1OffSprites[];
+extern SpriteRunPart g_MenuListTab1OffSprites[4];
 /* D_801EC790 */
-extern u8       g_MenuListTab1OnSprites[];
-extern u8       g_MenuExperienceSprites[];
+extern SpriteRunPart g_MenuListTab1OnSprites[4];
+extern SpriteRunPart g_MenuExperienceSprites[30];
 extern u8       g_MenuLabelAgility[4];
 extern u8       g_MenuEquipRowIcons[8]; /* equipment-row sprites. @source: read:Menu_DrawEquipmentPanel */
 extern u8       g_MenuLabelEquip[8];    /* the equipment panel caption. @source: read:Menu_DrawEquipmentPanel */
 extern u8       g_MenuPortraitAtlas[96];
-extern u8       g_MenuCaptionIcon[792];
+extern u8       g_MenuCaptionIcon[4];
 extern s32      D_801ECC98[];
 /* D_801ECCF8 */
 extern Callback g_MenuConfigOpenStepHandlers[];
@@ -424,9 +424,9 @@ extern Callback        g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE
 extern Callback        g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT];
 /* D_801ED45C */
 extern Callback        g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT];
-extern u8              D_801ED468[];
-extern u8              D_801ED48C[];
-extern u8              D_801ED498[];
+extern SpriteRunPart   g_MenuSortWindowHeader[12];
+extern SpriteRunPart   g_MenuSortRowFrame[3];
+extern SpriteRunPart   g_MenuSortWindowFooter[15];
 extern u32             D_801ED534[];
 extern u8              D_801ED560[][6];
 /* D_801ED58C */
@@ -484,7 +484,7 @@ extern u8              s_SkillOrderTypes[3][6];
 extern Callback        g_MenuConfigStepHandlers[5];
 extern Callback        g_MenuCampStepHandlers[5];
 /* D_801ED05C */
-extern u8              g_NameEntryControlsFrame[];
+extern SpriteRunPart   g_NameEntryControlsFrame[54];
 
 /* The name entry command labels, the grid's dot string and the control window's sprite table. */
 /* D_801ED1B8 */
@@ -894,11 +894,11 @@ extern s32             D_801EC488;
 extern u8              D_801EC4A4[];    /* 6-byte rows: entry count, then up to five entries */
 extern PartyChangeCell D_801EC548[][2]; /* by row, then side */
 extern s32             D_801EC598;
-extern u8              g_MenuClockCaption[];
-extern u8              g_MenuCommandFrame[];
-extern u8              g_MenuCommandFrameSelected[];
-extern u8              D_801EC930[];
-extern u8              D_801EC938[];
+extern SpriteRunPart g_MenuClockCaption[6];
+extern SpriteRunPart g_MenuCommandFrame[8];
+extern SpriteRunPart g_MenuCommandFrameSelected[8];
+extern u8              g_MenuLabelPoison[8];
+extern u8              g_MenuLabelConfusion[8];
 extern u8              g_MenuClockColon[];
 extern u8*             g_MenuCommandLabels[];  /* label id -> button text */
 extern u8              g_MenuCommandRows[][5]; /* button count, then four label ids */

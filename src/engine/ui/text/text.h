@@ -55,8 +55,20 @@ void        UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 flags)
 UvRect*     UI_SpriteGetRect(u8 sprite_id, u8 flags);
 /* func_801AF2A0 */
 void        UI_SpriteDraw(s16 x, s16 y, u8 sprite_id, u8 flags);
+/* One sprite of a run: its offset from the run's origin in 8-pixel units and its UI_SpriteDraw sprite id. A run ends
+ * at the part whose sprite id is SPRITE_RUN_END. */
+typedef struct SpriteRunPart {
+    s8 dx;
+    s8 dy;
+    u8 sprite_id;
+} SpriteRunPart;
+
+ASSERT_SIZE(SpriteRunPart, 0x3);
+
+#define SPRITE_RUN_END 0xFF
+
 /* func_801AF390 */
-void        UI_SpriteDrawRun(s16 base_x, s16 base_y, const u8* record_table, u8 flags);
+void        UI_SpriteDrawRun(s16 base_x, s16 base_y, const SpriteRunPart* run, u8 flags);
 /* func_801AF800 */
 void        UI_ListDrawItemRow(s16 record_x, s32 record_y, u8 text_shade, u8 category, s32 item_id, s32 quantity, s32 sprite_flag);
 /* func_801AFA1C */

@@ -380,6 +380,8 @@ g_MenuListTab1OnSprites = { addr = 0x801EC790, source = "the sprite run of the l
 g_MenuExperienceSprites = { addr = 0x801EC79C, source = "Sprite run drawn over the experience window by the experience window draw." }
 g_MenuEquipStatSprites = { addr = 0x801EC7F8, source = "Sprite run of the equip stat window frame that Menu_DrawEquipStatWindow draws over the window." }
 g_SaveSlotFrameSprites = { addr = 0x801EC854, source = "Sprite run of a save slot row frame." }
+g_MenuLabelPoison = { addr = 0x801EC930, source = "Text of the poison label, drawn by the character window at the right of the level while the character is poisoned." }
+g_MenuLabelConfusion = { addr = 0x801EC938, source = "Text of the confusion label, drawn by the character window at the right of the level while the character is confused." }
 g_MenuLabelPower = { addr = 0x801EC940, source = "Text of the power label, drawn by Menu_DrawStatPanel at the left of the first stat row." }
 g_MenuLabelDefense = { addr = 0x801EC944, source = "Text of the defense label, drawn by Menu_DrawStatPanel at the left of the second stat row." }
 g_MenuLabelIntelligence = { addr = 0x801EC948, source = "Text of the intelligence label, drawn by Menu_DrawStatPanel at the second column of the first stat row." }
@@ -426,6 +428,9 @@ g_MenuStartCursorFrames = { addr = 0x801ED42C, size = 0x10, source = "The width 
 g_MenuFormationPanelStepHandlers = { addr = 0x801ED43C, source = "the state handlers of panel mode 11, indexed by the panel task state" }
 g_MenuStartInventoryStepHandlers = { addr = 0x801ED448, source = "the state handlers of panel mode 12, indexed by the panel task state" }
 g_MenuStartCommandsStepHandlers = { addr = 0x801ED45C, source = "the state handlers of panel mode 13, indexed by the panel task state" }
+g_MenuSortWindowHeader = { addr = 0x801ED468, source = "Sprite run drawn once at the origin of the sort window by Menu_SortPanel." }
+g_MenuSortRowFrame = { addr = 0x801ED48C, source = "Sprite run drawn at each of the two tile rows of every sort option by Menu_SortPanel." }
+g_MenuSortWindowFooter = { addr = 0x801ED498, source = "Sprite run drawn below the last sort option by Menu_SortPanel." }
 g_MenuStartEquipCompareStepHandlers = { addr = 0x801ED58C, source = "the state handlers of panel mode 16, indexed by the panel task state" }
 g_MenuStartAbilitiesStepHandlers = { addr = 0x801ED5A0, source = "the state handlers of panel mode 17, indexed by the panel task state" }
 g_MenuEquipChoiceStepHandlers = { addr = 0x801ED5B4, source = "the state handlers of panel mode 18, indexed by the panel task state" }
