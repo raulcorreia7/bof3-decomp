@@ -15,12 +15,12 @@ MATCH void BMagic_CycloneStart(void) {
     u32          i;
     u32          odd;
 
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = g_Battle.selected_actor->pos.z.fixed;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_Battle.selected_actor->pos.z.fixed;
+    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     i   = 0;
     odd = 1;
@@ -35,9 +35,9 @@ MATCH void BMagic_CycloneStart(void) {
         do {
             g_BattleEffects[slot].target.party = work;
         } while (0);
-        count = counter->param.unk_0B;
+        count = counter->param.tick;
         i += 1;
-        counter->param.unk_0B = count + 1;
+        counter->param.tick = count + 1;
         odd += 2;
     } while (i < 8);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -88,7 +88,7 @@ MATCH s32 BMagic_CycloneFunnelWait(void) {
         work                           = SELF(PartyMember);
         WorldPos_Copy(&work->pos, &battler->pos);
         SELF(PartyMember)->unk_20 = (ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed) + ANGLE_180) & ANGLE_MASK;
-        if (SELF(PartyMember)->param.unk_0B & 1) {
+        if (SELF(PartyMember)->param.tick & 1) {
             SELF(PartyMember)->unk_18 = -(RANDOM_MASK(3) + 4);
         } else {
             SELF(PartyMember)->unk_18 = RANDOM_MASK(3) + 4;
@@ -111,7 +111,7 @@ MATCH void BMagic_CycloneFunnelApproach(void) {
     } else {
         battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
     }
-    if (SELF(PartyMember)->param.unk_0B & 0x1) {
+    if (SELF(PartyMember)->param.tick & 0x1) {
         SELF(PartyMember)->unk_20 = (SELF(PartyMember)->unk_20 + ANGLE_45) & ANGLE_MASK;
     } else {
         SELF(PartyMember)->unk_20 = (SELF(PartyMember)->unk_20 - ANGLE_45) & ANGLE_MASK;
@@ -135,7 +135,7 @@ MATCH void BMagic_CycloneFunnelOrbit(void) {
     } else {
         battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
     }
-    if (SELF(PartyMember)->param.unk_0B & 0x1) {
+    if (SELF(PartyMember)->param.tick & 0x1) {
         SELF(PartyMember)->unk_20 = (SELF(PartyMember)->unk_20 + ANGLE_45) & ANGLE_MASK;
     } else {
         SELF(PartyMember)->unk_20 = (SELF(PartyMember)->unk_20 - ANGLE_45) & ANGLE_MASK;
@@ -172,7 +172,7 @@ MATCH void BMagic_CycloneFunnelRise(void) {
     position_task->pos.x.fixed = position_task->pos.x.fixed + position_task->unk_0C;
     position_task->pos.y.fixed = position_task->pos.y.fixed + position_task->unk_10;
     COORD_INT(position_task->pos.z) += 0x40;
-    if (position_task->param.unk_0B & 1) {
+    if (position_task->param.tick & 1) {
         angle = position_task->unk_20 + ANGLE_45;
     } else {
         angle = position_task->unk_20 - ANGLE_45;
@@ -184,7 +184,7 @@ MATCH void BMagic_CycloneFunnelRise(void) {
     timer_task->timer = timer;
     if (timer == 0) {
         battler = g_BattleEffectBattler;
-        battler->param.unk_0B -= 1;
+        battler->param.tick -= 1;
         Effect_Reset();
     }
 }

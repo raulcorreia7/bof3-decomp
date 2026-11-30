@@ -11,8 +11,8 @@ MATCH void func_801EEC70(void) {
     u32          slot;
     u8           i;
 
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->unk_09 = 10;
     SELF(PartyMember)->header.mode += 1;
@@ -25,7 +25,7 @@ MATCH void func_801EEC70(void) {
         g_BattleEffects[slot].arg.unk_09   = ((i ^ 0xF) - 3) * 8;
         g_BattleEffects[slot].target.party = work;
         g_BattleEffects[slot].unk_08       = SELF(PartyMember)->facing;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
         i++;
     } while (i < 12);
 }
@@ -101,7 +101,7 @@ MATCH void func_801EF158(void) {
     count                     = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer  = count;
     if (!(count & BYTE_MASK)) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }

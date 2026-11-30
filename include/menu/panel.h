@@ -327,6 +327,14 @@ typedef struct MenuPanelPick {
     u8 disabled; /* the camp icon row: non-zero draws its last icon dim and keeps it from being picked */
 } MenuPanelPick;
 
+/* The shop's sale panel: the item on offer and how many are sold. */
+typedef struct MenuPanelSale {
+    u8 pad_08[2];
+    u8 category; /* the item category, Shop_GetSellPrice's first argument */
+    u8 item_id;  /* the item in the category */
+    u8 count;    /* how many; the total price is the price times this */
+} MenuPanelSale;
+
 /* The frame drawn around the cursor of the start menu. */
 typedef struct MenuPanelFrame {
     u8 pad_08[2];
@@ -359,6 +367,7 @@ typedef union MenuPanelCells {
     MenuPanelMember    member;    /* the per-member panels */
     MenuPanelCommands  commands;  /* the command row */
     MenuPanelPick      pick;      /* the shop's command list and the camp icon row */
+    MenuPanelSale      sale;      /* the shop's sale panel */
     MenuPanelFrame     frame;     /* the cursor frame */
     MenuPanelCellsRaw  addr;      /* cells whose purpose is not read yet, by address */
 } MenuPanelCells;

@@ -12,7 +12,7 @@ MATCH void func_801EED04(void) {
     u8 slot;
     u8 battler;
 
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     BMAGIC_CLEAR_EFFECTS(i);
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -20,13 +20,13 @@ MATCH void func_801EED04(void) {
             if (!Battle_SlotIsBlocked(battler)) {
                 slot                               = Battle_AllocEffect(1, 39);
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                g_BattleEffects[slot].unk_04       = SELF(PartyMember)->param.unk_0B;
+                g_BattleEffects[slot].unk_04       = SELF(PartyMember)->param.tick;
                 g_BattleEffects[slot].arg.unk_09   = i * 8 + 1;
                 g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed + 0x800000;
                 g_BattleEffects[slot].pos.z.part.integer += ENCOUNTER_ENEMIES[g_BattleEnemyBattlers[i].type].height;
-                SELF(PartyMember)->param.unk_0B += 1;
+                SELF(PartyMember)->param.tick += 1;
             }
         }
     } else {
@@ -34,12 +34,12 @@ MATCH void func_801EED04(void) {
             if (!Battle_SlotIsBlocked(i)) {
                 slot                               = Battle_AllocEffect(1, 39);
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                g_BattleEffects[slot].unk_04       = SELF(PartyMember)->param.unk_0B;
+                g_BattleEffects[slot].unk_04       = SELF(PartyMember)->param.tick;
                 g_BattleEffects[slot].arg.unk_09   = i * 8 + 1;
                 g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed + 0x800000;
-                SELF(PartyMember)->param.unk_0B += 1;
+                SELF(PartyMember)->param.tick += 1;
             }
         }
     }
@@ -68,7 +68,7 @@ MATCH void BMagic_SilenceChildSpawn(void) {
     u8           slot;
     u8           i;
 
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < 4; i++) {
         slot                                   = BMagic_AllocEffect();
         work                                   = SELF(PartyMember);
@@ -77,7 +77,7 @@ MATCH void BMagic_SilenceChildSpawn(void) {
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
         BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 2 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
     }
     for (i = 0; i < 4; i++) {
         slot                                   = BMagic_AllocEffect();
@@ -86,7 +86,7 @@ MATCH void BMagic_SilenceChildSpawn(void) {
         BMAGIC_EFFECT_SLOTS[slot].unk_04       = i;
         BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 2 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
     }
     SELF(PartyMember)->header.step++;
     if (SELF(PartyMember)->unk_04 == 0) {
@@ -96,7 +96,7 @@ MATCH void BMagic_SilenceChildSpawn(void) {
 
 /* func_801EF2C0 */
 MATCH void BMagic_SilenceChildWait(void) {
-    if (SELF(PartyMember)->param.unk_0B == 2) {
+    if (SELF(PartyMember)->param.tick == 2) {
         SELF(PartyMember)->unk_04 = 0;
         SELF(PartyMember)->unk_09 = 8;
         SELF(PartyMember)->timer  = 16;
@@ -129,8 +129,8 @@ MATCH void BMagic_SilenceChildRing(void) {
         timer                                  = SELF(PartyMember)->timer - 1;
         SELF(PartyMember)->timer               = timer;
         if (timer == 0) {
-            SELF(PartyMember)->param.unk_0B = 0x82;
-            SELF(PartyMember)->unk_09       = 0;
+            SELF(PartyMember)->param.tick = 0x82;
+            SELF(PartyMember)->unk_09     = 0;
             SELF(PartyMember)->header.step += 1;
         }
     }
@@ -160,9 +160,9 @@ MATCH void BMagic_SilenceChildGrow(void) {
 MATCH void BMagic_SilenceChildEnd(void) {
     PartyMember* work;
 
-    if (SELF(PartyMember)->param.unk_0B == 0x80) {
-        work               = (PartyMember*)g_BattleEffectBattler;
-        work->param.unk_0B = work->param.unk_0B - 1;
+    if (SELF(PartyMember)->param.tick == 0x80) {
+        work             = (PartyMember*)g_BattleEffectBattler;
+        work->param.tick = work->param.tick - 1;
         Effect_Reset();
     }
 }
@@ -246,11 +246,11 @@ MATCH void BMagic_SilenceOrbitStart(void) {
         SELF(PartyMember)->unk_0C = 0x100;
         SELF(PartyMember)->unk_18 = 4;
         if (SELF(PartyMember)->header.mode != 0) {
-            SELF(PartyMember)->param.unk_0B = 0;
-            SELF(PartyMember)->unk_09       = 0;
+            SELF(PartyMember)->param.tick = 0;
+            SELF(PartyMember)->unk_09     = 0;
         } else {
-            SELF(PartyMember)->param.unk_0B = 8;
-            SELF(PartyMember)->unk_09       = 0x1F;
+            SELF(PartyMember)->param.tick = 8;
+            SELF(PartyMember)->unk_09     = 0x1F;
         }
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
@@ -263,7 +263,7 @@ MATCH void BMagic_SilenceOrbitSpin(void) {
     PartyMember* battler;
     s32          offset;
 
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     g_ScratchPad.cells.words[1]    = (++SELF(PartyMember)->unk_09 & 0x3F) << 6;
     g_ScratchPad.cells.words[0]    = SELF(PartyMember)->unk_0C -= SELF(PartyMember)->unk_18;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rsin(g_ScratchPad.cells.words[1]) * g_ScratchPad.cells.words[0]) >> 3);
@@ -277,7 +277,7 @@ MATCH void BMagic_SilenceOrbitSpin(void) {
     }
     if (SELF(PartyMember)->unk_0C == 0) {
         if (SELF(PartyMember)->unk_04 != 0) {
-            BATTLE_ACTIVE_WORK->param.unk_0B -= 1;
+            BATTLE_ACTIVE_WORK->param.tick -= 1;
             SELF(PartyMember)->header.flags = 0;
             SELF(PartyMember)->header.mode  = 0;
             SELF(PartyMember)->header.step  = 0;
@@ -295,7 +295,7 @@ MATCH void BMagic_SilenceOrbitWait(void) {
     PartyMember* work;
 
     active = BATTLE_ACTIVE_WORK;
-    if (active->param.unk_0B == 130) {
+    if (active->param.tick == 130) {
         work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;
     }
@@ -307,7 +307,7 @@ MATCH void func_801EFCE0(void) {
     timer                    = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer;
     if (!(timer & BYTE_MASK)) {
-        BATTLE_ACTIVE_WORK->param.unk_0B -= 1;
+        BATTLE_ACTIVE_WORK->param.tick -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
@@ -329,9 +329,9 @@ MATCH void BMagic_SilenceRiseStart(void) {
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = BATTLE_ACTIVE_WORK->pos.z.fixed;
     if (SELF(PartyMember)->header.mode == 2) {
-        SELF(PartyMember)->param.unk_0B = 0;
+        SELF(PartyMember)->param.tick = 0;
     } else {
-        SELF(PartyMember)->param.unk_0B = 8;
+        SELF(PartyMember)->param.tick = 8;
     }
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 32;
@@ -365,7 +365,7 @@ MATCH void func_801EFF50(void) {
 
     ;
     PushMatrix();
-    setVector(&rot, 0, 0, (SELF(PartyMember)->param.unk_0B & 0x3f) << 6);
+    setVector(&rot, 0, 0, (SELF(PartyMember)->param.tick & 0x3f) << 6);
     setVector(&pos, (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -(COORD_INT(SELF(PartyMember)->pos.z) + 0x200) / 2);
     RotTransMatrix(&pos, matrix, &flags);
     Camera_SetModelMatrix(&rot, &matrix);

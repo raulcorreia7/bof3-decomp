@@ -15,21 +15,21 @@ MATCH void BMagic_RagnarokStart(void) {
     u16*         dst;
 
     Battle_CenterCamera();
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0x58;
+    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 0x58;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 16) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     slot                               = Battle_AllocEffect(1, 16) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.unk_09   = 0x28;
     g_BattleEffects[slot].target.party = work;
-    SELF(PartyMember)->param.unk_0B += 1;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.tick += 1;
     /* Copies arena palette rows 26 and 2 into the work copy with STP set, then restores the color 0 of each. */
     dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
@@ -49,7 +49,7 @@ MATCH void BMagic_RagnarokStart(void) {
 
 /* func_801EEE68 */
 MATCH void BMagic_RagnarokWaitChildren(void) {
-    if (SELF(PartyMember)->param.unk_0B == 2) {
+    if (SELF(PartyMember)->param.tick == 2) {
         SND_SEQueueSelection(0x101);
         SELF(PartyMember)->unk_09 = 0;
         SELF(PartyMember)->timer  = 0;
@@ -83,7 +83,7 @@ MATCH void BMagic_RagnarokBurst(void) {
     PartyMember* work;
 
     BMagic_RagnarokDrawScreenTint();
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         func_800A9610(g_Battle.target_selector, 16);
         for (i = 0; i < 6; i++) {
             slot                               = Battle_AllocEffect(1, 16) & BYTE_MASK;
@@ -91,7 +91,7 @@ MATCH void BMagic_RagnarokBurst(void) {
             g_BattleEffects[slot].header.mode  = 2;
             g_BattleEffects[slot].unk_0B       = i;
             g_BattleEffects[slot].target.party = work;
-            SELF(PartyMember)->param.unk_0B += 1;
+            SELF(PartyMember)->param.tick += 1;
         }
         SELF(PartyMember)->header.mode += 1;
     }
@@ -215,7 +215,7 @@ MATCH void BMagic_RagnarokSpriteClimb(void) {
     position                          = SELF(PartyMember)->screen_y.value - 4;
     SELF(PartyMember)->screen_y.value = position;
     if ((s16)position < 178) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -228,7 +228,7 @@ MATCH void BMagic_RagnarokSpriteLeave(void) {
     position                          = SELF(PartyMember)->screen_y.value - 2;
     SELF(PartyMember)->screen_y.value = position;
     if ((s16)position < 128) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }
@@ -326,8 +326,8 @@ MATCH void BMagic_RagnarokSparkInit(void) {
 
     work                     = SELF(PartyMember);
     channel                  = &g_AreaScrollTargetX;
-    work->pos.x.fixed        = channel[0] + D_801F04A4[work->param.unk_0B].x;
-    work->pos.y.fixed        = channel[1] + D_801F04A4[work->param.unk_0B].y;
+    work->pos.x.fixed        = channel[0] + D_801F04A4[work->param.tick].x;
+    work->pos.y.fixed        = channel[1] + D_801F04A4[work->param.tick].y;
     work->pos.z.fixed        = g_BattleEffectBattler->pos.z.fixed;
     work->unk_09             = 0x60;
     SELF(PartyMember)->timer = 0x40;

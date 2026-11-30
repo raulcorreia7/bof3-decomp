@@ -25,7 +25,7 @@ MATCH void BMagic_SuperComboInit(void) {
     }
     SELF(PartyMember)->screen_x.value = SCREEN_HALF_WIDTH;
     SELF(PartyMember)->screen_y.value = 112;
-    SELF(PartyMember)->param.unk_0B   = 0;
+    SELF(PartyMember)->param.tick     = 0;
     SELF(PartyMember)->unk_09         = 30;
     SELF(PartyMember)->timer          = 0;
     SELF(PartyMember)->header.mode += 1;
@@ -66,7 +66,7 @@ MATCH void BMagic_SuperComboPickButton(void) {
     delay                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = delay;
     if (delay == 0) {
-        SELF(PartyMember)->param.unk_0B = RANDOM_MASK(3);
+        SELF(PartyMember)->param.tick = RANDOM_MASK(3);
         if (SELF(PartyMember)->timer < 16) {
             SELF(PartyMember)->unk_09 = g_BMagicSuperComboPressTimes[SELF(PartyMember)->timer];
         } else {
@@ -82,9 +82,9 @@ MATCH void BMagic_SuperComboReadButton(void) {
     u8 time_left;
 
     BMagic_SuperComboDrawBox(4);
-    BMagic_SuperComboDrawButton(SELF(PartyMember)->param.unk_0B);
+    BMagic_SuperComboDrawButton(SELF(PartyMember)->param.tick);
     if (g_PadStates[0].pressed & (PADRup | PADRdown | PADRleft | PADRright)) {
-        if (g_PadStates[0].pressed != g_BMagicSuperComboButtonMasks[SELF(PartyMember)->param.unk_0B]) {
+        if (g_PadStates[0].pressed != g_BMagicSuperComboButtonMasks[SELF(PartyMember)->param.tick]) {
             SELF(PartyMember)->unk_09      = 6;
             SELF(PartyMember)->header.mode = BMAGIC_SUPER_COMBO_MODE_WAIT_RESULT;
         } else {
@@ -135,23 +135,23 @@ MATCH void BMagic_SuperComboShowHitCount(void) {
 
 /* func_801EF12C */
 MATCH void BMagic_SuperComboStartAttack(void) {
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     BMagic_SuperComboStrikeSpawn();
     BMagic_SuperComboAfterimageSpawn();
-    SELF(PartyMember)->unk_04 = SELF(PartyMember)->param.unk_0B;
+    SELF(PartyMember)->unk_04 = SELF(PartyMember)->param.tick;
     g_BattleEffectBattler->header.flags |= ACTOR_FLAG_HIDDEN;
     SND_SEQueueSelection(0x100);
 }
 
 /* func_801EF1FC */
 MATCH void BMagic_SuperComboEndAttack(void) {
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         g_BattleActiveActor->header.flags &= ~ACTOR_FLAG_HIDDEN;
         Battle_SelectActiveBattlerScript(4, 0);
         SELF(PartyMember)->header.mode += 1;
@@ -278,9 +278,9 @@ MATCH void BMagic_SuperComboStrikeEnd(void) {
     u8           step;
 
     work = BATTLE_ACTIVE_WORK;
-    step = work->param.unk_0B;
+    step = work->param.tick;
     if (step < 2) {
-        work->param.unk_0B = step - 1;
+        work->param.tick = step - 1;
         Effect_Reset();
     }
 }
@@ -319,11 +319,11 @@ MATCH void BMagic_SuperComboAfterimageStart(void) {
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->header.flags |= 0x20;
         SELF(PartyMember)->unk_5C = 3;
-        SELF(PartyMember)->unk_5D = -(SELF(PartyMember)->param.unk_0B << 4);
-        SELF(PartyMember)->unk_5F = -(SELF(PartyMember)->param.unk_0B << 4);
-        SELF(PartyMember)->unk_5E = -(SELF(PartyMember)->param.unk_0B << 4);
-        GFX_PaletteAllocFade(g_Self, g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.unk_0B].r, g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.unk_0B].g,
-                             g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.unk_0B].b, 1);
+        SELF(PartyMember)->unk_5D = -(SELF(PartyMember)->param.tick << 4);
+        SELF(PartyMember)->unk_5F = -(SELF(PartyMember)->param.tick << 4);
+        SELF(PartyMember)->unk_5E = -(SELF(PartyMember)->param.tick << 4);
+        GFX_PaletteAllocFade(g_Self, g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.tick].r, g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.tick].g,
+                             g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.tick].b, 1);
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -356,7 +356,7 @@ MATCH void BMagic_SuperComboAfterimageEnd(void) {
     Script_AnimStepOnce();
     if ((SELF(PartyMember)->pos.x.fixed == SELF(PartyMember)->unk_18) && (SELF(PartyMember)->pos.y.fixed == SELF(PartyMember)->unk_1C)) {
         GFX_PaletteFreeFadeTarget(g_Self);
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }
@@ -395,13 +395,13 @@ MATCH void BMagic_SuperComboHitImageStart(void) {
         work->unk_2B              = 0;
         work->unk_2C.value        = 0;
         SELF(PartyMember)->unk_28 = 0;
-        SELF(PartyMember)->unk_27 = D_801F0B04[SELF(PartyMember)->param.unk_0B] + 0xB0;
+        SELF(PartyMember)->unk_27 = D_801F0B04[SELF(PartyMember)->param.tick] + 0xB0;
         if (SELF(PartyMember)->unk_04 & 1) {
             SELF(PartyMember)->unk_2A = 1;
         } else {
             SELF(PartyMember)->unk_2A = 0;
         }
-        Script_Select(SELF(PartyMember)->param.unk_0B);
+        Script_Select(SELF(PartyMember)->param.tick);
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -412,8 +412,8 @@ MATCH void BMagic_SuperComboHitImagePlay(void) {
 
     Script_AnimStepOnce();
     if (Script_AnimStepOnce() != 0u) {
-        work               = (PartyMember*)g_BattleEffectBattler;
-        work->param.unk_0B = work->param.unk_0B - 1;
+        work             = (PartyMember*)g_BattleEffectBattler;
+        work->param.tick = work->param.tick - 1;
         Actor_Clear();
     }
 }
@@ -434,7 +434,7 @@ MATCH void BMagic_SuperComboStrikeSpawn(void) {
     strike->header.mode                       = 0;
     strike->header.step                       = 0;
     strike->arg.unk_09                        = 1;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
 }
 
 /* func_801EFEC8 */
@@ -454,7 +454,7 @@ MATCH void BMagic_SuperComboAfterimageSpawn(void) {
         image->header.step                        = 0;
         image->unk_0B                             = i;
         image->arg.unk_09                         = (i + 1) * 4 + 1;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
 }
 
@@ -473,7 +473,7 @@ MATCH void BMagic_SuperComboHitImageSpawn(void) {
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = (i / 2) & 0x7;
         BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = (i * 4) + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
-        g_BattleEffectBattler->param.unk_0B += 1;
+        g_BattleEffectBattler->param.tick += 1;
     }
 }
 

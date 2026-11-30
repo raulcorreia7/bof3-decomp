@@ -32,11 +32,11 @@ NON_MATCHING void BMagic_TornadoStart(void) {
         BMAGIC_EFFECT_SLOTS[i].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[i].header.step  = 0;
     }
-    SELF(PartyMember)->param.unk_0B    = 0;
+    SELF(PartyMember)->param.tick      = 0;
     slot                               = Battle_AllocEffect(1, 0x40);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = g_Self;
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
 
     i     = 0;
     speed = 0x80;
@@ -48,7 +48,7 @@ NON_MATCHING void BMagic_TornadoStart(void) {
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = 3;
         BMAGIC_EFFECT_SLOTS[slot].unk_0C       = speed;
         BMAGIC_EFFECT_SLOTS[slot].unk_14       = 0x800000;
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
     }
     speed = 0xC0;
     for (i = 0, phase = 2; i < 8; i++, phase += 8) {
@@ -60,7 +60,7 @@ NON_MATCHING void BMagic_TornadoStart(void) {
         BMAGIC_EFFECT_SLOTS[slot].unk_0C       = speed;
         work                                   = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].unk_14       = 0x400000;
-        work->param.unk_0B++;
+        work->param.tick++;
     }
     speed = 0x100;
     for (i = 0, phase = 4; i < 8; i++, phase += 8) {
@@ -71,7 +71,7 @@ NON_MATCHING void BMagic_TornadoStart(void) {
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = 1;
         BMAGIC_EFFECT_SLOTS[slot].unk_0C       = speed;
         BMAGIC_EFFECT_SLOTS[slot].unk_14       = 0;
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
     }
 
     i           = 0;
@@ -115,7 +115,7 @@ MATCH void func_801EF118(void) {
     *cell                          = angle << 4;
     SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->unk_18 + (rsin((s16)(angle << 4)) << 6);
     SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->unk_1C + (rcos(*cell) << 6);
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         func_800A9820(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
@@ -357,7 +357,7 @@ MATCH void func_801F012C(void) {
     count       = work->timer - 1;
     work->timer = count;
     if (count == 0) {
-        BATTLE_ACTIVE_WORK->param.unk_0B--;
+        BATTLE_ACTIVE_WORK->param.tick--;
         Actor_Clear();
     }
 }
@@ -379,7 +379,7 @@ MATCH void BMagic_TornadoMoteDraw(void) {
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     prim->clut  = GetClut(0, 506);
     setUVWH(prim, 0, 0, 31, 32);
-    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->timer * SELF(PartyMember)->param.unk_0B;
+    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->timer * SELF(PartyMember)->param.tick;
     setRGB0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }

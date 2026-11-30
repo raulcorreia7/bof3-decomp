@@ -4,7 +4,7 @@ MATCH void Effect_StepWhileTickUnderThree(void) {
     PartyMember* work;
 
     work = (PartyMember*)g_BattleEffectBattler;
-    if (work->param.unk_0B < 3) {
+    if (work->param.tick < 3) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }

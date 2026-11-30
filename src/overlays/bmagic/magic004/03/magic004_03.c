@@ -23,7 +23,7 @@ MATCH void BMagic_ThundrStrikeStart(void) {
     battler                   = g_BattleEffectBattler;
     task                      = SELF(PartyMember);
     WorldPos_Copy(&task->pos, &battler->pos);
-    task->param.unk_0B        = 0;
+    task->param.tick          = 0;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->header.mode++;
     Battle_SelectActiveBattlerScript(12, 2);
@@ -36,14 +36,14 @@ MATCH void BMagic_ThundrStrikeStart(void) {
     g_BattleEffects[slot].unk_06       = 1;
     g_BattleEffects[slot].effect_type  = 70;
     g_BattleEffects[slot].target.party = owner;
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
     slot                               = Battle_AllocEffect(1, 70) & BYTE_MASK;
     parent                             = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = parent;
     g_BattleEffects[slot].unk_03       = SELF(PartyMember)->unk_03;
     g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04;
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
     g_BattleEffectBattler->header.flags |= ACTOR_FLAG_HIDDEN;
     g_Battle.flags |= BATTLE_STATE_DAMAGE_APPLIED;
     BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
@@ -58,7 +58,7 @@ MATCH void BMagic_ThundrStrikeTint(void) {
     PartyMember* battler;
     u8           selector;
 
-    if (SELF(PartyMember)->param.unk_0B < 2) {
+    if (SELF(PartyMember)->param.tick < 2) {
         BMAGIC_SELECT_TARGET_BATTLER();
         SELF(PartyMember)->unk_5D = D_801EFE10[SELF(PartyMember)->unk_04 * 3];
         SELF(PartyMember)->unk_5E = D_801EFE11[SELF(PartyMember)->unk_04 * 3];
@@ -80,7 +80,7 @@ MATCH void BMagic_ThundrStrikeTint(void) {
 MATCH void BMagic_ThundrStrikeHit(void) {
     u16 cue;
 
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         cue = D_801EFE40[SELF(PartyMember)->unk_04];
         if (cue != 0) {
             SND_SEQueueSelection(cue);
@@ -288,7 +288,7 @@ MATCH void func_801EFD84(void) {
         }
     }
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
         return;
     }

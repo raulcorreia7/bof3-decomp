@@ -21,7 +21,7 @@ MATCH void BMagic_InfluenceInit(void) {
     actor                             = g_Battle.selected_actor;
     SELF(PartyMember)->screen_x.value = actor->screen_x.value;
     SELF(PartyMember)->screen_y.value = actor->screen_y.value;
-    SELF(PartyMember)->param.unk_0B   = 0;
+    SELF(PartyMember)->param.tick     = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < BMAGIC_INFLUENCE_RING_COUNT; i++) {
         PartyMember* work;
@@ -32,7 +32,7 @@ MATCH void BMagic_InfluenceInit(void) {
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].arg.unk_09   = i + 1;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
     for (i = 0; i < BMAGIC_INFLUENCE_RING_COUNT; i++) {
         PartyMember* work;
@@ -43,7 +43,7 @@ MATCH void BMagic_InfluenceInit(void) {
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].arg.unk_09   = i + 1;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
     /* Copies the first three CLUTs of arena palette row 26 into the work copy. */
     BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
@@ -112,12 +112,12 @@ MATCH void BMagic_InfluenceRightRingApproach(void) {
     SELF(PartyMember)->unk_0C = step_next;
     SELF(PartyMember)->screen_x.value -= step_next;
     if (SELF(PartyMember)->unk_0C == 0) {
-        if (SELF(PartyMember)->param.unk_0B == 0) {
+        if (SELF(PartyMember)->param.tick == 0) {
             SND_SEQueueSelection(0x103);
             SELF(PartyMember)->header.step += 1;
             return;
         }
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }
@@ -131,7 +131,7 @@ MATCH void BMagic_InfluenceRightRingSpawnMarks(void) {
     SELF(PartyMember)->unk_09 = count;
     if ((count & BYTE_MASK) == 0x10) {
         BMagic_InfluenceSpawnMarks();
-        SELF(PartyMember)->param.unk_0B = 0;
+        SELF(PartyMember)->param.tick = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -142,20 +142,20 @@ MATCH void BMagic_InfluenceRightRingPulse(void) {
     u8 value;
     u8 value2;
 
-    if (SELF(PartyMember)->param.unk_0B != 0) {
+    if (SELF(PartyMember)->param.tick != 0) {
         value                     = SELF(PartyMember)->unk_09 + 4;
         SELF(PartyMember)->unk_09 = value;
         if ((value & BYTE_MASK) == 0x10) {
-            SELF(PartyMember)->param.unk_0B = 0;
+            SELF(PartyMember)->param.tick = 0;
         }
     } else {
         value2                    = SELF(PartyMember)->unk_09 - 2;
         SELF(PartyMember)->unk_09 = value2;
         if (!(value2 & BYTE_MASK)) {
-            SELF(PartyMember)->param.unk_0B = 1;
+            SELF(PartyMember)->param.tick = 1;
         }
     }
-    if (g_BattleEffectBattler->param.unk_0B == 1) {
+    if (g_BattleEffectBattler->param.tick == 1) {
         SND_SEQueueSelection(0x101);
         SELF(PartyMember)->unk_09 = 0x10;
         SELF(PartyMember)->header.step += 1;
@@ -172,7 +172,7 @@ MATCH void BMagic_InfluenceRightRingEnd(void) {
     next        = work->timer - 2;
     work->timer = next;
     if (next == 8) {
-        BATTLE_ACTIVE_WORK->param.unk_0B--;
+        BATTLE_ACTIVE_WORK->param.tick--;
         Effect_Reset();
     }
 }
@@ -216,7 +216,7 @@ MATCH void BMagic_InfluenceLeftRingApproach(void) {
     SELF(PartyMember)->unk_0C = count;
     SELF(PartyMember)->screen_x.value += count;
     if (SELF(PartyMember)->unk_0C == 0) {
-        BATTLE_ACTIVE_WORK->param.unk_0B -= 1;
+        BATTLE_ACTIVE_WORK->param.tick -= 1;
         Effect_Reset();
     }
 }
@@ -234,17 +234,17 @@ MATCH void BMagic_InfluenceMarkStart(void) {
     u8           slot;
     u16          y;
 
-    if (SELF(PartyMember)->param.unk_0B < BATTLE_PARTY_CHARACTERS_COUNT) {
-        battler = &g_Game.members[SELF(PartyMember)->param.unk_0B];
+    if (SELF(PartyMember)->param.tick < BATTLE_PARTY_CHARACTERS_COUNT) {
+        battler = &g_Game.members[SELF(PartyMember)->param.tick];
     } else {
-        battler = (PartyMember*)(g_BattleEnemies + SELF(PartyMember)->param.unk_0B * BATTLE_ENEMY_STRIDE);
+        battler = (PartyMember*)(g_BattleEnemies + SELF(PartyMember)->param.tick * BATTLE_ENEMY_STRIDE);
     }
     GFX_PaletteFreeFadeTarget(battler);
     SELF(PartyMember)->timer          = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
     SELF(PartyMember)->screen_x.value = battler->screen_x.value - 32;
     y                                 = battler->screen_y.value - 12;
     SELF(PartyMember)->screen_y.value = y;
-    slot                              = SELF(PartyMember)->param.unk_0B;
+    slot                              = SELF(PartyMember)->param.tick;
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
         if (g_Game.members[slot].facing < 2) {
             SELF(PartyMember)->screen_y.value = y - s_BattlePanelYOffsets[g_Game.members[slot].chr.character_id * 2];
@@ -280,7 +280,7 @@ MATCH void BMagic_InfluenceMarkFadeOut(void) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
         }
         GFX_PaletteFreeFade(SELF(PartyMember)->timer);
-        Battle_FadePoisonedBattler(SELF(PartyMember)->param.unk_0B);
+        Battle_FadePoisonedBattler(SELF(PartyMember)->param.tick);
         SELF(PartyMember)->unk_09 = 0;
         SELF(PartyMember)->timer  = 4;
         SELF(PartyMember)->header.step += 1;
@@ -336,8 +336,8 @@ MATCH void BMagic_InfluenceDrawFans(void) {
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->timer >> 2) + 1;
     if (SELF(PartyMember)->header.step < 2) {
-        g_ScratchPad.cells.halves[3] = 0x80 - SELF(PartyMember)->param.unk_0B * 48;
-        g_ScratchPad.cells.halves[4] = 0x80 - SELF(PartyMember)->param.unk_0B * 48;
+        g_ScratchPad.cells.halves[3] = 0x80 - SELF(PartyMember)->param.tick * 48;
+        g_ScratchPad.cells.halves[4] = 0x80 - SELF(PartyMember)->param.tick * 48;
     } else {
         g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 6 + 0x80;
         g_ScratchPad.cells.halves[4] = 0x80 - SELF(PartyMember)->unk_09 * 6;
@@ -375,7 +375,7 @@ MATCH void BMagic_InfluenceDrawRing(void) {
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
     if (SELF(PartyMember)->header.step < 2) {
-        g_ScratchPad.cells.halves[3] = 0x80 - SELF(PartyMember)->param.unk_0B * 48;
+        g_ScratchPad.cells.halves[3] = 0x80 - SELF(PartyMember)->param.tick * 48;
     } else {
         g_ScratchPad.cells.halves[3] = 0x80;
     }
@@ -444,7 +444,7 @@ MATCH void BMagic_InfluenceSpawnMarks(void) {
                 g_BattleEffects[slot].unk_04       = count;
                 g_BattleEffects[slot].unk_0B       = i + BATTLE_PARTY_CHARACTERS_COUNT;
                 g_BattleEffects[slot].target.party = work;
-                g_BattleEffectBattler->param.unk_0B += 1;
+                g_BattleEffectBattler->param.tick += 1;
                 count++;
             }
         }
@@ -459,7 +459,7 @@ MATCH void BMagic_InfluenceSpawnMarks(void) {
                 g_BattleEffects[slot].unk_04       = count;
                 g_BattleEffects[slot].unk_0B       = i;
                 g_BattleEffects[slot].target.party = work;
-                g_BattleEffectBattler->param.unk_0B += 1;
+                g_BattleEffectBattler->param.tick += 1;
                 count++;
             }
         }

@@ -4,11 +4,11 @@ MATCH void func_801EF1B8(void) {
     u8 timer;
 
     SELF(PartyMember)->unk_09 -= 1;
-    SELF(PartyMember)->param.unk_0B += 2;
+    SELF(PartyMember)->param.tick += 2;
     timer                    = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer = timer;
     if ((timer & BYTE_MASK) == 0x10) {
-        BATTLE_ACTIVE_WORK->param.unk_0B = 0xFF;
+        BATTLE_ACTIVE_WORK->param.tick = 0xFF;
         Effect_Reset();
     }
 }

@@ -22,10 +22,10 @@ MATCH void func_801EEC88(void) {
     for (; i < 16; i++) {
         dst[i] = src[i];
     }
-    g_GfxPalettePending             = 1;
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0;
-    saved_work                      = SELF(PartyMember);
+    g_GfxPalettePending           = 1;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 0;
+    saved_work                    = SELF(PartyMember);
     SELF_SET(g_BattleEffectBattler);
     Script_AnimStepLoop();
     SELF_SET(saved_work);
@@ -50,7 +50,7 @@ MATCH void BMagic_MainCannonFire(void) {
             g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->unk_09;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             SELF(PartyMember)->unk_09 += 1;
-            SELF(PartyMember)->param.unk_0B += 1;
+            SELF(PartyMember)->param.tick += 1;
         }
         if (SELF(PartyMember)->unk_09 == 6) {
             SELF(PartyMember)->header.mode += 1;
@@ -70,7 +70,7 @@ MATCH void BMagic_MainCannonEnd(void) {
     SELF_SET(g_BattleEffectBattler);
     Script_AnimStepLoop();
     SELF_SET(saved_work);
-    if (saved_work->param.unk_0B == 0) {
+    if (saved_work->param.tick == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();

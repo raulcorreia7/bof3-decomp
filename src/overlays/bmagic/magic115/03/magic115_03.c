@@ -32,8 +32,8 @@ MATCH void BMagic_RemedyStart(void) {
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
     g_GfxPalettePending                                          = 1;
     SND_SEQueueSelection(0x100);
-    SELF(PartyMember)->param.unk_0B = 1;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->param.tick = 1;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -128,7 +128,7 @@ MATCH void BMagic_RemedyOrbit(void) {
         g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
         g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
         g_BattleEffectBattler->unk_09++;
-        g_BattleEffectBattler->param.unk_0B++;
+        g_BattleEffectBattler->param.tick++;
     }
     if (SELF(PartyMember)->unk_09 == 0x40) {
         SELF(PartyMember)->header.flags |= 0x20;

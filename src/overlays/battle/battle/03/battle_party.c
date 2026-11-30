@@ -1261,7 +1261,7 @@ MATCH void Battle_PartyStepAnim(void) {
 }
 
 MATCH void func_801E1B04(void) {
-    SELF(PartyMember)->param.unk_0B = Battle_IsPartyMemberBlocked();
+    SELF(PartyMember)->param.tick = Battle_IsPartyMemberBlocked();
 }
 
 /* func_801E1B2C */

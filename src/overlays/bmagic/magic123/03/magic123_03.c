@@ -61,17 +61,17 @@ MATCH void BMagic_FrostBreathStart(void) {
     }
     SELF(PartyMember)->screen_x.value += SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->screen_y.value += SELF(PartyMember)->unk_10;
-    g_ScratchPad.cells.halves[3]    = SELF(PartyMember)->screen_x.value;
-    g_ScratchPad.cells.halves[4]    = SELF(PartyMember)->screen_y.value;
-    SELF(PartyMember)->unk_14       = ratan2(g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4]);
-    SELF(PartyMember)->param.unk_0B = 0;
+    g_ScratchPad.cells.halves[3]  = SELF(PartyMember)->screen_x.value;
+    g_ScratchPad.cells.halves[4]  = SELF(PartyMember)->screen_y.value;
+    SELF(PartyMember)->unk_14     = ratan2(g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4]);
+    SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
         slot                                   = BMagic_AllocEffect();
         owner                                  = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = i & 1;
         BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = (i >> 2) * 3 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x02));
     Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
@@ -104,11 +104,11 @@ MATCH void BMagic_FrostBreathMoteLaunch(void) {
         } else {
             SELF(PartyMember)->unk_14 = g_BattleEffectBattler->unk_14 - RANDOM_MASK(BYTE_MASK);
         }
-        SELF(PartyMember)->unk_03       = RANDOM_MASK(7);
-        SELF(PartyMember)->unk_0C       = RANDOM_MASK(7) + 8;
-        SELF(PartyMember)->param.unk_0B = rand();
-        SELF(PartyMember)->unk_09       = RANDOM_MASK(0xF) + 8;
-        SELF(PartyMember)->timer        = 2;
+        SELF(PartyMember)->unk_03     = RANDOM_MASK(7);
+        SELF(PartyMember)->unk_0C     = RANDOM_MASK(7) + 8;
+        SELF(PartyMember)->param.tick = rand();
+        SELF(PartyMember)->unk_09     = RANDOM_MASK(0xF) + 8;
+        SELF(PartyMember)->timer      = 2;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -117,9 +117,9 @@ MATCH void BMagic_FrostBreathMoteLaunch(void) {
 MATCH void BMagic_FrostBreathMoteFly(void) {
     s16* angle;
 
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
     angle                        = &g_ScratchPad.cells.halves[2];
-    *angle                       = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((SELF(PartyMember)->param.unk_0B & 0x3F) << 6), 128);
+    *angle                       = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 128);
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(*angle), g_ScratchPad.cells.halves[0]);
     SELF(PartyMember)->screen_y.value += FIXED_MUL(rcos(*angle), g_ScratchPad.cells.halves[0]);
@@ -136,7 +136,7 @@ MATCH void BMagic_FrostBreathMoteFly(void) {
                 SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x01));
             }
         }
-        SELF(PartyMember)->param.unk_0B = 0;
+        SELF(PartyMember)->param.tick = 0;
         SELF(PartyMember)->header.step++;
     }
     if (SELF(PartyMember)->screen_x.signed_value < SCREEN_WIDTH && SELF(PartyMember)->screen_y.signed_value < SCREEN_HEIGHT && SELF(PartyMember)->screen_x.signed_value > 0 &&
@@ -149,12 +149,12 @@ MATCH void BMagic_FrostBreathMoteFly(void) {
 MATCH void func_801EF4AC(void) {
     u8 timer;
 
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     SELF(PartyMember)->unk_09 += 1;
     timer                    = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer;
     if (!(timer & BYTE_MASK)) {
-        BATTLE_ACTIVE_WORK->param.unk_0B -= 1;
+        BATTLE_ACTIVE_WORK->param.tick -= 1;
         Actor_Clear();
         return;
     }
@@ -163,7 +163,7 @@ MATCH void func_801EF4AC(void) {
 
 /* func_801EF550 */
 MATCH void Effect_ClearEffect(void) {
-    BATTLE_ACTIVE_WORK->param.unk_0B--;
+    BATTLE_ACTIVE_WORK->param.tick--;
     Actor_Clear();
 }
 
@@ -239,13 +239,13 @@ MATCH void BMagic_FrostBreathMoteDrawBurst(void) {
     u8       shade;
 
     i                            = 0;
-    g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->param.unk_0B << 1) + 4;
+    g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->param.tick << 1) + 4;
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->timer;
     params                       = g_ScratchPad.cells.halves;
     shade                        = 0x20;
 draw:
     phase     = i << 9;
-    params[0] = (SELF(PartyMember)->param.unk_0B << 1) + 4 + RANDOM_MASK(3);
+    params[0] = (SELF(PartyMember)->param.tick << 1) + 4 + RANDOM_MASK(3);
     params[3] = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(phase), params[0]);
     params[4] = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(phase), params[0]);
 

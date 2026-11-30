@@ -31,7 +31,7 @@ MATCH void BMagic_WeretigerPose(void) {
     Script_Request((battler->facing + 0x38) & BYTE_MASK);
     g_Self = saved;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -100,7 +100,7 @@ MATCH void BMagic_WeretigerBurst(void) {
     task                                      = SELF(PartyMember);
     g_BattleEffects[effect_slot].header.mode  = 1;
     g_BattleEffects[effect_slot].target.party = task;
-    SELF(PartyMember)->param.unk_0B &= 0xFE;
+    SELF(PartyMember)->param.tick &= 0xFE;
     SND_SEPlay(0x101);
     SELF(PartyMember)->header.step++;
 }
@@ -225,7 +225,7 @@ MATCH void BMagic_WeretigerReturn(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (!(work->param.unk_0B & 0x1)) {
+    if (!(work->param.tick & 0x1)) {
         g_AreaScrollTargetCoordX.fixed = work->pos.x.fixed;
         g_AreaScrollTargetCoordY.fixed = work->pos.y.fixed;
         g_AreaCameraHeight             = COORD_INT(work->pos.z);
@@ -414,8 +414,8 @@ MATCH void func_801F009C(void) {
 
 /* func_801F01C4 */
 MATCH void BMagic_WeretigerBurstStart(void) {
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 64;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 64;
     BMagic_WeretigerStreakAlloc();
     SELF(PartyMember)->header.step++;
 }
@@ -437,13 +437,13 @@ MATCH void BMagic_WeretigerBurstGrow(void) {
 
     BMagic_WeretigerStreakAlloc();
     if (!(g_FrameCount & 0x1)) {
-        ticks = SELF(PartyMember)->param.unk_0B;
+        ticks = SELF(PartyMember)->param.tick;
         if (ticks >= 0x18U) {
             g_BattleEffectBattler->header.step += 1;
             SELF(PartyMember)->header.step += 1;
             return;
         }
-        SELF(PartyMember)->param.unk_0B = ticks + 1;
+        SELF(PartyMember)->param.tick = ticks + 1;
     }
 }
 
@@ -466,7 +466,7 @@ MATCH void BMagic_WeretigerBurstEnd(void) {
         }
         i++;
     } while (i < MAGIC064_RING_COUNT);
-    g_BattleEffectBattler->param.unk_0B &= 0xFE;
+    g_BattleEffectBattler->param.tick &= 0xFE;
     Effect_Reset();
 }
 
@@ -499,8 +499,8 @@ MATCH void func_801F0448(void) {
 /* func_801F04A0 */
 MATCH void BMagic_WeretigerStreakStart(void) {
     D_801F28B4->angle       = RANDOM_MASK(0xFFF);
-    D_801F28B4->inner.fixed = TO_COORD(SELF(PartyMember)->param.unk_0B);
-    D_801F28B4->outer.fixed = TO_COORD(SELF(PartyMember)->param.unk_0B);
+    D_801F28B4->inner.fixed = TO_COORD(SELF(PartyMember)->param.tick);
+    D_801F28B4->outer.fixed = TO_COORD(SELF(PartyMember)->param.tick);
     D_801F28B4->inner_speed = 0x32000;
     D_801F28B4->outer_speed = 0x19800;
     D_801F28B4->x           = BATTLE_ACTIVE_PARTY.screen_x.signed_value + D_801F138C[BATTLE_ACTIVE_PARTY.facing][0];
@@ -560,7 +560,7 @@ MATCH void BMagic_WeretigerImageRun(void) {
 
 /* func_801F0CBC */
 MATCH void BMagic_WeretigerImagePlay(void) {
-    Script_Request(SELF(PartyMember)->param.unk_0B);
+    Script_Request(SELF(PartyMember)->param.tick);
     do {
     } while (!(Script_AnimStepOnce() & BYTE_MASK));
     SELF(PartyMember)->header.step += 1;

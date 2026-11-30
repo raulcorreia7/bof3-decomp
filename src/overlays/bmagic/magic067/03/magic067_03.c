@@ -27,19 +27,19 @@ MATCH void BMagic_ChillStart(void) {
     u16*             dst;
     u32              i;
 
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0x18;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 0x18;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 0x13) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].unk_08       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     slot                               = Battle_AllocEffect(1, 0x13) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = work;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
 
     i   = 0;
     dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
@@ -107,7 +107,7 @@ MATCH void BMagic_ChillSpawnMarks(void) {
                     g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
                     g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
                     g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed;
-                    SELF(PartyMember)->param.unk_0B += 1;
+                    SELF(PartyMember)->param.tick += 1;
                 }
             }
         } else {
@@ -121,7 +121,7 @@ MATCH void BMagic_ChillSpawnMarks(void) {
                     g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
                     g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;
                     g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed;
-                    SELF(PartyMember)->param.unk_0B += 1;
+                    SELF(PartyMember)->param.tick += 1;
                 }
             }
         }
@@ -156,7 +156,7 @@ MATCH void BMagic_ChillRayStart(void) {
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->unk_10;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     work                      = SELF(PartyMember);
-    work->param.unk_0B        = 0x34;
+    work->param.tick          = 0x34;
     work->unk_14              = 0x2FFF;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0x10;
@@ -215,7 +215,7 @@ MATCH void func_801EF79C(void) {
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09;
     g_ScratchPad.cells.halves[2] = 512;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer;
-    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.unk_0B & 0x3F) << 6;
+    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.tick & 0x3F) << 6;
     setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0x580), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x580), g_ScratchPad.cells.halves[2]),
               FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
@@ -225,7 +225,7 @@ MATCH void func_801EF79C(void) {
         SetPolyGT4(prim);
         SetSemiTrans(prim, 1);
         g_ScratchPad.cells.halves[2] = (i << 5) + 512;
-        g_ScratchPad.cells.halves[4] = ((SELF(PartyMember)->param.unk_0B + i) & 0x3F) << 6;
+        g_ScratchPad.cells.halves[4] = ((SELF(PartyMember)->param.tick + i) & 0x3F) << 6;
         g_ScratchPadVectors[2].vx    = g_ScratchPadVectors[0].vx;
         g_ScratchPadVectors[2].vy    = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[2].vz    = g_ScratchPadVectors[0].vz;

@@ -85,18 +85,18 @@ MATCH void func_801D1044(void) {
     u8* step;
     s32 category;
 
-    g_UIPanelTasks[4].active        = 1;
-    g_UIPanelTasks[4].pos.vx        = D_80148358 + 6;
-    g_UIPanelTasks[4].pos.vy        = (u16)(D_8014835A + (g_UIPanelTasks[1].v.addr.unk_0A * 13 + 0x57));
-    pressed                         = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL) & (PADLup | PADLdown);
-    g_UIPanelTasks[1].v.addr.unk_0B = 0xFF;
-    g_UIPanelTasks[1].flags         = 1;
+    g_UIPanelTasks[4].active               = 1;
+    g_UIPanelTasks[4].pos.vx               = D_80148358 + 6;
+    g_UIPanelTasks[4].pos.vy               = (u16)(D_8014835A + (g_UIPanelTasks[1].v.selection.cursor * 13 + 0x57));
+    pressed                                = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL) & (PADLup | PADLdown);
+    g_UIPanelTasks[1].v.selection.selected = 0xFF;
+    g_UIPanelTasks[1].flags                = 1;
     if (pressed != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x01));
-        g_UIPanelTasks[1].v.addr.unk_0A ^= 3;
+        g_UIPanelTasks[1].v.selection.cursor ^= 3;
     }
-    g_UIPanelTasks[0].v.addr.unk_09 = g_UIPanelTasks[1].v.addr.unk_0A;
-    if (g_UIPanelTasks[1].v.addr.unk_0A == 0 || g_UIPanelTasks[1].v.addr.unk_0A != 3) {
+    g_UIPanelTasks[0].v.addr.unk_09 = g_UIPanelTasks[1].v.selection.cursor;
+    if (g_UIPanelTasks[1].v.selection.cursor == 0 || g_UIPanelTasks[1].v.selection.cursor != 3) {
         item     = &g_Characters[7].equip.weapon;
         category = 1;
     } else {
@@ -107,9 +107,9 @@ MATCH void func_801D1044(void) {
     D_801483AC = 0xDC;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x03));
-        step                            = &g_MenuStep.state;
-        g_UIPanelTasks[0].v.addr.unk_0B = D_8014833A->type;
-        g_UIPanelTasks[1].v.addr.unk_0B = g_UIPanelTasks[1].v.addr.unk_0A;
+        step                                   = &g_MenuStep.state;
+        g_UIPanelTasks[0].v.addr.unk_0B        = D_8014833A->type;
+        g_UIPanelTasks[1].v.selection.selected = g_UIPanelTasks[1].v.selection.cursor;
         (*step)++;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x06));

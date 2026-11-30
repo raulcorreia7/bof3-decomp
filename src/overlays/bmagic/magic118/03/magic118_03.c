@@ -30,13 +30,13 @@ MATCH void BMagic_SpawnBurnFlames(void) {
     actor = g_Battle.selected_actor;
     task  = SELF(PartyMember);
     WorldPos_Copy(&task->pos, &actor->pos);
-    task->param.unk_0B = 0;
+    task->param.tick = 0;
     for (i = 0; i < 8; i++) {
         slot                               = Battle_AllocEffect(1, 47);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].arg.unk_09   = (i + 1) * 4;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
     }
     i   = 1;
     dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
@@ -87,17 +87,17 @@ MATCH void BMagic_BurnFlameStart(void) {
     s32          z;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
-        src                             = BATTLE_ACTIVE_WORK;
-        dst                             = SELF(PartyMember);
-        dst->pos.x.fixed                = src->pos.x.fixed;
-        dst->pos.y.fixed                = src->pos.y.fixed;
-        z                               = src->pos.z.fixed;
-        dst->unk_20                     = 8;
-        dst->timer                      = 2;
-        dst->pos.z.fixed                = z;
-        dst->unk_14                     = 0;
-        SELF(PartyMember)->param.unk_0B = 0x10;
-        SELF(PartyMember)->unk_09       = 0x20;
+        src                           = BATTLE_ACTIVE_WORK;
+        dst                           = SELF(PartyMember);
+        dst->pos.x.fixed              = src->pos.x.fixed;
+        dst->pos.y.fixed              = src->pos.y.fixed;
+        z                             = src->pos.z.fixed;
+        dst->unk_20                   = 8;
+        dst->timer                    = 2;
+        dst->pos.z.fixed              = z;
+        dst->unk_14                   = 0;
+        SELF(PartyMember)->param.tick = 0x10;
+        SELF(PartyMember)->unk_09     = 0x20;
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -120,14 +120,14 @@ MATCH void func_801EF108(void) {
     PartyMember* work;
     u8           timer;
 
-    SELF(PartyMember)->param.unk_0B--;
+    SELF(PartyMember)->param.tick--;
     work         = SELF(PartyMember);
     timer        = work->unk_09 - 1;
     work->unk_09 = timer;
     work->unk_20 += work->timer;
     work->unk_14 += work->unk_20;
     if (timer == 0) {
-        g_BattleEffectBattler->param.unk_0B--;
+        g_BattleEffectBattler->param.tick--;
         Effect_Reset();
     }
 }
@@ -142,7 +142,7 @@ MATCH void BMagic_DrawBurnSprites(void) {
     s32       x;
     s32       y;
 
-    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->param.unk_0B * 8;
+    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->param.tick * 8;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 4;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_14 + 0x20;
     g_ScratchPad.cells.halves[4] = (g_FrameCount & 0xF) << 8;

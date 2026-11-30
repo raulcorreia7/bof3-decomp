@@ -31,9 +31,9 @@ MATCH void BMagic_NotingInit(void) {
         for (; i < 16; i++) {
             dst[i] = src[i] | PSX_COLOR_STP_BIT;
         }
-        g_GfxPalettePending             = 1;
-        SELF(PartyMember)->param.unk_0B = 0;
-        SELF(PartyMember)->unk_09       = 0;
+        g_GfxPalettePending           = 1;
+        SELF(PartyMember)->param.tick = 0;
+        SELF(PartyMember)->unk_09     = 0;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -84,7 +84,7 @@ MATCH void BMagic_NotingSpawnStar(void) {
     PartyMember* work;
     u8           facing;
 
-    if (SELF(PartyMember)->param.unk_0B == BMAGIC_NOTING_STAGE_RINGS) {
+    if (SELF(PartyMember)->param.tick == BMAGIC_NOTING_STAGE_RINGS) {
         BMAGIC_NOTING_SPAWN_EFFECT(BMAGIC_NOTING_EFFECT_STAR);
     }
 }
@@ -95,7 +95,7 @@ MATCH void BMagic_NotingSpawnWall(void) {
     PartyMember* work;
     u8           facing;
 
-    if (SELF(PartyMember)->param.unk_0B == BMAGIC_NOTING_STAGE_STAR) {
+    if (SELF(PartyMember)->param.tick == BMAGIC_NOTING_STAGE_STAR) {
         BMAGIC_NOTING_SPAWN_EFFECT(BMAGIC_NOTING_EFFECT_WALL);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_SndVoiceTargetVolume[20] = 0x7F;
@@ -112,7 +112,7 @@ MATCH void BMagic_NotingSpawnActors(void) {
 
     SND_VoiceDecreaseTargetVolume(20, 16);
     SND_StartVolumeSweep(20);
-    if (SELF(PartyMember)->param.unk_0B == BMAGIC_NOTING_STAGE_WALL) {
+    if (SELF(PartyMember)->param.tick == BMAGIC_NOTING_STAGE_WALL) {
         for (i = 0; i < 6; i++) {
             slot                                   = Battle_AllocEffect(1, BMAGIC_EFFECT_NOTING) & BYTE_MASK;
             work                                   = SELF(PartyMember);
@@ -128,15 +128,15 @@ MATCH void BMagic_NotingSpawnActors(void) {
             g_BattleEffects[slot].pos.y            = SELF(PartyMember)->pos.y;
             COORD_INT(g_BattleEffects[slot].pos.z) = COORD_INT(SELF(PartyMember)->pos.z);
         }
-        SELF(PartyMember)->param.unk_0B = 0;
+        SELF(PartyMember)->param.tick = 0;
         SELF(PartyMember)->header.mode += 1;
     }
 }
 
 /* func_801EF35C */
 MATCH void BMagic_NotingRelease(void) {
-    if (SELF(PartyMember)->param.unk_0B == BMAGIC_NOTING_STAGE_ACTORS) {
-        SELF(PartyMember)->param.unk_0B = BMAGIC_NOTING_STAGE_RELEASE;
+    if (SELF(PartyMember)->param.tick == BMAGIC_NOTING_STAGE_ACTORS) {
+        SELF(PartyMember)->param.tick = BMAGIC_NOTING_STAGE_RELEASE;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -146,7 +146,7 @@ MATCH void BMagic_NotingWait(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (work->param.unk_0B == BMAGIC_NOTING_STAGE_RELEASED) {
+    if (work->param.tick == BMAGIC_NOTING_STAGE_RELEASED) {
         work->header.mode = (work->header.mode + 1);
     }
 }
@@ -197,7 +197,7 @@ MATCH void BMagic_NotingRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicNotingRingStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
-        s_BMagicNotingRadius = g_BMagicNotingRingRadii[SELF(PartyMember)->param.unk_0B];
+        s_BMagicNotingRadius = g_BMagicNotingRingRadii[SELF(PartyMember)->param.tick];
         BMagic_NotingDrawRing();
         PopMatrix();
     }
@@ -210,7 +210,7 @@ MATCH void BMagic_NotingRingGrow(void) {
     count                     = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = count;
     if ((count & BYTE_MASK) == 0x21) {
-        g_BattleEffectBattler->param.unk_0B = BMAGIC_NOTING_STAGE_RINGS;
+        g_BattleEffectBattler->param.tick = BMAGIC_NOTING_STAGE_RINGS;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -273,7 +273,7 @@ MATCH void BMagic_NotingStarGrow(void) {
     count                     = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = count;
     if ((count & BYTE_MASK) == 0x28) {
-        g_BattleEffectBattler->param.unk_0B = BMAGIC_NOTING_STAGE_STAR;
+        g_BattleEffectBattler->param.tick = BMAGIC_NOTING_STAGE_STAR;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -348,14 +348,14 @@ MATCH void BMagic_NotingWallRise(void) {
     count                     = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = count;
     if ((count & BYTE_MASK) == 0x31) {
-        g_BattleEffectBattler->param.unk_0B = BMAGIC_NOTING_STAGE_WALL;
+        g_BattleEffectBattler->param.tick = BMAGIC_NOTING_STAGE_WALL;
         SELF(PartyMember)->header.step += 1;
     }
 }
 
 /* func_801F0218 */
 MATCH void BMagic_NotingWallHold(void) {
-    if (g_BattleEffectBattler->param.unk_0B == BMAGIC_NOTING_STAGE_RELEASE) {
+    if (g_BattleEffectBattler->param.tick == BMAGIC_NOTING_STAGE_RELEASE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x03));
         SELF(PartyMember)->header.step += 1;
     }
@@ -370,7 +370,7 @@ MATCH void BMagic_NotingWallFade(void) {
     next        = work->timer + 1;
     work->timer = next;
     if (next == 0x10) {
-        BATTLE_ACTIVE_WORK->param.unk_0B--;
+        BATTLE_ACTIVE_WORK->param.tick--;
         Effect_Reset();
     }
 }
@@ -453,7 +453,7 @@ MATCH void BMagic_NotingActorPlace(void) {
     SELF(PartyMember)->pos.x.fixed        = SELF(PartyMember)->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed        = SELF(PartyMember)->pos.y.fixed;
     SELF(PartyMember)->pos.z.part.integer = (s16)SELF(PartyMember)->pos.z.part.integer;
-    if (SELF(PartyMember)->param.unk_0B == 2) {
+    if (SELF(PartyMember)->param.tick == 2) {
         SELF(PartyMember)->pos.z.fixed += 0x01800000;
     }
     if (SELF(PartyMember)->unk_04 != 0) {
@@ -477,10 +477,10 @@ MATCH void BMagic_NotingActorPlace(void) {
     task->unk_2C.value        = 0;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->header.step += 1;
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
     }
-    Script_Select(SELF(PartyMember)->param.unk_0B);
+    Script_Select(SELF(PartyMember)->param.tick);
 }
 
 /* func_801F0A80 */
@@ -491,14 +491,14 @@ MATCH void BMagic_NotingActorPlay(void) {
         value                     = SELF(PartyMember)->unk_09 + 1;
         SELF(PartyMember)->unk_09 = value;
         if ((value & BYTE_MASK) >= 3U) {
-            g_BattleEffectBattler->param.unk_0B += 1;
+            g_BattleEffectBattler->param.tick += 1;
             Effect_Reset();
             return;
         }
         SELF(PartyMember)->unk_2A = (SELF(PartyMember)->unk_2A + 0x1) & 1;
-        Script_Select(SELF(PartyMember)->param.unk_0B);
+        Script_Select(SELF(PartyMember)->param.tick);
         Area_AddGridActor();
-        if (SELF(PartyMember)->param.unk_0B == 0) {
+        if (SELF(PartyMember)->param.tick == 0) {
             if (SELF(PartyMember)->unk_09 == 1) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x04));
                 return;

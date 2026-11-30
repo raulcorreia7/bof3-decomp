@@ -36,7 +36,7 @@ extern BattleEffect D_801F0710[];
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;                                              \
                 BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;                                              \
                 BMAGIC_EFFECT_SLOTS[slot].target.party = battler;                                        \
-                g_BattleEffectBattler->param.unk_0B++;                                                   \
+                g_BattleEffectBattler->param.tick++;                                                     \
             }                                                                                            \
         }                                                                                                \
     }

@@ -26,13 +26,13 @@ MATCH void func_801EED30(void) {
     u8           i;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    actor                           = g_BattleSelectedActor;
-    SELF(PartyMember)->facing       = actor->facing;
-    SELF(PartyMember)->pos.x.fixed  = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = actor->pos.z.fixed;
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 9;
+    actor                          = g_BattleSelectedActor;
+    SELF(PartyMember)->facing      = actor->facing;
+    SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->unk_09      = 9;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
         slot = BMagic_AllocEffect();
@@ -41,7 +41,7 @@ MATCH void func_801EED30(void) {
             BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
             BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 8 + 1;
             BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-            SELF(PartyMember)->param.unk_0B += 1;
+            SELF(PartyMember)->param.tick += 1;
         }
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
@@ -98,7 +98,7 @@ MATCH void BMagic_WardOfLightFade(void) {
     if (count != 0) {
         return;
     }
-    if (SELF(PartyMember)->param.unk_0B < 2) {
+    if (SELF(PartyMember)->param.tick < 2) {
         GFX_PaletteFreeFade(SELF(PartyMember)->timer);
         selector = (u8*)&g_Battle.target_selector;
         Battle_FadePoisonedBattler(*selector);
@@ -110,7 +110,7 @@ MATCH void BMagic_WardOfLightFade(void) {
                 g_BattleEffects[slot].arg.unk_09   = 1;
                 g_BattleEffects[slot].unk_0A       = 0;
                 g_BattleEffects[slot].target.party = work;
-                SELF(PartyMember)->param.unk_0B += 1;
+                SELF(PartyMember)->param.tick += 1;
             } else {
                 slot                               = Battle_AllocEffect(1, 72);
                 work                               = SELF(PartyMember);
@@ -118,7 +118,7 @@ MATCH void BMagic_WardOfLightFade(void) {
                 g_BattleEffects[slot].arg.unk_09   = 1;
                 g_BattleEffects[slot].unk_0A       = 0;
                 g_BattleEffects[slot].target.party = work;
-                SELF(PartyMember)->param.unk_0B += 1;
+                SELF(PartyMember)->param.tick += 1;
             }
         }
         SELF(PartyMember)->header.mode += 1;

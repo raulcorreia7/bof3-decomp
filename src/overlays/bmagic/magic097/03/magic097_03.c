@@ -32,13 +32,13 @@ MATCH void BMagic_JoltBoltRun(void) {
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
         BMagic_JoltBoltDrawBand(MAGIC097_BAND_HEIGHT, 32, 0x7);
-        SELF(PartyMember)->param.unk_0B += 4;
+        SELF(PartyMember)->param.tick += 4;
         BMagic_JoltBoltDrawBand(MAGIC097_BAND_HEIGHT, 64, 0xF);
         Effect_DrawBolt();
-        SELF(PartyMember)->param.unk_0B += 4;
+        SELF(PartyMember)->param.tick += 4;
         BMagic_JoltBoltDrawBand(MAGIC097_BAND_HEIGHT, 96, 0x1F);
         Effect_DrawBolt();
-        SELF(PartyMember)->param.unk_0B -= 8;
+        SELF(PartyMember)->param.tick -= 8;
         SELF(PartyMember)->screen_x.value += 16;
         BMagic_JoltBoltDrawFlash();
         SELF(PartyMember)->screen_x.value -= 32;
@@ -53,7 +53,7 @@ MATCH void BMagic_JoltBoltRun(void) {
 MATCH void BMagic_JoltBoltRise(void) {
     void* battler;
 
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     SELF(PartyMember)->timer += 4;
     if (SELF(PartyMember)->timer == 0x10) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {

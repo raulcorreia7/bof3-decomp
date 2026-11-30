@@ -18,8 +18,8 @@ MATCH void BMagic_WarShoutStart(void) {
     u16*         row_src;
 
     Battle_CenterCamera();
-    task               = SELF(PartyMember);
-    task->param.unk_0B = 0;
+    task             = SELF(PartyMember);
+    task->param.tick = 0;
     task->pos.z.fixed += TO_COORD(0x200);
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->header.mode += 1;
@@ -30,7 +30,7 @@ MATCH void BMagic_WarShoutStart(void) {
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].arg.unk_09   = i * 8 + 1;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
     /* Copies the first two CLUTs of arena palette row 26 into the work copy as they are, then row 2 with STP set. */
     BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
@@ -55,7 +55,7 @@ MATCH void BMagic_WarShoutRally(void) {
     u8           slot;
     PartyMember* work;
 
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
             for (i = 0; i < 8; i++) {
@@ -69,7 +69,7 @@ MATCH void BMagic_WarShoutRally(void) {
                     g_BattleEffects[slot].pos.x        = g_BattleEnemyBattlers[i].pos.x;
                     g_BattleEffects[slot].pos.y        = g_BattleEnemyBattlers[i].pos.y;
                     g_BattleEffects[slot].pos.z        = g_BattleEnemyBattlers[i].pos.z;
-                    SELF(PartyMember)->param.unk_0B += 1;
+                    SELF(PartyMember)->param.tick += 1;
                 }
             }
         } else {
@@ -84,7 +84,7 @@ MATCH void BMagic_WarShoutRally(void) {
                     g_BattleEffects[slot].pos.x        = g_Game.members[i].pos.x;
                     g_BattleEffects[slot].pos.y        = g_Game.members[i].pos.y;
                     g_BattleEffects[slot].pos.z        = g_Game.members[i].pos.z;
-                    SELF(PartyMember)->param.unk_0B += 1;
+                    SELF(PartyMember)->param.tick += 1;
                 }
             }
         }
@@ -140,7 +140,7 @@ MATCH void BMagic_WarShoutMoteAppear(void) {
         work                      = SELF(PartyMember);
         work->unk_2B              = 0;
         work->unk_2C.value        = 0;
-        Script_Select(D_801EF9C0[SELF(PartyMember)->param.unk_0B]);
+        Script_Select(D_801EF9C0[SELF(PartyMember)->param.tick]);
         SELF(PartyMember)->header.step += 1;
     }
 }

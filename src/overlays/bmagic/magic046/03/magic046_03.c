@@ -42,7 +42,7 @@ MATCH void func_801EED28(void) {
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->param.unk_0B = 1;
+    SELF(PartyMember)->param.tick = 1;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -71,7 +71,7 @@ MATCH void func_801EF014(void) {
     work->pos.x.fixed         = actor->pos.x.fixed;
     work->pos.y.fixed         = actor->pos.y.fixed;
     z                         = actor->pos.z.fixed;
-    work->param.unk_0B        = 0;
+    work->param.tick          = 0;
     work->pos.z.fixed         = z;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->header.step += 1;
@@ -91,7 +91,7 @@ MATCH void func_801EF090(void) {
         } else {
             BMAGIC_EFFECT_SLOTS[slot].unk_0A = 8 - (tick - 100) / 4;
         }
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
     tick                      = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = tick;
@@ -106,9 +106,9 @@ MATCH void func_801EF090(void) {
 
 /* func_801EF250 */
 MATCH void BMagic_FirebreathBreathEnemyStart(void) {
-    g_Self                           = g_BattleEffectBattler;
-    BATTLE_ACTIVE_WORK->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09        = 0;
+    g_Self                         = g_BattleEffectBattler;
+    BATTLE_ACTIVE_WORK->param.tick = 0;
+    SELF(PartyMember)->unk_09      = 0;
     Script_Select(2U);
     SELF(PartyMember)->header.mode = 1;
     SELF(PartyMember)->header.step = 1;
@@ -179,7 +179,7 @@ MATCH void BMagic_FirebreathBreathMoteFlow(void) {
     s32 phase;
     u8  count;
 
-    phase                        = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.unk_0B) & 0x3F;
+    phase                        = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.tick) & 0x3F;
     g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
     angle                        = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
     SELF(PartyMember)->unk_0C    = angle;
@@ -200,7 +200,7 @@ MATCH void BMagic_FirebreathBreathMoteFade(void) {
     s32 phase;
     u8  timer_next;
 
-    phase                        = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.unk_0B) & 0x3F;
+    phase                        = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.tick) & 0x3F;
     g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
     angle                        = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
     SELF(PartyMember)->unk_0C    = angle;
@@ -212,7 +212,7 @@ MATCH void BMagic_FirebreathBreathMoteFade(void) {
     timer_next               = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer_next;
     if (!(timer_next & BYTE_MASK)) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;

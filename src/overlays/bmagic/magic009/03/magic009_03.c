@@ -16,7 +16,7 @@ MATCH void BMagic_ChlorineStart(void) {
     u32           i;
     u8            active;
 
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     active = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
@@ -48,7 +48,7 @@ MATCH void BMagic_ChlorineStart(void) {
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = 42;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     i   = 1;
     src = MEM_PTR(u16, AREA_PALETTE_ARENA + 0x3402u);
     dst = MEM_PTR(u16, AREA_PALETTE_WORK + 0x3402u);
@@ -67,7 +67,7 @@ MATCH void BMagic_ChlorineRelease(void) {
     u32 slot;
     u32 i;
 
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         i = 0;
         do {
             slot                               = Battle_AllocEffect(1, 42) & BYTE_MASK;
@@ -75,7 +75,7 @@ MATCH void BMagic_ChlorineRelease(void) {
             g_BattleEffects[slot].header.mode  = 0;
             g_BattleEffects[slot].unk_0B       = i;
             g_BattleEffects[slot].arg.unk_09   = i * 4 + 1;
-            SELF(PartyMember)->param.unk_0B += 1;
+            SELF(PartyMember)->param.tick += 1;
             i++;
         } while (i < 3);
         Battle_SelectActiveBattlerScript(4, 0);
@@ -122,12 +122,12 @@ MATCH void BMagic_ChlorineCloudStart(void) {
         actor                     = g_BattleSelectedActor;
         SELF(PartyMember)->facing = actor->facing;
         work                      = SELF(PartyMember);
-        work->unk_0C              = D_801EF8B0[work->param.unk_0B].x;
-        work->unk_10              = D_801EF8B0[work->param.unk_0B].y;
+        work->unk_0C              = D_801EF8B0[work->param.tick].x;
+        work->unk_10              = D_801EF8B0[work->param.tick].y;
         Effect_RotatePosition(work);
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->unk_10;
-        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF8B0[SELF(PartyMember)->param.unk_0B].z;
+        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF8B0[SELF(PartyMember)->param.tick].z;
         func_800AF764();
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
@@ -202,7 +202,7 @@ MATCH void func_801EF814(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (!(count & BYTE_MASK)) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }

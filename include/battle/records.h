@@ -538,6 +538,7 @@ typedef enum PartyMemberFlags {
 
 typedef union BattlerParam {
     u8 unk_0B;
+    u8 tick; /* an effect's counter: the effect routines count it up or down and test it against a limit, zero or a flag bit */
     u8 phase;
 } BattlerParam;
 

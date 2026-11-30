@@ -15,8 +15,8 @@ MATCH void func_801EEC7C(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode += 1;
     index = Battle_AllocEffect(1, 87) & BYTE_MASK;
     Effect_CopyActiveBattlerToSlot(index);
@@ -26,24 +26,24 @@ MATCH void func_801EEC7C(void) {
     g_BattleEffects[index].unk_06       = 1;
     g_BattleEffects[index].effect_type  = 87;
     g_BattleEffects[index].target.party = work;
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
     index                               = Battle_AllocEffect(1, 87) & BYTE_MASK;
     work                                = SELF(PartyMember);
     g_BattleEffects[index].header.mode  = 1;
     g_BattleEffects[index].target.party = work;
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
     index                               = Battle_AllocEffect(1, 87) & BYTE_MASK;
     owner                               = SELF(PartyMember);
     g_BattleEffects[index].header.mode  = 2;
     g_BattleEffects[index].target.party = owner;
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
     SND_SEQueueSelection(0x100);
     SND_SEQueueSelection(0x101);
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 
 MATCH void func_801EEF44(void) {
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         Battle_SelectActiveBattlerScript(4, 0);
         BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_MarkDamaged(g_Battle.target_selector);
@@ -81,9 +81,9 @@ MATCH void func_801EF0F0(void) {
     PartyMember* work;
 
     work = (PartyMember*)g_BattleEffectBattler;
-    step = work->param.unk_0B;
+    step = work->param.tick;
     if (step < 2) {
-        work->param.unk_0B             = step - 1;
+        work->param.tick               = step - 1;
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }
@@ -170,7 +170,7 @@ MATCH void func_801EF7F8(void) {
 }
 
 MATCH void func_801EF870(void) {
-    if (g_BattleEffectBattler->param.unk_0B < 3U) {
+    if (g_BattleEffectBattler->param.tick < 3U) {
         SELF(PartyMember)->unk_09 = 0;
         SELF(PartyMember)->header.step += 1;
     }

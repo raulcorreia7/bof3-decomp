@@ -74,8 +74,8 @@ MATCH void func_801EEEDC(void) {
     g_BattleEffects[index].target.party = published;
     g_Self                              = D_801EC2E0->target.party;
     Script_AnimStepOnce();
-    g_Self              = saved;
-    saved->param.unk_0B = 1;
+    g_Self            = saved;
+    saved->param.tick = 1;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -87,7 +87,7 @@ MATCH void BMagic_RottenBreathEnd(void) {
     g_Self     = D_801EC2E0->target.party;
     Script_AnimStepOnce();
     g_Self = saved_work;
-    if (saved_work->param.unk_0B == 0) {
+    if (saved_work->param.tick == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
@@ -121,8 +121,8 @@ MATCH void BMagic_RottenBreathCloudStart(void) {
     g_BattleEffects[effect_index].target.party = task;
     SELF(PartyMember)->timer                   = slot;
     SND_SEQueueSelection(0x100);
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -140,7 +140,7 @@ MATCH void func_801EF18C(void) {
         } else {
             BMAGIC_EFFECT_SLOTS[slot].unk_0A = 8 - (tick - 100) / 4;
         }
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
     tick                      = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = tick;
@@ -187,7 +187,7 @@ MATCH void BMagic_RottenBreathMoteSwirl(void) {
     s32 phase;
     u8  count;
 
-    phase                        = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.unk_0B) & 0x3F;
+    phase                        = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.tick) & 0x3F;
     g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
     angle                        = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
     SELF(PartyMember)->unk_0C    = angle;
@@ -220,7 +220,7 @@ MATCH void BMagic_RottenBreathMoteFly(void) {
 MATCH void BMagic_RottenBreathMoteEnd(void) {
     Battle_ProjectRange();
     BMagic_RottenBreathMoteDraw();
-    BATTLE_ACTIVE_WORK->param.unk_0B -= 1;
+    BATTLE_ACTIVE_WORK->param.tick -= 1;
     SELF(PartyMember)->header.flags = 0;
     SELF(PartyMember)->header.mode  = 0;
     SELF(PartyMember)->header.step  = 0;

@@ -18,9 +18,9 @@ MATCH void BMagic_SparkleInit(void) {
     SELF(PartyMember)->pos.y  = battler->pos.y;
     SELF(PartyMember)->pos.z  = battler->pos.z;
     Battle_ProjectRange();
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 8;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode++;
 
     for (i = 0; i < g_BMagicSparkleCounts[SELF(PartyMember)->unk_04]; i++) {
@@ -34,7 +34,7 @@ MATCH void BMagic_SparkleInit(void) {
             g_BMagicSparkles[sparkle_index].unk_04      = SELF(PartyMember)->unk_04;
             g_BMagicSparkles[sparkle_index].unk_07      = i;
             g_BMagicSparkles[sparkle_index].timer_05    = g_BMagicSparkleDelays[SELF(PartyMember)->unk_04] * (i >> 2) + 1;
-            SELF(PartyMember)->param.unk_0B++;
+            SELF(PartyMember)->param.tick++;
         }
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));

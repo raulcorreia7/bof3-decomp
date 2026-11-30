@@ -24,8 +24,8 @@ MATCH void func_801EED18(void) {
     u8           i;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 8;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 8;
     SELF(PartyMember)->header.mode++;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -36,9 +36,9 @@ MATCH void func_801EED18(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].unk_04       = index;
                 g_BattleEffects[slot].target.party = owner;
-                g_BattleEffects[slot].unk_0B       = SELF(PartyMember)->param.unk_0B;
-                g_BattleEffects[slot].arg.unk_09   = (SELF(PartyMember)->param.unk_0B << 4) + 1;
-                SELF(PartyMember)->param.unk_0B++;
+                g_BattleEffects[slot].unk_0B       = SELF(PartyMember)->param.tick;
+                g_BattleEffects[slot].arg.unk_09   = (SELF(PartyMember)->param.tick << 4) + 1;
+                SELF(PartyMember)->param.tick++;
             }
         }
     } else {
@@ -49,9 +49,9 @@ MATCH void func_801EED18(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].unk_04       = i;
                 g_BattleEffects[slot].target.party = owner;
-                g_BattleEffects[slot].unk_0B       = SELF(PartyMember)->param.unk_0B;
-                g_BattleEffects[slot].arg.unk_09   = (SELF(PartyMember)->param.unk_0B << 4) + 1;
-                SELF(PartyMember)->param.unk_0B++;
+                g_BattleEffects[slot].unk_0B       = SELF(PartyMember)->param.tick;
+                g_BattleEffects[slot].arg.unk_09   = (SELF(PartyMember)->param.tick << 4) + 1;
+                SELF(PartyMember)->param.tick++;
             }
         }
     }
@@ -94,7 +94,7 @@ MATCH void func_801EF0D4(void) {
         SELF(PartyMember)->facing = battler->facing;
         task                      = SELF(PartyMember);
         WorldPos_Copy(&task->pos, &battler->pos);
-        task->param.unk_0B = 0;
+        task->param.tick = 0;
         SELF(PartyMember)->header.step++;
         for (i = 0; i < 3; i++) {
             slot = BMagic_AllocEffect();
@@ -104,7 +104,7 @@ MATCH void func_801EF0D4(void) {
                 BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
                 BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 2 + 1;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
-                SELF(PartyMember)->param.unk_0B++;
+                SELF(PartyMember)->param.tick++;
             }
         }
         Battle_ApplyDamageFlags(SELF(PartyMember)->unk_04, 0x10);
@@ -133,12 +133,12 @@ MATCH void func_801EF3B8(void) {
         battler                   = g_BattleEffectBattler;
         work                      = SELF(PartyMember);
         WorldPos_Copy(&work->pos, &battler->pos);
-        work->unk_0C = D_801EF9D0[work->param.unk_0B].x;
-        work->unk_10 = D_801EF9D0[work->param.unk_0B].y;
+        work->unk_0C = D_801EF9D0[work->param.tick].x;
+        work->unk_10 = D_801EF9D0[work->param.tick].y;
         Effect_RotatePosition(work);
         SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
-        SELF(PartyMember)->pos.z.fixed += D_801EF9D0[SELF(PartyMember)->param.unk_0B].z;
+        SELF(PartyMember)->pos.z.fixed += D_801EF9D0[SELF(PartyMember)->param.tick].z;
         Battle_ProjectRange();
         SELF(PartyMember)->unk_09 = 0;
         SELF(PartyMember)->timer  = 0;
@@ -160,7 +160,7 @@ MATCH void func_801EF58C(void) {
     work->timer = count;
     if (count == 0) {
         active = BATTLE_ACTIVE_WORK;
-        active->param.unk_0B--;
+        active->param.tick--;
         Actor_Clear();
     }
 }

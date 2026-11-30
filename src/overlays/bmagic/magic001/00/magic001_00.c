@@ -15,9 +15,9 @@ MATCH void BMagic_NueStompStart(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->param.unk_0B = 1;
-    index                           = Battle_AllocEffect(1, 73);
-    active                          = g_Battle.active_battler;
+    SELF(PartyMember)->param.tick = 1;
+    index                         = Battle_AllocEffect(1, 73);
+    active                        = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
         BattleWorkImage* image;
 
@@ -234,7 +234,7 @@ MATCH void BMagic_NueStompJumpStart(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->param.unk_0B = 1;
+    SELF(PartyMember)->param.tick = 1;
     Battle_SelectActiveBattlerScript(8, 0);
     index  = Battle_AllocEffect(1, 79);
     active = g_Battle.active_battler;

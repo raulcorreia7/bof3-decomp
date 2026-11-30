@@ -38,8 +38,8 @@ MATCH void BMagic_MyollnirStart(void) {
         g_BattleEffects[slot].header.mode  = 2;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->unk_09       = 8;
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -58,7 +58,7 @@ MATCH void BMagic_MyollnirWaitChildren(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (work->param.unk_0B != 0) {
+    if (work->param.tick != 0) {
         work->unk_09      = 8;
         work              = SELF(PartyMember);
         work->header.mode = work->header.mode + 1;
@@ -69,7 +69,7 @@ MATCH void BMagic_MyollnirWaitChildren(void) {
 
 /* func_801EF0EC */
 MATCH void BMagic_MyollnirEnd(void) {
-    if (SELF(PartyMember)->param.unk_0B == 9) {
+    if (SELF(PartyMember)->param.tick == 9) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
         Battle_MarkDamaged(g_Battle.target_selector);
@@ -97,12 +97,12 @@ MATCH void BMagic_MyollnirBoltRun(void) {
 
 /* func_801EF2EC */
 MATCH void BMagic_MyollnirBoltStart(void) {
-    SELF(PartyMember)->param.unk_0B = RANDOM_MASK(0xF);
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 0;
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = RANDOM_MASK(0xF);
+    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->timer       = 0;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -119,13 +119,13 @@ MATCH void func_801EF44C(void) {
     u8           count;
 
     work = SELF(PartyMember);
-    work->param.unk_0B++;
+    work->param.tick++;
     work        = SELF(PartyMember);
     count       = work->timer - 1;
     work->timer = count;
     if (count == 0) {
         active = BATTLE_ACTIVE_WORK;
-        active->param.unk_0B++;
+        active->param.tick++;
         Effect_Reset();
     }
 }
@@ -191,7 +191,7 @@ MATCH void func_801EF7D8(void) {
     s32*         angle_cell;
     s32          velocity;
 
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
 
     work                        = SELF(PartyMember);
     counter                     = work->unk_0C + 1;
@@ -209,7 +209,7 @@ MATCH void func_801EF7D8(void) {
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed + velocity;
 
     if (--SELF(PartyMember)->timer == 0) {
-        BATTLE_ACTIVE_WORK->param.unk_0B++;
+        BATTLE_ACTIVE_WORK->param.tick++;
         Effect_Reset();
     }
 }
@@ -228,7 +228,7 @@ MATCH void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask)
 
     base                        = &g_ScratchPad.cells.words[0];
     *base                       = 16;
-    g_ScratchPad.cells.words[1] = (SELF(PartyMember)->param.unk_0B & 0xF) * 256;
+    g_ScratchPad.cells.words[1] = (SELF(PartyMember)->param.tick & 0xF) * 256;
     g_ScratchPad.cells.words[2] = SELF(PartyMember)->timer * 15;
     shade                       = SELF(PartyMember)->timer * 15;
     g_ScratchPadVectors[0].vy   = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), *base);
@@ -238,7 +238,7 @@ MATCH void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask)
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     for (i = 1; i < 18; i++) {
         cell     = &g_ScratchPad.cells.words[1];
-        cell[0]  = ((SELF(PartyMember)->param.unk_0B + i) & 0xF) << 8;
+        cell[0]  = ((SELF(PartyMember)->param.tick + i) & 0xF) << 8;
         cell[-1] = radius + (RANDOM_MASK(1) ? (rand() & jitter_mask) : -(rand() & jitter_mask));
         /* FAKE: keeps the jittered radius store at the join, ahead of the angle reload (6 rows without). */
         FAKE_BARRIER();
@@ -348,9 +348,9 @@ MATCH void BMagic_MyollnirRingStart(void) {
     s32*         angle_cell;
     s32          velocity;
 
-    SELF(PartyMember)->param.unk_0B = RANDOM_MASK(0xF);
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->param.tick = RANDOM_MASK(0xF);
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 0;
 
     work                        = SELF(PartyMember);
     counter                     = (work->unk_03 << 5) + 0x10;
@@ -397,7 +397,7 @@ MATCH void func_801F0314(void) {
     s32*         angle_cell;
     s32          velocity;
 
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
 
     work                        = SELF(PartyMember);
     counter                     = work->unk_0C + 1;
@@ -417,7 +417,7 @@ MATCH void func_801F0314(void) {
     scratch->timer -= 2;
 
     if (SELF(PartyMember)->timer == 0) {
-        BATTLE_ACTIVE_WORK->param.unk_0B++;
+        BATTLE_ACTIVE_WORK->param.tick++;
         Effect_Reset();
     }
 }

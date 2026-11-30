@@ -28,14 +28,14 @@ MATCH void BMagic_TemptationInit(void) {
 
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 24;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 24;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_TEMPTATION) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = work;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     i       = 0;
     row_dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     row_src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
@@ -69,7 +69,7 @@ MATCH void BMagic_TemptationSpawnActors(void) {
                 BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
                 BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = ((i & BYTE_MASK) * 4) + 8;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-                SELF(PartyMember)->param.unk_0B += 1;
+                SELF(PartyMember)->param.tick += 1;
             }
             i++;
         } while (i < 16);
@@ -84,7 +84,7 @@ MATCH void BMagic_TemptationSpawnTargetEffects(void) {
     u8  slot;
     s32 battler;
 
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
             i = 0;
             do {
@@ -100,7 +100,7 @@ MATCH void BMagic_TemptationSpawnTargetEffects(void) {
                                 g_BattleEffects[slot].arg.unk_09   = (j & BYTE_MASK) * 5 + 1;
                                 g_BattleEffects[slot].unk_0B       = battler;
                                 g_BattleEffects[slot].unk_0A       = (j & BYTE_MASK) * 12;
-                                SELF(PartyMember)->param.unk_0B += 1;
+                                SELF(PartyMember)->param.tick += 1;
                             }
                         } else {
                             slot = Battle_AllocEffect(1, 2);
@@ -110,7 +110,7 @@ MATCH void BMagic_TemptationSpawnTargetEffects(void) {
                                 g_BattleEffects[slot].arg.unk_09   = (j & BYTE_MASK) * 5 + 1;
                                 g_BattleEffects[slot].unk_0B       = battler;
                                 g_BattleEffects[slot].unk_0A       = (j & BYTE_MASK) * 12;
-                                SELF(PartyMember)->param.unk_0B += 1;
+                                SELF(PartyMember)->param.tick += 1;
                             }
                         }
                         j++;
@@ -132,7 +132,7 @@ MATCH void BMagic_TemptationSpawnTargetEffects(void) {
                                 g_BattleEffects[slot].arg.unk_09   = (j & BYTE_MASK) * 5 + 1;
                                 g_BattleEffects[slot].unk_0B       = i;
                                 g_BattleEffects[slot].unk_0A       = (j & BYTE_MASK) * 12;
-                                SELF(PartyMember)->param.unk_0B += 1;
+                                SELF(PartyMember)->param.tick += 1;
                             }
                         } else {
                             slot = Battle_AllocEffect(1, 2);
@@ -142,7 +142,7 @@ MATCH void BMagic_TemptationSpawnTargetEffects(void) {
                                 g_BattleEffects[slot].arg.unk_09   = (j & BYTE_MASK) * 5 + 1;
                                 g_BattleEffects[slot].unk_0B       = i;
                                 g_BattleEffects[slot].unk_0A       = (j & BYTE_MASK) * 12;
-                                SELF(PartyMember)->param.unk_0B += 1;
+                                SELF(PartyMember)->param.tick += 1;
                             }
                         }
                         j++;
@@ -185,9 +185,9 @@ MATCH void BMagic_TemptationFlashStart(void) {
     } else {
         SELF(PartyMember)->unk_29 = 3;
     }
-    SELF(PartyMember)->param.unk_0B = 1;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->param.tick = 1;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -198,7 +198,7 @@ MATCH void BMagic_TemptationFlashRise(void) {
     timer_next               = SELF(PartyMember)->timer + 2;
     SELF(PartyMember)->timer = timer_next;
     if ((timer_next & BYTE_MASK) == 0x10) {
-        SELF(PartyMember)->param.unk_0B = 0;
+        SELF(PartyMember)->param.tick = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -207,8 +207,8 @@ MATCH void BMagic_TemptationFlashRise(void) {
 
 /* func_801EF628 */
 MATCH void BMagic_TemptationFlashWait(void) {
-    if (g_BattleEffectBattler->param.unk_0B < 2U) {
-        SELF(PartyMember)->param.unk_0B = 1;
+    if (g_BattleEffectBattler->param.tick < 2U) {
+        SELF(PartyMember)->param.tick = 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -222,7 +222,7 @@ MATCH void BMagic_TemptationFlashEnd(void) {
     }
     if (--SELF(PartyMember)->timer == 0) {
         BMAGIC_MARK_SELECTED_SIDE(4);
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }
@@ -271,11 +271,11 @@ MATCH void BMagic_TemptationDrawFlash(void) {
     s32           tpage;
     volatile s32* shade;
 
-    tpage = getTPage(TPAGE_DEPTH_4BIT, SELF(PartyMember)->param.unk_0B, 320, 256);
+    tpage = getTPage(TPAGE_DEPTH_4BIT, SELF(PartyMember)->param.tick, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE((u8)SELF(PartyMember)->unk_29, tpage);
     prim = (POLY_F4*)g_GfxPrimCursor;
     SetPolyF4(prim);
-    SetSemiTrans(prim, SELF(PartyMember)->param.unk_0B);
+    SetSemiTrans(prim, SELF(PartyMember)->param.tick);
     shade  = &D_1F80000C;
     *shade = SELF(PartyMember)->timer * 15 + 15;
     setXYWH(prim, 0, 0, 319, 239);
@@ -320,7 +320,7 @@ MATCH void BMagic_TemptationActorPlace(void) {
         work->pos.y.fixed         = caster->pos.y.fixed + work->unk_10;
         work->pos.z.fixed         = caster->pos.z.fixed + TO_COORD(256);
         SELF(PartyMember)->unk_14 = ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed);
-        if (SELF(PartyMember)->param.unk_0B & 1) {
+        if (SELF(PartyMember)->param.tick & 1) {
             SELF(PartyMember)->unk_14 += RANDOM_MASK(0xFF);
         } else {
             SELF(PartyMember)->unk_14 -= RANDOM_MASK(0xFF);
@@ -376,7 +376,7 @@ MATCH void BMagic_TemptationActorEnd(void) {
     SELF(PartyMember)->pos.x.fixed += rsin(SELF(PartyMember)->unk_14) << 2;
     SELF(PartyMember)->pos.y.fixed += rcos(SELF(PartyMember)->unk_14) << 2;
     if (--SELF(PartyMember)->unk_09 == 0) {
-        g_BattleEffectBattler->param.unk_0B--;
+        g_BattleEffectBattler->param.tick--;
         Actor_Clear();
     }
 }

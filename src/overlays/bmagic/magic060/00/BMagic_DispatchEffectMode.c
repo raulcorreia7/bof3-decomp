@@ -22,7 +22,7 @@ MATCH void func_801F0030(void) {
     count                     = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = count;
     if ((count & BYTE_MASK) == 0x10) {
-        g_BattleEffectBattler->param.unk_0B = 1;
+        g_BattleEffectBattler->param.tick = 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -63,7 +63,7 @@ MATCH void func_801F0254(void) {
 }
 
 MATCH void func_801F02CC(void) {
-    if (g_BattleEffectBattler->param.unk_0B == 1) {
+    if (g_BattleEffectBattler->param.tick == 1) {
         SELF(PartyMember)->unk_09 = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -75,7 +75,7 @@ MATCH void func_801F031C(void) {
     count                     = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = count;
     if ((count & BYTE_MASK) == 0x1E) {
-        g_BattleEffectBattler->param.unk_0B = 2;
+        g_BattleEffectBattler->param.tick = 2;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -91,8 +91,8 @@ MATCH void func_801F03BC(void) {
 
     SELF(PartyMember)->unk_09 = SELF(PartyMember)->unk_09 - 2;
     if (SELF(PartyMember)->unk_09 == 0) {
-        active               = BATTLE_ACTIVE_WORK;
-        active->param.unk_0B = active->param.unk_0B - 1;
+        active             = BATTLE_ACTIVE_WORK;
+        active->param.tick = active->param.tick - 1;
         Effect_Reset();
     }
 }
@@ -134,35 +134,35 @@ MATCH void func_801F082C(void) {
 
     actor = &g_Battle.selected_actor;
     GFX_PaletteFreeFadeTarget(*actor);
-    SELF(PartyMember)->param.unk_0B = GFX_PaletteAllocFade(*actor, 0, 0, 0, 1);
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->param.tick = GFX_PaletteAllocFade(*actor, 0, 0, 0, 1);
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
 MATCH void func_801F08B8(void) {
     if (g_FrameCount & 1) {
-        g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r += 1;
-        g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.g += 1;
-        g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.b += 1;
+        g_PaletteFades[SELF(PartyMember)->param.tick].offset.r += 1;
+        g_PaletteFades[SELF(PartyMember)->param.tick].offset.g += 1;
+        g_PaletteFades[SELF(PartyMember)->param.tick].offset.b += 1;
     }
-    if (g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r == 8) {
+    if (g_PaletteFades[SELF(PartyMember)->param.tick].offset.r == 8) {
         SELF(PartyMember)->header.step += 1;
     }
 }
 
 MATCH void func_801F09E0(void) {
     if (g_FrameCount & 1) {
-        g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r -= 1;
-        g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.g -= 1;
-        g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.b -= 1;
+        g_PaletteFades[SELF(PartyMember)->param.tick].offset.r -= 1;
+        g_PaletteFades[SELF(PartyMember)->param.tick].offset.g -= 1;
+        g_PaletteFades[SELF(PartyMember)->param.tick].offset.b -= 1;
     }
-    if (g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r == 0) {
+    if (g_PaletteFades[SELF(PartyMember)->param.tick].offset.r == 0) {
         SELF(PartyMember)->header.step = 1;
     }
-    if (g_BattleEffectBattler->param.unk_0B & 0x80) {
+    if (g_BattleEffectBattler->param.tick & 0x80) {
         func_80196718(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }
