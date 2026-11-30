@@ -1,15 +1,34 @@
 #include "commu01_07.h"
 #include "overlays/commu/shared/Commu_CursorTriangle.h"
 
+static u8   Fairy_GetJobActive(u8 job_type);
+static void Fairy_ShowTypeMessage(void);
+static void Fairy_MoveCursor(u8* cell);
+static void Fairy_DrawOverview(void);
+static void Fairy_DrawCellFrame(s32 cell, s32 selected);
+static void Fairy_DrawCursor(s32 x, s32 y, s32 bright);
+static u8   Fairy_FindJob(u8 type, u8 index);
+static void Fairy_DrawChannelBox(s16 x, s16 y, u8 slot, s32 selected);
+static void Fairy_RestoreCursor(void);
+static s32  Fairy_MoveJob(s32 ordinal_offset);
+static void Fairy_ShowTargetMessage(u8* target);
+static void Fairy_GetJobPos(s16* out_x, s16* out_y, s32 type, s32 ordinal);
+static void Fairy_AskConfirm(void);
+static void Fairy_DrawTypeMenu(s16 x, s16 y, u8 mode);
+static s16  Fairy_DrawOptionMenu(s16 x, s16 y, u8 type, u8 mode);
+static void Fairy_DrawPiece(s16 x, s16 y, u8 piece);
+static void Fairy_DrawChannelBar(s16 x, s16 y, s16 width, u8 channel, u8 blink);
+static void Fairy_DrawRoomIcon(s16 x, s16 y, u8 icon);
+
 /* The scene entry: the commu step byte selects the step handler. */
 /* func_801D0C2C */
-MATCH void Fairy_Commu01Run(void) {
+MATCH static void Fairy_Commu01Run(void) {
     SYS_DISPATCH_BYTE(g_Commu01StepRoutines, D_801F294C);
 }
 
 /* Puts the cell cursor on the idle fairies and shows the overview message. */
 /* func_801D0C68 */
-MATCH void Fairy_Commu01Start(void) {
+MATCH static void Fairy_Commu01Start(void) {
     g_FairyCursorColumn  = 1;
     g_FairyCursorGridRow = 0;
     g_FairyCursorZone    = FAIRY_CURSOR_IDLE;
@@ -19,7 +38,7 @@ MATCH void Fairy_Commu01Start(void) {
 
 /* Confirms the selected cell, or moves the cell cursor. */
 /* func_801D0CAC */
-MATCH void Fairy_Commu01PickCell(void) {
+MATCH static void Fairy_Commu01PickCell(void) {
     u16 pad;
     u8* counter;
     u8  mode;
@@ -69,19 +88,19 @@ MATCH void Fairy_Commu01PickCell(void) {
 
 /* Runs the handler the saved cursor zone selects. */
 /* func_801D0E44 */
-MATCH void Fairy_Commu01DispatchMode(void) {
+MATCH static void Fairy_Commu01DispatchMode(void) {
     SYS_DISPATCH_BYTE(g_Commu01Step2StepRoutines, g_FairySavedCursorZone);
 }
 
 /* Runs the move handler the sub-step selects. */
 /* func_801D0E80 */
-MATCH void Fairy_Commu01DispatchMove(void) {
+MATCH static void Fairy_Commu01DispatchMove(void) {
     SYS_DISPATCH_BYTE(g_Commu01MoveStepRoutines, D_801F294D);
 }
 
 /* Moves the cursor among the active jobs of the selected job type and draws the job box. */
 /* func_801D0EBC */
-MATCH void Fairy_Commu01PickJob(void) {
+MATCH static void Fairy_Commu01PickJob(void) {
     u16  pad;
     u16* pad_word;
     s32  direction;
@@ -144,7 +163,7 @@ MATCH void Fairy_Commu01PickJob(void) {
 
 /* Moves the target of the job's move or commits it, then draws both cells. */
 /* func_801D1158 */
-MATCH void Fairy_Commu01PickTarget(void) {
+MATCH static void Fairy_Commu01PickTarget(void) {
     u16 pad;
     s32 committed;
     u8* row;
@@ -189,13 +208,13 @@ MATCH void Fairy_Commu01PickTarget(void) {
 
 /* Runs the room handler the sub-step selects. */
 /* func_801D1328 */
-MATCH void Fairy_Commu01DispatchRoom(void) {
+MATCH static void Fairy_Commu01DispatchRoom(void) {
     SYS_DISPATCH_BYTE(g_Commu01Step2Sub1StepRoutines, D_801F294D);
 }
 
 /* Moves the cursor among a room and its jobs; confirming a job starts its move, confirming the room opens its type list. */
 /* func_801D1364 */
-MATCH void Fairy_Commu01PickRoomJob(void) {
+MATCH static void Fairy_Commu01PickRoomJob(void) {
     s16 x;
     s16 y;
     u8* selection;
@@ -264,7 +283,7 @@ MATCH void Fairy_Commu01PickRoomJob(void) {
 
 /* Moves the target job type of a room job and commits the move, then draws both cells. */
 /* func_801D1630 */
-MATCH void Fairy_Commu01PickRoomTarget(void) {
+MATCH static void Fairy_Commu01PickRoomTarget(void) {
     u16 x;
     s16 y;
     s32 result;
@@ -296,7 +315,7 @@ MATCH void Fairy_Commu01PickRoomTarget(void) {
 
 /* Moves the cursor in the room type list and draws the list. */
 /* func_801D1778 */
-MATCH void Fairy_Commu01PickRoomType(void) {
+MATCH static void Fairy_Commu01PickRoomType(void) {
     u16 pad;
     s32 direction;
     u8  row;
@@ -365,7 +384,7 @@ MATCH void Fairy_Commu01PickRoomType(void) {
 
 /* Moves the cursor in the option list of the chosen room type and draws the lists. */
 /* func_801D1A94 */
-MATCH void Fairy_Commu01PickRoomLine(void) {
+MATCH static void Fairy_Commu01PickRoomLine(void) {
     u16 pad;
     s32 direction;
     u8* cursor;
@@ -433,7 +452,7 @@ MATCH void Fairy_Commu01PickRoomLine(void) {
 
 /* Toggles the choice of the last option list and draws the lists. */
 /* func_801D1E48 */
-MATCH void Fairy_Commu01PickRoomPair(void) {
+MATCH static void Fairy_Commu01PickRoomPair(void) {
     u16 pad;
     s32 direction;
     u8* row;
@@ -473,7 +492,7 @@ MATCH void Fairy_Commu01PickRoomPair(void) {
 
 /* Answers whether to keep the room settings: yes stores them in the room record, no returns; redraws the lists. */
 /* func_801D2110 */
-MATCH void Fairy_Commu01ConfirmRoom(void) {
+MATCH static void Fairy_Commu01ConfirmRoom(void) {
     u16 pad;
     u32 anchor;
     s32 direction;
@@ -566,7 +585,7 @@ MATCH void Fairy_Commu01ConfirmRoom(void) {
 
 /* Draws the grid of a fairy box. */
 /* func_801D273C */
-MATCH void Fairy_DrawChannelGrid(s16 x, s16 y) {
+MATCH static void Fairy_DrawChannelGrid(s16 x, s16 y) {
     s32 i;
     s32 offset;
 
@@ -575,7 +594,7 @@ MATCH void Fairy_DrawChannelGrid(s16 x, s16 y) {
 
 /* Draws the box of one fairy: its name and four channel bars. */
 /* func_801D28A4 */
-MATCH void Fairy_DrawChannelBox(s16 x, s16 y, u8 slot, s32 selected) {
+MATCH static void Fairy_DrawChannelBox(s16 x, s16 y, u8 slot, s32 selected) {
     TILE* prim;
     u8*   block;
     u8*   names;
@@ -645,7 +664,7 @@ typedef struct {
 
 /* Draws one channel bar as two shaded quads that meet on the middle row; a blinking bar pulses with the frame count. */
 /* func_801D2D98 */
-MATCH void Fairy_DrawChannelBar(s16 x, s16 y, s16 width, u8 channel, u8 blink) {
+MATCH static void Fairy_DrawChannelBar(s16 x, s16 y, s16 width, u8 channel, u8 blink) {
     FairyBarColors colors;
     u8*            rgb;
     s32            scale;
@@ -710,7 +729,7 @@ MATCH void Fairy_DrawChannelBar(s16 x, s16 y, s16 width, u8 channel, u8 blink) {
 
 /* Draws the fairy job overview and the unlocked room cells. */
 /* func_801D3038 */
-MATCH void Fairy_DrawOverview(void) {
+MATCH static void Fairy_DrawOverview(void) {
     TILE* tile;
     u8*   buffer;
     s16   marker_x;
@@ -799,7 +818,7 @@ MATCH void Fairy_DrawOverview(void) {
 
 /* Draws the grid over the body of the overview window. */
 /* func_801D3594 */
-MATCH void Fairy_DrawOverviewGrid(s16 x, s16 y) {
+MATCH static void Fairy_DrawOverviewGrid(s16 x, s16 y) {
     s32 i;
     s32 offset;
 
@@ -808,7 +827,7 @@ MATCH void Fairy_DrawOverviewGrid(s16 x, s16 y) {
 
 /* Outlines the cell with its top and right edges, then its left and bottom, yellow when selected and blinking with the frame count otherwise. */
 /* func_801D36FC */
-MATCH void Fairy_DrawCellFrame(s32 cell, s32 selected) {
+MATCH static void Fairy_DrawCellFrame(s32 cell, s32 selected) {
     LINE_F3* prim;
     s32      shade;
     s32      state;
@@ -859,7 +878,7 @@ MATCH void Fairy_DrawCellFrame(s32 cell, s32 selected) {
 
 /* Draws the blinking triangle cursor at a point. */
 /* func_801D3984 */
-MATCH void Fairy_DrawCursor(s32 x, s32 y, s32 bright) {
+MATCH static void Fairy_DrawCursor(s32 x, s32 y, s32 bright) {
     POLY_F3* poly;
     u8       colour;
 
@@ -868,7 +887,7 @@ MATCH void Fairy_DrawCursor(s32 x, s32 y, s32 bright) {
 
 /* Returns how many active jobs have the job type. */
 /* func_801D3A48 */
-MATCH u8 Fairy_GetJobActive(u8 job_type) {
+MATCH static u8 Fairy_GetJobActive(u8 job_type) {
     s32 count = 0;
     s32 i;
 
@@ -884,7 +903,7 @@ MATCH u8 Fairy_GetJobActive(u8 job_type) {
 
 /* Returns the slot of the index-th active job of a job type, or GAME_NONE. */
 /* func_801D3AA0 */
-MATCH u8 Fairy_FindJob(u8 type, u8 index) {
+MATCH static u8 Fairy_FindJob(u8 type, u8 index) {
     u8  count;
     s32 i;
 
@@ -904,7 +923,7 @@ MATCH u8 Fairy_FindJob(u8 type, u8 index) {
 
 /* Steps the cell cursor over the idle fairies, the room grid and the job types by the pad direction and writes the cell under it. */
 /* func_801D3B0C */
-MATCH void Fairy_MoveCursor(u8* cell) {
+MATCH static void Fairy_MoveCursor(u8* cell) {
     s32 direction;
 
     direction = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown | PADLleft | PADLright));
@@ -1016,7 +1035,7 @@ MATCH void Fairy_MoveCursor(u8* cell) {
 
 /* Draws the icon of a room type. */
 /* func_801D3EFC */
-MATCH void Fairy_DrawRoomIcon(s16 x, s16 y, u8 icon) {
+MATCH static void Fairy_DrawRoomIcon(s16 x, s16 y, u8 icon) {
     s32      page;
     SPRT_16* sprite;
 
@@ -1035,7 +1054,7 @@ MATCH void Fairy_DrawRoomIcon(s16 x, s16 y, u8 icon) {
 
 /* Draws one piece of the piece table at a point: a window frame tile, a fairy or a marker. */
 /* func_801D4030 */
-MATCH void Fairy_DrawPiece(s16 x, s16 y, u8 piece) {
+MATCH static void Fairy_DrawPiece(s16 x, s16 y, u8 piece) {
     s32   page;
     SPRT* sprite;
 
@@ -1055,7 +1074,7 @@ MATCH void Fairy_DrawPiece(s16 x, s16 y, u8 piece) {
 
 /* Draws the room type list window with its captions. */
 /* func_801D4178 */
-MATCH void Fairy_DrawTypeMenu(s16 x, s16 y, u8 mode) {
+MATCH static void Fairy_DrawTypeMenu(s16 x, s16 y, u8 mode) {
     s32 i;
     u16 height;
     s32 span;
@@ -1080,7 +1099,7 @@ MATCH void Fairy_DrawTypeMenu(s16 x, s16 y, u8 mode) {
 
 /* Draws the frame around a list window of the given height. */
 /* func_801D42DC */
-MATCH void Fairy_DrawMenuFrame(s16 x, s16 y, u8 height) {
+MATCH static void Fairy_DrawMenuFrame(s16 x, s16 y, u8 height) {
     /* FAKE: retail frame reserves 8 bytes no statement uses. */
     FAKE_STACK_PADS(u8, 8);
     s32 i;
@@ -1110,7 +1129,7 @@ MATCH void Fairy_DrawMenuFrame(s16 x, s16 y, u8 height) {
 
 /* Returns the top of the room type list window. */
 /* func_801D4474 */
-MATCH s32 Fairy_GetTypeMenuTop(void) {
+MATCH static s32 Fairy_GetTypeMenuTop(void) {
     s32 val;
     u32 v;
 
@@ -1129,7 +1148,7 @@ MATCH s32 Fairy_GetTypeMenuTop(void) {
 
 /* Draws the option list of a room type and returns its top. */
 /* func_801D44E0 */
-MATCH s16 Fairy_DrawOptionMenu(s16 x, s16 y, u8 type, u8 mode) {
+MATCH static s16 Fairy_DrawOptionMenu(s16 x, s16 y, u8 type, u8 mode) {
     s32 i;
     s32 height;
     s32 bottom;
@@ -1160,7 +1179,7 @@ MATCH s16 Fairy_DrawOptionMenu(s16 x, s16 y, u8 type, u8 mode) {
 
 /* Writes the screen position of the ordinal-th job of a job type (0 is the cell itself) through the two pointers. */
 /* func_801D4694 */
-MATCH void Fairy_GetJobPos(s16* out_x, s16* out_y, s32 type, s32 ordinal) {
+MATCH static void Fairy_GetJobPos(s16* out_x, s16* out_y, s32 type, s32 ordinal) {
     s32 base;
     s32 row;
     s32 slot;
@@ -1199,7 +1218,7 @@ MATCH void Fairy_GetJobPos(s16* out_x, s16* out_y, s32 type, s32 ordinal) {
 
 /* Puts back the cursor the move started from and steps back one sub-step. */
 /* func_801D47C4 */
-MATCH void Fairy_RestoreCursor(void) {
+MATCH static void Fairy_RestoreCursor(void) {
     g_FairyCursorColumn  = g_FairySavedCursorColumn;
     g_FairyCursorGridRow = g_FairySavedCursorGridRow;
     g_FairyCursorZone    = g_FairySavedCursorZone;
@@ -1209,7 +1228,7 @@ MATCH void Fairy_RestoreCursor(void) {
 
 /* Moves the job at the cursor to the picked job type and returns whether it went through. */
 /* func_801D482C */
-MATCH s32 Fairy_MoveJob(s32 ordinal_offset) {
+MATCH static s32 Fairy_MoveJob(s32 ordinal_offset) {
     s32 committed;
     u8  slot;
     u8  step;
@@ -1249,7 +1268,7 @@ MATCH s32 Fairy_MoveJob(s32 ordinal_offset) {
 
 /* Sets the top message from the selected cell. */
 /* func_801D49C4 */
-MATCH void Fairy_ShowTypeMessage(void) {
+MATCH static void Fairy_ShowTypeMessage(void) {
     u16 text_ids[9];
     u32 row;
     u8  room_type;
@@ -1284,7 +1303,7 @@ MATCH void Fairy_ShowTypeMessage(void) {
 
 /* Sets the top message from the cell the target cursor is on. */
 /* func_801D4AAC */
-MATCH void Fairy_ShowTargetMessage(u8* target) {
+MATCH static void Fairy_ShowTargetMessage(u8* target) {
     u32 row;
     u32 limit;
     u8  room_type;
@@ -1319,7 +1338,7 @@ MATCH void Fairy_ShowTargetMessage(u8* target) {
 
 /* Shows the confirm question, keeping the sub-step and message to return to. */
 /* func_801D4B58 */
-MATCH void Fairy_AskConfirm(void) {
+MATCH static void Fairy_AskConfirm(void) {
     g_FairyReturnStep    = D_801F294D;
     g_FairyReturnMessage = g_FairyMessage;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));

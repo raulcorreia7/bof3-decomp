@@ -1,5 +1,15 @@
 #include "commu00_00.h"
 
+static void Fairy_JoinVillage(void);
+static void Fairy_AddRooms(void);
+static void Fairy_UpdateFoodStock(s32 battle_count);
+static void Fairy_RaiseType4SubtypeLevel(void);
+static void Fairy_RunVillageUpkeep(u32 row_index);
+static s32  Fairy_ResolveExploreTrips(void);
+static s32  Fairy_QueueCopyJobs(void);
+static s32  Fairy_ProgressType11Rooms(void);
+static void Fairy_LoseRandomFairy(void);
+
 /* NOTE: plain views; the volatile declarations elsewhere make the status loads
  * schedule before the raw store that retail keeps ahead of them. */
 /* ABI view: the callee truncates its count to u8, but this caller keeps the
@@ -49,7 +59,7 @@ MATCH void Fairy_InitVillage(void) {
     Fairy_StartJobs();
 }
 
-MATCH void Fairy_AddRooms(void) {
+MATCH static void Fairy_AddRooms(void) {
     s32 flags;
     s32 index;
     s32 type;
@@ -80,7 +90,7 @@ MATCH void Fairy_AddRooms(void) {
 
 /* Runs the village upkeep for one row count: Fairy_JoinVillage per 10 battles or Fairy_LoseRandomFairy per 20 since the D_801455AC and D_801455B0 stamps. */
 /* func_801EEEF0 */
-MATCH void Fairy_RunVillageUpkeep(u32 row) {
+MATCH static void Fairy_RunVillageUpkeep(u32 row) {
     s8*  fairy_count;
     s32  slots;
     s32  fairies;
@@ -147,7 +157,7 @@ MATCH void Fairy_RunVillageUpkeep(u32 row) {
 }
 
 /* func_801EF110 */
-MATCH void Fairy_UpdateFoodStock(s32 battle_count) {
+MATCH static void Fairy_UpdateFoodStock(s32 battle_count) {
     u32 dec;
     s32 total;
     s32 i;
@@ -191,7 +201,7 @@ MATCH void Fairy_UpdateFoodStock(s32 battle_count) {
 }
 
 /* func_801EF214 */
-MATCH void Fairy_RaiseType4SubtypeLevel(void) {
+MATCH static void Fairy_RaiseType4SubtypeLevel(void) {
     s32 count;
     s32 total;
     s32 room;
@@ -239,7 +249,7 @@ MATCH void Fairy_RaiseType4SubtypeLevel(void) {
 }
 
 /* func_801EF398 */
-MATCH void Fairy_RaiseType4BaseLevel(void) {
+MATCH static void Fairy_RaiseType4BaseLevel(void) {
     s32 sum = 0;
     s32 count;
     s32 outer;
@@ -377,7 +387,7 @@ typedef struct FairyTripRolls {
 
 /* Queues finished exploration trips and removes fairies lost on a trip. */
 /* func_801EF784 */
-MATCH s32 Fairy_ResolveExploreTrips(void) {
+MATCH static s32 Fairy_ResolveExploreTrips(void) {
     FairyTripRolls threshold;
     s32            entry;
     s32            room;
@@ -436,7 +446,7 @@ MATCH s32 Fairy_ResolveExploreTrips(void) {
 
 /* Queues every copy job the village can afford; unk_03's high nibble is the state: 1 waiting, 2/3/4 result. */
 /* func_801EFA50 */
-MATCH s32 Fairy_QueueCopyJobs(void) {
+MATCH static s32 Fairy_QueueCopyJobs(void) {
     s32 room;
     s32 room_offset;
     s32 job;
@@ -536,7 +546,7 @@ MATCH s32 Fairy_QueueCopyJobs(void) {
 }
 
 /* func_801EFEA8 */
-MATCH s32 Fairy_ProgressType11Rooms(void) {
+MATCH static s32 Fairy_ProgressType11Rooms(void) {
     s32 record_count_low_byte;
     s32 more_group_rows;
     s32 queue_scan_offset;
@@ -618,7 +628,7 @@ MATCH s32 Fairy_ProgressType11Rooms(void) {
     return more_group_rows;
 }
 
-MATCH void Fairy_JoinVillage(void) {
+MATCH static void Fairy_JoinVillage(void) {
     u32* count_ptr;
     /* FAKE: keeps the advanced destination pointer in v1. */
     FAKE_REG(u8*, dst, "v1");
@@ -669,7 +679,7 @@ MATCH void Fairy_JoinVillage(void) {
 }
 
 /* func_801F01F4 */
-MATCH void Fairy_LoseRandomFairy(void) {
+MATCH static void Fairy_LoseRandomFairy(void) {
     u8 index;
     u8 start;
     u8 flag;

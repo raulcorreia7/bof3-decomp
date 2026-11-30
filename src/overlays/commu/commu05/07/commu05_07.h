@@ -21,8 +21,6 @@ extern s8           D_801D19F4;
 
 /* func_801D0F50 */
 void      Fairy_DrawReportIcon(s16 x, s16 y, u8 row);
-/* func_801D1048 */
-void      Fairy_DrawDeathPage(s16 x, s16 y, u8 group);
 /* func_801D129C */
 void      Fairy_DrawBirthPage(s16 x, s16 y, u8 group);
 /* func_801D14C8 */

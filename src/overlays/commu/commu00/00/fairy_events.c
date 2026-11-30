@@ -143,7 +143,7 @@ MATCH void Fairy_SetLabelRoomType13(u8 task_index) {
 }
 
 /* func_801F1294 */
-MATCH s32 Fairy_StartCommu01Scene(u8* active_ui) {
+MATCH static s32 Fairy_StartCommu01Scene(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI = active_ui;
     g_SceneEventState.mode  = 14;
     Game_SetScriptActive();
@@ -153,12 +153,12 @@ MATCH s32 Fairy_StartCommu01Scene(u8* active_ui) {
 /* FAKE: the outer index is spelled `<< 3`; `* 8` lets combine fold the -1 into
  * the table base (D_801457AB-8) and loses the retail addiu/sll pair. */
 /* func_801F12C8 */
-MATCH s32 Fairy_StockShopFromJob(volatile Actor* slot) {
+MATCH static s32 Fairy_StockShopFromJob(volatile Actor* slot) {
     g_GameShopStock[slot->unk_1C].item_count = D_801457AB[(g_FairyJobs[slot->unk_05].type - 1) << 3];
     return 0;
 }
 
-MATCH s32 Fairy_ShowPlayRecordMessage(void) {
+MATCH static s32 Fairy_ShowPlayRecordMessage(void) {
     char* dest;
     char* fmt;
 
@@ -173,7 +173,7 @@ MATCH s32 Fairy_ShowPlayRecordMessage(void) {
 }
 
 /* func_801F13B8 */
-MATCH s32 Fairy_ShowDrawerRecordMessage(void) {
+MATCH static s32 Fairy_ShowDrawerRecordMessage(void) {
     char* dest;
     char* fmt;
 
@@ -187,7 +187,7 @@ MATCH s32 Fairy_ShowDrawerRecordMessage(void) {
 }
 
 /* func_801F1444 */
-MATCH s32 Fairy_StartGiftScene(u8* active_ui) {
+MATCH static s32 Fairy_StartGiftScene(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
     g_SceneEventState.mode      = 21;
     g_SceneEventState.selection = active_ui[5];
@@ -196,7 +196,7 @@ MATCH s32 Fairy_StartGiftScene(u8* active_ui) {
 }
 
 /* func_801F1484 */
-MATCH s32 Fairy_StartExploreRewardScene(u8* active_ui) {
+MATCH static s32 Fairy_StartExploreRewardScene(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
     g_SceneEventState.mode      = 22;
     g_SceneEventState.selection = active_ui[5];
@@ -205,7 +205,7 @@ MATCH s32 Fairy_StartExploreRewardScene(u8* active_ui) {
 }
 
 /* func_801F14C4 */
-MATCH s32 Fairy_StartCommu02Scene(u8* active_ui) {
+MATCH static s32 Fairy_StartCommu02Scene(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI = active_ui;
     g_SceneEventState.mode  = 23;
     Game_SetScriptActive();
@@ -213,7 +213,7 @@ MATCH s32 Fairy_StartCommu02Scene(u8* active_ui) {
 }
 
 /* func_801F14F8 */
-MATCH s32 Fairy_StartCommu02SceneVariant1(u8* active_ui) {
+MATCH static s32 Fairy_StartCommu02SceneVariant1(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI = active_ui;
     g_SceneEventState.mode  = 0x17;
     Game_SetScriptActive();
@@ -222,7 +222,7 @@ MATCH s32 Fairy_StartCommu02SceneVariant1(u8* active_ui) {
 }
 
 /* func_801F1538 */
-MATCH s32 Fairy_StartNicknameScene(u8* active_ui) {
+MATCH static s32 Fairy_StartNicknameScene(u8* active_ui) {
     g_SceneEventState.mode      = 23;
     FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
     g_SceneEventState.selection = 3;
@@ -231,7 +231,7 @@ MATCH s32 Fairy_StartNicknameScene(u8* active_ui) {
 }
 
 /* func_801F1578 */
-MATCH s32 Fairy_StartCommu03Scene(u8* active_ui) {
+MATCH static s32 Fairy_StartCommu03Scene(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
     g_SceneEventState.mode      = 24;
     g_SceneEventState.selection = active_ui[5];
@@ -240,7 +240,7 @@ MATCH s32 Fairy_StartCommu03Scene(u8* active_ui) {
 }
 
 /* func_801F15B8 */
-MATCH s32 Fairy_StartFarewellStream(u8* active_ui) {
+MATCH static s32 Fairy_StartFarewellStream(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
     g_SceneEventState.mode      = 60;
     g_SceneEventState.selection = active_ui[5];
@@ -249,7 +249,7 @@ MATCH s32 Fairy_StartFarewellStream(u8* active_ui) {
 }
 
 /* func_801F15F8 */
-MATCH s32 Fairy_StartCommu04Scene(u8* active_ui) {
+MATCH static s32 Fairy_StartCommu04Scene(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
     g_SceneEventState.mode      = 25;
     g_SceneEventState.selection = active_ui[5];
@@ -258,7 +258,7 @@ MATCH s32 Fairy_StartCommu04Scene(u8* active_ui) {
 }
 
 /* func_801F1638 */
-MATCH void Fairy_ResumeActiveActor(void) {
+MATCH static void Fairy_ResumeActiveActor(void) {
     u8* record = FAIRY_VILLAGE_ACTIVE_UI;
 
     SELF_SET(record);
@@ -610,7 +610,7 @@ MATCH void Fairy_EndCommu05Load(void) {
 
 /* FAKE: the original reads the variant byte through its address, kept in one register. */
 /* func_801F23A4 */
-MATCH void Fairy_RunFarewellStream(void) {
+MATCH static void Fairy_RunFarewellStream(void) {
     s8* variant;
 
     variant = &g_SceneEventState.step;
