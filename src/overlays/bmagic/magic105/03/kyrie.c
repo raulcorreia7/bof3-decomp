@@ -89,13 +89,13 @@ MATCH static void func_801EF06C(void) {
     FAKE_STACK_PADS(u8, 8);
 
     src                          = BATTLE_ACTIVE_WORK;
-    member                         = SELF(PartyMember);
-    member->pos.x.fixed            = src->pos.x.fixed;
-    member->pos.y.fixed            = src->pos.y.fixed;
-    member->pos.z                  = src->pos.z;
-    member->work[0]                = src->work[0] + D_801F004C[member->pick.variant];
-    member->work[1]                = src->work[0] + D_801F004E[member->pick.variant];
-    member->param.tick             = 0;
+    member                       = SELF(PartyMember);
+    member->pos.x.fixed          = src->pos.x.fixed;
+    member->pos.y.fixed          = src->pos.y.fixed;
+    member->pos.z                = src->pos.z;
+    member->work[0]              = src->work[0] + D_801F004C[member->pick.variant];
+    member->work[1]              = src->work[0] + D_801F004E[member->pick.variant];
+    member->param.tick           = 0;
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0;
     SELF(PartyMember)->header.step += 1;
@@ -228,9 +228,9 @@ MATCH static void BMagic_KyrieMoteStart(void) {
     SELF(PartyMember)->pos.y.fixed      = BATTLE_ACTIVE_WORK->pos.y.fixed + ((rcos(SELF(PartyMember)->work[1]) * g_ScratchPad.cells.halves[0]) >> 3);
     COORD_INT(SELF(PartyMember)->pos.z) = (COORD_INT(BATTLE_ACTIVE_WORK->pos.z) + *cell) - 0x20;
     height                              = TO_COORD(Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed));
-    member                                = SELF(PartyMember);
-    member->unk_25                        = 0x1D;
-    member->work[2]                       = height >> 16;
+    member                              = SELF(PartyMember);
+    member->unk_25                      = 0x1D;
+    member->work[2]                     = height >> 16;
     SELF(PartyMember)->unk_26           = 0;
     SELF(PartyMember)->unk_27           = 0xA0;
     SELF(PartyMember)->unk_28           = 0;

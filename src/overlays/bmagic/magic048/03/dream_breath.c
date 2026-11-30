@@ -69,10 +69,10 @@ MATCH s32 func_801EEF3C(void) {
         member->work[0] += g_AreaScrollTargetX;
         FAKE_BARRIER(); /* FAKE: keeps the height read below the velocity store. */
         member->work[2] = COORD_INT(member->pos.z) + 0x100;
-        scroll        = g_AreaScrollTargetY;
+        scroll          = g_AreaScrollTargetY;
         member->work[1] += scroll;
-        COORD_INT(member->pos.z)   = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
-        member->arg.count          = 0;
+        COORD_INT(member->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
+        member->arg.count        = 0;
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
     }

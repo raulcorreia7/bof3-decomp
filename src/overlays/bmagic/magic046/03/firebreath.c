@@ -167,7 +167,7 @@ MATCH static void BMagic_FirebreathBreathMoteStart(void) {
     }
     Effect_RotatePosition(SELF(PartyMember));
     member              = SELF(PartyMember);
-    actor             = g_BattleEffectBattler;
+    actor               = g_BattleEffectBattler;
     member->pos.x.fixed = actor->pos.x.fixed + member->work[0];
     member->pos.y.fixed = actor->pos.y.fixed + member->work[1];
     member->pos.z.fixed = actor->pos.z.fixed + member->work[2];

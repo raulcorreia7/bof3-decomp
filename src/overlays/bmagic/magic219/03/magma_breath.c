@@ -179,10 +179,10 @@ MATCH static void BMagic_MagmaBreathRecordFly(void) {
 MATCH static void BMagic_MagmaBreathRecordLand(void) {
     PartyMember* member = SELF(PartyMember);
 
-    member->unk_25              = 0x1D;
-    member->pos.x.fixed         = member->work[0];
-    member->pos.y.fixed         = member->work[1];
-    member->pos.z.fixed         = member->work[2];
+    member->unk_25            = 0x1D;
+    member->pos.x.fixed       = member->work[0];
+    member->pos.y.fixed       = member->work[1];
+    member->pos.z.fixed       = member->work[2];
     SELF(PartyMember)->unk_26 = 0;
     SELF(PartyMember)->unk_27 = 0x1A;
     SELF(PartyMember)->unk_2B = 1;

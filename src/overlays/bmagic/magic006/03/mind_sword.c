@@ -82,7 +82,7 @@ MATCH static void BMagic_MindSwordBladeSpin(void) {
 
     member->work[2] += 0x80;
 
-    timer           = member->arg.count - 1;
+    timer             = member->arg.count - 1;
     member->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->arg.count = SELF(PartyMember)->param.tick + 0xC;

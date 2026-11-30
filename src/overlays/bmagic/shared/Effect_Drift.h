@@ -14,7 +14,7 @@ MATCH static void Effect_Drift(void) {
     SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
     member            = SELF(PartyMember);
-    timer           = member->arg.count - 2;
+    timer             = member->arg.count - 2;
     member->arg.count = timer;
     member->pos.x.fixed += member->work[0];
     member->pos.y.fixed += member->work[1];

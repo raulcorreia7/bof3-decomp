@@ -350,8 +350,8 @@ MATCH static void BMagic_KaiserBreathDragonFlyIn(void) {
 
 /* func_801EFB64 */
 MATCH static void BMagic_KaiserBreathDragonSettle(void) {
-    PartyMember* member  = SELF(PartyMember);
-    u8           timer = member->arg.count - 1;
+    PartyMember* member = SELF(PartyMember);
+    u8           timer  = member->arg.count - 1;
     member->work[0] += member->work[3];
     member->arg.count = timer;
     member->work[1] += member->work[4];
@@ -481,7 +481,7 @@ MATCH static void BMagic_KaiserBreathDragonEnd(void) {
         }
     }
     member        = SELF(PartyMember);
-    timer       = member->timer - 1;
+    timer         = member->timer - 1;
     member->timer = timer;
     member->screen_x.value += member->work[0];
     member->screen_y.value += member->work[1];
@@ -647,13 +647,13 @@ MATCH static void BMagic_KaiserBreathBeamStart(void) {
     PartyMember* member;
     PartyMember* source;
 
-    member                         = SELF(PartyMember);
+    member                       = SELF(PartyMember);
     source                       = g_BattleEffectBattler;
-    member->pos.x.fixed            = g_AreaScrollTargetCoordX.fixed;
-    member->pos.y.fixed            = g_AreaScrollTargetCoordY.fixed;
-    member->pos.z.fixed            = source->pos.z.fixed;
-    member->work[2]                = 0x40;
-    member->param.tick             = 0;
+    member->pos.x.fixed          = g_AreaScrollTargetCoordX.fixed;
+    member->pos.y.fixed          = g_AreaScrollTargetCoordY.fixed;
+    member->pos.z.fixed          = source->pos.z.fixed;
+    member->work[2]              = 0x40;
+    member->param.tick           = 0;
     SELF(PartyMember)->arg.count = 0x10;
     SELF(PartyMember)->timer     = 1;
     SELF(PartyMember)->header.step++;
@@ -682,7 +682,7 @@ MATCH static void BMagic_KaiserBreathBeamEnd(void) {
 
     member->work[2] += 0x10;
 
-    timer           = member->arg.count - 2;
+    timer             = member->arg.count - 2;
     member->arg.count = timer;
     if (timer == 0) {
         g_BattleEffectBattler->param.tick -= 1;

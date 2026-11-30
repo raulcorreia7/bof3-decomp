@@ -113,10 +113,10 @@ MATCH static void BMagic_BoneDartShaftFly(void) {
         SELF(PartyMember)->unk_5E  = 0;
         SELF(PartyMember)->unk_5F  = 0;
         SELF(PartyMember)->work[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
-        member                       = SELF(PartyMember);
-        member->work[2]              = 0x40;
-        member->arg.count            = 16;
-        member->work[5]              = -8;
+        member                     = SELF(PartyMember);
+        member->work[2]            = 0x40;
+        member->arg.count          = 16;
+        member->work[5]            = -8;
         SELF(PartyMember)->header.step += 1;
     }
 }

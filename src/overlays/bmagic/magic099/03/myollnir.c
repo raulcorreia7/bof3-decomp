@@ -155,15 +155,15 @@ MATCH static void BMagic_MyollnirOrbStart(void) {
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0;
 
-    member                        = SELF(PartyMember);
+    member                      = SELF(PartyMember);
     temp                        = member->sub.work << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     angle                       = (temp & 0x7F) << 5;
-    member->work[0]               = temp;
+    member->work[0]             = temp;
     *angle_cell                 = angle;
     g_ScratchPad.cells.words[0] = 0x28;
 
-    velocity          = rcos(angle) * g_ScratchPad.cells.words[0];
+    velocity            = rcos(angle) * g_ScratchPad.cells.words[0];
     member              = SELF(PartyMember);
     member->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
 
@@ -192,15 +192,15 @@ MATCH static void func_801EF7D8(void) {
 
     SELF(PartyMember)->param.tick++;
 
-    member                        = SELF(PartyMember);
+    member                      = SELF(PartyMember);
     counter                     = member->work[0] + 1;
-    member->work[0]               = counter;
+    member->work[0]             = counter;
     angle                       = (counter & 0x7F) << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;
     g_ScratchPad.cells.words[0] = 0x28;
 
-    velocity          = rcos(angle) * g_ScratchPad.cells.words[0];
+    velocity            = rcos(angle) * g_ScratchPad.cells.words[0];
     member              = SELF(PartyMember);
     member->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
 
@@ -351,10 +351,10 @@ MATCH static void BMagic_MyollnirRingStart(void) {
     SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->timer      = 0;
 
-    member                        = SELF(PartyMember);
+    member                      = SELF(PartyMember);
     counter                     = (member->sub.work << 5) + 0x10;
     angle                       = (counter & 0x7F) << 5;
-    member->work[0]               = counter;
+    member->work[0]             = counter;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;
     g_ScratchPad.cells.words[0] = 0x18;

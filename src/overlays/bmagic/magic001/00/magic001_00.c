@@ -106,7 +106,7 @@ MATCH static void BMagic_NueStompChildDrop(void) {
     u8           timer;
 
     member            = SELF(PartyMember);
-    timer           = member->arg.count - 1;
+    timer             = member->arg.count - 1;
     member->arg.count = timer;
     member->work[2] += member->work[5];
     COORD_INT(member->pos.z) += member->work[2];
@@ -145,11 +145,11 @@ MATCH static void BMagic_NueStompChildBounce(void) {
 }
 
 MATCH static void func_801EF408(void) {
-    PartyMember* member  = SELF(PartyMember);
-    u8           timer = member->timer - 1;
-    s32          value = member->work[2] + member->work[5];
-    member->timer        = timer;
-    member->work[2]      = value;
+    PartyMember* member = SELF(PartyMember);
+    u8           timer  = member->timer - 1;
+    s32          value  = member->work[2] + member->work[5];
+    member->timer       = timer;
+    member->work[2]     = value;
     COORD_INT(member->pos.z) += value;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;

@@ -52,15 +52,15 @@ static inline void MagicOrbitProjectionStep(s32 depth) {
 
     SELF(PartyMember)->param.tick++;
 
-    member                        = SELF(PartyMember);
+    member                      = SELF(PartyMember);
     counter                     = member->work[0] + 1;
-    member->work[0]               = counter;
+    member->work[0]             = counter;
     angle                       = (counter & 0x7F) << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;
     g_ScratchPad.cells.words[0] = depth;
 
-    velocity          = rcos(angle) * g_ScratchPad.cells.words[0];
+    velocity            = rcos(angle) * g_ScratchPad.cells.words[0];
     member              = SELF(PartyMember);
     member->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
 

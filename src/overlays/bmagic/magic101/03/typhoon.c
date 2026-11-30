@@ -137,12 +137,12 @@ MATCH static void func_801EF3DC(void) {
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x01800000;
         SELF(PartyMember)->param.tick  = SELF(PartyMember)->pick.variant * 0x4 & 0x3F;
-        member                           = SELF(PartyMember);
+        member                         = SELF(PartyMember);
         value                          = D_801EFCC0[member->pick.variant];
-        member->work[1]                  = 0x60;
-        member->work[2]                  = 0x20;
-        member->arg.count                = member->pick.variant * 4 + 1;
-        member->work[0]                  = value << 8;
+        member->work[1]                = 0x60;
+        member->work[2]                = 0x20;
+        member->arg.count              = member->pick.variant * 4 + 1;
+        member->work[0]                = value << 8;
         SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -202,7 +202,7 @@ MATCH static void func_801EF690(void) {
     SELF(PartyMember)->param.tick += 4;
     member = SELF(PartyMember);
     member->work[1] += member->work[4];
-    counter         = member->arg.count - 1;
+    counter           = member->arg.count - 1;
     member->arg.count = counter;
     if (!(counter & BYTE_MASK)) {
         SELF(PartyMember)->header.step += 1;
@@ -216,8 +216,8 @@ MATCH static void func_801EF700(void) {
 
     SELF(PartyMember)->param.tick += SELF(PartyMember)->timer >> 1;
     member          = SELF(PartyMember);
-    counter       = member->timer - 1;
-    value         = member->work[4] - 2;
+    counter         = member->timer - 1;
+    value           = member->work[4] - 2;
     member->timer   = counter;
     member->work[4] = value;
     member->work[1] += value;

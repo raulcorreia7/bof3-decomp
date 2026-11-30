@@ -584,9 +584,9 @@ MATCH static void BMagic_AccessionRayStart(void) {
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     value                          = RANDOM_MASK(0x1F);
-    member                           = SELF(PartyMember);
-    member->unk_5D                   = 0x10;
-    member->work[0]                  = value;
+    member                         = SELF(PartyMember);
+    member->unk_5D                 = 0x10;
+    member->work[0]                = value;
     SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 4;

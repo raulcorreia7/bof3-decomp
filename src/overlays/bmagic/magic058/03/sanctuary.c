@@ -81,14 +81,14 @@ MATCH static void BMagic_SanctuaryRingStart(void) {
     s32          z;
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
-    member                      = SELF(PartyMember);
+    member                    = SELF(PartyMember);
     actor                     = g_BattleEffectBattler;
-    member->pos.x.fixed         = actor->pos.x.fixed;
-    member->pos.y.fixed         = actor->pos.y.fixed;
+    member->pos.x.fixed       = actor->pos.x.fixed;
+    member->pos.y.fixed       = actor->pos.y.fixed;
     z                         = actor->pos.z.fixed;
-    member->timer               = 16;
-    member->work[0]             = 8;
-    member->pos.z.fixed         = z;
+    member->timer             = 16;
+    member->work[0]           = 8;
+    member->pos.z.fixed       = z;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -190,7 +190,7 @@ MATCH static void func_801EF61C(void) {
     member->work[0] += member->work[3];
     if (g_FrameCount & 1) {
         member->work[3] -= 1;
-        timer       = member->timer - 1;
+        timer         = member->timer - 1;
         member->timer = timer;
         if (timer == 0) {
             g_BattleEffectBattler->param.tick -= 1;

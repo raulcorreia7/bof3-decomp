@@ -108,7 +108,7 @@ MATCH static void func_801EF0A4(void) {
     s32          sum;
 
     member          = SELF(PartyMember);
-    sum           = member->work[5] + member->timer;
+    sum             = member->work[5] + member->timer;
     member->work[5] = sum;
     member->work[2] += sum;
     member->arg.count -= 2;
@@ -123,7 +123,7 @@ MATCH void func_801EF108(void) {
 
     SELF(PartyMember)->param.tick--;
     member            = SELF(PartyMember);
-    timer           = member->arg.count - 1;
+    timer             = member->arg.count - 1;
     member->arg.count = timer;
     member->work[5] += member->timer;
     member->work[2] += member->work[5];

@@ -150,11 +150,11 @@ MATCH static void BMagic_WarShoutMoteRise(void) {
     SELF(PartyMember)->unk_5D += 4;
     SELF(PartyMember)->unk_5E += 4;
     SELF(PartyMember)->unk_5F += 4;
-    member                           = SELF(PartyMember);
+    member                         = SELF(PartyMember);
     g_ScratchPad.cells.words[0]    = (++member->work[0] & 0x7F) << 5;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x20000);
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.words[0]), 0x20000);
-    member                           = SELF(PartyMember);
+    member                         = SELF(PartyMember);
     g_ScratchPad.cells.words[0]    = (++member->work[2] & 0x3F) << 6;
     g_ScratchPad.cells.words[1]    = 0x800;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + rsin(g_ScratchPad.cells.words[0]) * g_ScratchPad.cells.words[1];
@@ -175,11 +175,11 @@ MATCH static void BMagic_WarShoutMoteCircle(void) {
     s8           tint;
 
     Script_AnimStepLoop();
-    member                           = SELF(PartyMember);
+    member                         = SELF(PartyMember);
     g_ScratchPad.cells.words[0]    = (++member->work[0] & 0x7F) << 5;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x20000);
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.words[0]), 0x20000);
-    member                           = SELF(PartyMember);
+    member                         = SELF(PartyMember);
     g_ScratchPad.cells.words[0]    = (++member->work[2] & 0x3F) << 6;
     g_ScratchPad.cells.words[1]    = 0x800;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + rsin(g_ScratchPad.cells.words[0]) * g_ScratchPad.cells.words[1];
@@ -203,11 +203,11 @@ MATCH static void BMagic_WarShoutMoteFade(void) {
     SELF(PartyMember)->unk_5E -= 4;
     SELF(PartyMember)->unk_5F -= 4;
     Script_AnimStepLoop();
-    member                           = SELF(PartyMember);
+    member                         = SELF(PartyMember);
     g_ScratchPad.cells.words[0]    = (++member->work[0] & 0x7F) << 5;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x20000);
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.words[0]), 0x20000);
-    member                           = SELF(PartyMember);
+    member                         = SELF(PartyMember);
     g_ScratchPad.cells.words[0]    = (++member->work[2] & 0x3F) << 6;
     g_ScratchPad.cells.words[1]    = 0x800;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + rsin(g_ScratchPad.cells.words[0]) * g_ScratchPad.cells.words[1];

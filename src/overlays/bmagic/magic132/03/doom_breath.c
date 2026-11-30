@@ -123,7 +123,7 @@ MATCH static void func_801EF324(void) {
     u8           count;
 
     member            = SELF(PartyMember);
-    count           = member->arg.count - 1;
+    count             = member->arg.count - 1;
     member->arg.count = count;
     member->pos.x.fixed += member->work[0];
     member->pos.y.fixed += member->work[1];

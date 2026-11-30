@@ -137,9 +137,9 @@ MATCH static void BMagic_WhelpBreathStreamStart(void) {
         g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
         angle                        = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
-        member                         = SELF(PartyMember);
-        member->param.tick             = 17;
-        member->work[2]                = angle;
+        member                       = SELF(PartyMember);
+        member->param.tick           = 17;
+        member->work[2]              = angle;
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 1;
         SELF(PartyMember)->pick.work = 16;
@@ -416,9 +416,9 @@ MATCH static void BMagic_WhelpBreathDrawPuffRows(void) {
             }
             SELF(PartyMember)->param.tick = j;
             SELF(PartyMember)->timer      = enemy;
-            member                          = SELF(PartyMember);
-            member->work[0]                 = g_BMagicWhelpBreathPuffOffsets[j].x;
-            member->work[1]                 = g_BMagicWhelpBreathPuffOffsets[j].y;
+            member                        = SELF(PartyMember);
+            member->work[0]               = g_BMagicWhelpBreathPuffOffsets[j].x;
+            member->work[1]               = g_BMagicWhelpBreathPuffOffsets[j].y;
             Effect_RotatePosition(member);
             SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[i].pos.x.fixed + SELF(PartyMember)->work[0];
             SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[i].pos.y.fixed + SELF(PartyMember)->work[1];

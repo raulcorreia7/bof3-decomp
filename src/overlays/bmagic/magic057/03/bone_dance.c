@@ -153,11 +153,11 @@ MATCH static void BMagic_BoneDanceBoneStart(void) {
 
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + offset;
     }
-    member                            = SELF(PartyMember);
-    member->work[2]                   = -0x20;
-    member->work[5]                   = -1;
-    member->unk_25                    = 0x1D;
-    COORD_INT(member->pos.z)          = (u16)COORD_INT(member->pos.z) + 0x600;
+    member                          = SELF(PartyMember);
+    member->work[2]                 = -0x20;
+    member->work[5]                 = -1;
+    member->unk_25                  = 0x1D;
+    COORD_INT(member->pos.z)        = (u16)COORD_INT(member->pos.z) + 0x600;
     SELF(PartyMember)->unk_26       = 0;
     SELF(PartyMember)->unk_48       = 1;
     SELF(PartyMember)->unk_27       = 0xA0;

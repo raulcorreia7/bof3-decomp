@@ -327,11 +327,11 @@ MATCH static void func_801F00D4(void) {
 }
 
 MATCH static void func_801F023C(void) {
-    PartyMember* member  = SELF(PartyMember);
-    u8           timer = member->arg.count - 1;
-    s32          value = member->work[2] + member->work[5];
-    member->arg.count    = timer;
-    member->work[2]      = value;
+    PartyMember* member = SELF(PartyMember);
+    u8           timer  = member->arg.count - 1;
+    s32          value  = member->work[2] + member->work[5];
+    member->arg.count   = timer;
+    member->work[2]     = value;
     member->pos.z.fixed += value;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
@@ -339,11 +339,11 @@ MATCH static void func_801F023C(void) {
 }
 
 MATCH static void func_801F029C(void) {
-    PartyMember* member  = SELF(PartyMember);
-    u8           timer = member->timer - 1;
-    s32          value = member->work[2] + member->work[5];
-    member->timer        = timer;
-    member->work[2]      = value;
+    PartyMember* member = SELF(PartyMember);
+    u8           timer  = member->timer - 1;
+    s32          value  = member->work[2] + member->work[5];
+    member->timer       = timer;
+    member->work[2]     = value;
     member->pos.z.fixed += value;
     if (timer == 0) {
         g_BattleEffectBattler->param.tick -= 1;

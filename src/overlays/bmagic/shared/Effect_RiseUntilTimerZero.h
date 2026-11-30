@@ -5,7 +5,7 @@ MATCH static void Effect_RiseUntilTimerZero(void) {
 
     member->work[2] += 0x20;
 
-    timer           = member->arg.count - 1;
+    timer             = member->arg.count - 1;
     member->arg.count = timer;
     if (timer == 0) {
         g_BattleEffectBattler->param.tick -= 1;

@@ -272,9 +272,9 @@ MATCH static void BMagic_ApplyDamageFlags(void) {
 
 /* func_801EFFB0 */
 MATCH static void BMagic_FireWhipBeamFade(void) {
-    PartyMember* member  = SELF(PartyMember);
-    u8           timer = member->arg.count - 1;
-    member->arg.count    = timer;
+    PartyMember* member = SELF(PartyMember);
+    u8           timer  = member->arg.count - 1;
+    member->arg.count   = timer;
     member->work[5] -= 5;
     member->work[2] += 2;
     if (timer == 0) {
@@ -569,7 +569,7 @@ MATCH static void func_801F0E90(void) {
     SELF(PartyMember)->work[0] = 0xC000;
     SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    battler                = g_BattleEffectBattler;
+    battler                  = g_BattleEffectBattler;
     member                   = SELF(PartyMember);
     member->pos.x.fixed      = battler->pos.x.fixed + member->work[0];
     member->pos.y.fixed      = battler->pos.y.fixed + member->work[1];

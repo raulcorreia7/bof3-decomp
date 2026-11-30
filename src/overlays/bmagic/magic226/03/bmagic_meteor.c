@@ -148,12 +148,12 @@ MATCH static void BMagic_MeteorStrikeRingRise(void) {
     PartyMember* member;
     u8           count;
 
-    src               = g_BattleEffectBattler;
+    src                 = g_BattleEffectBattler;
     member              = SELF(PartyMember);
     member->pos.x.fixed = src->pos.x.fixed;
     member->pos.y.fixed = src->pos.y.fixed;
     member->pos.z.fixed -= member->work[2];
-    count           = member->arg.count + 1;
+    count             = member->arg.count + 1;
     member->arg.count = count;
     if (count == 24) {
         SELF(PartyMember)->header.step++;

@@ -128,7 +128,7 @@ MATCH static void func_801EF3B8(void) {
     if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
         battler                   = g_BattleEffectBattler;
-        member                      = SELF(PartyMember);
+        member                    = SELF(PartyMember);
         WorldPos_Copy(&member->pos, &battler->pos);
         member->work[0] = D_801EF9D0[member->param.tick].x;
         member->work[1] = D_801EF9D0[member->param.tick].y;

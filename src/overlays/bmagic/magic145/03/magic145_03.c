@@ -59,9 +59,9 @@ MATCH static void func_801EEEE8(void) {
     if (!(count & BYTE_MASK)) {
         actor                     = g_Battle.selected_actor;
         SELF(PartyMember)->facing = actor->facing;
-        member                      = SELF(PartyMember);
-        member->work[0]             = D_801EF424[member->param.tick].x;
-        member->work[1]             = D_801EF424[member->param.tick].y;
+        member                    = SELF(PartyMember);
+        member->work[0]           = D_801EF424[member->param.tick].x;
+        member->work[1]           = D_801EF424[member->param.tick].y;
         Effect_RotatePosition(member);
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + SELF(PartyMember)->work[0];
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->work[1];
