@@ -29,20 +29,25 @@ typedef struct SceneBoxEdge {
     s32    half_z; /* 0x14 */
 } SceneBoxEdge;
 
+ASSERT_OFFSET(SceneBoxEdge, half_y, 0x10);
+ASSERT_OFFSET(SceneBoxEdge, half_z, 0x14);
+ASSERT_SIZE(SceneBoxEdge, 0x18);
+
 /* The box func_801F7084 stamps the eight corners of: one cross-section at the actor's velocity words and one at the actor's words from 0x24. */
 typedef struct SceneBox {
     SceneBoxEdge near; /* 0x00 */
     SceneBoxEdge far;  /* 0x18 */
 } SceneBox;
 
-ASSERT_SIZE(SceneBoxEdge, 0x18);
-ASSERT_OFFSET(SceneBoxEdge, half_y, 0x10);
-ASSERT_OFFSET(SceneBoxEdge, half_z, 0x14);
-ASSERT_SIZE(SceneBox, 0x30);
 ASSERT_OFFSET(SceneBox, far, 0x18);
+ASSERT_SIZE(SceneBox, 0x30);
 
 /* One point of the path func_801F77EC builds in the area work memory. */
 typedef VECTOR ScenePathPoint;
+
+ASSERT_OFFSET(ScenePathPoint, vy, 0x04);
+ASSERT_OFFSET(ScenePathPoint, vz, 0x08);
+ASSERT_SIZE(ScenePathPoint, 0x10);
 
 /* The work area: the area focus point, then the path points. */
 typedef struct ScenePath {
@@ -50,11 +55,8 @@ typedef struct ScenePath {
     ScenePathPoint points[8];
 } ScenePath;
 
-ASSERT_SIZE(ScenePathPoint, 0x10);
-ASSERT_OFFSET(ScenePathPoint, vy, 0x04);
-ASSERT_OFFSET(ScenePathPoint, vz, 0x08);
-ASSERT_SIZE(ScenePath, 0x90);
 ASSERT_OFFSET(ScenePath, points, 0x10);
+ASSERT_SIZE(ScenePath, 0x90);
 extern s8 D_80144EA8;
 
 /* The eight 16-byte path points the scene's quad draws from: func_801F7084 stamps the box's eight corners into D_801FA240 and func_801F732C draws them. */

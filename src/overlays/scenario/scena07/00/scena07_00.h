@@ -164,12 +164,12 @@ extern u8 D_801FDFC8;
 
 /* D_801FDD14 */
 
-extern u8       D_80144EB8[];
+extern u8  D_80144EB8[];
+extern u16 D_80146258;
+extern void (*D_801FDDF0[])(FallingSpark* spark);
 /* D_801FDFA0 */
 extern u8       g_ScenePositions;
 /* D_801FDFA8 */
 extern Callback g_ScenePositionDispatch[];
-extern void (*D_801FDDF0[])(FallingSpark* spark);
-extern u16 D_80146258;
 
 #endif
