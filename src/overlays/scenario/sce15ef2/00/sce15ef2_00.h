@@ -5,7 +5,7 @@
 
 #include "overlays/scenario/scenario.h"
 
-#define g_ScanBars ((ScanBar*)AREA_WORK)
+#define g_ScanBars AREA_WORK_AS(ScanBar)
 
 /* D_801D1B1C */
 extern Callback g_SceneEntityDispatch[];

@@ -42,8 +42,8 @@ ASSERT_SIZE(Scena08Billboard, 0x28);
 /* The SCENA08_SPARK_COUNT falling sparks at AREA_WORK; FallingSpark is in scenario.h. */
 #define SCENA08_SPARK_COUNT 8U
 
-/* The panel trail work record: the same 32-point record scena07 keeps at AREA_WORK + 0xE0. */
-#define SCENA08_TRAIL       MEM_PTR(Trail, AREA_WORK + 0xE0)
+/* The panel trail work record: the same 32-point record scena07 keeps after its sparks. */
+#define SCENA08_TRAIL       MEM_PTR(Trail, AREA_WORK + SCENA08_SPARK_COUNT * sizeof(FallingSpark))
 
 extern void (*D_801FE8FC[])(FallingSpark* spark);
 

@@ -153,6 +153,8 @@ typedef struct Trail {
     u16        width;                     /* the world width every point projects */
 } Trail;
 
+#define AREA_TRAIL AREA_WORK_AS(Trail)
+
 ASSERT_OFFSET(Trail, heading, 0x300);
 ASSERT_SIZE(Trail, 0x340);
 
