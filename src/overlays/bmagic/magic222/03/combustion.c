@@ -27,20 +27,20 @@ MATCH static void BMagic_CombustionInit(void) {
     g_BattleEffects[slot].arg.count    = 16;
     SELF(PartyMember)->param.tick += 1;
     /* Copies arena palette rows 26 and 2 into the work copy with STP set, then restores the first color of each. */
-    for (i = 0, dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors, src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors; i < AREA_PALETTE_COLORS; i++) {
+    for (i = 0, dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW], src = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW]; i < AREA_PALETTE_COLORS; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     {
         u16* row_dest;
         u16* row_src;
 
-        for (i = 0, row_dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors, row_src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors; i < 16; i++) {
+        for (i = 0, row_dest = g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW], row_src = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW]; i < 16; i++) {
             *row_dest++ = *row_src++ | PSX_COLOR_STP_BIT;
         }
     }
-    g_GfxPalettePending                                          = 1;
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors[0]   = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors[0];
+    g_GfxPalettePending                             = 1;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][0];
+    g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][0]   = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW][0];
 }
 
 #include "overlays/bmagic/shared/Effect_CountDownTimerQueueEffect.h"

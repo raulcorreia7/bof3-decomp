@@ -102,21 +102,16 @@
 #define AREA_PALETTE_ARENA_ROW(row)      (AREA_PALETTE_ARENA + (row) * AREA_PALETTE_ROW)
 
 /* One palette upload row: 256 colour words. */
-typedef struct PaletteRow {
-    u16 colors[AREA_PALETTE_COLORS];
-} PaletteRow;
-
-ASSERT_SIZE(PaletteRow, AREA_PALETTE_ROW);
+typedef u16 PaletteRow[AREA_PALETTE_COLORS];
 
 /* The rows of one palette bank. */
-typedef struct PaletteBank {
-    PaletteRow rows[AREA_PALETTE_ROWS];
-} PaletteBank;
+typedef PaletteRow PaletteBank[AREA_PALETTE_ROWS];
 
+ASSERT_SIZE(PaletteRow, AREA_PALETTE_ROW);
 ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
 
-#define g_AreaPaletteArena         MEM_PTR(PaletteBank, AREA_PALETTE_ARENA)
-#define g_AreaPaletteCopy          MEM_PTR(PaletteBank, AREA_PALETTE_WORK)
+#define g_AreaPaletteArena         (*MEM_PTR(PaletteBank, AREA_PALETTE_ARENA))
+#define g_AreaPaletteCopy          (*MEM_PTR(PaletteBank, AREA_PALETTE_WORK))
 
 /* The area view space: a cell is 0x80 units wide and cell 128 sits on the origin;
  * a cell's centre is half a cell past its corner. */

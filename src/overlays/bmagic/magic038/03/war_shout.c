@@ -36,13 +36,13 @@ MATCH static void BMagic_WarShoutStart(void) {
         dest[i + 16] = src[i + 16];
     }
     i        = 0;
-    row_dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    row_src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    row_dest = g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW];
+    row_src  = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW];
     for (; i < 16; i++) {
         row_dest[i] = row_src[i] | PSX_COLOR_STP_BIT;
     }
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors[0];
-    g_GfxPalettePending                                        = 1;
+    g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][0] = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW][0];
+    g_GfxPalettePending                           = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 

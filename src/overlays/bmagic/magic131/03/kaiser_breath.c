@@ -242,8 +242,8 @@ MATCH static void BMagic_KaiserBreathRunDragon(void) {
         Area_AddGridActor();
         if ((g_FrameCount & 3) == 0) {
             i    = 0;
-            dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-            src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+            dest = g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW];
+            src  = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW];
             for (; i < 9; i++) {
                 dest[i + 0x21] = src[SELF(PartyMember)->pick.variant + i] | PSX_COLOR_STP_BIT;
             }

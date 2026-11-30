@@ -23,8 +23,8 @@ MATCH static void BMagic_NotingInit(void) {
     } else {
         i = 0;
         WorldPos_Copy(&SELF(PartyMember)->pos, &g_Battle.selected_actor->pos);
-        dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-        src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+        dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW];
+        src  = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW];
         for (; i < 16; i++) {
             dest[i] = src[i] | PSX_COLOR_STP_BIT;
         }

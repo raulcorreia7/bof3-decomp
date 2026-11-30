@@ -27,15 +27,15 @@ MATCH static void BMagic_SimoonInit(void) {
     g_BattleEffects[slot].header.mode  = BMAGIC_SIMOON_EFFECT_DOME;
     SELF(PartyMember)->param.tick += 1;
     /* Copies the first two colour rows of arena palette 26 into the work copy with STP set, then clears colour 0 of each. */
-    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW];
+    src  = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW];
     for (i = 1; i < 16; i++) {
         dest[i]      = src[i] | PSX_COLOR_STP_BIT;
         dest[i + 16] = src[i + 16] | PSX_COLOR_STP_BIT;
     }
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0]  = 0;
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[16] = 0;
-    g_GfxPalettePending                                           = 1;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0]  = 0;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][16] = 0;
+    g_GfxPalettePending                              = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->header.mode += 1;
 }
