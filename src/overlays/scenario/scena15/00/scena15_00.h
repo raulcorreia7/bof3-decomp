@@ -7,6 +7,9 @@
 #include "battle/records.h"
 #include "area/effects.h"
 
+bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx);
+s32  func_801FDC6C(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
+
 /* The sprite quad func_801F7FFC and func_801F81D8 draw. */
 #define SCENA15_SPRITE_GEOMETRY(prim, x, y)                                                                                                                                      \
     setXY4(prim, x, y, (x) + 24, y, x, (y) + 48, (x) + 24, (y) + 48);                                                                                                            \
