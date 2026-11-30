@@ -1,4 +1,48 @@
+/* The party archive, code and family loads. */
 #include "engine/slus/slus.h"
+
+MATCH void EMI_PartyLoadArchives(u8 member_a, u8 member_b, u8 member_c, u8 family) {
+    if (family == 0) {
+        EMI_PartyLoadCode(member_a, member_b, member_c);
+        while (EMI_IsReady() == 0) {
+            SYS_ThreadWait(1u);
+        }
+    }
+    EMI_PartyLoad(member_a, member_b, member_c, family);
+    while (EMI_IsReady() == 0) {
+        SYS_ThreadWait(1u);
+    }
+}
+
+/* Loads the PLPxxx character program for the three members when its archive index differs from the one in the low seven bits of g_EmiLoadedCharacterIndex. */
+MATCH void EMI_PartyLoadCode(u8 member_a, u8 member_b, u8 member_c) {
+    u8 slot;
+
+    slot = EMI_PartyFindArchive(member_a, member_b, member_c);
+    if ((g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) != slot) {
+        EMI_ArchiveLoadFamily(slot, EMI_FAMILY_PLP);
+    }
+}
+
+/* Loads the party's character data for the three members. */
+MATCH void EMI_PartyLoad(u8 member_a, u8 member_b, u8 member_c, u8 family) {
+    u8  slot;
+    s32 hint;
+
+    slot = EMI_PartyFindArchive(member_a, member_b, member_c);
+    hint = g_EmiLoadedCharacterIndex;
+    if (family != 0u) {
+        if (hint != slot) {
+            goto rearm;
+        }
+        return;
+    }
+    if (hint == (slot | 0x80u)) {
+        return;
+    }
+rearm:
+    EMI_ArchiveLoadFamily(slot, family);
+}
 
 MATCH u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c) {
     s32       i;
@@ -90,4 +134,41 @@ MATCH u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c) {
     SYS_ShowFileNotFound();
 done:
     return result;
+}
+
+/* Maps a BOF3 content family plus index into the slot id used by the EXE loader path. */
+MATCH void EMI_ArchiveLoadFamily(u8 index, u8 family) {
+    /* FAKE: retail holds the switch index in a0. */
+    FAKE_REG(u8, archive_index, "a0");
+    u8* hint;
+    u32 emi_id;
+
+    archive_index = index;
+    if (family != 3u) {
+        hint = &g_EmiLoadedCharacterIndex;
+        if (family == 0u) {
+            *hint = index | EMI_LOADED_PL;
+        } else {
+            *hint = archive_index;
+        }
+    }
+
+    switch (family) {
+        case EMI_FAMILY_PL:
+            emi_id = archive_index + EMI_SLOT_PL;
+            break;
+        case EMI_FAMILY_BPLD:
+            emi_id = archive_index + EMI_SLOT_BPLD;
+            break;
+        case EMI_FAMILY_BPLU:
+            emi_id = archive_index + EMI_SLOT_BPLU;
+            break;
+        case EMI_FAMILY_PLP:
+            emi_id = archive_index + EMI_SLOT_PLP;
+            break;
+        default:
+            return;
+    }
+
+    EMI_ArchiveLoad(emi_id);
 }

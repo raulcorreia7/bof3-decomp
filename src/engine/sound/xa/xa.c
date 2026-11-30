@@ -1,19 +1,328 @@
+/* The XA stream. */
 #include "engine/slus/slus.h"
 
-#include "SND_XAStartStream.c"
-#include "SND_XAResolveStream.c"
-#include "SND_XASetSyncResult.c"
-#include "SND_XAUpdate.c"
-#include "SND_XAStateIdle.c"
-#include "SND_XAStateSeek.c"
-#include "SND_XAStateSeekResult.c"
-#include "SND_XAStateRead.c"
-#include "SND_XAStateReadProgress.c"
-#include "SND_XAStateReadResult.c"
-#include "SND_XAStatePause.c"
-#include "SND_XAStatePauseResult.c"
-#include "SND_XAStateWaitSync.c"
-#include "SND_XAHasCDError.c"
-#include "SND_XAIsIdle.c"
-#include "SND_SetCDVolume.c"
-#include "SND_FadeCDVolume.c"
+/* Resets the loader request block for the given position. */
+MATCH void SND_XAStartStream(s32 key, s32 unused) {
+    s16* req;
+
+    req                  = &D_80146818;
+    *req                 = 0;
+    g_EmiServiceState    = SND_XA_STATE_SEEK;
+    g_SndXAStreamId      = key;
+    D_8014682F           = 0;
+    g_SndXAStopRequested = 0;
+    D_80146832           = 0;
+    g_SndXARetryCount    = 0;
+    g_SndXAWaitFrames    = 0;
+    g_EmiStreamMode      = 2;
+    g_EmiStreamState     = 0;
+    SND_XAResolveStream(key);
+    CdIntToPos(g_SndXAStartSector, (CdlLOC*)((u8*)req + 0x20));
+    CdSyncCallback((CdlCB)SND_XASetSyncResult);
+}
+
+/* Resolves XA stream stream_id (cue table in bits 12 and up, cue index in the low 12) into its start and end sectors and sets the file and channel of the CdlFILTER the drive filters on. */
+MATCH void SND_XAResolveStream(s32 stream_id) {
+    s32  scale;
+    u8*  filter_channel;
+    u16* entry;
+    s32  count;
+    s32  limit;
+    s32  index;
+    s32  base;
+    /* FAKE: bound stays in v1. */
+    FAKE_REG(s32, bound, "v1");
+    s32 second_offset;
+    /* FAKE: address-taken 8-byte local reserves retail's unused frame slot; the pointer itself is never dereferenced. */
+    u8  buffer[8];
+    u8* buffer_ptr;
+    /* FAKE: extra stays in a1. */
+    FAKE_REG(s32, extra, "a1");
+    /* FAKE: filter_file pointer stays in a2. */
+    FAKE_REG(volatile u8*, filter_file, "a2");
+
+    buffer_ptr      = buffer;
+    scale           = ((stream_id >> 12) != 0) ? 0x10 : 8;
+    filter_channel  = &g_SndXAFilterChannel;
+    *filter_channel = 0;
+    entry           = (u16*)g_SndXACues[stream_id >> 12];
+    count           = stream_id & 0xFFF;
+    index           = 0;
+    if (count > 0) {
+        limit = count;
+        do {
+            if (*entry & 0x8000) {
+                entry += 1;
+                *filter_channel += 1;
+            }
+            index += 1;
+            entry += 1;
+        } while (index < limit);
+    }
+    filter_file  = &g_SndXAFilterFile;
+    *filter_file = 1;
+    /* FAKE: force the filter_file base back into a2. */
+    FAKE_CLOBBER("a2");
+    base                        = g_EmiSlotLbas[g_SndXAStreamSlots[stream_id >> 12]];
+    g_SndXAEndSector            = base;
+    *(s32*)(filter_file - 0x28) = base;
+    extra                       = filter_file[1];
+    bound                       = base + (((*entry & 0x7FFF) * scale) + extra);
+    *(s32*)(filter_file - 0x28) = bound;
+    second_offset               = (((entry[1] & 0x7FFF) * scale) + extra);
+    base -= 0x96;
+    *(s32*)(filter_file - 0x20) = bound;
+    g_SndXAEndSector            = base + second_offset;
+}
+
+/* CD sync callback: keeps the drive result bytes and flags the command complete, else failed. */
+MATCH void SND_XASetSyncResult(s32 intr, u8* result) {
+    s32 i;
+
+    if (intr == CdlComplete) {
+        g_SndXASyncResult = 0x1;
+        result += (i = 0x7);
+        do {
+            /* The folded pair preserves the original GCC setup scheduling. */
+            i++;
+            i--;
+            g_SndXACdResult[i] = *result--;
+        } while (i-- != 0x0);
+        return;
+    }
+    g_SndXASyncResult = -0x1;
+}
+
+/* Runs the active state handler, then advances the timer and steps the state machine forward on expiry. */
+MATCH void SND_XAUpdate(void) {
+    s32 temp;
+    s8* mode;
+
+    mode = &g_EmiServiceState;
+    g_SndXAStates[*mode]();
+    g_SndXAWaitFrames++;
+
+    if (g_SndXAStopRequested != 0 && *mode < SND_XA_STATE_PAUSE) {
+        g_SndXAWaitFrames = 0;
+        *mode             = SND_XA_STATE_WAIT_SYNC;
+    }
+
+    if (g_SndXAWaitFrames >= 0xB5 && ((g_EmiServiceState = SND_XA_STATE_SEEK, temp = (s16)g_SndXARetryCount++ < 6, temp == 0) || SND_XAHasCDError() != 0) && g_EmiServiceState < SND_XA_STATE_PAUSE) {
+        g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
+    }
+}
+
+/* XA state: idle; clears the wait frames and the sync result. */
+MATCH void SND_XAStateIdle(void) {
+    g_SndXAWaitFrames = 0;
+    g_SndXASyncResult = 0;
+}
+
+/* Syncs the CD reader, sets the read mode, then seeks while idle. */
+MATCH void SND_XAStateSeek(void) {
+    u8 mode;
+
+    mode = CdlModeSpeed | CdlModeRT | CdlModeSF;
+    if ((CdSync(1, NULL) != CdlNoIntr) && (CdControl(CdlSetmode, &mode, g_SndXACdResult) != 0)) {
+        g_SndXASyncResult = 0;
+        /* Seek param is the word at 0x80146838 (sibling reaches it as g_SndXAFilterFile + 4); aggregate layout unrecovered. */
+        if (CdSeekP(&g_SndXACdResult[0x14]) != 0) {
+            g_EmiServiceState = SND_XA_STATE_SEEK_RESULT;
+            D_80146832        = 0;
+        }
+    }
+}
+
+/* Steps the pending dispatch timer, else arms the next mode. */
+
+MATCH void SND_XAStateSeekResult(void) {
+    if (g_SndXASyncResult < 0) {
+        g_EmiServiceState = SND_XA_STATE_SEEK;
+        if ((((s16)g_SndXARetryCount++ < 6) == 0) || (SND_XAHasCDError() != 0)) {
+            g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
+        }
+    } else if (g_SndXASyncResult != 0) {
+        g_EmiServiceState = SND_XA_STATE_READ;
+        D_80146832        = 1;
+        g_SndXAWaitFrames = 0;
+    }
+}
+
+/* Polls CD sync, then issues the filter/read commands. */
+MATCH void SND_XAStateRead(void) {
+    if ((CdSync(1, NULL) != CdlNoIntr) && (CdControl(CdlSetfilter, &g_SndXAFilterFile, NULL) != 0)) {
+        g_SndXASyncResult = 0;
+        /* Param is the word at 0x80146838 (sibling reaches it as g_SndXACdResult[0x14]); aggregate layout unrecovered. */
+        if (CdControl(CdlReadS, &g_SndXAFilterFile + 4, NULL) != 0) {
+            g_EmiServiceState = SND_XA_STATE_READ_PROGRESS;
+            g_SndXAStateFrame = 0;
+        }
+    }
+    g_SndXAWaitFrames = 0;
+}
+
+/* Polls the pending dispatch timer, else advances the retry counter. */
+/* Polls the status flag and issues the pending CD command. */
+MATCH void SND_XAStateReadProgress(void) {
+    s32 wrap;
+    s8* flag;
+
+    flag = &g_SndXASyncResult;
+    if (*flag < 0) {
+        g_EmiServiceState = SND_XA_STATE_READ;
+        if ((((s16)g_SndXARetryCount++ < 6) == 0) || (SND_XAHasCDError() != 0)) {
+            g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
+        }
+    } else if (*flag != 0) {
+        SND_FadeCDVolume(0x80);
+        wrap = g_SndXAStateFrame < 6U;
+        g_SndXAStateFrame += 1;
+        if (wrap == 0) {
+            g_EmiServiceState = SND_XA_STATE_READ_RESULT;
+            g_SndXAStateFrame = 0;
+            g_SndXAWaitFrames = 0;
+            *flag             = 0;
+            D_8014682F        = 1;
+        }
+    }
+}
+
+/* Retries the pending read, then converts the stored position. */
+MATCH void SND_XAStateReadResult(void) {
+    s32  value;
+    u16  count;
+    u16* counter;
+
+    counter  = &g_SndXAStateFrame;
+    count    = *counter + 1;
+    *counter = count;
+    if (count & 0x1) {
+        if (g_SndXASyncResult <= 0) {
+            g_SndXASyncResult = 0;
+            CdControlF(CdlGetlocL, 0);
+            return;
+        }
+        g_SndXASyncResult = 0;
+        g_SndXAWaitFrames = 0;
+        if (CdLastCom() == CdlGetlocL) {
+            value                = CdPosToInt((CdlLOC*)((u8*)counter + 6));
+            g_SndXACurrentSector = value;
+            if (value >= g_SndXAEndSector) {
+                g_EmiServiceState = SND_XA_STATE_PAUSE;
+                g_SndXASyncResult = 0;
+            }
+        }
+    }
+}
+
+/* Pauses the CD reader once synced, then clears the dispatch timer. */
+/* Pauses the CD reader when the status counter expires. */
+MATCH void SND_XAStatePause(void) {
+    g_SndXASyncResult = 0;
+    SND_FadeCDVolume(0);
+    if ((CdSync(1, NULL) != CdlNoIntr) && (CdPause() != 0)) {
+        g_EmiServiceState = SND_XA_STATE_PAUSE_RESULT;
+        g_SndXAWaitFrames = 0;
+    }
+}
+
+/* Steps the status counter and issues the pending CD command. */
+MATCH void SND_XAStatePauseResult(void) {
+    s8* flag;
+
+    flag = &g_SndXASyncResult;
+    if (*flag < 0) {
+        g_EmiServiceState = SND_XA_STATE_PAUSE;
+        if ((((s16)g_SndXARetryCount++ < 6) == 0) || (SND_XAHasCDError() != 0)) {
+            g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
+        }
+    } else if (*flag != 0) {
+        D_8014682F        = 2;
+        g_EmiServiceState = SND_XA_STATE_IDLE;
+        g_SndXAWaitFrames = 0;
+        *flag             = 0;
+        g_EmiStreamState  = 3;
+        CdSyncCallback(0);
+    }
+}
+
+/* Syncs the CD reader and stores the pending result word. */
+MATCH void SND_XAStateWaitSync(void) {
+    s16* base;
+
+    base  = &g_SndXAWaitFrames;
+    *base = 0;
+    /* Result buffer is g_SndXACdResult; aggregate layout unrecovered. */
+    if (CdSync(1, (u8*)base + 8) != CdlNoIntr) {
+        g_EmiServiceState = SND_XA_STATE_PAUSE;
+        *base             = 0;
+    }
+}
+
+/* true when the drive status of the last command has the shell-open bit. */
+
+MATCH bool SND_XAHasCDError(void) {
+    if ((g_SndXACdResult[0] & CdlStatShellOpen) == 0)
+        return false;
+    return true;
+}
+
+/* true when the XA state machine is idle. */
+MATCH u8 SND_XAIsIdle(void) {
+    return g_EmiServiceState == SND_XA_STATE_IDLE;
+}
+
+/* Latch the CD level and write the CD attenuator. */
+MATCH void SND_SetCDVolume(u8 volume) {
+    /* FAKE: volatile pointee keeps one materialized level address. */
+    volatile u8* level = &g_SndCDVolume;
+    u8           current;
+    u8           half;
+
+    *level = volume;
+    if (g_SndMono == 0) {
+        g_SndCDMix.val1 = 0;
+        g_SndCDMix.val3 = 0;
+        current         = *level;
+        g_SndCDMix.val0 = current;
+        g_SndCDMix.val2 = current;
+    } else {
+        half            = *level >> 1;
+        g_SndCDMix.val0 = half;
+        g_SndCDMix.val1 = half;
+        g_SndCDMix.val2 = half;
+        g_SndCDMix.val3 = half;
+    }
+    CdMix(&g_SndCDMix);
+}
+
+/* The address flows through two pointer locals before the loop pointer; the allocator only keeps retail's second live copy (a2) in that shape. */
+MATCH void SND_FadeCDVolume(s32 level) {
+    u8  target;
+    u8* base;
+    u8* alias;
+    u8* p;
+    s32 i;
+
+    target = level;
+    base   = &g_SndCDVolume;
+    alias  = base;
+    p      = alias;
+    i      = 0;
+    if (p[i] < target) {
+        do {
+            SND_SetCDVolume(p[i]);
+            p[i] = (p[i] + 1);
+        } while (p[i] < target);
+    } else if (target < p[i]) {
+        do {
+            SND_SetCDVolume(p[i]);
+            p[i] = (p[i] - 1);
+        } while (target < p[i]);
+    }
+    SND_SetCDVolume(g_SndCDVolume);
+}
+
+/* Empty stub (retail `jr ra; nop`); callers still pass two arguments, a retail quirk kept in their prototypes. */
+MATCH void func_80164020(void) {
+}

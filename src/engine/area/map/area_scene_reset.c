@@ -1,4 +1,25 @@
+/* The scene reset. */
 #include "engine/slus/slus.h"
+
+/* Resets the mode work record: clears the counters g_AreaCameraSpeed/g_AreaCameraHeightDelta and the words at +0x0C..+0x14 of the work area, sets byte +0x11C of the mode work area to 3, then runs func_80167428 (when the 0xF000 field of g_Game.input is set) or arms the work flag byte at +0x01. */
+MATCH void Area_SceneReset(void) {
+    Actor*       work;
+    PartyMember* mode_work;
+
+    work                               = SELF(Actor);
+    mode_work                          = g_Game.current;
+    g_AreaCameraSpeed                  = 0;
+    g_AreaCameraHeightDelta            = 0;
+    work->vel.x                        = 0;
+    work->vel.y                        = 0;
+    work->vel.z                        = 0;
+    *(u8*)&mode_work->u.turn.hp_change = 3; /* FAKE: retail stores the byte. */
+    if (g_Game.input & INPUT_DIRECTIONAL) {
+        func_80167428();
+    } else {
+        SELF(Actor)->header.mode = 1;
+    }
+}
 
 /* Draws the outlined, rotating fairy portrait. */
 MATCH void func_80167910(void) {
@@ -99,4 +120,44 @@ MATCH void func_80167910(void) {
         }
     }
     PopMatrix();
+}
+
+/* Steps the 30 field actor slots: when the selected slot is live it refreshes its state byte and runs the type-10 step, or looks its scene up in the loaded scene table and D_80183A70 and runs the type step only on a listed scene. */
+#define SCENE_SLOTS ((AreaActorDef*)g_SceneActorDefs)
+
+MATCH void func_80167E00(void) {
+    u8 i;
+    u8 slot;
+    u8 j;
+
+    for (i = 0; i < 30; i++) {
+        SELF_SET(&g_Actors[i]);
+        if (!(SELF(Actor)->header.flags & ACTOR_FLAG_IN_USE)) {
+            continue;
+        }
+        if (SELF(Actor)->unk_06 != 9) {
+            if (SELF(Actor)->active_flags & 0x10) {
+                SELF(Actor)->draw_layer = 4;
+            } else {
+                SELF(Actor)->draw_layer = g_AreaDrawMode;
+            }
+        } else if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
+            continue;
+        }
+        if (SELF(Actor)->unk_06 == 10) {
+            Actor_ProjectForDraw();
+            continue;
+        }
+        for (slot = 0; slot < MEM(u8, SCENE_TABLE_BASE); slot++) {
+            if (SCENE_SLOTS[slot].script_section == SELF(Actor)->unk_2C) {
+                break;
+            }
+        }
+        for (j = 0; D_80183A70[j] != 0xFFFF; j++) {
+            if (SCENE_SLOTS[slot].id == D_80183A70[j]) {
+                Area_AddGridActor();
+                break;
+            }
+        }
+    }
 }
