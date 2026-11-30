@@ -1044,7 +1044,7 @@ static inline void BattleAdvanceCoords(u8 (*tail_update)(void)) {
     SELF(PartyMember)->timer = timer;
     if (timer == 0) {
         SELF(PartyMember)->timer = 4;
-        SELF(PartyMember)->unk_03 += 1;
+        SELF(PartyMember)->sub.step += 1;
     }
     work = SELF(PartyMember);
     work->pos.x.fixed += work->work[0];

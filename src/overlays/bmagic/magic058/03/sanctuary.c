@@ -150,8 +150,8 @@ MATCH static void BMagic_SanctuaryMoteWait(void) {
     PartyMember* work;
     u8           count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         work = SELF(PartyMember);
         /* kept: retail reloads the battler row at each access; a PartyMember* local changes the bytes. */

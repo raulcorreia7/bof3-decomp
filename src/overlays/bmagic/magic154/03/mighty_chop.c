@@ -29,7 +29,7 @@ MATCH static void BMagic_MightyChopStart(void) {
     g_GfxPalettePending = 1;
     g_BattleEffectBattler->header.flags |= 0x40;
     SELF(PartyMember)->param.tick = 1;
-    SELF(PartyMember)->unk_09     = 1;
+    SELF(PartyMember)->arg.count  = 1;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -67,7 +67,7 @@ MATCH static void BMagic_MightyChopThrow(void) {
 
 /* func_801EEFE0 */
 MATCH static void BMagic_MightyChopEnd(void) {
-    if (SELF(PartyMember)->unk_09 == 0) {
+    if (SELF(PartyMember)->arg.count == 0) {
         Battle_SelectActiveBattlerScript(4, 0);
         BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
@@ -96,8 +96,8 @@ MATCH static void BMagic_MightyChopBladeRun(void) {
 MATCH static void BMagic_MightyChopBladeStart(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
         SELF(PartyMember)->work[0] = 0;
@@ -120,7 +120,7 @@ MATCH static void BMagic_MightyChopBladeStart(void) {
         SELF(PartyMember)->unk_2B       = 0;
         Script_Select(0U);
         Script_AnimStepLoop();
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -132,8 +132,8 @@ MATCH static void BMagic_MightyChopBladeGrow(void) {
 
     work = SELF(PartyMember);
     work->scale.x += 0x4000;
-    count        = work->unk_09 + 1;
-    work->unk_09 = count;
+    count           = work->arg.count + 1;
+    work->arg.count = count;
     work->scale.y += 0x8000;
     if (count == 4) {
         SELF(PartyMember)->header.step++;
@@ -145,8 +145,8 @@ MATCH static void BMagic_MightyChopBladeShrink(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
     work->scale.x -= 0x4000;
-    timer        = work->unk_09 - 1;
-    work->unk_09 = timer;
+    timer           = work->arg.count - 1;
+    work->arg.count = timer;
     work->scale.y -= 0x8000;
     if (timer == 0) {
         g_BattleEffectBattler->param.tick -= 1;
@@ -178,8 +178,8 @@ MATCH void BMagic_MightyChopCopyRun(void) {
 MATCH static void BMagic_MightyChopCopyPlay(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         Script_AnimStepOnce();
         Battle_PlayActiveBattlerSE(2, 4);
@@ -187,7 +187,7 @@ MATCH static void BMagic_MightyChopCopyPlay(void) {
         SELF(PartyMember)->header.step += 1;
     } else if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_PlayActiveBattlerSE(2, 4);
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->arg.count = 0;
         g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;
     }
@@ -196,7 +196,7 @@ MATCH static void BMagic_MightyChopCopyPlay(void) {
 /* func_801EF648 */
 MATCH static void Effect_LowerTickerStepOnReady(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        BATTLE_ACTIVE_WORK->unk_09--;
+        BATTLE_ACTIVE_WORK->arg.count--;
         SELF(PartyMember)->header.step++;
     }
 }

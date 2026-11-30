@@ -21,7 +21,7 @@ MATCH static void func_801EEC88(void) {
     }
     g_GfxPalettePending           = 1;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     saved_work                    = SELF(PartyMember);
     SELF_SET(g_BattleEffectBattler);
     Script_AnimStepLoop();
@@ -41,15 +41,15 @@ MATCH static void BMagic_MainCannonFire(void) {
             g_BattleEffects[slot].header.step = 0;
             g_BattleEffects[slot].screen_x    = 220;
             g_BattleEffects[slot].screen_y    = 250;
-            if (SELF(PartyMember)->unk_09 & 1) {
+            if (SELF(PartyMember)->arg.count & 1) {
                 g_BattleEffects[slot].screen_x += 20;
             }
-            g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->unk_09;
+            g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->arg.count;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
-            SELF(PartyMember)->unk_09 += 1;
+            SELF(PartyMember)->arg.count += 1;
             SELF(PartyMember)->param.tick += 1;
         }
-        if (SELF(PartyMember)->unk_09 == 6) {
+        if (SELF(PartyMember)->arg.count == 6) {
             SELF(PartyMember)->header.mode += 1;
         }
         saved_work = SELF(PartyMember);
@@ -96,7 +96,7 @@ MATCH static void BMagic_MainCannonShellAim(void) {
     s32 left;
 
     if (g_Battle.active_battler < 3) {
-        if (g_BattleEffectBattler->unk_09 & 1) {
+        if (g_BattleEffectBattler->arg.count & 1) {
             left                       = SELF(PartyMember)->screen_x.signed_value - 40;
             SELF(PartyMember)->work[0] = ((g_Game.members[g_Battle.active_battler].screen_x.signed_value - left) << 4) / 8;
             SELF(PartyMember)->work[1] = ((g_Game.members[g_Battle.active_battler].screen_y.signed_value - SELF(PartyMember)->screen_y.signed_value) << 4) / 8;
@@ -106,7 +106,7 @@ MATCH static void BMagic_MainCannonShellAim(void) {
             SELF(PartyMember)->work[1] = ((g_Game.members[g_Battle.active_battler].screen_y.signed_value - SELF(PartyMember)->screen_y.signed_value) << 4) / 8;
         }
     } else {
-        if (g_BattleEffectBattler->unk_09 & 1) {
+        if (g_BattleEffectBattler->arg.count & 1) {
             left                       = SELF(PartyMember)->screen_x.signed_value - 40;
             SELF(PartyMember)->work[0] = ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_x - left) << 4) / 8;
             SELF(PartyMember)->work[1] = ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y - SELF(PartyMember)->screen_y.signed_value) << 4) / 8;
@@ -133,7 +133,7 @@ MATCH static void BMagic_MainCannonShellAim(void) {
     SELF(PartyMember)->unk_2C.value = 0;
     SELF(PartyMember)->unk_2B       = 0;
     Script_Select((g_Battle.target_selector - 3) & 1);
-    SELF(PartyMember)->unk_09 = 3;
+    SELF(PartyMember)->arg.count = 3;
     SELF(PartyMember)->header.step += 1;
 }
 

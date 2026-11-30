@@ -57,16 +57,16 @@ MATCH static void BMagic_SleepChild(void) {
 
 MATCH static void func_801EEE50(void) {
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode++;
 }
 
 /* func_801EEEA0 */
 MATCH static void BMagic_SleepChildGrow(void) {
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer += 1;
-    if (SELF(PartyMember)->unk_09 == 0x20) {
+    if (SELF(PartyMember)->arg.count == 0x20) {
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
     }
 }
@@ -77,8 +77,8 @@ MATCH static void BMagic_SleepChildGrow(void) {
 MATCH static void BMagic_SleepChildFade(void) {
     PartyMember* active;
 
-    SELF(PartyMember)->unk_09 = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->timer  = SELF(PartyMember)->timer - 1;
+    SELF(PartyMember)->arg.count = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->timer     = SELF(PartyMember)->timer - 1;
     if (SELF(PartyMember)->timer == 0) {
         active             = BATTLE_ACTIVE_WORK;
         active->param.tick = 255;
@@ -96,11 +96,11 @@ MATCH void func_801EEFD4(void) {
     PushMatrix();
     if (SELF(PartyMember)->facing & 0x1) {
         rot.vx = 0;
-        angle  = SELF(PartyMember)->unk_09 & 0x3F;
+        angle  = SELF(PartyMember)->arg.count & 0x3F;
         rot.vy = (u32)rsin(angle << 6) >> 3;
         rot.vz = 0;
     } else {
-        angle = SELF(PartyMember)->unk_09 & 0x3F;
+        angle = SELF(PartyMember)->arg.count & 0x3F;
         setVector(&rot, (u32)rsin(angle << 6) >> 3, 0, 0);
     }
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
@@ -251,12 +251,12 @@ MATCH static void BMagic_SleepDrawTrail(void) {
     g_ScratchPad.cells.words[3] = (SELF(PartyMember)->timer >> 1) * 4 + 1;
     g_ScratchPad.cells.words[0] = 384;
     g_ScratchPad.cells.words[1] = 480;
-    angle_index                 = SELF(PartyMember)->unk_09 & 0x3F;
+    angle_index                 = SELF(PartyMember)->arg.count & 0x3F;
     span                        = (SELF(PartyMember)->timer >> 1) + 1;
     g_ScratchPad.cells.words[2] = FIXED_MUL(rsin(angle_index << 6), 512) + 0x400;
     setVector(&g_ScratchPadVectors[1], 0, FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]));
     setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[1]), FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[1]));
-    for (angle_index = (angle_index - 1) & 0x3F; angle_index != ((SELF(PartyMember)->unk_09 - span) & 0x3F); angle_index = (angle_index - 1) & 0x3F) {
+    for (angle_index = (angle_index - 1) & 0x3F; angle_index != ((SELF(PartyMember)->arg.count - span) & 0x3F); angle_index = (angle_index - 1) & 0x3F) {
         g_ScratchPad.cells.words[2] = FIXED_MUL(rsin(angle_index << 6), 512) + 0x400;
         g_ScratchPadVectors[0].vx   = 0;
         g_ScratchPadVectors[0].vy   = g_ScratchPadVectors[1].vy;
@@ -295,7 +295,7 @@ MATCH static void BMagic_SleepDrawTrailLines(void) {
     count                       = SELF(PartyMember)->timer >> 2;
     g_ScratchPad.cells.words[3] = count * 12 + 1;
     span                        = count + 1;
-    for (angle_index = SELF(PartyMember)->unk_09 & 0x3F; angle_index != ((SELF(PartyMember)->unk_09 - span) & 0x3F); angle_index = (angle_index - 1) & 0x3F) {
+    for (angle_index = SELF(PartyMember)->arg.count & 0x3F; angle_index != ((SELF(PartyMember)->arg.count - span) & 0x3F); angle_index = (angle_index - 1) & 0x3F) {
         g_ScratchPad.cells.words[2] = FIXED_MUL(rsin(angle_index << 6), 512) + 0x400;
         g_ScratchPadVectors[0].vx   = 0;
         g_ScratchPadVectors[0].vy   = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
@@ -340,7 +340,7 @@ MATCH static void BMagic_SleepDrawShadowFan(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.words[0] = 384;
-    g_ScratchPad.cells.words[2] = ((rsin((SELF(PartyMember)->unk_09 & 0x3F) << 6) << 9) >> 12) + 0x400;
+    g_ScratchPad.cells.words[2] = ((rsin((SELF(PartyMember)->arg.count & 0x3F) << 6) << 9) >> 12) + 0x400;
     y                           = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
     g_ScratchPad.cells.words[0] = 48;
     g_ScratchPadVectors[2].vx   = FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]);

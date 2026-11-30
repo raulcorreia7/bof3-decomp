@@ -17,8 +17,8 @@ MATCH static void Effect_SpreadAlongAngleAndClear(void) {
         SELF(PartyMember)->pos.z.fixed += b;
     }
     if (g_FrameCount & 0x1) {
-        count                     = SELF(PartyMember)->unk_09 - 1;
-        SELF(PartyMember)->unk_09 = count;
+        count                        = SELF(PartyMember)->arg.count - 1;
+        SELF(PartyMember)->arg.count = count;
         if (count == 0) {
             g_BattleEffectBattler->param.tick -= 1;
             Actor_Clear();

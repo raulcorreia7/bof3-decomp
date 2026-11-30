@@ -16,8 +16,8 @@ MATCH static void Effect_SpreadAlongAngleAndStep(void) {
         SELF(PartyMember)->work[2] = b;
         SELF(PartyMember)->pos.z.fixed += b;
     }
-    count                     = SELF(PartyMember)->unk_09 + 2;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 2;
+    SELF(PartyMember)->arg.count = count;
     if (count == 16) {
         SELF(PartyMember)->header.step++;
     }

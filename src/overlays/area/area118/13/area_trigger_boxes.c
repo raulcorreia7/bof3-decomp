@@ -3,7 +3,7 @@
 
 #include "overlays/area/shared/Area_FindTriggerBox.h"
 
-MATCH u8 func_801F4C08(u8 member) {
+MATCH static u8 func_801F4C08(u8 member) {
     AREA_FIND_TRIGGER_BOX_DO(member, D_801F5994, 0);
 }
 
@@ -36,7 +36,7 @@ MATCH void func_801F4CD0(void) {
                     goto next_record;
                 }
                 g_GameState->u.field.counter.unsigned_value = 2;
-                SELF(PartyMember)->unk_09                   = 0;
+                SELF(PartyMember)->arg.count                = 0;
                 saved->param.work |= BIT(index);
                 g_AreaWalkFlags |= BIT(index);
                 SELF(PartyMember)->facing = D_801F5998[bounds * 6];
@@ -46,7 +46,7 @@ MATCH void func_801F4CD0(void) {
                 Script_Request(SELF(PartyMember)->facing);
                 goto next_record;
             }
-            if (SELF(PartyMember)->unk_09 == 0) {
+            if (SELF(PartyMember)->arg.count == 0) {
                 func_801C2538();
                 if (index == 0) {
                     func_801C2710();
@@ -57,15 +57,15 @@ MATCH void func_801F4CD0(void) {
                     type ^= 4;
                 }
                 if (SELF(PartyMember)->facing != type) {
-                    SELF(PartyMember)->facing  = type;
-                    SELF(PartyMember)->work[0] = -SELF(PartyMember)->work[0];
-                    SELF(PartyMember)->work[1] = -SELF(PartyMember)->work[1];
-                    SELF(PartyMember)->work[2] = -SELF(PartyMember)->work[2];
-                    SELF(PartyMember)->unk_09  = 8 - SELF(PartyMember)->unk_09;
+                    SELF(PartyMember)->facing    = type;
+                    SELF(PartyMember)->work[0]   = -SELF(PartyMember)->work[0];
+                    SELF(PartyMember)->work[1]   = -SELF(PartyMember)->work[1];
+                    SELF(PartyMember)->work[2]   = -SELF(PartyMember)->work[2];
+                    SELF(PartyMember)->arg.count = 8 - SELF(PartyMember)->arg.count;
                 }
             }
             func_801B0DFC();
-            SELF(PartyMember)->unk_09--;
+            SELF(PartyMember)->arg.count--;
             Script_AnimStepLoop();
             g_GameFlags |= 0x2000;
         next_record:

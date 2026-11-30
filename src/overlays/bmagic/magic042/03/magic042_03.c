@@ -43,7 +43,7 @@ MATCH void BMagic_BurstFlareUpdate(void) {
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
     if (SELF(PartyMember)->header.flags & 0x1 && SELF(PartyMember)->header.step != 0) {
         BMagic_BurstDrawGlow();
-        BMagic_BurstDrawRays(0, SELF(PartyMember)->unk_09);
+        BMagic_BurstDrawRays(0, SELF(PartyMember)->arg.count);
         BMagic_BurstDrawSpokes(SELF(PartyMember)->param.tick + 8, SELF(PartyMember)->timer);
         BMagic_BurstDrawSpokes(SELF(PartyMember)->param.tick + 0x10, SELF(PartyMember)->timer);
         BMagic_BurstDrawSpokes(SELF(PartyMember)->param.tick + 0x18, SELF(PartyMember)->timer);
@@ -58,7 +58,7 @@ MATCH static void BMagic_BurstFlareStart(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     BMagic_BurstFlareOffset();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.step += 1;
 }
@@ -84,8 +84,8 @@ MATCH static void BMagic_BurstFlareLengthen(void) {
     work = SELF(PartyMember);
     work->param.tick++;
     work = SELF(PartyMember);
-    work->unk_09 += 8;
-    if (work->unk_09 == 80) {
+    work->arg.count += 8;
+    if (work->arg.count == 80) {
         work = SELF(PartyMember);
         work->header.step++;
     }
@@ -96,7 +96,7 @@ MATCH static void BMagic_BurstFlareGrow(void) {
     u8 timer;
 
     SELF(PartyMember)->param.tick += 1;
-    SELF(PartyMember)->unk_09 += 4;
+    SELF(PartyMember)->arg.count += 4;
     timer                    = SELF(PartyMember)->timer + 4;
     SELF(PartyMember)->timer = timer;
     if ((timer & BYTE_MASK) == 32) {
@@ -110,9 +110,9 @@ MATCH static void BMagic_BurstFlareEnd(void) {
     u8 timer_next;
 
     SELF(PartyMember)->param.tick += 1;
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if (count != 0) {
-        SELF(PartyMember)->unk_09 = count - 0xC;
+        SELF(PartyMember)->arg.count = count - 0xC;
     }
     timer_next               = SELF(PartyMember)->timer - 4;
     SELF(PartyMember)->timer = timer_next;

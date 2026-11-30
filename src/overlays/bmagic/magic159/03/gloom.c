@@ -59,13 +59,13 @@ MATCH static void BMagic_GloomFlareWait(void) {
     PartyMember* src;
     PartyMember* dest;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         src                      = g_BattleEffectBattler;
         dest                     = SELF(PartyMember);
         dest->pos.x.fixed        = src->pos.x.fixed;
         dest->pos.y.fixed        = src->pos.y.fixed;
         dest->pos.z              = src->pos.z;
-        dest->unk_09             = 0x10;
+        dest->arg.count          = 0x10;
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step++;
     }
@@ -76,7 +76,7 @@ MATCH static void BMagic_GloomFlareGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->unk_09++;
+    work->arg.count++;
     work = SELF(PartyMember);
     work->timer += 2;
     if (work->timer == 16) {
@@ -89,8 +89,8 @@ MATCH static void BMagic_GloomFlareGrow(void) {
 MATCH static void BMagic_GloomFlareHold(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer > 32) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
@@ -103,7 +103,7 @@ MATCH static void BMagic_GloomFlareEnd(void) {
     u8           count;
 
     work = SELF(PartyMember);
-    work->unk_09++;
+    work->arg.count++;
     work        = SELF(PartyMember);
     count       = work->timer - 2;
     work->timer = count;
@@ -122,7 +122,7 @@ MATCH static void BMagic_GloomDrawFlare(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 << 1;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count << 1;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->timer << 3;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer;
     prim                         = GFX_CURSOR(POLY_GT4);

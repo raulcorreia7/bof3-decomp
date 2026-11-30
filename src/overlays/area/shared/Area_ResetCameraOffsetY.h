@@ -4,6 +4,6 @@
    func_801F53D0 (area134), func_801F4930 (area188), func_801F3438 (area049) */
 #include "overlays/area/shared/Area_ResetCameraOffsetYStatements.h"
 
-MATCH void Area_ResetCameraOffsetY(void) {
+MATCH static void Area_ResetCameraOffsetY(void) {
     AREA_RESET_CAMERA_OFFSET_Y();
 }

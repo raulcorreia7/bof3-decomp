@@ -31,7 +31,7 @@ extern MagicModule g_BMagicModule;
     g_ScratchPad.cells.halves[0] = (u32)rsin(0) >> 8;                                                                                           \
     g_ScratchPadVectors[0].vx    = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);  \
     g_ScratchPadVectors[0].vy    = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);  \
-    g_ScratchPad.cells.halves[3] = ((rand() & 7) + 5) * SELF(PartyMember)->unk_04;                                                              \
+    g_ScratchPad.cells.halves[3] = ((rand() & 7) + 5) * SELF(PartyMember)->pick.work;                                                           \
     for (i = 1; i < 48; i++) {                                                                                                                  \
         line = (LINE_F2*)g_GfxPrimCursor;                                                                                                       \
         SetLineF2(line);                                                                                                                        \

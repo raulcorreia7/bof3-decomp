@@ -16,7 +16,7 @@ MATCH static void BMagic_CycloneStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_Battle.selected_actor->pos.z.fixed;
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     i   = 0;
@@ -42,7 +42,7 @@ MATCH static void BMagic_CycloneStart(void) {
 
 /* func_801EED9C */
 MATCH static void BMagic_CycloneWait(void) {
-    if (SELF(PartyMember)->unk_09 != 0) {
+    if (SELF(PartyMember)->arg.count != 0) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
         SELF(PartyMember)->header.mode += 1;
     }
@@ -77,7 +77,7 @@ MATCH static s32 BMagic_CycloneFunnelWait(void) {
     PartyMember* battler;
     PartyMember* work;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
         SELF(PartyMember)->work[0] = 0x60000;
         SELF(PartyMember)->work[1] = 0;
@@ -153,7 +153,7 @@ MATCH static void BMagic_CycloneFunnelOrbit(void) {
             return;
         }
     }
-    g_BattleEffectBattler->unk_09++;
+    g_BattleEffectBattler->arg.count++;
     SELF(PartyMember)->header.step++;
 }
 

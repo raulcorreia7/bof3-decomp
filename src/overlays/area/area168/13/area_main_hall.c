@@ -1,13 +1,15 @@
 /* area168: code that recurs in other area overlays. */
 #include "area168_13.h"
 
+static void func_801F4158_area168(s32 index, s32 row);
+
 /* func_801F3D6C */
-MATCH void Area_MainHallPanelRun(void) {
+MATCH static void Area_MainHallPanelRun(void) {
     SYS_DISPATCH_BYTE(D_801F4B2C + 0x74, SELF(Actor)->header.step);
 }
 
 /* func_801F3DB0 */
-MATCH void Area_MainHallPanelStart(void) {
+MATCH static void Area_MainHallPanelStart(void) {
     Actor* scratch;
     Actor* work;
 
@@ -26,7 +28,7 @@ MATCH void Area_MainHallPanelStart(void) {
 }
 
 /* func_801F3E18 */
-MATCH void Area_MainHallPanelWaitParty(void) {
+MATCH static void Area_MainHallPanelWaitParty(void) {
     bool found;
     s32  i;
 
@@ -54,7 +56,7 @@ MATCH void Area_MainHallPanelWaitParty(void) {
 }
 
 /* func_801F3F54 */
-MATCH void Area_MainHallPanelOpen(void) {
+MATCH static void Area_MainHallPanelOpen(void) {
     Actor* scratch;
 
     scratch = SELF(Actor);
@@ -67,7 +69,7 @@ MATCH void Area_MainHallPanelOpen(void) {
 }
 
 /* func_801F3FBC */
-MATCH void Area_MainHallPanelWaitClear(void) {
+MATCH static void Area_MainHallPanelWaitClear(void) {
     bool found;
     s32  i;
 
@@ -92,7 +94,7 @@ MATCH void Area_MainHallPanelWaitClear(void) {
 }
 
 /* func_801F40D8 */
-MATCH void Area_MainHallPanelClose(void) {
+MATCH static void Area_MainHallPanelClose(void) {
     Actor* scratch;
 
     scratch = SELF(Actor);
@@ -108,7 +110,7 @@ MATCH void Area_MainHallPanelClose(void) {
     func_801F4158_area168(1, 2);
 }
 
-MATCH void func_801F4158_area168(s32 index, s32 row) {
+MATCH static void func_801F4158_area168(s32 index, s32 row) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -147,12 +149,12 @@ MATCH void func_801F4158_area168(s32 index, s32 row) {
 }
 
 /* func_801F44B0 */
-MATCH void Area_MainHallCondLiftRun(void) {
+MATCH static void Area_MainHallCondLiftRun(void) {
     SYS_DISPATCH_BYTE(D_801F4B2C + 0x8C, SELF(Actor)->header.step);
 }
 
 /* func_801F44F4 */
-MATCH void Area_MainHallCondLiftPlace(void) {
+MATCH static void Area_MainHallCondLiftPlace(void) {
     s32  entry;
     s32  pair;
     s32  quad;
@@ -178,7 +180,7 @@ MATCH void Area_MainHallCondLiftPlace(void) {
 }
 
 /* func_801F4634 */
-MATCH void Area_MainHallCondLiftWait(void) {
+MATCH static void Area_MainHallCondLiftWait(void) {
     u8* state;
 
     if (g_AreaSceneMode & SELF(Actor)->param.unk_0B) {
@@ -196,7 +198,7 @@ MATCH void Area_MainHallCondLiftWait(void) {
 }
 
 /* func_801F46F8 */
-MATCH void Area_AnswerTestKeyCard(void) {
+MATCH static void Area_AnswerTestKeyCard(void) {
     u16 message;
 
     AREA168_TEST_KEY_CARD();
@@ -220,14 +222,14 @@ MATCH void func_801F4764(void) {
 #include "overlays/area/shared/UI_MessageClearRequest.h"
 
 /* func_801F4848 */
-MATCH void Area_AnswerTestKeyCard_801F4848(void) {
+MATCH static void Area_AnswerTestKeyCard_801F4848(void) {
     u16 message;
 
     AREA168_TEST_KEY_CARD();
 }
 
 /* func_801F48B4 */
-MATCH s32 Area_AnswerTestKeyCard_801F48B4(void) {
+MATCH static s32 Area_AnswerTestKeyCard_801F48B4(void) {
     u16 message;
 
     if (g_UIMessageChoice == 0) {
@@ -244,7 +246,7 @@ MATCH s32 Area_AnswerTestKeyCard_801F48B4(void) {
 }
 
 /* Draft matches; adjacent scene globals need a shared type. */
-MATCH void func_801F4920(void) {
+MATCH static void func_801F4920(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         SYS_SetFlag(g_SceneEventFlags, 143U);
@@ -253,7 +255,7 @@ MATCH void func_801F4920(void) {
 }
 
 /* func_801F4980 */
-MATCH void Area_StartEvent3BStepA(void) {
+MATCH static void Area_StartEvent3BStepA(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x3B, 0xA);
@@ -261,7 +263,7 @@ MATCH void Area_StartEvent3BStepA(void) {
 }
 
 /* func_801F49D4 */
-MATCH void Area_AnswerNavigatorExplain(void) {
+MATCH static void Area_AnswerNavigatorExplain(void) {
     if (g_UIMessageChoice == 0) {
         g_UIMessageRequest = MSG_AREA168_NAVIGATOR_EXPLAIN;
     } else if (g_UIMessageChoice == 1) {

@@ -30,7 +30,7 @@ MATCH static void BMagic_MeteorStrikeFragmentLaunch(void) {
     s16* angle_cell;
     s32  phase;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         angle_cell                     = &D_1F800004;
         phase                          = (SELF(PartyMember)->param.tick - 2) & 0xF;
         *angle_cell                    = phase << 8;
@@ -40,7 +40,7 @@ MATCH static void BMagic_MeteorStrikeFragmentLaunch(void) {
         SELF(PartyMember)->work[2]     = g_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.tick & 0x3];
         SELF(PartyMember)->work[5]     = -(SELF(PartyMember)->work[2] / 16);
         SELF(PartyMember)->unk_5E      = 16;
-        SELF(PartyMember)->unk_09      = 32;
+        SELF(PartyMember)->arg.count   = 32;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -60,12 +60,12 @@ MATCH static void BMagic_MeteorStrikeFragmentRise(void) {
     SELF(PartyMember)->pos.y.fixed += rcos(*angle_cell) * 2;
     SELF(PartyMember)->pos.z.fixed += SELF(PartyMember)->work[2];
     SELF(PartyMember)->work[2] += SELF(PartyMember)->work[5];
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        SELF(PartyMember)->work[2] = g_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.tick & 0x3];
-        SELF(PartyMember)->work[5] = -(SELF(PartyMember)->work[2] / 8);
-        SELF(PartyMember)->unk_09  = 16;
+        SELF(PartyMember)->work[2]   = g_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.tick & 0x3];
+        SELF(PartyMember)->work[5]   = -(SELF(PartyMember)->work[2] / 8);
+        SELF(PartyMember)->arg.count = 16;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -88,7 +88,7 @@ MATCH static void BMagic_MeteorStrikeFragmentFall(void) {
     if (timer != 0) {
         SELF(PartyMember)->unk_5E = timer - 1;
     }
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         g_BattleEffectBattler->param.tick -= 1;
         Actor_Clear();
     }
@@ -127,7 +127,7 @@ MATCH static void BMagic_MeteorStrikeRingPlace(void) {
     PartyMember* dest;
     s32          z;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->facing = BATTLE_ACTIVE_WORK->facing;
         src                       = BATTLE_ACTIVE_WORK;
         dest                      = SELF(PartyMember);
@@ -135,7 +135,7 @@ MATCH static void BMagic_MeteorStrikeRingPlace(void) {
         dest->pos.y.fixed         = src->pos.y.fixed;
         z                         = src->pos.z.fixed;
         dest->work[2]             = 0x60000;
-        dest->unk_09              = 8;
+        dest->arg.count           = 8;
         dest->pos.z.fixed         = z - (3 << 24);
         SELF(PartyMember)->timer  = 16;
         SELF(PartyMember)->header.step++;
@@ -153,8 +153,8 @@ MATCH static void BMagic_MeteorStrikeRingRise(void) {
     work->pos.x.fixed = src->pos.x.fixed;
     work->pos.y.fixed = src->pos.y.fixed;
     work->pos.z.fixed -= work->work[2];
-    count        = work->unk_09 + 1;
-    work->unk_09 = count;
+    count           = work->arg.count + 1;
+    work->arg.count = count;
     if (count == 24) {
         SELF(PartyMember)->header.step++;
     }
@@ -165,7 +165,7 @@ MATCH static void BMagic_MeteorStrikeRingFade(void) {
     PartyMember* battler;
     PartyMember* task;
 
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer -= 2;
     battler           = g_BattleEffectBattler;
     task              = SELF(PartyMember);
@@ -173,7 +173,7 @@ MATCH static void BMagic_MeteorStrikeRingFade(void) {
     task->pos.y.fixed = battler->pos.y.fixed;
     task->pos.z.fixed -= task->work[2];
     if (task->timer == 0) {
-        battler->unk_04 -= 1;
+        battler->pick.work -= 1;
         Actor_Clear();
     }
 }
@@ -190,8 +190,8 @@ MATCH static void BMagic_MeteorStrikeDrawRing(void) {
     s32      y;
     s32      tpage;
 
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 24;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 << 5;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 24;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count << 5;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->timer * 12;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->timer * 6;
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->timer * 6;

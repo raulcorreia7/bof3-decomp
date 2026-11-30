@@ -3,14 +3,14 @@
 #include "menu/save_data.h"
 
 /* func_801F2C80 */
-MATCH void Area_AnswerSelectMessage(void) {
+MATCH static void Area_AnswerSelectMessage(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x68);
 }
 
 #include "overlays/area/shared/Area_SceneResumeAfterMessage.h"
 
 /* func_801F2CFC */
-MATCH void Area_AnswerPickRecordPair_801F2CFC(void) {
+MATCH static void Area_AnswerPickRecordPair_801F2CFC(void) {
     Actor* record;
 
     record = g_ScriptWorkRecord;
@@ -23,18 +23,18 @@ MATCH void Area_AnswerPickRecordPair_801F2CFC(void) {
 }
 
 /* func_801F2D54 */
-MATCH void Area_AnswerSelectMessage_801F2D54(void) {
+MATCH static void Area_AnswerSelectMessage_801F2D54(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x6C);
 }
 
 #include "overlays/area/shared/WorldMap_SelectEventStep.h"
 
 /* func_801F2D7C */
-MATCH void Area_RunSelectEventStep(void) {
+MATCH static void Area_RunSelectEventStep(void) {
     WorldMap_SelectEventStep();
 }
 
-MATCH void func_801F2DBC(void) {
+MATCH static void func_801F2DBC(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
         Scene_StartEvent(0x36, 0x1E);
@@ -46,6 +46,10 @@ MATCH void func_801F2DBC(void) {
 }
 
 #include "overlays/area/shared/Area_CloseTalk.h"
+
+static void func_801F3548(void);
+static u16  Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode);
+static void func_801F3444(void);
 
 MATCH void func_801F2E98(void) {
     switch (g_SceneEventState.step) {
@@ -135,7 +139,7 @@ MATCH void func_801F2E98(void) {
 #include "overlays/area/shared/Area_StartEntryEvent.h"
 
 /* func_801F3118 */
-MATCH u8 Area_DesertCampSecondStartEntryEvent36(s32 x, s32 y) {
+MATCH static u8 Area_DesertCampSecondStartEntryEvent36(s32 x, s32 y) {
     AREA_START_ENTRY_EVENT(0x36);
 }
 
@@ -181,15 +185,15 @@ MATCH u16 func_801F326C(u8 character_id) {
 #include "overlays/area/shared/Area_IndexedEntry.h"
 
 /* func_801F33E4 */
-MATCH u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode) {
+MATCH static u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode) {
     AREA_INDEXED_ENTRY(D_801F38C0, D_801F3890);
 }
 
-MATCH void func_801F3424(void) {
+MATCH static void func_801F3424(void) {
     func_801F3444();
 }
 
-MATCH void func_801F3444(void) {
+MATCH static void func_801F3444(void) {
     u8* flags;
     u8  fatigue;
     u8  mode;
@@ -226,7 +230,7 @@ MATCH void func_801F3444(void) {
     }
 }
 
-MATCH void func_801F3548(void) {
+MATCH static void func_801F3548(void) {
     Character* record;
     s32        count;
     s32        dest_off;

@@ -2,19 +2,19 @@
 #include "area170_13.h"
 
 /* func_801F44F8 */
-MATCH void Area_HeShellsGateRun(void) {
+MATCH static void Area_HeShellsGateRun(void) {
     SYS_DISPATCH_BYTE(D_801F57BC + 0x100, SELF(Actor)->header.step);
 }
 
 /* func_801F453C */
-MATCH void Area_HeShellsGateStart(void) {
+MATCH static void Area_HeShellsGateStart(void) {
     SELF(Actor)->screen_y = 0;
     SELF(Actor)->header.step++;
     Area_HeShellsDrawGate(0);
 }
 
 /* func_801F4574 */
-MATCH void Area_HeShellsGateWaitFlag(void) {
+MATCH static void Area_HeShellsGateWaitFlag(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 103) != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
@@ -25,7 +25,7 @@ MATCH void Area_HeShellsGateWaitFlag(void) {
 }
 
 /* func_801F45E4 */
-MATCH void Area_HeShellsGateRise(void) {
+MATCH static void Area_HeShellsGateRise(void) {
     u16 value;
 
     value                 = SELF(Actor)->screen_y + 0x20;
@@ -89,7 +89,7 @@ INCLUDE_ASM(Area_HeShellsDrawGate);
 #endif
 
 /* func_801F4950 */
-MATCH void Area_StartEvent25Step5(void) {
+MATCH static void Area_StartEvent25Step5(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x25, 5);
@@ -97,7 +97,7 @@ MATCH void Area_StartEvent25Step5(void) {
 }
 
 /* func_801F49A4 */
-MATCH void Area_StartEvent25StepF(void) {
+MATCH static void Area_StartEvent25StepF(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x25, 0xF);
@@ -105,7 +105,7 @@ MATCH void Area_StartEvent25StepF(void) {
 }
 
 /* func_801F49F8 */
-MATCH void Area_StartEvent25Step19(void) {
+MATCH static void Area_StartEvent25Step19(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x25, 0x19);
@@ -113,7 +113,7 @@ MATCH void Area_StartEvent25Step19(void) {
 }
 
 /* func_801F4A4C */
-MATCH void Area_AnswerPickStep(void) {
+MATCH static void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_SceneEventState.step = 0x37;
@@ -124,16 +124,16 @@ MATCH void Area_AnswerPickStep(void) {
 
 /* Set the shared game work word's 0x1000 and 0x10 flags. */
 /* func_801F4A7C */
-MATCH void Area_HeShellsSetGameFlags1010(void) {
+MATCH static void Area_HeShellsSetGameFlags1010(void) {
     g_GameFlags |= 0x1010; /* 0x1000 is set by func_801BFF9C; Game_LeaderSwitchRequest reads 0x10 */
 }
 
 /* func_801F4A9C */
-MATCH void Area_HeShellsClearGameFlags1010(void) {
+MATCH static void Area_HeShellsClearGameFlags1010(void) {
     g_GameFlags &= 0xEFEF;
 }
 
-MATCH void func_801F4ABC(void) {
+MATCH static void func_801F4ABC(void) {
     s8* mode;
 
     mode = &g_SceneEventState.mode;
@@ -401,7 +401,7 @@ MATCH s32 func_801F53A4(s32 x, s32 y) {
     return 0;
 }
 
-MATCH s32 func_801F5698(void) {
+MATCH static s32 func_801F5698(void) {
     s8* flags;
 
     Game_SetScriptActive();
@@ -413,11 +413,11 @@ MATCH s32 func_801F5698(void) {
 }
 
 /* func_801F56E0 */
-MATCH void Area_HeShellsSetEventFlag103(void) {
+MATCH static void Area_HeShellsSetEventFlag103(void) {
     SYS_SetFlag(g_SceneEventFlags, 103);
 }
 
-MATCH void func_801F5708(void) {
+MATCH static void func_801F5708(void) {
     Actor* work;
     s32    request;
 

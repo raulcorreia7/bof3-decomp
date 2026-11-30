@@ -3,7 +3,7 @@
 MATCH static void func_801EF1B8(void) {
     u8 timer;
 
-    SELF(PartyMember)->unk_09 -= 1;
+    SELF(PartyMember)->arg.count -= 1;
     SELF(PartyMember)->param.tick += 2;
     timer                    = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer = timer;

@@ -1,5 +1,5 @@
 /* Selects the actor script for the current direction; verify both area images. */
-MATCH void Area_StartDirectionalScript(Actor* actor) {
+MATCH static void Area_StartDirectionalScript(Actor* actor) {
     u8 direction;
 
     g_ScriptState->move_mode = 1;

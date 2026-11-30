@@ -24,7 +24,7 @@ MATCH static void BMagic_TempestStart(void) {
     SELF(PartyMember)->pos.x      = g_BattleEffectBattler->pos.x;
     SELF(PartyMember)->pos.y      = g_BattleEffectBattler->pos.y;
     SELF(PartyMember)->pos.z      = g_BattleEffectBattler->pos.z;
-    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->arg.count  = 8;
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode++;
 
@@ -115,8 +115,8 @@ MATCH static void BMagic_TempestFlashDraw(void) {
         setXY4(prim, 0x13F, 0, 0, 0, 0x13F, 0xEF, 0, 0xEF);
     }
     dark       = &D_1F800008;
-    *dark      = SELF(PartyMember)->unk_09;
-    D_1F80000C = SELF(PartyMember)->unk_09 * 8;
+    *dark      = SELF(PartyMember)->arg.count;
+    D_1F80000C = SELF(PartyMember)->arg.count * 8;
     setRGB0(prim, prim->r3 = D_1F80000C, prim->g3 = D_1F80000C, prim->b3 = D_1F80000C);
     setRGB1(prim, prim->r2 = *dark, prim->g2 = *dark, prim->b2 = *dark);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
@@ -140,7 +140,7 @@ MATCH static void BMagic_TempestGustLaunch(void) {
     s32* angle_cell;
     s32  phase;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
@@ -159,8 +159,8 @@ MATCH static void BMagic_TempestGustLaunch(void) {
         } else {
             SELF(PartyMember)->param.tick = 0x10;
         }
-        SELF(PartyMember)->unk_09 = 0;
-        SELF(PartyMember)->timer  = 0;
+        SELF(PartyMember)->arg.count = 0;
+        SELF(PartyMember)->timer     = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -172,7 +172,7 @@ MATCH static void func_801EF628(void) {
     SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(SELF(PartyMember)->work[2]), 8);
     offset = FIXED_MUL(rcos(SELF(PartyMember)->work[2]), 8);
     SELF(PartyMember)->screen_y.value += offset;
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     timer                    = SELF(PartyMember)->timer + 4;
     SELF(PartyMember)->timer = timer;
     if ((timer & BYTE_MASK) == 16) {
@@ -186,8 +186,8 @@ MATCH static void func_801EF6E0(void) {
     SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(SELF(PartyMember)->work[2]), 0x18);
     cosine = rcos(SELF(PartyMember)->work[2]);
     SELF(PartyMember)->screen_y.value += FIXED_MUL(cosine, 0x18);
-    SELF(PartyMember)->unk_09 += 1;
-    if (SELF(PartyMember)->unk_09 == 0x14) {
+    SELF(PartyMember)->arg.count += 1;
+    if (SELF(PartyMember)->arg.count == 0x14) {
         g_BattleEffectBattler->param.tick -= 1;
         Actor_Clear();
     }
@@ -219,8 +219,8 @@ MATCH static void BMagic_TempestGustDraw(void) {
     prim->y3                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
     prim->tpage                 = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     prim->clut                  = GetClut(SELF(PartyMember)->param.tick, 506);
-    setUV4(prim, 8, (SELF(PartyMember)->unk_09 & 3) * 32 + 8, 0x98, (SELF(PartyMember)->unk_09 & 3) * 32 + 8, 8, (SELF(PartyMember)->unk_09 & 3) * 32 + 0x28, 0x98,
-           (SELF(PartyMember)->unk_09 & 3) * 32 + 0x28);
+    setUV4(prim, 8, (SELF(PartyMember)->arg.count & 3) * 32 + 8, 0x98, (SELF(PartyMember)->arg.count & 3) * 32 + 8, 8, (SELF(PartyMember)->arg.count & 3) * 32 + 0x28, 0x98,
+           (SELF(PartyMember)->arg.count & 3) * 32 + 0x28);
     setRGB0(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
 }

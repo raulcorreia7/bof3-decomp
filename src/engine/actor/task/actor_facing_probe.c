@@ -155,7 +155,7 @@ MATCH u8 Actor_FacingScanTestHit(void) {
                 COORD_INT(g_SpawnedActors[index].pos.z) = Area_HeightSample(g_SpawnedActors[index].pos.x.fixed, g_SpawnedActors[index].pos.y.fixed) + 0x100;
                 g_SpawnedActors[index].link             = 0;
             }
-            g_Game.members[0].unk_07 = 1;
+            g_Game.members[0].fade.work = 1;
         } else {
             SELF(Actor)->param.unk_0B = 0;
         }

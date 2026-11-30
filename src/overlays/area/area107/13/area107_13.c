@@ -4,12 +4,12 @@
 /* area107's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH s32 Area_RunMode(void) {
+MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
-MATCH void Area_WaitForBattle(void) {
+MATCH static void Area_WaitForBattle(void) {
     Actor* state;
 
     if (g_GameStateIndex == GAME_REQUEST_BATTLE) {
@@ -18,7 +18,7 @@ MATCH void Area_WaitForBattle(void) {
     }
 }
 
-MATCH void func_801F2C74(void) {
+MATCH static void func_801F2C74(void) {
     if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
         if (g_BattleCount % 5 != 0) {
             SELF(Actor)->header.mode = 0;
@@ -38,7 +38,7 @@ MATCH void func_801F2CF0(void) {
     }
 }
 
-MATCH void func_801F2D4C(void) {
+MATCH static void func_801F2D4C(void) {
     Actor* work;
     s32    timer;
     s8     step;
@@ -57,7 +57,7 @@ MATCH void func_801F2D4C(void) {
 }
 
 /* func_801F2DFC */
-MATCH void Area_EndMessage(void) {
+MATCH static void Area_EndMessage(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         Game_ClearScriptActive();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));

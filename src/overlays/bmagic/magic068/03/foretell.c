@@ -202,8 +202,8 @@ MATCH static void BMagic_ForetellRead(void) {
                 }
             }
         }
-        SELF(PartyMember)->unk_09 = 22;
-        SELF(PartyMember)->timer  = 4;
+        SELF(PartyMember)->arg.count = 22;
+        SELF(PartyMember)->timer     = 4;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -235,9 +235,9 @@ MATCH static void func_801EF4EC(void) {
         Effect_Reset();
         return;
     }
-    val = SELF(PartyMember)->unk_09;
+    val = SELF(PartyMember)->arg.count;
     if (val > 0) {
-        SELF(PartyMember)->unk_09 = val - 8;
+        SELF(PartyMember)->arg.count = val - 8;
         BMagic_ForetellDrawTiles();
     }
 }
@@ -251,7 +251,7 @@ MATCH static void BMagic_ForetellDrawTiles(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_TOP, tpage);
     g_ScratchPad.cells.words[0] = 0xE8;
-    g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.words[1] = SELF(PartyMember)->arg.count;
     for (i = 0; i < 6; i++) {
         if ((SELF(PartyMember)->param.tick >> i) & 1) {
             prim = (TILE*)g_GfxPrimCursor;
@@ -291,7 +291,7 @@ MATCH static void BMagic_ForetellOrbStart(void) {
     Battle_ProjectRange();
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0xF;
+    SELF(PartyMember)->arg.count  = 0xF;
     SELF(PartyMember)->timer      = 3;
     SELF(PartyMember)->header.step += 1;
 }
@@ -300,18 +300,18 @@ MATCH static void func_801EF884(void) {
     u8 count;
 
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ForetellOrbDraw);
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->unk_09 = 0xF;
+        SELF(PartyMember)->arg.count = 0xF;
         SELF(PartyMember)->header.step += 1;
     }
 }
 
 /* func_801EF908 */
 MATCH static void BMagic_ForetellOrbCount(void) {
-    if (--SELF(PartyMember)->unk_09 == 0) {
-        SELF(PartyMember)->unk_09 = 0xF;
+    if (--SELF(PartyMember)->arg.count == 0) {
+        SELF(PartyMember)->arg.count = 0xF;
         if (--SELF(PartyMember)->timer != 0) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
             SELF(PartyMember)->header.step -= 1;
@@ -327,8 +327,8 @@ MATCH static void func_801EF9D0(void) {
     u8 timer;
 
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ForetellOrbDraw);
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         BMAGIC_TICK_EFFECT_WORK();
         Effect_Reset();

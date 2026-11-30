@@ -100,9 +100,9 @@ MATCH static void BMagic_SnapWaveStart(void) {
     SELF(PartyMember)->work[0]     = -0x6000;
     SELF(PartyMember)->work[1]     = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->unk_04     = 0;
+    SELF(PartyMember)->pick.work  = 0;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 16;
+    SELF(PartyMember)->arg.count  = 16;
     SELF(PartyMember)->timer      = 4;
     SELF(PartyMember)->header.step += 1;
 }
@@ -117,8 +117,8 @@ MATCH static void BMagic_SnapWaveBurst(void) {
 
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
-    timer                     = SELF(PartyMember)->unk_09 - 4;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 4;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         for (i = 0; i < 32; i++) {
             slot = BMagic_AllocEffect();
@@ -148,9 +148,9 @@ MATCH static void BMagic_SnapWaveSwing(void) {
 
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
-    limit                     = SELF(PartyMember)->timer == 1 ? 12 : 16;
-    count                     = SELF(PartyMember)->unk_09 + 2;
-    SELF(PartyMember)->unk_09 = count;
+    limit                        = SELF(PartyMember)->timer == 1 ? 12 : 16;
+    count                        = SELF(PartyMember)->arg.count + 2;
+    SELF(PartyMember)->arg.count = count;
     if (count == limit) {
         if (--SELF(PartyMember)->timer == 0) {
             Battle_MarkDamaged(g_Battle.target_selector);
@@ -172,8 +172,8 @@ MATCH static void func_801EF484(void) {
 
     work = SELF(PartyMember);
     if (work->param.tick == 0) {
-        work->unk_04 = work->unk_04 - 1;
-        if (work->unk_04 == 0) {
+        work->pick.work = work->pick.work - 1;
+        if (work->pick.work == 0) {
             active             = BATTLE_ACTIVE_WORK;
             active->param.tick = active->param.tick - 1;
             Effect_Reset();
@@ -191,18 +191,18 @@ MATCH static void func_801EF4F0(void) {
     switch (SELF(PartyMember)->facing) {
         case 0:
             rot.vx = 0;
-            rot.vy = ONE - BMAGIC_PHASE_ANGLE(SELF(PartyMember)->unk_09);
+            rot.vy = ONE - BMAGIC_PHASE_ANGLE(SELF(PartyMember)->arg.count);
             break;
         case 1:
-            rot.vx = BMAGIC_PHASE_ANGLE(SELF(PartyMember)->unk_09);
+            rot.vx = BMAGIC_PHASE_ANGLE(SELF(PartyMember)->arg.count);
             rot.vy = 0;
             break;
         case 2:
             rot.vx = 0;
-            rot.vy = BMAGIC_PHASE_ANGLE(SELF(PartyMember)->unk_09);
+            rot.vy = BMAGIC_PHASE_ANGLE(SELF(PartyMember)->arg.count);
             break;
         case 3:
-            rot.vx = ONE - BMAGIC_PHASE_ANGLE(SELF(PartyMember)->unk_09);
+            rot.vx = ONE - BMAGIC_PHASE_ANGLE(SELF(PartyMember)->arg.count);
             rot.vy = 0;
             break;
     }
@@ -222,18 +222,18 @@ MATCH static void func_801EF648(void) {
     switch (SELF(PartyMember)->facing) {
         case 0:
             rot.vx = 0;
-            rot.vy = BMAGIC_PHASE_ANGLE(SELF(PartyMember)->unk_09);
+            rot.vy = BMAGIC_PHASE_ANGLE(SELF(PartyMember)->arg.count);
             break;
         case 1:
-            rot.vx = ONE - BMAGIC_PHASE_ANGLE(SELF(PartyMember)->unk_09);
+            rot.vx = ONE - BMAGIC_PHASE_ANGLE(SELF(PartyMember)->arg.count);
             rot.vy = 0;
             break;
         case 2:
             rot.vx = 0;
-            rot.vy = ONE - BMAGIC_PHASE_ANGLE(SELF(PartyMember)->unk_09);
+            rot.vy = ONE - BMAGIC_PHASE_ANGLE(SELF(PartyMember)->arg.count);
             break;
         case 3:
-            rot.vx = BMAGIC_PHASE_ANGLE(SELF(PartyMember)->unk_09);
+            rot.vx = BMAGIC_PHASE_ANGLE(SELF(PartyMember)->arg.count);
             rot.vy = 0;
             break;
     }
@@ -270,7 +270,7 @@ MATCH static void BMagic_DispatchEffectModeAt7(void) {
 
 MATCH static void func_801EFDF8(void) {
     SYS_DISPATCH_BYTE(D_801F03DC, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->unk_09 != 0) {
+    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->arg.count != 0) {
         func_801F00A8();
         BMagic_SnapSparkDraw();
         PopMatrix();
@@ -284,8 +284,8 @@ MATCH static void BMagic_SnapSparkLaunch(void) {
     u8           count;
     u8           phase;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         phase                          = SELF(PartyMember)->param.tick;
         angle_cell                     = &D_1F800004;
@@ -296,7 +296,7 @@ MATCH static void BMagic_SnapSparkLaunch(void) {
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
         SELF(PartyMember)->work[2]     = RANDOM_MASK(7) + 0x80;
         SELF(PartyMember)->work[5]     = -0xC;
-        SELF(PartyMember)->unk_09      = 16;
+        SELF(PartyMember)->arg.count   = 16;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -310,13 +310,13 @@ MATCH static void func_801EFF88(void) {
     SELF(PartyMember)->pos.y.fixed += (rcos(*angle_cell) * 0x400) >> 9;
     SELF(PartyMember)->work[2] += SELF(PartyMember)->work[5];
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->work[2];
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
-        SELF(PartyMember)->unk_03       = 0;
-        SELF(PartyMember)->unk_04       = 0;
+        SELF(PartyMember)->sub.step     = 0;
+        SELF(PartyMember)->pick.work    = 0;
     }
 }
 
@@ -327,7 +327,7 @@ MATCH static void func_801F00A8(void) {
     long    flags;
 
     PushMatrix();
-    setVector(&rot, 0, 0, BMAGIC_PHASE_ANGLE(SELF(PartyMember)->unk_09));
+    setVector(&rot, 0, 0, BMAGIC_PHASE_ANGLE(SELF(PartyMember)->arg.count));
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
@@ -346,7 +346,7 @@ MATCH static void BMagic_SnapSparkDraw(void) {
     setVector(&g_ScratchPadVectors[1], (u32)rsin(DEG(120)) >> 8, (u32)rcos(DEG(120)) >> 8, 0);
     setVector(&g_ScratchPadVectors[2], (u32)rsin(DEG(240)) >> 8, (u32)rcos(DEG(240)) >> 8, 0);
     RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-    setRGB0(prim, RANDOM_MASK(0xF) * SELF(PartyMember)->unk_09, RANDOM_MASK(0xF) * SELF(PartyMember)->unk_09, RANDOM_MASK(0xF) * SELF(PartyMember)->unk_09);
+    setRGB0(prim, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_F3));
 }
 

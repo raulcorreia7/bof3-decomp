@@ -107,8 +107,8 @@ MATCH u8 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
     s32        dy;
     u32        dist;
 
-    target_x = g_Game.members[0].pos.x.fixed + g_Game.members[0].work[0] * g_Game.members[0].unk_09;
-    target_y = g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].unk_09;
+    target_x = g_Game.members[0].pos.x.fixed + g_Game.members[0].work[0] * g_Game.members[0].arg.count;
+    target_y = g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].arg.count;
     if ((SELF(Actor)->direction & 0x1) == 0) {
         SELF(Actor)->direction++;
     }

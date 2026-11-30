@@ -17,7 +17,7 @@ MATCH static void BMagic_RagnarokStart(void) {
     Battle_CenterCamera();
     SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0x58;
+    SELF(PartyMember)->arg.count  = 0x58;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 16) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -51,8 +51,8 @@ MATCH static void BMagic_RagnarokStart(void) {
 MATCH static void BMagic_RagnarokWaitChildren(void) {
     if (SELF(PartyMember)->param.tick == 2) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
-        SELF(PartyMember)->unk_09 = 0;
-        SELF(PartyMember)->timer  = 0;
+        SELF(PartyMember)->arg.count = 0;
+        SELF(PartyMember)->timer     = 0;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -68,8 +68,8 @@ MATCH static void BMagic_RagnarokFadeIn(void) {
         if (timer < 16U) {
             SELF(PartyMember)->timer = timer + 2;
         }
-        count                     = SELF(PartyMember)->unk_09 + 1;
-        SELF(PartyMember)->unk_09 = count;
+        count                        = SELF(PartyMember)->arg.count + 1;
+        SELF(PartyMember)->arg.count = count;
         if ((count & BYTE_MASK) == 0x10) {
             SELF(PartyMember)->header.mode += 1;
         }
@@ -108,8 +108,8 @@ MATCH static void BMagic_RagnarokFadeOut(void) {
         if (timer != 0) {
             SELF(PartyMember)->timer = timer - 1;
         }
-        count                     = SELF(PartyMember)->unk_09 - 1;
-        SELF(PartyMember)->unk_09 = count;
+        count                        = SELF(PartyMember)->arg.count - 1;
+        SELF(PartyMember)->arg.count = count;
         if (!(count & BYTE_MASK)) {
             Battle_MarkDamaged(g_Battle.target_selector);
             SELF(PartyMember)->header.mode += 1;
@@ -128,7 +128,7 @@ MATCH static void BMagic_RagnarokDrawScreenTint(void) {
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     shade  = &D_1F800004;
     prim   = GFX_CURSOR(POLY_G4);
-    *shade = SELF(PartyMember)->unk_09 * 15;
+    *shade = SELF(PartyMember)->arg.count * 15;
     *shade = SELF(PartyMember)->timer * 15;
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
@@ -253,7 +253,7 @@ MATCH static void BMagic_RagnarokRingInit(void) {
     work->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + work->work[0];
     work->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + work->work[1];
     work->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    work->unk_09      = 0x10;
+    work->arg.count   = 0x10;
     work->work[2]     = 0x100;
     SELF(PartyMember)->header.step++;
 }
@@ -285,7 +285,7 @@ MATCH static void BMagic_RagnarokDrawDisc(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
-    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->unk_09 << 2;
+    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count << 2;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;
@@ -308,7 +308,7 @@ MATCH void BMagic_DrawDarkRing(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[2] + 0x80;
-    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->unk_09 * 4;
+    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count * 4;
     BMAGIC_DRAW_DARK_RING_QUADS(BMAGIC_LAYER_FOREGROUND, 2);
 }
 
@@ -329,7 +329,7 @@ MATCH static void BMagic_RagnarokSparkInit(void) {
     work->pos.x.fixed        = channel[0] + D_801F04A4[work->param.tick].x;
     work->pos.y.fixed        = channel[1] + D_801F04A4[work->param.tick].y;
     work->pos.z.fixed        = g_BattleEffectBattler->pos.z.fixed;
-    work->unk_09             = 0x60;
+    work->arg.count          = 0x60;
     SELF(PartyMember)->timer = 0x40;
     SELF(PartyMember)->header.step += 1;
 }
@@ -337,10 +337,10 @@ MATCH static void BMagic_RagnarokSparkInit(void) {
 MATCH static void func_801F00D8(void) {
     PartyMember* work;
 
-    work         = SELF(PartyMember);
-    work->unk_09 = work->unk_09 + 2;
-    work         = SELF(PartyMember);
-    work->timer  = work->timer - 1;
+    work            = SELF(PartyMember);
+    work->arg.count = work->arg.count + 2;
+    work            = SELF(PartyMember);
+    work->timer     = work->timer - 1;
     if (work->timer == 0) {
         Effect_Reset();
     }
@@ -364,7 +364,7 @@ MATCH static void BMagic_RagnarokDrawSpark(void) {
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 3;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 3;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 2;
     setVector(&g_ScratchPadVectors[0], FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.halves[0]), 0);
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(1536), g_ScratchPad.cells.halves[0]), 0);

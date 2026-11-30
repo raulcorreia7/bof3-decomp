@@ -1,6 +1,16 @@
 #include "area027_13.h"
 #include "area/map.h"
 
+static void      Area_WallTrailSpin(void);
+static void      Area_WallTrailStart(void);
+static void      func_801F3164(void);
+static void      func_801F31CC(void);
+static void      func_801F32B0(void);
+static void      func_801F304C(AreaTrail* trail);
+static void      Area_WallTrailPush(AreaTrail* trail);
+static void      Area_WallTrailDraw(const void* trail);
+static POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture);
+
 /* Dispatch handlers, indexed by work byte +0x01. */
 static Callback s_WallTrailModeHandlers[6] = {
     Area_WallTrailStart, Area_WallTrailSpin, func_801F3164, func_801F31CC, func_801F32B0, func_801F33A8,
@@ -159,12 +169,12 @@ u8 D_801F3ACC[4760] = {
 };
 
 /* func_801F2C30 */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(s_WallTrailModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C74 */
-MATCH void Area_WallTrailStart(void) {
+MATCH static void Area_WallTrailStart(void) {
     s32  i;
     s32* dest;
     s16  angle;
@@ -188,7 +198,7 @@ MATCH void Area_WallTrailStart(void) {
 }
 
 /* func_801F2D5C */
-MATCH void Area_WallTrailSpin(void) {
+MATCH static void Area_WallTrailSpin(void) {
     s32  inner;
     s32* arg;
     s32  outer;
@@ -229,7 +239,7 @@ MATCH void Area_WallTrailSpin(void) {
 }
 
 /* func_801F2E3C */
-MATCH void Area_WallTrailPush(AreaTrail* trail) {
+MATCH static void Area_WallTrailPush(AreaTrail* trail) {
     s32 out[4];
     s32 scratch[8];
     s32 i;
@@ -247,7 +257,7 @@ MATCH void Area_WallTrailPush(AreaTrail* trail) {
 }
 
 /* func_801F2F0C */
-MATCH void Area_WallTrailDraw(const void* trail) {
+MATCH static void Area_WallTrailDraw(const void* trail) {
     const u8* work;
     u8        i;
     LINE_G2*  prim;
@@ -279,7 +289,7 @@ MATCH void Area_WallTrailDraw(const void* trail) {
     } while (i < 31u);
 }
 
-MATCH void func_801F304C(AreaTrail* trail) {
+MATCH static void func_801F304C(AreaTrail* trail) {
     s32 out[4];
     s32 scratch[8];
     s32 i;
@@ -297,11 +307,11 @@ MATCH void func_801F304C(AreaTrail* trail) {
 }
 
 /* func_801F3120 */
-MATCH void Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F3164(void) {
+MATCH static void func_801F3164(void) {
     if (SYS_TestFlag(g_Scenario2Flags, 23) != 0) {
         SELF(Actor)->header.step = 3u;
         func_801F33A8();
@@ -311,7 +321,7 @@ MATCH void func_801F3164(void) {
     }
 }
 
-MATCH void func_801F31CC(void) {
+MATCH static void func_801F31CC(void) {
     s16 point[3];
 
     if (SYS_TestFlag(g_Scenario2Flags, 23) != 0) {
@@ -333,7 +343,7 @@ MATCH void func_801F31CC(void) {
 }
 
 /* FAKE: retail passes the low halfword of the angle word (lh). */
-MATCH void func_801F32B0(void) {
+MATCH static void func_801F32B0(void) {
     s16 point[3];
 
     if (SELF(Actor)->vel.x >= ONE / 4) {
@@ -370,7 +380,7 @@ MATCH void func_801F33A8(void) {
     Area_CellAddPrim(u, v, -1, 0x28);
 }
 
-MATCH POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture) {
+MATCH static POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture) {
     SVECTOR   rotation;
     MATRIX    matrix;
     long      depth;
@@ -418,7 +428,7 @@ MATCH POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture) {
 }
 
 /* func_801F35E0 */
-MATCH void Area_AnswerSetMode1(void) {
+MATCH static void Area_AnswerSetMode1(void) {
     g_UIMessageRequest = RESET_SENTINEL;
     if ((g_UIMessageChoice & 0x1) == 0) {
         g_SceneEventState.mode = 1;
@@ -427,7 +437,7 @@ MATCH void Area_AnswerSetMode1(void) {
 }
 
 /* func_801F3618 */
-MATCH void Area_AnswerSetMode2(void) {
+MATCH static void Area_AnswerSetMode2(void) {
     g_UIMessageRequest = RESET_SENTINEL;
     if ((g_UIMessageChoice & 0x1) == 0) {
         g_SceneEventState.mode = 2;
@@ -436,7 +446,7 @@ MATCH void Area_AnswerSetMode2(void) {
 }
 
 /* func_801F3650 */
-MATCH void Area_AnswerPickScript(void) {
+MATCH static void Area_AnswerPickScript(void) {
     u8 value;
 
     g_UIMessageRequest = RESET_SENTINEL;
@@ -454,7 +464,7 @@ MATCH void Area_AnswerPickScript(void) {
 }
 
 /* func_801F3690 */
-MATCH void Area_AnswerPickScript_801F3690(void) {
+MATCH static void Area_AnswerPickScript_801F3690(void) {
     u8 value;
 
     g_UIMessageRequest = RESET_SENTINEL;
@@ -472,7 +482,7 @@ MATCH void Area_AnswerPickScript_801F3690(void) {
 }
 
 /* func_801F36D0 */
-MATCH void Area_AnswerPickScript_801F36D0(void) {
+MATCH static void Area_AnswerPickScript_801F36D0(void) {
     u8 value;
 
     g_UIMessageRequest = RESET_SENTINEL;
@@ -492,7 +502,7 @@ MATCH void Area_AnswerPickScript_801F36D0(void) {
 /* Original sets no mode argument (etc/game/00 revision ignores it); declared
  * arg-less to match. Table is the etc/game/00 SpawnedActor table. */
 
-MATCH void func_801F3710(void) {
+MATCH static void func_801F3710(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 
@@ -506,7 +516,7 @@ MATCH void func_801F3710(void) {
 }
 
 /* func_801F376C */
-MATCH void Area_ClearCellCodes(void) {
+MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(39, 37, 0);
     Area_CellSetCode(39, 38, 0);
     Area_CellSetCode(39, 39, 0);

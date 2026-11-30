@@ -11,7 +11,7 @@ MATCH static void BMagic_SteroidsSpikeOrbit(void) {
     BMagic_SetXFixed(RANDOM_MASK(3) | 0x20);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     SELF(PartyMember)->work[1] += 4;
-    SELF(PartyMember)->unk_09 += SELF(PartyMember)->work[0];
+    SELF(PartyMember)->arg.count += SELF(PartyMember)->work[0];
     phase                         = SELF(PartyMember)->param.tick + 2;
     SELF(PartyMember)->param.tick = phase;
     phase &= 0x1F;

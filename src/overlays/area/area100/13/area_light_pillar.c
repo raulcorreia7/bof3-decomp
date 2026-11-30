@@ -59,7 +59,7 @@ MATCH s32 func_801F3A6C(s32 x, s32 y) {
     return 0;
 }
 
-MATCH void func_801F3B20(void) {
+MATCH static void func_801F3B20(void) {
     SYS_SetFlag(g_SceneEventFlags, 69);
     Area_CellSetPalette(74, 30);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));
@@ -69,19 +69,19 @@ MATCH void func_801F3B20(void) {
     Area_CellSetCode(77, 52, 161);
 }
 
-MATCH void func_801F3B9C(void) {
+MATCH static void func_801F3B9C(void) {
     SYS_SetFlag(g_SceneEventFlags, 64);
     Area_CellSetPalette(74, 47);
     Scene_StartEvent(0x1C, 0);
 }
 
 /* func_801F3BEC */
-MATCH void Area_WyndiaBasementStartEvent2CSelection2(void) {
+MATCH static void Area_WyndiaBasementStartEvent2CSelection2(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 2;
 }
 
-MATCH void func_801F3C2C(void) {
+MATCH static void func_801F3C2C(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 69) == 0) {
         Area_CellSetCode(73, 30, 0x50);
         Area_CellSetCode(73, 31, 0x50);
@@ -91,11 +91,13 @@ MATCH void func_801F3C2C(void) {
 }
 
 /* func_801F3C98 */
-MATCH void Area_RunMode_801F3C98(void) {
+MATCH static void Area_RunMode_801F3C98(void) {
     SYS_DISPATCH_BYTE(D_801F4F68, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_SnapToGround.h"
+
+static void Area_DrawLightPillar(s32* pos);
 
 #include "overlays/area/shared/Area_DrawActorLightPillar.h"
 

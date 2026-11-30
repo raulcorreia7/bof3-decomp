@@ -1,5 +1,5 @@
 /* Queues the area screen overlay at (x, y): one sprite per pad mask hit through AREA_HUD_MASK_TABLE, then the gradient diamond. */
-MATCH void Area_DrawHUD(s16 x, s16 y) {
+MATCH static void Area_DrawHUD(s16 x, s16 y) {
     s32 i;
     s32 type;
     s32 tpage;

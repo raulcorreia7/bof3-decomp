@@ -14,11 +14,11 @@ MATCH static void func_801F0478(void) {
 MATCH static void BMagic_EvilEyeSparkStart(void) {
     Battle_ProjectRange();
     SELF(PartyMember)->screen_y.value += 8;
-    SELF(PartyMember)->unk_5D = (RANDOM_MASK(3)) + 1;
-    SELF(PartyMember)->unk_5E = (RANDOM_MASK(3)) + 1;
-    SELF(PartyMember)->unk_5F = (RANDOM_MASK(3)) + 1;
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 16;
+    SELF(PartyMember)->unk_5D    = (RANDOM_MASK(3)) + 1;
+    SELF(PartyMember)->unk_5E    = (RANDOM_MASK(3)) + 1;
+    SELF(PartyMember)->unk_5F    = (RANDOM_MASK(3)) + 1;
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = 16;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -33,10 +33,10 @@ MATCH static void BMagic_EvilEyeSparkGrow(void) {
     work->screen_x.value -= 1;
     FAKE_BARRIER(); /* FAKE: reloads the g_Self cell after the store, as retail does; plain C caches it (0x78 vs 0x8C), FAKE_DECL_SELF_VOLATILE re-reads each use (0x84) and moves seven other functions. */
     next = SELF(PartyMember);
-    next->unk_09 += 4;
+    next->arg.count += 4;
     next->screen_y.value -= 1;
     state = SELF(PartyMember);
-    if (state->unk_09 == 0x10) {
+    if (state->arg.count == 0x10) {
         state->header.step++;
     }
 }
@@ -50,7 +50,7 @@ MATCH static void BMagic_EvilEyeSparkFade(void) {
 
     work = SELF(PartyMember);
     work->screen_y.value -= 2;
-    work->unk_09 += 1;
+    work->arg.count += 1;
     rand();
     next = SELF(PartyMember);
     next->screen_x.value -= 1;
@@ -78,7 +78,7 @@ MATCH static void BMagic_EvilEyeSparkDraw(void) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     prim        = GFX_CURSOR(POLY_FT4);
-    QUAD_RADIUS = SELF(PartyMember)->unk_09 * 2;
+    QUAD_RADIUS = SELF(PartyMember)->arg.count * 2;
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(ANGLE_45), QUAD_RADIUS), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(ANGLE_45), QUAD_RADIUS),

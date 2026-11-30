@@ -74,50 +74,8 @@ extern FishingTrade             g_FishingTrades[];
 /* The trade ids each pond offers, by g_GameEntryFacing, GAME_NONE after the last; the area image owns them. */
 extern u8                       g_FishingShopStock[][FISHING_SHOP_STOCK_COUNT];
 
-/* func_800F5048 */
-void Fishing_ShopOpen(void);
-/* func_800F50B4 */
-void Fishing_ShopInit(void);
-/* func_800F510C */
-void Fishing_ShopWaitOpen(void);
-/* func_800F5138 */
-void Fishing_ShopChooseTrade(void);
-/* func_800F51BC */
-void Fishing_ShopChooseItem(void);
-/* func_800F550C */
-void Fishing_ShopChooseQuantity(void);
-/* func_800F5828 */
-void Fishing_ShopConfirm(void);
-/* func_800F5AD8 */
-void Fishing_ShopTooGreedy(void);
-/* func_800F5BA4 */
-void Fishing_ShopConfirmAll(void);
-/* func_800F5BE0 */
-void Fishing_ShopConfirmAllInput(void);
-/* func_800F5D98 */
-void Fishing_ShopExit(void);
-/* func_800F5E44 */
-void Fishing_ShopDrawBackdrop(void);
-/* func_800F606C */
-void Fishing_ShopDrawTradeList(s32 draw_all);
-/* func_800F63CC */
-void Fishing_ShopDrawListWindow(u16 x, u16 y, u8 color);
-/* func_800F65A8 */
-u8   Fishing_ShopTradeBlocked(s32 slot, s32 amount);
-/* func_800F66D4 */
-u8   Fishing_ShopItemCount(void);
-/* func_800F6730 */
-void Fishing_ShopDrawNeeded(void);
-/* func_800F6A84 */
-void Fishing_ShopDrawNeededWindow(u16 x, u16 y);
-/* func_800F6C5C */
-void Fishing_ShopDrawQuantity(void);
-/* func_800F6EE0 */
-void Fishing_ShopDrawQuantityWindow(u16 x, u16 y);
 /* func_800F7094 */
 void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 type, s32 value, u8 selected);
-/* func_800F7100 */
-void Fishing_ShopTakeTradeItems(void);
 /* func_801D799C */
 void Fishing_DrawWindowFill(s16 x, s16 y, u8 height, u8 style);
 /* func_801D9534 */

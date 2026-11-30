@@ -68,15 +68,15 @@ MATCH void func_801EF014(void) {
     PartyMember* actor;
     s32          z;
 
-    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
-    work                      = SELF(PartyMember);
-    actor                     = g_BattleEffectBattler;
-    work->pos.x.fixed         = actor->pos.x.fixed;
-    work->pos.y.fixed         = actor->pos.y.fixed;
-    z                         = actor->pos.z.fixed;
-    work->param.tick          = 0;
-    work->pos.z.fixed         = z;
-    SELF(PartyMember)->unk_09 = 0;
+    SELF(PartyMember)->facing    = g_BattleEffectBattler->facing;
+    work                         = SELF(PartyMember);
+    actor                        = g_BattleEffectBattler;
+    work->pos.x.fixed            = actor->pos.x.fixed;
+    work->pos.y.fixed            = actor->pos.y.fixed;
+    z                            = actor->pos.z.fixed;
+    work->param.tick             = 0;
+    work->pos.z.fixed            = z;
+    SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -87,8 +87,8 @@ MATCH static void func_801EF090(void) {
     if (g_FrameCount & 0x1) {
         slot                                   = BMagic_AllocEffect();
         BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
-        BMAGIC_EFFECT_SLOTS[slot].unk_0B       = SELF(PartyMember)->unk_09;
-        tick                                   = SELF(PartyMember)->unk_09;
+        BMAGIC_EFFECT_SLOTS[slot].unk_0B       = SELF(PartyMember)->arg.count;
+        tick                                   = SELF(PartyMember)->arg.count;
         if (tick < 100) {
             BMAGIC_EFFECT_SLOTS[slot].unk_0A = 8;
         } else {
@@ -96,8 +96,8 @@ MATCH static void func_801EF090(void) {
         }
         SELF(PartyMember)->param.tick += 1;
     }
-    tick                      = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = tick;
+    tick                         = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = tick;
     if (tick >= 129U) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -111,7 +111,7 @@ MATCH static void func_801EF090(void) {
 MATCH static void BMagic_FirebreathBreathEnemyStart(void) {
     g_Self                         = g_BattleEffectBattler;
     BATTLE_ACTIVE_WORK->param.tick = 0;
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     Script_Select(2U);
     SELF(PartyMember)->header.mode = 1;
     SELF(PartyMember)->header.step = 1;
@@ -171,7 +171,7 @@ MATCH static void BMagic_FirebreathBreathMoteStart(void) {
     work->pos.x.fixed = actor->pos.x.fixed + work->work[0];
     work->pos.y.fixed = actor->pos.y.fixed + work->work[1];
     work->pos.z.fixed = actor->pos.z.fixed + work->work[2];
-    work->unk_09      = 0;
+    work->arg.count   = 0;
     work->work[2]     = angle & ANGLE_MASK;
     SELF(PartyMember)->header.step++;
 }
@@ -182,7 +182,7 @@ MATCH static void BMagic_FirebreathBreathMoteFlow(void) {
     s32 phase;
     u8  count;
 
-    phase                        = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.tick) & 0x3F;
+    phase                        = (SELF(PartyMember)->arg.count + SELF(PartyMember)->param.tick) & 0x3F;
     g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
     angle                        = SELF(PartyMember)->work[2] + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
     SELF(PartyMember)->work[0]   = angle;
@@ -190,8 +190,8 @@ MATCH static void BMagic_FirebreathBreathMoteFlow(void) {
     SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->work[0]), 0x7000);
     Battle_ProjectRange();
     BMagic_FirebreathBreathMoteDraw();
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x10) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -203,7 +203,7 @@ MATCH static void BMagic_FirebreathBreathMoteFade(void) {
     s32 phase;
     u8  timer_next;
 
-    phase                        = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.tick) & 0x3F;
+    phase                        = (SELF(PartyMember)->arg.count + SELF(PartyMember)->param.tick) & 0x3F;
     g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
     angle                        = SELF(PartyMember)->work[2] + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
     SELF(PartyMember)->work[0]   = angle;
@@ -211,7 +211,7 @@ MATCH static void BMagic_FirebreathBreathMoteFade(void) {
     SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->work[0]), 0x7000);
     Battle_ProjectRange();
     BMagic_FirebreathBreathMoteDraw();
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     timer_next               = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer_next;
     if (!(timer_next & BYTE_MASK)) {
@@ -219,8 +219,8 @@ MATCH static void BMagic_FirebreathBreathMoteFade(void) {
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
-        SELF(PartyMember)->unk_03       = 0;
-        SELF(PartyMember)->unk_04       = 0;
+        SELF(PartyMember)->sub.step     = 0;
+        SELF(PartyMember)->pick.work    = 0;
     }
 }
 
@@ -236,10 +236,10 @@ MATCH static void BMagic_FirebreathBreathMoteDraw(void) {
     prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    if (SELF(PartyMember)->unk_09 < 8) {
-        g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->unk_09 + 1) * 6;
+    if (SELF(PartyMember)->arg.count < 8) {
+        g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->arg.count + 1) * 6;
     } else {
-        g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 2 + 0x20;
+        g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 2 + 0x20;
     }
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 20;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->screen_x.value;
@@ -278,7 +278,7 @@ MATCH static void BMagic_FirebreathBreathMoteDrawFlare(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->unk_09 + 6) * 10;
+    g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->arg.count + 6) * 10;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 6;
     g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);

@@ -98,13 +98,16 @@ MATCH void Fishing_ShowLocation(void) {
 /* Area_StepByCellCode */
 /* Area_StepByCellCode */
 /* func_801F2EEC */
-MATCH void Area_StepByCellCode(void) {
+MATCH static void Area_StepByCellCode(void) {
     AREA_STEP_BY_CELL_CODE(g_AreaCellCodeStepHandlers);
 }
 
 #include "overlays/area/shared/func_801F3060.h"
 
 #include "overlays/area/shared/func_801F30EC.h"
+
+static void Actor_SetScreenOrigin(void);
+static void Area_DrawGradientDiamond(s16 x, s16 y);
 
 #include "overlays/area/shared/Area_WidenActor.h"
 
@@ -115,7 +118,7 @@ MATCH void Area_StepByCellCode(void) {
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
 /* func_801F341C */
-MATCH void Area_RunMode_801F341C(void) {
+MATCH static void Area_RunMode_801F341C(void) {
     SYS_DISPATCH_BYTE(D_801F534C, SELF(Actor)->header.mode);
 }
 

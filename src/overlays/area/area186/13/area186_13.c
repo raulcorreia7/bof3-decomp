@@ -75,7 +75,7 @@ MATCH void func_801F2C04(void) {
     }
 }
 
-MATCH void func_801F2E58(s32 state) {
+MATCH static void func_801F2E58(s32 state) {
     s32 mode;
 
     g_AreaCameraAngle.vx = 256;

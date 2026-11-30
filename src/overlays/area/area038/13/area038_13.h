@@ -6,8 +6,6 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern u8 D_801F302C[];
-
 /* Retail calls it with int-width arguments in this image. */
 
 /* Set three map cells in one column to the same byte. */

@@ -59,8 +59,8 @@ MATCH static void BMagic_FrostRingTask(void) {
 /* func_801EEF1C */
 MATCH static void BMagic_FrostRingHit(void) {
     Battle_ApplyDamageFlags(g_Battle.target_selector, 32);
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 0;
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = 0;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -71,8 +71,8 @@ MATCH static void BMagic_FrostRingGrow(void) {
     PartyMember* battler;
 
     SELF(PartyMember)->timer++;
-    step                      = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = step;
+    step                         = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = step;
     if (step == 0x10) {
         slot = LOBU(g_Battle.target_selector);
         if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
@@ -82,7 +82,7 @@ MATCH static void BMagic_FrostRingGrow(void) {
         }
         func_80196718(battler);
         func_8019651C(battler, 6, 4, 8, 0);
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -96,10 +96,10 @@ MATCH static void BMagic_FrostRingSpin(void) {
     if (timer < 16U) {
         SELF(PartyMember)->timer = timer + 1;
     }
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x10) {
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -108,8 +108,8 @@ MATCH static void BMagic_FrostRingSpin(void) {
 MATCH static void BMagic_FrostRingFade(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x20) {
         g_BattleEffectBattler->param.tick = 0xFF;
         Effect_Reset();
@@ -135,9 +135,9 @@ MATCH static void func_801EF14C(void) {
             case 1:
             default:
                 D_1F800000_WORD[0] = (ring + 1) * 16;
-                D_1F800000_WORD[1] = ((ring + 1) << 2) * SELF(PartyMember)->unk_09;
+                D_1F800000_WORD[1] = ((ring + 1) << 2) * SELF(PartyMember)->arg.count;
                 depth_step         = ((ring ^ 7) + 1) * 5;
-                D_1F800000_WORD[2] = -(depth_step * SELF(PartyMember)->unk_09);
+                D_1F800000_WORD[2] = -(depth_step * SELF(PartyMember)->arg.count);
                 break;
             case 2:
                 D_1F800000_WORD[0] = (ring + 1) * 16;
@@ -146,8 +146,8 @@ MATCH static void func_801EF14C(void) {
                 break;
             case 3:
                 D_1F800000_WORD[0] = (ring + 1) * 16;
-                D_1F800000_WORD[1] = (ring + 1) * 64 - SELF(PartyMember)->unk_09;
-                D_1F800000_WORD[2] = (SELF(PartyMember)->unk_09 << 1) - (((ring ^ 7) + 1) * 5 << 4);
+                D_1F800000_WORD[1] = (ring + 1) * 64 - SELF(PartyMember)->arg.count;
+                D_1F800000_WORD[2] = (SELF(PartyMember)->arg.count << 1) - (((ring ^ 7) + 1) * 5 << 4);
                 break;
         }
         g_ScratchPadVectors[2].vx = FIXED_MUL(rcos(0), D_1F800000_WORD[0]);
@@ -175,12 +175,12 @@ MATCH static void func_801EF14C(void) {
             PSX_SET_SEMI_TRANSPARENT(prim);
             if (SELF(PartyMember)->header.mode == 3) {
                 D_1F800000_WORD[3] = (ring + 1) * 16;
-                D_1F800000_WORD[3] = D_1F800000_WORD[3] - (D_1F800000_WORD[3] / 16) * (SELF(PartyMember)->unk_09 >> 1);
+                D_1F800000_WORD[3] = D_1F800000_WORD[3] - (D_1F800000_WORD[3] / 16) * (SELF(PartyMember)->arg.count >> 1);
                 if (D_1F800000_WORD[3] < 0) {
                     D_1F800000_WORD[3] = 1;
                 }
                 setRGB0(prim, 1, 1, 1);
-                setRGB1(prim, D_1F800000_WORD[3], D_1F800000_WORD[3], 0xC1 - SELF(PartyMember)->unk_09 * 6);
+                setRGB1(prim, D_1F800000_WORD[3], D_1F800000_WORD[3], 0xC1 - SELF(PartyMember)->arg.count * 6);
                 setRGB2(prim, prim->r1, prim->g1, prim->b1);
             } else {
                 D_1F800000_WORD[3] = (ring + 1) * 16;
@@ -217,13 +217,13 @@ MATCH static void func_801EF710(void) {
         /* FAKE: retail compare tree needs a third case below 2 on the default body; the bytes do not say which mode. */
         case 1:
         default:
-            D_1F800000_WORD[0] = SELF(PartyMember)->unk_09 * 3 + 16;
+            D_1F800000_WORD[0] = SELF(PartyMember)->arg.count * 3 + 16;
             break;
         case 2:
             D_1F800000_WORD[0] = 64;
             break;
         case 3:
-            D_1F800000_WORD[0] = 64 - SELF(PartyMember)->unk_09 * 2;
+            D_1F800000_WORD[0] = 64 - SELF(PartyMember)->arg.count * 2;
             break;
     }
     i = 0;

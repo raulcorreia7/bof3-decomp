@@ -23,12 +23,8 @@ extern Callback D_801F57E0[];
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F57FC */
 
-/* func_801F34FC */
-void Area_RunStep(void);
 /* func_801F35EC */
 void Area_Update(void);
-/* func_801F36C0 */
-void Area_RunSubStep(void);
 /* func_801F3B34 */
 
 /* The value of area update step in the shared Area_Update body. */

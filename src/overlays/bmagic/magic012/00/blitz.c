@@ -92,8 +92,8 @@ MATCH static void BMagic_BlitzBoltRun(void) {
 MATCH static void BMagic_BlitzBoltStart(void) {
     u8 value;
 
-    value                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = value;
+    value                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = value;
     if (!(value & BYTE_MASK)) {
         SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
         SELF(PartyMember)->work[0] = 0x20000;
@@ -103,7 +103,7 @@ MATCH static void BMagic_BlitzBoltStart(void) {
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
         COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
         SELF(PartyMember)->param.tick       = RANDOM_MASK(7);
-        SELF(PartyMember)->unk_09           = 0x10;
+        SELF(PartyMember)->arg.count        = 0x10;
         SELF(PartyMember)->timer            = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -118,12 +118,12 @@ MATCH static void BMagic_BlitzBoltSeek(void) {
         SELF(PartyMember)->timer += 1;
     }
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-        target = (PartyMember*)&g_BattleEnemyBattlers[SELF(PartyMember)->unk_04];
+        target = (PartyMember*)&g_BattleEnemyBattlers[SELF(PartyMember)->pick.battler];
     } else {
-        target = &g_Game.members[SELF(PartyMember)->unk_04];
+        target = &g_Game.members[SELF(PartyMember)->pick.battler];
     }
     setVector(&pos, (target->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (target->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (COORD_INT(target->pos.z) + 0xC0) >> 1);
-    if (Battle_SlotIsBlocked(SELF(PartyMember)->unk_03) & BYTE_MASK) {
+    if (Battle_SlotIsBlocked(SELF(PartyMember)->sub.battler) & BYTE_MASK) {
         SELF(PartyMember)->work[0]     = (target->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
         SELF(PartyMember)->work[1]     = (target->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
         SELF(PartyMember)->work[2]     = (COORD_INT(target->pos.z) + 0xC0) >> 1;
@@ -132,7 +132,7 @@ MATCH static void BMagic_BlitzBoltSeek(void) {
     Battle_StepRangeToward(pos, 0x40);
     if (func_800AF66C((BattleRange*)target, 0x8000)) {
         g_Battle.flags |= BATTLE_STATE_DAMAGE_APPLIED;
-        Battle_MarkDamaged(SELF(PartyMember)->unk_03);
+        Battle_MarkDamaged(SELF(PartyMember)->sub.battler);
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0x03));
         SELF(PartyMember)->work[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         SELF(PartyMember)->work[2] = 0x40;
@@ -155,10 +155,10 @@ MATCH static void BMagic_BlitzBoltBounce(void) {
     angle = (rcos(SELF(PartyMember)->work[0]) << 13) >> 12;
     task  = SELF(PartyMember);
     task->pos.y.fixed += angle;
-    count         = task->unk_09 - 1;
-    task->unk_09  = count;
-    dz            = task->work[2] + task->work[5];
-    task->work[2] = dz;
+    count           = task->arg.count - 1;
+    task->arg.count = count;
+    dz              = task->work[2] + task->work[5];
+    task->work[2]   = dz;
     COORD_INT(task->pos.z) += dz;
     if (count == 0) {
         SELF(PartyMember)->header.step++;
@@ -173,15 +173,15 @@ MATCH static void BMagic_BlitzBoltNext(void) {
     u8  ready;
 
     ready = 0;
-    if (Battle_SlotIsBlocked(SELF(PartyMember)->unk_03) & BYTE_MASK) {
+    if (Battle_SlotIsBlocked(SELF(PartyMember)->sub.battler) & BYTE_MASK) {
         SELF(PartyMember)->header.step = 0xA;
         return;
     }
 
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-        mode = g_BattleEnemyBattlers[SELF(PartyMember)->unk_04].header.mode;
+        mode = g_BattleEnemyBattlers[SELF(PartyMember)->pick.battler].header.mode;
     } else {
-        mode = g_Game.members[SELF(PartyMember)->unk_04].header.mode;
+        mode = g_Game.members[SELF(PartyMember)->pick.battler].header.mode;
     }
 
     if (mode != 6) {
@@ -197,7 +197,7 @@ MATCH static void BMagic_BlitzBoltNext(void) {
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
         COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
         SELF(PartyMember)->param.tick       = RANDOM_MASK(7);
-        SELF(PartyMember)->unk_09           = 0x10;
+        SELF(PartyMember)->arg.count        = 0x10;
         SELF(PartyMember)->timer            = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -215,8 +215,8 @@ MATCH static void BMagic_BlitzBoltDrift(void) {
     }
     setVector(&pos, SELF(PartyMember)->work[0], SELF(PartyMember)->work[1], SELF(PartyMember)->work[2]);
     Battle_StepRangeToward(pos, 0x30);
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->header.step -= 1;
     }
@@ -235,7 +235,7 @@ MATCH static void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.words[0] = 36;
-    g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_09 << 3;
+    g_ScratchPad.cells.words[1] = SELF(PartyMember)->arg.count << 3;
     prim                        = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetSemiTrans(prim, trans);

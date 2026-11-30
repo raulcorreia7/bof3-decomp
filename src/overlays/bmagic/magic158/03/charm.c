@@ -28,8 +28,8 @@ MATCH static void func_801EEFBC(void) {
     s32  entry;
     s16* angle_cell;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         angle_cell                     = &D_1F800004;
         phase                          = SELF(PartyMember)->param.tick & 0xF;
@@ -44,7 +44,7 @@ MATCH static void func_801EEFBC(void) {
         SELF(PartyMember)->unk_5F      = D_801EF76C[entry + 2];
         SELF(PartyMember)->work[2]     = 0x80;
         SELF(PartyMember)->work[5]     = -0x10;
-        SELF(PartyMember)->unk_09      = 8;
+        SELF(PartyMember)->arg.count   = 8;
         SELF(PartyMember)->timer       = 2;
         SELF(PartyMember)->header.step += 1;
     }
@@ -55,10 +55,10 @@ MATCH static void BMagic_CharmMoteToOwner(void) {
     u8 count;
     u8 timer;
 
-    count                               = SELF(PartyMember)->unk_09;
+    count                               = SELF(PartyMember)->arg.count;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) - 0x60;
     if ((count & BYTE_MASK) != 0x10) {
-        SELF(PartyMember)->unk_09 = count + 1;
+        SELF(PartyMember)->arg.count = count + 1;
     }
     timer = SELF(PartyMember)->timer;
     if (timer != 16) {
@@ -85,8 +85,8 @@ MATCH static void func_801EF1C8(void) {
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
-        SELF(PartyMember)->unk_03       = 0;
-        SELF(PartyMember)->unk_04       = 0;
+        SELF(PartyMember)->sub.step     = 0;
+        SELF(PartyMember)->pick.work    = 0;
     }
 }
 
@@ -107,8 +107,8 @@ MATCH static void BMagic_CharmMoteDraw(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 2;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 4;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 2;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 4;
     g_ScratchPad.cells.halves[3] = (s8)SELF(PartyMember)->unk_5D * SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->unk_5E * SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5F * SELF(PartyMember)->timer;

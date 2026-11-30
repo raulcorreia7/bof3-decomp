@@ -1,5 +1,5 @@
 /* Stores the message id the menu choice g_UIMessageChoice selects in g_UIMessageRequest. */
-MATCH void UI_MessageAnswerSet(void) {
+MATCH static void UI_MessageAnswerSet(void) {
     switch (g_UIMessageChoice) {
         case 0:
             g_UIMessageRequest = MSG_AREA175_HELP_WHICH_JOBS;

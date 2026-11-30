@@ -55,12 +55,6 @@ extern Area199TrailCell g_Area199TrailCells[32][2]; /* D_801F54D0 */
 extern s8               D_801F54D2;
 extern s8               D_801F54D5;
 
-void func_801F2E14(void);
 void func_801F2E80(s32 y_offset);
-/* The image's step passes. */
-void func_801F3398(void);
-void func_801F400C(void);
-
-void func_801F36DC(void);
 
 #endif

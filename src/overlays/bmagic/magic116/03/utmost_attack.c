@@ -27,8 +27,8 @@ MATCH static void BMagic_UtmostAttackWaitCaster(void) {
     saved  = SELF(PartyMember);
     g_Self = D_801EC2E0->target.party;
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        g_Self        = saved;
-        saved->unk_09 = 0x78;
+        g_Self           = saved;
+        saved->arg.count = 0x78;
         SELF(PartyMember)->header.mode++;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
     }
@@ -41,8 +41,8 @@ MATCH static void BMagic_UtmostAttackStream(void) {
 
     func_801EF258();
     BMagic_UtmostAttackDrawStreaks();
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
         func_800A9820(g_Battle.target_selector);

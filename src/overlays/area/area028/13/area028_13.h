@@ -11,18 +11,6 @@
 
 extern DVECTOR D_800E4A00;
 
-void          func_801F2C80(void);
-/* func_801F2F5C */
-void          Area_ClearRingSlots(void);
-/* func_801F2FB0 */
-void          Area_InitRingSlot(void* slot);
-/* func_801F3004 */
-AreaSlotWork* Area_FindFreeRingSlot(void);
-void          func_801F318C(s16 radius);
-/* func_801F3414 */
-void          Area_DoNothing(void);
-void          func_801F3424(void);
-/* func_801F2D1C */
-void          Area_ClearActor(void);
+void func_801F2C80(void);
 
 #endif

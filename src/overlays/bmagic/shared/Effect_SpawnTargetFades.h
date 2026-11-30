@@ -8,8 +8,8 @@
         BMAGIC_EFFECT_SLOTS[i].header.mode  = 0;                                                   \
         BMAGIC_EFFECT_SLOTS[i].header.step  = 0;                                                   \
     }                                                                                              \
-    SELF(PartyMember)->unk_04     = (task_04);                                                     \
-    SELF(PartyMember)->param.tick = 0;                                                             \
+    SELF(PartyMember)->pick.battler = (task_04);                                                   \
+    SELF(PartyMember)->param.tick   = 0;                                                           \
     SELF(PartyMember)->header.mode += 1;                                                           \
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {                                     \
         for (i = 0; i < 8; i++) {                                                                  \

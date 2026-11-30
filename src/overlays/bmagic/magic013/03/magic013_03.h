@@ -32,7 +32,7 @@ u8 Battle_CanTarget(s32 selector, u32 battler_index);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);                                                                                                                                  \
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);                                                                                                                                       \
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));                                                                                         \
-    WAVE_SHADE                = SELF(PartyMember)->unk_04 * 12;                                                                                                                                   \
+    WAVE_SHADE                = SELF(PartyMember)->pick.variant * 12;                                                                                                                             \
     WAVE_HEIGHT               = FIXED_MUL(rsin(0), 64);                                                                                                                                           \
     WAVE_ANGLE                = D_801F03D4[SELF(PartyMember)->facing] << 7;                                                                                                                       \
     g_ScratchPadVectors[3].vx = (u32)rsin(WAVE_ANGLE) >> 5;                                                                                                                                       \

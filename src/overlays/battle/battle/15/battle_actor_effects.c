@@ -44,8 +44,8 @@ MATCH static void Battle_EffectActivateMember(void) {
     g_Game.members[*selection_index].header.mode = 6u;
     value                                        = 4u;
     g_Game.members[*selection_index].header.step = value;
-    g_Game.members[*selection_index].unk_03      = value;
-    g_Game.members[*selection_index].unk_04      = 0u;
+    g_Game.members[*selection_index].sub.step    = value;
+    g_Game.members[*selection_index].pick.work   = 0u;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -233,8 +233,8 @@ MATCH void func_800A8C60(void) {
 MATCH void func_800A8CC8(void) {
     Script_Select((SELF(PartyMember)->facing + 0x50) & BYTE_MASK);
     func_801DEE4C();
-    SELF(PartyMember)->unk_29 = 3;
-    SELF(PartyMember)->unk_09 = 8;
+    SELF(PartyMember)->unk_29    = 3;
+    SELF(PartyMember)->arg.count = 8;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -262,17 +262,17 @@ MATCH static void Battle_AfterimageStart(void) {
 
     work = SELF(PartyMember);
     work->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    work         = SELF(PartyMember);
-    work->unk_5C = 3u;
-    work         = SELF(PartyMember);
-    work->unk_5D = -(work->param.tick * 16);
-    work         = SELF(PartyMember);
-    work->unk_5F = -(work->param.tick * 16);
-    work         = SELF(PartyMember);
-    work->unk_5E = -(work->param.tick * 16);
-    work         = SELF(PartyMember);
-    work->unk_09 = 8u;
-    work         = SELF(PartyMember);
+    work            = SELF(PartyMember);
+    work->unk_5C    = 3u;
+    work            = SELF(PartyMember);
+    work->unk_5D    = -(work->param.tick * 16);
+    work            = SELF(PartyMember);
+    work->unk_5F    = -(work->param.tick * 16);
+    work            = SELF(PartyMember);
+    work->unk_5E    = -(work->param.tick * 16);
+    work            = SELF(PartyMember);
+    work->arg.count = 8u;
+    work            = SELF(PartyMember);
     work->header.mode++;
     Script_AnimStepOnce();
 }

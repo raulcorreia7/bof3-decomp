@@ -28,9 +28,6 @@ ASSERT_SIZE(AreaFacingCell, 0x03);
 
 extern AreaFacingCell D_801F636C[];
 
-/* func_801F3588 */
-void Area_ZombieDragonTurnPiece(u8* dest, u8* src, AreaTransform* state);
-
 /* The variant byte the cancel path stores in the game-overlay state. */
 #define AREA_RESET_VARIANT 0x04
 
@@ -65,36 +62,12 @@ extern u8       g_AreaZombieDragonDiscModeHandlers[];
 extern u8       g_AreaStepHandlers[];
 /* D_801F63C4 */
 extern u8       g_AreaSubStepHandlers[];
-extern u8*      D_801F63EC;
+extern Pos2     D_801F63DC[];
 
-/* func_801F2D40 */
-void Area_ZombieDragonDrawShard(void* sprite);
-/* func_801F2F1C */
-void Area_ZombieDragonShardInit(AreaSprite* work);
-/* func_801F2FC8 */
-void Area_ZombieDragonInitShards(void);
-/* func_801F321C */
-void Area_ZombieDragonSplitModel(void);
-/* func_801F3C84 */
-void Area_ZombieDragonRefreshSprites(void);
-
-extern Pos2 D_801F63DC[];
+extern u8* D_801F63EC;
 
 /* The stage quad's tile, palette and luminance word: the timer's top bits raise its luminance. */
 #define AREA108_QUAD_WORD ((0x2510u << 16) | 0x0100u)
-
-/* func_801F3034 */
-s32 Area_ZombieDragonDrawShards(void);
-
-/* func_801F34B8 */
-void Area_ZombieDragonStepPieces(void);
-/* func_801F4160 */
-void Area_DrawExpandQuad(s32 step, s32 shade);
-
-/* func_801F4F60 */
-u8   Area_TestCellFacing(s32 x, s32 y);
-/* func_801F55F0 */
-void Area_SetCellsRaised(u8 raise);
 
 extern AreaPosEntry D_801F637C[];
 

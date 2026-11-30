@@ -41,20 +41,11 @@ extern Callback            D_801F5308[];
 /* The selection-arm and work-reset calls shared with the field. */
 /* The scene steps the work step enters. */
 /* The overlay's gate the request wrapper tests. */
-/* func_801F2EF0 */
-s32  Area_SparksStep();
-void func_801F3584(s32 height, s32 y, s32 flag);
-/* func_801F2FE0 */
-void Area_SparkEmittersSeed(void);
 /* The focus-point projection and the frame step the handlers enter. */
-s32  Area_StepSparkEmitters(void);
-/* The draw step that reads the three-word work position. */
-void Area_DrawLightPillar(s32* pos);
+s32 Area_StepSparkEmitters(void);
 
 #include "area/effects.h"
 
-/* func_801F2DB8 */
-void       Area_SparkDraw(SpriteSpark* spark);
 /* The number of sprite sparks the spark step updated this frame. */
 extern u16 D_801F5310;
 

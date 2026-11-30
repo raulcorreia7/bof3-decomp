@@ -22,30 +22,30 @@ MATCH s32 func_801F2C04(void) {
 }
 
 /* func_801F2C68 */
-MATCH void Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2C70 */
-MATCH void Area_DoNothing_801F2C70(void) {
+MATCH static void Area_DoNothing_801F2C70(void) {
 }
 
 /* func_801F2C78 */
-MATCH void Area_AnswerSetChoiceResult(void) {
+MATCH static void Area_AnswerSetChoiceResult(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0x2B, 0x2C);
 }
 
 /* func_801F2CB8 */
-MATCH void func_801F2CB8(void) {
+MATCH static void func_801F2CB8(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0x2B, 0x2C);
 }
 
 /* func_801F2CF8 */
-MATCH void Area_AnswerSetChoiceResult_801F2CF8(void) {
+MATCH static void Area_AnswerSetChoiceResult_801F2CF8(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0xA, 2);
 }
 
 /* func_801F2D38 */
-MATCH void Area_AnswerSetChoiceResult_801F2D38(void) {
+MATCH static void Area_AnswerSetChoiceResult_801F2D38(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0xA, 2);
 }
 

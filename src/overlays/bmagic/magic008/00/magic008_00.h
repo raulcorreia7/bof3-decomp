@@ -59,7 +59,7 @@ extern u16            D_80145A54[];
                     SELF(PartyMember)->unk_4B = 0xFF;                                                               \
                     func_801E257C(g_Battle.active_battler, 2);                                                      \
                 }                                                                                                   \
-                SELF(PartyMember)->unk_09 = func_800AFF98();                                                        \
+                SELF(PartyMember)->arg.count = func_800AFF98();                                                     \
                 SELF(PartyMember)->header.step++;                                                                   \
             }                                                                                                       \
         } else {                                                                                                    \
@@ -74,7 +74,7 @@ extern u16            D_80145A54[];
                     SELF(PartyMember)->unk_4B = 0xFF;                                                               \
                     func_801E257C(g_Battle.active_battler, 2);                                                      \
                 }                                                                                                   \
-                SELF(PartyMember)->unk_09 = func_800AFF98();                                                        \
+                SELF(PartyMember)->arg.count = func_800AFF98();                                                     \
                 SELF(PartyMember)->header.step++;                                                                   \
             }                                                                                                       \
         }                                                                                                           \
@@ -89,14 +89,14 @@ extern MagicModule              g_BMagicModule;
 /* Defined later in this image; the result lands in the effect work +0x04. */
 
 /* Advance the effect animation, count the timer down and at zero play the given hit SE, mark the target damaged and step. */
-#define MAGIC008_COUNT_DOWN_MARK_DAMAGED(se_id)                \
-    Script_AnimStepOnce();                                     \
-    timer                     = SELF(PartyMember)->unk_09 - 1; \
-    SELF(PartyMember)->unk_09 = timer;                         \
-    if (!(timer & BYTE_MASK)) {                                \
-        Battle_PlayActiveBattlerSE((se_id), 0);                \
-        Battle_MarkDamaged(g_Battle.target_selector);          \
-        SELF(PartyMember)->header.step += 1;                   \
+#define MAGIC008_COUNT_DOWN_MARK_DAMAGED(se_id)                      \
+    Script_AnimStepOnce();                                           \
+    timer                        = SELF(PartyMember)->arg.count - 1; \
+    SELF(PartyMember)->arg.count = timer;                            \
+    if (!(timer & BYTE_MASK)) {                                      \
+        Battle_PlayActiveBattlerSE((se_id), 0);                      \
+        Battle_MarkDamaged(g_Battle.target_selector);                \
+        SELF(PartyMember)->header.step += 1;                         \
     }
 
 /* Release the active battler and advance the effect mode once the effect target's byte 0x0B is 0xFF. */

@@ -32,7 +32,7 @@ MATCH static void func_801EED30(void) {
     SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
     SELF(PartyMember)->param.tick  = 0;
-    SELF(PartyMember)->unk_09      = 9;
+    SELF(PartyMember)->arg.count   = 9;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
         slot = BMagic_AllocEffect();
@@ -57,13 +57,13 @@ MATCH static void func_801EEEF0(void) {
     PartyMember* battler;
     u8           value;
 
-    battler                   = g_Battle.selected_actor;
-    value                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = value;
+    battler                      = g_Battle.selected_actor;
+    value                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = value;
     if (!(value & BYTE_MASK)) {
         GFX_PaletteFreeFadeTarget(battler);
-        SELF(PartyMember)->timer  = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
-        SELF(PartyMember)->unk_09 = 4;
+        SELF(PartyMember)->timer     = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
+        SELF(PartyMember)->arg.count = 4;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -75,10 +75,10 @@ MATCH static void BMagic_WardOfLightBrighten(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r += 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g += 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b += 2;
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        SELF(PartyMember)->unk_09 = 4;
+        SELF(PartyMember)->arg.count = 4;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -93,8 +93,8 @@ MATCH static void BMagic_WardOfLightFade(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r -= 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g -= 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b -= 2;
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count != 0) {
         return;
     }
@@ -123,7 +123,7 @@ MATCH static void BMagic_WardOfLightFade(void) {
         }
         SELF(PartyMember)->header.mode += 1;
     } else {
-        SELF(PartyMember)->unk_09 = 4;
+        SELF(PartyMember)->arg.count = 4;
         SELF(PartyMember)->header.mode -= 1;
     }
 }
@@ -143,8 +143,8 @@ MATCH static void BMagic_WardOfLightMoteRun(void) {
 MATCH static void BMagic_WardOfLightMoteLaunch(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0) {
         SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
         SELF(PartyMember)->work[0] = 0x20000;
@@ -156,9 +156,9 @@ MATCH static void BMagic_WardOfLightMoteLaunch(void) {
         SELF(PartyMember)->work[0]     = -0x1000;
         SELF(PartyMember)->work[1]     = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->work[2] = ratan2(g_BattleEffectBattler->pos.x.fixed - g_AreaScrollTargetX, g_BattleEffectBattler->pos.y.fixed - g_AreaScrollTargetY);
-        SELF(PartyMember)->unk_09  = 0;
-        SELF(PartyMember)->timer   = 0;
+        SELF(PartyMember)->work[2]   = ratan2(g_BattleEffectBattler->pos.x.fixed - g_AreaScrollTargetX, g_BattleEffectBattler->pos.y.fixed - g_AreaScrollTargetY);
+        SELF(PartyMember)->arg.count = 0;
+        SELF(PartyMember)->timer     = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -167,7 +167,7 @@ MATCH static void BMagic_WardOfLightMoteLaunch(void) {
 MATCH static void BMagic_WardOfLightMoteGrow(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer += 2;
     if (SELF(PartyMember)->timer == 16) {
         SELF(PartyMember)->header.step += 1;
@@ -179,9 +179,9 @@ MATCH static void BMagic_WardOfLightMoteFly(void) {
     PartyMember* work;
     u8           count;
 
-    work         = SELF(PartyMember);
-    count        = work->unk_09 + 1;
-    work->unk_09 = count;
+    work            = SELF(PartyMember);
+    count           = work->arg.count + 1;
+    work->arg.count = count;
     work->pos.x.fixed += work->work[0];
     work->pos.y.fixed += work->work[1];
     if (count == 24) {
@@ -192,7 +192,7 @@ MATCH static void BMagic_WardOfLightMoteFly(void) {
 MATCH static void func_801EF64C(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer -= 2;
     if (SELF(PartyMember)->timer == 0) {
         BMAGIC_TICK_EFFECT_WORK();
@@ -222,8 +222,8 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 8;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 12;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 8;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 12;
     if (g_Battle.action_id == 0x2B) {
         g_ScratchPad.cells.halves[3] = (RANDOM_MASK(7) + 4) * SELF(PartyMember)->timer;
         g_ScratchPad.cells.halves[4] = (RANDOM_MASK(7) + 4) * SELF(PartyMember)->timer;

@@ -1,8 +1,11 @@
 /* area102: one source file; the bytes show no boundary inside this image. */
 #include "area102_13.h"
 
+static void func_801F2F44(s32 steps);
+static void func_801F36B4(s32 steps);
+
 /* func_801F2C04 */
-MATCH s32 Area_RunStep(void) {
+MATCH static s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
@@ -18,11 +21,11 @@ MATCH void func_801F2C48(void) {
 }
 
 /* func_801F2D04 */
-MATCH void Area_TickTaskTimer(void) {
+MATCH static void Area_TickTaskTimer(void) {
     AREA_TICK_TASK_TIMER();
 }
 
-MATCH void func_801F2D84(void) {
+MATCH static void func_801F2D84(void) {
     func_801F2F44(SELF(Actor)->timer);
     SELF(Actor)->timer += 1;
     if ((u8)SELF(Actor)->timer >= 8U) {
@@ -32,7 +35,7 @@ MATCH void func_801F2D84(void) {
     }
 }
 
-MATCH void func_801F2E28(void) {
+MATCH static void func_801F2E28(void) {
     func_801F2F44(7);
     SELF(Actor)->timer += 1;
     if ((u8)SELF(Actor)->timer >= 31U) {
@@ -42,7 +45,7 @@ MATCH void func_801F2E28(void) {
     }
 }
 
-MATCH void func_801F2EC0(void) {
+MATCH static void func_801F2EC0(void) {
     func_801F2F44(SELF(Actor)->timer >> 2);
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer < 8U) {
@@ -52,7 +55,7 @@ MATCH void func_801F2EC0(void) {
 }
 
 /* Draws eight stacked, widening quads over the task's cell, swaying with the frame count. */
-MATCH void func_801F2F44(s32 steps) {
+MATCH static void func_801F2F44(s32 steps) {
     POLY_FT4* prim;
     /* FAKE: retail keeps the scratchpad vector base in s7; a plain pointer or direct members move every saved register. */
     FAKE_REG(SVECTOR*, corners, "s7");
@@ -121,11 +124,11 @@ MATCH s32 func_801F3194(void) {
 }
 
 /* func_801F3264 */
-MATCH void Area_RunStep_801F3264(void) {
+MATCH static void Area_RunStep_801F3264(void) {
     SYS_DISPATCH_BYTE(D_801F3948, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F32A8(void) {
+MATCH static void func_801F32A8(void) {
     Actor* gate;
     Actor* level;
     Actor* from;
@@ -157,7 +160,7 @@ MATCH void func_801F32A8(void) {
 }
 
 /* func_801F3388 */
-MATCH void Area_TickTaskTimer_801F3388(void) {
+MATCH static void Area_TickTaskTimer_801F3388(void) {
     AREA_TICK_TASK_TIMER();
 }
 
@@ -166,13 +169,13 @@ MATCH void Area_TickTaskTimer_801F3388(void) {
 /* Area_DrawTimedStep */
 /* Area_DrawTimedStep */
 /* func_801F3408 */
-MATCH void Area_DrawTimedStep(void) {
+MATCH static void Area_DrawTimedStep(void) {
     AREA_TIMED_DRAW_STEP(func_801F36B4);
 }
 
 /* Points the game at the party member each of the two cells behind the actor
  * holds, applies that member's status change, then advances the step timer. */
-MATCH void func_801F3490(void) {
+MATCH static void func_801F3490(void) {
     Actor*       work;
     PartyMember* member;
     Actor*       saved;
@@ -211,7 +214,7 @@ MATCH void func_801F3490(void) {
     }
 }
 
-MATCH void func_801F3630(void) {
+MATCH static void func_801F3630(void) {
     func_801F36B4(SELF(Actor)->timer >> 2);
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer < 8U) {
@@ -222,7 +225,7 @@ MATCH void func_801F3630(void) {
 
 /* Draws eight stacked quads over the task's cell, each row raised by the task's
  * velocity and swaying with the frame count. */
-MATCH void func_801F36B4(s32 steps) {
+MATCH static void func_801F36B4(s32 steps) {
     POLY_FT4* prim;
     /* FAKE: retail keeps the scratchpad vector base in s7; a plain pointer or direct members move every saved register. */
     FAKE_REG(SVECTOR*, corners, "s7");

@@ -82,8 +82,8 @@ MATCH static void BMagic_FireblastTargetSpawn(void) {
     u8           i;
     u8           slot;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         SELF(PartyMember)->param.tick = 0;
         for (i = 0; i < 3; i++) {
@@ -108,19 +108,19 @@ MATCH static void BMagic_FireblastTargetHit(void) {
     void* battler;
     u8    count;
 
-    count                     = SELF(PartyMember)->unk_09 + 2;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 2;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0x10) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-            battler = &g_BattleEnemyBattlers[SELF(PartyMember)->unk_03];
+            battler = &g_BattleEnemyBattlers[SELF(PartyMember)->sub.battler];
             GFX_PaletteFreeFadeTarget(battler);
             GFX_PaletteAllocFade(battler, -8, -8, -8, 1);
-            Battle_ApplyDamageFlags((SELF(PartyMember)->unk_03 + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK, 0x10);
+            Battle_ApplyDamageFlags((SELF(PartyMember)->sub.battler + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK, 0x10);
         } else {
-            battler = &g_Game.members[SELF(PartyMember)->unk_03];
+            battler = &g_Game.members[SELF(PartyMember)->sub.battler];
             GFX_PaletteFreeFadeTarget(battler);
             GFX_PaletteAllocFade(battler, -8, -8, -8, 1);
-            Battle_ApplyDamageFlags(SELF(PartyMember)->unk_03, 0x10);
+            Battle_ApplyDamageFlags(SELF(PartyMember)->sub.battler, 0x10);
         }
         SELF(PartyMember)->header.step += 1;
     }
@@ -132,19 +132,19 @@ MATCH static void BMagic_FireblastTargetHit(void) {
 MATCH static void BMagic_FireblastTargetEnd(void) {
     u8 count;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if (count != 0) {
-        SELF(PartyMember)->unk_09 = count - 1;
+        SELF(PartyMember)->arg.count = count - 1;
     }
     if (SELF(PartyMember)->param.tick == 0x80) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-            GFX_PaletteFreeFadeTarget(&g_BattleEnemyBattlers[SELF(PartyMember)->unk_03]);
-            Battle_FadePoisonedBattler((SELF(PartyMember)->unk_03 + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK);
-            Battle_MarkDamaged((SELF(PartyMember)->unk_03 + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK);
+            GFX_PaletteFreeFadeTarget(&g_BattleEnemyBattlers[SELF(PartyMember)->sub.battler]);
+            Battle_FadePoisonedBattler((SELF(PartyMember)->sub.battler + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK);
+            Battle_MarkDamaged((SELF(PartyMember)->sub.battler + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK);
         } else {
-            GFX_PaletteFreeFadeTarget((EnemyBattler*)&g_Game.members[SELF(PartyMember)->unk_03]);
-            Battle_FadePoisonedBattler(SELF(PartyMember)->unk_03);
-            Battle_MarkDamaged(SELF(PartyMember)->unk_03);
+            GFX_PaletteFreeFadeTarget((EnemyBattler*)&g_Game.members[SELF(PartyMember)->sub.battler]);
+            Battle_FadePoisonedBattler(SELF(PartyMember)->sub.battler);
+            Battle_MarkDamaged(SELF(PartyMember)->sub.battler);
         }
         g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();

@@ -10,7 +10,4 @@
 
 /* The scene bytes and route fields the state passes write. */
 
-/* The image's state pass. */
-void func_801F2E58(s32 state);
-
 #endif

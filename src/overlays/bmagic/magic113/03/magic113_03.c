@@ -30,7 +30,7 @@ MATCH static void BMagic_NotingInit(void) {
         }
         g_GfxPalettePending           = 1;
         SELF(PartyMember)->param.tick = 0;
-        SELF(PartyMember)->unk_09     = 0;
+        SELF(PartyMember)->arg.count  = 0;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -42,8 +42,8 @@ MATCH static void BMagic_NotingSpawnRings(void) {
     PartyMember* work;
     u8           facing;
 
-    timer                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 16) {
         slot                                   = Battle_AllocEffect(1, BMAGIC_EFFECT_NOTING) & BYTE_MASK;
         work                                   = SELF(PartyMember);
@@ -175,7 +175,7 @@ MATCH static void BMagic_NotingDrawShadow(void) {
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-        g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_09 * 12;
+        g_ScratchPad.cells.words[1] = SELF(PartyMember)->arg.count * 12;
         setRGB0(prim, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
@@ -207,8 +207,8 @@ MATCH static void BMagic_NotingRingUpdate(void) {
 MATCH static void BMagic_NotingRingGrow(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x21) {
         g_BattleEffectBattler->param.tick = BMAGIC_NOTING_STAGE_RINGS;
         SELF(PartyMember)->header.step += 1;
@@ -240,7 +240,7 @@ MATCH static void BMagic_NotingDrawRing(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0), s_BMagicNotingRadius), FIXED_MUL(rcos(0), s_BMagicNotingRadius), 0);
     for (i = 1; i <= 32; i++) {
-        if (i < SELF(PartyMember)->unk_09) {
+        if (i < SELF(PartyMember)->arg.count) {
             prim = GFX_CURSOR(LINE_F2);
             SetLineF2(prim);
             if (SELF(PartyMember)->header.step == 2) {
@@ -270,8 +270,8 @@ MATCH static void BMagic_NotingStarUpdate(void) {
 MATCH static void BMagic_NotingStarGrow(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x28) {
         g_BattleEffectBattler->param.tick = BMAGIC_NOTING_STAGE_STAR;
         SELF(PartyMember)->header.step += 1;
@@ -304,8 +304,8 @@ MATCH static void BMagic_NotingDrawStar(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     for (i = 0; i < 5; i++) {
-        if (i * 8 < SELF(PartyMember)->unk_09) {
-            left   = SELF(PartyMember)->unk_09 - i * 8;
+        if (i * 8 < SELF(PartyMember)->arg.count) {
+            left   = SELF(PartyMember)->arg.count - i * 8;
             length = 8;
             if (left < 8) {
                 length = left;
@@ -345,8 +345,8 @@ MATCH static void BMagic_NotingWallUpdate(void) {
 MATCH static void BMagic_NotingWallRise(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x31) {
         g_BattleEffectBattler->param.tick = BMAGIC_NOTING_STAGE_WALL;
         SELF(PartyMember)->header.step += 1;
@@ -385,17 +385,17 @@ MATCH static void BMagic_NotingDrawWall(void) {
     s32      y;
     s32      tpage;
 
-    if (SELF(PartyMember)->unk_09 < 16) {
-        g_ScratchPad.cells.words[2] = SELF(PartyMember)->unk_09 * 32;
+    if (SELF(PartyMember)->arg.count < 16) {
+        g_ScratchPad.cells.words[2] = SELF(PartyMember)->arg.count * 32;
     } else {
         g_ScratchPad.cells.words[2] = 0x200;
     }
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(0), 304), FIXED_MUL(rsin(0), 304), SELF(PartyMember)->timer * 8 - g_ScratchPad.cells.words[2]);
     setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(0), 304), FIXED_MUL(rsin(0), 304), 0);
     for (i = 1; i <= 32; i++) {
-        if (i < SELF(PartyMember)->unk_09) {
-            if (SELF(PartyMember)->unk_09 - i < 16) {
-                g_ScratchPad.cells.words[2] = (SELF(PartyMember)->unk_09 - i) * 32;
+        if (i < SELF(PartyMember)->arg.count) {
+            if (SELF(PartyMember)->arg.count - i < 16) {
+                g_ScratchPad.cells.words[2] = (SELF(PartyMember)->arg.count - i) * 32;
             } else {
                 g_ScratchPad.cells.words[2] = RANDOM_MASK(0x3F) + 0x200;
                 if (i == 32) {
@@ -456,7 +456,7 @@ MATCH static void BMagic_NotingActorPlace(void) {
     if (SELF(PartyMember)->param.tick == 2) {
         SELF(PartyMember)->pos.z.fixed += 0x01800000;
     }
-    if (SELF(PartyMember)->unk_04 != 0) {
+    if (SELF(PartyMember)->pick.work != 0) {
         SELF(PartyMember)->pos.z.fixed += 0x02000000;
     }
     SELF(PartyMember)->unk_25 = 0x1D;
@@ -464,18 +464,18 @@ MATCH static void BMagic_NotingActorPlace(void) {
     SELF(PartyMember)->unk_27 = 0xA0;
     SELF(PartyMember)->unk_28 = 0;
     SELF(PartyMember)->header.flags |= 0x20;
-    tint                      = -0x40;
-    SELF(PartyMember)->unk_5D = tint;
-    SELF(PartyMember)->unk_5E = tint;
-    SELF(PartyMember)->unk_5F = tint;
-    SELF(PartyMember)->unk_5C = 1;
-    SELF(PartyMember)->unk_2A = SELF(PartyMember)->unk_04;
-    SELF(PartyMember)->unk_29 = 4;
-    SELF(PartyMember)->unk_24 = 4;
-    task                      = SELF(PartyMember);
-    task->unk_2B              = 1;
-    task->unk_2C.value        = 0;
-    SELF(PartyMember)->unk_09 = 0;
+    tint                         = -0x40;
+    SELF(PartyMember)->unk_5D    = tint;
+    SELF(PartyMember)->unk_5E    = tint;
+    SELF(PartyMember)->unk_5F    = tint;
+    SELF(PartyMember)->unk_5C    = 1;
+    SELF(PartyMember)->unk_2A    = SELF(PartyMember)->pick.work;
+    SELF(PartyMember)->unk_29    = 4;
+    SELF(PartyMember)->unk_24    = 4;
+    task                         = SELF(PartyMember);
+    task->unk_2B                 = 1;
+    task->unk_2C.value           = 0;
+    SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.step += 1;
     if (SELF(PartyMember)->param.tick == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
@@ -488,8 +488,8 @@ MATCH static void BMagic_NotingActorPlay(void) {
     u8 value;
 
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        value                     = SELF(PartyMember)->unk_09 + 1;
-        SELF(PartyMember)->unk_09 = value;
+        value                        = SELF(PartyMember)->arg.count + 1;
+        SELF(PartyMember)->arg.count = value;
         if ((value & BYTE_MASK) >= 3U) {
             g_BattleEffectBattler->param.tick += 1;
             Effect_Reset();
@@ -499,7 +499,7 @@ MATCH static void BMagic_NotingActorPlay(void) {
         Script_Select(SELF(PartyMember)->param.tick);
         Area_AddGridActor();
         if (SELF(PartyMember)->param.tick == 0) {
-            if (SELF(PartyMember)->unk_09 == 1) {
+            if (SELF(PartyMember)->arg.count == 1) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x04));
                 return;
             }

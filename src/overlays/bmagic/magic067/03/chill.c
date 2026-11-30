@@ -25,7 +25,7 @@ MATCH static void BMagic_ChillStart(void) {
     u32              i;
 
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0x18;
+    SELF(PartyMember)->arg.count  = 0x18;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 0x13) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -77,7 +77,7 @@ MATCH static void BMagic_ChillStart(void) {
 MATCH static void BMagic_ChillWaitChildren(void) {
     if (SELF(PartyMember)->param.phase == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
-        SELF(PartyMember)->unk_09 = 0x1E;
+        SELF(PartyMember)->arg.count = 0x1E;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -89,8 +89,8 @@ MATCH static void BMagic_ChillSpawnMarks(void) {
     u8 battler;
     u8 i;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         if (g_Battle.target_selector & 0x40) {
             for (i = 0; i < 8; i++) {
@@ -156,11 +156,11 @@ MATCH static void BMagic_ChillRayStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->work[1];
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-    work                      = SELF(PartyMember);
-    work->param.tick          = 0x34;
-    work->work[2]             = 0x2FFF;
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 0x10;
+    work                         = SELF(PartyMember);
+    work->param.tick             = 0x34;
+    work->work[2]                = 0x2FFF;
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = 0x10;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -170,13 +170,13 @@ MATCH static void BMagic_ChillRayGrow(void) {
     u8  count_next;
 
     count = SELF(PartyMember)->param.phase + 1;
-    count += SELF(PartyMember)->unk_09 >> 6;
+    count += SELF(PartyMember)->arg.count >> 6;
     SELF(PartyMember)->param.phase = count;
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->timer += 1;
     }
-    count_next                = SELF(PartyMember)->unk_09 + 2;
-    SELF(PartyMember)->unk_09 = count_next;
+    count_next                   = SELF(PartyMember)->arg.count + 2;
+    SELF(PartyMember)->arg.count = count_next;
     if ((count_next & BYTE_MASK) == 0xC0) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -187,13 +187,13 @@ MATCH static void func_801EF4F4(void) {
     u8  count_next;
 
     count = SELF(PartyMember)->param.phase + 1;
-    count += SELF(PartyMember)->unk_09 >> 6;
+    count += SELF(PartyMember)->arg.count >> 6;
     SELF(PartyMember)->param.phase = count;
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->timer -= 1;
     }
-    count_next                = SELF(PartyMember)->unk_09 - 2;
-    SELF(PartyMember)->unk_09 = count_next;
+    count_next                   = SELF(PartyMember)->arg.count - 2;
+    SELF(PartyMember)->arg.count = count_next;
     if ((count_next & BYTE_MASK) == 0x60) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -213,7 +213,7 @@ MATCH static void func_801EF79C(void) {
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
     g_ScratchPad.cells.halves[1] = 128;
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count;
     g_ScratchPad.cells.halves[2] = 512;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.tick & 0x3F) << 6;
@@ -238,7 +238,7 @@ MATCH static void func_801EF79C(void) {
         setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
                   FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
         if (SELF(PartyMember)->header.step == 3) {
-            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->unk_09 - 48) / 3 * 8;
+            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->arg.count - 48) / 3 * 8;
         }
         GFX_SET_RGB_ALL(prim, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
         if (i < 16) {
@@ -296,8 +296,8 @@ MATCH static void BMagic_ChillFlashDraw(void) {
     } else {
         setXY4(prim, 319, 0, 0, 0, 319, 239, 0, 239);
     }
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 8;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 8;
     setRGB0(prim, prim->r3 = g_ScratchPad.cells.halves[0], prim->g3 = g_ScratchPad.cells.halves[0], prim->b3 = g_ScratchPad.cells.halves[0]);
     setRGB1(prim, prim->r2 = g_ScratchPad.cells.halves[1], prim->g2 = g_ScratchPad.cells.halves[1], prim->b2 = g_ScratchPad.cells.halves[1]);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
@@ -323,7 +323,7 @@ MATCH static void func_801F038C(void) {
 /* func_801F03EC */
 MATCH static void BMagic_ChillEnemyStart(void) {
     SELF(PartyMember)->param.phase = 0;
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     Script_Select(3);
     SELF(PartyMember)->header.step++;
 }

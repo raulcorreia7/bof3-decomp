@@ -3,7 +3,7 @@
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
-MATCH s32 Area_RunMode(void) {
+MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -24,11 +24,11 @@ MATCH void func_801F2C48(void) {
 }
 
 /* func_801F2CB4 */
-MATCH void Area_DrawScreenTintOp(void) {
+MATCH static void Area_DrawScreenTintOp(void) {
     Area_DrawScreenTint();
 }
 
-MATCH void func_801F2CD4(void) {
+MATCH static void func_801F2CD4(void) {
     s8 value;
     u8 value2;
 
@@ -49,7 +49,7 @@ MATCH void func_801F2CD4(void) {
     Area_DrawScreenTint();
 }
 
-MATCH void func_801F2DAC(void) {
+MATCH static void func_801F2DAC(void) {
     u8* state;
 
     state  = &g_ScenarioState.step;
@@ -65,13 +65,15 @@ MATCH void Area_DrawScreenTint(void) {
 
 #include "overlays/area/shared/Actor_PlaceAtFocus.h"
 
+static void func_801F3140(s8 span);
+
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2EFC */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
-MATCH void func_801F2F40(void) {
+MATCH static void func_801F2F40(void) {
     if (g_AreaCameraOffsetZ < 0x880) {
         g_PartyActors[0].unk_78 = 1;
         g_ScriptVars[0]         = 10;
@@ -82,7 +84,7 @@ MATCH void func_801F2F40(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F2FC4(void) {
+MATCH static void func_801F2FC4(void) {
     if (g_AreaCameraOffsetZ < 0x680) {
         *g_ScriptVars = 0xF;
         SND_SEPlay(0U);
@@ -95,7 +97,7 @@ MATCH void func_801F2FC4(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F3068(void) {
+MATCH static void func_801F3068(void) {
     if (g_AreaCameraOffsetZ == 0) {
         *g_ScriptVars = 0x14;
         SND_SEPlay(1);
@@ -108,13 +110,13 @@ MATCH void func_801F3068(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F3108(void) {
+MATCH static void func_801F3108(void) {
     func_801F3140(-1);
     g_ScriptState->cursor = (g_ScriptState->cursor - 2);
 }
 
 /* Every fourth frame, two spawned actors of type 0x37 one unit either side of the scroll target. */
-MATCH void func_801F3140(s8 span) {
+MATCH static void func_801F3140(s8 span) {
     u8  slot;
     u8  i;
     s32 y;
@@ -175,7 +177,7 @@ MATCH void func_801F32D4(void) {
 }
 
 /* Runs the lift scene: shifts the area by 20 units, then changes area. */
-MATCH void Area_SceneRunEvent(void) {
+MATCH static void Area_SceneRunEvent(void) {
     s8* step;
     u16 height;
 
@@ -244,7 +246,7 @@ MATCH void Area_SceneRunEvent(void) {
     }
 }
 
-MATCH void func_801F36CC(void) {
+MATCH static void func_801F36CC(void) {
     s32 y;
     s32 x;
 

@@ -1,12 +1,17 @@
 /* The map cell and placement tests. */
 #include "engine/game/00/game_00.h"
 
+static s32 func_801C3B78(s32 pos_x, s32 pos_y, s32 wanted_code, s32 mask_cells);
+static u8  func_801C3A18(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells);
+static s32 func_801C4040(s32 pos_x, s32 pos_y, s16 probe_range);
+static s32 func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range);
+
 /* func_801C39D8 */
 MATCH u8 Game_TestMapCells(s32 pos_x, s32 pos_y, s32 flag, s32 wanted_code, u8 mask_cells) {
     GAME_TEST_MAP_CELLS(func_801C3B78, func_801C3A18, pos_x, pos_y, flag, wanted_code, mask_cells);
 }
 
-MATCH u8 func_801C3A18(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
+MATCH static u8 func_801C3A18(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
     u8  cells[4];
     s16 x;
     s16 y;
@@ -38,7 +43,7 @@ MATCH u8 func_801C3A18(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
     return 0;
 }
 
-MATCH s32 func_801C3B78(s32 pos_x, s32 pos_y, s32 wanted_code, s32 mask_cells) {
+MATCH static s32 func_801C3B78(s32 pos_x, s32 pos_y, s32 wanted_code, s32 mask_cells) {
     u8  cells[4];
     u8* cell;
     u8  single;
@@ -147,7 +152,7 @@ MATCH s32 Game_TestPlacement(s32 pos_x, s32 pos_y, s32 probe_flag, s16 probe_ran
     return func_801C41D0(pos_x, pos_y, probe_range) & BYTE_MASK;
 }
 
-MATCH bool func_801C3E80(s32 pos_x, s32 pos_y, s32 probe_flag) {
+MATCH static bool func_801C3E80(s32 pos_x, s32 pos_y, s32 probe_flag) {
     s32 i;
 
     i = 0;
@@ -178,7 +183,7 @@ MATCH bool func_801C3E80(s32 pos_x, s32 pos_y, s32 probe_flag) {
     return (Area_CellTestCorners(pos_x, pos_y, probe_flag, 0xA2, 0) & BYTE_MASK) == 0;
 }
 
-MATCH s32 func_801C4040(s32 pos_x, s32 pos_y, s16 probe_range) {
+MATCH static s32 func_801C4040(s32 pos_x, s32 pos_y, s16 probe_range) {
     s32 dist;
     s32 found;
     u16 saved;
@@ -222,7 +227,7 @@ MATCH s32 func_801C4040(s32 pos_x, s32 pos_y, s16 probe_range) {
 
 #define BLOCKED(px, py, dir) (Area_HeightReadStep((px), (py), (dir)) >= 0x41 && ((u8*)&g_ScratchPad)[0])
 
-MATCH s32 func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range) {
+MATCH static s32 func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range) {
     Coord a;
     Coord b;
 

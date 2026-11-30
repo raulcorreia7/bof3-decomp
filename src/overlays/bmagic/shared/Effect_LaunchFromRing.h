@@ -7,7 +7,7 @@ MATCH static void Effect_LaunchFromRing(void) {
     u8           angle;
     s32          dy;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         angle_cell                     = &D_1F800004;
         angle                          = SELF(PartyMember)->param.tick & 0x1F;
         *angle_cell                    = angle << 7;
@@ -19,7 +19,7 @@ MATCH static void Effect_LaunchFromRing(void) {
         work->pos.z.fixed              = battler->pos.z.fixed;
         work->work[2]                  = 0x40;
         work->work[5]                  = -4;
-        work->unk_09                   = 0;
+        work->arg.count                = 0;
         SELF(PartyMember)->timer       = 0xC;
         SELF(PartyMember)->work[0]     = 1;
         SELF(PartyMember)->work[1]     = 0;

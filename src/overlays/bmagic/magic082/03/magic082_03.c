@@ -14,9 +14,9 @@ MATCH static void BMagic_SteroidsStart(void) {
     actor                     = g_Battle.selected_actor;
     SELF(PartyMember)->facing = actor->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &actor->pos);
-    SELF(PartyMember)->unk_04     = BMagic_SteroidsPickVariant();
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 16;
+    SELF(PartyMember)->pick.variant = BMagic_SteroidsPickVariant();
+    SELF(PartyMember)->param.tick   = 0;
+    SELF(PartyMember)->arg.count    = 16;
     SELF(PartyMember)->header.mode += 1;
     slot = Battle_AllocEffect(1, 5);
     {
@@ -25,7 +25,7 @@ MATCH static void BMagic_SteroidsStart(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].target.party = work;
-        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04;
+        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant;
         g_BattleEffects[slot].arg.unk_09   = 0;
     }
     {
@@ -44,10 +44,10 @@ MATCH static void BMagic_SteroidsStart(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].target.party = work;
-        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04;
+        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant;
         g_BattleEffects[slot].unk_0B       = i * 8;
         g_BattleEffects[slot].arg.unk_09   = i * 8 + 1;
-        g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->unk_09;
+        g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->arg.count;
         SELF(PartyMember)->param.tick += 1;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);

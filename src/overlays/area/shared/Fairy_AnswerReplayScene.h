@@ -1,7 +1,7 @@
 #include "menu/gameui.h"
 
 /* func_801F389C, func_801F2C48 */
-MATCH void Fairy_AnswerReplayScene(void) {
+MATCH static void Fairy_AnswerReplayScene(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0]      = 0x28;

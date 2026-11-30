@@ -16,13 +16,13 @@ MATCH static void BMagic_MolassesStart(void) {
     u16*         src;
     u16*         dest;
 
-    actor                          = g_Battle.selected_actor;
-    SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
-    SELF(PartyMember)->unk_04      = func_801EF34C();
-    SELF(PartyMember)->param.tick  = 0;
-    SELF(PartyMember)->unk_09      = 16;
+    actor                           = g_Battle.selected_actor;
+    SELF(PartyMember)->pos.x.fixed  = actor->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed  = actor->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed  = actor->pos.z.fixed;
+    SELF(PartyMember)->pick.variant = func_801EF34C();
+    SELF(PartyMember)->param.tick   = 0;
+    SELF(PartyMember)->arg.count    = 16;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 32);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -36,8 +36,8 @@ MATCH static void BMagic_MolassesStart(void) {
     slot                               = Battle_AllocEffect(1, 32);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
-    g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04;
-    g_BattleEffects[slot].arg.unk_09   = SELF(PartyMember)->unk_09;
+    g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant;
+    g_BattleEffects[slot].arg.unk_09   = SELF(PartyMember)->arg.count;
     g_BattleEffects[slot].unk_0A       = 16;
     g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
@@ -56,14 +56,14 @@ MATCH static void BMagic_MolassesTintOn(void) {
     PartyMember* battler;
     u8           value;
 
-    battler                   = g_Battle.selected_actor;
-    value                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = value;
+    battler                      = g_Battle.selected_actor;
+    value                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = value;
     if (!(value & BYTE_MASK)) {
         battler->unk_5C = 1;
         GFX_PaletteFreeFadeTarget(battler);
-        SELF(PartyMember)->timer  = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
-        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->timer     = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -73,8 +73,8 @@ MATCH static void func_801EEFA0(void) {
 
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
     }
@@ -105,10 +105,10 @@ MATCH static void BMagic_MolassesApply(void) {
     if (SELF(PartyMember)->param.tick != 0) {
         return;
     }
-    if (Battle_CanTarget(D_800B6BF0[SELF(PartyMember)->unk_04], g_Battle.target_selector) & BYTE_MASK) {
+    if (Battle_CanTarget(D_800B6BF0[SELF(PartyMember)->pick.variant], g_Battle.target_selector) & BYTE_MASK) {
         slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
-        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04 + 4;
+        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant + 4;
         g_BattleEffects[slot].arg.unk_09   = 1;
         g_BattleEffects[slot].unk_0A       = 0;
         SELF(PartyMember)->param.tick++;
@@ -184,7 +184,7 @@ MATCH static void BMagic_MolassesDrawFan(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->unk_09 * 12;
+    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->arg.count * 12;
     g_ScratchPad.cells.halves[0] = 240;
     g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
@@ -237,9 +237,9 @@ MATCH static void func_801EFA2C(void) {
 MATCH static void func_801EFA94(void) {
     PartyMember* work;
 
-    work         = SELF(PartyMember);
-    work->unk_09 = work->unk_09 - 2;
-    if (SELF(PartyMember)->unk_09 == 0) {
+    work            = SELF(PartyMember);
+    work->arg.count = work->arg.count - 2;
+    if (SELF(PartyMember)->arg.count == 0) {
         Effect_Reset();
     }
 }
@@ -268,13 +268,13 @@ MATCH static void BMagic_MolassesDrawWave(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[4] = SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[4] = SELF(PartyMember)->arg.count;
     for (band = 0; band < 6; band++) {
         g_ScratchPad.cells.halves[0] = band << 5;
         g_ScratchPad.cells.halves[1] = (band + 1) << 5;
-        g_ScratchPad.cells.halves[5] = D_801EFFE0[SELF(PartyMember)->unk_04][band][0] * (SELF(PartyMember)->unk_09 >> 1);
-        g_ScratchPad.cells.halves[6] = D_801EFFE0[SELF(PartyMember)->unk_04][band][1] * (SELF(PartyMember)->unk_09 >> 1);
-        g_ScratchPad.cells.halves[7] = D_801EFFE0[SELF(PartyMember)->unk_04][band][2] * (SELF(PartyMember)->unk_09 >> 1);
+        g_ScratchPad.cells.halves[5] = D_801EFFE0[SELF(PartyMember)->pick.variant][band][0] * (SELF(PartyMember)->arg.count >> 1);
+        g_ScratchPad.cells.halves[6] = D_801EFFE0[SELF(PartyMember)->pick.variant][band][1] * (SELF(PartyMember)->arg.count >> 1);
+        g_ScratchPad.cells.halves[7] = D_801EFFE0[SELF(PartyMember)->pick.variant][band][2] * (SELF(PartyMember)->arg.count >> 1);
         g_ScratchPad.cells.halves[3] = (D_801F003C[band] & 0xF) << 8;
         g_ScratchPadVectors[1].vx    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[1].vy    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);

@@ -16,9 +16,9 @@ MATCH void Effect_ShakeScreen(void) {
         PartyMember* work;
         u8           old;
 
-        work         = SELF(PartyMember);
-        old          = work->unk_09;
-        work->unk_09 = old + 255;
+        work            = SELF(PartyMember);
+        old             = work->arg.count;
+        work->arg.count = old + 255;
         if (old == 0) {
             Effect_Reset();
         }

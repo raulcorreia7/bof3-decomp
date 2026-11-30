@@ -54,8 +54,8 @@ MATCH static void func_801EEEE8(void) {
     PartyMember* work;
     u8           count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         actor                     = g_Battle.selected_actor;
         SELF(PartyMember)->facing = actor->facing;
@@ -67,8 +67,8 @@ MATCH static void func_801EEEE8(void) {
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->work[1];
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF424[SELF(PartyMember)->param.tick].z;
         Battle_ProjectRange();
-        SELF(PartyMember)->unk_09 = 0;
-        SELF(PartyMember)->timer  = 0;
+        SELF(PartyMember)->arg.count = 0;
+        SELF(PartyMember)->timer     = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }

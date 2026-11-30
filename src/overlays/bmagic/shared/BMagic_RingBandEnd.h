@@ -5,8 +5,8 @@ MATCH static void BMagic_RingBandEnd(void) {
 
     SELF(PartyMember)->param.tick += 1;
     SELF(PartyMember)->timer -= 3;
-    count                     = SELF(PartyMember)->unk_09 - 2;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 2;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();

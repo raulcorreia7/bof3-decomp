@@ -204,7 +204,7 @@ MATCH static void func_800C1F28(void) {
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     ACTOR_SET_MODE(3);
     SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->unk_03      = 0;
+    SELF(PartyMember)->sub.step    = 0;
 }
 
 /* func_800C1FF8 */

@@ -38,18 +38,6 @@ ASSERT_SIZE(AreaRingEffect, 0x18);
 
 void func_801F2DB4(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
 
-void Area_DrawRingQuads(AreaRingEffect* ring);
-
-void func_801F31F4(s16 scale);
-
-/* func_801F32C4 */
-void Area_AllocRing(void);
-
-u8 func_801F330C(void);
-
-/* func_801F3298 */
-void Area_ClearEffectRows(void);
-
 extern s16 D_801492DC;
 
 #endif

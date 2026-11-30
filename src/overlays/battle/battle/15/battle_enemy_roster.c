@@ -179,7 +179,7 @@ MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 m
             dest->unk_54 = source_record->unk_54;
             dest->unk_58 = source_record->unk_58;
             dest->unk_5A = source_record->unk_5A;
-            dest->unk_07 |= 0x20;
+            dest->fade.work |= 0x20;
             break;
         case 1:
             WorldPos_Copy(&dest->pos, &source_record->pos);
@@ -352,8 +352,8 @@ MATCH void Actor_Clear(void) {
     SELF(PartyMember)->header.flags = 0;
     SELF(PartyMember)->header.mode  = 0;
     SELF(PartyMember)->header.step  = 0;
-    SELF(PartyMember)->unk_03       = 0;
-    SELF(PartyMember)->unk_04       = 0;
+    SELF(PartyMember)->sub.step     = 0;
+    SELF(PartyMember)->pick.work    = 0;
 }
 
 /* @tests a specific bit in the bitmask array at D_80144F60.
