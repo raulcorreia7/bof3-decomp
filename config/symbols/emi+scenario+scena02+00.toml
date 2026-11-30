@@ -46,7 +46,10 @@ Scene_BalioSunderPart1Run = { addr = 0x801FA548, type = "func", source = "scene 
 Scene_BalioSunderPart2Run = { addr = 0x801FAA68, type = "func", source = "scene mode 18 of the state_04 table, in the balio_sunder unit" }
 Scene_BalioSunderPart3Run = { addr = 0x801FAC54, type = "func", source = "scene mode 19 of the state_04 table, in the balio_sunder unit" }
 Scene_ModeIdle_801FB0E8 = { addr = 0x801FB0E8, type = "func", source = "scene mode 20 of the state_04 table, in the balio_sunder unit" }
+Scene_CedarWoodsBunyanPart1Run = { addr = 0x801FB0F0, type = "func", source = "First state routine of the Cedar Woods Bunyan scene (state 21, ident scenario_offset_files.tsv 44F0): plays BGM 15, then scene step by script variable." }
 Scene_ModeIdle_801FB2F8 = { addr = 0x801FB2F8, type = "func", source = "scene mode 22 of the state_04 table, in the 44F0 unit" }
+Scene_CedarWoodsBunyanPart2Run = { addr = 0x801FB300, type = "func", source = "Pays 50 zenny and sets scene flag 0x23 in the Cedar Woods Bunyan scene (44F0)." }
+Scene_CedarWoodsBunyanPart3Run = { addr = 0x801FB36C, type = "func", source = "Last state routine of the Cedar Woods Bunyan scene (44F0): message 101 then the party-order cases." }
 Scene_TestPartyNearY = { addr = 0x801FBF94, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
 Scene_TestPartyBehindX = { addr = 0x801FC044, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
 Scene_TestPartyNearY_801FC25C = { addr = 0x801FC25C, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }

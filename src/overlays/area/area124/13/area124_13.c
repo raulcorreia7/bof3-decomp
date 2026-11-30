@@ -5,7 +5,8 @@
 
 #include "overlays/area/shared/Area_SpawnWeightedActor.h"
 
-MATCH static void func_801F2D2C(void) {
+/* func_801F2D2C */
+MATCH static void Area_BattlefieldSpawnWeightedActor(void) {
     Area_SpawnWeightedActor();
 }
 

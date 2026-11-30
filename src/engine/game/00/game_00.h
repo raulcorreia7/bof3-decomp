@@ -575,15 +575,15 @@ void    Actor_DebrisDriftStart(void);
 void    Actor_DebrisDriftMove(void);
 void    Actor_DebrisEnd(void);
 /* func_8019EB38 */
-void    Actor_FacingScanStart(void);
+void    Actor_FacingCheckStart(void);
 /* func_8019EC20 */
-void    Actor_FacingScanMove(void);
+void    Actor_FacingCheckMove(void);
 /* func_8019ED40 */
-void    Actor_FacingScanHitRun(void);
+void    Actor_FacingCheckHitRun(void);
 /* func_8019EE10 */
 void    Actor_CopyLeaderSprite(void);
 /* func_8019EEE4 */
-u8      Actor_FacingScanTestHit(void);
+u8      Actor_FacingCheckHit(void);
 void    Actor_ValuePopupStart(void);
 void    Actor_ValuePopupHold(void);
 void    Actor_ValuePopupFall(void);

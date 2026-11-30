@@ -11,7 +11,8 @@ MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
 }
 
-MATCH static void func_800C1848(void) {
+/* func_800C1848 */
+MATCH static void Boss_GarrInitEnemyScript(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;

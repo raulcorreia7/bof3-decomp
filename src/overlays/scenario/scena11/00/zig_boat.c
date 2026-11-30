@@ -58,7 +58,7 @@ MATCH static void Scene_ZigBoatPart1Run(void) {
             g_ScriptVars[2]          = 0;
             g_AreaCameraOffsetY      = 0;
             g_ScenarioState.step     = 5;
-            Game_RequestAreaChange(AREA_ID_UNUSED_156, 0x190000, 0x190000, AREA_ENTRY_MAP_LOADING);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT_ARRIVAL, 0x190000, 0x190000, AREA_ENTRY_MAP_LOADING);
             g_GamePrevSelection = 0x92;
             break;
         }

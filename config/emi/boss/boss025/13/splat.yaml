@@ -12,9 +12,9 @@ segments:
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, bin, g_EmiOverlayHeader]
-      - [0x4, .rodata, boss025_13]
-      - [0x4C, .rodata, D_800C184C]
-      - [0x50, c, boss025_13]
+      - [0x4, .rodata, beyd_training_fights]
+      - [0x4C, .rodata, g_BossBeydTurnCounterFormat]
+      - [0x50, c, beyd_training_fights]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
@@ -22,19 +22,19 @@ segments:
     vram: 0x800C3174
     align: 4
     subsegments:
-      - [0x1974, bin, D_800C3174]
+      - [0x1974, bin, g_BossBeydEnemyScript]
       - [0x1980, bin, D_800C3180]
-      - [0x198C, bin, D_800C318C]
+      - [0x198C, bin, g_BossBeydEnemyActions]
       - [0x1994, bin, D_800C3194]
       - [0x199C, bin, g_BossModeHandlers]
       - [0x19CC, bin, g_BossStepHandlers]
-      - [0x19E4, bin, g_BossEnemyScriptModeHandlers]
+      - [0x19E4, bin, g_BossBeydEnemyScriptModeHandlers]
       - [0x19F0, bin, g_BossModeEnemy2Handlers]
       - [0x1A20, bin, g_BossEnemy2StepHandlers]
       - [0x1A38, bin, g_BossEnemyScriptEnemy2ModeHandlers]
       - [0x1A44, bin, g_BossEnemy3ModeHandlers]
       - [0x1A74, bin, g_BossEnemy3StepHandlers]
-      - [0x1A7C, bin, D_800C327C]
+      - [0x1A7C, bin, g_BossBeydStepHandlers]
       - [0x1A94, bin, g_BossEnemyScriptEnemy3ModeHandlers]
       - [0x1AA0, bin, g_BossEnemy4ModeHandlers]
       - [0x1AA8, bin, D_800C32A8]

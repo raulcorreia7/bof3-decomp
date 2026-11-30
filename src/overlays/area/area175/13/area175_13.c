@@ -6,7 +6,8 @@ MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F45EC, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C5C(void) {
+/* func_801F2C5C */
+MATCH void Area_FairyVillageDolphinInitSpins(void) {
     u8* spin;
     s32 i;
 

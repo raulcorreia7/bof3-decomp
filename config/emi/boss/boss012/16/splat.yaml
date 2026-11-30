@@ -12,7 +12,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_EmiOverlayHeader]
-      - [0x4, c, boss012_16]
+      - [0x4, c, balio_sunder]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
@@ -20,11 +20,11 @@ segments:
     vram: 0x800C1E14
     align: 4
     subsegments:
-      - [0x614, bin, D_800C1E14]
-      - [0x620, bin, D_800C1E20]
-      - [0x664, bin, D_800C1E64]
+      - [0x614, bin, g_BossBalioSunderEnemyScript]
+      - [0x620, bin, g_BossBalioSunderEnemyActions]
+      - [0x664, bin, g_BossBalioSunderPaletteAnimation]
       - [0x674, bin, g_BossModeHandlers]
       - [0x6A4, bin, g_BossStepHandlers]
-      - [0x6BC, bin, D_800C1EBC]
+      - [0x6BC, bin, g_BossBalioSunderDeathStepHandlers]
       - [0x6CC, bin, g_BossEnemyScriptModeHandlers]
   - [0x6D8]

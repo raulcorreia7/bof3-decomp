@@ -62,7 +62,7 @@ Scene_Mode2Run = { addr = 0x801FB168, type = "func", source = "state 2 steps 0..
 Scene_Mode3Run = { addr = 0x801FB270, type = "func", source = "state 3 steps 0..0x12" }
 Scene_DaunaMineWorkerPart1Run = { addr = 0x801FB8A0, type = "func", source = "scene mode 4 of the state_04 table, in the dauna_mine_worker unit" }
 Scene_DaunaMineWorkerPart2Run = { addr = 0x801FBA70, type = "func", source = "scene mode 5 of the state_04 table, in the dauna_mine_worker unit" }
-Scene_Mode6Run = { addr = 0x801FBCA4, type = "func", source = "state 6 steps 0..8: music decrescendo then effects" }
+Scene_OgreRoadRun = { addr = 0x801FBCA4, type = "func", source = "state 6 steps 0..8: music decrescendo then effects" }
 Scene_Mode7Run = { addr = 0x801FC21C, type = "func", source = "state 7 steps 0,1,10..15 between mode 6 and 8, set by the trigger at state 7" }
 Scene_Mode8Run = { addr = 0x801FC45C, type = "func", source = "state 8 steps 0..0x1B: area change then scene" }
 Scene_SpawnTwoPartyActors = { addr = 0x801FD07C, type = "func", source = "claims two field actors, spawns the party record into each with its script" }

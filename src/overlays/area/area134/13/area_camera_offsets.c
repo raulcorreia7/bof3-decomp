@@ -123,11 +123,13 @@ MATCH static void Area_SpawnType1AtMember2(void) {
     AREA_CLAIM_MEMBER_SLOT(2, 1);
 }
 
-MATCH static void func_801F54EC(void) {
+/* func_801F54EC */
+MATCH static void Area_BlackShipAmmoniteSpawnActorAtFocus(void) {
     Area_SpawnActorAtFocus();
 }
 
-MATCH static void func_801F557C(void) {
+/* func_801F557C */
+MATCH static void Area_BlackShipAmmoniteSpawnSecondActorAtFocus(void) {
     Area_SpawnActorAtFocus();
 }
 
