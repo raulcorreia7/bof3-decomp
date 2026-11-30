@@ -71,7 +71,8 @@ extern u16 D_80145A54[];
 
 /* func_801F4608 */
 void Area_TidalCavesWalkLeaderByPad(s32 input);
-void func_801F5BB0(s32 actor);
+/* func_801F5BB0 */
+void Area_DrawRisingGroundQuad(s32 actor);
 
 void func_801F656C(void);
 s32  func_801F66D0(s16 cell_x, s16 cell_y);
