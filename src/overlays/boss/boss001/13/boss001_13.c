@@ -3,7 +3,7 @@
 
 /* func_800C1820 */
 MATCH void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(D_800C21BC, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 /* func_800C1864 */

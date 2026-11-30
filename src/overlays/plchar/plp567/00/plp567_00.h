@@ -17,15 +17,20 @@
 
 /* The field work row this overlay moves, at scratchpad 0x1F800044. */
 extern Callback D_801D078C[];
-extern Callback D_801D0798[];
-extern Callback D_801D07A4[];
-extern Callback D_801D07B0[];
+/* D_801D0798 */
+extern Callback g_PlCharLinkSlotModeStepRoutines[];
+/* D_801D07A4 */
+extern Callback g_PlCharPecoRouteModeStepRoutines[];
+/* D_801D07B0 */
+extern Callback g_PlCharPersonalActionModeStepRoutines[];
 /* D_801D07B8 */
 extern Callback g_PlCharPersonalActionSubModeRoutines[];
 /* D_801D07CC */
 extern Callback g_PlCharFacingTurnSubModeRoutines[];
-extern Callback D_801D07D8[];
-extern Callback D_801D07E4[];
+/* D_801D07D8 */
+extern Callback g_PlCharRyuAdultRouteModeStepRoutines[];
+/* D_801D07E4 */
+extern Callback g_PlCharWalkProbeModeStepRoutines[];
 /* D_801D07F0 */
 extern Callback g_PlCharRouteModeRoutines[];
 /* D_801D07FC */
@@ -36,6 +41,7 @@ s32        PlChar_ProbeCellSpawnLinked(s16 x, s16 y);
 extern s32 func_801CF7A0(void);
 
 /* func_801CF944 */
-extern void PlChar_ProbeFacingClearance(void);
+extern void     PlChar_ProbeFacingClearance(void);
+extern Callback g_PlCharMomoRouteModeStepRoutines[];
 
 #endif

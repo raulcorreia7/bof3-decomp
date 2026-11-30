@@ -24,5 +24,11 @@ PlChar_ClaimLinkSlot = { addr = 0x801CFD40, type = "func", source = "When script
 PlChar_PollScriptRequest = { addr = 0x801CFE4C, type = "func", source = "With option_flags set, requests the script of direction once Script_AnimStepOnce reports ready and clears the flags; otherwise, when ready and the actor slot in param.actor_slot is free, clears the marker at byte 0x2B and the panel mode byte." }
 PlChar_RunCharacterRouteMode = { addr = 0x801CFF20, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunGarrRouteMode, PlChar_RunMomoRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801CFF64, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkProbeMode, PlChar_RunGarrFieldTaskMode, PlChar_RunLinkSlotMode" }
+g_PlCharRyuRouteModeStepRoutines = { addr = 0x801CFFA8, source = "table of PlChar_RunRyuRouteMode: the routine its step byte selects" }
+g_PlCharWalkProbeModeStepRoutines = { addr = 0x801CFFB4, source = "table of PlChar_RunWalkProbeMode: the routine its step byte selects" }
+g_PlCharGarrRouteModeStepRoutines = { addr = 0x801CFFC0, source = "table of PlChar_RunGarrRouteMode: the routine its step byte selects" }
+g_PlCharGarrFieldTaskModeStepRoutines = { addr = 0x801CFFCC, source = "table of PlChar_RunGarrFieldTaskMode: the routine its step byte selects" }
+g_PlCharMomoRouteModeStepRoutines = { addr = 0x801CFFD4, source = "table of PlChar_RunMomoRouteMode: the routine its step byte selects" }
+g_PlCharLinkSlotModeStepRoutines = { addr = 0x801CFFE0, source = "table of PlChar_RunLinkSlotMode: the routine its step byte selects" }
 g_PlCharRouteModeRoutines = { addr = 0x801CFFEC, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeRoutines = { addr = 0x801CFFF8, source = "table of PlChar_RunCharacterMode" }

@@ -14,5 +14,5 @@ Boss_ChooseBattleEnding = { addr = 0x800C1A48, type = "func", source = "Chooses 
 Boss_EndBattle = { addr = 0x800C1ABC, type = "func", source = "Ends the boss battle of boss022 (g_BattleEndHook): runs Battle_ShowActorEntry(0), takes the actor func_800AC754(0) returns, finds scene record 0xAA, clears work bytes 0x2A and 0x48 and selects script 6." }
 g_BossModeRoutines = { addr = 0x800C1B2C, source = "table of Boss_RunMode" }
 g_BossStepRoutines = { addr = 0x800C1B5C, source = "table of Boss_RunStep" }
-g_BossEnemyScriptRoutines = { addr = 0x800C1B74, source = "table of Boss_EnemyScriptMode" }
+g_BossEnemyScriptModeRoutines = { addr = 0x800C1B74, source = "table of Boss_EnemyScriptMode" }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script.", alias = true }

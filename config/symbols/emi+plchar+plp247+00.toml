@@ -23,5 +23,10 @@ PlChar_SpawnActor = { addr = 0x801CF85C, type = "func", source = "Claims a free 
 PlChar_ProbeFacingCell = { addr = 0x801CF940, type = "func", source = "Returns 1 when the cell two facing steps ahead of the character holds a record (Actor_FindInRange) or has map cell code 0xF2, also testing the next cell when the x or y fraction is nonzero." }
 PlChar_RunCharacterRouteMode = { addr = 0x801CFA74, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrRouteMode, PlChar_RunReiRouteMode, PlChar_RunRyuAdultRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801CFAB8, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrFieldTaskMode, func_801CEE08, PlChar_RunWalkProbeMode" }
+g_PlCharGarrRouteModeStepRoutines = { addr = 0x801CFAFC, source = "table of PlChar_RunGarrRouteMode: the routine its step byte selects" }
+g_PlCharGarrFieldTaskModeStepRoutines = { addr = 0x801CFB08, source = "table of PlChar_RunGarrFieldTaskMode: the routine its step byte selects" }
+g_PlCharReiRouteModeStepRoutines = { addr = 0x801CFB10, source = "table of PlChar_RunReiRouteMode: the routine its step byte selects" }
+g_PlCharRyuAdultRouteModeStepRoutines = { addr = 0x801CFB1C, source = "table of PlChar_RunRyuAdultRouteMode: the routine its step byte selects" }
+g_PlCharWalkProbeModeStepRoutines = { addr = 0x801CFB28, source = "table of PlChar_RunWalkProbeMode: the routine its step byte selects" }
 g_PlCharRouteModeRoutines = { addr = 0x801CFB34, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeRoutines = { addr = 0x801CFB40, source = "table of PlChar_RunCharacterMode" }

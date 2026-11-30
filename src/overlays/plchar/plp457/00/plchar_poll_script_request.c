@@ -13,7 +13,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CE82C */
 MATCH void PlChar_RunLinkSlotMode(void) {
-    SYS_DISPATCH_TASK(D_801CF918, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharLinkSlotModeStepRoutines, 2, g_Self);
 }
 
 /* func_801CE870 */
@@ -31,7 +31,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CEC1C */
 MATCH void PlChar_RunRyuAdultRouteMode(void) {
-    SYS_DISPATCH_TASK(D_801CF924, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteModeStepRoutines, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartNearestFacingTurn.h"

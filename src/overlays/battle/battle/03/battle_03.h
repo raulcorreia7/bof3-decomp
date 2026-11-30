@@ -156,7 +156,6 @@ extern u8              D_80145F20[];
 /* One-field views of the same records: the party records (stride 0x140) and the
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */
-extern u8              D_80145FB1;
 extern u8              D_80145FB2[];
 /* FAKE: Battle_RoundEndStep0Sub0 and Battle_GetActionLock only match with the flags cell as its own volatile word. */
 extern volatile u32    D_80145FB8[][80];

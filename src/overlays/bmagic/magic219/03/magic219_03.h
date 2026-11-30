@@ -19,5 +19,6 @@ u32 func_800AF720(s32 start, s32 end, s32 value);
 
 extern StepRoutines4 D_801EEC04;
 extern u8            D_801EF9E8[];
+extern Callback      g_BMagicMagmaBreathRecordStepRoutines[];
 
 #endif

@@ -37,7 +37,13 @@ PlChar_SpawnActor = { addr = 0x801D06E8, type = "func", source = "Claims a free 
 PlChar_ProbeFacingCell = { addr = 0x801D07CC, type = "func", source = "Returns 1 when the cell two facing steps ahead of the character holds a record (Actor_FindInRange) or has map cell code 0xF2, also testing the next cell when the x or y fraction is nonzero." }
 PlChar_RunCharacterRouteMode = { addr = 0x801D0900, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrRouteMode, PlChar_RunPecoRouteMode, PlChar_RunRyuAdultRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801D0944, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrFieldTaskMode, PlChar_RunPersonalActionMode, PlChar_RunWalkProbeMode" }
+g_PlCharGarrRouteModeStepRoutines = { addr = 0x801D0988, source = "table of PlChar_RunGarrRouteMode: the routine its step byte selects" }
+g_PlCharGarrFieldTaskModeStepRoutines = { addr = 0x801D0994, source = "table of PlChar_RunGarrFieldTaskMode: the routine its step byte selects" }
+g_PlCharPecoRouteModeStepRoutines = { addr = 0x801D099C, source = "table of PlChar_RunPecoRouteMode: the routine its step byte selects" }
+g_PlCharPersonalActionModeStepRoutines = { addr = 0x801D09A8, source = "table of PlChar_RunPersonalActionMode: the routine its step byte selects" }
 g_PlCharPersonalActionSubModeRoutines = { addr = 0x801D09B0, source = "table of PlChar_RunPersonalActionSubMode" }
 g_PlCharFacingTurnSubModeRoutines = { addr = 0x801D09C4, source = "table of PlChar_RunFacingTurnSubMode" }
+g_PlCharRyuAdultRouteModeStepRoutines = { addr = 0x801D09D0, source = "table of PlChar_RunRyuAdultRouteMode: the routine its step byte selects" }
+g_PlCharWalkProbeModeStepRoutines = { addr = 0x801D09DC, source = "table of PlChar_RunWalkProbeMode: the routine its step byte selects" }
 g_PlCharRouteModeRoutines = { addr = 0x801D09E8, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeRoutines = { addr = 0x801D09F4, source = "table of PlChar_RunCharacterMode" }

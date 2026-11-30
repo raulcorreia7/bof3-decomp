@@ -23,6 +23,6 @@ extern Callback D_800C1BB0[];
 void Boss_EnemyScriptMode(s32 mode);
 
 /* D_800C1B74 */
-extern Callback g_BossEnemyScriptRoutines[];
+extern Callback g_BossEnemyScriptModeRoutines[];
 
 #endif

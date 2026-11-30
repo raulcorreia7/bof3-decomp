@@ -17,7 +17,8 @@ extern u16         D_800C2618[];
 extern Callback    D_800C2620[];
 extern Callback    D_800C2650[];
 extern Callback    D_800C265C[];
-extern Callback    D_800C268C[];
+/* D_800C268C */
+extern Callback    g_BossEnemyScriptModeRoutines[];
 extern Callback    D_800C2698[];
 extern Callback    D_800C26C8[];
 extern Callback    D_800C26D4[];
@@ -26,6 +27,9 @@ extern u8          D_80146322;
 /* The selection-type byte: battle/records.h names the cell as g_Battle.active_battler but declares only the 6375 byte. */
 extern u8          D_80181B11;
 extern PartyMember D_801EB860;
+extern Callback    g_BossEnemy2ModeRoutines[];
+extern Callback    g_BossEnemy2StepRoutines[];
+extern Callback    g_BossEnemyScriptEnemy2ModeRoutines[];
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss013+16.toml. */
 

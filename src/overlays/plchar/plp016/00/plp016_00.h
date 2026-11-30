@@ -22,11 +22,16 @@
 /* The field work row this overlay moves, at scratchpad 0x1F800044. */
 
 extern Callback D_801D0630[];
-extern Callback D_801D063C[];
-extern Callback D_801D0648[];
-extern Callback D_801D0654[];
-extern Callback D_801D065C[];
-extern Callback D_801D0668[];
+/* D_801D063C */
+extern Callback g_PlCharWalkProbeModeStepRoutines[];
+/* D_801D0648 */
+extern Callback g_PlCharNinaRouteModeStepRoutines[];
+/* D_801D0654 */
+extern Callback g_PlCharSpawnedActorTurnModeStepRoutines[];
+/* D_801D065C */
+extern Callback g_PlCharPecoRouteModeStepRoutines[];
+/* D_801D0668 */
+extern Callback g_PlCharPersonalActionModeStepRoutines[];
 /* D_801D0670 */
 extern Callback g_PlCharPersonalActionSubModeRoutines[];
 /* D_801D0684 */
@@ -41,6 +46,7 @@ s32        PlChar_ProbeCellSpawnLinked(s16 x, s16 y);
 extern s32 func_801D02A0(void);
 
 /* func_801D0444 */
-extern void PlChar_ProbeFacingClearance(void);
+extern void     PlChar_ProbeFacingClearance(void);
+extern Callback g_PlCharRyuRouteModeStepRoutines[];
 
 #endif

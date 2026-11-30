@@ -185,5 +185,5 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
 MATCH void func_801FCB80(s32 variant) {
-    ACTOR_SEED_PARTY_SLOT(0, D_801FE3BC, 6, variant + 112)
+    ACTOR_SEED_PARTY_SLOT(0, g_PartySlotSelection, 6, variant + 112)
 }

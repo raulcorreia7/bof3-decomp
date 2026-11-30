@@ -33,5 +33,5 @@ segments:
       - [0xF40, bin, g_BossModeRoutines]
       - [0xF70, bin, D_800C2770]
       - [0xF88, bin, g_BossStepRoutines]
-      - [0xF94, bin, g_BossEnemyScriptRoutines]
+      - [0xF94, bin, g_BossEnemyScriptModeRoutines]
   - [0xFA0]

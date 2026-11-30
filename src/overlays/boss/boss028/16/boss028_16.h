@@ -16,8 +16,9 @@ extern Callback g_BossModeRoutines[];
 extern Callback g_BossStepRoutines[];
 extern Callback D_800C2190[];
 /* D_800C2198 */
-extern Callback g_BossEnemyScriptRoutines[];
-extern Callback D_800C21A4[];
+extern Callback g_BossEnemyScriptModeRoutines[];
+/* D_800C21A4 */
+extern Callback g_BossEnemy2ModeRoutines[];
 extern Callback D_800C21AC[];
 
 /* func_800C1AF0 */

@@ -18,14 +18,20 @@
 /* The field work row this overlay moves, at scratchpad 0x1F800044. */
 
 extern Callback D_801CFB84[];
-extern Callback D_801CFB90[];
-extern Callback D_801CFB9C[];
-extern Callback D_801CFBA8[];
-extern Callback D_801CFBB0[];
-extern Callback D_801CFBBC[];
+/* D_801CFB90 */
+extern Callback g_PlCharWalkProbeModeStepRoutines[];
+/* D_801CFB9C */
+extern Callback g_PlCharNinaRouteModeStepRoutines[];
+/* D_801CFBA8 */
+extern Callback g_PlCharSpawnedActorTurnModeStepRoutines[];
+/* D_801CFBB0 */
+extern Callback g_PlCharMomoRouteModeStepRoutines[];
+/* D_801CFBBC */
+extern Callback g_PlCharLinkSlotModeStepRoutines[];
 /* D_801CFBC8 */
 extern Callback g_PlCharRouteModeRoutines[];
 /* D_801CFBD4 */
 extern Callback g_PlCharCharacterModeRoutines[];
+extern Callback g_PlCharRyuRouteModeStepRoutines[];
 
 #endif

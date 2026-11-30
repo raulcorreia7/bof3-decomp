@@ -15,6 +15,7 @@
 void Battle_StepRangeToward(s32, s32, s32, s32, s32);
 
 extern Callback D_801EFC9C[];
+extern u16      g_BMagicHypnotizeChildModeRoutines[];
 
 void func_801EF180(void);
 /* func_801EF2D4 */

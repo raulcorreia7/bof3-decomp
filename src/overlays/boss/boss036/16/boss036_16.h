@@ -11,13 +11,19 @@
 extern Callback D_800C1804[];
 extern u8       D_800C2020[];
 extern u16      D_800C202C[];
-extern Callback D_800C2034[];
-extern Callback D_800C2064[];
+/* D_800C2034 */
+extern Callback g_BossModeRoutines[];
+/* D_800C2064 */
+extern Callback g_BossStepRoutines[];
 extern Callback D_800C206C[];
-extern Callback D_800C2074[];
+/* D_800C2074 */
+extern Callback g_BossEnemyScriptModeRoutines[];
 extern Callback D_800C2080[];
 extern Callback D_800C20B0[];
 extern Callback D_800C20BC[];
+extern Callback g_BossEnemy2ModeRoutines[];
+extern Callback g_BossEnemyScriptEnemy2ModeRoutines[];
+extern Callback g_BossEnemy3ModeRoutines[];
 
 u8   Battle_IsEnemyBlocked(void);
 /* func_800C1B24 */

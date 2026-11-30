@@ -3,7 +3,7 @@
 
 /* func_800C1864 */
 MATCH void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(D_800C356C, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 MATCH void func_800C18A8(void) {
@@ -25,7 +25,7 @@ MATCH void func_800C18A8(void) {
 
 /* func_800C1960 */
 MATCH void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(D_800C359C, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
 MATCH void func_800C19A4(void) {

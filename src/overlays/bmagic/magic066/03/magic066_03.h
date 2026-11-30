@@ -8,6 +8,7 @@
 extern Callback D_801F006C[];
 extern Vec3S32  D_801F008C[];
 extern u8       D_801F00B0[];
+extern Callback g_BMagicTsunamiWaveStepRoutines[];
 
 void func_801EF984(void);
 /* func_801EFCC8 */

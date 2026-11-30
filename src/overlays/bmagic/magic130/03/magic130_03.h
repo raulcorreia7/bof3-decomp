@@ -8,5 +8,7 @@
 extern Callback D_801EFA4C[];
 extern Callback D_801EFA5C[];
 extern u16      D_801EFA6C[];
+extern Callback g_BMagicVenomSpriteStepRoutines[];
+extern Callback g_BMagicVenomRingStepRoutines[];
 
 #endif

@@ -29,8 +29,10 @@ extern Boss055ScriptIds D_800C1858;
 extern u8               D_800C34F0[];
 extern u16              D_800C34FC[];
 extern u8               D_800C352C[];
-extern Callback         D_800C356C[];
-extern Callback         D_800C359C[];
+/* D_800C356C */
+extern Callback         g_BossModeRoutines[];
+/* D_800C359C */
+extern Callback         g_BossStepRoutines[];
 extern Callback         D_800C35A4[];
 extern Callback         D_800C35AC[];
 extern Callback         D_800C35B4[];
