@@ -518,7 +518,8 @@ MATCH void Scene_ShowEntityMessage(Actor* entity) {
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
 }
 
-MATCH void func_801FDE2C(void) {
+/* func_801FDE2C */
+MATCH void Scene_Mode3BeginAtStep50(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 3;
     g_ScenarioState.step     = 0x32;

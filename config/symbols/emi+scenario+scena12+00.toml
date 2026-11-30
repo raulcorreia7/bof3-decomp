@@ -35,8 +35,15 @@ Scene_ModeIdle_801FC5C4 = { addr = 0x801FC5C4, type = "func", source = "An empty
 Scene_ModeIdle_801FC5CC = { addr = 0x801FC5CC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_ModeIdle_801FC5D4 = { addr = 0x801FC5D4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_ModeIdle_801FC5DC = { addr = 0x801FC5DC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_Mode1Begin = { addr = 0x801FC5E4, type = "func", source = "trigger that sets the scene mode to 1 at step 0" }
 Scene_ModeIdle_801FC630 = { addr = 0x801FC630, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_ModeIdle_801FC638 = { addr = 0x801FC638, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_Mode4BeginAtStep20 = { addr = 0x801FC640, type = "func", source = "trigger that sets the scene mode to 4 at step 20" }
+Scene_Mode5BeginAtStep20 = { addr = 0x801FC690, type = "func", source = "trigger that sets the scene mode to 5 at step 20" }
+Scene_Mode5BeginAtStep2 = { addr = 0x801FC6E0, type = "func", source = "trigger that sets the scene mode to 5 at step 2" }
+Scene_Mode8Begin = { addr = 0x801FC738, type = "func", source = "trigger that sets the scene mode to 8 at step 0" }
+Scene_Mode8BeginAtStep30 = { addr = 0x801FC784, type = "func", source = "trigger that sets the scene mode to 8 at step 30" }
+Scene_Mode1BeginAtStep10 = { addr = 0x801FC7D4, type = "func", source = "trigger that sets the scene mode to 1 at step 10" }
 Scene_Scenario12TestArriveTrigger = { addr = 0x801FC80C, type = "func", source = "Scenario 12's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_Scenario12TestStepTrigger = { addr = 0x801FC890, type = "func", source = "Scenario 12's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario12TestCellTrigger = { addr = 0x801FCC54, type = "func", source = "Scenario 12's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }

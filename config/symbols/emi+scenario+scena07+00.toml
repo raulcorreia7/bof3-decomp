@@ -55,6 +55,7 @@ Scene_Scenario7TestStepTrigger = { addr = 0x801FD67C, type = "func", source = "S
 Scene_Battle30Part1Begin = { addr = 0x801FD960, type = "func", source = "trigger that sets the scene mode to 4 at step 0" }
 Scene_PartyHasGarr = { addr = 0x801FDA34, type = "func", source = "returns 1 when a party member is Garr" }
 Scene_DispatchByPosition = { addr = 0x801FDA98, type = "func", source = "dispatches a scene handler by position index" }
+Scene_Mode6BeginAtStep10 = { addr = 0x801FDAFC, type = "func", source = "trigger that sets the scene mode to 6 at step 10" }
 Scene_SetPartyRyuYoungNinaYoungMomo = { addr = 0x801FDB34, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Momo, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_SetPartyRyuYoungNinaYoungGarr = { addr = 0x801FDB80, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Garr, empties g_Game.party_size and joins the three in that order with Party_MemberJoin." }
 Party_RemoveThirdMember = { addr = 0x801FDBCC, type = "func", source = "Removes the member in party slot 2." }

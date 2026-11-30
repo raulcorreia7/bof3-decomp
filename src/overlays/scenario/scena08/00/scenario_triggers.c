@@ -712,7 +712,8 @@ MATCH void func_801FDF84(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH void func_801FE058(void) {
+/* func_801FE058 */
+MATCH void Scene_Mode7Begin(void) {
     g_ScriptVars[0] = 0;
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 7;
@@ -720,7 +721,8 @@ MATCH void func_801FE058(void) {
     g_ScenarioState.step     = 0;
 }
 
-MATCH void func_801FE0A0(void) {
+/* func_801FE0A0 */
+MATCH void Scene_Mode7BeginAtStep10(void) {
     g_ScriptVars[0] = 0;
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 7;

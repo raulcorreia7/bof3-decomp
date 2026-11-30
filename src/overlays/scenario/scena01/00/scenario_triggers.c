@@ -177,7 +177,8 @@ MATCH void Scene_FarmPart5Begin(void) {
     }
 }
 
-MATCH void func_801FD4F0(void) {
+/* func_801FD4F0 */
+MATCH void Scene_Mode23Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -185,7 +186,8 @@ MATCH void func_801FD4F0(void) {
     g_ScenarioState.state_04 = 23;
 }
 
-MATCH void func_801FD534(void) {
+/* func_801FD534 */
+MATCH void Scene_Mode23BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 5;
     g_ScriptVars[1]          = 0;
@@ -193,7 +195,8 @@ MATCH void func_801FD534(void) {
     g_ScenarioState.state_04 = 23;
 }
 
-MATCH void func_801FD57C(void) {
+/* func_801FD57C */
+MATCH void Scene_Mode23BeginAtStep2(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 2;
     g_ScriptVars[1]          = 0;

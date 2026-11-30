@@ -311,13 +311,15 @@ MATCH void func_801FB390(Actor* entity) {
     entity->unk_7E = (entity->unk_7E + 1);
 }
 
-MATCH void func_801FB3A4(void) {
+/* func_801FB3A4 */
+MATCH void Scene_Mode3BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 3;
     g_ScenarioState.step     = 5;
 }
 
-MATCH void func_801FB3DC(void) {
+/* func_801FB3DC */
+MATCH void Scene_Mode6BeginAtStep25(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 6;
     g_ScenarioState.step     = 0x19;

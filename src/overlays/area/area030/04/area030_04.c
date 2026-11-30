@@ -150,7 +150,8 @@ MATCH void func_801D0F5C(void) {
 /* Grows the three AREA030 scratch bytes by 0x10 and, once the first
  * one reaches -0x40, clears them and the scratch flags before stepping the
  * scratch state, then defers to the AREA030 handler. */
-MATCH void func_801D10AC(void) {
+/* func_801D10AC */
+MATCH void Fishing_HudTintBrighten(void) {
     SELF(FishingState)->tint.r += 0x10;
     SELF(FishingState)->tint.g += 0x10;
     SELF(FishingState)->tint.b += 0x10;
@@ -245,7 +246,8 @@ MATCH void func_801D130C(void) {
 /* Decays the three AREA030 scratch bytes by 0x10 and, once the first
  * one wraps to -0x80, clears them and the scratch flags before advancing the
  * scratch state byte; any other value defers to the AREA030 handler. */
-MATCH void func_801D1434(void) {
+/* func_801D1434 */
+MATCH void Fishing_HudTintDarken(void) {
     SELF(FishingState)->tint.r -= 0x10;
     SELF(FishingState)->tint.g -= 0x10;
     SELF(FishingState)->tint.b -= 0x10;
@@ -1675,7 +1677,8 @@ MATCH void func_801D45F8(void) {
  *           0x0B mode picks the full-width or indented row band, the 0x07 flag
  *           picks the normal or alternate row renderer, and at step 4 the mode
  *           sets the next cursor byte (advance or 0xC). */
-MATCH void func_801D4680(void) {
+/* func_801D4680 */
+MATCH void Fishing_ShopPageSlideIn(void) {
     s32 x;
     s32 y;
     s32 t;
@@ -1768,7 +1771,8 @@ loop:
  * by work+0x3E, the counter panel and the frame offset by that counter, then
  * the option mask, and advances the work state at work+0x01 once the counter
  * reaches zero. */
-MATCH void func_801D4984(void) {
+/* func_801D4984 */
+MATCH void Fishing_CatchPageSlideIn(void) {
     s16 key;
     s32 mask;
 
@@ -1800,7 +1804,8 @@ MATCH void func_801D4984(void) {
  * blank catch row and the pose-keyed icon, then draws the counter panel, the
  * frame at (0x14, 0x12, 0x118, 0x13) and the option mask derived from the work
  * slot when the area state is at least 3. */
-MATCH void func_801D4B60(void) {
+/* func_801D4B60 */
+MATCH void Fishing_CatchPageShow(void) {
     s16 key;
     u8  fish;
     s32 mask;
@@ -1831,7 +1836,8 @@ MATCH void func_801D4B60(void) {
  * page for fish unk_3E: its g_FishingBestCatch record byte, or id 0xFF and 0 while
  * that byte is 0, with the title sliding left in mode 0 (unk_08) and right
  * otherwise; at step 4 it makes unk_3C the current fish and advances unk_01. */
-MATCH void func_801D4C84(void) {
+/* func_801D4C84 */
+MATCH void Fishing_CatchPageIconOut(void) {
     s32 mask;
 
     SELF(FishingState)->timer++;
@@ -1871,7 +1877,8 @@ MATCH void func_801D4C84(void) {
 
 /* Draws one panel row: counts the work timer down, draws the entry for the current key at the
  * offset set by the direction flag, then the frame, and resets the state to 8 once the timer reaches zero. */
-MATCH void func_801D4E70(void) {
+/* func_801D4E70 */
+MATCH void Fishing_CatchPageIconIn(void) {
     FishingState* work;
     s16           key;
     s16           key_a;
@@ -1921,7 +1928,8 @@ MATCH void func_801D4E70(void) {
 }
 
 /* Draws one row of the rotating status display. */
-MATCH void func_801D5048(void) {
+/* func_801D5048 */
+MATCH void Fishing_CatchPageSlideOut(void) {
     s32 mask;
     u8  height;
 
@@ -1964,7 +1972,8 @@ draw:
 
 /* Draws a fixed frame, passes a bit selected by work byte 6 when
  * D_80145E93 is at least 3, then resets work fields and increments byte 1. */
-MATCH void func_801D52D4(void) {
+/* func_801D52D4 */
+MATCH void Fishing_RecordInit(void) {
     FishingState* work;
     FishingState* stepped;
     u32           mask;
@@ -2024,7 +2033,8 @@ MATCH void func_801D5398(void) {
 /* Runs the panel helper, derives the option mask from the scratch
  * record byte at +6 when the progress counter reaches 3, then issues the two
  * panel draws. */
-MATCH void func_801D54F8(void) {
+/* func_801D54F8 */
+MATCH void Fishing_RecordShow(void) {
     FishingState* record;
     s32           mask;
 
