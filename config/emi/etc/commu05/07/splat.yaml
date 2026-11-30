@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, g_EmiOverlayHeader]
-      - [0x4, .data, D_801D0C04]
+      - [0x4, .data, commu05_07_data]
       - [0x10, c, Fairy_Commu05Scene]
       - [0x69C, c, fairy_group_lists]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
