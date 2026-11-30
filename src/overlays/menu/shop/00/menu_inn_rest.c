@@ -1,0 +1,221 @@
+/* The inn steps after the save: the wait for the message and the answer, closing the inn and the camp rest. */
+#include "shop_00.h"
+#include "area/map.h"
+
+/* func_801D5E88 */
+MATCH void Menu_SaveWaitMessage(void) {
+    volatile u8* p;
+    u8           val;
+
+    switch (D_801E60EC) {
+        case SAVE_WAIT_PROBE:
+            MENU_DRAW_HEADER();
+            WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x9C);
+            break;
+        default:
+        case SAVE_WAIT_OVERWRITE:
+        case SAVE_WAIT_CREATE:
+        case 24:
+            MENU_DRAW_HEADER();
+            WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
+            SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
+            break;
+        case SAVE_WAIT_FORMAT:
+        case SAVE_WAIT_SCAN:
+            MENU_DRAW_HEADER();
+            WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
+            SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+            break;
+    }
+    /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
+    p   = &D_80148654;
+    val = *p - 1;
+    *p  = val;
+    if (val == 0) {
+        g_MenuStep.state = D_801E6094;
+    }
+}
+
+/* func_801D6018 */
+MATCH void Menu_SaveWaitAnswer(void) {
+    u8 count;
+
+    MENU_DRAW_HEADER();
+    if (g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) {
+        if (D_8014865B == 0) {
+            count      = D_80148651;
+            D_80148654 = 0;
+            D_80148651 = count + 1;
+        } else {
+            D_80148651 = 3;
+            D_80148652 = 0;
+        }
+    }
+}
+
+/* func_801D60B0 */
+MATCH void Menu_InnClose(void) {
+    u8* counter;
+    u8  cursor;
+    u8  count;
+
+    counter = &D_80148654;
+    cursor  = *counter;
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - cursor * 20) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    count = *counter;
+    count++;
+    *counter = count;
+    if (count == 5) {
+        g_MenuStep.step     = 1;
+        g_MenuStep.sub_step = 0;
+        if (g_GameRequestFlags == AREA_LOAD_FLAG_SHOP || g_GameAreaId == AREA_ID_BLACK_SHIP || g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP || g_GameAreaId == AREA_ID_DESERT_ENTRANCE_CAMP) {
+            D_8014865C = D_8014865F;
+        }
+    }
+}
+
+/* func_801D6184 */
+MATCH void Shop_RunCampRest(void) {
+    SYS_DISPATCH_BYTE(g_ShopCampRestStepRoutines, g_MenuStep.sub_step);
+}
+
+/* File-local declarations: frontend flag word, party-size byte, party pointer table, and helpers owned by this target or the executable overlay. */
+
+/* func_801D61C0 */
+MATCH void Shop_CampRestPauseMusic(void) {
+    s16 value;
+    s16 i;
+    s16 next;
+
+    if (SYS_TestFlag(g_SceneEventFlags, 119) != 0) {
+        g_MenuStep.sub_step = 6;
+        UI_MessageStartArea(MSG_AREA175_PICK_NICKNAME_TARGET);
+        return;
+    }
+    if (g_ScenarioState.scenario_id != 0xE || SYS_TestFlag(*g_SceneFlags, 5) == 0) {
+        SYS_SetFlag(g_SceneEventFlags, 119);
+    }
+    i = 0;
+    do {
+        value         = SsIsEos(0, i);
+        D_801E6100[i] = value;
+        if (value != 0) {
+            SsSepPause(0, i);
+            /* FAKE: the order fence keeps the next-value increment in the cue call's delay slot. */
+            FAKE_ORDER_FENCE();
+        }
+        next = i + 1;
+        i    = next;
+    } while (next < 4);
+    UI_ModeSet(UI_MODE_FADE_OUT);
+    {
+        u8* state;
+
+        state = &g_MenuStep.sub_step;
+        *state += 1;
+    }
+}
+
+/* UI-owner row field behind the scratchpad row pointer. */
+#define SPAD_ROW(type, offset) FIELD(type, g_Self, offset)
+
+/* func_801D62DC */
+MATCH void Shop_CampRestRestoreArea(void) {
+    s32 offset;
+    s32 base;
+    u8  selection;
+    u8  i;
+    u8  track;
+    u8* selection_ptr;
+
+    if (WINDOW_EFFECT_BUSY()) {
+        return;
+    }
+    func_801D6E94();
+    if (g_GameAreaId == AREA_ID_ADULT_CAMP || g_GameAreaId == AREA_ID_DESERT_ENTRANCE_CAMP ||
+        (g_GameAreaId == AREA_ID_DESERT_CAMP_FIRST && g_ScenarioState.scenario_id == 0xE && SYS_TestFlag(g_SceneFlags[0], 5) != 0)) {
+        for (track = 0; track < 4; track++) {
+            if (D_801E6100[track] != 0) {
+                SsSepReplay(0, track);
+            }
+        }
+    } else {
+        selection_ptr  = &g_SndBGMId;
+        *selection_ptr = 0xFF;
+        selection      = 0;
+        if (g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
+            SYS_ClearFlag(selection_ptr - 0x101, 119);
+            selection = 1;
+        }
+        if (g_GameAreaId == AREA_ID_DESERT_CAMP_FIRST) {
+            selection = 2;
+        }
+        g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
+        g_PartySize = Party_CountOrder(PARTY_ORDER_FIELD);
+        Party_BattlersBuild(PARTY_ORDER_FIELD);
+        i = 0;
+        if (g_Game.party_size != 0) {
+            base = selection * 0x30;
+            do {
+                SELF_SET(((u8*)g_Game.members + i * BATTLE_PARTY_STRIDE));
+                Party_MemberLoadSprite(g_Game.members[i].chr.character_id, i);
+                Script_Select(SELF(Actor)->direction);
+                offset                      = i * 0x10 + base;
+                SELF(ShopSelection)->unk_34 = FIELD(s32, &D_801E537C, offset);
+                SELF(ShopSelection)->unk_38 = FIELD(s32, &D_801E5380, offset);
+                SELF(ShopSelection)->unk_3C = FIELD(s32, &D_801E5384, offset);
+                SPAD_ROW(u8, 0x1u)          = 0;
+                SPAD_ROW(u8, 0x2u)          = 0;
+                SPAD_ROW(u8, 0x3u)          = 0;
+                SPAD_ROW(u8, 0x4u)          = 0;
+                i++;
+            } while (i < g_PartySize);
+        }
+        g_AreaScrollTargetX = g_Game.members[0].pos.x.fixed;
+        g_AreaScrollTargetY = g_Game.members[0].pos.y.fixed;
+        Area_InitMapRenderer();
+        Area_RunSetupStream(*g_AreaLoads[g_GameAreaId]);
+    }
+    (*(s8*)&g_MenuStep.sub_step)++;
+}
+
+/* func_801D65A0 */
+MATCH void Shop_CampRestPlayJingle(void) {
+    u8 count;
+
+    func_801D6E94();
+    SND_XAStartStream(0, 1);
+    count      = D_80148651;
+    D_80148654 = 0x96;
+    D_80148651 = count + 1;
+}
+
+/* func_801D65EC */
+MATCH void Shop_CampRestWaitJingle(void) {
+    ETC_ADVANCE_CUE_AFTER_COUNTDOWN(D_80148651);
+}
+
+/* func_801D6668 */
+MATCH void Shop_CampRestWaitFade(void) {
+    volatile u8* state;
+
+    if (WINDOW_EFFECT_IDLE()) {
+        func_801D68D0(0);
+        state = &g_MenuStep.sub_step;
+        *state += 1;
+    }
+}
+
+/* func_801D66AC */
+MATCH void Shop_CampRestDone(void) {
+    g_MenuStep.step     = 1;
+    g_MenuStep.sub_step = 0;
+}
+
+/* func_801D66C8 */
+MATCH void Shop_CampRestWaitMessage(void) {
+    if (g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) {
+        g_MenuStep.step     = 1;
+        g_MenuStep.sub_step = 0;
+    }
+}

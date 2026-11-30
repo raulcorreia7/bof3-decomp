@@ -28,7 +28,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x68, .data, menu_save_slots_data]
-      - [0x7C, .rodata, menu_save_slots]
+      - [0x7C, .rodata, menu_inn_rest]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_4
     type: code
@@ -68,11 +68,14 @@ segments:
     section_order: [.text, .data, .rodata, .bss]
     subsegments:
       - [0x2DBC, c, menu_inn_save]
-      - [0x5288, c, menu_save_slots]
+      - [0x5288, c, menu_inn_rest]
+      - [0x5AF8, c, menu_save_slots]
+      - [0x6744, c, menu_inoculation]
       - [0x766C, c, menu_windows]
       - [0xADF0, c, menu_equip_windows]
       - [0xBAFC, c, menu_inventory_windows]
       - [0xD3B0, c, menu_party_swap]
+      - [0xED78, c, menu_skill_ink]
       - [0x1052C, c, menu_ability_stock]
       - [0x1140C, c, shop_step9]
       - [0x11C00, c, shop_panels]
