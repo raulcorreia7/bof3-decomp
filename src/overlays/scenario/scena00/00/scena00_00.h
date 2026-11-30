@@ -235,7 +235,7 @@ void Scene_DaunaMineAdultPart3Run(void);
 void Scene_DaunaMineAdultPart4Run(void);
 void func_801FB924(void);
 void func_801FBE88(void);
-void Scene_DispatchActor(void* entity);
+void Scene_DispatchActor(Actor* entity);
 s32  Scene_TestStepTrigger(s32 x);
 
 #endif

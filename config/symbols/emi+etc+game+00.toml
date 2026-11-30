@@ -123,6 +123,7 @@ Actor_TossStart = { addr = 0x8019ADE8, type = "func", source = "Mode 0 of the to
 Actor_TossLaunch = { addr = 0x8019AF1C, type = "func", source = "Mode 1 of the toss modes: when on the ground, offscreen or in mode 0, loads the rise speed and gravity of s_ActorTossArcs[step] and advances; then moves by its speeds under gravity." }
 Actor_TossFall = { addr = 0x8019B024, type = "func", source = "Mode 2 of the toss modes: moves up by vz under gravity; past 0x80 above the ground or below it, plays a sound and advances." }
 Actor_ClearSelf = { addr = 0x8019B0EC, type = "func", source = "Frees the current actor: the last mode of the toss and prop tables." }
+Actor_LinkedOffsetRun = { addr = 0x8019B284, type = "func", source = "actor type 0x92 handler; it adds its own screen x, y and draw layer to the actor slot param.unk_0B and clears itself when that slot is free" }
 Actor_RockRun = { addr = 0x8019B364, type = "func", source = "Runs the mode handler of the current rock actor (type 0x17) by header.mode through g_ActorRockModeRoutines." }
 Actor_RockStart = { addr = 0x8019B3A8, type = "func", source = "Rock mode 0: selects the scene record, saves and blocks the cell under the rock, clears the velocity, selects script 0 and enters mode 1." }
 Actor_RockWait = { addr = 0x8019B4A0, type = "func", source = "Rock mode 1: once the kick count in unk_0A is set, frees the cell and either enters the roll mode (velocity from the facing, unk_0A and unk_18/unk_1C as the friction) or ends the rock when the way ahead is blocked." }
@@ -152,9 +153,12 @@ Actor_ShatterWriteShard = { addr = 0x8019D8C0, type = "func", source = "Sets a r
 Actor_ShatterStartDust = { addr = 0x8019D9C0, type = "func", source = "Places eight puffs at the actor, each with a random velocity, and sets the shared puff brightness 0x40 and size 0." }
 Actor_ShatterDrawPuff = { addr = 0x8019DAA0, type = "func", source = "Draws a semi-transparent 32 by 32 texel quad centred on the projected puff." }
 Actor_ShatterRunDust = { addr = 0x8019DC6C, type = "func", source = "Draws each of the eight puffs and moves it by twice its velocity while the timer is 12 or more and the quad grows, then by its velocity while the brightness falls by 5 a frame." }
+Actor_FacingProbeRun = { addr = 0x8019EAF4, type = "func", source = "actor type 0x3A (ACTOR_TYPE_FACING_PROBE) handler; it places the actor one facing step ahead of the leader and runs its mode table" }
+Actor_ValuePopupRun = { addr = 0x8019F2CC, type = "func", source = "actor type 0x41 handler; its modes draw a bouncing number over the party member at param.party_index through Actor_DrawValueDigits" }
 Actor_DrawValueDigits = { addr = 0x8019F5B8, type = "func", source = "Draws the actor's unk_06 value as 8x8 digit sprites starting at (x, y) in the actor's draw layer; three field effects call it with a party member's screen position." }
 Actor_ShatterStart = { addr = 0x8019F75C, type = "func", source = "Copies the model quads to the work buffer, builds the shards, starts the dust and sets the timer to 16." }
 Actor_ShatterRun = { addr = 0x8019F818, type = "func", source = "Runs Actor_ShatterSpinShards and Actor_ShatterRunDust; the argument is unused." }
+Actor_RunTaskMode = { addr = 0x8019F98C, type = "func", source = "actor type 0x18 handler; the body runs the g_TaskModeRoutines entry the mode byte selects" }
 Game_RequestAreaChange = { addr = 0x8019FA28, type = "func", source = "Requests an area change: stores the area id and entry position in g_GameEntryAreaId, g_GameEntryPosX and g_GameEntryPosY and sets g_GameStateIndex to 5." }
 Game_EnterArea = { addr = 0x8019FAA0, type = "func", source = "Enters an area: keeps the last position, starts its music, loads it when it changed, then sets up the view, party and entry walk; the one user passes the entry cell and facing." }
 Area_RequestLinkAtCell = { addr = 0x801A0048, type = "func", source = "Finds the area link at a map cell, or the first choice whose scene flag is set, and makes its destination the pending area change; returns true when no link is there." }
@@ -518,8 +522,8 @@ D_801C8198 = { addr = 0x801C8198, size = 0x8, source = "The two step handlers fu
 D_801C81A0 = { addr = 0x801C81A0, size = 0x10, source = "The four step handlers func_8019E468, func_8019E4A8, func_8019E5D4 and func_8019E6F8 that func_8019E424 runs by g_Self->header.step." }
 D_801C81B0 = { addr = 0x801C81B0, size = 0x8, source = "The two step handlers func_8019E7C4 and func_8019E884 that func_8019E780 runs by g_Self->header.step." }
 D_801C81B8 = { addr = 0x801C81B8, size = 0x8, source = "The two step handlers func_8019E95C and func_8019EA60 that func_8019E918 runs by g_Self->header.step." }
-D_801C81C0 = { addr = 0x801C81C0, size = 0xC, source = "The three mode handlers func_8019EB38, func_8019EC20 and func_8019ED40 that func_8019EAF4 runs by g_Self->header.mode." }
-D_801C81CC = { addr = 0x801C81CC, size = 0x10, source = "The four mode handlers func_8019F310, func_8019F384, func_8019F430 and func_8019F4F8 that func_8019F2CC runs by g_Self->header.mode." }
+D_801C81C0 = { addr = 0x801C81C0, size = 0xC, source = "The three mode handlers func_8019EB38, func_8019EC20 and func_8019ED40 that Actor_FacingProbeRun runs by g_Self->header.mode." }
+D_801C81CC = { addr = 0x801C81CC, size = 0x10, source = "The four mode handlers func_8019F310, func_8019F384, func_8019F430 and func_8019F4F8 that Actor_ValuePopupRun runs by g_Self->header.mode." }
 g_TaskModeRoutines = { addr = 0x801C81DC, type = "Callback", size = 0x1A4, source = "callbacks selected by the current task mode" }
 s_EntityModes = { addr = 0x801C8380, size = 0x4, source = "Entity mode byte by scene entry mode, read by func_8019FF88." }
 D_801C8384 = { addr = 0x801C8384, size = 0x38, source = "The 28 entity seed values func_801A02E8 compares against the entity's seed byte." }

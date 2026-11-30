@@ -2,6 +2,7 @@
 #define OVERLAY_STATE_SCENE_H
 
 #include "types.h"
+#include "sys/actor.h"
 
 /* func_801A7704 */
 void Scene_Start(u8 scenario_index);
@@ -14,7 +15,7 @@ void Scene_ResetEventState(void);
 /* func_801A7CAC */
 void Scene_UpdateEvent(void);
 /* func_801A86D4 */
-void Scene_DispatchObject(void* record);
+void Scene_DispatchObject(Actor* record);
 /* Scene_SetupParty */
 /* func_801BE1B0 */
 s32  Scene_SetupParty(u32 scene);
