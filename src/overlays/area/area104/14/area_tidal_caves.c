@@ -4,9 +4,6 @@
 
 #include "overlays/area/shared/world_cloud.h"
 
-#define WORLD_CLOUD_BRIGHT_PART_WORD ((0xBB28u << 16) | 0xA100u)
-#define WORLD_CLOUD_DIM_PART_WORD    ((0xBB50u << 16) | 0x9100u)
-
 MATCH void func_801F4238(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;

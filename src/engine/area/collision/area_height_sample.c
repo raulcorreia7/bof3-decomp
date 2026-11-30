@@ -96,9 +96,6 @@ MATCH s16 Area_HeightSample(s32 x, s32 y) {
 }
 
 #ifdef NON_MATCHING
-/* The height of corner `n` (0-3) of one map cell word: a byte each, read from the whole word. */
-#define AREA_CELL_CORNER(cell, n) ((cell) >> ((n) * 8))
-
 /* The height step at the 16.16 point (x, y) for one facing: 0 off the grid, the corner rise on a
  * half-cell edge, else the slope between the corners `mode` picks; byte 0 of the scratchpad says if it is one. */
 NON_MATCHING s32 Area_HeightGet(s32 x, s32 y, u8 mode) {

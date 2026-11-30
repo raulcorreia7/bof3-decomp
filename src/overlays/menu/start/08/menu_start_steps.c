@@ -6,10 +6,6 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "menu/save_data.h"
 #include "area/map.h"
 
-/* The unit reads these globals at both widths, so each function declares the one it needs. */
-#define EXTERN_PARTY_CURSOR_S8 extern s8 D_80148656
-#define EXTERN_PARTY_CURSOR_U8 extern u8 D_80148656
-
 /* Seeds the save image from one starting point of the D_801EBA44 table. */
 #ifdef NON_MATCHING
 NON_MATCHING void func_801D0F2C(u8 start) {

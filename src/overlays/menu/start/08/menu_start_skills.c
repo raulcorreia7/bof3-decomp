@@ -4,10 +4,6 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-/* The unit reads these globals at both widths, so each function declares the one it needs. */
-#define EXTERN_PARTY_CURSOR_S8 extern s8 D_80148656
-#define EXTERN_PARTY_CURSOR_U8 extern u8 D_80148656
-
 MATCH void func_801D72B0(void) {
     u8* timer;
     u8  count;
