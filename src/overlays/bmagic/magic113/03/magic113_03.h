@@ -19,7 +19,7 @@ typedef enum BMagicNotingStage {
     BMAGIC_NOTING_STAGE_RELEASE  = 0x84
 } BMagicNotingStage;
 
-/* The effects the task starts: header.mode picks the routine g_BMagicEffectModeRoutines runs. */
+/* The effects the task starts: header.mode picks the routine g_BMagicEffectModeHandlers runs. */
 typedef enum BMagicNotingEffectMode {
     BMAGIC_NOTING_EFFECT_RING  = 0,
     BMAGIC_NOTING_EFFECT_STAR  = 1,
@@ -57,20 +57,20 @@ static inline void Effect_CountUpTimer(void) {
     SELF(PartyMember)->header.mode += 1
 
 /* D_801EEC04 */
-extern StepHandlers8 g_BMagicNotingStepRoutines;
+extern StepHandlers8 g_BMagicNotingStepHandlers;
 
 /* D_801F0BA4 */
 extern s32         g_BMagicNotingRingRadii[];
 /* D_801F0BAC */
-extern Callback    g_BMagicNotingRingStepRoutines[];
+extern Callback    g_BMagicNotingRingStepHandlers[];
 /* D_801F0BB8: the corner angles of the star, in steps of 273 (a fifteenth of a turn). */
 extern s8          g_BMagicNotingStarCorners[];
 /* D_801F0BC0 */
-extern Callback    g_BMagicNotingStarStepRoutines[];
+extern Callback    g_BMagicNotingStarStepHandlers[];
 /* D_801F0BCC */
-extern Callback    g_BMagicNotingWallStepRoutines[];
+extern Callback    g_BMagicNotingWallStepHandlers[];
 /* D_801F0BD8 */
-extern Callback    g_BMagicNotingActorStepRoutines[];
+extern Callback    g_BMagicNotingActorStepHandlers[];
 extern MagicModule g_BMagicModule;
 
 /* Advance the effect's step when the effect battler's stage (byte 0x0B) is `param_value`. */

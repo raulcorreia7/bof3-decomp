@@ -8,9 +8,9 @@
 /* The counter (byte 0x09) drops by 4 per frame. */
 #define EFFECT_TIMER_TICK 4
 /* D_801F0990 */
-extern Callback g_BMagicIntimidateStreakStepRoutines[];
+extern Callback g_BMagicIntimidateStreakStepHandlers[];
 /* D_801F09A0 */
-extern Callback g_BMagicIntimidateImpactStepRoutines[];
+extern Callback g_BMagicIntimidateImpactStepHandlers[];
 
 /* D_801F09B0 */
 extern BMagicTrailPoint BMagic_Trail[][BMAGIC_TRAIL_LENGTH];

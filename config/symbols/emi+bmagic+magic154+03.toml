@@ -10,7 +10,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicMightyChopCopyStepRoutines = { addr = 0x801EEC14, type = "Magic154StepRoutines", source = "table of BMagic_MightyChopCopyRun: the routine its step byte selects" }
+g_BMagicMightyChopCopyStepHandlers = { addr = 0x801EEC14, type = "Magic154StepHandlers", source = "table of BMagic_MightyChopCopyRun: the routine its step byte selects" }
 BMagic_MightyChopStart = { addr = 0x801EEC90, type = "func", source = "MightyChop effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MightyChopThrow = { addr = 0x801EEE94, type = "func", source = "MightyChop effect routine: throw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MightyChopEnd = { addr = 0x801EEFE0, type = "func", source = "MightyChop effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
@@ -25,4 +25,4 @@ Effect_SetDuration = { addr = 0x801EF544, type = "func", source = "Reloads the e
 BMagic_MightyChopCopyPlay = { addr = 0x801EF58C, type = "func", source = "MightyChop effect routine: copy play. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_LowerTickerStepOnReady = { addr = 0x801EF648, type = "func", source = "same body as emi/bmagic/magic004/03@0x801EFA70 Effect_LowerTickerStepOnReady" }
 Effect_End = { addr = 0x801EF6AC, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
-g_BMagicEffectModeRoutines = { addr = 0x801EF6CC, source = "Handlers of magic154 (Mighty Chop), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801EF6CC, source = "Handlers of magic154 (Mighty Chop), run by header.mode (byte 0x01)." }

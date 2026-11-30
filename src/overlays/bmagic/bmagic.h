@@ -293,8 +293,8 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
         }                                               \
     } while (0)
 
-/* The step routines Effect_DrawRings runs, indexed by header.step (byte 0x02). */
-extern StepHandlers3 BMagic_EffectStepRoutines;
+/* The step handlers Effect_DrawRings runs, indexed by header.step (byte 0x02). */
+extern StepHandlers3 BMagic_EffectStepHandlers;
 
 /* The effect work record D_801F17B4 points to: func_801F006C clears bytes 0-4, func_801EF33C dispatches on mode. magic070-072 keep a pool of them, one record per sparkle; magic131 keeps a pool of 48. */
 typedef struct BMagicEffect {
@@ -405,7 +405,7 @@ extern MagicModule D_801EEC00;
    D_801F0BB0 (magic060), D_801F0C10 (magic062), D_801F0C38 (magic121), D_801F0C40 (magic226), D_801F0CA8 (magic120),
    D_801F0D14 (magic082), D_801F0D54 (magic222), D_801F0EEC (magic083), D_801F121C (magic114), D_801F125C (magic126),
    D_801F1394 (magic064), D_801F1630 (magic015), D_801F1BC4 (magic131), D_801F1BEC (magic008), D_801F24A4 (magic151) */
-extern Callback    g_BMagicEffectModeRoutines[];
+extern Callback    g_BMagicEffectModeHandlers[];
 
 /* The red and blue weight of one ring shade; the green follows the effect timer alone. */
 typedef struct BMagicTint {

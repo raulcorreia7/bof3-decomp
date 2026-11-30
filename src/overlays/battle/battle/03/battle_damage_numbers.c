@@ -1,6 +1,8 @@
 /* The damage numbers and their rolling digits. */
 #include "battle_03.h"
 
+static void Battle_DrawRollingDigits(u8 palette);
+
 /* func_801E5CA4 */
 MATCH void Battle_UpdateDamageNumber(void) {
     StepHandlers5 handlers;
@@ -183,7 +185,7 @@ typedef struct {
     s16 y;
 } BattleDigitRoll;
 
-MATCH void Battle_DrawRollingDigits(u8 palette) {
+MATCH static void Battle_DrawRollingDigits(u8 palette) {
     BattleDigitRoll* view;
     BattleDigitRoll* loop_view;
     s16              counter;

@@ -1,6 +1,8 @@
 /* The ailment actors and the battler ghosts. */
 #include "battle_03.h"
 
+static void Battle_CopyBattlerGhost(void);
+
 /* func_801E6C84 */
 MATCH void Battle_UpdateAilmentActor(void) {
     StepHandlers5 handlers;
@@ -76,8 +78,8 @@ MATCH void Battle_StartAilmentActor(void) {
         work                          = SELF(PartyMember);
         work->scale.y                 = 0x10000;
         work->scale.x                 = 0x10000;
-        work->unk_18                  = 0x666;
-        work->unk_0C                  = 0;
+        work->work[3]                 = 0x666;
+        work->work[0]                 = 0;
         work->timer                   = 60;
         Battle_PlaceAilmentActor();
         Script_Select(s_BattleBattlerStepIds[index]);
@@ -169,7 +171,7 @@ MATCH void Battle_UpdateBattlerGhost(void) {
 }
 
 /* func_801E72F4 */
-MATCH void Battle_CopyBattlerGhost(void) {
+MATCH static void Battle_CopyBattlerGhost(void) {
     PartyMember* scratch;
 
     SELF(PartyMember)->header.flags = (g_BattleEffectBattler->header.flags | ACTOR_FLAG_SEMI_TRANSPARENT);

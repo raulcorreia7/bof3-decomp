@@ -9,19 +9,19 @@
 void BMagic_FireblastSlotUpdate(void);
 
 /* D_801F07C0 */
-extern Callback g_BMagicFireblastTargetStepRoutines[];
+extern Callback g_BMagicFireblastTargetStepHandlers[];
 
 /* D_801F07D0 */
-extern Callback g_BMagicFireblastSlotModeRoutines[];
+extern Callback g_BMagicFireblastSlotModeHandlers[];
 
-/* The effects of the record table: header.mode picks the handler of g_BMagicFireblastSlotModeRoutines. */
+/* The effects of the record table: header.mode picks the handler of g_BMagicFireblastSlotModeHandlers. */
 typedef enum BMagicFireblastSlotMode {
     BMAGIC_FIREBLAST_SLOT_FLAME = 0,
     BMAGIC_FIREBLAST_SLOT_GLOW  = 1
 } BMagicFireblastSlotMode;
 
 /* D_801F07D8 */
-extern Callback     g_BMagicFireblastFlameStepRoutines[];
+extern Callback     g_BMagicFireblastFlameStepHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801F07F8 */
 extern BattleEffect g_BMagicFireblastEffects[];
@@ -30,7 +30,7 @@ extern BattleEffect g_BMagicFireblastEffects[];
 /* func_801EF580 */
 void               BMagic_FireblastDrawShadow(void);
 /* D_801F07E8 */
-extern Callback    g_BMagicFireblastGlowStepRoutines[];
+extern Callback    g_BMagicFireblastGlowStepHandlers[];
 extern MagicModule g_BMagicModule;
 
 /* The pixels BMagic_FireblastGlowUpdate moves a glow each frame: toward the side param.tick picks, and up. */

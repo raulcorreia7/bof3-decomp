@@ -18,7 +18,7 @@ segments:
     vram: 0x801F0400
     align: 4
     subsegments:
-      - [0x1800, bin, g_BMagicEffectModeRoutines]
+      - [0x1800, bin, g_BMagicEffectModeHandlers]
       - [0x1804, bin, D_801F0404]
       - [0x180C, bin, D_801F040C]
       - [0x181C, bin, D_801F041C]
@@ -26,7 +26,7 @@ segments:
       - [0x182C, bin, D_801F042C]
       - [0x1834, bin, D_801F0434]
       - [0x183C, bin, D_801F043C]
-      - [0x1840, bin, g_BMagicSuddenDeathOrbitRoutines]
+      - [0x1840, bin, g_BMagicSuddenDeathOrbitHandlers]
       - [0x1854, bin, D_801F0454]
       - [0x1858, bin, D_801F0458]
       - [0x185C, bin, D_801F045C]

@@ -20,5 +20,5 @@ Effect_CountUpAndStepAt120 = { addr = 0x801EF24C, type = "func", source = "Count
 Effect_CountUpAndFinishAt136 = { addr = 0x801EF29C, type = "func", source = "Raises the effect ticker (byte 0x0B), lowers byte 0x04 and counts the effect timer (byte 0x09) up; at 136 sets the active battler's ticker to 0xFF and clears the effect in magic122 (Flame Breath)." }
 BMagic_FlameBreathBeamDrawTextured = { addr = 0x801EF324, type = "func", source = "FlameBreath effect routine: beam draw textured. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FlameBreathBeamDrawGlow = { addr = 0x801EFBA8, type = "func", source = "FlameBreath effect routine: beam draw glow. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeRoutines = { addr = 0x801F02CC, source = "Handlers of magic122 (Flame Breath), run by header.mode (byte 0x01)." }
-g_BMagicFlameBreathBeamRoutines = { addr = 0x801F02D0, source = "table BMagic_FlameBreathBeamRun dispatches by its mode, step or sub-step index" }
+g_BMagicEffectModeHandlers = { addr = 0x801F02CC, source = "Handlers of magic122 (Flame Breath), run by header.mode (byte 0x01)." }
+g_BMagicFlameBreathBeamHandlers = { addr = 0x801F02D0, source = "table BMagic_FlameBreathBeamRun dispatches by its mode, step or sub-step index" }

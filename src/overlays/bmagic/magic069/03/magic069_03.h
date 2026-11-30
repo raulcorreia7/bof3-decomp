@@ -9,7 +9,7 @@
 extern u8 s_BattlePanelYOffsets[];
 extern u8 D_801EB109[];
 
-/* The effects the task spawns: header.mode picks the routine g_BMagicEffectModeRoutines runs. */
+/* The effects the task spawns: header.mode picks the routine g_BMagicEffectModeHandlers runs. */
 typedef enum BMagicInfluenceEffectMode {
     BMAGIC_INFLUENCE_EFFECT_RIGHT_RING,
     BMAGIC_INFLUENCE_EFFECT_LEFT_RING,
@@ -20,11 +20,11 @@ typedef enum BMagicInfluenceEffectMode {
 #define BMAGIC_INFLUENCE_RING_COUNT 3
 
 /* D_801F0504 */
-extern Callback g_BMagicInfluenceRightRingStepRoutines[];
+extern Callback g_BMagicInfluenceRightRingStepHandlers[];
 /* D_801F0518 */
-extern Callback g_BMagicInfluenceLeftRingStepRoutines[];
+extern Callback g_BMagicInfluenceLeftRingStepHandlers[];
 /* The mark steps follow the left ring's two steps. */
-extern Callback g_BMagicInfluenceMarkStepRoutines[];
+extern Callback g_BMagicInfluenceMarkStepHandlers[];
 
 /* The edge phases of the three triangles of each fan, in 64ths of a turn. */
 /* D_801F0534 */

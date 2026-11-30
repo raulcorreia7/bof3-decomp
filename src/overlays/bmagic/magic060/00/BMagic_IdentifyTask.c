@@ -11,7 +11,7 @@ static void func_801EF470(u8 item_id, u8 category, s32 y);
 MATCH void BMagic_IdentifyTask(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicIdentifyStepRoutines;
+    handlers = g_BMagicIdentifyStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 

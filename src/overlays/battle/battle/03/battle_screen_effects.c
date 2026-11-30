@@ -1,6 +1,9 @@
 /* The screen flash, the pose actor and the screen fade. */
 #include "battle_03.h"
 
+static void Battle_PlayPoseActor(void);
+static void Battle_StartPoseActor(void);
+
 /* func_801E63C0 */
 MATCH void Battle_UpdateScreenFlash(void) {
     StepHandlers3 handlers;
@@ -83,7 +86,7 @@ MATCH void Battle_UpdatePoseActor(void) {
 }
 
 /* func_801E679C */
-MATCH void Battle_StartPoseActor(void) {
+MATCH static void Battle_StartPoseActor(void) {
     PartyMember* work;
     u8*          table;
 
@@ -114,7 +117,7 @@ MATCH void Battle_StartPoseActor(void) {
 }
 
 /* func_801E68EC */
-MATCH void Battle_PlayPoseActor(void) {
+MATCH static void Battle_PlayPoseActor(void) {
     if (Script_AnimStepLoop() & BYTE_MASK) {
         Effect_Reset();
         return;

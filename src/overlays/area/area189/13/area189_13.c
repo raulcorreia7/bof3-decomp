@@ -246,7 +246,7 @@ MATCH void Area_DesertMapSkyFollow(void) {
     RotTransPers(vertex, (long*)screen, &depth, &flag);
 
     SELF(Actor)->screen_x = 0xA0;
-    if (g_Game.members[0].unk_14 != 0) {
+    if (g_Game.members[0].work[2] != 0) {
         SELF(Actor)->screen_y                   = D_1F800034[1];
         g_Game.members[0].screen_y.signed_value = D_1F800034[1];
     } else {

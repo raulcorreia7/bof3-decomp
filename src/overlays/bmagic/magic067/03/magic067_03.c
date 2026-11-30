@@ -5,7 +5,7 @@
 MATCH void BMagic_ChillTask(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicChillStepRoutines;
+    handlers = g_BMagicChillStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
@@ -150,15 +150,15 @@ MATCH static void BMagic_ChillRayStart(void) {
     PartyMember* work;
 
     func_800AFD9C();
-    SELF(PartyMember)->unk_0C = -0x40000;
-    SELF(PartyMember)->unk_10 = 0;
+    SELF(PartyMember)->work[0] = -0x40000;
+    SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->unk_10;
+    SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->work[0];
+    SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->work[1];
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     work                      = SELF(PartyMember);
     work->param.tick          = 0x34;
-    work->unk_14              = 0x2FFF;
+    work->work[2]             = 0x2FFF;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0x10;
     SELF(PartyMember)->header.step += 1;
@@ -306,7 +306,7 @@ MATCH static void BMagic_ChillFlashDraw(void) {
 
 /* func_801F02A0 */
 MATCH static void BMagic_DispatchEffectStepAt12(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 12, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 12, 2, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_QueueEntry.h"

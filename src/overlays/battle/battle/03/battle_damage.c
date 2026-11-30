@@ -2,6 +2,12 @@
 #include "battle_03.h"
 #include "common/copy.h"
 
+static u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip_reduction);
+static u32 Battle_RollHitOnParty(s16 damage, u32 battler_index, u32 target_index);
+static u32 Battle_RollHitOnEnemy(s16 damage, u8 attacker, u8 target);
+static u32 Battle_CalcPartyDefense(void);
+static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_value);
+
 /* func_801DBB78 */
 MATCH u32 Battle_ApplyDamage(u8 attacker_slot, u8 target_slot) {
     s32 damage;
@@ -200,7 +206,7 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
  * otherwise passing through the signed damage value unchanged.
  */
 /* func_801DC73C */
-MATCH u32 Battle_RollHitOnParty(s16 damage, u32 battler_index, u32 target_index) {
+MATCH static u32 Battle_RollHitOnParty(s16 damage, u32 battler_index, u32 target_index) {
     u16 flags;
     s32 threshold;
     u32 index;
@@ -252,7 +258,7 @@ clear:
  * by the attacker's status 0x8 roll, the target's 0x4 roll and the battler's accuracy roll.
  */
 /* func_801DC894 */
-MATCH u32 Battle_RollHitOnEnemy(s16 damage, u8 attacker, u8 target) {
+MATCH static u32 Battle_RollHitOnEnemy(s16 damage, u8 attacker, u8 target) {
     u8 threshold;
 
     if (g_Battle.flags & BATTLE_STATE_CRITICAL) {
@@ -285,7 +291,7 @@ MATCH u32 Battle_RollHitOnEnemy(s16 damage, u8 attacker, u8 target) {
     return 0;
 }
 
-MATCH u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip_reduction) {
+MATCH static u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip_reduction) {
     s32 damage;
     s32 band;
 
@@ -332,7 +338,7 @@ MATCH u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip_reduct
 }
 
 /* func_801DCCB0 */
-MATCH u32 Battle_CalcPartyDefense(void) {
+MATCH static u32 Battle_CalcPartyDefense(void) {
     u32 total;
     u32 i;
     u32 sum;
@@ -356,7 +362,7 @@ MATCH u32 Battle_CalcPartyDefense(void) {
  * (stride 0x118). */
 
 /* func_801DCD50 */
-MATCH u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_value) {
+MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_value) {
     s32  value;
     s32  damage;
     u32  slot;
@@ -411,7 +417,7 @@ MATCH void Battle_SetPoisonDamage(u32 battler_index) {
     }
 }
 
-MATCH void func_801DCFD0(void) {
+MATCH static void func_801DCFD0(void) {
     Cpy16* src;
     Cpy16* dst;
     Cpy16* end;

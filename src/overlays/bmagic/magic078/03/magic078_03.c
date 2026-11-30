@@ -65,13 +65,13 @@ MATCH static void BMagic_LeechPowerShellTask(void) {
 
     if (SELF(PartyMember)->header.step < 3) {
         if ((g_FrameCount & BYTE_MASK) == 0x40) {
-            SELF(PartyMember)->unk_0C = 0x1000;
+            SELF(PartyMember)->work[0] = 0x1000;
         } else {
-            SELF(PartyMember)->unk_0C = (g_FrameCount & 0x3F) << 6;
+            SELF(PartyMember)->work[0] = (g_FrameCount & 0x3F) << 6;
         }
     }
 
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 2), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 2), SELF(PartyMember)->header.step);
 
     if (g_BattleEffectBattler->param.tick != 0xFF) {
         func_801EFEB8();
@@ -105,7 +105,7 @@ MATCH static void BMagic_LeechPowerShellAim(void) {
     s32 dir;
 
     angle = ratan2(g_Battle.selected_actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed, g_Battle.selected_actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed);
-    dir   = SELF(PartyMember)->unk_0C;
+    dir   = SELF(PartyMember)->work[0];
     if (dir < 0) {
         dir += 0x3F;
     }
@@ -291,7 +291,7 @@ MATCH static void func_801EFEB8(void) {
     work = SELF(PartyMember);
     setVector(&rot, 0, 0, 0);
     if (work->slot == 13) {
-        rot.vz = work->unk_0C;
+        rot.vz = work->work[0];
     }
     setVector(&pos, (work->pos.x.fixed >> 9) - 0x4000, (work->pos.y.fixed >> 9) - 0x4000, -COORD_INT(work->pos.z) / 2);
     RotTransMatrix(&pos, matrix, &flags);

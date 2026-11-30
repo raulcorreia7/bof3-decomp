@@ -24,6 +24,6 @@ BMagic_LastResortBeamRise = { addr = 0x801EFACC, type = "func", source = "LastRe
 BMagic_LastResortBeamShrink = { addr = 0x801EFB5C, type = "func", source = "LastResort effect routine: beam shrink. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LastResortBeamDrawColumn = { addr = 0x801EFC44, type = "func", source = "LastResort effect routine: beam draw column. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LastResortBeamDrawSparks = { addr = 0x801F05C8, type = "func", source = "LastResort effect routine: beam draw sparks. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeRoutines = { addr = 0x801F08B0, source = "Handlers of magic167 (Last Resort), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801F08B0, source = "Handlers of magic167 (Last Resort), run by header.mode (byte 0x01)." }
 D_801F08B8 = { addr = 0x801F08B8, source = "Step handlers of magic167, run by header.step (byte 0x02) from func_801EF31C." }
 D_801F08C4 = { addr = 0x801F08C4, source = "Step handlers of magic167, run by header.step (byte 0x02) from func_801EF9B8." }

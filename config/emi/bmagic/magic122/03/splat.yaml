@@ -16,6 +16,6 @@ segments:
     vram: 0x801F02CC
     align: 4
     subsegments:
-      - [0x16CC, bin, g_BMagicEffectModeRoutines]
-      - [0x16D0, bin, g_BMagicFlameBreathBeamRoutines]
+      - [0x16CC, bin, g_BMagicEffectModeHandlers]
+      - [0x16D0, bin, g_BMagicFlameBreathBeamHandlers]
   - [0x16E4]

@@ -8,31 +8,31 @@ MATCH static void BMagic_SteroidsSpikeSpin(void) {
     u8  value3;
 
     Battle_ProjectRange();
-    if ((SELF(PartyMember)->unk_0C == 4) && (SELF(PartyMember)->timer < 5U)) {
+    if ((SELF(PartyMember)->work[0] == 4) && (SELF(PartyMember)->timer < 5U)) {
         value2 = RANDOM_MASK(3) | 0x40;
     } else {
         value2 = RANDOM_MASK(3) | 0x18;
     }
     BMagic_SetXFixed(value2);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
-    if (SELF(PartyMember)->unk_0C < 4) {
-        value                     = SELF(PartyMember)->unk_10 + 1;
-        SELF(PartyMember)->unk_10 = value;
+    if (SELF(PartyMember)->work[0] < 4) {
+        value                      = SELF(PartyMember)->work[1] + 1;
+        SELF(PartyMember)->work[1] = value;
         if (!(value & 0x7)) {
-            SELF(PartyMember)->unk_0C += 1;
+            SELF(PartyMember)->work[0] += 1;
         }
     }
-    SELF(PartyMember)->unk_09 += SELF(PartyMember)->unk_0C;
-    if (SELF(PartyMember)->unk_0C == 4) {
+    SELF(PartyMember)->unk_09 += SELF(PartyMember)->work[0];
+    if (SELF(PartyMember)->work[0] == 4) {
         value3                   = SELF(PartyMember)->timer - 1;
         SELF(PartyMember)->timer = value3;
         if (!(value3 & BYTE_MASK)) {
             if (SELF(PartyMember)->param.tick == 0) {
                 SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
             }
-            SELF(PartyMember)->unk_10 = 8;
-            SELF(PartyMember)->unk_14 = 8;
-            SELF(PartyMember)->unk_20 = 8;
+            SELF(PartyMember)->work[1] = 8;
+            SELF(PartyMember)->work[2] = 8;
+            SELF(PartyMember)->work[5] = 8;
             SELF(PartyMember)->header.step += 1;
         }
     }

@@ -1,6 +1,9 @@
 /* The ability command: choosing the ability and its target. */
 #include "battle_15.h"
 
+static void Battle_InitAbilityPanel(void);
+static bool Battle_IsAbilityLocked(void);
+
 /* func_80096F00 */
 MATCH void Battle_RunAbilityCommand(void) {
     g_BattleAbilityCommandStepHandlers[g_Battle.ui_step]();
@@ -194,7 +197,7 @@ INCLUDE_ASM(Battle_ChooseAbility);
  * the active selection-scratch entry.
  */
 /* func_80097574 */
-MATCH bool Battle_IsAbilityLocked(void) {
+MATCH static bool Battle_IsAbilityLocked(void) {
     u8* slot = (u8*)&D_80148656;
     u8* entry;
 
@@ -426,7 +429,7 @@ MATCH u8 Battle_ReturnTrue_80097EB8(void) {
 }
 
 /* func_80097EC0 */
-MATCH void Battle_InitAbilityPanel(void) {
+MATCH static void Battle_InitAbilityPanel(void) {
     BattleAbilityPanel* panel;
     BattleTurn*         actor_turn;
     u32                 flags;

@@ -1,6 +1,11 @@
 /* The turn order: who can act, the order of a round and the target stepping. */
 #include "battle_03.h"
 
+static u32 Battle_FindLevelThreshold(u8 compare_value, u32 side);
+static u8  Battle_IsBattlerAble(u32 battler_index);
+static u8  Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold);
+static u8  Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold);
+
 /* func_801DAAE4 */
 MATCH void Battle_BuildTurnOrder(void) {
     BattleRank held;
@@ -172,7 +177,7 @@ MATCH u8 Battle_FlagPreemptiveTurns(void) {
     return local_hits;
 }
 
-MATCH u8 Battle_IsBattlerAble(u32 battler_index) {
+MATCH static u8 Battle_IsBattlerAble(u32 battler_index) {
     u32 index;
     u32 subindex;
     u32 offset;
@@ -200,7 +205,7 @@ MATCH u8 Battle_IsBattlerAble(u32 battler_index) {
 }
 
 /* func_801DB3A0 */
-MATCH u8 Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold) {
+MATCH static u8 Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold) {
     u16 value;
     int threshold;
     /* FAKE: pin the scaled row offset to v1 so the load keeps v1. */
@@ -217,7 +222,7 @@ MATCH u8 Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_threshold, u32
 }
 
 /* func_801DB3E4 */
-MATCH u8 Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold) {
+MATCH static u8 Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold) {
     u16 value;
     int threshold;
     /* FAKE: pin the scaled row offset to v1 so the load keeps v1. */
@@ -233,7 +238,7 @@ MATCH u8 Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_threshold, u32
     return 0;
 }
 
-MATCH u32 Battle_FindLevelThreshold(u8 compare_value, u32 side) {
+MATCH static u32 Battle_FindLevelThreshold(u8 compare_value, u32 side) {
     const volatile u8* base;
     const volatile u8* thresholds;
     u8                 index;
@@ -467,7 +472,7 @@ MATCH u8 Battle_CanBattlerAct(u32 battler_index) {
 }
 
 /* func_801DBB20 */
-MATCH PartyMember* Battle_FindPartyMember(u8 selector) {
+MATCH static PartyMember* Battle_FindPartyMember(u8 selector) {
     u8 i;
 
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {

@@ -205,7 +205,7 @@ MATCH static void func_801EF490(void) {
 MATCH void BMagic_ThundrStrikeCopyRun(void) {
     StepHandlers4 handlers;
 
-    handlers = g_BMagicThundrStrikeCopyStepRoutines;
+    handlers = g_BMagicThundrStrikeCopyStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();

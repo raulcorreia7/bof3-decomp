@@ -17,8 +17,8 @@ segments:
     align: 4
     subsegments:
       - [0x1D84, bin, magic173_03_data]
-      - [0x1D88, bin, g_BMagicEffectModeRoutines]
-      - [0x1D90, bin, g_BMagicIntimidateStreakStepRoutines]
-      - [0x1DA0, bin, g_BMagicIntimidateImpactStepRoutines]
+      - [0x1D88, bin, g_BMagicEffectModeHandlers]
+      - [0x1D90, bin, g_BMagicIntimidateStreakStepHandlers]
+      - [0x1DA0, bin, g_BMagicIntimidateImpactStepHandlers]
       - [0x1DB0, bin, BMagic_Trail]
   - [0x1EB0]

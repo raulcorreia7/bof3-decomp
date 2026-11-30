@@ -50,7 +50,7 @@ MATCH static void BMagic_VenomStart(void) {
 /* func_801EEF18 */
 MATCH static void BMagic_VenomSpriteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    g_BMagicVenomSpriteRoutines[SELF(PartyMember)->header.step]();
+    g_BMagicVenomSpriteHandlers[SELF(PartyMember)->header.step]();
     if ((SELF(PartyMember)->header.flags & ACTOR_FLAG_IN_USE) && (SELF(PartyMember)->header.step != 0)) {
         Area_AddGridActor();
     }
@@ -122,7 +122,7 @@ MATCH void func_801EF1E0(void) {
 
 /* func_801EF284 */
 MATCH static void BMagic_VenomRingRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicVenomRingRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicVenomRingHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_VenomRingDrawFan();
@@ -138,7 +138,7 @@ MATCH static void BMagic_VenomRingStart(void) {
     task                     = SELF(PartyMember);
     task->screen_x.value     = task->param.tick * 26 + 0x98;
     value                    = D_801EFA6C[task->param.tick];
-    task->unk_14             = 0x20;
+    task->work[2]            = 0x20;
     task->unk_09             = 0x3C;
     task->screen_y.value     = value + 0x50;
     SELF(PartyMember)->timer = 0;
@@ -163,7 +163,7 @@ MATCH static void BMagic_VenomRingDrawFan(void) {
     POLY_G3* prim;
     s32      i;
 
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_14;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 8;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 8;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 4;
@@ -189,8 +189,8 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
     POLY_G4* prim;
     s32      i;
 
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_14;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_14 * 2 + RANDOM_MASK(7);
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[2] * 2 + RANDOM_MASK(7);
     g_ScratchPadVectors[0].vx    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);
     g_ScratchPadVectors[0].vy    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]);
     g_ScratchPadVectors[1].vx    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);

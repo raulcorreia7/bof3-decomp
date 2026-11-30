@@ -45,12 +45,12 @@ MATCH void BMagic_FireblastDrawShadow(void) {
 
 /* func_801EF7FC */
 MATCH void BMagic_FireblastSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicFireblastSlotModeRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicFireblastSlotModeHandlers, 1, g_Self);
 }
 
 /* func_801EF840 */
 MATCH static void BMagic_FireblastFlameUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicFireblastFlameStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicFireblastFlameStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         Effect_DrawFlameColumn();
@@ -78,7 +78,7 @@ MATCH static void BMagic_FireblastGlowUpdate(void) {
     u16          x;
     u16          y;
 
-    SYS_DISPATCH_BYTE(g_BMagicFireblastGlowStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicFireblastGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         work = SELF(PartyMember);

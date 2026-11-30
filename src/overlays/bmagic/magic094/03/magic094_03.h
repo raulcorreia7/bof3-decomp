@@ -9,7 +9,7 @@
 extern s32 D_1F800000_WORD[];
 
 /* D_801EF988 */
-extern Callback    g_BMagicFrostRingTaskRoutines[];
+extern Callback    g_BMagicFrostRingTaskHandlers[];
 extern MagicModule g_BMagicModule;
 
 #endif

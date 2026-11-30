@@ -37,6 +37,6 @@ g_BMagicShieldGemUpperShades = { addr = 0x801F0E74, source = "The RGB shades of 
 g_BMagicShieldGemLowerShades = { addr = 0x801F0EA4, source = "The RGB shades of the gem's lower fan: per variant, four rows." }
 g_BMagicShieldDiscTints = { addr = 0x801F0ED4, source = "One RGB row per variant, scaled by the battler effect timer, for the disc." }
 g_BMagicShieldRingTints = { addr = 0x801F0EE0, source = "One RGB row per variant, scaled by the battler effect timer, for the ring." }
-g_BMagicEffectModeRoutines = { addr = 0x801F0EEC, source = "Handlers of magic083 (Shield), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-g_BMagicShieldBattlerStepRoutines = { addr = 0x801F0EF0, source = "The steps of a battler effect, run by header.step from BMagic_ShieldBattlerUpdate." }
+g_BMagicEffectModeHandlers = { addr = 0x801F0EEC, source = "Handlers of magic083 (Shield), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicShieldBattlerStepHandlers = { addr = 0x801F0EF0, source = "The steps of a battler effect, run by header.step from BMagic_ShieldBattlerUpdate." }
 g_BMagicShieldGems = { addr = 0x801F0F1C, source = "The pool of 24 gems BMagic_AllocEffect claims." }

@@ -3,6 +3,19 @@
 #include "menu/inventory.h"
 #include "sys/exe.h"
 
+static void Battle_DrawApPanel(void);
+static void Battle_DrawPanelFrame(s16 x, s16 y, u8 width, u8 height);
+static void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y);
+static void Battle_DrawGeneList(void);
+static void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_b, u8 title_index);
+static void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type);
+static void Battle_DrawCommandList(void);
+static void Menu_DrawInventoryWindow(MenuPanelTask* task);
+static void func_800B2C90(MenuPanelTask* task);
+static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 hide_changes, MenuPanelTask* task);
+static void Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
+static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected);
+
 MATCH u8 func_800B0058(void) {
     BATTLE_BATTLER_STEP_RULE(D_800B6C74, D_800B6C68, MEM_PTR(u8, 0x800E40CFu));
 }
@@ -18,7 +31,7 @@ MATCH void func_800B0118(void) {
 }
 
 /* func_800B0180 */
-MATCH void Battle_RunChoicePanelMode(void) {
+MATCH static void Battle_RunChoicePanelMode(void) {
     ModeHandlers5 handlers;
 
     handlers = g_BattleChoicePanelModeHandlers;
@@ -110,7 +123,7 @@ MATCH void Battle_ApPanelSlideOut(void) {
 #define SEL_SLOT     (*MEM_PTR(u8, &D_801462E7))
 
 /* func_800B0498 */
-MATCH void Battle_DrawApPanel(void) {
+MATCH static void Battle_DrawApPanel(void) {
     u8*  style;
     s32  sel_substate;
     s32  panel_count;
@@ -154,7 +167,7 @@ MATCH void Battle_DrawApPanel(void) {
 #define BATTLE_PANEL_TEXTURE_Y 0x100
 
 /* func_800B06F4 */
-MATCH void Battle_DrawPanelFrame(s16 x, s16 y, u8 width, u8 height) {
+MATCH static void Battle_DrawPanelFrame(s16 x, s16 y, u8 width, u8 height) {
     s16 px;
     u8  i;
     u8  j;
@@ -223,7 +236,7 @@ MATCH void Battle_ChoiceBoxesSlideOut(void) {
 
 /* Draws the three choice boxes 48 apart; bit 7 of the selection fixes one, else the hand marks it. */
 /* func_800B0B0C */
-MATCH void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y) {
+MATCH static void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y) {
     u8 slot;
     u8 selection;
 
@@ -314,7 +327,7 @@ MATCH void Battle_GeneListSlideRight(void) {
  */
 /* Battle_DrawGeneList */
 /* func_800B0F9C */
-MATCH void Battle_DrawGeneList(void) {
+MATCH static void Battle_DrawGeneList(void) {
     s32 entry;
     u16 line_y;
     s32 line;
@@ -461,7 +474,7 @@ MATCH void Battle_CommandGridSlideOut(void) {
  * and the price text, and the cursor box.
  */
 /* func_800B1728 */
-MATCH void Battle_DrawCommandList(void) {
+MATCH static void Battle_DrawCommandList(void) {
     s32 entry;
     u16 line_y;
     s32 line;
@@ -513,7 +526,7 @@ MATCH void Battle_DrawCommandList(void) {
 /* Draws the battle list box: the frame, the DATA/BEST title over the header, the
  * row and column guide lines and the corner posts that close them. The third and
  * fourth arguments are the panel task's bytes 8 and 9 the callers pass through. */
-MATCH void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_b, u8 title_index) {
+MATCH static void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_b, u8 title_index) {
     u8* title;
     u8  i;
     s32 shift;
@@ -548,7 +561,7 @@ MATCH void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_b, u8 t
 }
 
 /* func_800B1DAC */
-MATCH void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type) {
+MATCH static void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type) {
     SPRT* sprt;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256) & HALF_MASK);
@@ -563,7 +576,7 @@ MATCH void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type) {
 }
 
 /* func_800B1F04 */
-MATCH void Battle_DrawSelectionFrame(s16 x, s16 y, s32 width, s16 height, u8 color, u8 mask) {
+MATCH static void Battle_DrawSelectionFrame(s16 x, s16 y, s32 width, s16 height, u8 color, u8 mask) {
     u8       rgb[3];
     u8       base;
     u8       i;
@@ -741,7 +754,7 @@ MATCH void Battle_RunEquipChoicePanel(void) {
 }
 
 /* func_800B24CC */
-MATCH void Battle_EquipChoicePanelSlideIn(void) {
+MATCH static void Battle_EquipChoicePanelSlideIn(void) {
     MenuPanelTask* task = g_UIPanelCurrent;
     s16            value;
 
@@ -754,7 +767,7 @@ MATCH void Battle_EquipChoicePanelSlideIn(void) {
 }
 
 /* func_800B250C */
-MATCH void Battle_PanelSlideOutOption_800B250C(void) {
+MATCH static void Battle_PanelSlideOutOption_800B250C(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
@@ -772,7 +785,7 @@ MATCH void Battle_RunUseEquipPanel(void) {
 
 /* The battle copy of the menu inventory panel: seven visible lines and a shorter frame, without the vital-tab marks. */
 /* func_800B25C0 */
-MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
+MATCH static void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     u8   scroll_y;
     u8   line_count;
     u8   item;
@@ -875,7 +888,7 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
 /* Draws the ability panel: the ability icons of every row, their
  * names and the frame behind them.
  */
-MATCH void func_800B2C90(MenuPanelTask* task) {
+MATCH static void func_800B2C90(MenuPanelTask* task) {
     Ability* ability_obj;
     u8*      types;
     u8       scroll_y;
@@ -969,7 +982,7 @@ MATCH void func_800B2C90(MenuPanelTask* task) {
 }
 
 /* func_800B326C */
-MATCH void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
+MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
     MenuDrawPanelIcon(x, y, u, v, clut, color);
 }
 
@@ -982,7 +995,7 @@ void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
  * equipped items would give (func_80164EF8), and the six equipment rows with their icons.
  * The labels, slot icons and slot categories come from the panel tables object. */
 /* func_800B3324 */
-MATCH void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 hide_changes, MenuPanelTask* task) {
+MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 hide_changes, MenuPanelTask* task) {
     struct {
         u8  pad[32];
         u8  flags[8];
@@ -1098,7 +1111,7 @@ MATCH void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 h
 
 /* The battle copy of the equip list: seven visible rows and a shorter frame. */
 /* func_800B3AE8 */
-MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
+MATCH static void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     u8   scroll_y;
     u8   scroll_rows;
     u8   slot;
@@ -1210,7 +1223,7 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
  * the addresses are the binary's own. */
 
 /* func_800B4220 */
-MATCH void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected) {
+MATCH static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected) {
     s16 slot_x;
     u8* style;
 

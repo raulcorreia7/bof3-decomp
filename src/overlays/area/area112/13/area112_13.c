@@ -290,8 +290,8 @@ MATCH bool func_801F3CF0(void) {
     s32 delta_y;
 
     for (i = 0; i < g_Game.party_size; i++) {
-        x = FIX_INT(g_Game.members[i].pos.x.fixed + g_Game.members[i].unk_0C * g_Game.members[i].unk_09);
-        y = FIX_INT(g_Game.members[i].pos.y.fixed + g_Game.members[i].unk_10 * g_Game.members[i].unk_09);
+        x = FIX_INT(g_Game.members[i].pos.x.fixed + g_Game.members[i].work[0] * g_Game.members[i].unk_09);
+        y = FIX_INT(g_Game.members[i].pos.y.fixed + g_Game.members[i].work[1] * g_Game.members[i].unk_09);
         for (j = 0; j < 4; j++) {
             delta_x = abs(x - D_801F492C[j].x);
             delta_y = abs(y - D_801F492C[j].y);

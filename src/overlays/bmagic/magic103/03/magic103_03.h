@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The effects the task starts: header.mode picks the handler g_BMagicEffectModeRoutines runs. */
+/* The effects the task starts: header.mode picks the handler g_BMagicEffectModeHandlers runs. */
 typedef enum BMagicSimoonEffectMode {
     BMAGIC_SIMOON_EFFECT_DOME   = 0,
     BMAGIC_SIMOON_EFFECT_GLOW   = 1,
@@ -13,15 +13,15 @@ typedef enum BMagicSimoonEffectMode {
 } BMagicSimoonEffectMode;
 
 /* D_801F07A0 */
-extern Callback g_BMagicSimoonDomeStepRoutines[];
+extern Callback g_BMagicSimoonDomeStepHandlers[];
 /* D_801F07AC */
 extern Vec3S32  g_BMagicSimoonGlowOffsets[];
 
 /* D_801F07C4 */
-extern Callback g_BMagicSimoonGlowStepRoutines[];
+extern Callback g_BMagicSimoonGlowStepHandlers[];
 
 /* D_801F07D4 */
-extern Callback    g_BMagicSimoonShadowStepRoutines[];
+extern Callback    g_BMagicSimoonShadowStepHandlers[];
 extern MagicModule g_BMagicModule;
 
 #endif

@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x18, bin, g_BMagicThundrStrikeCopyStepRoutines]
+      - [0x18, bin, g_BMagicThundrStrikeCopyStepHandlers]
       - [0x28, c, magic004_03]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -18,8 +18,8 @@ segments:
     align: 4
     subsegments:
       - [0x1210, bin, D_801EFE10]
-      - [0x1234, bin, g_BMagicThundrStrikePlaceAtActorStepRoutines]
-      - [0x1240, bin, g_BMagicThundrStrikeHitStepRoutines]
-      - [0x1258, bin, g_BMagicEffectModeRoutines]
-      - [0x1260, bin, BMagic_StepRoutines]
+      - [0x1234, bin, g_BMagicThundrStrikePlaceAtActorStepHandlers]
+      - [0x1240, bin, g_BMagicThundrStrikeHitStepHandlers]
+      - [0x1258, bin, g_BMagicEffectModeHandlers]
+      - [0x1260, bin, BMagic_StepHandlers]
   - [0x126C]

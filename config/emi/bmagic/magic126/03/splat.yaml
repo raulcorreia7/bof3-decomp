@@ -16,13 +16,13 @@ segments:
     vram: 0x801F125C
     align: 4
     subsegments:
-      - [0x265C, bin, g_BMagicEffectModeRoutines]
-      - [0x2668, bin, g_BMagicShadowBreathGlowStepRoutines]
-      - [0x2678, bin, g_BMagicShadowBreathPillarStepRoutines]
-      - [0x2688, bin, g_BMagicShadowBreathOrbStepRoutines]
+      - [0x265C, bin, g_BMagicEffectModeHandlers]
+      - [0x2668, bin, g_BMagicShadowBreathGlowStepHandlers]
+      - [0x2678, bin, g_BMagicShadowBreathPillarStepHandlers]
+      - [0x2688, bin, g_BMagicShadowBreathOrbStepHandlers]
       - [0x2698, bin, g_BMagicShadowBreathOrbTints]
-      - [0x26A8, bin, g_BMagicShadowBreathMoteModeRoutines]
-      - [0x26AC, bin, g_BMagicShadowBreathMoteStepRoutines]
+      - [0x26A8, bin, g_BMagicShadowBreathMoteModeHandlers]
+      - [0x26AC, bin, g_BMagicShadowBreathMoteStepHandlers]
       - [0x26BC, bin, g_BMagicShadowBreathMotes]
       - [0x26C0, bin, D_801F12C0]
       - [0x26D8, bin, D_801F12D8]

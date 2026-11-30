@@ -17,9 +17,9 @@ segments:
     vram: 0x801F0D54
     align: 4
     subsegments:
-      - [0x2154, bin, g_BMagicEffectModeRoutines]
-      - [0x2164, bin, g_BMagicCombustionActorStepRoutines]
-      - [0x217C, bin, g_BMagicCombustionShadowStepRoutines]
-      - [0x218C, bin, g_BMagicCombustionSparkStepRoutines]
-      - [0x2198, bin, g_BMagicCombustionWaveStepRoutines]
+      - [0x2154, bin, g_BMagicEffectModeHandlers]
+      - [0x2164, bin, g_BMagicCombustionActorStepHandlers]
+      - [0x217C, bin, g_BMagicCombustionShadowStepHandlers]
+      - [0x218C, bin, g_BMagicCombustionSparkStepHandlers]
+      - [0x2198, bin, g_BMagicCombustionWaveStepHandlers]
   - [0x21AC]

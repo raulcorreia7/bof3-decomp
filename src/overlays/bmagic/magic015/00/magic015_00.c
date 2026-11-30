@@ -3,7 +3,7 @@
 
 /* func_801EECA0 */
 MATCH void BMagic_ChargeUpdate(void) {
-    StepHandlers4 table = g_BMagicChargeTaskModeRoutines;
+    StepHandlers4 table = g_BMagicChargeTaskModeHandlers;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
@@ -65,7 +65,7 @@ MATCH static void BMagic_ChargeEnd(void) {
 
 /* func_801EF248 */
 MATCH void BMagic_RestTaskB(void) {
-    StepHandlers4 table = g_BMagicRestTaskBStepRoutines;
+    StepHandlers4 table = g_BMagicRestTaskBStepHandlers;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
@@ -115,7 +115,7 @@ MATCH static void Effect_StartPlaying_801EF610(void) {
 
 /* func_801EF644 */
 MATCH void BMagic_FlyingKickUpdate(void) {
-    StepHandlers4 table = g_BMagicFlyingKickTaskModeRoutines;
+    StepHandlers4 table = g_BMagicFlyingKickTaskModeHandlers;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
@@ -171,7 +171,7 @@ MATCH static void Effect_StartPlaying_801EF9B0(void) {
 
 /* func_801EFA28 */
 MATCH void BMagic_ChargeLeadUpdate(void) {
-    StepHandlers8 handlers = g_BMagicChargeLeadStepRoutines;
+    StepHandlers8 handlers = g_BMagicChargeLeadStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -215,13 +215,13 @@ MATCH static void BMagic_ChargeLeadStrike(void) {
         }
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0x03));
         Battle_MarkDamaged(g_Battle.target_selector);
-        record       = SELF(PartyMember);
-        heading      = ratan2(g_BattleEffectBattler->pos.x.fixed - record->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - record->pos.y.fixed);
-        work         = SELF(PartyMember);
-        work->unk_0C = heading;
-        work->unk_14 = 0x40;
-        work->unk_09 = 0x10;
-        work->unk_20 = -8;
+        record        = SELF(PartyMember);
+        heading       = ratan2(g_BattleEffectBattler->pos.x.fixed - record->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - record->pos.y.fixed);
+        work          = SELF(PartyMember);
+        work->work[0] = heading;
+        work->work[2] = 0x40;
+        work->unk_09  = 0x10;
+        work->work[5] = -8;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -232,13 +232,13 @@ MATCH static void BMagic_ChargeLeadReturn(void) {
     s32          dz;
     u8           timer;
 
-    SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(SELF(PartyMember)->unk_0C), 0x2000);
-    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->unk_0C), 0x2000);
+    SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(SELF(PartyMember)->work[0]), 0x2000);
+    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->work[0]), 0x2000);
     work                   = SELF(PartyMember);
-    dz                     = work->unk_14 + work->unk_20;
+    dz                     = work->work[2] + work->work[5];
     timer                  = work->unk_09 - 1;
     work->unk_09           = timer;
-    work->unk_14           = dz;
+    work->work[2]          = dz;
     COORD_INT(work->pos.z) = (u16)COORD_INT(work->pos.z) + dz;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
@@ -298,7 +298,7 @@ MATCH static void Effect_End(void) {
 MATCH void BMagic_ChargeTrailUpdate(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicChargeTrailStepRoutines;
+    handlers = g_BMagicChargeTrailStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
@@ -345,11 +345,11 @@ MATCH static void BMagic_ChargeTrailApproach(void) {
     selected = &g_Battle.selected_actor;
     func_800AF2B4((BattleRange*)*selected, 0x60);
     if (func_800AF66C((BattleRange*)*selected, 0xC000) != 0) {
-        SELF(PartyMember)->unk_0C = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
-        work                      = SELF(PartyMember);
-        work->unk_14              = 0x40;
-        work->unk_09              = 0x10;
-        work->unk_20              = -8;
+        SELF(PartyMember)->work[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+        work                       = SELF(PartyMember);
+        work->work[2]              = 0x40;
+        work->unk_09               = 0x10;
+        work->work[5]              = -8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -358,10 +358,10 @@ MATCH static void BMagic_ChargeTrailApproach(void) {
 MATCH static void BMagic_ChargeTrailReturn(void) {
     u8 timer;
 
-    SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(SELF(PartyMember)->unk_0C), 0x2000);
-    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->unk_0C), 0x2000);
-    SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
-    COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + SELF(PartyMember)->unk_14;
+    SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(SELF(PartyMember)->work[0]), 0x2000);
+    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->work[0]), 0x2000);
+    SELF(PartyMember)->work[2] += SELF(PartyMember)->work[5];
+    COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + SELF(PartyMember)->work[2];
     timer                               = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09           = timer;
     if (timer == 0) {
@@ -414,8 +414,8 @@ MATCH static void func_801F045C(void) {
             task->unk_5D              = tint;
         }
         task                      = SELF(PartyMember);
-        task->unk_14              = 0x80;
-        task->unk_20              = -2;
+        task->work[2]             = 0x80;
+        task->work[5]             = -2;
         task->scale.x             = 0x10000;
         task->scale.y             = 0x10000;
         task->unk_48              = 2;
@@ -434,8 +434,8 @@ MATCH static void func_801F0570(void) {
     func_800AF4A0((BattleRange*)*selected, 0x1800, 0);
     work                   = SELF(PartyMember);
     timer                  = work->unk_09 - 1;
-    dz                     = work->unk_14 + work->unk_20;
-    work->unk_14           = dz;
+    dz                     = work->work[2] + work->work[5];
+    work->work[2]          = dz;
     COORD_INT(work->pos.z) = (u16)COORD_INT(work->pos.z) + dz;
     work->scale.x          = work->scale.x - 0x800;
     work->scale.y          = work->scale.y + 0x1000;
@@ -491,8 +491,8 @@ MATCH static void func_801F0770(void) {
         member          = SELF(PartyMember);
         member->unk_48  = 0;
         flag            = SELF(PartyMember);
-        member->unk_14  = 0x48;
-        member->unk_20  = -8;
+        member->work[2] = 0x48;
+        member->work[5] = -8;
         member->scale.x = COORD_ONE;
         member->scale.y = COORD_ONE;
         if (flag->param.tick == 0) {
@@ -527,10 +527,10 @@ MATCH static void func_801F0864(void) {
     }
     Script_AnimStepOnce();
     func_800AF4A0(g_BattleActiveActor, 0x2000, 0);
-    speed                               = SELF(PartyMember)->unk_14 + SELF(PartyMember)->unk_20;
-    SELF(PartyMember)->unk_14           = speed;
+    speed                               = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
+    SELF(PartyMember)->work[2]          = speed;
     COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + speed;
-    if ((SELF(PartyMember)->unk_14 < 0) && (SELF(PartyMember)->pos.z.fixed < g_Battle.selected_actor->pos.z.fixed)) {
+    if ((SELF(PartyMember)->work[2] < 0) && (SELF(PartyMember)->pos.z.fixed < g_Battle.selected_actor->pos.z.fixed)) {
         if (SELF(PartyMember)->param.tick != 0) {
             g_BattleEffectBattler->param.tick--;
             Effect_Reset();
@@ -561,7 +561,7 @@ MATCH static void func_801F0B8C(void) {
 MATCH static void BMagic_FlyingKickImageUpdate(void) {
     Callback handlers[7];
 
-    __builtin_memcpy(handlers, g_BMagicFlyingKickImageStepRoutines, sizeof(handlers));
+    __builtin_memcpy(handlers, g_BMagicFlyingKickImageStepHandlers, sizeof(handlers));
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
@@ -579,11 +579,11 @@ MATCH static void BMagic_FlyingKickImageUpdate(void) {
 
 /* func_801F0D48 */
 MATCH static void BMagic_FlyingKickImageStart(void) {
-    SELF(PartyMember)->unk_14 = 0x80;
-    SELF(PartyMember)->unk_20 = -0x10;
-    SELF(PartyMember)->unk_27 = BATTLE_ACTIVE_WORK->unk_27;
-    SELF(PartyMember)->unk_09 = 0x14;
-    SELF(PartyMember)->timer  = 7;
+    SELF(PartyMember)->work[2] = 0x80;
+    SELF(PartyMember)->work[5] = -0x10;
+    SELF(PartyMember)->unk_27  = BATTLE_ACTIVE_WORK->unk_27;
+    SELF(PartyMember)->unk_09  = 0x14;
+    SELF(PartyMember)->timer   = 7;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -594,9 +594,9 @@ MATCH static void BMagic_FlyingKickImageRise(void) {
     u8           timer;
     func_800AF4A0((BattleRange*)g_BattleSelectedActor, 0x3800, 0);
     work = SELF(PartyMember);
-    dz   = work->unk_14 + work->unk_20;
+    dz   = work->work[2] + work->work[5];
     work->unk_09 -= 1;
-    work->unk_14             = dz;
+    work->work[2]            = dz;
     COORD_INT(work->pos.z)   = (u16)COORD_INT(work->pos.z) + dz;
     timer                    = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer;
@@ -617,8 +617,8 @@ MATCH static void BMagic_FlyingKickImageStrike(void) {
         SELF(PartyMember)->unk_09 = count + 1;
     }
     if (func_800AF5FC((BattleRange*)*selected, 0xC000) != 0) {
-        SELF(PartyMember)->unk_14 = 0x48;
-        SELF(PartyMember)->unk_20 = -8;
+        SELF(PartyMember)->work[2] = 0x48;
+        SELF(PartyMember)->work[5] = -8;
         func_800A9820(g_Battle.target_selector);
         if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
             Battle_PlayActiveBattlerSE(2, 0);
@@ -635,10 +635,10 @@ MATCH static void BMagic_FlyingKickImageFall(void) {
 
     Script_AnimStepOnce();
     func_800AF4A0(g_BattleActiveActor, 0x2000, 0);
-    speed                               = SELF(PartyMember)->unk_14 + SELF(PartyMember)->unk_20;
-    SELF(PartyMember)->unk_14           = speed;
+    speed                               = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
+    SELF(PartyMember)->work[2]          = speed;
     COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + speed;
-    if (SELF(PartyMember)->unk_14 < 0) {
+    if (SELF(PartyMember)->work[2] < 0) {
         timer = SELF(PartyMember)->unk_09;
         if (timer < 20) {
             SELF(PartyMember)->unk_09 = timer + 1;
@@ -646,7 +646,7 @@ MATCH static void BMagic_FlyingKickImageFall(void) {
     } else if (g_FrameCount & 0x1) {
         SELF(PartyMember)->unk_09 -= 1;
     }
-    if ((SELF(PartyMember)->unk_14 < 0) && (SELF(PartyMember)->pos.z.fixed < g_Battle.selected_actor->pos.z.fixed)) {
+    if ((SELF(PartyMember)->work[2] < 0) && (SELF(PartyMember)->pos.z.fixed < g_Battle.selected_actor->pos.z.fixed)) {
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(PartyMember)->unk_5C      = 1;
         SELF(PartyMember)->unk_5D      = 0;

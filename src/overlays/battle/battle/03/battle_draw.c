@@ -231,7 +231,7 @@ MATCH void Battle_DrawStatLabel(s32 x, s32 y, s32 label) {
 
 /* Queues a 4x4 tile sprite at the origin, textured from the tile table and tinted by the palette row. */
 /* func_801DA14C */
-MATCH void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_offset, s32 clut_index) {
+MATCH static void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_offset, s32 clut_index) {
     s32       x;
     s32       y;
     s16       start_y;
@@ -272,7 +272,7 @@ MATCH void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_offset, s3
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-MATCH void func_801DA328(s16 x, s16 y, u8 u, u8 v, u8 clut_x) {
+MATCH static void func_801DA328(s16 x, s16 y, u8 u, u8 v, u8 clut_x) {
     SPRT* sprite;
     u16   clut;
 

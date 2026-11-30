@@ -1,6 +1,11 @@
 /* The damage rules: action damage, resistances, heals, and the status add and cure. */
 #include "battle_15.h"
 
+static s16  Battle_GetElementResistance(u8 battler_index, u16 element_mask);
+static s16  Battle_GetFireResistance(u8 battler_index, u16 element_mask);
+static bool func_800A3638(s32 battler_index, s32 compare_value);
+static u8   func_800A36BC(s32 battler_index, s32 compare_value);
+
 /* scales an attack's base damage by the battle damage rate and
  * variance percents, applies the active element rule modifier, a random
  * damage roll percent, and halving/voiding status flags of the target
@@ -29,7 +34,7 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
     rule_mask = D_801CA71C[g_Battle.action_id].mask & ELEM_ALL;
     if (rule_mask != 0) {
         if (element_flag != 0) {
-            element_mod = func_800A2EF0(battler_index, rule_mask);
+            element_mod = Battle_GetElementResistance(battler_index, rule_mask);
         } else {
             element_mod = Battle_GetFireResistance(battler_index, rule_mask);
         }
@@ -63,7 +68,7 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
 }
 
 /* func_800A2AE0 */
-MATCH s16 Battle_GetFireResistance(u8 battler_index, u16 element_mask) {
+MATCH static s16 Battle_GetFireResistance(u8 battler_index, u16 element_mask) {
     s32 result = 0;
     u8  element_index;
 
@@ -128,7 +133,7 @@ MATCH s16 Battle_GetFireResistance(u8 battler_index, u16 element_mask) {
  * followed by the element-slot bytes the 0x1C0 element mask selects. */
 
 /* func_800A2D70 */
-MATCH s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask) {
+MATCH static s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask) {
     s32 value = 0;
 
     if (BATTLER_IS_PLAYER(battler_index)) {
@@ -162,7 +167,7 @@ MATCH s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask) {
 /* Battler element rows: the resistance byte at +0x00 (Battle_CalcHeal) is
  * followed by the element-slot bytes the 0x1C0 element mask selects. */
 
-MATCH s16 func_800A2EF0(u8 battler_index, u16 element_mask) {
+MATCH static s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask) {
     s32 value = 0;
 
     if (BATTLER_IS_PLAYER(battler_index)) {
@@ -192,8 +197,7 @@ MATCH s16 func_800A2EF0(u8 battler_index, u16 element_mask) {
 /* Player flag rows (stride 0x140) and enemy flag rows (stride 0x118) hold the
  * byte read here at record offset 0. */
 
-/* func_800A3060 */
-MATCH s16 Battle_GetRuleResistance(u8 battler_index, u16 rule_mask) {
+MATCH static s16 Battle_GetRuleResistance(u8 battler_index, u16 rule_mask) {
     u8  index;
     s32 value;
 
@@ -330,7 +334,7 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
 /* @returns whether the bytes at offsets 0x86/0x87 of g_Game.current select
  * compare_value (masked); only checks when (battler_index & 0xFF) < 3.
  */
-MATCH bool func_800A3638(s32 battler_index, s32 compare_value) {
+MATCH static bool func_800A3638(s32 battler_index, s32 compare_value) {
     volatile u8* entry;
     s32          compare_byte;
 
@@ -344,11 +348,11 @@ MATCH bool func_800A3638(s32 battler_index, s32 compare_value) {
     return true;
 }
 
-MATCH s32 func_800A3688(s32 battler_index, s32 compare_value) {
+MATCH static s32 func_800A3688(s32 battler_index, s32 compare_value) {
     return BattleCompareStatusByte(battler_index, compare_value, 0x85);
 }
 
-MATCH u8 func_800A36BC(s32 battler_index, s32 compare_value) {
+MATCH static u8 func_800A36BC(s32 battler_index, s32 compare_value) {
     return BattleCompareStatusByte(battler_index, compare_value, 0x84);
 }
 
@@ -496,7 +500,6 @@ MATCH u8 func_800A3B6C(u8 battler_index, u8 selection_type, u16 input_mask) {
 
 s16 Battle_GetRuleResistance(u8 battler_index, u16 rule_mask);
 
-/* func_800A3C9C */
 MATCH u8 Battle_RollKyrieHit(u8 battler_index, u8 selection_type) {
     return BattleRollHitChance(selection_type, Battle_GetRuleResistance);
 }
@@ -570,7 +573,6 @@ MATCH u8 Battle_ApplyStatChange(u8 battler_index) {
     return 0;
 }
 
-/* func_800A40D0 */
 MATCH u8 Battle_AddAbilityStat(u8 battler_index) {
     u16 index;
 
@@ -584,8 +586,7 @@ MATCH u8 Battle_AddAbilityStat(u8 battler_index) {
     return false;
 }
 
-/* func_800A4160 */
-MATCH s32 Battle_AddStatDirect(s32 selection_type, s32 battler_index) {
+MATCH static s32 Battle_AddStatDirect(s32 selection_type, s32 battler_index) {
     u8 type;
 
     type = selection_type;

@@ -27,4 +27,4 @@ Effect_DispatchStep = { addr = 0x801EFFBC, type = "func", source = "Runs the han
 BMagic_CoronaEnemyStart = { addr = 0x801F001C, type = "func", source = "Corona effect routine: enemy start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_AddActor = { addr = 0x801F007C, type = "func", source = "Adds the effect's actor and advances header.step (byte 0x02) once BATTLE_STATE_EFFECT_PLAYING is set in magic137 (Corona)." }
 Effect_End = { addr = 0x801F00D8, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
-g_BMagicEffectModeRoutines = { addr = 0x801F00F8, source = "Handlers of magic137 (Corona), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicEffectModeHandlers = { addr = 0x801F00F8, source = "Handlers of magic137 (Corona), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }

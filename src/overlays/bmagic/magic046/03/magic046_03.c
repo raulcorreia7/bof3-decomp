@@ -150,29 +150,29 @@ MATCH static void BMagic_FirebreathBreathMoteStart(void) {
         /* FAKE: retail compare tree needs a third case above 0x72 on the default body; the bytes keep no value for it. */
         case 0x73:
         default:
-            SELF(PartyMember)->unk_0C = 0x6000;
-            SELF(PartyMember)->unk_10 = 0;
-            SELF(PartyMember)->unk_14 = TO_COORD(64);
+            SELF(PartyMember)->work[0] = 0x6000;
+            SELF(PartyMember)->work[1] = 0;
+            SELF(PartyMember)->work[2] = TO_COORD(64);
             break;
         case 0x10:
-            SELF(PartyMember)->unk_0C = 0x10000;
-            SELF(PartyMember)->unk_10 = 0;
-            SELF(PartyMember)->unk_14 = TO_COORD(128);
+            SELF(PartyMember)->work[0] = 0x10000;
+            SELF(PartyMember)->work[1] = 0;
+            SELF(PartyMember)->work[2] = TO_COORD(128);
             break;
         case 0x72:
-            SELF(PartyMember)->unk_0C = 0x1C000;
-            SELF(PartyMember)->unk_10 = 0;
-            SELF(PartyMember)->unk_14 = TO_COORD(256);
+            SELF(PartyMember)->work[0] = 0x1C000;
+            SELF(PartyMember)->work[1] = 0;
+            SELF(PartyMember)->work[2] = TO_COORD(256);
             break;
     }
     Effect_RotatePosition(SELF(PartyMember));
     work              = SELF(PartyMember);
     actor             = g_BattleEffectBattler;
-    work->pos.x.fixed = actor->pos.x.fixed + work->unk_0C;
-    work->pos.y.fixed = actor->pos.y.fixed + work->unk_10;
-    work->pos.z.fixed = actor->pos.z.fixed + work->unk_14;
+    work->pos.x.fixed = actor->pos.x.fixed + work->work[0];
+    work->pos.y.fixed = actor->pos.y.fixed + work->work[1];
+    work->pos.z.fixed = actor->pos.z.fixed + work->work[2];
     work->unk_09      = 0;
-    work->unk_14      = angle & ANGLE_MASK;
+    work->work[2]     = angle & ANGLE_MASK;
     SELF(PartyMember)->header.step++;
 }
 
@@ -184,10 +184,10 @@ MATCH static void BMagic_FirebreathBreathMoteFlow(void) {
 
     phase                        = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.tick) & 0x3F;
     g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
-    angle                        = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
-    SELF(PartyMember)->unk_0C    = angle;
+    angle                        = SELF(PartyMember)->work[2] + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
+    SELF(PartyMember)->work[0]   = angle;
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(angle), 0x7000);
-    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->unk_0C), 0x7000);
+    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->work[0]), 0x7000);
     Battle_ProjectRange();
     BMagic_FirebreathBreathMoteDraw();
     count                     = SELF(PartyMember)->unk_09 + 1;
@@ -205,10 +205,10 @@ MATCH static void BMagic_FirebreathBreathMoteFade(void) {
 
     phase                        = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.tick) & 0x3F;
     g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
-    angle                        = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
-    SELF(PartyMember)->unk_0C    = angle;
+    angle                        = SELF(PartyMember)->work[2] + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
+    SELF(PartyMember)->work[0]   = angle;
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(angle), 0x7000);
-    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->unk_0C), 0x7000);
+    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->work[0]), 0x7000);
     Battle_ProjectRange();
     BMagic_FirebreathBreathMoteDraw();
     SELF(PartyMember)->unk_09 += 1;

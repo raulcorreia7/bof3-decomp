@@ -53,7 +53,7 @@ MATCH static void BMagic_WallOfFireInit(void) {
 
 /* func_801EEEE0 */
 MATCH static void BMagic_WallOfFireTargetUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicWallOfFireTargetStepRoutines, BMagic_WallOfFireDrawShadow);
+    BMAGIC_DISPATCH_AND_DRAW(g_BMagicWallOfFireTargetStepHandlers, BMagic_WallOfFireDrawShadow);
 }
 
 /* func_801EEF68 */

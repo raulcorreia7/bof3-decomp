@@ -54,14 +54,14 @@ MATCH static void BMagic_TimedBlowWait(void) {
 #include "shared/Effect_StartPlaying.h"
 
 MATCH s32 func_801EEF3C(void) {
-    SYS_DISPATCH_BYTE(g_BMagicEffectModeRoutines, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers, SELF(PartyMember)->header.mode);
 }
 
 /* func_801EEF80 */
 MATCH void BMagic_TimedBlowCopyRun(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicTimedBlowCopyStepRoutines;
+    handlers = g_BMagicTimedBlowCopyStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();

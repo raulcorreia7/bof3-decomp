@@ -85,7 +85,7 @@ MATCH static s32 BMagic_ShieldVariant(void) {
 
 /* func_801EF14C */
 MATCH static void BMagic_ShieldBattlerUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicShieldBattlerStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicShieldBattlerStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_ShieldDrawRing();

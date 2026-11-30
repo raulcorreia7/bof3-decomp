@@ -42,13 +42,13 @@ MATCH static void BMagic_MightyChopThrow(void) {
     PartyMember* work;
 
     if (SELF(PartyMember)->param.tick == 0) {
-        actor                     = g_Battle.selected_actor;
-        SELF(PartyMember)->facing = actor->facing;
-        SELF(PartyMember)->unk_0C = 0;
-        SELF(PartyMember)->unk_10 = -TO_COORD_HALF(1);
+        actor                      = g_Battle.selected_actor;
+        SELF(PartyMember)->facing  = actor->facing;
+        SELF(PartyMember)->work[0] = 0;
+        SELF(PartyMember)->work[1] = -TO_COORD_HALF(1);
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + SELF(PartyMember)->unk_0C;
-        SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->unk_10;
+        SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + SELF(PartyMember)->work[0];
+        SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->work[1];
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
         for (i = 0, anchor = 1; i < 6; i++) {
@@ -85,7 +85,7 @@ MATCH static void BMagic_MightyChopEnd(void) {
 MATCH static void BMagic_MightyChopBladeRun(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicEffectModeRoutines + 2, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers + 2, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }
@@ -99,12 +99,12 @@ MATCH static void BMagic_MightyChopBladeStart(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (!(timer & BYTE_MASK)) {
-        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->unk_0C = 0;
-        SELF(PartyMember)->unk_10 = SELF(PartyMember)->param.tick << 0xF;
+        SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->work[0] = 0;
+        SELF(PartyMember)->work[1] = SELF(PartyMember)->param.tick << 0xF;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
-        SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
+        SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
+        SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
         SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
         SELF(PartyMember)->scale.x      = 0x8000;
         SELF(PartyMember)->scale.y      = 0x8000;
@@ -164,7 +164,7 @@ MATCH static void func_801EF454(void) {
 
 /* func_801EF4B4 */
 MATCH void BMagic_MightyChopCopyRun(void) {
-    StepHandlers4 handlers = g_BMagicMightyChopCopyStepRoutines;
+    StepHandlers4 handlers = g_BMagicMightyChopCopyStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {

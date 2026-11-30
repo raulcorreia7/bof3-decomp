@@ -19,4 +19,4 @@ Effect_CountUpWorkByteAndStep = { addr = 0x801EF2D4, type = "func", source = "Co
 BMagic_DragonBreathBeamHold = { addr = 0x801EF324, type = "func", source = "DragonBreath effect routine: beam hold. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DragonBreathBeamEnd = { addr = 0x801EF3A8, type = "func", source = "DragonBreath effect routine: beam end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DrawDragonBreath = { addr = 0x801EF414, type = "func", source = "Draws the DragonBreath effect with semi-transparent gouraud quads placed by rsin and rcos in magic121 (DragonBreath)." }
-g_BMagicEffectModeRoutines = { addr = 0x801F0C38, source = "Handlers of magic121 (DragonBreath), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801F0C38, source = "Handlers of magic121 (DragonBreath), run by header.mode (byte 0x01)." }

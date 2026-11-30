@@ -45,12 +45,12 @@ MATCH void BMagic_WallOfFireDrawShadow(void) {
 
 /* func_801EF510 */
 MATCH void BMagic_WallOfFireSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicWallOfFireSlotModeRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicWallOfFireSlotModeHandlers, 1, g_Self);
 }
 
 /* func_801EF554 */
 MATCH static void BMagic_WallOfFireFlameUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicWallOfFireFlameStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicWallOfFireFlameStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         Effect_DrawFlameColumn();
@@ -78,7 +78,7 @@ MATCH static void BMagic_WallOfFireGlowUpdate(void) {
     u16          x;
     u16          y;
 
-    SYS_DISPATCH_BYTE(g_BMagicWallOfFireGlowStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicWallOfFireGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         work = SELF(PartyMember);

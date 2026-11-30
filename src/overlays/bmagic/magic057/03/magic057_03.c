@@ -19,12 +19,12 @@ MATCH static void BMagic_BoneDanceInit(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* Runs the task step that header.step (byte 0x02) selects from g_BMagicBoneDanceTaskStepRoutines. */
+/* Runs the task step that header.step (byte 0x02) selects from g_BMagicBoneDanceTaskStepHandlers. */
 /* func_801EED2C */
 MATCH void BMagic_BoneDanceTaskUpdate(void) {
     StepHandlers4 table;
 
-    table = g_BMagicBoneDanceTaskStepRoutines;
+    table = g_BMagicBoneDanceTaskStepHandlers;
     SYS_DISPATCH_TASK(table.steps, 2, g_Self);
 }
 
@@ -107,12 +107,12 @@ MATCH static void BMagic_BoneDanceEnd(void) {
     Effect_Reset();
 }
 
-/* Runs the effect routine that header.mode (byte 0x01) selects from g_BMagicBoneDanceEffectModeRoutines. */
+/* Runs the effect routine that header.mode (byte 0x01) selects from g_BMagicBoneDanceEffectModeHandlers. */
 /* func_801EF02C */
 MATCH void BMagic_BoneDanceEffectUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicBoneDanceEffectModeRoutines;
+    handlers = g_BMagicBoneDanceEffectModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
@@ -121,7 +121,7 @@ MATCH void BMagic_BoneDanceEffectUpdate(void) {
 MATCH void BMagic_BoneDanceBoneUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers  = g_BMagicBoneDanceBoneStepRoutines;
+    handlers  = g_BMagicBoneDanceBoneStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
     if (SELF(PartyMember)->header.flags & 0x1) {
@@ -154,8 +154,8 @@ MATCH static void BMagic_BoneDanceBoneStart(void) {
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + offset;
     }
     work                            = SELF(PartyMember);
-    work->unk_14                    = -0x20;
-    work->unk_20                    = -1;
+    work->work[2]                   = -0x20;
+    work->work[5]                   = -1;
     work->unk_25                    = 0x1D;
     COORD_INT(work->pos.z)          = (u16)COORD_INT(work->pos.z) + 0x600;
     SELF(PartyMember)->unk_26       = 0;
@@ -182,15 +182,15 @@ MATCH static void BMagic_BoneDanceBoneBounce(void) {
     s32 offset_y;
     u8  count;
 
-    COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + SELF(PartyMember)->unk_14;
-    SELF(PartyMember)->unk_14           = SELF(PartyMember)->unk_14 + SELF(PartyMember)->unk_20;
+    COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + SELF(PartyMember)->work[2];
+    SELF(PartyMember)->work[2]          = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
     Script_AnimStepLoop();
     if (COORD_INT(SELF(PartyMember)->pos.z) < Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed)) {
         offset_x                            = TO_COORD(RANDOM_MOD(6)) + 0x20000;
         SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + offset_x;
         offset_y                            = TO_COORD(RANDOM_MOD(6)) - 0x30000;
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + offset_y;
-        SELF(PartyMember)->unk_14           = -0x20;
+        SELF(PartyMember)->work[2]          = -0x20;
         COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + 0x600;
         count                               = SELF(PartyMember)->unk_09 - 1;
         SELF(PartyMember)->unk_09           = count;
@@ -210,12 +210,12 @@ MATCH static void BMagic_BoneDanceBoneEnd(void) {
     Effect_Reset();
 }
 
-/* Runs the shake step that header.step selects from g_BMagicBoneDanceShakeStepRoutines. */
+/* Runs the shake step that header.step selects from g_BMagicBoneDanceShakeStepHandlers. */
 /* func_801EF55C */
 MATCH void BMagic_BoneDanceShakeUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicBoneDanceShakeStepRoutines;
+    handlers = g_BMagicBoneDanceShakeStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
 }
 
@@ -225,7 +225,7 @@ MATCH static void BMagic_BoneDanceShakeStart(void) {
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = g_BMagicBoneDanceShakeFrames[SELF(PartyMember)->unk_09];
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->unk_10 = 0;
+    SELF(PartyMember)->work[1] = 0;
     SELF(PartyMember)->header.step++;
 }
 
@@ -256,11 +256,11 @@ MATCH static void BMagic_BoneDanceShakeRun(void) {
     if ((g_BattleEffectBattler->header.flags & 1) == 0) {
         tail_record = SELF(PartyMember);
         tail_record->header.step += 1;
-        tail_record->unk_10  = 0;
+        tail_record->work[1] = 0;
         phase_record         = SELF(PartyMember);
         phase_record->unk_03 = 0;
     }
-    ramp                     = SELF(PartyMember)->unk_10;
+    ramp                     = SELF(PartyMember)->work[1];
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = ramp << 1;
 }
@@ -270,8 +270,8 @@ MATCH static void BMagic_BoneDanceShakeDown(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (work->unk_10 >= -2) {
-        work->unk_10--;
+    if (work->work[1] >= -2) {
+        work->work[1]--;
     } else {
         work->unk_03++;
     }
@@ -283,8 +283,8 @@ MATCH static void BMagic_BoneDanceShakeUp(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (work->unk_10 < 0) {
-        work->unk_10++;
+    if (work->work[1] < 0) {
+        work->work[1]++;
     } else {
         work->unk_03--;
     }
@@ -301,7 +301,7 @@ MATCH static void Effect_End_801EF81C(void) {
 MATCH void BMagic_BoneDanceGroundUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers  = g_BMagicBoneDanceGroundStepRoutines;
+    handlers  = g_BMagicBoneDanceGroundStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
     if ((SELF(PartyMember)->header.flags & 0x1) && (g_BattleEffectBattler->timer == 0)) {

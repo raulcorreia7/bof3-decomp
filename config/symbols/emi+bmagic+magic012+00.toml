@@ -20,4 +20,4 @@ BMagic_BlitzBoltNext = { addr = 0x801EF4B8, type = "func", source = "Blitz effec
 Effect_TickDownAndClear = { addr = 0x801EF670, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic012 (Blitz)." }
 BMagic_BlitzBoltDrift = { addr = 0x801EF6A4, type = "func", source = "Blitz effect routine: bolt drift. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BlitzBoltDraw = { addr = 0x801EF79C, type = "func", source = "Blitz effect routine: bolt draw. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeRoutines = { addr = 0x801EFBB0, source = "Handlers of magic012 (Blitz), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicEffectModeHandlers = { addr = 0x801EFBB0, source = "Handlers of magic012 (Blitz), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }

@@ -19,4 +19,4 @@ BMagic_TempestGustLaunch = { addr = 0x801EF47C, type = "func", source = "Tempest
 BMagic_TempestGustDraw = { addr = 0x801EF7A8, type = "func", source = "Tempest effect routine: gust draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801EFB78, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic223 (Tempest, Hurricane)." }
 Actor_Clear = { addr = 0x801EFBDC, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
-g_BMagicEffectModeRoutines = { addr = 0x801EFC2C, source = "Handlers of magic223 (Tempest, Hurricane), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicEffectModeHandlers = { addr = 0x801EFC2C, source = "Handlers of magic223 (Tempest, Hurricane), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }

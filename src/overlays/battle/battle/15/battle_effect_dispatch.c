@@ -1,6 +1,11 @@
 /* The effect dispatch: the effect steps by type and the tables that route them. */
 #include "battle_15.h"
 
+static void Battle_GeneIconPlace(void);
+static void func_800AD5C8(void);
+static void func_800AD8D8(void);
+static void func_800AD930(void);
+
 MATCH void func_800AD26C(void) {
     Battle_DispatchEffect(&D_80096994);
 }
@@ -45,7 +50,6 @@ MATCH void func_800AD2EC(void) {
     Area_AddActor();
 }
 
-/* func_800AD434 */
 MATCH void Battle_GeneIconRun(void) {
     PartyMember* work;
     Callback     funcs[2] = {Battle_GeneIconPlace, func_800AD5C8};
@@ -63,8 +67,7 @@ MATCH void Battle_GeneIconRun(void) {
     Area_AddActor();
 }
 
-/* func_800AD4D4 */
-MATCH void Battle_GeneIconPlace(void) {
+MATCH static void Battle_GeneIconPlace(void) {
     volatile PartyMember* work;
     PartyMember*          ptr;
     u32                   first;
@@ -90,7 +93,7 @@ MATCH void Battle_GeneIconPlace(void) {
     }
 }
 
-MATCH void func_800AD5C8(void) {
+MATCH static void func_800AD5C8(void) {
     PartyMember*  work;
     u8            count;
     u8            i;
@@ -174,7 +177,7 @@ MATCH void func_800AD808(void) {
     Area_AddActor();
 }
 
-MATCH void func_800AD8D8(void) {
+MATCH static void func_800AD8D8(void) {
     PartyMember* work;
     u8           flag;
 
@@ -189,7 +192,7 @@ MATCH void func_800AD8D8(void) {
     }
 }
 
-MATCH void func_800AD930(void) {
+MATCH static void func_800AD930(void) {
     PartyMember* work;
     u8           flag;
 

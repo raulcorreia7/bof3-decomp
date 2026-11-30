@@ -31,11 +31,11 @@ MATCH static void BMagic_SiroccoStart(void) {
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].arg.unk_09   = 0;
         g_BattleEffects[slot].unk_0A       = i * 2;
-        SELF(PartyMember)->unk_0C          = D_801F08A8[i].x;
-        SELF(PartyMember)->unk_10          = D_801F08A8[i].y;
+        SELF(PartyMember)->work[0]         = D_801F08A8[i].x;
+        SELF(PartyMember)->work[1]         = D_801F08A8[i].y;
         Effect_RotatePosition(SELF(PartyMember));
-        g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->unk_0C;
-        g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->unk_10;
+        g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->work[0];
+        g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->work[1];
         g_BattleEffects[slot].pos.z.fixed = SELF(PartyMember)->pos.z.fixed;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
@@ -67,11 +67,11 @@ MATCH static void BMagic_SiroccoSecondRing(void) {
             g_BattleEffects[slot].unk_0B       = i;
             g_BattleEffects[slot].arg.unk_09   = 0;
             g_BattleEffects[slot].unk_0A       = i * 16 + 1;
-            SELF(PartyMember)->unk_0C          = D_801F08A8[i].x;
-            SELF(PartyMember)->unk_10          = D_801F08A8[i].y;
+            SELF(PartyMember)->work[0]         = D_801F08A8[i].x;
+            SELF(PartyMember)->work[1]         = D_801F08A8[i].y;
             Effect_RotatePosition(SELF(PartyMember));
-            g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->unk_0C;
-            g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->unk_10;
+            g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->work[0];
+            g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->work[1];
             g_BattleEffects[slot].pos.z.fixed = SELF(PartyMember)->pos.z.fixed;
         }
     }
@@ -98,7 +98,7 @@ static void BMagic_SiroccoDrawSphere(void);
 
 /* func_801EF0E0 */
 MATCH static void BMagic_SiroccoWhirl(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSiroccoWhirlRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSiroccoWhirlHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EFA54();
         BMagic_SiroccoDrawRing();
@@ -360,7 +360,7 @@ MATCH static void BMagic_SiroccoDrawRing(void) {
 /* func_801F020C */
 MATCH static void BMagic_SiroccoBurst(void) {
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
-    SYS_DISPATCH_BYTE(g_BMagicSiroccoBurstRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSiroccoBurstHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
 }
 

@@ -20,12 +20,12 @@ extern MagicModule g_BMagicModule;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;                                                                           \
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;                                                                           \
     for (i = 0; i < (COUNT) + 1; i++) {                                                                                                         \
-        g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(SELF(PartyMember)->unk_14), 12);                                                         \
-        g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(SELF(PartyMember)->unk_14), 12);                                                         \
+        g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(SELF(PartyMember)->work[2]), 12);                                                        \
+        g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(SELF(PartyMember)->work[2]), 12);                                                        \
     }                                                                                                                                           \
     g_ScratchPadVectors[1].vx    = g_ScratchPad.cells.halves[4];                                                                                \
     g_ScratchPadVectors[1].vy    = g_ScratchPad.cells.halves[5];                                                                                \
-    g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 + (TURN)) & 0xFFF;                                                                \
+    g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->work[2] + (TURN)) & 0xFFF;                                                               \
     g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 32);                            \
     g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), 32);                            \
     g_ScratchPad.cells.halves[0] = (u32)rsin(0) >> 8;                                                                                           \
@@ -39,14 +39,14 @@ extern MagicModule g_BMagicModule;
         g_ScratchPad.cells.halves[0] = rand() & 7;                                                                                              \
         run += g_ScratchPad.cells.halves[0];                                                                                                    \
         if (run < 12) {                                                                                                                         \
-            g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(SELF(PartyMember)->unk_14), g_ScratchPad.cells.halves[0]);                           \
-            g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(SELF(PartyMember)->unk_14), g_ScratchPad.cells.halves[0]);                           \
+            g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(SELF(PartyMember)->work[2]), g_ScratchPad.cells.halves[0]);                          \
+            g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(SELF(PartyMember)->work[2]), g_ScratchPad.cells.halves[0]);                          \
             g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 32);                    \
             g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), 32);                    \
         } else {                                                                                                                                \
             run                          = 0;                                                                                                   \
-            g_ScratchPad.cells.halves[4] = g_ScratchPadVectors[1].vx + FIXED_MUL(rsin(SELF(PartyMember)->unk_14), 12);                          \
-            g_ScratchPad.cells.halves[5] = g_ScratchPadVectors[1].vy + FIXED_MUL(rcos(SELF(PartyMember)->unk_14), 12);                          \
+            g_ScratchPad.cells.halves[4] = g_ScratchPadVectors[1].vx + FIXED_MUL(rsin(SELF(PartyMember)->work[2]), 12);                         \
+            g_ScratchPad.cells.halves[5] = g_ScratchPadVectors[1].vy + FIXED_MUL(rcos(SELF(PartyMember)->work[2]), 12);                         \
             g_ScratchPadVectors[1].vx    = g_ScratchPad.cells.halves[4];                                                                        \
             g_ScratchPadVectors[1].vy    = g_ScratchPad.cells.halves[5];                                                                        \
             g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 32);                    \

@@ -16,9 +16,9 @@ segments:
     vram: 0x801F04F8
     align: 4
     subsegments:
-      - [0x18F8, bin, g_BMagicEffectModeRoutines]
-      - [0x1904, bin, g_BMagicInfluenceRightRingStepRoutines]
-      - [0x1918, bin, g_BMagicInfluenceLeftRingStepRoutines]
-      - [0x1920, bin, g_BMagicInfluenceMarkStepRoutines]
+      - [0x18F8, bin, g_BMagicEffectModeHandlers]
+      - [0x1904, bin, g_BMagicInfluenceRightRingStepHandlers]
+      - [0x1918, bin, g_BMagicInfluenceLeftRingStepHandlers]
+      - [0x1920, bin, g_BMagicInfluenceMarkStepHandlers]
       - [0x1934, bin, g_BMagicInfluenceFanPhases]
   - [0x1938]

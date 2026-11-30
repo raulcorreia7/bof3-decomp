@@ -8,9 +8,9 @@
 /* The queued effect rows (stride 0x78) this target spawns into. */
 extern BattleEffect  D_801EC330[];
 /* D_801EEC04 */
-extern StepHandlers4 g_BMagicHowlingStepRoutines;
+extern StepHandlers4 g_BMagicHowlingStepHandlers;
 /* D_801EEC14 */
-extern StepHandlers6 g_BMagicHowlingChildStepRoutines;
+extern StepHandlers6 g_BMagicHowlingChildStepHandlers;
 extern MagicModule   g_BMagicModule;
 
 void func_800A9610(u8 target_mask, u16 damage_flags);

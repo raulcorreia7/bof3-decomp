@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801F0530 */
-extern Callback g_BMagicSilenceOrbitRoutines[];
+extern Callback g_BMagicSilenceOrbitHandlers[];
 
 extern Callback     D_801F0540[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

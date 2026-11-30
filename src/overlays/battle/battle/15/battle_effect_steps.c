@@ -1,6 +1,9 @@
 /* The effect steps that follow the effect dispatch. */
 #include "battle_15.h"
 
+static void Battle_DamageDelayStart(void);
+static void Battle_DamageDelayWait(void);
+
 /* func_800ADE6C */
 MATCH void Battle_CommandGridIconUpdate(void) {
     PartyMember* work;
@@ -47,7 +50,7 @@ MATCH void Battle_RunActionEffect(void) {
 }
 
 /* func_800AE014 */
-MATCH void Battle_UpdateDamageDelay(void) {
+MATCH static void Battle_UpdateDamageDelay(void) {
     Callback handlers[2] = {Battle_DamageDelayStart, Battle_DamageDelayWait};
 
     handlers[SELF(Actor)->header.mode]();
@@ -55,7 +58,7 @@ MATCH void Battle_UpdateDamageDelay(void) {
 
 /* Stores 60 in byte 9 and increments byte 1 of the scratchpad buffer at slots[0x11]. */
 /* func_800AE06C */
-MATCH void Battle_DamageDelayStart(void) {
+MATCH static void Battle_DamageDelayStart(void) {
     void** slots;
     void*  sp_ptr;
 
@@ -69,7 +72,7 @@ MATCH void Battle_DamageDelayStart(void) {
 /* Main-executable battle-selection cell consumed by the countdown arm. */
 
 /* func_800AE09C */
-MATCH void Battle_DamageDelayWait(void) {
+MATCH static void Battle_DamageDelayWait(void) {
     u8 count;
 
     count = SELF(Actor)->timer;

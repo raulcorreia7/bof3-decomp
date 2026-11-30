@@ -16,6 +16,6 @@ segments:
     vram: 0x801EFDCC
     align: 4
     subsegments:
-      - [0x11CC, bin, g_BMagicEffectModeRoutines]
-      - [0x11D0, bin, g_BMagicCycloneFunnelTaskRoutines]
+      - [0x11CC, bin, g_BMagicEffectModeHandlers]
+      - [0x11D0, bin, g_BMagicCycloneFunnelTaskHandlers]
   - [0x11E0]
