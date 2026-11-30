@@ -327,8 +327,14 @@ extern s16                   D_800B494C[8];
 extern s16                   D_800B495C[8];
 extern s16                   D_800B496C[8];
 extern s16                   D_800B497C[8];
-extern s16                   D_800B498C[400];
-extern u8                    D_800B4C90[];
+extern s16                   g_BattleDamageVariance[8];
+extern u16*                  g_BattleDragonArchives[26][2];
+extern u16                   g_BattleDragonArchiveRowsA[6][20];
+extern u16                   g_BattleDragonArchiveSoloA[2];
+extern u16                   g_BattleDragonArchiveRowB[20];
+extern u16                   g_BattleDragonArchiveSoloB[2];
+extern u16                   g_BattleDragonArchiveRowsC[6][20];
+extern u8                    g_DragonFormMessageIds[28];
 /* D_800B4CAC */
 extern Callback              g_BattleGeneStepHandlers[7];
 /* D_800B4CC8 */
@@ -349,7 +355,7 @@ extern u8                    D_800B4E78[5][5];
 extern u8                    s_BattleAffinityLevelBonus[5];
 extern u8                    D_800B4E99[5];
 extern u8                    D_800B4E9E[5];
-extern u8                    D_800B4EE0[21][14];
+extern DragonFormStats       g_DragonFormStats[21];
 extern u8                    D_800B5008[21][8];
 extern u16                   D_800B51E8[4][2];
 extern u8                    D_800B70AC[];
@@ -547,6 +553,8 @@ extern BattleTemplateStats       g_BattleTemplateStats[]; /* 0x801EC364 */
 
 /* The battle program's handler tables call these functions. */
 /* func_80096F3C */
+void        Battle_UpdateDamageDelay(void);
+void        Battle_UpdateMemberActEffect(void);
 void        Battle_RunAbilityCommandMode(void);
 /* func_80096F78 */
 void        Battle_AddMessageAndStep(void);

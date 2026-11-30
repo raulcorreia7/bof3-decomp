@@ -182,9 +182,9 @@ MATCH static void BMagic_KaiserBreathLoadCharacterForm(void) {
         return;
     }
     if (g_Battle.scroll_dir & 0x2) {
-        EMI_ArchiveLoad(D_800B499C[g_Battle.dragon_form][1][g_EmiLoadedCharacterIndex]);
+        EMI_ArchiveLoad(g_BattleDragonArchives[g_Battle.dragon_form][1][g_EmiLoadedCharacterIndex]);
     } else {
-        EMI_ArchiveLoad(D_800B499C[g_Battle.dragon_form][0][g_EmiLoadedCharacterIndex]);
+        EMI_ArchiveLoad(g_BattleDragonArchives[g_Battle.dragon_form][0][g_EmiLoadedCharacterIndex]);
     }
     SELF(PartyMember)->header.mode += 1;
 }

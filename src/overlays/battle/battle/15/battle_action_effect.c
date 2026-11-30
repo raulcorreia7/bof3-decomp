@@ -50,7 +50,7 @@ MATCH void Battle_RunActionEffect(void) {
 }
 
 /* func_800AE014 */
-MATCH static void Battle_UpdateDamageDelay(void) {
+MATCH void Battle_UpdateDamageDelay(void) {
     Callback handlers[2] = {Battle_DamageDelayStart, Battle_DamageDelayWait};
 
     handlers[SELF(Actor)->header.mode]();
