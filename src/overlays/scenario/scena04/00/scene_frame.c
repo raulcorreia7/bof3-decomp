@@ -440,28 +440,28 @@ MATCH static void func_801F7EC0() {
 }
 
 MATCH static void func_801F7FCC(void) {
-    s32   index;
-    void* cell;
+    s32            index;
+    SceneParticle* cell;
 
-    cell  = (void*)AREA_WORK;
+    cell  = MEM_PTR(SceneParticle, AREA_WORK);
     index = 0;
     do {
-        FIELD(s8, cell, 0x25u) = 0;
+        cell->life = 0;
         index += 1;
-        cell += 0x28;
+        cell += 1;
     } while ((index & BYTE_MASK) < 0x80U);
 }
 
 MATCH static SceneParticle* func_801F7FF8(void) {
-    u8* p;
-    u8  i;
+    SceneParticle* p;
+    u8             i;
 
-    p = MEM_PTR(u8, AREA_WORK);
+    p = MEM_PTR(SceneParticle, AREA_WORK);
     for (i = 0; i < 128; i++) {
-        if (p[SCRATCH_ROW_OFFSET] == 0) {
-            return (SceneParticle*)p;
+        if (p->life == 0) {
+            return p;
         }
-        p += SCRATCH_ROW_STRIDE;
+        p++;
     }
     return NULL;
 }

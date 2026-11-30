@@ -5,9 +5,6 @@
 
 #include "overlays/scenario/scenario.h"
 
-#define SCRATCH_ROW_STRIDE 0x28
-#define SCRATCH_ROW_OFFSET 0x25
-
 /* One 0x28-byte row of the particle table at AREA_WORK; a row is free while life is 0. */
 typedef struct SceneParticle {
     VECTOR pos;      /* +0x00 */
