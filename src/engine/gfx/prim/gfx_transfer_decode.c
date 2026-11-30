@@ -46,17 +46,17 @@ MATCH void GFX_ExpandRgb555(u32* pixels, RECT rect) {
     remaining = count;
     while (remaining > 0) {
         color  = *pixels++;
-        dst[0] = color & 0x1F;
+        dst[0] = PSX_COLOR_R(color);
         color >>= 5;
-        dst[1] = color & 0x1F;
+        dst[1] = PSX_COLOR_R(color);
         color >>= 5;
-        dst[2] = color & 0x1F;
+        dst[2] = PSX_COLOR_R(color);
         color >>= 6;
-        dst[3] = color & 0x1F;
+        dst[3] = PSX_COLOR_R(color);
         color >>= 5;
-        dst[4] = color & 0x1F;
+        dst[4] = PSX_COLOR_R(color);
         color >>= 5;
-        dst[5] = color & 0x1F;
+        dst[5] = PSX_COLOR_R(color);
         dst += 6;
         remaining -= 6;
     }

@@ -67,7 +67,7 @@ MATCH void func_801F2D44(void) {
         shade      = g_FrameCount * 512;
         shade      = rcos(i == 0 ? shade & 0xFFF : (shade + (i - 1) * 512) & 0xFFF);
         if (i == 0) {
-            quad->b0 = 128;
+            quad->b0 = GFX_COLOR_NEUTRAL;
         } else {
             s32 tint = (shade * (i - 1) >> 11) + 128;
             quad->b0 = tint;

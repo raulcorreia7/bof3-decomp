@@ -237,7 +237,7 @@ MATCH void BMagic_MindSwordBladeDrawLead(void) {
     prim->y3                     = g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]);
     setRGB0(prim, 32, 32, 224);
     setRGB1(prim, 32, 32, 224);
-    setRGB2(prim, 128, 128, 128);
+    setRGB2(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     setRGB3(prim, 32, 32, 224);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
 }
