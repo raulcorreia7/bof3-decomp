@@ -22,7 +22,7 @@ MATCH void BMagic_SacrificeInit(void) {
 
     Battle_CenterCamera();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(8, 0);
     index  = Battle_AllocEffect(1, BMAGIC_EFFECT_SACRIFICE) & BYTE_MASK;

@@ -25,7 +25,7 @@ MATCH void func_801EEC5C(void) {
     g_BattleEffects[effect_slot].pos.x.fixed  = actor->pos.x.fixed;
     g_BattleEffects[effect_slot].pos.y.fixed  = actor->pos.y.fixed;
     g_BattleEffects[effect_slot].pos.z.fixed  = actor->pos.z.fixed;
-    SELF(PartyMember)->param.tick           = 0;
+    SELF(PartyMember)->param.tick             = 0;
     SELF(PartyMember)->header.mode++;
     SND_SEQueueSelection(0x100);
 }

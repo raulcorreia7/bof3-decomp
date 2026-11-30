@@ -19,7 +19,7 @@ MATCH void func_801EED04(void) {
     work->pos.x               = battler->pos.x;
     work->pos.y               = battler->pos.y;
     work->pos.z               = battler->pos.z;
-    work->param.tick        = 0;
+    work->param.tick          = 0;
     SELF(PartyMember)->header.mode++;
     /* kept: the GAME_NONE local holds 0xFF in a callee-saved register across the spawn loop; the literal is reloaded each pass. */
     for (i = 0, none = GAME_NONE; i < BMAGIC_EFFECT_SPAWN_COUNT; i++) {

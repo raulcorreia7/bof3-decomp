@@ -53,8 +53,8 @@ MATCH void BMagic_SleepChild(void) {
 
 MATCH void func_801EEE50(void) {
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -76,7 +76,7 @@ MATCH void BMagic_SleepChildFade(void) {
     SELF(PartyMember)->unk_09 = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->timer  = SELF(PartyMember)->timer - 1;
     if (SELF(PartyMember)->timer == 0) {
-        active               = BATTLE_ACTIVE_WORK;
+        active             = BATTLE_ACTIVE_WORK;
         active->param.tick = 255;
         Effect_Reset();
     }

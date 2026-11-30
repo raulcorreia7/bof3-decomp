@@ -87,17 +87,17 @@ MATCH void BMagic_BurnFlameStart(void) {
     s32          z;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
-        src                             = BATTLE_ACTIVE_WORK;
-        dst                             = SELF(PartyMember);
-        dst->pos.x.fixed                = src->pos.x.fixed;
-        dst->pos.y.fixed                = src->pos.y.fixed;
-        z                               = src->pos.z.fixed;
-        dst->unk_20                     = 8;
-        dst->timer                      = 2;
-        dst->pos.z.fixed                = z;
-        dst->unk_14                     = 0;
+        src                           = BATTLE_ACTIVE_WORK;
+        dst                           = SELF(PartyMember);
+        dst->pos.x.fixed              = src->pos.x.fixed;
+        dst->pos.y.fixed              = src->pos.y.fixed;
+        z                             = src->pos.z.fixed;
+        dst->unk_20                   = 8;
+        dst->timer                    = 2;
+        dst->pos.z.fixed              = z;
+        dst->unk_14                   = 0;
         SELF(PartyMember)->param.tick = 0x10;
-        SELF(PartyMember)->unk_09       = 0x20;
+        SELF(PartyMember)->unk_09     = 0x20;
         SELF(PartyMember)->header.mode++;
     }
 }

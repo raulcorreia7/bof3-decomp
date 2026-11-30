@@ -31,9 +31,9 @@ MATCH void BMagic_NotingInit(void) {
         for (; i < 16; i++) {
             dst[i] = src[i] | PSX_COLOR_STP_BIT;
         }
-        g_GfxPalettePending             = 1;
+        g_GfxPalettePending           = 1;
         SELF(PartyMember)->param.tick = 0;
-        SELF(PartyMember)->unk_09       = 0;
+        SELF(PartyMember)->unk_09     = 0;
         SELF(PartyMember)->header.mode += 1;
     }
 }

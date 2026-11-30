@@ -37,7 +37,7 @@ MATCH void BMagic_SuddenDeathSpawn(void) {
         D_801F0454[(i << 5) + 2] = 0;
     }
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
         battler = i + BATTLE_PARTY_CHARACTERS_COUNT;
@@ -91,12 +91,12 @@ MATCH void func_801EEFE4(void) {
     } else {
         record = (PartyMember*)&g_BattleEnemies[index * BATTLE_ENEMY_STRIDE];
     }
-    target                          = SELF(PartyMember);
-    target->pos.x.fixed             = record->pos.x.fixed;
-    target->pos.y.fixed             = record->pos.y.fixed;
-    target->pos.z.fixed             = record->pos.z.fixed + TO_COORD(512);
-    random                          = RANDOM_MASK(0xF);
-    SELF(PartyMember)->unk_09       = random + 1;
+    target                        = SELF(PartyMember);
+    target->pos.x.fixed           = record->pos.x.fixed;
+    target->pos.y.fixed           = record->pos.y.fixed;
+    target->pos.z.fixed           = record->pos.z.fixed + TO_COORD(512);
+    random                        = RANDOM_MASK(0xF);
+    SELF(PartyMember)->unk_09     = random + 1;
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.step += 1;
     claimed = BMagic_SuddenDeathMoteAlloc();

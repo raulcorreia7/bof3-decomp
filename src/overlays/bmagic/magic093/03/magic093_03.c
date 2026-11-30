@@ -16,7 +16,7 @@ MATCH void func_801EED04(void) {
     BMAGIC_CLEAR_EFFECTS(i);
     func_801F0670();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode++;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -161,7 +161,7 @@ MATCH void BMagic_InfernoFlameColumnStart(void) {
     phase                               = D_1F80000A;
     SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + ((rcos(phase) * g_ScratchPad.cells.halves[0]) >> 3);
     SELF(PartyMember)->pos.z.fixed      = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->param.tick     = rand();
+    SELF(PartyMember)->param.tick       = rand();
     SELF(PartyMember)->unk_09           = 0;
     SELF(PartyMember)->header.step += 1;
 }
@@ -204,7 +204,7 @@ MATCH void func_801EF750(void) {
     work         = SELF(PartyMember);
     work->unk_09 = work->unk_09 - 1;
     if (work->unk_09 == 0) {
-        work               = (PartyMember*)g_BattleEffectBattler;
+        work             = (PartyMember*)g_BattleEffectBattler;
         work->param.tick = work->param.tick - 1;
         Actor_Clear();
     }
@@ -340,8 +340,8 @@ MATCH void BMagic_InfernoFlameSparkStart(void) {
             SND_SEQueueSelection(id);
         }
         SELF(PartyMember)->param.tick = 0x10;
-        SELF(PartyMember)->unk_09       = 0;
-        SELF(PartyMember)->timer        = 0x40;
+        SELF(PartyMember)->unk_09     = 0;
+        SELF(PartyMember)->timer      = 0x40;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -372,7 +372,7 @@ MATCH void func_801F015C(void) {
 
     SELF(PartyMember)->unk_09 += 1;
     SELF(PartyMember)->timer -= 1;
-    ticks                           = SELF(PartyMember)->param.tick - 1;
+    ticks                         = SELF(PartyMember)->param.tick - 1;
     SELF(PartyMember)->param.tick = ticks;
     if (!(ticks & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick -= 1;

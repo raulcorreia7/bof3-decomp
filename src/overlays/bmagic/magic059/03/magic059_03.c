@@ -32,7 +32,7 @@ NON_MATCHING void BMagic_TornadoStart(void) {
         BMAGIC_EFFECT_SLOTS[i].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[i].header.step  = 0;
     }
-    SELF(PartyMember)->param.tick    = 0;
+    SELF(PartyMember)->param.tick      = 0;
     slot                               = Battle_AllocEffect(1, 0x40);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = g_Self;

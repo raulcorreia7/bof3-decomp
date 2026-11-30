@@ -25,7 +25,7 @@ MATCH void BMagic_DrainStart(void) {
         g_BattleEffects[slot].header.step  = 0;
         g_BattleEffects[slot].arg.unk_09   = 0x10;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.tick    = SELF(PartyMember)->param.tick + 1;
+        SELF(PartyMember)->param.tick      = SELF(PartyMember)->param.tick + 1;
     }
     SND_SEQueueSelection(0x100);
     SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
@@ -44,12 +44,12 @@ MATCH void BMagic_DrainOrbATask(void) {
 
 /* func_801EEE64 */
 MATCH void BMagic_DrainOrbAPlace(void) {
-    SELF(PartyMember)->pos.x.fixed  = g_BattleSelectedActor->pos.x.fixed - 0x4000;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleSelectedActor->pos.y.fixed - 0x4000;
-    SELF(PartyMember)->pos.z.fixed  = g_BattleSelectedActor->pos.z.fixed + 0x04000000;
-    SELF(PartyMember)->param.tick = 0x10;
-    SELF(PartyMember)->unk_09       = 0x10;
-    SELF(PartyMember)->timer        = 176;
+    SELF(PartyMember)->pos.x.fixed = g_BattleSelectedActor->pos.x.fixed - 0x4000;
+    SELF(PartyMember)->pos.y.fixed = g_BattleSelectedActor->pos.y.fixed - 0x4000;
+    SELF(PartyMember)->pos.z.fixed = g_BattleSelectedActor->pos.z.fixed + 0x04000000;
+    SELF(PartyMember)->param.tick  = 0x10;
+    SELF(PartyMember)->unk_09      = 0x10;
+    SELF(PartyMember)->timer       = 176;
     SELF(PartyMember)->header.step++;
 }
 
@@ -103,9 +103,9 @@ MATCH void BMagic_DrainOrbASignal(void) {
 MATCH void func_801EF048(void) {
     PartyMember* work;
 
-    work               = SELF(PartyMember);
-    work->timer        = work->timer - 1;
-    work               = SELF(PartyMember);
+    work             = SELF(PartyMember);
+    work->timer      = work->timer - 1;
+    work             = SELF(PartyMember);
     work->param.tick = work->param.tick - 1;
     if (work->param.tick == 0) {
         Effect_Reset();
@@ -122,12 +122,12 @@ MATCH void func_801EF130(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
-        SELF(PartyMember)->pos.x.fixed  = g_BattleActiveActor->pos.x.fixed - 0x4000;
-        SELF(PartyMember)->pos.y.fixed  = g_BattleActiveActor->pos.y.fixed - 0x4000;
-        SELF(PartyMember)->pos.z.fixed  = g_BattleActiveActor->pos.z.fixed + 0x04000000;
-        SELF(PartyMember)->param.tick = 0x10;
-        SELF(PartyMember)->unk_09       = 0x10;
-        SELF(PartyMember)->timer        = 0;
+        SELF(PartyMember)->pos.x.fixed = g_BattleActiveActor->pos.x.fixed - 0x4000;
+        SELF(PartyMember)->pos.y.fixed = g_BattleActiveActor->pos.y.fixed - 0x4000;
+        SELF(PartyMember)->pos.z.fixed = g_BattleActiveActor->pos.z.fixed + 0x04000000;
+        SELF(PartyMember)->param.tick  = 0x10;
+        SELF(PartyMember)->unk_09      = 0x10;
+        SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -183,9 +183,9 @@ MATCH void func_801EF2BC(void) {
 MATCH void func_801EF348(void) {
     PartyMember* work;
 
-    work               = SELF(PartyMember);
-    work->timer        = work->timer + 1;
-    work               = SELF(PartyMember);
+    work             = SELF(PartyMember);
+    work->timer      = work->timer + 1;
+    work             = SELF(PartyMember);
     work->param.tick = work->param.tick - 1;
     if (work->param.tick == 0) {
         Effect_Reset();
@@ -340,7 +340,7 @@ MATCH void func_801EFD84(void) {
     work         = SELF(PartyMember);
     work->unk_09 = work->unk_09 - 1;
     if (work->unk_09 == 4) {
-        active               = BATTLE_ACTIVE_WORK;
+        active             = BATTLE_ACTIVE_WORK;
         active->param.tick = active->param.tick - 1;
         Effect_Reset();
     }
@@ -389,7 +389,7 @@ MATCH void func_801EFFB0(void) {
     work         = SELF(PartyMember);
     work->unk_09 = work->unk_09 - 1;
     if (work->unk_09 == 4) {
-        active               = BATTLE_ACTIVE_WORK;
+        active             = BATTLE_ACTIVE_WORK;
         active->param.tick = active->param.tick - 1;
         Effect_Reset();
     }

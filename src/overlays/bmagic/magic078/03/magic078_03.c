@@ -124,7 +124,7 @@ MATCH void func_801EF1CC(void) {
     SELF(PartyMember)->timer = count;
     if (count == 0) {
         BATTLE_ACTIVE_WORK->param.tick = 1;
-        SELF(PartyMember)->header.step   = SELF(PartyMember)->header.step + 1;
+        SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }
 
@@ -360,7 +360,7 @@ MATCH void BMagic_LeechPowerOrbMerge(void) {
     linked = SELF(PartyMember)->unk_4C;
     func_800AF2B4(g_BattleEffectBattler, 8);
     if (func_800AF5FC(g_BattleEffectBattler, 0x4000) != 0) {
-        linked->param.tick     = 2;
+        linked->param.tick       = 2;
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
     }

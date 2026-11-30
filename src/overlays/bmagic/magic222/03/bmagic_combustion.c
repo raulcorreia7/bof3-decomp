@@ -119,8 +119,8 @@ MATCH void BMagic_CombustionWavePlace(void) {
     SELF(PartyMember)->screen_y.value = src->screen_y.value;
     func_800A9610(g_Battle.target_selector, 16);
     SELF(PartyMember)->param.tick = 8;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 4;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 4;
     SELF(PartyMember)->header.step += 1;
 }
 

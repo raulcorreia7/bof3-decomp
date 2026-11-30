@@ -39,7 +39,7 @@ MATCH void BMagic_SnapStart(void) {
     g_GfxPalettePending                = 1;
     slot                               = Battle_AllocEffect(1, 41) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
-    SELF(PartyMember)->param.tick    = 2;
+    SELF(PartyMember)->param.tick      = 2;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -95,10 +95,10 @@ MATCH void BMagic_SnapWaveStart(void) {
     SELF(PartyMember)->unk_0C      = -0x6000;
     SELF(PartyMember)->unk_10      = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->unk_04       = 0;
+    SELF(PartyMember)->unk_04     = 0;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 16;
-    SELF(PartyMember)->timer        = 4;
+    SELF(PartyMember)->unk_09     = 16;
+    SELF(PartyMember)->timer      = 4;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -169,7 +169,7 @@ MATCH void func_801EF484(void) {
     if (work->param.tick == 0) {
         work->unk_04 = work->unk_04 - 1;
         if (work->unk_04 == 0) {
-            active               = BATTLE_ACTIVE_WORK;
+            active             = BATTLE_ACTIVE_WORK;
             active->param.tick = active->param.tick - 1;
             Effect_Reset();
         }

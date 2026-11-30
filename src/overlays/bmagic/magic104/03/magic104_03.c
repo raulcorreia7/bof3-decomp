@@ -158,7 +158,7 @@ MATCH void BMagic_SiroccoWhirlEnd(void) {
     work         = SELF(PartyMember);
     work->unk_09 = work->unk_09 + 1;
     if (work->unk_09 == 0x18) {
-        active               = BATTLE_ACTIVE_WORK;
+        active             = BATTLE_ACTIVE_WORK;
         active->param.tick = SELF(PartyMember)->param.tick;
         Effect_Reset();
     }

@@ -17,7 +17,7 @@ MATCH void BMagic_CombustionInit(void) {
     Battle_CenterCamera();
     Battle_ProjectRange();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 16;
+    SELF(PartyMember)->unk_09     = 16;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);

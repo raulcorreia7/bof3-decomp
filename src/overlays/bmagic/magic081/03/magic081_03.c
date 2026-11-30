@@ -74,7 +74,7 @@ MATCH void func_801EEEDC(void) {
     g_BattleEffects[index].target.party = published;
     g_Self                              = D_801EC2E0->target.party;
     Script_AnimStepOnce();
-    g_Self              = saved;
+    g_Self            = saved;
     saved->param.tick = 1;
     SELF(PartyMember)->header.mode++;
 }
@@ -122,7 +122,7 @@ MATCH void BMagic_RottenBreathCloudStart(void) {
     SELF(PartyMember)->timer                   = slot;
     SND_SEQueueSelection(0x100);
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.step += 1;
 }
 

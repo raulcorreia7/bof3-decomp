@@ -23,11 +23,11 @@ MATCH void BMagic_TempestStart(void) {
         i++;
     } while (i < BMAGIC_EFFECT_COUNT);
 
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x        = g_BattleEffectBattler->pos.x;
-    SELF(PartyMember)->pos.y        = g_BattleEffectBattler->pos.y;
-    SELF(PartyMember)->pos.z        = g_BattleEffectBattler->pos.z;
-    SELF(PartyMember)->unk_09       = 8;
+    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x      = g_BattleEffectBattler->pos.x;
+    SELF(PartyMember)->pos.y      = g_BattleEffectBattler->pos.y;
+    SELF(PartyMember)->pos.z      = g_BattleEffectBattler->pos.z;
+    SELF(PartyMember)->unk_09     = 8;
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode++;
 

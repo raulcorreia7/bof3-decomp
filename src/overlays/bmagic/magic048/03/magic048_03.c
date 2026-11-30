@@ -12,7 +12,7 @@ MATCH void func_801EEC70(void) {
     u8           i;
 
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->unk_09 = 10;
     SELF(PartyMember)->header.mode += 1;

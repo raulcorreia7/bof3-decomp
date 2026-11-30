@@ -16,11 +16,11 @@ MATCH void BMagic_PollenStart(void) {
 
     SELF(PartyMember)->param.tick = 0;
     Battle_CenterCamera();
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     i = 0;
     do {

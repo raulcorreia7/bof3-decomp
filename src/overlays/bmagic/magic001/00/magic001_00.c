@@ -16,8 +16,8 @@ MATCH void BMagic_NueStompStart(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.tick = 1;
-    index                           = Battle_AllocEffect(1, 73);
-    active                          = g_Battle.active_battler;
+    index                         = Battle_AllocEffect(1, 73);
+    active                        = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
         BattleWorkImage* image;
 

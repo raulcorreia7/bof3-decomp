@@ -18,7 +18,7 @@ MATCH void BMagic_WarShoutStart(void) {
     u16*         row_src;
 
     Battle_CenterCamera();
-    task               = SELF(PartyMember);
+    task             = SELF(PartyMember);
     task->param.tick = 0;
     task->pos.z.fixed += TO_COORD(0x200);
     SELF(PartyMember)->unk_09 = 0;

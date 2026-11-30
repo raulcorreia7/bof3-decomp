@@ -15,9 +15,9 @@ MATCH void BMagic_RagnarokStart(void) {
     u16*         dst;
 
     Battle_CenterCamera();
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0x58;
+    SELF(PartyMember)->unk_09     = 0x58;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 16) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);

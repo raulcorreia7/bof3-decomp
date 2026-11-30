@@ -26,7 +26,7 @@ MATCH void BMagic_HolocaustStart(void) {
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 56;
+    SELF(PartyMember)->unk_09     = 56;
     SELF(PartyMember)->header.mode += 1;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         SELF(PartyMember)->header.mode = 2;
@@ -133,7 +133,7 @@ MATCH void func_801EF4F0(void) {
     timer        = work->unk_5D - 1;
     work->unk_5D = timer;
     if (timer == 0) {
-        work               = g_BattleEffectBattler;
+        work             = g_BattleEffectBattler;
         work->param.tick = work->param.tick - 1;
         Effect_Reset();
     }

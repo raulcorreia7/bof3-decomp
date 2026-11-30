@@ -13,8 +13,8 @@ MATCH void BMagic_RestTintSet(void) {
     actor = &g_Battle.selected_actor;
     GFX_PaletteFreeFadeTarget(*actor);
     SELF(PartyMember)->param.tick = GFX_PaletteAllocFade(*actor, 0, 0, 0, 1);
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 2;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 2;
     SELF(PartyMember)->header.mode += 1;
 }
 

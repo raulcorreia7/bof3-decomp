@@ -15,12 +15,12 @@ MATCH void BMagic_PilferStart(void) {
     u32              slot;
     s32              item;
 
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0x1E;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->unk_09      = 0x1E;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(12, 2);
     slot                                             = func_801E590C(1, 0x45);

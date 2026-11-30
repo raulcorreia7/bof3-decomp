@@ -15,9 +15,9 @@ MATCH void BMagic_VenomStart(void) {
     u16*         src;
 
     Battle_CenterCamera();
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 30;
+    SELF(PartyMember)->unk_09     = 30;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 102) & BYTE_MASK;
     work                               = SELF(PartyMember);

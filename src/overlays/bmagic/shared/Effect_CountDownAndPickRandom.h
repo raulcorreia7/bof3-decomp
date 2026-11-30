@@ -7,8 +7,8 @@ MATCH void Effect_CountDownAndPickRandom(void) {
     SELF(PartyMember)->unk_09 = counter;
     if (!(counter & BYTE_MASK)) {
         SELF(PartyMember)->param.tick = RANDOM_MASK(0xF);
-        SELF(PartyMember)->unk_09       = 0;
-        SELF(PartyMember)->timer        = 0;
+        SELF(PartyMember)->unk_09     = 0;
+        SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }

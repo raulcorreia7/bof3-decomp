@@ -21,7 +21,7 @@ MATCH void BMagic_InfluenceInit(void) {
     actor                             = g_Battle.selected_actor;
     SELF(PartyMember)->screen_x.value = actor->screen_x.value;
     SELF(PartyMember)->screen_y.value = actor->screen_y.value;
-    SELF(PartyMember)->param.tick   = 0;
+    SELF(PartyMember)->param.tick     = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < BMAGIC_INFLUENCE_RING_COUNT; i++) {
         PartyMember* work;

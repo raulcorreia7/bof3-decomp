@@ -19,7 +19,7 @@ MATCH void func_801EED04(void) {
 
     count = 0;
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->unk_04       = BMagic_ShieldVariant();
+    SELF(PartyMember)->unk_04     = BMagic_ShieldVariant();
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode++;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
@@ -127,7 +127,7 @@ MATCH void BMagic_ShieldBattlerGlow(void) {
         g_PaletteFades[SELF(PartyMember)->timer].offset.b++;
     }
     if (++SELF(PartyMember)->unk_09 == 16) {
-        base                            = SELF(PartyMember)->param.tick;
+        base                          = SELF(PartyMember)->param.tick;
         SELF(PartyMember)->param.tick = 0;
         for (i = 0; i < 3; i++) {
             slot = BMagic_AllocEffect();

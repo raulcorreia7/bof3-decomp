@@ -27,7 +27,7 @@ MATCH void BMagic_ThunderClapStart(void) {
     g_BattleEffects[slot].pos.x.fixed  = src->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed  = src->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = src->pos.z.fixed;
-    SELF(PartyMember)->param.tick    = 1;
+    SELF(PartyMember)->param.tick      = 1;
     SND_SEQueueSelection(0x100);
     SELF(PartyMember)->header.mode += 1;
 }
@@ -63,8 +63,8 @@ MATCH void BMagic_ThunderClapBoltRun(void) {
 /* func_801EEF10 */
 MATCH void BMagic_ThunderClapBoltStart(void) {
     SELF(PartyMember)->param.tick = RANDOM_MASK(15);
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.step++;
 }
 

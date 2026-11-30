@@ -24,7 +24,7 @@ MATCH void func_801EEC5C(void) {
     work->pos.x               = battler->pos.x;
     work->pos.y               = battler->pos.y;
     work->pos.z               = battler->pos.z;
-    work->param.tick        = 0;
+    work->param.tick          = 0;
     delay                     = 1;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -101,7 +101,7 @@ MATCH void BMagic_BlitzBoltStart(void) {
         SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
         COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
-        SELF(PartyMember)->param.tick     = RANDOM_MASK(7);
+        SELF(PartyMember)->param.tick       = RANDOM_MASK(7);
         SELF(PartyMember)->unk_09           = 0x10;
         SELF(PartyMember)->timer            = 0;
         SELF(PartyMember)->header.step += 1;
@@ -195,7 +195,7 @@ MATCH void BMagic_BlitzBoltNext(void) {
         SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
         COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
-        SELF(PartyMember)->param.tick     = RANDOM_MASK(7);
+        SELF(PartyMember)->param.tick       = RANDOM_MASK(7);
         SELF(PartyMember)->unk_09           = 0x10;
         SELF(PartyMember)->timer            = 0;
         SELF(PartyMember)->header.step += 1;

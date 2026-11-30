@@ -16,7 +16,7 @@ MATCH void BMagic_SimoonInit(void) {
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SIMOON) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_SIMOON_EFFECT_SHADOW;
-    SELF(PartyMember)->param.tick    = 1;
+    SELF(PartyMember)->param.tick      = 1;
     for (i = 0; i < 2; i++) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SIMOON) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);

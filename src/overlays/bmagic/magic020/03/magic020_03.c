@@ -16,7 +16,7 @@ MATCH void BMagic_DisembowelStart(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     for (i = 0; (u32)(i & BYTE_MASK) < 4; i++) {
@@ -140,7 +140,7 @@ MATCH void BMagic_DisembowelLeadApproach(void) {
     selected = &g_Battle.selected_actor;
     func_800AF2B4(*selected, 0x60);
     if (func_800AF66C(*selected, 0x20000)) {
-        SELF(PartyMember)->unk_09        = func_800AFF98();
+        SELF(PartyMember)->unk_09      = func_800AFF98();
         BATTLE_ACTIVE_WORK->param.tick = 0xFF;
         SELF(PartyMember)->header.step++;
     }

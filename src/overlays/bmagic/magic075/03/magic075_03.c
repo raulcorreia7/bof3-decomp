@@ -15,11 +15,11 @@ MATCH void BMagic_PurifyStart(void) {
     u16*         dst;
     u16*         src;
 
-    actor                           = g_Battle.selected_actor;
-    SELF(PartyMember)->pos.x.fixed  = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = actor->pos.z.fixed;
-    SELF(PartyMember)->param.tick = 0;
+    actor                          = g_Battle.selected_actor;
+    SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     i = 0;
     do {
@@ -118,7 +118,7 @@ MATCH void func_801EF2A8(void) {
     PartyMember* work;
 
     if (Script_AnimStepOnce() != 0u) {
-        work               = (PartyMember*)g_BattleEffectBattler;
+        work             = (PartyMember*)g_BattleEffectBattler;
         work->param.tick = work->param.tick + 1;
         Effect_Reset();
     }

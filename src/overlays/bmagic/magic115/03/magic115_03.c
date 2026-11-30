@@ -33,7 +33,7 @@ MATCH void BMagic_RemedyStart(void) {
     g_GfxPalettePending                                          = 1;
     SND_SEQueueSelection(0x100);
     SELF(PartyMember)->param.tick = 1;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode++;
 }
 

@@ -19,10 +19,10 @@ MATCH void BMagic_MagicBallInit(void) {
     u32          first_slot;
     u32          i;
 
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x        = g_BattleEffectBattler->pos.x;
-    SELF(PartyMember)->pos.y        = g_BattleEffectBattler->pos.y;
-    SELF(PartyMember)->pos.z        = g_BattleEffectBattler->pos.z;
+    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x      = g_BattleEffectBattler->pos.x;
+    SELF(PartyMember)->pos.y      = g_BattleEffectBattler->pos.y;
+    SELF(PartyMember)->pos.z      = g_BattleEffectBattler->pos.z;
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     first_slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_MAGIC_BALL) & BYTE_MASK;
@@ -115,7 +115,7 @@ MATCH void BMagic_MagicBallCorePlace(void) {
     actor                          = g_Battle.selected_actor;
     angle                          = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
     work                           = SELF(PartyMember);
-    work->param.tick             = 0;
+    work->param.tick               = 0;
     work->unk_0C                   = angle;
     SELF(PartyMember)->unk_09      = 0;
     SELF(PartyMember)->timer       = 0;

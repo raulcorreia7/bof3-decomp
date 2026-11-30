@@ -17,7 +17,7 @@ MATCH void BMagic_MindSwordStart(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 4; i++) {
         slot                               = Battle_AllocEffect(1, 83) & BYTE_MASK;

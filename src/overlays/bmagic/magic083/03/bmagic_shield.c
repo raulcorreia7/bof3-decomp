@@ -203,7 +203,7 @@ MATCH void BMagic_ShieldGemOrbit(void) {
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ShieldDrawGem);
     SELF(PartyMember)->unk_10 += 4;
     SELF(PartyMember)->unk_09 += SELF(PartyMember)->unk_0C;
-    phase                           = SELF(PartyMember)->param.tick + 2;
+    phase                         = SELF(PartyMember)->param.tick + 2;
     SELF(PartyMember)->param.tick = phase;
     phase &= 0x1F;
     angle                          = &D_1F800004;

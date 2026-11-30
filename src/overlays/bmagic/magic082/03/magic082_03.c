@@ -17,9 +17,9 @@ MATCH void BMagic_SteroidsStart(void) {
     actor                     = g_Battle.selected_actor;
     SELF(PartyMember)->facing = actor->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &actor->pos);
-    SELF(PartyMember)->unk_04       = BMagic_SteroidsPickVariant();
+    SELF(PartyMember)->unk_04     = BMagic_SteroidsPickVariant();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 16;
+    SELF(PartyMember)->unk_09     = 16;
     SELF(PartyMember)->header.mode += 1;
     slot = Battle_AllocEffect(1, 5);
     {

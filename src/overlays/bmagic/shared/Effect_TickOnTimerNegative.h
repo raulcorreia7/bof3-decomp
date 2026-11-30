@@ -8,7 +8,7 @@ MATCH void Effect_TickOnTimerNegative(void) {
     timer        = work->unk_09 - 2;
     work->unk_09 = timer;
     if (timer < 0) {
-        work               = g_BattleEffectBattler;
+        work             = g_BattleEffectBattler;
         work->param.tick = work->param.tick - 1;
         Effect_Reset();
     }

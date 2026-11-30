@@ -136,8 +136,8 @@ MATCH void BMagic_EnlightenRingStart(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     BMagic_EnlightenAnchorToActor(g_Self);
     SELF(PartyMember)->param.tick = 0xB;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 128;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 128;
     SELF(PartyMember)->header.step += 1;
 }
 

@@ -38,7 +38,7 @@ MATCH void BMagic_ShadowBreathInit(void) {
     Battle_CenterCamera();
     Battle_ProjectRange();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < BMAGIC_SHADOW_BREATH_ORB_COUNT; i++) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SHADOW_BREATH);
@@ -229,7 +229,7 @@ MATCH void BMagic_ShadowBreathPillarStart(void) {
         work->pos.x.fixed         = actor->pos.x.fixed;
         work->pos.y.fixed         = actor->pos.y.fixed;
         z                         = actor->pos.z.fixed;
-        work->param.tick        = 0;
+        work->param.tick          = 0;
         work->pos.z.fixed         = z;
         SELF(PartyMember)->unk_09 = 0x14;
         SELF(PartyMember)->timer  = 0;

@@ -415,7 +415,7 @@ MATCH void func_801F009C(void) {
 /* func_801F01C4 */
 MATCH void BMagic_WeretigerBurstStart(void) {
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 64;
+    SELF(PartyMember)->unk_09     = 64;
     BMagic_WeretigerStreakAlloc();
     SELF(PartyMember)->header.step++;
 }

@@ -71,7 +71,7 @@ MATCH void func_801EF014(void) {
     work->pos.x.fixed         = actor->pos.x.fixed;
     work->pos.y.fixed         = actor->pos.y.fixed;
     z                         = actor->pos.z.fixed;
-    work->param.tick        = 0;
+    work->param.tick          = 0;
     work->pos.z.fixed         = z;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->header.step += 1;
@@ -106,9 +106,9 @@ MATCH void func_801EF090(void) {
 
 /* func_801EF250 */
 MATCH void BMagic_FirebreathBreathEnemyStart(void) {
-    g_Self                           = g_BattleEffectBattler;
+    g_Self                         = g_BattleEffectBattler;
     BATTLE_ACTIVE_WORK->param.tick = 0;
-    SELF(PartyMember)->unk_09        = 0;
+    SELF(PartyMember)->unk_09      = 0;
     Script_Select(2U);
     SELF(PartyMember)->header.mode = 1;
     SELF(PartyMember)->header.step = 1;

@@ -28,7 +28,7 @@ MATCH void BMagic_ChillStart(void) {
     u32              i;
 
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0x18;
+    SELF(PartyMember)->unk_09     = 0x18;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 0x13) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -156,7 +156,7 @@ MATCH void BMagic_ChillRayStart(void) {
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->unk_10;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     work                      = SELF(PartyMember);
-    work->param.tick        = 0x34;
+    work->param.tick          = 0x34;
     work->unk_14              = 0x2FFF;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0x10;

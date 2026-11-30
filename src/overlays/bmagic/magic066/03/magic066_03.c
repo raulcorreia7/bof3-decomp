@@ -39,7 +39,7 @@ MATCH void BMagic_TsunamiStart(void) {
     g_GfxPalettePending                                        = 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 24;
+    SELF(PartyMember)->unk_09     = 24;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -77,13 +77,13 @@ MATCH void BMagic_TsunamiWaveRun(void) {
 
 /* func_801EEF78 */
 MATCH void BMagic_TsunamiWaveStart(void) {
-    SELF(PartyMember)->pos.x.fixed  = g_AreaScrollTargetX + 0xFFEE0000;
-    SELF(PartyMember)->pos.y.fixed  = g_AreaScrollTargetY + 0x880000;
-    SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->param.tick = 0x1A;
-    SELF(PartyMember)->unk_09       = 0x10;
-    SELF(PartyMember)->unk_10       = 0;
-    SELF(PartyMember)->unk_14       = 0xF0;
+    SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetX + 0xFFEE0000;
+    SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetY + 0x880000;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0x1A;
+    SELF(PartyMember)->unk_09      = 0x10;
+    SELF(PartyMember)->unk_10      = 0;
+    SELF(PartyMember)->unk_14      = 0xF0;
     SELF(PartyMember)->header.step++;
 }
 
@@ -105,8 +105,8 @@ MATCH void BMagic_TsunamiWaveGrow(void) {
     s32 phase;
 
     SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x1F;
-    phase                           = SELF(PartyMember)->unk_10 + 2;
-    SELF(PartyMember)->unk_10       = phase;
+    phase                         = SELF(PartyMember)->unk_10 + 2;
+    SELF(PartyMember)->unk_10     = phase;
     if (phase == 0x80) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -290,11 +290,11 @@ MATCH void func_801EF984(void) {
                 continue;
             }
             SELF(PartyMember)->param.tick = j;
-            SELF(PartyMember)->timer        = slot;
-            work                            = SELF(PartyMember);
-            work->pos.x.fixed               = g_BattleEnemyBattlers[i].pos.x.fixed + D_801F008C[j].x;
-            work->pos.y.fixed               = g_BattleEnemyBattlers[i].pos.y.fixed + D_801F008C[j].y;
-            work->pos.z.fixed               = g_BattleEnemyBattlers[i].pos.z.fixed + D_801F008C[j].z;
+            SELF(PartyMember)->timer      = slot;
+            work                          = SELF(PartyMember);
+            work->pos.x.fixed             = g_BattleEnemyBattlers[i].pos.x.fixed + D_801F008C[j].x;
+            work->pos.y.fixed             = g_BattleEnemyBattlers[i].pos.y.fixed + D_801F008C[j].y;
+            work->pos.z.fixed             = g_BattleEnemyBattlers[i].pos.z.fixed + D_801F008C[j].z;
             func_801EFFB0();
             BMagic_TsunamiRingDrawQuads();
             PopMatrix();
@@ -306,11 +306,11 @@ MATCH void func_801EF984(void) {
                 continue;
             }
             SELF(PartyMember)->param.tick = j;
-            SELF(PartyMember)->timer        = i;
-            work                            = SELF(PartyMember);
-            work->pos.x.fixed               = g_Game.members[i].pos.x.fixed + D_801F008C[j].x;
-            work->pos.y.fixed               = g_Game.members[i].pos.y.fixed + D_801F008C[j].y;
-            work->pos.z.fixed               = g_Game.members[i].pos.z.fixed + D_801F008C[j].z;
+            SELF(PartyMember)->timer      = i;
+            work                          = SELF(PartyMember);
+            work->pos.x.fixed             = g_Game.members[i].pos.x.fixed + D_801F008C[j].x;
+            work->pos.y.fixed             = g_Game.members[i].pos.y.fixed + D_801F008C[j].y;
+            work->pos.z.fixed             = g_Game.members[i].pos.z.fixed + D_801F008C[j].z;
             func_801EFFB0();
             BMagic_TsunamiRingDrawQuads();
             PopMatrix();

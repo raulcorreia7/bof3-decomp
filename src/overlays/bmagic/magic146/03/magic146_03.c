@@ -25,7 +25,7 @@ MATCH void func_801EED18(void) {
 
     BMAGIC_CLEAR_EFFECTS(i);
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 8;
+    SELF(PartyMember)->unk_09     = 8;
     SELF(PartyMember)->header.mode++;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {

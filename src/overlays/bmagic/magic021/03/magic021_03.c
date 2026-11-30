@@ -87,7 +87,7 @@ MATCH void func_801EF104(void) {
         return;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < 12; i++) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
@@ -183,7 +183,7 @@ MATCH void func_801EF7A0(void) {
     work        = SELF(PartyMember);
     work->timer = work->timer - 2;
     if (work->timer == 0) {
-        work               = (PartyMember*)g_BattleEffectBattler;
+        work             = (PartyMember*)g_BattleEffectBattler;
         work->param.tick = work->param.tick - 1;
         Actor_Clear();
     }

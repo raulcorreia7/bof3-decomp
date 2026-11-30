@@ -31,7 +31,7 @@ MATCH void BMagic_DoomBreathStart(void) {
     SELF(PartyMember)->timer = GFX_PaletteAllocFade(*selected, 0, 0, 0, 1);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -109,10 +109,10 @@ MATCH void BMagic_DoomBreathOrbLaunch(void) {
         SELF(PartyMember)->pos.z.fixed = z;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->param.tick = 0x1A;
-        SELF(PartyMember)->unk_09       = 0x2C;
-        SELF(PartyMember)->timer        = 0;
-        SELF(PartyMember)->unk_1C       = 0;
-        SELF(PartyMember)->unk_20       = 0x80;
+        SELF(PartyMember)->unk_09     = 0x2C;
+        SELF(PartyMember)->timer      = 0;
+        SELF(PartyMember)->unk_1C     = 0;
+        SELF(PartyMember)->unk_20     = 0x80;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -136,8 +136,8 @@ MATCH void BMagic_DoomBreathOrbGrow(void) {
     s32 phase;
 
     SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x3F;
-    phase                           = SELF(PartyMember)->unk_1C + 2;
-    SELF(PartyMember)->unk_1C       = phase;
+    phase                         = SELF(PartyMember)->unk_1C + 2;
+    SELF(PartyMember)->unk_1C     = phase;
     if (phase == 0x80) {
         SELF(PartyMember)->header.step += 1;
     }

@@ -32,7 +32,7 @@ MATCH void func_801EED8C(void) {
     MEM(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW)) = MEM(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW));
     g_GfxPalettePending                                          = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
 }
@@ -129,8 +129,8 @@ MATCH void BMagic_BenedictionChildStart(void) {
         SELF(PartyMember)->facing = actor->facing;
         WorldPos_Copy(&SELF(PartyMember)->pos, &actor->pos);
         SELF(PartyMember)->param.tick = 0;
-        SELF(PartyMember)->unk_09       = 8;
-        SELF(PartyMember)->timer        = 0;
+        SELF(PartyMember)->unk_09     = 8;
+        SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->header.step += 1;
         i = 0;
         do {

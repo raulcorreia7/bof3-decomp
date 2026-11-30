@@ -21,7 +21,7 @@ MATCH void BMagic_CoronaStart(void) {
     u8*              effects;
 
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0x18;
+    SELF(PartyMember)->unk_09     = 0x18;
     SELF(PartyMember)->header.mode += 1;
     slot                               = (u8)Battle_AllocEffect(1, 0x4B);
     g_BattleEffects[slot].target.party = g_Self;
@@ -96,7 +96,7 @@ MATCH void BMagic_CoronaRayStart(void) {
     SELF(PartyMember)->pos.z.part.integer = Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed) + 0x200;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     work                      = SELF(PartyMember);
-    work->param.tick        = 0x34;
+    work->param.tick          = 0x34;
     work->unk_14              = 0x2FFF;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0x10;

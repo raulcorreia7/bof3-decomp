@@ -25,7 +25,7 @@ MATCH void BMagic_SuperComboInit(void) {
     }
     SELF(PartyMember)->screen_x.value = SCREEN_HALF_WIDTH;
     SELF(PartyMember)->screen_y.value = 112;
-    SELF(PartyMember)->param.tick   = 0;
+    SELF(PartyMember)->param.tick     = 0;
     SELF(PartyMember)->unk_09         = 30;
     SELF(PartyMember)->timer          = 0;
     SELF(PartyMember)->header.mode += 1;
@@ -135,11 +135,11 @@ MATCH void BMagic_SuperComboShowHitCount(void) {
 
 /* func_801EF12C */
 MATCH void BMagic_SuperComboStartAttack(void) {
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     BMagic_SuperComboStrikeSpawn();
@@ -412,7 +412,7 @@ MATCH void BMagic_SuperComboHitImagePlay(void) {
 
     Script_AnimStepOnce();
     if (Script_AnimStepOnce() != 0u) {
-        work               = (PartyMember*)g_BattleEffectBattler;
+        work             = (PartyMember*)g_BattleEffectBattler;
         work->param.tick = work->param.tick - 1;
         Actor_Clear();
     }

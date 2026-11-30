@@ -79,7 +79,7 @@ MATCH void BMagic_AccessionCastWait(void) {
     }
     SELF(PartyMember)->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
     g_Self                             = saved;
-    SELF(PartyMember)->param.tick    = 0;
+    SELF(PartyMember)->param.tick      = 0;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_ACCESSION_EFFECT_SEQUENCE;
@@ -273,7 +273,7 @@ MATCH void BMagic_AccessionSequenceSpawnBand(void) {
     y                                   = g_EncounterOriginY;
     SELF(PartyMember)->pos.y.fixed      = y;
     COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
-    SELF(PartyMember)->param.tick     = 0;
+    SELF(PartyMember)->param.tick       = 0;
     SELF(PartyMember)->unk_09           = 4;
     SELF(PartyMember)->header.step += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
@@ -331,7 +331,7 @@ MATCH void BMagic_AccessionSequenceWait(void) {
     SELF(PartyMember)->unk_09 = count;
     if (count == 0) {
         BATTLE_ACTIVE_WORK->param.tick = 1;
-        SELF(PartyMember)->header.step   = SELF(PartyMember)->header.step + 1;
+        SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }
 
@@ -373,17 +373,17 @@ MATCH void BMagic_AccessionDomeStart(void) {
     PartyMember* actor = g_BattleEffectBattler;
     s32          z;
 
-    work->pos.x.fixed               = actor->pos.x.fixed;
-    work->pos.y.fixed               = actor->pos.y.fixed;
-    z                               = actor->pos.z.fixed;
-    work->unk_5D                    = 0x10;
-    work->pos.z.fixed               = z;
-    SELF(PartyMember)->unk_5E       = 0x10;
-    SELF(PartyMember)->unk_5F       = 0x24;
-    SELF(PartyMember)->unk_04       = 0;
+    work->pos.x.fixed             = actor->pos.x.fixed;
+    work->pos.y.fixed             = actor->pos.y.fixed;
+    z                             = actor->pos.z.fixed;
+    work->unk_5D                  = 0x10;
+    work->pos.z.fixed             = z;
+    SELF(PartyMember)->unk_5E     = 0x10;
+    SELF(PartyMember)->unk_5F     = 0x24;
+    SELF(PartyMember)->unk_04     = 0;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 30;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 30;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -577,16 +577,16 @@ MATCH void BMagic_AccessionRayStart(void) {
     PartyMember* work;
     s32          value;
 
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
-    value                           = RANDOM_MASK(0x1F);
-    work                            = SELF(PartyMember);
-    work->unk_5D                    = 0x10;
-    work->unk_0C                    = value;
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 4;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    value                          = RANDOM_MASK(0x1F);
+    work                           = SELF(PartyMember);
+    work->unk_5D                   = 0x10;
+    work->unk_0C                   = value;
+    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->timer       = 4;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -611,7 +611,7 @@ MATCH void BMagic_AccessionRayFade(void) {
     timer        = work->unk_5D - 2;
     work->unk_5D = timer;
     if (timer == 0) {
-        work               = g_BattleEffectBattler;
+        work             = g_BattleEffectBattler;
         work->param.tick = work->param.tick - 1;
         Effect_Reset();
     }
@@ -683,12 +683,12 @@ MATCH void BMagic_AccessionBandStart(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
-        SELF(PartyMember)->param.tick = RANDOM_MASK(0xF);
-        SELF(PartyMember)->unk_09       = 0;
-        SELF(PartyMember)->timer        = 0;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+        SELF(PartyMember)->param.tick  = RANDOM_MASK(0xF);
+        SELF(PartyMember)->unk_09      = 0;
+        SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }

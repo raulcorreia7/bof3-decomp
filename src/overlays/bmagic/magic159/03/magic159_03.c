@@ -20,11 +20,11 @@ MATCH void BMagic_GloomInit(void) {
     u16          i;
     u32          slot;
 
-    work               = SELF(PartyMember);
-    work->pos.x.fixed  = g_BattleSelectedActor->pos.x.fixed;
-    work->pos.y.fixed  = g_BattleSelectedActor->pos.y.fixed;
-    work->pos.z.fixed  = g_BattleSelectedActor->pos.z.fixed;
-    work->param.tick = 0;
+    work              = SELF(PartyMember);
+    work->pos.x.fixed = g_BattleSelectedActor->pos.x.fixed;
+    work->pos.y.fixed = g_BattleSelectedActor->pos.y.fixed;
+    work->pos.z.fixed = g_BattleSelectedActor->pos.z.fixed;
+    work->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_GLOOM) & BYTE_MASK;
     target                             = SELF(PartyMember);

@@ -15,10 +15,10 @@ MATCH void func_801EED18(void) {
 
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
-    SELF(PartyMember)->pos.x.fixed  = g_AreaScrollTargetCoordX.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_AreaScrollTargetCoordY.fixed;
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0x38;
+    SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed;
+    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->unk_09      = 0x38;
     SELF(PartyMember)->header.mode += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     slot                               = Battle_AllocEffect(1, 97) & BYTE_MASK;
@@ -81,10 +81,10 @@ MATCH void BMagic_GeoBreathChildStart(void) {
     SELF(PartyMember)->unk_2B       = 0;
     SELF(PartyMember)->unk_24       = 0;
     Script_Select(0U);
-    SELF(PartyMember)->unk_5D       = 0x10;
+    SELF(PartyMember)->unk_5D     = 0x10;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 10;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->unk_09     = 10;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.step += 1;
 }
 

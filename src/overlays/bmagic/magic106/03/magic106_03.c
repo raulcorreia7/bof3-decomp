@@ -44,7 +44,7 @@ MATCH void BMagic_DeathStart(void) {
     work->pos.x.fixed         = g_Battle.selected_actor->pos.x.fixed;
     work->pos.y.fixed         = g_Battle.selected_actor->pos.y.fixed;
     work->pos.z.fixed         = g_Battle.selected_actor->pos.z.fixed + TO_COORD(256);
-    work->param.tick        = 0;
+    work->param.tick          = 0;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 96; i++) {

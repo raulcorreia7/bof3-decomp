@@ -130,7 +130,7 @@ MATCH void BMagic_SilenceChildRing(void) {
         SELF(PartyMember)->timer               = timer;
         if (timer == 0) {
             SELF(PartyMember)->param.tick = 0x82;
-            SELF(PartyMember)->unk_09       = 0;
+            SELF(PartyMember)->unk_09     = 0;
             SELF(PartyMember)->header.step += 1;
         }
     }
@@ -161,7 +161,7 @@ MATCH void BMagic_SilenceChildEnd(void) {
     PartyMember* work;
 
     if (SELF(PartyMember)->param.tick == 0x80) {
-        work               = (PartyMember*)g_BattleEffectBattler;
+        work             = (PartyMember*)g_BattleEffectBattler;
         work->param.tick = work->param.tick - 1;
         Effect_Reset();
     }
@@ -247,10 +247,10 @@ MATCH void BMagic_SilenceOrbitStart(void) {
         SELF(PartyMember)->unk_18 = 4;
         if (SELF(PartyMember)->header.mode != 0) {
             SELF(PartyMember)->param.tick = 0;
-            SELF(PartyMember)->unk_09       = 0;
+            SELF(PartyMember)->unk_09     = 0;
         } else {
             SELF(PartyMember)->param.tick = 8;
-            SELF(PartyMember)->unk_09       = 0x1F;
+            SELF(PartyMember)->unk_09     = 0x1F;
         }
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;

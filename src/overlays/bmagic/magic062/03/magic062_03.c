@@ -17,13 +17,13 @@ MATCH void BMagic_CelerityStart(void) {
     u8           i;
     u8           slot;
 
-    actor                           = g_Battle.selected_actor;
-    SELF(PartyMember)->facing       = actor->facing;
-    SELF(PartyMember)->pos.x.fixed  = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = actor->pos.z.fixed;
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 16;
+    actor                          = g_Battle.selected_actor;
+    SELF(PartyMember)->facing      = actor->facing;
+    SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->unk_09      = 16;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 74);
     owner                              = SELF(PartyMember);

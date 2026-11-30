@@ -62,7 +62,7 @@ MATCH void BMagic_FlameBreathStart(void) {
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[16] = 0;
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[32] = 0;
     g_GfxPalettePending                                           = 1;
-    SELF(PartyMember)->param.tick                               = 0;
+    SELF(PartyMember)->param.tick                                 = 0;
     SELF(PartyMember)->unk_09                                     = 0;
     SELF(PartyMember)->header.mode++;
 }
@@ -123,13 +123,13 @@ MATCH void BMagic_FlameBreathBeamAim(void) {
         }
         SELF(PartyMember)->screen_x.value += SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->screen_y.value += SELF(PartyMember)->unk_10;
-        g_ScratchPad.cells.halves[4]    = SELF(PartyMember)->screen_x.value;
-        g_ScratchPad.cells.halves[5]    = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->unk_14       = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
-        SELF(PartyMember)->unk_04       = 16;
+        g_ScratchPad.cells.halves[4]  = SELF(PartyMember)->screen_x.value;
+        g_ScratchPad.cells.halves[5]  = SELF(PartyMember)->screen_y.value;
+        SELF(PartyMember)->unk_14     = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
+        SELF(PartyMember)->unk_04     = 16;
         SELF(PartyMember)->param.tick = 17;
-        SELF(PartyMember)->unk_09       = 0;
-        SELF(PartyMember)->timer        = 1;
+        SELF(PartyMember)->unk_09     = 0;
+        SELF(PartyMember)->timer      = 1;
         SELF(PartyMember)->header.step++;
         SND_SEQueueSelection(0x100);
     }

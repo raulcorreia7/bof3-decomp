@@ -19,8 +19,8 @@ MATCH void BMagic_SparkleInit(void) {
     SELF(PartyMember)->pos.z  = battler->pos.z;
     Battle_ProjectRange();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 8;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode++;
 
     for (i = 0; i < g_BMagicSparkleCounts[SELF(PartyMember)->unk_04]; i++) {

@@ -35,8 +35,8 @@ MATCH void BMagic_TyphoonStart(void) {
     }
     Battle_CenterCamera();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0x30;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->unk_09     = 0x30;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode += 1;
     counter = 0;
     do {
@@ -132,18 +132,18 @@ MATCH void func_801EF3DC(void) {
     counter                   = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = counter;
     if (counter == 0) {
-        SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed + 0x01800000;
-        SELF(PartyMember)->param.tick = SELF(PartyMember)->unk_04 * 0x4 & 0x3F;
-        work                            = SELF(PartyMember);
-        value                           = D_801EFCC0[work->unk_04];
-        work->unk_10                    = 0x60;
-        work->unk_14                    = 0x20;
-        work->unk_09                    = work->unk_04 * 4 + 1;
-        work->unk_0C                    = value << 8;
-        SELF(PartyMember)->timer        = 0;
+        SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x01800000;
+        SELF(PartyMember)->param.tick  = SELF(PartyMember)->unk_04 * 0x4 & 0x3F;
+        work                           = SELF(PartyMember);
+        value                          = D_801EFCC0[work->unk_04];
+        work->unk_10                   = 0x60;
+        work->unk_14                   = 0x20;
+        work->unk_09                   = work->unk_04 * 4 + 1;
+        work->unk_0C                   = value << 8;
+        SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -185,13 +185,13 @@ MATCH void BMagic_TyphoonSpiralHold(void) {
     if (SELF(PartyMember)->unk_04 == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
-    effectForFacing               = SELF(PartyMember);
+    effectForFacing             = SELF(PartyMember);
     effectForFacing->param.tick = D_801EFCE0[effectForFacing->facing];
-    effectForSetup                = SELF(PartyMember);
-    effectForSetup->unk_10        = 128;
-    effectForSetup->unk_14        = 128;
-    effectForSetup->unk_09        = 16;
-    effectForSetup->unk_1C        = 24;
+    effectForSetup              = SELF(PartyMember);
+    effectForSetup->unk_10      = 128;
+    effectForSetup->unk_14      = 128;
+    effectForSetup->unk_09      = 16;
+    effectForSetup->unk_1C      = 24;
     SELF(PartyMember)->header.step += 1;
 }
 

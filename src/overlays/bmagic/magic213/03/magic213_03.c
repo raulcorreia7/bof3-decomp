@@ -78,12 +78,12 @@ MATCH void func_801EF048(void) {
     } else {
         battler = &g_Game.members[SELF(PartyMember)->unk_04];
     }
-    SELF(PartyMember)->pos.x.fixed  = battler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = battler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = battler->pos.z.fixed;
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0x10;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->unk_09      = 0x10;
+    SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.step += 1;
     for (i = 0; i < 7; i++) {
         slot = BMagic_AllocEffect();
@@ -171,7 +171,7 @@ MATCH void func_801EF7A0(void) {
     PartyMember* work;
 
     if (Script_AnimStepOnce() != 0u) {
-        work               = (PartyMember*)g_BattleEffectBattler;
+        work             = (PartyMember*)g_BattleEffectBattler;
         work->param.tick = work->param.tick - 1;
         Actor_Clear();
     }

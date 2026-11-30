@@ -19,8 +19,8 @@ MATCH void BMagic_SparkleInitQueueSound(void) {
     SELF(PartyMember)->pos.z  = battler->pos.z;
     Battle_ProjectRange();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 8;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode++;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 

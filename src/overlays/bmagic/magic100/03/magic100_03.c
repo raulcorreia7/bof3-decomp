@@ -15,12 +15,12 @@ MATCH void BMagic_CycloneStart(void) {
     u32          i;
     u32          odd;
 
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = g_Battle.selected_actor->pos.z.fixed;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_Battle.selected_actor->pos.z.fixed;
+    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     i   = 0;
     odd = 1;

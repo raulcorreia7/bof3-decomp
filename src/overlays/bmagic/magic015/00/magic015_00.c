@@ -23,7 +23,7 @@ MATCH void BMagic_ChargeInit(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(8, 2);
     for (i = 0; i < 4; i++) {
@@ -132,7 +132,7 @@ MATCH void BMagic_FlyingKickInit(void) {
     SELF(PartyMember)->pos.x.fixed        = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed        = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.part.integer = g_BattleEffectBattler->pos.z.part.integer;
-    SELF(PartyMember)->param.tick       = 1;
+    SELF(PartyMember)->param.tick         = 1;
     Battle_SelectActiveBattlerScript(8, 0);
     index = Battle_AllocEffect(1, BMAGIC_EFFECT_CHARGE_FLYING_KICK);
     Effect_CopyActiveBattlerToSlot(index);

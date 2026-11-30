@@ -39,7 +39,7 @@ MATCH void BMagic_LavaburstStart(void) {
         }
     }
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 16;
+    SELF(PartyMember)->unk_09     = 16;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
         slot                               = Battle_AllocEffect(1, 94);
@@ -136,8 +136,8 @@ MATCH void BMagic_LavaburstChildLaunch(void) {
         SELF(PartyMember)->unk_24 = 0;
         Script_Select(0);
         SELF(PartyMember)->param.tick = 0;
-        SELF(PartyMember)->unk_09       = 16;
-        SELF(PartyMember)->timer        = 16;
+        SELF(PartyMember)->unk_09     = 16;
+        SELF(PartyMember)->timer      = 16;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -220,7 +220,7 @@ MATCH void func_801EF6D8(void) {
     PartyMember* work;
 
     if (SELF(PartyMember)->unk_04 == 0) {
-        work               = (PartyMember*)g_BattleEffectBattler;
+        work             = (PartyMember*)g_BattleEffectBattler;
         work->param.tick = work->param.tick - 1;
         Effect_Reset();
     }

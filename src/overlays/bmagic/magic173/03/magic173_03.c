@@ -112,7 +112,7 @@ MATCH void BMagic_IntimidateStreakPlace(void) {
     BMagic_Trail[SELF(PartyMember)->unk_04][0].vy = SELF(PartyMember)->screen_y.value;
     BMagic_Trail[SELF(PartyMember)->unk_04][1].vx = SELF(PartyMember)->screen_x.value;
     BMagic_Trail[SELF(PartyMember)->unk_04][1].vy = SELF(PartyMember)->screen_y.value;
-    SELF(PartyMember)->param.tick               = 0;
+    SELF(PartyMember)->param.tick                 = 0;
     SELF(PartyMember)->unk_09                     = 16;
     SELF(PartyMember)->timer                      = 1;
     SELF(PartyMember)->header.step++;

@@ -14,7 +14,7 @@ MATCH void BMagic_FocusStart(void) {
     u16* src;
 
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->unk_04       = BMagic_FocusPickVariant();
+    SELF(PartyMember)->unk_04     = BMagic_FocusPickVariant();
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     slot = Battle_AllocEffect(1, 59);

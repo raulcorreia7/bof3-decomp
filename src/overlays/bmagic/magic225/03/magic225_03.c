@@ -29,7 +29,7 @@ MATCH void BMagic_TemptationInit(void) {
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 24;
+    SELF(PartyMember)->unk_09     = 24;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_TEMPTATION) & BYTE_MASK;
     work                               = SELF(PartyMember);
@@ -186,8 +186,8 @@ MATCH void BMagic_TemptationFlashStart(void) {
         SELF(PartyMember)->unk_29 = 3;
     }
     SELF(PartyMember)->param.tick = 1;
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.step += 1;
 }
 

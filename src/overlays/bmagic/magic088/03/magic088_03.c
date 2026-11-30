@@ -14,13 +14,13 @@ MATCH void BMagic_MolassesStart(void) {
     u16*         src;
     u16*         dst;
 
-    actor                           = g_Battle.selected_actor;
-    SELF(PartyMember)->pos.x.fixed  = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = actor->pos.z.fixed;
-    SELF(PartyMember)->unk_04       = func_801EF34C();
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 16;
+    actor                          = g_Battle.selected_actor;
+    SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+    SELF(PartyMember)->unk_04      = func_801EF34C();
+    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->unk_09      = 16;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 32);
     g_BattleEffects[slot].target.party = SELF(PartyMember);

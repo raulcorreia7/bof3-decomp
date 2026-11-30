@@ -16,7 +16,7 @@ MATCH void func_801EEC7C(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode += 1;
     index = Battle_AllocEffect(1, 87) & BYTE_MASK;
     Effect_CopyActiveBattlerToSlot(index);
@@ -83,7 +83,7 @@ MATCH void func_801EF0F0(void) {
     work = (PartyMember*)g_BattleEffectBattler;
     step = work->param.tick;
     if (step < 2) {
-        work->param.tick             = step - 1;
+        work->param.tick               = step - 1;
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }

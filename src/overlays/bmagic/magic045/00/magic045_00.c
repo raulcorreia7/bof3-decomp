@@ -42,7 +42,7 @@ MATCH void BMagic_BoneDartStart(void) {
             first++;
         } while (first < 16);
         g_AreaPaletteCopy->rows[26].colors[0] = g_AreaPaletteArena->rows[26].colors[0];
-        SELF(PartyMember)->param.tick       = 2;
+        SELF(PartyMember)->param.tick         = 2;
         SELF(PartyMember)->header.mode += 1;
     }
 }

@@ -67,7 +67,7 @@ MATCH void BMagic_WhelpBreathInit(void) {
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[16] = 0;
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[32] = 0;
     g_GfxPalettePending                                           = 1;
-    SELF(PartyMember)->param.tick                               = 0;
+    SELF(PartyMember)->param.tick                                 = 0;
     SELF(PartyMember)->unk_09                                     = 0;
     SELF(PartyMember)->header.mode += 1;
 }
@@ -135,7 +135,7 @@ MATCH void BMagic_WhelpBreathStreamStart(void) {
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
         angle                        = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
         work                         = SELF(PartyMember);
-        work->param.tick           = 17;
+        work->param.tick             = 17;
         work->unk_14                 = angle;
         SELF(PartyMember)->unk_09    = 0;
         SELF(PartyMember)->timer     = 1;
@@ -412,10 +412,10 @@ MATCH void BMagic_WhelpBreathDrawPuffRows(void) {
                 continue;
             }
             SELF(PartyMember)->param.tick = j;
-            SELF(PartyMember)->timer        = enemy;
-            work                            = SELF(PartyMember);
-            work->unk_0C                    = g_BMagicWhelpBreathPuffOffsets[j].x;
-            work->unk_10                    = g_BMagicWhelpBreathPuffOffsets[j].y;
+            SELF(PartyMember)->timer      = enemy;
+            work                          = SELF(PartyMember);
+            work->unk_0C                  = g_BMagicWhelpBreathPuffOffsets[j].x;
+            work->unk_10                  = g_BMagicWhelpBreathPuffOffsets[j].y;
             Effect_RotatePosition(work);
             SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[i].pos.x.fixed + SELF(PartyMember)->unk_0C;
             SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[i].pos.y.fixed + SELF(PartyMember)->unk_10;

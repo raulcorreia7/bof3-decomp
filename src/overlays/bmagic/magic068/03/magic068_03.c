@@ -18,7 +18,7 @@ MATCH void func_801EEC88(void) {
     task                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = task;
-    SELF(PartyMember)->param.tick    = 1;
+    SELF(PartyMember)->param.tick      = 1;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -292,8 +292,8 @@ MATCH void BMagic_ForetellOrbStart(void) {
     Battle_ProjectRange();
     SND_SEQueueSelection(0x100);
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0xF;
-    SELF(PartyMember)->timer        = 3;
+    SELF(PartyMember)->unk_09     = 0xF;
+    SELF(PartyMember)->timer      = 3;
     SELF(PartyMember)->header.step += 1;
 }
 

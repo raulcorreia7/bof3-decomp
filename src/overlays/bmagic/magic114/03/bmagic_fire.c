@@ -234,19 +234,19 @@ MATCH void func_801EFE70(void) {
     timer_task->unk_09 = timer;
     if (timer == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
-        position_task               = SELF(PartyMember);
-        x                           = g_AreaScrollTargetCoordX.fixed;
-        x_offset                    = position_task->unk_0C;
-        position_task->pos.x.fixed  = x + x_offset;
-        y                           = g_AreaScrollTargetCoordY.fixed;
-        y_offset                    = position_task->unk_10;
-        position_task->param.tick = 0;
-        position_task->pos.y.fixed  = y + y_offset;
-        SELF(PartyMember)->unk_09   = 16;
-        clear_task                  = SELF(PartyMember);
-        clear_task->unk_14          = 0;
-        clear_task->unk_20          = 0;
-        clear_task->header.step     = clear_task->header.step + 1;
+        position_task              = SELF(PartyMember);
+        x                          = g_AreaScrollTargetCoordX.fixed;
+        x_offset                   = position_task->unk_0C;
+        position_task->pos.x.fixed = x + x_offset;
+        y                          = g_AreaScrollTargetCoordY.fixed;
+        y_offset                   = position_task->unk_10;
+        position_task->param.tick  = 0;
+        position_task->pos.y.fixed = y + y_offset;
+        SELF(PartyMember)->unk_09  = 16;
+        clear_task                 = SELF(PartyMember);
+        clear_task->unk_14         = 0;
+        clear_task->unk_20         = 0;
+        clear_task->header.step    = clear_task->header.step + 1;
     }
 }
 

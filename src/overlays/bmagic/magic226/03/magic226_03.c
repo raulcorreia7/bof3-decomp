@@ -29,7 +29,7 @@ MATCH void BMagic_MeteorStrikeInit(void) {
         SELF(PartyMember)->facing = g_BattleActiveActor->facing ^ 2;
     }
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0x10;
+    SELF(PartyMember)->unk_09     = 0x10;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_METEOR_STRIKE) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -107,10 +107,10 @@ MATCH void BMagic_MeteorStrikeStart(void) {
     SELF(PartyMember)->unk_2B       = 0;
     SELF(PartyMember)->unk_24       = 0;
     Script_Select(0);
-    SELF(PartyMember)->unk_04       = 0;
+    SELF(PartyMember)->unk_04     = 0;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 32;
-    SELF(PartyMember)->timer        = 16;
+    SELF(PartyMember)->unk_09     = 32;
+    SELF(PartyMember)->timer      = 16;
     SELF(PartyMember)->header.step += 1;
 }
 

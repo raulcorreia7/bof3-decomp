@@ -38,7 +38,7 @@ MATCH void BMagic_MyollnirStart(void) {
         g_BattleEffects[slot].header.mode  = 2;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->unk_09       = 8;
+    SELF(PartyMember)->unk_09     = 8;
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
 }
@@ -97,12 +97,12 @@ MATCH void BMagic_MyollnirBoltRun(void) {
 
 /* func_801EF2EC */
 MATCH void BMagic_MyollnirBoltStart(void) {
-    SELF(PartyMember)->param.tick = RANDOM_MASK(0xF);
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 0;
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->param.tick  = RANDOM_MASK(0xF);
+    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->timer       = 0;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -349,8 +349,8 @@ MATCH void BMagic_MyollnirRingStart(void) {
     s32          velocity;
 
     SELF(PartyMember)->param.tick = RANDOM_MASK(0xF);
-    SELF(PartyMember)->unk_09       = 0;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->timer      = 0;
 
     work                        = SELF(PartyMember);
     counter                     = (work->unk_03 << 5) + 0x10;

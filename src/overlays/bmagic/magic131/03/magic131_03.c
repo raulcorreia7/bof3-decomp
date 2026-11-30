@@ -45,8 +45,8 @@ MATCH void BMagic_KaiserBreathInit(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     Battle_CenterCamera();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 10;
-    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->unk_09     = 10;
+    SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
     target                             = SELF(PartyMember);
@@ -647,7 +647,7 @@ MATCH void BMagic_KaiserBreathBeamStart(void) {
     work->pos.y.fixed         = g_AreaScrollTargetCoordY.fixed;
     work->pos.z.fixed         = source->pos.z.fixed;
     work->unk_14              = 0x40;
-    work->param.tick        = 0;
+    work->param.tick          = 0;
     SELF(PartyMember)->unk_09 = 0x10;
     SELF(PartyMember)->timer  = 1;
     SELF(PartyMember)->header.step++;

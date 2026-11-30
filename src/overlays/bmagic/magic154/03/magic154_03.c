@@ -32,7 +32,7 @@ MATCH void BMagic_MightyChopStart(void) {
     g_GfxPalettePending = 1;
     g_BattleEffectBattler->header.flags |= 0x40;
     SELF(PartyMember)->param.tick = 1;
-    SELF(PartyMember)->unk_09       = 1;
+    SELF(PartyMember)->unk_09     = 1;
     SELF(PartyMember)->header.mode++;
 }
 

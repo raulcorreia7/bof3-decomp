@@ -91,7 +91,7 @@ MATCH void func_801F03BC(void) {
 
     SELF(PartyMember)->unk_09 = SELF(PartyMember)->unk_09 - 2;
     if (SELF(PartyMember)->unk_09 == 0) {
-        active               = BATTLE_ACTIVE_WORK;
+        active             = BATTLE_ACTIVE_WORK;
         active->param.tick = active->param.tick - 1;
         Effect_Reset();
     }
@@ -135,7 +135,7 @@ MATCH void func_801F082C(void) {
     actor = &g_Battle.selected_actor;
     GFX_PaletteFreeFadeTarget(*actor);
     SELF(PartyMember)->param.tick = GFX_PaletteAllocFade(*actor, 0, 0, 0, 1);
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.step += 1;
 }
 

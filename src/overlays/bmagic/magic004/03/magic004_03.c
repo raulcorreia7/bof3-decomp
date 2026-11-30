@@ -23,7 +23,7 @@ MATCH void BMagic_ThundrStrikeStart(void) {
     battler                   = g_BattleEffectBattler;
     task                      = SELF(PartyMember);
     WorldPos_Copy(&task->pos, &battler->pos);
-    task->param.tick        = 0;
+    task->param.tick          = 0;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->header.mode++;
     Battle_SelectActiveBattlerScript(12, 2);

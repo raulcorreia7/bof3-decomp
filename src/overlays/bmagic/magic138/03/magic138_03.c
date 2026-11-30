@@ -22,10 +22,10 @@ MATCH void func_801EEC88(void) {
     for (; i < 16; i++) {
         dst[i] = src[i];
     }
-    g_GfxPalettePending             = 1;
+    g_GfxPalettePending           = 1;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 0;
-    saved_work                      = SELF(PartyMember);
+    SELF(PartyMember)->unk_09     = 0;
+    saved_work                    = SELF(PartyMember);
     SELF_SET(g_BattleEffectBattler);
     Script_AnimStepLoop();
     SELF_SET(saved_work);

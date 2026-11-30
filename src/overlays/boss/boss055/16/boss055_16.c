@@ -31,7 +31,7 @@ MATCH void Boss_RunStep(void) {
 
 MATCH void func_800C19A4(void) {
     SELF(PartyMember)->param.tick = 1;
-    g_Battle.unk_DE                 = 0;
+    g_Battle.unk_DE               = 0;
     Battle_RequestEnemyScript(0);
     func_801E30F8();
     SELF(PartyMember)->header.step++;
@@ -158,7 +158,7 @@ MATCH void func_800C1FBC(void) {
     u8 count;
 
     SELF(PartyMember)->param.tick = 0;
-    count                           = SELF(PartyMember)->unk_09;
+    count                         = SELF(PartyMember)->unk_09;
     if (count == 0) {
         if ((g_Battle.unk_DE == 3) || (g_Battle.unk_DE == 5)) {
             SND_SEPlay(0x602U);
@@ -224,9 +224,9 @@ MATCH void func_800C2244(void) {
 MATCH void func_800C227C(void) {
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
         if (g_Battle.action_id == ABILITY_HOLOCAUST) {
-            SELF(PartyMember)->param.tick = 1;
-            g_Battle.unk_DE                 = 8;
-            SELF(PartyMember)->header.step  = 3;
+            SELF(PartyMember)->param.tick  = 1;
+            g_Battle.unk_DE                = 8;
+            SELF(PartyMember)->header.step = 3;
             return;
         }
         func_801E567C();
@@ -254,7 +254,7 @@ MATCH void Boss_DoNothing_800C2338(void) {
 MATCH void Boss_StartEffectAction(u8 mode, u8 index, u8 value) {
     Boss_SpawnEnemyEffect(mode, index);
     SELF(PartyMember)->param.tick = 1;
-    g_Battle.unk_DE                 = value;
+    g_Battle.unk_DE               = value;
 }
 
 /* func_800C238C */

@@ -36,8 +36,8 @@ MATCH void BMagic_ThundrBreathStart(void) {
     SELF(PartyMember)->screen_x.value += SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->screen_y.value += SELF(PartyMember)->unk_10;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09       = 8;
-    SELF(PartyMember)->timer        = 16;
+    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->timer      = 16;
     SELF(PartyMember)->header.mode++;
     for (i = 0; i < 32; i++) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
@@ -148,10 +148,10 @@ MATCH void BMagic_ThundrBreathThunderBoltAim(void) {
         } else {
             SELF(PartyMember)->unk_14 -= RANDOM_MASK(7) << 6;
         }
-        SELF(PartyMember)->unk_0C       = 0;
+        SELF(PartyMember)->unk_0C     = 0;
         SELF(PartyMember)->param.tick = RANDOM_MASK(0x3F);
-        SELF(PartyMember)->unk_09       = 0x10;
-        SELF(PartyMember)->timer        = 0;
+        SELF(PartyMember)->unk_09     = 0x10;
+        SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->header.step++;
     }
 }

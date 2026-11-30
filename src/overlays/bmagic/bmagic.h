@@ -129,7 +129,7 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
     timer            = (WORK)->timer_05 - 1;                                              \
     (WORK)->timer_05 = timer;                                                             \
     if (timer == 0) {                                                                     \
-        g_BattleEffectBattler->param.tick -= 1;                                         \
+        g_BattleEffectBattler->param.tick -= 1;                                           \
         CLEAR();                                                                          \
     }
 
@@ -155,7 +155,7 @@ typedef Pos2 BMagicTrailPoint;
 /* Shift the points of the trail TRAIL[unk_04] from unk_0B up to unk_0A - 1 one place toward the end, freeing the point at unk_0B. A statement macro. */
 #define BMAGIC_SHIFT_TRAIL(TRAIL)                                                                \
     i = SELF(PartyMember)->timer - 1;                                                            \
-    while (i >= SELF(PartyMember)->param.tick) {                                               \
+    while (i >= SELF(PartyMember)->param.tick) {                                                 \
         (TRAIL)[SELF(PartyMember)->unk_04][i + 1].vx = (TRAIL)[SELF(PartyMember)->unk_04][i].vx; \
         (TRAIL)[SELF(PartyMember)->unk_04][i + 1].vy = (TRAIL)[SELF(PartyMember)->unk_04][i].vy; \
         i -= 1;                                                                                  \
@@ -378,7 +378,7 @@ extern BMagicOrbit* g_BMagicOrbit;
     g_BMagicOrbit->unk_0B++;                                                                                                   \
     if (g_FrameCount & 0x1) {                                                                                                  \
         if (--g_BMagicOrbit->unk_09 == 0) {                                                                                    \
-            g_BattleEffectBattler->param.tick--;                                                                             \
+            g_BattleEffectBattler->param.tick--;                                                                               \
             CLEAR();                                                                                                           \
         }                                                                                                                      \
     }
