@@ -970,11 +970,8 @@ void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 s
 /* func_801AF930 */
 void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 
-/* Menu_RunStartSortStep */
-
 /* No prototype: the retail callers pass a byte the callee ignores. */
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
-/* Menu_DrawConfigLabels */
 /* func_801E2D84 */
 void Menu_DrawButtonConfigWindow(s16 x, s32 y);
 /* func_801E2E90 */

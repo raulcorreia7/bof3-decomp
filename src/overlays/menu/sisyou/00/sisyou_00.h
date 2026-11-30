@@ -136,7 +136,6 @@ extern u8                 g_MenuMasterCursor;
 extern Callback           g_MasterMenuStepRoutines[MASTER_MENU_STEP_COUNT];
 extern Callback           g_MasterGreetingStepRoutines[MASTER_MENU_SUBSTEP_COUNT];
 
-/* Functions, in address order. */
 /* func_801D0C48 */
 void Master_PartyListOpen(void);
 /* func_801D0C88 */
