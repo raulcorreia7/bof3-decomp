@@ -102,6 +102,6 @@ MATCH void Battle_StartActionEffect(s32 battler_index, s32 work_ptr) {
     if (D_801CA71C[*active_index].mask & 0x1000) {
         linked_slot                                = Battle_AllocEffect(1, 67U) & BYTE_MASK;
         g_BattleEffects[linked_slot].target.effect = &g_BattleEffects[queued_slot];
-        g_BattleEffects[linked_slot].unk_0B        = action_id;
+        g_BattleEffects[linked_slot].param.work    = action_id;
     }
 }

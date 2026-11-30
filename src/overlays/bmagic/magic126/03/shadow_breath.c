@@ -52,7 +52,7 @@ MATCH static void BMagic_ShadowBreathInit(void) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SHADOW_BREATH);
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_SHADOW_BREATH_EFFECT_ORB;
-        g_BattleEffects[slot].unk_0B       = i;
+        g_BattleEffects[slot].param.tick   = i;
         g_BattleEffects[slot].arg.count    = i + 1;
         SELF(PartyMember)->param.tick += 1;
     }

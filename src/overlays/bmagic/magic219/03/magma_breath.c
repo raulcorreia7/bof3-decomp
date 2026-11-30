@@ -52,7 +52,7 @@ MATCH static void BMagic_MagmaBreathSpawn(void) {
         if (slot != GAME_NONE) {
             volatile void* task           = g_Self;
             D_801EFA14[slot].header.mode  = 0;
-            D_801EFA14[slot].unk_0B       = i;
+            D_801EFA14[slot].param.tick   = i;
             D_801EFA14[slot].target.party = (PartyMember*)task;
             D_801EFA14[slot].arg.count    = D_801EF9E8[i] + (RANDOM_MASK(0x1)) + 1;
             SELF(PartyMember)->param.tick++;

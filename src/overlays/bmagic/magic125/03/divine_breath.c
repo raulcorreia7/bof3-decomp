@@ -227,7 +227,7 @@ MATCH static void BMagic_DivineBreathBurstShrink(void) {
             slot                                   = BMagic_AllocEffect();
             battler                                = g_BattleEffectBattler;
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-            BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
+            BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
             BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
             BMAGIC_EFFECT_SLOTS[slot].arg.count    = (i / 6) * 8 + RANDOM_MASK(7) + 1;
             g_BattleEffectBattler->param.tick += 1;

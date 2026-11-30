@@ -18,7 +18,7 @@ MATCH static void func_801EEC70(void) {
         slot                               = Battle_AllocEffect(1, 30) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
-        g_BattleEffects[slot].unk_0B       = i;
+        g_BattleEffects[slot].param.tick   = i;
         g_BattleEffects[slot].arg.count    = ((i ^ 0xF) - 3) * 8;
         g_BattleEffects[slot].target.party = work;
         g_BattleEffects[slot].facing       = SELF(PartyMember)->facing;

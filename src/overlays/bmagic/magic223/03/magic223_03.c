@@ -41,7 +41,7 @@ MATCH static void BMagic_TempestStart(void) {
 
             target                                 = g_Self;
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-            BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
+            BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
             BMAGIC_EFFECT_SLOTS[slot].target.party = target;
             BMAGIC_EFFECT_SLOTS[slot].arg.count    = ((i >> 3) << 4) + RANDOM_MASK(0xF) + 1;
             SELF(PartyMember)->param.tick++;

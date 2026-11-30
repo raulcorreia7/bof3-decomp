@@ -55,7 +55,7 @@ MATCH static void func_801EED04(void) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
         owner                                  = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 1;
-        BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
+        BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 24;
         BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
         SELF(PartyMember)->param.tick++;

@@ -73,7 +73,7 @@ NON_MATCHING void Battle_StartDamageNumber(void) {
     FAKE_VOLATILE(s16, COORD_INT(slot->pos.y)) = source->screen_y.value + (s8)offset;
     /* The running slot can change hands, so re-read it before each phase. */
     check                                      = D_801EC2E0;
-    if (check->unk_0B == 1) {
+    if (check->param.work == 1) {
         COORD_INT(check->pos.y) -= 9;
     }
     divisor = 0x64;
@@ -92,7 +92,7 @@ NON_MATCHING void Battle_StartDamageNumber(void) {
         ENEMY_COMBATANT(member).turn.damage_flags.value |= BATTLER_DAMAGE_NUMBER;
     }
     /* The slot pointer is live, so each write reads the running slot again. */
-    D_801EC2E0->unk_0A    = digits;
+    D_801EC2E0->timer     = digits;
     D_801EC2E0->arg.count = 8;
     work                  = D_801EC2E0;
     work->depth           = 0;

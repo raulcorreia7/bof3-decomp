@@ -87,12 +87,12 @@ MATCH static void func_801EF090(void) {
     if (g_FrameCount & 0x1) {
         slot                                   = BMagic_AllocEffect();
         BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
-        BMAGIC_EFFECT_SLOTS[slot].unk_0B       = SELF(PartyMember)->arg.count;
+        BMAGIC_EFFECT_SLOTS[slot].param.tick   = SELF(PartyMember)->arg.count;
         tick                                   = SELF(PartyMember)->arg.count;
         if (tick < 100) {
-            BMAGIC_EFFECT_SLOTS[slot].unk_0A = 8;
+            BMAGIC_EFFECT_SLOTS[slot].timer = 8;
         } else {
-            BMAGIC_EFFECT_SLOTS[slot].unk_0A = 8 - (tick - 100) / 4;
+            BMAGIC_EFFECT_SLOTS[slot].timer = 8 - (tick - 100) / 4;
         }
         SELF(PartyMember)->param.tick += 1;
     }

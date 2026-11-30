@@ -33,7 +33,7 @@ MATCH static void BMagic_LastResortStart(void) {
         slot                               = Battle_AllocEffect(1, 0x47);
         target                             = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
-        g_BattleEffects[slot].unk_0B       = (i & 0x3) * 8;
+        g_BattleEffects[slot].param.tick   = (i & 0x3) * 8;
         g_BattleEffects[slot].arg.count    = ((i >> 2) * 40) + 17;
         g_BattleEffects[slot].target.party = target;
         g_BattleEffects[slot].pos.x        = SELF(PartyMember)->pos.x;

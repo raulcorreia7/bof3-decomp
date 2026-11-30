@@ -89,7 +89,7 @@ MATCH static void BMagic_RagnarokBurst(void) {
             slot                               = Battle_AllocEffect(1, 16) & BYTE_MASK;
             work                               = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 2;
-            g_BattleEffects[slot].unk_0B       = i;
+            g_BattleEffects[slot].param.tick   = i;
             g_BattleEffects[slot].target.party = work;
             SELF(PartyMember)->param.tick += 1;
         }

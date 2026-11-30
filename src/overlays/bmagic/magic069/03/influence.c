@@ -32,7 +32,7 @@ MATCH static void BMagic_InfluenceInit(void) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_INFLUENCE);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_RIGHT_RING;
-        g_BattleEffects[slot].unk_0B       = i;
+        g_BattleEffects[slot].param.tick   = i;
         g_BattleEffects[slot].arg.count    = i + 1;
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
@@ -43,7 +43,7 @@ MATCH static void BMagic_InfluenceInit(void) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_INFLUENCE);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_LEFT_RING;
-        g_BattleEffects[slot].unk_0B       = i;
+        g_BattleEffects[slot].param.tick   = i;
         g_BattleEffects[slot].arg.count    = i + 1;
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
@@ -445,7 +445,7 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
                 work                               = g_BattleEffectBattler;
                 g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_MARK;
                 g_BattleEffects[slot].pick.work    = count;
-                g_BattleEffects[slot].unk_0B       = i + BATTLE_PARTY_CHARACTERS_COUNT;
+                g_BattleEffects[slot].param.tick   = i + BATTLE_PARTY_CHARACTERS_COUNT;
                 g_BattleEffects[slot].target.party = work;
                 g_BattleEffectBattler->param.tick += 1;
                 count++;
@@ -460,7 +460,7 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
                 work                               = g_BattleEffectBattler;
                 g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_MARK;
                 g_BattleEffects[slot].pick.work    = count;
-                g_BattleEffects[slot].unk_0B       = i;
+                g_BattleEffects[slot].param.tick   = i;
                 g_BattleEffects[slot].target.party = work;
                 g_BattleEffectBattler->param.tick += 1;
                 count++;

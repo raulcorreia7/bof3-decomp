@@ -70,7 +70,7 @@ MATCH static void BMagic_WallOfFireTargetSpawn(void) {
             work                                  = SELF(PartyMember);
             BMAGIC_EFFECT_SLOTS[slot].header.mode = (i != 0) ? BMAGIC_WALL_OF_FIRE_SLOT_GLOW : BMAGIC_WALL_OF_FIRE_SLOT_FLAME;
             BMAGIC_EFFECT_SLOTS[slot].header.step = 0;
-            BMAGIC_EFFECT_SLOTS[slot].unk_0B      = i;
+            BMAGIC_EFFECT_SLOTS[slot].param.tick  = i;
             BMAGIC_EFFECT_SLOTS[slot].header.flags |= BMAGIC_EFFECT_IN_USE | ACTOR_FLAG_HIDDEN;
             BMAGIC_EFFECT_SLOTS[slot].target.party = work;
             SELF(PartyMember)->param.tick += 1;

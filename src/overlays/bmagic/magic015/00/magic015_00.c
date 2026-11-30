@@ -32,7 +32,7 @@ MATCH static void BMagic_ChargeInit(void) {
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
         g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
         g_BattleEffects[index & BYTE_MASK].arg.count    = (i ^ 3) + 1;
-        g_BattleEffects[index & BYTE_MASK].unk_0B       = i ^ 3;
+        g_BattleEffects[index & BYTE_MASK].param.tick   = i ^ 3;
         g_BattleEffects[index & BYTE_MASK].target.party = work;
         SELF(PartyMember)->param.tick++;
     }
@@ -92,7 +92,7 @@ MATCH static void func_801EF2B4(void) {
         g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
         g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_CHARGE_FLYING_KICK;
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
-        g_BattleEffects[index & BYTE_MASK].unk_0B       = i;
+        g_BattleEffects[index & BYTE_MASK].param.tick   = i;
         g_BattleEffects[index & BYTE_MASK].arg.count    = i * 2 + 1;
         g_BattleEffects[index & BYTE_MASK].target.party = work;
         SELF(PartyMember)->param.tick++;

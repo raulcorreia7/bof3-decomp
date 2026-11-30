@@ -45,9 +45,9 @@ MATCH static void BMagic_SteroidsStart(void) {
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].target.party = work;
         g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
-        g_BattleEffects[slot].unk_0B       = i * 8;
+        g_BattleEffects[slot].param.tick   = i * 8;
         g_BattleEffects[slot].arg.count    = i * 8 + 1;
-        g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->arg.count;
+        g_BattleEffects[slot].timer        = SELF(PartyMember)->arg.count;
         SELF(PartyMember)->param.tick += 1;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);

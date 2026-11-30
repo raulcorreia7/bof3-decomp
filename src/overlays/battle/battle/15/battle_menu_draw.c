@@ -62,7 +62,7 @@ MATCH void Battle_ApPanelOpen(void) {
             if (D_800B7070[j][i] != 0) {
                 slot                             = Battle_AllocEffect(0, 9) & BYTE_MASK;
                 g_BattleEffects[slot].cell_index = i + j * 6;
-                g_BattleEffects[slot].unk_0B     = i + j * 6;
+                g_BattleEffects[slot].param.work = i + j * 6;
             }
         }
     }
@@ -440,7 +440,7 @@ MATCH void Battle_CommandGridOpen(void) {
     for (row = 0; (row & BYTE_MASK) < 3U; row++) {
         for (slot = 0; (slot & BYTE_MASK) < 3U; slot++) {
             offset                          = Battle_AllocEffect(0, 14) & BYTE_MASK;
-            g_BattleEffects[offset].unk_0A  = slot;
+            g_BattleEffects[offset].timer   = slot;
             g_BattleEffects[offset].arg.row = row;
         }
     }

@@ -89,7 +89,7 @@ MATCH static void func_801EF048(void) {
         if (slot != 0xFF) {
             work                                   = SELF(PartyMember);
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-            BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
+            BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
             BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 4 + 1;
             BMAGIC_EFFECT_SLOTS[slot].target.party = work;
             SELF(PartyMember)->param.tick += 1;

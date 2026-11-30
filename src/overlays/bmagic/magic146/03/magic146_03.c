@@ -33,7 +33,7 @@ MATCH static void func_801EED18(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].pick.battler = index;
                 g_BattleEffects[slot].target.party = owner;
-                g_BattleEffects[slot].unk_0B       = SELF(PartyMember)->param.tick;
+                g_BattleEffects[slot].param.tick   = SELF(PartyMember)->param.tick;
                 g_BattleEffects[slot].arg.count    = (SELF(PartyMember)->param.tick << 4) + 1;
                 SELF(PartyMember)->param.tick++;
             }
@@ -46,7 +46,7 @@ MATCH static void func_801EED18(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].pick.battler = i;
                 g_BattleEffects[slot].target.party = owner;
-                g_BattleEffects[slot].unk_0B       = SELF(PartyMember)->param.tick;
+                g_BattleEffects[slot].param.tick   = SELF(PartyMember)->param.tick;
                 g_BattleEffects[slot].arg.count    = (SELF(PartyMember)->param.tick << 4) + 1;
                 SELF(PartyMember)->param.tick++;
             }
@@ -98,7 +98,7 @@ MATCH static void func_801EF0D4(void) {
             if (slot != 0xFF) {
                 owner                                  = SELF(PartyMember);
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-                BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
+                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
                 BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 2 + 1;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
                 SELF(PartyMember)->param.tick++;

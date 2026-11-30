@@ -21,7 +21,7 @@ MATCH static void BMagic_WhelpBreathInit(void) {
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
     battler                            = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
-    g_BattleEffects[slot].unk_0B       = BMAGIC_WHELP_BREATH_ACTOR_PLAY;
+    g_BattleEffects[slot].param.tick   = BMAGIC_WHELP_BREATH_ACTOR_PLAY;
     g_BattleEffects[slot].target.party = battler;
     if (!(SELF(PartyMember)->facing & 2)) {
         PartyMember* owner;
@@ -29,7 +29,7 @@ MATCH static void BMagic_WhelpBreathInit(void) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
         owner                              = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
-        g_BattleEffects[slot].unk_0B       = BMAGIC_WHELP_BREATH_ACTOR_LOOP;
+        g_BattleEffects[slot].param.tick   = BMAGIC_WHELP_BREATH_ACTOR_LOOP;
         g_BattleEffects[slot].target.party = owner;
     }
     {
@@ -80,12 +80,12 @@ MATCH static void BMagic_WhelpBreathWaitGrown(void) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
         task                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
-        g_BattleEffects[slot].unk_0B       = BMAGIC_WHELP_BREATH_ACTOR_PUFFS;
+        g_BattleEffects[slot].param.tick   = BMAGIC_WHELP_BREATH_ACTOR_PUFFS;
         g_BattleEffects[slot].target.party = task;
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
         task2                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
-        g_BattleEffects[slot].unk_0B       = BMAGIC_WHELP_BREATH_ACTOR_SHADE;
+        g_BattleEffects[slot].param.tick   = BMAGIC_WHELP_BREATH_ACTOR_SHADE;
         g_BattleEffects[slot].target.party = task2;
         SELF(PartyMember)->header.mode += 1;
     }

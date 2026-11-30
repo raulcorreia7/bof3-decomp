@@ -462,7 +462,7 @@ MATCH static void BMagic_SuperComboAfterimageSpawn(void) {
         image->effect_type                        = BMAGIC_EFFECT_SUPER_COMBO;
         image->header.mode                        = 1;
         image->header.step                        = 0;
-        image->unk_0B                             = i;
+        image->param.tick                         = i;
         image->arg.count                          = (i + 1) * 4 + 1;
         SELF(PartyMember)->param.tick += 1;
     }
@@ -480,7 +480,7 @@ MATCH static void BMagic_SuperComboHitImageSpawn(void) {
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].header.step  = 0;
         BMAGIC_EFFECT_SLOTS[slot].pick.work    = i;
-        BMAGIC_EFFECT_SLOTS[slot].unk_0B       = (i / 2) & 0x7;
+        BMAGIC_EFFECT_SLOTS[slot].param.tick   = (i / 2) & 0x7;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = (i * 4) + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
         g_BattleEffectBattler->param.tick += 1;

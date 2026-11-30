@@ -2,10 +2,10 @@
 /* func_801CFC90 (plp016), func_801D00B4 (plp026), func_801CF8AC (plp034), func_801CFEB8 (plp056), func_801CF38C
    (plp267), func_801CEB84 (plp349), func_801CEDB0 (plp467), func_801CF190 (plp567), func_801CEB94 (plp678) */
 MATCH static void PlChar_ClearSlotRefIfUnused(void) {
-    Actor* work = SELF(Actor);
+    Actor* self = SELF(Actor);
 
-    if ((g_SpawnedActors[work->work[3]].header.flags == 0 || g_SpawnedActors[work->work[3]].header.mode == 1) && g_AreaCameraMoving == 0) {
-        work->work[3] = 0;
+    if ((g_SpawnedActors[self->work[3]].header.flags == 0 || g_SpawnedActors[self->work[3]].header.mode == 1) && g_AreaCameraMoving == 0) {
+        self->work[3] = 0;
         SELF(Actor)->work[0] -= 2;
     }
 }

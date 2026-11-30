@@ -24,7 +24,7 @@ MATCH static void BMagic_WarShoutStart(void) {
         slot                               = Battle_AllocEffect(1, 89);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
-        g_BattleEffects[slot].unk_0B       = i;
+        g_BattleEffects[slot].param.tick   = i;
         g_BattleEffects[slot].arg.count    = i * 8 + 1;
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;

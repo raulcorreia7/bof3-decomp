@@ -47,7 +47,7 @@ MATCH static void BMagic_ThundrBreathStart(void) {
         task                                   = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].pick.work    = i;
-        BMAGIC_EFFECT_SLOTS[slot].unk_0B       = 0;
+        BMAGIC_EFFECT_SLOTS[slot].param.tick   = 0;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 4 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = task;
         SELF(PartyMember)->param.tick++;

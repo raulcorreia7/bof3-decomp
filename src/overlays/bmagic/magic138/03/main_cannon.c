@@ -44,7 +44,7 @@ MATCH static void BMagic_MainCannonFire(void) {
             if (SELF(PartyMember)->arg.count & 1) {
                 g_BattleEffects[slot].screen_x += 20;
             }
-            g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->arg.count;
+            g_BattleEffects[slot].timer        = SELF(PartyMember)->arg.count;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             SELF(PartyMember)->arg.count += 1;
             SELF(PartyMember)->param.tick += 1;
@@ -152,7 +152,7 @@ MATCH static void BMagic_MainCannonShellFly(void) {
             g_BattleEffects[slot].header.step  = 0;
             g_BattleEffects[slot].screen_x     = SELF(PartyMember)->screen_x.value;
             g_BattleEffects[slot].screen_y     = SELF(PartyMember)->screen_y.value;
-            g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->timer;
+            g_BattleEffects[slot].timer        = SELF(PartyMember)->timer;
             g_BattleEffects[slot].target.party = g_BattleEffectBattler;
             SELF(PartyMember)->header.step += 1;
         }
@@ -163,7 +163,7 @@ MATCH static void BMagic_MainCannonShellFly(void) {
             g_BattleEffects[slot].header.step  = 0;
             g_BattleEffects[slot].screen_x     = SELF(PartyMember)->screen_x.value;
             g_BattleEffects[slot].screen_y     = SELF(PartyMember)->screen_y.value;
-            g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->timer;
+            g_BattleEffects[slot].timer        = SELF(PartyMember)->timer;
             g_BattleEffects[slot].target.party = g_BattleEffectBattler;
             SELF(PartyMember)->header.step += 1;
         }

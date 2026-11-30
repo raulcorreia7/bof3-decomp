@@ -30,7 +30,7 @@ MATCH static void BMagic_BoneDartStart(void) {
         g_BattleEffects[first & BYTE_MASK].header.mode  = 0;
         slot                                            = Battle_AllocEffect(1, 49) & BYTE_MASK;
         g_BattleEffects[slot].target.party              = SELF(PartyMember);
-        g_BattleEffects[slot].unk_0B                    = first;
+        g_BattleEffects[slot].param.tick                = first;
         g_BattleEffects[slot].header.mode               = 1;
         g_GfxPalettePending                             = 1;
         BMAGIC_POINT_AT_PALETTE_ROW(dest, src, first);

@@ -106,7 +106,7 @@ MATCH void func_801EF080(void) {
                 slot                                   = BMagic_AllocEffect();
                 BMAGIC_EFFECT_SLOTS[slot].target.party = g_BattleEffectBattler;
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-                BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i + 3;
+                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i + 3;
                 BMAGIC_EFFECT_SLOTS[slot].arg.count    = j * 12 + 1;
                 g_BattleEffectBattler->param.tick += 1;
             }
@@ -119,7 +119,7 @@ MATCH void func_801EF080(void) {
                 slot                                   = BMagic_AllocEffect();
                 BMAGIC_EFFECT_SLOTS[slot].target.party = g_BattleEffectBattler;
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-                BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
+                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
                 BMAGIC_EFFECT_SLOTS[slot].arg.count    = j * 12 + 1;
                 g_BattleEffectBattler->param.tick += 1;
             }

@@ -49,7 +49,7 @@ static inline void Effect_CountUpTimer(void) {
     g_BattleEffects[slot].target.party     = work;                                                    \
     facing                                 = g_BattleEffectBattler->facing;                           \
     g_BattleEffects[slot].arg.count        = 0;                                                       \
-    g_BattleEffects[slot].unk_0A           = 0;                                                       \
+    g_BattleEffects[slot].timer            = 0;                                                       \
     g_BattleEffects[slot].facing           = (facing + 2) & 3;                                        \
     g_BattleEffects[slot].pos.x            = SELF(PartyMember)->pos.x;                                \
     g_BattleEffects[slot].pos.y            = SELF(PartyMember)->pos.y;                                \
