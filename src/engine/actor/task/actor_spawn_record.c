@@ -43,7 +43,7 @@ MATCH void Actor_SpawnFromRecord(u8* script) {
     g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                      = (script[0xF] | (script[0xE] << 8));
     g_Actors[g_ScratchPad.cells.halves[0]].unk_77                      = script[0x10];
     g_Actors[g_ScratchPad.cells.halves[0]].unk_78                      = script[0xB];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_94                      = 0x7F;
+    g_Actors[g_ScratchPad.cells.halves[0]].action_index                = 0x7F;
 
     Actor_SetOptionFlags(script + 0xD);
 
@@ -160,7 +160,7 @@ MATCH void Actor_SpawnBlocker(u8* script) {
         SELF(Actor)->work[3]                                                           = data[0] >> 4;
         g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                                  = 0xFFFF;
         g_Actors[g_ScratchPad.cells.halves[0]].unk_78                                  = data[0x9];
-        g_Actors[g_ScratchPad.cells.halves[0]].unk_94                                  = 0x7F;
+        g_Actors[g_ScratchPad.cells.halves[0]].action_index                            = 0x7F;
         Actor_SetOptionFlags(data + 0xB);
         if (data[0x3] & 0x80) {
             flags_record = SELF(Actor);
@@ -238,7 +238,7 @@ MATCH void Actor_SpawnAttached(u8* script) {
     g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                      = (script[0xF] | (script[0xE] << 8));
     g_Actors[g_ScratchPad.cells.halves[0]].unk_78                      = script[0xB];
     g_Actors[g_ScratchPad.cells.halves[0]].unk_77                      = script[0x10];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_94                      = 0x7F;
+    g_Actors[g_ScratchPad.cells.halves[0]].action_index                = 0x7F;
 
     Actor_SetOptionFlags(script + 0xD);
 
@@ -299,7 +299,7 @@ MATCH void Actor_SpawnVoiced(u8* script) {
     g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                      = (script[0xF] | (script[0xE] << 8));
     g_Actors[g_ScratchPad.cells.halves[0]].unk_77                      = script[0x10];
     g_Actors[g_ScratchPad.cells.halves[0]].unk_78                      = script[0xB];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_94                      = 0x7F;
+    g_Actors[g_ScratchPad.cells.halves[0]].action_index                = 0x7F;
 
     Actor_SetOptionFlags(script + 0xD);
 
@@ -359,7 +359,7 @@ MATCH void Actor_SpawnWithAction(u8* script) {
     FIELD(s16, &D_80146916, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[5];
     g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                      = script[0xF] | (script[0xE] << 8);
     g_Actors[g_ScratchPad.cells.halves[0]].unk_78                      = script[0xB];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_94                      = script[0x10];
+    g_Actors[g_ScratchPad.cells.halves[0]].action_index                = script[0x10];
 
     Actor_SetOptionFlags(script + 0xD);
 
@@ -417,7 +417,7 @@ MATCH void Actor_SpawnBattleEntry(u8* script) {
     g_Actors[g_ScratchPad.cells.halves[0]].unk_77                      = script[0xF];
     g_Actors[g_ScratchPad.cells.halves[0]].unk_78                      = script[0xA];
     g_Actors[g_ScratchPad.cells.halves[0]].fish_row                    = script[0x10];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_94                      = 0x7F;
+    g_Actors[g_ScratchPad.cells.halves[0]].action_index                = 0x7F;
 
     Actor_SetOptionFlags(script + 0xC);
 

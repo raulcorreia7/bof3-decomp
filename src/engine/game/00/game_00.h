@@ -313,7 +313,7 @@ extern u8                  D_80146856;
 extern u8                  D_80146893[]; /* 0x80146893 */
 extern u8                  D_801468BE[]; /* 0x801468BE */
 extern u8                  D_801468C2[]; /* 0x801468C2 */
-/* FAKE: column views of g_Actors for the spawn functions (+0x77 unk_77, +0x78 unk_78, +0x8C ext, +0x94 unk_94). The member form shares one slot offset between the stores and shortens each function by 0x34 bytes. */
+/* FAKE: column views of g_Actors for the spawn functions (+0x77 unk_77, +0x78 unk_78, +0x8C ext, +0x94 action_index). The member form shares one slot offset between the stores and shortens each function by 0x34 bytes. */
 extern u8                  D_801468FF;
 extern u8                  D_80146900[ENTITY_MAX][ACTOR_SIZE]; /* 0x80146900 */
 /* FAKE: column views of g_Actors for Actor_SpawnPartyFromRecord and Actor_SpawnFromDefRow, the only forms that match them. */
@@ -1163,16 +1163,16 @@ static inline s32 Game_AddStepByFlag(s32 step, Actor* actor, s32 value_b, u8 fla
     bit0 = flag_bits & 1;
     if (bit0 != 0) {
         if ((g_ScenarioState.unk_08 & 0x1) != (g_EncounterSteps & 0x1)) {
-            value = actor->unk_7B;
+            value = actor->move_timer;
             if (value < 0xFAu) {
-                actor->unk_7B = (u8)(value + step);
+                actor->move_timer = (u8)(value + step);
             }
             return 1;
         }
     }
     flags = flag_bits & 0x2;
     if (flags != 0) {
-        if (actor->unk_7B != 0u) {
+        if (actor->move_timer != 0u) {
             work      = SELF(u8);
             work[9]   = (u8)(0x20 / (s32)(value_b & BYTE_MASK));
             work      = SELF(u8);
@@ -1191,8 +1191,8 @@ static inline void AreaAction_Roll(s32 actor_slot) {
         Script_DispatchSelector((u8)((g_Game.members[0].facing ^ 4) & 7));
     }
     g_Game.flags |= GAME_FLAG_SCRIPT_ACTIVE;
-    if ((g_CurrentActor->unk_94 & 0x80) == 0) {
-        g_CurrentActor->unk_94 |= 0x80;
+    if ((g_CurrentActor->action_index & 0x80) == 0) {
+        g_CurrentActor->action_index |= 0x80;
         switch ((u8)choice) {
             case 0:
             case 1:

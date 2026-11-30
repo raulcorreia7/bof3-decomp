@@ -263,7 +263,7 @@ typedef struct Actor {
                                 *        state_78 */
     u8              unk_79;            /* 0x79 */
     u8              callback_index;    /* 0x7A - index of the scenario callback table; 0xFF is none */
-    u8              unk_7B;            /* 0x7B */
+    u8              move_timer;        /* 0x7B - walk-burst frames left (actor_wander); counts down, at 0 the next move is picked */
     u16             unk_7C;            /* 0x7C - 16-bit signal; commu00 calls it the label id */
     u16             unk_7E;            /* 0x7E */
     s32             walk_dest_x;       /* 0x80 - x the walk ends at */
@@ -275,7 +275,7 @@ typedef struct Actor {
                                 *        y limits are 62 - fish_row * 12
                                 *        (area030/04 func_801DE5EC, func_801E03F8) */
     u8              unk_93;            /* 0x93 */
-    u8              unk_94;            /* 0x94 */
+    u8              action_index;      /* 0x94 - bits 0-6: row of the area action table the actor runs, 0x7F none; bit 7: the action ran once */
     u8              unk_95;            /* 0x95 */
     u8              pad_96[0x02];      /* 0x96-0x97 */
 } Actor;

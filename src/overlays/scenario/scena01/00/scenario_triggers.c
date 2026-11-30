@@ -221,7 +221,7 @@ MATCH static void Scene_McneilTalkAtStep10(Actor* actor) {
     g_ScriptVars[2]        = 0;
     actor->header.mode     = 4;
     actor->unk_7E          = 0;
-    actor->unk_7B          = 0;
+    actor->move_timer      = 0;
     actor->unk_77          = 10;
     SELF(Actor)->direction = g_Game.members[0].facing ^ 4;
     Script_DispatchSelector(SELF(Actor)->direction);
@@ -234,7 +234,7 @@ MATCH static void Scene_McneilTalkAtStep10(Actor* actor) {
 MATCH static void Scene_McneilTalkAtStep13(Actor* actor) {
     Game_SetScriptActive();
     actor->header.mode     = 4;
-    actor->unk_7B          = 0;
+    actor->move_timer      = 0;
     actor->unk_77          = 0xA;
     SELF(Actor)->direction = g_Game.members[0].facing ^ 0x4;
     Script_DispatchSelector(SELF(Actor)->direction);
@@ -248,7 +248,7 @@ MATCH static void func_801FD788(Actor* actor) {
     Game_SetScriptActive();
     actor->header.mode     = 4;
     actor->unk_7E          = 0;
-    actor->unk_7B          = 0;
+    actor->move_timer      = 0;
     actor->unk_77          = 11;
     SELF(Actor)->direction = g_Game.members[0].facing ^ 4;
     Script_DispatchSelector(SELF(Actor)->direction);
@@ -262,7 +262,7 @@ MATCH static void func_801FD84C(Actor* actor) {
     Game_SetScriptActive();
     actor->header.mode     = 4;
     actor->unk_7E          = 0;
-    actor->unk_7B          = 0;
+    actor->move_timer      = 0;
     actor->unk_77          = 0xB;
     SELF(Actor)->direction = g_Game.members[0].facing ^ 0x4;
     Script_DispatchSelector(SELF(Actor)->direction);

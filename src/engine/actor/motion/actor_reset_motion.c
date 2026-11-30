@@ -25,7 +25,7 @@ MATCH void Actor_ResetMotion(void) {
     g_CurrentActor->pad_76         = 0;
     g_CurrentActor->unk_79         = 0;
     g_CurrentActor->callback_index = GAME_NONE;
-    g_CurrentActor->unk_7B         = 0;
+    g_CurrentActor->move_timer     = 0;
     g_CurrentActor->unk_7E         = 0;
     g_CurrentActor->roll_90        = 0;
 }

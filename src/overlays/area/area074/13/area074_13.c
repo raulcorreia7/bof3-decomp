@@ -58,7 +58,7 @@ MATCH static void func_801F2D48(void) {
     if (Actor_IsAheadBlocked(g_CurrentActor)) {
         return;
     }
-    g_CurrentActor->unk_7B = 3;
+    g_CurrentActor->move_timer = 3;
     Area_MoveActorRoute(g_ScriptState, dir);
     if (dir == 5) {
         if (SYS_TestFlag(&g_Scenario2Flags[0x28], 6) != 0) {
