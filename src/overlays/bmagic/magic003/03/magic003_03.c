@@ -23,7 +23,7 @@ MATCH void BMagic_SuperComboInit(void) {
         BMAGIC_EFFECT_SLOTS[i].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[i].header.step  = 0;
     }
-    SELF(PartyMember)->screen_x.value = 160;
+    SELF(PartyMember)->screen_x.value = SCREEN_HALF_WIDTH;
     SELF(PartyMember)->screen_y.value = 112;
     SELF(PartyMember)->param.unk_0B   = 0;
     SELF(PartyMember)->unk_09         = 30;

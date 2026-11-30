@@ -241,10 +241,10 @@ MATCH void BMagic_FirebreathBreathMoteDraw(void) {
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 20;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->screen_y.value;
-    setXY4(prim, g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(0xC00), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(0xC00), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(0x800), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(0x800), g_ScratchPad.cells.halves[0]),
+    setXY4(prim, g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_270), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_270), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_180), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_180), g_ScratchPad.cells.halves[0]),
            g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(0x400), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(0x400), g_ScratchPad.cells.halves[0]));
+           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.halves[0]));
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     prim->clut  = GetClut(0, 506);
     setUVWH(prim, 1, 1, 30, 30);

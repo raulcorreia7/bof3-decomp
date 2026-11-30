@@ -191,7 +191,7 @@ MATCH void BMagic_WhelpBreathDrawStream(void) {
         outer = ((i - SELF(PartyMember)->unk_09) & 0x3F) << 6;
         SetPolyGT4(prim);
         SetSemiTrans(prim, 1);
-        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + 0x400) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + ANGLE_90) & ANGLE_MASK;
         prev                         = i - 1;
         swing                        = rsin(inner) * 2;
         swing                        = FIXED_MUL(swing, prev) + 4;
@@ -222,7 +222,7 @@ MATCH void BMagic_WhelpBreathDrawStream(void) {
         prim = (POLY_GT4*)g_GfxPrimCursor;
         SetPolyGT4(prim);
         SetSemiTrans(prim, 1);
-        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] - 0x400) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] - ANGLE_90) & ANGLE_MASK;
         swing                        = rsin(inner) * 2;
         swing                        = FIXED_MUL(swing, prev) + 4;
         g_ScratchPad.cells.halves[0] = prev * 4 + swing;

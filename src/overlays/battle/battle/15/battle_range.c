@@ -250,7 +250,7 @@ MATCH s32 Battle_StepRangeTowardOffset(BattleRange* target, s32 step, s32 angle_
     s32          angle;
 
     work  = SELF(BattleRange);
-    angle = (ratan2(target->range_y - work->range_y, target->range_x - work->range_x) + angle_offset) & 0xFFF;
+    angle = (ratan2(target->range_y - work->range_y, target->range_x - work->range_x) + angle_offset) & ANGLE_MASK;
     SELF(BattleRange)->range_x += FIXED_MUL(rcos(angle), step);
     SELF(BattleRange)->range_y += FIXED_MUL(rsin(angle), step);
     return angle;
@@ -262,7 +262,7 @@ MATCH s32 func_800AF550(s32 target_x, s32 target_y, s32 step, s32 angle_offset) 
 
     work  = SELF(BattleRange);
     angle = ratan2(target_y - work->range_y, target_x - work->range_x) + angle_offset;
-    angle &= 0xFFF;
+    angle &= ANGLE_MASK;
     /* The scratchpad cell is re-read for each step: the GTE calls can replace
      * the work pointer, so retail reloads it per access. */
     SELF(BattleRange)->range_x += FIXED_MUL(rcos(angle), step);

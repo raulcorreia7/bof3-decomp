@@ -460,8 +460,8 @@ MATCH void BMagic_AccessionDrawDome(void) {
 
     g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5D * 15;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 16;
-    g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(0x400), g_ScratchPad.cells.halves[0]);
-    g_ScratchPad.cells.halves[3] = FIXED_MUL(rcos(0x400), g_ScratchPad.cells.halves[0]);
+    g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.halves[0]);
+    g_ScratchPad.cells.halves[3] = FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.halves[0]);
     for (ring = 9; ring <= 16; ring++) {
         g_ScratchPad.cells.halves[2] = g_ScratchPad.cells.halves[1];
         g_ScratchPad.cells.halves[4] = g_ScratchPad.cells.halves[3];
@@ -514,8 +514,8 @@ MATCH void BMagic_AccessionDrawFlare(void) {
     g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5E * 12;
     g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->unk_5E * 8;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 16;
-    g_ScratchPad.cells.halves[2] = FIXED_MUL(rsin(0x400), g_ScratchPad.cells.halves[0]);
-    g_ScratchPad.cells.halves[4] = FIXED_MUL(rcos(0x400), g_ScratchPad.cells.halves[0]);
+    g_ScratchPad.cells.halves[2] = FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.halves[0]);
+    g_ScratchPad.cells.halves[4] = FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.halves[0]);
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 18;
     g_ScratchPad.cells.halves[7] = ((s8)SELF(PartyMember)->unk_5F + RANDOM_MASK(3)) * 32;
     g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);

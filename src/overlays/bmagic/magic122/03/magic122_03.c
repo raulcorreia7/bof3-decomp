@@ -180,7 +180,7 @@ MATCH void BMagic_FlameBreathBeamDrawTextured(void) {
         outer = ((i - SELF(PartyMember)->unk_09) & 0x3F) << 6;
         SetPolyGT4(prim);
         SetSemiTrans(prim, 1);
-        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + 0x400) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + ANGLE_90) & ANGLE_MASK;
         swing                        = FIXED_MUL(rsin(inner), 2) + 4;
         g_ScratchPad.cells.halves[0] = (i - 1) * 9 + swing;
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.unk_0B + 1;
@@ -208,7 +208,7 @@ MATCH void BMagic_FlameBreathBeamDrawTextured(void) {
         prim = (POLY_GT4*)g_GfxPrimCursor;
         SetPolyGT4(prim);
         SetSemiTrans(prim, 1);
-        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] - 0x400) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] - ANGLE_90) & ANGLE_MASK;
         swing                        = FIXED_MUL(rsin(inner), 2) + 4;
         g_ScratchPad.cells.halves[0] = (i - 1) * 9 + swing;
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.unk_0B + 1;

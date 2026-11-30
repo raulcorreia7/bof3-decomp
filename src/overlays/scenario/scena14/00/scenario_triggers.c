@@ -24,7 +24,7 @@ MATCH void func_801F9320(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            if ((u8)Scene_SpawnActor(0x13, -0x2AA, g_AreaCameraAngle.vy, 0x200, 0x40, 0)) {
+            if ((u8)Scene_SpawnActor(0x13, -0x2AA, g_AreaCameraAngle.vy, ANGLE_45, 0x40, 0)) {
                 g_ScenarioState.step = 2;
             }
             break;
@@ -223,7 +223,7 @@ MATCH void func_801F9834(void) {
             if (g_ScriptVars[0] != 0xB) {
                 break;
             }
-            if ((u8)Scene_SpawnActor(0x31, -0x2AA, g_AreaCameraAngle.vy, 0x200, 0x1E, 0)) {
+            if ((u8)Scene_SpawnActor(0x31, -0x2AA, g_AreaCameraAngle.vy, ANGLE_45, 0x1E, 0)) {
                 g_ScenarioState.step = 5;
             }
             break;
@@ -311,7 +311,7 @@ MATCH void func_801F9834(void) {
             if (g_ScriptVars[0] != 3) {
                 break;
             }
-            Scene_SpawnActor(0x13, -0x2AA, g_AreaCameraAngle.vy, 0x200, 0x80, 0);
+            Scene_SpawnActor(0x13, -0x2AA, g_AreaCameraAngle.vy, ANGLE_45, 0x80, 0);
             g_ScenarioState.step = 0x12;
             break;
         case 18:
@@ -557,7 +557,7 @@ MATCH void func_801F9834(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            if ((u8)Scene_SpawnActor(0x13, -0x2AA, g_AreaCameraAngle.vy, 0x200, 0x20, 0)) {
+            if ((u8)Scene_SpawnActor(0x13, -0x2AA, g_AreaCameraAngle.vy, ANGLE_45, 0x20, 0)) {
                 g_ScenarioState.step = 0x48;
                 g_ScriptVars[0]++;
             }

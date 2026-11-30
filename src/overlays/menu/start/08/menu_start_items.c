@@ -1148,7 +1148,7 @@ MATCH void Menu_StartChooseMember(void) {
             g_UIPanelTasks[14].state                             = 4;
             frame -= 5;
             frame->active                       = 1;
-            g_UIPanelTasks[14].pos.vx           = 320;
+            g_UIPanelTasks[14].pos.vx           = SCREEN_WIDTH;
             g_UIPanelTasks[14].pos.vy           = 62;
             g_UIPanelTasks[14].v.equip.cursor   = 0xFF;
             g_UIPanelTasks[14].v.equip.member   = g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor;
@@ -1542,7 +1542,7 @@ MATCH void func_801D667C(void) {
     panel->state  = 2;
     panel->active = 1;
     panel += 6;
-    D_80148504.pos.vx       = 320;
+    D_80148504.pos.vx       = SCREEN_WIDTH;
     D_80148504.pos.vy       = 62;
     D_80148524              = g_EquipPreview;
     panel->mode             = MENU_START_MODE_CURSOR_FRAME;

@@ -206,7 +206,7 @@ MATCH void func_801F6390(void) {
     poly = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(poly);
     SetSemiTrans(poly, 0);
-    setXY4(poly, 0, 0, 320, 0, 0, D_801F68B8[g_AreaSceneMode], 320, D_801F68B8[g_AreaSceneMode]);
+    setXY4(poly, 0, 0, SCREEN_WIDTH, 0, 0, D_801F68B8[g_AreaSceneMode], SCREEN_WIDTH, D_801F68B8[g_AreaSceneMode]);
     poly->r1 = 0x48;
     poly->r0 = 0x48;
     poly->g1 = 0x38;

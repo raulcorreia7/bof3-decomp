@@ -209,7 +209,7 @@ MATCH void Scene_CharacterSwapRun(void) {
             break;
         case 21:
             if (g_ScriptVars[0] == 0x2B) {
-                Scene_SpawnActor(0x13, -0x2AA, g_AreaCameraAngle.vy, 0x200, 0x28, 0);
+                Scene_SpawnActor(0x13, -0x2AA, g_AreaCameraAngle.vy, ANGLE_45, 0x28, 0);
                 g_ScenarioState.step = 22;
             }
             break;

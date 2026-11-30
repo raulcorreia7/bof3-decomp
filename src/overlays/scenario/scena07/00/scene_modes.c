@@ -330,7 +330,7 @@ MATCH void func_801F7BE0(void) {
     D_801FDFC0     = buffer;
     buffer->pos.vy = SELF(Actor)->pos.y.fixed;
     buffer->pos.vz = SELF(Actor)->pos.z.fixed + TO_COORD(0x200);
-    buffer->angle  = 0x800;
+    buffer->angle  = ANGLE_180;
     func_801F90F4(MEM_PTR(Scena07BurstBuffer, AREA_WORK + 0x424));
     SELF(Actor)->vel.x = 0x28;
     SELF(Actor)->header.step++;
@@ -1256,7 +1256,7 @@ MATCH void func_801FABD8(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = g_AreaCameraAngle.vx;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x70;
                     g_ScenarioState.step                                        = 0xC;
                 }
@@ -1317,7 +1317,7 @@ MATCH void func_801FABD8(void) {
                 UI_ModeSet(1);
                 g_AreaDrawFlags          = 0x1F;
                 g_AreaCameraAngle.vx     = -0x2AA;
-                g_AreaCameraAngle.vz     = 0x200;
+                g_AreaCameraAngle.vz     = ANGLE_45;
                 g_AreaCameraRefreshCount = 2;
                 g_AreaCameraAngle.vy     = 0;
                 g_AreaCameraOffsetZ      = 0;

@@ -656,7 +656,7 @@ MATCH void Menu_StartOpenStatsPanels(void) {
         panel->mode          = MENU_START_MODE_STATS;
         panel->state         = 2;
         panel->active        = 1;
-        panel->pos.vx        = 320;
+        panel->pos.vx        = SCREEN_WIDTH;
         panel->pos.vy        = g_UIPanelTasks[index + 4].pos.vy;
         panel->v.addr.unk_0A = i;
         i += 1;
