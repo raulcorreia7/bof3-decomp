@@ -22,7 +22,7 @@ MATCH static void Boss_RunStep(void) {
 }
 
 /* func_800C18E4 */
-MATCH static void Boss_StartDefeat(void) {
+MATCH static void Boss_StartDeath(void) {
     EnemyBattler* work;
 
     Script_Request(1);

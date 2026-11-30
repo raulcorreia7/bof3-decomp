@@ -58,7 +58,7 @@ MATCH static void Boss_RunStep(void) {
 }
 
 /* func_800C19C0 */
-MATCH static void Boss_StartDefeat(void) {
+MATCH static void Boss_StartDeath(void) {
     Script_Request(0xFU);
     SELF(PartyMember)->unk_2A = 0;
     Script_AnimStepOnce();
@@ -143,7 +143,7 @@ MATCH static void Boss_RunStepEnemy2(void) {
 }
 
 /* func_800C1CB0 */
-MATCH static void Boss_StartDefeatEnemy2(void) {
+MATCH static void Boss_StartDeathEnemy2(void) {
     Script_Request(0xF);
     SELF(PartyMember)->unk_2A = 0;
     Script_AnimStepOnce();
@@ -240,7 +240,7 @@ MATCH static void Boss_RunStep4(void) {
 }
 
 /* func_800C2074 */
-MATCH static void Boss_StartDefeatEnemy3(void) {
+MATCH static void Boss_StartDeathEnemy3(void) {
     Script_Request(0xD);
     SELF(PartyMember)->unk_2A = 0;
     Script_AnimStepOnce();

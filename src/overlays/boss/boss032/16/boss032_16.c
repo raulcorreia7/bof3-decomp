@@ -22,7 +22,7 @@ MATCH static void Boss_RunStep(void) {
 }
 
 /* func_800C18F0 */
-MATCH void Boss_StartDefeat(void) {
+MATCH void Boss_StartDeath(void) {
     Script_Request(0);
     Script_AnimStepOnce();
     Battle_DefeatEnemy();

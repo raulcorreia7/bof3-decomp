@@ -114,7 +114,7 @@ MATCH static void func_800C1C84(void) {
 }
 
 /* func_800C1CFC */
-MATCH static void Boss_StartDefeat(void) {
+MATCH static void Boss_StartDeath(void) {
     EnemyBattler* work;
 
     Script_AnimStepOnce();
