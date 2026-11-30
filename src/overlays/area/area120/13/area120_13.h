@@ -81,6 +81,24 @@ ASSERT_OFFSET(AreaRiseTile, step, 0x08);
 ASSERT_OFFSET(AreaRiseTile, limit, 0x0A);
 ASSERT_SIZE(AreaRiseTile, 0x0C);
 
+/* The tiles effect's tables: the captured image (80 x 72 pixels, the rect at D_801F43B8) and one rising tile per
+ * pixel at most. */
+typedef struct AreaGaistTilesWork {
+    u16          pixels[80 * 72]; /* 0x0000 */
+    AreaRiseTile rise[80 * 72];   /* 0x2D00 */
+} AreaGaistTilesWork;
+
+ASSERT_OFFSET(AreaGaistTilesWork, rise, 0x2D00);
+
+/* The area work memory (AREA_WORK) of this overlay. The tiles and sparks effects are separate tasks (their handler
+ * tables sit at D_801F43B8 + 0x18 and + 0x8); the sparks task clears its table from offset 0 when it starts. */
+typedef union Area120Work {
+    AreaGaistTilesWork tiles;
+    AreaEffect         sparks[AREA_EFFECT_COUNT]; /* 0x000 */
+} Area120Work;
+
+#define AREA120_WORK MEM_PTR(Area120Work, AREA_WORK)
+
 /* The height limit of each rising tile, by the row's limit index. */
 extern s16 D_801F4F34[];
 
