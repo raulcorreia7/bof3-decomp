@@ -8,7 +8,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CE404 */
 MATCH void PlChar_RunMomoRouteMode(void) {
-    D_801D078C[SELF(Actor)->header.step]();
+    g_PlCharMomoRouteModeRoutines[SELF(Actor)->header.step]();
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

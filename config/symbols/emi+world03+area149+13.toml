@@ -7,4 +7,5 @@ Area_DrawScreenTint = { addr = 0x801F2DE0, type = "func", source = "Draws a semi
 Actor_PlaceAtFocus = { addr = 0x801F2EC4, type = "func", source = "Copies D_80147A8C, g_AreaFocusY and D_80147A94 into the actor position at bytes 0x34, 0x38 and 0x3C." }
 Area_RunSubStep = { addr = 0x801F2EFC, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_SceneRunEvent = { addr = 0x801F3460, type = "func", source = "Runs the area's scene event: pans the camera between the Caer Xhan and station edges, then requests the Myria Station or Caer Xhan lift area change." }
+g_AreaModeRoutines = { addr = 0x801F37D0, source = "routine table dispatched by Area_RunMode (Mode byte)" }
 g_AreaSubStepRoutines = { addr = 0x801F4580, source = "table of Area_RunSubStep" }

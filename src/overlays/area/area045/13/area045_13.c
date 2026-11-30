@@ -99,7 +99,7 @@ MATCH void Fishing_ShowLocation(void) {
 /* Area_StepByCellCode */
 /* func_801F2EEC */
 MATCH void Area_StepByCellCode(void) {
-    AREA_STEP_BY_CELL_CODE(D_801F5338);
+    AREA_STEP_BY_CELL_CODE(g_AreaCellCodeStepRoutines);
 }
 
 #include "overlays/area/shared/func_801F3060.h"

@@ -7,7 +7,8 @@
 #include "overlays/area/worlds/world01.h"
 
 extern s32 D_80145EC4;
-extern u8  D_801F39C8[];
+/* D_801F39C8 */
+extern u8  g_AreaModeRoutines[];
 
 /* The work window's sixteen ring effects, as the byte walks read them. */
 #define AREA_RING_COUNT       16

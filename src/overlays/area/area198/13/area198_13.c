@@ -5,7 +5,7 @@
 
 /* func_801F2C04 */
 MATCH s32 Area_MyriaFightFadeRun(void) {
-    SYS_DISPATCH_BYTE(D_801F3DFC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMyriaFightFadeStepRoutines, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F2C48(void) {

@@ -16,5 +16,5 @@ segments:
     vram: 0x801F3684
     align: 4
     subsegments:
-      - [0xA84, .data, D_801F3684]
+      - [0xA84, .data, g_AreaStepRoutines]
   - [0x129C]

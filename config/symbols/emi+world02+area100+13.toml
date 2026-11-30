@@ -17,3 +17,4 @@ Area_RunMode_801F3C98 = { addr = 0x801F3C98, type = "func", source = "dispatch t
 Actor_SnapToGround = { addr = 0x801F3CDC, type = "func", source = "Stores the ground height Area_HeightSample returns at the actor position, shifted left 16, at byte 0x3C and adds 1 to header.mode (byte 0x01)." }
 Area_DrawActorLightPillar = { addr = 0x801F3D28, type = "func", source = "draws a light pillar at the actor's position" }
 Area_DrawLightPillar = { addr = 0x801F3D70, type = "func", source = "Draws a pillar of light at pos: sixteen semi-transparent Gouraud quads from a ring of radius 32 at pos to the same ring 0x800 units higher, shaded 0x20 or 0x24 by the frame parity and stepped by 4 per segment." }
+g_AreaModeRoutines = { addr = 0x801F4084, source = "same reads as g_AreaModeRoutines in emi/world01/area042/13" }

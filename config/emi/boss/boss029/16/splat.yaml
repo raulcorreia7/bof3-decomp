@@ -20,5 +20,5 @@ segments:
     vram: 0x800C19A8
     align: 4
     subsegments:
-      - [0x1A8, bin, func_800C19A8]
+      - [0x1A8, bin, g_BossEnemyScript]
   - [0x1F8]

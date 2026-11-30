@@ -55,7 +55,8 @@ extern u8  D_801F6B14[];
 extern u8  D_801F6B15[];
 extern u8  D_801F6B16[];
 extern u8  D_801F6B17[];
-extern u16 D_801F6B1C[];
+/* D_801F6B1C */
+extern u16 g_AreaAnswerMessages[];
 extern u8  D_801F6B28[];
 extern u8  D_801F6B30[];
 extern u8  D_801F6B38[];

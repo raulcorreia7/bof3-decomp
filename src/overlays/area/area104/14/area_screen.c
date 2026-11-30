@@ -24,7 +24,7 @@ MATCH void func_801F31B0(void) {
 
 /* func_801F34E0 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F6A78, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_NextStep.h"

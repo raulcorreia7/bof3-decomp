@@ -16,5 +16,5 @@ segments:
     vram: 0x801F431C
     align: 4
     subsegments:
-      - [0x171C, .data, D_801F431C]
+      - [0x171C, .data, g_AreaChimeraShardsModeRoutines]
   - [0x1E98]

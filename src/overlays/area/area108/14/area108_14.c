@@ -4,7 +4,7 @@
 
 /* func_801F2C44 */
 MATCH void Area_ZombieDragonShardsRun(void) {
-    SYS_DISPATCH_BYTE(D_801F56E8, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaZombieDragonShardsModeRoutines, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C88 */
@@ -261,7 +261,7 @@ MATCH void Area_ZombieDragonTurnPiece(u8* dst, u8* src, AreaTransform* state) {
 
 /* func_801F36A4 */
 MATCH void Area_ZombieDragonDiscRun(void) {
-    SYS_DISPATCH_BYTE(D_801F56FC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaZombieDragonDiscModeRoutines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F36E8(void) {

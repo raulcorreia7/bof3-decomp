@@ -21,9 +21,9 @@ extern Callback g_BossStep2Routines[];
 extern Callback g_BossEnemyScriptModeRoutines[];
 /* D_800C2080 */
 extern Callback g_BossModeEnemy2Routines[];
-extern Callback D_800C20B0[];
-extern Callback D_800C20BC[];
+/* D_800C20B0 */
 extern Callback g_BossEnemyScriptEnemy2ModeRoutines[];
+/* D_800C20BC */
 extern Callback g_BossEnemy3ModeRoutines[];
 
 u8   Battle_IsEnemyBlocked(void);

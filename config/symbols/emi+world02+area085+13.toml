@@ -11,6 +11,7 @@ Area_GarrFightBlinkStart = { addr = 0x801F30E0, type = "func", source = "Sets up
 Area_GarrFightBlinkStep = { addr = 0x801F35A0, type = "func", source = "Blinks the lines each frame; port routine as evidence" }
 Actor_FreePaletteFades = { addr = 0x801F36B4, type = "func", source = "Frees the two palette fade targets of the actor slot and resets the area work." }
 Actor_FreePalette = { addr = 0x801F3BA4, type = "func", source = "Frees the palette slots owned by the running task g_Self through GFX_PaletteFreeSlotOwner; the same body is Actor_FreePalette in area198." }
+g_AreaGarrFightFlashModeRoutines = { addr = 0x801F3D2C, source = "routine table dispatched by Area_GarrFightFlashRun (Mode byte)" }
 g_AreaGarrFightBlinkRoutines = { addr = 0x801F3D40, source = "table Area_GarrFightBlinkRun dispatches by its mode, step or sub-step index" }
 D_801F3D4C = { addr = 0x801F3D4C, type = "u8", size = 0x24, source = "Holds the area actor scripts at D_801F3D2C+0x20.", alias = true }
 D_801F3D70 = { addr = 0x801F3D70, type = "Area085ScriptPick", size = 0xF, source = "Maps an actor script selector to its script id and start position at D_801F3D2C+0x44.", alias = true }

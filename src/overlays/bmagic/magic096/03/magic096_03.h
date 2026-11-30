@@ -17,7 +17,8 @@ extern StepRoutines5 D_801EEC10;
 
 /* The x and y offset from the battler each spawned effect starts at, one row per effect index (byte 0x04). */
 extern Offset2 D_801F0408[];
-extern u8      D_801F0488[];
+/* D_801F0488 */
+extern u8      g_BMagicBlizzardShardGrowStepRoutines[];
 /* One byte per spawned effect. */
 extern u8      D_801F0498[];
 

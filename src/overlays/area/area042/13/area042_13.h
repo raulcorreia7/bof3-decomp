@@ -42,7 +42,8 @@ extern u8  D_801F534C[];
 extern u8  D_801F5350[];
 extern u8  D_801F5354[];
 extern u8  D_801F5358[];
-extern u16 D_801F56C4[];
+/* D_801F56C4 */
+extern u16 g_AreaAnswerMessages[];
 
 /* The spawn records the event queues, 13 bytes each, one per phase. */
 extern u8 D_801F56D0[];

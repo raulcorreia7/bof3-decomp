@@ -7,3 +7,4 @@ Area_UpdateEffectRows = { addr = 0x801F31C0, type = "func", source = "Ages the s
 Area_StepPartyToBridge = { addr = 0x801F37A8, type = "func", source = "AREA_STEP_PARTY_TO_BRIDGE macro" }
 Area_StepPartyToBridge_801F3894 = { addr = 0x801F3894, type = "func", source = "AREA_STEP_PARTY_TO_BRIDGE macro" }
 Area_GetCursor = { addr = 0x801F3980, type = "func", source = "the body returns g_ScriptState->cursor" }
+g_AreaModeRoutines = { addr = 0x801F44B8, source = "routine table dispatched by Area_RunMode (Mode byte)" }

@@ -1577,3 +1577,7 @@ _svm_vab_start = { addr = 0x80190BD8, alias = true, source = "PsyQ 3.7 LIBSND da
 _svm_envx_hist = { addr = 0x80190C18, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_okof1 = { addr = 0x80190C58, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_okof2 = { addr = 0x80190C5A, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
+g_ActorFacingProbeModeRoutines = { addr = 0x801C81C0, source = "routine table dispatched by Actor_FacingProbeRun (Mode byte)" }
+g_ActorValuePopupModeRoutines = { addr = 0x801C81CC, source = "routine table dispatched by Actor_ValuePopupRun (Mode byte)" }
+g_GameFadeWhiteStepRoutines = { addr = 0x801C8434, source = "routine table dispatched by Game_FadeDispatchWhite (Step byte)" }
+g_GameFadeBlackStepRoutines = { addr = 0x801C843C, source = "routine table dispatched by Game_FadeDispatchBlack (Step byte)" }

@@ -7,7 +7,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CE404 */
 MATCH void PlChar_RunReiRouteMode(void) {
-    D_801CF6D8[SELF(Actor)->header.step]();
+    g_PlCharReiRouteModeRoutines[SELF(Actor)->header.step]();
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

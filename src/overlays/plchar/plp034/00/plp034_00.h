@@ -15,9 +15,8 @@
 /* The tail callback table's entry count in this image. */
 #define PLCHAR_STEP_TABLE_COUNT      28
 
-/* The field work row this overlay moves, at scratchpad 0x1F800044. */
-
-extern Callback D_801D02F4[];
+/* D_801D02F4 */
+extern Callback g_PlCharRyuRouteModeStepRoutines[];
 /* D_801D0300 */
 extern Callback g_PlCharWalkProbeModeRoutines[];
 /* D_801D030C */
@@ -34,7 +33,6 @@ extern Callback g_PlCharReiRouteModeRoutines[];
 extern Callback g_PlCharRouteModeRoutines[];
 /* D_801D0358 */
 extern Callback g_PlCharCharacterModeRoutines[];
-extern Callback g_PlCharRyuRouteModeStepRoutines[];
 
 s32 func_801CF940(s16 x, s16 y);
 

@@ -8,7 +8,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CE404 */
 MATCH void PlChar_RunRyuRouteMode(void) {
-    D_801D0A54[SELF(Actor)->header.step]();
+    g_PlCharRyuRouteModeStepRoutines[SELF(Actor)->header.step]();
 }
 
 #include "overlays/plchar/shared/func_801CE448.h"

@@ -14,7 +14,8 @@ extern u16      D_80147A8E;
 /* The event countdown D_801448EE, stepped and tested unsigned. */
 extern u16      D_801448EE_U16;
 /* The state handler tables the dispatchers index. */
-extern u8       D_801F37D0[];
+/* D_801F37D0 */
+extern u8       g_AreaModeRoutines[];
 /* D_801F4580 */
 extern Callback g_AreaSubStepRoutines[];
 

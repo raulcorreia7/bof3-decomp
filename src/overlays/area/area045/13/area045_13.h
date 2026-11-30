@@ -13,11 +13,13 @@
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey    D_801F4D7C[10];
 /* The spawn step handler table indexed by the record's step byte. */
-extern Callback       D_801F5338[];
+/* D_801F5338 */
+extern Callback       g_AreaCellCodeStepRoutines[];
 extern u8             D_801F534C[];
 extern u8             D_801F5354[];
 extern WorldMapMarker D_801F53CC[6];
-extern u8             D_801F53E4[];
+/* D_801F53E4 */
+extern u8             g_AreaModeRoutines[];
 
 /* The steppers that reload the cell after every store select the volatile
  * declaration. */

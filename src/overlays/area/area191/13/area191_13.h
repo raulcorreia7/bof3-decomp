@@ -11,7 +11,8 @@
 /* The game-overlay state bytes the request paths write. */
 /* The scratchpad work row. */
 /* The state dispatch table in the trailing payload. */
-extern u8 D_801F3C54[];
+/* D_801F3C54 */
+extern u8 g_AreaDesertCampTintModeRoutines[];
 /* The selection record and its two step tables. */
 extern u8 D_801F41D0[];
 extern u8 D_801F41D1[];

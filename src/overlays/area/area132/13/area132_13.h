@@ -7,7 +7,8 @@
 #include "sys/actor.h"
 #include "overlays/area/worlds/world03.h"
 
-extern u8       D_801F3DD8[];
+/* D_801F3DD8 */
+extern u8       g_AreaModeRoutines[];
 extern Callback D_801F3DE4[];
 /* D_801F3DEC */
 extern Callback g_AreaStepRoutines[];

@@ -19,7 +19,8 @@ extern Callback    D_801F46B0[15];
 /* D_801F46EC */
 extern Callback    g_AreaMode2Routines[3];
 extern u8          D_801F46F8[3320];
-extern u16         D_801F53F0[2];
+/* D_801F53F0 */
+extern u16         g_AreaAnswerScriptMessages[2];
 extern volatile u8 D_801F53F4;
 extern u8          D_801F53F5;
 extern u8          D_801F53F6;

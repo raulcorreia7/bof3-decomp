@@ -9,7 +9,8 @@
 #define g_CurrentActor ((void*)g_CurrentActor)
 
 extern PartyMember D_801469B8;
-extern u8          D_801F3D2C[];
+/* D_801F3D2C */
+extern u8          g_AreaGarrFightFlashModeRoutines[];
 /* D_801F3D40 */
 extern Callback    g_AreaGarrFightBlinkRoutines[];
 extern u8          D_801F3D4C[0x24];

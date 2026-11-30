@@ -13,7 +13,7 @@ MATCH void Area_AnswerSelectValue_801F2C44(void) {
 
 /* func_801F2C84 */
 MATCH void Area_AnswerPickMessage(void) {
-    g_UIMessageRequest = D_801F362C[g_UIMessageChoice];
+    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
 /* func_801F2CB0 */

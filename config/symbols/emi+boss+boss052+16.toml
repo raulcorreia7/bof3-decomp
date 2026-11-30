@@ -13,6 +13,8 @@ Boss_EndBattle = { addr = 0x800C1D14, type = "func", source = "Ends the boss bat
 Boss_RunModeEnemy2 = { addr = 0x800C1D54, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_RunSubStep = { addr = 0x800C1D98, type = "func", source = "Runs the sub-step handler that the actor step byte (byte 0x02) selects from the three callbacks at D_800C1804 in boss052." }
 Boss_ResetEffect = { addr = 0x800C1F1C, type = "func", source = "calls Effect_Reset" }
+g_BossEnemyScript = { addr = 0x800C1F3C, source = "enemy script passed to Boss_StartEnemyScriptAction" }
+g_BossEnemyActions = { addr = 0x800C1F48, source = "enemy actions passed to Boss_StartEnemyScriptAction" }
 g_BossModeRoutines = { addr = 0x800C1F50, source = "table of Boss_RunMode" }
 g_BossStepRoutines = { addr = 0x800C1F80, source = "table of Boss_RunStep" }
 g_BossEnemyScriptModeRoutines = { addr = 0x800C1F98, source = "table of Boss_EnemyScriptMode" }

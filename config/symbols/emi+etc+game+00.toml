@@ -189,9 +189,9 @@ Actor_PickChaseFacing = { addr = 0x801A2DB4, type = "func", source = "Chase faci
 Actor_PickFacingByLeaderDistance = { addr = 0x801A2ED4, type = "func", source = "Scores the four facings of one parity by the distance from the cell ahead to the leader's position plus its velocity; takes the smallest when route_step is 0, else the largest." }
 Actor_RunAttach = { addr = 0x801A3410, type = "func", source = "Mode 7 of g_ActorModeRoutines: copies position and angles of the actor slot Script_FindSlot(unk_18) and adds the offset row unk_1C, then runs Actor_RunRoute; script op 0xF8 writes unk_18 and unk_1C." }
 Game_FadeDispatchWhite = { addr = 0x801A3594, type = "func", source = "calls the fade-to-white step selected by the step byte" }
-Game_FadeStartWhite = { addr = 0x801A35D8, type = "func", source = "Step 0 of the D_801C8434 table, followed by func_801A3648: starts a white palette fade (GFX_PaletteAllocFade 0x1F, 0x1F, 0x1F) on the running task and clears ACTOR_FLAG_HIDDEN." }
+Game_FadeStartWhite = { addr = 0x801A35D8, type = "func", source = "Step 0 of the g_GameFadeWhiteStepRoutines table, followed by func_801A3648: starts a white palette fade (GFX_PaletteAllocFade 0x1F, 0x1F, 0x1F) on the running task and clears ACTOR_FLAG_HIDDEN." }
 Game_FadeDispatchBlack = { addr = 0x801A37D4, type = "func", source = "calls the fade-to-black step selected by the step byte" }
-Game_FadeStartBlack = { addr = 0x801A3818, type = "func", source = "Step 0 of the D_801C843C table, followed by func_801A386C: starts a black palette fade (GFX_PaletteAllocFade 0, 0, 0) on the running task." }
+Game_FadeStartBlack = { addr = 0x801A3818, type = "func", source = "Step 0 of the g_GameFadeBlackStepRoutines table, followed by func_801A386C: starts a black palette fade (GFX_PaletteAllocFade 0, 0, 0) on the running task." }
 Actor_IsAheadOccupied = { addr = 0x801A3AC8, type = "func", source = "True when Actor_FindInRange finds an actor or Game_GetPartySize finds a party member on the cell one facing step ahead." }
 Actor_RunTurn = { addr = 0x801A3B7C, type = "func", source = "Mode 10 of g_ActorModeRoutines: waits unk_0A frames, then turns one facing toward unk_79 every 3 frames; on arrival restores unk_03 as the mode and starts the move." }
 Actor_TurnRampStep = { addr = 0x801A3D1C, type = "func", source = "Applies one frame of the current party actor's turn ramp to its angles." }
@@ -533,8 +533,8 @@ D_801C8198 = { addr = 0x801C8198, size = 0x8, source = "The two step handlers fu
 D_801C81A0 = { addr = 0x801C81A0, size = 0x10, source = "The four step handlers func_8019E468, func_8019E4A8, func_8019E5D4 and func_8019E6F8 that func_8019E424 runs by g_Self->header.step." }
 D_801C81B0 = { addr = 0x801C81B0, size = 0x8, source = "The two step handlers func_8019E7C4 and func_8019E884 that func_8019E780 runs by g_Self->header.step." }
 D_801C81B8 = { addr = 0x801C81B8, size = 0x8, source = "The two step handlers func_8019E95C and func_8019EA60 that func_8019E918 runs by g_Self->header.step." }
-D_801C81C0 = { addr = 0x801C81C0, size = 0xC, source = "The three mode handlers func_8019EB38, func_8019EC20 and func_8019ED40 that Actor_FacingProbeRun runs by g_Self->header.mode." }
-D_801C81CC = { addr = 0x801C81CC, size = 0x10, source = "The four mode handlers func_8019F310, func_8019F384, func_8019F430 and func_8019F4F8 that Actor_ValuePopupRun runs by g_Self->header.mode." }
+g_ActorFacingProbeModeRoutines = { addr = 0x801C81C0, size = 0xC, source = "The three mode handlers func_8019EB38, func_8019EC20 and func_8019ED40 that Actor_FacingProbeRun runs by g_Self->header.mode." }
+g_ActorValuePopupModeRoutines = { addr = 0x801C81CC, size = 0x10, source = "The four mode handlers func_8019F310, func_8019F384, func_8019F430 and func_8019F4F8 that Actor_ValuePopupRun runs by g_Self->header.mode." }
 g_TaskModeRoutines = { addr = 0x801C81DC, type = "Callback", size = 0x1A4, source = "callbacks selected by the current task mode" }
 s_EntityModes = { addr = 0x801C8380, size = 0x4, source = "Entity mode byte by scene entry mode, read by func_8019FF88." }
 D_801C8384 = { addr = 0x801C8384, size = 0x38, source = "The 28 entity seed values func_801A02E8 compares against the entity's seed byte." }
@@ -543,8 +543,8 @@ g_ActorModeRoutines = { addr = 0x801C83D8, source = "The mode handlers of the fi
 s_EntityRouteIndices = { addr = 0x801C8404, size = 0x20, source = "The four route indices of each direction that func_801A27C4 walks." }
 g_ActorFacingAngles = { addr = 0x801C8424, size = 0x10, source = "The eight facing angles func_801A3080 picks by route type: 0x600 to 0xE00 in 0x200 steps, wrapping at the fifth entry; SYS_InitScratchpad seeds angle_z from it by direction." }
 D_801C842A = { addr = 0x801C842A, size = 0x1, alias = true, source = "The second half of the facing-angle table g_ActorFacingAngles from its fourth u16, used as an array by func_801A3080." }
-D_801C8434 = { addr = 0x801C8434, size = 0x8, source = "The two fade handlers Game_FadeStartWhite and func_801A3648 that func_801A3594 runs by g_Self->unk_04." }
-D_801C843C = { addr = 0x801C843C, size = 0x8, source = "The two fade handlers Game_FadeStartBlack and func_801A386C that func_801A37D4 runs by g_Self->unk_04." }
+g_GameFadeWhiteStepRoutines = { addr = 0x801C8434, size = 0x8, source = "The two fade handlers Game_FadeStartWhite and func_801A3648 that func_801A3594 runs by g_Self->unk_04." }
+g_GameFadeBlackStepRoutines = { addr = 0x801C843C, size = 0x8, source = "The two fade handlers Game_FadeStartBlack and func_801A386C that func_801A37D4 runs by g_Self->unk_04." }
 s_ScriptOpcodeLengths = { addr = 0x801C8444, size = 0x10, source = "Length in bytes of each script opcode; the script walkers (Area_SkipSetupBlockStep, Area_SkipSetupChainBody, func_801A4798, func_801A4844, func_801A4BF8) advance the cursor by it." }
 g_ScenarioHandlers = { addr = 0x801C8454, size = 0x50, source = "Step tables of the scenarios, indexed by g_ScenarioState.scenario_id by Game_ScenarioUpdate." }
 g_SceneStepRoutines = { addr = 0x801C84A4, size = 0x8, source = "Scene update callbacks, indexed by the scene state byte D_801448EA by Game_UpdateScene." }

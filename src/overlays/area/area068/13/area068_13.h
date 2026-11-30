@@ -45,10 +45,12 @@ extern u8  D_80145EDA;
 extern u16 D_80145EE8;
 extern u8  g_WellTimeLimits[WELL_TIME_LIMIT_COUNT];
 extern u8  D_801F3FF4[];
-extern u8  D_801F4004[];
+/* D_801F4004 */
+extern u8  g_AreaModeRoutines[];
 extern u8  D_801F4060[];
 extern u8  D_801F406C[];
-extern u16 D_801F4D64[];
+/* D_801F4D64 */
+extern u16 g_AreaAnswerScriptMessages[];
 extern u16 D_801F4D68[];
 extern u8  D_801F4DCC[];
 

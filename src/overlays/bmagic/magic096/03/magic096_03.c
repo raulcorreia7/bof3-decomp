@@ -138,7 +138,7 @@ MATCH void func_801EEFB8(void) {
 MATCH void BMagic_BlizzardShardGrow(void) {
     SELF(PartyMember)->unk_09 += 2;
     SELF(PartyMember)->timer += 2;
-    if (SELF(PartyMember)->unk_09 == D_801F0488[SELF(PartyMember)->unk_04]) {
+    if (SELF(PartyMember)->unk_09 == g_BMagicBlizzardShardGrowStepRoutines[SELF(PartyMember)->unk_04]) {
         SELF(PartyMember)->header.step += 1;
     }
 }

@@ -18,7 +18,8 @@ extern u8 D_801F5C0D[];
 
 extern u16 D_801F5CD4[];
 
-extern u16 D_801F5CD8[];
+/* D_801F5CD8 */
+extern u16 g_AreaAnswerMessages[];
 
 /* The cell pair, facing and cue id of the nine trigger slots; each row starts at a multiple of 4. */
 extern u8 D_801F5CDC[];

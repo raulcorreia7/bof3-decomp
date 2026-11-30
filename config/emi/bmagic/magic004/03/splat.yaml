@@ -17,8 +17,8 @@ segments:
     align: 4
     subsegments:
       - [0x1210, bin, D_801EFE10]
-      - [0x1234, bin, D_801EFE34]
-      - [0x1240, bin, D_801EFE40]
+      - [0x1234, bin, g_BMagicThundrStrikePlaceAtActorStepRoutines]
+      - [0x1240, bin, g_BMagicThundrStrikeHitStepRoutines]
       - [0x1258, bin, g_BMagicEffectModeRoutines]
       - [0x1260, bin, BMagic_StepRoutines]
   - [0x126C]

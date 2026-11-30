@@ -8,7 +8,7 @@ MATCH void Boss_RunMode(void) {
 
 /* func_800C1848 */
 MATCH void Boss_InitEnemyAction(void) {
-    Boss_StartEnemyScriptAction(D_800C1C2C, Boss_EnemyScriptMode, D_800C1C38);
+    Boss_StartEnemyScriptAction(g_BossEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
 }
 
 /* func_800C18AC */

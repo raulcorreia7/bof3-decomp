@@ -9,3 +9,4 @@ Area_AnswerPickMessageScript = { addr = 0x801F300C, type = "func", source = "cho
 UI_MessageAnswerSelectValue = { addr = 0x801F305C, type = "func", source = "Selects the answer through WorldMap_SelectAnswerValue with answer mask 0xFFFF and this image's pair of reply messages." }
 Area_SubCameraOffsetY20 = { addr = 0x801F3230, type = "func", source = "Subtracts 0x14 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_AddCameraOffsetY20 = { addr = 0x801F3258, type = "func", source = "Adds 0x14 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
+g_AreaAnswerScriptMessages = { addr = 0x801F4CDC, source = "message id chosen by state in Area_AnswerPickMessageScript" }

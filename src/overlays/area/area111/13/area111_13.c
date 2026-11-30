@@ -3,7 +3,7 @@
 
 /* func_801F2C64 */
 MATCH s32 Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F4890, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2CA8(void) {
@@ -100,7 +100,7 @@ MATCH void func_801F2DA0(void* position, s32 radius1, s32 radius2) {
 
 /* func_801F30EC */
 MATCH void Area_RelayPlatformSlideRun(void) {
-    SYS_DISPATCH_BYTE(D_801F489C, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaRelayPlatformSlideStepRoutines, SELF(Actor)->header.step);
 }
 
 /* func_801F3130 */

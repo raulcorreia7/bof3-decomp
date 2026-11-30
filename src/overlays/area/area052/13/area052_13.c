@@ -3,7 +3,7 @@
 
 /* func_801F2CC4 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F44B8, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2D08(void) {

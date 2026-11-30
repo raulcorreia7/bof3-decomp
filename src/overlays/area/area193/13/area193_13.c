@@ -4,7 +4,7 @@
 
 /* func_801F2C70 */
 MATCH void UI_MessageAnswerSet(void) {
-    g_UIMessageRequest = D_801F39FC[g_UIMessageChoice];
+    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
 MATCH s32 func_801F2C9C(void) {

@@ -13,7 +13,7 @@ MATCH s32 func_801F2C04(void) {
 
 /* func_801F2C54 */
 MATCH void UI_MessageAnswerSet(void) {
-    g_UIMessageRequest = D_801F5CD8[g_UIMessageChoice];
+    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
 MATCH void func_801F2C80(void) {

@@ -10,3 +10,4 @@ Area_SaveLeaderFacing = { addr = 0x801F3218, type = "func", source = "Area body 
 Area_ProbePartySlot0Type3 = { addr = 0x801F3230, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_RhapalaGiveGuildBadge = { addr = 0x801F33B0, type = "func", source = "area094 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ProbePartySlot0Type4 = { addr = 0x801F33E0, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+g_AreaAnswerMessages = { addr = 0x801F533C, source = "message id chosen by the answer in Area_AnswerPickMessage" }

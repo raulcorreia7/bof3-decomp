@@ -14,6 +14,8 @@ extern Callback g_BossEnemyScriptModeRoutines[];
 extern Callback D_800C1B18[];
 extern Callback D_800C1B48[];
 extern Callback g_BossModeRoutines[];
+extern u16      g_BossEnemyActions[];
+extern u8       g_BossEnemyScript[];
 
 /* func_800C18A0 */
 void Boss_EnemyScriptMode(s32 mode);
