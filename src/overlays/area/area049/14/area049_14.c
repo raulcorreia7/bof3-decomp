@@ -106,11 +106,11 @@ MATCH void func_801F2DCC(void) {
                     type ^= 4;
                 }
                 if (SELF(PartyMember)->facing != type) {
-                    SELF(PartyMember)->facing = type;
+                    SELF(PartyMember)->facing  = type;
                     SELF(PartyMember)->work[0] = -SELF(PartyMember)->work[0];
                     SELF(PartyMember)->work[1] = -SELF(PartyMember)->work[1];
                     SELF(PartyMember)->work[2] = -SELF(PartyMember)->work[2];
-                    SELF(PartyMember)->unk_09 = 8 - SELF(PartyMember)->unk_09;
+                    SELF(PartyMember)->unk_09  = 8 - SELF(PartyMember)->unk_09;
                 }
             }
             func_801B0DFC();

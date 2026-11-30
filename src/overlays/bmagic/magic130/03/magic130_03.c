@@ -138,7 +138,7 @@ MATCH void BMagic_VenomRingStart(void) {
     task                     = SELF(PartyMember);
     task->screen_x.value     = task->param.tick * 26 + 0x98;
     value                    = D_801EFA6C[task->param.tick];
-    task->work[2]             = 0x20;
+    task->work[2]            = 0x20;
     task->unk_09             = 0x3C;
     task->screen_y.value     = value + 0x50;
     SELF(PartyMember)->timer = 0;

@@ -82,7 +82,7 @@ MATCH void BMagic_SanctuaryRingStart(void) {
     work->pos.y.fixed         = actor->pos.y.fixed;
     z                         = actor->pos.z.fixed;
     work->timer               = 16;
-    work->work[0]              = 8;
+    work->work[0]             = 8;
     work->pos.z.fixed         = z;
     SELF(PartyMember)->header.step += 1;
 }
@@ -161,7 +161,7 @@ MATCH void BMagic_SanctuaryMoteWait(void) {
         }
         SELF(PartyMember)->work[0] = 16;
         SELF(PartyMember)->work[3] = 16;
-        SELF(PartyMember)->timer  = 16;
+        SELF(PartyMember)->timer   = 16;
         SELF(PartyMember)->header.step += 1;
         SELF(PartyMember)->header.step += 1;
     }
@@ -171,7 +171,7 @@ MATCH void BMagic_SanctuaryMoteWait(void) {
 MATCH void BMagic_SanctuaryMoteSlow(void) {
     PartyMember* work;
 
-    work         = SELF(PartyMember);
+    work          = SELF(PartyMember);
     work->work[0] = work->work[0] + work->work[3];
     if (--work->work[3] == 0x10) {
         work->header.step++;

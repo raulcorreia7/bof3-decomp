@@ -131,14 +131,14 @@ MATCH void BMagic_FireWhipDrawRing(void) {
     prim = g_GfxPrimCursor;
     i    = 0;
     do {
-        row                       = i & 3;
+        row                        = i & 3;
         SELF(PartyMember)->work[0] = D_801F11F4[row][0] * SELF(PartyMember)->timer;
         SELF(PartyMember)->work[1] = D_801F11F4[row][1] * SELF(PartyMember)->timer;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->work[0];
         SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->work[1];
-        SELF(PartyMember)->work[0]      = D_801F11F4[row + 1][0] * SELF(PartyMember)->timer;
-        SELF(PartyMember)->work[1]      = D_801F11F4[row + 1][1] * SELF(PartyMember)->timer;
+        SELF(PartyMember)->work[0]     = D_801F11F4[row + 1][0] * SELF(PartyMember)->timer;
+        SELF(PartyMember)->work[1]     = D_801F11F4[row + 1][1] * SELF(PartyMember)->timer;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->param.tick = i;
         BMagic_FireWhipDrawTriangle(values);

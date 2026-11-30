@@ -102,11 +102,11 @@ MATCH void func_801EF158(void) {
 MATCH void func_801EF1D4(void) {
     s32 start;
 
-    start                     = RANDOM_MASK(0x3F);
+    start                      = RANDOM_MASK(0x3F);
     SELF(PartyMember)->work[0] = start;
     SELF(PartyMember)->work[1] = start + 0x1F;
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 60;
+    SELF(PartyMember)->unk_09  = 0;
+    SELF(PartyMember)->timer   = 60;
     SELF(PartyMember)->header.step += 1;
 }
 

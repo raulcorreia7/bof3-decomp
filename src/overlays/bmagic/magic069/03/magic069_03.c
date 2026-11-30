@@ -91,7 +91,7 @@ MATCH void BMagic_InfluenceRightRingStart(void) {
     if (--SELF(PartyMember)->unk_09 == 0) {
         dst                      = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dst->work[0]              = 0xB;
+        dst->work[0]             = 0xB;
         dst->screen_x.value      = src->screen_x.value + 0x37;
         dst->screen_y.value      = src->screen_y.value - 0x10;
         dst->unk_09              = 0;
@@ -105,7 +105,7 @@ MATCH void BMagic_InfluenceRightRingStart(void) {
 MATCH void BMagic_InfluenceRightRingApproach(void) {
     s32 step_next;
 
-    step_next                 = SELF(PartyMember)->work[0] - 1;
+    step_next                  = SELF(PartyMember)->work[0] - 1;
     SELF(PartyMember)->work[0] = step_next;
     SELF(PartyMember)->screen_x.value -= step_next;
     if (SELF(PartyMember)->work[0] == 0) {
@@ -195,7 +195,7 @@ MATCH void BMagic_InfluenceLeftRingStart(void) {
     if (--SELF(PartyMember)->unk_09 == 0) {
         dst                      = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dst->work[0]              = 0xB;
+        dst->work[0]             = 0xB;
         dst->screen_x.value      = src->screen_x.value - 0x37;
         dst->screen_y.value      = src->screen_y.value - 0x10;
         dst->unk_09              = 0;
@@ -209,7 +209,7 @@ MATCH void BMagic_InfluenceLeftRingStart(void) {
 MATCH void BMagic_InfluenceLeftRingApproach(void) {
     s32 count;
 
-    count                     = SELF(PartyMember)->work[0] - 1;
+    count                      = SELF(PartyMember)->work[0] - 1;
     SELF(PartyMember)->work[0] = count;
     SELF(PartyMember)->screen_x.value += count;
     if (SELF(PartyMember)->work[0] == 0) {

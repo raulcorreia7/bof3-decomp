@@ -89,10 +89,10 @@ MATCH void BMagic_BurnFlameStart(void) {
         dst->pos.x.fixed              = src->pos.x.fixed;
         dst->pos.y.fixed              = src->pos.y.fixed;
         z                             = src->pos.z.fixed;
-        dst->work[5]                   = 8;
+        dst->work[5]                  = 8;
         dst->timer                    = 2;
         dst->pos.z.fixed              = z;
-        dst->work[2]                   = 0;
+        dst->work[2]                  = 0;
         SELF(PartyMember)->param.tick = 0x10;
         SELF(PartyMember)->unk_09     = 0x20;
         SELF(PartyMember)->header.mode++;
@@ -103,8 +103,8 @@ MATCH void func_801EF0A4(void) {
     PartyMember* work;
     s32          sum;
 
-    work         = SELF(PartyMember);
-    sum          = work->work[5] + work->timer;
+    work          = SELF(PartyMember);
+    sum           = work->work[5] + work->timer;
     work->work[5] = sum;
     work->work[2] += sum;
     work->unk_09 -= 2;

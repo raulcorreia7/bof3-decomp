@@ -449,10 +449,10 @@ MATCH void Battle_EnemyStartAppear(void) {
     work          = SELF(PartyMember);
     work->unk_48  = 2u;
     work          = SELF(PartyMember);
-    work->work[3]  = 0x666u;
+    work->work[3] = 0x666u;
     work->scale.y = 0u;
     work->scale.x = 0u;
-    work->work[0]  = 0u;
+    work->work[0] = 0u;
     work->unk_03  = 1u;
 }
 
@@ -492,12 +492,12 @@ MATCH void Battle_EnemyStartEntryMove(void) {
     work = SELF(PartyMember);
     work->header.flags &= ~ACTOR_FLAG_HIDDEN;
     Battle_RequestEnemyScript(0);
-    old34                     = SELF(PartyMember)->pos.x.fixed;
-    old38                     = SELF(PartyMember)->pos.y.fixed;
+    old34                      = SELF(PartyMember)->pos.x.fixed;
+    old38                      = SELF(PartyMember)->pos.y.fixed;
     SELF(PartyMember)->work[0] = 0x80000;
     SELF(PartyMember)->work[1] = 0;
     SELF(PartyMember)->work[3] = old34;
-    work                      = SELF(PartyMember);
+    work                       = SELF(PartyMember);
     work->work[4]              = old38;
     Effect_RotatePosition(work);
     {
@@ -505,9 +505,9 @@ MATCH void Battle_EnemyStartEntryMove(void) {
         s32 dy;
         s32 depth;
 
-        depth                     = SELF(PartyMember)->pos.x.fixed;
-        dx                        = SELF(PartyMember)->work[0];
-        dy                        = SELF(PartyMember)->work[1];
+        depth                      = SELF(PartyMember)->pos.x.fixed;
+        dx                         = SELF(PartyMember)->work[0];
+        dy                         = SELF(PartyMember)->work[1];
         SELF(PartyMember)->work[0] = 0x8000;
         SELF(PartyMember)->work[1] = 0;
         depth -= dx;
@@ -875,8 +875,8 @@ MATCH void Battle_EnemyRecoilStart(void) {
 
     work                                     = SELF(PartyMember);
     BATTLE_CURRENT_ENEMY_PTR->turn.hp_change = 0;
-    work->work[0]                             = -0x2000;
-    work->work[1]                             = 0;
+    work->work[0]                            = -0x2000;
+    work->work[1]                            = 0;
     Effect_RotatePosition(work);
     SELF(PartyMember)->timer = 4;
     Battle_IsEnemyBlocked();
@@ -939,8 +939,8 @@ MATCH void Battle_EnemyStartDefeatEffect(void) {
     work          = scratch_slots[0x11];
     work->scale.y = 0x10000u;
     work->scale.x = 0x10000u;
-    work->work[3]  = 0x666u;
-    work->work[0]  = 0;
+    work->work[3] = 0x666u;
+    work->work[0] = 0;
     work->unk_03  = 1;
 }
 
@@ -974,8 +974,8 @@ MATCH void Battle_EnemyFlashDefeat(void) {
     GFX_PaletteFreeFadeTarget(SELF(void));
     GFX_PaletteAllocFade(SELF(void), 255, 255, 255, 0);
     work                         = SELF(PartyMember);
-    work->work[4]                 = -0x2000;
-    work->work[1]                 = 0;
+    work->work[4]                = -0x2000;
+    work->work[1]                = 0;
     ((PartyMember*)work)->unk_03 = 3;
 }
 
@@ -1175,8 +1175,8 @@ MATCH void Battle_EnemyStartEscape(void) {
     work                     = SELF(PartyMember);
     work->facing             = work->facing ^ 0x2;
     work                     = SELF(PartyMember);
-    work->work[0]             = 0;
-    work->work[1]             = 0;
+    work->work[0]            = 0;
+    work->work[1]            = 0;
     work->unk_09             = 0x10;
     SELF(PartyMember)->timer = 8;
     Battle_RequestEnemyScript(0);

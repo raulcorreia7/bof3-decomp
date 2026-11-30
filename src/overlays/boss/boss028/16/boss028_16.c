@@ -132,8 +132,8 @@ MATCH static void func_800C1C9C(void) {
     COORD_INT(party->pos.x)            = COORD_INT(battler->pos.x) + 7;
     party->pos.y.fixed                 = battler->pos.y.fixed;
     COORD_INT(party->pos.z)            = COORD_INT(battler->pos.z) + 0x1000;
-    party->work[5]                      = -0x20;
-    party->work[2]                      = 0;
+    party->work[5]                     = -0x20;
+    party->work[2]                     = 0;
     party->unk_09                      = 6;
     slot                               = Battle_AllocEffect(3, 2) & BYTE_MASK;
     g_BattleEffects[slot].header.mode  = 1;
@@ -147,8 +147,8 @@ MATCH static void func_800C1D90(void) {
     /* FAKE: the s16 return is read as s32; retail adds 0x200 to the raw register. */
     if (COORD_INT(SELF(PartyMember)->pos.z) < ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200) {
         COORD_INT(SELF(PartyMember)->pos.z) = ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200;
-        SELF(PartyMember)->work[2]           = 0;
-        SELF(PartyMember)->work[5]           = 0x40;
+        SELF(PartyMember)->work[2]          = 0;
+        SELF(PartyMember)->work[5]          = 0x40;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_ENEMY, 0));
         if (SELF(PartyMember)->unk_09 != 0) {
             SELF(PartyMember)->unk_09--;
@@ -165,8 +165,8 @@ MATCH static void func_800C1E80(void) {
     /* FAKE: the s16 return is read as s32; retail adds 0x400 to the raw register. */
     if (COORD_INT(SELF(PartyMember)->pos.z) > ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400) {
         COORD_INT(SELF(PartyMember)->pos.z) = ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400;
-        SELF(PartyMember)->work[2]           = 0;
-        SELF(PartyMember)->work[5]           = -0x40;
+        SELF(PartyMember)->work[2]          = 0;
+        SELF(PartyMember)->work[5]          = -0x40;
         SELF(PartyMember)->header.step--;
     }
 }

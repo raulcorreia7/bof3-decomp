@@ -136,9 +136,9 @@ MATCH void BMagic_NueStompChildBounce(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_PlayActiveBattlerSE(2, 0);
         func_801E257C(g_Battle.active_battler, 11);
-        work         = SELF(PartyMember);
+        work          = SELF(PartyMember);
         work->work[2] = 0x140;
-        work->timer  = 9;
+        work->timer   = 9;
         work->work[5] = -0x40;
         SELF(PartyMember)->header.step++;
     }
@@ -149,7 +149,7 @@ MATCH void func_801EF408(void) {
     u8           timer = work->timer - 1;
     s32          value = work->work[2] + work->work[5];
     work->timer        = timer;
-    work->work[2]       = value;
+    work->work[2]      = value;
     COORD_INT(work->pos.z) += value;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
@@ -300,11 +300,11 @@ MATCH void BMagic_NueStompJumpChildRun(void) {
 
 /* func_801EFBEC */
 MATCH void BMagic_NueStompJumpChildBegin(void) {
-    SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
+    SELF(PartyMember)->unk_27  = g_BattleEffectBattler->unk_27;
     SELF(PartyMember)->work[2] = 0x100;
     SELF(PartyMember)->work[5] = -0x10;
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 16;
+    SELF(PartyMember)->unk_09  = 0;
+    SELF(PartyMember)->timer   = 16;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -332,7 +332,7 @@ MATCH void BMagic_NueStompJumpChildHover(void) {
 
     timer                               = SELF(PartyMember)->timer;
     value                               = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
-    SELF(PartyMember)->work[2]           = value;
+    SELF(PartyMember)->work[2]          = value;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + value;
     if (timer < 8U) {
         SELF(PartyMember)->timer = timer + 1;
@@ -360,7 +360,7 @@ MATCH void BMagic_NueStompJumpChildReturn(void) {
     SELF(PartyMember)->pos.x.fixed += (rsin(SELF(PartyMember)->work[0]) << 0xD) >> 0xC;
     SELF(PartyMember)->pos.y.fixed += (rcos(SELF(PartyMember)->work[0]) << 0xD) >> 0xC;
     value                               = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
-    SELF(PartyMember)->work[2]           = value;
+    SELF(PartyMember)->work[2]          = value;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + value;
     if (SELF(PartyMember)->unk_09 < 8U) {
         value3 = SELF(PartyMember)->timer;

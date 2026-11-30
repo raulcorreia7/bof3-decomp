@@ -31,8 +31,8 @@ MATCH void BMagic_SiroccoStart(void) {
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].arg.unk_09   = 0;
         g_BattleEffects[slot].unk_0A       = i * 2;
-        SELF(PartyMember)->work[0]          = D_801F08A8[i].x;
-        SELF(PartyMember)->work[1]          = D_801F08A8[i].y;
+        SELF(PartyMember)->work[0]         = D_801F08A8[i].x;
+        SELF(PartyMember)->work[1]         = D_801F08A8[i].y;
         Effect_RotatePosition(SELF(PartyMember));
         g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->work[0];
         g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->work[1];
@@ -67,8 +67,8 @@ MATCH void BMagic_SiroccoSecondRing(void) {
             g_BattleEffects[slot].unk_0B       = i;
             g_BattleEffects[slot].arg.unk_09   = 0;
             g_BattleEffects[slot].unk_0A       = i * 16 + 1;
-            SELF(PartyMember)->work[0]          = D_801F08A8[i].x;
-            SELF(PartyMember)->work[1]          = D_801F08A8[i].y;
+            SELF(PartyMember)->work[0]         = D_801F08A8[i].x;
+            SELF(PartyMember)->work[1]         = D_801F08A8[i].y;
             Effect_RotatePosition(SELF(PartyMember));
             g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->work[0];
             g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->work[1];

@@ -306,16 +306,16 @@ MATCH void BMagic_TemptationActorPlace(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (!(timer & BYTE_MASK)) {
-        caster                    = g_BattleActiveActor;
-        SELF(PartyMember)->facing = caster->facing;
+        caster                     = g_BattleActiveActor;
+        SELF(PartyMember)->facing  = caster->facing;
         SELF(PartyMember)->work[0] = 0x10000;
         SELF(PartyMember)->work[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        work                      = SELF(PartyMember);
-        battler                   = g_BattleEffectBattler;
-        work->pos.x.fixed         = caster->pos.x.fixed + work->work[0];
-        work->pos.y.fixed         = caster->pos.y.fixed + work->work[1];
-        work->pos.z.fixed         = caster->pos.z.fixed + TO_COORD(256);
+        work                       = SELF(PartyMember);
+        battler                    = g_BattleEffectBattler;
+        work->pos.x.fixed          = caster->pos.x.fixed + work->work[0];
+        work->pos.y.fixed          = caster->pos.y.fixed + work->work[1];
+        work->pos.z.fixed          = caster->pos.z.fixed + TO_COORD(256);
         SELF(PartyMember)->work[2] = ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed);
         if (SELF(PartyMember)->param.tick & 1) {
             SELF(PartyMember)->work[2] += RANDOM_MASK(0xFF);
@@ -339,8 +339,8 @@ MATCH void BMagic_TemptationActorPlace(void) {
         SELF(PartyMember)->unk_2C.value = 0;
         SELF(PartyMember)->unk_2B       = 1;
         Script_Select(0);
-        task         = SELF(PartyMember);
-        task->unk_09 = 16;
+        task          = SELF(PartyMember);
+        task->unk_09  = 16;
         task->work[0] = 12;
         SELF(PartyMember)->header.step += 1;
     }

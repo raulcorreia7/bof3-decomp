@@ -123,8 +123,8 @@ MATCH void BMagic_GeoBreathChildBurst(void) {
                 SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
             }
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
-            work         = SELF(PartyMember);
-            work->unk_09 = 4;
+            work          = SELF(PartyMember);
+            work->unk_09  = 4;
             work->work[0] = 0x800;
             SELF(PartyMember)->header.step += 1;
         } else {

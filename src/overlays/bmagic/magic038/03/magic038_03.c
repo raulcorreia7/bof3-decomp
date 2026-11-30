@@ -114,8 +114,8 @@ MATCH void BMagic_WarShoutMoteAppear(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
-        SELF(PartyMember)->work[0]      = 0;
-        SELF(PartyMember)->work[2]      = 0;
+        SELF(PartyMember)->work[0]     = 0;
+        SELF(PartyMember)->work[2]     = 0;
         g_ScratchPad.cells.words[0]    = (SELF(PartyMember)->work[0] & 0x7F) << 5;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x40000);
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.words[0]), 0x40000);

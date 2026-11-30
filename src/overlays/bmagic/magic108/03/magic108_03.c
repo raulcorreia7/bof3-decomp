@@ -48,9 +48,9 @@ MATCH void BMagic_HypnotizeChildInit(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + 0xC0;
-    SELF(PartyMember)->work[3]           = SELF(PartyMember)->pos.x.fixed;
-    SELF(PartyMember)->work[4]           = SELF(PartyMember)->pos.y.fixed;
-    SELF(PartyMember)->work[5]           = SELF(PartyMember)->pos.z.fixed;
+    SELF(PartyMember)->work[3]          = SELF(PartyMember)->pos.x.fixed;
+    SELF(PartyMember)->work[4]          = SELF(PartyMember)->pos.y.fixed;
+    SELF(PartyMember)->work[5]          = SELF(PartyMember)->pos.z.fixed;
     slot                                = g_Battle.active_battler;
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
         battler = &g_Game.members[slot];

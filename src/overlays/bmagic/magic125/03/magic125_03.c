@@ -69,7 +69,7 @@ MATCH void func_801EEFF8(void) {
         SELF(PartyMember)->unk_5D      = (RANDOM_MASK(3)) + 4;
         SELF(PartyMember)->unk_5E      = (RANDOM_MASK(3)) + 4;
         SELF(PartyMember)->unk_5F      = (RANDOM_MASK(3)) + 4;
-        SELF(PartyMember)->work[2]      = 0x100;
+        SELF(PartyMember)->work[2]     = 0x100;
         SELF(PartyMember)->unk_09      = 0x10;
         SELF(PartyMember)->timer       = 8;
         SELF(PartyMember)->header.step += 1;
@@ -195,8 +195,8 @@ MATCH void BMagic_DivineBreathBurstWait(void) {
         SELF(PartyMember)->unk_5D      = 0xF;
         SELF(PartyMember)->unk_5E      = 0xF;
         SELF(PartyMember)->unk_5F      = 0xF;
-        SELF(PartyMember)->work[2]      = 0x100;
-        SELF(PartyMember)->work[5]      = 0x21;
+        SELF(PartyMember)->work[2]     = 0x100;
+        SELF(PartyMember)->work[5]     = 0x21;
         SELF(PartyMember)->unk_09      = 0x10;
         SELF(PartyMember)->timer       = 30;
         SELF(PartyMember)->header.step += 1;
@@ -277,10 +277,10 @@ MATCH void BMagic_DivineBreathMoteLaunch(void) {
     s32 phase;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
-        SELF(PartyMember)->work[0]      = 5 * ONE;
-        SELF(PartyMember)->work[3]      = ONE / 8;
-        SELF(PartyMember)->work[2]      = TO_COORD(8);
-        SELF(PartyMember)->work[5]      = TO_COORD(4);
+        SELF(PartyMember)->work[0]     = 5 * ONE;
+        SELF(PartyMember)->work[3]     = ONE / 8;
+        SELF(PartyMember)->work[2]     = TO_COORD(8);
+        SELF(PartyMember)->work[5]     = TO_COORD(4);
         g_ScratchPad.cells.halves[0]   = SELF(PartyMember)->work[0];
         phase                          = (SELF(PartyMember)->param.tick & 7) * 8 + SELF(PartyMember)->unk_09;
         g_ScratchPad.cells.halves[2]   = BMAGIC_PHASE_ANGLE(phase);

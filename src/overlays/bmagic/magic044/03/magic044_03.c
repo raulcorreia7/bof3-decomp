@@ -91,12 +91,12 @@ MATCH void func_801EEEFC(void) {
         }
     }
     Effect_RotatePosition(SELF(PartyMember));
-    record                    = g_BattleEffectBattler;
-    work                      = SELF(PartyMember);
-    work->pos.x.fixed         = record->pos.x.fixed + work->work[0];
-    work->pos.y.fixed         = record->pos.y.fixed + work->work[1];
-    work->pos.z.fixed         = record->pos.z.fixed + work->work[2];
-    heading                   = ratan2(source->pos.x.fixed - work->pos.x.fixed, source->pos.y.fixed - work->pos.y.fixed);
+    record                     = g_BattleEffectBattler;
+    work                       = SELF(PartyMember);
+    work->pos.x.fixed          = record->pos.x.fixed + work->work[0];
+    work->pos.y.fixed          = record->pos.y.fixed + work->work[1];
+    work->pos.z.fixed          = record->pos.z.fixed + work->work[2];
+    heading                    = ratan2(source->pos.x.fixed - work->pos.x.fixed, source->pos.y.fixed - work->pos.y.fixed);
     SELF(PartyMember)->work[0] = heading;
     SELF(PartyMember)->work[1] = 0;
     Battle_ProjectRange();
@@ -130,7 +130,7 @@ MATCH void func_801EF138(void) {
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
         SELF(PartyMember)->header.step += 1;
     } else {
-        diff                      = (SELF(PartyMember)->work[1] & ANGLE_MASK) - (SELF(PartyMember)->work[0] & ANGLE_MASK);
+        diff                       = (SELF(PartyMember)->work[1] & ANGLE_MASK) - (SELF(PartyMember)->work[0] & ANGLE_MASK);
         SELF(PartyMember)->work[1] = diff;
         if (diff < 0) {
             SELF(PartyMember)->work[1] = ~diff + 1;

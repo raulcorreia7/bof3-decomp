@@ -60,7 +60,7 @@ MATCH void BMagic_MindSwordBladeAppear(void) {
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + TO_COORD(128);
         Battle_ProjectRange();
-        battler                   = g_Battle.selected_actor;
+        battler                    = g_Battle.selected_actor;
         SELF(PartyMember)->work[0] = ratan2(battler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, battler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         SELF(PartyMember)->work[1] = 0;
         SELF(PartyMember)->work[2] =
@@ -112,7 +112,7 @@ MATCH void BMagic_MindSwordBladeFly(void) {
     if (func_800AF66C((BattleRange*)actor, 0x20000) != 0) {
         ticker = SELF(PartyMember)->param.tick;
     } else {
-        diff                      = (SELF(PartyMember)->work[1] & ANGLE_MASK) - (SELF(PartyMember)->work[0] & ANGLE_MASK);
+        diff                       = (SELF(PartyMember)->work[1] & ANGLE_MASK) - (SELF(PartyMember)->work[0] & ANGLE_MASK);
         SELF(PartyMember)->work[1] = diff;
         if (diff < 0) {
             SELF(PartyMember)->work[1] = ~diff + 1;

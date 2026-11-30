@@ -63,7 +63,7 @@ MATCH void BMagic_BoneDartShaftRun(void) {
 /* func_801EEF80 */
 MATCH void BMagic_BoneDartShaftStart(void) {
     PartyMember* work;
-    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
     SELF(PartyMember)->work[0] = 0x10000;
     SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
@@ -108,14 +108,14 @@ MATCH void BMagic_BoneDartShaftFly(void) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0x03));
         SELF(PartyMember)->header.flags |= 0x20;
-        SELF(PartyMember)->unk_5C = 1;
-        SELF(PartyMember)->unk_5D = 0;
-        SELF(PartyMember)->unk_5E = 0;
-        SELF(PartyMember)->unk_5F = 0;
+        SELF(PartyMember)->unk_5C  = 1;
+        SELF(PartyMember)->unk_5D  = 0;
+        SELF(PartyMember)->unk_5E  = 0;
+        SELF(PartyMember)->unk_5F  = 0;
         SELF(PartyMember)->work[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
-        work                      = SELF(PartyMember);
+        work                       = SELF(PartyMember);
         work->work[2]              = 0x40;
-        work->unk_09              = 16;
+        work->unk_09               = 16;
         work->work[5]              = -8;
         SELF(PartyMember)->header.step += 1;
     }
@@ -138,9 +138,9 @@ MATCH void BMagic_BoneDartShaftBounce(void) {
     angle = (rcos(SELF(PartyMember)->work[0]) << 13) >> 12;
     task  = SELF(PartyMember);
     task->pos.y.fixed += angle;
-    count        = task->unk_09 - 1;
-    task->unk_09 = count;
-    dz           = task->work[2] + task->work[5];
+    count         = task->unk_09 - 1;
+    task->unk_09  = count;
+    dz            = task->work[2] + task->work[5];
     task->work[2] = dz;
     COORD_INT(task->pos.z) += dz;
     if (count == 0) {

@@ -306,7 +306,7 @@ MATCH void func_801F0154(void) {
     s32 dz;
 
     dz                                  = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
-    SELF(PartyMember)->work[2]           = dz;
+    SELF(PartyMember)->work[2]          = dz;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + dz;
     if (SELF(PartyMember)->work[2] < -0x10) {
         Effect_Reset();

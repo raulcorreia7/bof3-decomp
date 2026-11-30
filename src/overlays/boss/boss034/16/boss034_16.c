@@ -62,12 +62,12 @@ MATCH static void func_800C199C(void) {
 MATCH static void func_800C1A78(void) {
     Script_AnimStepOnce();
     GFX_ClearRect(832, 256, 192, 256);
-    SELF(PartyMember)->work[3]                = SELF(PartyMember)->screen_x.signed_value;
-    SELF(PartyMember)->work[4]                = SELF(PartyMember)->screen_y.signed_value;
-    SELF(PartyMember)->work[0]                = 190;
-    SELF(PartyMember)->work[1]                = 104;
+    SELF(PartyMember)->work[3]               = SELF(PartyMember)->screen_x.signed_value;
+    SELF(PartyMember)->work[4]               = SELF(PartyMember)->screen_y.signed_value;
+    SELF(PartyMember)->work[0]               = 190;
+    SELF(PartyMember)->work[1]               = 104;
     SELF(PartyMember)->screen_x.signed_value = 100;
-    SELF(PartyMember)->work[5]                = 0;
+    SELF(PartyMember)->work[5]               = 0;
     SELF(PartyMember)->screen_y.signed_value = 80;
     SELF(PartyMember)->timer                 = 1;
     SELF(PartyMember)->unk_24 |= 0x88;

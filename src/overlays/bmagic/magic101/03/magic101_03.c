@@ -136,10 +136,10 @@ MATCH void func_801EF3DC(void) {
         SELF(PartyMember)->param.tick  = SELF(PartyMember)->unk_04 * 0x4 & 0x3F;
         work                           = SELF(PartyMember);
         value                          = D_801EFCC0[work->unk_04];
-        work->work[1]                   = 0x60;
-        work->work[2]                   = 0x20;
+        work->work[1]                  = 0x60;
+        work->work[2]                  = 0x20;
         work->unk_09                   = work->unk_04 * 4 + 1;
-        work->work[0]                   = value << 8;
+        work->work[0]                  = value << 8;
         SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -185,10 +185,10 @@ MATCH void BMagic_TyphoonSpiralHold(void) {
     effectForFacing             = SELF(PartyMember);
     effectForFacing->param.tick = D_801EFCE0[effectForFacing->facing];
     effectForSetup              = SELF(PartyMember);
-    effectForSetup->work[1]      = 128;
-    effectForSetup->work[2]      = 128;
+    effectForSetup->work[1]     = 128;
+    effectForSetup->work[2]     = 128;
     effectForSetup->unk_09      = 16;
-    effectForSetup->work[4]      = 24;
+    effectForSetup->work[4]     = 24;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -212,10 +212,10 @@ MATCH void func_801EF700(void) {
     PartyMember* work;
 
     SELF(PartyMember)->param.tick += SELF(PartyMember)->timer >> 1;
-    work         = SELF(PartyMember);
-    counter      = work->timer - 1;
-    value        = work->work[4] - 2;
-    work->timer  = counter;
+    work          = SELF(PartyMember);
+    counter       = work->timer - 1;
+    value         = work->work[4] - 2;
+    work->timer   = counter;
     work->work[4] = value;
     work->work[1] += value;
     if (!(counter & BYTE_MASK)) {

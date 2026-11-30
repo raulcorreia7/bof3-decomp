@@ -39,8 +39,8 @@ MATCH void func_801EEFBC(void) {
         SELF(PartyMember)->unk_5D      = D_801EF76C[entry];
         SELF(PartyMember)->unk_5E      = D_801EF76C[entry + 1];
         SELF(PartyMember)->unk_5F      = D_801EF76C[entry + 2];
-        SELF(PartyMember)->work[2]      = 0x80;
-        SELF(PartyMember)->work[5]      = -0x10;
+        SELF(PartyMember)->work[2]     = 0x80;
+        SELF(PartyMember)->work[5]     = -0x10;
         SELF(PartyMember)->unk_09      = 8;
         SELF(PartyMember)->timer       = 2;
         SELF(PartyMember)->header.step += 1;

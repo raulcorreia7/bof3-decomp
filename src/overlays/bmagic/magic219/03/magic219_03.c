@@ -99,8 +99,8 @@ MATCH void BMagic_MagmaBreathRecordLaunch(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
-        cell                      = g_BattleActiveActor;
-        SELF(PartyMember)->facing = cell->facing;
+        cell                       = g_BattleActiveActor;
+        SELF(PartyMember)->facing  = cell->facing;
         SELF(PartyMember)->work[0] = 0x20000;
         SELF(PartyMember)->work[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
@@ -109,9 +109,9 @@ MATCH void BMagic_MagmaBreathRecordLaunch(void) {
         SELF(PartyMember)->pos.z.fixed  = cell->pos.z.fixed + 0x800000;
         MAGIC219_RING_RADIUS            = (SELF(PartyMember)->param.tick >> 3) * 16 + 32;
         MAGIC219_ORBIT_ANGLE            = (((SELF(PartyMember)->param.tick & 7) * 2 + (SELF(PartyMember)->param.tick >> 3)) & 0xF) << 8;
-        SELF(PartyMember)->work[0]       = g_BattleEffectBattler->pos.x.fixed + rsin(MAGIC219_ORBIT_ANGLE) * MAGIC219_RING_RADIUS;
-        SELF(PartyMember)->work[1]       = g_BattleEffectBattler->pos.y.fixed + rcos(MAGIC219_ORBIT_ANGLE) * MAGIC219_RING_RADIUS;
-        SELF(PartyMember)->work[2]       = g_BattleEffectBattler->pos.z.fixed;
+        SELF(PartyMember)->work[0]      = g_BattleEffectBattler->pos.x.fixed + rsin(MAGIC219_ORBIT_ANGLE) * MAGIC219_RING_RADIUS;
+        SELF(PartyMember)->work[1]      = g_BattleEffectBattler->pos.y.fixed + rcos(MAGIC219_ORBIT_ANGLE) * MAGIC219_RING_RADIUS;
+        SELF(PartyMember)->work[2]      = g_BattleEffectBattler->pos.z.fixed;
         SELF(PartyMember)->unk_25       = 29;
         SELF(PartyMember)->unk_26       = 0xC0;
         SELF(PartyMember)->scale.x      = 0x10000;
@@ -130,8 +130,8 @@ MATCH void BMagic_MagmaBreathRecordLaunch(void) {
         SELF(PartyMember)->unk_2B       = 0;
         Script_Select(0);
         SELF(PartyMember)->work[3] = ratan2(SELF(PartyMember)->work[0] - SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->work[1] - SELF(PartyMember)->pos.y.fixed);
-        SELF(PartyMember)->unk_09 = 3;
-        SELF(PartyMember)->timer  = 4;
+        SELF(PartyMember)->unk_09  = 3;
+        SELF(PartyMember)->timer   = 4;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -150,19 +150,19 @@ MATCH void BMagic_MagmaBreathRecordFly(void) {
         SELF(PartyMember)->unk_09 = count - 1;
         Script_AnimStepLoop();
     }
-    x                         = SELF(PartyMember)->work[0];
-    y                         = SELF(PartyMember)->work[1];
-    z                         = SELF(PartyMember)->work[2];
-    vec[0]                    = (x >> 9) - AREA_CELL_ORIGIN;
-    vec[1]                    = (y >> 9) - AREA_CELL_ORIGIN;
-    vec[2]                    = ((z >> 16) + 0xC0) >> 1;
+    x                          = SELF(PartyMember)->work[0];
+    y                          = SELF(PartyMember)->work[1];
+    z                          = SELF(PartyMember)->work[2];
+    vec[0]                     = (x >> 9) - AREA_CELL_ORIGIN;
+    vec[1]                     = (y >> 9) - AREA_CELL_ORIGIN;
+    vec[2]                     = ((z >> 16) + 0xC0) >> 1;
     SELF(PartyMember)->work[4] = SELF(PartyMember)->work[3];
     SELF(PartyMember)->work[3] = ratan2(x - SELF(PartyMember)->pos.x.fixed, y - SELF(PartyMember)->pos.y.fixed);
     Battle_StepRangeToward(vec[0], vec[1], vec[2], vec[3], 0x40);
     if (func_800AF720(x, y, 0x8000) != 0) {
         SELF(PartyMember)->header.step += 1;
     } else {
-        diff                      = (SELF(PartyMember)->work[4] & ANGLE_MASK) - (SELF(PartyMember)->work[3] & ANGLE_MASK);
+        diff                       = (SELF(PartyMember)->work[4] & ANGLE_MASK) - (SELF(PartyMember)->work[3] & ANGLE_MASK);
         SELF(PartyMember)->work[4] = diff;
         if (diff < 0) {
             SELF(PartyMember)->work[4] = ~diff + 1;

@@ -60,7 +60,7 @@ MATCH void BMagic_FrostBreathStart(void) {
     SELF(PartyMember)->screen_y.value += SELF(PartyMember)->work[1];
     g_ScratchPad.cells.halves[3]  = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[4]  = SELF(PartyMember)->screen_y.value;
-    SELF(PartyMember)->work[2]     = ratan2(g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4]);
+    SELF(PartyMember)->work[2]    = ratan2(g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4]);
     SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
         slot                                   = BMagic_AllocEffect();
@@ -102,7 +102,7 @@ MATCH void BMagic_FrostBreathMoteLaunch(void) {
             SELF(PartyMember)->work[2] = g_BattleEffectBattler->work[2] - RANDOM_MASK(BYTE_MASK);
         }
         SELF(PartyMember)->unk_03     = RANDOM_MASK(7);
-        SELF(PartyMember)->work[0]     = RANDOM_MASK(7) + 8;
+        SELF(PartyMember)->work[0]    = RANDOM_MASK(7) + 8;
         SELF(PartyMember)->param.tick = rand();
         SELF(PartyMember)->unk_09     = RANDOM_MASK(0xF) + 8;
         SELF(PartyMember)->timer      = 2;

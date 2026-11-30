@@ -102,13 +102,13 @@ MATCH void BMagic_DragonBreathBeamAim(void) {
         SELF(PartyMember)->screen_y.value += SELF(PartyMember)->work[1];
         D_1F800008[0]                 = SELF(PartyMember)->screen_x.value;
         D_1F800008[1]                 = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->work[2]     = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]);
+        SELF(PartyMember)->work[2]    = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]);
         SELF(PartyMember)->unk_5D     = RANDOM_MASK(1);
         SELF(PartyMember)->unk_5E     = RANDOM_MASK(3);
         SELF(PartyMember)->unk_5F     = RANDOM_MASK(3);
         effect                        = SELF(PartyMember);
         effect->unk_04                = 0;
-        effect->work[0]                = 0;
+        effect->work[0]               = 0;
         SELF(PartyMember)->param.tick = 0;
         SELF(PartyMember)->unk_09     = 16;
         SELF(PartyMember)->timer      = 0;

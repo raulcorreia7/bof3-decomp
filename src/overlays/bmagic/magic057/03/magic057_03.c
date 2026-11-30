@@ -151,8 +151,8 @@ MATCH void BMagic_BoneDanceBoneStart(void) {
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + offset;
     }
     work                            = SELF(PartyMember);
-    work->work[2]                    = -0x20;
-    work->work[5]                    = -1;
+    work->work[2]                   = -0x20;
+    work->work[5]                   = -1;
     work->unk_25                    = 0x1D;
     COORD_INT(work->pos.z)          = (u16)COORD_INT(work->pos.z) + 0x600;
     SELF(PartyMember)->unk_26       = 0;
@@ -180,14 +180,14 @@ MATCH void BMagic_BoneDanceBoneBounce(void) {
     u8  count;
 
     COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + SELF(PartyMember)->work[2];
-    SELF(PartyMember)->work[2]           = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
+    SELF(PartyMember)->work[2]          = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
     Script_AnimStepLoop();
     if (COORD_INT(SELF(PartyMember)->pos.z) < Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed)) {
         offset_x                            = TO_COORD(RANDOM_MOD(6)) + 0x20000;
         SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + offset_x;
         offset_y                            = TO_COORD(RANDOM_MOD(6)) - 0x30000;
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + offset_y;
-        SELF(PartyMember)->work[2]           = -0x20;
+        SELF(PartyMember)->work[2]          = -0x20;
         COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + 0x600;
         count                               = SELF(PartyMember)->unk_09 - 1;
         SELF(PartyMember)->unk_09           = count;
@@ -253,7 +253,7 @@ MATCH void BMagic_BoneDanceShakeRun(void) {
     if ((g_BattleEffectBattler->header.flags & 1) == 0) {
         tail_record = SELF(PartyMember);
         tail_record->header.step += 1;
-        tail_record->work[1]  = 0;
+        tail_record->work[1] = 0;
         phase_record         = SELF(PartyMember);
         phase_record->unk_03 = 0;
     }

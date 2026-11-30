@@ -122,7 +122,7 @@ MATCH void BMagic_FlameBreathBeamAim(void) {
         SELF(PartyMember)->screen_y.value += SELF(PartyMember)->work[1];
         g_ScratchPad.cells.halves[4]  = SELF(PartyMember)->screen_x.value;
         g_ScratchPad.cells.halves[5]  = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->work[2]     = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
+        SELF(PartyMember)->work[2]    = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
         SELF(PartyMember)->unk_04     = 16;
         SELF(PartyMember)->param.tick = 17;
         SELF(PartyMember)->unk_09     = 0;

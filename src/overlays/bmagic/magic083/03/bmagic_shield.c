@@ -106,16 +106,16 @@ MATCH void BMagic_ShieldGemRise(void) {
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->unk_09 += 1;
     }
-    task         = SELF(PartyMember);
-    timer        = task->timer - 1;
-    vel          = task->work[2] + task->work[5];
-    task->timer  = timer;
+    task          = SELF(PartyMember);
+    timer         = task->timer - 1;
+    vel           = task->work[2] + task->work[5];
+    task->timer   = timer;
     task->work[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
-        reset         = SELF(PartyMember);
+        reset          = SELF(PartyMember);
         reset->work[2] = -0x10;
-        reset->timer  = 8;
+        reset->timer   = 8;
         reset->work[5] = 4;
         SELF(PartyMember)->header.step += 1;
     }
@@ -133,10 +133,10 @@ MATCH void BMagic_ShieldGemFall(void) {
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->unk_09 += 1;
     }
-    task         = SELF(PartyMember);
-    timer        = task->timer - 1;
-    vel          = task->work[2] + task->work[5];
-    task->timer  = timer;
+    task          = SELF(PartyMember);
+    timer         = task->timer - 1;
+    vel           = task->work[2] + task->work[5];
+    task->timer   = timer;
     task->work[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
@@ -162,7 +162,7 @@ MATCH void BMagic_ShieldGemSpinUp(void) {
     BMagic_SetXFixed(radius);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ShieldDrawGem);
     if (SELF(PartyMember)->work[0] < 4) {
-        spin_ticks                = SELF(PartyMember)->work[1] + 1;
+        spin_ticks                 = SELF(PartyMember)->work[1] + 1;
         SELF(PartyMember)->work[1] = spin_ticks;
         if (!(spin_ticks & 0x7)) {
             SELF(PartyMember)->work[0] += 1;

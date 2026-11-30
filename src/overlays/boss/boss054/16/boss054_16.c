@@ -65,7 +65,7 @@ MATCH void func_800C1A54(void) {
     saved  = SELF(PartyMember);
     g_Self = D_801EC2E0->target.party;
     Script_Select(2);
-    g_Self        = saved;
+    g_Self         = saved;
     saved->work[0] = 8;
     saved->header.mode++;
 }
@@ -74,7 +74,7 @@ MATCH static void func_800C1AB4(void) {
     PartyMember* saved_work;
     s32          timer;
 
-    timer                     = SELF(PartyMember)->work[0] - 1;
+    timer                      = SELF(PartyMember)->work[0] - 1;
     SELF(PartyMember)->work[0] = timer;
     if (timer == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 1));
@@ -162,14 +162,14 @@ MATCH static void func_800C1E0C(void) {
     SELF(PartyMember)->work[5] = -16;
     COORD_INT(SELF(PartyMember)->pos.z) += 0x800;
     SELF(PartyMember)->work[2] = 0;
-    SELF(PartyMember)->unk_5D = 0;
-    SELF(PartyMember)->unk_5E = 0;
-    SELF(PartyMember)->unk_5F = 0;
-    SELF(PartyMember)->unk_5C = 0;
-    SELF(PartyMember)->unk_24 = 0;
-    SELF(PartyMember)->unk_48 = 0;
-    SELF(PartyMember)->unk_2A = 0;
-    SELF(PartyMember)->unk_29 = 2;
+    SELF(PartyMember)->unk_5D  = 0;
+    SELF(PartyMember)->unk_5E  = 0;
+    SELF(PartyMember)->unk_5F  = 0;
+    SELF(PartyMember)->unk_5C  = 0;
+    SELF(PartyMember)->unk_24  = 0;
+    SELF(PartyMember)->unk_48  = 0;
+    SELF(PartyMember)->unk_2A  = 0;
+    SELF(PartyMember)->unk_29  = 2;
     Script_Select(3);
     SELF(PartyMember)->header.step++;
 }

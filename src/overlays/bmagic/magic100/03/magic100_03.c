@@ -73,7 +73,7 @@ MATCH s32 BMagic_CycloneFunnelWait(void) {
     PartyMember* work;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
-        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
         SELF(PartyMember)->work[0] = 0x60000;
         SELF(PartyMember)->work[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
@@ -91,7 +91,7 @@ MATCH s32 BMagic_CycloneFunnelWait(void) {
             SELF(PartyMember)->work[3] = RANDOM_MASK(3) + 4;
         }
         SELF(PartyMember)->work[4] = (RANDOM_MASK(0x30)) + 0x50;
-        SELF(PartyMember)->timer  = 0;
+        SELF(PartyMember)->timer   = 0;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -114,8 +114,8 @@ MATCH void BMagic_CycloneFunnelApproach(void) {
         SELF(PartyMember)->work[5] = (SELF(PartyMember)->work[5] - ANGLE_45) & ANGLE_MASK;
     }
     SELF(PartyMember)->work[2] = func_800AF4A0(battler, 0xC000, SELF(PartyMember)->work[3] << 6);
-    timer                     = SELF(PartyMember)->timer + 4;
-    SELF(PartyMember)->timer  = timer;
+    timer                      = SELF(PartyMember)->timer + 4;
+    SELF(PartyMember)->timer   = timer;
     if (timer == 16) {
         SELF(PartyMember)->header.step++;
     }
@@ -161,7 +161,7 @@ MATCH void BMagic_CycloneFunnelRise(void) {
     s32          angle;
     u8           timer;
 
-    setup_task         = SELF(PartyMember);
+    setup_task          = SELF(PartyMember);
     setup_task->work[0] = 0x1000;
     setup_task->work[1] = 0;
     Effect_RotatePosition(setup_task);

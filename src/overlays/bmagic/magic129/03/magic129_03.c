@@ -86,14 +86,14 @@ MATCH void BMagic_HolocaustBeamAim(void) {
         SELF(PartyMember)->pos.x.fixed -= TO_COORD(1);
         SELF(PartyMember)->pos.z.fixed += TO_COORD(0x360);
         Battle_ProjectRange();
-        D_1F800008[0]             = SELF(PartyMember)->screen_x.value;
-        D_1F800008[1]             = SELF(PartyMember)->screen_y.value;
+        D_1F800008[0]              = SELF(PartyMember)->screen_x.value;
+        D_1F800008[1]              = SELF(PartyMember)->screen_y.value;
         SELF(PartyMember)->work[0] = (D_1F800008[2] - D_1F800008[0]) / 16;
         SELF(PartyMember)->work[1] = (D_1F800008[3] - D_1F800008[1]) / 16;
         SELF(PartyMember)->work[2] = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]) & ANGLE_MASK;
-        SELF(PartyMember)->unk_5D = 0x10;
-        SELF(PartyMember)->unk_09 = 0x96;
-        SELF(PartyMember)->timer  = 0;
+        SELF(PartyMember)->unk_5D  = 0x10;
+        SELF(PartyMember)->unk_09  = 0x96;
+        SELF(PartyMember)->timer   = 0;
         SELF(PartyMember)->header.step += 1;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
@@ -307,8 +307,8 @@ MATCH void func_801F00D4(void) {
     value3                    = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = value3;
     if (!(value3 & BYTE_MASK)) {
-        SELF(PartyMember)->work[2]      = 0x40000;
-        SELF(PartyMember)->work[5]      = 0x20000;
+        SELF(PartyMember)->work[2]     = 0x40000;
+        SELF(PartyMember)->work[5]     = 0x20000;
         value2                         = RANDOM_MASK(0xF) + 0x1C;
         value                          = (SELF(PartyMember)->param.tick & 0x1F) << 7;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(value) * value2);
@@ -328,7 +328,7 @@ MATCH void func_801F023C(void) {
     u8           timer = work->unk_09 - 1;
     s32          value = work->work[2] + work->work[5];
     work->unk_09       = timer;
-    work->work[2]       = value;
+    work->work[2]      = value;
     work->pos.z.fixed += value;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
@@ -340,7 +340,7 @@ MATCH void func_801F029C(void) {
     u8           timer = work->timer - 1;
     s32          value = work->work[2] + work->work[5];
     work->timer        = timer;
-    work->work[2]       = value;
+    work->work[2]      = value;
     work->pos.z.fixed += value;
     if (timer == 0) {
         g_BattleEffectBattler->param.tick -= 1;

@@ -117,10 +117,10 @@ MATCH void BMagic_HowlingChildStart(void) {
     SELF(PartyMember)->scale.x = COORD_ONE;
     SELF(PartyMember)->scale.y = COORD_ONE;
     SELF(PartyMember)->unk_48  = 2;
-    SELF(PartyMember)->work[0]  = -0xC60;
-    SELF(PartyMember)->work[1]  = 0x1080;
-    SELF(PartyMember)->work[3]  = 0x60;
-    SELF(PartyMember)->work[4]  = -0x80;
+    SELF(PartyMember)->work[0] = -0xC60;
+    SELF(PartyMember)->work[1] = 0x1080;
+    SELF(PartyMember)->work[3] = 0x60;
+    SELF(PartyMember)->work[4] = -0x80;
     SELF(PartyMember)->header.step++;
 }
 

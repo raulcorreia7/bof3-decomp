@@ -16,7 +16,7 @@ MATCH void func_801EFF68(void) {
     func_801F0910(value2);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801F026C);
     if (SELF(PartyMember)->work[0] < 4) {
-        value                     = SELF(PartyMember)->work[1] + 1;
+        value                      = SELF(PartyMember)->work[1] + 1;
         SELF(PartyMember)->work[1] = value;
         if (!(value & 0x7)) {
             SELF(PartyMember)->work[0] += 1;

@@ -79,8 +79,8 @@ MATCH void BMagic_TsunamiWaveStart(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     SELF(PartyMember)->param.tick  = 0x1A;
     SELF(PartyMember)->unk_09      = 0x10;
-    SELF(PartyMember)->work[1]      = 0;
-    SELF(PartyMember)->work[2]      = 0xF0;
+    SELF(PartyMember)->work[1]     = 0;
+    SELF(PartyMember)->work[2]     = 0xF0;
     SELF(PartyMember)->header.step++;
 }
 
@@ -103,7 +103,7 @@ MATCH void BMagic_TsunamiWaveGrow(void) {
 
     SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x1F;
     phase                         = SELF(PartyMember)->work[1] + 2;
-    SELF(PartyMember)->work[1]     = phase;
+    SELF(PartyMember)->work[1]    = phase;
     if (phase == 0x80) {
         SELF(PartyMember)->header.step += 1;
     }

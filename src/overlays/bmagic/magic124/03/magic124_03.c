@@ -145,7 +145,7 @@ MATCH void BMagic_ThundrBreathThunderBoltAim(void) {
         } else {
             SELF(PartyMember)->work[2] -= RANDOM_MASK(7) << 6;
         }
-        SELF(PartyMember)->work[0]     = 0;
+        SELF(PartyMember)->work[0]    = 0;
         SELF(PartyMember)->param.tick = RANDOM_MASK(0x3F);
         SELF(PartyMember)->unk_09     = 0x10;
         SELF(PartyMember)->timer      = 0;

@@ -91,7 +91,7 @@ MATCH void BMagic_BlitzBoltStart(void) {
     value                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = value;
     if (!(value & BYTE_MASK)) {
-        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
         SELF(PartyMember)->work[0] = 0x20000;
         SELF(PartyMember)->work[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
@@ -120,9 +120,9 @@ MATCH void BMagic_BlitzBoltSeek(void) {
     }
     setVector(&pos, (target->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (target->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (COORD_INT(target->pos.z) + 0xC0) >> 1);
     if (Battle_SlotIsBlocked(SELF(PartyMember)->unk_03) & BYTE_MASK) {
-        SELF(PartyMember)->work[0]      = (target->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
-        SELF(PartyMember)->work[1]      = (target->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
-        SELF(PartyMember)->work[2]      = (COORD_INT(target->pos.z) + 0xC0) >> 1;
+        SELF(PartyMember)->work[0]     = (target->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+        SELF(PartyMember)->work[1]     = (target->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
+        SELF(PartyMember)->work[2]     = (COORD_INT(target->pos.z) + 0xC0) >> 1;
         SELF(PartyMember)->header.step = 0xB;
     }
     Battle_StepRangeToward(pos, 0x40);
@@ -151,9 +151,9 @@ MATCH void BMagic_BlitzBoltBounce(void) {
     angle = (rcos(SELF(PartyMember)->work[0]) << 13) >> 12;
     task  = SELF(PartyMember);
     task->pos.y.fixed += angle;
-    count        = task->unk_09 - 1;
-    task->unk_09 = count;
-    dz           = task->work[2] + task->work[5];
+    count         = task->unk_09 - 1;
+    task->unk_09  = count;
+    dz            = task->work[2] + task->work[5];
     task->work[2] = dz;
     COORD_INT(task->pos.z) += dz;
     if (count == 0) {
@@ -185,7 +185,7 @@ MATCH void BMagic_BlitzBoltNext(void) {
     }
 
     if (ready) {
-        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
         SELF(PartyMember)->work[0] = 0x10000;
         SELF(PartyMember)->work[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));

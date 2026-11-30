@@ -154,7 +154,7 @@ MATCH void BMagic_ChillRayStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     work                      = SELF(PartyMember);
     work->param.tick          = 0x34;
-    work->work[2]              = 0x2FFF;
+    work->work[2]             = 0x2FFF;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0x10;
     SELF(PartyMember)->header.step += 1;

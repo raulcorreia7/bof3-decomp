@@ -16,7 +16,7 @@ MATCH void BMagic_SteroidsSpikeSpin(void) {
     BMagic_SetXFixed(value2);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     if (SELF(PartyMember)->work[0] < 4) {
-        value                     = SELF(PartyMember)->work[1] + 1;
+        value                      = SELF(PartyMember)->work[1] + 1;
         SELF(PartyMember)->work[1] = value;
         if (!(value & 0x7)) {
             SELF(PartyMember)->work[0] += 1;

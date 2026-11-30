@@ -71,7 +71,7 @@ MATCH void func_801EEFB8(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (!(timer & BYTE_MASK)) {
-        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
         SELF(PartyMember)->work[0] = D_801F0408[SELF(PartyMember)->unk_04].x;
         SELF(PartyMember)->work[1] = D_801F0408[SELF(PartyMember)->unk_04].y;
         Effect_RotatePosition(SELF(PartyMember));

@@ -94,22 +94,22 @@ MATCH void BMagic_DoomBreathOrbLaunch(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if ((timer & BYTE_MASK) == 0) {
-        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
         SELF(PartyMember)->work[0] = -0x80000;
         SELF(PartyMember)->work[1] = -0xF0000;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->work[0];
         SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->work[1];
         z                              = g_BattleEffectBattler->pos.z.fixed + 0x800000;
-        SELF(PartyMember)->work[0]      = 0x8000;
-        SELF(PartyMember)->work[1]      = 0;
+        SELF(PartyMember)->work[0]     = 0x8000;
+        SELF(PartyMember)->work[1]     = 0;
         SELF(PartyMember)->pos.z.fixed = z;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->param.tick = 0x1A;
         SELF(PartyMember)->unk_09     = 0x2C;
         SELF(PartyMember)->timer      = 0;
-        SELF(PartyMember)->work[4]     = 0;
-        SELF(PartyMember)->work[5]     = 0x80;
+        SELF(PartyMember)->work[4]    = 0;
+        SELF(PartyMember)->work[5]    = 0x80;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -134,7 +134,7 @@ MATCH void BMagic_DoomBreathOrbGrow(void) {
 
     SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x3F;
     phase                         = SELF(PartyMember)->work[4] + 2;
-    SELF(PartyMember)->work[4]     = phase;
+    SELF(PartyMember)->work[4]    = phase;
     if (phase == 0x80) {
         SELF(PartyMember)->header.step += 1;
     }

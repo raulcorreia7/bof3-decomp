@@ -9,7 +9,7 @@ MATCH void BMagic_CombustionSparkPlace(void) {
 
     r                              = rand();
     phase                          = SELF(PartyMember)->param.tick;
-    SELF(PartyMember)->work[0]      = (r & 0x7) + 8;
+    SELF(PartyMember)->work[0]     = (r & 0x7) + 8;
     *angle                         = phase << 9;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(*angle) * SELF(PartyMember)->work[0]);
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(*angle) * SELF(PartyMember)->work[0]);

@@ -67,8 +67,8 @@ MATCH void BMagic_CombustionActorPlace(void) {
     PartyMember* work;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
-        SELF(PartyMember)->work[2]       = TO_COORD(0x780);
-        SELF(PartyMember)->work[5]       = TO_COORD(96);
+        SELF(PartyMember)->work[2]      = TO_COORD(0x780);
+        SELF(PartyMember)->work[5]      = TO_COORD(96);
         SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->work[2];
@@ -183,7 +183,7 @@ MATCH void BMagic_CombustionShadowPlace(void) {
         dst->pos.x.fixed         = src->pos.x.fixed;
         dst->pos.y.fixed         = src->pos.y.fixed;
         dst->pos.z               = src->pos.z;
-        dst->work[2]              = 0;
+        dst->work[2]             = 0;
         dst->unk_09              = 0;
         SELF(PartyMember)->timer = 38;
         SELF(PartyMember)->header.step++;

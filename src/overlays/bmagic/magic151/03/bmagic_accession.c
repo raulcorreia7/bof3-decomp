@@ -133,7 +133,7 @@ MATCH void BMagic_AccessionGlowStart(void) {
     work->pos.y.fixed = actor->pos.y.fixed;
     z                 = actor->pos.z.fixed;
     work->unk_09      = 0x10;
-    work->work[2]      = 0x100;
+    work->work[2]     = 0x100;
     work->pos.z.fixed = z;
     SELF(PartyMember)->header.step += 1;
 }
@@ -143,8 +143,8 @@ MATCH void BMagic_AccessionGlowGrow(void) {
     PartyMember* work;
     s32          value;
 
-    work         = SELF(PartyMember);
-    value        = work->work[2] + 0x80;
+    work          = SELF(PartyMember);
+    value         = work->work[2] + 0x80;
     work->work[2] = value;
     if (value == 0x400) {
         work->header.step++;

@@ -42,8 +42,8 @@ MATCH void BMagic_MightyChopThrow(void) {
     PartyMember* work;
 
     if (SELF(PartyMember)->param.tick == 0) {
-        actor                     = g_Battle.selected_actor;
-        SELF(PartyMember)->facing = actor->facing;
+        actor                      = g_Battle.selected_actor;
+        SELF(PartyMember)->facing  = actor->facing;
         SELF(PartyMember)->work[0] = 0;
         SELF(PartyMember)->work[1] = -TO_COORD_HALF(1);
         Effect_RotatePosition(SELF(PartyMember));
@@ -99,7 +99,7 @@ MATCH void BMagic_MightyChopBladeStart(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (!(timer & BYTE_MASK)) {
-        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
         SELF(PartyMember)->work[0] = 0;
         SELF(PartyMember)->work[1] = SELF(PartyMember)->param.tick << 0xF;
         Effect_RotatePosition(SELF(PartyMember));

@@ -264,18 +264,18 @@ MATCH void BMagic_KaiserBreathDragonStart(void) {
     if (g_Battle.scroll_dir == 0 || g_Battle.scroll_dir == 3) {
         SELF(PartyMember)->screen_x.value = 0x3D;
         SELF(PartyMember)->screen_y.value = 0x46;
-        SELF(PartyMember)->work[0]         = -4;
-        SELF(PartyMember)->work[1]         = -4;
-        SELF(PartyMember)->work[3]         = -1;
-        SELF(PartyMember)->work[4]         = -1;
+        SELF(PartyMember)->work[0]        = -4;
+        SELF(PartyMember)->work[1]        = -4;
+        SELF(PartyMember)->work[3]        = -1;
+        SELF(PartyMember)->work[4]        = -1;
         SELF(PartyMember)->unk_2A         = 1;
     } else {
         SELF(PartyMember)->screen_x.value = 0x103;
         SELF(PartyMember)->screen_y.value = 0x46;
-        SELF(PartyMember)->work[0]         = 4;
-        SELF(PartyMember)->work[1]         = -4;
-        SELF(PartyMember)->work[3]         = 1;
-        SELF(PartyMember)->work[4]         = -1;
+        SELF(PartyMember)->work[0]        = 4;
+        SELF(PartyMember)->work[1]        = -4;
+        SELF(PartyMember)->work[3]        = 1;
+        SELF(PartyMember)->work[4]        = -1;
         SELF(PartyMember)->unk_2A         = 0;
     }
     work = SELF(PartyMember);
@@ -286,9 +286,9 @@ MATCH void BMagic_KaiserBreathDragonStart(void) {
         work->screen_y.value += work->work[1];
     }
     task                      = SELF(PartyMember);
-    task->work[0]              = ~task->work[0] + 1;
+    task->work[0]             = ~task->work[0] + 1;
     task->unk_25              = 5;
-    task->work[1]              = ~task->work[1] + 1;
+    task->work[1]             = ~task->work[1] + 1;
     SELF(PartyMember)->unk_26 = 0;
     SELF(PartyMember)->unk_27 = 2;
     SELF(PartyMember)->unk_28 = 1;
@@ -643,7 +643,7 @@ MATCH void BMagic_KaiserBreathBeamStart(void) {
     work->pos.x.fixed         = g_AreaScrollTargetCoordX.fixed;
     work->pos.y.fixed         = g_AreaScrollTargetCoordY.fixed;
     work->pos.z.fixed         = source->pos.z.fixed;
-    work->work[2]              = 0x40;
+    work->work[2]             = 0x40;
     work->param.tick          = 0;
     SELF(PartyMember)->unk_09 = 0x10;
     SELF(PartyMember)->timer  = 1;
@@ -654,7 +654,7 @@ MATCH void BMagic_KaiserBreathBeamStart(void) {
 MATCH void BMagic_KaiserBreathBeamGrow(void) {
     s32 radius;
 
-    radius                    = SELF(PartyMember)->work[2] + 0x20;
+    radius                     = SELF(PartyMember)->work[2] + 0x20;
     SELF(PartyMember)->work[2] = radius;
     if (radius == 0x200) {
         SELF(PartyMember)->param.tick = 1;

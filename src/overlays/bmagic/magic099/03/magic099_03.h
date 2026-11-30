@@ -54,7 +54,7 @@ static inline void MagicOrbitProjectionStep(s32 depth) {
 
     work                        = SELF(PartyMember);
     counter                     = work->work[0] + 1;
-    work->work[0]                = counter;
+    work->work[0]               = counter;
     angle                       = (counter & 0x7F) << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;

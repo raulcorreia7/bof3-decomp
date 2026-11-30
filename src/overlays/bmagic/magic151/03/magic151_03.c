@@ -580,7 +580,7 @@ MATCH void BMagic_AccessionRayStart(void) {
     value                          = RANDOM_MASK(0x1F);
     work                           = SELF(PartyMember);
     work->unk_5D                   = 0x10;
-    work->work[0]                   = value;
+    work->work[0]                  = value;
     SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->unk_09      = 0;
     SELF(PartyMember)->timer       = 4;

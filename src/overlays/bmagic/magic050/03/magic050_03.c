@@ -96,7 +96,7 @@ MATCH void BMagic_PollenMoteStart(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
-        next         = SELF(PartyMember);
+        next          = SELF(PartyMember);
         next->work[0] = D_801EFAA0[next->param.tick].x;
         next->work[1] = D_801EFAA0[next->param.tick].y;
         Effect_RotatePosition(next);

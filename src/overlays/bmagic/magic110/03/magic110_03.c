@@ -245,13 +245,13 @@ MATCH void BMagic_RagnarokRingInit(void) {
     PartyMember* work;
 
     work              = SELF(PartyMember);
-    work->work[0]      = 0x60000;
-    work->work[1]      = 0x60000;
+    work->work[0]     = 0x60000;
+    work->work[1]     = 0x60000;
     work->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + work->work[0];
     work->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + work->work[1];
     work->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     work->unk_09      = 0x10;
-    work->work[2]      = 0x100;
+    work->work[2]     = 0x100;
     SELF(PartyMember)->header.step++;
 }
 

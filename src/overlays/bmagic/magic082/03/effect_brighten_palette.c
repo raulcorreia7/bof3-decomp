@@ -220,16 +220,16 @@ MATCH void func_801EFEF4(void) {
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->unk_09 += 1;
     }
-    task         = SELF(PartyMember);
-    timer        = task->timer - 1;
-    vel          = task->work[2] + task->work[5];
-    task->timer  = timer;
+    task          = SELF(PartyMember);
+    timer         = task->timer - 1;
+    vel           = task->work[2] + task->work[5];
+    task->timer   = timer;
     task->work[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
-        reset         = SELF(PartyMember);
+        reset          = SELF(PartyMember);
         reset->work[2] = -0x10;
-        reset->timer  = 8;
+        reset->timer   = 8;
         reset->work[5] = 4;
         SELF(PartyMember)->header.step += 1;
     }
@@ -246,10 +246,10 @@ MATCH void func_801EFFE8(void) {
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->unk_09 += 1;
     }
-    task         = SELF(PartyMember);
-    timer        = task->timer - 1;
-    vel          = task->work[2] + task->work[5];
-    task->timer  = timer;
+    task          = SELF(PartyMember);
+    timer         = task->timer - 1;
+    vel           = task->work[2] + task->work[5];
+    task->timer   = timer;
     task->work[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {

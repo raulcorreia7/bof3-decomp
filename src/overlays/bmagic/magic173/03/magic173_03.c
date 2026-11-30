@@ -102,8 +102,8 @@ MATCH void BMagic_IntimidateStreakPlace(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->work[2];
-    SELF(PartyMember)->work[0]      = ratan2(target->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, target->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
-    SELF(PartyMember)->work[1]      = 0;
+    SELF(PartyMember)->work[0]     = ratan2(target->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, target->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->work[1]     = 0;
     Battle_ProjectRange();
     BMagic_Trail[SELF(PartyMember)->unk_04][0].vx = SELF(PartyMember)->screen_x.value;
     BMagic_Trail[SELF(PartyMember)->unk_04][0].vy = SELF(PartyMember)->screen_y.value;
@@ -138,7 +138,7 @@ MATCH void BMagic_IntimidateStreakFly(void) {
         SELF(PartyMember)->pos.y.fixed = target->pos.y.fixed;
         SELF(PartyMember)->header.step++;
     } else {
-        diff                      = (SELF(PartyMember)->work[1] & ANGLE_MASK) - (SELF(PartyMember)->work[0] & ANGLE_MASK);
+        diff                       = (SELF(PartyMember)->work[1] & ANGLE_MASK) - (SELF(PartyMember)->work[0] & ANGLE_MASK);
         SELF(PartyMember)->work[1] = diff;
         if (diff < 0) {
             SELF(PartyMember)->work[1] = ~diff + 1;

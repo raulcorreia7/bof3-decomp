@@ -243,8 +243,8 @@ MATCH void func_801EFE70(void) {
         position_task->pos.y.fixed = y + y_offset;
         SELF(PartyMember)->unk_09  = 16;
         clear_task                 = SELF(PartyMember);
-        clear_task->work[2]         = 0;
-        clear_task->work[5]         = 0;
+        clear_task->work[2]        = 0;
+        clear_task->work[5]        = 0;
         clear_task->header.step    = clear_task->header.step + 1;
     }
 }
@@ -257,7 +257,7 @@ MATCH void BMagic_ApplyDamageFlags(void) {
     if (SELF(PartyMember)->work[2] == 0x30) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
     }
-    value                     = SELF(PartyMember)->work[2] + 2;
+    value                      = SELF(PartyMember)->work[2] + 2;
     SELF(PartyMember)->work[2] = value;
     if (value == 0xC0) {
         SELF(PartyMember)->param.tick = 1;
@@ -451,10 +451,10 @@ MATCH void BMagic_FireWhipDrawBeamGlow(void) {
     SELF(PartyMember)->work[0] = -0x30000;
     SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    x                         = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->work[0];
-    y                         = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->work[1];
-    g_ScratchPadVectors[1].vx = (x >> 9) - AREA_CELL_ORIGIN;
-    g_ScratchPadVectors[1].vy = (y >> 9) - AREA_CELL_ORIGIN;
+    x                          = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->work[0];
+    y                          = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->work[1];
+    g_ScratchPadVectors[1].vx  = (x >> 9) - AREA_CELL_ORIGIN;
+    g_ScratchPadVectors[1].vy  = (y >> 9) - AREA_CELL_ORIGIN;
     SELF(PartyMember)->work[0] = -0x50000;
     SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
@@ -560,7 +560,7 @@ MATCH void func_801F0E90(void) {
         rot.vx = 0;
         rot.vy = ANGLE_90;
     }
-    rot.vz                    = 0;
+    rot.vz                     = 0;
     SELF(PartyMember)->work[0] = 0xC000;
     SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));

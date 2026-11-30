@@ -36,13 +36,13 @@ MATCH void BMagic_KyrieStart(void) {
 
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
-    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
     SELF(PartyMember)->work[0] = -0x80000;
     SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->work[1];
-    SELF(PartyMember)->work[0]      = ratan2(g_AreaScrollTargetCoordX.fixed - SELF(PartyMember)->pos.x.fixed, g_AreaScrollTargetCoordY.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->work[0]     = ratan2(g_AreaScrollTargetCoordX.fixed - SELF(PartyMember)->pos.x.fixed, g_AreaScrollTargetCoordY.fixed - SELF(PartyMember)->pos.y.fixed);
     SELF(PartyMember)->param.tick  = 0;
     for (i = 0; i < 7; i++) {
         slot                               = Battle_AllocEffect(1, 51);
@@ -89,8 +89,8 @@ MATCH void func_801EF06C(void) {
     work->pos.x.fixed         = src->pos.x.fixed;
     work->pos.y.fixed         = src->pos.y.fixed;
     work->pos.z               = src->pos.z;
-    work->work[0]              = src->work[0] + D_801F004C[work->unk_04];
-    work->work[1]              = src->work[0] + D_801F004E[work->unk_04];
+    work->work[0]             = src->work[0] + D_801F004C[work->unk_04];
+    work->work[1]             = src->work[0] + D_801F004E[work->unk_04];
     work->param.tick          = 0;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0;
@@ -226,7 +226,7 @@ MATCH void BMagic_KyrieMoteStart(void) {
     height                              = TO_COORD(Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed));
     work                                = SELF(PartyMember);
     work->unk_25                        = 0x1D;
-    work->work[2]                        = height >> 16;
+    work->work[2]                       = height >> 16;
     SELF(PartyMember)->unk_26           = 0;
     SELF(PartyMember)->unk_27           = 0xA0;
     SELF(PartyMember)->unk_28           = 0;

@@ -82,15 +82,15 @@ MATCH void BMagic_SnapWaveRun(void) {
 
 /* func_801EF0A4 */
 MATCH void BMagic_SnapWaveStart(void) {
-    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
     SELF(PartyMember)->work[0] = 0x20000;
     SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + TO_COORD(256);
-    SELF(PartyMember)->work[0]      = -0x6000;
-    SELF(PartyMember)->work[1]      = 0;
+    SELF(PartyMember)->work[0]     = -0x6000;
+    SELF(PartyMember)->work[1]     = 0;
     Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->unk_04     = 0;
     SELF(PartyMember)->param.tick = 0;
@@ -286,8 +286,8 @@ MATCH void BMagic_SnapSparkLaunch(void) {
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + ((rsin(*angle_cell) * 0x100) >> 9);
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + ((rcos(*angle_cell) * 0x100) >> 9);
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
-        SELF(PartyMember)->work[2]      = RANDOM_MASK(7) + 0x80;
-        SELF(PartyMember)->work[5]      = -0xC;
+        SELF(PartyMember)->work[2]     = RANDOM_MASK(7) + 0x80;
+        SELF(PartyMember)->work[5]     = -0xC;
         SELF(PartyMember)->unk_09      = 16;
         SELF(PartyMember)->header.step++;
     }
