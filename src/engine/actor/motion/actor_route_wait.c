@@ -1,0 +1,128 @@
+/* The route wait and the mode run of an actor. */
+#include "engine/game/00/game_00.h"
+
+/* func_801A271C */
+/* Mode 5: counts down the wait the route script set, then returns to the saved mode. */
+MATCH void Actor_RunRouteWait(void* record) {
+    u8 timer;
+
+    timer = FIELD(u8, record, 0x75u);
+    if (timer == 0) {
+        SELF(Actor)->header.mode = SELF(Actor)->unk_03;
+        return;
+    }
+    FIELD(u8, record, 0x75u) = timer - 1;
+    FIELD(u8, record, 0x74u) |= 0x10;
+}
+
+/* func_801A275C */
+/* Saves the current mode in unk_03 and switches the actor to the route wait mode. */
+MATCH void Actor_StartRouteWait(void* unused) {
+    SELF(Actor)->unk_03      = SELF(Actor)->header.mode;
+    SELF(Actor)->header.mode = ACTOR_MODE_ROUTE_WAIT;
+}
+
+/* func_801A2788 */
+/* Runs the handler of the given mode once on the current actor. */
+MATCH void Actor_RunMode(s32 mode_index) {
+    ActorModeCallback* slot;
+
+    slot = &g_ActorModeRoutines[mode_index & BYTE_MASK];
+    (*slot)(g_CurrentActor);
+}
+
+MATCH void func_801A27C4(Actor* entity) {
+    s32 mode;
+    u8  saved;
+    u8  i;
+
+    mode            = entity->unk_78;
+    entity->roll_90 = 0;
+    if (mode != 0 && SELF(Actor)->header.mode != 6 && SELF(Actor)->header.mode != 4 && SELF(Actor)->unk_03 != 4) {
+        Actor_PaceFree(entity, g_RouteSpeedScale[mode], 2);
+        saved = SELF(Actor)->direction;
+        for (i = 0; i < 4; i++) {
+            SELF(Actor)->direction = s_EntityRouteIndices[g_Game.members[0].facing & 0x7][i];
+            if ((Actor_IsAheadBlocked(entity) & BYTE_MASK) != 0) {
+                continue;
+            }
+            if ((SELF(Actor)->header.mode == 3 || SELF(Actor)->unk_03 == 3) && (Actor_IsAheadInHomeBox(entity) & BYTE_MASK) == 0) {
+                continue;
+            }
+            break;
+        }
+        if (i < 4 && SELF(Actor)->timer != 0) {
+            if (entity->timer_75 != 0) {
+                if (SELF(Actor)->unk_03 == 4) {
+                    SELF(Actor)->direction = saved;
+                    return;
+                }
+                entity->timer_75         = 0;
+                SELF(Actor)->header.mode = SELF(Actor)->unk_03;
+            }
+            Area_MoveActorRoute(&entity->interaction_flags, SELF(Actor)->direction);
+            SELF(Actor)->direction |= 8;
+            if (!(SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED)) {
+                entity->interaction_flags |= ACTOR_INTERACTION_MOVING;
+            }
+        } else {
+            SELF(Actor)->direction = saved & 0x7;
+            SELF(Actor)->timer     = 0;
+        }
+    }
+}
+
+/* func_801A2A04 */
+/* Turns by two facings up to four times to the first one with a free cell ahead; returns it or 0xFF. */
+MATCH u8 Actor_FindFreeFacing(Actor* entity) {
+    u8 saved;
+    u8 i;
+
+    saved = SELF(Actor)->direction & 0x7;
+    i     = 0;
+
+    while (i < 4u) {
+        if ((Actor_IsAheadBlocked(entity) & BYTE_MASK) == 0u) {
+            break;
+        }
+        SELF(Actor)->direction = (SELF(Actor)->direction + 2) & 0x7;
+        i++;
+    }
+
+    if (saved != SELF(Actor)->direction) {
+        entity->interaction_flags |= ACTOR_INTERACTION_MOVING;
+    }
+
+    if (i < 4u) {
+        return SELF(Actor)->direction & 0x7;
+    }
+    return 0xFF;
+}
+
+MATCH void func_801A2AE4(Actor* entity, u8 route_flag) {
+    u8* flag;
+
+    if (SELF(Actor)->unk_06 == 0x0A) {
+        if (SELF(Actor)->timer != 0 && (GAME_WORK_AREA_PTR->interaction_flags & ACTOR_INTERACTION_MOVING) != 0) {
+            func_801A3080(entity, SELF(Actor)->direction & 0x7);
+            entity->interaction_flags &= ~ACTOR_INTERACTION_MOVING;
+        }
+    } else if ((SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED) != 0) {
+        entity->interaction_flags &= ~ACTOR_INTERACTION_MOVING;
+    } else {
+        entity->interaction_flags |= ACTOR_INTERACTION_MOVING;
+        if (SELF(Actor)->timer != 0) {
+            SELF(Actor)->direction |= 8;
+        } else {
+            SELF(Actor)->direction &= 7;
+        }
+        flag = &g_ScratchPad.cells.bytes[3];
+        if (*flag != GAME_NONE) {
+            if ((route_flag & BYTE_MASK) == SELF(Actor)->direction) {
+                entity->interaction_flags &= ~ACTOR_INTERACTION_MOVING;
+            }
+        } else {
+            *flag = 0;
+        }
+    }
+}

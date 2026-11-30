@@ -28,7 +28,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x58, .data, D_80195858]
+      - [0x58, .data, Area_RunSetupBranch_data]
       - [0x64, .rodata, engine/area/map/Area_RunSetupBranch]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_4
@@ -38,7 +38,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x90, .data, D_80195890]
+      - [0x90, .data, Area_SkipSetupBranch_data]
       - [0x94, .rodata, engine/area/map/Area_SkipSetupBranch]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_5
@@ -48,7 +48,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0xC0, .data, D_801958C0]
+      - [0xC0, .data, Area_RunSetupChainBody_data]
       - [0xC4, .rodata, engine/area/map/Area_RunSetupChainBody]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_6
@@ -58,7 +58,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0xF0, .data, D_801958F0]
+      - [0xF0, .data, Area_SkipSetupChainBody_data]
       - [0xF4, .rodata, engine/area/map/Area_SkipSetupChainBody]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_7
@@ -68,7 +68,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x120, .data, D_80195920]
+      - [0x120, .data, Area_SkipSetupIfChain_data]
       - [0x124, .rodata, engine/area/map/Area_SkipSetupIfChain]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_8
@@ -78,7 +78,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x150, .data, D_80195950]
+      - [0x150, .data, Area_RunSetupRecord_data]
       - [0x154, .rodata, engine/area/map/Area_RunSetupRecord]
       - [0x190, .rodata, engine/ui/menu/UI_PanelOpenMaster]
       - [0x1A8, .rodata, engine/state/scene/Scene_RunMineEntry]
@@ -93,7 +93,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x4FC, .data, D_80195CFC]
+      - [0x4FC, .data, Script_OpsRunSound_data]
       - [0x500, .rodata, engine/actor/ops/Script_OpsRunSound]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_10
@@ -103,7 +103,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x53C, .data, D_80195D3C]
+      - [0x53C, .data, Script_OpsRunControl_data]
       - [0x540, .rodata, engine/actor/ops/Script_OpsRunControl]
       - [0x580, .rodata, engine/actor/ops/Script_OpsRunMotion]
       - [0x5C0, .rodata, engine/actor/ops/Script_OpsRunWait]
@@ -116,7 +116,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x63C, .data, D_80195E3C]
+      - [0x63C, .data, Script_OpsRunStage_data]
       - [0x640, .rodata, engine/actor/ops/Script_OpsRunStage]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_12
@@ -126,7 +126,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x674, .data, D_80195E74]
+      - [0x674, .data, Script_OpsRunSpawn_data]
       - [0x678, .rodata, engine/actor/ops/Script_OpsRunSpawn]
       - [0x6B8, .rodata, engine/actor/ops/Script_OpsRunFace]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
@@ -224,74 +224,36 @@ segments:
       - [0xC8F8, c, engine/area/collision/area_cell_blocked]
       - [0xCA5C, c, engine/actor/motion/actor_pace]
       - [0xCD3C, c, engine/area/map/Area_SetXFixed]
-      - [0xCF1C, c, engine/actor/motion/Actor_RunRouteWait]
-      - [0xCF5C, c, engine/actor/motion/Actor_StartRouteWait]
-      - [0xCF88, c, engine/actor/motion/Actor_RunMode]
-      - [0xCFC4, c, func_801A27C4]
-      - [0xD204, c, engine/actor/motion/Actor_FindFreeFacing]
-      - [0xD2E4, c, func_801A2AE4]
+      - [0xCF1C, c, engine/actor/motion/actor_route_wait]
       - [0xD410, c, engine/actor/task/Actor_TurnRandom]
-      - [0xD494, c, engine/actor/motion/Actor_PickFleeFacing]
-      - [0xD5B4, c, engine/actor/motion/Actor_PickChaseFacing]
-      - [0xD6D4, c, engine/actor/motion/Actor_PickFacingByLeaderDistance]
-      - [0xD880, c, func_801A3080]
-      - [0xDC10, c, engine/actor/motion/Actor_RunAttach]
-      - [0xDD94, c, engine/state/mode/Game_FadeDispatchWhite]
-      - [0xDDD8, c, engine/state/mode/Game_FadeStartWhite]
-      - [0xDE48, c, func_801A3648]
-      - [0xDFD4, c, engine/state/mode/Game_FadeDispatchBlack]
-      - [0xE018, c, engine/state/mode/Game_FadeStartBlack]
-      - [0xE06C, c, func_801A386C]
-      - [0xE208, c, func_801A3A08]
-      - [0xE2C8, c, engine/actor/motion/Actor_IsAheadOccupied]
-      - [0xE37C, c, engine/actor/motion/Actor_RunTurn]
+      - [0xD494, c, engine/actor/motion/actor_facing_pick]
+      - [0xDD94, c, engine/state/mode/game_fade]
+      - [0xE2C8, c, engine/actor/motion/actor_turn]
       - [0xE51C, c, engine/actor/task/Actor_TurnRampStep]
-      - [0xE650, c, engine/area/map/Area_RunSetupStream]
-      - [0xE73C, c, engine/area/map/Area_RunSetupRecords]
-      - [0xE7C0, c, engine/area/map/Area_RunSetupIf]
-      - [0xE958, c, engine/area/map/Area_RunSetupIfNot]
-      - [0xEAF0, c, engine/area/map/Area_RunSetupBlockStep]
-      - [0xEB74, c, engine/area/map/Area_SkipSetupBlockStep]
+      - [0xE650, c, engine/area/map/area_setup_script]
       - [0xEC00, c, engine/area/map/Area_RunSetupBranch]
       - [0xECA4, c, engine/area/map/Area_SkipSetupBranch]
-      - [0xED18, c, engine/area/map/Area_RunSetupIfChain]
+      - [0xED18, c, engine/area/map/area_setup_skip_branch]
       - [0xEE40, c, engine/area/map/Area_RunSetupChainBody]
       - [0xEEE8, c, engine/area/map/Area_SkipSetupChainBody]
-      - [0xEF98, c, engine/area/map/Area_SkipSetupIf]
+      - [0xEF98, c, engine/area/map/area_setup_skip_chain]
       - [0xF044, c, engine/area/map/Area_SkipSetupIfChain]
-      - [0xF114, c, engine/actor/task/Actor_StartFacingScript]
-      - [0xF190, c, engine/actor/task/Actor_SetOptionFlags]
+      - [0xF114, c, engine/actor/task/actor_facing_script]
       - [0xF2A8, c, engine/actor/motion/Actor_ResetMotion]
       - [0xF380, c, engine/actor/task/Actor_TurnRampClear]
-      - [0xF3C0, c, engine/area/map/Area_CellSetCode]
+      - [0xF3C0, c, engine/area/map/area_setup_record]
       - [0xF3F8, c, engine/area/map/Area_RunSetupRecord]
-      - [0xF554, c, engine/actor/task/Actor_SpawnFromRecord]
-      - [0xF8C0, c, engine/actor/task/Actor_SpawnNoRoute]
-      - [0xFC00, c, engine/actor/task/Actor_SpawnBlocker]
-      - [0xFFF0, c, engine/actor/task/Actor_SpawnAttached]
-      - [0x10378, c, engine/actor/task/Actor_SpawnVoiced]
-      - [0x106FC, c, engine/actor/task/Actor_SpawnWithAction]
-      - [0x10A3C, c, engine/actor/task/Actor_SpawnBattleEntry]
-      - [0x10DA0, c, engine/actor/task/Actor_SpawnPartyFromRecord]
+      - [0xF554, c, engine/actor/task/actor_spawn_record]
       - [0x110C0, c, engine/actor/task/Actor_SpawnFromDefRow]
-      - [0x11498, c, engine/actor/task/Actor_SpawnPartyFromDefRow]
-      - [0x11758, c, engine/actor/task/Actor_SpawnAttachedFixedFlags]
-      - [0x11AB0, c, engine/area/map/Area_ScrollInitRoute]
-      - [0x11AE8, c, engine/area/map/Area_SetEntityCallback]
+      - [0x11498, c, engine/actor/task/actor_spawn_party]
+      - [0x11AB0, c, engine/area/map/area_scroll_route]
       - [0x11B30, c, engine/actor/task/Actor_SpawnSearchSpot]
-      - [0x11F04, c, engine/state/scene/Scene_Start]
-      - [0x12004, c, engine/state/scene/Scene_LoadOverlay]
-      - [0x1202C, c, engine/state/mode/Game_ScenarioUpdate]
-      - [0x12078, c, engine/state/mode/Game_ScenarioDispatchRecord]
+      - [0x11F04, c, engine/state/scene/scene_start]
+      - [0x1202C, c, engine/state/mode/game_scenario_update]
       - [0x120F8, c, engine/state/scene/Scene_RequestChapterAdvance]
-      - [0x12114, c, engine/area/collision/Area_IsStepBlocked]
-      - [0x121A4, c, func_801A79A4]
-      - [0x12234, c, engine/state/mode/Game_ScenarioCall]
-      - [0x122D8, c, func_801A7AD8]
-      - [0x123F0, c, engine/state/mode/Game_UpdateScene]
-      - [0x1242C, c, engine/state/scene/Scene_ResetEventState]
-      - [0x124AC, c, engine/state/scene/Scene_UpdateEvent]
-      - [0x124E8, c, engine/state/scene/Scene_StepIdle]
+      - [0x12114, c, engine/area/collision/area_step_blocked]
+      - [0x12234, c, engine/state/mode/game_scenario_call]
+      - [0x1242C, c, engine/state/scene/scene_event]
       - [0x124F0, c, engine/ui/menu/UI_PanelOpenMaster]
       - [0x12654, c, engine/state/scene/Scene_RunMineEntry]
       - [0x1282C, c, engine/state/scene/Scene_RunInn]
@@ -299,11 +261,9 @@ segments:
       - [0x12B9C, c, engine/worldmap/WorldMap_RunLocationGuide]
       - [0x12BDC, c, engine/state/scene/Scene_RunGeneFound]
       - [0x12D2C, c, engine/worldmap/WorldMap_RunFairyEntry]
-      - [0x12ED4, c, engine/state/scene/Scene_DispatchObject]
-      - [0x12F14, c, func_801A8714]
+      - [0x12ED4, c, engine/state/scene/scene_object]
       - [0x12F28, c, func_801A8728]
-      - [0x13298, c, func_801A8A98]
-      - [0x13384, c, func_801A8B84]
+      - [0x13298, c, engine/state/scene/scene_object_2]
       - [0x134B4, c, engine/state/mode/Game_CallArea]
       - [0x13538, c, engine/actor/script/Script_Run]
       - [0x13794, c, engine/actor/ops/Script_OpsRunFlow]
@@ -315,21 +275,8 @@ segments:
       - [0x15C58, c, engine/actor/ops/Script_OpsRunStage]
       - [0x160B0, c, engine/actor/ops/Script_OpsRunSpawn]
       - [0x16224, c, engine/actor/ops/Script_OpsRunFace]
-      - [0x163A8, c, engine/area/map/Area_MoveActorRoute]
-      - [0x16568, c, func_801ABD68]
-      - [0x166E0, c, func_801ABEE0]
-      - [0x16730, c, func_801ABF30]
-      - [0x168A0, c, func_801AC0A0]
-      - [0x169DC, c, func_801AC1DC]
-      - [0x16B3C, c, func_801AC33C]
-      - [0x16F68, c, func_801AC768]
-      - [0x170F0, c, engine/actor/script/Script_FindLabel]
-      - [0x171D0, c, func_801AC9D0]
-      - [0x17214, c, func_801ACA14]
-      - [0x172C0, c, func_801ACAC0]
-      - [0x173C4, c, func_801ACBC4]
-      - [0x17408, c, func_801ACC08]
-      - [0x174D8, c, func_801ACCD8]
+      - [0x163A8, c, engine/area/map/area_move_route]
+      - [0x170F0, c, engine/actor/script/script_labels]
       - [0x17610, c, engine/area/action/AreaAction_Run]
       - [0x1769C, c, func_801ACE9C]
       - [0x176BC, c, engine/area/action/AreaAction_RunSteps]

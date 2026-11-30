@@ -1,0 +1,143 @@
+/* The party actor spawn from a definition row and the attached spawn with fixed flags. */
+#include "engine/game/00/game_00.h"
+
+typedef struct SpawnScript {
+    u8 unk_00;
+    u8 unk_01;
+    u8 unk_02;
+    u8 unk_03;
+    u8 unk_04;
+    u8 mode;
+    u8 unk_06;
+    u8 step;
+    u8 unk_08;
+    u8 unk_09;
+    u8 unk_0A;
+    u8 index;
+    u8 unk_0C;
+    u8 unk_0D;
+} SpawnScript;
+
+/* func_801A6C98 */
+/* Spawns a party actor row from a type 11 setup record that names its scene record by row index. */
+MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
+    u8*          script;
+    SpawnScript* data;
+    u8*          src;
+    Actor*       work;
+    void*        shared;
+    u32          x;
+    u32          y;
+    s32          off;
+    u8           index;
+    Actor*       tail;
+    Actor*       entry;
+
+    script = record;
+    off    = script[9] * 8;
+    SELF_SET(&g_PartyActors[script[0xB]]);
+    g_CurrentActor         = &g_PartyActors[script[0xB]];
+    src                    = *(u8**)((u8*)g_AreaLoads[g_GameAreaId] + 8) + off;
+    SELF(Actor)->direction = script[0] & 0xF;
+
+    Actor_ResetMotion();
+    Actor_TurnRampClear(script[0xB]);
+    SYS_InitScratchpad(src);
+
+    x    = script[2] << 16;
+    work = SELF(Actor);
+    if (script[1] != 0) {
+        x |= 32768;
+    }
+    work->pos.x.fixed = x;
+
+    y = script[4] << 16;
+    if (script[3] != 0) {
+        y |= 32768;
+    }
+    work->pos.y.fixed             = y;
+    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(work->pos.x.fixed, y);
+    data                          = (SpawnScript*)script;
+
+    work                     = SELF(Actor);
+    work->header.mode        = data->mode;
+    SELF(Actor)->header.step = data->step;
+    SELF(Actor)->unk_06      = (data->unk_00 >> 4) - 1;
+    tail                     = SELF(Actor);
+    shared                   = tail->range_54.table;
+    tail->gravity            = 0;
+    tail->unk_1C             = 0;
+    tail->unk_18             = 0;
+    tail->voice_flags.raw    = *(u8*)((u8*)shared + 2);
+
+    index                             = data->index;
+    entry                             = &g_PartyActors[index];
+    entry->unk_88                     = 0;
+    entry->walk_dest_y                = 0;
+    g_PartyActors[index].walk_dest_x  = 0;
+    g_PartyActors[data->index].unk_77 = data->unk_0A;
+    g_PartyActors[data->index].unk_78 = data->unk_06;
+    g_PartyActors[data->index].unk_7C = (data->unk_0D | (data->unk_0C << 8));
+    g_PartyActors[data->index].unk_94 = 0x7F;
+
+    Actor_SetOptionFlags((u8*)data + 8);
+    SELF(Actor)->tint.steps.delta.r = -0x80;
+    SELF(Actor)->tint.steps.delta.b = -0x80;
+    SELF(Actor)->tint.steps.delta.g = -0x80;
+    SELF(Actor)->tint.bytes.flags   = 2;
+}
+
+/* func_801A6F58 */
+/* Spawns an actor from a type 5 setup record: attach bytes, no tint byte, tint flags fixed at 2. */
+MATCH void Actor_SpawnAttachedFixedFlags(u8* script) {
+    s16    slot;
+    Actor* work;
+
+    slot = g_ScratchPad.cells.halves[0];
+    if (slot >= ENTITY_MAX) {
+        return;
+    }
+
+    SELF_SET(&g_Actors[slot]);
+    GAME_WORK_AREA_PTR = &g_Actors[slot];
+
+    g_ScratchPad.cells.ray.y = ((script[1] << 8) | script[2]);
+
+    Actor_ResetMotion();
+    Area_SceneSelectRecord(g_ScratchPad.cells.ray.y);
+
+    SELF(Actor)->header.flags = ACTOR_FLAG_IN_USE;
+
+    work                                               = SELF(Actor);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = (script[6] << 16) | (script[5] != 0 ? 0x8000 : 0);
+
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = (script[8] << 16) | (script[7] != 0 ? 0x8000 : 0);
+
+    g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
+
+    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
+    SELF(Actor)->header.mode      = script[9];
+    SELF(Actor)->header.step      = script[0xB];
+    SELF(Actor)->direction        = script[0] & 0xF;
+    SELF(Actor)->unk_06           = script[0] >> 4;
+    SELF(Actor)->unk_18           = script[0x10];
+    SELF(Actor)->unk_1C           = script[0x11];
+
+    FIELD(u16, &D_80146914, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[3];
+    FIELD(s16, &D_80146916, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[4];
+    g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                      = (script[0xE] | (script[0xD] << 8));
+    g_Actors[g_ScratchPad.cells.halves[0]].unk_77                      = script[0xF];
+    g_Actors[g_ScratchPad.cells.halves[0]].unk_78                      = script[0xA];
+    g_Actors[g_ScratchPad.cells.halves[0]].unk_94                      = 0x7F;
+
+    Actor_SetOptionFlags(script + 0xC);
+
+    SELF(Actor)->tint.bytes.rgb.r = 0;
+    SELF(Actor)->tint.bytes.rgb.b = 0;
+    SELF(Actor)->tint.bytes.rgb.g = 0;
+    SELF(Actor)->tint.bytes.flags = 2;
+
+    Actor_StartFacingScript();
+
+    g_ScratchPad.cells.halves[0]++;
+}

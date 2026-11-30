@@ -1,0 +1,178 @@
+/* The area setup stream: records, branches and block steps. */
+#include "engine/game/00/game_00.h"
+
+MATCH void Area_RunSetupStream(u8* cursor) {
+    s16 index;
+    s16 slot;
+
+    g_ScratchPad.cells.halves[0] = 0;
+    g_ScratchPad.cells.halves[1] = 0;
+    do {
+        g_PartyActors[(s16)g_ScratchPad.cells.halves[1]].header.flags = 0;
+        index                                                         = (s16)g_ScratchPad.cells.halves[1] + 1;
+        g_ScratchPad.cells.halves[1]                                  = index;
+    } while (index < 4);
+    Area_RunSetupRecords(cursor);
+    if (g_ScratchPad.cells.halves[0] < ENTITY_MAX) {
+        do {
+            g_Actors[g_ScratchPad.cells.halves[0]].header.flags = 0;
+            slot                                                = g_ScratchPad.cells.halves[0] + 1;
+            g_ScratchPad.cells.halves[0]                        = slot;
+        } while (slot < ENTITY_MAX);
+    }
+}
+
+/* func_801A3F3C */
+/* Runs the setup stream records until the end byte. */
+MATCH void Area_RunSetupRecords(u8* script) {
+    u16 op;
+
+    D_8014820C = (s8)g_ScenarioState.scenario_id;
+    op         = *script;
+    while ((u8)op != GAME_NONE) {
+        if (op < 0xF0U) {
+            script = ((u8 * (*)(u8*, u8)) Area_RunSetupRecord)(script, op);
+        } else {
+            script = ((u8 * (*)(u8*, u8)) Area_RunSetupBranch)(script, op);
+        }
+        op = *script;
+    }
+}
+
+/* func_801A3FC0 */
+/* Runs a 0xF0 block when the area test holds. */
+MATCH void Area_RunSetupIf(u8* cursor) {
+    u8 flag;
+    u8 count;
+
+    count = 0;
+    flag  = 0;
+    if ((*(ScriptOpCallback*)(&g_AreaScriptTests + ((*cursor++ & 0x1F) * 4)))(&cursor) & BYTE_MASK) {
+        count++;
+        cursor++;
+        if ((count & BYTE_MASK) != 0 || cursor[0] != 0xFE) {
+        loop_forward:
+            if (flag == 0) {
+                cursor = Area_RunSetupBlockStep(cursor, (s8*)&flag, &count);
+            } else {
+                cursor = Area_SkipSetupBlockStep(cursor, (s8*)&flag, &count);
+            }
+            if (count != 0) {
+                goto loop_forward;
+            }
+            if (cursor[0] != 0xFE) {
+                goto loop_forward;
+            }
+        }
+    } else {
+        count++;
+        cursor++;
+        if ((count & BYTE_MASK) != 0 || cursor[0] != 0xFE) {
+        loop_backward:
+            if (flag != 0) {
+                cursor = Area_RunSetupBlockStep(cursor, (s8*)&flag, &count);
+            } else {
+                cursor = Area_SkipSetupBlockStep(cursor, (s8*)&flag, &count);
+            }
+            if (count != 0) {
+                goto loop_backward;
+            }
+            if (cursor[0] != 0xFE) {
+                goto loop_backward;
+            }
+        }
+    }
+    cursor++;
+}
+
+/* func_801A4158 */
+/* Runs a 0xF1 block when the area test fails. */
+MATCH void Area_RunSetupIfNot(u8* cursor) {
+    u8 flag;
+    u8 count;
+
+    count = 0;
+    flag  = 0;
+    if (!((*(ScriptOpCallback*)(&g_AreaScriptTests + ((*cursor++ & 0x1F) * 4)))(&cursor) & BYTE_MASK)) {
+        count++;
+        cursor++;
+        if ((count & BYTE_MASK) != 0 || cursor[0] != 0xFE) {
+        loop_forward:
+            if (flag == 0) {
+                cursor = Area_RunSetupBlockStep(cursor, (s8*)&flag, &count);
+            } else {
+                cursor = Area_SkipSetupBlockStep(cursor, (s8*)&flag, &count);
+            }
+            if (count != 0) {
+                goto loop_forward;
+            }
+            if (cursor[0] != 0xFE) {
+                goto loop_forward;
+            }
+        }
+    } else {
+        count++;
+        cursor++;
+        if ((count & BYTE_MASK) != 0 || cursor[0] != 0xFE) {
+        loop_backward:
+            if (flag != 0) {
+                cursor = Area_RunSetupBlockStep(cursor, (s8*)&flag, &count);
+            } else {
+                cursor = Area_SkipSetupBlockStep(cursor, (s8*)&flag, &count);
+            }
+            if (count != 0) {
+                goto loop_backward;
+            }
+            if (cursor[0] != 0xFE) {
+                goto loop_backward;
+            }
+        }
+    }
+    cursor++;
+}
+
+/* func_801A42F0 */
+/* Runs the next record or control code of an if block: its end code counts down, its else code sets the flag. */
+MATCH u8* Area_RunSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) {
+    u8 value;
+
+    value = *cursor;
+    if (value >= AREA_SETUP_CONTROL_IF) {
+        if (value < AREA_SETUP_CONTROL_BLOCK_ELSE) {
+            cursor = Area_RunSetupBranch(cursor);
+        } else if (value == AREA_SETUP_CONTROL_BLOCK_END) {
+            *ends_left -= 1;
+        } else {
+            if (value == AREA_SETUP_CONTROL_BLOCK_ELSE) {
+                *in_else = 1;
+            }
+            cursor += 1;
+        }
+    } else {
+        cursor = Area_RunSetupRecord(cursor);
+    }
+    return cursor;
+}
+
+/* func_801A4374 */
+/* Steps over the next record or control code of an if block: its end code counts down, its else code sets the flag. */
+MATCH u8* Area_SkipSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) {
+    u8 value;
+
+    value = *cursor;
+    if (value >= AREA_SETUP_CONTROL_IF) {
+        if (value < AREA_SETUP_CONTROL_BLOCK_ELSE) {
+            cursor = Area_SkipSetupBranch(cursor);
+        } else if (value == AREA_SETUP_CONTROL_BLOCK_END) {
+            *ends_left -= 1;
+        } else {
+            if (value == AREA_SETUP_CONTROL_BLOCK_ELSE) {
+                *in_else = 1;
+            }
+            cursor += 1;
+        }
+    } else {
+        cursor = &cursor[s_ScriptOpcodeLengths[value >> 4]];
+    }
+    return cursor;
+}
