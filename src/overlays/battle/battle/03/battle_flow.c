@@ -101,7 +101,7 @@ MATCH void Battle_Reset(void) {
     g_AreaCameraHeightDelta       = 0;
     func_800ABBA4();
     Battle_ClearEffectSlots();
-    func_801DDB7C();
+    Battle_SpawnActorEffects();
     for (slot = 0; slot < 3; slot++) {
         if (ACTOR_IN_USE(g_Game.members[slot])) {
             g_Game.members[slot].chr.base = g_Game.members[slot].chr.stats;

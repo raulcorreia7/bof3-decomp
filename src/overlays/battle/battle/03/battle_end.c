@@ -1,7 +1,7 @@
 /* The end of a battle: victory, defeat and the return to the area. */
 #include "battle_03.h"
 
-MATCH u8 func_801DDE7C(u32 counter_index, u32 packed_value) {
+MATCH u8 Battle_RestoreItem(u32 counter_index, u32 packed_value) {
     u32   table_index;
     char* counter_table;
     char* value_table;

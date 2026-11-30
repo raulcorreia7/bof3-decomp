@@ -24,7 +24,7 @@ MATCH void Battle_GetTurnCursor(u32 battler_index) {
             if ((substate >> 8) != 0u) {
                 return;
             }
-            func_801DDE7C(g_Game.members[battler].u.turn.choice, substate);
+            Battle_RestoreItem(g_Game.members[battler].u.turn.choice, substate);
             return;
         }
         index += 1u;
