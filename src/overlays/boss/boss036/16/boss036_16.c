@@ -38,7 +38,7 @@ MATCH void func_800C18FC(void) {
 }
 
 MATCH static void func_800C1980(void) {
-    PartyMember* self;
+    PartyMember* member;
 
     if (--SELF(PartyMember)->arg.count == 0) {
         Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
@@ -47,9 +47,9 @@ MATCH static void func_800C1980(void) {
     if (SELF(PartyMember)->pos.x.fixed == SELF(PartyMember)->work[3]) {
         Battle_MarkDamaged(g_Battle.target_selector);
         Battle_TriggerCritical();
-        self = SELF(PartyMember);
-        self->header.mode++;
-        self->work[3] -= 0x30000;
+        member = SELF(PartyMember);
+        member->header.mode++;
+        member->work[3] -= 0x30000;
         SELF(PartyMember)->header.step = 0;
     }
     Battle_IsEnemyBlocked();
@@ -61,11 +61,11 @@ MATCH static void Boss_RunStep2(void) {
 }
 
 MATCH static void func_800C1A98(void) {
-    Actor* self = SELF(Actor);
+    Actor* work = SELF(Actor);
 
-    self->pos.x.fixed -= self->vel.x;
-    if (self->pos.x.fixed == self->unk_18) {
-        self->header.step++;
+    work->pos.x.fixed -= work->vel.x;
+    if (work->pos.x.fixed == work->unk_18) {
+        work->header.step++;
     }
     func_801E30F8();
 }
@@ -101,10 +101,10 @@ MATCH void func_800C1B6C(void) {
     Cpy16*        src;
     Cpy16*        dest;
     Cpy16*        end;
-    u32*          self;
+    u32*          record;
 
-    self = SELF(u32);
-    if ((self[0] & 0xFFFF00) == 0x10700) {
+    record = SELF(u32);
+    if ((record[0] & 0xFFFF00) == 0x10700) {
         effect_slot   = Battle_AllocEffect(3, 3);
         effect_index  = effect_slot & BYTE_MASK;
         effect_offset = effect_index * BATTLE_EFFECT_STRIDE;

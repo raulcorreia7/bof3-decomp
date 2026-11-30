@@ -178,13 +178,13 @@ MATCH static void func_800C1D9C(void) {
 }
 
 MATCH static void func_800C1DF4(void) {
-    PartyMember* self;
+    PartyMember* work;
 
-    self = SELF(PartyMember);
-    if (self->header.flags & 0x80) {
-        self->header.step++;
+    work = SELF(PartyMember);
+    if (work->header.flags & 0x80) {
+        work->header.step++;
     } else {
-        self->pos.x.fixed += COORD_HALF;
+        work->pos.x.fixed += COORD_HALF;
         Script_AnimStepLoop();
         Script_AnimStepLoop();
     }
