@@ -6936,7 +6936,8 @@ MATCH s32 Fishing_TotalScore(void) {
 }
 
 /* Runs the AREA030 per-frame update chain. */
-MATCH void func_801E0BD0(void) {
+/* func_801E0BD0 */
+MATCH void Fishing_RunFrame(void) {
     func_80199440();
     Fishing_UpdateFish();
     Camera_Update();
@@ -6947,14 +6948,16 @@ MATCH void func_801E0BD0(void) {
 }
 
 /* Invokes the AREA030 companion dispatch entry. */
-MATCH void func_801E0C20(void) {
+/* func_801E0C20 */
+MATCH void Fishing_RunShopStep(void) {
     Fishing_ShopRun();
 }
 
 /* Runs the AREA030 event step sequence: scene update, effect
  * update, local state update, audio cue flush, and controller poll. */
 
-MATCH void func_801E0C40(void) {
+/* func_801E0C40 */
+MATCH void Fishing_RunSceneFrame(void) {
     Camera_Update();
     func_801BDAB8();
     Fishing_DrawActors();
