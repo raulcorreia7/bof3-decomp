@@ -9,10 +9,10 @@ extern u16        D_801463B4;
 extern s16        D_80148628;
 extern u16        D_8014862A;
 extern char       D_80149118[];
+extern const char D_801EEC04[];
 extern const char D_801EEC40[4];
 extern const char D_801EEC44[];
 extern const char D_801EEC48[];
-extern const char D_801EEC04[];
 extern const char D_801EEC4C[];
 extern const char D_801EEC50[];
 /* Sets the reward list's first entry. */

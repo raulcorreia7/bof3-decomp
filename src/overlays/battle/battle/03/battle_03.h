@@ -808,8 +808,6 @@ void               Battle_UpdateEnemies(void);
 /* func_801E2284 */
 void               Battle_UpdateEnemyActors(void);
 void               Battle_ChooseEnemyAction(u8 battler);
-/* bytes, caller passes a byte index, no sign extension */
-/* bytes, caller passes a byte index, no sign extension */
 /* func_801E31C8 */
 void               Battle_DispatchEnemyMode(void);
 /* func_801E320C */
@@ -912,8 +910,6 @@ extern void        Battle_RaiseScreenFlash(void);
 extern void        Battle_LowerScreenFlash(void);
 /* Battle_UpdatePoseActor */
 extern void        Battle_UpdatePoseActor(void);
-/* Battle_StartPoseActor */
-/* Battle_PlayPoseActor */
 /* func_801E6930 */
 extern void        Battle_UpdateScreenFade(void);
 /* func_801E6990 */
@@ -941,7 +937,6 @@ extern void        Battle_RunAilmentActor(void);
 extern void        Battle_WaitAilmentEffect(void);
 /* Battle_UpdateBattlerGhost */
 void               Battle_UpdateBattlerGhost(void);
-/* Battle_CopyBattlerGhost */
 /* func_801E74B8 */
 void               Battle_DispatchAilmentMode(void);
 extern void        Battle_GhostStart(void);

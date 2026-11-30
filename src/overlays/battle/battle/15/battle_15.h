@@ -314,9 +314,6 @@ extern u8                    D_800B44B8[];
 extern Callback              g_BattleEscapeCommandStepRoutines[3];
 extern Callback              D_800B44D4[4];
 extern Callback              D_800B44E4[];
-/* D_800B45E0 */
-/* D_800B4640 */
-/* D_800B469C */
 /* D_800B46E4 */
 extern u8*                   D_800B470C[4];
 /* D_800B471C */
