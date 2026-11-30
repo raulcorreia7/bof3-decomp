@@ -235,7 +235,7 @@ PanelTexture D_801E218C[] = {
     {0x0010, 0x00C8, 0x0008, 0x0008, 0x0380}, {0x00A0, 0x0090, 0x0010, 0x0008, 0x0340},
 };
 static u8                       sGearDataRule[12] = "GearDataRule";
-u8                              D_801E21CC[4]     = "ROD";
+u8                              D_801E21CC[]     = "ROD";
 /* "LURE" read as a word by the cursor draw. */
 s32                             D_801E21D0        = 0x4552554C;
 static struct FishingMenuLabels sMenuLabels       = {

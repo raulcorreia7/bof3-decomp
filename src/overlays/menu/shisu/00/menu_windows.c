@@ -460,8 +460,8 @@ MATCH void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
 
 #include "overlays/menu/shared/Menu_DrawEquipStatWindow.h"
 
-const char g_MenuInventoryCountFormat[8] = "%3d/%3d";
-const u8   D_801D0D48[4]                 = {0, 0, 0, 0};
+const char g_MenuInventoryCountFormat[] = "%3d/%3d";
+const u8   D_801D0D48[4]                = {0, 0, 0, 0};
 
 #include "overlays/menu/shared/Menu_DrawClutStrip.h"
 

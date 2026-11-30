@@ -268,7 +268,6 @@ extern char            g_SaveSlotTimeFormat[];
 extern char            g_SaveSlotTimeColon[4];
 extern u8              D_801D0DC0[4];
 extern u8              D_801D0DC4[4];
-extern u8              s_RowCaptionTags[24];
 extern char            g_SaveFileNameFormat[];
 extern char            D_801D0F14[];
 
