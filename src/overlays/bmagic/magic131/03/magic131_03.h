@@ -26,7 +26,7 @@ typedef enum BMagicKaiserBreathParticleMode {
 #define BMAGIC_KAISER_BREATH_PARTICLE_COUNT 48
 
 /* Pointers to character-indexed archive ids, one row of two per g_Battle.dragon_form. */
-extern u16* D_800B499C[][2];
+extern u16* g_BattleDragonArchives[26][2];
 
 /* D_801EEC04 */
 extern Callback g_BMagicKaiserBreathModeHandlers[];

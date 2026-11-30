@@ -638,7 +638,7 @@ MATCH s16 Battle_RollHPDamage(s32 divisor) {
     if ((type_mask & (ELEM_FIRE | ELEM_FROST | ELEM_ELECTRIC | ELEM_EARTH | ELEM_WIND)) != 0u) {
         mod = Battle_GetFireResistance(g_Battle.target, element_mask);
     }
-    mod     = (((base / divisor) * D_800B498C[RANDOM_MASK(7)]) * mod) / 10000;
+    mod     = (((base / divisor) * g_BattleDamageVariance[RANDOM_MASK(7)]) * mod) / 10000;
     battler = g_Battle.target;
     base    = BATTLER_IS_PLAYER(battler);
     if (base) {

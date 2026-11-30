@@ -322,7 +322,7 @@ MATCH void Battle_GeneLeftListPick(void) {
 }
 
 /* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
- * slot bytes at +0x00..+0x02 index the D_800B4C7C value table. */
+ * slot bytes at +0x00..+0x02 index the g_GeneApCosts value table. */
 
 MATCH static bool func_800A4FD8(void) {
     s32 entry_index;
@@ -334,14 +334,14 @@ MATCH static bool func_800A4FD8(void) {
     if (g_BattleTargetRows[entry_index].gate_03 == GAME_NONE) {
         return 0;
     }
-    sum     = D_800B4C7C[g_BattleTargetRows[entry_index].slot_00];
+    sum     = g_GeneApCosts[g_BattleTargetRows[entry_index].slot_00];
     slot_01 = g_BattleTargetRows[entry_index].slot_01;
     if (slot_01 != GAME_NONE) {
-        sum += D_800B4C7C[slot_01];
+        sum += g_GeneApCosts[slot_01];
     }
     slot_02 = g_BattleTargetRows[entry_index].slot_02;
     if (slot_02 != GAME_NONE) {
-        sum += D_800B4C7C[slot_02];
+        sum += g_GeneApCosts[slot_02];
     }
     return g_Game.members[g_BattleMessageSlot[5]].chr.ap >= (sum & BYTE_MASK);
 }
@@ -743,7 +743,7 @@ MATCH void Battle_GeneRightListPick(void) {
 }
 
 /* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
- * slot bytes at +0x00..+0x02 index the D_800B4C7C value table. */
+ * slot bytes at +0x00..+0x02 index the g_GeneApCosts value table. */
 
 MATCH static bool func_800A5D00(void) {
     s32 entry_index;
@@ -757,14 +757,14 @@ MATCH static bool func_800A5D00(void) {
     if (D_80145518[entry_index].gate_03 == GAME_NONE) {
         return 0;
     }
-    sum     = D_800B4C7C[D_80145518[entry_index].slot_00];
+    sum     = g_GeneApCosts[D_80145518[entry_index].slot_00];
     slot_01 = D_80145518[entry_index].slot_01;
     if (slot_01 != GAME_NONE) {
-        sum += D_800B4C7C[slot_01];
+        sum += g_GeneApCosts[slot_01];
     }
     slot_02 = D_80145518[entry_index].slot_02;
     if (slot_02 != GAME_NONE) {
-        sum += D_800B4C7C[slot_02];
+        sum += g_GeneApCosts[slot_02];
     }
     return g_Game.members[g_BattleMessageSlot[5]].chr.ap >= (sum & BYTE_MASK);
 }
@@ -997,7 +997,7 @@ MATCH static void Battle_GeneEditConfirmPrompt(void) {
 }
 
 /* Four-byte battle slot rows: the gate byte at +0x03 skips the row, the three
- * slot bytes at +0x00..+0x02 index the D_800B4C7C value table. */
+ * slot bytes at +0x00..+0x02 index the g_GeneApCosts value table. */
 
 MATCH static void Battle_GeneEditCopyRow(void) {
     u8* counter = (u8*)&g_Battle.ui_mode;
@@ -1613,37 +1613,37 @@ MATCH static void func_800A7C14(u8 slot) {
     battler   = &g_Game.members[g_Battle.active_battler].chr;
     character = &g_Characters[g_Game.members[g_Battle.active_battler].character_index];
 
-    D_801EBEF0.max_hp     = func_801DE0F8(character->base.max_hp, D_800B4EE0[slot][0] * 10);
+    D_801EBEF0.max_hp     = func_801DE0F8(character->base.max_hp, g_DragonFormStats[slot].multipliers[0] * 10);
     max_hp                = D_801EBEF0.max_hp - ((D_801EBEF0.max_hp * character->fatigue + 5) / 10);
     battler->base.max_hp  = max_hp;
     battler->stats.max_hp = max_hp;
     battler->hp           = max_hp;
 
     D_801EBEF0.power     = battler->base.power;
-    battler->stats.power = battler->base.power = Battle_ScaleStat(battler->base.power, D_800B4EE0[slot][1] * 10);
+    battler->stats.power = battler->base.power = Battle_ScaleStat(battler->base.power, g_DragonFormStats[slot].multipliers[1] * 10);
     D_801EBEF0.power                           = battler->stats.power - D_801EBEF0.power;
 
     D_801EBEF0.defense     = battler->base.defense;
-    battler->stats.defense = battler->base.defense = Battle_ScaleStat(battler->base.defense, D_800B4EE0[slot][2] * 10);
+    battler->stats.defense = battler->base.defense = Battle_ScaleStat(battler->base.defense, g_DragonFormStats[slot].multipliers[2] * 10);
     D_801EBEF0.defense                             = battler->stats.defense - D_801EBEF0.defense;
 
     D_801EBEF0.agility     = battler->base.agility;
-    battler->stats.agility = battler->base.agility = Battle_ScaleStat(battler->base.agility, D_800B4EE0[slot][3] * 10);
+    battler->stats.agility = battler->base.agility = Battle_ScaleStat(battler->base.agility, g_DragonFormStats[slot].multipliers[3] * 10);
     D_801EBEF0.agility                             = battler->stats.agility - D_801EBEF0.agility;
 
     D_801EBEF0.intelligence     = battler->base.intelligence;
-    battler->stats.intelligence = battler->base.intelligence = Battle_ScaleStat(battler->base.intelligence, D_800B4EE0[slot][4] * 10);
+    battler->stats.intelligence = battler->base.intelligence = Battle_ScaleStat(battler->base.intelligence, g_DragonFormStats[slot].multipliers[4] * 10);
     D_801EBEF0.intelligence                                  = battler->stats.intelligence - D_801EBEF0.intelligence;
 
-    D_801EBEF0.resistances[0] = battler->stats.resistances[0] = battler->base.resistances[0] = D_800B4EE0[slot][5];
-    D_801EBEF0.resistances[1] = battler->stats.resistances[1] = battler->base.resistances[1] = D_800B4EE0[slot][6];
-    D_801EBEF0.resistances[2] = battler->stats.resistances[2] = battler->base.resistances[2] = D_800B4EE0[slot][7];
-    D_801EBEF0.resistances[3] = battler->stats.resistances[3] = battler->base.resistances[3] = D_800B4EE0[slot][8];
-    D_801EBEF0.resistances[4] = battler->stats.resistances[4] = battler->base.resistances[4] = D_800B4EE0[slot][9];
-    D_801EBEF0.resistances[5] = battler->stats.resistances[5] = battler->base.resistances[5] = D_800B4EE0[slot][10];
-    D_801EBEF0.resistances[6] = battler->stats.resistances[6] = battler->base.resistances[6] = D_800B4EE0[slot][11];
-    D_801EBEF0.resistances[7] = battler->stats.resistances[7] = battler->base.resistances[7] = D_800B4EE0[slot][12];
-    D_801EBEF0.resistances[8] = battler->stats.resistances[8] = battler->base.resistances[8] = D_800B4EE0[slot][13];
+    D_801EBEF0.resistances[0] = battler->stats.resistances[0] = battler->base.resistances[0] = g_DragonFormStats[slot].resistances[0];
+    D_801EBEF0.resistances[1] = battler->stats.resistances[1] = battler->base.resistances[1] = g_DragonFormStats[slot].resistances[1];
+    D_801EBEF0.resistances[2] = battler->stats.resistances[2] = battler->base.resistances[2] = g_DragonFormStats[slot].resistances[2];
+    D_801EBEF0.resistances[3] = battler->stats.resistances[3] = battler->base.resistances[3] = g_DragonFormStats[slot].resistances[3];
+    D_801EBEF0.resistances[4] = battler->stats.resistances[4] = battler->base.resistances[4] = g_DragonFormStats[slot].resistances[4];
+    D_801EBEF0.resistances[5] = battler->stats.resistances[5] = battler->base.resistances[5] = g_DragonFormStats[slot].resistances[5];
+    D_801EBEF0.resistances[6] = battler->stats.resistances[6] = battler->base.resistances[6] = g_DragonFormStats[slot].resistances[6];
+    D_801EBEF0.resistances[7] = battler->stats.resistances[7] = battler->base.resistances[7] = g_DragonFormStats[slot].resistances[7];
+    D_801EBEF0.resistances[8] = battler->stats.resistances[8] = battler->base.resistances[8] = g_DragonFormStats[slot].resistances[8];
 
     for (index = 0, ability = 0; index < 8; index++, ability++) {
         if (ability == CHARACTER_ABILITY_COUNT - 1) {
@@ -1772,7 +1772,7 @@ MATCH static void Battle_SetGeneCount(void) {
     D_801463B8[0] = 0;
     if (g_Battle.gene_count != 0) {
         do {
-            D_801463B8[0] = (D_801463B8[0] + D_800B4C7C[g_Battle.genes[index & BYTE_MASK]]);
+            D_801463B8[0] = (D_801463B8[0] + g_GeneApCosts[g_Battle.genes[index & BYTE_MASK]]);
             index++;
         } while ((u32)(index & BYTE_MASK) < g_Battle.gene_count);
     }

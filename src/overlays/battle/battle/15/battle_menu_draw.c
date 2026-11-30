@@ -350,13 +350,13 @@ MATCH static void Battle_DrawGeneList(void) {
         line   = i & BYTE_MASK;
         entry  = (s16)g_UIPanelCurrent->u.battle.row_base + line;
         slot_b = g_BattleTargetRows[entry].slot_01;
-        sum    = D_800B4C7C[g_BattleTargetRows[entry].slot_00];
+        sum    = g_GeneApCosts[g_BattleTargetRows[entry].slot_00];
         if (slot_b != GAME_NONE) {
-            sum += D_800B4C7C[slot_b];
+            sum += g_GeneApCosts[slot_b];
         }
         slot_c = g_BattleTargetRows[entry].slot_02;
         if (slot_c != GAME_NONE) {
-            sum += D_800B4C7C[slot_c];
+            sum += g_GeneApCosts[slot_c];
         }
         clut = 0;
         if (g_Game.members[BATTLE_ACTIVE_MEMBER->slot].chr.ap < (sum & BYTE_MASK)) {
@@ -370,7 +370,7 @@ MATCH static void Battle_DrawGeneList(void) {
             Battle_DrawAbilityIcon((g_UIPanelCurrent->pos.vx + 0x10), (g_UIPanelCurrent->pos.vy + (line_y + 0x18)), slot_a & 0x1F);
             line_y += 0x2D;
             UI_TextDrawString((g_UIPanelCurrent->pos.vx + 16), (g_UIPanelCurrent->pos.vy + line_y), clut, TEXT_LENGTH_MAX,
-                              UI_MessageGetText(D_800B4C90[g_BattleTargetRows[(s16)g_UIPanelCurrent->u.battle.row_base + line].gate_03 & 0x1F]));
+                              UI_MessageGetText(g_DragonFormMessageIds[g_BattleTargetRows[(s16)g_UIPanelCurrent->u.battle.row_base + line].gate_03 & 0x1F]));
             TEXT_Format(g_UITextFormatBuffer, D_80096A2C, sum & BYTE_MASK);
             UI_TextDrawGlyphString((g_UIPanelCurrent->pos.vx + 88), (g_UIPanelCurrent->pos.vy + line_y), clut, g_UITextFormatBuffer);
         }
@@ -497,13 +497,13 @@ MATCH static void Battle_DrawCommandList(void) {
         slot_a = D_80145518[entry].gate_03;
         if (slot_a != GAME_NONE) {
             slot_b = D_80145518[entry].slot_01;
-            sum    = D_800B4C7C[D_80145518[entry].slot_00];
+            sum    = g_GeneApCosts[D_80145518[entry].slot_00];
             if (slot_b != GAME_NONE) {
-                sum += D_800B4C7C[slot_b];
+                sum += g_GeneApCosts[slot_b];
             }
             slot_c = D_80145518[entry].slot_02;
             if (slot_c != GAME_NONE) {
-                sum += D_800B4C7C[slot_c];
+                sum += g_GeneApCosts[slot_c];
             }
             line_y = line << 5;
             clut   = 0;
@@ -513,7 +513,7 @@ MATCH static void Battle_DrawCommandList(void) {
             Battle_DrawAbilityIcon((g_UIPanelCurrent->pos.vx + 0x10), (g_UIPanelCurrent->pos.vy + (line_y + 0x18)), slot_a & 0x1F);
             line_y += 0x2D;
             UI_TextDrawString((g_UIPanelCurrent->pos.vx + 16), (g_UIPanelCurrent->pos.vy + line_y), clut, TEXT_LENGTH_MAX,
-                              UI_MessageGetText(((u8*)&D_800B4C90)[D_80145518[(s16)g_UIPanelCurrent->u.battle.row_base + line].gate_03 & 0x1F]));
+                              UI_MessageGetText(((u8*)&g_DragonFormMessageIds)[D_80145518[(s16)g_UIPanelCurrent->u.battle.row_base + line].gate_03 & 0x1F]));
             TEXT_Format(g_UITextFormatBuffer, D_80096A2C, sum & BYTE_MASK);
             UI_TextDrawGlyphString((g_UIPanelCurrent->pos.vx + 88), (g_UIPanelCurrent->pos.vy + line_y), clut, g_UITextFormatBuffer);
         }

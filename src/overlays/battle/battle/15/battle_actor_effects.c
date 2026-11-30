@@ -29,7 +29,7 @@ MATCH static void Battle_ChoicePanelOpen(void) {
 }
 
 /* func_800A83F8 */
-MATCH static void Battle_UpdateMemberActEffect(void) {
+MATCH void Battle_UpdateMemberActEffect(void) {
     Callback handlers[2] = {Battle_EffectActivateMember, Battle_EffectWaitPending};
 
     handlers[SELF(Actor)->header.mode]();
