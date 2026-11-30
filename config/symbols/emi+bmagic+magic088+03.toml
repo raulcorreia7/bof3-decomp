@@ -14,7 +14,7 @@ Effect_Pause = { addr = 0x801EF070, type = "func", source = "Advances header.mod
 BMagic_MolassesLighten = { addr = 0x801EF0A8, type = "func", source = "Molasses effect routine: lighten. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MolassesApply = { addr = 0x801EF1AC, type = "func", source = "Molasses effect routine: apply. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EF300, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic088 (Molasses, Tarbaby, Slow…)." }
-BMagic_MolassesActionVariant = { addr = 0x801EF34C, type = "func", source = "Maps the queued action (Weaken, Molasses and the other abilities of the module) to the effect variant in magic088." }
+BMagic_MolassesActionIndex = { addr = 0x801EF34C, type = "func", source = "Maps the queued action (Weaken, Molasses and the other abilities of the module) to the effect index in magic088." }
 Effect_SetActorMatrix = { addr = 0x801EF430, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic088 (Molasses, Tarbaby, Slow…)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF4E0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic088." }
 BMagic_MolassesFanRun = { addr = 0x801EF524, type = "func", source = "Runs the fan's step handler and draws it if the effect is alive in magic088 (Molasses)." }
