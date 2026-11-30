@@ -320,7 +320,7 @@ MATCH static void Area_DeisBurstRise(void) {
         SELF(Actor)->pos.x.fixed = SELF(Actor)->angle.x;
         SELF(Actor)->pos.y.fixed = SELF(Actor)->angle.y;
         SELF(Actor)->pos.z.fixed = SELF(Actor)->angle.z;
-        spin                     = MEM_PTR(SpinEffect, AREA_WORK + 0xC0);
+        spin                     = AREA_BURST_WORK->spins;
         i                        = 0;
         do {
             Area_InitSpin(spin);

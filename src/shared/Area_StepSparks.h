@@ -7,7 +7,7 @@ MATCH u8 Area_StepSparks(void) {
     bool       alive;
 
     alive = false;
-    spark = AREA_WORK_SPARKS;
+    spark = AREA_SPARKS;
     i     = 0;
     do {
         if (spark->active != 0) {

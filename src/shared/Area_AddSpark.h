@@ -8,7 +8,7 @@ MATCH void Area_AddSpark(void) {
     u16        angle;
     u8         i;
 
-    spark = AREA_WORK_SPARKS;
+    spark = AREA_SPARKS;
     for (i = 0; i < AREA_SPARK_COUNT; spark++, i++) {
         if (spark->active != 0) {
             continue;

@@ -75,10 +75,7 @@ ASSERT_SIZE(SpriteSpark, 0x18);
 ASSERT_OFFSET(SparkEmitter, timer, 0x03);
 ASSERT_OFFSET(SpriteSpark, z_delta, 0x14);
 
-/* The work-memory tables of the spark family, each defined once here: the area images that keep one use these. */
-#define AREA_WORK_SPARKS        MEM_PTR(AreaSpark, AREA_WORK)   /* AREA_SPARK_COUNT rows */
-#define AREA_WORK_SPRITE_SPARKS MEM_PTR(SpriteSpark, AREA_WORK) /* SPRITE_SPARK_COUNT rows */
-#define g_SparkEmitters         MEM_PTR(SparkEmitter, AREA_WORK + SPRITE_SPARK_COUNT * sizeof(SpriteSpark))
+#define g_SparkEmitters MEM_PTR(SparkEmitter, AREA_WORK + SPRITE_SPARK_COUNT * sizeof(SpriteSpark))
 
 /* The spin-effect work record the overlay's sprite pass draws. */
 typedef struct SpinEffect {
@@ -101,6 +98,32 @@ ASSERT_OFFSET(SpinEffect, spin_angle, 0x24);
 ASSERT_OFFSET(SpinEffect, scale, 0x28);
 ASSERT_OFFSET(SpinEffect, fade, 0x2A);
 ASSERT_SIZE(SpinEffect, 0x2C);
+
+/* The area work memory (AREA_WORK) is scratch every area program, scenario and some engine tasks share: a task lays the
+ * table it needs from offset 0 and clears it when it starts, so no two of these layouts are live together. Each
+ * accessor below names the table for the effect that uses it; counts that differ per user stay with the user. */
+#define AREA_WORK_AS(Type) MEM_PTR(Type, AREA_WORK)
+
+/* The burst effect: the glow discs the shared spawn-slot code claims and updates, then the spin triangles (the users run
+ * 16 or 32 of them). */
+typedef struct AreaBurstWork {
+    AreaSpawnSlot spawn_slots[AREA_SPAWN_SLOT_COUNT]; /* 0x00, 8 slots of 0x18, ends at 0xC0 */
+    SpinEffect    spins[32];                          /* 0xC0 */
+} AreaBurstWork;
+
+ASSERT_OFFSET(AreaBurstWork, spins, 0xC0);
+
+typedef union AreaWork {
+    AreaBurstWork burst;
+    AreaSpark     sparks[AREA_SPARK_COUNT];
+    SpriteSpark   sprite_sparks[SPRITE_SPARK_COUNT];
+    FallingSpark  falling_sparks[16]; /* the users run 16 (area098) or 8 (scena07, scena08) */
+} AreaWork;
+
+#define AREA_BURST_WORK     AREA_WORK_AS(AreaBurstWork)
+#define AREA_SPARKS         (AREA_WORK_AS(AreaWork)->sparks)
+#define AREA_SPRITE_SPARKS  (AREA_WORK_AS(AreaWork)->sprite_sparks)
+#define AREA_FALLING_SPARKS (AREA_WORK_AS(AreaWork)->falling_sparks)
 
 /* One point of a trail: a world position and where it lands on the screen. */
 typedef struct TrailPoint {

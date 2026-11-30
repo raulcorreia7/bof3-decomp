@@ -279,9 +279,9 @@ MATCH static void Scene_Scenario15SparksClear(void) {
     u8* row;
     u8* tail;
 
-    row   = &AREA_WORK_SPRITE_SPARKS->active;
+    row   = &AREA_SPRITE_SPARKS->active;
     index = 0;
-    tail  = &AREA_WORK_SPRITE_SPARKS->life;
+    tail  = &AREA_SPRITE_SPARKS->life;
     do {
         *row     = 0;
         tail[-1] = 0;
@@ -353,7 +353,7 @@ MATCH static s32 Scene_Scenario15SparksStep(void) {
 
     active = 0;
     Camera_SetMatrix(&camera);
-    spark = AREA_WORK_SPRITE_SPARKS;
+    spark = AREA_SPRITE_SPARKS;
     i     = 0;
     do {
         if (spark->active != 0) {

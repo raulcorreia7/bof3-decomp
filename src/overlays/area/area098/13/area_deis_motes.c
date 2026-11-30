@@ -14,7 +14,7 @@ MATCH void Area_DeisClearMotes(void) {
     u8* p;
     u8  i;
 
-    p = MEM_PTR(u8, AREA_WORK);
+    p = (u8*)AREA_FALLING_SPARKS;
     i = 0;
     do {
         p[0] = 0;
@@ -50,7 +50,7 @@ MATCH s32 Area_DeisStepMotes(void) {
     live = 0;
     GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Camera_SetMatrix(buffer);
-    slot = MEM_PTR(FallingSpark, AREA_WORK);
+    slot = AREA_FALLING_SPARKS;
     for (i = 0; i < 16; i += 1, slot++) {
         if (slot->header.active != 0) {
             D_801F5FBC[slot->header.type](slot);

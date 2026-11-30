@@ -678,7 +678,7 @@ MATCH static void Scene_SparkPoolClear(void) {
     s32           index;
     FallingSpark* spark;
 
-    spark = (FallingSpark*)AREA_WORK;
+    spark = AREA_FALLING_SPARKS;
     index = 0;
     do {
         spark->header.active = 0;
@@ -692,7 +692,7 @@ MATCH static FallingSpark* Scene_SparkFindFree(void) {
     FallingSpark* spark;
     u8            i;
 
-    spark = (FallingSpark*)AREA_WORK;
+    spark = AREA_FALLING_SPARKS;
     for (i = 0; i < SCENA08_SPARK_COUNT; i++) {
         if (spark->header.active == 0) {
             return spark;
@@ -714,7 +714,7 @@ MATCH static u8 Scene_SparksRun(void) {
     live = 0;
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Camera_SetMatrix(buffer);
-    spark = (FallingSpark*)AREA_WORK;
+    spark = AREA_FALLING_SPARKS;
     for (i = 0; i < SCENA08_SPARK_COUNT; i += 1, spark += 1) {
         if (spark->header.active != 0) {
             D_801FE8FC[spark->header.type](spark);

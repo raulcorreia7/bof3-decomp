@@ -146,7 +146,7 @@ MATCH static void Area_TeepoRingWaitCue(void) {
     Area_TeepoDrawRing(&SELF(Actor)->pos.x, (s16)SELF(Actor)->screen_x, 7);
     if (*g_ScriptVars == 0xA) {
         Area_ClearWorkColumn();
-        value = 0x800E48C0;
+        value = (s32)AREA_BURST_WORK->spins;
         PushMatrix();
         i = 0;
         do {
@@ -176,7 +176,7 @@ MATCH static void Area_TeepoRingBurst(void) {
     if (SELF(Actor)->tint.steps.delta.r < 64) {
         SELF(Actor)->tint.steps.delta.r++;
     }
-    spin = MEM_PTR(SpinEffect, AREA_WORK + 0xC0);
+    spin = AREA_BURST_WORK->spins;
     for (i = 0; i < 32; i++) {
         spin->fade = (s8)SELF(Actor)->tint.bytes.rgb.r >> 1;
         spin++;
@@ -425,9 +425,9 @@ MATCH static void Area_TeepoDrawDebris(void) {
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
     Camera_SetMatrix(&matrix);
-    spin  = 0x800E48C0;
+    spin  = (s32)AREA_BURST_WORK->spins;
     i     = 0;
-    angle = 0x800E48E4;
+    angle = (s32)&AREA_BURST_WORK->spins[0].spin_angle;
     do {
         Area_TeepoDrawDebrisPiece(spin);
         spin += 0x2C;
