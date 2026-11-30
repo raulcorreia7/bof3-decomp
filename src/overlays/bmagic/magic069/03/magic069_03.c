@@ -1,5 +1,5 @@
+/* magic069: one source file; the bytes show no boundary inside this image. */
 #include "magic069_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -59,6 +59,7 @@ MATCH void BMagic_InfluenceInit(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEE90 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* Runs the right ring step that header.step selects and draws its ring and fans, and from step 3 a cross. */

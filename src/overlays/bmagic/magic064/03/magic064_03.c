@@ -1,10 +1,11 @@
+/* magic064: one source file; the bytes show no boundary inside this image. */
 #include "magic064_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* func_801EEC7C */
+
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 MATCH void func_801EECDC(void) {

@@ -1,5 +1,5 @@
+/* magic045: one source file; the bytes show no boundary inside this image. */
 #include "magic045_00.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -50,6 +50,7 @@ MATCH void BMagic_BoneDartStart(void) {
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
 /* func_801EEEA4 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEEE8 */

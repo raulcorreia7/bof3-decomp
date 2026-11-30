@@ -8,6 +8,6 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, D_801EEC00]
-      - [0x50, c, BMagic_Effect]
+      - [0x50, c, magic057_03]
   - [0xEDC, bin, g_BMagicBoneDanceShakeFrames]
   - [0xEDF]

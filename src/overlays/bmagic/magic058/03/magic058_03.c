@@ -1,5 +1,5 @@
+/* magic058: one source file; the bytes show no boundary inside this image. */
 #include "magic058_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -61,6 +61,7 @@ MATCH void BMagic_SanctuaryEnd(void) {
 }
 
 /* func_801EEF30 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EEF74(void) {
@@ -292,7 +293,9 @@ MATCH s32 func_801EFDD4(void* battler) {
 }
 
 /* func_801EFE38 */
+
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
 /* func_801EFE9C */
+
 #include "overlays/bmagic/shared/Actor_Clear.h"

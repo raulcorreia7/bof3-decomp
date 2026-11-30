@@ -1,5 +1,5 @@
+/* magic065: one source file; the bytes show no boundary inside this image. */
 #include "magic065_00.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -126,6 +126,7 @@ MATCH void BMagic_PilferEndWhenIdle(void) {
 }
 
 /* func_801EF20C */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF250 */

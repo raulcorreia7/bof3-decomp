@@ -1,5 +1,5 @@
+/* magic054: one source file; the bytes show no boundary inside this image. */
 #include "magic054_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -92,6 +92,7 @@ MATCH void BMagic_HowlingStart(void) {
 #include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.h"
 
 /* func_801EF158 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF19C */

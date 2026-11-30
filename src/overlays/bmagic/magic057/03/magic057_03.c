@@ -1,10 +1,11 @@
+/* magic057: one source file; the bytes show no boundary inside this image. */
 #include "magic057_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* func_801EEC50 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* Places the task at the active battler, copies palette 26 and advances the task mode. */

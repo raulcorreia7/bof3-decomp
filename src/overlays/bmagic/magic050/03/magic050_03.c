@@ -1,10 +1,11 @@
+/* magic050: one source file; the bytes show no boundary inside this image. */
 #include "magic050_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* func_801EEC10 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* func_801EEC70 */
@@ -75,6 +76,7 @@ MATCH void BMagic_PollenSounds(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEF08 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEF4C */
