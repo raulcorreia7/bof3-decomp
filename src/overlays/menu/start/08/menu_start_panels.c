@@ -368,13 +368,16 @@ MATCH void UI_PanelSlideRight_801E9BAC(void) {
 
 /* File-local declarations. */
 
+#define ICON_TASK   ((MenuPanelTask*)g_UIPanelCurrent)
+#define ICON_CURSOR (*(s16*)&ICON_TASK->u.message.id)
+
 MATCH void Menu_MessagePanel(void) {
-    g_MenuStartMessageStepRoutines[g_UIPanelCurrent->state]();
-    Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
-    if (*(s16*)&g_UIPanelCurrent->u.message.id != 0) {
-        WinDrawCueText((g_UIPanelCurrent->pos.vx + 7), (g_UIPanelCurrent->pos.vy + 3), (u16) * (s16*)&g_UIPanelCurrent->u.message.id);
-        if (*(s16*)&g_UIPanelCurrent->u.message.id == 0x1A || *(s16*)&g_UIPanelCurrent->u.message.id == 0x31) {
-            WinDrawCueText((g_UIPanelCurrent->pos.vx + 7), (g_UIPanelCurrent->pos.vy + 3), 0xF);
+    g_MenuStartMessageStepRoutines[ICON_TASK->state]();
+    Menu_DrawHeaderBar((u16)ICON_TASK->pos.vx, (u16)ICON_TASK->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    if (ICON_CURSOR != 0) {
+        WinDrawCueText((ICON_TASK->pos.vx + 7), (ICON_TASK->pos.vy + 3), (u16)ICON_CURSOR);
+        if (ICON_CURSOR == 0x1A || ICON_CURSOR == 0x31) {
+            WinDrawCueText((ICON_TASK->pos.vx + 7), (ICON_TASK->pos.vy + 3), 0xF);
         }
     }
 }
