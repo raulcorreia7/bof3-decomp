@@ -11,7 +11,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/plchar/shared/PlChar_ProbeFacingCell.h"
 
 /* func_801CF12C */
-MATCH void PlChar_RunStep3(void) {
+MATCH void PlChar_RunGarrRouteMode(void) {
     SYS_DISPATCH_TASK(D_801CFFC0, 2, g_Self);
 }
 

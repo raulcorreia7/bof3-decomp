@@ -56,13 +56,13 @@ MATCH u8 Boss_RunBattleEvent(u32 mode) {
 MATCH void Boss_EndBattle(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks2.h"
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.h"
 
-MATCH u8 Boss_RunBattleEvent2(u32 mode) {
+MATCH u8 Boss_RunBattleEventSet2(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding2(void) {
+MATCH void Boss_ChooseBattleEndingSet2(void) {
     if BATTLE_IS_VICTORY () {
         g_ScenarioState.step = 10;
         Battle_EndVictory();
@@ -71,5 +71,5 @@ MATCH void Boss_ChooseBattleEnding2(void) {
     }
 }
 
-MATCH void Boss_EndBattle2(void) {
+MATCH void Boss_EndBattleSet2(void) {
 }

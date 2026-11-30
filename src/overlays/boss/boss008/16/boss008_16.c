@@ -228,13 +228,13 @@ MATCH void Boss_EndBattle(void) {
     BOSS008_END_BATTLE_FINISH();
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks2.h"
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.h"
 
-MATCH u8 Boss_RunBattleEvent2(u32 mode) {
+MATCH u8 Boss_RunBattleEventSet2(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding2(void) {
+MATCH void Boss_ChooseBattleEndingSet2(void) {
     if BATTLE_IS_VICTORY () {
         g_ScriptVars[0] = 0x20;
         Battle_EndVictory();
@@ -243,19 +243,19 @@ MATCH void Boss_ChooseBattleEnding2(void) {
     }
 }
 
-MATCH void Boss_EndBattle2(void) {
+MATCH void Boss_EndBattleSet2(void) {
     BOSS008_END_BATTLE_BEGIN(1);
     SELF(PartyMember)->unk_2A = 1;
     BOSS008_END_BATTLE_FINISH();
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks3.h"
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet3.h"
 
-MATCH u8 Boss_RunBattleEvent3(u32 mode) {
+MATCH u8 Boss_RunBattleEventSet3(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding3(void) {
+MATCH void Boss_ChooseBattleEndingSet3(void) {
     if BATTLE_IS_VICTORY () {
         g_ScriptVars[0] = 0x30;
         Battle_EndVictory();
@@ -264,23 +264,24 @@ MATCH void Boss_ChooseBattleEnding3(void) {
     }
 }
 
-MATCH void Boss_EndBattle3(void) {
+MATCH void Boss_EndBattleSet3(void) {
     BOSS008_END_BATTLE_BEGIN(2);
     SELF(PartyMember)->unk_2A = 1;
     BOSS008_END_BATTLE_FINISH();
 }
 
-MATCH void func_800C2280(void) {
-    g_Battle.choose_ending_hook = Boss_ChooseBattleEnding4;
-    g_Battle.end_hook           = Boss_EndBattle4;
-    g_Battle.boss_event_hook    = Boss_RunBattleEvent4;
+/* func_800C2280 */
+MATCH void Boss_InstallBattleHooksSet4(void) {
+    g_Battle.choose_ending_hook = Boss_ChooseBattleEndingSet4;
+    g_Battle.end_hook           = Boss_EndBattleSet4;
+    g_Battle.boss_event_hook    = Boss_RunBattleEventSet4;
 }
 
-MATCH u8 Boss_RunBattleEvent4(u32 mode) {
+MATCH u8 Boss_RunBattleEventSet4(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding4(void) {
+MATCH void Boss_ChooseBattleEndingSet4(void) {
     if BATTLE_IS_VICTORY () {
         g_ScriptVars[0] = 0x44;
         Battle_EndVictory();
@@ -289,7 +290,7 @@ MATCH void Boss_ChooseBattleEnding4(void) {
     }
 }
 
-MATCH void Boss_EndBattle4(void) {
+MATCH void Boss_EndBattleSet4(void) {
     BOSS008_END_BATTLE_BEGIN(3);
     BOSS008_END_BATTLE_FINISH();
 }
