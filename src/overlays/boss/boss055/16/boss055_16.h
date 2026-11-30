@@ -29,17 +29,9 @@ extern Boss055ScriptIds D_800C1858;
 extern u8               D_800C34F0[];
 extern u16              D_800C34FC[];
 extern u8               D_800C352C[];
-/* D_800C356C */
-extern Callback         g_BossModeHandlers[];
-/* D_800C359C */
-extern Callback         g_BossStepHandlers[];
-/* D_800C35A4 */
-extern Callback         g_BossStep2Handlers[];
 extern Callback         D_800C35AC[];
 extern Callback         D_800C35B4[];
 extern Callback         D_800C35CC[];
-/* D_800C35EC */
-extern Callback         g_BossEnemyScriptModeHandlers[];
 extern Callback         D_800C35F8[];
 /* D_801EB630 */
 

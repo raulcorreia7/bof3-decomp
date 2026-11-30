@@ -14,18 +14,8 @@ extern u8          D_800C25FC;
 extern u16         D_800C2608;
 extern u16         D_800C2610;
 extern u16         D_800C2618[];
-/* D_800C2620 */
-extern Callback    g_BossModeHandlers[];
 extern Callback    D_800C2650[];
 extern Callback    D_800C265C[];
-/* D_800C268C */
-extern Callback    g_BossEnemyScriptModeHandlers[];
-/* D_800C2698 */
-extern Callback    g_BossModeEnemy2Handlers[];
-/* D_800C26C8 */
-extern Callback    g_BossEnemy2StepHandlers[];
-/* D_800C26D4 */
-extern Callback    g_BossEnemyScriptEnemy2ModeHandlers[];
 extern u8          D_800C26E0;
 extern u8          D_80146322;
 /* The selection-type byte: battle/records.h names the cell as g_Battle.active_battler but declares only the 6375 byte. */

@@ -17,15 +17,7 @@ typedef enum Boss034Flags {
 extern u8       D_800C26B8[];
 extern u16      D_800C26C4[];
 extern Callback D_800C2714[];
-/* D_800C2730 */
-extern Callback g_BossEnemyScriptModeHandlers[];
-/* D_800C273C */
-extern Callback g_BossModeEnemy2Handlers[];
-/* D_800C276C */
-extern Callback g_BossEnemyScriptEnemy2ModeHandlers[];
 extern u8       D_800C2778;
 extern u8       D_80181B14;
-extern Callback g_BossModeHandlers[];
-extern Callback g_BossStepHandlers[];
 
 #endif
