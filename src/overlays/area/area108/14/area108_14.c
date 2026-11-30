@@ -142,19 +142,19 @@ MATCH void Area_ZombieDragonSplitModel(void) {
     s32               count;
     s32               n;
     u16*              p;
-    AreaVertex*       dst;
+    AreaVertex*       dest;
     AreaTransform*    state;
     const AreaVertex* in;
 
-    dst   = (AreaVertex*)AREA108_VERTEX_DST;
+    dest  = (AreaVertex*)AREA108_VERTEX_DEST;
     state = AREA108_STATE_BASE;
     count = 0;
     in    = (const AreaVertex*)g_PartyActors[1].script;
     do {
-        *dst          = *in;
-        state->base_x = ((dst->points[0].x + dst->points[1].x + dst->points[2].x + dst->points[3].x) >> 2);
-        state->base_y = ((dst->points[0].y + dst->points[1].y + dst->points[2].y + dst->points[3].y) >> 2);
-        state->base_z = ((dst->points[0].z + dst->points[1].z + dst->points[2].z + dst->points[3].z) >> 2);
+        *dest         = *in;
+        state->base_x = ((dest->points[0].x + dest->points[1].x + dest->points[2].x + dest->points[3].x) >> 2);
+        state->base_y = ((dest->points[0].y + dest->points[1].y + dest->points[2].y + dest->points[3].y) >> 2);
+        state->base_z = ((dest->points[0].z + dest->points[1].z + dest->points[2].z + dest->points[3].z) >> 2);
         args[0]       = (s16)state->base_x;
         args[1]       = (s16)state->base_y;
         args[2]       = (s16)state->base_z;
@@ -165,7 +165,7 @@ MATCH void Area_ZombieDragonSplitModel(void) {
         state->normal.word[0] = ((s32)(state->normal.word[0] << 16) >> 23);
         state->normal.word[1] = ((state->normal.word[1] << 16) >> 23);
         state->normal.word[2] = ((state->normal.word[2] << 16) >> 23);
-        p                     = (u16*)&dst->points[0].x;
+        p                     = (u16*)&dest->points[0].x;
         n                     = 0;
         do {
             *p = *p - state->base_x;
@@ -177,7 +177,7 @@ MATCH void Area_ZombieDragonSplitModel(void) {
             n++;
         } while ((n & BYTE_MASK) < 4u);
         state++;
-        dst++;
+        dest++;
         in++;
         count += 1;
     } while (((count & BYTE_MASK)) < 55u);
@@ -185,7 +185,7 @@ MATCH void Area_ZombieDragonSplitModel(void) {
 
 /* func_801F34B8 */
 MATCH void Area_ZombieDragonStepPieces(void) {
-    u8*            dst;
+    u8*            dest;
     AreaTransform* state;
     u16*           base;
     u16            phase;
@@ -200,7 +200,7 @@ MATCH void Area_ZombieDragonStepPieces(void) {
     volatile u16*  work;
 
     src   = g_PartyActors[1].script;
-    dst   = AREA108_VERTEX_DST;
+    dest  = AREA108_VERTEX_DEST;
     state = AREA108_STATE_BASE;
     count = 0;
     work  = AREA108_STATE_OFFSET;
@@ -216,8 +216,8 @@ MATCH void Area_ZombieDragonStepPieces(void) {
         work[-1]      = t0 + speed;
         base          = (u16*)work;
         *base         = t1 + t2;
-        Area_ZombieDragonTurnPiece(dst, src, state);
-        dst += 0x28;
+        Area_ZombieDragonTurnPiece(dest, src, state);
+        dest += 0x28;
         src += 0x28;
         state++;
         count += 1;
@@ -229,7 +229,7 @@ MATCH void Area_ZombieDragonStepPieces(void) {
 
 /* Projects the four corners of one row through a random rotation around the row's state centre. */
 /* func_801F3588 */
-MATCH void Area_ZombieDragonTurnPiece(u8* dst, u8* src, AreaTransform* state) {
+MATCH void Area_ZombieDragonTurnPiece(u8* dest, u8* src, AreaTransform* state) {
     MATRIX  rot;
     SVECTOR in;
     VECTOR  vtx;
@@ -248,7 +248,7 @@ MATCH void Area_ZombieDragonTurnPiece(u8* dst, u8* src, AreaTransform* state) {
     SetTransMatrix(&rot);
     SetRotMatrix(&rot);
 
-    corner = FIELD_PTR(s16, dst, 2);
+    corner = FIELD_PTR(s16, dest, 2);
     result = FIELD_PTR(s16, src, 2);
     index  = 0;
     do {

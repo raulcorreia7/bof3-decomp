@@ -7,7 +7,7 @@
 MATCH static void BMagic_ChlorineStart(void) {
     BattleEffect* slot;
     PartyMember*  work;
-    u16*          dst;
+    u16*          dest;
     u16*          src;
     u32           index;
     u32           i;
@@ -46,13 +46,13 @@ MATCH static void BMagic_ChlorineStart(void) {
     g_BattleEffects[index & BYTE_MASK].effect_type  = 42;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
     SELF(PartyMember)->param.tick += 1;
-    i   = 1;
-    src = MEM_PTR(u16, AREA_PALETTE_ARENA + 0x3402u);
-    dst = MEM_PTR(u16, AREA_PALETTE_WORK + 0x3402u);
+    i    = 1;
+    src  = MEM_PTR(u16, AREA_PALETTE_ARENA + 0x3402u);
+    dest = MEM_PTR(u16, AREA_PALETTE_WORK + 0x3402u);
     for (; i < 16; i++) {
-        dst[0x20] = src[0x20] | PSX_COLOR_STP_BIT;
+        dest[0x20] = src[0x20] | PSX_COLOR_STP_BIT;
         src++;
-        dst++;
+        dest++;
     }
     *MEM_PTR(u16, AREA_PALETTE_WORK + 0x3440u) = 0;
     g_GfxPalettePending                        = 1;

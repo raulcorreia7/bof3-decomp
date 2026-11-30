@@ -16,7 +16,7 @@ typedef enum Lz77DecoderState {
 
 HAND_ASM s32 LZ77_DecodeStep(void) {
     EMIDecodeContext* ctx;
-    u8*               dst;
+    u8*               dest;
     u8*               src;
     u8*               limit;
     u8*               match;
@@ -24,7 +24,7 @@ HAND_ASM s32 LZ77_DecodeStep(void) {
     u32               len;
 
     ctx   = D_800327A0;
-    dst   = ctx->dst;
+    dest  = ctx->dest;
     src   = ctx->src;
     limit = ctx->limit;
 
@@ -36,9 +36,9 @@ HAND_ASM s32 LZ77_DecodeStep(void) {
         case LZ77_DECODER_LITERAL_TAIL:
             /* Retail copies the remainder from the refilled window without re-checking the limit. */
             /* The remainder of a literal run: the original copies it straight from the refilled window without re-checking the limit. */
-            src = (u8*)SCRATCH_PAD;
-            len = ctx->pending;
-            dst = func_801642F4(dst, src, len);
+            src  = (u8*)SCRATCH_PAD;
+            len  = ctx->pending;
+            dest = func_801642F4(dest, src, len);
             src += len;
             ctx->state = LZ77_DECODER_MAIN;
             goto window_check;
@@ -64,7 +64,7 @@ main_loop:
         len = 0x20 - (ctrl & LZ77_CONTROL_LITERAL_LENGTH_MASK);
         if (len == 16) {
             if (src == limit) {
-                ctx->dst   = dst;
+                ctx->dest  = dest;
                 ctx->state = LZ77_DECODER_LITERAL_LENGTH;
                 return 0;
             }
@@ -75,18 +75,18 @@ main_loop:
 
     if (src == limit) {
         ctx->pending = ctrl;
-        ctx->dst     = dst;
+        ctx->dest    = dest;
         ctx->state   = LZ77_DECODER_MATCH_OFFSET;
         return 0;
     }
 
 match_offset:
-    match = dst - (0x800 - (((ctrl & LZ77_CONTROL_MATCH_DISTANCE_MASK) << 3) | *src++));
+    match = dest - (0x800 - (((ctrl & LZ77_CONTROL_MATCH_DISTANCE_MASK) << 3) | *src++));
     len   = ctrl & LZ77_CONTROL_MATCH_LENGTH_MASK;
     if (len == 15) {
         if (src == limit) {
             ctx->src   = match;
-            ctx->dst   = dst;
+            ctx->dest  = dest;
             ctx->state = LZ77_DECODER_MATCH_LENGTH;
             return 0;
         }
@@ -94,7 +94,7 @@ match_offset:
     }
 
 copy_match:
-    dst = func_801642F4(dst, match, len + 3);
+    dest = func_801642F4(dest, match, len + 3);
     goto window_check;
 
 literal_run:
@@ -102,13 +102,13 @@ literal_run:
         ctx->pending = len - (limit - src);
         len          = (limit - src);
         if (src != limit) {
-            dst = func_801642F4(dst, src, len);
+            dest = func_801642F4(dest, src, len);
         }
-        ctx->dst   = dst;
+        ctx->dest  = dest;
         ctx->state = LZ77_DECODER_LITERAL_TAIL;
         return 0;
     }
-    dst = func_801642F4(dst, src, len);
+    dest = func_801642F4(dest, src, len);
     src += len;
     ctx->state = LZ77_DECODER_MAIN; /* the original clears the state here, mid-loop */
 
@@ -116,7 +116,7 @@ window_check:
     if (src != limit) {
         goto main_loop;
     }
-    ctx->dst   = dst;
+    ctx->dest  = dest;
     ctx->state = LZ77_DECODER_MAIN;
     ctx->src   = (u8*)SCRATCH_PAD;
     return 0;

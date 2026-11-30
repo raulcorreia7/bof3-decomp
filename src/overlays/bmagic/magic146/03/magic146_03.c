@@ -14,7 +14,7 @@ MATCH static void func_801EEC10(void) {
 
 MATCH static void func_801EED18(void) {
     PartyMember* owner;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
     u8           slot;
     u8           index;
@@ -52,11 +52,11 @@ MATCH static void func_801EED18(void) {
             }
         }
     }
-    i   = 1;
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    i    = 1;
+    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (; i < 16; i++) {
-        dst[i + 32] = src[i + 32] | PSX_COLOR_STP_BIT;
+        dest[i + 32] = src[i + 32] | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[32] = 0;
     g_GfxPalettePending                                           = 1;

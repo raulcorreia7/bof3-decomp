@@ -121,20 +121,20 @@ MATCH static void BMagic_DoNothing(void) {
 MATCH static void func_801EF0E0(void) {
     u32    effect_slot;
     Cpy16* src;
-    Cpy16* dst;
+    Cpy16* dest;
     Cpy16* end;
 
     effect_slot = Battle_AllocEffect(1, 58);
-    dst         = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
+    dest        = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
     src         = (Cpy16*)&BATTLE_ACTIVE_PARTY;
     end         = src + 7;
     do {
-        *dst = *src;
+        *dest = *src;
         src += 1;
-        dst += 1;
+        dest += 1;
     } while (src != end);
     /* FAKE: hold tail store before tail. */
-    COPY_TAIL_WORD(dst, src);
+    COPY_TAIL_WORD(dest, src);
     g_BattleEffects[effect_slot & BYTE_MASK].target.party = SELF(PartyMember);
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].header.step  = 0;

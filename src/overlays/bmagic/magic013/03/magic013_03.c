@@ -25,7 +25,7 @@ MATCH void BMagic_SnapTask(void) {
 MATCH static void BMagic_SnapStart(void) {
     PartyMember* actor;
     PartyMember* task;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
     u32          slot;
     u8           i;
@@ -35,10 +35,10 @@ MATCH static void BMagic_SnapStart(void) {
     SELF(PartyMember)->facing = actor->facing;
     task                      = SELF(PartyMember);
     WorldPos_Copy(&task->pos, &actor->pos);
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     do {
-        dst[i]      = src[i];
-        dst[i + 16] = src[i + 16];
+        dest[i]      = src[i];
+        dest[i + 16] = src[i + 16];
         i++;
     } while (i < 16);
     g_GfxPalettePending                = 1;

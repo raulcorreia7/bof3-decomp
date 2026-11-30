@@ -7,7 +7,7 @@ MATCH void Fishing_ShowLocation(void) {
     s16*           pos;
     s16*           at;
     WorldMapPoint* point;
-    u8*            dst;
+    u8*            dest;
     u8*            src;
     u8*            from;
     s32            slot;
@@ -49,7 +49,7 @@ MATCH void Fishing_ShowLocation(void) {
                 }
                 count = 1;
                 slot  = 0;
-                dst   = (u8*)g_TextVariables;
+                dest  = (u8*)g_TextVariables;
                 from  = D_801F531D + index * 5;
             next:
                 id = *from;
@@ -61,17 +61,17 @@ MATCH void Fishing_ShowLocation(void) {
                             src = Item_GetRecord(ITEM_CATEGORY_ITEM, (id + 0x38) & BYTE_MASK);
                         }
                         for (i = 0; i < 12; i++) {
-                            dst[i] = src[i];
+                            dest[i] = src[i];
                         }
                     } else {
                         blank = 0x5C;
                         for (i = 11; i >= 0; i--) {
-                            dst[i] = blank;
+                            dest[i] = blank;
                         }
                     }
                     D_801490E4[slot] = 0;
                     slot += 32;
-                    dst += 0x20;
+                    dest += 0x20;
                     count++;
                     from++;
                     if (count < 5) {

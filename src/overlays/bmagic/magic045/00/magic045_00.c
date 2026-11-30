@@ -11,7 +11,7 @@ MATCH static void BMagic_BoneDartTask(void) {
 /* func_801EEC5C */
 MATCH static void BMagic_BoneDartStart(void) {
     u8   first;
-    u16* dst;
+    u16* dest;
     u16* src;
     u32  slot;
 
@@ -33,9 +33,9 @@ MATCH static void BMagic_BoneDartStart(void) {
         g_BattleEffects[slot].unk_0B                    = first;
         g_BattleEffects[slot].header.mode               = 1;
         g_GfxPalettePending                             = 1;
-        BMAGIC_POINT_AT_PALETTE_ROW(dst, src, first);
+        BMAGIC_POINT_AT_PALETTE_ROW(dest, src, first);
         do {
-            dst[first] = src[first] | PSX_COLOR_STP_BIT;
+            dest[first] = src[first] | PSX_COLOR_STP_BIT;
             first++;
         } while (first < 16);
         g_AreaPaletteCopy->rows[26].colors[0] = g_AreaPaletteArena->rows[26].colors[0];

@@ -14,7 +14,7 @@ MATCH static void BMagic_ThundrStrikeStart(void) {
     PartyMember* task;
     PartyMember* owner;
     PartyMember* parent;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
     u32          slot;
     s32          i;
@@ -46,9 +46,9 @@ MATCH static void BMagic_ThundrStrikeStart(void) {
     SELF(PartyMember)->param.tick++;
     g_BattleEffectBattler->header.flags |= ACTOR_FLAG_HIDDEN;
     g_Battle.flags |= BATTLE_STATE_DAMAGE_APPLIED;
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
-        *dst++ = *src++;
+        *dest++ = *src++;
     }
     g_GfxPalettePending = 1;
 }

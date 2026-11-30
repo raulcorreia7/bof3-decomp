@@ -7,17 +7,17 @@ MATCH static void GFX_PaletteCopyCapped(u32 intensity) {
     u32                 packed;
     const u16*          src;
     s32                 color;
-    u32                 dst_offset;
+    u32                 dest_offset;
     u32                 limit;
     volatile const u16* src_end;
     u32                 scratch;
     u32                 value;
 
     intensity &= BYTE_MASK;
-    limit      = intensity & HALF_MASK;
-    dst_offset = 0u;
-    src        = (const u16*)MEM_PTR(const volatile u16, 0x80033800u);
-    src_end    = MEM_PTR(const volatile u16, 0x80033800u) + 0x10;
+    limit       = intensity & HALF_MASK;
+    dest_offset = 0u;
+    src         = (const u16*)MEM_PTR(const volatile u16, 0x80033800u);
+    src_end     = MEM_PTR(const volatile u16, 0x80033800u) + 0x10;
     do {
         packed          = 0u;
         component_index = 0;
@@ -31,9 +31,9 @@ MATCH static void GFX_PaletteCopyCapped(u32 intensity) {
             merged  = scratch | value;
             packed  = merged;
         }
-        /* The write target is g_GraphicsPaletteDst; the raw base keeps one materialization, which the symbol macro does not reproduce. */
+        /* The write target is g_GraphicsPaletteDest; the raw base keeps one materialization, which the symbol macro does not reproduce. */
         scratch      = AREA_PALETTE_WORK;
-        value        = dst_offset + scratch;
+        value        = dest_offset + scratch;
         *(u16*)value = (u16)packed;
         scratch      = packed & HALF_MASK;
         if (scratch != 0u) {
@@ -41,7 +41,7 @@ MATCH static void GFX_PaletteCopyCapped(u32 intensity) {
             *(u16*)value = (u16)scratch;
         }
         src += 1;
-        dst_offset += 2u;
+        dest_offset += 2u;
     } while ((s32)src < (s32)src_end);
     g_GfxPalettePending = (u8)(g_GfxPalettePending + 1u);
 }

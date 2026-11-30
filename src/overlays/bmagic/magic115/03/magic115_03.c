@@ -9,7 +9,7 @@ MATCH static void BMagic_RemedyStart(void) {
     PartyMember* work;
     u32          slot;
     u8           i;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
 
     actor                              = g_Battle.selected_actor;
@@ -22,9 +22,9 @@ MATCH static void BMagic_RemedyStart(void) {
     g_BattleEffects[slot].target.party = work;
     GFX_PaletteFreeFadeTarget(actor);
     SELF(PartyMember)->timer = GFX_PaletteAllocFade(actor, 0, 0, 0, 1);
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 16; i++) {
-        dst[i] = src[i] | PSX_COLOR_STP_BIT;
+        dest[i] = src[i] | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
     g_GfxPalettePending                                          = 1;

@@ -267,18 +267,18 @@ typedef struct SceneLife {
 
 MATCH static void func_801FC3A0(void) {
     SceneSample* rec;
-    SceneLife*   dst;
+    SceneLife*   dest;
     u8*          src_base;
-    u8*          dst_base;
+    u8*          dest_base;
     s8           i;
 
-    src_base = g_PartyActors[2].script;
-    dst_base = g_PartyActors[0].script;
-    i        = 0;
+    src_base  = g_PartyActors[2].script;
+    dest_base = g_PartyActors[0].script;
+    i         = 0;
     if ((*g_PartyActors[2].range_54.table) > 0) {
         do {
-            rec = (SceneSample*)(i * sizeof(SceneSample) + ((s32)src_base));
-            dst = (SceneLife*)(i * sizeof(SceneLife) + ((s32)dst_base));
+            rec  = (SceneSample*)(i * sizeof(SceneSample) + ((s32)src_base));
+            dest = (SceneLife*)(i * sizeof(SceneLife) + ((s32)dest_base));
 
             g_SceneEffect.accum[i].cell[0] += g_SceneEffect.delta[i].cell[0];
             rec->sample[0] = FIX_INT(g_SceneEffect.accum[i].cell[0]);
@@ -305,18 +305,18 @@ MATCH static void func_801FC3A0(void) {
             g_SceneEffect.accum[i].cell[11] += g_SceneEffect.delta[i].cell[11];
             rec->sample[11] = FIX_INT(g_SceneEffect.accum[i].cell[11]);
 
-            dst->lifetime[0] -= g_SceneEffect.life_delta[i].cell[0];
-            dst->lifetime[1] -= g_SceneEffect.life_delta[i].cell[1];
-            dst->lifetime[2] -= g_SceneEffect.life_delta[i].cell[2];
-            dst->lifetime[3] -= g_SceneEffect.life_delta[i].cell[3];
-            dst->lifetime[4] -= g_SceneEffect.life_delta[i].cell[4];
-            dst->lifetime[5] -= g_SceneEffect.life_delta[i].cell[5];
-            dst->lifetime[6] -= g_SceneEffect.life_delta[i].cell[6];
-            dst->lifetime[7] -= g_SceneEffect.life_delta[i].cell[7];
-            dst->lifetime[8] -= g_SceneEffect.life_delta[i].cell[8];
-            dst->lifetime[9] -= g_SceneEffect.life_delta[i].cell[9];
-            dst->lifetime[10] -= g_SceneEffect.life_delta[i].cell[10];
-            dst->lifetime[11] -= g_SceneEffect.life_delta[i].cell[11];
+            dest->lifetime[0] -= g_SceneEffect.life_delta[i].cell[0];
+            dest->lifetime[1] -= g_SceneEffect.life_delta[i].cell[1];
+            dest->lifetime[2] -= g_SceneEffect.life_delta[i].cell[2];
+            dest->lifetime[3] -= g_SceneEffect.life_delta[i].cell[3];
+            dest->lifetime[4] -= g_SceneEffect.life_delta[i].cell[4];
+            dest->lifetime[5] -= g_SceneEffect.life_delta[i].cell[5];
+            dest->lifetime[6] -= g_SceneEffect.life_delta[i].cell[6];
+            dest->lifetime[7] -= g_SceneEffect.life_delta[i].cell[7];
+            dest->lifetime[8] -= g_SceneEffect.life_delta[i].cell[8];
+            dest->lifetime[9] -= g_SceneEffect.life_delta[i].cell[9];
+            dest->lifetime[10] -= g_SceneEffect.life_delta[i].cell[10];
+            dest->lifetime[11] -= g_SceneEffect.life_delta[i].cell[11];
             i++;
         } while (i < (*g_PartyActors[2].range_54.table));
     }

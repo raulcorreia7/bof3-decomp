@@ -12,7 +12,7 @@ MATCH static void BMagic_RagnarokStart(void) {
     u32          slot;
     s32          i;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
 
     Battle_CenterCamera();
     SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
@@ -31,15 +31,15 @@ MATCH static void BMagic_RagnarokStart(void) {
     SELF(PartyMember)->param.tick += 1;
     SELF(PartyMember)->param.tick += 1;
     /* Copies arena palette rows 26 and 2 into the work copy with STP set, then restores the color 0 of each. */
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {
-        dst[i] = src[i] | PSX_COLOR_STP_BIT;
+        dest[i] = src[i] | PSX_COLOR_STP_BIT;
     }
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     for (i = 0; i < 16; i++) {
-        dst[i] = src[i] | PSX_COLOR_STP_BIT;
+        dest[i] = src[i] | PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending                                          = 1;
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];

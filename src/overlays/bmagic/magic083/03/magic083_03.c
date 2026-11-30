@@ -10,7 +10,7 @@ static s32  BMagic_ShieldVariant(void);
 /* func_801EED04 */
 MATCH static void func_801EED04(void) {
     PartyMember* owner;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
     u8           slot;
     u8           count;
@@ -60,10 +60,10 @@ MATCH static void func_801EED04(void) {
             }
         }
     }
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 16; i++) {
-        dst[i]      = src[i];
-        dst[i + 16] = src[i + 16];
+        dest[i]      = src[i];
+        dest[i + 16] = src[i + 16];
     }
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));

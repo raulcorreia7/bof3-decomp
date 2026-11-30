@@ -166,20 +166,20 @@ MATCH void Area_RunMode(void) {
 /* func_801F2C74 */
 MATCH void Area_WallTrailStart(void) {
     s32  i;
-    s32* dst;
+    s32* dest;
     s16  angle;
 
-    dst = MEM_PTR(s32, AREA_WORK);
-    i   = 0;
+    dest = MEM_PTR(s32, AREA_WORK);
+    i    = 0;
     do {
-        dst[0]          = TO_COORD(2);
-        dst[1]          = TO_COORD(12);
-        dst[2]          = TO_COORD(11);
-        dst[4]          = TO_COORD(2);
-        angle           = (((i & BYTE_MASK) << 12) / 3);
-        ((s16*)dst)[10] = angle;
-        func_801F304C((AreaTrail*)dst);
-        dst += 0x26;
+        dest[0]          = TO_COORD(2);
+        dest[1]          = TO_COORD(12);
+        dest[2]          = TO_COORD(11);
+        dest[4]          = TO_COORD(2);
+        angle            = (((i & BYTE_MASK) << 12) / 3);
+        ((s16*)dest)[10] = angle;
+        func_801F304C((AreaTrail*)dest);
+        dest += 0x26;
         i++;
     } while ((i & BYTE_MASK) < 3u);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));

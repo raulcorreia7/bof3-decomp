@@ -562,14 +562,14 @@ MATCH static void Battle_ApplyEquipment(void) {
     }
     Battle_ApplyFormationStats();
     {
-        u8* dst_base = D_80145F20;
-        u8* src_base = dst_base + 0x20;
+        u8* dest_base = D_80145F20;
+        u8* src_base  = dest_base + 0x20;
 
         i = 0;
         do {
             member_offset = (u8)i * BATTLE_PARTY_STRIDE;
             if (ACTOR_IN_USE(g_Game.members[(u8)i])) {
-                memcpy((u8*)(member_offset + (u32)dst_base), (u8*)(member_offset + (u32)src_base), 0x20);
+                memcpy((u8*)(member_offset + (u32)dest_base), (u8*)(member_offset + (u32)src_base), 0x20);
             }
             i++;
         } while ((u8)i < 3);
@@ -660,14 +660,14 @@ MATCH static bool Battle_Unequip(void) {
     }
     Battle_ApplyFormationStats();
     {
-        u8* dst_base = D_80145F20;
-        u8* src_base = dst_base + 0x20;
+        u8* dest_base = D_80145F20;
+        u8* src_base  = dest_base + 0x20;
 
         i = 0;
         do {
             member_offset = (u8)i * BATTLE_PARTY_STRIDE;
             if (ACTOR_IN_USE(g_Game.members[(u8)i])) {
-                memcpy((u8*)(member_offset + (u32)dst_base), (u8*)(member_offset + (u32)src_base), 0x20);
+                memcpy((u8*)(member_offset + (u32)dest_base), (u8*)(member_offset + (u32)src_base), 0x20);
             }
             i++;
         } while ((u8)i < 3);

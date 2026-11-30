@@ -23,7 +23,7 @@ MATCH static void BMagic_TornadoTask(void) {
 #ifdef NON_MATCHING
 NON_MATCHING void BMagic_TornadoStart(void) {
     u16*         palette_src;
-    u16*         palette_dst;
+    u16*         palette_dest;
     u32          i;
     u8           slot;
     u8           phase;
@@ -77,11 +77,11 @@ NON_MATCHING void BMagic_TornadoStart(void) {
         SELF(PartyMember)->param.tick++;
     }
 
-    i           = 0;
-    palette_dst = GAME_PALETTE_MIRROR_U16 + 0xB00;
-    palette_src = (u16*)GAME_PALETTE_STAGE + 0xB00;
+    i            = 0;
+    palette_dest = GAME_PALETTE_MIRROR_U16 + 0xB00;
+    palette_src  = (u16*)GAME_PALETTE_STAGE + 0xB00;
     for (; i < 16; i++) {
-        *palette_dst++ = *palette_src++ | 0x8000;
+        *palette_dest++ = *palette_src++ | 0x8000;
     }
     g_BattleEffectPalette[0] = D_80036C00[0];
     g_Battle.flags |= 0x200;

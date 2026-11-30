@@ -21,7 +21,7 @@ MATCH static void BMagic_ChillStart(void) {
     u32              slot;
     u32              enemy;
     u16*             src;
-    u16*             dst;
+    u16*             dest;
     u32              i;
 
     SELF(PartyMember)->param.tick = 0;
@@ -38,17 +38,17 @@ MATCH static void BMagic_ChillStart(void) {
     g_BattleEffects[slot].target.party = work;
     SELF(PartyMember)->param.tick += 1;
 
-    i   = 0;
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    i    = 0;
+    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     for (; i < AREA_PALETTE_COLORS; i++) {
-        dst[i] = src[i] | PSX_COLOR_STP_BIT;
+        dest[i] = src[i] | PSX_COLOR_STP_BIT;
     }
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 0x10; i++) {
-        dst[0]    = src[0];
-        dst[0x10] = src[0x10];
-        dst++;
+        dest[0]    = src[0];
+        dest[0x10] = src[0x10];
+        dest++;
         src++;
     }
     g_GfxPalettePending = 1;

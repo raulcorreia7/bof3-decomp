@@ -10,7 +10,7 @@ MATCH static void BMagic_TsunamiStart(void) {
     u32          slot;
     u32          i;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
 
     battler                            = g_BattleEffectBattler;
     task                               = SELF(PartyMember);
@@ -21,15 +21,15 @@ MATCH static void BMagic_TsunamiStart(void) {
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     /* Copies arena palette rows 26 and 2 into the work copy with STP set, then restores row 2's color 0. */
-    for (i = 0, dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors, src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors; i < AREA_PALETTE_COLORS; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+    for (i = 0, dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors, src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors; i < AREA_PALETTE_COLORS; i++) {
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     {
-        u16* row_dst;
+        u16* row_dest;
         u16* row_src;
 
-        for (i = 0, row_dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors, row_src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors; i < 16; i++) {
-            *row_dst++ = *row_src++ | PSX_COLOR_STP_BIT;
+        for (i = 0, row_dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors, row_src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors; i < 16; i++) {
+            *row_dest++ = *row_src++ | PSX_COLOR_STP_BIT;
         }
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors[0];

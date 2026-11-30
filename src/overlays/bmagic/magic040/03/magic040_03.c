@@ -14,7 +14,7 @@ MATCH static void BMagic_EnlightenStart(void) {
     PartyMember* work;
     PartyMember* task;
     PartyMember* owner;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
     u8           slot;
     u8           i;
@@ -35,10 +35,10 @@ MATCH static void BMagic_EnlightenStart(void) {
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = owner;
     SELF(PartyMember)->param.tick++;
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     do {
-        dst[i]      = src[i];
-        dst[i + 16] = src[i + 16];
+        dest[i]      = src[i];
+        dest[i + 16] = src[i + 16];
         i++;
     } while (i < 16);
     g_GfxPalettePending = 1;

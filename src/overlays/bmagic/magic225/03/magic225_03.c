@@ -15,9 +15,9 @@ MATCH void BMagic_TemptationUpdate(void) {
 
 /* func_801EED28 */
 MATCH static void BMagic_TemptationInit(void) {
-    u16*         dst;
+    u16*         dest;
     u16*         src;
-    u16*         row_dst;
+    u16*         row_dest;
     u16*         row_src;
     u16          i;
     u32          slot;
@@ -33,14 +33,14 @@ MATCH static void BMagic_TemptationInit(void) {
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = work;
     SELF(PartyMember)->param.tick += 1;
-    i       = 0;
-    row_dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    row_src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    dst     = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src     = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    i        = 0;
+    row_dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    row_src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    dest     = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src      = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (; i < AREA_PALETTE_COLORS; i++) {
-        row_dst[i] = row_src[i];
-        dst[i]     = src[i];
+        row_dest[i] = row_src[i];
+        dest[i]     = src[i];
     }
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));

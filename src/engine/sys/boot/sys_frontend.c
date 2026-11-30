@@ -3,7 +3,7 @@
 
 /* Prepares the frontend: clears the game state, reloads the palette stage, publishes the area bank pointers, streams FIRST.EMI and registers the GAME.EMI starter. */
 MATCH void SYS_StartFrontend(void) {
-    u16*       dst;
+    u16*       dest;
     const u16* src;
     u16        word;
     u32        i;
@@ -25,7 +25,7 @@ MATCH void SYS_StartFrontend(void) {
         *clear++ = 0;
     }
     i                         = 0;
-    dst                       = g_InputMasks;
+    dest                      = g_InputMasks;
     src                       = s_DefaultInputMasks;
     g_EmiLoadedCharacterIndex = 0xFF;
     g_Game.flags              = 0;
@@ -40,8 +40,8 @@ MATCH void SYS_StartFrontend(void) {
     for (; i < 9U; i++) {
         word = *src;
         src += 1;
-        *dst = word;
-        dst += 1;
+        *dest = word;
+        dest += 1;
     }
     UI_PanelResetTasks();
     GFX_PaletteResetFades();

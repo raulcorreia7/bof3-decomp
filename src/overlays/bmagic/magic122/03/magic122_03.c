@@ -15,11 +15,11 @@ MATCH static void BMagic_FlameBreathStart(void) {
     PartyMember* battler;
     PartyMember* task;
     PartyMember* owner;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
-    u16*         dst2;
+    u16*         dest2;
     u16*         src2;
-    u16*         dst3;
+    u16*         dest3;
     u16*         src3;
     u32          slot;
     u32          i;
@@ -34,25 +34,25 @@ MATCH static void BMagic_FlameBreathStart(void) {
     g_BattleEffects[slot].arg.unk_09   = 4;
     g_BattleEffects[slot].target.party = owner;
     i                                  = 1;
-    dst                                = &g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
+    dest                               = &g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
     src                                = &g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
     for (; i < 16; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
-    i    = 1;
-    src2 = &g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
-    dst2 = &g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
+    i     = 1;
+    src2  = &g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
+    dest2 = &g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
     for (; i < 16; i++) {
-        dst2[16] = src2[16];
-        dst2++;
+        dest2[16] = src2[16];
+        dest2++;
         src2++;
     }
-    i    = 1;
-    src3 = &g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
-    dst3 = &g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
+    i     = 1;
+    src3  = &g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
+    dest3 = &g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
     for (; i < 16; i++) {
-        dst3[32] = src3[32] | PSX_COLOR_STP_BIT;
-        dst3++;
+        dest3[32] = src3[32] | PSX_COLOR_STP_BIT;
+        dest3++;
         src3++;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0]  = 0;

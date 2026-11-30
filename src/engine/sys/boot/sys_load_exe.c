@@ -32,7 +32,7 @@ MATCH s32 SYS_LoadExe(const char* path) {
     u32*        exe_size;
     CdlFILE     file;
     u32*        src;
-    u32*        dst;
+    u32*        dest;
 
     current_path = path;
     sectors      = 0x80;

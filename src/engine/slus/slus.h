@@ -206,7 +206,7 @@ ASSERT_SIZE(MenuState, 0x10);
 
 /* The spill offsets and the 0x40 extent are retail reads: the decoder stores s0-s7 with `sw s0..s7, 0x20..0x3C($t0)` on the context base. */
 typedef struct EMIDecodeContext {
-    u8* dst;        /* 0x00 decompressed output cursor */
+    u8* dest;       /* 0x00 decompressed output cursor */
     u32 unk_04;     /* 0x04 not referenced by the decoder */
     u8* src;        /* 0x08 input cursor; match source while state is 12 */
     u32 unk_0C;     /* 0x0C cleared by the initialiser, never read */
@@ -1099,7 +1099,7 @@ s8                                func_8015AD00(PanelSortItem* sort_list);
 void                              func_8015B2AC(s16* out, s32* in);
 s32                               func_8015B83C(u8** cursor);
 void                              func_80163698(void);
-u8*                               func_801642F4(u8* dst, const u8* src, u32 count);
+u8*                               func_801642F4(u8* dest, const u8* src, u32 count);
 extern void                       func_80167428(void);
 /* func_8016BA04 */
 void                              SND_QuitSPU(void);

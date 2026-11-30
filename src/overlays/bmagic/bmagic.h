@@ -266,16 +266,16 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
 }
 
 /* A statement macro: the member declares its pointers and index, and the setup order is retail's. */
-#define BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i)                       \
-    (i)   = 0;                                                         \
-    (dst) = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors; \
-    (src) = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors
+#define BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i)                       \
+    (i)    = 0;                                                         \
+    (dest) = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors; \
+    (src)  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors
 
 /* Set the top bit of every halfword of that row in the working palette. */
-#define BMAGIC_BRIGHTEN_PALETTE_ROW(dst, src, i) \
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);    \
-    for (; (i) < AREA_PALETTE_COLORS; (i)++) {   \
-        (dst)[i] = (src)[i] | PSX_COLOR_STP_BIT; \
+#define BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i) \
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);    \
+    for (; (i) < AREA_PALETTE_COLORS; (i)++) {    \
+        (dest)[i] = (src)[i] | PSX_COLOR_STP_BIT; \
     }
 
 /* Swing the area camera pitch by 20 each tick, up on odd timer values and down on even ones; at zero, rest it at -60 degrees, reload the timer with `settle_ticks` and go to the next step. */

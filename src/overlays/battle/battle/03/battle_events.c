@@ -258,11 +258,11 @@ MATCH static void Battle_CopyTextPadded(u8* out, u8* text, s32 width, s32 max_ch
     u32 copy_len;
     u32 max_len;
     u8* text_start;
-    u8* dst;
+    u8* dest;
     u8* src;
     u8  ch;
 
-    dst        = out;
+    dest       = out;
     src        = text;
     used       = 0;
     max_len    = max_chars & BYTE_MASK;
@@ -280,9 +280,9 @@ MATCH static void Battle_CopyTextPadded(u8* out, u8* text, s32 width, s32 max_ch
     pad = (((width & BYTE_MASK) - (used & BYTE_MASK)) / 2) + (used & 0x1);
     if (pad & BYTE_MASK) {
         do {
-            dst += 1;
+            dest += 1;
             pad -= 1;
-            *dst = 0xFF;
+            *dest = 0xFF;
         } while (pad & BYTE_MASK);
     }
     src      = text_start;
@@ -292,15 +292,15 @@ MATCH static void Battle_CopyTextPadded(u8* out, u8* text, s32 width, s32 max_ch
     copy_next:
         ch = *src;
         if (ch != 0) {
-            *dst = ch;
+            *dest = ch;
             src += 1;
             used += 1;
-            dst += 1;
+            dest += 1;
             if ((used & BYTE_MASK) < copy_len) {
                 /* next copied byte */
                 goto copy_next;
             }
         }
     }
-    *dst = 0;
+    *dest = 0;
 }

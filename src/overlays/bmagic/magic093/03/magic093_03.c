@@ -8,7 +8,7 @@ static void BMagic_InfernoFlameSparkDraw(void);
 
 MATCH static void func_801EED04(void) {
     PartyMember* owner;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
     u32          i;
     u32          slot;
@@ -60,9 +60,9 @@ MATCH static void func_801EED04(void) {
         BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
         SELF(PartyMember)->param.tick++;
     }
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));

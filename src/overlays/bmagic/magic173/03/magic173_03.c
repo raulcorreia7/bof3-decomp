@@ -23,7 +23,7 @@ MATCH static void BMagic_IntimidateInit(void) {
     PartyMember* task;
     PartyMember* work;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     task                      = SELF(PartyMember);
@@ -38,9 +38,9 @@ MATCH static void BMagic_IntimidateInit(void) {
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
     }
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
-        *dst++ = *src++;
+        *dest++ = *src++;
     }
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
