@@ -19,28 +19,7 @@ MATCH static void Area_RunMode_801F40AC(void) {
 
 #include "overlays/area/shared/Actor_StartFlying.h"
 
-/* Moves the actor along its flight path. */
-/* func_801F445C */
-MATCH void Actor_Fly(void) {
-    u8* scratch;
-    u8* work;
-
-    scratch = SELF(u8);
-    if (scratch[0x0B] != 0) {
-        if ((scratch[0] & ACTOR_FLAG_OFFSCREEN) != 0) {
-            Actor_Clear();
-            return;
-        }
-    } else if ((scratch[0] & ACTOR_FLAG_OFFSCREEN) == 0) {
-        scratch[0x0B] = 1;
-    }
-
-    work = SELF(u8);
-    *(s32*)(work + 0x34) += *(s32*)(work + 0x0C);
-    *(s32*)(work + 0x38) += *(s32*)(work + 0x10);
-    Script_AnimStepLoop();
-    Area_AddGridActor();
-}
+#include "overlays/area/shared/Actor_Fly.h"
 
 /* func_801F4500 */
 MATCH static void Area_RunMode2(void) {

@@ -2,7 +2,7 @@
 #include "area026_13.h"
 
 static void func_801F2D5C(s32* center, s32 radius);
-static void func_801F2E04(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
+static void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
 
 /* Defined at their addresses after the functions. */
 static const Callback s_SpinEffectModeHandlers[4];
@@ -87,44 +87,12 @@ MATCH static void func_801F2D5C(s32* center, s32 radius) {
     tbl340c = (s32*)D_801F340C;
     do {
         table_index = i & BYTE_MASK;
-        func_801F2E04(center, radius, (table_index << 10), tbl33fc[table_index], tbl340c[table_index]);
+        Area_ZubloRingDrawSegment(center, radius, (table_index << 10), tbl33fc[table_index], tbl340c[table_index]);
         i += 1;
     } while (((i & BYTE_MASK)) < 4u);
 }
 
-MATCH static void func_801F2E04(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y) {
-    s32      point[3];
-    DVECTOR  screen0;
-    DVECTOR  screen1;
-    POLY_F3* packet;
-    s32      i;
-    u8       scratch[0x20]; /* FAKE: unreferenced local pads frame to 0x80. */
-
-    Camera_ProjectPoint(center, &screen0);
-    point[0] = center[0] + FIXED_MUL(radius, rcos(angle));
-    point[1] = center[1] + FIXED_MUL(radius, rsin(angle));
-    point[2] = center[2];
-    Camera_ProjectPoint(point, &screen1);
-
-    i = 0;
-    do {
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 256) & HALF_MASK, NULL);
-        Area_CellAddPrim(center[0] + offset_x, center[1] + offset_y, 0, 0x18);
-        packet = GFX_CURSOR(POLY_F3);
-        SetPolyF3(packet);
-        PSX_SET_SEMI_TRANSPARENT(packet);
-        setXY2(packet, (u16)screen0.vx, (u16)screen0.vy, (u16)screen1.vx, (u16)screen1.vy);
-        angle += 0x100;
-        point[0] = center[0] + FIXED_MUL(radius, rcos(angle));
-        point[1] = center[1] + FIXED_MUL(radius, rsin(angle));
-        i += 1;
-        Camera_ProjectPoint(point, &screen1);
-        packet->x2 = (u16)screen1.vx;
-        packet->y2 = (u16)screen1.vy;
-        PSX_SET_NEUTRAL_RGB(packet);
-        Area_CellAddPrim(center[0] + offset_x, center[1] + offset_y, 0, 0x18);
-    } while (((i & BYTE_MASK)) < 4u);
-}
+#include "overlays/area/shared/Area_ZubloRingDrawSegment.h"
 
 /* func_801F300C */
 MATCH static void Area_AnswerPickMessageScript(void) {
@@ -260,7 +228,7 @@ static const Callback s_SpinEffectModeHandlers[4] = {
     Area_ClearActor_801F2D3C,
 };
 
-/* Per-effect signed deltas passed to func_801F2E04. */
+/* Per-effect signed deltas passed to Area_ZubloRingDrawSegment. */
 static const s32 D_801F33FC[4] = {1, -1, -1, 1};
 static const s32 D_801F340C[4] = {1, 1, -1, -1};
 

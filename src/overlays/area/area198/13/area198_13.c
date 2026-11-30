@@ -204,14 +204,7 @@ MATCH static void func_801F3528(void) {
     }
 }
 
-/* func_801F35A4 */
-MATCH static void Area_PaletteFreeOnChange(void) {
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
-        GFX_PaletteFreeSlotOwner(g_Self);
-    } else {
-        g_ScriptState->cursor = (g_ScriptState->cursor - 2u);
-    }
-}
+#include "overlays/area/shared/Area_PaletteFreeOnChange.h"
 
 MATCH static void func_801F3600(void) {
     /* FAKE: the best unpinned form differs in two instructions; retail reserves eight more frame bytes. */

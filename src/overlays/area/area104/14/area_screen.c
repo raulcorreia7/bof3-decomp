@@ -52,19 +52,7 @@ MATCH static void Area_RunStep(void) {
 
 #include "overlays/area/shared/Area_Update.h"
 
-/* func_801F36CC */
-MATCH static void Area_SlideHUDBannerLeft(void) {
-    SELF(Actor)->screen_x -= 0x10;
-    if ((s16)SELF(Actor)->screen_x < -0x2F) {
-        SELF(Actor)->header.step = 0;
-    }
-
-    if (D_801454F2 != 2) {
-        SELF(Actor)->header.step = 1;
-    }
-
-    Area_DrawHUD(16, SELF(Actor)->screen_x);
-}
+#include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* func_801F3750 */
 MATCH static void Area_RunSubStep(void) {
