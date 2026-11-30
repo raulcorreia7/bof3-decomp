@@ -33,7 +33,7 @@ extern Callback g_AreaDeisBurstHandlers[];
 extern Callback g_AreaDeisMoteHandlers[];
 extern void (*D_801F5FBC[])(void* slot);
 
-/* One of the slots at AREA_WORK, 0x38 bytes each: a streak drawn between two points. */
+/* One 0x38-byte slot of Area098Work.rays: a streak drawn between two points. */
 typedef struct AreaStreakSlot {
     u8     active;     /* 0x00 - 0 marks a free slot */
     u8     type;       /* 0x01 */
@@ -52,8 +52,35 @@ ASSERT_SIZE(AreaStreakSlot, 0x38);
 extern u8 D_801F6510;
 extern u8 D_801F6514;
 
-/* The trail points at AREA_WORK + 0x2000. */
-#define AREA_TRAIL_DOTS MEM_PTR(TrailDot, AREA_WORK + 0x2000u)
+/* The dissolve effect's tables: the captured image (at most 64 x 64 pixels) and the dot of each lit pixel. */
+typedef struct AreaDeisDissolveWork {
+    u16      pixels[64 * 64]; /* 0x0000 */
+    TrailDot dots[64 * 64];   /* 0x2000 at most one dot per pixel */
+} AreaDeisDissolveWork;
+
+ASSERT_OFFSET(AreaDeisDissolveWork, dots, 0x2000);
+
+/* The burst effect's spin triangles: 16 of 0x2C bytes. */
+typedef struct AreaDeisBurstWork {
+    u8         pad_00[0xC0];
+    SpinEffect spins[16]; /* 0x0C0 */
+} AreaDeisBurstWork;
+
+ASSERT_OFFSET(AreaDeisBurstWork, spins, 0xC0);
+
+/* The area work memory (AREA_WORK) of this overlay. The four Deis effects (dissolve, ray, burst, mote) are separate tasks that run
+ * one at a time, each clearing its own table from offset 0 when it starts, so they share the bytes. */
+typedef union Area098Work {
+    AreaDeisDissolveWork dissolve;
+    AreaStreakSlot       rays[24]; /* 0x000 24 slots of 0x38 */
+    AreaDeisBurstWork    burst;
+    FallingSpark         motes[16]; /* 0x000 16 motes of 0x1C */
+} Area098Work;
+
+#define AREA098_WORK    MEM_PTR(Area098Work, AREA_WORK)
+
+/* The trail points of the dissolve effect. */
+#define AREA_TRAIL_DOTS (AREA098_WORK->dissolve.dots)
 
 extern u16 D_801F651C;
 
