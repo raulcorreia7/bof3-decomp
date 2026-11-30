@@ -223,29 +223,48 @@ typedef enum AreaLoadFlags {
     AREA_LOAD_FLAG_SHOP            = 1 << 6, /* a travelling shop opens with the area */
 } AreaLoadFlags;
 
+/* The area program record g_AreaLoads[area] points to, in the tail of the area's EMI image; every
+ * pointer is an absolute address into that tail (docs/area-program.md). */
 typedef struct AreaLoad {
-    /* 0x00 */ void*     handler;
-    /* 0x04 */ u8        pad_04[0x04];
-    /* 0x08 */ u8*       field_08;
-    /* 0x0C */ u8*       unk_0C;
-    /* 0x10 */ u8*       scripts;
-    /* 0x14 */ u8        pad_14[0x04];
-    /* 0x18 */ u32*      unk_18;
-    /* 0x1C */ u8        pad_1C[0x16];
+    /* 0x00 */ void*     setup_stream;  /* records run by Area_RunSetupStream when the area loads */
+    /* 0x04 */ u8**      setup_lists;   /* setup chains, indexed by the message id & 0xFFF */
+    /* 0x08 */ u8*       def_rows;      /* 8-byte actor definition rows */
+    /* 0x0C */ u8*       route_points;  /* 6-byte route points: x, y, z as u16 */
+    /* 0x10 */ u8*       scripts;       /* actor script pointers, by ScriptState.script_index */
+    /* 0x14 */ u8**      scripts_14;    /* actor script pointers; no reader, the 0x18 list is a slice of it */
+    /* 0x18 */ u32*      actor_indices; /* by SET_RECORD_INDEX operand and by party slot */
+    /* 0x1C */ u8**      camera_scripts;
+    /* 0x20 */ u8*       exits;       /* 12-byte exit records, last_exit + 1 of them */
+    /* 0x24 */ u8*       exit_lists;  /* 10-byte conditional exit rows, 10 areas */
+    /* 0x28 */ u8*       exit_counts; /* one count per exit list */
+    /* 0x2C */ u8*       unk_2C;      /* 8-byte rows, no reader */
+    /* 0x30 */ u8        last_exit;
+    u8                   pad_31;
     /* 0x32 */ u8        flags;
     u8                   pad_33;
     /* 0x34 */ Callback* steps;
     /* 0x38 */ void*     matrix;
-    /* 0x3C */ void*     unk_3C;
+    /* 0x3C */ void*     area_scripts; /* callbacks of op CALL_AREA_SCRIPT */
     /* 0x40 */ Callback  callback;
 } AreaLoad;
 
-ASSERT_OFFSET(AreaLoad, handler, 0x00);
-ASSERT_OFFSET(AreaLoad, unk_0C, 0x0C);
+ASSERT_OFFSET(AreaLoad, setup_stream, 0x00);
+ASSERT_OFFSET(AreaLoad, setup_lists, 0x04);
+ASSERT_OFFSET(AreaLoad, def_rows, 0x08);
+ASSERT_OFFSET(AreaLoad, route_points, 0x0C);
+ASSERT_OFFSET(AreaLoad, scripts, 0x10);
+ASSERT_OFFSET(AreaLoad, scripts_14, 0x14);
+ASSERT_OFFSET(AreaLoad, actor_indices, 0x18);
+ASSERT_OFFSET(AreaLoad, camera_scripts, 0x1C);
+ASSERT_OFFSET(AreaLoad, exits, 0x20);
+ASSERT_OFFSET(AreaLoad, exit_lists, 0x24);
+ASSERT_OFFSET(AreaLoad, exit_counts, 0x28);
+ASSERT_OFFSET(AreaLoad, unk_2C, 0x2C);
+ASSERT_OFFSET(AreaLoad, last_exit, 0x30);
 ASSERT_OFFSET(AreaLoad, flags, 0x32);
 ASSERT_OFFSET(AreaLoad, steps, 0x34);
 ASSERT_OFFSET(AreaLoad, matrix, 0x38);
-ASSERT_OFFSET(AreaLoad, unk_3C, 0x3C);
+ASSERT_OFFSET(AreaLoad, area_scripts, 0x3C);
 ASSERT_OFFSET(AreaLoad, callback, 0x40);
 ASSERT_SIZE(AreaLoad, GAME_TABLE_ENTRY_SIZE);
 

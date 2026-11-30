@@ -74,7 +74,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     }
 
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];
-    Area_RunSetupStream(entry->handler);
+    Area_RunSetupStream(entry->setup_stream);
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];
     if (entry->callback != 0)
         entry->callback();
