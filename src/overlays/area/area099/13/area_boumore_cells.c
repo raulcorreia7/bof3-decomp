@@ -1,3 +1,4 @@
+/* area099: a second object, set off by its own .rodata. */
 #include "area099_13.h"
 
 /* Advances the actor by its velocity, damps vz by 0x700 and requests script 0x51 when it lands. */
@@ -34,5 +35,23 @@ MATCH void func_801F2FD4(void) {
         task->unk_04 = 0;
     } else {
         g_Game.current->u.field.unk_122 -= 2;
+    }
+}
+
+/* func_801F30A8 */
+MATCH void Area_BoumoreToggleSceneFlag31(void) {
+    SYS_ToggleFlag(g_SceneFlags, 31);
+}
+
+MATCH void func_801F30D0(void) {
+    u8* flags;
+
+    if (g_GameCellType == 1) {
+        flags = D_80144EA0;
+        if (SYS_TestFlag(flags, 28) && !SYS_TestFlag(flags, 29)) {
+            Area_CellSetCode(35, 79, 0x51);
+        } else {
+            Area_CellSetCode(35, 79, 0x50);
+        }
     }
 }

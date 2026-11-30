@@ -1,3 +1,4 @@
+/* area099: a second object, set off by its own .rodata. */
 #define FAKE_DECL_SELF_VOLATILE
 #include "area099_13.h"
 
