@@ -1,0 +1,180 @@
+/* The camp title screen: the random icons, the card scan, the backdrop and the save slot clear. */
+#include "start_08.h"
+
+/* func_801E715C */
+MATCH u8 Menu_RollSum(s32 range_low, s32 range_high, s32 draw_count) {
+    s32 range;
+    s32 sum;
+    u8  count;
+    u8  i;
+
+    sum   = 0;
+    i     = 0;
+    count = draw_count & BYTE_MASK;
+    if (count != 0) {
+        range = ((range_high & BYTE_MASK) - (range_low & BYTE_MASK)) + 1;
+        do {
+            i++;
+            sum += range_low + RANDOM_MOD(range);
+        } while ((i & BYTE_MASK) < count);
+    }
+    return sum;
+}
+
+MATCH void func_801E7210(u32 panel_index) {
+    u8* src;
+    u8* dst;
+    u8  a;
+    u8  b;
+    u8  c;
+
+    panel_index &= BYTE_MASK;
+    src    = &s_PanelIconSelectors[panel_index * 3];
+    dst    = &D_8014866C[panel_index * 5];
+    a      = src[0];
+    b      = src[1];
+    c      = src[2];
+    dst[0] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dst[1] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dst[2] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dst[3] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dst[4] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dst[0] = 0;
+    dst[1] = 0;
+    dst[2] = 0;
+    dst[3] = 0;
+    dst[4] = 0;
+}
+
+/* func_801E7348 */
+MATCH s32 Menu_ScanSaveCards(void) {
+    u8   buffer[2];
+    u8   count;
+    u8   matched;
+    u8   total;
+    u8   i;
+    u32  value;
+    u32  shift;
+    s32  masked;
+    s32  bumped;
+    u32* count_word;
+
+    buffer[1] = 0;
+    buffer[0] = 0;
+    for (g_SaveCardPort = 0; g_SaveCardPort < 2; g_SaveCardPort++) {
+        SAVE_AccessFile(0, 0, 0, 0, 0);
+        if (g_SaveCardStatus == CARD_EVENT_OK || g_SaveCardStatus == CARD_EVENT_NEW) {
+            count   = func_801EFCA8(D_801D0F14, 0x10);
+            matched = 0;
+            total   = 0;
+            /* Each 0x18-byte save row holds a name and its packed count word at 0x14. */
+            for (i = 0; i < count; i++) {
+                if (strncmp((char*)(g_SaveCardDirectory + i * 0x18), g_SaveFileNameFormat, 0x10) == 0) {
+                    matched += 1;
+                }
+                count_word = (u32*)((u8*)&D_8018E9A4 + i * 0x18);
+                value      = *count_word;
+                shift      = value >> 13;
+                masked     = total & BYTE_MASK;
+                if ((value & 0x1FFF) != 0) {
+                    bumped = masked + 1;
+                    total  = bumped + shift;
+                } else {
+                    total = masked + shift;
+                }
+            }
+            if (matched == 0) {
+                if (total == 15) {
+                    buffer[g_SaveCardPort] = 3;
+                } else {
+                    buffer[g_SaveCardPort] = 1;
+                }
+            }
+        } else {
+            buffer[g_SaveCardPort] = 2;
+        }
+    }
+    return buffer[1] | (buffer[0] << 8);
+}
+
+/* Icon geometry: five u16 fields per icon, a 10-byte stride. */
+#define START08_ICON_STRIDE 10u
+
+/* func_801E7514 */
+MATCH void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette) {
+    SPRT* sprite;
+    u32   geom;
+
+    sprite = (SPRT*)g_GfxPrimCursor;
+    SetSprt(sprite);
+    setRGB0(sprite, 32, 32, 32);
+    geom = (u8)icon * START08_ICON_STRIDE;
+    setXY0(sprite, x, y);
+    setUV0(sprite, *(u16*)((u8*)D_801ED1FC + geom), *(u16*)((u8*)D_801ED1FE + geom));
+    setWH(sprite, *(u16*)((u8*)D_801ED200 + geom), *(u16*)((u8*)D_801ED202 + geom));
+    sprite->clut = (*(u16*)((u8*)D_801ED204 + geom) << 6);
+    GFX_AddPrim((u8)palette, sizeof(SPRT));
+}
+
+void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette); /* extern */
+
+/* func_801E7608 */
+MATCH void Menu_DrawBackdrop(void) {
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 704, 256));
+    Menu_DrawIconSprite(0x1A, 0x18, 0, 2);
+    Menu_DrawIconSprite(0x10A, 0x88, 1, 2);
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 576, 256));
+    Menu_DrawIconSprite(-6, 0x1C, 2, 2);
+    Menu_DrawIconSprite(0xDA, 0x1C, 3, 2);
+}
+
+MATCH void func_801E7720(s16 tile_x, s8 tile_type) {
+    TILE* tile;
+    s32   tpage;
+
+    tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 704, 256);
+    GFX_AddDrawMode(tpage);
+    tile = (TILE*)g_GfxPrimCursor;
+    SetTile(tile);
+    PSX_SET_SEMI_TRANSPARENT(tile);
+    setXY0(tile, 0, tile_x);
+    setWH(tile, SCREEN_WIDTH, 13);
+    tile->b0 = tile_type;
+    tile->g0 = tile_type;
+    tile->r0 = tile_type;
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
+}
+
+/* func_801E77F0 */
+MATCH void Menu_ClearSaveSlots(void) {
+    SaveSlotRow* slot;
+    u8*          first;
+    u8           i;
+    u8           j;
+    s32          offset;
+
+    first                           = &g_SaveSlots[0].bytes.card_index;
+    g_SaveSlots[2].bytes.card_index = GAME_NONE;
+    g_SaveSlots[1].bytes.card_index = GAME_NONE;
+    *first                          = 0xFF;
+    slot                            = (SaveSlotRow*)((u8*)&g_SaveSlots[0].bytes.card_index - 0x15);
+    for (j = 0; j < BATTLE_PARTY_CHARACTERS_COUNT; j++) {
+        i = 0;
+        if (g_SaveSlotCount != 0) {
+            do {
+                offset = i * 24;
+                if ((&D_8018E9A1)[offset] - '0' == j) {
+                    SAVE_AccessFile(1, &g_SaveCardDirectory[offset], 1, 0x1C, 0xEA0);
+                    *slot                  = *(SaveSlotRow*)0x800C26A0;
+                    slot->bytes.card_index = i;
+                }
+                i++;
+            } while (i < g_SaveSlotCount);
+        }
+        slot++;
+    }
+}
+
+MATCH s32 func_801E792C(void) {
+    return 3;
+}

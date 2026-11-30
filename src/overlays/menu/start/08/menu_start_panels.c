@@ -4,6 +4,11 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
+/* func_801E8D14 */
+MATCH void Menu_RunStartPanel(void) {
+    g_MenuStartPanelModeRoutines[g_UIPanelCurrent->mode]();
+}
+
 /* func_801E8D58 */
 MATCH void Menu_PanelIdle(void) {
 }
