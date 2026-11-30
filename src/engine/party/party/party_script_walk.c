@@ -1,0 +1,245 @@
+/* The party move step and the script walk: align, read, move, message and fades. */
+#include "engine/game/00/game_00.h"
+
+/* func_801B69C0 */
+/* Runs the handler of the actor's current step in mode 2. */
+MATCH void Party_RunMoveStep(void) {
+    g_PartyMoveStepRoutines[SELF(Actor)->header.step]();
+}
+
+/* func_801B6A04 */
+/* Runs the script walk sub-step, then advances the actor's animation. */
+MATCH void Party_ScriptWalkRun(void) {
+    Actor* work;
+
+    g_Game.current->status.field.flags.unsigned_value |= 4;
+    g_PartyScriptWalkStepRoutines[SELF(Actor)->unk_03]();
+    work = SELF(Actor);
+    if ((work->option_flags & ACTOR_OPT_WAIT_STREAM) == 0) {
+        if (work->header.flags & ACTOR_FLAG_STEP_MOVE) {
+            Script_AnimStepLoop();
+        } else {
+            Script_AnimStepOnce();
+        }
+    }
+}
+
+/* func_801B6AB0 */
+/* Snaps the actor onto the half-cell grid, then starts reading its script. */
+MATCH void Party_ScriptWalkAlign(void) {
+    s32 x;
+
+    x = SELF(Actor)->pos.x.fixed;
+    if ((((x & 0x7FFF) != 0) || ((SELF(Actor)->pos.y.fixed & 0x7FFF) != 0)) && ((SELF(Actor)->active_flags & 0x20) == 0)) {
+        SELF(Actor)->pos.x.fixed      = (x + 0x4800) & ~0x7FFF;
+        SELF(Actor)->pos.y.fixed      = (SELF(Actor)->pos.y.fixed + 0x4800) & ~0x7FFF;
+        COORD_INT(SELF(Actor)->pos.z) = Area_HeightReadStep(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->direction);
+        Script_Request((SELF(Actor)->direction + 8) & BYTE_MASK);
+        if (((SELF(Actor)->pos.x.fixed & 0x7FFF) == 0) && ((SELF(Actor)->pos.y.fixed & 0x7FFF) == 0)) {
+            Script_Request(SELF(Actor)->direction);
+        }
+    } else {
+        Actor_ClearVelocity();
+        SELF(Actor)->unk_03++;
+        Party_ScriptWalkRead();
+    }
+}
+
+/* func_801B6BC8 */
+/* Reads the next script record and picks the sub-step it asks for. */
+MATCH void Party_ScriptWalkRead(void) {
+    Actor* work;
+    u8     sel;
+    u8     flags;
+    u8     delay;
+
+    delay = g_GameState->u.field.countdown;
+    if (delay != 0) {
+        g_GameState->u.field.countdown = (delay - 1);
+        return;
+    }
+    sel = Script_Run((ScriptState*)&g_GameState->u.field.flags, g_GameState->u.field.index);
+    if (sel != GAME_NONE) {
+        flags = g_GameState->u.field.flags;
+        if (flags & 0x8) {
+            g_GameState->u.field.flags = (flags & 0xF7);
+            if (!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE)) {
+                g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
+            }
+            Script_Request(SELF(Actor)->direction);
+            g_Game.current->status.field.flags.unsigned_value &= 0xFB;
+            func_801C3204();
+            SELF(Actor)->header.mode = 1;
+            ACTOR_CLEAR_STEP();
+            SELF(Actor)->unk_03       = 0;
+            SELF(Actor)->unk_04       = 0;
+            SELF(Actor)->option_flags = 0;
+            SELF(Actor)->unk_06       = 0;
+            return;
+        }
+        if (flags & 0x20) {
+            if (!(SELF(Actor)->option_flags & ACTOR_OPT_NO_SCRIPT_START)) {
+                if (!(SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED)) {
+                    SELF(Actor)->direction = sel;
+                    Script_Request(SELF(Actor)->direction);
+                }
+                SELF(Actor)->unk_03 = 3;
+                return;
+            }
+        }
+        flags = g_GameState->u.field.flags;
+        if (flags & 0x2) {
+            SELF(Actor)->direction = sel;
+            Actor_SetSemiTransparent();
+            SELF(Actor)->tint.steps.delta.r = -0x40;
+            SELF(Actor)->tint.steps.delta.g = -0x40;
+            SELF(Actor)->tint.steps.delta.b = -0x40;
+            SELF(Actor)->tint.bytes.flags   = 1;
+            Script_Request(SELF(Actor)->direction);
+            SELF(Actor)->unk_03 = 4;
+            return;
+        }
+        if (flags & 0x4) {
+            SELF(Actor)->direction = sel;
+            Actor_SetSemiTransparent();
+            SELF(Actor)->tint.bytes.flags = 1;
+            Script_Request(SELF(Actor)->direction);
+            SELF(Actor)->unk_03 = 5;
+            return;
+        }
+        work = SELF(Actor);
+        if (work->timer != 0) {
+            delay = g_GameState->u.field.wait;
+            if (delay != 0) {
+                g_GameState->u.field.wait = (delay - 1);
+            }
+            SELF(Actor)->direction = sel;
+            SELF(Actor)->unk_03    = 2;
+            sel += 8;
+            SELF(Actor)->timer = (SELF(Actor)->timer - 1);
+            Actor_MovementUpdate();
+        } else {
+            work->direction     = sel;
+            SELF(Actor)->unk_03 = 1;
+        }
+        if ((g_Game.current->u.field.flags & 0x40) == 0) {
+            Script_Request(sel);
+        }
+    }
+}
+
+/* func_801B6F1C */
+/* Moves the actor for its remaining step frames, then reads the next record. */
+MATCH void Party_ScriptWalkMove(void) {
+    u8  count;
+    u8  wait;
+    u8  flags;
+    u32 saved;
+
+    count = SELF(Actor)->timer;
+    if (count != 0) {
+        SELF(Actor)->timer = (count - 1);
+        Actor_MovementUpdate();
+        return;
+    }
+    wait = g_Game.current->u.field.wait;
+    if (wait == 0) {
+        Party_ScriptWalkRead();
+        return;
+    }
+    saved                        = SELF(Actor)->vel.z;
+    g_Game.current->u.field.wait = (wait - 1);
+    Area_RunWalk();
+    flags = g_Game.current->u.field.flags;
+    if (flags & 0x80) {
+        SELF(Actor)->vel.z = saved;
+    }
+    count              = SELF(Actor)->timer;
+    SELF(Actor)->timer = (count - 1);
+    Actor_MovementUpdate();
+}
+
+/* func_801B6FDC */
+/* Waits for the message window to close. */
+MATCH void Party_ScriptWalkWaitMessage(void) {
+    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+        return;
+    }
+    g_Game.current->u.field.flags &= 0xDFu;
+    SELF(Actor)->unk_03 = 0;
+}
+
+/* func_801B7024 */
+/* Fades the actor out until its tint reaches the end value. */
+MATCH void Party_ScriptWalkFadeOut(void) {
+    u8 flags;
+
+    if ((u8)func_801C29A0(4) == 0)
+        return;
+    flags                         = g_Game.current->u.field.flags;
+    g_Game.current->u.field.flags = (flags & 0xFD);
+    SELF(Actor)->unk_03           = 1;
+}
+
+/* func_801B707C */
+/* Fades the actor back in and restores its palette. */
+MATCH void Party_ScriptWalkFadeIn(void) {
+    if (func_801C27E0(4) & BYTE_MASK) {
+        g_Game.current->u.field.flags &= 0xFB;
+        SELF(Actor)->unk_03 = 1;
+    }
+}
+
+/* func_801B70D4 */
+/* Places the actor on party actor unk_18, offset by row unk_1C, then runs the script walk. */
+MATCH void Party_AttachRun(void) {
+    Actor* work;
+    s32    delta[3];
+
+    if (SELF(Actor)->timer == 0) {
+        SELF(Actor)->active_flags |= 0x20;
+        work              = SELF(Actor);
+        work->pos.x.fixed = g_PartyActors[work->unk_18].pos.x.fixed;
+        work->pos.y.fixed = g_PartyActors[work->unk_18].pos.y.fixed;
+        work->pos.z.fixed = FIELD(s32, &g_PartyActors[0].pos.z.fixed, work->unk_18 * ACTOR_SIZE);
+        work->angle.x     = g_PartyActors[work->unk_18].angle.x;
+        work->angle.y     = g_PartyActors[work->unk_18].angle.y;
+        work->angle.z     = g_PartyActors[work->unk_18].angle.z;
+        func_801AC1DC(delta, FIELD(u8, g_Self, 0x1Cu));
+        work = SELF(Actor);
+        work->pos.x.fixed += delta[0];
+        work->pos.y.fixed += delta[1];
+        COORD_INT(work->pos.z) += delta[2];
+    }
+    Party_ScriptWalkRun();
+}
+
+/* func_801B726C */
+/* Runs the fade-in sub-step the actor's unk_03 selects. */
+MATCH void Party_FadeInRun(void) {
+    g_PartyFadeInStepRoutines[SELF(Actor)->unk_03]();
+}
+
+/* func_801B72B0 */
+/* Shows the actor at the faded-out tint and begins fading it in. */
+MATCH void Party_FadeInStart(void) {
+    Actor_SetSemiTransparent();
+    SELF(Actor)->tint.steps.delta.r             = -0x80;
+    SELF(Actor)->tint.steps.delta.g             = -0x80;
+    SELF(Actor)->tint.steps.delta.b             = -0x80;
+    SELF(Actor)->tint.bytes.flags               = 1;
+    g_Game.current->u.field.mode.unsigned_value = 7;
+    SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+    SELF(Actor)->unk_03 = 1;
+}
+
+/* func_801B7344 */
+/* Waits for the fade-in to end, then returns the actor to mode 1. */
+MATCH void Party_FadeInWait(void) {
+    if (func_801C27E0(8) & BYTE_MASK) {
+        g_Game.current->u.field.mode.unsigned_value = 0;
+        SELF(Actor)->header.mode                    = 1;
+        ACTOR_CLEAR_STEP();
+        SELF(Actor)->unk_03 = 0;
+    }
+}

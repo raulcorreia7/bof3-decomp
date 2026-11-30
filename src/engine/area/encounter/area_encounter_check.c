@@ -1,0 +1,612 @@
+/* The encounter zone lookup and the roll that decides a battle. */
+#include "engine/game/00/game_00.h"
+
+/* func_801B3C3C */
+/* Returns the encounter zone entry of the current area that contains the cell. */
+MATCH u8* Area_EncounterFindZone(s32 bounds_x, s32 bounds_y) {
+    s32 x;
+    s32 y;
+    u8* entry;
+    u8* cursor;
+
+    entry  = g_EncounterZones[g_GameAreaId];
+    x      = bounds_x & BYTE_MASK;
+    y      = bounds_y & BYTE_MASK;
+    cursor = entry + 3;
+loop_1: /* scan each 8-byte bounds entry until one contains (x, y) */
+    if (x < *entry) {
+        goto block_5;
+    }
+    if (y < cursor[-2]) {
+        goto block_5;
+    }
+    if (cursor[-1] < x) {
+        goto block_5;
+    }
+    if (*cursor < y) {
+        goto block_5;
+    }
+    return entry;
+block_5:
+    cursor += 8;
+    entry += 8;
+    goto loop_1;
+}
+
+MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
+    u8* entry;
+    u32 total;
+    u8  avail;
+    s32 match;
+    s32 off;
+    u8  cap;
+    u32 roll;
+    u8  dummy[16];
+    s16 limit;
+    s32 bound_a;
+    s32 bound_b;
+
+    if (g_Game.flags & 0x20) {
+        D_80145FB8 = 0;
+        return;
+    }
+    entry = Area_EncounterFindZone(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+    total = s_EncounterStepThresholds[entry[4] * 2];
+    if (total == 0) {
+        D_80145FB8 = 0;
+        return;
+    }
+    if ((keep_armed & BYTE_MASK) != 0) {
+        if (D_80145FB8 == 0)
+            keep_armed = 0;
+        if ((keep_armed & BYTE_MASK) != 0)
+            goto check;
+    }
+    roll = rand();
+    cap  = s_EncounterStepThresholds[entry[4] * 2 + 1];
+    roll &= 0x1F;
+    if (cap < roll)
+        roll = cap;
+    total += roll;
+    avail = Party_CountOrder(PARTY_ORDER_FIELD);
+    limit = avail & BYTE_MASK;
+    if (limit > 0) {
+        match   = 0;
+        bound_a = limit;
+        off     = 0;
+        do {
+            if ((Char_CountEquipped((&g_Game.members[0].character_index)[off], EQUIP_GROUP_ACCESSORY, 0x15) & BYTE_MASK) != 0)
+                break;
+            match++;
+            off += BATTLE_PARTY_STRIDE;
+        } while (match < bound_a);
+        if (match < (avail & BYTE_MASK))
+            total *= 2;
+    }
+    limit = avail & BYTE_MASK;
+    if (limit > 0) {
+        match   = 0;
+        bound_b = limit;
+        off     = 0;
+        do {
+            if ((Char_CountEquipped((&g_Game.members[0].character_index)[off], EQUIP_GROUP_ACCESSORY, 0x14) & BYTE_MASK) != 0)
+                break;
+            match++;
+            off += BATTLE_PARTY_STRIDE;
+        } while (match < bound_b);
+        if (match < (avail & BYTE_MASK))
+            total = (total & BYTE_MASK) >> 1;
+    }
+    goto store;
+check:
+    if (D_80145FB8 < (total & BYTE_MASK))
+        return;
+store:
+    D_80145FB8 = total & BYTE_MASK;
+}
+
+MATCH s32 Area_EncounterCanStart(void) {
+    Actor* rec;
+    Actor* work;
+    s32    i;
+    u32    value;
+    u8     ok;
+    s32    x;
+    s32    dy;
+
+    if (g_Game.flags & 0x20) {
+        D_80145FB8 = 0;
+    }
+    if (FIELD(u8, Area_EncounterFindZone(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer), 0x4u) == 0) {
+        D_80145FB8 = 0;
+    }
+    if (D_80145FB8 == 0) {
+        return 0;
+    }
+    if (g_Game.members[0].u.field.counter.unsigned_value < 4) {
+        value = ((u16)g_EncounterSteps * 7) / 10;
+    } else {
+        value = (u16)g_EncounterSteps;
+    }
+    if (value < D_80145FB8) {
+        return 0;
+    }
+    if (g_Game.members[0].status.field.flags.unsigned_value & AREA_LOAD_FLAG_WORLD_MAP) {
+        return 0;
+    }
+    if (!(g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) && g_SysDrawTime >= 0xF1) {
+        return 0;
+    }
+    for (i = 0; i < g_Game.party_size; i++) {
+        if (g_Game.members[i].header.flags & ACTOR_FLAG_HIDDEN) {
+            return 0;
+        }
+    }
+    if (!(g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP)) {
+        work = SELF(Actor);
+        ok   = Area_EncounterBuild(4, 0);
+        SELF_SET(work);
+        if (ok != 0) {
+            for (i = 0; i < g_Game.party_size; i++) {
+                ok = Area_CellTestCorners(g_AreaEncounterPlacement.party[i].x.fixed, g_AreaEncounterPlacement.party[i].y.fixed, D_80181B1C[g_PartyBattleOrder[i]], 0x10, 1);
+                if (ok == 0) {
+                    break;
+                }
+            }
+        }
+        return ok;
+    }
+    rec   = SELF(Actor);
+    value = rec->pos.y.fixed;
+    /* x holds the step count, then the x sum. */
+    x     = rec->timer;
+    dy    = rec->vel.y * x;
+    x     = rec->pos.x.fixed + rec->vel.x * x;
+    return (AREA_CELL_CODE_S16(FIX_INT(x), (value + dy) >> 16) & BYTE_MASK) == 0;
+}
+
+MATCH s32 func_801B4150(void) {
+    s32 x;
+    s32 y;
+    s32 slot;
+    s32 first;
+    u8  dir;
+
+    dir = SELF(Actor)->direction;
+    if (!(dir & 0x1)) {
+        first = func_801B43D0(SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[(u8)(dir - 1) & 0x7].x, SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[(u8)(dir - 1) & 0x7].y, (dir - 1) & 0x7);
+        first = (s8)first;
+        if (first != -1) {
+            SELF(Actor)->direction = (SELF(Actor)->direction - 1) & 0x7;
+            return first;
+        }
+        slot = func_801B43D0(SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[(u8)(SELF(Actor)->direction + 1) & 0x7].x,
+                             SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[(u8)(SELF(Actor)->direction + 1) & 0x7].y, (SELF(Actor)->direction + 1) & 0x7);
+        slot = (s8)slot;
+        if (slot != first) {
+            SELF(Actor)->direction = (SELF(Actor)->direction + 1) & 0x7;
+            return slot;
+        }
+        dir = SELF(Actor)->direction;
+        return (s8)func_801B43D0(SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[dir].x, SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[dir].y, dir);
+    } else {
+        s32 step = SELF(Actor)->voice_flags.scene_flag + 2;
+        x        = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[dir].x * step;
+        y        = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[dir].y * step;
+        if ((Area_CellGetCode(FIX_INT(x), FIX_INT(y)) & BYTE_MASK) != 0x30) {
+            dir = SELF(Actor)->direction;
+            x   = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[dir].x;
+            y   = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[dir].y;
+        } else if (SELF(Actor)->voice_flags.scene_flag == 0) {
+            dir = SELF(Actor)->direction;
+            x += g_FacingStepOffsets[dir].x;
+            y += g_FacingStepOffsets[dir].y;
+        }
+    }
+    return (s8)func_801B43D0(x, y, SELF(Actor)->direction);
+}
+
+MATCH s32 func_801B43D0(s32 x, s32 y, s32 dir) {
+    s8  slot;
+    s32 diff;
+
+    slot = Actor_FindInRange(x, y, SELF(Actor)->voice_flags.scene_flag);
+    if (slot != -1) {
+        if ((g_Actors[slot].unk_06 != 8) && (g_Actors[slot].unk_7C != 0xFFFF)) {
+            diff = COORD_INT(g_Actors[slot].pos.z);
+            diff -= COORD_INT(SELF(Actor)->pos.z);
+            diff = ABS(diff);
+            if (diff >= 0x101) {
+                slot = -1;
+            }
+        } else {
+            slot = -1;
+        }
+    }
+    return slot & BYTE_MASK;
+}
+
+MATCH u8 func_801B4494(u8 wanted_code) {
+    u8 result;
+
+    if (SELF(Actor)->voice_flags.scene_flag != 0) {
+        result = func_801B4D7C(wanted_code);
+    } else {
+        result = func_801B44DC(wanted_code);
+    }
+    return result;
+}
+
+/* Whether a cell beside the actor's step holds wanted_code; turns a diagonal facing onto it. */
+MATCH u8 func_801B44DC(u8 wanted_code) {
+    s32 i;
+    u8  dir;
+    s16 x;
+    s16 y;
+
+    if (COORD_FRAC(SELF(Actor)->pos.x) != 0 && COORD_FRAC(SELF(Actor)->pos.y) != 0)
+        return false;
+    dir = SELF(Actor)->direction;
+    x   = COORD_INT(SELF(Actor)->pos.x) + D_80181B00[dir][0];
+    y   = COORD_INT(SELF(Actor)->pos.y) + D_80181B00[dir][1];
+    if (COORD_FRAC(SELF(Actor)->pos.x) == 0 && COORD_FRAC(SELF(Actor)->pos.y) == 0) {
+        g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x);
+        g_ScratchPad.cells.halves[1] = y;
+        if ((Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), y) & BYTE_MASK) == wanted_code) {
+            g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x);
+            g_ScratchPad.cells.halves[1] = y;
+            dir                          = SELF(Actor)->direction;
+            if (dir & 1) {
+                if (dir == FACING_UP || dir == FACING_DOWN)
+                    return true;
+            } else {
+                SELF(Actor)->direction = (dir == FACING_UP_LEFT || dir == FACING_UP_RIGHT) ? FACING_UP : FACING_DOWN;
+                return true;
+            }
+        } else if ((Area_CellGetCode(x, COORD_INT(SELF(Actor)->pos.y)) & BYTE_MASK) == wanted_code) {
+            g_ScratchPad.cells.halves[0] = x;
+            g_ScratchPad.cells.halves[1] = COORD_INT(SELF(Actor)->pos.y);
+            dir                          = SELF(Actor)->direction;
+            if (dir & 1) {
+                if (dir == FACING_LEFT || dir == FACING_RIGHT)
+                    return true;
+            } else {
+                SELF(Actor)->direction = (dir == FACING_UP_LEFT || dir == FACING_DOWN_LEFT) ? FACING_LEFT : FACING_RIGHT;
+                return true;
+            }
+        } else if (SELF(Actor)->direction & 1) {
+            i                            = (SELF(Actor)->direction + 2) & 7;
+            g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x) + D_80181B00[i][0];
+            g_ScratchPad.cells.halves[1] = COORD_INT(SELF(Actor)->pos.y) + D_80181B00[i][1];
+            if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) != wanted_code) {
+                i                            = (SELF(Actor)->direction - 2) & 7;
+                g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x) + D_80181B00[i][0];
+                g_ScratchPad.cells.halves[1] = COORD_INT(SELF(Actor)->pos.y) + D_80181B00[i][1];
+                if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) != wanted_code)
+                    return false;
+            }
+            SELF(Actor)->direction = i;
+            return true;
+        }
+        return false;
+    }
+    if (COORD_FRAC(SELF(Actor)->pos.x) != 0) {
+        if (dir != FACING_LEFT && dir != FACING_RIGHT) {
+            g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x);
+            g_ScratchPad.cells.halves[1] = y;
+            for (i = 0; i < 2; i++) {
+                if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+                    dir = SELF(Actor)->direction;
+                    if (dir & 1) {
+                        if (dir == FACING_UP || dir == FACING_DOWN)
+                            return true;
+                    } else {
+                        if (dir == FACING_UP_LEFT || dir == FACING_UP_RIGHT)
+                            SELF(Actor)->direction = FACING_UP;
+                        else
+                            SELF(Actor)->direction = FACING_DOWN;
+                        return true;
+                    }
+                }
+                g_ScratchPad.cells.halves[0]++;
+            }
+            return false;
+        }
+        g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x);
+        g_ScratchPad.cells.halves[1] = COORD_INT(SELF(Actor)->pos.y) - 1;
+        for (i = 0; i < 2; i++) {
+            if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+                SELF(Actor)->direction = FACING_UP;
+                return true;
+            }
+            g_ScratchPad.cells.halves[0]++;
+        }
+        g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x);
+        g_ScratchPad.cells.halves[1] = COORD_INT(SELF(Actor)->pos.y) + 1;
+        for (i = 0; i < 2; i++) {
+            if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+                SELF(Actor)->direction = FACING_DOWN;
+                return true;
+            }
+            g_ScratchPad.cells.halves[0]++;
+        }
+        return false;
+    }
+    if (dir != FACING_UP && dir != FACING_DOWN) {
+        g_ScratchPad.cells.halves[0] = x;
+        g_ScratchPad.cells.halves[1] = COORD_INT(SELF(Actor)->pos.y);
+        for (i = 0; i < 2; i++) {
+            if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+                dir = SELF(Actor)->direction;
+                if (dir & 1) {
+                    if (dir == FACING_LEFT || dir == FACING_RIGHT)
+                        return true;
+                } else {
+                    if (dir == FACING_UP_LEFT || dir == FACING_DOWN_LEFT)
+                        SELF(Actor)->direction = FACING_LEFT;
+                    else
+                        SELF(Actor)->direction = FACING_RIGHT;
+                    return true;
+                }
+            }
+            g_ScratchPad.cells.halves[1]++;
+        }
+        return false;
+    }
+    g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x) - 1;
+    g_ScratchPad.cells.halves[1] = COORD_INT(SELF(Actor)->pos.y);
+    for (i = 0; i < 2; i++) {
+        if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+            SELF(Actor)->direction = FACING_LEFT;
+            return true;
+        }
+        g_ScratchPad.cells.halves[1]++;
+    }
+    g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x) + 1;
+    g_ScratchPad.cells.halves[1] = COORD_INT(SELF(Actor)->pos.y);
+    for (i = 0; i < 2; i++) {
+        if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+            SELF(Actor)->direction = FACING_RIGHT;
+            return true;
+        }
+        g_ScratchPad.cells.halves[1]++;
+    }
+    return false;
+}
+
+MATCH u8 func_801B4BE4(u8 mode, u8 code) {
+    s16* cells;
+    /* FAKE: allocator pin puts the loop counter in s0, as retail. */
+    FAKE_REG(s32, count, "s0");
+    s32 index;
+    s32 want;
+    s8  delta;
+
+    delta                         = D_80181B00[mode][0];
+    /* FAKE: the scratchpad cell is stored through a volatile halfword view, as retail. */
+    *(volatile s16*)&g_ScratchPad = (SELF(Actor)->pos.x.part.integer + ((delta == 1) ? 2 : delta));
+
+    delta      = D_80181B00[mode][1];
+    D_1F800002 = (SELF(Actor)->pos.y.part.integer + ((delta == 1) ? 2 : delta));
+
+    index = mode;
+    if ((index == 1) || (index == 5)) {
+        count = 0;
+        cells = (s16*)g_ScratchPad.cells.bytes;
+        want  = code;
+        do {
+            if ((Area_CellGetCode(cells[0], cells[1]) & BYTE_MASK) == want) {
+                SELF(Actor)->direction = mode;
+                return true;
+            }
+            ((u16*)cells)[0] = ((u16*)cells)[0] + 1;
+            count += 1;
+        } while (count < 2);
+        return false;
+    }
+    if ((index == 3) | (index == 7)) {
+        count = 0;
+        cells = (s16*)g_ScratchPad.cells.bytes;
+        want  = code;
+        do {
+            if ((Area_CellGetCode(cells[0], cells[1]) & BYTE_MASK) == want) {
+                SELF(Actor)->direction = mode;
+                return true;
+            }
+            ((u16*)cells)[1] = ((u16*)cells)[1] + 1;
+            count += 1;
+        } while (count < 2);
+    }
+    return false;
+}
+
+/* Turns the work actor towards a neighbouring cell carrying the wanted code. */
+#ifdef NON_MATCHING
+NON_MATCHING u8 func_801B4D7C(u8 wanted_code) {
+    s8  delta;
+    s32 x;
+    s32 y;
+    s32 i;
+
+    if ((SELF(Actor)->pos.x.part.fraction == 0) && (SELF(Actor)->pos.y.part.fraction == 0)) {
+        return 0;
+    }
+    delta = D_80181B00[SELF(Actor)->direction][0];
+    x     = SELF(Actor)->pos.x.part.integer + ((delta == 1) ? 2 : delta);
+    delta = D_80181B00[SELF(Actor)->direction][1];
+    y     = SELF(Actor)->pos.y.part.integer + ((delta == 1) ? 2 : delta);
+
+    i = 0;
+    if ((SELF(Actor)->pos.x.part.fraction != 0) && (SELF(Actor)->pos.y.part.fraction != 0)) {
+        g_ScratchPad.cells.halves[0] = SELF(Actor)->pos.x.part.integer;
+        D_1F800002                   = y;
+        for (; i < 2; i++) {
+            if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+                if (SELF(Actor)->direction & 1) {
+                    if ((SELF(Actor)->direction == FACING_UP) || (SELF(Actor)->direction == FACING_DOWN)) {
+                        return 1;
+                    }
+                } else {
+                    if ((SELF(Actor)->direction == FACING_UP_LEFT) || (SELF(Actor)->direction == FACING_UP_RIGHT)) {
+                        SELF(Actor)->direction = FACING_UP;
+                    } else {
+                        SELF(Actor)->direction = FACING_DOWN;
+                    }
+                    return 1;
+                }
+            }
+            g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] + 1;
+        }
+        i                            = 0;
+        g_ScratchPad.cells.halves[0] = x;
+        D_1F800002                   = SELF(Actor)->pos.y.part.integer;
+        for (; i < 2; i++) {
+            if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+                if (SELF(Actor)->direction & 1) {
+                    if ((SELF(Actor)->direction == FACING_LEFT) || (SELF(Actor)->direction == FACING_RIGHT)) {
+                        return 1;
+                    }
+                } else {
+                    if ((SELF(Actor)->direction == FACING_UP_LEFT) || (SELF(Actor)->direction == FACING_DOWN_LEFT)) {
+                        SELF(Actor)->direction = FACING_LEFT;
+                    } else {
+                        SELF(Actor)->direction = FACING_RIGHT;
+                    }
+                    return 1;
+                }
+            }
+            g_ScratchPad.cells.ray.y = g_ScratchPad.cells.ray.y + 1;
+        }
+        if (!func_801B4BE4((SELF(Actor)->direction + 2) & 7, wanted_code) && !func_801B4BE4((SELF(Actor)->direction - 2) & 7, wanted_code)) {
+            return 0;
+        }
+        return 1;
+    } else if (SELF(Actor)->pos.x.part.fraction == 0) {
+        g_ScratchPad.cells.halves[0] = SELF(Actor)->pos.x.part.integer - 1;
+        D_1F800002                   = y;
+        for (; i < 3; i++) {
+            if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+                if (SELF(Actor)->direction & 1) {
+                    if ((SELF(Actor)->direction == FACING_UP) || (SELF(Actor)->direction == FACING_DOWN)) {
+                        return 1;
+                    }
+                } else {
+                    if ((SELF(Actor)->direction == FACING_UP_LEFT) || (SELF(Actor)->direction == FACING_UP_RIGHT)) {
+                        SELF(Actor)->direction = FACING_UP;
+                    } else {
+                        SELF(Actor)->direction = FACING_DOWN;
+                    }
+                    return 1;
+                }
+            }
+            g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] + 1;
+        }
+        if ((SELF(Actor)->direction == FACING_LEFT) || (SELF(Actor)->direction == FACING_RIGHT)) {
+            i                            = 0;
+            g_ScratchPad.cells.halves[0] = SELF(Actor)->pos.x.part.integer - 1;
+            D_1F800002                   = SELF(Actor)->pos.y.part.integer - 1;
+            for (; i < 3; i++) {
+                if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+                    SELF(Actor)->direction = FACING_UP;
+                    return 1;
+                }
+                g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] + 1;
+            }
+            i                            = 0;
+            g_ScratchPad.cells.halves[0] = SELF(Actor)->pos.x.part.integer - 1;
+            D_1F800002                   = SELF(Actor)->pos.y.part.integer + 2;
+            for (; i < 3; i++) {
+                if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+                    SELF(Actor)->direction = FACING_DOWN;
+                    return 1;
+                }
+                g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] + 1;
+            }
+        }
+        return 0;
+    } else {
+        g_ScratchPad.cells.halves[0] = x;
+        D_1F800002                   = SELF(Actor)->pos.y.part.integer - 1;
+        for (; i < 3; i++) {
+            if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+                if (SELF(Actor)->direction & 1) {
+                    if (SELF(Actor)->direction == FACING_LEFT) {
+                        return 1;
+                    }
+                    if (SELF(Actor)->direction == FACING_RIGHT) {
+                        return 1;
+                    }
+                } else {
+                    if ((SELF(Actor)->direction == FACING_UP_LEFT) || (SELF(Actor)->direction == FACING_DOWN_LEFT)) {
+                        SELF(Actor)->direction = FACING_LEFT;
+                    } else {
+                        SELF(Actor)->direction = FACING_RIGHT;
+                    }
+                    return 1;
+                }
+            }
+            g_ScratchPad.cells.ray.y = g_ScratchPad.cells.ray.y + 1;
+        }
+        if ((SELF(Actor)->direction == FACING_UP) || (SELF(Actor)->direction == FACING_DOWN)) {
+            i                            = 0;
+            g_ScratchPad.cells.halves[0] = SELF(Actor)->pos.x.part.integer - 1;
+            D_1F800002                   = SELF(Actor)->pos.y.part.integer - 1;
+            for (; i < 3; i++) {
+                if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+                    SELF(Actor)->direction = FACING_LEFT;
+                    return 1;
+                }
+                g_ScratchPad.cells.halves[1] = g_ScratchPad.cells.halves[1] + 1;
+            }
+            i                            = 0;
+            g_ScratchPad.cells.halves[0] = SELF(Actor)->pos.x.part.integer + 2;
+            D_1F800002                   = SELF(Actor)->pos.y.part.integer - 1;
+            for (; i < 3; i++) {
+                if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
+                    SELF(Actor)->direction = FACING_RIGHT;
+                    return 1;
+                }
+                g_ScratchPad.cells.halves[1] = g_ScratchPad.cells.halves[1] + 1;
+            }
+        }
+        return 0;
+    }
+}
+#else
+INCLUDE_ASM(func_801B4D7C);
+#endif
+
+MATCH bool func_801B544C(void) {
+    bool found = false;
+    s32  i;
+    u8   index;
+
+    index = g_Game.current->character_index;
+    if (g_Characters[index].status & STATUS_CONFUSED) {
+        return false;
+    }
+    if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+        return false;
+    }
+    g_Game.current->u.field.step.unsigned_value++;
+    if (g_Game.current->u.field.step.unsigned_value < 0xF1U) {
+        return false;
+    }
+    g_Game.current->u.field.step.unsigned_value = 0;
+    for (i = 1; i < g_Game.party_size; i++) {
+        if (g_Game.members[i].u.field.mode.unsigned_value == 9) {
+            found = true;
+        }
+    }
+    if (!(found & BYTE_MASK)) {
+        if RANDOM_MASK (1) {
+            g_Game.current->u.field.mode.unsigned_value = 9;
+            Script_Request(SELF(Actor)->direction);
+            SELF(Actor)->timer       = 2;
+            SELF(Actor)->header.mode = 6;
+            ACTOR_CLEAR_STEP();
+            return true;
+        }
+    }
+    return false;
+}
