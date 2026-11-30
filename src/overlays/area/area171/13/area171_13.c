@@ -167,8 +167,7 @@ MATCH void func_801F3070(s32 sample_ground) {
     }
 }
 
-/* func_801F33D8 */
-MATCH void Area_DrawScreenTintQuad(void) {
+MATCH void func_801F33D8(void) {
     POLY_F4* prim;
     s32      mode;
 

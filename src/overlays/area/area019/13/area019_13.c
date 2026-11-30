@@ -32,17 +32,7 @@ MATCH void Area_StartScrollRoute(void) {
     Area_ScrollStartRoute(4);
 }
 
-/* func_801F2CD4 */
-MATCH void Area_ClearCellCodes(void) {
-    Area_CellSetCode(31, 76, 0);
-    Area_CellSetCode(32, 76, 0);
-    Area_CellSetCode(31, 77, 0);
-    Area_CellSetCode(32, 77, 0);
-    Area_CellSetCode(31, 3, 0);
-    Area_CellSetCode(32, 3, 0);
-    Area_CellSetCode(31, 2, 0);
-    Area_CellSetCode(32, 2, 0);
-}
+#include "overlays/area/shared/Area_ClearCellCodesColumns31And32.h"
 
 /* func_801F2D6C */
 /* Stops the music sequence. */
