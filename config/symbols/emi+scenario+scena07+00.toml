@@ -47,10 +47,16 @@ Scene_RunFrame = { addr = 0x801FA65C, type = "func", source = "Runs the routine 
 Scene_ModeEnterArea = { addr = 0x801FA6B4, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801FAA2C, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_ModeIdle = { addr = 0x801FAA68, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_Mode1Run = { addr = 0x801FAA70, type = "func", source = "port run 1 of the state table" }
+Scene_Mode2Run = { addr = 0x801FABD8, type = "func", source = "port run 2 of the state table" }
 Scene_FairyVillageDolphinRun = { addr = 0x801FB6DC, type = "func", source = "scene mode 3 of the state_04 table, in the fairy_village_dolphin unit" }
 Scene_Battle30Part1Run = { addr = 0x801FB914, type = "func", source = "scene mode 4 of the state_04 table, in the battle_30 unit" }
 Scene_Battle30Part2Run = { addr = 0x801FC1C4, type = "func", source = "scene mode 5 of the state_04 table, in the battle_30 unit" }
+Scene_Mode6Run = { addr = 0x801FC2D0, type = "func", source = "port run 6 of the state table" }
+Scene_Mode8Run = { addr = 0x801FD35C, type = "func", source = "port run 8 of the state table" }
 Scene_DispatchActor = { addr = 0x801FD3BC, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_Mode7BeginAtStepByFlag34 = { addr = 0x801FD524, type = "func", source = "state 7 at step 0 or 0x14 by flag 34" }
+Scene_Mode7BeginAtStepByFlag35 = { addr = 0x801FD5A0, type = "func", source = "state 7 at step 0xA or 0x14 by flag 35" }
 Scene_Scenario7TestStepTrigger = { addr = 0x801FD67C, type = "func", source = "Scenario 7's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Battle30Part1Begin = { addr = 0x801FD960, type = "func", source = "trigger that sets the scene mode to 4 at step 0" }
 Scene_PartyHasGarr = { addr = 0x801FDA34, type = "func", source = "returns 1 when a party member is Garr" }

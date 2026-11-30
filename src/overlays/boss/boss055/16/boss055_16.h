@@ -43,29 +43,8 @@ extern Callback         g_BossEnemyScriptModeRoutines[];
 extern Callback         D_800C35F8[];
 /* D_801EB630 */
 
-u8   Battle_IsEnemyBlocked(void);
-u8   Battle_IsEnemyBlockedOnce(void);
-void func_800C227C(void);
-/* func_800C22F0 */
-void Boss_EnemyScriptMode(u8 index);
-/* func_800C238C */
-void Boss_SpawnEnemyEffect(u8 mode, u8 index);
-void func_800C2780(void);
-void func_800C27E8(void);
-void func_800C28E0(void);
-void func_800C2948(void);
-void func_800C2A40(void);
-void func_800C2AA8(void);
-void func_800C2BA0(void);
-void func_800C2C78(void);
-void func_800C2D2C(void);
-void func_800C2E04(void);
-void func_800C2ECC(void);
-void func_800C2FA4(void);
-
-void func_800C3284(void);
-/* func_800C2340 */
-void Boss_StartEffectAction(u8 mode, u8 index, u8 value);
+u8 Battle_IsEnemyBlocked(void);
+u8 Battle_IsEnemyBlockedOnce(void);
 
 extern Pos2     D_800C34D4[];
 extern Callback D_800C35D8[];

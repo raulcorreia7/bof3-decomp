@@ -3,12 +3,12 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
 
-MATCH void func_801CE610(void) {
+MATCH static void func_801CE610(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
 /* func_801CE620 */
-MATCH void PlChar_RunMomoRouteMode(void) {
+MATCH static void PlChar_RunMomoRouteMode(void) {
     SYS_DISPATCH_TASK(D_801CF90C, 2, g_Self);
 }
 

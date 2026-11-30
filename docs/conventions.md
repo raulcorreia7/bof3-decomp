@@ -526,6 +526,17 @@ BattleCommandCallback g_BattleCommands[BATTLE_COMMAND_COUNT] = {
 u32 D_801E3000[] = { 0x801D4410, 0x801D4580 };   /* literal addresses do not relocate */
 ```
 
+### File scope
+
+A function or table that only its own unit names is `static`; one that another unit or image uses is
+declared once, in the header of its owner. GCC 2.7.2 `-O2 -G0` keeps a `static` function where it was:
+leaf, called once, called several times, address in a table, body in a shared header. It does the same
+for an initialised `static` table in `.data` or `.rodata`, named by code or not, and for `.bss` objects,
+which stay in source order beside the globals. None of the 80 cases tried changed a byte. The one case
+that does is a `static const` scalar that code reads: the compiler folds the read into an immediate and
+retail's load from the symbol disappears, so such an object stays a non-`static` `const`. A function
+used before its definition gets a `static` forward declaration in the unit, not a prototype in a header.
+
 ## SDK names
 
 PsyQ is linked into every image, so a game name never takes a name the SDK or libc owns. Every

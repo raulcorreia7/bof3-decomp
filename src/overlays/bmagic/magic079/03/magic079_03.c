@@ -109,7 +109,8 @@ MATCH void func_801EF048(void) {
     }
 }
 
-MATCH void func_801EF0A8(void) {
+/* func_801EF0A8 */
+MATCH void BMagic_DrainOrbRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801F02C8, BMagic_DrainOrbDraw);
 }
 

@@ -22,16 +22,24 @@
 extern VECTOR   D_801F2C04;
 extern Callback D_801F4214[];
 
-void func_801F2C58(void);
-void func_801F2CB0(void);
-void func_801F2D5C(void);
-void func_801F2DB4(void);
+/* func_801F2C58 */
+void Area_DebrisStart(void);
+/* func_801F2CB0 */
+void Area_DebrisGlow(void);
+/* func_801F2D5C */
+void Area_DebrisBurst(void);
+/* func_801F2DB4 */
+void Area_DebrisHideLeader(void);
 /* func_801F2DD8 */
 void Area_ClearActor(void);
-void func_801F2DF8(AreaSprite* sprite);
-void func_801F2FD4(AreaSprite* sprite);
-void func_801F3080(void);
-s32  func_801F30EC(void);
+/* func_801F2DF8 */
+void Area_DebrisDrawShard(AreaSprite* sprite);
+/* func_801F2FD4 */
+void Area_DebrisShardInit(AreaSprite* sprite);
+/* func_801F3080 */
+void Area_DebrisShardsInit(void);
+/* func_801F30EC */
+s32  Area_DebrisShardsDraw(void);
 /* Area_ExpandSpriteStep */
 /* Area_ExpandSpriteStep */
 /* func_801F31B4 */
@@ -47,14 +55,20 @@ void Area_AdvanceSpriteStage_801F32F4(void);
 void func_801F3314(void);
 void func_801F362C(void);
 void func_801F3708(void* vertices, const void* rotated, s16* transform);
-void func_801F3944(const SpinEffect* spin);
-void func_801F3BE4(SpinEffect* spin);
-void func_801F3D0C(void);
-void func_801F3D5C(void);
-s32  func_801F3E48(u8 shade);
+/* func_801F3944 */
+void Area_DebrisDrawPiece(const SpinEffect* spin);
+/* func_801F3BE4 */
+void Area_DebrisPieceInit(SpinEffect* spin);
+/* func_801F3D0C */
+void Area_DebrisPiecesInit(void);
+/* func_801F3D5C */
+void Area_DebrisPiecesDraw(void);
+/* func_801F3E48 */
+s32  Area_DebrisDrawModel(u8 shade);
 /* func_801F41EC */
 void Area_ClearMessage_801F41EC(void);
 
-s16 func_801F4158(DVECTOR* a, DVECTOR* b, DVECTOR* c);
+/* func_801F4158 */
+s16 Area_TriangleCross(DVECTOR* a, DVECTOR* b, DVECTOR* c);
 
 #endif

@@ -85,7 +85,8 @@ MATCH void BMagic_BarrierFade(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF2BC(void) {
+/* func_801EF2BC */
+MATCH void BMagic_BarrierDiscRun(void) {
     SYS_DISPATCH_BYTE(D_801F0360, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_BarrierDiscDraw);
 }

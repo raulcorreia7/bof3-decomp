@@ -43,6 +43,7 @@ Scene_WyndiaCastleBegin = { addr = 0x801FCE18, type = "func", source = "trigger 
 Scene_RhapalaDockPart1Begin = { addr = 0x801FCE6C, type = "func", source = "trigger that sets the scene mode to 2 at step 0" }
 Scene_RhapalaDockPart1BeginAtStep10 = { addr = 0x801FCEC0, type = "func", source = "trigger that sets the scene mode to 2 at step 10" }
 Scene_RhapalaDockPart1BeginAtStep15 = { addr = 0x801FCF30, type = "func", source = "trigger that sets the scene mode to 2 at step 15" }
+Scene_SetFlag12 = { addr = 0x801FCF98, type = "func", source = "sets Flag 12" }
 Scene_RhapalaDockPart3Begin = { addr = 0x801FCFC0, type = "func", source = "trigger that sets the scene mode to 4 at step 0" }
 Scene_RhapalaDockPart3BeginAtStep20 = { addr = 0x801FD014, type = "func", source = "trigger that sets the scene mode to 4 at step 20" }
 Scene_RhapalaDockPart5Begin = { addr = 0x801FD06C, type = "func", source = "trigger that sets the scene mode to 6 at step 0" }

@@ -3,7 +3,13 @@ g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x18, source = "The switch table of func_801F37E4: 6 jump targets of its jr dispatch." }
 jtbl_801F2C1C = { addr = 0x801F2C1C, type = "Callback", size = 0x14, source = "The switch table of func_801F394C: 5 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C30, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_WallTrailStart = { addr = 0x801F2C74, type = "func", source = "seeds the three trail rings" }
+Area_WallTrailSpin = { addr = 0x801F2D5C, type = "func", source = "turns each trail ring by its angle step" }
+Area_WallTrailPush = { addr = 0x801F2E3C, type = "func", source = "shifts the trail points one place and takes a new head" }
+Area_WallTrailDraw = { addr = 0x801F2F0C, type = "func", source = "draws the trail as semi-transparent lines" }
 Area_RunStep = { addr = 0x801F3120, type = "func", source = "body runs the table the task mode or step selects" }
+Area_AnswerSetMode1 = { addr = 0x801F35E0, type = "func", source = "even answer sets scene event mode 1, step 0" }
+Area_AnswerSetMode2 = { addr = 0x801F3618, type = "func", source = "even answer sets scene event mode 2, step 0" }
 Area_AnswerPickScript = { addr = 0x801F3650, type = "func", source = "choice selects the script variable value" }
 Area_AnswerPickScript_801F3690 = { addr = 0x801F3690, type = "func", source = "choice selects the script variable value" }
 Area_AnswerPickScript_801F36D0 = { addr = 0x801F36D0, type = "func", source = "choice selects the script variable value" }

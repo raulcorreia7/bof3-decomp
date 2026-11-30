@@ -365,7 +365,7 @@ MATCH void func_801F7F78(void) {
                 while (!EMI_IsReady()) {
                     SYS_ThreadWait(1);
                 }
-                SND_BGMPlay(0x8F, 100, 8);
+                SND_BGMPlay(0x8F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 break;
             case 3:
                 g_GameFlags |= 8;
@@ -411,7 +411,7 @@ MATCH void func_801F7F78(void) {
                 while (!EMI_IsReady()) {
                     SYS_ThreadWait(1);
                 }
-                SND_BGMPlay(0x8B, 100, 8);
+                SND_BGMPlay(0x8B, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 break;
         }
     }

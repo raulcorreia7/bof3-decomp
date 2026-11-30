@@ -35,7 +35,7 @@ MATCH void Area_ShowMasterTestFailed(void) {
 MATCH void Area_ShowMasterTestPassed(void) {
     TEXT_Format(g_TextVariables[0], D_801F2C14, g_ScriptVars[3] & 0x7F);
     MESSAGE_START_WAIT(MSG_AREA008_MASTER_TEST_PASSED);
-    SND_BGMPlay(0xA, 0x64, 8);
+    SND_BGMPlay(0xA, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
 }
 
 /* Retail passes no mode argument (the etc/game/00 revision ignores it), so the

@@ -1,12 +1,17 @@
 /* boss022: one source file; the bytes show no boundary inside this image. */
 #include "boss022_13.h"
 
+static void Boss_EnemyScriptMode(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
 /* func_800C1804 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
-MATCH void func_800C1848(void) {
+MATCH static void func_800C1848(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
@@ -17,45 +22,45 @@ MATCH void func_800C1848(void) {
     Script_Select(0);
 }
 
-MATCH void Boss_EndEntrance(void) {
+MATCH static void Boss_EndEntrance(void) {
     if (Script_AnimStepOnce() != 0) {
         ACTOR_SET_MODE(2);
     }
 }
 
 /* func_800C18F4 */
-MATCH void Boss_RunStep(void) {
+MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
-MATCH void Boss_EndDefeat(void) {
+MATCH static void Boss_EndDefeat(void) {
     BOSS_FINISH_DEFEAT();
 }
 
 /* func_800C19B8 */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C19F0 */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C19F8 */
-MATCH void Boss_DoNothing_800C19F8(void) {
+MATCH static void Boss_DoNothing_800C19F8(void) {
 }
 
 /* func_800C1A00 */
-MATCH void Boss_DoNothing_800C1A00(void) {
+MATCH static void Boss_DoNothing_800C1A00(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseBattleEnding(void) {
     g_ScriptVars[0]    = 0xC;
     g_BattlePartyOrder = 3;
     g_SndBGMId         = 0x6A;
@@ -65,7 +70,7 @@ MATCH void Boss_ChooseBattleEnding(void) {
     Battle_EndToArea();
 }
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(0);
     SELF_SET(func_800AC754(0));
     Area_SceneSelectRecord(0xAA);

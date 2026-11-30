@@ -74,7 +74,7 @@ MATCH void Area_PauseBGM(void) {
 
 /* func_801F2EC4 */
 MATCH void Area_PlayMusic(void) {
-    SND_BGMPlay(0xA3, 0x64, 8);
+    SND_BGMPlay(0xA3, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
 }
 
 /* func_801F2EEC */

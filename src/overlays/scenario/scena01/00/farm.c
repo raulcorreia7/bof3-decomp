@@ -9,7 +9,7 @@ MATCH void Scene_FarmPart1Run(void) {
         case 0:
             g_ScenarioState.step = 3;
             SND_SeqStop(0, 0);
-            SND_BGMPlay(0x11, 0x64, 8);
+            SND_BGMPlay(0x11, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_AreaDrawFlags = 0;
             g_GameFlags |= 0x80;
             MESSAGE_START_WAIT(MSG_SCENA01_016);

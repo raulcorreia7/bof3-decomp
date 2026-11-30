@@ -80,7 +80,7 @@ MATCH void Title_WaitInput(void) { /* func_801D0F00 */
         UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
         sel  = g_SndBGMId;
         bank = D_80143F20;
-        SND_BGMFadeOut(sel, bank, 8);
+        SND_BGMFadeOut(sel, bank, BGM_CUE_SHAPE_DEFAULT);
         g_UITitleState = g_UITitleState + 1u;
     }
     Title_DrawChoicePrompt();

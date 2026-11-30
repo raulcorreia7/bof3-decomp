@@ -92,7 +92,7 @@ MATCH void Scene_DaunaMineAdultPart1Run(void) {
 
         case 7:
             if (g_ScriptVarsReq.byte == 0x24) {
-                SND_BGMPlay(4, 0x69, 8);
+                SND_BGMPlay(4, 0x69, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 8;
             }
             break;

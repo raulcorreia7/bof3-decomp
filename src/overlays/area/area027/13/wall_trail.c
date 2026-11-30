@@ -3,7 +3,7 @@
 
 /* Dispatch handlers, indexed by work byte +0x01. */
 static Callback s_WallTrailModeRoutines[6] = {
-    func_801F2C74, func_801F2D5C, func_801F3164, func_801F31CC, func_801F32B0, func_801F33A8,
+    Area_WallTrailStart, Area_WallTrailSpin, func_801F3164, func_801F31CC, func_801F32B0, func_801F33A8,
 };
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
 u8 D_801F3ACC[4760] = {
@@ -163,7 +163,8 @@ MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(s_WallTrailModeRoutines, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C74(void) {
+/* func_801F2C74 */
+MATCH void Area_WallTrailStart(void) {
     s32  i;
     s32* dst;
     s16  angle;
@@ -186,7 +187,8 @@ MATCH void func_801F2C74(void) {
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_801F2D5C(void) {
+/* func_801F2D5C */
+MATCH void Area_WallTrailSpin(void) {
     s32  inner;
     s32* arg;
     s32  outer;
@@ -211,10 +213,10 @@ MATCH void func_801F2D5C(void) {
             z                       = fld[-1];
             *(u16*)(fld)            = (y + 0x40);
             *(s32*)(void*)(fld - 1) = z - 0x200;
-            func_801F2E3C((AreaTrail*)arg);
+            Area_WallTrailPush((AreaTrail*)arg);
             inner++;
         } while ((inner & BYTE_MASK) < 4u);
-        func_801F2F0C(arg);
+        Area_WallTrailDraw(arg);
         fld += 0x26;
         outer++;
         arg += 0x26;
@@ -226,7 +228,8 @@ MATCH void func_801F2D5C(void) {
     }
 }
 
-MATCH void func_801F2E3C(AreaTrail* trail) {
+/* func_801F2E3C */
+MATCH void Area_WallTrailPush(AreaTrail* trail) {
     s32 out[4];
     s32 scratch[8];
     s32 i;
@@ -243,7 +246,8 @@ MATCH void func_801F2E3C(AreaTrail* trail) {
     Camera_ProjectPoint(out, trail->points);
 }
 
-MATCH void func_801F2F0C(const void* trail) {
+/* func_801F2F0C */
+MATCH void Area_WallTrailDraw(const void* trail) {
     const u8* work;
     u8        i;
     LINE_G2*  primitive;
@@ -413,7 +417,8 @@ MATCH POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture) {
     return primitive;
 }
 
-MATCH void func_801F35E0(void) {
+/* func_801F35E0 */
+MATCH void Area_AnswerSetMode1(void) {
     g_UIMessageRequest = RESET_SENTINEL;
     if ((g_UIMessageChoice & 0x1) == 0) {
         g_SceneEventState.mode = 1;
@@ -421,7 +426,8 @@ MATCH void func_801F35E0(void) {
     }
 }
 
-MATCH void func_801F3618(void) {
+/* func_801F3618 */
+MATCH void Area_AnswerSetMode2(void) {
     g_UIMessageRequest = RESET_SENTINEL;
     if ((g_UIMessageChoice & 0x1) == 0) {
         g_SceneEventState.mode = 2;

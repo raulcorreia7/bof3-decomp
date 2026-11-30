@@ -28,13 +28,4 @@ extern u8       D_80181B14;
 extern Callback g_BossModeRoutines[];
 extern Callback g_BossStepRoutines[];
 
-/* func_800C1D60 */
-void Boss_EnemyScriptMode(s32 mode);
-u8   func_800C1F30(u32 mode);
-void func_800C20A8(void);
-void func_800C22D0(void);
-
-/* func_800C1E58 */
-void Boss_EnemyScriptModeEnemy2(s32 mode);
-
 #endif

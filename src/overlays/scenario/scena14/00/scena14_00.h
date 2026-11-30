@@ -10,7 +10,7 @@ extern u8 D_80144908[];
 
 extern u8 D_80144F5F;
 
-/* kept: written as g_ScenarioState.flags_01, func_801F8850 changes size and the image symbols move. */
+/* kept: written as g_ScenarioState.flags_01, Scene_Mode2Begin changes size and the image symbols move. */
 extern u8 D_80146871;
 extern u8 D_80148660;
 
@@ -36,6 +36,7 @@ u16  func_801FA904(u8* tags, u16* messages);
 
 bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx);
 void func_801F8800(u8 amount);
-void func_801F8850(void);
+/* func_801F8850 */
+void Scene_Mode2Begin(void);
 
 #endif

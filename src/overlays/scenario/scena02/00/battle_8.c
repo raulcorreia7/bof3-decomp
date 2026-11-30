@@ -186,7 +186,7 @@ MATCH void Scene_Battle8Part2Run(void) {
                 break;
             }
             D_80146258 |= 8;
-            SND_BGMPlay(0x20, 0x64, 8);
+            SND_BGMPlay(0x20, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.step = 5;
             D_80146258 |= 0x80;
             break;

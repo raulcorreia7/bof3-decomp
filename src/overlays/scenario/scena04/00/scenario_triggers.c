@@ -15,7 +15,8 @@
     }
 
 /* The scena04 opening: the map flyover, the camera actors and the area change that follows it. */
-MATCH void func_801F8F98(void) {
+/* func_801F8F98 */
+MATCH void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScenarioState.timer_06 != 0) {
@@ -30,7 +31,7 @@ MATCH void func_801F8F98(void) {
             if (g_ScriptVars[0] != 0xC) {
                 break;
             }
-            SND_BGMFadeOut(g_SndBGMId, 100, 8);
+            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             g_ScenarioState.step = 2;
             break;
@@ -98,7 +99,7 @@ MATCH void func_801F8F98(void) {
             g_AreaCameraOffsetZ  = 0x400;
             Area_ScrollAdvance(0x100);
             g_ScriptVars[0]++;
-            SND_BGMStart(0x41, 100, 8);
+            SND_BGMStart(0x41, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             Scene_SetupParty(5);
             SCENE_SPAWN_AT(g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, 0x192, 0x3C);
             g_ScenarioState.timer_06 = 0x1E;

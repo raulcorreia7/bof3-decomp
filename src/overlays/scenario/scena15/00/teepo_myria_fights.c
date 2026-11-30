@@ -56,7 +56,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 g_SpawnedActors[slot].pos.y.fixed  = 0x278000;
                 g_SpawnedActors[slot].pos.z.fixed  = TO_COORD(Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, 0x278000));
             }
-            SND_BGMPlay(0x82, 0x64, 8);
+            SND_BGMPlay(0x82, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.timer_06 = 0x3C;
             g_ScenarioState.step     = 0xC;
             break;
@@ -108,7 +108,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 break;
             }
             func_801FCA3C(1);
-            SND_StartDecrescendo(0, 0, 0x64, 8);
+            SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 8);
             g_ScenarioState.timer_06 = 0;
             g_ScenarioState.step     = 0x12;
             break;

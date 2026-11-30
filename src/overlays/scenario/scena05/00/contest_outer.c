@@ -174,7 +174,7 @@ MATCH void Scene_ContestOuterPart2Run(void) {
         }
         case 29:
             if (g_ScriptVars[0] == 0x32) {
-                SND_BGMPlay(0x39, 0x64, 8);
+                SND_BGMPlay(0x39, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 0x1F;
             }
             break;

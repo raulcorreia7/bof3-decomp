@@ -199,7 +199,7 @@ MATCH void func_801F7230(void) {
             if (WINDOW_EFFECT_IDLE()) {
                 UI_ModeSet(UI_MODE_FADE_IN);
                 SsSetMVol(0, 0);
-                SND_BGMPlay(6u, 0x50, 8);
+                SND_BGMPlay(6u, 0x50, BGM_CUE_SHAPE_DEFAULT);
                 next  = &g_ScenarioState.step;
                 step  = *next;
                 flags = SCENA16_D_80146258;
@@ -466,7 +466,7 @@ MATCH void func_801F7790(void) {
         }
 
         case 9:
-            SND_BGMPlay(2u, 100, 0x20);
+            SND_BGMPlay(2u, BGM_CUE_LEVEL_DEFAULT, 0x20);
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_WORKER, TO_COORD(52), TO_COORD(67), FACING_RIGHT);
             g_ScenarioState.state_04 = 4;
             g_ScenarioState.step     = 0u;

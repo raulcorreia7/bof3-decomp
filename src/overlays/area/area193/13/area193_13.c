@@ -129,7 +129,7 @@ MATCH void func_801F2EA0(void) {
                 u8* flags;
 
                 g_ScriptVars[0] = 1;
-                SND_BGMStart(0x95, 100, 0x10);
+                SND_BGMStart(0x95, BGM_CUE_LEVEL_DEFAULT, 0x10);
                 UI_ModeSet(UI_MODE_FADE_IN);
                 flags           = &g_Scenario2Flags[0x60];
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;

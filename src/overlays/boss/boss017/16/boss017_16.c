@@ -1,12 +1,17 @@
 /* boss017: one source file; the bytes show no boundary inside this image. */
 #include "boss017_16.h"
 
+static void Boss_EnemyScriptMode(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
 /* func_800C1804 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
-MATCH void func_800C1848(void) {
+MATCH static void func_800C1848(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
@@ -17,46 +22,46 @@ MATCH void func_800C1848(void) {
 }
 
 /* func_800C18A0 */
-MATCH void Boss_RunStep(void) {
+MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
-MATCH void Boss_EndDefeat(void) {
+MATCH static void Boss_EndDefeat(void) {
     BOSS_FINISH_DEFEAT();
 }
 
 /* func_800C1964 */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C199C */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C19A4 */
-MATCH void Boss_DoNothing_800C19A4(void) {
+MATCH static void Boss_DoNothing_800C19A4(void) {
 }
 
 /* func_800C19AC */
-MATCH void Boss_DoNothing_800C19AC(void) {
+MATCH static void Boss_DoNothing_800C19AC(void) {
 }
 
 /* func_800C19B4 */
-MATCH void Boss_DoNothing_800C19B4(void) {
+MATCH static void Boss_DoNothing_800C19B4(void) {
 }
 
 /* func_800C19BC */
-MATCH void Boss_DoNothing_800C19BC(void) {
+MATCH static void Boss_DoNothing_800C19BC(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
         g_ScriptVars[0] = 0x14;
         Battle_EndVictory();
@@ -65,6 +70,6 @@ MATCH void Boss_ChooseBattleEnding(void) {
     }
 }
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(0);
 }

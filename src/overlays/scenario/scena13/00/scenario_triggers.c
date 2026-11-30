@@ -18,7 +18,7 @@ MATCH void func_801FA844(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            SND_BGMPlay(0x6F, 0x64, 0x10);
+            SND_BGMPlay(0x6F, BGM_CUE_LEVEL_DEFAULT, 0x10);
             g_ScenarioState.timer_06 = 0x96;
             g_ScenarioState.step     = 2;
             break;
@@ -123,7 +123,7 @@ MATCH void func_801FA844(void) {
             if (g_ScriptVars[0] != 9) {
                 break;
             }
-            SND_StartDecrescendo(0, 0, 0x64, 0x10);
+            SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x10);
             g_ScenarioState.timer_06 = 0x1E;
             g_ScenarioState.step     = 0x15;
             break;

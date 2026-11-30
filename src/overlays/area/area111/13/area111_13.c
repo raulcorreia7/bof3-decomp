@@ -6,7 +6,8 @@ MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2CA8(void) {
+/* func_801F2CA8 */
+MATCH void Area_RingGrowStart(void) {
     Actor* work = SELF(Actor);
 
     work->timer    = 40;
@@ -16,11 +17,12 @@ MATCH void func_801F2CA8(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x06));
 }
 
-MATCH void func_801F2CFC(void) {
+/* func_801F2CFC */
+MATCH void Area_RingGrowRun(void) {
     u8     remaining;
     Actor* actor;
 
-    func_801F2DA0(&SELF(Actor)->pos.x, (s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y);
+    Area_RingGrowDraw(&SELF(Actor)->pos.x, (s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y);
     actor     = SELF(Actor);
     remaining = --actor->timer;
     actor->screen_x += 0x40;
@@ -37,7 +39,8 @@ MATCH void Area_ClearActor(void) {
 
 /* Draws a band of 32 semi-transparent Gouraud quads between the rings of the
  * two radii around the position, alternating the shade at the two edges. */
-MATCH void func_801F2DA0(void* position, s32 radius1, s32 radius2) {
+/* func_801F2DA0 */
+MATCH void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
     VECTOR   point;
     VECTOR   last;
     DVECTOR  inner;
@@ -185,7 +188,8 @@ MATCH void func_801F3448(void) {
 }
 
 /* Walks the cell grid from the actor along its facing while the cells are empty and sets the script step count from the cells crossed. */
-MATCH void func_801F3460(void) {
+/* func_801F3460 */
+MATCH void Area_RelayPlatformMarkCell(void) {
     s16 x;
     s16 y;
     s8  offset;
@@ -225,7 +229,8 @@ done:
 
 /* Reads the cell the lead party member stands on and turns the lead's facing to
  * the direction the cell's event record asks for. */
-MATCH void func_801F35F4(void) {
+/* func_801F35F4 */
+MATCH void Area_RelayPlatformAttachAtLeader(void) {
     u8  col;
     u8  row;
     u8  cell;
@@ -252,14 +257,16 @@ MATCH void func_801F35F4(void) {
     }
 }
 
-MATCH void func_801F3768(void) {
+/* func_801F3768 */
+MATCH void Area_RelayPlatformSetMemberBit(void) {
     void* state;
 
     state           = g_Self;
     g_ScriptVars[3] = 0x10 << FIELD(u32, state, 0x18u);
 }
 
-MATCH void func_801F3790(void) {
+/* func_801F3790 */
+MATCH void Area_RelayPlatformWaitMemberBit(void) {
     u32 slot = -(((s32)g_CurrentActor - (s32)g_PartyActors) * 0xD79435E5) >> 3;
 
     if (g_ScriptVars[3] != (16 << slot)) {
@@ -268,7 +275,8 @@ MATCH void func_801F3790(void) {
 }
 
 /* Place the current member on the grid: clear its old cell, then mark the cell under the task. */
-MATCH void func_801F3808(void) {
+/* func_801F3808 */
+MATCH void Area_RelayPlatformPlaceMember(void) {
     s16 x;
     s16 y;
     u8  index;
@@ -296,7 +304,8 @@ MATCH void func_801F3808(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
 
-MATCH void func_801F39E0(void) {
+/* func_801F39E0 */
+MATCH void Area_RelayPlatformAttachAhead(void) {
     u8  x;
     u8  y;
     u8  facing;
@@ -341,7 +350,8 @@ static inline s8 Area_SlideCell(s8 x, s8 y) {
 }
 
 /* Walks the cell grid from the actor along its facing up to a wall cell and starts the slide over the cells crossed. */
-MATCH void func_801F3BC0(void) {
+/* func_801F3BC0 */
+MATCH void Area_RelayPlatformSlideAhead(void) {
     s8  x;
     s8  y;
     s8  offset;

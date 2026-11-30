@@ -6,8 +6,12 @@ Area_ProbePartySlot0Type2 = { addr = 0x801F2ED0, type = "func", source = "Area_P
 Area_ProbePartySlot1Type3 = { addr = 0x801F2F50, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_ProbePartySlot2Type3 = { addr = 0x801F2FD0, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_RhapalaClearCells = { addr = 0x801F30D0, type = "func", source = "area094 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_ClaimSlotType1AtMember1 = { addr = 0x801F3118, type = "func", source = "claims actor type 1 at party member 1" }
+Area_ClaimSlotType1AtMember2 = { addr = 0x801F3198, type = "func", source = "claims actor type 1 at party member 2" }
 Area_SaveLeaderFacing = { addr = 0x801F3218, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ProbePartySlot0Type3 = { addr = 0x801F3230, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+Area_ClaimSlotType4AtMember1 = { addr = 0x801F32B0, type = "func", source = "claims actor type 4 at party member 1" }
+Area_ClaimSlotType4AtMember2 = { addr = 0x801F3330, type = "func", source = "claims actor type 4 at party member 2" }
 Area_RhapalaGiveGuildBadge = { addr = 0x801F33B0, type = "func", source = "area094 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ProbePartySlot0Type4 = { addr = 0x801F33E0, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 g_AreaAnswerMessages = { addr = 0x801F533C, source = "message id chosen by the answer in Area_AnswerPickMessage" }

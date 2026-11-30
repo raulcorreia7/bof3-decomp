@@ -1,12 +1,17 @@
 #include "boss004_13.h"
 
+static void Boss_EnemyScriptMode(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
 /* func_800C1860 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 /* func_800C18A4 */
-MATCH void Boss_InitEnemyScript(void) {
+MATCH static void Boss_InitEnemyScript(void) {
     Boss_StartEnemyScript(D_800C2720, Boss_EnemyScriptMode, D_800C2738);
 }
 
@@ -15,22 +20,22 @@ MATCH void func_800C18FC(void) {
     SYS_DISPATCH_TASK(D_800C2770, 2, g_Self);
 }
 
-MATCH void Boss_EndDefeat(void) {
+MATCH static void Boss_EndDefeat(void) {
     BOSS_FINISH_DEFEAT();
 }
 
 /* func_800C19C0 */
-MATCH void Boss_RunStep(void) {
+MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
-MATCH void func_800C1A04(void) {
+MATCH static void func_800C1A04(void) {
     Battle_RequestEnemyScript(4);
     SELF(PartyMember)->unk_09 = 60;
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C1A4C(void) {
+MATCH static void func_800C1A4C(void) {
     u8* result;
     u8  timer;
 
@@ -56,34 +61,34 @@ MATCH void func_800C1A4C(void) {
     Script_AnimStepLoop();
 }
 
-MATCH void func_800C1B9C(void) {
+MATCH static void func_800C1B9C(void) {
     Script_AnimStepLoop();
 }
 
 /* func_800C1BBC */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C1BF4 */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1BFC */
-MATCH void Boss_DoNothing_800C1BFC(void) {
+MATCH static void Boss_DoNothing_800C1BFC(void) {
 }
 
 /* func_800C1C04 */
-MATCH void Boss_DoNothing_800C1C04(void) {
+MATCH static void Boss_DoNothing_800C1C04(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
-MATCH void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         g_Game.battle_order = 7;
         g_Battle.outcome.options |= 0x80;
@@ -98,7 +103,7 @@ MATCH void Boss_ChooseBattleEnding(void) {
     }
 }
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         Battle_ShowActorEntry(0);
         Battle_ShowActorEntry(1);

@@ -1,6 +1,10 @@
 ["emi/world03/area144/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_DragnierPanesRun = { addr = 0x801F2C04, type = "func", source = "Dispatches the pane effect's mode routines; port routine at the same address as evidence" }
+Area_DragnierStart = { addr = 0x801F2C48, type = "func", source = "saves the draw flags, sets the pane draw flags and starts the panes" }
+Area_DragnierFadeWhenSettled = { addr = 0x801F2CA4, type = "func", source = "when the panes stop stepping fades them and plays the sound" }
+Area_DragnierWaitPanes = { addr = 0x801F2CFC, type = "func", source = "waits for the panes to stop stepping" }
+Area_DragnierRestoreDrawFlags = { addr = 0x801F2D44, type = "func", source = "puts the saved draw flags back" }
 Area_AdvanceMode = { addr = 0x801F2D70, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AdvanceMode_801F2D90 = { addr = 0x801F2D90, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AdvanceMode_801F2DB0 = { addr = 0x801F2DB0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }

@@ -120,7 +120,7 @@ MATCH void Scene_RooftopConfrontationRun(void) {
                 g_ScriptVars[0]      = 6;
                 g_ScenarioState.step = 19;
                 func_801C16B8();
-                SND_BGMPlay(0x1D, 0x64, 8);
+                SND_BGMPlay(0x1D, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_GameFlags |= 0x80;
             }
             break;

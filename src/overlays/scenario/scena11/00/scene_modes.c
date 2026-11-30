@@ -5,7 +5,7 @@
 MATCH void func_801F70BC(void) {
     u8* entity;
 
-    g_SceneEntityTypeRoutines[entity[1]]();
+    g_SceneEntityTypeHandlers[entity[1]]();
     g_AreaCameraRefreshCount = 2;
 }
 

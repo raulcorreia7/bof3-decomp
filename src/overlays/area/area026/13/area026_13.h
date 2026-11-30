@@ -16,15 +16,22 @@ void func_801F2D5C(s32* center, s32 radius);
 void func_801F2E04(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
 /* func_801F300C */
 void Area_AnswerPickMessageScript(void);
-void func_801F30D4(void);
-void func_801F30FC(void);
-void func_801F3124(void);
-void func_801F3174(void);
-void func_801F319C(void);
-void func_801F31C4(void);
+/* func_801F30D4 */
+void Area_ClearFlag41(void);
+/* func_801F30FC */
+void Area_SetFlag40(void);
+/* func_801F3124 */
+void Area_ClearFlag40(void);
+/* func_801F3174 */
+void Area_ClearFlag43(void);
+/* func_801F319C */
+void Area_SetFlag44(void);
+/* func_801F31C4 */
+void Area_ClearFlag44(void);
 void func_801F3280(void);
 void func_801F32B8(void);
-void func_801F3338(void);
+/* func_801F3338 */
+void Area_SetFlag46(void);
 /* func_801F2D1C */
 void Area_ClearActor(void);
 /* func_801F2D3C */

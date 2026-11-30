@@ -7,7 +7,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             SND_SeqStop(0, 0);
-            SND_BGMPlay(0x25, 0x64, 8);
+            SND_BGMPlay(0x25, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_020, 1);
             break;
         case 1:
@@ -266,7 +266,7 @@ MATCH void Scene_BalioSunderPart3Run(void) {
                 break;
             }
             SND_SeqStop(0, 0);
-            SND_BGMPlay(0xD, 0x64, 8);
+            SND_BGMPlay(0xD, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.step = 0x10;
             g_ScriptVars[0]      = 0x1E;
             Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, TO_COORD(0x22), TO_COORD(0x11), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);

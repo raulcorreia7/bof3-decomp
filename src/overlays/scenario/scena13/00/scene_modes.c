@@ -327,7 +327,7 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_DRAGNIER_ELDER_FIGHT) {
         SYS_SetFlag(g_SceneFlags, 0x1F);
         if (g_GameCellType == 2 && SYS_TestFlag(g_SceneFlags, 0x17) == 0) {
-            SND_StartDecrescendo(0, 0, 0x64, 0x10);
+            SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x10);
             func_801BE1B0(0);
             g_ScenarioState.state_04 = 7;
             g_ScenarioState.step     = 0;
@@ -449,7 +449,7 @@ MATCH void func_801F873C(void) {
                     g_SpawnedActors[D_801FBFEC].header.flags = 1;
                     g_SpawnedActors[D_801FBFEC].type         = 0x75;
                 }
-                SND_BGMFadeOut(0x71, 100, 8);
+                SND_BGMFadeOut(0x71, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 2;
             }
             break;
@@ -486,7 +486,7 @@ MATCH void func_801F873C(void) {
                     g_SpawnedActors[D_801FBFEC].header.flags = 1;
                     g_SpawnedActors[D_801FBFEC].type         = 0x75;
                 }
-                SND_BGMFadeOut(0x71, 100, 8);
+                SND_BGMFadeOut(0x71, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 6;
             }
             break;

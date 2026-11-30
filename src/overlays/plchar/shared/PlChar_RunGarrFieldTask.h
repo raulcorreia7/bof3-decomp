@@ -1,8 +1,5 @@
 /* Handles Garr's actor or queues an interaction; verify every image after a change. */
 
-s8  PlChar_FindGarrActorSlot(void);
-s32 PlChar_FollowerInReach(u8 index);
-
 #define PLCHAR_RUN_GARR_FIELD_TASK(check_actor)                                                                    \
     u8  actor_slot;                                                                                                \
     u8  other_slot;                                                                                                \

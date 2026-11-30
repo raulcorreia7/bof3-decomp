@@ -695,7 +695,7 @@ MATCH void func_801F8C00(void) {
                 }
                 g_ScenarioState.timer_06 = 0xC8;
                 g_ScenarioState.step     = 11;
-                SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], 0x64, 0xC8);
+                SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0xC8);
             }
             break;
         case 11:
@@ -1215,7 +1215,7 @@ MATCH void func_801FA6BC(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScriptVars[0] == 0x1F) {
-                SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, 0x64, 0x20);
+                SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScenarioState.step = 1;
             }
             break;
@@ -2358,7 +2358,8 @@ MATCH void func_801FDA0C(Actor* actor) {
     actor->unk_7E += 1;
 }
 
-MATCH void func_801FDA74(void) {
+/* func_801FDA74 */
+MATCH void Scene_SetFlag25(void) {
     SYS_SetFlag(g_SceneFlags, 25U);
 }
 

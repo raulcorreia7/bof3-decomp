@@ -34,17 +34,7 @@ extern PartyMember D_801EB860;
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss013+16.toml. */
 
-u8   func_800C2138(u32 mode);
-void func_800C2348(void);
-void func_800C243C(void);
-
 /* func_800C18FC */
 void func_800C18FC(s32 mode);
-
-/* func_800C1B14 */
-void Boss_EnemyScriptMode(s32 mode);
-
-/* func_800C1E58 */
-void Boss_EnemyScriptModeEnemy2(s32 mode);
 
 #endif

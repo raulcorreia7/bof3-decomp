@@ -20,12 +20,4 @@ extern Callback g_BossEnemyScriptEnemy3Routines[];
 extern Callback g_BossModeRoutines[];
 extern Callback g_BossEnemyScriptModeRoutines[];
 
-/* func_800C19F8 */
-void Boss_EnemyScriptModeEnemy2(s32 mode);
-/* func_800C1AFC */
-void Boss_EnemyScriptModeEnemy3(s32 mode);
-
-/* func_800C18C4 */
-void Boss_EnemyScriptMode(s32 mode);
-
 #endif

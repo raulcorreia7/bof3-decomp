@@ -7,7 +7,7 @@
    (boss012), func_800C1B7C (boss038), func_800C1C0C (boss004), func_800C1D50 (boss002), func_800C1D70 (boss033),
    func_800C1D78 (boss036), func_800C1E50 (boss001), func_800C1F9C (boss008), func_800C200C (boss013), func_800C2114
    (boss018), func_800C2340 (boss034), func_800C24A0 (boss055), func_800C2B60 (boss025) */
-MATCH void Boss_InstallBattleHooks(void) {
+MATCH static void Boss_InstallBattleHooks(void) {
     g_Battle.choose_ending_hook = Boss_ChooseBattleEnding;
     g_Battle.end_hook           = Boss_EndBattle;
     g_Battle.boss_event_hook    = Boss_RunBattleEvent;

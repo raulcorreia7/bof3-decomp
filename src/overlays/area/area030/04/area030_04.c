@@ -4342,7 +4342,7 @@ MATCH void Fishing_HookedStart(void) {
     g_SpawnedActors[4].header.mode = (counter + 1);
 
     g_AreaScrollTargetCoordY.fixed = *(u32*)(D_801468C0 + g_FishingHookedFish * 152);
-    SND_StartDecrescendo(0, 0, 0x64, 8);
+    SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 8);
     g_SpawnedActors[3].header.mode = 7;
     SELF(FishingState)->sub_index += 1;
 }
@@ -4353,7 +4353,7 @@ MATCH void Fishing_HookedStart(void) {
 MATCH void Fishing_HookedWaitBanner(void) {
     if (g_SpawnedActors[4].header.mode == 3) {
         SND_SeqStop(0, 0);
-        SND_BGMPlay(0x29, 0x64, 8);
+        SND_BGMPlay(0x29, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         Fishing_BannerRequest(2);
         g_SpawnedActors[5].header.mode += 1;
         SELF(FishingState)->timer = 0;
@@ -4411,7 +4411,7 @@ MATCH void Fishing_HookedReel(void) {
         D_80146889[g_FishingHookedFish * sizeof(FishingSelectionState)] = 6;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
         SND_SeqStop(0, 1);
-        SND_BGMPlay(0x2A, 0x64, 8);
+        SND_BGMPlay(0x2A, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         Script_Request(0xA);
         SELF(FishingState)->sub_index = 3;
         return;
@@ -4861,7 +4861,7 @@ MATCH void Fishing_CatchSlideOut(void) {
             *counter += 1;
         }
         SND_SeqStop(0, 1);
-        SND_BGMPlay(0x28, 0x64, 8);
+        SND_BGMPlay(0x28, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     }
     Script_AnimStepLoop();

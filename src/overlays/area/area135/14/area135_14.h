@@ -54,7 +54,8 @@ void Area_BlackShipMarkersPlace(s32 value);
 /* func_801F3308 */
 void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans);
 /* Whether a party member stands at the cell. */
-bool func_801F60E0(void);
+/* func_801F60E0 */
+bool Area_BlackShipTestPartyInZone(void);
 
 /* D_801F6218 */
 extern Callback g_AreaBlackShipPanelRoutines[];
@@ -114,7 +115,8 @@ s32             Area_BlackShipStepTrigger(s32 x, s32 y);
 s32             func_801F5BCC(s16 height);
 /* func_801F5C60 */
 u8              Area_BlackShipFindActorAtCell(s32 x, s32 y);
-u8              func_801F5D1C(void);
+/* func_801F5D1C */
+u8              Area_BlackShipFindFreeRow(void);
 /* The overlay's companion steps the wrappers enter. */
 /* func_801F5D98 */
 void            Area_BlackShipBlockCells(void);

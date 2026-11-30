@@ -11,6 +11,8 @@ Scene_RunActorMode_801F7A84 = { addr = 0x801F7A84, type = "func", source = "disp
 Scene_RunFrame = { addr = 0x801F8124, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeRun = { addr = 0x801F863C, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F8678, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_Mode1Run = { addr = 0x801F8680, type = "func", source = "port run 1 of the state table" }
+Scene_Mode2Run = { addr = 0x801F8F98, type = "func", source = "port run 2 of the state table" }
 Scene_DispatchActor = { addr = 0x801F9D48, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_Scenario4TestStepTrigger = { addr = 0x801F9DB4, type = "func", source = "Scenario 4's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_ShowMessage = { addr = 0x801F9FD0, type = "func", source = "Starts the area message of the given index, switches the game state to 2 and sets the script-active flag." }

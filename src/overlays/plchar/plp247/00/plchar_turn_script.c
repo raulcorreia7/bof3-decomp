@@ -2,7 +2,7 @@
 #include "plp247_00.h"
 
 /* func_801CE404 */
-MATCH void PlChar_RunGarrRouteMode(void) {
+MATCH static void PlChar_RunGarrRouteMode(void) {
     g_PlCharGarrRouteModeRoutines[SELF(Actor)->header.step]();
 }
 

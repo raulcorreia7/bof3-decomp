@@ -32,10 +32,5 @@ extern Callback     g_BossModeRoutines[];
 /* The three battle hooks the image installs; the addresses are in config/symbols/emi+boss+boss001+13.toml. */
 
 /* The enemy-work mode dispatch each installer publishes at unk_E4. */
-/* func_800C1E00 */
-void Boss_EnemyScriptMode(s32 mode);
-
-/* func_800C1AF0 */
-void Boss_EnemyScriptMode_800C1AF0(s32 mode);
 
 #endif

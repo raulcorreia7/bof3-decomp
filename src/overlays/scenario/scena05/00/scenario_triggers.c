@@ -156,7 +156,8 @@ MATCH void func_801FC8A0(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FD5C0, 6, va
 MATCH void Scene_ModeIdle_801FCA98(void) {
 }
 
-MATCH void func_801FCAA0(void) {
+/* func_801FCAA0 */
+MATCH void Scene_Mode21Begin(void) {
     if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
         SYS_SetFlag(g_SceneFlags, 2U);
         Game_SetScriptActive();

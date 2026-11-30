@@ -6,11 +6,11 @@
 #include "overlays/plchar/shared/PlChar_ProbeFacingClearance.h"
 
 /* func_801D07D0 */
-MATCH void PlChar_RunCharacterRouteMode(void) {
+MATCH static void PlChar_RunCharacterRouteMode(void) {
     g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
 }
 
 /* func_801D0814 */
-MATCH void PlChar_RunCharacterMode(void) {
+MATCH static void PlChar_RunCharacterMode(void) {
     g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
 }

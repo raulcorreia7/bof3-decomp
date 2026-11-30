@@ -7,7 +7,8 @@ MATCH s32 Area_DragnierPanesRun(void) {
     SYS_DISPATCH_BYTE(g_AreaDragnierPanesRoutines, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_DragnierStart(void) {
     Actor* work;
 
     work            = SELF(Actor);
@@ -18,7 +19,8 @@ MATCH void func_801F2C48(void) {
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_801F2CA4(void) {
+/* func_801F2CA4 */
+MATCH void Area_DragnierFadeWhenSettled(void) {
     if (Area_DragnierStepPanes() == 0) {
         Area_DragnierFadePanes();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
@@ -26,13 +28,15 @@ MATCH void func_801F2CA4(void) {
     }
 }
 
-MATCH void func_801F2CFC(void) {
+/* func_801F2CFC */
+MATCH void Area_DragnierWaitPanes(void) {
     if (Area_DragnierStepPanes() == 0) {
         SELF(Actor)->header.mode += 1;
     }
 }
 
-MATCH void func_801F2D44(void) {
+/* func_801F2D44 */
+MATCH void Area_DragnierRestoreDrawFlags(void) {
     Actor* work;
 
     work            = SELF(Actor);

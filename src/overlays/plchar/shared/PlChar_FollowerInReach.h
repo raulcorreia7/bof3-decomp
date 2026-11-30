@@ -3,7 +3,7 @@
 
 #include "battle/records.h"
 
-MATCH s32 PlChar_FollowerInReach(u8 index) {
+MATCH static s32 PlChar_FollowerInReach(u8 index) {
     s32 i;
 
     for (i = 1; i < g_PartySize; i++) {

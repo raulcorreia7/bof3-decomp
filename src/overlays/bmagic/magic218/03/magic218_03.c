@@ -41,7 +41,8 @@ MATCH void func_801EEC5C(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEE5C(void) {
+/* func_801EEE5C */
+MATCH void BMagic_AuraBreathDomeRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801EF774, BMagic_AuraBreathDomeDraw);
 }
 

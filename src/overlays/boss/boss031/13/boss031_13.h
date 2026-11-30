@@ -18,7 +18,4 @@ extern Callback g_BossEnemyScriptModeRoutines[];
 extern u16      g_BossEnemyActions[];
 extern u8       g_BossEnemyScript[];
 
-/* func_800C1978 */
-void Boss_EnemyScriptMode(s32 mode);
-
 #endif

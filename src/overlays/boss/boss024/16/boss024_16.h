@@ -20,7 +20,5 @@ extern Callback D_800C1BC4[];
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss024+16.toml. */
 
 /* The enemy-work mode dispatch each installer publishes at unk_E4. */
-/* func_800C18A0 */
-void Boss_EnemyScriptMode(s32 mode);
 
 #endif

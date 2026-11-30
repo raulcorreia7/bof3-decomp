@@ -9,7 +9,7 @@ extern u8       D_80145F09;
 extern u8       D_80145FA8;
 extern s16      D_801492DA;
 /* D_801FAEC0 */
-extern Callback g_SceneEntityTypeRoutines[];
+extern Callback g_SceneEntityTypeHandlers[];
 /* D_801FAF24 */
 
 extern u8       D_801FAECC[];

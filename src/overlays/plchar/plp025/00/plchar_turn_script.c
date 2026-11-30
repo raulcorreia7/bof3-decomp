@@ -2,7 +2,7 @@
 #include "plp025_00.h"
 
 /* func_801CE404 */
-MATCH void PlChar_RunRyuRouteMode(void) {
+MATCH static void PlChar_RunRyuRouteMode(void) {
     g_PlCharRyuRouteModeStepRoutines[SELF(Actor)->header.step]();
 }
 
@@ -11,7 +11,7 @@ MATCH void PlChar_RunRyuRouteMode(void) {
 #include "overlays/plchar/shared/func_801CE628.h"
 
 /* func_801CE72C */
-MATCH void PlChar_RunWalkProbeMode(void) {
+MATCH static void PlChar_RunWalkProbeMode(void) {
     SYS_DISPATCH_TASK(g_PlCharWalkProbeModeRoutines, 2, g_Self);
 }
 

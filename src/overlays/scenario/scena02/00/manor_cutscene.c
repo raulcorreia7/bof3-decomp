@@ -54,7 +54,7 @@ MATCH void Scene_ManorCutsceneRun(void) {
                 g_ScenarioState.step = 5;
                 Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5E), TO_COORD(0x49), 0x8D);
             }
-            SND_BGMPlay(0x21, 100, 8);
+            SND_BGMPlay(0x21, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             break;
         case 5:
             if (g_ScriptVars[0] == 1) {

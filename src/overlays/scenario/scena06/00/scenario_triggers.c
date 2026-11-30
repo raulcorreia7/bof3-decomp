@@ -79,7 +79,8 @@ MATCH void Scene_RhapalaDockPart1BeginAtStep15(void) {
     SYS_SetFlag(g_SceneFlags, 4);
 }
 
-MATCH void func_801FCF98(void) {
+/* func_801FCF98 */
+MATCH void Scene_SetFlag12(void) {
     SYS_SetFlag(g_SceneFlags, 12U);
 }
 

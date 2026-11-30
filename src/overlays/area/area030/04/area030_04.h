@@ -939,7 +939,7 @@ void Fishing_DrawNewRecord(void);
 static inline void WorldAdvanceFishingSubState(u8 subState) {
     if (g_SpawnedActors[4].header.mode == 3) {
         SND_SeqStop(0, 1);
-        SND_BGMPlay(0x28, 0x64, 8);
+        SND_BGMPlay(0x28, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
         Fishing_BannerRequest(subState);
         SELF(FishingState)->sub_index += 1;

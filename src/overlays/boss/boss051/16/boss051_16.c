@@ -1,19 +1,24 @@
 /* boss051: one source file; the bytes show no boundary inside this image. */
 #include "boss051_16.h"
 
+static void Boss_EnemyScriptMode(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
 /* func_800C1814 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"
 
 /* func_800C18BC */
-MATCH void Boss_RunStep(void) {
+MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
-MATCH void func_800C1900(void) {
+MATCH static void func_800C1900(void) {
     u8           slot;
     PartyMember* work;
 
@@ -26,10 +31,10 @@ MATCH void func_800C1900(void) {
 
 /* Boss_DoNothing_800C1984 */
 /* func_800C1984 */
-MATCH void Boss_DoNothing_800C1984(void) {
+MATCH static void Boss_DoNothing_800C1984(void) {
 }
 
-MATCH void func_800C198C(void) {
+MATCH static void func_800C198C(void) {
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
         Battle_TriggerCritical();
         func_801E567C();
@@ -37,30 +42,30 @@ MATCH void func_800C198C(void) {
 }
 
 /* func_800C19C4 */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C19FC */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1A04 */
-MATCH void Boss_DoNothing_800C1A04(void) {
+MATCH static void Boss_DoNothing_800C1A04(void) {
 }
 
 /* Boss_DoNothing_800C1A0C */
 /* func_800C1A0C */
-MATCH void Boss_DoNothing_800C1A0C(void) {
+MATCH static void Boss_DoNothing_800C1A0C(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
         g_ScenarioState.step = 15;
         Battle_EndVictory();
@@ -69,7 +74,7 @@ MATCH void Boss_ChooseBattleEnding(void) {
     }
 }
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
 }
 
 MATCH void func_800C1AA8(void) {
@@ -79,7 +84,7 @@ MATCH void func_800C1AA8(void) {
     steps[SELF(PartyMember)->header.mode]();
 }
 
-MATCH void func_800C1B14(void) {
+MATCH static void func_800C1B14(void) {
     PartyMember* saved;
     PartyMember* battler;
     PartyMember* work;
@@ -104,7 +109,7 @@ MATCH void func_800C1B14(void) {
     SELF_SET(saved);
 }
 
-MATCH void func_800C1BF0(void) {
+MATCH static void func_800C1BF0(void) {
     PartyMember* battler;
     s32          value;
     u8           value2;
@@ -135,7 +140,7 @@ MATCH void func_800C1BF0(void) {
     SELF(PartyMember)->timer = value3 - 1;
 }
 
-MATCH void func_800C1CE4(void) {
+MATCH static void func_800C1CE4(void) {
     PartyMember* saved;
 
     saved  = SELF(PartyMember);

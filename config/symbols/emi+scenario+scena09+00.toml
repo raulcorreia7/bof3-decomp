@@ -39,7 +39,10 @@ Scene_YggdrasilMasterPart4BeginAtStep5 = { addr = 0x801FC668, type = "func", sou
 Scene_YggdrasilMasterPart3BeginAtStep5 = { addr = 0x801FC6A4, type = "func", source = "trigger that sets the scene mode to 4 at step 5" }
 Scene_WyndiaCastleBasementPart1Begin = { addr = 0x801FC6DC, type = "func", source = "trigger that sets the scene mode to 10 at step 0" }
 Scene_WyndiaCastleBasementPart1BeginAtStep1 = { addr = 0x801FC710, type = "func", source = "trigger that sets the scene mode to 10 at step 1" }
+Scene_SetFlag14 = { addr = 0x801FC788, type = "func", source = "sets Flag 14" }
 Scene_HiddenFactoryPart1BeginAtStep100 = { addr = 0x801FC7B0, type = "func", source = "trigger that sets the scene mode to 6 at step 100" }
+Scene_SetFlag16 = { addr = 0x801FC7E8, type = "func", source = "sets Flag 16" }
+Scene_SetFlag20 = { addr = 0x801FC810, type = "func", source = "sets Flag 20" }
 Scene_HiddenFactoryPart3BeginAtStep15 = { addr = 0x801FC838, type = "func", source = "trigger that sets the scene mode to 8 at step 15" }
 Scene_ModeIdle_801FC870 = { addr = 0x801FC870, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_WyndiaCastleBasementPart2Begin = { addr = 0x801FC878, type = "func", source = "trigger that sets the scene mode to 15 at step 0" }

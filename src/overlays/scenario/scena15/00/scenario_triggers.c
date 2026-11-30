@@ -2,7 +2,8 @@
 #include "scena15_00.h"
 
 /* Scene 15's step script: the rooftop approach, the battle and the world-map return. */
-MATCH void func_801FCBAC(void) {
+/* func_801FCBAC */
+MATCH void Scene_Mode6Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -60,7 +61,7 @@ MATCH void func_801FCBAC(void) {
             if (!(u8)Scene_SpawnActor(0x31, g_AreaCameraAngle.vx, D_801492DA, D_801492DC, 0x20, 0x380)) {
                 break;
             }
-            SND_BGMPlay(0x5F, 100, 8);
+            SND_BGMPlay(0x5F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.step = 6;
             break;
         case 6:
@@ -97,7 +98,7 @@ MATCH void func_801FCBAC(void) {
             if (g_ScriptVars[0] != 0xE) {
                 break;
             }
-            SND_StartDecrescendo(0, 0, 100, 0x10);
+            SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x10);
             g_ScenarioState.step = 0xB;
             break;
         case 11:
@@ -226,7 +227,7 @@ MATCH void func_801FCBAC(void) {
             if (g_ScriptVars[0] != 7) {
                 break;
             }
-            SND_BGMPlay(0x5F, 100, 8);
+            SND_BGMPlay(0x5F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             D_801FE750           = 1;
             D_801FE754           = 3;
             g_ScenarioState.step = 0x1A;
@@ -428,7 +429,7 @@ MATCH void func_801FCBAC(void) {
             break;
         case 51:
             if (g_ScriptVars[0] == 0x15) {
-                SND_StartDecrescendo(0, 0, 100, 8);
+                SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 8);
                 SND_SEPlay(2);
                 UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
                 g_ScenarioState.step = 0x34;
@@ -525,7 +526,8 @@ MATCH void Scene_Mode3BeginAtStep50(void) {
     g_ScenarioState.step     = 0x32;
 }
 
-MATCH void func_801FDE64(void* entity) {
+/* func_801FDE64 */
+MATCH void Scene_SetFlag13AndSetupParty11AndAdvanceActor(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -535,7 +537,8 @@ MATCH void func_801FDE64(void* entity) {
     actor->unk_7E = actor->unk_7E + 1;
 }
 
-MATCH void func_801FDEB4(void* entity) {
+/* func_801FDEB4 */
+MATCH void Scene_SetFlag14AndSetupParty12AndAdvanceActor(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -545,7 +548,8 @@ MATCH void func_801FDEB4(void* entity) {
     actor->unk_7E = actor->unk_7E + 1;
 }
 
-MATCH void func_801FDF04(void* entity) {
+/* func_801FDF04 */
+MATCH void Scene_SetFlag12AndAdvanceActor(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -554,7 +558,8 @@ MATCH void func_801FDF04(void* entity) {
     actor->unk_7E = actor->unk_7E + 1;
 }
 
-MATCH void func_801FDF4C(void* entity) {
+/* func_801FDF4C */
+MATCH void Scene_SetFlag16AndSetupParty14AndAdvanceActor(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -564,7 +569,8 @@ MATCH void func_801FDF4C(void* entity) {
     actor->unk_7E = actor->unk_7E + 1;
 }
 
-MATCH void func_801FDF9C(void* entity) {
+/* func_801FDF9C */
+MATCH void Scene_SetFlag15AndSetupParty13AndAdvanceActor(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -574,7 +580,8 @@ MATCH void func_801FDF9C(void* entity) {
     actor->unk_7E = actor->unk_7E + 1;
 }
 
-MATCH void func_801FDFEC(void* entity) {
+/* func_801FDFEC */
+MATCH void Scene_ActivateScriptAndAdvanceActor(void* entity) {
     Actor* actor;
 
     actor = entity;
