@@ -10,7 +10,8 @@ MATCH static void func_801F2C08(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetZ.h"
 
-MATCH void func_801F2C40(void) {
+/* func_801F2C40 */
+MATCH void Area_TurnSoundEffect(void) {
     u8 slot;
 
     if (!(SELF(Actor)->direction & 0x1)) {

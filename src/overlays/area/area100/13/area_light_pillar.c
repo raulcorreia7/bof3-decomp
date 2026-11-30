@@ -61,7 +61,8 @@ MATCH s32 Area_WyndiaBasementStepTrigger(s32 x, s32 y) {
     return 0;
 }
 
-MATCH static void func_801F3B20(void) {
+/* func_801F3B20 */
+MATCH static void Area_TriggerSetFlag69(void) {
     SYS_SetFlag(g_SceneEventFlags, 69);
     Area_CellSetPalette(74, 30);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));
@@ -71,7 +72,8 @@ MATCH static void func_801F3B20(void) {
     Area_CellSetCode(77, 52, 161);
 }
 
-MATCH static void func_801F3B9C(void) {
+/* func_801F3B9C */
+MATCH static void Area_TriggerSetFlag64(void) {
     SYS_SetFlag(g_SceneEventFlags, 64);
     Area_CellSetPalette(74, 47);
     Scene_StartEvent(0x1C, 0);
