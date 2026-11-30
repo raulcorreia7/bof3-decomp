@@ -456,8 +456,8 @@ MATCH void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
 
 #include "overlays/menu/shared/Menu_DrawEquipStatWindow.h"
 
-const char g_MenuInventoryCountFormat[8] = "%3d/%3d";
-const u8   D_801D0D48[4]                 = {0, 0, 0, 0};
+const char g_MenuInventoryCountFormat[] = "%3d/%3d";
+const u8   D_801D0D48[4]                = {0, 0, 0, 0};
 
 #include "overlays/menu/shared/Menu_DrawClutStrip.h"
 
@@ -485,7 +485,7 @@ MATCH void func_801D835C(MenuChoicePanel* panel) {
     y    = panel->pos.vy;
     do {
         if (*list != 0) {
-            locked = (u8)func_801AF5B0(panel->type, D_80148656, *list) == 0;
+            locked = (u8)Char_CanUseAbility(panel->type, D_80148656, *list) == 0;
             shade  = locked ? UI_TEXT_DIM : UI_TEXT_NORMAL;
             if (n == panel->drawn_cursor) {
                 shade = UI_TEXT_HIGHLIGHT;

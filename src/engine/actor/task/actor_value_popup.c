@@ -6,7 +6,7 @@ MATCH void Actor_ValuePopupRun(void) {
     g_ActorValuePopupModeRoutines[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_8019F310(void) {
+MATCH void Actor_ValuePopupStart(void) {
     u8 alt;
 
     alt                            = g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP;
@@ -22,7 +22,7 @@ MATCH void func_8019F310(void) {
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_8019F384(void) {
+MATCH void Actor_ValuePopupHold(void) {
     s32 offset;
 
     SELF(Actor)->timer -= 1;
@@ -34,7 +34,7 @@ MATCH void func_8019F384(void) {
     }
 }
 
-MATCH void func_8019F430(void) {
+MATCH void Actor_ValuePopupFall(void) {
     s32    heightOffset;
     s32    step;
     Actor* record;
@@ -57,7 +57,7 @@ MATCH void func_8019F430(void) {
                           slot->unk_06, slot->clut_select);
 }
 
-MATCH void func_8019F4F8(void) {
+MATCH void Actor_ValuePopupBounce(void) {
     u8  timer;
     s32 step;
     s32 active;
@@ -190,7 +190,7 @@ MATCH void Actor_RunTaskMode(void) {
     g_TaskModeRoutines[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_8019F9D0(void) {
+MATCH void Actor_SelectModeFromParam(void) {
     SELF(Actor)->header.mode = SELF(Actor)->param.unk_0B;
     ACTOR_CLEAR_STEP();
     SELF(Actor)->unk_03 = 0;

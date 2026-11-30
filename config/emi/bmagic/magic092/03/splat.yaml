@@ -19,5 +19,9 @@ segments:
     align: 4
     subsegments:
       - [0x1BBC, bin, g_BMagicEffectModeRoutines]
+      - [0x1BC0, bin, g_BMagicFireblastTargetStepRoutines]
+      - [0x1BD0, bin, g_BMagicFireblastSlotModeRoutines]
+      - [0x1BD8, bin, g_BMagicFireblastFlameStepRoutines]
+      - [0x1BE8, bin, g_BMagicFireblastGlowStepRoutines]
       - [0x1BF8, bin, g_BMagicFireblastEffects]
   - [0x3278]

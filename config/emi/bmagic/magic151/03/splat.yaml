@@ -8,6 +8,9 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
+      - [0x10, bin, g_BMagicAccessionSoloStepRoutines]
+      - [0x24, bin, g_BMagicAccessionMergeStepRoutines]
+      - [0x38, bin, g_BMagicAccessionSequenceStepRoutines]
       - [0x50, c, magic151_03]
       - [0x2808, c, bmagic_accession]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.

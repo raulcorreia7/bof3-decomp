@@ -18,4 +18,6 @@ segments:
     align: 4
     subsegments:
       - [0x158, bin, g_Scenario18Handlers]
+      - [0x178, bin, g_SceneStateRoutines]
+      - [0x17C, bin, g_SceneActorDispatch]
   - [0x188]

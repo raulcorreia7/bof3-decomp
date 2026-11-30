@@ -9,7 +9,7 @@ MATCH void Actor_ReadValue(void) {
         index               = Script_FindSlot(*(u8*)&SELF(Actor)->unk_18);
         SELF(Actor)->unk_32 = g_Actors[index].unk_32;
     } else {
-        index = func_8014DE78();
+        index = Area_FindOverlappingActor();
         if (index != -1) {
             SELF(Actor)->unk_32 = g_Actors[index].unk_32;
         }

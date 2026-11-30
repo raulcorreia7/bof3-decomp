@@ -16,7 +16,7 @@ Callback    g_Commu03StepRoutines[3]      = {Fairy_RunMusicRoomOpen, Fairy_RunMu
 Callback    g_Commu03Step0StepRoutines[2] = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
 Callback    g_Commu03Step1StepRoutines[2] = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
 Callback    g_Commu03Step2StepRoutines[4] = {Fairy_RestoreMusicRoomBgm, Fairy_PlayRestoredBgm, Fairy_SlideOutMusicRoom, Fairy_EndCommuScene};
-static char s_gap_801D18F4[4]             = ">>>";
+static char s_gap_801D18F4[]              = ">>>";
 static u8   s_gap_801D18F8[8]             = {
     0x81, 0x00, 0x00, 0x00, 0x82, 0x00, 0x00, 0x00,
 };

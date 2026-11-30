@@ -16,6 +16,8 @@ segments:
     vram: 0x801F065C
     align: 4
     subsegments:
-      - [0x1A5C, bin, D_801F065C]
+      - [0x1A5C, bin, magic059_03_data]
+      - [0x1A6C, bin, g_BMagicEffectModeRoutines]
+      - [0x1A84, bin, g_BMagicTornadoMoteTaskRoutines]
       - [0x1A94, bin, D_801F0694]
   - [0x25D4]

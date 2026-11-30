@@ -26,7 +26,7 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
     y    = task->pos.vy;
     for (n = 0; n < 10; n++, y += 13, text++) {
         if (*text != 0) {
-            disabled = (u8)func_801AF5B0(task->v.abilities.type, D_80148656, *text) == 0;
+            disabled = (u8)Char_CanUseAbility(task->v.abilities.type, D_80148656, *text) == 0;
             color    = -disabled & 0x7;
             if (n == task->flags) {
                 color = 2;

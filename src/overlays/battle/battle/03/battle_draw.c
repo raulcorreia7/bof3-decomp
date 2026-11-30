@@ -10,7 +10,7 @@
 /* func_801D94D4 */
 MATCH void Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value) {
     u8    index;
-    u8    temp;
+    u8    glyph;
     u8    digit;
     SPRT* packet;
     u16   clut;
@@ -24,9 +24,9 @@ MATCH void Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value) 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
 
     do {
-        temp = g_UITextFormatBuffer[index];
-        if (temp != ' ') {
-            g_UITextFormatBuffer[index] = temp - '0';
+        glyph = g_UITextFormatBuffer[index];
+        if (glyph != ' ') {
+            g_UITextFormatBuffer[index] = glyph - '0';
             packet                      = (SPRT*)g_GfxPrimCursor;
             clut                        = GetClut((clut_index & BYTE_MASK) << 4, STAGE_PALETTE_Y);
             packet->clut                = clut;
@@ -159,16 +159,16 @@ MATCH void Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade) {
 MATCH void Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans) {
     TILE* tile;
     u16   color;
-    u16   v;
+    u16   height;
 
     tile = (TILE*)g_GfxPrimCursor;
     SetTile(tile);
     setXY0(tile, x, y);
     tile->w = D_801EAE50[template_index * 2];
     color   = packed_color;
-    v       = D_801EAE52[template_index * 2];
+    height  = D_801EAE52[template_index * 2];
     setRGB0(tile, (color >> 7) & 0xF8, (color >> 2) & 0xF8, PSX_COLOR_R(packed_color) * 8);
-    tile->h = v;
+    tile->h = height;
     SetSemiTrans(tile, semi_trans);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
@@ -370,7 +370,7 @@ MATCH u8 func_801DA69C(u32 enemy_index) {
  * from the surviving ones, after sizing the enemy side. */
 MATCH void Battle_BuildCommandOrder(void) {
     BattleRank entries[BATTLE_PARTY_CHARACTERS_COUNT];
-    BattleRank temp;
+    BattleRank held;
     u8         n;
     u16        total;
     u8         i;
@@ -405,9 +405,9 @@ MATCH void Battle_BuildCommandOrder(void) {
         for (n = 0; n < count - 1; n++) {
             for (i = n + 1; i < count; i++) {
                 if (entries[n].value < entries[i].value) {
-                    temp       = entries[n];
+                    held       = entries[n];
                     entries[n] = entries[i];
-                    entries[i] = temp;
+                    entries[i] = held;
                 }
             }
         }

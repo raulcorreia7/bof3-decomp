@@ -241,7 +241,7 @@ MATCH void func_801D78FC(void) {
             return;
         }
         if (D_801ED648 == 0) {
-            if (func_801AF5B0(panel->v.abilities.type, panel->v.abilities.member, ability_id) == 0) {
+            if (Char_CanUseAbility(panel->v.abilities.type, panel->v.abilities.member, ability_id) == 0) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 return;
             }
@@ -259,14 +259,14 @@ MATCH void func_801D78FC(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
                 panel                       = &g_UIPanelTasks[MENU_START_PANEL_ITEMS + i];
-                panel->v.addr.unk_0A        = i;
+                panel->v.member.order       = i;
                 panel->panel                = 6;
                 panel->active               = 1;
                 panel->state                = 10;
                 panel->pos.vx               = SCREEN_WIDTH;
                 panel->mode                 = 0;
-                panel->v.addr.unk_0B        = 0;
-                panel->v.addr.unk_0C        = 0;
+                panel->v.member.row         = 0;
+                panel->v.member.shaded      = 0;
                 panel->pos.vy               = i * 54 + 62;
                 g_UIPanelTasks[i + 4].state = 7;
             }
@@ -276,7 +276,7 @@ MATCH void func_801D78FC(void) {
             D_80148658[0]             = 0;
             D_8014857D                = D_8014857C;
             D_80148651++;
-        } else if (func_801AF5B0(panel->v.abilities.type, panel->v.abilities.member, ability_id) != 0) {
+        } else if (Char_CanUseAbility(panel->v.abilities.type, panel->v.abilities.member, ability_id) != 0) {
             D_8014865B = 0;
             D_8014857D = D_8014857C;
             D_80148651 += 2;
@@ -317,7 +317,7 @@ MATCH void func_801D7E4C(void) {
         x                                                           = g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vx;
         y                                                           = D_80148658[0] * 0x36;
         *latch                                                      = 1;
-        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.addr.unk_0B = 1;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 1;
         g_UIPanelTasks[19].pos.vx                                   = x;
         g_UIPanelTasks[19].pos.vy                                   = g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vy + y;
     } else {
@@ -435,7 +435,7 @@ MATCH void func_801D8390(void) {
     frame                                                       = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
     *message                                                    = 0x17;
     frame->active                                               = 1;
-    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.addr.unk_0B = 1;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active              = 1;
     frame->pos.vx                                               = g_UIPanelTasks[4].pos.vx;
     frame->pos.vy                                               = g_UIPanelTasks[4].pos.vy + g_UIPanelTasks[16].v.abilities.member * 0x36;
@@ -629,21 +629,21 @@ MATCH void func_801D8BA0(void) {
     EXTERN_PARTY_CURSOR_U8;
     s32 i;
     s32 off;
-    s32 temp;
+    s32 cell_value;
     u8* cell;
 
     Menu_DrawClutStrip(g_WindowClut);
-    cell  = &D_80148654;
-    temp  = *cell - 1;
-    *cell = temp;
-    if (!(temp & BYTE_MASK)) {
+    cell       = &D_80148654;
+    cell_value = *cell - 1;
+    *cell      = cell_value;
+    if (!(cell_value & BYTE_MASK)) {
         func_801D96D4();
         i   = 0;
         off = 0x90;
         while (i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK)) {
             i++;
-            temp                             = off;
-            (&g_UIPanelTasks[0].state)[temp] = 4;
+            cell_value                             = off;
+            (&g_UIPanelTasks[0].state)[cell_value] = 4;
             off += 0x24;
         }
         g_UIPanelTasks[7].state  = 2;
@@ -844,8 +844,8 @@ MATCH void func_801D9110(void) {
     D_80148580           = 0;
     panel->panel         = 6;
     panel->active        = 0;
-    panel->v.addr.unk_0A = 1;
-    panel->v.addr.unk_0B = 1;
+    panel->v.frame.size  = 1;
+    panel->v.frame.color = 1;
     D_80148625           = 6;
     D_80148626           = 0xE;
     D_80148627           = 0;

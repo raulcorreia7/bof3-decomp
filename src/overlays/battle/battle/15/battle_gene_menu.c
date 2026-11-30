@@ -45,12 +45,12 @@ MATCH void Battle_OpenMenu(void) {
     u32 shifted_mask;
 
     UI_PanelOpenTask(0x15, 5);
-    menu_id                            = 0x11;
-    g_UIPanelTasks[21].pos.vx          = 0x142;
-    g_UIPanelTasks[21].mode            = 0;
-    g_UIPanelTasks[21].state           = 0;
-    g_UIPanelTasks[21].pos.vy          = 0x3F;
-    g_UIPanelTasks[21].v.choice.option = 0;
+    menu_id                               = 0x11;
+    g_UIPanelTasks[21].pos.vx             = 0x142;
+    g_UIPanelTasks[21].mode               = 0;
+    g_UIPanelTasks[21].state              = 0;
+    g_UIPanelTasks[21].pos.vy             = 0x3F;
+    g_UIPanelTasks[21].v.selection.cursor = 0;
     UI_PanelOpenTask(menu_id, 5);
     g_UIPanelTasks[17].mode  = 1;
     g_UIPanelTasks[17].state = 0;
@@ -183,15 +183,15 @@ MATCH void Battle_RunGeneLeftList(void) {
     g_BattleGeneLeftListStepRoutines[g_Battle.ui_mode]();
 }
 
-/* Sets g_UIPanelTasks[21].state to 2, clears g_UIPanelTasks[21].v.choice.option and increments g_Battle.ui_mode. */
+/* Sets g_UIPanelTasks[21].state to 2, clears g_UIPanelTasks[21].v.selection.cursor and increments g_Battle.ui_mode. */
 /* func_800A4C44 */
 MATCH void Battle_GeneLeftListBegin(void) {
     u8* counter = (u8*)&g_Battle.ui_mode;
     u8  count   = *counter;
 
-    g_UIPanelTasks[21].state           = 2;
-    g_UIPanelTasks[21].v.choice.option = 0;
-    *counter                           = (count + 1);
+    g_UIPanelTasks[21].state              = 2;
+    g_UIPanelTasks[21].v.selection.cursor = 0;
+    *counter                              = (count + 1);
 }
 
 /* func_800A4C70 */
@@ -597,16 +597,16 @@ MATCH void Battle_RunGeneRightList(void) {
     g_BattleGeneRightListStepRoutines[g_Battle.ui_mode]();
 }
 
-/* Sets g_UIPanelTasks[21].state to 2, g_UIPanelTasks[21].v.choice.option to 1 and increments g_Battle.ui_mode. */
+/* Sets g_UIPanelTasks[21].state to 2, g_UIPanelTasks[21].v.selection.cursor to 1 and increments g_Battle.ui_mode. */
 /* func_800A59E8 */
 MATCH void Battle_GeneRightListBegin(void) {
     u8* counter = (u8*)&g_Battle.ui_mode;
     u8  value;
 
-    g_UIPanelTasks[21].state           = 2;
-    value                              = *counter;
-    g_UIPanelTasks[21].v.choice.option = 1;
-    *counter                           = value + 1;
+    g_UIPanelTasks[21].state              = 2;
+    value                                 = *counter;
+    g_UIPanelTasks[21].v.selection.cursor = 1;
+    *counter                              = value + 1;
 }
 
 /* func_800A5A18 */
@@ -763,15 +763,15 @@ MATCH void Battle_GeneRightListOpenConfirm(void) {
     u8  count;
 
     UI_PanelOpenTask(0x15, 5);
-    g_UIPanelTasks[21].pos.vx          = -190;
-    g_UIPanelTasks[21].pos.vy          = 0x3F;
-    g_UIPanelTasks[21].mode            = 0;
-    g_UIPanelTasks[21].state           = 0;
-    g_UIPanelTasks[21].v.choice.option = 1;
-    counter                            = (u8*)&g_Battle.ui_mode;
-    count                              = *counter;
-    g_UIPanelTasks[19].state           = 2;
-    *counter                           = (count + 1);
+    g_UIPanelTasks[21].pos.vx             = -190;
+    g_UIPanelTasks[21].pos.vy             = 0x3F;
+    g_UIPanelTasks[21].mode               = 0;
+    g_UIPanelTasks[21].state              = 0;
+    g_UIPanelTasks[21].v.selection.cursor = 1;
+    counter                               = (u8*)&g_Battle.ui_mode;
+    count                                 = *counter;
+    g_UIPanelTasks[19].state              = 2;
+    *counter                              = (count + 1);
 }
 
 /* func_800A5E54 */
