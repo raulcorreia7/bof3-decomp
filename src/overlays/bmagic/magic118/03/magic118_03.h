@@ -9,6 +9,5 @@
 extern StepHandlers5 g_BMagicBurnStepHandlers;
 /* D_801EFCD4 */
 extern Callback      g_BMagicUpdateBurnSpritesHandlers[];
-extern MagicModule   g_BMagicModule;
 
 #endif

@@ -13,7 +13,6 @@ void                 func_800AF764(void);
 extern Callback      D_801F0420[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect  D_801F0424[];
-extern MagicModule   g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS D_801F0424
 #define BMAGIC_EFFECT_COUNT 80
 

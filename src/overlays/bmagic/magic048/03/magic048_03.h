@@ -5,9 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern Callback    D_801EF81C[];
-extern MagicModule g_BMagicModule;
+extern Callback D_801EF81C[];
 /* func_800AF3A0 */
-void               Battle_StepRangeToward(VECTOR pos, s16 step);
+void            Battle_StepRangeToward(VECTOR pos, s16 step);
 
 #endif

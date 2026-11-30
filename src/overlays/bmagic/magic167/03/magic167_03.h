@@ -14,6 +14,5 @@ extern s32 D_1F800008;
 extern s32           D_1F80000C;
 extern StepHandlers6 D_801EEC04;
 extern Callback      D_801F08B8[];
-extern MagicModule   g_BMagicModule;
 
 #endif

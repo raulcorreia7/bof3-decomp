@@ -41,6 +41,5 @@ extern BattleEffect D_801F0710[];
         }                                                                                                 \
     }
 extern StepHandlers3 D_801EEC04;
-extern MagicModule   g_BMagicModule;
 
 #endif

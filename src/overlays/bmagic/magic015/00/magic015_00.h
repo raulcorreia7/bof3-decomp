@@ -34,7 +34,6 @@ u32                  Battle_CopyCellPalette(PartyMember* record);
 void                 Battle_ClearCellPaletteEntry(PartyMember* record);
 /* D_801EEC84 */
 extern Callback      g_BMagicFlyingKickImageStepHandlers[];
-extern MagicModule   g_BMagicModule;
 
 /* Fades the tint down to -0x80, then once the effect battler's param is 1 and the fade is done, moves the effect onto that battler and advances. Needs a local `s8 tint`. */
 #define EFFECT_APPEAR_AT_BATTLER()                                                                                                     \

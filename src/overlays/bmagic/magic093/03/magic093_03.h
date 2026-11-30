@@ -9,7 +9,6 @@ extern u16 D_1F80000A;
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801F08D4[];
-extern MagicModule  g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS         D_801F08D4
 #define BMAGIC_EFFECT_COUNT         32
 #define BMAGIC_EFFECT_START_HANDLER func_801EF02C

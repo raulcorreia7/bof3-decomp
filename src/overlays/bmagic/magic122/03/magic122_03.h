@@ -6,8 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801F02D0 */
-extern Callback    g_BMagicFlameBreathBeamHandlers[];
-extern MagicModule g_BMagicModule;
+extern Callback g_BMagicFlameBreathBeamHandlers[];
 
 void func_800B0118(void);
 void func_801EEDFC(void);

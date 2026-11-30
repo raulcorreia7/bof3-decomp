@@ -12,6 +12,5 @@ extern StepHandlers3 g_BMagicBerserkRingStepHandlers;
 
 /* D_801EEC28 */
 extern StepHandlers4 g_BMagicBerserkGlowStepHandlers;
-extern MagicModule   g_BMagicModule;
 
 #endif

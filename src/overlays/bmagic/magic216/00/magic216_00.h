@@ -11,8 +11,7 @@ extern u8 D_801EC2E4;
 extern volatile u8 g_BattleActiveBattler;
 
 /* The steal chance of each drop rate index. */
-extern s8          D_801EF078[];
-extern MagicModule g_BMagicModule;
+extern s8 D_801EF078[];
 
 /* Battle_AddMessage */
 void func_801DE8C0(s32 index, s32 record_type, u8* text);

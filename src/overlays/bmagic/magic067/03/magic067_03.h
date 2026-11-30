@@ -10,6 +10,5 @@ extern StepHandlers5 g_BMagicChillStepHandlers;
 extern StepHandlers3 D_801EEC18;
 extern Callback      D_801F04C8[];
 extern Callback      D_801F04D8[];
-extern MagicModule   g_BMagicModule;
 
 #endif

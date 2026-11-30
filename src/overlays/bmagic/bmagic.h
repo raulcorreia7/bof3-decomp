@@ -384,6 +384,7 @@ extern BMagicOrbit* g_BMagicOrbit;
         }                                                                                                                      \
     }
 
+extern MagicModule g_BMagicModule;
 extern MagicModule D_801EEC00;
 /* D_801EF3E8 (magic161), D_801EF414 (magic145), D_801EF420 (magic159), D_801EF510 (magic065), D_801EF658 (magic054),
    D_801EF6CC (magic154), D_801EF718 (magic166), D_801EF72C (magic138), D_801EF770 (magic218), D_801EF784 (magic158),

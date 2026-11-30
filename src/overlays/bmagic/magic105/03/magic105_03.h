@@ -22,7 +22,6 @@ extern BattleEffect D_801F00A0[];
 #define BMAGIC_EFFECT_COUNT 64
 
 /* The sprite cell sizes the cell record picks with its low nibble: width and height. */
-extern u8          D_801F0080[][2];
-extern MagicModule g_BMagicModule;
+extern u8 D_801F0080[][2];
 
 #endif

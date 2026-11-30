@@ -8,7 +8,6 @@
 extern BattleEffect* D_801EC2E0;
 
 /* The direction the magic002 sphere's two shades are measured against. */
-extern SVECTOR     D_801EEC10;
-extern MagicModule g_BMagicModule;
+extern SVECTOR D_801EEC10;
 
 #endif

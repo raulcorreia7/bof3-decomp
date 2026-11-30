@@ -28,7 +28,6 @@ extern Callback g_BMagicInfluenceMarkStepHandlers[];
 
 /* The edge phases of the three triangles of each fan, in 64ths of a turn. */
 /* D_801F0534 */
-extern u8          g_BMagicInfluenceFanPhases[];
-extern MagicModule g_BMagicModule;
+extern u8 g_BMagicInfluenceFanPhases[];
 
 #endif

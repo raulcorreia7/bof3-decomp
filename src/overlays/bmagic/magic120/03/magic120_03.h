@@ -41,7 +41,6 @@ void func_800B0118(void);
 extern u8 D_801EB66E[];
 
 /* D_801F0CC4 */
-extern Callback    BMagic_StepHandlers[];
-extern MagicModule g_BMagicModule;
+extern Callback BMagic_StepHandlers[];
 
 #endif

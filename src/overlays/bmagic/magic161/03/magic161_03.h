@@ -7,6 +7,5 @@
 
 /* D_801EEC10 */
 extern StepHandlers5 g_BMagicTimedBlowCopyStepHandlers;
-extern MagicModule   g_BMagicModule;
 
 #endif

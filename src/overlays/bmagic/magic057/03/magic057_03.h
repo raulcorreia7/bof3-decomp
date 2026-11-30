@@ -31,8 +31,7 @@ extern StepHandlers3 g_BMagicBoneDanceShakeStepHandlers;
 extern StepHandlers3 g_BMagicBoneDanceGroundStepHandlers;
 
 /* D_801EFADC */
-extern u8          g_BMagicBoneDanceShakeFrames[];
-extern MagicModule g_BMagicModule;
+extern u8 g_BMagicBoneDanceShakeFrames[];
 
 /* The shake phase handlers BMagic_BoneDanceShakeRun runs on byte 0x03. */
 

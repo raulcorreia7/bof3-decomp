@@ -12,7 +12,6 @@ extern StepHandlers3 D_801EEC1C;
 extern u8            D_801F049C[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect  D_801F04A4[];
-extern MagicModule   g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS D_801F04A4
 #define BMAGIC_EFFECT_COUNT 64
 

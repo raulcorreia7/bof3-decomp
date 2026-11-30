@@ -16,6 +16,5 @@ extern BattleEffect D_801EF9F4[];
 #define BMAGIC_EFFECT_COUNT 64
 
 extern StepHandlers3 D_801EEC04;
-extern MagicModule   g_BMagicModule;
 
 #endif

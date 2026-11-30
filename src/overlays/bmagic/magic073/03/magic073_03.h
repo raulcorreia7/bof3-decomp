@@ -30,7 +30,6 @@ extern u8 D_801F065C[];
 extern u8 D_801F0660[];
 /* The colour rows of each type. */
 #define EFFECT_SPARKLE_COLORS D_801F0644
-extern u8          D_801F0644[][4][3];
-extern MagicModule g_BMagicModule;
+extern u8 D_801F0644[][4][3];
 
 #endif

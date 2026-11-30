@@ -12,7 +12,6 @@ extern Callback      D_801F0360[];
 
 extern Callback D_801F036C[];
 
-extern Callback    D_801F0384[];
-extern MagicModule g_BMagicModule;
+extern Callback D_801F0384[];
 
 #endif

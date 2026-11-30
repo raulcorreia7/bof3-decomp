@@ -20,7 +20,6 @@ extern Callback      g_BMagicSacrificeDomeStepHandlers[];
 u8                   Battle_CopyCellPalette(PartyMember* battler);
 
 /* D_801F0760 */
-extern Callback    g_BMagicSacrificeShadowStepHandlers[];
-extern MagicModule g_BMagicModule;
+extern Callback g_BMagicSacrificeShadowStepHandlers[];
 
 #endif

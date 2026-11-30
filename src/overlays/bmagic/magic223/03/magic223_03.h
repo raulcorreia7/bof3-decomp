@@ -20,6 +20,5 @@ extern BattleEffect D_801EFC60[];
 #define BMAGIC_EFFECT_COUNT     64
 #define BMAGIC_EFFECT_SLOT_STEP func_801EF3C0
 extern StepHandlers3 D_801EEC04;
-extern MagicModule   g_BMagicModule;
 
 #endif

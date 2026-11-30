@@ -23,20 +23,19 @@ extern s8 D_801F0C94[8];
 extern u8 D_801F0C9C[2][15];
 
 /* The caster's facing, the flag BMagic_QuakeStart raises for encounters 0x1C, 0x23, 0x2F and 0x34, and the target cell the effect starts from. */
-extern u8          D_801F0CBC;
-extern u8          D_801F0CC0;
-extern s16         D_801F0CC4;
-extern s16         D_801F0CC8;
-extern s8          D_801F0CCC[17][15];
-extern s8          D_801F0DCC[16][15];
+extern u8  D_801F0CBC;
+extern u8  D_801F0CC0;
+extern s16 D_801F0CC4;
+extern s16 D_801F0CC8;
+extern s8  D_801F0CCC[17][15];
+extern s8  D_801F0DCC[16][15];
 /* The height of each party member, enemy, field actor, actor row and actor slot over the ground. */
-extern s16         D_801F0ECC[3];
-extern s16         D_801F0ED4[30];
-extern s16         D_801F0F10[4];
-extern s16         D_801F0F18[20];
-extern s16         D_801F0F40[8];
-extern s16         D_801F0F50[8];
-extern MagicModule g_BMagicModule;
+extern s16 D_801F0ECC[3];
+extern s16 D_801F0ED4[30];
+extern s16 D_801F0F10[4];
+extern s16 D_801F0F18[20];
+extern s16 D_801F0F40[8];
+extern s16 D_801F0F50[8];
 
 /* The map bundle's width, and height byte k of the cell at (row, col). */
 #define MAP_BUNDLE_WIDTH                (AREA_MAP_BUNDLE->width)

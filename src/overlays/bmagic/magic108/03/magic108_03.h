@@ -15,7 +15,6 @@
 void Battle_StepRangeToward(s32, s32, s32, s32, s32);
 
 /* D_801EFC9C */
-extern Callback    g_BMagicHypnotizeChildHandlers[];
-extern MagicModule g_BMagicModule;
+extern Callback g_BMagicHypnotizeChildHandlers[];
 
 #endif

@@ -8,6 +8,4 @@
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);
 
-extern MagicModule g_BMagicModule;
-
 #endif

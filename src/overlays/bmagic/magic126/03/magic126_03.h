@@ -64,7 +64,6 @@ extern Callback         g_BMagicShadowBreathMoteStepHandlers[];
 extern ShadowBreathMote g_BMagicShadowBreathMotes[];
 /* D_801F22BC */
 extern PartyMember*     g_BMagicShadowBreathMote;
-extern MagicModule      g_BMagicModule;
 /* The current record as a mote: g_BMagicShadowBreathMote points into g_BMagicShadowBreathMotes. */
 #define MAGIC126_MOTE ((ShadowBreathMote*)g_BMagicShadowBreathMote)
 
