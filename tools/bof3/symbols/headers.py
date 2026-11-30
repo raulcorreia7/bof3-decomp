@@ -123,21 +123,6 @@ def source_files(ctx: Context, *, headers: bool = True, psyq: bool = False):
         yield path, ctext.read(ctx.root, path)
 
 
-def record_blocks(masked: str):
-    """Yield ``(opening, closing, names)`` of each struct or union body: its tag and alias."""
-    for match in RECORD_HEAD.finditer(masked):
-        opening = match.end() - 1
-        closing = _match_brace(masked, opening)
-        if closing < 0:
-            continue
-        tail = re.match(r"\s*(\w+)\s*;", masked[closing + 1 :])
-        yield (
-            opening,
-            closing,
-            {n for n in (match.group(1), tail and tail.group(1)) if n},
-        )
-
-
 def _match_brace(text: str, opening: int) -> int:
     """Return the index of the brace that closes the one at ``opening``."""
     depth = 0

@@ -11,13 +11,6 @@
     tools/symbol.py member TYPE 0xOFF
     tools/symbol.py uses NAME|IMAGE@0xADDR
     tools/symbol.py value 0xNN [--image IMAGE] [--type ENUM_OR_PREFIX]
-    tools/symbol.py layers [--jsonl]
-    tools/symbol.py accesses NAME [--jsonl]
-    tools/symbol.py records [--jsonl]
-    tools/symbol.py values --scan [--jsonl]
-    tools/symbol.py signatures [FUNC|--all] [--jsonl]
-    tools/symbol.py extents [IMAGE] [--jsonl]
-    tools/symbol.py homes [--jsonl]
 
 `add` writes one row of config/symbols/<image>.toml in address order. The image is a folder under
 `config/` that holds a `splat.yaml`; any other id is refused.
@@ -78,75 +71,12 @@ sees, nearest scope first: its own headers, the group's, then `include/`. Each r
 header and line, and the enum or prefix family; `--type` keeps one enum or one name prefix. Without
 `--image` it reads every tracked header. The value is written in hexadecimal, like the other verbs.
 
-`layers` builds the game call graph over every image: split assembly `jal` targets, matched C calls,
-and the entries of every function table an indirect call or `jalr` uses. A function's layer is 0 when
-it calls nothing in the game (SDK and libc calls do not count), else 1 + the deepest callee; a cycle
-shares one layer. Each row carries the image, name, address, layer, caller count, callees, status
-(`MATCH`, `INCLUDE_ASM`, `NON_MATCHING`), whether the name is real, how many images hold a byte-equal
-body, and whether the body is already one shared header. `--jsonl` writes one object per line.
-
-`accesses` lists every load and store that reaches a record type or a global, decoded from the
-built function index: direct globals, globals that point at the type, and the image's `g_Self` view
-are followed. Each row gives the byte offset, the widths seen, reads and writes, the member the
-current definition has there, up to five examples, the constants it is compared with or assigned,
-the callee argument slots it is passed to, and a problem (`unknown member`, `width differs`,
-`signedness differs`, `straddles members`, `past the end`, `never accessed`). A coverage line on
-stderr says how many base-register memory operations the trace followed.
-
-`records` summarises every struct, union and typedef in `include/` and `src/**/*.h`: the compiler
-size, member count, `unk_`/`pad_` count, how many times the name is defined, how many other names
-share its layout, the globals and parameters of the type, and its direct access count. Rows are
-ordered by accesses times unknown members, so the records that need work first come first.
-
-`values --scan` reads every `MATCH` body in `src/` and decides what each numeric literal means from
-the declaration around it: the member, global, parameter or call slot the literal is assigned to or
-compared with, its comment and its type. A literal whose declaration names a family (an enum tag in
-a member comment, an enum-typed parameter, a `<thing>_id` name) gets that family and the one member
-of it with the value; a member name that states the role (`timer`, `index`, `x`, `color`) gets the
-form the conventions prescribe. `--jsonl` writes one object per site with the file, line, literal,
-role, family, existing constant, rewritten form and confidence (`typed` when the declaration proves
-the role). A form rewrite keeps the value and its suffix, so it never changes the bytes.
-
-`signatures` reads every split function under `asm/` and interprets its register dataflow as a
-GCC 2.7.2 MIPS o32 signature: the argument registers read before written (the highest plus one),
-the stack arguments, the kind of each argument and the value or void the function returns. An
-argument is a pointer when the callee uses it as a base, when the callee forwards it to a declared
-pointer parameter, or when every caller passes an address or a pointer returned by a call; a stack
-argument read from the frame and used as a base is a pointer too. The returned value is the nearest
-write of `v0` that no later instruction consumes: a write whose value a store, a branch or an
-argument move reads is scratch, and a delay-slot write counts when its branch targets the epilogue
-or the write only moves or loads a value. A value written in a loop's delay slot can be scratch on
-the fall-through path; that row is `likely` at most. Every call site is cross-checked: the argument
-registers a caller sets and how it uses the returned v0. Each row gives the declared prototype,
-the found signature, `callee_args`, the callers' minimum and maximum, `disagree`, the evidence and a
-confidence. `proven` needs every direct caller to set the callee's argument count, no stack argument,
-and every pointer or narrowing claim proved on both sides: a pointer only the callers pass, a
-pointer the declaration types as a word, and a narrowing one side does not perform are `likely` at
-most. A function reached through a table counts the table's row as a caller. `--jsonl` writes one
-object per line.
-
-`extents` gives every data and bss symbol of a target: the gap to the next symbol, the size its
-declaration states, the access offsets beyond that size, the index stride the code uses on it, and
-the neighbours only reached as `base + constant` from it (members of one record, not globals). It
-also names the section the symbol sits in. `--jsonl` writes one object per line.
-
-`homes` reads the call and data graph. A function's found home differs from its declared one only
-by rule a (80% of at least three callers are in that system), rule b (it is the only writer of a
-global whose other readers are all in that system) or rule c (it sits in address order between two
-functions of that system and no caller is from its declared system); two rules are `proven`, one is
-`likely`. A function of an `emi` image whose declared system lives in that image moves only by rule
-c. A global's owner is the one system all its writers are in, and a global written from two systems
-gets no row. File rows cover `src/**/*.c` units only, with the address runs that continue another
-file of the same system or that another system's units interrupt. `--jsonl` writes one object per
-line.
-
 Run `meson compile -C build/meson check-<image>` for every touched image afterwards.
 """
 
 from __future__ import annotations
 
 import argparse
-import dataclasses
 import json
 import subprocess
 import sys
@@ -154,15 +84,11 @@ import sys
 from bof3.adapters.cli import run_main
 from bof3.errors import SymbolError
 from bof3.source import symtab
-from bof3.symbols.accesses import accesses, records
 from bof3.symbols.check import AddRequest, UnknownImageError, add, check, params, refs
 from bof3.symbols.context import Context, Table
 from bof3.symbols.headers import value
-from bof3.symbols.layers import layers
 from bof3.symbols.lookup import AtRow, at, member, uses
 from bof3.symbols.rename import RenameRequest, rename
-from bof3.symbols.signatures import extents, homes, signatures
-from bof3.symbols.values import values
 
 
 def _show(table: Table, jsonl: bool) -> int:
@@ -269,20 +195,6 @@ def _uses(ctx: Context, args: argparse.Namespace) -> int:
 def _value(ctx: Context, args: argparse.Namespace) -> int:
     for item in value(ctx, args.number, args.image, args.type):
         print(f"{item.name}\t{item.header}:{item.line}\t{item.family}")
-    return 0
-
-
-def _values(ctx: Context, args: argparse.Namespace) -> int:
-    found = values(ctx)
-    if args.jsonl:
-        for site in found.sites:
-            print(json.dumps(dataclasses.asdict(site), ensure_ascii=False))
-        return 0
-    print(f"{len(found.sites)} sites")
-    for title, counter in found.counts.items():
-        print(f"\n{title}")
-        for key, count in counter.most_common():
-            print(f"{count}\t{key}")
     return 0
 
 
@@ -394,66 +306,6 @@ def main(argv: list[str] | None = None, ctx: Context | None = None) -> int:
     )
     sub.add_argument("--type", help="an enum name or a name prefix")
     sub.set_defaults(run=_value)
-    sub = verb(
-        "layers",
-        "print the call-graph layer of every function",
-        "Example: tools/symbol.py layers --jsonl",
-    )
-    jsonl(sub)
-    sub.set_defaults(run=_table_verb(lambda ctx, a: layers(ctx)))
-    sub = verb(
-        "accesses",
-        "list the reads and writes of a record or global",
-        "Example: tools/symbol.py accesses PartyMember --jsonl",
-    )
-    sub.add_argument(
-        "name", help="a record type or a config/symbols/<image>.toml global"
-    )
-    jsonl(sub)
-    sub.set_defaults(run=_table_verb(lambda ctx, a: accesses(ctx, a.name)))
-    sub = verb(
-        "records",
-        "summarise every record and its accesses",
-        "Example: tools/symbol.py records --jsonl",
-    )
-    jsonl(sub)
-    sub.set_defaults(run=_table_verb(lambda ctx, a: records(ctx)))
-    sub = verb(
-        "values",
-        "scan matched bodies for literals whose role is declared",
-        "Example: tools/symbol.py values --scan --jsonl > values.jsonl\n"
-        "         tools/symbol.py values --scan",
-    )
-    sub.add_argument(
-        "--scan", action="store_true", help="scan the matched bodies (the only mode)"
-    )
-    jsonl(sub)
-    sub.set_defaults(run=_values)
-    sub = verb(
-        "signatures",
-        "print the signature the bytes prove for each function",
-        "Example: tools/symbol.py signatures Battle_Update\n"
-        "         tools/symbol.py signatures --all --jsonl > signatures.jsonl",
-    )
-    sub.add_argument("function", nargs="?", help="one function name")
-    sub.add_argument("--all", action="store_true", help="every function of every image")
-    jsonl(sub)
-    sub.set_defaults(run=_table_verb(lambda ctx, a: signatures(ctx, a.function)))
-    sub = verb(
-        "extents",
-        "print each global's extent and the accesses beyond it",
-        "Example: tools/symbol.py extents emi/battle/battle/03 --jsonl",
-    )
-    sub.add_argument("image", nargs="?", help="a symbols.toml table")
-    jsonl(sub)
-    sub.set_defaults(run=_table_verb(lambda ctx, a: extents(ctx, a.image)))
-    sub = verb(
-        "homes",
-        "print each function's, global's and file's home from the graph",
-        "Example: tools/symbol.py homes --jsonl > homes.jsonl",
-    )
-    jsonl(sub)
-    sub.set_defaults(run=_table_verb(lambda ctx, a: homes(ctx)))
     args = parser.parse_args(argv)
     if args.verb == "add" and not args.source:
         parser.error("add needs --source (a description)")
