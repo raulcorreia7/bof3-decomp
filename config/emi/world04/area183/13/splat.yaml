@@ -18,5 +18,5 @@ segments:
     section_order: [.text, .data, .rodata, .bss]
     subsegments:
       - [0x18, c, area183_13]
-      - [0x874, .data, payload]
+      - [0x874, bin, area183_13_payload]
   - [0xBE0]
