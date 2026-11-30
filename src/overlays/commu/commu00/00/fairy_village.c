@@ -12,7 +12,7 @@ MATCH void Fairy_InitVillage(void) {
 
     if (g_GameAreaId != g_GameLastAreaId) {
         active_count = Fairy_CountFairies();
-        Fairy_RollKind8Labels();
+        Fairy_RollType8Labels();
         active_count &= BYTE_MASK;
         D_80145E44                      = 0;
         g_FairyVillagePendingQueueCount = 0;
@@ -36,13 +36,13 @@ MATCH void Fairy_InitVillage(void) {
         } else {
             Fairy_AddRooms();
             Fairy_UpdateFoodStock(active_count);
-            Fairy_RaiseKind4SubtypeLevel();
-            Fairy_RaiseKind4BaseLevel();
+            Fairy_RaiseType4SubtypeLevel();
+            Fairy_RaiseType4BaseLevel();
             Fairy_RunVillageUpkeep(active_count);
             Fairy_ResolveExploreTrips();
             Fairy_QueueCopyJobs();
-            Fairy_ProgressKind5Rooms();
-            Fairy_ProgressKind11Rooms();
+            Fairy_ProgressType5Rooms();
+            Fairy_ProgressType11Rooms();
             Fairy_SumClearBuildPower();
         }
     }
@@ -191,7 +191,7 @@ MATCH void Fairy_UpdateFoodStock(s32 battle_count) {
 }
 
 /* func_801EF214 */
-MATCH void Fairy_RaiseKind4SubtypeLevel(void) {
+MATCH void Fairy_RaiseType4SubtypeLevel(void) {
     s32 count;
     s32 total;
     s32 room;
@@ -239,7 +239,7 @@ MATCH void Fairy_RaiseKind4SubtypeLevel(void) {
 }
 
 /* func_801EF398 */
-MATCH void Fairy_RaiseKind4BaseLevel(void) {
+MATCH void Fairy_RaiseType4BaseLevel(void) {
     s32 sum = 0;
     s32 count;
     s32 outer;
@@ -289,7 +289,7 @@ MATCH void Fairy_RaiseKind4BaseLevel(void) {
 
 /* func_801EF52C */
 #ifdef NON_MATCHING
-NON_MATCHING void Fairy_ProgressKind5Rooms(void) {
+NON_MATCHING void Fairy_ProgressType5Rooms(void) {
     s32 more_group_rows;
     s32 active_job_count;
     /* FAKE: the group byte offset stays in a3 so the table bases stay direct; the plain form is 139 rows off. */
@@ -367,7 +367,7 @@ NON_MATCHING void Fairy_ProgressKind5Rooms(void) {
     } while (more_group_rows != 0);
 }
 #else
-INCLUDE_ASM(Fairy_ProgressKind5Rooms);
+INCLUDE_ASM(Fairy_ProgressType5Rooms);
 #endif
 
 /* The exploration success roll of each trip type, copied out of the overlay header. */
@@ -536,7 +536,7 @@ MATCH s32 Fairy_QueueCopyJobs(void) {
 }
 
 /* func_801EFEA8 */
-MATCH s32 Fairy_ProgressKind11Rooms(void) {
+MATCH s32 Fairy_ProgressType11Rooms(void) {
     s32 record_count_low_byte;
     s32 more_group_rows;
     s32 queue_scan_offset;

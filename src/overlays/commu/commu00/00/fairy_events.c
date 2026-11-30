@@ -1,7 +1,7 @@
 #include "commu00_00.h"
 
 /* func_801F0BF4 */
-MATCH void Fairy_SetLabelRoomKind0(u8 task_index) {
+MATCH void Fairy_SetLabelRoomType0(u8 task_index) {
     u8 variant;
 
     variant = RANDOM_MASK(0x7);
@@ -15,7 +15,7 @@ MATCH void Fairy_SetLabelRoomKind0(u8 task_index) {
 /* room `subtype` (+1 of the 8-byte room rows based at g_FairyRooms). */
 
 /* func_801F0C6C */
-MATCH void Fairy_SetLabelRoomKind4(u8 task_index, u8 record_type_index) {
+MATCH void Fairy_SetLabelRoomType4(u8 task_index, u8 record_type_index) {
     SELF(Actor)->unk_06 = 1;
 
     if ((D_801455C4 == 7 && VILLAGE_ROOM_SUBTYPE(record_type_index) != 0) || (D_801455C3 == 0xA && VILLAGE_ROOM_SUBTYPE(record_type_index) == 0)) {
@@ -29,7 +29,7 @@ MATCH void Fairy_SetLabelRoomKind4(u8 task_index, u8 record_type_index) {
 #define RECORD_TYPE_FIELD_2(index) (D_801457AA[((index) & BYTE_MASK) * 8])
 
 /* func_801F0D3C */
-MATCH void Fairy_SetLabelRoomKind5(u8 task_index, u8 record_type_index) {
+MATCH void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index) {
     u32 key_term;
     u32 field_term;
 
@@ -47,7 +47,7 @@ MATCH void Fairy_SetLabelRoomKind5(u8 task_index, u8 record_type_index) {
 }
 
 /* func_801F0E1C */
-MATCH void Fairy_SetLabelRoomKind6(u8 task_index, u8 record_type_index) {
+MATCH void Fairy_SetLabelRoomType6(u8 task_index, u8 record_type_index) {
     if (D_801F2928[record_type_index] == 0) {
         SELF(Actor)->unk_06                     = 5;
         SELF(Actor)->unk_18                     = 1;
@@ -60,13 +60,13 @@ MATCH void Fairy_SetLabelRoomKind6(u8 task_index, u8 record_type_index) {
 }
 
 /* func_801F0EC8 */
-MATCH void Fairy_SetLabelRoomKind7(u8 task_index) {
+MATCH void Fairy_SetLabelRoomType7(u8 task_index) {
     SELF(Actor)->unk_06                     = 1;
     g_Actors[task_index & BYTE_MASK].unk_7C = 0xC003;
 }
 
 /* func_801F0F08 */
-MATCH void Fairy_SetLabelRoomKind8(u8 source_index, u8 task_index, u8 record_type_index) {
+MATCH void Fairy_SetLabelRoomType8(u8 source_index, u8 task_index, u8 record_type_index) {
     u32 elapsed;
     u32 bucket;
 
@@ -85,7 +85,7 @@ MATCH void Fairy_SetLabelRoomKind8(u8 source_index, u8 task_index, u8 record_typ
 }
 
 /* func_801F0FBC */
-MATCH void Fairy_SetLabelRoomKind9(u8 source_index, u8 task_index, u8 record_type_index) {
+MATCH void Fairy_SetLabelRoomType9(u8 source_index, u8 task_index, u8 record_type_index) {
     if (g_FairyJobs[source_index].record_state == 0) {
         SELF(Actor)->unk_06                     = 1;
         g_Actors[task_index & BYTE_MASK].unk_7C = 0x51;
@@ -98,7 +98,7 @@ MATCH void Fairy_SetLabelRoomKind9(u8 source_index, u8 task_index, u8 record_typ
 }
 
 /* func_801F1064 */
-MATCH void Fairy_SetLabelRoomKind10(u8 task_index, u8 record_type_index) {
+MATCH void Fairy_SetLabelRoomType10(u8 task_index, u8 record_type_index) {
     if (D_801F2928[record_type_index] != 0) {
         SELF(Actor)->unk_06                     = 1;
         g_Actors[task_index & BYTE_MASK].unk_7C = (D_801F2928[record_type_index] + 0xCF);
@@ -111,7 +111,7 @@ MATCH void Fairy_SetLabelRoomKind10(u8 task_index, u8 record_type_index) {
 }
 
 /* func_801F1110 */
-MATCH void Fairy_SetLabelRoomKind11(u8 task_index, u8 record_type_index) {
+MATCH void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index) {
     u32 variant;
 
     SELF(Actor)->unk_06 = 1;
@@ -131,13 +131,13 @@ MATCH void Fairy_SetLabelRoomKind11(u8 task_index, u8 record_type_index) {
 }
 
 /* func_801F1204 */
-MATCH void Fairy_SetLabelRoomKind12(u8 task_index, u8 record_type_index) {
+MATCH void Fairy_SetLabelRoomType12(u8 task_index, u8 record_type_index) {
     SELF(Actor)->unk_06         = 1;
     g_Actors[task_index].unk_7C = (D_801F2928[record_type_index] + 0xC005);
 }
 
 /* func_801F1254 */
-MATCH void Fairy_SetLabelRoomKind13(u8 task_index) {
+MATCH void Fairy_SetLabelRoomType13(u8 task_index) {
     SELF(Actor)->unk_06                     = 1;
     g_Actors[task_index & BYTE_MASK].unk_7C = 0xC00A;
 }
@@ -213,7 +213,7 @@ MATCH s32 Fairy_StartCommu02Scene(u8* active_ui) {
 }
 
 /* func_801F14F8 */
-MATCH s32 Fairy_StartCommu02SceneTable1(u8* active_ui) {
+MATCH s32 Fairy_StartCommu02SceneVariant1(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI = active_ui;
     g_SceneEventState.mode  = 0x17;
     Game_SetScriptActive();
@@ -331,12 +331,12 @@ MATCH void Fairy_ReloadPartySprites(void) {
 }
 
 /* func_801F1874 */
-MATCH void Fairy_FinishCommu01(void) {
+MATCH void Fairy_EndCommu01(void) {
     if (EMI_IsReady()) {
         func_801F1684();
         Fairy_ResumeActiveActor();
         Fairy_SumClearBuildPower();
-        Fairy_ProgressKind5Rooms();
+        Fairy_ProgressType5Rooms();
     }
 }
 
@@ -502,7 +502,7 @@ MATCH void Fairy_RunCommu02Events(void) {
 }
 
 /* func_801F1F4C */
-MATCH void Fairy_FinishCommu02Load(void) {
+MATCH void Fairy_EndCommu02Load(void) {
     if (EMI_IsReady() != 0) {
         g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
         func_801F1684();
@@ -599,7 +599,7 @@ MATCH void Fairy_LoadCommu05(void) {
 }
 
 /* func_801F235C */
-MATCH void Fairy_FinishCommu05Load(void) {
+MATCH void Fairy_EndCommu05Load(void) {
     if (EMI_IsReady()) {
         g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
         func_801F1684();

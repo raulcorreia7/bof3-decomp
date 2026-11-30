@@ -37,7 +37,7 @@ MATCH void Fairy_SumClearBuildPower(void) {
 }
 
 /* func_801F03D0 */
-MATCH void Fairy_RollKind8Labels(void) {
+MATCH void Fairy_RollType8Labels(void) {
     u8  caps[3];
     s32 row;
     s32 count;
@@ -104,7 +104,7 @@ MATCH void Fairy_StartJobs(void) {
 
         type = g_FairyJobs[record].type;
         if (type == FAIRY_JOB_IDLE) {
-            Fairy_SetLabelRoomKind0(task);
+            Fairy_SetLabelRoomType0(task);
             Fairy_SetupJobActor(record, task);
             task++;
         } else if (type < FAIRY_JOB_HUNT) {
@@ -220,47 +220,47 @@ MATCH void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
     Script_DispatchSelector(SELF(Actor)->direction);
     switch (g_FairyRooms[variant_index * 8]) {
         case 0:
-            Fairy_SetLabelRoomKind0(task_index);
+            Fairy_SetLabelRoomType0(task_index);
             break;
 
         case 4:
-            Fairy_SetLabelRoomKind4(task_index, record_index);
+            Fairy_SetLabelRoomType4(task_index, record_index);
             break;
 
         case 5:
-            Fairy_SetLabelRoomKind5(task_index, record_index);
+            Fairy_SetLabelRoomType5(task_index, record_index);
             break;
 
         case 6:
-            Fairy_SetLabelRoomKind6(task_index, record_index);
+            Fairy_SetLabelRoomType6(task_index, record_index);
             break;
 
         case 7:
-            Fairy_SetLabelRoomKind7(task_index);
+            Fairy_SetLabelRoomType7(task_index);
             break;
 
         case 8:
-            Fairy_SetLabelRoomKind8(source_index, task_index, record_index);
+            Fairy_SetLabelRoomType8(source_index, task_index, record_index);
             break;
 
         case 9:
-            Fairy_SetLabelRoomKind9(source_index, task_index, record_index);
+            Fairy_SetLabelRoomType9(source_index, task_index, record_index);
             break;
 
         case 10:
-            Fairy_SetLabelRoomKind10(task_index, record_index);
+            Fairy_SetLabelRoomType10(task_index, record_index);
             break;
 
         case 11:
-            Fairy_SetLabelRoomKind11(task_index, record_index);
+            Fairy_SetLabelRoomType11(task_index, record_index);
             break;
 
         case 12:
-            Fairy_SetLabelRoomKind12(task_index, record_index);
+            Fairy_SetLabelRoomType12(task_index, record_index);
             break;
 
         case 13:
-            Fairy_SetLabelRoomKind13(task_index);
+            Fairy_SetLabelRoomType13(task_index);
             break;
     }
 
