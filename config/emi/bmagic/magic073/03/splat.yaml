@@ -8,9 +8,9 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, D_801EEC00]
-      - [0x28, c, BMagic_Effect]
-      - [0xE64, c, bmagic_801efa64]
-      - [0xFF8, c, bmagic_effect_draw_sparkle_rays]
+      - [0x28, c, magic073_03]
+      - [0x46C, c, bmagic_vitalize_actor]
+      - [0x17E8, c, bmagic_alloc_effect]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
