@@ -32,7 +32,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 
 /* func_800C18EC */
 MATCH static void Boss_AmmoniteRunEnemyScriptMode(u8 index) {
-    D_800C1C54[index]();
+    g_BossAmmoniteEnemyScriptModeHandlers[index]();
 }
 
 /* func_800C1924 */
@@ -50,7 +50,7 @@ MATCH static void Boss_DoNothing_800C1934(void) {
 /* Boss_AmmoniteRunStep */
 /* func_800C193C */
 MATCH void Boss_AmmoniteRunStep(void) {
-    SYS_DISPATCH_TASK(D_800C1C60, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossAmmoniteStepHandlers, 1, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"

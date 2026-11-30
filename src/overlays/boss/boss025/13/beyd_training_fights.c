@@ -25,9 +25,9 @@ MATCH static void Boss_InitEnemyScript(void) {
     u16           v;
 
     enemy         = g_BattleCurrentEnemy;
-    enemy->script = D_800C3174;
+    enemy->script = g_BossBeydEnemyScript;
     enemy->unk_E4 = Boss_EnemyScriptMode;
-    enemy->unk_E8 = D_800C318C;
+    enemy->unk_E8 = g_BossBeydEnemyActions;
 
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();
@@ -114,9 +114,9 @@ MATCH static void Boss_InitEnemyScriptEnemy2(void) {
     u16           v;
 
     enemy         = g_BattleCurrentEnemy;
-    enemy->script = D_800C3174;
+    enemy->script = g_BossBeydEnemyScript;
     enemy->unk_E4 = Boss_EnemyScriptModeEnemy2;
-    enemy->unk_E8 = D_800C318C;
+    enemy->unk_E8 = g_BossBeydEnemyActions;
 
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();
@@ -242,7 +242,7 @@ MATCH static void Boss_BeydApplyHit(void) {
 
 /* func_800C2030 */
 MATCH static void Boss_RunStep4(void) {
-    SYS_DISPATCH_TASK(D_800C327C, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossBeydStepHandlers, 2, g_Self);
 }
 
 /* func_800C2074 */

@@ -7,8 +7,8 @@
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss022+13.toml. */
 
-extern u8  D_800C1B18[];
-extern u16 D_800C1B24[];
+extern u8  g_BossGarrEnemyScript[];
+extern u16 g_BossGarrEnemyActions[];
 /* FAKE: g_Game.battle_order as a global of its own; the stores match only through a separate symbol. */
 extern u8  g_BattlePartyOrder;
 
