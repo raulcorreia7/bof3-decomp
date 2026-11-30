@@ -70,15 +70,15 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     tail->unk_18             = 0;
     tail->voice_flags.raw    = *(u8*)((u8*)shared + 2);
 
-    index                             = data->index;
-    entry                             = &g_PartyActors[index];
-    entry->unk_88                     = 0;
-    entry->walk_dest_y                = 0;
-    g_PartyActors[index].walk_dest_x  = 0;
-    g_PartyActors[data->index].unk_77 = data->unk_0A;
-    g_PartyActors[data->index].unk_78 = data->unk_06;
-    g_PartyActors[data->index].unk_7C = (data->unk_0D | (data->unk_0C << 8));
-    g_PartyActors[data->index].unk_94 = 0x7F;
+    index                                   = data->index;
+    entry                                   = &g_PartyActors[index];
+    entry->unk_88                           = 0;
+    entry->walk_dest_y                      = 0;
+    g_PartyActors[index].walk_dest_x        = 0;
+    g_PartyActors[data->index].unk_77       = data->unk_0A;
+    g_PartyActors[data->index].unk_78       = data->unk_06;
+    g_PartyActors[data->index].unk_7C       = (data->unk_0D | (data->unk_0C << 8));
+    g_PartyActors[data->index].action_index = 0x7F;
 
     Actor_SetOptionFlags((u8*)data + 8);
     SELF(Actor)->tint.steps.delta.r = -0x80;
@@ -128,7 +128,7 @@ MATCH void Actor_SpawnAttachedFixedFlags(u8* script) {
     g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                      = (script[0xE] | (script[0xD] << 8));
     g_Actors[g_ScratchPad.cells.halves[0]].unk_77                      = script[0xF];
     g_Actors[g_ScratchPad.cells.halves[0]].unk_78                      = script[0xA];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_94                      = 0x7F;
+    g_Actors[g_ScratchPad.cells.halves[0]].action_index                = 0x7F;
 
     Actor_SetOptionFlags(script + 0xC);
 
