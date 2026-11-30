@@ -10,8 +10,8 @@ MATCH void Actor_SetSemiTransparent(void) {
     u32    base;
     u8     field;
 
-    i    = 0;
-    base = GAME_PALETTE_MIRROR;
+    i     = 0;
+    base  = GAME_PALETTE_MIRROR;
     actor = SELF(Actor);
     do {
         table = (u16*)(i * 2 + ((actor->work[2] << 6) + base));

@@ -222,7 +222,7 @@ MATCH void Actor_RunAttach(void* work_index) {
     u8     index;
 
     index = Script_FindSlot(LOBU(SELF(Actor)->unk_18));
-    actor  = SELF(Actor);
+    actor = SELF(Actor);
     if (actor->timer == 0) {
         actor->active_flags |= 0x20;
         actor              = SELF(Actor);

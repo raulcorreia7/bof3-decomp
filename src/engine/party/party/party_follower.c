@@ -18,21 +18,21 @@ MATCH void Party_FollowerStart(void) {
 
     Actor_ClearVelocity();
 
-    actor                = SELF(Actor);
-    actor->work[3]       = actor->work[2] - 1;
+    actor               = SELF(Actor);
+    actor->work[3]      = actor->work[2] - 1;
     work2               = SELF(Actor);
-    actor->unk_18        = 0;
-    actor->unk_1C        = 0;
-    actor->gravity       = 0;
+    actor->unk_18       = 0;
+    actor->unk_1C       = 0;
+    actor->gravity      = 0;
     work2->option_flags = 0;
 
     work2 = SELF(Actor);
     ret   = Area_HeightRead(work2->pos.x.fixed, work2->pos.y.fixed);
 
-    actor                          = SELF(Actor);
-    actor->tint.bytes.rgb.r        = 0;
+    actor                         = SELF(Actor);
+    actor->tint.bytes.rgb.r       = 0;
     ptr                           = SELF(Actor);
-    COORD_INT(actor->pos.z)        = ret;
+    COORD_INT(actor->pos.z)       = ret;
     ptr->tint.bytes.rgb.g         = 0;
     SELF(Actor)->tint.bytes.rgb.b = 0;
     SELF(Actor)->tint.bytes.flags = 2;

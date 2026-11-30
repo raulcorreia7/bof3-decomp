@@ -14,7 +14,7 @@ MATCH void AreaAction_RunFadeSteps(void) {
     Actor*        actor;
     StepHandlers6 table;
 
-    actor  = SELF(Actor);
+    actor = SELF(Actor);
     table = g_AreaActionFadeStepHandlers;
     table.steps[actor->work[1]]();
 }

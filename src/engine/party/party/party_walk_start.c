@@ -238,7 +238,7 @@ MATCH void func_801C329C(void) {
                 g_SpawnedActors[slot].unk_27           = 0;
                 g_SpawnedActors[slot].unk_06           = 1;
                 record                                 = g_SpawnedActors;
-                actor                                   = SELF(Actor);
+                actor                                  = SELF(Actor);
                 COORD_INT(record[slot].pos.y)          = value30;
                 g_SpawnedActors[slot].link             = actor->work[2];
             }

@@ -60,7 +60,7 @@ MATCH void AreaAction_WaitMessage(void) {
 
 /* func_801AD35C */
 MATCH void AreaAction_RunReact(void) {
-    Actor*   actor        = SELF(Actor);
+    Actor*   actor       = SELF(Actor);
     Callback handlers[2] = {AreaAction_React, AreaAction_End};
 
     handlers[actor->work[1]]();
@@ -92,7 +92,7 @@ MATCH void AreaAction_RunAltSteps(void) {
     Actor*        actor;
     StepHandlers5 table;
 
-    actor  = SELF(Actor);
+    actor = SELF(Actor);
     table = g_AreaActionAltStepHandlers;
     table.steps[actor->work[1]]();
 }

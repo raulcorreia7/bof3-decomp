@@ -21,9 +21,9 @@ MATCH void Script_TintLightenStart(void) {
     tint->tint.steps.delta.g      = -0x40;
     tint->tint.steps.delta.r      = -0x40;
     SELF(Actor)->tint.steps.flags = 1;
-    actor                          = SELF(Actor);
+    actor                         = SELF(Actor);
     g_CurrentActor->unk_7E        = (g_CurrentActor->unk_7E - 1);
-    actor->work[1]                 = 1;
+    actor->work[1]                = 1;
 }
 
 /* func_801ACAC0 */

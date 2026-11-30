@@ -28,13 +28,13 @@ MATCH void Actor_TossStart(void) {
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     Script_Select(8);
-    actor                    = SELF(Actor);
-    actor->pos.x.fixed       = g_Actors[actor->work[3]].pos.x.fixed;
-    actor->pos.y.fixed       = g_Actors[actor->work[3]].pos.y.fixed;
+    actor                   = SELF(Actor);
+    actor->pos.x.fixed      = g_Actors[actor->work[3]].pos.x.fixed;
+    actor->pos.y.fixed      = g_Actors[actor->work[3]].pos.y.fixed;
     z                       = g_Actors[actor->work[3]].pos.z.fixed;
-    actor->tint.bytes.flags  = 0;
+    actor->tint.bytes.flags = 0;
     work2                   = SELF(Actor);
-    actor->pos.z.fixed       = z;
+    actor->pos.z.fixed      = z;
     work2->tint.bytes.rgb.b = 0;
     work2->tint.bytes.rgb.g = 0;
     work2->tint.bytes.rgb.r = 0;

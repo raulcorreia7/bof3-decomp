@@ -337,7 +337,7 @@ MATCH void func_801BD394(void) {
     if (g_GameStateIndex != GAME_REQUEST_IDLE) {
         flag = 1;
     }
-    actor  = SELF(Actor);
+    actor = SELF(Actor);
     slot  = (Actor*)((u8*)g_Game.members + actor->work[3] * BATTLE_PARTY_STRIDE);
     count = slot->timer;
     x     = slot->pos.x.fixed + slot->vel.x * count;

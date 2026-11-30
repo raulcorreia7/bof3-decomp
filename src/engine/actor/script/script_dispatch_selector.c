@@ -14,8 +14,8 @@ MATCH void Script_DispatchSelector(u8 selector) {
     if (actor->work[3] < 8U) {
         if (actor->work[3] != 6) {
             actor->mirror = D_801C839D[selector * 2];
-            context      = g_CurrentActor[0x95];
-            index        = selector * 2;
+            context       = g_CurrentActor[0x95];
+            index         = selector * 2;
             if (context != GAME_NONE) {
                 frame      = SELF(Actor);
                 table_byte = D_801C839C[index];

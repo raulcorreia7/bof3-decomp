@@ -63,7 +63,7 @@ MATCH void Area_QueueActors(void) {
                     Actor* actor;
                     s32    type;
                     actor = SELF(Actor);
-                    type    = actor->work[3];
+                    type  = actor->work[3];
                     if (type == 10) {
                         index += 1;
                         Actor_ProjectForDraw();
