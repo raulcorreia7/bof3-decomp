@@ -509,12 +509,12 @@ NON_MATCHING void Shop_Step2Sub2Step5(void) {
                     g_UIPanelTasks[i + 3].state = 1;
                 }
             }
-            g_UIPanelTasks[6].active = 1;
-            g_UIPanelTasks[6].panel  = 7;
-            g_UIPanelTasks[6].mode   = 6;
-            g_UIPanelTasks[6].state  = 2;
-            g_UIPanelTasks[6].pos.vx = -0x96;
-            g_UIPanelTasks[6].pos.vy = 0x74;
+            g_UIPanelTasks[6].active        = 1;
+            g_UIPanelTasks[6].panel         = 7;
+            g_UIPanelTasks[6].mode          = 6;
+            g_UIPanelTasks[6].state         = 2;
+            g_UIPanelTasks[6].pos.vx        = -0x96;
+            g_UIPanelTasks[6].pos.vy        = 0x74;
             g_UIPanelTasks[6].v.addr.unk_0A = D_80148656;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             g_UIPanelTasks[20].active = 0;

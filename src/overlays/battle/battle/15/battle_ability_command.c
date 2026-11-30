@@ -153,9 +153,9 @@ NON_MATCHING void Battle_ChooseAbility(void) {
         return;
     }
     if ((g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
-        g_BattleChoicePhase                              = 1u;
-        D_801485DC                                       = 0u;
-        g_BattleMessages[ring_index].record_type         = 1u;
+        g_BattleChoicePhase                                          = 1u;
+        D_801485DC                                                   = 0u;
+        g_BattleMessages[ring_index].record_type                     = 1u;
         ((u8*)D_801454F4)[g_UIPanelTasks[16].v.abilities.member * 3] = group->index;
         D_801454F5[g_UIPanelTasks[16].v.abilities.member * 3]        = g_UIPanelTasks[16].u.addr.unk_10;
         D_801454F6[g_UIPanelTasks[16].v.abilities.member * 3]        = group->cursor;
@@ -174,11 +174,11 @@ NON_MATCHING void Battle_ChooseAbility(void) {
         ((u8*)D_801454F4)[g_UIPanelTasks[16].v.abilities.member * 3] = group->index;
         D_801454F5[g_UIPanelTasks[16].v.abilities.member * 3]        = g_UIPanelTasks[16].u.addr.unk_10;
         D_801454F6[g_UIPanelTasks[16].v.abilities.member * 3]        = group->cursor;
-        entry                                            = Party_GetAbilities(message[0], group->index, 1);
-        turn                                             = g_BattleActorTurn;
-        turn->command.id                                 = entry[group->cursor];
-        g_BattleChoicePanel.abilities.state              = 1u;
-        g_UIPanelTasks[19].active                        = 0u;
+        entry                                                        = Party_GetAbilities(message[0], group->index, 1);
+        turn                                                         = g_BattleActorTurn;
+        turn->command.id                                             = entry[group->cursor];
+        g_BattleChoicePanel.abilities.state                          = 1u;
+        g_UIPanelTasks[19].active                                    = 0u;
         if (turn->command.id == 0x97u) {
             g_BattleMessageState              = 2u;
             g_BattleActorTurn->command.target = g_BattleMessageSlot[5];

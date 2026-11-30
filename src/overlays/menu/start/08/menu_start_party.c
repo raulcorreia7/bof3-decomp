@@ -26,9 +26,9 @@ NON_MATCHING void Menu_OpenPartyScreen(void) {
     record->pos.vy       = -0x14;
     record->u.message.id = 0;
     for (i = 0; i < 2; i++) {
-        panels[i].panel  = 6;
-        panels[i].mode   = MENU_START_MODE_CURSOR_FRAME;
-        panels[i].active = 0;
+        panels[i].panel         = 6;
+        panels[i].mode          = MENU_START_MODE_CURSOR_FRAME;
+        panels[i].active        = 0;
         panels[i].v.addr.unk_0A = 0;
     }
     g_UIPanelTasks[18].panel                       = 6;
@@ -36,7 +36,7 @@ NON_MATCHING void Menu_OpenPartyScreen(void) {
     g_BattlePanelMode                              = 2;
     D_801485B8                                     = 1;
     g_BattleEquipSlot                              = 7;
-    g_UIPanelTasks[18].v.addr.unk_0B                      = 0xFF;
+    g_UIPanelTasks[18].v.addr.unk_0B               = 0xFF;
     g_UIPanelTasks[18].pos.vx                      = 0x70;
     g_UIPanelTasks[18].pos.vy                      = -0x14;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].panel  = 6;

@@ -616,7 +616,7 @@ NON_MATCHING void Menu_SkillInkStep1(void) {
     u8   v;
 
     selected                        = D_801E6260;
-    g_UIPanelTasks[1].v.addr.unk_0B        = 0xFF;
+    g_UIPanelTasks[1].v.addr.unk_0B = 0xFF;
     g_UIPanelTasks[0].u.addr.unk_10 = selected + 0x73;
     if (g_UIPanelTasks[1].state == 0) {
         g_UIPanelTasks[21].active = 1;
@@ -648,46 +648,46 @@ NON_MATCHING void Menu_SkillInkStep1(void) {
                 D_8014865B = 1;
             } else {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-                D_801E625C               = 0;
-                g_UIPanelTasks[2].mode   = 13;
-                g_UIPanelTasks[2].state  = 2;
-                v                        = 7;
-                g_UIPanelTasks[2].active = 1;
-                g_UIPanelTasks[3].v.skills.mark = 0xFF;
-                g_UIPanelTasks[3].state  = 2;
-                g_UIPanelTasks[2].pos.vy = 116;
-                g_UIPanelTasks[3].active = 1;
+                D_801E625C                        = 0;
+                g_UIPanelTasks[2].mode            = 13;
+                g_UIPanelTasks[2].state           = 2;
+                v                                 = 7;
+                g_UIPanelTasks[2].active          = 1;
+                g_UIPanelTasks[3].v.skills.mark   = 0xFF;
+                g_UIPanelTasks[3].state           = 2;
+                g_UIPanelTasks[2].pos.vy          = 116;
+                g_UIPanelTasks[3].active          = 1;
                 g_UIPanelTasks[3].v.skills.cursor = 0;
-                g_UIPanelTasks[2].panel  = v;
-                g_UIPanelTasks[3].mode   = 12;
-                g_UIPanelTasks[2].pos.vx = -150;
-                g_UIPanelTasks[3].panel  = v;
-                v                        = D_801E6264[0];
+                g_UIPanelTasks[2].panel           = v;
+                g_UIPanelTasks[3].mode            = 12;
+                g_UIPanelTasks[2].pos.vx          = -150;
+                g_UIPanelTasks[3].panel           = v;
+                v                                 = D_801E6264[0];
                 g_UIPanelTasks[3].v.skills.member = v;
-                g_UIPanelTasks[3].flags  = 0;
-                g_UIPanelTasks[2].v.addr.unk_0A = v;
-                g_UIPanelTasks[3].pos.vx = 320;
-                g_UIPanelTasks[3].pos.vy = 62;
-                D_80148652               = 1;
+                g_UIPanelTasks[3].flags           = 0;
+                g_UIPanelTasks[2].v.addr.unk_0A   = v;
+                g_UIPanelTasks[3].pos.vx          = 320;
+                g_UIPanelTasks[3].pos.vy          = 62;
+                D_80148652                        = 1;
                 g_MenuStep.sub_step++;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                 g_UIPanelTasks[1].v.addr.unk_0B = D_801E6260;
-                D_80148654               = 5;
+                D_80148654                      = 5;
                 return;
             }
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-            g_UIPanelTasks[4].panel  = 7;
-            g_UIPanelTasks[4].mode   = 11;
-            g_BattleMessageState     = 3;
-            g_UIPanelTasks[4].active = 1;
-            g_UIPanelTasks[4].v.skills.mark = 0xFF;
+            g_UIPanelTasks[4].panel           = 7;
+            g_UIPanelTasks[4].mode            = 11;
+            g_BattleMessageState              = 3;
+            g_UIPanelTasks[4].active          = 1;
+            g_UIPanelTasks[4].v.skills.mark   = 0xFF;
             g_UIPanelTasks[4].v.skills.member = 0;
             g_UIPanelTasks[4].v.skills.cursor = 0;
-            g_UIPanelTasks[4].flags  = 0;
-            g_UIPanelTasks[4].pos.vx = -170;
-            g_UIPanelTasks[4].pos.vy = 62;
+            g_UIPanelTasks[4].flags           = 0;
+            g_UIPanelTasks[4].pos.vx          = -170;
+            g_UIPanelTasks[4].pos.vy          = 62;
             g_MenuStep.sub_step += 2;
         }
         g_UIPanelTasks[1].v.addr.unk_0B = D_801E6260;
