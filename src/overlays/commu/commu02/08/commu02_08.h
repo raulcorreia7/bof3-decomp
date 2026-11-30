@@ -79,7 +79,7 @@ extern u8       D_801D0C30[12];
 extern u8       D_801D0C3C[];
 extern u8       D_801DAAAC[][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
 extern u16      D_801DAC34[2][8];
-/* The three 4-byte column labels drawn by func_801D2AC4. */
+/* The three 4-byte column labels drawn by FairyCasino_DrawColumnPanel. */
 extern u8       D_801DAC54[3][4];
 extern u8       D_801DAC60[];
 extern u8       D_801DACA8[];
@@ -139,23 +139,34 @@ extern u8             D_801F2944;
 extern u8             D_801F2945;
 extern u8             D_801F294F;
 
-void func_801D2794(s32 count, s32 shown, s32 chosen);
-void func_801D2870(void);
-void func_801D2AC4(s16 x, s16 y, u8 column, u8 style);
+/* func_801D2794 */
+void FairyCasino_DrawCardRow(s32 count, s32 shown, s32 chosen);
+/* func_801D2870 */
+void FairyCasino_ShuffleCards(void);
+/* func_801D2AC4 */
+void FairyCasino_DrawColumnPanel(s16 x, s16 y, u8 column, u8 style);
 
 u8 Party_GetJoinedCharacter(u8);
 
-void func_801D2CF8(s32 x, s32 y, s32 icon);
+/* func_801D2CF8 */
+void FairyCasino_DrawCard(s32 x, s32 y, s32 icon);
 
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
-void func_801D2E10(void);
-void func_801D2E60(s16 x, s16 y);
-void func_801D3184(s32 x, s32 y);
+/* func_801D2E10 */
+void FairyCasino_HighLowDecline(void);
+/* func_801D2E60 */
+void FairyCasino_DrawCellUnderline(s16 x, s16 y);
+/* func_801D3184 */
+void FairyCasino_DrawZennyWindow(s32 x, s32 y);
 
-void func_801D32A0(s32 x, s32 y, u8 mode);
-void func_801D4AE0(s16 x, s16 y, u8 flag);
-void func_801D4EA4(s16 left, s16 top, u8 icon_row, u8 raised);
-void func_801D4F88(s32 x, s32 y, s32 show_values);
+/* func_801D32A0 */
+void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode);
+/* func_801D4AE0 */
+void FairyCasino_DrawGuessRecord(s16 x, s16 y, u8 flag);
+/* func_801D4EA4 */
+void FairyCasino_DrawGuessTiles(s16 left, s16 top, u8 icon_row, u8 raised);
+/* func_801D4F88 */
+void FairyCasino_DrawAnswerTiles(s32 x, s32 y, s32 show_values);
 /* func_801D5AD0 */
 s32  func_801D5AD0(s32 limit);
 void func_801D5B2C(void);
@@ -194,9 +205,11 @@ void func_801DA7A4(void);
         *step = *step + 1;                                                                     \
     }
 
-void func_801D4910(s32 x, s32 y);
+/* func_801D4910 */
+void FairyCasino_DrawRecordFrame(s32 x, s32 y);
 void func_801D8058(s32 left, s32 top);
-void func_801D2908(s16 x, s16 y, u8 mode);
+/* func_801D2908 */
+void FairyCasino_DrawColumnPanels(s16 x, s16 y, u8 mode);
 void func_801D851C(s16 x, s16 y, s32 width, u8 index);
 void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 

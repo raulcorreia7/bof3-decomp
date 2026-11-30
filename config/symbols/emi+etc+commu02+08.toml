@@ -1,13 +1,98 @@
 ["emi/etc/commu02/08"]
 g_EmiOverlayHeader = { addr = 0x801D0C00, source = "The overlay's payload prologue: the overlay id word the EMI loader compares with the archive's table of contents." }
-func_801D0C50 = { addr = 0x801D0C50, type = "func", source = "Entry of the commu02 scene: dispatches on the step byte D_801F294C through g_Commu02Event0StepRoutines." }
+FairyCasino_RunHighLow = { addr = 0x801D0C50, type = "func", source = "Overlay entry: dispatches g_Commu02Event0StepRoutines, the high-low game (commu02 scene event 0); its messages are the AREA175 HIGH_LOW and ASK_HOW_MUCH_BET set." }
+FairyCasino_HighLowRunStart = { addr = 0x801D0C8C, type = "func", source = "Step 0 of event 0: switches the BGM to BGM_COMMU02 and plays it." }
+FairyCasino_StartBgm = { addr = 0x801D0CC8, type = "func", source = "Saves g_SndBGMId, stops its sequence and requests BGM_COMMU02." }
+FairyCasino_PlayBgm = { addr = 0x801D0D54, type = "func", source = "Plays BGM_COMMU02 once EMI_IsReady and moves to step 1." }
+FairyCasino_HighLowRunRound = { addr = 0x801D0DA4, type = "func", source = "Step 1 of event 0: the bet and the card rounds." }
+FairyCasino_HighLowOpenBetWindows = { addr = 0x801D0DE0, type = "func", source = "Slides the zenny and value windows in, then starts MSG_AREA175_ASK_HOW_MUCH_BET." }
+FairyCasino_HighLowWaitBetMessage = { addr = 0x801D0EEC, type = "func", source = "Draws the windows until the ASK_HOW_MUCH_BET message ends." }
+FairyCasino_HighLowRunBet = { addr = 0x801D0F4C, type = "func", source = "Sub-step 2 of event 0 step 1: the bet entry handlers." }
+FairyCasino_HighLowEditBet = { addr = 0x801D0F88, type = "func", source = "Edits the three-digit bet (0 to 100, capped by g_Zenny) and takes it from the zenny on confirm." }
+FairyCasino_HighLowSlideInWindows = { addr = 0x801D136C, type = "func", source = "Slides the zenny and value windows to their rest place; the count reaching 0 ends the step." }
+FairyCasino_HighLowSlideOutBetWindows = { addr = 0x801D143C, type = "func", source = "Slides the windows away on cancel, then runs FairyCasino_HighLowDecline." }
+FairyCasino_HighLowRunCards = { addr = 0x801D14D0, type = "func", source = "Sub-step 3 of event 0 step 1: the card shuffle and deal handlers." }
+FairyCasino_HighLowShuffleCards = { addr = 0x801D150C, type = "func", source = "Clears the nine card slots and deals nine distinct values with FairyCasino_ShuffleCards." }
+FairyCasino_HighLowDealCards = { addr = 0x801D15A4, type = "func", source = "Slides the nine face-down cards in one by one and rolls the bonus mask." }
+FairyCasino_HighLowShowBonusCards = { addr = 0x801D1774, type = "func", source = "Shows the bonus cards and starts MSG_AREA175_ASK_HIGH_OR_LOW." }
+FairyCasino_HighLowWaitGuessMessage = { addr = 0x801D184C, type = "func", source = "Waits for the ASK_HIGH_OR_LOW message, then starts the panel slide." }
+FairyCasino_HighLowSlideInPanels = { addr = 0x801D1938, type = "func", source = "Slides the three column panels in." }
+FairyCasino_HighLowEditGuesses = { addr = 0x801D1A50, type = "func", source = "Edits the high or low guess per card: moves, confirms and cancels." }
+FairyCasino_HighLowSlideCardRow = { addr = 0x801D1D68, type = "func", source = "Slides the card row up and flips the step after four frames." }
+FairyCasino_HighLowRevealCard = { addr = 0x801D1E98, type = "func", source = "Compares the card with the one before it against the guess; wrong guess ends the round." }
+FairyCasino_HighLowWaitReveal = { addr = 0x801D1FE4, type = "func", source = "Holds the revealed row for the count, then plays the confirm cue." }
+FairyCasino_HighLowShowResult = { addr = 0x801D2078, type = "func", source = "Starts HIGH_LOW_WON (payout scaled by D_801DAC34) or HIGH_LOW_LOST." }
+FairyCasino_HighLowStartRound = { addr = 0x801D21FC, type = "func", source = "Starts CANNOT_PAY_BET at 10000 or more, else HIGH_LOW_START." }
+FairyCasino_HighLowPay = { addr = 0x801D22A4, type = "func", source = "Adds the won value to the zenny and asks ASK_PLAY_AGAIN_HIGH_LOW." }
+FairyCasino_HighLowRestartBet = { addr = 0x801D2320, type = "func", source = "Slides the windows back and asks ASK_HOW_MUCH_BET again." }
+FairyCasino_HighLowSlideOutWindows = { addr = 0x801D24A8, type = "func", source = "Slides the zenny and value windows up and out, then sets step 2." }
+FairyCasino_RestoreBgm = { addr = 0x801D25CC, type = "func", source = "COMMU02_START_SCENE_BGM: restarts the saved BGM and adds 1 to the step." }
+FairyCasino_DrawCursorTriangle = { addr = 0x801D269C, type = "func", source = "Draws the blinking green POLY_F3 pointer over a card slot." }
+FairyCasino_RollCardValue = { addr = 0x801D2750, type = "func", source = "Rolls a value from 1 to limit with RANDOM_MASK(0xF)." }
+FairyCasino_DrawCardRow = { addr = 0x801D2794, type = "func", source = "Draws the card row: up to count cards, the first shown face up, the rest face down, raised or lowered by the guess." }
+FairyCasino_ShuffleCards = { addr = 0x801D2870, type = "func", source = "Fills the nine card slots with distinct values from FairyCasino_RollCardValue." }
+FairyCasino_DrawColumnPanels = { addr = 0x801D2908, type = "func", source = "Draws the three column panels, highlight style per mode." }
+FairyCasino_DrawColumnPanel = { addr = 0x801D2AC4, type = "func", source = "Draws one fairy casino column panel: its window, frame piece and label, by highlight style." }
+FairyCasino_DrawCard = { addr = 0x801D2CF8, type = "func", source = "Queues the 32 by 40 card sprite; icon GAME_NONE is the back." }
+FairyCasino_HighLowDecline = { addr = 0x801D2E10, type = "func", source = "Starts MSG_AREA175_DECLINE_HIGH_LOW and moves to the next step." }
+FairyCasino_DrawCellUnderline = { addr = 0x801D2E60, type = "func", source = "Draws the 8 pixel LINE_F2 under the bet digit being edited." }
 FairyCasino_DrawFramePiece = { addr = 0x801D2EDC, type = "func", source = "draws one piece of the casino frame from the uv and width/height rows of D_801DAC60" }
 FairyCasino_DrawFrame = { addr = 0x801D2FA4, type = "func", source = "draws the casino window frame: the grey background draw mode, then the nine frame pieces of the zenny window at (x, y)" }
+FairyCasino_DrawZennyWindow = { addr = 0x801D3184, type = "func", source = "Draws the window with the label and g_Zenny." }
+FairyCasino_DrawValueWindow = { addr = 0x801D32A0, type = "func", source = "Draws the fairy casino value window; mode is the digit width the value is aligned to." }
+FairyCasino_RunNumbers = { addr = 0x801D3568, type = "func", source = "Overlay entry for the numbers game (commu02 scene event 1): dispatches g_Commu02Event1StepRoutines; its messages are the AREA175 NUMBERS set." }
+FairyCasino_NumbersRunStart = { addr = 0x801D35A4, type = "func", source = "Step 0 of event 1." }
+FairyCasino_StartBgm_801D35E0 = { addr = 0x801D35E0, type = "func", source = "Same bytes as FairyCasino_StartBgm." }
+FairyCasino_NumbersPlayBgm = { addr = 0x801D364C, type = "func", source = "Plays BGM_COMMU02 once EMI_IsReady and starts MSG_AREA175_NUMBERS_START." }
+FairyCasino_NumbersWaitStartMessage = { addr = 0x801D36A8, type = "func", source = "Waits for NUMBERS_START to end, then clears the value and slides in." }
+FairyCasino_NumbersSlideInPanels = { addr = 0x801D3700, type = "func", source = "Slides the guess record, zenny and value windows in." }
+FairyCasino_NumbersRunRound = { addr = 0x801D37EC, type = "func", source = "Step 1 of event 1." }
+FairyCasino_NumbersRunDeal = { addr = 0x801D3828, type = "func", source = "Sub-step 0 of event 1 step 1: the answer pick and the tile deal." }
+FairyCasino_NumbersPickAnswer = { addr = 0x801D3864, type = "func", source = "Takes the 500 zenny entry and picks three distinct digits as the answer." }
+FairyCasino_NumbersDealTiles = { addr = 0x801D39A4, type = "func", source = "Slides the answer and the first guess tiles in." }
+FairyCasino_NumbersAskGuess = { addr = 0x801D3B04, type = "func", source = "Starts MSG_AREA175_ASK_NUMBER_GUESS and draws the guess record." }
+FairyCasino_NumbersWaitGuessMessage = { addr = 0x801D3B98, type = "func", source = "Draws the record until the ASK_NUMBER_GUESS message ends." }
+FairyCasino_NumbersEditGuess = { addr = 0x801D3C30, type = "func", source = "Edits the three digits of the current guess row with the d-pad." }
+FairyCasino_NumbersScoreGuess = { addr = 0x801D3E44, type = "func", source = "Scores the hits and blows guess, then shows the result or the won prize." }
+FairyCasino_NumbersNextGuess = { addr = 0x801D4158, type = "func", source = "Copies the guess to the next row, or shows the answer after the eighth." }
+FairyCasino_NumbersAskPlayAgain = { addr = 0x801D42B4, type = "func", source = "Starts ASK_PLAY_AGAIN_NUMBERS." }
+FairyCasino_NumbersGivePrize = { addr = 0x801D437C, type = "func", source = "Adds the won item with Item_Add, or starts ITEMS_FULL_DISCARD." }
 FairyCasino_DrawNumbers = { addr = 0x801D448C, type = "func", source = "draws the Numbers game display by phase: the base windows, the picked row of D_801DB080 sliding in over them, then the windows retracting" }
+FairyCasino_RestoreBgm_801D4840 = { addr = 0x801D4840, type = "func", source = "Same bytes as FairyCasino_RestoreBgm." }
+FairyCasino_DrawRecordFrame = { addr = 0x801D4910, type = "func", source = "Draws the fairy casino board frame from its corner, edge and side pieces." }
+FairyCasino_DrawGuessRecord = { addr = 0x801D4AE0, type = "func", source = "Draws the eight record rows: filled rows up to the current one, dimmed blanks after it." }
+FairyCasino_DrawGuessTiles = { addr = 0x801D4EA4, type = "func", source = "Draws the three digit tiles of one guess row, the picked one raised." }
+FairyCasino_DrawAnswerTiles = { addr = 0x801D4F88, type = "func", source = "Draws the three answer tiles, face up or face down." }
 Fairy_EndCommuScene = { addr = 0x801D5A9C, type = "func", source = "Last slot of g_Commu02Event2StepRoutines; adds 1 to g_SceneEventStep unless g_GameStateIndex is GAME_REQUEST_MESSAGE, which hands the village on to its next step." }
+Fairy_RunNickname = { addr = 0x801D5D5C, type = "func", source = "Overlay entry of event 3: dispatches g_Commu02Event3StepRoutines; its messages are the AREA175 NICKNAME set." }
 Fairy_StartEventMessage = { addr = 0x801D5D98, type = "func", source = "starts area message 0xEE and advances the event step once" }
+Fairy_RunNameFairy = { addr = 0x801D5DF4, type = "func", source = "Step 1 of event 3: the nickname screens of the fairies (Fairy_FindActiveJob rows)." }
 Fairy_Confirm = { addr = 0x801D5E30, type = "func", source = "confirm and cancel cues set the list offset and the selected job row" }
+Fairy_NameFairySlideIn = { addr = 0x801D5E94, type = "func", source = "Slides the header bar and fairy list in." }
+Fairy_NameFairyPick = { addr = 0x801D5F7C, type = "func", source = "Left and right walk the fairies by Fairy_CountFairies; confirm picks, cancel leaves." }
+Fairy_NameFairyAsk = { addr = 0x801D6124, type = "func", source = "Two-choice cursor after the pick; confirm moves on, cancel steps back." }
+Fairy_NameFairySlideOut = { addr = 0x801D62C8, type = "func", source = "Slides the header bar and fairy list away." }
+Fairy_RunNameFairyConfirm = { addr = 0x801D640C, type = "func", source = "Sub-step 6 of event 3 step 1: the nickname confirmation." }
+Fairy_NameFairyStartConfirm = { addr = 0x801D6448, type = "func", source = "Calls Fairy_GenerateName and starts MSG_AREA175_CONFIRM_NICKNAME." }
+Fairy_NameFairyWaitConfirm = { addr = 0x801D64E0, type = "func", source = "Waits for the CONFIRM_NICKNAME answer: yes goes on, no restarts." }
+Fairy_RunNameFairyEntry = { addr = 0x801D65F8, type = "func", source = "Sub-step 7 of event 3 step 1: the name entry grid." }
+Fairy_NameFairyEntrySlideIn = { addr = 0x801D6634, type = "func", source = "Slides the letter grid and legend in and loads the fairy's name." }
+Fairy_NameFairyEntryEdit = { addr = 0x801D67F0, type = "func", source = "Edits the five-letter name on the grid with func_801DA114." }
+Fairy_NameFairyEntrySlideOut = { addr = 0x801D68AC, type = "func", source = "Slides the grid out, then starts ASK_LIKE_NICKNAME or BYE_SEE_YOU." }
+Fairy_NameFairyWaitLike = { addr = 0x801D6AC8, type = "func", source = "Waits for the ASK_LIKE_NICKNAME answer." }
+Fairy_NameFairyQuit = { addr = 0x801D6BE4, type = "func", source = "Slides the header bar and fairy list out and starts BYE_SEE_YOU." }
+Fairy_RunNameMember = { addr = 0x801D6CDC, type = "func", source = "Step 2 of event 3: the nickname screens of the joined party members." }
+Fairy_NameMemberSlideIn = { addr = 0x801D6D18, type = "func", source = "Slides the header bar and joined member boxes in." }
 Fairy_SelectMember = { addr = 0x801D6E70, type = "func", source = "the party-member pick step: confirm stores the 0xF1 handshake byte and advances, cancel returns to step 8, the pad moves the cursor over the joined characters and the display redraws" }
+Fairy_NameMemberSlideApart = { addr = 0x801D7234, type = "func", source = "Slides the joined members apart: the picked one eases into its grid cell, the rest slide out to the sides." }
+Fairy_RunNameMemberConfirm = { addr = 0x801D7474, type = "func", source = "Sub-step 6 of event 3 step 2: the nickname confirmation." }
+Fairy_NameMemberStartConfirm = { addr = 0x801D74B0, type = "func", source = "Calls Fairy_GenerateName and starts MSG_AREA175_CONFIRM_NICKNAME." }
+Fairy_NameMemberWaitConfirm = { addr = 0x801D7548, type = "func", source = "Waits for the CONFIRM_NICKNAME answer: yes goes on, no restarts." }
+Fairy_RunNameMemberEntry = { addr = 0x801D7660, type = "func", source = "Sub-step 7 of event 3 step 2: the name entry grid." }
+Fairy_NameMemberEntrySlideIn = { addr = 0x801D769C, type = "func", source = "Slides the letter grid in and loads the member's name." }
+Fairy_NameMemberEntryEdit = { addr = 0x801D7878, type = "func", source = "Edits the name on the grid with func_801DA114." }
+Fairy_NameMemberEntrySlideOut = { addr = 0x801D7934, type = "func", source = "Slides the grid out, then starts ASK_LIKE_NICKNAME or BYE_SEE_YOU." }
+Fairy_NameMemberWaitLike = { addr = 0x801D7B50, type = "func", source = "Waits for the ASK_LIKE_NICKNAME answer." }
 Fairy_StartEndMessage = { addr = 0x801D7DD4, type = "func", source = "starts area message 0xF6 when the sub-step is zero" }
 Fairy_EndCommuScene_801D7E30 = { addr = 0x801D7E30, type = "func", source = "Last slot of g_Commu02Event3StepRoutines; adds 1 to g_SceneEventStep unless g_GameStateIndex is GAME_REQUEST_MESSAGE; same bytes as Fairy_EndCommuScene." }
 Fairy_CountFairies = { addr = 0x801D7E64, type = "func", source = "Returns the number of fairy rows of g_FairyJobs whose active byte is nonzero, out of 60." }

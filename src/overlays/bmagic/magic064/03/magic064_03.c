@@ -1,0 +1,731 @@
+/* magic064: one source file; the bytes show no boundary inside this image. */
+#include "magic064_03.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+/* func_801EEC7C */
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+
+MATCH void func_801EECDC(void) {
+    SELF(PartyMember)->header.mode += 1;
+}
+
+/* func_801EECFC */
+MATCH void BMagic_WeretigerRun(void) {
+    StepRoutines12 steps;
+
+    steps = D_801EEC10;
+    steps.steps[SELF(PartyMember)->header.step]();
+}
+
+/* func_801EED7C */
+MATCH void BMagic_WeretigerPose(void) {
+    PartyMember* saved;
+    PartyMember* battler;
+
+    saved   = SELF(PartyMember);
+    battler = &g_Game.members[g_Battle.active_battler];
+    g_Self  = battler;
+    Script_Request((battler->facing + 0x38) & BYTE_MASK);
+    g_Self = saved;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
+    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->header.step += 1;
+}
+
+/* func_801EEE1C */
+MATCH void BMagic_WeretigerWaitPose(void) {
+    PartyMember* battler;
+
+    battler = SELF(PartyMember);
+    g_Self  = &g_Game.members[g_Battle.active_battler];
+    if (!(Script_AnimStepOnce() & BYTE_MASK)) {
+        g_Self          = battler;
+        battler->unk_09 = 0x10;
+        return;
+    }
+    g_Self = battler;
+    battler->header.step += 1;
+}
+
+/* func_801EEEA8 */
+MATCH void BMagic_WeretigerFocusActor(void) {
+    s32*         scroll_x;
+    s32*         scroll_y;
+    PartyMember* target;
+    u8           index;
+
+    if (SELF(PartyMember)->unk_09-- != 0) {
+        return;
+    }
+
+    scroll_x                              = &g_AreaScrollTargetX;
+    scroll_y                              = &g_AreaScrollTargetY;
+    SELF(PartyMember)->pos.x.fixed        = *scroll_x;
+    SELF(PartyMember)->pos.y.fixed        = *scroll_y;
+    SELF(PartyMember)->pos.z.part.integer = g_AreaCameraHeight;
+    *scroll_x                             = g_Game.members[g_Battle.active_battler].pos.x.fixed;
+    *scroll_y                             = g_Game.members[g_Battle.active_battler].pos.y.fixed;
+    g_AreaCameraHeight                    = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+    func_801F103C();
+    index                               = Battle_AllocEffect(1, 0x3A) & BYTE_MASK;
+    target                              = SELF(PartyMember);
+    g_BattleEffects[index].header.mode  = 3;
+    g_BattleEffects[index].target.party = target;
+    SELF(PartyMember)->unk_09           = 1;
+    SELF(PartyMember)->timer            = 1;
+    SELF(PartyMember)->header.step += 1;
+}
+
+/* func_801EEFF8 */
+MATCH void BMagic_WeretigerBurst(void) {
+    u32          effect_slot;
+    u8           timer;
+    PartyMember* task;
+
+    if (SELF(PartyMember)->timer != 0) {
+        Area_CellIndex();
+        SELF(PartyMember)->timer = 0;
+    }
+
+    timer                     = SELF(PartyMember)->unk_09;
+    SELF(PartyMember)->unk_09 = timer + 0xFF;
+    if (timer != 0) {
+        return;
+    }
+
+    effect_slot                               = Battle_AllocEffect(1, 58) & BYTE_MASK;
+    task                                      = SELF(PartyMember);
+    g_BattleEffects[effect_slot].header.mode  = 1;
+    g_BattleEffects[effect_slot].target.party = task;
+    SELF(PartyMember)->param.unk_0B &= 0xFE;
+    SND_SEPlay(0x101);
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_801EF0D8(void) {
+}
+
+MATCH void func_801EF0E0(void) {
+    u32    effect_slot;
+    Cpy16* src;
+    Cpy16* dst;
+    Cpy16* end;
+
+    effect_slot = Battle_AllocEffect(1, 58);
+    dst         = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
+    src         = (Cpy16*)&BATTLE_ACTIVE_PARTY;
+    end         = src + 7;
+    do {
+        *dst = *src;
+        src += 1;
+        dst += 1;
+    } while (src != end);
+    /* FAKE: hold tail store before tail. */
+    COPY_TAIL_WORD(dst, src);
+    g_BattleEffects[effect_slot & BYTE_MASK].target.party = SELF(PartyMember);
+    g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].header.step  = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].unk_03       = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].unk_06       = 1;
+    g_BattleEffects[effect_slot & BYTE_MASK].effect_type  = 58;
+    SELF(PartyMember)->unk_09                             = 1;
+    SELF(PartyMember)->header.step += 1;
+}
+
+MATCH void func_801EF20C(void) {
+    u8 timer;
+
+    timer = SELF(PartyMember)->unk_09;
+    if (timer != 0) {
+        SELF(PartyMember)->unk_09 = timer - 1;
+        return;
+    }
+    GFX_PaletteFreeFadeTarget(g_BattleEffectBattler);
+    g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
+    SELF(PartyMember)->unk_09 = 0;
+    SELF(PartyMember)->header.step += 1;
+}
+
+MATCH void func_801EF29C(void) {
+}
+
+/* func_801EF2A4 */
+MATCH void BMagic_WeretigerLoadForm(void) {
+    PartyMember* battler;
+    u32          value;
+
+    battler = SELF(PartyMember);
+    g_Self  = &g_Game.members[g_Battle.active_battler];
+    BMagic_WeretigerDrawSprite(1, 2, (0x80 - battler->unk_09) & BYTE_MASK);
+    BMagic_WeretigerDrawSprite(0, 1, (0x80 - battler->unk_09) & BYTE_MASK);
+    BMagic_WeretigerDrawSprite(3, 2, battler->unk_09);
+    BMagic_WeretigerDrawSprite(2, 1, battler->unk_09);
+    g_Self = battler;
+    if (g_BattleEffectBattler->unk_2C.value == 0) {
+        value = EMI_SLOT_RTU00;
+        if (g_BattleEffectBattler->facing < 2U) {
+            value = EMI_SLOT_RTD00;
+        }
+    } else {
+        value = EMI_SLOT_RTU01;
+        if (g_BattleEffectBattler->facing < 2U) {
+            value = EMI_SLOT_RTD01;
+        }
+    }
+    EMI_ArchiveLoad(value);
+    SELF(PartyMember)->header.step += 1;
+}
+
+/* func_801EF3C8 */
+MATCH void BMagic_WeretigerFadeIn(void) {
+    PartyMember* battler;
+
+    battler = SELF(PartyMember);
+    g_Self  = &g_Game.members[g_Battle.active_battler];
+    BMagic_WeretigerDrawSprite(1, 2, (0x80 - battler->unk_09) & BYTE_MASK);
+    BMagic_WeretigerDrawSprite(0, 1, (0x80 - battler->unk_09) & BYTE_MASK);
+    BMagic_WeretigerDrawSprite(3, 2, battler->unk_09);
+    BMagic_WeretigerDrawSprite(2, 1, battler->unk_09);
+    if (battler->unk_09 != 0x80) {
+        battler->unk_09 += 2;
+    } else if (EMI_IsReady()) {
+        Script_Request(SELF(PartyMember)->facing);
+        GFX_PaletteFreeFadeTarget(&g_Game.members[g_Battle.active_battler]);
+        GFX_PaletteLoad((SELF(PartyMember)->slot << 6) + BATTLE_ACTION_BLOCK_TABLE, 0);
+        func_801DDAB4(g_Game.members[g_Battle.active_battler].chr.status);
+        GFX_PaletteUploadRows();
+        SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+        SND_SEPlay(0x102);
+        battler->header.step += 1;
+    }
+    g_Self = battler;
+}
+
+/* func_801EF570 */
+MATCH void BMagic_WeretigerWaitScript(void) {
+    PartyMember* battler;
+
+    battler = SELF(PartyMember);
+    g_Self  = &g_Game.members[g_Battle.active_battler];
+    if (!(Script_AnimStepOnce() & BYTE_MASK)) {
+        g_Self = battler;
+        return;
+    }
+    g_Self = battler;
+    battler->header.step += 1;
+}
+
+/* func_801EF5FC */
+MATCH void BMagic_WeretigerReturn(void) {
+    PartyMember* work;
+
+    work = SELF(PartyMember);
+    if (!(work->param.unk_0B & 0x1)) {
+        g_AreaScrollTargetCoordX.fixed = work->pos.x.fixed;
+        g_AreaScrollTargetCoordY.fixed = work->pos.y.fixed;
+        g_AreaCameraHeight             = COORD_INT(work->pos.z);
+        func_801F103C();
+        SELF(PartyMember)->unk_09      = 0x40;
+        SELF(PartyMember)->timer       = 1;
+        SELF(PartyMember)->header.mode = 2;
+        SELF(PartyMember)->header.step = 0;
+    }
+}
+
+/* func_801EF69C */
+MATCH void BMagic_WeretigerEnd(void) {
+    u8 timer;
+
+    if (SELF(PartyMember)->timer != 0) {
+        Area_CellIndex();
+        SELF(PartyMember)->timer = 0;
+    }
+
+    timer                     = SELF(PartyMember)->unk_09;
+    SELF(PartyMember)->unk_09 = timer + 0xFF;
+    if (timer != 0) {
+        return;
+    }
+
+    g_Game.members[g_Battle.active_battler].u.turn.action_flags.value |= BATTLER_ACTION_DRAGON_FORM_QUEUED;
+    g_Game.members[g_Battle.active_battler].charge_counter = 0;
+    g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
+    Battle_MarkDamaged(g_Battle.target_selector);
+    Effect_Reset();
+}
+
+/* func_801EF78C */
+MATCH void BMagic_WeretigerChildTask(void) {
+    StepRoutines4 table;
+
+    table = D_801EEC40;
+    SYS_DISPATCH_TASK(table.steps, 1, g_Self);
+}
+
+/* func_801EF7F8 */
+MATCH void BMagic_WeretigerCopyRun(void) {
+    StepRoutines3 handlers;
+
+    handlers = D_801EEC50;
+    handlers.steps[SELF(PartyMember)->header.step]();
+    if (SELF(PartyMember)->header.flags) {
+        Area_AddGridActor();
+    }
+}
+
+MATCH void func_801EF87C(void) {
+    SELF(PartyMember)->header.step += 1;
+}
+
+MATCH void func_801EF89C(void) {
+    Callback table[2] = {BMagic_WeretigerCopySpawn, func_801F001C};
+
+    table[SELF(PartyMember)->unk_03]();
+}
+
+/* Stages the effect's four sprite rows over the active battler's work image. */
+/* func_801EF8F4 */
+MATCH void BMagic_WeretigerCopySpawn(void) {
+    PartyMember*     saved;
+    u8               slot;
+    u16*             stage;
+    BattleWorkImage* image;
+    u16*             mirror;
+
+    GAME_PALETTE_STAGE_U16[0xA0]  = 0;
+    GAME_PALETTE_MIRROR_U16[0xA0] = 0;
+    for (slot = 1; slot < 0x20; slot++) {
+        stage               = GAME_PALETTE_STAGE_U16;
+        stage[0xA0 + slot]  = 0xFFFF;
+        mirror              = GAME_PALETTE_MIRROR_U16;
+        mirror[0xA0 + slot] = 0xFFFF;
+    }
+    g_GfxPalettePending = 1;
+    GFX_ClearRect(0x340, 0x100, 0xC0, 0x100);
+
+    slot                               = Battle_AllocEffect(1, 0x3A);
+    image                              = (BattleWorkImage*)&g_BattleEffects[slot];
+    *image                             = *BMagic_MemberImage(&BATTLE_ACTIVE_PARTY);
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
+    g_BattleEffects[slot].header.mode  = 2;
+    g_BattleEffects[slot].unk_06       = 1;
+    g_BattleEffects[slot].header.step  = 0;
+    g_BattleEffects[slot].effect_type  = 0x3A;
+    g_BattleEffects[slot].header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+    g_BattleEffects[slot].unk_0B   = SELF(PartyMember)->facing + 0x38;
+    g_BattleEffects[slot].screen_x = 0x20;
+    g_BattleEffects[slot].screen_y = 0x40;
+    g_BattleEffects[slot].active_flags |= 0x88;
+    g_BattleEffects[slot].unk_27 = 0x7B;
+    saved                        = SELF(PartyMember);
+    SELF_SET(&g_BattleEffects[slot]);
+    GFX_PaletteLoad(GAME_PALETTE_STAGE + 3 * 0x40, 0);
+    func_801DDAB4(BATTLE_ACTIVE_PARTY.chr.status);
+    GFX_PaletteUploadRows();
+    SELF_SET(saved);
+
+    slot                               = Battle_AllocEffect(1, 0x3A);
+    image                              = (BattleWorkImage*)&g_BattleEffects[slot];
+    *image                             = *BMagic_MemberImage(&BATTLE_ACTIVE_PARTY);
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
+    g_BattleEffects[slot].header.mode  = 2;
+    g_BattleEffects[slot].unk_06       = 1;
+    g_BattleEffects[slot].header.step  = 0;
+    g_BattleEffects[slot].effect_type  = 0x3A;
+    g_BattleEffects[slot].header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+    g_BattleEffects[slot].unk_0B   = SELF(PartyMember)->facing + 0x38;
+    g_BattleEffects[slot].screen_x = 0x20;
+    g_BattleEffects[slot].screen_y = 0x90;
+    g_BattleEffects[slot].active_flags |= 0x88;
+    g_BattleEffects[slot].unk_27 = 0x7D;
+
+    slot                               = Battle_AllocEffect(1, 0x3A);
+    image                              = (BattleWorkImage*)&g_BattleEffects[slot];
+    *image                             = *BMagic_MemberImage(&BATTLE_ACTIVE_PARTY);
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
+    g_BattleEffects[slot].header.mode  = 2;
+    g_BattleEffects[slot].unk_06       = 1;
+    g_BattleEffects[slot].header.step  = 0;
+    g_BattleEffects[slot].effect_type  = 0x3A;
+    g_BattleEffects[slot].header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+    g_BattleEffects[slot].unk_0B   = SELF(PartyMember)->facing + 0x3C;
+    g_BattleEffects[slot].screen_x = 0x80;
+    g_BattleEffects[slot].screen_y = 0x40;
+    g_BattleEffects[slot].active_flags |= 0x88;
+    g_BattleEffects[slot].unk_27 = 0x7C;
+    saved                        = SELF(PartyMember);
+    SELF_SET(&g_BattleEffects[slot]);
+    GFX_PaletteLoad(GAME_PALETTE_STAGE + 4 * 0x40, 1);
+    func_801DDAB4(BATTLE_ACTIVE_PARTY.chr.status);
+    GFX_PaletteUploadRows();
+    SELF_SET(saved);
+
+    slot                               = Battle_AllocEffect(1, 0x3A);
+    image                              = (BattleWorkImage*)&g_BattleEffects[slot];
+    *image                             = *BMagic_MemberImage(&BATTLE_ACTIVE_PARTY);
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
+    g_BattleEffects[slot].header.mode  = 2;
+    g_BattleEffects[slot].unk_06       = 1;
+    g_BattleEffects[slot].header.step  = 0;
+    g_BattleEffects[slot].effect_type  = 0x3A;
+    g_BattleEffects[slot].header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+    g_BattleEffects[slot].unk_0B   = SELF(PartyMember)->facing + 0x3C;
+    g_BattleEffects[slot].screen_x = 0x80;
+    g_BattleEffects[slot].screen_y = 0x90;
+    g_BattleEffects[slot].active_flags |= 0x88;
+    g_BattleEffects[slot].unk_27 = 0x7D;
+    SELF(PartyMember)->unk_03 += 1;
+}
+
+MATCH void func_801F001C(void) {
+    Script_AnimStepOnce();
+    g_BattleEffectBattler->header.step += 1;
+    SELF(PartyMember)->header.step += 1;
+    SELF(PartyMember)->unk_03 = 0;
+}
+
+/* func_801F007C */
+MATCH void Effect_End(void) {
+    Effect_Reset();
+}
+
+/* Run the magic064 step, then draw every live ring under one draw mode. */
+MATCH void func_801F009C(void) {
+    StepRoutines5 handlers;
+    s32           tpage;
+    u16           i;
+
+    handlers = D_801EEC5C;
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
+    GFX_ADD_LAYER_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
+    for (i = 0; i < MAGIC064_RING_COUNT; i++) {
+        if (D_801F13B4[i].active != 0) {
+            D_801F28B4 = &D_801F13B4[i];
+            func_801F0448();
+        }
+    }
+}
+
+/* func_801F01C4 */
+MATCH void BMagic_WeretigerBurstStart(void) {
+    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->unk_09       = 64;
+    BMagic_WeretigerStreakAlloc();
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_801F0214(void) {
+    u8 timer;
+
+    BMagic_WeretigerStreakAlloc();
+    timer                     = SELF(PartyMember)->unk_09 - 1;
+    SELF(PartyMember)->unk_09 = timer;
+    if (timer == 0) {
+        SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
+    }
+}
+
+/* func_801F0278 */
+MATCH void BMagic_WeretigerBurstGrow(void) {
+    u8 ticks;
+
+    BMagic_WeretigerStreakAlloc();
+    if (!(g_FrameCount & 0x1)) {
+        ticks = SELF(PartyMember)->param.unk_0B;
+        if (ticks >= 0x18U) {
+            g_BattleEffectBattler->header.step += 1;
+            SELF(PartyMember)->header.step += 1;
+            return;
+        }
+        SELF(PartyMember)->param.unk_0B = ticks + 1;
+    }
+}
+
+/* func_801F0310 */
+MATCH void BMagic_WeretigerBurstWaitOwner(void) {
+    if (g_BattleEffectBattler->header.step == 0xA) {
+        SELF(PartyMember)->header.step += 1;
+    }
+    BMagic_WeretigerStreakAlloc();
+}
+
+/* func_801F0364 */
+MATCH void BMagic_WeretigerBurstEnd(void) {
+    u16 i;
+
+    i = 0;
+    do {
+        if (D_801F13B4[i].active != 0) {
+            return;
+        }
+        i++;
+    } while (i < MAGIC064_RING_COUNT);
+    g_BattleEffectBattler->param.unk_0B &= 0xFE;
+    Effect_Reset();
+}
+
+/* func_801F03D8 */
+MATCH void BMagic_WeretigerStreakAlloc(void) {
+    u16 count;
+    u16 i;
+
+    count = 0;
+    i     = 0;
+    do {
+        if (D_801F13B4[i].active == 0) {
+            D_801F13B4[i].active = 1;
+            count++;
+            if (count == 6) {
+                return;
+            }
+        }
+        i++;
+    } while (i < MAGIC064_RING_COUNT);
+}
+
+MATCH void func_801F0448(void) {
+    Callback table[2] = {BMagic_WeretigerStreakStart, func_801F05A4};
+
+    table[D_801F28B4->mode]();
+}
+
+/* Start the magic064 ring at the active battler. */
+/* func_801F04A0 */
+MATCH void BMagic_WeretigerStreakStart(void) {
+    D_801F28B4->angle       = rand() & 0xFFF;
+    D_801F28B4->inner.fixed = TO_COORD(SELF(PartyMember)->param.unk_0B);
+    D_801F28B4->outer.fixed = TO_COORD(SELF(PartyMember)->param.unk_0B);
+    D_801F28B4->inner_speed = 0x32000;
+    D_801F28B4->outer_speed = 0x19800;
+    D_801F28B4->x           = BATTLE_ACTIVE_PARTY.screen_x.signed_value + D_801F138C[BATTLE_ACTIVE_PARTY.facing][0];
+    D_801F28B4->y           = BATTLE_ACTIVE_PARTY.screen_y.signed_value + D_801F138C[BATTLE_ACTIVE_PARTY.facing][1];
+    D_801F28B4->mode += 1;
+}
+
+MATCH void func_801F05A4(void) {
+    D_801F28B4->inner.fixed += D_801F28B4->inner_speed;
+    D_801F28B4->outer.fixed += D_801F28B4->outer_speed;
+    D_801F28B4->inner_speed = D_801F28B4->inner_speed * 5 / 4;
+    D_801F28B4->outer_speed = D_801F28B4->outer_speed * 5 / 4;
+    BMagic_WeretigerStreakDrawLine(
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle), D_801F28B4->inner.part.integer),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle), D_801F28B4->outer.part.integer));
+    BMagic_WeretigerStreakDrawLine(
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 1), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 1), D_801F28B4->inner.part.integer),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 1), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 1), D_801F28B4->outer.part.integer));
+    BMagic_WeretigerStreakDrawLine(
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 2), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 2), D_801F28B4->inner.part.integer),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 2), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 2), D_801F28B4->outer.part.integer));
+    BMagic_WeretigerStreakDrawLine(
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 3), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 3), D_801F28B4->inner.part.integer),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 3), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 3), D_801F28B4->outer.part.integer));
+    BMagic_WeretigerStreakDrawLine(
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 4), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 4), D_801F28B4->inner.part.integer),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 4), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 4), D_801F28B4->outer.part.integer));
+    if (D_801F28B4->outer.part.integer > 0x1C0) {
+        D_801F28B4->active = 0;
+        D_801F28B4->mode   = 0;
+    }
+}
+
+/* func_801F0B8C */
+MATCH void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1) {
+    LINE_G2* primitive;
+
+    primitive = (LINE_G2*)g_GfxPrimCursor;
+    SetLineG2(primitive);
+    setRGB0(primitive, 240, 20, 120);
+    setRGB1(primitive, 0, 0, 0);
+    setXY2(primitive, x0, y0, x1, y1);
+    SetSemiTrans(primitive, 1);
+    GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(LINE_G2));
+}
+
+/* func_801F0C38 */
+MATCH void BMagic_WeretigerImageRun(void) {
+    StepRoutines3 handlers;
+
+    handlers = D_801EEC70;
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    if (SELF(PartyMember)->header.flags != 0) {
+        Area_AddGridActor();
+    }
+}
+
+/* func_801F0CBC */
+MATCH void BMagic_WeretigerImagePlay(void) {
+    Script_Request(SELF(PartyMember)->param.unk_0B);
+    do {
+    } while (!(Script_AnimStepOnce() & BYTE_MASK));
+    SELF(PartyMember)->header.step += 1;
+}
+
+MATCH void func_801F0D14(void) {
+    SELF(PartyMember)->header.step += 1;
+}
+
+MATCH void func_801F0D34(void) {
+    GFX_PaletteFreeFadeTarget(g_Self);
+    Effect_Reset();
+}
+
+MATCH void func_801F0D64(void) {
+    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines, 2, g_Self);
+}
+
+#include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"
+
+/* func_801F0DD8 */
+MATCH void BMagic_WeretigerDimDown(void) {
+    PartyMember* work;
+    s8           counter;
+
+    work         = SELF(PartyMember);
+    counter      = work->unk_09 - 1;
+    work->unk_09 = counter;
+    if (counter == -6) {
+        SELF(PartyMember)->header.step++;
+    }
+    Area_PaletteUpdateTint((s8)SELF(PartyMember)->unk_09);
+}
+
+/* func_801F0E50 */
+MATCH void BMagic_WeretigerDimWaitOwner(void) {
+    PartyMember* active;
+    PartyMember* work;
+
+    active = BATTLE_ACTIVE_WORK;
+    if (active->header.step == 10) {
+        work              = SELF(PartyMember);
+        work->header.step = work->header.step + 1;
+    }
+}
+
+MATCH void func_801F0E90(void) {
+    PartyMember* work;
+
+    work = SELF(PartyMember);
+    work->unk_09++;
+    if (work->unk_09 == 0) {
+        Effect_Reset();
+    }
+    Area_PaletteUpdateTint((s8)SELF(PartyMember)->unk_09);
+}
+
+/* func_801F0EEC */
+MATCH void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color) {
+    SPRT* prim;
+    /* FAKE: the task pointer must stay in v0 across the branch; an unpinned local lands in v1, and the best pure-C body is 0x14C against retail's 0x150. */
+    FAKE_REG(PartyMember*, task, "v0");
+    u16 tpage;
+
+    tpage = GetTPage(TPAGE_DEPTH_15BIT, blend & BYTE_MASK, 832, 256);
+    GFX_SET_DRAW_MODE(tpage);
+    Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
+    prim = (SPRT*)g_GfxPrimCursor;
+    SetSprt(prim);
+    setRGB0(prim, color, color, color);
+    if ((sprite & BYTE_MASK) < 2) {
+        task = SELF(PartyMember);
+        setXY0(prim, task->screen_x.value - 32, task->screen_y.value - 64);
+    } else {
+        task = SELF(PartyMember);
+        setXY0(prim, task->screen_x.value - 40, task->screen_y.value - 64);
+    }
+    setUV0(prim, D_801F13A4[sprite & BYTE_MASK].x, D_801F13A4[sprite & BYTE_MASK].y);
+    setWH(prim, 80, 72);
+    SetSemiTrans(prim, 1);
+    Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(SPRT));
+}
+
+/* Rebuild the field map view around the scroll target: clear the cell links, place the camera, stream the cell rows the remainder has passed and project every cell of the grid. */
+MATCH void func_801F103C(void) {
+    AreaCell* cell;
+    u16*      order;
+    s32       row;
+    s32       col;
+
+    for (row = 0; row < 0x400; row++) {
+        for (col = 0; col < 2; col++) {
+            g_AreaCellPrims[row][col].pad1 = 0;
+            g_AreaCellPrims[row][col].pad2 = 0;
+        }
+    }
+    g_AreaCameraX         = 0x7FFF - (g_AreaScrollTargetX >> 8);
+    g_AreaCameraY         = 0x8000 - (g_AreaScrollTargetY >> 8);
+    g_AreaTileOriginX     = (g_AreaScrollTargetX >> 16) - 24;
+    g_AreaTileOriginY     = (g_AreaScrollTargetY >> 16) + 3;
+    g_AreaCellPacketCount = 0;
+    if (g_AreaMapBundle.scroll != 0) {
+        g_AreaTileRemainderY = g_AreaMapBundle.scroll;
+    } else {
+        g_AreaTileRemainderY = -g_AreaCameraHeight * 2;
+    }
+    D_80149336 = 0;
+    while ((s16)g_AreaTileRemainderY >= 0x200) {
+        Area_CellLoadRowsNext();
+        g_AreaTileRemainderY -= 0x200;
+    }
+    while ((s16)g_AreaTileRemainderY < -0x1FF) {
+        Area_CellLoadRowsPrev();
+        g_AreaTileRemainderY += 0x200;
+    }
+    g_AreaCameraSpeed         = 0;
+    g_AreaCameraHeightDelta   = 0;
+    g_AreaHeightOffsetEnabled = 0;
+    g_AreaCameraRefreshCount  = 3;
+    for (row = 0; row < 56; row++) {
+        for (col = 0; col < 28; col++) {
+            cell            = &g_AreaCells[row][col];
+            cell->prim_slot = 0;
+            BMagic_ProjectCell(row, col, cell);
+        }
+    }
+    row   = 0x3FF;
+    order = &g_AreaCellPrimFreeSlots[0x3FF];
+    for (; row >= 0; row--) {
+        *order = row;
+        order--;
+    }
+    g_AreaCellPrimFreeIndex = 1;
+    g_AreaGridColCursor     = 0x1B;
+    g_AreaGridRowCursor     = 0x37;
+    Area_BundleApplyObjects();
+    Area_BundleRunOpcodes();
+}
+
+/* Report the map cell the projected point lands on: out receives the cell, or zero when the probe leaves the map or hits an empty cell. */
+/* func_801F12B8 */
+MATCH void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out) {
+    u8* buffer;
+    s32 width;
+    s32 x;
+    s32 y;
+    u16 value;
+
+    x = g_AreaTileOriginX + (px + 1) / 2 + py;
+    y = g_AreaTileOriginY + px / 2 - py;
+
+    if (x > 0) {
+        buffer = MEM_PTR(u8, 0x80104000u);
+        width  = buffer[0];
+        if (x < width - 1) {
+            if (y > 0) {
+                if (y < g_AreaMapBundle.height - 1) {
+                    value = *(AREA_MAP_GRID + x + y * width);
+                    if (value != 0) {
+                        out->tile_x = x;
+                        out->tile_y = y;
+                        return;
+                    }
+                }
+            }
+        }
+    }
+    out->tile_x = 0;
+    out->tile_y = 0;
+}

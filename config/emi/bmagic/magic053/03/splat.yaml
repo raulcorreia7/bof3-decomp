@@ -8,9 +8,9 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, D_801EEC00]
-      - [0x10, c, BMagic_Effect]
-      - [0x39C, c, bmagic_effect_request_target_on_timer_zero]
-      - [0x4A8, c, bmagic_effect_set_active_actor_matrix]
+      - [0x10, c, magic053_03]
+      - [0xBE0, c, bmagic_dark_ring]
+      - [0x121C, c, bmagic_combustion_sparks]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
