@@ -1037,7 +1037,7 @@ static inline void BattleDrainWorkCounter(void) {
 
 /* Advance the work coordinates and run the overlay tail update. */
 static inline void BattleAdvanceCoords(u8 (*tail_update)(void)) {
-    PartyMember* work;
+    PartyMember* self;
     u8           timer;
 
     timer                    = SELF(PartyMember)->timer - 1;
@@ -1046,9 +1046,9 @@ static inline void BattleAdvanceCoords(u8 (*tail_update)(void)) {
         SELF(PartyMember)->timer = 4;
         SELF(PartyMember)->sub.step += 1;
     }
-    work = SELF(PartyMember);
-    work->pos.x.fixed += work->work[0];
-    work->pos.y.fixed += work->work[1];
+    self = SELF(PartyMember);
+    self->pos.x.fixed += self->work[0];
+    self->pos.y.fixed += self->work[1];
     tail_update();
 }
 

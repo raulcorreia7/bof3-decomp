@@ -201,16 +201,16 @@ INCLUDE_ASM(func_800AF0F8);
 
 /* func_800AF2B4 */
 MATCH void Battle_MoveRangeToward(BattleRange* target, s32 step) {
-    BattleRange* work;
+    BattleRange* self;
     BattleRange* store;
     s16          out[3];
     s32          vec[8];
     s32          amount;
 
-    work   = SELF(BattleRange);
-    vec[0] = (s32)(target->range_x - work->range_x) >> 9;
-    vec[1] = (s32)(target->range_y - work->range_y) >> 9;
-    vec[2] = ((s16)target->unk3E - (s16)work->unk3E) >> 1;
+    self   = SELF(BattleRange);
+    vec[0] = (s32)(target->range_x - self->range_x) >> 9;
+    vec[1] = (s32)(target->range_y - self->range_y) >> 9;
+    vec[2] = ((s16)target->unk3E - (s16)self->unk3E) >> 1;
     VectorNormalS((VECTOR*)vec, (SVECTOR*)out);
     amount = (s16)step;
     store  = SELF(BattleRange);
@@ -221,15 +221,15 @@ MATCH void Battle_MoveRangeToward(BattleRange* target, s32 step) {
 
 /* func_800AF3A0 */
 MATCH void Battle_StepRangeToward(VECTOR pos, s16 step) {
-    BattleRange* work;
+    BattleRange* self;
     BattleRange* store;
     SVECTOR      normal;
     s32          vec[3];
 
-    work   = SELF(BattleRange);
-    vec[0] = ((s32)work->range_x >> 9) - 0x4000;
-    vec[1] = ((s32)work->range_y >> 9) - 0x4000;
-    vec[2] = ((s16)work->unk3E) >> 1;
+    self   = SELF(BattleRange);
+    vec[0] = ((s32)self->range_x >> 9) - 0x4000;
+    vec[1] = ((s32)self->range_y >> 9) - 0x4000;
+    vec[2] = ((s16)self->unk3E) >> 1;
     pos.vx -= vec[0];
     pos.vy -= vec[1];
     pos.vz -= vec[2];
@@ -243,22 +243,22 @@ MATCH void Battle_StepRangeToward(VECTOR pos, s16 step) {
 
 /* func_800AF4A0 */
 MATCH static s32 Battle_StepRangeTowardOffset(BattleRange* target, s32 step, s32 angle_offset) {
-    BattleRange* work;
+    BattleRange* self;
     s32          angle;
 
-    work  = SELF(BattleRange);
-    angle = (ratan2(target->range_y - work->range_y, target->range_x - work->range_x) + angle_offset) & ANGLE_MASK;
+    self  = SELF(BattleRange);
+    angle = (ratan2(target->range_y - self->range_y, target->range_x - self->range_x) + angle_offset) & ANGLE_MASK;
     SELF(BattleRange)->range_x += FIXED_MUL(rcos(angle), step);
     SELF(BattleRange)->range_y += FIXED_MUL(rsin(angle), step);
     return angle;
 }
 
 MATCH static s32 Battle_RangeStepToward(s32 target_x, s32 target_y, s32 step, s32 angle_offset) {
-    BattleRange* work;
+    BattleRange* self;
     s32          angle;
 
-    work  = SELF(BattleRange);
-    angle = ratan2(target_y - work->range_y, target_x - work->range_x) + angle_offset;
+    self  = SELF(BattleRange);
+    angle = ratan2(target_y - self->range_y, target_x - self->range_x) + angle_offset;
     angle &= ANGLE_MASK;
     /* The scratchpad cell is re-read for each step: the GTE calls can replace
      * the work pointer, so retail reloads it per access. */
@@ -269,17 +269,17 @@ MATCH static s32 Battle_RangeStepToward(s32 target_x, s32 target_y, s32 step, s3
 
 /* func_800AF5FC */
 MATCH s32 Battle_IsInRangeDepth(BattleRange* target, u32 extent) {
-    BattleRange* work;
+    BattleRange* self;
     u32          half_value;
     u32          span;
     u32          first;
     u32          second;
 
-    work       = SELF(BattleRange);
-    span       = (work->unk3E + (extent >> 9)) - target->unk3E;
+    self       = SELF(BattleRange);
+    span       = (self->unk3E + (extent >> 9)) - target->unk3E;
     half_value = extent >> 1;
-    first      = work->range_x + half_value - target->range_x;
-    second     = work->range_y + half_value - target->range_y;
+    first      = self->range_x + half_value - target->range_x;
+    second     = self->range_y + half_value - target->range_y;
     if (extent >= first && extent >= second && (extent >> 8) >= (span & HALF_MASK)) {
         return 1;
     }
@@ -289,14 +289,14 @@ MATCH s32 Battle_IsInRangeDepth(BattleRange* target, u32 extent) {
 /* func_800AF66C */
 MATCH static u32 Battle_IsInRange(BattleRange* range, u32 extent) {
     u32          half_value;
-    BattleRange* work;
+    BattleRange* self;
     u32          first;
     u32          second;
 
     half_value = extent >> 1;
-    work       = SELF(BattleRange);
-    first      = work->range_x + half_value - range->range_x;
-    second     = work->range_y + half_value - range->range_y;
+    self       = SELF(BattleRange);
+    first      = self->range_x + half_value - range->range_x;
+    second     = self->range_y + half_value - range->range_y;
     if (extent >= first && extent >= second)
         return 1;
     return 0;
@@ -304,17 +304,17 @@ MATCH static u32 Battle_IsInRange(BattleRange* range, u32 extent) {
 
 /* func_800AF6B8 */
 MATCH static u32 Battle_IsPointInRangeDepth(u32 axis_34_bound, u32 axis_38_bound, s32 packed_span, u32 extent) {
-    BattleRange* work;
+    BattleRange* self;
     u32          half_value;
     u32          span;
     u32          first;
     u32          second;
 
-    work       = SELF(BattleRange);
-    span       = (work->unk3E + (extent >> 9)) - (packed_span >> 16);
+    self       = SELF(BattleRange);
+    span       = (self->unk3E + (extent >> 9)) - (packed_span >> 16);
     half_value = extent >> 1;
-    first      = work->range_x + half_value - axis_34_bound;
-    second     = work->range_y + half_value - axis_38_bound;
+    first      = self->range_x + half_value - axis_34_bound;
+    second     = self->range_y + half_value - axis_38_bound;
     if (extent >= first && extent >= second && (extent >> 8) >= (span & HALF_MASK)) {
         return 1;
     }
@@ -322,15 +322,15 @@ MATCH static u32 Battle_IsPointInRangeDepth(u32 axis_34_bound, u32 axis_38_bound
 }
 
 MATCH u32 func_800AF720(u32 start, u32 end, u32 value) {
-    BattleRange* work;
+    BattleRange* self;
     u32          half_value;
     u32          first;
     u32          second;
 
     half_value = value >> 1;
-    work       = SELF(BattleRange);
-    first      = work->range_x + half_value - start;
-    second     = work->range_y + half_value - end;
+    self       = SELF(BattleRange);
+    first      = self->range_x + half_value - start;
+    second     = self->range_y + half_value - end;
     if (value >= first && value >= second) {
         return 1;
     }
@@ -342,14 +342,14 @@ MATCH void Battle_ProjectRange(void) {
     s16          vec[3];
     long         flags[2];
     TILE_1*      prim;
-    BattleRange* work;
+    BattleRange* self;
     BattleRange* store;
 
-    work   = SELF(BattleRange);
-    vec[0] = ((s32)work->range_x >> 9) - 0x4000;
+    self   = SELF(BattleRange);
+    vec[0] = ((s32)self->range_x >> 9) - 0x4000;
     prim   = GFX_CURSOR(TILE_1);
-    vec[1] = ((s32)work->range_y >> 9) - 0x4000;
-    vec[2] = -((s16)work->unk3E / 2);
+    vec[1] = ((s32)self->range_y >> 9) - 0x4000;
+    vec[2] = -((s16)self->unk3E / 2);
     SetTile1(prim);
     RotTransPers((SVECTOR*)vec, (long*)&prim->x0, &flags[0], &flags[1]);
     store         = SELF(BattleRange);
@@ -560,7 +560,7 @@ MATCH void Battle_CenterCamera(void) {
     s32          sum_y;
     s32          sum_span;
     u8           flags;
-    PartyMember* work;
+    PartyMember* self;
 
     count    = 0;
     sum_span = 0;
@@ -587,10 +587,10 @@ MATCH void Battle_CenterCamera(void) {
                 }
             }
         }
-        work                   = SELF(PartyMember);
-        work->pos.x.fixed      = (sum_x / count) << 9;
-        work->pos.y.fixed      = (sum_y / count) << 9;
-        COORD_INT(work->pos.z) = sum_span / count;
+        self                   = SELF(PartyMember);
+        self->pos.x.fixed      = (sum_x / count) << 9;
+        self->pos.y.fixed      = (sum_y / count) << 9;
+        COORD_INT(self->pos.z) = sum_span / count;
     }
 }
 

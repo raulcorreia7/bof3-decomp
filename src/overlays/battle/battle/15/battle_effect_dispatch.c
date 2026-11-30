@@ -51,12 +51,12 @@ MATCH void func_800AD2EC(void) {
 }
 
 MATCH void Battle_GeneIconRun(void) {
-    PartyMember* work;
+    PartyMember* self;
     Callback     funcs[2] = {Battle_GeneIconPlace, func_800AD5C8};
     u8           two;
 
-    work = SELF(PartyMember);
-    funcs[work->header.step]();
+    self = SELF(PartyMember);
+    funcs[self->header.step]();
     two = 2u;
     if (!(g_UIPanelTasks[21].active & 0x1)) {
         SELF(PartyMember)->header.mode = two;
@@ -68,19 +68,19 @@ MATCH void Battle_GeneIconRun(void) {
 }
 
 MATCH static void Battle_GeneIconPlace(void) {
-    volatile PartyMember* work;
+    volatile PartyMember* self;
     PartyMember*          ptr;
     u32                   first;
     u32                   second;
     u8                    remainder;
     u8                    index;
 
-    work                 = SELF(PartyMember);
-    first                = work->param.tick;
-    second               = work->param.tick;
+    self                 = SELF(PartyMember);
+    first                = self->param.tick;
+    second               = self->param.tick;
     remainder            = (u8)first % 6;
-    work->screen_x.value = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
-    work->screen_y.value = (second / 3 * 0x10 & 0x1FE0) + (0x30 + g_UIPanelTasks[21].pos.vy);
+    self->screen_x.value = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
+    self->screen_y.value = (second / 3 * 0x10 & 0x1FE0) + (0x30 + g_UIPanelTasks[21].pos.vy);
     index                = 0;
     if (g_Battle.gene_count != 0) {
         do {
@@ -94,20 +94,20 @@ MATCH static void Battle_GeneIconPlace(void) {
 }
 
 MATCH static void func_800AD5C8(void) {
-    PartyMember*  work;
+    PartyMember*  self;
     u8            count;
     u8            i;
     volatile u16* base;
 
     i = 0;
     if (g_Battle.gene_count != 0) {
-        work  = SELF(PartyMember);
-        count = work->param.tick;
+        self  = SELF(PartyMember);
+        count = self->param.tick;
         base  = (u16*)(&g_UIPanelTasks[21].pos.vx);
         do {
             if (g_Battle.genes[i] == count) {
-                work->screen_x.value = base[0] + (i * 0x18 + 0x41);
-                work->screen_y.value = base[1] + 0x12;
+                self->screen_x.value = base[0] + (i * 0x18 + 0x41);
+                self->screen_y.value = base[1] + 0x12;
                 return;
             }
             i++;
@@ -126,7 +126,7 @@ MATCH void func_800AD69C(void) {
 }
 
 MATCH void func_800AD71C(void) {
-    volatile PartyMember* record;
+    volatile PartyMember* self;
     s16                   label;
     u8                    count;
 
@@ -137,22 +137,22 @@ MATCH void func_800AD71C(void) {
     SELF(PartyMember)->unk_27 = 0x1B;
     SELF(PartyMember)->unk_28 = 1;
     {
-        PartyMember* record;
+        PartyMember* self;
         PartyMember* other;
 
-        record                      = SELF(PartyMember);
-        record->unk_2B              = 0;
-        other                       = SELF(PartyMember);
-        record->unk_2C.signed_value = 2;
-        other->unk_2A               = 0;
+        self                      = SELF(PartyMember);
+        self->unk_2B              = 0;
+        other                     = SELF(PartyMember);
+        self->unk_2C.signed_value = 2;
+        other->unk_2A             = 0;
     }
-    record                 = SELF(PartyMember);
-    record->pos.z.fixed    = 0;
-    record->screen_x.value = g_UIPanelTasks[21].pos.vx + 0x14;
-    count                  = record->header.mode;
-    label                  = g_UIPanelTasks[21].pos.vy;
-    record->header.mode    = count + 1;
-    record->screen_y.value = label + 0x12;
+    self                 = SELF(PartyMember);
+    self->pos.z.fixed    = 0;
+    self->screen_x.value = g_UIPanelTasks[21].pos.vx + 0x14;
+    count                = self->header.mode;
+    label                = g_UIPanelTasks[21].pos.vy;
+    self->header.mode    = count + 1;
+    self->screen_y.value = label + 0x12;
     Script_Select(0x13);
     Area_AddActor();
 }
@@ -178,7 +178,7 @@ MATCH void func_800AD808(void) {
 }
 
 MATCH static void func_800AD8D8(void) {
-    PartyMember* work;
+    PartyMember* self;
     u8           flag;
 
     Script_Select(0x12);
@@ -187,19 +187,19 @@ MATCH static void func_800AD8D8(void) {
     flag = *MEM_PTR(u8, &g_Battle.cursor.panel_entry);
     if (flag == GAME_NONE) {
         Script_Select(0x13);
-        work = SELF(PartyMember);
-        work->header.step++;
+        self = SELF(PartyMember);
+        self->header.step++;
     }
 }
 
 MATCH static void func_800AD930(void) {
-    PartyMember* work;
+    PartyMember* self;
     u8           flag;
 
     flag = *MEM_PTR(u8, &g_Battle.cursor.panel_entry);
     if (flag != GAME_NONE) {
-        work = SELF(PartyMember);
-        work->header.step--;
+        self = SELF(PartyMember);
+        self->header.step--;
     }
     if (!(g_UIPanelTasks[21].active & 0x1)) {
         SELF(PartyMember)->header.mode++;
@@ -217,7 +217,7 @@ MATCH void func_800AD9CC(void) {
 }
 
 MATCH void func_800ADA4C(void) {
-    PartyMember* work;
+    PartyMember* self;
     /* FAKE: retail holds the armed work pointer in a0. */
     FAKE_REG(PartyMember*, next, "a0");
     /* FAKE: retail holds the queued work pointer in a1 for the slot lookup. */
@@ -233,15 +233,15 @@ MATCH void func_800ADA4C(void) {
     SELF(PartyMember)->unk_24 = 0x80;
     SELF(PartyMember)->unk_27 = 0x1B;
     SELF(PartyMember)->unk_28 = 1;
-    work                      = SELF(PartyMember);
-    work->unk_2B              = 0;
+    self                      = SELF(PartyMember);
+    self->unk_2B              = 0;
     next                      = SELF(PartyMember);
-    work->unk_2C.signed_value = 2;
+    self->unk_2C.signed_value = 2;
     next->unk_2A              = 0;
-    work                      = SELF(PartyMember);
-    work->unk_4B              = 0xFF;
+    self                      = SELF(PartyMember);
+    self->unk_4B              = 0xFF;
     slotp                     = SELF(PartyMember);
-    work->pos.z.fixed         = 0;
+    self->pos.z.fixed         = 0;
     pair                      = &D_801485CA;
     base                      = (u8*)g_BattleTargetRows;
     row                       = base + ((*pair + slotp->arg.count) * 4);
@@ -250,12 +250,12 @@ MATCH void func_800ADA4C(void) {
         Script_Select(slot);
     }
     D_801485D6        = *pair;
-    work              = SELF(PartyMember);
-    work->header.mode = work->header.mode + 1;
+    self              = SELF(PartyMember);
+    self->header.mode = self->header.mode + 1;
 }
 
 MATCH void func_800ADB74(void) {
-    PartyMember* work;
+    PartyMember* self;
     BattleSlot*  entries;
     BattleSlot*  entry;
     s32          slot;
@@ -269,12 +269,12 @@ MATCH void func_800ADB74(void) {
         SELF(PartyMember)->header.mode = 0;
         return;
     }
-    work                 = SELF(PartyMember);
-    work->screen_x.value = g_UIPanelTasks[18].pos.vx + (work->timer * 0x16 + 0x44);
-    work->screen_y.value = g_UIPanelTasks[18].pos.vy + (work->arg.count * 0x20 + 0x22);
+    self                 = SELF(PartyMember);
+    self->screen_x.value = g_UIPanelTasks[18].pos.vx + (self->timer * 0x16 + 0x44);
+    self->screen_y.value = g_UIPanelTasks[18].pos.vy + (self->arg.count * 0x20 + 0x22);
     entries              = g_BattleTargetRows;
-    entry                = &entries[(s16)g_UIPanelTasks[18].u.battle.row_base + work->arg.count];
-    slot                 = (&entry->slot_00)[work->timer];
+    entry                = &entries[(s16)g_UIPanelTasks[18].u.battle.row_base + self->arg.count];
+    slot                 = (&entry->slot_00)[self->timer];
     if (slot != GAME_NONE) {
         Script_Request(slot);
         /* FAKE: opaque slot so CSE cannot fold the second test. */

@@ -17,14 +17,14 @@ MATCH void Battle_UpdateFormChange(void) {
  */
 /* func_801E7888 */
 MATCH void Battle_StartFormChange(void) {
-    PartyMember* work;
+    PartyMember* self;
     u8           selection;
 
     selection = g_BattleEffectBattler->slot;
     g_Game.members[selection].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     g_BattleEffectBattler->unk_48 = 2u;
-    work                          = SELF(PartyMember);
-    work->header.mode++;
+    self                          = SELF(PartyMember);
+    self->header.mode++;
 }
 
 /* func_801E78F0 */
