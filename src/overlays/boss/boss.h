@@ -15,25 +15,25 @@ extern Callback D_800C1B6C[];
 extern Callback D_800C1B9C[];
 extern Callback D_800C21BC[];
 
-/* Point the current boss enemy at its script, mode handler and action table, then start task mode 2. */
-static inline void Boss_StartEnemyScript(u8* script, EnemyScriptCallback handler, u16* steps) {
+/* Point the current boss enemy at its script, mode handler and sound id table, then start task mode 2. */
+static inline void Boss_StartEnemyScript(u8* script, EnemyScriptCallback handler, u16* sound_ids) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, script, handler, steps);
+    EnemyBattler_SetScript(work, script, handler, sound_ids);
     ACTOR_SET_MODE(2);
     Script_AnimStepLoop();
 }
 
 /* Boss_StartEnemyScript for a boss whose handler also runs the combatant's action. */
-static inline void Boss_StartEnemyScriptAction(u8* script, EnemyScriptCallback handler, u16* steps) {
+static inline void Boss_StartEnemyScriptAction(u8* script, EnemyScriptCallback handler, u16* sound_ids) {
     EnemyBattler* work;
 
-    work         = g_BattleCurrentEnemy;
-    work->script = script;
-    work->unk_E4 = handler;
+    work                 = g_BattleCurrentEnemy;
+    work->script         = script;
+    work->script_handler = handler;
     work->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
-    work->unk_E8 = steps;
+    work->sound_ids = sound_ids;
     ACTOR_SET_MODE(2);
     Script_AnimStepLoop();
 }

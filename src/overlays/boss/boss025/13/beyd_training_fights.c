@@ -24,10 +24,10 @@ MATCH static void Boss_InitEnemyScript(void) {
     EnemyBattler* enemy;
     u16           v;
 
-    enemy         = g_BattleCurrentEnemy;
-    enemy->script = g_BossBeydEnemyScript;
-    enemy->unk_E4 = Boss_EnemyScriptMode;
-    enemy->unk_E8 = g_BossBeydEnemyActions;
+    enemy                 = g_BattleCurrentEnemy;
+    enemy->script         = g_BossBeydEnemyScript;
+    enemy->script_handler = Boss_EnemyScriptMode;
+    enemy->sound_ids      = g_BossBeydEnemyActions;
 
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();
@@ -113,10 +113,10 @@ MATCH static void Boss_InitEnemyScriptEnemy2(void) {
     EnemyBattler* enemy;
     u16           v;
 
-    enemy         = g_BattleCurrentEnemy;
-    enemy->script = g_BossBeydEnemyScript;
-    enemy->unk_E4 = Boss_EnemyScriptModeEnemy2;
-    enemy->unk_E8 = g_BossBeydEnemyActions;
+    enemy                 = g_BattleCurrentEnemy;
+    enemy->script         = g_BossBeydEnemyScript;
+    enemy->script_handler = Boss_EnemyScriptModeEnemy2;
+    enemy->sound_ids      = g_BossBeydEnemyActions;
 
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();
@@ -186,8 +186,8 @@ MATCH static void Boss_InitEnemyScriptEnemy3(void) {
 
     work                           = g_BattleCurrentEnemy;
     work->script                   = D_800C3180;
-    work->unk_E4                   = Boss_EnemyScriptModeEnemy3;
-    work->unk_E8                   = D_800C3194;
+    work->script_handler           = Boss_EnemyScriptModeEnemy3;
+    work->sound_ids                = D_800C3194;
     SELF(PartyMember)->facing      = FACING_RIGHT;
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();
@@ -221,7 +221,7 @@ MATCH static void Boss_BeydWaitThenPlaySound(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
+        Battle_PlayEnemySE(*g_BattleCurrentEnemy->sound_ids);
         SELF(PartyMember)->header.step += 1;
     }
 }

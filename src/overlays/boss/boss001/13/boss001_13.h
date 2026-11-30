@@ -24,6 +24,6 @@ extern volatile u16 D_801463BE;
 
 /* The three battle hooks the image installs; the addresses are in config/symbols/emi+boss+boss001+13.toml. */
 
-/* The enemy-work mode dispatch each installer publishes at unk_E4. */
+/* The enemy-work mode dispatch each installer publishes at script_handler. */
 
 #endif

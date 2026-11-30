@@ -543,7 +543,7 @@ MATCH void Battle_PlayActiveBattlerSE(s32 effect_0, s32 effect_1) {
             Battle_PlayEffectSE((u8)other);
         }
     } else if (BATTLE_IS_SCRIPTED()) {
-        Battle_PlayEnemySE(*ENEMY_COMBATANT(type).unk_E8);
+        Battle_PlayEnemySE(*ENEMY_COMBATANT(type).sound_ids);
     } else {
         SND_SEQueueSelection((ENEMY_COMBATANT(type).type * 2u) | 0x600u);
     }

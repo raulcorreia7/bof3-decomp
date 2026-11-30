@@ -24,7 +24,7 @@ MATCH void Battle_UpdateEnemies(void) {
             g_BattleCurrentEnemy = (EnemyBattler*)enemy;
             if (BATTLE_IS_SCRIPTED()) {
                 if (enemy->header.mode != 0u) {
-                    enemy->unk_E4(2);
+                    enemy->script_handler(2);
                 }
                 D_801EB298[g_BattleCurrentEnemy->unk_F0]();
             } else {
@@ -176,7 +176,7 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
         enemy                = &g_BattleEnemyBattlers[battler];
         g_BattleCurrentEnemy = enemy;
         SELF_SET(enemy);
-        enemy->unk_E4(0);
+        enemy->script_handler(0);
     }
     if (g_Battle.target_selector == GAME_NONE) {
         g_Battle.action_type                             = 0;
@@ -663,7 +663,7 @@ MATCH void Battle_EnemyPlayStrikeSEAfterAnim(void) {
     work->arg.count = count;
     if (count == 0) {
         if (BATTLE_IS_SCRIPTED()) {
-            Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
+            Battle_PlayEnemySE(*g_BattleCurrentEnemy->sound_ids);
         } else {
             SND_SEPlay((g_BattleCurrentEnemy->type * 2) | 0x600);
         }
@@ -739,7 +739,7 @@ MATCH void Battle_EnemyDamageStart(void) {
             break;
     }
     if (BATTLE_IS_SCRIPTED()) {
-        g_BattleCurrentEnemy->unk_E4(1);
+        g_BattleCurrentEnemy->script_handler(1);
     }
     lock_work = g_BattleCurrentEnemy;
     if ((lock_work->turn.target_flags & BATTLE_HIT_HP) && lock_work->turn.hp_change == 0) {
@@ -778,7 +778,7 @@ MATCH void Battle_EnemyDamageStart(void) {
             }
             g_BattleCurrentEnemy->status = STATUS_KO;
         } else if (BATTLE_IS_SCRIPTED()) {
-            Battle_PlayEnemySE(tail_work->unk_E8[2]);
+            Battle_PlayEnemySE(tail_work->sound_ids[2]);
         }
     }
     if (g_BattleCurrentEnemy->turn.hp_change < 0 || g_BattleCurrentEnemy->turn.ap_change < 0) {
@@ -1096,7 +1096,7 @@ MATCH void Battle_EnemyPlayCastSE(void) {
     count = work->arg.count;
     if (count == 0) {
         if (BATTLE_IS_SCRIPTED()) {
-            Battle_PlayEnemySE(g_BattleCurrentEnemy->unk_E8[1]);
+            Battle_PlayEnemySE(g_BattleCurrentEnemy->sound_ids[1]);
         } else {
             SND_SEPlay((g_BattleCurrentEnemy->type * 2) | 0x601);
         }

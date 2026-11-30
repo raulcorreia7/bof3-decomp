@@ -36,7 +36,7 @@ MATCH void func_800C1950(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (!timer) {
-        Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
+        Battle_PlayEnemySE(*g_BattleCurrentEnemy->sound_ids);
     }
     if (func_801E30F8() != 0) {
         index                               = Battle_AllocEffect(3, 2) & BYTE_MASK;
