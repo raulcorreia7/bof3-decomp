@@ -194,15 +194,24 @@ MATCH void func_801F33C4(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
-MATCH void func_801F3454(void) {
+/* Area_ProbePartySlot0Type4 */
+/* Area_ProbePartySlot0Type4 */
+/* func_801F3454 */
+MATCH void Area_ProbePartySlot0Type4(void) {
     Area_ProbeParty(0, D_801F398C, 4);
 }
 
-MATCH void func_801F34D4(void) {
+/* Area_ProbePartySlot1Type4 */
+/* Area_ProbePartySlot1Type4 */
+/* func_801F34D4 */
+MATCH void Area_ProbePartySlot1Type4(void) {
     Area_ProbeParty(1, D_801F398C, 4);
 }
 
-MATCH void func_801F3554(void) {
+/* Area_ProbePartySlot2Type4 */
+/* Area_ProbePartySlot2Type4 */
+/* func_801F3554 */
+MATCH void Area_ProbePartySlot2Type4(void) {
     Area_ProbeParty(2, D_801F398C, 4);
 }
 
@@ -250,7 +259,10 @@ MATCH void Area_ResetCameraOffsetY_801F3750(void) {
     AREA_RESET_CAMERA_OFFSET_Y();
 }
 
-MATCH void func_801F376C(void) {
+/* Area_ProbePartySlot2Type3 */
+/* Area_ProbePartySlot2Type3 */
+/* func_801F376C */
+MATCH void Area_ProbePartySlot2Type3(void) {
     Area_ProbeParty(2, D_801F398C, 3);
 }
 
@@ -265,10 +277,16 @@ MATCH void func_801F37EC(void) {
     Area_CellSetCode(78, 37, 0);
 }
 
-MATCH void func_801F3884(void) {
+/* Area_ConfirmInteract */
+/* Area_ConfirmInteract */
+/* func_801F3884 */
+MATCH void Area_ConfirmInteract(void) {
     AREA_INTERACT_CONFIRM(5);
 }
 
-MATCH void func_801F3908(void) {
+/* Area_ConfirmInteract_801F3908 */
+/* Area_ConfirmInteract_801F3908 */
+/* func_801F3908 */
+MATCH void Area_ConfirmInteract_801F3908(void) {
     AREA_INTERACT_CONFIRM(6);
 }

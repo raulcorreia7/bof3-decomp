@@ -35,7 +35,7 @@ extern u8       D_801F4E2C[];
 /* func_801F4300 */
 void Area_CellSetRun(u8* table, u8 arg);
 
-/* The cells that start the scene events of func_801F4158. */
+/* The cells that start the scene events of Area_StartSceneTrigger. */
 extern SceneTrigger D_801F4DD4[];
 extern u8           D_801F4DFC[];
 

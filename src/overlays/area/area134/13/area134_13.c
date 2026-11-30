@@ -255,7 +255,10 @@ MATCH void func_801F35A4(void) {
     Area_EnterMode1();
 }
 
-MATCH void func_801F35D4(void) {
+/* Area_StepSceneModes_801F35D4 */
+/* Area_StepSceneModes_801F35D4 */
+/* func_801F35D4 */
+MATCH void Area_StepSceneModes_801F35D4(void) {
     Actor* work;
 
     AREA_STEP_SCENE_MODES(work);

@@ -14,6 +14,7 @@ Effect_RiseUntilTimerZero = { addr = 0x801EF148, type = "func", source = "Raises
 Effect_SetActorMatrix = { addr = 0x801EF1A8, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic125 (DivineBreath)." }
 BMagic_DivineBreathBeamDrawDisc = { addr = 0x801EF258, type = "func", source = "DivineBreath effect routine: beam draw disc. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathBeamDrawWall = { addr = 0x801EF508, type = "func", source = "DivineBreath effect routine: beam draw wall. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DivineBreathBeamWallRun = { addr = 0x801EF808, type = "func", source = "dispatches the step table then draws with BMagic_DivineBreathBeamDrawWall" }
 BMagic_DivineBreathBurstWait = { addr = 0x801EF890, type = "func", source = "DivineBreath effect routine: burst wait. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathBurstShrink = { addr = 0x801EF960, type = "func", source = "DivineBreath effect routine: burst shrink. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectModeAt8 = { addr = 0x801EFB48, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeRoutines, starting at entry 8." }

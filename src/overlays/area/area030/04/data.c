@@ -168,7 +168,7 @@ Callback g_FishingStepRoutines[17] = {
     (Callback)func_801D52D4,         (Callback)func_801D5398, (Callback)func_801D54F8, (Callback)func_801D5574, (Callback)func_801D56F4,
 };
 Callback D_801E1FBC[6] = {
-    (Callback)Fishing_RunSubStep_801D576C, (Callback)func_801D5C48, (Callback)func_801D6000, (Callback)func_801D6554, (Callback)func_801D69E8, (Callback)func_801D6EC4,
+    (Callback)Fishing_RunSubStep_801D576C, (Callback)Fishing_RunSubStep_801D5C48, (Callback)Fishing_RunSubStep_801D6000, (Callback)Fishing_RunSubStep_801D6554, (Callback)Fishing_RunSubStep_801D69E8, (Callback)Fishing_RunSubStep_801D6EC4,
 };
 Callback D_801E1FD4[5] = {
     (Callback)func_801D57B0, (Callback)func_801D5958, (Callback)func_801D5A48, (Callback)func_801D5B48, (Callback)func_801D5B70,
@@ -241,8 +241,8 @@ static struct FishingMenuLabels sMenuLabels       = {
     "GUIDE",
 };
 Callback g_FishingSceneModeRoutines[12] = {
-    (Callback)Fishing_EntryRun, (Callback)Fishing_ReadyRun, (Callback)Fishing_CastRun, (Callback)func_801DA8E8, (Callback)Fishing_HookedRun, (Callback)func_801DC474,
-    (Callback)func_801DC590,    (Callback)func_801DC64C,    (Callback)func_801DC708,   (Callback)func_801DC838, (Callback)func_801DD95C,     (Callback)func_801DDBC8,
+    (Callback)Fishing_EntryRun, (Callback)Fishing_ReadyRun, (Callback)Fishing_CastRun, (Callback)Fishing_RunSubStep_801DA8E8, (Callback)Fishing_HookedRun, (Callback)Fishing_RunSubStep_801DC474,
+    (Callback)Fishing_RunSubStep_801DC590,    (Callback)Fishing_RunSubStep_801DC64C,    (Callback)Fishing_RunSubStep_801DC708,   (Callback)func_801DC838, (Callback)Fishing_RunSubStep_801DD95C,     (Callback)Fishing_RunSubStep_801DDBC8,
 };
 Callback g_FishingEntryStepRoutines[3] = {
     (Callback)Fishing_EntryBegin,
@@ -293,7 +293,7 @@ Callback D_801E22D0[5] = {
     (Callback)func_801DC888, (Callback)func_801DC904, (Callback)func_801DC93C, (Callback)func_801DCC74, (Callback)func_801DD90C,
 };
 Callback D_801E22E4[3] = {
-    (Callback)func_801DCCB0,
+    (Callback)Fishing_RunSubStep_801DCCB0,
     (Callback)func_801DD664,
     (Callback)func_801DD7CC,
 };
@@ -314,7 +314,7 @@ Callback D_801E2304[4] = {
 };
 void (*g_FishingFishStepRoutines[7])(void) = {
     (void (*)(void))Fishing_FishAppear, (void (*)(void))Fishing_FishSwim, (void (*)(void))func_801DEBC4, (void (*)(void))func_801DECDC,
-    (void (*)(void))func_801DF334,      (void (*)(void))func_801DFFA8,    (void (*)(void))func_801E00E0,
+    (void (*)(void))func_801DF334,      (void (*)(void))Fishing_RunStep,    (void (*)(void))Fishing_RunStep_801E00E0,
 };
 static struct FishingPanelRows sPanelRows = {
     {{0x04, 0x00}, {0x03, 0x00}, {0x02, 0x00}, {0x01, 0x00}, {0x00, 0x00}, {0x01, 0x01}, {0x02, 0x01}, {0x03, 0x01}},

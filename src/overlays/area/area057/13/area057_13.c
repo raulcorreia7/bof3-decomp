@@ -6,11 +6,17 @@ MATCH void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = D_801F4AFC[g_UIMessageChoice];
 }
 
-MATCH void func_801F2C30(void) {
+/* Area_ProbePartySlot0Type2 */
+/* Area_ProbePartySlot0Type2 */
+/* func_801F2C30 */
+MATCH void Area_ProbePartySlot0Type2(void) {
     Area_ProbeParty(0, D_801F4B08, 2);
 }
 
-MATCH void func_801F2CB0(void) {
+/* Area_ProbePartySlot0Type4 */
+/* Area_ProbePartySlot0Type4 */
+/* func_801F2CB0 */
+MATCH void Area_ProbePartySlot0Type4(void) {
     Area_ProbeParty(0, D_801F4B10, 4);
 }
 

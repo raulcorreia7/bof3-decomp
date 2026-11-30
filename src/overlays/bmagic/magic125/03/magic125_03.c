@@ -178,7 +178,10 @@ MATCH void BMagic_DivineBreathBeamDrawWall(void) {
     }
 }
 
-MATCH void func_801EF808(void) {
+/* BMagic_DivineBreathBeamWallRun */
+/* BMagic_DivineBreathBeamWallRun */
+/* func_801EF808 */
+MATCH void BMagic_DivineBreathBeamWallRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801F05EC, BMagic_DivineBreathBeamDrawWall);
 }
 

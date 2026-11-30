@@ -530,27 +530,45 @@ MATCH void func_801F4098(void) {
     }
 }
 
-MATCH void func_801F4124(void) {
+/* Area_ProbePartySlot0Type3 */
+/* Area_ProbePartySlot0Type3 */
+/* func_801F4124 */
+MATCH void Area_ProbePartySlot0Type3(void) {
     Area_ProbeParty(0, D_801F4644, 3);
 }
 
-MATCH void func_801F41A4(void) {
+/* Area_ProbePartySlot1Type3 */
+/* Area_ProbePartySlot1Type3 */
+/* func_801F41A4 */
+MATCH void Area_ProbePartySlot1Type3(void) {
     Area_ProbeParty(1, D_801F4644, 3);
 }
 
-MATCH void func_801F4224(void) {
+/* Area_ProbePartySlot2Type3 */
+/* Area_ProbePartySlot2Type3 */
+/* func_801F4224 */
+MATCH void Area_ProbePartySlot2Type3(void) {
     Area_ProbeParty(2, D_801F4644, 3);
 }
 
-MATCH void func_801F42A4(void) {
+/* Area_ProbePartySlot0Type1 */
+/* Area_ProbePartySlot0Type1 */
+/* func_801F42A4 */
+MATCH void Area_ProbePartySlot0Type1(void) {
     Area_ProbeParty(0, D_801F464C, 1);
 }
 
-MATCH void func_801F4324(void) {
+/* Area_ProbePartySlot1Type1 */
+/* Area_ProbePartySlot1Type1 */
+/* func_801F4324 */
+MATCH void Area_ProbePartySlot1Type1(void) {
     Area_ProbeParty(1, D_801F464C, 1);
 }
 
-MATCH void func_801F43A4(void) {
+/* Area_ProbePartySlot2Type1 */
+/* Area_ProbePartySlot2Type1 */
+/* func_801F43A4 */
+MATCH void Area_ProbePartySlot2Type1(void) {
     Area_ProbeParty(2, D_801F464C, 1);
 }
 
@@ -576,7 +594,10 @@ MATCH void func_801F4478(void) {
     SND_SeqStop(0, 1);
 }
 
-MATCH void func_801F449C(void) {
+/* Area_ProbePartySlot0Type4 */
+/* Area_ProbePartySlot0Type4 */
+/* func_801F449C */
+MATCH void Area_ProbePartySlot0Type4(void) {
     Area_ProbeParty(0, D_801F4654, 4);
 }
 

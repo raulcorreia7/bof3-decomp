@@ -424,7 +424,10 @@ MATCH void Area_HugeSlugColumnStart(void) {
 
 #include "overlays/area/shared/Area_TimedDrawStep.h"
 
-MATCH void func_801F3D90(void) {
+/* Area_DrawTimedStep */
+/* Area_DrawTimedStep */
+/* func_801F3D90 */
+MATCH void Area_DrawTimedStep(void) {
     AREA_TIMED_DRAW_STEP(Area_HugeSlugDrawColumn);
 }
 
@@ -489,7 +492,10 @@ MATCH void Area_HugeSlugDrawColumn(s32 steps) {
     } while (i < 8);
 }
 
-MATCH void func_801F4138(void) {
+/* Area_ProbePartySlot0Type1 */
+/* Area_ProbePartySlot0Type1 */
+/* func_801F4138 */
+MATCH void Area_ProbePartySlot0Type1(void) {
     Area_ProbeParty(0, (D_801F45C4 + 0x80u), 1);
 }
 
@@ -499,27 +505,45 @@ MATCH void func_801F4138(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
-MATCH void func_801F4224(void) {
+/* Area_ProbePartySlot0Type4 */
+/* Area_ProbePartySlot0Type4 */
+/* func_801F4224 */
+MATCH void Area_ProbePartySlot0Type4(void) {
     Area_ProbeParty(0, (D_801F45C4 + 0x80u), 4);
 }
 
-MATCH void func_801F42A4(void) {
+/* Area_ProbePartySlot0Type1_801F42A4 */
+/* Area_ProbePartySlot0Type1_801F42A4 */
+/* func_801F42A4 */
+MATCH void Area_ProbePartySlot0Type1_801F42A4(void) {
     Area_ProbeParty(0, (D_801F45C4 + 0x8Cu), 1);
 }
 
-MATCH void func_801F4324(void) {
+/* Area_ProbePartySlot1Type1 */
+/* Area_ProbePartySlot1Type1 */
+/* func_801F4324 */
+MATCH void Area_ProbePartySlot1Type1(void) {
     Area_ProbeParty(1, (D_801F45C4 + 0x8Cu), 1);
 }
 
-MATCH void func_801F43A4(void) {
+/* Area_ProbePartySlot2Type1 */
+/* Area_ProbePartySlot2Type1 */
+/* func_801F43A4 */
+MATCH void Area_ProbePartySlot2Type1(void) {
     Area_ProbeParty(2, (D_801F45C4 + 0x8Cu), 1);
 }
 
-MATCH void func_801F4424(void) {
+/* Area_ProbePartySlot2Type3 */
+/* Area_ProbePartySlot2Type3 */
+/* func_801F4424 */
+MATCH void Area_ProbePartySlot2Type3(void) {
     Area_ProbeParty(2, (D_801F45C4 + 0x8Cu), 3);
 }
 
-MATCH void func_801F44A4(void) {
+/* Area_ProbePartySlot2Type4 */
+/* Area_ProbePartySlot2Type4 */
+/* func_801F44A4 */
+MATCH void Area_ProbePartySlot2Type4(void) {
     Area_ProbeParty(2, (D_801F45C4 + 0x80u), 4);
 }
 

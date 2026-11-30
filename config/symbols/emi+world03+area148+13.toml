@@ -16,6 +16,7 @@ Area_ShowPartyMessage1 = { addr = 0x801F3AE4, type = "func", source = "Shows the
 UI_MessageAnswerSelect = { addr = 0x801F3BA8, type = "func", source = "Sets g_UIMessageRequest to 6 when g_UIMessageChoice is nonzero, otherwise to 4." }
 Area_AnswerLiftNormalMode = { addr = 0x801F3BD0, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TestEventTrigger = { addr = 0x801F4108, type = "func", source = "position test that starts a scene event" }
+Area_StartSceneTrigger = { addr = 0x801F41A0, type = "func", source = "AREA_START_SCENE_TRIGGER macro" }
 Area_DoNothing = { addr = 0x801F4274, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_LiftBeamRun = { addr = 0x801F427C, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LiftBeamStart = { addr = 0x801F42C0, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }

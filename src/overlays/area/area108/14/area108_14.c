@@ -671,11 +671,17 @@ MATCH void func_801F4414(void) {
     D_801448EE             = 0xF;
 }
 
-MATCH void func_801F4918(void) {
+/* Area_PlaceActor */
+/* Area_PlaceActor */
+/* func_801F4918 */
+MATCH void Area_PlaceActor(void) {
     AREA_PLACE_ACTOR(D_801F637C);
 }
 
-MATCH void func_801F4998(void) {
+/* Area_PlaceActor_801F4998 */
+/* Area_PlaceActor_801F4998 */
+/* func_801F4998 */
+MATCH void Area_PlaceActor_801F4998(void) {
     AREA_PLACE_ACTOR(D_801F63A0);
 }
 

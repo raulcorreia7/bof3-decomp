@@ -506,6 +506,9 @@ MATCH void Area_FactoryDrawWallLine(void) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 
-MATCH void func_801F4B88(void) {
+/* Area_ProbePartySlot0Type1 */
+/* Area_ProbePartySlot0Type1 */
+/* func_801F4B88 */
+MATCH void Area_ProbePartySlot0Type1(void) {
     Area_ProbeParty(0, (D_801F511C + 0x9Cu), 1);
 }

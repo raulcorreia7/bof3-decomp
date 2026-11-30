@@ -49,7 +49,10 @@ MATCH void func_801F2D84(void) {
 
 #include "overlays/area/shared/Area_DepthSweepStep.h"
 
-MATCH void func_801F2E50(void) {
+/* Area_SweepDepthStep */
+/* Area_SweepDepthStep */
+/* func_801F2E50 */
+MATCH void Area_SweepDepthStep(void) {
     AREA_DEPTH_SWEEP_STEP(func_801F2ECC);
 }
 

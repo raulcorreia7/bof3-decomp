@@ -31,6 +31,8 @@ Area_ClearScriptVar1Pair0 = { addr = 0x801F43A4, type = "func", source = "Clears
 Area_ClearScriptVar1Pair1 = { addr = 0x801F43C0, type = "func", source = "Clears bits 2 and 3 of script variable 1; port routine as evidence" }
 Area_ClearScriptVar1Pair2 = { addr = 0x801F43DC, type = "func", source = "Clears bits 4 and 5 of script variable 1; port routine as evidence" }
 Area_ClearScriptVar1Pair3 = { addr = 0x801F43F8, type = "func", source = "Clears bits 6 and 7 of script variable 1; port routine as evidence" }
+Area_PlaceActor = { addr = 0x801F4918, type = "func", source = "AREA_PLACE_ACTOR macro" }
+Area_PlaceActor_801F4998 = { addr = 0x801F4998, type = "func", source = "AREA_PLACE_ACTOR macro" }
 Area_RunSubStep = { addr = 0x801F4B14, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_ReserveActorSlot = { addr = 0x801F4D60, type = "func", source = "finds a free actor slot or backs up the script" }
 Area_PauseBGM = { addr = 0x801F4EBC, type = "func", source = "pauses the BGM" }

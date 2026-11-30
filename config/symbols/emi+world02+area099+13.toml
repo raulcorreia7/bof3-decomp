@@ -7,3 +7,4 @@ Area_HopRun = { addr = 0x801F2E58, type = "func", source = "Runs the hop state t
 Area_HopStart = { addr = 0x801F2E9C, type = "func", source = "Starts the hop arc of the actor: sets its velocities from the route speed scale and moves it to state 1." }
 Area_HopStep = { addr = 0x801F2FD4, type = "func", source = "Moves the actor along the hop arc under gravity, requests the landing script at the apex and returns to state 0 at the end." }
 Area_BoumoreToggleSceneFlag31 = { addr = 0x801F30A8, type = "func", source = "area099 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_SetCellCodeFromFlags = { addr = 0x801F30D0, type = "func", source = "sets the cell code at one cell to one of two values from two scene flags" }

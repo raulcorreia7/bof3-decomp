@@ -253,7 +253,10 @@ MATCH void func_801F4168(void) {
     Scene_StartEvent(0x1F, 0xA);
 }
 
-MATCH u8 func_801F41A0(u8 x, u8 y) {
+/* Area_StartSceneTrigger */
+/* Area_StartSceneTrigger */
+/* func_801F41A0 */
+MATCH u8 Area_StartSceneTrigger(u8 x, u8 y) {
     AREA_START_SCENE_TRIGGER(D_801F615C, 1, 0x1F);
 }
 

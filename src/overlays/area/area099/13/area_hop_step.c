@@ -44,7 +44,10 @@ MATCH void Area_BoumoreToggleSceneFlag31(void) {
     SYS_ToggleFlag(g_SceneFlags, 31);
 }
 
-MATCH void func_801F30D0(void) {
+/* Area_SetCellCodeFromFlags */
+/* Area_SetCellCodeFromFlags */
+/* func_801F30D0 */
+MATCH void Area_SetCellCodeFromFlags(void) {
     u8* flags;
 
     if (g_GameCellType == 1) {

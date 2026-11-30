@@ -599,22 +599,37 @@ void func_801D5958(void);
 void func_801D5A48(void);
 void func_801D5B48(void);
 void func_801D5B70(void);
-void func_801D5C48(void);
+/* Fishing_RunSubStep_801D5C48 */
+/* Fishing_RunSubStep_801D5C48 */
+/* func_801D5C48 */
+void Fishing_RunSubStep_801D5C48(void);
 void func_801D5C8C(void);
 void func_801D5D88(void);
-void func_801D6000(void);
+/* Fishing_RunSubStep_801D6000 */
+/* Fishing_RunSubStep_801D6000 */
+/* func_801D6000 */
+void Fishing_RunSubStep_801D6000(void);
 void func_801D6044(void);
 void func_801D6128(void);
 void func_801D6414(void);
 void func_801D64E8(void);
-void func_801D6554(void);
+/* Fishing_RunSubStep_801D6554 */
+/* Fishing_RunSubStep_801D6554 */
+/* func_801D6554 */
+void Fishing_RunSubStep_801D6554(void);
 void func_801D6598(void);
 void func_801D6684(void);
-void func_801D69E8(void);
+/* Fishing_RunSubStep_801D69E8 */
+/* Fishing_RunSubStep_801D69E8 */
+/* func_801D69E8 */
+void Fishing_RunSubStep_801D69E8(void);
 void func_801D6A2C(void);
 void func_801D6B28(s8 panel_type);
 void func_801D6CB0(void);
-void func_801D6EC4(void);
+/* Fishing_RunSubStep_801D6EC4 */
+/* Fishing_RunSubStep_801D6EC4 */
+/* func_801D6EC4 */
+void Fishing_RunSubStep_801D6EC4(void);
 void func_801D6F08(void);
 void func_801D6F34(void);
 void func_801D72E4(s16 panel_x, s16 panel_y);
@@ -672,7 +687,10 @@ void func_801DA5F8(void);
 void Fishing_CastInput(void);
 void func_801DA714(void);
 void func_801DA78C(void);
-void func_801DA8E8(void);
+/* Fishing_RunSubStep_801DA8E8 */
+/* Fishing_RunSubStep_801DA8E8 */
+/* func_801DA8E8 */
+void Fishing_RunSubStep_801DA8E8(void);
 void func_801DA92C(void);
 void func_801DA9DC(void);
 void func_801DAE3C(void);
@@ -699,15 +717,27 @@ void func_801DBEDC(void);
 void func_801DBFC8(void);
 void func_801DC0CC(void);
 void func_801DC248(void);
-void func_801DC474(void);
+/* Fishing_RunSubStep_801DC474 */
+/* Fishing_RunSubStep_801DC474 */
+/* func_801DC474 */
+void Fishing_RunSubStep_801DC474(void);
 void func_801DC4B8(void);
 void func_801DC514(void);
 void func_801DC568(void);
-void func_801DC590(void);
+/* Fishing_RunSubStep_801DC590 */
+/* Fishing_RunSubStep_801DC590 */
+/* func_801DC590 */
+void Fishing_RunSubStep_801DC590(void);
 void func_801DC5D4(void);
-void func_801DC64C(void);
+/* Fishing_RunSubStep_801DC64C */
+/* Fishing_RunSubStep_801DC64C */
+/* func_801DC64C */
+void Fishing_RunSubStep_801DC64C(void);
 void func_801DC690(void);
-void func_801DC708(void);
+/* Fishing_RunSubStep_801DC708 */
+/* Fishing_RunSubStep_801DC708 */
+/* func_801DC708 */
+void Fishing_RunSubStep_801DC708(void);
 void func_801DC74C(void);
 void func_801DC7EC(void);
 void func_801DC838(void);
@@ -715,17 +745,26 @@ void func_801DC888(void);
 void func_801DC904(void);
 void func_801DC93C(void);
 void func_801DCC74(void);
-void func_801DCCB0(void);
+/* Fishing_RunSubStep_801DCCB0 */
+/* Fishing_RunSubStep_801DCCB0 */
+/* func_801DCCB0 */
+void Fishing_RunSubStep_801DCCB0(void);
 void func_801DCCF4(void);
 void func_801DCDB8(void);
 void func_801DCFD0(void);
 void func_801DD664(void);
 void func_801DD7CC(void);
 void func_801DD90C(void);
-void func_801DD95C(void);
+/* Fishing_RunSubStep_801DD95C */
+/* Fishing_RunSubStep_801DD95C */
+/* func_801DD95C */
+void Fishing_RunSubStep_801DD95C(void);
 void func_801DD9A0(void);
 void func_801DDB74(void);
-void func_801DDBC8(void);
+/* Fishing_RunSubStep_801DDBC8 */
+/* Fishing_RunSubStep_801DDBC8 */
+/* func_801DDBC8 */
+void Fishing_RunSubStep_801DDBC8(void);
 void func_801DDC0C(void);
 void func_801DDC54(void);
 void func_801DDCB8(void);
@@ -748,10 +787,16 @@ void Fishing_FishSwim(void);
 void func_801DEBC4(void);
 void func_801DECDC(void);
 void func_801DF334(void);
-void func_801DFFA8(void);
+/* Fishing_RunStep */
+/* Fishing_RunStep */
+/* func_801DFFA8 */
+void Fishing_RunStep(void);
 void func_801DFFEC(void);
 void func_801E0044(void);
-void func_801E00E0(void);
+/* Fishing_RunStep_801E00E0 */
+/* Fishing_RunStep_801E00E0 */
+/* func_801E00E0 */
+void Fishing_RunStep_801E00E0(void);
 void func_801E0124(void);
 void func_801E01DC(void);
 void func_801E023C(void);

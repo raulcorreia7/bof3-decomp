@@ -68,7 +68,7 @@ void func_801F431C(void);
 
 /* Step the party along the bridge route while the scene event runs: walk it at
  * the lane the event byte names and advance the script cursor once it stops at
- * `stop_x`. Every change must verify func_801F37A8 and func_801F3894. A
+ * `stop_x`. Every change must verify Area_StepPartyToBridge and Area_StepPartyToBridge_801F3894. A
  * statement macro, not a static inline: the stop x is read after the first
  * branch, and an inline argument would keep it in a saved register. */
 #define AREA_STEP_PARTY_TO_BRIDGE(stop_x)                                    \

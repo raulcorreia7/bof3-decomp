@@ -14,7 +14,10 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEF34(void) {
+/* BMagic_CharmMoteRun */
+/* BMagic_CharmMoteRun */
+/* func_801EEF34 */
+MATCH void BMagic_CharmMoteRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EF788, func_801EF2F0, BMagic_CharmMoteDraw);
 }
 

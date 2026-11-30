@@ -424,11 +424,17 @@ MATCH void Area_AnswerMasterFarewell_801F39D4(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA068_MASTER_FAREWELL);
 }
 
-MATCH void func_801F3A18(void) {
+/* Area_ProbePartySlot1Type4 */
+/* Area_ProbePartySlot1Type4 */
+/* func_801F3A18 */
+MATCH void Area_ProbePartySlot1Type4(void) {
     Area_ProbeParty(1, D_801F4060, 4);
 }
 
-MATCH void func_801F3A98(void) {
+/* Area_ProbePartySlot2Type4 */
+/* Area_ProbePartySlot2Type4 */
+/* func_801F3A98 */
+MATCH void Area_ProbePartySlot2Type4(void) {
     Area_ProbeParty(2, D_801F4060, 4);
 }
 
@@ -462,15 +468,24 @@ MATCH void func_801F3C70(void) {
 
 #include "overlays/area/shared/Area_SlideActorStep.h"
 
+/* func_801F3CB0 */
+/* func_801F3CB0 */
+/* func_801F3CB0 */
 MATCH void func_801F3CB0(void) {
     AREA_SLIDE_ACTOR_STEP(D_801F4DE4);
 }
 
-MATCH void func_801F3D40(void) {
+/* Area_ProbePartySlot1Type1 */
+/* Area_ProbePartySlot1Type1 */
+/* func_801F3D40 */
+MATCH void Area_ProbePartySlot1Type1(void) {
     Area_ProbeParty(1, D_801F406C, 1);
 }
 
-MATCH void func_801F3DC0(void) {
+/* Area_ProbePartySlot2Type1 */
+/* Area_ProbePartySlot2Type1 */
+/* func_801F3DC0 */
+MATCH void Area_ProbePartySlot2Type1(void) {
     Area_ProbeParty(2, D_801F406C, 1);
 }
 
@@ -478,11 +493,17 @@ MATCH void func_801F3DC0(void) {
 MATCH void Area_DoNothing_801F3E40(void) {
 }
 
-MATCH void func_801F3E48(void) {
+/* Area_ProbePartySlot1Type3 */
+/* Area_ProbePartySlot1Type3 */
+/* func_801F3E48 */
+MATCH void Area_ProbePartySlot1Type3(void) {
     Area_ProbeParty(1, D_801F406C, 3);
 }
 
-MATCH void func_801F3EC8(void) {
+/* Area_ProbePartySlot2Type3 */
+/* Area_ProbePartySlot2Type3 */
+/* func_801F3EC8 */
+MATCH void Area_ProbePartySlot2Type3(void) {
     Area_ProbeParty(2, D_801F406C, 3);
 }
 

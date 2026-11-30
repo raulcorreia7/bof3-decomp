@@ -76,7 +76,7 @@ void Area_StepStreamSetDrawMode(void);
 /* func_801F3224 */
 void Area_WidenActor(void);
 
-/* The value of func 801f2eec table in the shared func_801F2EEC body. */
+/* The value of func 801f2eec table in the shared Area_StepByCellCode body. */
 
 /* The value of area update step in the shared Area_Update body. */
 

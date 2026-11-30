@@ -2245,7 +2245,10 @@ MATCH void func_801D5B70(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E2000 dispatch table. */
 
-MATCH void func_801D5C48(void) {
+/* Fishing_RunSubStep_801D5C48 */
+/* Fishing_RunSubStep_801D5C48 */
+/* func_801D5C48 */
+MATCH void Fishing_RunSubStep_801D5C48(void) {
     Callback handler = D_801E2000[SELF(Actor)->unk_03];
     handler();
 }
@@ -2343,7 +2346,10 @@ MATCH void func_801D5D88(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E2014 dispatch table. */
 
-MATCH void func_801D6000(void) {
+/* Fishing_RunSubStep_801D6000 */
+/* Fishing_RunSubStep_801D6000 */
+/* func_801D6000 */
+MATCH void Fishing_RunSubStep_801D6000(void) {
     Callback handler = D_801E2014[SELF(Actor)->unk_03];
     handler();
 }
@@ -2506,7 +2512,10 @@ MATCH void func_801D64E8(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E2048 dispatch table. */
 
-MATCH void func_801D6554(void) {
+/* Fishing_RunSubStep_801D6554 */
+/* Fishing_RunSubStep_801D6554 */
+/* func_801D6554 */
+MATCH void Fishing_RunSubStep_801D6554(void) {
     Callback handler = D_801E2048[SELF(Actor)->unk_03];
     handler();
 }
@@ -2629,7 +2638,10 @@ INCLUDE_ASM(func_801D6684);
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E2074 dispatch table. */
 
-MATCH void func_801D69E8(void) {
+/* Fishing_RunSubStep_801D69E8 */
+/* Fishing_RunSubStep_801D69E8 */
+/* func_801D69E8 */
+MATCH void Fishing_RunSubStep_801D69E8(void) {
     Callback handler = D_801E2074[SELF(Actor)->unk_03];
     handler();
 }
@@ -2764,7 +2776,10 @@ MATCH void func_801D6CB0(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E20C4 dispatch table. */
 
-MATCH void func_801D6EC4(void) {
+/* Fishing_RunSubStep_801D6EC4 */
+/* Fishing_RunSubStep_801D6EC4 */
+/* func_801D6EC4 */
+MATCH void Fishing_RunSubStep_801D6EC4(void) {
     Callback handler = D_801E20C4[SELF(Actor)->unk_03];
     handler();
 }
@@ -4073,7 +4088,10 @@ MATCH void func_801DA78C(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E2258 dispatch table. */
 
-MATCH void func_801DA8E8(void) {
+/* Fishing_RunSubStep_801DA8E8 */
+/* Fishing_RunSubStep_801DA8E8 */
+/* func_801DA8E8 */
+MATCH void Fishing_RunSubStep_801DA8E8(void) {
     Callback handler = D_801E2258[SELF(Actor)->unk_03];
     handler();
 }
@@ -4787,7 +4805,10 @@ MATCH void func_801DC248(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E22A4 dispatch table. */
 
-MATCH void func_801DC474(void) {
+/* Fishing_RunSubStep_801DC474 */
+/* Fishing_RunSubStep_801DC474 */
+/* func_801DC474 */
+MATCH void Fishing_RunSubStep_801DC474(void) {
     Callback handler = D_801E22A4[SELF(Actor)->unk_03];
     handler();
 }
@@ -4827,7 +4848,10 @@ MATCH void func_801DC568(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E22B0 dispatch table. */
 
-MATCH void func_801DC590(void) {
+/* Fishing_RunSubStep_801DC590 */
+/* Fishing_RunSubStep_801DC590 */
+/* func_801DC590 */
+MATCH void Fishing_RunSubStep_801DC590(void) {
     Callback handler = D_801E22B0[SELF(Actor)->unk_03];
     handler();
 }
@@ -4840,7 +4864,10 @@ MATCH void func_801DC5D4(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E22BC dispatch table. */
 
-MATCH void func_801DC64C(void) {
+/* Fishing_RunSubStep_801DC64C */
+/* Fishing_RunSubStep_801DC64C */
+/* func_801DC64C */
+MATCH void Fishing_RunSubStep_801DC64C(void) {
     Callback handler = D_801E22BC[SELF(Actor)->unk_03];
     handler();
 }
@@ -4853,7 +4880,10 @@ MATCH void func_801DC690(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E22C8 dispatch table. */
 
-MATCH void func_801DC708(void) {
+/* Fishing_RunSubStep_801DC708 */
+/* Fishing_RunSubStep_801DC708 */
+/* func_801DC708 */
+MATCH void Fishing_RunSubStep_801DC708(void) {
     Callback handler = D_801E22C8[SELF(Actor)->unk_03];
     handler();
 }
@@ -5001,7 +5031,10 @@ MATCH void func_801DCC74(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E22F0 dispatch table. */
 
-MATCH void func_801DCCB0(void) {
+/* Fishing_RunSubStep_801DCCB0 */
+/* Fishing_RunSubStep_801DCCB0 */
+/* func_801DCCB0 */
+MATCH void Fishing_RunSubStep_801DCCB0(void) {
     Callback handler = D_801E22F0[SELF(Actor)->unk_04];
     handler();
 }
@@ -5329,7 +5362,10 @@ MATCH void func_801DD90C(void) {
 /* Reads the byte at offset 0x03 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E22FC dispatch table. */
-MATCH void func_801DD95C(void) {
+/* Fishing_RunSubStep_801DD95C */
+/* Fishing_RunSubStep_801DD95C */
+/* func_801DD95C */
+MATCH void Fishing_RunSubStep_801DD95C(void) {
     Callback handler;
 
     handler = D_801E22FC[SELF(Actor)->unk_03];
@@ -5405,7 +5441,10 @@ MATCH void func_801DDB74(void) {
 /* Reads the byte at offset 0x03 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E2304 dispatch table. */
-MATCH void func_801DDBC8(void) {
+/* Fishing_RunSubStep_801DDBC8 */
+/* Fishing_RunSubStep_801DDBC8 */
+/* func_801DDBC8 */
+MATCH void Fishing_RunSubStep_801DDBC8(void) {
     Callback handler;
 
     handler = D_801E2304[SELF(Actor)->unk_03];
@@ -6340,7 +6379,10 @@ MATCH void func_801DF334(void) {
 /* Reads the byte at offset 0x02 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E2340 dispatch table. */
-MATCH void func_801DFFA8(void) {
+/* Fishing_RunStep */
+/* Fishing_RunStep */
+/* func_801DFFA8 */
+MATCH void Fishing_RunStep(void) {
     Callback handler;
 
     handler = D_801E2340[SELF(Actor)->header.step];
@@ -6404,7 +6446,10 @@ MATCH void func_801E0044(void) {
 /* Reads the byte at offset 0x02 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the D_801E2348 dispatch table. */
-MATCH void func_801E00E0(void) {
+/* Fishing_RunStep_801E00E0 */
+/* Fishing_RunStep_801E00E0 */
+/* func_801E00E0 */
+MATCH void Fishing_RunStep_801E00E0(void) {
     Callback handler;
 
     handler = D_801E2348[SELF(Actor)->header.step];

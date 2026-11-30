@@ -252,19 +252,31 @@ MATCH void Area_FactoryEntranceDrawPanelLine(void) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 
-MATCH void func_801F3D70(void) {
+/* Area_ProbePartySlot2Type3 */
+/* Area_ProbePartySlot2Type3 */
+/* func_801F3D70 */
+MATCH void Area_ProbePartySlot2Type3(void) {
     Area_ProbeParty(2, (D_801F4624 + 0x3Cu), 3);
 }
 
-MATCH void func_801F3DF0(void) {
+/* Area_ProbePartySlot2Type4 */
+/* Area_ProbePartySlot2Type4 */
+/* func_801F3DF0 */
+MATCH void Area_ProbePartySlot2Type4(void) {
     Area_ProbeParty(2, (D_801F4624 + 0x48u), 4);
 }
 
-MATCH void func_801F3E70(void) {
+/* Area_ProbePartySlot2Type5 */
+/* Area_ProbePartySlot2Type5 */
+/* func_801F3E70 */
+MATCH void Area_ProbePartySlot2Type5(void) {
     Area_ProbeParty(2, (D_801F4624 + 0x48u), 5);
 }
 
-MATCH void func_801F3EF0(void) {
+/* Area_ProbePartySlot2Type2 */
+/* Area_ProbePartySlot2Type2 */
+/* func_801F3EF0 */
+MATCH void Area_ProbePartySlot2Type2(void) {
     Area_ProbeParty(2, (D_801F4624 + 0x54u), 2);
 }
 

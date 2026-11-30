@@ -117,7 +117,10 @@ MATCH void BMagic_TyphoonDrawFan(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF354(void) {
+/* BMagic_TyphoonSpiralRun */
+/* BMagic_TyphoonSpiralRun */
+/* func_801EF354 */
+MATCH void BMagic_TyphoonSpiralRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFCE8, func_801EF78C, BMagic_TyphoonSpiralDraw);
 }
 

@@ -312,7 +312,10 @@ MATCH void BMagic_DrawDarkRing(void) {
     BMAGIC_DRAW_DARK_RING_QUADS(BMAGIC_LAYER_FOREGROUND, 2);
 }
 
-MATCH void func_801EFFB8(void) {
+/* BMagic_RagnarokSparkRun */
+/* BMagic_RagnarokSparkRun */
+/* func_801EFFB8 */
+MATCH void BMagic_RagnarokSparkRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801F049C, func_801F0138, BMagic_RagnarokDrawSpark);
 }
 

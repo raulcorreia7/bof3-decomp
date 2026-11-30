@@ -241,11 +241,17 @@ MATCH void func_801F35A0(void) {
     } while ((u32)(i & BYTE_MASK) < 2U);
 }
 
-MATCH void func_801F37A8(void) {
+/* Area_StepPartyToBridge */
+/* Area_StepPartyToBridge */
+/* func_801F37A8 */
+MATCH void Area_StepPartyToBridge(void) {
     AREA_STEP_PARTY_TO_BRIDGE(TO_COORD_HALF(104));
 }
 
-MATCH void func_801F3894(void) {
+/* Area_StepPartyToBridge_801F3894 */
+/* Area_StepPartyToBridge_801F3894 */
+/* func_801F3894 */
+MATCH void Area_StepPartyToBridge_801F3894(void) {
     AREA_STEP_PARTY_TO_BRIDGE(TO_COORD_HALF(102));
 }
 

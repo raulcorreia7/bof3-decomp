@@ -316,7 +316,10 @@ MATCH void func_801EFCE0(void) {
     }
 }
 
-MATCH void func_801EFD7C(void) {
+/* BMagic_SilenceTriangleRun */
+/* BMagic_SilenceTriangleRun */
+/* func_801EFD7C */
+MATCH void BMagic_SilenceTriangleRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801F0540, func_801EFF50, BMagic_SilenceDrawTriangle);
 }
 

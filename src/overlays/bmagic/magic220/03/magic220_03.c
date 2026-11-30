@@ -256,7 +256,10 @@ MATCH void func_801EFF60(void) {
     SYS_DISPATCH_TASK(D_801F0700, 1, g_Self);
 }
 
-MATCH void func_801EFFA4(void) {
+/* BMagic_GeoBreathRecordRun */
+/* BMagic_GeoBreathRecordRun */
+/* func_801EFFA4 */
+MATCH void BMagic_GeoBreathRecordRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801F0704, BMagic_GeoBreathRecordDraw);
 }
 

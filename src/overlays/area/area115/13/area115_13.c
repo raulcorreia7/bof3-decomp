@@ -142,7 +142,10 @@ MATCH void Area_RunMode(void) {
 
 #include "overlays/area/shared/Actor_NextStep.h"
 
-MATCH void func_801F34A4(void) {
+/* Area_RunStepAndSubStep_801F34A4 */
+/* Area_RunStepAndSubStep_801F34A4 */
+/* func_801F34A4 */
+MATCH void Area_RunStepAndSubStep_801F34A4(void) {
     Area_RunStep();
     Area_RunSubStep();
 }

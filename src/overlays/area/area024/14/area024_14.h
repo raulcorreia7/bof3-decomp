@@ -32,8 +32,14 @@ void func_801F2DF8(AreaSprite* sprite);
 void func_801F2FD4(AreaSprite* sprite);
 void func_801F3080(void);
 s32  func_801F30EC(void);
-void func_801F31B4(void);
-void func_801F3250(void);
+/* Area_ExpandSpriteStep */
+/* Area_ExpandSpriteStep */
+/* func_801F31B4 */
+void Area_ExpandSpriteStep(void);
+/* Area_DriftSpriteStep */
+/* Area_DriftSpriteStep */
+/* func_801F3250 */
+void Area_DriftSpriteStep(void);
 /* func_801F32D4 */
 void Area_AdvanceSpriteStage(void);
 /* func_801F32F4 */

@@ -9,4 +9,5 @@ Area_RyuDreamRunShadeDown = { addr = 0x801F3688, type = "func", source = "area14
 Area_RyuDreamRunShadeUp = { addr = 0x801F3838, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_RyuDreamShadeUpStart = { addr = 0x801F387C, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
 UI_MessageClear = { addr = 0x801F3AC0, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
+Area_StartSceneTrigger = { addr = 0x801F4158, type = "func", source = "AREA_START_SCENE_TRIGGER macro" }
 Area_CellSetRun = { addr = 0x801F4300, type = "func", source = "Writes a horizontal or vertical run of map cells from a cell-run table." }

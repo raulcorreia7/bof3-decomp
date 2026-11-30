@@ -302,7 +302,10 @@ MATCH void BMagic_DrainOrbDraw(void) {
     }
 }
 
-MATCH void func_801EFBEC(void) {
+/* BMagic_DrainOrbDiscRun */
+/* BMagic_DrainOrbDiscRun */
+/* func_801EFBEC */
+MATCH void BMagic_DrainOrbDiscRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801F035C, BMagic_DrainOrbDrawDisc);
 }
 
@@ -343,7 +346,10 @@ MATCH void func_801EFD84(void) {
     }
 }
 
-MATCH void func_801EFE00(void) {
+/* BMagic_DrainOrbDiscRun_801EFE00 */
+/* BMagic_DrainOrbDiscRun_801EFE00 */
+/* func_801EFE00 */
+MATCH void BMagic_DrainOrbDiscRun_801EFE00(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801F036C, BMagic_DrainOrbDrawDisc);
 }
 
