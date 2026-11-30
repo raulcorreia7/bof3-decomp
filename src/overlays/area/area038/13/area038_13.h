@@ -15,4 +15,6 @@ static inline void Area_CellSetColumn(s32 column, s32 row0, s32 row1, s32 row2, 
     Area_CellSetCode(column, row2, value);
 }
 
+extern u8 D_801F302C[];
+
 #endif

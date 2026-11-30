@@ -3,7 +3,6 @@
 
 static void Area_BeamBarrierDrawBeam(s32* first, s32* second, Actor* task);
 static void Area_BeamBarrierTurnParty(void);
-extern u8   D_801F4D5C[];
 static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
 static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant);
 static void Area_LightColumnDrawGlow(s32 mode);

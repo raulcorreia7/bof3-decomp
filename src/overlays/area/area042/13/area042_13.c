@@ -3,7 +3,6 @@
 
 static void Area_BeamBarrierDrawLine(s32* first, s32* second);
 static void Area_BeamBarrierTurnParty(void);
-extern u8   D_801F52C4[];
 static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
 static void func_801F37A8(s32 depth, s32 color);
 static s32  Scene_EventBegin(void);

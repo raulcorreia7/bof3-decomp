@@ -50,6 +50,7 @@ extern u8 D_801F56D0[];
 extern u8 D_801F56F8;
 
 /* func_801F30C0 */
-void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle);
+void      Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle);
+extern u8 D_801F52C4[];
 
 #endif

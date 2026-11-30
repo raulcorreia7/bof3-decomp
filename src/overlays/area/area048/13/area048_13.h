@@ -58,4 +58,6 @@ static inline void Area_StartScriptedMove(u8 facing) {
     COORD_INT(SELF(Actor)->pos.z) = 1152;
 }
 
+extern u8 D_801F4D5C[];
+
 #endif

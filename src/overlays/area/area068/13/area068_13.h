@@ -85,7 +85,6 @@ extern u16 g_WellSwishButtons;
     } else {                                             \
         SELF(Actor)->header.mode = (idle_mode);          \
     }
-void func_801F2C48(void);
 void func_801F2C6C(void);
 void func_801F2CF8(void);
 void func_801F2D88(void);

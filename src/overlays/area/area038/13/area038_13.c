@@ -12,8 +12,6 @@ MATCH static void func_801F2C4C(void) {
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-extern u8 D_801F302C[];
-
 MATCH static void func_801F2C94(void) {
     if (g_PartyFieldOrder[1] != 0) {
         return;

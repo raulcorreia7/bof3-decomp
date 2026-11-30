@@ -1,8 +1,6 @@
 /* area060: one source file; the bytes show no boundary inside this image. */
 #include "area060_13.h"
 
-extern u8 D_801F3330[];
-
 /* func_801F2C04 */
 MATCH static s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3330, SELF(Actor)->header.step);
