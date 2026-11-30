@@ -91,7 +91,7 @@ MATCH void BMagic_InfluenceRightRingStart(void) {
     if (--SELF(PartyMember)->unk_09 == 0) {
         dst                      = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dst->unk_0C              = 0xB;
+        dst->work[0]              = 0xB;
         dst->screen_x.value      = src->screen_x.value + 0x37;
         dst->screen_y.value      = src->screen_y.value - 0x10;
         dst->unk_09              = 0;
@@ -105,10 +105,10 @@ MATCH void BMagic_InfluenceRightRingStart(void) {
 MATCH void BMagic_InfluenceRightRingApproach(void) {
     s32 step_next;
 
-    step_next                 = SELF(PartyMember)->unk_0C - 1;
-    SELF(PartyMember)->unk_0C = step_next;
+    step_next                 = SELF(PartyMember)->work[0] - 1;
+    SELF(PartyMember)->work[0] = step_next;
     SELF(PartyMember)->screen_x.value -= step_next;
-    if (SELF(PartyMember)->unk_0C == 0) {
+    if (SELF(PartyMember)->work[0] == 0) {
         if (SELF(PartyMember)->param.tick == 0) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 3));
             SELF(PartyMember)->header.step += 1;
@@ -195,7 +195,7 @@ MATCH void BMagic_InfluenceLeftRingStart(void) {
     if (--SELF(PartyMember)->unk_09 == 0) {
         dst                      = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dst->unk_0C              = 0xB;
+        dst->work[0]              = 0xB;
         dst->screen_x.value      = src->screen_x.value - 0x37;
         dst->screen_y.value      = src->screen_y.value - 0x10;
         dst->unk_09              = 0;
@@ -209,10 +209,10 @@ MATCH void BMagic_InfluenceLeftRingStart(void) {
 MATCH void BMagic_InfluenceLeftRingApproach(void) {
     s32 count;
 
-    count                     = SELF(PartyMember)->unk_0C - 1;
-    SELF(PartyMember)->unk_0C = count;
+    count                     = SELF(PartyMember)->work[0] - 1;
+    SELF(PartyMember)->work[0] = count;
     SELF(PartyMember)->screen_x.value += count;
-    if (SELF(PartyMember)->unk_0C == 0) {
+    if (SELF(PartyMember)->work[0] == 0) {
         BATTLE_ACTIVE_WORK->param.tick -= 1;
         Effect_Reset();
     }

@@ -273,9 +273,9 @@ static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
         s32    scaled;                                                                                         \
         Actor* scratch;                                                                                        \
                                                                                                                \
-        scaled = g_Game.members[0].unk_0C * g_Game.members[0].unk_09;                                          \
+        scaled = g_Game.members[0].work[0] * g_Game.members[0].unk_09;                                          \
         x      = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);                                              \
-        y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].unk_10 * g_Game.members[0].unk_09); \
+        y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].unk_09); \
                                                                                                                \
         scratch        = g_Self;                                                                               \
         scratch->vel.x = x;                                                                                    \

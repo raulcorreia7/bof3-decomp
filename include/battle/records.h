@@ -596,12 +596,7 @@ typedef struct PartyMember {
     u8                  unk_09;
     u8                  timer; /* +0x0A frame counter */
     BattlerParam        param;
-    s32                 unk_0C;
-    s32                 unk_10;
-    s32                 unk_14; /* +0x14 the 32-bit cell both overlays read */
-    s32                 unk_18;
-    s32                 unk_1C; /* +0x1C battle/battle/03's cell; battle/battle/15 leaves it padded */
-    s32                 unk_20; /* +0x20 the 32-bit cell both overlays read */
+    s32                 work[6]; /* +0x0C the cells of the routine that owns the task; each routine uses them for its own purpose */
     u8                  unk_24;
     u8                  unk_25;
     u8                  unk_26;
@@ -670,8 +665,7 @@ ASSERT_OFFSET(PartyMember, facing, 0x08);
 ASSERT_OFFSET(PartyMember, unk_09, 0x09);
 ASSERT_OFFSET(PartyMember, timer, 0x0A);
 ASSERT_OFFSET(PartyMember, param, 0x0B);
-ASSERT_OFFSET(PartyMember, unk_14, 0x14);
-ASSERT_OFFSET(PartyMember, unk_20, 0x20);
+ASSERT_OFFSET(PartyMember, work, 0x0C);
 ASSERT_OFFSET(PartyMember, unk_29, 0x29);
 ASSERT_OFFSET(PartyMember, unk_2C, 0x2C);
 ASSERT_OFFSET(PartyMember, depth, 0x32);

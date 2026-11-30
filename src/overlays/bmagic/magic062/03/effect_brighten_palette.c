@@ -192,15 +192,15 @@ MATCH void func_801EFD80(void) {
     }
     task         = SELF(PartyMember);
     timer        = task->timer - 1;
-    vel          = task->unk_14 + task->unk_20;
+    vel          = task->work[2] + task->work[5];
     task->timer  = timer;
-    task->unk_14 = vel;
+    task->work[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
         reset         = SELF(PartyMember);
-        reset->unk_14 = -0x10;
+        reset->work[2] = -0x10;
         reset->timer  = 8;
-        reset->unk_20 = 4;
+        reset->work[5] = 4;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -218,9 +218,9 @@ MATCH void func_801EFE74(void) {
     }
     task         = SELF(PartyMember);
     timer        = task->timer - 1;
-    vel          = task->unk_14 + task->unk_20;
+    vel          = task->work[2] + task->work[5];
     task->timer  = timer;
-    task->unk_14 = vel;
+    task->work[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
         SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.tick;

@@ -76,9 +76,9 @@ MATCH void func_801F3628(void) {
                 type = D_801F3B9C[bounds].unk_04;
                 if (SELF(PartyMember)->facing != type) {
                     SELF(PartyMember)->facing = type;
-                    SELF(PartyMember)->unk_0C = -SELF(PartyMember)->unk_0C;
-                    SELF(PartyMember)->unk_10 = -SELF(PartyMember)->unk_10;
-                    SELF(PartyMember)->unk_14 = -SELF(PartyMember)->unk_14;
+                    SELF(PartyMember)->work[0] = -SELF(PartyMember)->work[0];
+                    SELF(PartyMember)->work[1] = -SELF(PartyMember)->work[1];
+                    SELF(PartyMember)->work[2] = -SELF(PartyMember)->work[2];
                     SELF(PartyMember)->unk_09 = 8 - SELF(PartyMember)->unk_09;
                 }
             }

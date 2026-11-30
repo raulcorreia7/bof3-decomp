@@ -110,8 +110,8 @@ MATCH void func_801EF118(void) {
     angle                          = work->unk_09 + 1;
     work->unk_09                   = angle;
     *cell                          = angle << 4;
-    SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->unk_18 + (rsin((s16)(angle << 4)) << 6);
-    SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->unk_1C + (rcos(*cell) << 6);
+    SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->work[3] + (rsin((s16)(angle << 4)) << 6);
+    SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->work[4] + (rcos(*cell) << 6);
     if (SELF(PartyMember)->param.tick == 0) {
         func_800A9820(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -306,7 +306,7 @@ MATCH void BMagic_TornadoMoteTask(void) {
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         angle                          = &g_ScratchPad.cells.halves[7];
         *angle                         = ((SELF(PartyMember)->unk_09 * 3) & 0x3F) << 6;
-        g_ScratchPad.cells.halves[0]   = SELF(PartyMember)->unk_0C + FIXED_MUL(rsin((g_FrameCount & 0xF) << 6), 16);
+        g_ScratchPad.cells.halves[0]   = SELF(PartyMember)->work[0] + FIXED_MUL(rsin((g_FrameCount & 0xF) << 6), 16);
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rcos(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + ((rsin(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
         SELF(PartyMember)->pos.y.fixed += (rcos((g_FrameCount & 0x3F) << 6) * 128) >> 3;
@@ -318,7 +318,7 @@ MATCH void BMagic_TornadoMoteTask(void) {
 MATCH void func_801F0018(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->unk_14;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->work[2];
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.step++;
 }

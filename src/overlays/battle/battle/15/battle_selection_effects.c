@@ -233,7 +233,7 @@ MATCH void func_800AE82C(void) {
         member->pos.z.fixed = value;
         Battle_ProjectRange();
         task         = SELF(PartyMember);
-        task->unk_10 = -0xE;
+        task->work[1] = -0xE;
         task->unk_09 = 0;
         task->screen_x.value -= 0x18;
         task->screen_y.value -= task->timer;

@@ -66,7 +66,7 @@ MATCH void func_800C1A54(void) {
     g_Self = D_801EC2E0->target.party;
     Script_Select(2);
     g_Self        = saved;
-    saved->unk_0C = 8;
+    saved->work[0] = 8;
     saved->header.mode++;
 }
 
@@ -74,8 +74,8 @@ MATCH static void func_800C1AB4(void) {
     PartyMember* saved_work;
     s32          timer;
 
-    timer                     = SELF(PartyMember)->unk_0C - 1;
-    SELF(PartyMember)->unk_0C = timer;
+    timer                     = SELF(PartyMember)->work[0] - 1;
+    SELF(PartyMember)->work[0] = timer;
     if (timer == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 1));
         SELF(PartyMember)->header.mode += 1;
@@ -159,9 +159,9 @@ MATCH static void func_800C1E0C(void) {
         SELF(PartyMember)->pos.x = ENEMY_COMBATANT(g_Battle.target_selector).pos.x;
         SELF(PartyMember)->pos.y = ENEMY_COMBATANT(g_Battle.target_selector).pos.y;
     }
-    SELF(PartyMember)->unk_20 = -16;
+    SELF(PartyMember)->work[5] = -16;
     COORD_INT(SELF(PartyMember)->pos.z) += 0x800;
-    SELF(PartyMember)->unk_14 = 0;
+    SELF(PartyMember)->work[2] = 0;
     SELF(PartyMember)->unk_5D = 0;
     SELF(PartyMember)->unk_5E = 0;
     SELF(PartyMember)->unk_5F = 0;
@@ -177,8 +177,8 @@ MATCH static void func_800C1E0C(void) {
 /* The scratchpad work area is the party member this landing moves; each use reloads the cell. */
 
 MATCH static void func_800C1FA8(void) {
-    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->unk_14;
-    SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
+    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->work[2];
+    SELF(PartyMember)->work[2] += SELF(PartyMember)->work[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x180 to the raw register. */
     if (COORD_INT(SELF(PartyMember)->pos.z) < ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x180) {
         SELF(PartyMember)->header.step++;
