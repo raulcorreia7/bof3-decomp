@@ -21,9 +21,9 @@ segments:
     vram: 0x801CF900
     align: 4
     subsegments:
-      - [0x1500, bin, g_PlCharGarrRouteModeRoutines]
-      - [0x1514, bin, g_PlCharRyuAdultRouteModeRoutines]
-      - [0x1520, bin, g_PlCharWalkProbeModeRoutines]
-      - [0x152C, bin, g_PlCharRouteModeRoutines]
-      - [0x1538, bin, g_PlCharCharacterModeRoutines]
+      - [0x1500, bin, g_PlCharGarrRouteModeHandlers]
+      - [0x1514, bin, g_PlCharRyuAdultRouteModeHandlers]
+      - [0x1520, bin, g_PlCharWalkProbeModeHandlers]
+      - [0x152C, bin, g_PlCharRouteModeHandlers]
+      - [0x1538, bin, g_PlCharCharacterModeHandlers]
   - [0x1544]

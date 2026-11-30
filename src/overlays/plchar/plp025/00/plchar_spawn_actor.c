@@ -9,7 +9,7 @@
 
 /* func_801CF12C */
 MATCH static void PlChar_RunGarrRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharGarrRouteModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharGarrRouteModeHandlers, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

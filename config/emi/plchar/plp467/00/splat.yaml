@@ -25,13 +25,13 @@ segments:
     vram: 0x801D03AC
     align: 4
     subsegments:
-      - [0x1FAC, bin, g_PlCharReiRouteModeRoutines]
-      - [0x1FB8, bin, g_PlCharPecoRouteModeRoutines]
-      - [0x1FC4, bin, g_PlCharPersonalActionModeRoutines]
-      - [0x1FCC, bin, g_PlCharPersonalActionSubModeRoutines]
-      - [0x1FE0, bin, g_PlCharFacingTurnSubModeRoutines]
-      - [0x1FEC, bin, g_PlCharRyuAdultRouteModeRoutines]
-      - [0x1FF8, bin, g_PlCharWalkProbeModeRoutines]
-      - [0x2004, bin, g_PlCharRouteModeRoutines]
-      - [0x2010, bin, g_PlCharCharacterModeRoutines]
+      - [0x1FAC, bin, g_PlCharReiRouteModeHandlers]
+      - [0x1FB8, bin, g_PlCharPecoRouteModeHandlers]
+      - [0x1FC4, bin, g_PlCharPersonalActionModeHandlers]
+      - [0x1FCC, bin, g_PlCharPersonalActionSubModeHandlers]
+      - [0x1FE0, bin, g_PlCharFacingTurnSubModeHandlers]
+      - [0x1FEC, bin, g_PlCharRyuAdultRouteModeHandlers]
+      - [0x1FF8, bin, g_PlCharWalkProbeModeHandlers]
+      - [0x2004, bin, g_PlCharRouteModeHandlers]
+      - [0x2010, bin, g_PlCharCharacterModeHandlers]
   - [0x201C]

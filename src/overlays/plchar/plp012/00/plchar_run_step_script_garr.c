@@ -5,7 +5,7 @@
 
 /* func_801CF70C */
 MATCH static void PlChar_RunGarrFieldTaskMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskModeHandlers, 2, g_Self);
 }
 
 /* func_801CF750 */
@@ -28,10 +28,10 @@ MATCH static void PlChar_RunGarrFieldTask(void) {
 
 /* func_801CFCF8 */
 MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
+    g_PlCharRouteModeHandlers[SELF(Actor)->unk_2C]();
 }
 
 /* func_801CFD3C */
 MATCH static void PlChar_RunCharacterMode(void) {
-    g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
+    g_PlCharCharacterModeHandlers[SELF(Actor)->unk_2C]();
 }
