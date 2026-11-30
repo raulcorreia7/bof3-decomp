@@ -765,8 +765,8 @@ MATCH void func_801D4884(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].panel         = 6;
     g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.first        = value;
     *ptr                                                        = 0;
-    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.addr.unk_0A = 1;
-    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.addr.unk_0B = 1;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.size = 1;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].panel               = 6;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].mode                = MENU_START_MODE_CURSOR;
     D_80148627                                                  = 0;
@@ -1161,7 +1161,7 @@ MATCH void Menu_StartChooseMember(void) {
             D_80148654                          = 5;
             D_80148651++;
         } else if (LOB(D_801ED620) == 3) {
-            g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.addr.unk_0B = 0;
+            g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 0;
             g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group        = 1;
             g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.first        = 0xFF;
             g_MenuStep.sub_step += 5;
@@ -1504,7 +1504,7 @@ MATCH void func_801D639C(void) {
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.addr.unk_0B = 1;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 1;
         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active              = 0;
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group        = 0xFF;
         D_80148654                                                  = 0;
@@ -1552,8 +1552,8 @@ MATCH void func_801D667C(void) {
     D_80148504.drawn_cursor = 1;
     panel->panel            = 6;
     panel->active           = 0;
-    panel->v.addr.unk_0A    = 1;
-    panel->v.addr.unk_0B    = 1;
+    panel->v.frame.size    = 1;
+    panel->v.frame.color    = 1;
     D_80148625              = 6;
     D_80148626              = 0xE;
     D_80148627              = 0;

@@ -262,14 +262,14 @@ MATCH void func_801D78FC(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
                 panel                       = &g_UIPanelTasks[MENU_START_PANEL_ITEMS + i];
-                panel->v.addr.unk_0A        = i;
+                panel->v.member.order        = i;
                 panel->panel                = 6;
                 panel->active               = 1;
                 panel->state                = 10;
                 panel->pos.vx               = SCREEN_WIDTH;
                 panel->mode                 = 0;
-                panel->v.addr.unk_0B        = 0;
-                panel->v.addr.unk_0C        = 0;
+                panel->v.member.row        = 0;
+                panel->v.member.shaded        = 0;
                 panel->pos.vy               = i * 54 + 62;
                 g_UIPanelTasks[i + 4].state = 7;
             }
@@ -320,7 +320,7 @@ MATCH void func_801D7E4C(void) {
         x                                                           = g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vx;
         y                                                           = D_80148658[0] * 0x36;
         *latch                                                      = 1;
-        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.addr.unk_0B = 1;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 1;
         g_UIPanelTasks[19].pos.vx                                   = x;
         g_UIPanelTasks[19].pos.vy                                   = g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vy + y;
     } else {
@@ -438,7 +438,7 @@ MATCH void func_801D8390(void) {
     frame                                                       = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
     *message                                                    = 0x17;
     frame->active                                               = 1;
-    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.addr.unk_0B = 1;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active              = 1;
     frame->pos.vx                                               = g_UIPanelTasks[4].pos.vx;
     frame->pos.vy                                               = g_UIPanelTasks[4].pos.vy + g_UIPanelTasks[16].v.abilities.member * 0x36;
@@ -847,8 +847,8 @@ MATCH void func_801D9110(void) {
     D_80148580           = 0;
     panel->panel         = 6;
     panel->active        = 0;
-    panel->v.addr.unk_0A = 1;
-    panel->v.addr.unk_0B = 1;
+    panel->v.frame.size = 1;
+    panel->v.frame.color = 1;
     D_80148625           = 6;
     D_80148626           = 0xE;
     D_80148627           = 0;
