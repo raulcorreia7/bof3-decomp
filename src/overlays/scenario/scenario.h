@@ -132,5 +132,9 @@ s32           func_801FC8F4();
 /* The two dispatch tables the scenario step code indexes. */
 extern SceneActorCallback g_SceneActorDispatch[];
 extern Callback           g_SceneEntityDispatch[];
+extern Callback           g_SceneActorModeHandlers[];
+extern Callback           g_SceneActorStepHandlers[];
+extern Callback           g_SceneFrameHandlers[];
+extern Callback           g_SceneStateHandlers[];
 
 #endif

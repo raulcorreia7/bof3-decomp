@@ -44,18 +44,12 @@ extern s16      D_801492DA;
 extern u8       D_801FCF30[];
 extern s16      D_801FCF40;
 extern s16      D_801FCF42;
-/* D_801FCF50 */
-extern Callback g_SceneActorModeHandlers[];
 extern u8       D_801FCF5C[];
 extern Callback D_801FCF70[];
 extern Callback D_801FCF88[];
 extern Callback D_801FCF94[];
 extern Callback D_801FCFA0[];
 extern Callback D_801FCFAC[];
-/* D_801FCFD4 */
-extern Callback g_SceneFrameHandlers[];
-/* D_801FCFE0 */
-extern Callback g_SceneStateHandlers[];
 
 /* D_801FD00C */
 

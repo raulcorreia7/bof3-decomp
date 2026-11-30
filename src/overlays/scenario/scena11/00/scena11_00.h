@@ -12,12 +12,8 @@ extern s16      D_801492DA;
 extern Callback g_SceneEntityTypeHandlers[];
 /* D_801FAF24 */
 
-extern u8       D_801FAECC[];
-/* D_801FAEF0 */
-extern Callback g_SceneFrameHandlers[];
-/* D_801FAEFC */
-extern Callback g_SceneStateHandlers[];
-extern u16      g_AreaCameraOffsetZHalf;
+extern u8  D_801FAECC[];
+extern u16 g_AreaCameraOffsetZHalf;
 
 extern Vec3S32 D_801481E8;
 extern Vec3S32 D_801481F8;

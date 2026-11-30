@@ -21,16 +21,10 @@ extern u32 D_80147B5C;
 extern u32      D_80147B5C;
 /* D_801FBEF0 */
 extern Callback g_SceneEntityDispatch[];
-/* D_801FBEFC */
-extern Callback g_SceneActorModeHandlers[];
 
 extern Callback D_801FBF10[];
 
 extern u8                 D_801FBF20[];
-/* D_801FBF48 */
-extern Callback           g_SceneFrameHandlers[];
-/* D_801FBF54 */
-extern Callback           g_SceneStateHandlers[];
 extern u8                 D_801FBF78[];
 extern u8                 D_801FBF98[];
 /* D_801FBFB8 */
