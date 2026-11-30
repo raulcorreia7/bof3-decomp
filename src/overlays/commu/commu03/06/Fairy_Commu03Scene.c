@@ -103,7 +103,7 @@ MATCH void Fairy_SelectMusicTrack(void) {
 MATCH void Fairy_PlayMusicTrack(void) {
     if (EMI_IsReady()) {
         s16 index = D_801D1940;
-        u8  cue = D_801D1918[index];
+        u8  cue   = D_801D1918[index];
         SND_BGMPlay(cue, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         D_801F294D = 0;
     }

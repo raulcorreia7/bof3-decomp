@@ -91,7 +91,7 @@ MATCH void Char_RebuildStats(Character* record) {
     quot                 = (prod + 5) / 10;
     next                 = record->stats.max_hp - quot;
     record->stats.max_hp = next;
-    current                  = next;
+    current              = next;
     if (current < record->hp) {
         record->hp = current;
     }

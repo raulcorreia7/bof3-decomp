@@ -34,9 +34,9 @@ MATCH void* func_801B5C54(void) {
     run   = entry->runs;
     if (index < 0)
         return NULL;
-    work = SELF(Actor);
+    work    = SELF(Actor);
     /* Spelled run - -index: retail adds the scaled index before the base (&run[index] swaps the addu). */
-    current  = run - -index;
+    current = run - -index;
     for (; index >= 0; index--, current--) {
         sub = current->length - 1;
         run = current;

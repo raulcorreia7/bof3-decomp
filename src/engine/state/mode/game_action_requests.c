@@ -110,8 +110,8 @@ MATCH bool func_801B6258(void) {
     }
     saved = SELF(Actor)->direction;
     ((s32 (*)(s32))func_801B4494)(0x30);
-    current  = func_801B4150();
-    prev = current;
+    current = func_801B4150();
+    prev    = current;
     if ((prev != -1) || (SELF(Actor)->direction = saved, current = func_801B4150(), (s8)current != prev)) {
         func_801B60DC(current & BYTE_MASK);
         return 1;

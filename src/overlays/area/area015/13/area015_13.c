@@ -37,9 +37,9 @@ MATCH void Area_RunSubStep(void) {
 MATCH void func_801F2DBC(void) {
     s32 index;
 
-    index                 = (g_FrameCount & 0x2) >> 1;
+    index               = (g_FrameCount & 0x2) >> 1;
     SELF(Actor)->unk_0A = RANDOM_MASK(7);
-    index                 = index * 2;
+    index               = index * 2;
     Script_Request(D_801F40F8[index]);
     SELF(Actor)->mirror  = D_801F40F9[index];
     SELF(Actor)->work[1] = 1;
@@ -69,9 +69,9 @@ MATCH void Area_RunSubStep_801F2EE8(void) {
 MATCH void func_801F2F2C(void) {
     s32 index;
 
-    index                 = (g_FrameCount & 0x2) >> 1;
+    index               = (g_FrameCount & 0x2) >> 1;
     SELF(Actor)->unk_0A = RANDOM_MASK(7);
-    index                 = index * 2;
+    index               = index * 2;
     Script_Request(D_801F40F8[index + 12]);
     SELF(Actor)->mirror  = D_801F40F9[index + 12];
     SELF(Actor)->work[1] = 1;

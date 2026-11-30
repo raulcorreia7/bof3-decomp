@@ -726,7 +726,7 @@ MATCH static void Scene_DrawEndingRollLine(s16 x, s16 y, u8* text) {
                 break;
             case '#':
                 text++;
-                index   = *text + 4;
+                index = *text + 4;
                 glyph = index;
                 func_801F90BC(x, y, color, glyph);
                 x += g_EndingGlyphWidth[glyph];

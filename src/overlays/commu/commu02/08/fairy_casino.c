@@ -298,7 +298,7 @@ MATCH static void FairyCasino_HighLowRevealCard(void) {
     g_Commu02Tick -= 1;
     if (g_Commu02Tick == 0) {
         index = (s8)g_HighLowCardIndex;
-        lt  = g_Commu02Scratch.bytes[index - 1] < g_Commu02Scratch.bytes[index];
+        lt    = g_Commu02Scratch.bytes[index - 1] < g_Commu02Scratch.bytes[index];
         if (g_Commu02Scratch.bytes[index + 9] == (lt ^ 1)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             old                = g_HighLowCardIndex;
@@ -988,7 +988,7 @@ MATCH static void FairyCasino_NumbersScoreGuess(void) {
             g_Commu02ChoiceCursor -= RANDOM_MASK(3);
             g_Commu02ChoiceCursor = (g_Commu02ChoiceCursor < 0) ? 0 : ((g_Commu02ChoiceCursor < 3) ? g_Commu02ChoiceCursor : 2);
         }
-        index    = ((s8)g_Commu02Selection * 3 + g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
+        index  = ((s8)g_Commu02Selection * 3 + g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
         record = Item_GetRecord(D_801DAD00[0][index + 1], D_801DAD00[0][index]);
         for (i = 0; i < 12; i++) {
             g_TextVariables[0][0x20 + i] = record[i];

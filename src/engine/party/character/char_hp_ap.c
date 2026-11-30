@@ -29,9 +29,9 @@ MATCH void Char_APAdd(s32 amount, s32 char_id) {
     u16        limit;
     u16        next;
 
-    rec   = &g_Characters[g_CharSlot[char_id & BYTE_MASK]];
-    current   = rec->ap;
-    limit = rec->stats.max_ap;
+    rec     = &g_Characters[g_CharSlot[char_id & BYTE_MASK]];
+    current = rec->ap;
+    limit   = rec->stats.max_ap;
     if (current < limit) {
         next    = current + amount;
         rec->ap = next;

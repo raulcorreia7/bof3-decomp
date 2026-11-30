@@ -13,7 +13,7 @@ MATCH void Area_SlideStart(void) {
     u8 index;
 
     SELF(Actor)->param.unk_0B = COORD_INT(SELF(Actor)->pos.x);
-    index                       = SELF(Actor)->param.unk_0B;
+    index                     = SELF(Actor)->param.unk_0B;
     if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[index]], D_801F42D0[index])) {
         SELF(Actor)->header.step = 3;
         SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.unk_0B] + 2;

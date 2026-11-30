@@ -25,8 +25,8 @@ MATCH static void func_801D0DBC(void) {
     g_ShisuIngredients.topping_size = func_801D1E60();
     func_801D27BC();
     {
-        u8* step = &g_MenuStep.step;
-        u8  current  = *step;
+        u8* step    = &g_MenuStep.step;
+        u8  current = *step;
 
         g_MenuStep.sub_step = 0;
         g_MenuStep.state    = 0;
@@ -180,7 +180,7 @@ MATCH static void func_801D11F4(void) {
     advance:
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         step                     = &g_MenuStep.step;
-        current                      = *step;
+        current                  = *step;
         g_UIPanelTasks[0].active = 0;
         g_MenuStep.sub_step      = 0;
         *step                    = current + 1;

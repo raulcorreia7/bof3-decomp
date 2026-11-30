@@ -13,8 +13,8 @@ MATCH void Trail_Draw(Trail* trail) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
     GFX_DrawFan(&trail->point[0].screen, trail->point[0].width, (u16)(trail->point[0].angle - 0x400), 0x80);
     color = 0x80;
-    shade  = 0x7C;
-    point  = trail->point;
+    shade = 0x7C;
+    point = trail->point;
     for (i = 0, next = point + 1; i < TRAIL_LENGTH - 1; point++, next++, i++) {
         if (LOWU(point->screen) == LOWU(next->screen)) {
             continue;

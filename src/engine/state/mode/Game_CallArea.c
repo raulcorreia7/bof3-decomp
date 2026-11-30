@@ -6,9 +6,9 @@ MATCH s8 Game_CallArea(s32 handler_x, s32 handler_y) {
     s32 offset;
     s32 current;
 
-    count  = 0;
-    current    = LOHU(g_GameAreaId);
-    offset = 0;
+    count   = 0;
+    current = LOHU(g_GameAreaId);
+    offset  = 0;
 loop_1:
     if (g_AreaHooks.bytes[offset] != current) {
         count += 1;

@@ -481,7 +481,7 @@ NON_MATCHING void Shop_BuyChooseMember(void) {
     /* FAKE: block boundary keeps the panel-task stores base-relative off one la. */
     FAKE_ORDER_FENCE();
     cursor                    = &D_80148656;
-    index                       = (s8)*cursor + 3;
+    index                     = (s8)*cursor + 3;
     g_UIPanelTasks[20].active = 1;
     g_UIPanelTasks[20].pos.vx = g_UIPanelTasks[index].pos.vx;
     g_UIPanelTasks[20].pos.vy = g_UIPanelTasks[index].pos.vy;

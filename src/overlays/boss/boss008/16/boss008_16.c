@@ -57,7 +57,7 @@ MATCH static void func_800C19C0(void) {
     u32 color;
 
     if (SELF(PartyMember)->unk_09 == SELF(PartyMember)->timer) {
-        index   = g_BattleCurrentEnemy->unk_F0 - 8;
+        index = g_BattleCurrentEnemy->unk_F0 - 8;
         b0    = D_800C2640[index].r >> 3;
         b1    = D_800C2640[index].g >> 3;
         b2    = D_800C2640[index].b >> 3;

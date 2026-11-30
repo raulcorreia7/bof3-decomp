@@ -239,8 +239,8 @@ MATCH static s32 Menu_Item_AddFatigueFullHp(s32 record_index, s32 use_battle_rec
     } else {
         rec = &g_Game.members[record_index & BYTE_MASK].chr;
     }
-    limit = rec->stats.max_hp;
-    current   = rec->hp;
+    limit   = rec->stats.max_hp;
+    current = rec->hp;
     if (current == limit) {
         return 3;
     }

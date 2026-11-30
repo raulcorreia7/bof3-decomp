@@ -143,8 +143,8 @@ MATCH u32 Char_AddPercent(u8* value, u8 delta) {
     if ((current & BYTE_MASK) == 0x64) {
         return 0;
     }
-    current    = (current + delta);
-    *value = current;
+    current = (current + delta);
+    *value  = current;
     if ((s8)current < 0) {
         *value = 0;
     }

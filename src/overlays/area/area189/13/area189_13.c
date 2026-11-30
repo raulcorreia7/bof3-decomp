@@ -113,8 +113,8 @@ MATCH void func_801F2DE0(void) {
                 continue;
             }
             index = orientation * 6;
-            x   = g_ScratchPad.cells.halves[0] + col * (s8)D_801F6108[index + 1] + row * (s8)D_801F6108[index + 2] / 2;
-            y   = g_ScratchPad.cells.halves[1] + col * (s8)D_801F6108[index + 4] + (row + 1) * (s8)D_801F6108[index + 5] / 2;
+            x     = g_ScratchPad.cells.halves[0] + col * (s8)D_801F6108[index + 1] + row * (s8)D_801F6108[index + 2] / 2;
+            y     = g_ScratchPad.cells.halves[1] + col * (s8)D_801F6108[index + 4] + (row + 1) * (s8)D_801F6108[index + 5] / 2;
 
             block                     = D_801F6138[(y & 0xF0) | ((x & 0xF0) >> 4)];
             g_ScratchPadVectors[0].vx = (x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);

@@ -261,17 +261,17 @@ MATCH static void func_801F7AEC(void) {
         s32    px;
         s32    pz;
 
-        task                   = SELF(Actor);
-        px                     = g_Actors[index].pos.x.fixed;
+        task                     = SELF(Actor);
+        px                       = g_Actors[index].pos.x.fixed;
         g_Actors[index].screen_x = task->screen_x;
         g_Actors[index].screen_y = task->screen_y;
-        task->pos.x.fixed      = px;
-        task->pos.y.fixed      = g_Actors[index].pos.y.fixed;
-        pz                     = g_Actors[index].pos.z.fixed;
-        task->tint.bytes.rgb.b = 0;
-        task->tint.bytes.rgb.g = 0;
-        task->tint.bytes.rgb.r = 0;
-        task->pos.z.fixed      = pz;
+        task->pos.x.fixed        = px;
+        task->pos.y.fixed        = g_Actors[index].pos.y.fixed;
+        pz                       = g_Actors[index].pos.z.fixed;
+        task->tint.bytes.rgb.b   = 0;
+        task->tint.bytes.rgb.g   = 0;
+        task->tint.bytes.rgb.r   = 0;
+        task->pos.z.fixed        = pz;
     }
 
     cursor             = g_GfxPrimCursor;

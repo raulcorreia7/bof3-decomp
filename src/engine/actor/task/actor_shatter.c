@@ -25,7 +25,7 @@ MATCH void Actor_ShatterBuildShards(void) {
     do {
         *dst    = ((src[-11] + src[-8] + src[-5] + src[-2]) >> 2);
         aux[-9] = ((src[-10] + src[-7] + src[-4] + src[-1]) >> 2);
-        current     = base + 1;
+        current = base + 1;
         count   = 0;
         aux[-8] = ((src[-9] + src[-6] + src[-3] + src[0]) >> 2);
         do {

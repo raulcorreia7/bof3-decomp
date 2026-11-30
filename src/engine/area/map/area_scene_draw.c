@@ -25,13 +25,13 @@ MATCH void Area_SwapGridActors(s32 first, s32 second) {
     s32  temp;
 
     index1 = second & BYTE_MASK;
-    base = g_AreaGridActors;
-    b    = &base[index1];
+    base   = g_AreaGridActors;
+    b      = &base[index1];
     index0 = first & BYTE_MASK;
-    a    = &base[index0];
-    temp = *b;
-    *b   = *a;
-    *a   = temp;
+    a      = &base[index0];
+    temp   = *b;
+    *b     = *a;
+    *a     = temp;
 }
 
 /* Swaps the two indexed words of the D_80148214 table. */
