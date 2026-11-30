@@ -1,7 +1,7 @@
 /* The damage rules: action damage, resistances, heals, and the status add and cure. */
 #include "battle_15.h"
 
-static s16  Battle_GetElementResistance(u8 battler_index, u16 element_mask);
+static s16  func_800A2EF0(u8 battler_index, u16 element_mask);
 static s16  Battle_GetFireResistance(u8 battler_index, u16 element_mask);
 static bool func_800A3638(s32 battler_index, s32 compare_value);
 static u8   func_800A36BC(s32 battler_index, s32 compare_value);
@@ -34,7 +34,7 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
     rule_mask = D_801CA71C[g_Battle.action_id].mask & ELEM_ALL;
     if (rule_mask != 0) {
         if (element_flag != 0) {
-            element_mod = Battle_GetElementResistance(battler_index, rule_mask);
+            element_mod = func_800A2EF0(battler_index, rule_mask);
         } else {
             element_mod = Battle_GetFireResistance(battler_index, rule_mask);
         }
@@ -167,7 +167,7 @@ MATCH static s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask)
 /* Battler element rows: the resistance byte at +0x00 (Battle_CalcHeal) is
  * followed by the element-slot bytes the 0x1C0 element mask selects. */
 
-MATCH static s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask) {
+MATCH static s16 func_800A2EF0(u8 battler_index, u16 element_mask) {
     s32 value = 0;
 
     if (BATTLER_IS_PLAYER(battler_index)) {
