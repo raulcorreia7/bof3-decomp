@@ -79,7 +79,7 @@ MATCH void Battle_SelectAbility(void) {
  * pair.
  */
 /* func_801D3624 */
-MATCH void Battle_TurnsStep1Sub4Ui1(void) {
+MATCH void Battle_TurnAbilityLoad(void) {
     u16* setup_flags;
     /* FAKE: allocator tie, record pointer in a1. */
     FAKE_REG(PartyMember*, work, "a1");
@@ -187,7 +187,7 @@ MATCH u8 Battle_PickTarget(void) {
  * panel record, arms the panel state bytes and clears the scene stage counter.
  */
 /* func_801D39BC */
-MATCH void Battle_TurnsStep1Sub4Ui2(void) {
+MATCH void Battle_TurnAbilityStart(void) {
     if (EMI_IsReady() != 0) {
         Battle_StartActionEffect(g_Battle.action->unk_02, g_BattleActiveActor);
         g_Battle.phase.mode     = BATTLE_MODE_TURNS;
@@ -198,15 +198,15 @@ MATCH void Battle_TurnsStep1Sub4Ui2(void) {
 }
 
 /* func_801D3A28 */
-MATCH void Battle_RunTurnsStep1Sub5(void) {
-    g_BattleTurnsStep1Sub5StepRoutines[g_Battle.ui_step]();
+MATCH void Battle_RunTurnActionItem(void) {
+    g_BattleTurnItemStepRoutines[g_Battle.ui_step]();
 }
 
 /* arms the queued selection from the pending slot: when already resolved it seeds the active battler's work
  * record and advances the panel state, otherwise it resolves the selection resource and queues the 30-frame event.
  */
 /* func_801D3A64 */
-MATCH void Battle_TurnsStep1Sub5Ui0(void) {
+MATCH void Battle_TurnItemName(void) {
     u16 packed;
 
     g_Battle.action_id = g_Battle.action->unk_02;
@@ -229,7 +229,7 @@ MATCH void Battle_TurnsStep1Sub5Ui0(void) {
 }
 
 /* func_801D3BB4 */
-MATCH void Battle_TurnsStep1Sub5Ui1(void) {
+MATCH void Battle_TurnItemLoad(void) {
     g_BattleActiveActor->header.mode = 0xC;
     Battle_SetSlotPending(g_Battle.active_battler);
     func_800AE2D4(g_Battle.action->unk_02);
@@ -240,7 +240,7 @@ MATCH void Battle_TurnsStep1Sub5Ui1(void) {
  * panel record, arms the panel state bytes and clears the scene stage counter.
  */
 /* func_801D3C1C */
-MATCH void Battle_TurnsStep1Sub5Ui2(void) {
+MATCH void Battle_TurnItemStart(void) {
     if (EMI_IsReady() != 0) {
         Battle_AllocActionEffect(g_Battle.action->unk_02, g_BattleActiveActor);
         g_Battle.phase.mode     = BATTLE_MODE_TURNS;
@@ -251,8 +251,8 @@ MATCH void Battle_TurnsStep1Sub5Ui2(void) {
 }
 
 /* func_801D3C88 */
-MATCH void Battle_RunTurnsStep2(void) {
-    g_BattleTurnsStep2SubStepRoutines[g_Battle.phase.sub_step]();
+MATCH void Battle_RunTurnEffect(void) {
+    g_BattleTurnEffectStepRoutines[g_Battle.phase.sub_step]();
 }
 
 /* resets the action step of every queued battler and every overlay
@@ -260,7 +260,7 @@ MATCH void Battle_RunTurnsStep2(void) {
  * holds the phase.
  */
 /* func_801D3CC4 */
-MATCH void Battle_TurnsStep2Sub0(void) {
+MATCH void Battle_TurnEffectPlay(void) {
     u8 i;
 
     for (i = 0; (i & BYTE_MASK) < BATTLE_PARTY_CHARACTERS_COUNT; i += 1) {
@@ -287,7 +287,7 @@ MATCH void Battle_TurnsStep2Sub0(void) {
 }
 
 /* func_801D3E80 */
-MATCH void Battle_TurnsStep2Sub1(void) {
+MATCH void Battle_TurnEffectKeyOff(void) {
     s32 voice;
     u16 selection;
     u32 entry_index;

@@ -7,12 +7,12 @@ MATCH void Battle_UpdateResult(void) {
 }
 
 /* func_801D67B0 */
-MATCH void Battle_RunResultStep0(void) {
-    g_BattleResultStep0SubStepRoutines[g_Battle.phase.sub_step]();
+MATCH void Battle_RunResultFormEnd(void) {
+    g_BattleResultFormEndStepRoutines[g_Battle.phase.sub_step]();
 }
 
 /* func_801D67EC */
-MATCH void Battle_ResultStep0Sub0(void) {
+MATCH void Battle_ResultFormEndBegin(void) {
     u8 count = g_BattleSubStep;
 
     g_UIPanelMode           = 0;
@@ -24,7 +24,7 @@ MATCH void Battle_ResultStep0Sub0(void) {
  * three slot flags when its state is not 4, records it in the group slot and advances the selection counters.
  */
 /* func_801D6818 */
-MATCH void Battle_ResultStep0Sub1(void) {
+MATCH void Battle_ResultFormEndSpawn(void) {
     u8 index;
     u8 slot;
 
@@ -121,12 +121,12 @@ MATCH void Battle_LoadEndOverlay(void) {
 }
 
 /* func_801D6C84 */
-MATCH void Battle_RunResultStep1(void) {
-    g_BattleResultStep1SubStepRoutines[g_Battle.phase.sub_step]();
+MATCH void Battle_RunResultVictory(void) {
+    g_BattleResultVictoryStepRoutines[g_Battle.phase.sub_step]();
 }
 
 /* func_801D6CC0 */
-MATCH void Battle_ResultStep1Sub0(void) {
+MATCH void Battle_ResultVictoryStart(void) {
     if (ACTOR_IN_USE(g_Game.members[0])) {
         g_Game.members[0].header.mode = 2u;
     }
@@ -146,7 +146,7 @@ MATCH void Battle_ResultStep1Sub0(void) {
 }
 
 /* func_801D6D90 */
-MATCH void Battle_ResultStep1Sub1(void) {
+MATCH void Battle_ResultVictoryWait(void) {
     if ((EMI_IsReady() != 0) && (g_PadStates[0].pressed != 0)) {
         volatile u8* state = &g_Battle.phase.sub_step;
 
@@ -155,12 +155,12 @@ MATCH void Battle_ResultStep1Sub1(void) {
 }
 
 /* func_801D6DE4 */
-MATCH void Battle_RunResultStep2(void) {
-    g_BattleResultStep2SubStepRoutines[g_Battle.phase.sub_step]();
+MATCH void Battle_RunResultDefeat(void) {
+    g_BattleResultDefeatStepRoutines[g_Battle.phase.sub_step]();
 }
 
 /* func_801D6E20 */
-MATCH void Battle_ResultStep2Sub0(void) {
+MATCH void Battle_ResultDefeatStart(void) {
     if ((g_Battle.outcome.options & BATTLE_OPT_KEEP_BGM) == 0u) {
         SND_SeqStopAll();
         SND_SeqPlay(0, 2, 0x64, 0x64);
@@ -171,7 +171,7 @@ MATCH void Battle_ResultStep2Sub0(void) {
 }
 
 /* func_801D6EAC */
-MATCH void Battle_ResultStep2Sub1(void) {
+MATCH void Battle_ResultDefeatWait(void) {
     if (EMI_IsReady() != 0) {
         volatile u8* state = &g_Battle.phase.sub_step;
 
@@ -180,8 +180,8 @@ MATCH void Battle_ResultStep2Sub1(void) {
 }
 
 /* func_801D6EEC */
-MATCH void Battle_RunResultStep3(void) {
-    g_BattleResultStep3SubStepRoutines[g_Battle.phase.sub_step]();
+MATCH void Battle_RunResultReload(void) {
+    g_BattleResultReloadStepRoutines[g_Battle.phase.sub_step]();
 }
 
 MATCH void Battle_ReloadPartySprites(void) {
@@ -245,8 +245,8 @@ MATCH void Battle_WaitAreaReload(void) {
 }
 
 /* func_801D71A4 */
-MATCH void Battle_RunResultStep4(void) {
-    g_BattleResultStep4SubStepRoutines[g_Battle.phase.sub_step]();
+MATCH void Battle_RunResultWriteBack(void) {
+    g_BattleResultWriteBackStepRoutines[g_Battle.phase.sub_step]();
 }
 
 MATCH void Battle_ReloadFieldText(void) {
@@ -347,7 +347,7 @@ MATCH void Battle_WriteBackParty(void) {
 }
 
 /* func_801D74D4 */
-MATCH void Battle_ResultStep4Sub3(void) {
+MATCH void Battle_ResultWaitWindow(void) {
     volatile u8* counter;
     u8           value;
 
