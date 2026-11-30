@@ -1,0 +1,104 @@
+/* The follower climb and its ladder. */
+#include "engine/game/00/game_00.h"
+
+/* func_801BD7F8 */
+/* Runs the follower's ladder step that header.step selects. */
+MATCH void Area_ClimbFollower(void) {
+    g_AreaClimbFollowerStepRoutines[SELF(Actor)->header.step]();
+}
+
+/* func_801BD83C */
+/* Compares the height of the member being followed with the actor's own and climbs up, climbs down or jumps off. */
+MATCH void Area_ClimbFollowerLadder(void) {
+    s32 alt;
+    s32 diff;
+    s32 result;
+    s32 type;
+    u16 screen_y;
+    u8  mode;
+    s32 offset;
+    s32 value;
+
+    offset   = SELF(Actor)->unk_06 * BATTLE_PARTY_STRIDE;
+    mode     = (&g_Game.members[0].u.field.mode.unsigned_value)[offset];
+    screen_y = FIELD(u16, &g_Game.members[0].pos.z.part.integer, offset);
+    if (mode == 3) {
+        value = COORD_INT(SELF(Actor)->pos.z);
+        diff  = value - (s16)screen_y;
+        diff  = ABS(diff);
+        if (diff >= 0x81) {
+            result = (s16)screen_y < value;
+        } else {
+            result = 3;
+        }
+    } else {
+        alt    = COORD_INT(SELF(Actor)->pos.z);
+        result = ((s16)screen_y < alt) * 2;
+    }
+    type = result & BYTE_MASK;
+    switch (type) {
+        case 0:
+            Area_ClimbUp();
+            break;
+        case 1:
+            Area_ClimbDown();
+            break;
+        case 2:
+            Area_ClimbJumpOff();
+            break;
+    }
+}
+
+MATCH bool func_801BD938(void) {
+    u8 index;
+    u8 slot;
+
+    if (g_Game.members[0].u.field.mode.unsigned_value == 8) {
+        return 0;
+    }
+    if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+        return 0;
+    }
+    index = g_Game.current->character_index;
+    if (g_Characters[index].status & STATUS_CONFUSED) {
+        return 0;
+    }
+    g_Game.current->u.field.step.unsigned_value++;
+    if (g_Game.current->u.field.step.unsigned_value < 0xF1U) {
+        return 0;
+    }
+    g_Game.current->u.field.step.unsigned_value = 0;
+    if (g_Game.members[0].u.field.mode.unsigned_value == 9) {
+        return 0;
+    }
+    slot = SELF(Actor)->unk_05;
+    if (g_Game.members[slot ^ 0x3].u.field.mode.unsigned_value == 9) {
+        return 0;
+    }
+    if (slot == (RANDOM_MASK(1) + 1)) {
+        g_Game.current->u.field.mode.unsigned_value = 9;
+        Script_Request(SELF(Actor)->direction);
+        SELF(Actor)->timer       = 2;
+        SELF(Actor)->header.mode = 6;
+        ACTOR_CLEAR_STEP();
+        return 1;
+    }
+    return 0;
+}
+
+MATCH void func_801BDAB8(void) {
+    s32 index;
+    s32 off;
+
+    for (index = g_PartySize - 1; index >= 0; index--) {
+        off = index * BATTLE_PARTY_STRIDE;
+        if ((((u8*)g_Game.members)[off] & 0x40) == 0) {
+            SELF_SET(((u8*)g_Game.members + off));
+            if (g_GameStateIndex == GAME_REQUEST_BATTLE) {
+                Area_SetDrawMode();
+            } else {
+                Area_AddGridActor();
+            }
+        }
+    }
+}

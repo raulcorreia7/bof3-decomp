@@ -1,0 +1,71 @@
+/* The party order count. */
+#include "engine/game/00/game_00.h"
+
+MATCH u8 Party_CountOrder(u8 order) {
+    s32 index                    = 0;
+    /* FAKE: pin holds 0xFF sentinel in a2. */
+    FAKE_REG(u8, sentinel, "a2") = 0xFF;
+    unsigned int masked          = order & sentinel;
+    u8*          base            = g_PartyOrders[PARTY_ORDER_FIELD];
+    s32          off             = masked * 3;
+    u8*          ptr             = base + off;
+
+    while (index < 3) {
+        if (*ptr == sentinel) {
+            break;
+        }
+        index++;
+        ptr++;
+    }
+    return index;
+}
+
+MATCH void func_801BDBC4(void) {
+    s32 i;
+    s32 offset;
+    s32 count;
+    u8  found;
+
+    found = 0;
+    if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+        i = 0;
+        if (i < g_Game.party_size) {
+            count  = g_Game.party_size;
+            offset = 0;
+        loop:
+            if (g_Characters[(&g_Game.members[0].character_index)[offset]].status & STATUS_CONFUSED) {
+                found = 1;
+            }
+            i++;
+            offset += BATTLE_PARTY_STRIDE;
+            if (i < count) {
+                /* A structured loop would hoist the table bases. */
+                goto loop;
+            }
+        }
+    } else if (g_Characters[g_Game.members[0].character_index].status & STATUS_CONFUSED) {
+        found = 1;
+    }
+    if (found != 0) {
+        g_Game.input = (g_PadStates[0].held & INPUT_ACTION_BUTTONS) | (((g_PadStates[0].held & (PADLup | PADLright)) << 2) | ((g_PadStates[0].held & (PADLdown | PADLleft)) >> 2));
+    } else {
+        g_Game.input = g_PadStates[0].held;
+    }
+}
+
+MATCH s16 func_801BDCF8(s32 x, s32 y) {
+    s16 value;
+    s16 limit;
+    s32 delta;
+
+    value = Area_HeightSample(x, y);
+    limit = COORD_INT(SELF(Actor)->pos.z);
+    delta = limit;
+    delta -= value;
+    delta = ABS(delta);
+    delta = delta < 0x101;
+    if (!delta) {
+        value = limit;
+    }
+    return value;
+}

@@ -1,0 +1,110 @@
+/* The scene party setup. */
+#include "engine/game/00/game_00.h"
+
+#define SP_VALUES ((u8*)&D_1F800004 - 4)
+#define SP_SLOTS  ((u8*)&D_1F800004)
+#define SP_TAKEN  ((u8*)&D_1F800008)
+
+MATCH s32 Scene_SetupParty(u32 scene) {
+    u8** lists;
+    u8*  ids;
+    u8   command;
+    u32  type;
+    u8   count;
+    u8   size;
+    s32  i;
+    s32  j;
+
+    lists   = GAME_TILE_RUN(g_GameAreaId)->party_setups;
+    ids     = lists[(u8)scene];
+    count   = *ids & 0xF;
+    command = *ids++;
+    type    = command & 0xC0;
+    if (type == 0) {
+        size = g_PartySize;
+        if (size != count)
+            return 1;
+        for (i = 0; i < size; i++)
+            SP_TAKEN[i] = g_PartyFieldOrder[i];
+        for (i = 0; i < count; i++) {
+            if (ids[i] != 0x80) {
+                for (j = 0; j < g_PartySize; j++) {
+                    if (g_Game.members[j].chr.character_id == ids[i]) {
+                        SP_VALUES[i] = (u8)g_Game.members[j].unk_2C.value;
+                        SP_SLOTS[i]  = j;
+                        SP_TAKEN[j]  = 0xFF;
+                        break;
+                    }
+                }
+                if (j == g_PartySize)
+                    return 1;
+            } else {
+                for (j = 0; j < g_PartySize; j++) {
+                    if (SP_TAKEN[j] != GAME_NONE) {
+                        SP_VALUES[i] = (u8)g_Game.members[j].unk_2C.value;
+                        SP_SLOTS[i]  = j;
+                        SP_TAKEN[j]  = 0xFF;
+                        break;
+                    }
+                }
+            }
+        }
+        for (i = 0; i < count; i++)
+            g_PartyFieldOrder[i] = g_Game.members[SP_SLOTS[i]].chr.character_id;
+        for (i = 0; i < count - 1; i++) {
+            if (i != SP_SLOTS[i]) {
+                Party_MemberSwap((u8)i, SP_SLOTS[i], 0);
+                for (j = i; j < count; j++) {
+                    if (i == SP_SLOTS[j]) {
+                        SP_SLOTS[j] = SP_SLOTS[i];
+                        break;
+                    }
+                }
+            }
+        }
+        ids += count;
+    } else if (type == 0x80) {
+        if (g_PartySize < (u32)count)
+            return 1;
+    }
+    func_801BE574(g_PartySize, ids);
+    ids += count;
+    command &= 0x30;
+    if (command & 0x20)
+        g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
+    if (command == 0x30)
+        ((void (*)(u8))Area_ScrollStartRoute)(*ids);
+    g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
+    g_AreaWalkFlags |= AREA_WALK_MAP_LOADING;
+    return 0;
+}
+
+MATCH void func_801BE574(s32 count, u8* ids) {
+    s32 i;
+
+    for (i = 0; i < (count & BYTE_MASK); i++) {
+        SELF_SET(&g_Game.members[i]);
+        ((u8*)g_Game.members)[i * BATTLE_PARTY_STRIDE] &= 0xDF;
+        ACTOR_CLEAR_TINT();
+        SELF(Actor)->tint.bytes.flags = 2;
+        Party_BattlersClearState(i & BYTE_MASK);
+        SELF(Actor)->header.mode        = 2;
+        SELF(Actor)->option_flags       = 0;
+        SELF(Actor)->timer              = 0;
+        g_Game.members[i].u.field.index = ((u32*)FIELD(s32, g_AreaLoads[g_GameAreaId], 0x18u))[ids[i]];
+        func_801BE710((GameReset*)&((u8*)g_Game.members)[i * BATTLE_PARTY_STRIDE + 0x118]);
+        GFX_PaletteLoad((SELF(Actor)->unk_05 << 6) + GAME_PALETTE_STAGE, 0);
+    }
+    g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
+}
+
+MATCH void func_801BE710(GameReset* record) {
+    record->unk_0A = 0;
+    record->unk_07 = 0;
+    record->unk_02 = 0;
+    record->unk_05 = 0;
+    record->unk_00 = 0;
+    record->unk_01 = 0;
+    record->unk_03 = 0;
+    record->unk_04 = 3;
+}

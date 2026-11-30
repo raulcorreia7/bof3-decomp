@@ -1,0 +1,66 @@
+/* The walk turn from a high step and the walk cell probe. */
+#include "engine/game/00/game_00.h"
+
+/* Probes the step height along the actor's tile on each axis and turns the facing away from a step that is too high. */
+/* func_801BB9B4 */
+MATCH void Area_WalkTurnFromHighStep(s16 probe_x, s16 probe_y) {
+    u8 route;
+
+    if (SELF(Actor)->direction & 0x1) {
+        return;
+    }
+    if (Area_IsStepTooHigh(probe_x, probe_x, COORD_INT(SELF(Actor)->pos.y), (s16)(COORD_INT(SELF(Actor)->pos.y) + 1), 1) & BYTE_MASK) {
+        Actor_SnapFacing(4, 6, 5);
+    }
+    if (SELF(Actor)->direction & 0x1) {
+        return;
+    }
+    if (!(SELF(Actor)->direction & 0x4)) {
+        if (Area_IsStepTooHigh(probe_x, probe_x, COORD_INT(SELF(Actor)->pos.y), probe_y, 1) & BYTE_MASK) {
+            Actor_SnapFacing(4, 6, 5);
+        }
+    } else {
+        if (Area_IsStepTooHigh(probe_x, probe_x, probe_y, (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), 1) & BYTE_MASK) {
+            Actor_SnapFacing(4, 6, 5);
+        }
+    }
+    if (SELF(Actor)->direction & 0x1) {
+        return;
+    }
+    if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), (s16)(COORD_INT(SELF(Actor)->pos.x) + 1), probe_y, probe_y, 3) & BYTE_MASK) {
+        Actor_SnapFacing(2, 4, 3);
+    }
+    route = SELF(Actor)->direction;
+    if (route & 0x1) {
+        return;
+    }
+    if ((route == FACING_UP_LEFT) || (route == FACING_DOWN_LEFT)) {
+        if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), probe_x, probe_y, probe_y, 3) & BYTE_MASK) {
+            Actor_SnapFacing(2, 4, 3);
+        }
+    } else {
+        if (Area_IsStepTooHigh((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), probe_x, probe_y, probe_y, 3) & BYTE_MASK) {
+            Actor_SnapFacing(2, 4, 3);
+        }
+    }
+}
+
+/* Probes the five neighbouring cells of the actor's tile and stores each result byte in scratchpad cells 1 to 5. */
+/* func_801BBBC8 */
+MATCH void Area_WalkProbeCells(s16 from_x, s16 from_y) {
+    SP_REF(u8, 0x1u) = func_801BB2B8(from_x, from_y, COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
+    SP_REF(u8, 0x2u) = func_801BB2B8(COORD_INT(SELF(Actor)->pos.x), from_y, COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
+    SP_REF(u8, 0x3u) = func_801BB2B8(from_x, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
+    SP_REF(u8, 0x4u) = func_801BB2B8((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), from_y, (s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y));
+    SP_REF(u8, 0x5u) = func_801BB2B8(from_x, (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
+}
+
+MATCH void func_801BBCCC(s16 from_x, s16 from_y, s16 to_x, s16 to_y) {
+    SP_REF(u8, 0x1u) = func_801BB2B8(from_x, from_y, to_x, to_y);
+    SP_REF(u8, 0x2u) = func_801BB2B8(from_x, FIELD(s16, g_Self, 0x3Au), to_x, COORD_INT(SELF(Actor)->pos.y));
+    SP_REF(u8, 0x3u) = func_801BB2B8(from_x, (s16)(FIELD(u16, g_Self, 0x3Au) + 1), to_x, (s16)(FIELD(u16, g_Self, 0x3Au) + 1));
+    SP_REF(u8, 0x4u) = func_801BB2B8(FIELD(s16, g_Self, 0x36u), from_y, COORD_INT(SELF(Actor)->pos.x), to_y);
+    SP_REF(u8, 0x5u) = func_801BB2B8((s16)(FIELD(u16, g_Self, 0x36u) + 1), from_y, (s16)(FIELD(u16, g_Self, 0x36u) + 1), to_y);
+    SP_REF(u8, 0x6u) = func_801BB2B8(from_x, (s16)(FIELD(u16, g_Self, 0x3Au) - 1), to_x, (s16)(FIELD(u16, g_Self, 0x3Au) - 1));
+    SP_REF(u8, 0x7u) = func_801BB2B8((s16)(FIELD(u16, g_Self, 0x36u) - 1), from_y, (s16)(FIELD(u16, g_Self, 0x36u) - 1), to_y);
+}
