@@ -17,4 +17,7 @@ segments:
     align: 4
     subsegments:
       - [0x1D94, bin, g_BMagicEffectModeRoutines]
+      - [0x1DA0, bin, g_BMagicMyollnirBoltRoutines]
+      - [0x1DB0, bin, g_BMagicMyollnirOrbRoutines]
+      - [0x1DC0, bin, g_BMagicMyollnirRingRoutines]
   - [0x1DD0]

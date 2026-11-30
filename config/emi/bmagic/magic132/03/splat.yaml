@@ -17,4 +17,5 @@ segments:
     align: 4
     subsegments:
       - [0x1158, bin, g_BMagicEffectModeRoutines]
+      - [0x115C, bin, g_BMagicDoomBreathOrbRoutines]
   - [0x1170]

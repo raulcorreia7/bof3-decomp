@@ -16,5 +16,8 @@ segments:
     vram: 0x801F08A8
     align: 4
     subsegments:
-      - [0x1CA8, bin, func_801F08A8]
+      - [0x1CA8, bin, magic104_03_data]
+      - [0x1CE8, bin, g_BMagicEffectModeRoutines]
+      - [0x1CF0, bin, g_BMagicSiroccoWhirlRoutines]
+      - [0x1D00, bin, g_BMagicSiroccoBurstRoutines]
   - [0x1D08]

@@ -8,6 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
+      - [0x14, bin, g_BMagicPilferCloneStepRoutines]
       - [0x24, c, magic065_00]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -16,5 +17,6 @@ segments:
     vram: 0x801EF508
     align: 4
     subsegments:
-      - [0x908, bin, func_801EF508]
+      - [0x908, bin, magic065_00_data]
+      - [0x910, bin, g_BMagicEffectModeRoutines]
   - [0x914]

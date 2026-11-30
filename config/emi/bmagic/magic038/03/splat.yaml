@@ -17,6 +17,7 @@ segments:
     align: 4
     subsegments:
       - [0xDA4, bin, g_BMagicEffectModeRoutines]
+      - [0xDA8, bin, g_BMagicWarShoutMoteRoutines]
       - [0xDAC, bin, D_801EF9AC]
       - [0xDC0, bin, D_801EF9C0]
       - [0xDD0, bin, D_801EF9D0]

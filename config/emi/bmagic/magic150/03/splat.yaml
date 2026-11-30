@@ -18,5 +18,6 @@ segments:
     vram: 0x801EFA9C
     align: 4
     subsegments:
-      - [0xE9C, bin, D_801EFA9C]
+      - [0xE9C, bin, magic150_03_data_2]
+      - [0xEF8, bin, magic150_03_data]
   - [0xF30]
