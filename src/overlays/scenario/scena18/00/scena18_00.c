@@ -1,10 +1,6 @@
 /* scena18: one source file; the bytes show no boundary inside this image. */
 #include "scena18_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F6C0C(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;

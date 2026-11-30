@@ -14,7 +14,7 @@ MATCH void func_801F2CD4(void) {
     SELF(Actor)->pos.y.fixed = TO_COORD(99) + COORD_HALF;
     SELF(Actor)->gravity     = 0x500000;
     SELF(Actor)->vel.z       = 5242880;
-    SND_SEQueueSelection(0x208);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 8));
     SELF(Actor)->header.mode++;
     SELF(Actor)->header.step = 0;
 }
@@ -534,7 +534,7 @@ MATCH void func_801F45EC(void) {
             }
             break;
         case 30:
-            UI_ModeSet(8);
+            UI_ModeSet(UI_MODE_WHITE_OUT);
             g_AreaScrollTargetX    = TO_COORD_HALF(48);
             g_AreaScrollTargetY    = TO_COORD_HALF(99);
             g_SceneEventState.step = 0x1F;
@@ -543,7 +543,7 @@ MATCH void func_801F45EC(void) {
             if (g_UIWindowEffectBusy != 0) {
                 break;
             }
-            UI_ModeSet(9);
+            UI_ModeSet(UI_MODE_WHITE_IN);
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if (slot != GAME_NONE) {
@@ -601,7 +601,7 @@ MATCH u8 func_801F4CF0(u16 frame) {
     }
     Area_ColonySpawnTrail(0x428000, 0x638000, y, 0x638000);
     if (frame == 5) {
-        SND_SEPlay(0x206);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
     }
     if (frame >= 5) {
         result = func_801F4DA4(frame);

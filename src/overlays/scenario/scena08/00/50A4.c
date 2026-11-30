@@ -2,10 +2,6 @@
 #include "scena08_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 MATCH void func_801FBCA4(void) {
     SpawnedActor* actor;

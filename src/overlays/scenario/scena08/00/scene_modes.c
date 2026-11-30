@@ -7,10 +7,6 @@
 #include "menu/gameui.h"
 #include "psx/mem.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 /* func_801F6F8C */
@@ -1201,10 +1197,6 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FABA0(void) {
     SpawnedActor* actor;
     SpawnedActor* spawned;
@@ -1266,7 +1258,7 @@ MATCH void func_801FABA0(void) {
             if (g_ScriptVars[0] != 0x10) {
                 break;
             }
-            UI_ModeSet(4);
+            UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
             g_ScenarioState.step = 5;
             break;
         case 5:
@@ -1293,7 +1285,7 @@ MATCH void func_801FABA0(void) {
             g_Characters[D_80181B18].base.evasion         = 0xC;
             Scene_RunScenario(0);
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, TO_COORD(101), TO_COORD(8), FACING_UP);
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 7;
             break;
         case 7:
@@ -1301,7 +1293,7 @@ MATCH void func_801FABA0(void) {
                 break;
             }
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, TO_COORD(100), TO_COORD(18), FACING_UP);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             SYS_SetFlag(g_SceneFlags, 0);
             g_ScenarioState.step = 8;
             break;
@@ -1316,9 +1308,9 @@ MATCH void func_801FABA0(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            SND_SEPlay(0x204);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 0xA;
             break;
         case 10:
@@ -1348,10 +1340,6 @@ MATCH void func_801FABA0(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FB168(void) {
     u8* step;

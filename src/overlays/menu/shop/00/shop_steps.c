@@ -1,8 +1,5 @@
 /* The shop screen steps: buying, selling, price percent and equipping a bought item. */
 #include "shop_00.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Step table dispatched by the shop state counter. */
 

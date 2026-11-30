@@ -2,10 +2,6 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FA1F0 */
 MATCH void Scene_ManorRoofRun(void) {
     switch (g_ScenarioState.step) {

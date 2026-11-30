@@ -1,8 +1,5 @@
 /* magic223: one source file; the bytes show no boundary inside this image. */
 #include "magic223_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/bmagic/shared/Effect_RunSlots.h"
 
@@ -63,7 +60,7 @@ MATCH void BMagic_TempestStart(void) {
     BATTLE_EFFECT_PALETTE_COLORS[-1] = 0;
     BATTLE_EFFECT_PALETTE_COLORS[15] = 0;
     g_GfxPalettePending              = 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 #include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"

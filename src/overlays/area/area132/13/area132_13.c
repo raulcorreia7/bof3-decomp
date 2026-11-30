@@ -93,7 +93,7 @@ MATCH void func_801F2F98(void) {
         }
         i++;
     } while (i < 0x10);
-    SND_SEPlay(0x206);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
     SELF(Actor)->header.step++;
 }
 
@@ -125,7 +125,7 @@ MATCH void func_801F30C0(void) {
     work->vel.z            = z;
     work->unk_1C           = z;
     work2->header.mode++;
-    SND_SEPlay(0x207);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
 }
 
 MATCH void func_801F312C(void) {

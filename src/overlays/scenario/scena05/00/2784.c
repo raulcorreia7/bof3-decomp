@@ -4,10 +4,6 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F9384(void) {
     switch (g_ScenarioState.step) {
         case 0:

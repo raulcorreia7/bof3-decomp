@@ -16,7 +16,7 @@ MATCH void func_801FCEC0(void) {
 
             if (vars[0] == 0x64) {
                 vars[0] = 0;
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0x14;
             }
             if (vars[0] == 0x65) {
@@ -91,7 +91,7 @@ MATCH void func_801FCEC0(void) {
                 g_ScenarioState.step = 1;
                 g_ScriptVars[0]      = 0;
                 g_ScriptVars[2]      = 2;
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0xA;
             }
             if (g_ScriptVars[0] == 0x65) {
@@ -153,10 +153,6 @@ MATCH void func_801FCEC0(void) {
 
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
 MATCH void func_801FD28C(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FE280, 6, variant + 112)}
@@ -365,7 +361,7 @@ MATCH s32 Scene_StartPositionEvent(s32 x, s32 y) {
         if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
             if (x == TO_COORD_HALF(84) && (u32)(FIX_INT(y) - 28) < 2U) {
                 Game_SetScriptActive();
-                SND_SEPlay(0x202);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
                 g_ScenarioState.state_04 = 21;
                 return 1;
             }

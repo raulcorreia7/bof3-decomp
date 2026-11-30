@@ -2,17 +2,10 @@
 #include "plp026_00.h"
 #include "engine/game/00/game_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 #include "overlays/plchar/shared/Char_RunFacingProbe.h"
 #include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
 
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801CFB30 */
 MATCH void PlChar_RunAnimation(void) {
@@ -32,9 +25,5 @@ MATCH void PlChar_RunPersonalActionSubMode(void) {
 MATCH void PlChar_FaceFreeDirection(void) {
     CHAR_FACE_FREE_DIRECTION(func_801D06C4, PlChar_ProbeFacingClearance);
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/plchar/shared/PlChar_RunPersonalAction.h"

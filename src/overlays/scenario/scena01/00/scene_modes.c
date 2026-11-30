@@ -5,10 +5,6 @@
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F71C0(void) {
     POLY_G4* prim;
 
@@ -242,10 +238,6 @@ MATCH void Scene_EnterCedarWoods(void) {
     g_ScriptVarsReq.word = 0;
     D_80146872           = 1;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F8050(void) {
     s32 phase;
@@ -509,10 +501,6 @@ MATCH void func_801F8050(void) {
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F8AA0 */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
@@ -550,10 +538,6 @@ MATCH void func_801F8AE4(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F8C0C(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -584,14 +568,14 @@ MATCH void func_801F8C0C(void) {
             break;
         case 3:
             if (g_ScriptVars[0] == 1) {
-                UI_ModeSet(0xF);
-                SND_SEPlay(0x201);
+                UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 g_ScenarioState.step = 4;
             }
             break;
         case 4:
             if (WINDOW_EFFECT_IDLE()) {
-                UI_ModeSet(0x10);
+                UI_ModeSet(UI_MODE_LONG_WHITE_IN);
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = 0;
                 g_ScenarioState.step                                      = 8;
             }
@@ -629,10 +613,6 @@ MATCH void func_801F8C0C(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F8F34(void) {
     switch (g_ScenarioState.step) {
@@ -817,10 +797,6 @@ MATCH void func_801F8F34(void) {
 
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F986C */
 MATCH void Scene_ModeIdle_801F986C(void) {

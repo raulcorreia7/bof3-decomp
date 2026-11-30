@@ -2,10 +2,6 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F9184(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -132,7 +128,7 @@ MATCH void func_801F9184(void) {
             if (g_ScriptVars[0] != 0x14) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0xA;
             break;
 
@@ -177,7 +173,7 @@ MATCH void func_801F9184(void) {
         case 14: {
             u8 object_index;
 
-            SND_SEPlay(0x200);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
             Area_ScrollStartRoute(1);
             g_AreaCameraRefreshCount = 2;
             g_AreaCameraOffsetZHalf -= 0x780;
@@ -229,7 +225,7 @@ MATCH void func_801F9184(void) {
             if (g_GameStateIndex == 2) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0x11;
             break;
 
@@ -356,8 +352,8 @@ MATCH void func_801F9184(void) {
             g_AreaDrawFlags      = 0;
             g_ScenarioState.step = 0x1D;
             SYS_SetFlag(g_SceneFlags, 0xF);
-            SND_SEPlay(0x201);
-            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
+            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000, 0x84);
             break;
         }
 
@@ -408,7 +404,7 @@ MATCH void func_801F9184(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            UI_ModeSet(4);
+            UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
             g_ScenarioState.step = 0x24;
             break;
 
@@ -456,10 +452,6 @@ MATCH void func_801F9184(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FA3A4(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -499,7 +491,7 @@ MATCH void func_801FA3A4(void) {
             break;
         case 7:
             if (g_ScriptVars[0] == 0xF) {
-                UI_ModeSet(4);
+                UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
                 g_ScenarioState.step = 8;
             }
             break;
@@ -522,15 +514,7 @@ MATCH void func_801FA3A4(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FA5F8 */
 MATCH void Scene_ModeIdle_801FA5F8(void) {

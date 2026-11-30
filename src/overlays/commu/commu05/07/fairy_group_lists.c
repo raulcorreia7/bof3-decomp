@@ -1,9 +1,5 @@
 #include "commu05_07.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801D129C */
 MATCH void Fairy_DrawBirthPage(s16 x, s16 y, u8 group) {
     s32 i;

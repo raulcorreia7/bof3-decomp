@@ -2,10 +2,6 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F778C */
 MATCH void Scene_ZigBoatPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -28,7 +24,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 2;
             break;
         case 2:
@@ -47,8 +43,8 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             *progress            = 0;
             g_ScriptVars[2]      = 2;
             g_ScenarioState.step = 4;
-            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x50000, 0x5D0000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
-            g_GameEntryMode = 0xFF;
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x50000, 0x5D0000, 0x83);
+            g_GameEntryMode = GAME_NONE;
             break;
         }
         case 4: {
@@ -115,7 +111,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0xD;
             break;
         case 13:
@@ -176,10 +172,6 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F7BFC */
 MATCH void Scene_ZigBoatPart2Run(void) {

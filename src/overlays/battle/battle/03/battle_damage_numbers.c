@@ -1,8 +1,5 @@
 /* The damage numbers and their rolling digits. */
 #include "battle_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801E5CA4 */
 MATCH void Battle_UpdateDamageNumber(void) {

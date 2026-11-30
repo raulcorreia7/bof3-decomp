@@ -1,8 +1,5 @@
 /* magic143: one source file; the bytes show no boundary inside this image. */
 #include "magic143_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 void BMagic_ThunderClapStart(void);
 
@@ -28,7 +25,7 @@ MATCH void BMagic_ThunderClapStart(void) {
     g_BattleEffects[slot].pos.y.fixed  = src->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = src->pos.z.fixed;
     SELF(PartyMember)->param.tick      = 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->header.mode += 1;
 }
 

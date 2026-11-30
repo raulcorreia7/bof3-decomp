@@ -1,8 +1,5 @@
 /* The port tabs and the party swap: open, pick a member and replace. */
 #include "shop_00.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 #include "area/map.h"
 
 #include "overlays/menu/shared/SAVE_DrawPortTabs.h"
@@ -104,7 +101,7 @@ MATCH void Menu_PartySwapOpenInit(void) {
     D_80148659 = 0;
     D_80148654 = 3;
     D_80148652 += 1;
-    UI_ModeSet(2U);
+    UI_ModeSet(UI_MODE_FAST_FADE_OUT);
 }
 
 /* File-local declaration. */

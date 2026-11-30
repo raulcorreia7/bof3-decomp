@@ -2,10 +2,6 @@
 #include "scena09_00.h"
 #include "sys/exe.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F9498 */
 MATCH void Scene_HiddenFactoryPart1Run(void) {
     u8* game_state_index;
@@ -124,7 +120,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             break;
         case 31:
             if (g_ScriptVars[0] == 1) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 0x20;
             }
             break;
@@ -152,7 +148,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             if (g_SpawnedActors[g_ScriptVars[3]].header.flags == 0) {
                 g_ScriptVars[3] = 0;
                 g_ScriptVars[0] = 1;
-                UI_ModeSet(5);
+                UI_ModeSet(UI_MODE_SLOW_FADE_IN);
                 g_AreaDrawFlags      = 0x1F;
                 g_ScenarioState.step = 0x23;
             }
@@ -188,7 +184,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             break;
         case 41:
             if (g_ScriptVars[0] == 1) {
-                UI_ModeSet(4);
+                UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
                 g_ScenarioState.step = 0x2A;
             }
             break;
@@ -216,7 +212,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             if (g_SpawnedActors[g_ScriptVars[3]].header.flags == 0) {
                 g_ScriptVars[3] = 0;
                 g_ScriptVars[0] = 1;
-                UI_ModeSet(5);
+                UI_ModeSet(UI_MODE_SLOW_FADE_IN);
                 g_AreaDrawFlags      = 0x1F;
                 g_ScenarioState.step = 0x2D;
             }
@@ -268,7 +264,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             }
             break;
         case 53:
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x36;
             break;
         case 54:
@@ -280,7 +276,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             }
             break;
         case 55:
-            UI_ModeSet(5);
+            UI_ModeSet(UI_MODE_SLOW_FADE_IN);
             g_AreaDrawFlags      = 0x1F;
             g_ScenarioState.step = 0x38;
             break;
@@ -322,7 +318,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             if (script_vars[0] == 0x64) {
                 script_vars[0]       = 0;
                 g_ScenarioState.step = 0x66;
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 func_801C16B8();
                 SND_SeqFadeOut(0, 0, 4, 0x1E);
             } else if (script_vars[0] == 0x65) {
@@ -345,7 +341,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             }
             break;
         case 104:
-            UI_ModeSet(0xE);
+            UI_ModeSet(UI_MODE_LONG_FADE_IN);
             g_AreaDrawFlags      = 0x1F;
             g_ScenarioState.step = 0x69;
             break;
@@ -359,10 +355,6 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FA08C */
 MATCH void Scene_HiddenFactoryPart2Run(void) {
@@ -400,10 +392,6 @@ MATCH void Scene_HiddenFactoryPart2Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FA1F0 */
 MATCH void Scene_HiddenFactoryPart3Run(void) {
@@ -457,7 +445,7 @@ MATCH void Scene_HiddenFactoryPart3Run(void) {
             SCENARIO_RETURN_TO_START();
             break;
         case 20:
-            SND_SEPlay(0x206);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
             g_AreaSceneMode = 3;
             Scene_SetupParty(2);
             g_ScenarioState.step = 0x15;
@@ -478,9 +466,9 @@ MATCH void Scene_HiddenFactoryPart3Run(void) {
             break;
         case 31:
             g_GameFlags |= 8;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            SND_SEPlay(0x207);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
             g_AreaSceneMode      = 3;
             g_ScenarioState.step = 0x20;
             break;
@@ -549,7 +537,7 @@ MATCH void Scene_HiddenFactoryPart3Run(void) {
                 break;
             }
             g_AreaSceneMode = 0;
-            SND_SEPlay(0x208);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
             g_ScenarioState.step = 0x24;
             break;
         case 36:

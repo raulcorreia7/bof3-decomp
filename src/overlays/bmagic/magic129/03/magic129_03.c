@@ -1,8 +1,5 @@
 /* magic129: one source file; the bytes show no boundary inside this image. */
 #include "magic129_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC10 */
 MATCH void BMagic_HolocaustTask(void) {
@@ -98,7 +95,7 @@ MATCH void BMagic_HolocaustBeamAim(void) {
         SELF(PartyMember)->unk_09 = 0x96;
         SELF(PartyMember)->timer  = 0;
         SELF(PartyMember)->header.step += 1;
-        SND_SEQueueSelection(0x100);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
 }
 

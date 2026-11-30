@@ -1,10 +1,6 @@
 /* scena13: one object of the overlay link; its role is not known yet. */
 #include "scena13_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F9570(void) {
     u8* state;
 
@@ -36,7 +32,7 @@ MATCH void func_801F9570(void) {
         case 20:
             g_ScriptVars[0] = 0;
             func_8019FA28(0x56, TO_COORD(12), TO_COORD(9) + COORD_HALF, 3);
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 21;
             break;
         case 21:
@@ -55,7 +51,7 @@ MATCH void func_801F9570(void) {
             if (g_ScriptVars[0] == 8) {
                 SYS_SetFlag(g_SceneFlags, 0xE);
                 func_8019FA28(0x58, TO_COORD(36), TO_COORD(32), 0x81);
-                g_GamePrevSelection  = 0xFF;
+                g_GamePrevSelection  = GAME_NONE;
                 g_GameRequestType    = 1;
                 g_ScenarioState.step = 24;
             }
@@ -76,7 +72,7 @@ MATCH void func_801F9570(void) {
             break;
         case 26:
             if (g_ScriptVars[0] == 0x18) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 SND_StartDecrescendo(0, 1, 100, 0x20);
                 g_ScenarioState.step = 27;
             }
@@ -102,15 +98,15 @@ MATCH void func_801F9570(void) {
                 g_ScriptVars[0] = 0;
                 SYS_SetFlag(g_SceneFlags, 0xF);
                 func_8019FA28(0x56, TO_COORD(16), TO_COORD(9) + COORD_HALF, 3);
-                g_GameRequestType    = 0xFF;
-                g_GameEntryMode      = 0xFF;
+                g_GameRequestType    = GAME_NONE;
+                g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 30;
             }
             break;
         case 30:
             if (g_GameStateIndex == 0) {
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 31;
             }
             break;
@@ -125,10 +121,6 @@ MATCH void func_801F9570(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F9A44(void) {
     u8   index;
     u32  angle;
@@ -139,8 +131,8 @@ MATCH void func_801F9A44(void) {
     switch (g_ScenarioState.step) {
         case 0:
             SND_BGMFadeOut(g_SndBGMId, 0x64, 8);
-            SND_SEPlay(0x208);
-            SND_SEPlay(0x207);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
             g_ScenarioState.step = 1;
             break;
         case 1:
@@ -176,8 +168,8 @@ MATCH void func_801F9A44(void) {
             break;
         }
         case 5:
-            SND_SEPlay(0x20A);
-            SND_SEPlay(0x209);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
             SND_BGMPlay(g_SndBGMId, 0x6E, 0x20);
             g_ScenarioState.timer_06 = 0x30;
             g_ScenarioState.step     = 6;
@@ -194,8 +186,8 @@ MATCH void func_801F9A44(void) {
             g_ScenarioState.step     = 0;
             break;
         case 10:
-            SND_SEPlay(0x20A);
-            SND_SEPlay(0x209);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
             g_ScenarioState.timer_06 = 0x1E;
             g_ScenarioState.step     = 0xB;
             break;
@@ -265,10 +257,6 @@ MATCH void func_801F9A44(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F9E70(u16 phase) {
     s16 volume;

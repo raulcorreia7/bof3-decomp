@@ -1,10 +1,6 @@
 #include "commu01_07.h"
 #include "overlays/commu/shared/Commu_CursorTriangle.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* The scene entry: the commu step byte selects the step handler. */
 /* func_801D0C2C */
 MATCH void Fairy_Commu01Run(void) {

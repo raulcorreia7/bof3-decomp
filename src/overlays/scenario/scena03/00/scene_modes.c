@@ -3,10 +3,6 @@
 #include "area/map.h"
 #include "common/palette_fades.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void Scene_FreePaletteFades(void) {
     ACTOR_FREE_PALETTE_FADES();
 }
@@ -486,7 +482,7 @@ MATCH void Scene_ModeEnterArea(void) {
         if (g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x17)) {
             func_801C1E3C(0);
             Scene_SetupParty(4);
-            SND_SEPlay(0x201);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             SYS_SetFlag(g_SceneFlags, 0x17);
         }
     }
@@ -523,10 +519,6 @@ MATCH void Scene_ModeRun(void) {
 /* func_801F9330 */
 MATCH void Scene_ModeIdle(void) {
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F9338(void) {
     switch (g_ScenarioState.step) {
@@ -591,7 +583,7 @@ MATCH void func_801F9338(void) {
                 SYS_SetFlag(g_SceneFlags, 1);
                 Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(0x28), TO_COORD(0x35), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                 g_GamePrevSelection  = 0x2F;
-                g_GameRequestType    = 0xFF;
+                g_GameRequestType    = GAME_NONE;
                 g_ScenarioState.step = 5;
             }
             break;
@@ -626,8 +618,8 @@ MATCH void func_801F9338(void) {
             if (g_ScriptVars[0] == 2) {
                 SYS_SetFlag(g_SceneFlags, 2);
                 g_GameFlags |= 0x80;
-                Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD(0x29), TO_COORD(0x27), FACING_DOWN);
-                g_GameRequestType        = 0xFF;
+                Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD(0x29), TO_COORD(0x27), 5);
+                g_GameRequestType        = GAME_NONE;
                 g_GameEntryMode          = 0;
                 g_ScenarioState.state_04 = 3;
                 g_ScenarioState.step     = 0;
@@ -635,10 +627,6 @@ MATCH void func_801F9338(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F97F8(void) {
     switch (g_ScenarioState.step) {
@@ -657,10 +645,6 @@ MATCH void func_801F97F8(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F9880(void) {
     u8 slot;
 
@@ -675,7 +659,7 @@ MATCH void func_801F9880(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             Scene_SetupParty(0);
             Area_ScrollStartRoute(0);
@@ -704,7 +688,7 @@ MATCH void func_801F9880(void) {
                 break;
             }
             if (g_ScenarioState.timer_06 == 0) {
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScriptVars[0]      = 1;
                 g_ScenarioState.step = 5;
@@ -792,7 +776,7 @@ MATCH void func_801F9880(void) {
                 g_AreaScrollTargetX  = g_Game.members[1].pos.x.fixed;
                 g_AreaScrollTargetY  = g_Game.members[1].pos.y.fixed;
             } else {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 20;
             }
             break;
@@ -848,7 +832,7 @@ MATCH void func_801F9880(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             Char_RebuildPartyStats();
             g_ScriptVars[0]      = 0x51;

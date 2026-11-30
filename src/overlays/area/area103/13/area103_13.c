@@ -11,8 +11,8 @@ MATCH void func_801F2C48(void) {
     SELF(Actor)->timer  = 128;
     SELF(Actor)->unk_0A = 0;
     SELF(Actor)->header.mode++;
-    SND_SEPlay(512);
-    SND_SEPlay(522);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
 }
 
 /* func_801F2CB0 */

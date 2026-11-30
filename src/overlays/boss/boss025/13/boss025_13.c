@@ -380,7 +380,7 @@ MATCH void func_800C2680(void) {
     u8   i;
 
     BATTLE_RAISE_STATE(BATTLE_STATE_WINDOW_BUSY);
-    UI_ModeSet(4);
+    UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
     g_PartySize = D_801FE4E4;
     for (i = 0; i < g_PartySize; i++) {
         g_PartyBattleOrder[i] = D_801FE4EC[i];

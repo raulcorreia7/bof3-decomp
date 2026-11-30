@@ -1,15 +1,7 @@
 /* plp278: spawned actor turn. */
 #include "plp278_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/plchar/shared/PlChar_RunStepScriptNinaAdult.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801CFA64 */
 MATCH void PlChar_RunSpawnedActorTurnMode(void) {

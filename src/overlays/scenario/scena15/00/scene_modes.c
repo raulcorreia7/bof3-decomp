@@ -4,10 +4,6 @@
 
 #include "shared/Area_DrawScreenTint.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 /* func_801F6F7C */
@@ -1144,10 +1140,6 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FA9DC(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -1228,11 +1220,11 @@ MATCH void func_801FA9DC(void) {
                     SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 2);
                     SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 3);
                     func_8019FA28(0xC1, 0x1A8000, 0x1C0000, 0x84);
-                    g_GameEntryMode = 0xFF;
+                    g_GameEntryMode = GAME_NONE;
                 }
                 SYS_SetFlag(g_SceneEventFlags, 0x8A);
                 D_80143F1D               = 0xFF;
-                g_GamePrevSelection      = 0xFF;
+                g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.flags_01 &= ~1;
@@ -1257,10 +1249,6 @@ MATCH void func_801FA9DC(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FADFC(void) {
     switch (g_ScenarioState.step) {
@@ -1294,10 +1282,6 @@ MATCH void func_801FADFC(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FAFA8(void) {
     u8* vars;
@@ -1398,7 +1382,7 @@ MATCH void func_801FAFA8(void) {
             break;
         case 21:
             if (g_ScriptVars[0] == 3) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 0x16;
             }
             break;
@@ -1416,7 +1400,7 @@ MATCH void func_801FAFA8(void) {
         case 24:
             SYS_SetFlag(g_SceneFlags, 2);
             func_8019FA28(0x58, 0x3E0000, 0x210000, 0x82);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             D_80143F1D           = 0xFF;
             g_GamePrevSelection  = 0x8E;
             g_ScenarioState.step = 0x19;
@@ -1424,7 +1408,7 @@ MATCH void func_801FAFA8(void) {
         case 25:
             if (!WINDOW_EFFECT_BUSY()) {
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaCameraOffsetZ      = 0x5DC;
                 g_AreaCameraRefreshCount = 2;
                 g_ScenarioState.step     = 0x1A;
@@ -1497,7 +1481,7 @@ MATCH void func_801FAFA8(void) {
         case 51:
             if (g_ScriptVars[0] == 1) {
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 0x34;
             }
             break;

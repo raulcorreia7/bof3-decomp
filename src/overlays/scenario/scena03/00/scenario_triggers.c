@@ -28,9 +28,9 @@ MATCH void func_801FB268(void) {
             }
             break;
         case 2:
-            Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x68000, 0x230000, FACING_UP);
-            g_GameRequestType    = 0xFF;
-            g_GameEntryMode      = 0xFF;
+            Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x68000, 0x230000, 1);
+            g_GameRequestType    = GAME_NONE;
+            g_GameEntryMode      = GAME_NONE;
             g_ScenarioState.step = 3;
             break;
         case 3:
@@ -135,10 +135,6 @@ MATCH void func_801FB268(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FB8A4(void) {
     u8 slot;
 
@@ -211,7 +207,7 @@ MATCH void func_801FB8A4(void) {
             break;
         case 7:
             if (g_ScenarioState.timer_06 == 0x20) {
-                SND_SEPlay(0x201);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 g_ScenarioState.step = 8;
                 break;
             }
@@ -236,7 +232,7 @@ MATCH void func_801FB8A4(void) {
             break;
         case 9:
             if (g_ScenarioState.timer_06 == 0x50) {
-                SND_SEPlay(0x201);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 g_ScenarioState.step = 10;
                 break;
             }
@@ -249,7 +245,7 @@ MATCH void func_801FB8A4(void) {
             break;
         case 10:
             if (g_ScenarioState.timer_06 == 0x90) {
-                SND_SEPlay(0x204);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
                 g_ScenarioState.step        = 11;
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
@@ -269,8 +265,8 @@ MATCH void func_801FB8A4(void) {
         case 11:
             if (g_ScenarioState.timer_06 == 0xA0) {
                 g_ScenarioState.step = 12;
-                SND_SEPlay(0x201);
-                SND_SEPlay(0x205);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
                 break;
             }
             if (g_ScenarioState.timer_06 & 1) {
@@ -282,8 +278,8 @@ MATCH void func_801FB8A4(void) {
             break;
         case 12:
             if (g_ScenarioState.timer_06 == 0x110) {
-                SND_SEPlay(0x202);
-                SND_SEPlay(0x206);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
                 g_ScenarioState.step = 13;
                 break;
             }
@@ -345,7 +341,7 @@ MATCH void func_801FB8A4(void) {
                 g_ScenarioState.timer_06--;
             } else {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScriptVars[0]++;
                 SND_BGMPlay(0x49, 100, 8);
                 g_ScenarioState.step = 19;
@@ -379,10 +375,6 @@ MATCH void func_801FB8A4(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH s32 func_801FC1D0(s32 member_index) {
     s32    actor_index;

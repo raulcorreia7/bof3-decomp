@@ -5,10 +5,6 @@
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F9874 */
 MATCH void Scene_BunyanPlateRun(void) {
     switch (g_ScenarioState.step) {
@@ -29,7 +25,7 @@ MATCH void Scene_BunyanPlateRun(void) {
             break;
         case 2:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                SND_SEPlay(0x103);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                 g_ScenarioState.step = 10;
                 g_GameFlags |= 0x1E;
             }

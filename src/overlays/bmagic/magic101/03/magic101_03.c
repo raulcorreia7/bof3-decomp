@@ -1,8 +1,5 @@
 /* magic101: one source file; the bytes show no boundary inside this image. */
 #include "magic101_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC18 */
 MATCH void BMagic_TyphoonTask(void) {
@@ -48,7 +45,7 @@ MATCH void BMagic_TyphoonStart(void) {
         SELF(PartyMember)->param.tick += 1;
         counter += 1;
     } while (counter < 0x10);
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 MATCH void func_801EEE68(void) {

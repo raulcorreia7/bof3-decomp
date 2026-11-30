@@ -254,7 +254,7 @@ typedef enum PartyDamageColor {
     PARTY_DAMAGE_COLOR_BLUE   = 3,
 } PartyDamageColor;
 
-/* The floor damage kinds: the damage cell type 0x80 + n selects row n of g_PartyFloorDamages and g_PartyFloorDamageColors.
+/* The floor damage types: the damage cell type 0x80 + n selects row n of g_PartyFloorDamages and g_PartyFloorDamageColors.
  * The magnitude words order the rows by the size of the HP or AP loss. */
 typedef enum PartyFloorDamage {
     PARTY_FLOOR_DAMAGE_HP_LIGHT,

@@ -9,9 +9,9 @@ MATCH void Menu_IdleStep(void) {
 MATCH void Menu_MessagePanel(void) {
     g_ShopMessageStepRoutines[g_UIPanelCurrent->state]();
     Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
-    if ((s16)g_UIPanelCurrent->u.message.id != 0) {
-        WinDrawCueText((g_UIPanelCurrent->pos.vx + 7), (g_UIPanelCurrent->pos.vy + 3), (u16)(s16)g_UIPanelCurrent->u.message.id);
-        if ((s16)g_UIPanelCurrent->u.message.id == 0x36 || (u16)((s16)g_UIPanelCurrent->u.message.id - 0x49) < 2 || (s16)g_UIPanelCurrent->u.message.id == 0x52) {
+    if (g_UIPanelCurrent->u.message.id != 0) {
+        WinDrawCueText((g_UIPanelCurrent->pos.vx + 7), (g_UIPanelCurrent->pos.vy + 3), (u16)g_UIPanelCurrent->u.message.id);
+        if (g_UIPanelCurrent->u.message.id == 0x36 || (u16)(g_UIPanelCurrent->u.message.id - 0x49) < 2 || g_UIPanelCurrent->u.message.id == 0x52) {
             WinDrawCueText((g_UIPanelCurrent->pos.vx + 7), (g_UIPanelCurrent->pos.vy + 3), 0xF);
         }
     }

@@ -4,10 +4,6 @@
 #include "menu/gameui.h"
 #include "menu/message_ids.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F97C0 */
 MATCH void Scene_BeydTrainingRun(void) {
@@ -24,8 +20,8 @@ MATCH void Scene_BeydTrainingRun(void) {
                 g_ScriptVars[2]      = 1;
                 g_ScenarioState.step = 2;
                 g_ScenarioState.flags_01 |= 1;
-                Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(14), TO_COORD(60), AREA_ENTRY_MAP_LOADING);
-                g_GamePrevSelection = 0xFF;
+                Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(14), TO_COORD(60), 0x80);
+                g_GamePrevSelection = GAME_NONE;
             }
             break;
         case 2:

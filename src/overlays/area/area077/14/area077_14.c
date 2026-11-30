@@ -93,7 +93,7 @@ MATCH void Area_LighthouseTraceAim(void) {
         }
         Area_LighthouseTraceShift(130, 10, SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->unk_32, COORD_INT(SELF(Actor)->pos.x));
         if ((s16)SELF(Actor)->screen_x == 2) {
-            SND_SEPlay(0x205);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
         }
         i++;
     } while (i < 2);
@@ -476,7 +476,7 @@ MATCH void func_801F4078(void) {
 /* func_801F40D4 */
 MATCH void Area_LighthouseCrackle(void) {
     if (SELF(Actor)->vel.x % 30 == 0) {
-        SND_SEPlay(0x20B);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 11));
     }
     if (SELF(Actor)->vel.x % 30 < 15) {
         Area_LighthouseDrawSpark();

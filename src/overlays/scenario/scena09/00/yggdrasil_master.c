@@ -2,10 +2,6 @@
 #include "scena09_00.h"
 #include "menu/gameui.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F8504 */
 MATCH void Scene_YggdrasilMasterPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -79,10 +75,6 @@ MATCH void Scene_YggdrasilMasterPart1Run(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F8770 */
 MATCH void Scene_YggdrasilMasterPart2Run(void) {
     switch (g_ScenarioState.step) {
@@ -96,7 +88,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             break;
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                UI_ModeSet(5);
+                UI_ModeSet(UI_MODE_SLOW_FADE_IN);
                 g_AreaDrawFlags      = 0x1F;
                 g_ScenarioState.step = 2;
             }
@@ -156,7 +148,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             break;
         case 8:
             if (g_ScriptVars[0] == 0x16) {
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 9;
             }
             break;
@@ -197,10 +189,6 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F8D30 */
 MATCH void Scene_YggdrasilMasterPart3Run(void) {
@@ -358,10 +346,6 @@ MATCH void Scene_YggdrasilMasterPart3Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F9354 */
 MATCH void Scene_YggdrasilMasterPart4Run(void) {

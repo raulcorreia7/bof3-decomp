@@ -1,8 +1,5 @@
 /* magic015: one source file; the bytes show no boundary inside this image. */
 #include "magic015_00.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EECA0 */
 MATCH void BMagic_ChargeUpdate(void) {

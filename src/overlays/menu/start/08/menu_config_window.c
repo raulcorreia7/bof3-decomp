@@ -1,8 +1,5 @@
 /* The config window: frame, option rows, labels, the button rows and their captions. */
 #include "start_08.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 #include "sys/actor.h"
 
 /* The config rows' option labels, then the button-row table and the six caption rows (a length byte, then the text). */

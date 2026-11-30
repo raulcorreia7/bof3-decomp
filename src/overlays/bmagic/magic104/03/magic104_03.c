@@ -1,8 +1,5 @@
 /* magic104: one source file; the bytes show no boundary inside this image. */
 #include "magic104_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/bmagic/shared/func_801EEC14.h"
 
@@ -40,7 +37,7 @@ MATCH void BMagic_SiroccoStart(void) {
         g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->unk_0C;
         g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->unk_10;
         g_BattleEffects[slot].pos.z.fixed = SELF(PartyMember)->pos.z.fixed;
-        SND_SEQueueSelection(0x102);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
 }
 

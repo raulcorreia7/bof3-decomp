@@ -1,8 +1,5 @@
 /* The start menu panels: character, zenny, play time, icons, title, stats, equipment and message. */
 #include "start_08.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801E8D14 */
 MATCH void Menu_RunStartPanel(void) {
@@ -215,7 +212,7 @@ MATCH void Menu_TitlePanel(void) {
 
     g_MenuStartTitleStepRoutines[g_UIPanelCurrent->state]();
     Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_SHORT_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
-    resource = UI_MessageGetText(g_UIPanelCurrent->u.message.id);
+    resource = UI_MessageGetText((u16)g_UIPanelCurrent->u.message.id);
     label_dx = (Game_ReadCommand(resource) & BYTE_MASK) * 4 - 0x25;
     panel_x  = (s16)(g_UIPanelCurrent->pos.vx - label_dx);
     UI_TextDraw(panel_x, g_UIPanelCurrent->pos.vy + 3, 0, Game_ReadCommand(resource) & BYTE_MASK, resource);
@@ -374,7 +371,7 @@ MATCH void UI_PanelSlideRight_801E9BAC(void) {
 /* File-local declarations. */
 
 #define ICON_TASK   ((MenuPanelTask*)g_UIPanelCurrent)
-#define ICON_CURSOR (*(s16*)&ICON_TASK->u.message.id)
+#define ICON_CURSOR (ICON_TASK->u.message.id)
 
 MATCH void Menu_MessagePanel(void) {
     g_MenuStartMessageStepRoutines[ICON_TASK->state]();

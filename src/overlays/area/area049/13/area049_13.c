@@ -3,10 +3,6 @@
 
 #include "overlays/area/shared/AreaSprite.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_8011700C(void) {
     /* Retail reads the handler record from the entry $v0; the uninitialised local reads it. */
     u8* entity;
@@ -343,7 +339,7 @@ MATCH void func_80117C58(void) {
     u32 slot;
 
     if (SYS_TestFlag(D_80144ED0, D_801181D0[COORD_INT(SELF(Actor)->pos.x)]) != 0) {
-        SND_SEPlay(0x20A);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
         slot = Actor_FindFreeSpawned() & BYTE_MASK;
         if (slot != GAME_NONE) {
             g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;

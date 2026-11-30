@@ -1,8 +1,5 @@
 /* The ability command: choosing the ability and its target. */
 #include "battle_15.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_80096F00 */
 MATCH void Battle_RunAbilityCommand(void) {

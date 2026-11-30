@@ -176,7 +176,7 @@ MATCH void func_801F3200(void) {
         return;
     }
 
-    SND_SEPlay(0x208);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
     if ((D_80144EA1 & 0x7F) != 0x7F) {
         return;
     }

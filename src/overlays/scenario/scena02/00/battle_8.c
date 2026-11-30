@@ -4,10 +4,6 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F8740 */
 MATCH void Scene_Battle8Part1Run(void) {
@@ -131,10 +127,6 @@ MATCH void Scene_Battle8Part1Run(void) {
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F8C78 */
 MATCH void Scene_Battle8Part2Run(void) {
     u8  slot;
@@ -227,10 +219,6 @@ MATCH void Scene_Battle8Part2Run(void) {
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F9134 */
 MATCH void Scene_Battle8Part3Run(void) {

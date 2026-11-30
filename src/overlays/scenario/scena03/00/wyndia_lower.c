@@ -2,10 +2,6 @@
 #include "scena03_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FA0A4 */
 MATCH void Scene_WyndiaLowerRun(void) {
     u16 timer;
@@ -18,7 +14,7 @@ MATCH void Scene_WyndiaLowerRun(void) {
 
         case 1:
             if (g_ScriptVars[0] == 4) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.timer_06 = 60;
                 g_ScenarioState.step     = 2;
             }
@@ -35,8 +31,8 @@ MATCH void Scene_WyndiaLowerRun(void) {
 
         case 3:
             if (g_GameStateIndex != 2) {
-                Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD(45), TO_COORD(40), AREA_ENTRY_MAP_LOADING | FACING_UP);
-                g_GameEntryMode      = 0xFF;
+                Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD(45), TO_COORD(40), 0x81);
+                g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 4;
             }
             break;

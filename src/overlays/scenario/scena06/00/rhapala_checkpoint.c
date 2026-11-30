@@ -2,10 +2,6 @@
 #include "scena06_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FC498 */
 MATCH void Scene_RhapalaCheckpointPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -34,7 +30,7 @@ MATCH void Scene_RhapalaCheckpointPart1Run(void) {
                 g_TextVariables[0][ITEM_NAME_LENGTH] = 0;
                 MESSAGE_START_WAIT(MSG_SCENA06_148);
                 SYS_SetFlag(g_SceneFlags, 0x22);
-                SND_SEPlay(0x106);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 g_ScenarioState.step = 0x15;
             }
             break;
@@ -64,7 +60,7 @@ MATCH void Scene_RhapalaCheckpointPart1Run(void) {
                 g_TextVariables[1][ITEM_NAME_LENGTH] = 0;
                 MESSAGE_START_WAIT(MSG_SCENA06_149);
                 SYS_SetFlag(g_SceneFlags, 0x23);
-                SND_SEPlay(0x106);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 g_ScenarioState.step = 0x15;
             }
             break;
@@ -86,10 +82,6 @@ MATCH void Scene_RhapalaCheckpointPart1Run(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FC718 */
 MATCH void Scene_RhapalaCheckpointPart2Run(void) {
     u8 slot;
@@ -100,7 +92,7 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
             Game_RequestAreaChange(AREA_ID_RHAPALA_CHECKPOINT, 0xF8000, 0x2B0000, AREA_ENTRY_MAP_LOADING);
             break;
         case 1:
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags      = 0x1F;
             g_ScenarioState.step = 2;
             break;
@@ -178,10 +170,6 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
 MATCH void func_801FCB80(s32 variant) {

@@ -1,10 +1,6 @@
 /* scena13: scenario triggers. */
 #include "scena13_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FA844(void) {
     u8 slot;
 
@@ -13,7 +9,7 @@ MATCH void func_801FA844(void) {
             if (g_ScriptVars[0] != 0xB) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             SND_SeqStop(0, 0);
             g_ScenarioState.step = 1;
             break;
@@ -39,7 +35,7 @@ MATCH void func_801FA844(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            UI_ModeSet(7);
+            UI_ModeSet(UI_MODE_LAYER_FADE_IN);
             g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_AreaCameraAngle.vx = -0x386;
             g_AreaCameraAngle.vz = 0x3B8;
@@ -97,7 +93,7 @@ MATCH void func_801FA844(void) {
             }
             g_ScenarioState.timer_06 = 0x96;
             g_ScenarioState.step     = 9;
-            UI_ModeSet(6);
+            UI_ModeSet(UI_MODE_LAYER_FADE_OUT);
             break;
         case 9:
             func_801FAFA0(9, 5);
@@ -107,7 +103,7 @@ MATCH void func_801FA844(void) {
                 g_AreaCameraAngle.vx = -0x2AA;
                 g_AreaCameraAngle.vz = ANGLE_45;
                 g_ScriptVars[0]++;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 0xA;
             }
@@ -207,10 +203,6 @@ MATCH void func_801FA844(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Draws the area message and fades the palette in over its first 0x20 frames and out over its last 0x20. */
 MATCH void func_801FAFA0(s32 message, u8 frames) {
     u16  elapsed;
@@ -254,10 +246,6 @@ MATCH void Scene_RestorePalette(void) {
     } while (i < 16);
     g_GfxPalettePending = (g_GfxPalettePending + 1u);
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FB1B4(void) {
     u8* progress;
@@ -316,10 +304,6 @@ MATCH void func_801FB1B4(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 

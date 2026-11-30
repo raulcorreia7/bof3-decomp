@@ -1,8 +1,5 @@
 /* magic063: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic063_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC18 */
 MATCH void BMagic_SuddenDeathTask(void) {
@@ -157,8 +154,8 @@ MATCH void func_801EF1C8(void) {
         }
         i++;
     } while (i < 0x5C);
-    SND_SEQueueSelection(0x101);
-    SND_SEQueueSelection(0x102);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
     SELF(PartyMember)->header.step++;
 }
 
