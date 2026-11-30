@@ -3,24 +3,24 @@
 static u8 s_gap_800B43B8[28] = {
     0xB0, 0x6A, 0x09, 0x80, 0xE8, 0x6A, 0x09, 0x80, 0x24, 0x6B, 0x09, 0x80, 0x7C, 0x6B, 0x09, 0x80, 0xC8, 0x6C, 0x09, 0x80, 0x14, 0x6E, 0x09, 0x80, 0x90, 0x6E, 0x09, 0x80,
 };
-Callback g_BattleAbilityCommandStepRoutines[17] = {
+Callback g_BattleAbilityCommandStepHandlers[17] = {
     Battle_RunAbilityCommandMode,    Battle_ChooseAbility,       Battle_ResetAbilitySelection, Battle_RouteAbilityTarget,   Battle_RunAbilityCommandSubstate,
     Battle_RunExamineCommandMode,    Battle_AddMessageAndStep,   Battle_SetCommandType,        Battle_SetCommandId,         Battle_SelectAbilityEnemyTarget,
     Battle_SelectAbilityPartyTarget, Battle_ResetSelectionLatch, Battle_SetPhaseStep,          Battle_SetAbilityTargetSide, Battle_ToggleAbilityTargetSide,
     Battle_ResetSelectionLatch,      Battle_SetPhaseStep};
-Callback  g_BattleExamineStepRoutines[4]        = {Battle_StartExamineTarget, Battle_SelectExamineEnemyTarget, Battle_ConfirmExamine, Battle_CancelExamine};
-Callback  g_BattleItemCommandStepRoutines[12]   = {Battle_RunItemCommandMode,         Battle_SelectItem,         Battle_ResetItemSelection, Battle_RouteItemTarget,  Battle_RunItemTargetMode,
+Callback  g_BattleExamineStepHandlers[4]        = {Battle_StartExamineTarget, Battle_SelectExamineEnemyTarget, Battle_ConfirmExamine, Battle_CancelExamine};
+Callback  g_BattleItemCommandStepHandlers[12]   = {Battle_RunItemCommandMode,         Battle_SelectItem,         Battle_ResetItemSelection, Battle_RouteItemTarget,  Battle_RunItemTargetMode,
                                                    Battle_RunItemTargetSideMode,      Battle_RunEquipChoiceMode, Battle_RouteEquipItem,     Battle_RunEquipItemMode, func_8009A590,
                                                    Battle_AddMessageAndStep_800983C4, Battle_StartItemCommand};
-Callback  g_BattleItemTargetModeRoutines[5]     = {Battle_StartItemTarget, Battle_SelectItemEnemyTarget, Battle_SelectItemPartyTarget, Battle_ConfirmItem, Battle_CancelItem};
-Callback  g_BattleItemTargetSideModeRoutines[4] = {Battle_SetItemTargetSide, Battle_ToggleItemTargetSide, Battle_ConfirmItem, Battle_CancelItem};
-Callback  g_BattleEquipChoiceModeRoutines[4]    = {Battle_ChooseEquipAction, Battle_SelectEquipSlot, Battle_SelectEquipChoice, Battle_SelectEquipItem};
-Callback  g_BattleEquipItemModeRoutines[5]      = {Battle_SetEquipTarget, func_8009A0A4, func_8009A254, Battle_ConfirmEquipItem, Battle_CancelEquipItem};
+Callback  g_BattleItemTargetModeHandlers[5]     = {Battle_StartItemTarget, Battle_SelectItemEnemyTarget, Battle_SelectItemPartyTarget, Battle_ConfirmItem, Battle_CancelItem};
+Callback  g_BattleItemTargetSideModeHandlers[4] = {Battle_SetItemTargetSide, Battle_ToggleItemTargetSide, Battle_ConfirmItem, Battle_CancelItem};
+Callback  g_BattleEquipChoiceModeHandlers[4]    = {Battle_ChooseEquipAction, Battle_SelectEquipSlot, Battle_SelectEquipChoice, Battle_SelectEquipItem};
+Callback  g_BattleEquipItemModeHandlers[5]      = {Battle_SetEquipTarget, func_8009A0A4, func_8009A254, Battle_ConfirmEquipItem, Battle_CancelEquipItem};
 static u8 s_gap_800B44A0[32]                    = {
     0xCC, 0xA5, 0x09, 0x80, 0x64, 0xA6, 0x09, 0x80, 0x68, 0xA4, 0x09, 0x80, 0x18, 0xA5, 0x09, 0x80, 0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00, 0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00,
 };
 BattleScrollDelta g_BattleScrollDeltas[4]              = {{-4, 0}, {0, -4}, {4, 0}, {0, 4}};
-Callback          g_BattleEscapeCommandStepRoutines[3] = {Battle_TryEscape, func_8009B44C, func_8009B964};
+Callback          g_BattleEscapeCommandStepHandlers[3] = {Battle_TryEscape, func_8009B44C, func_8009B964};
 Callback          D_800B44D4[4]                        = {Battle_StartEscapeScroll, Battle_ScrollEscapeOut, Battle_ScrollEscapeBack, Battle_FailEscape};
 static u8         s_gap_800B44E4[252]                  = {
     0x88, 0xB4, 0x09, 0x80, 0xA0, 0xB9, 0x09, 0x80, 0x7C, 0xBA, 0x09, 0x80, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x00, 0x00, 0x00, 0x01, 0x26, 0x67, 0x02, 0x27, 0x28, 0x1F, 0x1E, 0x12, 0x00, 0x1F,
@@ -202,13 +202,13 @@ s16 D_800B498C[400] = {
     0x0209, 0x0209, 0x0209, 0x0209, 0x0209, 0x020A, 0x0209, 0x0244, 0x0244, 0x0244, 0x0245, 0x0245, 0x0000, 0x0246, 0x0246, 0x0247, 0x0246, 0x0247, 0x0247, 0x0000, 0x020B, 0x020B, 0x020B, 0x020B,
     0x020B, 0x020C, 0x020B, 0x024C, 0x024C, 0x024C, 0x024D, 0x024D, 0x0000, 0x024E, 0x024E, 0x024F, 0x024E, 0x024F, 0x024F, 0x0000, 0x0505, 0x0505, 0x0805, 0x0808, 0x0810, 0x0308, 0x0803, 0x0108,
     0x2810, 0x0000, 0x6D67, 0x6F6E, 0x6564, 0x6466, 0x6764, 0x686C, 0x6A69, 0x6C6B, 0x6C6C, 0x6C6C, 0x6C6C, 0x6C6C, 0x006C, 0x0000};
-Callback  g_BattleGeneStepRoutines[7]          = {Battle_RunGeneLoad, Battle_OpenMenu, Battle_RunGeneChoice, Battle_RunGeneLeftList, Battle_RunGeneGrid, Battle_RunGeneRightList, Battle_RunGeneStep6};
-Callback  g_BattleGeneLoadStepRoutines[2]      = {Battle_LoadDraArchive, Battle_EndDraLoad};
-Callback  g_BattleGeneChoiceStepRoutines[5]    = {Battle_GeneChoicePick, Battle_GeneChoiceEnter, Battle_GeneChoiceClose, Battle_LoadRe2Archive, Battle_EndRe2Load};
-Callback  g_BattleGeneLeftListStepRoutines[7]  = {Battle_GeneLeftListBegin,  Battle_GeneLeftListOpen,  Battle_GeneLeftListPick, Battle_GeneLeftListOpenConfirm,
+Callback  g_BattleGeneStepHandlers[7]          = {Battle_RunGeneLoad, Battle_OpenMenu, Battle_RunGeneChoice, Battle_RunGeneLeftList, Battle_RunGeneGrid, Battle_RunGeneRightList, Battle_RunGeneStep6};
+Callback  g_BattleGeneLoadStepHandlers[2]      = {Battle_LoadDraArchive, Battle_EndDraLoad};
+Callback  g_BattleGeneChoiceStepHandlers[5]    = {Battle_GeneChoicePick, Battle_GeneChoiceEnter, Battle_GeneChoiceClose, Battle_LoadRe2Archive, Battle_EndRe2Load};
+Callback  g_BattleGeneLeftListStepHandlers[7]  = {Battle_GeneLeftListBegin,  Battle_GeneLeftListOpen,  Battle_GeneLeftListPick, Battle_GeneLeftListOpenConfirm,
                                                   Battle_GeneLeftListReturn, Battle_GeneLeftListApply, Battle_GeneLeftListQuit};
-Callback  g_BattleGeneGridStepRoutines[5]      = {Battle_GeneGridBegin, Battle_GeneGridPick, Battle_StartAbilityPose, Battle_GeneGridQuit, Battle_GeneGridEnd};
-Callback  g_BattleGeneRightListStepRoutines[7] = {Battle_GeneRightListBegin,  Battle_GeneRightListOpen,  Battle_GeneRightListPick, Battle_GeneRightListOpenConfirm,
+Callback  g_BattleGeneGridStepHandlers[5]      = {Battle_GeneGridBegin, Battle_GeneGridPick, Battle_StartAbilityPose, Battle_GeneGridQuit, Battle_GeneGridEnd};
+Callback  g_BattleGeneRightListStepHandlers[7] = {Battle_GeneRightListBegin,  Battle_GeneRightListOpen,  Battle_GeneRightListPick, Battle_GeneRightListOpenConfirm,
                                                   Battle_GeneRightListReturn, Battle_GeneRightListApply, Battle_GeneRightListQuit};
 static u8 s_gap_800B4D30[76]                   = {
     0x2C, 0x60, 0x0A, 0x80, 0xA8, 0x60, 0x0A, 0x80, 0xDC, 0x60, 0x0A, 0x80, 0x2C, 0x63, 0x0A, 0x80, 0x88, 0x64, 0x0A, 0x80, 0xBC, 0x65, 0x0A, 0x80, 0x70, 0x68,
@@ -321,7 +321,7 @@ u8        D_800B5008[21][8]                 = {{0x83, 0x15, 0x36, 0x00, 0x00, 0x
                                                {0x65, 0x62, 0x5D, 0x60, 0x68, 0x63, 0xE1, 0x00}, {0x30, 0x33, 0x79, 0xDC, 0x00, 0x00, 0x00, 0x00}, {0x30, 0x33, 0x79, 0xDD, 0x00, 0x00, 0x00, 0x00},
                                                {0x7A, 0x85, 0x5D, 0x00, 0x00, 0x00, 0x00, 0x00}, {0x7A, 0x85, 0x5D, 0x00, 0x00, 0x00, 0x00, 0x00}, {0xAB, 0x79, 0xDF, 0x00, 0x00, 0x00, 0x00, 0x00},
                                                {0xAB, 0x79, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00}, {0x54, 0x52, 0x55, 0x48, 0x73, 0xDE, 0x00, 0x00}, {0x54, 0x52, 0x55, 0x48, 0x73, 0x49, 0x6E, 0xDE}};
-Callback  g_BattleJumpAttackStepRoutines[7] = {Battle_JumpAttackTakeOff,     Battle_JumpAttackWaitTakeOff, Battle_JumpAttackAscend, Battle_JumpAttackStrike,
+Callback  g_BattleJumpAttackStepHandlers[7] = {Battle_JumpAttackTakeOff,     Battle_JumpAttackWaitTakeOff, Battle_JumpAttackAscend, Battle_JumpAttackStrike,
                                                Battle_JumpAttackReturnStart, Battle_JumpAttackReturnArc,   Battle_JumpAttackEnd};
 Callback  D_800B50CC[2]                     = {func_800A8CC8, func_800A8D3C};
 static u8 s_gap_800B50D4[52]                = {
@@ -613,10 +613,10 @@ u8        s_BattlePanelValueRun[42]        = {0x00, 0x00, 0x0B, 0x01, 0x00, 0x0C
                                               0x09, 0x00, 0x01, 0x0A, 0x00, 0x01, 0x0B, 0x00, 0x01, 0x0C, 0x00, 0x09, 0x0E, 0x00, 0x0A, 0x0F, 0x00, 0x03, 0x00, 0x00, 0xFF};
 static u8 s_gap_800B6E06_0                 = 0x00;
 static u8 s_gap_800B6E06_1                 = 0x00;
-Callback  g_BattlePanelModeRoutines[6] = {UI_CursorDrawPanel, Battle_DrawInventoryPanel, Battle_RunAbilityListPanel, Battle_RunEquipComparePanel, Battle_RunEquipChoicePanel, Battle_RunUseEquipPanel};
-Callback  g_BattleInventoryPanelStepRoutines[5]    = {Battle_DoNothing_800B20CC, Battle_PanelSlideLeft, Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle, Battle_PanelSlideOutOption};
-Callback  g_BattleAbilityListPanelStepRoutines[3]  = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutOption_800B22AC, Battle_AbilityListPanelSlideIn};
-Callback  g_BattleEquipComparePanelStepRoutines[4] = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutMenu, Menu_SetPosX_800B23F8, Battle_EquipComparePanelSlideIn};
+Callback  g_BattlePanelModeHandlers[6] = {UI_CursorDrawPanel, Battle_DrawInventoryPanel, Battle_RunAbilityListPanel, Battle_RunEquipComparePanel, Battle_RunEquipChoicePanel, Battle_RunUseEquipPanel};
+Callback  g_BattleInventoryPanelStepHandlers[5]    = {Battle_DoNothing_800B20CC, Battle_PanelSlideLeft, Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle, Battle_PanelSlideOutOption};
+Callback  g_BattleAbilityListPanelStepHandlers[3]  = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutOption_800B22AC, Battle_AbilityListPanelSlideIn};
+Callback  g_BattleEquipComparePanelStepHandlers[4] = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutMenu, Menu_SetPosX_800B23F8, Battle_EquipComparePanelSlideIn};
 static u8 s_gap_800B6E50[0x88]                     = {
     0xCC, 0x20, 0x0B, 0x80, 0xCC, 0x24, 0x0B, 0x80, 0x0C, 0x25, 0x0B, 0x80, 0x4C, 0x25, 0x0B, 0x80, 0x49, 0x54, 0x45, 0x4D, 0x00, 0x00, 0x00, 0x00, 0x57, 0x45, 0x41, 0x50,
     0x4F, 0x4E, 0x00, 0x00, 0x41, 0x52, 0x4D, 0x4F, 0x52, 0x00, 0x00, 0x00, 0x4F, 0x50, 0x54, 0x49, 0x4F, 0x4E, 0x00, 0x00, 0x56, 0x49, 0x54, 0x41, 0x4C, 0x00, 0x00, 0x00,

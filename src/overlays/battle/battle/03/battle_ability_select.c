@@ -199,7 +199,7 @@ MATCH void Battle_TurnAbilityStart(void) {
 
 /* func_801D3A28 */
 MATCH void Battle_RunTurnActionItem(void) {
-    g_BattleTurnItemStepRoutines[g_Battle.ui_step]();
+    g_BattleTurnItemStepHandlers[g_Battle.ui_step]();
 }
 
 /* arms the queued selection from the pending slot: when already resolved it seeds the active battler's work
@@ -252,7 +252,7 @@ MATCH void Battle_TurnItemStart(void) {
 
 /* func_801D3C88 */
 MATCH void Battle_RunTurnEffect(void) {
-    g_BattleTurnEffectStepRoutines[g_Battle.phase.sub_step]();
+    g_BattleTurnEffectStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* resets the action step of every queued battler and every overlay

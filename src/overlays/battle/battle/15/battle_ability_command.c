@@ -3,12 +3,12 @@
 
 /* func_80096F00 */
 MATCH void Battle_RunAbilityCommand(void) {
-    g_BattleAbilityCommandStepRoutines[g_Battle.ui_step]();
+    g_BattleAbilityCommandStepHandlers[g_Battle.ui_step]();
 }
 
 /* func_80096F3C */
 MATCH void Battle_RunAbilityCommandMode(void) {
-    g_BattleAbilityCommandStepRoutines[g_Battle.ui_mode + 6u]();
+    g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode + 6u]();
 }
 
 /* func_80096F78 */
@@ -244,7 +244,7 @@ MATCH void Battle_RunAbilityCommandSubstate(void) {
 
     substate_base = (u8*)(u8*)(PARTY_STATE_PTR);
     substate      = substate_base[0x62E4];
-    g_BattleAbilityCommandStepRoutines[substate + 8u]();
+    g_BattleAbilityCommandStepHandlers[substate + 8u]();
 }
 
 /* func_80097778 */
@@ -379,7 +379,7 @@ MATCH void Battle_SetPhaseStep(void) {
 
 /* func_80097D1C */
 MATCH void Battle_RunExamineCommandMode(void) {
-    g_BattleExamineStepRoutines[g_Battle.ui_mode - 4]();
+    g_BattleExamineStepHandlers[g_Battle.ui_mode - 4]();
 }
 
 /* func_80097D58 */

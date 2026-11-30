@@ -18,6 +18,6 @@ segments:
     vram: 0x801EF5F8
     align: 4
     subsegments:
-      - [0x9F8, bin, g_BattleGameOverStepRoutines]
+      - [0x9F8, bin, g_BattleGameOverStepHandlers]
       - [0xA0C, bin, g_BattleGameOverPartyPositions]
   - [0xA54]

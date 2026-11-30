@@ -56,7 +56,7 @@ MATCH void Battle_EffectWaitPending(void) {
 
 /* func_800A8540 */
 MATCH void Battle_UpdateJumpAttack(void) {
-    g_BattleJumpAttackStepRoutines[SELF(PartyMember)->header.mode]();
+    g_BattleJumpAttackStepHandlers[SELF(PartyMember)->header.mode]();
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
@@ -247,7 +247,7 @@ MATCH void func_800A8D3C(void) {
 
 /* func_800A8D80 */
 MATCH void Battle_UpdateAfterimage(void) {
-    g_BattleUpdateAfterimageRoutines[SELF(PartyMember)->header.mode]();
+    g_BattleUpdateAfterimageHandlers[SELF(PartyMember)->header.mode]();
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
