@@ -358,6 +358,7 @@ g_MenuFormationStepHandlers = { addr = 0x801EC530, source = "3 handlers of sub-s
 g_MenuPartyChangeHandlers = { addr = 0x801EC53C, source = "table Menu_RunPartyChange dispatches by its mode, step or sub-step index" }
 g_MenuStartStep8Handlers = { addr = 0x801EC578, source = "table Menu_StartStep8 dispatches by its mode, step or sub-step index" }
 g_MenuConfigScreenStepHandlers = { addr = 0x801EC58C, source = "table Menu_RunConfig dispatches by its mode, step or sub-step index" }
+g_MenuCharacterFrameSprites = { addr = 0x801EC598, source = "Sprite run of the character panel frame, drawn by Menu_DrawCharacterWindow with the experience line." }
 g_MenuStatFrameLeft = { addr = 0x801EC628, source = "Sprite run of the left end of the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameMiddle = { addr = 0x801EC654, source = "Sprite run repeated 16 times along the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameRight = { addr = 0x801EC660, source = "Sprite run of the right end of the stat panel border, drawn by Menu_DrawStatPanel." }
@@ -436,6 +437,9 @@ g_MenuStartAbilitiesStepHandlers = { addr = 0x801ED5A0, source = "the state hand
 g_MenuEquipChoiceStepHandlers = { addr = 0x801ED5B4, source = "the state handlers of panel mode 18, indexed by the panel task state" }
 g_MenuPartyListStepHandlers = { addr = 0x801ED5C8, source = "the state handlers of panel mode 19, indexed by the panel task state" }
 g_MenuGeneStepHandlers = { addr = 0x801ED5E4, source = "the state handlers of panel mode 20, indexed by the panel task state" }
+g_MenuGeneBarLeft = { addr = 0x801ED5F0, source = "Sprite run of the left end of the gene panel title bar, drawn by Menu_DrawGenePanel." }
+g_MenuGeneBarRight = { addr = 0x801ED5FC, source = "Sprite run of the right end of the gene panel title bar, drawn by Menu_DrawGenePanel." }
+g_MenuGeneTitle = { addr = 0x801ED608, source = "Text of the gene panel title, drawn by Menu_DrawGenePanel (the three bytes after its terminator are retail padding)." }
 s_PartyCharacterIds = { addr = 0x801ED610, source = "The three party character ids that func_801D177C and func_801D21F4 keep." }
 g_EquipPreview = { addr = 0x801ED63C, source = "Six equipment ids of the character being tried on: func_801D6FBC copies them here and replaces the slot being tried, func_801D6E6C commits them." }
 g_FormationCursorColumn = { addr = 0x801ED668, source = "formation cursor column: 0 is the member column, 1+ the formation cells (Menu_UpdateFormation)" }
