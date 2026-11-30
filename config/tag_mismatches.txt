@@ -1,9 +1,4 @@
 # Functions whose prefix is not a tag of their folder (file, name). check_names.py only lets this shrink.
-src/engine/game/00/func_8019A210.c	WorldMap_StepWalk
-src/engine/game/00/func_8019A258.c	WorldMap_StepEntry
-src/engine/game/00/func_8019A2A0.c	WorldMap_StepFlock
-src/engine/game/00/func_8019A2E8.c	WorldMap_StepScript
-src/engine/game/00/func_8019A370.c	WorldMap_DrawClouds
 src/engine/game/00/game_00.h	AreaAction_Roll
 src/engine/game/00/game_00.h	Game_AddStepByFlag
 src/overlays/area/area033/13/Actor_Fly.c	Actor_Fly
