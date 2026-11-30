@@ -227,7 +227,7 @@ MATCH void func_801F3C24(void) {
             timer--;
             *timer_ptr = timer;
             if (timer == 0) {
-                g_AreaDrawFlags = 31;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 goto cleanup;
             }
             break;

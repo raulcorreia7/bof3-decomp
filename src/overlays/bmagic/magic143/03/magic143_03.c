@@ -25,7 +25,7 @@ MATCH void BMagic_ThunderClapStart(void) {
     g_BattleEffects[slot].pos.y.fixed  = src->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = src->pos.z.fixed;
     SELF(PartyMember)->param.tick      = 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->header.mode += 1;
 }
 

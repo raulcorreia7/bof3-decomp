@@ -34,8 +34,8 @@ MATCH void func_801EEC7C(void) {
     g_BattleEffects[index].header.mode  = 2;
     g_BattleEffects[index].target.party = owner;
     SELF(PartyMember)->param.tick++;
-    SND_SEQueueSelection(0x100);
-    SND_SEQueueSelection(0x101);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 

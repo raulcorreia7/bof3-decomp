@@ -85,8 +85,8 @@ MATCH void BMagic_IceblastRise(void) {
     counter                   = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = counter;
     if ((counter & BYTE_MASK) == 0x40) {
-        SND_SEQueueSelection(0x101);
-        SND_SEQueueSelection(0x102);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
         SELF(PartyMember)->unk_09 = 0x30;
         SELF(PartyMember)->header.mode += 1;
     }

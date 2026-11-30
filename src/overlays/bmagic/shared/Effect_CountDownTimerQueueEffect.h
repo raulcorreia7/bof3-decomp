@@ -6,7 +6,7 @@ MATCH void Effect_CountDownTimerQueueEffect(void) {
     work         = SELF(PartyMember);
     work->unk_09 = work->unk_09 - 1;
     if (work->unk_09 == 0) {
-        SND_SEQueueSelection(0x100);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
     }
 }

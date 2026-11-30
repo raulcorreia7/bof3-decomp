@@ -420,7 +420,7 @@ MATCH void func_801F8DE4(void) {
 /* func_801F8E00 */
 MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER && !SYS_TestFlag(g_SceneFlags, 0x15)) {
-        g_AreaDrawFlags = 0x1F;
+        g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     }
     if (g_GameAreaId == AREA_ID_WYNDIA_UPPER) {
         Area_CellSetCode(0xC, 0x1C, 0);
@@ -452,7 +452,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_AreaCameraAngle.vx = -0x2EC;
             g_AreaCameraAngle.vz = 0x376;
             Area_ScrollStartRoute(2);
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
         }
     }
     if (g_GameAreaId == AREA_ID_GENMEL) {
@@ -482,7 +482,7 @@ MATCH void Scene_ModeEnterArea(void) {
         if (g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x17)) {
             func_801C1E3C(0);
             Scene_SetupParty(4);
-            SND_SEPlay(0x201);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             SYS_SetFlag(g_SceneFlags, 0x17);
         }
     }
@@ -493,7 +493,7 @@ MATCH void Scene_ModeEnterArea(void) {
     }
     if (g_GameAreaId == AREA_ID_MOUNT_BOUMORE_FIRST && !SYS_TestFlag(g_SceneFlags, 0x1B)) {
         if (g_GameCellType == 2) {
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
         }
         if (g_GameCellType == 3) {
             Game_SetScriptActive();
@@ -581,7 +581,7 @@ MATCH void func_801F9338(void) {
                 Char_AbilityAdd(0x97, g_CharSlot[0], 0, 0);
                 SYS_SetFlag(&g_SaveData.found_genes, 0);
                 SYS_SetFlag(g_SceneFlags, 1);
-                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(0x28), TO_COORD(0x35), 0x86);
+                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(0x28), TO_COORD(0x35), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                 g_GamePrevSelection  = 0x2F;
                 g_GameRequestType    = GAME_NONE;
                 g_ScenarioState.step = 5;

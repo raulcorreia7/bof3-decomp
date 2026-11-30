@@ -144,7 +144,7 @@ MATCH void func_801FAB08(void) {
             break;
         case 12:
             if (D_80148660 == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 func_801BFE34(TO_COORD(0x1D), TO_COORD(0x1D), 0x18);
                 SND_BGMPlay(0x45, 100, 8);
                 g_ScenarioState.step = 13;
@@ -198,7 +198,7 @@ MATCH void func_801FAB08(void) {
             }
             break;
         case 18:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 19;
             break;
         case 19:

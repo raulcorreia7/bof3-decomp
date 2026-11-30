@@ -117,7 +117,7 @@ MATCH void BMagic_RottenBreathCloudStart(void) {
     g_BattleEffects[effect_index].header.mode  = 1;
     g_BattleEffects[effect_index].target.party = task;
     SELF(PartyMember)->timer                   = slot;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.step += 1;

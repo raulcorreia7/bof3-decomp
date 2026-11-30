@@ -40,7 +40,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             g_ScenarioState.step = 4;
             SYS_SetFlag(g_SceneFlags, 0x2E);
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-            SND_SEPlay(0x208);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(7), 0x85);
@@ -82,7 +82,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             g_GamePrevSelection = GAME_NONE;
             break;
         case 7:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 8;
             break;
         case 8:
@@ -96,7 +96,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             if (g_ScriptVars[0] != 7) {
                 break;
             }
-            SND_SEPlay(0x209);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
             SND_BGMPlay(0x66, 0x64, 8);
             g_ScenarioState.step = 10;
             break;
@@ -137,18 +137,18 @@ MATCH void Scene_GarrFightPart1Run(void) {
                     g_ScenarioState.step = 15;
                     Scene_RunScenario(1);
                     Scene_RunScenario(2);
-                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), 0x81);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_UP);
                     break;
                 case 2:
                     g_ScenarioState.step = 15;
                     Scene_RunScenario(1);
                     Scene_RunScenario(3);
-                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), 0x80);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), AREA_ENTRY_MAP_LOADING);
                     break;
             }
             break;
         case 15:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 16;
             break;
         case 16:

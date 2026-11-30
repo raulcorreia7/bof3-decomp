@@ -65,9 +65,9 @@ MATCH void BMagic_ThundrStrikeTint(void) {
         Battle_SelectActiveBattlerScript(4, 0);
         g_BattleEffectBattler->header.flags &= ~ACTOR_FLAG_HIDDEN;
         Battle_ApplyDamageFlags(LOBU(g_Battle.target_selector), 0x20);
-        SND_SEQueueSelection(0x100);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         if ((u32)(g_Battle.action_id - 0x85) < 4) {
-            SND_SEQueueSelection(0x101);
+            SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         }
         SELF(PartyMember)->header.mode += 1;
     }
@@ -281,7 +281,7 @@ MATCH void func_801EFD84(void) {
         count -= 1;
         SELF(PartyMember)->unk_09 = count;
         if (!(count & BYTE_MASK)) {
-            SND_SEQueueSelection(0x101);
+            SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         }
     }
     if (Script_AnimStepOnce() & BYTE_MASK) {

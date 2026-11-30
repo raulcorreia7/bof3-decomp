@@ -70,9 +70,11 @@ static inline void Area_SpawnActorAtFocus(void) {
     }
 }
 
-void func_801F4E64(s32* center, s32 radius);
+/* func_801F4E64 */
+void Area_ZubloRingDraw(s32* center, s32 radius);
 
-void func_801F4F0C(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
+/* func_801F4F0C */
+void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
 
 /* The party position x the area compares its work position against. */
 extern s32   D_80145EC4;
@@ -85,7 +87,8 @@ extern s32   D_80146954;
 
 /* func_801F48B0 */
 void Area_QuadSpriteStart(void);
-void func_801F4B6C(void);
+/* func_801F4B6C */
+void Area_ZubloRingDrawColumn(void);
 
 /* Returns the area task to the first step of mode 1. */
 static inline void Area_EnterMode1(void) {
@@ -111,16 +114,16 @@ static inline void Area_EnterMode1(void) {
     }                                                 \
     work->header.mode = (next_mode)
 
-/* Claims an actor slot of the given kind for party member `member`, at its screen position, and stores the
+/* Claims an actor slot of the given type for party member `member`, at its screen position, and stores the
  * claimed slot in the task's byte 0x0B unless none is free. A statement macro: the member declares u8* work,
  * u8 index, s16 y, s16 x, u8 selection and s32 result. */
-#define AREA_CLAIM_MEMBER_SLOT(member, kind)                         \
+#define AREA_CLAIM_MEMBER_SLOT(member, type)                         \
     *(void**)&g_Self = &g_Game.members[member];                      \
     index            = g_PartyFieldOrder[member];                    \
     y                = g_Game.members[member].screen_y.signed_value; \
     x                = g_Game.members[member].screen_x.signed_value; \
     selection        = D_801F5724[0x144u + index];                   \
-    result           = Actor_ClaimSlot(kind, 0, selection, x, y);    \
+    result           = Actor_ClaimSlot(type, 0, selection, x, y);    \
     if ((u8)result != 0xFF) {                                        \
         work      = SELF(u8);                                        \
         work[0xB] = result;                                          \

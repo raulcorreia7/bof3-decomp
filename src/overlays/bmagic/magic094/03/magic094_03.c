@@ -24,7 +24,7 @@ MATCH void func_801EEC5C(void) {
     g_BattleEffects[effect_slot].pos.z.fixed  = actor->pos.z.fixed;
     SELF(PartyMember)->param.tick             = 0;
     SELF(PartyMember)->header.mode++;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 /* Copies the selected actor's unk_2E and unk_30 - 0x10; at unk_0B 0xFF releases the target and plays. */

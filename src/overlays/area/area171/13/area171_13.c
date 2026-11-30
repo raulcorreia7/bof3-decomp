@@ -417,5 +417,5 @@ MATCH s32 Area_TestCellEventTrigger(void) {
 MATCH void func_801F3F24(void) {
     g_AreaSceneMode = 1;
     Area_CellSetPalette(28, 74);
-    SND_SEPlay(265);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));
 }

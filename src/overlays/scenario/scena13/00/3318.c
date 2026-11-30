@@ -172,7 +172,7 @@ MATCH void func_801F9F18(void) {
             break;
         case 27:
             if (g_SysThreads[2].state == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA13_042, 28);
             }
             break;

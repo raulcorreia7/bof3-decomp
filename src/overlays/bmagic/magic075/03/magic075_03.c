@@ -35,7 +35,7 @@ MATCH void BMagic_PurifyStart(void) {
         dst[i] = src[i];
     }
     g_GfxPalettePending = 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 /* func_801EEDE0 */

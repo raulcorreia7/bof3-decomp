@@ -75,7 +75,7 @@ MATCH void Scene_IngredientHuntRun(void) {
             if (g_GameStateIndex == 2) {
                 break;
             }
-            SND_SEPlay(0x106);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             g_ScenarioState.step = 0x32;
             break;
         case 0x14:
@@ -83,7 +83,7 @@ MATCH void Scene_IngredientHuntRun(void) {
                 g_ScenarioState.step = 0x32;
                 break;
             }
-            SND_SEPlay(0x106);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             UI_MessageStartArea(MSG_SCENA11_000);
             g_GameStateIndex     = 2;
             g_ScenarioState.step = 0x15;

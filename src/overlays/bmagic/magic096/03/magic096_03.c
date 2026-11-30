@@ -30,7 +30,7 @@ MATCH void BMagic_BlizzardStart(void) {
         i++;
     } while (i < AREA_PALETTE_COLORS);
     g_GfxPalettePending = 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 MATCH void func_801EEDD8(void) {

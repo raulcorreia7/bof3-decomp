@@ -16,7 +16,7 @@ static inline void Area_DrawRadialLight(void* position, s32 radius, s32 colors, 
     origin = (s16)radius;
     flags  = colors;
 
-    GFX_AddDitheredDrawMode(2u, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100));
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100));
     Camera_SetMatrix(&camera);
     Camera_ProjectPoint(pos, &screen);
     size.vx = size.vy = origin;

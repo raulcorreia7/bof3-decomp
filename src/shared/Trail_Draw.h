@@ -10,7 +10,7 @@ MATCH void Trail_Draw(Trail* trail) {
     TrailPoint* next;
 
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x3C0, 0) & 0xFFFF, NULL);
-    GFX_AddPrim(1, sizeof(DR_MODE));
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
     GFX_DrawFan(&trail->point[0].screen, trail->point[0].width, (u16)(trail->point[0].angle - 0x400), 0x80);
     colour = 0x80;
     shade  = 0x7C;
@@ -37,7 +37,7 @@ MATCH void Trail_Draw(Trail* trail) {
         prim->g2                       = shade;
         prim->r2                       = shade;
         prim->r3 = prim->g3 = prim->b3 = 0;
-        GFX_AddPrim(1, sizeof(POLY_G4));
+        GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
         prim     = (POLY_G4*)g_GfxPrimCursor;
         *prim    = prim[-1];
         prim->x1 = point[0].screen.vx + FIXED_MUL((u16)point[0].width, rcos((u16)point[0].angle - 0x400));
@@ -46,7 +46,7 @@ MATCH void Trail_Draw(Trail* trail) {
         prim->y3 = next[0].screen.vy + FIXED_MUL((u16)next[0].width, rsin((u16)next[0].angle - 0x400));
         colour -= 4;
         shade -= 4;
-        GFX_AddPrim(1, sizeof(POLY_G4));
+        GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
     }
     GFX_DrawFan(&point->screen, point->width, (u16)(point->angle + 0x400), colour & 0xFF);
 }

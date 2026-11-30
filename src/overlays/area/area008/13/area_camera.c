@@ -83,14 +83,16 @@ MATCH void Area_SubCameraOffsetX20(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
-MATCH void func_801F45E4(void) {
+/* func_801F45E4 */
+MATCH void Area_Actor6StepRight(void) {
     s32* counter;
 
     counter = &g_Actors[6].pos.x.fixed;
     *counter += 0x800;
 }
 
-MATCH void func_801F4600(void) {
+/* func_801F4600 */
+MATCH void Area_Actor6StepLeft(void) {
     s32* counter;
 
     counter = &g_Actors[6].pos.x.fixed;

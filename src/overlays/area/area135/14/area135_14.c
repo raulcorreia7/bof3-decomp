@@ -149,7 +149,7 @@ MATCH void Area_BlackShipMarkersDraw(void) {
     s32 jitter;
 
     tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 0x140, 0);
-    GFX_AddDitheredDrawMode(3, tpage);
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT, tpage);
     Area_BlackShipMarkersPlace(0);
     jitter                        = (g_FrameCount & 0xF) << 20;
     SELF(Actor)->tint.bytes.rgb.r = 0;

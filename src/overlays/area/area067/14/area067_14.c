@@ -7,7 +7,8 @@ MATCH s32 Area_RunMode(void) {
 }
 
 /* Anchor the message banner between the first two actor rows and start message 0x14. */
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_RippleStart(void) {
     AreaRippleQuad* quad;
     s32             pos[3];
     DVECTOR         screen;
@@ -43,7 +44,8 @@ MATCH void func_801F2C48(void) {
 }
 
 /* Raises the ripple's vertical span, grows its radius and counts the step down. */
-MATCH void func_801F2DA0(void) {
+/* func_801F2DA0 */
+MATCH void Area_RippleSpin(void) {
     AreaRippleQuad* quad;
     u8              count;
 
@@ -54,14 +56,15 @@ MATCH void func_801F2DA0(void) {
         quad->radius -= 2;
     }
     quad->height += 0x40;
-    func_801F31C8(quad);
+    Area_RippleDrawRays(quad);
     ACTOR_COUNT_DOWN(SELF(Actor), count, timer);
     if (count == 0) {
         SELF(Actor)->header.mode++;
     }
 }
 
-MATCH void func_801F2E48(void) {
+/* func_801F2E48 */
+MATCH void Area_RipplePause(void) {
     Pos2* vy = (Pos2*)&SELF(Actor)->vel.y;
 
     SELF(Actor)->timer = 90;
@@ -72,7 +75,8 @@ MATCH void func_801F2E48(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
 }
 
-MATCH void func_801F2E98(void) {
+/* func_801F2E98 */
+MATCH void Area_RippleOpen(void) {
     Actor* actor;
     u16*   rect;
     u16    value;
@@ -86,7 +90,7 @@ MATCH void func_801F2E98(void) {
         rect[2] = 0x40;
     }
     rect[3] += 0x40;
-    func_801F358C(rect);
+    Area_RippleDrawRings(rect);
     if (--SELF(Actor)->timer == 0) {
         Area_ClearEffectRows();
         rect[4]            = 0;
@@ -95,7 +99,8 @@ MATCH void func_801F2E98(void) {
     }
 }
 
-MATCH void func_801F2F5C(void) {
+/* func_801F2F5C */
+MATCH void Area_RipplePour(void) {
     AreaRippleQuad* quad;
     s16*            row;
     u8              timer;
@@ -108,14 +113,14 @@ MATCH void func_801F2F5C(void) {
     if (timer == 15) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
     }
-    func_801F358C(quad);
+    Area_RippleDrawRings(quad);
     /* kept: the group header types the family's three-argument form, so this image's no-argument step keeps the cast. */
-    ((void (*)(void))func_801F39D8)();
-    func_801F3AD8(quad);
+    ((void (*)(void))Area_DropsDraw)();
+    Area_RippleDrawCurtain(quad);
     if ((g_FrameCount & 1) != 0) {
         row = Area_FindFreeEffectRow();
         if (row != NULL) {
-            func_801F3D54(row);
+            Area_DropLaunch(row);
         }
     }
     if ((s16)quad->angle >= 0x101) {
@@ -124,12 +129,13 @@ MATCH void func_801F2F5C(void) {
     }
 }
 
-MATCH void func_801F3048(void) {
+/* func_801F3048 */
+MATCH void Area_RippleClose(void) {
     AreaRippleQuad* quad;
     u8              timer;
 
     quad = (AreaRippleQuad*)&SELF(Actor)->vel.x;
-    func_801F3AD8(quad);
+    Area_RippleDrawCurtain(quad);
     quad->radius -= 8;
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if (timer == 0) {
@@ -142,22 +148,24 @@ MATCH void func_801F3048(void) {
     }
 }
 
-MATCH void func_801F30EC(void) {
+/* func_801F30EC */
+MATCH void Area_RippleLift(void) {
     AreaRippleQuad* quad;
     u8              timer;
 
     quad = (AreaRippleQuad*)&SELF(Actor)->vel.x;
-    func_801F3AD8(quad);
+    Area_RippleDrawCurtain(quad);
     quad->height += 2;
     quad->y -= quad->height;
-    func_801F3AD8(quad);
+    Area_RippleDrawCurtain(quad);
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if (timer == 0) {
         SELF(Actor)->header.mode += 1;
     }
 }
 
-MATCH void func_801F318C(void) {
+/* func_801F318C */
+MATCH void Area_RippleEnd(void) {
     u16* channel = (u16*)&g_UIWindowChannel;
     u16  bits    = *channel;
 
@@ -167,7 +175,8 @@ MATCH void func_801F318C(void) {
 }
 
 /* Draws the eight rays of a ripple from its centre. */
-MATCH void func_801F31C8(AreaRippleQuad* quad) {
+/* func_801F31C8 */
+MATCH void Area_RippleDrawRays(AreaRippleQuad* quad) {
     LINE_G2* prim;
     u8       i;
     u16      angle;
@@ -188,12 +197,13 @@ MATCH void func_801F31C8(AreaRippleQuad* quad) {
         Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(LINE_G2));
         i++;
     } while (i < 8);
-    func_801F3394(quad);
+    Area_RippleDrawDisc(quad);
     GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
     Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
 }
 
-MATCH void func_801F3394(AreaRippleQuad* quad) {
+/* func_801F3394 */
+MATCH void Area_RippleDrawDisc(AreaRippleQuad* quad) {
     TILE_1* tile;
     s32     radius2;
     s32     half;
@@ -230,7 +240,8 @@ MATCH void func_801F3394(AreaRippleQuad* quad) {
 }
 
 /* Draws the ripple as eight rings of sixteen shaded quads between two draw-mode packets. */
-MATCH void func_801F358C(AreaRippleQuad* quad) {
+/* func_801F358C */
+MATCH void Area_RippleDrawRings(AreaRippleQuad* quad) {
     POLY_G4* prim;
     s16      ring;
     s16      next;
@@ -274,7 +285,8 @@ MATCH void func_801F358C(AreaRippleQuad* quad) {
 }
 
 /* Draws the grey two-pixel bar at row[0] from row[1] - row[2] to row[1] + row[2], clamped to row[4]..row[5]. */
-MATCH void func_801F38A0(s16* row) {
+/* func_801F38A0 */
+MATCH void Area_DropDraw(s16* row) {
     POLY_F4* prim;
     s16      top;
     s16      bottom;
@@ -314,19 +326,20 @@ MATCH void Area_ClearEffectRows(void) {
 }
 
 /* The group header types this name's three-argument form; the step reads none. */
-MATCH void func_801F39D8(s32 x, s32 y, u32 sprite_id) {
+/* func_801F39D8 */
+MATCH void Area_DropsDraw(s32 x, s32 y, u32 sprite_id) {
     s16* row;
     u8   i;
 
     row = MEM_PTR(s16, AREA_WORK);
     for (i = 0; i < 128; i++) {
         if (row[6] != 0) {
-            func_801F38A0(row);
+            Area_DropDraw(row);
             row[1] -= row[3];
             row[3] += row[6] & 1;
             row[2] += 1;
             if (--row[6] == 0) {
-                func_801F3D54(row);
+                Area_DropLaunch(row);
             }
         }
         row += 7;
@@ -349,7 +362,8 @@ MATCH s16* Area_FindFreeEffectRow(void) {
     return NULL;
 }
 
-MATCH void func_801F3AD8(AreaRippleQuad* quad) {
+/* func_801F3AD8 */
+MATCH void Area_RippleDrawCurtain(AreaRippleQuad* quad) {
     POLY_G4* prim;
     u8       color;
     s16      shade;
@@ -399,7 +413,8 @@ MATCH void func_801F3AD8(AreaRippleQuad* quad) {
     Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
 }
 
-MATCH void func_801F3D54(s16* row) {
+/* func_801F3D54 */
+MATCH void Area_DropLaunch(s16* row) {
     AreaRippleQuad* quad;
     u16             angle;
     s16             radius;
@@ -458,11 +473,13 @@ MATCH void func_801F3EC4(void) {
     actor->active_flags = actor->active_flags | 0x10;
 }
 
-MATCH void func_801F3EE4(void) {
+/* func_801F3EE4 */
+MATCH void Area_Actor0StepRight(void) {
     *(s32*)D_801468BC += 0x800;
 }
 
-MATCH void func_801F3F00(void) {
+/* func_801F3F00 */
+MATCH void Area_SpawnType2DAtFocus(void) {
     SpawnedActor* actor;
     s32           slot;
 
@@ -572,25 +589,29 @@ MATCH void Area_ProbePartySlot2Type1(void) {
     Area_ProbeParty(2, D_801F464C, 1);
 }
 
-MATCH void func_801F4424(void) {
+/* func_801F4424 */
+MATCH void Area_Actor0StepLeft(void) {
     *(s32*)D_801468BC -= 0x800;
 }
 
-MATCH void func_801F4440(void) {
+/* func_801F4440 */
+MATCH void Area_Actor1StepRight(void) {
     void** slot;
 
     slot  = &D_80146954;
     *slot = (u8*)*slot + 0x800;
 }
 
-MATCH void func_801F445C(void) {
+/* func_801F445C */
+MATCH void Area_Actor1StepLeft(void) {
     void** slot;
 
     slot  = &D_80146954;
     *slot = (u8*)*slot - 0x800;
 }
 
-MATCH void func_801F4478(void) {
+/* func_801F4478 */
+MATCH void Area_StopSequence(void) {
     SND_SeqStop(0, 1);
 }
 

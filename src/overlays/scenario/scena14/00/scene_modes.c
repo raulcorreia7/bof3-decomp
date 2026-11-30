@@ -109,7 +109,7 @@ MATCH void Scene_ModeEnterArea(void) {
             Scene_SpawnActor(0x13, -0x2AA, g_AreaCameraAngle.vy, 0x3A2, 0xE7, 0);
         } else if (SYS_TestFlag(g_SceneFlags, 0x13)) {
             if (!SYS_TestFlag(g_SceneFlags, 0x14)) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 func_801C1DF0(8);
                 func_801BE1B0(8);
             } else if (!SYS_TestFlag(g_SceneFlags, 0x1F)) {

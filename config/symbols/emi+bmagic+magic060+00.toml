@@ -20,7 +20,12 @@ BMagic_IdentifyEnd = { addr = 0x801EEF04, type = "func", source = "Identify effe
 BMagic_IdentifyRoll = { addr = 0x801EEF50, type = "func", source = "Identify effect routine: roll. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkTargetIdentified = { addr = 0x801EF0B8, type = "func", source = "Sets the bit of the targeted enemy type in g_IdentifiedEnemies in magic060 (Identify)." }
 Effect_TargetIsIdentified = { addr = 0x801EF118, type = "func", source = "Returns whether the bit of the targeted enemy type is set in g_IdentifiedEnemies in magic060 (Identify)." }
+BMagic_IdentifyDrawPartyName = { addr = 0x801EF174, type = "func", source = "draws the target party member name and fixed captions" }
+BMagic_IdentifyDrawEnemyStats = { addr = 0x801EF2DC, type = "func", source = "draws the enemy name, exp and zenny" }
 Effect_DrawText = { addr = 0x801EF590, type = "func", source = "draws up to 12 eight-by-twelve glyphs of a character name or number from the font page" }
+BMagic_IdentifyDrawCaption = { addr = 0x801EF76C, type = "func", source = "draws a zero-ended string of 8x8 font cells" }
+BMagic_IdentifyDrawName = { addr = 0x801EF924, type = "func", source = "draws a name string" }
+BMagic_IdentifyDrawNumber = { addr = 0x801EFB00, type = "func", source = "draws a decimal number with leading zeros skipped" }
 BMagic_DispatchEffectMode = { addr = 0x801EFF44, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic060." }
 Effect_ClearTimerNextStep = { addr = 0x801F0000, type = "func", source = "Clears the effect timer (byte 0x09) and runs the next-step routine in magic060 (Identify)." }
 Effect_TickOnTimerZero = { addr = 0x801F00D0, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic060 (Identify)." }

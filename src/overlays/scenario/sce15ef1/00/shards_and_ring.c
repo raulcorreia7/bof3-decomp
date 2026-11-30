@@ -14,7 +14,7 @@ MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
     s32      angle;
     s32      i;
 
-    GFX_AddDitheredDrawMode(2u, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100));
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100));
     Camera_SetMatrix(&camera);
     Camera_ProjectPoint(pos, &screen);
     size.vx = size.vy = origin;
@@ -215,7 +215,7 @@ MATCH void Scene_Scenario15OrbDrawShards(void) {
     u16*        angle;
     s32         i;
 
-    GFX_AddDitheredDrawMode(2, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
     Camera_SetMatrix(&matrix);
     spin  = g_WorldSpins;
     i     = 0;
@@ -369,7 +369,7 @@ MATCH void Scene_Scenario15DissolveScatterDots(void) {
 
     SELF(Actor)->timer = 80;
     SELF(Actor)->header.mode++;
-    SND_SEPlay(0x20C);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
 }
 
 /* func_801D2934 */
@@ -618,7 +618,7 @@ MATCH void Scene_Scenario15ReformScatterDots(void) {
 
     SELF(Actor)->timer = 80;
     SELF(Actor)->header.mode++;
-    SND_SEPlay(0x20C);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
 }
 
 /* Step the dot trail: move and draw each live dot, then advance when the countdown ends. */

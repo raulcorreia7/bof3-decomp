@@ -36,7 +36,7 @@ MATCH void Scene_FairyVillageDolphinRun(void) {
                 SND_BGMResume(g_SndBGMId);
                 g_ScenarioState.flags_01 &= 0xFE;
                 SYS_SetFlag(g_SceneFlags, 2);
-                Game_RequestAreaChange(AREA_ID_FAIRY_VILLAGE_DOLPHIN, TO_COORD(0x2D) + COORD_HALF, TO_COORD(0x5E), 0x83);
+                Game_RequestAreaChange(AREA_ID_FAIRY_VILLAGE_DOLPHIN, TO_COORD(0x2D) + COORD_HALF, TO_COORD(0x5E), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 g_GameArea.request_type = 0xFF;
                 g_GameArea.entry_mode   = 0xFF;
                 g_ScenarioState.step    = 5;
@@ -44,7 +44,7 @@ MATCH void Scene_FairyVillageDolphinRun(void) {
             break;
         case 5:
             if (g_SysThreads[2].state == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 6;
             }

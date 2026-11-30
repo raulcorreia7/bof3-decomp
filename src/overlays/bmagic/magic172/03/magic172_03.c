@@ -146,7 +146,7 @@ MATCH void BMagic_MagicBallCoreFly(void) {
         }
     }
     Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
-    SND_SEQueueSelection(0x101);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
     SELF(PartyMember)->unk_09 = 16;
     SELF(PartyMember)->header.step += 1;
 }
@@ -176,7 +176,7 @@ MATCH void BMagic_MagicBallCoreFade(void) {
     timer_next               = SELF(PartyMember)->timer - 2;
     SELF(PartyMember)->timer = timer_next;
     if (!(timer_next & BYTE_MASK)) {
-        SND_SEQueueSelection(0x102);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
         SELF(PartyMember)->unk_09 = 0x10;
         SELF(PartyMember)->header.step += 1;
     }

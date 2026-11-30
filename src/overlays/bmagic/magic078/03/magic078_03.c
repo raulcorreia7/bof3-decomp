@@ -322,7 +322,7 @@ MATCH void Effect_PlayCueAtTick(void) {
 
     count = SELF(PartyMember)->unk_09;
     if ((count & BYTE_MASK) == 8) {
-        SND_SEQueueSelection(0x101);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->header.step += 1;
         return;
     }
@@ -345,7 +345,7 @@ MATCH void Effect_PlayCueOnTimeout(void) {
     work        = SELF(PartyMember);
     work->timer = work->timer - 1;
     if (work->timer == 0) {
-        SND_SEQueueSelection(0x102);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }

@@ -31,8 +31,8 @@ MATCH void BMagic_BoneDanceStart(void) {
     PartyMember* work;
     s32          slot;
 
-    SND_SEQueueSelection(0x101);
-    SND_SEQueueSelection(0x102);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
     work   = SELF(PartyMember);
     g_Self = D_801EC2E0->target.party;
     Script_Select(3U);
@@ -221,7 +221,7 @@ MATCH void BMagic_BoneDanceShakeUpdate(void) {
 MATCH void BMagic_BoneDanceShakeStart(void) {
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = g_BMagicBoneDanceShakeFrames[SELF(PartyMember)->unk_09];
-    SND_SEQueueSelection(256);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->unk_10 = 0;
     SELF(PartyMember)->header.step++;
 }
@@ -242,7 +242,7 @@ MATCH void BMagic_BoneDanceShakeRun(void) {
         stage        = work->unk_09 + 1;
         work->unk_09 = stage;
         work->timer  = g_BMagicBoneDanceShakeFrames[stage];
-        SND_SEQueueSelection(256);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         if (SELF(PartyMember)->unk_09 == BMAGIC_BONE_DANCE_SHAKE_COUNT) {
             g_BattleEffectBattler->header.step++;
             SELF(PartyMember)->timer = 0xFF;

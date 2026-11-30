@@ -295,7 +295,7 @@ MATCH void Boss_EndBattleSet4(void) {
     BOSS008_END_BATTLE_FINISH();
 }
 
-/* Draws a 64-triangle ring of radius phase around the current enemy, white at its centre and the enemy kind's D_800C2640 colour at the rim. */
+/* Draws a 64-triangle ring of radius phase around the current enemy, white at its centre and the enemy type's D_800C2640 colour at the rim. */
 MATCH void func_800C236C(u8 phase) {
     s32           ring[64][2];
     EnemyBattler* enemy;
@@ -310,7 +310,7 @@ MATCH void func_800C236C(u8 phase) {
         i++;
     } while (i < 64);
 
-    GFX_ADD_LAYER_DRAW_MODE(3, GetTPage(0, 0, 0x3C0, 0));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, GetTPage(0, 0, 0x3C0, 0));
     i = 0;
     do {
         prim = GFX_CURSOR(POLY_G3);
@@ -321,8 +321,8 @@ MATCH void func_800C236C(u8 phase) {
         enemy = SELF(EnemyBattler);
         next  = (i + 1) & 0x1F;
         setXY3(prim, enemy->screen_x, enemy->screen_y, enemy->screen_x + ring[i][0], enemy->screen_y + ring[i][1], enemy->screen_x + ring[next][0], enemy->screen_y + ring[next][1]);
-        PSX_SET_SEMI_TRANSPARENT(prim);
-        GFX_AddPrim(3, sizeof(POLY_G3));
+        SetSemiTrans(prim, 1);
+        GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G3));
         i++;
     } while (i < 64);
 }

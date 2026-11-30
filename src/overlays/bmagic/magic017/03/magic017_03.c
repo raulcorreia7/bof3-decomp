@@ -35,7 +35,7 @@ MATCH void BMagic_AstralWarpStart(void) {
     SELF(PartyMember)->unk_24 = g_BattleEffectBattler->unk_24;
     Battle_SetCellPaletteStp(SELF(PartyMember));
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 #include "overlays/bmagic/shared/Effect_ReleaseActiveBattlerOnTickerZero.h"
@@ -133,7 +133,7 @@ MATCH void BMagic_AstralWarpImageLeap(void) {
     }
     Effect_RotatePosition(SELF(PartyMember));
     if (SELF(PartyMember)->param.tick == 0) {
-        SND_SEQueueSelection(0x101);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     SELF(PartyMember)->unk_09 = 0x10;
     SELF(PartyMember)->header.step += 1;

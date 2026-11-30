@@ -285,12 +285,12 @@ MATCH void Scene_ContestOuterPart5Run(void) {
             break;
         case 4:
             g_ScenarioState.step = 5;
-            Game_RequestAreaChange(AREA_ID_PLANT, TO_COORD(0x44), TO_COORD(0x21), 0x80);
+            Game_RequestAreaChange(AREA_ID_PLANT, TO_COORD(0x44), TO_COORD(0x21), AREA_ENTRY_MAP_LOADING);
             SND_BGMPlay(0x10, 0x64, 8);
             break;
         case 5:
             g_ScenarioState.step = 6;
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             break;
         case 6:
             if (g_ScriptVars[0] == 0x28) {

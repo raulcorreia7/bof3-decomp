@@ -111,7 +111,7 @@ MATCH void BMagic_NueStompChildDrop(void) {
     work->unk_14 += work->unk_20;
     COORD_INT(work->pos.z) += work->unk_14;
     if (timer == 0) {
-        SND_SEQueueSelection(0x203);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 3));
         func_801E257C(g_Battle.active_battler, 12);
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         SELF(PartyMember)->unk_09 = 3;
@@ -163,7 +163,7 @@ MATCH void BMagic_NueStompChildStomp(void) {
     Script_AnimStepOnce();
     Script_AnimStepOnce();
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        SND_SEQueueSelection(0x203);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 3));
         func_801E257C(g_Battle.active_battler, 12);
         timer                     = SELF(PartyMember)->unk_09 - 1;
         SELF(PartyMember)->unk_09 = timer;
@@ -341,7 +341,7 @@ MATCH void BMagic_NueStompJumpChildHover(void) {
     SELF(PartyMember)->unk_09 = next;
     if (!(next & BYTE_MASK)) {
         Battle_PlayActiveBattlerSE(2, 0);
-        SND_SEQueueSelection(0x203);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 3));
         SELF(PartyMember)->unk_14 = 0x40;
         SELF(PartyMember)->unk_20 = -8;
         SELF(PartyMember)->unk_0C = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);

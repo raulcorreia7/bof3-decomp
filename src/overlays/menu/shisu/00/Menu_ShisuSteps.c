@@ -385,7 +385,7 @@ MATCH void func_801D1A20(void) {
     CLAMP_MIN(base2, level);
     g_ShisuBase[2] = base2;
     if (level == 0x80) {
-        SND_SEPlay(0x200);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
     }
     *fade = *fade + 8;
     if (*fade == 0) {

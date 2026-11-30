@@ -1,23 +1,57 @@
 ["emi/world03/area134/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_Row0AdvanceMode3 = { addr = 0x801F2D94, type = "func", source = "moves chaser row 0 on and sets mode 3" }
+Area_Row0TestCaughtMode4 = { addr = 0x801F2DE8, type = "func", source = "mode 13 once row 0 reaches the leader, else mode 4" }
+Area_Row0AdvanceMode5 = { addr = 0x801F2E68, type = "func", source = "moves chaser row 0 on and sets mode 5" }
+Area_Row0TestCaughtMode6 = { addr = 0x801F2EBC, type = "func", source = "mode 13 once row 0 reaches the leader, else mode 6" }
+Area_Row0AdvanceMode7 = { addr = 0x801F2F3C, type = "func", source = "moves chaser row 0 on and sets mode 7" }
+Area_Row0TestCaughtMode8 = { addr = 0x801F2F90, type = "func", source = "mode 13 once row 0 reaches the leader, else mode 8" }
+Area_Row0AdvanceMode9 = { addr = 0x801F3010, type = "func", source = "moves chaser row 0 on and sets mode 9" }
+Area_Row0TestCaughtMode10 = { addr = 0x801F3064, type = "func", source = "mode 13 once row 0 reaches the leader, else mode 10" }
+Area_Row0AdvanceMode11 = { addr = 0x801F30E4, type = "func", source = "moves chaser row 0 on and sets mode 11" }
+Area_Row0TestCaughtMode12 = { addr = 0x801F3138, type = "func", source = "mode 13 once row 0 reaches the leader, else mode 12" }
+Area_ChaserRestart = { addr = 0x801F31B8, type = "func", source = "back to mode 0, clears the script variable on a fail" }
+Area_Row0HoldThenMode15 = { addr = 0x801F3254, type = "func", source = "counts the timer down then mode 15" }
+Area_Row0HoldThenMode17 = { addr = 0x801F32E4, type = "func", source = "counts the timer down then mode 17" }
+Area_Row0CountSteps = { addr = 0x801F3370, type = "func", source = "counts steps, mode 13 past 15" }
 Area_DoNothing = { addr = 0x801F33B8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_ChaserRetry = { addr = 0x801F33C0, type = "func", source = "mode 23 on a fail, else clears the variable and restarts" }
 Area_ClearActor = { addr = 0x801F3420, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_RunMode_801F3560 = { addr = 0x801F3560, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_StepSceneModes_801F35D4 = { addr = 0x801F35D4, type = "func", source = "AREA_STEP_SCENE_MODES macro" }
+Area_Row1AdvanceMode3 = { addr = 0x801F36F0, type = "func", source = "moves chaser row 1 on and sets mode 3" }
+Area_Row1TestCaughtMode4 = { addr = 0x801F3744, type = "func", source = "mode 13 once row 1 reaches the leader, else mode 4" }
+Area_Row1AdvanceMode5 = { addr = 0x801F37C4, type = "func", source = "moves chaser row 1 on and sets mode 5" }
+Area_Row1TestCaughtMode6 = { addr = 0x801F3818, type = "func", source = "mode 13 once row 1 reaches the leader, else mode 6" }
+Area_Row1AdvanceMode7 = { addr = 0x801F3898, type = "func", source = "moves chaser row 1 on and sets mode 7" }
+Area_Row1TestCaughtMode8 = { addr = 0x801F38EC, type = "func", source = "mode 13 once row 1 reaches the leader, else mode 8" }
+Area_Row1AdvanceMode9 = { addr = 0x801F396C, type = "func", source = "moves chaser row 1 on and sets mode 9" }
+Area_Row1TestCaughtMode10 = { addr = 0x801F39C0, type = "func", source = "mode 13 once row 1 reaches the leader, else mode 10" }
+Area_Row1AdvanceMode11 = { addr = 0x801F3A40, type = "func", source = "moves chaser row 1 on and sets mode 11" }
+Area_Row1TestCaughtMode12 = { addr = 0x801F3A94, type = "func", source = "mode 13 once row 1 reaches the leader, else mode 12" }
+Area_ClearMode = { addr = 0x801F3B14, type = "func", source = "mode 0" }
+Area_Row1HoldThenMode15 = { addr = 0x801F3B7C, type = "func", source = "counts the timer down then mode 15" }
+Area_Row1HoldThenMode17 = { addr = 0x801F3C0C, type = "func", source = "counts the timer down then mode 17" }
+Area_Row1CountSteps = { addr = 0x801F3C98, type = "func", source = "counts steps, mode 13 past 15" }
 Area_DoNothing_801F3D38 = { addr = 0x801F3D38, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DoNothing_801F3D40 = { addr = 0x801F3D40, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearActor_801F3D48 = { addr = 0x801F3D48, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ClearActor_801F3D68 = { addr = 0x801F3D68, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_DispatchMode = { addr = 0x801F3E0C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_WaitPressRight = { addr = 0x801F3E50, type = "func", source = "mode 1 when the pad holds right" }
 Area_ClearActor_801F41B0 = { addr = 0x801F41B0, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_RunMode_801F41D0 = { addr = 0x801F41D0, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_QuadEmitterInit = { addr = 0x801F4214, type = "func", source = "clears the work column on first use, sets timer 128 and counts the emitter" }
 Area_QuadEmitterRun = { addr = 0x801F4288, type = "func", source = "every 4th frame starts a quad sprite until the timer ends" }
 Area_QuadEmitterEnd = { addr = 0x801F4310, type = "func", source = "clears the actor once no quad sprite is left" }
 Area_RunMode_801F4344 = { addr = 0x801F4344, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_ZubloRingStart = { addr = 0x801F4388, type = "func", source = "ring effect start; clone of the named ring start" }
+Area_ZubloRingGrow = { addr = 0x801F4400, type = "func", source = "ring radius grows to a limit" }
+Area_ZubloRingFade = { addr = 0x801F44C0, type = "func", source = "counts down then clears the actor, else draws the ring" }
 Area_ClearActor_801F453C = { addr = 0x801F453C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_RunMode_801F455C = { addr = 0x801F455C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_TurnSpinEffect = { addr = 0x801F4624, type = "func", source = "byte clone of the named routine" }
 Area_ClearActor_801F46AC = { addr = 0x801F46AC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ClearActor_801F46CC = { addr = 0x801F46CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_QuadSpriteDraw = { addr = 0x801F46EC, type = "func", source = "projects one quad sprite and draws it as a semi-transparent POLY_FT4" }
@@ -25,8 +59,21 @@ Area_QuadSpriteStart = { addr = 0x801F48B0, type = "func", source = "takes a fre
 Area_FindFreeEffectRow = { addr = 0x801F4938, type = "func", source = "first work row whose in-use byte is zero" }
 Area_ClearWorkColumn = { addr = 0x801F4974, type = "func", source = "Zeroes byte 0 of each of the 0x80 work rows, 0x14 bytes apart." }
 Area_QuadSpritesRun = { addr = 0x801F49A0, type = "func", source = "draws and steps every quad sprite of this emitter and reports whether any is alive" }
+Area_ZubloRingDrawColumn = { addr = 0x801F4B6C, type = "func", source = "draws the ring column with radius 192" }
+Area_ZubloRingDraw = { addr = 0x801F4E64, type = "func", source = "draws the ring segments" }
+Area_ZubloRingDrawSegment = { addr = 0x801F4F0C, type = "func", source = "one projected ring triangle" }
+Area_SpawnType4AtLeader = { addr = 0x801F5114, type = "func", source = "spawns actor type 4 at party member 0" }
 Area_AddCameraOffsetX2 = { addr = 0x801F5194, type = "func", source = "Adds 2 to g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SubCameraOffsetX2 = { addr = 0x801F51BC, type = "func", source = "Subtracts 2 from g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetX = { addr = 0x801F51E4, type = "func", source = "Zeroes g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
+Area_SpawnType1AtLeader = { addr = 0x801F5200, type = "func", source = "spawns actor type 1 at party member 0" }
+Area_AddCameraOffsetY8 = { addr = 0x801F5280, type = "func", source = "camera y offset + 8" }
+Area_SubCameraOffsetY8 = { addr = 0x801F52A8, type = "func", source = "camera y offset - 8" }
+Area_SpawnType3AtMember1 = { addr = 0x801F52D0, type = "func", source = "spawns actor type 3 at member 1" }
+Area_SpawnType3AtMember2 = { addr = 0x801F5350, type = "func", source = "spawns actor type 3 at member 2" }
 Area_ResetCameraOffsetY = { addr = 0x801F53D0, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
+Area_SpawnType1AtMember1 = { addr = 0x801F53EC, type = "func", source = "spawns actor type 1 at member 1" }
+Area_SpawnType1AtMember2 = { addr = 0x801F546C, type = "func", source = "spawns actor type 1 at member 2" }
+Area_SpawnType93AtFocus = { addr = 0x801F560C, type = "func", source = "spawns actor type 0x93" }
+Area_SpawnType99AtFocus = { addr = 0x801F5698, type = "func", source = "spawns actor type 0x99" }
 g_AreaModeRoutines = { addr = 0x801F5744, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }

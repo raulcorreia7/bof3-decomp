@@ -24,6 +24,7 @@ void func_801F37A4(u8* effect);
 u8*  Area_FindFreeEffectRow(void);
 u8   func_801F38B0(void);
 
-void func_801F3268(void);
+/* func_801F3268 */
+void Area_ZubloRingDrawColumn(void);
 
 #endif

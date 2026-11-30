@@ -16,7 +16,7 @@ MATCH void func_801F771C(void) {
 MATCH void Scene_EnterSaveArea(void) {
     GFX_PaletteReset();
     g_GfxPalettePending = 1;
-    g_AreaDrawFlags     = 0x1F;
+    g_AreaDrawFlags     = AREA_DRAW_ALL_FLAGS;
     Game_RequestAreaChange(AREA_ID_END_GAME_SAVE, TO_COORD(182), TO_COORD(18) + COORD_HALF, FACING_LEFT);
     g_ScriptVarsReq.word = 0;
     D_80146872           = 1;
@@ -332,7 +332,7 @@ MATCH void func_801F81F8(void) {
     Area_InitMapRenderer();
     UI_ModeSet(UI_MODE_FADE_IN);
     SYS_ThreadWait(1);
-    g_AreaDrawFlags = 0x1F;
+    g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     SND_BGMPlay(0xA0, 0x64, 0x8);
     step = &g_ScenarioState.state_04;
     *step += 1;

@@ -30,9 +30,12 @@ typedef struct Area075PoseSequence {
 ASSERT_SIZE(Area075PoseSequence, 0x8);
 
 extern u8                  D_801F2C94[];
-void                       func_801F4034(void);
-void                       func_801F4080(void);
-extern void                func_801F4874(void);
+/* func_801F4034 */
+void                       Area_ContestReset(void);
+/* func_801F4080 */
+void                       Area_ContestRunPhase(void);
+/* func_801F4874 */
+extern void                Area_ContestDrawCounters(void);
 extern Area075PoseSequence D_801F5858[3];
 extern u8                  D_801F5870[16];
 extern u8                  D_801F5880[16];
@@ -47,7 +50,7 @@ extern u8                  D_801F58C8;
 extern u8                  D_801F58C9;
 extern u16                 D_801F58CA;
 extern u16                 D_801F58CC;
-extern u16                 g_Area075OpponentGauge[1]; /* D_801F58CC, the gauge func_801F45A8 lowers on its timing table */
+extern u16                 g_Area075OpponentGauge[1]; /* D_801F58CC, the gauge Area_ContestPartnerPress lowers on its timing table */
 extern u8                  D_801F58CE[2];
 extern u8                  D_801F58D0;
 extern u8                  D_801F58D1;

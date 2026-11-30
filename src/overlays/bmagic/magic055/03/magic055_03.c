@@ -36,7 +36,7 @@ MATCH void BMagic_RingStart(void) {
     }
     *MEM_PTR(u16, 0x8003AC00u) = 0;
     g_GfxPalettePending        = 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
     SELF(PartyMember)->unk_09 = 1;
     SELF(PartyMember)->timer  = 1;

@@ -65,7 +65,7 @@ MATCH void BMagic_MindSwordBladeAppear(void) {
         SELF(PartyMember)->unk_10 = 0;
         SELF(PartyMember)->unk_14 =
             (ratan2((s16)battler->screen_x.value - (s16)SELF(PartyMember)->screen_x.value, (s16)battler->screen_y.value - (s16)SELF(PartyMember)->screen_y.value) - ANGLE_45) & ANGLE_MASK;
-        SND_SEQueueSelection(0x100);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         SELF(PartyMember)->unk_09 = 0x20;
         SELF(PartyMember)->header.step += 1;
     }
@@ -92,7 +92,7 @@ MATCH void func_801EF0B8(void) {
     work         = SELF(PartyMember);
     work->unk_09 = work->unk_09 - 1;
     if (work->unk_09 == 0) {
-        SND_SEQueueSelection(0x101);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }

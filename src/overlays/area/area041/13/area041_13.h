@@ -8,8 +8,14 @@
 
 extern u8 D_80144EA0[];
 
-void func_801F2EFC(void);
-void func_801F3064(void);
+/* Area_SlideDraw */
+/* Area_SlideDraw */
+/* func_801F2EFC */
+void Area_SlideDraw(void);
+/* Area_SlideDrawTop */
+/* Area_SlideDrawTop */
+/* func_801F3064 */
+void Area_SlideDrawTop(void);
 
 extern u8  D_801F42C8[];
 extern u8  D_801F42CC[];
@@ -31,10 +37,16 @@ extern u16 D_801F5678[];
 /* D_801F567C */
 extern u8  g_AreaSubStepRoutines[];
 
-void func_801F387C(s32 angle);
+/* Area_ToppleDrawTilted */
+/* Area_ToppleDrawTilted */
+/* func_801F387C */
+void Area_ToppleDrawTilted(s32 angle);
 
 /* The game-overlay state bytes the cancel path resets. */
 
-void func_801F4118(void);
+/* Area_TintUp */
+/* Area_TintUp */
+/* func_801F4118 */
+void Area_TintUp(void);
 
 #endif

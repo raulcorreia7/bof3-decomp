@@ -284,11 +284,11 @@ MATCH void func_801F8050(void) {
                 }
                 break;
             case 2:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 g_GameFlags ^= 7;
                 break;
             case 5:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
             case 4:
                 g_ScenarioState.step     = 3;
@@ -329,7 +329,7 @@ MATCH void func_801F8050(void) {
                 SCRIPT_VARS_CLEAR_ALL();
                 g_ScenarioState.timer_06 = 0;
                 SND_SeqStop(0, 0);
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
         }
     }
@@ -347,7 +347,7 @@ MATCH void func_801F8050(void) {
         switch (g_ScriptVars[2]) {
             case 0:
                 if (!SYS_TestFlag(g_SceneFlags, 1)) {
-                    g_AreaDrawFlags          = 0x1F;
+                    g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
                     g_ScenarioState.state_04 = 2;
                 }
                 break;
@@ -367,7 +367,7 @@ MATCH void func_801F8050(void) {
                 }
                 break;
             case 8:
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
         }
     }
@@ -376,7 +376,7 @@ MATCH void func_801F8050(void) {
             u8* script_phase = &g_ScriptVars[2];
 
             if (*script_phase == 1) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             }
             if (SYS_TestFlag(g_SceneFlags, 0x3C) && !SYS_TestFlag(g_SceneFlags, 0x3E) && g_GameCellType == 1) {
                 g_AreaDrawFlags = 0;
@@ -544,7 +544,7 @@ MATCH void func_801F8C0C(void) {
             if (g_ScriptVars[0] == 2) {
                 g_ScriptVars[1]      = 1;
                 g_ScenarioState.step = 1;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x52), TO_COORD(0x23), 3);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x52), TO_COORD(0x23), FACING_RIGHT);
             }
             break;
         case 1:
@@ -554,7 +554,7 @@ MATCH void func_801F8C0C(void) {
                 SND_SeqStop(0, 0);
                 SND_BGMPlay(0xE, 0x64, 8);
                 g_GameFlags |= 0x80;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5), 3);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5), FACING_RIGHT);
             }
             break;
         case 2:
@@ -563,13 +563,13 @@ MATCH void func_801F8C0C(void) {
                 g_ScriptVars[2]      = 7;
                 g_ScenarioState.step = 3;
                 SND_SeqStop(0, 1);
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x60), TO_COORD(0x12), 3);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x60), TO_COORD(0x12), FACING_RIGHT);
             }
             break;
         case 3:
             if (g_ScriptVars[0] == 1) {
                 UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
-                SND_SEPlay(0x201);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 g_ScenarioState.step = 4;
             }
             break;
@@ -591,7 +591,7 @@ MATCH void func_801F8C0C(void) {
                 g_ScriptVars[1]      = 4;
                 g_ScriptVars[2]      = 0;
                 g_ScenarioState.step = 0xA;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x5F), TO_COORD(0x31), 3);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x5F), TO_COORD(0x31), FACING_RIGHT);
             }
             break;
         case 10:
@@ -599,7 +599,7 @@ MATCH void func_801F8C0C(void) {
                 g_ScriptVars[1]      = 5;
                 g_ScenarioState.step = 0xB;
                 g_GameFlags ^= 0x80;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5), 0x85);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             }
             break;
         case 11:

@@ -30,7 +30,7 @@ MATCH void BMagic_SkillStrikeGrowInit(void) {
     g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_SKILL_STRIKE;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 /* func_801EEF6C */
@@ -375,7 +375,7 @@ MATCH void BMagic_SkillStrikeGrowStrike(void) {
 /* func_801F047C */
 MATCH void BMagic_SkillStrikeGrowWait(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        SND_SEQueueSelection(0x101);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->unk_09 = 0xF;
         SELF(PartyMember)->header.step += 1;
     }
@@ -435,7 +435,7 @@ MATCH void BMagic_SkillStrikeGlowStart(void) {
     work->scale.x             = 0x18000;
     work->scale.y             = 0x28000;
     SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->unk_09 = 0x20;
     SELF(PartyMember)->header.step += 1;
 }
@@ -473,7 +473,7 @@ MATCH void BMagic_SkillStrikeGlowStrike(void) {
 /* func_801F0864 */
 MATCH void BMagic_SkillStrikeGlowWait(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        SND_SEQueueSelection(0x101);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->unk_09 = 0x20;
         SELF(PartyMember)->header.step += 1;
     }

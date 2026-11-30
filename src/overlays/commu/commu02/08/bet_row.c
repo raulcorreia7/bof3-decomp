@@ -20,7 +20,7 @@ MATCH void FairyCasino_HighLowEditBet(void) {
     if (input == 0) {
         goto confirm;
     }
-    SND_SEPlay(0x100);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     if (input & PADLleft) {
         g_Commu02Selection += 1;
         if ((s8)g_Commu02Selection >= 3) {
@@ -54,10 +54,10 @@ MATCH void FairyCasino_HighLowEditBet(void) {
 
 confirm:
     if (g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CONFIRM]) {
-        SND_SEPlay(0x102);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
         if (g_CasinoStake != 0) {
             g_Commu02Tick = 4;
-            SND_SEPlay(0x104);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             g_SaveData.zenny -= g_CasinoStake;
             D_801F294E++;
             goto draw;
@@ -65,7 +65,7 @@ confirm:
     } else if ((g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CANCEL]) == 0) {
         goto draw;
     } else {
-        SND_SEPlay(0x102);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
     g_Commu02Tick = 0;
     D_801F294E += 2;

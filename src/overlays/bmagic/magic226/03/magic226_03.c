@@ -161,7 +161,7 @@ MATCH void BMagic_MeteorStrikeFall(void) {
         i++;
     } while (i < 0x20);
     g_AreaCameraAngle.vx += 0x14;
-    SND_SEQueueSelection(0x101);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
     SELF(PartyMember)->unk_09 = 8;
     SELF(PartyMember)->header.step += 1;
 }

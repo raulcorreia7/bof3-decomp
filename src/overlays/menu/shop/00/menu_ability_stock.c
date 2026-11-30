@@ -41,9 +41,9 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
     UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, task->v.rows.shaded, CHARACTER_BLOCK->window_style);
     UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 146) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, task->v.rows.shaded, CHARACTER_BLOCK->window_style);
     title_x = (Game_ReadCommand(D_801E5D1C) & BYTE_MASK) * 4 - 0x4E;
-    UI_TextDraw((task->pos.vx - title_x), (task->pos.vy + 7), 0, MENU_LABEL_LENGTH, D_801E5D1C);
+    UI_TextDraw((task->pos.vx - title_x), (task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, D_801E5D1C);
     TEXT_Format(g_UITextFormatBuffer, D_801D0E7C, Party_CountAbilities(CHAR_INDEX_RYU, 0xFF, 0) & BYTE_MASK, 0x80);
-    UI_TextDrawGlyphString((task->pos.vx + 85), (task->pos.vy + 146), 0, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString((task->pos.vx + 85), (task->pos.vy + 146), UI_TEXT_NORMAL, g_UITextFormatBuffer);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801E5C78, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801E5C84, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 10; i++) {
@@ -107,7 +107,7 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
     if ((u8)name_width >= 6) {
         name_width = 5;
     }
-    UI_TextDraw((task->pos.vx - (u32)((u8)name_width * 6 - 72)), (task->pos.vy + 7), 0, CHARACTER_NAME_LENGTH, record);
+    UI_TextDraw((task->pos.vx - (u32)((u8)name_width * 6 - 72)), (task->pos.vy + 7), UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, record);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->flags & MENU_LIST_FLAG_TAB_2) ? D_801E5C90 : (u8*)&D_801E5C78, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(task->pos.vx - 8, task->pos.vy, (task->flags & MENU_LIST_FLAG_TAB_1) ? D_801E5CB4 : D_801E5CA8, UI_SPRITE_ALT_PAGE);
     flags = task->flags;
@@ -225,10 +225,10 @@ MATCH void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y) {
     scaled_y = TO_COORD(y);
     UI_WindowDraw(x + 3, y + 3, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, 0, g_WindowStyle);
     y += 4;
-    UI_TextDraw(x + 4, y, 0, TEXT_LENGTH_MAX, D_801E5D38);
+    UI_TextDraw(x + 4, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, D_801E5D38);
     value = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 0);
     TEXT_Format(g_UITextFormatBuffer, D_801D0E84, value & HALF_MASK);
-    UI_TextDrawAscii(x + 52, y, 0, g_UITextFormatBuffer);
+    UI_TextDrawAscii(x + 52, y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     UI_SpriteDrawRun(x, FIX_INT(scaled_y), D_801E5CC0, 0);
     for (i = 0; i < 9; i++) {
         UI_SpriteDrawRun((base_x + (i * 8)), FIX_INT(scaled_y), D_801E5CCC, 0);

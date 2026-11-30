@@ -110,7 +110,7 @@ MATCH void BMagic_InfluenceRightRingApproach(void) {
     SELF(PartyMember)->screen_x.value -= step_next;
     if (SELF(PartyMember)->unk_0C == 0) {
         if (SELF(PartyMember)->param.tick == 0) {
-            SND_SEQueueSelection(0x103);
+            SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 3));
             SELF(PartyMember)->header.step += 1;
             return;
         }
@@ -153,7 +153,7 @@ MATCH void BMagic_InfluenceRightRingPulse(void) {
         }
     }
     if (g_BattleEffectBattler->param.tick == 1) {
-        SND_SEQueueSelection(0x101);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->unk_09 = 0x10;
         SELF(PartyMember)->header.step += 1;
     }

@@ -1,5 +1,5 @@
 /* Raise the effect by 16 and draw its ground quad, semi-transparent and scaled by the height; past
- * 640 the effect moves to mode 3. Members: area104/14 func_801F5BB0, area121/14 func_801F60F4;
+ * 640 the effect moves to mode 3. Members: area104/14 Area_DrawRisingGroundQuad, area121/14 func_801F60F4;
  * verify both after a change. */
 #define AREA_DRAW_RISING_GROUND_QUAD()                                                                                                                                                                \
     {                                                                                                                                                                                                 \

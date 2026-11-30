@@ -170,7 +170,8 @@ MATCH void func_801F3280(void) {
     } while (i < 2);
 }
 
-MATCH void func_801F3414(void) {
+/* func_801F3414 */
+MATCH void Area_BlockShiftZ(void) {
     Coord x;
     Coord y;
 
@@ -263,7 +264,7 @@ MATCH s32 Area_GetCursor(s32* x, s32* y) {
     y_half = actor->pos.y.fixed - COORD_HALF;
     *y     = y_half;
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
-        func_801F3C4C(*x, y_half);
+        Area_BlockRestore(*x, y_half);
     }
     if (g_ScriptVars[3] == 0) {
         g_ScriptState->cursor -= 2;
@@ -272,8 +273,9 @@ MATCH s32 Area_GetCursor(s32* x, s32* y) {
     return 1;
 }
 
+/* func_801F3A14 */
 #ifdef NON_MATCHING
-NON_MATCHING void func_801F3A14(s32 x, s32 y) {
+NON_MATCHING void Area_BlockShiftX(s32 x, s32 y) {
     s16 column;
     s16 row;
 
@@ -298,10 +300,11 @@ NON_MATCHING void func_801F3A14(s32 x, s32 y) {
     g_ScriptState->steps = 2;
 }
 #else
-INCLUDE_ASM(func_801F3A14);
+INCLUDE_ASM(Area_BlockShiftX);
 #endif
 
-MATCH void func_801F3BA0(s32 x, s32 y) {
+/* func_801F3BA0 */
+MATCH void Area_BlockDropColumn(s32 x, s32 y) {
     s32 column;
     s32 row;
     s32 row_integer;
@@ -318,7 +321,8 @@ MATCH void func_801F3BA0(s32 x, s32 y) {
     SELF(Actor)->unk_1C <<= 8;
 }
 
-MATCH void func_801F3C4C(s32 x, s32 y) {
+/* func_801F3C4C */
+MATCH void Area_BlockRestore(s32 x, s32 y) {
     s32 column;
     s32 row;
     u8  i;
@@ -498,7 +502,8 @@ MATCH void func_801F3F34(void) {
     }
 }
 
-MATCH void func_801F4268(void) {
+/* func_801F4268 */
+MATCH void Area_ClearSceneFlag37(void) {
     SYS_ClearFlag(g_SceneEventFlags, 37U);
 }
 
@@ -548,7 +553,8 @@ MATCH void func_801F431C(void) {
     slot->link = 16;
 }
 
-MATCH void func_801F43B0(void) {
+/* func_801F43B0 */
+MATCH void Area_BlockShiftXBack(void) {
     Coord x;
     Coord y;
 

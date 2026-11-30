@@ -35,6 +35,7 @@ Scene_CharacterSwapRun = { addr = 0x801FB788, type = "func", source = "scene mod
 Scene_TeepoMyriaFightsRun = { addr = 0x801FC1D8, type = "func", source = "scene mode 5 of the state_04 table, in the teepo_myria_fights unit" }
 Scene_DispatchActor = { addr = 0x801FDD80, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_ShowEntityMessage = { addr = 0x801FDDC0, type = "func", source = "starts the entity callback-indexed area message for the current desert camp area and enters the message state" }
+Scene_Mode3BeginAtStep50 = { addr = 0x801FDE2C, type = "func", source = "trigger that sets the scene mode to 3 at step 50" }
 Scene_Scenario15TestStepTrigger = { addr = 0x801FE024, type = "func", source = "Scenario 15's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario15TestArriveTrigger = { addr = 0x801FE18C, type = "func", source = "Scenario 15's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Party_ReplaceWithRyuReiGarr = { addr = 0x801FE3C8, type = "func", source = "Removes every member, loads the adult Ryu, Rei and Garr archives, empties the party and joins adult Ryu." }

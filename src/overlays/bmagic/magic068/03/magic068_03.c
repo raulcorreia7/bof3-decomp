@@ -287,7 +287,7 @@ MATCH void BMagic_ForetellOrbStart(void) {
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x02000000;
     Battle_ProjectRange();
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->unk_09     = 0xF;
     SELF(PartyMember)->timer      = 3;
@@ -311,10 +311,10 @@ MATCH void BMagic_ForetellOrbCount(void) {
     if (--SELF(PartyMember)->unk_09 == 0) {
         SELF(PartyMember)->unk_09 = 0xF;
         if (--SELF(PartyMember)->timer != 0) {
-            SND_SEQueueSelection(0x100);
+            SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
             SELF(PartyMember)->header.step -= 1;
         } else {
-            SND_SEQueueSelection(0x101);
+            SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
             SELF(PartyMember)->param.tick = 0xC;
             SELF(PartyMember)->header.step += 1;
         }

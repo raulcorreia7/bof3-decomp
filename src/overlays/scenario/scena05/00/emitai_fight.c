@@ -59,16 +59,16 @@ MATCH void Scene_EmitaiFightRun(void) {
             SYS_SetFlag(g_SceneFlags, 0x28);
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), 0x81);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_UP);
                     break;
                 case 2:
-                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), 0x80);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), AREA_ENTRY_MAP_LOADING);
                     break;
             }
             break;
         case 8:
             SND_SeqStop(0, 0);
-            SND_SEPlay(0x208);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
             g_SndVoiceTargetVolume[16] = 0x7F;
             g_SndVoiceVolume[16]       = 0;
             g_ScenarioState.step       = 9;
@@ -90,14 +90,14 @@ MATCH void Scene_EmitaiFightRun(void) {
             timer = &g_ScenarioState.timer_06;
             (*timer)++;
             if (*timer >= 200) {
-                SND_SEPlay(0x209);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
                 *timer               = 0;
                 g_ScenarioState.step = 12;
             }
             SND_VoiceDecreaseTargetVolume(0x10, 4);
             SND_StartVolumeSweep(0x10);
             if ((s8)g_SndVoiceTargetVolume[16] < 9) {
-                SND_SEPlay(0x209);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
                 *timer               = 0;
                 g_ScenarioState.step = 12;
             }
@@ -127,7 +127,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             }
             break;
         case 16:
-            SND_SEPlay(0x208);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
             g_ScenarioState.step = 21;
             break;
         case 21:
@@ -160,7 +160,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             if (g_ScriptVars[0] != 6) {
                 break;
             }
-            SND_SEPlay(0x209);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
             Game_BattleStartScripted(0x15);
             g_ScenarioState.step = 25;
             break;

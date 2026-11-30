@@ -79,7 +79,7 @@ MATCH void func_801FCBAC(void) {
                 g_SpawnedActors[slot].header.flags = 1;
                 g_SpawnedActors[slot].type         = 0xA8;
             }
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             func_801BFE34(TO_COORD(0x17), TO_COORD(0x12), 0x22);
             g_ScenarioState.step = 8;
             break;
@@ -159,7 +159,7 @@ MATCH void func_801FCBAC(void) {
             }
             D_801FE74C = 0;
             func_801FDB84();
-            SND_SEPlay(0x206);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
             g_ScenarioState.timer_06 = 0x3C;
             g_ScenarioState.step     = 0x12;
             break;
@@ -189,7 +189,7 @@ MATCH void func_801FCBAC(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            SND_SEPlay(0x206);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
             g_ScenarioState.timer_06 = 0x78;
             g_ScenarioState.step     = 0x16;
             break;
@@ -210,7 +210,7 @@ MATCH void func_801FCBAC(void) {
             SND_BGMRequest(0x5F);
             D_801FE750 = 1;
             D_801FE754 = 4;
-            SND_SEPlay(0x205);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
             g_ScenarioState.timer_06 = 8;
             g_ScenarioState.step     = 0x18;
             break;
@@ -518,7 +518,8 @@ MATCH void Scene_ShowEntityMessage(Actor* entity) {
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
 }
 
-MATCH void func_801FDE2C(void) {
+/* func_801FDE2C */
+MATCH void Scene_Mode3BeginAtStep50(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 3;
     g_ScenarioState.step     = 0x32;

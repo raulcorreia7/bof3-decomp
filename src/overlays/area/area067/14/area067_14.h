@@ -34,13 +34,21 @@ ASSERT_OFFSET(AreaRippleQuad, height, 0x06);
 ASSERT_OFFSET(AreaRippleQuad, angle, 0x08);
 ASSERT_SIZE(AreaRippleQuad, 0x0A);
 
-void func_801F31C8(AreaRippleQuad* quad);
-void func_801F3394(AreaRippleQuad* quad);
-void func_801F358C(AreaRippleQuad* quad);
-void func_801F3AD8(AreaRippleQuad* quad);
-void func_801F38A0(s16* row);
+/* func_801F31C8 */
+void Area_RippleDrawRays(AreaRippleQuad* quad);
+/* func_801F3394 */
+void Area_RippleDrawDisc(AreaRippleQuad* quad);
+/* func_801F358C */
+void Area_RippleDrawRings(AreaRippleQuad* quad);
+/* func_801F3AD8 */
+void Area_RippleDrawCurtain(AreaRippleQuad* quad);
+/* func_801F38A0 */
+void Area_DropDraw(s16* row);
+/* func_801F39D8 */
+void Area_DropsDraw(s32 x, s32 y, u32 sprite_id);
 /* func_801F3A9C */
 s16* Area_FindFreeEffectRow(void);
-void func_801F3D54(s16* row);
+/* func_801F3D54 */
+void Area_DropLaunch(s16* row);
 
 #endif

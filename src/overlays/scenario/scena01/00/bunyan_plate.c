@@ -25,7 +25,7 @@ MATCH void Scene_BunyanPlateRun(void) {
             break;
         case 2:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                SND_SEPlay(0x103);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                 g_ScenarioState.step = 10;
                 g_GameFlags |= 0x1E;
             }
@@ -33,7 +33,7 @@ MATCH void Scene_BunyanPlateRun(void) {
         case 10:
             Game_SetScriptActive();
             g_ScenarioState.step = 11;
-            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, 0x540000, 0x1D0000, 0x81);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, 0x540000, 0x1D0000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             g_GamePrevSelection = 11;
             break;
         case 11:

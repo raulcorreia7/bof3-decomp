@@ -33,7 +33,8 @@ extern AreaQuadCell D_801F52F4[];
 #define AREA_QUAD_PART_WORD     (AREA_QUAD_PART_TAG | AREA_QUAD_PART_TILE)
 extern u8 D_801F532C[];
 
-void func_801F3D18(s32);
+/* func_801F3D18 */
+void Area_LightColumnCopyFrame(s32);
 
 /* One bit per spawn-gate flag byte. */
 extern u8  D_80144FC4[];
@@ -51,10 +52,14 @@ extern u8 D_801F56D0[];
 /* The event phase the countdown picks, added to 0x5C to index the spawn-gate flags. */
 extern u8 D_801F56F8;
 
-void func_801F2DC4(void);
-void func_801F2E78(s32* first, s32* second);
-void func_801F30C0(s32 x, s32 y, s16 radius, u16 angle);
-void func_801F3280(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
+/* func_801F2DC4 */
+void Area_BeamBarrierTurnParty(void);
+/* func_801F2E78 */
+void Area_BeamBarrierDrawLine(s32* first, s32* second);
+/* func_801F30C0 */
+void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle);
+/* func_801F3280 */
+void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
 
 /* func_801F4188 */
 s32  Scene_EventBegin(void);

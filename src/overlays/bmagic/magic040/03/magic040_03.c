@@ -42,7 +42,7 @@ MATCH void BMagic_EnlightenStart(void) {
         i++;
     } while (i < 16);
     g_GfxPalettePending = 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 /* func_801EEDFC */

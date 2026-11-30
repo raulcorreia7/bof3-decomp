@@ -37,7 +37,7 @@ MATCH void func_801EED30(void) {
     g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
     g_BattleEffects[slot & BYTE_MASK].header.mode  = 0;
     SELF(PartyMember)->param.tick += 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 /* func_801EEE78 */

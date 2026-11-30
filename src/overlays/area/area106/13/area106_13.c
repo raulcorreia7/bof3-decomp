@@ -32,9 +32,9 @@ MATCH void Area_TidalCavesInnerRingTurn(void) {
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 16U) {
         if (SYS_TestFlag(g_SceneEventFlags, 79) != 0) {
-            SND_SEPlay(0x200);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
         } else {
-            SND_SEPlay(0x201);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         }
         SELF(Actor)->unk_0A = 0;
         SELF(Actor)->header.step += 1;

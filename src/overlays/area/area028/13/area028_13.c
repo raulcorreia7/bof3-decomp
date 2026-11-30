@@ -228,7 +228,7 @@ MATCH void func_801F3060(void) {
     s16 scale;
 
     Camera_SetMatrix(scratch);
-    GFX_AddDitheredDrawMode(3u, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
 
     D_801F3E00 = MEM_PTR(AreaSlotWork, AREA_WORK);
     i          = 0u;
@@ -267,7 +267,7 @@ MATCH void func_801F318C(s16 radius) {
     s32      angle = 65408;
     s8       i     = 0;
 
-    GFX_AddDitheredDrawMode(3u, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK);
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK);
     Camera_SetMatrix(scratch);
 
     pos[0] = SELF(Actor)->pos.x.fixed;

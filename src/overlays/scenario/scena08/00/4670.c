@@ -110,7 +110,7 @@ MATCH void func_801FB270(void) {
             if (g_GameStateIndex == 2) {
                 break;
             }
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             SND_BGMResume(0x6C);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0B));
             g_ScriptVars[0]++;

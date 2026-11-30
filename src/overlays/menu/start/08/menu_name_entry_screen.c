@@ -52,7 +52,7 @@ MATCH void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
                         break;
                 }
             } else if (col != 11 || row < 3) {
-                UI_TextDraw(x, y, 0, 1, cell);
+                UI_TextDraw(x, y, UI_TEXT_NORMAL, 1, cell);
             }
             if (col == 4 || col == 9) {
                 x += 0x1C;

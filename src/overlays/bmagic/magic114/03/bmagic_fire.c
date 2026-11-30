@@ -88,7 +88,8 @@ MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
     g_GfxPrimCursor += sizeof(POLY_G3);
 }
 
-MATCH void func_801EF6A8(void) {
+/* func_801EF6A8 */
+MATCH void BMagic_FireWhipSetModelMatrix(void) {
     PartyMember* src;
     SVECTOR      pos;
     SVECTOR      rot;
@@ -207,12 +208,13 @@ MATCH void BMagic_FireWhipDrawTrail(void) {
     Area_CellAddPrim(x, y, 0, sizeof(POLY_G4));
 }
 
-MATCH void func_801EFDD8(void) {
+/* func_801EFDD8 */
+MATCH void BMagic_FireWhipBeamTask(void) {
     SYS_DISPATCH_BYTE(D_801F1230, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_FireWhipDrawBeamGlow();
-        func_801F04D4(SELF(PartyMember)->param.tick);
-        func_801F0004();
+        BMagic_FireWhipDrawBeamBehind(SELF(PartyMember)->param.tick);
+        BMagic_FireWhipDrawBeamOver();
     }
 }
 
@@ -275,7 +277,8 @@ MATCH void BMagic_FireWhipBeamFade(void) {
     }
 }
 
-MATCH void func_801F0004(void) {
+/* func_801F0004 */
+MATCH void BMagic_FireWhipDrawBeamOver(void) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -352,7 +355,8 @@ MATCH void func_801F0004(void) {
     }
 }
 
-MATCH void func_801F04D4(s32 semi) {
+/* func_801F04D4 */
+MATCH void BMagic_FireWhipDrawBeamBehind(s32 semi) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -505,7 +509,8 @@ MATCH void BMagic_FireWhipDrawBeamGlow(void) {
     }
 }
 
-MATCH void func_801F0D08(void) {
+/* func_801F0D08 */
+MATCH void BMagic_FireWhipRunScript(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801F1230 + 3, SELF(PartyMember)->header.step);
     g_Scripts = AREA_SCRIPT_TABLE;
@@ -530,7 +535,8 @@ MATCH void func_801F0D6C(void) {
     Area_AddGridActor();
 }
 
-MATCH void func_801F0E4C(void) {
+/* func_801F0E4C */
+MATCH void BMagic_FireWhipAnimStep(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Effect_Reset();
         return;

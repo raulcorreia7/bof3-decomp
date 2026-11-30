@@ -33,7 +33,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
         case 4:
             if (g_ScriptVars[0] == 0xE) {
                 SND_XAStartStream(1, 1);
-                SND_SEPlay(0x203);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
                 g_ScriptVars[1]      = 0;
                 g_ScriptVars[3]      = 0;
                 g_ScenarioState.step = 5;
@@ -48,12 +48,12 @@ MATCH void Scene_BalioSunderPart1Run(void) {
                 g_ScriptVars[3]          = 0;
                 g_ScriptVars[0]          = 0x15;
                 g_ScenarioState.step     = 0xF;
-                SND_SEPlay(0x204);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             }
             break;
         case 15:
             if (g_ScriptVars[0] == 0x19) {
-                SND_SEPlay(0x201);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
                 g_ScenarioState.step = 0x10;
             }
@@ -109,7 +109,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
             }
             g_ScenarioState.step = 0x18;
             SYS_SetFlag(g_SceneFlags, 0x36);
-            Game_RequestAreaChange(AREA_ID_MCNEIL, 0x200000, 0x160000, 0x84);
+            Game_RequestAreaChange(AREA_ID_MCNEIL, 0x200000, 0x160000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             g_GamePrevSelection = 1;
             break;
         case 24:
@@ -138,7 +138,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
             g_ScriptVars[2] = 6;
             D_80146871 ^= 1;
             g_ScenarioState.step = 0x1D;
-            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, 0x530000, 0x230000, 0x87);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, 0x530000, 0x230000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             break;
         case 29:
             if (g_ScriptVars[0] == 6) {

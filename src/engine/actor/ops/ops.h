@@ -52,8 +52,8 @@ typedef enum ActorScriptStage {
 
 /* Opcodes 0x90 to 0x9F of the actor script: spawn a helper actor. */
 typedef enum ActorScriptSpawn {
-    ACTOR_SCRIPT_SPAWN_CLAIM_AT_SCREEN_FIRST = 0x90, /* args: [dx] [dy]; Actor_ClaimSlot at the screen position; the opcode minus this is the helper kind, 0 to 5 */
-    ACTOR_SCRIPT_SPAWN_AT_ACTOR_FIRST        = 0x98, /* args: [dx] [dy]; Actor_SpawnHelper at the actor; the opcode minus this is the helper kind, 0 to 5 */
+    ACTOR_SCRIPT_SPAWN_CLAIM_AT_SCREEN_FIRST = 0x90, /* args: [dx] [dy]; Actor_ClaimSlot at the screen position; the opcode minus this is the helper type, 0 to 5 */
+    ACTOR_SCRIPT_SPAWN_AT_ACTOR_FIRST        = 0x98, /* args: [dx] [dy]; Actor_SpawnHelper at the actor; the opcode minus this is the helper type, 0 to 5 */
     ACTOR_SCRIPT_SPAWN_WAIT_ALIVE            = 0x9F, /* hold the cursor while the spawned actor is in use */
 } ActorScriptSpawn;
 

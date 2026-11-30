@@ -39,9 +39,12 @@ void Area_Update(void);
 /* func_801F3BC4 */
 /* func_801F4E3C */
 void Area_TidalCavesWalkLeaderStep(void);
-void func_801F5418(s32 value, s32 flag);
-void func_801F555C(s16 x, s16 y, u8 row);
-void func_801F564C(void);
+/* func_801F5418 */
+void Area_TorchGaugeDrawBar(s32 value, s32 flag);
+/* func_801F555C */
+void Area_TorchGaugeDrawSprite(s16 x, s16 y, u8 row);
+/* func_801F564C */
+void Area_TorchGaugeUpdate(void);
 /* func_801F5738 */
 void Area_FollowLeaderDraw(void);
 
@@ -56,7 +59,8 @@ extern WorldMapMarker D_801F6AF8[6];
 /* sig-kept: the retail walk step tests the result unextended; the engine's s8 return adds an sll/sra. */
 s32 func_801A79A4(s32 handler_x, s32 handler_y);
 
-u8         func_801F4AE4(s32, s32, s32);
+/* func_801F4AE4 */
+u8         Area_TurnToFreeFacing(s32, s32, s32);
 /* The area CLUT: the first 32 entries of the palette mirror at GAME_PALETTE_MIRROR. */
 extern u16 D_800396C0[];
 
@@ -67,7 +71,8 @@ extern u16 D_80145A54[];
 
 /* func_801F4608 */
 void Area_TidalCavesWalkLeaderByPad(s32 input);
-void func_801F5BB0(s32 actor);
+/* func_801F5BB0 */
+void Area_DrawRisingGroundQuad(s32 actor);
 
 void func_801F656C(void);
 s32  func_801F66D0(s16 cell_x, s16 cell_y);

@@ -96,7 +96,7 @@ MATCH void func_801F30BC(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(state + 0x63C, 137);
-                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, TO_COORD(0x2A), TO_COORD(0x1A), 7);
+                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, TO_COORD(0x2A), TO_COORD(0x1A), FACING_LEFT);
             done:
                 g_SceneEventState.mode = 0;
                 *state                 = 0;

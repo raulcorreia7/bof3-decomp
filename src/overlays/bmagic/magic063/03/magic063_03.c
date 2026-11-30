@@ -154,8 +154,8 @@ MATCH void func_801EF1C8(void) {
         }
         i++;
     } while (i < 0x5C);
-    SND_SEQueueSelection(0x101);
-    SND_SEQueueSelection(0x102);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
     SELF(PartyMember)->header.step++;
 }
 

@@ -349,7 +349,7 @@ MATCH void func_801FC0F4(u8 actor_id) {
     if (g_GameCellType == 0) {
         if (g_Actors[actor_id].pos.x.fixed + TO_COORD(1) + COORD_HALF >= g_Game.members[0].pos.x.fixed && g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - TO_COORD(1) - COORD_HALF &&
             g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed + TO_COORD(1) && g_Actors[actor_id].pos.y.fixed + TO_COORD(4) >= g_Game.members[0].pos.y.fixed) {
-            func_801FCB54();
+            Scene_ManorAreaPart2Begin();
         }
     }
 }
@@ -358,7 +358,7 @@ MATCH void func_801FC1A4(u8 actor_id) {
     if (g_GameCellType == 0) {
         if (g_Actors[actor_id].pos.y.fixed + TO_COORD(1) >= g_Game.members[0].pos.y.fixed && g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - TO_COORD(4) &&
             g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - TO_COORD(1) - COORD_HALF && g_Actors[actor_id].pos.x.fixed + TO_COORD(1) + COORD_HALF >= g_Game.members[0].pos.x.fixed) {
-            func_801FCB54();
+            Scene_ManorAreaPart2Begin();
         }
     }
 }
@@ -372,7 +372,7 @@ MATCH void func_801FC308(u8 actor_id) {
     if (g_GameCellType == 0) {
         if (g_Game.members[0].pos.y.fixed <= g_Actors[actor_id].pos.y.fixed && g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - TO_COORD(5) &&
             g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - TO_COORD(1) && g_Actors[actor_id].pos.x.fixed + TO_COORD(1) >= g_Game.members[0].pos.x.fixed) {
-            func_801FCB54();
+            Scene_ManorAreaPart2Begin();
         }
     }
 }
@@ -445,7 +445,8 @@ MATCH void func_801FC9CC(void) {
     }
 }
 
-MATCH void func_801FCB54(void) {
+/* func_801FCB54 */
+MATCH void Scene_ManorAreaPart2Begin(void) {
     g_ScriptVars[0]          = 31;
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -661,26 +662,30 @@ MATCH void Scene_ManorCourtyardPart1BeginAtStep30(void) {
     g_ScenarioState.state_04 = 2;
 }
 
-MATCH void func_801FD53C(void) {
+/* func_801FD53C */
+MATCH void Scene_Mode27BeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0xA;
     g_ScenarioState.state_04 = 0x1B;
 }
 
-MATCH void func_801FD574(void) {
+/* func_801FD574 */
+MATCH void Scene_Mode23Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0;
     g_ScenarioState.state_04 = 0x17;
 }
 
-MATCH void func_801FD5A8(void) {
+/* func_801FD5A8 */
+MATCH void Scene_Mode25Begin(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_ALL();
     g_ScenarioState.step     = 0;
     g_ScenarioState.state_04 = 25;
 }
 
-MATCH void func_801FD5FC(void) {
+/* func_801FD5FC */
+MATCH void Scene_Mode25BeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.step = 10;
     SCRIPT_VARS_CLEAR_ALL();
@@ -692,13 +697,15 @@ MATCH void func_801FD65C(void) {
     SYS_SetFlag(g_SceneFlags, 0x31U);
 }
 
-MATCH void func_801FD684(void) {
+/* func_801FD684 */
+MATCH void Scene_Mode26BeginAtStep25(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x19;
     g_ScenarioState.state_04 = 0x1A;
 }
 
-MATCH void func_801FD6BC(void) {
+/* func_801FD6BC */
+MATCH void Scene_Mode27BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 5;
     g_ScenarioState.state_04 = 0x1B;

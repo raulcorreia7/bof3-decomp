@@ -1533,7 +1533,7 @@ g_SndSERecord = { addr = 0x8018B404, type = "u16", source = "The record index of
 g_SndSEBank = { addr = 0x8018B408, type = "u16", source = "The bank of the SE being played, written by SND_SEPlay before it calls g_SndSEReaders." }
 g_SndReservedVoiceAttr = { addr = 0x8018B450, type = "SpuVoiceAttr", source = "The attributes SND_Init sets on SPU voices 16 to 23 (SPU_16CH to SPU_23CH), set right after SND_Init calls SsSetReservedVoice(0x10); the PsyQ headers in the tree do not say what that call reserves." }
 g_EmiSectorPosition = { addr = 0x8018B490, type = "CdlLOC", source = "The position of the sector CD_OnReady just read, compared with the sector the loader expects." }
-g_EmiVramType = { addr = 0x8018B4A0, type = "u8", source = "The base kind of the graphics strip EMI_LoadToVram unpacks from g_EmiLoadArg: added to the step in the top byte of each ring slot's entry." }
+g_EmiVramType = { addr = 0x8018B4A0, type = "u8", source = "The base type of the graphics strip EMI_LoadToVram unpacks from g_EmiLoadArg: added to the step in the top byte of each ring slot's entry." }
 g_EmiVramRow = { addr = 0x8018B4A4, type = "u8", source = "The row of the graphics strip EMI_LoadToVram unpacks from g_EmiLoadArg; it advances when the step wraps at g_EmiVramEntryCount." }
 g_EmiVramEntryCount = { addr = 0x8018B4A8, type = "u8", source = "The number of entries in one row of the graphics strip EMI_LoadToVram unpacks from g_EmiLoadArg." }
 g_EmiVramStep = { addr = 0x8018B4AC, type = "u8", source = "The current entry of the graphics strip EMI_LoadToVram dispatches; it wraps to 0 at g_EmiVramEntryCount." }

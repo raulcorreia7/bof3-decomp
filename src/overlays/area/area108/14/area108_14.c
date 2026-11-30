@@ -818,7 +818,8 @@ MATCH void func_801F4F0C(void) {
     }
 }
 
-MATCH u8 func_801F4F60(s32 x, s32 y) {
+/* func_801F4F60 */
+MATCH u8 Area_TestCellFacing(s32 x, s32 y) {
     u8  actor_slot;
     s32 i;
 

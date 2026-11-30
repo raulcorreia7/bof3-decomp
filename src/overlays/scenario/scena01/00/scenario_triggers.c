@@ -177,7 +177,8 @@ MATCH void Scene_FarmPart5Begin(void) {
     }
 }
 
-MATCH void func_801FD4F0(void) {
+/* func_801FD4F0 */
+MATCH void Scene_Mode23Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -185,7 +186,8 @@ MATCH void func_801FD4F0(void) {
     g_ScenarioState.state_04 = 23;
 }
 
-MATCH void func_801FD534(void) {
+/* func_801FD534 */
+MATCH void Scene_Mode23BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 5;
     g_ScriptVars[1]          = 0;
@@ -193,7 +195,8 @@ MATCH void func_801FD534(void) {
     g_ScenarioState.state_04 = 23;
 }
 
-MATCH void func_801FD57C(void) {
+/* func_801FD57C */
+MATCH void Scene_Mode23BeginAtStep2(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 2;
     g_ScriptVars[1]          = 0;
@@ -361,7 +364,7 @@ MATCH s32 Scene_StartPositionEvent(s32 x, s32 y) {
         if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
             if (x == TO_COORD_HALF(84) && (u32)(FIX_INT(y) - 28) < 2U) {
                 Game_SetScriptActive();
-                SND_SEPlay(0x202);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
                 g_ScenarioState.state_04 = 21;
                 return 1;
             }

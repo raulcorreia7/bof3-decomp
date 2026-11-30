@@ -64,7 +64,7 @@ MATCH void BMagic_HypnotizeChildInit(void) {
     SELF(PartyMember)->unk_09      = 0;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 /* func_801EEF48 */
@@ -89,7 +89,7 @@ MATCH void BMagic_HypnotizeChildChime(void) {
     temp_v0                  = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer = temp_v0;
     if (!(temp_v0 & 0x1F)) {
-        SND_SEQueueSelection(0x101);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.mode += 1;
     }

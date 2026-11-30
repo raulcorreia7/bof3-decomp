@@ -28,7 +28,7 @@ MATCH void BMagic_RemedyStart(void) {
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
     g_GfxPalettePending                                          = 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 1;
     SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode++;

@@ -5,7 +5,8 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EECDC(void) {
+/* func_801EECDC */
+MATCH void BMagic_WeretigerNextMode(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -98,7 +99,7 @@ MATCH void BMagic_WeretigerBurst(void) {
     g_BattleEffects[effect_slot].header.mode  = 1;
     g_BattleEffects[effect_slot].target.party = task;
     SELF(PartyMember)->param.tick &= 0xFE;
-    SND_SEPlay(0x101);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     SELF(PartyMember)->header.step++;
 }
 
@@ -133,7 +134,8 @@ MATCH void func_801EF0E0(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF20C(void) {
+/* func_801EF20C */
+MATCH void BMagic_WeretigerFreeFadeTarget(void) {
     u8 timer;
 
     timer = SELF(PartyMember)->unk_09;
@@ -197,7 +199,7 @@ MATCH void BMagic_WeretigerFadeIn(void) {
         func_801DDAB4(g_Game.members[g_Battle.active_battler].chr.status);
         GFX_PaletteUploadRows();
         SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-        SND_SEPlay(0x102);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
         battler->header.step += 1;
     }
     g_Self = battler;
@@ -275,11 +277,13 @@ MATCH void BMagic_WeretigerCopyRun(void) {
     }
 }
 
-MATCH void func_801EF87C(void) {
+/* func_801EF87C */
+MATCH void BMagic_WeretigerNextStep(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF89C(void) {
+/* func_801EF89C */
+MATCH void BMagic_WeretigerCopyDispatch(void) {
     Callback table[2] = {BMagic_WeretigerCopySpawn, func_801F001C};
 
     table[SELF(PartyMember)->unk_03]();

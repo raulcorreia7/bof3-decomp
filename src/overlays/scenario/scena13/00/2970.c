@@ -131,8 +131,8 @@ MATCH void func_801F9A44(void) {
     switch (g_ScenarioState.step) {
         case 0:
             SND_BGMFadeOut(g_SndBGMId, 0x64, 8);
-            SND_SEPlay(0x208);
-            SND_SEPlay(0x207);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
             g_ScenarioState.step = 1;
             break;
         case 1:
@@ -168,8 +168,8 @@ MATCH void func_801F9A44(void) {
             break;
         }
         case 5:
-            SND_SEPlay(0x20A);
-            SND_SEPlay(0x209);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
             SND_BGMPlay(g_SndBGMId, 0x6E, 0x20);
             g_ScenarioState.timer_06 = 0x30;
             g_ScenarioState.step     = 6;
@@ -186,8 +186,8 @@ MATCH void func_801F9A44(void) {
             g_ScenarioState.step     = 0;
             break;
         case 10:
-            SND_SEPlay(0x20A);
-            SND_SEPlay(0x209);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
             g_ScenarioState.timer_06 = 0x1E;
             g_ScenarioState.step     = 0xB;
             break;

@@ -87,7 +87,7 @@ MATCH void func_801EF0D4(void) {
         } else {
             battler = &g_Game.members[SELF(PartyMember)->unk_04];
         }
-        SND_SEQueueSelection(0x100);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         SELF(PartyMember)->facing = battler->facing;
         task                      = SELF(PartyMember);
         WorldPos_Copy(&task->pos, &battler->pos);

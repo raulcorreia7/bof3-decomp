@@ -24,7 +24,7 @@ MATCH void BMagic_DrainStart(void) {
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick      = SELF(PartyMember)->param.tick + 1;
     }
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
 }
 

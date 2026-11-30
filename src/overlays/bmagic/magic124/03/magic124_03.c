@@ -46,7 +46,7 @@ MATCH void BMagic_ThundrBreathStart(void) {
         BMAGIC_EFFECT_SLOTS[slot].target.party = task;
         SELF(PartyMember)->param.tick++;
     }
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 #include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"

@@ -570,7 +570,7 @@ MATCH void Battle_PartyDamageStart(void) {
     }
     check_work = g_Game.current;
     if (check_work->u.turn.hp_change < 0 || check_work->u.turn.ap_change < 0) {
-        SND_SEQueueSelection(0x206);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 6));
     }
     if (!(g_Battle.flags & BATTLE_STATE_DAMAGE_APPLIED)) {
         action_type = g_BattleActionType_nv;
@@ -673,7 +673,7 @@ MATCH void Battle_PartyRecoilStart(void) {
     Effect_RotatePosition(work);
     SELF(PartyMember)->timer = 4;
     Battle_IsPartyMemberBlocked();
-    SND_SEQueueSelection(0x205);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 5));
     SELF(PartyMember)->unk_03 += 1;
 }
 
@@ -945,7 +945,7 @@ MATCH void Battle_PartySurviveWithOneHp(void) {
         spad2                              = SELF(PartyMember);
         g_BattleEffects[slot].target.party = spad;
         Script_Select((spad2->facing + 4) & BYTE_MASK);
-        SND_SEQueueSelection(0x206);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 6));
         if (g_Battle.outcome.event_flags == 0) {
             Battle_OpenPanel();
             Battle_SetTextPartyName(SELF(PartyMember)->slot);
@@ -1002,7 +1002,7 @@ MATCH void Battle_PartyKnockoutBreakGear(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].target.party = owner;
         Script_Select((work->facing + 4) & BYTE_MASK);
-        SND_SEQueueSelection(0x206);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 6));
         if (g_Battle.outcome.event_flags == 0) {
             Battle_OpenPanel();
             cue = 0x3B;
@@ -1101,7 +1101,7 @@ MATCH void Battle_PartyApplyHpChange(void) {
         if (value >= 0) {
             Battle_PlayEffectSE(0);
         } else {
-            SND_SEQueueSelection(0x206);
+            SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 6));
         }
         entry         = g_Game.current;
         amount        = entry->chr.hp - entry->u.turn.hp_change;
