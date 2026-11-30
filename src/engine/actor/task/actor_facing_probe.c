@@ -79,7 +79,7 @@ MATCH void Actor_CopyLeaderSprite(void) {
     FIELD(u16, g_Self, 0x2Cu) = g_Game.members[0].unk_2C.value;
     SELF(Actor)->palette_8bit = PALETTE_TYPE_CELLS_2;
     SELF(Actor)->unk_4C       = D_80145EDC;
-    SELF(Actor)->unk_2B       = 1;
+    SELF(Actor)->rotation     = 1;
     SELF(Actor)->draw_layer   = g_Game.members[0].unk_29;
     /* The work pointer cell is re-read once per store; the second read is kept in its own local so both reads stay in the original load-then-store order. */
     work                      = SELF(Actor);

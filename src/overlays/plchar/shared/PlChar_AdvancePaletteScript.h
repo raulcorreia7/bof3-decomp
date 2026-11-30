@@ -25,7 +25,7 @@ MATCH static void PlChar_AdvancePaletteScript(void) {
         done = 1;
     }
     if (done & 0xFF) {
-        SELF(Actor)->unk_2B                = 0;
+        SELF(Actor)->rotation              = 0;
         g_Game.current->u.field.mode.value = 0;
     }
 }

@@ -274,7 +274,7 @@ NON_MATCHING void Area_AddGridActor(void) {
     key += col;
 
     zero  = (COORD_FRAC(SELF(Actor)->pos.x) == 0);
-    table = &g_SpriteCellRotations[SELF(Actor)->unk_2B * 3];
+    table = &g_SpriteCellRotations[SELF(Actor)->rotation * 3];
     if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
         ptr = table + 1 + zero;
     } else {

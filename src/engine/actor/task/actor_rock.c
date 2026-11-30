@@ -668,7 +668,7 @@ MATCH void Actor_ProjectileTrailStart(void) {
     SELF(Actor)->sheet_page   = 0x1D;
     SELF(Actor)->sheet_row    = 0;
     SELF(Actor)->unk_4C       = record->unk_4C;
-    SELF(Actor)->unk_2B       = 1;
+    SELF(Actor)->rotation     = 1;
     SELF(Actor)->draw_layer   = record->draw_layer;
     SELF(Actor)->unk_48       = 0;
     {

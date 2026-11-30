@@ -231,7 +231,7 @@ typedef struct Actor {
     u8              palette_8bit;      /* 0x28 - sprite: palette type, nonzero draws 8-bit (Area_BuildClut) */
     u8              draw_layer;        /* 0x29 - the ordering-table layer GFX_AddPrim files its primitives in */
     u8              mirror;            /* 0x2A - sprite: mirror flag, 0 or 1 (Area_DrawObjectSprite) */
-    u8              unk_2B;            /* 0x2B */
+    u8              rotation;          /* 0x2B - sprite: row of g_SpriteCellRotations that Area_AddGridActor reads (3 entries per row) */
     u16             unk_2C;            /* 0x2C */
     u16             screen_x;          /* 0x2E - HUD banner and marker screen x */
     s16             screen_y;          /* 0x30 - HUD banner and marker screen y */

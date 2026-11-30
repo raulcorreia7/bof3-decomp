@@ -21,7 +21,7 @@ MATCH static void PlChar_AdvanceScript(void) {
         }
     }
     if (done & BYTE_MASK) {
-        SELF(Actor)->unk_2B                         = 0;
+        SELF(Actor)->rotation                       = 0;
         g_Game.current->u.field.mode.unsigned_value = 0;
     }
 }
