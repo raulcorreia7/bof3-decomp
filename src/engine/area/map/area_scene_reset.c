@@ -149,7 +149,7 @@ MATCH void func_80167E00(void) {
             continue;
         }
         for (slot = 0; slot < MEM(u8, SCENE_TABLE_BASE); slot++) {
-            if (SCENE_SLOTS[slot].script_section == SELF(Actor)->unk_2C) {
+            if (SCENE_SLOTS[slot].script_section == SELF(Actor)->script_section) {
                 break;
             }
         }

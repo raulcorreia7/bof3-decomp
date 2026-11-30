@@ -3457,7 +3457,7 @@ MATCH void Fishing_ShopDrawEquipment(s16 x, s16 y) {
         UI_TextDraw((s16)(x + 28), (s16)(y + 40), SELF(Actor)->option_flags & ACTOR_OPT_KEEP_FACING, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
     }
     UI_TextDraw((s16)(x0 + 51), (s16)(y0 + 71), UI_TEXT_NORMAL, 5U, D_801E21D9);
-    guide = SELF(Actor)->unk_2C;
+    guide = SELF(Actor)->script_section;
     if (guide != 0xFFFF) {
         UI_TextDraw(25, 154, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, guide));
     }

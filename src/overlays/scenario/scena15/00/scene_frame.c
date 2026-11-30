@@ -545,13 +545,13 @@ MATCH static void func_801F8958(void) {
 
     actor = SELF(Actor);
     for (i = 0; i < ACTOR_COUNT; i++) {
-        if (func_801ACE9C(g_Actors[i].unk_2C) == 0x261) {
+        if (func_801ACE9C(g_Actors[i].script_section) == 0x261) {
             work             = &g_Actors[i];
             g_Self           = work;
             work->draw_layer = 3;
             Area_AddGridActor();
         }
-        if (func_801ACE9C(g_Actors[i].unk_2C) == 0x308 && SYS_TestFlag(g_SceneFlags, 0x11)) {
+        if (func_801ACE9C(g_Actors[i].script_section) == 0x308 && SYS_TestFlag(g_SceneFlags, 0x11)) {
             work             = &g_Actors[i];
             g_Self           = work;
             work->draw_layer = 3;

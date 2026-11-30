@@ -88,7 +88,7 @@ MATCH static void Scene_SparkleShrink(void) {
     func_801F8534();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if ((SELF(Actor)->frame_cells & 0x3) == 0) {
-        SELF(Actor)->unk_2C -= 1;
+        SELF(Actor)->script_section -= 1;
     }
     if (SELF(Actor)->frame_cells == 2) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0C));
@@ -160,7 +160,7 @@ MATCH static void Scene_SmallSparkleRingTighten(void) {
     func_801F85F0((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->unk_32);
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if ((SELF(Actor)->frame_cells & 0x3) == 0) {
-        SELF(Actor)->unk_2C -= 1;
+        SELF(Actor)->script_section -= 1;
     }
     count                    = SELF(Actor)->unk_32 - 1;
     timer                    = SELF(Actor)->frame_cells - 1;
@@ -586,7 +586,7 @@ MATCH static void func_801F8534(void) {
     SELF(Actor)->screen_y = screen_y;
     func_801F8108((s16)SELF(Actor)->screen_x, (s16)screen_y);
     func_801F81F4(SELF(Actor)->script_pc);
-    func_801F823C((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->unk_32, (s16)SELF(Actor)->unk_2C);
+    func_801F823C((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->unk_32, (s16)SELF(Actor)->script_section);
 }
 
 /* Draw a 16-slice disc of blended quads around (x, y); the colours keep retail's store order, which setRGB0..3 change. */

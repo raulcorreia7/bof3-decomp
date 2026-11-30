@@ -176,7 +176,7 @@ MATCH static void Scene_TeepoMyriaFightsRun(void) {
                 break;
             }
             for (i = 0; i < ACTOR_COUNT; i++) {
-                if (func_801ACE9C(g_Actors[i].unk_2C) == 0x308) {
+                if (func_801ACE9C(g_Actors[i].script_section) == 0x308) {
                     g_Actors[i].unk_77 = 0x24;
                     g_Actors[i].unk_7E = 0;
                     break;
