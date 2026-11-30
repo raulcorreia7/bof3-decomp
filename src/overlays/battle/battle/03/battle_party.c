@@ -465,8 +465,8 @@ MATCH void func_801DFC20(void) {
 }
 
 /* func_801DFC70 */
-MATCH void Battle_PartyRunMode6Step1(void) {
-    g_BattlePartyMode6Step1PhaseRoutines[SELF(PartyMember)->unk_03]();
+MATCH void Battle_PartyRunDamage(void) {
+    g_BattlePartyDamagePhaseRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* FAKE: a second symbol forces the separate %hi/%lo load retail has. */
@@ -652,8 +652,8 @@ MATCH void Battle_PartyDamageEnd(void) {
 }
 
 /* func_801E046C */
-MATCH void Battle_PartyRunMode6Step3(void) {
-    (*g_BattlePartyMode6Step3PhaseRoutines[SELF(PartyMember)->unk_03])();
+MATCH void Battle_PartyRunRecoil(void) {
+    (*g_BattlePartyRecoilPhaseRoutines[SELF(PartyMember)->unk_03])();
 }
 
 MATCH void Battle_PartyRecoilStart(void) {
@@ -1017,8 +1017,8 @@ MATCH void Battle_PartyKnockoutBreakGear(void) {
 }
 
 /* func_801E1298 */
-MATCH void Battle_PartyRunMode6Step4Phase(void) {
-    (*g_BattlePartyMode6Step4PhaseSubRoutines[SELF(PartyMember)->unk_04])();
+MATCH void Battle_PartyRunKnockoutPhase(void) {
+    (*g_BattlePartyKnockoutPhaseRoutines[SELF(PartyMember)->unk_04])();
 }
 
 /* when no active local damage row carries the 0x2000 flag, marks the local work word, records the work

@@ -682,8 +682,8 @@ MATCH void Battle_EnemyEnterStep1(void) {
 }
 
 /* func_801E3BD0 */
-MATCH void Battle_EnemyRunMode6Step1(void) {
-    g_BattleEnemyMode6Step1PhaseRoutines[SELF(PartyMember)->unk_03]();
+MATCH void Battle_EnemyRunDamage(void) {
+    g_BattleEnemyDamagePhaseRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* FAKE: a second symbol forces the separate %hi/%lo load retail has. */
@@ -863,8 +863,8 @@ MATCH u8 Battle_CanEnemyReprisal(void) {
 }
 
 /* func_801E4490 */
-MATCH void Battle_EnemyRunMode6Step3(void) {
-    g_BattleEnemyMode6Step3PhaseRoutines[SELF(PartyMember)->unk_03]();
+MATCH void Battle_EnemyRunRecoil(void) {
+    g_BattleEnemyRecoilPhaseRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* clears the current enemy's deferred halfword, resets the local work point pair, runs the mirror helper,
