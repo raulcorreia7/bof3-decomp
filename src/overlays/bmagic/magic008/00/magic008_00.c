@@ -24,7 +24,7 @@ MATCH static void BMagic_SkillStrikeGrowInit(void) {
     Battle_SelectActiveBattlerScript(0xC, 2);
     BMAGIC_ALLOC_BATTLER_EFFECT();
     work                                            = SELF(PartyMember);
-    g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+    g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
     g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_SKILL_STRIKE;
@@ -70,7 +70,7 @@ MATCH static void BMagic_SkillStrikeGlowInit(void) {
     BMAGIC_ALLOC_BATTLER_EFFECT();
     work                                            = SELF(PartyMember);
     g_BattleEffects[index & BYTE_MASK].header.mode  = 1;
-    g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+    g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_SKILL_STRIKE;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
@@ -120,7 +120,7 @@ MATCH static void BMagic_SkillStrikeDashInit(void) {
         BMAGIC_ALLOC_BATTLER_EFFECT();
         work                                            = SELF(PartyMember);
         g_BattleEffects[index & BYTE_MASK].header.mode  = 3;
-        g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+        g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
         g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_SKILL_STRIKE;
         g_BattleEffects[index & BYTE_MASK].unk_0B       = i;
@@ -171,7 +171,7 @@ MATCH static void BMagic_SkillStrikeTwoBlowsInit(void) {
     BMAGIC_ALLOC_BATTLER_EFFECT();
     work                                            = SELF(PartyMember);
     g_BattleEffects[index & BYTE_MASK].header.mode  = 4;
-    g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+    g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_SKILL_STRIKE;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
@@ -215,7 +215,7 @@ MATCH static void BMagic_SkillStrikeThreeBlowsInit(void) {
     BMAGIC_ALLOC_BATTLER_EFFECT();
     work                                            = SELF(PartyMember);
     g_BattleEffects[index & BYTE_MASK].header.mode  = 5;
-    g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+    g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_SKILL_STRIKE;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
@@ -265,7 +265,7 @@ MATCH static void BMagic_SkillStrikeInit(void) {
     BMAGIC_ALLOC_BATTLER_EFFECT();
     work                                            = SELF(PartyMember);
     g_BattleEffects[index & BYTE_MASK].header.mode  = BMAGIC_SKILL_STRIKE_EFFECT_STRIKE;
-    g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+    g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_SKILL_STRIKE;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
@@ -296,14 +296,14 @@ MATCH static void BMagic_SkillStrikeSpawnFollowUp(void) {
         if (Battle_CanTarget(g_BMagicSkillStrikeSpawnFollowUpStepHandlers[SELF(PartyMember)->pick.variant & 3], g_Battle.target_selector) & BYTE_MASK) {
             slot                               = Battle_AllocEffect(1, 72);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
-            g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant;
+            g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
             g_BattleEffects[slot].arg.unk_09   = 21;
             g_BattleEffects[slot].unk_0A       = 8;
             SELF(PartyMember)->param.tick++;
         } else {
             slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
             work                               = SELF(PartyMember);
-            g_BattleEffects[slot].unk_04       = 8;
+            g_BattleEffects[slot].pick.variant = 8;
             g_BattleEffects[slot].arg.unk_09   = 21;
             g_BattleEffects[slot].unk_0A       = 8;
             g_BattleEffects[slot].target.party = work;

@@ -407,7 +407,7 @@ MATCH static void BMagic_AccessionDomeSpawnRays(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_ACCESSION_EFFECT_RAY;
         g_BattleEffects[slot].target.party = work;
-        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant & 0xF;
+        g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant & 0xF;
         SELF(PartyMember)->param.tick += 1;
         SELF(PartyMember)->pick.variant += 1;
     }

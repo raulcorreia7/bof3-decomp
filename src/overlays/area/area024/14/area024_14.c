@@ -455,7 +455,7 @@ MATCH static void func_801F362C(void) {
     u8*           src;
     volatile u16* work;
     u16*          base;
-    u16           tmp;
+    u16           temp;
     u16           t0;
     u16           t1;
     u16           t2;
@@ -469,10 +469,10 @@ MATCH static void func_801F362C(void) {
         work[4]  = (work[4] + (g_FrameCount & 0x1));
         state[0] = (state[0] + work[2]);
         t0       = work[-1];
-        tmp      = work[3];
+        temp     = work[3];
         t1       = work[0];
         t2       = work[4];
-        work[-1] = (t0 + tmp);
+        work[-1] = (t0 + temp);
         base     = (u16*)work;
         *base    = (t1 + t2);
         func_801F3708(dest, src, (s16*)state);
@@ -544,7 +544,7 @@ MATCH static void Area_DebrisDrawPiece(const SpinEffect* spin) {
     POLY_G3*    prim;
     s32         point[3];
     s16         fade;
-    s16         tmp;
+    s16         temp;
     s16         shade;
     work = (SpinEffect*)spin;
     prim = GFX_CURSOR(POLY_G3);
@@ -570,11 +570,11 @@ MATCH static void Area_DebrisDrawPiece(const SpinEffect* spin) {
     Camera_ProjectPoint(point, POLY_XY(prim, 2));
 
     fade = work->fade;
-    tmp  = fade;
+    temp = fade;
     if (fade < 0) {
         shade = 0;
     } else {
-        shade = tmp;
+        shade = temp;
         if (fade >= 256) {
             shade = 0xFF;
         }

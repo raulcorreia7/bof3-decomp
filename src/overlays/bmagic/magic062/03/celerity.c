@@ -36,7 +36,7 @@ MATCH static void BMagic_CelerityStart(void) {
         spawner                            = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].unk_0B       = i * 8;
-        g_BattleEffects[slot].unk_04       = i;
+        g_BattleEffects[slot].pick.work    = i;
         g_BattleEffects[slot].arg.unk_09   = i * 8 + 1;
         g_BattleEffects[slot].target.party = spawner;
         g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->arg.count;

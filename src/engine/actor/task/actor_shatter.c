@@ -65,7 +65,7 @@ MATCH void Actor_ShatterSpinShards(void) {
     volatile u16* dest;
     volatile u16* work;
     s32           count;
-    u16           tmp;
+    u16           temp;
     u16           t0;
     u16           t1;
     u16           t2;
@@ -82,10 +82,10 @@ MATCH void Actor_ShatterSpinShards(void) {
         work[4]                = (a + 2);
         dest[0]                = (dest[0] + b);
         t0                     = work[-1];
-        tmp                    = work[3];
+        temp                   = work[3];
         t1                     = work[0];
         t2                     = work[4];
-        work[-1]               = (t0 + tmp);
+        work[-1]               = (t0 + temp);
         *(u16*)(void*)&work[0] = (t1 + t2);
         Actor_ShatterWriteShard((ShatterShard*)dest, src);
         dest += 0x1C;

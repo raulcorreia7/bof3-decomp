@@ -12,7 +12,7 @@
                 slot                               = Battle_AllocEffect(1, (PART)) & BYTE_MASK; \
                 work                               = g_Self;                                    \
                 g_BattleEffects[slot].header.mode  = 0;                                         \
-                g_BattleEffects[slot].unk_03       = i;                                         \
+                g_BattleEffects[slot].sub.battler  = i;                                         \
                 g_BattleEffects[slot].target.party = work;                                      \
                 g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;      \
                 g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;      \
@@ -27,7 +27,7 @@
                 slot                               = Battle_AllocEffect(1, (PART)) & BYTE_MASK; \
                 work                               = g_Self;                                    \
                 g_BattleEffects[slot].header.mode  = 0;                                         \
-                g_BattleEffects[slot].unk_03       = i;                                         \
+                g_BattleEffects[slot].sub.battler  = i;                                         \
                 g_BattleEffects[slot].target.party = work;                                      \
                 g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;             \
                 g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;             \

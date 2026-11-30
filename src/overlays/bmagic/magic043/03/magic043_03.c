@@ -106,7 +106,7 @@ MATCH static void BMagic_WardOfLightFade(void) {
             if (Battle_CanTarget(1, *selector) & BYTE_MASK) {
                 slot                               = Battle_AllocEffect(1, 72);
                 work                               = SELF(PartyMember);
-                g_BattleEffects[slot].unk_04       = 0;
+                g_BattleEffects[slot].pick.work    = 0;
                 g_BattleEffects[slot].arg.unk_09   = 1;
                 g_BattleEffects[slot].unk_0A       = 0;
                 g_BattleEffects[slot].target.party = work;
@@ -114,7 +114,7 @@ MATCH static void BMagic_WardOfLightFade(void) {
             } else {
                 slot                               = Battle_AllocEffect(1, 72);
                 work                               = SELF(PartyMember);
-                g_BattleEffects[slot].unk_04       = 8;
+                g_BattleEffects[slot].pick.work    = 8;
                 g_BattleEffects[slot].arg.unk_09   = 1;
                 g_BattleEffects[slot].unk_0A       = 0;
                 g_BattleEffects[slot].target.party = work;

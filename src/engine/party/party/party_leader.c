@@ -84,25 +84,25 @@ MATCH void func_801B036C(void) {
 }
 
 MATCH void func_801B0568(void) {
-    s32    tmp0;
+    s32    temp0;
     s32    val0;
-    s32    tmp1;
-    s32    tmp2;
-    u8     tmp3;
-    s32    tmp10;
-    u8     tmp4;
-    Actor* tmp5;
-    Actor* tmp6;
-    Actor* tmp7;
-    Actor* tmp8;
-    Actor* tmp9;
+    s32    temp1;
+    s32    temp2;
+    u8     temp3;
+    s32    temp10;
+    u8     temp4;
+    Actor* temp5;
+    Actor* temp6;
+    Actor* temp7;
+    Actor* temp8;
+    Actor* temp9;
 
     if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && !(Game_RequestInteract() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) &&
         !(Game_MenuRequestField() & BYTE_MASK) && !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK)) {
-        tmp9 = SELF(Actor);
-        tmp4 = tmp9->unk_0A;
-        if (tmp4 != 0) {
-            tmp9->unk_0A = (tmp4 - 1);
+        temp9 = SELF(Actor);
+        temp4 = temp9->unk_0A;
+        if (temp4 != 0) {
+            temp9->unk_0A = (temp4 - 1);
             return;
         }
         if (!(Game_GetInput() & BYTE_MASK)) {
@@ -118,32 +118,32 @@ MATCH void func_801B0568(void) {
             SELF(Actor)->header.step  = 0;
             return;
         }
-        tmp0 = func_801B0E44() & BYTE_MASK;
-        if (tmp0 == 3) {
+        temp0 = func_801B0E44() & BYTE_MASK;
+        if (temp0 == 3) {
             goto case_3;
         }
-        if (tmp0 < 4) {
-            if (tmp0 == 1) {
+        if (temp0 < 4) {
+            if (temp0 == 1) {
                 goto case_1;
             }
-            if (tmp0 >= 2) {
+            if (temp0 >= 2) {
                 goto case_2;
             }
-            if (tmp0 == 0) {
+            if (temp0 == 0) {
                 goto case_0;
             }
             return;
         }
-        if (tmp0 == 5) {
+        if (temp0 == 5) {
             goto case_5;
         }
-        if (tmp0 < 5) {
+        if (temp0 < 5) {
             return;
         }
-        if (tmp0 == 6) {
+        if (temp0 == 6) {
             goto case_6;
         }
-        if (tmp0 == GAME_NONE) {
+        if (temp0 == GAME_NONE) {
             goto case_255;
         }
         return;
@@ -161,12 +161,12 @@ MATCH void func_801B0568(void) {
             SELF(Actor)->param.unk_0B = 0;
             if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
                 if (g_Game.walk_flags & (AREA_WALK_TRANSITION | 0x2000)) {
-                    tmp5          = SELF(Actor);
-                    tmp1          = tmp5->timer;
-                    tmp2          = tmp5->pos.x.fixed + (tmp5->vel.x * tmp1);
-                    tmp10         = tmp5->pos.y.fixed + (tmp5->vel.y * tmp1);
-                    tmp5->work[3] = (tmp5->work[3] - 1);
-                    if ((SELF(Actor)->work[3] == 0) || (Area_CellGetCode((tmp2 >> 0x10), (tmp10 >> 0x10)) & BYTE_MASK)) {
+                    temp5          = SELF(Actor);
+                    temp1          = temp5->timer;
+                    temp2          = temp5->pos.x.fixed + (temp5->vel.x * temp1);
+                    temp10         = temp5->pos.y.fixed + (temp5->vel.y * temp1);
+                    temp5->work[3] = (temp5->work[3] - 1);
+                    if ((SELF(Actor)->work[3] == 0) || (Area_CellGetCode((temp2 >> 0x10), (temp10 >> 0x10)) & BYTE_MASK)) {
                         g_EncounterSteps = 0;
                         g_AreaWalkFlags &= ~(AREA_WALK_TRANSITION | 0x2000);
                         Area_EncounterRollThreshold(0U);
@@ -181,8 +181,8 @@ MATCH void func_801B0568(void) {
                 }
             }
             Actor_RequestRoute((SELF(Actor)->direction + 8) & BYTE_MASK);
-            tmp6        = SELF(Actor);
-            tmp6->timer = (tmp6->timer - 1);
+            temp6        = SELF(Actor);
+            temp6->timer = (temp6->timer - 1);
             Actor_MovementUpdate();
             g_Game.current->u.field.mode.value = 1;
             SELF(Actor)->header.step           = 2;
@@ -205,12 +205,12 @@ MATCH void func_801B0568(void) {
             Script_Request(SELF(Actor)->direction);
             SELF(Actor)->header.mode = 2;
             SELF(Actor)->header.step = PARTY_MOVE_STEP_LADDER_TRANSIT;
-            tmp7                     = SELF(Actor);
-            tmp2                     = tmp7->direction;
-            if ((tmp2 == FACING_UP) || (tmp2 == FACING_LEFT)) {
-                tmp7->work[0] = PARTY_LADDER_TRANSIT_UP;
+            temp7                    = SELF(Actor);
+            temp2                    = temp7->direction;
+            if ((temp2 == FACING_UP) || (temp2 == FACING_LEFT)) {
+                temp7->work[0] = PARTY_LADDER_TRANSIT_UP;
             } else {
-                tmp7->work[0] = PARTY_LADDER_TRANSIT_DOWN;
+                temp7->work[0] = PARTY_LADDER_TRANSIT_DOWN;
             }
             g_Game.current->u.field.mode.value                = 3;
             g_Game.current->status.field.flags.unsigned_value = (g_Game.current->status.field.flags.unsigned_value | 0x2);
@@ -240,13 +240,13 @@ MATCH void func_801B0568(void) {
             Script_Request(SELF(Actor)->direction);
             g_Game.current->u.field.mode.value = 3;
             SELF(Actor)->header.mode           = FIELD_TASK_MODE_CLIMB;
-            tmp8                               = SELF(Actor);
-            tmp3                               = tmp8->direction;
-            if ((tmp3 == FACING_UP) || (tmp3 == FACING_LEFT)) {
-                tmp8->header.step = 0;
+            temp8                              = SELF(Actor);
+            temp3                              = temp8->direction;
+            if ((temp3 == FACING_UP) || (temp3 == FACING_LEFT)) {
+                temp8->header.step = 0;
                 return;
             }
-            tmp8->header.step = 1;
+            temp8->header.step = 1;
             return;
         case_255:
             g_Game.current->u.field.mode.value             = 0;

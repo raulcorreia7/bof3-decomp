@@ -106,7 +106,7 @@ MATCH static void Area_DeisDissolveShuffle(void) {
     u16       j;
     u8        a;
     u8        b;
-    u8        tmp;
+    u8        temp;
 
     for (i = 0; i < 16; i++) {
         order[i] = i & 1;
@@ -121,9 +121,9 @@ MATCH static void Area_DeisDissolveShuffle(void) {
                 a = RANDOM_MASK(0xF);
                 j++;
                 b        = RANDOM_MASK(0xF);
-                tmp      = order[b];
+                temp     = order[b];
                 order[b] = order[a];
-                order[a] = tmp;
+                order[a] = temp;
             } while (j < 16);
             j = 0;
         }

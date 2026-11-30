@@ -19,7 +19,7 @@ MATCH static void BMagic_MightyChopStart(void) {
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
-    g_BattleEffects[slot].unk_06       = 1;
+    g_BattleEffects[slot].slot_mode    = 1;
     g_BattleEffects[slot].header.step  = 0;
     g_BattleEffects[slot].effect_type  = 82;
     g_BattleEffects[slot].target.party = work;

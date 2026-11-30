@@ -162,7 +162,7 @@ MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
     POLY_G3*    prim;
     s32         point[3];
     s16         fade;
-    s16         tmp;
+    s16         temp;
     s16         shade;
 
     work = (SpinEffect*)spin;
@@ -189,11 +189,11 @@ MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
     Camera_ProjectPoint(point, POLY_XY(prim, 2));
 
     fade = work->fade;
-    tmp  = fade;
+    temp = fade;
     if (fade < 0) {
         shade = 0;
     } else {
-        shade = tmp;
+        shade = temp;
         if (fade >= 256) {
             shade = 0xFF;
         }
@@ -322,7 +322,7 @@ MATCH static void Scene_Scenario15DissolveScatterDots(void) {
     u16       j;
     u8        a;
     u8        b;
-    u8        tmp;
+    u8        temp;
     TrailDot* dot;
 
     for (i = 0; i < 16; i++) {
@@ -338,9 +338,9 @@ MATCH static void Scene_Scenario15DissolveScatterDots(void) {
                 a = RANDOM_MASK(0xF);
                 j++;
                 b        = RANDOM_MASK(0xF);
-                tmp      = order[b];
+                temp     = order[b];
                 order[b] = order[a];
-                order[a] = tmp;
+                order[a] = temp;
             } while (j < 16);
             j = 0;
         }
@@ -580,7 +580,7 @@ MATCH static void Scene_Scenario15ReformScatterDots(void) {
     u16       j;
     u8        a;
     u8        b;
-    u8        tmp;
+    u8        temp;
     TrailDot* dot;
 
     for (i = 0; i < 16; i++) {
@@ -596,9 +596,9 @@ MATCH static void Scene_Scenario15ReformScatterDots(void) {
                 a = RANDOM_MASK(0xF);
                 j++;
                 b        = RANDOM_MASK(0xF);
-                tmp      = order[b];
+                temp     = order[b];
                 order[b] = order[a];
-                order[a] = tmp;
+                order[a] = temp;
             } while (j < 16);
             j = 0;
         }

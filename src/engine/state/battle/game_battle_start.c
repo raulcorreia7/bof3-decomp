@@ -308,7 +308,7 @@ MATCH bool Game_BattleIsPartyInPlace(void) {
 MATCH void Game_BattleScrollToLeader(void) {
     s32 count;
     s32 limit;
-    s32 tmp;
+    s32 temp;
     s32 index;
     s32 src;
     s32 dest;
@@ -332,10 +332,10 @@ MATCH void Game_BattleScrollToLeader(void) {
         dest  = 0;
         do {
             index++;
-            tmp                                                   = *(s32*)((u8*)g_AreaEncounterPlacement.party + src);
-            *((s32*)((u8*)&g_Game.members[0].pos.x.fixed + dest)) = tmp;
-            tmp                                                   = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + src);
-            *((s32*)((u8*)&g_Game.members[0].pos.y.fixed + dest)) = tmp;
+            temp                                                  = *(s32*)((u8*)g_AreaEncounterPlacement.party + src);
+            *((s32*)((u8*)&g_Game.members[0].pos.x.fixed + dest)) = temp;
+            temp                                                  = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + src);
+            *((s32*)((u8*)&g_Game.members[0].pos.y.fixed + dest)) = temp;
             src += 2 * sizeof(s32);
             dest += BATTLE_PARTY_STRIDE;
         } while (index < count);

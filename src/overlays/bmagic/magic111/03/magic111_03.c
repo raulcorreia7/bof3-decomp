@@ -20,7 +20,7 @@ MATCH static void func_801EEC7C(void) {
     work                                = SELF(PartyMember);
     g_BattleEffects[index].header.mode  = 0;
     g_BattleEffects[index].header.step  = 0;
-    g_BattleEffects[index].unk_06       = 1;
+    g_BattleEffects[index].slot_mode    = 1;
     g_BattleEffects[index].effect_type  = 87;
     g_BattleEffects[index].target.party = work;
     SELF(PartyMember)->param.tick++;

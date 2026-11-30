@@ -21,7 +21,7 @@ MATCH static void func_801EEC70(void) {
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].arg.unk_09   = ((i ^ 0xF) - 3) * 8;
         g_BattleEffects[slot].target.party = work;
-        g_BattleEffects[slot].unk_08       = SELF(PartyMember)->facing;
+        g_BattleEffects[slot].facing       = SELF(PartyMember)->facing;
         SELF(PartyMember)->param.tick += 1;
         i++;
     } while (i < 12);

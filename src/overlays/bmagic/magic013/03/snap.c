@@ -60,7 +60,7 @@ MATCH static void BMagic_SnapBuff(void) {
     if (!(Battle_SlotIsBlocked(*selector) & BYTE_MASK) && (Battle_CanTarget(1, *selector) & BYTE_MASK)) {
         slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
         work                               = SELF(PartyMember);
-        g_BattleEffects[slot].unk_04       = 4;
+        g_BattleEffects[slot].pick.work    = 4;
         g_BattleEffects[slot].arg.unk_09   = 0x18;
         g_BattleEffects[slot].unk_0A       = 4;
         g_BattleEffects[slot].target.party = work;

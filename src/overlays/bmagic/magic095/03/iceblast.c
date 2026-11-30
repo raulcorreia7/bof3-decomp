@@ -41,7 +41,7 @@ MATCH static void BMagic_IceblastStart(void) {
     for (i = 0; i < 12; i++) {
         slot                               = Battle_AllocEffect(1, 23);
         g_BattleEffects[slot].target.party = SELF(PartyMember);
-        g_BattleEffects[slot].unk_08       = actor->facing;
+        g_BattleEffects[slot].facing       = actor->facing;
         g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
         g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
         g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;

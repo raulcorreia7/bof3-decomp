@@ -5,7 +5,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
     u8  new_level;
     u8  current_level;
     u8  level;
-    int tmp;
+    int temp;
     s32 work;
     u16 value;
     work      = 0;
@@ -62,8 +62,8 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         if (value >= 1000) {
             g_Characters[(u8)char_id].base.agility = 999;
         }
-        tmp  = g_LevelGrowth[(u8)char_id][level].agility_intelligence & 0xF;
-        work = tmp + ((s8)g_Characters[(u8)char_id].level_up_modifiers[5]);
+        temp = g_LevelGrowth[(u8)char_id][level].agility_intelligence & 0xF;
+        work = temp + ((s8)g_Characters[(u8)char_id].level_up_modifiers[5]);
         CLAMP_MIN(work, 0);
         value                                       = g_Characters[(u8)char_id].base.intelligence + work;
         g_Characters[(u8)char_id].base.intelligence = value;

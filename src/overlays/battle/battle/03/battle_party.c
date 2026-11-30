@@ -704,8 +704,8 @@ MATCH void Battle_PartyRecoilApply(void) {
         } else {
             slot                               = Battle_AllocEffect(0U, 1U) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
-            g_BattleEffects[slot].unk_07       = 3;
-            g_BattleEffects[slot].unk_27       = 0;
+            g_BattleEffects[slot].detail.label = 3;
+            g_BattleEffects[slot].palette      = 0;
         }
         increment_work           = SELF(PartyMember);
         increment_work->sub.step = increment_work->sub.step + 1;
@@ -945,8 +945,8 @@ MATCH void Battle_PartySurviveWithOneHp(void) {
         work->u.turn.damage_flags.value &= mask;
         slot                               = Battle_AllocEffect(0, 1) & BYTE_MASK;
         spad                               = SELF(PartyMember);
-        g_BattleEffects[slot].unk_07       = 1;
-        g_BattleEffects[slot].unk_27       = 6;
+        g_BattleEffects[slot].detail.label = 1;
+        g_BattleEffects[slot].palette      = 6;
         spad2                              = SELF(PartyMember);
         g_BattleEffects[slot].target.party = spad;
         Script_Select((spad2->facing + 4) & BYTE_MASK);
@@ -1002,8 +1002,8 @@ MATCH void Battle_PartyKnockoutBreakGear(void) {
         current->chr.willpower             = current->chr.stats.willpower;
         slot                               = Battle_AllocEffect(0, 1) & BYTE_MASK;
         owner                              = SELF(PartyMember);
-        g_BattleEffects[slot].unk_07       = 2;
-        g_BattleEffects[slot].unk_27       = 6;
+        g_BattleEffects[slot].detail.label = 2;
+        g_BattleEffects[slot].palette      = 6;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].target.party = owner;
         Script_Select((work->facing + 4) & BYTE_MASK);
@@ -1384,12 +1384,12 @@ MATCH void Battle_PartyStartFormEffect(void) {
     } while (src != end);
     /* FAKE: hold tail store before tail. */
     COPY_TAIL_WORD(dest, src);
-    g_BattleEffects[effect_slot & BYTE_MASK].unk_06       = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].slot_mode    = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].effect_type  = 0xF;
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].header.step  = 0;
-    g_BattleEffects[effect_slot & BYTE_MASK].unk_03       = 0;
-    g_BattleEffects[effect_slot & BYTE_MASK].unk_04       = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].sub.step     = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].pick.variant = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].unk_0B       = effect_slot;
     g_BattleEffects[effect_slot & BYTE_MASK].target.party = SELF(PartyMember);
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_HIDDEN;

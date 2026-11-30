@@ -104,7 +104,7 @@ MATCH static void BMagic_KaiserBreathStartDragon(void) {
     g_Game.members[2].header.flags     = 0;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
     work                               = SELF(PartyMember);
-    g_BattleEffects[slot].unk_04       = 0x21;
+    g_BattleEffects[slot].pick.variant = 0x21;
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_DRAGON;
     g_BattleEffects[slot].arg.unk_09   = 0x18;
     g_BattleEffects[slot].target.party = work;

@@ -53,7 +53,7 @@ MATCH static void BMagic_NotingSpawnRings(void) {
         facing                                 = g_BattleEffectBattler->facing;
         g_BattleEffects[slot].arg.unk_09       = 0;
         g_BattleEffects[slot].unk_0A           = 0;
-        g_BattleEffects[slot].unk_08           = (facing + 2) & 3;
+        g_BattleEffects[slot].facing           = (facing + 2) & 3;
         g_BattleEffects[slot].pos.x            = SELF(PartyMember)->pos.x;
         g_BattleEffects[slot].pos.y            = SELF(PartyMember)->pos.y;
         COORD_INT(g_BattleEffects[slot].pos.z) = COORD_INT(SELF(PartyMember)->pos.z);
@@ -65,7 +65,7 @@ MATCH static void BMagic_NotingSpawnRings(void) {
         facing                                 = g_BattleEffectBattler->facing;
         g_BattleEffects[slot].arg.unk_09       = 0;
         g_BattleEffects[slot].unk_0A           = 0;
-        g_BattleEffects[slot].unk_08           = (facing + 2) & 3;
+        g_BattleEffects[slot].facing           = (facing + 2) & 3;
         g_BattleEffects[slot].pos.x            = SELF(PartyMember)->pos.x;
         g_BattleEffects[slot].pos.y            = SELF(PartyMember)->pos.y;
         COORD_INT(g_BattleEffects[slot].pos.z) = COORD_INT(SELF(PartyMember)->pos.z);
@@ -114,13 +114,13 @@ MATCH static void BMagic_NotingSpawnActors(void) {
             slot                                   = Battle_AllocEffect(1, BMAGIC_EFFECT_NOTING) & BYTE_MASK;
             work                                   = SELF(PartyMember);
             g_BattleEffects[slot].header.mode      = BMAGIC_NOTING_EFFECT_ACTOR;
-            g_BattleEffects[slot].unk_04           = i & 1;
+            g_BattleEffects[slot].pick.work        = i & 1;
             g_BattleEffects[slot].target.party     = work;
             facing                                 = g_BattleEffectBattler->facing;
             g_BattleEffects[slot].arg.unk_09       = (i >> 1) * 8 + 1;
             g_BattleEffects[slot].unk_0A           = 0;
             g_BattleEffects[slot].unk_0B           = i >> 1;
-            g_BattleEffects[slot].unk_08           = (facing + 2) & 3;
+            g_BattleEffects[slot].facing           = (facing + 2) & 3;
             g_BattleEffects[slot].pos.x            = SELF(PartyMember)->pos.x;
             g_BattleEffects[slot].pos.y            = SELF(PartyMember)->pos.y;
             COORD_INT(g_BattleEffects[slot].pos.z) = COORD_INT(SELF(PartyMember)->pos.z);

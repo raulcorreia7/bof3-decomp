@@ -23,7 +23,7 @@ MATCH static void BMagic_CoronaStart(void) {
     slot                               = (u8)Battle_AllocEffect(1, 0x4B);
     g_BattleEffects[slot].target.party = g_Self;
     g_BattleEffects[slot].header.mode  = 0;
-    g_BattleEffects[slot].unk_08       = g_BattleEffectBattler->facing;
+    g_BattleEffects[slot].facing       = g_BattleEffectBattler->facing;
 
     SELF(PartyMember)->param.tick += 1;
     slot                               = (u8)Battle_AllocEffect(1, 0x4B);
@@ -47,11 +47,11 @@ MATCH static void BMagic_CoronaStart(void) {
             image         = effect_record;
             memcpy(image, &g_BattleEnemyBattlers[enemy], sizeof(*image));
             g_BattleEffects[slot].header.mode = 2;
-            g_BattleEffects[slot].unk_06      = 1;
+            g_BattleEffects[slot].slot_mode   = 1;
             g_BattleEffects[slot].effect_type = 0x4B;
             g_BattleEffects[slot].header.step = 0;
             g_BattleEffects[slot].arg.unk_09  = 0;
-            g_BattleEffects[slot].unk_29      = 3;
+            g_BattleEffects[slot].action_step = 3;
         }
     }
 }

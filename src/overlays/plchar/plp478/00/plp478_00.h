@@ -26,6 +26,4 @@ extern Callback g_PlCharRouteModeHandlers[];
 /* D_801CF71C */
 extern Callback g_PlCharCharacterModeHandlers[];
 
-/* LOGO.EXE is loaded independently, this call targets its reviewed entry address rather than linking LOGO.EXE into SLUS_004.22. */
-void func_801CE758(void);
 #endif

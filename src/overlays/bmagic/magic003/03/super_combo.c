@@ -439,7 +439,7 @@ MATCH static void BMagic_SuperComboStrikeSpawn(void) {
     Effect_CopyActiveBattlerToSlot(slot);
     D_801EC3A4[slot & BYTE_MASK].target.party = SELF(PartyMember);
     strike                                    = &g_BattleEffects[slot & BYTE_MASK];
-    strike->unk_06                            = 1;
+    strike->slot_mode                         = 1;
     strike->effect_type                       = BMAGIC_EFFECT_SUPER_COMBO;
     strike->header.mode                       = 0;
     strike->header.step                       = 0;
@@ -458,7 +458,7 @@ MATCH static void BMagic_SuperComboAfterimageSpawn(void) {
         Effect_CopyActiveBattlerToSlot(slot);
         D_801EC3A4[slot & BYTE_MASK].target.party = SELF(PartyMember);
         image                                     = &g_BattleEffects[slot & BYTE_MASK];
-        image->unk_06                             = 1;
+        image->slot_mode                          = 1;
         image->effect_type                        = BMAGIC_EFFECT_SUPER_COMBO;
         image->header.mode                        = 1;
         image->header.step                        = 0;
@@ -479,7 +479,7 @@ MATCH static void BMagic_SuperComboHitImageSpawn(void) {
         battler                                = g_BattleEffectBattler;
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].header.step  = 0;
-        BMAGIC_EFFECT_SLOTS[slot].unk_04       = i;
+        BMAGIC_EFFECT_SLOTS[slot].pick.work    = i;
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = (i / 2) & 0x7;
         BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = (i * 4) + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = battler;

@@ -166,7 +166,7 @@ MATCH static void func_801F3268(u8 count) {
     u8 i;
     u8 a;
     u8 b;
-    u8 tmp;
+    u8 temp;
 
     for (i = 0; i < 16; i++) {
         order[i] = i;
@@ -174,9 +174,9 @@ MATCH static void func_801F3268(u8 count) {
     for (i = 0; i < 16; i++) {
         a        = RANDOM_MASK(0xF);
         b        = RANDOM_MASK(0xF);
-        tmp      = order[a];
+        temp     = order[a];
         order[a] = order[b];
-        order[b] = tmp;
+        order[b] = temp;
     }
     for (i = 0; i < count; i++) {
         func_801F31B0(order[i]);

@@ -4,7 +4,7 @@ static inline void Area_DrawSpinTriangleOn(const SpinEffect* spin, u32 order) {
     POLY_G3*    prim;
     s32         point[3];
     s16         fade;
-    s16         tmp;
+    s16         temp;
     s16         shade;
     work = (SpinEffect*)spin;
     prim = (POLY_G3*)g_GfxPrimCursor;
@@ -30,11 +30,11 @@ static inline void Area_DrawSpinTriangleOn(const SpinEffect* spin, u32 order) {
     Camera_ProjectPoint(point, POLY_XY(prim, 2));
 
     fade = work->fade;
-    tmp  = fade;
+    temp = fade;
     if (fade < 0) {
         shade = 0;
     } else {
-        shade = tmp;
+        shade = temp;
         if (fade >= 256) {
             shade = 0xFF;
         }

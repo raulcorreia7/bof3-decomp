@@ -370,7 +370,7 @@ MATCH static void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
     POLY_G3*    prim;
     s32         point[3];
     s16         fade;
-    s16         tmp;
+    s16         temp;
     s16         shade;
 
     work = (SpinEffect*)spin;
@@ -397,11 +397,11 @@ MATCH static void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
     Camera_ProjectPoint(point, POLY_XY(prim, 2));
 
     fade = work->fade;
-    tmp  = fade;
+    temp = fade;
     if (fade < 0) {
         shade = 0;
     } else {
-        shade = tmp;
+        shade = temp;
         if (fade >= 256) {
             shade = 0xFF;
         }

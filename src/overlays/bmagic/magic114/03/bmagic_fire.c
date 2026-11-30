@@ -144,7 +144,7 @@ MATCH static void BMagic_FireWhipTrailSpawn(void) {
     slot                                   = Battle_AllocEffect(1, 7);
     g_BattleEffects[slot].target.party     = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode      = 2;
-    g_BattleEffects[slot].unk_08           = g_BattleEffectBattler->facing;
+    g_BattleEffects[slot].facing           = g_BattleEffectBattler->facing;
     g_BattleEffects[slot].pos.x.fixed      = g_AreaScrollTargetX + SELF(PartyMember)->work[0];
     g_BattleEffects[slot].pos.y.fixed      = g_AreaScrollTargetY + SELF(PartyMember)->work[1];
     COORD_INT(g_BattleEffects[slot].pos.z) = SELF(PartyMember)->work[2];
@@ -152,7 +152,7 @@ MATCH static void BMagic_FireWhipTrailSpawn(void) {
         slot                                   = Battle_AllocEffect(1, 7);
         g_BattleEffects[slot].header.mode      = 1;
         g_BattleEffects[slot].target.party     = g_BattleEffectBattler;
-        g_BattleEffects[slot].unk_08           = SELF(PartyMember)->facing;
+        g_BattleEffects[slot].facing           = SELF(PartyMember)->facing;
         g_BattleEffects[slot].work[0]          = SELF(PartyMember)->work[0];
         g_BattleEffects[slot].work[1]          = SELF(PartyMember)->work[1];
         COORD_INT(g_BattleEffects[slot].pos.z) = SELF(PartyMember)->work[2];

@@ -39,7 +39,7 @@ MATCH static void BMagic_HolocaustStart(void) {
             work                               = SELF(PartyMember);
             g_BattleEffects[slot].unk_0B       = member << 4;
             g_BattleEffects[slot].header.mode  = 0;
-            g_BattleEffects[slot].unk_04       = i;
+            g_BattleEffects[slot].pick.battler = i;
             g_BattleEffects[slot].arg.unk_09   = 60;
             g_BattleEffects[slot].target.party = work;
             SELF(PartyMember)->param.tick += 1;

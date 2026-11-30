@@ -32,7 +32,7 @@ MATCH static void BMagic_FireblastInit(void) {
             if (!Battle_SlotIsBlocked(battler)) {
                 slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_FIREBLAST) & BYTE_MASK;
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                g_BattleEffects[slot].unk_03       = index;
+                g_BattleEffects[slot].sub.battler  = index;
                 g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed;
@@ -46,7 +46,7 @@ MATCH static void BMagic_FireblastInit(void) {
             if (!Battle_SlotIsBlocked(i & BYTE_MASK)) {
                 slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_FIREBLAST) & BYTE_MASK;
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                g_BattleEffects[slot].unk_03       = i;
+                g_BattleEffects[slot].sub.battler  = i;
                 g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed;

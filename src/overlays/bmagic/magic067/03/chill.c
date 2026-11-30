@@ -30,7 +30,7 @@ MATCH static void BMagic_ChillStart(void) {
     slot                               = Battle_AllocEffect(1, 0x13) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    g_BattleEffects[slot].unk_08       = g_BattleEffectBattler->facing;
+    g_BattleEffects[slot].facing       = g_BattleEffectBattler->facing;
     SELF(PartyMember)->param.tick += 1;
     slot                               = Battle_AllocEffect(1, 0x13) & BYTE_MASK;
     work                               = SELF(PartyMember);
@@ -63,7 +63,7 @@ MATCH static void BMagic_ChillStart(void) {
             image         = effect_record;
             memcpy(image, &g_BattleEnemyBattlers[enemy], sizeof(*image));
             g_BattleEffects[slot].header.mode = 3;
-            g_BattleEffects[slot].unk_06      = 1;
+            g_BattleEffects[slot].slot_mode   = 1;
             g_BattleEffects[slot].header.step = 0;
             g_BattleEffects[slot].effect_type = 0x13;
             g_BattleEffects[slot].arg.unk_09  = 0;
@@ -99,8 +99,8 @@ MATCH static void BMagic_ChillSpawnMarks(void) {
                     slot                               = Battle_AllocEffect(1, 0x13);
                     g_BattleEffects[slot].target.party = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 2;
-                    g_BattleEffects[slot].unk_03       = i;
-                    g_BattleEffects[slot].unk_04       = 5;
+                    g_BattleEffects[slot].sub.work     = i;
+                    g_BattleEffects[slot].pick.work    = 5;
                     g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
                     g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
                     g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed;
@@ -113,8 +113,8 @@ MATCH static void BMagic_ChillSpawnMarks(void) {
                     slot                               = Battle_AllocEffect(1, 0x13);
                     g_BattleEffects[slot].target.party = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 2;
-                    g_BattleEffects[slot].unk_04       = 5;
-                    g_BattleEffects[slot].unk_03       = i;
+                    g_BattleEffects[slot].pick.work    = 5;
+                    g_BattleEffects[slot].sub.work     = i;
                     g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
                     g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;
                     g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed;

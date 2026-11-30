@@ -41,7 +41,7 @@ MATCH static void BMagic_MagicBallInit(void) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_MAGIC_BALL);
         target                             = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
-        g_BattleEffects[slot].unk_04       = first_slot;
+        g_BattleEffects[slot].pick.variant = first_slot;
         g_BattleEffects[slot].arg.unk_09   = i + 1;
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].target.party = target;

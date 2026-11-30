@@ -50,7 +50,7 @@ static inline void Effect_CountUpTimer(void) {
     facing                                 = g_BattleEffectBattler->facing;                           \
     g_BattleEffects[slot].arg.unk_09       = 0;                                                       \
     g_BattleEffects[slot].unk_0A           = 0;                                                       \
-    g_BattleEffects[slot].unk_08           = (facing + 2) & 3;                                        \
+    g_BattleEffects[slot].facing           = (facing + 2) & 3;                                        \
     g_BattleEffects[slot].pos.x            = SELF(PartyMember)->pos.x;                                \
     g_BattleEffects[slot].pos.y            = SELF(PartyMember)->pos.y;                                \
     COORD_INT(g_BattleEffects[slot].pos.z) = COORD_INT(SELF(PartyMember)->pos.z);                     \

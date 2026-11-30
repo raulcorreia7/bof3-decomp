@@ -297,13 +297,13 @@ MATCH static void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
     } while (src != end);
     /* FAKE: the final word completes the 0x74-byte record copy. */
     COPY_TAIL_WORD(dest, src);
-    g_BattleEffects[effect_slot & BYTE_MASK].unk_06       = 3;
+    g_BattleEffects[effect_slot & BYTE_MASK].slot_mode    = 3;
     g_BattleEffects[effect_slot & BYTE_MASK].effect_type  = 5;
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = mode;
     g_BattleEffects[effect_slot & BYTE_MASK].header.step  = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].arg.unk_09   = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].target.enemy = g_BattleEnemyBattlers;
-    g_BattleEffects[effect_slot & BYTE_MASK].unk_29       = index;
+    g_BattleEffects[effect_slot & BYTE_MASK].action_step  = index;
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

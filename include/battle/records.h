@@ -157,6 +157,24 @@ typedef union BattleTargetIndex {
 
 ASSERT_SIZE(BattleTargetIndex, 0x4);
 
+/* The byte at +0x03 of a battle task (a party member or an effect slot): the sub-step it counts through, or the battler it acts on. */
+typedef union BattleTaskSub {
+    u8 step;
+    u8 battler;
+    u8 work; /* neither: the routine's own use */
+} BattleTaskSub;
+
+ASSERT_SIZE(BattleTaskSub, 1);
+
+/* The byte at +0x04 of a battle task: the variant a spawner picked (an index into the effect's draw tables), or the battler it acts on. */
+typedef union BattleTaskPick {
+    u8 variant;
+    u8 battler;
+    u8 work; /* neither: the routine's own use */
+} BattleTaskPick;
+
+ASSERT_SIZE(BattleTaskPick, 1);
+
 /* What a queued effect acts on: a party or enemy battler, another effect, or a payload address. */
 typedef union BattleEffectTarget {
     struct PartyMember*  party;
@@ -168,6 +186,15 @@ typedef union BattleEffectTarget {
 
 ASSERT_SIZE(BattleEffectTarget, 0x4);
 
+/* The byte at +0x07 of an effect slot: what a damage number slot draws, the sound a hit slot plays, or the index of a sparkle. */
+typedef union BattleEffectDetail {
+    u8 label;
+    u8 sound;
+    u8 index;
+} BattleEffectDetail;
+
+ASSERT_SIZE(BattleEffectDetail, 1);
+
 /* The byte a spawner sets for its effect (a start count, a grid row); on a battler's home row it is the signed sway of a confused battler, -11 to 12. */
 typedef union BattleEffectArg {
     u8 unk_09;
@@ -178,22 +205,22 @@ ASSERT_SIZE(BattleEffectArg, 1);
 
 /* One queued action slot of the table at 0x801EC330 (stride 0x78). */
 typedef struct BattleEffect {
-    TaskHeader          header; /* 0x00 */
-    u8                  unk_03;
-    u8                  unk_04;
+    TaskHeader          header;      /* 0x00 */
+    BattleTaskSub       sub;         /* +0x03 */
+    BattleTaskPick      pick;        /* +0x04 */
     u8                  effect_type; /* +0x05 the effect's type: picks its routine in the mode's effect table; Battle_AllocEffect stores it */
-    u8                  unk_06;
-    u8                  unk_07;
-    u8                  unk_08;
+    u8                  slot_mode;   /* +0x06 the mode of the slot: picks the table that runs it; Battle_AllocEffect stores it */
+    BattleEffectDetail  detail;      /* +0x07 */
+    u8                  facing;      /* +0x08 the facing of the battler the effect follows */
     BattleEffectArg     arg;
     u8                  unk_0A;
     u8                  unk_0B;
     s32                 work[6];      /* +0x0C the cells of the routine that owns the effect; each routine uses them for its own purpose */
     u8                  active_flags; /* +0x24 the task's ActorActiveFlags byte; magic064 sets 0x88 on the effects it queues */
     u8                  pad_25[2];
-    u8                  unk_27;
+    u8                  palette; /* +0x27 the palette row a damage number draws with */
     u8                  unk_28;
-    u8                  unk_29; /* +0x29 Battle_StartBattlerGhosts stores an action step here */
+    u8                  action_step; /* +0x29 Battle_StartBattlerGhosts stores an action step here */
     u8                  pad_2A[4];
     s16                 screen_x;
     s16                 screen_y;
@@ -202,8 +229,8 @@ typedef struct BattleEffect {
     u8                  pad_40[8];
     u8                  unk_48;
     u8                  pad_49[2];
-    u8                  unk_4B; /* +0x4B the panel cell index battle/battle/15 stores */
-    struct PartyMember* unk_4C; /* +0x4C a linked battle task; magic078 hands its phase to it through param */
+    u8                  cell_index; /* +0x4B the panel cell index battle/battle/15 stores */
+    struct PartyMember* linked;     /* +0x4C a linked battle task; magic078 hands its phase to it through param */
     u8                  pad_50[8];
     u16                 unk_58;
     u8                  pad_5A[2];
@@ -216,8 +243,8 @@ typedef struct BattleEffect {
     BattleEffectTarget  target; /* +0x74 the battler the effect acts on */
 } BattleEffect;
 
-ASSERT_OFFSET(BattleEffect, unk_07, 0x07);
-ASSERT_OFFSET(BattleEffect, unk_08, 0x08);
+ASSERT_OFFSET(BattleEffect, detail, 0x07);
+ASSERT_OFFSET(BattleEffect, facing, 0x08);
 ASSERT_OFFSET(BattleEffect, work, 0x0C);
 ASSERT_OFFSET(BattleEffect, active_flags, 0x24);
 ASSERT_OFFSET(BattleEffect, screen_x, 0x2E);
@@ -258,10 +285,10 @@ typedef enum BMagicEffectType {
 extern BattleEffect g_BattleEffects[];
 
 ASSERT_OFFSET(BattleEffect, effect_type, 0x05);
-ASSERT_OFFSET(BattleEffect, unk_27, 0x27);
-ASSERT_OFFSET(BattleEffect, unk_29, 0x29);
-ASSERT_OFFSET(BattleEffect, unk_4B, 0x4B);
-ASSERT_OFFSET(BattleEffect, unk_4C, 0x4C);
+ASSERT_OFFSET(BattleEffect, palette, 0x27);
+ASSERT_OFFSET(BattleEffect, action_step, 0x29);
+ASSERT_OFFSET(BattleEffect, cell_index, 0x4B);
+ASSERT_OFFSET(BattleEffect, linked, 0x4C);
 ASSERT_OFFSET(BattleEffect, unk_5C, 0x5C);
 ASSERT_OFFSET(BattleEffect, target_index, 0x60);
 ASSERT_OFFSET(BattleEffect, target, 0x74);
@@ -578,24 +605,6 @@ typedef struct FieldEntry {
 
 ASSERT_SIZE(FieldEntry, 0x08);
 
-/* The byte at +0x03 of a battle task: the sub-step it counts through, or the battler it acts on. */
-typedef union PartyMemberSub {
-    u8 step;
-    u8 battler;
-    u8 work; /* neither: the routine's own use */
-} PartyMemberSub;
-
-ASSERT_SIZE(PartyMemberSub, 1);
-
-/* The byte at +0x04: the variant a spawner picked (an index into the effect's draw tables), or the battler it acts on. */
-typedef union PartyMemberPick {
-    u8 variant;
-    u8 battler;
-    u8 work; /* neither: the routine's own use */
-} PartyMemberPick;
-
-ASSERT_SIZE(PartyMemberPick, 1);
-
 /* The byte at +0x07: the palette fade slot the task allocated, or an index into the effect's tables. */
 typedef union PartyMemberFade {
     u8 slot;
@@ -616,8 +625,8 @@ ASSERT_SIZE(PartyMemberArg, 1);
 /* One party member's live work record: the task header, a copy of the member's Character and the state the field and the battle keep in it. */
 typedef struct PartyMember {
     TaskHeader          header; /* 0x00 */
-    PartyMemberSub      sub;    /* +0x03 */
-    PartyMemberPick     pick;   /* +0x04 */
+    BattleTaskSub       sub;    /* +0x03 */
+    BattleTaskPick      pick;   /* +0x04 */
     u8                  slot;   /* +0x05 battler slot; func_801DC044 passes it to Battle_CureStatus */
     u8                  pad_06;
     PartyMemberFade     fade;   /* +0x07 */

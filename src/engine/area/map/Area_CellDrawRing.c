@@ -28,7 +28,7 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
     s8*       rec;
     s32       width;
     s32       v;
-    s32       tmp;
+    s32       temp;
     s32       col;
     s32       fp;
     s32       s6;
@@ -192,9 +192,9 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
                             if ((low ^ 0x80) < *low_min) {
                                 *low_min = low ^ 0x80;
                             }
-                            tmp = g_AreaCellPacketCount;
+                            temp = g_AreaCellPacketCount;
                             g_AreaCellPacketCount += 1;
-                            g_AreaCellPackets[tmp] = (s6 << 0x18) | (cell->prim_slot & AREA_CELL_PRIM_MASK) | (*low_min << 0x10);
+                            g_AreaCellPackets[temp] = (s6 << 0x18) | (cell->prim_slot & AREA_CELL_PRIM_MASK) | (*low_min << 0x10);
                         } else {
                             LINK_PACKET(s6, g_GfxBufferIndex, &prim[g_GfxBufferIndex]);
                         }

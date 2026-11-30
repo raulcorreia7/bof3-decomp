@@ -684,7 +684,7 @@ MATCH static void Menu_OpenPartyChange(u16 buttons) {
 /* func_801DB04C */
 MATCH static u8 Menu_SwapPartyMembers(void) {
     u8  i;
-    u8  tmp;
+    u8  temp;
     u8  member;
     u8  reserve;
     u8  row;
@@ -693,22 +693,22 @@ MATCH static u8 Menu_SwapPartyMembers(void) {
 
     if (D_80148658[0] == D_80148658[2]) {
         if (D_80148658[0] == 0) {
-            tmp                                               = g_UIPanelTasks[D_80148658[1] + 4].v.member.shaded;
+            temp                                              = g_UIPanelTasks[D_80148658[1] + 4].v.member.shaded;
             g_UIPanelTasks[D_80148658[1] + 4].v.member.shaded = g_UIPanelTasks[D_80148658[5] + 4].v.member.shaded;
-            g_UIPanelTasks[D_80148658[5] + 4].v.member.shaded = tmp;
+            g_UIPanelTasks[D_80148658[5] + 4].v.member.shaded = temp;
             Menu_SwapBytes_801DAC08(&g_PartyFieldOrder[D_80148658[1]], &g_PartyFieldOrder[D_80148658[5]]);
             for (i = 0; i < 4; i++) {
-                tmp                                   = s_SkillOrderCursors[D_80148658[1]][i];
+                temp                                  = s_SkillOrderCursors[D_80148658[1]][i];
                 s_SkillOrderCursors[D_80148658[1]][i] = s_SkillOrderCursors[D_80148658[5]][i];
-                s_SkillOrderCursors[D_80148658[5]][i] = tmp;
+                s_SkillOrderCursors[D_80148658[5]][i] = temp;
             }
             for (i = 0; i < 6; i++) {
-                tmp                                  = s_SkillOrderTypes[D_80148658[1]][i];
+                temp                                 = s_SkillOrderTypes[D_80148658[1]][i];
                 s_SkillOrderTypes[D_80148658[1]][i]  = s_SkillOrderTypes[D_80148658[5]][i];
-                s_SkillOrderTypes[D_80148658[5]][i]  = tmp;
-                tmp                                  = s_SkillOrderGroups[D_80148658[1]][i];
+                s_SkillOrderTypes[D_80148658[5]][i]  = temp;
+                temp                                 = s_SkillOrderGroups[D_80148658[1]][i];
                 s_SkillOrderGroups[D_80148658[1]][i] = s_SkillOrderGroups[D_80148658[5]][i];
-                s_SkillOrderGroups[D_80148658[5]][i] = tmp;
+                s_SkillOrderGroups[D_80148658[5]][i] = temp;
             }
         } else {
             Menu_SwapBytes_801DAC08(&D_801ED690[D_80148658[1]], &D_801ED690[D_80148658[5]]);

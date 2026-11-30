@@ -61,7 +61,7 @@ MATCH void Area_TrialWaitPose4(void) {
 /* func_801F2E1C */
 MATCH void Area_TrialCountdown(void) {
     volatile Actor* previous;
-    u8              tmp;
+    u8              temp;
 
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
         SELF(Actor)->header.mode = 9;
@@ -73,9 +73,9 @@ MATCH void Area_TrialCountdown(void) {
         SELF(Actor)->header.mode = 6;
         return;
     }
-    tmp        = (D_801F53F4 - 1);
-    D_801F53F4 = tmp;
-    if ((tmp & BYTE_MASK) < 2) {
+    temp       = (D_801F53F4 - 1);
+    D_801F53F4 = temp;
+    if ((temp & BYTE_MASK) < 2) {
         g_ScriptVars[2]           = 2;
         previous                  = SELF(Actor);
         WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
@@ -94,7 +94,7 @@ MATCH void Area_DrawSelectMode(void) {
 
 /* func_801F2F78 */
 MATCH void Area_TrialCooldown(void) {
-    u8   tmp;
+    u8   temp;
     u16* halfword;
 
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -107,9 +107,9 @@ MATCH void Area_TrialCooldown(void) {
         halfword[0] = 0;
         D_801F53F4  = 2;
     }
-    tmp        = (D_801F53F4 - 1);
-    D_801F53F4 = tmp;
-    if (tmp < 2) {
+    temp       = (D_801F53F4 - 1);
+    D_801F53F4 = temp;
+    if (temp < 2) {
         g_ScriptVars[1]          = 0;
         SELF(Actor)->header.mode = 1;
     }

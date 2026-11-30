@@ -41,12 +41,12 @@ MATCH static void func_800C18E4(void) {
     } while (src != end);
     /* FAKE: hold the tail store before the slot offset is recomputed. */
     COPY_TAIL_WORD(dest, src);
-    g_BattleEffects[slot & BYTE_MASK].unk_06       = 3;
+    g_BattleEffects[slot & BYTE_MASK].slot_mode    = 3;
     g_BattleEffects[slot & BYTE_MASK].effect_type  = 6;
     g_BattleEffects[slot & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[slot & BYTE_MASK].header.step  = 0;
-    g_BattleEffects[slot & BYTE_MASK].unk_03       = 0;
-    g_BattleEffects[slot & BYTE_MASK].unk_04       = 0;
+    g_BattleEffects[slot & BYTE_MASK].sub.work     = 0;
+    g_BattleEffects[slot & BYTE_MASK].pick.work    = 0;
     g_BattleEffects[slot & BYTE_MASK].unk_0B       = slot;
     g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
     SELF(PartyMember)->arg.count                   = slot;
@@ -225,12 +225,12 @@ MATCH static void func_800C20CC(void) {
     if ((index & BYTE_MASK) != GAME_NONE) {
         slot                                            = (BattleWorkImage*)&g_BattleEffects[index & BYTE_MASK];
         *slot                                           = *SELF(BattleWorkImage);
-        g_BattleEffects[index & BYTE_MASK].unk_06       = 3;
+        g_BattleEffects[index & BYTE_MASK].slot_mode    = 3;
         g_BattleEffects[index & BYTE_MASK].effect_type  = 6;
         g_BattleEffects[index & BYTE_MASK].header.mode  = 1;
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
-        g_BattleEffects[index & BYTE_MASK].unk_03       = 0;
-        g_BattleEffects[index & BYTE_MASK].unk_04       = 0;
+        g_BattleEffects[index & BYTE_MASK].sub.work     = 0;
+        g_BattleEffects[index & BYTE_MASK].pick.work    = 0;
         g_BattleEffects[index & BYTE_MASK].header.flags = g_BattleEffects[index & BYTE_MASK].header.flags & 0xBF;
         work                                            = SELF_BYTES;
         g_BattleEffects[index & BYTE_MASK].target.bytes = work;
