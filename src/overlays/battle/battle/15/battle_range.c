@@ -1,0 +1,603 @@
+/* The target range: who can be targeted, the range steps, the palette copies and the camera. */
+#include "battle_15.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#ifdef NON_MATCHING
+NON_MATCHING u8 Battle_CanTarget(s32 selector, u32 battler_index) {
+    BattleTargetSelection* ctx;
+    BattleTurn*            saved_record;
+    u8*                    src;
+    u8                     saved_sel;
+    u8                     sel;
+
+    ctx          = (BattleTargetSelection*)&g_Battle.target;
+    saved_sel    = ctx->sel;
+    saved_record = (BattleTurn*)ctx->record;
+    sel          = battler_index & BYTE_MASK;
+    if (BATTLER_IS_PLAYER(sel)) {
+        ctx->sel    = battler_index;
+        ctx->record = (s16*)&g_Game.members[sel].u.turn;
+        src         = (u8*)&g_Game.members[sel].chr.stats;
+    } else {
+        ctx->record = (s16*)&ENEMY_COMBATANT(sel).turn;
+        ctx->sel    = battler_index;
+        src         = (u8*)&ENEMY_COMBATANT(sel).stats;
+    }
+    /* Snapshot the target's stats for the damage math. */
+    *(Cpy32u*)g_BattleCalcStats = *(Cpy32u*)src;
+    if (func_800A40D0(selector & BYTE_MASK) != 0) {
+        g_Battle.target        = saved_sel;
+        g_Battle.target_record = saved_record;
+        return 0;
+    }
+    g_Battle.target        = saved_sel;
+    g_Battle.target_record = saved_record;
+    return 1;
+}
+#else
+INCLUDE_ASM(Battle_CanTarget);
+#endif
+
+/* Queues a 0x48 effect for the current task with the given mode, or mode 8 when the target check fails. */
+/* func_800AEEC8 */
+MATCH void Battle_QueueModeEffect(s32 effect_mode, u8 target_slot) {
+    u8 mode;
+    u8 selector;
+    u8 slot;
+    mode = effect_mode;
+    slot = target_slot;
+    if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
+        selector = D_800B6BF0[effect_mode & 3];
+        slot     = target_slot + 3;
+    } else {
+        selector = D_800B6BF0[effect_mode & 3];
+    }
+    if ((u8)Battle_CanTarget(selector, slot) == 0) {
+        mode = 8;
+    }
+    slot                               = Battle_AllocEffect(1, 0x48);
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
+    g_BattleEffects[slot].unk_04       = mode;
+    g_BattleEffects[slot].arg.unk_09   = 1;
+    g_BattleEffects[slot].unk_0A       = 0;
+}
+
+/* The retail leaves this unit's payload word in $a1 at the call. The callee
+ * overwrites $a1 with its own zero operand, so the value is caller context
+ * and not part of the shared one-argument prototype in include/sys/exe.h.
+ * The alias names the same address with the second argument spelled out, so
+ * the compiler keeps the $a1 write. The widths are the ones this caller
+ * already used: a plain word for the selector and a plain word for the
+ * payload. */
+#if defined(MATCHING)
+asm(".globl Actor_SelectScript_keep_a1\n.set Actor_SelectScript_keep_a1, Script_Select\n");
+#endif
+
+/* swaps the scratchpad work pointer (0x1F800044) for the active battle work record, then advances its +0x08 byte
+ * through Script_Select or, for type 3 and above, forwards the type and payload through Battle_RequestScriptAsEnemyActor; restores
+ * the pointer. NOTE: the type byte is read through a plain (non-volatile) MEM view; a volatile u8 load into the widened
+ * local emits a redundant `andi 0xFF` that the original bytes do not have. */
+/* func_800AEF98 */
+MATCH void Battle_SelectActiveBattlerScript(s32 step, s32 payload) {
+    u8*   work;
+    void* saved;
+    u32   type;
+
+    work  = (u8*)g_BattleEffectBattler;
+    saved = SELF(void);
+    type  = g_Battle.active_battler;
+    SELF_SET(work);
+    if (type < 3u) {
+        Actor_SelectScript_keep_a1((step + ((PartyMember*)work)->facing) & BYTE_MASK, payload);
+    } else {
+        Battle_RequestScriptAsEnemyActor(type, payload & BYTE_MASK);
+    }
+    SELF_SET(saved);
+}
+
+MATCH void func_800AF014(void) {
+    POLY_G4* prim;
+
+    prim = (POLY_G4*)g_GfxPrimCursor;
+    SetPolyG4(prim);
+    if (g_BattleEffectBattler->facing & 0x1) {
+        setXY4(prim, 0, 0, 319, 0, 0, 239, 319, 239);
+    } else {
+        prim->x2 = 319;
+        prim->y1 = 0;
+        setXY0(prim, 319, 0);
+        prim->x3 = 0;
+        prim->x1 = 0;
+        prim->y3 = 239;
+        prim->y2 = 239;
+    }
+    prim->r3 = 32;
+    prim->r0 = 32;
+    prim->g3 = 32;
+    prim->g0 = 32;
+    prim->b3 = 32;
+    prim->b0 = 32;
+    prim->r2 = 128;
+    prim->r1 = 128;
+    prim->g2 = 128;
+    prim->g1 = 128;
+    prim->b2 = 128;
+    prim->b1 = 128;
+    GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));
+}
+
+/* claims `count` packets of `size` bytes for the map cell at the packed (pos_x, pos_y) position: in
+ * each pass the largest remaining value pins the packet at base + its index * size.
+ */
+#ifdef NON_MATCHING
+NON_MATCHING void func_800AF0F8(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed) {
+    u8*    cursor;
+    u8*    next;
+    P_TAG* packet;
+    u8*    address;
+    u32    offset;
+    u32    limit;
+    u32    addend;
+    u32    adjust;
+    u32    stride;
+    u32    claim;
+    u32    entry;
+    u32    best;
+    u32    cell;
+    u32    total;
+    u32    buffer;
+    s32    tile_x;
+    s32    tile_y;
+
+    tile_x = (pos_x >> 16) - g_AreaTileOriginX;
+    tile_y = (pos_y >> 16) - g_AreaTileOriginY;
+    if (pos_x & HALF_MASK) {
+        tile_y += 1;
+    }
+    /* FAKE: keeps tile_x in its own pseudo so the sum lands in a fresh register, as Area_CellAddPrim. */
+    tile_x++;
+    tile_x--;
+    cell = tile_x;
+    cell += tile_y;
+    addend = seed & BYTE_MASK;
+    if (pos_y & HALF_MASK) {
+        adjust = addend + 1;
+        total  = cell + adjust;
+    } else {
+        total = cell + addend;
+    }
+    if ((u32)total >= 0x38) {
+        g_GfxPrimCursor -= size * count;
+    } else {
+        stride = size & BYTE_MASK;
+        cursor = g_GfxPrimCursor;
+        buffer = g_GfxBufferIndex;
+        limit  = buffer * 0x9000 + PRIM_ARENA_BASE;
+        next   = cursor + stride;
+        if (next < limit) {
+            for (claim = 0; claim < (count & BYTE_MASK); claim++) {
+                best = 0;
+                for (entry = 0; entry < (count & BYTE_MASK); entry++) {
+                    if (values[best] < values[entry]) {
+                        best = entry;
+                    }
+                }
+                if (values[best] != 0) {
+                    values[best] = 0;
+                    address      = base + best * (size & BYTE_MASK);
+                    offset       = (buffer + 4) * 8 + total * 0x30;
+                    packet       = *(P_TAG**)(D_80142CC4 + offset);
+                    setaddr(packet, address);
+                    *(u8**)(D_80142CC4 + offset) = (u8*)address;
+                }
+            }
+        } else {
+            g_GfxPrimCursor -= count * stride;
+        }
+    }
+}
+#else
+INCLUDE_ASM(func_800AF0F8);
+#endif
+
+/* func_800AF2B4 */
+MATCH void Battle_MoveRangeToward(BattleRange* target, s32 step) {
+    BattleRange* work;
+    BattleRange* store;
+    s16          out[3];
+    s32          vec[8];
+    s32          amount;
+
+    work   = SELF(BattleRange);
+    vec[0] = (s32)(target->range_x - work->range_x) >> 9;
+    vec[1] = (s32)(target->range_y - work->range_y) >> 9;
+    vec[2] = ((s16)target->unk3E - (s16)work->unk3E) >> 1;
+    VectorNormalS((VECTOR*)vec, (SVECTOR*)out);
+    amount = (s16)step;
+    store  = SELF(BattleRange);
+    store->range_x += (out[0] * amount) >> 3;
+    store->range_y += (out[1] * amount) >> 3;
+    store->unk3E += (out[2] * amount) >> 11;
+}
+
+/* func_800AF3A0 */
+MATCH void Battle_StepRangeToward(VECTOR pos, s16 step) {
+    BattleRange* work;
+    BattleRange* store;
+    SVECTOR      normal;
+    s32          vec[3];
+
+    work   = SELF(BattleRange);
+    vec[0] = ((s32)work->range_x >> 9) - 0x4000;
+    vec[1] = ((s32)work->range_y >> 9) - 0x4000;
+    vec[2] = ((s16)work->unk3E) >> 1;
+    pos.vx -= vec[0];
+    pos.vy -= vec[1];
+    pos.vz -= vec[2];
+    VectorNormalS(&pos, &normal);
+
+    store = SELF(BattleRange);
+    store->range_x += ((normal.vx * step) >> 3);
+    store->range_y += ((normal.vy * step) >> 3);
+    store->unk3E += ((normal.vz * step) >> 11);
+}
+
+/* func_800AF4A0 */
+MATCH s32 Battle_StepRangeTowardOffset(BattleRange* target, s32 step, s32 angle_offset) {
+    BattleRange* work;
+    s32          angle;
+
+    work  = SELF(BattleRange);
+    angle = (ratan2(target->range_y - work->range_y, target->range_x - work->range_x) + angle_offset) & 0xFFF;
+    SELF(BattleRange)->range_x += FIXED_MUL(rcos(angle), step);
+    SELF(BattleRange)->range_y += FIXED_MUL(rsin(angle), step);
+    return angle;
+}
+
+MATCH s32 func_800AF550(s32 target_x, s32 target_y, s32 step, s32 angle_offset) {
+    BattleRange* work;
+    s32          angle;
+
+    work  = SELF(BattleRange);
+    angle = ratan2(target_y - work->range_y, target_x - work->range_x) + angle_offset;
+    angle &= 0xFFF;
+    /* The scratchpad cell is re-read for each step: the GTE calls can replace
+     * the work pointer, so retail reloads it per access. */
+    SELF(BattleRange)->range_x += FIXED_MUL(rcos(angle), step);
+    SELF(BattleRange)->range_y += FIXED_MUL(rsin(angle), step);
+    return angle;
+}
+
+/* func_800AF5FC */
+MATCH s32 Battle_IsInRangeDepth(BattleRange* target, u32 extent) {
+    BattleRange* work;
+    u32          half_value;
+    u32          span;
+    u32          first;
+    u32          second;
+
+    work       = SELF(BattleRange);
+    span       = (work->unk3E + (extent >> 9)) - target->unk3E;
+    half_value = extent >> 1;
+    first      = work->range_x + half_value - target->range_x;
+    second     = work->range_y + half_value - target->range_y;
+    if (extent >= first && extent >= second && (extent >> 8) >= (span & HALF_MASK)) {
+        return 1;
+    }
+    return 0;
+}
+
+/* func_800AF66C */
+MATCH u32 Battle_IsInRange(BattleRange* range, u32 extent) {
+    u32          half_value;
+    BattleRange* work;
+    u32          first;
+    u32          second;
+
+    half_value = extent >> 1;
+    work       = SELF(BattleRange);
+    first      = work->range_x + half_value - range->range_x;
+    second     = work->range_y + half_value - range->range_y;
+    if (extent >= first && extent >= second)
+        return 1;
+    return 0;
+}
+
+/* func_800AF6B8 */
+MATCH u32 Battle_IsPointInRangeDepth(u32 axis_34_bound, u32 axis_38_bound, s32 packed_span, u32 extent) {
+    BattleRange* work;
+    u32          half_value;
+    u32          span;
+    u32          first;
+    u32          second;
+
+    work       = SELF(BattleRange);
+    span       = (work->unk3E + (extent >> 9)) - (packed_span >> 16);
+    half_value = extent >> 1;
+    first      = work->range_x + half_value - axis_34_bound;
+    second     = work->range_y + half_value - axis_38_bound;
+    if (extent >= first && extent >= second && (extent >> 8) >= (span & HALF_MASK)) {
+        return 1;
+    }
+    return 0;
+}
+
+MATCH u32 func_800AF720(u32 start, u32 end, u32 value) {
+    BattleRange* work;
+    u32          half_value;
+    u32          first;
+    u32          second;
+
+    half_value = value >> 1;
+    work       = SELF(BattleRange);
+    first      = work->range_x + half_value - start;
+    second     = work->range_y + half_value - end;
+    if (value >= first && value >= second) {
+        return 1;
+    }
+    return 0;
+}
+
+/* func_800AF764 */
+MATCH void Battle_ProjectRange(void) {
+    s16          vec[3];
+    long         flags[2];
+    TILE_1*      primitive;
+    BattleRange* work;
+    BattleRange* store;
+
+    work      = SELF(BattleRange);
+    vec[0]    = ((s32)work->range_x >> 9) - 0x4000;
+    primitive = (TILE_1*)g_GfxPrimCursor;
+    vec[1]    = ((s32)work->range_y >> 9) - 0x4000;
+    vec[2]    = -((s16)work->unk3E / 2);
+    SetTile1(primitive);
+    RotTransPers((SVECTOR*)vec, (long*)&primitive->x0, &flags[0], &flags[1]);
+    store         = SELF(BattleRange);
+    store->unk_2E = primitive->x0;
+    store->unk_30 = primitive->y0;
+}
+
+/* func_800AF814 */
+MATCH void Battle_FadePoisonedBattler(u32 battler_index) {
+    u8  index;
+    u32 record_offset;
+
+    index = battler_index & BYTE_MASK;
+    if (Battle_SlotIsBlocked(index) & BYTE_MASK) {
+        return;
+    }
+    if (index < 3) {
+        record_offset = index * BATTLE_PARTY_STRIDE;
+        if (!HAS_STATUS(g_Game.members[index], STATUS_POISONED)) {
+            return;
+        }
+        GFX_PaletteAllocFade(&g_Game.members[index], -6, -0xA, 0, 0);
+    } else {
+        record_offset = (index - 3) * BATTLE_ENEMY_STRIDE;
+        if ((ENEMY_COMBATANT(index).status & STATUS_POISONED) == 0) {
+            return;
+        }
+        GFX_PaletteAllocFade(g_BattleEnemies + index * BATTLE_ENEMY_STRIDE, -6, -0xA, 0, 0);
+    }
+}
+
+/* func_800AF8F0 */
+MATCH void Battle_SetCellPaletteStp(PaletteOwner* record) {
+    u8  index;
+    u32 quotient;
+    u32 remainder;
+    u8  base;
+    u32 product;
+    u32 dividend;
+    u32 divisor;
+    u32 i;
+    u32 clut;
+
+    index     = record->palette_type;
+    dividend  = record->saved_byte;
+    divisor   = s_BattleCellRowDivisor[index];
+    quotient  = dividend / divisor;
+    remainder = dividend % divisor;
+    base      = quotient;
+    product   = s_BattleCellRowScale[index] * remainder;
+    if (record->flags & 0x4) {
+        base = quotient + 0x10;
+    }
+    for (i = 1; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
+        clut = (u32)g_GraphicsPaletteDst + ((base & BYTE_MASK) << 9);
+        *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) |= PSX_COLOR_STP_BIT;
+    }
+    g_GfxPalettePending = 1;
+}
+
+/* func_800AF9D4 */
+MATCH void Battle_ClearCellPaletteStp(PaletteOwner* record) {
+    u8  index;
+    u32 quotient;
+    u32 remainder;
+    u8  base;
+    u32 product;
+    u32 dividend;
+    u32 divisor;
+    u32 i;
+    u32 clut;
+
+    index     = record->palette_type;
+    dividend  = record->saved_byte;
+    divisor   = s_BattleCellRowDivisor[index];
+    quotient  = dividend / divisor;
+    remainder = dividend % divisor;
+    base      = quotient;
+    product   = s_BattleCellRowScale[index] * remainder;
+    if (record->flags & 0x4) {
+        base = quotient + 0x10;
+    }
+    for (i = 1; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
+        clut = (u32)g_GraphicsPaletteDst + ((base & BYTE_MASK) << 9);
+        *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) &= 0x7FFF;
+    }
+    g_GfxPalettePending = 1;
+}
+
+/* func_800AFAB8 */
+MATCH void Battle_ClearCellPaletteEntry(u8* record) {
+    u8 slot;
+    /* FAKE: retail keeps the frame index in v1. */
+    FAKE_REG(u32, index, "v1");
+    /* FAKE: retail keeps the divisor in v0. */
+    FAKE_REG(u32, divisor, "v0");
+    /* FAKE: retail keeps the quotient in a3. */
+    FAKE_REG(u32, quotient, "a3");
+    u8            flags;
+    u8            scale;
+    u32           remainder;
+    u32           row;
+    s32           product;
+    volatile u16* clut;
+
+    slot      = record[0x28];
+    index     = record[0x27];
+    divisor   = s_BattleCellRowDivisor[slot];
+    quotient  = index / divisor;
+    remainder = index % divisor;
+    flags     = record[0x24];
+    scale     = s_BattleCellRowScale[slot];
+    product   = scale * remainder;
+    row       = quotient;
+    if (flags & 0x4) {
+        row = quotient + 0x10;
+    }
+    clut                               = g_GraphicsPaletteDst + ((row & BYTE_MASK) << 8);
+    clut[(product & BYTE_MASK) + 0x1F] = 0;
+    g_GfxPalettePending                = 1;
+}
+
+/* func_800AFB48 */
+MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
+    u8  index;
+    u32 quotient;
+    u32 remainder;
+    u8  base;
+    u32 product;
+    u32 dividend;
+    u32 divisor;
+    u32 i;
+    u32 clut;
+
+    index     = record->palette_type;
+    dividend  = record->saved_byte;
+    divisor   = s_BattleCellRowDivisor[index];
+    quotient  = dividend / divisor;
+    remainder = dividend % divisor;
+    base      = quotient;
+    product   = s_BattleCellRowScale[index] * remainder;
+    if (record->flags & 0x4) {
+        base = quotient + 0x10;
+    }
+    for (i = 0; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
+        clut                        = (u32)g_GraphicsPaletteDst + ((base & BYTE_MASK) << 9);
+        *(u16*)(0x80037C00 + i * 2) = *(u16*)(clut + ((product & BYTE_MASK) + i) * 2);
+    }
+    g_GfxPalettePending = 1;
+    return (s_BattleCellRowDivisor[record->palette_type] * 2) & 0xFE;
+}
+
+/* func_800AFC54 */
+MATCH void Battle_CopyPalette(void) {
+    u32        i;
+    u16*       dst;
+    const u16* src;
+
+    i   = 0u;
+    dst = MEM_PTR(u16, 0x80037C00u);
+    src = MEM_PTR(const u16, 0x80033C00u);
+    do {
+        *dst++ = *src++;
+        i++;
+    } while (i < 256u);
+    MEM(u8, 0x80145988u) = 1u;
+}
+
+/* publishes the active battler's work record for the pending-action update: local battlers (type under 3)
+ * take their 0x140-byte record and queue the two effect bytes; enemy battlers queue the base halfword, or hand the
+ * record's byte (doubled, tagged 0x600) to the selection-voice step.
+ */
+/* func_800AFC98 */
+MATCH void Battle_PlayActiveBattlerSE(s32 effect_0, s32 effect_1) {
+    u32 type;
+
+    u8  sel;
+    s32 test;
+    u16 other;
+
+    type  = g_Battle.active_battler;
+    sel   = effect_0;
+    other = effect_1;
+    if (type < 3u) {
+        g_GameState = &g_Game.members[type];
+        test        = sel & BYTE_MASK;
+        if (test != 0) {
+            Battle_PlayEffectSE((effect_0 + 1) & BYTE_MASK);
+        }
+        if ((u8)other != 0u) {
+            Battle_PlayEffectSE((u8)other);
+        }
+    } else if (BATTLE_IS_SCRIPTED()) {
+        Battle_PlayEnemySE(*ENEMY_COMBATANT(type).unk_E8);
+    } else {
+        SND_SEQueueSelection((ENEMY_COMBATANT(type).type * 2u) | 0x600u);
+    }
+}
+
+/* Averages the x, y and vertical span of the living battlers (the enemies in
+ * the enemy-side mask, otherwise the three party slots) into the camera work
+ * record. */
+/* func_800AFD9C */
+MATCH void Battle_CenterCamera(void) {
+    s32          i;
+    s32          count;
+    s32          sum_x;
+    s32          sum_y;
+    s32          sum_span;
+    u8           flags;
+    PartyMember* work;
+
+    count    = 0;
+    sum_span = 0;
+    sum_y    = 0;
+    sum_x    = 0;
+    flags    = g_Battle.target_selector;
+    if ((flags & BATTLE_TARGET_BOTH_SIDES) != BATTLE_TARGET_BOTH_SIDES) {
+        if (flags & BATTLE_TARGET_ENEMY_SIDE) {
+            for (i = 0; i < ENCOUNTER_ENEMY_COUNT; i++) {
+                if (Battle_SlotIsBlocked((i + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK) == 0) {
+                    count++;
+                    sum_x += g_BattleEnemyBattlers[i].pos.x.fixed >> 9;
+                    sum_y += g_BattleEnemyBattlers[i].pos.y.fixed >> 9;
+                    sum_span += COORD_INT(g_BattleEnemyBattlers[i].pos.z);
+                }
+            }
+        } else {
+            for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+                if (Battle_SlotIsBlocked(i & BYTE_MASK) == 0) {
+                    count++;
+                    sum_x += g_Game.members[i].pos.x.fixed >> 9;
+                    sum_y += g_Game.members[i].pos.y.fixed >> 9;
+                    sum_span += COORD_INT(g_Game.members[i].pos.z);
+                }
+            }
+        }
+        work                   = SELF(PartyMember);
+        work->pos.x.fixed      = (sum_x / count) << 9;
+        work->pos.y.fixed      = (sum_y / count) << 9;
+        COORD_INT(work->pos.z) = sum_span / count;
+    }
+}
+
+/* func_800AFF98 */
+MATCH u8 Battle_SelectStepRule(void) {
+    BATTLE_BATTLER_STEP_RULE(D_800B6C4C, D_800B6C40, MEM_PTR(u8, 0x800E40CEu));
+}

@@ -1,0 +1,288 @@
+/* The effect dispatch: the effect steps by kind and the tables that route them. */
+#include "battle_15.h"
+
+MATCH void func_800AD26C(void) {
+    Battle_DispatchEffect(&D_80096994);
+}
+
+MATCH void func_800AD2EC(void) {
+    volatile u8* record;
+    u8*          ptr;
+    u32          first;
+    u32          second;
+    u8           remainder;
+    u16          label;
+    u8           count;
+
+    SELF_BYTES[0x29]          = 1;
+    SELF(Actor)->sheet_page   = 0x1E;
+    SELF(Actor)->sheet_row    = 0;
+    SELF(Actor)->active_flags = 0x80;
+    SELF(Actor)->clut_select  = 0x1B;
+    SELF_BYTES[0x28]          = 1;
+    {
+        u8* record;
+        u8* other;
+
+        record                 = SELF_BYTES;
+        record[0x2B]           = 0;
+        other                  = SELF_BYTES;
+        *(s16*)(record + 0x2C) = 2;
+        other[0x2A]            = 0;
+    }
+    record                          = SELF_BYTES;
+    first                           = record[0xB];
+    remainder                       = (u8)first % 6;
+    *(volatile s32*)(record + 0x3C) = 0;
+    second                          = record[0xB];
+    *(u16*)(record + 0x2E)          = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
+    count                           = record[1];
+    label                           = g_UIPanelTasks[21].pos.vy;
+    record[1]                       = count + 1;
+    ptr                             = SELF_BYTES;
+    *(u16*)(record + 0x30)          = (second / 3 * 0x10 & 0x1FE0) + (0x30 + label);
+    Script_Select(ptr[0x4B]);
+    Area_AddActor();
+}
+
+MATCH void func_800AD434(void) {
+    PartyMember* work;
+    Callback     funcs[2] = {func_800AD4D4, func_800AD5C8};
+    u8           two;
+
+    work = SELF(PartyMember);
+    funcs[work->header.step]();
+    two = 2u;
+    if (!(g_UIPanelTasks[21].active & 0x1)) {
+        SELF(PartyMember)->header.mode = two;
+        SELF(PartyMember)->header.step = 0;
+        return;
+    }
+    Script_AnimStepLoop();
+    Area_AddActor();
+}
+
+MATCH void func_800AD4D4(void) {
+    volatile PartyMember* work;
+    PartyMember*          ptr;
+    u32                   first;
+    u32                   second;
+    u8                    remainder;
+    u8                    index;
+
+    work                 = SELF(PartyMember);
+    first                = work->param.unk_0B;
+    second               = work->param.unk_0B;
+    remainder            = (u8)first % 6;
+    work->screen_x.value = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
+    work->screen_y.value = (second / 3 * 0x10 & 0x1FE0) + (0x30 + g_UIPanelTasks[21].pos.vy);
+    index                = 0;
+    if (g_Battle.gene_count != 0) {
+        do {
+            ptr = SELF(PartyMember);
+            if (g_Battle.genes[index] == ptr->param.unk_0B) {
+                ptr->header.step += 1;
+            }
+            index++;
+        } while (index < g_Battle.gene_count);
+    }
+}
+
+MATCH void func_800AD5C8(void) {
+    PartyMember*  work;
+    u8            count;
+    u8            i;
+    volatile u16* base;
+
+    i = 0;
+    if (g_Battle.gene_count != 0) {
+        work  = SELF(PartyMember);
+        count = work->param.unk_0B;
+        base  = (u16*)(&g_UIPanelTasks[21].pos.vx);
+        do {
+            if (g_Battle.genes[i] == count) {
+                work->screen_x.value = base[0] + (i * 0x18 + 0x41);
+                work->screen_y.value = base[1] + 0x12;
+                return;
+            }
+            i++;
+        } while (i < g_Battle.gene_count);
+    }
+    SELF(PartyMember)->header.step--;
+}
+
+MATCH void func_800AD67C(void) {
+    Effect_Reset();
+}
+
+MATCH void func_800AD69C(void) {
+    Battle_DispatchEffect(&D_800969A0);
+}
+
+MATCH void func_800AD71C(void) {
+    volatile PartyMember* record;
+    s16                   label;
+    u8                    count;
+
+    SELF(PartyMember)->unk_29 = 1;
+    SELF(PartyMember)->unk_25 = 0x1E;
+    SELF(PartyMember)->unk_26 = 0;
+    SELF(PartyMember)->unk_24 = 0x80;
+    SELF(PartyMember)->unk_27 = 0x1B;
+    SELF(PartyMember)->unk_28 = 1;
+    {
+        PartyMember* record;
+        PartyMember* other;
+
+        record                      = SELF(PartyMember);
+        record->unk_2B              = 0;
+        other                       = SELF(PartyMember);
+        record->unk_2C.signed_value = 2;
+        other->unk_2A               = 0;
+    }
+    record                 = SELF(PartyMember);
+    record->pos.z.fixed    = 0;
+    record->screen_x.value = g_UIPanelTasks[21].pos.vx + 0x14;
+    count                  = record->header.mode;
+    label                  = g_UIPanelTasks[21].pos.vy;
+    record->header.mode    = count + 1;
+    record->screen_y.value = label + 0x12;
+    Script_Select(0x13);
+    Area_AddActor();
+}
+
+MATCH void func_800AD808(void) {
+    u8*      work;
+    Callback funcs[2] = {func_800AD8D8, func_800AD930};
+
+    work = SELF_BYTES;
+    funcs[((PartyMember*)work)->header.step]();
+    work = SELF_BYTES;
+    if (!(((PartyMember*)work)->header.flags & 0x1)) {
+        return;
+    }
+    if (!(g_UIPanelTasks[21].active & 0x1)) {
+        ((PartyMember*)work)->header.mode = 2;
+        SELF(PartyMember)->header.step    = 0;
+        return;
+    }
+    *(u16*)(work + 0x2E) = g_UIPanelTasks[21].pos.vx + 0x14;
+    *(u16*)(work + 0x30) = g_UIPanelTasks[21].pos.vy + 0x12;
+    Area_AddActor();
+}
+
+MATCH void func_800AD8D8(void) {
+    PartyMember* work;
+    u8           flag;
+
+    Script_Select(0x12);
+    /* Plain byte view: this site reads the cell exactly once, so the volatile
+     * qualification battle_15.h carries is not needed and would block folding. */
+    flag = *MEM_PTR(u8, &g_Battle.cursor.panel_entry);
+    if (flag == GAME_NONE) {
+        Script_Select(0x13);
+        work = SELF(PartyMember);
+        work->header.step++;
+    }
+}
+
+MATCH void func_800AD930(void) {
+    PartyMember* work;
+    u8           flag;
+
+    flag = *MEM_PTR(u8, &g_Battle.cursor.panel_entry);
+    if (flag != GAME_NONE) {
+        work = SELF(PartyMember);
+        work->header.step--;
+    }
+    if (!(g_UIPanelTasks[21].active & 0x1)) {
+        SELF(PartyMember)->header.mode++;
+        SELF(PartyMember)->header.step = 0;
+    }
+}
+
+MATCH void func_800AD9AC(void) {
+    Effect_Reset();
+}
+
+MATCH void func_800AD9CC(void) {
+    Battle_DispatchEffect(&D_800969AC);
+}
+
+MATCH void func_800ADA4C(void) {
+    PartyMember* work;
+    /* FAKE: retail holds the armed work pointer in a0. */
+    FAKE_REG(PartyMember*, next, "a0");
+    /* FAKE: retail holds the queued work pointer in a1 for the slot lookup. */
+    FAKE_REG(PartyMember*, slotp, "a1");
+    u8*  base;
+    s16* pair;
+    u8*  row;
+    u8   slot;
+
+    SELF(PartyMember)->unk_29 = 1;
+    SELF(PartyMember)->unk_25 = 0x1E;
+    SELF(PartyMember)->unk_26 = 0;
+    SELF(PartyMember)->unk_24 = 0x80;
+    SELF(PartyMember)->unk_27 = 0x1B;
+    SELF(PartyMember)->unk_28 = 1;
+    work                      = SELF(PartyMember);
+    work->unk_2B              = 0;
+    next                      = SELF(PartyMember);
+    work->unk_2C.signed_value = 2;
+    next->unk_2A              = 0;
+    work                      = SELF(PartyMember);
+    work->unk_4B              = 0xFF;
+    slotp                     = SELF(PartyMember);
+    work->pos.z.fixed         = 0;
+    pair                      = &D_801485CA;
+    base                      = (u8*)g_BattleTargetRows;
+    row                       = base + ((*pair + slotp->unk_09) * 4);
+    slot                      = row[slotp->timer];
+    if (slot != GAME_NONE) {
+        Script_Select(slot);
+    }
+    D_801485D6        = *pair;
+    work              = SELF(PartyMember);
+    work->header.mode = work->header.mode + 1;
+}
+
+MATCH void func_800ADB74(void) {
+    PartyMember* work;
+    BattleSlot*  entries;
+    BattleSlot*  entry;
+    s32          slot;
+
+    if ((g_UIPanelTasks[18].active & 0x1) == 0) {
+        SELF(PartyMember)->header.mode = 2;
+        SELF(PartyMember)->header.step = 0;
+        return;
+    }
+    if ((s16)g_UIPanelTasks[18].u.addr.unk_1E != (s16)g_UIPanelTasks[18].u.battle.row_base) {
+        SELF(PartyMember)->header.mode = 0;
+        return;
+    }
+    work                 = SELF(PartyMember);
+    work->screen_x.value = g_UIPanelTasks[18].pos.vx + (work->timer * 0x16 + 0x44);
+    work->screen_y.value = g_UIPanelTasks[18].pos.vy + (work->unk_09 * 0x20 + 0x22);
+    entries              = g_BattleTargetRows;
+    entry                = &entries[(s16)g_UIPanelTasks[18].u.battle.row_base + work->unk_09];
+    slot                 = (&entry->slot_00)[work->timer];
+    if (slot != GAME_NONE) {
+        Script_Request(slot);
+        /* FAKE: opaque slot so CSE cannot fold the second test. */
+        FAKE_OPAQUE(slot);
+    }
+    if (slot != GAME_NONE) {
+        Script_AnimStepLoop();
+        Area_AddActor();
+    }
+}
+
+MATCH void func_800ADCA4(void) {
+    Effect_Reset();
+}
+
+MATCH void func_800ADCC4(void) {
+    Battle_DispatchEffect(&D_800969B8);
+}
