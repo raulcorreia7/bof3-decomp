@@ -67,12 +67,12 @@ void Trail_Draw(Trail* trail);
 void Scene_ReplacePassportWithOldPassport(void);
 
 /* The two screen-effect steps of 348.c. */
-#define SCENA08_SCREEN_EFFECT_STEP(work, step)                                                  \
-    func_801F85F0((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->unk_32); \
-    (work) = g_Self;                                                                            \
-    (work)->unk_32 += (step);                                                                   \
-    if (--(work)->frame_cells == 0) {                                                           \
-        func_80196070();                                                                        \
+#define SCENA08_SCREEN_EFFECT_STEP(work, step)                                                    \
+    func_801F85F0((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key); \
+    (work) = g_Self;                                                                              \
+    (work)->sort_key += (step);                                                                   \
+    if (--(work)->frame_cells == 0) {                                                             \
+        func_80196070();                                                                          \
     }
 
 /* The two sparkle steps of 348.c: stir the seed, advance the frame counters and move to the next mode after `reset` frames. They differ only in `reset`. */
@@ -82,10 +82,10 @@ void Scene_ReplacePassportWithOldPassport(void);
     if ((SELF(Actor)->frame_cells & 3) == 0) {               \
         SELF(Actor)->script_section += 1;                    \
     }                                                        \
-    (count)                  = SELF(Actor)->unk_32 + 1;      \
+    (count)                  = SELF(Actor)->sort_key + 1;    \
     (timer)                  = SELF(Actor)->frame_cells - 1; \
     SELF(Actor)->frame_cells = (timer);                      \
-    SELF(Actor)->unk_32      = (count);                      \
+    SELF(Actor)->sort_key    = (count);                      \
     if ((timer) == 0) {                                      \
         SELF(Actor)->frame_cells = (reset);                  \
         SELF(Actor)->header.mode += 1;                       \
@@ -94,7 +94,7 @@ void Scene_ReplacePassportWithOldPassport(void);
 /* The two sparkle starts of 348.c: seed the frame counters, stir the seed 0x40 times and play `cue`. They differ only in `cue`. */
 #define SCENA08_SPARKLE_START(i, cue)                     \
     SELF(Actor)->frame_cells = 0x20;                      \
-    SELF(Actor)->unk_32      = 0;                         \
+    SELF(Actor)->sort_key    = 0;                         \
     SELF(Actor)->script_pc   = 0;                         \
     for ((i) = 0; (i) < 0x40; (i)++) {                    \
         SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK); \

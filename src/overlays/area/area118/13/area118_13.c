@@ -136,7 +136,7 @@ MATCH static void Area_FactoryGateStart(void) {
     gate->direction               = entry == 0;
     height                        = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     COORD_INT(SELF(Actor)->pos.z) = -height / 2 - D_801F513C[entry];
-    SELF(Actor)->unk_32           = D_801F513C[entry];
+    SELF(Actor)->sort_key         = D_801F513C[entry];
     SELF(Actor)->screen_x         = D_801F514C[entry];
     SELF(Actor)->screen_y         = 0;
     if (!SYS_TestFlag(D_80144ED0, SELF(Actor)->param.value)) {
@@ -301,8 +301,8 @@ MATCH static void Area_FactoryDrawGate(s32 sample_height) {
         g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z) - 0x140;
         g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z);
     } else {
-        g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = (u16)SELF(Actor)->unk_32 - 0x140;
-        g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = (u16)SELF(Actor)->unk_32;
+        g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = (u16)SELF(Actor)->sort_key - 0x140;
+        g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = (u16)SELF(Actor)->sort_key;
     }
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
                   &flag);
@@ -334,7 +334,7 @@ MATCH static void Area_FactoryMirrorGateStart(void) {
     height                        = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     z                             = -height / 2;
     COORD_INT(SELF(Actor)->pos.z) = z - D_801F513C[entry];
-    SELF(Actor)->unk_32           = D_801F513C[entry];
+    SELF(Actor)->sort_key         = D_801F513C[entry];
     SELF(Actor)->screen_x         = D_801F514C[entry];
     SELF(Actor)->screen_y         = 0;
 

@@ -351,7 +351,7 @@ MATCH static void Area_ZubloSceneStart(void) {
     work->pos.x.fixed        = TO_COORD(87);
     work->pos.y.fixed        = TO_COORD(20);
     COORD_INT(work->pos.z)   = -0x100;
-    work->unk_32             = 0;
+    work->sort_key           = 0;
     SELF(Actor)->param.value = 0;
     SELF(Actor)->header.step++;
 }
@@ -375,9 +375,9 @@ MATCH static void Area_ZubloSceneWaitCue(void) {
 MATCH static void func_801F3D68(void) {
     s16 timer;
 
-    timer = SELF(Actor)->unk_32;
+    timer = SELF(Actor)->sort_key;
     if (timer < 128) {
-        SELF(Actor)->unk_32 = timer + 1;
+        SELF(Actor)->sort_key = timer + 1;
     } else {
         SELF(Actor)->header.step++;
         *g_ScriptVars = 0xD;
@@ -457,9 +457,9 @@ MATCH static void Area_ZubloSceneSettle(void) {
     if (SELF(Actor)->timer == 15) {
         SELF(Actor)->timer = 0;
     }
-    remaining = SELF(Actor)->unk_32;
+    remaining = SELF(Actor)->sort_key;
     if (remaining > 0) {
-        SELF(Actor)->unk_32 = remaining - 1;
+        SELF(Actor)->sort_key = remaining - 1;
     } else if (!((SELF(Actor)->timer / 5) & BYTE_MASK)) {
         SELF(Actor)->header.step += 1;
     }
@@ -491,7 +491,7 @@ MATCH static void Area_ZubloBeatStart(void) {
     SELF(Actor)->pos.x.fixed      = TO_COORD(67);
     SELF(Actor)->pos.y.fixed      = TO_COORD(26);
     COORD_INT(SELF(Actor)->pos.z) = -0x100;
-    SELF(Actor)->unk_32           = 0x80;
+    SELF(Actor)->sort_key         = 0x80;
     SELF(Actor)->timer            = 0;
     SELF(Actor)->param.value      = 1;
     Area_CellSetPalette(85, 25);
@@ -554,9 +554,9 @@ MATCH static void Area_ZubloBeatSettle(void) {
     if (SELF(Actor)->timer == 15) {
         SELF(Actor)->timer = 0;
     }
-    count = SELF(Actor)->unk_32;
+    count = SELF(Actor)->sort_key;
     if (count > 0) {
-        SELF(Actor)->unk_32 = count - 1;
+        SELF(Actor)->sort_key = count - 1;
     } else if (!((SELF(Actor)->timer / 5) & BYTE_MASK)) {
         SELF(Actor)->header.step += 1;
     }
@@ -564,7 +564,7 @@ MATCH static void Area_ZubloBeatSettle(void) {
         Area_ZubloSceneCopyFrame(((SELF(Actor)->timer / 5) & BYTE_MASK) + 7);
     }
     SELF(Actor)->timer += 1;
-    Area_CellSetPalette(66, (s16)(((s16)SELF(Actor)->unk_32 / 6) + 0x18));
+    Area_CellSetPalette(66, (s16)(((s16)SELF(Actor)->sort_key / 6) + 0x18));
 }
 
 /* Area_ZubloSceneClose */
@@ -653,7 +653,7 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         g_ScratchPadVectors[0].vx = x;
         g_ScratchPadVectors[0].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
-        g_ScratchPadVectors[0].vz = (-height / 2) - (D_801F5994[i].shade[0] * SELF(Actor)->unk_32) / 128;
+        g_ScratchPadVectors[0].vz = (-height / 2) - (D_801F5994[i].shade[0] * SELF(Actor)->sort_key) / 128;
 
         x                         = D_1F800034_U16[0] + cell_x * 128 + 0x40;
         y                         = D_1F800034_U16[1] + cell_y * 128 - 0x40;
@@ -661,21 +661,21 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         g_ScratchPadVectors[1].vx = x;
         g_ScratchPadVectors[1].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
-        g_ScratchPadVectors[1].vz = (-height / 2) - (D_801F5994[i].shade[1] * SELF(Actor)->unk_32) / 128;
+        g_ScratchPadVectors[1].vz = (-height / 2) - (D_801F5994[i].shade[1] * SELF(Actor)->sort_key) / 128;
 
         x                         = D_1F800034_U16[0] + cell_x * 128 - 0x40;
         y                         = D_1F800034_U16[1] + cell_y * 128 + 0x40;
         g_ScratchPadVectors[2].vx = x;
         g_ScratchPadVectors[2].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
-        g_ScratchPadVectors[2].vz = (-height / 2) - (D_801F5994[i].shade[2] * SELF(Actor)->unk_32) / 128;
+        g_ScratchPadVectors[2].vz = (-height / 2) - (D_801F5994[i].shade[2] * SELF(Actor)->sort_key) / 128;
 
         x                         = D_1F800034_U16[0] + cell_x * 128 + 0x40;
         y                         = D_1F800034_U16[1] + row_step + 0x40;
         g_ScratchPadVectors[3].vx = x;
         g_ScratchPadVectors[3].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
-        g_ScratchPadVectors[3].vz = (-height / 2) - (D_801F5994[i].shade[3] * SELF(Actor)->unk_32) / 128;
+        g_ScratchPadVectors[3].vz = (-height / 2) - (D_801F5994[i].shade[3] * SELF(Actor)->sort_key) / 128;
 
         if (D_801F5994[i].page != 0) {
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x1, (long*)&prim->x0, (long*)&prim->x3, (long*)&prim->x2,

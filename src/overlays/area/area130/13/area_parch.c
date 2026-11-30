@@ -14,7 +14,7 @@ MATCH static void Area_ParchRingStart(void) {
     Actor* next;
 
     work           = SELF(Actor);
-    work->unk_32   = g_Actors[2].unk_32;
+    work->sort_key = g_Actors[2].sort_key;
     work->timer    = 20;
     next           = SELF(Actor);
     next->vel.x    = 0;
@@ -56,7 +56,7 @@ MATCH static void func_801F333C(void) {
 
 /* func_801F33CC */
 MATCH static void Area_ParchRingEnd(void) {
-    g_Actors[2].unk_32 = SELF(Actor)->unk_32;
+    g_Actors[2].sort_key = SELF(Actor)->sort_key;
     Actor_Clear();
 }
 

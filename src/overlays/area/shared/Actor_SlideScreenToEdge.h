@@ -12,7 +12,7 @@ MATCH static void Actor_SlideScreenToEdge(void) {
     if ((s16)screen_y >= 0x80) {
         SELF(Actor)->header.step += 1;
     }
-    v = SELF(Actor)->unk_32;
+    v = SELF(Actor)->sort_key;
     if (v != 0) {
         Area_Update(0);
     } else {

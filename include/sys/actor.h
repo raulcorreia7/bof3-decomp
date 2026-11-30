@@ -235,7 +235,7 @@ typedef struct Actor {
     u16             script_section;    /* 0x2C - the section of g_Scripts the actor's script_record is looked up in; AreaActorDef.script_section is copied here */
     u16             screen_x;          /* 0x2E - HUD banner and marker screen x */
     s16             screen_y;          /* 0x30 - HUD banner and marker screen y */
-    s16             unk_32;            /* 0x32 - signed: every matched user loads it with lh */
+    s16             sort_key;          /* 0x32 - signed: every matched user loads it with lh; the draw sort key the sprite draw builds (depth row in the high byte, a position byte below it) */
     WorldPos        pos;               /* 0x34; z integer is ground height */
     SpriteScale     scale;             /* 0x40 16.16; 0x10000 is full size */
     u8              unk_48;            /* 0x48 - commu00 calls it the reset flag */

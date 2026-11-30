@@ -285,14 +285,14 @@ NON_MATCHING void Area_AddGridActor(void) {
     } else {
         sum = key + *ptr;
     }
-    work->unk_32 = sum;
-    task         = SELF(Actor);
-    if ((u16)task->unk_32 >= 0x37) {
+    work->sort_key = sum;
+    task           = SELF(Actor);
+    if ((u16)task->sort_key >= 0x37) {
         task->header.flags |= ACTOR_FLAG_OFFSCREEN;
         return;
     }
-    sort         = (u16)task->unk_32 << 8;
-    task->unk_32 = sort;
+    sort           = (u16)task->sort_key << 8;
+    task->sort_key = sort;
     if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
         if (D_8014933F != 0) {
             sort |= (task->pos.x.fixed >> 15) & BYTE_MASK;
@@ -302,7 +302,7 @@ NON_MATCHING void Area_AddGridActor(void) {
     } else {
         sort |= (((u16)COORD_INT(task->pos.z) >> 5) & BYTE_MASK) ^ 0x80;
     }
-    task->unk_32 = sort;
+    task->sort_key = sort;
     Actor_ReadValue();
 
     setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - 0x4000, (SELF(Actor)->pos.y.fixed >> 9) - 0x4000, -COORD_INT(SELF(Actor)->pos.z) / 2);
