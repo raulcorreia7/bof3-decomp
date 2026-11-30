@@ -71,6 +71,8 @@ ASSERT_SIZE(RectU16, 0x08);
 /* The screen, in pixels. */
 #define SCREEN_WIDTH                320
 #define SCREEN_HEIGHT               240
+#define SCREEN_HALF_WIDTH           (SCREEN_WIDTH / 2)
+#define SCREEN_HALF_HEIGHT          (SCREEN_HEIGHT / 2)
 
 /* retail addresses */
 /* First primitive arena: bank n starts at this address + n * 0x9000. */

@@ -5,7 +5,8 @@
 
 #include "overlays/boss/boss.h"
 
-extern u16 D_800C1B28[];
+extern u16      D_800C1B28[];
+extern Callback g_BossModeRoutines[];
 
 /* func_800C18AC */
 void func_800C18AC(s32 mode);

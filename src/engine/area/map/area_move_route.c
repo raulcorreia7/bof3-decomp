@@ -2,7 +2,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801ABBA8 */
-MATCH void Area_MoveActorRoute(void* sub, s32 route) {
+MATCH void Area_MoveActorRoute(ScriptState* sub, s32 route) {
     u8  rate;
     u8  masked;
     u8  slot;
@@ -13,7 +13,7 @@ MATCH void Area_MoveActorRoute(void* sub, s32 route) {
 
     masked = route & BYTE_MASK;
     slot   = route & BYTE_MASK;
-    rate   = g_RouteSpeedScale[((u8*)sub)[4]];
+    rate   = g_RouteSpeedScale[sub->move_mode];
     if ((masked == 2) || (masked == 6)) {
         SELF(Actor)->timer = 32;
     } else {
@@ -25,7 +25,7 @@ MATCH void Area_MoveActorRoute(void* sub, s32 route) {
     SELF(Actor)->vel.y = high;
     pos_x              = SELF(Actor)->pos.x.fixed + SELF(Actor)->vel.x * SELF(Actor)->timer;
     pos_y              = SELF(Actor)->pos.y.fixed + high * SELF(Actor)->timer;
-    if ((((u8*)sub)[0] & 0x80) == 0) {
+    if ((sub->flags & GAME_CURSOR_FLAG_MOVING) == 0) {
         result = Area_HeightGet(pos_x, pos_y, slot);
         if (SP_REF(volatile u8, 0x0u) != 0) {
             result = Area_HeightSample(pos_x, pos_y);
@@ -35,7 +35,8 @@ MATCH void Area_MoveActorRoute(void* sub, s32 route) {
     SELF(Actor)->header.flags |= ACTOR_FLAG_STEP_MOVE;
 }
 
-MATCH u8 func_801ABD68(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas) {
+/* func_801ABD68 */
+MATCH u8 Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas) {
     Actor* work;
     Actor* work2;
     Actor* work3;
@@ -77,7 +78,8 @@ MATCH void func_801ABEE0(void) {
 /* Scratchpad spill slot for the incoming work pointer while the call runs. */
 #define SAVE_SLOT SP_REF(Actor*, 0x10u)
 
-MATCH VECTOR* func_801ABF30(VECTOR* out, s32 sel, s32 selector_type) {
+/* func_801ABF30 */
+MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) {
     Actor* work;
     Actor* cur;
     VECTOR buf;
@@ -125,7 +127,7 @@ MATCH void func_801AC0A0(s8 tuning_delta) {
 
     arg  = tuning_delta;
     step = arg;
-    func_801ABF30((VECTOR*)buf, FIELD(u8, g_Self, 0x18u), FIELD(u8, g_Self, 0x1Cu));
+    Area_GetActorSelectorPos((VECTOR*)buf, FIELD(u8, g_Self, 0x18u), FIELD(u8, g_Self, 0x1Cu));
     next = step;
     if (arg == 0) {
         next = 1;
@@ -166,7 +168,8 @@ MATCH void func_801AC1DC(s32* out, u8 selector) {
 
 /* Plain scratchpad cell read; emits a fresh absolute load per use. */
 
-MATCH bool func_801AC33C(s32 ease_in, s32 distance) {
+/* func_801AC33C */
+MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     Actor* work;
     s32    step_x;
     s32    step_y;
@@ -258,7 +261,8 @@ MATCH bool func_801AC33C(s32 ease_in, s32 distance) {
     return 1;
 }
 
-MATCH void func_801AC768(ScriptState* cursor_state, s32 mode_byte, s32 value_18, s32 value_1C, s32 extra_value) {
+/* func_801AC768 */
+MATCH void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value_18, s32 value_1C, s32 extra_value) {
     s32    status;
     Actor* slot;
 

@@ -45,4 +45,5 @@ g_AreaStepRoutines = { addr = 0x801F61BC, source = "table of Area_RunStep" }
 g_AreaSubStepRoutines = { addr = 0x801F61CC, source = "table of Area_RunSubStep" }
 g_FlockVelocity = { addr = 0x801F6258, source = "Velocity per facing of the world map flock (x, y), read by Actor_StartFlying." }
 g_FlockScript = { addr = 0x801F6268, source = "Script and script slot per facing of the world map flock, two bytes each; read by Actor_StartFlying." }
+g_AreaDispatchModeRoutines = { addr = 0x801F6270, source = "table Area_DispatchMode dispatches by its mode, step or sub-step index" }
 g_WorldMapCloudTexture = { addr = 0x801F6278, source = "Texture window of the cloud layer per layer width: u origins, v origins, then cell sizes, 4 bytes each; read by WorldMap_UpdateClouds." }

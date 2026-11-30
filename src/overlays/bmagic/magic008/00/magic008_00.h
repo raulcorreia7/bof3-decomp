@@ -18,7 +18,8 @@ extern StepRoutines4 D_801EEC04;
 extern StepRoutines3 D_801EEC14;
 extern StepRoutines4 D_801EEC20;
 extern StepRoutines4 D_801EEC30;
-extern StepRoutines3 D_801EEC40;
+/* D_801EEC40 */
+extern StepRoutines3 g_BMagicSkillStrikeThreeBlowsStepRoutines;
 /* D_801EEC4C */
 extern StepRoutines3 g_BMagicSkillStrikeModeRoutines;
 extern StepRoutines6 D_801EEC58;
@@ -27,7 +28,8 @@ extern StepRoutines5 D_801EEC70;
 extern StepRoutines4 g_BMagicSkillStrikeStepRoutines;
 
 extern StepRoutines6  D_801EEC94;
-extern StepRoutines7  D_801EECAC;
+/* D_801EECAC */
+extern StepRoutines7  g_BMagicSkillStrikeTwoBlowsStepRoutines;
 extern StepRoutines10 D_801EECC8;
 extern Offset2        D_801F1C04[];
 /* func_800AED5C */

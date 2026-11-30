@@ -413,7 +413,7 @@ MATCH void func_801F88FC(Scena03Line* line) {
 
 /* func_801F8DA8 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(D_801FCFD4, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
 }
 
 MATCH void func_801F8DE4(void) {
@@ -723,7 +723,7 @@ MATCH void func_801F9880(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x80;
             }
             g_ScenarioState.step = 50;

@@ -351,7 +351,7 @@ MATCH void func_801F39BC(void) {
 
 /* func_801F3A64 */
 MATCH void Area_RunMode2(void) {
-    SYS_DISPATCH_BYTE(D_801F46EC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode2Routines, SELF(Actor)->header.mode);
 }
 
 /* Thirty-second field countdown: func_801F3AA8 starts it, func_801F3AE8

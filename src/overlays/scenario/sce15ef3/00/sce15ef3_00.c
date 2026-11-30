@@ -40,7 +40,7 @@ MATCH void Scene_ClearActor(void) {
 
 /* func_801D0D38 */
 MATCH void Scene_Scenario15RedGradientRun(void) {
-    SYS_DISPATCH_TASK(D_801D27CC, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneScenario15RedGradientRoutines, 1, g_Self);
 }
 
 /* func_801D0D7C */
@@ -71,7 +71,7 @@ MATCH void Scene_Scenario15RedGradientFadeOut(void) {
 
 /* func_801D0EAC */
 MATCH void Scene_Scenario15PillarRun(void) {
-    SYS_DISPATCH_TASK(D_801D27D8, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneScenario15PillarRoutines, 1, g_Self);
 }
 
 /* func_801D0EF0 */
@@ -115,7 +115,7 @@ MATCH void Scene_ClearActor_801D1048(void) {
 
 /* func_801D1068 */
 MATCH void Scene_Scenario15BeamRun(void) {
-    SYS_DISPATCH_TASK(D_801D27EC, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneScenario15BeamRoutines, 1, g_Self);
 }
 
 /* func_801D10AC */
@@ -140,7 +140,7 @@ MATCH void Scene_Scenario15BeamStart(void) {
     Camera_ProjectPoint(point, &start);
     point[2] -= TO_COORD(256);
     Camera_ProjectPoint(point, &end);
-    SELF(Actor)->unk_32 = ratan2(end.vy - start.vy, end.vx - start.vx) + 0x400;
+    SELF(Actor)->unk_32 = ratan2(end.vy - start.vy, end.vx - start.vx) + ANGLE_90;
     SND_SEPlay(0x202);
 }
 
@@ -202,7 +202,7 @@ MATCH void Scene_Scenario15BeamShrink(void) {
 
 /* func_801D13DC */
 MATCH void Scene_Scenario15RedFadeRun(void) {
-    SYS_DISPATCH_TASK(D_801D2800, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneScenario15RedFadeRoutines, 1, g_Self);
 }
 
 /* func_801D1420 */
@@ -240,7 +240,7 @@ MATCH void Scene_Scenario15RedFadeOut(void) {
 
 /* func_801D1588 */
 MATCH void Scene_Scenario15ScanRun(void) {
-    SYS_DISPATCH_TASK(D_801D280C, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneScenario15ScanRoutines, 1, g_Self);
 }
 
 #include "overlays/scenario/shared/Scene_EndScan.h"
@@ -308,7 +308,7 @@ MATCH void Scene_Scenario15SparkDraw(SpriteSpark* spark) {
     SetSemiTrans(dot, 1);
     setXY0(dot, xy.vx, xy.vy);
     if (spark->blink != 0) {
-        setRGB0(dot, 128, 128, 128);
+        setRGB0(dot, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     } else {
         setRGB0(dot, 128, 0, 0);
     }
@@ -373,7 +373,7 @@ MATCH s32 Scene_Scenario15SparksStep(void) {
 #include "shared/Area_SeedSparkEmitters.h"
 
 /* func_801D19A0 */
-MATCH void Scene_Scenario15SparksSeed(void){AREA_SEED_SPARK_EMITTERS(D_801D27B0)}
+MATCH void Scene_Scenario15SparksSeed(void){AREA_SEED_SPARK_EMITTERS(g_SceneSparkEmitterOffsets)}
 /* func_801D1A60 */
 #include "shared/Area_StepSparkEmitters.h"
 

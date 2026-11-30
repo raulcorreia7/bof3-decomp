@@ -23,5 +23,6 @@ Effect_CountDownAndFinish = { addr = 0x801EF478, type = "func", source = "Counts
 BMagic_VenomRingDrawFan = { addr = 0x801EF4D4, type = "func", source = "Venom effect routine: ring draw fan. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_VenomRingDrawBand = { addr = 0x801EF730, type = "func", source = "Venom effect routine: ring draw band. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeRoutines = { addr = 0x801EFA44, source = "Handlers of magic130 (Venom), run by header.mode (byte 0x01)." }
-D_801EFA5C = { addr = 0x801EFA5C, source = "Step handlers of magic130, run by header.step (byte 0x02) from func_801EF284." }
+g_BMagicVenomSpriteRoutines = { addr = 0x801EFA4C, source = "table BMagic_VenomSpriteRun dispatches by its mode, step or sub-step index" }
+g_BMagicVenomRingRoutines = { addr = 0x801EFA5C, source = "table BMagic_VenomRingRun dispatches by its mode, step or sub-step index" }
 D_801EFA6C = { addr = 0x801EFA6C, source = "Halfword table of magic130, indexed by the battler param byte 0x0B; added to the effect position unk_30 when the effect is set up." }

@@ -20,5 +20,5 @@ segments:
     vram: 0x801CF5EC
     align: 4
     subsegments:
-      - [0x11EC, bin, D_801CF5EC]
+      - [0x11EC, bin, g_PlCharTeepoRouteModeRoutines]
   - [0x1244]

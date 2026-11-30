@@ -51,7 +51,7 @@ MATCH void BMagic_RestDim(void) {
 MATCH void BMagic_RestTaskB(void) {
     StepRoutines4 handlers;
 
-    handlers = D_801EEC14;
+    handlers = g_BMagicRestTaskBStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 

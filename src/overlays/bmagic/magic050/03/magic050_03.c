@@ -81,7 +81,7 @@ MATCH void BMagic_PollenSounds(void) {
 
 /* func_801EEF4C */
 MATCH void BMagic_PollenMoteRun(void) {
-    SYS_DISPATCH_BYTE(D_801EFAF0, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicPollenMoteRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Battle_ProjectRange();
         BMagic_PollenMoteDrawFan();

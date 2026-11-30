@@ -91,7 +91,7 @@ MATCH void SYS_InitHardware(void) {
 
     InitGeom();
     SetGeomScreen(1000);
-    SetGeomOffset(160, 120);
+    SetGeomOffset(SCREEN_HALF_WIDTH, SCREEN_HALF_HEIGHT);
     PadInit(0);
     SYS_InitCard();
     ChangeClearPAD(0);

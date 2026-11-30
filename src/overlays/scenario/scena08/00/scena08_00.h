@@ -19,7 +19,8 @@ extern u16      D_80146258;
 extern u8       D_80148660;
 extern u32      D_801F6C00;
 /* D_801FE894 */
-extern Callback D_801FE8A0[];
+/* D_801FE8A0 */
+extern Callback g_SceneActorModeRoutines[];
 extern Callback D_801FE8D0[];
 /* D_801FE8D8 */
 extern Callback g_SceneActorStepRoutines[];
@@ -45,11 +46,16 @@ ASSERT_SIZE(Scena08Billboard, 0x28);
 
 extern void (*D_801FE8FC[])(FallingSpark* spark);
 
-void          func_801F7DE8(void);
-s32           func_801F7E14(void);
-void          func_801F8AE8(void);
-u8            func_801F8BF8(void);
-FallingSpark* func_801F8B14(void);
+/* func_801F7DE8 */
+void          Scene_BillboardsClear(void);
+/* func_801F7E14 */
+s32           Scene_BillboardsRun(void);
+/* func_801F8AE8 */
+void          Scene_SparkPoolClear(void);
+/* func_801F8BF8 */
+u8            Scene_SparksRun(void);
+/* func_801F8B14 */
+FallingSpark* Scene_SparkFindFree(void);
 void          Scene_InitSpark(FallingSpark* spark);
 void          func_801F81F4(u16 value);
 void          func_801F823C(s16 x, s16 y, s16 half_height, s16 half_width);
@@ -60,7 +66,8 @@ extern Callback D_801FE908[];
 extern Callback D_801FE910[];
 
 extern Callback D_801FE938[];
-extern Callback D_801FE964[];
+/* D_801FE964 */
+extern Callback g_SceneFrameRoutines[];
 /* D_801FE970 */
 extern Callback g_SceneStateRoutines[];
 extern u8       D_801FE9A0[];
@@ -76,7 +83,8 @@ extern u8       D_801FEA7C[2];
 /* func_801FE800 */
 void Party_JoinRyuNinaReiAdult(void);
 
-void func_801F8964(FallingSpark* spark);
+/* func_801F8964 */
+void Scene_SparkDraw(FallingSpark* spark);
 /* func_801F8D98 */
 void Trail_Update(Trail* trail);
 

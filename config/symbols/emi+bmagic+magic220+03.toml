@@ -26,4 +26,4 @@ BMagic_GeoBreathRecordDraw = { addr = 0x801F0334, type = "func", source = "GeoBr
 BMagic_AllocEffect = { addr = 0x801F0628, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic220 (Geo Breath)." }
 Actor_Clear = { addr = 0x801F068C, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeRoutines = { addr = 0x801F06DC, source = "Handlers of magic220 (Geo Breath), run by header.mode (byte 0x01)." }
-D_801F06E0 = { addr = 0x801F06E0, source = "Step handlers of magic220 (Disembowel family), run by header.step (byte 0x02) from func_801EEFBC." }
+g_BMagicGeoBreathChildRoutines = { addr = 0x801F06E0, source = "table BMagic_GeoBreathChildRun dispatches by its mode, step or sub-step index" }

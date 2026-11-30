@@ -8,7 +8,8 @@
 extern u8       D_801EFA90[];
 /* The 16.16 offsets added to the area scroll target, one row per effect level. */
 extern Offset2  D_801EFAA0[];
-extern Callback D_801EFAF0[];
+/* D_801EFAF0 */
+extern Callback g_BMagicPollenMoteRoutines[];
 /* func_801EF898 */
 void            BMagic_PollenMoteDrawSparks(void);
 

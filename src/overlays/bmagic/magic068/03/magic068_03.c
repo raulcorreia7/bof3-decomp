@@ -349,7 +349,7 @@ MATCH void BMagic_ForetellOrbDraw(void) {
     SetPolyFT4(prim);
     setXY4(prim, SELF(PartyMember)->screen_x.value - 12, SELF(PartyMember)->screen_y.value - 12, SELF(PartyMember)->screen_x.value + 12, SELF(PartyMember)->screen_y.value - 12,
            SELF(PartyMember)->screen_x.value - 12, SELF(PartyMember)->screen_y.value + 12, SELF(PartyMember)->screen_x.value + 12, SELF(PartyMember)->screen_y.value + 12);
-    setRGB0(prim, 128, 128, 128);
+    setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     prim->clut  = GetClut(0, 480);
     setUV4(prim, SELF(PartyMember)->param.unk_0B, 36, SELF(PartyMember)->param.unk_0B + 11, 36, SELF(PartyMember)->param.unk_0B, 46, SELF(PartyMember)->param.unk_0B + 11, 46);

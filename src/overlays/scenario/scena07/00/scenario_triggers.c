@@ -338,7 +338,7 @@ MATCH void func_801FC2D0(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x1E;
                     g_ScenarioState.step                                        = 38;
                 }
@@ -571,7 +571,7 @@ MATCH s8 Scene_Scenario7TestStepTrigger(s32 x, s32 y) {
         return 1;
     }
     if ((g_GameAreaId == AREA_ID_ANGEL_TOWER_OUTSIDE) && ((u32)(FIX_INT(y) - 0x3C) < 5U) && ((u32)(FIX_INT(x) - 0x22) < 4U)) {
-        if ((SYS_TestFlag(g_SceneFlags, 4) == 0) || ((func_801FDA34() & BYTE_MASK) == 0)) {
+        if ((SYS_TestFlag(g_SceneFlags, 4) == 0) || ((Scene_PartyHasGarr() & BYTE_MASK) == 0)) {
             u16 facing;
 
             facing                      = g_Game.members[0].facing;
@@ -634,7 +634,8 @@ MATCH s32 Scene_Battle30Part1Begin(s32 x, s32 y) {
     return 0;
 }
 
-MATCH bool func_801FDA34(void) {
+/* func_801FDA34 */
+MATCH bool Scene_PartyHasGarr(void) {
     u8 i;
 
     for (i = 0; i < g_Game.party_size; i++) {

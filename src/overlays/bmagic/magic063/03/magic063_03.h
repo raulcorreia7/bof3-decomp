@@ -8,7 +8,8 @@
 extern StepRoutines5 D_801EEC04;
 extern Callback      D_801F040C[];
 
-extern Callback D_801F0440[];
+/* D_801F0440 */
+extern Callback g_BMagicSuddenDeathOrbitRoutines[];
 extern u8       D_801F0454[];
 extern u8       D_801F0470[];
 

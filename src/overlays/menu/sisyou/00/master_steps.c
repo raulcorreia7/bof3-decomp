@@ -4,7 +4,7 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-/* Sisyou step table: the seven step handlers Master_MenuStep0, Master_RunMenuSub, Master_RunStep2, Master_RunStep3, Master_RunStep4, Master_RunStep5 and Menu_ApplyMasterMode, indexed by the step byte g_MenuMasterStep. */
+/* Sisyou step table: the seven step handlers Master_Start, Master_RunGreeting, Master_RunOffer, Master_RunEnroll, Master_RunQuit, Master_RunLesson and Menu_ApplyMasterMode, indexed by the step byte g_MenuMasterStep. */
 
 MATCH void Menu_UpdateMaster(void) {
     SYS_DISPATCH_BYTE(g_MasterMenuStepRoutines, g_MenuMasterStep);
@@ -14,7 +14,7 @@ MATCH void Menu_UpdateMaster(void) {
 
 /* FAKE: retail materializes the byte address at each read; the record member reuses one. */
 /* func_801D2614 */
-MATCH void Master_MenuStep0(void) {
+MATCH void Master_Start(void) {
     s32 step;
 
     if (SYS_TestFlag(D_8014554F, g_SceneEventSelection) != 0) {
@@ -28,11 +28,11 @@ MATCH void Master_MenuStep0(void) {
     g_MenuMasterStep = step;
 }
 
-/* Sub-handler table of sisyou step 1 (g_MasterMenuStepRoutines[1] is Master_RunMenuSub); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 1 (g_MasterMenuStepRoutines[1] is Master_RunGreeting); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D2688 */
-MATCH void Master_RunMenuSub(void) {
-    SYS_DISPATCH_BYTE(g_MasterMenuSubStepRoutines, g_MenuMasterSubStep);
+MATCH void Master_RunGreeting(void) {
+    SYS_DISPATCH_BYTE(g_MasterGreetingStepRoutines, g_MenuMasterSubStep);
 }
 
 /* Bit-array base owned by the main executable; only its address is taken. */
@@ -41,7 +41,7 @@ MATCH void Master_RunMenuSub(void) {
 
 /* FAKE: retail materializes the byte address at each read; the record member reuses one. */
 /* func_801D26C4 */
-MATCH void Master_MenuSubStep0(void) {
+MATCH void Master_GreetingStart(void) {
     SYS_SetFlag(D_8014554C, g_SceneEventSelection);
     MESSAGE_START_WAIT(g_MenuMasterMessageIds[g_SceneEventSelection]);
     g_MenuMasterSubStep++;
@@ -50,7 +50,7 @@ MATCH void Master_MenuSubStep0(void) {
 /* Panel-lock flag owned by the main executable. */
 
 /* func_801D2738 */
-MATCH void Master_MenuSubStep1(void) {
+MATCH void Master_GreetingEnd(void) {
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
         return;
     }
@@ -59,11 +59,11 @@ MATCH void Master_MenuSubStep1(void) {
     g_MenuMasterSubStep = 0;
 }
 
-/* Sub-handler table of sisyou step 2 (g_MasterMenuStepRoutines[2] is Master_RunStep2); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 2 (g_MasterMenuStepRoutines[2] is Master_RunOffer); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D278C */
-MATCH void Master_RunStep2(void) {
-    SYS_DISPATCH_BYTE(g_MenuMasterStep2StepRoutines, g_MenuMasterSubStep);
+MATCH void Master_RunOffer(void) {
+    SYS_DISPATCH_BYTE(g_MasterOfferStepRoutines, g_MenuMasterSubStep);
 }
 
 /* Panel-lock flag owned by the main executable. */
@@ -74,7 +74,7 @@ MATCH void Master_StartOffer(void) {
 }
 
 /* func_801D282C */
-MATCH void Master_Step2Step1(void) {
+MATCH void Master_WaitOfferReply(void) {
     u8* state = &g_GameStateIndex;
 
     MasterMenuRequestMasterMessage(state, MASTER_MESSAGE_OFFER_REPLY);
@@ -85,7 +85,7 @@ MATCH void Master_Step2Step1(void) {
 /* Work-entry count and the two strided per-entry tables (0x140-byte work records, 0xA4-byte stock records); the 2-D form keeps the original's symbol+index addressing. */
 
 /* func_801D28B0 */
-MATCH void Master_Step2Step2(void) {
+MATCH void Master_TestAllEnrolled(void) {
     s32 i;
 
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -106,7 +106,7 @@ MATCH void Master_Step2Step2(void) {
 }
 
 /* func_801D29C8 */
-MATCH void Master_Step2Step3(void) {
+MATCH void Master_WaitAllEnrolledReply(void) {
     u8* state = &g_GameStateIndex;
 
     MasterMenuRequestMasterMessage(state, MASTER_MESSAGE_ALL_ENROLLED_QUERY);
@@ -115,7 +115,7 @@ MATCH void Master_Step2Step3(void) {
 /* Work-entry count and the two strided per-entry tables (0x140-byte work records, 0xA4-byte stock records); the 2-D form keeps the original's symbol+index addressing. */
 
 /* func_801D2A4C */
-MATCH void Master_Step2Step4(void) {
+MATCH void Master_TestPupils(void) {
     s32 i;
 
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -148,20 +148,20 @@ MATCH void Master_StartFarewell(void) {
     g_MenuMasterSubStep = 0;
 }
 
-/* Sub-handler table of sisyou step 3 (g_MasterMenuStepRoutines[3] is Master_RunStep3); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 3 (g_MasterMenuStepRoutines[3] is Master_RunEnroll); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D2BE8 */
-MATCH void Master_RunStep3(void) {
-    SYS_DISPATCH_BYTE(g_MenuMasterStep3StepRoutines, g_MenuMasterSubStep);
+MATCH void Master_RunEnroll(void) {
+    SYS_DISPATCH_BYTE(g_MasterEnrollStepRoutines, g_MenuMasterSubStep);
 }
 
 /* func_801D2C24 */
-MATCH void Master_Step3Step2(void) {
+MATCH void Master_PickApprentice(void) {
     func_801D0DD4((u16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_PICK_APPRENTICE), 0);
 }
 
 /* func_801D2C64 */
-MATCH void Master_Step3Step3(void) {
+MATCH void Master_ConfirmEnroll(void) {
     func_801D10AC((u16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_CONFIRM));
 }
 
@@ -170,7 +170,7 @@ MATCH void Master_Step3Step3(void) {
 /* Overlay-local master stats: 6 signed stat-bonus bytes per master id. */
 
 /* func_801D2CA4 */
-MATCH void Master_Step3Step5(void) {
+MATCH void Master_Enroll(void) {
     s32 i;
     u8* edp;
 
@@ -201,7 +201,7 @@ MATCH void Master_Step3Step5(void) {
 }
 
 /* func_801D30C4 */
-MATCH void Master_Step3Step6(void) {
+MATCH void Master_WaitEnrollReply(void) {
     u8* state = &g_GameStateIndex;
 
     MasterMenuRequestMasterMessage(state, MASTER_MESSAGE_ENROLLED_MORE_QUERY);
@@ -212,7 +212,7 @@ MATCH void Master_Step3Step6(void) {
 /* Stock count and the two strided per-entry tables (0x140-byte stock records, 0xA4-byte item records); the 2-D form keeps the original's symbol+index addressing. */
 
 /* func_801D3148 */
-MATCH void Master_Step3Step7(void) {
+MATCH void Master_NextEnroll(void) {
     s32 i;
 
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -232,17 +232,17 @@ MATCH void Master_Step3Step7(void) {
 }
 
 /* func_801D3258 */
-MATCH void Master_Step3Step8(void) {
+MATCH void Master_WaitEnrollMessage(void) {
     u8* state = &g_GameStateIndex;
 
     MasterMenuRunActivePanelMessage(state);
 }
 
-/* Sub-handler table of sisyou step 4 (g_MasterMenuStepRoutines[4] is Master_RunStep4); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 4 (g_MasterMenuStepRoutines[4] is Master_RunQuit); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D32D4 */
-MATCH void Master_RunStep4(void) {
-    SYS_DISPATCH_BYTE(g_MenuMasterStep4StepRoutines, g_MenuMasterSubStep);
+MATCH void Master_RunQuit(void) {
+    SYS_DISPATCH_BYTE(g_MasterQuitStepRoutines, g_MenuMasterSubStep);
 }
 
 /* func_801D3310 */
@@ -251,7 +251,7 @@ MATCH void Master_PickQuitter(void) {
 }
 
 /* func_801D3350 */
-MATCH void Master_Step4Step3(void) {
+MATCH void Master_ConfirmQuit(void) {
     func_801D10AC((u16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_CONFIRM));
 }
 
@@ -260,7 +260,7 @@ MATCH void Master_Step4Step3(void) {
 /* Front-end phase byte owned by the main executable. */
 
 /* func_801D3390 */
-MATCH void Master_Step4Step5(void) {
+MATCH void Master_Quit(void) {
     s32 i;
 
     if (g_MenuMasterBannerLock != 0) {
@@ -287,7 +287,7 @@ MATCH void Master_Step4Step5(void) {
 }
 
 /* func_801D3714 */
-MATCH void Master_Step4Step6(void) {
+MATCH void Master_WaitQuitReply(void) {
     u8* state = &g_GameStateIndex;
 
     MasterMenuRequestMasterMessage(state, MASTER_MESSAGE_DISMISSED_MORE_QUERY);
@@ -298,7 +298,7 @@ MATCH void Master_Step4Step6(void) {
 /* Stock count and the two strided per-entry tables (0x140-byte stock records, 0xA4-byte item records); the 2-D form keeps the original's symbol+index addressing. */
 
 /* func_801D3798 */
-MATCH void Master_Step4Step7(void) {
+MATCH void Master_NextQuit(void) {
     s32 i;
 
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -318,23 +318,23 @@ MATCH void Master_Step4Step7(void) {
 }
 
 /* func_801D38A8 */
-MATCH void Master_Step4Step8(void) {
+MATCH void Master_WaitQuitMessage(void) {
     u8* state = &g_GameStateIndex;
 
     MasterMenuRunActivePanelMessage(state);
 }
 
-/* Sub-handler table of sisyou step 5 (g_MasterMenuStepRoutines[5] is Master_RunStep5); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 5 (g_MasterMenuStepRoutines[5] is Master_RunLesson); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D3924 */
-MATCH void Master_RunStep5(void) {
-    SYS_DISPATCH_BYTE(g_MenuMasterStep5StepRoutines, g_MenuMasterSubStep);
+MATCH void Master_RunLesson(void) {
+    SYS_DISPATCH_BYTE(g_MasterLessonStepRoutines, g_MenuMasterSubStep);
 }
 
 /* Panel-lock flag owned by the main executable. */
 
 /* func_801D3960 */
-MATCH void Master_Step5Step0(void) {
+MATCH void Master_LessonStart(void) {
     MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_OFFER));
     g_MenuMasterCursor = 0;
     g_MenuMasterSubStep++;
@@ -367,7 +367,7 @@ MATCH void func_801D39CC(u32 entry) {
 
 /* func_801D3A24 */
 #ifdef NON_MATCHING
-NON_MATCHING void Master_Step5Step1(void) {
+NON_MATCHING void Master_LessonGrant(void) {
     s32 rec;
     u8  chr_master;
     u8  diff;
@@ -450,13 +450,13 @@ NON_MATCHING void Master_Step5Step1(void) {
     g_MenuMasterSubStep += 1;
 }
 #else
-INCLUDE_ASM(Master_Step5Step1);
+INCLUDE_ASM(Master_LessonGrant);
 #endif
 
 /* Panel-lock flag owned by the main executable. */
 
 /* func_801D3E70 */
-MATCH void Master_Step5Step2(void) {
+MATCH void Master_LessonNext(void) {
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
         return;
     }

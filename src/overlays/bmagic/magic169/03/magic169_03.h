@@ -6,7 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 extern s16           D_1F800004;
-extern StepRoutines4 D_801EEC04;
+/* D_801EEC04 */
+extern StepRoutines4 g_BMagicBenedictionStepRoutines;
 extern StepRoutines6 D_801EEC14;
 void                 func_800AF764(void);
 /* func_801EF070 */

@@ -23,5 +23,5 @@ segments:
     vram: 0x801D0630
     align: 4
     subsegments:
-      - [0x2230, bin, D_801D0630]
+      - [0x2230, bin, g_PlCharRyuRouteModeStepRoutines]
   - [0x22A8]

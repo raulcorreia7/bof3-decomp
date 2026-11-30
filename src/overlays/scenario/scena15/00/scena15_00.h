@@ -23,7 +23,8 @@ s32  func_801FDC6C(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
 
 extern u32      D_801F6C00;
 /* D_801FE57C */
-extern Callback D_801FE590[];
+/* D_801FE590 */
+extern Callback g_SceneActorModeRoutines[];
 extern Callback D_801FE5A0[];
 extern Callback D_801FE5B0[];
 extern Callback D_801FE5C0[];
@@ -45,25 +46,29 @@ extern Scena15SpriteCell D_801FE5E8[];
 
 /* func_801F71B0 */
 void            Scene_DrawLightPillar(u8 fade);
-void            func_801F752C(AreaSpark* spark);
+/* func_801F752C */
+void            Scene_DrawSparkDot(AreaSpark* spark);
 /* func_801F75D8 */
 void            Area_AddSpark(void);
 /* func_801F7748 */
 bool            Scene_DrawSparks(void);
-void            func_801F79C4(void);
+/* func_801F79C4 */
+void            Scene_DrawDarkenLayer(void);
 void            func_801F7FFC(s16 x, s16 y);
 void            func_801F81D8(s16 x, s16 y);
 void            func_801F9500(WorldPos* pos, s32* vx);
 void            func_801F97CC(WorldPos* pos, s32* arg);
 void            func_801F9A20(WorldPos* pos, s32* vx);
 extern Callback D_801FE5CC[];
-extern Callback D_801FE66C[];
+/* D_801FE66C */
+extern Callback g_SceneFrameRoutines[];
 /* D_801FE678 */
 extern Callback g_SceneStateRoutines[];
 extern s8       D_801FE6E8[];
 /* D_801FE6EC */
 void            func_801F83AC(Vec2U16* out);
-void            func_801F8704(void);
+/* func_801F8704 */
+void            Scene_TintPartyExceptRyu(void);
 extern u8       D_80143F1D;
 extern u8       D_80148660;
 extern u8       D_801FE608[];

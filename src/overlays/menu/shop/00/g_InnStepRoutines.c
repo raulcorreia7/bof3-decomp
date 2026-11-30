@@ -1,24 +1,25 @@
 #include "shop_00.h"
 
 Callback g_InnStepRoutines[INN_STEP_COUNT] = {
-    Menu_InnStep0, Menu_RunInnMenu, Menu_RunInnRest, SAVE_DispatchState, Menu_InnStep4,
+    Menu_InnOpen, Menu_RunInnMenu, Menu_RunInnRest, SAVE_DispatchState, Menu_InnClose,
 };
 
 Callback g_InnMenuStepRoutines[INN_MENU_STATE_COUNT] = {
-    Menu_InnMenuStep0, Menu_InnMenuStep1, Menu_InnMenuStep2, Menu_InnMenuStep3, Menu_InnMenuStep4, Menu_InnMenuStep5,
+    Menu_InnMenuHeaderIn, Menu_InnMenuAskStay, Menu_InnMenuChoiceIn, Menu_InnMenuChooseStay, Menu_InnMenuNoMoney, Menu_InnMenuChoiceOut,
 };
 
 Callback g_InnRestStepRoutines[INN_REST_STATE_COUNT] = {
-    Menu_InnRestStep0, Menu_InnRestStep1, Menu_InnRestStep2, Menu_InnRestStep3, Menu_InnRestStep4, Menu_InnRestStep5, Menu_InnRestStep6,
+    Menu_InnRestFadeOut, Menu_InnRestWaitFade, Menu_InnRestPlayJingle, Menu_InnRestWaitJingle, Menu_InnRestAskSave, Menu_InnRestWaitSaveAnswer, Menu_InnRestEnd,
 };
 
 Callback g_SaveStepRoutines[SAVE_STATE_COUNT] = {
-    Menu_SaveStep0,  Menu_SaveStep1,  Menu_SaveStep2,  Menu_SaveStep3,  Menu_SaveStep4,  Menu_SaveStep5,  Menu_SaveStep6,  Menu_SaveStep7,  Menu_SaveStep8,  Menu_SaveStep9,  Menu_SaveStep10,
-    Menu_SaveStep11, Menu_SaveStep12, Menu_SaveStep13, Menu_SaveStep14, Menu_SaveStep15, Menu_SaveStep16, Menu_SaveStep17, Menu_SaveStep18, Menu_SaveStep19, Menu_SaveStep20,
+    Menu_SaveBegin,      Menu_SaveWaitProbe,  Menu_SaveProbeCards,       Menu_SavePortTabsIn,    Menu_SaveChoosePort, Menu_SaveScanPort,     Menu_SavePortTabsOut,
+    Menu_SaveSlotsIn,    Menu_SaveChooseSlot, Menu_SaveConfirmOverwrite, Menu_SaveOverwriteSlot, Menu_SaveSlotsOut,   Menu_SaveReportResult, Menu_SaveConfirmCreate,
+    Menu_SaveCreateSlot, Menu_SaveAskFormat,  Menu_SaveConfirmFormat,    Menu_SaveFormatCard,    Menu_SaveAskNext,    Menu_SaveWaitMessage,  Menu_SaveWaitAnswer,
 };
 
-Callback g_ShopStep10StepRoutines[SHOP_STEP10_COUNT] = {
-    Shop_Step10Step0, Shop_Step10Step1, Shop_Step10Step2, Shop_Step10Step3, Shop_Step10Step4, Shop_Step10Step5, Shop_Step10Step6,
+Callback g_ShopCampRestStepRoutines[SHOP_STEP10_COUNT] = {
+    Shop_CampRestPauseMusic, Shop_CampRestRestoreArea, Shop_CampRestPlayJingle, Shop_CampRestWaitJingle, Shop_CampRestWaitFade, Shop_CampRestDone, Shop_CampRestWaitMessage,
 };
 
 s32 D_801E537C[1] = {0x003D0000};

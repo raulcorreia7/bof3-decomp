@@ -16,7 +16,8 @@ typedef enum BMagicChargeEffectMode {
 
 /* D_801EEC04 */
 extern StepRoutines4 g_BMagicChargeTaskModeRoutines;
-extern StepRoutines4 D_801EEC14;
+/* D_801EEC14 */
+extern StepRoutines4 g_BMagicRestTaskBStepRoutines;
 /* D_801EEC24 */
 extern StepRoutines4 g_BMagicFlyingKickTaskModeRoutines;
 /* D_801EEC34 */

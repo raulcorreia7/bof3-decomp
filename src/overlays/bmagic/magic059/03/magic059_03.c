@@ -305,7 +305,7 @@ MATCH void BMagic_DispatchEffectModeAt5(void) {
 MATCH void BMagic_TornadoMoteTask(void) {
     s16* angle;
 
-    SYS_DISPATCH_BYTE(D_801F0684, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicTornadoMoteTaskRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         angle                          = &g_ScratchPad.cells.halves[7];
         *angle                         = ((SELF(PartyMember)->unk_09 * 3) & 0x3F) << 6;

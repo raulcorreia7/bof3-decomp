@@ -24,3 +24,4 @@ BMagic_TsunamiRingsGrow = { addr = 0x801EF8C8, type = "func", source = "Tsunami 
 BMagic_TsunamiRingsEnd = { addr = 0x801EF930, type = "func", source = "Tsunami effect routine: rings end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TsunamiRingDrawQuads = { addr = 0x801EFCC8, type = "func", source = "Tsunami effect routine: ring draw quads. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeRoutines = { addr = 0x801F0064, source = "Handlers of magic066 (Tsunami), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicTsunamiWaveRoutines = { addr = 0x801F006C, source = "table BMagic_TsunamiWaveRun dispatches by its mode, step or sub-step index" }

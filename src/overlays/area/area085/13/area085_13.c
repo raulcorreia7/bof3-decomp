@@ -103,7 +103,7 @@ MATCH void Area_GarrFightRedrawSprites(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F309C */
 MATCH void Area_GarrFightBlinkRun(void) {
-    SYS_DISPATCH_BYTE(D_801F3D40, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaGarrFightBlinkRoutines, SELF(Actor)->header.mode);
 }
 
 /* Spawns two actors from D_801F3D4C and starts the script D_801F3D70 picks for the party's selector. */

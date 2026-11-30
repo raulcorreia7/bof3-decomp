@@ -140,7 +140,7 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x1E;
                     g_ScenarioState.step                                        = 6;
                 }
@@ -185,5 +185,5 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
 MATCH void func_801FCB80(s32 variant) {
-    ACTOR_SEED_PARTY_SLOT(0, D_801FE3BC, 6, variant + 112)
+    ACTOR_SEED_PARTY_SLOT(0, g_PartySlotSelection, 6, variant + 112)
 }

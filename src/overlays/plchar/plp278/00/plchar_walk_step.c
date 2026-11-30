@@ -10,7 +10,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CEE30 */
 MATCH void PlChar_RunWalkProbeMode(void) {
-    SYS_DISPATCH_TASK(D_801CFCD4, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharWalkProbeModeRoutines, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_WalkStep.h"

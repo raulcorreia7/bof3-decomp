@@ -86,19 +86,19 @@ MATCH void Menu_ScreenStep1(void) {
 }
 
 /* func_801D10E4 */
-MATCH void Shop_RunStep2(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep2StepRoutines, g_MenuStep.sub_step);
+MATCH void Shop_RunScreen(void) {
+    SYS_DISPATCH_BYTE(g_ShopScreenStepRoutines, g_MenuStep.sub_step);
 }
 
 /* Step table dispatched by the shop state counter. */
 
 /* func_801D1120 */
-MATCH void Shop_RunStep2Sub0(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep2Sub0StepRoutines, g_MenuStep.state);
+MATCH void Shop_RunOpen(void) {
+    SYS_DISPATCH_BYTE(g_ShopOpenStepRoutines, g_MenuStep.state);
 }
 
 /* func_801D115C */
-MATCH void Shop_Step2Sub0Step0(void) {
+MATCH void Shop_OpenSlideIn(void) {
     u8  index;
     s32 offset;
     s32 result;
@@ -119,7 +119,7 @@ MATCH void Shop_Step2Sub0Step0(void) {
 }
 
 /* func_801D1254 */
-MATCH void Shop_Step2Sub0Step1(void) {
+MATCH void Shop_OpenWait(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
     volatile u8* p   = &D_80148654;
     u8           val = *p - 1;
@@ -139,8 +139,8 @@ MATCH void Shop_Step2Sub0Step1(void) {
 /* Step table dispatched by the shop state counter. */
 
 /* func_801D12C0 */
-MATCH void Shop_RunStep2Sub1(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep2Sub1StepRoutines, g_MenuStep.state);
+MATCH void Shop_RunCommandChoice(void) {
+    SYS_DISPATCH_BYTE(g_ShopCommandChoiceStepRoutines, g_MenuStep.state);
 }
 
 MATCH void func_801D12FC(void) {
@@ -181,12 +181,12 @@ MATCH void func_801D12FC(void) {
 /* Step table dispatched by the shop state counter. */
 
 /* func_801D14B0 */
-MATCH void Shop_RunStep2Sub2(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep2Sub2StepRoutines, g_MenuStep.state);
+MATCH void Shop_RunBuy(void) {
+    SYS_DISPATCH_BYTE(g_ShopBuyStepRoutines, g_MenuStep.state);
 }
 
 /* func_801D14EC */
-MATCH void Shop_Step2Sub2Step0(void) {
+MATCH void Shop_BuyOpen(void) {
     u8  i;
     u8* step;
 
@@ -197,35 +197,35 @@ MATCH void Shop_Step2Sub2Step0(void) {
         FAKE_USE(panel);
         i = 0;
         while (i < (u8)Party_CountOrder(PARTY_ORDER_FIELD)) {
-            panel         = &g_UIPanelTasks[i + 3];
-            panel->unk_0A = i;
-            panel->pos.vx = MENU_PANEL_HIDDEN_X;
-            panel->pos.vy = i * 54 + 62;
-            panel->active = 1;
-            panel->panel  = 7;
-            panel->mode   = 5;
-            panel->state  = 2;
-            panel->unk_0B = 0;
-            panel->unk_0C = 0;
+            panel                = &g_UIPanelTasks[i + 3];
+            panel->v.addr.unk_0A = i;
+            panel->pos.vx        = MENU_PANEL_HIDDEN_X;
+            panel->pos.vy        = i * 54 + 62;
+            panel->active        = 1;
+            panel->panel         = 7;
+            panel->mode          = 5;
+            panel->state         = 2;
+            panel->v.addr.unk_0B = 0;
+            panel->v.addr.unk_0C = 0;
             i++;
         }
     }
-    g_UIPanelTasks[8].pos.vx = BATTLE_PARTY_STRIDE;
-    g_UIPanelTasks[8].pos.vy = 0x3E;
-    g_UIPanelTasks[8].active = 1;
-    g_UIPanelTasks[8].panel  = 7;
-    g_UIPanelTasks[8].mode   = 7;
-    g_UIPanelTasks[8].state  = D_801E6058 != 0 ? 2 : 3;
-    g_UIPanelTasks[8].unk_0A = 0;
-    g_ShopStockIndex         = 0;
-    g_UIPanelTasks[8].unk_0B = g_ShopPricePercent;
-    D_80148470               = D_8018E7CC;
-    step                     = &g_MenuStep.state;
+    g_UIPanelTasks[8].pos.vx        = BATTLE_PARTY_STRIDE;
+    g_UIPanelTasks[8].pos.vy        = 0x3E;
+    g_UIPanelTasks[8].active        = 1;
+    g_UIPanelTasks[8].panel         = 7;
+    g_UIPanelTasks[8].mode          = 7;
+    g_UIPanelTasks[8].state         = D_801E6058 != 0 ? 2 : 3;
+    g_UIPanelTasks[8].v.addr.unk_0A = 0;
+    g_ShopStockIndex                = 0;
+    g_UIPanelTasks[8].v.addr.unk_0B = g_ShopPricePercent;
+    D_80148470                      = D_8018E7CC;
+    step                            = &g_MenuStep.state;
     (*step)++;
 }
 
 /* func_801D163C */
-MATCH void Shop_Step2Sub2Step1(void) {
+MATCH void Shop_BuyChooseItem(void) {
     u8*            entry;
     u8*            pick;
     s32            input;
@@ -236,17 +236,17 @@ MATCH void Shop_Step2Sub2Step1(void) {
     MenuPanelTask* panel;
     MenuPanelTask* panels;
 
-    entry                    = D_8018E7CC + g_ShopStockIndex * 2;
-    g_ShopItemCategory       = entry[1];
-    i                        = 0;
-    choice                   = entry[2];
-    g_UIPanelTasks[8].unk_0A = 0;
-    g_ShopItemId             = choice;
-    panels                   = &g_UIPanelTasks[3];
+    entry                           = D_8018E7CC + g_ShopStockIndex * 2;
+    g_ShopItemCategory              = entry[1];
+    i                               = 0;
+    choice                          = entry[2];
+    g_UIPanelTasks[8].v.addr.unk_0A = 0;
+    g_ShopItemId                    = choice;
+    panels                          = &g_UIPanelTasks[3];
     for (; i < (u8)Party_CountOrder(PARTY_ORDER_FIELD); i++) {
-        panel         = (MenuPanelTask*)(i * sizeof(MenuPanelTask) + (u32)panels);
-        panel->unk_0B = Item_GetIcon(g_ShopItemCategory, g_ShopItemId);
-        panel->unk_0C = g_ShopItemId;
+        panel                = (MenuPanelTask*)(i * sizeof(MenuPanelTask) + (u32)panels);
+        panel->v.addr.unk_0B = Item_GetIcon(g_ShopItemCategory, g_ShopItemId);
+        panel->v.addr.unk_0C = g_ShopItemId;
     }
     g_UIPanelTasks[0].u.message.id = Item_GetDescription(g_ShopItemCategory, g_ShopItemId);
     g_UIPanelTasks[9].active       = 0;
@@ -272,7 +272,7 @@ MATCH void Shop_Step2Sub2Step1(void) {
     if ((s8)old != g_ShopStockIndex) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
-    g_UIPanelTasks[8].unk_0C = g_ShopStockIndex;
+    g_UIPanelTasks[8].v.addr.unk_0C = g_ShopStockIndex;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         pick               = D_8018E7CC + g_ShopStockIndex * 2;
         g_ShopItemCategory = pick[1];
@@ -312,7 +312,7 @@ MATCH void Shop_Step2Sub2Step1(void) {
 
 /* func_801D1A90 */
 #ifdef NON_MATCHING
-NON_MATCHING void Shop_Step2Sub2Step2(void) {
+NON_MATCHING void Shop_BuyChooseCount(void) {
     s32                     buttons;
     u8                      cursor;
     volatile MenuPanelTask* panel;
@@ -377,11 +377,11 @@ NON_MATCHING void Shop_Step2Sub2Step2(void) {
     }
 }
 #else
-INCLUDE_ASM(Shop_Step2Sub2Step2);
+INCLUDE_ASM(Shop_BuyChooseCount);
 #endif
 
 /* func_801D1D60 */
-MATCH void Shop_Step2Sub2Step3(void) {
+MATCH void Shop_BuyConfirm(void) {
     s32  stock;
     s8*  toggle;
     u16* pad;
@@ -428,7 +428,7 @@ MATCH void Shop_Step2Sub2Step3(void) {
 }
 
 /* func_801D1F74 */
-MATCH void Shop_Step2Sub2Step4(void) {
+MATCH void Shop_BuyAskEquip(void) {
     u8*  block;
     s8*  mode;
     u16* pad;
@@ -466,7 +466,7 @@ store:
 
 /* func_801D20D0 */
 #ifdef NON_MATCHING
-NON_MATCHING void Shop_Step2Sub2Step5(void) {
+NON_MATCHING void Shop_BuyChooseMember(void) {
     s32 buttons;
     u8  count;
     u8  old;
@@ -509,13 +509,13 @@ NON_MATCHING void Shop_Step2Sub2Step5(void) {
                     g_UIPanelTasks[i + 3].state = 1;
                 }
             }
-            g_UIPanelTasks[6].active = 1;
-            g_UIPanelTasks[6].panel  = 7;
-            g_UIPanelTasks[6].mode   = 6;
-            g_UIPanelTasks[6].state  = 2;
-            g_UIPanelTasks[6].pos.vx = -0x96;
-            g_UIPanelTasks[6].pos.vy = 0x74;
-            g_UIPanelTasks[6].unk_0A = D_80148656;
+            g_UIPanelTasks[6].active        = 1;
+            g_UIPanelTasks[6].panel         = 7;
+            g_UIPanelTasks[6].mode          = 6;
+            g_UIPanelTasks[6].state         = 2;
+            g_UIPanelTasks[6].pos.vx        = -0x96;
+            g_UIPanelTasks[6].pos.vy        = 0x74;
+            g_UIPanelTasks[6].v.addr.unk_0A = D_80148656;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             g_UIPanelTasks[20].active = 0;
             D_801E6054                = 0;
@@ -531,11 +531,11 @@ NON_MATCHING void Shop_Step2Sub2Step5(void) {
     }
 }
 #else
-INCLUDE_ASM(Shop_Step2Sub2Step5);
+INCLUDE_ASM(Shop_BuyChooseMember);
 #endif
 
 /* func_801D23E4 */
-MATCH void Shop_Step2Sub2Step6(void) {
+MATCH void Shop_BuyEquip(void) {
     s32 selection;
     s32 input;
     s32 paged;
@@ -584,7 +584,7 @@ MATCH void Shop_Step2Sub2Step6(void) {
 }
 
 /* func_801D26A8 */
-MATCH void Shop_Step2Sub2Step7(void) {
+MATCH void Shop_BuyEquipMessage(void) {
     u8* block;
     u8  i;
     u8* state;
@@ -617,37 +617,37 @@ MATCH void Shop_Step2Sub2Step7(void) {
 /* Step table dispatched by the shop state counter. */
 
 /* func_801D27EC */
-MATCH void Shop_RunStep2Sub3(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep2Sub3StepRoutines, g_MenuStep.state);
+MATCH void Shop_RunSell(void) {
+    SYS_DISPATCH_BYTE(g_ShopSellStepRoutines, g_MenuStep.state);
 }
 
 /* File-local declarations: shop panel configuration bytes and halfwords. */
 
 /* func_801D2828 */
-MATCH void Shop_Step2Sub3Step0(void) {
+MATCH void Shop_SellOpen(void) {
     u8* state;
 
-    g_UIPanelTasks[7].pos.vx   = BATTLE_PARTY_STRIDE;
-    g_UIPanelTasks[7].pos.vy   = 0x3E;
-    g_UIPanelTasks[7].active   = 1;
-    g_UIPanelTasks[7].panel    = 7;
-    g_UIPanelTasks[7].mode     = 9;
-    g_UIPanelTasks[7].state    = 2;
+    g_UIPanelTasks[7].pos.vx        = BATTLE_PARTY_STRIDE;
+    g_UIPanelTasks[7].pos.vy        = 0x3E;
+    g_UIPanelTasks[7].active        = 1;
+    g_UIPanelTasks[7].panel         = 7;
+    g_UIPanelTasks[7].mode          = 9;
+    g_UIPanelTasks[7].state         = 2;
     /* Pointer form: retail keeps one base register across the counter load and the store, which a symbol access would re-materialize. */
-    state                      = &g_MenuStep.state;
-    g_UIPanelTasks[7].unk_0A   = 0;
-    g_UIPanelTasks[7].unk_0B   = 0;
-    g_UIPanelTasks[7].unk_0C   = 0;
-    g_UIPanelTasks[7].flags    = 0xFF;
-    g_UIPanelTasks[7].unk_08   = 3;
-    g_UIPanelTasks[7].unk_09   = 0;
-    g_UIPanelTasks[7].u.grow.w = 0;
-    g_UIPanelTasks[7].u.grow.h = 0;
+    state                           = &g_MenuStep.state;
+    g_UIPanelTasks[7].v.addr.unk_0A = 0;
+    g_UIPanelTasks[7].v.addr.unk_0B = 0;
+    g_UIPanelTasks[7].v.addr.unk_0C = 0;
+    g_UIPanelTasks[7].flags         = 0xFF;
+    g_UIPanelTasks[7].v.addr.unk_08 = 3;
+    g_UIPanelTasks[7].v.addr.unk_09 = 0;
+    g_UIPanelTasks[7].u.grow.w      = 0;
+    g_UIPanelTasks[7].u.grow.h      = 0;
     *state += 1;
 }
 
 /* func_801D28D0 */
-MATCH void Shop_Step2Sub3Step1(void) {
+MATCH void Shop_SellChooseItem(void) {
     s32              item_index;
     s32              buttons;
     u32              row_limit;
@@ -664,13 +664,13 @@ MATCH void Shop_Step2Sub3Step1(void) {
     u8               selected_cursor;
     u8*              counter;
 
-    panel                    = (MenuChoicePanel*)&g_UIPanelTasks[7].active;
-    item_index               = panel->group & BYTE_MASK;
-    item_entry               = g_ItemCategoryIds[item_index][panel->group_cursor];
-    g_ShopItemCategory       = panel->group;
-    g_ShopItemId             = item_entry;
-    D_80148340               = Item_GetDescription(item_index, item_entry);
-    g_UIPanelTasks[7].unk_09 = 0;
+    panel                           = (MenuChoicePanel*)&g_UIPanelTasks[7].active;
+    item_index                      = panel->group & BYTE_MASK;
+    item_entry                      = g_ItemCategoryIds[item_index][panel->group_cursor];
+    g_ShopItemCategory              = panel->group;
+    g_ShopItemId                    = item_entry;
+    D_80148340                      = Item_GetDescription(item_index, item_entry);
+    g_UIPanelTasks[7].v.addr.unk_09 = 0;
     if (g_UIPanelTasks[7].state == 0) {
         g_UIPanelTasks[21].active = 1;
         panel_x                   = panel->pos.vx;
@@ -771,23 +771,23 @@ MATCH void Shop_Step2Sub3Step1(void) {
 }
 
 /* func_801D2D64 */
-MATCH void Shop_Step2Sub3Step2(void) {
+MATCH void Shop_SellChooseCount(void) {
     s32 input;
     u8  previous;
 
-    D_80148340                = 0x51;
-    g_UIPanelTasks[7].unk_09  = 1;
-    g_UIPanelTasks[10].active = 1;
-    g_UIPanelTasks[10].panel  = 7;
-    g_UIPanelTasks[10].mode   = 0xA;
-    g_UIPanelTasks[10].pos.vx = g_UIPanelTasks[7].pos.vx;
-    g_UIPanelTasks[10].pos.vy = (g_UIPanelTasks[7].pos.vy + (g_ShopStockIndex - g_UIPanelTasks[7].unk_0B) * 0xD) + 0x14;
-    g_UIPanelTasks[10].unk_0A = g_ShopItemCategory;
-    g_UIPanelTasks[10].unk_0B = g_ShopItemId;
-    g_UIPanelTasks[10].unk_0C = g_ShopItemCount;
-    g_UIPanelTasks[10].flags  = D_801E606C;
-    input                     = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
-    previous                  = g_ShopItemCount;
+    D_80148340                       = 0x51;
+    g_UIPanelTasks[7].v.addr.unk_09  = 1;
+    g_UIPanelTasks[10].active        = 1;
+    g_UIPanelTasks[10].panel         = 7;
+    g_UIPanelTasks[10].mode          = 0xA;
+    g_UIPanelTasks[10].pos.vx        = g_UIPanelTasks[7].pos.vx;
+    g_UIPanelTasks[10].pos.vy        = (g_UIPanelTasks[7].pos.vy + (g_ShopStockIndex - g_UIPanelTasks[7].v.addr.unk_0B) * 0xD) + 0x14;
+    g_UIPanelTasks[10].v.addr.unk_0A = g_ShopItemCategory;
+    g_UIPanelTasks[10].v.addr.unk_0B = g_ShopItemId;
+    g_UIPanelTasks[10].v.addr.unk_0C = g_ShopItemCount;
+    g_UIPanelTasks[10].flags         = D_801E606C;
+    input                            = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
+    previous                         = g_ShopItemCount;
     if (input & PADLleft) {
         g_ShopItemCount -= 1;
     } else if (input & PADLright) {
@@ -829,7 +829,7 @@ MATCH void Shop_Step2Sub3Step2(void) {
 }
 
 /* func_801D3014 */
-MATCH void Shop_Step2Sub3Step3(void) {
+MATCH void Shop_SellConfirm(void) {
     u8*  stock;
     s8*  toggle;
     u16* pad;
@@ -877,7 +877,7 @@ MATCH void Shop_Step2Sub3Step3(void) {
 }
 
 /* func_801D3280 */
-MATCH void Shop_Step2Sub3Step4(void) {
+MATCH void Shop_SellEnd(void) {
     u8* counter_ptr;
     u8  counter;
 
@@ -892,7 +892,7 @@ MATCH void Shop_Step2Sub3Step4(void) {
 }
 
 /* func_801D32C0 */
-MATCH void Shop_Step2Step4(void) {
+MATCH void Shop_WaitClose(void) {
     MenuTickCountdown();
 }
 
@@ -900,11 +900,11 @@ MATCH void Shop_Step2Step4(void) {
 
 /* func_801D3310 */
 MATCH void Master_PickQuitter(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep8StepRoutines, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_ShopSellOnlyStepRoutines, g_MenuStep.sub_step);
 }
 
 /* func_801D334C */
-MATCH void Shop_Step8Step0(void) {
+MATCH void Shop_SellOnlyOpen(void) {
     u8* p;
     u8* counter;
 
@@ -951,7 +951,7 @@ MATCH void Shop_Step8Step0(void) {
 }
 
 /* func_801D349C */
-MATCH void Shop_Step8Step1(void) {
+MATCH void Shop_SellOnlySlideIn(void) {
     g_UIPanelTasks[0].state   = 1;
     g_UIPanelTasks[1].state   = 1;
     g_UIPanelTasks[7].state   = 1;
@@ -964,12 +964,12 @@ MATCH void Shop_Step8Step1(void) {
 /* Step table dispatched by the shop state counter. */
 
 /* func_801D34F0 */
-MATCH void Shop_RunStep8Sub2(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep8Sub2StepRoutines, g_MenuStep.state);
+MATCH void Shop_RunSellOnlySell(void) {
+    SYS_DISPATCH_BYTE(g_ShopSellOnlySellStepRoutines, g_MenuStep.state);
 }
 
 /* func_801D352C */
-MATCH void Shop_Step8Step3(void) {
+MATCH void Shop_SellOnlyClose(void) {
     volatile u8* timer;
     u8           temp;
 

@@ -6,7 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 extern StepRoutines5 D_801EEC04;
-extern Callback      D_801EFD5C[];
+/* D_801EFD5C */
+extern Callback      g_BMagicDoomBreathOrbRoutines[];
 
 void func_801EF4A4(void);
 /* func_801EF5B0 */

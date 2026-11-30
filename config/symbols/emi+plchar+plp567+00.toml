@@ -36,7 +36,13 @@ PlChar_SpawnActor = { addr = 0x801D04EC, type = "func", source = "Claims a free 
 PlChar_ProbeFacingCell = { addr = 0x801D05D0, type = "func", source = "Returns 1 when the cell two facing steps ahead of the character holds a record (Actor_FindInRange) or has map cell code 0xF2, also testing the next cell when the x or y fraction is nonzero." }
 PlChar_RunCharacterRouteMode = { addr = 0x801D0704, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunMomoRouteMode, PlChar_RunPecoRouteMode, PlChar_RunRyuAdultRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801D0748, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunLinkSlotMode, PlChar_RunPersonalActionMode, PlChar_RunWalkProbeMode" }
+g_PlCharMomoRouteModeRoutines = { addr = 0x801D078C, source = "table PlChar_RunMomoRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharLinkSlotModeRoutines = { addr = 0x801D0798, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
+g_PlCharPecoRouteModeRoutines = { addr = 0x801D07A4, source = "table PlChar_RunPecoRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharPersonalActionModeRoutines = { addr = 0x801D07B0, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionSubModeRoutines = { addr = 0x801D07B8, source = "table of PlChar_RunPersonalActionSubMode" }
 g_PlCharFacingTurnSubModeRoutines = { addr = 0x801D07CC, source = "table of PlChar_RunFacingTurnSubMode" }
+g_PlCharRyuAdultRouteModeRoutines = { addr = 0x801D07D8, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharWalkProbeModeRoutines = { addr = 0x801D07E4, source = "table PlChar_RunWalkProbeMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeRoutines = { addr = 0x801D07F0, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeRoutines = { addr = 0x801D07FC, source = "table of PlChar_RunCharacterMode" }

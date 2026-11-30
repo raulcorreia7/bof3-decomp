@@ -11,7 +11,7 @@ MATCH void BMagic_WardOfLightTask(void) {
     PartyMember*  saved_battler;
     u8            i;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicWardOfLightStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectMode);

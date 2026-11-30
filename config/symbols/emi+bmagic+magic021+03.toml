@@ -8,7 +8,7 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-D_801EEC04 = { addr = 0x801EEC04, type = "Magic021Steps", source = "Step handlers of magic021 (Bonebreak), run by header.mode (byte 0x01) from func_801EEC28." }
+g_BMagicBonebreakStepRoutines = { addr = 0x801EEC04, type = "Magic021Steps", source = "table of BMagic_BonebreakTask: the routine its step byte selects" }
 D_801EEC10 = { addr = 0x801EEC10, type = "BMagicEffectStepRoutines", source = "Six step handlers of magic021, run by header.step (byte 0x02) from func_801EF020." }
 BMagic_BonebreakTask = { addr = 0x801EEC28, type = "func", source = "Bonebreak effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_ReleaseActiveBattlerOnTickerZero = { addr = 0x801EEF38, type = "func", source = "When the effect ticker (byte 0x0B) is zero advances the active battler's script (Battle_SelectActiveBattlerScript), clears its busy flag and advances header.mode (byte 0x01) in magic021 (Bonebreak)." }
@@ -26,4 +26,4 @@ BMagic_BonebreakMoteDrawRing = { addr = 0x801EFA48, type = "func", source = "Bon
 BMagic_AllocEffect = { addr = 0x801EFD4C, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic021 (Bonebreak)." }
 Actor_Clear = { addr = 0x801EFDB0, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeRoutines = { addr = 0x801EFE00, source = "Handlers of magic021 (Bonebreak), run by header.mode (byte 0x01)." }
-D_801EFE08 = { addr = 0x801EFE08, source = "Step handlers of the magic021 effect, run by header.step (byte 0x02) from func_801EF578." }
+g_BMagicBonebreakMoteRoutines = { addr = 0x801EFE08, source = "table BMagic_BonebreakMoteRun dispatches by its mode, step or sub-step index" }

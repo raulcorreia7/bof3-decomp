@@ -9,4 +9,5 @@ Area_RunMode_801F307C = { addr = 0x801F307C, type = "func", source = "dispatch t
 Area_FindFreeEffectRow = { addr = 0x801F3800, type = "func", source = "first work row whose in-use byte is zero" }
 Area_ClearEffectRows = { addr = 0x801F385C, type = "func", source = "clears the in-use byte of each of the 32 work rows" }
 Area_JunkBoatDisableSceneMode = { addr = 0x801F3CA0, type = "func", source = "area132 routine; role read from the body, the PC port routine at the same address agrees" }
+g_AreaStepRoutines = { addr = 0x801F3DEC, source = "table Area_RunStep dispatches by its mode, step or sub-step index" }
 D_801F4A88 = { addr = 0x801F4A88, source = "func_801F3800 and func_801F385C use this work-slot pointer" }

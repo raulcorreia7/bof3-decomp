@@ -8,6 +8,7 @@
 /* Battle flag and the request hand-off these overlays toggle. */
 extern StepRoutines4 D_801EEC04;
 
-extern StepRoutines4 D_801EEC14;
+/* D_801EEC14 */
+extern StepRoutines4 g_BMagicRestTaskBStepRoutines;
 
 #endif

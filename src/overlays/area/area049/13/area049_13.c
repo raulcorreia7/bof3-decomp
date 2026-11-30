@@ -319,7 +319,7 @@ MATCH void func_80117B60(s32 scale) {
     dst = MEM_PTR(u16, AREA_PALETTE_WORK + 0x740u);
     do {
         color = dst[-0x2000];
-        red   = ((s32)(color & 0x1F) * scale) / 0x80;
+        red   = ((s32)(PSX_COLOR_R(color)) * scale) / 0x80;
         green = (color & 0xFFFF) >> 5 & 0x1F;
         blue  = ((s32)((color & 0xFFFF) >> 10 & 0x1F) * scale) / 0x80;
         *dst  = (u16)((color & PSX_COLOR_STP_BIT) | (blue << 10) | (green << 5) | red);
@@ -331,7 +331,7 @@ MATCH void func_80117B60(s32 scale) {
 
 /* func_80117BF4 */
 MATCH void Area_RunStep2(void) {
-    SYS_DISPATCH_BYTE(D_801181B4, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStep2Routines, SELF(Actor)->header.step);
 }
 
 /* func_80117C38 */

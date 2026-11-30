@@ -77,7 +77,7 @@ segments:
       - [0x1140C, c, shop_step9]
       - [0x11C00, c, shop_panels]
       - [0x14544, .data, shop_steps_data_2]
-      - [0x145D4, .data, g_ShopStep8Sub2StepRoutines]
+      - [0x145D4, .data, g_ShopSellOnlySellStepRoutines]
       - [0x146C4, .data, g_InnStepRoutines]
       - [0x14784, .data, menu_save_slots_data_2]
       - [0x14B38, .data, g_SaveSlotFrameSprites]

@@ -15,7 +15,7 @@ Callback g_ShopCommandsStepRoutines[SHOP_PANEL2_STATE_COUNT] = {
 
 Callback g_ShopZennyStepRoutines[SHOP_PANEL1_STATE_COUNT] = {
     Menu_IdleStep,
-    Shop_ZennyStep1,
+    Shop_ZennyPanelSlideOut,
     Menu_AdvancePanelY_801E2B54,
 };
 
@@ -25,8 +25,8 @@ Callback g_ShopEquipStatStepRoutines[SHOP_PANEL5_STATE_COUNT] = {
     Menu_IdleStep,
     Menu_RetreatPanelX_801E2C9C,
     UI_PanelSlideRight_801E2CDC,
-    Shop_EquipStatStep3,
-    Shop_EquipStatStep4,
+    Shop_EquipStatPanelSlideUp,
+    Shop_EquipStatPanelSlideToMember,
 };
 
 Callback g_ShopEquipmentStepRoutines[SHOP_PANEL6_STATE_COUNT] = {
@@ -63,7 +63,7 @@ u8 D_801E5E38[0x10] = {
     0x16, 0x00, 0x00, 0x00,
 };
 
-Callback g_ShopPanel11StepRoutines[SHOP_PANEL11_STATE_COUNT] = {
+Callback g_ShopAbilityStockStepRoutines[SHOP_PANEL11_STATE_COUNT] = {
     Menu_IdleStep,
     UI_PanelSlideOutOption_801E3BF8,
     UI_PanelSlideLeft_801E3C38,
@@ -71,7 +71,7 @@ Callback g_ShopPanel11StepRoutines[SHOP_PANEL11_STATE_COUNT] = {
     UI_PanelSlideLeft,
 };
 
-Callback g_ShopPanel12StepRoutines[SHOP_PANEL12_STATE_COUNT] = {
+Callback g_ShopSkillListStepRoutines[SHOP_PANEL12_STATE_COUNT] = {
     Menu_IdleStep,
     UI_PanelSlideOutOption_801E3D4C,
     UI_PanelSlideLeft_801E3D8C,
@@ -132,7 +132,7 @@ Callback g_ShopPanel15StepRoutines[SHOP_PANEL15_STATE_COUNT] = {
     UI_PanelSlideLeft_801E42F8,
 };
 
-Callback g_ShopPanel16StepRoutines[SHOP_PANEL16_STATE_COUNT] = {
+Callback g_ShopCueStepRoutines[SHOP_PANEL16_STATE_COUNT] = {
     Menu_IdleStep,
     UI_PanelSlideOutOption_801E438C,
     UI_PanelSlideLeft_801E43CC,
@@ -144,7 +144,7 @@ Callback g_ShopPanel17StepRoutines[SHOP_PANEL17_STATE_COUNT] = {
     Shop_Panel17Step2,
 };
 
-Callback g_ShopPanel18StepRoutines[SHOP_PANEL18_STATE_COUNT] = {
+Callback g_ShopSkillInkCountStepRoutines[SHOP_PANEL18_STATE_COUNT] = {
     Menu_IdleStep,
     UI_PanelSlideOutOption_801E4540,
     UI_PanelSlideLeft_801E4580,

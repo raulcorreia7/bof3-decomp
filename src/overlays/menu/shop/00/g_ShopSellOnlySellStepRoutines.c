@@ -1,12 +1,12 @@
 #include "shop_00.h"
 
 /* clang-format off */
-Callback g_ShopStep8Sub2StepRoutines[SHOP_STEP8_SUB2_COUNT] = {
-    Shop_Step2Sub3Step0,
-    Shop_Step2Sub3Step1,
-    Shop_Step2Sub3Step2,
-    Shop_Step2Sub3Step3,
-    Shop_Step2Sub3Step4,
+Callback g_ShopSellOnlySellStepRoutines[SHOP_STEP8_SUB2_COUNT] = {
+    Shop_SellOpen,
+    Shop_SellChooseItem,
+    Shop_SellChooseCount,
+    Shop_SellConfirm,
+    Shop_SellEnd,
 };
 
 u8 D_801E51E8[0xDC] = {

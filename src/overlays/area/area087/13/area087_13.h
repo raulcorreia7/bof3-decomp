@@ -11,7 +11,8 @@ extern WorldMapKey D_801F4DAC[10];
 extern u8          D_801F4DD4[2626];
 extern u8          D_801F4DD5[];
 extern Callback    D_801F5734[];
-extern Callback    D_801F5748[];
+/* D_801F5748 */
+extern Callback    g_AreaModeRoutines[];
 /* D_801F5760 */
 extern Callback    g_AreaSubStepRoutines[];
 extern u8          D_801F5770[];

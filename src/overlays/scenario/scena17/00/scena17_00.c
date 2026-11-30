@@ -778,7 +778,7 @@ MATCH void Scene_RunSaveMenu(void) {
     SYS_ClearCurrentThread();
     UI_PanelResetTasks();
     while (1) {
-        SYS_DISPATCH_BYTE(D_801F9DBC, g_GameEntrySubstate);
+        SYS_DISPATCH_BYTE(g_SceneSaveMenuRoutines, g_GameEntrySubstate);
         SYS_ThreadWait(1);
     }
 }

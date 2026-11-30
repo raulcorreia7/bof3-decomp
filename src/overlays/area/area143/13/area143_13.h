@@ -24,7 +24,8 @@ extern s8 D_801F42E8[][2];
 /* The scene position words the work step copies. */
 
 /* The state handler tables the dispatchers index. */
-extern Callback D_801F4308[];
+/* D_801F4308 */
+extern Callback g_AreaModeRoutines[];
 /* D_801F4314 */
 extern Callback g_AreaStepRoutines[];
 

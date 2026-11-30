@@ -5,8 +5,10 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepRoutines6 D_801EEC10;
-extern StepRoutines3 D_801EEC28;
+/* D_801EEC10 */
+extern StepRoutines6 g_BMagicFocusAuraStepRoutines;
+/* D_801EEC28 */
+extern StepRoutines3 g_BMagicFocusMoteStepRoutines;
 
 /* func_801EF758 */
 void BMagic_FocusMoteDraw(void);

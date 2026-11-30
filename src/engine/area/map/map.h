@@ -4,6 +4,7 @@
 #include "types.h"
 #include "psx/psyq.h"
 #include "slus/part.h"
+#include "menu/gameui.h"
 
 /* One status sprite cell: the size index selects a width and height row from g_SpriteSizes. */
 typedef struct SpriteCell {
@@ -53,7 +54,7 @@ void        Area_RunSetupStream(u8* cursor);
 void        Area_CellSetCode(s32 column, s32 row, u8 code);
 /* Area_MoveActorRoute */
 /* func_801ABBA8 */
-void        Area_MoveActorRoute(void* sub, s32 route);
+void        Area_MoveActorRoute(ScriptState* sub, s32 route);
 /* func_801BC3B8 */
 void        Area_StepIdleActorTimer(void);
 /* func_801BC400 */

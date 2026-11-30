@@ -22,23 +22,23 @@ MATCH void func_801C5838(void) {
 }
 
 MATCH void func_801C5874(void) {
-    u8*  base;
-    s32* px;
-    s32* py;
-    s32* list;
-    s32  target;
-    u8   sel;
-    s32  dx;
-    s32  dy;
-    s32  range;
-    s32  step;
+    u8*           base;
+    s32*          px;
+    s32*          py;
+    ScriptStream* list;
+    ScriptStream  target;
+    u8            sel;
+    s32           dx;
+    s32           dy;
+    s32           range;
+    s32           step;
 
     base = &D_80143FBD;
     if (*base != 0) {
         *base -= 1;
         return;
     }
-    list   = FIELD(s32*, g_AreaLoads[g_GameAreaId], 0x1Cu);
+    list   = FIELD(ScriptStream*, g_AreaLoads[g_GameAreaId], 0x1Cu);
     target = list[D_80143FBF];
     /* The cells at D_80143FBD are g_Self's interaction_flags and timer. */
     SELF_SET((Actor*)(base - 0x75));

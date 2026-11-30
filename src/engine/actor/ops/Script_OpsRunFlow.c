@@ -1,50 +1,31 @@
 #include "engine/game/00/game_00.h"
 
-/* Opcodes 0x00 to 0x0F of the actor script: flow control. */
-typedef enum ActorScriptFlow {
-    ACTOR_SCRIPT_FLOW_JUMP             = 1,  /* jump to the target; a labelled target seeks its label record */
-    ACTOR_SCRIPT_FLOW_LOOP             = 2,  /* args: [offset] [times]; jump back a counted number of times */
-    ACTOR_SCRIPT_FLOW_CALL_AREA_SCRIPT = 3,  /* args: [index]; call the area handler and take the task facing */
-    ACTOR_SCRIPT_FLOW_IF_VAR_EQUALS    = 4,  /* args: [value] [var] [then_lo] [then_hi] [else_lo] [else_hi]; branch on a script variable equal to the value */
-    ACTOR_SCRIPT_FLOW_IF_VARS_EQUAL    = 5,  /* args: [var] [var] ...; branch when two script variables are equal */
-    ACTOR_SCRIPT_FLOW_IF_VAR_LESS      = 6,  /* args: [value] [var] ...; branch when the variable is below the value */
-    ACTOR_SCRIPT_FLOW_IF_VARS_LESS     = 7,  /* args: [var] [var] ...; branch when the first variable is below the second */
-    ACTOR_SCRIPT_FLOW_IF_VAR_MASK      = 8,  /* args: [mask] [var] ...; branch when the variable has any mask bit */
-    ACTOR_SCRIPT_FLOW_IF_VARS_MASK     = 9,  /* args: [var] [var] ...; branch when the first variable has any bit of the second */
-    ACTOR_SCRIPT_FLOW_SKIP             = 10, /* skip the two-byte label record */
-    ACTOR_SCRIPT_FLOW_END              = 11, /* end the script: cursor to the start */
-    ACTOR_SCRIPT_FLOW_SHOW_BATTLERS    = 12, /* args: [show]; show or hide the party battlers */
-    ACTOR_SCRIPT_FLOW_SET_POSITION     = 13, /* args: [x] [x_half] [y] [y_half]; place the actor or the party */
-    ACTOR_SCRIPT_FLOW_RUN_SCRIPT       = 14, /* args: [script] [flags] [route] ...; start an actor script */
-    ACTOR_SCRIPT_FLOW_RUN_TALK_SCRIPT  = 15, /* args: [talk] [flags] [route] ...; start the script of the talk for the leading character */
-} ActorScriptFlow;
-
 /* The message ids of one talk, one per character. */
 typedef struct TalkMessageRow {
     u8 ids[11];
 } TalkMessageRow;
 
 /* func_801A8F94 */
-MATCH u8 Script_OpsRunFlow(ScriptState* state, u8* base, s32 seed) {
+MATCH u8 Script_OpsRunFlow(ScriptState* state, ScriptStream base, s32 seed) {
     s32       left;
     s32       sel;
-    s8        arg_size;
+    s8        operand_length;
     u8        group;
     AreaLoad* area;
 
     sel = seed;
     for (;;) {
-        group = base[state->cursor] & 0xF0;
-        if (!(group < 0x10 || group == 0xA0 || group == 0xB0))
+        group = base[state->cursor] & ACTOR_SCRIPT_GROUP_MASK;
+        if (!(group < ACTOR_SCRIPT_GROUP_WALK_FACING_0_1 || group == ACTOR_SCRIPT_GROUP_VAR || group == ACTOR_SCRIPT_GROUP_SOUND))
             break;
-        if (group < 0x10) {
+        if (group < ACTOR_SCRIPT_GROUP_WALK_FACING_0_1) {
             switch (base[state->cursor]) {
                 case ACTOR_SCRIPT_FLOW_JUMP:
-                    if ((base[state->cursor + 1] & 0xC0) == 0x40) {
-                        state->cursor = (u16)(base[state->cursor + 1] << 8 | base[state->cursor + 2]);
+                    if ((SCRIPT_ARG8(base, state, 1) & ACTOR_SCRIPT_TARGET_HI_MASK) == ACTOR_SCRIPT_TARGET_HI_LABEL) {
+                        state->cursor = (u16)SCRIPT_ARG16(base, state, 1);
                         state->cursor = Script_FindLabel(state, (u8)state->cursor, base);
                     } else {
-                        state->cursor += (u16)(base[state->cursor + 1] << 8 | base[state->cursor + 2]);
+                        state->cursor += (u16)SCRIPT_ARG16(base, state, 1);
                     }
                     break;
                 case ACTOR_SCRIPT_FLOW_LOOP:
@@ -53,10 +34,10 @@ MATCH u8 Script_OpsRunFlow(ScriptState* state, u8* base, s32 seed) {
                             state->cursor += 3;
                             break;
                         }
-                        state->cursor += (s8)base[state->cursor + 1];
+                        state->cursor += (s8)SCRIPT_ARG8(base, state, 1);
                     } else {
                         state->count = base[state->cursor + 2];
-                        state->cursor += (s8)base[state->cursor + 1];
+                        state->cursor += (s8)SCRIPT_ARG8(base, state, 1);
                     }
                     break;
                 case ACTOR_SCRIPT_FLOW_IF_VAR_EQUALS:
@@ -66,9 +47,9 @@ MATCH u8 Script_OpsRunFlow(ScriptState* state, u8* base, s32 seed) {
                     left = Script_ReadValue(base[state->cursor + 1]);
                 if_equal:
                     if (Script_ReadValue(base[state->cursor + 2]) == left)
-                        state->cursor = (u16)((base + state->cursor)[3] << 8 | (base + state->cursor)[4]);
+                        state->cursor = (u16)SCRIPT_ARG16(base, state, 3);
                     else
-                        state->cursor = (u16)((base + state->cursor)[5] << 8 | (base + state->cursor)[6]);
+                        state->cursor = (u16)SCRIPT_ARG16(base, state, 5);
                     state->cursor = Script_FindLabel(state, (u8)state->cursor, base);
                     break;
                 case ACTOR_SCRIPT_FLOW_IF_VAR_LESS:
@@ -78,9 +59,9 @@ MATCH u8 Script_OpsRunFlow(ScriptState* state, u8* base, s32 seed) {
                     left = Script_ReadValue(base[state->cursor + 1]);
                 if_less:
                     if (Script_ReadValue(base[state->cursor + 2]) < left)
-                        state->cursor = (u16)((base + state->cursor)[3] << 8 | (base + state->cursor)[4]);
+                        state->cursor = (u16)SCRIPT_ARG16(base, state, 3);
                     else
-                        state->cursor = (u16)((base + state->cursor)[5] << 8 | (base + state->cursor)[6]);
+                        state->cursor = (u16)SCRIPT_ARG16(base, state, 5);
                     state->cursor = Script_FindLabel(state, (u8)state->cursor, base);
                     break;
                 case ACTOR_SCRIPT_FLOW_IF_VAR_MASK:
@@ -90,14 +71,14 @@ MATCH u8 Script_OpsRunFlow(ScriptState* state, u8* base, s32 seed) {
                     left = Script_ReadValue(base[state->cursor + 1]);
                 if_mask:
                     if (Script_ReadValue(base[state->cursor + 2]) & left)
-                        state->cursor = (u16)((base + state->cursor)[3] << 8 | (base + state->cursor)[4]);
+                        state->cursor = (u16)SCRIPT_ARG16(base, state, 3);
                     else
-                        state->cursor = (u16)((base + state->cursor)[5] << 8 | (base + state->cursor)[6]);
+                        state->cursor = (u16)SCRIPT_ARG16(base, state, 5);
                     state->cursor = Script_FindLabel(state, (u8)state->cursor, base);
                     break;
                 case ACTOR_SCRIPT_FLOW_CALL_AREA_SCRIPT:
                     area = g_AreaLoads[g_GameAreaId];
-                    ((AreaScriptCallback*)area->unk_3C)[(base + state->cursor)[1]](area);
+                    ((AreaScriptCallback*)area->unk_3C)[SCRIPT_ARG8(base, state, 1)](area);
                     sel = SELF(Actor)->direction;
                     state->cursor += 2;
                     break;
@@ -116,17 +97,17 @@ MATCH u8 Script_OpsRunFlow(ScriptState* state, u8* base, s32 seed) {
                     break;
                 case ACTOR_SCRIPT_FLOW_SET_POSITION:
                     if (Actor_GetOwner() == 2) {
-                        COORD_INT(g_PartyPos.x)  = (base + state->cursor)[1];
-                        COORD_FRAC(g_PartyPos.x) = ((base + state->cursor)[2] != 0) << 0xF;
-                        COORD_INT(g_PartyPos.y)  = (base + state->cursor)[3];
-                        COORD_FRAC(g_PartyPos.y) = ((base + state->cursor)[4] != 0) << 0xF;
+                        COORD_INT(g_PartyPos.x)  = SCRIPT_ARG8(base, state, 1);
+                        COORD_FRAC(g_PartyPos.x) = (SCRIPT_ARG8(base, state, 2) != 0) << 0xF;
+                        COORD_INT(g_PartyPos.y)  = SCRIPT_ARG8(base, state, 3);
+                        COORD_FRAC(g_PartyPos.y) = (SCRIPT_ARG8(base, state, 4) != 0) << 0xF;
                         g_ScrollHeight           = Area_HeightSample(g_PartyPos.x.fixed, g_PartyPos.y.fixed);
-                        sel                      = 0xFF;
+                        sel                      = ACTOR_SCRIPT_NO_FACING;
                     } else {
-                        COORD_INT(SELF(Actor)->pos.x)  = (base + state->cursor)[1];
-                        COORD_FRAC(SELF(Actor)->pos.x) = ((base + state->cursor)[2] != 0) << 0xF;
-                        COORD_INT(SELF(Actor)->pos.y)  = (base + state->cursor)[3];
-                        COORD_FRAC(SELF(Actor)->pos.y) = ((base + state->cursor)[4] != 0) << 0xF;
+                        COORD_INT(SELF(Actor)->pos.x)  = SCRIPT_ARG8(base, state, 1);
+                        COORD_FRAC(SELF(Actor)->pos.x) = (SCRIPT_ARG8(base, state, 2) != 0) << 0xF;
+                        COORD_INT(SELF(Actor)->pos.y)  = SCRIPT_ARG8(base, state, 3);
+                        COORD_FRAC(SELF(Actor)->pos.y) = (SCRIPT_ARG8(base, state, 4) != 0) << 0xF;
                         COORD_INT(SELF(Actor)->pos.z)  = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
                     }
                     state->cursor += 5;
@@ -137,15 +118,15 @@ MATCH u8 Script_OpsRunFlow(ScriptState* state, u8* base, s32 seed) {
                 case ACTOR_SCRIPT_FLOW_RUN_TALK_SCRIPT:
                     left = ((TalkMessageRow*)s_TalkMessageIds)[base[state->cursor + 1]].ids[g_GameState->chr.character_id];
                 run_script:
-                    state->flags |= 0x40;
+                    state->flags |= ACTOR_INTERACTION_SCRIPT_RUNNING;
                     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;
-                    if ((base[state->cursor + 3] & 1) != 0)
+                    if ((base[state->cursor + 3] & ACTOR_SCRIPT_RUN_STEP_MOVE) != 0)
                         SELF(Actor)->header.flags |= ACTOR_FLAG_STEP_MOVE;
                     else
                         SELF(Actor)->header.flags &= ~ACTOR_FLAG_STEP_MOVE;
                     SELF(Actor)->mirror = base[state->cursor + 2];
-                    if ((base[state->cursor + 3] & 2) != 0) {
-                        Script_Begin((u8)(left & BYTE_MASK), base[state->cursor + 4]);
+                    if ((base[state->cursor + 3] & ACTOR_SCRIPT_RUN_BEGIN) != 0) {
+                        Script_Begin((u8)(left & BYTE_MASK), SCRIPT_ARG8(base, state, 4));
                         state->cursor += 1;
                     } else {
                         Script_Select((u8)(left & BYTE_MASK));
@@ -153,11 +134,11 @@ MATCH u8 Script_OpsRunFlow(ScriptState* state, u8* base, s32 seed) {
                     state->cursor += 4;
                     break;
             }
-        } else if (group == 0xA0) {
-            arg_size = D_801821C0[base[state->cursor] & 3](base + state->cursor);
-            if (arg_size < 0)
+        } else if (group == ACTOR_SCRIPT_GROUP_VAR) {
+            operand_length = D_801821C0[base[state->cursor] & 3](base + state->cursor);
+            if (operand_length < 0)
                 break;
-            state->cursor += arg_size + 1;
+            state->cursor += operand_length + 1;
         } else {
             Script_OpsRunSound(state, base);
             state->cursor += 1;

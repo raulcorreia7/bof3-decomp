@@ -12,7 +12,7 @@ MATCH void Area_InitMapRenderer(void) {
     s32       target_y;
 
     SetGeomScreen(1000);
-    SetGeomOffset(160, 120);
+    SetGeomOffset(SCREEN_HALF_WIDTH, SCREEN_HALF_HEIGHT);
     SetBackColor(120, 120, 120);
     for (row = 0; row < 1024; row++) {
         for (i = 0; i < 2; i++) {

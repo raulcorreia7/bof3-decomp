@@ -10,7 +10,8 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-D_801EEC1C = { addr = 0x801EEC1C, type = "Magic020StepRoutines", source = "Step handlers of magic020 (Disembowel), run by header.step (byte 0x02) from func_801EF3DC; the eight Callback slots are copied to a local table first." }
+g_BMagicDisembowelLeadStepRoutines = { addr = 0x801EEC1C, type = "Magic020StepRoutines", source = "table of BMagic_DisembowelLeadRun: the routine its step byte selects" }
+g_BMagicDisembowelShadowStepRoutines = { addr = 0x801EEC3C, source = "table of BMagic_DisembowelShadowRun: the routine its step byte selects" }
 Effect_DispatchMode = { addr = 0x801EEC48, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the six-handler table at the module head in magic020 (Disembowel)." }
 BMagic_DisembowelStart = { addr = 0x801EECC0, type = "func", source = "Disembowel effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelDarken = { addr = 0x801EF0F8, type = "func", source = "Disembowel effect routine: darken. Role read from the body, with the port's routine at the same address as evidence." }

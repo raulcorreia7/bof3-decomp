@@ -8,7 +8,8 @@
 #include "area/effects.h"
 /* The state handler banks the step dispatchers index. */
 extern u8       D_801F431C[];
-extern Callback D_801F4368[];
+/* D_801F4368 */
+extern Callback g_AreaChimeraFloorRoutines[];
 
 /* The scratchpad work row and the published record the step paths read. */
 

@@ -23,12 +23,12 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
     for (i = 0; i < g_Battle.party_count; i++) {
         column_x = x + 0x14;
         Battle_DrawTile(column_x, (s16)(y + 0xE), 9, 0, 0);
-        Battle_DrawGaugeBar(column_x, (s16)(y + 0xE), g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0B, g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].flags, 0);
+        Battle_DrawGaugeBar(column_x, (s16)(y + 0xE), g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar, g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].flags, 0);
         if (g_Game.members[i].chr.stats.max_ap != 0) {
-            Battle_DrawPanelLine(column_x, (s16)(y + 0xE), (s16)(x + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0C + 0x14)), (s16)(y + 0xE), 100, 0, 200);
+            Battle_DrawPanelLine(column_x, (s16)(y + 0xE), (s16)(x + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + 0x14)), (s16)(y + 0xE), 100, 0, 200);
             if (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0E != 0) {
-                Battle_DrawPanelLine((s16)(x + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0C + 0x14)), (s16)(y + 0xE),
-                                     (s16)(g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0E + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0C + column_x)), (s16)(y + 0xE), 200, 0, 0);
+                Battle_DrawPanelLine((s16)(x + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + 0x14)), (s16)(y + 0xE),
+                                     (s16)(g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0E + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + column_x)), (s16)(y + 0xE), 200, 0, 0);
             }
         }
         if (g_Game.members[i].chr.status & 0x4000) {
@@ -136,7 +136,8 @@ MATCH void Battle_DrawIcon(u8 clut_index, u16 x, u16 y, u16 width, u8 height, u8
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-MATCH void func_801D7EB0(s32 x, s32 y) {
+/* func_801D7EB0 */
+MATCH void Battle_DrawMessagePanelFrame(s32 x, s32 y) {
     BattleDrawPanelFrame(x, y, 3, 8, 9, 0x115);
 }
 
@@ -144,7 +145,8 @@ MATCH void func_801D8090(s32 x, s32 y) {
     BattleDrawPanelFrame(x, y, 6, 4, 5, 0x45);
 }
 
-MATCH void func_801D8270(s32 x, s32 y) {
+/* func_801D8270 */
+MATCH void Battle_DrawEventPanelFrame(s32 x, s32 y) {
     BattleDrawPanelFrame(x, y, 0xA, 6, 7, 0x65);
 }
 
@@ -190,7 +192,7 @@ MATCH void Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     index        = slot - 3;
     packed_color = BATTLE_WINDOW_COLORS[(LOB(g_WindowStyle) << 5) | 0x10];
-    color_r      = (packed_color & 0x1F) * 8;
+    color_r      = PSX_COLOR_R(packed_color) * 8;
     color_g      = (packed_color >> 2) & 0xF8;
     color_b      = (packed_color >> 7) & 0xF8;
     Battle_DrawWindowTile((s16)(x + 4), (s16)(y + 8), 8, 1);
@@ -202,7 +204,7 @@ MATCH void Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot) {
     Battle_DrawPanelShape(x, y, 2, 0);
     Battle_DrawPanelShape(x, (s16)(y + 0x13), 3, 0);
     if (g_BattleEnemyBattlers[index].unk_7F == 1) {
-        Battle_DrawGaugeBar((s16)(x + 6), (s16)(y + 0xA), g_UIPanelCurrent->unk_0B, g_UIPanelCurrent->flags, 1);
+        Battle_DrawGaugeBar((s16)(x + 6), (s16)(y + 0xA), g_UIPanelCurrent->v.gauge.hp_bar, g_UIPanelCurrent->flags, 1);
     } else {
         Battle_DrawSmallNumber((s16)(x + 0x24), (s16)(y + 0xC), 0, 0xFFFF);
     }
@@ -313,14 +315,14 @@ MATCH void Battle_OpenPartyPanel(u8 index) {
     u8 count;
 
     UI_PanelOpenTask(1, 3);
-    count                    = g_Battle.party_count;
-    g_UIPanelTasks[1].mode   = 0;
-    g_UIPanelTasks[1].state  = index;
-    g_UIPanelTasks[1].unk_0A = count;
-    g_UIPanelTasks[1].pos.vx = D_801EAF27[count & BYTE_MASK];
-    g_UIPanelTasks[1].pos.vy = 0xF0;
-    g_UIPanelTasks[1].unk_08 = 0;
-    g_UIPanelTasks[1].unk_09 = 0;
+    count                           = g_Battle.party_count;
+    g_UIPanelTasks[1].mode          = 0;
+    g_UIPanelTasks[1].state         = index;
+    g_UIPanelTasks[1].v.addr.unk_0A = count;
+    g_UIPanelTasks[1].pos.vx        = D_801EAF27[count & BYTE_MASK];
+    g_UIPanelTasks[1].pos.vy        = 0xF0;
+    g_UIPanelTasks[1].v.gauge.w     = 0;
+    g_UIPanelTasks[1].v.gauge.h     = 0;
 }
 
 MATCH void func_801D9388(u8 index) {

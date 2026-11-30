@@ -9,7 +9,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 MATCH void func_801F70BC(void) {
     u8* entity;
 
-    D_801FAEC0[entity[1]]();
+    g_SceneEntityKindHandlers[entity[1]]();
     g_AreaCameraRefreshCount = 2;
 }
 
@@ -62,7 +62,7 @@ MATCH void func_801F7200(void) {
 
 /* func_801F7288 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(D_801FAEF0, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
 }
 
 /* func_801F72C4 */

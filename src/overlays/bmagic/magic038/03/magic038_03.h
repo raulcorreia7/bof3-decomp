@@ -5,7 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern Callback D_801EF9A8[];
+/* D_801EF9A8 */
+extern Callback g_BMagicWarShoutMoteRoutines[];
 
 /* The script each piece of the effect runs, indexed by its ticker (param 0x0B). */
 extern u8 D_801EF9C0[];

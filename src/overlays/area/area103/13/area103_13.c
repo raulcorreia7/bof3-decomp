@@ -325,7 +325,7 @@ MATCH void Area_ZubloDrawRing(void) {
         prim->x3 = b.vx;
         prim->y3 = b.vy;
         setUV4(prim, 0x7F, 0xBF, 0x7F, 0xA0, 0x60, 0xBF, 0x60, 0xA0);
-        setRGB0(prim, 128, 128, 128);
+        setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
         prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
         prim->clut  = GetClut(0, 487);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
@@ -831,7 +831,7 @@ MATCH void func_801F53F0(s32 radius) {
 
 MATCH void func_801F560C(void) {
     g_ScriptState->message_id = Area_FindTaggedPartySlot() + 2;
-    func_801A17A0((u8*)g_ScriptState);
+    Actor_StartMessage(g_ScriptState);
     g_ScriptState->flags &= 0xEF;
     if (SELF(Actor)->option_flags & ACTOR_OPT_NO_SCRIPT_START) {
         g_ScriptState->flags &= 0xDF;

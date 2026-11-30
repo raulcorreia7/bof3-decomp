@@ -16,7 +16,8 @@
 
 extern u8       D_801F5724[];
 /* The state handler tables the dispatchers index. */
-extern Callback D_801F5744[];
+/* D_801F5744 */
+extern Callback g_AreaModeRoutines[];
 extern Callback D_801F57A4[];
 extern s32      D_801F5818;
 extern Callback D_801F581C[];
@@ -28,7 +29,8 @@ extern s32      D_801F5858[];
 /* The shared work-area reset; the executable map has no name for it yet. */
 
 /* The overlay's gate the request wrapper tests. */
-s32 func_801F49A0(void);
+/* func_801F49A0 */
+s32 Area_QuadSpritesRun(void);
 
 /* The request bytes the selection clear tests. */
 /* Steps the given actor's x by a quarter cell four times and returns the work the step
@@ -81,7 +83,8 @@ extern u8    D_80146866;
 extern Actor D_80146920;
 extern s32   D_80146954;
 
-void func_801F48B0(void);
+/* func_801F48B0 */
+void Area_QuadSpriteStart(void);
 void func_801F4B6C(void);
 
 /* Returns the area task to the first step of mode 1. */

@@ -5,7 +5,7 @@
 
 /* func_801F4B00 */
 MATCH void Area_RunStepGauge(void) {
-    (*D_801F689C[SELF(Actor)->header.step])();
+    (*g_AreaStepGaugeRoutines[SELF(Actor)->header.step])();
     Area_UpdateRunGauge();
 }
 
@@ -140,7 +140,7 @@ MATCH void func_801F5AA0(s16 x, s16 y, u8 row) {
     sprite->clut = WORLD_SPRITE_CLUT;
     setXY0(sprite, x, y);
     setUV0(sprite, 0, row * 0x20 + 0x78);
-    setRGB0(sprite, 128, 128, 128);
+    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 }
 
@@ -206,7 +206,7 @@ MATCH void func_801F6390(void) {
     poly = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(poly);
     SetSemiTrans(poly, 0);
-    setXY4(poly, 0, 0, 320, 0, 0, D_801F68B8[g_AreaSceneMode], 320, D_801F68B8[g_AreaSceneMode]);
+    setXY4(poly, 0, 0, SCREEN_WIDTH, 0, 0, D_801F68B8[g_AreaSceneMode], SCREEN_WIDTH, D_801F68B8[g_AreaSceneMode]);
     poly->r1 = 0x48;
     poly->r0 = 0x48;
     poly->g1 = 0x38;

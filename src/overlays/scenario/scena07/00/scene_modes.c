@@ -10,35 +10,38 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801F6E10 */
 MATCH void Scene_RunActorStep(void) {
-    SYS_DISPATCH_TASK(D_801FDD3C, 2, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorStepRoutines, 2, g_Self);
 }
 
-MATCH void func_801F6E54(void) {
+/* func_801F6E54 */
+MATCH void Scene_SparkEmitterInit(void) {
     void* work;
 
-    func_801F8358();
+    Scene_RunActorEvent();
     work                   = SELF(void);
     FIELD(s32, work, 0xCu) = 0x40;
     FIELD(u8, work, 0x2u)  = (FIELD(u8, work, 0x2u) + 1);
 }
 
-MATCH void func_801F6E90(void) {
+/* func_801F6E90 */
+MATCH void Scene_SparkEmitterRun(void) {
     FallingSpark* spark;
 
     if ((SELF(Actor)->vel.x & 0x7) == 0) {
-        spark = func_801F8394();
+        spark = Scene_SparkFindFree();
         if (spark != NULL) {
             Scene_InitSpark(spark);
         }
     }
-    func_801F85D8();
+    Scene_SparksRun();
     if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.step++;
     }
 }
 
-MATCH void func_801F6F14(void) {
-    if (!(func_801F85D8() & BYTE_MASK)) {
+/* func_801F6F14 */
+MATCH void Scene_SparkEmitterEnd(void) {
+    if (!(Scene_SparksRun() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
@@ -141,44 +144,47 @@ MATCH void Scene_RunActorStep_801F73C4(void) {
     SYS_DISPATCH_TASK(D_801FDD70, 2, g_Self);
 }
 
-MATCH void func_801F7408(void) {
+/* func_801F7408 */
+MATCH void Scene_EffectEmitterInit(void) {
     {
         Coord sample_x = {SELF(Actor)->pos.x.fixed};
         Coord sample_y = {SELF(Actor)->pos.y.fixed};
 
         SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(sample_x.fixed, sample_y.fixed));
     }
-    func_801F9DA8();
+    Scene_EffectRowsClear();
     SELF(Actor)->timer = 0;
     SELF(Actor)->vel.x = 95;
     SELF(Actor)->header.step++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
 }
 
-MATCH void func_801F7480(void) {
+/* func_801F7480 */
+MATCH void Scene_EffectEmitterRun(void) {
     u8  i;
     u8* effect;
 
     if ((SELF(Actor)->vel.x & D_801FDD7C[SELF(Actor)->timer]) == 0) {
         D_801FDFBC->unk_10 += D_801FDD84[SELF(Actor)->timer];
         for (i = 0; i < D_801FDD84[SELF(Actor)->timer]; i++) {
-            effect = func_801F9DD4();
+            effect = Scene_EffectRowFindFree();
             if (effect != NULL) {
-                func_801F9E10(effect);
+                Scene_EffectRowStart(effect);
             }
         }
     }
     if ((SELF(Actor)->vel.x & 0xF) == 0) {
         SELF(Actor)->timer++;
     }
-    func_801F9EFC();
+    Scene_EffectRowsRun();
     if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.step++;
     }
 }
 
-MATCH void func_801F75C0(void) {
-    if (!(func_801F9EFC() & BYTE_MASK)) {
+/* func_801F75C0 */
+MATCH void Scene_EffectEmitterEnd(void) {
+    if (!(Scene_EffectRowsRun() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
@@ -274,7 +280,7 @@ MATCH void func_801F7A30(void) {
     Actor* work;
 
     Scene_PlaceAtLead();
-    func_801F8358();
+    Scene_RunActorEvent();
     work         = SELF(Actor);
     work->unk_06 = 1;
     work->vel.x  = 40;
@@ -286,19 +292,19 @@ MATCH void func_801F7AB0(void) {
 
     func_801F9330(D_801FDFC0);
     if (SELF(Actor)->vel.x >= 9) {
-        spark = func_801F8394();
+        spark = Scene_SparkFindFree();
         if (((SELF(Actor)->vel.x & 3) == 0) && (spark != NULL)) {
-            func_801F8478(spark);
+            Scene_SparkStart(spark);
         }
     }
-    func_801F85D8();
+    Scene_SparksRun();
     if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.step++;
     }
 }
 
 MATCH void func_801F7B68(void) {
-    if (!(func_801F85D8() & BYTE_MASK)) {
+    if (!(Scene_SparksRun() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
@@ -324,7 +330,7 @@ MATCH void func_801F7BE0(void) {
     D_801FDFC0     = buffer;
     buffer->pos.vy = SELF(Actor)->pos.y.fixed;
     buffer->pos.vz = SELF(Actor)->pos.z.fixed + TO_COORD(0x200);
-    buffer->angle  = 0x800;
+    buffer->angle  = ANGLE_180;
     func_801F90F4(MEM_PTR(Scena07BurstBuffer, AREA_WORK + 0x424));
     SELF(Actor)->vel.x = 0x28;
     SELF(Actor)->header.step++;
@@ -421,11 +427,13 @@ MATCH void Scene_ClearActor_801F81B4(void) {
 
 #include "shared/GFX_DrawProjectedDisc.h"
 
-MATCH void func_801F81D4(FallingSpark* spark) {
+/* func_801F81D4 */
+MATCH void Scene_SparkDraw(FallingSpark* spark) {
     GFX_DRAW_PROJECTED_DISC(&spark->pos.vx, spark->header.shade, 0x20, 1);
 }
 
-MATCH void func_801F8358(void) {
+/* func_801F8358 */
+MATCH void Scene_RunActorEvent(void) {
     FallingSpark* spark;
     u8            i;
 
@@ -440,7 +448,8 @@ MATCH void func_801F8358(void) {
     D_801FDFC8 = 0;
 }
 
-MATCH FallingSpark* func_801F8394(void) {
+/* func_801F8394 */
+MATCH FallingSpark* Scene_SparkFindFree(void) {
     FallingSpark* spark;
     u8            i;
 
@@ -457,7 +466,8 @@ MATCH FallingSpark* func_801F8394(void) {
 #include "overlays/scenario/shared/Scene_InitSpark.h"
 
 /* Starts a spark row at a random point of a sphere around the actor, raised 512 units. */
-MATCH void func_801F8478(FallingSpark* spark) {
+/* func_801F8478 */
+MATCH void Scene_SparkStart(FallingSpark* spark) {
     u16 yaw;
     u16 pitch;
     s16 radius;
@@ -476,7 +486,8 @@ MATCH void func_801F8478(FallingSpark* spark) {
     spark->pos.vz        = SELF(Actor)->pos.z.fixed + radius * rcos(yaw) + TO_COORD(512);
 }
 
-MATCH u8 func_801F85D8(void) {
+/* func_801F85D8 */
+MATCH u8 Scene_SparksRun(void) {
     u8            active;
     FallingSpark* spark;
     s32           i;
@@ -491,7 +502,7 @@ MATCH u8 func_801F85D8(void) {
         if (spark->header.active != 0) {
             D_801FDDF0[spark->header.type](spark);
             active = 1;
-            func_801F81D4(spark);
+            Scene_SparkDraw(spark);
         }
         i++;
         spark++;
@@ -499,7 +510,8 @@ MATCH u8 func_801F85D8(void) {
     return active;
 }
 
-MATCH void func_801F86BC(FallingSpark* spark) {
+/* func_801F86BC */
+MATCH void Scene_SparkStepGlow(FallingSpark* spark) {
     u8 next;
 
     spark->header.shade += 6;
@@ -537,7 +549,8 @@ MATCH void func_801F8764(FallingSpark* spark) {
     }
 }
 
-MATCH void func_801F8804(u8 shade) {
+/* func_801F8804 */
+MATCH void Scene_DrawScreenDarken(u8 shade) {
     TILE* tile;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
@@ -793,7 +806,8 @@ MATCH void func_801F9BDC(SceneEffectRow* effect) {
     } while (i < 16);
 }
 
-MATCH void func_801F9DA8(void) {
+/* func_801F9DA8 */
+MATCH void Scene_EffectRowsClear(void) {
     s32 index;
     s8* effect;
 
@@ -806,7 +820,8 @@ MATCH void func_801F9DA8(void) {
     } while ((index & BYTE_MASK) < 0x40U);
 }
 
-MATCH u8* func_801F9DD4(void) {
+/* func_801F9DD4 */
+MATCH u8* Scene_EffectRowFindFree(void) {
     u8* effect;
     u8  i;
 
@@ -821,7 +836,8 @@ MATCH u8* func_801F9DD4(void) {
 }
 
 /* Starts a burst at a random distance and angle around the actor, on the ground. */
-MATCH void func_801F9E10(u8* effect) {
+/* func_801F9E10 */
+MATCH void Scene_EffectRowStart(u8* effect) {
     s32  radius;
     u32  angle;
     s32* cell;
@@ -846,7 +862,8 @@ MATCH void func_801F9E10(u8* effect) {
 }
 
 /* Advances the active effects: project, update and retire each. */
-MATCH u8 func_801F9EFC(void) {
+/* func_801F9EFC */
+MATCH u8 Scene_EffectRowsRun(void) {
     SceneEffectRow* effect;
     MATRIX          matrix;
     s32             tpage;
@@ -1019,7 +1036,7 @@ MATCH void func_801FA38C(void) {
 
 /* func_801FA65C */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(D_801FDE10, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
 }
 
 MATCH void func_801FA698(void) {
@@ -1239,7 +1256,7 @@ MATCH void func_801FABD8(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = g_AreaCameraAngle.vx;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x70;
                     g_ScenarioState.step                                        = 0xC;
                 }
@@ -1300,7 +1317,7 @@ MATCH void func_801FABD8(void) {
                 UI_ModeSet(1);
                 g_AreaDrawFlags          = 0x1F;
                 g_AreaCameraAngle.vx     = -0x2AA;
-                g_AreaCameraAngle.vz     = 0x200;
+                g_AreaCameraAngle.vz     = ANGLE_45;
                 g_AreaCameraRefreshCount = 2;
                 g_AreaCameraAngle.vy     = 0;
                 g_AreaCameraOffsetZ      = 0;

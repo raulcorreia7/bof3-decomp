@@ -6,7 +6,7 @@
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
 MATCH s32 Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F4308, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2C48(void) {
@@ -485,7 +485,7 @@ MATCH void func_801F3E60(s32 shift) {
 
         do {
             color  = *in++;
-            red    = (s32)(color & 0x1F) >> shift;
+            red    = (s32)(PSX_COLOR_R(color)) >> shift;
             green  = (s32)((color & 0xFFFFu) >> 5 & 0x1F) >> shift;
             blue   = (s32)((color & 0xFFFFu) >> 10 & 0x1F) >> shift;
             *out++ = (u16)((color & PSX_COLOR_STP_BIT) | (blue << 10) | (green << 5) | red);

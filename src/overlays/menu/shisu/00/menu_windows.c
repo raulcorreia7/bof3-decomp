@@ -39,8 +39,9 @@ MATCH void func_801D2ADC(void) {
     g_ShisuToppingB = saved[2];
 }
 
-MATCH void func_801D2C0C(void) {
-    SYS_DISPATCH_BYTE(D_801D9720, D_801DA048.header.mode);
+/* func_801D2C0C */
+MATCH void Shisu_RunBase(void) {
+    SYS_DISPATCH_BYTE(g_ShisuBaseModeRoutines, D_801DA048.header.mode);
 }
 
 /* func_801D2C48 */
@@ -68,7 +69,8 @@ MATCH void func_801D2C84(void) {
     func_801D2978();
 }
 
-MATCH void func_801D2CE4(void) {
+/* func_801D2CE4 */
+MATCH void Shisu_DropBase(void) {
     s32* p;
     s32  h;
 
@@ -88,8 +90,9 @@ MATCH void func_801D2D88(void) {
     func_801D2978();
 }
 
-MATCH void func_801D2DA8(void) {
-    SYS_DISPATCH_BYTE(D_801D9734, D_801DA0C0.header.mode);
+/* func_801D2DA8 */
+MATCH void Shisu_RunTopping(void) {
+    SYS_DISPATCH_BYTE(g_ShisuToppingModeRoutines, D_801DA0C0.header.mode);
 }
 
 /* func_801D2DE4 */
@@ -193,7 +196,7 @@ MATCH void UI_PanelSlideInTaskTop_801D3124(void) {
 /* func_801D3164 */
 MATCH void Shisu_UpdateCommandPanel(void) {
     g_ShisuTask2StepRoutines[g_UIPanelCurrent->state]();
-    Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->unk_0A, g_UIPanelCurrent->unk_0B, 0);
+    Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.commands.row, g_UIPanelCurrent->v.commands.selected, 0);
 }
 
 /* func_801D31CC */
@@ -258,7 +261,7 @@ MATCH void func_801D3320(MenuPanelTask* task) {
             shade = 7;
             flag  = 1;
         }
-        if (i != task->unk_0A) {
+        if (i != task->v.addr.unk_0A) {
             UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 0x1A)), shade, 0, D_801D9798[i], MEM_PTR(u8, task->item_table)[i], flag);
         } else {
             if (MEM_PTR(u8, task->item_table)[i] != 0) {

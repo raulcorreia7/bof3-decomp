@@ -3,7 +3,7 @@
 
 /* func_800C1804 */
 MATCH void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(D_800C2660, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 /* func_800C1848 */
@@ -13,7 +13,7 @@ MATCH void Boss_InitEnemyScript(void) {
 
 /* func_800C18A0 */
 MATCH void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(D_800C2690, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
 MATCH void func_800C18E4(void) {
@@ -112,7 +112,7 @@ MATCH void func_800C1C68(void) {
 
 /* func_800C1C88 */
 MATCH void Boss_EnemyScriptMode(s32 mode) {
-    D_800C26C0[(u8)mode]();
+    g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C1CC0 */
@@ -129,7 +129,7 @@ MATCH void Boss_DoNothing_800C1CD0(void) {
 
 /* func_800C1CD8 */
 MATCH void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(D_800C26CC, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeEnemy2Routines, 1, g_Self);
 }
 
 /* func_800C1D1C */
@@ -139,7 +139,7 @@ MATCH void Boss_InitEnemyScriptEnemy2(void) {
 
 /* func_800C1D74 */
 MATCH void Boss_EnemyScriptModeEnemy2(s32 mode) {
-    D_800C26FC[(u8)mode]();
+    g_BossEnemyScriptEnemy2Routines[(u8)mode]();
 }
 
 /* func_800C1DAC */

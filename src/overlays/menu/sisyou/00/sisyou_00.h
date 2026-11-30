@@ -117,13 +117,13 @@ extern u8                 D_801D41BB;
 /* D_801D41BC */
 extern s16                g_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
 /* D_801D4204 */
-extern Callback           g_MenuMasterStep2StepRoutines[SISYOU_SUB2_HANDLER_COUNT];
+extern Callback           g_MasterOfferStepRoutines[SISYOU_SUB2_HANDLER_COUNT];
 /* D_801D421C */
-extern Callback           g_MenuMasterStep3StepRoutines[SISYOU_SUB3_HANDLER_COUNT];
+extern Callback           g_MasterEnrollStepRoutines[SISYOU_SUB3_HANDLER_COUNT];
 /* D_801D4240 */
-extern Callback           g_MenuMasterStep4StepRoutines[SISYOU_SUB4_HANDLER_COUNT];
+extern Callback           g_MasterQuitStepRoutines[SISYOU_SUB4_HANDLER_COUNT];
 /* D_801D4264 */
-extern Callback           g_MenuMasterStep5StepRoutines[SISYOU_SUB5_HANDLER_COUNT];
+extern Callback           g_MasterLessonStepRoutines[SISYOU_SUB5_HANDLER_COUNT];
 /* D_801D4270 */
 extern u8                 g_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
 extern u8                 g_MenuMasterBannerLock;
@@ -134,14 +134,14 @@ extern u8                 D_801D4288;
 extern u8                 g_MenuMasterScrollOffset;
 extern u8                 g_MenuMasterCursor;
 extern Callback           g_MasterMenuStepRoutines[MASTER_MENU_STEP_COUNT];
-extern Callback           g_MasterMenuSubStepRoutines[MASTER_MENU_SUBSTEP_COUNT];
+extern Callback           g_MasterGreetingStepRoutines[MASTER_MENU_SUBSTEP_COUNT];
 
 /* Functions, in address order. */
 void Menu_ResetMasterPanel(void);
 /* func_801D0C48 */
-void Master_Step3Step0(void);
+void Master_PartyListOpen(void);
 /* func_801D0C88 */
-void Master_Step3Step1(void);
+void Master_PartyListSlideIn(void);
 void func_801D0DD4(s32 message_id, s32 confirm);
 void func_801D10AC(u32 message_id);
 void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon);
@@ -155,60 +155,60 @@ void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
 #endif
 void Menu_UpdateMaster(void);
 /* func_801D2614 */
-void Master_MenuStep0(void);
+void Master_Start(void);
 /* func_801D2688 */
-void Master_RunMenuSub(void);
+void Master_RunGreeting(void);
 /* func_801D26C4 */
-void Master_MenuSubStep0(void);
+void Master_GreetingStart(void);
 /* func_801D2738 */
-void Master_MenuSubStep1(void);
+void Master_GreetingEnd(void);
 /* func_801D278C */
-void Master_RunStep2(void);
+void Master_RunOffer(void);
 void Master_StartOffer(void);
 /* func_801D282C */
-void Master_Step2Step1(void);
+void Master_WaitOfferReply(void);
 /* func_801D28B0 */
-void Master_Step2Step2(void);
+void Master_TestAllEnrolled(void);
 /* func_801D29C8 */
-void Master_Step2Step3(void);
+void Master_WaitAllEnrolledReply(void);
 /* func_801D2A4C */
-void Master_Step2Step4(void);
+void Master_TestPupils(void);
 void Master_StartFarewell(void);
 /* func_801D2BE8 */
-void Master_RunStep3(void);
+void Master_RunEnroll(void);
 /* func_801D2C24 */
-void Master_Step3Step2(void);
+void Master_PickApprentice(void);
 /* func_801D2C64 */
-void Master_Step3Step3(void);
+void Master_ConfirmEnroll(void);
 /* func_801D2CA4 */
-void Master_Step3Step5(void);
+void Master_Enroll(void);
 /* func_801D30C4 */
-void Master_Step3Step6(void);
+void Master_WaitEnrollReply(void);
 /* func_801D3148 */
-void Master_Step3Step7(void);
+void Master_NextEnroll(void);
 /* func_801D3258 */
-void Master_Step3Step8(void);
+void Master_WaitEnrollMessage(void);
 /* func_801D32D4 */
-void Master_RunStep4(void);
+void Master_RunQuit(void);
 /* func_801D3350 */
-void Master_Step4Step3(void);
+void Master_ConfirmQuit(void);
 /* func_801D3390 */
-void Master_Step4Step5(void);
+void Master_Quit(void);
 /* func_801D3714 */
-void Master_Step4Step6(void);
+void Master_WaitQuitReply(void);
 /* func_801D3798 */
-void Master_Step4Step7(void);
+void Master_NextQuit(void);
 /* func_801D38A8 */
-void Master_Step4Step8(void);
+void Master_WaitQuitMessage(void);
 /* func_801D3924 */
-void Master_RunStep5(void);
+void Master_RunLesson(void);
 /* func_801D3960 */
-void Master_Step5Step0(void);
+void Master_LessonStart(void);
 void func_801D39CC(u32 entry);
 /* func_801D3A24 */
-void Master_Step5Step1(void);
+void Master_LessonGrant(void);
 /* func_801D3E70 */
-void Master_Step5Step2(void);
+void Master_LessonNext(void);
 void Menu_ApplyMasterMode(void);
 void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, u8 mask);
 

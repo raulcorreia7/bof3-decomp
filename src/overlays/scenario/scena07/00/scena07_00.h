@@ -8,12 +8,15 @@
 #include "area/effects.h"
 
 void            func_801F3C3C(s32 value);
-void            func_801F8358(void);
-bool            func_801FDA34(void);
+/* func_801F8358 */
+void            Scene_RunActorEvent(void);
+/* func_801FDA34 */
+bool            Scene_PartyHasGarr(void);
 extern u16      D_800E4C1E;
 extern s8       D_80144EC0;
 extern u32      D_801F6C00;
-extern Callback D_801FDD3C[];
+/* D_801FDD3C */
+extern Callback g_SceneActorStepRoutines[];
 extern Callback D_801FDD48[];
 extern Callback D_801FDD50[];
 extern Callback D_801FDD70[];
@@ -58,7 +61,8 @@ extern u8              D_801FDD7C[];
 extern u8              D_801FDD84[];
 extern u8              D_801FDD9C[];
 extern u8              D_801FDDA4[];
-extern Callback        D_801FDE10[];
+/* D_801FDE10 */
+extern Callback        g_SceneFrameRoutines[];
 /* D_801FDE1C */
 extern Callback        g_SceneStateRoutines[];
 extern SceneTimerSpawn D_801FDE40[12];
@@ -100,7 +104,6 @@ ASSERT_OFFSET(Scena07BurstBuffer, angle, 0x510);
 ASSERT_OFFSET(Scena07BurstBuffer, unk_514, 0x514);
 ASSERT_SIZE(Scena07BurstBuffer, 0x520);
 
-extern Scena07BurstBuffer  D_800E4C24;
 extern s16                 D_800E595C;
 extern s16                 D_800E595E;
 extern s16                 D_800E5960;
@@ -122,7 +125,8 @@ static inline void Scene_TurnBurst(s32 step) {
     }
 }
 
-void func_801F81D4(FallingSpark* spark);
+/* func_801F81D4 */
+void Scene_SparkDraw(FallingSpark* spark);
 
 /* The position setup func_801F7A30 and func_801F7D6C share. Every change must keep both members matching. */
 static inline void Scene_PlaceAtLead(void) {
@@ -137,7 +141,8 @@ static inline void Scene_PlaceAtLead(void) {
 }
 
 void Scene_InitSpark(FallingSpark* spark);
-void func_801F8478(FallingSpark* spark);
+/* func_801F8478 */
+void Scene_SparkStart(FallingSpark* spark);
 /* func_801F88B8 */
 void Trail_Update(Trail* trail);
 
@@ -166,10 +171,14 @@ extern u8 D_801FDFC8;
         SELF(Actor)->timer = 32;      \
         SELF(Actor)->header.step++;   \
     }
-u8   func_801F85D8(void);
-void func_801F9DA8(void);
-u8*  func_801F9DD4(void);
-u8   func_801F9EFC(void);
+/* func_801F85D8 */
+u8   Scene_SparksRun(void);
+/* func_801F9DA8 */
+void Scene_EffectRowsClear(void);
+/* func_801F9DD4 */
+u8*  Scene_EffectRowFindFree(void);
+/* func_801F9EFC */
+u8   Scene_EffectRowsRun(void);
 
 /* D_801FDD14 */
 
@@ -180,6 +189,7 @@ extern u8       g_ScenePositions;
 extern Callback g_ScenePositionDispatch[];
 extern void (*D_801FDDF0[])(FallingSpark* spark);
 extern u16 D_80146258;
-void       func_801F81D4(FallingSpark* spark);
+/* func_801F81D4 */
+void       Scene_SparkDraw(FallingSpark* spark);
 
 #endif

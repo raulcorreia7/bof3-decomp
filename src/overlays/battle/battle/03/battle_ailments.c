@@ -79,7 +79,7 @@ MATCH void Battle_StartAilmentActor(void) {
         work->unk_18                    = 0x666;
         work->unk_0C                    = 0;
         work->timer                     = 60;
-        func_801E8DD8();
+        Battle_PlaceAilmentActor();
         Script_Select(s_BattleBattlerStepIds[index]);
         work              = SELF(PartyMember);
         work->header.mode = (work->header.mode) + 2;
@@ -130,7 +130,7 @@ MATCH void Battle_RunAilmentActor(void) {
     if ((flags & (STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING)) == 0) {
         SELF(PartyMember)->header.mode = 0;
     }
-    func_801E8DD8();
+    Battle_PlaceAilmentActor();
     Script_AnimStepLoop();
     Area_AddActor();
     if ((Battle_SlotIsBlocked(g_BattleEffectBattler->slot) & BYTE_MASK) && !ACTOR_IN_USE(*g_BattleEffectBattler)) {
@@ -212,7 +212,7 @@ MATCH void Battle_CopyBattlerGhost(void) {
 MATCH void Battle_DispatchAilmentMode(void) {
     StepRoutines5 handlers;
 
-    handlers = D_801D0F58;
+    handlers = g_BattleAilmentModeStepRoutines;
     handlers.steps[SELF(PartyMember)->header.mode]();
 }
 

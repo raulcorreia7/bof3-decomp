@@ -7,3 +7,4 @@ Area_AdvanceSpriteStage = { addr = 0x801F32D4, type = "func", source = "Area bod
 Area_AdvanceSpriteStage_801F32F4 = { addr = 0x801F32F4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearMessage = { addr = 0x801F41D8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearMessage_801F41EC = { addr = 0x801F41EC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+g_AreaModeRoutines = { addr = 0x801F4200, source = "table Area_RunMode dispatches by the scenario state" }

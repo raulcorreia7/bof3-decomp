@@ -199,7 +199,7 @@ MATCH void Battle_TurnsStep1Sub4Ui2(void) {
 
 /* func_801D3A28 */
 MATCH void Battle_RunTurnsStep1Sub5(void) {
-    D_801EAC98[g_Battle.ui_step]();
+    g_BattleTurnsStep1Sub5StepRoutines[g_Battle.ui_step]();
 }
 
 /* arms the queued selection from the pending slot: when already resolved it seeds the active battler's work
@@ -252,7 +252,7 @@ MATCH void Battle_TurnsStep1Sub5Ui2(void) {
 
 /* func_801D3C88 */
 MATCH void Battle_RunTurnsStep2(void) {
-    D_801EACA4[g_Battle.phase.sub_step]();
+    g_BattleTurnsStep2SubStepRoutines[g_Battle.phase.sub_step]();
 }
 
 /* resets the action step of every queued battler and every overlay

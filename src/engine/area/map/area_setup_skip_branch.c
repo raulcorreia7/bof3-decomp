@@ -15,10 +15,10 @@ MATCH u8* Area_RunSetupIfChain(u8* script) {
     script += 1;
     for (;;) {
         op = *script;
-        if (op == 0xF5) {
+        if (op == AREA_SETUP_CONTROL_CHAIN_END) {
             goto done;
         }
-        if (op == 0xF6) {
+        if (op == AREA_SETUP_CONTROL_CHAIN_ELSE_IF) {
             script += 1;
             if (flag != 0) {
                 if ((*handler)(&script) != 0) {
@@ -34,7 +34,7 @@ MATCH u8* Area_RunSetupIfChain(u8* script) {
                 script = Area_SkipSetupChainBody(script);
             }
         }
-        if (*script != 0xF7) {
+        if (*script != AREA_SETUP_CONTROL_CHAIN_ELSE) {
             continue;
         }
         script += 1;

@@ -101,7 +101,7 @@ MATCH void BMagic_WarShoutRally(void) {
 /* func_801EF114 */
 MATCH void BMagic_WarShoutMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(D_801EF9A8 + 1, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicWarShoutMoteRoutines + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }

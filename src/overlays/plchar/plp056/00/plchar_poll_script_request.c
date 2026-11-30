@@ -16,7 +16,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CF338 */
 MATCH void PlChar_RunLinkSlotMode(void) {
-    SYS_DISPATCH_TASK(D_801D087C, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharLinkSlotModeRoutines, 2, g_Self);
 }
 
 /* func_801CF37C */
@@ -34,7 +34,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CF728 */
 MATCH void PlChar_RunPecoRouteMode(void) {
-    SYS_DISPATCH_TASK(D_801D0888, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPecoRouteModeRoutines, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnPeco.h"

@@ -21,10 +21,6 @@
 #include <strings.h>
 
 extern s8       D_801448EA[1];
-/* D_801448FC */
-/* D_801448FF */
-/* D_80144900 */
-/* D_80144904 */
 /* The game state the overlay tests. */
 extern u32      D_80145034; /* 0x80145034 */
 extern u32      D_80145038;
@@ -136,7 +132,7 @@ void        Menu_DrawClutStrip(u8 clut_index);
 void        func_801D3310(void);
 void        Master_PickQuitter(void);
 void        func_801E1680(void);
-void        Menu_RunCampSubStep(void);
+void        Menu_RunConfigStep(void);
 s32         SAVE_ScanDirectory(char* prefix, u8 length);
 void        func_801F03D0(void);
 /* func_801F16BC */

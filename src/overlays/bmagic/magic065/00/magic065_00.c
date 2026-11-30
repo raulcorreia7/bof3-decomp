@@ -133,7 +133,7 @@ MATCH void BMagic_PilferEndWhenIdle(void) {
 MATCH void BMagic_PilferCloneTask(void) {
     StepRoutines4 handlers;
 
-    handlers = D_801EEC14;
+    handlers = g_BMagicPilferCloneStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();

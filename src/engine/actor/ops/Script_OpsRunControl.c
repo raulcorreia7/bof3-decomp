@@ -1,27 +1,7 @@
 #include "engine/game/00/game_00.h"
 
-/* Opcodes 0xE0 to 0xEF of the actor script: start and end scripts, actor flags. */
-typedef enum ActorScriptControl {
-    ACTOR_SCRIPT_CONTROL_START_FACING_PARTY     = 0xE0, /* args: [wait]; script of the facing opposite the leader, mark the interaction moving */
-    ACTOR_SCRIPT_CONTROL_START_SELECTED         = 0xE1, /* args: [script] [wait]; select the actor script and mark it pending */
-    ACTOR_SCRIPT_CONTROL_SET_WAIT               = 0xE2, /* args: [wait_hi] [wait_lo]; set the interaction wait */
-    ACTOR_SCRIPT_CONTROL_START_DIRECTION        = 0xE3, /* args: [wait]; start with the current direction */
-    ACTOR_SCRIPT_CONTROL_RELEASE_ROUTE          = 0xE4, /* release the route lock and the wait on the stream */
-    ACTOR_SCRIPT_CONTROL_END_SCRIPT             = 0xE5, /* end the script and restore the actor mode */
-    ACTOR_SCRIPT_CONTROL_CLEAR_ACTOR            = 0xE6, /* clear the actor header flags */
-    ACTOR_SCRIPT_CONTROL_SELECT_ROUTE           = 0xE7, /* args: [route]; select the scene route and stop moving */
-    ACTOR_SCRIPT_CONTROL_SET_UNK_04             = 0xE8, /* args: [value]; store in the interaction state */
-    ACTOR_SCRIPT_CONTROL_RUN_ACTOR              = 0xE9, /* args: seven bytes; run the actor along its route, hold until done */
-    ACTOR_SCRIPT_CONTROL_SET_TINT               = 0xEA, /* args: [r] [g] [b] [steps]; fade or set the actor tint */
-    ACTOR_SCRIPT_CONTROL_TOGGLE_HIDDEN          = 0xEB, /* toggle the hidden flag */
-    ACTOR_SCRIPT_CONTROL_TOGGLE_NO_SCRIPT_START = 0xEC, /* toggle the no-script-start option */
-    ACTOR_SCRIPT_CONTROL_TOGGLE_ROUTE_LOCK      = 0xED, /* toggle the route-lock option */
-    ACTOR_SCRIPT_CONTROL_TOGGLE_WAIT_STREAM     = 0xEE, /* toggle the wait-stream option */
-    ACTOR_SCRIPT_CONTROL_MARK_MOVING            = 0xEF, /* mark the interaction moving */
-} ActorScriptControl;
-
 /* func_801A9944 */
-MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
+MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
     u8*    target_bytes;
     u16    next_cursor_e7;
     u16    next_cursor_e8;
@@ -55,12 +35,12 @@ MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
     switch (opcode) {
         case ACTOR_SCRIPT_CONTROL_START_SELECTED:
             state->direction = SELF(Actor)->direction;
-            Script_DispatchSelector((target_bytes + state->cursor)[1]);
-            state->message_id = (target_bytes + state->cursor)[2];
-            func_801A17A0((u8*)state);
+            Script_DispatchSelector(SCRIPT_ARG8(target_bytes, state, 1));
+            state->message_id = SCRIPT_ARG8(target_bytes, state, 2);
+            Actor_StartMessage(state);
             state->flags  = ((state->flags & ~ACTOR_INTERACTION_SCRIPT_REQUEST) | ACTOR_INTERACTION_SCRIPT_PENDING);
             state->cursor = (state->cursor + 2);
-            return 0xFFU;
+            return ACTOR_SCRIPT_NO_FACING;
         case ACTOR_SCRIPT_CONTROL_START_FACING_PARTY:
             state->direction = SELF(Actor)->direction;
             state->flags     = (state->flags | ACTOR_INTERACTION_MOVING);
@@ -73,7 +53,7 @@ MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
             next_cursor_e0e3  = state->cursor + 1;
             state->cursor     = next_cursor_e0e3;
             state->message_id = *(target_bytes + (next_cursor_e0e3 & HALF_MASK));
-            func_801A17A0((u8*)state);
+            Actor_StartMessage(state);
             state_flags   = state->flags;
             updated_flags = state_flags & ~ACTOR_INTERACTION_SCRIPT_REQUEST;
             state->flags  = updated_flags;
@@ -106,14 +86,14 @@ MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
             state->cursor  = next_cursor_e7;
             Actor_RunMode(*(target_bytes + (next_cursor_e7 & HALF_MASK)));
             state->steps = 0;
-            return 0xFFU;
+            return ACTOR_SCRIPT_NO_FACING;
         case ACTOR_SCRIPT_CONTROL_RUN_ACTOR:
             target_entry_e9 = target_bytes + state->cursor;
-            if ((Actor_Run(state, ((s8*)target_entry_e9)[1], ((s8*)target_entry_e9)[2], ((target_entry_e9[3] << 8) | target_entry_e9[4]), (s32)(s16)(target_entry_e9[6] | (target_entry_e9[5] << 8)),
-                           (target_bytes + state->cursor)[7], (target_bytes + state->cursor)[8])
+            if ((Actor_Run(state, (s8)SCRIPT_ARG8(target_bytes, state, 1), (s8)SCRIPT_ARG8(target_bytes, state, 2), SCRIPT_ARG16(target_bytes, state, 3),
+                           (s32)(s16)(target_entry_e9[6] | (target_entry_e9[5] << 8)), SCRIPT_ARG8(target_bytes, state, 7), SCRIPT_ARG8(target_bytes, state, 8))
                  << 0x18) != 0) {
                 state->cursor = (state->cursor - 1);
-                result        = 0xFF;
+                result        = ACTOR_SCRIPT_NO_FACING;
                 if (Actor_GetOwner() == 2) {
                     return SELF(Actor)->direction;
                 }
@@ -153,7 +133,7 @@ MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
             spad_work_e4               = SELF(Actor);
             SP_REF(u8, 0x3)            = 0xFF;
             spad_work_e4->option_flags = (spad_work_e4->option_flags & ~(ACTOR_OPT_ROUTE_LOCKED | ACTOR_OPT_WAIT_STREAM));
-            state->flags               = (state->flags & 0xBF);
+            state->flags               = (state->flags & ~ACTOR_INTERACTION_SCRIPT_RUNNING);
             goto block_29;
         case ACTOR_SCRIPT_CONTROL_SET_TINT:
             spad_work_ea = SELF(Actor);
@@ -161,9 +141,9 @@ MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
                 target_entry_ea = target_bytes + state->cursor;
                 GFX_PaletteAllocFade((u8*)spad_work_ea, target_entry_ea[1], target_entry_ea[2], target_entry_ea[3], target_entry_ea[4]);
             } else {
-                spad_work_ea->tint.bytes.rgb.r = (target_bytes + state->cursor)[1];
-                SELF(Actor)->tint.bytes.rgb.g  = (target_bytes + state->cursor)[2];
-                SELF(Actor)->tint.bytes.rgb.b  = (target_bytes + state->cursor)[3];
+                spad_work_ea->tint.bytes.rgb.r = SCRIPT_ARG8(target_bytes, state, 1);
+                SELF(Actor)->tint.bytes.rgb.g  = SCRIPT_ARG8(target_bytes, state, 2);
+                SELF(Actor)->tint.bytes.rgb.b  = SCRIPT_ARG8(target_bytes, state, 3);
             }
             next_cursor = state->cursor + 4;
         block_28:

@@ -24,7 +24,8 @@ extern Callback D_801F624C[];
 /* D_801F6258 */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F6268 */
-extern Callback D_801F6270[];
+/* D_801F6270 */
+extern Callback g_AreaDispatchModeRoutines[];
 
 /* func_801F402C */
 void Area_RunStep(void);

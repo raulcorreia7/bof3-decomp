@@ -23,5 +23,6 @@ g_SceneStateRoutines = { addr = 0x801F97A4, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801F97D8, source = "scenario actor dispatch table" }
 g_EndingGlyphWidth = { addr = 0x801F97DC, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: advance width per glyph" }
 g_EndingRollText = { addr = 0x801F981C, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: line text table, -1 ends it" }
+g_SceneSaveMenuRoutines = { addr = 0x801F9DBC, source = "table Scene_RunSaveMenu dispatches by its mode, step or sub-step index" }
 g_EndingRollLine = { addr = 0x801F9DD0, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: first visible line" }
 g_EndingRollScroll = { addr = 0x801F9DD4, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: pixel offset within the line" }

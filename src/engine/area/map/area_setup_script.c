@@ -29,8 +29,8 @@ MATCH void Area_RunSetupRecords(u8* script) {
 
     D_8014820C = (s8)g_ScenarioState.scenario_id;
     op         = *script;
-    while ((u8)op != GAME_NONE) {
-        if (op < 0xF0U) {
+    while ((u8)op != AREA_SETUP_CONTROL_STREAM_END) {
+        if (op < AREA_SETUP_CONTROL_IF) {
             script = ((u8 * (*)(u8*, u8)) Area_RunSetupRecord)(script, op);
         } else {
             script = ((u8 * (*)(u8*, u8)) Area_RunSetupBranch)(script, op);
@@ -47,10 +47,10 @@ MATCH void Area_RunSetupIf(u8* cursor) {
 
     count = 0;
     flag  = 0;
-    if ((*(ScriptOpCallback*)(&g_AreaScriptTests + ((*cursor++ & 0x1F) * 4)))(&cursor) & BYTE_MASK) {
+    if ((*(ScriptOpCallback*)(&g_AreaScriptTests + ((*cursor++ & SCRIPT_TEST_MASK) * 4)))(&cursor) & BYTE_MASK) {
         count++;
         cursor++;
-        if ((count & BYTE_MASK) != 0 || cursor[0] != 0xFE) {
+        if ((count & BYTE_MASK) != 0 || cursor[0] != AREA_SETUP_CONTROL_BLOCK_END) {
         loop_forward:
             if (flag == 0) {
                 cursor = Area_RunSetupBlockStep(cursor, (s8*)&flag, &count);
@@ -60,14 +60,14 @@ MATCH void Area_RunSetupIf(u8* cursor) {
             if (count != 0) {
                 goto loop_forward;
             }
-            if (cursor[0] != 0xFE) {
+            if (cursor[0] != AREA_SETUP_CONTROL_BLOCK_END) {
                 goto loop_forward;
             }
         }
     } else {
         count++;
         cursor++;
-        if ((count & BYTE_MASK) != 0 || cursor[0] != 0xFE) {
+        if ((count & BYTE_MASK) != 0 || cursor[0] != AREA_SETUP_CONTROL_BLOCK_END) {
         loop_backward:
             if (flag != 0) {
                 cursor = Area_RunSetupBlockStep(cursor, (s8*)&flag, &count);
@@ -77,7 +77,7 @@ MATCH void Area_RunSetupIf(u8* cursor) {
             if (count != 0) {
                 goto loop_backward;
             }
-            if (cursor[0] != 0xFE) {
+            if (cursor[0] != AREA_SETUP_CONTROL_BLOCK_END) {
                 goto loop_backward;
             }
         }
@@ -93,10 +93,10 @@ MATCH void Area_RunSetupIfNot(u8* cursor) {
 
     count = 0;
     flag  = 0;
-    if (!((*(ScriptOpCallback*)(&g_AreaScriptTests + ((*cursor++ & 0x1F) * 4)))(&cursor) & BYTE_MASK)) {
+    if (!((*(ScriptOpCallback*)(&g_AreaScriptTests + ((*cursor++ & SCRIPT_TEST_MASK) * 4)))(&cursor) & BYTE_MASK)) {
         count++;
         cursor++;
-        if ((count & BYTE_MASK) != 0 || cursor[0] != 0xFE) {
+        if ((count & BYTE_MASK) != 0 || cursor[0] != AREA_SETUP_CONTROL_BLOCK_END) {
         loop_forward:
             if (flag == 0) {
                 cursor = Area_RunSetupBlockStep(cursor, (s8*)&flag, &count);
@@ -106,14 +106,14 @@ MATCH void Area_RunSetupIfNot(u8* cursor) {
             if (count != 0) {
                 goto loop_forward;
             }
-            if (cursor[0] != 0xFE) {
+            if (cursor[0] != AREA_SETUP_CONTROL_BLOCK_END) {
                 goto loop_forward;
             }
         }
     } else {
         count++;
         cursor++;
-        if ((count & BYTE_MASK) != 0 || cursor[0] != 0xFE) {
+        if ((count & BYTE_MASK) != 0 || cursor[0] != AREA_SETUP_CONTROL_BLOCK_END) {
         loop_backward:
             if (flag != 0) {
                 cursor = Area_RunSetupBlockStep(cursor, (s8*)&flag, &count);
@@ -123,7 +123,7 @@ MATCH void Area_RunSetupIfNot(u8* cursor) {
             if (count != 0) {
                 goto loop_backward;
             }
-            if (cursor[0] != 0xFE) {
+            if (cursor[0] != AREA_SETUP_CONTROL_BLOCK_END) {
                 goto loop_backward;
             }
         }

@@ -312,7 +312,7 @@ MATCH void func_801F395C(void) {
     D_801F44A4->origin.y.fixed = SELF(Actor)->pos.y.fixed;
     D_801F44A4->origin.z.fixed = SELF(Actor)->pos.z.fixed + TO_COORD(1536);
 
-    angle  = RANDOM_MASK(0xFFF);
+    angle  = RANDOM_MASK(ANGLE_MASK);
     spread = RANDOM_MASK(0x1FF) - 0x100;
 
     D_801F44A4->pos.x.fixed = SELF(Actor)->pos.x.fixed + (rcos(angle) << 8);

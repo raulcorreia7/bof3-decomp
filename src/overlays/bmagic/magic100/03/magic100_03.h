@@ -6,7 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The step handlers the module runner dispatches. */
-extern Callback D_801EFDD0[];
+/* D_801EFDD0 */
+extern Callback g_BMagicCycloneFunnelTaskRoutines[];
 
 void func_801EF434(void);
 /* func_801EF4E8 */

@@ -81,7 +81,7 @@ MATCH void func_801FBD6C(void) {
                 g_SpawnedActors[D_801FE554].type           = 0x13;
                 g_SpawnedActors[D_801FE554].camera_angle.x = g_AreaCameraAngle.vx;
                 g_SpawnedActors[D_801FE554].camera_angle.y = g_AreaCameraAngle.vy;
-                g_SpawnedActors[D_801FE554].camera_angle.z = 0x200;
+                g_SpawnedActors[D_801FE554].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[D_801FE554].layer          = 0x20;
                 g_ScenarioState.step                       = 7;
             }

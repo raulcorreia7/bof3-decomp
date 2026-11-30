@@ -585,7 +585,6 @@ typedef struct MessageWindowBlock {
 ASSERT_SIZE(MessageWindowBlock, 0x14);
 
 extern u8                         D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
-extern u8                         D_801490B9;
 extern s8                         D_801490BA[];
 extern u8                         D_801490BB[];
 /* D_801490BC */
@@ -1106,7 +1105,8 @@ extern void                       func_80167428(void);
 void                              SND_QuitSPU(void);
 extern const BundleOpcodeCallback g_BundleRecordOpcodes[]; /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
 extern u8                         D_8017F90D;
-s32                               func_801A17A0(u8* entry_record);
+/* func_801A17A0 */
+s32                               Actor_StartMessage(ScriptState* entry_record);
 void                              func_801D0C04(void);
 extern s32                        func_801F2C04(void);
 

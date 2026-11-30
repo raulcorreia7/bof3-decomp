@@ -9,7 +9,8 @@
 
 extern u8       D_801F3DD8[];
 extern Callback D_801F3DE4[];
-extern Callback D_801F3DEC[];
+/* D_801F3DEC */
+extern Callback g_AreaStepRoutines[];
 extern Callback D_801F3DF8[];
 extern Callback D_801F3E00[];
 extern u8*      D_801F4A88;

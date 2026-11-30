@@ -95,7 +95,7 @@ MATCH void BMagic_SiroccoEnd(void) {
 
 /* func_801EF0E0 */
 MATCH void BMagic_SiroccoWhirl(void) {
-    SYS_DISPATCH_BYTE(D_801F08F0, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSiroccoWhirlRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EFA54();
         BMagic_SiroccoDrawRing();
@@ -264,7 +264,7 @@ MATCH void BMagic_SiroccoDrawDisc(void) {
     s32      y;
     s32      radius;
 
-    radius                       = rcos(0x800) * 30;
+    radius                       = rcos(ANGLE_180) * 30;
     g_ScratchPad.cells.halves[0] = radius * SELF(PartyMember)->unk_09 >> 12;
     g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
@@ -310,9 +310,9 @@ MATCH void BMagic_SiroccoDrawRing(void) {
     s32      tpage;
     s32      radius;
 
-    radius                       = rcos(0x800) * 34;
+    radius                       = rcos(ANGLE_180) * 34;
     g_ScratchPad.cells.halves[0] = FIXED_MUL(radius, (SELF(PartyMember)->unk_09 + 1));
-    radius                       = rcos(0x800) * 34;
+    radius                       = rcos(ANGLE_180) * 34;
     g_ScratchPad.cells.halves[1] = radius * SELF(PartyMember)->unk_09 >> 12;
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
@@ -357,7 +357,7 @@ MATCH void BMagic_SiroccoDrawRing(void) {
 /* func_801F020C */
 MATCH void BMagic_SiroccoBurst(void) {
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
-    SYS_DISPATCH_BYTE(D_801F0900, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSiroccoBurstRoutines, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
 }
 
