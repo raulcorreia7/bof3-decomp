@@ -21,7 +21,7 @@ MATCH void Area_FactoryClockTick(void) {
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
         return;
     }
-    if (g_GameEntryState == 4) {
+    if (g_GameEntryState == GAME_MODE_MESSAGE) {
         return;
     }
     if ((u8)g_Game.members[2].u.field.mode.value == 2) {
@@ -30,7 +30,7 @@ MATCH void Area_FactoryClockTick(void) {
     if (g_GameStateIndex == GAME_REQUEST_MENU) {
         return;
     }
-    if (g_GameEntryState == 3) {
+    if (g_GameEntryState == GAME_MODE_MENU) {
         return;
     }
     if ((g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_MENU]) != 0) {
@@ -56,8 +56,8 @@ MATCH void Area_FactoryClockTick(void) {
 
 /* func_801F2D78 */
 MATCH void Area_FactoryClockStop(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_GameEntryState != 4 && g_Game.members[0].u.field.mode.unsigned_value != 2 && g_GameStateIndex != GAME_REQUEST_MENU && g_GameEntryState != 3 &&
-        (g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_MENU]) == 0) {
+    if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_GameEntryState != GAME_MODE_MESSAGE && g_Game.members[0].u.field.mode.unsigned_value != 2 && g_GameStateIndex != GAME_REQUEST_MENU &&
+        g_GameEntryState != GAME_MODE_MENU && (g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_MENU]) == 0) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 5;
         g_ScenarioState.state_04 = 7;

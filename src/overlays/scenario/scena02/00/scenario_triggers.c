@@ -261,7 +261,7 @@ MATCH void func_801FBC6C(void) {
                 if (g_ScriptVars[0] == 0x5C) {
                     D_8014865C           = -2;
                     D_80148698           = 1;
-                    g_GameEntryState     = 7;
+                    g_GameEntryState     = GAME_MODE_SHOP;
                     g_MenuStep.step      = 0;
                     D_80148699           = 0;
                     g_ScenarioState.step = 25;
@@ -284,7 +284,7 @@ MATCH void func_801FBC6C(void) {
                 if (g_ScriptVars[0] == 0x5C) {
                     D_8014865C           = -2;
                     D_80148698           = 1;
-                    g_GameEntryState     = 7;
+                    g_GameEntryState     = GAME_MODE_SHOP;
                     g_MenuStep.step      = 0;
                     D_80148699           = 0;
                     g_ScenarioState.step = 25;

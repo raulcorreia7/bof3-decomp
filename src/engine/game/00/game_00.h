@@ -1132,7 +1132,7 @@ static inline void GameRunMapLoadHandshake(void) {
             SYS_ThreadWait(1U);
         } while (WINDOW_EFFECT_BUSY());
     }
-    g_GameEntryState    = 2;
+    g_GameEntryState    = GAME_MODE_FIELD;
     g_GameEntrySubstate = 0;
     g_GameStateIndex    = GAME_REQUEST_IDLE;
     Area_RunFrame();

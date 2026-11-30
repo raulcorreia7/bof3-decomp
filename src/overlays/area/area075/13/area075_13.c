@@ -432,7 +432,7 @@ MATCH void func_801F37EC(void) {
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScriptVars[0] = 1;
                 Game_ClearScriptActive();
-                g_SceneEventMode = 0;
+                g_SceneEventMode = SCENE_EVENT_NONE;
                 g_SceneEventStep = 0;
             }
             break;
