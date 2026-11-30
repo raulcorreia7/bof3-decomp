@@ -45,14 +45,14 @@ MATCH static s32 Area_SwitchPatternState(void) {
 }
 
 /* func_801F2D78 */
-MATCH s32 Area_SwitchHook(s32 arg0, s32 arg1) {
+MATCH s32 Area_SwitchHook(s32 cell_x, s32 cell_y) {
     s32 roll;
     u8* flag_id;
 
-    if ((arg0 & 0xFF) != 0x1C) {
+    if ((cell_x & 0xFF) != 0x1C) {
         return 0;
     }
-    if ((arg1 & 0xFF) != 6) {
+    if ((cell_y & 0xFF) != 6) {
         return 0;
     }
     if (g_Game.members[0].facing != FACING_RIGHT) {
