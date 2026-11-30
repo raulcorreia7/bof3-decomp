@@ -33,11 +33,11 @@ MATCH void func_8015C1A8(s32 slot, u8 field_1c, u8 field_18) {
 MATCH void func_8015C214(s32 slot, u8 value) {
     u32 index;
 
-    index                              = slot & BYTE_MASK;
-    g_Game.members[index].header.mode  = 2;
-    g_Game.members[index].header.step  = PARTY_MOVE_STEP_FLOOR_DAMAGE;
-    g_Game.members[index].unk_03       = 0;
-    g_Game.members[index].param.unk_0B = value;
+    index                             = slot & BYTE_MASK;
+    g_Game.members[index].header.mode = 2;
+    g_Game.members[index].header.step = PARTY_MOVE_STEP_FLOOR_DAMAGE;
+    g_Game.members[index].unk_03      = 0;
+    g_Game.members[index].param.work  = value;
 }
 
 /* Dispatch ABI of the reviewed dispatch table this unit owns (0x801821D0, 16 bytes): four handler entries taking the caller's seven arguments and returning a byte result code. */
