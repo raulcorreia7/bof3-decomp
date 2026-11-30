@@ -12,7 +12,7 @@ extern u16      D_800C1B40[];
 /* D_800C1B4C */
 extern Callback g_BossModeRoutines[];
 /* D_800C1B7C */
-extern Callback g_BossEnemyScriptRoutines[];
+extern Callback g_BossEnemyScriptModeRoutines[];
 
 /* func_800C18B8 */
 void                 Boss_EnemyScriptMode(s32 mode);

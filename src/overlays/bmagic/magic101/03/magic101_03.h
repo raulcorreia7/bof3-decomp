@@ -5,7 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepRoutines5 D_801EEC04;
+/* D_801EEC04 */
+extern StepRoutines5 g_BMagicTyphoonStepRoutines;
 
 extern u16      D_801EFCC0[];
 extern u16      D_801EFCE0[];

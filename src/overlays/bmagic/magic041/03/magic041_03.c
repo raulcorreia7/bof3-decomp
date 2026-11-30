@@ -89,7 +89,7 @@ MATCH void BMagic_BerserkFade(void) {
 MATCH void BMagic_BerserkRingRun(void) {
     StepRoutines3 handlers;
 
-    handlers = D_801EEC1C;
+    handlers = g_BMagicBerserkRingStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BerserkRingDraw);
@@ -140,7 +140,7 @@ MATCH void func_801EF358(void) {
 MATCH void BMagic_BerserkGlowRun(void) {
     StepRoutines4 handlers;
 
-    handlers = D_801EEC28;
+    handlers = g_BMagicBerserkGlowStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BerserkGlowDraw);

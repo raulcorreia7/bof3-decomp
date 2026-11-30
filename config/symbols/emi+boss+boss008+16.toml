@@ -43,8 +43,12 @@ Boss_ChooseBattleEndingSet4 = { addr = 0x800C22C0, type = "func", source = "Choo
 Boss_EndBattleSet4 = { addr = 0x800C230C, type = "func", source = "Ends the boss battle of boss008, set 4 (g_BattleEndHook): runs Battle_ShowActorEntry(3), takes the actor func_800AC754(3) returns, finds scene record 0x83, plays script 0 and copies the halfwords at bytes 0x58 and 0x5A of the first enemy battler into it." }
 g_BossModeRoutines = { addr = 0x800C2660, source = "table of Boss_RunMode" }
 g_BossStepRoutines = { addr = 0x800C2690, source = "table of Boss_RunStep" }
-g_BossEnemyScriptRoutines = { addr = 0x800C26C0, source = "table of Boss_EnemyScriptMode" }
+g_BossEnemyScriptModeRoutines = { addr = 0x800C26C0, source = "table of Boss_EnemyScriptMode" }
 g_BossModeEnemy2Routines = { addr = 0x800C26CC, source = "table Boss_RunModeEnemy2 dispatches by its mode, step or sub-step index" }
 g_BossEnemyScriptEnemy2Routines = { addr = 0x800C26FC, source = "table Boss_EnemyScriptModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossEnemy3ModeRoutines = { addr = 0x800C2708, source = "table of Boss_RunModeEnemy3: the routine its mode byte selects" }
+g_BossEnemyScriptEnemy3ModeRoutines = { addr = 0x800C2738, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
+g_BossEnemy4ModeRoutines = { addr = 0x800C2744, source = "table of Boss_RunModeEnemy4: the routine its mode byte selects" }
+g_BossEnemyScriptEnemy4ModeRoutines = { addr = 0x800C2774, source = "table of Boss_EnemyScriptModeEnemy4: the routine its mode byte selects" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }

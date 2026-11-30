@@ -12,7 +12,8 @@ u32  Battle_CopyCellPalette(void* record);
 void Battle_ClearCellPaletteEntry(void* record);
 
 extern StepRoutines11 D_801EEC10;
-extern StepRoutines3  D_801EEC3C;
+/* D_801EEC3C */
+extern StepRoutines3  g_BMagicNueStompJumpStepRoutines;
 extern Callback       D_801EEC48[];
 
 /* func_801F0238 */

@@ -64,7 +64,7 @@ MATCH s32 func_801EEF3C(void) {
 MATCH void BMagic_TimedBlowCopyRun(void) {
     StepRoutines5 handlers;
 
-    handlers = D_801EEC10;
+    handlers = g_BMagicTimedBlowCopyStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();

@@ -12,11 +12,13 @@ extern u16      D_800C1D98[];
 /* D_800C1DA0 */
 extern Callback g_BossModeRoutines[];
 /* D_800C1DD0 */
-extern Callback g_BossEnemyScriptRoutines[];
-extern Callback D_800C1DDC[];
+extern Callback g_BossEnemyScriptModeRoutines[];
+/* D_800C1DDC */
+extern Callback g_BossModeEnemy2Routines[];
 extern Callback D_800C1E0C[];
 /* The text buffer SYS_CopyString fills with an ability name. */
 extern s32      D_80149298;
+extern Callback g_BossEnemyScriptEnemy2ModeRoutines[];
 /* The battle cell base is declared by src/overlays/battle/battle.h; this overlay only clears the halfword at +0x4. */
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss007+16.toml. */

@@ -34,7 +34,7 @@ MATCH void Boss_EndDefeat(void) {
 
 /* func_800C19B8 */
 MATCH void Boss_EnemyScriptMode(s32 mode) {
-    D_800C1B74[(u8)mode]();
+    g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C19F0 */

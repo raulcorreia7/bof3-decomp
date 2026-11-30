@@ -20,6 +20,6 @@ Boss_ChooseBattleEnding = { addr = 0x800C1C18, type = "func", source = "Chooses 
 Boss_EndBattle = { addr = 0x800C1C64, type = "func", source = "Ends the boss battle of boss021 (g_BattleEndHook): runs Battle_ShowActorEntry(0), clears work byte 0x2A of the actor func_800AC754(0) returns, selects its script 4 and runs func_800AC934 for slots 1 and 2." }
 g_BossModeRoutines = { addr = 0x800C1CD8, source = "table of Boss_RunMode" }
 g_BossStepRoutines = { addr = 0x800C1D08, source = "table of Boss_RunStep" }
-g_BossEnemyScriptRoutines = { addr = 0x800C1D20, source = "table of Boss_EnemyScriptMode" }
+g_BossEnemyScriptModeRoutines = { addr = 0x800C1D20, source = "table of Boss_EnemyScriptMode" }
 g_BossModeEnemy2Routines = { addr = 0x800C1D2C, source = "table Boss_RunModeEnemy2 dispatches by its mode, step or sub-step index" }
 g_BossEnemyScriptEnemy2Routines = { addr = 0x800C1D5C, source = "table Boss_EnemyScriptModeEnemy2 dispatches by its mode, step or sub-step index" }

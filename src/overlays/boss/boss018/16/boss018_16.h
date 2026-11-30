@@ -23,14 +23,15 @@ extern u16      D_800C2CA4;
 /* D_800C2CAC */
 extern Callback g_BossModeRoutines[];
 /* D_800C2CDC */
-extern Callback g_BossEnemyScriptRoutines[];
+extern Callback g_BossEnemyScriptModeRoutines[];
 extern Callback D_800C2CE8[];
 extern Callback D_800C2D18[];
 extern Callback D_800C2D24[];
 extern Callback D_800C2D54[];
 extern Callback D_800C2D60[];
 extern Callback D_800C2D94[];
-extern Callback D_800C2DAC[];
+/* D_800C2DAC */
+extern Callback g_BossStepRoutines[];
 extern Callback D_800C2DB8[];
 
 /* The stamped block's corner: one map cell per pattern. */

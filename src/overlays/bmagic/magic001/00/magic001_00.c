@@ -220,7 +220,7 @@ MATCH void func_801EF688(void) {
 MATCH void BMagic_NueStompJumpTask(void) {
     StepRoutines3 handlers;
 
-    handlers = D_801EEC3C;
+    handlers = g_BMagicNueStompJumpStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 

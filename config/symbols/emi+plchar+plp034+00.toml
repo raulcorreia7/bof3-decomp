@@ -24,6 +24,7 @@ PlChar_StartTurnRei = { addr = 0x801D0094, type = "func", source = "Starts the c
 PlChar_RunStepScript = { addr = 0x801D0160, type = "func", source = "Runs one step of the character route script with this image's turn facings: selects the turn script of direction, or counts the step timer down and runs the next script." }
 PlChar_RunCharacterRouteMode = { addr = 0x801D026C, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunTeepoRouteMode, PlChar_RunReiRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801D02B0, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkProbeMode, PlChar_RunPersonalActionMode, func_801D025C" }
+g_PlCharRyuRouteModeStepRoutines = { addr = 0x801D02F4, source = "table of PlChar_RunRyuRouteMode: the routine its step byte selects" }
 g_PlCharWalkProbeModeRoutines = { addr = 0x801D0300, source = "table PlChar_RunWalkProbeMode dispatches by its mode, step or sub-step index" }
 g_PlCharTeepoRouteModeRoutines = { addr = 0x801D030C, source = "table PlChar_RunTeepoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionModeRoutines = { addr = 0x801D0318, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }

@@ -167,7 +167,7 @@ MATCH void func_801EF454(void) {
 
 /* func_801EF4B4 */
 MATCH void BMagic_MightyChopCopyRun(void) {
-    StepRoutines4 handlers = D_801EEC14;
+    StepRoutines4 handlers = g_BMagicMightyChopCopyStepRoutines;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {

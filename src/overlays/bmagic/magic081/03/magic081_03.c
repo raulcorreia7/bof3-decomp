@@ -5,7 +5,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void BMagic_UpdateRottenBreath(void) {
-    StepRoutines4 handlers = D_801EEC04;
+    StepRoutines4 handlers = g_BMagicRottenBreathStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -164,7 +164,7 @@ MATCH void BMagic_RottenBreathAimRun(void) {
 MATCH void BMagic_RottenBreathMoteRun(void) {
     StepRoutines4 handlers;
 
-    handlers = D_801EEC20;
+    handlers = g_BMagicRottenBreathMoteStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
 }
 

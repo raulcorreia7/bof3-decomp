@@ -8,7 +8,8 @@
 
 extern u8                 D_801460FB;
 extern u32                D_801F6C00;
-extern u8                 D_801FE26C[];
+/* D_801FE26C */
+extern u8                 g_PartySlotSelection[];
 extern Callback           D_801FE288[];
 /* D_801FE294 */
 extern Callback           g_SceneStateRoutines[];

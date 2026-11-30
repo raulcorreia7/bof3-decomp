@@ -34,6 +34,7 @@ extern Callback g_PlCharReiRouteModeRoutines[];
 extern Callback g_PlCharRouteModeRoutines[];
 /* D_801D0358 */
 extern Callback g_PlCharCharacterModeRoutines[];
+extern Callback g_PlCharRyuRouteModeStepRoutines[];
 
 s32 func_801CF940(s16 x, s16 y);
 

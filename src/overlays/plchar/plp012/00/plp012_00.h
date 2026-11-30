@@ -31,5 +31,6 @@ extern Callback g_PlCharGarrFieldTaskModeRoutines[];
 extern Callback g_PlCharRouteModeRoutines[];
 /* D_801CFDCC */
 extern Callback g_PlCharCharacterModeRoutines[];
+extern Callback g_PlCharRyuRouteModeStepRoutines[];
 
 #endif

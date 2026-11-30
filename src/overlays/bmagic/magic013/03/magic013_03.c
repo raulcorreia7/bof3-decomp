@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801EEC14 */
 MATCH void BMagic_SnapTask(void) {
-    StepRoutines4 handlers = D_801EEC04;
+    StepRoutines4 handlers = g_BMagicSnapStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

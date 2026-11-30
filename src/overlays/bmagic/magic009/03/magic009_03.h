@@ -10,7 +10,8 @@
 
 extern StepRoutines5 D_801EEC04;
 
-extern StepRoutines4 D_801EEC18;
+/* D_801EEC18 */
+extern StepRoutines4 g_BMagicChlorineCopyStepRoutines;
 extern Callback      D_801EF8A4[];
 /* The per-ticker position offset BMagic_ChlorineCloudStart adds to the selected actor. */
 extern Vec3S32       D_801EF8B0[];

@@ -20,5 +20,5 @@ segments:
     vram: 0x801CFD80
     align: 4
     subsegments:
-      - [0x1980, bin, D_801CFD80]
+      - [0x1980, bin, g_PlCharRyuRouteModeStepRoutines]
   - [0x19D8]

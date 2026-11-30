@@ -18,7 +18,7 @@ MATCH void func_800C1848(void) {
 
 /* func_800C18A0 */
 MATCH void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(D_800C1ADC, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
 MATCH void Boss_EndDefeat(void) {
@@ -27,7 +27,7 @@ MATCH void Boss_EndDefeat(void) {
 
 /* func_800C1964 */
 MATCH void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptRoutines[(u8)mode]();
+    g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C199C */

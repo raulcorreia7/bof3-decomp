@@ -68,7 +68,7 @@ MATCH void BMagic_ChargeEnd(void) {
 
 /* func_801EF248 */
 MATCH void BMagic_RestTaskB(void) {
-    StepRoutines4 table = D_801EEC14;
+    StepRoutines4 table = g_BMagicRestTaskBStepRoutines;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }

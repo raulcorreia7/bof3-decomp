@@ -85,7 +85,7 @@ MATCH void BMagic_MainCannonEnd(void) {
 MATCH void BMagic_MainCannonShellRun(void) {
     StepRoutines3 handlers;
 
-    handlers  = D_801EEC10;
+    handlers  = g_BMagicMainCannonShellStepRoutines;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
     if (SELF(PartyMember)->header.flags & 0x1) {
@@ -183,7 +183,7 @@ MATCH void Effect_End(void) {
 MATCH void BMagic_MainCannonBlastRun(void) {
     StepRoutines3 handlers;
 
-    handlers  = D_801EEC1C;
+    handlers  = g_BMagicMainCannonBlastStepRoutines;
     g_Scripts = BATTLE_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {

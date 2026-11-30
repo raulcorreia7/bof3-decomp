@@ -67,7 +67,7 @@ MATCH void func_801EEE94(void) {
 
 /* func_801EEEE0 */
 MATCH void BMagic_OvumChildRun(void) {
-    StepRoutines3 handlers = D_801EEC10;
+    StepRoutines3 handlers = g_BMagicOvumChildStepRoutines;
 
     g_Scripts = BATTLE_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

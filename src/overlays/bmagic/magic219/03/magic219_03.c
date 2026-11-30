@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801EEC14 */
 MATCH void BMagic_MagmaBreathTask(void) {
-    StepRoutines4 handlers = D_801EEC04;
+    StepRoutines4 handlers = g_BMagicMagmaBreathStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -84,7 +84,7 @@ MATCH void func_801EEF54(void) {
 /* func_801EF068 */
 MATCH void BMagic_MagmaBreathRecordRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(D_801EFA04, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicMagmaBreathRecordRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
         Effect_SetActiveActorMatrix();

@@ -35,20 +35,20 @@ MATCH void func_801F7068(void) {
     count = 0;
     while (i < 3) {
         limit = SELF(Actor)->timer << 4;
-        if (limit < D_801FE7CC[i].box.w) {
+        if (limit < g_ItemWindowBoxes[i].box.w) {
             width = limit;
         } else {
-            width = D_801FE7CC[i].box.w;
+            width = g_ItemWindowBoxes[i].box.w;
             count++;
         }
-        if (limit < D_801FE7CC[i].box.h) {
+        if (limit < g_ItemWindowBoxes[i].box.h) {
             height = limit;
         } else {
-            height = D_801FE7CC[i].box.h;
+            height = g_ItemWindowBoxes[i].box.h;
             count++;
         }
         if ((SELF(Actor)->option_flags & (1 << i)) == 0) {
-            UI_WindowDrawBoxOutline(D_801FE7CC[i].signed_box.x, D_801FE7CC[i].signed_box.y, (u8)width, (u8)height);
+            UI_WindowDrawBoxOutline(g_ItemWindowBoxes[i].signed_box.x, g_ItemWindowBoxes[i].signed_box.y, (u8)width, (u8)height);
         }
         i++;
     }
@@ -64,23 +64,23 @@ MATCH void func_801F719C(void) {
     i = 0;
     do {
         if (((SELF(Actor)->option_flags >> i) & 1) == 0) {
-            UI_WindowDrawPanelBox(D_801FE7CC[i].signed_box.x, D_801FE7CC[i].signed_box.y, (u8)D_801FE7CC[i].signed_box.w, (u8)D_801FE7CC[i].signed_box.h);
+            UI_WindowDrawPanelBox(g_ItemWindowBoxes[i].signed_box.x, g_ItemWindowBoxes[i].signed_box.y, (u8)g_ItemWindowBoxes[i].signed_box.w, (u8)g_ItemWindowBoxes[i].signed_box.h);
         }
         i++;
     } while (i < 3);
     if ((SELF(Actor)->option_flags & 1) == 0) {
-        SELF(Actor)->screen_x = (u16)D_801FE7CC[0].signed_box.x + D_801FE804[0];
-        SELF(Actor)->screen_y = (u16)D_801FE7CC[0].signed_box.y + D_801FE804[1];
+        SELF(Actor)->screen_x = (u16)g_ItemWindowBoxes[0].signed_box.x + D_801FE804[0];
+        SELF(Actor)->screen_y = (u16)g_ItemWindowBoxes[0].signed_box.y + D_801FE804[1];
         Script_AnimStepLoop();
         Area_AddActor();
     }
     if (((SELF(Actor)->option_flags >> 1) & 1) == 0) {
-        sprintf((char*)g_UITextFormatBuffer, D_801F6C04, Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->unk_06));
-        UI_TextDraw((s16)((u16)D_801FE7CC[1].signed_box.x + 4), (s16)((u16)D_801FE7CC[1].signed_box.y + 2), 0, 8, g_UITextFormatBuffer);
+        sprintf((char*)g_UITextFormatBuffer, g_FormatString, Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->unk_06));
+        UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 4), (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), 0, 8, g_UITextFormatBuffer);
         sprintf((char*)g_UITextFormatBuffer, D_801F6C08, (u16)Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->unk_06, 0));
-        UI_TextDraw((s16)((u16)D_801FE7CC[1].signed_box.x + 0x48), (s16)((u16)D_801FE7CC[1].signed_box.y + 2), 0, 2, g_UITextFormatBuffer);
+        UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 0x48), (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), 0, 2, g_UITextFormatBuffer);
     }
-    func_801F781C((u16)D_801FE7CC[2].signed_box.x + 1, (u16)D_801FE7CC[2].signed_box.y + 1, 0x80, 0x68);
+    func_801F781C((u16)g_ItemWindowBoxes[2].signed_box.x + 1, (u16)g_ItemWindowBoxes[2].signed_box.y + 1, 0x80, 0x68);
     if (SELF(Actor)->unk_0A != 0) {
         SELF(Actor)->unk_0A--;
     } else if (g_PadStates[0].held != 0) {
@@ -97,18 +97,18 @@ MATCH void func_801F73EC(void) {
     i = 0;
     do {
         limit = SELF(Actor)->timer << 4;
-        if ((u16)limit < D_801FE7CC[i].box.w) {
+        if ((u16)limit < g_ItemWindowBoxes[i].box.w) {
             width = limit;
         } else {
-            width = D_801FE7CC[i].box.w;
+            width = g_ItemWindowBoxes[i].box.w;
         }
-        if ((u16)limit < D_801FE7CC[i].box.h) {
+        if ((u16)limit < g_ItemWindowBoxes[i].box.h) {
             height = limit;
         } else {
-            height = D_801FE7CC[i].box.h;
+            height = g_ItemWindowBoxes[i].box.h;
         }
         if (((SELF(Actor)->option_flags >> i) & 1) == 0) {
-            UI_WindowDrawBoxOutline(D_801FE7CC[i].signed_box.x, D_801FE7CC[i].signed_box.y, (u8)width, (u8)height);
+            UI_WindowDrawBoxOutline(g_ItemWindowBoxes[i].signed_box.x, g_ItemWindowBoxes[i].signed_box.y, (u8)width, (u8)height);
         }
         i++;
     } while (i < 3);
@@ -171,7 +171,7 @@ MATCH void func_801F7590(void) {
 MATCH void func_801F7758(void) {
     RectU16* rect;
 
-    rect = &D_801FE7CC[2];
+    rect = &g_ItemWindowBoxes[2];
     UI_WindowDrawPanelBox(rect->signed_box.x, rect->signed_box.y, (u8)rect->signed_box.w, (u8)rect->signed_box.h);
     func_801F781C((u16)rect->signed_box.x + 1, (u16)rect->signed_box.y + 1, 128, 104);
     if (SELF(Actor)->unk_0A != 0) {
@@ -236,7 +236,7 @@ MATCH void func_801F7AD4(void) {
     s16      y;
     u8       i;
 
-    rect = &D_801FE7CC[4];
+    rect = &g_ItemWindowBoxes[4];
     UI_WindowDraw(rect->box.x, rect->box.y, rect->box.w, rect->box.h, 0, g_WindowStyle);
     x = rect->box.x + 8;
     y = rect->box.y + 4;
@@ -258,7 +258,7 @@ MATCH void func_801F7C34(void) {
     POLY_FT4* prim;
     RectU16*  rect;
 
-    rect = &D_801FE7CC[6];
+    rect = &g_ItemWindowBoxes[6];
     func_801AE3F0((u16)rect->box.x, (u16)rect->box.y, rect->box.w, rect->box.h, 0, g_WindowStyle);
     prim = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(prim);
@@ -273,15 +273,15 @@ MATCH void func_801F7C34(void) {
 
 /* Draw the "Choose parts" window with its item list and cursor, then place and step the cursor actor. */
 MATCH void func_801F7DDC(void) {
-    UI_WindowDraw(D_801FE7CC[3].box.x, D_801FE7CC[3].box.y, D_801FE7CC[3].box.w, D_801FE7CC[3].box.h, UI_WINDOW_STYLE_TRANSLUCENT, g_WindowStyle);
-    sprintf(g_UITextFormatBuffer, D_801F6C04, D_801FE874);
-    UI_TextDraw((u16)D_801FE7CC[3].box.x + 8, D_801FE7CC[3].box.y + 2, 0, ITEM_NAME_LENGTH, g_UITextFormatBuffer);
+    UI_WindowDraw(g_ItemWindowBoxes[3].box.x, g_ItemWindowBoxes[3].box.y, g_ItemWindowBoxes[3].box.w, g_ItemWindowBoxes[3].box.h, UI_WINDOW_STYLE_TRANSLUCENT, g_WindowStyle);
+    sprintf(g_UITextFormatBuffer, g_FormatString, D_801FE874);
+    UI_TextDraw((u16)g_ItemWindowBoxes[3].box.x + 8, g_ItemWindowBoxes[3].box.y + 2, 0, ITEM_NAME_LENGTH, g_UITextFormatBuffer);
     func_801F7AD4();
     UI_CursorDraw(D_801FE808[0], (u16)(D_801FE808[1] + (SELF(Actor)->header.step & 7) * 15), 0);
     func_801F7C34();
-    SELF(Actor)->screen_x = D_801FE7CC[5].signed_box.x + D_801FE804[0];
-    SELF(Actor)->screen_y = D_801FE7CC[5].signed_box.y + D_801FE804[1];
-    UI_WindowDrawPanelBox(D_801FE7CC[5].signed_box.x, D_801FE7CC[5].signed_box.y, (u8)D_801FE7CC[5].signed_box.w, (u8)D_801FE7CC[5].signed_box.h);
+    SELF(Actor)->screen_x = g_ItemWindowBoxes[5].signed_box.x + D_801FE804[0];
+    SELF(Actor)->screen_y = g_ItemWindowBoxes[5].signed_box.y + D_801FE804[1];
+    UI_WindowDrawPanelBox(g_ItemWindowBoxes[5].signed_box.x, g_ItemWindowBoxes[5].signed_box.y, (u8)g_ItemWindowBoxes[5].signed_box.w, (u8)g_ItemWindowBoxes[5].signed_box.h);
     Script_AnimStepLoop();
     Area_AddActor();
 }

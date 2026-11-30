@@ -208,7 +208,7 @@ MATCH void BMagic_DispatchEffectModeAt11(void) {
 /* func_801EF8C4 */
 MATCH void BMagic_KyrieMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(D_801F0078, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicKyrieMoteRoutines, SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     g_Scripts = AREA_SCRIPT_TABLE;
 }

@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801EEC10 */
 MATCH void BMagic_HolocaustTask(void) {
-    StepRoutines3 handlers = D_801EEC04;
+    StepRoutines3 handlers = g_BMagicHolocaustStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

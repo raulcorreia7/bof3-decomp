@@ -33,11 +33,13 @@ extern u8               D_800C352C[];
 extern Callback         g_BossModeRoutines[];
 /* D_800C359C */
 extern Callback         g_BossStepRoutines[];
-extern Callback         D_800C35A4[];
+/* D_800C35A4 */
+extern Callback         g_BossStep2Routines[];
 extern Callback         D_800C35AC[];
 extern Callback         D_800C35B4[];
 extern Callback         D_800C35CC[];
-extern Callback         D_800C35EC[];
+/* D_800C35EC */
+extern Callback         g_BossEnemyScriptModeRoutines[];
 extern Callback         D_800C35F8[];
 /* D_801EB630 */
 
@@ -67,5 +69,6 @@ void Boss_StartEffectAction(u8 mode, u8 index, u8 value);
 
 extern Pos2     D_800C34D4[];
 extern Callback D_800C35D8[];
+extern Callback g_BossEffectModeRoutines[];
 
 #endif

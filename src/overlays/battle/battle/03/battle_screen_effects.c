@@ -176,7 +176,7 @@ MATCH void Battle_HoldScreenFade(void) {
 MATCH void Battle_DispatchScreenEffectMode(void) {
     StepRoutines3 handlers;
 
-    handlers = D_801D0F38;
+    handlers = g_BattleScreenEffectModeStepRoutines;
     handlers.steps[SELF(PartyMember)->header.mode]();
     if (ACTOR_IN_USE(*SELF(PartyMember))) {
         Area_AddActor();

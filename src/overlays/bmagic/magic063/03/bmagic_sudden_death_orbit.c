@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801EFD7C */
 MATCH void BMagic_SuddenDeathOrbitRun(void) {
-    SYS_DISPATCH_BYTE(D_801F0440, g_BMagicOrbit->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSuddenDeathOrbitRoutines, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();
         BMagic_SuddenDeathMoteDraw();

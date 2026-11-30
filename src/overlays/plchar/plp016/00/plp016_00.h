@@ -46,6 +46,7 @@ s32        PlChar_ProbeCellSpawnLinked(s16 x, s16 y);
 extern s32 func_801D02A0(void);
 
 /* func_801D0444 */
-extern void PlChar_ProbeFacingClearance(void);
+extern void     PlChar_ProbeFacingClearance(void);
+extern Callback g_PlCharRyuRouteModeStepRoutines[];
 
 #endif

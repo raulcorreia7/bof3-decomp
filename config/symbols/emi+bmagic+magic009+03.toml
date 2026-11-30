@@ -8,7 +8,7 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-D_801EEC18 = { addr = 0x801EEC18, source = "Four step handlers of magic009 (Chlorine), one per header.step (byte 0x02); func_801EF6B0 copies them to the stack and calls the one the step picks." }
+g_BMagicChlorineCopyStepRoutines = { addr = 0x801EEC18, source = "table of BMagic_ChlorineCopyTask: the routine its step byte selects" }
 BMagic_ChlorineStart = { addr = 0x801EEC98, type = "func", source = "Chlorine effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ChlorineRelease = { addr = 0x801EEF08, type = "func", source = "Chlorine effect routine: release. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownTimerNextStep = { addr = 0x801EF01C, type = "func", source = "Counts the effect timer (byte 0x09) down and advances header.mode (byte 0x01) at zero in magic009 (Chlorine)." }

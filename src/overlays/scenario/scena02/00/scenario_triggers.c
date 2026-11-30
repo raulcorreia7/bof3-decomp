@@ -523,10 +523,10 @@ MATCH void func_801FCBDC(s32 delta) {
 }
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
-MATCH void func_801FCD14(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FE26C, 6, variant + 112)}
+MATCH void func_801FCD14(s32 variant){ACTOR_SEED_PARTY_SLOT(0, g_PartySlotSelection, 6, variant + 112)}
 
 /* Give the lead party member a field actor of type 25: claim a free slot and seed its row from the member. */
-MATCH void func_801FCECC(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FE26C, 25, variant + 104)}
+MATCH void func_801FCECC(s32 variant){ACTOR_SEED_PARTY_SLOT(0, g_PartySlotSelection, 25, variant + 104)}
 
 /* func_801FD084 */
 MATCH void Scene_Scenario2DispatchActor(Actor* record) {

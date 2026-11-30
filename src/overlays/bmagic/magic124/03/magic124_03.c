@@ -12,7 +12,7 @@ MATCH void BMagic_ThundrBreathTask(void) {
     s32           tpage;
     u8            i;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicThundrBreathStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);

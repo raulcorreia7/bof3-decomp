@@ -15,11 +15,14 @@ static inline BattleWorkImage* BMagic_MemberImage(PartyMember* member) {
     return (BattleWorkImage*)member;
 }
 
-extern StepRoutines4 D_801EEC40;
-extern StepRoutines3 D_801EEC50;
+/* D_801EEC40 */
+extern StepRoutines4 g_BMagicWeretigerChildStepRoutines;
+/* D_801EEC50 */
+extern StepRoutines3 g_BMagicWeretigerCopyStepRoutines;
 /* The five step handlers of func_801F009C, copied to the stack and run by header.step. */
 extern StepRoutines5 D_801EEC5C;
-extern StepRoutines3 D_801EEC70;
+/* D_801EEC70 */
+extern StepRoutines3 g_BMagicWeretigerImageStepRoutines;
 
 /* The screen offset of the ring centre from a battler, by facing. */
 extern s8 D_801F138C[][2];

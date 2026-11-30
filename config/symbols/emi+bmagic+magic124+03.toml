@@ -5,6 +5,7 @@ Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the battle camera on the living battlers." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body.", alias = true }
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BMagicThundrBreathStepRoutines = { addr = 0x801EEC04, source = "table of BMagic_ThundrBreathTask: the routine its step byte selects" }
 BMagic_ThundrBreathTask = { addr = 0x801EEC14, type = "func", source = "ThundrBreath effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ThundrBreathStart = { addr = 0x801EEDD8, type = "func", source = "ThundrBreath effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_RequestTargetOnTimerZero = { addr = 0x801EEF88, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x10) and advances header.mode (byte 0x01) in magic124 (ThundrBreath)." }

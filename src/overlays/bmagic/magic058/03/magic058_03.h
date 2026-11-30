@@ -9,7 +9,8 @@ extern u8  D_801EC2E4;
 /* The scratchpad base read as a halfword: the radius the range test uses. */
 extern s16 g_ScratchPadHalves;
 
-extern StepRoutines3 D_801EEC04;
+/* D_801EEC04 */
+extern StepRoutines3 g_BMagicSanctuaryStepRoutines;
 /* func_801EF36C */
 void                 BMagic_DispatchEffectModeAt1(void);
 extern StepRoutines3 D_801EEC10;

@@ -13,7 +13,7 @@ extern u16      D_800C1B50[];
 /* D_800C1B58 */
 extern Callback g_BossModeRoutines[];
 /* D_800C1B88 */
-extern Callback g_BossEnemyScriptRoutines[];
+extern Callback g_BossEnemyScriptModeRoutines[];
 extern Callback D_800C1B94[];
 extern Callback D_800C1BC4[];
 

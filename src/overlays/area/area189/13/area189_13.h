@@ -30,7 +30,6 @@ extern s32 g_AreaGridActors[];
 extern u16 D_801492DC;
 
 /* The camera view rotation the refresh compares against. */
-extern SVECTOR  D_801492E0;
 /* The number of words in the cell packet list. */
 extern u8       g_AreaCellPacketCount;
 /* The eight facing rows of the band scan: origin, column and row steps. */

@@ -21,6 +21,7 @@ PlChar_ClaimLinkSlot = { addr = 0x801CF91C, type = "func", source = "When script
 PlChar_PollScriptRequest = { addr = 0x801CFA28, type = "func", source = "With option_flags set, requests the script of direction once Script_AnimStepOnce reports ready and clears the flags; otherwise, when ready and the actor slot in param.actor_slot is free, clears the marker at byte 0x2B and the panel mode byte." }
 PlChar_RunCharacterRouteMode = { addr = 0x801CFAFC, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunNinaRouteMode, PlChar_RunMomoRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801CFB40, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkProbeMode, PlChar_RunSpawnedActorTurnMode, PlChar_RunLinkSlotMode" }
+g_PlCharRyuRouteModeStepRoutines = { addr = 0x801CFB84, source = "table of PlChar_RunRyuRouteMode: the routine its step byte selects" }
 g_PlCharWalkProbeModeRoutines = { addr = 0x801CFB90, source = "table PlChar_RunWalkProbeMode dispatches by its mode, step or sub-step index" }
 g_PlCharNinaRouteModeRoutines = { addr = 0x801CFB9C, source = "table PlChar_RunNinaRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharSpawnedActorTurnModeRoutines = { addr = 0x801CFBA8, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }

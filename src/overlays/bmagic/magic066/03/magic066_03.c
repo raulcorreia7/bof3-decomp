@@ -69,7 +69,7 @@ MATCH void BMagic_TsunamiRings(void) {
 
 /* func_801EEF00 */
 MATCH void BMagic_TsunamiWaveRun(void) {
-    SYS_DISPATCH_BYTE(D_801F006C, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicTsunamiWaveRoutines, SELF(PartyMember)->header.step);
     if (BATTLE_ACTIVE_WORK->param.unk_0B != 0xFF) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TsunamiWaveDraw);
     }

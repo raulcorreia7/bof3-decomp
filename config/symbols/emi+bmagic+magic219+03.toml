@@ -6,7 +6,7 @@ Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the 
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates the effect velocity pairs the effect steps read; battle/03 owns the body." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body.", alias = true }
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-D_801EEC04 = { addr = 0x801EEC04, type = "Magic219StepRoutines", source = "Step handlers of magic219, run by header.mode (byte 0x01) from func_801EEC14." }
+g_BMagicMagmaBreathStepRoutines = { addr = 0x801EEC04, type = "Magic219StepRoutines", source = "table of BMagic_MagmaBreathTask: the routine its step byte selects" }
 BMagic_MagmaBreathTask = { addr = 0x801EEC14, type = "func", source = "MagmaBreath effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MagmaBreathSpawn = { addr = 0x801EEE50, type = "func", source = "MagmaBreath effect routine: spawn. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEFC4, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic219 (Magma Breath)." }

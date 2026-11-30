@@ -72,7 +72,7 @@ MATCH void func_800C1A90(void) {
 
 /* func_800C1B18 */
 MATCH void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptRoutines[(u8)mode]();
+    g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C1B50 */
