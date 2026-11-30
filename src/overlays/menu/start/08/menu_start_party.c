@@ -1,0 +1,828 @@
+/* The party and formation screens of the start menu. */
+#include "start_08.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+/* func_801D970C */
+MATCH void Menu_RunPartyScreen(void) {
+    SYS_DISPATCH_BYTE(g_MenuPartyStepRoutines, g_MenuStep.sub_step);
+}
+
+/* func_801D9748 */
+#ifdef NON_MATCHING
+NON_MATCHING void Menu_OpenPartyScreen(void) {
+    MenuPanelTask* record;
+    MenuPanelTask* panels;
+    u8             i;
+
+    record               = &g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION];
+    panels               = &g_UIPanelTasks[19];
+    record->panel        = 6;
+    record->mode         = MENU_START_MODE_MESSAGE;
+    record->state        = 2;
+    record->active       = 1;
+    record->pos.vx       = 0x14;
+    record->pos.vy       = -0x14;
+    record->u.message.id = 0;
+    for (i = 0; i < 2; i++) {
+        panels[i].panel  = 6;
+        panels[i].mode   = MENU_START_MODE_CURSOR_FRAME;
+        panels[i].active = 0;
+        panels[i].unk_0A = 0;
+    }
+    g_UIPanelTasks[18].panel                       = 6;
+    g_UIPanelTasks[18].mode                        = MENU_START_MODE_COMMANDS;
+    g_BattlePanelMode                              = 2;
+    D_801485B8                                     = 1;
+    g_BattleEquipSlot                              = 7;
+    g_UIPanelTasks[18].unk_0B                      = 0xFF;
+    g_UIPanelTasks[18].pos.vx                      = 0x70;
+    g_UIPanelTasks[18].pos.vy                      = -0x14;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR].panel  = 6;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR].mode   = MENU_START_MODE_CURSOR;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 0;
+    Menu_DrawClutStrip(g_WindowClut);
+    g_MenuPartyCommand = 0;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+    D_80148654       = 5;
+    g_MenuStep.state = 0;
+    g_MenuStep.sub_step += 1;
+}
+#else
+INCLUDE_ASM(Menu_OpenPartyScreen);
+#endif
+
+/* func_801D98BC */
+MATCH void Menu_ChoosePartyCommand(void) {
+    u16* pad;
+    s32  prev;
+    u8*  slot;
+    u8*  cursor;
+
+    Menu_DrawClutStrip(g_WindowClut);
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = g_MenuPartyCommand + 0x1F;
+    if (g_BattlePanelMode == 0) {
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 1;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx = g_UIPanelTasks[18].pos.vx + (g_MenuPartyCommand * 0x30);
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy = g_UIPanelTasks[18].pos.vy + 4;
+    } else {
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 0;
+    }
+    pad                       = &g_PadStates[0].pressed;
+    g_UIPanelTasks[18].unk_0B = 0xFF;
+    if (INPUT_REPEATED(*pad, (PADLright | PADLleft)) & (PADLright | PADLleft)) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+        g_MenuPartyCommand ^= 1;
+    }
+    if (*pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
+        if (g_MenuPartyCommand == 0) {
+            Menu_OpenFormation(*pad);
+        } else if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+            Menu_OpenPartyChange(*pad);
+        } else {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+            return;
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 0;
+        D_80148652                                     = 0;
+        D_80148654                                     = 5;
+        g_UIPanelTasks[18].unk_0B                      = g_MenuPartyCommand;
+        slot                                           = &D_80148651;
+        prev                                           = *slot;
+        *slot                                          = g_MenuPartyCommand + (prev + 1);
+        return;
+    }
+    if (*pad & g_InputMasks[MENU_INPUT_CANCEL]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].state = 1;
+        g_BattlePanelMode                                  = 1;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR].active     = 0;
+        g_UIPanelTasks[19].active                          = 0;
+        g_UIPanelTasks[20].active                          = 0;
+        D_80148652                                         = 0;
+        D_80148654                                         = 5;
+        cursor                                             = &D_80148651;
+        *cursor += 3;
+    }
+}
+
+/* func_801D9AF0 */
+MATCH void Menu_RunFormation(void) {
+    SYS_DISPATCH_BYTE(g_MenuFormationStepRoutines, g_MenuStep.state);
+}
+
+/* func_801D9B2C */
+MATCH void Menu_FormationStep0(void) {
+    u8* timer;
+    u8  i;
+
+    Menu_DrawClutStrip(g_WindowClut);
+    timer = &D_80148654;
+    if (TIMER_EXPIRED(*timer)) {
+        i = 0;
+        while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
+            /* FAKE: retail reads g_UIPanelTasks[0].unk_0B as u8[]. */
+            ((u8*)&g_UIPanelTasks[0].unk_0B)[((i + 4) * 9) << 2] = 1;
+            i++;
+        }
+        timer = &g_MenuStep.state;
+        (*timer)++;
+    }
+}
+
+/* Moves the formation cursor over the party slots and swaps the picked pair. */
+MATCH void Menu_UpdateFormation(void) {
+    MenuPanelTask* frame;
+    s32            index;
+    s8             dx;
+    s8             dy;
+    s8             old_column;
+    u8             old_row;
+    s8             i;
+    s32            input;
+    s32            message;
+    u16            y;
+    u16*           substate;
+    u8*            entry;
+
+    dx         = 0;
+    dy         = 0;
+    old_column = 0;
+    Menu_DrawClutStrip(g_WindowClut);
+    frame         = &g_CursorFramePanel;
+    frame->active = 0;
+    if (g_FormationPickColumn != 0x7F) {
+        s32 pick;
+        u16 y2;
+
+        frame                                                = &g_CursorFramePanel;
+        pick                                                 = g_FormationPickRow * 3 + g_FormationPickColumn;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].pos.vx = D_801EC4D0[pick].unk_00;
+        y2                                                   = D_801EC4D0[pick].unk_02;
+        frame->active                                        = 1;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].pos.vy = y2;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].unk_0A = D_801EC4D0[pick].unk_04 + 1;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].unk_0B = 0;
+    }
+    index                     = g_FormationCursorRow * 3 + g_FormationCursorColumn;
+    g_UIPanelTasks[20].pos.vx = D_801EC4D0[index].unk_00;
+    y                         = D_801EC4D0[index].unk_02;
+    frame++;
+    frame->active             = 1;
+    g_UIPanelTasks[20].pos.vy = y;
+    g_UIPanelTasks[20].unk_0A = D_801EC4D0[index].unk_04 + 1;
+    g_UIPanelTasks[20].unk_0B = 1;
+    for (i = 0; i < 6; i++) {
+        g_UIPanelTasks[MENU_PANEL_CARD_FIRST + i].unk_0C = 0;
+    }
+    g_UIPanelTasks[MENU_PANEL_CARD_FIRST - 1 + g_FormationRow * 2 + g_FormationColumn].unk_0C = g_FormationCursorColumn == 0 ? 1 << g_FormationCursorRow : 7;
+    if (g_FormationCursorColumn != 0) {
+        message = (s16)(g_FormationCursorRow << 1) + (s16)(g_FormationCursorColumn + 0x76);
+    } else {
+        message = 0x3B;
+    }
+    D_801484CC = message;
+    if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
+        D_801485DC = 0;
+        if (g_FormationCursorColumn != 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            g_FormationPickColumn = 0x7F;
+            g_FormationPickRow    = 0x7F;
+            g_FormationColumn     = g_FormationCursorColumn;
+            g_FormationRow        = g_FormationCursorRow;
+            D_801ED660            = g_FormationCursorColumn;
+            D_801ED664            = g_FormationCursorRow;
+        } else if (g_FormationPickColumn == 0x7F) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+            g_FormationPickColumn = g_FormationCursorColumn;
+            g_FormationPickRow    = g_FormationCursorRow;
+        } else {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            Menu_SwapBytes_801DAC08(&g_PartyBattleOrder[g_FormationCursorRow], &g_PartyBattleOrder[g_FormationPickRow]);
+            if (g_FormationCursorRow != g_FormationPickRow) {
+                D_801ED660 = g_FormationCursorRow;
+                D_801ED664 = g_FormationPickRow;
+            }
+            g_FormationPickColumn = 0x7F;
+            g_FormationPickRow    = 0x7F;
+        }
+    } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
+        MenuPanelTask* closed;
+
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        closed         = &g_CursorFramePanel;
+        closed->active = 0;
+        D_80148600     = 0;
+        if (g_FormationPickColumn != 0x7F) {
+            g_FormationPickColumn = 0x7F;
+            g_FormationPickRow    = 0x7F;
+        } else if (*(entry = &D_80148660) != 1) {
+            MenuPanelTask* cards;
+
+            D_80148654       = 0;
+            g_PartyFormation = (u8)g_FormationRow * 2 + (g_FormationColumn - 1);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+            /* The six party cards sit seven slots before the cursor frame. */
+            for (i = 0, cards = closed - 7; i < 6; i++) {
+                if (cards[i].active != 0 && cards[i].mode == 0xB) {
+                    cards[i].state = 1;
+                }
+            }
+            D_80148654 = 5;
+            D_80148652 += 1;
+        } else {
+            D_80148651 = 6;
+            D_80148652 = 0;
+            *entry     = 0;
+            substate   = &g_GameEntrySubstate;
+            *substate += 1;
+        }
+    }
+    input = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLup | PADLdown));
+    if (input & PADLup) {
+        dy = -1;
+    }
+    if (input & PADLdown) {
+        dy = 1;
+    }
+    old_row = g_FormationCursorRow;
+    do {
+        g_FormationCursorRow += dy;
+        if (g_FormationCursorRow < 0) {
+            g_FormationCursorRow = 2;
+        }
+        if (g_FormationCursorRow >= 3) {
+            g_FormationCursorRow = 0;
+        }
+    } while (g_FormationCells[g_FormationCursorRow][g_FormationCursorColumn] == 0);
+    if (g_FormationPickColumn != 0) {
+        input = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLright | PADLleft));
+        if (input & PADLleft) {
+            dx = -1;
+        }
+        if (input & PADLright) {
+            dx = 1;
+        }
+        old_column = g_FormationCursorColumn;
+        do {
+            g_FormationCursorColumn += dx;
+            if (g_FormationCursorColumn < 0) {
+                g_FormationCursorColumn = 2;
+            }
+            if (g_FormationCursorColumn >= 3) {
+                g_FormationCursorColumn = 0;
+            }
+        } while (g_FormationCells[g_FormationCursorRow][g_FormationCursorColumn] == 0);
+    }
+    if (old_column != g_FormationCursorColumn || (s8)old_row != g_FormationCursorRow) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+    }
+    g_PartyFormation = (u8)g_FormationColumn + (u8)g_FormationRow * 2 - 1;
+}
+
+/* func_801DA27C */
+MATCH void Menu_FormationStep2(void) {
+    u8* timer;
+    u8  i;
+
+    Menu_DrawClutStrip(g_WindowClut);
+    timer = &D_80148654;
+    if (TIMER_EXPIRED(*timer)) {
+        i = 0;
+        while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
+            /* FAKE: retail reads g_UIPanelTasks[0].unk_0B as u8[]. */
+            ((u8*)&g_UIPanelTasks[0].unk_0B)[((i + 4) * 9) << 2] = 0;
+            i++;
+        }
+        timer = &g_MenuStep.sub_step;
+        (*timer)--;
+    }
+}
+
+/* func_801DA320 */
+MATCH void Menu_RunPartyChange(void) {
+    SYS_DISPATCH_BYTE(D_801EC53C, g_MenuStep.state);
+}
+
+MATCH void func_801DA35C(void) {
+    u8             index;
+    u8*            panel_data;
+    u8             remaining;
+    MenuPanelTask* panel;
+    u8*            timer;
+    u8*            state_counter;
+
+    panel_data = &g_WindowClut;
+    Menu_DrawClutStrip(*panel_data);
+    timer     = &D_80148654;
+    remaining = *timer - 1;
+    *timer    = remaining;
+    if (remaining == 0) {
+        index = 0;
+        panel_data += 0x607;
+    loop_2:
+        if (index < Party_CountOrder(PARTY_ORDER_FIELD)) {
+            panel = (MenuPanelTask*)&g_UIPanelTasks[4].active + index;
+            if (g_Characters[g_CharSlot[*(panel_data + (panel->unk_0B * 3) + panel->unk_0A)]].party_flags & 0x2) {
+                panel->unk_0C = 1;
+            }
+            index += 1;
+            goto loop_2; /* retail back edge: a while form needs a second register (82.19%) */
+        }
+        /* FAKE: the counter copy keeps retail's base register; the direct store scores 94.29%. */
+        state_counter = &g_MenuStep.state;
+        *state_counter += 1;
+    }
+}
+
+/* func_801DA474 */
+MATCH void Menu_UpdatePartyChange(void) {
+    u8*            clut;
+    MenuPanelTask* frame;
+    u8*            side;
+    s8*            row;
+    s32            next;
+    s32            input;
+    u8             count;
+    u8             old_side;
+    u8             old_row;
+    u8             result;
+    u16            y;
+
+    clut = &g_WindowClut;
+    Menu_DrawClutStrip(*clut);
+    frame                                                = &g_CursorFramePanel;
+    frame->active                                        = 0;
+    frame[1].active                                      = 0;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].pos.vx = D_801EC548[D_80148659][D_80148658[0]].x;
+    y                                                    = D_801EC548[D_80148659][D_80148658[0]].y;
+    frame->active                                        = 1;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].pos.vy = y;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].unk_0A = D_801EC548[D_80148659][D_80148658[0]].value;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].unk_0B = 1;
+    if ((s8)D_8014865D != 0x7F) {
+        u16 y2;
+
+        g_UIPanelTasks[20].pos.vx = D_801EC548[(s8)D_8014865D][(s8)D_8014865A].x;
+        y2                        = D_801EC548[(s8)D_8014865D][(s8)D_8014865A].y;
+        g_UIPanelTasks[20].active = 1;
+        g_UIPanelTasks[20].pos.vy = y2;
+        g_UIPanelTasks[20].unk_0A = D_801EC548[(s8)D_8014865D][(s8)D_8014865A].value;
+        g_UIPanelTasks[20].unk_0B = 0;
+    }
+    if (D_801ED69C == GAME_NONE) {
+        D_801484CC = 0x60;
+    } else {
+        s32 offset;
+        u8* name;
+
+        offset = g_CharSlot[D_801ED69C] * 0xA4;
+        name   = clut + 0x15;
+        UI_MessageSetVariable(0, 5, name + offset);
+        D_801484CC = 0x61;
+    }
+    input    = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
+    count    = Party_CountOrder(PARTY_ORDER_FIELD);
+    side     = (u8*)D_80148658;
+    old_side = *side;
+    old_row  = D_80148659;
+    if ((input & (PADLright | PADLleft)) && g_UIPanelTasks[MENU_START_PANEL_COMMANDS].unk_0A != 0) {
+        *side = old_side ^ 1;
+    }
+    if (D_80148658[0] == 0) {
+        if (count - 1 < D_80148659) {
+            D_80148659 = count - 1;
+        }
+    } else if (g_UIPanelTasks[MENU_START_PANEL_COMMANDS].unk_0A - 1 < D_80148659) {
+        D_80148659 = g_UIPanelTasks[MENU_START_PANEL_COMMANDS].unk_0A - 1;
+    }
+    if (input & PADLup) {
+        row = &D_80148659;
+        *row -= 1;
+        if (*row < 0) {
+            *row = D_80148658[0] == 0 ? count - 1 : g_UIPanelTasks[MENU_START_PANEL_COMMANDS].unk_0A - 1;
+        }
+    } else if (input & PADLdown) {
+        s8* down = &D_80148659;
+
+        next = ++*down;
+        if ((D_80148658[0] == 0 && count - 1 < next) || (D_80148658[0] != 0 && g_UIPanelTasks[MENU_START_PANEL_COMMANDS].unk_0A - 1 < next)) {
+            D_80148659 = 0;
+        }
+    }
+    if (old_side != (u8)D_80148658[0] || old_row != (u8)D_80148659) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+    }
+    if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
+        s8* pick = (s8*)&D_8014865A;
+
+        if (*pick == 0x7F) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+            *pick      = D_80148658[0];
+            D_8014865D = D_80148659;
+            return;
+        }
+        result     = Menu_SwapPartyMembers();
+        D_801ED69C = result;
+        SND_SEPlay(result == GAME_NONE ? EMI_SE_ID(SND_BANK_COMMON, 3) : EMI_SE_ID(SND_BANK_COMMON, 7));
+        D_8014865A = 0x7F;
+        D_8014865D = 0x7F;
+        return;
+    }
+    if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
+        s8* pick;
+
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        pick = (s8*)&D_8014865A;
+        if (*pick != 0x7F) {
+            *pick      = 0x7F;
+            D_8014865D = 0x7F;
+            return;
+        }
+        D_80148654                = 5;
+        g_CursorFramePanel.active = 0;
+        g_UIPanelTasks[20].active = 0;
+        g_UIPanelTasks[12].state  = 1;
+        D_80148652 += 1;
+    }
+}
+
+MATCH void func_801DA8E0(void) {
+    u8* timer;
+    u8  i;
+
+    Menu_DrawClutStrip(g_WindowClut);
+    timer = &D_80148654;
+    if (TIMER_EXPIRED(*timer)) {
+        i = 0;
+        while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
+            g_UIPanelTasks[i + 4].unk_0C = 0;
+            i++;
+        }
+        timer = &g_MenuStep.sub_step;
+        *timer -= 2;
+    }
+}
+
+/* func_801DA984 */
+MATCH void Menu_ClosePartyScreen(void) {
+    u8* counter;
+    u8  count;
+    u8  value;
+    u8  i;
+
+    Menu_DrawClutStrip(g_WindowClut);
+    counter  = &D_80148654;
+    count    = *counter - 1;
+    *counter = count;
+    if (count == 0) {
+        func_801DB510();
+        i     = 0;
+        value = 4;
+        for (; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
+            g_UIPanelTasks[i + 4].state = value;
+        }
+        g_UIPanelTasks[7].state  = 2;
+        g_UIPanelTasks[8].state  = 2;
+        g_UIPanelTasks[9].state  = 2;
+        g_UIPanelTasks[10].state = 2;
+        D_80148654               = 5;
+        g_MenuStep.step          = 1;
+        g_MenuStep.sub_step      = 0;
+    }
+}
+
+/* func_801DAA68 */
+MATCH void Menu_OpenFormationScreen(void) {
+    u8*            record;
+    MenuPanelTask* panels;
+    MenuPanelTask* panel;
+    u8             i;
+
+    record = &g_UIPanelTasks[11].active;
+    panels = (MenuPanelTask*)(record + 0x120);
+    i      = 0;
+    record++;
+    record--;
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].panel        = 6;
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].mode         = MENU_START_MODE_MESSAGE;
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].state        = 2;
+    record[0]                                                 = 1;
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].pos.vx       = 20;
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].pos.vy       = 16;
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0;
+    while (i < 2) {
+        /* FAKE: retail adds the panel offset and `panels` in this operand order; plain forms swap it. */
+        panel = (MenuPanelTask*)(i * sizeof(MenuPanelTask) + (u32)panels);
+        i++;
+        panel->panel  = 6;
+        panel->mode   = MENU_START_MODE_CURSOR_FRAME;
+        panel->active = 0;
+        panel->unk_0A = 0;
+    }
+
+    i = 0;
+    while (i < (u8)Party_CountOrder(PARTY_ORDER_FIELD)) {
+        panel         = &g_UIPanelTasks[i + 4];
+        panel->unk_0A = i;
+        panel->panel  = 6;
+        panel->mode   = 0;
+        panel->state  = 0;
+        panel->active = 1;
+        panel->pos.vx = 17;
+        panel->pos.vy = i * 54 + 62;
+        panel->unk_0B = 1;
+        panel->unk_0C = 0;
+        i++;
+    }
+
+    Menu_DrawClutStrip(g_WindowClut);
+    Menu_OpenFormation();
+    g_MenuStep.sub_step = 2;
+    g_MenuStep.state    = 0;
+    D_80148654          = 5;
+}
+
+MATCH void func_801DABE0(void) {
+    Menu_DrawClutStrip(g_WindowClut);
+}
+
+MATCH void Menu_SwapBytes_801DAC08(u8* first, u8* second) {
+    Menu_SwapEntries(first, second);
+}
+
+/* func_801DAC1C */
+MATCH void Menu_OpenFormation(void) {
+    u8*            table;
+    MenuPanelTask* panel;
+    u8             count;
+    s32            has_member;
+    u8             row;
+    u8             col;
+    u8             panel_index;
+    u32            bit;
+    u32            limit;
+    u8             group_base;
+
+    count = Party_CountOrder(PARTY_ORDER_FIELD);
+    switch (count) {
+        case 1:
+            group_base = 0;
+            limit      = 1;
+            break;
+        case 2:
+            group_base = 1;
+            limit      = 3;
+            break;
+        case 3:
+        default:
+            group_base = 4;
+            limit      = 6;
+            break;
+    }
+    bit         = 1;
+    panel_index = 0;
+    for (row = 0; row < 3; row++) {
+        for (col = 0; col < 3; col++) {
+            has_member = row < count;
+            table      = g_FormationCells[row];
+            if (col == 0 && has_member) {
+                table[0] = 1;
+            } else {
+                table[col] = 0;
+            }
+            if (col != 0) {
+                if ((bit & g_PartyMenuFlags) != 0 && panel_index < limit) {
+                    table[col]           = 1;
+                    panel                = &g_UIPanelTasks[MENU_PANEL_CARD_FIRST] + panel_index;
+                    panel->panel         = 6;
+                    panel->mode          = 0xB;
+                    panel->state         = 2;
+                    panel->pos.vx        = (col - 1) * 0x4B + 0x140;
+                    panel->unk_0A        = group_base + panel_index;
+                    panel->active        = 1;
+                    panel->pos.vy        = row * 0x36 + 0x3E;
+                    panel->unk_0B        = panel_index;
+                    panel->unk_0C        = 0;
+                    panel->u.addr.unk_10 = 0xE00;
+                } else {
+                    table[col] = 0;
+                }
+                panel_index++;
+                bit *= 2;
+            }
+        }
+    }
+    g_FormationPickColumn   = 0x7F;
+    g_FormationPickRow      = 0x7F;
+    g_FormationCursorColumn = 0;
+    g_FormationCursorRow    = 0;
+    g_FormationColumn       = (g_PartyFormation & 1) + 1;
+    g_FormationRow          = (u8)g_PartyFormation >> 1;
+}
+
+/* Menu_OpenPartyChange: lists the joined characters outside the field party and opens the party change panel */
+MATCH void Menu_OpenPartyChange(u16 buttons) {
+    s32 count;
+    u8  n;
+    s32 i;
+    s32 j;
+
+    count                                            = Party_CountOrder(PARTY_ORDER_FIELD);
+    n                                                = count;
+    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].unk_0A = 0;
+    for (i = 0; i < CHAR_INDEX_COUNT; i++) {
+        if (g_Characters[i].party_flags & PARTY_FLAG_JOINED) {
+            for (j = 0; j < n; j++) {
+                if (g_Characters[i].character_id == g_PartyFieldOrder[j]) {
+                    break;
+                }
+            }
+            if (j == n) {
+                D_801ED690[g_UIPanelTasks[MENU_START_PANEL_COMMANDS].unk_0A++] = g_Characters[i].character_id;
+            }
+        }
+    }
+
+    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 1;
+    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].panel  = 6;
+    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].mode   = 0x13;
+    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].state  = 2;
+    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx = SCREEN_WIDTH;
+    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vy = 0x3B;
+    D_80148500                                       = D_801ED690;
+
+    for (i = 0; i < n; i++) {
+        D_801ED694[i][0] = 1;
+    }
+    for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+        D_801ED694[i][0] = 0;
+    }
+
+    for (i = 0; i < g_UIPanelTasks[MENU_START_PANEL_COMMANDS].unk_0A; i++) {
+        D_801ED695[i][0] = 1;
+    }
+    /* Retail tests the same count again, which the loop above has already reached. */
+    for (; i < g_UIPanelTasks[MENU_START_PANEL_COMMANDS].unk_0A; i++) {
+        D_801ED695[i][0] = 0;
+    }
+
+    D_8014865A    = 0x7F;
+    D_8014865D    = 0x7F;
+    D_80148658[0] = 0;
+    D_80148659    = 0;
+    D_801ED69C    = 0xFF;
+}
+
+/* func_801DB04C */
+MATCH u8 Menu_SwapPartyMembers(void) {
+    u8  i;
+    u8  tmp;
+    u8  member;
+    u8  reserve;
+    u8  row;
+    s32 from;
+    s32 to;
+
+    if (D_80148658[0] == D_80148658[2]) {
+        if (D_80148658[0] == 0) {
+            tmp                                      = g_UIPanelTasks[D_80148658[1] + 4].unk_0C;
+            g_UIPanelTasks[D_80148658[1] + 4].unk_0C = g_UIPanelTasks[D_80148658[5] + 4].unk_0C;
+            g_UIPanelTasks[D_80148658[5] + 4].unk_0C = tmp;
+            Menu_SwapBytes_801DAC08(&g_PartyFieldOrder[D_80148658[1]], &g_PartyFieldOrder[D_80148658[5]]);
+            for (i = 0; i < 4; i++) {
+                tmp                                   = s_SkillOrderCursors[D_80148658[1]][i];
+                s_SkillOrderCursors[D_80148658[1]][i] = s_SkillOrderCursors[D_80148658[5]][i];
+                s_SkillOrderCursors[D_80148658[5]][i] = tmp;
+            }
+            for (i = 0; i < 6; i++) {
+                tmp                                  = s_SkillOrderTypes[D_80148658[1]][i];
+                s_SkillOrderTypes[D_80148658[1]][i]  = s_SkillOrderTypes[D_80148658[5]][i];
+                s_SkillOrderTypes[D_80148658[5]][i]  = tmp;
+                tmp                                  = s_SkillOrderGroups[D_80148658[1]][i];
+                s_SkillOrderGroups[D_80148658[1]][i] = s_SkillOrderGroups[D_80148658[5]][i];
+                s_SkillOrderGroups[D_80148658[5]][i] = tmp;
+            }
+        } else {
+            Menu_SwapBytes_801DAC08(&D_801ED690[D_80148658[1]], &D_801ED690[D_80148658[5]]);
+        }
+        return 0xFF;
+    }
+    if (D_80148658[0] == 0) {
+        row     = D_80148658[1];
+        member  = g_PartyFieldOrder[D_80148658[1]];
+        reserve = D_801ED690[D_80148658[5]];
+    } else {
+        row     = D_80148658[5];
+        member  = g_PartyFieldOrder[D_80148658[5]];
+        reserve = D_801ED690[D_80148658[1]];
+    }
+    if (g_Characters[g_CharSlot[member]].party_flags & 0x2) {
+        return member;
+    }
+    if (g_Characters[g_CharSlot[reserve]].party_flags & 0x2) {
+        return reserve;
+    }
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+    for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
+        if (g_PartyFieldOrder[i] == member) {
+            g_PartyFieldOrder[i] = reserve;
+        }
+        if (g_PartyBattleOrder[i] == member) {
+            g_PartyBattleOrder[i] = reserve;
+        }
+    }
+    /* FAKE: retail reads g_UIPanelTasks[MENU_START_PANEL_COMMANDS].unk_0A as u8[]. */
+    for (i = 0; i < ((u8*)&g_UIPanelTasks[12].unk_0A)[0]; i++) {
+        if (D_801ED690[i] == reserve) {
+            D_801ED690[i] = member;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        s_SkillOrderCursors[row][i] = 0;
+    }
+    for (i = 0; i < 6; i++) {
+        s_SkillOrderTypes[row][i]  = 0;
+        s_SkillOrderGroups[row][i] = 0;
+    }
+    return 0xFF;
+}
+
+MATCH void func_801DB510(void) {
+    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 0;
+    D_80148504.active                                = 0;
+    g_UIPanelTasks[14].active                        = 0;
+    D_8014854C                                       = 0;
+    g_UIPanelTasks[16].active                        = 0;
+    g_UIPanelTasks[17].active                        = 0;
+    D_801485B8                                       = 0;
+}
+
+/* func_801DB550 */
+MATCH void Menu_StartStep8(void) {
+    SYS_DISPATCH_BYTE(D_801EC578, g_MenuStep.sub_step);
+}
+
+MATCH void func_801DB58C(void) {
+}
+
+MATCH void func_801DB594(void) {
+}
+
+MATCH void func_801DB59C(void) {
+}
+
+MATCH void func_801DB5A4(void) {
+}
+
+/* func_801DB5AC */
+MATCH void Menu_StartStep7(void) {
+    SYS_DISPATCH_BYTE(D_801EC58C, g_MenuStep.sub_step);
+}
+
+MATCH void func_801DB5E8(void) {
+    u8 state;
+    u8 pending;
+
+    Menu_DrawClutStrip(g_WindowClut);
+    state      = D_80148651;
+    pending    = D_80148655;
+    D_80148654 = 5;
+    D_80148652 = 0;
+    D_80148653 = 2;
+    D_80148655 = 0;
+    D_80148651 = state + 1;
+    D_801ED6A0 = pending;
+}
+
+MATCH void func_801DB65C(void) {
+    func_801E1680();
+}
+
+MATCH void func_801DB67C(void) {
+    u8  i;
+    u8  value;
+    s16 offset;
+
+    Menu_DrawClutStrip(g_WindowClut);
+    i      = 0;
+    value  = 4;
+    offset = -0x96;
+    for (; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
+        g_UIPanelTasks[i + 4].state  = value;
+        g_UIPanelTasks[i + 4].pos.vx = offset;
+    }
+    g_UIPanelTasks[7].state  = 2;
+    g_UIPanelTasks[8].state  = 2;
+    g_UIPanelTasks[9].state  = 2;
+    g_UIPanelTasks[10].state = 2;
+    D_80148654               = 0;
+    g_MenuStep.step          = 1;
+    g_MenuStep.sub_step      = 0;
+    g_MenuStep.state         = 0;
+    D_80148655               = D_801ED6A0;
+}
