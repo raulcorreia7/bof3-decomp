@@ -6,7 +6,7 @@
 /* func_801AAB00 */
 /* Runs one appearance opcode. */
 #ifdef NON_MATCHING
-NON_MATCHING u8 Script_OpsRunAppearance(void* sub, s32 target, u8 value) {
+NON_MATCHING u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream target, u8 value) {
     u8* code;
     u8* cmd;
     u8  slot;

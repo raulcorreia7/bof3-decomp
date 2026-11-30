@@ -290,7 +290,7 @@ MATCH void Area_ColonyDropStart(void) {
     SELF(Actor)->unk_04           = 1;
     Script_Select(0x3B);
     g_ScriptState->flags |= 0x40;
-    g_ScriptState->unk_01 = (g_GameState - g_Game.members) * 20;
+    g_ScriptState->wait_timer = (g_GameState - g_Game.members) * 20;
     g_ScriptState->cursor -= 2;
 }
 
@@ -307,7 +307,7 @@ MATCH void Area_ColonyDropFall(void) {
         SELF(Actor)->gravity          = 0;
         SELF(Actor)->unk_04           = 2;
         Script_Select(0x39U);
-        g_ScriptState->unk_01 = 4;
+        g_ScriptState->wait_timer = 4;
         return;
     }
     g_ScriptState->cursor -= 2;

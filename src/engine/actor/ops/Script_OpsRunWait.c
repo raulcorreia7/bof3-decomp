@@ -2,7 +2,7 @@
 
 /* func_801AA470 */
 /* Runs one wait or camera opcode. */
-MATCH u8 Script_OpsRunWait(ScriptState* state, u8* base, u8 value) {
+MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
     u8*       cmd;
     u8        frames;
     u16       pc;
@@ -71,7 +71,7 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, u8* base, u8 value) {
             g_ActorTurnRamps[(s8)g_ScratchPad.cells.bytes[1]].flags ^= 1;
             break;
         case ACTOR_SCRIPT_WAIT_SET_UNK_06:
-            state->pad_06 = (base + state->cursor)[1];
+            state->callback_index = (base + state->cursor)[1];
             state->cursor += 1;
             break;
         case ACTOR_SCRIPT_WAIT_UNLOCK_SCROLL:

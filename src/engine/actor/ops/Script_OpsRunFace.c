@@ -2,14 +2,14 @@
 
 /* func_801ABA24 */
 /* Runs one facing-script opcode. */
-MATCH u8 Script_OpsRunFace(void* sub, s32 target, u8 value) {
+MATCH u8 Script_OpsRunFace(ScriptState* sub, ScriptStream target, u8 value) {
     u8  action;
     u8  result;
     u32 mode;
     /* FAKE: work pointer pinned to a0, the retail home. */
     FAKE_REG(Actor*, work, "a0");
 
-    action = ((u8*)target)[FIELD(u16, sub, 0xAu)];
+    action = target[sub->cursor];
     switch (action) {
         case ACTOR_SCRIPT_FACE_SELECT_BASE_14:
             result = (SELF(Actor)->direction & 0x7) + 0x14;
@@ -42,7 +42,7 @@ MATCH u8 Script_OpsRunFace(void* sub, s32 target, u8 value) {
             result = SELF(Actor)->direction & 0x7;
             break;
     }
-    FIELD(u8, sub, 0x0u) |= 0x40;
+    sub->flags |= 0x40;
     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;
     Script_Select(result);
     return SELF(Actor)->direction;
