@@ -214,6 +214,33 @@ unit:
   `func_801B6470` with arguments);
 - the functions of a second `.text` segment whose `check-matches` rows disappear in a unit
   (`Camera_SetEncounter` and its four `func_801C7...` neighbours).
+- `Item_GetRecord`, `Item_GetEquipability`, `Item_GetFlags`, `Item_GetDescription` and `Item_CanEquip`:
+  a 4-byte zero fill separates each one's `.rodata` table from the next (`D_80149F3C`, `D_80149F54`,
+  `D_80149F6C`, `D_80149F84`), the 8-byte object start, so each is its own object; one unit packs
+  the tables without the fills and the image no longer matches;
+- `func_800ADD44` in `battle/15` (address `0x800ADD44` is inside the image, which loads at
+  `0x80096800`): it defines `FAKE_DECL_SELF_VOLATILE`, which is per unit;
+- `sound` and `emi`: each is already one unit whose body includes functions of other modules
+  (`Actor_PlayCueByDistance`, `CD_OnSync`), so a fold puts functions with another module's tag in the
+  module's folder and the `check-names` folder tag rejects it.
+
+## Splitting a unit
+
+A unit splits where the retail layout shows an object boundary, never where the names differ:
+
+- Its functions are contiguous in address order and no other unit interleaves with them. A proposal
+  whose groups alternate by address stays one unit.
+- The boundary lies after the last user of one object's `.rodata` table and before the first user of
+  the next; with no table in between it goes before the first function of the next repeated block,
+  or where the callers change owner.
+- A jump-table `.rodata` row takes the name of the unit whose function uses it; a `.data` row follows
+  the unit that reads it, and a table of the other half is its own row (`menu_load_game_data`).
+- A body header (`SAVE_DrawSlots.h`) keeps its include position, so it sits in the unit that
+  holds the functions around it.
+- A `bin` row that holds several tables is one row per table, cut at each data symbol at a 4-byte
+  address; a row with only an address name takes `<archive>_<slot>_data[_n]`, never an address.
+- The unit file includes only the headers its functions need, and a `c` row sits at the first
+  function's offset.
 
 An `#undef` of a header macro at the end of a function file is dropped when the file joins a unit,
 and a relative include of a moved file is rewritten from `src/`.
