@@ -250,43 +250,43 @@ MATCH void func_801D1C90(void) {
         }
         i++;
     } while (i < 3);
-    g_UIPanelTasks[0].v.equip.slot     = 0;
-    g_UIPanelTasks[0].v.equip.cursor   = 0;
-    g_UIPanelTasks[0].v.equip.first    = 0;
-    g_UIPanelTasks[0].v.equip.category = 0;
-    g_UIPanelTasks[0].flags            = 0;
-    g_UIPanelTasks[0].u.addr.unk_10    = 0;
-    g_UIPanelTasks[0].item_table       = (s32)D_801D8EE0;
-    g_UIPanelTasks[1].panel            = 2;
-    g_UIPanelTasks[1].mode             = 3;
-    g_UIPanelTasks[1].state            = 2;
-    g_UIPanelTasks[1].active           = 1;
-    g_UIPanelTasks[1].pos.vx           = -0xAA;
-    g_UIPanelTasks[1].pos.vy           = 0x3E;
-    g_UIPanelTasks[1].v.addr.unk_0A    = 0;
-    g_UIPanelTasks[1].v.addr.unk_0C    = 7;
-    g_UIPanelTasks[1].v.addr.unk_0B    = 0xFF;
-    g_UIPanelTasks[1].flags            = 1;
-    g_UIPanelTasks[1].item_table       = (s32)D_801D8EE0;
-    g_UIPanelTasks[2].panel            = 2;
-    g_UIPanelTasks[2].mode             = 4;
-    g_UIPanelTasks[2].state            = 2;
-    g_UIPanelTasks[2].active           = 1;
-    g_UIPanelTasks[2].pos.vx           = 0x14;
-    g_UIPanelTasks[2].pos.vy           = -0x14;
-    g_UIPanelTasks[2].u.addr.unk_10    = 0;
-    g_UIPanelTasks[2].u.addr.unk_12    = 0x118;
-    g_UIPanelTasks[3].panel            = 2;
-    g_UIPanelTasks[3].mode             = 4;
-    g_UIPanelTasks[3].state            = 3;
-    g_UIPanelTasks[3].active           = 1;
-    g_UIPanelTasks[3].pos.vx           = 0xA4;
-    g_UIPanelTasks[3].pos.vy           = -0x14;
-    g_UIPanelTasks[3].u.addr.unk_10    = 0;
-    g_UIPanelTasks[3].u.addr.unk_12    = 0x80;
-    g_UIPanelTasks[4].panel            = 2;
-    g_UIPanelTasks[4].mode             = 1;
-    g_UIPanelTasks[4].active           = 0;
+    g_UIPanelTasks[0].v.equip.slot         = 0;
+    g_UIPanelTasks[0].v.equip.cursor       = 0;
+    g_UIPanelTasks[0].v.equip.first        = 0;
+    g_UIPanelTasks[0].v.equip.category     = 0;
+    g_UIPanelTasks[0].flags                = 0;
+    g_UIPanelTasks[0].u.addr.unk_10        = 0;
+    g_UIPanelTasks[0].item_table           = (s32)D_801D8EE0;
+    g_UIPanelTasks[1].panel                = 2;
+    g_UIPanelTasks[1].mode                 = 3;
+    g_UIPanelTasks[1].state                = 2;
+    g_UIPanelTasks[1].active               = 1;
+    g_UIPanelTasks[1].pos.vx               = -0xAA;
+    g_UIPanelTasks[1].pos.vy               = 0x3E;
+    g_UIPanelTasks[1].v.selection.cursor   = 0;
+    g_UIPanelTasks[1].v.addr.unk_0C        = 7;
+    g_UIPanelTasks[1].v.selection.selected = 0xFF;
+    g_UIPanelTasks[1].flags                = 1;
+    g_UIPanelTasks[1].item_table           = (s32)D_801D8EE0;
+    g_UIPanelTasks[2].panel                = 2;
+    g_UIPanelTasks[2].mode                 = 4;
+    g_UIPanelTasks[2].state                = 2;
+    g_UIPanelTasks[2].active               = 1;
+    g_UIPanelTasks[2].pos.vx               = 0x14;
+    g_UIPanelTasks[2].pos.vy               = -0x14;
+    g_UIPanelTasks[2].u.addr.unk_10        = 0;
+    g_UIPanelTasks[2].u.addr.unk_12        = 0x118;
+    g_UIPanelTasks[3].panel                = 2;
+    g_UIPanelTasks[3].mode                 = 4;
+    g_UIPanelTasks[3].state                = 3;
+    g_UIPanelTasks[3].active               = 1;
+    g_UIPanelTasks[3].pos.vx               = 0xA4;
+    g_UIPanelTasks[3].pos.vy               = -0x14;
+    g_UIPanelTasks[3].u.addr.unk_10        = 0;
+    g_UIPanelTasks[3].u.addr.unk_12        = 0x80;
+    g_UIPanelTasks[4].panel                = 2;
+    g_UIPanelTasks[4].mode                 = 1;
+    g_UIPanelTasks[4].active               = 0;
 }
 
 /* Applies the equipment menu's trial set to the record it edits. */
@@ -327,14 +327,14 @@ MATCH void func_801D1FA0(void) {
     } else {
         D_80148511 = 1;
     }
-    D_801D8ED4.equipped_items[0]                               = g_Characters[7].equip.weapon;
-    D_801D8ED4.equipped_items[1]                               = g_Characters[7].equip.shield;
-    D_801D8ED4.equipped_items[2]                               = g_Characters[7].equip.helmet;
-    D_801D8ED4.equipped_items[3]                               = g_Characters[7].equip.armor;
-    D_801D8ED4.equipped_items[4]                               = g_Characters[7].equip.accessories[0];
+    D_801D8ED4.equipped_items[0]                                    = g_Characters[7].equip.weapon;
+    D_801D8ED4.equipped_items[1]                                    = g_Characters[7].equip.shield;
+    D_801D8ED4.equipped_items[2]                                    = g_Characters[7].equip.helmet;
+    D_801D8ED4.equipped_items[3]                                    = g_Characters[7].equip.armor;
+    D_801D8ED4.equipped_items[4]                                    = g_Characters[7].equip.accessories[0];
     /* @bug The trial set stores both accessories to the first accessory slot, so the second keeps its old value. */
-    D_801D8ED4.equipped_items[4]                               = g_Characters[7].equip.accessories[1];
-    D_801D8ED4.equipped_items[g_UIPanelTasks[1].v.addr.unk_0A] = slot;
+    D_801D8ED4.equipped_items[4]                                    = g_Characters[7].equip.accessories[1];
+    D_801D8ED4.equipped_items[g_UIPanelTasks[1].v.selection.cursor] = slot;
 }
 
 /* func_801D2070 */
