@@ -3,7 +3,7 @@
 
 /* func_800C184C */
 MATCH void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(D_800C2CAC, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 MATCH void func_800C1890(void) {
@@ -31,7 +31,7 @@ MATCH void Boss_EndEntrance(void) {
 
 /* func_800C197C */
 MATCH void Boss_EnemyScriptMode(s32 mode) {
-    D_800C2CDC[(u8)mode]();
+    g_BossEnemyScriptRoutines[(u8)mode]();
 }
 
 MATCH void func_800C19B4(void) {

@@ -9,8 +9,10 @@ extern u8       D_800C1D78[];
 extern u8       D_800C1D84[];
 extern u16      D_800C1D90[];
 extern u16      D_800C1D98[];
-extern Callback D_800C1DA0[];
-extern Callback D_800C1DD0[];
+/* D_800C1DA0 */
+extern Callback g_BossModeRoutines[];
+/* D_800C1DD0 */
+extern Callback g_BossEnemyScriptRoutines[];
 extern Callback D_800C1DDC[];
 extern Callback D_800C1E0C[];
 /* The text buffer SYS_CopyString fills with an ability name. */

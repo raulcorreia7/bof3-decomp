@@ -28,6 +28,6 @@ segments:
       - [0x4D8, bin, g_BossModeRoutines]
       - [0x508, bin, g_BossStepRoutines]
       - [0x520, bin, g_BossEnemyScriptRoutines]
-      - [0x52C, bin, D_800C1D2C]
-      - [0x55C, bin, D_800C1D5C]
+      - [0x52C, bin, g_BossModeEnemy2Routines]
+      - [0x55C, bin, g_BossEnemyScriptEnemy2Routines]
   - [0x568]

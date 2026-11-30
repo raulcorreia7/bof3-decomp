@@ -136,7 +136,7 @@ MATCH void BMagic_DispatchEffectModeAt1(void) {
 
 /* func_801EF578 */
 MATCH void BMagic_BonebreakMoteRun(void) {
-    SYS_DISPATCH_BYTE(D_801EFE08, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicBonebreakMoteRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         BMagic_BonebreakMoteDrawFan();

@@ -10,7 +10,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CE610 */
 MATCH void PlChar_RunPersonalActionMode(void) {
-    SYS_DISPATCH_TASK(D_801CF5F8, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPersonalActionModeRoutines, 2, g_Self);
 }
 
 /* func_801CE654 */

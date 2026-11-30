@@ -12,7 +12,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CF12C */
 MATCH void PlChar_RunGarrRouteMode(void) {
-    SYS_DISPATCH_TASK(D_801CFFC0, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharGarrRouteModeRoutines, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

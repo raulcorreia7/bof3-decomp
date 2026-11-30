@@ -17,7 +17,8 @@ extern u16         D_800C2618[];
 extern Callback    D_800C2620[];
 extern Callback    D_800C2650[];
 extern Callback    D_800C265C[];
-extern Callback    D_800C268C[];
+/* D_800C268C */
+extern Callback    g_BossEnemyScriptRoutines[];
 extern Callback    D_800C2698[];
 extern Callback    D_800C26C8[];
 extern Callback    D_800C26D4[];

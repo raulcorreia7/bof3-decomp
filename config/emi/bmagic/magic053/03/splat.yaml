@@ -20,7 +20,7 @@ segments:
     subsegments:
       - [0x1948, bin, D_801F0548]
       - [0x1950, bin, g_BMagicEffectModeRoutines]
-      - [0x1954, bin, D_801F0554]
+      - [0x1954, bin, g_BMagicLavaburstChildRoutines]
       - [0x1968, bin, D_801F0568]
       - [0x196C, bin, D_801F056C]
       - [0x1978, bin, D_801F0578]

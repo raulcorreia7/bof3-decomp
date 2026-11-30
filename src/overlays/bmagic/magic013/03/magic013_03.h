@@ -9,7 +9,8 @@ extern s32 D_1F800004;
 
 extern StepRoutines4 D_801EEC04;
 
-extern Callback     D_801F03C0[];
+/* D_801F03C0 */
+extern Callback     g_BMagicSnapWaveRoutines[];
 extern u8           D_801F03D4[];
 extern Callback     D_801F03DC[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

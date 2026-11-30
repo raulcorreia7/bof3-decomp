@@ -25,5 +25,9 @@ Boss_RunBattleEvent = { addr = 0x800C1E88, type = "func", source = "Handles the 
 Boss_ChooseBattleEnding = { addr = 0x800C1FF8, type = "func", source = "Chooses how the boss battle of boss001 ends (g_BattleChooseEndingHook). On defeat sets g_ScenarioState.state_04 to 6 and step_05 to 0x32; otherwise advances g_ScenarioState.step_05. Then runs Battle_EndToArea." }
 Boss_EndBattle = { addr = 0x800C2060, type = "func", source = "Ends the boss battle of boss001 (g_BattleEndHook): for each of battle slots 6 and 7 runs Battle_ShowActorEntry and Battle_CopyActorEntry on the matching enemy battler, takes the actor func_800AC754 returns, finds scene record 0x5F, clears work bytes 0x2A and 0x48, selects script 1 for slot 6 and script 0 for slot 7, and copies the halfwords at bytes 0x58 and 0x5A of that enemy battler into it." }
 g_BossModeRoutines = { addr = 0x800C21BC, source = "table of Boss_RunMode" }
+g_BossStepRoutines = { addr = 0x800C21EC, source = "table Boss_RunStep dispatches by its mode, step or sub-step index" }
+g_BossStep2Routines = { addr = 0x800C224C, source = "table Boss_RunStep2 dispatches by its mode, step or sub-step index" }
+g_BossStep3Routines = { addr = 0x800C2264, source = "table Boss_RunStep3 dispatches by its mode, step or sub-step index" }
+g_BossEnemyScriptRoutines = { addr = 0x800C2270, source = "table Boss_EnemyScriptMode dispatches by its mode, step or sub-step index" }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script.", alias = true }
 Battle_RequestEnemyScript = { addr = 0x801E2314, type = "func", source = "Requests the script at index script_index of the current enemy (g_BattleCurrentEnemy) for the task actor, by its facing; bit 0x80 of the script byte sets the actor flag unk_2A.", alias = true }

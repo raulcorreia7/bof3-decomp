@@ -16,7 +16,7 @@ MATCH void PlChar_RunRyuRouteMode(void) {
 
 /* func_801CE72C */
 MATCH void PlChar_RunWalkProbeMode(void) {
-    SYS_DISPATCH_TASK(D_801CFFB4, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharWalkProbeModeRoutines, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/func_801CE770.h"

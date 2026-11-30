@@ -9,7 +9,8 @@
 extern s16 g_ScratchPadHalves;
 extern s16 D_1F800004;
 
-extern Callback     D_801EFE08[];
+/* D_801EFE08 */
+extern Callback     g_BMagicBonebreakMoteRoutines[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801EFE14[];
 #define BMAGIC_EFFECT_SLOTS D_801EFE14

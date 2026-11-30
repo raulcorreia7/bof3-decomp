@@ -17,11 +17,16 @@
 
 /* The field work row this overlay moves, at scratchpad 0x1F800044. */
 extern Callback D_801CFD80[];
-extern Callback D_801CFD8C[];
-extern Callback D_801CFD98[];
-extern Callback D_801CFDA4[];
-extern Callback D_801CFDAC[];
-extern Callback D_801CFDB8[];
+/* D_801CFD8C */
+extern Callback g_PlCharWalkProbeModeRoutines[];
+/* D_801CFD98 */
+extern Callback g_PlCharNinaRouteModeRoutines[];
+/* D_801CFDA4 */
+extern Callback g_PlCharSpawnedActorTurnModeRoutines[];
+/* D_801CFDAC */
+extern Callback g_PlCharGarrRouteModeRoutines[];
+/* D_801CFDB8 */
+extern Callback g_PlCharGarrFieldTaskModeRoutines[];
 /* D_801CFDC0 */
 extern Callback g_PlCharRouteModeRoutines[];
 /* D_801CFDCC */

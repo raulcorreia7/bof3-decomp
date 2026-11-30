@@ -795,9 +795,12 @@ void  func_801D5634(s32 arg0, s16 arg1, s16 arg2, s32 arg3, u8 arg4, void* arg5)
 void  func_801D7AD0(MenuPanelTask* task);
 void  func_801D9B14(void);
 void  func_801DE1C0(void);
-void  func_801E0BD0(void);
-void  func_801E0C20(void);
-void  func_801E0C40(void);
+/* func_801E0BD0 */
+void  Fishing_RunFrame(void);
+/* func_801E0C20 */
+void  Fishing_RunShopStep(void);
+/* func_801E0C40 */
+void  Fishing_RunSceneFrame(void);
 void  func_801E3E88(void);
 s32   func_801F2C04(void);
 void  func_801F2C18(void);

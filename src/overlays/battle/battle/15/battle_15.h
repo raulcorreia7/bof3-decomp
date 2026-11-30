@@ -1381,8 +1381,8 @@ static inline void BattleRunHandlerQuad(s32 offset) {
 /* Seed the panel task after the queued slot grid is filled. */
 static inline void Battle_SeedQueuedSlotPanel(u8 unk14, u8 unk08) {
     g_UIPanelCurrent->u.addr.unk_14 = unk14;
-    g_UIPanelCurrent->unk_08        = unk08;
-    g_UIPanelCurrent->unk_09        = 0x11;
+    g_UIPanelCurrent->v.gauge.w     = unk08;
+    g_UIPanelCurrent->v.gauge.h     = 0x11;
     g_UIPanelCurrent->state         = (u8)(g_UIPanelCurrent->state + 1);
 }
 

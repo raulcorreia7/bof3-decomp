@@ -26,7 +26,7 @@ segments:
       - [0x7BC, bin, g_BossModeRoutines]
       - [0x7EC, bin, g_BossStepRoutines]
       - [0x7F4, bin, g_BossEnemyScriptRoutines]
-      - [0x800, bin, D_800C2000]
+      - [0x800, bin, g_BossModeEnemy2Routines]
       - [0x830, bin, D_800C2030]
       - [0x848, bin, D_800C2048]
       - [0x854, bin, D_800C2054]

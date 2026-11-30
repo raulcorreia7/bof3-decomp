@@ -47,7 +47,7 @@ MATCH void func_800C1A08(void) {
 
 /* func_800C1A10 */
 MATCH void Boss_RunStep2(void) {
-    SYS_DISPATCH_TASK(D_800C2190, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossStep2Routines, 2, g_Self);
 }
 
 MATCH void func_800C1A54(void) {
@@ -99,7 +99,7 @@ MATCH void Boss_EndBattle(void) {
 
 /* func_800C1BEC */
 MATCH void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(D_800C21A4, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeEnemy2Routines, 1, g_Self);
 }
 
 MATCH void func_800C1C30(void) {

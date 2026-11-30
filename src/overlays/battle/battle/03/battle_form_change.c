@@ -114,8 +114,8 @@ MATCH void Battle_RebuildFormBattler(void) {
                 g_Battle.living_party_count++;
             }
         }
-        g_UIPanelTasks[1].unk_0A = g_Battle.party_count;
-        g_UIPanelTasks[1].pos.vx = s_BattleBattlerStepIds[g_Battle.party_count + 0x2B];
+        g_UIPanelTasks[1].v.addr.unk_0A = g_Battle.party_count;
+        g_UIPanelTasks[1].pos.vx        = s_BattleBattlerStepIds[g_Battle.party_count + 0x2B];
         for (i = 1; i < g_Battle.party_count; i++) {
             g_BattleEffects[(u8)Battle_AllocEffect(0, 0x11)].target.party = &g_Game.members[i];
         }
@@ -161,10 +161,10 @@ MATCH void Battle_RebuildFormBattler(void) {
         Battle_RebuildPartyStats();
     }
     Battle_RescaleStats(SELF(PartyMember)->slot);
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.hp = g_Game.members[SELF(PartyMember)->slot].chr.hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.ap = g_Game.members[SELF(PartyMember)->slot].chr.ap;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].unk_0B      = g_Game.members[SELF(PartyMember)->slot].chr.hp * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].unk_0C      = g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.hp    = g_Game.members[SELF(PartyMember)->slot].chr.hp;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.ap    = g_Game.members[SELF(PartyMember)->slot].chr.ap;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.hp_bar = g_Game.members[SELF(PartyMember)->slot].chr.hp * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.ap_bar = g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
     Script_Select(SELF(PartyMember)->facing + 4);
     GFX_PaletteLoad((u8*)(BATTLE_ACTION_BLOCK_TABLE + (SELF(PartyMember)->slot << 6)), 0);
     Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
@@ -246,10 +246,10 @@ MATCH void Battle_StartFormRestore(void) {
         Battle_RebuildPartyStats();
     }
     Battle_RescaleStats(SELF(PartyMember)->slot);
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.hp = g_Game.members[SELF(PartyMember)->slot].chr.hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.ap = g_Game.members[SELF(PartyMember)->slot].chr.ap;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].unk_0B      = g_Game.members[SELF(PartyMember)->slot].chr.hp * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].unk_0C      = g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.hp    = g_Game.members[SELF(PartyMember)->slot].chr.hp;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.ap    = g_Game.members[SELF(PartyMember)->slot].chr.ap;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.hp_bar = g_Game.members[SELF(PartyMember)->slot].chr.hp * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.ap_bar = g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
     Script_Select(SELF(PartyMember)->facing + 4);
     GFX_PaletteLoad((u8*)(BATTLE_ACTION_BLOCK_TABLE + (SELF(PartyMember)->slot << 6)), 0);
     Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);

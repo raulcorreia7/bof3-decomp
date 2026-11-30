@@ -72,7 +72,7 @@ MATCH void BMagic_SnapBuff(void) {
 
 /* func_801EF014 */
 MATCH void BMagic_SnapWaveRun(void) {
-    SYS_DISPATCH_BYTE(D_801F03C0, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSnapWaveRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EF4F0();
         BMagic_SnapWaveDrawRingA();

@@ -26,4 +26,4 @@ BMagic_SilenceRiseStart = { addr = 0x801EFE04, type = "func", source = "Silence 
 BMagic_SilenceDrawTriangle = { addr = 0x801F0014, type = "func", source = "Silence effect routine: draw triangle. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801F04A4, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 80 slots are in use in magic087 (Silence)." }
 g_BMagicEffectModeRoutines = { addr = 0x801F0508, source = "Handlers of magic087 (Silence), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-D_801F0530 = { addr = 0x801F0530, source = "Step handlers of the effect, run by header.step (byte 0x02) through SYS_DISPATCH_BYTE." }
+g_BMagicSilenceOrbitRoutines = { addr = 0x801F0530, source = "table BMagic_SilenceOrbitRun dispatches by its mode, step or sub-step index" }

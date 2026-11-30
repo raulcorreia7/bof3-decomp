@@ -12,8 +12,10 @@ extern u8           D_800C3174[];
 extern u8           D_800C3180[];
 extern u16          D_800C318C[];
 extern u16          D_800C3194[];
-extern Callback     D_800C319C[];
-extern Callback     D_800C31CC[];
+/* D_800C319C */
+extern Callback     g_BossModeRoutines[];
+/* D_800C31CC */
+extern Callback     g_BossStepRoutines[];
 extern Callback     D_800C31E4[];
 extern Callback     D_800C31F0[];
 extern Callback     D_800C3220[];

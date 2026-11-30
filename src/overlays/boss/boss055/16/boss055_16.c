@@ -3,21 +3,22 @@
 
 /* func_800C1864 */
 MATCH void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(D_800C356C, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
-MATCH void func_800C18A8(void) {
+/* func_800C18A8 */
+MATCH void Boss_InitEnemyScript(void) {
     EnemyBattler* enemy;
 
     enemy           = g_BattleCurrentEnemy;
     g_Battle.unk_DE = 0;
-    EnemyBattler_SetScript(enemy, D_800C34F0, (EnemyScriptCallback)func_800C22F0, D_800C34FC);
+    EnemyBattler_SetScript(enemy, D_800C34F0, (EnemyScriptCallback)Boss_EnemyScriptMode, D_800C34FC);
     enemy->unk_29 = 6;
     enemy->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
     Battle_RequestEnemyScript(0);
-    func_800C238C(0, 6);
-    func_800C238C(1, 6);
-    func_800C238C(2, 6);
+    Boss_SpawnEnemyEffect(0, 6);
+    Boss_SpawnEnemyEffect(1, 6);
+    Boss_SpawnEnemyEffect(2, 6);
     func_80196CF0(g_Self, D_800C352C);
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();
@@ -25,7 +26,7 @@ MATCH void func_800C18A8(void) {
 
 /* func_800C1960 */
 MATCH void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(D_800C359C, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
 MATCH void func_800C19A4(void) {
@@ -51,7 +52,7 @@ MATCH void Boss_RunStep2(void) {
 MATCH void func_800C1A8C(void) {
     u8 type;
 
-    func_800C2340(4, 2, 2);
+    Boss_StartEffectAction(4, 2, 2);
     type                      = g_BattleCurrentEnemy->type;
     SELF(PartyMember)->unk_09 = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
     SELF(PartyMember)->header.step += 1;
@@ -87,7 +88,7 @@ MATCH void Boss_RunStep4(void) {
 
 MATCH void func_800C1C84(void) {
     if (g_Battle.action_type != BATTLE_ACTION_ABILITY || (g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_NO_HIT_REACT)) {
-        func_800C2340(5, 4, 4);
+        Boss_StartEffectAction(5, 4, 4);
     }
     SELF(PartyMember)->header.step = 1;
 }
@@ -130,19 +131,19 @@ MATCH u8 func_800C1DD0(void) {
         SELF(PartyMember)->unk_09 = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[3];
         switch (g_Battle.action_id) {
             case ABILITY_SANCTUARY:
-                func_800C2340(5, 4, 7);
+                Boss_StartEffectAction(5, 4, 7);
                 Battle_RequestEnemyScript(10);
                 break;
             case ABILITY_HOLOCAUST:
-                func_800C2340(6, 4, 6);
+                Boss_StartEffectAction(6, 4, 6);
                 Battle_RequestEnemyScript(10);
                 break;
             case ABILITY_VENOM:
-                func_800C2340(3, 4, 5);
+                Boss_StartEffectAction(3, 4, 5);
                 Battle_RequestEnemyScript(6);
                 break;
             default:
-                func_800C2340(3, 4, 3);
+                Boss_StartEffectAction(3, 4, 3);
                 Battle_RequestEnemyScript(10);
                 break;
         }
@@ -232,7 +233,8 @@ MATCH void func_800C227C(void) {
     }
 }
 
-MATCH void func_800C22F0(u8 index) {
+/* func_800C22F0 */
+MATCH void Boss_EnemyScriptMode(u8 index) {
     D_800C35EC[index]();
 }
 
@@ -248,13 +250,15 @@ MATCH void Boss_DoNothing_800C2330(void) {
 MATCH void Boss_DoNothing_800C2338(void) {
 }
 
-MATCH void func_800C2340(u8 arg0, u8 index, u8 value) {
-    func_800C238C(arg0, index);
+/* func_800C2340 */
+MATCH void Boss_StartEffectAction(u8 mode, u8 index, u8 value) {
+    Boss_SpawnEnemyEffect(mode, index);
     SELF(PartyMember)->param.unk_0B = 1;
     g_Battle.unk_DE                 = value;
 }
 
-MATCH void func_800C238C(u8 mode, u8 index) {
+/* func_800C238C */
+MATCH void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
     u32    effect_slot;
     Cpy16* src;
     Cpy16* dst;
@@ -304,7 +308,8 @@ MATCH void Boss_EndBattle(void) {
     Battle_ShowActorEntry(0);
 }
 
-MATCH void func_800C26D4(void) {
+/* func_800C26D4 */
+MATCH void Boss_RunEffectMode(void) {
     g_BattleCurrentEnemy = g_BattleEnemyBattlers;
     D_800C35F8[SELF(PartyMember)->header.mode]();
 }

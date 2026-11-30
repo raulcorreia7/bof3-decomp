@@ -8,10 +8,13 @@
 
 extern u8       D_800C2744[];
 extern u16      D_800C2750[];
-extern Callback D_800C275C[];
-extern Callback D_800C278C[];
+/* D_800C275C */
+extern Callback g_BossModeRoutines[];
+/* D_800C278C */
+extern Callback g_BossStepRoutines[];
 extern Callback D_800C2798[];
-extern Callback D_800C27A0[];
+/* D_800C27A0 */
+extern Callback g_BossEnemyScriptRoutines[];
 extern Callback D_800C27AC[];
 extern Callback D_800C27B4[];
 extern Callback D_800C27D0[];

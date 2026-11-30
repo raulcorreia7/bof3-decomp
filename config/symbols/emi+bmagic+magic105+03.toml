@@ -21,3 +21,4 @@ BMagic_KyrieMoteStart = { addr = 0x801EF930, type = "func", source = "Kyrie effe
 BMagic_KyrieMoteDrift = { addr = 0x801EFB68, type = "func", source = "Kyrie effect routine: mote drift. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801EFC8C, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic105 (Kyrie)." }
 g_BMagicEffectModeRoutines = { addr = 0x801F0048, source = "Handlers of magic105 (Kyrie), run by header.mode (byte 0x01)." }
+g_BMagicKyrieMoteRoutines = { addr = 0x801F0078, source = "table BMagic_KyrieMoteRun dispatches by its mode, step or sub-step index" }

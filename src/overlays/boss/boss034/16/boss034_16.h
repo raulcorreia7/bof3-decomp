@@ -17,7 +17,8 @@ typedef enum Boss034Flags {
 extern u8       D_800C26B8[];
 extern u16      D_800C26C4[];
 extern Callback D_800C2714[];
-extern Callback D_800C2730[];
+/* D_800C2730 */
+extern Callback g_BossEnemyScriptRoutines[];
 extern Callback D_800C273C[];
 extern Callback D_800C276C[];
 extern u8       D_800C2778;

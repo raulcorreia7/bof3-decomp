@@ -16,5 +16,5 @@ segments:
     vram: 0x801EFC9C
     align: 4
     subsegments:
-      - [0x109C, bin, D_801EFC9C]
+      - [0x109C, bin, g_BMagicHypnotizeChildRoutines]
   - [0x10B4]

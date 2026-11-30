@@ -36,5 +36,6 @@ Boss_EndBattleSet3 = { addr = 0x800C1F94, type = "func", source = "Ends the boss
 g_BossModeRoutines = { addr = 0x800C1FBC, source = "table of Boss_RunMode" }
 g_BossStepRoutines = { addr = 0x800C1FEC, source = "table of Boss_RunStep" }
 g_BossEnemyScriptRoutines = { addr = 0x800C1FF4, source = "table of Boss_EnemyScriptMode" }
+g_BossModeEnemy2Routines = { addr = 0x800C2000, source = "table Boss_RunModeEnemy2 dispatches by its mode, step or sub-step index" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }
