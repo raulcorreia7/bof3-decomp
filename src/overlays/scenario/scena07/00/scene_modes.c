@@ -254,7 +254,7 @@ MATCH void func_801F78B0(void) {
     Coord               x = {SELF(Actor)->pos.x.fixed};
     Coord               y = {SELF(Actor)->pos.y.fixed};
 
-    SELF(Actor)->pos.z.fixed = Area_HeightSample(x.fixed, y.fixed) << 16;
+    SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(x.fixed, y.fixed));
     buffer                   = MEM_PTR(Scena07BurstBuffer, AREA_WORK + 0x424);
     D_801FDFC0               = buffer;
     buffer->pos.vx           = SELF(Actor)->pos.x.fixed;
@@ -776,13 +776,13 @@ MATCH void func_801F9BDC(SceneEffectRow* effect) {
 
     pos[0] = effect->x;
     pos[1] = effect->y;
-    pos[2] = Area_HeightSample(effect->x, effect->y) << 16;
+    pos[2] = TO_COORD(Area_HeightSample(effect->x, effect->y));
     Camera_ProjectPoint(pos, &center);
     angle  = 0;
     i      = 0;
     pos[0] = effect->x + (rcos(0) << 2);
     pos[1] = effect->y + (rsin(0) << 2);
-    pos[2] = Area_HeightSample(effect->x, effect->y) << 16;
+    pos[2] = TO_COORD(Area_HeightSample(effect->x, effect->y));
     Camera_ProjectPoint(pos, &edge);
     do {
         prim = (POLY_G3*)g_GfxPrimCursor;
@@ -795,7 +795,7 @@ MATCH void func_801F9BDC(SceneEffectRow* effect) {
         pos[0]   = effect->x + (rcos(angle) << 2);
         pos[1]   = effect->y + (rsin(angle) << 2);
         i++;
-        pos[2] = Area_HeightSample(effect->x, effect->y) << 16;
+        pos[2] = TO_COORD(Area_HeightSample(effect->x, effect->y));
         Camera_ProjectPoint(pos, &edge);
         prim->x2 = edge.vx;
         prim->y2 = edge.vy;
@@ -856,7 +856,7 @@ MATCH void Scene_EffectRowStart(u8* effect) {
         Coord sample_x = {cell[1]};
         Coord sample_y = {cell[2]};
 
-        cell[7] = Area_HeightSample(sample_x.fixed, sample_y.fixed) << 16;
+        cell[7] = TO_COORD(Area_HeightSample(sample_x.fixed, sample_y.fixed));
     }
     cell[3] = cell[7];
 }

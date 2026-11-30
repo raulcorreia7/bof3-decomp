@@ -168,7 +168,6 @@ void PlChar_SpawnLinkedActor(u8 type, s32 x, s32 y, s32 cell_code);
 
 #define CHAR_LAUNCH_SCRIPT_PC 10
 
-extern u32      D_801CE400;
 extern Callback D_801CF900[];
 extern Callback D_801CF90C[];
 

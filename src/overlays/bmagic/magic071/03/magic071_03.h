@@ -10,5 +10,6 @@
 
 /* D_801F01B0 */
 extern void (*g_BMagicSparkleRecordModeRoutines[])(void);
+extern MagicModule g_BMagicModule;
 
 #endif

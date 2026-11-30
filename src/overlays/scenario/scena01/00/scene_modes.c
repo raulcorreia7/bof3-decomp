@@ -54,7 +54,7 @@ MATCH void func_801F73FC(void) {
     height            = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
 
     work              = SELF(Actor);
-    work->pos.z.fixed = height << 16;
+    work->pos.z.fixed = TO_COORD(height);
     work->screen_x    = 0x180;
     work->screen_y    = 0x500;
     work->timer       = 0;
@@ -126,7 +126,7 @@ MATCH void func_801F7678(s32 shade_arg) {
     point[1] = SELF(Actor)->pos.y.fixed + (((s16)SELF(Actor)->screen_x * rsin(0)) >> 4);
     point[2] = SELF(Actor)->pos.z.fixed;
     Camera_ProjectPoint(point, &inner);
-    point[2] = SELF(Actor)->pos.z.fixed + (SELF(Actor)->screen_y << 16);
+    point[2] = SELF(Actor)->pos.z.fixed + TO_COORD(SELF(Actor)->screen_y);
     Camera_ProjectPoint(point, &outer);
     shade = ((g_FrameCount & 1) << 2) | 0x40;
     for (i = 0; i < AREA_RING_POINTS; i++) {
@@ -137,7 +137,7 @@ MATCH void func_801F7678(s32 shade_arg) {
         point[1] = SELF(Actor)->pos.y.fixed + (((s16)SELF(Actor)->screen_x * rsin((u16)angle)) >> 4);
         point[2] = SELF(Actor)->pos.z.fixed;
         Camera_ProjectPoint(point, &inner);
-        point[2] = SELF(Actor)->pos.z.fixed + (SELF(Actor)->screen_y << 16);
+        point[2] = SELF(Actor)->pos.z.fixed + TO_COORD(SELF(Actor)->screen_y);
         Camera_ProjectPoint(point, &outer);
 
         SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);

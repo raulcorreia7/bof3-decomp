@@ -332,8 +332,8 @@ MATCH void func_801F3AEC(void) {
         actor->header.mode  = 1;
         actor->link         = 1;
         actor->pos.y.fixed  = TO_COORD(28);
-        actor->pos.z.fixed  = (Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed) << 16) + TO_COORD(512);
-        actor->pos.x.fixed -= 0x8000;
+        actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed)) + TO_COORD(512);
+        actor->pos.x.fixed -= COORD_HALF;
     }
 
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
@@ -345,8 +345,8 @@ MATCH void func_801F3AEC(void) {
         actor->header.mode  = 1;
         actor->link         = 0;
         actor->pos.y.fixed  = TO_COORD(28);
-        actor->pos.z.fixed  = (Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed) << 16) + TO_COORD(512);
-        actor->pos.x.fixed -= 0x8000;
+        actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed)) + TO_COORD(512);
+        actor->pos.x.fixed -= COORD_HALF;
     }
 }
 
@@ -363,7 +363,7 @@ MATCH void func_801F3C1C(void) {
     slot->type         = 0x74;
     slot->pos.x.fixed  = TO_COORD(43);
     slot->pos.y.fixed  = TO_COORD(40);
-    slot->pos.z.fixed  = Area_HeightSample(slot->pos.x.fixed, TO_COORD(40)) << 16;
+    slot->pos.z.fixed  = TO_COORD(Area_HeightSample(slot->pos.x.fixed, TO_COORD(40)));
 }
 
 /* func_801F3CA0 */

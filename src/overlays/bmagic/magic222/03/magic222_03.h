@@ -20,6 +20,7 @@ void            Effect_SetActorMatrix_801F0168(void);
 void            BMagic_CombustionDrawSpark(void);
 
 /* D_801F0D98 */
-extern Callback g_BMagicCombustionWaveStepRoutines[];
+extern Callback    g_BMagicCombustionWaveStepRoutines[];
+extern MagicModule g_BMagicModule;
 
 #endif

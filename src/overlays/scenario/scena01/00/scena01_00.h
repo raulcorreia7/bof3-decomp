@@ -16,7 +16,6 @@ extern u16 D_80146258;
 
 extern u8 D_80146871;
 
-extern u32                D_801F6C00;
 /* g_SceneModeTasks */
 /* D_801FE26C */
 extern Callback           g_SceneModeTasks[];

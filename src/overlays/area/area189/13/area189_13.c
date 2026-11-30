@@ -588,10 +588,10 @@ MATCH s16 func_801F4A04(s32 x, s32 y) {
     c2 = (s8)(packed >> 16);
     c3 = (s8)(packed >> 24);
 
-    if (x_pos.part.fraction + y_pos.part.fraction <= 0x10000) {
-        height = c0 + (c1 - c0) * x_pos.part.fraction / 0x10000 + (c2 - c0) * y_pos.part.fraction / 0x10000;
+    if (x_pos.part.fraction + y_pos.part.fraction <= COORD_ONE) {
+        height = c0 + (c1 - c0) * x_pos.part.fraction / COORD_ONE + (c2 - c0) * y_pos.part.fraction / COORD_ONE;
     } else {
-        height = c3 - (c3 - c2) * (0x10000 - x_pos.part.fraction) / 0x10000 - (c3 - c1) * (0x10000 - y_pos.part.fraction) / 0x10000;
+        height = c3 - (c3 - c2) * (COORD_ONE - x_pos.part.fraction) / COORD_ONE - (c3 - c1) * (COORD_ONE - y_pos.part.fraction) / COORD_ONE;
     }
     return height << 5;
 }

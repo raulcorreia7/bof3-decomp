@@ -1,4 +1,5 @@
 ["emi/plchar/plp026/00"]
+g_PlCharModuleId = { addr = 0x801CE400, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 PlChar_RunRyuRouteMode = { addr = 0x801CE404, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Ryu along its route: the turn toward the route facing, then the route script." }
 PlChar_RunWalkProbeMode = { addr = 0x801CE72C, type = "func", source = "Runs the step table, selected by header.step, of the mode that walks one route step and probes the facing cell ahead." }
 PlChar_RunFacingProbe = { addr = 0x801CEA94, type = "func", source = "body is the named plchar.h macro for this routine" }

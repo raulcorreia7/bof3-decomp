@@ -364,13 +364,13 @@ MATCH void Menu_PartySwapReplaceChoose(void) {
     }
     if (g_GameAreaId == AREA_ID_BEYD_TRAINING) {
         if ((i = 0) < g_Game.party_size) {
-            scroll_x = 25 << 16;
-            scroll_y = 60 << 16;
+            scroll_x = TO_COORD(25);
+            scroll_y = TO_COORD(60);
             scroll   = &D_80145EC4;
             do {
                 g_Game.members[i].pos.x.fixed = scroll_x;
                 g_Game.members[i].pos.y.fixed = scroll_y;
-                g_Game.members[i].pos.z.fixed = Area_HeightSample(scroll[0], scroll[1]) << 16;
+                g_Game.members[i].pos.z.fixed = TO_COORD(Area_HeightSample(scroll[0], scroll[1]));
                 i++;
             } while (i < g_Game.party_size);
         }

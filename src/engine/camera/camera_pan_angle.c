@@ -42,7 +42,7 @@ MATCH void Camera_PanAngleStep(void) {
         angle->x += D_801481F8.x;
         angle->y += D_801481F8.y;
         angle->z += D_801481F8.z;
-        setVector(&g_AreaCameraAngle, (angle->x >> 16), (angle->y >> 16), (angle->z >> 16));
+        setVector(&g_AreaCameraAngle, FIX_INT(angle->x), FIX_INT(angle->y), FIX_INT(angle->z));
         work->timer--;
         return;
     }

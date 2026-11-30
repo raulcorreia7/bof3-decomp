@@ -39,7 +39,7 @@ MATCH void Area_MainHallPanelWaitParty(void) {
             continue;
         }
         if (abs(g_Game.members[i].pos.x.fixed - ((s32)COORD_INT(SELF(Actor)->pos.x) << 16)) <= TO_COORD(1) ||
-            abs(g_Game.members[i].pos.x.fixed - (((s32)COORD_INT(SELF(Actor)->pos.x) + 1) << 16)) <= TO_COORD(1)) {
+            abs(g_Game.members[i].pos.x.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1)) <= TO_COORD(1)) {
             found = true;
         }
     }
@@ -80,7 +80,7 @@ MATCH void Area_MainHallPanelWaitClear(void) {
             continue;
         }
         if (abs(g_Game.members[i].pos.x.fixed - ((s32)COORD_INT(SELF(Actor)->pos.x) << 16)) <= TO_COORD(2) ||
-            abs(g_Game.members[i].pos.x.fixed - (((s32)COORD_INT(SELF(Actor)->pos.x) + 1) << 16)) <= TO_COORD(2)) {
+            abs(g_Game.members[i].pos.x.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1)) <= TO_COORD(2)) {
             found = true;
         }
     }

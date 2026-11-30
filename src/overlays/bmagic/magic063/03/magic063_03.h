@@ -19,20 +19,21 @@ static inline PartyMember* Magic063ClaimTask(u32 offset) {
 }
 
 /* The four sparkle wedges of BMagic_SuddenDeathMoteDraw: the radius and angle of their two outer corners. */
-extern s16 D_801F041C[];
-extern s16 D_801F0424[];
-extern s16 D_801F042C[];
-extern s16 D_801F0434[];
+extern s16         D_801F041C[];
+extern s16         D_801F0424[];
+extern s16         D_801F042C[];
+extern s16         D_801F0434[];
 /* The phase each wedge adds to the effect tick. */
-extern u8  D_801F043C[];
+extern u8          D_801F043C[];
+extern MagicModule g_BMagicModule;
 /* func_801EECF8 */
-void       BMagic_SuddenDeathSpawn(void);
+void               BMagic_SuddenDeathSpawn(void);
 /* func_801EF340 */
-void       BMagic_DispatchEffectModeAt1(void);
+void               BMagic_DispatchEffectModeAt1(void);
 /* func_801EF994 */
-void       Effect_SetOrbitModelMatrix(void);
+void               Effect_SetOrbitModelMatrix(void);
 /* func_801EFA5C */
-void       BMagic_SuddenDeathMoteDraw(void);
-void       func_801F03B0(void);
+void               BMagic_SuddenDeathMoteDraw(void);
+void               func_801F03B0(void);
 
 #endif

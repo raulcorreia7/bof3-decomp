@@ -9,5 +9,6 @@ extern StepRoutines4 D_801EEC04;
 
 /* D_801EEC14 */
 extern StepRoutines4 g_BMagicMightyChopCopyStepRoutines;
+extern MagicModule   g_BMagicModule;
 
 #endif

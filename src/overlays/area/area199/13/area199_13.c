@@ -167,7 +167,7 @@ MATCH void func_801F3398(void) {
     s32       x;
 
     for (member = 0; member < 2; member++) {
-        if (g_Area199TrailCells[D_801F44B4[member]][member].x > (x = (g_Actors[member + 1].pos.x.fixed + 0x4000) >> 16)) {
+        if (g_Area199TrailCells[D_801F44B4[member]][member].x > (x = FIX_INT(g_Actors[member + 1].pos.x.fixed + 0x4000))) {
             slot                                   = (D_801F44B4[member] + 1) & 0x1F;
             g_Area199TrailCells[slot][member].x    = x;
             g_Area199TrailCells[slot][member].y    = COORD_INT(g_Actors[member + 1].pos.y);
@@ -188,7 +188,7 @@ MATCH void func_801F3398(void) {
             LOWU(prim->x2) = LOWU(quad->x2);
             LOWU(prim->x3) = LOWU(quad->x3);
             Area_ApplyTileToQuad(AREA199_TRAIL_PART_WORD + D_801F4544[member * 2] + g_Area199TrailCells[i][member].flag, prim, 1);
-            Area_CellAddPrim(g_Area199TrailCells[i][member].x << 16, g_Area199TrailCells[i][member].y << 16, 0, sizeof(POLY_FT4));
+            Area_CellAddPrim(TO_COORD(g_Area199TrailCells[i][member].x), TO_COORD(g_Area199TrailCells[i][member].y), 0, sizeof(POLY_FT4));
 
             below = Area_CellFindQuad(g_Area199TrailCells[i][member].x, g_Area199TrailCells[i][member].y + (s8)D_801F4548[member]);
             if (below == NULL) {
@@ -202,7 +202,7 @@ MATCH void func_801F3398(void) {
             LOWU(prim->x2) = LOWU(below->x2);
             LOWU(prim->x3) = LOWU(below->x3);
             Area_ApplyTileToQuad(AREA199_TRAIL_PART_WORD + D_801F4545[member * 2] + g_Area199TrailCells[i][member].flag, prim, 1);
-            Area_CellAddPrim(g_Area199TrailCells[i][member].x << 16, (g_Area199TrailCells[i][member].y + (s8)D_801F4548[member]) << 16, 0, sizeof(POLY_FT4));
+            Area_CellAddPrim(TO_COORD(g_Area199TrailCells[i][member].x), TO_COORD(g_Area199TrailCells[i][member].y + (s8)D_801F4548[member]), 0, sizeof(POLY_FT4));
         }
     }
 }

@@ -14,7 +14,6 @@ extern u16                   D_80146258;
 extern s8                    D_8014865F;
 extern u8                    D_80148660;
 extern u8                    D_8018E244;
-extern u32                   D_801F6C00;
 /* D_801FE3BC */
 extern u8                    g_PartySlotSelection[];
 extern Callback              D_801FE3D8[];

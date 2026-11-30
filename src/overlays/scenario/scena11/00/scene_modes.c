@@ -19,9 +19,9 @@ MATCH s32 func_801F7104(void) {
     D_801481F8.x             = 0;
     D_801481F8.y             = 0;
     D_801481F8.z             = 0;
-    D_801481E8.x             = g_AreaCameraAngle.vx << 16;
-    D_801481E8.y             = g_AreaCameraAngle.vy << 16;
-    D_801481E8.z             = g_AreaCameraAngle.vz << 16;
+    D_801481E8.x             = TO_COORD(g_AreaCameraAngle.vx);
+    D_801481E8.y             = TO_COORD(g_AreaCameraAngle.vy);
+    D_801481E8.z             = TO_COORD(g_AreaCameraAngle.vz);
     g_AreaCameraRefreshCount = SELF(Actor)->timer;
     mode                     = 1;
     SELF(Actor)->header.mode = mode;

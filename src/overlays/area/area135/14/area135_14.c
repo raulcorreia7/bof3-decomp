@@ -183,7 +183,7 @@ MATCH void Area_BlackShipMarkersPlace(s32 value) {
     z                         = g_PartyActors[0].pos.z.fixed;
     work->pos.z.fixed         = z;
     g_AreaHeightOffsetEnabled = 1;
-    SELF(Actor)->vel.z        = Area_HeightRead(x, work->pos.y.fixed) << 16;
+    SELF(Actor)->vel.z        = TO_COORD(Area_HeightRead(x, work->pos.y.fixed));
 }
 
 /* func_801F3308 */
@@ -571,8 +571,8 @@ MATCH void Area_BlackShipRouteFromMarker(void) {
     for (index = 0; index < 16; index++) {
         if (COORD_INT(work->pos.x) == D_801F6ABC[index].x && COORD_INT(work->pos.y) == D_801F6ABC[index].y) {
             if (D_801F6ABC[index].target_x != GAME_NONE && D_801F6ABC[index].target_y != GAME_NONE) {
-                x = (D_801F6ABC[index].target_x << 16) | (D_801F6ABC[index].x_half ? 0x8000 : 0);
-                y = (D_801F6ABC[index].target_y << 16) | (D_801F6ABC[index].y_half ? 0x8000 : 0);
+                x = TO_COORD(D_801F6ABC[index].target_x) | (D_801F6ABC[index].x_half ? COORD_HALF : 0);
+                y = TO_COORD(D_801F6ABC[index].target_y) | (D_801F6ABC[index].y_half ? COORD_HALF : 0);
                 SELF(Actor)->active_flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
                 SELF(Actor)->header.step = 0;
                 Area_StartActorWalkTo(x, y, 16, g_ScriptState);
@@ -650,7 +650,7 @@ MATCH void Area_BlackShipFallToFloor(void) {
     u8  selection;
 
     highest = -0x8000;
-    y       = SELF(Actor)->pos.y.fixed - 0x8000;
+    y       = SELF(Actor)->pos.y.fixed - COORD_HALF;
     row     = 0;
     do {
         x   = SELF(Actor)->pos.x.fixed + 0xFFFE8000;
@@ -664,7 +664,7 @@ MATCH void Area_BlackShipFallToFloor(void) {
             col++;
             hi = FIX_INT(x);
             x &= 65535;
-            x |= (hi + 1) << 16;
+            x |= TO_COORD(hi + 1);
         } while (col < 4);
         row++;
         hi = FIX_INT(y);
@@ -713,8 +713,8 @@ MATCH void Area_BlackShipBranchOnOccupied(void) {
 
     for (i = 0; i < 4; i++) {
         s32 off = i * 2;
-        x       = (D_801F6B2C[off] << 16) | 0x8000;
-        y       = (D_801F6B2D[off] << 16) | 0x8000;
+        x       = TO_COORD(D_801F6B2C[off]) | COORD_HALF;
+        y       = (D_801F6B2D[off] << 16) | COORD_HALF;
         if (SELF(Actor)->pos.x.fixed == x && SELF(Actor)->pos.y.fixed == y && Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) != none) {
             break;
         }
@@ -765,7 +765,7 @@ MATCH void Area_BlackShipQueueMoveX(void) {
     target = func_801F5D1C();
     if (target != 4) {
         SELF(Actor)->direction = FACING_RIGHT;
-        g_ScriptState->steps   = (((D_801F6B3C[target] << 16) | 0x8000) - SELF(Actor)->pos.x.fixed) >> 15;
+        g_ScriptState->steps   = ((TO_COORD(D_801F6B3C[target]) | COORD_HALF) - SELF(Actor)->pos.x.fixed) >> 15;
         if (g_ScriptState->steps != 0) {
             Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
             SELF(Actor)->vel.z = 0;

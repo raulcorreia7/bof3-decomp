@@ -62,7 +62,7 @@ MATCH void func_801F7554(void) {
             actor                 = SELF(Actor);
             spawned->pos.x.fixed  = actor->pos.x.fixed;
             spawned->pos.y.fixed  = actor->pos.y.fixed;
-            spawned->pos.z.fixed  = Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed) << 16;
+            spawned->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed));
         }
     }
     actor = SELF(Actor);

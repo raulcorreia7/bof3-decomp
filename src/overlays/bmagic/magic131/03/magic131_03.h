@@ -80,6 +80,7 @@ extern Callback      g_BMagicKaiserBreathSparkStepRoutines[];
 extern BMagicEffect  g_BMagicKaiserBreathParticles[BMAGIC_KAISER_BREATH_PARTICLE_COUNT];
 /* D_801F24E0 */
 extern BMagicEffect* g_BMagicKaiserBreathParticle;
+extern MagicModule   g_BMagicModule;
 
 /* Places the orbit point of a KaiserBreath orb or spark. */
 #define MAGIC131_ORBIT_PLACE(TABLE, SHIFT)                                                                                                           \

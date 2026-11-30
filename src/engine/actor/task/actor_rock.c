@@ -500,7 +500,7 @@ MATCH s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
         if ((x & HALF_MASK) == 0) {
             goto fail;
         }
-        pos = (xh << 16) | 0x8000;
+        pos = TO_COORD(xh) | COORD_HALF;
         Area_HeightGet(pos, y, SELF(Actor)->direction);
         if (SP_REF(u8, 0x0u) != 0) {
             if (COORD_INT(SELF(Actor)->pos.z) < Area_HeightSample(pos, y)) {
@@ -516,7 +516,7 @@ MATCH s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
         if ((y & HALF_MASK) == 0) {
             goto fail;
         }
-        pos = (yh << 16) | 0x8000;
+        pos = TO_COORD(yh) | COORD_HALF;
         Area_HeightGet(x, pos, SELF(Actor)->direction);
         if (SP_REF(u8, 0x0u) != 0) {
             if (COORD_INT(SELF(Actor)->pos.z) < Area_HeightSample(x, pos)) {
