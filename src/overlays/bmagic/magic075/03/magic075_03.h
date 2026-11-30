@@ -6,6 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The step table is the second view of the g_BMagicEffectModeRoutines base, one entry on. */
-extern Callback D_801EF7A0[];
+extern Callback    D_801EF7A0[];
+extern MagicModule g_BMagicModule;
 
 #endif

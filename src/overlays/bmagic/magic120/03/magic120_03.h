@@ -53,6 +53,7 @@ void BMagic_WhelpBreathDrawShade(void);
 void BMagic_WhelpBreathDrawShadeWedge(void);
 
 /* D_801F0CC4 */
-extern Callback BMagic_StepRoutines[];
+extern Callback    BMagic_StepRoutines[];
+extern MagicModule g_BMagicModule;
 
 #endif

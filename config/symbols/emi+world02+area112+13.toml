@@ -1,5 +1,6 @@
 ["emi/world02/area112/13"]
 g_AreaMapHeightOffset = { addr = 0x8010402A, type = "u16", source = "Height-table byte offset read as a scalar by func_801F2EA8; it is the same cell as AreaMapBundle.height_offset at 0x8010402A." }
+g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of func_801F3730: 5 jump targets of its jr dispatch." }
 Area_RunStep = { addr = 0x801F2C18, type = "func", source = "dispatch table indexed by the actor header.step" }
 Actor_RunAreaStep = { addr = 0x801F3638, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }

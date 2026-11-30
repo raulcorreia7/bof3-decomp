@@ -20,7 +20,6 @@
     g_ScenarioState.timer_06 = 0;                                                   \
     return 1
 
-extern u32 D_801F6C00;
 /* D_801FD5A8 */
 
 /* D_801FD5B4 */

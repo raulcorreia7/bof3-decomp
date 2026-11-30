@@ -11,7 +11,6 @@
 
 #define g_ScanBars          ((ScanBar*)(AREA_WORK + 0x18A0))
 
-extern u32      D_801D0C00;
 /* D_801D27B0 */
 extern s8       g_SceneSparkEmitterOffsets[][2];
 /* D_801D27C0 */

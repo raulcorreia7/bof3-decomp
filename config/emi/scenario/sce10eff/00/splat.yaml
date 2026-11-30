@@ -6,7 +6,7 @@ segments:
     vram: 0x801D0C00
     align: 4
     subsegments:
-      - [0x0, .data, D_801D0C00]
+      - [0x0, .data, g_SceneOverlayHeader]
       - [0x4, .data, band_effect]
   # Placement: a source shared with the earlier segment must claim its sections first.
   - name: main

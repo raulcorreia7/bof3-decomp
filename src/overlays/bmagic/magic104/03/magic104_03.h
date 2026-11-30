@@ -8,12 +8,13 @@
 extern StepRoutines4 D_801EEC04;
 
 /* The x and y offset of each of the eight spawned effects. */
-extern Offset2  D_801F08A8[];
+extern Offset2     D_801F08A8[];
 /* D_801F08F0 */
-extern Callback g_BMagicSiroccoWhirlRoutines[];
+extern Callback    g_BMagicSiroccoWhirlRoutines[];
 /* The step handlers the draw step dispatches. */
 /* D_801F0900 */
-extern Callback g_BMagicSiroccoBurstRoutines[];
+extern Callback    g_BMagicSiroccoBurstRoutines[];
+extern MagicModule g_BMagicModule;
 
 /* func_801EF370 */
 void BMagic_SiroccoDrawFunnel(void);

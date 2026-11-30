@@ -5,9 +5,10 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern Callback D_801EEC04[];
-extern Callback D_801F0654[];
-extern s8       D_801F065C[];
+extern Callback    D_801EEC04[];
+extern Callback    D_801F0654[];
+extern s8          D_801F065C[];
+extern MagicModule g_BMagicModule;
 
 /* func_801EF1FC */
 

@@ -14,6 +14,7 @@ extern Callback g_BMagicIntimidateImpactStepRoutines[];
 
 /* D_801F09B0 */
 extern BMagicTrailPoint BMagic_Trail[][BMAGIC_TRAIL_LENGTH];
+extern MagicModule      g_BMagicModule;
 
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);

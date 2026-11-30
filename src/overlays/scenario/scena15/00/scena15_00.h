@@ -21,7 +21,6 @@ s32  func_801FDC6C(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
     SetSemiTrans(prim, 1);                                                                    \
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_GT4))
 
-extern u32      D_801F6C00;
 /* D_801FE57C */
 /* D_801FE590 */
 extern Callback g_SceneActorModeRoutines[];

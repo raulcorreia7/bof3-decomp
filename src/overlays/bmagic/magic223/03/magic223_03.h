@@ -23,6 +23,7 @@ extern BattleEffect D_801EFC60[];
 #define BMAGIC_EFFECT_COUNT     64
 #define BMAGIC_EFFECT_SLOT_STEP func_801EF3C0
 extern StepRoutines3 D_801EEC04;
+extern MagicModule   g_BMagicModule;
 void                 func_801EF3C0(void);
 /* func_801EF7A8 */
 void                 BMagic_TempestGustDraw(void);

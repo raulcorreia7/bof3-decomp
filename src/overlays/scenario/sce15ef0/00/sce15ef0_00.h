@@ -7,7 +7,6 @@
 #include "menu/gameui.h"
 #include "overlays/scenario/scenario.h"
 
-extern u32 D_801D0C00;
 /* D_801D1F88 */
 
 /* func_801D1220 */

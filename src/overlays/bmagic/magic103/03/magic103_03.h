@@ -26,8 +26,9 @@ void            BMagic_SimoonDrawDome(void);
 void BMagic_SimoonDrawGlow(void);
 
 /* D_801F07D4 */
-extern Callback g_BMagicSimoonShadowStepRoutines[];
+extern Callback    g_BMagicSimoonShadowStepRoutines[];
+extern MagicModule g_BMagicModule;
 /* func_801F04E0 */
-void            BMagic_SimoonDrawShadow(void);
+void               BMagic_SimoonDrawShadow(void);
 
 #endif

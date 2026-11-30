@@ -1,4 +1,5 @@
 ["emi/world01/area052/13"]
+g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0xC0, source = "The switch table of func_801F3F34: 48 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2CC4, type = "func", source = "body runs the table the task mode or step selects" }
 Area_FindFreeWorkRow = { addr = 0x801F3158, type = "func", source = "Finds the first work-window row whose byte is zero or returns NULL." }

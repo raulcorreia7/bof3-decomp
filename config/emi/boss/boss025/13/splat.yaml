@@ -11,7 +11,7 @@ segments:
     align: 4
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
-      - [0x0, bin, D_800C1800]
+      - [0x0, bin, g_EmiOverlayHeader]
       - [0x4, .rodata, boss025_13]
       - [0x4C, .rodata, D_800C184C]
       - [0x50, c, boss025_13]

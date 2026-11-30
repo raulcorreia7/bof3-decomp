@@ -8,6 +8,7 @@
 extern StepRoutines5 D_801EEC04;
 /* D_801EFD5C */
 extern Callback      g_BMagicDoomBreathOrbRoutines[];
+extern MagicModule   g_BMagicModule;
 
 void func_801EF4A4(void);
 /* func_801EF5B0 */
