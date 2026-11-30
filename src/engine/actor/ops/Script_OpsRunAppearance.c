@@ -124,7 +124,7 @@ NON_MATCHING u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u
             Area_SceneSelectRecord(scene[2] | (scene[1] << 8));
         }
             Script_Select((code + CUR(sub))[3]);
-            FIELD(s8, g_Self, 0x2Au) = (code + CUR(sub))[4] & 1;
+            SELF(Actor)->mirror = (code + CUR(sub))[4] & 1;
             CUR(sub) += 4;
             break;
         case ACTOR_SCRIPT_APPEARANCE_WAIT_UNTIL_MOVE_ENDS:
