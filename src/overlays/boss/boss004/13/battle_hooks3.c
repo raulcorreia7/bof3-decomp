@@ -1,12 +1,16 @@
 #include "boss004_13.h"
 
+static u8   Boss_RunBattleEventSet3(u32 mode);
+static void Boss_ChooseBattleEndingSet3(void);
+static void Boss_EndBattleSet3(void);
+
 #include "overlays/boss/shared/Boss_InstallBattleHooksSet3.h"
 
-MATCH u8 Boss_RunBattleEventSet3(u32 mode) {
+MATCH static u8 Boss_RunBattleEventSet3(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
-MATCH void Boss_ChooseBattleEndingSet3(void) {
+MATCH static void Boss_ChooseBattleEndingSet3(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         g_Game.battle_order = 7;
         g_Battle.outcome.options |= 0x80;
@@ -21,7 +25,7 @@ MATCH void Boss_ChooseBattleEndingSet3(void) {
     }
 }
 
-MATCH void Boss_EndBattleSet3(void) {
+MATCH static void Boss_EndBattleSet3(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         Battle_ShowActorEntry(4);
         Battle_ShowActorEntry(5);

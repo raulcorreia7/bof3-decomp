@@ -1,13 +1,33 @@
 /* boss055: one source file; the bytes show no boundary inside this image. */
 #include "boss055_16.h"
 
+static void Boss_EnemyScriptMode(u8 index);
+static void Boss_SpawnEnemyEffect(u8 mode, u8 index);
+static void Boss_StartEffectAction(u8 mode, u8 index, u8 value);
+static void func_800C227C(void);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+static void func_800C2780(void);
+static void func_800C27E8(void);
+static void func_800C28E0(void);
+static void func_800C2948(void);
+static void func_800C2A40(void);
+static void func_800C2AA8(void);
+static void func_800C2BA0(void);
+static void func_800C2C78(void);
+static void func_800C2D2C(void);
+static void func_800C2E04(void);
+static void func_800C2ECC(void);
+static void func_800C2FA4(void);
+
 /* func_800C1864 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 /* func_800C18A8 */
-MATCH void Boss_InitEnemyScript(void) {
+MATCH static void Boss_InitEnemyScript(void) {
     EnemyBattler* enemy;
 
     enemy           = g_BattleCurrentEnemy;
@@ -25,11 +45,11 @@ MATCH void Boss_InitEnemyScript(void) {
 }
 
 /* func_800C1960 */
-MATCH void Boss_RunStep(void) {
+MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
-MATCH void func_800C19A4(void) {
+MATCH static void func_800C19A4(void) {
     SELF(PartyMember)->param.tick = 1;
     g_Battle.unk_DE               = 0;
     Battle_RequestEnemyScript(0);
@@ -37,7 +57,7 @@ MATCH void func_800C19A4(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C19FC(void) {
+MATCH static void func_800C19FC(void) {
     SELF(PartyMember)->param.tick = 0;
     func_801E30F8();
     SELF(PartyMember)->header.mode++;
@@ -45,11 +65,11 @@ MATCH void func_800C19FC(void) {
 }
 
 /* func_800C1A48 */
-MATCH void Boss_RunStep2(void) {
+MATCH static void Boss_RunStep2(void) {
     SYS_DISPATCH_TASK(g_BossStep2Routines, 2, g_Self);
 }
 
-MATCH void func_800C1A8C(void) {
+MATCH static void func_800C1A8C(void) {
     u8 type;
 
     Boss_StartEffectAction(4, 2, 2);
@@ -58,7 +78,7 @@ MATCH void func_800C1A8C(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_800C1B08(void) {
+MATCH static void func_800C1B08(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -70,11 +90,11 @@ MATCH void func_800C1B08(void) {
 }
 
 /* func_800C1B6C */
-MATCH void Boss_RunStep3(void) {
+MATCH static void Boss_RunStep3(void) {
     SYS_DISPATCH_TASK(D_800C35AC, 2, g_Self);
 }
 
-MATCH void func_800C1BB0(void) {
+MATCH static void func_800C1BB0(void) {
     Battle_MarkDamaged(g_Battle.target_selector);
     SELF(PartyMember)->header.step++;
 }
@@ -82,18 +102,18 @@ MATCH void func_800C1BB0(void) {
 #include "overlays/boss/shared/Boss_RaiseEffectPlaying.h"
 
 /* func_800C1C40 */
-MATCH void Boss_RunStep4(void) {
+MATCH static void Boss_RunStep4(void) {
     SYS_DISPATCH_TASK(D_800C35B4, 2, g_Self);
 }
 
-MATCH void func_800C1C84(void) {
+MATCH static void func_800C1C84(void) {
     if (g_Battle.action_type != BATTLE_ACTION_ABILITY || (g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_NO_HIT_REACT)) {
         Boss_StartEffectAction(5, 4, 4);
     }
     SELF(PartyMember)->header.step = 1;
 }
 
-MATCH void func_800C1CFC(void) {
+MATCH static void func_800C1CFC(void) {
     EnemyBattler* work;
 
     Script_AnimStepOnce();
@@ -108,11 +128,11 @@ MATCH void func_800C1CFC(void) {
 }
 
 /* func_800C1D8C */
-MATCH void Boss_RunStep5(void) {
+MATCH static void Boss_RunStep5(void) {
     SYS_DISPATCH_TASK(D_800C35CC, 2, g_Self);
 }
 
-MATCH u8 func_800C1DD0(void) {
+MATCH static u8 func_800C1DD0(void) {
     if (!EMI_IsReady()) {
         return 4;
     }
@@ -154,7 +174,7 @@ MATCH u8 func_800C1DD0(void) {
     func_801E3160();
 }
 
-MATCH void func_800C1FBC(void) {
+MATCH static void func_800C1FBC(void) {
     u8 count;
 
     SELF(PartyMember)->param.tick = 0;
@@ -170,7 +190,7 @@ MATCH void func_800C1FBC(void) {
     func_801E3160();
 }
 
-MATCH void func_800C204C(void) {
+MATCH static void func_800C204C(void) {
     u8 result;
 
     result = func_801E3160();
@@ -180,19 +200,19 @@ MATCH void func_800C204C(void) {
     }
 }
 
-MATCH void func_800C20A4(void) {
+MATCH static void func_800C20A4(void) {
     D_800C35D8[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.mode == 8 && SELF(PartyMember)->header.step < 3) {
         func_800C227C();
     }
 }
 
-MATCH void func_800C2120(void) {
+MATCH static void func_800C2120(void) {
     func_801E3160();
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C2158(void) {
+MATCH static void func_800C2158(void) {
     u16* state;
 
     func_801E3160();
@@ -205,23 +225,23 @@ MATCH void func_800C2158(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_800C21E4(void) {
+MATCH static void func_800C21E4(void) {
     if ((D_801CA71C[g_Battle.action_id].mask & 0x800) == 0) {
         func_801E3160();
     }
 }
 
-MATCH void func_800C2234(void) {
+MATCH static void func_800C2234(void) {
     SELF(PartyMember)->param.tick = 0;
 }
 
-MATCH void func_800C2244(void) {
+MATCH static void func_800C2244(void) {
     func_801E567C();
     ACTOR_SET_MODE(2);
     SELF(PartyMember)->header.step = 0;
 }
 
-MATCH void func_800C227C(void) {
+MATCH static void func_800C227C(void) {
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
         if (g_Battle.action_id == ABILITY_HOLOCAUST) {
             SELF(PartyMember)->param.tick  = 1;
@@ -234,31 +254,31 @@ MATCH void func_800C227C(void) {
 }
 
 /* func_800C22F0 */
-MATCH void Boss_EnemyScriptMode(u8 index) {
+MATCH static void Boss_EnemyScriptMode(u8 index) {
     g_BossEnemyScriptModeRoutines[index]();
 }
 
 /* func_800C2328 */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C2330 */
-MATCH void Boss_DoNothing_800C2330(void) {
+MATCH static void Boss_DoNothing_800C2330(void) {
 }
 
 /* func_800C2338 */
-MATCH void Boss_DoNothing_800C2338(void) {
+MATCH static void Boss_DoNothing_800C2338(void) {
 }
 
 /* func_800C2340 */
-MATCH void Boss_StartEffectAction(u8 mode, u8 index, u8 value) {
+MATCH static void Boss_StartEffectAction(u8 mode, u8 index, u8 value) {
     Boss_SpawnEnemyEffect(mode, index);
     SELF(PartyMember)->param.tick = 1;
     g_Battle.unk_DE               = value;
 }
 
 /* func_800C238C */
-MATCH void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
+MATCH static void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
     u32    effect_slot;
     Cpy16* src;
     Cpy16* dst;
@@ -287,11 +307,11 @@ MATCH void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
         BOSS_SEND_PARTY_TO_ENDING_POSE(0)
         BOSS_SEND_PARTY_TO_ENDING_POSE(1)
@@ -304,23 +324,23 @@ MATCH void Boss_ChooseBattleEnding(void) {
     Battle_EndDefeat();
 }
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(0);
 }
 
 /* func_800C26D4 */
-MATCH void Boss_RunEffectMode(void) {
+MATCH static void Boss_RunEffectMode(void) {
     g_BattleCurrentEnemy = g_BattleEnemyBattlers;
     D_800C35F8[SELF(PartyMember)->header.mode]();
 }
 
-MATCH void func_800C2728(void) {
+MATCH static void func_800C2728(void) {
     Callback steps[2] = {func_800C2780, func_800C27E8};
 
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_800C2780(void) {
+MATCH static void func_800C2780(void) {
     Area_SceneSelectRecord(0x30D);
     SELF(Actor)->unk_48       = 0;
     SELF(Actor)->active_flags = 0;
@@ -329,7 +349,7 @@ MATCH void func_800C2780(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C27E8(void) {
+MATCH static void func_800C27E8(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1804;
@@ -341,13 +361,13 @@ MATCH void func_800C27E8(void) {
     Boss_CopyEffectTransform();
 }
 
-MATCH void func_800C2888(void) {
+MATCH static void func_800C2888(void) {
     Callback steps[2] = {func_800C28E0, func_800C2948};
 
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_800C28E0(void) {
+MATCH static void func_800C28E0(void) {
     Area_SceneSelectRecord(0x30C);
     SELF(Actor)->unk_48       = 0;
     SELF(Actor)->active_flags = 0;
@@ -356,7 +376,7 @@ MATCH void func_800C28E0(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C2948(void) {
+MATCH static void func_800C2948(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1810;
@@ -368,13 +388,13 @@ MATCH void func_800C2948(void) {
     Boss_CopyEffectTransform();
 }
 
-MATCH void func_800C29E8(void) {
+MATCH static void func_800C29E8(void) {
     Callback steps[2] = {func_800C2A40, func_800C2AA8};
 
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_800C2A40(void) {
+MATCH static void func_800C2A40(void) {
     Area_SceneSelectRecord(0x30C);
     SELF(Actor)->unk_48       = 0;
     SELF(Actor)->active_flags = 0;
@@ -383,7 +403,7 @@ MATCH void func_800C2A40(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C2AA8(void) {
+MATCH static void func_800C2AA8(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C181C;
@@ -395,13 +415,13 @@ MATCH void func_800C2AA8(void) {
     Boss_CopyEffectTransform();
 }
 
-MATCH void func_800C2B48(void) {
+MATCH static void func_800C2B48(void) {
     Callback steps[2] = {func_800C2BA0, func_800C2C78};
 
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_800C2BA0(void) {
+MATCH static void func_800C2BA0(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1828;
@@ -416,7 +436,7 @@ MATCH void func_800C2BA0(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C2C78(void) {
+MATCH static void func_800C2C78(void) {
     func_801E30F8();
     if (g_BattleEffectBattler->header.mode == 2) {
         Effect_Reset();
@@ -426,13 +446,13 @@ MATCH void func_800C2C78(void) {
     }
 }
 
-MATCH void func_800C2CD4(void) {
+MATCH static void func_800C2CD4(void) {
     Callback steps[2] = {func_800C2D2C, func_800C2E04};
 
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_800C2D2C(void) {
+MATCH static void func_800C2D2C(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1834;
@@ -447,7 +467,7 @@ MATCH void func_800C2D2C(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C2E04(void) {
+MATCH static void func_800C2E04(void) {
     if (func_801E3160() & BYTE_MASK) {
         g_BattleEffectBattler->header.mode += 1;
         g_BattleEffectBattler->header.step = 0;
@@ -458,13 +478,13 @@ MATCH void func_800C2E04(void) {
     Boss_CopyEffectTransform();
 }
 
-MATCH void func_800C2E74(void) {
+MATCH static void func_800C2E74(void) {
     Callback steps[2] = {func_800C2ECC, func_800C2FA4};
 
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_800C2ECC(void) {
+MATCH static void func_800C2ECC(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1840;
@@ -479,7 +499,7 @@ MATCH void func_800C2ECC(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C2FA4(void) {
+MATCH static void func_800C2FA4(void) {
     if (g_BattleEffectBattler->header.mode == 2) {
         Effect_Reset();
     } else {
@@ -489,14 +509,14 @@ MATCH void func_800C2FA4(void) {
     }
 }
 
-MATCH void func_800C2FFC(void) {
+MATCH static void func_800C2FFC(void) {
     Callback steps[3];
 
     memcpy(steps, D_800C184C, sizeof(steps));
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_800C305C(void) {
+MATCH static void func_800C305C(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1858;
@@ -511,7 +531,7 @@ MATCH void func_800C305C(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C3134(void) {
+MATCH static void func_800C3134(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1858;
@@ -524,7 +544,7 @@ MATCH void func_800C3134(void) {
     Boss_CopyEffectTransform();
 }
 
-MATCH void func_800C31F0(void) {
+MATCH static void func_800C31F0(void) {
     if (func_801E3160() & BYTE_MASK) {
         g_BattleEffectBattler->header.step += 1;
         Effect_Reset();
@@ -536,7 +556,7 @@ MATCH void func_800C31F0(void) {
 
 #include "shared/Area_RoundSpriteCoordinate.h"
 
-MATCH void func_800C3284(void) {
+MATCH static void func_800C3284(void) {
     SELF(PartyMember)->header.flags   = g_BattleEffectBattler->header.flags;
     SELF(PartyMember)->unk_48         = g_BattleEffectBattler->unk_48;
     SELF(PartyMember)->scale.x        = g_BattleEffectBattler->scale.x;

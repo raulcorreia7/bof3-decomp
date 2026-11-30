@@ -1,18 +1,24 @@
 /* boss021: one source file; the bytes show no boundary inside this image. */
 #include "boss021_16.h"
 
+static void Boss_EnemyScriptMode(s32 mode);
+static void Boss_EnemyScriptModeEnemy2(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
 /* func_800C181C */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 /* func_800C1860 */
-MATCH void Boss_InitEnemyScript(void) {
+MATCH static void Boss_InitEnemyScript(void) {
     Boss_StartEnemyScript(D_800C1CB0, Boss_EnemyScriptMode, D_800C1CC8);
 }
 
 /* func_800C18B8 */
-MATCH void Boss_RunStep(void) {
+MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
@@ -32,54 +38,54 @@ MATCH void func_800C18FC(void) {
 }
 
 /* func_800C198C */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C19C4 */
-MATCH void func_800C19C4(void) {
+MATCH static void func_800C19C4(void) {
     g_Battle.action_type = BATTLE_ACTION_NONE;
 }
 
 /* func_800C19D4 */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* Boss_DoNothing_800C19DC */
 /* func_800C19DC */
-MATCH void Boss_DoNothing_800C19DC(void) {
+MATCH static void Boss_DoNothing_800C19DC(void) {
 }
 
 /* func_800C19E4 */
-MATCH void Boss_RunModeEnemy2(void) {
+MATCH static void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(g_BossModeEnemy2Routines, 1, g_Self);
 }
 
 /* func_800C1A28 */
-MATCH void Boss_InitEnemyScriptEnemy2(void) {
+MATCH static void Boss_InitEnemyScriptEnemy2(void) {
     Boss_StartEnemyScript(D_800C1CBC, Boss_EnemyScriptModeEnemy2, D_800C1CD0);
 }
 
 /* func_800C1A80 */
-MATCH void Boss_EnemyScriptModeEnemy2(s32 mode) {
+MATCH static void Boss_EnemyScriptModeEnemy2(s32 mode) {
     g_BossEnemyScriptEnemy2Routines[(u8)mode]();
 }
 
 /* func_800C1AB8 */
-MATCH void Boss_DoNothing_800C1AB8(void) {
+MATCH static void Boss_DoNothing_800C1AB8(void) {
 }
 
 /* func_800C1AC0 */
-MATCH void Boss_DoNothing_800C1AC0(void) {
+MATCH static void Boss_DoNothing_800C1AC0(void) {
 }
 
 /* func_800C1AC8 */
-MATCH void Boss_DoNothing_800C1AC8(void) {
+MATCH static void Boss_DoNothing_800C1AC8(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     u8 slot;
 
     switch ((u8)mode) {
@@ -107,7 +113,7 @@ MATCH u8 Boss_RunBattleEvent(u32 mode) {
 
 #include "overlays/boss/shared/Boss_ChooseBattleEndingSet3.h"
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
     u8* work;
 
     Battle_ShowActorEntry(0);

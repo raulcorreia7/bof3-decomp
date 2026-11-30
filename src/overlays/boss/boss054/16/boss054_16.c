@@ -1,40 +1,46 @@
 /* boss054: one source file; the bytes show no boundary inside this image. */
 #include "boss054_16.h"
 
+static void Boss_EnemyScriptMode(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+static void func_800C1D7C(void);
+
 /* func_800C1838 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 /* func_800C187C */
-MATCH void Boss_InitEnemyAction(void) {
+MATCH static void Boss_InitEnemyAction(void) {
     Boss_StartEnemyScriptAction(D_800C2078, Boss_EnemyScriptMode, D_800C2084);
 }
 
 /* func_800C18E0 */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C1918 */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1920 */
-MATCH void Boss_DoNothing_800C1920(void) {
+MATCH static void Boss_DoNothing_800C1920(void) {
 }
 
 /* func_800C1928 */
-MATCH void Boss_DoNothing_800C1928(void) {
+MATCH static void Boss_DoNothing_800C1928(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
         g_ScriptVars[0] = 50;
         Battle_EndVictory();
@@ -43,10 +49,10 @@ MATCH void Boss_ChooseBattleEnding(void) {
     }
 }
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
 }
 
-MATCH void func_800C19C4(void) {
+MATCH static void func_800C19C4(void) {
     Boss054ModeRoutines handlers;
 
     handlers = D_800C1804;
@@ -64,7 +70,7 @@ MATCH void func_800C1A54(void) {
     saved->header.mode++;
 }
 
-MATCH void func_800C1AB4(void) {
+MATCH static void func_800C1AB4(void) {
     PartyMember* saved_work;
     s32          timer;
 
@@ -92,7 +98,7 @@ MATCH void func_800C1B40(void) {
     SELF_SET(saved);
 }
 
-MATCH void func_800C1BA8(void) {
+MATCH static void func_800C1BA8(void) {
     u32 slot;
 
     slot                               = Battle_AllocEffect(1, 93) & BYTE_MASK;
@@ -101,7 +107,7 @@ MATCH void func_800C1BA8(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_800C1C18(void) {
+MATCH static void func_800C1C18(void) {
     u8* selector;
     u32 slot;
     u32 step;
@@ -133,7 +139,7 @@ MATCH void func_800C1D30(void) {
     handlers[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_800C1D7C(void) {
+MATCH static void func_800C1D7C(void) {
     StepRoutines3 handlers;
 
     handlers = D_800C182C;
@@ -144,7 +150,7 @@ MATCH void func_800C1D7C(void) {
     }
 }
 
-MATCH void func_800C1E0C(void) {
+MATCH static void func_800C1E0C(void) {
     Area_SceneSelectRecord(467);
     if (g_Battle.target_selector < 3) {
         SELF(PartyMember)->pos.x = g_Game.members[g_Battle.target_selector].pos.x;
@@ -170,7 +176,7 @@ MATCH void func_800C1E0C(void) {
 
 /* The scratchpad work area is the party member this landing moves; each use reloads the cell. */
 
-MATCH void func_800C1FA8(void) {
+MATCH static void func_800C1FA8(void) {
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->unk_14;
     SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
     /* FAKE: the s16 return is read as s32; retail adds 0x180 to the raw register. */
@@ -179,7 +185,7 @@ MATCH void func_800C1FA8(void) {
     }
 }
 
-MATCH void func_800C2030(void) {
+MATCH static void func_800C2030(void) {
     Battle_MarkDamaged(g_Battle.target_selector);
     g_BattleEffectBattler->timer--;
     Effect_Reset();

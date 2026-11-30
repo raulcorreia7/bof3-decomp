@@ -1,18 +1,23 @@
 /* boss052: one source file; the bytes show no boundary inside this image. */
 #include "boss052_16.h"
 
+static void Boss_EnemyScriptMode(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
 /* func_800C1810 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 /* func_800C1854 */
-MATCH void Boss_InitEnemyAction(void) {
+MATCH static void Boss_InitEnemyAction(void) {
     Boss_StartEnemyScriptAction(D_800C1F3C, Boss_EnemyScriptMode, D_800C1F48);
 }
 
 /* func_800C18B8 */
-MATCH void Boss_RunStep(void) {
+MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
@@ -28,21 +33,21 @@ MATCH void func_800C18FC(void) {
 }
 
 /* func_800C1984 */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C19BC */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* Boss_DoNothing_800C19C4 */
 /* func_800C19C4 */
-MATCH void Boss_DoNothing_800C19C4(void) {
+MATCH static void Boss_DoNothing_800C19C4(void) {
 }
 
 /* On the task's mode-7 step-1 event, arms the active enemy's next action: copies the enemy's work record into a fresh battle-effect slot and seeds the slot's handler bytes. */
-MATCH void func_800C19CC(void) {
+MATCH static void func_800C19CC(void) {
     PartyMember*     task;
     BattleWorkImage* slot;
     BattleWorkImage* row;
@@ -71,11 +76,11 @@ MATCH void func_800C19CC(void) {
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
         BOSS_SEND_PARTY_TO_ENDING_POSE(0)
         BOSS_SEND_PARTY_TO_ENDING_POSE(1)
@@ -87,7 +92,7 @@ MATCH void Boss_ChooseBattleEnding(void) {
     Battle_EndDefeat();
 }
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
     volatile u8* entry;
 
     Battle_ShowActorEntry(0);
@@ -98,13 +103,13 @@ MATCH void Boss_EndBattle(void) {
 }
 
 /* func_800C1D54 */
-MATCH void Boss_RunModeEnemy2(void) {
+MATCH static void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(g_BossModeEnemy2Routines, 1, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_RunSubStep.h"
 
-MATCH void func_800C1DF8(void) {
+MATCH static void func_800C1DF8(void) {
     u8 type;
 
     SELF(Actor)->param.unk_0B = 0;
@@ -116,7 +121,7 @@ MATCH void func_800C1DF8(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH void func_800C1E7C(void) {
+MATCH static void func_800C1E7C(void) {
     Actor* work;
     u8     delay;
 
@@ -138,6 +143,6 @@ MATCH void func_800C1E7C(void) {
 }
 
 /* func_800C1F1C */
-MATCH void Boss_ResetEffect(void) {
+MATCH static void Boss_ResetEffect(void) {
     Effect_Reset();
 }

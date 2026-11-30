@@ -1,11 +1,16 @@
 /* boss023: one source file; the bytes show no boundary inside this image. */
 #include "boss023_16.h"
 
+static void Boss_EnemyScriptMode(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
 MATCH void func_800C1804(void) {
     SYS_DISPATCH_TASK((Callback*)&D_800C1A70, 1, g_Self);
 }
 
-MATCH void func_800C1848(void) {
+MATCH static void func_800C1848(void) {
     if (SELF(Actor)->unk_05 == 3) {
         g_BattleCurrentEnemy->script = D_800C1A4C;
     } else {
@@ -24,25 +29,25 @@ MATCH void func_800C1848(void) {
 }
 
 /* func_800C1934 */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C196C */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1974 */
-MATCH void Boss_DoNothing_800C1974(void) {
+MATCH static void Boss_DoNothing_800C1974(void) {
 }
 
 /* func_800C197C */
-MATCH void Boss_DoNothing_800C197C(void) {
+MATCH static void Boss_DoNothing_800C197C(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 

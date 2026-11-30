@@ -2,13 +2,22 @@
 #include "boss038_16.h"
 
 /* func_800C1804 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 #include "game/enemy.h"
 
-MATCH void func_800C1848(void) {
+static void func_800C18EC(u8 index);
+static void Boss_EnemyScriptMode(s32 mode);
+static void func_800C1B10(void);
+static void Boss_DoNothing_800C1B74(void);
+static u8   func_800C1B08(u32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
+MATCH static void func_800C1848(void) {
     g_BattleCurrentEnemy->script = g_BossEnemyScript;
     g_BattleCurrentEnemy->unk_E4 = func_800C18EC;
     g_BattleCurrentEnemy->unk_E8 = g_BossEnemyActions;
@@ -20,20 +29,20 @@ MATCH void func_800C1848(void) {
     }
 }
 
-MATCH void func_800C18EC(u8 index) {
+MATCH static void func_800C18EC(u8 index) {
     D_800C1C54[index]();
 }
 
 /* func_800C1924 */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C192C */
-MATCH void Boss_DoNothing_800C192C(void) {
+MATCH static void Boss_DoNothing_800C192C(void) {
 }
 
 /* func_800C1934 */
-MATCH void Boss_DoNothing_800C1934(void) {
+MATCH static void Boss_DoNothing_800C1934(void) {
 }
 
 /* func_800C193C */
@@ -44,20 +53,20 @@ MATCH void func_800C193C(void) {
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"
 
 /* func_800C19E4 */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C1A1C */
-MATCH void Boss_DoNothing_800C1A1C(void) {
+MATCH static void Boss_DoNothing_800C1A1C(void) {
 }
 
 /* func_800C1A24 */
-MATCH void Boss_DoNothing_800C1A24(void) {
+MATCH static void Boss_DoNothing_800C1A24(void) {
 }
 
 /* func_800C1A2C */
-MATCH void Boss_DoNothing_800C1A2C(void) {
+MATCH static void Boss_DoNothing_800C1A2C(void) {
 }
 
 MATCH void func_800C1A34(void) {
@@ -72,13 +81,13 @@ MATCH void func_800C1A34(void) {
     g_AreaCameraSpeed              = 0x20;
 }
 
-MATCH u8 func_800C1B08(u32 mode) {
+MATCH static u8 func_800C1B08(u32 mode) {
     return 0;
 }
 
 #include "scenario/state.h"
 
-MATCH void func_800C1B10(void) {
+MATCH static void func_800C1B10(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
         g_ScriptVars[0]      = 5;
         g_ScenarioState.step = 0x20;
@@ -90,16 +99,16 @@ MATCH void func_800C1B10(void) {
 }
 
 /* func_800C1B74 */
-MATCH void Boss_DoNothing_800C1B74(void) {
+MATCH static void Boss_DoNothing_800C1B74(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
 #include "overlays/boss/shared/Boss_ChooseBattleEnding.h"
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
 }

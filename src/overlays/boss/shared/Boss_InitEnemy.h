@@ -1,5 +1,5 @@
 /* Installs the enemy work script, mode and table pointers D_800C1990, func_800C18AC and D_800C199C, raises its 0x8 flag and moves the task work to mode 2. */
-MATCH void Boss_InitEnemy(void) {
+MATCH static void Boss_InitEnemy(void) {
     EnemyBattler* work;
 
     work         = g_BattleCurrentEnemy;

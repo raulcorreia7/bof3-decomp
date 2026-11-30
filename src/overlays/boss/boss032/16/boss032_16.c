@@ -1,18 +1,23 @@
 /* boss032: one source file; the bytes show no boundary inside this image. */
 #include "boss032_16.h"
 
+static void Boss_EnemyScriptMode(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
 /* func_800C1804 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 /* func_800C1848 */
-MATCH void Boss_InitEnemyAction(void) {
+MATCH static void Boss_InitEnemyAction(void) {
     Boss_StartEnemyScriptAction(g_BossEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
 }
 
 /* func_800C18AC */
-MATCH void Boss_RunStep(void) {
+MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
@@ -28,29 +33,29 @@ MATCH void func_800C18F0(void) {
 }
 
 /* func_800C1978 */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C19B0 */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C19B8 */
-MATCH void Boss_DoNothing_800C19B8(void) {
+MATCH static void Boss_DoNothing_800C19B8(void) {
 }
 
 /* func_800C19C0 */
-MATCH void Boss_DoNothing_800C19C0(void) {
+MATCH static void Boss_DoNothing_800C19C0(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseBattleEnding(void) {
     u8* result;
 
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
@@ -67,7 +72,7 @@ MATCH void Boss_ChooseBattleEnding(void) {
     Battle_EndDefeat();
 }
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
     volatile u8* entry;
 
     Battle_ShowActorEntry(0);

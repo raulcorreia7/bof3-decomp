@@ -1,36 +1,42 @@
 /* boss007: one source file; the bytes show no boundary inside this image. */
 #include "boss007_16.h"
 
+static void Boss_EnemyScriptMode(s32 mode);
+static void Boss_EnemyScriptModeEnemy2(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
 /* func_800C1820 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 /* func_800C1864 */
-MATCH void Boss_InitEnemyScript(void) {
+MATCH static void Boss_InitEnemyScript(void) {
     Boss_StartEnemyScript(D_800C1D78, Boss_EnemyScriptMode, D_800C1D90);
 }
 
 /* func_800C18BC */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C18F4 */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* Boss_DoNothing_800C18FC */
 /* func_800C18FC */
-MATCH void Boss_DoNothing_800C18FC(void) {
+MATCH static void Boss_DoNothing_800C18FC(void) {
 }
 
 /* func_800C1904 */
-MATCH void Boss_DoNothing_800C1904(void) {
+MATCH static void Boss_DoNothing_800C1904(void) {
 }
 
 /* func_800C190C */
-MATCH void Boss_RunModeEnemy2(void) {
+MATCH static void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(g_BossModeEnemy2Routines, 1, g_Self);
 }
 
@@ -45,25 +51,25 @@ MATCH void func_800C1950(void) {
 }
 
 /* func_800C19B4 */
-MATCH void Boss_EnemyScriptModeEnemy2(s32 mode) {
+MATCH static void Boss_EnemyScriptModeEnemy2(s32 mode) {
     g_BossEnemyScriptEnemy2ModeRoutines[(u8)mode]();
 }
 
 /* func_800C19EC */
-MATCH void Boss_DoNothing_800C19EC(void) {
+MATCH static void Boss_DoNothing_800C19EC(void) {
 }
 
-MATCH void func_800C19F4(void) {
+MATCH static void func_800C19F4(void) {
     FIELD(u16, D_80146390, 0x4) = 0;
 }
 
 /* func_800C1A04 */
-MATCH void Boss_DoNothing_800C1A04(void) {
+MATCH static void Boss_DoNothing_800C1A04(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     u8* text;
     u8* message_state;
 
@@ -127,7 +133,7 @@ MATCH u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseBattleEnding(void) {
     u8* result;
 
     result = &g_BattleResult;

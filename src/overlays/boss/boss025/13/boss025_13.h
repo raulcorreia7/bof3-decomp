@@ -43,15 +43,6 @@ extern EnemyBattler D_801EB748[];
 extern u8           D_801FE4E4;
 extern u8           D_801FE4EC[];
 
-void func_800C1A68(u8 index);
-/* func_800C1D2C */
-void Boss_EnemyScriptModeEnemy2(s32 mode);
-/* func_800C20F0 */
-void Boss_EnemyScriptModeEnemy3(s32 mode);
-u8   func_800C2208(u32 mode);
-void func_800C2634(void);
-void func_800C2680(void);
-
 extern u8  D_800C184C[];
 extern u8  D_800C32A8[];
 extern u32 D_801463D0;

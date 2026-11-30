@@ -1,22 +1,27 @@
 /* boss033: one source file; the bytes show no boundary inside this image. */
 #include "boss033_16.h"
 
+static void Boss_EnemyScriptMode(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
 /* func_800C1804 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 /* func_800C1848 */
-MATCH void Boss_InitEnemyScript(void) {
+MATCH static void Boss_InitEnemyScript(void) {
     Boss_StartEnemyScript(D_800C2744, Boss_EnemyScriptMode, D_800C2750);
 }
 
 /* func_800C18A0 */
-MATCH void Boss_RunStep(void) {
+MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
-MATCH void func_800C18E4(void) {
+MATCH static void func_800C18E4(void) {
     u32    slot;
     s32    enemy;
     Cpy16* src;
@@ -50,7 +55,7 @@ MATCH void func_800C18E4(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C1A58(void) {
+MATCH static void func_800C1A58(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer - 1;
@@ -62,7 +67,7 @@ MATCH void func_800C1A58(void) {
     }
 }
 
-MATCH void func_800C1AF8(void) {
+MATCH static void func_800C1AF8(void) {
     u16* flags;
 
     if ((SELF(Actor)->header.flags & ACTOR_FLAG_HIDDEN) == 0) {
@@ -73,20 +78,20 @@ MATCH void func_800C1AF8(void) {
 }
 
 /* func_800C1B50 */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1B58 */
-MATCH void Boss_RunStep2(void) {
+MATCH static void Boss_RunStep2(void) {
     SYS_DISPATCH_TASK(g_BossStep2Routines, 2, g_Self);
 }
 
-MATCH void func_800C1B9C(void) {
+MATCH static void func_800C1B9C(void) {
     Script_Select(0);
     SELF(Actor)->header.step++;
 }
 
-MATCH void func_800C1BD4(void) {
+MATCH static void func_800C1BD4(void) {
     u8* record;
     u8* flags;
     s32 index;
@@ -104,18 +109,18 @@ MATCH void func_800C1BD4(void) {
 }
 
 /* func_800C1CA4 */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
-MATCH void func_800C1CDC(void) {
+MATCH static void func_800C1CDC(void) {
     if (g_BattleCurrentEnemy->hp == 65535) {
         g_Battle.action_type = 3;
         SELF(Actor)->unk_04  = 0;
     }
 }
 
-MATCH void func_800C1D14(void) {
+MATCH static void func_800C1D14(void) {
     EnemyBattler* enemy = g_BattleCurrentEnemy;
     volatile u8*  flag;
     s32           remaining;
@@ -130,16 +135,16 @@ MATCH void func_800C1D14(void) {
 }
 
 /* func_800C1D68 */
-MATCH void Boss_DoNothing_800C1D68(void) {
+MATCH static void Boss_DoNothing_800C1D68(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseBattleEnding(void) {
     if (FIELD(u32, &g_Battle.outcome.result, 0x0) & 0x6) {
         func_800AC934(0U);
         g_ScenarioState.step = 8;
@@ -151,22 +156,22 @@ MATCH void Boss_ChooseBattleEnding(void) {
     Battle_EndDefeat();
 }
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C1E2C */
-MATCH void Boss_RunModeEnemy2(void) {
+MATCH static void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(g_BossModeEnemy2Routines, 1, g_Self);
 }
 
-MATCH void func_800C1E70(void) {
+MATCH static void func_800C1E70(void) {
     D_800C27B4[SELF(Actor)->header.step]();
     if (SELF(Actor)->header.flags != 0) {
         Area_AddGridActor();
     }
 }
 
-MATCH void func_800C1ED8(void) {
+MATCH static void func_800C1ED8(void) {
     Actor* work;
 
     work          = SELF(Actor);
@@ -176,14 +181,14 @@ MATCH void func_800C1ED8(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH void func_800C1F38(void) {
+MATCH static void func_800C1F38(void) {
     if (Script_AnimStepOnce() != 0) {
         Script_Select(3);
         SELF(Actor)->header.step++;
     }
 }
 
-MATCH void func_800C1F88(void) {
+MATCH static void func_800C1F88(void) {
     Actor* work;
     u32    offset;
     u32    value;
@@ -210,7 +215,7 @@ MATCH void func_800C1F88(void) {
 }
 
 /* Copies the battle work record into a queued slot and arms the active actor. */
-MATCH void func_800C20CC(void) {
+MATCH static void func_800C20CC(void) {
     u8*              type;
     u8*              work;
     BattleWorkImage* slot;
@@ -254,7 +259,7 @@ MATCH void func_800C20CC(void) {
     Script_AnimStepOnce();
 }
 
-MATCH void func_800C2310(void) {
+MATCH static void func_800C2310(void) {
     volatile u8* battler;
     PartyMember* work;
     u8           index;
@@ -288,7 +293,7 @@ MATCH void func_800C2310(void) {
     }
 }
 
-MATCH void func_800C244C(void) {
+MATCH static void func_800C244C(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -303,7 +308,7 @@ MATCH void func_800C244C(void) {
     Script_AnimStepOnce();
 }
 
-MATCH void func_800C24DC(void) {
+MATCH static void func_800C24DC(void) {
     PartyMember* saved;
     s32          index;
 
@@ -316,14 +321,14 @@ MATCH void func_800C24DC(void) {
     Effect_Reset();
 }
 
-MATCH void func_800C256C(void) {
+MATCH static void func_800C256C(void) {
     D_800C27D0[SELF(Actor)->header.step]();
     if (SELF(Actor)->header.flags != 0) {
         Area_AddGridActor();
     }
 }
 
-MATCH void func_800C25D4(void) {
+MATCH static void func_800C25D4(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);

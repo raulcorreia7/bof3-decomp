@@ -25,7 +25,4 @@ extern Callback g_BossEnemyScript[];
 
 /* The battle target calls the battle image defines. */
 
-/* func_800C1CA4 */
-void Boss_EnemyScriptMode(s32 mode);
-
 #endif

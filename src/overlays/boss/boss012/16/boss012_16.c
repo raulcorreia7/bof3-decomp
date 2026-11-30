@@ -1,12 +1,19 @@
 /* boss012: one source file; the bytes show no boundary inside this image. */
 #include "boss012_16.h"
 
+static void func_800C1978(s32 mode);
+static void Boss_EnemyScriptMode(s32 mode);
+static void func_800C1C08(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
 /* func_800C1804 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
-MATCH void func_800C1848(void) {
+MATCH static void func_800C1848(void) {
     EnemyBattler* work;
     u8*           spad;
 
@@ -19,11 +26,11 @@ MATCH void func_800C1848(void) {
 }
 
 /* func_800C18B4 */
-MATCH void Boss_RunStep(void) {
+MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
-MATCH void func_800C18F8(void) {
+MATCH static void func_800C18F8(void) {
     SYS_DISPATCH_TASK(D_800C1EBC, 3, g_Self);
 }
 
@@ -33,7 +40,7 @@ MATCH void func_800C193C(void) {
     }
 }
 
-MATCH void func_800C1978(s32 mode) {
+MATCH static void func_800C1978(s32 mode) {
     g_Battle.flags |= BATTLE_STATE_EFFECT_LOADING;
     Script_AnimStepOnce();
     GFX_ClearRect(832, 256, 128, 256);
@@ -48,7 +55,7 @@ MATCH void func_800C1978(s32 mode) {
     SELF(Actor)->unk_03 = 2;
 }
 
-MATCH void func_800C1A24(void) {
+MATCH static void func_800C1A24(void) {
     func_800C1C08((u16)SELF(Actor)->gravity);
     func_800C1CD8((u16)SELF(Actor)->gravity);
     SELF(Actor)->gravity += 2;
@@ -57,7 +64,7 @@ MATCH void func_800C1A24(void) {
     }
 }
 
-MATCH void func_800C1A90(void) {
+MATCH static void func_800C1A90(void) {
     EnemyBattler* work;
 
     GFX_PaletteFreeSlotOwner(g_Self);
@@ -71,29 +78,29 @@ MATCH void func_800C1A90(void) {
 }
 
 /* func_800C1B18 */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C1B50 */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1B58 */
-MATCH void Boss_DoNothing_800C1B58(void) {
+MATCH static void Boss_DoNothing_800C1B58(void) {
 }
 
 /* func_800C1B60 */
-MATCH void Boss_DoNothing_800C1B60(void) {
+MATCH static void Boss_DoNothing_800C1B60(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseBattleEnding(void) {
     u8* status;
     u8  bits;
 
@@ -108,12 +115,12 @@ MATCH void Boss_ChooseBattleEnding(void) {
     }
 }
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
 }
 
 #include "overlays/battle/battle.h"
 
-MATCH void func_800C1C08(s32 mode) {
+MATCH static void func_800C1C08(s32 mode) {
     SPRT*  sprt;
     Actor* task;
     s32    y1;

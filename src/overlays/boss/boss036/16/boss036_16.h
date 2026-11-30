@@ -26,10 +26,6 @@ extern Callback g_BossEnemyScriptEnemy2ModeRoutines[];
 /* D_800C20BC */
 extern Callback g_BossEnemy3ModeRoutines[];
 
-u8   Battle_IsEnemyBlocked(void);
-/* func_800C1B24 */
-void Boss_EnemyScriptMode(s32 mode);
-/* func_800C1D40 */
-void Boss_EnemyScriptModeEnemy2(s32 mode);
+u8 Battle_IsEnemyBlocked(void);
 
 #endif

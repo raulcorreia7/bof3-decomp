@@ -1,41 +1,46 @@
 /* boss050: one source file; the bytes show no boundary inside this image. */
 #include "boss050_16.h"
 
+static void Boss_EnemyScriptMode(s32 mode);
+static u8   Boss_RunBattleEvent(u32 mode);
+static void Boss_ChooseBattleEnding(void);
+static void Boss_EndBattle(void);
+
 /* func_800C1810 */
-MATCH void Boss_RunMode(void) {
+MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 /* func_800C1854 */
-MATCH void Boss_InitEnemyAction(void) {
+MATCH static void Boss_InitEnemyAction(void) {
     Boss_StartEnemyScriptAction(D_800C1B34, Boss_EnemyScriptMode, D_800C1B40);
 }
 
 /* func_800C18B8 */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* Boss_DoNothing_800C18F0 */
 /* func_800C18F0 */
-MATCH void Boss_DoNothing_800C18F0(void) {
+MATCH static void Boss_DoNothing_800C18F0(void) {
 }
 
 /* func_800C18F8 */
-MATCH void Boss_DoNothing(void) {
+MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1900 */
-MATCH void Boss_DoNothing_800C1900(void) {
+MATCH static void Boss_DoNothing_800C1900(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
 
-MATCH u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
         g_ScenarioState.step = 0x10;
         Battle_EndVictory();
@@ -45,17 +50,17 @@ MATCH void Boss_ChooseBattleEnding(void) {
     }
 }
 
-MATCH void Boss_EndBattle(void) {
+MATCH static void Boss_EndBattle(void) {
 }
 
-MATCH void func_800C19A8(void) {
+MATCH static void func_800C19A8(void) {
     Callback steps[3];
 
     memcpy(steps, D_800C1804, sizeof(steps));
     steps[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_800C1A08(void) {
+MATCH static void func_800C1A08(void) {
     PartyMember* saved;
 
     saved               = (SELF(PartyMember));
@@ -66,7 +71,7 @@ MATCH void func_800C1A08(void) {
     saved->header.mode += 1;
 }
 
-MATCH void func_800C1A84(void) {
+MATCH static void func_800C1A84(void) {
     PartyMember* saved;
 
     saved = SELF(PartyMember);

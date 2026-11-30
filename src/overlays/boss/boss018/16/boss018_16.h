@@ -51,18 +51,6 @@ extern u16   D_801FD6FE;
 extern u16   D_801FD700;
 extern u16   D_801FD702;
 
-/* func_800C197C */
-void Boss_EnemyScriptMode(s32 mode);
-/* func_800C1C6C */
-void Boss_EnemyScriptMode3(s32 mode);
-/* func_800C2074 */
-void Boss_EnemyScriptMode4(s32 mode);
-
-void func_800C29AC(s32 base, s32 pattern);
-
-void func_800C2A40(void);
-void func_800C2AA4(void);
-
 /* Kept as a statement macro: the inline form picks a different address form for the first result store. */
 #define BOSS_RUN_BATTLE_EVENT_BODY(mode)                          \
     switch ((mode) & BYTE_MASK) {                                 \
@@ -95,8 +83,5 @@ void func_800C2AA4(void);
             break;                                                \
     }                                                             \
     return 0
-
-/* func_800C1B18 */
-void Boss_EnemyScriptMode2(s32 mode);
 
 #endif
