@@ -88,8 +88,8 @@ MATCH void Menu_CursorFramePanel(void) {
 MATCH void Menu_EquipStatPanel(void) {
     g_ShopEquipStatStepRoutines[g_UIPanelCurrent->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
-    Menu_DrawEquipStatWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, ((u8*)g_CharSlot)[g_PartyFieldOrder[g_UIPanelCurrent->v.addr.unk_0A]], g_UIPanelCurrent->v.addr.unk_0B,
-                             g_UIPanelCurrent->v.addr.unk_0C);
+    Menu_DrawEquipStatWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, ((u8*)g_CharSlot)[g_PartyFieldOrder[g_UIPanelCurrent->v.equip_stat.order]], g_UIPanelCurrent->v.equip_stat.item_type,
+                             g_UIPanelCurrent->v.equip_stat.item_id);
 }
 
 /* func_801E2C9C */
@@ -279,11 +279,11 @@ MATCH void func_801E3284(MenuPanelTask* task) {
     s32 price;
     u8* text;
 
-    entry = (u8*)task->item_table + task->v.addr.unk_0B * 2;
+    entry = (u8*)task->item_table + task->v.buy.index * 2;
     group = entry[1];
     key   = entry[2];
 
-    price = Shop_ApplyPercent(Item_GetPrice(group, key) & HALF_MASK, task->v.addr.unk_0A);
+    price = Shop_ApplyPercent(Item_GetPrice(group, key) & HALF_MASK, task->v.buy.percent);
     icon  = Item_GetRecord(group, key);
 
     UI_WindowDraw((task->pos.vx + SHOP_COUNTS_SHADOW_OFFSET) & HALF_MASK, (task->pos.vy + SHOP_COUNTS_SHADOW_OFFSET) & HALF_MASK, SHOP_COUNTS_WINDOW_WIDTH, SHOP_COUNTS_WINDOW_HEIGHT, 0,
@@ -292,10 +292,10 @@ MATCH void func_801E3284(MenuPanelTask* task) {
     UI_TextDraw((task->pos.vx + SHOP_COUNTS_NAME_X), (task->pos.vy + SHOP_COUNTS_NAME_Y), UI_TEXT_NORMAL, Game_ReadCommand(icon) & BYTE_MASK, icon);
 
     text = g_UITextFormatBuffer;
-    TEXT_Format(text, D_801D0E90, price * task->v.addr.unk_0C);
+    TEXT_Format(text, D_801D0E90, price * task->v.buy.count);
     UI_TextDrawGlyphString((task->pos.vx + SHOP_COUNTS_TOTAL_X), (task->pos.vy + SHOP_COUNTS_TOTAL_Y), UI_TEXT_NORMAL, text);
 
-    TEXT_Format(text, D_801D0E98, task->v.addr.unk_0C);
+    TEXT_Format(text, D_801D0E98, task->v.buy.count);
     UI_TextDrawGlyphString((task->pos.vx + SHOP_COUNTS_NUMBER_X), (task->pos.vy + SHOP_COUNTS_QUANTITY_Y), UI_TEXT_NORMAL, text);
     UI_TextDraw((task->pos.vx + SHOP_COUNTS_NAME_X), (task->pos.vy + SHOP_COUNTS_HELD_LABEL_Y), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(SHOP_TEXT_HELD_LABEL));
 

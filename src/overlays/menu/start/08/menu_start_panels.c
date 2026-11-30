@@ -368,18 +368,13 @@ MATCH void UI_PanelSlideRight_801E9BAC(void) {
     MENU_STEP_PANEL_RIGHT();
 }
 
-/* File-local declarations. */
-
-#define ICON_TASK   ((MenuPanelTask*)g_UIPanelCurrent)
-#define ICON_CURSOR (ICON_TASK->u.message.id)
-
 MATCH void Menu_MessagePanel(void) {
-    g_MenuStartMessageStepRoutines[ICON_TASK->state]();
-    Menu_DrawHeaderBar((u16)ICON_TASK->pos.vx, (u16)ICON_TASK->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
-    if (ICON_CURSOR != 0) {
-        WinDrawCueText((ICON_TASK->pos.vx + 7), (ICON_TASK->pos.vy + 3), (u16)ICON_CURSOR);
-        if (ICON_CURSOR == 0x1A || ICON_CURSOR == 0x31) {
-            WinDrawCueText((ICON_TASK->pos.vx + 7), (ICON_TASK->pos.vy + 3), 0xF);
+    g_MenuStartMessageStepRoutines[g_UIPanelCurrent->state]();
+    Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    if (g_UIPanelCurrent->u.message.id != 0) {
+        WinDrawCueText((g_UIPanelCurrent->pos.vx + 7), (g_UIPanelCurrent->pos.vy + 3), (u16)g_UIPanelCurrent->u.message.id);
+        if (g_UIPanelCurrent->u.message.id == 0x1A || g_UIPanelCurrent->u.message.id == 0x31) {
+            WinDrawCueText((g_UIPanelCurrent->pos.vx + 7), (g_UIPanelCurrent->pos.vy + 3), 0xF);
         }
     }
 }
@@ -407,8 +402,8 @@ MATCH void Menu_CursorFramePanel(void) {
 /* func_801E9DF4 */
 MATCH void Menu_FormationPanel(void) {
     g_MenuFormationPanelStepRoutines[g_UIPanelCurrent->state]();
-    Menu_DrawFormationPreview(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.addr.unk_0A, g_UIPanelCurrent->v.addr.unk_0C, ((s16*)g_UIPanelCurrent)[8]);
-    if (g_UIPanelCurrent->v.addr.unk_0C != 0) {
+    Menu_DrawFormationPreview(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.formation.index, g_UIPanelCurrent->v.formation.blink, ((s16*)g_UIPanelCurrent)[8]);
+    if (g_UIPanelCurrent->v.formation.blink != 0) {
         g_UIPanelCurrent->u.addr.unk_10 = (g_UIPanelCurrent->u.addr.unk_10 + 0x40);
         Menu_DrawCursorFrame((g_UIPanelCurrent->pos.vx + 4), g_UIPanelCurrent->pos.vy, 68, 52, 0, 6);
     }
@@ -509,19 +504,19 @@ MATCH void func_801EA1F0(MenuPanelTask* task) {
     s16 row;
     u8  i;
     u32 color;
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 101, (D_801ED560[task->v.addr.unk_0A][0] * 16) + 25, 0, g_WindowStyle);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 101, (D_801ED560[task->v.sort.list][0] * 16) + 25, 0, g_WindowStyle);
     UI_TextDraw((task->pos.vx + 39), (task->pos.vy + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)D_801ED534[0]);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801ED468, UI_SPRITE_ALT_PAGE);
-    group_index = task->v.addr.unk_0A;
+    group_index = task->v.sort.list;
     i           = 0;
     if (D_801ED560[group_index][0] != 0) {
         do {
             color = D_801ED534[D_801ED560[group_index][i + 1]];
-            if (i == task->v.addr.unk_0C) {
+            if (i == task->v.sort.cursor) {
                 row = i * 0x10 + 0x1A;
                 UI_TextDraw((task->pos.vx + 7), (task->pos.vy + row), UI_TEXT_DIM, TEXT_LENGTH_MAX, (u8*)color);
                 UI_TextDraw((task->pos.vx + 7), (task->pos.vy + row - 2), UI_TEXT_HIGHLIGHT, TEXT_LENGTH_MAX, (u8*)color);
-            } else if (i == task->v.addr.unk_0B) {
+            } else if (i == task->v.sort.mark) {
                 row = i * 0x10 + 0x1A;
                 UI_TextDraw((task->pos.vx + 7), (task->pos.vy + row), UI_TEXT_DIM, TEXT_LENGTH_MAX, (u8*)color);
                 UI_TextDraw((task->pos.vx + 7), (task->pos.vy + row - 2), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)color);
@@ -531,7 +526,7 @@ MATCH void func_801EA1F0(MenuPanelTask* task) {
             }
             UI_SpriteDrawRun(task->pos.vx, (task->pos.vy + (i * 2 + 3) * 8), D_801ED48C, UI_SPRITE_ALT_PAGE);
             UI_SpriteDrawRun(task->pos.vx, (task->pos.vy + (i * 2 + 4) * 8), D_801ED48C, UI_SPRITE_ALT_PAGE);
-            group_index = task->v.addr.unk_0A;
+            group_index = task->v.sort.list;
             i++;
         } while (i < D_801ED560[group_index][0]);
     }

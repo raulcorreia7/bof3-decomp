@@ -594,18 +594,18 @@ MATCH void Menu_OpenFormation(void) {
             }
             if (col != 0) {
                 if ((bit & g_PartyMenuFlags) != 0 && panel_index < limit) {
-                    table[col]           = 1;
-                    panel                = &g_UIPanelTasks[MENU_PANEL_CARD_FIRST] + panel_index;
-                    panel->panel         = 6;
-                    panel->mode          = 0xB;
-                    panel->state         = 2;
-                    panel->pos.vx        = (col - 1) * 0x4B + 0x140;
-                    panel->v.addr.unk_0A = group_base + panel_index;
-                    panel->active        = 1;
-                    panel->pos.vy        = row * 0x36 + 0x3E;
-                    panel->v.addr.unk_0B = panel_index;
-                    panel->v.addr.unk_0C = 0;
-                    panel->u.addr.unk_10 = 0xE00;
+                    table[col]                = 1;
+                    panel                     = &g_UIPanelTasks[MENU_PANEL_CARD_FIRST] + panel_index;
+                    panel->panel              = 6;
+                    panel->mode               = 0xB;
+                    panel->state              = 2;
+                    panel->pos.vx             = (col - 1) * 0x4B + 0x140;
+                    panel->v.formation.index  = group_base + panel_index;
+                    panel->active             = 1;
+                    panel->pos.vy             = row * 0x36 + 0x3E;
+                    panel->v.formation.unk_0B = panel_index;
+                    panel->v.formation.blink  = 0;
+                    panel->u.addr.unk_10      = 0xE00;
                 } else {
                     table[col] = 0;
                 }

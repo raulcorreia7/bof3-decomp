@@ -478,11 +478,11 @@ MATCH void func_801D8390(void) {
         D_801485BA    = 0xF;
         /* Stepping the pointer keeps panel 18 relative to panel 19 (sb -36). */
         frame -= 1;
-        frame->active                    = 1;
-        g_UIPanelTasks[18].pos.vx        = 0x28;
-        g_UIPanelTasks[18].pos.vy        = 0x3C;
-        g_BattleEquipSlot                = (g_UIPanelTasks[16].v.abilities.ability_type == 3) ? 6 : 5;
-        g_UIPanelTasks[18].v.addr.unk_0B = 0;
+        frame->active                          = 1;
+        g_UIPanelTasks[18].pos.vx              = 0x28;
+        g_UIPanelTasks[18].pos.vy              = 0x3C;
+        g_BattleEquipSlot                      = (g_UIPanelTasks[16].v.abilities.ability_type == 3) ? 6 : 5;
+        g_UIPanelTasks[18].v.commands.selected = 0;
         D_80148652++;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -515,20 +515,20 @@ MATCH void func_801D8680(void) {
     g_UIPanelTasks[18].v.addr.unk_0C               = flag_value;
     g_UIPanelTasks[16].v.abilities.cursor          = flag_value;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx = g_UIPanelTasks[18].pos.vx + 5;
-    g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy = (u16)(g_UIPanelTasks[18].pos.vy + (g_UIPanelTasks[18].v.addr.unk_0B * 16 + 26));
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy = (u16)(g_UIPanelTasks[18].pos.vy + (g_UIPanelTasks[18].v.commands.selected * 16 + 26));
     buttons                                        = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLup | PADLdown));
     at_end                                         = g_UIPanelTasks[16].v.abilities.ability_type == 3;
     if (buttons & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        g_UIPanelTasks[18].v.addr.unk_0B -= 1;
-        if ((s8)g_UIPanelTasks[18].v.addr.unk_0B < 0) {
-            g_UIPanelTasks[18].v.addr.unk_0B = D_801EC4A4[at_end * 6] - 1;
+        g_UIPanelTasks[18].v.commands.selected -= 1;
+        if ((s8)g_UIPanelTasks[18].v.commands.selected < 0) {
+            g_UIPanelTasks[18].v.commands.selected = D_801EC4A4[at_end * 6] - 1;
         }
     } else if (buttons & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        g_UIPanelTasks[18].v.addr.unk_0B += 1;
-        if ((D_801EC4A4[at_end * 6] - 1) < g_UIPanelTasks[18].v.addr.unk_0B) {
-            g_UIPanelTasks[18].v.addr.unk_0B = 0;
+        g_UIPanelTasks[18].v.commands.selected += 1;
+        if ((D_801EC4A4[at_end * 6] - 1) < g_UIPanelTasks[18].v.commands.selected) {
+            g_UIPanelTasks[18].v.commands.selected = 0;
         }
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {

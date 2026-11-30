@@ -342,6 +342,47 @@ typedef struct MenuPanelFrame {
     u8 color; /* Menu_DrawCursorFrame's color */
 } MenuPanelFrame;
 
+/* The equipment stat window: Menu_DrawEquipStatWindow(x, y, character, item_type, item_id). */
+typedef struct MenuPanelEquipStat {
+    u8 pad_08[2];
+    u8 order;     /* the place in g_PartyFieldOrder of the member shown */
+    u8 item_type; /* Menu_DrawEquipStatWindow's item_type */
+    u8 item_id;   /* the item whose change the window shows */
+} MenuPanelEquipStat;
+
+/* The shop's stock list: Shop_DrawItems reads the task as a MenuListPanel. */
+typedef struct MenuPanelStock {
+    u8 type;          /* MenuListPanel.type */
+    u8 flags;         /* MenuListPanel.flags */
+    u8 dimmed;        /* non-zero draws every row greyed out */
+    u8 price_percent; /* Shop_ApplyPercent's percent */
+    u8 cursor;        /* the stock row the cursor is on, g_ShopStockIndex */
+} MenuPanelStock;
+
+/* The shop's price panel: Shop_PanelMode8 draws the item at `index` of the item table, its price at `percent`, times `count`. */
+typedef struct MenuPanelBuy {
+    u8 pad_08[2];
+    u8 percent; /* Shop_ApplyPercent's percent */
+    u8 index;   /* the row of the item table, two bytes a row */
+    u8 count;   /* how many; the total is the price times this */
+} MenuPanelBuy;
+
+/* The formation preview: Menu_DrawFormationPreview(x, y, index, blink, angle). */
+typedef struct MenuPanelFormation {
+    u8 pad_08[2];
+    u8 index; /* Menu_DrawFormationPreview's index */
+    u8 unk_0B;
+    u8 blink; /* non-zero blinks the cursor frame over it */
+} MenuPanelFormation;
+
+/* The sort choice window: one row of D_801ED560 lists the sorts. */
+typedef struct MenuPanelSort {
+    u8 pad_08[2];
+    u8 list;   /* the row of D_801ED560 the window lists */
+    u8 mark;   /* the sort drawn raised beside the cursor */
+    u8 cursor; /* the highlighted sort */
+} MenuPanelSort;
+
 /* Cells whose purpose is not read yet, by address. */
 typedef struct MenuPanelCellsRaw {
     u8 unk_08;
@@ -355,21 +396,26 @@ ASSERT_SIZE(MenuPanelCellsRaw, 0x05);
 
 /* The cells 0x08..0x0C mean different things to each panel type; each user reads the view of its type. */
 typedef union MenuPanelCells {
-    MenuPanelBox       box;       /* the message panels: the size the panel grows to */
-    MenuPanelItems     items;     /* the item list windows */
-    MenuPanelAbilities abilities; /* the ability list windows */
-    MenuPanelEquip     equip;     /* the equipment choice window */
-    MenuPanelRowList   rows;      /* the scrolling row lists */
-    MenuPanelGauge     gauge;     /* the battle panels, the AP panel among them */
-    MenuPanelSelection selection; /* the choices and slot lists that keep a cursor and a pick */
-    MenuPanelSkills    skills;    /* the skill ink windows */
-    MenuPanelResult    result;    /* the battle result windows */
-    MenuPanelMember    member;    /* the per-member panels */
-    MenuPanelCommands  commands;  /* the command row */
-    MenuPanelPick      pick;      /* the shop's command list and the camp icon row */
-    MenuPanelSale      sale;      /* the shop's sale panel */
-    MenuPanelFrame     frame;     /* the cursor frame */
-    MenuPanelCellsRaw  addr;      /* cells whose purpose is not read yet, by address */
+    MenuPanelBox       box;        /* the message panels: the size the panel grows to */
+    MenuPanelItems     items;      /* the item list windows */
+    MenuPanelAbilities abilities;  /* the ability list windows */
+    MenuPanelEquip     equip;      /* the equipment choice window */
+    MenuPanelRowList   rows;       /* the scrolling row lists */
+    MenuPanelGauge     gauge;      /* the battle panels, the AP panel among them */
+    MenuPanelSelection selection;  /* the choices and slot lists that keep a cursor and a pick */
+    MenuPanelSkills    skills;     /* the skill ink windows */
+    MenuPanelResult    result;     /* the battle result windows */
+    MenuPanelMember    member;     /* the per-member panels */
+    MenuPanelCommands  commands;   /* the command row */
+    MenuPanelPick      pick;       /* the shop's command list and the camp icon row */
+    MenuPanelSale      sale;       /* the shop's sale panel */
+    MenuPanelFrame     frame;      /* the cursor frame */
+    MenuPanelEquipStat equip_stat; /* the equipment stat window */
+    MenuPanelStock     stock;      /* the shop's stock list */
+    MenuPanelBuy       buy;        /* the shop's price panel */
+    MenuPanelFormation formation;  /* the formation preview */
+    MenuPanelSort      sort;       /* the sort choice window */
+    MenuPanelCellsRaw  addr;       /* cells whose purpose is not read yet, by address */
 } MenuPanelCells;
 
 ASSERT_SIZE(MenuPanelCells, 0x05);
