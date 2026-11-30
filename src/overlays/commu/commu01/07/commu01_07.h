@@ -29,15 +29,6 @@ typedef struct CommuCellFrame {
 ASSERT_OFFSET(CommuCellFrame, points, 0x00);
 ASSERT_SIZE(CommuCellFrame, 0xC);
 
-typedef struct CommuSelectionPair {
-    u8 count;
-    u8 value;
-} CommuSelectionPair;
-
-ASSERT_OFFSET(CommuSelectionPair, count, 0x0);
-ASSERT_OFFSET(CommuSelectionPair, value, 0x1);
-ASSERT_SIZE(CommuSelectionPair, 0x2);
-
 /* A piece of the fairy screens: the texture position and size, then the palette column and row. */
 typedef struct FairyPiece {
     UvRect uv;
