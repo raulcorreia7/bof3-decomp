@@ -6,7 +6,7 @@ MATCH void Actor_ReadValue(void) {
     s8 index;
 
     if ((SELF(Actor)->active_flags & 0x20) != 0) {
-        index               = Script_FindSlot(*(u8*)&SELF(Actor)->unk_18);
+        index               = Script_FindSlot(*(u8*)&SELF(Actor)->vars[0]);
         SELF(Actor)->unk_32 = g_Actors[index].unk_32;
     } else {
         index = Area_FindOverlappingActor();

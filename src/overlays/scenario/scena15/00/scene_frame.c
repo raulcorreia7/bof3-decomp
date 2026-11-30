@@ -573,16 +573,16 @@ MATCH static void Scene_BandStart(void) {
     SELF(Actor)->vel.y = 0;
     SELF(Actor)->vel.z = 0;
     if (!(SELF(Actor)->work[3] & 0x1)) {
-        SELF(Actor)->unk_18 = 0x3000;
-        SELF(Actor)->unk_1C = 0;
+        SELF(Actor)->vars[0] = 0x3000;
+        SELF(Actor)->vars[1] = 0;
     } else {
-        SELF(Actor)->unk_18 = 0;
-        SELF(Actor)->unk_1C = 0x3000;
+        SELF(Actor)->vars[0] = 0;
+        SELF(Actor)->vars[1] = 0x3000;
     }
     SELF(Actor)->gravity = 0x200000;
     if (SELF(Actor)->work[3] & 0x8) {
-        SELF(Actor)->vel.x += SELF(Actor)->unk_18 << 3;
-        SELF(Actor)->vel.y += SELF(Actor)->unk_1C << 3;
+        SELF(Actor)->vel.x += SELF(Actor)->vars[0] << 3;
+        SELF(Actor)->vel.y += SELF(Actor)->vars[1] << 3;
         SELF(Actor)->vel.z += SELF(Actor)->gravity << 3;
         SELF(Actor)->header.mode += 3;
     } else {

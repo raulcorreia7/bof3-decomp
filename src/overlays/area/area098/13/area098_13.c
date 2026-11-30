@@ -213,12 +213,12 @@ MATCH static void func_801F35B0(void) {
     }
     Area_DeisDrawRays();
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_UIMessageRequest == 0x12 && g_ScenarioState.step == 0xC) {
-        task         = SELF(Actor);
-        task->timer  = 0;
-        task->vel.x  = 40960;
-        task->vel.y  = 45056;
-        task->unk_18 = 0;
-        task->unk_1C = 0;
+        task          = SELF(Actor);
+        task->timer   = 0;
+        task->vel.x   = 40960;
+        task->vel.y   = 45056;
+        task->vars[0] = 0;
+        task->vars[1] = 0;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -235,10 +235,10 @@ MATCH static void Area_DeisRayBlast(void) {
     }
     Area_DeisDrawRing(&SELF(Actor)->pos, SELF(Actor)->vel.x, SELF(Actor)->vel.y);
     work = SELF(Actor);
-    work->unk_18 += 128;
-    work->unk_1C += 140;
-    work->vel.x -= work->unk_18;
-    work->vel.y -= work->unk_1C;
+    work->vars[0] += 128;
+    work->vars[1] += 140;
+    work->vel.x -= work->vars[0];
+    work->vel.y -= work->vars[1];
     if (work->vel.x < 0) {
         work->vel.x = 0;
     }
@@ -354,13 +354,13 @@ MATCH static void Area_DeisBurstFly(void) {
     }
     Area_UpdateSpawnSlots();
     Area_DeisBurstDrawShards();
-    Area_DrawYellowLine(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
+    Area_DrawYellowLine(&SELF(Actor)->vars[0], &SELF(Actor)->pos.x, 0x40);
     task = SELF(Actor);
     task->vel.x -= 0x800;
     task->vel.y -= 0x200;
-    task->unk_18 += task->vel.x;
+    task->vars[0] += task->vel.x;
     task->work[0] -= 4;
-    task->unk_1C += task->vel.y;
+    task->vars[1] += task->vel.y;
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & 0xFF)) {
         SELF(Actor)->timer = 128;
@@ -379,7 +379,7 @@ MATCH static void Area_DeisBurstFlyWait(void) {
     }
     Area_UpdateSpawnSlots();
     Area_DeisBurstDrawShards();
-    Area_DrawYellowLine(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
+    Area_DrawYellowLine(&SELF(Actor)->vars[0], &SELF(Actor)->pos.x, 0x40);
     if (*g_ScriptVars == 0x18) {
         SELF(Actor)->work[0] = 0x80;
         SELF(Actor)->timer   = 8;
@@ -395,7 +395,7 @@ MATCH static void Area_DeisBurstFade(void) {
     SELF(Actor)->screen_x -= 0x10;
     SELF(Actor)->work[0] -= 8;
     Area_UpdateSpawnSlots();
-    Area_DrawYellowLine(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, SELF(Actor)->work[0]);
+    Area_DrawYellowLine(&SELF(Actor)->vars[0], &SELF(Actor)->pos.x, SELF(Actor)->work[0]);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         Actor_Clear();

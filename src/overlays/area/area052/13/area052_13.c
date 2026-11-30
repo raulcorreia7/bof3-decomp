@@ -165,18 +165,18 @@ MATCH static void Area_BlockCellsUnderActor(void) {
         g_ScriptState->cursor -= 2;
         return;
     }
-    column              = FIX_INT(SELF(Actor)->pos.x.fixed - COORD_HALF);
-    row                 = FIX_INT(SELF(Actor)->pos.y.fixed - COORD_HALF);
-    SELF(Actor)->unk_18 = 0;
-    SELF(Actor)->unk_1C = 0;
-    i                   = 0;
+    column               = FIX_INT(SELF(Actor)->pos.x.fixed - COORD_HALF);
+    row                  = FIX_INT(SELF(Actor)->pos.y.fixed - COORD_HALF);
+    SELF(Actor)->vars[0] = 0;
+    SELF(Actor)->vars[1] = 0;
+    i                    = 0;
     do {
         Area_HeightSet((s16)column + i, (s16)row, 0x10);
         cell = (s16)(i + column);
-        SELF(Actor)->unk_18 |= (u8)Area_CellGetCode(cell, (s16)row) << (i * 8);
+        SELF(Actor)->vars[0] |= (u8)Area_CellGetCode(cell, (s16)row) << (i * 8);
         Area_CellSetCode((s16)column + i, (s16)row, 0x11);
         Area_HeightSet((s16)column + i, (s16)row + 1, 0x10);
-        SELF(Actor)->unk_1C |= (u8)Area_CellGetCode(cell, (s16)((s16)row + 1)) << (i * 8);
+        SELF(Actor)->vars[1] |= (u8)Area_CellGetCode(cell, (s16)((s16)row + 1)) << (i * 8);
         Area_CellSetCode((s16)column + i, (s16)row + 1, 0x11);
         i++;
     } while (i < 2);
@@ -189,16 +189,16 @@ MATCH static void Area_BlockShiftZ(void) {
 
     if ((u8)Area_GetCursor(&x.fixed, &y.fixed) != 0) {
         Area_HeightSet(COORD_INT(x), COORD_INT(y), 0);
-        Area_CellSetCode(COORD_INT(x), COORD_INT(y), (u8)SELF(Actor)->unk_18);
+        Area_CellSetCode(COORD_INT(x), COORD_INT(y), (u8)SELF(Actor)->vars[0]);
         Area_HeightSet(COORD_INT(x) + 1, COORD_INT(y), 0);
-        Area_CellSetCode(COORD_INT(x) + 1, COORD_INT(y), (u8)(SELF(Actor)->unk_18 >> 8));
-        SELF(Actor)->unk_18 = SELF(Actor)->unk_1C;
-        SELF(Actor)->unk_1C = 0;
+        Area_CellSetCode(COORD_INT(x) + 1, COORD_INT(y), (u8)(SELF(Actor)->vars[0] >> 8));
+        SELF(Actor)->vars[0] = SELF(Actor)->vars[1];
+        SELF(Actor)->vars[1] = 0;
         Area_HeightSet(COORD_INT(x), COORD_INT(y) += 2, 0x10);
-        SELF(Actor)->unk_1C |= (u8)Area_CellGetCode(COORD_INT(x), COORD_INT(y));
+        SELF(Actor)->vars[1] |= (u8)Area_CellGetCode(COORD_INT(x), COORD_INT(y));
         Area_CellSetCode(COORD_INT(x), COORD_INT(y), 0x11);
         Area_HeightSet(++COORD_INT(x), COORD_INT(y), 0x10);
-        SELF(Actor)->unk_1C |= (u8)Area_CellGetCode(COORD_INT(x), COORD_INT(y)) << 8;
+        SELF(Actor)->vars[1] |= (u8)Area_CellGetCode(COORD_INT(x), COORD_INT(y)) << 8;
         Area_CellSetCode(COORD_INT(x), COORD_INT(y), 0x11);
         SELF(Actor)->direction = FACING_DOWN;
         Area_MoveActorRoute(g_ScriptState, 5);
@@ -227,14 +227,14 @@ MATCH static void func_801F35A0(void) {
     row            = 0x29;
     do {
         Area_HeightSet(initial_column + (i & BYTE_MASK), row, 0);
-        Area_CellSetCode(initial_column + (i & BYTE_MASK), row, (SELF(Actor)->unk_18 >> ((i & BYTE_MASK) * 8)) & 0xFF);
+        Area_CellSetCode(initial_column + (i & BYTE_MASK), row, (SELF(Actor)->vars[0] >> ((i & BYTE_MASK) * 8)) & 0xFF);
         Area_HeightSet(initial_column + (i & BYTE_MASK), row + 1, 0);
-        Area_CellSetCode(initial_column + (i & BYTE_MASK), row + 1, (SELF(Actor)->unk_1C >> ((i & BYTE_MASK) * 8)) & 0xFF);
+        Area_CellSetCode(initial_column + (i & BYTE_MASK), row + 1, (SELF(Actor)->vars[1] >> ((i & BYTE_MASK) * 8)) & 0xFF);
         i++;
     } while ((u32)(i & BYTE_MASK) < 2U);
 
-    SELF(Actor)->unk_18      = 0;
-    SELF(Actor)->unk_1C      = 0;
+    SELF(Actor)->vars[0]     = 0;
+    SELF(Actor)->vars[1]     = 0;
     SELF(Actor)->pos.y.fixed = TO_COORD_HALF(7);
     i                        = 0;
     column                   = FIX_INT(column_fixed);
@@ -244,11 +244,11 @@ MATCH static void func_801F35A0(void) {
     do {
         Area_HeightSet(column + (i & BYTE_MASK), row, 0x10);
         read_index = i;
-        SELF(Actor)->unk_18 |= (u8)Area_CellGetCode(read_index + cell_column, row) << ((i & BYTE_MASK) * 8);
+        SELF(Actor)->vars[0] |= (u8)Area_CellGetCode(read_index + cell_column, row) << ((i & BYTE_MASK) * 8);
         Area_CellSetCode(column + (i & BYTE_MASK), row, 0x11);
         Area_HeightSet(column + (i & BYTE_MASK), row + 1, 0x10);
         read_index = i;
-        SELF(Actor)->unk_1C |= (u8)Area_CellGetCode(read_index + cell_column, (s16)(row + 1)) << ((i & BYTE_MASK) * 8);
+        SELF(Actor)->vars[1] |= (u8)Area_CellGetCode(read_index + cell_column, (s16)(row + 1)) << ((i & BYTE_MASK) * 8);
         Area_CellSetCode(column + (i & BYTE_MASK), row + 1, 0x11);
         i++;
     } while ((u32)(i & BYTE_MASK) < 2U);
@@ -294,18 +294,18 @@ NON_MATCHING void Area_BlockShiftX(s32 x, s32 y) {
     column = FIX_INT(x);
     row    = FIX_INT(y);
     Area_HeightSet(column, row, 0);
-    Area_CellSetCode(column, row, (u8)SELF(Actor)->unk_18);
+    Area_CellSetCode(column, row, (u8)SELF(Actor)->vars[0]);
     Area_HeightSet(column, row + 1, 0);
-    Area_CellSetCode(column, row + 1, (u8)SELF(Actor)->unk_1C);
+    Area_CellSetCode(column, row + 1, (u8)SELF(Actor)->vars[1]);
     column += 2;
-    SELF(Actor)->unk_18 >>= 8;
-    SELF(Actor)->unk_1C >>= 8;
+    SELF(Actor)->vars[0] >>= 8;
+    SELF(Actor)->vars[1] >>= 8;
     Area_HeightSet(column, row, 0x10);
-    SELF(Actor)->unk_18 |= (u8)Area_CellGetCode(column, row) << 8;
+    SELF(Actor)->vars[0] |= (u8)Area_CellGetCode(column, row) << 8;
     Area_CellSetCode(column, row, 0x11);
     row++;
     Area_HeightSet(column, row, 0x10);
-    SELF(Actor)->unk_1C |= (u8)Area_CellGetCode(column, row) << 8;
+    SELF(Actor)->vars[1] |= (u8)Area_CellGetCode(column, row) << 8;
     Area_CellSetCode(column, row, 0x11);
     SELF(Actor)->direction = FACING_RIGHT;
     Area_MoveActorRoute(g_ScriptState, 3);
@@ -325,12 +325,12 @@ MATCH static void Area_BlockDropColumn(s32 x, s32 y) {
     column      = FIX_INT(x) + 1;
     row         = row_integer;
     Area_HeightSet(column, row, 0);
-    func_801A4BC0(column, row, (u8)(SELF(Actor)->unk_18 >> 8));
+    func_801A4BC0(column, row, (u8)(SELF(Actor)->vars[0] >> 8));
     row++;
     Area_HeightSet(column, row, 0);
-    func_801A4BC0(column, row, (u8)(SELF(Actor)->unk_1C >> 8));
-    SELF(Actor)->unk_18 <<= 8;
-    SELF(Actor)->unk_1C <<= 8;
+    func_801A4BC0(column, row, (u8)(SELF(Actor)->vars[1] >> 8));
+    SELF(Actor)->vars[0] <<= 8;
+    SELF(Actor)->vars[1] <<= 8;
 }
 
 /* func_801F3C4C */
@@ -344,9 +344,9 @@ MATCH static void Area_BlockRestore(s32 x, s32 y) {
     row    = FIX_INT(y);
     do {
         Area_HeightSet(column + i, row, 0);
-        Area_CellSetCode(column + i, row, (SELF(Actor)->unk_18 >> (i * 8)) & 0xFF);
+        Area_CellSetCode(column + i, row, (SELF(Actor)->vars[0] >> (i * 8)) & 0xFF);
         Area_HeightSet(column + i, row + 1, 0);
-        Area_CellSetCode(column + i, row + 1, (SELF(Actor)->unk_1C >> (i * 8)) & 0xFF);
+        Area_CellSetCode(column + i, row + 1, (SELF(Actor)->vars[1] >> (i * 8)) & 0xFF);
         i++;
     } while (i < 2);
 }
@@ -573,10 +573,10 @@ MATCH static void Area_BlockShiftXBack(void) {
 
     Area_GetCursor(&x.fixed, &y.fixed);
     Area_HeightSet(--COORD_INT(x), COORD_INT(y), 0x10);
-    SELF(Actor)->unk_18 |= (u8)Area_CellGetCode(COORD_INT(x), COORD_INT(y));
+    SELF(Actor)->vars[0] |= (u8)Area_CellGetCode(COORD_INT(x), COORD_INT(y));
     func_801A4BC0(COORD_INT(x), COORD_INT(y), 0x11);
     Area_HeightSet(COORD_INT(x), ++COORD_INT(y), 0x10);
-    SELF(Actor)->unk_1C |= (u8)Area_CellGetCode(COORD_INT(x), COORD_INT(y));
+    SELF(Actor)->vars[1] |= (u8)Area_CellGetCode(COORD_INT(x), COORD_INT(y));
     func_801A4BC0(COORD_INT(x), COORD_INT(y), 0x11);
     SELF(Actor)->direction = FACING_LEFT;
     Area_MoveActorRoute(g_ScriptState, 7);

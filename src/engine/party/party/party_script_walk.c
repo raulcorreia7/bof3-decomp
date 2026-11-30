@@ -191,7 +191,7 @@ MATCH void Party_ScriptWalkFadeIn(void) {
 }
 
 /* func_801B70D4 */
-/* Places the actor on party actor unk_18, offset by row unk_1C, then runs the script walk. */
+/* Places the actor on party actor vars[0], offset by row vars[1], then runs the script walk. */
 MATCH void Party_AttachRun(void) {
     Actor* work;
     s32    delta[3];
@@ -199,13 +199,13 @@ MATCH void Party_AttachRun(void) {
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->active_flags |= 0x20;
         work              = SELF(Actor);
-        work->pos.x.fixed = g_PartyActors[work->unk_18].pos.x.fixed;
-        work->pos.y.fixed = g_PartyActors[work->unk_18].pos.y.fixed;
-        work->pos.z.fixed = FIELD(s32, &g_PartyActors[0].pos.z.fixed, work->unk_18 * ACTOR_SIZE);
-        work->angle.x     = g_PartyActors[work->unk_18].angle.x;
-        work->angle.y     = g_PartyActors[work->unk_18].angle.y;
-        work->angle.z     = g_PartyActors[work->unk_18].angle.z;
-        func_801AC1DC(delta, LOBU(SELF(Actor)->unk_1C));
+        work->pos.x.fixed = g_PartyActors[work->vars[0]].pos.x.fixed;
+        work->pos.y.fixed = g_PartyActors[work->vars[0]].pos.y.fixed;
+        work->pos.z.fixed = FIELD(s32, &g_PartyActors[0].pos.z.fixed, work->vars[0] * ACTOR_SIZE);
+        work->angle.x     = g_PartyActors[work->vars[0]].angle.x;
+        work->angle.y     = g_PartyActors[work->vars[0]].angle.y;
+        work->angle.z     = g_PartyActors[work->vars[0]].angle.z;
+        func_801AC1DC(delta, LOBU(SELF(Actor)->vars[1]));
         work = SELF(Actor);
         work->pos.x.fixed += delta[0];
         work->pos.y.fixed += delta[1];

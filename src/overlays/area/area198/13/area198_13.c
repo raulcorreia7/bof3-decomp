@@ -247,7 +247,7 @@ MATCH static void func_801F36B4(void) {
         SELF(Actor)->vel.x            = 0;
         SELF(Actor)->timer            = 0x10;
         COORD_INT(SELF(Actor)->pos.z) = (RANDOM_MOD(30) - 6) << 5;
-        SELF(Actor)->unk_2B           = 1;
+        SELF(Actor)->rotation         = 1;
         do {
             x = RANDOM_MOD(14) + 0x10;
             y = RANDOM_MOD(25) + 0xB;

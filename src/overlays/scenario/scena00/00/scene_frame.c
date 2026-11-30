@@ -1085,8 +1085,8 @@ MATCH static void Scene_ModeEnterArea(void) {
             goto block_7;
         }
         if (g_ScriptVars[2] == 3) {
-            g_PartyActors[3].unk_18      = selection;
-            g_PartyActors[3].unk_1C      = 4;
+            g_PartyActors[3].vars[0]     = selection;
+            g_PartyActors[3].vars[1]     = 4;
             g_PartyActors[3].header.mode = 7;
             state3                       = &g_AreaCameraAngle.vz;
             *state3                      = *state3 + 0x155;
@@ -1116,10 +1116,10 @@ MATCH static void Scene_ModeEnterArea(void) {
     }
     func_801F9868();
     if (g_GameAreaId == AREA_ID_NO_TEXT_25) {
-        g_Actors[0].unk_18      = 2;
-        D_801468A4              = 2;
-        g_PartyActors[2].unk_18 = 1;
-        g_PartyActors[2].unk_1C = 3;
+        g_Actors[0].vars[0]      = 2;
+        D_801468A4               = 2;
+        g_PartyActors[2].vars[0] = 1;
+        g_PartyActors[2].vars[1] = 3;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
         g_ScenarioState.state_04 = 0xB;
         g_ScenarioState.timer_06 = 20;
