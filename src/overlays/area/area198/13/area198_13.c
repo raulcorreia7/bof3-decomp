@@ -316,7 +316,7 @@ MATCH static void func_801F3B98(void) {
     SELF(Actor)->scale.y          = actor->scale.y;
     SELF(Actor)->screen_x         = actor->screen_x;
     SELF(Actor)->screen_y         = actor->screen_y;
-    SELF(Actor)->unk_32           = actor->unk_32;
+    SELF(Actor)->sort_key         = actor->sort_key;
     SELF(Actor)->unk_60           = actor->unk_60;
     SELF(Actor)->draw_layer       = 6;
     if (SELF(Actor)->unk_48 != 0) {

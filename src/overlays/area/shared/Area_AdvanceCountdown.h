@@ -11,7 +11,7 @@ MATCH static void Area_AdvanceCountdown(void) {
         }
         SELF(Actor)->header.step = 1;
     }
-    if ((s16)SELF(Actor)->unk_32 != 0) {
+    if ((s16)SELF(Actor)->sort_key != 0) {
         Area_Update(0);
     } else {
         Area_Update(-1);

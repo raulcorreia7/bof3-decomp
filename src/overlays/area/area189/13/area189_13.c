@@ -256,7 +256,7 @@ MATCH static void Area_DesertMapSkyFollow(void) {
     vertex                    = g_ScratchPadVectors;
     screen                    = D_1F800034;
     /* Stored through a pointer: a member store lets the scroll loads move above it. */
-    out                       = &SELF(Actor)->unk_32;
+    out                       = &SELF(Actor)->sort_key;
     *out                      = 0x3200;
     vertex->vx                = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
     g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
