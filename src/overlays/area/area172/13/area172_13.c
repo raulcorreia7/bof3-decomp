@@ -322,7 +322,7 @@ MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
     u16      size[2];
     u16      scale[2];
     DVECTOR  screen;
-    POLY_G3* primitive;
+    POLY_G3* prim;
     s16      radius;
     u16      angle;
     u8       core;
@@ -335,22 +335,22 @@ MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
     radius = scale[0] + (g_FrameCount & 1);
     angle  = 0;
     do {
-        primitive = GFX_BeginPolyG3(1);
-        setXY2(primitive, screen.vx, screen.vy, screen.vx + FIXED_MUL(radius, rcos((u16)angle)), screen.vy + FIXED_MUL(radius, rsin((u16)angle)));
+        prim = GFX_BeginPolyG3(1);
+        setXY2(prim, screen.vx, screen.vy, screen.vx + FIXED_MUL(radius, rcos((u16)angle)), screen.vy + FIXED_MUL(radius, rsin((u16)angle)));
         angle += 128;
-        primitive->x2 = screen.vx + FIXED_MUL(radius, rcos((u16)angle));
-        primitive->y2 = screen.vy + FIXED_MUL(radius, rsin((u16)angle));
-        core          = slot->core_shade;
-        primitive->b0 = core;
-        primitive->g0 = core;
-        primitive->r0 = core;
-        rim           = slot->rim_shade;
-        primitive->b2 = rim;
-        primitive->g2 = rim;
-        primitive->r2 = rim;
-        primitive->b1 = rim;
-        primitive->g1 = rim;
-        primitive->r1 = rim;
+        prim->x2 = screen.vx + FIXED_MUL(radius, rcos((u16)angle));
+        prim->y2 = screen.vy + FIXED_MUL(radius, rsin((u16)angle));
+        core     = slot->core_shade;
+        prim->b0 = core;
+        prim->g0 = core;
+        prim->r0 = core;
+        rim      = slot->rim_shade;
+        prim->b2 = rim;
+        prim->g2 = rim;
+        prim->r2 = rim;
+        prim->b1 = rim;
+        prim->g1 = rim;
+        prim->r1 = rim;
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G3));
     } while ((u16)angle < ONE);
 }
@@ -358,18 +358,18 @@ MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
 /* func_801F3BFC */
 MATCH void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
     SpinEffect* work;
-    POLY_G3*    primitive;
+    POLY_G3*    prim;
     s32         point[3];
     s16         fade;
     s16         tmp;
     s16         shade;
 
-    work      = (SpinEffect*)spin;
-    primitive = GFX_CURSOR(POLY_G3);
+    work = (SpinEffect*)spin;
+    prim = GFX_CURSOR(POLY_G3);
 
-    SetPolyG3(primitive);
-    PSX_SET_SEMI_TRANSPARENT(primitive);
-    Camera_ProjectPoint(&work->origin.x, POLY_XY(primitive, 0));
+    SetPolyG3(prim);
+    PSX_SET_SEMI_TRANSPARENT(prim);
+    Camera_ProjectPoint(&work->origin.x, POLY_XY(prim, 0));
 
     point[0] = ((rcos(work->spin_angle) * work->vertex_a.vx - rsin(work->spin_angle) * work->vertex_a.vy) >> 8) * work->scale;
     point[1] = ((rsin(work->spin_angle) * work->vertex_a.vx + rcos(work->spin_angle) * work->vertex_a.vy) >> 8) * work->scale;
@@ -377,7 +377,7 @@ MATCH void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
     point[0] += work->origin.x;
     point[1] += work->origin.y;
     point[2] += work->origin.z;
-    Camera_ProjectPoint(point, POLY_XY(primitive, 1));
+    Camera_ProjectPoint(point, POLY_XY(prim, 1));
 
     point[0] = ((rcos(work->spin_angle) * work->vertex_b.vx - rsin(work->spin_angle) * work->vertex_b.vy) >> 8) * work->scale;
     point[1] = ((rsin(work->spin_angle) * work->vertex_b.vx + rcos(work->spin_angle) * work->vertex_b.vy) >> 8) * work->scale;
@@ -385,7 +385,7 @@ MATCH void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
     point[0] += work->origin.x;
     point[1] += work->origin.y;
     point[2] += work->origin.z;
-    Camera_ProjectPoint(point, POLY_XY(primitive, 2));
+    Camera_ProjectPoint(point, POLY_XY(prim, 2));
 
     fade = work->fade;
     tmp  = fade;
@@ -398,9 +398,9 @@ MATCH void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
         }
     }
 
-    setRGB0(primitive, shade, shade, shade);
-    setRGB1(primitive, 0, 0, 0);
-    setRGB2(primitive, 0, 0, 0);
+    setRGB0(prim, shade, shade, shade);
+    setRGB1(prim, 0, 0, 0);
+    setRGB2(prim, 0, 0, 0);
 
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G3));
 }

@@ -904,15 +904,15 @@ MATCH static void BMagic_KaiserBreathFreeParticle(void) {
 MATCH static void BMagic_KaiserBreathProjectParticle(void) {
     BMagicEffect* work;
     s16           vec[3];
-    TILE_1*       primitive;
+    TILE_1*       prim;
 
-    work      = g_BMagicKaiserBreathParticle;
-    vec[0]    = (work->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
-    primitive = GFX_CURSOR(TILE_1);
-    vec[1]    = (work->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
-    vec[2]    = -(COORD_INT(work->pos.z) / 2);
-    SetTile1(primitive);
-    RotTransPers((SVECTOR*)vec, (long*)&primitive->x0, (long*)vec, (long*)&vec[2]);
-    g_BMagicKaiserBreathParticle->unk_20 = primitive->x0;
-    g_BMagicKaiserBreathParticle->unk_22 = primitive->y0;
+    work   = g_BMagicKaiserBreathParticle;
+    vec[0] = (work->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+    prim   = GFX_CURSOR(TILE_1);
+    vec[1] = (work->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
+    vec[2] = -(COORD_INT(work->pos.z) / 2);
+    SetTile1(prim);
+    RotTransPers((SVECTOR*)vec, (long*)&prim->x0, (long*)vec, (long*)&vec[2]);
+    g_BMagicKaiserBreathParticle->unk_20 = prim->x0;
+    g_BMagicKaiserBreathParticle->unk_22 = prim->y0;
 }

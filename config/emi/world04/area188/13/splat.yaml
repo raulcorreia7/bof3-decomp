@@ -7,7 +7,7 @@ segments:
     align: 4
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
-      - [0x0, .data, g_AreaModuleId]
+      - [0x0, .data, overlay_header]
       - [0x4, .rodata, area_spin_triangle]
       - [0x3C, c, area188_13]
       - [0xEDC, c, area_spawn_slots]

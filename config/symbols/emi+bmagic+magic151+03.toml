@@ -49,7 +49,7 @@ BMagic_AccessionBandUpdate = { addr = 0x801F10E8, type = "func", source = "Runs 
 BMagic_AccessionBandStart = { addr = 0x801F11E0, type = "func", source = "When its delay runs out places the band at the battler and picks its random phase." }
 BMagic_AccessionBandGrow = { addr = 0x801F129C, type = "func", source = "Counts the band's phase up by 1 and its timer by 4 until 16, then loads the wait of 8." }
 Effect_Wait = { addr = 0x801F1318, type = "func", source = "Raises the effect ticker (byte 0x0B) and counts the effect timer (byte 0x09) down; advances header.step (byte 0x02) at zero in magic151 (Accession)." }
-Effect_CountDownByTwoAndFinish = { addr = 0x801F1380, type = "func", source = "Raises the effect ticker (byte 0x0B) and counts the effect counter (byte 0x0A) down by two; at zero lowers the active battler's ticker and clears the effect in magic151 (Accession)." }
+Effect_CountDownByTwoAndEnd = { addr = 0x801F1380, type = "func", source = "Raises the effect ticker (byte 0x0B) and counts the effect counter (byte 0x0A) down by two; at zero lowers the active battler's ticker and clears the effect in magic151 (Accession)." }
 Effect_SetActorMatrixQuarterRoll = { addr = 0x801F1408, type = "func", source = "Sets the actor's GTE matrix like Effect_SetActorMatrix, rolled a quarter turn when bit 0 of the facing is set in magic151 (Accession)." }
 BMagic_AccessionDrawBand = { addr = 0x801F14D0, type = "func", source = "Draws seventeen steps of four quads: a ring band that sways with the phase and jitters its radius by jitter_mask." }
 BMagic_AccessionGlowUpdate = { addr = 0x801F1C3C, type = "func", source = "Runs the glow's step and, once started, draws its inner and outer rings." }

@@ -154,6 +154,7 @@ Battle_DrawPartyPanel = { addr = 0x801D750C, type = "func", source = "Draws the 
 Battle_DrawPanels = { addr = 0x801D7A40, type = "func", source = "Draws the queued battle panels and the two entrance origins around (x, y)." }
 Battle_DrawIcon = { addr = 0x801D7D10, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawMessagePanelFrame = { addr = 0x801D7EB0, type = "func", source = "BattleDrawPanelFrame of the message panel size; called by Battle_DrawMessagePanel, Battle_SlideOutMessagePanel and Battle_UpdateEventPanel" }
+Battle_DrawSmallPanelFrame = { addr = 0x801D8090, type = "func", source = "draws a 6 by 4 panel frame at the position" }
 Battle_DrawEventPanelFrame = { addr = 0x801D8270, type = "func", source = "BattleDrawPanelFrame of the event panel size; called by the event panel text draw" }
 Battle_DrawEnemyPanel = { addr = 0x801D8690, type = "func", source = "battle/03: draws the enemy selection panel placed by Battle_PlaceEnemyPanel (frame via Battle_DrawWindowTile and Battle_DrawPanelShape, name via UI_TextDrawString, border via Battle_DrawPanelLine and Battle_DrawLine)" }
 Battle_DrawEnemyNamePanel = { addr = 0x801D8AE4, type = "func", source = "Draws the 0x4B-pixel name panel of enemy slot minus 3 at (x, y) in the window style colour, with the enemy name text when func_801DA69C allows it and an icon in place when its unk_7F is 1." }
@@ -236,7 +237,9 @@ Battle_SetTextActionName = { addr = 0x801DE94C, type = "func", source = "Copies 
 Battle_SetTextPartyName = { addr = 0x801DE9A8, type = "func", source = "Sets the party battler name for battle messages." }
 Battle_SetTextEnemyName = { addr = 0x801DEA18, type = "func", source = "Sets the enemy name for battle messages." }
 Battle_ShowMessage = { addr = 0x801DEA64, type = "func", source = "Submits a battle message slot to the message system." }
+Battle_PlayVictorySE = { addr = 0x801DEAE0, type = "func", source = "picks a victory sound effect id by the result mode" }
 Battle_QueueScriptMessage = { addr = 0x801DEBC4, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_CopyTextPadded = { addr = 0x801DEC28, type = "func", source = "copies the text into the buffer padded to the width" }
 Battle_UpdateParty = { addr = 0x801DECE0, type = "func", source = "Runs active party members in battle." }
 Battle_UpdatePartyActors = { addr = 0x801DED54, type = "func", source = "Redraws the active party members in battle." }
 Battle_StepActorAnim = { addr = 0x801DEDE4, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -285,6 +288,7 @@ Battle_PartyWaitAnimNextStep = { addr = 0x801E19DC, type = "func", source = "ani
 Battle_PartyPayCommandAp = { addr = 0x801E1A14, type = "func", source = "an ability command spends unk_E8 AP and the command is cleared" }
 Battle_PartyDoNothing_801E1ADC = { addr = 0x801E1ADC, type = "func", source = "empty; step 2 of the mode 8 routines" }
 Battle_PartyStepAnim = { addr = 0x801E1AE4, type = "func", source = "calls Battle_StepActorAnim" }
+Battle_PartySetBlocked = { addr = 0x801E1B04, type = "func", source = "stores whether the party member is blocked in the tick" }
 Battle_PartyResetWhenEffectPlaying = { addr = 0x801E1B2C, type = "func", source = "effect-playing flag set: resets to mode 2" }
 Battle_PartyDoNothing_801E1B5C = { addr = 0x801E1B5C, type = "func", source = "empty; slot 9 of g_BattlePartyModeHandlers" }
 Battle_PartyRunMode10 = { addr = 0x801E1B64, type = "func", source = "dispatches the mode 10 table by header.step" }
@@ -396,6 +400,8 @@ Battle_StartScreenFade = { addr = 0x801E6990, type = "func", source = "Screen fa
 Battle_RaiseScreenFade = { addr = 0x801E69C0, type = "func", source = "Screen fade step 1: fills the screen with the fade level and raises it to 0xFF." }
 Battle_HoldScreenFade = { addr = 0x801E6A54, type = "func", source = "Screen fade step 2: fills the screen with the held fade level." }
 Battle_DispatchScreenEffectMode = { addr = 0x801E6AA0, type = "func", source = "dispatches a local routine table by header.mode, then Area_AddActor" }
+Battle_ScreenFlashWaitAnim = { addr = 0x801E6BC8, type = "func", source = "waits for the animation loop then loads the countdown" }
+Battle_ScreenFlashCountdown = { addr = 0x801E6C20, type = "func", source = "plays the animation until the countdown ends then sets the flag" }
 Battle_UpdateAilmentActor = { addr = 0x801E6C84, type = "func", source = "Runs the ailment actor step while blind, silenced or asleep; not during the result." }
 Battle_WaitAilment = { addr = 0x801E6D28, type = "func", source = "Ailment actor step 0: waits until the effect battler is blind, silenced or asleep." }
 Battle_StartAilmentActor = { addr = 0x801E6E54, type = "func", source = "Ailment actor step 1: picks the ailment script and starts its actor." }
@@ -443,6 +449,7 @@ Battle_MovePanel = { addr = 0x801E9FDC, type = "func", source = "Moves the activ
 Battle_LightPanel = { addr = 0x801EA174, type = "func", source = "Sets the current panel's lit flag and moves to its next state." }
 Battle_DimPanel = { addr = 0x801EA1A4, type = "func", source = "Clears the current panel's lit flag, restores its position and returns to its previous state." }
 Battle_DispatchPanelTaskStep = { addr = 0x801EA1E0, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_StepGaugeScale = { addr = 0x801EA254, type = "func", source = "moves the gauge value toward its target and rescales the bar" }
 Battle_UpdateEventPanel = { addr = 0x801EA650, type = "func", source = "Event panel mode: runs the state step and draws the queued event's text." }
 Battle_SlideInEventPanel = { addr = 0x801EA728, type = "func", source = "Event panel state 0: slides the panel down to y 0x12." }
 Battle_DoNothing_801EA76C = { addr = 0x801EA76C, type = "func", source = "empty" }

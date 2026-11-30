@@ -51,7 +51,7 @@
 
 /* Clear the message request and set the master panel sub-step when the menu
  * selection arms it. */
-#define WORLD_FINISH_ANSWER_MESSAGE(substep) \
+#define WORLD_END_ANSWER_MESSAGE(substep)    \
     do {                                     \
         if (MENU_SELECTION_ARMED()) {        \
             g_MenuMasterSubStep = (substep); \

@@ -10,11 +10,11 @@ MATCH s32 Area_RunStep_801F2C04(void) {
 /* Area_SlideStart */
 /* func_801F2C48 */
 MATCH void Area_SlideStart(void) {
-    u8 idx;
+    u8 index;
 
     SELF(Actor)->param.unk_0B = COORD_INT(SELF(Actor)->pos.x);
-    idx                       = SELF(Actor)->param.unk_0B;
-    if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[idx]], D_801F42D0[idx])) {
+    index                     = SELF(Actor)->param.unk_0B;
+    if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[index]], D_801F42D0[index])) {
         SELF(Actor)->header.step = 3;
         SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.unk_0B] + 2;
     } else {
@@ -387,12 +387,12 @@ MATCH void Area_AnswerTradeItems(void) {
 
 /* func_801F3CD4 */
 MATCH s32 Area_AnswerMasterSubStep3(void) {
-    WORLD_FINISH_ANSWER_MESSAGE(3);
+    WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* func_801F3D04 */
 MATCH void Area_AnswerMasterSubStep5(void) {
-    WORLD_FINISH_ANSWER_MESSAGE(5);
+    WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F3D34 */

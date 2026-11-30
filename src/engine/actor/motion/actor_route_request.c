@@ -14,11 +14,12 @@ MATCH void Actor_RequestRoute(u8 route_index) {
     SELF(Actor)->mirror = s_RouteStepScratch[index + 1];
 }
 
-MATCH void* func_801B5C54(void) {
+/* func_801B5C54 */
+MATCH void* Actor_FindExamineRecord(void) {
     Actor*    work;
     TileRuns* entry;
     TileRun*  run;
-    TileRun*  cur;
+    TileRun*  current;
     s32       index;
     s32       sub;
     s32       limit;
@@ -34,12 +35,12 @@ MATCH void* func_801B5C54(void) {
     run   = entry->runs;
     if (index < 0)
         return NULL;
-    work = SELF(Actor);
+    work    = SELF(Actor);
     /* Spelled run - -index: retail adds the scaled index before the base (&run[index] swaps the addu). */
-    cur  = run - -index;
-    for (; index >= 0; index--, cur--) {
-        sub = cur->length - 1;
-        run = cur;
+    current = run - -index;
+    for (; index >= 0; index--, current--) {
+        sub = current->length - 1;
+        run = current;
         for (; sub >= 0; sub--) {
             if (work->voice_flags.scene_flag == 0) {
                 limit = 1;

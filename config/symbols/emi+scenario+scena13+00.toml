@@ -20,8 +20,18 @@ Scene_ModeStart = { addr = 0x801F7D50, type = "func", source = "Scenario mode 0:
 Scene_ModeEnterArea = { addr = 0x801F7DBC, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F8474, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_ModeIdle = { addr = 0x801F84B0, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_Mode1Run = { addr = 0x801F84B8, type = "func", source = "runs entry 1 of the scene mode table" }
+Scene_Mode2Run = { addr = 0x801F873C, type = "func", source = "runs entry 2 of the scene mode table" }
+Scene_Mode3Run = { addr = 0x801F8DFC, type = "func", source = "runs entry 3 of the scene mode table" }
+Scene_Mode4Run = { addr = 0x801F9570, type = "func", source = "runs entry 4 of the scene mode table" }
+Scene_Mode5Run = { addr = 0x801F9A44, type = "func", source = "runs entry 5 of the scene mode table" }
+Scene_PulseVoiceVolume = { addr = 0x801F9E70, type = "func", source = "sets the volume of voice 0x11 from the absolute sine of the phase" }
+Scene_Mode6Run = { addr = 0x801F9F18, type = "func", source = "runs entry 6 of the scene mode table" }
+Scene_Mode7Run = { addr = 0x801FA844, type = "func", source = "runs entry 7 of the scene mode table" }
+Scene_ShowCaption = { addr = 0x801FAFA0, type = "func", source = "draws the caption of the message index for the given frames" }
 GFX_PaletteCopyCapped = { addr = 0x801FB0B8, type = "func", source = "Copies 16 colours from 0x80033800, replaces each 5-bit component above the argument limit with the argument, stores them at 0x80037800 with bit 15 set on non-zero colours and raises g_GfxPalettePending." }
 Scene_RestorePalette = { addr = 0x801FB164, type = "func", source = "copies 16 palette words from 0x80033800 to the graphics palette destination and marks the palette pending" }
+Scene_Mode8Run = { addr = 0x801FB1B4, type = "func", source = "runs entry 8 of the scene mode table" }
 Scene_DispatchActor = { addr = 0x801FB350, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_Mode3BeginAtStep5 = { addr = 0x801FB3A4, type = "func", source = "trigger that sets the scene mode to 3 at step 5" }
 Scene_Mode6BeginAtStep25 = { addr = 0x801FB3DC, type = "func", source = "trigger that sets the scene mode to 6 at step 25" }

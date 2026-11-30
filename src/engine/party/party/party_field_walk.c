@@ -35,7 +35,7 @@ MATCH void Party_FloorDamageStart(void) {
     }
     saved                  = SELF(Actor)->direction;
     SELF(Actor)->direction = saved ^ 0x4;
-    mode                   = func_801B9598();
+    mode                   = Party_GetWalkType();
     if (mode == 1 || mode == 3) {
         if ((Area_GetActorFacingStepX() << 24) != 0) {
             SELF(Actor)->timer = 0;
@@ -89,13 +89,14 @@ MATCH void Party_FloorDamageBlink(void) {
     SELF(Actor)->work[0]     = 0;
 }
 
-MATCH s32 func_801B9598(void) {
+/* func_801B9598 */
+MATCH s32 Party_GetWalkType(void) {
     s32 result;
 
     if (SELF(Actor)->voice_flags.scene_flag == 0) {
-        result = func_801B95E0();
+        result = Party_GetWalkTypeSingle();
     } else {
-        result = func_801BA678();
+        result = Party_GetWalkTypeWide();
     }
     return result & BYTE_MASK;
 }
@@ -107,7 +108,8 @@ MATCH s32 func_801B9598(void) {
 #define PAD_C          SP_REF(u8, 0xA)
 #define WDIR           SELF(Actor)->direction
 
-MATCH s32 func_801B95E0(void) {
+/* func_801B95E0 */
+MATCH s32 Party_GetWalkTypeSingle(void) {
     s16 x;
     s16 y;
     s16 y_arg;
@@ -516,8 +518,9 @@ done:
     return 0;
 }
 
+/* func_801BA678 */
 #ifdef NON_MATCHING
-NON_MATCHING s32 func_801BA678(void) {
+NON_MATCHING s32 Party_GetWalkTypeWide(void) {
     s32 near_x;
     s32 ahead_x;
     s32 ahead_y;
@@ -559,9 +562,9 @@ NON_MATCHING s32 func_801BA678(void) {
         near_x++;
     }
     if (D_80181B00[SELF(Actor)->direction][1] == 1) {
-        func_801BBCCC(ahead_x, ahead_y, near_x, COORD_INT(SELF(Actor)->pos.y) + 1);
+        Area_FillWideWalkCells(ahead_x, ahead_y, near_x, COORD_INT(SELF(Actor)->pos.y) + 1);
     } else {
-        func_801BBCCC(ahead_x, ahead_y, near_x, COORD_INT(SELF(Actor)->pos.y));
+        Area_FillWideWalkCells(ahead_x, ahead_y, near_x, COORD_INT(SELF(Actor)->pos.y));
     }
 
     dir = SELF(Actor)->direction;
@@ -782,7 +785,7 @@ NON_MATCHING s32 func_801BA678(void) {
     return 3;
 }
 #else
-INCLUDE_ASM(func_801BA678);
+INCLUDE_ASM(Party_GetWalkTypeWide);
 #endif
 
 /* The retail code never reads $a0; the caller's argument is a leftover register value kept in the prototype. */
@@ -857,7 +860,7 @@ NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
         case 0xE0:
             if ((u8)func_801BB6F0(code2 & 0xFF))
                 return 0xB0;
-            if ((u8)func_801BB760(hx0, hy0))
+            if ((u8)Party_IsStepTooHighRead(hx0, hy0))
                 return 0xFF;
             return code1 & 0xFF;
         case 0x10:
@@ -872,15 +875,15 @@ NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
         case 0x30:
         case 0x40:
         case 0x50:
-            if ((code1 & 0xFF) == 0x52 && (u8)func_801BB760(hx0, hy0) == 0)
+            if ((code1 & 0xFF) == 0x52 && (u8)Party_IsStepTooHighRead(hx0, hy0) == 0)
                 return 0;
             return 0xFF;
         case 0x70:
-            if ((code2 & 0xFF) == key && (u8)func_801BB760(hx0, hy0))
+            if ((code2 & 0xFF) == key && (u8)Party_IsStepTooHighRead(hx0, hy0))
                 return 0x70;
             break;
         case 0x20:
-            if ((u8)func_801BB760(hx0, hy0))
+            if ((u8)Party_IsStepTooHighRead(hx0, hy0))
                 return 0xFF;
             if ((code2 & 0xF0) != key)
                 return code1 & 0xF1;
@@ -909,7 +912,7 @@ NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
         default:
             return code1 & 0xFF;
     }
-    return (u8)func_801BB760(hx0, hy0) ? 0xFF : 0;
+    return (u8)Party_IsStepTooHighRead(hx0, hy0) ? 0xFF : 0;
 }
 #else
 INCLUDE_ASM(func_801BB2B8);
@@ -936,7 +939,8 @@ MATCH bool func_801BB6F0(s32 command) {
     return 0;
 }
 
-MATCH s32 func_801BB760(s32 x, s32 y) {
+/* func_801BB760 */
+MATCH s32 Party_IsStepTooHighRead(s32 x, s32 y) {
     s32 value;
 
     value = ((s32 (*)(s32, s32, u8))Area_HeightReadStep)(x, y, SELF(Actor)->direction);

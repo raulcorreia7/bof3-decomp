@@ -250,7 +250,7 @@ MATCH void Area_WallTrailPush(AreaTrail* trail) {
 MATCH void Area_WallTrailDraw(const void* trail) {
     const u8* work;
     u8        i;
-    LINE_G2*  primitive;
+    LINE_G2*  prim;
     u16       red;
     u32       index;
 
@@ -258,21 +258,21 @@ MATCH void Area_WallTrailDraw(const void* trail) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 896, 256));
     i = 0u;
     do {
-        primitive = GFX_CURSOR(LINE_G2);
-        SetLineG2(primitive);
-        PSX_SET_SEMI_TRANSPARENT(primitive);
+        prim = GFX_CURSOR(LINE_G2);
+        SetLineG2(prim);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         index = i & BYTE_MASK;
 
-        setXY2(primitive, *(s16*)(((const u8*)work + (index << 2) + 24)), *(s16*)(((const u8*)work + (index << 2) + 26)), *(s16*)(((const u8*)work + ((index + 1) << 2) + 24)),
+        setXY2(prim, *(s16*)(((const u8*)work + (index << 2) + 24)), *(s16*)(((const u8*)work + (index << 2) + 26)), *(s16*)(((const u8*)work + ((index + 1) << 2) + 24)),
                *(s16*)(((const u8*)work + ((index + 1) << 2) + 26)));
 
         red = ((32u - index) * 8u);
         red = MIN(red, 0xFFu);
-        setRGB0(primitive, red, 0u, 0u);
+        setRGB0(prim, red, 0u, 0u);
 
         red = ((31u - index) * 8u);
         red = MIN(red, 0xFFu);
-        setRGB1(primitive, red, 0u, 0u);
+        setRGB1(prim, red, 0u, 0u);
 
         GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_G2));
         i += 1u;
@@ -375,7 +375,7 @@ MATCH POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture) {
     MATRIX    matrix;
     long      depth;
     long      flag;
-    POLY_FT4* primitive;
+    POLY_FT4* prim;
     SVECTOR*  quad;
     SVECTOR*  q1;
     SVECTOR*  q2;
@@ -388,9 +388,9 @@ MATCH POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture) {
     RotTransMatrix((SVECTOR*)point, matrix, &flag);
     Camera_SetModelMatrix(&rotation, &matrix);
 
-    primitive = GFX_CURSOR(POLY_FT4);
-    SetPolyFT4(primitive);
-    SetShadeTex(primitive, 0);
+    prim = GFX_CURSOR(POLY_FT4);
+    SetPolyFT4(prim);
+    SetShadeTex(prim, 0);
 
     quad       = g_ScratchPadVectors;
     q1         = quad + 1;
@@ -409,12 +409,12 @@ MATCH POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture) {
     quad[1].vy = 0;
     quad[3].vz = 0;
     quad[2].vz = 0;
-    RotTransPers4(quad, quad + 1, quad + 2, quad + 3, (long*)&primitive->x0, (long*)&primitive->x1, (long*)&primitive->x2, (long*)&primitive->x3, &depth, &flag);
+    RotTransPers4(quad, quad + 1, quad + 2, quad + 3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
 
     PopMatrix();
 
-    Area_ApplyTileToQuad(texture, primitive, 1);
-    return primitive;
+    Area_ApplyTileToQuad(texture, prim, 1);
+    return prim;
 }
 
 /* func_801F35E0 */

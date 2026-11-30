@@ -231,7 +231,7 @@ MATCH static s32 Item_AddWillpower(s32 character_index, s32 record_index) {
 /* func_801E87F0 */
 MATCH static s32 Menu_Item_AddFatigueFullHp(s32 record_index, s32 use_battle_record) {
     Character* rec;
-    u16        cur;
+    u16        current;
     u16        limit;
 
     if ((use_battle_record & BYTE_MASK) == 0) {
@@ -239,16 +239,16 @@ MATCH static s32 Menu_Item_AddFatigueFullHp(s32 record_index, s32 use_battle_rec
     } else {
         rec = &g_Game.members[record_index & BYTE_MASK].chr;
     }
-    limit = rec->stats.max_hp;
-    cur   = rec->hp;
-    if (cur == limit) {
+    limit   = rec->stats.max_hp;
+    current = rec->hp;
+    if (current == limit) {
         return 3;
     }
     if (rec->fatigue < 9) {
         rec->fatigue = (rec->fatigue + 1);
         Char_RebuildStats(rec);
         rec->hp = rec->stats.max_hp;
-    } else if (cur < limit) {
+    } else if (current < limit) {
         rec->hp = limit;
     } else {
         return 3;

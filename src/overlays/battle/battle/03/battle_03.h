@@ -700,7 +700,7 @@ void               Battle_SetTextPartyName(u32 party_slot);
 void               Battle_SetTextEnemyName(u32 enemy_index);
 /* func_801DEA64 */
 void               Battle_ShowMessage(s32 message_slot);
-void               func_801DEAE0(void);
+void               Battle_PlayVictorySE(void);
 /* func_801DEBC4 */
 void               Battle_QueueScriptMessage(u32 script_index, u32 event_index);
 /* func_801DECE0 */
@@ -783,7 +783,7 @@ extern void        Battle_PartyPayCommandAp(void);
 extern void        Battle_PartyDoNothing_801E1ADC(void);
 /* func_801E1AE4 */
 extern void        Battle_PartyStepAnim(void);
-extern void        func_801E1B04(void);
+extern void        Battle_PartySetBlocked(void);
 /* func_801E1B5C */
 extern void        Battle_PartyDoNothing_801E1B5C(void);
 /* func_801E1B64 */
@@ -921,8 +921,8 @@ extern void        Battle_HoldScreenFade(void);
 /* func_801E6AA0 */
 extern void        Battle_DispatchScreenEffectMode(void);
 extern void        func_801E6B28(void);
-extern void        func_801E6BC8(void);
-extern void        func_801E6C20(void);
+extern void        Battle_ScreenFlashWaitAnim(void);
+extern void        Battle_ScreenFlashCountdown(void);
 /* func_801E6C84 */
 void               Battle_UpdateAilmentActor(void);
 /* func_801E6D28 */

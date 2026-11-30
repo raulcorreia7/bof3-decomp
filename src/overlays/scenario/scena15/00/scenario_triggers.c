@@ -464,7 +464,7 @@ MATCH static void Scene_Mode6Run(void) {
             func_801A78F8();
             break;
     }
-    func_801FDC10(D_801FE754);
+    Scene_ShakeCameraY(D_801FE754);
 }
 
 MATCH static void func_801FDB84(void) {
@@ -476,7 +476,8 @@ MATCH static void func_801FDB84(void) {
     }
 }
 
-MATCH static void func_801FDC10(s32 shift) {
+/* func_801FDC10 */
+MATCH static void Scene_ShakeCameraY(s32 shift) {
     s32 offset;
 
     if (D_801FE750 != 0) {
@@ -486,7 +487,8 @@ MATCH static void func_801FDC10(s32 shift) {
     }
 }
 
-MATCH s32 func_801FDC6C(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link) {
+/* func_801FDC6C */
+MATCH s32 Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link) {
     u8 slot;
 
     slot = Actor_FindFreeSpawned();

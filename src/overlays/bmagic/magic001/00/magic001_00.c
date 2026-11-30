@@ -213,7 +213,7 @@ static void func_801F014C();
 static void BMagic_NueStompJumpChildDrawShadow(void);
 
 MATCH static void func_801EF688(void) {
-    EFFECT_RAMP_TINT_AND_FINISH();
+    EFFECT_RAMP_TINT_AND_END();
 }
 
 /* func_801EF72C */
@@ -405,7 +405,7 @@ MATCH static void func_801EFFCC(void) {
 }
 
 MATCH static void func_801F00A8(void) {
-    EFFECT_RAMP_TINT_AND_FINISH();
+    EFFECT_RAMP_TINT_AND_END();
 }
 
 MATCH static void func_801F014C(void) {

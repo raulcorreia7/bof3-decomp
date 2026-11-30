@@ -3,14 +3,14 @@
 
 /* Adds delta to *value unless already 999, clamps at 999. */
 MATCH s32 Char_AddCappedStat(u16* value, s32 delta) {
-    u16 cur;
+    u16 current;
     u16 next;
 
-    cur = *value;
-    if ((cur & HALF_MASK) == 0x3E7) {
+    current = *value;
+    if ((current & HALF_MASK) == 0x3E7) {
         return 0;
     }
-    next   = (cur + delta);
+    next   = (current + delta);
     *value = next;
     if ((next & HALF_MASK) >= 0x3E8U) {
         *value = 0x3E7;
@@ -20,14 +20,14 @@ MATCH s32 Char_AddCappedStat(u16* value, s32 delta) {
 
 /* Adds delta to *value unless already 99, clamps at 99. delta is unsigned: a decrement is not representable in this path, so a negative delta would wrap to a large byte and clamp to 99. */
 MATCH s32 Char_AddWillpower(u8* value, u16 delta) {
-    u8 cur;
+    u8 current;
     u8 next;
 
-    cur = *value;
-    if ((cur & BYTE_MASK) == 0x63) {
+    current = *value;
+    if ((current & BYTE_MASK) == 0x63) {
         return 0;
     }
-    next   = (cur + delta);
+    next   = (current + delta);
     *value = next;
     if ((next & BYTE_MASK) >= 0x64U) {
         *value = 0x63;
@@ -37,32 +37,32 @@ MATCH s32 Char_AddWillpower(u8* value, u16 delta) {
 
 /* Moves the 16-bit record value toward its 999/0 bounds by delta, clamping at the crossed bound and returning the remaining distance. */
 MATCH s16 Char_AddStat(u16* value, s16 delta) {
-    u16 cur;
+    u16 current;
     u16 next;
     s16 result;
 
-    cur = *value;
+    current = *value;
     if (delta > 0) {
-        if (cur != 0x3E7) {
-            next   = (cur + delta);
+        if (current != 0x3E7) {
+            next   = (current + delta);
             *value = next;
             if (next >= 0x3E8U) {
                 *value = 0x3E7;
-                result = 0x3E7 - cur;
+                result = 0x3E7 - current;
                 return result;
             }
         }
         return 0;
     }
     if (delta < 0) {
-        if (cur != 0) {
-            next   = (cur + delta);
+        if (current != 0) {
+            next   = (current + delta);
             *value = next;
             if ((s16)next >= 0) {
                 return 0;
             }
             *value = 0;
-            result = -cur;
+            result = -current;
             return result;
         }
     }
@@ -71,29 +71,29 @@ MATCH s16 Char_AddStat(u16* value, s16 delta) {
 
 /* Steps *value toward limit by delta, clamping upward at limit and downward at zero. */
 MATCH s16 Char_AddPoints(u16* value, u16 limit, s16 delta) {
-    u16 cur;
+    u16 current;
     u16 next;
 
-    cur = *value;
+    current = *value;
     if (delta > 0) {
-        if (cur == limit)
+        if (current == limit)
             return 0;
-        next   = (cur + delta);
+        next   = (current + delta);
         *value = next;
         if (limit < next) {
             *value = limit;
-            return (limit - cur);
+            return (limit - current);
         }
         return delta;
     }
     if (delta < 0) {
-        if (cur == 0)
+        if (current == 0)
             return 0;
-        next   = (cur + delta);
+        next   = (current + delta);
         *value = next;
         if ((s16)next < 0) {
             *value = 0;
-            return (0 - cur);
+            return (0 - current);
         }
         return delta;
     }
@@ -137,15 +137,15 @@ MATCH s32 Char_AddResistance(u8* counter, s32 delta) {
 
 /* Moves the 8-bit record value toward its 100/0 bounds by delta, clamping at the crossed bound; a value already at 100 stays put. */
 MATCH u32 Char_AddPercent(u8* value, u8 delta) {
-    u8 cur;
+    u8 current;
 
-    cur = *value;
-    if ((cur & BYTE_MASK) == 0x64) {
+    current = *value;
+    if ((current & BYTE_MASK) == 0x64) {
         return 0;
     }
-    cur    = (cur + delta);
-    *value = cur;
-    if ((s8)cur < 0) {
+    current = (current + delta);
+    *value  = current;
+    if ((s8)current < 0) {
         *value = 0;
     }
     if (*value < 0x65U) {

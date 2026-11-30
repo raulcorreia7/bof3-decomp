@@ -12,7 +12,7 @@ MATCH void Area_RunFrame(void) {
     Area_QueueActors();
     Actor_DispatchAll();
     GFX_PaletteUpdateAnimations();
-    func_8019625C();
+    Actor_PaletteFadesApply();
     Area_SceneDraw();
 }
 
@@ -29,7 +29,7 @@ MATCH void func_80199230(void) {
     Area_QueueActors();
     Actor_DispatchAll();
     GFX_PaletteUpdateAnimations();
-    func_8019625C();
+    Actor_PaletteFadesApply();
     Area_SceneDraw();
 }
 
@@ -39,6 +39,6 @@ MATCH void Area_RunLoadingFrame(void) {
     func_801BDAB8();
     Area_QueueActors();
     Actor_DispatchAll();
-    func_8019625C();
+    Actor_PaletteFadesApply();
     Area_SceneDraw();
 }

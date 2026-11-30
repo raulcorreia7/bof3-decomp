@@ -156,7 +156,7 @@ MATCH static void Effect_CountDownTimerStep_801EF42C(void) {
     BMAGIC_COUNT_DOWN_TIMER_STEP();
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownAndFinish.h"
+#include "overlays/bmagic/shared/Effect_CountDownAndEnd.h"
 
 /* func_801EF4D4 */
 MATCH static void BMagic_VenomRingDrawFan(void) {

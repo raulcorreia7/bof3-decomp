@@ -141,21 +141,21 @@ MATCH static void func_801F7084(SceneBox* box) {
 
 /* Draws a Gouraud quad through four path points, two corners per shade, flickering with the frame parity. */
 MATCH static void func_801F732C(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1) {
-    POLY_G4* primitive;
+    POLY_G4* prim;
     u8       color0;
     u8       color1;
 
-    primitive = GFX_BeginPolyG4(1);
-    Camera_ProjectPoint((s32*)&D_801FA240[v0], (DVECTOR*)&primitive->x0);
-    Camera_ProjectPoint((s32*)&D_801FA240[v1], (DVECTOR*)&primitive->x1);
-    Camera_ProjectPoint((s32*)&D_801FA240[v2], (DVECTOR*)&primitive->x2);
-    Camera_ProjectPoint((s32*)&D_801FA240[v3], (DVECTOR*)&primitive->x3);
+    prim = GFX_BeginPolyG4(1);
+    Camera_ProjectPoint((s32*)&D_801FA240[v0], (DVECTOR*)&prim->x0);
+    Camera_ProjectPoint((s32*)&D_801FA240[v1], (DVECTOR*)&prim->x1);
+    Camera_ProjectPoint((s32*)&D_801FA240[v2], (DVECTOR*)&prim->x2);
+    Camera_ProjectPoint((s32*)&D_801FA240[v3], (DVECTOR*)&prim->x3);
     color0 = (shade0 << 7) | ((g_FrameCount & 1) << 2);
     color1 = (shade1 << 7) | ((g_FrameCount & 1) << 2);
-    setRGB0(primitive, color0, color0, color0 >> 1);
-    setRGB1(primitive, color0, color0, color0 >> 1);
-    setRGB2(primitive, color1, color1, color1 >> 1);
-    setRGB3(primitive, color1, color1, color1 >> 1);
+    setRGB0(prim, color0, color0, color0 >> 1);
+    setRGB1(prim, color0, color0, color0 >> 1);
+    setRGB2(prim, color1, color1, color1 >> 1);
+    setRGB3(prim, color1, color1, color1 >> 1);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
 }
 

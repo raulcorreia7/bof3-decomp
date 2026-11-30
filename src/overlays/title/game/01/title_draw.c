@@ -1,7 +1,7 @@
 #include "game_01.h"
 
 static u8*  GFX_BuildGlyphPrimitive(s32 x, s32 y, s32 glyph, s32 palette, u8 flags);
-static void GFX_SetPrimitiveAlpha(u8* primitive, u8 alpha);
+static void GFX_SetPrimitiveAlpha(u8* prim, u8 alpha);
 
 /* Each record supplies the glyph's UV origin, size, and CLUT Y. */
 /* clang-format off */
@@ -81,38 +81,38 @@ MATCH void Title_DrawChoicePrompt(void) { /* func_801D11E4 */
  */
 /* func_801D12CC */
 MATCH static void Title_DrawChoicePanels(u8 selected, u8 alpha) { /* func_801D12CC */
-    u8* primitive;
+    u8* prim;
     s32 tpage;
     s32 pulse;
     s32 pulse_counter;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
     GFX_AddDrawMode(tpage);
-    primitive = GFX_BuildGlyphPrimitive(262, 130, 1, 1, selected);
-    GFX_SetPrimitiveAlpha(primitive, alpha);
+    prim = GFX_BuildGlyphPrimitive(262, 130, 1, 1, selected);
+    GFX_SetPrimitiveAlpha(prim, alpha);
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 832, 256);
     GFX_SET_DRAW_MODE(tpage);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
-    primitive = GFX_BuildGlyphPrimitive(12, 200, 8, 2, selected);
-    GFX_SetPrimitiveAlpha(primitive, alpha);
+    prim = GFX_BuildGlyphPrimitive(12, 200, 8, 2, selected);
+    GFX_SetPrimitiveAlpha(prim, alpha);
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 832, 256);
     GFX_SET_DRAW_MODE(tpage);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
-    primitive = GFX_BuildGlyphPrimitive(12, 212, 19, 2, selected);
-    GFX_SetPrimitiveAlpha(primitive, alpha);
-    primitive = GFX_BuildGlyphPrimitive(172, 212, 9, 2, selected);
-    GFX_SetPrimitiveAlpha(primitive, alpha);
+    prim = GFX_BuildGlyphPrimitive(12, 212, 19, 2, selected);
+    GFX_SetPrimitiveAlpha(prim, alpha);
+    prim = GFX_BuildGlyphPrimitive(172, 212, 9, 2, selected);
+    GFX_SetPrimitiveAlpha(prim, alpha);
 
     if ((g_SysThreads[1].tail.title_screen.popup.request & WIN_POPUP_PENDING_MASK) == WIN_POPUP_PENDING_OPEN) {
-        primitive                               = GFX_BuildGlyphPrimitive(48, 184, 7, 2, 0);
+        prim                                    = GFX_BuildGlyphPrimitive(48, 184, 7, 2, 0);
         pulse_counter                           = g_SysThreads[1].tail.title_screen.pulse + 1u;
         g_SysThreads[1].tail.title_screen.pulse = pulse_counter;
         pulse                                   = (pulse_counter & 0x20u) == 0u ? ((pulse_counter & 0x1Fu) << 2) : -128 - ((pulse_counter & 0x1Fu) << 2);
-        primitive[4]                            = pulse;
-        primitive[5]                            = pulse;
-        primitive[6]                            = pulse;
+        prim[4]                                 = pulse;
+        prim[5]                                 = pulse;
+        prim[6]                                 = pulse;
     } else {
         g_SysThreads[1].tail.title_screen.pulse = 0u;
     }
@@ -124,26 +124,26 @@ MATCH static void Title_DrawChoicePanels(u8 selected, u8 alpha) { /* func_801D12
  */
 /* func_801D150C */
 MATCH static void Title_DrawLabelPair(s16 x, s16 y, u8 selected, u8 alpha) { /* func_801D150C */
-    u8* primitive;
+    u8* prim;
     s32 tpage;
 
     if (selected != 0u) {
         tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 576, 256);
         GFX_SET_DRAW_MODE(tpage);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
-        primitive = GFX_BuildGlyphPrimitive(x, y, 15, 2, 1);
-        GFX_SetPrimitiveAlpha(primitive, alpha);
-        primitive = GFX_BuildGlyphPrimitive((s16)(x + 224), y, 16, 2, 1);
-        GFX_SetPrimitiveAlpha(primitive, alpha);
+        prim = GFX_BuildGlyphPrimitive(x, y, 15, 2, 1);
+        GFX_SetPrimitiveAlpha(prim, alpha);
+        prim = GFX_BuildGlyphPrimitive((s16)(x + 224), y, 16, 2, 1);
+        GFX_SetPrimitiveAlpha(prim, alpha);
     }
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 576, 256);
     GFX_SET_DRAW_MODE(tpage);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
-    primitive = GFX_BuildGlyphPrimitive(x, y, 4, 2, selected);
-    GFX_SetPrimitiveAlpha(primitive, alpha);
-    primitive = GFX_BuildGlyphPrimitive((s16)(x + 224), y, 5, 2, selected);
-    GFX_SetPrimitiveAlpha(primitive, alpha);
+    prim = GFX_BuildGlyphPrimitive(x, y, 4, 2, selected);
+    GFX_SetPrimitiveAlpha(prim, alpha);
+    prim = GFX_BuildGlyphPrimitive((s16)(x + 224), y, 5, 2, selected);
+    GFX_SetPrimitiveAlpha(prim, alpha);
 }
 
 /* The handler draws a paired frontend label group at the requested position
@@ -151,16 +151,16 @@ MATCH static void Title_DrawLabelPair(s16 x, s16 y, u8 selected, u8 alpha) { /* 
  */
 /* func_801D16DC */
 MATCH static void Title_DrawIconPair(s16 x, s16 y, u8 selected, u8 alpha) { /* func_801D16DC */
-    u8* primitive;
+    u8* prim;
     s32 tpage;
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 704, 256);
     GFX_SET_DRAW_MODE(tpage);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
-    primitive = GFX_BuildGlyphPrimitive(x, y, 2, 2, selected);
-    GFX_SetPrimitiveAlpha(primitive, alpha);
-    primitive = GFX_BuildGlyphPrimitive((s16)(x + 240), (s16)(y + 112), 3, 2, selected);
-    GFX_SetPrimitiveAlpha(primitive, alpha);
+    prim = GFX_BuildGlyphPrimitive(x, y, 2, 2, selected);
+    GFX_SetPrimitiveAlpha(prim, alpha);
+    prim = GFX_BuildGlyphPrimitive((s16)(x + 240), (s16)(y + 112), 3, 2, selected);
+    GFX_SetPrimitiveAlpha(prim, alpha);
 }
 
 /* The table has five u16 fields per 10-byte row. Keep each symbol-relative
@@ -168,14 +168,14 @@ MATCH static void Title_DrawIconPair(s16 x, s16 y, u8 selected, u8 alpha) { /* f
 
 /* func_801D17D8 */
 MATCH static u8* GFX_BuildGlyphPrimitive(s32 x, s32 y, s32 glyph, s32 palette, u8 flags) { /* func_801D17D8 */
-    u8*   primitive;
+    u8*   prim;
     SPRT* sprite;
     u32   geom;
 
-    primitive = GFX_CURSOR(u8);
-    sprite    = (SPRT*)primitive;
+    prim   = GFX_CURSOR(u8);
+    sprite = (SPRT*)prim;
     SetSprt(sprite);
-    SetSemiTrans(primitive, flags);
+    SetSemiTrans(prim, flags);
 
     setRGB0(sprite, 128u, 128u, 128u);
     geom = (u8)glyph * (WIN_GEOMETRY_STRIDE * 2u);
@@ -184,17 +184,17 @@ MATCH static u8* GFX_BuildGlyphPrimitive(s32 x, s32 y, s32 glyph, s32 palette, u
     setWH(sprite, *(u16*)(((u8*)&D_801D1C70 + geom)), *(u16*)(((u8*)&D_801D1C72 + geom)));
     sprite->clut = (*(u16*)(((u8*)&D_801D1C74 + geom)) << 6);
     GFX_AddPrim((u8)palette, sizeof(SPRT));
-    return primitive;
+    return prim;
 }
 
 /* The handler writes one alpha value to the three color channels of a
- * frontend primitive.
+ * frontend prim.
  */
 /* func_801D18E8 */
-MATCH static void GFX_SetPrimitiveAlpha(u8* primitive, u8 alpha) { /* func_801D18E8 */
-    primitive[4] = alpha;
-    primitive[5] = alpha;
-    primitive[6] = alpha;
+MATCH static void GFX_SetPrimitiveAlpha(u8* prim, u8 alpha) { /* func_801D18E8 */
+    prim[4] = alpha;
+    prim[5] = alpha;
+    prim[6] = alpha;
 }
 
 /* func_801D18F8 */
@@ -210,7 +210,7 @@ MATCH void Title_UpdateBannerFade(void) { /* func_801D18F8 */
     s32                         sc;
     s32                         one;
     u8                          phase;
-    u8*                         primitive;
+    u8*                         prim;
 
     /* Anchor the banner state on the fade-phase byte: the original derives the
      * scroll base (-15) and alpha cell (-13) from &g_UITitleFadePhase. */
@@ -279,10 +279,10 @@ MATCH void Title_UpdateBannerFade(void) { /* func_801D18F8 */
         GFX_SET_DRAW_MODE(flags);
 
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
-        primitive    = GFX_BuildGlyphPrimitive((s16)x, 24, (u8)(i + 11), 2, 0);
-        primitive[4] = *alpha;
-        primitive[5] = *alpha;
-        primitive[6] = *alpha;
+        prim    = GFX_BuildGlyphPrimitive((s16)x, 24, (u8)(i + 11), 2, 0);
+        prim[4] = *alpha;
+        prim[5] = *alpha;
+        prim[6] = *alpha;
     }
 }
 

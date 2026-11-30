@@ -239,7 +239,7 @@ MATCH static void BMagic_EyeBeamSparksSpawn(void) {
 }
 
 /* func_801EF790 */
-MATCH static void BMagic_EyeBeamSparkDrawDisc(s32 x, s32 y, s16 radius, u8 colour, u8 alpha) {
+MATCH static void BMagic_EyeBeamSparkDrawDisc(s32 x, s32 y, s16 radius, u8 color, u8 alpha) {
     POLY_G3* prim;
     u16      angle;
     u16      next;
@@ -250,7 +250,7 @@ MATCH static void BMagic_EyeBeamSparkDrawDisc(s32 x, s32 y, s16 radius, u8 colou
         next     = angle + 0x100;
         prim->x2 = x + FIXED_MUL(radius, rcos(next));
         prim->y2 = y + FIXED_MUL(radius, rsin(next));
-        setRGB0(prim, colour, 0, 0);
+        setRGB0(prim, color, 0, 0);
         setRGB1(prim, alpha, 0, 0);
         setRGB2(prim, alpha, 0, 0);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G3));

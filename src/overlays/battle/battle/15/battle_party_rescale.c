@@ -2,10 +2,10 @@
 #include "battle_15.h"
 
 static void Battle_RescalePanel(Character* rec, s32 slot);
-static bool func_800AA5F4(s32 slot);
+static bool Battle_SlotTargetsActive(s32 slot);
 static bool func_800AA7A0(u8 slot);
 static u32  Battle_HasLearnedAbility(u32 bit_index);
-static bool func_800AA8A4(s32 battler_index);
+static bool Battle_SkillListFull(s32 battler_index);
 
 /* Rescales one battler's stats: player slots defer to the player
  * stat routine; enemy slots scale their power, defense, agility and intelligence and their
@@ -149,7 +149,7 @@ MATCH s32 func_800AA368(void) {
     if (active & 0xC0) {
         for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
             if (mask != 0) {
-                if ((u8)func_800AA5F4(slot) != 0) {
+                if ((u8)Battle_SlotTargetsActive(slot) != 0) {
                     goto accept_multi_candidate;
                 }
                 goto next_multi_candidate;
@@ -166,7 +166,7 @@ MATCH s32 func_800AA368(void) {
     } else {
         if (active < BATTLE_PARTY_CHARACTERS_COUNT) {
             if (mask != 0) {
-                if ((u8)func_800AA5F4(active) != 0) {
+                if ((u8)Battle_SlotTargetsActive(active) != 0) {
                     goto direct_selected;
                 }
                 goto collect_fallback;
@@ -182,7 +182,7 @@ MATCH s32 func_800AA368(void) {
     collect_fallback:
         for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
             if (mask != 0) {
-                if ((u8)func_800AA5F4(slot) != 0) {
+                if ((u8)Battle_SlotTargetsActive(slot) != 0) {
                     goto accept_fallback_candidate;
                 }
                 goto next_fallback_candidate;
@@ -206,7 +206,7 @@ MATCH s32 func_800AA368(void) {
     return 1;
 }
 
-MATCH static bool func_800AA5F4(s32 slot) {
+MATCH static bool Battle_SlotTargetsActive(s32 slot) {
     slot &= BYTE_MASK;
     if (Battle_SlotIsBlocked(slot) & BYTE_MASK) {
         return 0;
@@ -220,7 +220,7 @@ MATCH static bool func_800AA5F4(s32 slot) {
     if (Battle_HasLearnedAbility(LOBU(g_Battle.action->unk_02)) & BYTE_MASK) {
         return 0;
     }
-    if (func_800AA8A4(slot) & BYTE_MASK) {
+    if (Battle_SkillListFull(slot) & BYTE_MASK) {
         return 0;
     }
     if (g_CharSlot[g_Game.members[slot].chr.character_id] != 6) {
@@ -248,7 +248,7 @@ MATCH static bool func_800AA7A0(u8 slot) {
     if (g_Game.members[slot].u.turn.command.target != g_Battle.active_battler) {
         return 0;
     }
-    sub = func_800AA8A4(slot);
+    sub = Battle_SkillListFull(slot);
     if (sub == 0) {
         random_range = 2;
         return RANDOM_MOD(random_range) == 0;
@@ -270,7 +270,7 @@ MATCH static u32 Battle_HasLearnedAbility(u32 bit_index) {
     return ((word & bit) != 0);
 }
 
-MATCH static bool func_800AA8A4(s32 battler_index) {
+MATCH static bool Battle_SkillListFull(s32 battler_index) {
     s32 index;
     u8* row;
 

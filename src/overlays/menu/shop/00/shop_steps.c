@@ -473,7 +473,7 @@ NON_MATCHING void Shop_BuyChooseMember(void) {
     u8  old;
     u8* cursor;
     s8  i;
-    s32 idx;
+    s32 index;
 
     UI_MessageSetVariable(0, 0xC, Item_GetRecord(g_ShopItemCategory, g_ShopItemId));
     g_UIPanelTasks[0].u.addr.unk_10 = 0x4B;
@@ -481,10 +481,10 @@ NON_MATCHING void Shop_BuyChooseMember(void) {
     /* FAKE: block boundary keeps the panel-task stores base-relative off one la. */
     FAKE_ORDER_FENCE();
     cursor                    = &D_80148656;
-    idx                       = (s8)*cursor + 3;
+    index                     = (s8)*cursor + 3;
     g_UIPanelTasks[20].active = 1;
-    g_UIPanelTasks[20].pos.vx = g_UIPanelTasks[idx].pos.vx;
-    g_UIPanelTasks[20].pos.vy = g_UIPanelTasks[idx].pos.vy;
+    g_UIPanelTasks[20].pos.vx = g_UIPanelTasks[index].pos.vx;
+    g_UIPanelTasks[20].pos.vy = g_UIPanelTasks[index].pos.vy;
     count                     = Party_CountOrder(PARTY_ORDER_FIELD);
     buttons                   = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
     old                       = *cursor;

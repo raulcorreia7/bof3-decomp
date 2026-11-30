@@ -31,12 +31,12 @@ MATCH void func_801F59F4(void) {
 
 /* func_801F5A68 */
 MATCH void Area_AnswerMasterSubStep3(void) {
-    WORLD_FINISH_ANSWER_MESSAGE(3);
+    WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* func_801F5A98 */
 MATCH void Area_AnswerMasterSubStep5(void) {
-    WORLD_FINISH_ANSWER_MESSAGE(5);
+    WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F5AC8 */

@@ -53,7 +53,7 @@ MATCH void func_801F2DE0(void) {
     s32       angle;
     s32       orientation;
     s32       side;
-    s32       idx;
+    s32       index;
     s32       facing;
     s32       x;
     s32       y;
@@ -112,9 +112,9 @@ MATCH void func_801F2DE0(void) {
             if (g_AreaCellPrimFreeIndex >= 0x400) {
                 continue;
             }
-            idx = orientation * 6;
-            x   = g_ScratchPad.cells.halves[0] + col * (s8)D_801F6108[idx + 1] + row * (s8)D_801F6108[idx + 2] / 2;
-            y   = g_ScratchPad.cells.halves[1] + col * (s8)D_801F6108[idx + 4] + (row + 1) * (s8)D_801F6108[idx + 5] / 2;
+            index = orientation * 6;
+            x     = g_ScratchPad.cells.halves[0] + col * (s8)D_801F6108[index + 1] + row * (s8)D_801F6108[index + 2] / 2;
+            y     = g_ScratchPad.cells.halves[1] + col * (s8)D_801F6108[index + 4] + (row + 1) * (s8)D_801F6108[index + 5] / 2;
 
             block                     = D_801F6138[(y & 0xF0) | ((x & 0xF0) >> 4)];
             g_ScratchPadVectors[0].vx = (x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);

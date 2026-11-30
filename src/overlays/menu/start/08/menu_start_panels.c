@@ -178,7 +178,7 @@ MATCH void Menu_CampIconsPanel(void) {
 MATCH static void Menu_DrawCampIcons(void) {
     s32 i;
     u16 grow;
-    u16 cur;
+    u16 current;
 
     if (g_UIPanelCurrent->v.pick.prev != g_UIPanelCurrent->v.pick.cursor) {
         ((s16*)g_UIPanelCurrent)[8] = 0;
@@ -192,10 +192,10 @@ MATCH static void Menu_DrawCampIcons(void) {
                             ((u8)i == 6 && g_UIPanelCurrent->v.pick.disabled) ? 0x40 : 0x80);
         }
     }
-    cur  = g_UIPanelCurrent->v.pick.cursor;
-    grow = g_UIPanelCurrent->u.icons.grow;
-    UI_IconDrawCell(s_CampMenuPanelIds[(u8)cur], ((u16)g_UIPanelCurrent->pos.vx + cur * 0x10 - grow) & HALF_MASK, ((u16)g_UIPanelCurrent->pos.vy - grow) & HALF_MASK, (grow * 2 + 0x10) & BYTE_MASK,
-                    (grow * 2 + 0x10) & BYTE_MASK, (g_UIPanelCurrent->v.pick.cursor == 6 && g_UIPanelCurrent->v.pick.disabled) ? 0x40 : 0x80);
+    current = g_UIPanelCurrent->v.pick.cursor;
+    grow    = g_UIPanelCurrent->u.icons.grow;
+    UI_IconDrawCell(s_CampMenuPanelIds[(u8)current], ((u16)g_UIPanelCurrent->pos.vx + current * 0x10 - grow) & HALF_MASK, ((u16)g_UIPanelCurrent->pos.vy - grow) & HALF_MASK,
+                    (grow * 2 + 0x10) & BYTE_MASK, (grow * 2 + 0x10) & BYTE_MASK, (g_UIPanelCurrent->v.pick.cursor == 6 && g_UIPanelCurrent->v.pick.disabled) ? 0x40 : 0x80);
     g_UIPanelCurrent->v.pick.prev = g_UIPanelCurrent->v.pick.cursor;
 }
 

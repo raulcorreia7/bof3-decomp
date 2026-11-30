@@ -5,7 +5,7 @@
 #include "overlays/scenario/scenario.h"
 #include "engine/game/00/game_00.h"
 
-/* The line record func_801F88FC draws at +0x0C of the task row. */
+/* The line record Scene_RayDrawLine draws at +0x0C of the task row. */
 typedef struct Scena03Line {
     s16   radius;      /* +0x00 */
     s16   yaw;         /* +0x02 */
@@ -30,7 +30,7 @@ ASSERT_SIZE(Scena03Work, 0x1A);
 
 typedef struct Scena03Quad {
     Vec3S32 pos;        /* +0x00 centre */
-    VECTOR  corner[4];  /* +0x0C the centre plus a rotated offset, placed by func_801F7FFC */
+    VECTOR  corner[4];  /* +0x0C the centre plus a rotated offset, placed by Scene_ArmBuildQuad */
     s16     angle;      /* +0x4C offset direction */
     s16     rotation_y; /* +0x4E */
     s16     rotation_z; /* +0x50 */
@@ -98,6 +98,7 @@ extern Callback g_SceneScenario3TestCellTriggerHandlers[];
         D_8014600E += (table)[dir] * 16;                      \
     } while (0)
 
-void func_801F7FFC(Scena03Quad* quad);
+/* func_801F7FFC */
+void Scene_ArmBuildQuad(Scena03Quad* quad);
 
 #endif

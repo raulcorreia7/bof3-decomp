@@ -8,7 +8,8 @@ MATCH void Party_RunFollower(void) {
     g_PartyFollowerModeHandlers[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_801BBE98(void) {
+/* func_801BBE98 */
+MATCH void Party_FollowerStart(void) {
     Actor* work;
     Actor* work2;
     /* FAKE: post-call reload must land in a0 for the retail schedule. */
@@ -47,13 +48,15 @@ MATCH void func_801BBE98(void) {
     ACTOR_CLEAR_STEP();
 }
 
-MATCH void func_801BBFB4(void) {
-    Callback handler = D_801CD440[SELF(Actor)->header.step];
+/* func_801BBFB4 */
+MATCH void Party_FollowerRun(void) {
+    Callback handler = g_PartyFollowerStepHandlers[SELF(Actor)->header.step];
     handler();
     Script_AnimStepLoop();
 }
 
-MATCH void func_801BC000(void) {
+/* func_801BC000 */
+MATCH void Party_FollowerWalk(void) {
     s32    tmp0;
     s32    not_zero;
     s32    bit;
@@ -86,11 +89,11 @@ MATCH void func_801BC000(void) {
     }
     bit = g_Game.walk_flags & AREA_WALK_LEADER_SWITCH_ACTIVE;
     if (!bit && !(g_Game.walk_flags & AREA_WALK_MENU_ACTIVE)) {
-        ret = func_801C3790(1) & BYTE_MASK;
+        ret = Party_TestFloorDamageHeavy(1) & BYTE_MASK;
         if (ret != 0) {
             return;
         }
-        ret = func_801C37DC(1) & BYTE_MASK;
+        ret = Party_TestFloorDamageMedium(1) & BYTE_MASK;
         if (ret != 0) {
             return;
         }

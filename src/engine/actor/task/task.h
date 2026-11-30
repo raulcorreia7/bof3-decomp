@@ -174,7 +174,7 @@ s32  Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness);
 /* func_8019DC6C */
 void Actor_ShatterRunDust(void);
 /* func_8019EAF4 */
-void Actor_FacingProbeRun(void);
+void Actor_FacingScanRun(void);
 /* func_8019F2CC */
 void Actor_ValuePopupRun(void);
 /* func_8019F98C */

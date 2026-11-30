@@ -712,7 +712,7 @@ MATCH static void Scene_DrawEndingRollLine(s16 x, s16 y, u8* text) {
     u8  color;
     u8  glyph;
     s32 tpage;
-    s32 idx;
+    s32 index;
     s32 t;
 
     color = 0;
@@ -726,8 +726,8 @@ MATCH static void Scene_DrawEndingRollLine(s16 x, s16 y, u8* text) {
                 break;
             case '#':
                 text++;
-                idx   = *text + 4;
-                glyph = idx;
+                index = *text + 4;
+                glyph = index;
                 func_801F90BC(x, y, color, glyph);
                 x += g_EndingGlyphWidth[glyph];
                 break;
@@ -741,11 +741,11 @@ MATCH static void Scene_DrawEndingRollLine(s16 x, s16 y, u8* text) {
             default:
                 t = *text - 0x41;
                 if ((u8)t < 26) {
-                    idx = t;
+                    index = t;
                 } else {
-                    idx = *text - 0x47;
+                    index = *text - 0x47;
                 }
-                glyph = idx;
+                glyph = index;
                 func_801F90BC(x, y, color, glyph);
                 x += g_EndingGlyphWidth[glyph];
                 break;

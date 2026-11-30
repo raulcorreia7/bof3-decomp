@@ -13,15 +13,50 @@ jtbl_801F6EE8 = { addr = 0x801F6EE8, type = "Callback", source = "The switch tab
 jtbl_801F6F00 = { addr = 0x801F6F00, type = "Callback", source = "The switch table of func_801FCD80: the jump targets of its jr dispatch." }
 Scene_DispatchEntity = { addr = 0x801F6F68, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6F70 = { addr = 0x801F6F70, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
+Scene_PartsWindowsStart = { addr = 0x801F6FAC, type = "func", source = "selects animation bank 0x1EA, zero timer" }
+Scene_PartsWindowsGrow = { addr = 0x801F7068, type = "func", source = "the three windows grow with the timer" }
+Scene_PartsWindowsShow = { addr = 0x801F719C, type = "func", source = "draws the shown windows and the board" }
+Scene_PartsWindowsShrink = { addr = 0x801F73EC, type = "func", source = "the windows shrink out by the timer" }
 Scene_ClearActor = { addr = 0x801F74F8, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunActorMode = { addr = 0x801F7518, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_PartsBoardStart = { addr = 0x801F755C, type = "func", source = "sets unk_06 0x4E and starts the windows" }
+Scene_PartsBoardSelect = { addr = 0x801F7590, type = "func", source = "up and down move the selected part row of the 8" }
+Scene_PartsBoardShow = { addr = 0x801F7758, type = "func", source = "draws the board frame and waits for a press" }
+Scene_PartsBoardDrawFrame = { addr = 0x801F781C, type = "func", source = "tiles FT4 glyphs over the board" }
+Scene_PartsBoardDrawCorner = { addr = 0x801F79E8, type = "func", source = "16x16 FT4 corner piece" }
+Scene_PartsBoardDrawCounts = { addr = 0x801F7AD4, type = "func", source = "counts of items 0x4E..0x55 in the board window" }
+Scene_PartsBoardDrawWindow = { addr = 0x801F7DDC, type = "func", source = "draws the list window with text and cursor" }
 Scene_RunFrame = { addr = 0x801F7F50, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeEnterArea = { addr = 0x801F7FA0, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
+Scene_ModeEnterAreaSetup = { addr = 0x801F8550, type = "func", source = "sets the party, scroll target and camera of the entered area" }
 Scene_ModeRun = { addr = 0x801F8694, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F86D0, type = "func", source = "scene mode 0 of the state_04 table, in the scena10_00 unit" }
+Scene_Mode1Run = { addr = 0x801F86D8, type = "func", source = "runs entry 1 of the scene mode table" }
+Scene_Mode2Run = { addr = 0x801F8C00, type = "func", source = "runs entry 2 of the scene mode table" }
+Scene_Mode3Run = { addr = 0x801F95B8, type = "func", source = "runs entry 3 of the scene mode table" }
+Scene_SpawnFromRecord = { addr = 0x801F9FC4, type = "func", source = "spawns the field actor of the record when a slot is free" }
+Scene_Mode4Run = { addr = 0x801FA010, type = "func", source = "runs entry 4 of the scene mode table" }
+Scene_FirstPartCount = { addr = 0x801FA5EC, type = "func", source = "first nonzero count of items 0x4E..0x55" }
+Scene_HasEnoughParts = { addr = 0x801FA644, type = "func", source = "every part count reaches its minimum" }
+Scene_Mode5Run = { addr = 0x801FA6BC, type = "func", source = "runs entry 5 of the scene mode table" }
+Scene_Mode6Run = { addr = 0x801FA98C, type = "func", source = "runs entry 6 of the scene mode table" }
+Scene_ShakeCameraY = { addr = 0x801FC220, type = "func", source = "shifts the camera y by the shake steps while shaking" }
+Scene_Mode7Run = { addr = 0x801FC280, type = "func", source = "runs entry 7 of the scene mode table" }
+Scene_Mode10Run = { addr = 0x801FC830, type = "func", source = "runs entry 10 of the scene mode table" }
+Scene_Mode11Run = { addr = 0x801FC8A0, type = "func", source = "runs entry 11 of the scene mode table" }
+Scene_Mode12Run = { addr = 0x801FC900, type = "func", source = "runs entry 12 of the scene mode table" }
+Scene_Mode5MemberMessage = { addr = 0x801FD278, type = "func", source = "message of the first listed member present" }
+Scene_Mode2MemberMessage = { addr = 0x801FD31C, type = "func", source = "message of the first listed member present" }
+Scene_Mode3MemberMessage = { addr = 0x801FD3C0, type = "func", source = "message of the first listed member present" }
 Scene_DispatchActor = { addr = 0x801FD464, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_SetupParty1 = { addr = 0x801FD4A4, type = "func", source = "sets the script active and setup party 1" }
+Scene_SetupParty4 = { addr = 0x801FD4CC, type = "func", source = "sets the script active and setup party 4" }
 Scene_Mode2Begin = { addr = 0x801FD4F4, type = "func", source = "trigger that sets the scene mode to 2 at step 0" }
 Scene_Mode3BeginAtStep10 = { addr = 0x801FD528, type = "func", source = "trigger that sets the scene mode to 3 at step 10" }
+Scene_PickUpItem = { addr = 0x801FD5C0, type = "func", source = "picks up the item hidden at the actor's cell" }
+Scene_SelectPickupScript = { addr = 0x801FD734, type = "func", source = "selects the script by the pickup trigger flag" }
+Scene_SpawnPartsWindows = { addr = 0x801FD814, type = "func", source = "spawns the type 0x5D windows actor" }
+Scene_SetupParty10 = { addr = 0x801FD95C, type = "func", source = "setup party 10 then the pose" }
 Scene_SetFlag25 = { addr = 0x801FDA74, type = "func", source = "sets Flag 25" }
 Scene_Mode10BeginAtStep1 = { addr = 0x801FDA9C, type = "func", source = "trigger that sets the scene mode to 10 at step 1" }
 Scene_Scenario10TestStepTrigger = { addr = 0x801FDB14, type = "func", source = "Scenario 10's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }

@@ -6,7 +6,7 @@ MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
     u16      size[2];
     u16      scale[2];
     DVECTOR  screen;
-    POLY_G3* primitive;
+    POLY_G3* prim;
     s16      radius;
     u16      angle;
     u8       core;
@@ -19,22 +19,22 @@ MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
     radius = scale[0] + (g_FrameCount & 1);
     angle  = 0;
     do {
-        primitive = GFX_BeginPolyG3(1);
-        setXY2(primitive, screen.vx, screen.vy, screen.vx + FIXED_MUL(radius, rcos((u16)angle)), screen.vy + FIXED_MUL(radius, rsin((u16)angle)));
+        prim = GFX_BeginPolyG3(1);
+        setXY2(prim, screen.vx, screen.vy, screen.vx + FIXED_MUL(radius, rcos((u16)angle)), screen.vy + FIXED_MUL(radius, rsin((u16)angle)));
         angle += 128;
-        primitive->x2 = screen.vx + FIXED_MUL(radius, rcos((u16)angle));
-        primitive->y2 = screen.vy + FIXED_MUL(radius, rsin((u16)angle));
-        core          = slot->core_shade;
-        primitive->b0 = 0;
-        primitive->g0 = core;
-        primitive->r0 = core;
-        rim           = slot->rim_shade;
-        primitive->b2 = 0;
-        primitive->b1 = 0;
-        primitive->g2 = rim;
-        primitive->r2 = rim;
-        primitive->g1 = rim;
-        primitive->r1 = rim;
+        prim->x2 = screen.vx + FIXED_MUL(radius, rcos((u16)angle));
+        prim->y2 = screen.vy + FIXED_MUL(radius, rsin((u16)angle));
+        core     = slot->core_shade;
+        prim->b0 = 0;
+        prim->g0 = core;
+        prim->r0 = core;
+        rim      = slot->rim_shade;
+        prim->b2 = 0;
+        prim->b1 = 0;
+        prim->g2 = rim;
+        prim->r2 = rim;
+        prim->g1 = rim;
+        prim->r1 = rim;
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G3));
     } while ((u16)angle < ONE);
 }

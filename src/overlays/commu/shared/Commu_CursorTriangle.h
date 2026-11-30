@@ -5,15 +5,15 @@
 #define COMMU_DRAW_CURSOR_TRIANGLE(X, Y, FLAG)                  \
     if ((u8)(FLAG) == 0) {                                      \
         if ((g_FrameCount & 8) != 0) {                          \
-            colour = ((g_FrameCount & 6) << 5) | 0x3F;          \
+            color = ((g_FrameCount & 6) << 5) | 0x3F;           \
         } else {                                                \
-            colour = ((~g_FrameCount & 6) << 5) | 0x3F;         \
+            color = ((~g_FrameCount & 6) << 5) | 0x3F;          \
         }                                                       \
     } else {                                                    \
-        colour = 0xFF;                                          \
+        color = 0xFF;                                           \
     }                                                           \
     poly = g_GfxPrimCursor;                                     \
     SetPolyF3(poly);                                            \
     setXY3(poly, (X), (Y), (X) - 4, (Y) - 4, (X) + 4, (Y) - 4); \
-    setRGB0(poly, 0, colour, 0);                                \
+    setRGB0(poly, 0, color, 0);                                 \
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_F3))

@@ -13,7 +13,7 @@ MATCH static s32 func_801D66F8(u8* cursor_byte, s32 palette_index) {
 
 static void SAVE_FormatSlot(void);
 
-MATCH void func_801D68D0(s32 reset_slots) {
+MATCH void Shop_RestoreParty(s32 reset_slots) {
     s32        index;
     s32        id;
     Character* slot;
@@ -132,14 +132,14 @@ MATCH void SAVE_BuildSlotImage(void) {
     if (g_SaveSlotFirst == g_SaveSlotCount) {
         g_SaveSlotCount += 1;
     }
-    func_801D6CE4(g_SaveSlotFirst, (u8*)&g_SaveData);
+    Menu_SaveCopySlotRow(g_SaveSlotFirst, (u8*)&g_SaveData);
 }
 
-MATCH void func_801D6CE4(u8 slot_index, u8* source_record) {
+MATCH void Menu_SaveCopySlotRow(u8 slot_index, u8* source_record) {
     g_SaveSlots[slot_index] = *(SaveSlotRow*)(source_record + 0xCA0);
 }
 
-MATCH void func_801D6D6C(s32 strip_x, s32 strip_y) {
+MATCH void Menu_InnDrawChoiceWindow(s32 strip_x, s32 strip_y) {
     u16 x;
     u16 y;
     s32 i;
@@ -155,7 +155,7 @@ MATCH void func_801D6D6C(s32 strip_x, s32 strip_y) {
     UI_CursorDraw((x + 0x1C) & HALF_MASK, (y + 0xD + D_801E60F0 * 0x14) & HALF_MASK, 0);
 }
 
-MATCH void func_801D6E94(void) {
+MATCH void Shop_ClearScreenTile(void) {
     MenuClearScreenTile();
 }
 

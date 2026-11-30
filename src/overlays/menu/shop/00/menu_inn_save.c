@@ -86,7 +86,7 @@ MATCH void Menu_InnMenuChoiceIn(void) {
     u8  count;
 
     counter = &D_80148654;
-    func_801D6D6C(0x6E - *counter * 48, 0x4C);
+    Menu_InnDrawChoiceWindow(0x6E - *counter * 48, 0x4C);
     MENU_DRAW_HEADER();
     if (D_8014865C != -1) {
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
@@ -107,7 +107,7 @@ MATCH void Menu_InnMenuChooseStay(void) {
     u8*  rate;
     u32* gold;
 
-    func_801D6D6C(0x6E, 0x4C);
+    Menu_InnDrawChoiceWindow(0x6E, 0x4C);
     MENU_DRAW_HEADER();
     if (D_8014865C != -1) {
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
@@ -162,7 +162,7 @@ MATCH void Menu_InnMenuChooseStay(void) {
 
 /* func_801D3FD4 */
 MATCH void Menu_InnMenuNoMoney(void) {
-    func_801D6D6C(0x6E, 0x4C);
+    Menu_InnDrawChoiceWindow(0x6E, 0x4C);
     MENU_DRAW_HEADER();
     if (D_8014865C != -1) {
         Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_Zenny);
@@ -181,7 +181,7 @@ MATCH void Menu_InnMenuChoiceOut(void) {
     s16 incr;
 
     counter = &D_80148654;
-    func_801D6D6C(*counter * 48 + 0x6E, 0x4C);
+    Menu_InnDrawChoiceWindow(*counter * 48 + 0x6E, 0x4C);
     MENU_DRAW_HEADER();
     if (D_8014865C != -1) {
         Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_Zenny);
@@ -249,7 +249,7 @@ MATCH void Menu_InnRestWaitFade(void) {
     u8* counter;
 
     if (WINDOW_EFFECT_IDLE()) {
-        func_801D6E94();
+        Shop_ClearScreenTile();
         counter = &g_MenuStep.state;
         *counter += 1;
     } else if (D_8014865C != -1) {
@@ -262,7 +262,7 @@ MATCH void Menu_InnRestWaitFade(void) {
 MATCH void Menu_InnRestPlayJingle(void) {
     u8 count;
 
-    func_801D6E94();
+    Shop_ClearScreenTile();
     SND_XAStartStream(0, 1);
     count      = D_80148652;
     D_80148654 = 0x96;
@@ -280,7 +280,7 @@ MATCH void Menu_InnRestAskSave(void) {
 
     MENU_DRAW_HEADER();
     if (WINDOW_EFFECT_IDLE()) {
-        func_801D68D0(1);
+        Shop_RestoreParty(1);
         D_8014865B           = 1;
         D_80148652           = D_80148652 + 1;
         g_InputRepeatButtons = 0;
@@ -624,7 +624,7 @@ MATCH void Menu_SaveOverwriteSlot(void) {
             SAVE_BuildSlotImage();
             TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
             if (((SaveAccessCallback)SAVE_AccessFile)(1, g_UITextFormatBuffer, 2, SAVE_FILE_SIZE, 0) != -1) {
-                func_801D6CE4(g_SaveSlotFirst, name - 0x7A);
+                Menu_SaveCopySlotRow(g_SaveSlotFirst, name - 0x7A);
                 g_SaveCardStatus = SAVE_WRITE_STATUS_SAVED;
                 g_MenuStep.state = 0xC;
                 D_80148654       = 0x3C;

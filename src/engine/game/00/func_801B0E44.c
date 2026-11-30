@@ -12,7 +12,7 @@ MATCH u8 func_801B0E44(void) {
     s32        height;
 
     saved_dir = SELF(Actor)->direction;
-    result    = func_801B9598();
+    result    = Party_GetWalkType();
     if ((SELF(Actor)->direction == FACING_UP_RIGHT) || (SELF(Actor)->direction == FACING_DOWN_LEFT)) {
         SELF(Actor)->timer = 32;
     } else {

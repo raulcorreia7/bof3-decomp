@@ -7,7 +7,7 @@ MATCH s32 func_801BC4D0(void) {
     s32 result;
 
     saved = SELF(Actor)->direction;
-    type  = func_801B9598();
+    type  = Party_GetWalkType();
     if ((SELF(Actor)->direction == FACING_UP_RIGHT) || (SELF(Actor)->direction == FACING_DOWN_LEFT)) {
         SELF(Actor)->timer = 32;
     } else {

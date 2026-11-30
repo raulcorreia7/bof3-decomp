@@ -1,11 +1,11 @@
 #include "shisu_00.h"
 
 static void Shisu_CountIngredients(void);
-static s32  func_801D1E60(void);
-static void func_801D27BC(void);
-static void func_801D1D1C(void);
-static void func_801D1E34(void);
-static u8   func_801D1EE8(void);
+static s32  Shisu_GetToppingSize(void);
+static void Shisu_InitModels(void);
+static void Shisu_OpenPanels(void);
+static void Shisu_ClosePanels(void);
+static u8   Shisu_ScoreDish(void);
 
 /* The shisu overlay entry: the shared menu step byte selects the handler. */
 /* func_801D0D80 */
@@ -13,7 +13,7 @@ MATCH void Menu_RunShisuStep(void) {
     SYS_DISPATCH_BYTE(g_ShisuStepHandlers, g_MenuStep.step);
 }
 
-MATCH static void func_801D0DBC(void) {
+MATCH static void Shisu_Begin(void) {
     Shisu_CountIngredients();
     g_ShisuIngredients.command      = 0;
     g_ShisuIngredients.cursor       = 0;
@@ -22,15 +22,15 @@ MATCH static void func_801D0DBC(void) {
     g_ShisuIngredients.used[1]      = 0;
     g_ShisuIngredients.used[2]      = 0;
     g_ShisuIngredients.used[3]      = 0;
-    g_ShisuIngredients.topping_size = func_801D1E60();
-    func_801D27BC();
+    g_ShisuIngredients.topping_size = Shisu_GetToppingSize();
+    Shisu_InitModels();
     {
-        u8* step = &g_MenuStep.step;
-        u8  cur  = *step;
+        u8* step    = &g_MenuStep.step;
+        u8  current = *step;
 
         g_MenuStep.sub_step = 0;
         g_MenuStep.state    = 0;
-        *step               = cur + 1;
+        *step               = current + 1;
     }
 }
 
@@ -39,16 +39,16 @@ MATCH void Menu_RunShisuStep1(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep1StepHandlers, g_MenuStep.sub_step);
 }
 
-MATCH static void func_801D0E88(void) {
+MATCH static void Shisu_FadeInStart(void) {
     u8* counter;
 
     UI_ModeSet(UI_MODE_FAST_FADE_IN);
-    func_801D1D1C();
+    Shisu_OpenPanels();
     counter = &g_MenuStep.sub_step;
     *counter += 1;
 }
 
-MATCH static void func_801D0EC4(void) {
+MATCH static void Shisu_FadeInWait(void) {
     Menu_DrawClutStrip(g_WindowClut);
     if (g_SysThreads[2].state == 0) {
         u8* step = &g_MenuStep.step;
@@ -64,10 +64,10 @@ MATCH void Menu_RunShisuStep3(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep3StepHandlers, g_MenuStep.sub_step);
 }
 
-MATCH static void func_801D0F60(void) {
+MATCH static void Shisu_FadeOutStart(void) {
     Menu_DrawClutStrip(g_WindowClut);
     UI_ModeSet(UI_MODE_FAST_FADE_OUT);
-    func_801D1E34();
+    Shisu_ClosePanels();
     {
         u8* step = &g_MenuStep.sub_step;
 
@@ -75,7 +75,7 @@ MATCH static void func_801D0F60(void) {
     }
 }
 
-MATCH static void func_801D0FAC(void) {
+MATCH static void Shisu_FadeOutWait(void) {
     if (g_SysThreads[2].state == 0) {
         u8* step = &g_MenuStep.step;
 
@@ -89,14 +89,14 @@ MATCH static void func_801D0FAC(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
 
-MATCH static void func_801D1018(void) {
+MATCH static void Shisu_End(void) {
     if (g_ShisuIngredients.rounds != 0) {
         Item_Remove(ITEM_CATEGORY_ITEM, ITEM_MACKEREL, g_ShisuIngredients.used[0], 0);
         Item_Remove(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, g_ShisuIngredients.used[1], 0);
         Item_Remove(ITEM_CATEGORY_ITEM, ITEM_VINEGAR, g_ShisuIngredients.used[2], 0);
         Item_Remove(ITEM_CATEGORY_ITEM, ITEM_HORSERADISH, g_ShisuIngredients.used[3], 0);
         g_ScenarioState.step = 0x14;
-        func_801D1EE8();
+        Shisu_ScoreDish();
         if (D_801DA044 >= 0x33) {
             g_ScriptVars[3] = 2;
             if (D_801DA044 < 0x5A) {
@@ -133,10 +133,10 @@ MATCH static void Menu_RunShisuStep2(void) {
 }
 
 /* Reads the command row input: left and right flip mix or leave, up and down open the ingredient list. */
-MATCH static void func_801D11F4(void) {
+MATCH static void Shisu_RunCommandMenu(void) {
     u16* input;
     u8*  step;
-    u8   cur;
+    u8   current;
     u16  buttons;
 
     input   = &g_PadStates[0].pressed;
@@ -180,10 +180,10 @@ MATCH static void func_801D11F4(void) {
     advance:
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         step                     = &g_MenuStep.step;
-        cur                      = *step;
+        current                  = *step;
         g_UIPanelTasks[0].active = 0;
         g_MenuStep.sub_step      = 0;
-        *step                    = cur + 1;
+        *step                    = current + 1;
     }
 
     g_UIPanelTasks[0].active = 1;
@@ -196,7 +196,7 @@ MATCH static void func_801D11F4(void) {
     Shisu_RunTopping();
 }
 
-MATCH static void func_801D14C0(void) {
+MATCH static void Shisu_RunIngredientMenu(void) {
     volatile u16* input;
     s32           buttons;
     u8            cursor;
@@ -343,7 +343,7 @@ MATCH static void func_801D1910(void) {
 }
 
 /* Copies the equipped item's status values onto the equip list's title row. */
-MATCH static void func_801D1964(void) {
+MATCH static void Shisu_StartColorFade(void) {
     if ((D_801DA0C6 != 0) && (D_801DA04E != 0)) {
         D_801DA0C0.header.mode = 4;
         D_801DA048.header.mode = 4;
@@ -402,7 +402,7 @@ MATCH static void func_801D1A20(void) {
 }
 
 /* Fades the topping and base tints down to their own colours, 8 levels a frame, then opens the next round. */
-MATCH static void func_801D1B58(void) {
+MATCH static void Shisu_StepColorFade(void) {
     u8* fade;
     u8  level;
 
@@ -439,7 +439,7 @@ MATCH static void Shisu_CountIngredients(void) {
 }
 
 /* Places the four shisu panels and points the ingredient list at the item counts. */
-MATCH static void func_801D1D1C(void) {
+MATCH static void Shisu_OpenPanels(void) {
     g_UIPanelTasks[0].active               = 0;
     g_UIPanelTasks[0].panel                = 1;
     g_UIPanelTasks[0].mode                 = 0;
@@ -470,14 +470,14 @@ MATCH static void func_801D1D1C(void) {
     g_UIPanelTasks[3].item_table           = (s32)&g_ShisuIngredients;
 }
 
-MATCH static void func_801D1E34(void) {
+MATCH static void Shisu_ClosePanels(void) {
     FIELD(u8, g_UIPanelTasks, 0x0) = 0;
     g_UIPanelTasks[1].state        = 1;
     g_UIPanelTasks[2].state        = 1;
     g_UIPanelTasks[3].state        = 1;
 }
 
-MATCH static s32 func_801D1E60(void) {
+MATCH static s32 Shisu_GetToppingSize(void) {
     u32 value = D_80144FF9;
 
     if (value < 0x26) {
@@ -505,7 +505,7 @@ MATCH static s32 func_801D1E60(void) {
 }
 
 /* Scores the mix: four ratios clamped at 0, then their weighted total in D_801DA044. */
-MATCH static u8 func_801D1EE8(void) {
+MATCH static u8 Shisu_ScoreDish(void) {
     s32  denominator;
     s32  numerator;
     s32* score;
@@ -677,7 +677,7 @@ INCLUDE_ASM(func_801D2308);
 #endif
 
 /* Sets the base and topping models at the scroll target, full size, unturned and neutral-tinted. */
-MATCH static void func_801D27BC(void) {
+MATCH static void Shisu_InitModels(void) {
     s32*  scroll_x;
     s32*  scroll_y;
     s32** record_cell;
@@ -717,7 +717,7 @@ MATCH static void func_801D27BC(void) {
 }
 
 /* Draws the base model with its tint shifted by the vinegar used, then restores the tint. */
-MATCH void func_801D2978(void) {
+MATCH void Shisu_UpdateBaseScale(void) {
     s8 amount;
     u8 saved[3];
     s8 shade;

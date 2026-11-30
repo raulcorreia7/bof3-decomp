@@ -165,7 +165,7 @@ MATCH static void BMagic_WhelpBreathStreamGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpAndStepAt120.h"
 
-#include "overlays/bmagic/shared/Effect_CountUpAndFinishAt136.h"
+#include "overlays/bmagic/shared/Effect_CountUpAndEndAt136.h"
 
 /* Draws the stream as two bands of textured quads that sway along the stream's angle. */
 /* func_801EF44C */

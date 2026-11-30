@@ -2,11 +2,12 @@
 #include "engine/game/00/game_00.h"
 
 /* func_8019EAF4 */
-MATCH void Actor_FacingProbeRun(void) {
-    g_ActorFacingProbeModeHandlers[SELF(Actor)->header.mode]();
+MATCH void Actor_FacingScanRun(void) {
+    g_ActorFacingScanModeHandlers[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_8019EB38(void) {
+/* func_8019EB38 */
+MATCH void Actor_FacingScanStart(void) {
     Actor* work;
     Actor* flags;
     Actor* state;
@@ -27,15 +28,16 @@ MATCH void func_8019EB38(void) {
     state->header.mode     = (u8)(state->header.mode + 1);
 }
 
-MATCH void func_8019EC20(void) {
+/* func_8019EC20 */
+MATCH void Actor_FacingScanMove(void) {
     Actor* work;
 
     work = SELF(Actor);
     work->pos.x.fixed += work->vel.x;
     work->pos.y.fixed += work->vel.y;
     if (AREA_MAP_GRID_ROW(COORD_INT(work->pos.y))[COORD_INT(work->pos.x)] != 0) {
-        if (func_8019EEE4()) {
-            func_8019EE10();
+        if (Actor_FacingScanTestHit()) {
+            Actor_CopyLeaderSprite();
             SELF(Actor)->clut_select = g_Game.members[0].unk_27;
             Script_Select(0x4A);
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 14));
@@ -49,7 +51,8 @@ MATCH void func_8019EC20(void) {
     Actor_Clear();
 }
 
-MATCH void func_8019ED40(void) {
+/* func_8019ED40 */
+MATCH void Actor_FacingScanHitRun(void) {
     if (g_SysThreads[0].tail.game_entry.request != GAME_REQUEST_IDLE) {
         if (SELF(Actor)->param.unk_0B == 0u) {
             return;
@@ -67,7 +70,8 @@ MATCH void func_8019ED40(void) {
     Area_SetDrawMode();
 }
 
-MATCH void func_8019EE10(void) {
+/* func_8019EE10 */
+MATCH void Actor_CopyLeaderSprite(void) {
     Actor* work;
     Actor* next;
 
@@ -88,7 +92,8 @@ MATCH void func_8019EE10(void) {
     SELF(Actor)->unk_48           = 0;
 }
 
-MATCH u8 func_8019EEE4(void) {
+/* func_8019EEE4 */
+MATCH u8 Actor_FacingScanTestHit(void) {
     s16 distance;
     s8  slot;
     u8  found;

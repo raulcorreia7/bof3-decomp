@@ -89,7 +89,7 @@ void func_800C1E58(s32 mode);
     }
 
 /* Finishes the boss's defeat. */
-#define BOSS_FINISH_DEFEAT()                                              \
+#define BOSS_END_DEFEAT()                                                 \
     do {                                                                  \
         EnemyBattler* work;                                               \
                                                                           \

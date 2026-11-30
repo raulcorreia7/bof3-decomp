@@ -36,10 +36,10 @@ MATCH void Party_CellWalkMove(void) {
             SELF(Actor)->work[0]     = 0;
             return;
         }
-        if ((func_801B9598() & BYTE_MASK) == 0) {
+        if ((Party_GetWalkType() & BYTE_MASK) == 0) {
             work            = SELF(Actor);
             work->direction = (work->direction + 1);
-            func_801B9598();
+            Party_GetWalkType();
         }
         switch (g_PadStates[0].held & INPUT_DIRECTIONAL) {
             case PADLup:

@@ -195,7 +195,7 @@ MATCH static void Scene_Scenario15GlowDraw(WorldPos* pos, s16 y, s32 mode) {
     DVECTOR  size;
     DVECTOR  scale;
     MATRIX   camera;
-    POLY_G3* primitive;
+    POLY_G3* prim;
     s32      angle;
     s32      i;
 
@@ -210,16 +210,16 @@ MATCH static void Scene_Scenario15GlowDraw(WorldPos* pos, s16 y, s32 mode) {
     angle    = 0;
     i        = 0;
     do {
-        primitive = GFX_BeginPolyG3(0);
-        setXY2(primitive, screen.vx, screen.vy, point.vx, point.vy);
+        prim = GFX_BeginPolyG3(0);
+        setXY2(prim, screen.vx, screen.vy, point.vx, point.vy);
         angle += 128;
-        point.vx      = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
-        point.vy      = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
-        primitive->x2 = point.vx;
-        primitive->y2 = point.vy;
-        setRGB0(primitive, (mode & 4) << 5, (mode & 2) << 6, (mode & 1) << 7);
-        setRGB1(primitive, 0, 0, 0);
-        setRGB2(primitive, 0, 0, 0);
+        point.vx = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
+        point.vy = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
+        prim->x2 = point.vx;
+        prim->y2 = point.vy;
+        setRGB0(prim, (mode & 4) << 5, (mode & 2) << 6, (mode & 1) << 7);
+        setRGB1(prim, 0, 0, 0);
+        setRGB2(prim, 0, 0, 0);
         GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G3));
         i++;
     } while ((i & BYTE_MASK) < 32U);

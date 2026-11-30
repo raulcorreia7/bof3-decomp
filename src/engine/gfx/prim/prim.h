@@ -6,7 +6,7 @@
 /* func_8014E564 */
 void GFX_ClearRect(s16 x, s16 y, s16 width, s16 height);
 /* func_8014E5A0 */
-void GFX_AddPrim(u32 ot_index, u32 primitive_size);
+void GFX_AddPrim(u32 ot_index, u32 prim_size);
 /* func_8014E6D0 */
 void GFX_UpdateTransferQueue(void);
 

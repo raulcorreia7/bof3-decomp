@@ -8,7 +8,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, u8 count, s32 unused) {
     u8* keys;
     u8* vals;
     s32 i;
-    u8  cur;
+    u8  current;
 
     key = (item_id & BYTE_MASK);
     add = (count & BYTE_MASK);
@@ -25,9 +25,9 @@ MATCH bool Item_Add(s32 category, u8 item_id, u8 count, s32 unused) {
     i                           = 0;
     do {
         if (*keys == key) {
-            cur = *vals;
-            if ((cur + add) <= limit) {
-                *vals = (cur + count);
+            current = *vals;
+            if ((current + add) <= limit) {
+                *vals = (current + count);
                 return true;
             }
             *vals = limit;

@@ -892,7 +892,7 @@ extern char            D_801D0F24[];
 void                   Party_InitDefaults(void);
 /* func_801D2C7C */
 extern void            Menu_StartCardsHighlight(void);
-void                   func_801D2D74(void);
+void                   Menu_StatsClosePanels(void);
 void                   Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y);
 void                   Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u16 icon_clut, u8 icon_shade);
 void                   Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hide_changes, MenuPanelTask* task);

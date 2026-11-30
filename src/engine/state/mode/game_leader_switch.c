@@ -177,8 +177,9 @@ MATCH void Game_LeaderSwitchSpinDarken(void) {
     }
 }
 
+/* func_801B21E8 */
 #ifdef NON_MATCHING
-NON_MATCHING void func_801B21E8(void) {
+NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
     PartyMember* member;
     s32          i;
     s32          ok;
@@ -266,7 +267,7 @@ NON_MATCHING void func_801B21E8(void) {
     SELF(PartyMember)->header.step++;
 }
 #else
-INCLUDE_ASM(func_801B21E8);
+INCLUDE_ASM(Game_LeaderSwitchPlaceMembers);
 #endif
 
 /* func_801B26E0 */
@@ -323,7 +324,8 @@ MATCH void Game_LeaderSwitchEnd(void) {
     }
 }
 
-MATCH void func_801B29BC(void) {
+/* func_801B29BC */
+MATCH void Game_MenuRun(void) {
     D_801CD110[SELF(Actor)->header.step]();
 }
 
@@ -342,11 +344,13 @@ MATCH void Game_MenuWaitClose(void) {
     }
 }
 
-MATCH void func_801B2A70(void) {
-    D_801CD118[SELF(Actor)->header.step]();
+/* func_801B2A70 */
+MATCH void Game_BattleGatherRun(void) {
+    g_GameBattleGatherStepHandlers[SELF(Actor)->header.step]();
 }
 
-MATCH void func_801B2AB4(void) {
+/* func_801B2AB4 */
+MATCH void Game_BattleGatherStart(void) {
     s32 index;
     u8  state;
 
@@ -367,7 +371,8 @@ MATCH void func_801B2AB4(void) {
     SELF(Actor)->header.step = 1;
 }
 
-MATCH void func_801B2B6C(void) {
+/* func_801B2B6C */
+MATCH void Game_BattleGatherWait(void) {
     u8 route;
 
     route = SELF(Actor)->param.unk_0B;

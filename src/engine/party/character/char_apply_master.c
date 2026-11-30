@@ -76,7 +76,7 @@ MATCH void Char_RebuildStats(Character* record) {
     s32 prod;
     s32 quot;
     s32 next;
-    u16 cur;
+    u16 current;
     u8  index;
     u8* entry;
 
@@ -91,9 +91,9 @@ MATCH void Char_RebuildStats(Character* record) {
     quot                 = (prod + 5) / 10;
     next                 = record->stats.max_hp - quot;
     record->stats.max_hp = next;
-    cur                  = next;
-    if (cur < record->hp) {
-        record->hp = cur;
+    current              = next;
+    if (current < record->hp) {
+        record->hp = current;
     }
 
     if (record->inoculations & 0x1) {

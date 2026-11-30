@@ -5,16 +5,16 @@
 MATCH u8 WorldMap_FindRegion(void) {
     s32 count;
     s32 offset;
-    u16 cur;
+    u16 current;
 
     /* FAKE: statement boundary keeps the retail register order and schedule. */
     do {
         count = 0;
     } while (0);
-    cur    = g_GameAreaId;
-    offset = 0;
+    current = g_GameAreaId;
+    offset  = 0;
 loop:
-    if (cur != D_801C7F74[offset]) {
+    if (current != D_801C7F74[offset]) {
         count += 1;
         offset += 0x1C;
         if (count < WORLD_MAP_REGION_COUNT) {

@@ -425,7 +425,7 @@ MATCH static void func_801F0314(void) {
 
 /* func_801F070C */
 MATCH static void BMagic_MyollnirDrawFlash(void) {
-    POLY_G3* primitive;
+    POLY_G3* prim;
     s32*     radius;
     s32      angle;
     s32      i;
@@ -438,19 +438,19 @@ MATCH static void BMagic_MyollnirDrawFlash(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
 
     do {
-        primitive = GFX_BeginPolyG3(1);
+        prim = GFX_BeginPolyG3(1);
 
-        setXY0(primitive, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value);
-        angle         = i << 9;
-        primitive->x1 = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(angle), *radius);
-        primitive->y1 = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(angle), *radius);
+        setXY0(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value);
+        angle    = i << 9;
+        prim->x1 = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(angle), *radius);
+        prim->y1 = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(angle), *radius);
         i++;
-        angle         = i << 9;
-        primitive->x2 = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(angle), *radius);
-        primitive->y2 = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(angle), *radius);
-        setRGB0(primitive, SELF(PartyMember)->timer * 14, SELF(PartyMember)->timer * 14, SELF(PartyMember)->timer * 12);
-        setRGB1(primitive, 1, 1, 1);
-        setRGB2(primitive, 1, 1, 1);
+        angle    = i << 9;
+        prim->x2 = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(angle), *radius);
+        prim->y2 = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(angle), *radius);
+        setRGB0(prim, SELF(PartyMember)->timer * 14, SELF(PartyMember)->timer * 14, SELF(PartyMember)->timer * 12);
+        setRGB1(prim, 1, 1, 1);
+        setRGB2(prim, 1, 1, 1);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G3));
     } while (i < 8);
 }

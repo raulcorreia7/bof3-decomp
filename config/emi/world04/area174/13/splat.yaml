@@ -7,7 +7,7 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, .data, g_AreaModuleId]
+      - [0x0, .data, overlay_header]
       - [0x4, c, area174_13]
       - [0xCE8, c, area_screen_update]
       - [0x108C, c, area_myria_room]

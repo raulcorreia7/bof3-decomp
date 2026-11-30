@@ -81,7 +81,7 @@ MATCH void func_801ABEE0(void) {
 /* func_801ABF30 */
 MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) {
     Actor* work;
-    Actor* cur;
+    Actor* current;
     VECTOR buf;
     u8     i;
     u8     count;
@@ -109,10 +109,10 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
     /* FAKE: keeps the scratchpad store ahead of the call-argument setup. */
     FAKE_BARRIER();
     func_801AC1DC((s32*)&buf.vx, selector_type);
-    cur = SELF(Actor);
-    buf.vx += cur->pos.x.fixed;
-    buf.vy += cur->pos.y.fixed;
-    buf.vz += (s16)COORD_INT(cur->pos.z);
+    current = SELF(Actor);
+    buf.vx += current->pos.x.fixed;
+    buf.vy += current->pos.y.fixed;
+    buf.vz += (s16)COORD_INT(current->pos.z);
     SELF_SET(SAVE_SLOT);
     *out = buf;
     return out;

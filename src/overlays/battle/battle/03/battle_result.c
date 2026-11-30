@@ -141,7 +141,7 @@ MATCH void Battle_ResultVictoryStart(void) {
         SND_SeqPlay(0, 1, 0x64, 0x64);
     }
     Battle_OpenPanel();
-    func_801DEAE0();
+    Battle_PlayVictorySE();
     g_Battle.phase.sub_step += 1u;
 }
 

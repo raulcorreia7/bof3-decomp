@@ -36,7 +36,7 @@ extern Callback g_BossEnemyScriptEnemy4ModeHandlers[];
     g_Self = (PartyMember*)func_800AC754(slot); \
     Area_SceneSelectRecord(0x83)
 
-#define BOSS008_END_BATTLE_FINISH()                              \
+#define BOSS008_END_BATTLE_END()                                 \
     Script_Select(0);                                            \
     SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[0].unk_58; \
     SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[0].unk_5A

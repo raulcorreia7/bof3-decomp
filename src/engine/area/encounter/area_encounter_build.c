@@ -140,7 +140,7 @@ MATCH bool Area_EncounterPlaceParty(void) {
         for (i = 0; i < ARRAY_COUNT(s_EncounterOriginNudges); i++) {
             x = g_EncounterOriginX + s_EncounterOriginNudges[i].x;
             y = g_EncounterOriginY + s_EncounterOriginNudges[i].y;
-            if (((func_801C7518(x, y, 1) & BYTE_MASK) != 0) && ((func_801C7824(D_80143F2A, D_80143F2A, FIX_INT(x), FIX_INT(y)) & BYTE_MASK) != 0)) {
+            if (((func_801C7518(x, y, 1) & BYTE_MASK) != 0) && ((Area_CanWalkBetween(D_80143F2A, D_80143F2A, FIX_INT(x), FIX_INT(y)) & BYTE_MASK) != 0)) {
                 break;
             }
         }
@@ -159,9 +159,9 @@ MATCH bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 s
     u8* entry;
     s32 arg2b;
     s32 index;
-    /* FAKE: retail keeps cur_a in s7 while s6 carries sel. */
-    FAKE_REG(s32, cur_a, "s7");
-    s32 cur_b;
+    /* FAKE: retail keeps current_a in s7 while s6 carries sel. */
+    FAKE_REG(s32, current_a, "s7");
+    s32 current_b;
     s32 step_a;
     s32 step_b;
     s32 sel;
@@ -174,12 +174,12 @@ MATCH bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 s
     s32 mask_a;
     s32 neg_b;
 
-    arg2b = entry_index & BYTE_MASK;
-    index = arg2b * arg2b + (table_index & BYTE_MASK);
-    entry = ((table_slot & BYTE_MASK) * 8) + ((u8*)D_80181CA8 + (index * 0x18));
-    cur_a = *(s32*)entry;
-    neg_a = -cur_a;
-    cur_b = *(s32*)(entry + 4);
+    arg2b     = entry_index & BYTE_MASK;
+    index     = arg2b * arg2b + (table_index & BYTE_MASK);
+    entry     = ((table_slot & BYTE_MASK) * 8) + ((u8*)D_80181CA8 + (index * 0x18));
+    current_a = *(s32*)entry;
+    neg_a     = -current_a;
+    current_b = *(s32*)(entry + 4);
     if (neg_a <= 0) {
         s32 shifted = neg_a >> 0x1F;
 
@@ -197,15 +197,15 @@ MATCH bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 s
     sel = selection;
     if ((sel & BYTE_MASK) != 2) {
         s32 two = 2;
-        tmp     = cur_a;
+        tmp     = current_a;
         do {
-            cur_a  = cur_b;
-            cur_b  = -tmp;
-            tmp    = step_a;
-            step_a = step_b;
-            step_b = -tmp;
-            sel    = (sel + 1) & 0x3;
-            tmp    = cur_a;
+            current_a = current_b;
+            current_b = -tmp;
+            tmp       = step_a;
+            step_a    = step_b;
+            step_b    = -tmp;
+            sel       = (sel + 1) & 0x3;
+            tmp       = current_a;
         } while (sel != two);
     }
     flip = RANDOM_MASK(1);
@@ -214,8 +214,8 @@ MATCH bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 s
     do {
         new_var                                     = g_AreaEncounterPlacement.origin.y.fixed;
         count                                       = 0;
-        g_AreaEncounterPlacement.party[sub].x.fixed = g_AreaEncounterPlacement.origin.x.fixed + cur_a;
-        g_AreaEncounterPlacement.party[sub].y.fixed = new_var + cur_b;
+        g_AreaEncounterPlacement.party[sub].x.fixed = g_AreaEncounterPlacement.origin.x.fixed + current_a;
+        g_AreaEncounterPlacement.party[sub].y.fixed = new_var + current_b;
         do {
             if (((func_801C6888(sub) & BYTE_MASK) != 0) && ((func_801C69C8(sub) & BYTE_MASK) != 0)) {
                 D_801CD944[sub].active = 1;
@@ -251,7 +251,7 @@ loop:
         cand_half = D_801CD944[count & BYTE_MASK].key;
         cand_x    = g_AreaEncounterPlacement.party[count & BYTE_MASK].x.fixed;
         cand_y    = g_AreaEncounterPlacement.party[count & BYTE_MASK].y.fixed;
-        if ((func_801C7498(base_x, base_y, cand_x, cand_y, half, cand_half) & BYTE_MASK) == 0) {
+        if ((Area_IsWithinReach(base_x, base_y, cand_x, cand_y, half, cand_half) & BYTE_MASK) == 0) {
             return 0;
         }
     }
@@ -259,8 +259,8 @@ loop:
     if ((count & BYTE_MASK) < 3u) {
         goto loop;
     }
-    return (func_801C7824(COORD_INT(g_AreaEncounterPlacement.origin.x), COORD_INT(g_AreaEncounterPlacement.origin.y), COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].x),
-                          COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].y)) &
+    return (Area_CanWalkBetween(COORD_INT(g_AreaEncounterPlacement.origin.x), COORD_INT(g_AreaEncounterPlacement.origin.y), COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].x),
+                                COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].y)) &
             BYTE_MASK) != 0;
 }
 
@@ -406,7 +406,7 @@ MATCH bool func_801C6DCC(void) {
                 if (inner >= (Party_CountOrder(PARTY_ORDER_BATTLE) & BYTE_MASK)) {
                     break;
                 }
-                if ((func_801C7824(COORD_INT(g_AreaEncounterPlacement.party[inner].x), COORD_INT(g_AreaEncounterPlacement.party[inner].y), *(s16*)(field - 4), *(s16*)field) & BYTE_MASK) != 0) {
+                if ((Area_CanWalkBetween(COORD_INT(g_AreaEncounterPlacement.party[inner].x), COORD_INT(g_AreaEncounterPlacement.party[inner].y), *(s16*)(field - 4), *(s16*)field) & BYTE_MASK) != 0) {
                     flag = 1;
                     D_801CD8C4 += 1;
                     break;
@@ -440,7 +440,7 @@ MATCH bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach) {
             u8 slot;
 
             slot = fields[-7];
-            if (!(func_801C7498(pos_x, pos_y, *(s32*)(fields - 4), *(s32*)(fields), probe_reach & BYTE_MASK, ENCOUNTER_ENEMIES[slot].reach) & BYTE_MASK)) {
+            if (!(Area_IsWithinReach(pos_x, pos_y, *(s32*)(fields - 4), *(s32*)(fields), probe_reach & BYTE_MASK, ENCOUNTER_ENEMIES[slot].reach) & BYTE_MASK)) {
                 return 0;
             }
             fields += 0xC;

@@ -9,21 +9,21 @@ MATCH static void Scene_Battle30Part1Run(void) {
 
     switch (g_ScenarioState.step) {
         case 0:
-            slot                           = Actor_FindFreeSpawned();
-            g_Game.members[0].param.unk_0B = slot;
+            slot                         = Actor_FindFreeSpawned();
+            g_Game.members[0].param.work = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                        = 1;
-                g_SpawnedActors[g_Game.members[0].param.unk_0B].type      = 6;
-                g_SpawnedActors[g_Game.members[0].param.unk_0B].unk_06    = 1;
-                g_SpawnedActors[g_Game.members[0].param.unk_0B].vx        = 0;
-                g_SpawnedActors[g_Game.members[0].param.unk_0B].selection = D_80181B28[g_Game.members[0].chr.character_id];
-                g_SpawnedActors[g_Game.members[0].param.unk_0B].screen_x  = g_Game.members[0].screen_x.value;
-                g_SpawnedActors[g_Game.members[0].param.unk_0B].screen_y  = g_Game.members[0].screen_y.value;
-                g_ScenarioState.step                                      = 1;
+                g_SpawnedActors[slot].header.flags                      = 1;
+                g_SpawnedActors[g_Game.members[0].param.work].type      = 6;
+                g_SpawnedActors[g_Game.members[0].param.work].unk_06    = 1;
+                g_SpawnedActors[g_Game.members[0].param.work].vx        = 0;
+                g_SpawnedActors[g_Game.members[0].param.work].selection = D_80181B28[g_Game.members[0].chr.character_id];
+                g_SpawnedActors[g_Game.members[0].param.work].screen_x  = g_Game.members[0].screen_x.value;
+                g_SpawnedActors[g_Game.members[0].param.work].screen_y  = g_Game.members[0].screen_y.value;
+                g_ScenarioState.step                                    = 1;
             }
             break;
         case 1:
-            if (g_SpawnedActors[g_Game.members[0].param.unk_0B].header.flags & 1) {
+            if (g_SpawnedActors[g_Game.members[0].param.work].header.flags & 1) {
                 break;
             }
             g_ScriptVars[0] = 1;

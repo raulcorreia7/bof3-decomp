@@ -243,6 +243,6 @@ MATCH static void func_801E2724(void) {
 
 /* File-local declaration: the panel dispatch table selected by panel-task byte 2 is owned by this translation unit. */
 
-MATCH static void func_801E27BC(void) {
+MATCH static void Shop_RunPanelMode(void) {
     g_ShopPanelModeHandlers[g_UIPanelCurrent->mode]();
 }

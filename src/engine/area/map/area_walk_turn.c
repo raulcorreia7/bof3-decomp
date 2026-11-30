@@ -55,7 +55,8 @@ MATCH void Area_WalkProbeCells(s16 from_x, s16 from_y) {
     SP_REF(u8, 0x5u) = func_801BB2B8(from_x, (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
 }
 
-MATCH void func_801BBCCC(s16 from_x, s16 from_y, s16 to_x, s16 to_y) {
+/* func_801BBCCC */
+MATCH void Area_FillWideWalkCells(s16 from_x, s16 from_y, s16 to_x, s16 to_y) {
     SP_REF(u8, 0x1u) = func_801BB2B8(from_x, from_y, to_x, to_y);
     SP_REF(u8, 0x2u) = func_801BB2B8(from_x, FIELD(s16, g_Self, 0x3Au), to_x, COORD_INT(SELF(Actor)->pos.y));
     SP_REF(u8, 0x3u) = func_801BB2B8(from_x, (s16)(FIELD(u16, g_Self, 0x3Au) + 1), to_x, (s16)(FIELD(u16, g_Self, 0x3Au) + 1));

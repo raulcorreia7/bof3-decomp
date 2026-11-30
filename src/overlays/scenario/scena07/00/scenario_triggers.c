@@ -377,16 +377,16 @@ MATCH static void func_801FCFB4(void) {
 
 MATCH static void func_801FD000(void) {
     u8 i;
-    u8 idx;
+    u8 index;
 
     for (i = 0; i < 0xE; i++) {
         g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
         if (g_ScratchPad.cells.halves[0] != GAME_NONE) {
-            idx = i;
-            Actor_SpawnFromRecord(&D_801FDE8C[idx * 17]);
+            index = i;
+            Actor_SpawnFromRecord(&D_801FDE8C[index * 17]);
             COORD_INT(SELF(Actor)->pos.z) = 0xA00;
-            if (D_801FDF7C[idx] != 0) {
-                g_CurrentActor->timer_75 = D_801FDF7C[idx];
+            if (D_801FDF7C[index] != 0) {
+                g_CurrentActor->timer_75 = D_801FDF7C[index];
                 SELF(Actor)->work[0]     = SELF(Actor)->header.mode;
                 SELF(Actor)->header.mode = 5;
             }

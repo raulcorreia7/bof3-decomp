@@ -150,7 +150,7 @@ MATCH static void BMagic_FlameBreathBeamWiden(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpAndStepAt120.h"
 
-#include "overlays/bmagic/shared/Effect_CountUpAndFinishAt136.h"
+#include "overlays/bmagic/shared/Effect_CountUpAndEndAt136.h"
 
 /* func_801EF324 */
 MATCH static void BMagic_FlameBreathBeamDrawTextured(void) {
