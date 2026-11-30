@@ -1,0 +1,1227 @@
+/* The enemy actors: scripts, target choice and actions. */
+#include "battle_03.h"
+
+/* func_801E2170 */
+MATCH void Battle_UpdateEnemies(void) {
+    volatile EnemyBattler* enemy;
+    s32                    i;
+
+    for (i = 0; (i & BYTE_MASK) < 8u; i++) {
+        if (g_BattleEnemyBattlers[(u8)i].header.flags != 0u) {
+            enemy = &g_BattleEnemyBattlers[(u8)i];
+            SELF_SET((PartyMember*)enemy);
+            g_BattleCurrentEnemy = (EnemyBattler*)enemy;
+            if (BATTLE_IS_SCRIPTED()) {
+                if (enemy->header.mode != 0u) {
+                    enemy->unk_E4(2);
+                }
+                D_801EB298[g_BattleCurrentEnemy->unk_F0]();
+            } else {
+                D_801EB294[enemy->unk_F0]();
+            }
+        }
+    }
+}
+
+/* func_801E2284 */
+MATCH void Battle_UpdateEnemyActors(void) {
+    volatile EnemyBattler* enemy;
+    u8                     i;
+
+    for (i = 0; i < 8u; i++) {
+        if (g_BattleEnemyBattlers[i].header.flags != 0u) {
+            enemy = &g_BattleEnemyBattlers[i];
+            SELF_SET((PartyMember*)enemy);
+            BATTLE_CURRENT_ENEMY_PTR = enemy;
+            Area_AddGridActor();
+        }
+    }
+}
+
+#define ENEMY_SCRIPT_PTR(i) (g_BattleCurrentEnemy->script + (i))
+
+/* func_801E2314 */
+MATCH void Battle_RequestEnemyScript(u32 script_index) {
+    /* FAKE: volatile-drop cast steers switch codegen. */
+    switch (SELF(PartyMember)->facing) {
+        case 0: {
+            s32 index = script_index & BYTE_MASK;
+            Script_Request(ENEMY_SCRIPT_PTR(index)[0] & 0x7F);
+            if (ENEMY_SCRIPT_PTR(index)[0] & 0x80u) {
+                SELF(PartyMember)->unk_2A = 1u;
+            } else {
+                SELF(PartyMember)->unk_2A = 0u;
+            }
+            break;
+        }
+        case 1: {
+            s32 index = script_index & BYTE_MASK;
+            Script_Request(ENEMY_SCRIPT_PTR(index)[0] & 0x7F);
+            if (ENEMY_SCRIPT_PTR(index)[0] & 0x80u) {
+                SELF(PartyMember)->unk_2A = 0u;
+            } else {
+                SELF(PartyMember)->unk_2A = 1u;
+            }
+            break;
+        }
+        case 2: {
+            s32 index = script_index & BYTE_MASK;
+            Script_Request(ENEMY_SCRIPT_PTR(index)[1] & 0x7F);
+            if (ENEMY_SCRIPT_PTR(index)[1] & 0x80u) {
+                SELF(PartyMember)->unk_2A = 1u;
+            } else {
+                SELF(PartyMember)->unk_2A = 0u;
+            }
+            break;
+        }
+        case 3: {
+            s32 index = script_index & BYTE_MASK;
+            Script_Request(ENEMY_SCRIPT_PTR(index)[1] & 0x7F);
+            if (ENEMY_SCRIPT_PTR(index)[1] & 0x80u) {
+                /* FAKE: non-volatile store fills merged-tail delay slot. */
+                SELF(PartyMember)->unk_2A = 0u;
+            } else {
+                SELF(PartyMember)->unk_2A = 1u;
+            }
+            break;
+        }
+    }
+}
+
+/* func_801E24F8 */
+MATCH void Battle_RequestScriptAsEnemyActor(u32 enemy_index, u32 script_index) {
+    volatile PartyMember*  saved_work;
+    volatile EnemyBattler* saved_enemy;
+    volatile EnemyBattler* enemy;
+
+    saved_work  = SELF(PartyMember);
+    saved_enemy = g_BattleCurrentEnemy;
+    enemy       = (EnemyBattler*)(g_BattleEnemies) + (enemy_index & BYTE_MASK);
+    SELF_SET((enemy));
+    g_BattleCurrentEnemy = (EnemyBattler*)enemy;
+    Battle_RequestEnemyScript(script_index & BYTE_MASK);
+    SELF_SET(saved_work);
+    g_BattleCurrentEnemy = (EnemyBattler*)saved_enemy;
+}
+
+/* func_801E257C */
+MATCH void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index) {
+    volatile EnemyBattler* saved;
+
+    saved                = g_BattleCurrentEnemy;
+    g_BattleCurrentEnemy = (EnemyBattler*)(g_BattleEnemies) + (enemy_index & BYTE_MASK);
+    Battle_RequestEnemyScript(script_index & BYTE_MASK);
+    g_BattleCurrentEnemy = (EnemyBattler*)saved;
+}
+
+/* Advances the active enemy battler's AI state: rolls the next state from its behavior row, gates it on
+ * health and flags, then dispatches the state update and records it.
+ */
+MATCH void func_801E25E0(u8 battler) {
+    EnemyBattler* enemy;
+
+    g_Battle.action_type = (D_800B51F8[g_BattleEnemyBattlers[battler].choice_ai] >> (RANDOM_MASK(3) * 2)) & 3;
+    if ((g_Battle.flags & BATTLE_STATE_OVER) && g_BattleEnemyBattlers[battler].stats.intelligence < 2) {
+        g_Battle.action_type = 0;
+    }
+    switch (g_Battle.action_type) {
+        case 0:
+            g_Battle.action_type = 1;
+            break;
+        case 1:
+            if (g_BattleEnemyBattlers[battler].event_flags & 0x80) {
+                g_Battle.action_type = 2;
+                g_BattleEnemyBattlers[battler].turn.damage_flags.value |= 2;
+            } else {
+                g_Battle.action_type = 1;
+            }
+            break;
+        case 2:
+            if (g_BattleEnemyBattlers[battler].event_flags & 0x40) {
+                g_Battle.action_type = 3;
+            } else {
+                g_Battle.action_type = 1;
+            }
+            break;
+        case 3:
+            if (g_BattleEnemyBattlers[battler].event_flags & 0x20) {
+                g_Battle.action_type                           = 4;
+                g_BattleEnemyBattlers[battler].turn.command.id = g_BattleEnemyBattlers[battler].skills[RANDOM_MASK(7)];
+            } else {
+                g_Battle.action_type = 1;
+            }
+            break;
+    }
+    if ((g_BattleEnemyBattlers[battler].status & 0x20) || (g_BattleEnemyBattlers[battler].turn.action_flags.value & BATTLER_ACTION_CHARGING)) {
+        g_Battle.action_type = 1;
+        if (func_800A9304(battler + 3)) {
+            /* FAKE: retail passes the masked slot, which the s8 prototype would sign-extend. */
+            ((void (*)(u8))Battle_ChooseEnemyTarget)(battler);
+        }
+    } else if (func_800A9304(battler + 3)) {
+        g_Battle.target_selector = Battle_PickEnemyTarget(battler);
+    }
+    if (BATTLE_IS_SCRIPTED()) {
+        enemy                = &g_BattleEnemyBattlers[battler];
+        g_BattleCurrentEnemy = enemy;
+        SELF_SET(enemy);
+        enemy->unk_E4(0);
+    }
+    if (g_Battle.target_selector == GAME_NONE) {
+        g_Battle.action_type                             = 0;
+        g_BattleEnemyBattlers[battler].turn.command.type = 0;
+    } else {
+        g_BattleEnemyBattlers[battler].turn.command.type = g_Battle.action_type;
+    }
+}
+
+/* func_801E2948 */
+MATCH void Battle_ChooseEnemyTarget(s8 enemy_index) {
+    if (!((RANDOM_MASK(7) < 3) || (g_Battle.living_enemy_count == 1u))) {
+        g_Battle.target_selector = Battle_PickRandomTarget((enemy_index + 3));
+    } else {
+        g_Battle.target_selector = Battle_PickFormationTarget();
+    }
+}
+
+#include "overlays/battle/battle/Battle_PickRandomTarget.h"
+
+/* picks the auto-target result byte for one enemy slot: dispatches on the global battle mode byte (1 =
+ * enemy-state helper, 4 = decide from enemy targeting flags, otherwise read the preset table entry directly).
+ */
+MATCH u8 Battle_PickEnemyTarget(u8 enemy_index) {
+    u16 flags;
+    u8  targeting_flags;
+    u8  index;
+    u8  picked;
+
+    index = enemy_index;
+    switch (g_Battle.action_type) {
+        case 1:
+            if (g_BattleEnemyBattlers[index].event_flags & 1) {
+                picked = func_801E30B8(index);
+                if (picked == GAME_NONE) {
+                    return Battle_PickFormationTarget();
+                }
+                return picked;
+            }
+            if (g_BattleEnemyBattlers[index].event_flags & 0x10) {
+                return Battle_PickWeakestPartySlot(index);
+            }
+            return Battle_PickFormationTarget();
+        case 4:
+            targeting_flags = g_Abilities[g_BattleEnemyBattlers[index].turn.command.id].targeting_flags;
+            flags           = g_BattleEnemyBattlers[index].event_flags;
+            if (flags & 1) {
+                if (targeting_flags & ABILITY_TARGET_FLAG_ALL) {
+                    if (targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) {
+                        if (!(targeting_flags & ABILITY_TARGET_FLAG_SELECT)) {
+                            return 0xC0;
+                        }
+                    }
+                    if (targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
+                        return 0x40;
+                    }
+                    return 0x80;
+                }
+                if (!(targeting_flags & ABILITY_TARGET_FLAG_SELECT)) {
+                    return index + 3;
+                }
+                if (targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
+                    return func_801E2D4C(index);
+                }
+                if (flags & 0x10) {
+                    return Battle_PickWeakestPartySlot(index);
+                }
+                return Battle_PickFormationTarget();
+            }
+            if (targeting_flags & ABILITY_TARGET_FLAG_ALL) {
+                if (targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) {
+                    if (!(targeting_flags & ABILITY_TARGET_FLAG_SELECT)) {
+                        return 0xC0;
+                    }
+                }
+                if (targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
+                    return 0x80;
+                }
+                return 0x40;
+            }
+            if (!(targeting_flags & ABILITY_TARGET_FLAG_SELECT)) {
+                return index + 3;
+            }
+            if (targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
+                if (flags & 0x10) {
+                    return Battle_PickWeakestPartySlot(index);
+                }
+                return Battle_PickFormationTarget();
+            }
+            return Battle_PickLowestHPTarget();
+        default:
+            return g_BattleEnemyBattlers[enemy_index].slot;
+    }
+}
+
+/* func_801E2CA4 */
+MATCH u8 Battle_PickLowestHPTarget(void) {
+    u8  result;
+    u16 best;
+    u8  slot;
+    u16 value;
+
+    result = 0u;
+    best   = 0xFFFFu;
+    for (slot = 3u; slot < 11u; slot++) {
+        if (Battle_SlotIsBlocked(slot) == 0u) {
+            value = ENEMY_COMBATANT(slot).hp;
+            if (value < best) {
+                best   = value;
+                result = slot;
+            }
+        }
+    }
+
+    return result;
+}
+
+MATCH u8 func_801E2D4C(u8 slot_offset) {
+    u8 value;
+
+    if (g_Battle.living_enemy_count == 1u) {
+        value = Battle_PickFormationTarget();
+    } else {
+        value = Battle_PickRandomTarget((slot_offset + 3));
+    }
+
+    return value;
+}
+
+/* func_801E2D90 */
+MATCH u8 Battle_PickWeakestPartySlot(u8 slot_offset) {
+    u8  result;
+    u16 best;
+    u8  slot;
+    u16 value;
+
+    result = 0u;
+    best   = 10000u;
+    for (slot = 0u; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
+        if (Battle_SlotIsBlocked(slot) == 0u) {
+            value = g_Game.members[slot].chr.hp;
+            if (value < best) {
+                best   = value;
+                result = slot;
+            }
+        }
+    }
+
+    return result;
+}
+
+/* The battler counts the two weight tables are sized for. */
+#define BATTLE_TWO_TARGET_COUNT   2
+#define BATTLE_THREE_TARGET_COUNT 3
+
+/* Picks a random live target slot weighted by the formation table. */
+/* func_801E2E30 */
+MATCH u8 Battle_PickFormationTarget(void) {
+    u8 total   = 0;
+    u8 running = 0;
+    u8 index;
+    u8 pick;
+
+    switch (g_Battle.party_count) {
+        default:
+            return 0;
+        case 1:
+            return 0;
+        case BATTLE_TWO_TARGET_COUNT:
+            for (index = 0; index < BATTLE_TWO_TARGET_COUNT; index++) {
+                if (!Battle_SlotIsBlocked(index)) {
+                    total += s_BattlePartialPartyTargetWeights[g_PartyFormation][index];
+                }
+            }
+            pick = RANDOM_MOD(total);
+            for (index = 0; index < BATTLE_TWO_TARGET_COUNT; index++) {
+                if (Battle_SlotIsBlocked(index)) {
+                    continue;
+                }
+                running += s_BattlePartialPartyTargetWeights[g_PartyFormation][index];
+                if (pick < running) {
+                    return index;
+                }
+            }
+            return index;
+        case BATTLE_THREE_TARGET_COUNT:
+            for (index = 0; index < BATTLE_THREE_TARGET_COUNT; index++) {
+                if (!Battle_SlotIsBlocked(index)) {
+                    total += s_BattleFullPartyTargetWeights[g_PartyFormation][index];
+                }
+            }
+            pick = RANDOM_MOD(total);
+            for (index = 0; index < BATTLE_THREE_TARGET_COUNT; index++) {
+                if (Battle_SlotIsBlocked(index)) {
+                    continue;
+                }
+                running += s_BattleFullPartyTargetWeights[g_PartyFormation][index];
+                if (pick < running) {
+                    return index;
+                }
+            }
+            return index;
+    }
+}
+
+MATCH u8 func_801E30B8(u8 slot_offset) {
+    if (g_Battle.living_enemy_count != 1u) {
+        return Battle_PickRandomTarget((slot_offset + 3));
+    }
+
+    return 0xFF;
+}
+
+/* func_801E30F8 */
+MATCH u8 Battle_IsEnemyBlocked(void) {
+    volatile EnemyBattler* ew            = BATTLE_CURRENT_ENEMY_PTR;
+    volatile u8*           battle_global = (u8*)(PARTY_STATE_PTR);
+
+    if ((ew->status & (STATUS_PARALYZED | STATUS_SLEEPING)) != 0u) {
+        return 1u;
+    }
+
+    if ((battle_global[0x63CEu] != 0u) && ((ew->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
+        return 1u;
+    }
+
+    return Script_AnimStepLoop();
+}
+
+/* func_801E3160 */
+MATCH u8 Battle_IsEnemyBlockedOnce(void) {
+    volatile EnemyBattler* ew            = BATTLE_CURRENT_ENEMY_PTR;
+    volatile u8*           battle_global = (u8*)(PARTY_STATE_PTR);
+
+    if ((ew->status & (STATUS_PARALYZED | STATUS_SLEEPING)) != 0u) {
+        return 1u;
+    }
+
+    if ((battle_global[0x63CEu] != 0u) && ((ew->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
+        return 1u;
+    }
+
+    return Script_AnimStepOnce();
+}
+
+MATCH void func_801E31C8(void) {
+    D_801EB3B0[SELF(PartyMember)->header.mode]();
+}
+
+MATCH void func_801E320C(void) {
+    *(u32*)((u32)g_BattleCurrentEnemy + 0xECu) = (g_BattleEnemies - 0x60);
+    g_Battle.choose_ending_hook                = Battle_RunDesertDefeat;
+    g_Battle.end_hook                          = func_801E57C8;
+    Battle_RequestEnemyScript(0);
+    SELF(PartyMember)->header.flags |= ACTOR_FLAG_HIDDEN;
+    Battle_StartStatusFade(g_BattleCurrentEnemy->status);
+    SELF(PartyMember)->header.mode += 1;
+}
+
+MATCH void func_801E32AC(void) {
+    D_801EB3E4[SELF(PartyMember)->header.step]();
+}
+
+MATCH void func_801E32F0(void) {
+    D_801EB3EC[SELF(PartyMember)->unk_03]();
+}
+
+/* clears local work flag 0x40, selects enemy mode 0, then resets the
+ * local work timers and counters and enters substate 1.
+ */
+MATCH void func_801E3334(void) {
+    PartyMember* work;
+
+    SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+    Battle_RequestEnemyScript(0);
+    work          = SELF(PartyMember);
+    work->unk_48  = 2u;
+    work          = SELF(PartyMember);
+    work->unk_18  = 0x666u;
+    work->scale.y = 0u;
+    work->scale.x = 0u;
+    work->unk_0C  = 0u;
+    work->unk_03  = 1u;
+}
+
+/* integrates the local work velocity into its position fields, or
+ * resets the local step when the position passes 0xFFFF, then refreshes the
+ * battle update.
+ */
+MATCH void func_801E3398(void) {
+    PartyMember* work;
+
+    work = SELF(PartyMember);
+    if ((s32)work->scale.x <= 0xFFFF) {
+        work->scale.x += work->unk_0C;
+        work->scale.y += work->unk_0C;
+        work->unk_0C += work->unk_18;
+    } else {
+        work->unk_48                   = 0;
+        SELF(PartyMember)->header.mode = 3;
+        SELF(PartyMember)->header.step = 0;
+        SELF(PartyMember)->unk_03      = 0;
+    }
+    Battle_IsEnemyBlocked();
+}
+
+MATCH void func_801E3438(void) {
+    D_801EB3F4[SELF(PartyMember)->unk_03]();
+}
+
+MATCH void func_801E347C(void) {
+    PartyMember* work;
+    s32          old38;
+    s32          old34;
+
+    work = SELF(PartyMember);
+    work->header.flags &= ~ACTOR_FLAG_HIDDEN;
+    Battle_RequestEnemyScript(0);
+    old34                     = SELF(PartyMember)->pos.x.fixed;
+    old38                     = SELF(PartyMember)->pos.y.fixed;
+    SELF(PartyMember)->unk_0C = 0x80000;
+    SELF(PartyMember)->unk_10 = 0;
+    SELF(PartyMember)->unk_18 = old34;
+    work                      = SELF(PartyMember);
+    work->unk_1C              = old38;
+    Effect_RotatePosition(work);
+    {
+        s32 dx;
+        s32 dy;
+        s32 depth;
+
+        depth                     = SELF(PartyMember)->pos.x.fixed;
+        dx                        = SELF(PartyMember)->unk_0C;
+        dy                        = SELF(PartyMember)->unk_10;
+        SELF(PartyMember)->unk_0C = 0x8000;
+        SELF(PartyMember)->unk_10 = 0;
+        depth -= dx;
+        SELF(volatile PartyMember)->pos.x.fixed = depth;
+        depth -= dy;
+        work              = SELF(PartyMember);
+        work->pos.x.fixed = depth;
+        Effect_RotatePosition(work);
+    }
+    work              = SELF(PartyMember);
+    work->header.step = work->header.step + 1;
+}
+
+MATCH void func_801E352C(void) {
+    PartyMember* work;
+    PartyMember* work2;
+    s32          y;
+    s16          value;
+
+    Battle_IsEnemyBlocked();
+    work = SELF(PartyMember);
+    work->pos.x.fixed += work->unk_0C;
+    y                       = work->pos.y.fixed + work->unk_10;
+    work->pos.y.fixed       = y;
+    value                   = Area_HeightSample(work->pos.x.fixed, y);
+    work2                   = SELF(PartyMember);
+    COORD_INT(work2->pos.z) = value;
+    if (work2->pos.x.fixed == work2->unk_18) {
+        if (work2->pos.y.fixed == work2->unk_1C) {
+            work2->header.mode             = 3;
+            SELF(PartyMember)->header.step = 0;
+            SELF(PartyMember)->unk_03      = 0;
+        }
+    }
+}
+
+MATCH void func_801E35D8(void) {
+    volatile EnemyBattler* enemy;
+
+    enemy = g_BattleCurrentEnemy;
+    if ((enemy->turn.damage_flags.value & BATTLER_DAMAGE_DEFENDING) != 0u) {
+        Battle_RequestEnemyScript(8);
+    } else {
+        Battle_RequestEnemyScript(0);
+    }
+    Battle_IsEnemyBlocked();
+    SELF(PartyMember)->header.mode += 1;
+}
+
+/* runs the work area's step handler (D_801EB3FC[unk_02]); while bit 0x20 of the enemy's reach is set it
+ * steps the active queued slot's signed level (flipping at 12 and -12) and sets the area's unk_34 or unk_38 from the
+ * slot word plus level << 9; calls Battle_IsEnemyBlocked unless bit 0x1000 of unk_100 is set.
+ */
+MATCH void func_801E3638(void) {
+    PartyMember* work;
+
+    D_801EB3FC[SELF(PartyMember)->header.step]();
+    if (g_BattleCurrentEnemy->status & STATUS_CONFUSED) {
+        if (g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_UNK_11) {
+            if (++g_BattleEffects[SELF(PartyMember)->slot].arg.sway >= 12) {
+                g_BattleCurrentEnemy->turn.damage_flags.value ^= 0x800;
+            }
+        } else {
+            if (--g_BattleEffects[SELF(PartyMember)->slot].arg.sway < -11) {
+                g_BattleCurrentEnemy->turn.damage_flags.value ^= 0x800;
+            }
+        }
+        work = SELF(PartyMember);
+        if (work->facing == FACING_UP || work->facing == FACING_RIGHT) {
+            work->pos.x.fixed = g_BattleEffects[work->slot].pos.x.fixed + (g_BattleEffects[work->slot].arg.sway << 9);
+        } else {
+            work->pos.y.fixed = g_BattleEffects[work->slot].pos.y.fixed + (g_BattleEffects[work->slot].arg.sway << 9);
+        }
+    }
+    if (!(g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_SKIP_ACTION_STEP)) {
+        Battle_IsEnemyBlocked();
+    }
+}
+
+MATCH void func_801E383C(void) {
+    u8 value;
+
+    if (g_Battle.selection_latch != 0) {
+        value = g_BattleActorTurn->command.target;
+        if ((value == SELF(PartyMember)->slot) || (value & BATTLE_TARGET_ENEMY_SIDE)) {
+            SELF(PartyMember)->unk_07      = GFX_PaletteAllocFade(SELF(void), 0, 0, 0, 0);
+            SELF(PartyMember)->header.step = 1;
+        }
+    }
+}
+
+/* writes the shared sprite value into the selected 0xC-byte palette fade
+ * row, then restarts the stance when the enemy re-selected it and the step
+ * byte's 0x40 bit is clear.
+ */
+MATCH void func_801E38C0(void) {
+    s32          offset;
+    PaletteFade* entry;
+    u8           sprite;
+    u8           value;
+
+    offset                                     = SELF(PartyMember)->unk_07 * sizeof(PaletteFade);
+    entry                                      = (PaletteFade*)((u8*)g_PaletteFades + offset);
+    sprite                                     = g_Battle.unk_24[4];
+    entry->offset.b                            = sprite;
+    entry->offset.g                            = sprite;
+    *((u8*)&g_PaletteFades->offset.r + offset) = sprite;
+    if ((g_Battle.selection_latch == 0) || (((value = g_BattleActorTurn->command.target) != SELF(PartyMember)->slot) && ((value & BATTLE_TARGET_ENEMY_SIDE) == 0))) {
+        GFX_PaletteFreeFade(SELF(PartyMember)->unk_07);
+        SELF(PartyMember)->header.step = 0;
+    }
+}
+
+MATCH void func_801E3980(void) {
+    u8 type;
+
+    Battle_RequestEnemyScript(2);
+    type                      = *(u8*)(((u32)g_BattleCurrentEnemy + 0xE0u));
+    SELF(PartyMember)->unk_09 = *(u8*)(MEM_PTR(u8, 0x800E40CEu) + type * 0x88u);
+    SELF(PartyMember)->header.mode += 1;
+    SELF(PartyMember)->header.step = 0;
+}
+
+MATCH void func_801E3A00(void) {
+    D_801EB404[SELF(PartyMember)->header.step]();
+}
+
+MATCH void func_801E3A44(void) {
+    PartyMember* work;
+    u8           count;
+
+    Battle_IsEnemyBlocked();
+    work         = SELF(PartyMember);
+    count        = work->unk_09 - 1;
+    work->unk_09 = count;
+    if (count == 0) {
+        if (BATTLE_IS_SCRIPTED()) {
+            Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
+        } else {
+            SND_SEPlay((g_BattleCurrentEnemy->type * 2) | 0x600);
+        }
+        SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
+    }
+}
+
+MATCH void func_801E3B04(void) {
+    if (Battle_IsEnemyBlocked() != 0u) {
+        Battle_MarkDamaged(g_Battle.target_selector);
+        Battle_TriggerCritical();
+        g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
+        Battle_ResetEnemyTurn();
+    }
+}
+
+MATCH void func_801E3B68(void) {
+    D_801EB40C[SELF(PartyMember)->header.step]();
+}
+
+MATCH void func_801E3BAC(void) {
+    SELF(PartyMember)->unk_04      = 0u;
+    SELF(PartyMember)->header.step = 1u;
+}
+
+MATCH void func_801E3BD0(void) {
+    D_801EB424[SELF(PartyMember)->unk_03]();
+}
+
+/* FAKE: a second symbol forces the separate %hi/%lo load retail has. */
+/* FAKE: non-volatile alias of g_Battle.action_type for the closing action-type test;
+ * LOBU keeps the byte's address live in s0 across the calls (99.37%). */
+
+/* resolves the current enemy's step, the enemy twin of func_801DFCB4:
+ * clears its 0xF4 result cells, stages its stat block at g_BattleCalcStats[0], runs
+ * the step for the current action type, applies the 0xF8 and 0xFA cells, marks a
+ * knockout at zero hp, then advances the step.
+ */
+MATCH void func_801E3C14(void) {
+    EnemyBattler* self;
+    EnemyBattler* lock_work;
+    EnemyBattler* hit_work;
+    EnemyBattler* tail_work;
+    u8            slot;
+    u8            action_type;
+    u16*          flags;
+    s16*          pending;
+
+    D_801463DA                               = 0;
+    g_Battle.pending_status                  = 0;
+    slot                                     = SELF(PartyMember)->slot;
+    self                                     = g_BattleCurrentEnemy;
+    D_8014639C                               = g_Self;
+    g_Battle.target_record                   = &self->turn;
+    g_Battle.target                          = slot;
+    /* Plain pointer stores, not field stores: retail keeps each one ahead
+     * of the next g_Battle.target_record reload. */
+    *(s16*)((u8*)self + 0xF8)                = 0;
+    *(s16*)((u32)g_Battle.target_record + 6) = 0;
+    *((u8*)g_Battle.target_record + 8)       = 0;
+    g_BattleCalcStats[0]                     = g_BattleCurrentEnemy->stats;
+    switch (LOBU(g_Battle.action_type)) {
+        case BATTLE_ACTION_ATTACK:
+            g_Battle.target_record->hp_change = Battle_ApplyDamage(g_Battle.active_battler, LOBU(g_Battle.target_selector));
+            break;
+        case BATTLE_ACTION_ABILITY:
+        case BATTLE_ACTION_ITEM:
+            Battle_ApplyQueuedHit();
+            break;
+    }
+    if (BATTLE_IS_SCRIPTED()) {
+        g_BattleCurrentEnemy->unk_E4(1);
+    }
+    lock_work = g_BattleCurrentEnemy;
+    if ((lock_work->turn.target_flags & BATTLE_HIT_HP) && lock_work->turn.hp_change == 0) {
+        SELF(PartyMember)->header.step = 3;
+        return;
+    }
+    if (!(g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_ROW_PRESENT)) {
+        if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ATTACK) {
+            Battle_RequestEnemyScript(4);
+        }
+        if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ITEM && !(Item_GetFlags(LOHU(g_Battle.action_id) >> 8, LOHU(g_Battle.action_id) & BYTE_MASK) & ITEM_TARGET_ENEMY_DEFAULT)) {
+            Battle_RequestEnemyScript(4);
+        }
+        if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY && !(g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_NO_HIT_REACT)) {
+            Battle_RequestEnemyScript(4);
+        }
+    }
+    hit_work = g_BattleCurrentEnemy;
+    if (hit_work->turn.target_flags & BATTLE_HIT_HP) {
+        Battle_QueueAction(hit_work->turn.hp_change, SELF(PartyMember)->slot);
+        hit_work = g_BattleCurrentEnemy;
+    }
+    if (hit_work->turn.target_flags & BATTLE_HIT_AP) {
+        Battle_QueueActionEffect(hit_work->turn.ap_change, SELF(PartyMember)->slot);
+    }
+    pending = &g_Battle.pending_status;
+    g_BattleCurrentEnemy->status |= *pending;
+    *pending = 0;
+    Battle_TriggerEnemyEvents();
+    tail_work = g_BattleCurrentEnemy;
+    if (tail_work->turn.hp_change > 0) {
+        if (tail_work->hp == 0) {
+            SELF(PartyMember)->unk_09 = 0;
+            if (g_Battle.flags & BATTLE_STATE_CRITICAL) {
+                GFX_PaletteAllocFade(SELF(void), 16, 16, 16, 0);
+            }
+            g_BattleCurrentEnemy->status = STATUS_KO;
+        } else if (BATTLE_IS_SCRIPTED()) {
+            Battle_PlayEnemySE(tail_work->unk_E8[2]);
+        }
+    }
+    if (g_BattleCurrentEnemy->turn.hp_change < 0 || g_BattleCurrentEnemy->turn.ap_change < 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
+    }
+    if (!(g_Battle.flags & BATTLE_STATE_DAMAGE_APPLIED)) {
+        action_type = g_BattleActionType_nv;
+        if (action_type == BATTLE_ACTION_ATTACK) {
+            Battle_PlayActionSound();
+            func_800AB910();
+        }
+        if (g_BattleActionType_nv == BATTLE_ACTION_ABILITY && (D_801CA71C[g_Battle.action_id].mask & 0x800)) {
+            Battle_PlayActionSound();
+            func_800AB910();
+        }
+    }
+    flags = &g_Battle.flags;
+    *flags &= ~0x80;
+    Battle_IsEnemyBlocked();
+    SELF(PartyMember)->unk_03 += 1;
+}
+
+MATCH void func_801E4104(void) {
+    if ((Battle_IsEnemyBlockedOnce() & BYTE_MASK) != 0u) {
+        SELF(PartyMember)->unk_03 += 1u;
+    }
+}
+
+MATCH void func_801E414C(void) {
+    u16*          half;
+    u16*          half2;
+    u8            action_type;
+    u32           flags;
+    EnemyBattler* enemy;
+
+    Script_AnimStepOnce();
+    if ((g_BattleCurrentEnemy->status & STATUS_KO) != 0) {
+        GFX_PaletteFreeFadeTarget(SELF(void));
+        half = &g_Battle.flags;
+        *half &= ~BATTLE_STATE_REPRISAL_PENDING;
+        SELF(PartyMember)->header.mode = 6;
+        SELF(PartyMember)->header.step = 4;
+    } else {
+        half2 = &g_Battle.flags;
+        if ((*half2 & BATTLE_STATE_REPRISAL_PENDING) != 0) {
+            *half2 = (*half2 & ~BATTLE_STATE_REPRISAL_PENDING) | BATTLE_STATE_REPRISAL_DONE;
+        } else if ((g_Battle.target_selector & BATTLE_TARGET_BOTH_SIDES) == 0) {
+            action_type = g_Battle.action_type;
+            if (action_type == BATTLE_ACTION_ATTACK) {
+                if ((func_801E4368() & BYTE_MASK) != 0) {
+                    *half2 |= BATTLE_STATE_REPRISAL_PENDING;
+                }
+            }
+            action_type = g_Battle.action_type;
+            if ((action_type == BATTLE_ACTION_ABILITY) && ((FIELD(u16, &D_801CA71C, g_Battle.action_id * 0x14) & 0x800) != 0) && ((func_801E4368() & BYTE_MASK) != 0) &&
+                ((g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_ALL) == 0)) {
+                g_Battle.flags |= BATTLE_STATE_REPRISAL_PENDING;
+            }
+        }
+        Battle_ClearSlotPending(SELF(PartyMember)->slot);
+        enemy                          = g_BattleCurrentEnemy;
+        flags                          = enemy->turn.damage_flags.value & ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
+        enemy->turn.damage_flags.value = flags & ~0x200;
+        SELF(PartyMember)->header.mode = 2;
+        SELF(PartyMember)->header.step = 0;
+    }
+    SELF(PartyMember)->unk_03 = 0;
+}
+
+MATCH u8 func_801E4368(void) {
+    if ((BATTLE_CURRENT_ENEMY_PTR->status & (STATUS_PARALYZED | STATUS_CONFUSED | STATUS_SLEEPING | STATUS_KO)) != 0u) {
+        return 0u;
+    }
+    if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
+        if ((LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) && (LOHU(g_Battle.action_id) == ABILITY_TIMED_BLOW)) {
+            return 0u;
+        }
+        if ((g_Battle.action_lock != 0u) && ((BATTLE_CURRENT_ENEMY_PTR->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
+            return 0u;
+        }
+        if ((BATTLE_CURRENT_ENEMY_PTR->event_flags & ENEMY_EVENT_REPRISAL) == 0u) {
+            return 0u;
+        }
+        if ((BATTLE_CURRENT_ENEMY_PTR->turn.damage_flags.value & BATTLER_DAMAGE_REPRISAL) != 0u) {
+            return 1u;
+        }
+        if ((RANDOM_PERCENT()) < 0x46) {
+            return 1u;
+        }
+    }
+    return 0u;
+}
+
+MATCH void func_801E4490(void) {
+    D_801EB430[SELF(PartyMember)->unk_03]();
+}
+
+/* clears the current enemy's deferred halfword, resets the local work point pair, runs the mirror helper,
+ * selects local work mode 4, runs the battle update, posts event 0x205 and advances the local substate.
+ */
+MATCH void func_801E44D4(void) {
+    PartyMember* work;
+
+    work                                     = SELF(PartyMember);
+    BATTLE_CURRENT_ENEMY_PTR->turn.hp_change = 0;
+    work->unk_0C                             = -0x2000;
+    work->unk_10                             = 0;
+    Effect_RotatePosition(work);
+    SELF(PartyMember)->timer = 4;
+    Battle_IsEnemyBlocked();
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
+    SELF(PartyMember)->unk_03 += 1;
+}
+
+MATCH void func_801E4544(void) {
+    BattleAdvanceCoords(Battle_IsEnemyBlocked);
+}
+
+MATCH void func_801E45DC(void) {
+    PartyMember* work;
+    u32          slot;
+    u8           count;
+
+    work        = SELF(PartyMember);
+    count       = work->timer - 1;
+    work->timer = count;
+    if (count == 0) {
+        if ((g_BattleCurrentEnemy->turn.target_flags & BATTLE_HIT_HP_LANDED) != 0) {
+            Battle_QueueAction(g_BattleCurrentEnemy->turn.hp_change, SELF(PartyMember)->slot);
+        } else {
+            slot                               = Battle_AllocEffect(0, 1) & BYTE_MASK;
+            g_BattleEffects[slot].target.party = SELF(PartyMember);
+            g_BattleEffects[slot].unk_07       = 3;
+            g_BattleEffects[slot].unk_27       = 0;
+        }
+        SELF(PartyMember)->unk_03 = SELF(PartyMember)->unk_03 + 1;
+    }
+    SELF(PartyMember)->pos.x.fixed -= SELF(PartyMember)->unk_0C;
+    SELF(PartyMember)->pos.y.fixed -= SELF(PartyMember)->unk_10;
+    Battle_IsEnemyBlocked();
+}
+
+MATCH void func_801E46EC(void) {
+    if (Battle_IsEnemyBlockedOnce() != 0u) {
+        SELF(PartyMember)->unk_03 += 1;
+        if ((g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_DEFENDING) != 0u) {
+            Battle_RequestEnemyScript(8);
+        } else {
+            Battle_RequestEnemyScript(0);
+        }
+    }
+}
+
+MATCH void func_801E4760(void) {
+    D_801EB444[SELF(PartyMember)->unk_03]();
+}
+
+MATCH void func_801E47A4(void) {
+    PartyMember** scratch_slots;
+    PartyMember*  work;
+
+    scratch_slots = SP_PTR(PartyMember*, 0u);
+    work          = scratch_slots[0x11];
+    work->unk_48  = 2;
+    work          = scratch_slots[0x11];
+    work->scale.y = 0x10000u;
+    work->scale.x = 0x10000u;
+    work->unk_18  = 0x666u;
+    work->unk_0C  = 0;
+    work->unk_03  = 1;
+}
+
+/* Advances local-work fields +0x40/+0x44 by +0x0C and then +0x0C by
+ * +0x18 while signed +0x40 is at most 0x13FFF; otherwise sets byte +0x03 to 2.
+ */
+MATCH void func_801E47E0(void) {
+    PartyMember* work;
+
+    work = SELF(PartyMember);
+    if ((s32)work->scale.x <= 0x13FFF) {
+        work->scale.x += work->unk_0C;
+        work->scale.y += work->unk_0C;
+        work->unk_0C += work->unk_18;
+    } else {
+        work->unk_03 = 2;
+    }
+}
+
+MATCH void func_801E483C(void) {
+    volatile u8*          global;
+    volatile PartyMember* work;
+
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
+    global = (u8*)(PARTY_STATE_PTR);
+    if (global[0x62EAu] != 0u) {
+        Battle_PlayEnemySE(*(u16*)((*(u32*)(((u32)g_BattleCurrentEnemy + 0xE8u)) + 6u)));
+    }
+    GFX_PaletteFreeFadeTarget(SELF(void));
+    GFX_PaletteAllocFade(SELF(void), 255, 255, 255, 0);
+    work                         = SELF(PartyMember);
+    work->unk_1C                 = -0x2000;
+    work->unk_10                 = 0;
+    ((PartyMember*)work)->unk_03 = 3;
+}
+
+/* advances the active local-work timers by adding +0x10 into +0x44
+ * and +0x1C into +0x10, then re-arms the effect when +0x44 went negative.
+ */
+MATCH void func_801E48D4(void) {
+    PartyMember* work;
+    s32          timer;
+
+    work = SELF(PartyMember);
+    work->scale.y += work->unk_10;
+    work->unk_10 += work->unk_1C;
+    timer = work->scale.y;
+    if (timer < 0) {
+        Battle_DefeatEnemy();
+    }
+}
+
+MATCH void func_801E4928(void) {
+    D_801EB454[SELF(PartyMember)->unk_03]();
+}
+
+MATCH void func_801E496C(void) {
+    u16 remainder;
+    u16 cap;
+
+    /* The bar's cap is read before the damage, so the test is written cap-first. */
+    if (g_BattleCurrentEnemy->hp <= g_BattleCurrentEnemy->turn.hp_change) {
+        g_BattleCurrentEnemy->hp     = 0;
+        g_BattleCurrentEnemy->status = STATUS_KO;
+    } else {
+        if (g_BattleCurrentEnemy->turn.hp_change < 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
+        }
+        remainder                = g_BattleCurrentEnemy->hp - g_BattleCurrentEnemy->turn.hp_change;
+        cap                      = g_BattleCurrentEnemy->stats.max_hp;
+        g_BattleCurrentEnemy->hp = remainder;
+        if (cap < remainder) {
+            g_BattleCurrentEnemy->hp = cap;
+        }
+    }
+    if ((g_BattleCurrentEnemy->turn.target_flags & BATTLE_HIT_HP) != 0) {
+        Battle_QueueAction(g_BattleCurrentEnemy->turn.hp_change, SELF(PartyMember)->slot);
+    }
+    Battle_IsEnemyBlocked();
+    SELF(PartyMember)->unk_03 = SELF(PartyMember)->unk_03 + 1;
+}
+
+MATCH void func_801E4A50(void) {
+    if ((g_BattleCurrentEnemy->status & STATUS_KO) != 0u) {
+        SELF(PartyMember)->header.mode = 6;
+        SELF(PartyMember)->header.step = 4;
+    } else {
+        Battle_ClearSlotPending(SELF(PartyMember)->slot);
+        SELF(PartyMember)->header.mode = 2;
+        SELF(PartyMember)->header.step = 0;
+    }
+    SELF(PartyMember)->unk_03 = 0;
+}
+
+MATCH void func_801E4AE8(void) {
+    D_801EB460[SELF(PartyMember)->header.step]();
+}
+
+MATCH void func_801E4B2C(void) {
+    PartyMember* work;
+
+    if (EMI_IsReady() != 0) {
+        if (((EnemyBattler*)g_BattleCurrentEnemy)->turn.command.type == BATTLE_COMMAND_ABILITY) {
+            if (BATTLE_IS_SCRIPTED()) {
+                if (!(Battle_PlayVoiceLine((((EnemyBattler*)g_BattleCurrentEnemy)->unk_F0 + 0x20) & BYTE_MASK, g_Battle.unk_EA[3]) & BYTE_MASK)) {
+                    SELF(PartyMember)->unk_09 = 0x1EU;
+                } else {
+                    /* Shared zero store: blocked ability or non-4 state. */
+                    goto block_5;
+                }
+            }
+        } else {
+        block_5:
+            SELF(PartyMember)->unk_09 = 0U;
+        }
+        if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {
+            SELF(PartyMember)->unk_09 = MEM_PTR(u8, 0x800E40CFu)[((EnemyBattler*)g_BattleCurrentEnemy)->type * 0x88u];
+            Battle_RequestEnemyScript(6U);
+            work              = SELF(PartyMember);
+            work->header.step = (work->header.step + 1);
+        } else {
+            SELF(PartyMember)->header.mode = (SELF(PartyMember)->header.mode + 1);
+        }
+        Battle_IsEnemyBlockedOnce();
+    }
+}
+
+MATCH void func_801E4C7C(void) {
+    PartyMember* work;
+    u8           count;
+
+    work  = SELF(PartyMember);
+    count = work->unk_09;
+    if (count == 0) {
+        if (BATTLE_IS_SCRIPTED()) {
+            Battle_PlayEnemySE(g_BattleCurrentEnemy->unk_E8[1]);
+        } else {
+            SND_SEPlay((g_BattleCurrentEnemy->type * 2) | 0x601);
+        }
+        work              = SELF(PartyMember);
+        work->header.step = work->header.step + 1;
+    } else {
+        work->unk_09 = count - 1;
+    }
+    Battle_IsEnemyBlockedOnce();
+}
+
+MATCH void func_801E4D34(void) {
+    if (Battle_IsEnemyBlockedOnce() != 0u) {
+        SELF(PartyMember)->header.mode = (SELF(PartyMember)->header.mode + 1u);
+        SELF(PartyMember)->header.step = 0u;
+    }
+}
+
+MATCH void func_801E4D8C(void) {
+    D_801EB46C[SELF(PartyMember)->header.step]();
+    func_801E4F34();
+}
+
+/* runs the battle step routine Battle_IsEnemyBlockedOnce, then increments the
+ * counter at offset 0x02 of the battle work record held in the scratchpad
+ * pointer cell at 0x1F800044.
+ */
+MATCH void func_801E4DD8(void) {
+    PartyMember* work;
+
+    Battle_IsEnemyBlockedOnce();
+    work = SELF(PartyMember);
+    work->header.step += 1;
+}
+
+MATCH void func_801E4E10(void) {
+    u16*          battle_flags;
+    EnemyBattler* enemy;
+    u32           expected;
+
+    expected = 4;
+    enemy    = g_BattleCurrentEnemy;
+    if (enemy->turn.command.type == expected) {
+        enemy->ap = enemy->ap - g_Battle.unk_E8;
+    }
+    battle_flags = &g_Battle.flags;
+    *battle_flags |= 0x800;
+    g_BattleCurrentEnemy->turn.command.type = 0;
+    if ((D_801CA71C[g_Battle.action_id].mask & 0x800u) == 0u) {
+        Battle_IsEnemyBlockedOnce();
+    }
+    SELF(PartyMember)->header.step += 1;
+}
+
+MATCH void func_801E4ECC(void) {
+    if ((D_801CA71C[g_Battle.action_id].mask & 0x800u) == 0u) {
+        Battle_IsEnemyBlockedOnce();
+    }
+    SELF(PartyMember)->unk_09 += 1u;
+}
+
+MATCH void func_801E4F34(void) {
+    if ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) == 0u) {
+        return;
+    }
+
+    Battle_ResetEnemyTurn();
+}
+
+MATCH void func_801E4F64(void) {
+    D_801EB478[SELF(PartyMember)->header.step]();
+}
+
+MATCH void func_801E4FA8(void) {
+    PartyMember* work;
+
+    SELF(PartyMember)->unk_18 = -ONE;
+    SELF(PartyMember)->unk_1C = 0;
+    func_801DD3CC(SELF(PartyMember));
+    work                     = SELF(PartyMember);
+    work->facing             = work->facing ^ 0x2;
+    work                     = SELF(PartyMember);
+    work->unk_0C             = 0;
+    work->unk_10             = 0;
+    work->unk_09             = 0x10;
+    SELF(PartyMember)->timer = 8;
+    Battle_RequestEnemyScript(0);
+    GFX_PaletteAllocFade(SELF(void), -4, -4, -4, 1);
+    work                      = SELF(PartyMember);
+    work->header.flags        = work->header.flags | ACTOR_FLAG_SEMI_TRANSPARENT;
+    SELF(PartyMember)->unk_5C = 2;
+    SELF(PartyMember)->unk_5D = 0;
+    SELF(PartyMember)->unk_5E = 0;
+    SELF(PartyMember)->unk_5F = 0;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+    Battle_IsEnemyBlocked();
+    work              = SELF(PartyMember);
+    work->header.step = work->header.step + 1;
+}
+
+MATCH void func_801E50C0(void) {
+    u8 countdown;
+
+    {
+        PartyMember* work;
+
+        work      = SELF(PartyMember);
+        countdown = work->unk_09;
+        if (countdown != 0) {
+            work->unk_09 = countdown - 1;
+        } else {
+            countdown   = work->timer - 1;
+            work->timer = countdown;
+            if (countdown != 0) {
+                SELF(PartyMember)->unk_5D -= 0x10;
+                SELF(PartyMember)->unk_5E -= 0x10;
+                SELF(PartyMember)->unk_5F -= 0x10;
+
+                {
+                    PartyMember* motion_work;
+
+                    motion_work = SELF(PartyMember);
+                    motion_work->unk_0C += motion_work->unk_18;
+                    motion_work->unk_10 += motion_work->unk_1C;
+                    motion_work->pos.x.fixed += motion_work->unk_0C;
+                    motion_work->pos.y.fixed += motion_work->unk_10;
+                }
+                Battle_IsEnemyBlocked();
+            } else {
+                SELF(PartyMember)->header.step += 1;
+            }
+        }
+    }
+}
+
+/* primes the active work area's sprite type, counts the shared panel
+ * timer down and raises its pending bit on expiry, then queues the work area's
+ * step and closes the sequence.
+ */
+MATCH void func_801E51DC(void) {
+    volatile u8* timer;
+    u8           count;
+
+    Battle_CancelTurn(SELF(PartyMember)->slot);
+    timer  = &g_Battle.living_enemy_count;
+    count  = *timer - 1;
+    *timer = count;
+    if ((count & BYTE_MASK) == 0) {
+        g_BattleResult |= BATTLE_RESULT_VICTORY;
+    }
+    GFX_PaletteFreeFadeTarget(SELF(void));
+    Battle_ClearSlotPending(SELF(PartyMember)->slot);
+    g_BattleMessageState = 2;
+    Battle_ClearEventSlots();
+    func_800ACFF4();
+}
+
+MATCH void func_801E5288(void) {
+    EnemyBattler* enemy;
+
+    Battle_RequestEnemyScript(4);
+    enemy = g_BattleCurrentEnemy;
+    if ((enemy->turn.damage_flags.value & BATTLER_DAMAGE_UNK_4) != 0u) {
+        Battle_IsEnemyBlocked();
+    } else if ((enemy->turn.damage_flags.value & BATTLER_DAMAGE_UNK_5) != 0u) {
+        Battle_IsEnemyBlockedOnce();
+    }
+}
+
+MATCH void func_801E52E8(void) {
+}
