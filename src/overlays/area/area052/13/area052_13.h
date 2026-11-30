@@ -85,11 +85,11 @@ void func_801F431C(void);
         if (ok != 0) {                                                       \
             if (g_ScriptVars[3] == 10) {                                     \
                 if (SELF(Actor)->pos.x.fixed != (stop_x)) {                  \
-                    Area_BlockDropColumn(x, y);                                     \
+                    Area_BlockDropColumn(x, y);                              \
                     g_ScriptState->cursor += 6;                              \
                 }                                                            \
             } else if (g_ScriptVars[3] == 20) {                              \
-                Area_BlockShiftX(x, y);                                         \
+                Area_BlockShiftX(x, y);                                      \
                 if (SELF(Actor)->pos.x.fixed == TO_COORD_HALF(133)) {        \
                     g_ScriptState->cursor += 3;                              \
                     /* FAKE: keeps the step store after the cursor store. */ \

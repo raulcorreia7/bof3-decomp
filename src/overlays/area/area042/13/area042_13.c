@@ -35,7 +35,7 @@ MATCH void Area_BeamBarrierWaitFlag(void) {
 
 /* func_801F2D48 */
 MATCH void Area_BeamBarrierRun(void) {
-    Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
+    Area_BeamBarrierDrawLine(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
     Area_BeamBarrierTurnParty();
     if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
         SELF(Actor)->header.mode = 0;
@@ -63,7 +63,7 @@ MATCH void Area_BeamBarrierTurnParty(void) {
 }
 
 /* func_801F2E78 */
-MATCH void Area_BeamBarrierDrawBeam(s32* first, s32* second) {
+MATCH void Area_BeamBarrierDrawLine(s32* first, s32* second) {
     LINE_F2* line;
     u16      size[2];
     u16      scale[2];

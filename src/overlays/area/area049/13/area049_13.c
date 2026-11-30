@@ -229,7 +229,7 @@ MATCH void Area_ShardsFade(void) {
 }
 
 /* func_80117864 */
-MATCH void Area_ShardInit(void* arg0) {
+MATCH void Area_ShardInit(void* shard) {
     struct {
         u8  unk_00;
         u8  unk_01;
@@ -243,7 +243,7 @@ MATCH void Area_ShardInit(void* arg0) {
         u8  pad_20[4];
         u16 unk_24;
         u8  unk_26;
-    }* p = arg0;
+    }* p = shard;
 
     Actor* a = SELF(Actor);
     s32    v;

@@ -131,26 +131,7 @@ MATCH void Area_ZubloRingStart(void) {
     SND_SEPlay(0x207);
 }
 
-/* func_801F312C */
-MATCH void Area_ZubloRingGrow(void) {
-    Actor* work;
-    s32    limit;
-    u8     timer;
-
-    work = SELF(Actor);
-    work->unk_1C += 0x1000000;
-    limit = work->vel.z + 0x8000000;
-    if (limit < work->unk_1C) {
-        work->unk_1C = limit;
-    }
-    FIELD(u16, g_Self, 0x20u) -= 0x200;
-    Area_ZubloRingDrawColumn();
-    ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
-    if (timer == 0) {
-        SELF(Actor)->timer = 16;
-        SELF(Actor)->header.mode++;
-    }
-}
+#include "overlays/area/shared/Area_ZubloRingGrow.h"
 
 /* func_801F31EC */
 MATCH void Area_ZubloRingFade(void) {

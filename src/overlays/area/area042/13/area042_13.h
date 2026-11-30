@@ -55,7 +55,7 @@ extern u8 D_801F56F8;
 /* func_801F2DC4 */
 void Area_BeamBarrierTurnParty(void);
 /* func_801F2E78 */
-void Area_BeamBarrierDrawBeam(s32* first, s32* second);
+void Area_BeamBarrierDrawLine(s32* first, s32* second);
 /* func_801F30C0 */
 void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle);
 /* func_801F3280 */
