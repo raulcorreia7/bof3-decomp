@@ -34,7 +34,7 @@ g_BattleSelections = { addr = 0x800B65F8, alias = true, source = "Battle selecti
 g_BattleTurnOrder = { addr = 0x8014630C, size = 0xB, source = "Battler index of each turn-order rank, 0xFF for an empty or cancelled entry; Battle_BuildTurnOrder fills it; the turn_order member of g_Battle.", alias = true }
 g_BattleTurnCursor = { addr = 0x80146322, source = "Index into g_BattleTurnOrder of the battler whose turn is next; Battle_BuildTurnOrder resets it to 0 and Battle_InsertTurnFirst steps it back; the turn_cursor member of g_Battle.", alias = true }
 g_BattleTurnCount = { addr = 0x80146323, source = "Number of battlers ranked in g_BattleTurnOrder, set by Battle_BuildTurnOrder; the turn_count member of g_Battle.", alias = true }
-g_BattleActionType_nv = { addr = 0x80146375, alias = true, source = "The g_Battle.action_type byte (0x80146375) under a symbol of its own; battle/03's func_801DFCB4 and func_801E3C14 read it and need the separate %hi/%lo load." }
+g_BattleActionType_nv = { addr = 0x80146375, alias = true, source = "The g_Battle.action_type byte (0x80146375) under a symbol of its own; battle/03's Battle_PartyDamageStart and Battle_EnemyDamageStart read it and need the separate %hi/%lo load." }
 g_BGMTracks = { addr = 0x80181EB8, size = 0x294, source = "Music tracks: the BGM archive slot, SEP package and sequence of each track id." }
 g_BattleModeRoutines = { addr = 0x801D0C04, source = "Battle mode handlers, one per battle mode." }
 g_BattleEntrances = { addr = 0x801D0C1C, source = "Battle entrance handlers." }
@@ -173,13 +173,18 @@ Battle_DrawTileSprite = { addr = 0x801DA14C, type = "func", source = "Draws the 
 Battle_DrawLine = { addr = 0x801DA408, type = "func", source = "Queues one flat-coloured LINE_F2 from (x0, y0) to (x1, y1) in the given r, g, b; draws the panel edges in func_801D8690 and func_801D8DF8 (UI_WindowDrawLine is the grey-level resident variant)." }
 Battle_DrawBlendedLine = { addr = 0x801DA4B4, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawPanelLine = { addr = 0x801DA5A8, type = "func", source = "draws one semi-transparent coloured line of a battle panel frame with the font texture page" }
+Battle_BuildCommandOrder = { addr = 0x801DA7D4, type = "func", source = "Orders the live party by agility and fills the command row list." }
 Battle_BuildTurnOrder = { addr = 0x801DAAE4, type = "func", source = "Builds the turn order: ranks every active battler by agility, command and a random value, sorts the BattleRank rows high to low and writes the battler indexes into g_BattleTurnOrder." }
+Battle_FlagPreemptiveTurns = { addr = 0x801DB058, type = "func", source = "Marks battlers whose agility passes the other side's average and max, returns which sides got it." }
+Battle_IsBattlerAble = { addr = 0x801DB2F8, type = "func", source = "In use and not paralyzed, asleep, petrified or KO; feeds the agility averages." }
 Battle_IsPartyAgilityHigh = { addr = 0x801DB3A0, type = "func", source = "agility at least twice the threshold" }
 Battle_IsEnemyAgilityHigh = { addr = 0x801DB3E4, type = "func", source = "agility at least twice the threshold" }
+Battle_FindLevelThreshold = { addr = 0x801DB434, type = "func", source = "Index of the first threshold above the value in the side's row." }
 Battle_ClearTurnRecords = { addr = 0x801DB494, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_SlotIsBlocked = { addr = 0x801DB524, type = "func", source = "Tells whether a battler slot can not be selected." }
 Battle_TargetNext = { addr = 0x801DB5CC, type = "func", source = "Finds a selectable battler slot at or after the start, wrapping around." }
 Battle_TargetPrev = { addr = 0x801DB6F4, type = "func", source = "Finds a selectable battler slot at or before the start, wrapping around." }
+Battle_CanBattlerCommand = { addr = 0x801DB844, type = "func", source = "In use, no blocking status or charge, side not surprised." }
 Battle_CanBattlerAct = { addr = 0x801DB9E4, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_FindPartyMember = { addr = 0x801DBB20, type = "func", source = "the party member whose character_id matches" }
 Battle_ApplyDamage = { addr = 0x801DBB78, type = "func", source = "Applies one hit to a target." }
@@ -193,6 +198,7 @@ Battle_SetPoisonDamage = { addr = 0x801DCEF8, type = "func", source = "battle ro
 Battle_CancelTurn = { addr = 0x801DD14C, type = "func", source = "Cancels a battler's queued command and removes it from the turn order by overwriting its g_BattleTurnOrder entry with 0xFF." }
 Battle_InsertTurnFirst = { addr = 0x801DD26C, type = "func", source = "Puts battler arg0 at the head of the turn order: steps g_BattleTurnCursor back one and stores the battler there." }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "the symbols source says it integrates the effect velocity pairs that func_801F0E54 reads by the ticker; body moves the work record" }
+Battle_CanPartyReprisal = { addr = 0x801DD448, type = "func", source = "The party member answers an enemy attack." }
 Battle_GivePartyExp = { addr = 0x801DD59C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_IsExpRecipient = { addr = 0x801DD704, type = "func", source = "not blocked and not BATTLER_ACTION_SELECT_EXCLUDED; caller Battle_GivePartyExp" }
 Battle_GetBattlerRecord = { addr = 0x801DD760, type = "func", source = "party row or enemy row by battler index" }
@@ -202,7 +208,10 @@ Battle_PlayEffectSE = { addr = 0x801DD858, type = "func", source = "plays the SE
 Battle_SaveMemberStats = { addr = 0x801DD8AC, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_GetMaxEnemyLevel = { addr = 0x801DD978, type = "func", source = "highest level over the live enemy rows" }
 Battle_StartStatusFade = { addr = 0x801DDAB4, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_SpawnPartyEffect = { addr = 0x801DDAF0, type = "func", source = "Allocs the effect at the party member's position." }
+Battle_SpawnActorEffects = { addr = 0x801DDB7C, type = "func", source = "One effect per party member and enemy slot." }
 Battle_RollStatusRecovery = { addr = 0x801DDCB4, type = "func", source = "rolls the status recovery chance tables for one battler" }
+Battle_RestoreItem = { addr = 0x801DDE7C, type = "func", source = "Puts a used item back into the category list." }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script." }
@@ -236,21 +245,34 @@ Battle_DispatchPartyMode = { addr = 0x801DEEB4, type = "func", source = "battle 
 Battle_PartyModeInit = { addr = 0x801DEF0C, type = "func", source = "slot 0 of g_BattlePartyModeRoutines; re-arms the work record" }
 Battle_PartyDoNothing = { addr = 0x801DEFDC, type = "func", source = "empty; slot 1 of g_BattlePartyModeRoutines" }
 Battle_PartyRequestFacingAnim = { addr = 0x801DF34C, type = "func", source = "Script_Request of the facing animation (status 0x800 picks another)" }
+Battle_PartyRunIdle = { addr = 0x801DF3F8, type = "func", source = "Party mode 3 steps." }
 Battle_PartyStartTargetFlash = { addr = 0x801DF768, type = "func", source = "selection latch on the party member: GFX_PaletteAllocFade, step 1" }
 Battle_PartyRunTargetFlash = { addr = 0x801DF7EC, type = "func", source = "pulses the palette fade while the member is targeted, frees it after" }
 Battle_PartyRunCharacterStep = { addr = 0x801DF8AC, type = "func", source = "mode 4: dragon-form routine or the routine indexed by character_id" }
+Battle_PartyStartCharacterAnim = { addr = 0x801DF914, type = "func", source = "Sets the timers from the sprite table and requests the character animation." }
 Battle_PartyRunTaskStep = { addr = 0x801DFA1C, type = "func", source = "SYS_DISPATCH_TASK of g_BattleTaskStepRoutines" }
 Battle_PartyPlayStrikeSEAfterAnim = { addr = 0x801DFA60, type = "func", source = "waits for the animation, counts down, rolls death touch and critical, plays strike SE" }
 Battle_PartyEndStrike = { addr = 0x801DFB64, type = "func", source = "after the animation marks the target damaged and triggers the critical" }
 Battle_PartyRunHit = { addr = 0x801DFBDC, type = "func", source = "dispatches the mode 6 table by header.step" }
 Battle_PartyRunMode6Step1 = { addr = 0x801DFC70, type = "func", source = "dispatches by unk_03 the table of mode 6 step 1" }
+Battle_PartyDamageStart = { addr = 0x801DFCB4, type = "func", source = "Hit reaction start." }
+Battle_PartyWaitHitAnim = { addr = 0x801E019C, type = "func", source = "Waits for the hit animation then advances." }
+Battle_PartyDamageEnd = { addr = 0x801E020C, type = "func", source = "KO check, reprisal and return to idle." }
 Battle_PartyRunMode6Step3 = { addr = 0x801E046C, type = "func", source = "dispatches by unk_03 the table of mode 6 step 3" }
+Battle_PartyRecoilStart = { addr = 0x801E04B0, type = "func", source = "Knock back start: rotation, timer, sound." }
+Battle_PartyRecoilSlide = { addr = 0x801E0554, type = "func", source = "Slides the actor along the knock back." }
+Battle_PartyRecoilApply = { addr = 0x801E05EC, type = "func", source = "Queues the hp change or a miss effect when the timer ends." }
+Battle_PartyRecoilWaitAnim = { addr = 0x801E06EC, type = "func", source = "Waits for the recoil animation." }
 Battle_PartyRunMode6Step4 = { addr = 0x801E0744, type = "func", source = "dispatches by unk_03 the table of mode 6 step 4" }
+Battle_PartyKnockoutStart = { addr = 0x801E0788, type = "func", source = "Cancels the turn, picks survive, dragon form, soul gem or KO." }
 Battle_RebuildPartyStats = { addr = 0x801E0B64, type = "func", source = "Char_RebuildStats, formation stats and rescale of the party" }
 Battle_IsPartyDefeated = { addr = 0x801E0E0C, type = "func", source = "every member down, no survivor, no dragon form, no Soul Gem" }
 Battle_PartySurviveWithOneHp = { addr = 0x801E0F0C, type = "func", source = "counts down, then sets hp to 1 and clears KO" }
 Battle_PartyEnterMode3 = { addr = 0x801E1050, type = "func", source = "clears the slot pending flag, damage flags, mode 3 step 0" }
+Battle_PartyKnockoutBreakGear = { addr = 0x801E10C8, type = "func", source = "Timer, then the equipment lost to the KO." }
 Battle_PartyRunMode6Step4Phase = { addr = 0x801E1298, type = "func", source = "dispatches by unk_04 the table under mode 6 step 4" }
+Battle_PartyKnockoutFormEnd = { addr = 0x801E12DC, type = "func", source = "Spawns the dragon form return effect." }
+Battle_PartyKnockoutRelease = { addr = 0x801E13B8, type = "func", source = "Clears the flags and returns to idle." }
 Battle_PartyRunHpChange = { addr = 0x801E1450, type = "func", source = "dispatches by unk_03 the table of mode 6 step 5" }
 Battle_PartyApplyHpChange = { addr = 0x801E1494, type = "func", source = "subtracts hp_change or sets KO" }
 Battle_PartyEndHpChange = { addr = 0x801E15CC, type = "func", source = "anim; KO goes to mode 6 step 4, else clears pending and mode 3" }
@@ -268,21 +290,27 @@ Battle_PartyDoNothing_801E1B5C = { addr = 0x801E1B5C, type = "func", source = "e
 Battle_PartyRunMode10 = { addr = 0x801E1B64, type = "func", source = "dispatches the mode 10 table by header.step" }
 Battle_PartyEnterMode2 = { addr = 0x801E1C58, type = "func", source = "sets mode 2 step 0" }
 Battle_PartyRunItem = { addr = 0x801E1CD8, type = "func", source = "dispatches the mode 12 table by header.step" }
+Battle_PartyStartItemAnim = { addr = 0x801E1D1C, type = "func", source = "Requests the item animation once the archive is ready." }
 Battle_PartyEnterAction = { addr = 0x801E1D88, type = "func", source = "after the animation sets mode 8 step 0" }
 Battle_PartyResetToMode2 = { addr = 0x801E1DD4, type = "func", source = "mode 2 step 0, clears sub steps, pending flag and damage flags" }
 Battle_PartyRunDragonFormStep = { addr = 0x801E1E7C, type = "func", source = "dispatches the dragon-form step table by header.step" }
+Battle_PartyStartFormEffect = { addr = 0x801E1EC0, type = "func", source = "Allocs the form effect from the active party record." }
 Battle_PartyPlayStrikeSE = { addr = 0x801E2024, type = "func", source = "counts down, rolls death touch and critical, plays strike SE" }
+Battle_PartyEndFormEffect = { addr = 0x801E2120, type = "func", source = "Flags the effect as playing and resets to idle." }
 Battle_UpdateEnemies = { addr = 0x801E2170, type = "func", source = "Runs active enemies in battle." }
 Battle_UpdateEnemyActors = { addr = 0x801E2284, type = "func", source = "Reprojects each active enemy." }
 Battle_RequestEnemyScript = { addr = 0x801E2314, type = "func", source = "Requests the script at index script_index of the current enemy (g_BattleCurrentEnemy) for the task actor, by its facing; bit 0x80 of the script byte sets the actor flag unk_2A." }
 Battle_RequestScriptAsEnemyActor = { addr = 0x801E24F8, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_RequestScriptForEnemy = { addr = 0x801E257C, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_ChooseEnemyAction = { addr = 0x801E25E0, type = "func", source = "Picks the enemy action type from its AI table." }
 Battle_ChooseEnemyTarget = { addr = 0x801E2948, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_PickRandomTarget = { addr = 0x801E29B4, type = "func", source = "Picks a random selectable battler." }
 Battle_PickEnemyTarget = { addr = 0x801E2A88, type = "func", source = "Chooses the target of one enemy." }
 Battle_PickLowestHPTarget = { addr = 0x801E2CA4, type = "func", source = "Returns the selectable battler with the lowest hp." }
+Battle_PickFormationOrRandom = { addr = 0x801E2D4C, type = "func", source = "Formation target when one enemy lives, else random." }
 Battle_PickWeakestPartySlot = { addr = 0x801E2D90, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_PickFormationTarget = { addr = 0x801E2E30, type = "func", source = "Picks a random live target by formation weight." }
+Battle_PickRandomUnlessAlone = { addr = 0x801E30B8, type = "func", source = "Random target unless one enemy lives." }
 Battle_IsEnemyBlocked = { addr = 0x801E30F8, type = "func", source = "returns 1 while the current enemy is paralyzed, sleeping or suppressed, else steps its animation loop" }
 Battle_IsEnemyBlockedOnce = { addr = 0x801E3160, type = "func", source = "the enemy form of func_801DEE4C: status and suppression checks, then one animation step" }
 Battle_DispatchEnemyMode = { addr = 0x801E31C8, type = "func", source = "dispatches the enemy mode table by header.mode" }
@@ -295,6 +323,7 @@ Battle_EnemyRunMode1Step1 = { addr = 0x801E3438, type = "func", source = "dispat
 Battle_EnemyStartEntryMove = { addr = 0x801E347C, type = "func", source = "unhides, requests script 0, sets the entry velocity" }
 Battle_EnemyRunEntryMove = { addr = 0x801E352C, type = "func", source = "moves by the velocity over Area_HeightSample" }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }
+Battle_EnemyRunIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
 Battle_EnemyStartTargetFlash = { addr = 0x801E383C, type = "func", source = "selection latch on the enemy: GFX_PaletteAllocFade, step 1" }
 Battle_EnemyRunTargetFlash = { addr = 0x801E38C0, type = "func", source = "pulses the palette fade while the enemy is targeted, frees it after" }
 Battle_EnemyModeStartAction = { addr = 0x801E3980, type = "func", source = "requests script 2, loads the timer from the enemy type, mode + 1" }
@@ -304,8 +333,15 @@ Battle_EnemyEndStrike = { addr = 0x801E3B04, type = "func", source = "after the 
 Battle_EnemyRunMode6 = { addr = 0x801E3B68, type = "func", source = "dispatches the mode 6 table by header.step" }
 Battle_EnemyEnterStep1 = { addr = 0x801E3BAC, type = "func", source = "unk_04 0, step 1" }
 Battle_EnemyRunMode6Step1 = { addr = 0x801E3BD0, type = "func", source = "dispatches by unk_03 the table of mode 6 step 1" }
+Battle_EnemyDamageStart = { addr = 0x801E3C14, type = "func", source = "Hit reaction start." }
 Battle_EnemyNextSubStepAfterAnim = { addr = 0x801E4104, type = "func", source = "after the animation unk_03 + 1" }
+Battle_EnemyDamageEnd = { addr = 0x801E414C, type = "func", source = "KO check, reprisal and return to idle." }
+Battle_CanEnemyReprisal = { addr = 0x801E4368, type = "func", source = "The enemy answers a party attack." }
 Battle_EnemyRunMode6Step3 = { addr = 0x801E4490, type = "func", source = "dispatches by unk_03 the table of mode 6 step 3" }
+Battle_EnemyRecoilStart = { addr = 0x801E44D4, type = "func", source = "Knock back start." }
+Battle_EnemyRecoilSlide = { addr = 0x801E4544, type = "func", source = "Slides the actor along the knock back." }
+Battle_EnemyRecoilApply = { addr = 0x801E45DC, type = "func", source = "Queues the hp change or a miss effect when the timer ends." }
+Battle_EnemyRecoilWaitAnim = { addr = 0x801E46EC, type = "func", source = "Waits for the recoil animation." }
 Battle_EnemyRunMode6Step4 = { addr = 0x801E4760, type = "func", source = "dispatches by unk_03 the table of mode 6 step 4" }
 Battle_EnemyStartDefeatEffect = { addr = 0x801E47A4, type = "func", source = "scale reset to 0x10000 at the start of the defeat sequence" }
 Battle_EnemyGrowDefeat = { addr = 0x801E47E0, type = "func", source = "grows the scale until 0x14000" }
@@ -369,6 +405,11 @@ Battle_WaitAilmentEffect = { addr = 0x801E71EC, type = "func", source = "Ailment
 Battle_UpdateBattlerGhost = { addr = 0x801E72A8, type = "func", source = "Runs the battler ghost effect." }
 Battle_CopyBattlerGhost = { addr = 0x801E72F4, type = "func", source = "Copies the battler's pose, scale and position into a semi-transparent actor; ends outside the command phase." }
 Battle_DispatchAilmentMode = { addr = 0x801E74B8, type = "func", source = "dispatches a local routine table by header.mode" }
+Battle_GhostStart = { addr = 0x801E7528, type = "func", source = "Sets the ghost state." }
+Battle_GhostWait = { addr = 0x801E7558, type = "func", source = "Drains the work counter." }
+Battle_GhostLoad = { addr = 0x801E75B0, type = "func", source = "Loads the ghost archive for the facing." }
+Battle_GhostApply = { addr = 0x801E7634, type = "func", source = "Selects the animation, reloads the palette, rebuilds the stats." }
+Battle_GhostGrow = { addr = 0x801E7778, type = "func", source = "Scales the ghost up to full size then ends the effect." }
 Battle_UpdateFormChange = { addr = 0x801E7818, type = "func", source = "Runs the form change effect step." }
 Battle_StartFormChange = { addr = 0x801E7888, type = "func", source = "Form change step 0: flags the battler as changing form." }
 Battle_WaitFormChange = { addr = 0x801E78F0, type = "func", source = "Form change step 1: waits for the form change to be ready." }

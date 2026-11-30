@@ -361,11 +361,11 @@ MATCH void Scene_Scenario15DissolveScatterDots(void) {
             dot->dy = -dot->dy;
         }
         if (SELF(Actor)->unk_06 == 0) {
-            dot->life = (rand() & 0x1E) + 10;
+            dot->life = (RANDOM_MASK(0x1E)) + 10;
             dot->x -= dot->dx * dot->life;
             dot->y -= dot->dy * dot->life;
         } else {
-            dot->life = 40 - (rand() & 0x1E);
+            dot->life = 40 - (RANDOM_MASK(0x1E));
         }
         dot++;
     }
@@ -613,7 +613,7 @@ MATCH void Scene_Scenario15ReformScatterDots(void) {
             dot->dx ^= dot->dy;
         }
         dot->dy   = -dot->dy;
-        dot->life = (rand() & 0x1E) + 10;
+        dot->life = (RANDOM_MASK(0x1E)) + 10;
         dot->x += dot->dx * dot->life;
         dot->y += dot->dy * dot->life;
         dot++;

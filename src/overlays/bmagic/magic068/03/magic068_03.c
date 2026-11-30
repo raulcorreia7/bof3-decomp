@@ -162,9 +162,7 @@ MATCH void BMagic_ForetellRead(void) {
         }
         score += adjust;
         score += D_801EFC9F[party_count - enemy_count];
-        if (score < 0) {
-            score = 0;
-        }
+        CLAMP_MIN(score, 0);
         if (score > 100) {
             score = 100;
         }

@@ -105,7 +105,7 @@ s16         Battle_ScaleStat(s32 stat, s32 percent);
 void        Battle_SetSlotPending(u32 slot);
 void        func_801DE560(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 void        Battle_EnemyRequestStance(void);
-void        func_801E3638(void);
+void        Battle_EnemyRunIdle(void);
 void        Battle_EnemyModeStartAction(void);
 void        Battle_EnemyRunMode5(void);
 void        Battle_EnemyRunMode6(void);

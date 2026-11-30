@@ -126,11 +126,11 @@ MATCH void Area_DeisDissolveShuffle(void) {
         dot->dx     = RANDOM_MASK(0x1F) - 16;
         dot->dy     = RANDOM_MASK(0x1F) - 16;
         if (SELF(Actor)->unk_06 == 0) {
-            dot->life = (rand() & 0x1E) + 10;
+            dot->life = (RANDOM_MASK(0x1E)) + 10;
             dot->x -= dot->dx * dot->life;
             dot->y -= dot->dy * dot->life;
         } else {
-            dot->life = 40 - (rand() & 0x1E);
+            dot->life = 40 - (RANDOM_MASK(0x1E));
         }
         dot++;
     }

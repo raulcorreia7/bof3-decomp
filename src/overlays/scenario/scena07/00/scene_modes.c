@@ -478,8 +478,8 @@ MATCH void Scene_SparkStart(FallingSpark* spark) {
     spark->header.shade  = 0;
     spark->speed         = 0;
     spark->life_reload   = 1;
-    yaw                  = rand() & 0x7FF;
-    pitch                = rand() & 0xFFF;
+    yaw                  = RANDOM_MASK(0x7FF);
+    pitch                = RANDOM_MASK(0xFFF);
     radius               = (RANDOM_MOD(2) << 12) | RANDOM_MASK(0xFFF);
     spark->pos.vx        = SELF(Actor)->pos.x.fixed + ((radius * FIXED_MUL(rsin(yaw), rcos(pitch))) >> 8);
     spark->pos.vy        = SELF(Actor)->pos.y.fixed + ((radius * FIXED_MUL(rsin(yaw), rsin(pitch))) >> 8);
@@ -848,8 +848,8 @@ MATCH void Scene_EffectRowStart(u8* effect) {
     effect[2] = 16;
     cell[6]   = 0;
     cell[5]   = 0;
-    radius    = (RANDOM_MOD(2) << 16) | ((rand() & BYTE_MASK) << 8);
-    angle     = rand() & 0xFC0;
+    radius    = (RANDOM_MOD(2) << 16) | ((RANDOM_MASK(BYTE_MASK)) << 8);
+    angle     = RANDOM_MASK(0xFC0);
     cell[1]   = SELF(Actor)->pos.x.fixed + FIXED_MUL(radius, rcos(angle));
     cell[2]   = SELF(Actor)->pos.y.fixed + FIXED_MUL(radius, rsin(angle));
     {

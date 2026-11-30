@@ -498,7 +498,7 @@ MATCH void func_801F0448(void) {
 /* Start the magic064 ring at the active battler. */
 /* func_801F04A0 */
 MATCH void BMagic_WeretigerStreakStart(void) {
-    D_801F28B4->angle       = rand() & 0xFFF;
+    D_801F28B4->angle       = RANDOM_MASK(0xFFF);
     D_801F28B4->inner.fixed = TO_COORD(SELF(PartyMember)->param.unk_0B);
     D_801F28B4->outer.fixed = TO_COORD(SELF(PartyMember)->param.unk_0B);
     D_801F28B4->inner_speed = 0x32000;

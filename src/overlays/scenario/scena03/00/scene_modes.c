@@ -289,8 +289,8 @@ MATCH void func_801F8490(void) {
     work->line.radius      = 0x600;
     work->line.start_scale = 0x100;
     work->line.end_scale   = 0x100;
-    work->line.yaw         = rand() & 0x700;
-    work->line.pitch       = rand() & 0xF00;
+    work->line.yaw         = RANDOM_MASK(0x700);
+    work->line.pitch       = RANDOM_MASK(0xF00);
     work->line.color.b     = 255;
     work->line.color.g     = 255;
     work->line.color.r     = 255;

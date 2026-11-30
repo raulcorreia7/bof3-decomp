@@ -111,9 +111,7 @@ MATCH void func_801F8F98(void) {
         case 9:
             if (--g_ScenarioState.timer_06 != 0) {
                 g_AreaCameraOffsetZ -= 0x22;
-                if (g_AreaCameraOffsetZ < 0) {
-                    g_AreaCameraOffsetZ = 0;
-                }
+                CLAMP_MIN(g_AreaCameraOffsetZ, 0);
                 break;
             }
             g_AreaCameraOffsetZ      = 0;

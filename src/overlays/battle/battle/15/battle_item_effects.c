@@ -54,9 +54,7 @@ MATCH void Battle_ApplyQueuedHit(void) {
     if (g_Battle.target_record->hp_change >= 10000) {
         g_Battle.target_record->hp_change = 9999;
     }
-    if (g_Battle.target_record->hp_change < -9999) {
-        g_Battle.target_record->hp_change = -9999;
-    }
+    CLAMP_MIN(g_Battle.target_record->hp_change, -9999);
     if (g_Battle.target_record->hp_change != 0) {
         if (BATTLER_IS_PLAYER(g_Battle.target)) {
             if (g_Battle.target_record->hp_change > 0) {
@@ -98,9 +96,7 @@ MATCH void Battle_ApplyQueuedHit(void) {
     if (g_Battle.target_record->ap_change >= 10000) {
         g_Battle.target_record->ap_change = 9999;
     }
-    if (g_Battle.target_record->ap_change < -9999) {
-        g_Battle.target_record->ap_change = -9999;
-    }
+    CLAMP_MIN(g_Battle.target_record->ap_change, -9999);
     if (g_Battle.target_record->ap_change != 0) {
         if (BATTLER_IS_PLAYER(g_Battle.target)) {
             if (g_Battle.target_record->ap_change > 0) {

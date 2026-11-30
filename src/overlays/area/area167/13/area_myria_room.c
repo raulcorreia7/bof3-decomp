@@ -124,7 +124,7 @@ MATCH void func_801F39BC(void) {
         SELF(Actor)->screen_x = D_801F4AC4[side][0];
         side                  = COORD_FRAC(SELF(Actor)->pos.x) == 0;
         SELF(Actor)->screen_y = D_801F4AC4[side][1];
-        COORD_INT(SELF(Actor)->pos.y) += rand() & 7;
+        COORD_INT(SELF(Actor)->pos.y) += RANDOM_MASK(7);
         SELF(Actor)->header.step++;
     }
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) == 0) {

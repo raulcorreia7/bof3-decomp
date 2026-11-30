@@ -1210,7 +1210,7 @@ bool        func_800AA7A0(u8 slot);
 extern u32  Battle_IsEnemyDefeated(u32 bit_index);
 /* func_800B1DAC */
 extern void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type);
-u8          func_801DDE7C(u32 counter_index, u32 packed_value);
+u8          Battle_RestoreItem(u32 counter_index, u32 packed_value);
 extern u8   g_BattleUIStep_nv;
 extern u8   D_80145F20[];
 

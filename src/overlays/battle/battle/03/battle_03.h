@@ -418,7 +418,7 @@ extern PartyMember      s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 extern u8               D_801EBF04;
 extern BattleEffect* volatile D_801EC2E0;
 extern u8  D_801EC2E4;
-/* kept: the overlays disagree on the sign of the defense word here, and func_801DFCB4's evasion update moves its code through the typed member. */
+/* kept: the overlays disagree on the sign of the defense word here, and Battle_PartyDamageStart's evasion update moves its code through the typed member. */
 extern u16 D_801EC2EE;
 extern u8  D_801EC303;
 
@@ -686,17 +686,17 @@ void               Battle_DrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u
 void               Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 void               Battle_DrawPanelLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 u8                 func_801DA69C(u32 enemy_index);
-void               func_801DA7D4(void);
-u8                 func_801DB058(void);
-u8                 func_801DB2F8(u32 battler_index);
+void               Battle_BuildCommandOrder(void);
+u8                 Battle_FlagPreemptiveTurns(void);
+u8                 Battle_IsBattlerAble(u32 battler_index);
 /* func_801DB3A0 */
 u8                 Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold);
 /* func_801DB3E4 */
 u8                 Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold);
-u32                func_801DB434(u8 compare_value, u32 side);
+u32                Battle_FindLevelThreshold(u8 compare_value, u32 side);
 /* func_801DB494 */
 void               Battle_ClearTurnRecords(void);
-u8                 func_801DB844(u32 battler_index);
+u8                 Battle_CanBattlerCommand(u32 battler_index);
 /* func_801DB9E4 */
 u8                 Battle_CanBattlerAct(u32 battler_index);
 /* func_801DBB20 */
@@ -717,17 +717,17 @@ void               Battle_SetPoisonDamage(u32 battler_index);
 void               func_801DD08C(void);
 void               func_801DD29C(void);
 void               func_801DD3CC(PartyMember* work);
-u8                 func_801DD448(void);
+u8                 Battle_CanPartyReprisal(void);
 /* func_801DD704 */
 extern u8          Battle_IsExpRecipient(u8 battler_index);
 void               func_801DD800(void);
 /* func_801DD8AC */
 void               Battle_SaveMemberStats(u32 battler_index);
-void               func_801DDAF0(void);
-void               func_801DDB7C(void);
+void               Battle_SpawnPartyEffect(void);
+void               Battle_SpawnActorEffects(void);
 /* func_801DDCB4 */
 u8                 Battle_RollStatusRecovery(u32 battler_index);
-u8                 func_801DDE7C(u32 counter_index, u32 packed_value);
+u8                 Battle_RestoreItem(u32 counter_index, u32 packed_value);
 /* func_801DE1D4 */
 void               Battle_StartBattlerGhosts(void);
 /* func_801DE43C */
@@ -777,14 +777,14 @@ void               func_801DEFE4(void);
 /* func_801DF34C */
 void               Battle_PartyRequestFacingAnim(void);
 extern void        func_801DF3B8(void);
-extern void        func_801DF3F8(void);
+extern void        Battle_PartyRunIdle(void);
 /* func_801DF768 */
 extern void        Battle_PartyStartTargetFlash(void);
 /* func_801DF7EC */
 extern void        Battle_PartyRunTargetFlash(void);
 /* func_801DF8AC */
 void               Battle_PartyRunCharacterStep(void);
-void               func_801DF914(void);
+void               Battle_PartyStartCharacterAnim(void);
 /* func_801DFA1C */
 extern void        Battle_PartyRunTaskStep(void);
 /* func_801DFA60 */
@@ -796,18 +796,18 @@ extern void        Battle_PartyRunHit(void);
 void               func_801DFC20(void);
 /* func_801DFC70 */
 extern void        Battle_PartyRunMode6Step1(void);
-extern void        func_801DFCB4(void);
-void               func_801E019C(void);
-extern void        func_801E020C(void);
+extern void        Battle_PartyDamageStart(void);
+void               Battle_PartyWaitHitAnim(void);
+extern void        Battle_PartyDamageEnd(void);
 /* func_801E046C */
 void               Battle_PartyRunMode6Step3(void);
-extern void        func_801E04B0(void);
-extern void        func_801E0554(void);
-extern void        func_801E05EC(void);
-extern void        func_801E06EC(void);
+extern void        Battle_PartyRecoilStart(void);
+extern void        Battle_PartyRecoilSlide(void);
+extern void        Battle_PartyRecoilApply(void);
+extern void        Battle_PartyRecoilWaitAnim(void);
 /* func_801E0744 */
 extern void        Battle_PartyRunMode6Step4(void);
-extern void        func_801E0788(void);
+extern void        Battle_PartyKnockoutStart(void);
 /* func_801E0B64 */
 void               Battle_RebuildPartyStats(void);
 /* func_801E0E0C */
@@ -816,11 +816,11 @@ u8                 Battle_IsPartyDefeated(void);
 extern void        Battle_PartySurviveWithOneHp(void);
 /* func_801E1050 */
 extern void        Battle_PartyEnterMode3(void);
-extern void        func_801E10C8(void);
+extern void        Battle_PartyKnockoutBreakGear(void);
 /* func_801E1298 */
 void               Battle_PartyRunMode6Step4Phase(void);
-extern void        func_801E12DC(void);
-extern void        func_801E13B8(void);
+extern void        Battle_PartyKnockoutFormEnd(void);
+extern void        Battle_PartyKnockoutRelease(void);
 /* func_801E1450 */
 void               Battle_PartyRunHpChange(void);
 /* func_801E1494 */
@@ -858,35 +858,35 @@ extern void        Battle_PartyEnterMode2(void);
 extern void        func_801E1C78(void);
 /* func_801E1CD8 */
 void               Battle_PartyRunItem(void);
-extern void        func_801E1D1C(void);
+extern void        Battle_PartyStartItemAnim(void);
 /* func_801E1D88 */
 extern void        Battle_PartyEnterAction(void);
 /* func_801E1DD4 */
 void               Battle_PartyResetToMode2(void);
 /* func_801E1E7C */
 void               Battle_PartyRunDragonFormStep(void);
-extern void        func_801E1EC0(void);
+extern void        Battle_PartyStartFormEffect(void);
 /* func_801E2024 */
 extern void        Battle_PartyPlayStrikeSE(void);
-extern void        func_801E2120(void);
+extern void        Battle_PartyEndFormEffect(void);
 /* func_801E2170 */
 void               Battle_UpdateEnemies(void);
 /* func_801E2284 */
 void               Battle_UpdateEnemyActors(void);
-void               func_801E25E0(u8 battler);
+void               Battle_ChooseEnemyAction(u8 battler);
 /* func_801E2948 */
 void               Battle_ChooseEnemyTarget(s8 enemy_index);
 u8                 Battle_PickEnemyTarget(u8 enemy_index);
 /* func_801E2CA4 */
 u8                 Battle_PickLowestHPTarget(void);
 /* bytes, caller passes a byte index, no sign extension */
-u8                 func_801E2D4C(u8 slot_offset);
+u8                 Battle_PickFormationOrRandom(u8 slot_offset);
 /* func_801E2D90 */
 u8                 Battle_PickWeakestPartySlot(u8 slot_offset);
 /* func_801E2E30 */
 u8                 Battle_PickFormationTarget(void);
 /* bytes, caller passes a byte index, no sign extension */
-u8                 func_801E30B8(u8 slot_offset);
+u8                 Battle_PickRandomUnlessAlone(u8 slot_offset);
 /* func_801E31C8 */
 void               Battle_DispatchEnemyMode(void);
 /* func_801E320C */
@@ -913,15 +913,15 @@ extern void        Battle_EnemyRunTargetFlash(void);
 extern void        Battle_EnemyPlayStrikeSEAfterAnim(void);
 /* func_801E3B04 */
 extern void        Battle_EnemyEndStrike(void);
-extern void        func_801E3C14(void);
+extern void        Battle_EnemyDamageStart(void);
 /* func_801E4104 */
 extern void        Battle_EnemyNextSubStepAfterAnim(void);
-extern void        func_801E414C(void);
-u8                 func_801E4368(void);
-extern void        func_801E44D4(void);
-extern void        func_801E4544(void);
-extern void        func_801E45DC(void);
-extern void        func_801E46EC(void);
+extern void        Battle_EnemyDamageEnd(void);
+u8                 Battle_CanEnemyReprisal(void);
+extern void        Battle_EnemyRecoilStart(void);
+extern void        Battle_EnemyRecoilSlide(void);
+extern void        Battle_EnemyRecoilApply(void);
+extern void        Battle_EnemyRecoilWaitAnim(void);
 /* func_801E4760 */
 extern void        Battle_EnemyRunMode6Step4(void);
 /* func_801E47A4 */
@@ -1030,11 +1030,11 @@ void               Battle_UpdateBattlerGhost(void);
 void               Battle_CopyBattlerGhost(void);
 /* func_801E74B8 */
 void               Battle_DispatchAilmentMode(void);
-extern void        func_801E7528(void);
-extern void        func_801E7558(void);
-extern void        func_801E75B0(void);
-extern void        func_801E7634(void);
-extern void        func_801E7778(void);
+extern void        Battle_GhostStart(void);
+extern void        Battle_GhostWait(void);
+extern void        Battle_GhostLoad(void);
+extern void        Battle_GhostApply(void);
+extern void        Battle_GhostGrow(void);
 /* func_801E7818 */
 void               Battle_UpdateFormChange(void);
 /* func_801E7888 */

@@ -368,7 +368,7 @@ MATCH u8 func_801DA69C(u32 enemy_index) {
 
 /* Orders the live party members by agility and rebuilds the command row list
  * from the surviving ones, after sizing the enemy side. */
-MATCH void func_801DA7D4(void) {
+MATCH void Battle_BuildCommandOrder(void) {
     BattleRank entries[BATTLE_PARTY_CHARACTERS_COUNT];
     BattleRank temp;
     u8         n;
@@ -393,7 +393,7 @@ MATCH void func_801DA7D4(void) {
     }
     for (n = (u8)total >> 8, i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         if (D_801463BA == 0 || (g_Game.members[i].u.turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
-            if (func_801DB844(i)) {
+            if (Battle_CanBattlerCommand(i)) {
                 entries[n].value = g_Game.members[i].chr.stats.agility;
                 entries[n].index = i;
                 n++;
@@ -417,7 +417,7 @@ MATCH void func_801DA7D4(void) {
     }
     g_Battle.command_count = 0;
     for (i = 0; i < count; i++) {
-        if (func_801DB844((u8)entries[i].index)) {
+        if (Battle_CanBattlerCommand((u8)entries[i].index)) {
             D_801462F6[(s8)g_Battle.command_count] = entries[i].index;
             g_Battle.command_count++;
         }
