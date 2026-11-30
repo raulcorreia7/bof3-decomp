@@ -17,4 +17,5 @@ segments:
     align: 4
     subsegments:
       - [0xDC8, .data, g_AreaModeHandlers]
+      - [0xDD8, bin, area047_13_payload]
   - [0x12A8]

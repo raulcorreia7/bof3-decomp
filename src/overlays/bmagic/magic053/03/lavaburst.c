@@ -141,18 +141,18 @@ MATCH static void BMagic_LavaburstChildLaunch(void) {
 
 /* func_801EF420 */
 MATCH static void BMagic_LavaburstChildRise(void) {
-    PartyMember* work;
+    PartyMember* member;
     PartyMember* owner;
     u8           count;
     u8           i;
     u8           slot;
 
-    work = SELF(PartyMember);
-    work->pos.x.fixed += work->work[0];
-    work->pos.y.fixed += work->work[1];
-    work->work[2] -= work->work[5];
-    work->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + work->work[2];
-    work->param.tick += 8;
+    member = SELF(PartyMember);
+    member->pos.x.fixed += member->work[0];
+    member->pos.y.fixed += member->work[1];
+    member->work[2] -= member->work[5];
+    member->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + member->work[2];
+    member->param.tick += 8;
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {

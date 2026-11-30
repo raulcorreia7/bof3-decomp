@@ -133,7 +133,7 @@ MATCH void BMagic_BoneDanceBoneUpdate(void) {
 /* Places the effect at a random offset on the battler's facing side, lifts it by 0x600 and starts its arc. */
 /* func_801EF134 */
 MATCH static void BMagic_BoneDanceBoneStart(void) {
-    PartyMember* work;
+    PartyMember* member;
 
     if (SELF(PartyMember)->facing & 1) {
         s32 offset = TO_COORD(RANDOM_MOD(6)) + 0x20000;
@@ -153,11 +153,11 @@ MATCH static void BMagic_BoneDanceBoneStart(void) {
 
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + offset;
     }
-    work                            = SELF(PartyMember);
-    work->work[2]                   = -0x20;
-    work->work[5]                   = -1;
-    work->unk_25                    = 0x1D;
-    COORD_INT(work->pos.z)          = (u16)COORD_INT(work->pos.z) + 0x600;
+    member                          = SELF(PartyMember);
+    member->work[2]                 = -0x20;
+    member->work[5]                 = -1;
+    member->unk_25                  = 0x1D;
+    COORD_INT(member->pos.z)        = (u16)COORD_INT(member->pos.z) + 0x600;
     SELF(PartyMember)->unk_26       = 0;
     SELF(PartyMember)->unk_48       = 1;
     SELF(PartyMember)->unk_27       = 0xA0;
@@ -267,26 +267,26 @@ MATCH static void BMagic_BoneDanceShakeRun(void) {
 
 /* func_801EF7A0 */
 MATCH static void BMagic_BoneDanceShakeDown(void) {
-    PartyMember* work;
+    PartyMember* member;
 
-    work = SELF(PartyMember);
-    if (work->work[1] >= -2) {
-        work->work[1]--;
+    member = SELF(PartyMember);
+    if (member->work[1] >= -2) {
+        member->work[1]--;
     } else {
-        work->sub.step++;
+        member->sub.step++;
     }
 }
 
 /* Shake phase 1: raises the camera offset back to 0, then switches to the drop phase. */
 /* func_801EF7E0 */
 MATCH static void BMagic_BoneDanceShakeUp(void) {
-    PartyMember* work;
+    PartyMember* member;
 
-    work = SELF(PartyMember);
-    if (work->work[1] < 0) {
-        work->work[1]++;
+    member = SELF(PartyMember);
+    if (member->work[1] < 0) {
+        member->work[1]++;
     } else {
-        work->sub.step--;
+        member->sub.step--;
     }
 }
 

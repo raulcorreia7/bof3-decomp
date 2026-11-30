@@ -41,18 +41,18 @@ enum WellMode {
 #define WELL_CUE_LOWER_END_REPEAT EMI_SE_ID(SND_BANK_AREA, 1)
 #define WELL_CUE_SWISH            EMI_SE_ID(SND_BANK_AREA, 2)
 
-extern u8  D_80145EDA;
-extern u16 D_80145EE8;
-extern u8  g_WellTimeLimits[WELL_TIME_LIMIT_COUNT];
-extern u8  D_801F3FF4[];
+extern u8       D_80145EDA;
+extern u16      D_80145EE8;
+extern u8       g_WellTimeLimits[WELL_TIME_LIMIT_COUNT];
+extern Callback D_801F3FF4[];
 /* D_801F4004 */
-extern u8  g_AreaModeHandlers[];
-extern u8  D_801F4060[];
-extern u8  D_801F406C[];
+extern Callback g_AreaModeHandlers[];
+extern u8       D_801F4060[];
+extern u8       D_801F406C[];
 /* D_801F4D64 */
-extern u16 g_AreaAnswerScriptMessages[];
-extern u16 D_801F4D68[];
-extern u8  D_801F4DCC[];
+extern u16      g_AreaAnswerScriptMessages[];
+extern u16      D_801F4D68[];
+extern u8       D_801F4DCC[];
 
 extern u8  D_801F4DE4[];
 /* D_801F4DFC */
@@ -85,5 +85,31 @@ extern u16 g_WellSwishButtons;
     } else {                                             \
         SELF(Actor)->header.mode = (idle_mode);          \
     }
+void func_801F2C6C(void);
+void func_801F2CF8(void);
+void func_801F2D88(void);
+void Well_Begin(void);
+void Well_LowerReady(void);
+void Area_DoNothing(void);
+void Well_LowerCount(void);
+void Well_LowerRepeat(void);
+void Area_DoNothing_801F304C(void);
+void Area_DoNothing_801F3054(void);
+void Area_DoNothing_801F305C(void);
+void Area_DoNothing_801F3064(void);
+void Area_DoNothing_801F306C(void);
+void Well_EndLowering(void);
+void Well_ReadSwishInput(void);
+void func_801F32CC(void);
+void Well_StepSwish(void);
+void Area_DoNothing_801F3530(void);
+void Well_BeginRaise(void);
+void Well_RaiseReady(void);
+s32  Well_RaiseCount(void);
+void Well_RaiseRepeat(void);
+void Area_DoNothing_801F375C(void);
+void Well_TestRaiseCount(void);
+void func_801F37BC(void);
+void func_801F37F0(void);
 
 #endif

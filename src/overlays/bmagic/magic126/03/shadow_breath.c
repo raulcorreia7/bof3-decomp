@@ -311,24 +311,24 @@ MATCH static void BMagic_ShadowBreathOrbUpdate(void) {
 
 /* func_801F0240 */
 MATCH static void BMagic_ShadowBreathOrbStart(void) {
-    PartyMember* work;
+    PartyMember* member;
     u8           timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->facing = g_BattleActiveActor->facing;
-        work                      = SELF(PartyMember);
-        work->pos.x.fixed         = g_BattleActiveActor->pos.x.fixed;
+        member                    = SELF(PartyMember);
+        member->pos.x.fixed       = g_BattleActiveActor->pos.x.fixed;
         /* FAKE: retail re-reads the party cell for the next copy. */
         FAKE_BARRIER();
-        work->pos.y.fixed = g_BattleActiveActor->pos.y.fixed;
+        member->pos.y.fixed = g_BattleActiveActor->pos.y.fixed;
         /* FAKE: retail re-reads the party cell for the next copy. */
         FAKE_BARRIER();
-        work->pos.z.fixed = g_BattleActiveActor->pos.z.fixed;
-        work->work[0]     = 0x8000;
-        work->work[1]     = 0;
-        Effect_RotatePosition(work);
+        member->pos.z.fixed = g_BattleActiveActor->pos.z.fixed;
+        member->work[0]     = 0x8000;
+        member->work[1]     = 0;
+        Effect_RotatePosition(member);
         SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
         SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
         SELF(PartyMember)->pos.z.fixed += 0x800000;

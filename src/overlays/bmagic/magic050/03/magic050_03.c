@@ -91,7 +91,7 @@ MATCH static void BMagic_PollenMoteRun(void) {
 
 /* func_801EEFDC */
 MATCH static void BMagic_PollenMoteStart(void) {
-    PartyMember* work;
+    PartyMember* member;
     PartyMember* next;
     u8           timer;
 
@@ -102,10 +102,10 @@ MATCH static void BMagic_PollenMoteStart(void) {
         next->work[0] = D_801EFAA0[next->param.tick].x;
         next->work[1] = D_801EFAA0[next->param.tick].y;
         Effect_RotatePosition(next);
-        work              = SELF(PartyMember);
-        work->pos.x.fixed = g_AreaScrollTargetX + work->work[0];
-        work->pos.y.fixed = g_AreaScrollTargetY + work->work[1];
-        if (work->param.tick == 0) {
+        member              = SELF(PartyMember);
+        member->pos.x.fixed = g_AreaScrollTargetX + member->work[0];
+        member->pos.y.fixed = g_AreaScrollTargetY + member->work[1];
+        if (member->param.tick == 0) {
             Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         }
         SELF(PartyMember)->arg.count = 32;

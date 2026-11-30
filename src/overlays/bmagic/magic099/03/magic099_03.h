@@ -43,7 +43,7 @@ static inline void BattleEffectTimerStep(void) {
 }
 
 static inline void MagicOrbitProjectionStep(s32 depth) {
-    PartyMember* work;
+    PartyMember* member;
     s32          counter;
     s32          angle;
     /* FAKE: retail keeps the angle cell in $s0 across both scratchpad stores; without the pin GCC rematerialises its address and the function measured 0x8 short. */
@@ -52,17 +52,17 @@ static inline void MagicOrbitProjectionStep(s32 depth) {
 
     SELF(PartyMember)->param.tick++;
 
-    work                        = SELF(PartyMember);
-    counter                     = work->work[0] + 1;
-    work->work[0]               = counter;
+    member                      = SELF(PartyMember);
+    counter                     = member->work[0] + 1;
+    member->work[0]             = counter;
     angle                       = (counter & 0x7F) << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;
     g_ScratchPad.cells.words[0] = depth;
 
-    velocity          = rcos(angle) * g_ScratchPad.cells.words[0];
-    work              = SELF(PartyMember);
-    work->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
+    velocity            = rcos(angle) * g_ScratchPad.cells.words[0];
+    member              = SELF(PartyMember);
+    member->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
 
     velocity                       = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed + velocity;

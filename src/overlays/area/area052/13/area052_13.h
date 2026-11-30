@@ -11,8 +11,8 @@
 #define SCRATCH_ROW_STRIDE 0x18
 
 /* D_801F44B8 */
-extern u8 g_AreaModeHandlers[];
-extern s8 D_801F5071;
+extern Callback g_AreaModeHandlers[];
+extern s8       D_801F5071;
 
 /* One of the sixteen effect rows at the area work window: a rising, fading
  * textured quad. */
@@ -87,5 +87,8 @@ void                   func_801A4BC0(s32 x, s32 y, s32 value);
             }                                                                \
         }                                                                    \
     } while (0)
+void func_801F2D08(void);
+void func_801F2DCC(void);
+void func_801F2E94(void);
 
 #endif

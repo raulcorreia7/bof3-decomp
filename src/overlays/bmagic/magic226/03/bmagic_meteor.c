@@ -145,16 +145,16 @@ MATCH static void BMagic_MeteorStrikeRingPlace(void) {
 /* func_801F061C */
 MATCH static void BMagic_MeteorStrikeRingRise(void) {
     PartyMember* src;
-    PartyMember* work;
+    PartyMember* member;
     u8           count;
 
-    src               = g_BattleEffectBattler;
-    work              = SELF(PartyMember);
-    work->pos.x.fixed = src->pos.x.fixed;
-    work->pos.y.fixed = src->pos.y.fixed;
-    work->pos.z.fixed -= work->work[2];
-    count           = work->arg.count + 1;
-    work->arg.count = count;
+    src                 = g_BattleEffectBattler;
+    member              = SELF(PartyMember);
+    member->pos.x.fixed = src->pos.x.fixed;
+    member->pos.y.fixed = src->pos.y.fixed;
+    member->pos.z.fixed -= member->work[2];
+    count             = member->arg.count + 1;
+    member->arg.count = count;
     if (count == 24) {
         SELF(PartyMember)->header.step++;
     }

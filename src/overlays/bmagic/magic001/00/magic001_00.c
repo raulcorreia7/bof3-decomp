@@ -102,14 +102,14 @@ MATCH static void BMagic_NueStompChildRise(void) {
 
 /* func_801EF280 */
 MATCH static void BMagic_NueStompChildDrop(void) {
-    PartyMember* work;
+    PartyMember* member;
     u8           timer;
 
-    work            = SELF(PartyMember);
-    timer           = work->arg.count - 1;
-    work->arg.count = timer;
-    work->work[2] += work->work[5];
-    COORD_INT(work->pos.z) += work->work[2];
+    member            = SELF(PartyMember);
+    timer             = member->arg.count - 1;
+    member->arg.count = timer;
+    member->work[2] += member->work[5];
+    COORD_INT(member->pos.z) += member->work[2];
     if (timer == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 3));
         func_801E257C(g_Battle.active_battler, 12);
@@ -129,28 +129,28 @@ MATCH static void BMagic_NueStompChildCrouch(void) {
 
 /* func_801EF37C */
 MATCH static void BMagic_NueStompChildBounce(void) {
-    PartyMember* work;
+    PartyMember* member;
 
     Script_AnimStepOnce();
     Script_AnimStepOnce();
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_PlayActiveBattlerSE(2, 0);
         func_801E257C(g_Battle.active_battler, 11);
-        work          = SELF(PartyMember);
-        work->work[2] = 0x140;
-        work->timer   = 9;
-        work->work[5] = -0x40;
+        member          = SELF(PartyMember);
+        member->work[2] = 0x140;
+        member->timer   = 9;
+        member->work[5] = -0x40;
         SELF(PartyMember)->header.step++;
     }
 }
 
 MATCH static void func_801EF408(void) {
-    PartyMember* work  = SELF(PartyMember);
-    u8           timer = work->timer - 1;
-    s32          value = work->work[2] + work->work[5];
-    work->timer        = timer;
-    work->work[2]      = value;
-    COORD_INT(work->pos.z) += value;
+    PartyMember* member = SELF(PartyMember);
+    u8           timer  = member->timer - 1;
+    s32          value  = member->work[2] + member->work[5];
+    member->timer       = timer;
+    member->work[2]     = value;
+    COORD_INT(member->pos.z) += value;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
     }

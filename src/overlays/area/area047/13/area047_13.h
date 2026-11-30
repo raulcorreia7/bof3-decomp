@@ -6,9 +6,9 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern s32 D_80145EC4;
+extern s32      D_80145EC4;
 /* D_801F39C8 */
-extern u8  g_AreaModeHandlers[];
+extern Callback g_AreaModeHandlers[];
 
 /* The work window's sixteen ring effects, as the byte walks read them. */
 #define AREA_RING_COUNT       16
@@ -39,5 +39,8 @@ ASSERT_SIZE(AreaRingEffect, 0x18);
 void func_801F2DB4(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
 
 extern s16 D_801492DC;
+void       func_801F2C6C(void);
+void       func_801F2CC8(void);
+void       func_801F2D44(void);
 
 #endif

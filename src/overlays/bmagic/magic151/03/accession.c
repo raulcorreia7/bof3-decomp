@@ -562,14 +562,14 @@ MATCH static void BMagic_AccessionDrawFlare(void) {
 /* Runs the ray's step; once it has started sets the actor matrix. */
 /* func_801F0AC8 */
 MATCH static void BMagic_AccessionRayUpdate(void) {
-    PartyMember* work;
+    PartyMember* member;
 
     SYS_DISPATCH_BYTE(g_BMagicAccessionRayStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
-        work = SELF(PartyMember);
-        work->arg.count += 2;
-        work->work[0] += 1;
+        member = SELF(PartyMember);
+        member->arg.count += 2;
+        member->work[0] += 1;
         BMagic_AccessionDrawRay(g_BMagicAccessionRayAngles[SELF(PartyMember)->pick.variant][0] + SELF(PartyMember)->arg.count, g_BMagicAccessionRayAngles[SELF(PartyMember)->pick.variant][1]);
         PopMatrix();
     }
@@ -577,16 +577,16 @@ MATCH static void BMagic_AccessionRayUpdate(void) {
 
 /* func_801F0BA8 */
 MATCH static void BMagic_AccessionRayStart(void) {
-    PartyMember* work;
+    PartyMember* member;
     s32          value;
 
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     value                          = RANDOM_MASK(0x1F);
-    work                           = SELF(PartyMember);
-    work->unk_5D                   = 0x10;
-    work->work[0]                  = value;
+    member                         = SELF(PartyMember);
+    member->unk_5D                 = 0x10;
+    member->work[0]                = value;
     SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 4;

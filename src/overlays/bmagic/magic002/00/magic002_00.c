@@ -36,15 +36,15 @@ MATCH void func_801EEE64(void) {
 }
 
 MATCH void func_801EEEBC(void) {
-    PartyMember* work;
+    PartyMember* member;
     PartyMember* draw;
 
-    work = SELF(PartyMember);
-    work->work[2] += 0x100;
-    work->work[3] += 4;
-    work->work[0] += work->work[4];
-    work->arg.count++;
-    work->work[1] += work->work[5];
+    member = SELF(PartyMember);
+    member->work[2] += 0x100;
+    member->work[3] += 4;
+    member->work[0] += member->work[4];
+    member->arg.count++;
+    member->work[1] += member->work[5];
     draw = SELF(PartyMember);
     func_801EF1FC(draw->work[0] >> 16, draw->work[1] >> 16, (draw->work[3] << 15) >> 16, draw->work[2], draw->unk_60, draw->unk_58);
     if (SELF(PartyMember)->arg.count >= 0xB) {
@@ -53,14 +53,14 @@ MATCH void func_801EEEBC(void) {
 }
 
 MATCH void func_801EEF84(void) {
-    PartyMember* work;
+    PartyMember* member;
     PartyMember* draw;
 
-    work = SELF(PartyMember);
-    work->unk_60 += 4;
-    work->arg.count++;
-    work->unk_58 -= 8;
-    work->work[2] += 0x20;
+    member = SELF(PartyMember);
+    member->unk_60 += 4;
+    member->arg.count++;
+    member->unk_58 -= 8;
+    member->work[2] += 0x20;
     draw = SELF(PartyMember);
     func_801EF1FC(draw->work[0] >> 16, draw->work[1] >> 16, (draw->work[3] << 15) >> 16, draw->work[2], draw->unk_60, draw->unk_58);
     if (SELF(PartyMember)->arg.count >= 0x29) {

@@ -139,7 +139,7 @@ MATCH static void func_801EF324(void) {
 
 /* func_801EF3B8 */
 MATCH static void BMagic_FirebreathBreathMoteStart(void) {
-    PartyMember* work;
+    PartyMember* member;
     PartyMember* actor;
     s32          angle;
 
@@ -166,13 +166,13 @@ MATCH static void BMagic_FirebreathBreathMoteStart(void) {
             break;
     }
     Effect_RotatePosition(SELF(PartyMember));
-    work              = SELF(PartyMember);
-    actor             = g_BattleEffectBattler;
-    work->pos.x.fixed = actor->pos.x.fixed + work->work[0];
-    work->pos.y.fixed = actor->pos.y.fixed + work->work[1];
-    work->pos.z.fixed = actor->pos.z.fixed + work->work[2];
-    work->arg.count   = 0;
-    work->work[2]     = angle & ANGLE_MASK;
+    member              = SELF(PartyMember);
+    actor               = g_BattleEffectBattler;
+    member->pos.x.fixed = actor->pos.x.fixed + member->work[0];
+    member->pos.y.fixed = actor->pos.y.fixed + member->work[1];
+    member->pos.z.fixed = actor->pos.z.fixed + member->work[2];
+    member->arg.count   = 0;
+    member->work[2]     = angle & ANGLE_MASK;
     SELF(PartyMember)->header.step++;
 }
 

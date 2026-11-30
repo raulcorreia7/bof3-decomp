@@ -129,29 +129,29 @@ MATCH static void BMagic_AccessionGlowUpdate(void) {
 
 /* func_801F1CCC */
 MATCH static void BMagic_AccessionGlowStart(void) {
-    PartyMember* work  = SELF(PartyMember);
-    PartyMember* actor = g_BattleEffectBattler;
+    PartyMember* member = SELF(PartyMember);
+    PartyMember* actor  = g_BattleEffectBattler;
     s32          z;
 
-    work->pos.x.fixed = actor->pos.x.fixed;
-    work->pos.y.fixed = actor->pos.y.fixed;
-    z                 = actor->pos.z.fixed;
-    work->arg.count   = 0x10;
-    work->work[2]     = 0x100;
-    work->pos.z.fixed = z;
+    member->pos.x.fixed = actor->pos.x.fixed;
+    member->pos.y.fixed = actor->pos.y.fixed;
+    z                   = actor->pos.z.fixed;
+    member->arg.count   = 0x10;
+    member->work[2]     = 0x100;
+    member->pos.z.fixed = z;
     SELF(PartyMember)->header.step += 1;
 }
 
 /* func_801F1D28 */
 MATCH static void BMagic_AccessionGlowGrow(void) {
-    PartyMember* work;
+    PartyMember* member;
     s32          value;
 
-    work          = SELF(PartyMember);
-    value         = work->work[2] + 0x80;
-    work->work[2] = value;
+    member          = SELF(PartyMember);
+    value           = member->work[2] + 0x80;
+    member->work[2] = value;
     if (value == 0x400) {
-        work->header.step++;
+        member->header.step++;
     }
 }
 

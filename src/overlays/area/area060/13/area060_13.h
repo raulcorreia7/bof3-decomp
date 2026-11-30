@@ -8,6 +8,7 @@
 
 extern u32* D_80142F94[][2];
 
-void func_801F3288(u8 size);
+void      func_801F3288(u8 size);
+extern u8 D_801F3330[];
 
 #endif

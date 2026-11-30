@@ -119,14 +119,14 @@ MATCH static void BMagic_DoomBreathOrbLaunch(void) {
 }
 
 MATCH static void func_801EF324(void) {
-    PartyMember* work;
+    PartyMember* member;
     u8           count;
 
-    work            = SELF(PartyMember);
-    count           = work->arg.count - 1;
-    work->arg.count = count;
-    work->pos.x.fixed += work->work[0];
-    work->pos.y.fixed += work->work[1];
+    member            = SELF(PartyMember);
+    count             = member->arg.count - 1;
+    member->arg.count = count;
+    member->pos.x.fixed += member->work[0];
+    member->pos.y.fixed += member->work[1];
     if (count == 0) {
         SELF(PartyMember)->header.step++;
     }

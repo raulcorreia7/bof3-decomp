@@ -125,7 +125,7 @@ MATCH static void BMagic_TyphoonSpiralRun(void) {
 }
 
 MATCH static void func_801EF3DC(void) {
-    PartyMember* work;
+    PartyMember* member;
     u8           counter;
     s32          value;
 
@@ -137,12 +137,12 @@ MATCH static void func_801EF3DC(void) {
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x01800000;
         SELF(PartyMember)->param.tick  = SELF(PartyMember)->pick.variant * 0x4 & 0x3F;
-        work                           = SELF(PartyMember);
-        value                          = D_801EFCC0[work->pick.variant];
-        work->work[1]                  = 0x60;
-        work->work[2]                  = 0x20;
-        work->arg.count                = work->pick.variant * 4 + 1;
-        work->work[0]                  = value << 8;
+        member                         = SELF(PartyMember);
+        value                          = D_801EFCC0[member->pick.variant];
+        member->work[1]                = 0x60;
+        member->work[2]                = 0x20;
+        member->arg.count              = member->pick.variant * 4 + 1;
+        member->work[0]                = value << 8;
         SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -197,13 +197,13 @@ MATCH static void BMagic_TyphoonSpiralHold(void) {
 
 MATCH static void func_801EF690(void) {
     u8           counter;
-    PartyMember* work;
+    PartyMember* member;
 
     SELF(PartyMember)->param.tick += 4;
-    work = SELF(PartyMember);
-    work->work[1] += work->work[4];
-    counter         = work->arg.count - 1;
-    work->arg.count = counter;
+    member = SELF(PartyMember);
+    member->work[1] += member->work[4];
+    counter           = member->arg.count - 1;
+    member->arg.count = counter;
     if (!(counter & BYTE_MASK)) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -212,15 +212,15 @@ MATCH static void func_801EF690(void) {
 MATCH static void func_801EF700(void) {
     u8           counter;
     s32          value;
-    PartyMember* work;
+    PartyMember* member;
 
     SELF(PartyMember)->param.tick += SELF(PartyMember)->timer >> 1;
-    work          = SELF(PartyMember);
-    counter       = work->timer - 1;
-    value         = work->work[4] - 2;
-    work->timer   = counter;
-    work->work[4] = value;
-    work->work[1] += value;
+    member          = SELF(PartyMember);
+    counter         = member->timer - 1;
+    value           = member->work[4] - 2;
+    member->timer   = counter;
+    member->work[4] = value;
+    member->work[1] += value;
     if (!(counter & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();

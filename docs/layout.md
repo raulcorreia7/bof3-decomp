@@ -335,6 +335,40 @@ merge, and the macro is not a setting to move into a header.
 | `FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE` | `include/slus/data.h`   | `volatile u8 g_GfxPalettePending`                    |
 | `ENGINE_LOCAL_DECLS`                          | engine module headers   | the prototypes only the executable and `game/00` see |
 
+## Code-side data and asset data
+
+Retail bytes that no C file needs as text stay on the disc. A programmer's table lives in C,
+typed and named; a designer's or tool's data is extracted into `build/` from the owner's disc and
+linked back byte for byte, never committed.
+
+| Kind      | What it is                                                                                                              | Where it lives                                                                                   |
+| --------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| code-side | a table the code indexes with a visible record or element type, a small table, a string, a handler table                | a typed, named C definition, one initialiser row per element, text where it is text              |
+| asset     | images, sound, map and cell data, script and event streams, animation and model data, a large table no C type describes | a `bin` row of the image's `splat.yaml`; the build extracts it into `build/assets/` and links it |
+
+Decide in this order, and stop at the first answer:
+
+1. C reads it through a typed access (element type and stride visible: `g_Items[i].price`, a
+   `Callback` table, `Vec2U8[]`): code-side.
+2. It is under 256 bytes: code-side.
+3. The archive's own structure lists it as a section or entry of its own (the EMI table of
+   contents, the wiki's format pages): asset.
+4. C only passes its address to a loader, decoder, renderer or interpreter, or reads it at byte
+   offsets through a cast: asset.
+
+A block with both parts splits where they meet: the pointer run of a handler table is a typed
+`Callback` table, the rest is an asset row.
+
+An asset row names the format and the role when a reader shows them; otherwise it takes
+`<archive>_<slot>_payload`. C code that takes the data's address keeps its `extern` and links to the
+row (a `D_<ADDR>` name needs no symbol row; a named one has its row in `config/symbols/`).
+
+Three cases. `g_Weapons` is indexed as `Weapon` records: C. `area049_14_payload` (9,076 bytes after
+the last function of `area049/14`) is handed to `Area_ProbeParty` and holds streams with absolute
+pointers into the overlay: a `bin` row. The first eight words of the `area067/14` tail are
+`Area_Ripple*` function pointers that `Area_RunMode` dispatches: the typed `g_AreaModeHandlers`
+table in C, with the rest of the tail a `bin` row.
+
 ## Unit files
 
 splat names an unnamed unit by its uppercase hex offset. When its functions are known, one

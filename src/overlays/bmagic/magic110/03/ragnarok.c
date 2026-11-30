@@ -245,26 +245,26 @@ MATCH static void func_801EF7B4(void) {
 
 /* func_801EF844 */
 MATCH static void BMagic_RagnarokRingInit(void) {
-    PartyMember* work;
+    PartyMember* member;
 
-    work              = SELF(PartyMember);
-    work->work[0]     = 0x60000;
-    work->work[1]     = 0x60000;
-    work->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + work->work[0];
-    work->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + work->work[1];
-    work->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    work->arg.count   = 0x10;
-    work->work[2]     = 0x100;
+    member              = SELF(PartyMember);
+    member->work[0]     = 0x60000;
+    member->work[1]     = 0x60000;
+    member->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + member->work[0];
+    member->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + member->work[1];
+    member->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    member->arg.count   = 0x10;
+    member->work[2]     = 0x100;
     SELF(PartyMember)->header.step++;
 }
 
 /* func_801EF8C0 */
 MATCH static void BMagic_RagnarokRingGrow(void) {
-    PartyMember* work;
+    PartyMember* member;
 
-    work = SELF(PartyMember);
-    if ((work->work[2] += 0x40) == 0xC00) {
-        work->header.step++;
+    member = SELF(PartyMember);
+    if ((member->work[2] += 0x40) == 0xC00) {
+        member->header.step++;
     }
 }
 

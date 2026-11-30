@@ -144,18 +144,18 @@ MATCH static void BMagic_WarShoutMoteAppear(void) {
 
 /* func_801EF3BC */
 MATCH static void BMagic_WarShoutMoteRise(void) {
-    PartyMember* work;
+    PartyMember* member;
 
     Script_AnimStepLoop();
     SELF(PartyMember)->unk_5D += 4;
     SELF(PartyMember)->unk_5E += 4;
     SELF(PartyMember)->unk_5F += 4;
-    work                           = SELF(PartyMember);
-    g_ScratchPad.cells.words[0]    = (++work->work[0] & 0x7F) << 5;
+    member                         = SELF(PartyMember);
+    g_ScratchPad.cells.words[0]    = (++member->work[0] & 0x7F) << 5;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x20000);
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.words[0]), 0x20000);
-    work                           = SELF(PartyMember);
-    g_ScratchPad.cells.words[0]    = (++work->work[2] & 0x3F) << 6;
+    member                         = SELF(PartyMember);
+    g_ScratchPad.cells.words[0]    = (++member->work[2] & 0x3F) << 6;
     g_ScratchPad.cells.words[1]    = 0x800;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + rsin(g_ScratchPad.cells.words[0]) * g_ScratchPad.cells.words[1];
     if ((s8)SELF(PartyMember)->unk_5D == -0x40) {
@@ -171,16 +171,16 @@ MATCH static void BMagic_WarShoutMoteRise(void) {
 /* Circles the effect round the battler on its two counters, bobbing it by a radius of 0x800, and at the 256th step darkens it and advances the step. */
 /* func_801EF590 */
 MATCH static void BMagic_WarShoutMoteCircle(void) {
-    PartyMember* work;
+    PartyMember* member;
     s8           tint;
 
     Script_AnimStepLoop();
-    work                           = SELF(PartyMember);
-    g_ScratchPad.cells.words[0]    = (++work->work[0] & 0x7F) << 5;
+    member                         = SELF(PartyMember);
+    g_ScratchPad.cells.words[0]    = (++member->work[0] & 0x7F) << 5;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x20000);
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.words[0]), 0x20000);
-    work                           = SELF(PartyMember);
-    g_ScratchPad.cells.words[0]    = (++work->work[2] & 0x3F) << 6;
+    member                         = SELF(PartyMember);
+    g_ScratchPad.cells.words[0]    = (++member->work[2] & 0x3F) << 6;
     g_ScratchPad.cells.words[1]    = 0x800;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + rsin(g_ScratchPad.cells.words[0]) * g_ScratchPad.cells.words[1];
     if (SELF(PartyMember)->work[0] == 0x100) {
@@ -196,19 +196,19 @@ MATCH static void BMagic_WarShoutMoteCircle(void) {
 
 /* func_801EF710 */
 MATCH static void BMagic_WarShoutMoteFade(void) {
-    PartyMember* work;
+    PartyMember* member;
     s8           tint = -0x80;
 
     SELF(PartyMember)->unk_5D -= 4;
     SELF(PartyMember)->unk_5E -= 4;
     SELF(PartyMember)->unk_5F -= 4;
     Script_AnimStepLoop();
-    work                           = SELF(PartyMember);
-    g_ScratchPad.cells.words[0]    = (++work->work[0] & 0x7F) << 5;
+    member                         = SELF(PartyMember);
+    g_ScratchPad.cells.words[0]    = (++member->work[0] & 0x7F) << 5;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x20000);
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.words[0]), 0x20000);
-    work                           = SELF(PartyMember);
-    g_ScratchPad.cells.words[0]    = (++work->work[2] & 0x3F) << 6;
+    member                         = SELF(PartyMember);
+    g_ScratchPad.cells.words[0]    = (++member->work[2] & 0x3F) << 6;
     g_ScratchPad.cells.words[1]    = 0x800;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + rsin(g_ScratchPad.cells.words[0]) * g_ScratchPad.cells.words[1];
     SELF(PartyMember)->unk_5D      = tint;

@@ -327,24 +327,24 @@ MATCH static void func_801F00D4(void) {
 }
 
 MATCH static void func_801F023C(void) {
-    PartyMember* work  = SELF(PartyMember);
-    u8           timer = work->arg.count - 1;
-    s32          value = work->work[2] + work->work[5];
-    work->arg.count    = timer;
-    work->work[2]      = value;
-    work->pos.z.fixed += value;
+    PartyMember* member = SELF(PartyMember);
+    u8           timer  = member->arg.count - 1;
+    s32          value  = member->work[2] + member->work[5];
+    member->arg.count   = timer;
+    member->work[2]     = value;
+    member->pos.z.fixed += value;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
     }
 }
 
 MATCH static void func_801F029C(void) {
-    PartyMember* work  = SELF(PartyMember);
-    u8           timer = work->timer - 1;
-    s32          value = work->work[2] + work->work[5];
-    work->timer        = timer;
-    work->work[2]      = value;
-    work->pos.z.fixed += value;
+    PartyMember* member = SELF(PartyMember);
+    u8           timer  = member->timer - 1;
+    s32          value  = member->work[2] + member->work[5];
+    member->timer       = timer;
+    member->work[2]     = value;
+    member->pos.z.fixed += value;
     if (timer == 0) {
         g_BattleEffectBattler->param.tick -= 1;
         Actor_Clear();

@@ -103,7 +103,7 @@ MATCH static void BMagic_GeoBreathChildSwirl(void) {
 /* func_801EF294 */
 MATCH static void BMagic_GeoBreathChildBurst(void) {
     PartyMember* battler;
-    PartyMember* work;
+    PartyMember* member;
     u8           i;
     u8           slot;
 
@@ -123,9 +123,9 @@ MATCH static void BMagic_GeoBreathChildBurst(void) {
                 SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
             }
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
-            work            = SELF(PartyMember);
-            work->arg.count = 4;
-            work->work[0]   = 0x800;
+            member            = SELF(PartyMember);
+            member->arg.count = 4;
+            member->work[0]   = 0x800;
             SELF(PartyMember)->header.step += 1;
         } else {
             g_AreaCameraRefreshCount       = 93;

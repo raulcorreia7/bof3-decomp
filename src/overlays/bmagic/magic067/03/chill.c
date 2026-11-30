@@ -147,7 +147,7 @@ MATCH static void func_801EF314(void) {
 
 /* func_801EF38C */
 MATCH static void BMagic_ChillRayStart(void) {
-    PartyMember* work;
+    PartyMember* member;
 
     func_800AFD9C();
     SELF(PartyMember)->work[0] = -0x40000;
@@ -156,9 +156,9 @@ MATCH static void BMagic_ChillRayStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->work[1];
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-    work                         = SELF(PartyMember);
-    work->param.tick             = 0x34;
-    work->work[2]                = 0x2FFF;
+    member                       = SELF(PartyMember);
+    member->param.tick           = 0x34;
+    member->work[2]              = 0x2FFF;
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0x10;
     SELF(PartyMember)->header.step += 1;

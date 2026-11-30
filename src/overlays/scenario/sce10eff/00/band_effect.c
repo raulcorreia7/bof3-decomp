@@ -75,7 +75,7 @@ MATCH static void Scene_UpdateEffectState(void) { /* func_801D0E9C */
 
 /* func_801D0EE0 */
 MATCH static void Scene_EffectSetMatrix(void) { /* func_801D0EE0 */
-    SceneBandEffect* scratch;
+    SceneBandEffect* work;
     SVECTOR          vertex;
     SVECTOR          rotation;
     MATRIX           matrix;
@@ -83,14 +83,14 @@ MATCH static void Scene_EffectSetMatrix(void) { /* func_801D0EE0 */
 
     PushMatrix();
 
-    scratch = SELF(SceneBandEffect);
+    work = SELF(SceneBandEffect);
 
     setVector(&rotation, 0, 0, ONE / 4);
-    if ((scratch->flags & 0x1u) != 0u) {
+    if ((work->flags & 0x1u) != 0u) {
         rotation.vz = 0;
     }
 
-    setVector(&vertex, (scratch->proj.x >> 9) - 0x4000, (scratch->proj.y >> 9) - 0x4000, (-scratch->proj_z / 2));
+    setVector(&vertex, (work->proj.x >> 9) - 0x4000, (work->proj.y >> 9) - 0x4000, (-work->proj_z / 2));
 
     RotTransMatrix(&vertex, matrix, &flag);
     Camera_SetModelMatrix(&rotation, &matrix);

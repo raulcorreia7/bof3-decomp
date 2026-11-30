@@ -71,7 +71,7 @@ MATCH static void BMagic_IntimidateStreakPlace(void) {
     PartyMember* target;
     u8           battler;
     u8           type;
-    PartyMember* work;
+    PartyMember* member;
 
     target                    = g_Battle.selected_actor;
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
@@ -89,14 +89,14 @@ MATCH static void BMagic_IntimidateStreakPlace(void) {
                 SELF(PartyMember)->work[2] = 0;
                 break;
             case 0x6C:
-                work = SELF(PartyMember);
-                if (work->facing & 2) {
-                    work->work[0] = 0x20000;
+                member = SELF(PartyMember);
+                if (member->facing & 2) {
+                    member->work[0] = 0x20000;
                 } else {
-                    work->work[0] = 0x30000;
+                    member->work[0] = 0x30000;
                 }
-                work->work[1] = 0;
-                work->work[2] = 0x800000;
+                member->work[1] = 0;
+                member->work[2] = 0x800000;
                 break;
             default:
                 SELF(PartyMember)->work[0] = 0x10000;
