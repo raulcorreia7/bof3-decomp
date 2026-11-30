@@ -173,12 +173,12 @@ MATCH void func_801F36C4(void) {
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
 MATCH static void func_801F3788(void) {
-    Actor* scratch;
+    Actor* actor;
 
-    scratch = SELF(Actor);
-    scratch->screen_y -= 0xA;
-    if (scratch->screen_y < 0xC9) {
-        scratch->work[0]++;
+    actor = SELF(Actor);
+    actor->screen_y -= 0xA;
+    if (actor->screen_y < 0xC9) {
+        actor->work[0]++;
     }
 
     if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
@@ -197,14 +197,14 @@ done:
 }
 
 MATCH static void func_801F3860(void) {
-    Actor* scratch;
+    Actor* work;
 
-    scratch = SELF(Actor);
-    if (scratch->param.unk_0B == 0) {
-        scratch->timer++;
-        scratch = SELF(Actor);
-        if (scratch->timer >= 90) {
-            scratch->param.unk_0B++;
+    work = SELF(Actor);
+    if (work->param.unk_0B == 0) {
+        work->timer++;
+        work = SELF(Actor);
+        if (work->timer >= 90) {
+            work->param.unk_0B++;
         }
     }
 
@@ -224,13 +224,13 @@ done:
 }
 
 MATCH static void func_801F3960(void) {
-    Actor* scratch;
+    Actor* actor;
     s32    armed;
 
-    scratch = SELF(Actor);
-    scratch->screen_y += 0xA;
-    if (scratch->screen_y >= 0xF0) {
-        scratch->work[0] = 0;
+    actor = SELF(Actor);
+    actor->screen_y += 0xA;
+    if (actor->screen_y >= 0xF0) {
+        actor->work[0] = 0;
     }
     if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
         armed                = 1;

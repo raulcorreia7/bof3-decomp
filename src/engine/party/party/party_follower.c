@@ -10,7 +10,7 @@ MATCH void Party_RunFollower(void) {
 
 /* func_801BBE98 */
 MATCH void Party_FollowerStart(void) {
-    Actor* work;
+    Actor* actor;
     Actor* work2;
     /* FAKE: post-call reload must land in a0 for the retail schedule. */
     FAKE_REG(Actor*, ptr, "a0");
@@ -18,21 +18,21 @@ MATCH void Party_FollowerStart(void) {
 
     Actor_ClearVelocity();
 
-    work                = SELF(Actor);
-    work->work[3]       = work->work[2] - 1;
+    actor               = SELF(Actor);
+    actor->work[3]      = actor->work[2] - 1;
     work2               = SELF(Actor);
-    work->unk_18        = 0;
-    work->unk_1C        = 0;
-    work->gravity       = 0;
+    actor->unk_18       = 0;
+    actor->unk_1C       = 0;
+    actor->gravity      = 0;
     work2->option_flags = 0;
 
     work2 = SELF(Actor);
     ret   = Area_HeightRead(work2->pos.x.fixed, work2->pos.y.fixed);
 
-    work                          = SELF(Actor);
-    work->tint.bytes.rgb.r        = 0;
+    actor                         = SELF(Actor);
+    actor->tint.bytes.rgb.r       = 0;
     ptr                           = SELF(Actor);
-    COORD_INT(work->pos.z)        = ret;
+    COORD_INT(actor->pos.z)       = ret;
     ptr->tint.bytes.rgb.g         = 0;
     SELF(Actor)->tint.bytes.rgb.b = 0;
     SELF(Actor)->tint.bytes.flags = 2;
@@ -43,8 +43,8 @@ MATCH void Party_FollowerStart(void) {
 
     Script_Select(SELF(Actor)->direction);
 
-    work = SELF(Actor);
-    work->header.mode++;
+    actor = SELF(Actor);
+    actor->header.mode++;
     ACTOR_CLEAR_STEP();
 }
 

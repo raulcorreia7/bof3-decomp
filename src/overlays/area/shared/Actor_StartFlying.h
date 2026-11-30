@@ -1,6 +1,6 @@
 /* Gives each flock member a velocity from its facing, backs it off along it so the flock enters from out of view (members 1 and 2 two cells to either side) and selects the script for that facing; Actor_Fly follows. */
 MATCH void Actor_StartFlying(void) {
-    Actor* scratch;
+    Actor* actor;
     u16    value;
     u16    y;
 
@@ -10,36 +10,36 @@ MATCH void Actor_StartFlying(void) {
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->draw_layer   = 5;
 
-    scratch              = SELF(Actor);
-    scratch->vel.x       = (s16)g_FlockVelocity[scratch->direction].x;
-    scratch->vel.y       = (s16)g_FlockVelocity[scratch->direction].y;
-    scratch->pos.x.fixed = g_Game.members[0].pos.x.fixed;
-    scratch->pos.y.fixed = g_Game.members[0].pos.y.fixed;
+    actor              = SELF(Actor);
+    actor->vel.x       = (s16)g_FlockVelocity[actor->direction].x;
+    actor->vel.y       = (s16)g_FlockVelocity[actor->direction].y;
+    actor->pos.x.fixed = g_Game.members[0].pos.x.fixed;
+    actor->pos.y.fixed = g_Game.members[0].pos.y.fixed;
 
-    if (scratch->work[3] != 0) {
-        COORD_INT(scratch->pos.x) -= (s32)(g_FlockVelocity[scratch->direction].x << 16) >> 29;
-        value                     = COORD_INT(scratch->pos.y) - ((s32)(g_FlockVelocity[scratch->direction].y << 16) >> 29);
-        COORD_INT(scratch->pos.y) = value;
-        if (scratch->work[3] == 1) {
-            if (scratch->vel.x == 0) {
-                COORD_INT(scratch->pos.x) += 2;
+    if (actor->work[3] != 0) {
+        COORD_INT(actor->pos.x) -= (s32)(g_FlockVelocity[actor->direction].x << 16) >> 29;
+        value                   = COORD_INT(actor->pos.y) - ((s32)(g_FlockVelocity[actor->direction].y << 16) >> 29);
+        COORD_INT(actor->pos.y) = value;
+        if (actor->work[3] == 1) {
+            if (actor->vel.x == 0) {
+                COORD_INT(actor->pos.x) += 2;
             } else {
-                COORD_INT(scratch->pos.y) = value + 2;
+                COORD_INT(actor->pos.y) = value + 2;
             }
         } else {
-            if (scratch->vel.x == 0) {
-                COORD_INT(scratch->pos.x) -= 2;
+            if (actor->vel.x == 0) {
+                COORD_INT(actor->pos.x) -= 2;
             } else {
-                COORD_INT(scratch->pos.y) = value - 2;
+                COORD_INT(actor->pos.y) = value - 2;
             }
         }
     }
 
-    scratch = SELF(Actor);
-    COORD_INT(scratch->pos.x) -= (s32)(g_FlockVelocity[scratch->direction].x << 16) >> 25;
-    y                         = COORD_INT(scratch->pos.y) - ((s32)(g_FlockVelocity[scratch->direction].y << 16) >> 25);
-    scratch->param.unk_0B     = 0;
-    COORD_INT(scratch->pos.y) = y;
+    actor = SELF(Actor);
+    COORD_INT(actor->pos.x) -= (s32)(g_FlockVelocity[actor->direction].x << 16) >> 25;
+    y                       = COORD_INT(actor->pos.y) - ((s32)(g_FlockVelocity[actor->direction].y << 16) >> 25);
+    actor->param.unk_0B     = 0;
+    COORD_INT(actor->pos.y) = y;
     SELF(Actor)->header.mode++;
 
     Script_Select(g_FlockScript[SELF(Actor)->direction][0]);

@@ -532,7 +532,7 @@ MATCH static void Area_TeepoFightRunFall(void) {
 }
 
 MATCH static void func_801F440C(void) {
-    Actor* work;
+    Actor* actor;
 
     SELF(Actor)->header.flags &= ~0x40;
     SELF(Actor)->header.flags |= 0x20;
@@ -540,12 +540,12 @@ MATCH static void func_801F440C(void) {
     SELF(Actor)->tint.steps.delta.r = -0x80;
     SELF(Actor)->tint.steps.delta.g = -0x80;
     SELF(Actor)->tint.steps.delta.b = -0x80;
-    work                            = SELF(Actor);
-    work->work[1]                   = 1;
-    work->vel.x                     = 0;
-    work->vel.y                     = 0;
-    work->vel.z                     = 0;
-    work->gravity                   = -8;
+    actor                           = SELF(Actor);
+    actor->work[1]                  = 1;
+    actor->vel.x                    = 0;
+    actor->vel.y                    = 0;
+    actor->vel.z                    = 0;
+    actor->gravity                  = -8;
     g_ScriptState->cursor -= 2;
 }
 

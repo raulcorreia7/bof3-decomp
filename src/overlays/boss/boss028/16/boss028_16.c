@@ -172,13 +172,13 @@ MATCH static void func_800C1E80(void) {
 }
 
 MATCH static void func_800C1F2C(void) {
-    PartyMember* self;
+    PartyMember* task;
 
-    self = SELF(PartyMember);
-    COORD_INT(self->pos.z) += self->work[2];
-    self->work[2] += self->work[5];
+    task = SELF(PartyMember);
+    COORD_INT(task->pos.z) += task->work[2];
+    task->work[2] += task->work[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x1000 to the raw register. */
-    if (COORD_INT(self->pos.z) > ((s32 (*)(s32, s32))Area_HeightSample)(self->pos.x.fixed, self->pos.y.fixed) + 0x1000) {
+    if (COORD_INT(task->pos.z) > ((s32 (*)(s32, s32))Area_HeightSample)(task->pos.x.fixed, task->pos.y.fixed) + 0x1000) {
         g_BattleEffectBattler->header.mode = 5;
         g_BattleEffectBattler->header.step = 0;
         Effect_Reset();

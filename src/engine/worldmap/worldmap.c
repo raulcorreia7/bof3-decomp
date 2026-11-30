@@ -159,7 +159,7 @@ MATCH void Actor_ScreenSpritePlayOnce(void) {
 }
 
 MATCH void Actor_ScreenSpriteFade(void) {
-    Actor* work;
+    Actor* actor;
 
     SELF(Actor)->timer--;
     if (SELF(Actor)->timer == 0) {
@@ -170,15 +170,15 @@ MATCH void Actor_ScreenSpriteFade(void) {
     SELF(Actor)->tint.bytes.rgb.g -= 6;
     SELF(Actor)->tint.bytes.rgb.b -= 6;
     Script_AnimStepLoop();
-    work = SELF(Actor);
-    if (work->work[2] == 6) {
-        if ((work->timer & 0x1) != 0) {
-            work->screen_y++;
+    actor = SELF(Actor);
+    if (actor->work[2] == 6) {
+        if ((actor->timer & 0x1) != 0) {
+            actor->screen_y++;
         }
         Area_AddActor();
     } else {
-        if ((work->timer & 0x1) != 0) {
-            work->vel.y--;
+        if ((actor->timer & 0x1) != 0) {
+            actor->vel.y--;
         }
         Area_AddGridActor();
     }

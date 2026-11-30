@@ -101,12 +101,12 @@ MATCH static void Boss_RunStep3(void) {
 }
 
 MATCH static void func_800C1CE4(void) {
-    PartyMember* self;
+    PartyMember* work;
 
     Battle_RequestEnemyScript(4);
-    self       = SELF(PartyMember);
+    work       = SELF(PartyMember);
     D_801463BE = 0x3C;
-    self->header.step++;
+    work->header.step++;
 }
 
 MATCH static void func_800C1D24(void) {

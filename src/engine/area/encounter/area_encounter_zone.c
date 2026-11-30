@@ -60,10 +60,10 @@ MATCH void Area_QueueActors(void) {
             if (g_AreaDrawMode != GFX_LAYER_BATTLE_SCENE) {
             block_7:
                 {
-                    Actor* scratch;
+                    Actor* actor;
                     s32    type;
-                    scratch = SELF(Actor);
-                    type    = scratch->work[3];
+                    actor = SELF(Actor);
+                    type  = actor->work[3];
                     if (type == 10) {
                         index += 1;
                         Actor_ProjectForDraw();

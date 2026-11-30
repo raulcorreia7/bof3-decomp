@@ -11,16 +11,16 @@ MATCH static void Area_RunStep_801F3418(void) {
 }
 
 MATCH static void func_801F345C(void) {
-    Actor* scratch;
+    Actor* work;
     Actor* check;
     s32    index;
     s32    next_x;
     s32    next_y;
     u8     state;
 
-    scratch                 = SELF(Actor);
-    scratch->direction      = COORD_INT(scratch->pos.y) == 0;
-    index                   = COORD_INT(scratch->pos.x) * 2;
+    work                    = SELF(Actor);
+    work->direction         = COORD_INT(work->pos.y) == 0;
+    index                   = COORD_INT(work->pos.x) * 2;
     check                   = SELF(Actor);
     next_x                  = D_801F35C0[index];
     COORD_INT(check->pos.x) = next_x;

@@ -84,10 +84,10 @@ MATCH static u8 Battle_IsPartyMemberBlocked(void) {
 
 /* func_801DEEB4 */
 MATCH static void Battle_DispatchPartyMode(void) {
-    volatile PartyMember* self = SELF(PartyMember);
+    volatile PartyMember* work = SELF(PartyMember);
 
-    if (ACTOR_IN_USE(*self)) {
-        g_BattlePartyModeHandlers[self->header.mode]();
+    if (ACTOR_IN_USE(*work)) {
+        g_BattlePartyModeHandlers[work->header.mode]();
     }
 }
 
@@ -97,19 +97,19 @@ MATCH static void Battle_DispatchPartyMode(void) {
  */
 /* func_801DEF0C */
 MATCH void Battle_PartyModeInit(void) {
-    volatile PartyMember* self;
+    volatile PartyMember* member;
     volatile PartyMember* out;
     volatile PartyMember* tail;
 
-    self                                = SELF(PartyMember);
-    self->unk_29                        = 4;
+    member                              = SELF(PartyMember);
+    member->unk_29                      = 4;
     out                                 = SELF(PartyMember);
-    self->work[0]                       = 0;
-    self->work[1]                       = 0;
-    self->work[2]                       = 0;
-    self->work[3]                       = 0;
-    self->work[4]                       = 0;
-    self->work[5]                       = 0;
+    member->work[0]                     = 0;
+    member->work[1]                     = 0;
+    member->work[2]                     = 0;
+    member->work[3]                     = 0;
+    member->work[4]                     = 0;
+    member->work[5]                     = 0;
     out->facing                         = g_Battle.scroll_dir;
     SELF(PartyMember)->unk_48           = 0;
     tail                                = SELF(PartyMember);
@@ -227,12 +227,12 @@ MATCH static void Battle_PartyRequestFacingAnim(void) {
  * global battle substates.
  */
 MATCH void func_801DF3B8(void) {
-    PartyMember* self;
+    PartyMember* work;
 
     func_801DEFE4();
     Battle_StepActorAnim();
-    self = SELF(PartyMember);
-    self->header.mode += 1;
+    work = SELF(PartyMember);
+    work->header.mode += 1;
 }
 
 /* updates the active battler's animation: runs its state handler, eases the hurt blend bytes and recomputes
@@ -246,41 +246,41 @@ MATCH void Battle_PartyRunIdle(void) {
     u8           slot;
 
     {
-        PartyMember* self = SELF(PartyMember);
+        PartyMember* work = SELF(PartyMember);
 
-        g_BattlePartyMode3StepHandlers[self->header.step]();
+        g_BattlePartyMode3StepHandlers[work->header.step]();
     }
     {
-        PartyMember* self = SELF(PartyMember);
+        PartyMember* work = SELF(PartyMember);
 
-        self->unk_5F = 0;
-        self->unk_5E = 0;
-        self->unk_5D = 0;
+        work->unk_5F = 0;
+        work->unk_5E = 0;
+        work->unk_5D = 0;
     }
     if ((g_Battle.phase.mode == BATTLE_MODE_COMMANDS) && (g_Battle.phase.step >= 2U)) {
-        PartyMember* self;
+        PartyMember* work;
 
         if (g_Game.current->chr.character_id != g_Game.members[g_Battle.unk_0E].chr.character_id) {
             offset       = -0x1E;
-            self         = SELF(PartyMember);
-            self->unk_5F = offset;
+            work         = SELF(PartyMember);
+            work->unk_5F = offset;
         } else {
             offset       = 0x78;
-            self         = SELF(PartyMember);
-            self->unk_5F = offset;
+            work         = SELF(PartyMember);
+            work->unk_5F = offset;
         }
-        self->unk_5E = offset;
-        self->unk_5D = offset;
+        work->unk_5E = offset;
+        work->unk_5D = offset;
     }
     if (g_Battle.phase.mode != BATTLE_MODE_RESULT) {
         PartyMember* battler = g_Game.current;
 
         if (HAS_STATUS(*battler, STATUS_CONFUSED)) {
             if (battler->u.turn.damage_flags.value & BATTLER_DAMAGE_UNK_11) {
-                PartyMember* self = SELF(PartyMember);
+                PartyMember* work = SELF(PartyMember);
                 s8           level;
 
-                slot                           = self->slot;
+                slot                           = work->slot;
                 level                          = g_BattleEffects[slot].arg.sway + 1;
                 g_BattleEffects[slot].arg.sway = level;
                 if (level < 12) {
@@ -288,10 +288,10 @@ MATCH void Battle_PartyRunIdle(void) {
                     goto confuse_flip;
                 }
             } else {
-                PartyMember* self = SELF(PartyMember);
+                PartyMember* work = SELF(PartyMember);
                 s8           level;
 
-                slot                           = self->slot;
+                slot                           = work->slot;
                 level                          = g_BattleEffects[slot].arg.sway - 1;
                 g_BattleEffects[slot].arg.sway = level;
                 if (level < -11) {
@@ -309,13 +309,13 @@ MATCH void Battle_PartyRunIdle(void) {
             }
         }
     } else if ((g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) && (g_Game.current->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
-        PartyMember* self = SELF(PartyMember);
+        PartyMember* work = SELF(PartyMember);
 
         s32 x = g_AreaEncounterPlacement.origin.x.fixed;
         s32 y = g_AreaEncounterPlacement.origin.y.fixed;
 
-        self->pos.x.fixed = x;
-        self->pos.y.fixed = y;
+        work->pos.x.fixed = x;
+        work->pos.y.fixed = y;
     } else {
         actor              = SELF(PartyMember);
         actor->pos.x.fixed = g_BattleEffects[actor->slot].pos.x.fixed;
@@ -383,7 +383,7 @@ MATCH void Battle_PartyRunCharacterStep(void) {
  */
 MATCH void Battle_PartyStartCharacterAnim(void) {
     PartyMember* current;
-    PartyMember* self;
+    PartyMember* work;
     u8*          selector;
 
     current = g_Game.current;
@@ -397,8 +397,8 @@ MATCH void Battle_PartyStartCharacterAnim(void) {
     }
     Script_Request((SELF(PartyMember)->facing + 0xC) & BYTE_MASK);
     Battle_StepActorAnim();
-    self              = SELF(PartyMember);
-    self->header.mode = self->header.mode + 1;
+    work              = SELF(PartyMember);
+    work->header.mode = work->header.mode + 1;
 }
 
 /* func_801DFA1C */
@@ -408,15 +408,15 @@ MATCH void Battle_PartyRunTaskStep(void) {
 
 /* func_801DFA60 */
 MATCH void Battle_PartyPlayStrikeSEAfterAnim(void) {
-    PartyMember* self;
+    PartyMember* work;
     u16*         gate;
     u8           count;
     u8           chance;
 
     Battle_IsPartyMemberBlocked();
-    self            = SELF(PartyMember);
-    count           = self->arg.count - 1;
-    self->arg.count = count;
+    work            = SELF(PartyMember);
+    count           = work->arg.count - 1;
+    work->arg.count = count;
     if (count == 0) {
         if ((Battle_RollDeathTouch() & BYTE_MASK) == 0) {
             chance = g_Game.current->chr.stats.critical_chance;
@@ -611,11 +611,11 @@ MATCH void Battle_PartyWaitHitAnim(void) {
  * the retreat; otherwise it re-arms the gate from the type and flag records and reseeds the step and tint fields.
  */
 MATCH void Battle_PartyDamageEnd(void) {
-    PartyMember* self;
+    PartyMember* work;
 
     Battle_IsPartyMemberBlocked();
-    self = SELF(PartyMember);
-    if ((self->header.step != 3) && (HAS_STATUS(*g_Game.current, STATUS_KO))) {
+    work = SELF(PartyMember);
+    if ((work->header.step != 3) && (HAS_STATUS(*g_Game.current, STATUS_KO))) {
         /* FAKE: half pointer; the direct global scores 97.37%. */
         u16* half;
         half = &g_Battle.flags;
@@ -663,7 +663,7 @@ MATCH void Battle_PartyRunRecoil(void) {
 
 MATCH void Battle_PartyRecoilStart(void) {
     PartyMember* enemy_work;
-    PartyMember* self;
+    PartyMember* member;
 
     enemy_work = g_Game.current;
     if (HAS_STATUS(*enemy_work, STATUS_KO)) {
@@ -671,11 +671,11 @@ MATCH void Battle_PartyRecoilStart(void) {
         SELF(PartyMember)->timer    = 0;
         return;
     }
-    self                                = SELF(PartyMember);
+    member                              = SELF(PartyMember);
     *(u16*)(((u32)enemy_work + 0x11Cu)) = 0;
-    self->work[0]                       = 0;
-    self->work[1]                       = -0x2000;
-    Effect_RotatePosition(self);
+    member->work[0]                     = 0;
+    member->work[1]                     = -0x2000;
+    Effect_RotatePosition(member);
     SELF(PartyMember)->timer = 4;
     Battle_IsPartyMemberBlocked();
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 5));
@@ -692,15 +692,15 @@ MATCH void Battle_PartyRecoilSlide(void) {
  */
 MATCH void Battle_PartyRecoilApply(void) {
     u32          slot;
-    PartyMember* self;
+    PartyMember* member;
     PartyMember* increment_work;
     PartyMember* battle;
 
-    self = SELF(PartyMember);
-    if (self->timer == 0) {
+    member = SELF(PartyMember);
+    if (member->timer == 0) {
         battle = g_Game.current;
         if (battle->u.turn.target_flags & BATTLE_HIT_HP_LANDED) {
-            Battle_QueueAction(battle->u.turn.hp_change, self->slot);
+            Battle_QueueAction(battle->u.turn.hp_change, member->slot);
         } else {
             slot                               = Battle_AllocEffect(0U, 1U) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -723,26 +723,26 @@ MATCH void Battle_PartyRecoilApply(void) {
 
         /* FAKE: volatile byte view keeps the reload separate from the branch
          * test load. */
-        countdown         = FAKE_VOLATILE(u8, self->timer);
-        position_x        = self->pos.x.fixed;
-        delta_x           = self->work[0];
-        position_y        = self->pos.y.fixed;
-        delta_y           = self->work[1];
-        countdown         = countdown - 1;
-        position_x        = position_x - delta_x;
-        position_y        = position_y - delta_y;
-        self->pos.x.fixed = position_x;
-        self->pos.y.fixed = position_y;
-        self->timer       = countdown;
+        countdown           = FAKE_VOLATILE(u8, member->timer);
+        position_x          = member->pos.x.fixed;
+        delta_x             = member->work[0];
+        position_y          = member->pos.y.fixed;
+        delta_y             = member->work[1];
+        countdown           = countdown - 1;
+        position_x          = position_x - delta_x;
+        position_y          = position_y - delta_y;
+        member->pos.x.fixed = position_x;
+        member->pos.y.fixed = position_y;
+        member->timer       = countdown;
     }
     Battle_IsPartyMemberBlocked();
 }
 
 MATCH void Battle_PartyRecoilWaitAnim(void) {
-    volatile PartyMember* self = SELF(PartyMember);
+    volatile PartyMember* work = SELF(PartyMember);
     volatile PartyMember* battle_work;
 
-    self->sub.step += 1;
+    work->sub.step += 1;
     battle_work = g_Game.current;
     if (!HAS_STATUS(*battle_work, STATUS_PARALYZED)) {
         func_801DEFE4();
@@ -981,7 +981,7 @@ MATCH void Battle_PartyKnockoutBreakGear(void) {
     u32          cue;
     u8           count;
     PartyMember* owner;
-    PartyMember* self;
+    PartyMember* work;
 
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
@@ -1004,9 +1004,9 @@ MATCH void Battle_PartyKnockoutBreakGear(void) {
         owner                              = SELF(PartyMember);
         g_BattleEffects[slot].detail.label = 2;
         g_BattleEffects[slot].palette      = 6;
-        self                               = SELF(PartyMember);
+        work                               = SELF(PartyMember);
         g_BattleEffects[slot].target.party = owner;
-        Script_Select((self->facing + 4) & BYTE_MASK);
+        Script_Select((work->facing + 4) & BYTE_MASK);
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 6));
         if (g_Battle.outcome.event_flags == 0) {
             Battle_OpenPanel();
@@ -1190,11 +1190,11 @@ MATCH void Battle_PartyStartCast(void) {
  */
 /* func_801E1888 */
 MATCH void Battle_PartyPlayCastSE(void) {
-    PartyMember* self;
+    PartyMember* work;
     u8           count;
 
-    self  = SELF(PartyMember);
-    count = self->arg.count;
+    work  = SELF(PartyMember);
+    count = work->arg.count;
     if (count == 0) {
         Battle_PlayEffectSE(5);
         if ((g_Game.current->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM) && ((g_Battle.dragon_form & BYTE_MASK) != 4) && ((u32)((short)g_Battle.dragon_form - 7) >= 2)) {
@@ -1227,11 +1227,11 @@ MATCH void Battle_PartyRunAction(void) {
  */
 /* func_801E19DC */
 MATCH void Battle_PartyWaitAnimNextStep(void) {
-    PartyMember* self;
+    PartyMember* work;
 
     Battle_IsPartyMemberBlocked();
-    self = SELF(PartyMember);
-    self->header.step += 1;
+    work = SELF(PartyMember);
+    work->header.step += 1;
 }
 
 /* func_801E1A14 */
@@ -1290,15 +1290,15 @@ MATCH void Battle_PartyRunMode10(void) {
 
 MATCH void func_801E1BA8(void) {
     BattleEffect* slot;
-    PartyMember*  self;
+    PartyMember*  work;
     PartyMember*  current;
 
     slot              = &g_BattleEffects[Battle_AllocEffect(0, 5) & BYTE_MASK];
-    self              = SELF(PartyMember);
+    work              = SELF(PartyMember);
     current           = g_Game.current;
-    slot->screen_x    = self->screen_x.value - (s8)s_LoaderRecordBytes[current->chr.character_id * 2];
-    slot->screen_y    = self->screen_y.value - (s8) * (&D_80181D99 + current->chr.character_id * 2);
-    self->header.step = self->header.step + 1;
+    slot->screen_x    = work->screen_x.value - (s8)s_LoaderRecordBytes[current->chr.character_id * 2];
+    slot->screen_y    = work->screen_y.value - (s8) * (&D_80181D99 + current->chr.character_id * 2);
+    work->header.step = work->header.step + 1;
 }
 
 /* func_801E1C58 */
@@ -1371,7 +1371,7 @@ MATCH void Battle_PartyStartFormEffect(void) {
     Cpy16*                src;
     Cpy16*                dest;
     Cpy16*                end;
-    volatile PartyMember* self;
+    volatile PartyMember* work;
 
     effect_slot = Battle_AllocEffect(0, 15);
     dest        = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
@@ -1395,20 +1395,20 @@ MATCH void Battle_PartyStartFormEffect(void) {
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_HIDDEN;
     SELF(PartyMember)->arg.count      = 0x10;
     SELF(PartyMember)->timer          = 16;
-    self                              = SELF(PartyMember);
-    ((PartyMember*)self)->header.step = (((PartyMember*)self)->header.step + 1);
+    work                              = SELF(PartyMember);
+    ((PartyMember*)work)->header.step = (((PartyMember*)work)->header.step + 1);
 }
 
 /* func_801E2024 */
 MATCH void Battle_PartyPlayStrikeSE(void) {
-    PartyMember* self;
+    PartyMember* work;
     u16*         gate;
     u8           count;
     u8           chance;
 
-    self            = SELF(PartyMember);
-    count           = self->arg.count - 1;
-    self->arg.count = count;
+    work            = SELF(PartyMember);
+    count           = work->arg.count - 1;
+    work->arg.count = count;
     if (count == 0) {
         if ((Battle_RollDeathTouch() & BYTE_MASK) == 0) {
             chance = g_Game.current->chr.stats.critical_chance;
@@ -1428,12 +1428,12 @@ MATCH void Battle_PartyPlayStrikeSE(void) {
 }
 
 MATCH void Battle_PartyEndFormEffect(void) {
-    volatile PartyMember* self;
+    volatile PartyMember* work;
     volatile u16*         gate;
     u16                   half;
 
-    self = SELF(PartyMember);
-    if ((self->header.flags & ACTOR_FLAG_HIDDEN) == 0u) {
+    work = SELF(PartyMember);
+    if ((work->header.flags & ACTOR_FLAG_HIDDEN) == 0u) {
         gate        = &g_Battle.flags;
         half        = (*gate | BATTLE_STATE_EFFECT_PLAYING);
         *(u16*)gate = half;

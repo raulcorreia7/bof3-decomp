@@ -20,17 +20,17 @@ MATCH static void func_801F305C(void) {
 
 /* func_801F3194 */
 MATCH static void Area_WidenActor(void) {
-    Actor* scratch;
+    Actor* work;
     Actor* scratch2;
     u8     timer;
 
     Actor_SetScreenOrigin();
 
-    scratch        = SELF(Actor);
-    timer          = scratch->timer;
-    scratch->timer = timer - 1;
-    scratch2       = SELF(Actor);
-    scratch->scale.x += 0x2000;
+    work        = SELF(Actor);
+    timer       = work->timer;
+    work->timer = timer - 1;
+    scratch2    = SELF(Actor);
+    work->scale.x += 0x2000;
 
     if (scratch2->timer == 0) {
         scratch2->unk_48         = 0;
@@ -43,18 +43,18 @@ MATCH static void Area_WidenActor(void) {
 /* Requests an area restart when the entry changes. */
 /* func_801F3210 */
 MATCH static s32 Area_RequestRestartOnEntryChange(void) {
-    Actor* scratch;
+    Actor* work;
     u8     step;
 
     Actor_SetScreenOrigin();
     if (g_GameEntryState != GAME_MODE_AREA_LOAD) {
-        scratch = SELF(Actor);
-        step    = scratch->param.unk_0B;
-        if (step == scratch->option_flags && g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) {
+        work = SELF(Actor);
+        step = work->param.unk_0B;
+        if (step == work->option_flags && g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) {
             if (step != 1) {
                 goto tail;
             }
-            if (scratch->unk_18 == g_GameEntryAreaId) {
+            if (work->unk_18 == g_GameEntryAreaId) {
                 goto tail;
             }
         }
@@ -100,19 +100,19 @@ MATCH static void Area_RunStep(void) {
 
 /* func_801F3578 */
 MATCH static void Area_SlideHUDBannerLeft(void) {
-    Actor* scratch;
+    Actor* work;
     u8     mode;
 
-    scratch = SELF(Actor);
-    scratch->screen_x -= 0x10;
-    if ((s16)scratch->screen_x < -0x2F) {
-        scratch->header.step = 0;
+    work = SELF(Actor);
+    work->screen_x -= 0x10;
+    if ((s16)work->screen_x < -0x2F) {
+        work->header.step = 0;
     }
 
     if (D_801454F2 != 2) {
-        mode                 = 1;
-        scratch              = SELF(Actor);
-        scratch->header.step = mode;
+        mode              = 1;
+        work              = SELF(Actor);
+        work->header.step = mode;
     }
 
     Area_DrawHUD(16, SELF(Actor)->screen_x);
@@ -128,12 +128,12 @@ MATCH static void Area_RunSubStep(void) {
 
 /* func_801F36C0 */
 MATCH static void Area_RaiseHUDBanner(void) {
-    Actor* scratch;
+    Actor* actor;
 
-    scratch = SELF(Actor);
-    scratch->screen_y -= 0xA;
-    if (scratch->screen_y < 0xC9) {
-        scratch->work[0]++;
+    actor = SELF(Actor);
+    actor->screen_y -= 0xA;
+    if (actor->screen_y < 0xC9) {
+        actor->work[0]++;
     }
 
     if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
@@ -155,14 +155,14 @@ done:
 
 /* func_801F3898 */
 MATCH static void Area_StepHUDBannerDown(void) {
-    Actor* scratch;
+    Actor* actor;
     /* FAKE: value pinned to v0. */
     s32    armed;
 
-    scratch = SELF(Actor);
-    scratch->screen_y += 0xA;
-    if (scratch->screen_y >= 0xF0) {
-        scratch->work[0] = 0;
+    actor = SELF(Actor);
+    actor->screen_y += 0xA;
+    if (actor->screen_y >= 0xF0) {
+        actor->work[0] = 0;
     }
     if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
         armed                = 1;

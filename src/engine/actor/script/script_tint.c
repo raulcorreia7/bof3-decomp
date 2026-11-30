@@ -11,7 +11,7 @@ MATCH void Script_TintLightenDispatch(void) {
 MATCH void Script_TintLightenStart(void) {
     Actor* flags_set;
     Actor* tint;
-    Actor* work;
+    Actor* actor;
 
     g_CurrentActor->unk_93 = GFX_PaletteAllocFade(SELF(Actor), 0U, 0U, 0U, 1);
     flags_set              = SELF(Actor);
@@ -21,9 +21,9 @@ MATCH void Script_TintLightenStart(void) {
     tint->tint.steps.delta.g      = -0x40;
     tint->tint.steps.delta.r      = -0x40;
     SELF(Actor)->tint.steps.flags = 1;
-    work                          = SELF(Actor);
+    actor                         = SELF(Actor);
     g_CurrentActor->unk_7E        = (g_CurrentActor->unk_7E - 1);
-    work->work[1]                 = 1;
+    actor->work[1]                = 1;
 }
 
 /* func_801ACAC0 */

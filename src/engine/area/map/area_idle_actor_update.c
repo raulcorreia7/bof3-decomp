@@ -320,7 +320,7 @@ MATCH void func_801BD38C(void) {
 }
 
 MATCH void func_801BD394(void) {
-    Actor* work;
+    Actor* actor;
     Actor* slot;
     s32    x;
     s32    y;
@@ -337,8 +337,8 @@ MATCH void func_801BD394(void) {
     if (g_GameStateIndex != GAME_REQUEST_IDLE) {
         flag = 1;
     }
-    work  = SELF(Actor);
-    slot  = (Actor*)((u8*)g_Game.members + work->work[3] * BATTLE_PARTY_STRIDE);
+    actor = SELF(Actor);
+    slot  = (Actor*)((u8*)g_Game.members + actor->work[3] * BATTLE_PARTY_STRIDE);
     count = slot->timer;
     x     = slot->pos.x.fixed + slot->vel.x * count;
     y     = slot->pos.y.fixed + slot->vel.y * count;
@@ -346,12 +346,12 @@ MATCH void func_801BD394(void) {
     if (slot->voice_flags.scene_flag != 0) {
         range = TO_COORD(2);
     }
-    dx = work->pos.x.fixed - x;
+    dx = actor->pos.x.fixed - x;
     dx = ABS(dx);
     if (dx > range) {
         flag = 1;
     } else {
-        dy = work->pos.y.fixed - y;
+        dy = actor->pos.y.fixed - y;
         dy = ABS(dy);
         if (dy > range) {
             flag = 1;

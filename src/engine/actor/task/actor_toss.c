@@ -17,7 +17,7 @@ typedef struct GameRouteRequest {
 /* func_8019ADE8 */
 /* Puts the actor on the position of its source actor, faces it like the leader, starts its route move and launches it. */
 MATCH void Actor_TossStart(void) {
-    Actor*           work;
+    Actor*           actor;
     Actor*           work2;
     s32              z;
     GameRouteRequest request;
@@ -28,13 +28,13 @@ MATCH void Actor_TossStart(void) {
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     Script_Select(8);
-    work                    = SELF(Actor);
-    work->pos.x.fixed       = g_Actors[work->work[3]].pos.x.fixed;
-    work->pos.y.fixed       = g_Actors[work->work[3]].pos.y.fixed;
-    z                       = g_Actors[work->work[3]].pos.z.fixed;
-    work->tint.bytes.flags  = 0;
+    actor                   = SELF(Actor);
+    actor->pos.x.fixed      = g_Actors[actor->work[3]].pos.x.fixed;
+    actor->pos.y.fixed      = g_Actors[actor->work[3]].pos.y.fixed;
+    z                       = g_Actors[actor->work[3]].pos.z.fixed;
+    actor->tint.bytes.flags = 0;
     work2                   = SELF(Actor);
-    work->pos.z.fixed       = z;
+    actor->pos.z.fixed      = z;
     work2->tint.bytes.rgb.b = 0;
     work2->tint.bytes.rgb.g = 0;
     work2->tint.bytes.rgb.r = 0;
@@ -100,7 +100,7 @@ MATCH void Actor_AnimOnceRun(void) {
 
 /* func_8019B150 */
 MATCH void Actor_AnimOnceStart(void) {
-    Actor* work;
+    Actor* actor;
     s32    flag;
 
     flag = 1;
@@ -110,8 +110,8 @@ MATCH void Actor_AnimOnceStart(void) {
 
     SELF(Actor)->active_flags = 0;
 
-    work         = SELF(Actor);
-    work->mirror = (work->work[3] >> 7);
+    actor         = SELF(Actor);
+    actor->mirror = (actor->work[3] >> 7);
 
     Script_Select((SELF(Actor)->work[3] & 0x7F));
     SELF(Actor)->header.mode = flag;

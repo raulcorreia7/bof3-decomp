@@ -173,7 +173,7 @@ MATCH void Party_SetFieldFlagsByStatus(void) {
 
 MATCH void func_801C329C(void) {
     s32           index;
-    Actor*        work;
+    Actor*        actor;
     s32           found;
     u8            total;
     u8            id;
@@ -238,9 +238,9 @@ MATCH void func_801C329C(void) {
                 g_SpawnedActors[slot].unk_27           = 0;
                 g_SpawnedActors[slot].unk_06           = 1;
                 record                                 = g_SpawnedActors;
-                work                                   = SELF(Actor);
+                actor                                  = SELF(Actor);
                 COORD_INT(record[slot].pos.y)          = value30;
-                g_SpawnedActors[slot].link             = work->work[2];
+                g_SpawnedActors[slot].link             = actor->work[2];
             }
         }
     }

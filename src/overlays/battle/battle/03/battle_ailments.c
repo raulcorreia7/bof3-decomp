@@ -53,7 +53,7 @@ MATCH void Battle_WaitAilment(void) {
 
 /* func_801E6E54 */
 MATCH void Battle_StartAilmentActor(void) {
-    PartyMember* self;
+    PartyMember* member;
     /* FAKE: Pin the fresh work pointer to a0. */
     FAKE_REG(PartyMember*, next, "a0");
     s32 index;
@@ -70,21 +70,21 @@ MATCH void Battle_StartAilmentActor(void) {
         SELF(PartyMember)->unk_24     = 0x80;
         SELF(PartyMember)->unk_27     = 0xFF;
         SELF(PartyMember)->unk_28     = 0;
-        self                          = SELF(PartyMember);
-        self->unk_2B                  = 0;
+        member                        = SELF(PartyMember);
+        member->unk_2B                = 0;
         next                          = SELF(PartyMember);
-        self->unk_2C.value            = 1;
+        member->unk_2C.value          = 1;
         next->unk_48                  = 0;
-        self                          = SELF(PartyMember);
-        self->scale.y                 = 0x10000;
-        self->scale.x                 = 0x10000;
-        self->work[3]                 = 0x666;
-        self->work[0]                 = 0;
-        self->timer                   = 60;
+        member                        = SELF(PartyMember);
+        member->scale.y               = 0x10000;
+        member->scale.x               = 0x10000;
+        member->work[3]               = 0x666;
+        member->work[0]               = 0;
+        member->timer                 = 60;
         Battle_PlaceAilmentActor();
         Script_Select(s_BattleBattlerStepIds[index]);
-        self              = SELF(PartyMember);
-        self->header.mode = (self->header.mode) + 2;
+        member              = SELF(PartyMember);
+        member->header.mode = (member->header.mode) + 2;
     }
 }
 
@@ -172,34 +172,34 @@ MATCH void Battle_UpdateBattlerGhost(void) {
 
 /* func_801E72F4 */
 MATCH static void Battle_CopyBattlerGhost(void) {
-    PartyMember* self;
+    PartyMember* work;
 
     SELF(PartyMember)->header.flags = (g_BattleEffectBattler->header.flags | ACTOR_FLAG_SEMI_TRANSPARENT);
     SELF(PartyMember)->unk_48       = g_BattleEffectBattler->unk_48;
 
-    self          = SELF(PartyMember);
-    self->scale.x = g_BattleEffectBattler->scale.x;
-    self->scale.y = g_BattleEffectBattler->scale.y;
-    self->unk_58  = g_BattleEffectBattler->unk_58;
-    self->unk_5A  = BATTLE_ACTIVE_WORK->unk_5A;
-    self->unk_4B  = g_BattleEffectBattler->unk_4B;
+    work          = SELF(PartyMember);
+    work->scale.x = g_BattleEffectBattler->scale.x;
+    work->scale.y = g_BattleEffectBattler->scale.y;
+    work->unk_58  = g_BattleEffectBattler->unk_58;
+    work->unk_5A  = BATTLE_ACTIVE_WORK->unk_5A;
+    work->unk_4B  = g_BattleEffectBattler->unk_4B;
 
     SELF(PartyMember)->unk_4A = g_BattleEffectBattler->unk_4A;
     SELF(PartyMember)->unk_49 = g_BattleEffectBattler->unk_49;
 
-    self         = SELF(PartyMember);
-    self->unk_4C = BATTLE_ACTIVE_WORK->unk_4C;
-    self->unk_50 = BATTLE_ACTIVE_WORK->unk_50;
-    self->unk_54 = BATTLE_ACTIVE_WORK->unk_54;
-    self->unk_27 = g_BattleEffectBattler->unk_27;
+    work         = SELF(PartyMember);
+    work->unk_4C = BATTLE_ACTIVE_WORK->unk_4C;
+    work->unk_50 = BATTLE_ACTIVE_WORK->unk_50;
+    work->unk_54 = BATTLE_ACTIVE_WORK->unk_54;
+    work->unk_27 = g_BattleEffectBattler->unk_27;
 
     SELF(PartyMember)->unk_28 = g_BattleEffectBattler->unk_28;
     SELF(PartyMember)->unk_2A = g_BattleEffectBattler->unk_2A;
 
-    self              = SELF(PartyMember);
-    self->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    self->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    self->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    work              = SELF(PartyMember);
+    work->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    work->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    work->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
 
     Area_AddGridActor();
     if (!ACTOR_IN_USE(*g_BattleEffectBattler)) {

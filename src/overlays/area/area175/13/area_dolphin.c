@@ -272,12 +272,12 @@ MATCH static void func_801F4248(void) {
 }
 
 MATCH static void func_801F426C(void) {
-    Actor* scratch;
+    Actor* work;
     Actor* check;
 
-    scratch = SELF(Actor);
-    scratch->unk_0A--;
-    if (scratch->unk_0A != 0) {
+    work = SELF(Actor);
+    work->unk_0A--;
+    if (work->unk_0A != 0) {
         check = SELF(Actor);
         check->pos.x.fixed += D_801F5378[check->unk_0A & 0xF] << 11;
         check->pos.y.fixed -= D_801F5378[check->unk_0A & 0xF] << 11;

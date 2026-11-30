@@ -216,29 +216,29 @@ INCLUDE_ASM(func_801A3080);
 /* func_801A3410 */
 /* Mode 7: copies the position of another actor plus an offset row, then runs the route. */
 MATCH void Actor_RunAttach(void* work_index) {
-    Actor* work;
+    Actor* actor;
     Actor* tail;
     s32    delta[3];
     u8     index;
 
     index = Script_FindSlot(LOBU(SELF(Actor)->unk_18));
-    work  = SELF(Actor);
-    if (work->timer == 0) {
-        work->active_flags |= 0x20;
-        work              = SELF(Actor);
-        work->pos.x.fixed = g_Actors[index].pos.x.fixed;
-        work->pos.y.fixed = g_Actors[index].pos.y.fixed;
-        work->pos.z.fixed = g_Actors[index].pos.z.fixed;
-        if (work->work[3] != 0xA) {
-            work->angle.x = g_Actors[index].angle.x;
-            work->angle.y = g_Actors[index].angle.y;
-            work->angle.z = g_Actors[index].angle.z;
+    actor = SELF(Actor);
+    if (actor->timer == 0) {
+        actor->active_flags |= 0x20;
+        actor              = SELF(Actor);
+        actor->pos.x.fixed = g_Actors[index].pos.x.fixed;
+        actor->pos.y.fixed = g_Actors[index].pos.y.fixed;
+        actor->pos.z.fixed = g_Actors[index].pos.z.fixed;
+        if (actor->work[3] != 0xA) {
+            actor->angle.x = g_Actors[index].angle.x;
+            actor->angle.y = g_Actors[index].angle.y;
+            actor->angle.z = g_Actors[index].angle.z;
         }
         func_801AC1DC(delta, LOBU(SELF(Actor)->unk_1C));
-        work = SELF(Actor);
-        work->pos.x.fixed += delta[0];
-        work->pos.y.fixed += delta[1];
-        COORD_INT(work->pos.z) += delta[2];
+        actor = SELF(Actor);
+        actor->pos.x.fixed += delta[0];
+        actor->pos.y.fixed += delta[1];
+        COORD_INT(actor->pos.z) += delta[2];
     }
     Actor_RunRoute(work_index);
     tail = SELF(Actor);

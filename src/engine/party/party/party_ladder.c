@@ -18,11 +18,11 @@ MATCH void Party_LadderUpRun(void) {
 /* func_801B7950 */
 /* Grabs the ladder and starts the climb. */
 MATCH void Party_LadderUpGrab(void) {
-    Actor* work;
+    Actor* actor;
 
     Area_ClimbStartGrab();
-    work = SELF(Actor);
-    work->work[1]++;
+    actor = SELF(Actor);
+    actor->work[1]++;
 }
 
 /* func_801B7988 */

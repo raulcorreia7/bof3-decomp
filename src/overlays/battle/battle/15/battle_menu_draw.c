@@ -21,13 +21,13 @@ MATCH u8 func_800B0058(void) {
 }
 
 MATCH void func_800B0118(void) {
-    BattleRange* self;
+    BattleRange* work;
     u8           table_index;
 
-    self         = SELF(BattleRange);
+    work         = SELF(BattleRange);
     table_index  = D_800B6D00[g_Battle.dragon_form];
-    self->unk_0C = D_800B6C90[table_index].values[self->unk_08 & 0x3][0];
-    self->unk_10 = D_800B6C90[table_index].values[self->unk_08 & 0x3][1];
+    work->unk_0C = D_800B6C90[table_index].values[work->unk_08 & 0x3][0];
+    work->unk_10 = D_800B6C90[table_index].values[work->unk_08 & 0x3][1];
 }
 
 /* func_800B0180 */
