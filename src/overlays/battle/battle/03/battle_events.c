@@ -64,7 +64,8 @@ MATCH void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group
     *(u32*)((g_BattleEventSlotBytes + offset + 4u)) = payload;
 }
 
-MATCH void func_801DE690(void) {
+/* func_801DE690 */
+MATCH void Battle_DoNothing_801DE690(void) {
 }
 
 MATCH void func_801DE698(void) {
@@ -116,7 +117,8 @@ MATCH void func_801DE754(void) {
     }
 }
 
-MATCH void func_801DE7FC(void) {
+/* func_801DE7FC */
+MATCH void Battle_DoNothing_801DE7FC(void) {
 }
 
 /* func_801DE804 */
@@ -164,7 +166,8 @@ MATCH void Battle_AddMessage(s8 index, s8 record_type, u8* text) {
     D_801EC328                      = (i + 1u) & 0xFu;
 }
 
-MATCH u8 func_801DE92C(void) {
+/* func_801DE92C */
+MATCH u8 Battle_HasPendingMessages(void) {
     s16 target_offset;
     s16 index_offset;
     u8  index;

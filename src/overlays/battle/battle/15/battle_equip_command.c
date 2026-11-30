@@ -317,7 +317,8 @@ MATCH void Battle_RouteEquipItem(void) {
     g_Battle.ui_mode = 3;
 }
 
-MATCH void func_80099F90(void) {
+/* func_80099F90 */
+MATCH void Battle_RunEquipItemMode(void) {
     D_800B448C[g_Battle.ui_mode]();
 }
 

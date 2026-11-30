@@ -63,7 +63,8 @@ MATCH void func_801DDB7C(void) {
  * D_801EAFFC holds short-counter thresholds; D_801EAFF4 maps a retry-state
  * byte to the retry percentage used for the long-shot reroll below. */
 
-MATCH u8 func_801DDCB4(u32 battler_index) {
+/* func_801DDCB4 */
+MATCH u8 Battle_RollStatusRecovery(u32 battler_index) {
     u32 id;
     u32 id2;
     u8  counter;

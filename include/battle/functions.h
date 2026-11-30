@@ -64,10 +64,10 @@ u8          Battle_SlotIsBlocked(u32 slot);
 /* func_800AFD9C */
 void        Battle_CenterCamera(void);
 u8          func_800AFF98(void);
-void        func_800B2218(void);
-void        func_800B22AC(void);
+void        Battle_PanelSlideOutOption(void);
+void        Battle_PanelSlideOutOption_800B22AC(void);
 u8          Battle_PickRandomTarget(u8 excluded_slot);
-void        func_800B23B8(void);
+void        Battle_PanelSlideOutMenu(void);
 /* func_800B23F8 */
 void        Menu_SetPosX_800B23F8(void);
 extern void func_801D8270(s32 x, s32 y);
@@ -104,19 +104,19 @@ void        func_801DDFEC(u32 battler_index);
 s16         Battle_ScaleStat(s32 stat, s32 percent);
 void        Battle_SetSlotPending(u32 slot);
 void        func_801DE560(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
-void        func_801E35D8(void);
+void        Battle_EnemyRequestStance(void);
 void        func_801E3638(void);
-void        func_801E3980(void);
-void        func_801E3A00(void);
-void        func_801E3B68(void);
-void        func_801E3BAC(void);
-void        func_801E3BD0(void);
-void        func_801E4490(void);
-void        func_801E4AE8(void);
-void        func_801E4D8C(void);
-void        func_801E4F64(void);
+void        Battle_EnemyModeStartAction(void);
+void        Battle_EnemyRunMode5(void);
+void        Battle_EnemyRunMode6(void);
+void        Battle_EnemyEnterStep1(void);
+void        Battle_EnemyRunMode6Step1(void);
+void        Battle_EnemyRunMode6Step3(void);
+void        Battle_EnemyRunMode7(void);
+void        Battle_EnemyRunMode8(void);
+void        Battle_EnemyRunEscapeStep(void);
 void        func_801E5288(void);
-void        func_801E52E8(void);
+void        Battle_EnemyDoNothing(void);
 /* func_801E52F0 */
 void        Battle_PlayEnemySE(u16 se_id);
 /* func_801E590C */

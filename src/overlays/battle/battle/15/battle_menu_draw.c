@@ -596,7 +596,8 @@ MATCH void func_800B2088(void) {
     D_800B6E08[g_UIPanelCurrent->mode]();
 }
 
-MATCH void func_800B20CC(void) {
+/* func_800B20CC */
+MATCH void Battle_DoNothing_800B20CC(void) {
 }
 
 /* func_800B20D4 */
@@ -610,7 +611,8 @@ MATCH void Battle_DrawInventoryPanel(void) {
     Menu_DrawInventoryWindow(g_UIPanelCurrent);
 }
 
-MATCH void func_800B2158(void) {
+/* func_800B2158 */
+MATCH void Battle_PanelSlideLeft(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -643,7 +645,8 @@ MATCH void func_800B21D8(void) {
     }
 }
 
-MATCH void func_800B2218(void) {
+/* func_800B2218 */
+MATCH void Battle_PanelSlideOutOption(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
 }
 
@@ -652,7 +655,8 @@ MATCH void func_800B2258(void) {
     func_800B2C90(g_UIPanelCurrent);
 }
 
-MATCH void func_800B22AC(void) {
+/* func_800B22AC */
+MATCH void Battle_PanelSlideOutOption_800B22AC(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
 }
 
@@ -678,7 +682,8 @@ MATCH void func_800B232C(void) {
                                   BATTLE_PANEL_TASK->cursor, g_UIPanelCurrent);
 }
 
-MATCH void func_800B23B8(void) {
+/* func_800B23B8 */
+MATCH void Battle_PanelSlideOutMenu(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_FLOOR_X);
 }
 
@@ -717,7 +722,8 @@ MATCH void func_800B24CC(void) {
     }
 }
 
-MATCH void func_800B250C(void) {
+/* func_800B250C */
+MATCH void Battle_PanelSlideOutOption_800B250C(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
 }
 

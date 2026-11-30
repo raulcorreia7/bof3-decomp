@@ -172,7 +172,8 @@ MATCH void Battle_HoldScreenFade(void) {
     Battle_DrawFadeTile(0, 0, 11);
 }
 
-MATCH void func_801E6AA0(void) {
+/* func_801E6AA0 */
+MATCH void Battle_DispatchScreenEffectMode(void) {
     StepRoutines3 handlers;
 
     handlers = D_801D0F38;

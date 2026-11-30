@@ -10,7 +10,7 @@ MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
     if (g_Battle.party_count != 0u) {
         do {
             index = i & BYTE_MASK;
-            if (func_801DD704(index) != 0u) {
+            if (Battle_IsExpRecipient(index) != 0u) {
                 if ((g_Characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp + exp_gain) <= 0x98967Eu) {
                     g_Characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp += exp_gain;
                 } else {
@@ -26,7 +26,8 @@ MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
 /* refreshes one local record's activation and reports whether its
  * `0x400` flag is clear.
  */
-MATCH u8 func_801DD704(u8 battler_index) {
+/* func_801DD704 */
+MATCH u8 Battle_IsExpRecipient(u8 battler_index) {
     u32 flags;
 
     if (Battle_SlotIsBlocked(battler_index) == 0u) {
@@ -36,7 +37,8 @@ MATCH u8 func_801DD704(u8 battler_index) {
     return 0u;
 }
 
-MATCH u8* func_801DD760(u8 battler_index) {
+/* func_801DD760 */
+MATCH u8* Battle_GetBattlerRecord(u8 battler_index) {
     if (BATTLER_IS_PLAYER(battler_index)) {
         return (u8*)&g_Game.members[battler_index];
     }
@@ -135,7 +137,8 @@ MATCH void Battle_SaveMemberStats(u32 battler_index) {
 /* Enemy action values, one u16 per 0x118-byte enemy row. */
 /* Enemy base halfwords, one u16 per 0x118-byte enemy row. */
 
-MATCH void func_801DD978(void) {
+/* func_801DD978 */
+MATCH void Battle_GetMaxEnemyLevel(void) {
     u8  max;
     u8  slot;
     u8  result;

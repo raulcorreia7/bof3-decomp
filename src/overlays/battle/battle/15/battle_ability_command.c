@@ -9,11 +9,13 @@ MATCH void Battle_RunAbilityCommand(void) {
     D_800B43D4[g_Battle.ui_step]();
 }
 
-MATCH void func_80096F3C(void) {
+/* func_80096F3C */
+MATCH void Battle_RunAbilityCommandMode(void) {
     D_800B43D4[g_Battle.ui_mode + 6u]();
 }
 
-MATCH void func_80096F78(void) {
+/* func_80096F78 */
+MATCH void Battle_AddMessageAndStep(void) {
     u8* temp;
 
     BATTLE_ADD_MESSAGE_AND_STEP();
@@ -238,7 +240,8 @@ MATCH void Battle_RouteAbilityTarget(void) {
     g_Battle.ui_mode = 3u;
 }
 
-MATCH void func_8009773C(void) {
+/* func_8009773C */
+MATCH void Battle_RunAbilityCommandSubstate(void) {
     u8* substate_base;
     u32 substate;
 
@@ -377,7 +380,8 @@ MATCH void Battle_SetPhaseStep(void) {
     g_Battle.ui_mode        = 1u;
 }
 
-MATCH void func_80097D1C(void) {
+/* func_80097D1C */
+MATCH void Battle_RunExamineCommandMode(void) {
     g_BattleExamineStepRoutines[g_Battle.ui_mode - 4]();
 }
 

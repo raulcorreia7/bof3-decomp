@@ -157,7 +157,7 @@ MATCH void Battle_RebuildFormBattler(void) {
             cells    = (u8*)&g_Game.members[SELF(PartyMember)->slot].status;
             cells[i] = 0;
         }
-        func_801E0B64();
+        Battle_RebuildPartyStats();
     }
     Battle_RescaleStats(SELF(PartyMember)->slot);
     g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.hp = g_Game.members[SELF(PartyMember)->slot].chr.hp;
@@ -242,7 +242,7 @@ MATCH void Battle_StartFormRestore(void) {
             cells    = (u8*)&g_Game.members[SELF(PartyMember)->slot].status;
             cells[i] = 0;
         }
-        func_801E0B64();
+        Battle_RebuildPartyStats();
     }
     Battle_RescaleStats(SELF(PartyMember)->slot);
     g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.hp = g_Game.members[SELF(PartyMember)->slot].chr.hp;
