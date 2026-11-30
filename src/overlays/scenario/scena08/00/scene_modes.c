@@ -447,7 +447,7 @@ MATCH void func_801F8108(s32 x, s32 y) {
     width   = 64;
     height  = 128;
     rect.x  = x - 64;
-    frame_y = g_GfxBufferIndex * 240 - 64;
+    frame_y = g_GfxBufferIndex * SCREEN_HEIGHT - 64;
     rect.y  = y + frame_y;
     rect.w  = width;
     rect.h  = height;
@@ -455,7 +455,7 @@ MATCH void func_801F8108(s32 x, s32 y) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
 
     rect.x  = x;
-    frame_y = g_GfxBufferIndex * 240 - 64;
+    frame_y = g_GfxBufferIndex * SCREEN_HEIGHT - 64;
     rect.y  = y + frame_y;
     rect.w  = width;
     rect.h  = height;
@@ -772,9 +772,9 @@ MATCH void func_801F9688(void) {
 
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 960, 256) & HALF_MASK);
     inner.vx = 240;
-    inner.vy = 120;
+    inner.vy = SCREEN_HALF_HEIGHT;
     outer.vx = 400;
-    outer.vy = 120;
+    outer.vy = SCREEN_HALF_HEIGHT;
     angle    = 0;
     i        = 0;
     do {
@@ -783,10 +783,10 @@ MATCH void func_801F9688(void) {
         SetSemiTrans(prim, 1);
         setXY2(prim, inner.vx, inner.vy, outer.vx, outer.vy);
         angle += 0x100;
-        inner.vx = 160 + FIXED_MUL(rcos((u16)angle), 80);
-        inner.vy = 120 + FIXED_MUL(rsin((u16)angle), 60);
-        outer.vx = 160 + FIXED_MUL(rcos((u16)angle), 240);
-        outer.vy = 120 + FIXED_MUL(rsin((u16)angle), 180);
+        inner.vx = SCREEN_HALF_WIDTH + FIXED_MUL(rcos((u16)angle), 80);
+        inner.vy = SCREEN_HALF_HEIGHT + FIXED_MUL(rsin((u16)angle), 60);
+        outer.vx = SCREEN_HALF_WIDTH + FIXED_MUL(rcos((u16)angle), 240);
+        outer.vy = SCREEN_HALF_HEIGHT + FIXED_MUL(rsin((u16)angle), 180);
         prim->x2 = inner.vx;
         prim->y2 = inner.vy;
         prim->x3 = outer.vx;
@@ -993,7 +993,7 @@ MATCH void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer) {
     Camera_ProjectPoint(&pos->x.fixed, &screen);
     size.vx = size.vy = 0x50;
     Game_ProjectWorldPoint(pos, &size, &scale);
-    angle = RANDOM_MASK(0xFFF);
+    angle = RANDOM_MASK(ANGLE_MASK);
     depth = layer;
     for (i = -scale.vx; i <= scale.vx; i++) {
         root = SquareRoot0((scale.vx * scale.vx) - (i * i));

@@ -83,7 +83,7 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
         case ACTOR_SCRIPT_MOTION_WAIT_WALK_ROUTE: {
             Actor* work;
 
-            if ((func_801AC33C(*(table + state->cursor + 1), *(table + state->cursor + 2)) << 24) != 0) {
+            if ((Area_StepActorWalk(*(table + state->cursor + 1), *(table + state->cursor + 2)) << 24) != 0) {
                 state->cursor--;
                 return 0xFF;
             }
@@ -147,7 +147,7 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
 
             hi = (*(table + state->cursor + 1) << 16) | (*(table + state->cursor + 2) << 8);
             lo = (*(table + state->cursor + 3) << 16) | (*(table + state->cursor + 4) << 8);
-            func_801ABD68(hi, lo, *(table + state->cursor + 5), state);
+            Area_StartActorWalkTo(hi, lo, *(table + state->cursor + 5), state);
             value = *(table + state->cursor + 6);
             if (Actor_GetOwner() == 1)
                 state->steps = 1;
@@ -155,7 +155,7 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
             break;
         }
         case ACTOR_SCRIPT_MOTION_SET_ACTOR_MODE:
-            func_801AC768(state, *(table + state->cursor + 1), *(table + state->cursor + 2), *(table + state->cursor + 3), *(table + state->cursor + 4));
+            Area_SetActorMode(state, *(table + state->cursor + 1), *(table + state->cursor + 2), *(table + state->cursor + 3), *(table + state->cursor + 4));
         advance_one:
             state->cursor += 1;
             break;

@@ -571,9 +571,9 @@ MATCH void func_801F3BE4(SpinEffect* spin) {
     work->origin.y = scratch->pos.y.fixed;
     work->origin.z = scratch->pos.z.fixed;
 
-    rot[0] = RANDOM_MASK(0xFFF);
+    rot[0] = RANDOM_MASK(ANGLE_MASK);
     rot[1] = RANDOM_MASK(0x3FF);
-    rot[2] = RANDOM_MASK(0xFFF);
+    rot[2] = RANDOM_MASK(ANGLE_MASK);
 
     setVector(&work->vertex_a, rcos(16), rsin(16), 0);
     setVector(&work->vertex_b, rcos(-16), rsin(-16), 0);

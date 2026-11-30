@@ -9,7 +9,7 @@ typedef struct TalkMessageRow {
 MATCH u8 Script_OpsRunFlow(ScriptState* state, ScriptStream base, s32 seed) {
     s32       left;
     s32       sel;
-    s8        arg_size;
+    s8        operand_length;
     u8        group;
     AreaLoad* area;
 
@@ -135,10 +135,10 @@ MATCH u8 Script_OpsRunFlow(ScriptState* state, ScriptStream base, s32 seed) {
                     break;
             }
         } else if (group == ACTOR_SCRIPT_GROUP_VAR) {
-            arg_size = D_801821C0[base[state->cursor] & 3](base + state->cursor);
-            if (arg_size < 0)
+            operand_length = D_801821C0[base[state->cursor] & 3](base + state->cursor);
+            if (operand_length < 0)
                 break;
-            state->cursor += arg_size + 1;
+            state->cursor += operand_length + 1;
         } else {
             Script_OpsRunSound(state, base);
             state->cursor += 1;

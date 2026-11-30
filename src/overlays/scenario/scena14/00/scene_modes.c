@@ -261,7 +261,7 @@ MATCH void func_801F7BA0(void) {
             break;
         case 3:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, -0x200, 0x20, 0);
+                Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, -ANGLE_45, 0x20, 0);
                 g_ScenarioState.step = 4;
             } else {
                 UI_CursorDraw(0x98, 0x28, 0);
@@ -274,7 +274,7 @@ MATCH void func_801F7BA0(void) {
             break;
         case 5:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, 0x400, 0x20, 0);
+                Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, ANGLE_90, 0x20, 0);
                 g_ScenarioState.step = 6;
             } else {
                 UI_CursorDraw(0x98, 0x38, 0);

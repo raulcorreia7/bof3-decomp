@@ -87,7 +87,7 @@ MATCH s32 BMagic_CycloneFunnelWait(void) {
         battler                        = g_BattleEffectBattler;
         work                           = SELF(PartyMember);
         WorldPos_Copy(&work->pos, &battler->pos);
-        SELF(PartyMember)->unk_20 = (ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed) + 0x800) & ANGLE_MASK;
+        SELF(PartyMember)->unk_20 = (ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed) + ANGLE_180) & ANGLE_MASK;
         if (SELF(PartyMember)->param.unk_0B & 1) {
             SELF(PartyMember)->unk_18 = -(RANDOM_MASK(3) + 4);
         } else {
@@ -112,9 +112,9 @@ MATCH void BMagic_CycloneFunnelApproach(void) {
         battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
     }
     if (SELF(PartyMember)->param.unk_0B & 0x1) {
-        SELF(PartyMember)->unk_20 = (SELF(PartyMember)->unk_20 + 0x200) & ANGLE_MASK;
+        SELF(PartyMember)->unk_20 = (SELF(PartyMember)->unk_20 + ANGLE_45) & ANGLE_MASK;
     } else {
-        SELF(PartyMember)->unk_20 = (SELF(PartyMember)->unk_20 - 0x200) & ANGLE_MASK;
+        SELF(PartyMember)->unk_20 = (SELF(PartyMember)->unk_20 - ANGLE_45) & ANGLE_MASK;
     }
     SELF(PartyMember)->unk_14 = func_800AF4A0(battler, 0xC000, SELF(PartyMember)->unk_18 << 6);
     timer                     = SELF(PartyMember)->timer + 4;
@@ -136,9 +136,9 @@ MATCH void BMagic_CycloneFunnelOrbit(void) {
         battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
     }
     if (SELF(PartyMember)->param.unk_0B & 0x1) {
-        SELF(PartyMember)->unk_20 = (SELF(PartyMember)->unk_20 + 0x200) & ANGLE_MASK;
+        SELF(PartyMember)->unk_20 = (SELF(PartyMember)->unk_20 + ANGLE_45) & ANGLE_MASK;
     } else {
-        SELF(PartyMember)->unk_20 = (SELF(PartyMember)->unk_20 - 0x200) & ANGLE_MASK;
+        SELF(PartyMember)->unk_20 = (SELF(PartyMember)->unk_20 - ANGLE_45) & ANGLE_MASK;
     }
     SELF(PartyMember)->unk_10 = SELF(PartyMember)->unk_14;
     SELF(PartyMember)->unk_14 = func_800AF4A0(battler, 0xC000, SELF(PartyMember)->unk_18 << 6);

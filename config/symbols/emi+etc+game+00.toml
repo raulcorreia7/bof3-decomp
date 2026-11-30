@@ -169,6 +169,7 @@ Actor_RunFlee = { addr = 0x801A0CFC, type = "func", source = "Mode 1 of g_ActorM
 Actor_RunChase = { addr = 0x801A0F24, type = "func", source = "Mode 2 of g_ActorModeRoutines: walks as Actor_RunWander, but picks the facing nearest to the leader (Actor_PickChaseFacing) while the leader is inside the half extents of its box." }
 Actor_RunWanderHome = { addr = 0x801A114C, type = "func", source = "Mode 3 of g_ActorModeRoutines: walks as Actor_RunWander, but changes facing only where Actor_IsAheadInHomeBox holds for the cell ahead, else stands." }
 Actor_RunRoute = { addr = 0x801A1384, type = "func", source = "Mode 4 of g_ActorModeRoutines: runs Script_Run on row unk_77 of the area's route table; a script wait switches to mode 5, the fade flags to modes 8 and 9." }
+Actor_StartMessage = { addr = 0x801A17A0, type = "func", source = "Starts the message or area setup records that the message_id of an actor's script record names, and clears the script request bit; the actor script control opcodes 0xE0 to 0xE3 and the interaction scan call it." }
 Actor_RunRequestScript = { addr = 0x801A1A24, type = "func", source = "Mode 6 of g_ActorModeRoutines: sets ACTOR_INTERACTION_SCRIPT_REQUEST each frame while unk_06 is not 8; Actor_SpawnSearchSpot sets this mode." }
 Actor_IsAheadInHomeBox = { addr = 0x801A1A58, type = "func", source = "Tests the cell ahead of the actor against the box of half_width and half_height around walk_dest_x and walk_dest_y." }
 Actor_IsAheadBlocked = { addr = 0x801A1AE4, type = "func", source = "True when the area cell test func_801A1BC0 rejects the cells ahead, or Actor_FindInRange or Game_GetPartySize finds an occupant there." }
@@ -258,7 +259,17 @@ Script_OpsRunStage = { addr = 0x801AB458, type = "func", source = "Runs the opco
 Script_OpsRunSpawn = { addr = 0x801AB8B0, type = "func", source = "Runs the opcodes 0x90 to 0x9F of an actor script: spawn a helper actor into a slot and wait while it lives." }
 Script_OpsRunFace = { addr = 0x801ABA24, type = "func", source = "Runs the opcodes 0x60 to 0x66 of an actor script: choose the facing animation script and lock the route." }
 Area_MoveActorRoute = { addr = 0x801ABBA8, type = "func", source = "samples the height along the route, paces it with g_RouteSpeedScale and moves the actor" }
+Area_StartActorWalkTo = { addr = 0x801ABD68, type = "func", source = "Starts the walk of the actor to a cell over a step count; actor script opcode 0xF7." }
+Area_GetActorSelectorPos = { addr = 0x801ABF30, type = "func", source = "The world position of the actor a script selector byte names, plus the offset of the selector type." }
+Area_StepActorWalk = { addr = 0x801AC33C, type = "func", source = "Steps the eased walk of the actor to its walk destination; returns 1 while it runs; actor script opcode 0xF9." }
+Area_SetActorMode = { addr = 0x801AC768, type = "func", source = "Sets the mode of the actor and its walk fields; actor script opcode 0xF8." }
 Script_FindLabel = { addr = 0x801AC8F0, type = "func", source = "Moves the cursor to the 0x0A label record with the wanted id when the cursor holds a label reference (bit 0x4000)." }
+Script_TintLightenDispatch = { addr = 0x801AC9D0, type = "func", source = "Runs the lighten step of actor script stage 0x88 selected by the actor state." }
+Script_TintLightenStart = { addr = 0x801ACA14, type = "func", source = "Starts the stage 0x88 palette fade: allocates the fade and sets the tint deltas to -0x40." }
+Script_TintLightenStep = { addr = 0x801ACAC0, type = "func", source = "Steps the stage 0x88 fade deltas down by 4 to -0x80, then frees the fade." }
+Script_TintDarkenDispatch = { addr = 0x801ACBC4, type = "func", source = "Runs the darken step of actor script stage 0x87 selected by the actor state." }
+Script_TintDarkenStart = { addr = 0x801ACC08, type = "func", source = "Starts the stage 0x87 palette fade: allocates the fade and sets the tint deltas to -0x80." }
+Script_TintDarkenStep = { addr = 0x801ACCD8, type = "func", source = "Steps the stage 0x87 fade deltas up by 4 to -0x40." }
 AreaAction_Run = { addr = 0x801ACE10, type = "func", source = "The party leader's field action: runs the area's action table entry, or the leader's own." }
 AreaAction_RunSteps = { addr = 0x801ACEBC, type = "func", source = "Runs the field action step table by the actor's step." }
 AreaAction_RollStep = { addr = 0x801ACF2C, type = "func", source = "Step 0 of the field action: rolls for a find, a miss ends the action." }
@@ -545,8 +556,8 @@ g_SceneObjects = { addr = 0x801C85F0, size = 0x108, source = "Scene object callb
 g_AreaHooks = { addr = 0x801C86F8, type = "AreaHooks", size = 0xE0, source = "per-area callbacks selected by Game_CallArea" }
 s_TalkMessageIds = { addr = 0x801C87D8, size = 0x24, source = "Message id by talk id and party slot, read by func_801A8F94." }
 s_ActorScriptLengths = { addr = 0x801C87FC, size = 0x100, source = "Offset each script opcode adds to the cursor; func_801AC8F0 advances by it." }
-D_801C88FC = { addr = 0x801C88FC, size = 0x8, source = "The two tint-lighten handlers func_801ACA14 and func_801ACAC0 that actor script stage 0x88 runs through func_801AC9D0." }
-D_801C8904 = { addr = 0x801C8904, size = 0x8, source = "The two tint-darken handlers func_801ACC08 and func_801ACCD8 that actor script stage 0x87 runs through func_801ACBC4." }
+g_ScriptTintLightenStepRoutines = { addr = 0x801C88FC, size = 0x8, source = "The start and step handlers of actor script stage 0x88, selected by the actor state." }
+g_ScriptTintDarkenStepRoutines = { addr = 0x801C8904, size = 0x8, source = "The start and step handlers of actor script stage 0x87, selected by the actor state." }
 g_AreaActions = { addr = 0x801C890C, source = "The field action of each party leader, by CharacterId." }
 g_FindZenny = { addr = 0x801C8938, size = 0x4, source = "The zenny a find pays, by step of the fading field action; AreaAction_ShowFind reads the entry." }
 g_ItemCategoryIds = { addr = 0x801C893C, size = 0x14, source = "Pointers to the five item categories." }

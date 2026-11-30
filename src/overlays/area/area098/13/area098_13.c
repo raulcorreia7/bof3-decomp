@@ -507,7 +507,7 @@ MATCH void Area_DeisSpawnRay(s32 unused) {
             slot->active     = 1;
             slot->type       = 0;
             slot->life       = 8;
-            angle            = RANDOM_MASK(0xFFF);
+            angle            = RANDOM_MASK(ANGLE_MASK);
             speed            = (RANDOM_MASK(0xFFF) << 5) + 0x10000;
             shade            = speed / 0x300;
             slot->tail_shade = shade;

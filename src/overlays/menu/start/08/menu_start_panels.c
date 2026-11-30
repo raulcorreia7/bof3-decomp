@@ -98,7 +98,7 @@ MATCH void Menu_StartCharacterStep8(void) {
 
 /* func_801E90C0 */
 MATCH void UI_PanelSlideOutOption_801E90C0(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
+    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_801E9100 */
@@ -123,7 +123,7 @@ MATCH void Menu_ZennyPanel(void) {
 
 /* func_801E91A4 */
 MATCH void UI_PanelSlideOutOption_801E91A4(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
+    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_801E91E4 */
@@ -236,7 +236,7 @@ MATCH void Menu_StatsPanel(void) {
 
 /* func_801E9748 */
 MATCH void UI_PanelSlideOutOption_801E9748(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
+    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_801E9788 */
@@ -299,7 +299,7 @@ MATCH void Menu_EquipmentPanel(void) {
 
 /* func_801E9974 */
 MATCH void UI_PanelSlideOutOption_801E9974(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
+    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_801E99B4 */
@@ -424,8 +424,8 @@ MATCH void Menu_StartPanel11Step1(void) {
     bytes         = (u8*)panel;
     next          = panel->pos.vx + MENU_PANEL_STEP_X;
     panel->pos.vx = next;
-    if ((s16)next > (bytes[0xB] & 0x1) * 75 + 320) {
-        panel->pos.vx = (bytes[11] & 0x1) * 75 + 320;
+    if ((s16)next > (bytes[0xB] & 0x1) * 75 + SCREEN_WIDTH) {
+        panel->pos.vx = (bytes[11] & 0x1) * 75 + SCREEN_WIDTH;
         panel->state  = 0;
     }
 }
@@ -464,7 +464,7 @@ MATCH void UI_PanelSlideRight_801E9FF0(void) {
 
 /* func_801EA030 */
 MATCH void UI_PanelSlideOutOption_801EA030(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
+    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 #include "shared/UI_PanelSlideLeft.h"
@@ -549,7 +549,7 @@ MATCH void Menu_EquipComparePanel(void) {
 
 /* func_801EA598 */
 MATCH void UI_PanelSlideOutOption_801EA598(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
+    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_801EA5D8 */
@@ -575,7 +575,7 @@ MATCH void Menu_AbilitiesPanel(void) {
 
 /* func_801EA6EC */
 MATCH void UI_PanelSlideOutOption_801EA6EC(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
+    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_801EA72C */
