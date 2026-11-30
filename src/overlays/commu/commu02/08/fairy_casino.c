@@ -2325,7 +2325,7 @@ MATCH void Fairy_DrawStatSlots(s16 x, s16 y) {
 
 /* Draws the box of one fairy: its name, or a fixed label in the other mode, and four channel bars. */
 /* func_801D830C */
-MATCH void Fairy_DrawFairyBox(s32 x, s32 y, u8 kind, u8 mode) {
+MATCH void Fairy_DrawFairyBox(s32 x, s32 y, u8 fairy_id, u8 mode) {
     TILE* tile;
     s16   tile_x;
     s16   tile_y;
@@ -2342,7 +2342,7 @@ MATCH void Fairy_DrawFairyBox(s32 x, s32 y, u8 kind, u8 mode) {
     UI_WindowDraw(left, top, 0x48, 0x26, 0x80, style[0]);
     Fairy_DrawStatSlots(x, y);
     if (mode == 0) {
-        offset = kind * 5;
+        offset = fairy_id * 5;
         names  = style + 0xE96;
         UI_TextDraw(x + 6, y + 4, 0, 5, &names[offset]);
     } else {
@@ -2356,7 +2356,7 @@ MATCH void Fairy_DrawFairyBox(s32 x, s32 y, u8 kind, u8 mode) {
     setWH(tile, 0x3C, 0x10);
     setRGB0(tile, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
-    row = kind & BYTE_MASK;
+    row = fairy_id & BYTE_MASK;
     Fairy_DrawStatBar(tile_x, tile_y, g_Fairies[row][5] * 12, 0);
     Fairy_DrawStatBar(tile_x, top + 0x16, g_Fairies[row][6] * 12, 1);
     Fairy_DrawStatBar(tile_x, top + 0x1A, g_Fairies[row][7] * 12, 2);

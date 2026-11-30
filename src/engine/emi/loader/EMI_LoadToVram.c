@@ -1,6 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* On the first call resets the strip and unpacks its kind, row and entry count from g_EmiLoadArg. */
+/* On the first call resets the strip and unpacks its type, row and entry count from g_EmiLoadArg. */
 MATCH void EMI_LoadToVram(void) {
     u32* loader_step;
     u32* dispatches;

@@ -526,7 +526,7 @@ NON_MATCHING s32 func_801BA678(void) {
     u8  facing;
     u8  dir;
     u8  cell;
-    u8  kind;
+    u8  cell_type;
     s16 probe;
 
     if (g_GameFlags & 0x400) {
@@ -669,17 +669,17 @@ NON_MATCHING s32 func_801BA678(void) {
             } else {
                 g_ScratchPad.cells.bytes[8] = func_801BA278(4, 5, 0, 0, 0);
             }
-            kind = g_ScratchPad.cells.bytes[8];
-            if (kind == 0xB0) {
+            cell_type = g_ScratchPad.cells.bytes[8];
+            if (cell_type == 0xB0) {
                 return 6;
             }
-            if (kind == 0x70) {
+            if (cell_type == 0x70) {
                 return 7;
             }
-            if (kind == 0x10 || kind == 0x20) {
+            if (cell_type == 0x10 || cell_type == 0x20) {
                 return 0;
             }
-            if ((kind & 0xF0) == 0xA0) {
+            if ((cell_type & 0xF0) == 0xA0) {
                 return (u8)func_801BB7B0(8);
             }
             if (SELF(Actor)->direction & 2) {

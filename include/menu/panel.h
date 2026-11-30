@@ -226,7 +226,7 @@ ASSERT_SIZE(MenuPanelRaw, 0x10);
 #define UI_PANEL_ORIGIN_BANKS 2
 #define UI_PANEL_ORIGIN_COUNT 8
 
-/* Cells 0x08..0x0C. Each panel kind keeps its own state there; the user reads the view of its kind. */
+/* Cells 0x08..0x0C. Each panel type keeps its own state there; the user reads the view of its type. */
 typedef struct MenuPanelBox {
     u8 pad_08[2];
     u8 w; /* the message panel's width in pixels */
@@ -353,7 +353,7 @@ typedef struct MenuPanelCellsRaw {
 
 ASSERT_SIZE(MenuPanelCellsRaw, 0x05);
 
-/* The cells 0x08..0x0C mean different things to each panel kind; each user reads the view of its kind. */
+/* The cells 0x08..0x0C mean different things to each panel type; each user reads the view of its type. */
 typedef union MenuPanelCells {
     MenuPanelBox       box;       /* the message panels: the size the panel grows to */
     MenuPanelItems     items;     /* the item list windows */
@@ -386,7 +386,7 @@ typedef struct MenuPanelTask {
      * loads them with lhu writes (u16) at the use. */
     Pos2 pos;
 
-    MenuPanelCells v; /* cells 0x08..0x0C: each user reads the view of its panel kind */
+    MenuPanelCells v; /* cells 0x08..0x0C: each user reads the view of its panel type */
 
     u8 flags;        /* bit 0 tested before the box draw; battle reads it as its cursor */
     u8 ap_extra_bar; /* battle: the length in pixels of the red stretch drawn after the AP bar; 0 draws none */

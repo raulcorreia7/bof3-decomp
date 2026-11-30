@@ -50,7 +50,7 @@ void func_800C236C(u8 phase);
     SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[0].unk_58; \
     SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[0].unk_5A
 
-/* One enemy kind's colour, from kind 8 up. */
+/* One enemy type's colour, from type 8 up. */
 extern RGBU8    D_800C2640[];
 extern Callback g_BossModeEnemy2Routines[];
 extern Callback g_BossEnemyScriptEnemy2Routines[];
