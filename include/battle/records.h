@@ -168,11 +168,10 @@ typedef union BattleEffectTarget {
 
 ASSERT_SIZE(BattleEffectTarget, 0x4);
 
-/* The byte at +0x07 of an effect slot: what a damage number slot draws, the sound a hit slot plays, or the index of a sparkle. */
+/* The byte at +0x07 of an effect slot: what a damage number slot draws, or the sound a hit slot plays. */
 typedef union BattleEffectDetail {
     u8 label;
     u8 sound;
-    u8 index;
 } BattleEffectDetail;
 
 ASSERT_SIZE(BattleEffectDetail, 1);
