@@ -68,7 +68,7 @@ MATCH u8 Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState
     return ret;
 }
 
-MATCH void func_801ABEE0(void) {
+MATCH static void func_801ABEE0(void) {
     SELF(Actor)->active_flags &= 0xDF;
     if (Actor_GetOwner() == 1) {
         ACTOR_CLEAR_STEP();
@@ -118,7 +118,7 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
     return out;
 }
 
-MATCH void func_801AC0A0(s8 tuning_delta) {
+MATCH static void func_801AC0A0(s8 tuning_delta) {
     Actor* work;
     s32    buf[4];
     s8     arg;

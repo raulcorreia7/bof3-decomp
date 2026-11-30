@@ -1,6 +1,11 @@
 /* The battle start from the field: encounter turns, party scripts, placement and walk in. */
 #include "engine/game/00/game_00.h"
 
+static void func_801C0758(s32 x, s32 y, u8 type);
+static s32  func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index);
+static s32  func_801C0F9C(u8 source_row);
+static s32  func_801C0E48(void);
+
 /* func_801BEDD0 */
 MATCH void Game_BattleQueueEncounterTurns(void) {
     s32 index;
@@ -691,7 +696,7 @@ MATCH void func_801C05AC(void) {
     g_AreaWalkFlags &= 0xBFFF;
 }
 
-MATCH void func_801C0758(s32 x, s32 y, u8 type) {
+MATCH static void func_801C0758(s32 x, s32 y, u8 type) {
     s32  count;
     s32  index;
     s32  tab;
@@ -737,7 +742,7 @@ MATCH void func_801C0758(s32 x, s32 y, u8 type) {
     }
 }
 
-MATCH s32 func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
+MATCH static s32 func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
     u8   count;
     s32  x;
     s32  y;
@@ -864,7 +869,7 @@ MATCH void func_801C0D54(void) {
     }
 }
 
-MATCH s32 func_801C0E48(void) {
+MATCH static s32 func_801C0E48(void) {
     u8  result;
     u8* record;
     u8  count;
@@ -915,7 +920,7 @@ MATCH s32 func_801C0E48(void) {
 
 /* Slot-selection cursor D_80146262, its capacity g_Game.party_size, the per-slot active bits g_Game.flags and the selection flag D_80146260. */
 
-MATCH s32 func_801C0F9C(u8 source_row) {
+MATCH static s32 func_801C0F9C(u8 source_row) {
     s32 i;
     s32 prev;
 

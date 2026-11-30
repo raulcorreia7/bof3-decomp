@@ -1,6 +1,9 @@
 /* The encounter zone lookup and the roll that decides a battle. */
 #include "engine/game/00/game_00.h"
 
+static s32 func_801B43D0(s32 x, s32 y, s32 dir);
+static u8  func_801B44DC(u8 wanted_code);
+
 /* func_801B3C3C */
 /* Returns the encounter zone entry of the current area that contains the cell. */
 MATCH u8* Area_EncounterFindZone(s32 bounds_x, s32 bounds_y) {
@@ -206,7 +209,7 @@ MATCH s32 func_801B4150(void) {
     return (s8)func_801B43D0(x, y, SELF(Actor)->direction);
 }
 
-MATCH s32 func_801B43D0(s32 x, s32 y, s32 dir) {
+MATCH static s32 func_801B43D0(s32 x, s32 y, s32 dir) {
     s8  slot;
     s32 diff;
 
@@ -238,7 +241,7 @@ MATCH u8 func_801B4494(u8 wanted_code) {
 }
 
 /* Whether a cell beside the actor's step holds wanted_code; turns a diagonal facing onto it. */
-MATCH u8 func_801B44DC(u8 wanted_code) {
+MATCH static u8 func_801B44DC(u8 wanted_code) {
     s32 i;
     u8  dir;
     s16 x;
@@ -374,7 +377,7 @@ MATCH u8 func_801B44DC(u8 wanted_code) {
     return false;
 }
 
-MATCH u8 func_801B4BE4(u8 mode, u8 code) {
+MATCH static u8 func_801B4BE4(u8 mode, u8 code) {
     s16* cells;
     /* FAKE: allocator pin puts the loop counter in s0, as retail. */
     FAKE_REG(s32, count, "s0");

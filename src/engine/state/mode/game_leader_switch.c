@@ -6,7 +6,7 @@ MATCH void Game_LeaderSwitchRun(void) {
     g_GameLeaderSwitchStepHandlers[SELF(Actor)->header.step]();
 }
 
-MATCH s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags) {
+MATCH static s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags) {
     s16    value;
     s32    mode;
     s32    px;
@@ -39,7 +39,7 @@ MATCH s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags) {
     return 0;
 }
 
-MATCH s32 func_801B1C18(s32 x, s32 y, s32 mode) {
+MATCH static s32 func_801B1C18(s32 x, s32 y, s32 mode) {
     s16 value;
     s32 i;
     s32 px;

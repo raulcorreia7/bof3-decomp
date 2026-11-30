@@ -16,7 +16,7 @@ MATCH s32 Actor_GetOwner(void) {
 }
 
 /* Writes the two record fields selected by slot and sets the mode flag. */
-MATCH void func_8015C1A8(s32 slot, u8 field_1c, u8 field_18) {
+MATCH static void func_8015C1A8(s32 slot, u8 field_1c, u8 field_18) {
     u32 index;
     u16 flags;
 

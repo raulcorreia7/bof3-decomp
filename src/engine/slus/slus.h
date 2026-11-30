@@ -659,7 +659,6 @@ extern const EncounterZone        g_AreaEncounterZones[MAP_ZONE_COUNT];
 extern const EncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT];
 /* D_80181484 */
 extern const SceneFlagPair        g_SceneFlagPairs[SCENE_FLAG_COUNT];
-extern const ScriptEntry          D_80181BDC[40];
 extern const ScriptEntry* const   D_80181C7C[11];
 extern const BGMTrack             g_BGMTracks[BGM_TRACK_COUNT];
 extern u8                         D_80182174;
@@ -685,10 +684,6 @@ extern u32                        g_SndXAStreamSlots[SND_XA_STREAM_COUNT];
 extern u32                        g_SndXACues[SND_XA_STREAM_COUNT];
 extern u32                        g_EmiEntryTypes[11];
 extern void (*g_SndXAStates[SND_XA_STATE_COUNT])(void);
-extern u16          g_SndXACueStream2[22];
-extern u16          g_SndXACueStream1[896];
-extern u16          g_SndXACueStream0[20];
-extern u32          D_801839EC[12];
 extern u32          D_80183A1C[17];
 extern u32          D_80183A60[4];
 extern u16          D_80183A70[];

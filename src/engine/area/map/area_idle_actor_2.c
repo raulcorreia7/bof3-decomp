@@ -1,6 +1,8 @@
 /* The idle actor timer and update. */
 #include "engine/game/00/game_00.h"
 
+static void func_801BD290(s32 pos_x, s32 pos_y, s8* direction_out);
+
 MATCH u8 func_801BC760(void) {
     PartyMember* member;
     PartyMember* state;
@@ -267,7 +269,7 @@ found:
 INCLUDE_ASM(func_801BCD60);
 #endif
 
-MATCH void func_801BD290(s32 pos_x, s32 pos_y, s8* direction_out) {
+MATCH static void func_801BD290(s32 pos_x, s32 pos_y, s8* direction_out) {
     Actor* work;
     s32    dx;
     s32    dy;

@@ -1,6 +1,11 @@
 /* The party field walk by pad steps and the floor damage run and blink. */
 #include "engine/game/00/game_00.h"
 
+static u8   func_801B9F08(u8, u8, s8);
+static s32  func_801BB7B0(s32 selector);
+static bool func_801BB1B8();
+static bool func_801BB6F0(s32 command);
+
 /* func_801B91CC */
 /* Runs the floor damage sub-step the actor's unk_03 selects. */
 MATCH void Party_FloorDamageRun(void) {
@@ -327,7 +332,7 @@ diag_south:
     return 3;
 }
 
-MATCH u8 func_801B9F08(u8 cell0, u8 cell1, s8 cell2) {
+MATCH static u8 func_801B9F08(u8 cell0, u8 cell1, s8 cell2) {
     u8  cells[3];
     s32 count;
     u8* pos;
@@ -412,7 +417,7 @@ done:
     return 0;
 }
 
-MATCH s32 func_801BA278(u8 cell0, u8 cell1, u8 cell2, u8 cell3, u8 cell4) {
+MATCH static s32 func_801BA278(u8 cell0, u8 cell1, u8 cell2, u8 cell3, u8 cell4) {
     u8  cells[5];
     s32 count;
     u8* pos;
@@ -789,7 +794,7 @@ INCLUDE_ASM(Party_GetWalkTypeWide);
 #endif
 
 /* The retail code never reads $a0; the caller's argument is a leftover register value kept in the prototype. */
-MATCH bool func_801BB1B8(void) {
+MATCH static bool func_801BB1B8(void) {
     u8 mode;
 
     mode = SP_REF(u8, 0x8);
@@ -918,7 +923,7 @@ NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
 INCLUDE_ASM(func_801BB2B8);
 #endif
 
-MATCH bool func_801BB6F0(s32 command) {
+MATCH static bool func_801BB6F0(s32 command) {
     u32 value;
     u8  route;
 
@@ -950,7 +955,7 @@ MATCH s32 Party_IsStepTooHighRead(s32 x, s32 y) {
     return 0;
 }
 
-MATCH s32 func_801BB7B0(s32 selector) {
+MATCH static s32 func_801BB7B0(s32 selector) {
     s32 value;
 
     value = ((u8*)&g_ScratchPad)[selector & BYTE_MASK] & 0xF;
@@ -968,7 +973,7 @@ MATCH s32 func_801BB7B0(s32 selector) {
     }
 }
 
-MATCH s32 func_801BB81C(s32 first_slot, s32 second_slot) {
+MATCH static s32 func_801BB81C(s32 first_slot, s32 second_slot) {
     u8  value_a;
     u8  value_b;
     s32 class_a;

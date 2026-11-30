@@ -64,7 +64,7 @@ MATCH void Game_CameraLookUpdate(void) {
     Area_RunLoadingFrame();
 }
 
-MATCH void func_801981B4(void) {
+MATCH static void func_801981B4(void) {
     func_80198F1C();
 }
 

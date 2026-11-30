@@ -1,6 +1,10 @@
 /* The party cell walk and the fall through. */
 #include "engine/game/00/game_00.h"
 
+static void func_801B8A9C(void);
+static bool func_801B8D18(void);
+static bool func_801B8C64(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode);
+
 /* func_801B870C */
 /* Runs the cell walk sub-step the actor's unk_03 selects, then advances the animation. */
 MATCH void Party_CellWalkRun(void) {
@@ -90,7 +94,7 @@ MATCH void Party_CellWalkEnd(void) {
     SELF(Actor)->work[0]               = 0;
 }
 
-MATCH void func_801B8A9C(void) {
+MATCH static void func_801B8A9C(void) {
     s16 vals[2];
     u8  route;
     /* FAKE: retail keeps the direction counter in s2. */
@@ -147,7 +151,7 @@ loop_top:
     SELF(Actor)->direction = route;
 }
 
-MATCH bool func_801B8C64(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode) {
+MATCH static bool func_801B8C64(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode) {
     s16 value;
 
     value         = Area_HeightReadStep(pos_x, pos_y, probe_mode & BYTE_MASK);
@@ -161,7 +165,7 @@ MATCH bool func_801B8C64(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode
 
 /* Scratch byte 0: nonzero while the current route probe is active. */
 
-MATCH bool func_801B8D18(void) {
+MATCH static bool func_801B8D18(void) {
     s16 value;
     s32 x;
     s32 y;
