@@ -76,9 +76,9 @@ MATCH void BMagic_SimoonDomeGrow(void) {
     if (SELF(PartyMember)->unk_09 == 4) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
     }
-    SP_REF(s16, 0)            = SELF(PartyMember)->unk_09 * 0x1C;
-    counter                   = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = counter;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 0x1C;
+    counter                      = SELF(PartyMember)->unk_09 + 1;
+    SELF(PartyMember)->unk_09    = counter;
     if ((counter & BYTE_MASK) == 0x8) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -88,7 +88,7 @@ MATCH void BMagic_SimoonDomeGrow(void) {
 MATCH void BMagic_SimoonDomeEnd(void) {
     u8 count;
 
-    SP_REF(s16, 0u) = (SELF(PartyMember)->unk_09 * 4) + 0xC0;
+    g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->unk_09 * 4) + 0xC0;
     SELF(PartyMember)->timer += 1;
     count                     = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = count;
@@ -161,10 +161,10 @@ MATCH void BMagic_SimoonDrawDome(void) {
             prim->clut  = GetClut(0, 0x1FA);
             setUV4(prim, i * 8, (band - 16) * 8 + 32 + SELF(PartyMember)->timer * 4, i * 8 + 8, (band - 16) * 8 + 32 + SELF(PartyMember)->timer * 4, i * 8,
                    SELF(PartyMember)->timer * 4 + (band - 16) * 8 + 0x28, i * 8 + 8, SELF(PartyMember)->timer * 4 + (band - 16) * 8 + 0x28);
-            setRGB0(prim, LOHU(g_ScratchPad.cells.halves[4]), LOHU(g_ScratchPad.cells.halves[4]), LOHU(g_ScratchPad.cells.halves[4]));
-            setRGB1(prim, LOHU(g_ScratchPad.cells.halves[4]), LOHU(g_ScratchPad.cells.halves[4]), LOHU(g_ScratchPad.cells.halves[4]));
-            setRGB2(prim, LOHU(g_ScratchPad.cells.halves[3]), LOHU(g_ScratchPad.cells.halves[3]), LOHU(g_ScratchPad.cells.halves[3]));
-            setRGB3(prim, LOHU(g_ScratchPad.cells.halves[3]), LOHU(g_ScratchPad.cells.halves[3]), LOHU(g_ScratchPad.cells.halves[3]));
+            setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4]);
+            setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4]);
+            setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
+            setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
             Area_CellAddPrim(x, y, 2, sizeof(POLY_GT4));
         }
     }

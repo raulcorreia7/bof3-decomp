@@ -71,8 +71,8 @@ MATCH void BMagic_AuraBreathDomeGrowHit(void) {
     u8  slot;
 
     SELF(PartyMember)->unk_09 += 2;
-    SP_REF(s16, 0) = SELF(PartyMember)->unk_09 << 4;
-    i              = 0;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 << 4;
+    i                            = 0;
     do {
         if (D_801EF790[i & BYTE_MASK] == 0) {
             slot = (i + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK;

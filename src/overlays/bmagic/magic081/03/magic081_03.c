@@ -187,10 +187,10 @@ MATCH void BMagic_RottenBreathMoteSwirl(void) {
     s32 phase;
     u8  count;
 
-    phase                     = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.unk_0B) & 0x3F;
-    SP_REF(s16, 2)            = BMAGIC_PHASE_ANGLE(phase);
-    angle                     = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
-    SELF(PartyMember)->unk_0C = angle;
+    phase                        = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.unk_0B) & 0x3F;
+    g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
+    angle                        = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
+    SELF(PartyMember)->unk_0C    = angle;
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(angle), 0x7000);
     SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->unk_0C), 0x7000);
     Battle_ProjectRange();
