@@ -24,10 +24,12 @@ extern Callback D_801F624C[];
 /* D_801F6268 */
 extern Callback D_801F6270[];
 
-void func_801F402C(void);
+/* func_801F402C */
+void Area_RunStep(void);
 /* func_801F411C */
 void Area_Update(void);
-void func_801F41F0(void);
+/* func_801F41F0 */
+void Area_RunSubStep(void);
 /* func_801F4664 */
 
 /* The value of area update step in the shared Area_Update body. */

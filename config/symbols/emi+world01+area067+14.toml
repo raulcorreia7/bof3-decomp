@@ -1,3 +1,9 @@
 ["emi/world01/area067/14"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_ClearEffectRows = { addr = 0x801F39AC, type = "func", source = "clears the in-use word of each of the 128 work rows" }
+Area_FindFreeEffectRow = { addr = 0x801F3A9C, type = "func", source = "first work row whose in-use word is zero" }
+Area_AnswerPickMessageScript = { addr = 0x801F3E04, type = "func", source = "choice selects the message and script variable" }
 UI_MessageAnswerSet = { addr = 0x801F3E50, type = "func", source = "Stores the message id the answer table D_801F5390 holds for the menu choice g_UIMessageChoice in g_UIMessageRequest." }
+Area_AnswerPickMessageScript_801F3E7C = { addr = 0x801F3E7C, type = "func", source = "choice selects the message and script variable" }
+Area_StartGeneFoundEvent = { addr = 0x801F45E4, type = "func", source = "Scene_StartEvent(44) is SCENE_EVENT_GENE_FOUND" }

@@ -3,7 +3,8 @@
 
 /* area081's code in link order: one translation unit for the whole .text run. */
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_AnswerPickScript(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {
         case 0:
@@ -15,7 +16,8 @@ MATCH s32 func_801F2C04(void) {
     }
 }
 
-MATCH void func_801F2C44(void) {
+/* func_801F2C44 */
+MATCH void Area_AnswerPickMessageScript(void) {
     g_UIMessageRequest = D_801F37FC[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:

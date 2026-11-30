@@ -37,14 +37,16 @@ MATCH void Area_AnswerComeBackAnytime_801F2D04(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA050_COME_BACK_ANYTIME);
 }
 
-MATCH void func_801F2D48(void) {
+/* func_801F2D48 */
+MATCH void Area_SetCellCodes(void) {
     Area_CellSetCode(8, 37, 0x10);
     Area_CellSetCode(8, 38, 0x10);
     Area_CellSetCode(8, 39, 0x10);
     Area_CellSetCode(8, 40, 0x10);
 }
 
-MATCH s32 func_801F2DA0(void) {
+/* func_801F2DA0 */
+MATCH s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 4;

@@ -17,3 +17,8 @@ Area_AnswerAcceptedGoodLuck = { addr = 0x801F3728, type = "func", source = "Answ
 Area_AnswerDeclinedSeeAround = { addr = 0x801F376C, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA037_DECLINED_SEE_AROUND and arms the master panel step, else clears the request." }
 Area_AnswerDeclinedSeeAround_801F37B0 = { addr = 0x801F37B0, type = "func", source = "Second copy of the answer callback for MSG_AREA037_DECLINED_SEE_AROUND." }
 Area_AnswerGameInvitation = { addr = 0x801F37F4, type = "func", source = "Answer callback: accepting sets up the party and the script variable, declining shows MSG_AREA037_GAME_DECLINED_COME_BACK." }
+Area_StartMasterEvent = { addr = 0x801F3A34, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
+Area_StartMasterEvent_801F3A6C = { addr = 0x801F3A6C, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
+Area_StartMasterEvent_801F3AA4 = { addr = 0x801F3AA4, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
+Area_StartMasterEvent_801F3ADC = { addr = 0x801F3ADC, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
+Area_ToggleScrollLock = { addr = 0x801F3B14, type = "func", source = "toggles GAME_FLAG_SCROLL_LOCK" }

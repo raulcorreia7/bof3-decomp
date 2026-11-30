@@ -2,8 +2,10 @@
 g_MenuMasterStep = { addr = 0x801D4285, source = "Current step of the master menu (retail text Master), indexing the step handlers." }
 g_MenuMasterSubStep = { addr = 0x801D4286, source = "Current sub-step of the master menu that the step handlers advance." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_FindFreeSpriteRow = { addr = 0x801F2D7C, type = "func", source = "Finds the first empty 0x18 record in the 256-entry sprite work table at 0x800E4800, or NULL." }
 Area_StepSparkEmitters = { addr = 0x801F30A0, type = "func", source = "Counts down every active spark emitter and spawns two sprite sparks near it as its timer runs out; returns whether any is active; one body shared by sce15ef3 and area143." }
+Area_RunStep = { addr = 0x801F31EC, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_AnswerMasterTeachReady = { addr = 0x801F3988, type = "func", source = "Answer callback: shows MSG_AREA143_MASTER_TEACH_READY once all genes are found, else the not-ready message." }
 Area_AnswerMasterSubStep3 = { addr = 0x801F39E4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F3A14, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
@@ -16,6 +18,7 @@ Area_EnterRelayPointPortal = { addr = 0x801F3C10, type = "func", source = "Area 
 Actor_RunAreaStep = { addr = 0x801F3C40, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }
 UI_MessageShowParty = { addr = 0x801F3C74, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }
 Area_SkipScriptIfAdultRyu = { addr = 0x801F3D38, type = "func", source = "Entry slot 14 of the 18-pointer area script-call table; adds 3 to the script cursor when g_Game.current chr.character_id is CHAR_ID_RYU_ADULT." }
+Area_RunMode_801F3F04 = { addr = 0x801F3F04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Actor_SnapToGround = { addr = 0x801F3F48, type = "func", source = "Stores the ground height Area_HeightSample returns at the actor position, shifted left 16, at byte 0x3C and adds 1 to header.mode (byte 0x01)." }
 Area_DrawActorLightPillar = { addr = 0x801F3F94, type = "func", source = "draws a light pillar at the actor's position" }
 Area_DrawLightPillar = { addr = 0x801F3FDC, type = "func", source = "Draws a pillar of light at pos: sixteen semi-transparent Gouraud quads from a ring of radius 32 at pos to the same ring 0x800 units higher, shaded 0x20 or 0x24 by the frame parity and stepped by 4 per segment." }

@@ -682,7 +682,8 @@ MATCH void func_801F4E70(s32 frame) {
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, 24);
 }
 
-MATCH void func_801F4F00(void) {
+/* func_801F4F00 */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F5A28, SELF(Actor)->header.step);
 }
 
@@ -854,7 +855,8 @@ MATCH u8 Area_FindTaggedPartySlot(void) {
     return 0xFF;
 }
 
-MATCH void func_801F5738(void) {
+/* func_801F5738 */
+MATCH void Area_SkipScriptUnlessRyuYoung(void) {
     if (g_Game.current->chr.character_id != CHAR_ID_RYU_YOUNG) {
         g_ScriptState->cursor += 0x17;
     }

@@ -2,7 +2,8 @@
 
 #include "overlays/area/shared/Area_DrawHUDValue.h"
 
-MATCH void func_801F41B0(void) {
+/* func_801F41B0 */
+MATCH void Area_RunMode_801F41B0(void) {
     SYS_DISPATCH_BYTE(D_801F5320, SELF(Actor)->header.mode);
 }
 

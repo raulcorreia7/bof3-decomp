@@ -1,15 +1,18 @@
 /* area035: one source file; the bytes show no boundary inside this image. */
 #include "area035_13.h"
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_StartChoice1(void) {
     Area_BeginChoiceScript(1);
 }
 
-MATCH void func_801F2C74(void) {
+/* func_801F2C74 */
+MATCH void Area_StartChoice2(void) {
     Area_BeginChoiceScript(2);
 }
 
-MATCH void func_801F2CE4(void) {
+/* func_801F2CE4 */
+MATCH void Area_StartChoice3(void) {
     Area_BeginChoiceScript(3);
 }
 

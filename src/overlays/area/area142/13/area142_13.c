@@ -158,7 +158,8 @@ MATCH void func_801F3118(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F3414(void) {
+/* func_801F3414 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F3B7C, SELF(Actor)->unk_04);
 }
 

@@ -9,6 +9,8 @@ jtbl_801D0C1C = { addr = 0x801D0C1C, type = "Callback", source = "The switch tab
 g_FishingCatchRowFormat = { addr = 0x801D0C38, source = "The %3d format Fishing_DrawCatchRow prints the count and score with." }
 g_FishingRankIcons = { addr = 0x801D0C3C, source = "13 rank rows (Novice through THE FISH) that Fishing_DrawRank indexes by rank: icon id, x offset and the two plus-mark flags" }
 Area_DoNothing = { addr = 0x801D0C90, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Fishing_RunSubStep = { addr = 0x801D0F18, type = "func", source = "dispatch table indexed by the actor sub_index" }
+Fishing_RunSubStep_801D12C8 = { addr = 0x801D12C8, type = "func", source = "dispatch table indexed by the actor sub_index" }
 Fishing_DrawHUD = { addr = 0x801D159C, type = "func", source = "draws the fishing HUD: the cast and line panel with the lure's distance from the shore in two digits (flashing at 50 or more while reeling) and the depth gauge" }
 Fishing_DrawIcon = { addr = 0x801D18CC, type = "func", source = "draws an 8x8 fishing icon sprite (SPRT_8) at the given position" }
 Fishing_DrawDepthGauge = { addr = 0x801D195C, type = "func", source = "draws the depth gauge: the lure's height over the pond floor as a bar with a cursor, and the lure's depth marker in mode 4" }
@@ -28,12 +30,14 @@ Fishing_DrawFishArrow = { addr = 0x801D2C34, type = "func", source = "draws the 
 Fishing_ReelGaugeInit = { addr = 0x801D2D74, type = "func", source = "reel gauge step 1: clears the gauge timers and the cursor and steps on" }
 Fishing_ReelGaugeUpdate = { addr = 0x801D2DC4, type = "func", source = "reel gauge step 2: draws the gauge and its cursor of the rod's reel cursor size, drifts the cursor (origin_y_30) toward the hooked fish and sounds the warning SE while the fish marker is outside it" }
 Fishing_DrawReelCursor = { addr = 0x801D3244, type = "func", source = "draws the reel cursor strip of the given width, flashing red when enabled" }
+Fishing_RunMode = { addr = 0x801D3358, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Fishing_PromptRun = { addr = 0x801D35CC, type = "func", source = "runs the prompt bar actor: g_FishingPromptStepRoutines[handler_index_01], and frees it when the fishing state is not 0 and below 4" }
 Fishing_PromptSlideIn = { addr = 0x801D3684, type = "func", source = "prompt bar step 2: moves the bar down to its row (origin_y_30 0x12)" }
 Fishing_DrawPanelHeader = { addr = 0x801D3908, type = "func", source = "Draws the fishing panel header row." }
 Fishing_PromptSlideOut = { addr = 0x801D3938, type = "func", source = "prompt bar step 7: moves the bar up out of view, then goes to idle (or step 1 while counter_07 is set)" }
 Fishing_CatchPageRun = { addr = 0x801D42A0, type = "func", source = "runs the Data page actor: g_FishingStepRoutines[handler_index_01]" }
 Fishing_CatchPageNext = { addr = 0x801D4884, type = "func", source = "Data page step: finds the next recorded fish in g_FishingBestCatch (key_3E) and starts the page slide" }
+Fishing_RunSubStep_801D576C = { addr = 0x801D576C, type = "func", source = "dispatch table indexed by the actor sub_index" }
 Fishing_DrawWindowFill = { addr = 0x801D799C, type = "func", source = "Fills a fishing window with its interior texture." }
 Fishing_DrawWindowFrame = { addr = 0x801D9534, type = "func", source = "Draws a fishing window frame and its inset shadow." }
 Fishing_SceneRun = { addr = 0x801D9B14, type = "func", source = "runs the fishing scene: g_FishingSceneModeRoutines[mode_index_02]" }

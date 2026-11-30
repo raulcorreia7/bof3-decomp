@@ -4,14 +4,16 @@
 #include "overlays/area/shared/UI_MessageClear.h"
 #include "overlays/area/shared/UI_MessageClearRequest.h"
 
-MATCH void func_801F2C88(void) {
+/* func_801F2C88 */
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(72, 11, 0);
     Area_CellSetCode(73, 11, 0);
     Area_CellSetCode(72, 12, 0);
     Area_CellSetCode(73, 12, 0);
 }
 
-MATCH void func_801F2CE0(void) {
+/* func_801F2CE0 */
+MATCH void Area_SetCellCodes(void) {
     Area_CellSetCode(72, 11, 0xC0);
     Area_CellSetCode(73, 11, 0xC0);
     Area_CellSetCode(72, 12, 0xA1);

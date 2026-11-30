@@ -33,7 +33,8 @@ MATCH void Area_BlackShipDrawLine(s32* pos_a, s32* pos_b, u8 shade) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(LINE_F2));
 }
 
-MATCH void func_801F4618(void) {
+/* func_801F4618 */
+MATCH void Area_AnswerStartEvent(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x2B, 0);
@@ -41,7 +42,8 @@ MATCH void func_801F4618(void) {
     }
 }
 
-MATCH void func_801F4670(void) {
+/* func_801F4670 */
+MATCH void Area_AnswerStartEvent_801F4670(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x2B, 0);
@@ -102,35 +104,40 @@ MATCH void Actor_WalkWhileWithinLimit(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
-MATCH void func_801F494C(void) {
+/* func_801F494C */
+MATCH void Area_SetCellCodes(void) {
     Area_CellSetCode(15, 60, 0);
     Area_CellSetCode(16, 60, 0);
     Area_CellSetCode(15, 59, 0x51);
     Area_CellSetCode(16, 59, 0x51);
 }
 
-MATCH void func_801F49A4(void) {
+/* func_801F49A4 */
+MATCH void Area_SetCellCodes_801F49A4(void) {
     Area_CellSetCode(15, 60, 0xC0);
     Area_CellSetCode(16, 60, 0xC0);
     Area_CellSetCode(15, 59, 0xA1);
     Area_CellSetCode(16, 59, 0xA1);
 }
 
-MATCH void func_801F49FC(void) {
+/* func_801F49FC */
+MATCH void Area_SetCellCodes_801F49FC(void) {
     Area_CellSetCode(28, 3, 0);
     Area_CellSetCode(29, 3, 0);
     Area_CellSetCode(31, 21, 0x50);
     Area_CellSetCode(31, 22, 0x50);
 }
 
-MATCH void func_801F4A54(void) {
+/* func_801F4A54 */
+MATCH void Area_SetCellCodes_801F4A54(void) {
     Area_CellSetCode(28, 3, 0xC0);
     Area_CellSetCode(29, 3, 0xC0);
     Area_CellSetCode(32, 21, 0xA1);
     Area_CellSetCode(32, 22, 0xA1);
 }
 
-MATCH void func_801F4AAC(void) {
+/* func_801F4AAC */
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(56, 71, 0);
     Area_CellSetCode(56, 72, 0);
     Area_CellSetCode(57, 71, 0);

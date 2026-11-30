@@ -73,7 +73,8 @@ MATCH void func_801F2D28(s32 scale) {
     g_GfxPalettePending = 1;
 }
 
-MATCH void func_801F2E04(void) {
+/* func_801F2E04 */
+MATCH void Area_StartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
     GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F4324);
     SELF(Actor)->mirror = 1;
@@ -274,7 +275,8 @@ MATCH void func_801F3854(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F39B4(void) {
+/* func_801F39B4 */
+MATCH void Area_StartPaletteAnimation_801F39B4(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
     GFX_PaletteStartAnimation(SELF(u8), D_801F4368);
     SELF(Actor)->mirror = 1;
@@ -282,7 +284,8 @@ MATCH void func_801F39B4(void) {
     Script_Select(0);
 }
 
-MATCH void func_801F3A24(void) {
+/* func_801F3A24 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F43EC, SELF(Actor)->header.mode);
 }
 

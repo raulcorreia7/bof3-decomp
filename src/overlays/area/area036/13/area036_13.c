@@ -14,7 +14,8 @@ MATCH s32 Area_TestStepTrigger(s32 x, s32 y) {
     return Area_StepIntoTrigger(x, y, 0x23);
 }
 
-MATCH void func_801F2D18(void) {
+/* func_801F2D18 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F3304, SELF(Actor)->header.mode);
 }
 

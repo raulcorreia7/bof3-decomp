@@ -12,16 +12,19 @@ void func_801F2DAC(void);
 /* func_801F2E64 */
 void Area_ShrinkDisc(void);
 /* func_801F2EE4 */
-void func_801F30A8(void);
+/* func_801F30A8 */
+void Area_RunMode(void);
 void func_801F30EC(void);
 /* func_801F35B4 */
 void func_801F363C(void);
 /* func_801F36A0 */
 void UI_MessageClear(void);
-void func_801F36E4(void);
+/* func_801F36E4 */
+void Area_RunSubStep(void);
 void func_801F3728(void);
 void func_801F378C(void);
-void func_801F3800(void);
+/* func_801F3800 */
+void Area_RunSubStep_801F3800(void);
 void func_801F3844(void);
 void func_801F3920(void);
 void func_801F3C18(void);

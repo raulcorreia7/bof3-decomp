@@ -2,7 +2,10 @@
 g_MenuMasterStep = { addr = 0x801D4285, source = "Current step of the master menu (retail text Master), indexing the step handlers." }
 g_MenuMasterSubStep = { addr = 0x801D4286, source = "Current sub-step of the master menu that the step handlers advance." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_RunStep_801F2C04 = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_RunStep = { addr = 0x801F31AC, type = "func", source = "body runs the table the task mode or step selects" }
+Area_AnswerSetupParty = { addr = 0x801F3A48, type = "func", source = "choice picks Scene_SetupParty variant" }
+Area_AnswerSetupParty_801F3AA0 = { addr = 0x801F3AA0, type = "func", source = "choice picks Scene_SetupParty variant" }
 UI_MessageClearRequest = { addr = 0x801F3B08, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_VARIANT." }
 Area_AnswerMasterSubStep3 = { addr = 0x801F3CD4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F3D04, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
@@ -11,3 +14,7 @@ Area_AnswerComeAgain_801F3D78 = { addr = 0x801F3D78, type = "func", source = "Se
 UI_MessageClear = { addr = 0x801F3DBC, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
 Area_SetCameraZOffset = { addr = 0x801F3E00, type = "func", source = "Sets g_AreaCameraOffsetZ to -0x100, the Z shift of the camera, and g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetZ = { addr = 0x801F3E20, type = "func", source = "Zeroes g_AreaCameraOffsetZ, the Z shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
+Area_RunSubStep = { addr = 0x801F3E3C, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_ClearCellCodes = { addr = 0x801F41F8, type = "func", source = "a run of Area_CellSetCode calls" }
+Area_StartScrollRoute = { addr = 0x801F4230, type = "func", source = "Area_ScrollStartRoute call" }
+Area_StartMasterEvent = { addr = 0x801F4250, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }

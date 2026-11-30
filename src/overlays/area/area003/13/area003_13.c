@@ -28,14 +28,16 @@ MATCH void Area_AnswerMasterComeBackStronger_801F2CEC(void) {
 
 #include "overlays/area/shared/Area_ClearCellCodes.h"
 
-MATCH void func_801F2D88(void) {
+/* func_801F2D88 */
+MATCH void Area_SetCellCodes(void) {
     Area_CellSetCode(85, 28, 0xC0);
     Area_CellSetCode(85, 29, 0xC0);
     Area_CellSetCode(84, 28, 0xA1);
     Area_CellSetCode(84, 29, 0xA1);
 }
 
-MATCH s32 func_801F2DE0(void) {
+/* func_801F2DE0 */
+MATCH s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 0;

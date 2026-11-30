@@ -425,7 +425,8 @@ MATCH void func_801F3C78(void) {
     Area_SetFacingOffsetX(3);
 }
 
-MATCH void func_801F3CE4(void) {
+/* func_801F3CE4 */
+MATCH void Area_AnswerPickScript(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_ScriptVars[0] = 0x23;

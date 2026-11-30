@@ -3,7 +3,7 @@
 /* The loader-verified payload id. */
 u32 D_801F2C00 = 84;
 
-/* Work-state handlers; func_801F30A8 enters the same table at its sixth entry (D_801F3F80). */
+/* Work-state handlers; Area_RunMode enters the same table at its sixth entry (D_801F3F80). */
 static const Callback s_MarkerModeRoutines[8] = {
     Actor_TrackFocus, func_801F2D18, func_801F2DAC, Area_ShrinkDisc, Area_ClearActor, func_801F30EC, Actor_Reveal, Actor_FreePaletteFades,
 };
@@ -135,7 +135,8 @@ MATCH void Area_ClearActor(void) {
 
 #include "shared/GFX_DrawShadedDisc.h"
 
-MATCH void func_801F30A8(void) {
+/* func_801F30A8 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F3F80, SELF(Actor)->header.mode);
 }
 

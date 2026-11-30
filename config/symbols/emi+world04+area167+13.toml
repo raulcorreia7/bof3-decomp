@@ -12,9 +12,12 @@ Area_MyriaWorkersCueLiftStart = { addr = 0x801F3624, type = "func", source = "Pl
 Area_MyriaWorkersCueLiftWaitCue = { addr = 0x801F36FC, type = "func", source = "Waits for scene mode bit 0x10, then plays a sound; port routine as evidence" }
 Area_MyriaWorkersCueFlagRun = { addr = 0x801F3764, type = "func", source = "Dispatches the cued flag effect's steps; port routine as evidence" }
 Area_MyriaWorkersCueFlagWaitCue = { addr = 0x801F37A8, type = "func", source = "Waits for scene mode bit 0x20, then plays a sound and sets a flag; port routine as evidence" }
+Area_AnswerStartScript = { addr = 0x801F3E54, type = "func", source = "AREA167_START_SCRIPT_ON_IDLE" }
+Area_AnswerStartScript_801F3EB4 = { addr = 0x801F3EB4, type = "func", source = "AREA167_START_SCRIPT_ON_IDLE" }
 Area_MyriaWorkersSetSceneMode2 = { addr = 0x801F3F14, type = "func", source = "area167 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_EndCutscene = { addr = 0x801F3F28, type = "func", source = "Clears scene event flag 0x46 (g_SceneEventFlags) and returns g_AreaSceneMode to 0." }
 Area_MyriaWorkersSkipScriptUnlessFlag75 = { addr = 0x801F40F4, type = "func", source = "area167 routine; role read from the body, the PC port routine at the same address agrees" }
 Actor_PlaceAtFocus = { addr = 0x801F4434, type = "func", source = "Copies D_80147A8C, g_AreaFocusY and D_80147A94 into the actor position at bytes 0x34, 0x38 and 0x3C." }
 Area_SetSceneMode1 = { addr = 0x801F446C, type = "func", source = "Sets g_AreaSceneMode to 1." }
 Area_MyriaWorkersSetSceneMode16 = { addr = 0x801F4480, type = "func", source = "area167 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_TestEventTrigger = { addr = 0x801F48B4, type = "func", source = "position test that starts a scene event" }

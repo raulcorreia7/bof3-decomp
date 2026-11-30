@@ -39,7 +39,8 @@ MATCH void Area_AnswerMasterFarewell_801F2D04(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA113_MASTER_FAREWELL);
 }
 
-MATCH void func_801F2D48(void) {
+/* func_801F2D48 */
+MATCH void Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = SCENE_EVENT_MASTER;
     g_SceneEventState.selection = 6;

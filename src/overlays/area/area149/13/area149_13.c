@@ -2,7 +2,8 @@
 #include "area149_13.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F37D0, SELF(Actor)->header.mode);
 }
 
@@ -65,7 +66,8 @@ MATCH void Area_DrawScreenTint(void) {
 #include "overlays/area/shared/Actor_PlaceAtFocus.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F2EFC(void) {
+/* func_801F2EFC */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4580, SELF(Actor)->unk_04);
 }
 

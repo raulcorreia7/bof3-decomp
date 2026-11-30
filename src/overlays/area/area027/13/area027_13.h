@@ -23,9 +23,11 @@ void      func_801F32B0(void);
 void      func_801F33A8(void);
 POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture);
 void      func_801F3618(void);
-void      func_801F3650(void);
+/* func_801F3650 */
+void      Area_AnswerPickScript(void);
 void      func_801F3710(void);
-void      func_801F376C(void);
+/* func_801F376C */
+void      Area_ClearCellCodes(void);
 void      func_801F37E4(void);
 void      func_801F394C(void);
 

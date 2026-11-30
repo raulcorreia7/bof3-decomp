@@ -36,7 +36,8 @@ MATCH void Area_EnterWyndiaTeleporter(void) {
 
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 
-MATCH void func_801F2D90(void) {
+/* func_801F2D90 */
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(71, 8, 0);
     Area_CellSetCode(72, 8, 0);
     Area_CellSetCode(73, 8, 0);
@@ -45,7 +46,8 @@ MATCH void func_801F2D90(void) {
     Area_CellSetCode(73, 9, 0);
 }
 
-MATCH void func_801F2E08(void) {
+/* func_801F2E08 */
+MATCH void Area_SetCellCodes(void) {
     Area_CellSetCode(71, 8, 192);
     Area_CellSetCode(72, 8, 192);
     Area_CellSetCode(73, 8, 192);
@@ -92,7 +94,8 @@ MATCH s32 func_801F2F34(void) {
     return 0;
 }
 
-MATCH void func_801F2FD0(void) {
+/* func_801F2FD0 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F3824, SELF(Actor)->header.mode);
 }
 

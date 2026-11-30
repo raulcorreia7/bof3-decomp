@@ -111,7 +111,8 @@ MATCH void func_801F2EEC(void) {
 
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
-MATCH void func_801F341C(void) {
+/* func_801F341C */
+MATCH void Area_RunMode_801F341C(void) {
     SYS_DISPATCH_BYTE(D_801F534C, SELF(Actor)->header.mode);
 }
 

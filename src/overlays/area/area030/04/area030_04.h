@@ -510,11 +510,13 @@ void func_801D0CDC(void);
 void func_801D0DDC(void);
 void func_801D0E40(void);
 void func_801D0E9C(void);
-void func_801D0F18(void);
+/* func_801D0F18 */
+void Fishing_RunSubStep(void);
 void func_801D0F5C(void);
 void func_801D10AC(void);
 void func_801D11C0(void);
-void func_801D12C8(void);
+/* func_801D12C8 */
+void Fishing_RunSubStep_801D12C8(void);
 void func_801D130C(void);
 void func_801D1434(void);
 void func_801D1538(void);
@@ -590,7 +592,8 @@ void func_801D5398(void);
 void func_801D54F8(void);
 void func_801D5574(void);
 void func_801D56F4(void);
-void func_801D576C(void);
+/* func_801D576C */
+void Fishing_RunSubStep_801D576C(void);
 void func_801D57B0(void);
 void func_801D5958(void);
 void func_801D5A48(void);

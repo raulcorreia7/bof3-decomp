@@ -276,34 +276,39 @@ MATCH void func_801F38DC(void) {
     }
 }
 
-MATCH s32 func_801F3A34(void) {
+/* func_801F3A34 */
+MATCH s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 11;
     return 0;
 }
 
-MATCH s32 func_801F3A6C(void) {
+/* func_801F3A6C */
+MATCH s32 Area_StartMasterEvent_801F3A6C(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 12;
     return 0;
 }
 
-MATCH s32 func_801F3AA4(void) {
+/* func_801F3AA4 */
+MATCH s32 Area_StartMasterEvent_801F3AA4(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 14;
     return 0;
 }
 
-MATCH s32 func_801F3ADC(void) {
+/* func_801F3ADC */
+MATCH s32 Area_StartMasterEvent_801F3ADC(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 13;
     return 0;
 }
 
-MATCH void func_801F3B14(void) {
+/* func_801F3B14 */
+MATCH void Area_ToggleScrollLock(void) {
     g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
 }

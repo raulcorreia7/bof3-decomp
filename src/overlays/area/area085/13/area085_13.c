@@ -65,7 +65,8 @@ MATCH void Area_GarrFightFlashCount(void) {
     Area_GarrFightRedrawSprites();
 }
 
-MATCH void func_801F2EB0(void) {
+/* func_801F2EB0 */
+MATCH void Area_DrawGarrFight(void) {
     Area_DrawScreenTint();
     Area_GarrFightRedrawSprites();
 }

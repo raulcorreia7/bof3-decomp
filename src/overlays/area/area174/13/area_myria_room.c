@@ -1,7 +1,8 @@
 /* area174: code that recurs in other area overlays. */
 #include "area174_13.h"
 
-MATCH void func_801F3C8C(void) {
+/* func_801F3C8C */
+MATCH void Area_StartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
     GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F66D4);
     SELF(Actor)->mirror = 1;
@@ -257,7 +258,8 @@ MATCH void Scene_WaitEmi(void) {
     }
 }
 
-MATCH void func_801F4F6C(void) {
+/* func_801F4F6C */
+MATCH void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_ScenarioState.step = 0x1E;

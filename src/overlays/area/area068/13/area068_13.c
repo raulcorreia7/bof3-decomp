@@ -1,7 +1,8 @@
 /* area068: one source file; the bytes show no boundary inside this image. */
 #include "area068_13.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMode_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F3FF4, SELF(Actor)->header.mode);
 }
 
@@ -349,7 +350,8 @@ MATCH void func_801F37F0(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F381C(void) {
+/* func_801F381C */
+MATCH void Area_AnswerPickMessageScript(void) {
     s8 state;
 
     state              = g_UIMessageChoice;
@@ -366,7 +368,8 @@ MATCH void func_801F381C(void) {
     }
 }
 
-MATCH void func_801F386C(void) {
+/* func_801F386C */
+MATCH void Area_AnswerPickMessageScript_801F386C(void) {
     s32 sel;
     u8  value;
 
@@ -429,7 +432,8 @@ MATCH void func_801F3A98(void) {
     Area_ProbeParty(2, D_801F4060, 4);
 }
 
-MATCH void func_801F3B18(void) {
+/* func_801F3B18 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4DCC, SELF(Actor)->unk_04);
 }
 
@@ -445,7 +449,8 @@ MATCH void func_801F3B9C(void) {
     AREA_SLIDE_ACTOR_STEP(D_801F4DCC);
 }
 
-MATCH void func_801F3C2C(void) {
+/* func_801F3C2C */
+MATCH void Area_RunSubStep_801F3C2C(void) {
     SYS_DISPATCH_BYTE(D_801F4DE4, SELF(Actor)->unk_04);
 }
 

@@ -35,3 +35,4 @@ Area_SubCameraOffsetY2 = { addr = 0x801F41E0, type = "func", source = "Subtracts
 Area_ResetCameraOffsetY = { addr = 0x801F4208, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_HugeSlugSetSceneFlag60 = { addr = 0x801F4524, type = "func", source = "area119 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_HugeSlugClearSceneFlag60 = { addr = 0x801F4554, type = "func", source = "area119 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_AnswerPickScript = { addr = 0x801F4584, type = "func", source = "choice selects the script variable value" }

@@ -1,5 +1,6 @@
 ["emi/world04/area196/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_DrawRingCone = { addr = 0x801F3030, type = "func", source = "Draws sixteen rotated copies of a tapered ring of gouraud quads around the party leader, with two scaled sprites on each rim; the step routines of the effect call it with a tint." }
 UI_MessageShowParty = { addr = 0x801F3F90, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }
 Area_ShowPartyMessage1 = { addr = 0x801F4054, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[1] lists." }

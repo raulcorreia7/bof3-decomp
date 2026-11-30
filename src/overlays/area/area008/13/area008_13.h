@@ -28,10 +28,13 @@ extern char        WORLD00_AREA008_D_801F2C10[];
 extern Callback    g_AreaModeRoutines[10];
 
 void func_801F2D24(void);
+/* func_801F2F24 */
+void Area_DrawSelectMode(void);
 void func_801F2F78(void);
 void func_801F3010(void);
 void func_801F30B8(void);
-void func_801F317C(void);
+/* func_801F317C */
+void Area_DrawSelectMode_801F317C(void);
 void func_801F31D0(void);
 void func_801F3288(void);
 void func_801F32AC(void);
@@ -54,8 +57,10 @@ void func_801F3BB4(void);
 void func_801F3C2C(void);
 void func_801F3D18(void);
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
-void func_801F42D4(void);
-void func_801F4334(void);
+/* func_801F42D4 */
+void Area_AnswerPickMessageScript(void);
+/* func_801F4334 */
+void Area_SetCellCodes(void);
 /* func_801F437C */
 void Area_ShowMasterTestFailed(void);
 /* func_801F43C8 */

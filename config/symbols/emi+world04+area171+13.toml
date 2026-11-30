@@ -1,3 +1,7 @@
 ["emi/world04/area171/13"]
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x58, source = "The switch table of func_801F3B4C: 22 jump targets of its jr dispatch." }
+Area_RunStep = { addr = 0x801F2C5C, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_StartEntryCell = { addr = 0x801F2CA0, type = "func", source = "Starts the work at the entry cell the payload's coordinate tables name: sets its cell and terrain height, queues the away check at the entry cell and runs the area update." }
+Area_AnswerStartInn = { addr = 0x801F34F8, type = "func", source = "Scene_StartEvent(SCENE_EVENT_INN)" }
+Area_ClearCellEventFlag = { addr = 0x801F3764, type = "func", source = "clears the trigger flag when the cell type differs" }
+Area_TestCellEventTrigger = { addr = 0x801F3EBC, type = "func", source = "cell type and flag test that starts a scene event" }

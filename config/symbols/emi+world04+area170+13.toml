@@ -25,6 +25,7 @@ Area_HeShellsDrawGate = { addr = 0x801F4640, type = "func", source = "Draws the 
 Area_StartEvent25Step5 = { addr = 0x801F4950, type = "func", source = "Clears the message request, then starts scene event 0x25 at step 5 once the menu selection is idle." }
 Area_StartEvent25StepF = { addr = 0x801F49A4, type = "func", source = "Clears the message request, then starts scene event 0x25 at step 0xF once the menu selection is idle." }
 Area_StartEvent25Step19 = { addr = 0x801F49F8, type = "func", source = "Clears the message request, then starts scene event 0x25 at step 0x19 once the menu selection is idle." }
+Area_AnswerPickStep = { addr = 0x801F4A4C, type = "func", source = "armed selection picks the scene event step" }
 Area_HeShellsSetGameFlags1010 = { addr = 0x801F4A7C, type = "func", source = "area170 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_HeShellsClearGameFlags1010 = { addr = 0x801F4A9C, type = "func", source = "area170 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_HeShellsSetEventFlag103 = { addr = 0x801F56E0, type = "func", source = "area170 routine; role read from the body, the PC port routine at the same address agrees" }

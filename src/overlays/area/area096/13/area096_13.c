@@ -3,7 +3,8 @@
 
 /* area096's code in link order: one translation unit for the whole .text run. */
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3614, SELF(Actor)->header.step);
 }
 
@@ -148,7 +149,8 @@ MATCH void func_801F34AC(void) {
     g_ScriptState->cursor += 2;
 }
 
-MATCH void func_801F3534(void) {
+/* func_801F3534 */
+MATCH void Area_ToggleCellCode_801F3534(void) {
     if ((Area_CellGetCode(65, 57) & BYTE_MASK) == 0) {
         Area_CellSetCode(65, 57, 0x10);
     } else {

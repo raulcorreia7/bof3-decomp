@@ -1,5 +1,12 @@
 ["emi/world03/area132/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_DoNothing = { addr = 0x801F2DA8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_RunMode_801F2DB0 = { addr = 0x801F2DB0, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunStep = { addr = 0x801F2DF4, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_RunStep_801F2F54 = { addr = 0x801F2F54, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_RunMode_801F307C = { addr = 0x801F307C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_FindFreeEffectRow = { addr = 0x801F3800, type = "func", source = "first work row whose in-use byte is zero" }
+Area_ClearEffectRows = { addr = 0x801F385C, type = "func", source = "clears the in-use byte of each of the 32 work rows" }
 Area_JunkBoatDisableSceneMode = { addr = 0x801F3CA0, type = "func", source = "area132 routine; role read from the body, the PC port routine at the same address agrees" }
 D_801F4A88 = { addr = 0x801F4A88, source = "func_801F3800 and func_801F385C use this work-slot pointer" }

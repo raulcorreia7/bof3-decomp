@@ -8,7 +8,8 @@ MATCH void Area_Update(void) {
     AREA_DRAW_FLOOR_QUAD((SELF(Actor)->direction << 21) | 0x151010F);
 }
 
-MATCH void func_801F3418(void) {
+/* func_801F3418 */
+MATCH void Area_RunStep_801F3418(void) {
     SYS_DISPATCH_BYTE(D_801F3718 + 0x20, SELF(Actor)->header.step);
 }
 

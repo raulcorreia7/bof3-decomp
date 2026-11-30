@@ -4,7 +4,8 @@
 #include "shared/Area_DrawHUDBanner.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F41A8(void) {
+/* func_801F41A8 */
+MATCH void Area_RunMode_801F41A8(void) {
     SYS_DISPATCH_BYTE(D_801F57E0, SELF(Actor)->header.mode);
 }
 

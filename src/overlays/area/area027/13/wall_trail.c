@@ -158,7 +158,8 @@ u8 D_801F3ACC[4760] = {
     0xBC, 0x3B, 0x1F, 0x80, 0x13, 0x47, 0x00, 0x00, 0x04, 0x4D, 0x1F, 0x80, 0x00, 0x00, 0x00, 0x00, 0x18, 0x4D, 0x1F, 0x80, 0x00, 0x00, 0x00, 0x00,
 };
 
-MATCH void func_801F2C30(void) {
+/* func_801F2C30 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(s_WallTrailModeRoutines, SELF(Actor)->header.mode);
 }
 
@@ -428,7 +429,8 @@ MATCH void func_801F3618(void) {
     }
 }
 
-MATCH void func_801F3650(void) {
+/* func_801F3650 */
+MATCH void Area_AnswerPickScript(void) {
     u8 value;
 
     g_UIMessageRequest = RESET_SENTINEL;
@@ -445,7 +447,8 @@ MATCH void func_801F3650(void) {
     g_ScriptVars[0] = value;
 }
 
-MATCH void func_801F3690(void) {
+/* func_801F3690 */
+MATCH void Area_AnswerPickScript_801F3690(void) {
     u8 value;
 
     g_UIMessageRequest = RESET_SENTINEL;
@@ -462,7 +465,8 @@ MATCH void func_801F3690(void) {
     g_ScriptVars[0] = value;
 }
 
-MATCH void func_801F36D0(void) {
+/* func_801F36D0 */
+MATCH void Area_AnswerPickScript_801F36D0(void) {
     u8 value;
 
     g_UIMessageRequest = RESET_SENTINEL;
@@ -495,7 +499,8 @@ MATCH void func_801F3710(void) {
     slot->type         = 0x2F;
 }
 
-MATCH void func_801F376C(void) {
+/* func_801F376C */
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(39, 37, 0);
     Area_CellSetCode(39, 38, 0);
     Area_CellSetCode(39, 39, 0);

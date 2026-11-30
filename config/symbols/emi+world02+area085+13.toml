@@ -3,6 +3,7 @@ g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first
 Area_GarrFightFlashRun = { addr = 0x801F2C04, type = "func", source = "Dispatches the flash effect's mode routines; port routine at the same address as evidence" }
 Area_GarrFightFlashFadeIn = { addr = 0x801F2CB4, type = "func", source = "Fades the flash in over its timer; port routine as evidence" }
 Area_GarrFightFlashCount = { addr = 0x801F2E2C, type = "func", source = "Counts the flash's timer down; port routine as evidence" }
+Area_DrawGarrFight = { addr = 0x801F2EB0, type = "func", source = "Area_DrawScreenTint then Area_GarrFightRedrawSprites" }
 Area_DrawScreenTint = { addr = 0x801F2ED8, type = "func", source = "Draws a semi-transparent tile over the whole screen in the colour of the task tint." }
 Area_GarrFightRedrawSprites = { addr = 0x801F2FCC, type = "func", source = "Makes each sprite record current and redraws it; port routine as evidence" }
 Area_GarrFightBlinkRun = { addr = 0x801F309C, type = "func", source = "Dispatches the blink effect's mode routines; port routine as evidence" }

@@ -14,7 +14,8 @@ extern u8 D_801F4CE4;
 void Area_TurnSpinEffect(void);
 void func_801F2D5C(s32* center, s32 radius);
 void func_801F2E04(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
-void func_801F300C(void);
+/* func_801F300C */
+void Area_AnswerPickMessageScript(void);
 void func_801F30D4(void);
 void func_801F30FC(void);
 void func_801F3124(void);

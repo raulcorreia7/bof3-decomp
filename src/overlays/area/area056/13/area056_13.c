@@ -125,27 +125,33 @@ MATCH void func_801F2FFC(void) {
     }
 }
 
-MATCH void func_801F30A4(void) {
+/* func_801F30A4 */
+MATCH void Area_AnswerSelectMessage(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 9);
 }
 
-MATCH void func_801F30CC(void) {
+/* func_801F30CC */
+MATCH void Area_AnswerSelectMessage_801F30CC(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0xA);
 }
 
-MATCH void func_801F30F4(void) {
+/* func_801F30F4 */
+MATCH void Area_AnswerSelectMessage_801F30F4(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0xB);
 }
 
-MATCH void func_801F311C(void) {
+/* func_801F311C */
+MATCH void Area_AnswerSelectMessage_801F311C(void) {
     WORLD_SELECT_ANSWER_MESSAGE_ON_VALUE(2, 0xC);
 }
 
-MATCH void func_801F3144(void) {
+/* func_801F3144 */
+MATCH void Area_AnswerSelectMessage_801F3144(void) {
     WORLD_SELECT_ANSWER_MESSAGE_ON_VALUE(1, 0xD);
 }
 
-MATCH void func_801F316C(void) {
+/* func_801F316C */
+MATCH void Area_AnswerSelectMessage_801F316C(void) {
     WORLD_SELECT_ANSWER_MESSAGE_ON_VALUE(1, 0xE);
 }
 
@@ -181,7 +187,8 @@ MATCH void func_801F3200(void) {
     Area_CellSetPalette(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
 }
 
-MATCH void func_801F3284(void) {
+/* func_801F3284 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F3898, SELF(Actor)->unk_04);
 }
 
@@ -231,7 +238,8 @@ MATCH void func_801F3440(void) {
 MATCH void Area_DoNothing(void) {
 }
 
-MATCH s32 func_801F346C(void) {
+/* func_801F346C */
+MATCH s32 Area_PressSwitch(void) {
     s32 bit;
 
     SYS_SetFlag(g_SceneEventFlags, 110);

@@ -3,7 +3,8 @@
 #include "area/map.h"
 #include "scenario/state.h"
 
-MATCH void func_801F4B00(void) {
+/* func_801F4B00 */
+MATCH void Area_RunStepGauge(void) {
     (*D_801F689C[SELF(Actor)->header.step])();
     Area_UpdateRunGauge();
 }
@@ -12,7 +13,7 @@ MATCH void func_801F4B00(void) {
 
 /* func_801F4B4C */
 MATCH void Area_SteelBeachWalkLeaderByPad(s32 input) {
-    AREA_WALK_BY_PAD(func_801F5268, func_801F55EC, func_801F50F4);
+    AREA_WALK_BY_PAD(func_801F5268, Area_TestViewInput_801F55EC, func_801F50F4);
 }
 
 #include "overlays/area/shared/Actor_FacingToward.h"
@@ -73,7 +74,8 @@ MATCH void Area_SteelBeachWalkLeaderStep(void) {
 
 #include "overlays/area/shared/Game_RequestMenuOnInput.h"
 
-MATCH bool func_801F55EC(void) {
+/* func_801F55EC */
+MATCH bool Area_TestViewInput_801F55EC(void) {
     if (g_Game.flags & 0x2000) {
         return 0;
     }
@@ -93,7 +95,8 @@ MATCH bool func_801F55EC(void) {
 
 #include "overlays/area/shared/Area_UpdateRunGauge.h"
 
-MATCH void func_801F5918(void) {
+/* func_801F5918 */
+MATCH void Area_RunMode_801F5918(void) {
     SYS_DISPATCH_BYTE(D_801F64E8 + 0x3BC, SELF(Actor)->header.mode);
 }
 
@@ -147,7 +150,8 @@ MATCH void func_801F5B90(void) {
     AREA_UPDATE_TORCH_GAUGE(!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE), (g_Game.members[0].timer == 0), func_801F5AA0, func_801F595C);
 }
 
-MATCH void func_801F5C7C(void) {
+/* func_801F5C7C */
+MATCH void Area_FollowLeaderDraw_801F5C7C(void) {
     SELF(Actor)->pos.x.fixed      = g_Game.members[0].pos.x.fixed;
     SELF(Actor)->pos.y.fixed      = g_Game.members[0].pos.y.fixed;
     COORD_INT(SELF(Actor)->pos.z) = COORD_INT(g_Game.members[0].pos.z);

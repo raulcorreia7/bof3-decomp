@@ -3,7 +3,8 @@
 
 #include "shared/Area_InitSpin.h"
 
-MATCH void func_801F31E8(void) {
+/* func_801F31E8 */
+MATCH void Area_RunMode_801F31E8(void) {
     SYS_DISPATCH_BYTE(D_801F3ED8 + 0xC, SELF(Actor)->header.mode);
 }
 

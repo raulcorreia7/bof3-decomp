@@ -1,16 +1,22 @@
 ["emi/world03/area134/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_DoNothing = { addr = 0x801F33B8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearActor = { addr = 0x801F3420, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_RunMode_801F3560 = { addr = 0x801F3560, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_DoNothing_801F3D38 = { addr = 0x801F3D38, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DoNothing_801F3D40 = { addr = 0x801F3D40, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearActor_801F3D48 = { addr = 0x801F3D48, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ClearActor_801F3D68 = { addr = 0x801F3D68, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_DispatchMode = { addr = 0x801F3E0C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearActor_801F41B0 = { addr = 0x801F41B0, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_RunMode_801F41D0 = { addr = 0x801F41D0, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunMode_801F4344 = { addr = 0x801F4344, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ClearActor_801F453C = { addr = 0x801F453C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_RunMode_801F455C = { addr = 0x801F455C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ClearActor_801F46AC = { addr = 0x801F46AC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ClearActor_801F46CC = { addr = 0x801F46CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_FindFreeEffectRow = { addr = 0x801F4938, type = "func", source = "first work row whose in-use byte is zero" }
 Area_ClearWorkColumn = { addr = 0x801F4974, type = "func", source = "Zeroes byte 0 of each of the 0x80 work rows, 0x14 bytes apart." }
 Area_AddCameraOffsetX2 = { addr = 0x801F5194, type = "func", source = "Adds 2 to g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SubCameraOffsetX2 = { addr = 0x801F51BC, type = "func", source = "Subtracts 2 from g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }

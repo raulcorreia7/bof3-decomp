@@ -3,7 +3,8 @@
 
 #include "shared/Area_DrawHUDBanner.h"
 
-MATCH void func_801F4038(void) {
+/* func_801F4038 */
+MATCH void Area_RunMode_801F4038(void) {
     SYS_DISPATCH_BYTE(D_801F4C48 + 0x1BC, SELF(Actor)->header.mode);
 }
 
@@ -34,7 +35,8 @@ MATCH void Actor_Fly(void) {
     Area_AddGridActor();
 }
 
-MATCH void func_801F448C(void) {
+/* func_801F448C */
+MATCH void Area_RunMode_801F448C(void) {
     SYS_DISPATCH_BYTE(D_801F4C48 + 0x1E0, SELF(Actor)->header.mode);
 }
 

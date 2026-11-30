@@ -35,7 +35,8 @@ MATCH void Area_AnswerMasterComeBackStronger_801F2CF4(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA061_MASTER_COME_BACK_STRONGER);
 }
 
-MATCH s32 func_801F2D38(void) {
+/* func_801F2D38 */
+MATCH s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 1;

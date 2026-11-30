@@ -1,4 +1,6 @@
 ["emi/world02/area102/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_TickTaskTimer = { addr = 0x801F2D04, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_RunStep_801F3264 = { addr = 0x801F3264, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_TickTaskTimer_801F3388 = { addr = 0x801F3388, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }

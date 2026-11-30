@@ -1,7 +1,8 @@
 /* area048: one source file; the bytes show no boundary inside this image. */
 #include "area048_13.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F4D68, SELF(Actor)->header.mode);
 }
 
@@ -263,7 +264,8 @@ MATCH void func_801F3AE4(u16 angle, s32 pos, s32 variant) {
     PopMatrix();
 }
 
-MATCH void func_801F3D60(void) {
+/* func_801F3D60 */
+MATCH void Area_RunStep_801F3D60(void) {
     SYS_DISPATCH_BYTE(D_801F4E54, SELF(Actor)->header.step);
 }
 

@@ -535,7 +535,8 @@ MATCH void Area_HugeSlugClearSceneFlag60(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
 }
 
-MATCH void func_801F4584(void) {
+/* func_801F4584 */
+MATCH void Area_AnswerPickScript(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {
         case 0:

@@ -27,7 +27,8 @@ MATCH void Area_StartScrollRoute3(void) {
     Area_ScrollStartRoute(3);
 }
 
-MATCH void func_801F2CB4(void) {
+/* func_801F2CB4 */
+MATCH void Area_StartScrollRoute(void) {
     Area_ScrollStartRoute(4);
 }
 

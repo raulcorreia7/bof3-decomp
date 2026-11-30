@@ -1,6 +1,7 @@
 #include "area008_13.h"
 
-MATCH void func_801F2C18(void) {
+/* func_801F2C18 */
+MATCH void Area_RunMode_801F2C18(void) {
     SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
@@ -79,7 +80,8 @@ MATCH void func_801F2E1C(void) {
     }
 }
 
-MATCH void func_801F2F24(void) {
+/* func_801F2F24 */
+MATCH void Area_DrawSelectMode(void) {
     FieldSelectDrawMode();
 }
 
@@ -141,7 +143,8 @@ MATCH void func_801F30B8(void) {
     }
 }
 
-MATCH void func_801F317C(void) {
+/* func_801F317C */
+MATCH void Area_DrawSelectMode_801F317C(void) {
     FieldSelectDrawMode();
 }
 

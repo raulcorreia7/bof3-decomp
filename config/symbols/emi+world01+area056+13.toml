@@ -1,3 +1,11 @@
 ["emi/world01/area056/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_AnswerSelectMessage = { addr = 0x801F30A4, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
+Area_AnswerSelectMessage_801F30CC = { addr = 0x801F30CC, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
+Area_AnswerSelectMessage_801F30F4 = { addr = 0x801F30F4, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
+Area_AnswerSelectMessage_801F311C = { addr = 0x801F311C, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
+Area_AnswerSelectMessage_801F3144 = { addr = 0x801F3144, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
+Area_AnswerSelectMessage_801F316C = { addr = 0x801F316C, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
+Area_RunSubStep = { addr = 0x801F3284, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_DoNothing = { addr = 0x801F3464, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_PressSwitch = { addr = 0x801F346C, type = "func", source = "sets a switch flag; sets the completion flag when the four are set" }

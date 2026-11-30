@@ -1,7 +1,8 @@
 /* area039: one source file; the bytes show no boundary inside this image. */
 #include "area039_13.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4C10, SELF(Actor)->unk_04);
 }
 
@@ -40,17 +41,20 @@ MATCH void func_801F2D54(void) {
     }
 }
 
-MATCH void func_801F2DE4(void) {
+/* func_801F2DE4 */
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(67, 54, 0);
     Area_CellSetCode(68, 54, 0);
 }
 
-MATCH void func_801F2E1C(void) {
+/* func_801F2E1C */
+MATCH void Area_SetCellCodes(void) {
     Area_CellSetCode(88, 13, 0x51);
     Area_CellSetCode(89, 13, 0x51);
 }
 
-MATCH void func_801F2E54(void) {
+/* func_801F2E54 */
+MATCH void Area_SetCellCodes_801F2E54(void) {
     Area_CellSetCode(88, 13, 0x50);
     Area_CellSetCode(89, 13, 0x50);
 }
@@ -68,15 +72,18 @@ MATCH void Area_PauseBGM(void) {
     SND_BGMPause(g_SndBGMId);
 }
 
-MATCH void func_801F2EC4(void) {
+/* func_801F2EC4 */
+MATCH void Area_PlayMusic(void) {
     SND_BGMPlay(0xA3, 0x64, 8);
 }
 
-MATCH void func_801F2EEC(void) {
+/* func_801F2EEC */
+MATCH void Area_LockScroll(void) {
     g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
 }
 
-MATCH void func_801F2F0C(void) {
+/* func_801F2F0C */
+MATCH void Area_GivePassport(void) {
     s32 index;
     u8* item;
 
@@ -93,7 +100,8 @@ MATCH void func_801F2F0C(void) {
     Item_VitalAdd(VITAL_ITEM_PASSPORT);
 }
 
-MATCH void func_801F2F68(void) {
+/* func_801F2F68 */
+MATCH void Area_FadeOutMusic(void) {
     SND_SeqFadeOut(0U, 0, 4, 30);
 }
 

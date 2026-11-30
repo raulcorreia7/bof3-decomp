@@ -1,7 +1,8 @@
 /* area132: one source file; the bytes show no boundary inside this image. */
 #include "area132_13.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F3DD8, SELF(Actor)->header.mode);
 }
 
@@ -30,16 +31,18 @@ MATCH void func_801F2C6C(void) {
 MATCH void Area_DoNothing(void) {
 }
 
-MATCH void func_801F2DB0(void) {
+/* func_801F2DB0 */
+MATCH void Area_RunMode_801F2DB0(void) {
     SYS_DISPATCH_BYTE(D_801F3DE4, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2DF4(void) {
+/* func_801F2DF4 */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3DEC, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F2E38(void) {
-    func_801F385C();
+    Area_ClearEffectRows();
     SELF(Actor)->timer = 64;
     SELF(Actor)->header.step += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
@@ -50,7 +53,7 @@ MATCH void func_801F2E88(void) {
     u8  count;
 
     if (!(SELF(Actor)->timer & 0x3)) {
-        result = func_801F3800();
+        result = Area_FindFreeEffectRow();
         if (result != 0) {
             func_801F37A4(result);
         }
@@ -68,7 +71,8 @@ MATCH void func_801F2F20(void) {
     }
 }
 
-MATCH void func_801F2F54(void) {
+/* func_801F2F54 */
+MATCH void Area_RunStep_801F2F54(void) {
     SYS_DISPATCH_BYTE(D_801F3DF8, SELF(Actor)->header.step);
 }
 
@@ -78,10 +82,10 @@ MATCH void func_801F2F98(void) {
 
     i = 0;
     if (SELF(Actor)->param.unk_0B != 0) {
-        func_801F385C();
+        Area_ClearEffectRows();
     }
     do {
-        effect = func_801F3800();
+        effect = Area_FindFreeEffectRow();
         if (effect != NULL) {
             func_801F37A4(effect);
             FIELD(u16, effect, 0x14u) = 0x80;
@@ -99,7 +103,8 @@ MATCH void func_801F3048(void) {
     }
 }
 
-MATCH void func_801F307C(void) {
+/* func_801F307C */
+MATCH void Area_RunMode_801F307C(void) {
     SYS_DISPATCH_BYTE(D_801F3E00, SELF(Actor)->header.mode);
 }
 
@@ -231,7 +236,8 @@ MATCH void func_801F37A4(u8* effect) {
     effect[2]                = 32;
 }
 
-MATCH u8* func_801F3800(void) {
+/* func_801F3800 */
+MATCH u8* Area_FindFreeEffectRow(void) {
     u8 i;
 
     D_801F4A88 = MEM_PTR(u8, AREA_WORK);
@@ -247,7 +253,8 @@ MATCH u8* func_801F3800(void) {
     return 0;
 }
 
-MATCH void func_801F385C(void) {
+/* func_801F385C */
+MATCH void Area_ClearEffectRows(void) {
     u8 i;
 
     D_801F4A88 = MEM_PTR(u8, AREA_WORK);

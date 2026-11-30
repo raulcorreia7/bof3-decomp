@@ -17,7 +17,8 @@ MATCH void UI_MessageAnswerSelectValue(void) {
     WorldMap_SelectAnswerValue(0xFFFFu, 100, 101);
 }
 
-MATCH void func_801F2CF8(void) {
+/* func_801F2CF8 */
+MATCH void Area_EnableAllDrawFlags(void) {
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
 }
 
@@ -25,7 +26,8 @@ MATCH void func_801F2CF8(void) {
 #include "overlays/area/shared/Area_AddCameraOffsetY20.h"
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
-MATCH void func_801F2D78(void) {
+/* func_801F2D78 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F40F0, SELF(Actor)->unk_04);
 }
 
@@ -56,7 +58,8 @@ MATCH void func_801F2E60(void) {
     }
 }
 
-MATCH void func_801F2EE8(void) {
+/* func_801F2EE8 */
+MATCH void Area_RunSubStep_801F2EE8(void) {
     SYS_DISPATCH_BYTE(D_801F40FC, SELF(Actor)->unk_04);
 }
 

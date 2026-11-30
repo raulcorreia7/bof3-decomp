@@ -432,7 +432,8 @@ MATCH void func_801F3F34(void) {
     }
 }
 
-MATCH void func_801F3FF8(void) {
+/* func_801F3FF8 */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F5718, SELF(Actor)->header.step);
 }
 
@@ -696,7 +697,8 @@ MATCH void func_801F4A98(void) {
     }
 }
 
-MATCH void func_801F4B14(void) {
+/* func_801F4B14 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F63C4, SELF(Actor)->unk_04);
 }
 

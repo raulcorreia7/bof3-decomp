@@ -1,7 +1,8 @@
 /* area136: one source file; the bytes show no boundary inside this image. */
 #include "area136_13.h"
 
-MATCH void func_801F2C3C(void) {
+/* func_801F2C3C */
+MATCH void Area_AnswerStartEvent_801F2C3C(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x13, 0);
@@ -18,14 +19,16 @@ MATCH void Area_AnswerStartEvent(void) {
     }
 }
 
-MATCH void func_801F2CF0(void) {
+/* func_801F2CF0 */
+MATCH void Area_AnswerPickMessageScript(void) {
     g_UIMessageRequest = D_801F43F8[g_UIMessageChoice];
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 6;
     }
 }
 
-MATCH void func_801F2D2C(void) {
+/* func_801F2D2C */
+MATCH void Area_AnswerPickMessageScript_801F2D2C(void) {
     g_UIMessageRequest = D_801F43FC[g_UIMessageChoice];
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 6;
