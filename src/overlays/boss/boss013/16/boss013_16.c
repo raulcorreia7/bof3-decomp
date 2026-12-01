@@ -11,9 +11,7 @@ static void func_800C243C(void);
 static u8   func_800C2138(u32 mode);
 
 /* func_800C181C */
-MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunMode.h"
 
 MATCH void func_800C1860(void) {
     g_BattleCurrentEnemy->script         = D_800C25D8;

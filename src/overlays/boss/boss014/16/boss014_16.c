@@ -11,9 +11,7 @@ static void Boss_ChooseBattleEndingSet2(void);
 static void Boss_EndBattleSet2(void);
 
 /* func_800C1804 */
-MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunMode.h"
 
 /* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {

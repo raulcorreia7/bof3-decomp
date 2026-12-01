@@ -17,9 +17,7 @@ static void Boss_ChooseBattleEndingSet3(void);
 static void Boss_EndBattleSet3(void);
 
 /* func_800C184C */
-MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunMode.h"
 
 MATCH static void func_800C1890(void) {
     EnemyBattler* work;

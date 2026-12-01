@@ -370,9 +370,7 @@ MATCH void Area_TargetEnd(void) {
 }
 
 /* func_801F3A64 */
-MATCH static void Area_RunMode2(void) {
-    SYS_DISPATCH_BYTE(g_AreaMode2Handlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode2.h"
 
 /* Thirty-second field countdown: Area_TimerStart starts it, Area_TimerTick
  * advances it at 30 frames per second, and Area_TimerDrawTime draws

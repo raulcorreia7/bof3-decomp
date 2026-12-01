@@ -8,9 +8,7 @@ static void Boss_EndBattle(void);
 static void func_800C1D7C(void);
 
 /* func_800C1838 */
-MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunMode.h"
 
 /* func_800C187C */
 MATCH static void Boss_InitEnemyAction(void) {
