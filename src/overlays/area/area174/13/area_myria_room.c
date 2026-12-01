@@ -25,7 +25,7 @@ MATCH static void Area_MyriaRoomSpawnEffect9DVariant0(void) {
 
     actor_slot = Actor_FindFreeSpawned();
     if (actor_slot != GAME_NONE) {
-        g_SpawnedActors[actor_slot].header.flags = 1;
+        g_SpawnedActors[actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[actor_slot].type         = 0x9D;
         g_SpawnedActors[actor_slot].unk_06       = 0;
         g_SpawnedActors[actor_slot].screen_y     = 0xA5;
@@ -84,7 +84,7 @@ MATCH static void Area_MyriaRoomSinkAndBrighten(void) {
         scratch->tint.steps.delta.b = tint_c + 2;
     }
     if (COORD_INT(SELF(Actor)->pos.z) == 0xA00) {
-        SELF(Actor)->header.flags &= ~0x20;
+        SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(Actor)->tint.bytes.flags = 0;
         {
             Actor* task            = SELF(Actor);
@@ -207,7 +207,7 @@ MATCH static void Area_MyriaRoomFadeTintUp(void) {
         g_PaletteFades[g_CurrentActor->fade_slot].offset.g += 2;
         g_PaletteFades[g_CurrentActor->fade_slot].offset.b += 2;
     } else {
-        SELF(Actor)->header.flags |= 0x20;
+        SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(Actor)->tint.bytes.flags = 1;
         work                          = SELF(Actor);
         work->tint.steps.delta.r = work->tint.steps.delta.g = work->tint.steps.delta.b = -0x40;
@@ -229,7 +229,7 @@ MATCH static void func_801F4C68(void) {
         SELF(Actor)->tint.bytes.rgb.b -= 4;
         g_ScriptState->cursor -= 2;
     } else {
-        work->header.flags |= 0x40;
+        work->header.flags |= ACTOR_FLAG_HIDDEN;
         SELF(Actor)->work[1] = 0;
     }
 }

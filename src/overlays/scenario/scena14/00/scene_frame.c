@@ -123,7 +123,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 if (slot != 0xFF) {
                     actor               = &g_SpawnedActors[slot];
                     actor->pos.x.fixed  = 0x1C8000;
-                    actor->header.flags = 1;
+                    actor->header.flags = ACTOR_FLAG_IN_USE;
                     actor->type         = 0x98;
                     actor->pos.y.fixed  = 0x268000;
                     actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, 0x268000)) + 0x800000;
@@ -132,7 +132,7 @@ MATCH static void Scene_ModeEnterArea(void) {
         }
     }
     if (g_GameAreaId == AREA_ID_DESERT_OF_DEATH_MAP && SYS_TestFlag(g_SceneFlags, 1)) {
-        g_SpawnedActors[0].header.flags |= 0x40;
+        g_SpawnedActors[0].header.flags |= ACTOR_FLAG_HIDDEN;
     }
     if (g_GameAreaId == AREA_ID_DESERT_CAMP_FIRST) {
         if (g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 5)) {
@@ -240,7 +240,7 @@ MATCH static void func_801F7BA0(void) {
                 SYS_SetFlag(g_SceneFlags, 1);
                 Game_RequestAreaChange(AREA_ID_DESERT_OF_DEATH_MAP, TO_COORD(0x1000), TO_COORD(0x1400), FACING_UP_RIGHT);
                 flags                          = &g_ScenarioState.flags_01;
-                g_SaveData.return_point.facing = 2;
+                g_SaveData.return_point.facing = FACING_UP_RIGHT;
                 g_SaveData.desert.clock        = 0;
                 g_ScenarioState.step           = 2;
                 g_GamePrevSelection            = g_SndBGMId;
@@ -525,7 +525,7 @@ MATCH static void func_801F7FB8(void) {
             slot       = Actor_FindFreeSpawned();
             D_801FC4C0 = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[D_801FC4C0].type   = 0x91;
             }
             g_ScenarioState.step = 31;
@@ -533,7 +533,7 @@ MATCH static void func_801F7FB8(void) {
         case 32:
             Game_RequestAreaChange(AREA_ID_DESERT_OF_DEATH_MAP, TO_COORD(0x1800), TO_COORD(0xC00), FACING_UP_RIGHT);
             flags                          = &g_ScenarioState.flags_01;
-            g_SaveData.return_point.facing = 2;
+            g_SaveData.return_point.facing = FACING_UP_RIGHT;
             g_SaveData.desert.clock        = 0;
             *flags |= 1;
             g_ScenarioState.step = 33;

@@ -102,7 +102,7 @@ MATCH static void Scene_YggdrasilMasterPart2Run(void) {
         case 3:
             g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
             if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = 1;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x252;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -115,7 +115,7 @@ MATCH static void Scene_YggdrasilMasterPart2Run(void) {
             if (g_ScriptVars[0] == 2) {
                 g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
                 if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = 1;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x35A;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -248,7 +248,7 @@ MATCH static void Scene_YggdrasilMasterPart3Run(void) {
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if (slot != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                          = 1;
+                g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x268;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;

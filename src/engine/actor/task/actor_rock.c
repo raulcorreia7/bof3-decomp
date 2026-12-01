@@ -634,7 +634,7 @@ MATCH void Actor_ProjectileFly(void) {
     } else if ((SELF(Actor)->counter & 0x1) == 0) {
         index = Actor_FindFreeSpawned();
         if (index != GAME_NONE) {
-            g_SpawnedActors[index].header.flags = 1;
+            g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[index].type         = 0x1B;
             g_SpawnedActors[index].header.mode  = 3;
         }

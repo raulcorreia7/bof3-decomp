@@ -111,7 +111,7 @@ MATCH static void Scene_OasisRun(void) {
             if (g_SysThreads[2].state) {
                 break;
             }
-            g_GameFlags &= 0xFFF7;
+            g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
             Game_ClearScriptActive();
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;

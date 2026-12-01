@@ -73,7 +73,7 @@ MATCH void Title_WaitInput(void) { /* func_801D0F00 */
         return;
     }
 
-    if (EMI_IsReady() && g_SysThreads[2].state == 0u && (g_PadStates[0].pressed & INPUT_ACTION_BUTTONS) != 0u) {
+    if (EMI_IsReady() && WINDOW_EFFECT_IDLE() && (g_PadStates[0].pressed & INPUT_ACTION_BUTTONS) != 0u) {
         u8  sel;
         u16 bank;
         g_ScenarioState.state_04 = 1u;
@@ -93,7 +93,7 @@ MATCH void Title_WaitInput(void) { /* func_801D0F00 */
 /* func_801D0FB8 */
 MATCH void Title_UpdateChoicePrompt(void) { /* func_801D0FB8 */
     if (g_SysThreads[0].state == 0u) {
-        g_EmiLoadedCharacterIndex               = 0xFFu;
+        g_EmiLoadedCharacterIndex               = GAME_NONE;
         g_SysThreads[1].tail.title_screen.state = 0u;
     } else {
         Title_DrawChoicePrompt();

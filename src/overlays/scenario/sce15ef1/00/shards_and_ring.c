@@ -263,7 +263,7 @@ MATCH static void Scene_Scenario15DissolveSpawnCopy(void) {
         GFX_ClearRect(0x340, 0x100, 0x80, 0x100);
         *spawned_actor      = *(SpawnedActor*)SELF(Actor)->unk_4C;
         actor               = (Actor*)spawned_actor;
-        actor->header.flags = 1;
+        actor->header.flags = ACTOR_FLAG_IN_USE;
         actor->header.mode  = 2;
         actor->header.step  = 0;
         actor->work[2]      = 0x3A;
@@ -529,7 +529,7 @@ MATCH static void Scene_Scenario15ReformSpawnCopy(void) {
             GFX_ClearRect(0x340, 0x100, 0x80, 0x100);
             *spawned_actor      = *(SpawnedActor*)SELF(Actor)->unk_4C;
             actor               = (Actor*)spawned_actor;
-            actor->header.flags = 1;
+            actor->header.flags = ACTOR_FLAG_IN_USE;
             actor->header.mode  = 2;
             actor->header.step  = 0;
             actor->work[2]      = 0x3A;

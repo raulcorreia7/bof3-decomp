@@ -1058,7 +1058,7 @@ MATCH static void Scene_ModeEnterArea(void) {
         if (SYS_TestFlag(g_SceneFlags, 0x15) && !SYS_TestFlag(g_SceneFlags, 0x16)) {
             slot = Actor_FindFreeSpawned();
             if (slot != 0xFF) {
-                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0xAF;
             }
             Scene_BandSpawn(TO_COORD_HALF(46), TO_COORD(109), 2, 3, 3);
@@ -1086,18 +1086,18 @@ MATCH static void Scene_ModeEnterArea(void) {
         }
     }
     if (g_GameAreaId == AREA_ID_DESERT_OF_DEATH_MAP && SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO)) {
-        g_SpawnedActors[0].header.flags |= 0x40;
+        g_SpawnedActors[0].header.flags |= ACTOR_FLAG_HIDDEN;
     }
     if (g_GameAreaId == AREA_ID_MYRIA_STATION_MYRIA_FIGHT) {
         if (SYS_TestFlag(g_SceneFlags, 0x13)) {
             slot = Actor_FindFreeSpawned();
             if (slot != 0xFF) {
-                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0xAB;
             }
             slot = Actor_FindFreeSpawned();
             if (slot != 0xFF) {
-                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0xB0;
             }
             D_801FE754      = 4;
@@ -1125,7 +1125,7 @@ MATCH static void func_801FA6BC(u8 point) {
     slot            = Actor_FindFreeSpawned();
     D_801FE748      = slot;
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[D_801FE748].type   = 0x89;
         g_SpawnedActors[D_801FE748].link   = point;
     }
@@ -1173,7 +1173,7 @@ MATCH static void func_801FA9DC(void) {
                 SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO);
                 func_8019FA28(0xBD, TO_COORD(0x1000), TO_COORD(0x1400), 2);
                 flags                          = &g_ScenarioState.flags_01;
-                g_SaveData.return_point.facing = 2;
+                g_SaveData.return_point.facing = FACING_UP_RIGHT;
                 g_SaveData.desert.clock        = 0;
                 g_ScenarioState.step           = 2;
                 g_GamePrevSelection            = g_SndBGMId;
@@ -1324,7 +1324,7 @@ MATCH static void func_801FAFA8(void) {
                 if (g_ScriptVars[0] == 0xC) {
                     D_801FE748 = Actor_FindFreeSpawned();
                     if (D_801FE748 != GAME_NONE) {
-                        g_SpawnedActors[D_801FE748].header.flags = 1;
+                        g_SpawnedActors[D_801FE748].header.flags = ACTOR_FLAG_IN_USE;
                         g_SpawnedActors[D_801FE748].type         = 0x9C;
                         g_ScenarioState.timer_06                 = 0xF0;
                         g_ScenarioState.step                     = 3;

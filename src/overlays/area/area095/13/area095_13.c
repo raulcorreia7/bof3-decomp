@@ -65,7 +65,7 @@ MATCH static void func_801F31F8(void) {
 
     index = Actor_FindFreeSpawned();
     if (index != GAME_NONE) {
-        g_SpawnedActors[index].header.flags = 1;
+        g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 0x37;
         g_SpawnedActors[index].pos.x.fixed  = 0x410000;
         g_SpawnedActors[index].pos.y.fixed  = 0x3C8000;

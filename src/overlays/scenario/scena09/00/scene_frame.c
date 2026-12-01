@@ -136,7 +136,7 @@ MATCH static void Scene_ModeEnterArea(void) {
         if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x2F)) {
             Game_SetScriptActive();
             SYS_SetFlag(g_Scenario2Flags + 0x20, 0x3E);
-            g_GameFlags |= 8;
+            g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             SYS_SetFlag(g_SceneFlags, 0x2F);
             g_ScenarioState.state_04 = 0xF;
             g_AreaDrawFlags          = 0;
@@ -197,7 +197,7 @@ MATCH static void Scene_ModeEnterArea(void) {
         if (SYS_TestFlag(g_SceneFlags, 0x36) && SYS_TestFlag(g_SceneFlags, 0x31) && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x34)) {
             Game_SetScriptActive();
             g_ScenarioState.step = 0x46;
-            g_GameFlags |= 8;
+            g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             g_ScriptVars[0]          = 0;
             g_ScenarioState.state_04 = 0xF;
         }
@@ -212,7 +212,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScenarioState.state_04 = 0xF;
         }
         if (g_ScriptVars[2] == 1 && SYS_TestFlag(g_SceneFlags, 0x38) && g_GameCellType == 0) {
-            g_GameFlags |= 8;
+            g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             g_AreaDrawFlags = 0;
             Game_SetScriptActive();
             g_ScenarioState.step     = 0x6E;
@@ -352,33 +352,33 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScriptVars[3]             = 0;
             g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
             if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = 1;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type         = 0x96;
             }
             if (g_Game.members[0].pos.z.fixed <= TO_COORD(0x200)) {
                 g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
                 if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = 1;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type         = 0x95;
                 }
             }
         } else if (g_Game.members[0].pos.z.fixed <= TO_COORD(0x200)) {
             g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
             if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = 1;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type         = 0x96;
             }
             if (g_Game.members[0].pos.z.fixed <= TO_COORD(0x200)) {
                 g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
                 if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = 1;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type         = 0x95;
                 }
             }
         }
     }
     if (g_GameAreaId == AREA_ID_HIDDEN_FACTORY_HUGE_SLUG && g_GameCellType == 2 && SYS_TestFlag(g_SceneFlags, 0x3D) && !SYS_TestFlag(g_SceneFlags, 0x16)) {
-        g_GameFlags |= 8;
+        g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
         g_AreaDrawFlags = 0;
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 8;

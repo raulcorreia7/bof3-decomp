@@ -76,7 +76,7 @@ MATCH static void func_801F9320(void) {
                 slot = Actor_FindFreeSpawned();
                 if (slot != GAME_NONE) {
                     actor               = &g_SpawnedActors[slot];
-                    actor->header.flags = 1;
+                    actor->header.flags = ACTOR_FLAG_IN_USE;
                     actor->type         = 0x8E;
                 }
                 *timer               = 0x64;
@@ -106,7 +106,7 @@ MATCH static void func_801F9320(void) {
         case 16:
             Game_ClearScriptActive();
             g_ScriptVars[0] = 0;
-            g_GameFlags &= 0xFFF7;
+            g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
             SYS_SetFlag(g_SceneFlags, 0xF);
             goto clear_step;
         case 20:

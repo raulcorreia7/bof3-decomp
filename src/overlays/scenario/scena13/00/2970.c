@@ -39,7 +39,7 @@ MATCH static void Scene_Mode4Run(void) {
             g_ScenarioState.step = 21;
             break;
         case 21:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 Area_CellSetPalette(0xC, 9);
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA13_002, 22);
             }
@@ -60,7 +60,7 @@ MATCH static void Scene_Mode4Run(void) {
             }
             break;
         case 24:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA13_010, 25);
             }
             break;
@@ -81,7 +81,7 @@ MATCH static void Scene_Mode4Run(void) {
             }
             break;
         case 27:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = 0;
                 MESSAGE_START_WAIT(MSG_SCENA13_020);
                 SND_SeqStop(0, 1);
@@ -114,11 +114,11 @@ MATCH static void Scene_Mode4Run(void) {
             }
             break;
         case 31:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 Game_ClearScriptActive();
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
-                g_GameFlags &= 0xFFF7;
+                g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
             }
             break;
     }
@@ -211,7 +211,7 @@ MATCH static void Scene_Mode5Run(void) {
             }
             index = Actor_FindFreeSpawned();
             if (index != GAME_NONE) {
-                g_SpawnedActors[index].header.flags = 1;
+                g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[index].type         = 0x7F;
                 g_SpawnedActors[index].pos.x.fixed  = 0x98000;
                 g_SpawnedActors[index].pos.y.fixed  = 0x68000;

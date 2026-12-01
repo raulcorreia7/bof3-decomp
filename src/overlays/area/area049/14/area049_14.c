@@ -182,13 +182,13 @@ MATCH static void Area_SetCellCodes(void) {
 }
 
 MATCH static void func_801F33A0(void) {
-    if (g_PartyFieldOrder[1] == 4) {
+    if (g_PartyFieldOrder[1] == CHAR_ID_REI) {
         g_ScriptVars[1] = 1;
     }
 }
 
 MATCH static void func_801F33C4(void) {
-    if (g_PartyFieldOrder[2] == 4) {
+    if (g_PartyFieldOrder[2] == CHAR_ID_REI) {
         g_ScriptVars[2] = 1;
     }
 }

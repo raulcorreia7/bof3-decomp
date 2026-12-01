@@ -85,7 +85,7 @@ MATCH void func_80161454(u32 index) {
     }
     val4 = 8;
     if (((s32)SELF(Actor)->voice_flags.raw & 0x0FFFFF00) == 0x0FFFFF00) {
-        SELF(Actor)->header.flags &= 0xF7;
+        SELF(Actor)->header.flags &= ~ACTOR_FLAG_SELECTION_EFFECT;
         SELF(Actor)->voice_flags.raw &= 0xF00000FF;
         return;
     }

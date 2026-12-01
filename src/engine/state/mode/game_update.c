@@ -96,7 +96,7 @@ MATCH void Game_NewGame(void) {
         g_GamePrevSelection = g_SndBGMId;
     }
 
-    g_SndBGMId       = 0xFFu;
+    g_SndBGMId       = BGM_NONE;
     g_GameEntryState = GAME_MODE_AREA_LOAD;
 }
 

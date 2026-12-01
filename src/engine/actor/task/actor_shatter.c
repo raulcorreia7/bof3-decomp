@@ -245,7 +245,7 @@ MATCH void Actor_DebrisBurstStart(void) {
     for (i = 0; i < 10; i++) {
         index = Actor_FindFreeSpawned() & BYTE_MASK;
         if (index != GAME_NONE) {
-            g_SpawnedActors[index].header.flags = 1;
+            g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[index].type         = 0x34;
             g_SpawnedActors[index].header.step  = 2;
             g_SpawnedActors[index].unk_06       = i;
@@ -440,7 +440,7 @@ MATCH void Actor_DebrisRainSpawn(void) {
         work->timer = 0;
         index       = Actor_FindFreeSpawned();
         if (index != GAME_NONE) {
-            g_SpawnedActors[index].header.flags = 1;
+            g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[index].type         = ACCESSORY_COUNT;
             g_SpawnedActors[index].header.mode  = 2;
             g_SpawnedActors[index].header.step  = 2;

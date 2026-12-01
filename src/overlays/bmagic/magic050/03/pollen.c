@@ -139,7 +139,7 @@ MATCH static void BMagic_PollenMoteDrawFan(void) {
     s32      tpage;
 
     g_ScratchPad.cells.words[0] = SELF(PartyMember)->timer;
-    if (g_Battle.action_id == 50) {
+    if (g_Battle.action_id == ABILITY_POLLEN) {
         g_ScratchPad.cells.words[2] = SELF(PartyMember)->arg.count * 3;
         g_ScratchPad.cells.words[3] = SELF(PartyMember)->arg.count;
     } else {
@@ -156,7 +156,7 @@ MATCH static void BMagic_PollenMoteDrawFan(void) {
         setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.words[0]),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.words[0]), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 8), g_ScratchPad.cells.words[0]),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 8), g_ScratchPad.cells.words[0]));
-        if (g_Battle.action_id == 50) {
+        if (g_Battle.action_id == ABILITY_POLLEN) {
             setRGB0(prim, g_ScratchPad.cells.words[3], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
             setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], 1);
             setRGB2(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], 1);
@@ -178,7 +178,7 @@ MATCH static void BMagic_PollenMoteDrawRing(void) {
 
     g_ScratchPad.cells.words[0] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.words[1] = SELF(PartyMember)->timer + SELF(PartyMember)->timer / 2;
-    if (g_Battle.action_id == 50) {
+    if (g_Battle.action_id == ABILITY_POLLEN) {
         g_ScratchPad.cells.words[2] = SELF(PartyMember)->arg.count * 4;
         g_ScratchPad.cells.words[3] = SELF(PartyMember)->arg.count;
     } else {
@@ -197,7 +197,7 @@ MATCH static void BMagic_PollenMoteDrawRing(void) {
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 8), g_ScratchPad.cells.words[0]), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.words[1]),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.words[1]), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 8), g_ScratchPad.cells.words[1]),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 8), g_ScratchPad.cells.words[1]));
-        if (g_Battle.action_id == 50) {
+        if (g_Battle.action_id == ABILITY_POLLEN) {
             setRGB0(prim, g_ScratchPad.cells.words[3], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[3]);
             setRGB1(prim, g_ScratchPad.cells.words[3], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[3]);
         } else {
@@ -228,7 +228,7 @@ MATCH static void BMagic_PollenMoteDrawSparks(void) {
         PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.words[0]),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.words[0]));
-        if (g_Battle.action_id == 50) {
+        if (g_Battle.action_id == ABILITY_POLLEN) {
             setRGB0(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[3]);
         } else {
             setRGB0(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[3], g_ScratchPad.cells.words[2]);

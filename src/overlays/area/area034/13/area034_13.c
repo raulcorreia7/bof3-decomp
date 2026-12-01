@@ -43,7 +43,7 @@ MATCH static void func_801F2D1C(void) {
     index                         = SELF(Actor)->param.actor_slot;
     if (index != GAME_NONE) {
         slot               = &g_SpawnedActors[index];
-        slot->header.flags = 1;
+        slot->header.flags = ACTOR_FLAG_IN_USE;
         slot->type         = 0x51;
         slot->header.mode  = 6;
         slot->pos.x.fixed  = TO_COORD(54);

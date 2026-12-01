@@ -17,7 +17,7 @@ MATCH static void func_801F6EB4(void) {
         return;
     }
 
-    g_Actors[SELF(Actor)->work[0]].header.flags = 1;
+    g_Actors[SELF(Actor)->work[0]].header.flags = ACTOR_FLAG_IN_USE;
     SELF(Actor)->work[1]                        = Actor_FindFreeField();
     if (SELF(Actor)->work[1] == GAME_NONE) {
         g_Actors[SELF(Actor)->work[0]].header.flags = 0;
@@ -26,7 +26,7 @@ MATCH static void func_801F6EB4(void) {
 
     scratch                                     = (s16*)g_ScratchPad.cells.bytes;
     data                                        = (u8*)D_801FCF30;
-    g_Actors[SELF(Actor)->work[1]].header.flags = 1;
+    g_Actors[SELF(Actor)->work[1]].header.flags = ACTOR_FLAG_IN_USE;
     work                                        = SELF(u8);
     *scratch                                    = work[3];
     Actor_SpawnPartyFromRecord(data);

@@ -364,7 +364,7 @@ MATCH static void Area_ZubloSceneWaitCue(void) {
         SELF(Actor)->header.step++;
         g_AreaSceneMode                    = 0x23;
         slot                               = Actor_FindFreeSpawned() & BYTE_MASK;
-        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x18;
         g_SpawnedActors[slot].header.mode  = 0x17;
         g_SpawnedActors[slot].header.step  = 0x0A;
@@ -939,7 +939,7 @@ MATCH static void Area_SpawnType4DAtActor(void) {
     s32 slot = Actor_FindFreeSpawned() & BYTE_MASK;
 
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x4D;
         g_SpawnedActors[slot].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
         g_SpawnedActors[slot].pos.y.fixed  = SELF(Actor)->pos.y.fixed;

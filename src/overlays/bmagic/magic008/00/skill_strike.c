@@ -737,7 +737,7 @@ MATCH static void BMagic_SkillStrikeThreeBlowsHit(void) {
     u8 count;
 
     MAGIC008_HIT_OR_ABORT(9);
-    if (SELF(PartyMember)->header.step != 9 && g_Battle.action_id == 11 && RANDOM_MASK(7) == 0) {
+    if (SELF(PartyMember)->header.step != 9 && g_Battle.action_id == ABILITY_MULTISTRIKE && RANDOM_MASK(7) == 0) {
         g_BattleEffectBattler->param.tick = 0xFF;
         SELF(PartyMember)->header.step    = 9;
     }
