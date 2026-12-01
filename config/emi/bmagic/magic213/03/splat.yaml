@@ -17,5 +17,6 @@ segments:
     align: 4
     subsegments:
       - [0xCA0, bin, g_BMagicEffectModeHandlers]
+      - [0xCA4, .data, bmagic_noting_target_step_handlers]
       - [0xCC0, bin, D_801EF8C0]
   - [0x2AC0]

@@ -8,6 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
+      - [0x4, .data, revive_handlers]
       - [0x1C, bin, BMagic_EffectStepHandlers]
       - [0x28, c, revive]
       - [0x40C, c, effect_brighten_palette]
@@ -20,5 +21,7 @@ segments:
     align: 4
     subsegments:
       - [0x1888, bin, g_BMagicEffectModeHandlers]
+      - [0x188C, .data, revive_handlers_2]
+      - [0x189C, bin, D_801F049C]
       - [0x18A4, bin, D_801F04A4]
   - [0x36A4]

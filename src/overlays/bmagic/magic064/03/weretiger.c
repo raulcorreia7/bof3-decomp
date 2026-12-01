@@ -30,7 +30,7 @@ MATCH void BMagic_WeretigerRun(void) {
 }
 
 /* func_801EED7C */
-MATCH static void BMagic_WeretigerPose(void) {
+MATCH void BMagic_WeretigerPose(void) {
     PartyMember* saved;
     PartyMember* battler;
 
@@ -45,7 +45,7 @@ MATCH static void BMagic_WeretigerPose(void) {
 }
 
 /* func_801EEE1C */
-MATCH static void BMagic_WeretigerWaitPose(void) {
+MATCH void BMagic_WeretigerWaitPose(void) {
     PartyMember* battler;
 
     battler = SELF(PartyMember);
@@ -60,7 +60,7 @@ MATCH static void BMagic_WeretigerWaitPose(void) {
 }
 
 /* func_801EEEA8 */
-MATCH static void BMagic_WeretigerFocusActor(void) {
+MATCH void BMagic_WeretigerFocusActor(void) {
     s32*         scroll_x;
     s32*         scroll_y;
     PartyMember* target;
@@ -89,7 +89,7 @@ MATCH static void BMagic_WeretigerFocusActor(void) {
 }
 
 /* func_801EEFF8 */
-MATCH static void BMagic_WeretigerBurst(void) {
+MATCH void BMagic_WeretigerBurst(void) {
     u32          effect_slot;
     u8           timer;
     PartyMember* task;
@@ -115,11 +115,11 @@ MATCH static void BMagic_WeretigerBurst(void) {
 }
 
 /* func_801EF0D8 */
-MATCH static void BMagic_DoNothing(void) {
+MATCH void BMagic_DoNothing(void) {
 }
 
 /* func_801EF0E0 */
-MATCH static void BMagic_WeretigerCopyAlloc(void) {
+MATCH void BMagic_WeretigerCopyAlloc(void) {
     u32    effect_slot;
     Cpy16* src;
     Cpy16* dest;
@@ -147,7 +147,7 @@ MATCH static void BMagic_WeretigerCopyAlloc(void) {
 }
 
 /* func_801EF20C */
-MATCH static void BMagic_WeretigerFreeFadeTarget(void) {
+MATCH void BMagic_WeretigerFreeFadeTarget(void) {
     u8 timer;
 
     timer = SELF(PartyMember)->arg.count;
@@ -162,11 +162,11 @@ MATCH static void BMagic_WeretigerFreeFadeTarget(void) {
 }
 
 /* func_801EF29C */
-MATCH static void BMagic_DoNothing_801EF29C(void) {
+MATCH void BMagic_DoNothing_801EF29C(void) {
 }
 
 /* func_801EF2A4 */
-MATCH static void BMagic_WeretigerLoadForm(void) {
+MATCH void BMagic_WeretigerLoadForm(void) {
     PartyMember* battler;
     u32          value;
 
@@ -193,7 +193,7 @@ MATCH static void BMagic_WeretigerLoadForm(void) {
 }
 
 /* func_801EF3C8 */
-MATCH static void BMagic_WeretigerFadeIn(void) {
+MATCH void BMagic_WeretigerFadeIn(void) {
     PartyMember* battler;
 
     battler = SELF(PartyMember);
@@ -218,7 +218,7 @@ MATCH static void BMagic_WeretigerFadeIn(void) {
 }
 
 /* func_801EF570 */
-MATCH static void BMagic_WeretigerWaitScript(void) {
+MATCH void BMagic_WeretigerWaitScript(void) {
     PartyMember* battler;
 
     battler = SELF(PartyMember);
@@ -232,7 +232,7 @@ MATCH static void BMagic_WeretigerWaitScript(void) {
 }
 
 /* func_801EF5FC */
-MATCH static void BMagic_WeretigerReturn(void) {
+MATCH void BMagic_WeretigerReturn(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -290,12 +290,12 @@ MATCH void BMagic_WeretigerCopyRun(void) {
 }
 
 /* func_801EF87C */
-MATCH static void BMagic_WeretigerNextStep(void) {
+MATCH void BMagic_WeretigerNextStep(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
 /* func_801EF89C */
-MATCH static void BMagic_WeretigerCopyDispatch(void) {
+MATCH void BMagic_WeretigerCopyDispatch(void) {
     Callback table[2] = {BMagic_WeretigerCopySpawn, BMagic_WeretigerCopyAdvance};
 
     table[SELF(PartyMember)->sub.step]();
@@ -404,13 +404,13 @@ MATCH static void BMagic_WeretigerCopyAdvance(void) {
 }
 
 /* func_801F007C */
-MATCH static void Effect_End(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
 /* Run the magic064 step, then draw every live ring under one draw mode. */
 /* func_801F009C */
-MATCH static void BMagic_WeretigerBurstRun(void) {
+MATCH void BMagic_WeretigerBurstRun(void) {
     StepHandlers5 handlers;
     s32           tpage;
     u16           i;
@@ -428,7 +428,7 @@ MATCH static void BMagic_WeretigerBurstRun(void) {
 }
 
 /* func_801F01C4 */
-MATCH static void BMagic_WeretigerBurstStart(void) {
+MATCH void BMagic_WeretigerBurstStart(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 64;
     BMagic_WeretigerStreakAlloc();
@@ -436,7 +436,7 @@ MATCH static void BMagic_WeretigerBurstStart(void) {
 }
 
 /* func_801F0214 */
-MATCH static void BMagic_WeretigerBurstSpawn(void) {
+MATCH void BMagic_WeretigerBurstSpawn(void) {
     u8 timer;
 
     BMagic_WeretigerStreakAlloc();
@@ -448,7 +448,7 @@ MATCH static void BMagic_WeretigerBurstSpawn(void) {
 }
 
 /* func_801F0278 */
-MATCH static void BMagic_WeretigerBurstGrow(void) {
+MATCH void BMagic_WeretigerBurstGrow(void) {
     u8 ticks;
 
     BMagic_WeretigerStreakAlloc();
@@ -464,7 +464,7 @@ MATCH static void BMagic_WeretigerBurstGrow(void) {
 }
 
 /* func_801F0310 */
-MATCH static void BMagic_WeretigerBurstWaitOwner(void) {
+MATCH void BMagic_WeretigerBurstWaitOwner(void) {
     if (g_BattleEffectBattler->header.step == 0xA) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -472,7 +472,7 @@ MATCH static void BMagic_WeretigerBurstWaitOwner(void) {
 }
 
 /* func_801F0364 */
-MATCH static void BMagic_WeretigerBurstEnd(void) {
+MATCH void BMagic_WeretigerBurstEnd(void) {
     u16 i;
 
     i = 0;
@@ -576,7 +576,7 @@ MATCH void BMagic_WeretigerImageRun(void) {
 }
 
 /* func_801F0CBC */
-MATCH static void BMagic_WeretigerImagePlay(void) {
+MATCH void BMagic_WeretigerImagePlay(void) {
     Script_Request(SELF(PartyMember)->param.tick);
     do {
     } while (!(Script_AnimStepOnce() & BYTE_MASK));
@@ -584,25 +584,25 @@ MATCH static void BMagic_WeretigerImagePlay(void) {
 }
 
 /* func_801F0D14 */
-MATCH static void BMagic_WeretigerImageNext(void) {
+MATCH void BMagic_WeretigerImageNext(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
 /* func_801F0D34 */
-MATCH static void BMagic_WeretigerImageEnd(void) {
+MATCH void BMagic_WeretigerImageEnd(void) {
     GFX_PaletteFreeFadeTarget(g_Self);
     Effect_Reset();
 }
 
 /* func_801F0D64 */
-MATCH static void BMagic_DispatchEffectStep(void) {
+MATCH void BMagic_DispatchEffectStep(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers, 2, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"
 
 /* func_801F0DD8 */
-MATCH static void BMagic_WeretigerDimDown(void) {
+MATCH void BMagic_WeretigerDimDown(void) {
     PartyMember* work;
     s8           counter;
 
@@ -616,7 +616,7 @@ MATCH static void BMagic_WeretigerDimDown(void) {
 }
 
 /* func_801F0E50 */
-MATCH static void BMagic_WeretigerDimWaitOwner(void) {
+MATCH void BMagic_WeretigerDimWaitOwner(void) {
     PartyMember* active;
     PartyMember* work;
 
@@ -628,7 +628,7 @@ MATCH static void BMagic_WeretigerDimWaitOwner(void) {
 }
 
 /* func_801F0E90 */
-MATCH static void BMagic_WeretigerDimUp(void) {
+MATCH void BMagic_WeretigerDimUp(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);

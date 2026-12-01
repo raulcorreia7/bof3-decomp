@@ -96,7 +96,7 @@ MATCH static void BMagic_BarrierDiscRun(void) {
 }
 
 /* func_801EF334 */
-MATCH static void BMagic_BarrierDiscGrow(void) {
+MATCH void BMagic_BarrierDiscGrow(void) {
     SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer += 1;
     if (SELF(PartyMember)->arg.count == 0x10) {
@@ -105,7 +105,7 @@ MATCH static void BMagic_BarrierDiscGrow(void) {
 }
 
 /* func_801EF3A0 */
-MATCH static void BMagic_BarrierDiscWait(void) {
+MATCH void BMagic_BarrierDiscWait(void) {
     PartyMember* active;
     PartyMember* work;
 
@@ -117,7 +117,7 @@ MATCH static void BMagic_BarrierDiscWait(void) {
 }
 
 /* func_801EF3E0 */
-MATCH static void BMagic_BarrierDiscEnd(void) {
+MATCH void BMagic_BarrierDiscEnd(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -170,7 +170,7 @@ MATCH static void BMagic_BarrierRingRun(void) {
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
 
 /* func_801EF7D4 */
-MATCH static void BMagic_BarrierRingGrow(void) {
+MATCH void BMagic_BarrierRingGrow(void) {
     u8 count;
 
     SELF(PartyMember)->timer += 1;
@@ -183,7 +183,7 @@ MATCH static void BMagic_BarrierRingGrow(void) {
 }
 
 /* func_801EF850 */
-MATCH static void BMagic_BarrierRingHold(void) {
+MATCH void BMagic_BarrierRingHold(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 1, 22);
@@ -192,7 +192,7 @@ MATCH static void BMagic_BarrierRingHold(void) {
 #include "overlays/bmagic/shared/Effect_CountDownTickerAndStep.h"
 
 /* func_801EF8EC */
-MATCH static void BMagic_BarrierRingShrink(void) {
+MATCH void BMagic_BarrierRingShrink(void) {
     SELF(PartyMember)->arg.count -= 1;
     SELF(PartyMember)->timer -= 1;
     if (SELF(PartyMember)->arg.count == 0x10) {
@@ -202,7 +202,7 @@ MATCH static void BMagic_BarrierRingShrink(void) {
 }
 
 /* func_801EF974 */
-MATCH static void BMagic_BarrierRingEnd(void) {
+MATCH void BMagic_BarrierRingEnd(void) {
     u8 count;
     u8 timer_next;
 
@@ -303,7 +303,7 @@ MATCH static void BMagic_BarrierSparkRun(void) {
 #include "overlays/bmagic/shared/Effect_NextStepOnLastTick.h"
 
 /* func_801F0100 */
-MATCH static void BMagic_BarrierSparkWait(void) {
+MATCH void BMagic_BarrierSparkWait(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -316,7 +316,7 @@ MATCH static void BMagic_BarrierSparkWait(void) {
 }
 
 /* func_801F0154 */
-MATCH static void BMagic_BarrierSparkFall(void) {
+MATCH void BMagic_BarrierSparkFall(void) {
     s32 dz;
 
     dz                                  = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];

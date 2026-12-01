@@ -74,7 +74,7 @@ MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
-MATCH static void func_801F71DC(void) {
+MATCH void func_801F71DC(void) {
     Actor* work;
 
     work                     = SELF(Actor);
@@ -86,7 +86,7 @@ MATCH static void func_801F71DC(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH static void func_801F7248(void) {
+MATCH void func_801F7248(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         SELF(Actor)->timer       = 30;
         SELF(Actor)->header.mode = 2;
@@ -95,7 +95,7 @@ MATCH static void func_801F7248(void) {
     func_801F7568();
 }
 
-MATCH static void func_801F72A0(void) {
+MATCH void func_801F72A0(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
         SELF(Actor)->tint.bytes.rgb.r += 2;
@@ -133,7 +133,7 @@ MATCH void func_801F735C(void) {
     func_801F7568();
 }
 
-MATCH static void func_801F7444(void) {
+MATCH void func_801F7444(void) {
     if (g_ScriptVars[0] == 0x35) {
         Actor_Clear();
     }
@@ -166,7 +166,7 @@ MATCH static void Scene_RunActorMode_801F75F8(void) {
     SYS_DISPATCH_TASK(D_801FBF10, 1, g_Self);
 }
 
-MATCH static void func_801F763C(void) {
+MATCH void func_801F763C(void) {
     u8*    work;
     u8*    data;
     Actor* cell;
@@ -211,7 +211,7 @@ MATCH static void func_801F763C(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH static void func_801F7958(void) {
+MATCH void func_801F7958(void) {
     if (SELF(Actor)->timer != 0) {
         g_Actors[SELF(Actor)->work[0]].pos.y.fixed += 0x800;
         g_Actors[SELF(Actor)->work[1]].pos.y.fixed -= 0x800;
@@ -222,7 +222,7 @@ MATCH static void func_801F7958(void) {
     }
 }
 
-MATCH static void func_801F7A1C(void) {
+MATCH void func_801F7A1C(void) {
     if (SELF(Actor)->timer != 0) {
         g_Actors[SELF(Actor)->work[0]].tint.bytes.rgb.r += 8;
         g_Actors[SELF(Actor)->work[0]].tint.bytes.rgb.g += 8;
@@ -238,7 +238,7 @@ MATCH static void func_801F7A1C(void) {
 }
 
 /* func_801F7C24 */
-MATCH static void Scene_ReleaseActors(void) {
+MATCH void Scene_ReleaseActors(void) {
     g_Actors[SELF(Actor)->work[0]].header.flags = 0;
     g_Actors[SELF(Actor)->work[1]].header.flags = 0;
     GFX_PaletteFreeFadeTarget(&g_Actors[SELF(Actor)->work[0]]);
@@ -380,11 +380,11 @@ MATCH void Scene_ModeRun(void) {
 }
 
 /* func_801F84B0 */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }
 
 /* func_801F84B8 */
-MATCH static void Scene_Mode1Run(void) {
+MATCH void Scene_Mode1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             D_801FBFEC = Actor_FindFreeSpawned();
@@ -441,7 +441,7 @@ MATCH static void Scene_Mode1Run(void) {
 }
 
 /* func_801F873C */
-MATCH static void Scene_Mode2Run(void) {
+MATCH void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             Game_RequestAreaChange(AREA_ID_KOMBINAT_CAMP, TO_COORD(19), TO_COORD(25), FACING_UP);
@@ -556,7 +556,7 @@ MATCH static void func_801F8D0C(void) {
 }
 
 /* func_801F8DFC */
-MATCH static void Scene_Mode3Run(void) {
+MATCH void Scene_Mode3Run(void) {
     u8* state;
     u8  slot;
     s32 x;

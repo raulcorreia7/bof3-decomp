@@ -17,4 +17,5 @@ segments:
     align: 4
     subsegments:
       - [0x1754, bin, g_BMagicEffectModeHandlers]
+      - [0x1760, .data, bmagic_barrier_disc_step_handlers]
   - [0x1790]

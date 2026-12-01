@@ -228,7 +228,7 @@ MATCH static void BMagic_MolassesWaveRun(void) {
 #include "overlays/bmagic/shared/Effect_CountUpAndStepAt32.h"
 
 /* func_801EFA2C */
-MATCH static void BMagic_MolassesWaveWait(void) {
+MATCH void BMagic_MolassesWaveWait(void) {
     u8 timer_next;
 
     timer_next               = SELF(PartyMember)->timer - 1;
@@ -240,7 +240,7 @@ MATCH static void BMagic_MolassesWaveWait(void) {
 }
 
 /* func_801EFA94 */
-MATCH static void BMagic_MolassesWaveEnd(void) {
+MATCH void BMagic_MolassesWaveEnd(void) {
     PartyMember* work;
 
     work            = SELF(PartyMember);

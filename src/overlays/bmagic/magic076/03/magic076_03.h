@@ -20,4 +20,14 @@ u8   BMagic_ActionIsNotRaiseDead(void);
 /* func_801EF8A8 */
 void BMagic_DispatchEffectModeAt6(void);
 
+void BMagic_ReviveStart(void);
+void Effect_BrightenPalette(void);
+void Effect_DarkenPalette(void);
+void Effect_NextStep(void);
+void Effect_PreparePalette(void);
+void BMagic_RevivePillarPlace(void);
+void BMagic_RevivePillarSpawnSparks(void);
+void Effect_CountDownAndStep(void);
+void Effect_TickOnTimerZero(void);
+
 #endif

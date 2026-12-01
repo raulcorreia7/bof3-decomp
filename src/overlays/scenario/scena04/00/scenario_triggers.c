@@ -16,7 +16,7 @@
 
 /* The scena04 opening: the map flyover, the camera actors and the area change that follows it. */
 /* func_801F8F98 */
-MATCH static void Scene_Mode2Run(void) {
+MATCH void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScenarioState.timer_06 != 0) {
@@ -260,12 +260,12 @@ MATCH static s32 func_801F9D88(void* entity, void* flags) {
 }
 
 /* func_801F9DAC */
-MATCH static s32 Scene_CheckNever(void) {
+MATCH s32 Scene_CheckNever(void) {
     return 0;
 }
 
 /* func_801F9DB4 */
-MATCH static s8 Scene_Scenario4TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario4TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_MOMO_TOWER_FIRST_FLOOR) {
         return func_801F9DF4(x, y);
     }

@@ -3,7 +3,7 @@
 
 /* Scene 15's step script: the rooftop approach, the battle and the world-map return. */
 /* func_801FCBAC */
-MATCH static void Scene_Mode6Run(void) {
+MATCH void Scene_Mode6Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {

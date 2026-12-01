@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801F88DC */
-MATCH static void Scene_OasisRun(void) {
+MATCH void Scene_OasisRun(void) {
     u8* mode;
 
     switch (g_ScenarioState.step) {

@@ -15,7 +15,7 @@ MATCH static void BMagic_ReviveRun(void) {
 }
 
 /* func_801EED48 */
-MATCH static void BMagic_ReviveStart(void) {
+MATCH void BMagic_ReviveStart(void) {
     PartyMember* actor;
     PartyMember* owner;
     u16          i;

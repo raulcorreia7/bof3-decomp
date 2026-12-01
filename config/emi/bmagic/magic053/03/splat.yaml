@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x4, bin, g_BMagicLavaburstStepHandlers]
+      - [0x4, .data, bmagic_lavaburst_step_handlers]
       - [0x10, c, lavaburst]
       - [0xBE0, c, bmagic_dark_ring]
       - [0x121C, c, bmagic_combustion_sparks]
@@ -21,9 +21,9 @@ segments:
     subsegments:
       - [0x1948, bin, D_801F0548]
       - [0x1950, bin, g_BMagicEffectModeHandlers]
-      - [0x1954, bin, g_BMagicLavaburstChildHandlers]
+      - [0x1954, .data, bmagic_lavaburst_child_handlers]
       - [0x1968, bin, D_801F0568]
-      - [0x196C, bin, D_801F056C]
+      - [0x196C, .data, lavaburst_handlers_3]
       - [0x1978, bin, D_801F0578]
       - [0x1980, bin, D_801F0580]
       - [0x19EC, bin, D_801F05EC]

@@ -103,4 +103,21 @@ void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
 void Scene_SelectFrameHandler1(void);
 
+void Scene_ClearActor(void);
+void Scene_PartsBoardSelect(void);
+void Scene_PartsBoardShow(void);
+void Scene_PartsBoardStart(void);
+void Scene_Mode10Run(void);
+void Scene_Mode11Run(void);
+void Scene_Mode12Run(void);
+void Scene_Mode1Run(void);
+void Scene_Mode2Run(void);
+void Scene_Mode3Run(void);
+void Scene_Mode4Run(void);
+void Scene_Mode5Run(void);
+void Scene_Mode6Run(void);
+void Scene_Mode7Run(void);
+void Scene_ModeIdle(void);
+void func_801FCD80(void);
+
 #endif

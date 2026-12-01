@@ -128,7 +128,7 @@ MATCH static void BMagic_AccessionGlowUpdate(void) {
 }
 
 /* func_801F1CCC */
-MATCH static void BMagic_AccessionGlowStart(void) {
+MATCH void BMagic_AccessionGlowStart(void) {
     PartyMember* member = SELF(PartyMember);
     PartyMember* actor  = g_BattleEffectBattler;
     s32          z;
@@ -143,7 +143,7 @@ MATCH static void BMagic_AccessionGlowStart(void) {
 }
 
 /* func_801F1D28 */
-MATCH static void BMagic_AccessionGlowGrow(void) {
+MATCH void BMagic_AccessionGlowGrow(void) {
     PartyMember* member;
     s32          size;
 

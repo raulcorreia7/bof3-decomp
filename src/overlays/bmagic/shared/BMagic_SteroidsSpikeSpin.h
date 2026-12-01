@@ -1,5 +1,5 @@
 /* func_801EFF68 (magic062), func_801F00DC (magic082) */
-MATCH static void BMagic_SteroidsSpikeSpin(void) {
+MATCH void BMagic_SteroidsSpikeSpin(void) {
     s32 value;
     s32 value2;
     u8  value3;

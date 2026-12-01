@@ -3,7 +3,7 @@
 
 /* Step script: camera-actor cuts, area changes and scene flags 0x11 to 0x16. */
 /* func_801F9F18 */
-MATCH static void Scene_DragnierSurfaceRun(void) {
+MATCH void Scene_DragnierSurfaceRun(void) {
     switch (g_ScenarioState.step) {
         case 0:
             Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x3A8000, 0x1F8000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);

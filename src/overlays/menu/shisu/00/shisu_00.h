@@ -234,4 +234,7 @@ void UI_PanelSlideOutTask_801D31CC(void);
 void func_801D1910(void);
 void func_801D1A20(void);
 
+void UI_PanelSetPosX_801D32E0(void);
+void func_801D32A0(void);
+
 #endif

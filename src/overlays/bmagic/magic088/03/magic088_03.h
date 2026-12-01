@@ -18,4 +18,12 @@ extern s32      D_801F003C[];
 /* D_801F005C */
 extern Callback g_BMagicMolassesWaveStepHandlers[];
 
+void Effect_CountUpAndStep(void);
+void Effect_StepWhileTickUnderTwo(void);
+void Effect_TickOnTimerZero(void);
+void BMagic_MolassesWaveEnd(void);
+void BMagic_MolassesWaveWait(void);
+void Effect_CountDownTimerStep(void);
+void Effect_CountUpAndStepAt32(void);
+
 #endif

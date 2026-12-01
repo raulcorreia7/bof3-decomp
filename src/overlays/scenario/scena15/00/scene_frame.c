@@ -183,7 +183,7 @@ MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
-MATCH static void func_801F783C(void) {
+MATCH void func_801F783C(void) {
     Actor*       work;
     PartyMember* battler;
     s32          i;
@@ -208,12 +208,12 @@ MATCH static void func_801F783C(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH static void Scene_DarkenRun(void) {
+MATCH void Scene_DarkenRun(void) {
     Scene_DrawDarkenLayer();
 }
 
 /* func_801F7920 */
-MATCH static void Scene_TintFadeOutStep(void) {
+MATCH void Scene_TintFadeOutStep(void) {
     Actor* work;
     u8*    counter;
 
@@ -231,7 +231,7 @@ MATCH static void Scene_TintFadeOutStep(void) {
 }
 
 /* func_801F79BC */
-MATCH static void Scene_ModeIdle_801F79BC(void) {
+MATCH void Scene_ModeIdle_801F79BC(void) {
 }
 
 /* func_801F79C4 */
@@ -246,7 +246,7 @@ MATCH static void Scene_RunActorMode_801F7AA8(void) {
 
 void Scene_GlowFollow(void);
 
-MATCH static void func_801F7AEC(void) {
+MATCH void func_801F7AEC(void) {
     TILE* tile;
     u8*   cursor;
     u32   index;
@@ -310,7 +310,7 @@ MATCH static void func_801F7AEC(void) {
     }
 }
 
-MATCH static void Scene_GlowFollow(void) {
+MATCH void Scene_GlowFollow(void) {
     Vec2U16 pos;
 
     if (g_GameStateIndex == 3 || g_GameStateIndex == 1) {
@@ -325,7 +325,7 @@ MATCH static void Scene_GlowFollow(void) {
     }
 }
 
-MATCH static void Scene_GlowFadeIn(void) {
+MATCH void Scene_GlowFadeIn(void) {
     Vec2U16 pos;
 
     Scene_GlowProject(&pos);
@@ -346,7 +346,7 @@ MATCH static void Scene_GlowFadeIn(void) {
     }
 }
 
-MATCH static void Scene_GlowFadeOut(void) {
+MATCH void Scene_GlowFadeOut(void) {
     Vec2U16 pos;
 
     Scene_GlowProject(&pos);
@@ -431,7 +431,7 @@ MATCH static void Scene_RunActorMode_801F8488(void) {
     SELF(Actor)->header.mode = 1
 
 /* func_801F84CC */
-MATCH static void Scene_PartySetup(void) {
+MATCH void Scene_PartySetup(void) {
     Actor* work;
     u8     i;
 
@@ -439,7 +439,7 @@ MATCH static void Scene_PartySetup(void) {
 }
 
 /* func_801F8548 */
-MATCH static void Scene_TintFadeInStep(void) {
+MATCH void Scene_TintFadeInStep(void) {
     Actor* work;
     u8*    counter;
 
@@ -457,12 +457,12 @@ MATCH static void Scene_TintFadeInStep(void) {
     Scene_TintPartyExceptRyu();
 }
 
-MATCH static void Scene_DarkenPartyRun(void) {
+MATCH void Scene_DarkenPartyRun(void) {
     Scene_DrawDarkenLayer();
     Scene_TintPartyExceptRyu();
 }
 
-MATCH static void func_801F8618(void) {
+MATCH void func_801F8618(void) {
     u8 i;
 
     if (SELF(Actor)->tint.steps.delta.r != 0) {
@@ -505,14 +505,14 @@ MATCH static void Scene_RunActorMode_801F87B4(void) {
     SYS_DISPATCH_TASK(D_801FE5C0, 1, g_Self);
 }
 
-MATCH static void func_801F87F8(void) {
+MATCH void func_801F87F8(void) {
     Actor* work;
     u8     i;
 
     SCENA15_PARTY_SETUP();
 }
 
-MATCH static void func_801F8874(void) {
+MATCH void func_801F8874(void) {
     Actor* work;
     u8*    counter;
 
@@ -533,7 +533,7 @@ MATCH static void func_801F8874(void) {
     func_801F8958();
 }
 
-MATCH static void func_801F8930(void) {
+MATCH void func_801F8930(void) {
     Scene_DrawDarkenLayer();
     func_801F8958();
 }
@@ -566,7 +566,7 @@ MATCH static void Scene_RunActorMode_801F8A5C(void) {
     SYS_DISPATCH_TASK(D_801FE5CC, 1, g_Self);
 }
 
-MATCH static void Scene_BandStart(void) {
+MATCH void Scene_BandStart(void) {
     s32 cue;
 
     SELF(Actor)->vel.x = 0;
@@ -600,11 +600,11 @@ MATCH static void Scene_BandStart(void) {
 
 #include "overlays/scenario/shared/Scene_AdvanceBandMotion.h"
 
-MATCH static void Scene_BandGrow(void) {
+MATCH void Scene_BandGrow(void) {
     SCENE_ADVANCE_BAND_MOTION(+, Scene_BandDrawLines);
 }
 
-MATCH static void Scene_BandFlash(void) {
+MATCH void Scene_BandFlash(void) {
     MATRIX matrix;
     Actor* work;
 
@@ -620,7 +620,7 @@ MATCH static void Scene_BandFlash(void) {
 }
 
 /* Spin the actor's sweep value, shift its position on alternate frames, and advance when the script variable equals its option. */
-MATCH static void func_801F8D30(void) {
+MATCH void func_801F8D30(void) {
     MATRIX camera;
     s32*   cell;
 
@@ -651,7 +651,7 @@ MATCH static void func_801F8D30(void) {
     }
 }
 
-MATCH static void func_801F8EA8(void) {
+MATCH void func_801F8EA8(void) {
     MATRIX matrix;
     Actor* work;
     s32    cue;
@@ -670,12 +670,12 @@ MATCH static void func_801F8EA8(void) {
     }
 }
 
-MATCH static void Scene_BandShrink(void) {
+MATCH void Scene_BandShrink(void) {
     SCENE_ADVANCE_BAND_MOTION(-, Scene_BandDrawLines);
 }
 
 /* func_801F9000 */
-MATCH static void Scene_ClearActor(void) {
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -1154,10 +1154,10 @@ MATCH void Scene_ModeRun(void) {
 }
 
 /* func_801FA9D4 */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH static void func_801FA9DC(void) {
+MATCH void func_801FA9DC(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -1268,7 +1268,7 @@ MATCH static void func_801FA9DC(void) {
 }
 
 /* func_801FADFC */
-MATCH static void Scene_Mode2Run(void) {
+MATCH void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_PadStates[0].held != 0) {
@@ -1301,7 +1301,7 @@ MATCH static void Scene_Mode2Run(void) {
     }
 }
 
-MATCH static void func_801FAFA8(void) {
+MATCH void func_801FAFA8(void) {
     u8* vars;
     s32 i;
     s32 r;

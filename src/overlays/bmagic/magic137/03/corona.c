@@ -75,7 +75,7 @@ MATCH static void BMagic_CoronaEnd(void) {
 static void Effect_SetFacingMatrix(void);
 static void BMagic_CoronaFlashDraw(void);
 
-MATCH static void func_801EF018(void) {
+MATCH void func_801EF018(void) {
     SYS_DISPATCH_BYTE(D_801F0104, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetFacingMatrix();
@@ -85,7 +85,7 @@ MATCH static void func_801EF018(void) {
 }
 
 /* func_801EF090 */
-MATCH static void BMagic_CoronaRayStart(void) {
+MATCH void BMagic_CoronaRayStart(void) {
     PartyMember* member;
 
     SELF(PartyMember)->work[0] = -TO_COORD_HALF(2);
@@ -104,7 +104,7 @@ MATCH static void BMagic_CoronaRayStart(void) {
 }
 
 /* func_801EF174 */
-MATCH static void BMagic_ChillRayGrow(void) {
+MATCH void BMagic_ChillRayGrow(void) {
     PartyMember* work = SELF(PartyMember);
     u8           count;
     u8           phase = work->param.tick;
@@ -122,7 +122,7 @@ MATCH static void BMagic_ChillRayGrow(void) {
     }
 }
 
-MATCH static void func_801EF21C(void) {
+MATCH void func_801EF21C(void) {
     PartyMember* work = SELF(PartyMember);
     u8           count;
     u8           phase = work->param.tick;
@@ -213,7 +213,7 @@ MATCH static void BMagic_CoronaRayDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
-MATCH static void func_801EFC58(void) {
+MATCH void func_801EFC58(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_CoronaFlashDraw();

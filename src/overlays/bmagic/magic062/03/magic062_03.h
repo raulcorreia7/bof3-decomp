@@ -31,4 +31,16 @@ void      Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 co
 /* func_801F0910 */
 void BMagic_SteroidsSpikeDrawGlow(s32 shade);
 
+void BMagic_CelerityAuraRun(void);
+void BMagic_DispatchEffectStepAt5(void);
+void BMagic_SteroidsSpikeOrbit(void);
+void BMagic_SteroidsSpikeSpin(void);
+void Effect_CountDownAndStep(void);
+void Effect_CountUpAndStep(void);
+void Effect_LaunchFromRing(void);
+void Effect_StepWhileTickUnderThree(void);
+void Effect_TickOnTimerZero(void);
+void func_801EFD80(void);
+void func_801EFE74(void);
+
 #endif

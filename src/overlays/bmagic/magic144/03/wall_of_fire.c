@@ -57,7 +57,7 @@ MATCH static void BMagic_WallOfFireTargetUpdate(void) {
 }
 
 /* func_801EEF68 */
-MATCH static void BMagic_WallOfFireTargetSpawn(void) {
+MATCH void BMagic_WallOfFireTargetSpawn(void) {
     PartyMember* work;
     u8           i;
     u8           slot;
@@ -81,7 +81,7 @@ MATCH static void BMagic_WallOfFireTargetSpawn(void) {
 }
 
 /* func_801EF078 */
-MATCH static void BMagic_WallOfFireTargetHit(void) {
+MATCH void BMagic_WallOfFireTargetHit(void) {
     u8            timer;
     PartyMember** actor;
     timer                        = SELF(PartyMember)->arg.count + 2;
@@ -98,7 +98,7 @@ MATCH static void BMagic_WallOfFireTargetHit(void) {
 #include "overlays/bmagic/shared/Effect_StepOnOwnTickFlag.h"
 
 /* func_801EF154 */
-MATCH static void BMagic_WallOfFireTargetEnd(void) {
+MATCH void BMagic_WallOfFireTargetEnd(void) {
     u8 count;
 
     count = SELF(PartyMember)->arg.count;

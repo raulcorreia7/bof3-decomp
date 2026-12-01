@@ -90,4 +90,38 @@ extern BMagicEffect* g_BMagicKaiserBreathParticle;
         BMagic_KaiserBreathFreeParticle();                                               \
     }
 
+void BMagic_KaiserBreathInit(void);
+void BMagic_KaiserBreathLoadCharacter(void);
+void BMagic_KaiserBreathLoadCharacterForm(void);
+void BMagic_KaiserBreathLoadDragon(void);
+void BMagic_KaiserBreathShowParty(void);
+void BMagic_KaiserBreathStartDragon(void);
+void BMagic_KaiserBreathWaitDragon(void);
+void BMagic_KaiserBreathDragonBreathe(void);
+void BMagic_KaiserBreathDragonBreatheEnd(void);
+void BMagic_KaiserBreathDragonEnd(void);
+void BMagic_KaiserBreathDragonFlyIn(void);
+void BMagic_KaiserBreathDragonHover(void);
+void BMagic_KaiserBreathDragonLeave(void);
+void BMagic_KaiserBreathDragonSettle(void);
+void BMagic_KaiserBreathDragonStart(void);
+void BMagic_KaiserBreathFlashHold(void);
+void Effect_ClearTimerNextStep(void);
+void Effect_CountDownAndStep(void);
+void Effect_CountUpByTwoAndStep(void);
+void Effect_TickOnTimerZero(void);
+void BMagic_KaiserBreathRingsGrow(void);
+void BMagic_KaiserBreathRingsStart(void);
+void BMagic_KaiserBreathBeamEnd(void);
+void BMagic_KaiserBreathBeamGrow(void);
+void BMagic_KaiserBreathBeamStart(void);
+void BMagic_KaiserBreathRunOrb(void);
+void BMagic_KaiserBreathRunSpark(void);
+void BMagic_KaiserBreathOrbEnd(void);
+void BMagic_KaiserBreathOrbGrow(void);
+void BMagic_KaiserBreathOrbStart(void);
+void BMagic_KaiserBreathSparkEnd(void);
+void BMagic_KaiserBreathSparkGrow(void);
+void BMagic_KaiserBreathSparkStart(void);
+
 #endif

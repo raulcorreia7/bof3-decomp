@@ -43,7 +43,7 @@ MATCH static void BMagic_DrainOrbATask(void) {
 }
 
 /* func_801EEE64 */
-MATCH static void BMagic_DrainOrbAPlace(void) {
+MATCH void BMagic_DrainOrbAPlace(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleSelectedActor->pos.x.fixed - 0x4000;
     SELF(PartyMember)->pos.y.fixed = g_BattleSelectedActor->pos.y.fixed - 0x4000;
     SELF(PartyMember)->pos.z.fixed = g_BattleSelectedActor->pos.z.fixed + 0x04000000;
@@ -68,7 +68,7 @@ MATCH void BMagic_DrainOrbASink(void) {
 }
 
 /* func_801EEF34 */
-MATCH static void BMagic_DrainOrbARun(void) {
+MATCH void BMagic_DrainOrbARun(void) {
     u8 count;
     u8 timer;
 
@@ -85,7 +85,7 @@ MATCH static void BMagic_DrainOrbARun(void) {
 }
 
 /* func_801EEFB8 */
-MATCH static void BMagic_DrainOrbASignal(void) {
+MATCH void BMagic_DrainOrbASignal(void) {
     u8 count;
     u8 timer_next;
 
@@ -102,7 +102,7 @@ MATCH static void BMagic_DrainOrbASignal(void) {
 }
 
 /* func_801EF048 */
-MATCH static void BMagic_DrainOrbAEnd(void) {
+MATCH void BMagic_DrainOrbAEnd(void) {
     PartyMember* work;
 
     work             = SELF(PartyMember);
@@ -120,7 +120,7 @@ MATCH static void BMagic_DrainOrbRun(void) {
 }
 
 /* func_801EF130 */
-MATCH static void BMagic_DrainOrbBPlace(void) {
+MATCH void BMagic_DrainOrbBPlace(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -137,7 +137,7 @@ MATCH static void BMagic_DrainOrbBPlace(void) {
 }
 
 /* func_801EF1DC */
-MATCH static void BMagic_DrainOrbBDrop(void) {
+MATCH void BMagic_DrainOrbBDrop(void) {
     PartyMember* work;
     u8           timer;
 
@@ -152,7 +152,7 @@ MATCH static void BMagic_DrainOrbBDrop(void) {
 }
 
 /* func_801EF23C */
-MATCH static void BMagic_DrainOrbBRun(void) {
+MATCH void BMagic_DrainOrbBRun(void) {
     u8 count;
     u8 timer;
 
@@ -169,7 +169,7 @@ MATCH static void BMagic_DrainOrbBRun(void) {
 }
 
 /* func_801EF2BC */
-MATCH static void BMagic_DrainOrbBWait(void) {
+MATCH void BMagic_DrainOrbBWait(void) {
     u8 count;
     u8 timer_next;
 
@@ -186,7 +186,7 @@ MATCH static void BMagic_DrainOrbBWait(void) {
 }
 
 /* func_801EF348 */
-MATCH static void BMagic_DrainOrbBEnd(void) {
+MATCH void BMagic_DrainOrbBEnd(void) {
     PartyMember* work;
 
     work             = SELF(PartyMember);
@@ -316,7 +316,7 @@ MATCH static void BMagic_DrainOrbDiscRun(void) {
 }
 
 /* func_801EFC74 */
-MATCH static void BMagic_DrainOrbCPlace(void) {
+MATCH void BMagic_DrainOrbCPlace(void) {
     PartyMember* src;
 
     src                            = g_Battle.selected_actor;
@@ -331,7 +331,7 @@ MATCH static void BMagic_DrainOrbCPlace(void) {
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
 
 /* func_801EFD2C */
-MATCH static void BMagic_DrainOrbCWait(void) {
+MATCH void BMagic_DrainOrbCWait(void) {
     SELF(PartyMember)->timer -= 1;
     if (g_BattleEffectBattler->param.tick == SELF(PartyMember)->header.mode) {
         SELF(PartyMember)->header.step += 1;
@@ -339,7 +339,7 @@ MATCH static void BMagic_DrainOrbCWait(void) {
 }
 
 /* func_801EFD84 */
-MATCH static void BMagic_DrainOrbCEnd(void) {
+MATCH void BMagic_DrainOrbCEnd(void) {
     PartyMember* work;
     PartyMember* active;
 
@@ -362,7 +362,7 @@ MATCH static void BMagic_DrainOrbDiscRun_801EFE00(void) {
 }
 
 /* func_801EFE88 */
-MATCH static void BMagic_DrainOrbDiscPlace(void) {
+MATCH void BMagic_DrainOrbDiscPlace(void) {
     PartyMember* src;
     u8           timer;
 
@@ -378,12 +378,12 @@ MATCH static void BMagic_DrainOrbDiscPlace(void) {
     }
 }
 
-MATCH static void Effect_CountUpAndStep_801EFF08(void) {
+MATCH void Effect_CountUpAndStep_801EFF08(void) {
     BMAGIC_COUNT_UP_AND_STEP();
 }
 
 /* func_801EFF58 */
-MATCH static void BMagic_DrainOrbDiscWait(void) {
+MATCH void BMagic_DrainOrbDiscWait(void) {
     SELF(PartyMember)->timer += 1;
     if (g_BattleEffectBattler->param.tick == SELF(PartyMember)->header.mode) {
         SELF(PartyMember)->header.step += 1;
@@ -391,7 +391,7 @@ MATCH static void BMagic_DrainOrbDiscWait(void) {
 }
 
 /* func_801EFFB0 */
-MATCH static void BMagic_DrainOrbDiscEnd(void) {
+MATCH void BMagic_DrainOrbDiscEnd(void) {
     PartyMember* work;
     PartyMember* active;
 

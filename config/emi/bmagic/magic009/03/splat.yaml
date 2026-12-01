@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x18, bin, g_BMagicChlorineCopyStepHandlers]
+      - [0x18, .data, bmagic_chlorine_copy_step_handlers]
       - [0x28, c, chlorine]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -18,7 +18,7 @@ segments:
     align: 4
     subsegments:
       - [0xC9C, bin, g_BMagicEffectModeHandlers]
-      - [0xCA4, bin, D_801EF8A4]
+      - [0xCA4, .data, chlorine_handlers_2]
       - [0xCB0, bin, D_801EF8B0]
       - [0xCB4, bin, D_801EF8B4]
       - [0xCB8, bin, D_801EF8B8]

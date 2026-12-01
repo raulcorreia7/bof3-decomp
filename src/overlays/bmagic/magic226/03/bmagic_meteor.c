@@ -16,7 +16,7 @@ MATCH void BMagic_MeteorStrikeSlotUpdate(void) {
 }
 
 /* func_801EFDC8 */
-MATCH static void BMagic_MeteorStrikeFragmentUpdate(void) {
+MATCH void BMagic_MeteorStrikeFragmentUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeFragmentStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -26,7 +26,7 @@ MATCH static void BMagic_MeteorStrikeFragmentUpdate(void) {
 
 /* Starts the meteor's arc. */
 /* func_801EFE48 */
-MATCH static void BMagic_MeteorStrikeFragmentLaunch(void) {
+MATCH void BMagic_MeteorStrikeFragmentLaunch(void) {
     s16* angle_cell;
     s32  phase;
 
@@ -47,7 +47,7 @@ MATCH static void BMagic_MeteorStrikeFragmentLaunch(void) {
 
 /* Moves the effect in a circle of radius 2 around its origin by the angle byte 0x0B, arcs it in z with its velocity, and relaunches the arc every 16 frames from the rise speed the ticker picks. */
 /* func_801EFF88 */
-MATCH static void BMagic_MeteorStrikeFragmentRise(void) {
+MATCH void BMagic_MeteorStrikeFragmentRise(void) {
     s16* angle_cell;
     s32  phase;
     u8   count;
@@ -72,7 +72,7 @@ MATCH static void BMagic_MeteorStrikeFragmentRise(void) {
 
 /* Rocks the effect by the angle its ticker selects, drifts it along z by its velocity, and clears it when its counter runs out. */
 /* func_801F00B0 */
-MATCH static void BMagic_MeteorStrikeFragmentFall(void) {
+MATCH void BMagic_MeteorStrikeFragmentFall(void) {
     s16* angle_cell;
     s32  angle;
     s8   timer;
@@ -117,12 +117,12 @@ MATCH static void BMagic_MeteorStrikeDrawFragment(void) {
 }
 
 /* func_801F04D4 */
-MATCH static void BMagic_MeteorStrikeRingUpdate(void) {
+MATCH void BMagic_MeteorStrikeRingUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicMeteorStrikeRingStepHandlers, BMagic_MeteorStrikeDrawRing);
 }
 
 /* func_801F055C */
-MATCH static void BMagic_MeteorStrikeRingPlace(void) {
+MATCH void BMagic_MeteorStrikeRingPlace(void) {
     PartyMember* src;
     PartyMember* dest;
     s32          z;
@@ -143,7 +143,7 @@ MATCH static void BMagic_MeteorStrikeRingPlace(void) {
 }
 
 /* func_801F061C */
-MATCH static void BMagic_MeteorStrikeRingRise(void) {
+MATCH void BMagic_MeteorStrikeRingRise(void) {
     PartyMember* src;
     PartyMember* member;
     u8           count;
@@ -161,7 +161,7 @@ MATCH static void BMagic_MeteorStrikeRingRise(void) {
 }
 
 /* func_801F068C */
-MATCH static void BMagic_MeteorStrikeRingFade(void) {
+MATCH void BMagic_MeteorStrikeRingFade(void) {
     PartyMember* battler;
     PartyMember* task;
 

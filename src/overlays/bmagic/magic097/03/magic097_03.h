@@ -21,4 +21,10 @@ void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask);
 /* func_801F083C */
 void BMagic_JoltBoltDrawFlash(void);
 
+void BMagic_JoltBoltRise(void);
+void BMagic_JoltBoltRun(void);
+void Effect_CountDownAndPickRandom(void);
+void Effect_CountDownByTwoAndEnd(void);
+void Effect_ReleaseTarget(void);
+
 #endif

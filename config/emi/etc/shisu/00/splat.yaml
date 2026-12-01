@@ -38,7 +38,8 @@ segments:
     subsegments:
       - [0x8A88, bin, g_ShisuScales]
       - [0x8ADC, .data, shisu_step_handlers]
-      - [0x8B74, bin, g_ShisuTask3StepHandlers]
+      - [0x8B74, .data, shisu_task3_step_handlers]
+      - [0x8B80, bin, g_ShisuLine1Run]
       - [0x8BA4, bin, shisu_00_data]
       - [0x8C34, bin, g_MenuStatFrameLeft]
       - [0x8C60, bin, g_MenuStatFrameMiddle]

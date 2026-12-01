@@ -18,4 +18,17 @@ extern Callback g_BMagicBarrierRingStepHandlers[];
 
 extern Callback D_801F0384[];
 
+void BMagic_BarrierDiscEnd(void);
+void BMagic_BarrierDiscGrow(void);
+void BMagic_BarrierDiscWait(void);
+void BMagic_BarrierRingEnd(void);
+void BMagic_BarrierRingGrow(void);
+void BMagic_BarrierRingHold(void);
+void BMagic_BarrierRingShrink(void);
+void BMagic_BarrierSparkFall(void);
+void BMagic_BarrierSparkWait(void);
+void Effect_CountDownTickerAndStep(void);
+void Effect_CountUpAndStep(void);
+void Effect_NextStepOnLastTick(void);
+
 #endif

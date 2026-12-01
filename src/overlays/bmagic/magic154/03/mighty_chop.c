@@ -175,7 +175,7 @@ MATCH void BMagic_MightyChopCopyRun(void) {
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
 /* func_801EF58C */
-MATCH static void BMagic_MightyChopCopyPlay(void) {
+MATCH void BMagic_MightyChopCopyPlay(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -194,7 +194,7 @@ MATCH static void BMagic_MightyChopCopyPlay(void) {
 }
 
 /* func_801EF648 */
-MATCH static void Effect_LowerTickerStepOnReady(void) {
+MATCH void Effect_LowerTickerStepOnReady(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         BATTLE_ACTIVE_WORK->arg.count--;
         SELF(PartyMember)->header.step++;
@@ -202,6 +202,6 @@ MATCH static void Effect_LowerTickerStepOnReady(void) {
 }
 
 /* func_801EF6AC */
-MATCH static void Effect_End(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }

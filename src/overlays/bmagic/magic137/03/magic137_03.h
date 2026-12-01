@@ -10,4 +10,16 @@ extern StepHandlers3 D_801EEC10;
 
 extern Callback D_801F0104[];
 
+void BMagic_ChillRayGrow(void);
+void BMagic_CoronaRayStart(void);
+void Effect_ArmCounterNextStep(void);
+void Effect_CountDownAndStep(void);
+void Effect_CountUpAndStep(void);
+void Effect_DispatchStep(void);
+void Effect_Drift(void);
+void Effect_TickOnTimerZero(void);
+void func_801EF018(void);
+void func_801EF21C(void);
+void func_801EFC58(void);
+
 #endif

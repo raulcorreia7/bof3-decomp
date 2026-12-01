@@ -1,6 +1,6 @@
 /* Raises the effect timer (work byte 0x09) by one up to 0x2E, counts the effect counter (0x0A) down, and finishes the effect at zero like Effect_CountDownTimer. */
 /* Effect_CountDownTimerCapped (magic056, magic103) */
-MATCH static void Effect_CountDownTimerCapped(void) {
+MATCH void Effect_CountDownTimerCapped(void) {
     PartyMember* first;
     PartyMember* work;
     PartyMember* active;

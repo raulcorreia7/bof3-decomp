@@ -80,7 +80,7 @@ MATCH s32 func_801EEF3C(void) {
     }
 }
 
-MATCH static void func_801EF05C(void) {
+MATCH void func_801EF05C(void) {
     VECTOR pos;
 
     SELF(PartyMember)->arg.count += 1;

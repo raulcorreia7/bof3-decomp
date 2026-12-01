@@ -1,5 +1,5 @@
 /* func_801F00EC (magic062), func_801F0260 (magic082) */
-MATCH static void BMagic_SteroidsSpikeOrbit(void) {
+MATCH void BMagic_SteroidsSpikeOrbit(void) {
     s16* angle;
     u16  phase;
     u8   count;

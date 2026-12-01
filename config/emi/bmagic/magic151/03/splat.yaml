@@ -8,9 +8,9 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x10, bin, g_BMagicAccessionSoloStepHandlers]
-      - [0x24, bin, g_BMagicAccessionMergeStepHandlers]
-      - [0x38, bin, g_BMagicAccessionSequenceStepHandlers]
+      - [0x10, .data, bmagic_accession_solo_step_handlers]
+      - [0x24, .data, bmagic_accession_merge_step_handlers]
+      - [0x38, .data, bmagic_accession_sequence_step_handlers]
       - [0x50, c, accession]
       - [0x2808, c, bmagic_accession]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
@@ -21,9 +21,9 @@ segments:
     align: 4
     subsegments:
       - [0x38A4, bin, g_BMagicEffectModeHandlers]
-      - [0x38B8, bin, g_BMagicAccessionDomeStepHandlers]
+      - [0x38B8, .data, bmagic_accession_dome_step_handlers]
       - [0x38D0, bin, g_BMagicAccessionRayAngles]
-      - [0x38F0, bin, g_BMagicAccessionRayStepHandlers]
-      - [0x38FC, bin, g_BMagicAccessionBandStepHandlers]
-      - [0x390C, bin, g_BMagicAccessionGlowStepHandlers]
+      - [0x38F0, .data, bmagic_accession_ray_step_handlers]
+      - [0x38FC, .data, bmagic_accession_band_step_handlers]
+      - [0x390C, .data, bmagic_accession_glow_step_handlers]
   - [0x3918]

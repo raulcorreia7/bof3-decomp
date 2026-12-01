@@ -19,7 +19,7 @@ segments:
     subsegments:
       - [0x1E10, bin, evil_eye_data_3]
       - [0x1E14, bin, g_BMagicEffectModeHandlers]
-      - [0x1E1C, bin, evil_eye_data]
-      - [0x1E2C, bin, evil_eye_data_2]
+      - [0x1E1C, .data, bmagic_evil_eye_beam_step_handlers]
+      - [0x1E2C, .data, bmagic_evil_eye_spark_step_handlers]
       - [0x1E38, bin, BMagic_Trail]
   - [0x1F38]

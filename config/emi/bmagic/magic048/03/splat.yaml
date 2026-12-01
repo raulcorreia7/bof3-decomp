@@ -17,4 +17,5 @@ segments:
     align: 4
     subsegments:
       - [0xC18, bin, g_BMagicEffectModeHandlers]
+      - [0xC1C, .data, bmagic_dream_breath_mote_step_handlers]
   - [0xC28]

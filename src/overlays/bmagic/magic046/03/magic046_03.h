@@ -17,4 +17,8 @@ extern BattleEffect  D_801EFF3C[];
 
 /* func_801EFC48 */
 
+void BMagic_FirebreathBreathMoteFade(void);
+void BMagic_FirebreathBreathMoteFlow(void);
+void BMagic_FirebreathBreathMoteStart(void);
+
 #endif

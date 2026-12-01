@@ -21,5 +21,5 @@ segments:
     align: 4
     subsegments:
       - [0x1FA4, bin, celerity_data]
-      - [0x2010, bin, g_BMagicEffectModeHandlers]
+      - [0x2010, .data, bmagic_effect_mode_handlers]
   - [0x203C]

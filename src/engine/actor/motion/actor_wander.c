@@ -518,11 +518,10 @@ MATCH static s32 func_801A1BC0(Actor* record) {
     return result & BYTE_MASK;
 }
 
-#ifdef NON_MATCHING
-NON_MATCHING s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
+/* Accumulates the blocked-cell and step-height probes across the edge the route faces. */
+MATCH s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
     u8  sum;
     s32 along;
-    s32 column;
 
     switch (route & BYTE_MASK) {
         case FACING_UP: {
@@ -566,31 +565,48 @@ NON_MATCHING s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
             break;
         case FACING_RIGHT:
             if (x & HALF_MASK) {
-                column = (FIX_INT(x) + 1) & HALF_MASK;
-                goto probe_y;
-            }
-        case FACING_LEFT:
-            column = FIX_INT(x) & HALF_MASK;
-        probe_y:
-            along = FIX_INT(y);
-            sum   = AREA_CELL_BLOCKED(column, along & HALF_MASK);
-            sum += AREA_CELL_BLOCKED(column, (along + 1) & HALF_MASK);
-            if (!(y & HALF_MASK)) {
-                sum += AREA_CELL_BLOCKED(column, (along - 1) & HALF_MASK);
+                s32 col = (FIX_INT(x) + 1) & HALF_MASK;
+                s32 row = FIX_INT(y);
+
+                sum = AREA_CELL_BLOCKED(col, row & HALF_MASK);
+                sum += AREA_CELL_BLOCKED(col, (row + 1) & HALF_MASK);
+                if (!(y & HALF_MASK)) {
+                    sum += AREA_CELL_BLOCKED(col, (row - 1) & HALF_MASK);
+                }
+            } else {
+                s32 col = FIX_INT(x) & HALF_MASK;
+                s32 row = FIX_INT(y);
+
+                sum = AREA_CELL_BLOCKED(col, row & HALF_MASK);
+                sum += AREA_CELL_BLOCKED(col, (row + 1) & HALF_MASK);
+                if (!(y & HALF_MASK)) {
+                    sum += AREA_CELL_BLOCKED(col, (row - 1) & HALF_MASK);
+                }
             }
             sum += Area_IsStepTooHighAt(x, y);
             sum += Area_IsStepTooHighAt(x, y + COORD_HALF);
             sum += Area_IsStepTooHighAt(x, y - COORD_HALF);
             break;
+        case FACING_LEFT: {
+            s32 col = FIX_INT(x) & HALF_MASK;
+            s32 row = FIX_INT(y);
+
+            sum = AREA_CELL_BLOCKED(col, row & HALF_MASK);
+            sum += AREA_CELL_BLOCKED(col, (row + 1) & HALF_MASK);
+            if (!(y & HALF_MASK)) {
+                sum += AREA_CELL_BLOCKED(col, (row - 1) & HALF_MASK);
+            }
+            sum += Area_IsStepTooHighAt(x, y);
+            sum += Area_IsStepTooHighAt(x, y + COORD_HALF);
+            sum += Area_IsStepTooHighAt(x, y - COORD_HALF);
+            break;
+        }
         default:
             sum = 1;
             break;
     }
     return sum != 0;
 }
-#else
-INCLUDE_ASM(func_801A1C5C);
-#endif
 
 /* Accumulates the blocked-cell probes around a 16.16 point for the route's facing. */
 MATCH static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
