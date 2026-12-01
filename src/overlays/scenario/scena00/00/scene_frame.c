@@ -687,7 +687,7 @@ MATCH static void Scene_BladesDraw(void) {
     POLY_G3*     prim;
 
     work          = SELF(SceneEffect);
-    work->angle.z = (work->counter_09 << 12) / 360;
+    work->angle.z = DEG(work->counter_09);
     angle         = work->counter_10;
     size          = work->counter_0C;
 
