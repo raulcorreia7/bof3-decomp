@@ -24,4 +24,11 @@ void func_801CF868(void);
 void PlChar_RunGarrFieldTask(void);
 void PlChar_TickPauseTimer(void);
 
+void func_801B2D54(void);
+
+void PlChar_RunStepScript(void);
+void PlChar_RunStepScriptGarr(void);
+void PlChar_StartFacingTurn(void);
+void PlChar_StartTurn(void);
+
 #endif
