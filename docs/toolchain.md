@@ -44,8 +44,8 @@ script is safe to run again; each step checks its result first. It runs:
 5. `meson setup build/meson` (with `--dev`, which installs Meson), so a fresh clone builds with `meson compile`.
 
 `--no-payloads` skips step 4. `--no-sdk` skips `tools/psyq.sh`: no SDK object is downloaded or
-staged, and the tracked `include/psyq/` headers still work. The build uses `CARGO_TARGET_DIR` when set, else `build/rust/`. clangd reads the
-compile database in `build/meson/tools/build/emit/` after `meson setup`.
+staged, and the tracked `include/psyq/` headers still work. The build uses `CARGO_TARGET_DIR` when set, else `build/rust/`. clangd reads the database `meson setup` writes
+to `build/meson/tools/build/emit/` (the `MATCHING` build; `.clangd` adds `LANGUAGE_C`, drops what clang rejects; add `-DNON_MATCHING` for a draft).
 
 ### Without a disc
 
