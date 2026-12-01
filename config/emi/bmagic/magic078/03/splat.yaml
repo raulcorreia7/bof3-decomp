@@ -16,6 +16,5 @@ segments:
     subsegments:
       - [0x4, c, leech_power]
       - [0x1C78, .data, leech_power]
-      - [0x1C9C, bin, D_801F089C]
-      - [0x1CC4, .data, leech_power_handlers_2]
+      - [0x1C9C, .data, leech_power_handlers_2]
   - [0x1CDC]
