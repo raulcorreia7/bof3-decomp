@@ -213,3 +213,6 @@ MATCH static void Area_ClearActor(void) {
 MATCH static void GFX_DrawColorFan(void* position, s32 radius, s32 colors) {
     Area_DrawRadialLight(position, radius, colors, 5);
 }
+
+Callback g_AreaBlackShipPulseHandlers[2]        = {Area_BlackShipPulseStart, Area_BlackShipPulseStep};
+Callback g_AreaBlackShipPulseReleaseHandlers[2] = {Area_BlackShipPulseReleaseStart, Area_BlackShipPulseReleaseStep};

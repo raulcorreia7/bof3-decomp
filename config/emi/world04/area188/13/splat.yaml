@@ -1,26 +1,25 @@
 sha1: b8562fd57b43a5e8f3421ff5b370c6850b6d315a
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801F2C00
     align: 4
-    section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
+  - name: main
+    type: code
+    start: 0x4
+    vram: 0x801F2C04
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x4, .rodata, area_spin_triangle]
       - [0x3C, c, area188_13]
       - [0xEDC, c, area_spawn_slots]
       - [0x1330, c, area_draw_spawn_slot]
       - [0x14F4, c, area_spin_triangle]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x21F0
-    vram: 0x801F4DF0
-    align: 4
-    subsegments:
       - [0x21F0, bin, area188_13_payload]
-      - [0x21F4, .data, area_black_ship_pulse_handlers]
+      - [0x21F4, .data, area188_13]
       - [0x2204, bin, g_AreaBlackShipLaunchHandlers]
   - [0x3CA4]

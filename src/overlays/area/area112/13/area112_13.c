@@ -289,7 +289,7 @@ MATCH u8 Area_RelayCellHook(u8 x, u8 y) {
     return 1;
 }
 
-#include "shared/Area_FindMemberAt.h"
+#include "overlays/area/shared/Area_FindMemberAt.h"
 
 /* Returns whether a party member's offset position lies inside one of the four zones. */
 /* func_801F3CF0 */

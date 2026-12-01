@@ -589,3 +589,8 @@ MATCH static void Scene_Mode2Begin(void) {
     g_ScenarioState.step     = 0;
     g_ScenarioState.flags_01 &= 0xFE;
 }
+
+Callback D_801FC418[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};
+
+Callback g_SceneStateHandlers[10] = {Scene_ModeIdle, func_801F7BA0, func_801F7FB8, Scene_OasisRun, Scene_CaerXhanLiftRun,
+                                     func_801F9320,  func_801F9834, func_801FA9C8, Scene_ModeIdle, Scene_ModeIdle_801FB374};

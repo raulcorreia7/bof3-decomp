@@ -1,7 +1,7 @@
 /* area188: code that recurs in other area overlays. */
 #include "area188_13.h"
 
-#include "shared/Area_DrawSpinTriangle.h"
+#include "overlays/area/shared/Area_DrawSpinTriangle.h"
 
 MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
     Area_DrawSpinTriangleOn(spin, 2);

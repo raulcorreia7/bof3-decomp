@@ -1,7 +1,7 @@
 /* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area088_13.h"
 
-#include "shared/Area_DrawHUDBanner.h"
+#include "overlays/area/shared/Area_DrawHUDBanner.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4CD8 */

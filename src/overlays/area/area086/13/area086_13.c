@@ -143,7 +143,7 @@ MATCH s32 func_801F3350(s32 x, s32 y) {
     return 1;
 }
 
-#include "shared/Area_FindMemberAt.h"
+#include "overlays/area/shared/Area_FindMemberAt.h"
 
 MATCH static void func_801F3604(void) {
     if (g_ScenarioState.scenario_id < 13) {

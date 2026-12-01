@@ -1396,3 +1396,5 @@ MATCH static void Scene_Mode2Run(void) {
             break;
     }
 }
+
+Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
