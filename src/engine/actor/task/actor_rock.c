@@ -482,15 +482,15 @@ MATCH s32 Actor_RockIsBlockedAtEdge(void) {
 /* Returns whether the point blocks the rock: its own cell, the half cell it enters and any ground above the rock. */
 MATCH s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
     /* FAKE: retail homes the x high half in $s4. */
-    FAKE_REG(s32, xh, "s4");
+    FAKE_PIN_REG(s32, xh, "s4");
     /* FAKE: retail homes the y high half in $s1. */
-    FAKE_REG(s32, yh, "s1");
+    FAKE_PIN_REG(s32, yh, "s1");
     /* FAKE: retail homes the packed probe position in $s0. */
-    FAKE_REG(s32, pos, "s0");
+    FAKE_PIN_REG(s32, pos, "s0");
     /* FAKE: retail homes the x probe argument in $a0. */
-    FAKE_REG(s32, next_x, "a0");
+    FAKE_PIN_REG(s32, next_x, "a0");
     /* FAKE: retail homes the y probe argument in $a1. */
-    FAKE_REG(s32, next_y, "a1");
+    FAKE_PIN_REG(s32, next_y, "a1");
 
     xh = FIX_INT(x);
     yh = FIX_INT(y);

@@ -188,7 +188,7 @@ MATCH void EMI_LoadCompressed(void) {
     handlers        = (u32*)((flag + 0x2F));
     handlers[*flag] = g_EmiLoadArg;
     /* FAKE: barrier reproduces slot index reload ordering. */
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
     g_EmiRingStates[*flag] = 1;
 
     if (g_EmiStep == 0) {
@@ -233,7 +233,7 @@ MATCH void EMI_LoadToVRAM(void) {
 /* Selects the next EMI entry, transfers its dispatch metadata into loader state, releases any prior owner, and advances the loader step. */
 MATCH void EMI_VABLoadHeader(void) {
     /* FAKE: unused frame, 64 bytes. */
-    FAKE_STACK_PADS(u8, 64);
+    FAKE_STACK_PAD(u8, 64);
     volatile u32* table_word;
     u32           word;
     u8            slot;
@@ -250,11 +250,11 @@ MATCH void EMI_VABLoadHeader(void) {
         g_EmiEntryBank = index;
         /* FAKE: barrier pins index store before entry lookup. */
         /* FAKE: barrier reproduces store then reload ordering. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         *table_word                     = g_EmiBankLinks[(u8)index].word;
         g_EmiBankLinks[(u8)index].state = 0;
         /* FAKE: keeps the owner-byte reload below both table stores. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
 
         if (g_SelectionEffectVoices[g_EmiEntryBank] != -1) {
             SsUtAllKeyOff(0);
@@ -352,7 +352,7 @@ MATCH s32 EMI_NextEntry(u8 slot) {
         g_EmiStep        = 0;
         g_EmiEntryType   = toc_entry->type;
         /* FAKE: barrier holds the return constant after the state store. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         result = 1;
     }
 
@@ -490,7 +490,7 @@ MATCH void EMI_SectorDecompress(void) {
 /* Copies two 0x400-byte halves of the active CD sector to scratchpad. */
 MATCH void EMI_SectorCopyToScratchpad(void) {
     /* FAKE: retail keeps the CD-sector base in a0. */
-    FAKE_REG(u32, base, "a0");
+    FAKE_PIN_REG(u32, base, "a0");
     u32 i;
 
     {

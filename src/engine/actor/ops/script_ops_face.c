@@ -7,7 +7,7 @@ MATCH u8 Script_OpsRunFace(ScriptState* sub, ScriptStream target, u8 value) {
     u8  result;
     u32 mode;
     /* FAKE: work pointer pinned to a0, the retail home. */
-    FAKE_REG(Actor*, work, "a0");
+    FAKE_PIN_REG(Actor*, work, "a0");
 
     action = target[sub->cursor];
     switch (action) {

@@ -13,7 +13,7 @@ MATCH void Party_FollowerStart(void) {
     Actor* actor;
     Actor* work2;
     /* FAKE: post-call reload must land in a0 for the retail schedule. */
-    FAKE_REG(Actor*, ptr, "a0");
+    FAKE_PIN_REG(Actor*, ptr, "a0");
     s16 ret;
 
     Actor_ClearVelocity();

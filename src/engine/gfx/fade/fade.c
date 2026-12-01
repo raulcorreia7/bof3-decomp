@@ -139,7 +139,7 @@ MATCH void GFX_ZoomFromBlackSlow(void) {
         first_value -= 0xB;
         *coordinates = first_value;
         /* FAKE: keep counter load ordered. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         countdown = g_AreaCameraOffsetZ;
         second_value -= 0xB;
         coordinates[2] = second_value;
@@ -267,7 +267,7 @@ MATCH void func_8014F2F0(void) {
         first_coordinate -= 0xB;
         *position = first_coordinate;
         /* FAKE: keep offset_z load ordered. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         offset_z = g_AreaCameraOffsetZ;
         second_coordinate -= 0xB;
         position[2] = second_coordinate;

@@ -368,12 +368,12 @@ MATCH void Area_PaletteUpdateTint(s32 delta) {
 /* Rotates the row/column cursors, walks a segment of the g_AreaCellGrid cell table and dispatches every populated cell's record list through the g_AreaCellDrawHandlers callbacks. */
 MATCH void Area_CellDrawLayer(s32 layer) {
     /* FAKE: unused frame, 8 bytes. */
-    FAKE_STACK_PADS(u8, 8);
+    FAKE_STACK_PAD(u8, 8);
     u32* packet;
     u32  entry;
     s32  col;
     /* FAKE: Retail keeps the column offset in s6 across the callback calls. */
-    FAKE_REG(s32, col_offset, "s6");
+    FAKE_PIN_REG(s32, col_offset, "s6");
     u16* row_base;
     u8*  base;
     u8*  record;
@@ -613,11 +613,11 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
     screen                            = D_1F800034;
     g_ScratchPad.cells.words[2]       = z;
     /* FAKE: keeps the scratchpad stores in source order ahead of the vz pairs; pure C best 140 rows, 125 with the three barriers. */
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
     g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = *(s32*)(g_ScratchPad.cells.bytes);
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
     g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = g_ScratchPad.cells.words[1];
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
     g_ScratchPadVectors[1].vz = g_ScratchPadVectors[3].vz = z;
     g_ScratchPadVectors[0].vz = g_ScratchPadVectors[2].vz = z - D_8017F880[index];
     RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (s32*)screen, (s32*)(screen + 2), (s32*)(screen + 4), &depth, &flag);

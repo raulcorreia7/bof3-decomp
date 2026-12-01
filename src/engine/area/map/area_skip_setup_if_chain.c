@@ -12,12 +12,12 @@ MATCH u8* Area_SkipSetupIfChain(u8* script) {
     active = 1u;
     value  = script[1];
     /* FAKE: barrier keeps the script[1] load apart from the u8 copy, so the raw word stays in v0 and the copy masks into s1. */
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
     cursor = script + 2;
     param  = (u8)value;
     while (active != 0u) {
         /* FAKE: keep the dead script[1] copy live across the call in s1. */
-        FAKE_USE(param);
+        FAKE_KEEP_LIVE(param);
         opcode = *cursor;
         if (opcode >= 0xF0u) {
             switch (opcode - 0xF0u) {

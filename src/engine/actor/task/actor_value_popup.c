@@ -115,7 +115,7 @@ MATCH void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
 /* Copies the actor's model, builds its shards and starts the dust with a 16-frame timer. */
 MATCH void Actor_ShatterStart(void) {
     /* FAKE: unused frame, 8 bytes. */
-    FAKE_STACK_PADS(u8, 8);
+    FAKE_STACK_PAD(u8, 8);
     u8* dest;
     s32 index;
     s32 limit;
@@ -150,7 +150,7 @@ MATCH void func_8019F840(void) {
     s32 i;
     s32 offset;
     /* FAKE: unused frame, 8 bytes. */
-    FAKE_STACK_PADS(u8, 8);
+    FAKE_STACK_PAD(u8, 8);
 
     if (!(g_Game.walk_flags & AREA_WALK_LEADER_SWITCH_ACTIVE)) {
         if (LOHU(g_GameAreaId) == AREA_ID_PLANT) {

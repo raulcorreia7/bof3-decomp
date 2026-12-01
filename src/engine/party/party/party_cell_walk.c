@@ -98,12 +98,12 @@ MATCH static void func_801B8A9C(void) {
     s16 vals[2];
     u8  route;
     /* FAKE: retail keeps the direction counter in s2. */
-    FAKE_REG(s32, count, "s2");
+    FAKE_PIN_REG(s32, count, "s2");
     /* FAKE: retail keeps the step count in v1. */
-    FAKE_REG(s32, steps, "v1");
+    FAKE_PIN_REG(s32, steps, "v1");
     s32 word;
     /* FAKE: retail keeps the work-area pointer in a1. */
-    FAKE_REG(Actor*, work, "a1");
+    FAKE_PIN_REG(Actor*, work, "a1");
     s32        pos_x;
     s32        pos_y;
     u8         index_copy;

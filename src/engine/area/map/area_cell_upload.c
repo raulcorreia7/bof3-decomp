@@ -75,7 +75,7 @@ MATCH s32 Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot) {
 /* func_80154438 */
 MATCH void Area_BundleApplyObjects(void) {
     /* FAKE: unused frame, 16 bytes. */
-    FAKE_STACK_PADS(u8, 16);
+    FAKE_STACK_PAD(u8, 16);
     u32* record;
     u32* entry;
     s32  entry_index;

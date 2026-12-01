@@ -25,7 +25,7 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
     u8*    target_entry_e9;
     u8*    target_entry_ea;
     /* FAKE: keep the E2 command pointer in the retail v1 register. */
-    FAKE_REG(u8*, target_entry_e2, "v1");
+    FAKE_PIN_REG(u8*, target_entry_e2, "v1");
     ScriptState* state;
 
     state        = sub;
@@ -66,7 +66,7 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
         case ACTOR_SCRIPT_CONTROL_SET_WAIT:
             target_entry_e2   = target_bytes + state->cursor;
             /* FAKE: retain the second 16-bit load at sub+0xA. */
-            next_cursor_e2    = *FAKE_VOLATILE_PTR(u16, &state->cursor);
+            next_cursor_e2    = *FAKE_RELOAD_PTR(u16, &state->cursor);
             high_byte         = target_entry_e2[1];
             low_byte          = target_entry_e2[2];
             next_cursor_e2    = (next_cursor_e2 + 2);

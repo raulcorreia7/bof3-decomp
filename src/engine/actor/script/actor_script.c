@@ -4,7 +4,7 @@
 /* Selects the stream record `record_index` through Actor_SelectSprite, copies `size` bytes from the work-area cursor to the staging buffer advanced by size * the work-area byte at +0x05, then leaves the cursor at the copy end. */
 MATCH void Script_CopyRecord(u32 record_index, u8* staging, u32 size) {
     /* FAKE: unused frame, 8 bytes. */
-    FAKE_STACK_PADS(u8, 8);
+    FAKE_STACK_PAD(u8, 8);
     u8* dest;
     s32 count;
     s32 copy_size;

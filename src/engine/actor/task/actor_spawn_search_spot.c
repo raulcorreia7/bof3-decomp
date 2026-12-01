@@ -30,7 +30,7 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
     work                                               = SELF(Actor);
     g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = (work->pos.x.fixed = TO_COORD(data[5]) | ((data[4] != 0) ? COORD_HALF : 0));
     /* FAKE: barrier pins the counter re-read before the shadow store. */
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
 
     g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = (work->pos.y.fixed = TO_COORD(data[7]) | ((data[6] != 0) ? COORD_HALF : 0));
 
@@ -43,7 +43,7 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
     COORD_INT(w2->pos.z) = (u16)dist;
     ACTOR_CLEAR_STEP();
     /* FAKE: barrier pins the flags store before the route-index load. */
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
 
     SELF(Actor)->direction = data[0] & 0xF;
     SELF(Actor)->work[3]   = data[0] >> 4;

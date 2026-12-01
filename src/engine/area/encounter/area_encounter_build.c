@@ -10,7 +10,7 @@ static bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach);
 MATCH s32 Area_EncounterBuild(u8 work_mode, s32 work_index) {
     s32 result;
     /* FAKE: both loops' counter; retail keeps it in s2 while the record pointers take s1/s0 (allocation only, no source shape reached it). */
-    FAKE_REG(u8, i, "s2");
+    FAKE_PIN_REG(u8, i, "s2");
     s32             x;
     s32             y;
     s32             reach;
@@ -114,7 +114,7 @@ MATCH bool Area_EncounterPlaceParty(void) {
     s32        x;
     s32        y;
     /* FAKE: retail frame reserves 8 bytes no statement uses. */
-    FAKE_STACK_PADS(u8, 8);
+    FAKE_STACK_PAD(u8, 8);
 
     mode  = g_PartyFormation;
     count = Party_CountOrder(PARTY_ORDER_BATTLE);
@@ -166,7 +166,7 @@ MATCH static bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index
     s32 arg2b;
     s32 index;
     /* FAKE: retail keeps current_a in s7 while s6 carries sel. */
-    FAKE_REG(s32, current_a, "s7");
+    FAKE_PIN_REG(s32, current_a, "s7");
     s32 current_b;
     s32 step_a;
     s32 step_b;
