@@ -26,4 +26,12 @@ void PlChar_RunSpawnedActorTurnMode(void);
 void PlChar_RunWalkProbeMode(void);
 void PlChar_StartSpawnedActorTurn(void);
 
+void func_801B2D54(void);
+
+void PlChar_RunStepScript(void);
+void PlChar_RunStepScriptMomo(void);
+void PlChar_StartFacingTurn(void);
+void PlChar_StartTurn(void);
+void PlChar_StartTurnMomo(void);
+
 #endif
