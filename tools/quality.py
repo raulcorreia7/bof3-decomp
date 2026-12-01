@@ -20,6 +20,10 @@ Metrics, counted inside ``MATCH`` function bodies unless noted:
 - ``literal_args`` bare integer literals passed to a parameter that takes an enum: the roles in
               ``ENUM_ARGS`` (callee to argument positions) plus any prototype whose parameter is an
               enum type; the name of the enum value goes there instead (``UI_ModeSet(UI_MODE_FADE_IN)``)
+- ``packed``  ``u8``/``s8``/``u16``/``s16``/``u32``/``s32`` array initialisers (whole file) that hold four
+              or more word-aligned values inside the retail address range (0x80000000-0x801FFFFF),
+              bytes read as little-endian words: a pointer table typed as numbers; give each pointer
+              its symbol (a ``Callback`` or pointer table)
 - ``blocks``  bare ``do { ... } while (0)`` statements written in a body (a named statement macro's
               use is not one), each nest counted by its depth for review
 - ``notes``   ``FAKE:`` notes (whole file)
@@ -65,14 +69,15 @@ METRICS = (
     "casts",
     "harmful",
     "literal_args",
+    "packed",
     "blocks",
     "notes",
     "twins",
     "pasted",
 )
-GATED = ("casts", "harmful", "pasted", "literal_args", "addr", "names")
+GATED = ("casts", "harmful", "pasted", "literal_args", "packed", "addr", "names")
 PER_FUNCTION = ("addr", "names")
-TOTALS = ("casts", "harmful", "pasted", "literal_args")
+TOTALS = ("casts", "harmful", "pasted", "literal_args", "packed")
 SUBSYSTEMS = (
     ("System", "src/engine/sys"),
     ("Input", "src/engine/input"),
@@ -110,6 +115,7 @@ WEIGHT = {
     "casts": 2,
     "harmful": 3,
     "literal_args": 1,
+    "packed": 4,
     "blocks": 1,
     "notes": 1,
     "twins": 1,
@@ -263,6 +269,33 @@ def macro_body(body: str) -> bool:
     return len(rest) == 1 and bool(MACRO_CALL.fullmatch(rest[0]))
 
 
+SCALAR_ARRAY = re.compile(
+    r"\b(u8|s8|u16|s16|u32|s32)\s+(\w+)\s*\[[^\]]*\]\s*=\s*\{([^{}]*)\}", re.S
+)
+NUMBER = re.compile(r"-?\b(?:0[xX][0-9A-Fa-f]+|\d+)\b")
+WIDTH_BYTES = {"u8": 1, "s8": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4}
+RAM_LOW, RAM_HIGH = 0x80000000, 0x80200000
+
+
+def packed_arrays(text: str) -> int:
+    """Return the scalar arrays that hold four or more retail addresses read as aligned words."""
+    found = 0
+    for kind, name, items in SCALAR_ARRAY.findall(text):
+        width = WIDTH_BYTES[kind]
+        data = b"".join(
+            (int(v, 0) & (256**width - 1)).to_bytes(width, "little")
+            for v in NUMBER.findall(items)
+        )
+        named = re.fullmatch(r"D_([0-9A-F]{8})", name)
+        start = (-int(named.group(1), 16)) % 4 if named else 0
+        words = (
+            int.from_bytes(data[i : i + 4], "little")
+            for i in range(start, len(data) - 3, 4)
+        )
+        found += sum(RAM_LOW <= w < RAM_HIGH for w in words) >= 4
+    return found
+
+
 ADDR_TOKEN = re.compile(r"\b(?:D|func|jtbl)_[0-9A-F]{8}\b")
 
 
@@ -288,6 +321,7 @@ def _file_row(
     row["funcs"] = 0
     row["lines"] = 0
     row["notes"] = len(NOTE.findall(text))
+    row["packed"] = packed_arrays(clean)
     for name, body in bodies(clean):
         row["funcs"] += 1
         row["lines"] += body.count("\n")
