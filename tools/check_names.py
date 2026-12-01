@@ -61,6 +61,8 @@ TOKEN = re.compile(
     re.DOTALL | re.MULTILINE | re.VERBOSE,
 )
 ADDRESS = re.compile(r"[0-9A-Fa-f]{8}")
+# The address names an identifier may hold (module docstring); they are not vocabulary.
+ADDRESS_IDENT = re.compile(r"(?:D|func|jtbl|jpt|s_gap)_[0-9A-Fa-f]{8}")
 DEFAULT = re.compile(r"(?:func|D)_[0-9A-F]{8}|L[0-9A-F]{8}|jtbl_\w*|jpt_\w*|s_gap_\w*")
 UNNAMED = re.compile(r"arg[0-9]+")
 OFFSET_MACRO = re.compile(r"\b(FIELD|SP_REF|SP)\s*\(")
@@ -376,7 +378,7 @@ def split_words(name: str) -> list[str]:
 def rejected_reason(name: str) -> str | None:
     """Why a new identifier breaks the vocabulary, or ``None`` when it follows it."""
     # The helpers of include/match/match.h are named by what they do to the bytes.
-    if name.startswith("FAKE_"):
+    if name.startswith("FAKE_") or ADDRESS_IDENT.fullmatch(name):
         return None
     for pattern, replacement in PREFIXES:
         if pattern.search(name):
