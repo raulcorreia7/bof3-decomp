@@ -190,7 +190,7 @@ MATCH static void BMagic_IdentifyDrawEnemyStats(void) {
 
 MATCH static void func_801EF470(u8 item_id, u8 category, s32 y) {
     /* FAKE: the record pointer must stay in s0 through the switch; an unpinned local scales the table index in v1, and the best pure-C body differs in 11 instructions at the same 0x120-byte size. */
-    FAKE_REG(u8*, record, "s0");
+    FAKE_PIN_REG(u8*, record, "s0");
 
     if (SELF(PartyMember)->pick.work != 0) {
         switch (category) {

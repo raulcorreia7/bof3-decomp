@@ -150,7 +150,7 @@ MATCH void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 c
     tile_x = FIX_INT(pos_x) - g_AreaTileOriginX;
     frac_x = pos_x & HALF_MASK;
     /* FAKE: keeps tile_x ahead of tile_y without raising its ref count above seed; pure C best 4 rows. */
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
     tile_y = FIX_INT(pos_y) - g_AreaTileOriginY;
     if (frac_x) {
         tile_y += 1;
@@ -439,11 +439,11 @@ MATCH static void Battle_ClearCellPaletteStp(PaletteOwner* record) {
 MATCH void Battle_ClearCellPaletteEntry(u8* record) {
     u8 slot;
     /* FAKE: retail keeps the frame index in v1. */
-    FAKE_REG(u32, index, "v1");
+    FAKE_PIN_REG(u32, index, "v1");
     /* FAKE: retail keeps the divisor in v0. */
-    FAKE_REG(u32, divisor, "v0");
+    FAKE_PIN_REG(u32, divisor, "v0");
     /* FAKE: retail keeps the quotient in a3. */
-    FAKE_REG(u32, quotient, "a3");
+    FAKE_PIN_REG(u32, quotient, "a3");
     u8            flags;
     u8            scale;
     u32           remainder;

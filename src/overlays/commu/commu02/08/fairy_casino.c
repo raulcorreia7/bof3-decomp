@@ -1099,7 +1099,7 @@ MATCH static void FairyCasino_DrawNumbers(void) {
     s32 mid_x;
     s32 top_y;
 
-    FAKE_STACK_PADS(u32, 6); /* FAKE: retail reserves 0x18 unused stack bytes. */
+    FAKE_STACK_PAD(u32, 6); /* FAKE: retail reserves 0x18 unused stack bytes. */
 
     pick     = (s8)g_Commu02Selection;
     selected = pick;
@@ -1354,7 +1354,7 @@ MATCH static void Fairy_RollWordPhrase(void) {
     u32 roll;
     s32 id;
 
-    FAKE_STACK_PADS(u8, 0x20); /* FAKE: retail reserves 0x20 unused stack bytes. */
+    FAKE_STACK_PAD(u8, 0x20); /* FAKE: retail reserves 0x20 unused stack bytes. */
 
     g_Commu02Selection              = RANDOM_MASK(0x7);
     g_Commu02Scratch.words.count[0] = 0;
@@ -2294,7 +2294,7 @@ MATCH static void Fairy_DrawFairyCountBar(s32 left, s32 top) {
     s32 grid_x;
     s32 y_fixed;
     s32 n;
-    FAKE_STACK_PADS(u8, 8); /* FAKE: retail reserves 8 unused stack bytes; without them 14 rows (frame 0x30). */
+    FAKE_STACK_PAD(u8, 8); /* FAKE: retail reserves 8 unused stack bytes; without them 14 rows (frame 0x30). */
 
     x      = left;
     y      = top;

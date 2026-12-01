@@ -6,7 +6,7 @@
 MATCH void Battle_CommandGridIconStart(void) {
     volatile PartyMember* work;
     /* FAKE: retail holds the armed work pointer in a0. */
-    FAKE_REG(PartyMember*, next, "a0");
+    FAKE_PIN_REG(PartyMember*, next, "a0");
     PartyMember* slotp;
     u8*          base;
     s16*         pair;

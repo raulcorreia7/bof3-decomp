@@ -32,7 +32,7 @@ MATCH static void Area_AnswerPickRecordPair_801F2D70(void) {
     record->vars[0] = D_801F3A18[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection byte after the 0x18 store; the
      * compiler keeps the first load without a barrier (pure-C best 0x48/0x58). */
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
     record->vars[1] = D_801F3A19[g_UIMessageChoice * 2];
 }
 
@@ -52,7 +52,7 @@ MATCH static void func_801F2DC8(void) {
     table              = *(struct MessageSelections*)D_801F2C04;
     g_UIMessageRequest = table.pair[selection].first;
     /* FAKE: Retail stores the first field before it loads the second. */
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
     g_SceneEventState.step = table.pair[selection].second;
 }
 

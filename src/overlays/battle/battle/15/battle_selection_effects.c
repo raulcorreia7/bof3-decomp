@@ -100,7 +100,7 @@ MATCH void func_800AE4D0(void) {
 
 MATCH static void func_800AE574(void) {
     /* FAKE: retail keeps the projected-frame pointer in v0. */
-    FAKE_REG(PartyMember*, third, "v0");
+    FAKE_PIN_REG(PartyMember*, third, "v0");
     PartyMember* first;
     PartyMember* second;
     PartyMember* flag;
@@ -124,11 +124,11 @@ MATCH static void func_800AE574(void) {
     third          = SELF(PartyMember);
     third->work[1] = -0xE;
     /* FAKE: holds the work store ahead of the field reloads. */
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
     height = third->screen_x.value;
     next   = third->timer;
     /* FAKE: holds the drop-byte load ahead of the base-halfword load. */
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
     base             = third->screen_y.value;
     third->arg.count = 0;
     height -= 24;
@@ -145,7 +145,7 @@ MATCH static void func_800AE574(void) {
 MATCH static void func_800AE640(void) {
     /* FAKE: Pin the battle work pointer to $a0; clean C left
      * the long-lived pointer in $a1 while $a0 stayed free. */
-    FAKE_REG(u8*, work, "a0");
+    FAKE_PIN_REG(u8*, work, "a0");
     u8  step;
     u8* tail;
     u32 counter;

@@ -372,10 +372,10 @@ MATCH void BMagic_SacrificeCloneVanish(void) {
         work              = SELF(PartyMember);
         work->pos.x.fixed = g_BattleActiveActor->pos.x.fixed;
         /* FAKE: retail re-reads the party cell for the next copy. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         work->pos.y.fixed = g_BattleActiveActor->pos.y.fixed;
         /* FAKE: retail re-reads the party cell for the next copy. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         work->pos.z.fixed = g_BattleActiveActor->pos.z.fixed;
         if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
             member = &g_Game.members[g_Battle.active_battler];

@@ -142,7 +142,7 @@ MATCH void Battle_DealNoDamage(void) {
  */
 MATCH void func_8009DAB4(void) {
     /* FAKE: retail keeps the enemy row index in v0. */
-    FAKE_REG(u32, enemy_index, "v0");
+    FAKE_PIN_REG(u32, enemy_index, "v0");
     u8  battler;
     u16 value;
     u8  battler_index;

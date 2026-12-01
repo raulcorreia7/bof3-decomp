@@ -212,7 +212,7 @@ MATCH static u32 Battle_RollHitOnParty(s16 damage, u32 battler_index, u32 target
     u32 index;
     /* FAKE: enemy-index temp in v0; clean C leaves the v0/v1 tie-break
      * swapped (retail scales in v1, keeps the index in v0). */
-    FAKE_REG(u32, enemy_index, "v0");
+    FAKE_PIN_REG(u32, enemy_index, "v0");
 
     index = target_index;
     if ((g_Battle.flags & BATTLE_STATE_CRITICAL) != 0u) {
@@ -368,9 +368,9 @@ MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_val
     u32  slot;
     u16* scratch;
     /* FAKE: pins the first flag read to a1. */
-    FAKE_REG(u16, flags, "a1");
+    FAKE_PIN_REG(u16, flags, "a1");
     /* FAKE: pins the masked flag value to v0. */
-    FAKE_REG(u16, mask, "v0");
+    FAKE_PIN_REG(u16, mask, "v0");
     s16 element;
 
     damage = damage_value << 8;
@@ -473,9 +473,9 @@ MATCH void Battle_CopyCharactersToMembers(void) {
             dest++;
         } while (src != end);
         *(u32*)dest = *(u32*)src;
-        /* FAKE: FAKE_BARRIER holds the trailing-word copy before the increment;
+        /* FAKE: FAKE_KEEP_ORDER holds the trailing-word copy before the increment;
          * without it the load-delay nop slot is filled by the increment. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         index++;
     }
 }

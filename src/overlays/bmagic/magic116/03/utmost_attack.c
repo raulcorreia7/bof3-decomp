@@ -63,7 +63,7 @@ MATCH static void func_801EEE34(void) {
 MATCH static void BMagic_UtmostAttackDrawStreak(BMagicStreakSegment* segment) {
     POLY_G4* prim;
     /* FAKE: retail reserves 8 bytes below point[] that no statement uses; pure C 60 of 79 instructions. */
-    FAKE_STACK_PADS(u8, 8);
+    FAKE_STACK_PAD(u8, 8);
     s32 point[3];
 
     prim = GFX_CURSOR(POLY_G4);

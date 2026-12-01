@@ -252,7 +252,7 @@ MATCH static void BMagic_DrainOrbDraw(void) {
                     g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7] + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
                 }
                 /* FAKE: a volatile read keeps this arm apart from case 3's equal arm, which cross-jumping merges; best pure C 2 opcode hunks. */
-                hit = SELF(PartyMember)->header.mode != 0 ? ring < FAKE_VOLATILE(u8, SELF(PartyMember)->arg.count) : SELF(PartyMember)->arg.count < ring;
+                hit = SELF(PartyMember)->header.mode != 0 ? ring < FAKE_RELOAD(u8, SELF(PartyMember)->arg.count) : SELF(PartyMember)->arg.count < ring;
                 if (hit) {
                     g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7];
                     g_ScratchPad.cells.halves[4] = D_801F031C[g_ScratchPad.cells.halves[6]];

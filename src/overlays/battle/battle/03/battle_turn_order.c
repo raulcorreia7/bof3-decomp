@@ -209,7 +209,7 @@ MATCH static u8 Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_thresho
     u16 agility;
     int threshold;
     /* FAKE: pin the scaled row offset to v1 so the load keeps v1. */
-    FAKE_REG(u32, offset, "v1");
+    FAKE_PIN_REG(u32, offset, "v1");
 
     threshold = average_threshold & HALF_MASK;
     battler_index &= BYTE_MASK;
@@ -226,7 +226,7 @@ MATCH static u8 Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_thresho
     u16 agility;
     int threshold;
     /* FAKE: pin the scaled row offset to v1 so the load keeps v1. */
-    FAKE_REG(u32, offset, "v1");
+    FAKE_PIN_REG(u32, offset, "v1");
 
     threshold     = average_threshold & HALF_MASK;
     battler_index = (battler_index & BYTE_MASK) - 3u;

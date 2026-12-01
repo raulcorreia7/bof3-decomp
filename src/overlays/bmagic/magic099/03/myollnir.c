@@ -242,7 +242,7 @@ MATCH void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask)
         cell[0]  = ((SELF(PartyMember)->param.tick + i) & 0xF) << 8;
         cell[-1] = radius + (RANDOM_MASK(1) ? (rand() & jitter_mask) : -(rand() & jitter_mask));
         /* FAKE: keeps the jittered radius store at the join, ahead of the angle reload (6 rows without). */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         g_ScratchPadVectors[2].vx = 0;
         g_ScratchPadVectors[2].vy = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[0].vz;
