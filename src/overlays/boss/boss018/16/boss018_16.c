@@ -36,11 +36,7 @@ MATCH static void func_800C1890(void) {
 }
 
 /* func_800C1940 */
-MATCH static void Boss_EndEntrance(void) {
-    if (Script_AnimStepOnce() != 0) {
-        ACTOR_SET_MODE(2);
-    }
-}
+#include "overlays/boss/shared/Boss_EndEntrance.h"
 
 /* func_800C197C */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"

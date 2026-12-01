@@ -3,9 +3,6 @@
 /* Overlay head .data, 0x801D0F20..0x801D1014: the panel, preview and
  * result handler tables the overlay dispatches through. */
 
-/* In-overlay dispatch targets (split assembly units). */
-extern void Battle_StepGaugeScale(void), func_801EA530(void);
-
 /* 0x801D0F20 */
 StepHandlers3 g_BattleScreenFlashStepHandlers = {
     (Callback)Battle_StartScreenFlash,

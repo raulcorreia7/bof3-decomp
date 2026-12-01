@@ -45,9 +45,7 @@ MATCH static void Scene_ClearActor(void) {
 }
 
 /* func_801D0D38 */
-MATCH static void Scene_Scenario15RedGradientRun(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15RedGradientHandlers, 1, g_Self);
-}
+#include "overlays/scenario/shared/Scene_Scenario15RedGradientRun.h"
 
 /* func_801D0D7C */
 MATCH void Scene_Scenario15RedGradientStart(void) {
@@ -246,9 +244,7 @@ MATCH void Scene_Scenario15RedFadeOut(void) {
 }
 
 /* func_801D1588 */
-MATCH static void Scene_Scenario15ScanRun(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15ScanHandlers, 1, g_Self);
-}
+#include "overlays/scenario/shared/Scene_Scenario15ScanRun.h"
 
 #include "overlays/scenario/shared/Scene_EndScan.h"
 

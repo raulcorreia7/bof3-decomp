@@ -10,9 +10,7 @@ static void Boss_EndBattle(void);
 #include "overlays/boss/shared/Boss_RunMode.h"
 
 /* func_800C1848 */
-MATCH static void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(g_BossEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
-}
+#include "overlays/boss/shared/Boss_InitEnemyScript.h"
 
 /* func_800C18A0 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"

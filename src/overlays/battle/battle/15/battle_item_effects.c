@@ -511,16 +511,13 @@ MATCH void Battle_ReviveQuarterHP(void) {
 MATCH void Battle_ReviveFullHP(void) {
     volatile u8* state;
     s32          battler;
-    /* FAKE: retail materializes the constant in v0 for the branch delay slot. */
-    FAKE_REG(s32, selection, "v0");
+    register s32 selection;
 
     state   = &g_Battle.target;
     battler = LOBU(*state);
     if (battler < 3u) {
         if (HAS_STATUS(g_Game.members[battler], STATUS_KO)) {
-            do {
-                selection = -10000;
-            } while (0);
+            selection                         = -10000;
             g_Battle.target_record->hp_change = selection;
             /* FAKE: retail schedules the call arguments after the count store. */
             do {

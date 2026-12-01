@@ -21,11 +21,7 @@ MATCH static void Boss_GarrInitEnemyScript(void) {
     Script_Select(0);
 }
 
-MATCH static void Boss_EndEntrance(void) {
-    if (Script_AnimStepOnce() != 0) {
-        ACTOR_SET_MODE(2);
-    }
-}
+#include "overlays/boss/shared/Boss_EndEntrance.h"
 
 /* func_800C18F4 */
 #include "overlays/boss/shared/Boss_RunStep.h"
