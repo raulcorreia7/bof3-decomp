@@ -206,24 +206,4 @@ void Master_LessonNext(void);
 void Menu_ApplyMasterMode(void);
 void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, u8 mask);
 
-/* The caller passes the state pointer so its saved register matches the original. */
-static inline void Master_RequestMasterMessage(u8* state, s32 offset) {
-    if (*state == GAME_REQUEST_MESSAGE) {
-        return;
-    }
-    UI_MessageStartArea((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + offset));
-    *state = GAME_REQUEST_MESSAGE;
-    g_MenuMasterSubStep++;
-}
-
-/* Request the active master's panel message once, then latch the UI state. */
-static inline void Master_RunActivePanelMessage(u8* state) {
-    if (*state == GAME_REQUEST_MESSAGE) {
-        return;
-    }
-    UI_MessageStartArea((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
-    *state           = GAME_REQUEST_MESSAGE;
-    g_MenuMasterStep = MASTER_STEP_APPLY_MODE;
-}
-
 #endif

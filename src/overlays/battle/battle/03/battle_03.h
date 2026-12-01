@@ -1091,55 +1091,6 @@ static inline void Battle_AdvanceCoords(u8 (*tail_update)(void)) {
     tail_update();
 }
 
-/* Rotate one signed work pair according to the mode byte. */
-static inline void Battle_RotateWorkPair(PartyMember* work, s32 offset_a, s32 offset_b) {
-    s32 new_a;
-    s32 new_b;
-    s32 mode;
-
-    mode = work->facing;
-    if (mode == 1) {
-        goto mode_1; /* swap and negate: (a, b) -> (-b, a) */
-    }
-    if (mode < 2) {
-        return;
-    }
-    if (mode == 2) {
-        goto mode_2; /* negate both: (a, b) -> (-a, -b) */
-    }
-    if (mode == 3) {
-        goto mode_3; /* swap and negate first: (a, b) -> (b, -a) */
-    }
-    return;
-
-mode_1:
-    new_a = -FIELD(s32, work, offset_b);
-    new_b = FIELD(s32, work, offset_a);
-    goto done; /* shared store of the new pair */
-
-mode_2:
-    new_a = -FIELD(s32, work, offset_a);
-    new_b = -FIELD(s32, work, offset_b);
-    goto done; /* shared store of the new pair */
-
-done:
-    FIELD(s32, work, offset_a) = new_a;
-    FIELD(s32, work, offset_b) = new_b;
-    return;
-
-mode_3:
-    {
-        s32 old_a;
-        s32 old_b;
-
-        old_a                      = FIELD(s32, work, offset_a);
-        old_b                      = FIELD(s32, work, offset_b);
-        mode                       = old_a;
-        FIELD(s32, work, offset_a) = old_b;
-        FIELD(s32, work, offset_b) = -mode;
-    }
-}
-
 /* Seed the battle mode tuple with five and the selected element. */
 static inline void Battle_SetEnding(u32 value) {
     s32 ending_third;
@@ -1152,28 +1103,6 @@ static inline void Battle_SetEnding(u32 value) {
     ending_second                      = 1;
     BATTLE_ENDING_BYTES[ending_second] = value;
     BATTLE_ENDING_BYTES[ending_third]  = 0u;
-}
-
-/* Draw the battle panel frame, its two glyphs and the horizontal rails. */
-static inline void Battle_DrawBevelFrame(s32 x, s32 y, s32 type, s32 bevel, s32 width) {
-    u16 color;
-    u8  r;
-    u8  g;
-    u8  b;
-
-    GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    /* FAKE: retail reads g_WindowStyle as s8. */
-    color = *(u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*(s8*)&g_WindowStyle) << 6) | 0x20));
-    r     = PSX_COLOR_R(color) << 3;
-    g     = PSX_COLOR_G(color) << 3;
-    b     = PSX_COLOR_B(color) << 3;
-    Battle_DrawWindowTile((s16)x, (s16)(y + 2), type, 1);
-    Battle_DrawFrameBevel((s16)x, (s16)y, bevel, 1);
-    Battle_DrawFrameBevel((s16)x, (s16)(y + 0x11), bevel + 1, 1);
-    Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 2), (s16)(x + width), (s16)(y + 2), r, g, b);
-    Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 3), (s16)(x + 2), (s16)(y + 0x10), r, g, b);
-    Battle_DrawBlendedLine((s16)(x + width), (s16)(y + 2), (s16)(x + width), (s16)(y + 0x10), r, g, b);
-    Battle_DrawBlendedLine((s16)(x + 2), (s16)(y + 0x10), (s16)(x + width), (s16)(y + 0x10), r, g, b);
 }
 
 #endif

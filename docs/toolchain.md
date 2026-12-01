@@ -45,7 +45,7 @@ script is safe to run again; each step checks its result first. It runs:
 
 `--no-payloads` skips step 4. `--no-sdk` skips `tools/psyq.sh`: no SDK object is downloaded or
 staged, and the tracked `include/psyq/` headers still work. The build uses `CARGO_TARGET_DIR` when set, else `build/rust/`. clangd reads the database `meson setup` writes
-to `build/meson/tools/build/emit/` (the `MATCHING` build; `.clangd` adds `LANGUAGE_C`, drops what clang rejects; add `-DNON_MATCHING` for a draft).
+to `build/meson/tools/build/emit/` (the `MATCHING` build; `.clangd` adds `LANGUAGE_C`, drops what clang rejects; add `-DNON_MATCHING` for a draft). About 150 of 1671 units still report GCC-only code (lvalue casts, `Coord` integer assignments, a call before its `static` definition) that clang rejects and the build needs.
 
 ### Without a disc
 

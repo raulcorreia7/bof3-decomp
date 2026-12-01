@@ -99,6 +99,23 @@ MATCH static void Area_SpawnType3AtMember2(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
+/* Spawn an actor record at the focus point and copy the work position into it. */
+static inline void Area_SpawnActorAtFocus(void) {
+    SpawnedActor* slot;
+    Actor*        work;
+    u8            index;
+
+    index = Actor_FindFreeSpawned();
+    if (index != GAME_NONE) {
+        slot               = &g_SpawnedActors[index];
+        slot->header.flags = ACTOR_FLAG_IN_USE;
+        slot->type         = 0x90;
+        slot->header.mode  = 0;
+        work               = SELF(Actor);
+        WorldPos_Copy(&slot->pos, &work->pos);
+    }
+}
+
 /* func_801F53EC */
 MATCH static void Area_SpawnType1AtMember1(void) {
     u8* work;

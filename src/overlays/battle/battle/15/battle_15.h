@@ -1188,18 +1188,6 @@ static inline s32 Battle_CompareStatusByte(s32 battler_index, s32 compare_value,
     return result;
 }
 
-/* Run the handler the spad step byte selects out of the caller's table. */
-static inline void Battle_DispatchEffect(StepHandlers3* table) {
-    StepHandlers3 handlers;
-    PartyMember*  work;
-
-    handlers  = *table;
-    work      = SELF(PartyMember);
-    g_Scripts = BATTLE_SCRIPT_TABLE;
-    ((Callback*)&handlers)[work->header.mode]();
-    g_Scripts = AREA_SCRIPT_TABLE;
-}
-
 /* Reset the three selection bytes once the lock at -0x7A8D is clear, then run
  * the selection update. */
 static inline void Battle_ResetSelectionState(void) {

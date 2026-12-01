@@ -111,20 +111,4 @@ void Scene_DrawBandGlow(void);
 /* func_801D2658 */
 void Scene_BandProjectOrigin(void);
 
-/* Step the scenario band by two and reset the timer at its limit. */
-static inline void Scene_AdvanceBand(u32 band_limit) {
-    /* A store through the pointer may alias the cell, so each step reloads it. */
-    SceneBandEffect* work;
-
-    SELF(SceneBandEffect)->ticker++;
-    work = SELF(SceneBandEffect);
-    if (work->band < band_limit) {
-        work->band += 2;
-    } else {
-        work->timer = 60;
-        work        = SELF(SceneBandEffect);
-        work->step_index++;
-    }
-}
-
 #endif

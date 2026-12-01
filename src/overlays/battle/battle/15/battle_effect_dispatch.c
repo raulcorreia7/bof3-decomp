@@ -1,6 +1,18 @@
 /* The effect dispatch: the effect steps by type and the tables that route them. */
 #include "battle_15.h"
 
+/* Run the handler the spad step byte selects out of the caller's table. */
+static inline void Battle_DispatchEffect(StepHandlers3* table) {
+    StepHandlers3 handlers;
+    PartyMember*  work;
+
+    handlers  = *table;
+    work      = SELF(PartyMember);
+    g_Scripts = BATTLE_SCRIPT_TABLE;
+    ((Callback*)&handlers)[work->header.mode]();
+    g_Scripts = AREA_SCRIPT_TABLE;
+}
+
 static void Battle_GeneIconPlace(void);
 static void Battle_GeneIconFindSlot(void);
 static void func_800AD8D8(void);

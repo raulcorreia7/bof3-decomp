@@ -129,20 +129,6 @@ extern void Menu_DrawIcon(u16 sprite_x, u16 sprite_y, u8 icon_column, u8 shade_m
 extern void Menu_DrawCommandRow(s16 x, s16 y, u8 row, u8 selected, s32 unused);
 void        Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 
-/* Slide the master panel up to y -20 and stop it there. */
-static inline void Menu_SlidePanelUp(void) {
-    MenuPanelTask* task;
-    u16            y;
-
-    task         = g_UIPanelCurrent;
-    y            = task->pos.vy - MENU_PANEL_STEP_Y;
-    task->pos.vy = y;
-    if ((s16)y < MENU_PANEL_HIDDEN_Y) {
-        task->pos.vy = MENU_PANEL_HIDDEN_Y;
-        task->state  = 0;
-    }
-}
-
 void func_801D3320(MenuPanelTask* task);
 
 /* The item stacks the screen counts and consumes: held[] and used[] follow the same four items. */
