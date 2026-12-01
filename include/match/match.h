@@ -33,7 +33,7 @@
  *   4. correct casts and expression grouping;
  *   5. match compiler/version/flags per translation unit (build description);
  *   6. FAKE_RELOAD and FAKE_RELOAD_PTR when it affects required codegen;
- *   7. FAKE_KEEP_ORDER, FAKE_NEW_BLOCK, FAKE_STACK_PAD, FAKE_HOLD;
+ *   7. FAKE_KEEP_ORDER, FAKE_NEW_BLOCK, FAKE_STACK_PAD;
  *   8. FAKE_PIN_REG, FAKE_HIDE_VALUE, FAKE_KEEP_LIVE, FAKE_CLOBBER;
  *   9. inline ASM as the final escape hatch.
  *
@@ -87,11 +87,6 @@
  * union local for each fixed-point argument of a call (`Coord x = {value};`):
  * its constructor leaves an 8-byte slot (docs/matching.md, tactics). */
 #define FAKE_STACK_PAD(type, n) type stack_pad[n]
-
-/* A local holds a constant so the loop pass hoists it in retail order. A
- * declaration, the same in every mode: `s32 FAKE_HOLD(x, 4);`. Needs an
- * adjacent FAKE: note with the best pure-C match % and the rewrites tried. */
-#define FAKE_HOLD(name, value)  name = (value)
 
 /*
  * Register-clobber barriers for MIPS delay-slot ordering.

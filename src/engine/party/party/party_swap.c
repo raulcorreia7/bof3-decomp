@@ -78,12 +78,12 @@ MATCH void func_801BEBB0(void) {
     u8  random;
     u8  id;
 
-    count = 0;
-    base  = &D_80145E9B;
-    *base = 0xFF;
-    slot  = 0;
+    count  = 0;
+    base   = &D_80145E9B;
+    *base  = 0xFF;
+    slot   = 0;
     /* FAKE: a local holding 1 places li s4,1 after the slot init; pure-C best 96.32%. */
-    FAKE_HOLD(one, 1);
+    one    = 1;
     cell   = base + 0x6E;
     offset = 0;
     do {
