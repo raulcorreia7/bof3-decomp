@@ -620,7 +620,7 @@ MATCH static void func_801FB864(void) {
             break;
         case 18:
             if (D_80146865 != 0xFF) {
-                if (g_PadStates[0].held == 0x3000 || g_PadStates[0].held == 0x6000 || g_PadStates[0].held == 0x2000) {
+                if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) || g_PadStates[0].held == PADLright) {
                     if (g_AreaCameraMoving == 0) {
                         func_801BE1B0(7);
                         func_801C601C(3);
