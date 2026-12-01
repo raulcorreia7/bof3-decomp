@@ -70,6 +70,9 @@ SKIP = re.compile(
 )
 WORD = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|[0-9]+")
 
+# An acronym is written in capitals inside a name (docs/naming.md); a new name with the left side takes the right.
+ACRONYMS = {"Ai": "AI"}
+
 # One word per concept: a new name that uses a rejected word takes the decided word instead.
 # See docs/naming.md#vocabulary. Only words with no second sense are here; data/work/record and
 # the other nouns with a game sense are reviewed through the rename map.
@@ -364,6 +367,10 @@ def rejected_reason(name: str) -> str | None:
     for pattern, replacement in PREFIXES:
         if pattern.search(name):
             return f"the system tag is {replacement}"
+    for chunk in name.split("_"):
+        for word in WORD.findall(chunk):
+            if word in ACRONYMS:
+                return f"an acronym is written in capitals: {ACRONYMS[word]}"
     for word in split_words(name):
         if word in REJECTED:
             return REJECTED[word]
