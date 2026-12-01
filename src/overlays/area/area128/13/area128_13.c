@@ -10,7 +10,7 @@ MATCH void func_801F2C04(void) {
     long     flag;
 
     g_AreaSceneMode = 1;
-    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
     for (quad = 0; quad < AREA128_GLOW_QUAD_COUNT; quad++) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
@@ -32,7 +32,7 @@ MATCH void func_801F2C04(void) {
         prim->r2 = prim->r3 = prim->g2 = prim->g3 = prim->b2 = prim->b3 = 0;
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_G4));
     }
-    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95);
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
 MATCH static void func_801F2F84(void) {

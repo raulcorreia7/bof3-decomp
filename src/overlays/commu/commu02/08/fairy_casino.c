@@ -580,7 +580,7 @@ MATCH static void FairyCasino_DrawColumnPanel(s16 x, s16 y, u8 column, u8 style)
     s16 text_x;
 
     UI_WindowDraw(x, y, 0x2A, 0x14, 0, g_WindowStyle);
-    GFX_ADD_DRAW_MODE((GetGraphType() == 1 || GetGraphType() == 2) ? 0x2D : 0x1D);
+    GFX_ADD_DRAW_MODE(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256));
     switch (style) {
         case 0:
             left = x;

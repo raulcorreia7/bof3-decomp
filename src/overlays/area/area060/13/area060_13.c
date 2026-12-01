@@ -38,7 +38,7 @@ MATCH void func_801F2C90(void) {
     rect->x = 0xE0;
     rect->y = 0;
     rect->w = rect->h = 0x20;
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95, rect);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), rect);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
     poly = GFX_CURSOR(POLY_FT4);
@@ -46,7 +46,7 @@ MATCH void func_801F2C90(void) {
     SetShadeTex(poly, 1);
     setXY4(poly, 0, 0x38, 0x140, 0x38, 0, 0x58, 0x140, 0x58);
     setUV4(poly, 0, 0, 0xFF, 0, 0, 0x40, 0xFF, 0x40);
-    poly->tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95;
+    poly->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     poly->clut  = getClut(0, 484);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
 
@@ -55,7 +55,7 @@ MATCH void func_801F2C90(void) {
     rect->x = 0;
     rect->y = 0;
     rect->w = rect->h = 0x100;
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95, rect);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), rect);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
     for (i = 0; i < 3; i++) {
@@ -80,12 +80,12 @@ MATCH void func_801F2C90(void) {
         poly->x1    = x + 0x100;
         poly->x2    = x;
         poly->x3    = x + 0x100;
-        poly->tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x229 : 0x99;
+        poly->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256);
         poly->clut  = getClut(0, 486);
         Area_ReservePrimBytes(sizeof(POLY_FT4));
     }
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_ReservePrimBytes(sizeof(DR_MODE));
 
     /* The step table's payload: the band's x stops at +8 and its top and bottom rows at +0x14. */
@@ -105,7 +105,7 @@ MATCH void func_801F2C90(void) {
         Area_ReservePrimBytes(sizeof(POLY_G4));
     }
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_ReservePrimBytes(sizeof(DR_MODE));
 
     for (i = 0; i < 10; i++) {

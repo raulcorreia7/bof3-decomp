@@ -290,7 +290,7 @@ MATCH static void Area_BlockRoomDrawLift(s32 facing, s32 height) {
     for (quad = 0; quad < 6; quad++) {
         cell_x = TO_COORD(COORD_INT(SELF(Actor)->pos.x) + D_801F4824[facing][quad][0]);
         cell_y = TO_COORD(COORD_INT(SELF(Actor)->pos.y) + D_801F4824[facing][quad][1]);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95, NULL);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), NULL);
         Area_CellAddPrim(cell_x, cell_y, 1, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
