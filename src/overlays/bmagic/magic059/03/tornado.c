@@ -411,7 +411,7 @@ MATCH static void func_801F0544(void) {
             }
         }
     } else {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (!Battle_SlotIsBlocked((u8)i)) {
                 sum += COORD_INT(g_Game.members[i].pos.z);
                 count++;
@@ -420,3 +420,5 @@ MATCH static void func_801F0544(void) {
     }
     COORD_INT(SELF(PartyMember)->pos.z) = sum / count;
 }
+
+Callback g_BMagicTornadoMoteTaskHandlers[4] = {func_801F0018, BMagic_TornadoMoteRise, BMagic_TornadoHold, func_801F012C};

@@ -173,3 +173,5 @@ MATCH static void BMagic_PurifyDrawRing(s32 outer, s32 inner) {
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(POLY_G4));
     }
 }
+
+Callback D_801EF7A0[3] = {BMagic_PurifyMoteTask, BMagic_PurifyMotePlace, BMagic_PurifyMoteEnd};

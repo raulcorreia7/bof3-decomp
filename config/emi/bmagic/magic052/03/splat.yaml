@@ -8,6 +8,6 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x10, bin, g_BMagicOvumChildStepHandlers]
+      - [0x10, .data, bmagic_ovum_child_step_handlers]
       - [0x1C, c, ovum]
   - [0x4E4]

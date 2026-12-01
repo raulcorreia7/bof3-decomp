@@ -31,11 +31,11 @@ typedef struct BattleEffectTargetColumn {
 ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
 
 /* The statements of Effect_SetActorMatrix after its rotation is set; each member declares pos, rot, matrix and flags. */
-#define BMAGIC_PROJECT_ACTOR_MATRIX(SPAN_WORK)               \
-    pos.vx = (SELF(PartyMember)->pos.x.fixed >> 9) - 0x4000; \
-    pos.vy = (SELF(PartyMember)->pos.y.fixed >> 9) - 0x4000; \
-    pos.vz = -COORD_INT((SPAN_WORK)->pos.z) / 2;             \
-    RotTransMatrix(&pos, matrix, &flags);                    \
+#define BMAGIC_PROJECT_ACTOR_MATRIX(SPAN_WORK)                         \
+    pos.vx = (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN; \
+    pos.vy = (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN; \
+    pos.vz = -COORD_INT((SPAN_WORK)->pos.z) / 2;                       \
+    RotTransMatrix(&pos, matrix, &flags);                              \
     Camera_SetModelMatrix(&rot, &matrix)
 
 /* The statements of Effect_SetActorMatrix with a zero rotation. */

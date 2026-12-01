@@ -46,7 +46,7 @@ MATCH static void Area_StartEntryCell(void) {
 
 MATCH void Area_PlantDoorWait(void) {
     if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) <= COORD_HALF) {
-        if (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(SELF(Actor)->pos.y) << 16)) <= TO_COORD(1) ||
+        if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y))) <= TO_COORD(1) ||
             abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1)) <= TO_COORD(1)) {
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
@@ -76,7 +76,7 @@ MATCH static void func_801F2F5C(void) {
     if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(work->pos.x) + 1) | COORD_HALF)) > TO_COORD(2)) {
         goto advance;
     }
-    if (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(work->pos.y) << 16)) <= TO_COORD(2)) {
+    if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(work->pos.y))) <= TO_COORD(2)) {
         return;
     }
     if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(work->pos.y) + 1)) <= TO_COORD(2)) {
@@ -205,7 +205,7 @@ MATCH static void func_801F3558(void) {
 MATCH static void func_801F3650(void) {
     s32 index;
 
-    index = func_8019601C() & 0xFF;
+    index = func_8019601C() & BYTE_MASK;
     if (index != 0xFF) {
         g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 0x92;
@@ -246,7 +246,7 @@ MATCH void func_801F3868(void) {
     i     = 0;
     if (g_PartySize != 0) {
         do {
-            index       = i & 0xFF;
+            index       = i & BYTE_MASK;
             record      = &g_Game.members[index];
             g_GameState = record;
             SELF_SET(record);
@@ -290,7 +290,7 @@ MATCH void func_801F3868(void) {
             g_GameFlags |= 0x2000;
         next_record:
             i++;
-        } while ((u32)(i & 0xFF) < g_PartySize);
+        } while ((u32)(i & BYTE_MASK) < g_PartySize);
     }
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         g_GameFlags &= 0xDFFF;

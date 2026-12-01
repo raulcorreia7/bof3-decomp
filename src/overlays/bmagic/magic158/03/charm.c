@@ -139,3 +139,5 @@ MATCH static void BMagic_CharmMoteDraw(void) {
 }
 
 /* func_801EF708 */
+
+Callback D_801EF788[3] = {func_801EEFBC, BMagic_CharmMoteToOwner, func_801EF1C8};

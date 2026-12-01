@@ -88,4 +88,15 @@ void BMagic_SuperComboDrawHitCount(s32 hits);
 /* func_801F07B0 */
 void BMagic_SuperComboDrawBox(s32 box_index);
 
+void BMagic_SuperComboEnd(void);
+void BMagic_SuperComboEndAttack(void);
+void BMagic_SuperComboInit(void);
+void BMagic_SuperComboPickButton(void);
+void BMagic_SuperComboReadButton(void);
+void BMagic_SuperComboShowGo(void);
+void BMagic_SuperComboShowHitCount(void);
+void BMagic_SuperComboShowReady(void);
+void BMagic_SuperComboStartAttack(void);
+void BMagic_SuperComboWaitResult(void);
+
 #endif

@@ -456,3 +456,7 @@ MATCH static void BMagic_MyollnirDrawFlash(void) {
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G3));
     } while (i < 8);
 }
+
+Callback g_BMagicMyollnirBoltHandlers[4] = {BMagic_MyollnirBoltStart, BMagic_MyollnirGrowHold, Effect_Wait, func_801EF44C};
+Callback g_BMagicMyollnirOrbHandlers[4]  = {BMagic_MyollnirOrbStart, BMagic_MyollnirOrbWait, BMagic_MyollnirOrbCircle, func_801EF7D8};
+Callback g_BMagicMyollnirRingHandlers[4] = {BMagic_MyollnirRingStart, BMagic_MyollnirRingGrow, BMagic_MyollnirRingCircle, func_801F0314};

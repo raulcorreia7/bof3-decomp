@@ -61,10 +61,10 @@ MATCH static void Area_MyriaFightFadePalette(s32 scale) {
         do {
             color  = *in;
             packed = ((s32)(color & 0x1F) * scale) / 0x80;
-            green  = ((s32)((color & 0xFFFF) >> 5 & 0x1F) * scale) / 0x80;
-            blue   = ((s32)((color & 0xFFFF) >> 10 & 0x1F) * scale) / 0x80;
+            green  = ((s32)((color & HALF_MASK) >> 5 & 0x1F) * scale) / 0x80;
+            blue   = ((s32)((color & HALF_MASK) >> 10 & 0x1F) * scale) / 0x80;
             packed |= (blue << 10) | (green << 5);
-            if (packed == 0 && (color & 0xFFFF) != 0) {
+            if (packed == 0 && (color & HALF_MASK) != 0) {
                 packed = 0x8000;
             }
             *out++ = (u16)packed;

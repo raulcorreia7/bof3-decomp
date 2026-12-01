@@ -51,7 +51,7 @@ MATCH void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle
     }
 
     /* Turn the arrow and the members by angle, x at twice the scale of y. */
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(g_MenuFormationArrow); i++) {
         g_MenuFormationArrowTurned[i][0] = (g_MenuFormationArrow[i][0] * rcos(angle) - g_MenuFormationArrow[i][1] * rsin(angle)) >> 11;
         g_MenuFormationArrowTurned[i][1] = (g_MenuFormationArrow[i][0] * rsin(angle) + g_MenuFormationArrow[i][1] * rcos(angle)) >> 12;
     }

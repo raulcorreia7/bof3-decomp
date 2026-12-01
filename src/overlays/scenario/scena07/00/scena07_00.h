@@ -152,7 +152,7 @@ static inline void Scene_PlaceAtLead(void) {
         Coord sample_x = {SELF(Actor)->pos.x.fixed};
         Coord sample_y = {SELF(Actor)->pos.y.fixed};
 
-        SELF(Actor)->pos.z.fixed = Area_HeightSample(sample_x.fixed, sample_y.fixed) << 16;
+        SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(sample_x.fixed, sample_y.fixed));
     }
 }
 

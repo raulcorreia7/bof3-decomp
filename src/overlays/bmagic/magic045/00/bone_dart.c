@@ -230,3 +230,6 @@ MATCH static void BMagic_BoneDartShadowFade(void) {
 MATCH static void Effect_TickDownAndClear_801EF8A4(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }
+
+Callback g_BMagicBoneDartShaftHandlers[4]  = {BMagic_BoneDartShadowRun, BMagic_BoneDartShaftStart, BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce};
+Callback g_BMagicBoneDartShadowHandlers[5] = {Effect_TickDownAndClear, BMagic_BoneDartShadowStart, BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade, Effect_TickDownAndClear_801EF8A4};

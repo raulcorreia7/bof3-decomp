@@ -405,3 +405,6 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
         Area_CellAddPrim(x, y, 0, 0x24);
     }
 }
+
+Callback g_BMagicLastResortRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
+Callback D_801F08C4[4]                         = {BMagic_LastResortBeamWait, BMagic_LastResortBeamRise, BMagic_LastResortBeamShrink, func_801EFBE4};

@@ -249,8 +249,8 @@ MATCH static void func_800C20CC(void) {
             SELF(PartyMember)->header.step++;
         }
     } else {
-        func_800AF2B4(&g_BattleEnemies[*type * 0x118], 0x50);
-        if (func_800AF5FC(&g_BattleEnemies[*type * 0x118], 0x10000) != 0) {
+        func_800AF2B4(&g_BattleEnemies[*type * BATTLE_ENEMY_STRIDE], 0x50);
+        if (func_800AF5FC(&g_BattleEnemies[*type * BATTLE_ENEMY_STRIDE], 0x10000) != 0) {
             Script_Select(5);
             Battle_MarkDamaged(*type);
             SELF(PartyMember)->header.step++;

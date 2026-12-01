@@ -168,7 +168,7 @@ MATCH static void BMagic_FrostRingDraw(void) {
             g_ScratchPadVectors[2].vy = FIXED_MUL(rsin(angle), D_1F800000_WORD[0]);
             g_ScratchPadVectors[2].vz = 0;
             x                         = (g_ScratchPadVectors[2].vx << 9) + SELF(PartyMember)->pos.x.fixed;
-            y                         = ((g_ScratchPadVectors[2].vy << 16) >> 7) + SELF(PartyMember)->pos.y.fixed;
+            y                         = (TO_COORD(g_ScratchPadVectors[2].vy) >> 7) + SELF(PartyMember)->pos.y.fixed;
             tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
             SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
             Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
@@ -251,3 +251,5 @@ MATCH static void func_801EF710(void) {
         i++;
     } while (i < 32);
 }
+
+Callback g_BMagicFrostRingTaskHandlers[4] = {BMagic_FrostRingHit, BMagic_FrostRingGrow, BMagic_FrostRingSpin, BMagic_FrostRingFade};

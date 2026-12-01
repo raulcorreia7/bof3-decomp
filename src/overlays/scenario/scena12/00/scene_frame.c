@@ -1115,7 +1115,7 @@ MATCH static void func_801F9F0C(void) {
         case 3:
             g_AreaSceneMode             = 1;
             g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
-            if ((g_ScratchPad.cells.bytes[0] & 0xFF) == 0xFF) {
+            if ((g_ScratchPad.cells.bytes[0] & BYTE_MASK) == 0xFF) {
                 break;
             }
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
@@ -1299,7 +1299,7 @@ MATCH static void func_801F9F0C(void) {
                 break;
             }
             g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
-            if ((g_ScratchPad.cells.bytes[0] & 0xFF) == 0xFF) {
+            if ((g_ScratchPad.cells.bytes[0] & BYTE_MASK) == 0xFF) {
                 break;
             }
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;

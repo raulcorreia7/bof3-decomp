@@ -305,7 +305,7 @@ MATCH static void BMagic_TsunamiRingsDraw(void) {
         }
     }
     for (j = 0; j < 3; j++) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (Battle_SlotIsBlocked(i & BYTE_MASK) != 0) {
                 continue;
             }
@@ -375,3 +375,6 @@ MATCH static void BMagic_TsunamiRingSetMatrix(void) {
     setVector(&rot, 3072, 0, 0);
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
+
+Callback g_BMagicEffectModeHandlers[2]  = {BMagic_TsunamiWaveRun, BMagic_DispatchEffectStepAt7};
+Callback g_BMagicTsunamiWaveHandlers[5] = {BMagic_TsunamiWaveStart, BMagic_TsunamiWaveRise, BMagic_TsunamiWaveGrow, BMagic_TsunamiWaveShrink, BMagic_TsunamiWaveEnd};

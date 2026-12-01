@@ -9,6 +9,6 @@ MATCH static void Actor_SnapToGround(void) {
     work                      = SELF(Actor);
     result                    = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
     depth_target              = SELF(Actor);
-    depth_target->pos.z.fixed = result << 16;
+    depth_target->pos.z.fixed = TO_COORD(result);
     depth_target->header.mode++;
 }

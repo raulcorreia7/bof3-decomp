@@ -226,7 +226,7 @@ MATCH static void Scene_ShowCaption(s32 message, u8 frames) {
         limit   = g_ScratchPad.cells.halves[0];
         elapsed = limit;
         if (elapsed < 0x20) {
-            GFX_PaletteCopyCapped(limit & 0xFF);
+            GFX_PaletteCopyCapped(limit & BYTE_MASK);
         } else if (elapsed == 0x20) {
             Scene_RestorePalette();
         } else if (*cell - 0x20 < elapsed) {
@@ -473,7 +473,7 @@ MATCH static void Scene_JoinPartyRyuAdultPecoMomo(void) {
 MATCH static void Party_SaveAndReplaceWithRyuReiNina(void) {
     u8 slot;
 
-    for (slot = 0; slot < 3; slot++) {
+    for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         D_80144908[slot] = g_PartyFieldOrder[slot];
         D_8014490B[slot] = g_PartyBattleOrder[slot];
     }
@@ -520,7 +520,7 @@ MATCH static void Party_ReplaceWithRyuReiGarr(void) {
     u8 ids[3];
     u8 slot;
 
-    for (slot = 0; slot < 3; slot++) {
+    for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         ids[slot] = g_Game.members[slot].chr.character_id;
     }
     for (slot = 0; slot < 3; slot++) {

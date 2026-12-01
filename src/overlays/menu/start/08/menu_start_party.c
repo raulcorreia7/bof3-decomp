@@ -383,7 +383,7 @@ MATCH void Menu_UpdatePartyChange(void) {
         s32 offset;
         u8* name;
 
-        offset = g_CharSlot[D_801ED69C] * 0xA4;
+        offset = g_CharSlot[D_801ED69C] * PARTY_RECORD_STRIDE;
         name   = clut + 0x15;
         UI_MessageSetVariable(0, 5, name + offset);
         D_801484CC = 0x61;

@@ -328,7 +328,7 @@ MATCH static void func_800C236C(u8 phase) {
         ring[i][0] = FIXED_MUL(rsin(i << 7), phase);
         ring[i][1] = FIXED_MUL(rcos(i << 7), phase);
         i++;
-    } while (i < 64);
+    } while (i < ARRAY_COUNT(ring));
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x3C0, 0));
     i = 0;
@@ -344,5 +344,5 @@ MATCH static void func_800C236C(u8 phase) {
         SetSemiTrans(prim, 1);
         GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G3));
         i++;
-    } while (i < 64);
+    } while (i < ARRAY_COUNT(ring));
 }

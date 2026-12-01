@@ -170,7 +170,7 @@ MATCH void Boss_DoNothing_800C1EA0(void) {
 MATCH static void func_800C1EA8(void) {
     u8 i;
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
         if (g_Game.members[i].unk_13A[2] == D_80181B14) {
             D_800C2778 = i;
         }

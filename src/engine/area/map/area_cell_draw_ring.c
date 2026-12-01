@@ -95,8 +95,8 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
         grid_row = next_row;
         col      = g_AreaGridColCursor + window;
         wrapped  = col;
-        if (col >= 28) {
-            wrapped = col - 28;
+        if (col >= AREA_CELL_GRID_COLS) {
+            wrapped = col - AREA_CELL_GRID_COLS;
         }
         col = wrapped;
         for (fp = 0; fp < (0x1C - (SCRATCH(s32, 0xC) * 2)); fp++) {

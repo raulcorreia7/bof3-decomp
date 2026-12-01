@@ -237,7 +237,7 @@ MATCH static void BMagic_SacrificeDrawShadow(void) {
         g_ScratchPad.cells.halves[0] = FIXED_MUL((SELF(PartyMember)->arg.count * 4 + 0x210), rcos(ANGLE_180));
     } else {
         scale                        = rcos(ANGLE_180) * 48;
-        g_ScratchPad.cells.halves[0] = (scale * SELF(PartyMember)->arg.count) >> 12;
+        g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->arg.count);
     }
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 8;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 6;

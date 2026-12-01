@@ -24,4 +24,7 @@ static inline void BMagic_ClearWorkFlagsAndStep(void) {
     }
 }
 
+void BMagic_NueStompChildRun(void);
+void BMagic_NueStompJumpChildRun(void);
+
 #endif

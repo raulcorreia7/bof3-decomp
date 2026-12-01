@@ -133,13 +133,13 @@ MATCH void func_801F3118(void) {
         return;
     }
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 
     SELF(Actor)->timer += 2;
 
     for (i = 0; i < 16; i++) {
-        fade = ~(SELF(Actor)->timer - (i << 4)) & 0xFF;
+        fade = ~(SELF(Actor)->timer - (i << 4)) & BYTE_MASK;
         for (j = 0; j < 16; j++) {
             tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);
@@ -155,7 +155,7 @@ MATCH void func_801F3118(void) {
         }
     }
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 

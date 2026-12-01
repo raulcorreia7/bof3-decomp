@@ -336,7 +336,7 @@ MATCH static void Area_ContestSparkEmit(void) {
     D_801F44A4->pos.y.fixed = SELF(Actor)->pos.y.fixed + (rsin(angle) << 8);
     D_801F44A4->pos.z.fixed = TO_COORD(Area_HeightSample(D_801F44A4->pos.x.fixed, D_801F44A4->pos.y.fixed));
 
-    turn                   = angle + spread + 0x800;
+    turn                   = angle + spread + ANGLE_180;
     D_801F44A4->velocity_x = rcos(turn) << 4;
     D_801F44A4->velocity_y = rsin(turn) << 4;
     D_801F44A4->velocity_z = 0;

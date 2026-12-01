@@ -43,7 +43,7 @@ MATCH void func_80167910(void) {
     if (D_8014626C[0] & 0x40) {
         return;
     }
-    setVector(&pos, (s16)((g_Game.base_x.fixed >> 9) - 0x4000), (s16)((g_Game.base_y.fixed >> 9) - 0x4000), (s16)(-(D_801462AA + 0x80) / 2));
+    setVector(&pos, (s16)((g_Game.base_x.fixed >> 9) - AREA_CELL_ORIGIN), (s16)((g_Game.base_y.fixed >> 9) - AREA_CELL_ORIGIN), (s16)(-(D_801462AA + 0x80) / 2));
     SELF(Actor)->unk_60   = RotTransPers(&pos, (long*)&sxy, &p, &flag);
     SELF(Actor)->screen_x = sxy.vx;
     SELF(Actor)->screen_y = sxy.vy;
@@ -80,7 +80,7 @@ MATCH void func_80167910(void) {
     }
     PushMatrix();
     setVector(&axis, 0, 0, 0);
-    setVector(&rot, (s16)((SELF(Actor)->pos.x.fixed >> 9) - 0x4000), (s16)((SELF(Actor)->pos.y.fixed >> 9) - 0x4000), (s16)(-COORD_INT(SELF(Actor)->pos.z) / 2));
+    setVector(&rot, (s16)((SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN), (s16)((SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN), (s16)(-COORD_INT(SELF(Actor)->pos.z) / 2));
     RotTransMatrix(&rot, mtx, &flag);
     Camera_SetModelMatrix(&axis, &mtx);
     mode = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 256);
@@ -131,7 +131,7 @@ MATCH void Area_AssignDrawLayers(void) {
     u8 slot;
     u8 j;
 
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ACTOR_COUNT; i++) {
         SELF_SET(&g_Actors[i]);
         if (!(SELF(Actor)->header.flags & ACTOR_FLAG_IN_USE)) {
             continue;

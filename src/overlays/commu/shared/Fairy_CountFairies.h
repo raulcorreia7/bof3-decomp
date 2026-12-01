@@ -4,7 +4,7 @@ MATCH u8 Fairy_CountFairies(void) {
     s32 count = 0;
     s32 index;
 
-    for (index = 0; index < 60; index++) {
+    for (index = 0; index < FAIRY_JOB_COUNT; index++) {
         if (g_FairyJobs[index].active != 0) {
             count++;
         }

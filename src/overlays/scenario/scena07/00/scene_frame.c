@@ -941,8 +941,8 @@ MATCH static void Scene_BuildSphereMesh(void) {
     for (ring = 0; ring < 15; ring++) {
         angle += 0x80;
         for (phase = 0, col = 0; col < 32; phase += 0x80, col++) {
-            vertex->vx = (rsin((u16)angle) * rcos(phase)) >> 12;
-            vertex->vy = (rsin((u16)angle) * rsin(phase)) >> 12;
+            vertex->vx = FIXED_MUL(rsin((u16)angle), rcos(phase));
+            vertex->vy = FIXED_MUL(rsin((u16)angle), rsin(phase));
             vertex->vz = rcos((u16)angle);
             vertex++;
         }

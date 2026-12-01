@@ -581,7 +581,7 @@ MATCH void Battle_CastSanctuary(void) {
         g_Game.members[ACTIVE_BATTLER].u.turn.action_flags.volatile_value &= 0xFFFBC43F;
         Battle_RescaleStats(ACTIVE_BATTLER);
     } else {
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < ENEMY_STAT_MULTIPLIER_COUNT; i++) {
             ENEMY_COMBATANT(ACTIVE_BATTLER).stat_multipliers[i] = 0;
         }
         ENEMY_COMBATANT(ACTIVE_BATTLER).turn.damage_flags.value &= ~(BATTLER_DAMAGE_REPRISAL | BATTLER_DAMAGE_IMMUNE);

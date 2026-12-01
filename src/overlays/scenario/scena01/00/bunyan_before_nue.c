@@ -101,7 +101,7 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
                 SELF_SET(&g_Game.members[0]);
                 g_ScenarioState.step = 0x14;
                 D_80145FA8 &= 0xBF;
-            } else if (g_ScriptVars[1] != 2 && g_PadStates[0].pressed == 0x10) {
+            } else if (g_ScriptVars[1] != 2 && g_PadStates[0].pressed == PADRup) {
                 g_GameState = &g_Game.members[0];
                 SELF_SET(&g_Game.members[0]);
                 D_80145FA8 |= 0x40;

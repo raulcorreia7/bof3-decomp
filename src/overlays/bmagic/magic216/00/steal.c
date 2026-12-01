@@ -62,8 +62,8 @@ MATCH static void BMagic_StealRoll(void) {
         value = g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].item;
         if (value != 0) {
             category = value >> 8;
-            if (Item_Add(category, value & 0xFF, 1, 0)) {
-                BMagic_SetTextItemName(value & 0xFF, category & 0xFF);
+            if (Item_Add(category, value & BYTE_MASK, 1, 0)) {
+                BMagic_SetTextItemName(value & BYTE_MASK, category & BYTE_MASK);
                 func_801DE8C0(1, 0xFF, UI_MessageGetText(0x38));
                 g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].rate = 0;
                 g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].item = 0;

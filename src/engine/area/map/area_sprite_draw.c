@@ -269,9 +269,11 @@ NON_MATCHING void Area_AddGridActor(void) {
     key  = COORD_INT(work->pos.x) - g_AreaTileOriginX;
     col  = COORD_INT(work->pos.y) - g_AreaTileOriginY;
     if (COORD_FRAC(work->pos.x) != 0) {
-        col++;
+        sum = col + 1;
+    } else {
+        sum = col;
     }
-    key += col;
+    key += sum;
 
     zero  = (COORD_FRAC(SELF(Actor)->pos.x) == 0);
     table = &g_SpriteCellRotations[SELF(Actor)->rotation * 3];
@@ -305,7 +307,7 @@ NON_MATCHING void Area_AddGridActor(void) {
     task->sort_key = sort;
     Actor_ReadValue();
 
-    setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - 0x4000, (SELF(Actor)->pos.y.fixed >> 9) - 0x4000, -COORD_INT(SELF(Actor)->pos.z) / 2);
+    setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(Actor)->pos.z) / 2);
     rot = RotTransPers(&vec, (s32*)&sxy, &p, &flag);
 
     SELF(Actor)->unk_60   = rot;

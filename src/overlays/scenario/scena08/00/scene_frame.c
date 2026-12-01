@@ -386,7 +386,7 @@ MATCH static s32 Scene_BillboardsRun(void) {
     s32               drawn;
     u8                i;
 
-    GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100) & 0xFFFF);
+    GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100) & HALF_MASK);
     Camera_SetMatrix(&camera);
     drawn     = 1;
     billboard = SCENE_BILLBOARDS;
@@ -1003,7 +1003,7 @@ MATCH static void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer
     s32      depth;
     s32      root;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x3C0, 0x100) & 0xFFFF, NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x3C0, 0x100) & HALF_MASK, NULL);
     {
         Coord cell_x = {pos->x.fixed};
         Coord cell_y = {pos->y.fixed};

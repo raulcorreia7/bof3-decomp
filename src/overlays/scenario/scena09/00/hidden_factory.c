@@ -484,7 +484,7 @@ MATCH static void Scene_HiddenFactoryPart3Run(void) {
             if (g_ScriptVars[0] != 3) {
                 break;
             }
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < PARTY_SLOT_COUNT; i++) {
                 if (g_PartyFieldOrder[i] != CHAR_ID_RYU_ADULT) {
                     continue;
                 }
@@ -509,22 +509,22 @@ MATCH static void Scene_HiddenFactoryPart3Run(void) {
             if (g_ScriptVars[0] != 6) {
                 break;
             }
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < PARTY_SLOT_COUNT; i++) {
                 if (g_PartyFieldOrder[i] == CHAR_ID_GARR) {
                     UI_MessageStartArea(MSG_SCENA09_048);
                 }
             }
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < PARTY_SLOT_COUNT; i++) {
                 if (g_PartyFieldOrder[i] == CHAR_ID_REI) {
                     UI_MessageStartArea(MSG_SCENA09_047);
                 }
             }
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < PARTY_SLOT_COUNT; i++) {
                 if (g_PartyFieldOrder[i] == CHAR_ID_NINA_ADULT) {
                     UI_MessageStartArea(MSG_SCENA09_046);
                 }
             }
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < PARTY_SLOT_COUNT; i++) {
                 if (g_PartyFieldOrder[i] == CHAR_ID_MOMO) {
                     UI_MessageStartArea(MSG_SCENA09_045);
                 }

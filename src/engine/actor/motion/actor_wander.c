@@ -528,8 +528,8 @@ NON_MATCHING s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
         case FACING_UP: {
             s32 row;
 
-            along = x >> 16;
-            row   = (y >> 16) & HALF_MASK;
+            along = FIX_INT(x);
+            row   = FIX_INT(y) & HALF_MASK;
             sum   = AREA_CELL_BLOCKED(along & HALF_MASK, row);
             sum += AREA_CELL_BLOCKED((along + 1) & HALF_MASK, row);
             if (!(x & HALF_MASK)) {
@@ -542,18 +542,18 @@ NON_MATCHING s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
         }
         case FACING_DOWN:
             if (y & HALF_MASK) {
-                s32 col = x >> 16;
+                s32 col = FIX_INT(x);
 
-                sum = AREA_CELL_BLOCKED(col & HALF_MASK, ((y >> 16) + 1) & HALF_MASK);
-                sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, ((y >> 16) + 1) & HALF_MASK);
+                sum = AREA_CELL_BLOCKED(col & HALF_MASK, (FIX_INT(y) + 1) & HALF_MASK);
+                sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, (FIX_INT(y) + 1) & HALF_MASK);
                 if (!(x & HALF_MASK)) {
-                    sum += AREA_CELL_BLOCKED((col - 1) & HALF_MASK, ((y >> 16) + 1) & HALF_MASK);
+                    sum += AREA_CELL_BLOCKED((col - 1) & HALF_MASK, (FIX_INT(y) + 1) & HALF_MASK);
                 }
             } else {
                 s32 row;
 
-                along = x >> 16;
-                row   = (y >> 16) & HALF_MASK;
+                along = FIX_INT(x);
+                row   = FIX_INT(y) & HALF_MASK;
                 sum   = AREA_CELL_BLOCKED(along & HALF_MASK, row);
                 sum += AREA_CELL_BLOCKED((along + 1) & HALF_MASK, row);
                 if (!(x & HALF_MASK)) {
@@ -566,13 +566,13 @@ NON_MATCHING s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
             break;
         case FACING_RIGHT:
             if (x & HALF_MASK) {
-                column = ((x >> 16) + 1) & HALF_MASK;
+                column = (FIX_INT(x) + 1) & HALF_MASK;
                 goto probe_y;
             }
         case FACING_LEFT:
-            column = (x >> 16) & HALF_MASK;
+            column = FIX_INT(x) & HALF_MASK;
         probe_y:
-            along = y >> 16;
+            along = FIX_INT(y);
             sum   = AREA_CELL_BLOCKED(column, along & HALF_MASK);
             sum += AREA_CELL_BLOCKED(column, (along + 1) & HALF_MASK);
             if (!(y & HALF_MASK)) {

@@ -18,7 +18,7 @@
         if (g_AreaDrawFlags & 0x1B) {                                                                                                                                                                 \
             PushMatrix();                                                                                                                                                                             \
             setVector(&rotation, 0, 0, 0);                                                                                                                                                            \
-            setVector(&vertex, (SELF(Actor)->pos.x.fixed >> 9) - 0x4000, (SELF(Actor)->pos.y.fixed >> 9) - 0x4000, -SELF(Actor)->pos.z.part.integer / 2);                                             \
+            setVector(&vertex, (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -SELF(Actor)->pos.z.part.integer / 2);                         \
             RotTransMatrix(&vertex, matrix, &trans_flag);                                                                                                                                             \
             RotMatrix(&rotation, &matrix);                                                                                                                                                            \
             MulMatrix2(&g_CameraMatrix, &matrix);                                                                                                                                                     \

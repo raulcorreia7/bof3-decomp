@@ -9,7 +9,7 @@ segments:
     subsegments:
       - [0x0, bin, g_BMagicModule]
       - [0x4, bin, g_BMagicRottenBreathStepHandlers]
-      - [0x20, bin, g_BMagicRottenBreathMoteStepHandlers]
+      - [0x20, .data, bmagic_rotten_breath_mote_step_handlers]
       - [0x30, c, rotten_breath]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

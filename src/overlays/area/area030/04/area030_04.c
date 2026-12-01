@@ -4388,7 +4388,7 @@ MATCH void Fishing_HookedStart(void) {
     g_SpawnedActors[2].header.mode = 0;
     g_SpawnedActors[4].header.mode = (counter + 1);
 
-    g_AreaScrollTargetCoordY.fixed = *(u32*)(D_801468C0 + g_FishingHookedFish * 152);
+    g_AreaScrollTargetCoordY.fixed = *(u32*)(D_801468C0 + g_FishingHookedFish * ACTOR_SIZE);
     SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 8);
     g_SpawnedActors[3].header.mode = 7;
     SELF(FishingState)->sub_index += 1;
@@ -4617,7 +4617,7 @@ MATCH void Fishing_CatchRowSlideIn(void) {
     Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
     Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].work[3]);
 
-    offset = g_FishingHookedFish * 0x98;
+    offset = g_FishingHookedFish * ACTOR_SIZE;
     Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].work[3], 0, SELF(FishingState)->timer);
 
     if (SELF(FishingState)->timer == 0) {
@@ -4645,7 +4645,7 @@ MATCH void Fishing_CatchCountLength(void) {
     Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
     Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].work[3]);
 
-    offset = g_FishingHookedFish * 0x98;
+    offset = g_FishingHookedFish * ACTOR_SIZE;
     Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].work[3], SELF(FishingState)->timer, 0);
 
     if (SELF(FishingState)->timer == g_Actors[g_FishingHookedFish].roll_90) {
@@ -4676,7 +4676,7 @@ MATCH void Fishing_CatchRankSlideIn(void) {
     Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
     Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].work[3]);
 
-    offset = g_FishingHookedFish * 0x98;
+    offset = g_FishingHookedFish * ACTOR_SIZE;
     Fishing_DrawCatchRow(D_8014688E[offset], D_80146918[offset], 0);
     Fishing_DrawRank(FISHING_CATCH_RANK_X, SELF(FishingState)->timer * FISHING_CATCH_ROW_STEP + FISHING_CATCH_RANK_Y);
     Fishing_DrawNewRecord();
@@ -4701,7 +4701,7 @@ MATCH void Fishing_CatchPage(void) {
 
     Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
     Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].work[3]);
-    offset = g_FishingHookedFish * 0x98;
+    offset = g_FishingHookedFish * ACTOR_SIZE;
     Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].work[3], D_80146918[offset], 0);
     Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
     Fishing_DrawNewRecord();
@@ -4712,7 +4712,7 @@ MATCH void Fishing_CatchPage(void) {
         /* pond record +6 (fish id), read through the table base: the
          * D_8014688E spelling lets gcc hold its address across the calls */
         /* FAKE: retail reads g_Actors as u8[]. */
-        fish                            = ((u8*)g_Actors)[g_FishingHookedFish * 0x98 + 6];
+        fish                            = ((u8*)g_Actors)[g_FishingHookedFish * ACTOR_SIZE + 6];
         if ((u8)fish == 0x16) {
             SELF(FishingState)->timer       = 4;
             SELF(FishingState)->saved_index = 1;
@@ -4745,7 +4745,7 @@ MATCH void func_801DBD6C(void) {
     Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
     Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].work[3]);
 
-    offset = g_FishingHookedFish * 0x98;
+    offset = g_FishingHookedFish * ACTOR_SIZE;
     Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].work[3], D_80146918[offset], 0);
     Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
 
@@ -4785,7 +4785,7 @@ MATCH void Fishing_CatchWaitConfirm(void) {
     Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
     Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].work[3]);
 
-    offset = g_FishingHookedFish * 0x98;
+    offset = g_FishingHookedFish * ACTOR_SIZE;
     Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].work[3], D_80146918[offset], 0);
     Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
     Fishing_DrawIconRow(8, FISHING_CATCH_ROW_Y, 66);
@@ -4810,7 +4810,7 @@ MATCH void Fishing_CatchWaitAnyButton(void) {
     Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
     Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].work[3]);
 
-    offset = g_FishingHookedFish * 0x98;
+    offset = g_FishingHookedFish * ACTOR_SIZE;
     Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].work[3], D_80146918[offset], 0);
     Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
     Fishing_DrawIconRow(8, FISHING_CATCH_ROW_Y, 67);
@@ -4838,7 +4838,7 @@ MATCH void Fishing_CatchChoose(void) {
     Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
     Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].work[3]);
 
-    offset = g_FishingHookedFish * 0x98;
+    offset = g_FishingHookedFish * ACTOR_SIZE;
     Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].work[3], D_80146918[offset], 0);
     Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
     Fishing_DrawIconRow(8, FISHING_CATCH_ROW_Y, 68);
@@ -4887,7 +4887,7 @@ MATCH void Fishing_CatchSlideOut(void) {
     Fishing_DrawCatchBar((-(FISHING_PAGE_STEP * TO_COORD(80)) >> 16), FISHING_CATCH_BAR_Y);
     Fishing_DrawCatchIcon((FISHING_PAGE_STEP * FISHING_CATCH_ICON_STEP) + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].work[3]);
 
-    offset = g_FishingHookedFish * 0x98;
+    offset = g_FishingHookedFish * ACTOR_SIZE;
     Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].work[3], D_80146918[offset], FISHING_PAGE_STEP);
     Fishing_DrawRank(FISHING_CATCH_RANK_X, (FISHING_PAGE_STEP * FISHING_CATCH_ROW_STEP) + FISHING_CATCH_RANK_Y);
 
@@ -5541,7 +5541,7 @@ MATCH void func_801DD9A0(void) {
             i += 1;
             SetLineF2(line);
             pos.vx = -0x4000;
-            y      = ((TO_COORD(62) - line_offset) >> 9) - 0x4000;
+            y      = ((TO_COORD(62) - line_offset) >> 9) - AREA_CELL_ORIGIN;
             pos.vy = y;
             pos.vz = 0;
             RotTransPers(&pos, sxy_out, depth_out, flag_out);
@@ -7002,7 +7002,7 @@ MATCH static s32 Fishing_TotalScore(void) {
     s32 total;
 
     total = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < FISHING_RECORD_COUNT; i++) {
         if (g_FishingBestCatch[i] != 0) {
             total += Fishing_CatchScore(i, g_FishingBestCatch[i]);
         }

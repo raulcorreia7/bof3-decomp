@@ -66,7 +66,8 @@ MATCH void func_801F2D20(void) {
 
     func_801AC1DC(origin, work->vars[1]);
 
-    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - 0x4000, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - 0x4000, -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
+    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
+              -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
     work->unk_60 = RotTransPers(&projection, (long*)&poly->x3, &depth, &flag);
 
@@ -80,7 +81,7 @@ MATCH void func_801F2D20(void) {
     poly->x3 = right;
     poly->x0 = left;
     poly->x2 = left;
-    if (poly->y3 >= 240) {
+    if (poly->y3 >= SCREEN_HEIGHT) {
         poly->y3 = 240;
         poly->y2 = 240;
     } else {
@@ -100,7 +101,7 @@ MATCH void func_801F2D20(void) {
         SetSemiTrans(poly, 0);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
     } else if (SELF(Actor)->unk_60 >= 0x1E1) {
-        shade = ((SELF(Actor)->unk_60 & 0xFF) - 0x1E0) << 1;
+        shade = ((SELF(Actor)->unk_60 & BYTE_MASK) - 0x1E0) << 1;
         setRGB0(poly, shade, shade, shade);
         SetSemiTrans(poly, 1);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
@@ -1172,7 +1173,7 @@ MATCH static s32 func_801F5BCC(s16 height) {
 MATCH static u8 Area_BlackShipFindActorAtCell(s32 x, s32 y) {
     u8 i;
 
-    for (i = 0; i < 0x1E; i++) {
+    for (i = 0; i < ACTOR_COUNT; i++) {
         if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && &g_Actors[i] != g_Self && g_Actors[i].work[3] == 0xA && g_Actors[i].pos.x.fixed == x && g_Actors[i].pos.y.fixed == y) {
             return i;
         }
