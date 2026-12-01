@@ -14,7 +14,7 @@ MATCH static void BMagic_DoomBreathStart(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     Battle_CenterCamera();
-    slot                               = Battle_AllocEffect(1, 100);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 100);
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 24;

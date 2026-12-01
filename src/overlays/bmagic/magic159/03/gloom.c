@@ -25,7 +25,7 @@ MATCH static void BMagic_GloomInit(void) {
     work->pos.z.fixed = g_BattleSelectedActor->pos.z.fixed;
     work->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_GLOOM) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_GLOOM) & BYTE_MASK;
     target                             = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 8;

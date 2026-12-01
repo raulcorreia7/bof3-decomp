@@ -23,7 +23,7 @@ MATCH void Battle_AllocActionEffect(u16 selection, u32 payload) {
 
     g_Battle.action_id                   = selection;
     steps                                = g_BattleItemSelectionRows[(selection >> 8) & BYTE_MASK];
-    slot                                 = Battle_AllocEffect(2, steps[selection & BYTE_MASK]) & BYTE_MASK;
+    slot                                 = Battle_AllocEffect(BATTLE_EFFECT_MODE_ACTION, steps[selection & BYTE_MASK]) & BYTE_MASK;
     g_BattleEffects[slot].target.address = payload;
 }
 

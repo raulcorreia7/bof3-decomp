@@ -119,7 +119,7 @@ MATCH void Battle_JumpAttackStrike(void) {
     BattleWorkImage* slot;
     u32              index;
 
-    index = Battle_AllocEffect(0, 18);
+    index = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 18);
     if ((index & BYTE_MASK) != GAME_NONE) {
         slot                                            = &g_BattleEffects[index & BYTE_MASK];
         /* one struct copy (the 16-byte block-move loop), read through the non-volatile cell */

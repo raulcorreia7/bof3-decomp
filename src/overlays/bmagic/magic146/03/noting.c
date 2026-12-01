@@ -30,7 +30,7 @@ MATCH static void BMagic_NotingStart(void) {
         for (i = 0; i < 8; i++) {
             index = i + 3;
             if (!(Battle_SlotIsBlocked(index) & BYTE_MASK)) {
-                slot                               = Battle_AllocEffect(1, 109) & BYTE_MASK;
+                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 109) & BYTE_MASK;
                 owner                              = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].pick.battler = index;
@@ -43,7 +43,7 @@ MATCH static void BMagic_NotingStart(void) {
     } else {
         for (i = 0; i < 3; i++) {
             if (!(Battle_SlotIsBlocked(i) & BYTE_MASK)) {
-                slot                               = Battle_AllocEffect(1, 109) & BYTE_MASK;
+                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 109) & BYTE_MASK;
                 owner                              = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].pick.battler = i;

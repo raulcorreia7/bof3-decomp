@@ -16,13 +16,13 @@ MATCH static void BMagic_VenomStart(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 30;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(1, 102) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 102) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = work;
     SELF(PartyMember)->param.tick += 1;
     for (i = 0; i < 6; i++) {
-        slot                               = Battle_AllocEffect(1, 102) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 102) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].param.tick   = i;

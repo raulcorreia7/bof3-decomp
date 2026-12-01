@@ -435,7 +435,7 @@ MATCH static void BMagic_SuperComboStrikeSpawn(void) {
     BattleEffect* strike;
     u32           slot;
 
-    slot = Battle_AllocEffect(1, BMAGIC_EFFECT_SUPER_COMBO);
+    slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SUPER_COMBO);
     Effect_CopyActiveBattlerToSlot(slot);
     D_801EC3A4[slot & BYTE_MASK].target.party = SELF(PartyMember);
     strike                                    = &g_BattleEffects[slot & BYTE_MASK];
@@ -454,7 +454,7 @@ MATCH static void BMagic_SuperComboAfterimageSpawn(void) {
     u8            i;
 
     for (i = 0; i < 4; i++) {
-        slot = Battle_AllocEffect(1, BMAGIC_EFFECT_SUPER_COMBO);
+        slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SUPER_COMBO);
         Effect_CopyActiveBattlerToSlot(slot);
         D_801EC3A4[slot & BYTE_MASK].target.party = SELF(PartyMember);
         image                                     = &g_BattleEffects[slot & BYTE_MASK];

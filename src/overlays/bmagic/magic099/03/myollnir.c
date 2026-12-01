@@ -17,11 +17,11 @@ MATCH static void BMagic_MyollnirStart(void) {
     SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
     GFX_PaletteFreeFadeTarget(actor);
     SELF(PartyMember)->timer           = GFX_PaletteAllocFade(actor, 0, 0, 0, 1);
-    slot                               = Battle_AllocEffect(1, 12) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 12) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     for (i = 0; i < 4; i++) {
-        slot                               = Battle_AllocEffect(1, 12) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 12) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].sub.work     = i;
         g_BattleEffects[slot].header.mode  = 1;
@@ -29,7 +29,7 @@ MATCH static void BMagic_MyollnirStart(void) {
         g_BattleEffects[slot].target.party = work;
     }
     for (i = 0; i < 4; i++) {
-        slot                               = Battle_AllocEffect(1, 12) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 12) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].sub.work     = i;
         g_BattleEffects[slot].header.mode  = 2;

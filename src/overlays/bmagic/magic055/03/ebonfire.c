@@ -21,7 +21,7 @@ MATCH static void BMagic_RingStart(void) {
     WorldPos_Copy(&task->pos, &actor->pos);
     task->param.tick = 0;
     for (i = 0, delay = BMAGIC_RING_FIRST_DELAY; i < BMAGIC_RING_COUNT; i++) {
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_EBONFIRE);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_EBONFIRE);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].arg.count    = delay;
         g_BattleEffects[slot].target.party = work;

@@ -111,8 +111,15 @@ void        func_801E5288(void);
 void        Battle_EnemyDoNothing(void);
 /* func_801E52F0 */
 void        Battle_PlayEnemySE(u16 se_id);
+/* The slot mode Battle_AllocEffect stores; Battle_UpdateEffects indexes g_BattleEffectModeHandlers with it. */
+typedef enum BattleEffectMode {
+    BATTLE_EFFECT_MODE_BATTLER, /* Battle_RunBattlerEffect */
+    BATTLE_EFFECT_MODE_MAGIC,   /* Battle_RunMagicEffect */
+    BATTLE_EFFECT_MODE_ACTION,  /* Battle_RunActionEffect */
+    BATTLE_EFFECT_MODE_BOSS,    /* Battle_RunBossEffect */
+} BattleEffectMode;
 /* func_801E590C */
-u32         Battle_AllocEffect(u32 mode, u32 effect_type);
+u32         Battle_AllocEffect(BattleEffectMode mode, u32 effect_type);
 /* func_801E5988 */
 void        Effect_Reset(void);
 /* func_801E5A38 */

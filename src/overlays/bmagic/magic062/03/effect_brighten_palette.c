@@ -25,7 +25,7 @@ MATCH static void BMagic_CelerityApply(void) {
         Battle_FadePoisonedBattler(g_Battle.target_selector);
         for (i = 0; i < 4; i++) {
             BMagic_CelerityAddStat(D_800B6BF0[i]);
-            slot                               = Battle_AllocEffect(1, 72);
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72);
             owner                              = SELF(PartyMember);
             g_BattleEffects[slot].pick.work    = i;
             g_BattleEffects[slot].arg.count    = i * 5 + 1;

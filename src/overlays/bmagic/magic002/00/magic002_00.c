@@ -6,7 +6,7 @@
 MATCH static void func_801EEC78(void) {
     u32 index;
 
-    index                                            = Battle_AllocEffect(3, 1) & BYTE_MASK;
+    index                                            = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 1) & BYTE_MASK;
     g_BattleEffects[index].header.mode               = 0;
     g_BattleEffects[index].work[0]                   = TO_COORD(g_Game.members[0].screen_x.signed_value);
     g_BattleEffects[index].work[1]                   = TO_COORD(g_Game.members[0].screen_y.signed_value);

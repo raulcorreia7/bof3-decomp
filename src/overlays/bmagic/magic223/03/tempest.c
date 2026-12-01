@@ -28,7 +28,7 @@ MATCH static void BMagic_TempestStart(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode++;
 
-    slot                               = Battle_AllocEffect(1, 99) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 99) & BYTE_MASK;
     target                             = g_Self;
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = target;

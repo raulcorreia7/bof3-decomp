@@ -31,7 +31,7 @@ MATCH static void BMagic_IntimidateInit(void) {
     task->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 2; i++) {
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_INTIMIDATE);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INTIMIDATE);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].pick.variant = i;
@@ -162,7 +162,7 @@ MATCH static void BMagic_IntimidateStreakFly(void) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
     }
     if (SELF(PartyMember)->header.step == 2) {
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_INTIMIDATE) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INTIMIDATE) & BYTE_MASK;
         battler                            = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].target.party = battler;

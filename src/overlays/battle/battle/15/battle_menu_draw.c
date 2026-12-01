@@ -60,13 +60,13 @@ MATCH void Battle_ApPanelOpen(void) {
     for (j = 0; j < BATTLE_PARTY_CHARACTERS_COUNT; j++) {
         for (i = 0; i < 6; i++) {
             if (D_800B7070[j][i] != 0) {
-                slot                             = Battle_AllocEffect(0, 9) & BYTE_MASK;
+                slot                             = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 9) & BYTE_MASK;
                 g_BattleEffects[slot].cell_index = i + j * 6;
                 g_BattleEffects[slot].param.work = i + j * 6;
             }
         }
     }
-    Battle_AllocEffect(0, 10);
+    Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 10);
     g_UIPanelCurrent->state++;
 }
 
@@ -440,7 +440,7 @@ MATCH void Battle_CommandGridOpen(void) {
 
     for (row = 0; (row & BYTE_MASK) < 3U; row++) {
         for (slot = 0; (slot & BYTE_MASK) < 3U; slot++) {
-            offset                          = Battle_AllocEffect(0, 14) & BYTE_MASK;
+            offset                          = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 14) & BYTE_MASK;
             g_BattleEffects[offset].timer   = slot;
             g_BattleEffects[offset].arg.row = row;
         }

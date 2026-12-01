@@ -21,7 +21,7 @@ MATCH static void BMagic_PollenStart(void) {
     SELF(PartyMember)->header.mode += 1;
     i = 0;
     do {
-        slot                               = Battle_AllocEffect(1, 4) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 4) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].param.tick   = i;

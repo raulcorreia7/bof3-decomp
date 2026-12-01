@@ -105,7 +105,7 @@ MATCH void func_800C1B6C(void) {
 
     record = SELF(u32);
     if ((record[0] & 0xFFFF00) == 0x10700) {
-        effect_slot   = Battle_AllocEffect(3, 3);
+        effect_slot   = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 3);
         effect_index  = effect_slot & BYTE_MASK;
         effect_offset = effect_index * BATTLE_EFFECT_STRIDE;
         /* FAKE: retail reads the active enemy after computing the effect offset. */

@@ -25,12 +25,12 @@ MATCH static void BMagic_EnlightenStart(void) {
     WorldPos_Copy(&work->pos, &battler->pos);
     work->param.tick = 0;
     SELF(PartyMember)->header.mode++;
-    slot                               = Battle_AllocEffect(1, 60);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 60);
     task                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = task;
     SELF(PartyMember)->param.tick++;
-    slot                               = Battle_AllocEffect(1, 60);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 60);
     owner                              = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = owner;
@@ -54,7 +54,7 @@ MATCH static void BMagic_EnlightenApply(void) {
         return;
     }
     if ((Battle_CanTarget(3, g_Battle.target_selector) & BYTE_MASK) != 0) {
-        slot                               = Battle_AllocEffect(1, 72);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].pick.work    = 3;
         g_BattleEffects[slot].arg.count    = 1;
@@ -62,7 +62,7 @@ MATCH static void BMagic_EnlightenApply(void) {
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
     } else {
-        slot                               = Battle_AllocEffect(1, 72);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].pick.work    = 8;
         g_BattleEffects[slot].arg.count    = 1;

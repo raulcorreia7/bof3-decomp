@@ -29,7 +29,7 @@ MATCH static void BMagic_InfluenceInit(void) {
     for (i = 0; i < BMAGIC_INFLUENCE_RING_COUNT; i++) {
         PartyMember* work;
 
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_INFLUENCE);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_RIGHT_RING;
         g_BattleEffects[slot].param.tick   = i;
@@ -40,7 +40,7 @@ MATCH static void BMagic_InfluenceInit(void) {
     for (i = 0; i < BMAGIC_INFLUENCE_RING_COUNT; i++) {
         PartyMember* work;
 
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_INFLUENCE);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_LEFT_RING;
         g_BattleEffects[slot].param.tick   = i;
@@ -441,7 +441,7 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
             g_Battle.target_selector != i + BATTLE_PARTY_CHARACTERS_COUNT) {
             if (g_BattleEnemyBattlers[i].stats.intelligence < 2 || (g_BattleEnemyBattlers[i].status & STATUS_CONFUSED) ||
                 (g_BattleEnemyBattlers[i].turn.action_flags.value & BATTLER_ACTION_CHARGING)) {
-                slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_INFLUENCE) & BYTE_MASK;
+                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE) & BYTE_MASK;
                 work                               = g_BattleEffectBattler;
                 g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_MARK;
                 g_BattleEffects[slot].pick.work    = count;
@@ -456,7 +456,7 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
         if (Battle_SlotIsBlocked((u8)i) == 0 && g_Battle.active_battler != i && g_Battle.target_selector != i) {
             if (g_Game.members[i].chr.stats.intelligence < 2 || (g_Game.members[i].chr.status & STATUS_CONFUSED) || (g_Game.members[i].u.turn.action_flags.value & BATTLER_ACTION_CHARGING) ||
                 (g_Game.members[i].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED)) {
-                slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_INFLUENCE) & BYTE_MASK;
+                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE) & BYTE_MASK;
                 work                               = g_BattleEffectBattler;
                 g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_MARK;
                 g_BattleEffects[slot].pick.work    = count;

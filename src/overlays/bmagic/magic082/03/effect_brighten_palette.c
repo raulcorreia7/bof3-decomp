@@ -22,14 +22,14 @@ MATCH static void BMagic_SteroidsFade(void) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
         if (Battle_CanTarget(D_800B6BF0[SELF(PartyMember)->pick.variant], g_Battle.target_selector) & BYTE_MASK) {
-            slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
             g_BattleEffects[slot].arg.count    = 1;
             g_BattleEffects[slot].timer        = 0;
             SELF(PartyMember)->param.tick++;
         } else {
-            slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].pick.variant = 8;
             g_BattleEffects[slot].arg.count    = 1;

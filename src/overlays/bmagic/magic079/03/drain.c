@@ -16,7 +16,7 @@ MATCH static void BMagic_DrainStart(void) {
 
     SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < 4; i++) {
-        slot                               = Battle_AllocEffect(1, 43) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 43) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = i;
         g_BattleEffects[slot].header.step  = 0;

@@ -28,7 +28,7 @@ MATCH static void BMagic_ThundrStrikeStart(void) {
     SELF(PartyMember)->header.mode++;
     Battle_SelectActiveBattlerScript(12, 2);
     func_801EF490();
-    slot = Battle_AllocEffect(1, 70) & BYTE_MASK;
+    slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 70) & BYTE_MASK;
     Effect_CopyActiveBattlerToSlot(slot);
     owner                              = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
@@ -37,7 +37,7 @@ MATCH static void BMagic_ThundrStrikeStart(void) {
     g_BattleEffects[slot].effect_type  = 70;
     g_BattleEffects[slot].target.party = owner;
     SELF(PartyMember)->param.tick++;
-    slot                               = Battle_AllocEffect(1, 70) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 70) & BYTE_MASK;
     parent                             = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = parent;

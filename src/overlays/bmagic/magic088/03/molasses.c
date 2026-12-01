@@ -24,7 +24,7 @@ MATCH static void BMagic_MolassesStart(void) {
     SELF(PartyMember)->param.tick   = 0;
     SELF(PartyMember)->arg.count    = 16;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(1, 32);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 32);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 0;
@@ -33,7 +33,7 @@ MATCH static void BMagic_MolassesStart(void) {
     g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
     SELF(PartyMember)->param.tick += 1;
-    slot                               = Battle_AllocEffect(1, 32);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 32);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
@@ -107,14 +107,14 @@ MATCH static void BMagic_MolassesApply(void) {
         return;
     }
     if (Battle_CanTarget(D_800B6BF0[SELF(PartyMember)->pick.variant], g_Battle.target_selector) & BYTE_MASK) {
-        slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant + 4;
         g_BattleEffects[slot].arg.count    = 1;
         g_BattleEffects[slot].timer        = 0;
         SELF(PartyMember)->param.tick++;
     } else {
-        slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].pick.variant = 8;
         g_BattleEffects[slot].arg.count    = 1;

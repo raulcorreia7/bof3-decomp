@@ -28,12 +28,12 @@ MATCH static void BMagic_DivineBreathStart(void) {
     Battle_CenterCamera();
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(1, 92);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 92);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 1;
     SELF(PartyMember)->param.tick += 1;
-    slot                               = Battle_AllocEffect(1, 92);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 92);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].arg.count    = 9;

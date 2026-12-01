@@ -14,7 +14,7 @@ MATCH static void BMagic_BarrierStart(void) {
     task->pos.x.fixed                      = actor->pos.x.fixed;
     task->pos.y.fixed                      = actor->pos.y.fixed;
     task->pos.z.fixed                      = actor->pos.z.fixed;
-    slot                                   = Battle_AllocEffect(1, 29);
+    slot                                   = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 29);
     g_BattleEffects[slot].target.party     = SELF(PartyMember);
     g_BattleEffects[slot].header.mode      = 0;
     g_BattleEffects[slot].arg.count        = 0;
@@ -22,7 +22,7 @@ MATCH static void BMagic_BarrierStart(void) {
     g_BattleEffects[slot].pos.x            = SELF(PartyMember)->pos.x;
     g_BattleEffects[slot].pos.y            = SELF(PartyMember)->pos.y;
     COORD_INT(g_BattleEffects[slot].pos.z) = COORD_INT(SELF(PartyMember)->pos.z);
-    slot                                   = Battle_AllocEffect(1, 29);
+    slot                                   = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 29);
     g_BattleEffects[slot].target.party     = SELF(PartyMember);
     g_BattleEffects[slot].header.mode      = 1;
     g_BattleEffects[slot].param.tick       = 48;

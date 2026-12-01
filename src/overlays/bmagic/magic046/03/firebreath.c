@@ -32,11 +32,11 @@ MATCH static void BMagic_FirebreathBreathStart(void) {
     task->pos.x.fixed                  = battler->pos.x.fixed;
     task->pos.y.fixed                  = battler->pos.y.fixed;
     task->pos.z.fixed                  = battler->pos.z.fixed;
-    slot                               = Battle_AllocEffect(1, 50);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 50);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     if (g_Battle.encounter != 0 && g_BattleCurrentEnemy->unk_F0 == 0x29) {
-        slot                               = Battle_AllocEffect(1, 50);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 50);
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
     }

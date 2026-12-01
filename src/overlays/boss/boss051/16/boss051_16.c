@@ -23,7 +23,7 @@ MATCH static void func_800C1900(void) {
     PartyMember* work;
 
     SELF(PartyMember)->arg.work        = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
-    slot                               = Battle_AllocEffect(3, 7);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 7);
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].target.party = work;
     work->header.step++;
