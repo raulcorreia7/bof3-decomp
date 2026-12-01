@@ -111,7 +111,7 @@ MATCH static void BMagic_LeechPowerShellAim(void) {
         dir += 0x3F;
     }
     dir >>= 6;
-    target = angle & 0xFFF;
+    target = angle & ANGLE_MASK;
     if (target < 0) {
         target += 0x3F;
     }

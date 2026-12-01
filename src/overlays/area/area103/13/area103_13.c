@@ -144,12 +144,12 @@ MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
         from.vx = -from.vy;
         from.vy = from.vz;
         from.vz = 0;
-        edge.vx = point.vx + (((length * rsin(0x40)) / rcos(0x80) * from.vx) >> 12);
-        edge.vy = point.vy + (((length * rsin(0x40)) / rcos(0x80) * from.vy) >> 12);
+        edge.vx = point.vx + FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vx);
+        edge.vy = point.vy + FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vy);
         edge.vz = point.vz;
         Camera_ProjectPoint((s32*)&edge, &screen);
-        edge.vx = point.vx - (((length * rsin(0x40)) / rcos(0x80) * from.vx) >> 12);
-        edge.vy = point.vy - (((length * rsin(0x40)) / rcos(0x80) * from.vy) >> 12);
+        edge.vx = point.vx - FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vx);
+        edge.vy = point.vy - FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vy);
         edge.vz = point.vz;
         Camera_ProjectPoint((s32*)&edge, &screen2);
         prim->x2 = screen.vx;

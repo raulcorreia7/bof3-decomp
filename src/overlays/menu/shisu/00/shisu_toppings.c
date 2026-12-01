@@ -57,7 +57,7 @@ MATCH static void Shisu_TurnBaseRight(void) {
 MATCH static void Shisu_TurnBaseStep(void) {
     s32* angle = &g_ShisuBaseAngle;
 
-    if ((*angle & 0xFFF) != 0) {
+    if ((*angle & ANGLE_MASK) != 0) {
         *angle     = (*angle + 0x40) & 0xFC0;
         D_801DA04E = 0;
     } else {
@@ -108,7 +108,7 @@ MATCH static void Shisu_TurnToppingLeft(void) {
 MATCH static void Shisu_TurnToppingStep(void) {
     s32* angle = &g_ShisuToppingAngle;
 
-    if ((*angle & 0xFFF) != 0) {
+    if ((*angle & ANGLE_MASK) != 0) {
         *angle     = (*angle - 0x40) & 0xFC0;
         D_801DA0C6 = 0;
     } else {

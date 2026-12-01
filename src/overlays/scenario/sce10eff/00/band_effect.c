@@ -85,7 +85,7 @@ MATCH static void Scene_EffectSetMatrix(void) { /* func_801D0EE0 */
 
     work = SELF(SceneBandEffect);
 
-    setVector(&rotation, 0, 0, ONE / 4);
+    setVector(&rotation, 0, 0, ANGLE_90);
     if ((work->flags & 0x1u) != 0u) {
         rotation.vz = 0;
     }
