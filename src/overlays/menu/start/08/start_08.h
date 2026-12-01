@@ -144,16 +144,11 @@ typedef struct {
     s8  unk_05;
 } __attribute__((packed)) Record6;
 
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-} __attribute__((packed)) Record8;
-
 extern Record10 D_801D0DE0;
 extern Record11 D_801D0DEC;
 extern Record11 D_801D0DF8;
 extern Record6  D_801D0E04;
-extern Record8  D_801D0E0C;
+extern Cpy8u    D_801D0E0C;
 extern Record11 D_801D0E14;
 
 typedef struct Start08Rotation {
