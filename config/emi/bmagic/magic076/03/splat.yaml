@@ -1,27 +1,24 @@
 sha1: 4aabc3bef35d6b59aabf89edb28952544d7bf807
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
       - [0x4, .data, revive_handlers]
       - [0x1C, bin, BMagic_EffectStepHandlers]
+  - name: main
+    type: code
+    start: 0x28
+    vram: 0x801EEC28
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x28, c, revive]
       - [0x40C, c, effect_brighten_palette]
       - [0x17D4, c, bmagic_alloc_effect]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x1888
-    vram: 0x801F0488
-    align: 4
-    subsegments:
-      - [0x1888, bin, g_BMagicEffectModeHandlers]
-      - [0x188C, .data, revive_handlers_2]
-      - [0x189C, bin, D_801F049C]
+      - [0x1888, .data, effect_brighten_palette]
       - [0x18A4, bin, D_801F04A4]
   - [0x36A4]
