@@ -24,4 +24,7 @@ void BMagic_ChlorineCloudStart(void);
 void Effect_CountDownTimer(void);
 void Effect_CountUpTimersByTwoNextStep(void);
 
+void BMagic_ChlorineCopyTask(void);
+void func_801EF120(void);
+
 #endif
