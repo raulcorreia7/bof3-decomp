@@ -56,16 +56,13 @@ MATCH void func_801F7200(void) {
     }
 }
 
-/* func_801F7288 */
 #include "overlays/scenario/shared/Scene_RunFrame.h"
 
-/* func_801F72C4 */
 MATCH void Scene_ModeStart(void) {
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     D_80146872      = 1;
 }
 
-/* func_801F72E4 */
 MATCH void Scene_ModeEnterArea(void) {
     u8*           sub;
     u8            index;
@@ -236,12 +233,10 @@ MATCH void Scene_ModeEnterArea(void) {
     g_ScenarioState.mode_02 = 2;
 }
 
-/* func_801F7748 */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-/* func_801F7784 */
 MATCH void Scene_ModeIdle(void) {
 }
 

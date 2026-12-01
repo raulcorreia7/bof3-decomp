@@ -1,7 +1,6 @@
 /* magic076: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic076_03.h"
 
-/* func_801EEC28 */
 MATCH static void BMagic_ReviveRun(void) {
     StepHandlers6 handlers;
     PartyMember*  saved_task;
@@ -14,7 +13,6 @@ MATCH static void BMagic_ReviveRun(void) {
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectModeAt6);
 }
 
-/* func_801EED48 */
 MATCH void BMagic_ReviveStart(void) {
     PartyMember* actor;
     PartyMember* owner;
@@ -49,7 +47,5 @@ MATCH void BMagic_ReviveStart(void) {
     g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][0]   = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW][0];
     g_GfxPalettePending                             = 1;
 }
-
-/* func_801EEF5C */
 
 #include "overlays/bmagic/shared/Effect_PreparePalette.h"

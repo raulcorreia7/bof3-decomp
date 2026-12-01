@@ -3,10 +3,8 @@
 
 static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2);
 
-/* func_801F2C64 */
 #include "overlays/area/shared/Area_RunMode.h"
 
-/* func_801F2CA8 */
 MATCH void Area_RingGrowStart(void) {
     Actor* work = SELF(Actor);
 
@@ -17,7 +15,6 @@ MATCH void Area_RingGrowStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x06));
 }
 
-/* func_801F2CFC */
 MATCH void Area_RingGrowRun(void) {
     u8     remaining;
     Actor* actor;
@@ -32,14 +29,12 @@ MATCH void Area_RingGrowRun(void) {
     }
 }
 
-/* func_801F2D80 */
 MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 
 /* Draws a band of 32 semi-transparent Gouraud quads between the rings of the
  * two radii around the position, alternating the shade at the two edges. */
-/* func_801F2DA0 */
 MATCH static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
     VECTOR   point;
     VECTOR   last;
@@ -101,12 +96,10 @@ MATCH static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
     }
 }
 
-/* func_801F30EC */
 MATCH static void Area_RelayPlatformSlideRun(void) {
     SYS_DISPATCH_BYTE(g_AreaRelayPlatformSlideStepHandlers, SELF(Actor)->header.step);
 }
 
-/* func_801F3130 */
 MATCH static void Area_RelayPlatformSlideStart(void) {
     SELF(Actor)->screen_y = 0;
     if (SYS_TestFlag(g_SceneEventFlags, 40) != 0) {
@@ -117,7 +110,6 @@ MATCH static void Area_RelayPlatformSlideStart(void) {
     Area_RelayPlatformDrawSlide();
 }
 
-/* func_801F319C */
 MATCH static void Area_RelayPlatformSlideWaitFlag(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 40)) {
         SELF(Actor)->header.step++;
@@ -125,7 +117,6 @@ MATCH static void Area_RelayPlatformSlideWaitFlag(void) {
     Area_RelayPlatformDrawSlide();
 }
 
-/* func_801F31F0 */
 MATCH static void Area_RelayPlatformSlideMove(void) {
     SELF(Actor)->screen_y += 4;
     if (SELF(Actor)->screen_y >= 0x100) {
@@ -136,7 +127,6 @@ MATCH static void Area_RelayPlatformSlideMove(void) {
 
 /* Draw the Tidal Caves entrance trail: one textured quad over the actor's cell, queued with its
  * draw mode. */
-/* func_801F3244 */
 MATCH static void Area_RelayPlatformDrawSlide(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
@@ -169,7 +159,6 @@ MATCH static void Area_RelayPlatformDrawSlide(void) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
 }
 
-/* func_801F33D0 */
 MATCH static void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(3, 2);
 }
@@ -188,7 +177,6 @@ MATCH void func_801F3448(void) {
 }
 
 /* Walks the cell grid from the actor along its facing while the cells are empty and sets the script step count from the cells crossed. */
-/* func_801F3460 */
 MATCH static void Area_RelayPlatformMarkCell(void) {
     s16 x;
     s16 y;
@@ -229,7 +217,6 @@ done:
 
 /* Reads the cell the lead party member stands on and turns the lead's facing to
  * the direction the cell's event record asks for. */
-/* func_801F35F4 */
 MATCH static void Area_RelayPlatformAttachAtLeader(void) {
     u8  col;
     u8  row;
@@ -257,7 +244,6 @@ MATCH static void Area_RelayPlatformAttachAtLeader(void) {
     }
 }
 
-/* func_801F3768 */
 MATCH static void Area_RelayPlatformSetMemberBit(void) {
     void* state;
 
@@ -265,7 +251,6 @@ MATCH static void Area_RelayPlatformSetMemberBit(void) {
     g_ScriptVars[3] = 0x10 << FIELD(u32, state, 0x18u);
 }
 
-/* func_801F3790 */
 MATCH static void Area_RelayPlatformWaitMemberBit(void) {
     u32 slot = -(((s32)g_CurrentActor - (s32)g_PartyActors) * 0xD79435E5) >> 3;
 
@@ -275,7 +260,6 @@ MATCH static void Area_RelayPlatformWaitMemberBit(void) {
 }
 
 /* Place the current member on the grid: clear its old cell, then mark the cell under the task. */
-/* func_801F3808 */
 MATCH static void Area_RelayPlatformPlaceMember(void) {
     s16 x;
     s16 y;
@@ -304,7 +288,6 @@ MATCH static void Area_RelayPlatformPlaceMember(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
 
-/* func_801F39E0 */
 MATCH static void Area_RelayPlatformAttachAhead(void) {
     u8  x;
     u8  y;
@@ -350,7 +333,6 @@ static inline s8 Area_SlideCell(s8 x, s8 y) {
 }
 
 /* Walks the cell grid from the actor along its facing up to a wall cell and starts the slide over the cells crossed. */
-/* func_801F3BC0 */
 MATCH static void Area_RelayPlatformSlideAhead(void) {
     s8  x;
     s8  y;
@@ -486,7 +468,6 @@ MATCH void func_801F3EE8(void) {
 }
 
 /* Tests the area's crossing boundaries and scene trigger. */
-/* func_801F4140 */
 MATCH s32 Area_RelayPlatformArriveHook(s32 x, s32 y) {
     s16 cell_x;
     s16 cell_y;
@@ -539,7 +520,6 @@ MATCH s32 Area_RelayPlatformArriveHook(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801F4510 */
 MATCH static void Area_RelayPlatformArmEvent(s32 direction) {
     u8 row;
     u8 column;
@@ -584,7 +564,6 @@ MATCH void func_801F4604(s32 cell_x, s32 cell_y, s32 tile_value) {
     func_801A4BC0(x_right, y_bottom, value);
 }
 
-/* func_801F46A8 */
 MATCH static void Area_RelayPlatformInit(void) {
     s16 i;
     s16 j;

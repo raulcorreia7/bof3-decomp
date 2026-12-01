@@ -1,19 +1,16 @@
 /* area170: code that recurs in other area overlays. */
 #include "area170_13.h"
 
-/* func_801F44F8 */
 MATCH static void Area_HeShellsGateRun(void) {
     SYS_DISPATCH_BYTE(D_801F57BC + 0x100, SELF(Actor)->header.step);
 }
 
-/* func_801F453C */
 MATCH static void Area_HeShellsGateStart(void) {
     SELF(Actor)->screen_y = 0;
     SELF(Actor)->header.step++;
     Area_HeShellsDrawGate(0);
 }
 
-/* func_801F4574 */
 MATCH static void Area_HeShellsGateWaitFlag(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 103) != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
@@ -24,7 +21,6 @@ MATCH static void Area_HeShellsGateWaitFlag(void) {
     Area_HeShellsDrawGate(1);
 }
 
-/* func_801F45E4 */
 MATCH static void Area_HeShellsGateRise(void) {
     u16 value;
 
@@ -37,7 +33,6 @@ MATCH static void Area_HeShellsGateRise(void) {
     Area_HeShellsDrawGate(0);
 }
 
-/* func_801F4640 */
 MATCH void Area_HeShellsDrawGate(s32 sample_height) {
     POLY_FT4* prim;
     long      depth;
@@ -77,7 +72,6 @@ MATCH void Area_HeShellsDrawGate(s32 sample_height) {
     }
 }
 
-/* func_801F4950 */
 MATCH static void Area_StartEvent25Step5(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -85,7 +79,6 @@ MATCH static void Area_StartEvent25Step5(void) {
     }
 }
 
-/* func_801F49A4 */
 MATCH static void Area_StartEvent25StepF(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -93,7 +86,6 @@ MATCH static void Area_StartEvent25StepF(void) {
     }
 }
 
-/* func_801F49F8 */
 MATCH static void Area_StartEvent25Step19(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -101,7 +93,6 @@ MATCH static void Area_StartEvent25Step19(void) {
     }
 }
 
-/* func_801F4A4C */
 MATCH static void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
@@ -112,17 +103,14 @@ MATCH static void Area_AnswerPickStep(void) {
 }
 
 /* Set the shared game work word's 0x1000 and 0x10 flags. */
-/* func_801F4A7C */
 MATCH static void Area_HeShellsSetGameFlags1010(void) {
     g_GameFlags |= 0x1010; /* 0x1000 is set by func_801BFF9C; Game_LeaderSwitchRequest reads 0x10 */
 }
 
-/* func_801F4A9C */
 MATCH static void Area_HeShellsClearGameFlags1010(void) {
     g_GameFlags &= 0xEFEF;
 }
 
-/* func_801F4ABC */
 MATCH static void Area_HeShellsInit(void) {
     s8* mode;
 
@@ -345,7 +333,6 @@ MATCH void func_801F4B58(void) {
     }
 }
 
-/* func_801F53A4 */
 MATCH s32 Area_HeShellsStepHook(s32 x, s32 y) {
     /* FAKE: retail addresses the scene flags (g_SceneEventFlags) from the mode byte. */
     u8* mode;
@@ -403,7 +390,6 @@ MATCH static s32 func_801F5698(void) {
     return 1;
 }
 
-/* func_801F56E0 */
 MATCH static void Area_HeShellsSetEventFlag103(void) {
     SYS_SetFlag(g_SceneEventFlags, 103);
 }

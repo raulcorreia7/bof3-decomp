@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/func_801EEC14.h"
 
-/* func_801EEC80 */
 MATCH static void BMagic_SiroccoStart(void) {
     u8  slot;
     u32 i;
@@ -41,7 +40,6 @@ MATCH static void BMagic_SiroccoStart(void) {
     }
 }
 
-/* func_801EEE7C */
 MATCH static void BMagic_SiroccoWaitFirstRing(void) {
     if (SELF(PartyMember)->param.tick == 7) {
         SELF(PartyMember)->arg.count = 8;
@@ -49,7 +47,6 @@ MATCH static void BMagic_SiroccoWaitFirstRing(void) {
     }
 }
 
-/* func_801EEEC0 */
 MATCH static void BMagic_SiroccoSecondRing(void) {
     u8  timer;
     u8  slot;
@@ -77,7 +74,6 @@ MATCH static void BMagic_SiroccoSecondRing(void) {
     }
 }
 
-/* func_801EF03C */
 MATCH static void BMagic_SiroccoEnd(void) {
     if (SELF(PartyMember)->param.tick == 7) {
         Battle_MarkDamaged(g_Battle.target_selector);
@@ -85,8 +81,6 @@ MATCH static void BMagic_SiroccoEnd(void) {
         Effect_Reset();
     }
 }
-
-/* func_801EF09C */
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
@@ -96,7 +90,6 @@ static void BMagic_SiroccoDrawDisc(void);
 static void BMagic_SiroccoDrawFunnel(void);
 static void BMagic_SiroccoDrawSphere(void);
 
-/* func_801EF0E0 */
 MATCH static void BMagic_SiroccoWhirl(void) {
     SYS_DISPATCH_BYTE(g_BMagicSiroccoWhirlHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -126,7 +119,6 @@ MATCH static void func_801EF178(void) {
     }
 }
 
-/* func_801EF21C */
 MATCH static void BMagic_SiroccoWhirlGrow(void) {
     u8 count;
 
@@ -138,7 +130,6 @@ MATCH static void BMagic_SiroccoWhirlGrow(void) {
     }
 }
 
-/* func_801EF27C */
 MATCH static void BMagic_SiroccoWhirlSpin(void) {
     u8 count;
 
@@ -151,7 +142,6 @@ MATCH static void BMagic_SiroccoWhirlSpin(void) {
     }
 }
 
-/* func_801EF2F8 */
 MATCH static void BMagic_SiroccoWhirlEnd(void) {
     PartyMember* work;
     PartyMember* active;
@@ -167,7 +157,6 @@ MATCH static void BMagic_SiroccoWhirlEnd(void) {
     }
 }
 
-/* func_801EF370 */
 MATCH static void BMagic_SiroccoDrawFunnel(void) {
     POLY_G4* prim;
     long     depth;
@@ -256,7 +245,6 @@ MATCH static void func_801EFA54(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-/* func_801EFB2C */
 MATCH static void BMagic_SiroccoDrawDisc(void) {
     POLY_G3* prim;
     long     depth;
@@ -304,7 +292,6 @@ MATCH static void BMagic_SiroccoDrawDisc(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801EFE34 */
 MATCH static void BMagic_SiroccoDrawRing(void) {
     POLY_G4* prim;
     long     depth;
@@ -357,14 +344,12 @@ MATCH static void BMagic_SiroccoDrawRing(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801F020C */
 MATCH static void BMagic_SiroccoBurst(void) {
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     SYS_DISPATCH_BYTE(g_BMagicSiroccoBurstHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
 }
 
-/* func_801F02F4 */
 MATCH static void BMagic_SiroccoBurstDelay(void) {
     PartyMember* work;
 
@@ -395,7 +380,6 @@ MATCH static void func_801F034C(void) {
     }
 }
 
-/* func_801F03C4 */
 MATCH static void BMagic_SiroccoDrawSphere(void) {
     POLY_G4* prim;
     long     depth;

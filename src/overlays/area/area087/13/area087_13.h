@@ -11,21 +11,15 @@ extern WorldMapKey D_801F4DAC[10];
 extern u8          D_801F4DD4[2626];
 extern u8          D_801F4DD5[];
 extern Callback    D_801F5734[];
-/* D_801F5748 */
 extern Callback    g_AreaModeHandlers[];
-/* D_801F5760 */
 extern Callback    g_AreaSubStepHandlers[];
 extern u8          D_801F5770[];
 #define AREA_HUD_SPRITE_CELLS D_801F5770
 extern Callback D_801F57E0[];
 /* The signed spawn focus offsets, one (x, y) pair per spawn row. */
-/* D_801F57EC */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
-/* D_801F57FC */
 
-/* func_801F35EC */
 void Area_Update(void);
-/* func_801F3B34 */
 
 /* The value of area update step in the shared Area_Update body. */
 

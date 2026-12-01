@@ -28,7 +28,6 @@ extern u8       D_801F4364[];
 extern u8       D_801F4370[];
 extern u8       D_801F5651[];
 extern u16      D_801F5678[];
-/* D_801F567C */
 extern Callback g_AreaSubStepHandlers[];
 
 /* Area_ToppleDrawTilted */

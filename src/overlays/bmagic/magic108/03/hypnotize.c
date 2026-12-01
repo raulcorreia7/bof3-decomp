@@ -7,7 +7,6 @@ static void BMagic_HypnotizeDrawQuads(void);
 static void func_801EF180(void);
 static void BMagic_HypnotizeDrawRays(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_HypnotizeTask(void) {
     Callback handlers[2] = {func_801EEC5C, func_801EED1C};
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
@@ -30,7 +29,6 @@ MATCH static void func_801EEC5C(void) {
 
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
-/* func_801EED7C */
 MATCH static void BMagic_HypnotizeChild(void) {
     SYS_DISPATCH_BYTE(g_BMagicHypnotizeChildHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
@@ -43,7 +41,6 @@ MATCH static void BMagic_HypnotizeChild(void) {
     }
 }
 
-/* func_801EEE0C */
 MATCH static void BMagic_HypnotizeChildInit(void) {
     PartyMember* battler;
     u32          slot;
@@ -73,7 +70,6 @@ MATCH static void BMagic_HypnotizeChildInit(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-/* func_801EEF48 */
 MATCH static void BMagic_HypnotizeChildFly(void) {
     s32 vec[4];
 
@@ -88,7 +84,6 @@ MATCH static void BMagic_HypnotizeChildFly(void) {
     }
 }
 
-/* func_801EF020 */
 MATCH static void BMagic_HypnotizeChildChime(void) {
     u8 ticks;
 
@@ -103,7 +98,6 @@ MATCH static void BMagic_HypnotizeChildChime(void) {
 
 #include "overlays/bmagic/shared/Effect_AdvanceOnTick.h"
 
-/* func_801EF0E0 */
 MATCH static void BMagic_HypnotizeChildHold(void) {
     u8 timer;
 
@@ -114,7 +108,6 @@ MATCH static void BMagic_HypnotizeChildHold(void) {
     }
 }
 
-/* func_801EF130 */
 MATCH static void BMagic_HypnotizeChildEnd(void) {
     u8 timer_next;
 
@@ -175,7 +168,6 @@ MATCH static void func_801EF180(void) {
 }
 
 /* Draws a fan of projected LINE_F2 rays, one per count up to the effect counter 0x09. */
-/* func_801EF2D4 */
 MATCH static void BMagic_HypnotizeDrawRays(void) {
     LINE_F2* prim;
     long     p;
@@ -236,7 +228,6 @@ MATCH static void func_801EF5C0(void) {
 }
 
 /* Draws two semi-transparent diamonds as projected POLY_G4 quads. */
-/* func_801EF6C0 */
 MATCH static void BMagic_HypnotizeDrawQuads(void) {
     POLY_G4* prim;
     long     p;

@@ -2,7 +2,6 @@
 
 #include "overlays/area/shared/Area_DrawHUDValue.h"
 
-/* func_801F4178 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_SpawnFlock.h"
@@ -11,7 +10,6 @@
 
 #include "overlays/area/shared/Actor_Fly.h"
 
-/* func_801F45CC */
 MATCH static void Area_RunMode2(void) {
     SYS_DISPATCH_BYTE(D_801F5408, SELF(Actor)->header.mode);
 }

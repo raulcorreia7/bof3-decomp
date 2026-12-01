@@ -6,17 +6,14 @@ MATCH static s32 Area_StartScrollRoute0(void) {
     Area_ScrollStartRoute(0);
 }
 
-/* func_801F2C24 */
 MATCH static void Area_StartScrollRoute1(void) {
     Area_ScrollStartRoute(1);
 }
 
-/* func_801F2C44 */
 MATCH static void Area_StartScrollRoute2(void) {
     Area_ScrollStartRoute(2);
 }
 
-/* func_801F2C64 */
 MATCH static s32 Area_StartScrollRoute3(void) {
     Area_ScrollStartRoute(3);
 }
@@ -62,7 +59,6 @@ MATCH static void func_801F2C84(void) {
     Area_CellSetCode(39, 25, 0);
 }
 
-/* func_801F2EFC */
 /* Stops the music sequence. */
 MATCH static void Area_StopSequence(void) {
     SND_SeqStop(0, 0);

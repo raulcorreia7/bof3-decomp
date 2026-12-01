@@ -2,14 +2,12 @@
 #include "shop_00.h"
 #include "menu/inventory.h"
 
-/* func_801DC6FC */
 #include "overlays/menu/shared/Menu_DrawInventoryWindow.h"
 
 #include "overlays/menu/shared/Menu_DrawAbilityList.h"
 
 #include "overlays/menu/shared/Menu_DrawPanelFrame.h"
 
-/* func_801DD578 */
 #include "overlays/menu/shared/Menu_DrawEquipChoiceWindow.h"
 
 #include "overlays/menu/shared/SAVE_DrawSlot.h"

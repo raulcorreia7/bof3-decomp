@@ -21,30 +21,24 @@ MATCH s32 func_801F2C04(void) {
     SYS_SetFlag(g_SceneFlags, bit);
 }
 
-/* func_801F2C68 */
 MATCH static void Area_DoNothing(void) {
 }
 
-/* func_801F2C70 */
 MATCH static void Area_DoNothing_801F2C70(void) {
 }
 
-/* func_801F2C78 */
 MATCH static void Area_AnswerSetChoiceResult(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0x2B, 0x2C);
 }
 
-/* func_801F2CB8 */
 MATCH static void func_801F2CB8(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0x2B, 0x2C);
 }
 
-/* func_801F2CF8 */
 MATCH static void Area_AnswerSetChoiceResult_801F2CF8(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0xA, 2);
 }
 
-/* func_801F2D38 */
 MATCH static void Area_AnswerSetChoiceResult_801F2D38(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0xA, 2);
 }

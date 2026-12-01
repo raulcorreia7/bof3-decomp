@@ -1,12 +1,10 @@
 /* area175: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area175_13.h"
 
-/* func_801F2C18 */
 MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F45EC, SELF(Actor)->header.mode);
 }
 
-/* func_801F2C5C */
 MATCH void Area_FairyVillageDolphinInitSpins(void) {
     u8* spin;
     s32 i;
@@ -24,7 +22,6 @@ MATCH void Area_FairyVillageDolphinInitSpins(void) {
 
 #include "overlays/area/shared/Area_UpdateSpin.h"
 
-/* func_801F2E0C */
 MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }

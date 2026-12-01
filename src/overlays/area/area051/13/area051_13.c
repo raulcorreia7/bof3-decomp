@@ -22,7 +22,6 @@ MATCH void func_801F2C7C(void) {
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, y) - 0x40;
 }
 
-/* func_801F2CD8 */
 MATCH static void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(1, 0x14);
 }

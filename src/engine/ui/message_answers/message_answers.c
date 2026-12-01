@@ -1,6 +1,5 @@
 #include "engine/slus/slus.h"
 
-/* func_80152370 */
 /* Stores the answer message of choice slot 0 (row 0) and latches the mode flag for choice 0 or 1. */
 MATCH void UI_MessageAnswerSet0(void) {
     g_UIMessageRequest = g_AnswerMessages[g_UIMessageWindow.selection_index];
@@ -16,25 +15,21 @@ MATCH void UI_MessageAnswerSet0(void) {
     }
 }
 
-/* func_801523D0 */
 /* Stores the answer message of choice slot 1 (row 2). */
 MATCH void UI_MessageAnswerSet1(void) {
     SLUS_SELECT_ANSWER_MESSAGE(2, 0x1E, 0x28);
 }
 
-/* func_80152420 */
 /* Stores the answer message of choice slot 2 (row 4). */
 MATCH void UI_MessageAnswerSet2(void) {
     SLUS_SELECT_ANSWER_MESSAGE(4, 0x1E, 0x32);
 }
 
-/* func_80152470 */
 /* Stores the answer message of choice slot 3 (row 6). */
 MATCH void UI_MessageAnswerSet3(void) {
     SLUS_SELECT_ANSWER_MESSAGE(6, 0x3C, 0x46);
 }
 
-/* func_801524C0 */
 /* Stores the answer message of choice slot 4 (row 8). */
 MATCH void UI_MessageAnswerSet4(void) {
     SLUS_SELECT_ANSWER_MESSAGE(8, 0x1E, 0x32);

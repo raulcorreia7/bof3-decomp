@@ -4,7 +4,6 @@
 
 #include "overlays/bmagic/shared/Effect_RunSlots.h"
 
-/* func_801EED18 */
 MATCH static void BMagic_MeteorStrikeInit(void) {
     u16* dest;
     u16* src;
@@ -52,11 +51,8 @@ MATCH static void BMagic_MeteorStrikeInit(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EF004 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF048 */
 MATCH void BMagic_MeteorStrikeUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeStepHandlers, SELF(PartyMember)->header.step);
@@ -71,7 +67,6 @@ MATCH void BMagic_MeteorStrikeUpdate(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EF10C */
 MATCH void BMagic_MeteorStrikeStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
@@ -111,7 +106,6 @@ MATCH void BMagic_MeteorStrikeStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF310 */
 MATCH void BMagic_MeteorStrikeFall(void) {
     PartyMember* member;
     PartyMember* owner;
@@ -166,14 +160,12 @@ MATCH void BMagic_MeteorStrikeFall(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF540 */
 MATCH void Effect_SwingCameraAngle(void) {
     BMAGIC_SWING_CAMERA(60);
 }
 
 #include "overlays/bmagic/shared/Effect_StartTint.h"
 
-/* func_801EF698 */
 MATCH void BMagic_MeteorStrikeEnd(void) {
     u8 timer_next;
 

@@ -7,7 +7,6 @@ static void Area_ContestRunPhase(void);
 static void Area_ContestDrawCounters(void);
 static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mode);
 
-/* func_801F2CA0 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 MATCH s32 func_801F2CE4(void) {
@@ -109,22 +108,18 @@ MATCH static void func_801F317C(void) {
     Scene_SetupParty(0);
 }
 
-/* func_801F319C */
 MATCH static void Area_StartEvent30(void) {
     Scene_StartEvent(0x1E, 0);
 }
 
-/* func_801F31D0 */
 MATCH static void Area_MarkActorSlot(void) {
     D_801F58D1 = g_CurrentActor - g_Actors;
 }
 
-/* func_801F321C */
 MATCH static void Area_MarkActorSlot_801F321C(void) {
     D_801F58D0 = g_CurrentActor - g_Actors;
 }
 
-/* func_801F3268 */
 MATCH static void Area_ShowSlotEffects(void) {
     g_SpawnedActors[D_801F58CE[0]].header.mode = 2;
     g_SpawnedActors[D_801F58CE[1]].header.mode = 2;
@@ -137,7 +132,6 @@ MATCH static void func_801F32C8(void) {
     D_80146B81 = 4;
 }
 
-/* func_801F32FC */
 MATCH static void Area_SpawnFiveActors(void) {
     Actor* actor;
     Actor* saved;
@@ -162,7 +156,6 @@ MATCH static void Area_SpawnFiveActors(void) {
     g_CurrentActor = saved;
 }
 
-/* func_801F33D0 */
 #include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH static void func_801F3414(void) {
@@ -199,7 +192,6 @@ MATCH static void func_801F3530(void) {
     }
 }
 
-/* func_801F35F4 */
 MATCH static void Area_RunSubStep_801F35F4(void) {
     SYS_DISPATCH_BYTE(D_801F5818, SELF(Actor)->work[1]);
 }
@@ -228,7 +220,6 @@ MATCH static void func_801F36DC(void) {
     }
 }
 
-/* func_801F3740 */
 MATCH static void Area_AnswerForemanStartTest(void) {
     s8 sel;
 
@@ -242,7 +233,6 @@ MATCH static void Area_AnswerForemanStartTest(void) {
     }
 }
 
-/* func_801F3790 */
 MATCH static void Area_AnswerForemanReady(void) {
     s8 sel;
 
@@ -259,7 +249,6 @@ MATCH static void Area_AnswerForemanReady(void) {
 
 /* The area's scene event: the cutscene steps that arm the window effect and the
  * music, hand the script request to the two actors and give the field back. */
-/* func_801F37EC */
 MATCH void Area_PressesEvent(void) {
     switch (g_SceneEventStep) {
         case 0:
@@ -449,7 +438,6 @@ MATCH void Area_PressesEvent(void) {
     }
 }
 
-/* func_801F3F68 */
 MATCH static s32 Area_TestStepTrigger(s32 entry_x, s32 entry_y) {
     if (!SYS_TestFlag(&D_80144ED8, 2) && entry_x <= TO_COORD(27) && FIX_INT(entry_y) >= 56 && FIX_INT(entry_y) <= 59) {
         Game_SetScriptActive();
@@ -459,13 +447,11 @@ MATCH static s32 Area_TestStepTrigger(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-/* func_801F3FF4 */
 MATCH static void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 0xC;
 }
 
-/* func_801F4034 */
 MATCH static void Area_ContestReset(void) {
     D_801F58C0 = 0;
     D_801F58C6 = 0;
@@ -477,17 +463,14 @@ MATCH static void Area_ContestReset(void) {
     D_801F58CA = 0x5DC;
 }
 
-/* func_801F4080 */
 MATCH static void Area_ContestRunPhase(void) {
     D_801F5820[D_801F58C0]();
     Area_ContestDrawCounters();
 }
 
-/* func_801F40C4 */
 MATCH static void Area_DoNothing(void) {
 }
 
-/* func_801F40CC */
 MATCH static void Area_DealPhase(void) {
     u8* state;
     u8  index;
@@ -533,7 +516,6 @@ MATCH static void Area_DealPhase(void) {
     D_801F58C0 = result;
 }
 
-/* func_801F42F0 */
 MATCH static void Area_ContestPhasePlay(void) {
     u16* timer;
 
@@ -568,14 +550,12 @@ MATCH static void Area_ContestPhasePlay(void) {
     }
 }
 
-/* func_801F443C */
 MATCH static void Area_ContestPhaseMissed(void) {
     SYS_SetFlag((u8*)&D_80144ED8, 1U);
     g_SceneEventState.step = 0x1E;
 }
 
 /* Clears event flag 0x41 and, in scenario 10, starts the area's party transition. */
-/* func_801F4470 */
 MATCH static void Area_ContestPhaseReached(void) {
     u8* actor_id;
 
@@ -598,7 +578,6 @@ MATCH static void Area_ContestPhaseReached(void) {
 }
 
 /* On a hit in the D_801F58A0 timing row: plays the sound, lowers the opponent gauge by 4 or 5 and steps its two actors. */
-/* func_801F45A8 */
 MATCH static void Area_ContestPartnerPress(void) {
     Actor* actor;
 
@@ -613,7 +592,6 @@ MATCH static void Area_ContestPartnerPress(void) {
     }
 }
 
-/* func_801F46D4 */
 MATCH static void Area_ContestPlayerPress(void) {
     u16* timer;
     u8*  counter;
@@ -648,7 +626,6 @@ MATCH static void func_801F47BC(void) {
 }
 
 /* Draws the two counter panels, D_801F58CA and D_801F58CC as two-digit pairs, blinking while bit 2 of D_801F58C6 is set and skipped while bit 0 is. */
-/* func_801F4874 */
 MATCH static void Area_ContestDrawCounters(void) {
     u8  shown;
     u8  blink;
@@ -689,7 +666,6 @@ MATCH static void Area_ContestDrawCounters(void) {
 #include "overlays/area/shared/UI_WindowDrawPanel.h"
 #include "common.h"
 
-/* func_801F4FCC */
 MATCH static void Area_DoNothing_801F4FCC(void) {
 }
 

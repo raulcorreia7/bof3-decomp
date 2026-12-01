@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC04 */
 extern StepHandlers5 g_BMagicIdentifyStepHandlers;
 
 /* D_801F0B8C is the twelve-glyph bar four bytes into D_801F0B88, the one-glyph bar. */
@@ -20,10 +19,8 @@ extern u8 D_801F0B8C[];
 /* D_801F0B98: the texture origin (u, v) of the 12x12 glyph of each of the six resistance elements. */
 extern Vec2U16 g_BMagicIdentifyResistanceCells[6];
 
-/* D_801F0BBC */
 extern Callback g_BMagicIdentifyDimStepHandlers[];
 
-/* D_801F0BCC */
 extern Callback g_BMagicIdentifySquareStepHandlers[];
 
 /* Advance the effect mode when the effect battler's parameter is `param_value`. */

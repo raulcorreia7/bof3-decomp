@@ -7,10 +7,8 @@
 
 extern StepHandlers6 D_801EEC04;
 
-/* D_801EEC1C */
 extern StepHandlers3 g_BMagicBerserkRingStepHandlers;
 
-/* D_801EEC28 */
 extern StepHandlers4 g_BMagicBerserkGlowStepHandlers;
 
 void BMagic_BerserkRingGrow(void);

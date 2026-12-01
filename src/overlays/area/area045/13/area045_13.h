@@ -13,12 +13,10 @@
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey    D_801F4D7C[10];
 /* The spawn step handler table indexed by the record's step byte. */
-/* D_801F5338 */
 extern Callback       g_AreaCellCodeStepHandlers[];
 extern u8             D_801F534C[];
 extern u8             D_801F5354[];
 extern WorldMapMarker D_801F53CC[6];
-/* D_801F53E4 */
 extern u8             g_AreaModeHandlers[];
 
 /* The steppers that reload the cell after every store select the volatile
@@ -29,9 +27,7 @@ extern u8             g_AreaModeHandlers[];
 /* The value of area update step in the shared Area_Update body. */
 
 /* The signed spawn focus offsets, one (x, y) pair per spawn row. */
-/* D_801F53F0 */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
-/* D_801F5400 */
 extern u8 D_801F5408[];
 #define AREA_HUD_MASK_TABLE D_801F53CC
 

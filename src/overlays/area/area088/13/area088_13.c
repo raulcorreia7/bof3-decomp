@@ -1,10 +1,8 @@
 /* area088: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area088_13.h"
 
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
-/* func_801F2C48 */
 MATCH void Area_TrailStart(void) {
     s32 i;
 
@@ -22,7 +20,6 @@ MATCH void Area_TrailStart(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801F2CE4 */
 MATCH s32 Area_TrailRise(void) {
     u8  tick;
     s32 x;
@@ -42,7 +39,6 @@ MATCH s32 Area_TrailRise(void) {
     }
 }
 
-/* func_801F2D80 */
 MATCH static void Area_TrailHold(void) {
     u8 remaining;
 
@@ -55,7 +51,6 @@ MATCH static void Area_TrailHold(void) {
     }
 }
 
-/* func_801F2E04 */
 MATCH static void Area_TrailFade(void) {
     Trail_Update(AREA_TRAIL);
     Trail_Draw(AREA_TRAIL);
@@ -65,27 +60,22 @@ MATCH static void Area_TrailFade(void) {
     }
 }
 
-/* func_801F2E88 */
 MATCH static void Area_AdvanceMode(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801F2EA8 */
 MATCH static void Area_AdvanceMode_801F2EA8(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801F2EC8 */
 MATCH static void Area_AdvanceMode_801F2EC8(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801F2EE8 */
 MATCH static void Area_AdvanceMode_801F2EE8(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801F2F08 */
 MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
@@ -96,12 +86,10 @@ MATCH static void Area_ClearActor(void) {
 
 #include "shared/MATH_AverageAngle.h"
 
-/* func_801F3600 */
 #include "shared/GFX_DrawFan.h"
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.h"
 
-/* func_801F3798 */
 MATCH void Fishing_ShowLocation(void) {
     s8*            state;
     s16*           pos;
@@ -237,7 +225,6 @@ MATCH void func_801F3C50(void) {
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F3F80 */
 MATCH static void Area_RunMode_801F3F80(void) {
     SYS_DISPATCH_BYTE(D_801F61B4, SELF(Actor)->header.mode);
 }
@@ -246,14 +233,12 @@ MATCH static void Area_RunMode_801F3F80(void) {
 
 /* Area_RunStepAndSubStep_801F4004 */
 /* Area_RunStepAndSubStep_801F4004 */
-/* func_801F4004 */
 MATCH void Area_RunStepAndSubStep_801F4004(void) {
     Area_RunStep();
     Area_RunSubStepByWork0();
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F402C */
 #include "overlays/area/shared/Area_RunStep.h"
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
@@ -265,7 +250,6 @@ MATCH void Area_RunStepAndSubStep_801F4004(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F41F0 */
 #include "overlays/area/shared/Area_RunSubStepByWork0.h"
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"

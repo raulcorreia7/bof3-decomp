@@ -31,41 +31,23 @@ extern u8 g_NameEntryPage;
 #define COMMU02_EVENT3_STEP2_SUB6_COUNT 3
 #define COMMU02_EVENT3_STEP2_SUB7_COUNT 5
 
-/* D_801DABCC */
 extern Callback g_Commu02Event0StepHandlers[COMMU02_EVENT0_STEP_COUNT];
-/* D_801DABD8 */
 extern Callback g_Commu02Event0Step0StepHandlers[COMMU02_EVENT0_STEP0_COUNT];
-/* D_801DABE0 */
 extern Callback g_Commu02Event0Step1StepHandlers[COMMU02_EVENT0_STEP1_COUNT];
-/* D_801DAC14 */
 extern Callback g_Commu02Event0Step1Sub2StepHandlers[COMMU02_EVENT0_STEP1_SUB2_COUNT];
-/* D_801DAC20 */
 extern Callback g_Commu02Event0Step1Sub3StepHandlers[COMMU02_EVENT0_STEP1_SUB3_COUNT];
-/* D_801DACB8 */
 extern Callback g_Commu02Event1StepHandlers[COMMU02_EVENT1_STEP_COUNT];
-/* D_801DACC4 */
 extern Callback g_Commu02Event1Step0StepHandlers[COMMU02_EVENT1_STEP0_COUNT];
-/* D_801DACD4 */
 extern Callback g_Commu02Event1Step1StepHandlers[COMMU02_EVENT1_STEP1_COUNT];
-/* D_801DACF8 */
 extern Callback g_Commu02Event1Step1Sub0StepHandlers[COMMU02_EVENT1_STEP1_SUB0_COUNT];
-/* D_801DAD68 */
 extern Callback g_Commu02Event2StepHandlers[COMMU02_EVENT2_STEP_COUNT];
-/* D_801DAD74 */
 extern Callback g_Commu02Event2Step0StepHandlers[COMMU02_EVENT2_STEP0_COUNT];
-/* D_801DAD7C */
 extern Callback g_Commu02Event2Step1StepHandlers[COMMU02_EVENT2_STEP1_COUNT];
-/* D_801DADEC */
 extern Callback g_Commu02Event3StepHandlers[COMMU02_EVENT3_STEP_COUNT];
-/* D_801DAE00 */
 extern Callback g_Commu02Event3Step1StepHandlers[COMMU02_EVENT3_STEP1_COUNT];
-/* D_801DAE24 */
 extern Callback g_Commu02Event3Step1Sub6StepHandlers[COMMU02_EVENT3_STEP1_SUB6_COUNT];
-/* D_801DAE30 */
 extern Callback g_Commu02Event3Step1Sub7StepHandlers[COMMU02_EVENT3_STEP1_SUB7_COUNT];
-/* D_801DAE44 */
 extern Callback g_Commu02Event3Step2StepHandlers[COMMU02_EVENT3_STEP2_COUNT];
-/* D_801DAE68 */
 extern Callback g_Commu02Event3Step2Sub6StepHandlers[COMMU02_EVENT3_STEP2_SUB6_COUNT];
 extern u8       g_MenuPortraitAtlas[];
 /* g_CasinoPayoutSet */
@@ -100,7 +82,6 @@ extern u8       D_801DADD8[4][2];
  * rows the round shows. 0xFF in the second row means the round shows one digit. */
 extern u8       D_801DADE0[4][3];
 
-/* D_801DAE74 */
 extern Callback  g_Commu02Event3Step2Sub7StepHandlers[COMMU02_EVENT3_STEP2_SUB7_COUNT];
 extern u8        D_801DAE88[][6];
 extern const u8* D_801DB038[];
@@ -159,34 +140,22 @@ extern u8             D_801F294F;
 u8 Party_FindJoinedCharacter(u8);
 
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
-/* func_801D2E60 */
 void FairyCasino_DrawCellUnderline(s16 x, s16 y);
-/* func_801D3184 */
 void FairyCasino_DrawZennyWindow(s32 x, s32 y);
 
-/* func_801D32A0 */
 void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode);
 /* Fairy_RollWordIndex */
-/* func_801D7EA0 */
 u8   Fairy_FindActiveJob(u8);
-/* func_801DA114 */
 s8   Fairy_UpdateNameEntry();
-/* func_801DA8E8 */
 void Fairy_ApplyFairyName(void);
 /* The area text bank indexes of the tables the fairy name halves come from. */
 #define FAIRY_NAME_FIRST_HALF_INDEX  496
 #define FAIRY_NAME_SECOND_HALF_INDEX 560
-/* func_801D90D8 */
 void Fairy_DrawMemberWindow(s32 x, s32 y, s32 character, s32 frame_mode);
-/* func_801D9348 */
 void Fairy_DrawCursorFrame(u16 x, u16 y, s32 color, s32 frame_mode);
-/* func_801D94D0 */
 void Fairy_DrawNameGrid(s32 page, s32 left, s32 top, s32 cursor_col, s32 cursor_row);
-/* func_801D97C8 */
 void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y);
-/* func_801D9B80 */
 void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height);
-/* func_801DA7A4 */
 void Fairy_ApplyMemberName(void);
 
 s32  Fairy_CountJoinedMembers(void);

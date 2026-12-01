@@ -4,7 +4,6 @@
 #include "overlays/area/shared/UI_MessageClear.h"
 #include "overlays/area/shared/UI_MessageClearRequest.h"
 
-/* func_801F2C88 */
 MATCH static void Area_SetScriptActorSlot(void) {
     g_ScriptVars[3] = g_CurrentActor - g_Actors;
 }

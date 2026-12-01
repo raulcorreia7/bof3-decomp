@@ -13,9 +13,7 @@ extern u8           D_80146867;
 extern volatile s32 D_80147B28;
 extern s8           D_8014865F;
 
-/* D_801FD178 */
 extern Callback D_801FD190[];
-/* D_801FD1EC */
 
 extern union {
     u8  bytes[4];

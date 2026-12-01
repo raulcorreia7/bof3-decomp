@@ -9,7 +9,6 @@ static void func_801EFD88(void);
 static void BMagic_DisembowelSlashStart(void);
 static void func_801EFD10(void);
 
-/* func_801EECC0 */
 MATCH static void BMagic_DisembowelStart(void) {
     u32 index;
     s32 i;
@@ -48,7 +47,6 @@ MATCH static void BMagic_DisembowelStart(void) {
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 
-/* func_801EF0F8 */
 MATCH static void BMagic_DisembowelDarken(void) {
     PartyMember* work;
     u32          slot;
@@ -90,7 +88,6 @@ MATCH static void func_801EF234(void) {
     }
 }
 
-/* func_801EF2A8 */
 MATCH static void BMagic_DisembowelEnd(void) {
     if (SELF(PartyMember)->param.tick == 0xFF) {
         func_800AFC54();
@@ -104,11 +101,8 @@ MATCH static void BMagic_DisembowelEnd(void) {
 
 #include "shared/Effect_PlayOnce.h"
 
-/* func_801EF398 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF3DC */
 MATCH void BMagic_DisembowelLeadRun(void) {
     StepHandlers8 handlers = g_BMagicDisembowelLeadStepHandlers;
 
@@ -118,7 +112,6 @@ MATCH void BMagic_DisembowelLeadRun(void) {
     }
 }
 
-/* func_801EF498 */
 MATCH void BMagic_DisembowelLeadStart(void) {
     PartyMember* work;
     s32          z;
@@ -134,7 +127,6 @@ MATCH void BMagic_DisembowelLeadStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* func_801EF518 */
 MATCH void BMagic_DisembowelLeadApproach(void) {
     PartyMember** selected;
 
@@ -158,7 +150,6 @@ MATCH void func_801EF5A4(void) {
     }
 }
 
-/* func_801EF608 */
 MATCH void BMagic_DisembowelLeadWaitSlashes(void) {
     if ((BATTLE_ACTIVE_WORK->param.tick == 0) && (Script_AnimStepOnce() & BYTE_MASK)) {
         SELF(PartyMember)->arg.count = 0x10;
@@ -199,7 +190,6 @@ MATCH void func_801EF720(void) {
     }
 }
 
-/* func_801EF7D0 */
 MATCH void BMagic_DisembowelLeadBrighten(void) {
     SELF(PartyMember)->unk_5D += 0x10;
     SELF(PartyMember)->unk_5E += 0x10;
@@ -210,12 +200,10 @@ MATCH void BMagic_DisembowelLeadBrighten(void) {
     }
 }
 
-/* func_801EF874 */
 MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
-/* func_801EF894 */
 MATCH void BMagic_DisembowelShadowRun(void) {
     StepHandlers3 handlers;
 
@@ -226,7 +214,6 @@ MATCH void BMagic_DisembowelShadowRun(void) {
     }
 }
 
-/* func_801EF928 */
 MATCH void BMagic_DisembowelShadowStart(void) {
     PartyMember* work;
     PartyMember* source;
@@ -249,7 +236,6 @@ MATCH void BMagic_DisembowelShadowStart(void) {
     }
 }
 
-/* func_801EFA70 */
 MATCH void BMagic_DisembowelShadowApproach(void) {
     PartyMember** selected;
 
@@ -260,19 +246,16 @@ MATCH void BMagic_DisembowelShadowApproach(void) {
     }
 }
 
-/* func_801EFAD4 */
 MATCH void Effect_End_801EFAD4(void) {
     Effect_Reset();
 }
 
 #include "overlays/bmagic/shared/BMagic_RunEffectStep.h"
 
-/* func_801EFAF4 */
 MATCH static void BMagic_DisembowelSlashRun(void) {
     BMAGIC_RUN_EFFECT_STEP(BMagic_DisembowelSlashStart, func_801EFD10);
 }
 
-/* func_801EFBA0 */
 MATCH static void BMagic_DisembowelSlashStart(void) {
     PartyMember* actor;
     PartyMember* work;

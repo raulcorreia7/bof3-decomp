@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801B55C0 */
 MATCH bool Party_CanSwitchLeader(void) {
     s32 count;
     u16 limit;

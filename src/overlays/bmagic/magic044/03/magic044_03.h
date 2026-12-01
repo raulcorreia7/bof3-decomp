@@ -8,14 +8,10 @@
 /* BMagic_EvilEyeSparkDraw */
 /* g_BMagicEvilEyeBeamStepHandlers */
 /* g_BMagicEvilEyeBeamStepHandlers */
-/* D_801F0A1C */
 extern Callback         g_BMagicEvilEyeBeamStepHandlers[];
 /* g_BMagicEvilEyeSparkStepHandlers */
-/* D_801F0A2C */
 extern Callback         g_BMagicEvilEyeSparkStepHandlers[];
-/* D_801F0A38 */
 extern BMagicTrailPoint BMagic_Trail[][BMAGIC_TRAIL_LENGTH];
-/* func_801F0390 */
 
 void BMagic_EvilEyeBeamAim(void);
 void BMagic_EvilEyeBeamTrail(void);

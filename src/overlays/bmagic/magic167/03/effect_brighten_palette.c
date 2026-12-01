@@ -6,7 +6,6 @@
 #include "overlays/bmagic/shared/Effect_Pause.h"
 
 /* Darkens the palette fade row the effect timer indexes and, when its red reaches zero, releases the selected battler's fades and advances the mode. */
-/* func_801EF080 */
 MATCH void BMagic_LastResortFadeDown(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
@@ -22,11 +21,8 @@ MATCH void BMagic_LastResortFadeDown(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* func_801EF2D8 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF31C */
 MATCH static void BMagic_LastResortRingRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicLastResortRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
@@ -44,7 +40,6 @@ MATCH static void BMagic_LastResortRingRun(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-/* func_801EF4B0 */
 MATCH static void BMagic_LastResortRingDrawDisc(void) {
     POLY_G3* poly;
     s32      tpage;
@@ -79,7 +74,6 @@ MATCH static void BMagic_LastResortRingDrawDisc(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801EF708 */
 MATCH static void BMagic_LastResortRingDrawBand(void) {
     POLY_G4* poly;
     s32      tpage;
@@ -121,7 +115,6 @@ MATCH static void BMagic_LastResortRingDrawBand(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801EF9B8 */
 MATCH static void BMagic_LastResortBeamRun(void) {
     SYS_DISPATCH_BYTE(D_801F08C4, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -135,7 +128,6 @@ MATCH static void BMagic_LastResortBeamRun(void) {
     }
 }
 
-/* func_801EFA70 */
 MATCH static void BMagic_LastResortBeamWait(void) {
     u8 timer;
 
@@ -147,7 +139,6 @@ MATCH static void BMagic_LastResortBeamWait(void) {
     }
 }
 
-/* func_801EFACC */
 MATCH static void BMagic_LastResortBeamRise(void) {
     u8 timer;
 
@@ -162,7 +153,6 @@ MATCH static void BMagic_LastResortBeamRise(void) {
     }
 }
 
-/* func_801EFB5C */
 MATCH static void BMagic_LastResortBeamShrink(void) {
     SELF(PartyMember)->param.tick += 2;
     SELF(PartyMember)->arg.count += 1;
@@ -186,7 +176,6 @@ MATCH static void func_801EFBE4(void) {
 }
 
 /* BMagic_LastResortBeamDrawColumn */
-/* func_801EFC44 */
 MATCH static void BMagic_LastResortBeamDrawColumn(void) {
     POLY_G4* poly;
     long     depth;
@@ -341,7 +330,6 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
     }
 }
 
-/* func_801F05C8 */
 MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
     TILE_1*      prim;
     PartyMember* work;

@@ -1,7 +1,6 @@
 /* The shatter shards, the dust puffs and the effect actors drawn with them. */
 #include "engine/game/00/game_00.h"
 
-/* func_8019D648 */
 /* Builds the 24 shards of a broken model from its quads. */
 MATCH void Actor_ShatterBuildShards(void) {
     s32 args[3];
@@ -58,7 +57,6 @@ MATCH void Actor_ShatterBuildShards(void) {
     } while ((row & BYTE_MASK) < 24u);
 }
 
-/* func_8019D800 */
 /* Moves the 24 shards and writes their vertices. */
 MATCH void Actor_ShatterSpinShards(void) {
     s16*          src;
@@ -97,7 +95,6 @@ MATCH void Actor_ShatterSpinShards(void) {
     }
 }
 
-/* func_8019D8C0 */
 /* Writes one shard's four corners rotated by a random tumble at its centre. */
 MATCH void Actor_ShatterWriteShard(ShatterShard* quad, s16* out) {
     MATRIX rot;
@@ -130,7 +127,6 @@ MATCH void Actor_ShatterWriteShard(ShatterShard* quad, s16* out) {
     PopMatrix();
 }
 
-/* func_8019D9C0 */
 /* Starts the eight dust puffs at the actor with random velocities. */
 MATCH void Actor_ShatterStartDust(void) {
     Actor* work;
@@ -162,7 +158,6 @@ loop:
     }
 }
 
-/* func_8019DAA0 */
 /* Draws one dust puff as a semi-transparent screen quad. */
 MATCH s32 Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness) {
     DVECTOR   screen;
@@ -194,7 +189,6 @@ MATCH s32 Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness) {
     }
 }
 
-/* func_8019DC6C */
 /* Moves and draws the eight dust puffs, growing them first and then fading them. */
 MATCH void Actor_ShatterRunDust(void) {
     u8           scratch[32];

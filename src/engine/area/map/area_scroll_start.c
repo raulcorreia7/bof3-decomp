@@ -1,7 +1,6 @@
 /* The facing offset and the scroll start of a route. */
 #include "engine/game/00/game_00.h"
 
-/* func_801C5DFC */
 MATCH void Area_SetFacingOffsetX(u8 route_index) {
     s16 step;
     s32 scale;
@@ -30,7 +29,6 @@ MATCH void Area_SetFacingOffsetX(u8 route_index) {
     g_AreaCameraHeightDelta = 0;
 }
 
-/* func_801C601C */
 MATCH void Area_ScrollStartRoute(s8 route_index) {
     s32 first;
     s16 dist;

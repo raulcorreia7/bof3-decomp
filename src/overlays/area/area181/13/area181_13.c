@@ -61,7 +61,6 @@
 
 #include "overlays/area/shared/Area_FairyVillageDisarmReturn.h"
 
-/* func_801F3328 */
 #include "overlays/area/shared/Area_QueueSelectEffect.h"
 
 #include "overlays/area/shared/Area_PinActorToScrollX.h"

@@ -32,7 +32,6 @@ MATCH s32 Party_MemberJoin(s32 char_id) {
     return 1;
 }
 
-/* func_801C1ABC */
 /* Takes a character out of both party orders, closes the gap in the member records and drops the formation it no longer fits. */
 MATCH void Party_MemberRemove(s32 character_id) {
     s32 slot;

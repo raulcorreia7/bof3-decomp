@@ -4,10 +4,8 @@
 static void Area_PillarDraw(s32 steps);
 static void Area_LeaningPillarDraw(s32 steps);
 
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunStep.h"
 
-/* func_801F2C48 */
 MATCH void Area_PillarStart(void) {
     Actor* work;
 
@@ -19,12 +17,10 @@ MATCH void Area_PillarStart(void) {
     SELF(Actor)->header.step++;
 }
 
-/* func_801F2D04 */
 MATCH void Area_TickTaskTimer(void) {
     AREA_TICK_TASK_TIMER();
 }
 
-/* func_801F2D84 */
 MATCH void Area_PillarRise(void) {
     Area_PillarDraw(SELF(Actor)->timer);
     SELF(Actor)->timer += 1;
@@ -35,7 +31,6 @@ MATCH void Area_PillarRise(void) {
     }
 }
 
-/* func_801F2E28 */
 MATCH void Area_PillarHold(void) {
     Area_PillarDraw(7);
     SELF(Actor)->timer += 1;
@@ -46,7 +41,6 @@ MATCH void Area_PillarHold(void) {
     }
 }
 
-/* func_801F2EC0 */
 MATCH void Area_PillarSink(void) {
     Area_PillarDraw(SELF(Actor)->timer >> 2);
     SELF(Actor)->timer -= 1;
@@ -57,7 +51,6 @@ MATCH void Area_PillarSink(void) {
 }
 
 /* Draws eight stacked, widening quads over the task's cell, swaying with the frame count. */
-/* func_801F2F44 */
 MATCH static void Area_PillarDraw(s32 steps) {
     POLY_FT4* prim;
     /* FAKE: retail keeps the scratchpad vector base in s7; a plain pointer or direct members move every saved register. */
@@ -126,7 +119,6 @@ MATCH s32 func_801F3194(void) {
     return 1;
 }
 
-/* func_801F3264 */
 MATCH static void Area_RunStep_801F3264(void) {
     SYS_DISPATCH_BYTE(D_801F3948, SELF(Actor)->header.step);
 }
@@ -162,7 +154,6 @@ MATCH void func_801F32A8(void) {
     state->header.step++;
 }
 
-/* func_801F3388 */
 MATCH void Area_TickTaskTimer_801F3388(void) {
     AREA_TICK_TASK_TIMER();
 }
@@ -171,14 +162,12 @@ MATCH void Area_TickTaskTimer_801F3388(void) {
 
 /* Area_DrawTimedStep */
 /* Area_DrawTimedStep */
-/* func_801F3408 */
 MATCH void Area_DrawTimedStep(void) {
     AREA_TIMED_DRAW_STEP(Area_LeaningPillarDraw);
 }
 
 /* Points the game at the party member each of the two cells behind the actor
  * holds, applies that member's status change, then advances the step timer. */
-/* func_801F3490 */
 MATCH void Area_LeaningPillarHurt(void) {
     Actor*       work;
     PartyMember* member;
@@ -218,7 +207,6 @@ MATCH void Area_LeaningPillarHurt(void) {
     }
 }
 
-/* func_801F3630 */
 MATCH void Area_LeaningPillarSink(void) {
     Area_LeaningPillarDraw(SELF(Actor)->timer >> 2);
     SELF(Actor)->timer -= 1;
@@ -230,7 +218,6 @@ MATCH void Area_LeaningPillarSink(void) {
 
 /* Draws eight stacked quads over the task's cell, each row raised by the task's
  * velocity and swaying with the frame count. */
-/* func_801F36B4 */
 MATCH static void Area_LeaningPillarDraw(s32 steps) {
     POLY_FT4* prim;
     /* FAKE: retail keeps the scratchpad vector base in s7; a plain pointer or direct members move every saved register. */

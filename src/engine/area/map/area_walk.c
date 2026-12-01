@@ -2,7 +2,6 @@
 #include "engine/game/00/game_00.h"
 
 /* The retail code never reads $a0-$a2; the slus caller's arguments are leftover register values kept in its prototype. */
-/* func_801C24D0 */
 MATCH void Area_RunWalk(void) {
     Area_SetWalkVelocity();
     if ((SELF(Actor)->work[2] == 0) && !((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE))) {
@@ -10,7 +9,6 @@ MATCH void Area_RunWalk(void) {
     }
 }
 
-/* func_801C2538 */
 MATCH void Area_SetWalkVelocity(void) {
     u8  rate;
     u32 step;
@@ -43,7 +41,6 @@ MATCH void Area_SetWalkVelocity(void) {
     SELF(Actor)->vel.z = (result - COORD_INT(SELF(Actor)->pos.z)) / SELF(Actor)->timer;
 }
 
-/* func_801C2710 */
 MATCH void Area_ScrollUpdateWalk(void) {
     Actor* work;
     Actor* state;

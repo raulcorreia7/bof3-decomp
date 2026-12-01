@@ -1,7 +1,6 @@
 /* magic053: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic053_03.h"
 
-/* func_801EEC10 */
 MATCH void BMagic_LavaburstTask(void) {
     StepHandlers3 handlers = g_BMagicLavaburstStepHandlers;
     PartyMember*  saved_task;
@@ -13,7 +12,6 @@ MATCH void BMagic_LavaburstTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(D_801F0578, BMagic_DispatchEffectModeAt6);
 }
 
-/* func_801EED18 */
 MATCH void BMagic_LavaburstStart(void) {
     PartyMember* owner;
     s32          i;
@@ -63,11 +61,8 @@ MATCH void BMagic_LavaburstStart(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EF064 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF0A8 */
 MATCH void BMagic_LavaburstChildRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicLavaburstChildHandlers, SELF(PartyMember)->header.step);
@@ -86,7 +81,6 @@ MATCH void BMagic_LavaburstChildRun(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EF174 */
 MATCH void BMagic_LavaburstChildLaunch(void) {
     PartyMember* work;
     PartyMember* sprite;
@@ -139,7 +133,6 @@ MATCH void BMagic_LavaburstChildLaunch(void) {
     }
 }
 
-/* func_801EF420 */
 MATCH void BMagic_LavaburstChildRise(void) {
     PartyMember* member;
     PartyMember* owner;
@@ -179,7 +172,6 @@ MATCH void BMagic_LavaburstChildRise(void) {
     }
 }
 
-/* func_801EF5C0 */
 MATCH void BMagic_LavaburstChildQuake(void) {
     s16* state;
     u16  angle;
@@ -202,7 +194,6 @@ MATCH void BMagic_LavaburstChildQuake(void) {
     }
 }
 
-/* func_801EF674 */
 MATCH void BMagic_LavaburstChildSettle(void) {
     u8 timer;
 
@@ -215,7 +206,6 @@ MATCH void BMagic_LavaburstChildSettle(void) {
     }
 }
 
-/* func_801EF6D8 */
 MATCH void BMagic_LavaburstChildEnd(void) {
     PartyMember* work;
 

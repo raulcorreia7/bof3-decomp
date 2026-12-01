@@ -1,14 +1,12 @@
 /* The camera pan and zoom: run, start, step and end. */
 #include "engine/game/00/game_00.h"
 
-/* func_8019AC34 */
 /* Runs the pan mode of the current type 0x31 actor, then asks for two camera refreshes. */
 MATCH void Camera_PanZoomRun(void) {
     g_CameraZoomPanModeHandlers[SELF(Actor)->header.mode]();
     g_AreaCameraRefreshCount = 2;
 }
 
-/* func_8019AC84 */
 /* Starts the angle pan and sets the per-frame step of the camera z offset toward the actor's target. */
 MATCH void Camera_PanZoomStart(void) {
     Actor* work;
@@ -18,7 +16,6 @@ MATCH void Camera_PanZoomStart(void) {
     work->vel.y = ((work->vel.x - g_AreaCameraOffsetZ) << 0x10) / work->timer;
 }
 
-/* func_8019ACF4 */
 /* Steps the angle pan and moves the camera z offset toward the target, stopping at it. */
 MATCH void Camera_PanZoomStep(void) {
     Actor* work;
@@ -40,7 +37,6 @@ MATCH void Camera_PanZoomStep(void) {
     }
 }
 
-/* func_8019AD70 */
 /* Sets the camera z offset to the target and ends the angle pan. */
 MATCH void Camera_PanZoomEnd(void) {
     Actor* work;

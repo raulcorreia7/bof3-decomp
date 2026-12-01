@@ -1,21 +1,18 @@
 /* The party ladder transit: up and down. */
 #include "engine/game/00/game_00.h"
 
-/* func_801B78B4 */
 /* Runs the ladder transit for the actor's climb direction. */
 MATCH void Party_LadderTransitRun(void) {
     g_Game.current->u.field.mode.unsigned_value = 3;
     g_PartyLadderTransits[SELF(Actor)->work[0]]();
 }
 
-/* func_801B790C */
 /* Runs the up-ladder sub-step the actor's unk_04 selects. */
 MATCH void Party_LadderUpRun(void) {
     Callback handler = g_PartyLadderUpStepHandlers[SELF(Actor)->work[1]];
     handler();
 }
 
-/* func_801B7950 */
 /* Grabs the ladder and starts the climb. */
 MATCH void Party_LadderUpGrab(void) {
     Actor* actor;
@@ -25,7 +22,6 @@ MATCH void Party_LadderUpGrab(void) {
     actor->work[1]++;
 }
 
-/* func_801B7988 */
 /* Climbs the actor up out of the area and requests the area change. */
 MATCH void Party_LadderUpLeave(void) {
     u16 next;
@@ -38,7 +34,6 @@ MATCH void Party_LadderUpLeave(void) {
     Script_AnimStepLoop();
 }
 
-/* func_801B79F8 */
 /* Places the actor below the ground at the ladder foot, ready to climb up. */
 MATCH void Party_LadderUpEnter(void) {
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) - 0x200;
@@ -62,7 +57,6 @@ MATCH void Party_LadderUpEnter(void) {
     }
 }
 
-/* func_801B7B54 */
 /* Raises the actor up the ladder to the dismount height. */
 MATCH void Party_LadderUpClimb(void) {
     u16 next;
@@ -78,14 +72,12 @@ MATCH void Party_LadderUpClimb(void) {
     }
 }
 
-/* func_801B7C10 */
 MATCH void Party_LadderUpDismount(void) {
     if (Area_ClimbDismountRise() & BYTE_MASK) {
         SELF(Actor)->work[1]++;
     }
 }
 
-/* func_801B7C58 */
 /* Begins stepping off the ladder. */
 MATCH void Party_LadderUpExitBegin(void) {
     if (Area_ClimbDismountExitBegin() & BYTE_MASK) {
@@ -93,7 +85,6 @@ MATCH void Party_LadderUpExitBegin(void) {
     }
 }
 
-/* func_801B7CA0 */
 /* Steps off the ladder, then clears the entry flag. */
 MATCH void Party_LadderUpExit(void) {
     if ((Area_ClimbDismountExit() & BYTE_MASK) && (SELF(Actor)->work[2] == 0)) {
@@ -101,13 +92,11 @@ MATCH void Party_LadderUpExit(void) {
     }
 }
 
-/* func_801B7D00 */
 /* Runs the down-ladder sub-step the actor's unk_04 selects. */
 MATCH void Party_LadderDownRun(void) {
     g_PartyLadderDownStepHandlers[SELF(Actor)->work[1]]();
 }
 
-/* func_801B7D44 */
 /* Starts the approach to the ladder top and marks the area entry active. */
 MATCH void Party_LadderDownApproachBegin(void) {
     Area_ClimbMountApproachBegin();
@@ -115,7 +104,6 @@ MATCH void Party_LadderDownApproachBegin(void) {
     SELF(Actor)->work[1] = 1;
 }
 
-/* func_801B7D84 */
 /* Walks the actor to the ladder top. */
 MATCH void Party_LadderDownApproach(void) {
     if (Area_ClimbMountApproach() & BYTE_MASK) {
@@ -123,28 +111,24 @@ MATCH void Party_LadderDownApproach(void) {
     }
 }
 
-/* func_801B7DC0 */
 MATCH void Party_LadderDownTurn(void) {
     if (Area_ClimbMountTurn() & BYTE_MASK) {
         SELF(Actor)->work[1] = 3;
     }
 }
 
-/* func_801B7DFC */
 MATCH void Party_LadderDownTurnWait(void) {
     if (Area_ClimbMountTurnWait() & BYTE_MASK) {
         SELF(Actor)->work[1] = 4;
     }
 }
 
-/* func_801B7E38 */
 MATCH void Party_LadderDownLower(void) {
     if (Area_ClimbMountLower() & BYTE_MASK) {
         SELF(Actor)->work[1] = 5;
     }
 }
 
-/* func_801B7E74 */
 /* Climbs the actor down out of the area and requests the area change. */
 MATCH void Party_LadderDownLeave(void) {
     u16 next;
@@ -157,7 +141,6 @@ MATCH void Party_LadderDownLeave(void) {
     Script_AnimStepLoop();
 }
 
-/* func_801B7EF0 */
 /* Places the actor above the ground at the ladder top, ready to climb down. */
 MATCH void Party_LadderDownEnter(void) {
     s32 script_id;
@@ -181,7 +164,6 @@ MATCH void Party_LadderDownEnter(void) {
     }
 }
 
-/* func_801B7FE0 */
 /* Lowers the actor down the ladder to the ground. */
 MATCH void Party_LadderDownDescend(void) {
     Actor* work;
@@ -203,7 +185,6 @@ MATCH void Party_LadderDownDescend(void) {
     Script_AnimStepLoop();
 }
 
-/* func_801B80B4 */
 /* Steps the dismount frames, then returns the actor to mode 1. */
 MATCH void Party_LadderDownDismount(void) {
     s32 next_step;
@@ -236,7 +217,6 @@ MATCH void Party_LadderDownDismount(void) {
     }
 }
 
-/* func_801B81EC */
 /* Waits for the fade-in to end, then advances the ladder sub-step. */
 MATCH void Party_LadderWaitFadeIn(void) {
     if (Area_StepFadeIn(8) & BYTE_MASK) {

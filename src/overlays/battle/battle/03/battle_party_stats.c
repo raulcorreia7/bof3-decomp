@@ -3,7 +3,6 @@
 
 static u8 Battle_IsExpRecipient(u8 battler_index);
 
-/* func_801DD59C */
 MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
     u32 i;
     u32 index;
@@ -28,7 +27,6 @@ MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
 /* refreshes one local record's activation and reports whether its
  * `0x400` flag is clear.
  */
-/* func_801DD704 */
 MATCH static u8 Battle_IsExpRecipient(u8 battler_index) {
     u32 flags;
 
@@ -39,7 +37,6 @@ MATCH static u8 Battle_IsExpRecipient(u8 battler_index) {
     return 0u;
 }
 
-/* func_801DD760 */
 MATCH static u8* Battle_GetBattlerRecord(u8 battler_index) {
     if (BATTLER_IS_PLAYER(battler_index)) {
         return (u8*)&g_Game.members[battler_index];
@@ -48,7 +45,6 @@ MATCH static u8* Battle_GetBattlerRecord(u8 battler_index) {
     return g_BattleEnemies + ((battler_index * 36u - battler_index) * 8u);
 }
 
-/* func_801DD7AC */
 MATCH u8 Battle_GetCharacterSlot(s32 selector) {
     u8 slot = g_CharSlot[selector & BYTE_MASK];
 
@@ -58,7 +54,6 @@ MATCH u8 Battle_GetCharacterSlot(s32 selector) {
     return slot;
 }
 
-/* func_801DD7D8 */
 MATCH s32 Battle_WrapTargetIndex(s32 max_index, s32 min_index, s32 index) {
     int low_below_current;
 
@@ -72,7 +67,6 @@ MATCH s32 Battle_WrapTargetIndex(s32 max_index, s32 min_index, s32 index) {
     return index;
 }
 
-/* func_801DD800 */
 MATCH void Battle_UpdateBlink(void) {
     u8* blink;
 
@@ -113,7 +107,6 @@ MATCH void Battle_PlayEffectSE(u32 effect_index) {
  * the PartyMember array) and the ability template records (stride 0xA4).
  * g_Game.members comes from battle_03.h; the rest are field bases. */
 
-/* func_801DD8AC */
 MATCH void Battle_SaveMemberStats(u32 battler_index) {
     u32 off;
     s32 character_offset;
@@ -140,7 +133,6 @@ MATCH void Battle_SaveMemberStats(u32 battler_index) {
 /* Enemy action values, one u16 per 0x118-byte enemy row. */
 /* Enemy base halfwords, one u16 per 0x118-byte enemy row. */
 
-/* func_801DD978 */
 MATCH void Battle_PickTopLevelEnemy(void) {
     u8  max;
     u8  slot;

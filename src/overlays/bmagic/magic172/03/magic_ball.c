@@ -10,14 +10,12 @@ static void BMagic_MagicBallDrawWaveInner(void);
 static void BMagic_MagicBallDrawWaveOuter(void);
 static void BMagic_MagicBallDrawTrail(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_MagicBallUpdate(void) {
     Callback handlers[2] = {BMagic_MagicBallInit, Effect_MarkDamagedOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
-/* func_801EEC5C */
 MATCH static void BMagic_MagicBallInit(void) {
     PartyMember* work;
     PartyMember* target;
@@ -53,11 +51,8 @@ MATCH static void BMagic_MagicBallInit(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEE38 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEE7C */
 MATCH static void BMagic_MagicBallCoreUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicMagicBallCoreStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
@@ -109,7 +104,6 @@ MATCH static void BMagic_MagicBallCoreUpdate(void) {
     }
 }
 
-/* func_801EF158 */
 MATCH static void BMagic_MagicBallCorePlace(void) {
     PartyMember* actor;
     PartyMember* member;
@@ -128,7 +122,6 @@ MATCH static void BMagic_MagicBallCorePlace(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF210 */
 MATCH static void BMagic_MagicBallCoreFly(void) {
     VECTOR       pos;
     PartyMember* actor;
@@ -160,7 +153,6 @@ MATCH static void BMagic_MagicBallCoreFly(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF3A4 */
 MATCH static void BMagic_MagicBallCoreBurst(void) {
     u8 counter;
     u8 timer;
@@ -177,7 +169,6 @@ MATCH static void BMagic_MagicBallCoreBurst(void) {
     }
 }
 
-/* func_801EF430 */
 MATCH static void BMagic_MagicBallCoreFade(void) {
     u8 timer_next;
 
@@ -193,7 +184,6 @@ MATCH static void BMagic_MagicBallCoreFade(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-/* func_801EF518 */
 MATCH static void BMagic_MagicBallTrailUpdate(void) {
     g_BMagicMagicBallTrailStepHandlers[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags & SELF(PartyMember)->header.step) {
@@ -202,7 +192,6 @@ MATCH static void BMagic_MagicBallTrailUpdate(void) {
     }
 }
 
-/* func_801EF590 */
 MATCH static void BMagic_MagicBallTrailPlace(void) {
     PartyMember* actor;
     PartyMember* member;
@@ -221,7 +210,6 @@ MATCH static void BMagic_MagicBallTrailPlace(void) {
     }
 }
 
-/* func_801EF650 */
 MATCH static void BMagic_MagicBallTrailFly(void) {
     PartyMember* actor;
     VECTOR       pos;
@@ -241,7 +229,6 @@ MATCH static void BMagic_MagicBallTrailFly(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerNegative.h"
 
-/* func_801EF7CC */
 MATCH static void BMagic_MagicBallDrawDisc(void) {
     POLY_G3* prim;
     u16      x;
@@ -274,7 +261,6 @@ MATCH static void BMagic_MagicBallDrawDisc(void) {
     }
 }
 
-/* func_801EFA2C */
 MATCH static void BMagic_MagicBallDrawRing(void) {
     POLY_G4* prim;
     u16      x;
@@ -312,7 +298,6 @@ MATCH static void BMagic_MagicBallDrawRing(void) {
     }
 }
 
-/* func_801EFD04 */
 MATCH static void BMagic_MagicBallDrawWaveInner(void) {
     POLY_G4* prim;
     u16      x;
@@ -350,7 +335,6 @@ MATCH static void BMagic_MagicBallDrawWaveInner(void) {
     }
 }
 
-/* func_801EFFE8 */
 MATCH static void BMagic_MagicBallDrawWaveOuter(void) {
     POLY_G4* prim;
     u16      x;
@@ -388,7 +372,6 @@ MATCH static void BMagic_MagicBallDrawWaveOuter(void) {
     }
 }
 
-/* func_801F02C8 */
 MATCH static void BMagic_MagicBallDrawBoltWide(s32 angle, s32 spread) {
     LINE_G2* prim;
     u16      x;
@@ -400,7 +383,6 @@ MATCH static void BMagic_MagicBallDrawBoltWide(s32 angle, s32 spread) {
     MAGIC172_DRAW_JAGGED_LINE(angle, spread, 0x7F, 12, 16);
 }
 
-/* func_801F05E8 */
 MATCH static void BMagic_MagicBallDrawBoltNarrow(s32 angle, s32 spread) {
     LINE_G2* prim;
     u16      x;
@@ -412,7 +394,6 @@ MATCH static void BMagic_MagicBallDrawBoltNarrow(s32 angle, s32 spread) {
     MAGIC172_DRAW_JAGGED_LINE(angle, spread, 0x3F, 8, 12);
 }
 
-/* func_801F0908 */
 MATCH static void BMagic_MagicBallDrawTrail(void) {
     POLY_G3* prim;
     u16      x;

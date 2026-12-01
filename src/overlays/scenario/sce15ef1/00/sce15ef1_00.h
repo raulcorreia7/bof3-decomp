@@ -12,17 +12,12 @@
 #define AREA_SPIN_SCALE_BASE 3
 #define AREA_SPIN_FADE       0x40
 
-/* D_801D3954 */
 extern Callback g_Scenario15DissolveModes[];
-/* D_801D396C */
 extern Callback g_Scenario15RingModes[];
-/* D_801D397C */
 extern Callback g_Scenario15ReformModes[];
 
 /* One of the sixteen effect slots at D_801D39A8. */
 #define EFFECT_SLOT_COUNT 16
-
-/* D_801D3918 */
 
 extern AreaSpawnSlot D_801D39A8[EFFECT_SLOT_COUNT];
 
@@ -38,17 +33,13 @@ extern TrailDot* D_801D40B4;
 
 extern SpinEffect g_WorldSpins[];
 
-/* func_801D147C */
 void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);
-/* func_801D1678 */
 void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity);
 
 void Scene_Scenario15OrbSpawnSpark(void);
-/* func_801D1A60 */
 s32  Scene_Scenario15OrbDrawSparks(void);
 void Scene_Scenario15OrbDrawShards(void);
 void Scene_Scenario15OrbClearSparks(void);
-/* func_801D2138 */
 void Scene_SwapWords(s32* first, s32* second);
 
 void Scene_ClearActor(void);

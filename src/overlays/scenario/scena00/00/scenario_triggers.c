@@ -335,7 +335,6 @@ MATCH void Scene_DispatchActor(Actor* entity) {
     handler(entity, g_SceneFlags);
 }
 
-/* func_801FC810 */
 MATCH static void Scene_ModeIdle_801FC810(void) {
 }
 

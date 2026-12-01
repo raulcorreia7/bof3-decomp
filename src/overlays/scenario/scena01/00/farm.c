@@ -3,7 +3,6 @@
 #include "area/map.h"
 #include "menu/panel.h"
 
-/* func_801FC488 */
 MATCH static void Scene_FarmPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -62,7 +61,6 @@ MATCH static void Scene_FarmPart1Run(void) {
     }
 }
 
-/* func_801FC6B4 */
 MATCH static void Scene_FarmPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -117,7 +115,6 @@ MATCH static void Scene_FarmPart2Run(void) {
 #include "shared/Area_DrawDimQuad.h"
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801FC890 */
 MATCH static void Scene_ModeIdle_801FC890(void) {
 }
 
@@ -125,7 +122,6 @@ MATCH static void Scene_ModeIdle_801FC890(void) {
 #include "shared/Area_DrawDimQuad.h"
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801FC898 */
 MATCH static void Scene_FarmPart4Run(void) {
     switch (g_ScenarioState.step) {
         case 0: {
@@ -246,7 +242,6 @@ MATCH static void Scene_FarmPart4Run(void) {
 #include "shared/Area_DrawDimQuad.h"
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801FCC24 */
 MATCH static void Scene_FarmPart5Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -269,11 +264,9 @@ MATCH static void Scene_FarmPart5Run(void) {
     }
 }
 
-/* func_801FCCF4 */
 MATCH static void Scene_ModeIdle_801FCCF4(void) {
 }
 
-/* func_801FCCFC */
 MATCH static void Scene_FarmPart7Run(void) {
     u8* state;
 
@@ -295,7 +288,6 @@ MATCH static void Scene_FarmPart7Run(void) {
     }
 }
 
-/* func_801FCD9C */
 MATCH static void Scene_FarmPart8Run(void) {
     u8* state;
 
@@ -315,7 +307,6 @@ MATCH static void Scene_FarmPart8Run(void) {
     }
 }
 
-/* func_801FCE30 */
 MATCH static void Scene_FarmPart9Run(void) {
     u8* state;
 

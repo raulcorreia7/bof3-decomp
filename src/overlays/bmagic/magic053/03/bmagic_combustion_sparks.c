@@ -44,7 +44,6 @@ MATCH void func_801F0018(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* func_801F01C0 */
 MATCH void BMagic_LavaburstRecordDraw(void) {
     POLY_FT4* prim;
     long      depth;
@@ -72,10 +71,6 @@ MATCH void BMagic_LavaburstRecordDraw(void) {
     GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_FT4));
 }
 
-/* func_801F0494 */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801F04F8 */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"

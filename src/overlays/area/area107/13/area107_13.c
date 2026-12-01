@@ -3,10 +3,8 @@
 
 /* area107's code in link order: one translation unit for the whole .text run. */
 
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
-/* func_801F2C48 */
 MATCH static void Area_WaitForBattle(void) {
     Actor* state;
 
@@ -16,7 +14,6 @@ MATCH static void Area_WaitForBattle(void) {
     }
 }
 
-/* func_801F2C74 */
 MATCH static void Area_CheckBattleCount(void) {
     if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
         if (g_BattleCount % 5 != 0) {
@@ -28,7 +25,6 @@ MATCH static void Area_CheckBattleCount(void) {
     }
 }
 
-/* func_801F2CF0 */
 MATCH void Area_WaitInputToggleTide(void) {
     if (g_PadStates[0].held != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
@@ -56,7 +52,6 @@ MATCH static void func_801F2D4C(void) {
     }
 }
 
-/* func_801F2DFC */
 MATCH static void Area_EndMessage(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         Game_ClearScriptActive();

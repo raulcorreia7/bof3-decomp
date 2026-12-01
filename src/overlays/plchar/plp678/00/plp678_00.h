@@ -15,11 +15,9 @@
 /* The tail callback table's entry count in this image. */
 #define PLCHAR_STEP_TABLE_COUNT      30
 
-/* func_801CEC28 */
 s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y);
 s32 func_801CF1A4(void);
 
-/* func_801CF348 */
 void PlChar_CheckFacingClearance(void);
 
 void PlChar_AdvancePaletteScript(void);

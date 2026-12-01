@@ -7,31 +7,24 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
-/* func_800C1820 */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
-/* func_800C1864 */
 MATCH static void Boss_InitEnemyScript(void) {
     Boss_StartEnemyScript(D_800C1D78, Boss_EnemyScriptMode, D_800C1D90);
 }
 
-/* func_800C18BC */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
-/* func_800C18F4 */
 MATCH void Boss_DoNothing(void) {
 }
 
 /* Boss_DoNothing_800C18FC */
-/* func_800C18FC */
 MATCH void Boss_DoNothing_800C18FC(void) {
 }
 
-/* func_800C1904 */
 MATCH void Boss_DoNothing_800C1904(void) {
 }
 
-/* func_800C190C */
 #include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
 MATCH void func_800C1950(void) {
@@ -44,10 +37,8 @@ MATCH void func_800C1950(void) {
     Script_AnimStepLoop();
 }
 
-/* func_800C19B4 */
 #include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
-/* func_800C19EC */
 MATCH void Boss_DoNothing_800C19EC(void) {
 }
 
@@ -55,7 +46,6 @@ MATCH void func_800C19F4(void) {
     FIELD(u16, D_80146390, 0x4) = 0;
 }
 
-/* func_800C1A04 */
 MATCH void Boss_DoNothing_800C1A04(void) {
 }
 

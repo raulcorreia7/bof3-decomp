@@ -1,7 +1,6 @@
 /* The facing choice of an actor: flee, chase and leader distance, and the attach run. */
 #include "engine/game/00/game_00.h"
 
-/* func_801A2C94 */
 /* Picks the free facing farthest from the leader while the leader is inside the actor's box, else a random one. */
 MATCH u8 Actor_PickFleeFacing(Actor* actor) {
     s32    dx;
@@ -46,7 +45,6 @@ block_11:
     return Actor_FindFreeFacing(entity) & BYTE_MASK;
 }
 
-/* func_801A2DB4 */
 /* Picks the free facing nearest to the leader while the leader is inside the actor's box, else a random one. */
 MATCH u8 Actor_PickChaseFacing(Actor* entity) {
     s32    dx;
@@ -89,7 +87,6 @@ block_11:
     return Actor_FindFreeFacing(entity) & BYTE_MASK;
 }
 
-/* func_801A2ED4 */
 /* Returns the free facing of the odd or even four that is nearest to, or with the flag farthest from, the leader. */
 MATCH u8 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
     u32 target_x;
@@ -207,7 +204,6 @@ MATCH void func_801A3080(Actor* actor, u8 facing) {
     SELF(Actor)->angle.z                                                                    = g_ActorFacingAngles[(u8)facing];
 }
 
-/* func_801A3410 */
 /* Mode 7: copies the position of another actor plus an offset row, then runs the route. */
 MATCH void Actor_RunAttach(void* work_index) {
     Actor* actor;

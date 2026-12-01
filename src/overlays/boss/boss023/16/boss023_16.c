@@ -28,18 +28,14 @@ MATCH static void func_800C1848(void) {
     Script_AnimStepLoop();
 }
 
-/* func_800C1934 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
-/* func_800C196C */
 MATCH static void Boss_DoNothing(void) {
 }
 
-/* func_800C1974 */
 MATCH static void Boss_DoNothing_800C1974(void) {
 }
 
-/* func_800C197C */
 MATCH static void Boss_DoNothing_800C197C(void) {
 }
 

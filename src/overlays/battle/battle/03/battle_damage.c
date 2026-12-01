@@ -8,7 +8,6 @@ static u32 Battle_RollHitOnEnemy(s16 damage, u8 attacker, u8 target);
 static u32 Battle_CalcPartyDefense(void);
 static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_value);
 
-/* func_801DBB78 */
 MATCH u32 Battle_ApplyDamage(u8 attacker_slot, u8 target_slot) {
     s32 damage;
 
@@ -81,7 +80,6 @@ MATCH u32 Battle_ApplyDamage(u8 attacker_slot, u8 target_slot) {
  * then the weapon-vs-enemy-type doubling, status reactions, the random spread and the
  * +/-9999 clamp.
  */
-/* func_801DC044 */
 MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
     DamageSpread spread;
     s16          damage;
@@ -205,7 +203,6 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
 /* conditionally zeroes one local status bit after a random gate,
  * otherwise passing through the signed damage value unchanged.
  */
-/* func_801DC73C */
 MATCH static u32 Battle_RollHitOnParty(s16 damage, u32 battler_index, u32 target_index) {
     u16 flags;
     s32 threshold;
@@ -257,7 +254,6 @@ clear:
 /* lets the damage through, or blocks it and clears bit 0x10 of the target's flags,
  * by the attacker's status 0x8 roll, the target's 0x4 roll and the battler's accuracy roll.
  */
-/* func_801DC894 */
 MATCH static u32 Battle_RollHitOnEnemy(s16 damage, u8 attacker, u8 target) {
     u8 threshold;
 
@@ -337,7 +333,6 @@ MATCH static u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip
     return (s16)(Battle_ScaleDamage(attacker_slot, target_slot, damage));
 }
 
-/* func_801DCCB0 */
 MATCH static u32 Battle_CalcPartyDefense(void) {
     u32 total;
     u32 i;
@@ -361,7 +356,6 @@ MATCH static u32 Battle_CalcPartyDefense(void) {
  * work array (stride 0x140) and at record offset 0xB4 of the enemy work array
  * (stride 0x118). */
 
-/* func_801DCD50 */
 MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_value) {
     s32  value;
     s32  damage;
@@ -399,7 +393,6 @@ MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_val
     return ((damage << 8) >> 16);
 }
 
-/* func_801DCEF8 */
 MATCH void Battle_SetPoisonDamage(u32 battler_index) {
     s32 damage;
 
@@ -417,7 +410,6 @@ MATCH void Battle_SetPoisonDamage(u32 battler_index) {
     }
 }
 
-/* func_801DCFD0 */
 MATCH static void Battle_CopyMembersToCharacters(void) {
     Cpy16* src;
     Cpy16* dest;
@@ -450,7 +442,6 @@ MATCH static void Battle_CopyMembersToCharacters(void) {
 /* Byte-displacement views over the active-count byte, the local-work array
  * (stride 0x140) and the ability template records (stride 0xA4). */
 
-/* func_801DD08C */
 MATCH void Battle_CopyCharactersToMembers(void) {
     u8 index;
 

@@ -8,9 +8,7 @@
 
 /* The scratchpad work area is a PartyMember record in this image. */
 
-/* D_800C1C10 */
 extern u8       g_BossEnemyScript[];
-/* D_800C1C1C */
 extern u16      g_BossEnemyActions[];
 extern Callback g_BossAmmoniteEnemyScriptModeHandlers[];
 extern Callback g_BossAmmoniteStepHandlers[];

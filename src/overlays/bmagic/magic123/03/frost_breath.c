@@ -7,7 +7,6 @@ static void BMagic_FrostBreathMoteDrawHex(void);
 static void BMagic_FrostBreathMoteDrawRing(void);
 static void BMagic_FrostBreathMoteDrawBurst(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_FrostBreathTask(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
@@ -24,7 +23,6 @@ MATCH static void BMagic_FrostBreathTask(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-/* func_801EEDAC */
 MATCH static void BMagic_FrostBreathStart(void) {
     PartyMember* owner;
     u32          i;
@@ -84,16 +82,12 @@ MATCH static void BMagic_FrostBreathStart(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EF0C4 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF108 */
 MATCH void func_801EF108(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 2), 2, g_Self);
 }
 
-/* func_801EF14C */
 MATCH static void BMagic_FrostBreathMoteLaunch(void) {
     u8 timer;
 
@@ -116,7 +110,6 @@ MATCH static void BMagic_FrostBreathMoteLaunch(void) {
     }
 }
 
-/* func_801EF28C */
 MATCH static void BMagic_FrostBreathMoteFly(void) {
     s16* angle;
 
@@ -164,13 +157,11 @@ MATCH static void func_801EF4AC(void) {
     BMagic_FrostBreathMoteDrawBurst();
 }
 
-/* func_801EF550 */
 MATCH static void Effect_ClearEffect(void) {
     BATTLE_ACTIVE_WORK->param.tick--;
     Actor_Clear();
 }
 
-/* func_801EF584 */
 MATCH static void BMagic_FrostBreathMoteDrawHex(void) {
     POLY_G3* prim;
     s32      i;
@@ -198,7 +189,6 @@ MATCH static void BMagic_FrostBreathMoteDrawHex(void) {
 }
 
 /* Draws the six-quad ring arc around the effect position, blue at the inner rim and fading outward. */
-/* func_801EF750 */
 MATCH static void BMagic_FrostBreathMoteDrawRing(void) {
     POLY_G4* prim;
     s32      i;
@@ -231,7 +221,6 @@ MATCH static void BMagic_FrostBreathMoteDrawRing(void) {
 }
 
 /* Draws the eight-spark fan around the task screen position, turned by the step timer. */
-/* func_801EF9E0 */
 MATCH static void BMagic_FrostBreathMoteDrawBurst(void) {
     POLY_G3* prim;
     s16*     params;
@@ -281,11 +270,7 @@ draw:
     }
 }
 
-/* func_801EFCA0 */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801EFD04 */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
 

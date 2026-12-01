@@ -1,7 +1,6 @@
 /* The setup branch skip and the if chain run. */
 #include "engine/game/00/game_00.h"
 
-/* func_801A4518 */
 /* Runs the branch of the first holding test of a 0xF4 chain. */
 MATCH u8* Area_RunSetupIfChain(u8* script) {
     ScriptOpCallback* handler;

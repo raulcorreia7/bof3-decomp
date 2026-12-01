@@ -13,7 +13,6 @@ MATCH static void func_801F72D4(void) {
     D_80146872 = 1;
 }
 
-/* func_801F7300 */
 MATCH static void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE) {
         if (!SYS_TestFlag(g_SceneFlags, 3)) {
@@ -175,9 +174,7 @@ MATCH static void Scene_ModeEnterArea(void) {
     g_ScenarioState.mode_02 = 2;
 }
 
-/* func_801F7A00 */
 #include "overlays/scenario/shared/Scene_ModeRun.h"
 
-/* func_801F7A3C */
 MATCH void Scene_ModeIdle(void) {
 }

@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
 /* Builds the projection matrix from the work object. */
-/* func_8015B410 */
 MATCH void Actor_BuildTransformMatrix(MATRIX* matrix) {
     SVECTOR vertex;
     SVECTOR rotation;

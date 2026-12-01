@@ -1,19 +1,16 @@
 /* The white and black fade dispatch and start. */
 #include "engine/game/00/game_00.h"
 
-/* func_801A3594 */
 MATCH void Game_FadeDispatchWhite(void) {
     g_GameFadeWhiteStepHandlers[SELF(Actor)->work[1]]();
 }
 
-/* func_801A35D8 */
 MATCH void Game_FadeStartWhite(void) {
     g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(u8), COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX, 1);
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     SELF(Actor)->work[1] = 1;
 }
 
-/* func_801A3648 */
 MATCH void Game_FadeWhiteUpdate(void) {
     u8 index;
 
@@ -38,18 +35,15 @@ MATCH void Game_FadeWhiteUpdate(void) {
     }
 }
 
-/* func_801A37D4 */
 MATCH void Game_FadeDispatchBlack(void) {
     g_GameFadeBlackStepHandlers[SELF(Actor)->work[1]]();
 }
 
-/* func_801A3818 */
 MATCH void Game_FadeStartBlack(void) {
     g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(u8), 0, 0, 0, 1);
     SELF(Actor)->work[1]      = 1;
 }
 
-/* func_801A386C */
 MATCH void Game_FadeBlackUpdate(void) {
     u8 index;
 
@@ -71,7 +65,6 @@ MATCH void Game_FadeBlackUpdate(void) {
     }
 }
 
-/* func_801A3A08 */
 MATCH void Game_RunAreaAction(void) {
     Actor* actor;
     u16    mode;

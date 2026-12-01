@@ -16,14 +16,10 @@
 #define BMAGIC_RING_BAND_RADIUS       0x40
 #define BMAGIC_RING_BAND_SHRINK_LIMIT 0x10
 
-/* D_801EEC04 */
 extern StepHandlers3 g_BMagicRingModeHandlers;
-/* D_801EFC64 */
 extern Callback      g_BMagicRingBandModeHandlers[];
 
-/* func_801EF7B0 */
 void BMagic_RingDrawDisc(void);
-/* func_801EF9E4 */
 void BMagic_RingDrawShade(void);
 
 #endif

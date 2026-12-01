@@ -1,7 +1,6 @@
 /* The camp title screen: the random icons, the card scan, the backdrop and the save slot clear. */
 #include "start_08.h"
 
-/* func_801E715C */
 MATCH static u8 Menu_RollSum(s32 range_low, s32 range_high, s32 draw_count) {
     s32 range;
     s32 sum;
@@ -46,7 +45,6 @@ MATCH void func_801E7210(u32 panel_index) {
     dest[4] = 0;
 }
 
-/* func_801E7348 */
 MATCH s32 Menu_ScanSaveCards(void) {
     u8   buffer[2];
     u8   count;
@@ -100,7 +98,6 @@ MATCH s32 Menu_ScanSaveCards(void) {
 /* Icon geometry: five u16 fields per icon, a 10-byte stride. */
 #define START08_ICON_STRIDE 10u
 
-/* func_801E7514 */
 MATCH static void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette) {
     SPRT* sprite;
     u32   geom;
@@ -118,7 +115,6 @@ MATCH static void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette) {
 
 void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette); /* extern */
 
-/* func_801E7608 */
 MATCH void Menu_DrawBackdrop(void) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 704, 256));
     Menu_DrawIconSprite(0x1A, 0x18, 0, 2);
@@ -145,7 +141,6 @@ MATCH void func_801E7720(s16 tile_x, s8 tile_type) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-/* func_801E77F0 */
 MATCH void Menu_ClearSaveSlots(void) {
     SaveSlotRow* slot;
     u8*          first;

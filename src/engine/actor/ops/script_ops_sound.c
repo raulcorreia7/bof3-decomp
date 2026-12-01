@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801A96E4 */
 /* Runs one sound opcode. */
 MATCH void Script_OpsRunSound(ScriptState* state, ScriptStream base) {
     switch (*(base + state->cursor)) {

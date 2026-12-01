@@ -7,12 +7,10 @@ static void Menu_SwapBytes_801DAC08(u8* first, u8* second);
 static u8   Menu_SwapPartyMembers(void);
 static void func_801DB510(void);
 
-/* func_801D970C */
 MATCH void Menu_RunPartyScreen(void) {
     SYS_DISPATCH_BYTE(g_MenuPartyStepHandlers, g_MenuStep.sub_step);
 }
 
-/* func_801D9748 */
 MATCH void Menu_OpenPartyScreen(void) {
     MenuPanelTask* record;
     u8             i;
@@ -51,7 +49,6 @@ MATCH void Menu_OpenPartyScreen(void) {
     g_MenuStep.sub_step += 1;
 }
 
-/* func_801D98BC */
 MATCH void Menu_ChoosePartyCommand(void) {
     u16* pad;
     s32  prev;
@@ -108,12 +105,10 @@ MATCH void Menu_ChoosePartyCommand(void) {
     }
 }
 
-/* func_801D9AF0 */
 MATCH void Menu_RunFormation(void) {
     SYS_DISPATCH_BYTE(g_MenuFormationStepHandlers, g_MenuStep.state);
 }
 
-/* func_801D9B2C */
 MATCH void Menu_FormationOpen(void) {
     u8* timer;
     u8  i;
@@ -282,7 +277,6 @@ MATCH void Menu_UpdateFormation(void) {
     g_PartyFormation = (u8)g_FormationColumn + (u8)g_FormationRow * 2 - 1;
 }
 
-/* func_801DA27C */
 MATCH void Menu_FormationClose(void) {
     u8* timer;
     u8  i;
@@ -301,7 +295,6 @@ MATCH void Menu_FormationClose(void) {
     }
 }
 
-/* func_801DA320 */
 MATCH void Menu_RunPartyChange(void) {
     SYS_DISPATCH_BYTE(g_MenuPartyChangeHandlers, g_MenuStep.state);
 }
@@ -337,7 +330,6 @@ MATCH void func_801DA35C(void) {
     }
 }
 
-/* func_801DA474 */
 MATCH void Menu_UpdatePartyChange(void) {
     u8*            clut;
     MenuPanelTask* frame;
@@ -466,7 +458,6 @@ MATCH void func_801DA8E0(void) {
     }
 }
 
-/* func_801DA984 */
 MATCH void Menu_ClosePartyScreen(void) {
     u8* counter;
     u8  count;
@@ -494,7 +485,6 @@ MATCH void Menu_ClosePartyScreen(void) {
     }
 }
 
-/* func_801DAA68 */
 MATCH void Menu_OpenFormationScreen(void) {
     u8*            record;
     MenuPanelTask* panels;
@@ -546,7 +536,6 @@ MATCH void Menu_OpenFormationScreen(void) {
 }
 
 /* Menu_DrawWindowClutStrip */
-/* func_801DABE0 */
 MATCH static void Menu_DrawWindowClutStrip(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
@@ -555,7 +544,6 @@ MATCH static void Menu_SwapBytes_801DAC08(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
-/* func_801DAC1C */
 MATCH static void Menu_OpenFormation(void) {
     u8*            table;
     MenuPanelTask* panel;
@@ -678,7 +666,6 @@ MATCH static void Menu_OpenPartyChange(u16 buttons) {
     D_801ED69C    = 0xFF;
 }
 
-/* func_801DB04C */
 MATCH static u8 Menu_SwapPartyMembers(void) {
     u8  i;
     u8  temp;
@@ -762,28 +749,22 @@ MATCH static void func_801DB510(void) {
     D_801485B8                                       = 0;
 }
 
-/* func_801DB550 */
 MATCH void Menu_StartStep8(void) {
     SYS_DISPATCH_BYTE(g_MenuStartStep8Handlers, g_MenuStep.sub_step);
 }
 
-/* func_801DB58C */
 MATCH void Menu_DoNothing(void) {
 }
 
-/* func_801DB594 */
 MATCH void Menu_DoNothing_801DB594(void) {
 }
 
-/* func_801DB59C */
 MATCH void Menu_DoNothing_801DB59C(void) {
 }
 
-/* func_801DB5A4 */
 MATCH void Menu_DoNothing_801DB5A4(void) {
 }
 
-/* func_801DB5AC */
 MATCH void Menu_RunConfig(void) {
     SYS_DISPATCH_BYTE(g_MenuConfigScreenStepHandlers, g_MenuStep.sub_step);
 }

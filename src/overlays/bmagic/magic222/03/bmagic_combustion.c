@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/BMagic_CombustionSparkPlace.h"
 
-/* func_801EFF7C */
 MATCH void BMagic_CombustionSparkFly(void) {
     PartyMember* task;
     s16*         angle_cell;
@@ -24,7 +23,6 @@ MATCH void BMagic_CombustionSparkFly(void) {
     }
 }
 
-/* func_801F0070 */
 MATCH void BMagic_CombustionSparkEnd(void) {
     s16* angle_cell;
     s32  phase;
@@ -53,7 +51,6 @@ MATCH void Effect_SetActorMatrix_801F0168(void) {
     BMAGIC_SET_ACTOR_MATRIX();
 }
 
-/* func_801F0218 */
 MATCH void BMagic_CombustionDrawSpark(void) {
     POLY_FT4* prim;
     long      depth;
@@ -82,7 +79,6 @@ MATCH void BMagic_CombustionDrawSpark(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }
 
-/* func_801F0504 */
 MATCH static void BMagic_CombustionWaveUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicCombustionWaveStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -91,7 +87,6 @@ MATCH static void BMagic_CombustionWaveUpdate(void) {
     }
 }
 
-/* func_801F0584 */
 MATCH void BMagic_CombustionWavePlace(void) {
     PartyMember* src;
 
@@ -107,7 +102,6 @@ MATCH void BMagic_CombustionWavePlace(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
 
-/* func_801F066C */
 MATCH void BMagic_CombustionWaveWait(void) {
     u8 timer;
 
@@ -119,7 +113,6 @@ MATCH void BMagic_CombustionWaveWait(void) {
     }
 }
 
-/* func_801F06C8 */
 MATCH void BMagic_CombustionWaveRise(void) {
     PartyMember* work;
 
@@ -133,7 +126,6 @@ MATCH void BMagic_CombustionWaveRise(void) {
     }
 }
 
-/* func_801F0730 */
 MATCH void BMagic_CombustionWaveEnd(void) {
     PartyMember* work;
     PartyMember* active;
@@ -151,7 +143,6 @@ MATCH void BMagic_CombustionWaveEnd(void) {
     }
 }
 
-/* func_801F07A8 */
 MATCH static void BMagic_CombustionDrawWave(void) {
     POLY_G4*     prim;
     PartyMember* work;

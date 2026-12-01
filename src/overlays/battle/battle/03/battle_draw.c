@@ -7,7 +7,6 @@
 #undef Battle_DrawTile
 #undef Battle_DrawStatLabel
 
-/* func_801D94D4 */
 MATCH void Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value) {
     u8    index;
     u8    glyph;
@@ -47,7 +46,6 @@ MATCH void Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value) 
 /* renders the formatted capture count as a row of digit sprites,
  * advancing eight pixels per glyph and skipping blanks.
  */
-/* func_801D9684 */
 MATCH void Battle_DrawNumber(s16 x, s16 y, u8 palette, u16 value) {
     u8    i;
     SPRT* prim;
@@ -71,7 +69,6 @@ MATCH void Battle_DrawNumber(s16 x, s16 y, u8 palette, u16 value) {
     } while (g_UITextFormatBuffer[++i] != STRING_END);
 }
 
-/* func_801D9804 */
 MATCH void Battle_DrawDamageLabel(s32 x, s32 y, s32 palette, s32 label) {
     SPRT* packet;
     u16   clut;
@@ -89,7 +86,6 @@ MATCH void Battle_DrawDamageLabel(s32 x, s32 y, s32 palette, s32 label) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-/* func_801D9900 */
 MATCH void Battle_DrawDimOverlay(void) {
     TILE* tile;
 
@@ -103,7 +99,6 @@ MATCH void Battle_DrawDimOverlay(void) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-/* func_801D99AC */
 MATCH void Battle_DrawFadeTile(s16 x, s16 y, u8 size_index) {
     TILE* tile;
 
@@ -142,7 +137,6 @@ MATCH void Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_F4));
 }
 
-/* func_801D9C80 */
 MATCH void Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade) {
     TILE* tile;
     s8*   selector;
@@ -159,7 +153,6 @@ MATCH void Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-/* func_801D9DBC */
 MATCH void Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans) {
     TILE* tile;
     u16   color;
@@ -178,7 +171,6 @@ MATCH void Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8
 }
 
 /* Draws a battle gauge bar 7 high: the body stretched over its width, lit or dim by the flag, then its end cap. */
-/* func_801D9E9C */
 MATCH void Battle_DrawGaugeBar(s32 x, s32 y, s32 width, s32 cap_width, u8 variant) {
     POLY_FT4* poly;
     s32       flag;
@@ -214,7 +206,6 @@ MATCH void Battle_DrawGaugeBar(s32 x, s32 y, s32 width, s32 cap_width, u8 varian
 /* NOTE: measurement guard only. Landing needs
  * `void Battle_DrawStatLabel(s32 x, s32 y, s32 label);` in battle_03.h:312
  * and this guard removed. */
-/* func_801DA078 */
 MATCH void Battle_DrawStatLabel(s32 x, s32 y, s32 label) {
     SPRT* sprite;
     s32   texture_u;
@@ -234,7 +225,6 @@ MATCH void Battle_DrawStatLabel(s32 x, s32 y, s32 label) {
 }
 
 /* Queues a 4x4 tile sprite at the origin, textured from the tile table and tinted by the palette row. */
-/* func_801DA14C */
 MATCH static void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_offset, s32 clut_index) {
     s32       x;
     s32       y;
@@ -276,7 +266,6 @@ MATCH static void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_off
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-/* func_801DA328 */
 MATCH static void Battle_DrawGlyph(s16 x, s16 y, u8 u, u8 v, u8 clut_x) {
     SPRT* sprite;
     u16   clut;
@@ -296,7 +285,6 @@ MATCH static void Battle_DrawGlyph(s16 x, s16 y, u8 u, u8 v, u8 clut_x) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-/* func_801DA408 */
 MATCH void Battle_DrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b) {
     LINE_F2* prim;
 
@@ -307,7 +295,6 @@ MATCH void Battle_DrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
-/* func_801DA4B4 */
 MATCH void Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b) {
     LINE_F2* prim;
 

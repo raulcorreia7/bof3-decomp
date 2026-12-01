@@ -10,7 +10,6 @@ extern u8  D_8014686B;
 /* The disc's colour rows: one byte table per channel, indexed by the work record's byte 6. */
 extern u8  D_801F4D5D[];
 extern u8  D_801F4D5E[];
-/* D_801F4D68 */
 extern u8  g_AreaModeHandlers[];
 extern u8  D_801F4D78[];
 extern u8  D_801F4D79[];
@@ -32,10 +31,8 @@ extern u8 D_801F4E7C[];
 extern u8 D_801F4E80[];
 extern u8 D_801F4E84[];
 
-/* func_801F41F0 */
 void Area_LightColumnCopyFrame(s32 page, s32 column);
 
-/* func_801F3274 */
 void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle);
 
 /* Start the scripted move off the ledge: face `facing`, then take the high-ledge

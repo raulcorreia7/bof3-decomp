@@ -27,22 +27,16 @@ extern u8       D_801F5420[];
 /* The request selector and the area request slot. */
 extern Callback D_801F542C[];
 /* The state handler tables the dispatchers index. */
-/* D_801F5440 */
 extern Callback g_AreaModeHandlers[];
-/* D_801F5458 */
 extern Callback g_AreaSubStepHandlers[];
 extern Callback D_801F54D8[];
-/* D_801F54E4 */
-/* D_801F54F4 */
 extern Callback D_801F54FC[];
 
 /* The work-mode steps the request wrapper runs. */
 
 /* The origin pan step the handler enters. */
-/* func_801F3528 */
 void Area_Update(void);
 /* The origin pan step the handler enters. */
-/* func_801F3A70 */
 /* The value of area update step in the shared Area_Update body. */
 
 extern WorldMapMarker D_801F54C0[6];

@@ -7,7 +7,6 @@ static void BMagic_IdentifyDrawName(u8* text, s32 x, s32 y);
 static void BMagic_IdentifyDrawNumber(s32 value, s32 x, s32 y);
 static void func_801EF470(u8 item_id, u8 category, s32 y);
 
-/* func_801EEC34 */
 MATCH void BMagic_IdentifyTask(void) {
     StepHandlers5 handlers;
 
@@ -15,7 +14,6 @@ MATCH void BMagic_IdentifyTask(void) {
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
-/* func_801EECA4 */
 MATCH static void BMagic_IdentifyStart(void) {
     PartyMember* work;
     PartyMember* work2;
@@ -34,7 +32,6 @@ MATCH static void BMagic_IdentifyStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* func_801EED68 */
 MATCH static void BMagic_IdentifyWaitOpen(void) {
     u32          slot;
     PartyMember* work;
@@ -49,7 +46,6 @@ MATCH static void BMagic_IdentifyWaitOpen(void) {
     }
 }
 
-/* func_801EEE00 */
 MATCH static void BMagic_IdentifyShowTimed(void) {
     u8 timer;
 
@@ -65,7 +61,6 @@ MATCH static void BMagic_IdentifyShowTimed(void) {
     }
 }
 
-/* func_801EEE84 */
 MATCH static void BMagic_IdentifyShowUntilInput(void) {
     if (g_Battle.target_selector < 3) {
         BMagic_IdentifyDrawPartyName();
@@ -78,7 +73,6 @@ MATCH static void BMagic_IdentifyShowUntilInput(void) {
     }
 }
 
-/* func_801EEF04 */
 MATCH static void BMagic_IdentifyEnd(void) {
     u16* flags;
 
@@ -88,7 +82,6 @@ MATCH static void BMagic_IdentifyEnd(void) {
     }
 }
 
-/* func_801EEF50 */
 MATCH static void BMagic_IdentifyRoll(void) {
     s32 value;
     s32 threshold;
@@ -145,7 +138,6 @@ MATCH static bool Effect_TargetIsIdentified(void) {
     return BIT_ARRAY_TEST(g_IdentifiedEnemies, id) != 0;
 }
 
-/* func_801EF174 */
 MATCH static void BMagic_IdentifyDrawPartyName(void) {
     u8 id;
 
@@ -166,7 +158,6 @@ MATCH static void BMagic_IdentifyDrawPartyName(void) {
     Effect_DrawText(D_801F0B8C, 112, 172);
 }
 
-/* func_801EF2DC */
 MATCH static void BMagic_IdentifyDrawEnemyStats(void) {
     u8 slot;
 
@@ -252,7 +243,6 @@ MATCH static void Effect_DrawText(u8* text, s32 x, s32 y) {
     }
 }
 
-/* func_801EF76C */
 MATCH static void BMagic_IdentifyDrawCaption(u8* text, s32 x, s32 y) {
     POLY_FT4* prim;
 
@@ -273,7 +263,6 @@ MATCH static void BMagic_IdentifyDrawCaption(u8* text, s32 x, s32 y) {
     }
 }
 
-/* func_801EF924 */
 MATCH static void BMagic_IdentifyDrawName(u8* text, s32 x, s32 y) {
     POLY_FT4* prim;
     s32       mode;
@@ -313,7 +302,6 @@ MATCH static void BMagic_IdentifyDrawName(u8* text, s32 x, s32 y) {
 }
 
 /* Draws a five-digit number as 12x12 glyphs, leading zeros hidden. */
-/* func_801EFB00 */
 MATCH static void BMagic_IdentifyDrawNumber(s32 value, s32 x, s32 y) {
     POLY_FT4* prim;
     u16       digit;

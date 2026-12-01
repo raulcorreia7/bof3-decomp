@@ -91,7 +91,6 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
 /* draws the queued battle panels and the two entrance origins around (x, y), each quad sized by the
  * width of its own panel.
  */
-/* func_801D7A40 */
 MATCH void Battle_DrawPanels(s16 x, s16 y) {
     u8  panel_index;
     u8  panel_width;
@@ -142,7 +141,6 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
     }
 }
 
-/* func_801D7D10 */
 MATCH static void Battle_DrawIcon(u8 clut_index, u16 x, u16 y, u16 width, u8 height, u8 shade) {
     BattleIconPalette clut_table;
     POLY_FT4*         prim;
@@ -161,7 +159,6 @@ MATCH static void Battle_DrawIcon(u8 clut_index, u16 x, u16 y, u16 width, u8 hei
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-/* func_801D7EB0 */
 MATCH void Battle_DrawMessagePanelFrame(s32 x, s32 y) {
     Battle_DrawBevelFrame(x, y, 3, BATTLE_BEVEL_MESSAGE_TOP, 0x115);
 }
@@ -170,7 +167,6 @@ MATCH static void Battle_DrawSmallPanelFrame(s32 x, s32 y) {
     Battle_DrawBevelFrame(x, y, 6, BATTLE_BEVEL_SMALL_TOP, 0x45);
 }
 
-/* func_801D8270 */
 MATCH void Battle_DrawEventPanelFrame(s32 x, s32 y) {
     Battle_DrawBevelFrame(x, y, 0xA, BATTLE_BEVEL_EVENT_TOP, 0x65);
 }
@@ -335,7 +331,6 @@ MATCH void func_801D8DF8(s16 x, s16 y, u8 index) {
     Battle_DrawLine((s16)(x + 2), (s16)(y + 0x12), (s16)(x + 0x49), (s16)(y + 0x12), r, g, b);
 }
 
-/* func_801D9304 */
 MATCH void Battle_OpenPartyPanel(u8 index) {
     u8 count;
 
@@ -377,7 +372,6 @@ MATCH void func_801D9428(u8 index) {
     state16[0x41E3] = 0x2A;
 }
 
-/* func_801D9484 */
 MATCH void Battle_OpenPanel(void) {
     UI_PanelOpenTask(0u, 3u);
     D_80148332[0].mode_00 = 6;

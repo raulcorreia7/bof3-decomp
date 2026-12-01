@@ -20,11 +20,7 @@
     g_ScenarioState.timer_06 = 0;                                                   \
     return 1
 
-/* D_801FD5A8 */
-
 extern u8 D_801FD5C0[];
-
-/* D_801FD644 */
 
 extern u8 D_801FD668;
 extern s8 (*D_801FD674[])(void);

@@ -3,7 +3,6 @@
 
 static void BMagic_EvilEyeSparkDraw(void);
 
-/* func_801F0478 */
 MATCH static void BMagic_EvilEyeSparkRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicEvilEyeSparkStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -11,7 +10,6 @@ MATCH static void BMagic_EvilEyeSparkRun(void) {
     }
 }
 
-/* func_801F04F0 */
 MATCH void BMagic_EvilEyeSparkStart(void) {
     Battle_ProjectRange();
     SELF(PartyMember)->screen_y.value += 8;
@@ -23,7 +21,6 @@ MATCH void BMagic_EvilEyeSparkStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801F05AC */
 MATCH void BMagic_EvilEyeSparkGrow(void) {
     PartyMember* work;
     PartyMember* next;
@@ -42,7 +39,6 @@ MATCH void BMagic_EvilEyeSparkGrow(void) {
     }
 }
 
-/* func_801F0638 */
 MATCH void BMagic_EvilEyeSparkFade(void) {
     PartyMember* work;
     PartyMember* next;
@@ -72,7 +68,6 @@ MATCH void BMagic_EvilEyeSparkFade(void) {
 #define QUAD_BLUE   g_ScratchPad.cells.halves[7]
 
 /* A 32x32 textured quad around the effect position, its corners twice the effect counter (byte 0x09) away, coloured by the timer scaled per channel (bytes 0x5D-0x5F). */
-/* func_801F06D8 */
 MATCH static void BMagic_EvilEyeSparkDraw(void) {
     POLY_FT4* prim;
 

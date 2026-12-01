@@ -5,7 +5,6 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
 
-/* func_801CEE30 */
 MATCH void PlChar_RunWalkInteractMode(void) {
     SYS_DISPATCH_TASK(g_PlCharWalkInteractModeHandlers, 2, g_Self);
 }

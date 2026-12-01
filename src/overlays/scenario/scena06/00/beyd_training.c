@@ -5,7 +5,6 @@
 #include "menu/message_ids.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
-/* func_801F97C0 */
 MATCH void Scene_BeydTrainingRun(void) {
     u8* state;
 

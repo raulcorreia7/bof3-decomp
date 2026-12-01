@@ -11,7 +11,6 @@
 /* The flag that gates the camera step. */
 extern u8       D_80143FC3;
 /* The state handler tables the dispatchers index. */
-/* D_801F3E68 */
 extern Callback g_AreaDragnierPanesHandlers[];
 /* The palette-dirty byte the setup step clears. */
 extern u8       D_801F4960;

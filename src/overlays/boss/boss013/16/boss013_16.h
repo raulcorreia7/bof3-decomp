@@ -24,7 +24,6 @@ extern PartyMember D_801EB860;
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss013+16.toml. */
 
-/* func_800C18FC */
 void func_800C18FC(s32 mode);
 
 void Boss_DoNothing(void);

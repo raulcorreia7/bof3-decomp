@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
 /* Walks two rotated rows of the cell grid. */
-/* func_80152FB0 */
 MATCH void Area_CellLoadRowsNext(void) {
     s32 row;
     s32 col;

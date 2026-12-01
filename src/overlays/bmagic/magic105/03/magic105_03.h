@@ -11,11 +11,9 @@ extern s16           D_801F004C[];
 /* The ray colours the work counter picks: red, green and blue per row. */
 extern u8            D_801F005C[][3];
 
-/* func_801EF2F0 */
 void                BMagic_KyrieOrbSetMatrix(void);
 extern s16          D_801F004E[];
 /* The step handlers the bank-swap runner dispatches. */
-/* D_801F0078 */
 extern Callback     g_BMagicKyrieMoteHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801F00A0[];

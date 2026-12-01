@@ -121,12 +121,10 @@ MATCH void Scene_PartsWindowsShrink(void) {
     }
 }
 
-/* func_801F74F8 */
 MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-/* func_801F7518 */
 #include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 MATCH void Scene_PartsBoardStart(void) {
@@ -287,15 +285,12 @@ MATCH static void Scene_PartsBoardDrawWindow(void) {
     Area_AddActor();
 }
 
-/* func_801F7F50 */
 #include "overlays/scenario/shared/Scene_RunFrame.h"
 
-/* func_801F7F8C */
 MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
-/* func_801F7FA0 */
 MATCH void Scene_ModeEnterArea(void) {
     s32 actor_index;
     u16 updated_flags;
@@ -420,12 +415,10 @@ MATCH static void Scene_ModeEnterAreaSetup(void) {
     g_ScenarioState.step     = 0;
 }
 
-/* func_801F8694 */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-/* func_801F86D0 */
 MATCH void Scene_ModeIdle(void) {
 }
 
@@ -2263,14 +2256,12 @@ MATCH static void Scene_SetupParty4(void) {
     Scene_SetupParty(4);
 }
 
-/* func_801FD4F4 */
 MATCH static void Scene_Mode2Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 2;
     g_ScenarioState.step     = 0;
 }
 
-/* func_801FD528 */
 MATCH static void Scene_Mode3BeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 3;
@@ -2362,12 +2353,10 @@ MATCH static void func_801FDA0C(Actor* actor) {
     actor->unk_7E += 1;
 }
 
-/* func_801FDA74 */
 MATCH static void Scene_SetFlag25(void) {
     SYS_SetFlag(g_SceneFlags, 25U);
 }
 
-/* func_801FDA9C */
 MATCH static void Scene_Mode10BeginAtStep1(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 0xA;
@@ -2382,7 +2371,6 @@ MATCH static void func_801FDAD4(void) {
 }
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
-/* func_801FDB14 */
 MATCH static s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
     u8 i;
 
@@ -2459,7 +2447,6 @@ MATCH static s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801FE00C */
 MATCH static s8 Scene_Scenario10TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_JUNK_TOWN) {
         if (SYS_TestFlag(g_SceneFlags, 8) && SYS_TestFlag(g_SceneFlags, 9) == 0 && y >= TO_COORD(48) && (u32)(FIX_INT(x) - 28) < 5) {
@@ -2513,7 +2500,6 @@ MATCH static void Scene_JoinPartyRyuAdultGarrNinaAdult(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_NINA_ADULT);
 }
 
-/* func_801FE360 */
 MATCH static void Party_LoadAndJoinRyuMomoAdult(void) {
     u8 i;
 
@@ -2526,17 +2512,14 @@ MATCH static void Party_LoadAndJoinRyuMomoAdult(void) {
     Party_MemberJoin(CHAR_ID_MOMO);
 }
 
-/* func_801FE3F8 */
 MATCH static void Party_JoinNinaAdult(void) {
     Party_MemberJoin(CHAR_ID_NINA_ADULT);
 }
 
-/* func_801FE418 */
 MATCH static void Party_JoinMomo(void) {
     Party_MemberJoin(CHAR_ID_MOMO);
 }
 
-/* func_801FE438 */
 MATCH static void Party_RestoreSavedMembers(void) {
     u8 ids[PARTY_SLOT_COUNT];
     u8 slot;
@@ -2554,7 +2537,6 @@ MATCH static void Party_RestoreSavedMembers(void) {
 
 #include "overlays/scenario/shared/Scene_RebuildRyuGarrParty.h"
 
-/* func_801FE5B0 */
 MATCH static void Party_RemoveMomo(void) {
     g_Characters[g_CharSlot[5]].party_flags &= 254;
     Party_MemberRemove(CHAR_ID_MOMO);
@@ -2563,7 +2545,6 @@ MATCH static void Party_RemoveMomo(void) {
 
 #include "overlays/scenario/shared/Scene_RemoveMomo.h"
 
-/* func_801FE63C */
 MATCH static void Party_KeepOnlyRyuAdult(void) {
     u8 ids[PARTY_SLOT_COUNT];
     u8 slot;

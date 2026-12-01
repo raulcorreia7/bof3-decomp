@@ -19,10 +19,8 @@
 extern Callback g_PlCharReiRouteModeHandlers[];
 
 extern s32  func_801CF3C0(void);
-/* func_801CF564 */
 extern void PlChar_CheckFacingClearance(void);
 
-/* func_801CEE44 */
 s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y);
 
 void PlChar_AdvancePaletteScript(void);

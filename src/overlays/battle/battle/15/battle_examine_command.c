@@ -1,12 +1,10 @@
 /* The examine command: choosing the enemy to examine. */
 #include "battle_15.h"
 
-/* func_800980A8 */
 MATCH void Battle_RunExamineCommand(void) {
     g_BattleExamineStepHandlers[g_Battle.ui_step]();
 }
 
-/* func_800980E4 */
 MATCH void Battle_StartExamineTarget(void) {
     u8  result;
     u8* game_ram;
@@ -22,7 +20,6 @@ MATCH void Battle_StartExamineTarget(void) {
     game_ram[0x62E3]         = (game_ram[0x62E3] + 1u);
 }
 
-/* func_80098144 */
 MATCH void Battle_SelectExamineEnemyTarget(void) {
     u16 held;
     s32 trigger;
@@ -47,7 +44,6 @@ MATCH void Battle_SelectExamineEnemyTarget(void) {
     }
 }
 
-/* func_80098254 */
 MATCH void Battle_ConfirmExamine(void) {
     u8 counter;
 
@@ -64,7 +60,6 @@ MATCH void Battle_ConfirmExamine(void) {
     g_Battle.command_count            = counter + 1;
 }
 
-/* func_800982E4 */
 MATCH void Battle_CancelExamine(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     g_UIPanelTasks[3].state = 1u;

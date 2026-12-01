@@ -18,11 +18,8 @@ extern s32           D_1F800004;
 extern s32           D_1F800008;
 extern s32           D_1F80000C;
 extern StepHandlers5 D_801EEC04;
-/* D_801F09A0 */
 extern Callback      g_BMagicMyollnirBoltHandlers[4];
-/* D_801F09B0 */
 extern Callback      g_BMagicMyollnirOrbHandlers[4];
-/* D_801F09C0 */
 extern Callback      g_BMagicMyollnirRingHandlers[4];
 
 /* Advance the effect timer: one step of the counter, reloading the work cell on every store. */
@@ -71,8 +68,6 @@ static inline void BMagic_OrbitProjectionStep(s32 depth) {
     }
 }
 
-/* func_801EF8F0 */
 void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask);
-/* func_801F043C */
 
 #endif

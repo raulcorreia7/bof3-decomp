@@ -1,7 +1,6 @@
 /* scena09: wyndia castle basement. */
 #include "scena09_00.h"
 
-/* func_801FAE0C */
 MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
     u8* request;
 
@@ -484,7 +483,6 @@ MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
     }
 }
 
-/* func_801FBC78 */
 MATCH static void Scene_WyndiaCastleBasementPart3Run(void) {
     u8* step = &g_ScenarioState.step;
 
@@ -504,7 +502,6 @@ MATCH static void Scene_WyndiaCastleBasementPart3Run(void) {
     }
 }
 
-/* func_801FBD0C */
 MATCH static void Scene_WyndiaCastleBasementPart1Run(void) {
     u8* timer;
 

@@ -6,11 +6,6 @@
 #include "game/spawn.h"
 #include "overlays/area/worlds/world01.h"
 
-/* func_8019651C */
-
-/* func_80196718 */
-
-/* D_801F37F8 */
 extern u8 g_AreaActorStepHandlers[];
 
 #endif

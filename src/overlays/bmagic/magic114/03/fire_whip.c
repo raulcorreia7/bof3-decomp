@@ -3,7 +3,6 @@
 
 static void BMagic_FireWhipDrawRing(void);
 
-/* func_801EEC44 */
 MATCH static void BMagic_FireWhipTask(void) {
     Callback handlers[7];
     s32      tpage;
@@ -19,7 +18,6 @@ MATCH static void BMagic_FireWhipTask(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-/* func_801EEDA0 */
 MATCH void BMagic_FireWhipStart(void) {
     PartyMember* work;
     PartyMember* battler;
@@ -52,7 +50,6 @@ MATCH void BMagic_FireWhipStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* func_801EEE84 */
 MATCH static void BMagic_FireWhipWaitTimer(void) {
     u8 count;
 
@@ -64,7 +61,6 @@ MATCH static void BMagic_FireWhipWaitTimer(void) {
     }
 }
 
-/* func_801EEEE4 */
 MATCH static void BMagic_FireWhipWaitCount(void) {
     u8 count;
 
@@ -76,7 +72,6 @@ MATCH static void BMagic_FireWhipWaitCount(void) {
     }
 }
 
-/* func_801EEF44 */
 MATCH static void BMagic_FireWhipLaunch(void) {
     u8  count;
     u32 slot;
@@ -94,7 +89,6 @@ MATCH static void BMagic_FireWhipLaunch(void) {
     g_BattleEffects[slot].target.party = g_BattleEffectBattler;
 }
 
-/* func_801EEFFC */
 MATCH static void BMagic_FireWhipRaysHold(void) {
     u8 count;
 
@@ -107,7 +101,6 @@ MATCH static void BMagic_FireWhipRaysHold(void) {
     BMagic_FireWhipDrawRays();
 }
 
-/* func_801EF060 */
 MATCH static void BMagic_FireWhipCountdown(void) {
     u8 count;
 
@@ -121,7 +114,6 @@ MATCH static void BMagic_FireWhipCountdown(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.h"
 
-/* func_801EF128 */
 MATCH static void BMagic_FireWhipDrawRing(void) {
     s32 values[8];
     s32 pos_x;

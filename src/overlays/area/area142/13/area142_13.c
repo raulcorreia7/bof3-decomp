@@ -9,7 +9,6 @@ MATCH s32 func_801F2C04(void) {
 }
 
 /* Clears the effect timer and advances to the next step. */
-/* func_801F2C60 */
 MATCH void Effect_ClearTimerNextStep(void) {
     SELF(Actor)->timer = 0;
     SELF(Actor)->header.step += 1;
@@ -160,7 +159,6 @@ MATCH void func_801F3118(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F3414 */
 #include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH void func_801F3458(void) {

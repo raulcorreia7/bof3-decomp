@@ -4,7 +4,6 @@
 static s32 func_801A1BC0(Actor* record);
 static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused);
 
-/* func_801A0AE4 */
 MATCH void Actor_RunWander(Actor* record) {
     u8     result;
     u8     mode;
@@ -67,7 +66,6 @@ MATCH void Actor_RunWander(Actor* record) {
     }
 }
 
-/* func_801A0CFC */
 /* Mode 1: walks away from the leader once the leader is inside the actor's box. */
 MATCH void Actor_RunFlee(Actor* entity) {
     s32    value;
@@ -122,7 +120,6 @@ MATCH void Actor_RunFlee(Actor* entity) {
     Area_SetXFixed(entity);
 }
 
-/* func_801A0F24 */
 /* Mode 2: walks toward the leader once the leader is inside the actor's box. */
 MATCH void Actor_RunChase(Actor* record) {
     u8     result;
@@ -187,7 +184,6 @@ MATCH void Actor_RunChase(Actor* record) {
     }
 }
 
-/* func_801A114C */
 /* Mode 3: walks as mode 0 but turns only to facings that stay inside its box around the spawn position. */
 MATCH void Actor_RunWanderHome(Actor* record) {
     u8     result;
@@ -251,7 +247,6 @@ MATCH void Actor_RunWanderHome(Actor* record) {
     }
 }
 
-/* func_801A1384 */
 /* Mode 4: runs the route script row of the area, starting its moves and fades. */
 MATCH void Actor_RunRoute(void* entity) {
     u8* rec;
@@ -337,7 +332,6 @@ only_update:
     Area_SetXFixed((Actor*)rec);
 }
 
-/* func_801A17A0 */
 MATCH s32 Actor_StartMessage(ScriptState* entry_record) {
     u16    flags;
     u8*    entry;
@@ -411,7 +405,6 @@ MATCH void func_801A18C8(Actor* record) {
     }
 }
 
-/* func_801A1A24 */
 /* Mode 6: raises the script request bit every frame unless the live flag is 8. */
 MATCH void Actor_RunRequestScript(u8* record) {
     Actor* actor = SELF(Actor);
@@ -421,7 +414,6 @@ MATCH void Actor_RunRequestScript(u8* record) {
     }
 }
 
-/* func_801A1A58 */
 /* Returns whether the cell ahead lies inside the actor's half extents around its spawn position. */
 MATCH bool Actor_IsAheadInHomeBox(Actor* actor) {
     /* FAKE: entity base in a2. */
@@ -459,7 +451,6 @@ MATCH bool Actor_IsAheadInHomeBox(Actor* actor) {
     return bound_y >= dy_delta;
 }
 
-/* func_801A1AE4 */
 /* Returns whether the area cell test rejects the cells ahead or an actor or party member stands there. */
 MATCH bool Actor_IsAheadBlocked(Actor* arg) {
     u8  route;

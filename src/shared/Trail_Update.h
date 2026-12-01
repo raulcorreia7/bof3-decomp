@@ -5,7 +5,6 @@ u32 MATH_AverageAngle(u16 a, u16 b);
 /* Link headings follow the points; the shifted offset keeps the trail pointer first in the add. */
 #define TRAIL_HEADING(trail, i) (*(u16*)((u8*)(trail) + ((i) << 1) + sizeof((trail)->point)))
 
-/* func_801F8D98 */
 /* Trail_Update (func_801F88B8 in scena07, func_801F8D98 in scena08, func_801F2F28 in area088): shifts the trail history, puts the task position first, projects every point to the screen and sets the point angles from the headings to their neighbours. Every change must verify every member. */
 MATCH void Trail_Update(Trail* trail) {
     s8     i;

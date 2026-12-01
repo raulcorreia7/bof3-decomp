@@ -2,7 +2,6 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-/* func_801F7F08 */
 MATCH void Scene_IngredientHuntRun(void) {
     u8  index;
     u8* name;

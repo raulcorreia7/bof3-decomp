@@ -2,7 +2,6 @@
 #include "plp267_00.h"
 #include "engine/game/00/game_00.h"
 
-/* func_801CE404 */
 MATCH void PlChar_RunGarrRouteMode(void) {
     g_PlCharGarrRouteStepHandlers[SELF(Actor)->header.step]();
 }

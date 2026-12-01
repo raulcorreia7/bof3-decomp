@@ -1,6 +1,5 @@
 #include "area008_13.h"
 
-/* func_801F42D4 */
 MATCH static void Area_AnswerPickMessageScript(void) {
     s8 state;
 
@@ -18,20 +17,17 @@ MATCH static void Area_AnswerPickMessageScript(void) {
     }
 }
 
-/* func_801F4334 */
 MATCH static void Area_SetCellCodes(void) {
     Area_CellSetCode(51, 21, 0);
     Area_CellSetCode(51, 22, 0);
     Area_CellSetCode(50, 22, 0x51);
 }
 
-/* func_801F437C */
 MATCH static void Area_ShowMasterTestFailed(void) {
     TEXT_Format(g_TextVariables[0], D_801F2C14, g_ScriptVars[3] & 0x7F);
     MESSAGE_START_WAIT(MSG_AREA008_MASTER_TEST_FAILED);
 }
 
-/* func_801F43C8 */
 MATCH static void Area_ShowMasterTestPassed(void) {
     TEXT_Format(g_TextVariables[0], D_801F2C14, g_ScriptVars[3] & 0x7F);
     MESSAGE_START_WAIT(MSG_AREA008_MASTER_TEST_PASSED);
@@ -83,7 +79,6 @@ MATCH static void Area_SubCameraOffsetX20(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
-/* func_801F45E4 */
 MATCH static void Area_Actor6StepRight(void) {
     s32* counter;
 
@@ -91,7 +86,6 @@ MATCH static void Area_Actor6StepRight(void) {
     *counter += 0x800;
 }
 
-/* func_801F4600 */
 MATCH static void Area_Actor6StepLeft(void) {
     s32* counter;
 

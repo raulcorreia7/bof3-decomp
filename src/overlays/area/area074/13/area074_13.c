@@ -1,7 +1,6 @@
 /* area074: one source file; the bytes show no boundary inside this image. */
 #include "area074_13.h"
 
-/* func_801F2C04 */
 MATCH static s32 Area_AnswerMasterApprentice(void) {
     s8  sel;
     s32 request;
@@ -30,12 +29,10 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
-/* func_801F2CC0 */
 MATCH static s32 Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA074_MASTER_FAREWELL);
 }
 
-/* func_801F2D04 */
 MATCH static void Area_AnswerMasterFarewell_801F2D04(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA074_MASTER_FAREWELL);
 }
@@ -76,7 +73,6 @@ MATCH static void func_801F2E74(void) {
     g_CurrentActor->interaction_flags = (u8)(g_CurrentActor->interaction_flags & 0xFE);
 }
 
-/* func_801F2E94 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;

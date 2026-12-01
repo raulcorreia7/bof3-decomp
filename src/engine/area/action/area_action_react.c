@@ -1,7 +1,6 @@
 /* The area action runner: steps, rolls, finds, reactions and waits. */
 #include "engine/game/00/game_00.h"
 
-/* func_801AD0EC */
 MATCH void AreaAction_FindSmall(void) {
     s32 ui_mode;
 
@@ -14,7 +13,6 @@ MATCH void AreaAction_FindSmall(void) {
     }
 }
 
-/* func_801AD184 */
 MATCH void AreaAction_FindLarge(void) {
     if (!ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot])) {
         TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, 5);
@@ -24,7 +22,6 @@ MATCH void AreaAction_FindLarge(void) {
     }
 }
 
-/* func_801AD218 */
 MATCH void AreaAction_End(void) {
     Actor*          work;
     volatile Actor* area;
@@ -43,7 +40,6 @@ MATCH void AreaAction_End(void) {
     area->work[1] = 0;
 }
 
-/* func_801AD2CC */
 MATCH void AreaAction_WaitMessage(void) {
     Actor* work;
 
@@ -58,7 +54,6 @@ MATCH void AreaAction_WaitMessage(void) {
     }
 }
 
-/* func_801AD35C */
 MATCH void AreaAction_RunReact(void) {
     Actor*   actor       = SELF(Actor);
     Callback handlers[2] = {AreaAction_React, AreaAction_End};
@@ -66,7 +61,6 @@ MATCH void AreaAction_RunReact(void) {
     handlers[actor->work[1]]();
 }
 
-/* func_801AD3B4 */
 MATCH void AreaAction_React(void) {
     u32 choice;
 
@@ -79,7 +73,6 @@ MATCH void AreaAction_React(void) {
     SELF(Actor)->work[1] = 1;
 }
 
-/* func_801AD44C */
 MATCH void AreaAction_None(void) {
     Actor* work;
 
@@ -87,7 +80,6 @@ MATCH void AreaAction_None(void) {
     work->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
 }
 
-/* func_801AD46C */
 MATCH void AreaAction_RunAltSteps(void) {
     Actor*        actor;
     StepHandlers5 table;

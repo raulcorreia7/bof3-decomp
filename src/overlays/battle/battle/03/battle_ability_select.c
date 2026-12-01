@@ -6,7 +6,6 @@ static u8 Battle_PickTarget(void);
 /* resolves the selected ability action, draws its panel and either
  * starts the confirm step or queues the failure cues.
  */
-/* func_801D3304 */
 MATCH void Battle_SelectAbility(void) {
     u16 ap;
     u16 status;
@@ -80,7 +79,6 @@ MATCH void Battle_SelectAbility(void) {
  * 0-2, enemy records for 3+) and copies its position words into the 0x80146386
  * pair.
  */
-/* func_801D3624 */
 MATCH void Battle_TurnAbilityLoad(void) {
     u16* setup_flags;
     /* FAKE: allocator tie, record pointer in a1. */
@@ -126,7 +124,6 @@ MATCH void Battle_TurnAbilityLoad(void) {
     g_Battle.ui_step += 1;
 }
 
-/* func_801D3844 */
 MATCH static u8 Battle_PickTarget(void) {
     u16* state;
     u8   type;
@@ -188,7 +185,6 @@ MATCH static u8 Battle_PickTarget(void) {
 /* once the overlay loader is ready, starts the selection sound from the pending slot's type byte and the
  * panel record, arms the panel state bytes and clears the scene stage counter.
  */
-/* func_801D39BC */
 MATCH void Battle_TurnAbilityStart(void) {
     if (EMI_IsReady() != 0) {
         Battle_StartActionEffect(g_Battle.action->unk_02, g_BattleActiveActor);
@@ -199,7 +195,6 @@ MATCH void Battle_TurnAbilityStart(void) {
     }
 }
 
-/* func_801D3A28 */
 MATCH void Battle_RunTurnActionItem(void) {
     g_BattleTurnItemStepHandlers[g_Battle.ui_step]();
 }
@@ -207,7 +202,6 @@ MATCH void Battle_RunTurnActionItem(void) {
 /* arms the queued selection from the pending slot: when already resolved it seeds the active battler's work
  * record and advances the panel state, otherwise it resolves the selection resource and queues the 30-frame event.
  */
-/* func_801D3A64 */
 MATCH void Battle_TurnItemName(void) {
     u16 packed;
 
@@ -230,7 +224,6 @@ MATCH void Battle_TurnItemName(void) {
     g_Battle.ui_step += 1;
 }
 
-/* func_801D3BB4 */
 MATCH void Battle_TurnItemLoad(void) {
     g_BattleActiveActor->header.mode = 0xC;
     Battle_SetSlotPending(g_Battle.active_battler);
@@ -241,7 +234,6 @@ MATCH void Battle_TurnItemLoad(void) {
 /* once the overlay loader is ready, starts the selection sound from the pending slot's 16-bit value and the
  * panel record, arms the panel state bytes and clears the scene stage counter.
  */
-/* func_801D3C1C */
 MATCH void Battle_TurnItemStart(void) {
     if (EMI_IsReady() != 0) {
         Battle_AllocActionEffect(g_Battle.action->unk_02, g_BattleActiveActor);
@@ -252,7 +244,6 @@ MATCH void Battle_TurnItemStart(void) {
     }
 }
 
-/* func_801D3C88 */
 MATCH void Battle_RunTurnEffect(void) {
     g_BattleTurnEffectStepHandlers[g_Battle.phase.sub_step]();
 }
@@ -261,7 +252,6 @@ MATCH void Battle_RunTurnEffect(void) {
  * slot that is still claimed, then arms the escape timer while nothing else
  * holds the phase.
  */
-/* func_801D3CC4 */
 MATCH void Battle_TurnEffectPlay(void) {
     u8 i;
 
@@ -288,7 +278,6 @@ MATCH void Battle_TurnEffectPlay(void) {
     }
 }
 
-/* func_801D3E80 */
 MATCH void Battle_TurnEffectKeyOff(void) {
     s32 voice;
     u16 selection;

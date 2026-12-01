@@ -9,18 +9,13 @@
 extern s16           D_1F800004;
 extern StepHandlers6 D_801EEC04;
 
-/* D_801F0478 */
 extern Callback g_BMagicRagnarokSpriteChildHandlers[];
 extern Callback D_801F049C[];
 
 /* Six points. */
 extern Offset2 D_801F04A4[6];
 
-/* func_801EF148 */
-
 void func_801F0138(void);
-
-/* func_801F01E8 */
 
 void BMagic_RagnarokRingGrow(void);
 void BMagic_RagnarokRingInit(void);

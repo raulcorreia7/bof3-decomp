@@ -11,23 +11,18 @@ static u8   Boss_RunBattleEventSet2(u32 mode);
 static void Boss_ChooseBattleEndingSet2(void);
 static void Boss_EndBattleSet2(void);
 
-/* func_800C181C */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
-/* func_800C1860 */
 MATCH static void Boss_InitEnemyAction(void) {
     Boss_StartEnemyScriptAction(D_800C1D04, Boss_EnemyScriptMode, D_800C1D1C);
 }
 
-/* func_800C18C4 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 /* Boss_DoNothing_800C18FC */
-/* func_800C18FC */
 MATCH void Boss_DoNothing_800C18FC(void) {
 }
 
-/* func_800C1904 */
 MATCH void Boss_DoNothing(void) {
 }
 
@@ -40,53 +35,42 @@ MATCH void func_800C190C(void) {
     }
 }
 
-/* func_800C1950 */
 #include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
-/* func_800C1994 */
 MATCH static void Boss_InitEnemyActionEnemy2(void) {
     Boss_StartEnemyScriptAction(D_800C1D10, Boss_EnemyScriptModeEnemy2, D_800C1D24);
 }
 
-/* func_800C19F8 */
 #include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
 MATCH void func_800C1A30(void) {
     g_Battle.target_selector = 3;
 }
 
-/* func_800C1A44 */
 MATCH void Boss_DoNothing_800C1A44(void) {
 }
 
-/* func_800C1A4C */
 MATCH void Boss_DoNothing_800C1A4C(void) {
 }
 
-/* func_800C1A54 */
 MATCH static void Boss_RunModeEnemy3(void) {
     SYS_DISPATCH_TASK(g_BossModeEnemy3Handlers, 1, g_Self);
 }
 
-/* func_800C1A98 */
 MATCH static void Boss_InitEnemyActionEnemy3(void) {
     Boss_StartEnemyScriptAction(D_800C1D04, Boss_EnemyScriptModeEnemy3, D_800C1D1C);
 }
 
-/* func_800C1AFC */
 MATCH static void Boss_EnemyScriptModeEnemy3(s32 mode) {
     g_BossEnemyScriptEnemy3Handlers[(u8)mode]();
 }
 
-/* func_800C1B34 */
 MATCH void Boss_DoNothing_800C1B34(void) {
 }
 
-/* func_800C1B3C */
 MATCH void Boss_DoNothing_800C1B3C(void) {
 }
 
-/* func_800C1B44 */
 MATCH void Boss_DoNothing_800C1B44(void) {
 }
 

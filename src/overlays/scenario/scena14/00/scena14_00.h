@@ -28,7 +28,6 @@ void func_801F4508(void);
 void func_801F4674(void);
 void func_801F4764(void);
 void func_801F7960(void);
-/* D_801FC468 */
 
 bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx);
 void func_801F8800(u8 amount);

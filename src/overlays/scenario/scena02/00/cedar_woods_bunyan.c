@@ -2,7 +2,6 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-/* func_801FB0F0 */
 MATCH static void Scene_CedarWoodsBunyanPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -56,11 +55,9 @@ MATCH static void Scene_CedarWoodsBunyanPart1Run(void) {
 
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801FB2F8 */
 MATCH static void Scene_ModeIdle_801FB2F8(void) {
 }
 
-/* func_801FB300 */
 MATCH static void Scene_CedarWoodsBunyanPart2Run(void) {
     u8* step = &g_ScenarioState.step;
 
@@ -76,7 +73,6 @@ MATCH static void Scene_CedarWoodsBunyanPart2Run(void) {
 
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801FB36C */
 MATCH static void Scene_CedarWoodsBunyanPart3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:

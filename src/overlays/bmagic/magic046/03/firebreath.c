@@ -7,7 +7,6 @@ static void BMagic_FirebreathBreathMoteSetMatrix();
 static void BMagic_FirebreathBreathMoteDrawFlare(void);
 static void BMagic_FirebreathBreathMoteDraw(void);
 
-/* func_801EEC28 */
 MATCH static void BMagic_FirebreathBreathTask(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
@@ -18,7 +17,6 @@ MATCH static void BMagic_FirebreathBreathTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(D_801EFF3C, BMagic_FirebreathBreathMoteRun);
 }
 
-/* func_801EED28 */
 MATCH static void BMagic_FirebreathBreathStart(void) {
     PartyMember* task;
     PartyMember* battler;
@@ -52,11 +50,8 @@ MATCH static void BMagic_FirebreathBreathStart(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEF70 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEFB4 */
 MATCH static void BMagic_FirebreathBreathRun(void) {
     /* Retail dispatches a stack copy of the handlers. */
     StepHandlers3 handlers;
@@ -65,7 +60,6 @@ MATCH static void BMagic_FirebreathBreathRun(void) {
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
 }
 
-/* func_801EF014 */
 MATCH void BMagic_FirebreathBreathPlace(void) {
     PartyMember* work;
     PartyMember* actor;
@@ -83,7 +77,6 @@ MATCH void BMagic_FirebreathBreathPlace(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF090 */
 MATCH static void BMagic_FirebreathBreathSpawnMotes(void) {
     u8 slot;
     u8 tick;
@@ -111,7 +104,6 @@ MATCH static void BMagic_FirebreathBreathSpawnMotes(void) {
 
 #include "overlays/bmagic/shared/Effect_DispatchStep.h"
 
-/* func_801EF250 */
 MATCH static void BMagic_FirebreathBreathEnemyStart(void) {
     g_Self                         = g_BattleEffectBattler;
     BATTLE_ACTIVE_WORK->param.tick = 0;
@@ -123,12 +115,10 @@ MATCH static void BMagic_FirebreathBreathEnemyStart(void) {
 
 #include "overlays/bmagic/shared/Effect_AddActor.h"
 
-/* func_801EF304 */
 MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
-/* func_801EF324 */
 MATCH static void BMagic_FirebreathBreathMoteRun(void) {
     /* Retail dispatches a stack copy of the handlers. */
     StepHandlers3 handlers;
@@ -142,7 +132,6 @@ MATCH static void BMagic_FirebreathBreathMoteRun(void) {
     }
 }
 
-/* func_801EF3B8 */
 MATCH void BMagic_FirebreathBreathMoteStart(void) {
     PartyMember* member;
     PartyMember* actor;
@@ -181,7 +170,6 @@ MATCH void BMagic_FirebreathBreathMoteStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* func_801EF540 */
 MATCH void BMagic_FirebreathBreathMoteFlow(void) {
     s32 angle;
     s32 phase;
@@ -202,7 +190,6 @@ MATCH void BMagic_FirebreathBreathMoteFlow(void) {
     }
 }
 
-/* func_801EF660 */
 MATCH void BMagic_FirebreathBreathMoteFade(void) {
     s32 angle;
     s32 phase;
@@ -230,7 +217,6 @@ MATCH void BMagic_FirebreathBreathMoteFade(void) {
 }
 
 /* Draw the magic046 glow quad around the effect: the radius grows with byte 0x09, the shade with the timer (byte 0x0A). */
-/* func_801EF7E8 */
 MATCH static void BMagic_FirebreathBreathMoteDraw(void) {
     POLY_GT4* prim;
     s32       tpage;
@@ -260,7 +246,6 @@ MATCH static void BMagic_FirebreathBreathMoteDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_GT4));
 }
 
-/* func_801EFB90 */
 MATCH static void BMagic_FirebreathBreathMoteSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
@@ -274,7 +259,6 @@ MATCH static void BMagic_FirebreathBreathMoteSetMatrix(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(BATTLE_ACTIVE_WORK);
 }
 
-/* func_801EFC48 */
 MATCH static void BMagic_FirebreathBreathMoteDrawFlare(void) {
     POLY_G3* prim;
     long     depth;
@@ -308,8 +292,6 @@ MATCH static void BMagic_FirebreathBreathMoteDrawFlare(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
-
-/* func_801EFED0 */
 
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 

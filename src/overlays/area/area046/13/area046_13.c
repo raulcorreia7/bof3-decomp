@@ -59,7 +59,6 @@ MATCH static void Area_StartScrollRoute0(void) {
     Area_ScrollStartRoute(0);
 }
 
-/* func_801F2DA8 */
 MATCH static s32 Area_PressSwitch(void) {
     s32 bit;
 

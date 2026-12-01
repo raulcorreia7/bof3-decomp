@@ -11,14 +11,12 @@
 #define MAGIC219_ORBIT_ANGLE g_ScratchPad.cells.words[1]
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-/* D_801EFA04 */
 extern Callback     g_BMagicMagmaBreathRecordHandlers[];
 extern BattleEffect D_801EFA14[];
 #define BMAGIC_EFFECT_SLOTS D_801EFA14
 #define BMAGIC_EFFECT_COUNT 32
 u32 func_800AF720(s32 start, s32 end, s32 value);
 
-/* D_801EEC04 */
 extern StepHandlers4 g_BMagicMagmaBreathStepHandlers;
 extern u8            D_801EF9E8[];
 

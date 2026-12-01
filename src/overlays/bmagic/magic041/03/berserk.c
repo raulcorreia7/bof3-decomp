@@ -4,7 +4,6 @@
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
 /* Places the effect on its battler and spawns its eight numbered parts and one mode-1 part, counting each. */
-/* func_801EECB0 */
 MATCH static void BMagic_BerserkStart(void) {
     PartyMember* battler;
     u8           slot;
@@ -33,7 +32,6 @@ MATCH static void BMagic_BerserkStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-/* func_801EEE14 */
 MATCH static void BMagic_BerserkTint(void) {
     u8            timer;
     PartyMember** selected;
@@ -48,7 +46,6 @@ MATCH static void BMagic_BerserkTint(void) {
     }
 }
 
-/* func_801EEEB4 */
 MATCH static void BMagic_BerserkBrighten(void) {
     u8 timer;
 
@@ -64,7 +61,6 @@ MATCH static void BMagic_BerserkBrighten(void) {
 
 #include "overlays/bmagic/shared/Effect_NextStepOnWorkLastTick.h"
 
-/* func_801EEFF8 */
 MATCH static void BMagic_BerserkFade(void) {
     g_PaletteFades[SELF(PartyMember)->arg.count].offset.r -= 2;
     g_PaletteFades[SELF(PartyMember)->arg.count].offset.g -= 1;
@@ -78,13 +74,10 @@ MATCH static void BMagic_BerserkFade(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EF190 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_BerserkRingDraw(void);
 
-/* func_801EF1D4 */
 MATCH void BMagic_BerserkRingRun(void) {
     StepHandlers3 handlers;
 
@@ -111,7 +104,6 @@ MATCH void func_801EF27C(void) {
     }
 }
 
-/* func_801EF308 */
 MATCH void BMagic_BerserkRingGrow(void) {
     u8 timer;
 
@@ -135,7 +127,6 @@ MATCH void func_801EF358(void) {
     }
 }
 
-/* func_801EF3D0 */
 MATCH void BMagic_BerserkGlowRun(void) {
     StepHandlers4 handlers;
 
@@ -166,7 +157,6 @@ MATCH void func_801EF484(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* Draws the effect's ring of 64 red quads, each joining the inner ring of jittered radius and height to the outer ring of radius 0x80. */
-/* func_801EF670 */
 MATCH static void BMagic_BerserkRingDraw(void) {
     POLY_G4* prim;
     long     depth;
@@ -220,7 +210,6 @@ MATCH static void BMagic_BerserkRingDraw(void) {
     }
 }
 
-/* func_801EFAB8 */
 MATCH static void BMagic_BerserkGlowDraw(void) {
     POLY_G3* prim;
     long     depth;

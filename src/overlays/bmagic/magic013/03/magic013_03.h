@@ -7,10 +7,8 @@
 
 extern s32 D_1F800004;
 
-/* D_801EEC04 */
 extern StepHandlers4 g_BMagicSnapStepHandlers;
 
-/* D_801F03C0 */
 extern Callback     g_BMagicSnapWaveHandlers[];
 extern u8           D_801F03D4[];
 extern Callback     D_801F03DC[];
@@ -18,7 +16,6 @@ extern Callback     D_801F03DC[];
 extern BattleEffect D_801F03E4[];
 #define BMAGIC_EFFECT_SLOTS D_801F03E4
 #define BMAGIC_EFFECT_COUNT 64
-/* func_800AED5C */
 u8 Battle_CanTarget(s32 selector, u32 battler_index);
 
 /* The wave band scratch: the wave height, the facing angle and the band shade, then the quad corners (g_ScratchPadVectors). */

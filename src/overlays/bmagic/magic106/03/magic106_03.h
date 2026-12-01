@@ -16,9 +16,7 @@ extern u8  D_801EF9F4[];
 /* The effect work rows the module runner walks (stride 0x20). */
 extern u8  D_801EF9F8[];
 
-/* func_801EF52C */
 void Effect_SetOrbitModelMatrix(void);
-/* func_801EF5F4 */
 void BMagic_DeathDrawSpark(void);
 
 u32                 BMagic_DeathSparkAlloc(void);

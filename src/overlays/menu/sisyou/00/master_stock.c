@@ -9,7 +9,6 @@ MATCH static void Menu_ResetMasterPanel(void) {
     g_MenuMasterScrollOffset = 0;
 }
 
-/* func_801D0C48 */
 MATCH void Master_PartyListOpen(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     g_MenuMasterScrollOffset = 4;
@@ -18,7 +17,6 @@ MATCH void Master_PartyListOpen(void) {
 
 /* Stock list (stride 0x140 per entry) and item count. */
 
-/* func_801D0C88 */
 MATCH void Master_PartyListSlideIn(void) {
     s32 count;
     s32 row;

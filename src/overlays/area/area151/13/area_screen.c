@@ -27,21 +27,18 @@ MATCH void func_801F305C(void) {
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F338C */
 #include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_NextStep.h"
 
 /* Area_RunStepAndSubStep_801F3410 */
 /* Area_RunStepAndSubStep_801F3410 */
-/* func_801F3410 */
 MATCH void Area_RunStepAndSubStep_801F3410(void) {
     Area_RunStep();
     Area_RunSubStepByWork0();
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F3438 */
 #include "overlays/area/shared/Area_RunStep.h"
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
@@ -53,12 +50,10 @@ MATCH void Area_RunStepAndSubStep_801F3410(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F35FC */
 #include "overlays/area/shared/Area_RunSubStepByWork0.h"
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
-/* func_801F36C0 */
 MATCH void Area_RaiseHUDBanner(void) {
     Actor* actor;
 
@@ -85,7 +80,6 @@ done:
 
 #include "overlays/area/shared/Area_CountHUDBannerHold.h"
 
-/* func_801F3898 */
 MATCH void Area_StepHUDBannerDown(void) {
     Actor* actor;
     /* FAKE: value pinned to v0. */

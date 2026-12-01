@@ -5,7 +5,6 @@ static void BMagic_NotingStart(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
 
-/* func_801EED04 */
 MATCH static void BMagic_NotingStart(void) {
     PartyMember* work;
     u16*         dest;
@@ -53,16 +52,12 @@ MATCH static void BMagic_NotingStart(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-/* func_801EEFC0 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF004 */
 MATCH void BMagic_NotingTargetRun(void) {
     SYS_DISPATCH_TASK(g_BMagicNotingTargetStepHandlers, 2, g_Self);
 }
 
-/* func_801EF048 */
 MATCH void BMagic_NotingTargetStart(void) {
     PartyMember* battler;
     PartyMember* work;
@@ -102,7 +97,6 @@ MATCH void BMagic_NotingTargetStart(void) {
     SELF(PartyMember)->timer = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
 }
 
-/* func_801EF23C */
 MATCH void BMagic_NotingTargetFadeUp(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r += 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g += 1;
@@ -112,7 +106,6 @@ MATCH void BMagic_NotingTargetFadeUp(void) {
     }
 }
 
-/* func_801EF348 */
 MATCH void BMagic_NotingTargetFadeDown(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r -= 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g -= 1;
@@ -126,12 +119,10 @@ MATCH void BMagic_NotingTargetFadeDown(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
 
-/* func_801EF4E0 */
 MATCH void BMagic_NotingSparkleRun(void) {
     SYS_DISPATCH_TASK(D_801EF8B4, 1, g_Self);
 }
 
-/* func_801EF524 */
 MATCH void BMagic_NotingSparkleDraw(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801EF8B4 + 1, SELF(PartyMember)->header.step);
@@ -141,7 +132,6 @@ MATCH void BMagic_NotingSparkleDraw(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EF5BC */
 MATCH void BMagic_NotingSparklePlace(void) {
     s32          angle;
     u8           count;
@@ -174,7 +164,6 @@ MATCH void BMagic_NotingSparklePlace(void) {
     }
 }
 
-/* func_801EF7A0 */
 MATCH void BMagic_NotingSparkleEnd(void) {
     PartyMember* work;
 
@@ -185,11 +174,7 @@ MATCH void BMagic_NotingSparkleEnd(void) {
     }
 }
 
-/* func_801EF7EC */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801EF850 */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
 

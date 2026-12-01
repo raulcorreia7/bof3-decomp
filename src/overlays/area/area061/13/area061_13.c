@@ -1,7 +1,6 @@
 /* area061: one source file; the bytes show no boundary inside this image. */
 #include "area061_13.h"
 
-/* func_801F2C04 */
 MATCH static s32 Area_AnswerMasterApprenticeOffer(void) {
     s8 sel;
 
@@ -25,17 +24,14 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
-/* func_801F2CB0 */
 MATCH static void Area_AnswerMasterComeBackStronger(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA061_MASTER_COME_BACK_STRONGER);
 }
 
-/* func_801F2CF4 */
 MATCH static void Area_AnswerMasterComeBackStronger_801F2CF4(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA061_MASTER_COME_BACK_STRONGER);
 }
 
-/* func_801F2D38 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;

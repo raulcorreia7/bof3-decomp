@@ -4,7 +4,6 @@
 
 #include "overlays/plchar/shared/Char_RunFacingProbe.h"
 
-/* func_801CFC8C */
 MATCH void PlChar_RunFacingInteract(void) {
     CHAR_RUN_FACING_PROBE()
 }

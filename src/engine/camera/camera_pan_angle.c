@@ -1,13 +1,11 @@
 /* The camera pan to an angle: run, start, step and end. */
 #include "engine/game/00/game_00.h"
 
-/* func_8019A8B4 */
 MATCH void Camera_PanAngleRun(void) {
     g_CameraAnglePanModeHandlers[SELF(Actor)->header.mode]();
     g_AreaCameraRefreshCount = 2;
 }
 
-/* func_8019A904 */
 /* Sets the per-frame step from the camera angle to the actor's angle over its timer frames, then starts the step mode. */
 MATCH void Camera_PanAngleStart(void) {
     Actor* work;
@@ -30,7 +28,6 @@ MATCH void Camera_PanAngleStart(void) {
     work->header.mode = 1;
 }
 
-/* func_8019AA44 */
 /* Adds the step to the camera angle for each of the timer frames, then moves to the end mode. */
 MATCH void Camera_PanAngleStep(void) {
     Actor*  work;
@@ -49,7 +46,6 @@ MATCH void Camera_PanAngleStep(void) {
     work->header.mode = 2;
 }
 
-/* func_8019AAFC */
 /* Sets the camera angle to the actor's angle, clears the camera-moving flag and frees the actor. */
 MATCH void Camera_PanAngleEnd(void) {
     Actor* work;

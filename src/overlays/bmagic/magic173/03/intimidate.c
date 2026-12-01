@@ -9,14 +9,12 @@ static void Effect_ClearTrail();
 static void BMagic_IntimidateDrawImpactBurst(void);
 
 /* BMagic_IntimidateUpdate */
-/* func_801EEC04 */
 MATCH static void BMagic_IntimidateUpdate(void) {
     Callback handlers[2] = {BMagic_IntimidateInit, Effect_MarkDamagedOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
-/* func_801EEC5C */
 MATCH static void BMagic_IntimidateInit(void) {
     u32          i;
     u8           slot;
@@ -48,11 +46,8 @@ MATCH static void BMagic_IntimidateInit(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEDF0 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEE34 */
 MATCH static void BMagic_IntimidateStreakUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicIntimidateStreakStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->pick.variant != 0) {
@@ -66,7 +61,6 @@ MATCH static void BMagic_IntimidateStreakUpdate(void) {
     }
 }
 
-/* func_801EEEEC */
 MATCH static void BMagic_IntimidateStreakPlace(void) {
     PartyMember* target;
     u8           battler_index;
@@ -122,7 +116,6 @@ MATCH static void BMagic_IntimidateStreakPlace(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* func_801EF148 */
 MATCH static void BMagic_IntimidateStreakFly(void) {
     VECTOR       pos;
     PartyMember* target;
@@ -173,7 +166,6 @@ MATCH static void BMagic_IntimidateStreakFly(void) {
     }
 }
 
-/* func_801EF3D8 */
 MATCH static void BMagic_IntimidateStreakSlide(void) {
     u8 timer;
 
@@ -190,11 +182,8 @@ MATCH static void BMagic_IntimidateStreakSlide(void) {
     }
 }
 
-/* func_801EF484 */
-
 #include "overlays/bmagic/shared/Effect_EndTrail.h"
 
-/* func_801EF4EC */
 MATCH static void BMagic_IntimidateDrawStreakNarrow(void) {
     POLY_G4* prim;
     s32      tpage;
@@ -249,7 +238,6 @@ MATCH static void BMagic_IntimidateDrawStreakNarrow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-/* func_801EFA34 */
 MATCH static void BMagic_IntimidateDrawStreakWide(void) {
     POLY_G4* prim;
     s32      tpage;
@@ -341,15 +329,10 @@ MATCH static void BMagic_IntimidateDrawStreakWide(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-/* func_801F02B0 */
-
 #include "overlays/bmagic/shared/Effect_RecordTrail.h"
-
-/* func_801F03A0 */
 
 #include "overlays/bmagic/shared/Effect_ClearTrail.h"
 
-/* func_801F0488 */
 MATCH static void BMagic_IntimidateImpactUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicIntimidateImpactStepHandlers, SELF(PartyMember)->header.step);
@@ -363,7 +346,6 @@ MATCH static void BMagic_IntimidateImpactUpdate(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801F0540 */
 MATCH static void BMagic_IntimidateImpactPlace(void) {
     SELF(PartyMember)->unk_25       = 0x1D;
     SELF(PartyMember)->unk_26       = 0;
@@ -383,7 +365,6 @@ MATCH static void BMagic_IntimidateImpactPlace(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801F0648 */
 MATCH static void BMagic_IntimidateImpactRise(void) {
     u8 timer;
 
@@ -395,7 +376,6 @@ MATCH static void BMagic_IntimidateImpactRise(void) {
     }
 }
 
-/* func_801F06B0 */
 MATCH static void BMagic_IntimidateImpactPlay(void) {
     Script_AnimStepOnce();
     if (Script_AnimStepOnce() != 0u) {
@@ -405,7 +385,6 @@ MATCH static void BMagic_IntimidateImpactPlay(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-/* func_801F075C */
 MATCH static void BMagic_IntimidateDrawImpactBurst(void) {
     POLY_G3* prim;
     s32      i;

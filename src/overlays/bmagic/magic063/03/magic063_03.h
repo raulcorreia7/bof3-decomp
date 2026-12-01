@@ -8,7 +8,6 @@
 extern StepHandlers5 D_801EEC04;
 extern Callback      D_801F040C[];
 
-/* D_801F0440 */
 extern Callback g_BMagicSuddenDeathOrbitHandlers[];
 extern u8       D_801F0454[];
 extern u8       D_801F0470[];
@@ -25,9 +24,7 @@ extern s16 D_801F042C[];
 extern s16 D_801F0434[];
 /* The phase each wedge adds to the effect tick. */
 extern u8  D_801F043C[];
-/* func_801EF994 */
 void       Effect_SetOrbitModelMatrix(void);
-/* func_801EFA5C */
 void       BMagic_SuddenDeathMoteDraw(void);
 u32        BMagic_SuddenDeathMoteAlloc(void);
 void       func_801F03B0(void);

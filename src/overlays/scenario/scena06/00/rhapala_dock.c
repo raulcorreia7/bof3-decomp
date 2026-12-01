@@ -1,7 +1,6 @@
 /* scena06: rhapala dock. */
 #include "scena06_00.h"
 
-/* func_801F7C6C */
 MATCH void Scene_RhapalaDockPart1Run(void) {
     u8 slot;
 
@@ -118,7 +117,6 @@ MATCH void Scene_RhapalaDockPart1Run(void) {
     }
 }
 
-/* func_801F8188 */
 MATCH void Scene_RhapalaDockPart2Run(void) {
     u8  slot;
     u8* char_slots;
@@ -281,7 +279,6 @@ MATCH void Scene_RhapalaDockPart2Run(void) {
     }
 }
 
-/* func_801F8B50 */
 MATCH void Scene_RhapalaDockPart3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -380,7 +377,6 @@ MATCH void Scene_RhapalaDockPart3Run(void) {
     }
 }
 
-/* func_801F8F18 */
 MATCH void Scene_RhapalaDockPart4Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -424,7 +420,6 @@ MATCH void Scene_RhapalaDockPart4Run(void) {
     }
 }
 
-/* func_801F90C0 */
 MATCH void Scene_RhapalaDockPart5Run(void) {
     u8 count;
     u8 slot;

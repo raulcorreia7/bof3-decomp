@@ -2,7 +2,6 @@
 #include "area193_13.h"
 #include "menu/save_data.h"
 
-/* func_801F2C70 */
 #include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
 
 MATCH s32 func_801F2C9C(void) {
@@ -14,7 +13,6 @@ MATCH s32 func_801F2C9C(void) {
     }
 }
 
-/* func_801F2CFC */
 MATCH static void Area_RefillWaterJugs(void) {
     g_UIMessageRequest = D_801F3A10[g_UIMessageChoice];
     if (g_UIMessageChoice == 1) {
@@ -23,7 +21,6 @@ MATCH static void Area_RefillWaterJugs(void) {
     }
 }
 
-/* func_801F2D70 */
 MATCH static void Area_AnswerPickRecordPair_801F2D70(void) {
     Actor* record;
 

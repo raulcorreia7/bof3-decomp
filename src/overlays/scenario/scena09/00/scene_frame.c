@@ -48,7 +48,6 @@ MATCH static void func_801F7424(Actor* actor) {
     }
 }
 
-/* func_801F7574 */
 MATCH static void Scene_ClearWorkRows(void) {
     SparkParticle* particle;
     u8             i;
@@ -119,16 +118,13 @@ MATCH static void func_801F76D0(void) {
     } while (i < 32);
 }
 
-/* func_801F78D0 */
 #include "overlays/scenario/shared/Scene_RunFrame.h"
 
-/* func_801F790C */
 MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
 /* starts the scene events of the area and cell the party enters */
-/* func_801F7920 */
 MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER) {
         if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x2F)) {
@@ -397,12 +393,10 @@ MATCH void Scene_ModeEnterArea(void) {
     g_ScenarioState.mode_02 = 2;
 }
 
-/* func_801F83D8 */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-/* func_801F8414 */
 MATCH static void Scene_ModeIdle(void) {
 }
 

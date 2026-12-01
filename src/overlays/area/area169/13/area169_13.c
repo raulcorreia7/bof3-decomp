@@ -1,7 +1,6 @@
 /* area169: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area169_13.h"
 
-/* func_801F2C04 */
 MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3A90, SELF(Actor)->header.step);
 }
@@ -28,8 +27,6 @@ MATCH void func_801F2C48(void) {
     AREA_ENTRY_CELL_AWAY_STEP(192, 1)
     Area_Update();
 }
-
-/* func_801F2DCC */
 
 #include "overlays/area/shared/Actor_AdvanceWhenPartyNear.h"
 

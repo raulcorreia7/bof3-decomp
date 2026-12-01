@@ -18,12 +18,10 @@ static void Battle_GeneIconFindSlot(void);
 static void func_800AD8D8(void);
 static void func_800AD930(void);
 
-/* func_800AD26C */
 MATCH void Battle_RunGeneIcon(void) {
     Battle_DispatchEffect(&g_BattleGeneIconStepHandlers);
 }
 
-/* func_800AD2EC */
 MATCH void Battle_GeneIconStart(void) {
     volatile u8* record;
     PartyMember* ptr;
@@ -107,7 +105,6 @@ MATCH static void Battle_GeneIconPlace(void) {
     }
 }
 
-/* func_800AD5C8 */
 MATCH static void Battle_GeneIconFindSlot(void) {
     PartyMember*  work;
     u8            count;
@@ -131,7 +128,6 @@ MATCH static void Battle_GeneIconFindSlot(void) {
     SELF(PartyMember)->header.step--;
 }
 
-/* func_800AD67C */
 MATCH void Battle_EndEffect(void) {
     Effect_Reset();
 }
@@ -222,7 +218,6 @@ MATCH static void func_800AD930(void) {
     }
 }
 
-/* func_800AD9AC */
 MATCH void Battle_EndEffect_800AD9AC(void) {
     Effect_Reset();
 }
@@ -301,12 +296,10 @@ MATCH void func_800ADB74(void) {
     }
 }
 
-/* func_800ADCA4 */
 MATCH void Battle_EndEffect_800ADCA4(void) {
     Effect_Reset();
 }
 
-/* func_800ADCC4 */
 MATCH void Battle_RunCommandGridIcon(void) {
     Battle_DispatchEffect(&g_BattleCommandGridIconStepHandlers);
 }

@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801AFFD8 */
 MATCH void Game_ProjectWorldPoint(const void* world_position, void* screen_xy, void* projection) {
     VECTOR  projected;
     SVECTOR rot;

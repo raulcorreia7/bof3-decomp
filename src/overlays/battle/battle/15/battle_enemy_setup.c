@@ -1,17 +1,14 @@
 /* The enemy setup of a battle: the scripted encounter and the enemy init. */
 #include "battle_15.h"
 
-/* func_800ABBE0 */
 MATCH void Battle_LoadScriptedEncounter(void) {
     Battle_LoadEncounterEnemies();
     g_BattleLoadScriptedEncounterHandlers[g_Battle.encounter]();
 }
 
-/* func_800ABC28 */
 MATCH static void Battle_DoNothing_800ABC28(void) {
 }
 
-/* func_800ABC30 */
 MATCH void Battle_InitEnemies(void) {
     s32 loop_count;
     s32 count;

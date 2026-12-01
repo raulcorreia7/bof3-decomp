@@ -10,50 +10,40 @@ static u8   Boss_RunBattleEventSet2(u32 mode);
 static void Boss_ChooseBattleEndingSet2(void);
 static void Boss_EndBattleSet2(void);
 
-/* func_800C1804 */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
 #include "overlays/boss/shared/Boss_InitEnemy2.h"
 
-/* func_800C18AC */
 MATCH static void func_800C18AC(s32 mode) {
     D_800C1B60[(u8)mode]();
 }
 
-/* func_800C18E4 */
 MATCH void Boss_DoNothing(void) {
 }
 
-/* func_800C18EC */
 MATCH void Boss_DoNothing_800C18EC(void) {
 }
 
-/* func_800C18F4 */
 MATCH void Boss_DoNothing_800C18F4(void) {
 }
 
-/* func_800C18FC */
 MATCH void func_800C18FC(void) {
     SYS_DISPATCH_TASK(D_800C1B6C, 1, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_InitEnemy3.h"
 
-/* func_800C19A4 */
 MATCH static void func_800C19A4(s32 mode) {
     D_800C1B9C[(u8)mode]();
 }
 
 /* Boss_DoNothing_800C19DC */
-/* func_800C19DC */
 MATCH void Boss_DoNothing_800C19DC(void) {
 }
 
-/* func_800C19E4 */
 MATCH void Boss_DoNothing_800C19E4(void) {
 }
 
-/* func_800C19EC */
 MATCH void Boss_DoNothing_800C19EC(void) {
 }
 

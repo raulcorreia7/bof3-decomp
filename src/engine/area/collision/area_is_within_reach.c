@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801C7498 */
 MATCH bool Area_IsWithinReach(s32 from_x, s32 from_y, s32 to_x, s32 to_y, u8 reach, u8 other_reach) {
     s32 combined_limit;
     s32 extent;

@@ -2,7 +2,6 @@
 #include "area099_13.h"
 
 /* Advances the actor by its velocity, damps vz by 0x700 and requests script 0x51 when it lands. */
-/* func_801F2FD4 */
 MATCH void Area_HopStep(void) {
     Actor* actor;
     Actor* task;
@@ -39,14 +38,12 @@ MATCH void Area_HopStep(void) {
     }
 }
 
-/* func_801F30A8 */
 MATCH static void Area_BoumoreToggleSceneFlag31(void) {
     SYS_ToggleFlag(g_SceneFlags, 31);
 }
 
 /* Area_SetCellCodeFromFlags */
 /* Area_SetCellCodeFromFlags */
-/* func_801F30D0 */
 MATCH static void Area_SetCellCodeFromFlags(void) {
     u8* flags;
 

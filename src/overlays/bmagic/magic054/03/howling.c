@@ -1,7 +1,6 @@
 /* magic054: one source file; the bytes show no boundary inside this image. */
 #include "magic054_03.h"
 
-/* func_801EEC2C */
 MATCH void BMagic_HowlingTask(void) {
     StepHandlers4 table;
 
@@ -10,7 +9,6 @@ MATCH void BMagic_HowlingTask(void) {
 }
 
 /* Spawns one effect slot per living battler on the selected side, marks each slot busy, and otherwise applies the encounter 0x37 damage flags and advances the local work. */
-/* func_801EEC98 */
 MATCH static void BMagic_HowlingStart(void) {
     PartyMember* member;
     PartyMember* saved;
@@ -88,11 +86,8 @@ MATCH static void BMagic_HowlingStart(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.h"
 
-/* func_801EF158 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF19C */
 MATCH void BMagic_HowlingChildRun(void) {
     StepHandlers6 handlers;
 
@@ -103,7 +98,6 @@ MATCH void BMagic_HowlingChildRun(void) {
     }
 }
 
-/* func_801EF238 */
 MATCH static void BMagic_HowlingChildStart(void) {
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->param.tick].pos.x.fixed;
@@ -124,7 +118,6 @@ MATCH static void BMagic_HowlingChildStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* func_801EF3A4 */
 MATCH static void BMagic_HowlingChildOut(void) {
     Script_AnimStepLoop();
     SELF(PartyMember)->work[0] += SELF(PartyMember)->work[3];
@@ -137,7 +130,6 @@ MATCH static void BMagic_HowlingChildOut(void) {
     }
 }
 
-/* func_801EF43C */
 MATCH static void BMagic_HowlingChildHold(void) {
     u8 timer;
 
@@ -151,7 +143,6 @@ MATCH static void BMagic_HowlingChildHold(void) {
     }
 }
 
-/* func_801EF4A8 */
 MATCH static void BMagic_HowlingChildBack(void) {
     PartyMember* member;
 
@@ -166,7 +157,6 @@ MATCH static void BMagic_HowlingChildBack(void) {
     }
 }
 
-/* func_801EF534 */
 MATCH static void BMagic_HowlingChildEnd(void) {
     u8 value;
     u8 value2;

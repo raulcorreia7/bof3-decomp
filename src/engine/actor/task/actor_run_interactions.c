@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801A06D8 */
 MATCH u32 Actor_RunInteractions(void) {
     Actor* actor;
     u32    result;

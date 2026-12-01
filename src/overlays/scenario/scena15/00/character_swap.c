@@ -2,7 +2,6 @@
 #include "scena15_00.h"
 
 /* Step script: the cutscene that swaps the party's loaded character, then the area changes that follow it. */
-/* func_801FB788 */
 MATCH void Scene_CharacterSwapRun(void) {
     SpawnedActor* actor;
     s32           slot;

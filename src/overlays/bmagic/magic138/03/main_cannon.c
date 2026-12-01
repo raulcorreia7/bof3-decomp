@@ -29,7 +29,6 @@ MATCH static void func_801EEC88(void) {
     saved_work->header.mode += 1;
 }
 
-/* func_801EED60 */
 MATCH static void BMagic_MainCannonFire(void) {
     PartyMember* saved_work;
     u8           slot;
@@ -59,7 +58,6 @@ MATCH static void BMagic_MainCannonFire(void) {
     }
 }
 
-/* func_801EEED8 */
 MATCH static void BMagic_MainCannonEnd(void) {
     PartyMember* saved_work;
 
@@ -74,11 +72,8 @@ MATCH static void BMagic_MainCannonEnd(void) {
     }
 }
 
-/* func_801EEF60 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEFA4 */
 MATCH void BMagic_MainCannonShellRun(void) {
     StepHandlers3 handlers;
 
@@ -91,7 +86,6 @@ MATCH void BMagic_MainCannonShellRun(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EF04C */
 MATCH void BMagic_MainCannonShellAim(void) {
     s32 left;
 
@@ -137,7 +131,6 @@ MATCH void BMagic_MainCannonShellAim(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF3A0 */
 MATCH void BMagic_MainCannonShellFly(void) {
     u8 slot;
 
@@ -171,12 +164,10 @@ MATCH void BMagic_MainCannonShellFly(void) {
     Script_AnimStepLoop();
 }
 
-/* func_801EF50C */
 MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
-/* func_801EF52C */
 MATCH void BMagic_MainCannonBlastRun(void) {
     StepHandlers3 handlers;
 
@@ -189,7 +180,6 @@ MATCH void BMagic_MainCannonBlastRun(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EF5D0 */
 MATCH void BMagic_MainCannonBlastStart(void) {
     PartyMember* work;
     SELF(PartyMember)->unk_29 = 0;

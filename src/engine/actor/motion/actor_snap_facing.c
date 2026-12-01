@@ -1,7 +1,6 @@
 /* The facing snap of an actor. */
 #include "engine/game/00/game_00.h"
 
-/* func_801BB8E8 */
 MATCH void Actor_SnapFacing(u8 first_facing, u8 second_facing, u8 facing) {
     Actor* work;
     u8     current;
@@ -22,7 +21,6 @@ MATCH void Actor_SnapFacing(u8 first_facing, u8 second_facing, u8 facing) {
     }
 }
 
-/* func_801BB934 */
 MATCH bool Actor_SnapFacingByCells(s32 first_index, s32 second_index, s8 route_value, s32 expected_value) {
     s32 expected;
 

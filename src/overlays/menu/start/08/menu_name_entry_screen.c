@@ -3,7 +3,6 @@
 
 /* Start-overlay state bytes and the prompt bank this unit walks. */
 
-/* func_801E6388 */
 MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
     s32 base_x = overlay_x;
     s32 base_y = overlay_y;
@@ -130,7 +129,6 @@ MATCH static void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
 #define CONTROLS_ICON_SHADE       0x7F
 #define CONTROLS_SPRITE_SHADE     0x80
 
-/* func_801E6784 */
 MATCH static s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     SPRT*   sprite;
     UvRect* rect;
@@ -239,7 +237,6 @@ MATCH static void func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-/* func_801E7000 */
 MATCH void Menu_DrawNameEntryScreen(void) {
     s32 resource;
 

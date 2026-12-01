@@ -3,12 +3,10 @@
 
 static void func_801F4158_area168(s32 index, s32 row);
 
-/* func_801F3D6C */
 MATCH static void Area_MainHallPanelRun(void) {
     SYS_DISPATCH_BYTE(D_801F4B2C + 0x74, SELF(Actor)->header.step);
 }
 
-/* func_801F3DB0 */
 MATCH static void Area_MainHallPanelStart(void) {
     Actor* scratch;
     Actor* work;
@@ -27,7 +25,6 @@ MATCH static void Area_MainHallPanelStart(void) {
     func_801F4158_area168(1, 2);
 }
 
-/* func_801F3E18 */
 MATCH static void Area_MainHallPanelWaitParty(void) {
     bool found;
     s32  i;
@@ -55,7 +52,6 @@ MATCH static void Area_MainHallPanelWaitParty(void) {
     func_801F4158_area168(1, 2);
 }
 
-/* func_801F3F54 */
 MATCH static void Area_MainHallPanelOpen(void) {
     Actor* work;
 
@@ -68,7 +64,6 @@ MATCH static void Area_MainHallPanelOpen(void) {
     func_801F4158_area168(1, 3);
 }
 
-/* func_801F3FBC */
 MATCH static void Area_MainHallPanelWaitClear(void) {
     bool found;
     s32  i;
@@ -93,7 +88,6 @@ MATCH static void Area_MainHallPanelWaitClear(void) {
     func_801F4158_area168(1, 3);
 }
 
-/* func_801F40D8 */
 MATCH static void Area_MainHallPanelClose(void) {
     Actor* work;
 
@@ -148,12 +142,10 @@ MATCH static void func_801F4158_area168(s32 index, s32 row) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)layer, sizeof(POLY_FT4));
 }
 
-/* func_801F44B0 */
 MATCH static void Area_MainHallCondLiftRun(void) {
     SYS_DISPATCH_BYTE(D_801F4B2C + 0x8C, SELF(Actor)->header.step);
 }
 
-/* func_801F44F4 */
 MATCH static void Area_MainHallCondLiftPlace(void) {
     s32  entry;
     s32  pair;
@@ -179,7 +171,6 @@ MATCH static void Area_MainHallCondLiftPlace(void) {
     Area_Update();
 }
 
-/* func_801F4634 */
 MATCH static void Area_MainHallCondLiftWait(void) {
     u8* state;
 
@@ -197,7 +188,6 @@ MATCH static void Area_MainHallCondLiftWait(void) {
     Area_Update();
 }
 
-/* func_801F46F8 */
 MATCH static void Area_AnswerTestKeyCard(void) {
     u16 message;
 
@@ -221,14 +211,12 @@ MATCH void func_801F4764(void) {
 
 #include "overlays/area/shared/UI_MessageClearRequest.h"
 
-/* func_801F4848 */
 MATCH static void Area_AnswerTestKeyCard_801F4848(void) {
     u16 message;
 
     AREA168_TEST_KEY_CARD();
 }
 
-/* func_801F48B4 */
 MATCH static s32 Area_AnswerTestKeyCard_801F48B4(void) {
     u16 message;
 
@@ -254,7 +242,6 @@ MATCH static void func_801F4920(void) {
     }
 }
 
-/* func_801F4980 */
 MATCH static void Area_StartEvent3BStepA(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -262,7 +249,6 @@ MATCH static void Area_StartEvent3BStepA(void) {
     }
 }
 
-/* func_801F49D4 */
 MATCH static void Area_AnswerNavigatorExplain(void) {
     if (g_UIMessageChoice == 0) {
         g_UIMessageRequest = MSG_AREA168_NAVIGATOR_EXPLAIN;

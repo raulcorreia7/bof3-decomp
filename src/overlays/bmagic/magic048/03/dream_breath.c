@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-/* func_801EEC70 */
 MATCH static void BMagic_DreamBreathStart(void) {
     PartyMember* work;
     u32          slot;
@@ -32,15 +31,12 @@ MATCH static void BMagic_DreamBreathStart(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEE70 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_DreamBreathMotePushMatrix(void);
 static void BMagic_DreamBreathMoteDraw(void);
 static void BMagic_DreamBreathTargetMeanZ(void);
 
-/* func_801EEEB4 */
 MATCH static void BMagic_DreamBreathMoteRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicDreamBreathMoteStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
@@ -110,7 +106,6 @@ MATCH void func_801EF158(void) {
 }
 
 /* Draw the magic048 ring as 32 shaded quads standing between two radii round the effect, tinted at the outer edge by the timer. */
-/* func_801EF234 */
 MATCH static void BMagic_DreamBreathMoteDraw(void) {
     POLY_G4* prim;
     long     depth;
@@ -155,7 +150,6 @@ MATCH static void BMagic_DreamBreathMoteDraw(void) {
     }
 }
 
-/* func_801EF5C8 */
 MATCH static void BMagic_DreamBreathMotePushMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
@@ -167,7 +161,6 @@ MATCH static void BMagic_DreamBreathMotePushMatrix(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-/* func_801EF6A0 */
 MATCH static void BMagic_DreamBreathTargetMeanZ(void) {
     u8   i;
     s32* sum;

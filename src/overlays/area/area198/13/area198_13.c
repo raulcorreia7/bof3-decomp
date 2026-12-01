@@ -5,18 +5,15 @@ static void Area_MyriaFightFadePalette(s32 scale);
 
 /* area198's code in link order: one translation unit for the whole .text run. */
 
-/* func_801F2C04 */
 MATCH static s32 Area_MyriaFightFadeRun(void) {
     SYS_DISPATCH_BYTE(g_AreaMyriaFightFadeStepHandlers, SELF(Actor)->header.step);
 }
 
-/* func_801F2C48 */
 MATCH void Area_MyriaFightFadeStart(void) {
     Area_MyriaFightFadePalette(0);
     SELF(Actor)->header.step += 1;
 }
 
-/* func_801F2C80 */
 MATCH static void Area_MyriaFightFadeWait(void) {
     volatile u8* work;
     u8           flag;
@@ -28,7 +25,6 @@ MATCH static void Area_MyriaFightFadeWait(void) {
     }
 }
 
-/* func_801F2CB8 */
 MATCH static void Area_MyriaFightFadeIn(void) {
     SELF(Actor)->timer += 1;
     Area_MyriaFightFadePalette(SELF(Actor)->timer);
@@ -37,7 +33,6 @@ MATCH static void Area_MyriaFightFadeIn(void) {
     }
 }
 
-/* func_801F2D28 */
 MATCH static void Area_MyriaFightFadePalette(s32 scale) {
     s32        block;
     u16*       destination;
@@ -77,7 +72,6 @@ MATCH static void Area_MyriaFightFadePalette(s32 scale) {
     g_GfxPalettePending = 1;
 }
 
-/* func_801F2E04 */
 MATCH static void Area_StartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
     GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F4324);
@@ -272,7 +266,6 @@ MATCH static void func_801F3854(void) {
     g_ScriptState->cursor -= 2;
 }
 
-/* func_801F39B4 */
 MATCH static void Area_StartPaletteAnimation_801F39B4(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
     GFX_PaletteStartAnimation(SELF(u8), D_801F4368);
@@ -281,7 +274,6 @@ MATCH static void Area_StartPaletteAnimation_801F39B4(void) {
     Script_Select(0);
 }
 
-/* func_801F3A24 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 MATCH static void func_801F3A68(void) {

@@ -16,7 +16,6 @@ extern u8 D_801460E8;
 extern u8 D_80146871;
 
 /* g_SceneModeTasks */
-/* D_801FE26C */
 extern Callback           g_SceneModeTasks[];
 extern u8                 D_801FE280[];
 extern SceneActorCallback D_801FE308[66];
@@ -24,7 +23,6 @@ extern SceneActorCallback D_801FE308[66];
 extern u8 D_801FE350;
 extern s8 (*D_801FE35C[])(void);
 
-/* func_801F7AE4 */
 void Area_AddSpark(void);
 
 void func_801FD28C(s32 variant);

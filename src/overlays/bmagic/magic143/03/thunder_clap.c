@@ -3,14 +3,12 @@
 
 void BMagic_ThunderClapStart(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_ThunderClapTask(void) {
     Callback handlers[2] = {BMagic_ThunderClapStart, func_801EED24};
 
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
-/* func_801EEC5C */
 MATCH static void BMagic_ThunderClapStart(void) {
     PartyMember* src;
     u32          slot;
@@ -31,14 +29,11 @@ MATCH static void BMagic_ThunderClapStart(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-/* func_801EED70 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitter_mask);
 static void BMagic_ThunderClapBoltDrawFlash(void);
 
-/* func_801EEDB4 */
 MATCH static void BMagic_ThunderClapBoltRun(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
     func_800AF764();
@@ -60,7 +55,6 @@ MATCH static void BMagic_ThunderClapBoltRun(void) {
     }
 }
 
-/* func_801EEF10 */
 MATCH static void BMagic_ThunderClapBoltStart(void) {
     SELF(PartyMember)->param.tick = RANDOM_MASK(15);
     SELF(PartyMember)->arg.count  = 0;
@@ -68,7 +62,6 @@ MATCH static void BMagic_ThunderClapBoltStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* func_801EEF78 */
 MATCH static void BMagic_ThunderClapBoltRise(void) {
     u8 timer;
 
@@ -84,7 +77,6 @@ MATCH static void BMagic_ThunderClapBoltRise(void) {
     }
 }
 
-/* func_801EF054 */
 MATCH static void BMagic_ThunderClapBoltFade(void) {
     u8  timer;
     u8* selector;
@@ -106,7 +98,6 @@ MATCH static void BMagic_ThunderClapBoltFade(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
 
 /* Draws twenty-three steps of four quads: the ring sways with the effect counter and its radius jitters by jitter_mask. */
-/* func_801EF23C */
 MATCH static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitter_mask) {
     POLY_G4* prim;
     long     p;
@@ -218,7 +209,6 @@ MATCH static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s1
 
 #include "overlays/bmagic/shared/Effect_DrawBolt.h"
 
-/* func_801EFC74 */
 MATCH static void BMagic_ThunderClapBoltDrawFlash(void) {
     POLY_G3* prim;
     s32*     radius;

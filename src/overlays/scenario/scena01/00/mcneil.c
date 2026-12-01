@@ -5,7 +5,6 @@
 #include "shared/Area_DrawDimQuad.h"
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801FBF30 */
 MATCH static void Scene_McneilRun(void) {
     u8 v;
 

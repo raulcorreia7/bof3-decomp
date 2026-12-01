@@ -5,10 +5,8 @@
 
 #include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
-/* func_801CFE54 */
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
-/* func_801CFE98 */
 #include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
 Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurnGarr, PlChar_RunStepScriptGarr, func_801B2D54};

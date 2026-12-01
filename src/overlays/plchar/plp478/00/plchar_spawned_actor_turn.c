@@ -3,24 +3,20 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptNinaAdult.h"
 
-/* func_801CF488 */
 MATCH void PlChar_RunSpawnedActorTurnMode(void) {
     SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeHandlers, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_ClaimSpawnedSlotStep.h"
 
-/* func_801CF4CC */
 MATCH void PlChar_StartSpawnedActorTurn(void) {
     PlChar_ClaimSpawnedSlotStep();
 }
 
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
 
-/* func_801CF650 */
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
-/* func_801CF694 */
 #include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
 Callback g_PlCharReiRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, func_801B2D54};

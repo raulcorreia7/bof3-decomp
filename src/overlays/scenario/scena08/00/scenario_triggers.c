@@ -7,7 +7,6 @@
 #include "engine/area/collision/collision.h"
 #include "engine/sound/sound.h"
 
-/* func_801FC21C */
 MATCH static void Scene_Mode7Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -72,7 +71,6 @@ MATCH static void Scene_Mode7Run(void) {
 }
 
 /* Scene 08 step script: the balcony scene, the party transition and the return to the world map. */
-/* func_801FC45C */
 MATCH static void Scene_Mode8Run(void) {
     u8 slot;
 
@@ -304,7 +302,6 @@ MATCH static void Scene_Mode8Run(void) {
     }
 }
 
-/* func_801FD07C */
 MATCH static void Scene_SpawnTwoPartyActors(void) {
     s16* counter;
     s32  first;
@@ -333,7 +330,6 @@ MATCH static void Scene_SpawnTwoPartyActors(void) {
     Script_Begin(0x36, 0);
 }
 
-/* func_801FD1A4 */
 MATCH static void Scene_Mode9Run(void) {
     SpawnedActor* record;
     u8*           progress;
@@ -418,7 +414,6 @@ MATCH static void Scene_Mode9Run(void) {
     }
 }
 
-/* func_801FD400 */
 MATCH static void Scene_Mode10Run(void) {
     u8 slot;
 
@@ -469,7 +464,6 @@ MATCH static void Scene_Mode10Run(void) {
 }
 
 /* Step script: the party loads, the Rei collapse cutscene, the scripted battle and the chapter advance. */
-/* func_801FD704 */
 MATCH static void Scene_Mode11Run(void) {
     u8  slot;
     s32 x;
@@ -704,7 +698,6 @@ MATCH static void Scene_Mode11Run(void) {
     }
 }
 
-/* func_801FDF84 */
 MATCH static void Scene_SetUpRei(void) {
     g_Characters[CHAR_INDEX_REI].exp += 10000;
     Char_ApplyLevelUps(CHAR_INDEX_REI);
@@ -719,7 +712,6 @@ MATCH static void Scene_SetUpRei(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-/* func_801FE058 */
 MATCH static void Scene_Mode7Begin(void) {
     g_ScriptVars[0] = 0;
     Game_SetScriptActive();
@@ -728,7 +720,6 @@ MATCH static void Scene_Mode7Begin(void) {
     g_ScenarioState.step     = 0;
 }
 
-/* func_801FE0A0 */
 MATCH static void Scene_Mode7BeginAtStep10(void) {
     g_ScriptVars[0] = 0;
     Game_SetScriptActive();
@@ -736,7 +727,6 @@ MATCH static void Scene_Mode7BeginAtStep10(void) {
     g_ScenarioState.step     = 0xA;
 }
 
-/* func_801FE0E0 */
 MATCH static void Scene_Mode10Begin(void) {
     g_ScriptVars[0] = 0;
     Game_SetScriptActive();
@@ -745,7 +735,6 @@ MATCH static void Scene_Mode10Begin(void) {
     SYS_SetFlag(g_SceneFlags, 19);
 }
 
-/* func_801FE12C */
 MATCH void Scene_ReplacePassportWithOldPassport(void) {
     s32 index;
     u8* item;
@@ -761,7 +750,6 @@ MATCH void Scene_ReplacePassportWithOldPassport(void) {
     } while ((index & BYTE_MASK) < 0x20U);
 }
 
-/* func_801FE170 */
 MATCH static s8 Scene_Scenario8TestStepTrigger(s32 x, s32 y) {
     if ((g_GameAreaId == AREA_ID_DAUNA_MINE_ADULT) && (x == TO_COORD(51) + COORD_HALF) && ((FIX_INT(y) - 39) < 2U)) {
         if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
@@ -787,7 +775,6 @@ block_7:
 }
 
 /* Starts the scene script for the cell at x, y in the mine, the Cedar Woods house, the farm, the Ogre Road and the Mikba checkpoint; returns 1 when one starts. */
-/* func_801FE2A0 */
 MATCH static s8 Scene_Scenario8TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_DAUNA_MINE_ADULT && !SYS_TestFlag(g_SceneFlags, 5) && (u32)(FIX_INT(x) - 0x1C) < 2 && (u32)(FIX_INT(y) - 0x2B) < 2) {
         g_ScenarioState.state_04 = 4;
@@ -850,7 +837,6 @@ MATCH static s8 Scene_Scenario8TestArriveTrigger(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801FE698 */
 MATCH static void Scene_SetPartyWhelp(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_WHELP, EMI_FAMILY_PL);
     g_Game.party_size = 0;
@@ -858,19 +844,16 @@ MATCH static void Scene_SetPartyWhelp(void) {
     Party_LoadPalettes();
 }
 
-/* func_801FE6DC */
 MATCH static void Scene_SetPartyRyuAdult(void) {
     g_Characters[g_CharSlot[10]].party_flags &= ~PARTY_FLAG_JOINED;
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
 }
 
-/* func_801FE740 */
 MATCH static void Party_JoinGarr(void) {
     Party_MemberJoin(CHAR_ID_GARR);
 }
 
-/* func_801FE760 */
 MATCH static void Party_LoadAndJoinRyuGarrAdult(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_REI, EMI_FAMILY_PL);
     g_Game.party_size = 0;
@@ -881,7 +864,6 @@ MATCH static void Party_LoadAndJoinRyuGarrAdult(void) {
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuAdultGarrNinaAdult.h"
 
-/* func_801FE800 */
 MATCH static void Party_JoinRyuNinaReiAdult(void) {
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
@@ -890,13 +872,11 @@ MATCH static void Party_JoinRyuNinaReiAdult(void) {
     Party_LoadPalettes();
 }
 
-/* func_801FE840 */
 MATCH static void Party_LoadAndJoinRyuNinaReiAdult(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_REI, EMI_FAMILY_PL);
     Party_JoinRyuNinaReiAdult();
 }
 
-/* func_801FE874 */
 MATCH static void Party_RemoveGarr(void) {
     Party_MemberRemove(CHAR_ID_GARR);
 }

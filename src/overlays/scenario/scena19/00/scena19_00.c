@@ -8,17 +8,14 @@ MATCH static void func_801F6C0C(void) {
     SYS_DISPATCH_INDEX(D_801F6DD0, index);
 }
 
-/* func_801F6C40 */
 MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
-/* func_801F6C54 */
 MATCH void Scene_ModeEnterArea(void) {
     D_80146872 = 2;
 }
 
-/* func_801F6C68 */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
@@ -39,23 +36,19 @@ MATCH static void func_801F6CA4(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-/* func_801F6D50 */
 MATCH static void Scene_ModeIdle_801F6D50(void) {
 }
 
-/* func_801F6D58 */
 MATCH static s32 Scene_Scenario19TestArriveTrigger(void) {
     return 0;
 }
 
-/* func_801F6D60 */
 MATCH static s32 Scene_Scenario19TestStepTrigger(void) {
     return 0;
 }
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.h"
 
-/* func_801F6DB4 */
 MATCH static void Scene_ModeIdle_801F6DB4(void) {
 }
 

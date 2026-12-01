@@ -8,7 +8,6 @@
 #include "area/effects.h"
 
 void            func_801F3C3C(s32 value);
-/* func_801F8358 */
 void            Scene_RunActorEvent(void);
 extern u16      D_800E4C1E;
 extern s8       D_80144EC0;
@@ -60,7 +59,6 @@ extern SceneTimerSpawn D_801FDE40[12];
 extern u8              D_801FDE88[4];
 extern u8              D_801FDE8C[];
 extern u8              D_801FDF7C[];
-/* D_801FDF8C */
 extern u8              D_801FDFC4;
 
 /* The record D_801FDFBC points at: a world position the burst draws around and its size. */
@@ -127,7 +125,6 @@ extern s32                 D_800E81D8;
 extern s32                 D_800E81DC;
 extern s32                 D_800E81E0;
 extern Scena07BurstBuffer* D_801FDFC0;
-/* func_801F9330 */
 void                       Scene_DrawBurstRings(Scena07BurstBuffer* buffer);
 
 /* The burst rotation step Scene_TurnBurstRight and Scene_TurnBurstLeft share. Every change must keep both members matching. */
@@ -141,7 +138,6 @@ static inline void Scene_TurnBurst(s32 step) {
     }
 }
 
-/* func_801F81D4 */
 void Scene_SparkDraw(FallingSpark* spark);
 
 /* The position setup func_801F7A30 and func_801F7D6C share. Every change must keep both members matching. */
@@ -156,7 +152,6 @@ static inline void Scene_PlaceAtLead(void) {
     }
 }
 
-/* func_801F88B8 */
 void Trail_Update(Trail* trail);
 
 void      Trail_Draw(Trail* trail);
@@ -184,14 +179,10 @@ extern u8 D_801FDFC8;
         SELF(Actor)->header.step++;   \
     }
 
-/* D_801FDD14 */
-
 extern u8  D_80144EB8[];
 extern u16 D_80146258;
 extern void (*D_801FDDF0[])(FallingSpark* spark);
-/* D_801FDFA0 */
 extern u8       g_ScenePositions;
-/* D_801FDFA8 */
 extern Callback g_ScenePositionDispatch[];
 
 void Scene_ModeEnterArea(void);

@@ -5,12 +5,10 @@ static void BMagic_MindSwordStart(void);
 static void BMagic_MindSwordSparkDraw(void);
 static void BMagic_MindSwordFlashDraw(void);
 
-/* func_801EEC38 */
 MATCH static void BMagic_MindSwordTask(void) {
     BMagic_DispatchTaskPair(BMagic_MindSwordStart, func_801EEDA4);
 }
 
-/* func_801EEC90 */
 MATCH static void BMagic_MindSwordStart(void) {
     u32 slot;
     s32 i;
@@ -32,11 +30,8 @@ MATCH static void BMagic_MindSwordStart(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEE04 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEE48 */
 MATCH void BMagic_MindSwordBladeRun(void) {
     StepHandlers6 handlers;
 
@@ -52,7 +47,6 @@ MATCH void BMagic_MindSwordBladeRun(void) {
     }
 }
 
-/* func_801EEF28 */
 MATCH void BMagic_MindSwordBladeAppear(void) {
     PartyMember* battler;
     u8           value;
@@ -75,7 +69,6 @@ MATCH void BMagic_MindSwordBladeAppear(void) {
     }
 }
 
-/* func_801EF04C */
 MATCH void BMagic_MindSwordBladeSpin(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer;
@@ -101,7 +94,6 @@ MATCH void func_801EF0B8(void) {
     }
 }
 
-/* func_801EF118 */
 MATCH void BMagic_MindSwordBladeFly(void) {
     PartyMember* actor;
     VECTOR       pos;
@@ -132,7 +124,6 @@ MATCH void BMagic_MindSwordBladeFly(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF298 */
 MATCH void BMagic_MindSwordBladeBurst(void) {
     u8 slot;
     u8 i;
@@ -163,7 +154,6 @@ MATCH void BMagic_MindSwordBladeBurst(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-/* func_801EF478 */
 MATCH static void BMagic_MindSwordBladeDrawLead(void) {
     POLY_G4* prim;
     s32      i;
@@ -243,7 +233,6 @@ MATCH static void BMagic_MindSwordBladeDrawLead(void) {
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
 }
 
-/* func_801EFB6C */
 MATCH static void BMagic_MindSwordBladeDraw(void) {
     POLY_G4* prim;
     s32      tpage;
@@ -298,7 +287,6 @@ MATCH static void BMagic_MindSwordBladeDraw(void) {
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
 }
 
-/* func_801F0064 */
 MATCH void BMagic_MindSwordSparkRun(void) {
     StepHandlers3 handlers;
 
@@ -310,7 +298,6 @@ MATCH void BMagic_MindSwordSparkRun(void) {
     }
 }
 
-/* func_801F0100 */
 MATCH void BMagic_MindSwordSparkStart(void) {
     PartyMember* actor;
     PartyMember* work;
@@ -334,7 +321,6 @@ MATCH void BMagic_MindSwordSparkStart(void) {
     }
 }
 
-/* func_801F020C */
 MATCH void BMagic_MindSwordSparkGrow(void) {
     u8 counter;
 
@@ -348,12 +334,10 @@ MATCH void BMagic_MindSwordSparkGrow(void) {
     }
 }
 
-/* func_801F0290 */
 MATCH void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(8);
 }
 
-/* func_801F0308 */
 MATCH static void BMagic_MindSwordSparkDraw(void) {
     POLY_G4* prim;
     s32      tpage;
@@ -378,7 +362,6 @@ MATCH static void BMagic_MindSwordSparkDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(POLY_G4));
 }
 
-/* func_801F04F4 */
 MATCH void BMagic_MindSwordFlashRun(void) {
     StepHandlers4 handlers;
 
@@ -398,7 +381,6 @@ MATCH void func_801F05A4(void) {
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
 }
 
-/* func_801F05F4 */
 MATCH void BMagic_MindSwordFlashGrow(void) {
     u8 timer;
 
@@ -415,7 +397,6 @@ MATCH void Effect_TickOnTimerZero_801F0684(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* func_801F0790 */
 MATCH static void BMagic_MindSwordFlashDraw(void) {
     POLY_G3* prim;
     long     depth;

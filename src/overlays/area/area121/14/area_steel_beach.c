@@ -7,7 +7,6 @@ static void Area_UpdateRunGauge(void);
 static void Area_SteelBeachWalkLeaderStep(void);
 static u8   Area_StartTurn(s32 direction, s32 previous);
 
-/* func_801F4B00 */
 MATCH static void Area_RunStepGauge(void) {
     (*g_AreaStepGaugeHandlers[SELF(Actor)->header.step])();
     Area_UpdateRunGauge();
@@ -15,14 +14,12 @@ MATCH static void Area_RunStepGauge(void) {
 
 #include "overlays/area/shared/Area_WalkByPad.h"
 
-/* func_801F4B4C */
 MATCH static void Area_SteelBeachWalkLeaderByPad(s32 input) {
     AREA_WALK_BY_PAD(Area_TryFreeFacingStep, Area_TestViewInput_801F55EC, Area_InteractStep);
 }
 
 #include "overlays/area/shared/Actor_FacingToward.h"
 
-/* func_801F5028 */
 MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, u8 dir) {
     s32 tries;
 
@@ -45,12 +42,10 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, u8 dir) {
 
 #include "overlays/area/shared/Area_SteelBeachInteractStep.h"
 
-/* func_801F50F4 */
 #include "overlays/area/shared/Area_InteractStep.h"
 
 #include "overlays/area/shared/Area_SteelBeachProbeStep.h"
 
-/* func_801F5268 */
 #include "overlays/area/shared/Area_TryFreeFacingStep.h"
 
 MATCH static void func_801F5324(void) {
@@ -70,14 +65,12 @@ MATCH static void func_801F5324(void) {
 
 #include "overlays/area/shared/Area_WalkStep.h"
 
-/* func_801F5380 */
 MATCH static void Area_SteelBeachWalkLeaderStep(void) {
     AREA_WALK_STEP(Area_SteelBeachWalkLeaderByPad);
 }
 
 #include "overlays/area/shared/Game_RequestMenuOnInput.h"
 
-/* func_801F55EC */
 MATCH static bool Area_TestViewInput_801F55EC(void) {
     if (g_Game.flags & 0x2000) {
         return 0;
@@ -98,7 +91,6 @@ MATCH static bool Area_TestViewInput_801F55EC(void) {
 
 #include "overlays/area/shared/Area_UpdateRunGauge.h"
 
-/* func_801F5918 */
 MATCH static void Area_RunMode_801F5918(void) {
     SYS_DISPATCH_BYTE(D_801F64E8 + 0x3BC, SELF(Actor)->header.mode);
 }
@@ -109,7 +101,6 @@ MATCH static void Area_RunMode_801F5918(void) {
 
 #include "overlays/area/shared/Area_UpdateTorchGauge.h"
 
-/* func_801F5B90 */
 #include "overlays/area/shared/Area_TorchGaugeUpdate.h"
 
 #include "overlays/area/shared/Area_FollowLeaderDraw.h"
@@ -139,7 +130,6 @@ MATCH static void func_801F6068(void) {
 
 #include "overlays/area/shared/Area_DrawRisingGroundQuad.h"
 
-/* func_801F60F4 */
 MATCH void Area_DrawRisingGroundQuad(void* actor) {
     AREA_DRAW_RISING_GROUND_QUAD();
 }

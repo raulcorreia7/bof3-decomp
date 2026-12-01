@@ -89,7 +89,6 @@ MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shad
 
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.h"
 
-/* func_801D8C58 */
 MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(D_801E5844, D_801E5848, g_MenuExperienceSprites)}
 
 #include "overlays/menu/shared/Menu_DrawCursorFrame.h"
@@ -108,12 +107,10 @@ s32 Char_GetExpForLevel(s32 character, s32 level);
 
 #include "overlays/menu/shared/Menu_DrawEquipment.h"
 
-/* func_801D98C0 */
 #include "overlays/menu/shared/Menu_DrawFormationPreview.h"
 
 #include "overlays/menu/shared/Menu_DrawIcon.h"
 
-/* func_801DA120 */
 MATCH void Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u16 icon_clut, u8 icon_shade) {
     UI_DrawPanelIcon(icon_x, icon_y, icon_u, icon_v, icon_clut, icon_shade);
 }

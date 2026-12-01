@@ -1,7 +1,6 @@
 /* area059: one source file; the bytes show no boundary inside this image. */
 #include "area059_13.h"
 
-/* func_801F2C04 */
 MATCH static void UI_MessageAnswerOpen(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA059_MASTER_ACCEPT_APPRENTICE, MSG_AREA059_MASTER_FAREWELL);
 }
@@ -16,25 +15,21 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
-/* func_801F2CA8 */
 MATCH static void Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA059_MASTER_FAREWELL);
 }
 
-/* func_801F2CEC */
 MATCH static void Area_AnswerMasterFarewell_801F2CEC(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA059_MASTER_FAREWELL);
 }
 
 #include "area/map.h"
 
-/* func_801F2D30 */
 /* Enters the Wyndia basement teleporter area. */
 #include "overlays/area/shared/Area_EnterWyndiaTeleporter.h"
 
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 
-/* func_801F2D90 */
 MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(71, 8, 0);
     Area_CellSetCode(72, 8, 0);
@@ -44,7 +39,6 @@ MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(73, 9, 0);
 }
 
-/* func_801F2E08 */
 MATCH static void Area_SetCellCodes(void) {
     Area_CellSetCode(71, 8, 192);
     Area_CellSetCode(72, 8, 192);
@@ -54,7 +48,6 @@ MATCH static void Area_SetCellCodes(void) {
     Area_CellSetCode(73, 9, 161);
 }
 
-/* func_801F2E80 */
 MATCH static s32 Area_TestStepTrigger(s32 x, s32 y) {
     return Area_StepIntoTrigger(x, y, 0x29);
 }
@@ -92,7 +85,6 @@ MATCH static s32 func_801F2F34(void) {
     return 0;
 }
 
-/* func_801F2FD0 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_SnapToGround.h"

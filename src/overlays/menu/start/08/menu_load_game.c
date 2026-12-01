@@ -1,19 +1,16 @@
 /* The load game steps: card scan, slot choice, verify and restore. */
 #include "start_08.h"
 
-/* func_801E4ED4 */
 MATCH void Menu_RunLoadGame(void) {
     SYS_DISPATCH_BYTE(g_MenuLoadGameStepHandlers, g_MenuCampStep);
 }
 
-/* func_801E4F10 */
 MATCH void Menu_LoadGameFadeIn(void) {
     UI_ModeSet(UI_MODE_FADE_IN);
     g_MenuStartTimer = 3;
     g_MenuCampStep += 1;
 }
 
-/* func_801E4F50 */
 MATCH void Menu_LoadGameHeaderIn(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, (g_MenuStartTimer * 20 + 0x12) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
@@ -25,7 +22,6 @@ MATCH void Menu_LoadGameHeaderIn(void) {
     }
 }
 
-/* func_801E4FFC */
 MATCH void Menu_LoadGameShowChecking(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
@@ -37,7 +33,6 @@ MATCH void Menu_LoadGameShowChecking(void) {
 
 /* start_08.h declares the card-port cell u8; retail stores it with `sw`, and the etc/start/09 view owns the same cell as an s32. */
 
-/* func_801E5078 */
 MATCH void Menu_LoadGameScanCards(void) {
     s32 port;
     s32 first_status;
@@ -81,7 +76,6 @@ MATCH void Menu_LoadGameScanCards(void) {
     g_MenuCampStep += 1;
 }
 
-/* func_801E524C */
 MATCH void Menu_LoadGameCardPanelIn(void) {
     s8 count;
 
@@ -98,7 +92,6 @@ MATCH void Menu_LoadGameCardPanelIn(void) {
     }
 }
 
-/* func_801E5320 */
 MATCH void Menu_LoadGameChooseCard(void) {
     u32  prev;
     u8   prev_byte;
@@ -136,7 +129,6 @@ MATCH void Menu_LoadGameChooseCard(void) {
     }
 }
 
-/* func_801E54A4 */
 MATCH void Menu_LoadGameReadDirectory(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
@@ -160,7 +152,6 @@ queue_cue:
     g_MenuCampStep = 0xD;
 }
 
-/* func_801E55B8 */
 MATCH void Menu_LoadGameCardPanelOut(void) {
     s8 count;
 
@@ -174,7 +165,6 @@ MATCH void Menu_LoadGameCardPanelOut(void) {
     }
 }
 
-/* func_801E5674 */
 MATCH void Menu_LoadGameSlotsIn(void) {
     s8 count;
 
@@ -194,7 +184,6 @@ MATCH void Menu_LoadGameSlotsIn(void) {
 /* The staged shop record is a 0x1C-byte slot and the byte at +0x15 marks the slot hidden (0xFF); g_SaveSlots[0].bytes.card_index is that byte of the first slot, so the cursor's slot sits one stride per index above it. */
 #define SHOP_SLOT_STRIDE 0x1C
 
-/* func_801E5738 */
 MATCH void Menu_LoadGameChooseSlot(void) {
     s32 pressed;
     u8  prev_slot;
@@ -239,7 +228,6 @@ MATCH void Menu_LoadGameChooseSlot(void) {
     }
 }
 
-/* func_801E590C */
 MATCH void Menu_LoadGameConfirm(void) {
     u8 count;
 
@@ -310,7 +298,6 @@ MATCH void SAVE_RunLoadVerify(void) {
     g_MenuCampStep = 0xD;
 }
 
-/* func_801E5BCC */
 MATCH void Menu_LoadGameSlotsOut(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
@@ -321,7 +308,6 @@ MATCH void Menu_LoadGameSlotsOut(void) {
     }
 }
 
-/* func_801E5C68 */
 MATCH void Menu_LoadGameReportStatus(void) {
     u8* timer;
     u16 step;
@@ -374,7 +360,6 @@ MATCH void Menu_LoadGameReportStatus(void) {
     }
 }
 
-/* func_801E5E30 */
 MATCH void Menu_LoadGameShowMessage(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
@@ -395,7 +380,6 @@ MATCH void Menu_LoadGameShowMessage(void) {
     }
 }
 
-/* func_801E5F34 */
 MATCH void Menu_LoadGameFadeOut(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();

@@ -24,7 +24,6 @@ MATCH void func_801B2D54(void) {
     }
 }
 
-/* func_801B2D90 */
 MATCH void Actor_LeaderExamineRun(void) {
     Callback handler = g_ActorLeaderExamineStepHandlers[SELF(Actor)->header.step];
 
@@ -32,7 +31,6 @@ MATCH void Actor_LeaderExamineRun(void) {
     Script_AnimStepLoop();
 }
 
-/* func_801B2DDC */
 MATCH void Actor_LeaderExamineStart(void) {
     Actor  rec;
     Actor* state;
@@ -93,7 +91,6 @@ typedef struct GameSelection {
     u8 category; /* ITEM_CATEGORY_* of the selected record */
 } GameSelection;
 
-/* func_801B2FC8 */
 MATCH void Actor_LeaderExamineChest(void) {
     GameSelection* sel;
     u8*            marks;
@@ -140,7 +137,6 @@ MATCH void Actor_LeaderExamineChest(void) {
     }
 }
 
-/* func_801B315C */
 MATCH void Actor_LeaderExamineEnd(void) {
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
         if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
@@ -161,7 +157,6 @@ typedef struct {
     u8  pad_7E[0x18]; /* 0x7E-0x95 (frame-size evidence) */
 } ScenarioRecord;
 
-/* func_801B31F0 */
 MATCH void Actor_LeaderExamineRecord(void) {
     ScenarioRecord record;
     u8             type;

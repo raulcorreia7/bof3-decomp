@@ -5,17 +5,14 @@ static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
 void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
 
 /* The commu03 overlay entry: the shared commu step byte selects the handler. */
-/* func_801D0C44 */
 MATCH static void Fairy_RunMusicRoom(void) {
     SYS_DISPATCH_BYTE(g_Commu03StepHandlers, D_801F294C);
 }
 
-/* func_801D0C80 */
 MATCH void Fairy_RunMusicRoomOpen(void) {
     SYS_DISPATCH_BYTE(g_Commu03Step0StepHandlers, D_801F294D);
 }
 
-/* func_801D0CBC */
 MATCH void Fairy_InitMusicRoom(void) {
     s32 i;
     s32 j;
@@ -32,7 +29,6 @@ MATCH void Fairy_InitMusicRoom(void) {
     D_801F294D++;
 }
 
-/* func_801D0D60 */
 MATCH void Fairy_SlideInMusicRoom(void) {
     u8 tick;
 
@@ -45,12 +41,10 @@ MATCH void Fairy_SlideInMusicRoom(void) {
     }
 }
 
-/* func_801D0DEC */
 MATCH void Fairy_RunMusicRoomSelect(void) {
     SYS_DISPATCH_BYTE(g_Commu03Step1StepHandlers, D_801F294D);
 }
 
-/* func_801D0E28 */
 MATCH void Fairy_SelectMusicTrack(void) {
     volatile u16* pad;
     s32           index;
@@ -99,7 +93,6 @@ MATCH void Fairy_SelectMusicTrack(void) {
     }
 }
 
-/* func_801D1000 */
 MATCH void Fairy_PlayMusicTrack(void) {
     if (EMI_IsReady()) {
         s16 index = D_801D1940;
@@ -110,12 +103,10 @@ MATCH void Fairy_PlayMusicTrack(void) {
     Fairy_DrawMusicRoom(0x32, 0x28);
 }
 
-/* func_801D1058 */
 MATCH void Fairy_RunMusicRoomClose(void) {
     SYS_DISPATCH_BYTE(g_Commu03Step2StepHandlers, D_801F294D);
 }
 
-/* func_801D1094 */
 MATCH void Fairy_RestoreMusicRoomBGM(void) {
     s32 bgm_offset;
 
@@ -130,7 +121,6 @@ MATCH void Fairy_RestoreMusicRoomBGM(void) {
     D_801F294D += 1;
 }
 
-/* func_801D1124 */
 MATCH void Fairy_PlayRestoredBGM(void) {
     if (EMI_IsReady() != 0) {
         SND_BGMPlay(D_801D1944, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -140,7 +130,6 @@ MATCH void Fairy_PlayRestoredBGM(void) {
     Fairy_DrawMusicRoom(0x32, 0x28);
 }
 
-/* func_801D1184 */
 MATCH void Fairy_SlideOutMusicRoom(void) {
     u8 count;
 
@@ -158,7 +147,6 @@ MATCH void Fairy_SlideOutMusicRoom(void) {
 #ifdef NON_MATCHING
 /* Draws the fairy's leave-taking screen: the cue's text in the two windows, the
  * volume labels and the left and right volume bars. */
-/* func_801D1250 */
 NON_MATCHING void Fairy_DrawMusicRoom(s16 x, s16 y) {
     s16       vol_l;
     s16       vol_r;
@@ -228,7 +216,6 @@ NON_MATCHING void Fairy_DrawMusicRoom(s16 x, s16 y) {
 INCLUDE_ASM(Fairy_DrawMusicRoom);
 #endif
 
-/* func_801D1714 */
 MATCH static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text) {
     POLY_FT4* poly;
     u16       color;

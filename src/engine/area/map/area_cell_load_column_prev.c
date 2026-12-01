@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
 /* Walks one rotated column of the 56 x 28 cell grid (row cursor from g_AreaGridRowCursor wrapping at the last row, column fixed at g_AreaGridColCursor), passing every cell to func_801545B4 and func_801541C0. */
-/* func_80152C9C */
 MATCH void Area_CellLoadColumnPrev(void) {
     s32       row;
     s32       index;

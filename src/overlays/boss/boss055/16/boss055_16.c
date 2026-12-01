@@ -21,10 +21,8 @@ static void func_800C2E04(void);
 static void func_800C2ECC(void);
 static void func_800C2FA4(void);
 
-/* func_800C1864 */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
-/* func_800C18A8 */
 MATCH static void Boss_InitEnemyScript(void) {
     EnemyBattler* enemy;
 
@@ -42,7 +40,6 @@ MATCH static void Boss_InitEnemyScript(void) {
     Script_AnimStepLoop();
 }
 
-/* func_800C1960 */
 #include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void func_800C19A4(void) {
@@ -60,7 +57,6 @@ MATCH static void func_800C19FC(void) {
     SELF(PartyMember)->header.step = 0;
 }
 
-/* func_800C1A48 */
 #include "overlays/boss/shared/Boss_RunStep2.h"
 
 MATCH static void func_800C1A8C(void) {
@@ -83,7 +79,6 @@ MATCH static void func_800C1B08(void) {
     SELF(PartyMember)->param.tick = 0;
 }
 
-/* func_800C1B6C */
 MATCH static void Boss_RunStep3(void) {
     SYS_DISPATCH_TASK(D_800C35AC, 2, g_Self);
 }
@@ -95,7 +90,6 @@ MATCH static void func_800C1BB0(void) {
 
 #include "overlays/boss/shared/Boss_RaiseEffectPlaying.h"
 
-/* func_800C1C40 */
 MATCH static void Boss_RunStep4(void) {
     SYS_DISPATCH_TASK(D_800C35B4, 2, g_Self);
 }
@@ -107,7 +101,6 @@ MATCH static void func_800C1C84(void) {
     SELF(PartyMember)->header.step = 1;
 }
 
-/* func_800C1CFC */
 MATCH static void Boss_StartDeath(void) {
     EnemyBattler* work;
 
@@ -122,7 +115,6 @@ MATCH static void Boss_StartDeath(void) {
     SELF(PartyMember)->sub.step    = 0;
 }
 
-/* func_800C1D8C */
 MATCH static void Boss_RunStep5(void) {
     SYS_DISPATCH_TASK(D_800C35CC, 2, g_Self);
 }
@@ -248,31 +240,25 @@ MATCH static void func_800C227C(void) {
     }
 }
 
-/* func_800C22F0 */
 MATCH static void Boss_EnemyScriptMode(u8 index) {
     g_BossEnemyScriptModeHandlers[index]();
 }
 
-/* func_800C2328 */
 MATCH static void Boss_DoNothing(void) {
 }
 
-/* func_800C2330 */
 MATCH static void Boss_DoNothing_800C2330(void) {
 }
 
-/* func_800C2338 */
 MATCH static void Boss_DoNothing_800C2338(void) {
 }
 
-/* func_800C2340 */
 MATCH static void Boss_StartEffectAction(u8 mode, u8 index, u8 value) {
     Boss_SpawnEnemyEffect(mode, index);
     SELF(PartyMember)->param.tick = 1;
     g_Battle.work                 = value;
 }
 
-/* func_800C238C */
 MATCH static void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
     u32    effect_slot;
     Cpy16* src;
@@ -323,7 +309,6 @@ MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(0);
 }
 
-/* func_800C26D4 */
 MATCH static void Boss_RunEffectMode(void) {
     g_BattleCurrentEnemy = g_BattleEnemyBattlers;
     g_BossEffectModeHandlers[SELF(PartyMember)->header.mode]();

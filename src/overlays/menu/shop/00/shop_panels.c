@@ -26,39 +26,32 @@ MATCH void Menu_MessagePanel(void) {
     }
 }
 
-/* func_801E2948 */
 MATCH void UI_PanelSlideOutTask_801E2948(void) {
     MENU_RETREAT_PANEL(pos.vy, MENU_PANEL_STEP_Y, MENU_PANEL_HIDDEN_Y);
 }
 
-/* func_801E2988 */
 MATCH void UI_PanelSlideInTaskTop_801E2988(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 16);
 }
 
-/* func_801E29C8 */
 MATCH void Menu_CommandsPanel(void) {
     g_ShopCommandsStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.commands.row, g_UIPanelCurrent->v.commands.selected, 0);
 }
 
-/* func_801E2A30 */
 MATCH void UI_PanelSlideOutTask_801E2A30(void) {
     MENU_RETREAT_PANEL(pos.vy, MENU_PANEL_STEP_Y, MENU_PANEL_HIDDEN_Y);
 }
 
-/* func_801E2A70 */
 MATCH void Menu_AdvancePanelY(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 38);
 }
 
-/* func_801E2AB0 */
 MATCH void Menu_ZennyPanel(void) {
     g_ShopZennyStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawZennyWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, 0, g_Zenny);
 }
 
-/* func_801E2B14 */
 MATCH void Shop_ZennyPanelSlideOut(void) {
     MenuPanelTask* task_root;
     u16            next_val;
@@ -74,7 +67,6 @@ MATCH void Shop_ZennyPanelSlideOut(void) {
     }
 }
 
-/* func_801E2B54 */
 MATCH void Menu_AdvancePanelY_801E2B54(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 38);
 }
@@ -85,7 +77,6 @@ MATCH void UI_CursorDrawPanel(void) {
 
 /* File-local declaration. */
 
-/* func_801E2BC4 */
 MATCH void Menu_CursorFramePanel(void) {
     MenuPanelTask* panel = g_UIPanelCurrent;
     u8*            bytes = (u8*)panel;
@@ -93,7 +84,6 @@ MATCH void Menu_CursorFramePanel(void) {
     Menu_DrawCursorFrame(panel->pos.vx, panel->pos.vy, D_801E5DD8[bytes[0xA]], 52, bytes[0xB], 6);
 }
 
-/* func_801E2C18 */
 MATCH void Menu_EquipStatPanel(void) {
     g_ShopEquipStatStepHandlers[g_UIPanelCurrent->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
@@ -101,17 +91,14 @@ MATCH void Menu_EquipStatPanel(void) {
                              g_UIPanelCurrent->v.equip_stat.item_id);
 }
 
-/* func_801E2C9C */
 MATCH void Menu_RetreatPanelX_801E2C9C(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_HIDDEN_X);
 }
 
-/* func_801E2CDC */
 MATCH void UI_PanelSlideRight_801E2CDC(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
-/* func_801E2D1C */
 MATCH void Shop_EquipStatPanelSlideUp(void) {
     MenuPanelTask* task_root;
     u16            next_val;
@@ -125,7 +112,6 @@ MATCH void Shop_EquipStatPanelSlideUp(void) {
     }
 }
 
-/* func_801E2D5C */
 MATCH void Shop_EquipStatPanelSlideToMember(void) {
     MenuPanelTask* panel;
     u8*            bytes;
@@ -141,23 +127,19 @@ MATCH void Shop_EquipStatPanelSlideToMember(void) {
     }
 }
 
-/* func_801E2DB4 */
 MATCH void Menu_EquipmentPanel(void) {
     g_ShopEquipmentStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawEquipmentPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]]);
 }
 
-/* func_801E2E30 */
 MATCH void Menu_RetreatPanelX(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_HIDDEN_X);
 }
 
-/* func_801E2E70 */
 MATCH void UI_PanelSlideRight_801E2E70(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 15);
 }
 
-/* func_801E2EB0 */
 MATCH void Menu_ItemsPanel(void) {
     g_ShopItemsStepHandlers[g_UIPanelCurrent->state]();
     Shop_DrawItems((MenuListPanel*)g_UIPanelCurrent);
@@ -236,17 +218,14 @@ MATCH static void Shop_DrawItems(MenuListPanel* panel) {
     Menu_DrawPanelFrame(panel->pos.x, panel->pos.y, SHOP_ITEM_LIST_FRAME_WIDTH, SHOP_ITEM_LIST_FRAME_HEIGHT);
 }
 
-/* func_801E31C4 */
 MATCH void UI_PanelSlideOutOption_801E31C4(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-/* func_801E3204 */
 MATCH void UI_PanelSlideLeft_801E3204(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 132);
 }
 
-/* func_801E3244 */
 MATCH void UI_PanelSlideLeft_801E3244(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 70);
 }
@@ -279,7 +258,6 @@ MATCH void UI_PanelSlideLeft_801E3244(void) {
 #define ITEM_COUNT_MODE_HELD         0
 #define ITEM_COUNT_MODE_EQUIPPED     1
 
-/* func_801E3284 */
 MATCH static void Shop_DrawBuyCountWindow(MenuPanelTask* task) {
     u8* entry;
     u8* icon;
@@ -333,23 +311,19 @@ MATCH static void Shop_DrawBuyCountWindow(MenuPanelTask* task) {
     UI_SpriteDraw((task->pos.vx + SHOP_COUNTS_FRAME_RIGHT_X), (task->pos.vy + SHOP_COUNTS_FRAME_BOTTOM_Y), MENU_FRAME_SPRITE_FLAT_BOTTOM_RIGHT, 0);
 }
 
-/* func_801E36F8 */
 MATCH void Shop_PanelMode8(void) {
     Shop_DrawBuyCountWindow(g_UIPanelCurrent);
 }
 
-/* func_801E3720 */
 MATCH void Menu_InventoryPanel(void) {
     g_ShopInventoryStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawInventoryWindow(g_UIPanelCurrent);
 }
 
-/* func_801E3774 */
 MATCH void UI_PanelSlideOutOption_801E3774(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-/* func_801E37B4 */
 MATCH void UI_PanelSlideLeft_801E37B4(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 75);
 }
@@ -376,7 +350,6 @@ MATCH void UI_PanelSlideLeft_801E37B4(void) {
 
 /* The shared panel task names the shop fields only by offset. */
 
-/* func_801E37F4 */
 MATCH static void Shop_DrawSaleWindow(MenuPanelTask* task) {
     char* buffer;
     u8*   record;
@@ -422,87 +395,71 @@ MATCH static void Shop_DrawSaleWindow(MenuPanelTask* task) {
 
 /* Shop panel task helper (not yet lifted; lives in this target's reviewed asm). */
 
-/* func_801E3B7C */
 MATCH void Shop_PanelMode10(void) {
     Shop_DrawSaleWindow(g_UIPanelCurrent);
 }
 
-/* func_801E3BA4 */
 MATCH void Shop_AbilityStockPanel(void) {
     g_ShopAbilityStockStepHandlers[g_UIPanelCurrent->state]();
     Shop_DrawAbilityStock(g_UIPanelCurrent);
 }
 
-/* func_801E3BF8 */
 MATCH void UI_PanelSlideOutOption_801E3BF8(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-/* func_801E3C38 */
 MATCH void UI_PanelSlideLeft_801E3C38(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 150);
 }
 
-/* func_801E3C78 */
 MATCH void UI_PanelSlideRight_801E3C78(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 40);
 }
 
-/* func_801E3CB8 */
 MATCH void UI_PanelSlideLeft(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_FLOOR_X);
 }
 
-/* func_801E3CF8 */
 MATCH void Shop_SkillListPanel(void) {
     g_ShopSkillListStepHandlers[g_UIPanelCurrent->state]();
     Shop_DrawSkillList(g_UIPanelCurrent);
 }
 
-/* func_801E3D4C */
 MATCH void UI_PanelSlideOutOption_801E3D4C(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-/* func_801E3D8C */
 MATCH void UI_PanelSlideLeft_801E3D8C(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 150);
 }
 
-/* func_801E3DCC */
 MATCH void UI_PanelSlideLeft_801E3DCC(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
-/* func_801E3E0C */
 MATCH void UI_PanelSlideRight_801E3E0C(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 150);
 }
 
 /* File-local declarations: the panel handler table selected by panel-task byte 3 and the shop draw helper are owned by this overlay. */
 
-/* func_801E3E4C */
 MATCH void Menu_CharacterPanel(void) {
     g_ShopCharacterStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawCharacterWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.member.order, 0, 0);
 }
 
-/* func_801E3EB4 */
 MATCH void Menu_RetreatPanelX_801E3EB4(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_HIDDEN_X);
 }
 
-/* func_801E3EF4 */
 MATCH void UI_PanelSlideRight_801E3EF4(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
-/* func_801E3F34 */
 MATCH void Shop_PanelMode14(void) {
     Shop_DrawSortWindow(g_UIPanelCurrent);
 }
 
-/* func_801E3F5C */
 MATCH static void Shop_DrawSortWindow(MenuPanelTask* panel) {
     u32 color;
     u8  i;
@@ -539,13 +496,11 @@ MATCH static void Shop_DrawSortWindow(MenuPanelTask* panel) {
     UI_SpriteDrawRun((u16)panel->pos.vx, ((u16)panel->pos.vy + row), g_MenuSortWindowFooter, UI_SPRITE_ALT_PAGE);
 }
 
-/* func_801E4224 */
 MATCH void Shop_PanelMode15(void) {
     g_ShopPanel15StepHandlers[g_UIPanelCurrent->state]();
     func_801E45C0(g_UIPanelCurrent);
 }
 
-/* func_801E4278 */
 MATCH void Shop_Panel15Step1(void) {
     MenuPanelTask* task_root;
     u16            next_val;
@@ -561,44 +516,36 @@ MATCH void Shop_Panel15Step1(void) {
     }
 }
 
-/* func_801E42B8 */
 MATCH void UI_PanelSlideRight_801E42B8(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 100);
 }
 
-/* func_801E42F8 */
 MATCH void UI_PanelSlideLeft_801E42F8(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
-/* func_801E4338 */
 MATCH void Shop_CuePanel(void) {
     g_ShopCueStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawCuePanel(g_UIPanelCurrent);
 }
 
-/* func_801E438C */
 MATCH void UI_PanelSlideOutOption_801E438C(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-/* func_801E43CC */
 MATCH void UI_PanelSlideLeft_801E43CC(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 140);
 }
 
-/* func_801E440C */
 MATCH void Shop_PanelMode17(void) {
     g_ShopPanel17StepHandlers[g_UIPanelCurrent->state]();
     Shop_DrawPortraitPanel(g_UIPanelCurrent);
 }
 
-/* func_801E4460 */
 MATCH void UI_PanelSlideDown_801E4460(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, SCREEN_HEIGHT);
 }
 
-/* func_801E44A0 */
 MATCH void Shop_Panel17Step2(void) {
     MenuPanelTask* task_root;
     u16            next_val;
@@ -612,18 +559,15 @@ MATCH void Shop_Panel17Step2(void) {
     }
 }
 
-/* func_801E44E0 */
 MATCH void Shop_SkillInkCountPanel(void) {
     g_ShopSkillInkCountStepHandlers[g_UIPanelCurrent->state]();
     Shop_DrawSkillInkCount(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
 }
 
-/* func_801E4540 */
 MATCH void UI_PanelSlideOutOption_801E4540(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-/* func_801E4580 */
 MATCH void UI_PanelSlideLeft_801E4580(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 210);
 }
@@ -795,7 +739,6 @@ MATCH static bool Party_HasSkill(s32 item_id) {
     return 0;
 }
 
-/* func_801E4DF4 */
 MATCH static void Menu_DrawCuePanel(MenuPanelTask* panel_task) {
     u8* bytes;
 

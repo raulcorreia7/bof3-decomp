@@ -87,12 +87,10 @@ MATCH void func_801F73BC(void) {
     }
 }
 
-/* func_801F7508 */
 #include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 #include "shared/Actor_StartFadePair.h"
 
-/* func_801F754C */
 MATCH static void Scene_FadePairStart(void) {
     ACTOR_START_FADE_PAIR(D_801FCF5C);
 }

@@ -1,7 +1,6 @@
 /* The occupied-ahead test and the turn run of an actor. */
 #include "engine/game/00/game_00.h"
 
-/* func_801A3AC8 */
 /* Returns whether another actor or a party member stands on the cell ahead. */
 MATCH bool Actor_IsAheadOccupied(Actor* record) {
     Actor* rec;
@@ -23,7 +22,6 @@ MATCH bool Actor_IsAheadOccupied(Actor* record) {
     return 1;
 }
 
-/* func_801A3B7C */
 /* Mode 10: turns the actor one facing at a time toward its target facing, then resumes the saved mode. */
 MATCH void Actor_RunTurn(Actor* entity) {
     u8  target;

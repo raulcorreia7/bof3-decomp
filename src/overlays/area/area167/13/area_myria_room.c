@@ -1,12 +1,10 @@
 /* area167: code that recurs in other area overlays. */
 #include "area167_13.h"
 
-/* func_801F35E0 */
 MATCH static void Area_MyriaWorkersCueLiftRun(void) {
     SYS_DISPATCH_BYTE(D_801F4A68 + 0x38, SELF(Actor)->header.step);
 }
 
-/* func_801F3624 */
 MATCH static void Area_MyriaWorkersCueLiftStart(void) {
     Actor* work;
     Actor* cell;
@@ -35,7 +33,6 @@ MATCH static void Area_MyriaWorkersCueLiftStart(void) {
     Area_Update();
 }
 
-/* func_801F36FC */
 MATCH static void Area_MyriaWorkersCueLiftWaitCue(void) {
     if (g_AreaSceneMode == 0x10) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
@@ -46,12 +43,10 @@ MATCH static void Area_MyriaWorkersCueLiftWaitCue(void) {
     Area_Update();
 }
 
-/* func_801F3764 */
 MATCH static void Area_MyriaWorkersCueFlagRun(void) {
     SYS_DISPATCH_BYTE(D_801F4A68 + 0x48, SELF(Actor)->header.step);
 }
 
-/* func_801F37A8 */
 MATCH static void Area_MyriaWorkersCueFlagWaitCue(void) {
     if (g_AreaSceneMode == 0x20) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
@@ -100,7 +95,6 @@ call:
 #define AREA167_EFFECT_PART_WORD ((0xBB50u << 16) | 0x9100u)
 
 /* Draws the falling effect as three widening quads, one per layer step. */
-/* func_801F39BC */
 MATCH void Area_MyriaStationWorkersFallEffectDraw(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
@@ -222,17 +216,14 @@ MATCH static void func_801F3DD4(void) {
     }
 }
 
-/* func_801F3E54 */
 MATCH static void Area_AnswerStartScript(void) {
     AREA167_START_SCRIPT_ON_IDLE();
 }
 
-/* func_801F3EB4 */
 MATCH static void Area_AnswerStartScript_801F3EB4(void) {
     AREA167_START_SCRIPT_ON_IDLE();
 }
 
-/* func_801F3F14 */
 MATCH static void Area_MyriaWorkersSetSceneMode2(void) {
     g_AreaSceneMode = 2;
 }
@@ -281,7 +272,6 @@ MATCH static void func_801F4080(void) {
     }
 }
 
-/* func_801F40F4 */
 MATCH static void Area_MyriaWorkersSkipScriptUnlessFlag75(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 75) == 0) {
         g_ScriptState->cursor += 3;
@@ -346,7 +336,6 @@ MATCH static void func_801F42C4(void) {
     }
 }
 
-/* func_801F43B8 */
 MATCH static void Area_MyriaStationWorkersSkipByCellType(void) {
     if ((g_GameCellType == 2) && (g_ScriptVars[2] == 0)) {
         g_ScriptState->cursor += 3;
@@ -358,12 +347,10 @@ MATCH static void Area_MyriaStationWorkersSkipByCellType(void) {
 
 #include "overlays/area/shared/Actor_PlaceAtFocus.h"
 
-/* func_801F446C */
 MATCH static void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }
 
-/* func_801F4480 */
 MATCH static void Area_MyriaWorkersSetSceneMode16(void) {
     g_AreaSceneMode = 0x10;
 }
@@ -488,7 +475,6 @@ MATCH void func_801F4494(void) {
     }
 }
 
-/* func_801F48B4 */
 MATCH static u8 Area_TestEventTrigger(s32 x, s32 y) {
     if (FIX_INT(y) == 102 && (u32)(FIX_INT(x) - 20) < 3) {
         Scene_StartEvent(0x20, 0);
@@ -498,7 +484,6 @@ MATCH static u8 Area_TestEventTrigger(s32 x, s32 y) {
 }
 
 /* Sets the flag bit of the trigger record that matches the two cell coordinates and starts scene event 0x20. */
-/* func_801F4914 */
 MATCH s32 Area_MyriaStationWorkersStartTrigger(s32 x, s32 y) {
     s32 i;
     s32 off;
@@ -525,7 +510,6 @@ MATCH s32 Area_MyriaStationWorkersStartTrigger(s32 x, s32 y) {
 }
 
 /* Area_MyriaWorkersInit */
-/* func_801F49F0 */
 MATCH static void Area_MyriaWorkersInit(void) {
     if ((g_GameCellType == 0) && (SYS_TestFlag(g_SceneEventFlags, 143) != 0) && (SYS_TestFlag(g_SceneEventFlags, 144) == 0)) {
         g_AreaCameraOffsetZ    = 0x980;

@@ -1,7 +1,6 @@
 /* area000: one source file; the bytes show no boundary inside this image. */
 #include "area000_13.h"
 
-/* func_801F2C04 */
 MATCH static s32 Area_AnswerPickScript(void) {
     s8  sel;
     s32 script_id;
@@ -22,7 +21,6 @@ MATCH static s32 Area_AnswerPickScript(void) {
     g_ScriptVars[3] = script_id;
 }
 
-/* func_801F2C4C */
 MATCH static void UI_MessageAnswerSelectValue(void) {
     WorldMap_SelectAnswerValue(0xFFFFu, 20, 25);
 }

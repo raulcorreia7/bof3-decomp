@@ -7,7 +7,6 @@ static s32  BMagic_ShieldVariant(void);
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
 
 /* Clears the effect slot table, then spawns one effect on each selectable battler of the targeted side at its position. */
-/* func_801EED04 */
 MATCH static void func_801EED04(void) {
     PartyMember* owner;
     u16*         dest;
@@ -71,7 +70,6 @@ MATCH static void func_801EED04(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-/* func_801EF0CC */
 MATCH static s32 BMagic_ShieldVariant(void) {
     if (g_Battle.action_type != BATTLE_ACTION_ABILITY && g_Battle.action_id == 0x136) {
         g_Battle.action_id = ABILITY_SHIELD;
@@ -79,11 +77,8 @@ MATCH static s32 BMagic_ShieldVariant(void) {
     return 0;
 }
 
-/* func_801EF108 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF14C */
 MATCH static void BMagic_ShieldBattlerUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicShieldBattlerStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -94,7 +89,6 @@ MATCH static void BMagic_ShieldBattlerUpdate(void) {
     }
 }
 
-/* func_801EF1DC */
 MATCH static void BMagic_ShieldBattlerStart(void) {
     void* battler;
     u8    count;
@@ -114,7 +108,6 @@ MATCH static void BMagic_ShieldBattlerStart(void) {
     }
 }
 
-/* func_801EF2F8 */
 MATCH static void BMagic_ShieldBattlerGlow(void) {
     PartyMember* owner;
     u8           slot;
@@ -150,7 +143,6 @@ MATCH static void BMagic_ShieldBattlerGlow(void) {
 
 #include "overlays/bmagic/shared/Effect_StepOnZeroTick.h"
 
-/* func_801EF55C */
 MATCH static void BMagic_ShieldBattlerRestore(void) {
     PartyMember* battler;
     u8           slot;

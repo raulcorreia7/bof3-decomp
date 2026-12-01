@@ -4,7 +4,6 @@
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* Starts the effect: centres the camera, queues a copy of the acting battler as effect 0x55 in mode 3, sets STP on colours 1 to 15 of the first two palettes of work row 26 and clears their colour 0, then fills bytes 0x24, 0x27 and 0x28 of the effect from the effect battler and marks the battler busy. */
-/* func_801EEC94 */
 MATCH static void BMagic_SacrificeInit(void) {
     PartyMember*     work;
     u16*             dest;
@@ -57,7 +56,6 @@ MATCH static void BMagic_SacrificeInit(void) {
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 
-/* func_801EEF3C */
 MATCH static s32 BMagic_SacrificeEnd(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
@@ -83,21 +81,17 @@ MATCH static s32 BMagic_SacrificeEnd(void) {
 
 #include "shared/Effect_StartPlaying.h"
 
-/* func_801EF1B0 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_SacrificeDrawDome(void);
 static void BMagic_SacrificeDrawShadow(void);
 
-/* func_801EF1F4 */
 MATCH void BMagic_SacrificeDomeUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeDomeStepHandlers, BMagic_SacrificeDrawDome);
 }
 
 #include "overlays/bmagic/shared/Effect_CopyBattlerCoords.h"
 
-/* func_801EF2DC */
 MATCH void BMagic_SacrificeDomeExpand(void) {
     u8 counter;
 
@@ -112,7 +106,6 @@ MATCH void BMagic_SacrificeDomeExpand(void) {
     }
 }
 
-/* func_801EF37C */
 MATCH void BMagic_SacrificeDomeEnd(void) {
     u8 count;
 
@@ -128,7 +121,6 @@ MATCH void BMagic_SacrificeDomeEnd(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* func_801EF4C0 */
 MATCH static void BMagic_SacrificeDrawDome(void) {
     POLY_GT4* prim;
     long      depth;
@@ -196,7 +188,6 @@ MATCH static void BMagic_SacrificeDrawDome(void) {
     }
 }
 
-/* func_801EFA50 */
 MATCH void BMagic_SacrificeShadowUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeShadowStepHandlers, BMagic_SacrificeDrawShadow);
 }
@@ -205,7 +196,6 @@ MATCH void Effect_CopyBattlerCoords_801EFAD8(void) {
     BMAGIC_COPY_BATTLER_COORDS();
 }
 
-/* func_801EFB38 */
 MATCH void BMagic_SacrificeShadowGrow(void) {
     PartyMember* work;
 
@@ -224,7 +214,6 @@ MATCH void BMagic_SacrificeShadowGrow(void) {
 #include "overlays/bmagic/shared/Effect_CountDownTimerCapped.h"
 
 /* Draws the shadow disc of sixteen subtractive triangles behind the battlers round the effect point. */
-/* func_801EFC74 */
 MATCH static void BMagic_SacrificeDrawShadow(void) {
     POLY_G3* prim;
     long     depth;
@@ -255,7 +244,6 @@ MATCH static void BMagic_SacrificeDrawShadow(void) {
     }
 }
 
-/* func_801EFF28 */
 MATCH void BMagic_SacrificeCloneUpdate(void) {
     StepHandlers9 handlers;
 
@@ -266,7 +254,6 @@ MATCH void BMagic_SacrificeCloneUpdate(void) {
     }
 }
 
-/* func_801EFFE8 */
 MATCH void BMagic_SacrificeCloneStart(void) {
     SELF(PartyMember)->unk_27 = BATTLE_ACTIVE_WORK->unk_27;
     SELF(PartyMember)->header.step++;
@@ -274,7 +261,6 @@ MATCH void BMagic_SacrificeCloneStart(void) {
 
 #include "overlays/bmagic/shared/Effect_PrimeTintOnScriptReady.h"
 
-/* func_801F00C8 */
 MATCH void BMagic_SacrificeCloneHide(void) {
     PartyMember* work;
     PartyMember* source;
@@ -290,7 +276,6 @@ MATCH void BMagic_SacrificeCloneHide(void) {
     }
 }
 
-/* func_801F0178 */
 MATCH void BMagic_SacrificeCloneShow(void) {
     SELF(PartyMember)->unk_5D += 0x10;
     SELF(PartyMember)->unk_5E += 0x10;
@@ -303,7 +288,6 @@ MATCH void BMagic_SacrificeCloneShow(void) {
     }
 }
 
-/* func_801F023C */
 MATCH void BMagic_SacrificeCloneCast(void) {
     PartyMember* saved;
     PartyMember* task;
@@ -342,7 +326,6 @@ MATCH void BMagic_SacrificeCloneCast(void) {
     }
 }
 
-/* func_801F042C */
 MATCH void BMagic_SacrificeCloneHold(void) {
     u8 count;
 
@@ -359,7 +342,6 @@ MATCH void BMagic_SacrificeCloneHold(void) {
     }
 }
 
-/* func_801F04EC */
 MATCH void BMagic_SacrificeCloneVanish(void) {
     PartyMember* member;
     PartyMember* work;
@@ -390,7 +372,6 @@ MATCH void BMagic_SacrificeCloneVanish(void) {
     }
 }
 
-/* func_801F0658 */
 MATCH void BMagic_SacrificeCloneReturn(void) {
     if (g_BattleEffectBattler->param.tick == 1) {
         SELF(PartyMember)->unk_5D += 0x10;
@@ -403,7 +384,6 @@ MATCH void BMagic_SacrificeCloneReturn(void) {
     }
 }
 
-/* func_801F0724 */
 MATCH void Effect_End(void) {
     Effect_Reset();
 }

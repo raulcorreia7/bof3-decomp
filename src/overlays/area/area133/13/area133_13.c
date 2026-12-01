@@ -50,5 +50,4 @@ MATCH static void func_801F2CEC(void) {
 
 #include "overlays/area/shared/Area_AddCameraOffsetY4.h"
 
-/* func_801F2DBC */
 #include "overlays/area/shared/Area_SaveLeaderFacing.h"

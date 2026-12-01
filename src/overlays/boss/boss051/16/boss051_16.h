@@ -11,9 +11,7 @@
 #include "overlays/battle/battle.h"
 
 extern Callback D_800C1804[];
-/* D_800C1DB0 */
 extern u8       g_BossEnemyScript[];
-/* D_800C1DBC */
 extern u16      g_BossEnemyActions[];
 
 #endif

@@ -170,23 +170,14 @@ typedef enum ActorScriptMotion {
 #if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_ACTOR_OPS_H_LOCAL)
 #define OVERLAY_ACTOR_OPS_H_LOCAL
 
-/* func_801A8F94 */
 u8   Script_OpsRunFlow(ScriptState* state, ScriptStream base, s32 seed);
-/* func_801A96E4 */
 void Script_OpsRunSound(ScriptState* state, ScriptStream base);
-/* func_801A9944 */
 u8   Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value);
-/* func_801A9DE8 */
 u8   Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value);
-/* func_801AA470 */
 u8   Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value);
-/* func_801AAB00 */
 u8   Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u8 value);
-/* func_801AB458 */
 u8   Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value);
-/* func_801AB8B0 */
 s32  Script_OpsRunSpawn(ScriptState* state, ScriptStream table, s32 value);
-/* func_801ABA24 */
 u8   Script_OpsRunFace(ScriptState* sub, ScriptStream target, u8 value);
 
 #endif

@@ -14,10 +14,8 @@ extern u8          D_800C3180[];
 extern u16         g_BossBeydEnemyActions[];
 extern u16         D_800C3194[];
 extern Callback    g_BossBeydEnemyScriptModeHandlers[];
-/* D_800C3274 */
 extern Callback    g_BossEnemy3StepHandlers[];
 extern Callback    g_BossBeydStepHandlers[];
-/* D_800C32A0 */
 extern Callback    g_BossEnemy4ModeHandlers[];
 extern u8          D_800C32A8[];
 extern u8          D_800C32B4;

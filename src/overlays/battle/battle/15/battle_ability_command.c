@@ -4,24 +4,20 @@
 static void Battle_InitAbilityPanel(void);
 static bool Battle_IsAbilityLocked(void);
 
-/* func_80096F00 */
 MATCH void Battle_RunAbilityCommand(void) {
     g_BattleAbilityCommandStepHandlers[g_Battle.ui_step]();
 }
 
-/* func_80096F3C */
 MATCH void Battle_RunAbilityCommandMode(void) {
     g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode + 6u]();
 }
 
-/* func_80096F78 */
 MATCH void Battle_AddMessageAndStep(void) {
     u8* temp;
 
     BATTLE_ADD_MESSAGE_AND_STEP();
 }
 
-/* func_80096FBC */
 MATCH void Battle_SetCommandType(void) {
     u32 flags;
     u8  stage;
@@ -60,7 +56,6 @@ typedef struct BattleSelectionScratch {
 
 #ifdef NON_MATCHING
 /* FAKE: retail reads D_801454F4 as flat bytes; the owner declares rows. */
-/* func_8009704C */
 NON_MATCHING void Battle_ChooseAbility(void) {
     u8*                     phase;
     BattleSelectionScratch* sel;
@@ -196,7 +191,6 @@ INCLUDE_ASM(Battle_ChooseAbility);
 /* reports whether the current character may select the type stored in
  * the active selection-scratch entry.
  */
-/* func_80097574 */
 MATCH static bool Battle_IsAbilityLocked(void) {
     u8* slot = (u8*)&D_80148656;
     u8* entry;
@@ -205,12 +199,10 @@ MATCH static bool Battle_IsAbilityLocked(void) {
     return (Char_CanUseAbility(2, *slot, entry[g_UIPanelTasks[16].v.abilities.cursor]) & BYTE_MASK) == 0;
 }
 
-/* func_800975D4 */
 MATCH void Battle_ResetAbilitySelection(void) {
     Battle_ResetSelectionState();
 }
 
-/* func_8009761C */
 MATCH void Battle_RouteAbilityTarget(void) {
     u8* entry;
     u8  flags;
@@ -240,7 +232,6 @@ MATCH void Battle_RouteAbilityTarget(void) {
     g_Battle.ui_mode = 3u;
 }
 
-/* func_8009773C */
 MATCH void Battle_RunAbilityCommandSubstate(void) {
     u8* substate_base;
     u32 substate;
@@ -250,7 +241,6 @@ MATCH void Battle_RunAbilityCommandSubstate(void) {
     g_BattleAbilityCommandStepHandlers[substate + 8u]();
 }
 
-/* func_80097778 */
 MATCH void Battle_SetCommandId(void) {
     u16 type;
 
@@ -270,7 +260,6 @@ MATCH void Battle_SetCommandId(void) {
     g_Battle.selection_latch = 1u;
 }
 
-/* func_80097844 */
 MATCH void Battle_SelectAbilityEnemyTarget(void) {
     u16 held;
     s32 trigger;
@@ -307,7 +296,6 @@ MATCH void Battle_SelectAbilityEnemyTarget(void) {
     }
 }
 
-/* func_800979E4 */
 MATCH void Battle_SelectAbilityPartyTarget(void) {
     u16 held;
     s32 trigger;
@@ -352,7 +340,6 @@ MATCH void Battle_SelectAbilityPartyTarget(void) {
     }
 }
 
-/* func_80097C0C */
 MATCH void Battle_ResetSelectionLatch(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
     g_Battle.selection_latch        = 0;
@@ -368,7 +355,6 @@ MATCH void Battle_ResetSelectionLatch(void) {
     g_Battle.ui_mode        = 0;
 }
 
-/* func_80097CBC */
 MATCH void Battle_SetPhaseStep(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     Battle_ShowMessage((void*)BATTLE_ACTIVE_MESSAGE_SLOT_PTR);
@@ -380,12 +366,10 @@ MATCH void Battle_SetPhaseStep(void) {
     g_Battle.ui_mode        = 1u;
 }
 
-/* func_80097D1C */
 MATCH void Battle_RunExamineCommandMode(void) {
     g_BattleExamineStepHandlers[g_Battle.ui_mode - 4]();
 }
 
-/* func_80097D58 */
 MATCH void Battle_SetAbilityTargetSide(void) {
     u16 type;
 
@@ -400,7 +384,6 @@ MATCH void Battle_SetAbilityTargetSide(void) {
     g_Battle.selection_latch = 1;
 }
 
-/* func_80097DC0 */
 MATCH void Battle_ToggleAbilityTargetSide(void) {
     u16 held;
     u8* message;
@@ -423,12 +406,10 @@ MATCH void Battle_ToggleAbilityTargetSide(void) {
     }
 }
 
-/* func_80097EB8 */
 MATCH u8 Battle_ReturnTrue_80097EB8(void) {
     return true;
 }
 
-/* func_80097EC0 */
 MATCH static void Battle_InitAbilityPanel(void) {
     BattleAbilityPanel* panel;
     BattleTurn*         actor_turn;
@@ -468,7 +449,6 @@ MATCH static void Battle_InitAbilityPanel(void) {
 }
 
 /* Opens the battle choice panel (panel task 16) and its cursor frame (panel task 19). */
-/* func_80097FE8 */
 MATCH void Battle_OpenChoicePanel(void) {
     BattleAbilityPanel* panel;
     u8*                 message_slot;

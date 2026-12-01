@@ -4,7 +4,6 @@
 
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801FB66C */
 MATCH void Scene_EmitaiFightRun(void) {
     u8*  mode;
     u16* timer;

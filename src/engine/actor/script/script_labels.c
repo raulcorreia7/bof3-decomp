@@ -1,7 +1,6 @@
 /* The script label search. */
 #include "engine/game/00/game_00.h"
 
-/* func_801AC8F0 */
 /* Seeks the label record the cursor refers to and returns its offset. */
 MATCH u16 Script_FindLabel(ScriptState* state, u8 wanted_id, ScriptStream base) {
     s32          offset = 0;

@@ -6,7 +6,6 @@
 #include "shared/Actor_SeedPartySlot.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
-/* func_801F9AA0 */
 MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
     u8 slot;
 
@@ -182,6 +181,5 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
 #include "shared/Area_DrawDimQuad.h"
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801FA244 */
 MATCH static void Scene_ModeIdle_801FA244(void) {
 }

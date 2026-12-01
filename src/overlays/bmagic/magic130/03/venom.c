@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-/* func_801EEC70 */
 MATCH static void BMagic_VenomStart(void) {
     PartyMember* work;
     u32          slot;
@@ -43,11 +42,8 @@ MATCH static void BMagic_VenomStart(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEED4 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEF18 */
 MATCH static void BMagic_VenomSpriteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     g_BMagicVenomSpriteHandlers[SELF(PartyMember)->header.step]();
@@ -57,7 +53,6 @@ MATCH static void BMagic_VenomSpriteRun(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EEFB4 */
 MATCH static void BMagic_VenomSpriteStart(void) {
     PartyMember* work;
     PartyMember* next;
@@ -98,7 +93,6 @@ MATCH static void BMagic_VenomSpriteStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF10C */
 MATCH static void BMagic_VenomSpriteShadeUp(void) {
     SELF(PartyMember)->unk_5D += 8;
     SELF(PartyMember)->unk_5E += 8;
@@ -120,7 +114,6 @@ MATCH void func_801EF1E0(void) {
     }
 }
 
-/* func_801EF284 */
 MATCH static void BMagic_VenomRingRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicVenomRingHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
@@ -130,7 +123,6 @@ MATCH static void BMagic_VenomRingRun(void) {
     }
 }
 
-/* func_801EF354 */
 MATCH static void BMagic_VenomRingStart(void) {
     PartyMember* task;
     u16          value;
@@ -145,7 +137,6 @@ MATCH static void BMagic_VenomRingStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF3DC */
 MATCH static void BMagic_VenomRingGrow(void) {
     u8 timer;
 
@@ -158,7 +149,6 @@ MATCH static void Effect_CountDownTimerStep_801EF42C(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownAndEnd.h"
 
-/* func_801EF4D4 */
 MATCH static void BMagic_VenomRingDrawFan(void) {
     POLY_G3* prim;
     s32      i;
@@ -184,7 +174,6 @@ MATCH static void BMagic_VenomRingDrawFan(void) {
     }
 }
 
-/* func_801EF730 */
 MATCH static void BMagic_VenomRingDrawBand(void) {
     POLY_G4* prim;
     s32      i;

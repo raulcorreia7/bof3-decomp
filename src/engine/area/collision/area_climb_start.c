@@ -1,7 +1,6 @@
 /* The climb start: grab, mount, dismount, up, down and jump off. */
 #include "engine/game/00/game_00.h"
 
-/* func_801C4D1C */
 /* Requests the grab animation of the actor's facing: script 0x3C facing left, 0x3D otherwise. */
 MATCH void Area_ClimbStartGrab(void) {
     u32 route;
@@ -14,7 +13,6 @@ MATCH void Area_ClimbStartGrab(void) {
     }
 }
 
-/* func_801C4D58 */
 /* Starts the mount approach: sets the walk velocity and the move timer, requests the animation of the facing plus 8 and moves one frame. */
 MATCH void Area_ClimbMountApproachBegin(void) {
     Actor* work;
@@ -36,7 +34,6 @@ MATCH void Area_ClimbMountApproachBegin(void) {
     reload->timer = (reload->timer - 1);
 }
 
-/* func_801C4E14 */
 /* Moves the actor while the approach timer counts down and returns nonzero once it ends, with the facing animation requested. */
 MATCH s32 Area_ClimbMountApproach(void) {
     Actor* actor;
@@ -66,7 +63,6 @@ MATCH s32 Area_ClimbMountApproach(void) {
     return ended;
 }
 
-/* func_801C4EC4 */
 /* Turns the actor to the ladder over four animation requests, then flips its facing and returns true. */
 MATCH bool Area_ClimbMountTurn(void) {
     u8 frames;
@@ -87,7 +83,6 @@ MATCH bool Area_ClimbMountTurn(void) {
     return false;
 }
 
-/* func_801C4F88 */
 /* Once the turn animation ends, requests script 0x3E facing left, 0x3F otherwise, and returns true. */
 MATCH bool Area_ClimbMountTurnWait(void) {
     if ((Script_AnimStepOnce() & BYTE_MASK) != 0) {
@@ -97,7 +92,6 @@ MATCH bool Area_ClimbMountTurnWait(void) {
     return false;
 }
 
-/* func_801C4FE0 */
 /* Lowers the actor's z by the character's step toward its hold height on the ladder, then requests the grab animation; returns nonzero when it is reached. */
 MATCH s32 Area_ClimbMountLower(void) {
     Actor* work;
@@ -143,7 +137,6 @@ MATCH s32 Area_ClimbMountLower(void) {
     return landed;
 }
 
-/* func_801C51B0 */
 /* Starts the dismount: clears the actor's palette row and requests the dismount animation of the facing. */
 MATCH void Area_ClimbDismountBegin(void) {
     Actor* actor;
@@ -165,7 +158,6 @@ MATCH void Area_ClimbDismountBegin(void) {
     Script_Request(animation);
 }
 
-/* func_801C520C */
 /* Moves the actor's z up by the character's rise step; at the ground ahead it requests script 0x3E facing left, 0x3F otherwise, and returns nonzero. */
 MATCH s32 Area_ClimbDismountRise(void) {
     Actor* actor;
@@ -204,7 +196,6 @@ MATCH s32 Area_ClimbDismountRise(void) {
     return done;
 }
 
-/* func_801C539C */
 /* Once the dismount animation ends, starts the exit approach as the mount does and returns true. */
 MATCH bool Area_ClimbDismountExitBegin(void) {
     Actor* work;
@@ -230,7 +221,6 @@ MATCH bool Area_ClimbDismountExitBegin(void) {
     return true;
 }
 
-/* func_801C5474 */
 /* Moves the actor while the exit timer counts down; at zero it returns the member to the walk mode and returns 1. */
 MATCH s32 Area_ClimbDismountExit(void) {
     Actor* actor;
@@ -258,7 +248,6 @@ MATCH s32 Area_ClimbDismountExit(void) {
     return 0;
 }
 
-/* func_801C5558 */
 /* Raises the actor 16 units and enters the dismount step once it reaches the hold height of the ground ahead. */
 MATCH void Area_ClimbUp(void) {
     Actor* work;
@@ -292,7 +281,6 @@ MATCH void Area_ClimbUp(void) {
     Script_AnimStepLoop();
 }
 
-/* func_801C5620 */
 /* Lowers the actor 16 units; at the ground height it returns the member to the walk mode. */
 MATCH void Area_ClimbDown(void) {
     u16 z;
@@ -318,7 +306,6 @@ MATCH void Area_ClimbDown(void) {
     Script_AnimStepLoop();
 }
 
-/* func_801C56E4 */
 /* Jumps off the ladder: flips the facing, plays the jump animation, sets gravity -8 and enters the jump step at its fall sub-step. */
 MATCH void Area_ClimbJumpOff(void) {
     u8     animation;

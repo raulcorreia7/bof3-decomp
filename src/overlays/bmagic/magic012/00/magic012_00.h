@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);
 
 #endif

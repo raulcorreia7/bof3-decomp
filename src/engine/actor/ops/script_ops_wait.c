@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801AA470 */
 /* Runs one wait or camera opcode. */
 MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
     u8*       cmd;

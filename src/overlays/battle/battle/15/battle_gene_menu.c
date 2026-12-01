@@ -13,17 +13,14 @@ static u8   Battle_PickFormation(void);
 static s32  Battle_AppendComboIds(u8 combination, u8 count);
 static bool Battle_HasGene(u8 selection_id);
 
-/* func_800A4688 */
 MATCH void Battle_RunGeneStep(void) {
     g_BattleGeneStepHandlers[g_Battle.ui_step]();
 }
 
-/* func_800A46C4 */
 MATCH void Battle_RunGeneLoad(void) {
     g_BattleGeneLoadStepHandlers[g_Battle.ui_mode]();
 }
 
-/* func_800A4700 */
 MATCH void Battle_LoadDraArchive(void) {
     if (g_BattleChoicePhase == 0) {
         EMI_ArchiveLoad(EMI_SLOT_BATL_DRA);
@@ -31,7 +28,6 @@ MATCH void Battle_LoadDraArchive(void) {
     }
 }
 
-/* func_800A4744 */
 MATCH void Battle_EndDraLoad(void) {
     if (EMI_IsReady() != 0) {
         GFX_PaletteCopy(26);
@@ -47,7 +43,6 @@ MATCH void Battle_EndDraLoad(void) {
 /* FAKE: a second symbol forces the separate %hi/%lo load retail has. */
 
 /* Opens the gene menu and unpacks the found-genes mask into the 3x6 picker flags. */
-/* func_800A47AC */
 MATCH void Battle_OpenMenu(void) {
     u8            row;
     u8            col;
@@ -89,12 +84,10 @@ MATCH void Battle_OpenMenu(void) {
     g_BattleUIStep_nv = g_BattleUIStep_nv + 1;
 }
 
-/* func_800A4900 */
 MATCH void Battle_RunGeneChoice(void) {
     g_BattleGeneChoiceStepHandlers[g_Battle.ui_mode]();
 }
 
-/* func_800A493C */
 MATCH void Battle_GeneChoicePick(void) {
     u8*  state     = &g_Battle.selection;
     u16* pad_state = &g_PadStates[0].pressed;
@@ -138,7 +131,6 @@ MATCH void Battle_GeneChoicePick(void) {
 
 /* @initializes several global state variables.
  */
-/* func_800A4AD0 */
 MATCH void Battle_GeneChoiceEnter(void) {
     u8 selection = g_BattleSelection;
 
@@ -149,7 +141,6 @@ MATCH void Battle_GeneChoiceEnter(void) {
 }
 
 /* Sets g_UIPanelTasks[21].state to 2 and increments g_Battle.ui_mode. */
-/* func_800A4B08 */
 MATCH void Battle_GeneChoiceClose(void) {
     u8* counter;
     u8  mode;
@@ -160,7 +151,6 @@ MATCH void Battle_GeneChoiceClose(void) {
     *counter                 = mode + 1;
 }
 
-/* func_800A4B2C */
 MATCH void Battle_LoadRe2Archive(void) {
     u8* lock;
 
@@ -179,7 +169,6 @@ MATCH void Battle_LoadRe2Archive(void) {
     }
 }
 
-/* func_800A4BB4 */
 MATCH void Battle_EndRe2Load(void) {
     if (EMI_IsReady() != 0) {
         GFX_PaletteCopy(27);
@@ -190,13 +179,11 @@ MATCH void Battle_EndRe2Load(void) {
     }
 }
 
-/* func_800A4C08 */
 MATCH void Battle_RunGeneLeftList(void) {
     g_BattleGeneLeftListStepHandlers[g_Battle.ui_mode]();
 }
 
 /* Sets g_UIPanelTasks[21].state to 2, clears g_UIPanelTasks[21].v.selection.cursor and increments g_Battle.ui_mode. */
-/* func_800A4C44 */
 MATCH void Battle_GeneLeftListBegin(void) {
     u8* counter = (u8*)&g_Battle.ui_mode;
     u8  count   = *counter;
@@ -206,7 +193,6 @@ MATCH void Battle_GeneLeftListBegin(void) {
     *counter                              = (count + 1);
 }
 
-/* func_800A4C70 */
 MATCH void Battle_GeneLeftListOpen(void) {
     u8*          flag;
     /* The state byte is accessed through a volatile view: retail orders the
@@ -232,7 +218,6 @@ MATCH void Battle_GeneLeftListOpen(void) {
     }
 }
 
-/* func_800A4D3C */
 MATCH void Battle_GeneLeftListPick(void) {
     /* FAKE: retail keeps the cursor pair base in a2 for every access; cse folds the +2 word into
      * g_BattleTargetCursorCol+2. */
@@ -324,7 +309,6 @@ MATCH void Battle_GeneLeftListPick(void) {
 /* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
  * slot bytes at +0x00..+0x02 index the g_GeneAPCosts value table. */
 
-/* func_800A4FD8 */
 MATCH static bool Battle_CanPayLeftGeneRow(void) {
     s32 entry_index;
     u32 sum;
@@ -347,7 +331,6 @@ MATCH static bool Battle_CanPayLeftGeneRow(void) {
     return g_Game.members[g_BattleMessageSlot[5]].chr.ap >= (sum & BYTE_MASK);
 }
 
-/* func_800A50B8 */
 MATCH void Battle_GeneLeftListOpenConfirm(void) {
     u8* counter;
     u8  count;
@@ -363,7 +346,6 @@ MATCH void Battle_GeneLeftListOpenConfirm(void) {
     *counter                  = (count + 1);
 }
 
-/* func_800A5120 */
 MATCH void Battle_GeneLeftListReturn(void) {
     u8* state;
 
@@ -375,7 +357,6 @@ MATCH void Battle_GeneLeftListReturn(void) {
     }
 }
 
-/* func_800A5164 */
 MATCH void Battle_GeneLeftListApply(void) {
     s32 i;
     s32 entry_index;
@@ -403,7 +384,6 @@ MATCH void Battle_GeneLeftListApply(void) {
     *counter = *counter + 1;
 }
 
-/* func_800A5244 */
 MATCH void Battle_GeneLeftListQuit(void) {
     volatile u8* latch;
 
@@ -420,13 +400,11 @@ MATCH void Battle_GeneLeftListQuit(void) {
     }
 }
 
-/* func_800A52C4 */
 MATCH void Battle_RunGeneGrid(void) {
     g_BattleGeneGridStepHandlers[g_Battle.ui_mode]();
 }
 
 /* Sets g_UIPanelTasks[17].state to 2, g_BattleMessageState to 1 and increments g_Battle.ui_mode. */
-/* func_800A5300 */
 MATCH void Battle_GeneGridBegin(void) {
     u8* counter;
     u8  mode;
@@ -452,7 +430,6 @@ MATCH void Battle_GeneGridBegin(void) {
 
 /* The Accession gene picker: moves the cursor over the gene grid, adds or removes up to GENE_PICK_MAX genes and
  * confirms when the party member has the AP. */
-/* func_800A5330 */
 MATCH void Battle_GeneGridPick(void) {
     u8  row;
     u8  col;
@@ -559,7 +536,6 @@ MATCH void Battle_GeneGridPick(void) {
     }
 }
 
-/* func_800A581C */
 MATCH void Battle_StartAbilityPose(void) {
     u8* counter;
 
@@ -570,7 +546,6 @@ MATCH void Battle_StartAbilityPose(void) {
     *counter = *counter + 1;
 }
 
-/* func_800A5874 */
 MATCH void Battle_GeneGridQuit(void) {
     u8*          latch;
     volatile u8* counter;
@@ -588,7 +563,6 @@ MATCH void Battle_GeneGridQuit(void) {
     }
 }
 
-/* func_800A58F4 */
 MATCH void Battle_GeneGridEnd(void) {
     if (EMI_IsReady() != 0) {
         GFX_PaletteCopy(27);
@@ -605,13 +579,11 @@ MATCH void Battle_GeneGridEnd(void) {
     }
 }
 
-/* func_800A59AC */
 MATCH void Battle_RunGeneRightList(void) {
     g_BattleGeneRightListStepHandlers[g_Battle.ui_mode]();
 }
 
 /* Sets g_UIPanelTasks[21].state to 2, g_UIPanelTasks[21].v.selection.cursor to 1 and increments g_Battle.ui_mode. */
-/* func_800A59E8 */
 MATCH void Battle_GeneRightListBegin(void) {
     u8* counter = (u8*)&g_Battle.ui_mode;
     u8  value;
@@ -622,7 +594,6 @@ MATCH void Battle_GeneRightListBegin(void) {
     *counter                              = value + 1;
 }
 
-/* func_800A5A18 */
 MATCH void Battle_GeneRightListOpen(void) {
     u8*          flag;
     /* The state byte is accessed through a volatile view: retail orders the
@@ -661,7 +632,6 @@ typedef struct BattleMenuCursor {
 #define CURSOR_PAGE_STEP 3
 #define CURSOR_TOTAL_MAX 10
 
-/* func_800A5AE4 */
 MATCH void Battle_GeneRightListPick(void) {
     s16 cursor_index;
     s16 cursor_page;
@@ -746,7 +716,6 @@ MATCH void Battle_GeneRightListPick(void) {
 /* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
  * slot bytes at +0x00..+0x02 index the g_GeneAPCosts value table. */
 
-/* func_800A5D00 */
 MATCH static bool Battle_CanPayRightGeneRow(void) {
     s32 entry_index;
     u32 sum;
@@ -771,7 +740,6 @@ MATCH static bool Battle_CanPayRightGeneRow(void) {
     return g_Game.members[g_BattleMessageSlot[5]].chr.ap >= (sum & BYTE_MASK);
 }
 
-/* func_800A5DE0 */
 MATCH void Battle_GeneRightListOpenConfirm(void) {
     u8* counter;
     u8  count;
@@ -788,7 +756,6 @@ MATCH void Battle_GeneRightListOpenConfirm(void) {
     *counter                              = (count + 1);
 }
 
-/* func_800A5E54 */
 MATCH void Battle_GeneRightListReturn(void) {
     u8* state;
 
@@ -800,7 +767,6 @@ MATCH void Battle_GeneRightListReturn(void) {
     }
 }
 
-/* func_800A5E98 */
 MATCH void Battle_GeneRightListApply(void) {
     s32 i;
     s32 entry_index;
@@ -829,7 +795,6 @@ MATCH void Battle_GeneRightListApply(void) {
     *counter = *counter + 1;
 }
 
-/* func_800A5F80 */
 MATCH void Battle_GeneRightListQuit(void) {
     if (!(g_UIPanelTasks[18].active & 0x1)) {
         Battle_OpenChoicePanel();
@@ -843,7 +808,6 @@ MATCH void Battle_GeneRightListQuit(void) {
     }
 }
 
-/* func_800A5FF0 */
 MATCH void Battle_RunGeneStep6(void) {
     g_BattleGeneStep6Handlers[g_Battle.ui_mode]();
 }
@@ -1174,7 +1138,6 @@ MATCH void func_800A68A4(void) {
  * Row 6 asks Battle_PickFusionFormation for the battle formation first and returns its
  * pick when it has one; 0xFF means no row qualified.
  */
-/* func_800A6C2C */
 MATCH static u8 Battle_PickGeneFormRow(void) {
     u8 row;
     u8 slot;
@@ -1201,7 +1164,6 @@ MATCH static u8 Battle_PickGeneFormRow(void) {
     return 0xFF;
 }
 
-/* func_800A6CF8 */
 MATCH static bool Battle_CheckGeneSlotFree(u8 selection_id, u8 column_index) {
     u8 value;
     u8 count;
@@ -1224,7 +1186,6 @@ MATCH static bool Battle_CheckGeneSlotFree(u8 selection_id, u8 column_index) {
     return 0;
 }
 
-/* func_800A6D84 */
 MATCH static u8 Battle_PickFusionFormation(void) {
     u8 index;
 
@@ -1241,7 +1202,6 @@ void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 affinity_3, s
 void Battle_BuildGeneActionList(void);
 
 /* Rebuilds the dragon-form affinities from the queued genes and rescales the active member's stats. */
-/* func_800A6E14 */
 MATCH static void Battle_RebuildFormAffinities(u8 value) {
     Character* chr;
     Character* character;
@@ -1383,7 +1343,6 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     Battle_BuildGeneActionList();
 }
 
-/* func_800A7648 */
 MATCH static s8 Battle_GetAffinityBonus(s8 index) {
     index += 2;
     CLAMP_MIN(index, 0);
@@ -1511,7 +1470,6 @@ MATCH static void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 
 
 /* Builds the active battler's queued action list: copies up to three gene bytes, appends the combo ids
  * enabled by the gene flags, then terminates with 0xD9 and clears the rest. */
-/* func_800A78B8 */
 MATCH static void Battle_BuildGeneActionList(void) {
     u8* dest;
     u8  count;
@@ -1606,7 +1564,6 @@ MATCH static s32 Battle_AppendComboIds(u8 combination, u8 count) {
 }
 
 /* Rebuilds the stat display template from a dragon-form row and applies it to the active member's live record. */
-/* func_800A7C14 */
 MATCH static void Battle_ApplyFormStats(u8 slot) {
     Character* battler;
     Character* character;
@@ -1677,7 +1634,6 @@ MATCH static void Battle_ApplyFormStats(u8 slot) {
  * non-active party slot, then accepts one of the six directional pairs,
  * retrying once with the pair swapped.
  */
-/* func_800A805C */
 MATCH static u8 Battle_PickFormation(void) {
     u8 slots[PARTY_SLOT_COUNT];
     u8 count; /* collected flag count; the swap below reuses its storage */
@@ -1756,7 +1712,6 @@ MATCH static u8 Battle_PickFormation(void) {
 
 #undef Battle_HasGene
 
-/* func_800A82A0 */
 MATCH static bool Battle_HasGene(u8 selection_id) {
     u8 count;
     u8 index;
@@ -1774,7 +1729,6 @@ MATCH static bool Battle_HasGene(u8 selection_id) {
     return false;
 }
 
-/* func_800A82F8 */
 MATCH static void Battle_SetGeneCount(void) {
     s32 index;
 
@@ -1866,7 +1820,6 @@ u8 D_800B4E78[5][5]   = {{0x0C, 0x0D, 0x0C, 0x0C, 0x0A}, {0x12, 0x0F, 0x0F, 0x0C
 static u8       s_gap_800B4E91                = 0x00;
 static u8       s_gap_800B4E92                = 0x00;
 static u8       s_gap_800B4E93                = 0x00;
-/* D_800B4E94 */
 u8              s_BattleAffinityLevelBonus[5] = {0x00, 0x01, 0x02, 0x06, 0x07};
 static u8       s_gap_800B4E99                = 0x02;
 static u8       s_gap_800B4E9A                = 0x02;

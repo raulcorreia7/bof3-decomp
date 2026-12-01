@@ -72,7 +72,6 @@ MATCH s32 Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot) {
 }
 
 /* Walks the bundle record list g_AreaMapBundle.object_list_28: a header of 0x8001 marks a palette entry whose low flag bit is cleared, and its twelve-byte entries each write their payload word into the map row that the halfword table and the entry's row and bits 14-19 select. */
-/* func_80154438 */
 MATCH void Area_BundleApplyObjects(void) {
     /* FAKE: unused frame, 16 bytes. */
     FAKE_STACK_PAD(u8, 16);

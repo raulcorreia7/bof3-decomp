@@ -3,7 +3,6 @@
 
 /* area157's code in link order: one translation unit for the whole .text run. */
 
-/* func_801F2C04 */
 MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F38CC, SELF(Actor)->header.step);
 }
@@ -31,8 +30,6 @@ MATCH void func_801F2C48(void) {
     AREA_ENTRY_CELL_AWAY_STEP(256, 1)
     Area_Update();
 }
-
-/* func_801F2DEC */
 
 #include "overlays/area/shared/Actor_AdvanceWhenPartyNear.h"
 

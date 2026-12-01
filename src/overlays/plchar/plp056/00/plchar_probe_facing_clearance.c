@@ -2,13 +2,10 @@
 #include "plp056_00.h"
 #include "engine/game/00/game_00.h"
 
-/* func_801D066C */
 #include "overlays/plchar/shared/PlChar_CheckFacingClearance.h"
 
-/* func_801D07D0 */
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
-/* func_801D0814 */
 #include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
 Callback g_PlCharRyuRouteModeStepHandlers[3] = {func_801CE448, func_801CE628, func_801B2D54};

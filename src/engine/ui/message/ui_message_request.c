@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
 /* Resolves the requested area resource into the shared handle pair. */
-/* func_80150284 */
 MATCH void UI_MessageRequest(s32 request_id) {
     u8* handle;
 

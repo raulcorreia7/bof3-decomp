@@ -1,7 +1,6 @@
 /* area015: one source file; the bytes show no boundary inside this image. */
 #include "area015_13.h"
 
-/* func_801F2C04 */
 MATCH static void Area_SetEncounterRatesByFlag(void) {
     if (D_80146871 & 0x1) {
         g_EncounterZones[g_GameAreaId][1].rate = 2;
@@ -12,12 +11,10 @@ MATCH static void Area_SetEncounterRatesByFlag(void) {
     }
 }
 
-/* func_801F2CB8 */
 MATCH static void UI_MessageAnswerSelectValue(void) {
     WorldMap_SelectAnswerValue(0xFFFFu, 100, 101);
 }
 
-/* func_801F2CF8 */
 MATCH static void Area_EnableAllDrawFlags(void) {
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
 }
@@ -26,7 +23,6 @@ MATCH static void Area_EnableAllDrawFlags(void) {
 #include "overlays/area/shared/Area_AddCameraOffsetY20.h"
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
-/* func_801F2D78 */
 #include "overlays/area/shared/Area_RunSubStep.h"
 
 #include "common/util.h"
@@ -56,7 +52,6 @@ MATCH static void func_801F2E60(void) {
     }
 }
 
-/* func_801F2EE8 */
 MATCH static void Area_RunSubStep_801F2EE8(void) {
     SYS_DISPATCH_BYTE(D_801F40FC, SELF(Actor)->work[1]);
 }

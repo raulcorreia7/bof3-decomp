@@ -1,6 +1,5 @@
 #include "engine/slus/slus.h"
 
-/* func_801519F8 */
 MATCH void UI_MessageNextChoice(void) {
     s8 value;
 

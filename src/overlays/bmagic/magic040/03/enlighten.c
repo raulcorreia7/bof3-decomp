@@ -8,7 +8,6 @@ void BMagic_EnlightenRingStart(void);
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-/* func_801EEC80 */
 MATCH static void BMagic_EnlightenStart(void) {
     PartyMember* battler;
     PartyMember* work;
@@ -45,7 +44,6 @@ MATCH static void BMagic_EnlightenStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-/* func_801EEDFC */
 MATCH static void BMagic_EnlightenApply(void) {
     PartyMember* work;
     u8           slot;
@@ -75,11 +73,8 @@ MATCH static void BMagic_EnlightenApply(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-/* func_801EEF48 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEF8C */
 MATCH static void BMagic_EnlightenRaysRun(void) {
     StepHandlers4 handlers = D_801EEC10;
     u8            next_09;
@@ -93,7 +88,6 @@ MATCH static void BMagic_EnlightenRaysRun(void) {
     }
 }
 
-/* func_801EF074 */
 MATCH void BMagic_EnlightenRaysPlace(void) {
     SELF(PartyMember)->facing      = BATTLE_ACTIVE_WORK->facing;
     SELF(PartyMember)->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed;
@@ -109,14 +103,12 @@ MATCH void BMagic_EnlightenRaysPlace(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpAndStepAt32.h"
 
-/* func_801EF1D0 */
 MATCH void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
 void BMagic_EnlightenRingShrink(void);
 
-/* func_801EF248 */
 MATCH static void BMagic_EnlightenRingRun(void) {
     Callback handlers[2] = {BMagic_EnlightenRingStart, BMagic_EnlightenRingShrink};
 
@@ -128,7 +120,6 @@ MATCH static void BMagic_EnlightenRingRun(void) {
     }
 }
 
-/* func_801EF2D8 */
 MATCH static void BMagic_EnlightenRingStart(void) {
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
@@ -141,7 +132,6 @@ MATCH static void BMagic_EnlightenRingStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF388 */
 MATCH static void BMagic_EnlightenRingShrink(void) {
     SELF(PartyMember)->param.tick -= 1;
     SELF(PartyMember)->arg.count += SELF(PartyMember)->param.tick;
@@ -154,7 +144,6 @@ MATCH static void BMagic_EnlightenRingShrink(void) {
 
 #include "overlays/bmagic/shared/Effect_OffsetByTargetPose.h"
 
-/* func_801EF430 */
 MATCH static void BMagic_EnlightenAnchorToActor(void* task) {
     PartyMember* work;
     u32          slot;
@@ -163,7 +152,6 @@ MATCH static void BMagic_EnlightenAnchorToActor(void* task) {
     EFFECT_OFFSET_BY_TARGET_POSE(D_801EFD24, D_801EFCCC, D_801EFC74);
 }
 
-/* func_801EF600 */
 MATCH static void BMagic_EnlightenRaysDrawLines(u8 start, u16 radius) {
     LINE_G2* line;
     s32      tpage;
@@ -190,7 +178,6 @@ MATCH static void BMagic_EnlightenRaysDrawLines(u8 start, u16 radius) {
 
 #include "overlays/bmagic/shared/Effect_DrawGlowFan.h"
 
-/* func_801EF7FC */
 MATCH static void BMagic_EnlightenRaysDrawDisc(void) {
     POLY_G3* poly;
     s32      tpage;

@@ -8,7 +8,6 @@ static void BMagic_DrawGlowRingInner(void);
 static void BMagic_DrawGlowRingOuter(void);
 
 /* Draws seventeen steps of four quads: the ring sways with its phase (param byte 0x0B) and its radius jitters by jitter_mask. */
-/* func_801F14D0 */
 MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask) {
     POLY_G4* prim;
     long     p;
@@ -116,7 +115,6 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
     }
 }
 
-/* func_801F1C3C */
 MATCH static void BMagic_AccessionGlowUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicAccessionGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -127,7 +125,6 @@ MATCH static void BMagic_AccessionGlowUpdate(void) {
     }
 }
 
-/* func_801F1CCC */
 MATCH void BMagic_AccessionGlowStart(void) {
     PartyMember* member = SELF(PartyMember);
     PartyMember* actor  = g_BattleEffectBattler;
@@ -142,7 +139,6 @@ MATCH void BMagic_AccessionGlowStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801F1D28 */
 MATCH void BMagic_AccessionGlowGrow(void) {
     PartyMember* member;
     s32          size;
@@ -156,7 +152,6 @@ MATCH void BMagic_AccessionGlowGrow(void) {
 }
 
 /* Best 7 differences: lui a0 at 0x801F1D60; adjust register allocation. */
-/* func_801F1D60 */
 
 #include "overlays/bmagic/shared/Effect_RiseUntilTimerZero.h"
 

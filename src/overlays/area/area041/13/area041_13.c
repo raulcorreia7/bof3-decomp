@@ -6,14 +6,12 @@ static void Area_SlideDrawTop(void);
 static void Area_ToppleDrawTilted(s32 angle);
 static void Area_TintUp(void);
 
-/* func_801F2C04 */
 MATCH static s32 Area_RunStep_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F42DC, SELF(Actor)->header.step);
 }
 
 /* Area_SlideStart */
 /* Area_SlideStart */
-/* func_801F2C48 */
 MATCH void Area_SlideStart(void) {
     u8 index;
 
@@ -36,7 +34,6 @@ MATCH void Area_SlideStart(void) {
 
 /* Area_SlideWait */
 /* Area_SlideWait */
-/* func_801F2DA8 */
 MATCH void Area_SlideWait(void) {
     if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[SELF(Actor)->param.value]], D_801F42D0[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 0;
@@ -48,7 +45,6 @@ MATCH void Area_SlideWait(void) {
 
 /* Area_SlideDown */
 /* Area_SlideDown */
-/* func_801F2E3C */
 MATCH void Area_SlideDown(void) {
     SELF(Actor)->timer++;
     SELF(Actor)->pos.y.fixed += 8;
@@ -63,7 +59,6 @@ MATCH void Area_SlideDown(void) {
 /* Draw the actor's two-row sprite quad and queue each row's cell. */
 /* Area_SlideDraw */
 /* Area_SlideDraw */
-/* func_801F2EFC */
 MATCH void Area_SlideDraw(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
@@ -93,7 +88,6 @@ MATCH void Area_SlideDraw(void) {
 /* Draw the actor's sprite quad from its four projected corners and queue its cell. */
 /* Area_SlideDrawTop */
 /* Area_SlideDrawTop */
-/* func_801F3064 */
 MATCH static void Area_SlideDrawTop(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
@@ -123,12 +117,10 @@ MATCH static void Area_SlideDrawTop(void) {
     Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + 0x40C0) << 9, 1, sizeof(POLY_FT4));
 }
 
-/* func_801F31AC */
 #include "overlays/area/shared/Area_RunStep.h"
 
 /* Area_ToppleStart */
 /* Area_ToppleStart */
-/* func_801F31F0 */
 MATCH void Area_ToppleStart(void) {
     if (SYS_TestFlag(D_80144EA0, 6)) {
         SELF(Actor)->header.step = 6;
@@ -145,7 +137,6 @@ MATCH void Area_ToppleStart(void) {
 
 /* Area_ToppleWait */
 /* Area_ToppleWait */
-/* func_801F3290 */
 MATCH void Area_ToppleWait(void) {
     if (SYS_TestFlag(D_80144EA0, 5)) {
         SELF(Actor)->timer = 0;
@@ -157,7 +148,6 @@ MATCH void Area_ToppleWait(void) {
 
 /* Area_ToppleShake */
 /* Area_ToppleShake */
-/* func_801F32FC */
 MATCH void Area_ToppleShake(void) {
     SELF(Actor)->timer += 1;
     SELF(Actor)->pos.x.fixed = ((SELF(Actor)->timer & 0x1) * 8) - 0x2B80;
@@ -172,7 +162,6 @@ MATCH void Area_ToppleShake(void) {
 
 /* Area_ToppleWaitPush */
 /* Area_ToppleWaitPush */
-/* func_801F338C */
 MATCH void Area_ToppleWaitPush(void) {
     if (SYS_TestFlag(D_80144EA0, 6)) {
         Actor* a = SELF(Actor);
@@ -188,7 +177,6 @@ MATCH void Area_ToppleWaitPush(void) {
 
 /* Area_ToppleFall */
 /* Area_ToppleFall */
-/* func_801F3400 */
 MATCH s32 Area_ToppleFall(void) {
     Area_ToppleDrawTilted(D_801F4308[SELF(Actor)->timer] << 4);
     SELF(Actor)->timer += 1;
@@ -202,7 +190,6 @@ MATCH s32 Area_ToppleFall(void) {
 
 /* Area_ToppleCrash */
 /* Area_ToppleCrash */
-/* func_801F34AC */
 MATCH void Area_ToppleCrash(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
@@ -243,7 +230,6 @@ MATCH void Area_ToppleCrash(void) {
 /* Draw the six-row sprite quad from the row table's cell pairs and sprite words. */
 /* Area_ToppleDrawFallen */
 /* Area_ToppleDrawFallen */
-/* func_801F3704 */
 MATCH void Area_ToppleDrawFallen(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
@@ -279,7 +265,6 @@ MATCH void Area_ToppleDrawFallen(void) {
 
 /* Area_ToppleDrawTilted */
 /* Area_ToppleDrawTilted */
-/* func_801F387C */
 MATCH static void Area_ToppleDrawTilted(s32 angle) {
     SVECTOR   pos;
     SVECTOR   rot;
@@ -318,7 +303,6 @@ MATCH static void Area_ToppleDrawTilted(s32 angle) {
     PopMatrix();
 }
 
-/* func_801F3A48 */
 MATCH static void Area_AnswerSetupParty(void) {
     s32 sel;
     u8  step;
@@ -335,7 +319,6 @@ MATCH static void Area_AnswerSetupParty(void) {
     g_ScriptVars[1] = step;
 }
 
-/* func_801F3AA0 */
 MATCH static void Area_AnswerSetupParty_801F3AA0(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
@@ -366,7 +349,6 @@ MATCH static void func_801F3B48(void) {
 
 /* Area_AnswerTradeItems */
 /* Area_AnswerTradeItems */
-/* func_801F3BCC */
 MATCH static void Area_AnswerTradeItems(void) {
     u16 value;
 
@@ -398,12 +380,10 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
-/* func_801F3D34 */
 MATCH static void Area_AnswerComeAgain(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA041_COME_AGAIN);
 }
 
-/* func_801F3D78 */
 MATCH static s32 Area_AnswerComeAgain_801F3D78(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA041_COME_AGAIN);
 }
@@ -414,12 +394,10 @@ MATCH static s32 Area_AnswerComeAgain_801F3D78(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetZ.h"
 
-/* func_801F3E3C */
 #include "overlays/area/shared/Area_RunSubStep.h"
 
 /* Area_TintStart */
 /* Area_TintStart */
-/* func_801F3E80 */
 MATCH void Area_TintStart(void) {
     SELF(Actor)->vel.x = 16384;
     Area_TintUp();
@@ -430,7 +408,6 @@ MATCH void Area_TintStart(void) {
 
 /* Area_TintRise */
 /* Area_TintRise */
-/* func_801F3EE4 */
 MATCH void Area_TintRise(void) {
     Area_TintUp();
     SELF(Actor)->counter -= 1;
@@ -458,7 +435,6 @@ MATCH s32 func_801F3F68(void) {
 
 /* Area_TintDown */
 /* Area_TintDown */
-/* func_801F3FDC */
 MATCH void Area_TintDown(void) {
     PartyMember* cur;
 
@@ -477,7 +453,6 @@ MATCH void Area_TintDown(void) {
 
 /* Area_TintUp */
 /* Area_TintUp */
-/* func_801F4118 */
 MATCH static void Area_TintUp(void) {
     PartyMember* cur;
 
@@ -488,18 +463,15 @@ MATCH static void Area_TintUp(void) {
     g_PaletteFades[g_Game.current->palette_fade].offset.b += 2;
 }
 
-/* func_801F41F8 */
 MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(64, 40, 0);
     Area_CellSetCode(64, 39, 0);
 }
 
-/* func_801F4230 */
 MATCH static void Area_StartScrollRoute(void) {
     Area_ScrollStartRoute(8);
 }
 
-/* func_801F4250 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
@@ -509,7 +481,6 @@ MATCH static s32 Area_StartMasterEvent(void) {
 
 /* Area_SetTriggerFlag */
 /* Area_SetTriggerFlag */
-/* func_801F4288 */
 MATCH static void Area_SetTriggerFlag(u8* actor) {
     SYS_SetFlag(g_SceneEventFlags, D_801F5651[actor[0x7A]]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));

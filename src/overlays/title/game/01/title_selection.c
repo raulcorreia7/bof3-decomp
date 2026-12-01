@@ -3,7 +3,6 @@
 /* The handler counts down the frontend timer. At zero, it selects fade phase
  * `3`, opens the window phase, rearms 900 ticks, and advances the state.
  */
-/* func_801D0D94 */
 MATCH void Title_AdvanceFade(void) { /* func_801D0D94 */
     u16* timer_ptr;
     u16  timer;
@@ -23,7 +22,6 @@ MATCH void Title_AdvanceFade(void) { /* func_801D0D94 */
 /* The handler decrements the local timer. On expiry, it enters local mode
  * `0`, opens selection FX, and advances the title state.
  */
-/* func_801D0DF0 */
 MATCH void Title_StartFade(void) { /* func_801D0DF0 */
     volatile u16* timer_ptr;
     u16           timer;
@@ -42,7 +40,6 @@ MATCH void Title_StartFade(void) { /* func_801D0DF0 */
 /* The handler waits for the selection effect to close, resets frontend-local
  * phases and EXE flags, installs the next callback, and advances the state.
  */
-/* func_801D0E54 */
 MATCH void Title_StartSelectedGame(void) { /* func_801D0E54 */
     if (WINDOW_EFFECT_IDLE()) {
         g_SysThreads[1].tail.title_screen.popup.bytes.fade_phase   = 0u;
@@ -66,7 +63,6 @@ MATCH void Title_StartSelectedGame(void) { /* func_801D0E54 */
  * after loading is idle, it reads pad input, starts the selected cue, and
  * advances.
  */
-/* func_801D0F00 */
 MATCH void Title_WaitInput(void) { /* func_801D0F00 */
     if (g_SysThreads[0].state == 0u) {
         g_UITitleState = 0u;
@@ -90,7 +86,6 @@ MATCH void Title_WaitInput(void) { /* func_801D0F00 */
  * Otherwise, it clears the prompt selection and returns the overlay to state
  * zero.
  */
-/* func_801D0FB8 */
 MATCH void Title_UpdateChoicePrompt(void) { /* func_801D0FB8 */
     if (g_SysThreads[0].state == 0u) {
         g_EmiLoadedCharacterIndex               = GAME_NONE;
@@ -102,7 +97,6 @@ MATCH void Title_UpdateChoicePrompt(void) { /* func_801D0FB8 */
 
 /* Closes the current selection FX, restores layout bank 0, installs the
  * alternate frontend callback loop, then exits the active scheduler thread. */
-/* func_801D1000 */
 MATCH void Title_Leave(void) { /* func_801D1000 */
     if (WINDOW_EFFECT_BUSY()) {
         return;

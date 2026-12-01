@@ -6,22 +6,18 @@ static void Menu_DrawCampIcons(void);
 static void func_801EA1F0(MenuPanelTask* task);
 static void func_801EAA14(MenuPanelTask* task);
 
-/* func_801E8D14 */
 MATCH void Menu_RunStartPanel(void) {
     g_MenuStartPanelModeHandlers[g_UIPanelCurrent->mode]();
 }
 
-/* func_801E8D58 */
 MATCH void Menu_PanelIdle(void) {
 }
 
-/* func_801E8D60 */
 MATCH void Menu_CharacterPanel(void) {
     g_MenuStartCharacterStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawCharacterPanel(g_UIPanelCurrent);
 }
 
-/* func_801E8DB4 */
 MATCH static void Menu_DrawCharacterPanel(MenuPanelTask* task) {
     u8* table;
     u8* order;
@@ -33,7 +29,6 @@ MATCH static void Menu_DrawCharacterPanel(MenuPanelTask* task) {
     Menu_DrawPanelIcon((task->pos.vx + 9) & HALF_MASK, (task->pos.vy + 5) & HALF_MASK, (task->v.member.order + 3) & BYTE_MASK, 0x1E, (GetClut(16, STAGE_PALETTE_Y) & HALF_MASK), 128);
 }
 
-/* func_801E8EA8 */
 MATCH void UI_PanelSlideRight_801E8EA8(void) {
     MenuPanelTask* task;
 
@@ -45,12 +40,10 @@ MATCH void UI_PanelSlideRight_801E8EA8(void) {
     }
 }
 
-/* func_801E8EE8 */
 MATCH void UI_PanelSlideLeft_801E8EE8(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
-/* func_801E8F28 */
 MATCH void UI_PanelSlideLeft_801E8F28(void) {
     MenuPanelTask* task;
 
@@ -62,7 +55,6 @@ MATCH void UI_PanelSlideLeft_801E8F28(void) {
     }
 }
 
-/* func_801E8F68 */
 MATCH void UI_PanelSlideRight_801E8F68(void) {
     MenuPanelTask* task;
 
@@ -74,19 +66,16 @@ MATCH void UI_PanelSlideRight_801E8F68(void) {
     }
 }
 
-/* func_801E8FA8 */
 MATCH void UI_PanelSlideUp_801E8FA8(void) {
     MenuPanelTask* task;
 
     MENU_STEP_PANEL_UP();
 }
 
-/* func_801E8FE8 */
 MATCH void Menu_CharacterPanelAdvanceY(void) {
     Menu_AdvancePanelYField6();
 }
 
-/* func_801E9040 */
 MATCH void Menu_CharacterPanelSlideOut(void) {
     MenuPanelTask* task;
 
@@ -98,17 +87,14 @@ MATCH void Menu_CharacterPanelSlideOut(void) {
     }
 }
 
-/* func_801E9080 */
 MATCH void Menu_CharacterPanelClamp(void) {
     MENU_CLAMP_PANEL(17);
 }
 
-/* func_801E90C0 */
 MATCH void UI_PanelSlideOutOption_801E90C0(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-/* func_801E9100 */
 MATCH void UI_PanelSlideLeft_801E9100(void) {
     MenuPanelTask* task;
 
@@ -122,18 +108,15 @@ MATCH void UI_PanelSlideLeft_801E9100(void) {
 
 /* Panel handler table selected by the shared panel task's state byte; draw helper owned by this overlay. */
 
-/* func_801E9140 */
 MATCH void Menu_ZennyPanel(void) {
     g_MenuStartZennyStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawZennyWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, 0, g_Zenny);
 }
 
-/* func_801E91A4 */
 MATCH void UI_PanelSlideOutOption_801E91A4(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-/* func_801E91E4 */
 MATCH void UI_PanelSlideLeft_801E91E4(void) {
     MenuPanelTask* task;
 
@@ -145,13 +128,11 @@ MATCH void UI_PanelSlideLeft_801E91E4(void) {
     }
 }
 
-/* func_801E9224 */
 MATCH void Menu_PlayTimePanel(void) {
     g_MenuStartPlayTimeStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawPlayTimeWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
 }
 
-/* func_801E9284 */
 MATCH void Menu_PlayTimePanelSlideOut(void) {
     MenuPanelTask* task;
 
@@ -163,18 +144,15 @@ MATCH void Menu_PlayTimePanelSlideOut(void) {
     }
 }
 
-/* func_801E92C4 */
 MATCH void Menu_PlayTimePanelClamp(void) {
     MENU_CLAMP_PANEL(16);
 }
 
-/* func_801E9304 */
 MATCH void Menu_CampIconsPanel(void) {
     g_MenuStartCampIconsStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawCampIcons();
 }
 
-/* func_801E9350 */
 MATCH static void Menu_DrawCampIcons(void) {
     s32 i;
     u16 grow;
@@ -199,12 +177,10 @@ MATCH static void Menu_DrawCampIcons(void) {
     g_UIPanelCurrent->v.pick.prev = g_UIPanelCurrent->v.pick.cursor;
 }
 
-/* func_801E94D4 */
 MATCH void UI_PanelSlideOutTask_801E94D4(void) {
     MENU_RETREAT_PANEL(pos.vy, MENU_PANEL_STEP_Y, MENU_PANEL_HIDDEN_Y);
 }
 
-/* func_801E9514 */
 MATCH void UI_PanelSlideDown_801E9514(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 42);
 }
@@ -223,28 +199,23 @@ MATCH void Menu_TitlePanel(void) {
     UI_TextDraw(panel_x, g_UIPanelCurrent->pos.vy + 3, UI_TEXT_NORMAL, Game_ReadCommand(resource) & BYTE_MASK, resource);
 }
 
-/* func_801E964C */
 MATCH void UI_PanelSlideOutTask_801E964C(void) {
     MENU_RETREAT_PANEL(pos.vy, MENU_PANEL_STEP_Y, MENU_PANEL_HIDDEN_Y);
 }
 
-/* func_801E968C */
 MATCH void UI_PanelSlideInTaskTop_801E968C(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 16);
 }
 
-/* func_801E96CC */
 MATCH void Menu_StatsPanel(void) {
     g_MenuStartStatsStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawStatPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]]);
 }
 
-/* func_801E9748 */
 MATCH void UI_PanelSlideOutOption_801E9748(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-/* func_801E9788 */
 MATCH void Menu_StatsPanelSlideToCard(void) {
     MenuPanelTask* task;
     u16            next;
@@ -258,19 +229,16 @@ MATCH void Menu_StatsPanelSlideToCard(void) {
     }
 }
 
-/* func_801E97E0 */
 MATCH void UI_PanelSlideUp_801E97E0(void) {
     MenuPanelTask* task;
 
     MENU_STEP_PANEL_UP();
 }
 
-/* func_801E9820 */
 MATCH void Menu_StatsPanelAdvanceY(void) {
     Menu_AdvancePanelYField6();
 }
 
-/* func_801E9878 */
 MATCH void UI_PanelSlideLeft_801E9878(void) {
     MenuPanelTask* task;
 
@@ -282,7 +250,6 @@ MATCH void UI_PanelSlideLeft_801E9878(void) {
     }
 }
 
-/* func_801E98B8 */
 MATCH void UI_PanelSlideRight_801E98B8(void) {
     MenuPanelTask* task;
 
@@ -296,18 +263,15 @@ MATCH void UI_PanelSlideRight_801E98B8(void) {
 
 /* Panel handler table selected by the shared panel task's state byte, the two byte lookup tables and the draw helper owned by this overlay. */
 
-/* func_801E98F8 */
 MATCH void Menu_EquipmentPanel(void) {
     g_MenuStartEquipmentStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawEquipmentPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]]);
 }
 
-/* func_801E9974 */
 MATCH void UI_PanelSlideOutOption_801E9974(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-/* func_801E99B4 */
 MATCH void UI_PanelSlideLeft_801E99B4(void) {
     MenuPanelTask* task;
 
@@ -319,13 +283,11 @@ MATCH void UI_PanelSlideLeft_801E99B4(void) {
     }
 }
 
-/* func_801E99F4 */
 MATCH void Menu_ExperiencePanel(void) {
     g_MenuExperienceStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawExpWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]], 0);
 }
 
-/* func_801E9A70 */
 MATCH void UI_PanelSlideLeft_801E9A70(void) {
     MenuPanelTask* task;
 
@@ -337,7 +299,6 @@ MATCH void UI_PanelSlideLeft_801E9A70(void) {
     }
 }
 
-/* func_801E9AB0 */
 MATCH void UI_PanelSlideRight_801E9AB0(void) {
     MenuPanelTask* task;
 
@@ -346,13 +307,11 @@ MATCH void UI_PanelSlideRight_801E9AB0(void) {
 
 /* Panel handler table selected by the shared panel task's state byte, the two byte lookup tables and the draw helper owned by this overlay. */
 
-/* func_801E9AF0 */
 MATCH void Menu_ExperienceNextPanel(void) {
     g_MenuExperienceNextStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawExpWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]], 1);
 }
 
-/* func_801E9B6C */
 MATCH void Menu_ExperienceNextPanelSlideOut(void) {
     MenuPanelTask* task;
 
@@ -364,7 +323,6 @@ MATCH void Menu_ExperienceNextPanelSlideOut(void) {
     }
 }
 
-/* func_801E9BAC */
 MATCH void UI_PanelSlideRight_801E9BAC(void) {
     MenuPanelTask* task;
 
@@ -382,17 +340,14 @@ MATCH void Menu_MessagePanel(void) {
     }
 }
 
-/* func_801E9D18 */
 MATCH void UI_PanelSlideOutTask_801E9D18(void) {
     MENU_RETREAT_PANEL(pos.vy, MENU_PANEL_STEP_Y, MENU_PANEL_HIDDEN_Y);
 }
 
-/* func_801E9D58 */
 MATCH void UI_PanelSlideInTaskTop_801E9D58(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 16);
 }
 
-/* func_801E9D98 */
 MATCH void Menu_CursorFramePanel(void) {
     MenuPanelTask* panel;
 
@@ -402,7 +357,6 @@ MATCH void Menu_CursorFramePanel(void) {
 
 /* Panel handler table and draw helpers owned by this overlay. */
 
-/* func_801E9DF4 */
 MATCH void Menu_FormationPanel(void) {
     g_MenuFormationPanelStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawFormationPreview(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.formation.index, g_UIPanelCurrent->v.formation.blink, ((s16*)g_UIPanelCurrent)[8]);
@@ -412,7 +366,6 @@ MATCH void Menu_FormationPanel(void) {
     }
 }
 
-/* func_801E9EAC */
 MATCH void Menu_FormationPanelSlideOut(void) {
     MenuPanelTask* panel;
     u8*            bytes;
@@ -428,7 +381,6 @@ MATCH void Menu_FormationPanelSlideOut(void) {
     }
 }
 
-/* func_801E9F04 */
 MATCH void Menu_FormationPanelSlideIn(void) {
     MenuPanelTask* panel;
     u8*            bytes;
@@ -444,23 +396,19 @@ MATCH void Menu_FormationPanelSlideIn(void) {
     }
 }
 
-/* func_801E9F5C */
 MATCH void Menu_InventoryPanel(void) {
     g_MenuStartInventoryStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawInventoryWindow(g_UIPanelCurrent);
 }
 
-/* func_801E9FB0 */
 MATCH void Menu_InventoryPanelSlideOut(void) {
     Menu_RetreatPanelXToMinus200();
 }
 
-/* func_801E9FF0 */
 MATCH void UI_PanelSlideRight_801E9FF0(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
-/* func_801EA030 */
 MATCH void UI_PanelSlideOutOption_801EA030(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
@@ -473,7 +421,6 @@ MATCH void UI_PanelSlideLeft(void) {
 
 /* Panel handler table selected by the shared panel task's state byte; draw helper owned by this overlay. */
 
-/* func_801EA0B0 */
 MATCH void Menu_CommandsPanel(void) {
     g_MenuStartCommandsStepHandlers[g_UIPanelCurrent->state]();
     /* clang-format off */
@@ -482,13 +429,11 @@ MATCH void Menu_CommandsPanel(void) {
     /* clang-format on */
 }
 
-/* func_801EA118 */
 MATCH void UI_PanelSlideOutTask_801EA118(void) {
     MENU_RETREAT_PANEL(pos.vy, MENU_PANEL_STEP_Y, MENU_PANEL_HIDDEN_Y);
 }
 
 /* Menu step that advances the panel y position toward its step. */
-/* func_801EA158 */
 MATCH void Menu_AdvancePanelY(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 38);
 }
@@ -497,7 +442,6 @@ MATCH void UI_CursorDrawPanel(void) {
     UI_CursorDraw(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, 0);
 }
 
-/* func_801EA1C8 */
 MATCH void Menu_SortPanel(void) {
     func_801EA1F0(g_UIPanelCurrent);
 }
@@ -537,7 +481,6 @@ MATCH static void func_801EA1F0(MenuPanelTask* task) {
     UI_SpriteDrawRun(task->pos.vx, (task->pos.vy + row), g_MenuSortWindowFooter, UI_SPRITE_ALT_PAGE);
 }
 
-/* func_801EA50C */
 MATCH void Menu_EquipComparePanel(void) {
     g_MenuStartEquipCompareStepHandlers[g_UIPanelCurrent->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
@@ -545,64 +488,52 @@ MATCH void Menu_EquipComparePanel(void) {
                                 (u8*)g_UIPanelCurrent->item_table, g_UIPanelCurrent->flags, g_UIPanelCurrent);
 }
 
-/* func_801EA598 */
 MATCH void UI_PanelSlideOutOption_801EA598(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-/* func_801EA5D8 */
 MATCH void UI_PanelSlideLeft_801EA5D8(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 165);
 }
 
-/* func_801EA618 */
 MATCH void UI_PanelSlideLeft_801EA618(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
-/* func_801EA658 */
 MATCH void UI_PanelSlideRight_801EA658(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 165);
 }
 
-/* func_801EA698 */
 MATCH void Menu_AbilitiesPanel(void) {
     g_MenuStartAbilitiesStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawAbilitiesPanel(g_UIPanelCurrent);
 }
 
-/* func_801EA6EC */
 MATCH void UI_PanelSlideOutOption_801EA6EC(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-/* func_801EA72C */
 MATCH void UI_PanelSlideLeft_801EA72C(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 150);
 }
 
-/* func_801EA76C */
 MATCH void UI_PanelSlideRight_801EA76C(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 150);
 }
 
-/* func_801EA7AC */
 MATCH void UI_PanelSlideLeft_801EA7AC(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
-/* func_801EA7EC */
 MATCH void Menu_EquipChoicePanel(void) {
     g_MenuEquipChoiceStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawEquipChoiceWindow(g_UIPanelCurrent);
 }
 
-/* func_801EA840 */
 MATCH void Menu_EquipChoicePanelSlideOut(void) {
     Menu_RetreatPanelXToMinus200();
 }
 
-/* func_801EA880 */
 MATCH void UI_PanelSlideRight_801EA880(void) {
     MenuPanelTask* task;
 
@@ -614,7 +545,6 @@ MATCH void UI_PanelSlideRight_801EA880(void) {
     }
 }
 
-/* func_801EA8C0 */
 MATCH void UI_PanelSlideOutOption_801EA8C0(void) {
     Menu_SlidePanelIn();
 }
@@ -625,18 +555,15 @@ MATCH static void UI_PanelSlideLeft_801EA900(void) {
     MENU_SLIDE_PANEL_LEFT();
 }
 
-/* func_801EA940 */
 MATCH void Menu_PartyListPanel(void) {
     g_MenuPartyListStepHandlers[g_UIPanelCurrent->state]();
     func_801EAA14(g_UIPanelCurrent);
 }
 
-/* func_801EA994 */
 MATCH void UI_PanelSlideOutOption_801EA994(void) {
     Menu_SlidePanelIn();
 }
 
-/* func_801EA9D4 */
 MATCH void UI_PanelSlideLeft_801EA9D4(void) {
     MenuPanelTask* task;
 
@@ -738,18 +665,15 @@ MATCH static void func_801EAA14(MenuPanelTask* task) {
     } while (count < task->v.work[2]);
 }
 
-/* func_801EAEC4 */
 MATCH void Menu_GenePanel(void) {
     g_MenuGeneStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawGenePanel(g_UIPanelCurrent);
 }
 
-/* func_801EAF18 */
 MATCH void UI_PanelSlideOutOption_801EAF18(void) {
     Menu_SlidePanelIn();
 }
 
-/* func_801EAF58 */
 MATCH void UI_PanelSlideLeft_801EAF58(void) {
     MenuPanelTask* task;
 
@@ -757,7 +681,6 @@ MATCH void UI_PanelSlideLeft_801EAF58(void) {
 }
 
 /* Draws the gene list panel of the character menu. */
-/* func_801EAF98 */
 MATCH void Menu_DrawGenePanel(MenuPanelTask* task) {
     u8   scroll_y;
     u8   scroll_rows;

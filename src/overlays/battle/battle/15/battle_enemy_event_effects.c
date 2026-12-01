@@ -7,7 +7,6 @@ static void Battle_ScaleEnemyStat(EnemyBattler* battler, s32 rate_type, s32 rate
  * dispatches the per-type record updates, then copies the packet's eight tail
  * bytes.
  */
-/* func_8009C994 */
 MATCH void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* event) {
     EnemyBattler* work;
     void*         saved;
@@ -84,7 +83,6 @@ MATCH void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* eve
     }
 }
 
-/* func_8009CCBC */
 MATCH static void Battle_ScaleEnemyStat(EnemyBattler* battler, s32 rate_type, s32 rate_percent) {
     EnemyBattler* enemy;
     u32           cap;

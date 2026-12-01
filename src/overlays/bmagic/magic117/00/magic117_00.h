@@ -8,7 +8,6 @@
 /* Battle flag and the request hand-off these overlays toggle. */
 extern StepHandlers4 D_801EEC04;
 
-/* D_801EEC14 */
 extern StepHandlers4 g_BMagicRestTaskBStepHandlers;
 
 void BMagic_RestLighten(void);

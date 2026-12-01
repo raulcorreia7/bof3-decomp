@@ -5,10 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC04 */
 extern StepHandlers4 g_BMagicThundrBreathStepHandlers;
 /* g_BMagicThundrBreathThunderSparkStepHandlers */
-/* D_801F08F4 */
 extern Callback      g_BMagicThundrBreathThunderSparkStepHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect  D_801F0900[];

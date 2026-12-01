@@ -8,7 +8,6 @@
 extern StepHandlers10 D_801EEC10;
 
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */
-/* func_800AFB48 */
 u32 Battle_CopyCellPalette(PartyMember* record);
 
 void BMagic_AstralWarpImageApproach(void);

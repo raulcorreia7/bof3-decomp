@@ -1,7 +1,6 @@
 #include "magic060_00.h"
 
 /* Draws the targeted enemy's resistance bar: one 12x12 textured segment per element. */
-/* func_801EFCE8 */
 MATCH void BMagic_IdentifyDrawResistances(s32 x, s32 y) {
     POLY_FT4* prim;
     s32       selector;

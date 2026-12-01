@@ -16,7 +16,6 @@
 
 extern u8       D_801F5724[];
 /* The state handler tables the dispatchers index. */
-/* D_801F5744 */
 extern Callback g_AreaModeHandlers[];
 extern Callback D_801F57A4[];
 extern s32      D_801F5818;
@@ -51,7 +50,6 @@ static inline u8* Area_AdvanceRow(s32 actor_index) {
     return work;
 }
 
-/* func_801F4E64 */
 void Area_ZubloRingDraw(s32* center, s32 radius);
 
 /* The party position x the area compares its work position against. */

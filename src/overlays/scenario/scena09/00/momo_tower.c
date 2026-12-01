@@ -1,7 +1,6 @@
 /* scena09: momo tower. */
 #include "scena09_00.h"
 
-/* func_801FA8B8 */
 MATCH static void Scene_MomoTowerPart1Run(void) {
     u8 slot;
 
@@ -119,7 +118,6 @@ clear_script_state:
     g_ScenarioState.state_04 = 0;
 }
 
-/* func_801FAC88 */
 MATCH static void Scene_MomoTowerPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:

@@ -4,7 +4,6 @@
 static void func_801F2DE8(void);
 static s8   Area_FindMemberAt(s32 x, s32 y);
 
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunStep.h"
 
 MATCH void func_801F2C48(void) {

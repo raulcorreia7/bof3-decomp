@@ -19,9 +19,7 @@
 /* The colour rows of each type. */
 #define EFFECT_SPARKLE_COLORS   g_BMagicSparkleColors
 
-/* D_801EEC04 */
 extern StepHandlers6 g_BMagicSparkleModeHandlers;
-/* D_801EEC1C */
 extern StepHandlers3 g_BMagicSparkleStepHandlers;
 /* D_801F01B0 (magic070, magic071, magic072), D_801F01AC (magic162, magic168) */
 extern void (*g_BMagicSparkleRecordModeHandlers[])(void);
@@ -40,9 +38,7 @@ extern BMagicEffect  g_BMagicSparkles[EFFECT_SPARKLE_COUNT];
 /* D_801F17B4 (magic070, magic071, magic072), D_801F17B0 (magic162, magic168) */
 extern BMagicEffect* g_BMagicSparkle;
 
-/* func_801EF33C */
 void Effect_SparkleRunMode(void);
-/* func_801F0000 */
 u8   Effect_SparkleAlloc(void);
 
 #endif

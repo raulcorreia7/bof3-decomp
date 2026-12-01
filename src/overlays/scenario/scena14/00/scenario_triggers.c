@@ -831,7 +831,6 @@ MATCH void func_801FA9C8(void) {
     }
 }
 
-/* func_801FB374 */
 MATCH void Scene_ModeIdle_801FB374(void) {
 }
 
@@ -866,7 +865,6 @@ MATCH static void func_801FB51C(void) {
     SCENA14_START_AREA_MESSAGE(MSG_SCENA14_006);
 }
 
-/* func_801FB574 */
 MATCH static void Scene_Mode5BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 5;
@@ -893,7 +891,6 @@ MATCH static void func_801FB5F8(void* entity) {
     actor->unk_7E            = actor->unk_7E + 1;
 }
 
-/* func_801FB648 */
 MATCH static s8 Scene_Scenario14TestStepTrigger(s32 x, s32 y) {
     s32 map_x;
     s32 map_y;
@@ -932,7 +929,6 @@ MATCH static s8 Scene_Scenario14TestStepTrigger(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801FB84C */
 MATCH static s8 Scene_Scenario14TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_RYU_DREAM_FIRST) {
         if (g_GameCellType == 0) {
@@ -1028,7 +1024,6 @@ MATCH static void Scene_SetPartyRyuAdultMomoPeco(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_PECO);
 }
 
-/* func_801FBE10 */
 MATCH static void Party_SaveCompanionAndReplaceWithWhelp(void) {
     u8 ids[3];
     u8 slot;
@@ -1048,7 +1043,6 @@ MATCH static void Party_SaveCompanionAndReplaceWithWhelp(void) {
     Party_LoadPalettes();
 }
 
-/* func_801FBF18 */
 MATCH static void Party_JoinRyuReiNinaAdult(void) {
     g_Characters[g_CharSlot[10]].party_flags &= 0xFE;
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, EMI_FAMILY_PL);
@@ -1059,7 +1053,6 @@ MATCH static void Party_JoinRyuReiNinaAdult(void) {
     Party_LoadPalettes();
 }
 
-/* func_801FBFA8 */
 MATCH static void Party_JoinRyuNinaMomoYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     g_Game.party_size = 0;
@@ -1078,7 +1071,6 @@ MATCH static void Scene_SetPartyRyuAdultGarrPeco(void) {
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuAdultGarrNinaAdult.h"
 
-/* func_801FC0C8 */
 MATCH static void Party_JoinRyuReiSaved(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, *D_80144908, EMI_FAMILY_PL);
     g_Game.party_size = 0;
@@ -1088,7 +1080,6 @@ MATCH static void Party_JoinRyuReiSaved(void) {
     Party_LoadPalettes();
 }
 
-/* func_801FC130 */
 MATCH static void Party_SaveAndReplaceWithRyuNinaRei(void) {
     u8 slot;
     /* FAKE: the retail frame holds 8 bytes no statement explains. */
@@ -1106,7 +1097,6 @@ MATCH static void Party_SaveAndReplaceWithRyuNinaRei(void) {
     Party_LoadPalettes();
 }
 
-/* func_801FC1E8 */
 MATCH static void Party_LoadRyuGarrPecoAdult(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_PECO, EMI_FAMILY_PL);
     g_Game.party_size = 0;
@@ -1116,7 +1106,6 @@ MATCH static void Party_LoadRyuGarrPecoAdult(void) {
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuAdultNinaAdultRei.h"
 
-/* func_801FC280 */
 MATCH static void Party_JoinRyuReiSavedCompanion(void) {
     u8 slot;
     u8 character;
@@ -1135,7 +1124,6 @@ MATCH static void Party_JoinRyuReiSavedCompanion(void) {
     Party_LoadPalettes();
 }
 
-/* func_801FC328 */
 MATCH static void Party_KeepOnlyRyuAdult(void) {
     u8 ids[PARTY_SLOT_COUNT];
     u8 slot;

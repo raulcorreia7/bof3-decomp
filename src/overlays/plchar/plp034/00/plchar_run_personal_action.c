@@ -6,12 +6,10 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptTeepo.h"
 
-/* func_801CF338 */
 MATCH void PlChar_RunPersonalActionMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPersonalActionModeHandlers, 2, g_Self);
 }
 
-/* func_801CF37C */
 MATCH void PlChar_RunPersonalActionSubMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPersonalActionSubModeHandlers, 3, g_Self);
 }

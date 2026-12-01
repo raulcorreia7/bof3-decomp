@@ -2,7 +2,6 @@
 #include "scena13_00.h"
 
 /* Step script: camera-actor cuts, area changes and scene flags 0x11 to 0x16. */
-/* func_801F9F18 */
 MATCH void Scene_DragnierSurfaceRun(void) {
     switch (g_ScenarioState.step) {
         case 0:

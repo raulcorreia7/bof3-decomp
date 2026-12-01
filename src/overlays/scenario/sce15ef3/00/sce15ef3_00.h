@@ -12,19 +12,12 @@
 /* The scan bars follow the sprite sparks and the emitters. */
 #define g_ScanBars          MEM_PTR(ScanBar, AREA_WORK + SPRITE_SPARK_COUNT * sizeof(SpriteSpark) + SPARK_EMITTER_COUNT * sizeof(SparkEmitter))
 
-/* D_801D27B0 */
 extern s8       g_SceneSparkEmitterOffsets[][2];
-/* D_801D27C0 */
-/* D_801D27CC */
 extern Callback g_SceneScenario15RedGradientHandlers[];
-/* D_801D27D8 */
 extern Callback g_SceneScenario15PillarHandlers[];
-/* D_801D27EC */
 extern Callback g_SceneScenario15BeamHandlers[];
-/* D_801D2800 */
 extern Callback g_SceneScenario15RedFadeHandlers[];
 
-/* D_801D280C */
 extern Callback g_SceneScenario15ScanHandlers[];
 
 s32 Area_StepSparkEmitters(void);

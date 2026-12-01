@@ -91,7 +91,6 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
 s32         Char_GetExpForLevel(s32 character, s32 level);
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
-/* func_801D4158 */
 MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     Character* character;
     s16        label_x;
@@ -135,7 +134,6 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
 
 #include "overlays/menu/shared/Menu_DrawIcon.h"
 
-/* func_801D5620 */
 MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
     UI_DrawPanelIcon(x, y, u, v, clut, color);
 }
@@ -247,7 +245,6 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
 
 #include "overlays/menu/shared/Menu_DrawPanelFrame.h"
 
-/* func_801D8A78 */
 #include "overlays/menu/shared/Menu_DrawEquipChoiceWindow.h"
 
 #include "overlays/menu/shared/SAVE_DrawSlotRow.h"

@@ -13,7 +13,6 @@ MATCH void Menu_DispatchScreen(void) {
 
 /* Globals the shop target's include chain does not reach; the etc/game/00 overlay owns them (src/engine/game/00/game_00.h). */
 
-/* func_801D0EDC */
 MATCH void Menu_SelectScreen(void) {
     s32        index;
     u8*        pond;
@@ -62,7 +61,6 @@ MATCH void Menu_SelectScreen(void) {
 /* Staged work-area pointer cell; a symbol-backed access keeps the store and the reload on their own address load. */
 
 /* FAKE: retail reads g_Actors as bytes. */
-/* func_801D1000 */
 MATCH void Menu_ScreenStep1(void) {
     u8*  slot;
     s8   index;
@@ -86,19 +84,16 @@ MATCH void Menu_ScreenStep1(void) {
     *counter += 1;
 }
 
-/* func_801D10E4 */
 MATCH void Shop_RunScreen(void) {
     SYS_DISPATCH_BYTE(g_ShopScreenStepHandlers, g_MenuStep.sub_step);
 }
 
 /* Step table dispatched by the shop state counter. */
 
-/* func_801D1120 */
 MATCH void Shop_RunOpen(void) {
     SYS_DISPATCH_BYTE(g_ShopOpenStepHandlers, g_MenuStep.state);
 }
 
-/* func_801D115C */
 MATCH void Shop_OpenSlideIn(void) {
     u8  index;
     s32 offset;
@@ -119,7 +114,6 @@ MATCH void Shop_OpenSlideIn(void) {
     Shop_PickPricePercent(&g_ShopPricePercent);
 }
 
-/* func_801D1254 */
 MATCH void Shop_OpenWait(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
     volatile u8* p   = &D_80148654;
@@ -139,7 +133,6 @@ MATCH void Shop_OpenWait(void) {
 
 /* Step table dispatched by the shop state counter. */
 
-/* func_801D12C0 */
 MATCH void Shop_RunCommandChoice(void) {
     SYS_DISPATCH_BYTE(g_ShopCommandChoiceStepHandlers, g_MenuStep.state);
 }
@@ -181,12 +174,10 @@ MATCH void func_801D12FC(void) {
 
 /* Step table dispatched by the shop state counter. */
 
-/* func_801D14B0 */
 MATCH void Shop_RunBuy(void) {
     SYS_DISPATCH_BYTE(g_ShopBuyStepHandlers, g_MenuStep.state);
 }
 
-/* func_801D14EC */
 MATCH void Shop_BuyOpen(void) {
     u8  i;
     u8* step;
@@ -225,7 +216,6 @@ MATCH void Shop_BuyOpen(void) {
     (*step)++;
 }
 
-/* func_801D163C */
 MATCH void Shop_BuyChooseItem(void) {
     u8*            entry;
     u8*            pick;
@@ -311,7 +301,6 @@ MATCH void Shop_BuyChooseItem(void) {
     }
 }
 
-/* func_801D1A90 */
 #ifdef NON_MATCHING
 NON_MATCHING void Shop_BuyChooseCount(void) {
     s32                     buttons;
@@ -381,7 +370,6 @@ NON_MATCHING void Shop_BuyChooseCount(void) {
 INCLUDE_ASM(Shop_BuyChooseCount);
 #endif
 
-/* func_801D1D60 */
 MATCH void Shop_BuyConfirm(void) {
     s32  stock;
     s8*  toggle;
@@ -428,7 +416,6 @@ MATCH void Shop_BuyConfirm(void) {
     }
 }
 
-/* func_801D1F74 */
 MATCH void Shop_BuyAskEquip(void) {
     u8*  block;
     s8*  mode;
@@ -465,7 +452,6 @@ store:
     g_MenuStep.state = count;
 }
 
-/* func_801D20D0 */
 MATCH void Shop_BuyChooseMember(void) {
     s32 buttons;
     u8  count;
@@ -532,7 +518,6 @@ MATCH void Shop_BuyChooseMember(void) {
     }
 }
 
-/* func_801D23E4 */
 MATCH void Shop_BuyEquip(void) {
     s32 selection;
     s32 input;
@@ -581,7 +566,6 @@ MATCH void Shop_BuyEquip(void) {
     }
 }
 
-/* func_801D26A8 */
 MATCH void Shop_BuyEquipMessage(void) {
     u8* block;
     u8  i;
@@ -614,14 +598,12 @@ MATCH void Shop_BuyEquipMessage(void) {
 
 /* Step table dispatched by the shop state counter. */
 
-/* func_801D27EC */
 MATCH void Shop_RunSell(void) {
     SYS_DISPATCH_BYTE(g_ShopSellStepHandlers, g_MenuStep.state);
 }
 
 /* File-local declarations: shop panel configuration bytes and halfwords. */
 
-/* func_801D2828 */
 MATCH void Shop_SellOpen(void) {
     u8* state;
 
@@ -644,7 +626,6 @@ MATCH void Shop_SellOpen(void) {
     *state += 1;
 }
 
-/* func_801D28D0 */
 MATCH void Shop_SellChooseItem(void) {
     s32              item_index;
     s32              buttons;
@@ -768,7 +749,6 @@ MATCH void Shop_SellChooseItem(void) {
     }
 }
 
-/* func_801D2D64 */
 MATCH void Shop_SellChooseCount(void) {
     s32 input;
     u8  previous;
@@ -826,7 +806,6 @@ MATCH void Shop_SellChooseCount(void) {
     }
 }
 
-/* func_801D3014 */
 MATCH void Shop_SellConfirm(void) {
     u8*  stock;
     s8*  toggle;
@@ -874,7 +853,6 @@ MATCH void Shop_SellConfirm(void) {
     }
 }
 
-/* func_801D3280 */
 MATCH void Shop_SellEnd(void) {
     u8* counter_ptr;
     u8  counter;
@@ -889,19 +867,16 @@ MATCH void Shop_SellEnd(void) {
     }
 }
 
-/* func_801D32C0 */
 MATCH void Shop_WaitClose(void) {
     Menu_TickCountdown();
 }
 
 /* Step table dispatched by the shop state counter. */
 
-/* func_801D3310 */
 MATCH void Master_PickQuitter(void) {
     SYS_DISPATCH_BYTE(g_ShopSellOnlyStepHandlers, g_MenuStep.sub_step);
 }
 
-/* func_801D334C */
 MATCH void Shop_SellOnlyOpen(void) {
     u8* p;
     u8* counter;
@@ -948,7 +923,6 @@ MATCH void Shop_SellOnlyOpen(void) {
     g_MenuStep.state = 0;
 }
 
-/* func_801D349C */
 MATCH void Shop_SellOnlySlideIn(void) {
     g_UIPanelTasks[0].state   = 1;
     g_UIPanelTasks[1].state   = 1;
@@ -961,12 +935,10 @@ MATCH void Shop_SellOnlySlideIn(void) {
 
 /* Step table dispatched by the shop state counter. */
 
-/* func_801D34F0 */
 MATCH void Shop_RunSellOnlySell(void) {
     SYS_DISPATCH_BYTE(g_ShopSellOnlySellStepHandlers, g_MenuStep.state);
 }
 
-/* func_801D352C */
 MATCH void Shop_SellOnlyClose(void) {
     volatile u8* timer;
     u8           remaining;
@@ -981,7 +953,6 @@ MATCH void Shop_SellOnlyClose(void) {
 
 /* Stock list (stride 0x140 per entry) and item-name table (stride 0xA4). */
 
-/* func_801D3560 */
 MATCH static void Shop_PickPricePercent(u16* result_code) {
     u8         i;
     u8         item;
@@ -1081,7 +1052,6 @@ MATCH static void func_801D3710(void) {
     Item_Add(category, character->equip.equip_slot, 1, 0); \
     character->equip.equip_slot = item_id
 
-/* func_801D3828 */
 MATCH static void Shop_Equip(u8 character_id, u8 slot, u8 item_id) {
     Character* character;
 

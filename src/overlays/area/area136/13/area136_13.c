@@ -1,7 +1,6 @@
 /* area136: one source file; the bytes show no boundary inside this image. */
 #include "area136_13.h"
 
-/* func_801F2C3C */
 MATCH static void Area_AnswerStartEvent_801F2C3C(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -10,7 +9,6 @@ MATCH static void Area_AnswerStartEvent_801F2C3C(void) {
     }
 }
 
-/* func_801F2C94 */
 MATCH static void Area_AnswerStartEvent(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -19,7 +17,6 @@ MATCH static void Area_AnswerStartEvent(void) {
     }
 }
 
-/* func_801F2CF0 */
 MATCH static void Area_AnswerPickMessageScript(void) {
     g_UIMessageRequest = g_AreaAnswerScriptMessages[g_UIMessageChoice];
     if (MENU_SELECTION_IDLE()) {
@@ -27,7 +24,6 @@ MATCH static void Area_AnswerPickMessageScript(void) {
     }
 }
 
-/* func_801F2D2C */
 MATCH static void Area_AnswerPickMessageScript_801F2D2C(void) {
     g_UIMessageRequest = D_801F43FC[g_UIMessageChoice];
     if (MENU_SELECTION_IDLE()) {
@@ -37,19 +33,16 @@ MATCH static void Area_AnswerPickMessageScript_801F2D2C(void) {
 
 #include "overlays/area/shared/Actor_WalkWhileWithinLimit.h"
 
-/* func_801F2D68 */
 MATCH static void Actor_WalkWhileWithinLimit(void) {
     Area_WalkWhileWithinLimit(D_801F4400);
 }
 
-/* func_801F2E08 */
 MATCH static void Area_BoostCounterSetCellCode51(void) {
     Area_CellSetCode(9, 89, 0x51);
     Area_CellSetCode(9, 90, 0x51);
     Area_CellSetCode(9, 91, 0x51);
 }
 
-/* func_801F2E50 */
 MATCH static void Area_SpawnMember1Effect2(void) {
     u8* work;
     u8  index;
@@ -70,7 +63,6 @@ MATCH static void Area_SpawnMember1Effect2(void) {
     }
 }
 
-/* func_801F2ED0 */
 MATCH static void Area_SpawnMember2Effect2(void) {
     u8* work;
     u8  index;
@@ -91,7 +83,6 @@ MATCH static void Area_SpawnMember2Effect2(void) {
     }
 }
 
-/* func_801F2F50 */
 MATCH static void Area_SpawnMember1Effect1(void) {
     u8* work;
     u8  index;
@@ -112,7 +103,6 @@ MATCH static void Area_SpawnMember1Effect1(void) {
     }
 }
 
-/* func_801F2FD0 */
 MATCH static void Area_BoostCounterSetCellCode10(void) {
     Area_CellSetCode(9, 89, 0x10);
     Area_CellSetCode(9, 90, 0x10);
@@ -130,7 +120,6 @@ MATCH static void func_801F3018(void) {
     }
 }
 
-/* func_801F3048 */
 MATCH static void Area_SpawnMember1Effect3(void) {
     u8* work;
     u8  index;
@@ -151,7 +140,6 @@ MATCH static void Area_SpawnMember1Effect3(void) {
     }
 }
 
-/* func_801F30C8 */
 MATCH void Area_SpawnLeaderEffect1(void) {
     u8* work;
     u8  index;
@@ -176,7 +164,6 @@ MATCH void Area_SpawnLeaderEffect1(void) {
 
 #include "overlays/area/shared/Area_AddCameraOffsetY2.h"
 
-/* func_801F3198 */
 MATCH void Area_BoostCounterEvent(void) {
     u8* state;
 

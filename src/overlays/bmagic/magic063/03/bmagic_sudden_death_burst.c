@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/Effect_StartOrbit.h"
 
-/* func_801EF5CC */
 MATCH static void BMagic_SuddenDeathBurstClose(void) {
     s32 threshold;
 
@@ -23,20 +22,15 @@ MATCH static void BMagic_SuddenDeathBurstClose(void) {
     }
 }
 
-/* func_801EF704 */
-
 #include "overlays/bmagic/shared/Effect_StepOrbit.h"
 
 MATCH static void func_801EF880(void) {
     BMAGIC_ORBIT_BATTLER_AND_CLEAR(func_801F03B0);
 }
 
-/* func_801EF994 */
-
 #include "overlays/bmagic/shared/Effect_SetOrbitModelMatrix.h"
 
 /* Draws the four sparkle wedges round the orbiting effect. */
-/* func_801EFA5C */
 MATCH void BMagic_SuddenDeathMoteDraw(void) {
     POLY_G3* prim;
     long     depth;

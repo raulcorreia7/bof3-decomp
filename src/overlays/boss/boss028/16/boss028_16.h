@@ -8,9 +8,7 @@
 
 /* The scratchpad work area is the party member the boss moves; each use reloads the cell. */
 
-/* D_800C2140 */
 extern u8       g_BossEnemyScript[];
-/* D_800C214C */
 extern u16      g_BossEnemyActions[];
 extern Callback D_800C21AC[];
 

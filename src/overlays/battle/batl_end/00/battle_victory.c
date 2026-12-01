@@ -4,7 +4,6 @@
 static u8  Battle_CountExpShareMembers(void);
 static s32 Battle_HasMidasStone(void);
 
-/* func_801EEC60 */
 MATCH static void Battle_DispatchVictoryStep(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
@@ -12,12 +11,10 @@ MATCH static void Battle_DispatchVictoryStep(void) {
     SYS_DISPATCH_INDEX(g_BattleVictoryStepHandlers, index);
 }
 
-/* func_801EEC94 */
 MATCH void Battle_DispatchVictoryExp(void) {
     g_BattleVictoryExpStepHandlers[g_Battle.ui_mode]();
 }
 
-/* func_801EECD0 */
 MATCH static void Battle_VictoryExpSplit(void) {
     u32* pool = &g_Battle.outcome.reward_exp;
     u8   count;
@@ -33,7 +30,6 @@ MATCH static void Battle_VictoryExpSplit(void) {
     g_Battle.ui_mode += 1;
 }
 
-/* func_801EEDA8 */
 MATCH static u8 Battle_CountExpShareMembers(void) {
     u8 count = 0;
     u8 slot;
@@ -49,7 +45,6 @@ MATCH static u8 Battle_CountExpShareMembers(void) {
     return count;
 }
 
-/* func_801EEE4C */
 MATCH static void Battle_VictoryExpPanel(void) {
     UI_PanelOpenTask(1, 4);
 
@@ -69,7 +64,6 @@ MATCH static void Battle_VictoryExpPanel(void) {
     }
 }
 
-/* func_801EEEE0 */
 MATCH void Battle_AdvanceUIModeOnPress(void) {
     if (g_PadStates[0].held != 0) {
         volatile u8* counter = &g_Battle.ui_mode;
@@ -79,7 +73,6 @@ MATCH void Battle_AdvanceUIModeOnPress(void) {
 
 /* Adds the battle's reward experience a step at a time; a held input pays the rest
  * at once, and either branch clears the amount and advances the UI state. */
-/* func_801EEF14 */
 MATCH static void Battle_VictoryExpGive(void) {
     if (g_PadStates[0].held != 0 && EMI_IsReady()) {
         Battle_GivePartyExp(g_Battle.outcome.reward_exp);
@@ -95,7 +88,6 @@ MATCH static void Battle_VictoryExpGive(void) {
     }
 }
 
-/* func_801EEFCC */
 MATCH static void Battle_WaitVictoryLoad(void) {
     if (EMI_IsReady() != 0) {
         g_Battle.selection = 0;
@@ -104,7 +96,6 @@ MATCH static void Battle_WaitVictoryLoad(void) {
     }
 }
 
-/* func_801EF018 */
 MATCH void Battle_DispatchVictoryLevelUp(void) {
     g_BattleVictoryLevelUpStepHandlers[g_Battle.ui_mode]();
 }
@@ -114,7 +105,6 @@ MATCH void Battle_DispatchVictoryLevelUp(void) {
  * resets g_Battle.ui_mode and steps g_Battle.ui_step. Retail reaches g_Battle.ui_mode, the selected
  * member's id byte and g_Battle.outcome.result as offsets from the g_Battle.selection address, so this
  * keeps the address view. */
-/* func_801EF054 */
 MATCH void Battle_NextLevelUpMember(void) {
     u8* state = &g_Battle.selection;
     u8* cursor;
@@ -144,7 +134,6 @@ MATCH void Battle_NextLevelUpMember(void) {
 /* Opens the victory level-up panel for the character the battle cursor points at: counts the
  * stat rows the level-ups add and the ability rows the next level teaches, then sizes the panel.
  */
-/* func_801EF140 */
 MATCH static void Battle_OpenLevelUpPanel(void) {
     u16 i;
     s32 height;
@@ -182,14 +171,12 @@ MATCH static void Battle_OpenLevelUpPanel(void) {
     g_Battle.ui_mode                  = step - 1;
 }
 
-/* func_801EF30C */
 MATCH void Battle_DispatchVictoryRewards(void) {
     g_BattleVictoryRewardsStepHandlers[g_Battle.ui_mode]();
 }
 
 /* Ends the battle on the victory screen: applies each member's level-ups, pays out the reward zenny
  * and fills the reward and drop panels before loading the next area's archive. */
-/* func_801EF348 */
 MATCH static void Battle_EndVictoryScreen(void) {
     u8 i;
     u8 j;
@@ -252,7 +239,6 @@ MATCH static void Battle_EndVictoryScreen(void) {
     }
 }
 
-/* func_801EF6C0 */
 MATCH static s32 Battle_HasMidasStone(void) {
     u8 slot;
 
@@ -267,7 +253,6 @@ MATCH static s32 Battle_HasMidasStone(void) {
     return 0;
 }
 
-/* func_801EF77C */
 MATCH static void Battle_VictoryRewardsWait(void) {
     if (g_PadStates[0].held != 0) {
         g_Battle.selection = 0;
@@ -277,7 +262,6 @@ MATCH static void Battle_VictoryRewardsWait(void) {
 
 /* Adds the battle's reward zenny a step at a time; a held input pays the rest at
  * once, and either branch clears the amount and advances the UI state. */
-/* func_801EF7B4 */
 MATCH static void Battle_PayRewardZenny(void) {
     if (g_PadStates[0].held != 0 && EMI_IsReady()) {
         Party_AddZenny(g_Battle.outcome.reward_zenny, 0);
@@ -293,7 +277,6 @@ MATCH static void Battle_PayRewardZenny(void) {
     }
 }
 
-/* func_801EF870 */
 MATCH static void Battle_GrantQueuedItems(void) {
     u8  slot;
     u16 item;

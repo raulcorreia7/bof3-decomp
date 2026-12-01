@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/func_801EEC14.h"
 
-/* func_801EEC80 */
 MATCH static void BMagic_RemedyStart(void) {
     PartyMember* actor;
     PartyMember* work;
@@ -34,7 +33,6 @@ MATCH static void BMagic_RemedyStart(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-/* func_801EEDDC */
 MATCH static void BMagic_RemedyTintUp(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->arg.count * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->arg.count * 2;
@@ -58,11 +56,8 @@ MATCH static void func_801EEEB0(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EF054 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF098 */
 MATCH static void BMagic_RemedyOrbitRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicRemedyOrbitHandlers + 1, SELF(PartyMember)->header.step);
@@ -72,7 +67,6 @@ MATCH static void BMagic_RemedyOrbitRun(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EF130 */
 MATCH static void BMagic_RemedyOrbitStart(void) {
     SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed;
@@ -98,7 +92,6 @@ MATCH static void BMagic_RemedyOrbitStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF27C */
 MATCH static void BMagic_RemedyOrbit(void) {
     s32          angle;
     s32*         angle_cell;
@@ -138,7 +131,6 @@ MATCH static void BMagic_RemedyOrbit(void) {
     }
 }
 
-/* func_801EF49C */
 MATCH static void BMagic_RemedyOrbitFade(void) {
     s32  value = -0x80;
     s32* d;
@@ -160,7 +152,6 @@ MATCH static void BMagic_RemedyOrbitFade(void) {
 
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
-/* func_801EF5F8 */
 MATCH static void BMagic_RemedyMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicRemedyMoteHandlers + 1, SELF(PartyMember)->header.step);
@@ -170,7 +161,6 @@ MATCH static void BMagic_RemedyMoteRun(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EF690 */
 MATCH static void BMagic_RemedyMoteStart(void) {
     SELF(PartyMember)->unk_25       = 0x1D;
     SELF(PartyMember)->unk_26       = 0;
@@ -192,7 +182,6 @@ MATCH static void BMagic_RemedyMoteStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF7A4 */
 MATCH static void BMagic_RemedyMoteTick(void) {
     Script_AnimStepOnce();
     if (Script_AnimStepOnce() != 0u) {

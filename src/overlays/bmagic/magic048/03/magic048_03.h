@@ -6,9 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* g_BMagicDreamBreathMoteStepHandlers */
-/* D_801EF81C */
 extern Callback g_BMagicDreamBreathMoteStepHandlers[];
-/* func_800AF3A0 */
 void            Battle_StepRangeToward(VECTOR pos, s16 step);
 
 void func_801EF05C(void);

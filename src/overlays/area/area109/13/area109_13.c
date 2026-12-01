@@ -5,7 +5,6 @@ static s32 Area_SwitchPatternState(void);
 
 /* area109's code in link order: one translation unit for the whole .text run. */
 
-/* func_801F2C04 */
 MATCH void Area_SwitchPatternUpdate(void) {
     u8  step;
     u16 height;
@@ -28,7 +27,6 @@ MATCH void Area_SwitchPatternUpdate(void) {
     g_AreaSceneMode = g_AreaStepModes[SELF(Actor)->header.step];
 }
 
-/* func_801F2D04 */
 MATCH static s32 Area_SwitchPatternState(void) {
     s32 i;
     s32 flags;
@@ -44,7 +42,6 @@ MATCH static s32 Area_SwitchPatternState(void) {
     return flags + 1;
 }
 
-/* func_801F2D78 */
 MATCH s32 Area_SwitchHook(s32 cell_x, s32 cell_y) {
     s32 roll;
     u8* flag_id;

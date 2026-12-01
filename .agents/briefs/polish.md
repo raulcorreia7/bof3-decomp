@@ -17,7 +17,7 @@ Rules (each one exists because breaking it cost the project before):
 - Code rules: ~/projects/bof3/decomp/AGENTS.md, .agents/skills/decomp/SKILL.md,
   references/refactor.md and docs/conventions.md. A comment is one line, what not how; keep the
   game's own comments.
-- A rename is whole: `rg -n '\bOLD\b' src include` afterwards leaves only address comments and
+- A rename is whole: `rg -n '\bOLD\b' src include` afterwards leaves only header address comments and
   attempts history. `tools/symbol.py rename` writes the `config/symbols/<image>.toml` rows.
 
 Setup once:

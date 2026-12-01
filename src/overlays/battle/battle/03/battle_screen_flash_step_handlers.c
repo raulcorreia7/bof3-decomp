@@ -40,7 +40,6 @@ BattleFormChangeStepHandlers g_BattleFormChangeStepHandlers = {
 };
 
 /* 0x801D0F80 */
-/* D_801D0F80 */
 BattlePanelModeHandlers g_BattlePanelModeHandlers = {
     (Callback)Battle_UpdatePartyPanel, (Callback)Battle_UpdateMenuRowsPanel, (Callback)func_801E943C,           (Callback)func_801E94D0,
     (Callback)Battle_UpdateEnemyPanel, (Callback)Battle_UpdateMemberPanel,   (Callback)Battle_UpdateEventPanel, (Callback)Battle_UpdateMessagePanel,
@@ -90,7 +89,6 @@ StepHandlers3 g_BattleMemberPanelStepHandlers = {
 };
 
 /* 0x801D0FEC */
-/* D_801D0FEC */
 BattlePanelTaskStepHandlers g_BattlePanelTaskForwarders = {
     (BattlePanelTaskCallback)Battle_StepGaugeScale,
     (BattlePanelTaskCallback)func_801EA530,

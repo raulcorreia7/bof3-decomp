@@ -14,7 +14,6 @@ MATCH void MATH_SetIdentity(MATRIX* matrix) {
 }
 
 /* The cross product of (first - origin) and (second - first). */
-/* func_801AFF90 */
 MATCH s16 MATH_TriangleWinding(Pos2* origin, Pos2* first_point, Pos2* second_point) {
     s16 first_x;
     s16 first_y;

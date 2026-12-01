@@ -23,7 +23,6 @@ static void Fishing_ShopDrawListWindow(u16 x, u16 y, u8 color);
 static void Fishing_ShopDrawNeededWindow(u16 x, u16 y);
 static void Fishing_ShopDrawQuantityWindow(u16 x, u16 y);
 
-/* D_800F71F0 */
 static Callback s_ShopStepHandlers[11] = {
     Fishing_ShopOpen,    Fishing_ShopChooseTrade, Fishing_ShopConfirmAll,      Fishing_ShopInit, Fishing_ShopWaitOpen, Fishing_ShopChooseItem, Fishing_ShopChooseQuantity,
     Fishing_ShopConfirm, Fishing_ShopTooGreedy,   Fishing_ShopConfirmAllInput, Fishing_ShopExit,
@@ -35,7 +34,6 @@ static u8 D_800F721C[16] = {
 };
 
 /* Sprite id by item icon, read through Item_GetIcon in Fishing_ShopDrawItemIcon. */
-/* D_800F722C */
 static u8 s_ShopItemIcons[16] = {
     0x06, 0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x06, 0x06, 0x06, 0x06, 0x14, 0x15, 0x16, 0x00, 0x00, 0x00,
 };
@@ -45,25 +43,20 @@ static u8 s_ShopItemIcons[16] = {
  * unread padding. */
 static u8 s_ListCursor = 0;
 static u8 pad_800F723D = 0, pad_800F723E = 0, pad_800F723F = 0;
-/* D_800F7240 */
 static u8 s_ShopItemCount = 0;
 static u8 pad_800F7241 = 0, pad_800F7242 = 0, pad_800F7243 = 0;
 static u8 s_ListItemId = 0;
 static u8 pad_800F7245 = 0, pad_800F7246 = 0, pad_800F7247 = 0;
-/* D_800F7248 */
 static u8 s_ShopDeclined = 0;
 static u8 pad_800F7249 = 0, pad_800F724A = 0, pad_800F724B = 0;
-/* D_800F724C */
 static u8 s_ShopMode   = 0;
 static u8 s_Step       = 0;
 static u8 pad_800F724E = 0, pad_800F724F = 0;
 
-/* func_800F500C */
 MATCH void Fishing_ShopRun(void) {
     s_ShopStepHandlers[s_ShopMode]();
 }
 
-/* func_800F5048 */
 MATCH static void Fishing_ShopOpen(void) {
     s_ShopStepHandlers[3 + s_Step]();
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
@@ -72,7 +65,6 @@ MATCH static void Fishing_ShopOpen(void) {
     Fishing_ShopDrawBackdrop();
 }
 
-/* func_800F50B4 */
 MATCH static void Fishing_ShopInit(void) {
     UI_ModeSet(UI_MODE_FADE_IN);
     s_ListCursor    = 0;
@@ -81,7 +73,6 @@ MATCH static void Fishing_ShopInit(void) {
     s_Step += 1;
 }
 
-/* func_800F510C */
 MATCH static void Fishing_ShopWaitOpen(void) {
     if (WINDOW_EFFECT_IDLE()) {
         s_ShopMode = 1;
@@ -89,7 +80,6 @@ MATCH static void Fishing_ShopWaitOpen(void) {
     }
 }
 
-/* func_800F5138 */
 MATCH static void Fishing_ShopChooseTrade(void) {
     s_ShopStepHandlers[5 + s_Step]();
     Fishing_ShopDrawBackdrop();
@@ -99,7 +89,6 @@ MATCH static void Fishing_ShopChooseTrade(void) {
     }
 }
 
-/* func_800F51BC */
 MATCH static void Fishing_ShopChooseItem(void) {
     s32 repeated;
     u8  total;
@@ -156,7 +145,6 @@ tail:
     Fishing_ShopDrawTradeList(0);
 }
 
-/* func_800F550C */
 MATCH static void Fishing_ShopChooseQuantity(void) {
     s32 delta;
     s32 slot;
@@ -225,7 +213,6 @@ MATCH static void Fishing_ShopChooseQuantity(void) {
     UI_CursorDraw(26, 107, 0);
 }
 
-/* func_800F5828 */
 MATCH static void Fishing_ShopConfirm(void) {
     s32  i;
     u8*  src;
@@ -273,7 +260,6 @@ MATCH static void Fishing_ShopConfirm(void) {
     }
 }
 
-/* func_800F5AD8 */
 MATCH static void Fishing_ShopTooGreedy(void) {
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     if ((g_PadStates[0].pressed & (g_InputMasks[FISHING_INPUT_CAST] | g_InputMasks[FISHING_INPUT_CANCEL])) != 0) {
@@ -289,12 +275,10 @@ MATCH static void Fishing_ShopTooGreedy(void) {
     }
 }
 
-/* func_800F5BA4 */
 MATCH static void Fishing_ShopConfirmAll(void) {
     s_ShopStepHandlers[9 + s_Step]();
 }
 
-/* func_800F5BE0 */
 MATCH static void Fishing_ShopConfirmAllInput(void) {
     u16* keys;
 
@@ -338,7 +322,6 @@ MATCH static void Fishing_ShopConfirmAllInput(void) {
     Fishing_ShopDrawBackdrop();
 }
 
-/* func_800F5D98 */
 MATCH static void Fishing_ShopExit(void) {
     if (WINDOW_EFFECT_IDLE()) {
         g_GameEntrySubstate = 1;
@@ -354,7 +337,6 @@ MATCH static void Fishing_ShopExit(void) {
 
 /* Queues a draw-mode packet, two 160x240 textured quads side by side, then a
  * second draw-mode packet. */
-/* func_800F5E44 */
 MATCH static void Fishing_ShopDrawBackdrop(void) {
     u8* cursor;
     s32 i;
@@ -400,7 +382,6 @@ MATCH static void Fishing_ShopDrawBackdrop(void) {
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 }
 
-/* func_800F606C */
 MATCH static void Fishing_ShopDrawTradeList(s32 draw_all) {
     u8* name;
     u8  blocked;
@@ -434,7 +415,6 @@ MATCH static void Fishing_ShopDrawTradeList(s32 draw_all) {
     }
 }
 
-/* func_800F63CC */
 MATCH static void Fishing_ShopDrawListWindow(u16 x, u16 y, u8 color) {
     s32 i;
     s32 offset;
@@ -470,7 +450,6 @@ MATCH static void Fishing_ShopDrawListWindow(u16 x, u16 y, u8 color) {
     Fishing_DrawSprite(50, GFX_LAYER_UI, (x + 0x88), (y + 0x9C));
 }
 
-/* func_800F65A8 */
 MATCH static u8 Fishing_ShopTradeBlocked(s32 slot, s32 amount) {
     s32 i;
     u8  need_item;
@@ -488,7 +467,6 @@ MATCH static u8 Fishing_ShopTradeBlocked(s32 slot, s32 amount) {
     return false;
 }
 
-/* func_800F66D4 */
 MATCH static u8 Fishing_ShopItemCount(void) {
     u8 index;
 
@@ -500,7 +478,6 @@ MATCH static u8 Fishing_ShopItemCount(void) {
     return index;
 }
 
-/* func_800F6730 */
 MATCH static void Fishing_ShopDrawNeeded(void) {
     s32 i;
     s32 value;
@@ -536,7 +513,6 @@ MATCH static void Fishing_ShopDrawNeeded(void) {
     }
 }
 
-/* func_800F6A84 */
 MATCH static void Fishing_ShopDrawNeededWindow(u16 x, u16 y) {
     s32 i;
     s32 offset;
@@ -576,7 +552,6 @@ MATCH static void Fishing_ShopDrawNeededWindow(u16 x, u16 y) {
     Fishing_DrawSprite(50, GFX_LAYER_UI, (x + 0x80), (y + 0x40));
 }
 
-/* func_800F6C5C */
 MATCH static void Fishing_ShopDrawQuantity(void) {
     u8  slot;
     s32 entry;
@@ -608,7 +583,6 @@ MATCH static void Fishing_ShopDrawQuantity(void) {
     UI_TextDrawGlyphString(132, 140, UI_TEXT_NORMAL, g_UITextFormatBuffer);
 }
 
-/* func_800F6EE0 */
 MATCH static void Fishing_ShopDrawQuantityWindow(u16 x, u16 y) {
     s32 i;
     s32 offset;
@@ -639,7 +613,6 @@ MATCH static void Fishing_ShopDrawQuantityWindow(u16 x, u16 y) {
     Fishing_DrawSprite(56, GFX_LAYER_UI, (x + 0x84), (y + 0x34));
 }
 
-/* func_800F7094 */
 MATCH void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 selected) {
     item_id &= BYTE_MASK;
     if (item_id != ITEM_NOTHING) {
@@ -647,7 +620,6 @@ MATCH void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 
     }
 }
 
-/* func_800F7100 */
 MATCH static void Fishing_ShopTakeTradeItems(void) {
     s32 i;
     s32 trade_id;

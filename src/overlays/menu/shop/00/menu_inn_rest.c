@@ -2,7 +2,6 @@
 #include "shop_00.h"
 #include "area/map.h"
 
-/* func_801D5E88 */
 MATCH void Menu_SaveWaitMessage(void) {
     volatile u8* p;
     u8           val;
@@ -36,7 +35,6 @@ MATCH void Menu_SaveWaitMessage(void) {
     }
 }
 
-/* func_801D6018 */
 MATCH void Menu_SaveWaitAnswer(void) {
     u8 count;
 
@@ -53,7 +51,6 @@ MATCH void Menu_SaveWaitAnswer(void) {
     }
 }
 
-/* func_801D60B0 */
 MATCH void Menu_InnClose(void) {
     u8* counter;
     u8  cursor;
@@ -74,14 +71,12 @@ MATCH void Menu_InnClose(void) {
     }
 }
 
-/* func_801D6184 */
 MATCH void Shop_RunCampRest(void) {
     SYS_DISPATCH_BYTE(g_ShopCampRestStepHandlers, g_MenuStep.sub_step);
 }
 
 /* File-local declarations: frontend flag word, party-size byte, party pointer table, and helpers owned by this target or the executable overlay. */
 
-/* func_801D61C0 */
 MATCH void Shop_CampRestPauseMusic(void) {
     s16 value;
     s16 i;
@@ -119,7 +114,6 @@ MATCH void Shop_CampRestPauseMusic(void) {
 /* UI-owner row field behind the scratchpad row pointer. */
 #define SPAD_ROW(type, offset) FIELD(type, g_Self, offset)
 
-/* func_801D62DC */
 MATCH void Shop_CampRestRestoreArea(void) {
     s32 offset;
     s32 base;
@@ -179,7 +173,6 @@ MATCH void Shop_CampRestRestoreArea(void) {
     (LOB(g_MenuStep.sub_step))++;
 }
 
-/* func_801D65A0 */
 MATCH void Shop_CampRestPlayJingle(void) {
     u8 count;
 
@@ -190,12 +183,10 @@ MATCH void Shop_CampRestPlayJingle(void) {
     D_80148651 = count + 1;
 }
 
-/* func_801D65EC */
 MATCH void Shop_CampRestWaitJingle(void) {
     ETC_ADVANCE_CUE_AFTER_COUNTDOWN(D_80148651);
 }
 
-/* func_801D6668 */
 MATCH void Shop_CampRestWaitFade(void) {
     volatile u8* state;
 
@@ -206,13 +197,11 @@ MATCH void Shop_CampRestWaitFade(void) {
     }
 }
 
-/* func_801D66AC */
 MATCH void Shop_CampRestDone(void) {
     g_MenuStep.step     = 1;
     g_MenuStep.sub_step = 0;
 }
 
-/* func_801D66C8 */
 MATCH void Shop_CampRestWaitMessage(void) {
     if (g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) {
         g_MenuStep.step     = 1;

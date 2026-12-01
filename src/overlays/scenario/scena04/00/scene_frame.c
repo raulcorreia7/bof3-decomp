@@ -101,13 +101,11 @@ MATCH static void func_801F6FF8(void) {
     }
 }
 
-/* func_801F7064 */
 MATCH static void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
 /* Fill the eight vertex records of the box: each cross-section's corner point and its two half extents. */
-/* func_801F7084 */
 MATCH static void Scene_BoxFillVertices(SceneBox* box) {
     ScenePathPoint* vertex;
     s32*            scratch;
@@ -141,7 +139,6 @@ MATCH static void Scene_BoxFillVertices(SceneBox* box) {
 }
 
 /* Draws a Gouraud quad through four path points, two corners per shade, flickering with the frame parity. */
-/* func_801F732C */
 MATCH static void Scene_BoxDrawQuad(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1) {
     POLY_G4* prim;
     u8       color0;
@@ -203,7 +200,6 @@ MATCH static void func_801F747C(void) {
 
 #define KEY_WORD(off, n) (*(s32*)((u8*)D_801FA2C0 + (off) + (n) * 4))
 
-/* func_801F75BC */
 MATCH void Scene_BoxDrawLines(u8 weight, u8 shade) {
     LINE_G2* line;
     s32      point[3];
@@ -234,7 +230,6 @@ MATCH void Scene_BoxDrawLines(u8 weight, u8 shade) {
     }
 }
 
-/* func_801F77A8 */
 #include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 MATCH void func_801F77EC(void) {
@@ -261,7 +256,6 @@ MATCH void func_801F77EC(void) {
 }
 
 /* Every 16 ticks, spawn a particle from the path origin toward each path point; then follow the focus and leave on the last tick. */
-/* func_801F78F4 */
 MATCH void Scene_PathSpawnParticles(void) {
     /* FAKE: retail reserves 16 bytes of unused stack. */
     FAKE_STACK_PAD(u8, 16);
@@ -294,12 +288,10 @@ MATCH void Scene_PathSpawnParticles(void) {
     }
 }
 
-/* func_801F7A64 */
 MATCH void Scene_ClearActor_801F7A64(void) {
     Actor_Clear();
 }
 
-/* func_801F7A84 */
 MATCH static void Scene_RunActorMode_801F7A84(void) {
     SYS_DISPATCH_TASK(D_801FA1E4, 1, g_Self);
 }
@@ -377,7 +369,6 @@ MATCH static void func_801F7CA8(void) {
 }
 
 /* Draw one particle as a semi-transparent billboard quad at its projected position, shaded by its brightness. */
-/* func_801F7CF0 */
 MATCH void Scene_ParticleDraw(SceneParticle* particle) {
     POLY_FT4* prim;
     DVECTOR   screen;
@@ -415,7 +406,6 @@ MATCH void Scene_ParticleDraw(SceneParticle* particle) {
     }
 }
 
-/* func_801F7EC0 */
 MATCH static void Scene_ParticlesDrawAll() {
     u8             camera[32];
     SceneParticle* particle;
@@ -443,7 +433,6 @@ MATCH static void Scene_ParticlesDrawAll() {
     }
 }
 
-/* func_801F7FCC */
 MATCH static void Scene_ParticlesClear(void) {
     s32            index;
     SceneParticle* cell;
@@ -457,7 +446,6 @@ MATCH static void Scene_ParticlesClear(void) {
     } while ((index & BYTE_MASK) < 0x80U);
 }
 
-/* func_801F7FF8 */
 MATCH static SceneParticle* Scene_ParticleFindFree(void) {
     SceneParticle* p;
     u8             i;
@@ -519,7 +507,6 @@ MATCH static void func_801F8034(s32 x, s32 y, s32 depth, s32 size, u32 tag) {
     }
 }
 
-/* func_801F8124 */
 MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
@@ -530,7 +517,6 @@ MATCH void func_801F8160(void) {
 }
 
 /* Momo Tower First Floor: run the scene hand-over for area 0x28, then the area 0x2A, 0x30, 0x36 and 0x41 tail. */
-/* func_801F817C */
 MATCH void Scene_MomoTowerHandOver(void) {
     u8  index;
     u8* slot;
@@ -630,17 +616,14 @@ MATCH void Scene_MomoTowerHandOver(void) {
     D_80146872 = 2;
 }
 
-/* func_801F863C */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-/* func_801F8678 */
 MATCH void Scene_ModeIdle(void) {
 }
 
 /* Runs one step of the scena04 scenario script, picked by g_ScenarioState.step. */
-/* func_801F8680 */
 MATCH void Scene_Mode1Run(void) {
     u8 slot;
 

@@ -2,13 +2,11 @@
 #include "start_08.h"
 #include "menu/inventory.h"
 
-/* func_801DFBF4 */
 #include "overlays/menu/shared/Menu_DrawInventoryWindow.h"
 
 extern u8 D_80148656; /* local: u8 read; a sibling copy is s8 */
 
 /* Draws the ten-row ability list panel. */
-/* func_801E0354 */
 MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
     u8* text;
     u8* entry;
@@ -79,13 +77,11 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
 
 #include "menu/inventory.h"
 
-/* func_801E0A70 */
 #include "overlays/menu/shared/Menu_DrawEquipChoiceWindow.h"
 
 #include "overlays/menu/shared/SAVE_DrawSlot.h"
 
 /* Draws the start-menu row and its two flag indicators. */
-/* func_801E14A8 */
 MATCH void Menu_DrawCardPanel(s32 x, s32 y, u8 flags, u8 row, u8 active) {
     u8  color;
     s32 col;

@@ -20,7 +20,6 @@ ASSERT_SIZE(Area140InputSnapshot, 0x02);
 
 /* The state handler tables the dispatchers index. */
 extern u8       D_801F47C4[];
-/* D_801F47DC */
 extern Callback g_AreaBlockRoomLiftHandlers[];
 
 /* The overlay step the timer enters. */
@@ -33,7 +32,6 @@ extern u8       D_801F4824[][6][4];
 extern u16      D_801F4854[];
 /* The tile row of each quad shape. */
 extern u8       D_801F4858[];
-/* D_801F4AC4 */
 extern Callback g_AreaBlockRoomCountdownHandlers[];
 
 /* Draws the six semi-transparent quads of a facing around the task, lowered by height. */
@@ -50,7 +48,6 @@ ASSERT_SIZE(AreaStart, 0x4);
 
 extern AreaStart D_801F47F4[];
 
-/* func_801F4380 */
 u8 Area_BlockRoomCellHook(s32 x, s32 y);
 
 /* The party proximity check's row count. */

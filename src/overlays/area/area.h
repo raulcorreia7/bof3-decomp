@@ -167,18 +167,15 @@ ASSERT_OFFSET(TorchGaugeCell, u, 0x01);
 ASSERT_SIZE(TorchGaugeCells, 0x04);
 ASSERT_OFFSET(TorchGaugeCells, rows, 0x00);
 
-/* D_80143F06 */
 extern u8       g_GameLastCellType;
 extern s16      D_801448EE;
 void            func_801F2C18(void);
 void            func_801F2C30(void);
-/* func_801F2C38 */
 void            func_801F2C48(void);
 void            func_801F2C5C(void);
 void            func_801F2C88(void);
 void            func_801F2C8C(void);
 void            func_801F2D18(void);
-/* D_801D4285 */
 extern u8       g_MenuMasterStep;
 void            func_801F2E1C(void);
 void            func_801F2ED8(void);
@@ -190,7 +187,6 @@ void            func_801F314C(void);
 void            func_801F31EC(void);
 void            func_801F3244(void);
 void            func_801F3264(void);
-/* func_801F3360 */
 void            Actor_ZoomOut(void);
 s32             Actor_StartMessage(ScriptState* entry_record);
 void            func_801F34E0(void);

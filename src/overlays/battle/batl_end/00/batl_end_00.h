@@ -17,7 +17,6 @@ extern const char D_801EEC4C[];
 extern const char D_801EEC50[];
 /* Sets the reward list's first entry. */
 void              func_801DE9A8(u8 entry);
-/* func_801EF928 */
 u16               Battle_GetLevelUpGain(s32 id, s32 flag);
 /* The battle panel helpers of BATTLE.EMI: a corner or edge shape and the two frame lines. */
 void              func_801D9AB4(s16 x, s16 y, s32 shape, s32 shade);

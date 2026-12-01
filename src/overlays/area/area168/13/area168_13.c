@@ -8,7 +8,6 @@ MATCH void Fishing_ShowLocation(void) {
     SYS_DISPATCH_BYTE(D_801F4B2C + 0xC, SELF(Actor)->header.mode);
 }
 
-/* func_801F2C7C */
 MATCH static void Area_MainHallBeamBlock(void) {
     u8 i;
 
@@ -18,7 +17,6 @@ MATCH static void Area_MainHallBeamBlock(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-/* func_801F2CE0 */
 MATCH static void Area_MainHallBeamDraw(void) {
     Actor* actor;
     u8     i;
@@ -43,7 +41,6 @@ MATCH static void Area_MainHallBeamDraw(void) {
     }
 }
 
-/* func_801F2DB4 */
 MATCH static void Area_MainHallBeamUnblock(void) {
     u8 i;
 
@@ -53,7 +50,6 @@ MATCH static void Area_MainHallBeamUnblock(void) {
     Actor_Clear();
 }
 
-/* func_801F2E10 */
 MATCH static void Area_MainHallDrawBeamSegment(s32* first, s32* second) {
     LINE_F2* line;
     u16      size[2];
@@ -84,7 +80,6 @@ MATCH static void Area_MainHallDrawBeamSegment(s32* first, s32* second) {
 }
 
 /* Draws the two-quad ring segment between two circles in the task colour row. */
-/* func_801F3040 */
 MATCH static void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1) {
     POLY_G4* prim;
 
@@ -107,14 +102,12 @@ MATCH static void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 a
     Area_CellAddPrim(SELF(Actor)->vel.x, SELF(Actor)->vel.y, 1, sizeof(POLY_G4));
 }
 
-/* func_801F33E0 */
 MATCH static void Area_MainHallCellLiftRun(void) {
     SYS_DISPATCH_BYTE(D_801F4B2C + 0x5C, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/func_801F2C48.h"
 
-/* func_801F3424 */
 MATCH static void Area_MainHallCellLiftPlace(void) {
     Actor* work;
     Actor* cell;

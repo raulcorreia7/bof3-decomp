@@ -11,7 +11,6 @@ extern WorldMapKey D_801F4DB4[11];
 #define AREA_HUD_SPRITE_CELLS D_801F52B0
 /* The spawn step handler table indexed by the record's step byte. */
 extern Callback       g_AreaCellTypeStepHandlers[5];
-/* D_801F5288 */
 extern Callback       g_AreaModeHandlers[2];
 extern Callback       g_AreaStepHandlers[4];
 extern Callback       g_AreaSubStepHandlers[4];
@@ -22,9 +21,7 @@ extern Callback       g_AreaFlockModeHandlers[3];
 /* The value of area update step in the shared Area_Update body. */
 
 /* The signed spawn focus offsets, one (x, y) pair per spawn row. */
-/* D_801F532C */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
-/* D_801F533C */
 extern Callback g_AreaMode2Handlers[2];
 #define AREA_HUD_MASK_TABLE D_801F5308
 

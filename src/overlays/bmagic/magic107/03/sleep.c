@@ -3,13 +3,11 @@
 
 void BMagic_SleepStart(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_SleepTask(void) {
     ACTOR_RUN_MODE_HANDLER(BMagic_SleepStart, func_801EED40);
 }
 
 /* The g_Self base for the span read must be fetched before the D_801EC364 store and the z member read kept in place; both inline reads or an early span local shift the reload. */
-/* func_801EEC5C */
 MATCH static void BMagic_SleepStart(void) {
     PartyMember* work;
     s32          scroll_x;
@@ -38,7 +36,6 @@ static void BMagic_SleepDrawShadowFan(void);
 static void BMagic_SleepDrawTrail(void);
 static void BMagic_SleepDrawTrailLines(void);
 
-/* func_801EEDA0 */
 MATCH static void BMagic_SleepChild(void) {
     SYS_DISPATCH_BYTE(g_BMagicSleepChildHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
@@ -62,7 +59,6 @@ MATCH static void func_801EEE50(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-/* func_801EEEA0 */
 MATCH static void BMagic_SleepChildGrow(void) {
     SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer += 1;
@@ -73,7 +69,6 @@ MATCH static void BMagic_SleepChildGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_AdvanceOnTick.h"
 
-/* func_801EEF5C */
 MATCH static void BMagic_SleepChildFade(void) {
     PartyMember* active;
 
@@ -106,7 +101,6 @@ MATCH void func_801EEFD4(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-/* func_801EF0E4 */
 MATCH static void BMagic_SleepDrawStem(void) {
     LINE_G3* prim;
     long     depth;
@@ -139,7 +133,6 @@ MATCH static void BMagic_SleepDrawStem(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(LINE_G3));
 }
 
-/* func_801EF290 */
 MATCH static void BMagic_SleepDrawFan(void) {
     POLY_F3* prim;
     long     depth;
@@ -182,7 +175,6 @@ MATCH static void BMagic_SleepDrawFan(void) {
     }
 }
 
-/* func_801EF544 */
 MATCH static void BMagic_SleepDrawDome(void) {
     POLY_F4* prim;
     long     depth;
@@ -239,7 +231,6 @@ MATCH static void BMagic_SleepDrawDome(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrixQuarterRoll.h"
 
-/* func_801EFAE0 */
 MATCH static void BMagic_SleepDrawTrail(void) {
     POLY_G4* prim;
     long     depth;
@@ -282,7 +273,6 @@ MATCH static void BMagic_SleepDrawTrail(void) {
     }
 }
 
-/* func_801EFEA8 */
 MATCH static void BMagic_SleepDrawTrailLines(void) {
     LINE_G4* prim;
     long     depth;
@@ -327,7 +317,6 @@ MATCH static void BMagic_SleepDrawTrailLines(void) {
 }
 
 /* Draws the sixteen-segment fan of semi-transparent triangles around the effect, shaded by the timer. */
-/* func_801F01AC */
 MATCH static void BMagic_SleepDrawShadowFan(void) {
     POLY_G3* prim;
     s32      y;

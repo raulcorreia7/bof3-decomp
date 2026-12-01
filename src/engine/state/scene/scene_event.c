@@ -27,7 +27,6 @@ MATCH void Scene_UpdateEvent(void) {
     SYS_DISPATCH_BYTE(g_SceneEvents, g_SceneEventState.mode);
 }
 
-/* func_801A7CE8 */
 /* Does nothing: the handler of scene event 0. */
 MATCH void Scene_StepIdle(void) {
 }

@@ -5,10 +5,8 @@
 
 #include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
-/* func_801CF878 */
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
-/* func_801CF8BC */
 #include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
 Callback g_PlCharReiRouteModeHandlers[6] = {PlChar_StartTurn, PlChar_RunStepScript, func_801B2D54, PlChar_StartTurnMomo, PlChar_RunStepScriptMomo, func_801B2D54};

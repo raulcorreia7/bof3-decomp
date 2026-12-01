@@ -2,7 +2,6 @@
 #define FAKE_RELOAD_SELF
 #include "area099_13.h"
 
-/* func_801F2E9C */
 MATCH void Area_HopStart(void) {
     Actor* work;
 

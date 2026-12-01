@@ -4,7 +4,6 @@
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
-/* func_801EEC94 */
 MATCH static void BMagic_CelerityStart(void) {
     PartyMember* actor;
     u16*         dest;

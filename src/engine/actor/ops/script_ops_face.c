@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801ABA24 */
 /* Runs one facing-script opcode. */
 MATCH u8 Script_OpsRunFace(ScriptState* sub, ScriptStream target, u8 value) {
     u8  action;

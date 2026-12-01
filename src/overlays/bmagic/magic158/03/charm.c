@@ -10,13 +10,10 @@ static void BMagic_CharmMoteDraw(void);
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEEF0 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* BMagic_CharmMoteRun */
 /* BMagic_CharmMoteRun */
-/* func_801EEF34 */
 MATCH static void BMagic_CharmMoteRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EF788, func_801EF2F0, BMagic_CharmMoteDraw);
 }
@@ -50,7 +47,6 @@ MATCH static void func_801EEFBC(void) {
     }
 }
 
-/* func_801EF140 */
 MATCH static void BMagic_CharmMoteToOwner(void) {
     u8 count;
     u8 timer;
@@ -96,7 +92,6 @@ MATCH void func_801EF2F0(void) {
     BMAGIC_SETUP_EFFECT_MATRIX();
 }
 
-/* func_801EF3EC */
 MATCH static void BMagic_CharmMoteDraw(void) {
     POLY_F4* prim;
     long     depth;
@@ -137,7 +132,5 @@ MATCH static void BMagic_CharmMoteDraw(void) {
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_F4));
     }
 }
-
-/* func_801EF708 */
 
 Callback D_801EF788[3] = {func_801EEFBC, BMagic_CharmMoteToOwner, func_801EF1C8};

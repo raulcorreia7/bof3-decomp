@@ -302,14 +302,12 @@ MATCH static void func_801BD290(s32 pos_x, s32 pos_y, s8* direction_out) {
     *direction_out = direction;
 }
 
-/* func_801BD32C */
 MATCH void Area_WaitLeaderSwitch(void) {
     if (!(g_Game.walk_flags & AREA_WALK_LEADER_SWITCH_ACTIVE)) {
         SELF(Actor)->header.mode = 1;
     }
 }
 
-/* func_801BD35C */
 MATCH void Area_WaitMenu(void) {
     if (!(g_Game.walk_flags & AREA_WALK_MENU_ACTIVE)) {
         SELF(Actor)->header.mode = 1;

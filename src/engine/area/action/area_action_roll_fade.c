@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801AD734 */
 MATCH void AreaAction_RollFade(void) {
     Actor* work;
     u32    choice;

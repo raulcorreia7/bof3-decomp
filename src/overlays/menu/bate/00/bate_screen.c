@@ -1,19 +1,16 @@
 #include "bate_00.h"
 
 /* The bate overlay entry: the shared menu step byte selects the handler. */
-/* func_801D0D9C */
 MATCH void Menu_RunBateStep(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStepHandlers, g_MenuStep.step);
 }
 
-/* func_801D0DD8 */
 MATCH void Menu_BateStep0(void) {
     g_MenuStep.sub_step = 0;
     g_MenuStep.state    = 0;
     g_MenuStep.step     = D_8018E244 + 2;
 }
 
-/* func_801D0E04 */
 MATCH void Menu_ResetPanels(void) {
     u16* count;
 
@@ -22,17 +19,14 @@ MATCH void Menu_ResetPanels(void) {
     *count += 1;
 }
 
-/* func_801D0E38 */
 MATCH void Menu_RunBateStep2(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2StepHandlers, g_MenuStep.sub_step);
 }
 
-/* func_801D0E74 */
 MATCH void Menu_RunBateStep2Sub0(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2Sub0StepHandlers, g_MenuStep.state);
 }
 
-/* func_801D0EB0 */
 MATCH void Menu_StartFadeIn(void) {
     u8* count;
 
@@ -69,7 +63,6 @@ MATCH void func_801D0F70(void) {
     }
 }
 
-/* func_801D0FF8 */
 MATCH void Menu_RunBateStep2Sub1(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2Sub1StepHandlers, g_MenuStep.state);
     Menu_DrawClutStrip(g_WindowClut);

@@ -3,7 +3,6 @@
 
 static void BMagic_WallOfFireInit(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_WallOfFireUpdate(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
@@ -14,7 +13,6 @@ MATCH static void BMagic_WallOfFireUpdate(void) {
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_WallOfFireSlotUpdate);
 }
 
-/* func_801EED04 */
 MATCH static void BMagic_WallOfFireInit(void) {
     PartyMember* actor;
     PartyMember* task;
@@ -47,16 +45,12 @@ MATCH static void BMagic_WallOfFireInit(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-/* func_801EEE9C */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEEE0 */
 MATCH static void BMagic_WallOfFireTargetUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicWallOfFireTargetStepHandlers, BMagic_WallOfFireDrawShadow);
 }
 
-/* func_801EEF68 */
 MATCH void BMagic_WallOfFireTargetSpawn(void) {
     PartyMember* work;
     u8           i;
@@ -80,7 +74,6 @@ MATCH void BMagic_WallOfFireTargetSpawn(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF078 */
 MATCH void BMagic_WallOfFireTargetHit(void) {
     u8            timer;
     PartyMember** actor;
@@ -97,7 +90,6 @@ MATCH void BMagic_WallOfFireTargetHit(void) {
 
 #include "overlays/bmagic/shared/Effect_StepOnOwnTickFlag.h"
 
-/* func_801EF154 */
 MATCH void BMagic_WallOfFireTargetEnd(void) {
     u8 count;
 

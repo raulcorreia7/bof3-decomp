@@ -139,7 +139,6 @@ MATCH static void func_801F3124(void) {
 
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
-/* func_801F3454 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_NextStep.h"
@@ -147,13 +146,11 @@ MATCH static void func_801F3124(void) {
 static void Area_RunStep(void);    /* extern */
 static void Area_RunSubStep(void); /* extern */
 
-/* func_801F34D8 */
 MATCH static void Area_RunStepAndSubStep(void) {
     Area_RunStep();
     Area_RunSubStep();
 }
 
-/* func_801F3500 */
 MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
@@ -166,14 +163,12 @@ MATCH void Area_RunStep(void) {
 
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
-/* func_801F36C4 */
 MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
-/* func_801F3788 */
 MATCH static void Area_HUDBoxSlideIn(void) {
     Actor* actor;
 
@@ -198,7 +193,6 @@ done:
     func_801F40FC(92, SELF(Actor)->screen_y);
 }
 
-/* func_801F3860 */
 MATCH static void Area_HUDBoxHold(void) {
     Actor* work;
 
@@ -226,7 +220,6 @@ done:
     func_801F40FC(92, SELF(Actor)->screen_y);
 }
 
-/* func_801F3960 */
 MATCH static void Area_HUDBoxSlideOut(void) {
     Actor* actor;
     s32    armed;

@@ -30,7 +30,6 @@ MATCH void func_8009CF80(u8* record, s32 index, s32 new_value) {
     }
 }
 
-/* func_8009CFEC */
 MATCH void Battle_MergeEnemyPanels(void) {
     PanelOwner entries[8];
     u8         count;

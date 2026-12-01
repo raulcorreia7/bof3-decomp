@@ -6,7 +6,6 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* g_BMagicNotingTargetStepHandlers */
-/* D_801EF8A4 */
 extern Callback     g_BMagicNotingTargetStepHandlers[];
 extern Callback     D_801EF8B4[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

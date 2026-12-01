@@ -1,7 +1,6 @@
 /* The zenny reward and the personal action requests: rock kick and push. */
 #include "engine/game/00/game_00.h"
 
-/* func_801B690C */
 MATCH void Game_SetEntryFromWorldMapPoint(void) {
     WorldMapPoint* entry;
     Actor*         work;

@@ -16,10 +16,8 @@ MATCH s32 func_801CF940(s16 x, s16 y) {
     CHAR_PROBE_CELL_CODE(PlChar_SpawnLinkedActor);
 }
 
-/* func_801CFB4C */
 #include "overlays/plchar/shared/PlChar_SpawnLinkedActor.h"
 
-/* func_801CFC38 */
 MATCH void PlChar_RunFacingTurnSubMode(void) {
     SYS_DISPATCH_TASK(g_PlCharFacingTurnSubModeHandlers, 3, g_Self);
 }

@@ -7,7 +7,6 @@
 #include "overlays/area/worlds/world02.h"
 
 /* The cell each of the payload's fifteen quads is drawn at. */
-/* D_801F3694 */
 extern AreaQuadCell g_AreaFloorTileCells[];
 
 /* The quad part word: the tag in the high half, the tile in the low half. */
@@ -16,7 +15,6 @@ extern AreaQuadCell g_AreaFloorTileCells[];
 /* The payload's fifteen quad cells, three bytes each. */
 #define AREA_PAYLOAD_QUAD_COUNT 15
 
-/* func_801F2C48 */
 void Area_FloorTilesStart(void);
 
 void Area_FloorTilesCountdown(void);

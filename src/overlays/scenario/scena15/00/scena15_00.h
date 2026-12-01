@@ -8,7 +8,6 @@
 #include "area/effects.h"
 
 bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx);
-/* func_801FDC6C */
 s32  Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
 
 /* The sprite quad Scene_GlowDrawBright and Scene_GlowDraw draw. */
@@ -22,7 +21,6 @@ s32  Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
     SetSemiTrans(prim, 1);                                                                    \
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_GT4))
 
-/* D_801FE57C */
 extern Callback D_801FE5A0[];
 extern Callback D_801FE5B0[];
 extern Callback D_801FE5C0[];
@@ -41,11 +39,8 @@ ASSERT_SIZE(Scena15SpriteCell, 6);
 
 extern Scena15SpriteCell D_801FE5E8[];
 
-/* func_801F75D8 */
 void            Area_AddSpark(void);
-/* func_801F7FFC */
 void            Scene_GlowDrawBright(s16 x, s16 y);
-/* D_80143F49 */
 extern u8       g_AreaScrollMode;
 extern u8       D_80148660;
 extern s16      D_801492DA;

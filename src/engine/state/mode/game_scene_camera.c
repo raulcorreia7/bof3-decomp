@@ -10,7 +10,6 @@ MATCH void Game_SceneCameraUpdate(void) {
     handler();
 }
 
-/* func_80198B00 */
 MATCH void Game_RunScene(void) {
     Area_SceneDispatch();
     Game_RunSceneFrame();
@@ -19,13 +18,11 @@ MATCH void Game_RunScene(void) {
     }
 }
 
-/* func_80198B44 */
 MATCH void Game_SceneCameraOrbit(void) {
     Game_CameraOrbitByPad();
     Game_RunSceneFrame();
 }
 
-/* func_80198B6C */
 MATCH void Game_SceneCameraEnd(void) {
     Game_EaseCameraToRest();
     Game_RunSceneFrame();

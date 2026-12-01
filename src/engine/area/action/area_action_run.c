@@ -1,7 +1,6 @@
 /* The area action runner: steps, rolls, finds, reactions and waits. */
 #include "engine/game/00/game_00.h"
 
-/* func_801ACE10 */
 MATCH void AreaAction_Run(s32 step_index) {
     volatile Actor*    work;
     s32                index;
@@ -21,7 +20,6 @@ MATCH u16 func_801ACE9C(s32 index) {
     return LOHU(g_SceneActorDefs[(u16)index * 8]);
 }
 
-/* func_801ACEBC */
 MATCH void AreaAction_RunSteps(void) {
     Actor*        actor;
     StepHandlers5 table;

@@ -1,7 +1,6 @@
 /* The ability effects: rewards, reprisal, always hits, damage immunity and death. */
 #include "battle_15.h"
 
-/* func_800A0000 */
 MATCH void Battle_CastCharm(void) {
     s32 index;
     u8  flags;
@@ -30,7 +29,6 @@ MATCH void Battle_CastCharm(void) {
     }
 }
 
-/* func_800A0188 */
 MATCH void Battle_CastBackhand(void) {
     BattleTurn* record;
     u8          mode;
@@ -49,7 +47,6 @@ MATCH void Battle_CastBackhand(void) {
     }
 }
 
-/* func_800A0244 */
 MATCH void Battle_CastTsunami(void) {
     u8  battler;
     u16 base;
@@ -70,7 +67,6 @@ MATCH void Battle_CastTsunami(void) {
  * display unless the input-mask query succeeds; otherwise marks the g_Battle.target_record
  * record as selected.
  */
-/* func_800A02E8 */
 MATCH void Battle_CastOvum(void) {
     u32 battler;
 
@@ -106,7 +102,6 @@ MATCH void func_800A0378(void) {
     }
 }
 
-/* func_800A042C */
 MATCH void Battle_CastJump(void) {
     u8  battler;
     u16 value;
@@ -143,12 +138,10 @@ MATCH void Battle_CastJump(void) {
     g_Battle.target_record->hp_change = Battle_CalcDamage(battler_index, target_selector, 0xFFFFU);
 }
 
-/* func_800A0564 */
 MATCH void Battle_CastDouse(void) {
     Battle_SetSelectionFlag(0x2000u);
 }
 
-/* func_800A0660 */
 MATCH void Battle_CastTarget(void) {
     u8* battler;
     u8  type;
@@ -181,7 +174,6 @@ MATCH void Battle_CastTarget(void) {
 /* doubles the two selected enemy-row halfwords and clamps them to
  * 0xFFFF; it re-reads the selector before storing the second result.
  */
-/* func_800A07D0 */
 MATCH void Battle_DoubleRewards(void) {
     BattleTargetSelection* ctx;
     s32                    first_doubled;
@@ -209,7 +201,6 @@ MATCH void Battle_DoubleRewards(void) {
     g_BattleEnemyBattlers[ctx->sel - 3u].exp = second;
 }
 
-/* func_800A0898 */
 MATCH void Battle_CastIntimidate(void) {
     BattleTurn* record;
 
@@ -231,7 +222,6 @@ MATCH void Battle_CastIntimidate(void) {
  * g_Battle.turn_cursor-1 up to g_Battle.turn_count: each slot byte that is not
  * 0xFF is sent to func_801DDFEC and marked 0xFF.
  */
-/* func_800A0920 */
 MATCH void Battle_StopTurns(void) {
     s32 base;
     u32 slot;
@@ -253,7 +243,6 @@ MATCH void Battle_StopTurns(void) {
     }
 }
 
-/* func_800A0A04 */
 MATCH void Battle_CastWardOfLight(void) {
     Battle_MarkDamageApplied();
     Battle_AddStatClamped(0xA, 4);
@@ -264,7 +253,6 @@ MATCH void Battle_CastWardOfLight(void) {
  * declares it volatile, whose byte load cannot feed the index arithmetic
  * without an extra mask. */
 
-/* func_800A0A40 */
 MATCH void Battle_CastTimedBlow(void) {
     volatile u16* battle_flags;
     u16           flag;
@@ -294,7 +282,6 @@ MATCH void Battle_CastTimedBlow(void) {
     }
 }
 
-/* func_800A0B2C */
 MATCH void Battle_CastSacrifice(void) {
     u8          battler;
     u16         base;
@@ -318,14 +305,12 @@ MATCH void Battle_CastSacrifice(void) {
     }
 }
 
-/* func_800A0BF4 */
 MATCH void Battle_CastCure(void) {
     ((volatile BattleTurn*)g_Battle.target_record)->hp_change = Battle_CalcHeal(g_Battle.active_battler, g_Battle.target);
     Battle_CureStatus(g_Battle.target, 0xBFC);
 }
 
 /* Sets the panel task's unk_08 byte to 2 and its y half to -10. */
-/* func_800A0C44 */
 MATCH void Battle_CastTransfer(void) {
     g_Battle.target_record->target_flags = 2;
     g_Battle.target_record->ap_change    = -10;
@@ -398,7 +383,6 @@ MATCH void func_800A0D64(void) {
     CLAMP_MIN(record->hp_change, 0);
 }
 
-/* func_800A0E68 */
 MATCH void Battle_CastBoneDance(void) {
     Battle_ApplyHalfDamageAnim(0x20);
 }
@@ -406,7 +390,6 @@ MATCH void Battle_CastBoneDance(void) {
 /* A party actor's fatigue rises below 5 and the party stats are rebuilt; an enemy actor loses a tenth of its
  * encounter HP from its max HP. Then, unless the target resists, the HP change leaves the target at 1 HP.
  */
-/* func_800A0EC4 */
 MATCH void Battle_CastDisembowel(void) {
     Character* member_chr;
     s32        record_index;
@@ -470,7 +453,6 @@ MATCH void Battle_CastDisembowel(void) {
 
 /* sets bit 0x8000 in the damage status row for the active battler.
  */
-/* func_800A1414 */
 MATCH void Battle_GrantReprisal(void) {
     u32 battler;
 
@@ -486,7 +468,6 @@ MATCH void Battle_GrantReprisal(void) {
 /* sets the selection-suppress bit for the active battler and
  *           advances its pending-count byte while below two.
  */
-/* func_800A14B4 */
 MATCH void Battle_CastFocus(void) {
     volatile u8* p;
     u32          slot;
@@ -519,7 +500,6 @@ MATCH void Battle_CastFocus(void) {
 
 /* sets flag bit 0x80 and increments the battler counter while below two.
  */
-/* func_800A15DC */
 MATCH void Battle_CastMeditation(void) {
     u32          player_index;
     s32          enemy_index;
@@ -548,7 +528,6 @@ MATCH void Battle_CastMeditation(void) {
 
 /* sets bit 0x100 in the damage status row for the active battler.
  */
-/* func_800A1704 */
 MATCH void Battle_GrantAlwaysHits(void) {
     u8 battler;
 
@@ -568,7 +547,6 @@ MATCH void Battle_GrantAlwaysHits(void) {
 /* clears the active battler's eight status bytes and its status flag bits, then
  * passes that battler to Battle_RescaleStats.
  */
-/* func_800A17A4 */
 MATCH void Battle_CastSanctuary(void) {
     u8 i;
 
@@ -590,7 +568,6 @@ MATCH void Battle_CastSanctuary(void) {
     }
 }
 
-/* func_800A1978 */
 MATCH void Battle_CastTornado(void) {
     u32 mode;
     u16 base;
@@ -610,7 +587,6 @@ MATCH void Battle_CastTornado(void) {
 
 /* sets bit 0x10000 in the damage status row for the active battler.
  */
-/* func_800A1A30 */
 MATCH void Battle_GrantDamageImmunity(void) {
     u32 battler;
 
@@ -623,7 +599,6 @@ MATCH void Battle_GrantDamageImmunity(void) {
     ENEMY_COMBATANT(battler).turn.damage_flags.value |= BATTLER_DAMAGE_IMMUNE;
 }
 
-/* func_800A1AD0 */
 MATCH void Battle_CastDepress(void) {
     u16 index;
 
@@ -636,7 +611,6 @@ MATCH void Battle_CastDepress(void) {
     g_Battle.target_record->ap_change = Battle_RollActionDamage(g_BattleActiveBattler, *(u8*)(void*)&g_Battle.target, g_Abilities[index].power, 1);
 }
 
-/* func_800A1B38 */
 MATCH void Battle_CastKyrie(void) {
     u8 battler;
 
@@ -660,7 +634,6 @@ MATCH void func_800A1BE4(void) {
  * flag 0x400 in each active player row and then clears it from the row
  * selected by the current selection index.
  */
-/* func_800A1CB4 */
 MATCH void Battle_CastMonopolize(void) {
     u8 slot;
 
@@ -686,7 +659,6 @@ MATCH void Battle_CastMonopolize(void) {
 /* Raises the target member's fatigue below the cap, rebuilds its stats, then refreshes every member's equipment and
  * stat blocks and the formation bonuses before the target's max HP goes out as the HP change.
  */
-/* func_800A1D84 */
 MATCH void Battle_UseMandrake(void) {
     Character* member_chr;
     s32        record_index;
@@ -729,7 +701,6 @@ MATCH void Battle_UseMandrake(void) {
 /* sets bit 0x1000 in the damage status row's +0x04 flag word for the
  * active battler, then forwards the selection state to Battle_RescaleStats.
  */
-/* func_800A2120 */
 MATCH void Battle_CastLastResort(void) {
     u32 battler;
 
@@ -743,12 +714,10 @@ MATCH void Battle_CastLastResort(void) {
     Battle_RescaleStats(g_Battle.target);
 }
 
-/* func_800A21D0 */
 MATCH void Battle_CastGloom(void) {
     Battle_SetSelectionFlag(0x800u);
 }
 
-/* func_800A22CC */
 MATCH void Battle_CastBerserk(void) {
     volatile u8* battler_index_cell;
     u32          battler_index;
@@ -766,7 +735,6 @@ MATCH void Battle_CastBerserk(void) {
     Battle_RescaleStats(g_Battle.target);
 }
 
-/* func_800A23CC */
 MATCH void Battle_CastVenom(void) {
     Battle_MarkDamageApplied();
     Battle_TryAddStatus(STATUS_CONFUSED);
@@ -774,14 +742,12 @@ MATCH void Battle_CastVenom(void) {
     Battle_TryAddStatus(STATUS_BLIND);
 }
 
-/* func_800A2404 */
 MATCH void Battle_CastDeath(void) {
     g_Battle.action_type = BATTLE_ACTION_ABILITY;
     g_Battle.action_id   = ABILITY_DEATH;
     func_800A0378();
 }
 
-/* func_800A243C */
 MATCH void Battle_CastDragonBreath(void) {
     Battle_SelectionDelta(2);
 }
@@ -801,14 +767,12 @@ MATCH void func_800A250C(void) {
     }
 }
 
-/* func_800A2560 */
 MATCH void Battle_LeechPowerDrain(void) {
     g_Battle.action_type = BATTLE_ACTION_ABILITY;
     g_Battle.action_id   = ABILITY_LEECH_POWER;
     Battle_DrainAP();
 }
 
-/* func_800A2598 */
 MATCH void Battle_CastDemonbane(void) {
     BattleTurn* record;
     s32         slot;
@@ -828,7 +792,6 @@ MATCH void Battle_CastDemonbane(void) {
     }
 }
 
-/* func_800A2668 */
 MATCH void Battle_CastParalyzer(void) {
     volatile u8* battler;
     u8           battler_index;

@@ -2,16 +2,12 @@
 #include "magic062_03.h"
 #include "menu/clock.h"
 
-/* func_801EEF68 */
-
 #include "overlays/bmagic/shared/Effect_BrightenPalette.h"
 
-/* func_801EF078 */
 MATCH static void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(2);
 }
 
-/* func_801EF0C0 */
 MATCH static void BMagic_CelerityApply(void) {
     s32          i;
     PartyMember* owner;
@@ -37,7 +33,6 @@ MATCH static void BMagic_CelerityApply(void) {
     }
 }
 
-/* func_801EF2A0 */
 MATCH static void BMagic_CelerityEnd(void) {
     u16* flags;
 
@@ -49,7 +44,6 @@ MATCH static void BMagic_CelerityEnd(void) {
     }
 }
 
-/* func_801EF2F0 */
 MATCH void BMagic_CelerityAddStat(s32 stat) {
     s16 change;
     s32 delta;
@@ -76,14 +70,11 @@ MATCH void BMagic_CelerityAddStat(s32 stat) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* func_801EF4C4 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_CelerityAuraDrawSpokes();
 static void BMagic_CelerityAuraDrawRing(void);
 
-/* func_801EF508 */
 MATCH void BMagic_CelerityAuraRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicCelerityAuraStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
@@ -100,7 +91,6 @@ MATCH void BMagic_CelerityAuraRun(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-/* func_801EF678 */
 MATCH static void BMagic_CelerityAuraDrawSpokes(void) {
     POLY_G3* prim;
     long     depth;
@@ -134,7 +124,6 @@ MATCH static void BMagic_CelerityAuraDrawSpokes(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801EF934 */
 MATCH static void BMagic_CelerityAuraDrawRing(void) {
     POLY_G4* prim;
     long     depth;
@@ -176,7 +165,6 @@ MATCH static void BMagic_CelerityAuraDrawRing(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801EFBBC */
 MATCH void BMagic_DispatchEffectStepAt5(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), 2, g_Self);
 }

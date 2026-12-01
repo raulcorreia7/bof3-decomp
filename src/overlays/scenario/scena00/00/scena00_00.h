@@ -146,10 +146,6 @@ ASSERT_SIZE(SceneSampleEffect, 0x10E0);
 /* One row of the per-slot effect arrays. */
 
 extern s16* volatile D_1F800010;
-/* D_801448FC */
-/* D_801448FF */
-/* D_80144900 */
-/* D_80144904 */
 extern u8                D_80145518[][4];
 extern s32               D_801468A4;
 extern u32               D_80147B28;
@@ -164,24 +160,16 @@ extern u8                D_801FCA4C[];
 extern u8                D_801FCA5C[];
 extern u8                D_801FCA64[];
 extern u8                D_801FCA65[];
-/* D_801FCA90 */
 extern SceneSampleEffect g_SceneEffect;
 
 void func_80164020();
-/* func_801F7CF0 */
 void Scene_BladesGrowFans4(void);
 void func_801F8D70(void);
-/* func_801FA7D8 */
 void Scene_DaunaMineWhelpPart1Run(void);
-/* func_801FAF6C */
 void Scene_DaunaMineWhelpPart2Run(void);
-/* func_801FB204 */
 void Scene_DaunaMineAdultPart1Run(void);
-/* func_801FB620 */
 void Scene_DaunaMineAdultPart2Run(void);
-/* func_801FB67C */
 void Scene_DaunaMineAdultPart3Run(void);
-/* func_801FB744 */
 void Scene_DaunaMineAdultPart4Run(void);
 void func_801FB924(void);
 void Scene_DispatchActor(Actor* entity);

@@ -3,12 +3,10 @@
 
 static void Area_GarrFightRedrawSprites(void);
 
-/* func_801F2C04 */
 MATCH static s32 Area_GarrFightFlashRun(void) {
     SYS_DISPATCH_BYTE(g_AreaGarrFightFlashModeHandlers, SELF(Actor)->header.mode);
 }
 
-/* func_801F2C48 */
 MATCH void Area_AngelTowerGarrFightFadeStart(void) {
     Actor* work;
 
@@ -23,7 +21,6 @@ MATCH void Area_AngelTowerGarrFightFadeStart(void) {
     Area_GarrFightRedrawSprites();
 }
 
-/* func_801F2CB4 */
 MATCH static void Area_GarrFightFlashFadeIn(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
@@ -38,7 +35,6 @@ MATCH static void Area_GarrFightFlashFadeIn(void) {
     Area_GarrFightRedrawSprites();
 }
 
-/* func_801F2D70 */
 MATCH static void Area_AngelTowerGarrFightFadeStep(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
@@ -53,7 +49,6 @@ MATCH static void Area_AngelTowerGarrFightFadeStep(void) {
     Area_GarrFightRedrawSprites();
 }
 
-/* func_801F2E2C */
 MATCH static void Area_GarrFightFlashCount(void) {
     u8 step;
 
@@ -69,7 +64,6 @@ MATCH static void Area_GarrFightFlashCount(void) {
     Area_GarrFightRedrawSprites();
 }
 
-/* func_801F2EB0 */
 MATCH static void Area_DrawGarrFight(void) {
     Area_DrawScreenTint();
     Area_GarrFightRedrawSprites();
@@ -81,7 +75,6 @@ MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
-/* func_801F2FCC */
 MATCH static void Area_GarrFightRedrawSprites(void) {
     Actor* actor;
     Actor* record;
@@ -105,13 +98,11 @@ MATCH static void Area_GarrFightRedrawSprites(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F309C */
 MATCH static void Area_GarrFightBlinkRun(void) {
     SYS_DISPATCH_BYTE(g_AreaGarrFightBlinkHandlers, SELF(Actor)->header.mode);
 }
 
 /* Spawns two actors from D_801F3D4C and starts the script D_801F3D70 picks for the party's selector. */
-/* func_801F30E0 */
 MATCH static void Area_GarrFightBlinkStart(void) {
     Actor* work;
     u8     selector;
@@ -166,7 +157,6 @@ MATCH static void Area_GarrFightBlinkStart(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-/* func_801F35A0 */
 MATCH static void Area_GarrFightBlinkStep(void) {
     PartyMember* battler;
     PartyMember* battler2;
@@ -258,7 +248,6 @@ MATCH static void func_801F39F4(void) {
     g_ScriptState->cursor -= 2;
 }
 
-/* func_801F3AF8 */
 MATCH static void Area_AngelTowerGarrFightSelectScript(void) {
     SELF(Actor)->active_flags &= 0xFE;
     Area_SceneSelectRecord(0x184);
@@ -267,7 +256,6 @@ MATCH static void Area_AngelTowerGarrFightSelectScript(void) {
     SELF(Actor)->header.flags |= ACTOR_FLAG_STEP_MOVE;
 }
 
-/* func_801F3B5C */
 MATCH void Area_AngelTowerGarrFightStartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(SP_REF(s32, 0x44));
     GFX_PaletteStartAnimation(SELF(Actor), D_801F4330);
@@ -283,19 +271,16 @@ MATCH static void func_801F3BCC(void) {
     COORD_INT(actor->pos.z) += 24;
 }
 
-/* func_801F3BEC */
 MATCH static void Area_AngelTowerGarrFightPlaySound(void) {
     if (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
     }
 }
 
-/* func_801F3C1C */
 MATCH static void Area_AngelTowerGarrFightFadePaletteDown(void) {
     Area_AngelTowerGarrFightFadePalette(-8);
 }
 
-/* func_801F3C3C */
 MATCH void Area_AngelTowerGarrFightFadePalette(s32 delta) {
     u16* src;
     u16* dest;

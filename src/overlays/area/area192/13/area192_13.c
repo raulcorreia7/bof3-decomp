@@ -2,12 +2,10 @@
 #include "area192_13.h"
 #include "menu/save_data.h"
 
-/* func_801F2C80 */
 #include "overlays/area/shared/Area_AnswerSelectMessage.h"
 
 #include "overlays/area/shared/Area_SceneResumeAfterMessage.h"
 
-/* func_801F2CFC */
 MATCH static void Area_AnswerPickRecordPair_801F2CFC(void) {
     Actor* record;
 
@@ -20,14 +18,12 @@ MATCH static void Area_AnswerPickRecordPair_801F2CFC(void) {
     record->vars[1] = D_801F380D[g_UIMessageChoice * 2];
 }
 
-/* func_801F2D54 */
 MATCH static void Area_AnswerSelectMessage_801F2D54(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x6C);
 }
 
 #include "overlays/area/shared/WorldMap_SelectEventStep.h"
 
-/* func_801F2D7C */
 MATCH static void Area_RunSelectEventStep(void) {
     WorldMap_SelectEventStep();
 }
@@ -136,7 +132,6 @@ MATCH void func_801F2E98(void) {
 
 #include "overlays/area/shared/Area_StartEntryEvent.h"
 
-/* func_801F3118 */
 MATCH static u8 Area_DesertCampSecondStartEntryEvent36(s32 x, s32 y) {
     AREA_START_ENTRY_EVENT(0x36);
 }
@@ -182,7 +177,6 @@ MATCH u16 func_801F326C(u8 character_id) {
 
 #include "overlays/area/shared/Area_IndexedEntry.h"
 
-/* func_801F33E4 */
 MATCH static u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode) {
     AREA_INDEXED_ENTRY(D_801F38C0, D_801F3890);
 }

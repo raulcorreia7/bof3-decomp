@@ -5,13 +5,9 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC04 */
 extern StepHandlers5 g_BMagicBurstFlareStepHandlers;
-/* D_801EFB74 */
 extern Pos2          g_BMagicBurstCharacterOffsets[][2];
-/* D_801EFBCC */
 extern Pos2          g_BMagicBurstFormOffsets[][2];
-/* D_801EFC24 */
 extern u8            g_BMagicBurstFormTypes[];
 
 void BMagic_BurstFlareEnd(void);

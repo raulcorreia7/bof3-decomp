@@ -3,7 +3,6 @@
 
 #include "game/spawn.h"
 
-/* func_801F2C04 */
 MATCH static void Area_SpawnPeriodicEffect(void) {
     u8 actor_slot;
 

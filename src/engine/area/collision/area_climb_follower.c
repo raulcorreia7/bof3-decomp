@@ -1,13 +1,11 @@
 /* The follower climb and its ladder. */
 #include "engine/game/00/game_00.h"
 
-/* func_801BD7F8 */
 /* Runs the follower's ladder step that header.step selects. */
 MATCH void Area_ClimbFollower(void) {
     g_AreaClimbFollowerStepHandlers[SELF(Actor)->header.step]();
 }
 
-/* func_801BD83C */
 /* Compares the height of the member being followed with the actor's own and climbs up, climbs down or jumps off. */
 MATCH void Area_ClimbFollowerLadder(void) {
     s32 alt;
@@ -86,7 +84,6 @@ MATCH bool func_801BD938(void) {
     return 0;
 }
 
-/* func_801BDAB8 */
 MATCH void Area_QueuePartyDraw(void) {
     s32 index;
     s32 off;

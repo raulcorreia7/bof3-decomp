@@ -11,7 +11,6 @@ Callback g_SceneBandEffectStates[15] = {
 
 SceneBandEffect* g_SceneBandParent = 0;
 
-/* func_801D1F50 */
 MATCH static void Scene_BandPart2Orbit(void) {
     SceneBandEffect* work;
     s32              counter;
@@ -22,7 +21,6 @@ MATCH static void Scene_BandPart2Orbit(void) {
     SCENE_PROJECT_ORBIT_STEP(0x10);
 }
 
-/* func_801D2064 */
 MATCH static void Scene_BandPart2OrbitFade(void) {
     SceneBandEffect* work;
     SceneBandEffect* scratch;
@@ -56,7 +54,6 @@ MATCH static void Scene_BandPart2OrbitFade(void) {
     }
 }
 
-/* func_801D218C */
 MATCH void Scene_DrawBandLines(void) {
     LINE_G2* prim;
     s32*     d;
@@ -105,7 +102,6 @@ MATCH void Scene_DrawBandLines(void) {
     }
 }
 
-/* func_801D240C */
 MATCH void Scene_DrawBandGlow(void) {
     POLY_G3* prim;
     s32*     angle_ptr;
@@ -137,7 +133,6 @@ MATCH void Scene_DrawBandGlow(void) {
     } while (i < 8);
 }
 
-/* func_801D2658 */
 MATCH void Scene_BandProjectOrigin(void) {
     s16     vec[3];
     TILE_1* prim;

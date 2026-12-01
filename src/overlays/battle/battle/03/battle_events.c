@@ -3,7 +3,6 @@
 
 static u8 Battle_IsEventIdle(s8 event_type);
 
-/* func_801DE43C */
 MATCH void Battle_UpdateEvents(void) {
     StepHandlers5    handlers;
     u8               group;
@@ -26,7 +25,6 @@ MATCH void Battle_UpdateEvents(void) {
     }
 }
 
-/* func_801DE560 */
 MATCH void Battle_QueueEvent(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload) {
     u8 index;
     u8 active;
@@ -48,7 +46,6 @@ MATCH void Battle_QueueEvent(u8 event_type, u8 event_value, u8 group, u8 timer, 
     }
 }
 
-/* func_801DE60C */
 MATCH void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload) {
     u32 offset;
     u8  flag;
@@ -66,7 +63,6 @@ MATCH void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group
     *(u32*)((g_BattleEventSlotBytes + offset + 4u)) = payload;
 }
 
-/* func_801DE690 */
 MATCH void Battle_DoNothing_801DE690(void) {
 }
 
@@ -119,11 +115,9 @@ MATCH void func_801DE754(void) {
     }
 }
 
-/* func_801DE7FC */
 MATCH void Battle_DoNothing_801DE7FC(void) {
 }
 
-/* func_801DE804 */
 MATCH void Battle_ClearEventSlots(void) {
     u8  index;
     u32 offset;
@@ -139,7 +133,6 @@ MATCH void Battle_ClearEventSlots(void) {
 /* event-queue slot array: stride 12 (0xC); byte 0 = active flag, byte 1 = event
  * type. */
 
-/* func_801DE858 */
 MATCH static u8 Battle_IsEventIdle(s8 event_type) {
     u8  index;
     u32 offset;
@@ -155,7 +148,6 @@ MATCH static u8 Battle_IsEventIdle(s8 event_type) {
     return true;
 }
 
-/* func_801DE8C0 */
 MATCH void Battle_AddMessage(s8 index, s8 record_type, u8* text) {
     u8 i;
 
@@ -168,7 +160,6 @@ MATCH void Battle_AddMessage(s8 index, s8 record_type, u8* text) {
     D_801EC328                      = (i + 1u) & 0xFu;
 }
 
-/* func_801DE92C */
 MATCH u8 Battle_HasPendingMessages(void) {
     s16 target_offset;
     s16 index_offset;
@@ -182,7 +173,6 @@ MATCH u8 Battle_HasPendingMessages(void) {
     return index != target;
 }
 
-/* func_801DE94C */
 MATCH void Battle_SetTextActionName(u32 action_index, s8 queue_type) {
     SYS_CopyString(&D_801492B8, s_BattleActionNames[action_index & BYTE_MASK], 12u);
     g_BattleEventSlots[0].value = queue_type;
@@ -199,7 +189,6 @@ MATCH void Battle_SetTextEnemyName(u32 enemy_index) {
     SYS_CopyString(g_TextVariables[0], ENEMY_COMBATANT(enemy_index & BYTE_MASK).name, 8u);
 }
 
-/* func_801DEA64 */
 MATCH void Battle_ShowMessage(s32 message_slot) {
     void* table;
 
@@ -244,7 +233,6 @@ MATCH void Battle_PlayVictorySE(void) {
     Battle_SetSlotEvent(0u, 2u, 0u, 0u, 255u, UI_MessageGetText(x));
 }
 
-/* func_801DEBC4 */
 MATCH void Battle_QueueScriptMessage(u32 script_index, u32 event_index) {
     u16 event_id;
 

@@ -5,12 +5,10 @@
 
 #include "shared/GFX_DrawProjectedDisc.h"
 
-/* func_801F4BC0 */
 MATCH void Area_DeisDrawMote(FallingSpark* slot) {
     GFX_DRAW_PROJECTED_DISC(&slot->pos.vx, slot->header.shade, 0x18, 2);
 }
 
-/* func_801F4D44 */
 MATCH void Area_DeisClearMotes(void) {
     u8* p;
     u8  i;
@@ -28,7 +26,6 @@ MATCH void Area_DeisClearMotes(void) {
 
 #include "overlays/area/shared/Area_FindFreeWorkRow.h"
 
-/* func_801F4DBC */
 MATCH void Area_DeisInitMote(FallingSpark* slot) {
     slot->header.active = 1;
     slot->header.life   = 8;
@@ -41,7 +38,6 @@ MATCH void Area_DeisInitMote(FallingSpark* slot) {
     slot->pos.vz        = SELF(Actor)->pos.z.fixed + TO_COORD(RANDOM_MOD(0x300));
 }
 
-/* func_801F4E7C */
 MATCH s32 Area_DeisStepMotes(void) {
     u8            i;
     s32           live;
@@ -87,7 +83,6 @@ MATCH static void func_801F4FB8(u8* p) {
     }
 }
 
-/* func_801F4FEC */
 MATCH static void Area_DeisMoteFall(FallingSpark* slot) {
     u8 life;
 
@@ -104,7 +99,6 @@ MATCH static void Area_DeisMoteFall(FallingSpark* slot) {
     }
 }
 
-/* func_801F5050 */
 MATCH void Area_DeisDrawWall(u8 shade) {
     DVECTOR  screen0;
     DVECTOR  screen1;

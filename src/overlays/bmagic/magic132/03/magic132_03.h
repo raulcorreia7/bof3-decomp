@@ -6,7 +6,6 @@
 #include "overlays/bmagic/bmagic.h"
 
 extern StepHandlers5 D_801EEC04;
-/* D_801EFD5C */
 extern Callback      g_BMagicDoomBreathOrbHandlers[];
 
 #endif

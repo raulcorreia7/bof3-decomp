@@ -8,7 +8,6 @@ static u8   Area_SparksDraw(void);
 static u8   Area_ShardsDraw(void);
 static void Area_DimPalette(s32 scale);
 
-/* func_8011700C */
 MATCH static void Area_SparkRunMode(void) {
     /* Retail reads the handler record from the entry $v0; the uninitialised local reads it. */
     u8* entity;
@@ -16,7 +15,6 @@ MATCH static void Area_SparkRunMode(void) {
     SYS_DISPATCH_TASK(D_8011818C, 1, entity);
 }
 
-/* func_80117048 */
 MATCH void Area_SparkStart(void) {
     SELF(Actor)->pos.x.fixed = TO_COORD(11) + COORD_HALF;
     SELF(Actor)->pos.y.fixed = TO_COORD(84) + COORD_HALF;
@@ -25,14 +23,12 @@ MATCH void Area_SparkStart(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801170A4 */
 MATCH void Area_SparkRun(void) {
     if (!(Area_SparksDraw() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-/* func_801170D8 */
 MATCH static void Area_SparkDraw(AreaSprite* sprite) {
     DVECTOR   screen;
     u16       size[2];
@@ -78,7 +74,6 @@ MATCH static void Area_SparkDraw(AreaSprite* sprite) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
 }
 
-/* func_801172D0 */
 MATCH static void Area_SparkScatter(void) {
     Actor*      actor;
     AreaSprite* work;
@@ -109,7 +104,6 @@ MATCH static void Area_SparkScatter(void) {
     } while (i < 16);
 }
 
-/* func_80117410 */
 MATCH static u8 Area_SparksDraw(void) {
     u8  scratch[32];
     u8  i;
@@ -136,7 +130,6 @@ MATCH static u8 Area_SparksDraw(void) {
     return result;
 }
 
-/* func_80117514 */
 MATCH void Area_SparkFly(void) {
     AreaSprite* work = D_801181DC;
     u8          count;
@@ -152,7 +145,6 @@ MATCH void Area_SparkFly(void) {
     }
 }
 
-/* func_8011759C */
 MATCH void Area_SparkDrift(void) {
     AreaSprite* work = D_801181DC;
     u8          count;
@@ -166,13 +158,11 @@ MATCH void Area_SparkDrift(void) {
     }
 }
 
-/* func_80117610 */
 MATCH static void Area_ShardsRun(void) {
     SYS_DISPATCH_TASK(D_8011819C, 1, g_Self);
     Area_ShardsDraw();
 }
 
-/* func_8011765C */
 MATCH void Area_ShardsStart(void) {
     g_GameFlags |= GAME_FLAG_MENU_LOCK;
     Area_SparkScatter();
@@ -180,7 +170,6 @@ MATCH void Area_ShardsStart(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801176B8 */
 MATCH void Area_ShardsEmit(void) {
     u8     timer;
     Actor* task;
@@ -202,7 +191,6 @@ MATCH void Area_ShardsEmit(void) {
     }
 }
 
-/* func_80117768 */
 MATCH void Area_ShardsEmitSlower(void) {
     u8 timer;
 
@@ -221,7 +209,6 @@ MATCH void Area_ShardsEmitSlower(void) {
     }
 }
 
-/* func_80117818 */
 MATCH void Area_ShardsFade(void) {
     if (Area_ShardsDraw() == 0) {
         Actor_Clear();
@@ -229,7 +216,6 @@ MATCH void Area_ShardsFade(void) {
     }
 }
 
-/* func_80117864 */
 MATCH static void Area_ShardInit(void* shard) {
     struct {
         u8  unk_00;
@@ -264,7 +250,6 @@ MATCH static void Area_ShardInit(void* shard) {
 
 #include "overlays/area/shared/Area_FindFreeWorkRow.h"
 
-/* func_80117900 */
 MATCH static u8 Area_ShardsDraw(void) {
     u8          scratch[32];
     u8          i;
@@ -300,10 +285,8 @@ MATCH static u8 Area_ShardsDraw(void) {
     return result;
 }
 
-/* func_80117A30 */
 #include "overlays/area/shared/Area_RunStep.h"
 
-/* func_80117A74 */
 MATCH void Area_DimPaletteStart(void) {
     if (SYS_TestFlag(D_80144ED0, 62) != 0) {
         Area_DimPalette(0x40);
@@ -312,7 +295,6 @@ MATCH void Area_DimPaletteStart(void) {
     SELF(Actor)->header.step++;
 }
 
-/* func_80117ACC */
 MATCH void Area_DimPaletteFade(void) {
     if (SYS_TestFlag(D_80144ED0, 62) != 0) {
         SELF(Actor)->timer++;
@@ -323,7 +305,6 @@ MATCH void Area_DimPaletteFade(void) {
     }
 }
 
-/* func_80117B60 */
 MATCH static void Area_DimPalette(s32 scale) {
     u32  color;
     s32  red;
@@ -346,17 +327,14 @@ MATCH static void Area_DimPalette(s32 scale) {
     g_GfxPalettePending = 1;
 }
 
-/* func_80117BF4 */
 MATCH static void Area_RunStep2(void) {
     SYS_DISPATCH_BYTE(g_AreaStep2Handlers, SELF(Actor)->header.step);
 }
 
-/* func_80117C38 */
 MATCH void Area_AdvanceActorStepOp(void) {
     Scene_AdvanceActorStep();
 }
 
-/* func_80117C58 */
 MATCH void Area_SpawnShardsOnFlag(void) {
     u32 slot;
 
@@ -382,7 +360,6 @@ MATCH void Area_SpawnShardsOnFlag(void) {
     Area_GlowDraw(0x80, 0);
 }
 
-/* func_80117DF0 */
 MATCH void Area_GlowFadeOut(void) {
     if (!(g_FrameCount & 0x1)) {
         SELF(Actor)->timer += 1;
@@ -393,7 +370,6 @@ MATCH void Area_GlowFadeOut(void) {
     Area_GlowDraw(128 - SELF(Actor)->timer, 0);
 }
 
-/* func_80117E78 */
 #ifdef NON_MATCHING
 NON_MATCHING void Area_GlowDraw(s32 brightness, s32 unused) {
     POLY_FT4* prim;

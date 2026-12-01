@@ -6,7 +6,6 @@ static u8  func_801C3A18(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells);
 static s32 func_801C4040(s32 pos_x, s32 pos_y, s16 probe_range);
 static s32 func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range);
 
-/* func_801C39D8 */
 MATCH u8 Game_TestMapCells(s32 pos_x, s32 pos_y, s32 flag, s32 wanted_code, u8 mask_cells) {
     GAME_TEST_MAP_CELLS(func_801C3B78, func_801C3A18, pos_x, pos_y, flag, wanted_code, mask_cells);
 }
@@ -144,7 +143,6 @@ MATCH static s32 func_801C3B78(s32 pos_x, s32 pos_y, s32 wanted_code, s32 mask_c
     return x_raw;
 }
 
-/* func_801C3E40 */
 MATCH s32 Game_TestPlacement(s32 pos_x, s32 pos_y, s32 probe_flag, s16 probe_range) {
     if ((probe_flag & BYTE_MASK) == 0) {
         return func_801C4040(pos_x, pos_y, probe_range) & BYTE_MASK;

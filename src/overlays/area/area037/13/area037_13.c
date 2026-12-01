@@ -135,7 +135,6 @@ MATCH void func_801F31B0(void) {
     }
 }
 
-/* func_801F3464 */
 MATCH static void Area_AnswerFollowMe(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA037_FOLLOW_ME, MSG_AREA037_DECLINED_COME_BACK);
 }
@@ -150,62 +149,50 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
-/* func_801F3508 */
 MATCH static void Area_AnswerDeclinedComeBack(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_COME_BACK);
 }
 
-/* func_801F354C */
 MATCH static void Area_AnswerDeclinedComeBack_801F354C(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_COME_BACK);
 }
 
-/* func_801F3590 */
 MATCH static void Area_AnswerAskSure(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA037_ASK_SURE, MSG_AREA037_DECLINED_LET_ME_KNOW);
 }
 
-/* func_801F35D4 */
 MATCH static void Area_AnswerDeclinedLetMeKnow(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_LET_ME_KNOW);
 }
 
-/* func_801F3618 */
 MATCH static void Area_AnswerDeclinedLetMeKnow_801F3618(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_LET_ME_KNOW);
 }
 
-/* func_801F365C */
 MATCH static void Area_AnswerThanksGoodLuck(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA037_THANKS_GOOD_LUCK, MSG_AREA037_DECLINED_SEE_YOU);
 }
 
-/* func_801F36A0 */
 MATCH static void Area_AnswerDeclinedSeeYou(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_YOU);
 }
 
-/* func_801F36E4 */
 MATCH static void Area_AnswerDeclinedSeeYou_801F36E4(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_YOU);
 }
 
-/* func_801F3728 */
 MATCH static void Area_AnswerAcceptedGoodLuck(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA037_ACCEPTED_GOOD_LUCK, MSG_AREA037_DECLINED_SEE_AROUND);
 }
 
-/* func_801F376C */
 MATCH static void Area_AnswerDeclinedSeeAround(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_AROUND);
 }
 
-/* func_801F37B0 */
 MATCH static void Area_AnswerDeclinedSeeAround_801F37B0(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_AROUND);
 }
 
-/* func_801F37F4 */
 MATCH static void Area_AnswerGameInvitation(void) {
     s8 sel;
 
@@ -276,7 +263,6 @@ MATCH void func_801F38DC(void) {
     }
 }
 
-/* func_801F3A34 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
@@ -284,7 +270,6 @@ MATCH static s32 Area_StartMasterEvent(void) {
     return 0;
 }
 
-/* func_801F3A6C */
 MATCH static s32 Area_StartMasterEvent_801F3A6C(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
@@ -292,7 +277,6 @@ MATCH static s32 Area_StartMasterEvent_801F3A6C(void) {
     return 0;
 }
 
-/* func_801F3AA4 */
 MATCH static s32 Area_StartMasterEvent_801F3AA4(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
@@ -300,7 +284,6 @@ MATCH static s32 Area_StartMasterEvent_801F3AA4(void) {
     return 0;
 }
 
-/* func_801F3ADC */
 MATCH static s32 Area_StartMasterEvent_801F3ADC(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
@@ -308,7 +291,6 @@ MATCH static s32 Area_StartMasterEvent_801F3ADC(void) {
     return 0;
 }
 
-/* func_801F3B14 */
 MATCH static void Area_ToggleScrollLock(void) {
     g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
 }

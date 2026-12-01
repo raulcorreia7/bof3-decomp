@@ -1,11 +1,8 @@
 /* magic050: one source file; the bytes show no boundary inside this image. */
 #include "magic050_03.h"
 
-/* func_801EEC10 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-/* func_801EEC70 */
 MATCH static void BMagic_PollenStart(void) {
     PartyMember* work;
     u32          slot;
@@ -37,7 +34,6 @@ MATCH static void BMagic_PollenStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-/* func_801EEDF8 */
 MATCH static void BMagic_PollenSounds(void) {
     s32 cue;
     s32 timer;
@@ -72,13 +68,10 @@ MATCH static void BMagic_PollenSounds(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEF08 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_PollenMoteDrawSparks(void);
 
-/* func_801EEF4C */
 MATCH static void BMagic_PollenMoteRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicPollenMoteHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
@@ -89,7 +82,6 @@ MATCH static void BMagic_PollenMoteRun(void) {
     }
 }
 
-/* func_801EEFDC */
 MATCH static void BMagic_PollenMoteStart(void) {
     PartyMember* member;
     PartyMember* next;
@@ -132,7 +124,6 @@ MATCH static void func_801EF138(void) {
 }
 
 /* Draws the ring of sixteen glowing triangles around the caster, sized by the timer. */
-/* func_801EF1B0 */
 MATCH static void BMagic_PollenMoteDrawFan(void) {
     POLY_G3* prim;
     s32      i;
@@ -170,7 +161,6 @@ MATCH static void BMagic_PollenMoteDrawFan(void) {
 }
 
 /* Draws the ring of sixteen glowing quads around the caster, from the timer out to half again its size. */
-/* func_801EF4C4 */
 MATCH static void BMagic_PollenMoteDrawRing(void) {
     POLY_G4* prim;
     s32      i;
@@ -210,7 +200,6 @@ MATCH static void BMagic_PollenMoteDrawRing(void) {
     }
 }
 
-/* func_801EF898 */
 MATCH static void BMagic_PollenMoteDrawSparks(void) {
     TILE_1* prim;
     s32     i;

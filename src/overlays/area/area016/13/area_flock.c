@@ -15,7 +15,6 @@ MATCH void func_801F40C4(s16 x, s16 y) {
     UI_TextDraw(x + 4, y + 4, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(D_80010008 + 0x80010000u));
 }
 
-/* func_801F4178 */
 MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaFlockModeHandlers, SELF(Actor)->header.mode);
 }
@@ -26,7 +25,6 @@ MATCH static void Area_RunMode(void) {
 
 #include "overlays/area/shared/Actor_Fly.h"
 
-/* func_801F45CC */
 #include "overlays/area/shared/Area_RunMode2.h"
 
 /* Each access reloads the work cell: the stores go through its pointer, which

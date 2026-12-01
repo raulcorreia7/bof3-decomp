@@ -1,11 +1,9 @@
 /* area021: one source file; the bytes show no boundary inside this image. */
 #include "area021_13.h"
 
-/* func_801F2C08 */
 MATCH static void Area_DoNothing(void) {
 }
 
-/* func_801F2C10 */
 MATCH static void Area_AnswerPayZenny(void) {
     s8  sel;
     u16 request;
@@ -24,7 +22,6 @@ MATCH static void Area_AnswerPayZenny(void) {
     g_UIMessageRequest = request;
 }
 
-/* func_801F2C6C */
 #include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
 
 MATCH void func_801F2C98(void) {

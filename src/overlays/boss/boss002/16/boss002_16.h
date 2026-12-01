@@ -8,11 +8,9 @@
 extern u8  D_800C1F9C[];
 extern u16 D_800C1FAC[];
 extern u16 D_800C1FB4[];
-/* D_801EB630 */
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss002+16.toml. */
 
-/* func_800AC7D0 */
 s32 Battle_FindActorByEntry(u8 entry_id);
 /* The word view of Actor_Run: the retail caller tests the result unextended, where the engine's s8 return adds an sll/sra. */
 s32 Actor_RunWord(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 landing_flags) __asm__("Actor_Run");

@@ -1,7 +1,6 @@
 /* area091: one source file; the bytes show no boundary inside this image. */
 #include "area091_13.h"
 
-/* func_801F2C04 */
 MATCH static s32 Area_AnswerMasterFlowerJewel(void) {
     if (MENU_SELECTION_IDLE()) {
         if (Item_Count(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 0) != 0) {
@@ -26,17 +25,14 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
-/* func_801F2CE4 */
 MATCH static s32 Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA091_MASTER_FAREWELL);
 }
 
-/* func_801F2D28 */
 MATCH static void Area_AnswerMasterFarewell_801F2D28(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA091_MASTER_FAREWELL);
 }
 
-/* func_801F2D6C */
 #include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH void func_801F2DB0(void) {
@@ -226,7 +222,6 @@ MATCH static void func_801F3504(void) {
     func_801F2ED4(SELF(Actor)->counter * 0xA, 0xFF);
 }
 
-/* func_801F35BC */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = SCENE_EVENT_MASTER;

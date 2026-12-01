@@ -7,7 +7,5 @@
 #include "menu/gameui.h"
 #include "overlays/scenario/scenario.h"
 
-/* D_801D1F88 */
-
 void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);
 #endif

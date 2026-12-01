@@ -6,13 +6,11 @@ static void func_801F0198(u8 count);
 static void func_801F06E8(u8 count);
 static void BMagic_DrawDragonBreath(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_DragonBreathTask(void) {
     Callback handlers[2] = {BMagic_DragonBreathStart, func_801EEE08};
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
-/* func_801EEC5C */
 MATCH static void BMagic_DragonBreathStart(void) {
     PartyMember* task;
     PartyMember* battler;
@@ -59,8 +57,6 @@ MATCH static void BMagic_DragonBreathStart(void) {
 
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
-/* func_801EEE68 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH static void BMagic_UpdateDragonBreath(void) {
@@ -81,7 +77,6 @@ MATCH static void BMagic_UpdateDragonBreath(void) {
     }
 }
 
-/* func_801EF03C */
 MATCH static void BMagic_DragonBreathBeamAim(void) {
     PartyMember* task;
     PartyMember* battler;
@@ -122,14 +117,12 @@ MATCH static void BMagic_DragonBreathBeamAim(void) {
     }
 }
 
-/* func_801EF218 */
 MATCH static void BMagic_DragonBreathBeamWiden(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 8, 32);
 }
 
-/* func_801EF268 */
 MATCH static void BMagic_DragonBreathBeamHit(void) {
     u8 timer;
 
@@ -143,7 +136,6 @@ MATCH static void BMagic_DragonBreathBeamHit(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpWorkByteAndStep.h"
 
-/* func_801EF324 */
 MATCH static void BMagic_DragonBreathBeamHold(void) {
     PartyMember* member;
 
@@ -153,7 +145,6 @@ MATCH static void BMagic_DragonBreathBeamHold(void) {
     }
 }
 
-/* func_801EF35C */
 MATCH static void BMagic_DragonBreathBeamWait(void) {
     u8 timer;
 
@@ -164,7 +155,6 @@ MATCH static void BMagic_DragonBreathBeamWait(void) {
     }
 }
 
-/* func_801EF3A8 */
 MATCH static void BMagic_DragonBreathBeamEnd(void) {
     u8 ticks;
     u8 count;

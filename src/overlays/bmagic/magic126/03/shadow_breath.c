@@ -12,7 +12,6 @@ static void BMagic_ShadowBreathMoteProject(void);
 static void BMagic_DrawMote(void);
 static void BMagic_ShadowBreathMoteFree(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_ShadowBreathUpdate(void) {
     PartyMember* saved_battler;
     PartyMember* mote_battler;
@@ -33,7 +32,6 @@ MATCH static void BMagic_ShadowBreathUpdate(void) {
     } while ((u8)i < BMAGIC_EFFECT_COUNT);
 }
 
-/* func_801EECE4 */
 MATCH static void BMagic_ShadowBreathInit(void) {
     u16 i;
     u8  slot;
@@ -65,11 +63,8 @@ MATCH static void BMagic_ShadowBreathInit(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEED0 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEF14 */
 MATCH static void BMagic_ShadowBreathGlowUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicShadowBreathGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -83,7 +78,6 @@ MATCH static void BMagic_ShadowBreathGlowUpdate(void) {
 
 #include "overlays/bmagic/shared/Effect_CopyBattlerCoords.h"
 
-/* func_801EF00C */
 MATCH void BMagic_ShadowBreathGlowGrow(void) {
     SELF(PartyMember)->arg.count += 2;
     SELF(PartyMember)->timer += 24;
@@ -105,7 +99,6 @@ MATCH void BMagic_ShadowBreathGlowGrow(void) {
 #define GLOW_RING_GREEN g_ScratchPad.cells.halves[4]
 #define GLOW_RING_BLUE  g_ScratchPad.cells.halves[5]
 
-/* func_801EF1C8 */
 MATCH static void BMagic_ShadowBreathDrawShadow(void) {
     POLY_G3* prim;
     long     depth;
@@ -213,7 +206,6 @@ MATCH static void BMagic_DrawGlowRingInner(void) {
     }
 }
 
-/* func_801EFAF4 */
 MATCH static void BMagic_ShadowBreathPillarUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicShadowBreathPillarStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -222,7 +214,6 @@ MATCH static void BMagic_ShadowBreathPillarUpdate(void) {
     }
 }
 
-/* func_801EFB74 */
 MATCH void BMagic_ShadowBreathPillarStart(void) {
     u8           timer = SELF(PartyMember)->arg.count - 1;
     PartyMember* work;
@@ -247,19 +238,16 @@ MATCH void BMagic_ShadowBreathPillarStart(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpTimersAndStep.h"
 
-/* func_801EFC94 */
 MATCH void BMagic_ShadowBreathPillarRise(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(arg.count, 2, 150);
 }
 
-/* func_801EFCE4 */
 MATCH void BMagic_ShadowBreathPillarEnd(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
-/* func_801EFD5C */
 MATCH static void BMagic_ShadowBreathDrawPillar(void) {
     POLY_GT4* prim;
     s32       tpage;
@@ -300,7 +288,6 @@ MATCH static void BMagic_ShadowBreathDrawPillar(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_GT4));
 }
 
-/* func_801F01C0 */
 MATCH static void BMagic_ShadowBreathOrbUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicShadowBreathOrbStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -309,7 +296,6 @@ MATCH static void BMagic_ShadowBreathOrbUpdate(void) {
     }
 }
 
-/* func_801F0240 */
 MATCH void BMagic_ShadowBreathOrbStart(void) {
     PartyMember* member;
     u8           timer;
@@ -338,7 +324,6 @@ MATCH void BMagic_ShadowBreathOrbStart(void) {
     }
 }
 
-/* func_801F037C */
 MATCH void BMagic_ShadowBreathOrbSeek(void) {
     s32 diff;
     u8  brightness;
@@ -368,7 +353,6 @@ MATCH void BMagic_ShadowBreathOrbSeek(void) {
     }
 }
 
-/* func_801F0494 */
 MATCH void BMagic_ShadowBreathOrbBurst(void) {
     u8 slot;
     u8 i;
@@ -399,7 +383,6 @@ MATCH void BMagic_ShadowBreathOrbBurst(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerNegative.h"
 
-/* func_801F06AC */
 MATCH static void BMagic_ShadowBreathDrawOrb(void) {
     POLY_G3* prim;
     s32      i;
@@ -430,12 +413,10 @@ MATCH static void BMagic_ShadowBreathDrawOrb(void) {
     }
 }
 
-/* func_801F091C */
 MATCH static void BMagic_ShadowBreathMoteDispatch(void) {
     SYS_DISPATCH_TASK(g_BMagicShadowBreathMoteModeHandlers, 1, g_BMagicShadowBreathMote);
 }
 
-/* func_801F0960 */
 MATCH static void BMagic_ShadowBreathMoteUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicShadowBreathMoteStepHandlers, g_BMagicShadowBreathMote->header.step);
     if (g_BMagicShadowBreathMote->header.flags != 0 && g_BMagicShadowBreathMote->header.step != 0) {
@@ -444,7 +425,6 @@ MATCH static void BMagic_ShadowBreathMoteUpdate(void) {
     }
 }
 
-/* func_801F09E0 */
 MATCH void BMagic_ShadowBreathMoteStart(void) {
     s16* angle_cell;
     u8   timer;
@@ -468,7 +448,6 @@ MATCH void BMagic_ShadowBreathMoteStart(void) {
     g_BMagicShadowBreathMote->header.step += 1;
 }
 
-/* func_801F0B34 */
 MATCH void BMagic_ShadowBreathMoteRise(void) {
     s16* angle_cell;
     s32  angle;
@@ -491,7 +470,6 @@ MATCH void BMagic_ShadowBreathMoteRise(void) {
     }
 }
 
-/* func_801F0C7C */
 MATCH void BMagic_ShadowBreathMoteAccelerate(void) {
     s16* angle_cell;
     s32  angle;
@@ -511,7 +489,6 @@ MATCH void BMagic_ShadowBreathMoteAccelerate(void) {
     }
 }
 
-/* func_801F0DA4 */
 MATCH void BMagic_ShadowBreathMoteEnd(void) {
     s16* angle_cell;
     s32  angle;
@@ -558,11 +535,8 @@ MATCH static void BMagic_DrawMote(void) {
     Area_CellAddPrim(MAGIC126_MOTE->unk_10, MAGIC126_MOTE->unk_14, 2, sizeof(POLY_FT4));
 }
 
-/* func_801F1110 */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
-/* func_801F116C */
 MATCH static void BMagic_ShadowBreathMoteFree(void) {
     g_BMagicShadowBreathMote->header.flags = 0;
     g_BMagicShadowBreathMote->header.mode  = 0;
@@ -570,7 +544,6 @@ MATCH static void BMagic_ShadowBreathMoteFree(void) {
     g_BMagicShadowBreathMote->sub.step     = 0;
 }
 
-/* func_801F11AC */
 MATCH static void BMagic_ShadowBreathMoteProject(void) {
     PartyMember* work;
     s16          vec[3];

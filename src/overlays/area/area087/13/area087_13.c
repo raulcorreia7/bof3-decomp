@@ -140,21 +140,18 @@ MATCH void func_801F3120(void) {
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F3450 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_NextStep.h"
 
 /* Area_RunStepAndSubStep_801F34D4 */
 /* Area_RunStepAndSubStep_801F34D4 */
-/* func_801F34D4 */
 MATCH void Area_RunStepAndSubStep_801F34D4(void) {
     Area_RunStep();
     Area_RunSubStepByWork0();
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F34FC */
 #include "overlays/area/shared/Area_RunStep.h"
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
@@ -166,12 +163,10 @@ MATCH void Area_RunStepAndSubStep_801F34D4(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F36C0 */
 #include "overlays/area/shared/Area_RunSubStepByWork0.h"
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
-/* func_801F3784 */
 MATCH void Area_RaiseHUDBanner(void) {
     SELF(Actor)->screen_y -= 0xA;
     if (SELF(Actor)->screen_y < 0xC9) {

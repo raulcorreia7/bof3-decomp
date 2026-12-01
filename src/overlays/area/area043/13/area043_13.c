@@ -1,7 +1,6 @@
 /* area043: one source file; the bytes show no boundary inside this image. */
 #include "area043_13.h"
 
-/* func_801F2C04 */
 MATCH static s32 Area_RunActorStep(void) {
     SYS_DISPATCH_BYTE(g_AreaActorStepHandlers, SELF(Actor)->work[1]);
 }

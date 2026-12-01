@@ -96,7 +96,6 @@ MATCH void Game_FishingUpdate(void) {
     handlers[state]();
 }
 
-/* func_801984E8 */
 MATCH void Game_FishingEnd(void) {
     RECT rect;
     s32* ptr_503C = &D_8014503C;
@@ -125,7 +124,6 @@ MATCH void Game_FishingEnd(void) {
     }
 }
 
-/* func_801985C8 */
 MATCH void Game_FishingReturn(void) {
     u8 selection;
 

@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
-/* func_801EEC94 */
 MATCH static void BMagic_BarrierStart(void) {
     PartyMember* actor;
     PartyMember* task;
@@ -37,7 +36,6 @@ MATCH static void BMagic_BarrierStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* func_801EEE44 */
 MATCH static void BMagic_BarrierTint(void) {
     PartyMember* battler;
 
@@ -52,7 +50,6 @@ MATCH static void BMagic_BarrierTint(void) {
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.h"
 
-/* func_801EEFF0 */
 MATCH static void BMagic_BarrierWaitRings(void) {
     PartyMember* work;
 
@@ -62,7 +59,6 @@ MATCH static void BMagic_BarrierWaitRings(void) {
     }
 }
 
-/* func_801EF024 */
 MATCH static void BMagic_BarrierFade(void) {
     PartyMember* battler;
 
@@ -81,21 +77,17 @@ MATCH static void BMagic_BarrierFade(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* func_801EF278 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_BarrierDiscDraw(void);
 static void BMagic_BarrierRingDraw(void);
 static void BMagic_BarrierSparkDraw(void);
 
-/* func_801EF2BC */
 MATCH static void BMagic_BarrierDiscRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicBarrierDiscStepHandlers, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_BarrierDiscDraw);
 }
 
-/* func_801EF334 */
 MATCH void BMagic_BarrierDiscGrow(void) {
     SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer += 1;
@@ -104,7 +96,6 @@ MATCH void BMagic_BarrierDiscGrow(void) {
     }
 }
 
-/* func_801EF3A0 */
 MATCH void BMagic_BarrierDiscWait(void) {
     PartyMember* active;
     PartyMember* work;
@@ -116,7 +107,6 @@ MATCH void BMagic_BarrierDiscWait(void) {
     }
 }
 
-/* func_801EF3E0 */
 MATCH void BMagic_BarrierDiscEnd(void) {
     u8 timer;
 
@@ -127,7 +117,6 @@ MATCH void BMagic_BarrierDiscEnd(void) {
     }
 }
 
-/* func_801EF424 */
 MATCH static void BMagic_BarrierDiscDraw(void) {
     POLY_G3* prim;
     long     depth;
@@ -161,7 +150,6 @@ MATCH static void BMagic_BarrierDiscDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801EF70C */
 MATCH static void BMagic_BarrierRingRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicBarrierRingStepHandlers, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_BarrierRingDraw);
@@ -169,7 +157,6 @@ MATCH static void BMagic_BarrierRingRun(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
 
-/* func_801EF7D4 */
 MATCH void BMagic_BarrierRingGrow(void) {
     u8 count;
 
@@ -182,7 +169,6 @@ MATCH void BMagic_BarrierRingGrow(void) {
     }
 }
 
-/* func_801EF850 */
 MATCH void BMagic_BarrierRingHold(void) {
     u8 timer;
 
@@ -191,7 +177,6 @@ MATCH void BMagic_BarrierRingHold(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownTickerAndStep.h"
 
-/* func_801EF8EC */
 MATCH void BMagic_BarrierRingShrink(void) {
     SELF(PartyMember)->arg.count -= 1;
     SELF(PartyMember)->timer -= 1;
@@ -201,7 +186,6 @@ MATCH void BMagic_BarrierRingShrink(void) {
     }
 }
 
-/* func_801EF974 */
 MATCH void BMagic_BarrierRingEnd(void) {
     u8 count;
     u8 timer_next;
@@ -219,7 +203,6 @@ MATCH void BMagic_BarrierRingEnd(void) {
 }
 
 /* Draws a ring of 64 semi-transparent Gouraud quads between the radii in scratch words 0 and 1. */
-/* func_801EF9E0 */
 MATCH static void BMagic_BarrierRingDraw(void) {
     POLY_G4* prim;
     long     depth;
@@ -295,14 +278,12 @@ MATCH static void BMagic_BarrierRingDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801F0038 */
 MATCH static void BMagic_BarrierSparkRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801F0384, BMagic_BarrierSparkDraw);
 }
 
 #include "overlays/bmagic/shared/Effect_NextStepOnLastTick.h"
 
-/* func_801F0100 */
 MATCH void BMagic_BarrierSparkWait(void) {
     u8 count;
 
@@ -315,7 +296,6 @@ MATCH void BMagic_BarrierSparkWait(void) {
     }
 }
 
-/* func_801F0154 */
 MATCH void BMagic_BarrierSparkFall(void) {
     s32 dz;
 
@@ -327,7 +307,6 @@ MATCH void BMagic_BarrierSparkFall(void) {
     }
 }
 
-/* func_801F01A8 */
 MATCH static void BMagic_BarrierSparkDraw(void) {
     LINE_G3* prim;
     s32      tpage;

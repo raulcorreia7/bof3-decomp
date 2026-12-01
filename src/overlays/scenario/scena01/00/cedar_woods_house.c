@@ -6,7 +6,6 @@
 #include "shared/Area_DrawDimQuad.h"
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801FA844 */
 MATCH static void Scene_CedarWoodsHousePart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -304,7 +303,6 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
 #include "shared/Area_DrawDimQuad.h"
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801FB218 */
 MATCH static void Scene_CedarWoodsHousePart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -413,7 +411,6 @@ MATCH static void Scene_CedarWoodsHousePart2Run(void) {
 #include "shared/Area_DrawDimQuad.h"
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801FB5BC */
 MATCH static void Scene_CedarWoodsHousePart3Run(void) {
     u8  slot;
     u8  v;
@@ -536,7 +533,6 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
 #include "shared/Area_DrawDimQuad.h"
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801FBB1C */
 MATCH static void Scene_CedarWoodsHousePart4Run(void) {
     u8 slot;
 

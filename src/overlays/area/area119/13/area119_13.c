@@ -4,18 +4,15 @@
 static void Area_HugeSlugDrawSlide(void);
 static void Area_HugeSlugDrawColumn(s32 steps);
 
-/* func_801F2C04 */
 MATCH static s32 Area_HugeSlugShakeRun(void) {
     SYS_DISPATCH_BYTE(D_801F45C4 + 0x8, SELF(Actor)->header.mode);
 }
 
-/* func_801F2C48 */
 MATCH static void Area_PickRandomMode(void) {
     SELF(Actor)->timer       = 0;
     SELF(Actor)->header.mode = D_801F45C4[RANDOM_MASK(7)];
 }
 
-/* func_801F2C88 */
 MATCH static void Area_HugeSlugShakeNudgeY(void) {
     u8* actor;
     u8* work;
@@ -34,7 +31,6 @@ MATCH static void Area_HugeSlugShakeNudgeY(void) {
     work[9] = 4;
 }
 
-/* func_801F2CE0 */
 MATCH static void Area_HugeSlugShakeHoldY(void) {
     Actor* work;
     u8     timer;
@@ -47,7 +43,6 @@ MATCH static void Area_HugeSlugShakeHoldY(void) {
     }
 }
 
-/* func_801F2D18 */
 MATCH static void Area_HugeSlugShakeBackY(void) {
     u8* actor;
     u8* work;
@@ -66,7 +61,6 @@ MATCH static void Area_HugeSlugShakeBackY(void) {
     work[9] = 0;
 }
 
-/* func_801F2D6C */
 MATCH static void Area_HugeSlugShakeNudgeX(void) {
     u8* actor;
     u8* work;
@@ -85,7 +79,6 @@ MATCH static void Area_HugeSlugShakeNudgeX(void) {
     work[9] = 4;
 }
 
-/* func_801F2DC4 */
 MATCH static void Area_HugeSlugShakeHoldX(void) {
     Actor* work;
     u8     timer;
@@ -98,7 +91,6 @@ MATCH static void Area_HugeSlugShakeHoldX(void) {
     }
 }
 
-/* func_801F2DFC */
 MATCH static void Area_HugeSlugShakeBackX(void) {
     u8* actor;
     u8* work;
@@ -117,7 +109,6 @@ MATCH static void Area_HugeSlugShakeBackX(void) {
     work[9] = 0;
 }
 
-/* func_801F2E50 */
 MATCH static void Area_HugeSlugShakeRepeat(void) {
     if (g_ScriptVars[0] == 0x28) {
         Actor_Clear();
@@ -126,14 +117,12 @@ MATCH static void Area_HugeSlugShakeRepeat(void) {
     }
 }
 
-/* func_801F2E98 */
 MATCH static void Area_HugeSlugSlideRun(void) {
     SYS_DISPATCH_BYTE(D_801F45C4 + 0x28, SELF(Actor)->header.step);
 }
 
 /* Clears the work halfword, routes the state by the overlay flag and the camera,
  * then draws. */
-/* func_801F2EDC */
 MATCH static void Area_HugeSlugSlideStart(void) {
     /* The map bundle's fixed address; its width is the cell row stride. */
     u8* bundle;
@@ -158,7 +147,6 @@ MATCH static void Area_HugeSlugSlideStart(void) {
     Area_HugeSlugDrawSlide();
 }
 
-/* func_801F301C */
 MATCH void Area_HugeSlugSlideWait(void) {
     if (g_AreaSceneMode != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
@@ -181,12 +169,10 @@ MATCH void Area_HugeSlugSlideWait(void) {
 
 #include "overlays/area/shared/Area_ScreenSlideUpStep.h"
 
-/* func_801F3114 */
 MATCH static void Area_HugeSlugSlideOut(void) {
     AREA_SCREEN_SLIDE_UP_STEP(Area_HugeSlugDrawSlide);
 }
 
-/* func_801F3170 */
 MATCH static void Area_HugeSlugSlideHold(void) {
     if (g_AreaSceneMode != 0) {
         return;
@@ -206,12 +192,10 @@ MATCH static void Area_HugeSlugSlideHold(void) {
 
 #include "overlays/area/shared/Area_ScreenSlideDownStep.h"
 
-/* func_801F3210 */
 MATCH static void Area_HugeSlugSlideIn(void) {
     AREA_SCREEN_SLIDE_DOWN_STEP(Area_HugeSlugSlideWait, Area_HugeSlugDrawSlide);
 }
 
-/* func_801F3298 */
 MATCH static void Area_HugeSlugSlideWaitFlag(void) {
     if (SYS_TestFlag(g_SceneFlagRows[9], 15) != 0) {
         g_AreaCellCodes[AREA_MAP_BUNDLE->width * 0x3E + 0x41] = 0xA1;
@@ -221,7 +205,6 @@ MATCH static void Area_HugeSlugSlideWaitFlag(void) {
     Area_HugeSlugDrawSlide();
 }
 
-/* func_801F3324 */
 MATCH static void Area_HugeSlugDrawSlide(void) {
     POLY_FT4* prim;
     long      depth;
@@ -255,19 +238,16 @@ MATCH static void Area_HugeSlugDrawSlide(void) {
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_FT4));
 }
 
-/* func_801F358C */
 MATCH static void Area_HugeSlugRaysRun(void) {
     SYS_DISPATCH_BYTE(D_801F45C4 + 0x40, SELF(Actor)->header.step);
 }
 
-/* func_801F35D0 */
 MATCH static void Area_HugeSlugRaysWait(void) {
     if (g_AreaSceneMode != 0) {
         SELF(Actor)->header.step += 1;
     }
 }
 
-/* func_801F3608 */
 MATCH static void Area_HugeSlugRaysStep(void) {
     u8  frame = SELF(Actor)->timer;
     s32 level = 0x80;
@@ -285,7 +265,6 @@ MATCH static void Area_HugeSlugRaysStep(void) {
     SELF(Actor)->timer++;
 }
 
-/* func_801F369C */
 MATCH void Area_HugeSlugDrawRays(s32 level) {
     POLY_FT4* prim;
     long      depth;
@@ -373,12 +352,10 @@ MATCH void Area_HugeSlugDrawRays(s32 level) {
     }
 }
 
-/* func_801F3AFC */
 MATCH static void Area_HugeSlugSpawnRun(void) {
     SYS_DISPATCH_BYTE(D_801F45C4 + 0x48, SELF(Actor)->header.step);
 }
 
-/* func_801F3B40 */
 MATCH static void Area_HugeSlugSpawnStart(void) {
     if (g_AreaSceneMode != 0) {
         SELF(Actor)->timer       = 1;
@@ -387,7 +364,6 @@ MATCH static void Area_HugeSlugSpawnStart(void) {
     }
 }
 
-/* func_801F3B98 */
 MATCH static void Area_HugeSlugSpawnStep(void) {
     u8 index;
 
@@ -412,12 +388,10 @@ MATCH static void Area_HugeSlugSpawnStep(void) {
     }
 }
 
-/* func_801F3D08 */
 MATCH static void Area_HugeSlugColumnRun(void) {
     SYS_DISPATCH_BYTE(D_801F45C4 + 0x70, SELF(Actor)->header.step);
 }
 
-/* func_801F3D4C */
 MATCH static void Area_HugeSlugColumnStart(void) {
     SELF(Actor)->timer = 0;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
@@ -428,12 +402,10 @@ MATCH static void Area_HugeSlugColumnStart(void) {
 
 /* Area_DrawTimedStep */
 /* Area_DrawTimedStep */
-/* func_801F3D90 */
 MATCH static void Area_DrawTimedStep(void) {
     AREA_TIMED_DRAW_STEP(Area_HugeSlugDrawColumn);
 }
 
-/* func_801F3E18 */
 MATCH static void Area_HugeSlugColumnHold(void) {
     Area_HugeSlugDrawColumn(7);
     SELF(Actor)->timer += 1;
@@ -443,7 +415,6 @@ MATCH static void Area_HugeSlugColumnHold(void) {
     }
 }
 
-/* func_801F3E94 */
 MATCH static void Area_HugeSlugColumnFade(void) {
     Area_HugeSlugDrawColumn(SELF(Actor)->timer >> 2);
     SELF(Actor)->timer--;
@@ -452,7 +423,6 @@ MATCH static void Area_HugeSlugColumnFade(void) {
     }
 }
 
-/* func_801F3F04 */
 MATCH static void Area_HugeSlugDrawColumn(s32 steps) {
     POLY_FT4* prim;
     long      depth;
@@ -496,7 +466,6 @@ MATCH static void Area_HugeSlugDrawColumn(s32 steps) {
 
 /* Area_ClaimPartySlot0Type1 */
 /* Area_ClaimPartySlot0Type1 */
-/* func_801F4138 */
 MATCH static void Area_ClaimPartySlot0Type1(void) {
     Area_ClaimPartyActor(0, (D_801F45C4 + 0x80u), 1);
 }
@@ -509,59 +478,50 @@ MATCH static void Area_ClaimPartySlot0Type1(void) {
 
 /* Area_ClaimPartySlot0Type4 */
 /* Area_ClaimPartySlot0Type4 */
-/* func_801F4224 */
 MATCH static void Area_ClaimPartySlot0Type4(void) {
     Area_ClaimPartyActor(0, (D_801F45C4 + 0x80u), 4);
 }
 
 /* Area_ClaimPartySlot0Type1_801F42A4 */
 /* Area_ClaimPartySlot0Type1_801F42A4 */
-/* func_801F42A4 */
 MATCH static void Area_ClaimPartySlot0Type1_801F42A4(void) {
     Area_ClaimPartyActor(0, (D_801F45C4 + 0x8Cu), 1);
 }
 
 /* Area_ClaimPartySlot1Type1 */
 /* Area_ClaimPartySlot1Type1 */
-/* func_801F4324 */
 MATCH static void Area_ClaimPartySlot1Type1(void) {
     Area_ClaimPartyActor(1, (D_801F45C4 + 0x8Cu), 1);
 }
 
 /* Area_ClaimPartySlot2Type1 */
 /* Area_ClaimPartySlot2Type1 */
-/* func_801F43A4 */
 MATCH static void Area_ClaimPartySlot2Type1(void) {
     Area_ClaimPartyActor(2, (D_801F45C4 + 0x8Cu), 1);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
-/* func_801F4424 */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
     Area_ClaimPartyActor(2, (D_801F45C4 + 0x8Cu), 3);
 }
 
 /* Area_ClaimPartySlot2Type4 */
 /* Area_ClaimPartySlot2Type4 */
-/* func_801F44A4 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
     Area_ClaimPartyActor(2, (D_801F45C4 + 0x80u), 4);
 }
 
-/* func_801F4524 */
 MATCH static void Area_HugeSlugSetSceneFlag60(void) {
     SYS_SetFlag(g_SceneFlags, 60);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
 }
 
-/* func_801F4554 */
 MATCH static void Area_HugeSlugClearSceneFlag60(void) {
     SYS_ClearFlag(g_SceneFlags, 60);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
 }
 
-/* func_801F4584 */
 MATCH static void Area_AnswerPickScript(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {

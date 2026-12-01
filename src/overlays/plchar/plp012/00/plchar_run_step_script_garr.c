@@ -3,33 +3,26 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptGarr.h"
 
-/* func_801CF70C */
 MATCH void PlChar_RunGarrFieldTaskMode(void) {
     SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskModeHandlers, 2, g_Self);
 }
 
-/* func_801CF750 */
 #include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
 
 MATCH void PlChar_RunGarrFieldTask(void) {
     PLCHAR_RUN_GARR_FIELD_TASK(func_801CFBDC);
 }
 
-/* func_801CF938 */
 #include "overlays/plchar/shared/PlChar_TickPauseTimer.h"
 
-/* func_801CF9A8 */
 #include "overlays/plchar/shared/PlChar_FindGarrActorSlot.h"
 
-/* func_801CFB0C */
 #include "overlays/plchar/shared/PlChar_FollowerInReach.h"
 
 #include "overlays/plchar/shared/PlChar_CheckFacingFollower.h"
 
-/* func_801CFCF8 */
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
-/* func_801CFD3C */
 #include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
 Callback g_PlCharRyuRouteModeStepHandlers[3] = {func_801CE448, func_801CE628, func_801B2D54};

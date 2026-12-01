@@ -1,7 +1,6 @@
 /* The member sprite load, the battlers build and the palette load. */
 #include "engine/game/00/game_00.h"
 
-/* func_801C1254 */
 /* Loads the party member's field sprite into the work record. */
 MATCH void Party_MemberLoadSprite(s32 character_id, s32 party_slot) {
     Actor*    work;
@@ -95,7 +94,6 @@ MATCH void Party_BattlersBuild(u32 order) {
     }
 }
 
-/* func_801C1630 */
 MATCH void Party_LoadPalettes(void) {
     Actor* work;
     s32    i;

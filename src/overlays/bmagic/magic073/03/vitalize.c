@@ -8,7 +8,6 @@
 static void BMagic_VitalizeSpawn(void);
 static void BMagic_VitalizeEnd(void);
 
-/* func_801EEC28 */
 MATCH static void BMagic_VitalizeTask(void) {
     PartyMember* saved;
     u8           i;
@@ -26,7 +25,6 @@ MATCH static void BMagic_VitalizeTask(void) {
     }
 }
 
-/* func_801EED18 */
 MATCH static void BMagic_VitalizeSpawn(void) {
     u32 slot;
     u8  i;
@@ -36,7 +34,6 @@ MATCH static void BMagic_VitalizeSpawn(void) {
     EFFECT_SPAWN_TARGET_FADES(0x26, 0);
 }
 
-/* func_801EEF50 */
 MATCH static void BMagic_VitalizeEnd(void) {
     u16* flags;
 
@@ -46,11 +43,8 @@ MATCH static void BMagic_VitalizeEnd(void) {
     }
 }
 
-/* func_801EEFB0 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEFF4 */
 MATCH void BMagic_VitalizeRunStep(void) {
     StepHandlers6 handlers;
 

@@ -32,7 +32,6 @@ static const WinGlyphGeometry D_801D1C6C[WIN_GLYPH_GEOMETRY_COUNT] = {
 /* The handler opens the selection-specific EXE effect for the current
  * selection.
  */
-/* func_801D1134 */
 MATCH void Title_StartSelectionEffect(void) { /* func_801D1134 */
     u8 selection;
 
@@ -48,7 +47,6 @@ MATCH void Title_StartSelectionEffect(void) { /* func_801D1134 */
 /* The handler closes the current selection-specific EXE effect and clears
  * the active selection byte.
  */
-/* func_801D1184 */
 MATCH void Title_StopSelectionEffect(void) { /* func_801D1184 */
     u8* selection_ptr = &g_SndBGMId;
     u8  selection     = *selection_ptr;
@@ -64,7 +62,6 @@ MATCH void Title_StopSelectionEffect(void) { /* func_801D1184 */
 /* The handler clears the prompt gate after the EXE reaches idle selection
  * state, then draws the active frontend prompt and selection marker.
  */
-/* func_801D11E4 */
 MATCH void Title_DrawChoicePrompt(void) { /* func_801D11E4 */
     if (g_SysThreads[0].tail.game_entry.request == GAME_REQUEST_AREA_CHANGE && g_SysThreads[0].tail.game_entry.state == 2u && WINDOW_EFFECT_IDLE()) {
         LOBU(g_SysThreads[1].tail.title_screen.popup.request) = 0u;
@@ -79,7 +76,6 @@ MATCH void Title_DrawChoicePrompt(void) { /* func_801D11E4 */
 /* The handler draws both New Game/Load prompt panels, their labels, and the
  * selection marker. When the popup is open, it pulses the active marker.
  */
-/* func_801D12CC */
 MATCH static void Title_DrawChoicePanels(u8 selected, u8 alpha) { /* func_801D12CC */
     u8* prim;
     s32 tpage;
@@ -122,7 +118,6 @@ MATCH static void Title_DrawChoicePanels(u8 selected, u8 alpha) { /* func_801D12
  * position. The first expanded pair is optional; both groups use the same
  * selection and alpha controls.
  */
-/* func_801D150C */
 MATCH static void Title_DrawLabelPair(s16 x, s16 y, u8 selected, u8 alpha) { /* func_801D150C */
     u8* prim;
     s32 tpage;
@@ -149,7 +144,6 @@ MATCH static void Title_DrawLabelPair(s16 x, s16 y, u8 selected, u8 alpha) { /* 
 /* The handler draws a paired frontend label group at the requested position
  * and applies the supplied selection and alpha controls to both primitives.
  */
-/* func_801D16DC */
 MATCH static void Title_DrawIconPair(s16 x, s16 y, u8 selected, u8 alpha) { /* func_801D16DC */
     u8* prim;
     s32 tpage;
@@ -166,7 +160,6 @@ MATCH static void Title_DrawIconPair(s16 x, s16 y, u8 selected, u8 alpha) { /* f
 /* The table has five u16 fields per 10-byte row. Keep each symbol-relative
  * base separate so the loads retain the retail code shape. */
 
-/* func_801D17D8 */
 MATCH static u8* Title_BuildGlyphPrim(s32 x, s32 y, s32 glyph, s32 palette, u8 flags) { /* func_801D17D8 */
     u8*   prim;
     SPRT* sprite;
@@ -190,14 +183,12 @@ MATCH static u8* Title_BuildGlyphPrim(s32 x, s32 y, s32 glyph, s32 palette, u8 f
 /* The handler writes one alpha value to the three color channels of a
  * frontend prim.
  */
-/* func_801D18E8 */
 MATCH static void Title_SetPrimAlpha(u8* prim, u8 alpha) { /* func_801D18E8 */
     prim[4] = alpha;
     prim[5] = alpha;
     prim[6] = alpha;
 }
 
-/* func_801D18F8 */
 MATCH void Title_UpdateBannerFade(void) { /* func_801D18F8 */
     volatile GameUIBannerState* state;
     volatile u16*               alpha;
@@ -289,7 +280,6 @@ MATCH void Title_UpdateBannerFade(void) { /* func_801D18F8 */
 /* The handler advances the two frontend window fades. It promotes the fade
  * phase when both channels saturate and draws the visible menu/window layers.
  */
-/* func_801D1B00 */
 MATCH void Title_UpdateWindowFade(void) { /* func_801D1B00 */
     /* FAKE: volatile u8 alias emits ephemeral lbu reads. */
     u8* phase;

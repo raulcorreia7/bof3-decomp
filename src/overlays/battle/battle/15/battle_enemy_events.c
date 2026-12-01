@@ -23,7 +23,6 @@ static u8 Battle_EnemyEventTriggered(volatile EnemyBattler* enemy, s32 bit_index
  * triggers the ones whose condition holds, then hands the frame to the
  * event dispatcher.
  */
-/* func_8009BBE8 */
 MATCH void Battle_TriggerEnemyEvents(void) {
     BattleEventPacket* packet;
     u8                 i;
@@ -226,12 +225,10 @@ MATCH static u8 func_8009C794(s32 skip_slot, s32 enemy_slot) {
     return 1;
 }
 
-/* func_8009C868 */
 MATCH static u8 Battle_EnemyEventTriggered(volatile EnemyBattler* enemy, s32 bit_index) {
     return ((enemy->triggered_events >> bit_index) & 0x1U);
 }
 
-/* func_8009C87C */
 MATCH static void Battle_SetEnemyEventTriggered(EnemyBattler* enemy, s32 bit, u8 set) {
     u8 mask;
 
@@ -248,7 +245,6 @@ MATCH static void Battle_SetEnemyEventTriggered(EnemyBattler* enemy, s32 bit, u8
  * canonical g_Battle.action_type shares the first sample's `lui` and is 12 bytes shorter.
  */
 
-/* func_8009C8AC */
 MATCH static u8 Battle_ActionHasElement(u16 required_mask) {
     u32 action_type;
     u32 slot;

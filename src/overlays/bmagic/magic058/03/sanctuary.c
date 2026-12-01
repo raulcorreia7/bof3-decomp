@@ -6,7 +6,6 @@ static void func_801EF74C(void);
 static s32  func_801EFDD4(void* battler);
 static void func_801EFA78(void);
 
-/* func_801EEC28 */
 MATCH void BMagic_SanctuaryTask(void) {
     StepHandlers3 handlers = g_BMagicSanctuaryStepHandlers;
     PartyMember*  saved_task;
@@ -45,7 +44,6 @@ MATCH static void func_801EED30(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-/* func_801EEE78 */
 MATCH static void BMagic_SanctuaryMessage(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         func_801DE8C0(1, 0x3C, UI_MessageGetText(0x14U));
@@ -53,7 +51,6 @@ MATCH static void BMagic_SanctuaryMessage(void) {
     }
 }
 
-/* func_801EEEDC */
 MATCH static void BMagic_SanctuaryEnd(void) {
     if (D_801EC2E4 == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
@@ -61,8 +58,6 @@ MATCH static void BMagic_SanctuaryEnd(void) {
         Effect_Reset();
     }
 }
-
-/* func_801EEF30 */
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
@@ -74,7 +69,6 @@ MATCH void func_801EEF74(void) {
     BMAGIC_DRAW_IF_ALIVE(func_801EF74C);
 }
 
-/* func_801EF008 */
 MATCH static void BMagic_SanctuaryRingStart(void) {
     PartyMember* member;
     PartyMember* actor;
@@ -132,7 +126,6 @@ MATCH void func_801EF080(void) {
 
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
-/* func_801EF36C */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.h"
 
 MATCH static void func_801EF3B0(void) {
@@ -143,7 +136,6 @@ MATCH static void func_801EF3B0(void) {
     BMAGIC_DRAW_IF_RUNNING(func_801EFA78);
 }
 
-/* func_801EF454 */
 MATCH static void BMagic_SanctuaryMoteWait(void) {
     PartyMember* work;
     u8           count;
@@ -170,7 +162,6 @@ MATCH static void BMagic_SanctuaryMoteWait(void) {
     }
 }
 
-/* func_801EF5D4 */
 MATCH static void BMagic_SanctuaryMoteSlow(void) {
     PartyMember* member;
 
@@ -292,11 +283,7 @@ MATCH static s32 func_801EFDD4(void* battler) {
     return horizontal <= record_y;
 }
 
-/* func_801EFE38 */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801EFE9C */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
 

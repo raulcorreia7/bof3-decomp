@@ -49,7 +49,6 @@ MATCH void func_801F2C14(void) {
     g_AreaCameraRefreshCount           = 2;
 }
 
-/* func_801F2E8C */
 MATCH static void Area_TidalCavesInit(void) {
     g_SceneEventState.mode = 0x28;
     g_GameFlags |= (GAME_FLAG_MENU_LOCK | GAME_FLAG_SCRIPT_ACTIVE);

@@ -16,10 +16,8 @@ static void          func_801FA38C(void);
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
-/* func_801F6E10 */
 #include "overlays/scenario/shared/Scene_RunActorStep.h"
 
-/* func_801F6E54 */
 MATCH static void Scene_SparkEmitterInit(void) {
     void* work;
 
@@ -29,7 +27,6 @@ MATCH static void Scene_SparkEmitterInit(void) {
     FIELD(u8, work, 0x2u)  = (FIELD(u8, work, 0x2u) + 1);
 }
 
-/* func_801F6E90 */
 MATCH static void Scene_SparkEmitterRun(void) {
     FallingSpark* spark;
 
@@ -45,10 +42,8 @@ MATCH static void Scene_SparkEmitterRun(void) {
     }
 }
 
-/* func_801F6F14 */
 #include "overlays/scenario/shared/Scene_SparkEmitterEnd.h"
 
-/* func_801F6F48 */
 MATCH void func_801F6F48(void) {
     SYS_DISPATCH_TASK(D_801FDD48, 2, g_Self);
 }
@@ -69,7 +64,6 @@ MATCH static void func_801F6FB0(void) {
     }
 }
 
-/* func_801F700C */
 MATCH static void Scene_RunActorStep_801F700C(void) {
     SYS_DISPATCH_TASK(D_801FDD50, 2, g_Self);
 }
@@ -95,7 +89,6 @@ MATCH static void func_801F7050(void) {
     SELF(Actor)->header.step++;
 }
 
-/* func_801F70F8 */
 MATCH static void Scene_TrailDropStep(void) {
     Trail_Update(SCENA07_TRAIL);
     Trail_Draw(SCENA07_TRAIL);
@@ -111,7 +104,6 @@ MATCH static void Scene_TrailDropStep(void) {
     }
 }
 
-/* func_801F71C0 */
 MATCH void Scene_TrailWaitSound(void) {
     Trail_Update(SCENA07_TRAIL);
     Trail_Draw(SCENA07_TRAIL);
@@ -122,12 +114,10 @@ MATCH void Scene_TrailWaitSound(void) {
     }
 }
 
-/* func_801F724C */
 MATCH static void Scene_PanelBrightenStep(void) {
     SCENA07_PANEL_BRIGHTEN_STEP();
 }
 
-/* func_801F72E0 */
 MATCH static void Scene_PanelFadeStep(void) {
     SCENA07_PANEL_FADE_STEP();
 }
@@ -140,17 +130,14 @@ MATCH static void func_801F7384(void) {
     Scene_AdvanceActorStep();
 }
 
-/* func_801F73A4 */
 MATCH static void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-/* func_801F73C4 */
 MATCH static void Scene_RunActorStep_801F73C4(void) {
     SYS_DISPATCH_TASK(D_801FDD70, 2, g_Self);
 }
 
-/* func_801F7408 */
 MATCH static void Scene_EffectEmitterInit(void) {
     {
         Coord sample_x = {SELF(Actor)->pos.x.fixed};
@@ -165,7 +152,6 @@ MATCH static void Scene_EffectEmitterInit(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
 }
 
-/* func_801F7480 */
 MATCH static void Scene_EffectEmitterRun(void) {
     u8  i;
     u8* effect;
@@ -188,19 +174,16 @@ MATCH static void Scene_EffectEmitterRun(void) {
     }
 }
 
-/* func_801F75C0 */
 MATCH static void Scene_EffectEmitterEnd(void) {
     if (!(Scene_EffectRowsRun() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-/* func_801F75F4 */
 MATCH static void Scene_RunActorStep_801F75F4(void) {
     SYS_DISPATCH_TASK(D_801FDD8C, 2, g_Self);
 }
 
-/* func_801F7638 */
 MATCH static void Scene_BurstColumnStart(void) {
     Scena07Burst* burst;
 
@@ -221,7 +204,6 @@ MATCH static void Scene_BurstColumnStart(void) {
     SELF(Actor)->header.step++;
 }
 
-/* func_801F76D0 */
 MATCH static void Scene_BurstColumnRise(void) {
     if ((SELF(Actor)->vel.x & D_801FDD9C[SELF(Actor)->timer]) == 0) {
         D_801FDFBC->unk_10 += D_801FDDA4[SELF(Actor)->timer];
@@ -236,7 +218,6 @@ MATCH static void Scene_BurstColumnRise(void) {
     }
 }
 
-/* func_801F77AC */
 MATCH static void Scene_BurstColumnGrow(void) {
     D_801FDFBC->unk_10 += 4;
     Scene_DrawBurstColumn(D_801FDFBC);
@@ -245,7 +226,6 @@ MATCH static void Scene_BurstColumnGrow(void) {
     }
 }
 
-/* func_801F7810 */
 MATCH static void Scene_BurstColumnLift(void) {
     D_801FDFBC->pos.vz += 0x1000000;
     Scene_DrawBurstColumn(D_801FDFBC);
@@ -254,12 +234,10 @@ MATCH static void Scene_BurstColumnLift(void) {
     }
 }
 
-/* func_801F786C */
 MATCH static void Scene_RunActorStep_801F786C(void) {
     SYS_DISPATCH_TASK(D_801FDDAC, 2, g_Self);
 }
 
-/* func_801F78B0 */
 MATCH static void Scene_BurstRingsStart(void) {
     Scena07BurstBuffer* buffer;
     Coord               x = {SELF(Actor)->pos.x.fixed};
@@ -278,12 +256,10 @@ MATCH static void Scene_BurstRingsStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
 }
 
-/* func_801F7960 */
 MATCH static void Scene_TurnBurstRight(void) {
     Scene_TurnBurst(64);
 }
 
-/* func_801F79EC */
 MATCH static void Scene_RunActorStep_801F79EC(void) {
     SYS_DISPATCH_TASK(D_801FDDB4, 2, g_Self);
 }
@@ -299,7 +275,6 @@ MATCH static void func_801F7A30(void) {
     SELF(Actor)->header.step += 1;
 }
 
-/* func_801F7AB0 */
 MATCH static void Scene_BurstRingsRun(void) {
     FallingSpark* spark;
 
@@ -317,19 +292,16 @@ MATCH static void Scene_BurstRingsRun(void) {
 }
 
 /* Scene_RunSparksThenClear */
-/* func_801F7B68 */
 MATCH static void Scene_RunSparksThenClear(void) {
     if (!(Scene_SparksRun() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-/* func_801F7B9C */
 MATCH static void Scene_RunActorStep_801F7B9C(void) {
     SYS_DISPATCH_TASK(D_801FDDC0, 2, g_Self);
 }
 
-/* func_801F7BE0 */
 MATCH static void Scene_BurstRingsStartAtLead(void) {
     Scena07BurstBuffer* buffer;
 
@@ -352,12 +324,10 @@ MATCH static void Scene_BurstRingsStartAtLead(void) {
     SELF(Actor)->header.step++;
 }
 
-/* func_801F7C9C */
 MATCH static void Scene_TurnBurstLeft(void) {
     Scene_TurnBurst(-64);
 }
 
-/* func_801F7D28 */
 MATCH static void Scene_RunActorStep_801F7D28(void) {
     SYS_DISPATCH_TASK(D_801FDDC8, 2, g_Self);
 }
@@ -377,12 +347,10 @@ MATCH static void func_801F7DDC(void) {
     }
 }
 
-/* func_801F7E24 */
 MATCH static void Scene_RunActorStep_801F7E24(void) {
     SYS_DISPATCH_TASK(D_801FDDD0, 2, g_Self);
 }
 
-/* func_801F7E68 */
 MATCH static void Scene_TrailPrime(void) {
     u8 i;
 
@@ -396,7 +364,6 @@ MATCH static void Scene_TrailPrime(void) {
     SELF(Actor)->header.step++;
 }
 
-/* func_801F7EF8 */
 MATCH static void Scene_TrailGlideStep(void) {
     Trail_Update(SCENA07_TRAIL);
     Trail_Draw(SCENA07_TRAIL);
@@ -439,19 +406,16 @@ MATCH static void func_801F8194(void) {
     Scene_AdvanceActorStep();
 }
 
-/* func_801F81B4 */
 MATCH static void Scene_ClearActor_801F81B4(void) {
     Actor_Clear();
 }
 
 #include "shared/GFX_DrawProjectedDisc.h"
 
-/* func_801F81D4 */
 MATCH void Scene_SparkDraw(FallingSpark* spark) {
     GFX_DRAW_PROJECTED_DISC(&spark->pos.vx, spark->header.shade, 0x20, 1);
 }
 
-/* func_801F8358 */
 MATCH void Scene_RunActorEvent(void) {
     FallingSpark* spark;
     u8            i;
@@ -467,7 +431,6 @@ MATCH void Scene_RunActorEvent(void) {
     D_801FDFC8 = 0;
 }
 
-/* func_801F8394 */
 MATCH static FallingSpark* Scene_SparkFindFree(void) {
     FallingSpark* spark;
     u8            i;
@@ -485,7 +448,6 @@ MATCH static FallingSpark* Scene_SparkFindFree(void) {
 #include "overlays/scenario/shared/Scene_InitSpark.h"
 
 /* Starts a spark row at a random point of a sphere around the actor, raised 512 units. */
-/* func_801F8478 */
 MATCH static void Scene_SparkStart(FallingSpark* spark) {
     u16 yaw;
     u16 pitch;
@@ -505,7 +467,6 @@ MATCH static void Scene_SparkStart(FallingSpark* spark) {
     spark->pos.vz        = SELF(Actor)->pos.z.fixed + radius * rcos(yaw) + TO_COORD(512);
 }
 
-/* func_801F85D8 */
 MATCH static u8 Scene_SparksRun(void) {
     u8            active;
     FallingSpark* spark;
@@ -529,7 +490,6 @@ MATCH static u8 Scene_SparksRun(void) {
     return active;
 }
 
-/* func_801F86BC */
 MATCH static void Scene_SparkStepGlow(FallingSpark* spark) {
     u8 next;
 
@@ -568,7 +528,6 @@ MATCH static void func_801F8764(FallingSpark* spark) {
     }
 }
 
-/* func_801F8804 */
 MATCH static void Scene_DrawScreenDarken(u8 shade) {
     TILE* tile;
 
@@ -632,7 +591,6 @@ MATCH static void func_801F90F4(Scena07BurstBuffer* buffer) {
 }
 
 /* Shifts the burst rings back one row, relights and reprojects the front ring, and draws the rings as a mesh that fades by row. */
-/* func_801F9330 */
 MATCH void Scene_DrawBurstRings(Scena07BurstBuffer* buffer) {
     s32      dir[3];
     s32      pos[3];
@@ -701,7 +659,6 @@ MATCH void Scene_DrawBurstRings(Scena07BurstBuffer* buffer) {
 }
 
 /* Draws the burst: 32 semi-transparent Gouraud quads between a ring of radius 32 at its position and the ring 0x700 units higher, shaded by its size. */
-/* func_801F97E0 */
 MATCH static void Scene_DrawBurstColumn(Scena07Burst* burst) {
     DVECTOR  low;
     DVECTOR  high;
@@ -787,7 +744,6 @@ MATCH static s32 func_801F9A80(SceneEffectRow* effect) {
 }
 
 /* Draw a ring of 16 translucent triangles around the effect, on the ground below it. */
-/* func_801F9BDC */
 MATCH static void Scene_DrawGroundRing(SceneEffectRow* effect) {
     DVECTOR  center;
     DVECTOR  edge;
@@ -828,7 +784,6 @@ MATCH static void Scene_DrawGroundRing(SceneEffectRow* effect) {
     } while (i < 16);
 }
 
-/* func_801F9DA8 */
 MATCH static void Scene_EffectRowsClear(void) {
     s32 index;
     s8* effect;
@@ -842,7 +797,6 @@ MATCH static void Scene_EffectRowsClear(void) {
     } while ((index & BYTE_MASK) < 0x40U);
 }
 
-/* func_801F9DD4 */
 MATCH static u8* Scene_EffectRowFindFree(void) {
     u8* effect;
     u8  i;
@@ -858,7 +812,6 @@ MATCH static u8* Scene_EffectRowFindFree(void) {
 }
 
 /* Starts a burst at a random distance and angle around the actor, on the ground. */
-/* func_801F9E10 */
 MATCH static void Scene_EffectRowStart(u8* effect) {
     s32  radius;
     u32  angle;
@@ -884,7 +837,6 @@ MATCH static void Scene_EffectRowStart(u8* effect) {
 }
 
 /* Advances the active effects: project, update and retire each. */
-/* func_801F9EFC */
 MATCH static u8 Scene_EffectRowsRun(void) {
     SceneEffectRow* effect;
     MATRIX          matrix;
@@ -913,7 +865,6 @@ MATCH static u8 Scene_EffectRowsRun(void) {
     return ran;
 }
 
-/* func_801FA01C */
 MATCH static void Scene_BuildSphereMesh(void) {
     SVECTOR* vertex;
     u16*     quad;
@@ -1050,7 +1001,6 @@ MATCH static void func_801FA38C(void) {
     }
 }
 
-/* func_801FA65C */
 #include "overlays/scenario/shared/Scene_RunFrame.h"
 
 MATCH void func_801FA698(void) {
@@ -1059,7 +1009,6 @@ MATCH void func_801FA698(void) {
 }
 
 /* Sets up the scena07 areas on entry: scroll, tiles and the scene script each area starts with. */
-/* func_801FA6B4 */
 MATCH void Scene_ModeEnterArea(void) {
     u8* bgm;
 
@@ -1130,16 +1079,13 @@ MATCH void Scene_ModeEnterArea(void) {
     D_80146872 = 2;
 }
 
-/* func_801FAA2C */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-/* func_801FAA68 */
 MATCH static void Scene_ModeIdle(void) {
 }
 
-/* func_801FAA70 */
 MATCH static void Scene_Mode1Run(void) {
     u8* step = &g_ScenarioState.step;
 
@@ -1178,7 +1124,6 @@ MATCH static void Scene_Mode1Run(void) {
     }
 }
 
-/* func_801FABD8 */
 MATCH static void Scene_Mode2Run(void) {
     u16 flags;
 

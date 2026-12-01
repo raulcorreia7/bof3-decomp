@@ -187,32 +187,20 @@ def rename_layout_row(ctx: Context, text: str, row: RowRef, new: str) -> str:
     return "\n".join(lines)
 
 
-def with_address_comment(path: Path, old: str, new: str, text: str) -> str:
-    """Keep the original address above a renamed definition or declaration."""
-    lines = text.split("\n")
+def with_address_comment(old: str, new: str, text: str) -> str:
+    """Keep the original address above a renamed header declaration."""
     out = []
-    function = re.compile(r"(MATCH|NON_MATCHING)\b[^=;]*\b" + re.escape(new) + r"\(")
     prototype = re.compile(r"[A-Za-z_][^=;{}]*\b" + re.escape(new) + r"\(.*\);")
     variable = re.compile(
         r"(extern\s)?[A-Za-z_][^=;{}()]*\b" + re.escape(new) + r"(\[[^;]*\])?;"
     )
-    for line in lines:
-        if path.suffix == ".h":
-            hit = variable if old.startswith("D_") else prototype
-            wanted = bool(hit.match(line)) and not line.startswith(
-                ("#", "return", "        ")
-            )
-        else:
-            wanted = bool(function.match(line))
+    for line in text.split("\n"):
+        hit = variable if old.startswith("D_") else prototype
+        wanted = bool(hit.match(line)) and not line.startswith(
+            ("#", "return", "        ")
+        )
         if wanted and not (out and out[-1].strip() == f"/* {old} */"):
-            if (
-                path.suffix == ".c"
-                and out
-                and out[-1].startswith("#ifdef NON_MATCHING")
-            ):
-                out.insert(len(out) - 1, f"/* {old} */")
-            else:
-                out.append(f"/* {old} */")
+            out.append(f"/* {old} */")
         out.append(line)
     return "\n".join(out)
 
@@ -495,8 +483,8 @@ def _rename_edits(
             if contents is None:
                 contents = path.read_text(encoding="utf-8")
             contents = pattern.sub(new, contents)
-            if address and name.startswith(("src/", "include/")):
-                contents = with_address_comment(path, old, new, contents)
+            if address and name.startswith("include/") and path.suffix == ".h":
+                contents = with_address_comment(old, new, contents)
             edits[path] = contents
     for row in rows:
         contents = edits.get(row.splat)

@@ -3,7 +3,6 @@
 
 /* area156's code in link order: one translation unit for the whole .text run. */
 
-/* func_801F2C04 */
 MATCH static void WorldMap_WaveCells(void) {
     u8* map_width;
     u8* map_height;

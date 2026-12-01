@@ -7,12 +7,10 @@ static void Area_MyriaRoomInitParticle(AreaShot* shot);
 static u8   Area_UpdateShots(void);
 static void Area_MyriaRoomDrawBurst(s32* pos, s16, s16, u16 angle, u8, u8);
 
-/* func_801F2C04 */
 MATCH static s32 Area_MyriaRoomParticlesRun(void) {
     SYS_DISPATCH_BYTE(D_801F4FAC, SELF(Actor)->header.mode);
 }
 
-/* func_801F2C48 */
 MATCH void Area_MyriaRoomParticlesStop(void) {
     if (SELF(Actor)->work[3] != 0) {
         Area_MyriaRoomClearParticles();
@@ -21,7 +19,6 @@ MATCH void Area_MyriaRoomParticlesStop(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801F2CA8 */
 MATCH static void Area_MyriaRoomParticlesEmit(void) {
     s32 result;
 
@@ -40,7 +37,6 @@ MATCH static void Area_MyriaRoomParticlesEmit(void) {
     }
 }
 
-/* func_801F2D68 */
 MATCH static void Area_MyriaRoomParticlesEmitOn(void) {
     s32 result;
 
@@ -59,7 +55,6 @@ MATCH static void Area_MyriaRoomParticlesEmitOn(void) {
     }
 }
 
-/* func_801F2E28 */
 MATCH static void Area_MyriaRoomShotsRun(void) {
     if (!(Area_UpdateShots() & BYTE_MASK)) {
         Actor_Clear();
@@ -69,7 +64,6 @@ MATCH static void Area_MyriaRoomShotsRun(void) {
 /* The area174 rows are 0x2C bytes apart; the byte this overlay clears is at
  * +0x03. The counter is 16-bit here, unlike the shared body's u8 member. */
 
-/* func_801F2E5C */
 MATCH static void Area_MyriaRoomClearParticles(void) {
     u8* p;
     u16 i;
@@ -86,7 +80,6 @@ MATCH static void Area_MyriaRoomClearParticles(void) {
 /* The first row of the area174 work window whose byte at +0x03 is clear, or
  * NULL. The counter is 16-bit here, unlike the shared body's u8 member. */
 
-/* func_801F2E88 */
 MATCH static u8* Area_MyriaRoomFindParticle(void) {
     u8* p;
     u16 i;
@@ -101,7 +94,6 @@ MATCH static u8* Area_MyriaRoomFindParticle(void) {
     return NULL;
 }
 
-/* func_801F2EC4 */
 MATCH static u8 Area_UpdateShots(void) {
     MATRIX    camera;
     AreaShot* shot;
@@ -137,7 +129,6 @@ MATCH static u8 Area_UpdateShots(void) {
 
 /* Draws a shot's ground ring: sixteen Gouraud wedges around the projected point, each
  * corner on the ellipse the two radii span, rotated by the given angle. */
-/* func_801F2FEC */
 MATCH static void Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u16 rotation, u8 center_shade, u8 rim_shade) {
     DVECTOR  screen;
     DVECTOR  size;
@@ -193,7 +184,6 @@ MATCH static void Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, 
     } while (i < 16);
 }
 
-/* func_801F3320 */
 MATCH static u16 Area_MyriaRoomScreenAngle(s32* from, s32* to) {
     DVECTOR start;
     DVECTOR end;
@@ -203,7 +193,6 @@ MATCH static u16 Area_MyriaRoomScreenAngle(s32* from, s32* to) {
     return ratan2(end.vy - start.vy, end.vx - start.vx);
 }
 
-/* func_801F3378 */
 MATCH static void Area_MyriaRoomInitParticle(AreaShot* shot) {
     shot->active     = 1;
     shot->unk_04     = 0;
@@ -219,14 +208,12 @@ MATCH static void Area_MyriaRoomInitParticle(AreaShot* shot) {
     shot->angle      = Area_MyriaRoomScreenAngle(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x);
 }
 
-/* func_801F344C */
 MATCH static void Area_MyriaRoomCellLiftRun(void) {
     SYS_DISPATCH_BYTE(D_801F4FAC + 0x10, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/func_801F2C48.h"
 
-/* func_801F3490 */
 MATCH static void Area_MyriaRoomCellLiftPlace(void) {
     Actor* work;
     Actor* cell;
@@ -249,8 +236,6 @@ MATCH static void Area_MyriaRoomCellLiftPlace(void) {
     AREA_ENTRY_CELL_AWAY_STEP(128, 1)
     Area_Update();
 }
-
-/* func_801F363C */
 
 #include "overlays/area/shared/Actor_AdvanceWhenPartyNear.h"
 

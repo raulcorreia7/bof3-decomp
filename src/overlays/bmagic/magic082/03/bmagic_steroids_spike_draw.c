@@ -2,7 +2,6 @@
 #include "magic082_03.h"
 
 /* Draw the magic082 shell as two fans of four flat triangles. */
-/* func_801F03E0 */
 MATCH void BMagic_SteroidsSpikeDraw(void) {
     POLY_G3* prim;
     u8*      base;

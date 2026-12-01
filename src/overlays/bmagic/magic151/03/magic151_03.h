@@ -32,29 +32,20 @@ extern s32         D_801EC364;
 extern s32         D_801EC368;
 extern s32         D_801EC36C;
 
-/* D_801EEC10 */
 extern StepHandlers5 g_BMagicAccessionSoloStepHandlers;
-/* D_801EEC24 */
 extern StepHandlers5 g_BMagicAccessionMergeStepHandlers;
 
-/* D_801EEC38 */
 extern StepHandlers6 g_BMagicAccessionSequenceStepHandlers;
 void                 func_800A68A4(void);
 void                 func_801DE190(u8 slot);
 void                 func_801DE1B0(u8 slot);
-/* func_801F14D0 */
 void                 BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
 
-/* D_801F24B8 */
 extern Callback g_BMagicAccessionDomeStepHandlers[];
 /* The azimuth and polar angle of each ray by ray index. */
-/* D_801F24D0 */
 extern u8       g_BMagicAccessionRayAngles[][2];
-/* D_801F24F0 */
 extern Callback g_BMagicAccessionRayStepHandlers[];
-/* D_801F24FC */
 extern Callback g_BMagicAccessionBandStepHandlers[];
-/* D_801F250C */
 extern Callback g_BMagicAccessionGlowStepHandlers[];
 
 void BMagic_AccessionCastStart(void);

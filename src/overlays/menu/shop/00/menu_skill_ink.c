@@ -4,14 +4,12 @@
 
 static void func_801E0F78(void);
 
-/* func_801DF978 */
 MATCH void Menu_RunSkillInk(void) {
     SYS_DISPATCH_BYTE(g_SkillInkStepHandlers, g_MenuStep.sub_step);
 }
 
 /* File-local declarations: D_801E6260 and func_801E0F78 are not shared with other targets yet, so they stay owned by this translation unit. */
 
-/* func_801DF9B4 */
 MATCH void Menu_SkillInkOpen(void) {
     u8* counter;
     u8  count;
@@ -23,7 +21,6 @@ MATCH void Menu_SkillInkOpen(void) {
     *counter   = count + 1;
 }
 
-/* func_801DF9EC */
 #ifdef NON_MATCHING
 NON_MATCHING void Menu_SkillInkChooseCommand(void) {
     s32  input;
@@ -129,12 +126,10 @@ NON_MATCHING void Menu_SkillInkChooseCommand(void) {
 INCLUDE_ASM(Menu_SkillInkChooseCommand);
 #endif
 
-/* func_801DFDB8 */
 MATCH void Menu_RunSkillInkSub2(void) {
     SYS_DISPATCH_BYTE(g_SkillInkSub2StepHandlers, g_MenuStep.state);
 }
 
-/* func_801DFDF4 */
 MATCH void Menu_SkillInkSub2Step0(void) {
     s8*  toggle;
     u16* pad;
@@ -208,7 +203,6 @@ MATCH void Menu_SkillInkSub2Step0(void) {
     }
 }
 
-/* func_801E0028 */
 MATCH void Menu_SkillInkSub2Step1(void) {
     volatile u8* p;
     u8           val;
@@ -216,7 +210,6 @@ MATCH void Menu_SkillInkSub2Step1(void) {
     SHOP_TICK_COUNTDOWN_AND_STEP();
 }
 
-/* func_801E006C */
 MATCH void Menu_SkillInkSub2Step2(void) {
     s32 input;
     /* FAKE: pin keeps the shared 0xFF constant in a0, so its load schedules before the other constants. */
@@ -279,7 +272,6 @@ MATCH void Menu_SkillInkSub2Step2(void) {
     }
 }
 
-/* func_801E032C */
 MATCH void Menu_SkillInkSub2Step3(void) {
     s32 input;
     s32 row;
@@ -355,7 +347,6 @@ MATCH void Menu_SkillInkSub2Step3(void) {
     }
 }
 
-/* func_801E05E0 */
 MATCH void Menu_SkillInkSub2Step4(void) {
     s32 pad;
     s32 cursor_y;
@@ -446,12 +437,10 @@ MATCH void Menu_SkillInkSub2Step4(void) {
     }
 }
 
-/* func_801E092C */
 MATCH void Menu_RunSkillInkSub3(void) {
     SYS_DISPATCH_BYTE(g_SkillInkSub3StepHandlers, g_MenuStep.state);
 }
 
-/* func_801E0968 */
 MATCH void Menu_SkillInkSub3Step0(void) {
     u8* delay_ptr;
     u8  count;
@@ -470,7 +459,6 @@ MATCH void Menu_SkillInkSub3Step0(void) {
     }
 }
 
-/* func_801E09F4 */
 MATCH void Menu_SkillInkSub3Step1(void) {
     s32 raw;
     s32 buttons;
@@ -529,7 +517,6 @@ MATCH void Menu_SkillInkSub3Step1(void) {
 }
 
 /* Moves the ability-stock cursor and swaps two stock entries on confirm. */
-/* func_801E0BAC */
 MATCH void Menu_SkillInkSub3Step2(void) {
     s32  pad;
     s32  cursor_y;
@@ -626,7 +613,6 @@ MATCH void Menu_SkillInkSub3Step2(void) {
     }
 }
 
-/* func_801E0F28 */
 MATCH void Menu_SkillInkWaitClose(void) {
     Menu_TickCountdown();
 }

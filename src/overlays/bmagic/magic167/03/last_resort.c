@@ -4,7 +4,6 @@
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
 /* Copies the selected battler's pose into the effect. */
-/* func_801EEC94 */
 MATCH static void BMagic_LastResortStart(void) {
     PartyMember* battler;
     PartyMember* target;
@@ -44,7 +43,5 @@ MATCH static void BMagic_LastResortStart(void) {
     } while (i < 8);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
-
-/* func_801EEE88 */
 
 #include "overlays/bmagic/shared/Effect_PreparePalette.h"

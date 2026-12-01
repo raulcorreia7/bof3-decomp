@@ -6,27 +6,21 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
-/* func_800C1810 */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
-/* func_800C1854 */
 MATCH static void Boss_InitEnemyAction(void) {
     Boss_StartEnemyScriptAction(D_800C1B34, Boss_EnemyScriptMode, D_800C1B40);
 }
 
-/* func_800C18B8 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 /* Boss_DoNothing_800C18F0 */
-/* func_800C18F0 */
 MATCH static void Boss_DoNothing_800C18F0(void) {
 }
 
-/* func_800C18F8 */
 MATCH static void Boss_DoNothing(void) {
 }
 
-/* func_800C1900 */
 MATCH static void Boss_DoNothing_800C1900(void) {
 }
 

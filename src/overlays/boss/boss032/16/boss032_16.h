@@ -9,9 +9,7 @@
 
 #define g_CurrentActor ((void*)g_CurrentActor)
 
-/* D_800C1C2C */
 extern u8  g_BossEnemyScript[];
-/* D_800C1C38 */
 extern u16 g_BossEnemyActions[];
 
 #endif

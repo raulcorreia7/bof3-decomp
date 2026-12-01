@@ -61,5 +61,4 @@
 
 /* The master panel step and sub-step the answer messages arm; the sisyou
  * image owns the bytes. */
-/* D_801D4286 */
 extern u8 g_MenuMasterSubStep;

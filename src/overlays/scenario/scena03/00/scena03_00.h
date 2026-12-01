@@ -40,7 +40,6 @@ ASSERT_SIZE(Scena03Quad, 0x54);
 extern s8       D_80144EA0;
 extern u8       D_801468E4[];
 extern s16      D_801492DA;
-/* D_801FCF24 */
 extern u8       D_801FCF30[];
 extern s16      D_801FCF40;
 extern s16      D_801FCF42;
@@ -50,8 +49,6 @@ extern Callback D_801FCF88[];
 extern Callback D_801FCF94[];
 extern Callback D_801FCFA0[];
 extern Callback D_801FCFAC[];
-
-/* D_801FD00C */
 
 /* Sets one scene flag bit, then runs Scene_BeginStep6WhenFourFlagsSet. */
 static inline void Scene_SetFlagThenContinue(void* flags, u8 bit) {
@@ -68,7 +65,6 @@ extern u16      D_8014600E;
 extern s8       D_801FD004[4];
 extern s8       D_801FD008[2];
 extern u8       D_801FD030;
-/* D_801FD038 */
 extern Callback g_SceneScenario3TestCellTriggerHandlers[];
 
 /* The camera nudges of 270.c: step the scroll words by the table entry picked with the low bits of the facing counter. They differ only in table and mask. */
@@ -83,7 +79,6 @@ extern Callback g_SceneScenario3TestCellTriggerHandlers[];
         D_8014600E += (table)[dir] * 16;                      \
     } while (0)
 
-/* func_801F7FFC */
 void Scene_ArmBuildQuad(Scena03Quad* quad);
 
 void Scene_ModeEnterArea(void);

@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC04 */
 extern StepHandlers5 g_BMagicWardOfLightStepHandlers;
 
 extern Callback     D_801EFC8C[];
@@ -14,7 +13,6 @@ extern u16          D_801EFC9C[];
 extern BattleEffect D_801EFCA4[];
 #define BMAGIC_EFFECT_SLOTS D_801EFCA4
 #define BMAGIC_EFFECT_COUNT 64
-/* func_800AED5C */
 u8 Battle_CanTarget(s32 selector, u32 battler_index);
 
 void BMagic_WardOfLightBrighten(void);

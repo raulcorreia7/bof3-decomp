@@ -74,7 +74,6 @@ MATCH void func_801F4238(void) {
     GFX_AddPrim(4, sizeof(POLY_FT4));
 }
 
-/* func_801F45BC */
 MATCH static void Area_RunStepGauge(void) {
     u8* work = SELF(u8);
 
@@ -84,7 +83,6 @@ MATCH static void Area_RunStepGauge(void) {
 
 #include "overlays/area/shared/Area_WalkByPad.h"
 
-/* func_801F4608 */
 MATCH static void Area_TidalCavesWalkLeaderByPad(s32 input) {
     AREA_WALK_BY_PAD(Area_TryFreeFacingStep, Area_TestViewInput, Area_InteractStep);
 }
@@ -92,7 +90,6 @@ MATCH static void Area_TidalCavesWalkLeaderByPad(s32 input) {
 #include "overlays/area/shared/Actor_FacingToward.h"
 
 /* The probe loop matches area121 func_801F5028 but keeps a separate body: the functions have different names, addresses and parameter forms. */
-/* func_801F4AE4 */
 MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
     s32 tries;
 
@@ -115,12 +112,10 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
 
 #include "overlays/area/shared/Area_SteelBeachInteractStep.h"
 
-/* func_801F4BB0 */
 #include "overlays/area/shared/Area_InteractStep.h"
 
 #include "overlays/area/shared/Area_SteelBeachProbeStep.h"
 
-/* func_801F4D24 */
 #include "overlays/area/shared/Area_TryFreeFacingStep.h"
 
 MATCH static void func_801F4DE0(void) {
@@ -138,14 +133,12 @@ MATCH static void func_801F4DE0(void) {
 
 #include "overlays/area/shared/Area_WalkStep.h"
 
-/* func_801F4E3C */
 MATCH static void Area_TidalCavesWalkLeaderStep(void) {
     AREA_WALK_STEP(Area_TidalCavesWalkLeaderByPad);
 }
 
 #include "overlays/area/shared/Game_RequestMenuOnInput.h"
 
-/* func_801F50A8 */
 MATCH static bool Area_TestViewInput(void) {
     if ((g_Game.flags & 0x2000) != 0) {
         return 0;
@@ -166,7 +159,6 @@ MATCH static bool Area_TestViewInput(void) {
 
 #include "overlays/area/shared/Area_UpdateRunGauge.h"
 
-/* func_801F53D4 */
 MATCH static void Area_RunMode_801F53D4(void) {
     SYS_DISPATCH_BYTE(D_801F6B18, SELF(Actor)->header.mode);
 }
@@ -177,7 +169,6 @@ MATCH static void Area_RunMode_801F53D4(void) {
 
 #include "overlays/area/shared/Area_UpdateTorchGauge.h"
 
-/* func_801F564C */
 #include "overlays/area/shared/Area_TorchGaugeUpdate.h"
 
 #include "overlays/area/shared/Area_FollowLeaderDraw.h"
@@ -209,7 +200,6 @@ MATCH static void func_801F5B24(void) {
 
 #include "overlays/area/shared/Area_DrawRisingGroundQuad.h"
 
-/* func_801F5BB0 */
 MATCH void Area_DrawRisingGroundQuad(s32 actor) {
     AREA_DRAW_RISING_GROUND_QUAD();
 }
@@ -358,7 +348,6 @@ loop:
     }
 }
 
-/* func_801F656C */
 MATCH void Area_BuildMinimap(void) {
     u8*  cursor;
     u16* header;

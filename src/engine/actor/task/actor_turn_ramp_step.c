@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801A3D1C */
 /* Adds one frame of the current party actor's turn ramp to its angles. */
 MATCH void Actor_TurnRampStep(void* unused) {
     Actor* work;

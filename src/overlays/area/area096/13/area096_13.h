@@ -7,7 +7,6 @@
 #include "overlays/area/worlds/world02.h"
 
 /* The cell each of the payload's fifteen quads is drawn at. */
-/* D_801F3624 */
 extern AreaQuadCell g_AreaFloorTileCells[];
 
 /* The payload's fifteen quad cells, three bytes each. */

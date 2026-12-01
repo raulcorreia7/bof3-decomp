@@ -4,7 +4,6 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
 
-/* func_801CF534 */
 MATCH void PlChar_ClearFieldMode(void) {
     g_Game.current->u.field.mode.value = 0;
 }
@@ -17,10 +16,8 @@ MATCH void func_801CF554(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
-/* func_801CF564 */
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
-/* func_801CF5A8 */
 #include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
 Callback g_PlCharTeepoRouteModeHandlers[3] = {PlChar_StartTurnTeepo, PlChar_RunStepScriptTeepo, func_801B2D54};

@@ -1,7 +1,6 @@
 /* The facing script start and the option flags of an actor. */
 #include "engine/game/00/game_00.h"
 
-/* func_801A4914 */
 /* Selects the animation script for the current actor's facing, mirrored by its option flags when route-locked. */
 MATCH void Actor_StartFacingScript(void) {
     Actor* work;
@@ -18,7 +17,6 @@ MATCH void Actor_StartFacingScript(void) {
     Script_DispatchSelector(work->direction);
 }
 
-/* func_801A4990 */
 MATCH void Actor_SetOptionFlags(u8* script) {
     u8 mode;
 

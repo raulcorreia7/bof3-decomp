@@ -6,12 +6,10 @@ static void Area_GaistAddSpark(void);
 static u8   Area_GaistRunSparks(void);
 static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 offset);
 
-/* func_801F2C18 */
 MATCH static void Area_GaistSparksRun(void) {
     SYS_DISPATCH_BYTE(D_801F43B8 + 0x8, SELF(Actor)->header.mode);
 }
 
-/* func_801F2C5C */
 MATCH static void Area_GaistSparksStart(void) {
     Actor* actor;
 
@@ -23,7 +21,6 @@ MATCH static void Area_GaistSparksStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
 }
 
-/* func_801F2CB4 */
 MATCH static void Area_GaistSparksGather(void) {
     s16 timer;
 
@@ -41,7 +38,6 @@ MATCH static void Area_GaistSparksGather(void) {
     }
 }
 
-/* func_801F2D40 */
 MATCH static void Area_GaistSparksWait(void) {
     Area_GaistRunSparks();
     if (g_ScriptVars[0] == 0x11) {
@@ -58,13 +54,11 @@ MATCH void func_801F2DB0(void) {
     }
 }
 
-/* func_801F2DE4 */
 MATCH static void Area_GaistTilesRun(void) {
     SYS_DISPATCH_BYTE(D_801F43B8 + 0x18, SELF(Actor)->header.mode);
 }
 
 /* Spawns a copy of the g_Actors[2] row in a free actor slot and advances the current task's mode. */
-/* func_801F2E28 */
 MATCH static void Area_GaistTilesCapture(void) {
     SpawnedActor* slot;
     Actor*        previous;
@@ -104,7 +98,6 @@ MATCH static void func_801F2F84(void) {
     }
 }
 
-/* func_801F3010 */
 MATCH static void Area_GaistTilesScatter(void) {
     s32             point[3];
     DVECTOR         screen;
@@ -162,7 +155,6 @@ MATCH static void func_801F3224(void) {
 }
 
 /* Steps the rising tiles: pulse the colour, grow the height, then drop the tile past its limit. */
-/* func_801F3298 */
 MATCH static void Area_GaistTilesFall(void) {
     AreaRiseTile* tile;
     TILE_1*       prim;
@@ -214,7 +206,6 @@ MATCH static void Area_GaistTilesFall(void) {
     }
 }
 
-/* func_801F3468 */
 MATCH static void Area_GaistDrawSpark(AreaEffect* effect) {
     SVECTOR screen[7];
     TILE_1* dot;
@@ -247,7 +238,6 @@ MATCH static void Area_GaistDrawSpark(AreaEffect* effect) {
     Area_CellAddPrim(effect->x, effect->z, 0, 0x10);
 }
 
-/* func_801F35B8 */
 MATCH static void Area_GaistInitSparks(void) {
     u8* p;
     u16 i;
@@ -262,7 +252,6 @@ MATCH static void Area_GaistInitSparks(void) {
     }
 }
 
-/* func_801F3630 */
 MATCH static void Area_GaistAddSpark(void) {
     u8* p;
     u16 i;
@@ -280,7 +269,6 @@ MATCH static void Area_GaistAddSpark(void) {
     }
 }
 
-/* func_801F36B0 */
 MATCH static u8 Area_GaistRunSparks(void) {
     AreaEffect* effect;
     u8          scratch[32];
@@ -348,12 +336,10 @@ MATCH static u8 Area_GaistRunSparks(void) {
     return handled;
 }
 
-/* func_801F3A38 */
 MATCH static void Area_GaistPulseRun(void) {
     SYS_DISPATCH_BYTE(D_801F43B8 + 0x30, SELF(Actor)->header.step);
 }
 
-/* func_801F3A7C */
 MATCH static void Area_GaistPulsePlace(void) {
     s16 index;
 
@@ -367,7 +353,6 @@ MATCH static void Area_GaistPulsePlace(void) {
     Area_GaistDrawPulse(0x80, 0x40, 1, 0);
 }
 
-/* func_801F3B28 */
 MATCH static void Area_GaistPulseWaitBattle(void) {
     if (g_GameEntryStateWord == 0x50005) {
         SELF(Actor)->header.step += 1;
@@ -421,7 +406,6 @@ MATCH static void func_801F3D94(void) {
     Area_GaistDrawPulse(0xE0, 0x70, 2, 0);
 }
 
-/* func_801F3DF0 */
 MATCH static void Area_GaistPulseStep(void) {
     Actor* t;
     FAKE_PIN_REG(u32, timer, "v1");
@@ -472,7 +456,6 @@ MATCH static void func_801F3E7C(void) {
  * one projects the four scratchpad corners and queues a textured tile. The task's
  * phase byte advances by phase_step and wraps at twelve; halved, it picks the two
  * tiles of the pair, the second one two rows on and wrapping at six. */
-/* func_801F3F5C */
 MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 offset) {
     POLY_FT4* prim;
     long      depth;
@@ -517,7 +500,6 @@ MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 of
     }
 }
 
-/* func_801F42F0 */
 MATCH static void Area_AnswerPickScript(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
@@ -527,7 +509,6 @@ MATCH static void Area_AnswerPickScript(void) {
     }
 }
 
-/* func_801F4320 */
 MATCH static void Area_AnswerPickScript_801F4320(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
@@ -537,7 +518,6 @@ MATCH static void Area_AnswerPickScript_801F4320(void) {
     }
 }
 
-/* func_801F4350 */
 MATCH static void Area_AnswerTakeYourTime(void) {
     u16* count;
 

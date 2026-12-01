@@ -7,10 +7,6 @@
 #define SCENA16_PALETTE_SRC MEM_PTR(const volatile u16, 0x80033800u)
 #define SCENA16_VRAM_BASE   (0x80010000u)
 
-/* D_801448FC */
-/* D_801448FF */
-/* D_80144900 */
-/* D_80144904 */
 extern volatile u16 SCENA16_D_80010004;
 extern volatile u16 SCENA16_D_80010006;
 extern volatile u16 SCENA16_D_80010008;

@@ -13,7 +13,6 @@ extern Callback D_801F3554[];
 /* The tile ring's two phase signs, read by their own address after the payload's first records. */
 extern s8       D_801F355C[];
 /* The state handler tables the dispatchers index. */
-/* D_801F3B7C */
 extern Callback g_AreaSubStepHandlers[];
 
 void Effect_ClearTimerNextStep(void);

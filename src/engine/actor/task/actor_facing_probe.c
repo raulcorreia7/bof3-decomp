@@ -1,12 +1,10 @@
 /* The facing probe and the actors that read the facing step offsets. */
 #include "engine/game/00/game_00.h"
 
-/* func_8019EAF4 */
 MATCH void Actor_FacingCheckRun(void) {
     g_ActorFacingCheckModeHandlers[SELF(Actor)->header.mode]();
 }
 
-/* func_8019EB38 */
 MATCH void Actor_FacingCheckStart(void) {
     Actor* work;
     Actor* flags;
@@ -28,7 +26,6 @@ MATCH void Actor_FacingCheckStart(void) {
     state->header.mode     = (u8)(state->header.mode + 1);
 }
 
-/* func_8019EC20 */
 MATCH void Actor_FacingCheckMove(void) {
     Actor* work;
 
@@ -51,7 +48,6 @@ MATCH void Actor_FacingCheckMove(void) {
     Actor_Clear();
 }
 
-/* func_8019ED40 */
 MATCH void Actor_FacingCheckHitRun(void) {
     if (g_SysThreads[0].tail.game_entry.request != GAME_REQUEST_IDLE) {
         if (SELF(Actor)->param.value == 0u) {
@@ -70,7 +66,6 @@ MATCH void Actor_FacingCheckHitRun(void) {
     Area_SetDrawMode();
 }
 
-/* func_8019EE10 */
 MATCH void Actor_CopyLeaderSprite(void) {
     Actor* work;
     Actor* next;
@@ -92,7 +87,6 @@ MATCH void Actor_CopyLeaderSprite(void) {
     SELF(Actor)->scale_flag       = 0;
 }
 
-/* func_8019EEE4 */
 MATCH u8 Actor_FacingCheckHit(void) {
     s16 distance;
     s8  slot;

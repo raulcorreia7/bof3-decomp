@@ -1,7 +1,6 @@
 /* The turn cursor, the stat and rate scaling and the pending state of the battle slots. */
 #include "battle_03.h"
 
-/* func_801DDFEC */
 MATCH void Battle_GetTurnCursor(u32 battler_index) {
     u32 index;
     u32 battler;
@@ -37,7 +36,6 @@ MATCH void Battle_GetTurnCursor(u32 battler_index) {
     }
 }
 
-/* func_801DE0AC */
 MATCH s16 Battle_ScaleStat(s32 stat, s32 percent) {
     s32 scaled;
 
@@ -49,7 +47,6 @@ MATCH s16 Battle_ScaleStat(s32 stat, s32 percent) {
     return scaled;
 }
 
-/* func_801DE0F8 */
 MATCH static s16 Battle_ScaleByPercent(s32 base, s32 percent) {
     s32 scaled;
 
@@ -61,7 +58,6 @@ MATCH static s16 Battle_ScaleByPercent(s32 base, s32 percent) {
     return scaled;
 }
 
-/* func_801DE144 */
 MATCH s16 Battle_ScaleRate(s32 base, s32 percent) {
     s32 scaled;
 
@@ -88,7 +84,6 @@ MATCH void Battle_ClearSlotPending(u32 slot) {
 /* Arms a queued action for every live battler: copies the battler's work
  * record into the next free queued slot and seeds the slot's handler-index bytes.
  */
-/* func_801DE1D4 */
 MATCH void Battle_StartBattlerGhosts(void) {
     u8  index;
     u32 slot;

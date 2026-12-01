@@ -3,28 +3,23 @@
 
 #include "shared/Actor_ClearVelocity.h"
 
-/* func_801C57B4 */
 MATCH void Actor_Move(void) {
     SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
     SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
     COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vel.z;
 }
 
-/* func_801C57F4 */
 MATCH void Actor_RunScrollMode(void) {
     SYS_DISPATCH_BYTE(g_AreaScrollModeHandlers, g_AreaScrollMode);
 }
 
-/* func_801C5830 */
 MATCH void Actor_ScrollModeIdle(void) {
 }
 
-/* func_801C5838 */
 MATCH void Actor_RunScrollStep(void) {
     SYS_DISPATCH_BYTE(g_AreaScrollStepHandlers, g_AreaScrollStep);
 }
 
-/* func_801C5874 */
 MATCH void Actor_ScrollScriptStep(void) {
     u8*           base;
     s32*          px;
@@ -105,7 +100,6 @@ tail:
     g_AreaScrollStep = 0;
 }
 
-/* func_801C5BB8 */
 MATCH void Actor_ScrollStepPan(void) {
     u8*  flags;
     s32* pos_z;
@@ -126,7 +120,6 @@ MATCH void Actor_ScrollStepPan(void) {
     }
 }
 
-/* func_801C5C7C */
 MATCH void Actor_ScrollStepWaitMessage(void) {
     u8* flags;
 
@@ -137,7 +130,6 @@ MATCH void Actor_ScrollStepWaitMessage(void) {
     }
 }
 
-/* func_801C5CB4 */
 MATCH void Actor_ScrollStepRamp(void) {
     u8* addr;
     u8  val;
@@ -159,7 +151,6 @@ MATCH void Actor_ScrollStepRamp(void) {
     }
 }
 
-/* func_801C5D68 */
 MATCH void Actor_ScrollStepCount(void) {
     s16 height;
     u8* counter;

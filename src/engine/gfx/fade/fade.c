@@ -2,67 +2,56 @@
 #include "engine/slus/slus.h"
 
 /* Arms the full-screen tint fade with delta 0x800, semi-transparency 1 and order 0 through GFX_FadeRunBlack. */
-/* func_8014EDF0 */
 MATCH void GFX_FadeToBlack(void) {
     GFX_FadeRunBlack(0x800, 1, 0);
 }
 
 /* Calls GFX_FadeRunBlack with delta -0x800, semi-transparency 1 and order 0. */
-/* func_8014EE18 */
 MATCH void GFX_FadeFromBlack(void) {
     GFX_FadeRunBlack(-0x800, 1, 0);
 }
 
 /* Calls GFX_FadeRunBlack with delta 0x2000, semi-transparency 1 and order 0. */
-/* func_8014EE40 */
 MATCH void GFX_FadeToBlackFast(void) {
     GFX_FadeRunBlack(0x2000, 1, 0);
 }
 
 /* Calls GFX_FadeRunBlack with delta -0x2000, semi-transparency 1 and order 0. */
-/* func_8014EE68 */
 MATCH void GFX_FadeFromBlackFast(void) {
     GFX_FadeRunBlack(-0x2000, 1, 0);
 }
 
 /* Calls GFX_FadeRunBlack with delta 0x400, semi-transparency 1 and order 0. */
-/* func_8014EE90 */
 MATCH void GFX_FadeToBlackSlow(void) {
     GFX_FadeRunBlack(0x400, 1, 0);
 }
 
 /* Calls GFX_FadeRunBlack with delta -0x400, semi-transparency 1 and order 0. */
-/* func_8014EEB8 */
 MATCH void GFX_FadeFromBlackSlow(void) {
     GFX_FadeRunBlack(-0x400, 1, 0);
 }
 
 /* Calls GFX_FadeRunBlack with delta 0x800, semi-transparency 1 and order 2. */
-/* func_8014EEE0 */
 MATCH void GFX_FadeToBlackFront(void) {
     GFX_FadeRunBlack(0x800, 1, 2);
 }
 
 /* Calls GFX_FadeRunBlack with delta -0x800, semi-transparency 1 and order 2. */
-/* func_8014EF08 */
 MATCH void GFX_FadeFromBlackFront(void) {
     GFX_FadeRunBlack(-0x800, 1, 2);
 }
 
 /* Calls GFX_FadeRunWhite with delta 0x800, semi-transparency 1 and order 0. */
-/* func_8014EF30 */
 MATCH void GFX_FadeToWhite(void) {
     GFX_FadeRunWhite(0x800, 1, 0);
 }
 
 /* Calls GFX_FadeRunWhite with delta -0x800, semi-transparency 1 and order 0. */
-/* func_8014EF58 */
 MATCH void GFX_FadeFromWhite(void) {
     GFX_FadeRunWhite(-0x800, 1, 0);
 }
 
 /* Advances both coordinate words of the shared target and counts its distance cell down while the step reports incomplete; then releases the thread. */
-/* func_8014EF80 */
 MATCH void GFX_ZoomToBlackSlow(void) {
     s32  flag;
     u16* angle;
@@ -101,7 +90,6 @@ loop:
 }
 
 /* Initializes two coordinates and fades them toward an endpoint while waiting for the scheduler. */
-/* func_8014F024 */
 MATCH void GFX_ZoomFromBlackSlow(void) {
     u16  level;
     s32  iterations;
@@ -159,7 +147,6 @@ MATCH void GFX_ZoomFromBlackSlow(void) {
 }
 
 /* Arms the fade timer and mode byte, then calls GFX_FadeRunBlack with delta -0x800, semi-transparency 1 and order 0. */
-/* func_8014F16C */
 MATCH void GFX_StartBlackFade(void) {
     g_AreaCameraOffsetZ      = 0x5DC;
     g_AreaCameraRefreshCount = 2;
@@ -167,31 +154,26 @@ MATCH void GFX_StartBlackFade(void) {
 }
 
 /* Calls GFX_FadeRunBlack with delta 0x200, semi-transparency 1 and order 0. */
-/* func_8014F1AC */
 MATCH void GFX_FadeToBlackSlower(void) {
     GFX_FadeRunBlack(0x200, 1, 0);
 }
 
 /* Calls GFX_FadeRunBlack with delta -0x200, semi-transparency 1 and order 0. */
-/* func_8014F1D4 */
 MATCH void GFX_FadeFromBlackSlower(void) {
     GFX_FadeRunBlack(-0x200, 1, 0);
 }
 
 /* Calls GFX_FadeRunWhite with delta 0x200, semi-transparency 1 and order 0. */
-/* func_8014F1FC */
 MATCH void GFX_FadeToWhiteSlower(void) {
     GFX_FadeRunWhite(0x200, 1, 0);
 }
 
 /* Calls GFX_FadeRunWhite with delta -0x200, semi-transparency 1 and order 0. */
-/* func_8014F224 */
 MATCH void GFX_FadeFromWhiteSlower(void) {
     GFX_FadeRunWhite(-0x200, 1, 0);
 }
 
 /* Spins GFX_FadeUpdateScreen until it reports a nonzero masked status. */
-/* func_8014F24C */
 MATCH void GFX_ZoomToBlackSlower(void) {
     s32  refresh_count;
     u16* angle;
@@ -287,13 +269,11 @@ MATCH void func_8014F2F0(void) {
 }
 
 /* Calls GFX_FadeRunBlack with delta 0x100, semi-transparency 1 and order 0. */
-/* func_8014F438 */
 MATCH void GFX_FadeToBlackSlowest(void) {
     GFX_FadeRunBlack(0x100, 1, 0);
 }
 
 /* Spins the shared tint step on the g_AreaCameraAngle.vz rotation cell until the step reports completion, then clears the six tint bytes and releases the thread. */
-/* func_8014F460 */
 MATCH void GFX_SpinToBlack(void) {
     s32  flag;
     u16* angle;

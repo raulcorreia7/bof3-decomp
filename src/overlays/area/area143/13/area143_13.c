@@ -9,10 +9,8 @@ static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag);
 static void Area_DrawLightPillar(s32* pos);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
-/* func_801F2C48 */
 MATCH void Area_SparksStart(void) {
     Actor* work;
 
@@ -26,7 +24,6 @@ MATCH void Area_SparksStart(void) {
     work->header.mode++;
 }
 
-/* func_801F2CB4 */
 MATCH void Area_SparksPour(void) {
     if (g_ScriptVars[0] == 0xC) {
         SELF(Actor)->header.mode++;
@@ -35,14 +32,12 @@ MATCH void Area_SparksPour(void) {
     Area_SparksStep();
 }
 
-/* func_801F2D08 */
 MATCH void Area_SparksEnd(void) {
     if (!(Area_SparksStep() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-/* func_801F2D3C */
 MATCH static void Area_SparksInit(void) {
     s32 index;
     u8* row;
@@ -63,7 +58,6 @@ MATCH static void Area_SparksInit(void) {
 
 #include "shared/Area_FindFreeSpriteRow.h"
 
-/* func_801F2DB8 */
 MATCH static void Area_SparkDraw(SpriteSpark* spark) {
     TILE_1* tile1;
     TILE*   tile;
@@ -109,7 +103,6 @@ MATCH static void Area_SparkDraw(SpriteSpark* spark) {
     }
 }
 
-/* func_801F2EF0 */
 MATCH static s32 Area_SparksStep(void) {
     SpriteSpark* spark;
     MATRIX       camera;
@@ -147,13 +140,10 @@ MATCH static s32 Area_SparksStep(void) {
 
 #include "shared/Area_SeedSparkEmitters.h"
 
-/* func_801F2FE0 */
 MATCH static void Area_SparkEmittersSeed(void){AREA_SEED_SPARK_EMITTERS(D_801F42E8)}
-/* func_801F30A0 */
 #include "shared/Area_StepSparkEmitters.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F31EC */
 #include "overlays/area/shared/Area_RunStep.h"
 
 MATCH void func_801F3230(void) {
@@ -300,7 +290,6 @@ MATCH void func_801F3304(void) {
 
 /* Draws the light beam's ring band: thirty-two textured quads between the rim at radius height and
  * the rim at radius y. */
-/* func_801F3584 */
 MATCH static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag) {
     POLY_FT4* prim;
     s32       i;
@@ -352,7 +341,6 @@ MATCH static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag) {
     }
 }
 
-/* func_801F3988 */
 MATCH static void Area_AnswerMasterTeachReady(void) {
     s32 message;
 
@@ -378,17 +366,14 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
-/* func_801F3A44 */
 MATCH static void Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA143_MASTER_FAREWELL);
 }
 
-/* func_801F3A88 */
 MATCH static void Area_AnswerMasterFarewell_801F3A88(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA143_MASTER_FAREWELL);
 }
 
-/* func_801F3ACC */
 MATCH static void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0x4A, 0x49);
 }
@@ -419,12 +404,10 @@ MATCH static void func_801F3AF4(void) {
 
 #include "overlays/area/shared/UI_MessageClear.h"
 
-/* func_801F3C10 */
 #include "overlays/area/shared/Area_EnterRelayPointPortal.h"
 
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 
-/* func_801F3C74 */
 #include "overlays/area/shared/UI_MessageShowPartySlot0.h"
 
 #include "overlays/area/shared/Area_SkipScriptIfAdultRyu.h"
@@ -493,7 +476,6 @@ MATCH void func_801F3E60(s32 shift) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F3F04 */
 MATCH static void Area_RunMode_801F3F04(void) {
     SYS_DISPATCH_BYTE(D_801F5308, SELF(Actor)->header.mode);
 }

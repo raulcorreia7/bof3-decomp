@@ -4,12 +4,10 @@
 
 /* Mode table for the shop's current menu state, indexed by the shared shop-state byte g_MenuStep.sub_step. */
 
-/* func_801D39BC */
 MATCH void Menu_RunInn(void) {
     SYS_DISPATCH_BYTE(g_InnStepHandlers, g_MenuStep.sub_step);
 }
 
-/* func_801D39F8 */
 MATCH void Menu_InnOpen(void) {
     u8 count;
     u8 selection;
@@ -33,12 +31,10 @@ MATCH void Menu_InnOpen(void) {
 
 /* Step table dispatched by the shop state counter. */
 
-/* func_801D3AA8 */
 MATCH void Menu_RunInnMenu(void) {
     SYS_DISPATCH_BYTE(g_InnMenuStepHandlers, g_MenuStep.state);
 }
 
-/* func_801D3AE4 */
 MATCH void Menu_InnMenuHeaderIn(void) {
     u8* counter;
     u8  cursor;
@@ -61,7 +57,6 @@ MATCH void Menu_InnMenuHeaderIn(void) {
     }
 }
 
-/* func_801D3B98 */
 MATCH void Menu_InnMenuAskStay(void) {
     u8 count;
 
@@ -80,7 +75,6 @@ MATCH void Menu_InnMenuAskStay(void) {
     }
 }
 
-/* func_801D3C9C */
 MATCH void Menu_InnMenuChoiceIn(void) {
     u8* counter;
     u8  count;
@@ -100,7 +94,6 @@ MATCH void Menu_InnMenuChoiceIn(void) {
     }
 }
 
-/* func_801D3D84 */
 MATCH void Menu_InnMenuChooseStay(void) {
     u8   mode;
     u8   prev;
@@ -160,7 +153,6 @@ MATCH void Menu_InnMenuChooseStay(void) {
     D_80148652 += 2;
 }
 
-/* func_801D3FD4 */
 MATCH void Menu_InnMenuNoMoney(void) {
     Menu_InnDrawChoiceWindow(0x6E, 0x4C);
     MENU_DRAW_HEADER();
@@ -173,7 +165,6 @@ MATCH void Menu_InnMenuNoMoney(void) {
     }
 }
 
-/* func_801D408C */
 MATCH void Menu_InnMenuChoiceOut(void) {
     u8* counter;
     u8* state;
@@ -210,14 +201,12 @@ MATCH void Menu_InnMenuChoiceOut(void) {
 
 /* Step table dispatched by the shop state counter. */
 
-/* func_801D41B0 */
 MATCH void Menu_RunInnRest(void) {
     SYS_DISPATCH_BYTE(g_InnRestStepHandlers, g_MenuStep.state);
 }
 
 /* File-local declarations: shared fill-style byte, shop selection byte, the 4-entry result table and helpers owned by this target or the executable overlay. */
 
-/* func_801D41EC */
 MATCH void Menu_InnRestFadeOut(void) {
     s16 i;
     s16 index;
@@ -244,7 +233,6 @@ MATCH void Menu_InnRestFadeOut(void) {
     }
 }
 
-/* func_801D430C */
 MATCH void Menu_InnRestWaitFade(void) {
     u8* counter;
 
@@ -258,7 +246,6 @@ MATCH void Menu_InnRestWaitFade(void) {
     }
 }
 
-/* func_801D43A4 */
 MATCH void Menu_InnRestPlayJingle(void) {
     u8 count;
 
@@ -269,12 +256,10 @@ MATCH void Menu_InnRestPlayJingle(void) {
     D_80148652 = count + 1;
 }
 
-/* func_801D43F0 */
 MATCH void Menu_InnRestWaitJingle(void) {
     ETC_ADVANCE_CUE_AFTER_COUNTDOWN(D_80148652);
 }
 
-/* func_801D446C */
 MATCH void Menu_InnRestAskSave(void) {
     s16 i;
 
@@ -296,7 +281,6 @@ MATCH void Menu_InnRestAskSave(void) {
     }
 }
 
-/* func_801D456C */
 MATCH void Menu_InnRestWaitSaveAnswer(void) {
     s32 confirm;
 
@@ -312,7 +296,6 @@ MATCH void Menu_InnRestWaitSaveAnswer(void) {
     }
 }
 
-/* func_801D4614 */
 MATCH void Menu_InnRestEnd(void) {
     u8 count;
 
@@ -336,7 +319,6 @@ MATCH void SAVE_DispatchState(void) {
     SYS_DISPATCH_BYTE(g_SaveStepHandlers, g_MenuStep.state);
 }
 
-/* func_801D46E0 */
 MATCH void Menu_SaveBegin(void) {
     u8* counter;
     u8  count;
@@ -347,7 +329,6 @@ MATCH void Menu_SaveBegin(void) {
     *counter = count + 1;
 }
 
-/* func_801D472C */
 MATCH void Menu_SaveWaitCardCheck(void) {
     u8* state;
     u8  count;
@@ -364,7 +345,6 @@ MATCH void Menu_SaveWaitCardCheck(void) {
     D_801E6094 = count + 1;
 }
 
-/* func_801D47AC */
 MATCH void Menu_SaveCheckCards(void) {
     s32 first_status;
     s32 second_status;
@@ -406,7 +386,6 @@ MATCH void Menu_SaveCheckCards(void) {
     D_80148652 = count + 1;
 }
 
-/* func_801D4970 */
 MATCH void Menu_SavePortTabsIn(void) {
     u8* counter;
     u8  count;
@@ -426,7 +405,6 @@ MATCH void Menu_SavePortTabsIn(void) {
     }
 }
 
-/* func_801D4A3C */
 MATCH void Menu_SaveChoosePort(void) {
     u32  prev;
     u8   prev_byte;
@@ -466,7 +444,6 @@ MATCH void Menu_SaveChoosePort(void) {
     }
 }
 
-/* func_801D4BBC */
 MATCH void Menu_SaveScanPort(void) {
     u8* mode;
     u8  count;
@@ -494,7 +471,6 @@ MATCH void Menu_SaveScanPort(void) {
     g_MenuStep.state = 0xC;
 }
 
-/* func_801D4CF0 */
 MATCH void Menu_SavePortTabsOut(void) {
     u8* counter;
     u8  count;
@@ -513,7 +489,6 @@ MATCH void Menu_SavePortTabsOut(void) {
     }
 }
 
-/* func_801D4DB4 */
 MATCH void Menu_SaveSlotsIn(void) {
     u8* counter;
     u8  count;
@@ -535,7 +510,6 @@ MATCH void Menu_SaveSlotsIn(void) {
 
 /* File-local declarations: shared fill-style byte, shop panel/selection bytes, the panel flag byte, the pad state halfwords and helpers owned by this target or the executable overlay. */
 
-/* func_801D4E74 */
 MATCH void Menu_SaveChooseSlot(void) {
     s32 buttons;
     u8  prev;
@@ -583,7 +557,6 @@ MATCH void Menu_SaveChooseSlot(void) {
     }
 }
 
-/* func_801D50C0 */
 MATCH void Menu_SaveConfirmOverwrite(void) {
     u8 count;
 
@@ -607,7 +580,6 @@ MATCH void Menu_SaveConfirmOverwrite(void) {
 
 /* shop_00.h declares SAVE_AccessFile void; this unit reads its s8 result. */
 
-/* func_801D51B8 */
 MATCH void Menu_SaveOverwriteSlot(void) {
     u8* name;
 
@@ -637,7 +609,6 @@ MATCH void Menu_SaveOverwriteSlot(void) {
     g_MenuStep.state = 0xC;
 }
 
-/* func_801D5390 */
 MATCH void Menu_SaveSlotsOut(void) {
     u8* cursor;
     u8  step;
@@ -656,7 +627,6 @@ MATCH void Menu_SaveSlotsOut(void) {
     }
 }
 
-/* func_801D543C */
 MATCH void Menu_SaveReportResult(void) {
     s32 resource;
     u8* timer_p;
@@ -753,7 +723,6 @@ MATCH void Menu_SaveReportResult(void) {
     }
 }
 
-/* func_801D5790 */
 MATCH void Menu_SaveConfirmCreate(void) {
     u8 prev;
 
@@ -778,7 +747,6 @@ MATCH void Menu_SaveConfirmCreate(void) {
 
 /* shop_00.h declares SAVE_AccessFile void; this unit reads its s8 result. */
 
-/* func_801D5894 */
 MATCH void Menu_SaveCreateSlot(void) {
     char date_label[24];
     char save_name[64];
@@ -817,7 +785,6 @@ MATCH void Menu_SaveCreateSlot(void) {
     g_MenuStep.state = 0xC;
 }
 
-/* func_801D5AD0 */
 MATCH void Menu_SaveAskFormat(void) {
     u8  count;
     s8* flag;
@@ -840,7 +807,6 @@ MATCH void Menu_SaveAskFormat(void) {
     }
 }
 
-/* func_801D5BB0 */
 MATCH void Menu_SaveConfirmFormat(void) {
     u8 prev;
 
@@ -862,7 +828,6 @@ MATCH void Menu_SaveConfirmFormat(void) {
     }
 }
 
-/* func_801D5CB0 */
 MATCH void Menu_SaveFormatCard(void) {
     MENU_DRAW_HEADER();
     WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
@@ -881,7 +846,6 @@ MATCH void Menu_SaveFormatCard(void) {
 
 /* File-local declarations: shared fill-style byte, shop panel/state bytes, the panel mode/flag bytes and helpers owned by this target or the executable overlay. */
 
-/* func_801D5D98 */
 MATCH void Menu_SaveAskNext(void) {
     u8  count;
     u8* panel_state;

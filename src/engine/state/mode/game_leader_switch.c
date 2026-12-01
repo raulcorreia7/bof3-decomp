@@ -1,7 +1,6 @@
 /* The leader switch: run, gather, spin and end, and the menu request. */
 #include "engine/game/00/game_00.h"
 
-/* func_801B1AE8 */
 MATCH void Game_LeaderSwitchRun(void) {
     g_GameLeaderSwitchStepHandlers[SELF(Actor)->header.step]();
 }
@@ -86,7 +85,6 @@ MATCH static s32 func_801B1C18(s32 x, s32 y, s32 mode) {
 }
 
 /* Gathers the party for a leader swap: each member takes its formation spot or the leader's, then the swap advances while one is moving. */
-/* func_801B1E24 */
 MATCH void Game_LeaderSwitchGather(void) {
     /* FAKE: retail frame reserves 8 bytes no statement uses. */
     FAKE_STACK_PAD(u8, 8);
@@ -147,7 +145,6 @@ MATCH void Game_LeaderSwitchGather(void) {
     SELF(PartyMember)->header.step = 4;
 }
 
-/* func_801B207C */
 /* Step 1: turns the leader one facing per frame while the timer rises and darkens the mode 3 members; advances when arg.count is 4. */
 MATCH void Game_LeaderSwitchSpinDarken(void) {
     Actor* work;
@@ -177,7 +174,6 @@ MATCH void Game_LeaderSwitchSpinDarken(void) {
     }
 }
 
-/* func_801B21E8 */
 #ifdef NON_MATCHING
 NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
     PartyMember* member;
@@ -270,7 +266,6 @@ NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
 INCLUDE_ASM(Game_LeaderSwitchPlaceMembers);
 #endif
 
-/* func_801B26E0 */
 /* Step 3: turns the leader one facing per frame while the timer falls and restores the mode 3 members; advances when arg.count is 0. */
 MATCH void Game_LeaderSwitchSpinRestore(void) {
     u8 i;
@@ -314,7 +309,6 @@ MATCH void Game_LeaderSwitchSpinRestore(void) {
     }
 }
 
-/* func_801B2950 */
 MATCH void Game_LeaderSwitchEnd(void) {
     if (g_AreaCameraMoving == 0) {
         g_AreaWalkFlags &= ~AREA_WALK_LEADER_SWITCH_ACTIVE;
@@ -324,18 +318,15 @@ MATCH void Game_LeaderSwitchEnd(void) {
     }
 }
 
-/* func_801B29BC */
 MATCH void Game_MenuRun(void) {
     g_GameMenuRunHandlers[SELF(Actor)->header.step]();
 }
 
-/* func_801B2A00 */
 MATCH void Game_MenuRequest(void) {
     SELF(Actor)->header.step = 1;
     g_GameStateIndex         = GAME_REQUEST_MENU;
 }
 
-/* func_801B2A20 */
 MATCH void Game_MenuWaitClose(void) {
     if (g_GameStateIndex != GAME_REQUEST_MENU) {
         g_AreaWalkFlags &= ~AREA_WALK_MENU_ACTIVE;
@@ -344,12 +335,10 @@ MATCH void Game_MenuWaitClose(void) {
     }
 }
 
-/* func_801B2A70 */
 MATCH void Game_BattleGatherRun(void) {
     g_GameBattleGatherStepHandlers[SELF(Actor)->header.step]();
 }
 
-/* func_801B2AB4 */
 MATCH void Game_BattleGatherStart(void) {
     s32 index;
     u8  state;
@@ -371,7 +360,6 @@ MATCH void Game_BattleGatherStart(void) {
     SELF(Actor)->header.step = 1;
 }
 
-/* func_801B2B6C */
 MATCH void Game_BattleGatherWait(void) {
     u8 actor_index;
 

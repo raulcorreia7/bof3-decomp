@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC10 */
 extern StepHandlers5 g_BMagicTimedBlowCopyStepHandlers;
 
 void BMagic_TimedBlowCopyFlash(void);

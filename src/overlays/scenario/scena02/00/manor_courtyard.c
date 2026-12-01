@@ -2,7 +2,6 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-/* func_801F7C38 */
 MATCH static void Scene_ManorCourtyardPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -125,11 +124,9 @@ MATCH static void Scene_ManorCourtyardPart1Run(void) {
 
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801F8068 */
 MATCH static void Scene_ModeIdle_801F8068(void) {
 }
 
-/* func_801F8070 */
 MATCH static void Scene_ManorCourtyardPart3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -186,7 +183,6 @@ MATCH static void Scene_ManorCourtyardPart3Run(void) {
 
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801F8264 */
 MATCH static void Scene_ManorCourtyardPart4Run(void) {
     u8* state;
 

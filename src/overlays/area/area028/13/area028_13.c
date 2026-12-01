@@ -135,7 +135,6 @@ static u8  D_801F3DFC[4]  = {0x00, 0x00, 0x00, 0x00};
 /* Current work slot; the payload starts null. */
 static AreaSlotWork* D_801F3E00 = 0;
 
-/* func_801F2C04 */
 MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(s_PositionRingModeHandlers, SELF(Actor)->header.mode);
 }
@@ -167,7 +166,6 @@ MATCH void func_801F2C80(void) {
     }
 }
 
-/* func_801F2D1C */
 MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
@@ -225,7 +223,6 @@ MATCH static void func_801F2D3C(void) {
 #undef WORLD_RING_HALFWORD
 #undef WORLD_RING_BASE
 
-/* func_801F2F5C */
 MATCH static void Area_ClearRingSlots(void) {
     u8 i;
 
@@ -238,7 +235,6 @@ MATCH static void Area_ClearRingSlots(void) {
     } while (i < WORLD_WORK_SLOT_COUNT);
 }
 
-/* func_801F2FB0 */
 MATCH static void Area_InitRingSlot(void* slot) {
     AreaSlotWork* work;
 
@@ -249,7 +245,6 @@ MATCH static void Area_InitRingSlot(void* slot) {
     work->scale     = 0x280;
 }
 
-/* func_801F3004 */
 MATCH static AreaSlotWork* Area_FindFreeRingSlot(void) {
     u8 i;
 
@@ -350,11 +345,9 @@ MATCH static void func_801F318C(s16 radius) {
     } while (i < 32);
 }
 
-/* func_801F3414 */
 MATCH static void Area_DoNothing(void) {
 }
 
-/* func_801F341C */
 MATCH static void Area_DoNothing_801F341C(void) {
 }
 

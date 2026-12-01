@@ -13,7 +13,6 @@ static u8   func_801F4DA4(u32 frame);
 static u8   func_801F4EDC(s32 t, u32 stage);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F2C90 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 MATCH void func_801F2CD4(void) {
@@ -47,7 +46,6 @@ MATCH void func_801F2E2C(void) {
 
 /* Area_PlaySEOnAreaChange */
 /* Area_PlaySEOnAreaChange */
-/* func_801F2E58 */
 MATCH void Area_PlaySEOnAreaChange(void) {
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
@@ -55,14 +53,12 @@ MATCH void Area_PlaySEOnAreaChange(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F2E88 */
 MATCH static void Area_RunMode_801F2E88(void) {
     SYS_DISPATCH_BYTE(D_801F5454, SELF(Actor)->header.mode);
 }
 
 /* Area_BeamBarrierStart */
 /* Area_BeamBarrierStart */
-/* func_801F2ECC */
 MATCH void Area_BeamBarrierStart(void) {
     u8* work;
 
@@ -71,7 +67,6 @@ MATCH void Area_BeamBarrierStart(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801F2F10 */
 MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
@@ -184,7 +179,6 @@ MATCH static void func_801F332C(s32* first, s32* second) {
 /* Draws a semi-transparent fan of eight Gouraud triangles from (x, y) around the radius, one per 0x100 of the angle. */
 /* Area_BeamBarrierDrawEnd */
 /* Area_BeamBarrierDrawEnd */
-/* func_801F34C8 */
 MATCH void Area_BeamBarrierDrawEnd(s16 x, s16 y, s16 radius, u16 angle) {
     POLY_G3* packet;
     u8       i;
@@ -206,7 +200,6 @@ MATCH void Area_BeamBarrierDrawEnd(s16 x, s16 y, s16 radius, u16 angle) {
 
 /* Area_BeamBarrierDrawSides */
 /* Area_BeamBarrierDrawSides */
-/* func_801F3618 */
 MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
 
@@ -231,7 +224,6 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F389C */
 MATCH static void Area_RunMode_801F389C(void) {
     SYS_DISPATCH_BYTE(D_801F545C, SELF(Actor)->header.mode);
 }
@@ -250,7 +242,6 @@ MATCH static void func_801F38E0(void) {
     depth_target->header.mode++;
 }
 
-/* func_801F3938 */
 MATCH void Area_DrawActorLightPillar(void) {
     Actor* work;
     u32    pos[3];
@@ -293,10 +284,8 @@ MATCH static void func_801F3CE4(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F3DCC */
 #include "overlays/area/shared/Area_RunSubStep.h"
 
-/* func_801F3E10 */
 MATCH void Area_ColonyDropStart(void) {
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 2000;
@@ -311,7 +300,6 @@ MATCH void Area_ColonyDropStart(void) {
     g_ScriptState->cursor -= 2;
 }
 
-/* func_801F3F18 */
 MATCH void Area_ColonyDropFall(void) {
     s16 result;
 
@@ -330,20 +318,16 @@ MATCH void Area_ColonyDropFall(void) {
     g_ScriptState->cursor -= 2;
 }
 
-/* func_801F3FD8 */
 #include "overlays/area/shared/Area_EnterRelayPointPortal.h"
 
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 
 #include "overlays/area/shared/UI_MessageShowPartySlot0.h"
 
-/* func_801F4100 */
 #include "overlays/area/shared/Area_ShowPartyMessage1.h"
 
-/* func_801F41C4 */
 #include "overlays/area/shared/Area_ShowPartyMessage2.h"
 
-/* func_801F4288 */
 MATCH static void Area_ShowFoundKeyItem(void) {
     u8* record;
     u8  i;
@@ -358,24 +342,20 @@ MATCH static void Area_ShowFoundKeyItem(void) {
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
 }
 
-/* func_801F4304 */
 MATCH static void Area_SkipIfHasKey(void) {
     if ((Item_VitalHas(VITAL_ITEM_KEY) & BYTE_MASK) != 0) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 3);
     }
 }
 
-/* func_801F434C */
 MATCH static void Area_PauseBGM(void) {
     SND_BGMPause(g_SndBGMId);
 }
 
-/* func_801F4374 */
 MATCH static void Area_ResumeBGM(void) {
     SND_BGMResume(g_SndBGMId);
 }
 
-/* func_801F439C */
 MATCH static void Area_ColonyStartEvent2CSelection15(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 0xF;
@@ -383,7 +363,6 @@ MATCH static void Area_ColonyStartEvent2CSelection15(void) {
 
 /* Area_TestStepTrigger */
 /* Area_TestStepTrigger */
-/* func_801F43DC */
 MATCH static s32 Area_TestStepTrigger(s32 entry_x, s32 entry_y) {
     if ((g_GameCellType == 0) && (entry_y == TO_COORD(9) + COORD_HALF) && (((entry_x >> 0x10) - 27) < 2U) && (((u16)g_Game.members[0].pos.x.part.integer - 0x1B) < 2U)) {
         Scene_StartEvent(0x14, 0x19);
@@ -405,7 +384,6 @@ MATCH static s32 Area_TestStepTrigger(s32 entry_x, s32 entry_y) {
 
 /* Area_TestCellFacing */
 /* Area_TestCellFacing */
-/* func_801F4504 */
 MATCH static u8 Area_TestCellFacing(u8 x, u8 y) {
     s32 i;
 
@@ -428,7 +406,6 @@ MATCH static u8 Area_TestCellFacing(u8 x, u8 y) {
 
 /* Runs the area 145 opening scene: the two actor spawns, the scroll route and the window that
  * closes it. */
-/* func_801F45EC */
 MATCH void Area_RunOpeningScene(void) {
     u8 slot;
     u8 result;
@@ -752,7 +729,6 @@ MATCH static u8 func_801F504C(s32 t, u32 stage) {
     return step->unk_2;
 }
 
-/* func_801F5190 */
 MATCH static u8 Area_ColonySpawnTrail(s32 x1, s32 y1, s32 x2, s32 y2) {
     u8 slot;
 
@@ -773,11 +749,9 @@ MATCH static u8 Area_ColonySpawnTrail(s32 x1, s32 y1, s32 x2, s32 y2) {
     return 1;
 }
 
-/* func_801F5324 */
 MATCH static void Area_DoNothing(void) {
 }
 
-/* func_801F532C */
 MATCH static void Area_ColonyDrawGradient(void) {
     POLY_G4* prim;
     s32      tpage;

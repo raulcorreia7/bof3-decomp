@@ -1,6 +1,5 @@
 #include "logo/logo.h"
 
-/* func_801CEA98 */
 MATCH s32 Logo_DrawFrame(void) { /* func_801CEA98 */
     u_long* vlc_data;
     u_long* frame;
@@ -44,7 +43,6 @@ MATCH s32 Logo_DrawFrame(void) { /* func_801CEA98 */
 
 /* Unlifted post-main companions; signatures follow their call sites. */
 
-/* func_801CEBFC */
 MATCH void Logo_StopStream(void) { /* func_801CEBFC */
     Logo_FadeOutAudio();
     StUnSetRing();
@@ -58,13 +56,11 @@ MATCH void Logo_StopStream(void) { /* func_801CEBFC */
     DecDCToutCallback(0);
 }
 
-/* func_801CEC88 */
 MATCH void Logo_WaitFrame(void) { /* func_801CEC88 */
     while (D_801EB46C != 0) {
     }
 }
 
-/* func_801CECA4 */
 MATCH void Logo_DecodeSlice(void) { /* func_801CECA4 */
     if (D_801EB678 != 0) {
         StCdInterrupt();
@@ -80,7 +76,6 @@ MATCH void Logo_DecodeSlice(void) { /* func_801CECA4 */
     }
 }
 
-/* func_801CED48 */
 MATCH s32 Logo_FadeInAudio(void) { /* func_801CED48 */
     int level;
 
@@ -93,7 +88,6 @@ MATCH s32 Logo_FadeInAudio(void) { /* func_801CED48 */
     }
 }
 
-/* func_801CEDA4 */
 MATCH void Logo_FadeOutAudio(void) { /* func_801CEDA4 */
     int level;
 
@@ -106,7 +100,6 @@ MATCH void Logo_FadeOutAudio(void) { /* func_801CEDA4 */
     }
 }
 
-/* func_801CEDFC */
 MATCH void Logo_Main(void) { /* func_801CEDFC */
     volatile u8 scratch[24];
     u_long      pad_state;

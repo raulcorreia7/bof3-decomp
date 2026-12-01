@@ -14,10 +14,8 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
-/* func_800C1850 */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
-/* func_800C1894 */
 MATCH static void Boss_InitEnemyScript(void) {
     EnemyBattler* enemy;
     u16           v;
@@ -50,10 +48,8 @@ MATCH static void Boss_InitEnemyScript(void) {
     }
 }
 
-/* func_800C197C */
 #include "overlays/boss/shared/Boss_RunStep.h"
 
-/* func_800C19C0 */
 MATCH static void Boss_StartDeath(void) {
     Script_Request(0xFU);
     SELF(PartyMember)->unk_2A = 0;
@@ -69,12 +65,10 @@ MATCH static void Boss_StartDeath(void) {
     }
 }
 
-/* func_800C1A68 */
 MATCH static void Boss_EnemyScriptMode(u8 index) {
     g_BossBeydEnemyScriptModeHandlers[index]();
 }
 
-/* func_800C1AA0 */
 MATCH void Boss_BeydForceAttack(void) {
     if (g_Battle.encounter == 25) {
         if (D_80146322 != 0) {
@@ -84,11 +78,9 @@ MATCH void Boss_BeydForceAttack(void) {
     }
 }
 
-/* func_800C1AF8 */
 MATCH void Boss_DoNothing(void) {
 }
 
-/* func_800C1B00 */
 MATCH void Boss_BeydShowActorEntry(void) {
     u16* flags = &g_Battle.flags;
 
@@ -99,10 +91,8 @@ MATCH void Boss_BeydShowActorEntry(void) {
     }
 }
 
-/* func_800C1B6C */
 #include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
-/* func_800C1BB0 */
 MATCH static void Boss_InitEnemyScriptEnemy2(void) {
     EnemyBattler* enemy;
     u16           v;
@@ -133,10 +123,8 @@ MATCH static void Boss_InitEnemyScriptEnemy2(void) {
     enemy->stats.defense = v;
 }
 
-/* func_800C1C6C */
 #include "overlays/boss/shared/Boss_RunStepEnemy2.h"
 
-/* func_800C1CB0 */
 MATCH static void Boss_StartDeathEnemy2(void) {
     Script_Request(0xF);
     SELF(PartyMember)->unk_2A = 0;
@@ -148,27 +136,21 @@ MATCH static void Boss_StartDeathEnemy2(void) {
     SELF(PartyMember)->sub.step    = 0;
 }
 
-/* func_800C1D2C */
 #include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
-/* func_800C1D64 */
 MATCH void Boss_BeydSelectTarget(void) {
     g_Battle.target_selector = 4;
 }
 
 /* Boss_DoNothing_800C1D78 */
-/* func_800C1D78 */
 MATCH void Boss_DoNothing_800C1D78(void) {
 }
 
-/* func_800C1D80 */
 MATCH void Boss_DoNothing_800C1D80(void) {
 }
 
-/* func_800C1D88 */
 #include "overlays/boss/shared/Boss_RunModeEnemy3.h"
 
-/* func_800C1DCC */
 MATCH static void Boss_InitEnemyScriptEnemy3(void) {
     EnemyBattler* work;
 
@@ -181,7 +163,6 @@ MATCH static void Boss_InitEnemyScriptEnemy3(void) {
     Script_AnimStepLoop();
 }
 
-/* func_800C1E34 */
 MATCH static void Boss_BeydPickEnemyScript(void) {
     if ((D_801462EC & 0x2800) != 0x800) {
         if (g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_DEFENDING) {
@@ -196,12 +177,10 @@ MATCH static void Boss_BeydPickEnemyScript(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-/* func_800C1EC8 */
 MATCH static void Boss_RunStepEnemy3(void) {
     SYS_DISPATCH_TASK(g_BossEnemy3StepHandlers, 2, g_Self);
 }
 
-/* func_800C1F0C */
 MATCH void Boss_BeydWaitThenPlaySound(void) {
     u8 count;
 
@@ -214,7 +193,6 @@ MATCH void Boss_BeydWaitThenPlaySound(void) {
     }
 }
 
-/* func_800C1F90 */
 MATCH void Boss_BeydApplyHit(void) {
     if (func_801E30F8()) {
         Battle_MarkDamaged(g_Battle.target_selector);
@@ -228,12 +206,10 @@ MATCH void Boss_BeydApplyHit(void) {
     }
 }
 
-/* func_800C2030 */
 MATCH static void Boss_RunStep4(void) {
     SYS_DISPATCH_TASK(g_BossBeydStepHandlers, 2, g_Self);
 }
 
-/* func_800C2074 */
 MATCH static void Boss_StartDeathEnemy3(void) {
     Script_Request(0xD);
     SELF(PartyMember)->unk_2A = 0;
@@ -245,10 +221,8 @@ MATCH static void Boss_StartDeathEnemy3(void) {
     SELF(PartyMember)->sub.step    = 0;
 }
 
-/* func_800C20F0 */
 #include "overlays/boss/shared/Boss_EnemyScriptModeEnemy3.h"
 
-/* func_800C2128 */
 MATCH void Boss_BeydSelectTargetOrSkip(void) {
     if (!(g_Battle.boss_flags & 0x8)) {
         g_Battle.target_selector = 3;
@@ -262,11 +236,9 @@ MATCH void func_800C2160(void) {
     *flag |= 0x20;
 }
 
-/* func_800C217C */
 MATCH void Boss_DoNothing_800C217C(void) {
 }
 
-/* func_800C2184 */
 MATCH static void Boss_BeydInstallBattleHooks(void) {
     u16  hp;
     u16  max_hp;
@@ -291,7 +263,6 @@ MATCH static void Boss_BeydInstallBattleHooks(void) {
     D_80145F1A[0] = max_ap;
 }
 
-/* func_800C2208 */
 MATCH static u8 Boss_BeydRunBattleEvent(u32 mode) {
     switch (mode & BYTE_MASK) {
         case BOSS_EVENT_TICK:
@@ -383,7 +354,6 @@ MATCH static u8 Boss_BeydRunBattleEvent(u32 mode) {
     return 0;
 }
 
-/* func_800C2634 */
 MATCH static void Boss_BeydChooseBattleEnding(void) {
     g_ScenarioState.step = 4;
     D_80145F18           = D_800C32B4;
@@ -391,7 +361,6 @@ MATCH static void Boss_BeydChooseBattleEnding(void) {
     Battle_EndToArea();
 }
 
-/* func_800C2680 */
 MATCH static void Boss_BeydEndBattle(void) {
     u16* flags;
     u8   i;
@@ -565,18 +534,15 @@ MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(2);
 }
 
-/* func_800C2FF4 */
 #include "overlays/boss/shared/Boss_RunModeEnemy4.h"
 #include "common.h"
 
-/* func_800C3038 */
 MATCH void Boss_BeydWaitPanel(void) {
     if (g_UIPanelTasks[20].state == 0 && (g_Battle.outcome.event_flags & 0x2) == 0) {
         SELF(PartyMember)->header.mode++;
     }
 }
 
-/* func_800C3088 */
 MATCH void Boss_BeydDrawTurnCounter(void) {
     u8* buf;
 

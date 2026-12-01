@@ -1,13 +1,11 @@
 /* The pushed rock task: run, wait, settle, hit and the blocked tests. */
 #include "engine/game/00/game_00.h"
 
-/* func_8019B364 */
 /* Runs the mode of the current type 0x17 rock actor. */
 MATCH void Actor_RockRun(void) {
     g_ActorRockModeHandlers[SELF(Actor)->header.mode]();
 }
 
-/* func_8019B3A8 */
 /* Starts a rock: blocks its cell, selects its sprite and clears its motion. */
 MATCH void Actor_RockStart(void) {
     Actor* work;
@@ -32,7 +30,6 @@ MATCH void Actor_RockStart(void) {
     SELF(Actor)->header.mode++;
 }
 
-/* func_8019B4A0 */
 /* Waits for a kick; sets the roll velocity from its strength and facing, or ends the rock when the way ahead is blocked. */
 MATCH void Actor_RockWait(void) {
     u16* state;
@@ -95,7 +92,6 @@ MATCH void Actor_RockWait(void) {
 }
 
 /* Steps a sliding rock: moves it along its push axis, settles it on the ground and stops it when blocked. */
-/* func_8019B704 */
 MATCH void Actor_RockRoll(void) {
     s32    saved;
     s32    acc;
@@ -206,7 +202,6 @@ MATCH void Actor_RockRoll(void) {
     }
 }
 
-/* func_8019BBA4 */
 /* Moves the rock on to its target cell edge, drops it to the ground and rests it; ends it when it lands blocked or too fast. */
 MATCH void Actor_RockSettle(void) {
     s32 x;
@@ -286,7 +281,6 @@ MATCH void Actor_RockSettle(void) {
     }
 }
 
-/* func_8019BE28 */
 /* Scales the rock up each frame and removes it once it has doubled and the camera is still. */
 MATCH void Actor_RockEnd(void) {
     Actor* work;
@@ -310,7 +304,6 @@ MATCH void Actor_RockEnd(void) {
     }
 }
 
-/* func_8019BEFC */
 /* Counts the rest timer down and returns the camera and the rock to waiting. */
 MATCH void Actor_RockRest(void) {
     Actor* work;
@@ -331,14 +324,12 @@ MATCH void Actor_RockRest(void) {
     Area_SetDrawMode();
 }
 
-/* func_8019BF78 */
 /* Saves the cell code under the rock and marks the cell 0x10. */
 MATCH void Actor_RockClaimCell(void) {
     SELF(Actor)->param.value = (u8)Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
     Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0x10);
 }
 
-/* func_8019BFD4 */
 /* Sends the camera back to the leader and reverses its height delta. */
 MATCH void Actor_RockReleaseCamera(void) {
     s32 neg;
@@ -351,7 +342,6 @@ MATCH void Actor_RockReleaseCamera(void) {
     g_AreaCameraHeightDelta     = neg;
 }
 
-/* func_8019C028 */
 /* Returns true when an actor or party member stands at the rock: flags it and ends the rock. */
 MATCH bool Actor_RockHit(void) {
     s8 slot;
@@ -377,7 +367,6 @@ fail:
     return 0;
 }
 
-/* func_8019C124 */
 /* Sets the cell edge the rock rolls on to along its velocity and enters the settle mode. */
 MATCH void Actor_RockSetTarget(s32 step_byte) {
     Actor* work;
@@ -417,7 +406,6 @@ set_state:
     SELF(Actor)->header.mode = ACTOR_ROCK_MODE_SETTLE;
 }
 
-/* func_8019C1E4 */
 /* Returns whether the cell two steps ahead of the rock blocks it. */
 MATCH s32 Actor_RockIsBlockedAhead(void) {
     Actor* work;
@@ -430,7 +418,6 @@ MATCH s32 Actor_RockIsBlockedAhead(void) {
     return Actor_RockIsPointBlocked(x, y) & BYTE_MASK;
 }
 
-/* func_8019C244 */
 /* Returns whether the cell at the rock's leading edge blocks it. */
 MATCH s32 Actor_RockIsBlockedAtEdge(void) {
     Actor* work;
@@ -478,7 +465,6 @@ MATCH s32 Actor_RockIsBlockedAtEdge(void) {
     return Actor_RockIsPointBlocked(x, y) & BYTE_MASK;
 }
 
-/* func_8019C344 */
 /* Returns whether the point blocks the rock: its own cell, the half cell it enters and any ground above the rock. */
 MATCH s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
     /* FAKE: retail homes the x high half in $s4. */
@@ -538,7 +524,6 @@ fail:
 }
 
 /* Callers pass words and the function narrows them on entry; stale_a3 arrives as the packed probe word whose high half takes the tile y. */
-/* func_8019C4F0 */
 /* Returns whether one map cell stops the rock: off the map, a cliff, a drop or a solid cell code. */
 MATCH s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y, s32 stale_a2, s32 stale_a3) {
     s16   x = raw_x;
@@ -579,12 +564,10 @@ MATCH s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y, s32 stale_a2, s32 stale_
     return 0;
 }
 
-/* func_8019C620 */
 MATCH void Actor_ProjectileRun(void) {
     g_ActorProjectileModeHandlers[SELF(Actor)->header.mode]();
 }
 
-/* func_8019C664 */
 MATCH void Actor_ProjectileStart(void) {
     Actor* work;
     void*  flags;
@@ -612,7 +595,6 @@ MATCH void Actor_ProjectileStart(void) {
     state->header.mode = (u8)(state->header.mode + 1);
 }
 
-/* func_8019C794 */
 MATCH void Actor_ProjectileFly(void) {
     Actor* work;
     u8     code;
@@ -643,7 +625,6 @@ MATCH void Actor_ProjectileFly(void) {
     Area_SetDrawMode();
 }
 
-/* func_8019C910 */
 MATCH void Actor_ProjectileEnd(void) {
     if (Script_AnimStepOnce() != 0u) {
         Actor_Clear();
@@ -652,7 +633,6 @@ MATCH void Actor_ProjectileEnd(void) {
     Area_AddGridActor();
 }
 
-/* func_8019C954 */
 MATCH void Actor_ProjectileTrailStart(void) {
     Actor* record;
     s32    index;
@@ -690,7 +670,6 @@ MATCH void Actor_ProjectileTrailStart(void) {
     SELF(Actor)->header.mode = 2;
 }
 
-/* func_8019CAB4 */
 MATCH u8 Actor_ProjectileTestHit(void) {
     Actor* work;
     s8     id;

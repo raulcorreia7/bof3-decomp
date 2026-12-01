@@ -2,7 +2,6 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-/* func_801F83C8 */
 MATCH void Scene_CafeRun(void) {
     u8           index;
     PartyMember* work;

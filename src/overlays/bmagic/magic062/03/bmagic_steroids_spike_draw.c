@@ -1,7 +1,6 @@
 /* magic062: code that recurs in other battle magic overlays. */
 #include "magic062_03.h"
 
-/* func_801F026C */
 MATCH void BMagic_SteroidsSpikeDraw(void) {
     POLY_G3* prim;
     u8*      first;
@@ -80,7 +79,6 @@ MATCH void BMagic_SteroidsSpikeDraw(void) {
     Battle_CellAddPrims(x, y, depths, first, 4, sizeof(POLY_G3), 2);
 }
 
-/* func_801F0910 */
 MATCH void BMagic_SteroidsSpikeDrawGlow(s32 shade) {
     POLY_G3* prim;
     s32      i;

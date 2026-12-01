@@ -7,16 +7,12 @@
 
 extern s16 D_1F800008;
 
-/* D_801EEC04 */
 extern StepHandlers6 g_BMagicMindSwordBladeStepHandlers;
-/* D_801EEC1C */
 extern StepHandlers3 g_BMagicMindSwordSparkStepHandlers;
-/* D_801EEC28 */
 extern StepHandlers4 g_BMagicMindSwordFlashStepHandlers;
 /* The outer radius of each blade BMagic_MindSwordBladeDrawLead draws, indexed by half its angle step. */
 extern s16           D_801F0A30[];
 
-/* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);
 
 void BMagic_MindSwordBladeAppear(void);

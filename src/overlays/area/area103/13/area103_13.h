@@ -25,15 +25,12 @@ extern LightPillarQuad D_801F5994[];
 
 /* Area_ZubloSceneScrollTexture */
 /* Area_ZubloSceneScrollTexture */
-/* func_801F482C */
 void Area_ZubloSceneScrollTexture(void);
 /* Area_ZubloSceneDrawPatch */
 /* Area_ZubloSceneDrawPatch */
-/* func_801F49A0 */
 void Area_ZubloSceneDrawPatch(s32 phase);
 /* Area_ZubloSceneCopyFrame */
 /* Area_ZubloSceneCopyFrame */
-/* func_801F4E70 */
 void Area_ZubloSceneCopyFrame(s32 frame);
 /* The word the effect start stores over the actor's active_flags byte and the three bytes after it. */
 #define AREA_EFFECT_ACTIVE_WORD 16777216
@@ -43,9 +40,7 @@ void Area_ZubloSceneCopyFrame(s32 frame);
 extern u16 D_801EB7CA;
 
 extern u8 D_801F5934[];
-/* D_801F5948 */
 extern u8 g_AreaZubloRingModeHandlers[];
-/* D_801F5954 */
 extern u8 g_AreaZubloSceneStepHandlers[];
 extern u8 D_801F5A14[];
 extern u8 D_801F5A15[];
@@ -78,7 +73,6 @@ static inline void Area_StepSceneFrame(void) {
     Area_ZubloSceneScrollTexture();
 }
 
-/* func_801F349C */
 void Area_ZubloInitSpirals(void);
 
 /* Area_ColumnDraw */

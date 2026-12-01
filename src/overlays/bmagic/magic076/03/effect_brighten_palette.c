@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.h"
 
-/* func_801EF11C */
 MATCH void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(1);
 }
@@ -21,7 +20,6 @@ MATCH void Effect_DarkenPalette(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* Whether the queued action is an ability other than Raise Dead (the spell or the skill). */
-/* func_801EF2E8 */
 MATCH u8 BMagic_ActionIsNotRaiseDead(void) {
     if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) {
         switch (g_Battle.action_id) {
@@ -37,15 +35,12 @@ MATCH u8 BMagic_ActionIsNotRaiseDead(void) {
     return 0;
 }
 
-/* func_801EF330 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_RevivePillarDraw(void);
 static void BMagic_DrawRingQuads(void);
 static void BMagic_DrawRingTriangles(void);
 
-/* func_801EF374 */
 MATCH static void BMagic_RevivePillarRun(void) {
     SYS_DISPATCH_BYTE(D_801F048C, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -54,7 +49,6 @@ MATCH static void BMagic_RevivePillarRun(void) {
     }
 }
 
-/* func_801EF3F4 */
 MATCH void BMagic_RevivePillarPlace(void) {
     PartyMember* work;
     u8           timer;
@@ -73,7 +67,6 @@ MATCH void BMagic_RevivePillarPlace(void) {
     }
 }
 
-/* func_801EF4A8 */
 MATCH void BMagic_RevivePillarSpawnSparks(void) {
     PartyMember* battler;
     u8           tick;
@@ -102,7 +95,6 @@ MATCH void BMagic_RevivePillarSpawnSparks(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-/* func_801EF698 */
 MATCH static void BMagic_RevivePillarDraw(void) {
     POLY_FT4* prim;
     s16       x;
@@ -137,7 +129,6 @@ MATCH static void BMagic_RevivePillarDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 1, sizeof(POLY_FT4));
 }
 
-/* func_801EF8A8 */
 MATCH void BMagic_DispatchEffectModeAt6(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), 1, g_Self);
 }
@@ -175,11 +166,7 @@ MATCH static void func_801EFA60(void) {
     }
 }
 
-/* func_801EFC30 */
-
 #include "overlays/bmagic/shared/Effect_SpreadAlongAngleAndStep.h"
-
-/* func_801EFD60 */
 
 #include "overlays/bmagic/shared/Effect_SpreadAlongAngleAndClear.h"
 

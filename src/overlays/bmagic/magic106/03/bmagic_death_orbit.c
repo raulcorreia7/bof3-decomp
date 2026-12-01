@@ -1,11 +1,8 @@
 /* magic106: code that recurs in other battle magic overlays. */
 #include "magic106_03.h"
 
-/* func_801EEFAC */
-
 #include "overlays/bmagic/shared/Effect_StartOrbit.h"
 
-/* func_801EF16C */
 MATCH static void BMagic_DeathSparkConverge(void) {
     s32 threshold;
 
@@ -25,22 +22,16 @@ MATCH static void BMagic_DeathSparkConverge(void) {
     }
 }
 
-/* func_801EF29C */
-
 #include "overlays/bmagic/shared/Effect_StepOrbit.h"
 
 static void BMagic_DeathSparkClear(void);
 
-/* func_801EF418 */
 MATCH static void BMagic_DeathSparkRun(void) {
     BMAGIC_ORBIT_BATTLER_AND_CLEAR(BMagic_DeathSparkClear);
 }
 
-/* func_801EF52C */
-
 #include "overlays/bmagic/shared/Effect_SetOrbitModelMatrix.h"
 
-/* func_801EF5F4 */
 MATCH void BMagic_DeathDrawSpark(void) {
     POLY_G3* prim;
     long     depth;
@@ -79,7 +70,6 @@ MATCH void BMagic_DeathDrawSpark(void) {
     }
 }
 
-/* func_801EF914 */
 MATCH u32 BMagic_DeathSparkAlloc(void) {
     u8 index;
 
@@ -92,7 +82,6 @@ MATCH u32 BMagic_DeathSparkAlloc(void) {
     return 0xFFu;
 }
 
-/* func_801EF970 */
 MATCH static void BMagic_DeathSparkClear(void) {
     g_BMagicOrbit->header.flags = 0;
     g_BMagicOrbit->header.mode  = 0;

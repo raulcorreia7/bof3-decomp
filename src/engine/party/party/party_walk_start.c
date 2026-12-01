@@ -1,19 +1,16 @@
 /* The cell walk and fall start, the floor damage and the confusion tick. */
 #include "engine/game/00/game_00.h"
 
-/* func_801C2AAC */
 /* Starts the cell walk step when the actor stands on a cell of code 0xD0. */
 MATCH s32 Party_StartCellWalk(void) {
     GAME_ARM_WORK_ON_CELL_HIT(0xD0, PARTY_MOVE_STEP_CELL_WALK);
 }
 
-/* func_801C2B4C */
 /* Starts the fall step when the actor stands on a cell of code 0xA4. */
 MATCH s32 Party_StartFallThrough(void) {
     GAME_ARM_WORK_ON_CELL_HIT(0xA4, PARTY_MOVE_STEP_FALL_THROUGH);
 }
 
-/* func_801C2BEC */
 /* Applies and flashes the floor damage of the damage cell under the party member, unless bit 0x400 of the game flags is set. */
 MATCH void Party_FloorDamageUpdate(void) {
     u16               flags;
@@ -52,7 +49,6 @@ MATCH void Party_FloorDamageUpdate(void) {
     }
 }
 
-/* func_801C2E34 */
 /* Takes the HP and AP of a floor damage from the active party member and starts its poison or confusion. */
 MATCH void Party_FloorDamageApply(u8 damage_index) {
     FloorDamages table;
@@ -88,7 +84,6 @@ MATCH void Party_FloorDamageApply(u8 damage_index) {
 }
 
 /* 8-byte record copied to the stack; read back as halfwords. */
-/* func_801C308C */
 /* Floods the field actor's palette row with a damage colour, plays the common sound effect 8 and sets bit 3 of the member's field flags. */
 MATCH void Party_FlashDamage(s32 color_index) {
     PaletteColors   seed;
@@ -155,7 +150,6 @@ MATCH void func_801C3154(void) {
     }
 }
 
-/* func_801C3204 */
 MATCH void Party_SetFieldFlagsByStatus(void) {
     u8 index;
 
@@ -246,7 +240,6 @@ MATCH void func_801C329C(void) {
     }
 }
 
-/* func_801C3598 */
 /* Counts down the confusion of the active character and clears it at zero. */
 MATCH void Party_TickConfusion(void) {
     u8 index;
@@ -261,7 +254,6 @@ MATCH void Party_TickConfusion(void) {
     }
 }
 
-/* func_801C364C */
 /* Starts the floor damage step with a damage row unless a cell under the actor has the wanted code. */
 MATCH s32 Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_facing) {
     s32 i;
@@ -301,7 +293,6 @@ MATCH s32 Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_fac
     return 1;
 }
 
-/* func_801C3790 */
 MATCH bool Party_TestFloorDamageHeavy(s32 mode_byte) {
     if ((g_Game.flags & 0x400) == 0) {
         return (Party_StartFloorDamage(0x89, PARTY_FLOOR_DAMAGE_HP_HEAVY, mode_byte & BYTE_MASK) & BYTE_MASK) != 0;
@@ -309,7 +300,6 @@ MATCH bool Party_TestFloorDamageHeavy(s32 mode_byte) {
     return 0;
 }
 
-/* func_801C37DC */
 MATCH bool Party_TestFloorDamageMedium(s32 mode_byte) {
     if ((g_Game.flags & 0x400) == 0) {
         return (Party_StartFloorDamage(0x8A, 1, mode_byte & BYTE_MASK) & BYTE_MASK) != 0;
@@ -317,7 +307,6 @@ MATCH bool Party_TestFloorDamageMedium(s32 mode_byte) {
     return 0;
 }
 
-/* func_801C3828 */
 MATCH void Party_RegenHPByEquipment(void) {
     if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_CUPIDS_LYRE) & BYTE_MASK) {
         Char_HPAdd(1, g_Game.current->chr.character_id);

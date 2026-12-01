@@ -8,7 +8,6 @@
 static void func_801EF490(void);
 static void Effect_DrawScreenFade(void);
 
-/* func_801EEC98 */
 MATCH static void BMagic_ThundrStrikeStart(void) {
     PartyMember* battler;
     PartyMember* task;
@@ -53,7 +52,6 @@ MATCH static void BMagic_ThundrStrikeStart(void) {
     g_GfxPalettePending = 1;
 }
 
-/* func_801EEF8C */
 MATCH static void BMagic_ThundrStrikeTint(void) {
     PartyMember* battler;
     u8           selector;
@@ -76,7 +74,6 @@ MATCH static void BMagic_ThundrStrikeTint(void) {
     }
 }
 
-/* func_801EF158 */
 MATCH static void BMagic_ThundrStrikeHit(void) {
     u16 cue;
 
@@ -91,7 +88,6 @@ MATCH static void BMagic_ThundrStrikeHit(void) {
     }
 }
 
-/* func_801EF1F0 */
 MATCH static void BMagic_ThundrStrikeFade(void) {
     PartyMember* battler;
     u8           selector;
@@ -120,7 +116,6 @@ MATCH static void BMagic_ThundrStrikeFade(void) {
     }
 }
 
-/* func_801EF3E0 */
 MATCH static void BMagic_ThundrStrikeEnd(void) {
     u8           slot;
     PartyMember* battler;
@@ -193,15 +188,10 @@ MATCH static void func_801EF490(void) {
     }
 }
 
-/* func_801EF6E0 */
-
 #include "overlays/bmagic/shared/Effect_DrawScreenFade.h"
-
-/* func_801EF8CC */
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF910 */
 MATCH void BMagic_ThundrStrikeCopyRun(void) {
     StepHandlers4 handlers;
 
@@ -214,7 +204,6 @@ MATCH void BMagic_ThundrStrikeCopyRun(void) {
 
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
-/* func_801EF9E8 */
 MATCH void BMagic_ThundrStrikeCopyPlay(void) {
     u8 counter;
 
@@ -233,18 +222,14 @@ MATCH void BMagic_ThundrStrikeCopyPlay(void) {
 
 #include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.h"
 
-/* func_801EFAD4 */
 MATCH void Effect_End_801EFAD4(void) {
     Effect_Reset();
 }
-
-/* func_801EFAF4 */
 
 #include "overlays/bmagic/shared/BMagic_RunStep.h"
 
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
 
-/* func_801EFBEC */
 MATCH static void BMagic_ThundrStrikePlaceAtActor(void) {
     PartyMember* work;
 

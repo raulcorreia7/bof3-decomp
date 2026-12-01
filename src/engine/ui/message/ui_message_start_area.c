@@ -1,6 +1,5 @@
 #include "engine/slus/slus.h"
 
-/* func_80150224 */
 MATCH void UI_MessageStartArea(s32 message_index) {
     u32 handle;
 

@@ -16,7 +16,6 @@
 /* The party position in 16.16 fixed point. */
 
 /* The facing routes the projection reads, one Offset2 per spawn index. */
-/* D_80181AC0 */
 extern Offset2 g_FacingOffsets[];
 /* The state handler tables the dispatchers index. */
 extern u8      D_801F4FC4[];
@@ -33,9 +32,7 @@ extern u16                 D_801F5038[][4][3];
 extern u32                 D_801F5080[][3];
 /* The red, green and blue bytes of each task colour. */
 extern u8                  D_801F6138[][3];
-/* D_801F6144 */
 extern PartyMemberMessages g_PartyMemberMessages[2];
-/* D_801F6160 */
 extern Callback            g_AreaLiftBeamHandlers[];
 /* The trail step of each follower per walk phase, and the cell offset of a
  * trail step by facing block: one winding around the walking leader. */
@@ -44,7 +41,6 @@ extern s8                  g_PartyTrailOffset[32][2];
 
 /* The setup step the selector enters. */
 /* Area_LiftBeamDraw */
-/* func_801F37B8 */
 void Area_LiftBeamDraw(s32 mode, s32 value);
 
 extern SceneTrigger D_801F615C[];

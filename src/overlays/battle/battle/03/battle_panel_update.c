@@ -8,7 +8,6 @@ static void Battle_DimPanel(void);
 static void Battle_DrawMessagePanel(void);
 static u8   Battle_AdvanceMessage(void);
 
-/* func_801E9074 */
 MATCH void Battle_UpdatePanel(void) {
     BattlePanelModeHandlers handlers;
 
@@ -16,7 +15,6 @@ MATCH void Battle_UpdatePanel(void) {
     handlers.modes[g_UIPanelCurrent->mode]();
 }
 
-/* func_801E90FC */
 MATCH void Battle_UpdatePartyPanel(void) {
     StepHandlers3 handlers;
 
@@ -24,7 +22,6 @@ MATCH void Battle_UpdatePartyPanel(void) {
     handlers.steps[BATTLE_PANEL_TASK->state]();
 }
 
-/* func_801E915C */
 MATCH void Battle_SlideInPartyPanel(void) {
     MenuPanelTask* panel;
     s16            y;
@@ -40,14 +37,12 @@ MATCH void Battle_SlideInPartyPanel(void) {
     Battle_DrawPartyPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
 }
 
-/* func_801E91CC */
 MATCH void Battle_HoldPartyPanel(void) {
     MenuPanelTask* panel = g_UIPanelCurrent;
 
     Battle_DrawPartyPanel(panel->pos.vx, panel->pos.vy);
 }
 
-/* func_801E91FC */
 MATCH void Battle_UpdateMenuRowsPanel(void) {
     StepHandlers3 handlers;
 
@@ -55,7 +50,6 @@ MATCH void Battle_UpdateMenuRowsPanel(void) {
     handlers.steps[BATTLE_PANEL_TASK->state]();
 }
 
-/* func_801E925C */
 MATCH static void Battle_PanelAdvanceState(void) {
     g_UIPanelCurrent->state += 1;
 }
@@ -65,7 +59,6 @@ MATCH static void Battle_PanelAdvanceState(void) {
 /* draws the five panels at the panel position plus the per-panel offsets, then ages the panel widths or
  * advances the panel state when the first panel width has run out.
  */
-/* func_801E927C */
 MATCH void Battle_DrawMenuPanels(void) {
     u8 i;
     u8 size;
@@ -89,7 +82,6 @@ MATCH void Battle_DrawMenuPanels(void) {
     }
 }
 
-/* func_801E9390 */
 MATCH void Battle_AnimatePanels(void) {
     u8*            mode;
     s32            i;
@@ -141,11 +133,9 @@ MATCH void func_801E94D0(void) {
     handlers.steps[BATTLE_PANEL_TASK->state]();
 }
 
-/* func_801E9530 */
 MATCH void Battle_DoNothing_801E9530(void) {
 }
 
-/* func_801E9538 */
 MATCH void Battle_DrawEventPanelMessage(void) {
     u8 index;
     u8 count;
@@ -169,7 +159,6 @@ MATCH void Battle_DrawEventPanelMessage(void) {
  * record, closes the panel when the slot becomes blocked, and toggles the
  * enemy record's 0x2000 flag from the record's shutter counters.
  */
-/* func_801E960C */
 MATCH void Battle_UpdateEnemyPanel(void) {
     BattlePanelTask* task;
     BattlePanelTask* panel;
@@ -205,7 +194,6 @@ MATCH void Battle_UpdateEnemyPanel(void) {
     *(u16*)(D_801EB6B2 + offset) = flags;
 }
 
-/* func_801E97A8 */
 MATCH void Battle_StartEnemyPanel(void) {
     BattlePanelTask* task;
 
@@ -220,7 +208,6 @@ MATCH void Battle_StartEnemyPanel(void) {
     BATTLE_PANEL_TASK->state += 1;
 }
 
-/* func_801E9910 */
 MATCH void Battle_ShowEnemyPanel(void) {
     MenuPanelTask* panel;
 
@@ -240,7 +227,6 @@ MATCH void Battle_ShowEnemyPanel(void) {
  * value offsets, draws it, then drops the panel when the active selection slot
  * disagrees with the panel's slot.
  */
-/* func_801E99AC */
 MATCH void Battle_PlaceEnemyPanel(void) {
     BattlePanelTask* panel;
     u8               enemy_slot;
@@ -277,7 +263,6 @@ MATCH void Battle_PlaceEnemyPanel(void) {
 /* dispatches one of three panel-task handlers by battle state byte +0x03, draws the selected battler record's
  * two bars and sets or clears its 0x2000 bit from the gauge fraction.
  */
-/* func_801E9B18 */
 MATCH void Battle_UpdateMemberPanel(void) {
     StepHandlers3 handlers;
     u16           flags;
@@ -307,7 +292,6 @@ MATCH void Battle_UpdateMemberPanel(void) {
 /* loads the active menu panel's gauge fraction and caps for both
  * bars from its entry, clamping each to one, and advances the panel.
  */
-/* func_801E9CA8 */
 MATCH void Battle_SetPanelGauges(void) {
     MenuPanelTask* p1;
     MenuPanelTask* p2;
@@ -351,7 +335,6 @@ MATCH void Battle_SetPanelGauges(void) {
     g_UIPanelCurrent->state += 1;
 }
 
-/* func_801E9F18 */
 MATCH void Battle_ShowMemberPanel(void) {
     if ((g_Battle.selection_latch != 0) &&
         (((Battle_SlotIsBlocked(g_UIPanelCurrent->v.gauge.slot) & BYTE_MASK) == 0) || (Battle_ReturnTrue_80097EB8() & BYTE_MASK) || (Battle_ReturnTrue() & BYTE_MASK))) {
@@ -368,7 +351,6 @@ MATCH void Battle_ShowMemberPanel(void) {
  * the cursor state, then either reports the hit to the script handler or walks
  * the panel one state down.
  */
-/* func_801E9FDC */
 MATCH void Battle_MovePanel(void) {
     MenuPanelTask* panel;
     u8             index;
@@ -405,7 +387,6 @@ MATCH void Battle_MovePanel(void) {
     func_801D8DF8(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.gauge.slot);
 }
 
-/* func_801EA174 */
 MATCH static void Battle_LightPanel(void) {
     u8* volatile* root = BATTLE_PANEL_ROOT_BASE;
     u8*           task;
@@ -415,7 +396,6 @@ MATCH static void Battle_LightPanel(void) {
     task[3]            = (task[3] + 1u);
 }
 
-/* func_801EA1A4 */
 MATCH static void Battle_DimPanel(void) {
     u8* volatile* root;
     u8*           task;
@@ -434,7 +414,6 @@ MATCH static void Battle_DimPanel(void) {
     task2[3]            = (task2[3] - 1u);
 }
 
-/* func_801EA1E0 */
 MATCH void Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector) {
     BattlePanelTaskStepHandlers local;
 
@@ -451,7 +430,6 @@ MATCH void Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, s32 pane
 /* The step count is rounded up to this many scale steps. */
 #define BATTLE_BAR_STEP_ROUND 0xF
 
-/* func_801EA254 */
 MATCH void Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* value, s16* target, u8* delta, s16* steps, s8* direction) {
     if (*last_max != *max_value) {
         if (*target >= *max_value) {
@@ -539,7 +517,6 @@ MATCH void func_801EA59C(u8* counter, s16* budget_max, u32 unused_a, u32 unused_
     }
 }
 
-/* func_801EA650 */
 MATCH void Battle_UpdateEventPanel(void) {
     StepHandlers3 handlers;
     u8            index;
@@ -551,7 +528,6 @@ MATCH void Battle_UpdateEventPanel(void) {
     UI_TextDraw((g_UIPanelCurrent->pos.vx + 4), (g_UIPanelCurrent->pos.vy + 3), g_BattleEventSlots[index].text_style, TEXT_LENGTH_MAX, g_BattleEventSlots[index].payload);
 }
 
-/* func_801EA728 */
 MATCH void Battle_SlideInEventPanel(void) {
     MenuPanelTask* panel = g_UIPanelCurrent;
     s16            state = panel->pos.vy;
@@ -563,11 +539,9 @@ MATCH void Battle_SlideInEventPanel(void) {
     }
 }
 
-/* func_801EA76C */
 MATCH void Battle_DoNothing_801EA76C(void) {
 }
 
-/* func_801EA774 */
 MATCH void Battle_SlideOutEventPanel(void) {
     MenuPanelTask* panel = g_UIPanelCurrent;
     s16            state = panel->pos.vy;
@@ -582,14 +556,12 @@ MATCH void Battle_SlideOutEventPanel(void) {
     }
 }
 
-/* func_801EA7DC */
 MATCH void Battle_UpdateMessagePanel(void) {
     StepHandlers4 table = g_BattleMessagePanelStepHandlers;
 
     table.steps[g_UIPanelCurrent->state]();
 }
 
-/* func_801EA848 */
 MATCH void Battle_WaitMessage(void) {
     if (D_801EC328 != D_801EBF04) {
         BATTLE_PANEL_TASK->state++;
@@ -597,7 +569,6 @@ MATCH void Battle_WaitMessage(void) {
     }
 }
 
-/* func_801EA894 */
 MATCH void Battle_SlideInMessagePanel(void) {
     MenuPanelTask* panel;
     s16            state;
@@ -613,7 +584,6 @@ MATCH void Battle_SlideInMessagePanel(void) {
     Battle_DrawMessagePanel();
 }
 
-/* func_801EA8F4 */
 MATCH void Battle_HoldMessagePanel(void) {
     s32 slot;
     u8  value;
@@ -636,7 +606,6 @@ MATCH void Battle_HoldMessagePanel(void) {
     }
 }
 
-/* func_801EA9FC */
 MATCH void Battle_SlideOutMessagePanel(void) {
     s16 y;
 
@@ -651,13 +620,11 @@ MATCH void Battle_SlideOutMessagePanel(void) {
     UI_TextDraw((g_UIPanelCurrent->pos.vx + 4), (g_UIPanelCurrent->pos.vy + 3), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_BattleMessages[((D_801EBF04 - 1) & 0xF)].text);
 }
 
-/* func_801EAAB8 */
 MATCH static void Battle_DrawMessagePanel(void) {
     Battle_DrawMessagePanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
     UI_TextDraw((g_UIPanelCurrent->pos.vx + 4u), (g_UIPanelCurrent->pos.vy + 3u), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_BattleMessages[D_801EBF04].text);
 }
 
-/* func_801EAB38 */
 MATCH static u8 Battle_AdvanceMessage(void) {
     u8* const base = ((u8*)&D_801F0000);
     s16       target_offset;
@@ -674,11 +641,9 @@ MATCH static u8 Battle_AdvanceMessage(void) {
     return (target ^ index) == 0u;
 }
 
-/* func_801EAB64 */
 MATCH void Battle_DoNothing(void) {
 }
 
-/* func_801EAB6C */
 MATCH static u8 Battle_CountMessageChars(u8* message) {
     u8  count;
     u32 code;

@@ -28,12 +28,9 @@ extern s8            D_80148511;
 extern u8            D_80148656;
 extern s8            D_80148658;
 extern u8            D_8018E244;
-/* D_801D0C48 */
 extern char          g_MenuClockFormat[];
 /* g_EmiOverlayHeader */
-/* D_801D0D80 */
 extern u8            g_SaveSlotLevelFormat[];
-/* D_801D0D84 */
 extern u8            g_SaveSlotTimeFormat[];
 extern u8*           D_801D8744[4];
 /* The icon of each equipment slot. */
@@ -45,11 +42,8 @@ extern SpriteRunPart g_MenuCaptionRight[4];
 extern SpriteRunPart g_MenuClockCaption[6];
 extern SpriteRunPart g_MenuCommandFrame[8];
 extern SpriteRunPart g_MenuCommandFrameSelected[8];
-/* D_801D0D90 */
 extern u8            g_SaveSlotTimeColon[];
-/* D_801D0D94 */
 extern u8            g_SaveCardPortLabelFirst[];
-/* D_801D0D98 */
 extern u8            g_SaveCardPortLabelSecond[];
 
 /* The eighth character record is the equipment menu's work record. */
@@ -65,20 +59,16 @@ extern u8            g_SaveCardPortLabelSecond[];
 #define MENU_BATE_STEP3_SUB0_COUNT 2
 
 /* The overlay's step and sub-step handler pools; the tables are views into one callback run, selected by the shared menu step bytes. */
-/* D_801D86E0 */
 extern Callback      g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT];
 extern s8            D_801D86F0[];
 extern u8            g_MenuLabelAgility[];
 extern u8            D_801D8B18[];
 extern u8            D_801D8B20[];
-/* D_801D8B38 */
 extern u8            g_MenuEquipRowIcons[];
-/* D_801D8B40 */
 extern u8            g_MenuLabelEquip[];
 extern u8            D_801D8B48[];
 extern u8            D_801D8B4C[];
 extern u8            g_MenuPortraitAtlas[];
-/* D_801D8700 */
 extern Callback      g_MenuBateStep2StepHandlers[MENU_BATE_STEP2_COUNT];
 extern u8            g_MenuCaptionIcon[];
 extern u8            g_MenuClockColon[];
@@ -86,28 +76,17 @@ extern u8*           g_MenuCommandLabels[];
 extern u8            g_MenuCommandRows[][5];
 extern u8*           g_ItemCategoryIds[];
 extern u8*           g_ItemCategoryCounts[];
-/* D_801D870C */
 extern Callback      g_MenuBateStep2Sub0StepHandlers[MENU_BATE_STEP2_SUB0_COUNT];
-/* D_801D8718 */
 extern Callback      g_MenuBateStep2Sub1StepHandlers[MENU_BATE_STEP2_SUB1_COUNT];
-/* D_801D8720 */
 extern Callback      g_MenuBateStep2Sub2StepHandlers[MENU_BATE_STEP2_SUB2_COUNT];
-/* D_801D8764 */
 extern Callback      g_MenuBateStep3StepHandlers[MENU_BATE_STEP3_COUNT];
-/* D_801D8770 */
 extern Callback      g_MenuBateStep3Sub0StepHandlers[MENU_BATE_STEP3_SUB0_COUNT];
 extern u8            D_801D8778[];
-/* D_801D893C */
 extern SpriteRunPart g_MenuListTab2OffSprites[4];
-/* D_801D8954 */
 extern SpriteRunPart g_MenuListTab2OnSprites[4];
-/* D_801D896C */
 extern SpriteRunPart g_MenuListTab1OffSprites[4];
-/* D_801D8978 */
 extern SpriteRunPart g_MenuListTab1OnSprites[4];
-/* D_801D8984 */
 extern u8            D_801D8984[];
-/* D_801D8E80 */
 extern u8*           g_MenuAbilityListNames[];
 
 extern const char g_MenuInventoryCountFormat[];
@@ -140,9 +119,7 @@ void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
 
 /* func_801AF930; sig-kept: the retail callers narrow x and y to s16 and pass the ability record. */
 void UI_ListDrawAbilityRow(s16 x, s16 y, u8 shade, u8 element, volatile Ability* ability, u8 cost, u8 flags);
-/* func_801AF494 */
 
-/* func_801D78A8 */
 void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
 
 void func_801D2304(s32 x, s32 y);

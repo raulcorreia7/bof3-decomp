@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801A4844 */
 /* Steps over a 0xF4 chain. */
 MATCH u8* Area_SkipSetupIfChain(u8* script) {
     u8* cursor;

@@ -17,7 +17,6 @@ static void Actor_InitSlot(s32 type);
 #undef Area_LighthouseDrawPanel
 void Area_LighthouseDrawPanel(s16 x, s16 y);
 
-/* func_801F2C04 */
 MATCH static s32 Area_LighthouseTraceRun(void) {
     SYS_DISPATCH_BYTE(D_801F6250, SELF(Actor)->header.mode);
 }
@@ -49,7 +48,6 @@ MATCH void func_801F2C48(void) {
 
 /* Slides the HUD banner down while its scene flag is set and steps the task out
  * on a cancel press or when the banner reaches its stop line. */
-/* func_801F2D0C */
 MATCH static void Area_LighthouseTraceTune(void) {
     u8  i;
     s16 count;
@@ -87,7 +85,6 @@ MATCH static void Area_LighthouseTraceTune(void) {
 
 /* Slides and spins the banner at (130, 10) while its scene flag is set, then steps the task out
  * on a confirm press or when the banner stops on its line. */
-/* func_801F2EC0 */
 MATCH static void Area_LighthouseTraceAim(void) {
     u8 i;
 
@@ -123,7 +120,6 @@ MATCH static void Area_LighthouseTraceAim(void) {
     }
 }
 
-/* func_801F307C */
 MATCH static void Area_LighthouseTraceEnd(void) {
     if (SYS_TestFlag(g_SceneFlags, 37)) {
         if (SYS_TestFlag(g_SceneFlags, 38)) {
@@ -148,14 +144,12 @@ MATCH static void func_801F30E8(s16 x0, s16 y0, s16 x1, s16 y1) {
     GFX_AddPrim(GFX_LAYER_UI, 16);
 }
 
-/* func_801F3198 */
 MATCH static void GFX_AddBlendDrawMode(u8 blend_mode) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, blend_mode, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
 /* Draws the village panel at (x, y): the two blended fills, the raised and lowered edge rows, the
  * eight-pixel grid with the bright centre row, and the tinted marks; then the actor tint steps down. */
-/* func_801F31EC */
 MATCH static void Area_LighthouseDrawPanel(s16 x, s16 y) {
     s16 left;
     s16 top;
@@ -231,7 +225,6 @@ MATCH static void Area_LighthouseDrawPanel(s16 x, s16 y) {
 }
 
 /* Appends the banner's leading point to the trail and returns the point's sine offset. */
-/* func_801F35E0 */
 MATCH static s16 Area_LighthouseTraceShift(s32 origin_x, s32 origin_y, s16 scroll_x, s16 scroll_y, s16 radius, s16 focus_x) {
     Pos2* current;
     Pos2* next;
@@ -260,7 +253,6 @@ MATCH static s16 Area_LighthouseTraceShift(s32 origin_x, s32 origin_y, s16 scrol
     return offset;
 }
 
-/* func_801F36E8 */
 MATCH static void Area_LighthouseDrawTrace(s32 x, s32 y) {
     RECT rect;
 
@@ -272,7 +264,6 @@ MATCH static void Area_LighthouseDrawTrace(s32 x, s32 y) {
     Area_LighthouseDrawTraceLines(72, AREA_LIGHTHOUSE_TRACE, &rect);
 }
 
-/* func_801F3778 */
 MATCH static void Area_LighthouseDrawTraceLines(u8 count, Pos2* current, RECT* rect) {
     u8 shade;
     u8 i;
@@ -293,7 +284,6 @@ MATCH static void Area_LighthouseDrawTraceLines(u8 count, Pos2* current, RECT* r
     }
 }
 
-/* func_801F3898 */
 MATCH static void Area_DrawLine(Pos2 first, Pos2 second, u8 shade) {
     Pos2 delta;
     Pos2 swap;
@@ -340,7 +330,6 @@ MATCH static void Area_DrawLine(Pos2 first, Pos2 second, u8 shade) {
     }
 }
 
-/* func_801F3B48 */
 MATCH static void Area_LighthousePlotPoint(Pos2* pos, u8 shade) {
     TILE_1* tile = GFX_CURSOR(TILE_1);
 
@@ -351,7 +340,6 @@ MATCH static void Area_LighthousePlotPoint(Pos2* pos, u8 shade) {
     GFX_AddPrim(GFX_LAYER_UI, 12);
 }
 
-/* func_801F3BC4 */
 MATCH static void Area_LighthouseFillRect(s16 x, s16 y, s16 w, s16 h) {
     TILE* tile = GFX_CURSOR(TILE);
 
@@ -365,12 +353,10 @@ MATCH static void Area_LighthouseFillRect(s16 x, s16 y, s16 w, s16 h) {
     GFX_AddPrim(GFX_LAYER_UI, 16);
 }
 
-/* func_801F3C74 */
 MATCH static void Area_LighthouseTrailRun(void) {
     SYS_DISPATCH_BYTE(D_801F6250 + 0x10, SELF(Actor)->header.mode);
 }
 
-/* func_801F3CB8 */
 MATCH static void Area_LighthouseTrailStart(void) {
     WorldPos_Copy(&SELF(Actor)->pos, &D_80146954);
     SELF(Actor)->vel.x = 180;
@@ -378,7 +364,6 @@ MATCH static void Area_LighthouseTrailStart(void) {
     SELF(Actor)->header.mode++;
 }
 
-/* func_801F3D24 */
 MATCH static void Area_LighthouseTrailFollow(void) {
     Actor* task;
 
@@ -401,12 +386,10 @@ MATCH static void Area_LighthouseTrailFollow(void) {
     }
 }
 
-/* func_801F3E04 */
 MATCH static void Area_LighthouseScatterRun(void) {
     SYS_DISPATCH_BYTE(D_801F6250 + 0x18, SELF(Actor)->header.mode);
 }
 
-/* func_801F3E48 */
 MATCH static void Area_LighthouseScatterStart(void) {
     u8* spin;
     s32 i;
@@ -432,7 +415,6 @@ MATCH static void Area_LighthouseScatterStart(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801F3F08 */
 MATCH static void Area_LighthouseScatterSpread(void) {
     u8          scratch[0x20];
     SpinEffect* spin;
@@ -467,7 +449,6 @@ MATCH static void Area_LighthouseScatterSpread(void) {
     }
 }
 
-/* func_801F4034 */
 MATCH static void Area_DispatchMode(void) {
     SYS_DISPATCH_BYTE(D_801F6250 + 0x20, SELF(Actor)->header.mode);
 }
@@ -485,7 +466,6 @@ MATCH static void func_801F4078(void) {
     SELF(Actor)->header.mode++;
 }
 
-/* func_801F40D4 */
 MATCH static void Area_LighthouseCrackle(void) {
     if (SELF(Actor)->vel.x % 30 == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 11));
@@ -498,7 +478,6 @@ MATCH static void Area_LighthouseCrackle(void) {
     }
 }
 
-/* func_801F41B4 */
 MATCH static void Area_LighthouseTrailClear(void) {
     AreaSlot* slot = AREA_LIGHTHOUSE_TRAIL->slots;
     u8        i;
@@ -513,7 +492,6 @@ MATCH static void Area_LighthouseTrailClear(void) {
     }
 }
 
-/* func_801F4220 */
 MATCH static void Area_LighthouseTrailPush(void) {
     AreaSlot* slot;
     s32       cos;
@@ -552,7 +530,6 @@ MATCH static void Area_LighthouseTrailPush(void) {
 }
 
 /* Draws the trail ribbon: one fading quad per pair of neighbouring slot edges. */
-/* func_801F43C8 */
 MATCH static void Area_LighthouseDrawTrail(void) {
     DVECTOR   first;
     DVECTOR   second;
@@ -594,7 +571,6 @@ MATCH static void Area_LighthouseDrawTrail(void) {
     } while (i < AREA_SLOT_COUNT - 1);
 }
 
-/* func_801F4550 */
 MATCH static void Area_LighthouseDrawGlow(s32* pos, s16 radius) {
     MATRIX matrix;
 
@@ -607,7 +583,6 @@ MATCH static void Area_LighthouseDrawGlow(s32* pos, s16 radius) {
 }
 
 /* Draw a shaded disc at a world position: the projected centre and radius scale a 32-segment fan. */
-/* func_801F462C */
 MATCH static void Area_LighthouseDrawFan(s32* pos, s16 radius, u8 center_shade, u8 rim_shade) {
     DVECTOR  screen;
     Pos2     size;
@@ -649,7 +624,6 @@ MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
 
 #include "shared/Area_InitSpin.h"
 
-/* func_801F4B80 */
 MATCH static void Area_LighthouseDrawSpark(void) {
     VECTOR   first;
     VECTOR   second;
@@ -684,12 +658,10 @@ MATCH static void Area_LighthouseDrawSpark(void) {
     PopMatrix();
 }
 
-/* func_801F4CDC */
 MATCH static void Area_LighthousePaletteRun(void) {
     SYS_DISPATCH_BYTE(D_801F6250 + 0x34, SELF(Actor)->header.step);
 }
 
-/* func_801F4D20 */
 MATCH static void Area_LighthousePaletteStart(void) {
     u16 tile;
 
@@ -704,7 +676,6 @@ MATCH static void Area_LighthousePaletteStart(void) {
     Area_PaletteCopyRow(D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 8, D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 0);
 }
 
-/* func_801F4DF8 */
 MATCH static void Area_LighthousePaletteIdle(void) {
     u16 tile;
 
@@ -718,7 +689,6 @@ MATCH static void Area_LighthousePaletteIdle(void) {
     }
 }
 
-/* func_801F4EC4 */
 MATCH static void Area_LighthousePaletteFadeIn(void) {
     u8  ticks;
     u8  count;
@@ -742,7 +712,6 @@ MATCH static void Area_LighthousePaletteFadeIn(void) {
     }
 }
 
-/* func_801F4FFC */
 MATCH static void Area_LighthousePalettePulse(void) {
     u16 tile;
 
@@ -761,7 +730,6 @@ MATCH static void Area_LighthousePalettePulse(void) {
     SELF(Actor)->timer++;
 }
 
-/* func_801F515C */
 MATCH static void Area_LighthousePaletteFadeOut(void) {
     s32 row;
     u32 block;
@@ -789,7 +757,6 @@ MATCH static void Area_LighthousePaletteFadeOut(void) {
     }
 }
 
-/* func_801F529C */
 MATCH static void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest_y) {
     u32  base;
     s32* src;
@@ -811,12 +778,10 @@ MATCH static void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest
     g_GfxPalettePending = 1;
 }
 
-/* func_801F52F8 */
 MATCH static void Area_LighthouseSlideRun(void) {
     SYS_DISPATCH_BYTE(D_801F6250 + 0x58, SELF(Actor)->header.step);
 }
 
-/* func_801F533C */
 MATCH static void Area_LighthouseSlideStart(void) {
     Actor* work;
 
@@ -826,7 +791,6 @@ MATCH static void Area_LighthouseSlideStart(void) {
     Area_LighthouseSlideDraw();
 }
 
-/* func_801F5374 */
 MATCH static void Area_LighthouseSlideWaitScene(void) {
     if (g_AreaSceneMode != 0) {
         SELF(Actor)->header.step++;
@@ -834,7 +798,6 @@ MATCH static void Area_LighthouseSlideWaitScene(void) {
     Area_LighthouseSlideDraw();
 }
 
-/* func_801F53BC */
 MATCH static void Area_LighthouseSlideOut(void) {
     Actor* work = SELF(Actor);
 
@@ -846,7 +809,6 @@ MATCH static void Area_LighthouseSlideOut(void) {
     Area_LighthouseSlideDraw();
 }
 
-/* func_801F541C */
 MATCH static void Area_LighthouseSlideWaitSceneEnd(void) {
     if (g_AreaSceneMode == 0) {
         SELF(Actor)->header.step++;
@@ -854,7 +816,6 @@ MATCH static void Area_LighthouseSlideWaitSceneEnd(void) {
     Area_LighthouseSlideDraw();
 }
 
-/* func_801F5464 */
 MATCH static void Area_LighthouseSlideBack(void) {
     Actor* work = SELF(Actor);
 
@@ -866,7 +827,6 @@ MATCH static void Area_LighthouseSlideBack(void) {
     Area_LighthouseSlideDraw();
 }
 
-/* func_801F54B8 */
 MATCH static void Area_LighthouseSlideDraw(void) {
     POLY_FT4* prim;
     long      depth;
@@ -891,12 +851,10 @@ MATCH static void Area_LighthouseSlideDraw(void) {
     Area_CellAddPrim(0x5D0000, 0x340000, 0, 0x28);
 }
 
-/* func_801F5608 */
 MATCH static void Area_LighthouseGlowRun(void) {
     SYS_DISPATCH_BYTE(D_801F6250 + 0x6C, SELF(Actor)->header.step);
 }
 
-/* func_801F564C */
 MATCH static void Area_LighthouseGlowStart(void) {
     SELF(Actor)->timer = 0;
     if (SYS_TestFlag(g_SceneEventFlags, 7)) {
@@ -907,14 +865,12 @@ MATCH static void Area_LighthouseGlowStart(void) {
     }
 }
 
-/* func_801F56C4 */
 MATCH static void Area_LighthouseGlowWait(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 7) != 0) {
         SELF(Actor)->header.step++;
     }
 }
 
-/* func_801F5710 */
 MATCH static void Area_LighthouseGlowBrighten(void) {
     Area_PaletteCopyRow(3, (SELF(Actor)->timer >> 1) + 5, 3, 3);
     Area_PaletteCopyRow(6, (SELF(Actor)->timer >> 1) + 0xB, 6, 9);
@@ -924,7 +880,6 @@ MATCH static void Area_LighthouseGlowBrighten(void) {
     }
 }
 
-/* func_801F57BC */
 MATCH static void Area_LighthouseGlowCycle(void) {
     Area_PaletteCopyRow(0x3, D_801F62CC[SELF(Actor)->timer & 3], 3, 3);
     Area_PaletteCopyRow(7, D_801F62DC[SELF(Actor)->timer & 0x3], 6, 9);
@@ -966,16 +921,13 @@ MATCH s32 func_801F5880(s32 x, s32 y) {
     return 1;
 }
 
-/* func_801F599C */
 MATCH static void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 7;
 }
 
-/* func_801F59DC */
 #include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
 
-/* func_801F5A08 */
 MATCH static void Area_AnswerPickScript(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {
@@ -988,54 +940,44 @@ MATCH static void Area_AnswerPickScript(void) {
     }
 }
 
-/* func_801F5A58 */
 MATCH static void Area_LighthouseEnableSceneMode(void) {
     g_AreaSceneMode = 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
 }
 
-/* func_801F5A84 */
 MATCH static void Area_LighthouseDisableSceneMode(void) {
     g_AreaSceneMode = 0;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
 }
 
-/* func_801F5AAC */
 MATCH static void Area_LighthouseSpawnType3AtMember0(void) {
     Area_ClaimPartyActor(0, D_801F6B28, 3);
 }
 
-/* func_801F5B2C */
 MATCH static void Area_LighthouseSpawnType4AtMember0(void) {
     Area_ClaimPartyActor(0, D_801F6B30, 4);
 }
 
-/* func_801F5BAC */
 MATCH static void Area_TakeFlameChrysm(void) {
     Item_Remove(ITEM_CATEGORY_WEAPON, WEAPON_FLAME_CHRYSM, 1, 0);
 }
 
-/* func_801F5BD8 */
 MATCH static void Area_LighthouseSetSceneEventFlag4(void) {
     SYS_SetFlag(g_SceneEventFlags, 4U);
 }
 
-/* func_801F5C00 */
 MATCH static void Area_LighthouseSpawnType2AtMember0(void) {
     Area_ClaimPartyActor(0, D_801F6B38, 2);
 }
 
-/* func_801F5C80 */
 MATCH static void Area_LighthouseSpawnType3AtMember1(void) {
     Area_ClaimPartyActor(1, D_801F6B40, 3);
 }
 
-/* func_801F5D00 */
 MATCH static void Area_LighthouseSpawnType3AtMember2(void) {
     Area_ClaimPartyActor(2, D_801F6B48, 3);
 }
 
-/* func_801F5D80 */
 MATCH static void Area_LighthouseLowerCameraWithSound(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY - 0x14;
@@ -1046,42 +988,34 @@ MATCH static void Area_LighthouseLowerCameraWithSound(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
-/* func_801F5E04 */
 MATCH static void Area_LighthouseSpawnType4AtMember1(void) {
     Area_ClaimPartyActor(1, D_801F62EC, 4);
 }
 
-/* func_801F5E84 */
 MATCH static void Area_LighthouseSpawnType4AtMember2(void) {
     Area_ClaimPartyActor(2, D_801F62EC, 4);
 }
 
-/* func_801F5F04 */
 MATCH static void Area_LighthouseSpawnType4AtMember0_801F5F04(void) {
     Area_ClaimPartyActor(0, D_801F62EC, 4);
 }
 
-/* func_801F5F84 */
 MATCH static void Area_LighthouseSpawnType1AtMember0(void) {
     Area_ClaimPartyActor(0, D_801F6B50, 1);
 }
 
-/* func_801F6004 */
 MATCH static void Area_LighthouseSpawnType3AtMember0_801F6004(void) {
     Area_ClaimPartyActor(0, D_801F6B58, 3);
 }
 
-/* func_801F6084 */
 MATCH static void Area_LighthouseInitActor4A(void) {
     Actor_InitSlot(0x4A);
 }
 
-/* func_801F60A4 */
 MATCH static void Area_LighthouseInitActor4C(void) {
     Actor_InitSlot(0x4C);
 }
 
-/* func_801F60C4 */
 MATCH static void func_801F60C4(void) {
     AreaLoad*    load;
     ScriptState* state;
@@ -1114,12 +1048,10 @@ MATCH static void func_801F60C4(void) {
     record->cursor = value;
 }
 
-/* func_801F61DC */
 MATCH static void Area_SetSceneMode2(void) {
     g_AreaSceneMode = 2;
 }
 
-/* func_801F61F0 */
 MATCH static void Actor_InitSlot(s32 type) {
     SpawnedActor* record;
     u8            slot;

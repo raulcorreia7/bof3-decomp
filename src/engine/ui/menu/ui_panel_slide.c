@@ -1,14 +1,12 @@
 /* The option, action and task panels: run, slide and position. */
 #include "engine/game/00/game_00.h"
 
-/* func_801996A8 */
 /* Runs the option panel step of its state, then draws it. */
 MATCH void UI_PanelRunOption(void) {
     g_MenuOptionStepHandlers[g_UIPanelCurrent->state]();
     func_801D7AD0(g_UIPanelCurrent);
 }
 
-/* func_801996FC */
 /* Moves the option panel right by 32 pixels to the screen width, then returns it to state 0. */
 MATCH void UI_PanelSlideOutOption(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
@@ -20,7 +18,6 @@ MATCH void UI_PanelSlideLeft(void) {
     MENU_SLIDE_PANEL_LEFT();
 }
 
-/* func_8019977C */
 /* Runs the action panel step of its state, then draws its item table. */
 MATCH void UI_PanelRunAction(void) {
     MenuPanelTask* task;
@@ -30,19 +27,16 @@ MATCH void UI_PanelRunAction(void) {
     func_801D5634(7, task->pos.vx, task->pos.vy, task->item_table, task->flags, task);
 }
 
-/* func_801997EC */
 /* Moves the action panel left by 32 pixels to x -170, then returns it to state 0. */
 MATCH void UI_PanelSlideOutMenu_801997EC(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_FLOOR_X);
 }
 
 /* Menu step that sets the cursor x position. */
-/* func_8019982C */
 MATCH void UI_PanelSetPosX(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
-/* func_8019986C */
 /* Runs the task panel step of its state, then draws its window and message text. */
 MATCH void UI_PanelRunTask(void) {
     s16 message_id;
@@ -57,19 +51,16 @@ MATCH void UI_PanelRunTask(void) {
     }
 }
 
-/* func_80199938 */
 /* Moves the task panel up by 16 pixels to y -20, then returns it to state 0. */
 MATCH void UI_PanelSlideOutTask(void) {
     MENU_RETREAT_PANEL(pos.vy, MENU_PANEL_STEP_Y, MENU_PANEL_HIDDEN_Y);
 }
 
-/* func_80199978 */
 /* Moves the task panel down by 16 pixels to y 16, then returns it to state 0. */
 MATCH void UI_PanelSlideInTaskTop(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 16);
 }
 
-/* func_801999B8 */
 /* Moves the task panel down by 16 pixels to y 40, then returns it to state 0. */
 MATCH void UI_PanelSlideInTaskLow(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 40);

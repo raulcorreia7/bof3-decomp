@@ -4,10 +4,8 @@
 static void func_801F2F38(s32 index, s32 height);
 static void func_801F31DC(s32 depth, s32 height);
 
-/* func_801F2C48 */
 #include "overlays/area/shared/Area_RunStep.h"
 
-/* func_801F2C8C */
 MATCH static void Area_TidalCavesInnerRingStart(void) {
     Actor* actor;
 
@@ -27,7 +25,6 @@ MATCH static void func_801F2CB4(void) {
     }
 }
 
-/* func_801F2D0C */
 MATCH static void Area_TidalCavesInnerRingTurn(void) {
     func_801F2F38(SELF(Actor)->timer >= 12, D_801F3E90[SELF(Actor)->timer] << 4);
     SELF(Actor)->timer += 1;
@@ -42,7 +39,6 @@ MATCH static void Area_TidalCavesInnerRingTurn(void) {
     }
 }
 
-/* func_801F2DDC */
 MATCH static void Area_TidalCavesInnerRingHold(void) {
     if (SELF(Actor)->timer != 0) {
         func_801F2F38(1, D_801F3E90[SELF(Actor)->timer] << 4);
@@ -258,7 +254,6 @@ MATCH static void func_801F38E8(void) {
     }
 }
 
-/* func_801F3940 */
 MATCH static void Area_PlaceByFlags(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 81)) {
         SELF(Actor)->pos.x.fixed = 0x128000;
@@ -284,7 +279,6 @@ MATCH static void Area_PlaceByFlags(void) {
     g_ScriptState->cursor += 4;
 }
 
-/* func_801F3A60 */
 MATCH static void Area_PlaceByFlagPair(void) {
     s16 odd;
     s32 row;
@@ -362,7 +356,6 @@ MATCH void func_801F3B4C(void) {
 
 /* The step into Tidal Caves: the scene-event flags select one of the six entrance steps, and a
  * position inside that step's window starts scene 0x24 at the step. */
-/* func_801F3CD4 */
 MATCH s32 Area_TidalCavesInnerStepHook(s32 entry_x, s32 entry_y) {
     if (g_GameCellType != 0) {
         return 0;
@@ -408,7 +401,6 @@ MATCH s32 Area_TidalCavesInnerStepHook(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-/* func_801F3E54 */
 MATCH static void Area_TidalCavesInnerStartEvent(s32 state) {
     Scene_StartEvent(0x24, state);
 }

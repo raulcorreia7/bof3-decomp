@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801A253C */
 MATCH void Area_SetXFixed(Actor* entity) {
     s32    start_x;
     Actor* work;

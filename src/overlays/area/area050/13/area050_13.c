@@ -27,17 +27,14 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
-/* func_801F2CC0 */
 MATCH static s32 Area_AnswerComeBackAnytime(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA050_COME_BACK_ANYTIME);
 }
 
-/* func_801F2D04 */
 MATCH static void Area_AnswerComeBackAnytime_801F2D04(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA050_COME_BACK_ANYTIME);
 }
 
-/* func_801F2D48 */
 MATCH static void Area_SetCellCodes(void) {
     Area_CellSetCode(8, 37, 0x10);
     Area_CellSetCode(8, 38, 0x10);
@@ -45,7 +42,6 @@ MATCH static void Area_SetCellCodes(void) {
     Area_CellSetCode(8, 40, 0x10);
 }
 
-/* func_801F2DA0 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;

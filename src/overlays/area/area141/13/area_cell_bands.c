@@ -3,7 +3,6 @@
 #include "menu/save_data.h"
 
 /* Runs the area 141 cell-band scene: the two messages, the timed beat and the three bands the script retires. */
-/* func_801F3D28 */
 MATCH void Area_RyuDreamEvent(void) {
     u8* request;
 
@@ -134,7 +133,6 @@ MATCH void Area_RyuDreamEvent(void) {
 
 /* Area_StartSceneTrigger */
 /* Area_StartSceneTrigger */
-/* func_801F4158 */
 MATCH static u8 Area_StartSceneTrigger(u8 x, u8 y) {
     AREA_START_SCENE_TRIGGER(D_801F4DD4, 2, 0x34);
 }
@@ -159,7 +157,6 @@ MATCH static void func_801F4230(Actor* actor) {
     }
 }
 
-/* func_801F4300 */
 MATCH void Area_CellSetRun(u8* table, u8 arg) {
     u8 count;
     u8 i;
@@ -176,7 +173,6 @@ MATCH void Area_CellSetRun(u8* table, u8 arg) {
     }
 }
 
-/* func_801F4400 */
 MATCH static void Area_SpawnPairAnimated(void) {
     s32 first;
     s32 second;
@@ -203,7 +199,6 @@ MATCH static void Area_SpawnPairAnimated(void) {
     }
 }
 
-/* func_801F4508 */
 MATCH static void Area_SpawnOneAnimated(void) {
     u8 slot;
 
@@ -216,7 +211,6 @@ MATCH static void Area_SpawnOneAnimated(void) {
     }
 }
 
-/* func_801F4584 */
 MATCH void Area_SpawnPair(void) {
     s32 first;
     s32 second;
@@ -265,7 +259,6 @@ MATCH void func_801F4674(void) {
     }
 }
 
-/* func_801F4764 */
 MATCH void Area_SpawnOne(void) {
     u8 slot;
 

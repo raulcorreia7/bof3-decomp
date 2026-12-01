@@ -7,12 +7,10 @@
 /* Runs one route step script: facing 5 requests script 0x41 and facing 3 requests 0x40, the reverse of the script ids in CHAR_RUN_STEP_SCRIPT (plchar.h). */
 #include "overlays/plchar/shared/PlChar_AdvanceFacingTurn.h"
 
-/* func_801CFB30 */
 MATCH void PlChar_RunLinkSlotMode(void) {
     SYS_DISPATCH_TASK(g_PlCharLinkSlotModeHandlers, 2, g_Self);
 }
 
-/* func_801CFB74 */
 MATCH void PlChar_StartFreeFacing(void) {
     CHAR_START_FREE_FACING;
 }
@@ -21,10 +19,8 @@ MATCH void PlChar_StartFreeFacing(void) {
 
 #include "overlays/plchar/shared/PlChar_PollScriptRequest.h"
 
-/* func_801CFF20 */
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
-/* func_801CFF64 */
 #include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
 Callback g_PlCharRyuRouteModeStepHandlers[3] = {func_801CE448, func_801CE628, func_801B2D54};

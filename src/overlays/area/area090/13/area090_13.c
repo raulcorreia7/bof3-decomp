@@ -5,6 +5,5 @@
 
 #include "overlays/area/shared/func_801F2C04.h"
 
-/* func_801F2C5C */
 MATCH static void Area_DoNothing(void) {
 }

@@ -15,13 +15,10 @@ static inline BattleWorkImage* BMagic_MemberImage(PartyMember* member) {
     return (BattleWorkImage*)member;
 }
 
-/* D_801EEC40 */
 extern StepHandlers4 g_BMagicWeretigerChildStepHandlers;
-/* D_801EEC50 */
 extern StepHandlers3 g_BMagicWeretigerCopyStepHandlers;
 /* The five step handlers of BMagic_WeretigerBurstRun, copied to the stack and run by header.step. */
 extern StepHandlers5 D_801EEC5C;
-/* D_801EEC70 */
 extern StepHandlers3 g_BMagicWeretigerImageStepHandlers;
 
 /* The screen offset of the ring centre from a battler, by facing. */
@@ -57,7 +54,6 @@ ASSERT_SIZE(Magic064Ring, 0x1C);
 #define MAGIC064_RING_COUNT 0xC0
 
 extern u16 D_80149336;
-/* D_8014933D */
 extern u8  g_AreaCellPacketCount;
 
 extern Magic064Ring  D_801F13B4[MAGIC064_RING_COUNT];

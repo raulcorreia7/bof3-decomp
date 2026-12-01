@@ -7,7 +7,6 @@
 static void Scene_BoostCounterDraw(void);
 static void Scene_DrawBeamLine(s32* pos_a, s32* pos_b, u8 shade);
 
-/* func_801F71B8 */
 MATCH void Scene_RunActorStep(void) {
     SYS_DISPATCH_TASK(g_SceneActorStepHandlers, 2, g_Self);
 }
@@ -52,7 +51,6 @@ MATCH void func_801F71FC(void) {
         D_801FD288.half = (value & BYTE_MASK) | bits;                                               \
     }
 
-/* func_801F7240 */
 MATCH void Scene_StepCounter(void) {
     SCENA12_STEP_COUNTER();
 }
@@ -66,27 +64,22 @@ MATCH void Scene_StepCounter(void) {
         Actor_Clear();                                                                                                \
     }
 
-/* func_801F7348 */
 MATCH void Scene_StartScript(void) {
     SCENA12_START_SCRIPT();
 }
 
-/* func_801F73CC */
 MATCH void Scene_RunActorStep_801F73CC(void) {
     SYS_DISPATCH_TASK(D_801FD190, 2, g_Self);
 }
 
-/* func_801F7410 */
 MATCH void Scene_StepCounter_801F7410(void) {
     SCENA12_STEP_COUNTER();
 }
 
-/* func_801F7518 */
 MATCH void Scene_StartScript_801F7518(void) {
     SCENA12_START_SCRIPT();
 }
 
-/* func_801F759C */
 MATCH void Scene_BoostCounterRun(void) {
     Scene_BoostCounterDraw();
     if ((g_GameStateIndex != GAME_REQUEST_MESSAGE) && (g_GameEntryState != GAME_MODE_MESSAGE)) {
@@ -94,7 +87,6 @@ MATCH void Scene_BoostCounterRun(void) {
     }
 }
 
-/* func_801F75EC */
 MATCH static void Scene_BoostCounterDraw(void) {
     char* buffer;
     char* fmt;
@@ -110,7 +102,6 @@ MATCH static void Scene_BoostCounterDraw(void) {
 
 #include "shared/Menu_DrawHeaderBar.h"
 
-/* func_801F7BA8 */
 #include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 MATCH void func_801F7BEC(void) {
@@ -148,12 +139,10 @@ MATCH void func_801F7C24(void) {
     }
 }
 
-/* func_801F7E14 */
 MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-/* func_801F7E34 */
 MATCH static void Scene_DrawBeamLine(s32* pos_a, s32* pos_b, u8 shade) {
     LINE_F2* prim;
     DVECTOR  xy;
@@ -173,12 +162,10 @@ MATCH static void Scene_DrawBeamLine(s32* pos_a, s32* pos_b, u8 shade) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
-/* func_801F7F28 */
 MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
-/* func_801F7F64 */
 MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
@@ -433,12 +420,10 @@ MATCH void func_801F7F78(void) {
     D_80146872 = 2;
 }
 
-/* func_801F886C */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-/* func_801F88A8 */
 MATCH void Scene_ModeIdle(void) {
 }
 
@@ -486,7 +471,6 @@ MATCH void func_801F894C(void) {
     }
 }
 
-/* func_801F89FC */
 MATCH void Scene_ModeIdle_801F89FC(void) {
 }
 

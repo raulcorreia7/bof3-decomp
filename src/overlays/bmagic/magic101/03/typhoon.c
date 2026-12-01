@@ -4,7 +4,6 @@
 static void BMagic_TyphoonDrawFan(void);
 static void BMagic_TyphoonSpiralDraw(void);
 
-/* func_801EEC18 */
 MATCH void BMagic_TyphoonTask(void) {
     StepHandlers5 handlers;
 
@@ -15,7 +14,6 @@ MATCH void BMagic_TyphoonTask(void) {
     }
 }
 
-/* func_801EECCC */
 MATCH void BMagic_TyphoonStart(void) {
     u32 slot;
     u32 counter;
@@ -51,7 +49,6 @@ MATCH void BMagic_TyphoonStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-/* func_801EEE68 */
 MATCH void BMagic_TyphoonHit(void) {
     u8 timer;
 
@@ -65,7 +62,6 @@ MATCH void BMagic_TyphoonHit(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.h"
 
-/* func_801EEF20 */
 MATCH void BMagic_TyphoonWait(void) {
     u8 timer;
 
@@ -80,7 +76,6 @@ MATCH void BMagic_TyphoonWait(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* func_801EF07C */
 MATCH static void BMagic_TyphoonDrawFan(void) {
     POLY_G3* prim;
     long     depth;
@@ -115,18 +110,14 @@ MATCH static void BMagic_TyphoonDrawFan(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801EF310 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* BMagic_TyphoonSpiralRun */
 /* BMagic_TyphoonSpiralRun */
-/* func_801EF354 */
 MATCH void BMagic_TyphoonSpiralRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFCE8, BMagic_TyphoonSpiralSetMatrix, BMagic_TyphoonSpiralDraw);
 }
 
-/* func_801EF3DC */
 MATCH void BMagic_TyphoonSpiralStart(void) {
     PartyMember* member;
     u8           counter;
@@ -151,7 +142,6 @@ MATCH void BMagic_TyphoonSpiralStart(void) {
     }
 }
 
-/* func_801EF4DC */
 MATCH void BMagic_TyphoonSpiralGrow(void) {
     PartyMember* effect;
     s32          wave;
@@ -168,7 +158,6 @@ MATCH void BMagic_TyphoonSpiralGrow(void) {
     }
 }
 
-/* func_801EF580 */
 MATCH void BMagic_TyphoonSpiralHold(void) {
     PartyMember* effect;
     PartyMember* effect_for_facing;
@@ -230,7 +219,6 @@ MATCH void func_801EF700(void) {
     }
 }
 
-/* func_801EF78C */
 MATCH void BMagic_TyphoonSpiralSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
@@ -246,7 +234,6 @@ MATCH void BMagic_TyphoonSpiralSetMatrix(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-/* func_801EF88C */
 MATCH static void BMagic_TyphoonSpiralDraw(void) {
     POLY_G4* prim;
     long     depth;

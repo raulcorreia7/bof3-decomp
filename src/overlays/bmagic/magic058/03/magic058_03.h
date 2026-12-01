@@ -9,7 +9,6 @@ extern u8  D_801EC2E4;
 /* The scratchpad base read as a halfword: the radius the range test uses. */
 extern s16 g_ScratchPadHalves;
 
-/* D_801EEC04 */
 extern StepHandlers3 g_BMagicSanctuaryStepHandlers;
 extern StepHandlers3 D_801EEC10;
 extern StepHandlers3 D_801EEC1C;

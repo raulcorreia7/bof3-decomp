@@ -3,7 +3,6 @@
 
 #include "overlays/scenario/shared/Scene_AppendTrailDots.h"
 
-/* func_801D147C */
 MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
     DVECTOR  screen;
     DVECTOR  point;
@@ -40,7 +39,6 @@ MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
     } while ((i & BYTE_MASK) < 32U);
 }
 
-/* func_801D1678 */
 MATCH void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity) {
     POLY_G4* prim;
     TILE*    segment;
@@ -98,7 +96,6 @@ MATCH void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity) {
     }
 }
 
-/* func_801D199C */
 MATCH void Scene_Scenario15OrbClearSparks(void) {
     u8             i;
     AreaSpawnSlot* slot;
@@ -109,7 +106,6 @@ MATCH void Scene_Scenario15OrbClearSparks(void) {
     }
 }
 
-/* func_801D19C8 */
 MATCH void Scene_Scenario15OrbSpawnSpark(void) {
     u8             i;
     AreaSpawnSlot* slot;
@@ -131,7 +127,6 @@ MATCH void Scene_Scenario15OrbSpawnSpark(void) {
     }
 }
 
-/* func_801D1A60 */
 MATCH s32 Scene_Scenario15OrbDrawSparks(void) {
     MATRIX         matrix;
     u8             i;
@@ -156,7 +151,6 @@ MATCH s32 Scene_Scenario15OrbDrawSparks(void) {
 
 #include "shared/Area_DrawSpawnSlot.h"
 
-/* func_801D1CD4 */
 MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
     SpinEffect* work;
     POLY_G3*    prim;
@@ -210,7 +204,6 @@ MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
 
 static void Scene_Scenario15RingDrawRing(s32* pos, s32 vx, s32 vy);
 
-/* func_801D2088 */
 MATCH void Scene_Scenario15OrbDrawShards(void) {
     MATRIX      matrix;
     SpinEffect* spin;
@@ -231,7 +224,6 @@ MATCH void Scene_Scenario15OrbDrawShards(void) {
     } while ((i & BYTE_MASK) < 0x20U);
 }
 
-/* func_801D2138 */
 MATCH void Scene_SwapWords(s32* first, s32* second) {
     s32 folded;
     s32 swapped;
@@ -243,13 +235,11 @@ MATCH void Scene_SwapWords(s32* first, s32* second) {
     *first ^= swapped;
 }
 
-/* func_801D2170 */
 MATCH static void Scene_Scenario15DissolveRun(void) {
     SYS_DISPATCH_TASK(g_Scenario15DissolveModes, 1, g_Self);
 }
 
 /* Spawn an actor from the current one's record, start its script when it is drawn, and advance the mode. */
-/* func_801D21B4 */
 MATCH void Scene_Scenario15DissolveSpawnCopy(void) {
     u8            slot;
     SpawnedActor* spawned_actor;
@@ -292,7 +282,6 @@ MATCH void Scene_Scenario15DissolveSpawnCopy(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801D23A0 */
 MATCH void Scene_Scenario15DissolveCapture(void) {
     u8     mode;
     RECT   rect;
@@ -312,10 +301,8 @@ MATCH void Scene_Scenario15DissolveCapture(void) {
     }
 }
 
-/* func_801D2474 */
 MATCH void Scene_Scenario15DissolveSampleDots(void){SCENE_APPEND_TRAIL_DOTS()}
 
-/* func_801D26BC */
 MATCH void Scene_Scenario15DissolveScatterDots(void) {
     u8        order[16];
     u16       i;
@@ -374,7 +361,6 @@ MATCH void Scene_Scenario15DissolveScatterDots(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
 }
 
-/* func_801D2934 */
 MATCH void Scene_Scenario15DissolveStepDots(void) {
     Actor*    actor;
     TrailDot* dot;
@@ -414,17 +400,14 @@ MATCH void Scene_Scenario15DissolveStepDots(void) {
     }
 }
 
-/* func_801D2B44 */
 MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-/* func_801D2B64 */
 MATCH static void Scene_Scenario15RingRun(void) {
     SYS_DISPATCH_TASK(g_Scenario15RingModes, 1, g_Self);
 }
 
-/* func_801D2BA8 */
 MATCH void Scene_Scenario15RingStart(void) {
     Actor* work;
 
@@ -438,7 +421,6 @@ MATCH void Scene_Scenario15RingStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
 }
 
-/* func_801D2C00 */
 MATCH void Scene_Scenario15RingGrow(void) {
     Actor* work;
     u8     timer;
@@ -457,7 +439,6 @@ MATCH void Scene_Scenario15RingGrow(void) {
 }
 
 /* Runs the actor's speed up over 20 steps, then reverses the accumulated speed and hands over to the next mode. */
-/* func_801D2C94 */
 MATCH void Scene_Scenario15RingRewind(void) {
     Actor* work;
     Actor* actor;
@@ -488,7 +469,6 @@ MATCH void Scene_Scenario15RingRewind(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
 }
 
-/* func_801D2D5C */
 MATCH void Scene_Scenario15RingShrink(void) {
     Actor* work;
     Actor* work2;
@@ -508,13 +488,11 @@ MATCH void Scene_Scenario15RingShrink(void) {
     }
 }
 
-/* func_801D2DEC */
 MATCH static void Scene_Scenario15ReformRun(void) {
     SYS_DISPATCH_TASK(g_Scenario15ReformModes, 1, g_Self);
 }
 
 /* At script value 0x29 spawn an actor from the current one's record and run its script, then advance the mode. */
-/* func_801D2E30 */
 MATCH void Scene_Scenario15ReformSpawnCopy(void) {
     u8            slot;
     SpawnedActor* spawned_actor;
@@ -550,7 +528,6 @@ MATCH void Scene_Scenario15ReformSpawnCopy(void) {
     }
 }
 
-/* func_801D2FD8 */
 MATCH void Scene_Scenario15ReformCapture(void) {
     u8     mode;
     RECT   rect;
@@ -570,10 +547,8 @@ MATCH void Scene_Scenario15ReformCapture(void) {
     }
 }
 
-/* func_801D30AC */
 MATCH void Scene_Scenario15ReformSampleDots(void){SCENE_APPEND_TRAIL_DOTS()}
 
-/* func_801D32F4 */
 MATCH void Scene_Scenario15ReformScatterDots(void) {
     u8        order[16];
     u16       i;
@@ -624,7 +599,6 @@ MATCH void Scene_Scenario15ReformScatterDots(void) {
 }
 
 /* Step the dot trail: move and draw each live dot, then advance when the countdown ends. */
-/* func_801D34F0 */
 MATCH void Scene_Scenario15ReformGatherDots(void) {
     TrailDot* dot;
     u16       i;
@@ -653,12 +627,10 @@ MATCH void Scene_Scenario15ReformGatherDots(void) {
     }
 }
 
-/* func_801D369C */
 MATCH void Scene_ClearActor_801D369C(void) {
     Actor_Clear();
 }
 
-/* func_801D36BC */
 MATCH static void Scene_Scenario15RingDrawRing(s32* point, s32 orange_radius, s32 black_radius) {
     VECTOR   vertex;
     DVECTOR  inner;

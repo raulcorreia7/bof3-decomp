@@ -4,7 +4,6 @@
 static void Battle_PlayPoseActor(void);
 static void Battle_StartPoseActor(void);
 
-/* func_801E63C0 */
 MATCH void Battle_UpdateScreenFlash(void) {
     StepHandlers3 handlers;
 
@@ -12,7 +11,6 @@ MATCH void Battle_UpdateScreenFlash(void) {
     handlers.steps[((u8*)(D_801EC2E0))[1]]();
 }
 
-/* func_801E6420 */
 MATCH void Battle_StartScreenFlash(void) {
     BattleEffect* slot;
 
@@ -25,7 +23,6 @@ MATCH void Battle_StartScreenFlash(void) {
     D_801EC2E0->header.mode++;
 }
 
-/* func_801E64B4 */
 MATCH void Battle_RaiseScreenFlash(void) {
     BattleEffect* slot;
     s32           shade;
@@ -49,7 +46,6 @@ MATCH void Battle_RaiseScreenFlash(void) {
     D_801EC2E0->arg.count = 2;
 }
 
-/* func_801E65F8 */
 MATCH void Battle_LowerScreenFlash(void) {
     BattleEffect* slot;
     s32           shade;
@@ -76,7 +72,6 @@ MATCH void Battle_LowerScreenFlash(void) {
     Effect_Reset();
 }
 
-/* func_801E6724 */
 MATCH void Battle_UpdatePoseActor(void) {
     Callback handlers[2] = {Battle_StartPoseActor, Battle_PlayPoseActor};
 
@@ -85,7 +80,6 @@ MATCH void Battle_UpdatePoseActor(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801E679C */
 MATCH static void Battle_StartPoseActor(void) {
     PartyMember* work;
     u8*          table;
@@ -116,7 +110,6 @@ MATCH static void Battle_StartPoseActor(void) {
     Area_AddActor();
 }
 
-/* func_801E68EC */
 MATCH static void Battle_PlayPoseActor(void) {
     if (Script_AnimStepLoop() & BYTE_MASK) {
         Effect_Reset();
@@ -125,7 +118,6 @@ MATCH static void Battle_PlayPoseActor(void) {
     Area_AddActor();
 }
 
-/* func_801E6930 */
 MATCH void Battle_UpdateScreenFade(void) {
     StepHandlers3 handlers;
 
@@ -133,7 +125,6 @@ MATCH void Battle_UpdateScreenFade(void) {
     handlers.steps[((u8*)(D_801EC2E0))[1]]();
 }
 
-/* func_801E6990 */
 MATCH void Battle_StartScreenFade(void) {
     PartyMember* work;
 
@@ -142,7 +133,6 @@ MATCH void Battle_StartScreenFade(void) {
     work->header.mode++;
 }
 
-/* func_801E69C0 */
 MATCH void Battle_RaiseScreenFade(void) {
     u8 shade;
     u8 next;
@@ -159,7 +149,6 @@ MATCH void Battle_RaiseScreenFade(void) {
     }
 }
 
-/* func_801E6A54 */
 MATCH void Battle_HoldScreenFade(void) {
     volatile PartyMember* work;
     u8                    shade;
@@ -175,7 +164,6 @@ MATCH void Battle_HoldScreenFade(void) {
     Battle_DrawFadeTile(0, 0, 11);
 }
 
-/* func_801E6AA0 */
 MATCH void Battle_DispatchScreenEffectMode(void) {
     StepHandlers3 handlers;
 
@@ -203,7 +191,6 @@ MATCH void func_801E6B28(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* func_801E6BC8 */
 MATCH void Battle_ScreenFlashWaitAnim(void) {
     if (Script_AnimStepLoop() != 0u) {
         SELF(PartyMember)->header.mode++;
@@ -211,7 +198,6 @@ MATCH void Battle_ScreenFlashWaitAnim(void) {
     }
 }
 
-/* func_801E6C20 */
 MATCH void Battle_ScreenFlashCountdown(void) {
     volatile u16* gate;
     u8            count;

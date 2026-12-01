@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/func_801EEC24.h"
 
-/* func_801EEC90 */
 MATCH static void BMagic_RestTintSet(void) {
     PartyMember** actor;
 
@@ -15,7 +14,6 @@ MATCH static void BMagic_RestTintSet(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* func_801EED2C */
 MATCH void Effect_BrightenPalette(void) {
     /* kept: a helper taking the step shares func_801EF0F8's body but drops retail's 16-byte frame here, 4 bytes short; the channels need ++ and --. */
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r++;
@@ -26,7 +24,6 @@ MATCH void Effect_BrightenPalette(void) {
     }
 }
 
-/* func_801EEE40 */
 MATCH static void BMagic_RestDim(void) {
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r--;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.g--;
@@ -44,7 +41,6 @@ MATCH static void BMagic_RestDim(void) {
 
 #include "shared/Effect_PlayOnce.h"
 
-/* func_801EF000 */
 MATCH void BMagic_RestTaskB(void) {
     StepHandlers4 handlers;
 
@@ -63,7 +59,6 @@ MATCH void func_801EF0F8(void) {
     }
 }
 
-/* func_801EF20C */
 MATCH void BMagic_RestLighten(void) {
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r++;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.g++;

@@ -16,7 +16,6 @@ extern s8 D_80181B00[][2];
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 
 /* The state handler tables the dispatchers index. */
-/* D_801F5434 */
 extern Callback  g_AreaModeHandlers[];
 extern CellBlock D_801F543C[4];
 extern Callback  D_801F544C[];
@@ -37,9 +36,7 @@ extern Callback  D_801F544C[];
 
 extern Callback            D_801F5454[];
 extern Callback            D_801F545C[];
-/* D_801F5C94 */
 extern Callback            g_AreaSubStepHandlers[];
-/* D_801F5C9C */
 extern PartyMemberMessages g_PartyMemberMessages[3];
 extern SceneTrigger        D_801F5CC0[];
 /* The stage table: the route index, the stage length and the next stage code. */

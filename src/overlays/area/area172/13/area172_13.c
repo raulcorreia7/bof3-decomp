@@ -10,7 +10,6 @@ static void func_801F47F0(void);
 static void Area_TeepoFightDrawPanel(s16 x, s16 y);
 static void Area_TeepoDrawShade(s32 x, s32 y);
 
-/* func_801F2C04 */
 MATCH static s32 Area_TeepoFlashRun(void) {
     SYS_DISPATCH_BYTE(D_801F507C, SELF(Actor)->header.mode);
 }
@@ -52,7 +51,6 @@ MATCH static void func_801F2C84(void) {
     Area_TeepoRedrawSprites();
 }
 
-/* func_801F2D20 */
 MATCH static void Area_TeepoFlashHold(void) {
     Area_TeepoDrawScreenTint(2);
     Area_TeepoRedrawSprites();
@@ -68,7 +66,6 @@ MATCH static void func_801F2D48(void) {
     SELF(Actor)->header.mode = 4;
 }
 
-/* func_801F2D98 */
 MATCH static void Area_TeepoFlashOut(void) {
     PartyMember* work;
 
@@ -82,12 +79,10 @@ MATCH static void Area_TeepoFlashOut(void) {
 
 #include "shared/Area_DrawScreenTint.h"
 
-/* func_801F2DF4 */
 MATCH static void Area_TeepoDrawScreenTint(s32 blend_mode) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, GetTPage(TPAGE_DEPTH_4BIT, blend_mode & BYTE_MASK, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
-/* func_801F2ED8 */
 MATCH static void Area_TeepoRedrawSprites(void) {
     Actor* saved;
     u8     i;
@@ -108,12 +103,10 @@ MATCH static void Area_TeepoRedrawSprites(void) {
     g_Self = saved;
 }
 
-/* func_801F2FF0 */
 MATCH static void Area_TeepoRingRun(void) {
     SYS_DISPATCH_BYTE(D_801F507C + 0x14, SELF(Actor)->header.mode);
 }
 
-/* func_801F3034 */
 MATCH static void Area_TeepoRingStart(void) {
     Actor* work;
 
@@ -123,7 +116,6 @@ MATCH static void Area_TeepoRingStart(void) {
     SELF(Actor)->header.mode++;
 }
 
-/* func_801F3064 */
 MATCH static void Area_TeepoRingGrow(void) {
     u16 screen_x;
     u8  mode;
@@ -138,7 +130,6 @@ MATCH static void Area_TeepoRingGrow(void) {
     }
 }
 
-/* func_801F30F8 */
 MATCH static void Area_TeepoRingWaitCue(void) {
     s32 i;
     s32 value;
@@ -162,7 +153,6 @@ MATCH static void Area_TeepoRingWaitCue(void) {
     }
 }
 
-/* func_801F31D0 */
 MATCH static void Area_TeepoRingBurst(void) {
     SpinEffect* spin;
     u8          i;
@@ -187,7 +177,6 @@ MATCH static void Area_TeepoRingBurst(void) {
     }
 }
 
-/* func_801F32E8 */
 MATCH static void Area_TeepoRingFade(void) {
     u8 phase = SELF(Actor)->work[3];
 
@@ -204,7 +193,6 @@ MATCH static void Area_TeepoRingFade(void) {
     }
 }
 
-/* func_801F3374 */
 MATCH static void Area_TeepoRingEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         g_ScenarioState.step = 0x14;
@@ -212,12 +200,10 @@ MATCH static void Area_TeepoRingEnd(void) {
     }
 }
 
-/* func_801F33AC */
 MATCH static void Area_TeepoBurstRun(void) {
     SYS_DISPATCH_BYTE(D_801F507C + 0x2C, SELF(Actor)->header.mode);
 }
 
-/* func_801F33F0 */
 MATCH static void Area_TeepoBurstStart(void) {
     Actor* work;
     Actor* actor;
@@ -230,7 +216,6 @@ MATCH static void Area_TeepoBurstStart(void) {
     g_AreaDrawFlags = 0;
 }
 
-/* func_801F342C */
 MATCH static void Area_TeepoBurstFlash(void) {
     u8*    cell_1;
     u8*    cell_2;
@@ -259,7 +244,6 @@ MATCH static void Area_TeepoBurstFlash(void) {
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
 }
 
-/* func_801F34D8 */
 MATCH static void Area_TeepoBurstRise(void) {
     s32     pos[3];
     DVECTOR screen;
@@ -286,7 +270,6 @@ MATCH static void Area_TeepoBurstRise(void) {
     }
 }
 
-/* func_801F35D8 */
 MATCH static void Area_TeepoBurstFall(void) {
     s32     pos[3];
     DVECTOR screen;
@@ -315,7 +298,6 @@ MATCH static void Area_TeepoBurstFall(void) {
 
 #include "overlays/area/shared/Area_DrawRadialLight.h"
 
-/* func_801F36C0 */
 MATCH static void Area_TeepoDrawRing(void* position, s32 radius, s32 colors) {
     Area_DrawRadialLight(position, radius, colors, 4);
 }
@@ -364,7 +346,6 @@ MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
     } while ((u16)angle < ONE);
 }
 
-/* func_801F3BFC */
 MATCH static void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
     SpinEffect* work;
     POLY_G3*    prim;
@@ -416,7 +397,6 @@ MATCH static void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
 
 #include "shared/Area_InitSpin.h"
 
-/* func_801F3FAC */
 MATCH static void Area_TeepoDrawDebris(void) {
     MATRIX matrix;
     s32    spin;
@@ -437,7 +417,6 @@ MATCH static void Area_TeepoDrawDebris(void) {
     } while ((i & BYTE_MASK) < 0x20U);
 }
 
-/* func_801F4060 */
 MATCH static void Area_TeepoDrawFlash(s16 level) {
     TILE* tile;
     u8    shade;
@@ -460,7 +439,6 @@ MATCH static void Area_TeepoDrawFlash(s16 level) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-/* func_801F4138 */
 MATCH static void Area_TeepoDrawBurst(s16 centre_x, s16 centre_y, s16 radius, s16 centre_shade, s16 arc_shade) {
     POLY_G3* prim;
     s32      phase;
@@ -503,12 +481,10 @@ MATCH static void Area_TeepoDrawBurst(s16 centre_x, s16 centre_y, s16 radius, s1
     } while (i < 0x20);
 }
 
-/* func_801F4324 */
 MATCH static void Area_TeepoFightClearEventFlag78(void) {
     SYS_ClearFlag(g_SceneEventFlags, 78);
 }
 
-/* func_801F434C */
 MATCH static void Area_TeepoFightSkipScriptIfReiPresent(void) {
     u8 size;
     u8 i;
@@ -526,7 +502,6 @@ MATCH static void Area_TeepoFightSkipScriptIfReiPresent(void) {
     }
 }
 
-/* func_801F43C8 */
 MATCH static void Area_TeepoFightRunFall(void) {
     SYS_DISPATCH_BYTE(D_801F507C + 0x16F4, SELF(Actor)->work[1]);
 }
@@ -551,7 +526,6 @@ MATCH static void func_801F440C(void) {
 
 /* Caller-side view: retail narrows the result into the height local through
  * the full word, so the call keeps its local s32 return view. */
-/* func_801F44C4 */
 MATCH static void Area_TeepoFightFallStep(void) {
     s16 height;
 
@@ -585,12 +559,10 @@ MATCH static void Area_TeepoFightFallStep(void) {
     Area_ScrollAdvance(COORD_INT(SELF(Actor)->pos.z));
 }
 
-/* func_801F471C */
 MATCH static void Area_TeepoFightRunSlide(void) {
     SYS_DISPATCH_BYTE(D_801F507C + 0x16FC, SELF(Actor)->work[1]);
 }
 
-/* func_801F4760 */
 MATCH static void Area_TeepoSlideStart(void) {
     Actor* work;
 
@@ -611,7 +583,6 @@ MATCH static void func_801F47F0(void) {
     AREA_FADE_ACTOR_TINT_BODY(2);
 }
 
-/* func_801F491C */
 MATCH static void Area_TeepoDrift(void) {
     Actor* work;
     Actor* other;
@@ -629,7 +600,6 @@ MATCH static void Area_TeepoDrift(void) {
     }
 }
 
-/* func_801F49DC */
 MATCH static void Area_TeepoFightSpawnEffect92(void) {
     s32 actor_index;
 
@@ -644,7 +614,6 @@ MATCH static void Area_TeepoFightSpawnEffect92(void) {
     }
 }
 
-/* func_801F4AAC */
 MATCH static void Area_TeepoFightTintOn(void) {
     Actor* work;
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
@@ -655,7 +624,6 @@ MATCH static void Area_TeepoFightTintOn(void) {
     work->tint.steps.delta.r      = -0x40;
 }
 
-/* func_801F4AF4 */
 MATCH static void Area_TeepoFightTintOff(void) {
     Actor* work;
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
@@ -680,7 +648,6 @@ MATCH static void func_801F4B3C(void) {
     }
 }
 
-/* func_801F4BC0 */
 MATCH void Area_TeepoFightEvent(void) {
     s8* state;
 
@@ -716,7 +683,6 @@ MATCH void Area_TeepoFightEvent(void) {
 /* Script condition: with g_GameCellType clear, x is exactly 0x248000, y falls in the
  * 0x35..0x37 block and g_Game.members[0].facing is 0, 6 or 7; the match starts the script and
  * queues g_SceneEventState.mode = 0x23. */
-/* func_801F4CC4 */
 MATCH s32 Area_TeepoStepHook(s32 x, s32 y) {
     if (g_GameCellType == 0) {
         if (x == TO_COORD(36) + COORD_HALF && (FIX_INT(y) - 53) < 3U && ((g_Game.members[0].facing - 6) < 2U || g_Game.members[0].facing == FACING_UP_LEFT)) {
@@ -727,12 +693,10 @@ MATCH s32 Area_TeepoStepHook(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801F4D58 */
 MATCH static void Area_TeepoInitCell(void) {
     Area_CellSetCode(9, 3, 0x50);
 }
 
-/* func_801F4D80 */
 MATCH static void Area_TeepoPanelRun(void) {
     SYS_DISPATCH_BYTE(D_801F507C + 0x1714, SELF(Actor)->header.mode);
 }
@@ -746,7 +710,6 @@ MATCH static void func_801F4DC4(void) {
     work->header.mode = 1;
 }
 
-/* func_801F4DE0 */
 MATCH static void Area_TeepoPanelGrow(void) {
     Actor* work;
     u16    screen_x;
@@ -764,13 +727,11 @@ MATCH static void Area_TeepoPanelGrow(void) {
     Area_TeepoDrawShade((s16)SELF(Actor)->screen_x, 0xC8);
 }
 
-/* func_801F4E68 */
 MATCH static void Area_TeepoPanelHold(void) {
     Area_TeepoFightDrawPanel(220, 200);
 }
 
 /* Draws the 64x32 textured panel with its top left corner at (x, y). */
-/* func_801F4E8C */
 MATCH static void Area_TeepoFightDrawPanel(s16 x, s16 y) {
     POLY_FT4* prim;
 
@@ -784,7 +745,6 @@ MATCH static void Area_TeepoFightDrawPanel(s16 x, s16 y) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-/* func_801F4F70 */
 MATCH static void Area_TeepoDrawShade(s32 x, s32 y) {
     POLY_G4* poly;
 

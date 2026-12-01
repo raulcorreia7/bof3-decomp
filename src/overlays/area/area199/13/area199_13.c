@@ -6,7 +6,6 @@ static void Area_DrawLightPillar(void);
 static void Area_DrawRisingGlow(void);
 void        func_801F2E14(void);
 
-/* func_801F2C04 */
 MATCH static s32 Area_RunSceneMode(void) {
     Callback handler;
 
@@ -101,7 +100,6 @@ MATCH void func_801F2E14(void) {
 
 /* Draws the area backdrop: the two opening panels, then the cell sprites of the payload table,
  * scrolled by y_offset. */
-/* func_801F2E80 */
 MATCH void Area_DrawBackdrop(s32 y_offset) {
     RECT*     window;
     POLY_FT4* prim;
@@ -163,7 +161,6 @@ MATCH void Area_DrawBackdrop(s32 y_offset) {
 #define AREA199_TRAIL_PART_WORD ((0x2580u << 16) | 0x8000u)
 
 /* Stages each member's walked cells and draws both trail rows at every live cell. */
-/* func_801F3398 */
 MATCH static void Area_DrawMemberTrails(void) {
     POLY_FT4* prim;
     POLY_FT4* quad;
@@ -215,7 +212,6 @@ MATCH static void Area_DrawMemberTrails(void) {
 }
 
 /* Draws the rising glow: a disc that grows and brightens with the timer and four rings that close in on it. */
-/* func_801F36DC */
 MATCH static void Area_DrawRisingGlow(void) {
     s32 radius;
     s32 size;
@@ -250,7 +246,6 @@ MATCH static void Area_DrawRisingGlow(void) {
 }
 
 /* Draws a shaded ring around a screen position. */
-/* func_801F3AB0 */
 MATCH static void Area_DrawShadedRing(s32 x, s32 y, s32 radius, s32 shade) {
     POLY_G4* quad;
     s32      i;
@@ -301,7 +296,6 @@ MATCH static void Area_EndSaveDiscDraw(s32 x, s32 y, s32 radius, u8 shade) {
 }
 
 /* Draws the two-panel light pillar: two full-texture quads per band, sliding down as the step grows. */
-/* func_801F400C */
 MATCH static void Area_DrawLightPillar(void) {
     RECT*     window;
     POLY_FT4* prim;
@@ -365,7 +359,6 @@ MATCH static void Area_DrawLightPillar(void) {
     SELF(Actor)->header.step += 4;
 }
 
-/* func_801F4478 */
 MATCH static void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {

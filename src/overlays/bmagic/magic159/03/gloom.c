@@ -3,14 +3,12 @@
 
 static void BMagic_GloomInit(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_GloomUpdate(void) {
     Callback handlers[2] = {BMagic_GloomInit, Effect_MarkDamagedOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
-/* func_801EEC5C */
 MATCH static void BMagic_GloomInit(void) {
     PartyMember* work;
     PartyMember* target;
@@ -39,11 +37,8 @@ MATCH static void BMagic_GloomInit(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEDE4 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEE28 */
 MATCH static void BMagic_GloomFlareUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicGloomFlareStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -54,7 +49,6 @@ MATCH static void BMagic_GloomFlareUpdate(void) {
     }
 }
 
-/* func_801EEEC8 */
 MATCH static void BMagic_GloomFlareWait(void) {
     PartyMember* src;
     PartyMember* dest;
@@ -71,7 +65,6 @@ MATCH static void BMagic_GloomFlareWait(void) {
     }
 }
 
-/* func_801EEF58 */
 MATCH static void BMagic_GloomFlareGrow(void) {
     PartyMember* work;
 
@@ -85,7 +78,6 @@ MATCH static void BMagic_GloomFlareGrow(void) {
     }
 }
 
-/* func_801EEFC4 */
 MATCH static void BMagic_GloomFlareHold(void) {
     u8 timer;
 
@@ -96,7 +88,6 @@ MATCH static void BMagic_GloomFlareHold(void) {
     }
 }
 
-/* func_801EF014 */
 MATCH static void BMagic_GloomFlareEnd(void) {
     PartyMember* work;
     PartyMember* active;
@@ -114,7 +105,6 @@ MATCH static void BMagic_GloomFlareEnd(void) {
     }
 }
 
-/* func_801EF08C */
 MATCH static void BMagic_GloomDrawFlare(void) {
     POLY_GT4* prim;
     s32       tpage;

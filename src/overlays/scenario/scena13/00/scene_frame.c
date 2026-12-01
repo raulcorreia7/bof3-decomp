@@ -69,7 +69,6 @@ MATCH static void func_801F70DC(void) {
     g_Self = actor;
 }
 
-/* func_801F7198 */
 #include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 MATCH void func_801F71DC(void) {
@@ -139,7 +138,6 @@ MATCH void func_801F7444(void) {
     func_801F7568();
 }
 
-/* func_801F7484 */
 MATCH static void Scene_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
@@ -159,7 +157,6 @@ MATCH static void func_801F7568(void) {
     g_Self = work;
 }
 
-/* func_801F75F8 */
 MATCH static void Scene_RunActorMode_801F75F8(void) {
     SYS_DISPATCH_TASK(D_801FBF10, 1, g_Self);
 }
@@ -235,7 +232,6 @@ MATCH void func_801F7A1C(void) {
     }
 }
 
-/* func_801F7C24 */
 MATCH void Scene_ReleaseActors(void) {
     g_Actors[SELF(Actor)->work[0]].header.flags = 0;
     g_Actors[SELF(Actor)->work[1]].header.flags = 0;
@@ -244,10 +240,8 @@ MATCH void Scene_ReleaseActors(void) {
     Actor_Clear();
 }
 
-/* func_801F7D14 */
 #include "overlays/scenario/shared/Scene_RunFrame.h"
 
-/* func_801F7D50 */
 MATCH void Scene_ModeStart(void) {
     Game_SetScriptActive();
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -258,7 +252,6 @@ MATCH void Scene_ModeStart(void) {
     D_80146872 = 1;
 }
 
-/* func_801F7DBC */
 MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_STEEL_BEACH_FREIGHTER) {
         if (g_GameCellType == 1 && g_GameLastAreaId == AREA_ID_RELAY_POINT_A_PORTAL && SYS_TestFlag(g_SceneFlags, 0xC) != 0 && SYS_TestFlag(g_SceneFlags, 0xD) == 0) {
@@ -370,16 +363,13 @@ MATCH void Scene_ModeEnterArea(void) {
     g_ScenarioState.mode_02 = 2;
 }
 
-/* func_801F8474 */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-/* func_801F84B0 */
 MATCH void Scene_ModeIdle(void) {
 }
 
-/* func_801F84B8 */
 MATCH void Scene_Mode1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -436,7 +426,6 @@ MATCH void Scene_Mode1Run(void) {
     }
 }
 
-/* func_801F873C */
 MATCH void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -551,7 +540,6 @@ MATCH static void func_801F8D0C(void) {
     SCENE_START_SCRIPT_PAIR(D_801FBF98);
 }
 
-/* func_801F8DFC */
 MATCH void Scene_Mode3Run(void) {
     u8* state;
     u8  slot;

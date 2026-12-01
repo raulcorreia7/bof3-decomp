@@ -2,7 +2,6 @@
 #include "plp467_00.h"
 #include "engine/game/00/game_00.h"
 
-/* func_801CE404 */
 MATCH void PlChar_RunReiRouteMode(void) {
     g_PlCharReiRouteModeHandlers[SELF(Actor)->header.step]();
 }

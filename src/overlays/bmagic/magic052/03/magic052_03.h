@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC10 */
 extern StepHandlers3 g_BMagicOvumChildStepHandlers;
 
 void BMagic_OvumChildStart(void);

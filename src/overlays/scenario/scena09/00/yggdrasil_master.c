@@ -2,7 +2,6 @@
 #include "scena09_00.h"
 #include "menu/gameui.h"
 
-/* func_801F8504 */
 MATCH static void Scene_YggdrasilMasterPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -75,7 +74,6 @@ MATCH static void Scene_YggdrasilMasterPart1Run(void) {
     }
 }
 
-/* func_801F8770 */
 MATCH static void Scene_YggdrasilMasterPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -190,7 +188,6 @@ MATCH static void Scene_YggdrasilMasterPart2Run(void) {
     }
 }
 
-/* func_801F8D30 */
 MATCH static void Scene_YggdrasilMasterPart3Run(void) {
     u8 slot;
     u8 counter;
@@ -347,7 +344,6 @@ MATCH static void Scene_YggdrasilMasterPart3Run(void) {
     }
 }
 
-/* func_801F9354 */
 MATCH static void Scene_YggdrasilMasterPart4Run(void) {
     u8* step = &g_ScenarioState.step;
     u8* vars;

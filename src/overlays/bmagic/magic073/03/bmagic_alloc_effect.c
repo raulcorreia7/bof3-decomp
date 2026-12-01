@@ -1,11 +1,8 @@
 /* magic073: code that recurs in other battle magic overlays. */
 #include "magic073_03.h"
 
-/* func_801F03E8 */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
-/* func_801F0454 */
 MATCH void BMagic_VitalizeEffectClear(void) {
     D_801F21F0->header.flags = 0;
     D_801F21F0->header.mode  = 0;

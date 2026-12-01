@@ -5,7 +5,6 @@
 
 static void BMagic_SwirlDraw(s32 twist);
 
-/* func_801EEC80 */
 MATCH static void BMagic_SwirlStart(void) {
     RECT          rect;
     Magic109Task* work;
@@ -41,7 +40,6 @@ MATCH static void BMagic_SwirlStart(void) {
     SELF(Magic109Task)->header.mode += 1;
 }
 
-/* func_801EEEAC */
 MATCH static void BMagic_SwirlGrow(void) {
     u8 radius;
 
@@ -54,7 +52,6 @@ MATCH static void BMagic_SwirlGrow(void) {
     BMagic_SwirlDraw(SELF(Magic109Task)->twist);
 }
 
-/* func_801EEF30 */
 MATCH static void BMagic_SwirlHold(void) {
     s32 twist;
     u8  timer;
@@ -81,7 +78,6 @@ MATCH static void BMagic_SwirlHold(void) {
     }
 }
 
-/* func_801EF008 */
 MATCH static void BMagic_SwirlShrink(void) {
     u8  radius;
     s32 twist;
@@ -111,7 +107,6 @@ MATCH static void BMagic_SwirlShrink(void) {
 }
 
 /* Draws the swirl: a mesh of texture points. */
-/* func_801EF0F8 */
 MATCH static void BMagic_SwirlDraw(s32 twist) {
     RECT      move;
     s32       ring_angle;

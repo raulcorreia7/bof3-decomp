@@ -1,6 +1,5 @@
 #include "engine/slus/slus.h"
 
-/* func_80151D8C */
 /* Shifts the cue counter left by four, copies the choice timer beside it and moves to the shift step. */
 MATCH void UI_MessageChoiceShiftBegin(void) {
     u16* counter;

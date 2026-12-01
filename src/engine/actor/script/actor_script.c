@@ -120,7 +120,6 @@ MATCH void Script_Seek(u16 position) {
     Script_AnimStageStep();
 }
 
-/* func_8014D978 */
 MATCH u8 Script_AnimStepLoop(void) {
     Actor* first_work;
     Actor* work;
@@ -149,7 +148,6 @@ MATCH u8 Script_AnimStepLoop(void) {
 }
 
 /* Plays the sprite animation backwards. */
-/* func_8014DA24 */
 MATCH u8 Script_AnimStepReverse(void) {
     u8  result;
     u8  count;
@@ -179,7 +177,6 @@ MATCH u8 Script_AnimStepReverse(void) {
     return result;
 }
 
-/* func_8014DAEC */
 MATCH u8 Script_AnimStepOnce(void) {
     u8  result;
     u8  count;
@@ -204,7 +201,6 @@ MATCH u8 Script_AnimStepOnce(void) {
 }
 
 /* Stages the next two-byte step of the sprite animation stream: the delay byte to +0x4A, the frame byte through the frame table at +0x54 to +0x5A, then the position (+0x58) moves on by 2. */
-/* func_8014DB98 */
 MATCH void Script_AnimStageStep(void) {
     u16    index;
     u16    next_index;

@@ -39,7 +39,6 @@ MATCH s32 func_801F2C98(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801F2D28 */
 MATCH static s32 Area_TestGuildLetter(void) {
     if (Item_VitalHas(VITAL_ITEM_GUILD_LETTER)) {
         SYS_SetFlag(g_SceneEventFlags, 35);

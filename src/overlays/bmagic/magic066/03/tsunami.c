@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-/* func_801EEC70 */
 MATCH static void BMagic_TsunamiStart(void) {
     PartyMember* task;
     PartyMember* battler;
@@ -40,7 +39,6 @@ MATCH static void BMagic_TsunamiStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* func_801EEDB8 */
 MATCH static void BMagic_TsunamiRings(void) {
     u8           timer;
     u32          slot;
@@ -60,11 +58,8 @@ MATCH static void BMagic_TsunamiRings(void) {
 
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
-/* func_801EEEBC */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEF00 */
 MATCH static void BMagic_TsunamiWaveRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicTsunamiWaveHandlers, SELF(PartyMember)->header.step);
     if (BATTLE_ACTIVE_WORK->param.tick != 0xFF) {
@@ -72,7 +67,6 @@ MATCH static void BMagic_TsunamiWaveRun(void) {
     }
 }
 
-/* func_801EEF78 */
 MATCH static void BMagic_TsunamiWaveStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetX + 0xFFEE0000;
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetY + 0x880000;
@@ -84,7 +78,6 @@ MATCH static void BMagic_TsunamiWaveStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* func_801EEFF8 */
 MATCH void BMagic_TsunamiWaveRise(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
@@ -98,7 +91,6 @@ MATCH void BMagic_TsunamiWaveRise(void) {
     }
 }
 
-/* func_801EF04C */
 MATCH static void BMagic_TsunamiWaveGrow(void) {
     s32 phase;
 
@@ -110,7 +102,6 @@ MATCH static void BMagic_TsunamiWaveGrow(void) {
     }
 }
 
-/* func_801EF0A4 */
 MATCH static void BMagic_TsunamiWaveShrink(void) {
     SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x1F;
     SELF(PartyMember)->work[2] -= 2;
@@ -120,7 +111,6 @@ MATCH static void BMagic_TsunamiWaveShrink(void) {
     }
 }
 
-/* func_801EF108 */
 MATCH static void BMagic_TsunamiWaveEnd(void) {
     s32 count;
 
@@ -133,7 +123,6 @@ MATCH static void BMagic_TsunamiWaveEnd(void) {
     }
 }
 
-/* func_801EF158 */
 MATCH static void BMagic_TsunamiWaveDraw(void) {
     POLY_FT4* poly;
     POLY_G4*  prim;
@@ -236,12 +225,10 @@ static void BMagic_TsunamiRingsDraw(void);
 static void BMagic_TsunamiRingSetMatrix(void);
 static void BMagic_TsunamiRingDrawQuads(void);
 
-/* func_801EF834 */
 MATCH static void BMagic_DispatchEffectStepAt7(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), 2, g_Self);
 }
 
-/* func_801EF878 */
 MATCH static void BMagic_TsunamiRingsStart(void) {
     u32 i;
 
@@ -252,7 +239,6 @@ MATCH static void BMagic_TsunamiRingsStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF8C8 */
 MATCH static void BMagic_TsunamiRingsGrow(void) {
     u8 timer;
 
@@ -264,7 +250,6 @@ MATCH static void BMagic_TsunamiRingsGrow(void) {
     }
 }
 
-/* func_801EF930 */
 MATCH static void BMagic_TsunamiRingsEnd(void) {
     u8 timer;
 
@@ -277,7 +262,6 @@ MATCH static void BMagic_TsunamiRingsEnd(void) {
 }
 
 /* Draws the effect's three layers over every selectable enemy and party member, then advances the four staggered frame counters. */
-/* func_801EF984 */
 MATCH static void BMagic_TsunamiRingsDraw(void) {
     PartyMember* work;
     s32          tpage;
@@ -332,7 +316,6 @@ MATCH static void BMagic_TsunamiRingsDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-/* func_801EFCC8 */
 MATCH static void BMagic_TsunamiRingDrawQuads(void) {
     POLY_FT4* poly;
     long      depth;
@@ -364,7 +347,6 @@ MATCH static void BMagic_TsunamiRingDrawQuads(void) {
     }
 }
 
-/* func_801EFFB0 */
 MATCH static void BMagic_TsunamiRingSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;

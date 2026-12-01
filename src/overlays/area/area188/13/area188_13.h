@@ -33,11 +33,8 @@ extern u8 D_801F4DF0[];
 
 /* The scratchpad work row the state dispatchers read. */
 /* The per-state handler tables the dispatchers index. */
-/* D_801F4DF4 */
 extern Callback g_AreaBlackShipPulseHandlers[];
-/* D_801F4DFC */
 extern Callback g_AreaBlackShipPulseReleaseHandlers[];
-/* D_801F4E04 */
 extern Callback g_AreaBlackShipLaunchHandlers[];
 /* The fade ramp index and the fade colour it selects. */
 extern u8       D_801F689C;
@@ -47,13 +44,11 @@ extern u8       D_801F68A0;
 #define AREA_SPAWN_SLOT_RADIUS      0x100
 #define AREA_SPAWN_SLOT_CORE_SHADE  0x40
 #define AREA_SPAWN_SLOT_RADIUS_STEP 0x10
-/* func_801F44B4 */
 void Area_BlackShipDrawSlots(void);
 
 /* The per-image spawn step Area_UpdateSpawn runs between the slot claim and the slot pass. */
 #define AREA_SPAWN_TICK Area_BlackShipDrawSlots
 
-/* func_801F3ADC */
 void Area_DrawYellowLine(s32* from, s32* to, u8 intensity);
 void func_801F40F4(s32 arg0);
 

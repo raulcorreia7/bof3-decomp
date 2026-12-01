@@ -6,7 +6,6 @@
 #include "overlays/bmagic/shared/Effect_StartPaletteFade.h"
 
 /* Raises the red, green and blue offsets of the palette fade row the byte at +0x0B names by one per frame and advances header.mode (byte 0x01) at sixteen. */
-/* func_801EED0C */
 MATCH void Effect_BrightenPalette(void) {
     g_PaletteFades[SELF(Magic010Task)->timer].offset.r++;
     g_PaletteFades[SELF(Magic010Task)->timer].offset.g++;
@@ -16,7 +15,6 @@ MATCH void Effect_BrightenPalette(void) {
     }
 }
 
-/* func_801EEE20 */
 MATCH static void Effect_FadePaletteOut(void) {
     g_PaletteFades[SELF(Magic010Task)->timer].offset.r--;
     g_PaletteFades[SELF(Magic010Task)->timer].offset.g--;

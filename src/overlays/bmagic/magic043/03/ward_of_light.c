@@ -4,7 +4,6 @@
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_WardOfLightMoteDraw(void);
 
-/* func_801EEC18 */
 MATCH void BMagic_WardOfLightTask(void) {
     StepHandlers5 handlers;
     PartyMember*  saved_task;
@@ -68,7 +67,6 @@ MATCH void func_801EEEF0(void) {
     }
 }
 
-/* func_801EEF98 */
 MATCH void BMagic_WardOfLightBrighten(void) {
     u8 count;
 
@@ -83,7 +81,6 @@ MATCH void BMagic_WardOfLightBrighten(void) {
     }
 }
 
-/* func_801EF0B4 */
 MATCH void BMagic_WardOfLightFade(void) {
     u8*          selector;
     u8           slot;
@@ -130,16 +127,12 @@ MATCH void BMagic_WardOfLightFade(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EF360 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF3A4 */
 MATCH void BMagic_WardOfLightMoteRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFC8C, BMagic_WardOfLightMotePushMatrix, BMagic_WardOfLightMoteDraw);
 }
 
-/* func_801EF42C */
 MATCH void BMagic_WardOfLightMoteLaunch(void) {
     u8 count;
 
@@ -163,7 +156,6 @@ MATCH void BMagic_WardOfLightMoteLaunch(void) {
     }
 }
 
-/* func_801EF55C */
 MATCH void BMagic_WardOfLightMoteGrow(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
@@ -174,7 +166,6 @@ MATCH void BMagic_WardOfLightMoteGrow(void) {
     }
 }
 
-/* func_801EF5E0 */
 MATCH void BMagic_WardOfLightMoteFly(void) {
     PartyMember* member;
     u8           count;
@@ -200,7 +191,6 @@ MATCH void func_801EF64C(void) {
     }
 }
 
-/* func_801EF72C */
 MATCH static void BMagic_WardOfLightMotePushMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
@@ -213,7 +203,6 @@ MATCH static void BMagic_WardOfLightMotePushMatrix(void) {
 }
 
 /* Draws the ring of eight shaded quads around the caster; the shades flicker while the action is 0x2B. */
-/* func_801EF7F8 */
 MATCH static void BMagic_WardOfLightMoteDraw(void) {
     POLY_G4* prim;
     long     depth;
@@ -263,8 +252,6 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
         prim++;
     }
 }
-
-/* func_801EFC24 */
 
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 

@@ -62,7 +62,6 @@ typedef enum InputSlot {
 #define FISHING_INPUT_CAST          INPUT_SLOT_CONFIRM
 #define FISHING_INPUT_CANCEL        INPUT_SLOT_CANCEL
 extern u16 g_InputMasks[INPUT_SLOT_COUNT];
-/* func_8014E640 */
 s32        INPUT_GetRepeatedButtons(s32 button_mask);
 extern u16 g_InputRepeatDelay;
 extern u16 g_InputRepeatButtons;

@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801BE0C0 */
 MATCH s8 Game_FindPartyMemberAt(s32 pos_x, s32 pos_y, s32 range_mode) {
     s16 v;
     s32 a1v;

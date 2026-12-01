@@ -6,7 +6,6 @@
 
 #include "overlays/area/worlds/world03.h"
 
-/* D_801F34E8 */
 extern Callback g_AreaModeHandlers[];
 
 /* The first row of the trigger band in the shared Area_TestStepTrigger body. */

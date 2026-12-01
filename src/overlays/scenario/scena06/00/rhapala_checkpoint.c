@@ -2,7 +2,6 @@
 #include "scena06_00.h"
 #include "area/map.h"
 
-/* func_801FC498 */
 MATCH void Scene_RhapalaCheckpointPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -82,7 +81,6 @@ MATCH void Scene_RhapalaCheckpointPart1Run(void) {
     }
 }
 
-/* func_801FC718 */
 MATCH void Scene_RhapalaCheckpointPart2Run(void) {
     u8 slot;
 

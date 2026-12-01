@@ -2,7 +2,6 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-/* func_801F7CC8 */
 MATCH void Scene_ShisuIngredientsRun(void) {
     switch (g_ScenarioState.step) {
         case 0:

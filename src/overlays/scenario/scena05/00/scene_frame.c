@@ -28,12 +28,10 @@ MATCH static void func_801F745C(void) {
     }
 }
 
-/* func_801F74CC */
 MATCH static void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-/* func_801F74EC */
 #include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 MATCH static void func_801F7530(void) {
@@ -68,7 +66,6 @@ MATCH static void func_801F7554(void) {
     }
 }
 
-/* func_801F7640 */
 MATCH static void Scene_ClearActor_801F7640(void) {
     Actor_Clear();
 }
@@ -154,17 +151,14 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
     } while (segment < 16);
 }
 
-/* func_801F7A78 */
 #include "overlays/scenario/shared/Scene_RunFrame.h"
 
-/* func_801F7AB4 */
 MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801F7AC8 */
 MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 0x32)) {
@@ -397,12 +391,10 @@ MATCH void Scene_ModeEnterArea(void) {
 
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801F83EC */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-/* func_801F8428 */
 MATCH void Scene_ModeIdle(void) {
 }
 
@@ -437,10 +429,8 @@ MATCH void func_801F8430(void) {
     }
 }
 
-/* func_801F8554 */
 MATCH void Scene_ModeIdle_801F8554(void) {
 }
 
-/* func_801F855C */
 MATCH void Scene_ModeIdle_801F855C(void) {
 }

@@ -53,6 +53,5 @@ MATCH void func_801F96E0(void) {
     }
 }
 
-/* func_801F989C */
 MATCH void Scene_ModeIdle_801F989C(void) {
 }

@@ -39,7 +39,6 @@ typedef struct {
 } ConfigPair;
 
 /* Draws the config window: the frame and six option rows, the selected row with its value. */
-/* func_801E26A8 */
 MATCH void Menu_DrawConfigWindow(s32 x, s32 y) {
     ConfigPair pairs[6] = {{0, g_MessageSpeed}, {1, g_WindowStyle}, {2, g_WindowClut}, {3, g_SndMono}, {4, g_AutoRun}, {5, 0}};
     u16        left;
@@ -123,7 +122,6 @@ MATCH static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index,
 
 /* Per-group first label row and label count. */
 
-/* func_801E2C00 */
 MATCH static void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s32 mode) {
     StartLabel* label;
     u8          flag;
@@ -140,7 +138,6 @@ MATCH static void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s
     }
 }
 
-/* func_801E2D84 */
 MATCH void Menu_DrawButtonConfigWindow(s16 x, s32 y) {
     u8   data[6];
     u16* flag_table;
@@ -175,7 +172,6 @@ typedef struct MenuPanelTail {
     u8 bytes[7];
 } MenuPanelTail;
 
-/* func_801E2E90 */
 #ifdef NON_MATCHING
 NON_MATCHING void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     MenuPanelRows table;
@@ -217,7 +213,6 @@ NON_MATCHING void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
 INCLUDE_ASM(Menu_DrawButtonConfigRow);
 #endif
 
-/* func_801E30FC */
 MATCH static void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {
     char captions[8][3] = {"\x80", "\x81", "\x82", "\x83", "L", "R", "1", "2"};
     /* FAKE: retail keeps the row y in s0. */

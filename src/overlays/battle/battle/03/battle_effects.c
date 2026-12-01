@@ -3,7 +3,6 @@
 
 /* Dispatches each active queued slot through its selected handler.
  */
-/* func_801E5824 */
 MATCH void Battle_UpdateEffects(void) {
     BattleEffectModeHandlers handlers;
     Callback*                funcs;
@@ -30,7 +29,6 @@ MATCH void Battle_UpdateEffects(void) {
 
 /* Queued-slot entries (stride 0x78). */
 
-/* func_801E590C */
 MATCH u32 Battle_AllocEffect(BattleEffectMode mode, u32 effect_type) {
     u8 index;
 
@@ -45,7 +43,6 @@ MATCH u32 Battle_AllocEffect(BattleEffectMode mode, u32 effect_type) {
     return 0xFFu;
 }
 
-/* func_801E5988 */
 MATCH void Effect_Reset(void) {
     ((u8*)(D_801EC2E0))[0x00] = 0u;
     ((u8*)(D_801EC2E0))[0x05] = 0u;
@@ -62,7 +59,6 @@ MATCH void Effect_Reset(void) {
 
 /* Queued-slot entries (stride 0x78) whose key-state bytes are cleared. */
 
-/* func_801E5A38 */
 MATCH void Battle_ClearEffectSlots(void) {
     u8 index;
 
@@ -86,18 +82,15 @@ MATCH void Battle_ClearEffectSlots(void) {
     } while (index < BATTLE_EFFECT_COUNT);
 }
 
-/* func_801E5AEC */
 MATCH void Battle_DoNothing_801E5AEC(void) {
 }
 
-/* func_801E5AF4 */
 MATCH void Battle_RunBattlerEffect(void) {
     BattleBattlerEffectStepHandlers table = g_BattleBattlerEffectStepHandlers;
 
     table.steps[D_801EC2E0->effect_type]();
 }
 
-/* func_801E5B8C */
 MATCH void Battle_RunMagicEffect(void) {
     BattleMagicEffectStepHandlers table;
 
@@ -105,7 +98,6 @@ MATCH void Battle_RunMagicEffect(void) {
     table.steps[D_801EC2E0->effect_type]();
 }
 
-/* func_801E5C1C */
 MATCH void Battle_RunBossEffect(void) {
     BattleBossEffectStepHandlers handlers;
 

@@ -4,7 +4,6 @@
 static void BMagic_DispatchEffectModeAt5(void);
 static void BMagic_HolocaustSparkDraw(void);
 
-/* func_801EEC10 */
 MATCH void BMagic_HolocaustTask(void) {
     StepHandlers3 handlers = g_BMagicHolocaustStepHandlers;
     PartyMember*  saved_task;
@@ -16,7 +15,6 @@ MATCH void BMagic_HolocaustTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(D_801F05D8, BMagic_DispatchEffectModeAt5);
 }
 
-/* func_801EED18 */
 MATCH void BMagic_HolocaustStart(void) {
     u16          i;
     u8           slot;
@@ -51,11 +49,8 @@ MATCH void BMagic_HolocaustStart(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEF80 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEFC4 */
 MATCH void BMagic_HolocaustBeamRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicHolocaustBeamStepHandlers, SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.tick += 1;
@@ -64,7 +59,6 @@ MATCH void BMagic_HolocaustBeamRun(void) {
     }
 }
 
-/* func_801EF058 */
 MATCH void BMagic_HolocaustBeamAim(void) {
     u8 count;
 
@@ -105,7 +99,6 @@ MATCH void BMagic_HolocaustBeamAim(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpTimerByTwoAndStep.h"
 
-/* func_801EF3DC */
 MATCH void BMagic_HolocaustBeamSpawnSparks(void) {
     PartyMember* battler;
     u8           slot;
@@ -127,7 +120,6 @@ MATCH void BMagic_HolocaustBeamSpawnSparks(void) {
     }
 }
 
-/* func_801EF4F0 */
 MATCH void BMagic_HolocaustBeamEnd(void) {
     PartyMember* work;
     s8           timer;
@@ -143,7 +135,6 @@ MATCH void BMagic_HolocaustBeamEnd(void) {
 }
 
 /* Draws the magic129 whip. */
-/* func_801EF54C */
 MATCH static void BMagic_HolocaustBeamDraw(void) {
     POLY_G4* prim;
     s32      tpage;
@@ -285,12 +276,10 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
-/* func_801EFF40 */
 MATCH static void BMagic_DispatchEffectModeAt5(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), 1, g_Self);
 }
 
-/* func_801EFF84 */
 MATCH void BMagic_HolocaustSparkRun(void) {
     s32 tpage;
 
@@ -307,7 +296,6 @@ MATCH void BMagic_HolocaustSparkRun(void) {
     }
 }
 
-/* func_801F00D4 */
 MATCH void BMagic_HolocaustSparkPlace(void) {
     s32 value;
     s32 value2;
@@ -332,7 +320,6 @@ MATCH void BMagic_HolocaustSparkPlace(void) {
     }
 }
 
-/* func_801F023C */
 MATCH void BMagic_HolocaustSparkRise(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->arg.count - 1;
@@ -345,7 +332,6 @@ MATCH void BMagic_HolocaustSparkRise(void) {
     }
 }
 
-/* func_801F029C */
 MATCH void BMagic_HolocaustSparkEnd(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->timer - 1;
@@ -359,7 +345,6 @@ MATCH void BMagic_HolocaustSparkEnd(void) {
     }
 }
 
-/* func_801F030C */
 MATCH static void BMagic_HolocaustSparkDraw(void) {
     POLY_G3* prim;
     SVECTOR* edge;
@@ -391,11 +376,7 @@ MATCH static void BMagic_HolocaustSparkDraw(void) {
     } while (i < 9);
 }
 
-/* func_801F0500 */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801F0564 */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
 

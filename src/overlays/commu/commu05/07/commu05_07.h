@@ -19,13 +19,9 @@ extern Commu05State D_801D19F0;
 /* The page shown, counted across the three lists. */
 extern s8           D_801D19F4;
 
-/* func_801D0F50 */
 void      Fairy_DrawReportIcon(s16 x, s16 y, u8 row);
-/* func_801D129C */
 void      Fairy_DrawBirthPage(s16 x, s16 y, u8 group);
-/* func_801D14C8 */
 void      Fairy_DrawUpdatePage(s16 x, s16 y, u8 group);
-/* func_801D1724 */
 void      Fairy_DrawReportFrame(u16 x, u16 y);
 extern u8 D_801457E8[][5];
 extern u8 D_80145E30[];
@@ -50,7 +46,6 @@ extern char               D_801D0C04[];
 extern u8 D_801D0C0C[];
 
 /* g_EmiOverlayHeader */
-/* D_801D1950 */
 extern Callback g_Commu05StepHandlers[COMMU05_STEP_COUNT];
 extern u8       D_801D195C[];
 extern u8       D_801D1964[];

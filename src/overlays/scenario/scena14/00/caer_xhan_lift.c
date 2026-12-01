@@ -2,7 +2,6 @@
 #include "scena14_00.h"
 #include "area/map.h"
 
-/* func_801F8CE4 */
 MATCH void Scene_CaerXhanLiftRun(void) {
     u8* mode;
     u8  slot;

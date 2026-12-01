@@ -6,7 +6,6 @@
 
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
-/* func_801D90D8 */
 MATCH void Fairy_DrawMemberWindow(s32 x, s32 y, s32 character, s32 frame_mode) {
     u8  slot;
     s32 frame_x;
@@ -27,7 +26,6 @@ MATCH void Fairy_DrawMemberWindow(s32 x, s32 y, s32 character, s32 frame_mode) {
     func_801AF390((s16)frame_x, (s16)frame_y, g_MenuPortraitAtlas + 0x24, 0);
 }
 
-/* func_801D9210 */
 MATCH void Fairy_DrawMemberGrid(void) {
     s32 drawn;
     u32 i;
@@ -41,7 +39,6 @@ MATCH void Fairy_DrawMemberGrid(void) {
     }
 }
 
-/* func_801D92B0 */
 MATCH s32 Fairy_CountJoinedMembers(void) {
     s32 count = 0;
     s32 i;
@@ -71,7 +68,6 @@ MATCH u8 Party_FindJoinedCharacter(u8 arg) {
 }
 
 /* Draws the 127 by 53 cursor frame two pixels right of x, blinking when color is set, in the channels frame_mode picks. */
-/* func_801D9348 */
 MATCH void Fairy_DrawCursorFrame(u16 x, u16 y, s32 color, s32 frame_mode) {
     u8       rgb[3];
     u8       base;
@@ -121,7 +117,6 @@ MATCH void Fairy_DrawCursorFrame(u16 x, u16 y, s32 color, s32 frame_mode) {
 }
 
 /* Draws one page of the name-entry letter grid in a window at (left, top) and its cursor. */
-/* func_801D94D0 */
 MATCH void Fairy_DrawNameGrid(s32 raw_page, s32 raw_left, s32 raw_top, s32 raw_cursor_col, s32 raw_cursor_row) {
     u8  page       = raw_page;
     s16 left       = raw_left;
@@ -185,7 +180,6 @@ MATCH void Fairy_DrawNameGrid(s32 raw_page, s32 raw_left, s32 raw_top, s32 raw_c
 }
 
 /* Draws the stat legend panel at (x, y): five labels, their dot leaders, the four stat icons and the two arrows. */
-/* func_801D97C8 */
 MATCH void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y) {
     const u8* dots;
     u16       row;
@@ -230,7 +224,6 @@ MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 co
     UI_DrawPanelIcon(x, y, u, v, clut, color);
 }
 
-/* func_801D9B80 */
 MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     RECT  window;
     SPRT* sprite;
@@ -327,7 +320,6 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     UI_SpriteDraw((s16)(x + columns * 8), (s16)(y + rows * 8), 0x29, UI_SPRITE_ALT_PAGE);
 }
 
-/* func_801DA114 */
 MATCH s8 Fairy_UpdateNameEntry(void) {
     s32 pressed;
     u8* cell;
@@ -471,7 +463,6 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
     return 0;
 }
 
-/* func_801DA7A4 */
 MATCH void Fairy_ApplyMemberName(void) {
     s32 i;
 
@@ -491,7 +482,6 @@ MATCH void Fairy_ApplyMemberName(void) {
     D_801F294E = 0;
 }
 
-/* func_801DA8E8 */
 MATCH void Fairy_ApplyFairyName(void) {
     s32 i;
     u8  started;

@@ -26,7 +26,6 @@ static StepHandlers3 D_801D0C04 = {
     {Scene_EffectBegin, Scene_EffectEnd, Scene_UpdateEffectState},
 };
 
-/* func_801D0C10 */
 MATCH static void Scene_UpdateEffect(void) { /* func_801D0C10 */
     StepHandlers3 handlers;
 
@@ -34,7 +33,6 @@ MATCH static void Scene_UpdateEffect(void) { /* func_801D0C10 */
     handlers.steps[SELF_BYTES[1]]();
 }
 
-/* func_801D0C70 */
 MATCH static void Scene_EffectBegin(void) { /* func_801D0C70 */
     u8 i;
     u8 slot;
@@ -77,19 +75,16 @@ MATCH static void Scene_EffectBegin(void) { /* func_801D0C70 */
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
 }
 
-/* func_801D0E64 */
 MATCH static void Scene_EffectEnd(void) { /* func_801D0E64 */
     if (SELF(SceneBandEffect)->ticker == 9) {
         Actor_Clear();
     }
 }
 
-/* func_801D0E9C */
 MATCH static void Scene_UpdateEffectState(void) { /* func_801D0E9C */
     g_SceneBandEffectStates[SELF(SceneBandEffect)->state]();
 }
 
-/* func_801D0EE0 */
 MATCH static void Scene_EffectSetMatrix(void) { /* func_801D0EE0 */
     SceneBandEffect* work;
     SVECTOR          vertex;
@@ -112,7 +107,6 @@ MATCH static void Scene_EffectSetMatrix(void) { /* func_801D0EE0 */
     Camera_SetModelMatrix(&rotation, &matrix);
 }
 
-/* func_801D0FAC */
 MATCH void Scene_BandPart0Run(void) {
     g_SceneBandPart0Steps[SELF(SceneBandEffect)->step_index]();
     Scene_BandProjectOrigin();
@@ -123,7 +117,6 @@ MATCH void Scene_BandPart0Run(void) {
     }
 }
 
-/* func_801D1034 */
 MATCH void Scene_BandPart0Place(void) {
     SceneBandEffect* source;
     SceneBandEffect* work;
@@ -147,12 +140,10 @@ MATCH void Scene_BandPart0Place(void) {
     scratch->proj_z = distance;
 }
 
-/* func_801D10C8 */
 MATCH void Scene_BandPart0Grow(void) {
     Scene_AdvanceBand(18);
 }
 
-/* func_801D1138 */
 MATCH void Scene_BandPart0Wait(void) {
     SceneBandEffect* work;
 
@@ -167,7 +158,6 @@ MATCH void Scene_BandPart0Wait(void) {
     }
 }
 
-/* func_801D11A0 */
 MATCH void Scene_BandPart0Fade(void) {
     SceneBandEffect* work;
     u8               count;
@@ -184,7 +174,6 @@ MATCH void Scene_BandPart0Fade(void) {
     }
 }
 
-/* func_801D1218 */
 MATCH void Scene_BandPart1Run(void) {
     SceneBandEffect* work;
 
@@ -199,7 +188,6 @@ MATCH void Scene_BandPart1Run(void) {
     }
 }
 
-/* func_801D12A8 */
 MATCH void Scene_BandPart1Place(void) {
     SceneBandEffect* work;
     SceneBandEffect* scratch;
@@ -233,12 +221,10 @@ MATCH void Scene_BandPart1Place(void) {
     scratch->step_index++;
 }
 
-/* func_801D13C0 */
 MATCH void Scene_BandPart1Grow(void) {
     Scene_AdvanceBand(16);
 }
 
-/* func_801D1430 */
 MATCH void Scene_BandPart1Orbit(void) {
     SceneBandEffect* work;
     s32              counter;
@@ -249,7 +235,6 @@ MATCH void Scene_BandPart1Orbit(void) {
     SCENE_PROJECT_ORBIT_STEP(0x20);
 }
 
-/* func_801D1544 */
 MATCH void Scene_BandPart1OrbitFade(void) {
     SceneBandEffect* work;
     s32              counter;
@@ -396,7 +381,6 @@ MATCH static void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) 
     }
 }
 
-/* func_801D1D58 */
 MATCH void Scene_BandPart2Run(void) {
     g_SceneBandPart2Steps[SELF(SceneBandEffect)->step_index]();
     Scene_BandProjectOrigin();
@@ -408,7 +392,6 @@ MATCH void Scene_BandPart2Run(void) {
     }
 }
 
-/* func_801D1DE0 */
 MATCH void Scene_BandPart2Place(void) {
     SceneBandEffect* work;
     s32              counter;
@@ -438,7 +421,6 @@ MATCH void Scene_BandPart2Place(void) {
     SELF(SceneBandEffect)->step_index++;
 }
 
-/* func_801D1EFC */
 MATCH void Scene_BandPart2Grow(void) {
     SceneBandEffect* work;
 

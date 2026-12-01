@@ -13,9 +13,7 @@ extern u8              D_801F2C08[];
 extern WorldMapKey     D_801F6980[1];
 extern u8              D_801F6984[];
 extern Callback        D_801F6A64[];
-/* D_801F6A78 */
 extern u8              g_AreaModeHandlers[];
-/* D_801F6A90 */
 extern u8              g_AreaSubStepHandlers[];
 
 /* The map arrow sprite's width, height, u and v per sprite id. */
@@ -29,9 +27,7 @@ extern u8  D_801F6B18[];
 /* The three x then three y corners of each of the four triangles the torch flame draws. */
 extern u16 D_801F6B2C[][6];
 
-/* func_801F367C */
 void Area_Update(void);
-/* func_801F3BC4 */
 
 #define AREA_TURN_SYNC       Area_FollowLeaderDraw
 #define AREA_MESSAGE_REQUEST 4 /* the message UI_MessageRunArea starts */
@@ -42,7 +38,6 @@ extern WorldMapMarker D_801F6AF8[6];
 #define AREA_HUD_MASK_TABLE D_801F6AF8
 
 /* sig-kept: the retail walk step tests the result unextended; the engine's s8 return adds an sll/sra. */
-/* func_801A79A4 */
 s32 Area_TestStepHooks(s32 handler_x, s32 handler_y);
 
 /* The area CLUT: the first 32 entries of the palette mirror at GAME_PALETTE_MIRROR. */
@@ -53,10 +48,8 @@ extern u16 D_80145A54[];
 /* The area overlay code base (AreaHandlerRecord.code_base), the engine's AREA_CODE_BASE. */
 #define AREA_CODE_BASE ((0x800Fu << 16) | 0x5000u)
 
-/* func_801F5BB0 */
 void Area_DrawRisingGroundQuad(s32 actor);
 
-/* func_801F656C */
 void Area_BuildMinimap(void);
 
 extern const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];

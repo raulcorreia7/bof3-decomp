@@ -16,7 +16,6 @@ extern u32      D_80117000;
 extern Callback D_8011818C[];
 extern Callback D_80118194[];
 extern Callback D_8011819C[];
-/* D_801181B4 */
 extern Callback g_AreaStep2Handlers[];
 
 /* The fixed x/y pair and the flag bit a scene spawns its helper actors with,
@@ -30,7 +29,6 @@ extern AreaSprite* D_801181DC;
 extern u8          D_80144ED0[];
 extern u16         D_1F800034_U16[2];
 
-/* func_80117E78 */
 void Area_GlowDraw(s32 brightness, s32 unused);
 
 void Area_DimPaletteFade(void);

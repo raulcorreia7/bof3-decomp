@@ -1,7 +1,6 @@
 /* area062: one source file; the bytes show no boundary inside this image. */
 #include "area062_13.h"
 
-/* func_801F2C04 */
 MATCH static s32 Area_StartPecoEvent(void) {
     Actor* actor;
 

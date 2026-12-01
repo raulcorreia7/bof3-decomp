@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801A8728 */
 MATCH s8 Area_RunCellHook(s32 entry_x, s32 entry_y) {
     s32 shifted_result;
 

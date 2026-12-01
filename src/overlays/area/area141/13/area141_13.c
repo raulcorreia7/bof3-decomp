@@ -2,12 +2,10 @@
 #include "area141_13.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F2CE8 */
 MATCH static void Area_RyuDreamTilesRun(void) {
     SYS_DISPATCH_BYTE(g_AreaRyuDreamTilesHandlers, SELF(Actor)->header.step);
 }
 
-/* func_801F2D2C */
 MATCH void Area_RyuDreamTilesPlace(void) {
     u32* entry;
     s32  row;
@@ -60,7 +58,6 @@ MATCH void func_801F2F14(void) {
     }
 }
 
-/* func_801F2FE4 */
 MATCH void Area_RyuDreamTilesFade(void) {
     u32* entry;
     s32  row;
@@ -128,7 +125,6 @@ MATCH void func_801F3234(void) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 
-/* func_801F3588 */
 MATCH static void Area_RyuDreamShadeOff(void) {
     Actor* actor;
 
@@ -141,7 +137,6 @@ MATCH static void Area_RyuDreamShadeOff(void) {
     GFX_PaletteFreeFadeTarget(g_Self);
 }
 
-/* func_801F35E4 */
 MATCH static void Area_WalkToColumn69(void) {
     s32 scale;
 
@@ -158,7 +153,6 @@ MATCH static void Area_WalkToColumn69(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F3688 */
 MATCH static void Area_RyuDreamRunShadeDown(void) {
     SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeDownHandlers, SELF(Actor)->work[1]);
 }
@@ -211,12 +205,10 @@ MATCH void func_801F3740(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F3838 */
 MATCH static void Area_RyuDreamRunShadeUp(void) {
     SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeUpHandlers, SELF(Actor)->work[1]);
 }
 
-/* func_801F387C */
 MATCH void Area_RyuDreamShadeUpStart(void) {
     Actor* work;
 
@@ -253,7 +245,6 @@ MATCH void func_801F3A38(void) {
 
 #include "overlays/area/shared/UI_MessageClear.h"
 
-/* func_801F3B04 */
 MATCH static void Area_RyuDreamInitCells(void) {
     u8 i;
 

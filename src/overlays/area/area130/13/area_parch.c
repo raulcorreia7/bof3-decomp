@@ -3,12 +3,10 @@
 
 #include "shared/Area_InitSpin.h"
 
-/* func_801F31E8 */
 MATCH static void Area_RunMode_801F31E8(void) {
     SYS_DISPATCH_BYTE(D_801F3ED8 + 0xC, SELF(Actor)->header.mode);
 }
 
-/* func_801F322C */
 MATCH static void Area_ParchRingStart(void) {
     Actor* work;
     Actor* next;
@@ -24,7 +22,6 @@ MATCH static void Area_ParchRingStart(void) {
     next->header.mode++;
 }
 
-/* func_801F3284 */
 MATCH static void Area_ParchRingGrow(void) {
     u16* cell;
     u8   timer;
@@ -54,7 +51,6 @@ MATCH static void func_801F333C(void) {
     }
 }
 
-/* func_801F33CC */
 MATCH static void Area_ParchRingEnd(void) {
     g_Actors[2].sort_key = SELF(Actor)->sort_key;
     Actor_Clear();
@@ -62,7 +58,6 @@ MATCH static void Area_ParchRingEnd(void) {
 
 /* Draws a 32-wedge triangle fan around the screen point, alternating red and white with the frame
  * clock, and files it into the actor's cell. */
-/* func_801F3400 */
 MATCH void Area_ParchRingDraw(s16 x, s16 y, s16 radius_x, s16 radius_y) {
     POLY_F3* prim;
     Vec2U16  point;
@@ -107,43 +102,35 @@ MATCH static void func_801F35B0(void) {
     }
 }
 
-/* func_801F363C */
 MATCH static void Area_ParchSpawnType4AtMember0(void) {
     Area_ClaimPartyActor(0, (D_801F3ED8 + 0x1Cu), 4);
 }
 
-/* func_801F36BC */
 MATCH static void Area_ParchSpawnType3AtMember0(void) {
     Area_ClaimPartyActor(0, (D_801F3ED8 + 0x28u), 3);
 }
 
-/* func_801F373C */
 MATCH static void Area_StopSequence(void) {
     SND_SeqStop(0, 0);
 }
 
-/* func_801F3760 */
 MATCH static void Area_PlaySequence(void) {
     SND_SeqPlay(0, 1, 0x64, 0x64);
 }
 
-/* func_801F378C */
 MATCH static void Area_FadeOutSequence(void) {
     SND_SeqFadeOut(0, 1, 4, 0x1E);
 }
 
-/* func_801F37B8 */
 MATCH static void Area_PlayBGM(void) {
     SND_SeqPlay(0, 0, 0x64, 0x64);
     g_SndBGMId = 0x83;
 }
 
-/* func_801F37F0 */
 MATCH static void Area_ParchSpawnType3AtMember1(void) {
     Area_ClaimPartyActor(1, (D_801F3ED8 + 0x28u), 3);
 }
 
-/* func_801F3870 */
 MATCH static void Area_ParchSpawnType3AtMember2(void) {
     Actor* work;
     u8     index;
@@ -164,7 +151,6 @@ MATCH static void Area_ParchSpawnType3AtMember2(void) {
     }
 }
 
-/* func_801F38F0 */
 MATCH static void Area_ParchSpawnEffect78(void) {
     SpawnedActor* slot;
     Actor*        work;
@@ -180,7 +166,6 @@ MATCH static void Area_ParchSpawnEffect78(void) {
     }
 }
 
-/* func_801F397C */
 MATCH static void Area_ParchSpawnType1AtMember1(void) {
     Actor* work;
     u8     index;
@@ -201,7 +186,6 @@ MATCH static void Area_ParchSpawnType1AtMember1(void) {
     }
 }
 
-/* func_801F39FC */
 MATCH static void Area_ParchSpawnType1AtMember2(void) {
     Actor* work;
     u8     index;
@@ -222,7 +206,6 @@ MATCH static void Area_ParchSpawnType1AtMember2(void) {
     }
 }
 
-/* func_801F3A7C */
 MATCH static void Area_ParchSpawnType4AtMember1(void) {
     Actor* work;
     u8     index;
@@ -243,7 +226,6 @@ MATCH static void Area_ParchSpawnType4AtMember1(void) {
     }
 }
 
-/* func_801F3AFC */
 MATCH static void Area_ParchSpawnType4AtMember2(void) {
     Actor* work;
     u8     index;
@@ -264,7 +246,6 @@ MATCH static void Area_ParchSpawnType4AtMember2(void) {
     }
 }
 
-/* func_801F3B7C */
 MATCH static void Area_ParchSpawnType5AtMember1(void) {
     Actor* work;
     u8     index;
@@ -285,7 +266,6 @@ MATCH static void Area_ParchSpawnType5AtMember1(void) {
     }
 }
 
-/* func_801F3BFC */
 MATCH static void Area_ParchSpawnType5AtMember2(void) {
     Actor* work;
     u8     index;
@@ -306,19 +286,16 @@ MATCH static void Area_ParchSpawnType5AtMember2(void) {
     }
 }
 
-/* func_801F3C7C */
 MATCH static void Area_GiveSeaCharts(void) {
     Item_VitalAdd(VITAL_ITEM_SEA_CHARTS);
 }
 
-/* func_801F3C9C */
 MATCH static void Area_ParchStartEvent3F(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 0x3F;
     g_SceneEventState.selection = 0;
 }
 
-/* func_801F3CD0 */
 MATCH void Area_ParchGiveItemEvent(void) {
     u8* record;
 

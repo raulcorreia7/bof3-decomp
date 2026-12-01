@@ -6,7 +6,6 @@ static u8  Battle_IsBattlerAble(u32 battler_index);
 static u8  Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold);
 static u8  Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold);
 
-/* func_801DAAE4 */
 MATCH void Battle_BuildTurnOrder(void) {
     BattleRank held;
     u16        total;
@@ -204,7 +203,6 @@ MATCH static u8 Battle_IsBattlerAble(u32 battler_index) {
     return true;
 }
 
-/* func_801DB3A0 */
 MATCH static u8 Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold) {
     u16 agility;
     int threshold;
@@ -221,7 +219,6 @@ MATCH static u8 Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_thresho
     return 0;
 }
 
-/* func_801DB3E4 */
 MATCH static u8 Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold) {
     u16 agility;
     int threshold;
@@ -258,7 +255,6 @@ MATCH static u32 Battle_FindLevelThreshold(u8 compare_value, u32 side) {
 
 /* clears one local/enemy ranking scratch set across all battlers.
  */
-/* func_801DB494 */
 MATCH void Battle_ClearTurnRecords(void) {
     u8 index;
 
@@ -277,7 +273,6 @@ MATCH void Battle_ClearTurnRecords(void) {
     }
 }
 
-/* func_801DB524 */
 MATCH u8 Battle_SlotIsBlocked(u32 slot) {
     u32 index;
     u32 subindex;
@@ -305,7 +300,6 @@ MATCH u8 Battle_SlotIsBlocked(u32 slot) {
     return false;
 }
 
-/* func_801DB5CC */
 MATCH u32 Battle_TargetNext(u32 start_slot) {
     u8 i;
     u8 slot;
@@ -346,7 +340,6 @@ MATCH u32 Battle_TargetNext(u32 start_slot) {
     return 0xFF;
 }
 
-/* func_801DB6F4 */
 MATCH u8 Battle_TargetPrev(u8 slot) {
     s8 index;
     s8 wrap;
@@ -440,7 +433,6 @@ MATCH u8 Battle_CanBattlerCommand(u32 battler_index) {
  * copied per arm into a word temporary: each arm re-reads the global and hands the value plus the arm's mode constant
  * to one shared comparison, which keeps the re-read in the arm and the constant in a register at the merged tail.
  */
-/* func_801DB9E4 */
 MATCH u8 Battle_CanBattlerAct(u32 battler_index) {
     u8  index;
     u8  mode;
@@ -471,7 +463,6 @@ MATCH u8 Battle_CanBattlerAct(u32 battler_index) {
     return true;
 }
 
-/* func_801DBB20 */
 MATCH static PartyMember* Battle_FindPartyMember(u8 selector) {
     u8 i;
 

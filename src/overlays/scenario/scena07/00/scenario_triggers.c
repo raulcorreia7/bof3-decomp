@@ -5,7 +5,6 @@
 #include "engine/sound/sound.h"
 
 /* Advances the scene through its messages and actor effects. */
-/* func_801FC2D0 */
 MATCH static void Scene_Mode6Run(void) {
     SpawnedActor* func_801FD610(u8 mode);
     u8            slot;
@@ -473,7 +472,6 @@ MATCH static void func_801FD0DC(void) {
     }
 }
 
-/* func_801FD35C */
 MATCH static void Scene_Mode8Run(void) {
     u8* timer;
 
@@ -508,7 +506,6 @@ MATCH static void func_801FD4C4(Actor* actor) {
     SCENE_START_ACTOR(actor, 9, 0x1D);
 }
 
-/* func_801FD524 */
 MATCH static void Scene_Mode7BeginAtStepByFlag34(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
@@ -523,7 +520,6 @@ MATCH static void Scene_Mode7BeginAtStepByFlag34(void) {
     g_ScenarioState.state_04 = 7;
 }
 
-/* func_801FD5A0 */
 MATCH static void Scene_Mode7BeginAtStepByFlag35(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
@@ -552,7 +548,6 @@ MATCH static SpawnedActor* func_801FD610(u8 mode) {
     return slot;
 }
 
-/* func_801FD67C */
 MATCH static s8 Scene_Scenario7TestStepTrigger(s32 x, s32 y) {
     if ((g_GameAreaId == AREA_ID_URKAN_TAPA) && (SYS_TestFlag(g_SceneFlags, 4) != 0) && (SYS_TestFlag(g_SceneFlags, 7) == 0) && (x == 0x348000) && ((u32)(FIX_INT(y) - 0x13) < 4U)) {
         Game_SetScriptActive();
@@ -605,7 +600,6 @@ MATCH static s8 Scene_Scenario7TestStepTrigger(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801FD960 */
 MATCH static s32 Scene_Battle30Part1Begin(s32 x, s32 y) {
     s32 value;
 
@@ -624,7 +618,6 @@ MATCH static s32 Scene_Battle30Part1Begin(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801FDA34 */
 MATCH static bool Scene_PartyHasGarr(void) {
     u8 i;
 
@@ -638,7 +631,6 @@ MATCH static bool Scene_PartyHasGarr(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchByPosition.h"
 
-/* func_801FDAFC */
 MATCH static void Scene_Mode6BeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 6;
@@ -651,12 +643,10 @@ MATCH static void Scene_SetPartyRyuYoungNinaYoungGarr(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR);
 }
 
-/* func_801FDBCC */
 MATCH static void Party_RemoveThirdMember(void) {
     Party_MemberRemove(g_Game.members[2].chr.character_id);
 }
 
-/* func_801FDBF4 */
 MATCH static void Party_RemoveCompanions(void) {
     Party_MemberRemove(CHAR_ID_GARR);
     g_Characters[g_CharSlot[CHAR_ID_NINA_YOUNG]].party_flags &= ~PARTY_FLAG_JOINED;

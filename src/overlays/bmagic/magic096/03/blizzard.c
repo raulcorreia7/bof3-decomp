@@ -6,7 +6,6 @@
 static void BMagic_BlizzardTargetCenter(void);
 static void BMagic_DrawGlowRing(void);
 
-/* func_801EEC84 */
 MATCH static void BMagic_BlizzardStart(void) {
     u16* dest;
     u16* src;
@@ -36,7 +35,6 @@ MATCH static void BMagic_BlizzardStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-/* func_801EEDD8 */
 MATCH static void BMagic_BlizzardHit(void) {
     u8 timer;
 
@@ -50,11 +48,8 @@ MATCH static void BMagic_BlizzardHit(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEEA0 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEEE4 */
 MATCH void BMagic_BlizzardShardRun(void) {
     StepHandlers5 handlers = D_801EEC10;
 
@@ -70,7 +65,6 @@ MATCH void BMagic_BlizzardShardRun(void) {
     }
 }
 
-/* func_801EEFB8 */
 MATCH void BMagic_BlizzardShardStart(void) {
     u8 timer;
 
@@ -137,7 +131,6 @@ MATCH void BMagic_BlizzardShardStart(void) {
     }
 }
 
-/* func_801EF2CC */
 MATCH void BMagic_BlizzardShardGrow(void) {
     SELF(PartyMember)->arg.count += 2;
     SELF(PartyMember)->timer += 2;
@@ -152,7 +145,6 @@ MATCH void BMagic_BlizzardShardGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownAndEnd.h"
 
-/* func_801EF43C */
 MATCH static void BMagic_BlizzardShardSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
@@ -164,7 +156,6 @@ MATCH static void BMagic_BlizzardShardSetMatrix(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-/* func_801EF4FC */
 MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
     POLY_FT3* tri;
     POLY_FT4* quad;
@@ -229,7 +220,6 @@ MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* func_801EFB3C */
 MATCH static void BMagic_BlizzardShardDrawFan(void) {
     POLY_G3* prim;
     long     depth;
@@ -305,7 +295,6 @@ MATCH static void BMagic_DrawGlowRing(void) {
     }
 }
 
-/* func_801F0164 */
 MATCH static void BMagic_BlizzardTargetCenter(void) {
     u8 i;
 

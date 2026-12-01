@@ -4,13 +4,11 @@
 void BMagic_FlameBreathBeamDrawTextured(void);
 void BMagic_FlameBreathStart(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_FlameBreathTask(void) {
     Callback handlers[2] = {BMagic_FlameBreathStart, func_801EEDFC};
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
-/* func_801EEC5C */
 MATCH static void BMagic_FlameBreathStart(void) {
     PartyMember* battler;
     PartyMember* task;
@@ -66,11 +64,8 @@ MATCH static void BMagic_FlameBreathStart(void) {
 
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
-/* func_801EEE5C */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEEA0 */
 MATCH static void BMagic_FlameBreathBeamRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicFlameBreathBeamHandlers, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.tick != 0xFF) {
@@ -81,7 +76,6 @@ MATCH static void BMagic_FlameBreathBeamRun(void) {
     }
 }
 
-/* func_801EEF2C */
 MATCH static void BMagic_FlameBreathBeamAim(void) {
     PartyMember* battler;
     PartyMember* work;
@@ -132,7 +126,6 @@ MATCH static void BMagic_FlameBreathBeamAim(void) {
     }
 }
 
-/* func_801EF158 */
 MATCH static void BMagic_FlameBreathBeamWiden(void) {
     PartyMember* work;
 
@@ -152,7 +145,6 @@ MATCH static void BMagic_FlameBreathBeamWiden(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpAndEndAt136.h"
 
-/* func_801EF324 */
 MATCH static void BMagic_FlameBreathBeamDrawTextured(void) {
     POLY_GT4* prim;
     s32       tpage;
@@ -237,7 +229,6 @@ MATCH static void BMagic_FlameBreathBeamDrawTextured(void) {
 }
 
 /* Draws the trail: for each step, two Gouraud quads either side of a path that swings on a sine, widening with the step. */
-/* func_801EFBA8 */
 MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
     POLY_G4* prim;
     s32      iteration;

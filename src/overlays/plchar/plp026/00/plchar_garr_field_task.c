@@ -6,12 +6,10 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptGarr.h"
 
-/* func_801CF338 */
 MATCH void PlChar_RunGarrFieldTaskMode(void) {
     SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskModeHandlers, 2, g_Self);
 }
 
-/* func_801CF37C */
 #include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
 
 MATCH void PlChar_RunGarrFieldTask(void) {
@@ -20,14 +18,12 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 #include "overlays/plchar/shared/PlChar_TickPauseTimer.h"
 
-/* func_801CF5D4 */
 #include "overlays/plchar/shared/PlChar_FindGarrActorSlot.h"
 
 #include "overlays/plchar/shared/PlChar_FollowerInReach.h"
 
 #include "overlays/plchar/shared/PlChar_CheckFacingFollower.h"
 
-/* func_801CF924 */
 MATCH void PlChar_RunPecoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPecoRouteModeHandlers, 2, g_Self);
 }

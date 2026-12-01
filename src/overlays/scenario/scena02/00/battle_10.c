@@ -4,7 +4,6 @@
 
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801F9800 */
 MATCH static void Scene_Battle10Run(void) {
     u8 slot;
 

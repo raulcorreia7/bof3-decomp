@@ -9,7 +9,6 @@
 #define BOSS_ENEMY_STEP_DATA D_800C1B3C
 
 extern u8  D_800C1B28[];
-/* D_800C1B34 */
 extern u16 g_BossEnemyActions[];
 extern u16 D_800C1B3C[];
 

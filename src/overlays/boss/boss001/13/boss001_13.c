@@ -7,22 +7,18 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
-/* func_800C1820 */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
-/* func_800C1864 */
 MATCH static void Boss_InitEnemyScript(void) {
     Boss_StartEnemyScript(D_800C217C, Boss_EnemyScriptMode_800C1AF0, D_800C21AC);
 }
 
-/* func_800C18BC */
 #include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void Boss_EndDefeat2(void) {
     BOSS_END_DEFEAT();
 }
 
-/* func_800C1980 */
 MATCH static void Boss_RunStep_800C1980(void) {
     SYS_DISPATCH_TASK(D_800C2204, 2, g_Self);
 }
@@ -52,46 +48,37 @@ MATCH void func_800C1A08(void) {
 }
 
 /* Boss_StepScriptAnimation */
-/* func_800C1AD0 */
 MATCH void Boss_StepScriptAnimation(void) {
     Script_AnimStepLoop();
 }
 
-/* func_800C1AF0 */
 MATCH static void Boss_EnemyScriptMode_800C1AF0(s32 mode) {
     D_800C2210[(u8)mode]();
 }
 
-/* func_800C1B28 */
 MATCH void Boss_DoNothing(void) {
 }
 
-/* func_800C1B30 */
 MATCH void Boss_DoNothing_800C1B30(void) {
 }
 
-/* func_800C1B38 */
 MATCH void Boss_DoNothing_800C1B38(void) {
 }
 
-/* func_800C1B40 */
 MATCH void func_800C1B40(void) {
     SYS_DISPATCH_TASK(D_800C221C, 1, g_Self);
 }
 
-/* func_800C1B84 */
 MATCH static void Boss_InitEnemyScript2(void) {
     Boss_StartEnemyScript(D_800C2194, Boss_EnemyScriptMode, D_800C21B4);
 }
 
-/* func_800C1BDC */
 #include "overlays/boss/shared/Boss_RunStep2.h"
 
 MATCH static void Boss_EndDefeat(void) {
     BOSS_END_DEFEAT();
 }
 
-/* func_800C1CA0 */
 MATCH static void Boss_RunStep3(void) {
     SYS_DISPATCH_TASK(g_BossStep3Handlers, 2, g_Self);
 }
@@ -130,18 +117,14 @@ MATCH void func_800C1DE0(void) {
     Script_AnimStepLoop();
 }
 
-/* func_800C1E00 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
-/* func_800C1E38 */
 MATCH void Boss_DoNothing_800C1E38(void) {
 }
 
-/* func_800C1E40 */
 MATCH void Boss_DoNothing_800C1E40(void) {
 }
 
-/* func_800C1E48 */
 MATCH void Boss_DoNothing_800C1E48(void) {
 }
 
@@ -192,7 +175,6 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 
 #include "scenario/state.h"
 
-/* func_800C1FF8 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         g_ScenarioState.state_04 = 6;

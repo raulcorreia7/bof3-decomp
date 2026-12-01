@@ -19,7 +19,6 @@ MATCH static void func_801F71D8(void) {
 
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801F71FC */
 MATCH static void Scene_ModeEnterArea(void) {
     u8* flags_byte;
     u16 area_id;
@@ -235,7 +234,6 @@ MATCH static void Scene_ModeEnterArea(void) {
 
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801F7A60 */
 #include "overlays/scenario/shared/Scene_ModeRun.h"
 
 MATCH void func_801F7A9C(void) {
@@ -272,6 +270,5 @@ MATCH void func_801F7A9C(void) {
     }
 }
 
-/* func_801F7C30 */
 MATCH static void Scene_ModeIdle(void) {
 }

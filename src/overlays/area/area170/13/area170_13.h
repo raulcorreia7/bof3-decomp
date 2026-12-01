@@ -14,7 +14,6 @@
 /* The map bundle's height and grid offset, and the cell table after it. */
 extern u8   D_80104001;
 extern u16  D_80104002;
-/* func_801F3994 */
 extern void Area_HeShellsSetMap(void);
 
 /* The scratchpad cell holding this mode's work pointer. */
@@ -38,7 +37,6 @@ extern u8  D_801F5990[];
 
 extern u8 D_801F64B8[];
 
-/* func_801F4640 */
 void Area_HeShellsDrawGate(s32 sample_height);
 
 /* The row scale bytes the floor quad multiplies by. */

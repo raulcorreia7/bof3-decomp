@@ -23,13 +23,9 @@
 #define AREA_SPIN_SCALE_BASE 3
 #define AREA_SPIN_FADE       0x20
 
-/* D_801F5F68 */
 extern Callback g_AreaDeisDissolveHandlers[];
-/* D_801F5F7C */
 extern Callback g_AreaDeisRayHandlers[];
-/* D_801F5F88 */
 extern Callback g_AreaDeisBurstHandlers[];
-/* D_801F5FAC */
 extern Callback g_AreaDeisMoteHandlers[];
 extern void (*D_801F5FBC[])(void* slot);
 
@@ -68,23 +64,16 @@ extern u16 D_801F651C;
 #define AREA_SPAWN_SLOT_RADIUS      0x100
 #define AREA_SPAWN_SLOT_CORE_SHADE  0x40
 #define AREA_SPAWN_SLOT_RADIUS_STEP 0x10
-/* func_801F4D44 */
 void      Area_DeisClearMotes(void);
-/* func_801F5050 */
 void      Area_DeisDrawWall(u8 level);
 extern u8 D_8014554C[];
 
 void        GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);
-/* func_801F48E8 */
 void        Area_DrawYellowLine(s32* from, s32* to, u8 intensity);
-/* func_801F4BC0 */
 void        Area_DeisDrawMote(FallingSpark* slot);
-/* func_801F4DBC */
 void        Area_DeisInitMote(FallingSpark* slot);
-/* func_801F4E7C */
 s32         Area_DeisStepMotes(void);
 void        func_801F5580(s32 spin);
-/* func_801F5940 */
 extern void Area_DeisBurstDrawShards(void);
 
 /* One row of the screen-capture table: the region the trail dots copy from. */

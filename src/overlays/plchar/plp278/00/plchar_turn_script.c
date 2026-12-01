@@ -1,7 +1,6 @@
 /* plp278: plchar turn script. */
 #include "plp278_00.h"
 
-/* func_801CE404 */
 MATCH void PlChar_RunGarrRouteMode(void) {
     g_PlCharGarrRouteStepHandlers[SELF(Actor)->header.step]();
 }

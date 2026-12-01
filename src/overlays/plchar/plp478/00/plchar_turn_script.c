@@ -1,7 +1,6 @@
 /* plp478: plchar turn script. */
 #include "plp478_00.h"
 
-/* func_801CE404 */
 MATCH void PlChar_RunReiRouteMode(void) {
     g_PlCharReiRouteModeHandlers[SELF(Actor)->header.step]();
 }

@@ -10,7 +10,6 @@ static void func_800C2348(void);
 static void func_800C243C(void);
 static u8   func_800C2138(u32 mode);
 
-/* func_800C181C */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
 MATCH void func_800C1860(void) {
@@ -28,7 +27,6 @@ MATCH void func_800C1860(void) {
     SELF(PartyMember)->unk_2A = 1;
 }
 
-/* func_800C18FC */
 MATCH void func_800C18FC(s32 mode) {
     D_800C2650[(u8)mode]();
 }
@@ -67,11 +65,9 @@ MATCH void func_800C1A04(void) {
     }
 }
 
-/* func_800C1A2C */
 MATCH void Boss_DoNothing(void) {
 }
 
-/* func_800C1A34 */
 MATCH static void Boss_RunMode_800C1A34(void) {
     SYS_DISPATCH_TASK(D_800C265C, 1, g_Self);
 }
@@ -91,7 +87,6 @@ MATCH static void func_800C1A78(void) {
     SELF(PartyMember)->unk_2A = 1;
 }
 
-/* func_800C1B14 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 MATCH void func_800C1B4C(void) {
@@ -141,11 +136,9 @@ MATCH void func_800C1C4C(void) {
     }
 }
 
-/* func_800C1CBC */
 MATCH void Boss_DoNothing_800C1CBC(void) {
 }
 
-/* func_800C1CC4 */
 #include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
 MATCH static void func_800C1D08(void) {
@@ -159,7 +152,6 @@ MATCH static void func_800C1D08(void) {
     SELF(PartyMember)->header.mode = 2;
 }
 
-/* func_800C1D58 */
 #include "overlays/boss/shared/Boss_RunStepEnemy2.h"
 
 MATCH static void func_800C1D9C(void) {
@@ -182,7 +174,6 @@ MATCH static void func_800C1DF4(void) {
     }
 }
 
-/* func_800C1E58 */
 #include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
 MATCH void func_800C1E90(void) {
@@ -217,7 +208,6 @@ MATCH void func_800C1F24(void) {
     *flags |= 0x40;
 }
 
-/* func_800C2004 */
 MATCH void Boss_DoNothing_800C2004(void) {
 }
 

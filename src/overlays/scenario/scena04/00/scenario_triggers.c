@@ -15,7 +15,6 @@
     }
 
 /* The scena04 opening: the map flyover, the camera actors and the area change that follows it. */
-/* func_801F8F98 */
 MATCH void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -259,12 +258,10 @@ MATCH static s32 func_801F9D88(void* entity, void* flags) {
     return 0;
 }
 
-/* func_801F9DAC */
 MATCH s32 Scene_CheckNever(void) {
     return 0;
 }
 
-/* func_801F9DB4 */
 MATCH s8 Scene_Scenario4TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_MOMO_TOWER_FIRST_FLOOR) {
         return func_801F9DF4(x, y);
@@ -317,7 +314,6 @@ MATCH static s8 func_801F9DF4(s32 x, s32 y) {
 
 #include "overlays/scenario/shared/Scene_DispatchByPosition.h"
 
-/* func_801FA074 */
 MATCH static void Scene_Mode2Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.timer_06 = 0xA;
@@ -325,7 +321,6 @@ MATCH static void Scene_Mode2Begin(void) {
     g_ScenarioState.step     = 0;
 }
 
-/* func_801FA0B4 */
 MATCH static void Party_ResetToRyuNinaYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     g_PartyFieldOrder     = GAME_NONE;
@@ -341,6 +336,5 @@ MATCH static void Party_ResetToRyuNinaYoung(void) {
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungNinaYoungMomo.h"
 
-/* func_801FA178 */
 MATCH static void Scene_ModeIdle_801FA178(void) {
 }

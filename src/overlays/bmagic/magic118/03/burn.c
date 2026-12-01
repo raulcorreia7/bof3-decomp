@@ -5,7 +5,6 @@ static void BMagic_DrawBurnFlameQuads(void);
 static void BMagic_DrawBurnFlameTris(void);
 static void BMagic_DrawBurnSprites(void);
 
-/* func_801EEC18 */
 MATCH void BMagic_UpdateBurn(void) {
     StepHandlers5 handlers;
 
@@ -55,7 +54,6 @@ MATCH void BMagic_SpawnBurnFlames(void) {
 }
 
 /* Counts the effect timer up; at 16 applies the damage flags 0x10 to the battlers of the target selector and advances the mode. */
-/* func_801EEE20 */
 MATCH void BMagic_ApplyBurnDamage(void) {
     u8 timer;
 
@@ -73,7 +71,6 @@ MATCH void BMagic_ApplyBurnDamage(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEF6C */
 MATCH static void BMagic_UpdateBurnSprites(void) {
     SYS_DISPATCH_BYTE(g_BMagicUpdateBurnSpritesHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
@@ -81,7 +78,6 @@ MATCH static void BMagic_UpdateBurnSprites(void) {
     }
 }
 
-/* func_801EEFF4 */
 MATCH void BMagic_BurnFlameStart(void) {
     PartyMember* src;
     PartyMember* dest;

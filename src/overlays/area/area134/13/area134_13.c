@@ -9,10 +9,8 @@ static void Area_ZubloRingDrawColumn(void);
 static void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
-/* func_801F2C48 */
 MATCH void Area_BlackShipAmmoniteEnterMode1(void) {
     Area_EnterMode1();
 }
@@ -23,7 +21,6 @@ MATCH void func_801F2C78(void) {
     AREA_STEP_SCENE_MODES(work);
 }
 
-/* func_801F2D94 */
 MATCH void Area_Row0AdvanceMode3(void) {
     u8* work;
 
@@ -32,14 +29,12 @@ MATCH void Area_Row0AdvanceMode3(void) {
     g_Self  = work;
 }
 
-/* func_801F2DE8 */
 MATCH void Area_Row0TestCaughtMode4(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 4);
 }
 
-/* func_801F2E68 */
 MATCH void Area_Row0AdvanceMode5(void) {
     u8* work;
 
@@ -48,14 +43,12 @@ MATCH void Area_Row0AdvanceMode5(void) {
     g_Self  = work;
 }
 
-/* func_801F2EBC */
 MATCH void Area_Row0TestCaughtMode6(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 6);
 }
 
-/* func_801F2F3C */
 MATCH void Area_Row0AdvanceMode7(void) {
     u8* work;
 
@@ -64,14 +57,12 @@ MATCH void Area_Row0AdvanceMode7(void) {
     g_Self  = work;
 }
 
-/* func_801F2F90 */
 MATCH void Area_Row0TestCaughtMode8(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 8);
 }
 
-/* func_801F3010 */
 MATCH void Area_Row0AdvanceMode9(void) {
     u8* work;
 
@@ -80,14 +71,12 @@ MATCH void Area_Row0AdvanceMode9(void) {
     g_Self  = work;
 }
 
-/* func_801F3064 */
 MATCH void Area_Row0TestCaughtMode10(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 0xA);
 }
 
-/* func_801F30E4 */
 MATCH void Area_Row0AdvanceMode11(void) {
     u8* work;
 
@@ -96,14 +85,12 @@ MATCH void Area_Row0AdvanceMode11(void) {
     g_Self  = work;
 }
 
-/* func_801F3138 */
 MATCH void Area_Row0TestCaughtMode12(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 0xC);
 }
 
-/* func_801F31B8 */
 MATCH void Area_ChaserRestart(void) {
     Actor* work;
     u8*    flag;
@@ -116,7 +103,6 @@ MATCH void Area_ChaserRestart(void) {
     }
 }
 
-/* func_801F31FC */
 MATCH void Area_BlackShipAmmoniteRow0StepDownToMode14(void) {
     Actor* actor;
     u8*    work;
@@ -135,7 +121,6 @@ MATCH void Area_BlackShipAmmoniteRow0StepDownToMode14(void) {
     work[9] = 8;
 }
 
-/* func_801F3254 */
 MATCH void Area_Row0HoldThenMode15(void) {
     u8* work;
     u8  timer;
@@ -143,7 +128,6 @@ MATCH void Area_Row0HoldThenMode15(void) {
     AREA_TICK_MODE_CHANGE(0xF);
 }
 
-/* func_801F328C */
 MATCH void Area_BlackShipAmmoniteRow0StepUpToMode16(void) {
     Actor* actor;
     u8*    work;
@@ -162,7 +146,6 @@ MATCH void Area_BlackShipAmmoniteRow0StepUpToMode16(void) {
     work[9] = 8;
 }
 
-/* func_801F32E4 */
 MATCH void Area_Row0HoldThenMode17(void) {
     u8* work;
     u8  timer;
@@ -170,7 +153,6 @@ MATCH void Area_Row0HoldThenMode17(void) {
     AREA_TICK_MODE_CHANGE(0x11);
 }
 
-/* func_801F331C */
 MATCH void Area_BlackShipAmmoniteRow0StepDownToMode18(void) {
     Actor* actor;
     u8*    work;
@@ -188,7 +170,6 @@ MATCH void Area_BlackShipAmmoniteRow0StepDownToMode18(void) {
     g_Self  = work;
 }
 
-/* func_801F3370 */
 MATCH void Area_Row0CountSteps(void) {
     Actor* work;
     u8     step;
@@ -203,12 +184,10 @@ MATCH void Area_Row0CountSteps(void) {
     }
 }
 
-/* func_801F33B8 */
 MATCH void Area_DoNothing(void) {
 }
 
 /* FAKE: pin the scratchpad base to v0 for the mode branch. */
-/* func_801F33C0 */
 MATCH void Area_ChaserRetry(void) {
     FAKE_PIN_REG(Actor*, work, "v0");
 
@@ -222,7 +201,6 @@ MATCH void Area_ChaserRetry(void) {
     SELF(Actor)->header.step = 0;
 }
 
-/* func_801F3420 */
 MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
@@ -268,26 +246,22 @@ MATCH void func_801F34DC(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F3560 */
 MATCH static void Area_RunMode_801F3560(void) {
     SYS_DISPATCH_BYTE(D_801F57A4, SELF(Actor)->header.mode);
 }
 
-/* func_801F35A4 */
 MATCH void Area_BlackShipAmmoniteRow1EnterMode1(void) {
     Area_EnterMode1();
 }
 
 /* Area_StepSceneModes_801F35D4 */
 /* Area_StepSceneModes_801F35D4 */
-/* func_801F35D4 */
 MATCH void Area_StepSceneModes_801F35D4(void) {
     Actor* work;
 
     AREA_STEP_SCENE_MODES(work);
 }
 
-/* func_801F36F0 */
 MATCH void Area_Row1AdvanceMode3(void) {
     u8* work;
 
@@ -296,14 +270,12 @@ MATCH void Area_Row1AdvanceMode3(void) {
     g_Self  = work;
 }
 
-/* func_801F3744 */
 MATCH void Area_Row1TestCaughtMode4(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 4);
 }
 
-/* func_801F37C4 */
 MATCH void Area_Row1AdvanceMode5(void) {
     u8* work;
 
@@ -312,14 +284,12 @@ MATCH void Area_Row1AdvanceMode5(void) {
     g_Self  = work;
 }
 
-/* func_801F3818 */
 MATCH void Area_Row1TestCaughtMode6(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 6);
 }
 
-/* func_801F3898 */
 MATCH void Area_Row1AdvanceMode7(void) {
     u8* work;
 
@@ -328,14 +298,12 @@ MATCH void Area_Row1AdvanceMode7(void) {
     g_Self  = work;
 }
 
-/* func_801F38EC */
 MATCH void Area_Row1TestCaughtMode8(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 8);
 }
 
-/* func_801F396C */
 MATCH void Area_Row1AdvanceMode9(void) {
     u8* work;
 
@@ -344,14 +312,12 @@ MATCH void Area_Row1AdvanceMode9(void) {
     g_Self  = work;
 }
 
-/* func_801F39C0 */
 MATCH void Area_Row1TestCaughtMode10(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 0xA);
 }
 
-/* func_801F3A40 */
 MATCH void Area_Row1AdvanceMode11(void) {
     u8* work;
 
@@ -360,19 +326,16 @@ MATCH void Area_Row1AdvanceMode11(void) {
     g_Self  = work;
 }
 
-/* func_801F3A94 */
 MATCH void Area_Row1TestCaughtMode12(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 0xC);
 }
 
-/* func_801F3B14 */
 MATCH void Area_ClearMode(void) {
     SELF(Actor)->header.mode = 0;
 }
 
-/* func_801F3B24 */
 MATCH void Area_BlackShipAmmoniteRow1StepDownToMode14(void) {
     Actor* actor;
     u8*    work;
@@ -391,7 +354,6 @@ MATCH void Area_BlackShipAmmoniteRow1StepDownToMode14(void) {
     work[9] = 8;
 }
 
-/* func_801F3B7C */
 MATCH void Area_Row1HoldThenMode15(void) {
     u8* work;
     u8  timer;
@@ -399,7 +361,6 @@ MATCH void Area_Row1HoldThenMode15(void) {
     AREA_TICK_MODE_CHANGE(0xF);
 }
 
-/* func_801F3BB4 */
 MATCH void Area_BlackShipAmmoniteRow1StepUpToMode16(void) {
     Actor* actor;
     u8*    work;
@@ -418,7 +379,6 @@ MATCH void Area_BlackShipAmmoniteRow1StepUpToMode16(void) {
     work[9] = 8;
 }
 
-/* func_801F3C0C */
 MATCH void Area_Row1HoldThenMode17(void) {
     u8* work;
     u8  timer;
@@ -426,7 +386,6 @@ MATCH void Area_Row1HoldThenMode17(void) {
     AREA_TICK_MODE_CHANGE(0x11);
 }
 
-/* func_801F3C44 */
 MATCH void Area_BlackShipAmmoniteRow1StepDownToMode18(void) {
     Actor* actor;
     u8*    work;
@@ -444,7 +403,6 @@ MATCH void Area_BlackShipAmmoniteRow1StepDownToMode18(void) {
     g_Self  = work;
 }
 
-/* func_801F3C98 */
 MATCH void Area_Row1CountSteps(void) {
     u8 step;
 
@@ -466,20 +424,16 @@ MATCH void Area_Row1CountSteps(void) {
     }
 }
 
-/* func_801F3D38 */
 MATCH void Area_DoNothing_801F3D38(void) {
 }
 
-/* func_801F3D40 */
 MATCH void Area_DoNothing_801F3D40(void) {
 }
 
-/* func_801F3D48 */
 MATCH void Area_ClearActor_801F3D48(void) {
     Actor_Clear();
 }
 
-/* func_801F3D68 */
 MATCH void Area_ClearActor_801F3D68(void) {
     Actor_Clear();
 }
@@ -505,10 +459,8 @@ MATCH void func_801F3D88(void) {
     Actor_Clear();
 }
 
-/* func_801F3E0C */
 #include "overlays/area/shared/Area_DispatchMode.h"
 
-/* func_801F3E50 */
 MATCH void Area_WaitPressRight(void) {
     if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) || g_PadStates[0].held == PADLright) {
         SELF(Actor)->header.mode = 1;
@@ -607,18 +559,15 @@ MATCH void func_801F40C8(void) {
     }
 }
 
-/* func_801F41B0 */
 MATCH void Area_ClearActor_801F41B0(void) {
     Actor_Clear();
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F41D0 */
 MATCH static void Area_RunMode_801F41D0(void) {
     SYS_DISPATCH_BYTE(D_801F581C, SELF(Actor)->header.mode);
 }
 
-/* func_801F4214 */
 MATCH void Area_QuadEmitterInit(void) {
     s32 count;
 
@@ -632,7 +581,6 @@ MATCH void Area_QuadEmitterInit(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801F4288 */
 MATCH void Area_QuadEmitterRun(void) {
     u8 timer;
 
@@ -646,7 +594,6 @@ MATCH void Area_QuadEmitterRun(void) {
     Area_QuadSpritesRun();
 }
 
-/* func_801F4310 */
 MATCH void Area_QuadEmitterEnd(void) {
     if (!(Area_QuadSpritesRun() & BYTE_MASK)) {
         Actor_Clear();
@@ -654,12 +601,10 @@ MATCH void Area_QuadEmitterEnd(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F4344 */
 MATCH static void Area_RunMode_801F4344(void) {
     SYS_DISPATCH_BYTE(D_801F5828, SELF(Actor)->header.mode);
 }
 
-/* func_801F4388 */
 MATCH void Area_ZubloRingStart(void) {
     Actor* work;
     Actor* work2;
@@ -687,7 +632,6 @@ MATCH void Area_ZubloRingStart(void) {
 
 #include "overlays/area/shared/Area_ZubloRingGrow.h"
 
-/* func_801F44C0 */
 MATCH void Area_ZubloRingFade(void) {
     if (--SELF(Actor)->timer == 0) {
         Actor_Clear();
@@ -699,18 +643,15 @@ MATCH void Area_ZubloRingFade(void) {
     }
 }
 
-/* func_801F453C */
 MATCH void Area_ClearActor_801F453C(void) {
     Actor_Clear();
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F455C */
 MATCH static void Area_RunMode_801F455C(void) {
     SYS_DISPATCH_BYTE(D_801F5838, SELF(Actor)->header.mode);
 }
 
-/* func_801F45A0 */
 MATCH void Area_BlackShipAmmoniteSeedVelocity(void) {
     Actor* work;
     s32    sample_y;
@@ -730,7 +671,6 @@ MATCH void Area_BlackShipAmmoniteSeedVelocity(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801F4624 */
 MATCH void Area_TurnSpinEffect(void) {
     Actor* work;
     Actor* work2;
@@ -750,17 +690,14 @@ MATCH void Area_TurnSpinEffect(void) {
     }
 }
 
-/* func_801F46AC */
 MATCH void Area_ClearActor_801F46AC(void) {
     Actor_Clear();
 }
 
-/* func_801F46CC */
 MATCH void Area_ClearActor_801F46CC(void) {
     Actor_Clear();
 }
 
-/* func_801F46EC */
 MATCH static void Area_QuadSpriteDraw(AreaQuadSprite* sprite) {
     DVECTOR   screen;
     u16       size[2];
@@ -792,7 +729,6 @@ MATCH static void Area_QuadSpriteDraw(AreaQuadSprite* sprite) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-/* func_801F48B0 */
 MATCH static void Area_QuadSpriteStart(void) {
     AreaQuadSprite* record;
 
@@ -813,7 +749,6 @@ MATCH static void Area_QuadSpriteStart(void) {
     record->unk_20    = 0;
 }
 
-/* func_801F4938 */
 MATCH u8* Area_FindFreeEffectRow(void) {
     u8* p;
     u8  i;
@@ -831,7 +766,6 @@ MATCH u8* Area_FindFreeEffectRow(void) {
 #include "shared/Area_ClearWorkColumn.h"
 
 /* Steps the quad sprites whose owner byte is the acting row: grow, fade, shrink, then free. */
-/* func_801F49A0 */
 MATCH static s32 Area_QuadSpritesRun(void) {
     MATRIX          matrix;
     AreaQuadSprite* work;
@@ -892,12 +826,10 @@ MATCH static s32 Area_QuadSpritesRun(void) {
 
 #include "overlays/area/shared/Area_DrawRingColumn.h"
 
-/* func_801F4B6C */
 MATCH static void Area_ZubloRingDrawColumn(void) {
     AREA_DRAW_RING_COLUMN(192);
 }
 
-/* func_801F4E64 */
 MATCH void Area_ZubloRingDraw(s32* center, s32 radius) {
     u8  scratch[32];
     s32 i;

@@ -4,7 +4,6 @@
 #include "overlays/bmagic/shared/Effect_RunSlots.h"
 
 /* Starts the effect at the caster: clears the slots, spawns the driver and 48 particles and builds the two effect palette rows. */
-/* func_801EED18 */
 MATCH static void BMagic_TempestStart(void) {
     PartyMember* target;
     u32          i;
@@ -66,7 +65,6 @@ MATCH static void BMagic_TempestStart(void) {
 #include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
 
 /* When the effect ticker is zero, marks the hit applied and the effect playing, tells the battle UI and runs the effect player's follow-up. */
-/* func_801EEFB4 */
 MATCH static void BMagic_TempestEnd(void) {
     u16* flags;
 
@@ -77,14 +75,11 @@ MATCH static void BMagic_TempestEnd(void) {
     }
 }
 
-/* func_801EF00C */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_TempestFlashDraw(void);
 static void BMagic_TempestGustDraw(void);
 
-/* func_801EF050 */
 MATCH void BMagic_TempestFlashRun(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
@@ -100,7 +95,6 @@ MATCH void BMagic_TempestFlashRun(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-/* func_801EF1E8 */
 MATCH static void BMagic_TempestFlashDraw(void) {
     POLY_G4* prim;
     s32*     dark;
@@ -126,12 +120,10 @@ MATCH static void BMagic_TempestFlashDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
-/* func_801EF3C0 */
 MATCH static void BMagic_TempestGustRun(void) {
     SYS_DISPATCH_TASK(g_BMagicTempestGustModeHandlers, 1, g_Self);
 }
 
-/* func_801EF404 */
 MATCH void BMagic_TempestGustStep(void) {
     SYS_DISPATCH_BYTE(g_BMagicTempestGustStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -139,7 +131,6 @@ MATCH void BMagic_TempestGustStep(void) {
     }
 }
 
-/* func_801EF47C */
 MATCH void BMagic_TempestGustLaunch(void) {
     s32* angle_cell;
     s32  phase;
@@ -169,7 +160,6 @@ MATCH void BMagic_TempestGustLaunch(void) {
     }
 }
 
-/* func_801EF628 */
 MATCH void BMagic_TempestGustDrift(void) {
     s32 offset;
     u8  timer;
@@ -185,7 +175,6 @@ MATCH void BMagic_TempestGustDrift(void) {
     }
 }
 
-/* func_801EF6E0 */
 MATCH void BMagic_TempestGustSweep(void) {
     s32 cosine;
 
@@ -199,7 +188,6 @@ MATCH void BMagic_TempestGustSweep(void) {
     }
 }
 
-/* func_801EF7A8 */
 MATCH static void BMagic_TempestGustDraw(void) {
     POLY_FT4* prim;
     s32       tpage;
@@ -231,11 +219,7 @@ MATCH static void BMagic_TempestGustDraw(void) {
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
 }
 
-/* func_801EFB78 */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801EFBDC */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
 

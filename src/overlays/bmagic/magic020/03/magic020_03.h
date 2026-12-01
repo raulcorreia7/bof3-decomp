@@ -7,13 +7,10 @@
 
 extern StepHandlers6 D_801EEC04;
 
-/* D_801EEC1C */
 extern StepHandlers8 g_BMagicDisembowelLeadStepHandlers;
-/* D_801EEC3C */
 extern StepHandlers3 g_BMagicDisembowelShadowStepHandlers;
 extern u8            D_801EFEC4[];
 
-/* func_800AFB48 */
 u32 Battle_CopyCellPalette(PartyMember* battler);
 
 void BMagic_DisembowelLeadApproach(void);

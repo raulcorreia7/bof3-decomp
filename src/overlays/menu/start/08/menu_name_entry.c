@@ -3,7 +3,6 @@
 
 /* Start-overlay state byte and the prompt/effect hooks this state runs. */
 
-/* func_801E4670 */
 MATCH void Menu_NameEntryInit(void) {
     Party_InitDefaults();
     D_801ED7D8      = s_CampMenuState;
@@ -17,7 +16,6 @@ MATCH void Menu_NameEntryInit(void) {
     g_MenuCampStep += 1;
 }
 
-/* func_801E46F8 */
 MATCH void Menu_NameEntryFadeIn(void) {
     Menu_DrawNameEntryScreen();
     if (WINDOW_EFFECT_IDLE()) {
@@ -25,7 +23,6 @@ MATCH void Menu_NameEntryFadeIn(void) {
     }
 }
 
-/* func_801E4744 */
 MATCH void Menu_NameEntryPick(void) {
     u8  cell_index;
     u8  col;
@@ -181,7 +178,6 @@ MATCH void Menu_NameEntryPick(void) {
     }
 }
 
-/* func_801E4E8C */
 MATCH void Menu_NameEntryEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuCampStep      = 0;

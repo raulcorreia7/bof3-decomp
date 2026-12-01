@@ -4,7 +4,6 @@
 #include "overlays/area/shared/Area_DrawHUDBanner.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F41A8 */
 MATCH static void Area_RunMode_801F41A8(void) {
     SYS_DISPATCH_BYTE(D_801F57E0, SELF(Actor)->header.mode);
 }
@@ -15,7 +14,6 @@ MATCH static void Area_RunMode_801F41A8(void) {
 
 #include "overlays/area/shared/Actor_Fly.h"
 
-/* func_801F45FC */
 #include "overlays/area/shared/Area_DispatchMode.h"
 
 /* Each access reloads the work cell: the stores go through its pointer, which

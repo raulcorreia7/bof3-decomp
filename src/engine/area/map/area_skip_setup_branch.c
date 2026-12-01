@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801A44A4 */
 /* Steps over a control record without running it. */
 MATCH u8* Area_SkipSetupBranch(u8* script) {
     switch (script[0]) {

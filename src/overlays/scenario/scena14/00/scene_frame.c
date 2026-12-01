@@ -10,13 +10,11 @@ MATCH static void func_801F6FE0(void) {
     SYS_DISPATCH_INDEX(D_801FC418, index);
 }
 
-/* func_801F7014 */
 MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
 /* Sets up each area of the chapter on entry from the scene flags: party placement, camera, actors and pending steps. */
-/* func_801F7028 */
 MATCH void Scene_ModeEnterArea(void) {
     SpawnedActor* actor;
     s32           slot;
@@ -215,12 +213,10 @@ MATCH void func_801F7960(void) {
 
 MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(D_801FC4C0)}
 
-/* func_801F7B5C */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-/* func_801F7B98 */
 MATCH void Scene_ModeIdle(void) {
 }
 
@@ -576,7 +572,6 @@ MATCH void func_801F8800(u8 amount) {
     g_AreaCameraOffsetY += step;
 }
 
-/* func_801F8850 */
 MATCH static void Scene_Mode2Begin(void) {
     u8* flags;
 

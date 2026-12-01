@@ -5,7 +5,6 @@
 
 static void BMagic_ForetellDrawTiles(void);
 
-/* func_801EEC88 */
 MATCH static void BMagic_ForetellStart(void) {
     u32          slot;
     PartyMember* task;
@@ -22,7 +21,6 @@ MATCH static void BMagic_ForetellStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* func_801EED50 */
 MATCH static void BMagic_ForetellRead(void) {
     s32 i;
     s32 percent;
@@ -209,7 +207,6 @@ MATCH static void BMagic_ForetellRead(void) {
     }
 }
 
-/* func_801EF44C */
 MATCH static void BMagic_ForetellReadWait(void) {
     u8 timer;
 
@@ -221,7 +218,6 @@ MATCH static void BMagic_ForetellReadWait(void) {
     }
 }
 
-/* func_801EF4A8 */
 MATCH static void BMagic_ForetellShow(void) {
     BMagic_ForetellDrawTiles();
     if (g_PadStates[0].pressed != 0) {
@@ -229,7 +225,6 @@ MATCH static void BMagic_ForetellShow(void) {
     }
 }
 
-/* func_801EF4EC */
 MATCH static void BMagic_ForetellEnd(void) {
     s8 val;
 
@@ -245,7 +240,6 @@ MATCH static void BMagic_ForetellEnd(void) {
     }
 }
 
-/* func_801EF55C */
 MATCH static void BMagic_ForetellDrawTiles(void) {
     TILE* prim;
     s32   tpage;
@@ -276,16 +270,12 @@ MATCH static void BMagic_ForetellDrawTiles(void) {
     }
 }
 
-/* func_801EF73C */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF780 */
 MATCH static void BMagic_DispatchEffectStepAt1(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, 2, g_Self);
 }
 
-/* func_801EF7C4 */
 MATCH static void BMagic_ForetellOrbStart(void) {
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
@@ -299,7 +289,6 @@ MATCH static void BMagic_ForetellOrbStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF884 */
 MATCH static void BMagic_ForetellOrbGrow(void) {
     u8 count;
 
@@ -312,7 +301,6 @@ MATCH static void BMagic_ForetellOrbGrow(void) {
     }
 }
 
-/* func_801EF908 */
 MATCH static void BMagic_ForetellOrbCount(void) {
     if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->arg.count = 0xF;
@@ -327,7 +315,6 @@ MATCH static void BMagic_ForetellOrbCount(void) {
     }
 }
 
-/* func_801EF9D0 */
 MATCH static void BMagic_ForetellOrbEnd(void) {
     u8 timer;
 
@@ -340,7 +327,6 @@ MATCH static void BMagic_ForetellOrbEnd(void) {
     }
 }
 
-/* func_801EFA48 */
 MATCH static void BMagic_ForetellOrbDraw(void) {
     POLY_FT4* prim;
     s32       tpage;

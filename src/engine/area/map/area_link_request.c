@@ -11,7 +11,6 @@ typedef struct {
 } GameLocaleBank;
 
 /* Finds the area link at a map cell and makes its destination the pending area change; true when none. */
-/* func_801A0048 */
 MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
     GameLocale*       link;
     GameLocaleChoice* choice;
@@ -66,7 +65,6 @@ MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
     return true;
 }
 
-/* func_801A02E8 */
 MATCH void Area_PickEntryRequestType(void) {
     u16* seed;
     s32  i;

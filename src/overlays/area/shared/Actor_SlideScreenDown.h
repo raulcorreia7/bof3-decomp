@@ -1,5 +1,4 @@
 /* Scrolls the actor screen origin down by 0x20 and SEs 0x201 when it reaches zero. */
-/* func_801F3064 */
 /* func_801F3098 (area157) */
 MATCH static void Actor_SlideScreenDown(void) {
     Actor* work;

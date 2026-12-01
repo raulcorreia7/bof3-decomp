@@ -10,20 +10,16 @@
 
 static void PlChar_SpawnLinkedActor(u8 type, s32 x, s32 y, s32 cell_code);
 
-/* func_801CF420 */
 MATCH s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y) {
     CHAR_PROBE_CELL_CODE(PlChar_SpawnLinkedActor);
 }
 
-/* func_801CF62C */
 #include "overlays/plchar/shared/PlChar_SpawnLinkedActor.h"
 
-/* func_801CF718 */
 MATCH void PlChar_RunFacingTurnSubMode(void) {
     SYS_DISPATCH_TASK(g_PlCharFacingTurnSubModeHandlers, 3, g_Self);
 }
 
-/* func_801CF75C */
 MATCH void PlChar_StartFacingTurn(void) {
     CHAR_START_FACING_TURN(PlChar_CheckFacingClearance);
 }

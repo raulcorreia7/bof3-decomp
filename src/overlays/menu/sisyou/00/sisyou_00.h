@@ -92,39 +92,25 @@ ASSERT_SIZE(MasterSkill, MASTER_SKILL_SIZE);
 
 /* Data, in address order. */
 extern u8                 D_801D0C04[];
-/* D_801D0C08 */
 extern u8                 g_MenuCurrentValueFormat[];
-/* D_801D0C10 */
 extern u8                 g_MenuMaxValueFormat[];
 extern u8                 D_801D3F58[MASTER_MENU_SPRITE_BANK_SIZE];
 extern u8                 D_801D3FE8[MASTER_MENU_SPRITE_090_SIZE];
 extern u8                 D_801D4014[MASTER_MENU_SPRITE_0BC_SIZE];
 extern u8                 D_801D4020[MASTER_MENU_SPRITE_0C8_SIZE];
-/* D_801D4044 */
 extern u8                 g_MenuLabelAgility[MASTER_MENU_LABEL_SIZE];
-/* D_801D4048 */
-extern char               g_MenuLabelPoison[MASTER_MENU_LABEL_LONG_SIZE]; /* "Pois" */
-/* D_801D4050 */
+extern char               g_MenuLabelPoison[MASTER_MENU_LABEL_LONG_SIZE];    /* "Pois" */
 extern char               g_MenuLabelConfusion[MASTER_MENU_LABEL_LONG_SIZE]; /* "Conf" */
-/* D_801D4058 */
 extern MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT];
-/* D_801D4088 */
 extern MasterSkill        g_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT];
-/* D_801D4154 */
 extern MasterStats        g_MenuMasterStats[MASTER_COUNT];
 extern u8                 D_801D41BA;
 extern u8                 D_801D41BB;
-/* D_801D41BC */
 extern s16                g_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
-/* D_801D4204 */
 extern Callback           g_MasterOfferStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
-/* D_801D421C */
 extern Callback           g_MasterEnrollStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
-/* D_801D4240 */
 extern Callback           g_MasterQuitStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
-/* D_801D4264 */
 extern Callback           g_MasterLessonStepHandlers[SISYOU_SUB5_HANDLER_COUNT];
-/* D_801D4270 */
 extern u8                 g_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
 extern u8                 g_MenuMasterBannerLock;
 extern u8                 g_MenuMasterStep;
@@ -136,9 +122,7 @@ extern u8                 g_MenuMasterCursor;
 extern Callback           g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT];
 extern Callback           g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
 
-/* func_801D0C48 */
 void Master_PartyListOpen(void);
-/* func_801D0C88 */
 void Master_PartyListSlideIn(void);
 void func_801D0DD4(s32 message_id, s32 confirm);
 void func_801D10AC(u32 message_id);
@@ -149,59 +133,33 @@ void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
 /* sig-kept: the retail callers pass the panel position as words; the definition narrows it to s16. */
 #define Menu_DrawStatPanel ((void (*)(s32, s32, u8))Menu_DrawStatPanel)
 #endif
-/* func_801D2614 */
 void Master_Start(void);
-/* func_801D2688 */
 void Master_RunGreeting(void);
-/* func_801D26C4 */
 void Master_GreetingStart(void);
-/* func_801D2738 */
 void Master_GreetingEnd(void);
-/* func_801D278C */
 void Master_RunOffer(void);
 void Master_StartOffer(void);
-/* func_801D282C */
 void Master_WaitOfferReply(void);
-/* func_801D28B0 */
 void Master_TestAllEnrolled(void);
-/* func_801D29C8 */
 void Master_WaitAllEnrolledReply(void);
-/* func_801D2A4C */
 void Master_TestPupils(void);
 void Master_StartFarewell(void);
-/* func_801D2BE8 */
 void Master_RunEnroll(void);
-/* func_801D2C24 */
 void Master_PickApprentice(void);
-/* func_801D2C64 */
 void Master_ConfirmEnroll(void);
-/* func_801D2CA4 */
 void Master_Enroll(void);
-/* func_801D30C4 */
 void Master_WaitEnrollReply(void);
-/* func_801D3148 */
 void Master_NextEnroll(void);
-/* func_801D3258 */
 void Master_WaitEnrollMessage(void);
-/* func_801D32D4 */
 void Master_RunQuit(void);
-/* func_801D3350 */
 void Master_ConfirmQuit(void);
-/* func_801D3390 */
 void Master_Quit(void);
-/* func_801D3714 */
 void Master_WaitQuitReply(void);
-/* func_801D3798 */
 void Master_NextQuit(void);
-/* func_801D38A8 */
 void Master_WaitQuitMessage(void);
-/* func_801D3924 */
 void Master_RunLesson(void);
-/* func_801D3960 */
 void Master_LessonStart(void);
-/* func_801D3A24 */
 void Master_LessonGrant(void);
-/* func_801D3E70 */
 void Master_LessonNext(void);
 void Menu_ApplyMasterMode(void);
 void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, u8 mask);

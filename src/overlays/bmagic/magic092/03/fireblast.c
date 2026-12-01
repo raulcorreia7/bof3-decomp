@@ -3,7 +3,6 @@
 
 static void BMagic_FireblastInit(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_FireblastUpdate(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
@@ -14,7 +13,6 @@ MATCH static void BMagic_FireblastUpdate(void) {
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_FireblastSlotUpdate);
 }
 
-/* func_801EED04 */
 MATCH static void BMagic_FireblastInit(void) {
     u32 i;
     u32 slot;
@@ -66,16 +64,12 @@ MATCH static void BMagic_FireblastInit(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-/* func_801EF000 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF044 */
 MATCH static void BMagic_FireblastTargetUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicFireblastTargetStepHandlers, BMagic_FireblastDrawShadow);
 }
 
-/* func_801EF0CC */
 MATCH void BMagic_FireblastTargetSpawn(void) {
     PartyMember* work;
     u8           count;
@@ -103,7 +97,6 @@ MATCH void BMagic_FireblastTargetSpawn(void) {
     }
 }
 
-/* func_801EF1F0 */
 MATCH void BMagic_FireblastTargetHit(void) {
     void* battler;
     u8    count;
@@ -128,7 +121,6 @@ MATCH void BMagic_FireblastTargetHit(void) {
 
 #include "overlays/bmagic/shared/Effect_StepOnOwnTickFlag.h"
 
-/* func_801EF388 */
 MATCH void BMagic_FireblastTargetEnd(void) {
     u8 count;
 

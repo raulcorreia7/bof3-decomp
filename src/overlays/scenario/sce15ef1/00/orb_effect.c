@@ -5,7 +5,6 @@
 
 #include "overlays/scenario/shared/Scene_AppendTrailDots.h"
 
-/* func_801D0C48 */
 MATCH static void Scene_Scenario15OrbStart(void) {
     Actor* work;
 
@@ -19,7 +18,6 @@ MATCH static void Scene_Scenario15OrbStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 11));
 }
 
-/* func_801D0CC0 */
 MATCH static void Scene_Scenario15OrbGrow(void) {
     u16 screen_x;
     u8  mode;
@@ -35,7 +33,6 @@ MATCH static void Scene_Scenario15OrbGrow(void) {
     }
 }
 
-/* func_801D0D54 */
 MATCH static void Scene_Scenario15OrbHold(void) {
     u8 mode;
 
@@ -48,7 +45,6 @@ MATCH static void Scene_Scenario15OrbHold(void) {
     }
 }
 
-/* func_801D0DD8 */
 MATCH static void Scene_Scenario15OrbRise(void) {
     SpinEffect* spin;
     u8          timer;
@@ -83,7 +79,6 @@ MATCH static void Scene_Scenario15OrbRise(void) {
     }
 }
 
-/* func_801D0F10 */
 MATCH static void Scene_Scenario15OrbSparkle(void) {
     s32 origin_x;
     s32 origin_y;
@@ -113,7 +108,6 @@ MATCH static void Scene_Scenario15OrbSparkle(void) {
     }
 }
 
-/* func_801D0FEC */
 MATCH static void Scene_Scenario15OrbLaunch(void) {
     if ((SELF(Actor)->work[3]++ & 0x3) == 0) {
         Scene_Scenario15OrbSpawnSpark();
@@ -125,7 +119,6 @@ MATCH static void Scene_Scenario15OrbLaunch(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x09));
 }
 
-/* func_801D106C */
 MATCH static void Scene_Scenario15OrbFly(void) {
     Actor*      work;
     SpinEffect* spin;
@@ -174,7 +167,6 @@ MATCH static void Scene_Scenario15OrbFly(void) {
     }
 }
 
-/* func_801D12A0 */
 MATCH static void Scene_Scenario15OrbFlyWait(void) {
     if ((SELF(Actor)->work[3]++ & 0x3) == 0) {
         Scene_Scenario15OrbSpawnSpark();
@@ -197,7 +189,6 @@ MATCH static void Scene_Scenario15OrbFlyWait(void) {
     }
 }
 
-/* func_801D13F4 */
 MATCH static void Scene_Scenario15OrbFade(void) {
     u8 remaining;
 

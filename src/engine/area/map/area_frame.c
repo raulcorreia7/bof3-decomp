@@ -16,7 +16,6 @@ MATCH void Area_RunFrame(void) {
     Area_SceneDraw();
 }
 
-/* func_80199230 */
 MATCH void Area_RunScenarioFrame(void) {
     Game_ScenarioUpdate();
     UI_PanelUpdateTasks();

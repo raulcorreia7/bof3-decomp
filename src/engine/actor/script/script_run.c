@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801A8D38 */
 /* Runs the actor script at the cursor and returns the facing it selects. */
 MATCH u8 Script_Run(ScriptState* sub, ScriptStream target) {
     u8 script;

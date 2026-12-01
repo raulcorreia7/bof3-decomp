@@ -50,8 +50,6 @@ MATCH static void func_801EEF44(void) {
 
 #include "shared/Effect_StartPlaying.h"
 
-/* func_801EEFF8 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF03C(void) {
@@ -85,7 +83,6 @@ MATCH void func_801EF0F0(void) {
     }
 }
 
-/* func_801EF138 */
 MATCH void Effect_End(void) {
     Effect_Reset();
 }

@@ -2,7 +2,6 @@
 
 /* Entity spawn counter cell in scratchpad (signed 16-bit slot index). */
 /* The entry cell is stored through D_1F800002 and read back signed. */
-/* func_801A9DE8 */
 /* Runs one motion opcode. */
 MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
     u8 byte;

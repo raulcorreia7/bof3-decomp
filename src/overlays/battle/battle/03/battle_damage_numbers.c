@@ -3,7 +3,6 @@
 
 static void Battle_DrawRollingDigits(u8 palette);
 
-/* func_801E5CA4 */
 MATCH void Battle_UpdateDamageNumber(void) {
     StepHandlers5 handlers;
     BattleEffect* slot;
@@ -39,7 +38,6 @@ MATCH void Battle_UpdateDamageNumber(void) {
     }
 }
 
-/* func_801E5E2C */
 #ifdef NON_MATCHING
 NON_MATCHING void Battle_StartDamageNumber(void) {
     BattleEffect* slot;
@@ -102,7 +100,6 @@ NON_MATCHING void Battle_StartDamageNumber(void) {
 INCLUDE_ASM(Battle_StartDamageNumber);
 #endif
 
-/* func_801E6088 */
 MATCH void Battle_HoldDamageNumber(void) {
     if (D_801EC2E0->arg.count-- == 0) {
         D_801EC2E0->header.mode++;
@@ -110,7 +107,6 @@ MATCH void Battle_HoldDamageNumber(void) {
     }
 }
 
-/* func_801E60DC */
 MATCH void Battle_RiseDamageNumber(void) {
     BattleEffect* slot;
     BattleEffect* work;
@@ -130,7 +126,6 @@ MATCH void Battle_RiseDamageNumber(void) {
     }
 }
 
-/* func_801E6154 */
 MATCH void Battle_BounceDamageNumber(void) {
     BattleEffect* work;
     BattleEffect* new_var;
@@ -151,7 +146,6 @@ MATCH void Battle_BounceDamageNumber(void) {
  * 0x80 bit of the flag record selected by the slot owner's index before running
  * the queued step.
  */
-/* func_801E61F0 */
 MATCH void Battle_EndDamageNumber(void) {
     BattleEffect* work;
     u8            count;

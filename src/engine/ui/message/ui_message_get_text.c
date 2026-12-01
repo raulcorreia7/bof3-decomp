@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
 /* Returns the string a resource id selects. */
-/* func_801502D0 */
 MATCH u8* UI_MessageGetText(u32 resource_id) {
     u8*           base;
     volatile u32* entry;

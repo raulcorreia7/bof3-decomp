@@ -1,7 +1,6 @@
 /* scena06: wyndia castle. */
 #include "scena06_00.h"
 
-/* func_801F7A44 */
 MATCH void Scene_WyndiaCastleRun(void) {
     switch (g_ScenarioState.step) {
         case 0:

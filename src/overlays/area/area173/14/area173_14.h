@@ -53,7 +53,6 @@ extern u8 D_801F52E9[][2];
 /* The two boards Area_MyriaStationPanelDraw draws: the scroll factor of each mode, the
  * four corner vertex offsets of each of the three runs, and the texture word
  * of each part. */
-/* D_801F530C */
 extern u8      g_AreaMyriaStationPanelDrawModeHandlers[];
 extern Vec3S16 D_801F5310[3][4];
 extern u32     D_801F5358[][2][3];
@@ -64,12 +63,10 @@ extern u16     D_1F800034_U16[4];
 extern u8                  D_801F4ED4[];
 extern Cell2               D_801F5304[]; /* the cell a state lands on, in tile units */
 extern u8                  D_801F5308[];
-/* D_801F5914 */
 extern PartyMemberMessages g_PartyMemberMessages[2];
 
 /* The mode byte the request handler writes. */
 
-/* func_801F3060 */
 void Area_MyriaStationSetTileCodes(s32 index, s32 flag);
 
 /* Steps the cycling frame timer and copies the frame row at table offset to dest_y every sixth tick. */

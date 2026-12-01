@@ -3,7 +3,6 @@
 
 static void func_801F2D9C(s32);
 
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunStep.h"
 
 MATCH void func_801F2C48(void) {
@@ -98,7 +97,6 @@ MATCH static void func_801F2D9C(s32 phase) {
     GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(DR_MODE));
 }
 
-/* func_801F3140 */
 MATCH static void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 9;

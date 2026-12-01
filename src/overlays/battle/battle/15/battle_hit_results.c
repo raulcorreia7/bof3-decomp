@@ -5,7 +5,6 @@
 
 /* Rolls the death touch of weapons 0x1B, 0x3F and 0x44: each unblocked target with death resistance under 6
  * gets damage flag 0x100 at 1 in 12; returns whether any target did. */
-/* func_800A8F58 */
 MATCH s32 Battle_RollDeathTouch(void) {
     s32 count;
     u8  i;
@@ -140,7 +139,6 @@ copy_selection:
     return false;
 }
 
-/* func_800A94A8 */
 MATCH u8 Battle_PickRandomLivingSlot(void) {
     u8  choices[8];
     u8  count;
@@ -160,7 +158,6 @@ MATCH u8 Battle_PickRandomLivingSlot(void) {
     return choices[random_value % count];
 }
 
-/* func_800A955C */
 MATCH u8 Battle_PickRandomEnemySlot(void) {
     u8  choices[8];
     u8  count;
@@ -180,7 +177,6 @@ MATCH u8 Battle_PickRandomEnemySlot(void) {
     return choices[random_value % count];
 }
 
-/* func_800A9610 */
 MATCH void Battle_ApplyDamageFlags(u8 target_mask, u16 damage_flags) {
     s32 i;
     u8  slot;
@@ -243,7 +239,6 @@ MATCH void Battle_ApplyDamageFlags(u8 target_mask, u16 damage_flags) {
  * the three player rows, bit 0x40 over the eleven enemy rows, and a target_mask
  * without bits 0xC0 marks only the one indexed battler.
  */
-/* func_800A9820 */
 MATCH void Battle_MarkDamaged(u8 target_mask) {
     s32 i;
     u8  index;
@@ -278,7 +273,6 @@ MATCH void Battle_MarkDamaged(u8 target_mask) {
 /* scans the three local battler slots (0x140 stride) and enemy slots 3-10 (0x118 stride) for an entry with
  * its +0x00 flag and damage-status nibble 0xF0 both set; returns 1 if one exists, else 0.
  */
-/* func_800A99AC */
 MATCH s32 Battle_AnyDamagePending(void) {
     u8 i;
 
@@ -300,7 +294,6 @@ MATCH s32 Battle_AnyDamagePending(void) {
     return 0;
 }
 
-/* func_800A9A84 */
 MATCH s32 Battle_CanUseAbilityOnTarget(void) {
     u32 id;
 
@@ -332,7 +325,6 @@ MATCH s32 Battle_CanUseAbilityOnTarget(void) {
     return 1;
 }
 
-/* func_800A9B44 */
 MATCH s32 Battle_CanUseItemOnTarget(void) {
     u16 packed;
     u32 value;

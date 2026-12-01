@@ -144,7 +144,6 @@ MATCH void Char_RebuildStats(Character* record) {
 }
 
 /* Previews equipping item_id in a slot. */
-/* func_80164D2C */
 MATCH void Char_PreviewEquip(u8 character_id, u8 slot, u8 item_id, u8* flags, u16* values) {
     Character  preview;
     u16*       before[EQUIP_PREVIEW_STAT_COUNT];

@@ -4,7 +4,6 @@
 #include "types.h"
 #include "psx/psyq.h"
 
-/* func_801AFF64 */
 void MATH_SetIdentity(MATRIX* matrix);
 
 #endif
@@ -13,7 +12,6 @@ void MATH_SetIdentity(MATRIX* matrix);
 #if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_SYS_MATH_H_LOCAL)
 #define OVERLAY_SYS_MATH_H_LOCAL
 
-/* func_8014C47C */
 void MATH_SwapVectors(Vec3S32* a, Vec3S32* b);
 
 #endif

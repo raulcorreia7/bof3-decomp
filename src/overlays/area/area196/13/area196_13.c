@@ -4,7 +4,6 @@
 static void Area_DrawRingCone(s32 tint);
 static void func_801F3850(void);
 
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunStep.h"
 
 MATCH void func_801F2C48(void) {
@@ -22,7 +21,6 @@ MATCH void func_801F2CA4(void) {
     Area_DrawRingCone(0);
 }
 
-/* func_801F2CF0 */
 MATCH void Area_RingRise(void) {
     u8 timer;
 
@@ -39,7 +37,6 @@ MATCH void Area_RingRise(void) {
     func_801F3850();
 }
 
-/* func_801F2DB0 */
 MATCH void Area_RingHold(void) {
     if (g_AreaSceneMode == 3) {
         SELF(Actor)->timer = 0;
@@ -51,7 +48,6 @@ MATCH void Area_RingHold(void) {
     func_801F3850();
 }
 
-/* func_801F2E48 */
 MATCH void Area_RingFade(void) {
     u8* shade0;
     u8* shade1;
@@ -105,7 +101,6 @@ MATCH void Area_RingFade(void) {
     }
 }
 
-/* func_801F2FC4 */
 MATCH void Area_RingClose(void) {
     SELF(Actor)->timer -= 4;
     if (SELF(Actor)->timer == 0) {
@@ -306,10 +301,8 @@ MATCH void func_801F38C0(void) {
 
 #include "overlays/area/shared/UI_MessageShowPartySlot0.h"
 
-/* func_801F4054 */
 #include "overlays/area/shared/Area_ShowPartyMessage1.h"
 
-/* func_801F4118 */
 MATCH static void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }

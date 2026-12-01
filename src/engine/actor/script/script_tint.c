@@ -1,13 +1,11 @@
 /* The palette fades that actor script stages 0x87 and 0x88 run. */
 #include "engine/game/00/game_00.h"
 
-/* func_801AC9D0 */
 MATCH void Script_TintLightenDispatch(void) {
     Callback handler = g_ScriptTintLightenStepHandlers[SELF(Actor)->work[1]];
     handler();
 }
 
-/* func_801ACA14 */
 MATCH void Script_TintLightenStart(void) {
     Actor* flags_set;
     Actor* tint;
@@ -26,7 +24,6 @@ MATCH void Script_TintLightenStart(void) {
     actor->work[1]                = 1;
 }
 
-/* func_801ACAC0 */
 MATCH void Script_TintLightenStep(void) {
     Actor* work_5D;
     Actor* work_5E;
@@ -59,13 +56,11 @@ MATCH void Script_TintLightenStep(void) {
     g_CurrentActor->unk_7E = (g_CurrentActor->unk_7E - 1);
 }
 
-/* func_801ACBC4 */
 MATCH void Script_TintDarkenDispatch(void) {
     Callback handler = g_ScriptTintDarkenStepHandlers[SELF(Actor)->work[1]];
     handler();
 }
 
-/* func_801ACC08 */
 MATCH void Script_TintDarkenStart(void) {
     Actor* flags_set;
     Actor* flags_clear;
@@ -85,7 +80,6 @@ MATCH void Script_TintDarkenStart(void) {
     g_CurrentActor->unk_7E        = (g_CurrentActor->unk_7E - 1);
 }
 
-/* func_801ACCD8 */
 MATCH void Script_TintDarkenStep(void) {
     s8     tune_a;
     s8     tune_b;

@@ -6,7 +6,6 @@
 
 #include "overlays/area/worlds/world02.h"
 
-/* D_801F58DC */
 extern Callback    g_AreaModeHandlers[9];
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey D_801F5900[7];
@@ -14,21 +13,15 @@ extern u8          D_801F591C[];
 extern u8          D_801F591D[];
 extern Callback    D_801F61A0[];
 extern Callback    D_801F61B4[];
-/* D_801F61CC */
 extern Callback    g_AreaSubStepHandlers[];
 extern u8          D_801F61DC[];
 #define AREA_HUD_SPRITE_CELLS D_801F61DC
 extern Callback D_801F624C[];
 /* The signed spawn focus offsets, one (x, y) pair per spawn row. */
-/* D_801F6258 */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
-/* D_801F6268 */
-/* D_801F6270 */
 extern Callback g_AreaDispatchModeHandlers[];
 
-/* func_801F411C */
 void Area_Update(void);
-/* func_801F4664 */
 
 /* The value of area update step in the shared Area_Update body. */
 
@@ -45,7 +38,6 @@ extern u16 D_801F6090[7][16];
 extern u8  D_801F6170[36];
 extern u8  D_801F6194[]; /* the "Manillo" text at +0x10 */
 
-/* func_801F2F28 */
 void Trail_Update(Trail* trail);
 
 void Trail_Draw(Trail* trail);

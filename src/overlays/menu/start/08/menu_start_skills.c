@@ -100,7 +100,6 @@ MATCH void Menu_SkillsChooseCommand(void) {
 }
 
 /* Updates the party and ability group cursors in the skill order menu. */
-/* func_801D759C */
 MATCH void Menu_SkillOrderPickMember(void) {
     MenuPanelTask* task;
     u8*            window;
@@ -576,7 +575,6 @@ MATCH void func_801D8680(void) {
     }
 }
 
-/* func_801D8908 */
 MATCH void Menu_ReorderSkills(void) {
     EXTERN_PARTY_CURSOR_S8;
     SkillOrder* rec;
@@ -675,12 +673,10 @@ MATCH void func_801D8BA0(void) {
     }
 }
 
-/* func_801D8C8C */
 MATCH void Menu_RunStartSkillsListStep(void) {
     SYS_DISPATCH_BYTE(g_MenuSkillsListStepHandlers, g_MenuStep.state);
 }
 
-/* func_801D8CC8 */
 MATCH void Menu_SkillsListOpen(void) {
     u8* counter;
 
@@ -697,7 +693,6 @@ MATCH void Menu_SkillsListOpen(void) {
     }
 }
 
-/* func_801D8D64 */
 MATCH void Menu_SkillsListSlideIn(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
     u8* timer = &D_80148654;
@@ -723,7 +718,6 @@ MATCH void Menu_SkillsListSlideIn(void) {
 /* The base of the message ids of the marked entry's description (panel 11 unk_10). */
 #define START_LIST_DESCRIPTION_ID 0x4183
 
-/* func_801D8DC8 */
 MATCH void Menu_SkillsListChoose(void) {
     MenuPanelTask* panel;
     s32            buttons;
@@ -794,7 +788,6 @@ MATCH void Menu_SkillsListChoose(void) {
     }
 }
 
-/* func_801D902C */
 MATCH void Menu_SkillsListSlideOut(void) {
     u8* timer;
 
@@ -808,7 +801,6 @@ MATCH void Menu_SkillsListSlideOut(void) {
     }
 }
 
-/* func_801D90A8 */
 MATCH void Menu_SkillsListClose(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
     u8* timer = &D_80148654;
@@ -909,7 +901,6 @@ MATCH static void Menu_SwapBytes_801D933C(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
-/* func_801D9350 */
 MATCH void Menu_PackSkills(void) {
     SkillOrder* work;
     u8*         abilities;
@@ -940,7 +931,6 @@ MATCH void Menu_PackSkills(void) {
 /* Indexed at each use so the symbol address rematerializes per access (no held base pointer); the record type is what keeps the 0x14 scale in the index. */
 
 /* Bubble-sorts the ten-entry party id list of the selection work record into descending order of the item table's sort key, skipping zero entries. */
-/* func_801D942C */
 MATCH void Menu_SortSkillsDescending(void) {
     u8* list;
     u8* next;
@@ -980,7 +970,6 @@ MATCH void Menu_SortSkillsDescending(void) {
 }
 
 /* Bubble-sorts the nine-entry item-id list the battle selection resolves by ability cost, after Menu_PackSkills has moved the empty entries to the end. */
-/* func_801D9548 */
 MATCH void Menu_SortSkillsAscending(void) {
     u8* work;
     u8* abilities;

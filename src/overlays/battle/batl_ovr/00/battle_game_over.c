@@ -4,7 +4,6 @@
 static void Battle_DrawBlackScreen(void);
 static void func_801EF3B4(s32 shade);
 
-/* func_801EEC0C */
 MATCH static void Battle_DispatchGameOverStep(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
@@ -14,7 +13,6 @@ MATCH static void Battle_DispatchGameOverStep(void) {
 
 /* GFX_PaletteCopy(0x1A) copies palette row 26 (0x80036C00), the BATL_OVR bank, into the
  * working palette and marks it for upload. */
-/* func_801EEC40 */
 MATCH static void Battle_StartGameOver(void) {
     u8* counter = &g_Battle.ui_step;
 
@@ -26,7 +24,6 @@ MATCH static void Battle_StartGameOver(void) {
 
 /* Puts the three party members on the game-over screen: gives each its script, its
  * start position from the table, and marks it drawn, then fades in and advances. */
-/* func_801EEC7C */
 MATCH static void Battle_PlaceGameOverParty(void) {
     u8* count;
     u8* step;
@@ -82,7 +79,6 @@ MATCH static void func_801EEEB8(void) {
 
 /* Grows the defeat bar and, on a held button, greys the battle overlay's palette row and its mirror before the long
  * fade out. */
-/* func_801EEF10 */
 MATCH static void Battle_RunDefeatFade(void) {
     u16* fade;
     u8*  step;
@@ -126,7 +122,6 @@ MATCH static void Battle_RunDefeatFade(void) {
     }
 }
 
-/* func_801EF0A8 */
 MATCH static void Battle_UpdateGameOver(void) {
     Battle_DrawBlackScreen();
     func_801EF180(0x80);
@@ -196,7 +191,6 @@ MATCH void func_801EF180(s32 shade) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 }
 
-/* func_801EF318 */
 MATCH static void Battle_DrawBlackScreen(void) {
     TILE* tile;
 

@@ -1,7 +1,6 @@
 /* magic225: one source file; the bytes show no boundary inside this image. */
 #include "magic225_03.h"
 
-/* func_801EEC14 */
 MATCH void BMagic_TemptationUpdate(void) {
     ModeHandlers4 handlers = g_BMagicTemptationModeHandlers;
     PartyMember*  saved_task;
@@ -13,7 +12,6 @@ MATCH void BMagic_TemptationUpdate(void) {
     BMAGIC_RUN_EFFECT_SLOTS(g_BMagicTemptationActors, BMagic_TemptationSlotUpdate);
 }
 
-/* func_801EED28 */
 MATCH static void BMagic_TemptationInit(void) {
     u16*         dest;
     u16*         src;
@@ -46,7 +44,6 @@ MATCH static void BMagic_TemptationInit(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
 }
 
-/* func_801EEE8C */
 MATCH static void BMagic_TemptationSpawnActors(void) {
     u8           count;
     u8           i;
@@ -74,7 +71,6 @@ MATCH static void BMagic_TemptationSpawnActors(void) {
     }
 }
 
-/* func_801EEF8C */
 MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
     s32 i;
     s32 j;
@@ -154,13 +150,10 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EF2D8 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color);
 
-/* func_801EF31C */
 MATCH static void BMagic_TemptationFlashUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicTemptationFlashStepHandlers, SELF(PartyMember)->header.step);
@@ -174,7 +167,6 @@ MATCH static void BMagic_TemptationFlashUpdate(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EF404 */
 MATCH static void BMagic_TemptationFlashStart(void) {
     s32 i;
 
@@ -190,7 +182,6 @@ MATCH static void BMagic_TemptationFlashStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF578 */
 MATCH static void BMagic_TemptationFlashRise(void) {
     u8 timer_next;
 
@@ -204,7 +195,6 @@ MATCH static void BMagic_TemptationFlashRise(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
 
-/* func_801EF628 */
 MATCH static void BMagic_TemptationFlashWait(void) {
     if (g_BattleEffectBattler->param.tick < 2U) {
         SELF(PartyMember)->param.tick = 1;
@@ -212,7 +202,6 @@ MATCH static void BMagic_TemptationFlashWait(void) {
     }
 }
 
-/* func_801EF67C */
 MATCH static void BMagic_TemptationFlashEnd(void) {
     s32 i;
 
@@ -226,7 +215,6 @@ MATCH static void BMagic_TemptationFlashEnd(void) {
     }
 }
 
-/* func_801EF7D4 */
 MATCH static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color) {
     POLY_G3* prim;
     POLY_G4* quad;
@@ -264,7 +252,6 @@ MATCH static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color)
     }
 }
 
-/* func_801EFCA0 */
 MATCH static void BMagic_TemptationDrawFlash(void) {
     POLY_F4*      prim;
     s32           tpage;
@@ -282,12 +269,10 @@ MATCH static void BMagic_TemptationDrawFlash(void) {
     GFX_AddPrim((u8)SELF(PartyMember)->unk_29, sizeof(POLY_F4));
 }
 
-/* func_801EFE0C */
 MATCH static void BMagic_TemptationSlotUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicTemptationActorStepHandlers, 1, g_Self);
 }
 
-/* func_801EFE50 */
 MATCH static void BMagic_TemptationActorUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicTemptationActorStepHandlers + 1, SELF(PartyMember)->header.step);
@@ -297,7 +282,6 @@ MATCH static void BMagic_TemptationActorUpdate(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EFEE8 */
 MATCH static void BMagic_TemptationActorPlace(void) {
     PartyMember* caster;
     PartyMember* member;
@@ -348,7 +332,6 @@ MATCH static void BMagic_TemptationActorPlace(void) {
     }
 }
 
-/* func_801F0140 */
 MATCH static void BMagic_TemptationActorFly(void) {
     s32 value;
 
@@ -367,7 +350,6 @@ MATCH static void BMagic_TemptationActorFly(void) {
     }
 }
 
-/* func_801F021C */
 MATCH static void BMagic_TemptationActorEnd(void) {
     Script_AnimStepLoop();
     SELF(PartyMember)->scale.x += 0x800;
@@ -380,10 +362,6 @@ MATCH static void BMagic_TemptationActorEnd(void) {
     }
 }
 
-/* func_801F02D4 */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801F0338 */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"

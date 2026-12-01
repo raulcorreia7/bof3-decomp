@@ -9,7 +9,6 @@ static void BMagic_SnapWaveDrawRingB(void);
 static void func_801F00A8();
 static void BMagic_SnapSparkDraw(void);
 
-/* func_801EEC14 */
 MATCH void BMagic_SnapTask(void) {
     StepHandlers4 handlers = g_BMagicSnapStepHandlers;
     PartyMember*  saved_task;
@@ -21,7 +20,6 @@ MATCH void BMagic_SnapTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectModeAt7);
 }
 
-/* func_801EED28 */
 MATCH void BMagic_SnapStart(void) {
     PartyMember* actor;
     PartyMember* task;
@@ -50,7 +48,6 @@ MATCH void BMagic_SnapStart(void) {
 
 #include "overlays/bmagic/shared/Effect_Pause.h"
 
-/* func_801EEEA0 */
 MATCH void BMagic_SnapBuff(void) {
     u8*          selector;
     u32          slot;
@@ -71,11 +68,8 @@ MATCH void BMagic_SnapBuff(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-/* func_801EEFD0 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF014 */
 MATCH void BMagic_SnapWaveRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicSnapWaveHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
@@ -88,7 +82,6 @@ MATCH void BMagic_SnapWaveRun(void) {
     }
 }
 
-/* func_801EF0A4 */
 MATCH void BMagic_SnapWaveStart(void) {
     SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
     SELF(PartyMember)->work[0] = 0x20000;
@@ -109,7 +102,6 @@ MATCH void BMagic_SnapWaveStart(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpWorkByteAndStep.h"
 
-/* func_801EF1F0 */
 MATCH void BMagic_SnapWaveBurst(void) {
     s32 i;
     u8  slot;
@@ -141,7 +133,6 @@ MATCH void BMagic_SnapWaveBurst(void) {
     }
 }
 
-/* func_801EF36C */
 MATCH void BMagic_SnapWaveSwing(void) {
     s32 limit;
     u8  count;
@@ -241,7 +232,6 @@ MATCH static void func_801EF648(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-/* func_801EF79C */
 MATCH static void BMagic_SnapWaveDrawRingA(void) {
     POLY_G4* prim;
     long     depth;
@@ -252,7 +242,6 @@ MATCH static void BMagic_SnapWaveDrawRingA(void) {
     MAGIC013_DRAW_WAVE_BAND(-80);
 }
 
-/* func_801EFAA8 */
 MATCH static void BMagic_SnapWaveDrawRingB(void) {
     POLY_G4* prim;
     long     depth;
@@ -263,7 +252,6 @@ MATCH static void BMagic_SnapWaveDrawRingB(void) {
     MAGIC013_DRAW_WAVE_BAND(80);
 }
 
-/* func_801EFDB4 */
 MATCH static void BMagic_DispatchEffectModeAt7(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), 1, g_Self);
 }
@@ -277,7 +265,6 @@ MATCH static void func_801EFDF8(void) {
     }
 }
 
-/* func_801EFE80 */
 MATCH void BMagic_SnapSparkLaunch(void) {
     PartyMember* actor;
     s32*         angle_cell;
@@ -331,7 +318,6 @@ MATCH static void func_801F00A8(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-/* func_801F0164 */
 MATCH static void BMagic_SnapSparkDraw(void) {
     POLY_F3* prim;
     long     depth;
@@ -349,8 +335,6 @@ MATCH static void BMagic_SnapSparkDraw(void) {
     setRGB0(prim, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_F3));
 }
-
-/* func_801F0358 */
 
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 

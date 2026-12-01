@@ -1,12 +1,10 @@
 /* The command phase: the command menu, its panel and the party member order. */
 #include "battle_03.h"
 
-/* func_801D1C54 */
 MATCH void Battle_UpdateCommands(void) {
     g_BattleCommandStepHandlers[g_Battle.phase.step]();
 }
 
-/* func_801D1C90 */
 MATCH void Battle_StartCommands(void) {
     int index = 0;
     Battle_ClearTurnRecords();
@@ -66,7 +64,6 @@ MATCH void Battle_NextCommandMember(void) {
     }
 }
 
-/* func_801D1E8C */
 /* Reads the pad on the command menu: cancel steps back to the previous member's command,
  * confirm or a second press of the same entry opens it, select opens the party panels. */
 MATCH void Battle_ReadCommandMenu(void) {
@@ -155,12 +152,10 @@ MATCH void Battle_ReadCommandMenu(void) {
     }
 }
 
-/* func_801D22AC */
 MATCH void Battle_UpdateCommandPanel(void) {
     g_BattleCommandPanelStepHandlers[g_Battle.phase.sub_step]();
 }
 
-/* func_801D22E8 */
 MATCH void Battle_ShrinkCommandPanel(void) {
     u8 width;
 
@@ -180,7 +175,6 @@ MATCH void Battle_ShrinkCommandPanel(void) {
 /* primes the battle entrance row state, then steps each of the seven
  * entrance rows through its handler and its entrance sprite pair.
  */
-/* func_801D238C */
 MATCH void Battle_DrawEntrances(void) {
     u8 panel_index;
 
@@ -202,7 +196,6 @@ MATCH void Battle_DrawEntrances(void) {
     }
 }
 
-/* func_801D2480 */
 MATCH void Battle_GrowCommandPanel(void) {
     u8 width;
 
@@ -215,13 +208,11 @@ MATCH void Battle_GrowCommandPanel(void) {
     }
 }
 
-/* func_801D24D4 */
 MATCH void Battle_RunCommand(void) {
     Battle_UpdateBlink();
     g_BattleRunCommandStepHandlers[g_Battle.phase.sub_step]();
 }
 
-/* func_801D251C */
 MATCH void Battle_StartDefend(void) {
     u8* counter;
     u8  count;
@@ -243,7 +234,6 @@ MATCH void Battle_StartDefend(void) {
  * the overlay still holds, gates the selection flag and starts the overlay's
  * stream slot.
  */
-/* func_801D25A0 */
 MATCH void Battle_ArmCommands(void) {
     s32  i;
     u8   rank;

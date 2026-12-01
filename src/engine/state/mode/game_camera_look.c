@@ -1,7 +1,6 @@
 /* The scroll to the party, the return from battle and the camera look. */
 #include "engine/game/00/game_00.h"
 
-/* func_80197EFC */
 MATCH void Game_ScrollToParty(void) {
     u16* state;
 
@@ -13,7 +12,6 @@ MATCH void Game_ScrollToParty(void) {
     (*state)++;
 }
 
-/* func_80197F48 */
 MATCH void Game_ReturnFromBattle(void) {
     u8  changed;
     u8* flags;
@@ -68,7 +66,6 @@ MATCH static void func_801981B4(void) {
     Game_CameraOrbitByPad();
 }
 
-/* func_801981D4 */
 MATCH void Game_CameraLookEnd(void) {
     Game_EaseCameraToRest();
     if (g_AreaCameraAngle.vx == -682 && g_AreaCameraAngle.vz == ANGLE_45) {

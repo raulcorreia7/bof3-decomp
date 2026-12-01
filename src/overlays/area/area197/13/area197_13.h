@@ -7,9 +7,7 @@
 #include "overlays/area/worlds/world04.h"
 #include "area/effects.h"
 /* The state handler banks the step dispatchers index. */
-/* D_801F431C */
 extern Callback g_AreaChimeraShardsModeHandlers[];
-/* D_801F4368 */
 extern Callback g_AreaChimeraFloorHandlers[];
 
 /* The scratchpad work row and the published record the step paths read. */
@@ -17,9 +15,7 @@ extern Callback g_AreaChimeraFloorHandlers[];
 /* The character work record, viewed as bytes here. */
 
 /* The area-flag bit store. */
-/* D_801F4A2C */
 extern PartyMemberMessages g_PartyMemberMessages[7];
-/* D_801F4A80 */
 extern Callback            g_AreaSubStepHandlers[];
 /* The two-byte step table the falling path indexes. */
 extern s8                  D_801F4A88[];

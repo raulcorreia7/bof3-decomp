@@ -27,20 +27,17 @@ MATCH void func_801F3020(void) {
 
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
-/* func_801F3350 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_NextStep.h"
 
 /* Area_RunStepAndSubStep_801F33D4 */
 /* Area_RunStepAndSubStep_801F33D4 */
-/* func_801F33D4 */
 MATCH void Area_RunStepAndSubStep_801F33D4(void) {
     Area_RunStep();
     Area_RunSubStepByWork0();
 }
 
-/* func_801F33FC */
 #include "overlays/area/shared/Area_RunStep.h"
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
@@ -51,12 +48,10 @@ MATCH void Area_RunStepAndSubStep_801F33D4(void) {
 
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
-/* func_801F35C0 */
 #include "overlays/area/shared/Area_RunSubStepByWork0.h"
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
-/* func_801F3684 */
 MATCH void Area_HUDBoxSlideIn(void) {
     Actor* actor;
 
@@ -72,7 +67,6 @@ MATCH void Area_HUDBoxSlideIn(void) {
     Area_WorldMapDrawHUD(0x5C, SELF(Actor)->screen_y);
 }
 
-/* func_801F375C */
 MATCH void Area_HUDBoxHold(void) {
     Actor* work;
 
@@ -100,7 +94,6 @@ done:
     Area_WorldMapDrawHUD(0x5C, SELF(Actor)->screen_y);
 }
 
-/* func_801F385C */
 MATCH void Area_HUDBoxSlideOut(void) {
     Actor* actor;
     s32    armed;

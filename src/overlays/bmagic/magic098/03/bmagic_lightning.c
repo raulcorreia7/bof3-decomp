@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
 
-/* func_801EF5D4 */
 MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask) {
     POLY_G4* prim;
     long     p;
@@ -115,7 +114,6 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
 }
 
 /* Draws the lightning bolt of the effect as LINE_G2 segments under one draw mode chosen by the graph type. */
-/* func_801EFE24 */
 MATCH void BMagic_LightningBoltDrawArcs(void) {
     LINE_G2* prim;
     s16*     d;
@@ -169,7 +167,6 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
 
 #include "overlays/bmagic/shared/BMagic_DrawFlickerRing.h"
 
-/* func_801F00C4 */
 MATCH void BMagic_LightningBoltDrawFlash(void) {
     POLY_G3* prim;
     s32      i;

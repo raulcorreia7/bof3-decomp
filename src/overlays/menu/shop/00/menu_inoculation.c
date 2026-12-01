@@ -6,12 +6,10 @@ static void Menu_InoculationDrawPanel(s32 panel_x);
 static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 cursor);
 static u8   Menu_InoculationDrawCursor(u8* cursor_byte, s32 palette_index);
 
-/* func_801D7344 */
 MATCH void Menu_RunInoculation(void) {
     SYS_DISPATCH_BYTE(g_InoculationStepHandlers, g_MenuStep.sub_step);
 }
 
-/* func_801D7380 */
 MATCH void Menu_InoculationSlideIn(void) {
     u8* timer;
     u8  count;
@@ -36,7 +34,6 @@ MATCH void Menu_InoculationSlideIn(void) {
     }
 }
 
-/* func_801D7444 */
 MATCH void Menu_InoculationChooseMember(void) {
     u8* cursor;
     u8  count;
@@ -91,7 +88,6 @@ MATCH void Menu_InoculationChooseMember(void) {
     }
 }
 
-/* func_801D76B8 */
 MATCH void Menu_InoculationChooseType(void) {
     s32 input;
     u8* cursor;
@@ -137,7 +133,6 @@ MATCH void Menu_InoculationChooseType(void) {
     }
 }
 
-/* func_801D7960 */
 MATCH void Menu_InoculationConfirm(void) {
     u8*  state;
     u32* turns_left;
@@ -164,7 +159,6 @@ MATCH void Menu_InoculationConfirm(void) {
     }
 }
 
-/* func_801D7AE4 */
 MATCH void Menu_InoculationSlideOut(void) {
     u8 count;
 
@@ -180,7 +174,6 @@ MATCH void Menu_InoculationSlideOut(void) {
     }
 }
 
-/* func_801D7B74 */
 MATCH void Menu_InoculationDoneMessage(void) {
     u8* state;
 
@@ -195,7 +188,6 @@ MATCH void Menu_InoculationDoneMessage(void) {
     }
 }
 
-/* func_801D7CC8 */
 MATCH void Menu_InoculationQuitMessage(void) {
     volatile u8* slot;
     u8           count;
@@ -210,7 +202,6 @@ MATCH void Menu_InoculationQuitMessage(void) {
     }
 }
 
-/* func_801D7D48 */
 MATCH void Menu_InoculationRefuseMessage(void) {
     u8* slot;
 
@@ -226,7 +217,6 @@ MATCH void Menu_InoculationRefuseMessage(void) {
 #include "overlays/menu/shared/Menu_SwapBytes.h"
 
 /* The per-slot shop byte arrays (stride 0x140), the item records addressed by byte offset (stride 0xA4), the shop caption buffer and the panel helpers are declared by shop_00.h; func_8014F800 is declared by gfx/prim.h. */
-/* func_801D7E1C */
 MATCH static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 cursor) {
     u8  item;
     s32 rec;

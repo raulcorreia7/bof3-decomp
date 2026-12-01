@@ -5,8 +5,6 @@ static void BMagic_RingBandDraw(void);
 
 #include "overlays/bmagic/shared/BMagic_RingBandUpdate.h"
 
-/* func_801EEFFC */
-
 #include "overlays/bmagic/shared/BMagic_RingBandWait.h"
 
 #include "overlays/bmagic/shared/BMagic_RingBandShrink.h"
@@ -17,7 +15,6 @@ static void BMagic_RingBandDraw(void);
 
 #include "overlays/bmagic/shared/BMagic_RingBandDraw.h"
 
-/* func_801EF240 */
 MATCH static void BMagic_RingBandDraw(void) {
     POLY_GT4* prim;
     long      depth;

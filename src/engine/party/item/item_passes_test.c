@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801AF494 */
 MATCH bool Item_PassesTest(u8 test, u8 character_id, u8 category, u8 item_id) {
     u8 index;
 

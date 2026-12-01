@@ -8,7 +8,6 @@ static s32  Area_GetCursor(s32* x, s32* y);
 static void Area_BlockRestore(s32 x, s32 y);
 static void func_801F431C(void);
 
-/* func_801F2CC4 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 MATCH static void func_801F2D08(void) {
@@ -30,7 +29,6 @@ MATCH static void func_801F2D08(void) {
     SELF(Actor)->header.mode++;
 }
 
-/* func_801F2DCC */
 MATCH void Area_EffectBurstRun(void) {
     if (SELF(Actor)->timer == 0) {
         Area_EffectRowsSpawn();
@@ -46,14 +44,12 @@ MATCH void Area_EffectBurstRun(void) {
     }
 }
 
-/* func_801F2E94 */
 MATCH static void Area_EffectRowsEnd(void) {
     if (!(Area_UpdateEffectRows() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-/* func_801F2EC8 */
 MATCH static void Area_EffectRowDraw(AreaEffectRow* row) {
     DVECTOR   screen;
     u16       size[2];
@@ -85,7 +81,6 @@ MATCH static void Area_EffectRowDraw(AreaEffectRow* row) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-/* func_801F3084 */
 MATCH static void Area_EffectRowsSpawn(void) {
     AreaEffectRow* row;
     u16            angle;
@@ -109,7 +104,6 @@ MATCH static void Area_EffectRowsSpawn(void) {
 
 #include "overlays/area/shared/Area_FindFreeWorkRow.h"
 
-/* func_801F3194 */
 MATCH static void Area_ClearEffectRows(void) {
     s32   index;
     void* cell;
@@ -123,7 +117,6 @@ MATCH static void Area_ClearEffectRows(void) {
     } while ((index & BYTE_MASK) < 0x10U);
 }
 
-/* func_801F31C0 */
 MATCH static s32 Area_UpdateEffectRows(void) {
     MATRIX         camera;
     AreaEffectRow* row;
@@ -152,7 +145,6 @@ MATCH static s32 Area_UpdateEffectRows(void) {
 }
 
 /* Saves the cell codes of the two-by-two block under the actor in its two words, a byte per cell, and blocks the four cells. */
-/* func_801F3280 */
 MATCH static void Area_BlockCellsUnderActor(void) {
     s32 column;
     s32 row;
@@ -180,7 +172,6 @@ MATCH static void Area_BlockCellsUnderActor(void) {
     } while (i < 2);
 }
 
-/* func_801F3414 */
 MATCH static void Area_BlockShiftZ(void) {
     Coord x;
     Coord y;
@@ -254,14 +245,12 @@ MATCH static void func_801F35A0(void) {
 
 /* Area_StepPartyToBridge */
 /* Area_StepPartyToBridge */
-/* func_801F37A8 */
 MATCH static void Area_StepPartyToBridge(void) {
     AREA_STEP_PARTY_TO_BRIDGE(TO_COORD_HALF(104));
 }
 
 /* Area_StepPartyToBridge_801F3894 */
 /* Area_StepPartyToBridge_801F3894 */
-/* func_801F3894 */
 MATCH static void Area_StepPartyToBridge_801F3894(void) {
     AREA_STEP_PARTY_TO_BRIDGE(TO_COORD_HALF(102));
 }
@@ -283,7 +272,6 @@ MATCH static s32 Area_GetCursor(s32* x, s32* y) {
     return 1;
 }
 
-/* func_801F3A14 */
 MATCH void Area_BlockShiftX(Coord x, Coord y) {
     Actor* actor;
     s32    next_row;
@@ -315,7 +303,6 @@ MATCH void Area_BlockShiftX(Coord x, Coord y) {
     g_ScriptState->steps = 2;
 }
 
-/* func_801F3BA0 */
 MATCH static void Area_BlockDropColumn(s32 x, s32 y) {
     s32 column;
     s32 row;
@@ -333,7 +320,6 @@ MATCH static void Area_BlockDropColumn(s32 x, s32 y) {
     SELF(Actor)->vars[1] <<= 8;
 }
 
-/* func_801F3C4C */
 MATCH static void Area_BlockRestore(s32 x, s32 y) {
     s32 column;
     s32 row;
@@ -355,7 +341,6 @@ MATCH static void func_801F3D24(void) {
     func_801F431C();
 }
 
-/* func_801F3D44 */
 MATCH static bool Area_IsPartyInRect(void) {
     u8  i;
     s32 rect_index;
@@ -515,7 +500,6 @@ MATCH void func_801F3F34(void) {
     }
 }
 
-/* func_801F4268 */
 MATCH static void Area_ClearSceneFlag37(void) {
     SYS_ClearFlag(g_SceneEventFlags, 37U);
 }
@@ -566,7 +550,6 @@ MATCH static void func_801F431C(void) {
     slot->link = 16;
 }
 
-/* func_801F43B0 */
 MATCH static void Area_BlockShiftXBack(void) {
     Coord x;
     Coord y;

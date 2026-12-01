@@ -7,7 +7,6 @@ static void Area_PuzzleClearGrid(void);
 static void func_801F372C(s32 pos0, s32 pos1);
 static s32  Area_IsPuzzleSolved(void);
 
-/* func_801F2C04 */
 MATCH static s32 Area_SpawnActorFromRecord(void) {
     s16 slot;
 
@@ -19,7 +18,6 @@ MATCH static s32 Area_SpawnActorFromRecord(void) {
     }
 }
 
-/* func_801F2C74 */
 MATCH static void Area_NudgeActorX(void) {
     Actor* actor;
 
@@ -44,7 +42,6 @@ MATCH static void Area_ChoiceSetGateFlag5(void) {
     *flags &= ~SCENARIO_STATE_SCRIPT_ACTIVE;
 }
 
-/* func_801F2D28 */
 MATCH static void Area_ChoiceSetGateFlag11(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -54,7 +51,6 @@ MATCH static void Area_ChoiceSetGateFlag11(void) {
     }
 }
 
-/* func_801F2D7C */
 MATCH static void Area_ChoiceSetGateFlag10(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -64,7 +60,6 @@ MATCH static void Area_ChoiceSetGateFlag10(void) {
     }
 }
 
-/* func_801F2DD0 */
 MATCH static void Area_ChoiceSetGateFlag9(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -349,7 +344,6 @@ MATCH static void func_801F372C(s32 pos0, s32 pos1) {
 }
 
 /* Each 4x4 cell with code 0x50 and a cell id gets a flat quad at its corners, grey pulsing with the frame. */
-/* func_801F37D4 */
 MATCH static void Area_DrawMarkedCellQuads(void) {
     POLY_F4* prim;
     s32      shade;

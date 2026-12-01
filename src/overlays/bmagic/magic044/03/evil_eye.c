@@ -5,12 +5,10 @@ static void BMagic_EvilEyeStart(void);
 static void Effect_RecordTrail();
 static void Effect_ClearTrail();
 
-/* func_801EEC04 */
 MATCH static void BMagic_EvilEyeTask(void) {
     BMagic_DispatchTaskPair(BMagic_EvilEyeStart, func_801EEDA0);
 }
 
-/* func_801EEC5C */
 MATCH static void BMagic_EvilEyeStart(void) {
     PartyMember* task;
     PartyMember* work;
@@ -46,11 +44,8 @@ MATCH static void BMagic_EvilEyeStart(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEE00 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEE44 */
 MATCH static void BMagic_EvilEyeBeamRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicEvilEyeBeamStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->pick.variant != 0) {
@@ -64,7 +59,6 @@ MATCH static void BMagic_EvilEyeBeamRun(void) {
     }
 }
 
-/* func_801EEEFC */
 MATCH void BMagic_EvilEyeBeamAim(void) {
     PartyMember* source;
     PartyMember* record;
@@ -155,7 +149,6 @@ MATCH void func_801EF138(void) {
     }
 }
 
-/* func_801EF320 */
 MATCH void BMagic_EvilEyeBeamTrail(void) {
     PartyMember* work;
     u32          slot;
@@ -186,11 +179,8 @@ MATCH void BMagic_EvilEyeBeamTrail(void) {
     }
 }
 
-/* func_801EF478 */
-
 #include "overlays/bmagic/shared/Effect_EndTrail.h"
 
-/* func_801EF4E0 */
 MATCH static void BMagic_EvilEyeBeamDrawThin(void) {
     POLY_G4* prim;
     s32      k;
@@ -245,7 +235,6 @@ MATCH static void BMagic_EvilEyeBeamDrawThin(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-/* func_801EFA4C */
 MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
     POLY_G4* prim;
     s32      k;
@@ -334,11 +323,7 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-/* func_801F02A0 */
-
 #include "overlays/bmagic/shared/Effect_RecordTrail.h"
-
-/* func_801F0390 */
 
 #include "overlays/bmagic/shared/Effect_ClearTrail.h"
 

@@ -1,12 +1,10 @@
 /* The camp steps: set up, choose a command, update. */
 #include "start_08.h"
 
-/* func_801E3E88 */
 MATCH void Menu_RunCampStep(void) {
     g_MenuCampStepHandlers[g_GameEntrySubstate]();
 }
 
-/* func_801E3EC4 */
 MATCH void Menu_CampInit(void) {
     u8*    hint;
     Actor* work;
@@ -42,14 +40,12 @@ MATCH void Menu_CampInit(void) {
     (*(CampMenuStepCounter*)&g_GameEntrySubstate).rows[0] += 1;
 }
 
-/* func_801E4024 */
 MATCH void Menu_RunCampChoice(void) {
     SYS_DISPATCH_BYTE(g_MenuCampChoiceStepHandlers, g_MenuCampStep);
 }
 
 void Menu_DrawBackdrop(void);
 
-/* func_801E4060 */
 MATCH void Menu_CampChoiceBegin(void) {
     Menu_DrawBackdrop();
     D_80148654 = 2;
@@ -58,7 +54,6 @@ MATCH void Menu_CampChoiceBegin(void) {
 
 void Menu_DrawBackdrop(void);
 
-/* func_801E40A0 */
 MATCH void Menu_CampChoiceDelay(void) {
     u8* timer;
 
@@ -70,7 +65,6 @@ MATCH void Menu_CampChoiceDelay(void) {
     }
 }
 
-/* func_801E411C */
 MATCH void Menu_CampChoiceScanCards(void) {
     u16* flag_word;
     s32  packed;
@@ -103,7 +97,6 @@ MATCH void Menu_CampChoiceScanCards(void) {
 
 void Menu_DrawBackdrop(void);
 
-/* func_801E4288 */
 MATCH void Menu_CampChoiceSetupSlide(void) {
     u8* state;
 
@@ -123,7 +116,6 @@ MATCH void Menu_CampChoiceSetupSlide(void) {
 
 void Menu_DrawBackdrop(void);
 
-/* func_801E4318 */
 MATCH void Menu_CampChoiceSlideIn(void) {
     u8* step;
 
@@ -149,7 +141,6 @@ MATCH void Menu_CampChoiceSlideIn(void) {
 
 void Menu_DrawBackdrop(void);
 
-/* func_801E441C */
 MATCH void Menu_CampChoicePick(void) {
     Menu_DrawBackdrop();
     func_801E6D88(0);
@@ -183,7 +174,6 @@ MATCH void Menu_CampChoicePick(void) {
 
 void Menu_DrawBackdrop(void);
 
-/* func_801E45CC */
 MATCH void Menu_CampChoiceEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuCampStep      = 0;
@@ -194,7 +184,6 @@ MATCH void Menu_CampChoiceEnd(void) {
     }
 }
 
-/* func_801E462C */
 MATCH void Menu_UpdateCamp(void) {
     D_801ED138[g_MenuCampStep]();
     Area_SceneDraw();

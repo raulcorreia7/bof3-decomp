@@ -17,12 +17,10 @@ static Callback s_WallTrailModeHandlers[6] = {
 };
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
 
-/* func_801F2C30 */
 MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(s_WallTrailModeHandlers, SELF(Actor)->header.mode);
 }
 
-/* func_801F2C74 */
 MATCH static void Area_WallTrailStart(void) {
     s32  i;
     s32* dest;
@@ -46,7 +44,6 @@ MATCH static void Area_WallTrailStart(void) {
     SELF(Actor)->header.mode++;
 }
 
-/* func_801F2D5C */
 MATCH static void Area_WallTrailSpin(void) {
     s32  inner;
     s32* arg;
@@ -87,7 +84,6 @@ MATCH static void Area_WallTrailSpin(void) {
     }
 }
 
-/* func_801F2E3C */
 MATCH static void Area_WallTrailPush(AreaTrail* trail) {
     s32 out[4];
     s32 scratch[8];
@@ -105,7 +101,6 @@ MATCH static void Area_WallTrailPush(AreaTrail* trail) {
     Camera_ProjectPoint(out, trail->points);
 }
 
-/* func_801F2F0C */
 MATCH static void Area_WallTrailDraw(const void* trail) {
     const u8* work;
     u8        i;
@@ -155,10 +150,8 @@ MATCH static void func_801F304C(AreaTrail* trail) {
     } while ((i & BYTE_MASK) < 32u);
 }
 
-/* func_801F3120 */
 #include "overlays/area/shared/Area_RunStep.h"
 
-/* func_801F3164 */
 MATCH static void Area_WallTrailArm(void) {
     if (SYS_TestFlag(g_Scenario2Flags, 23) != 0) {
         SELF(Actor)->header.step = 3u;
@@ -169,7 +162,6 @@ MATCH static void Area_WallTrailArm(void) {
     }
 }
 
-/* func_801F31CC */
 MATCH static void Area_WallTrailShut(void) {
     s16 point[3];
 
@@ -192,7 +184,6 @@ MATCH static void Area_WallTrailShut(void) {
 }
 
 /* FAKE: retail passes the low halfword of the angle word (lh). */
-/* func_801F32B0 */
 MATCH static void Area_WallTrailSwing(void) {
     s16 point[3];
 
@@ -214,7 +205,6 @@ MATCH static void Area_WallTrailSwing(void) {
     Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(73) + COORD_HALF, -1, 0x28);
 }
 
-/* func_801F33A8 */
 MATCH void Area_WallTrailOpen(void) {
     s16 point[3];
     s32 u;
@@ -278,7 +268,6 @@ MATCH static POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 textur
     return prim;
 }
 
-/* func_801F35E0 */
 MATCH static void Area_AnswerSetMode1(void) {
     g_UIMessageRequest = RESET_SENTINEL;
     if ((g_UIMessageChoice & 0x1) == 0) {
@@ -287,7 +276,6 @@ MATCH static void Area_AnswerSetMode1(void) {
     }
 }
 
-/* func_801F3618 */
 MATCH static void Area_AnswerSetMode2(void) {
     g_UIMessageRequest = RESET_SENTINEL;
     if ((g_UIMessageChoice & 0x1) == 0) {
@@ -296,7 +284,6 @@ MATCH static void Area_AnswerSetMode2(void) {
     }
 }
 
-/* func_801F3650 */
 MATCH static void Area_AnswerPickScript(void) {
     u8 script_id;
 
@@ -314,7 +301,6 @@ MATCH static void Area_AnswerPickScript(void) {
     g_ScriptVars[0] = script_id;
 }
 
-/* func_801F3690 */
 MATCH static void Area_AnswerPickScript_801F3690(void) {
     u8 script_id;
 
@@ -332,7 +318,6 @@ MATCH static void Area_AnswerPickScript_801F3690(void) {
     g_ScriptVars[0] = script_id;
 }
 
-/* func_801F36D0 */
 MATCH static void Area_AnswerPickScript_801F36D0(void) {
     u8 script_id;
 
@@ -366,7 +351,6 @@ MATCH static void func_801F3710(void) {
     slot->type         = 0x2F;
 }
 
-/* func_801F376C */
 MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(39, 37, 0);
     Area_CellSetCode(39, 38, 0);
@@ -376,7 +360,6 @@ MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(40, 39, 0);
 }
 
-/* func_801F37E4 */
 MATCH void Area_DropInEvent1(void) {
     switch (g_SceneEventState.step) {
         case 0:

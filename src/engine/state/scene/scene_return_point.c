@@ -2,7 +2,6 @@
 #include "engine/game/00/game_00.h"
 #include "menu/save_data.h"
 
-/* func_801A8A98 */
 MATCH bool Scene_TestReturnPoint(s32 candidate_x, s32 candidate_y) {
     s32 value;
     u8* buf;
@@ -22,7 +21,6 @@ MATCH bool Scene_TestReturnPoint(s32 candidate_x, s32 candidate_y) {
     return 0;
 }
 
-/* func_801A8B84 */
 MATCH s8 Scene_RunReturnPointHook(s32 handler_x, s32 handler_y) {
     s32 type;
 

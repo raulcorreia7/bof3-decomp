@@ -1,7 +1,6 @@
 #include "logo/logo.h"
 #include "gfx/prim.h"
 
-/* func_801CE760 */
 MATCH void Logo_Init(s32 work_base, u_long disc_lba) { /* func_801CE760 */
     volatile u8 scratch[48];
 
@@ -18,7 +17,6 @@ MATCH void Logo_Init(s32 work_base, u_long disc_lba) { /* func_801CE760 */
     Logo_FadeInAudio();
 }
 
-/* func_801CE7F4 */
 MATCH void Logo_InitDisplay(void) { /* func_801CE7F4 */
     DISPENV* disp;
     RECT     clip;
@@ -46,7 +44,6 @@ MATCH void Logo_InitDisplay(void) { /* func_801CE7F4 */
     SetDispMask(1);
 }
 
-/* func_801CE8DC */
 MATCH void Logo_FlipDisplay(void) { /* func_801CE8DC */
     PutDispEnv(&D_801EB480[D_801EB4A8]);
     D_801EB4A8 ^= 1;

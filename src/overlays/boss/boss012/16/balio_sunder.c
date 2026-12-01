@@ -8,7 +8,6 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
-/* func_800C1804 */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
 /* Boss_GarrInitEnemyScript */
@@ -24,7 +23,6 @@ MATCH static void Boss_BalioSunderInitEnemyScript(void) {
     Script_AnimStepLoop();
 }
 
-/* func_800C18B4 */
 #include "overlays/boss/shared/Boss_RunStep.h"
 
 /* Boss_BalioSunderRunDeathStep */
@@ -79,18 +77,14 @@ MATCH static void Boss_BalioSunderDeathEnd(void) {
     SELF(Actor)->work[0]     = 0;
 }
 
-/* func_800C1B18 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
-/* func_800C1B50 */
 MATCH static void Boss_DoNothing(void) {
 }
 
-/* func_800C1B58 */
 MATCH static void Boss_DoNothing_800C1B58(void) {
 }
 
-/* func_800C1B60 */
 MATCH static void Boss_DoNothing_800C1B60(void) {
 }
 

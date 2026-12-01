@@ -4,7 +4,6 @@
 static void BMagic_SuddenDeathSpawn(void);
 static void BMagic_DispatchEffectModeAt1(void);
 
-/* func_801EEC18 */
 MATCH static void BMagic_SuddenDeathTask(void) {
     PartyMember* saved;
     PartyMember* swap;
@@ -25,7 +24,6 @@ MATCH static void BMagic_SuddenDeathTask(void) {
     } while ((u8)count < 96);
 }
 
-/* func_801EECF8 */
 MATCH static void BMagic_SuddenDeathSpawn(void) {
     u8 slot;
     u8 i;
@@ -63,8 +61,6 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
 }
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
-
-/* func_801EEF30 */
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
@@ -164,7 +160,6 @@ MATCH static void func_801EF1C8(void) {
 
 #include "overlays/bmagic/shared/Effect_EndOnZeroTick.h"
 
-/* func_801EF340 */
 MATCH static void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, 1, g_BMagicOrbit);
 }
@@ -177,5 +172,3 @@ MATCH static void func_801EF384(void) {
         PopMatrix();
     }
 }
-
-/* func_801EF40C */

@@ -4,7 +4,6 @@
 static void BMagic_DispatchEffectModeAt1(void);
 static void Effect_DrawScreenFade(void);
 
-/* func_801EEC28 */
 MATCH void BMagic_BonebreakTask(void) {
     StepHandlers3 handlers = g_BMagicBonebreakStepHandlers;
     PartyMember*  saved_task;
@@ -16,7 +15,6 @@ MATCH void BMagic_BonebreakTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(D_801EFE14, BMagic_DispatchEffectModeAt1);
 }
 
-/* func_801EED30 */
 MATCH static void BMagic_BonebreakStart(void) {
     BattleEffect* slot;
     PartyMember*  work;
@@ -59,11 +57,8 @@ MATCH static void BMagic_BonebreakStart(void) {
 
 #include "shared/Effect_StartPlaying.h"
 
-/* func_801EEFDC */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF020 */
 MATCH static void BMagic_BonebreakRunStep(void) {
     StepHandlers6 handlers;
 
@@ -76,7 +71,6 @@ MATCH static void BMagic_BonebreakRunStep(void) {
 
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
-/* func_801EF104 */
 MATCH static void BMagic_BonebreakSpawn(void) {
     PartyMember* work;
     u32          slot;
@@ -102,7 +96,6 @@ MATCH static void BMagic_BonebreakSpawn(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF208 */
 MATCH static void BMagic_BonebreakWaitScript(void) {
     if (Script_AnimStepOnce() != 0u) {
         Battle_MarkDamaged(g_Battle.target_selector);
@@ -110,7 +103,6 @@ MATCH static void BMagic_BonebreakWaitScript(void) {
     }
 }
 
-/* func_801EF260 */
 MATCH static void BMagic_BonebreakFade(void) {
     if ((u8)SELF(PartyMember)->arg.count < 0xCU) {
         Effect_DrawScreenFade();
@@ -120,7 +112,6 @@ MATCH static void BMagic_BonebreakFade(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF2CC */
 MATCH void BMagic_BonebreakWaitTick(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         g_BattleEffectBattler->param.tick -= 1;
@@ -128,17 +119,14 @@ MATCH void BMagic_BonebreakWaitTick(void) {
     }
 }
 
-/* func_801EF328 */
 MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
 #include "overlays/bmagic/shared/Effect_DrawScreenFade.h"
 
-/* func_801EF534 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.h"
 
-/* func_801EF578 */
 MATCH static void BMagic_BonebreakMoteRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicBonebreakMoteHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -148,7 +136,6 @@ MATCH static void BMagic_BonebreakMoteRun(void) {
     }
 }
 
-/* func_801EF600 */
 MATCH static void BMagic_BonebreakMoteLaunch(void) {
     PartyMember* actor;
     PartyMember* work;
@@ -181,7 +168,6 @@ MATCH static void BMagic_BonebreakMoteLaunch(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
 
-/* func_801EF7A0 */
 MATCH static void BMagic_BonebreakEffectEnd(void) {
     PartyMember* work;
 
@@ -194,7 +180,6 @@ MATCH static void BMagic_BonebreakEffectEnd(void) {
     }
 }
 
-/* func_801EF7FC */
 MATCH static void BMagic_BonebreakMoteDrawFan(void) {
     POLY_G3* prim;
     s32      tpage;
@@ -234,7 +219,6 @@ MATCH static void BMagic_BonebreakMoteDrawFan(void) {
 }
 
 /* Draw the magic021 ring as sixteen shaded quads between two radii around the effect, tinted on the inner edge by the timer and dark on the outer one. */
-/* func_801EFA48 */
 MATCH static void BMagic_BonebreakMoteDrawRing(void) {
     POLY_G4* prim;
     s32      tpage;
@@ -277,10 +261,6 @@ MATCH static void BMagic_BonebreakMoteDrawRing(void) {
     } while (i < 16);
 }
 
-/* func_801EFD4C */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801EFDB0 */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"

@@ -7,12 +7,10 @@ MATCH void PlChar_RunStepScript(void) {
     CHAR_RUN_STEP_SCRIPT(CHARACTER_FACING_AWAY, CHARACTER_FACING_BACK);
 }
 
-/* func_801CF338 */
 MATCH void PlChar_RunGarrFieldTaskMode(void) {
     SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskModeHandlers, 2, g_Self);
 }
 
-/* func_801CF37C */
 #include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
 
 MATCH void PlChar_RunGarrFieldTask(void) {
@@ -21,15 +19,12 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 #include "overlays/plchar/shared/PlChar_TickPauseTimer.h"
 
-/* func_801CF5D4 */
 #include "overlays/plchar/shared/PlChar_FindGarrActorSlot.h"
 
-/* func_801CF738 */
 #include "overlays/plchar/shared/PlChar_FollowerInReach.h"
 
 #include "overlays/plchar/shared/PlChar_CheckFacingFollower.h"
 
-/* func_801CF924 */
 MATCH void PlChar_RunMomoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharMomoRouteModeHandlers, 2, g_Self);
 }

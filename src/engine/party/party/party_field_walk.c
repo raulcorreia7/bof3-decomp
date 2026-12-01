@@ -6,13 +6,11 @@ static s32  func_801BB7B0(s32 selector);
 static bool func_801BB1B8();
 static bool func_801BB6F0(s32 command);
 
-/* func_801B91CC */
 /* Runs the floor damage sub-step the actor's unk_03 selects. */
 MATCH void Party_FloorDamageRun(void) {
     g_PartyFloorDamageStepHandlers[SELF(Actor)->work[0]]();
 }
 
-/* func_801B9210 */
 /* Applies the floor damage, knocks the actor back a step and starts the blink. */
 MATCH void Party_FloorDamageStart(void) {
     u8  saved;
@@ -61,7 +59,6 @@ MATCH void Party_FloorDamageStart(void) {
     SELF(Actor)->work[0]++;
 }
 
-/* func_801B9478 */
 /* Blinks the actor for eight frames, then returns it to mode 1. */
 MATCH void Party_FloorDamageBlink(void) {
     Actor* work;
@@ -94,7 +91,6 @@ MATCH void Party_FloorDamageBlink(void) {
     SELF(Actor)->work[0]     = 0;
 }
 
-/* func_801B9598 */
 MATCH s32 Party_GetWalkType(void) {
     s32 result;
 
@@ -113,7 +109,6 @@ MATCH s32 Party_GetWalkType(void) {
 #define PAD_C          SP_REF(u8, 0xA)
 #define WDIR           SELF(Actor)->direction
 
-/* func_801B95E0 */
 MATCH s32 Party_GetWalkTypeSingle(void) {
     s16 x;
     s16 y;
@@ -523,7 +518,6 @@ done:
     return 0;
 }
 
-/* func_801BA678 */
 #ifdef NON_MATCHING
 NON_MATCHING s32 Party_GetWalkTypeWide(void) {
     s32 near_x;
@@ -944,7 +938,6 @@ MATCH static bool func_801BB6F0(s32 command) {
     return 0;
 }
 
-/* func_801BB760 */
 MATCH s32 Party_IsStepTooHighRead(s32 x, s32 y) {
     s32 step_height;
 

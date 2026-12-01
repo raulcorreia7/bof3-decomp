@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-/* func_801EEC70 */
 MATCH static void BMagic_CycloneStart(void) {
     PartyMember* work;
     PartyMember* counter;
@@ -40,7 +39,6 @@ MATCH static void BMagic_CycloneStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-/* func_801EED9C */
 MATCH static void BMagic_CycloneWait(void) {
     if (SELF(PartyMember)->arg.count != 0) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
@@ -50,8 +48,6 @@ MATCH static void BMagic_CycloneWait(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEE58 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void func_801EF434(void);
@@ -59,7 +55,6 @@ static void BMagic_CycloneFunnelDraw(void);
 static void func_801EF8E8(void);
 static void BMagic_CycloneFunnelDrawGround(void);
 
-/* func_801EEE9C */
 MATCH static void BMagic_CycloneFunnelTask(void) {
     SYS_DISPATCH_BYTE(g_BMagicCycloneFunnelTaskHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -72,7 +67,6 @@ MATCH static void BMagic_CycloneFunnelTask(void) {
     }
 }
 
-/* func_801EEF3C */
 MATCH static s32 BMagic_CycloneFunnelWait(void) {
     PartyMember* battler;
     PartyMember* work;
@@ -101,7 +95,6 @@ MATCH static s32 BMagic_CycloneFunnelWait(void) {
     }
 }
 
-/* func_801EF0D8 */
 MATCH static void BMagic_CycloneFunnelApproach(void) {
     u32          slot;
     PartyMember* battler;
@@ -126,7 +119,6 @@ MATCH static void BMagic_CycloneFunnelApproach(void) {
     }
 }
 
-/* func_801EF1DC */
 MATCH static void BMagic_CycloneFunnelOrbit(void) {
     u32          slot;
     PartyMember* battler;
@@ -157,7 +149,6 @@ MATCH static void BMagic_CycloneFunnelOrbit(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* func_801EF358 */
 MATCH static void BMagic_CycloneFunnelRise(void) {
     PartyMember* setup_task;
     PartyMember* position_task;
@@ -205,7 +196,6 @@ MATCH static void func_801EF434(void) {
     Camera_SetModelMatrix(&rot, &matrix);
 }
 
-/* func_801EF4E8 */
 MATCH static void BMagic_CycloneFunnelDraw(void) {
     POLY_G4* prim;
     long     depth;
@@ -269,7 +259,6 @@ MATCH static void func_801EF8E8(void) {
     Camera_SetModelMatrix(&rot, &matrix);
 }
 
-/* func_801EF9D4 */
 MATCH static void BMagic_CycloneFunnelDrawGround(void) {
     POLY_G4* prim;
     long     depth;

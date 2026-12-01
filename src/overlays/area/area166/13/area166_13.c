@@ -1,7 +1,6 @@
 /* area166: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area166_13.h"
 
-/* func_801F2C04 */
 MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3718, SELF(Actor)->header.step);
 }

@@ -6,7 +6,6 @@ u8 g_WellTimeLimits[WELL_TIME_LIMIT_COUNT] = {
     0x5F, 0x64, 0x69, 0x55, 0x50, 0x50, 0x5F, 0x64, 0x69, 0x55, 0x50, 0x4B, 0x5F, 0x64, 0x69, 0x69,
 };
 
-/* func_801F2C04 */
 MATCH static s32 Area_RunMode_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F3FF4, SELF(Actor)->header.mode);
 }
@@ -59,10 +58,8 @@ MATCH static void func_801F2D88(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-/* func_801F2DA4 */
 #include "overlays/area/shared/Area_RunMode.h"
 
-/* func_801F2DE8 */
 MATCH static void Well_Begin(void) {
     u8 pick;
 
@@ -77,16 +74,13 @@ MATCH static void Well_Begin(void) {
     SELF(Actor)->header.mode = WELL_MODE_LOWER_READY;
 }
 
-/* func_801F2E68 */
 MATCH static void Well_LowerReady(void) {
     WELL_TICK_LOWER(WELL_CUE_LOWER_END_READY, WELL_MODE_LOWER_COUNT, WELL_MODE_LOWER_READY);
 }
 
-/* func_801F2F1C */
 MATCH static void Area_DoNothing(void) {
 }
 
-/* func_801F2F24 */
 MATCH static void Well_LowerCount(void) {
     Actor* work;
     u8     step;
@@ -105,32 +99,25 @@ MATCH static void Well_LowerCount(void) {
     work->header.mode = step;
 }
 
-/* func_801F2F98 */
 MATCH static void Well_LowerRepeat(void) {
     WELL_TICK_LOWER(WELL_CUE_LOWER_END_REPEAT, WELL_MODE_LOWER_READY, WELL_MODE_LOWER_COUNT);
 }
 
-/* func_801F304C */
 MATCH static void Area_DoNothing_801F304C(void) {
 }
 
-/* func_801F3054 */
 MATCH static void Area_DoNothing_801F3054(void) {
 }
 
-/* func_801F305C */
 MATCH static void Area_DoNothing_801F305C(void) {
 }
 
-/* func_801F3064 */
 MATCH static void Area_DoNothing_801F3064(void) {
 }
 
-/* func_801F306C */
 MATCH static void Area_DoNothing_801F306C(void) {
 }
 
-/* func_801F3074 */
 MATCH static void Well_EndLowering(void) {
     if (g_WellLowerCount == 0) {
         SELF(Actor)->header.mode = WELL_MODE_FAIL;
@@ -140,7 +127,6 @@ MATCH static void Well_EndLowering(void) {
     }
 }
 
-/* func_801F30B0 */
 MATCH static void Well_ReadSwishInput(void) {
     Actor* work;
     u16*   input;
@@ -202,7 +188,6 @@ MATCH static void func_801F32CC(void) {
     }
 }
 
-/* func_801F3304 */
 MATCH static void Well_StepSwish(void) {
     Actor* work;
 
@@ -255,11 +240,9 @@ MATCH static void Well_StepSwish(void) {
     }
 }
 
-/* func_801F3530 */
 MATCH static void Area_DoNothing_801F3530(void) {
 }
 
-/* func_801F3538 */
 MATCH static void Well_BeginRaise(void) {
     if (g_PadStates[0].pressed == PADRdown) {
         g_WellPressCount += 1;
@@ -267,7 +250,6 @@ MATCH static void Well_BeginRaise(void) {
     }
 }
 
-/* func_801F3578 */
 MATCH static void Well_RaiseReady(void) {
     u8* counter;
 
@@ -286,7 +268,6 @@ MATCH static void Well_RaiseReady(void) {
     }
 }
 
-/* func_801F3658 */
 MATCH static s32 Well_RaiseCount(void) {
     Actor* work;
     u8     step;
@@ -305,7 +286,6 @@ MATCH static s32 Well_RaiseCount(void) {
     work->header.mode = step;
 }
 
-/* func_801F36CC */
 MATCH static void Well_RaiseRepeat(void) {
     u8 timer;
 
@@ -323,11 +303,9 @@ MATCH static void Well_RaiseRepeat(void) {
     }
 }
 
-/* func_801F375C */
 MATCH static void Area_DoNothing_801F375C(void) {
 }
 
-/* func_801F3764 */
 MATCH static void Well_TestRaiseCount(void) {
     u16 lower;
     u16 raise;
@@ -342,20 +320,17 @@ MATCH static void Well_TestRaiseCount(void) {
     }
 }
 
-/* func_801F37BC */
 MATCH static void Well_EndPass(void) {
     g_ScriptVars[0]      = 0;
     g_ScenarioState.step = 0xF;
     Actor_Clear();
 }
 
-/* func_801F37F0 */
 MATCH static void Well_EndFail(void) {
     g_ScenarioState.step = 8;
     Actor_Clear();
 }
 
-/* func_801F381C */
 MATCH static void Area_AnswerPickMessageScript(void) {
     s8 state;
 
@@ -373,7 +348,6 @@ MATCH static void Area_AnswerPickMessageScript(void) {
     }
 }
 
-/* func_801F386C */
 MATCH static void Area_AnswerPickMessageScript_801F386C(void) {
     s32 sel;
     u8  value;
@@ -393,7 +367,6 @@ MATCH static void Area_AnswerPickMessageScript_801F386C(void) {
     }
 }
 
-/* func_801F38C8 */
 MATCH static void Area_AnswerMasterApprentice(void) {
     u16 message;
 
@@ -420,31 +393,26 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
-/* func_801F3990 */
 MATCH static void Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA068_MASTER_FAREWELL);
 }
 
-/* func_801F39D4 */
 MATCH static void Area_AnswerMasterFarewell_801F39D4(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA068_MASTER_FAREWELL);
 }
 
 /* Area_ClaimPartySlot1Type4 */
 /* Area_ClaimPartySlot1Type4 */
-/* func_801F3A18 */
 MATCH static void Area_ClaimPartySlot1Type4(void) {
     Area_ClaimPartyActor(1, D_801F4060, 4);
 }
 
 /* Area_ClaimPartySlot2Type4 */
 /* Area_ClaimPartySlot2Type4 */
-/* func_801F3A98 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
     Area_ClaimPartyActor(2, D_801F4060, 4);
 }
 
-/* func_801F3B18 */
 MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4DCC, SELF(Actor)->work[1]);
 }
@@ -461,7 +429,6 @@ MATCH static void func_801F3B9C(void) {
     AREA_SLIDE_ACTOR_STEP(D_801F4DCC);
 }
 
-/* func_801F3C2C */
 MATCH static void Area_RunSubStep_801F3C2C(void) {
     SYS_DISPATCH_BYTE(D_801F4DE4, SELF(Actor)->work[1]);
 }
@@ -474,41 +441,33 @@ MATCH static void func_801F3C70(void) {
 
 #include "overlays/area/shared/Area_SlideActorStep.h"
 
-/* func_801F3CB0 */
-/* func_801F3CB0 */
-/* func_801F3CB0 */
 MATCH void func_801F3CB0(void) {
     AREA_SLIDE_ACTOR_STEP(D_801F4DE4);
 }
 
 /* Area_ClaimPartySlot1Type1 */
 /* Area_ClaimPartySlot1Type1 */
-/* func_801F3D40 */
 MATCH static void Area_ClaimPartySlot1Type1(void) {
     Area_ClaimPartyActor(1, D_801F406C, 1);
 }
 
 /* Area_ClaimPartySlot2Type1 */
 /* Area_ClaimPartySlot2Type1 */
-/* func_801F3DC0 */
 MATCH static void Area_ClaimPartySlot2Type1(void) {
     Area_ClaimPartyActor(2, D_801F406C, 1);
 }
 
-/* func_801F3E40 */
 MATCH static void Area_DoNothing_801F3E40(void) {
 }
 
 /* Area_ClaimPartySlot1Type3 */
 /* Area_ClaimPartySlot1Type3 */
-/* func_801F3E48 */
 MATCH static void Area_ClaimPartySlot1Type3(void) {
     Area_ClaimPartyActor(1, D_801F406C, 3);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
-/* func_801F3EC8 */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
     Area_ClaimPartyActor(2, D_801F406C, 3);
 }

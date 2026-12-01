@@ -4,7 +4,6 @@
 
 /* area131's code in link order: one translation unit for the whole .text run. */
 
-/* func_801F2C04 */
 MATCH static s32 Area_DoNothing(void) {
 }
 
@@ -45,13 +44,11 @@ MATCH static void func_801F2CE0(void) {
 #include "overlays/area/shared/Area_SubCameraOffsetY20.h"
 #include "overlays/area/shared/Area_AddCameraOffsetY20.h"
 
-/* func_801F2E18 */
 MATCH static void Area_ZigBoatSubCameraOffsetY30(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY - 0x1E;
 }
 
-/* func_801F2E40 */
 MATCH static void Area_ZigBoatAddCameraOffsetY30(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY + 0x1E;
@@ -60,7 +57,6 @@ MATCH static void Area_ZigBoatAddCameraOffsetY30(void) {
 #include "overlays/area/shared/Area_SubCameraOffsetY2.h"
 #include "overlays/area/shared/Area_AddCameraOffsetY2.h"
 
-/* func_801F2EB8 */
 #include "overlays/area/shared/Area_SaveLeaderFacing.h"
 
 MATCH static void func_801F2ED0(void) {
@@ -77,7 +73,6 @@ MATCH void func_801F2EEC(void) {
     *counter += 0x800;
 }
 
-/* func_801F2F08 */
 MATCH static void Area_ZigBoatStartEvent22(void) {
     g_SceneEventState.mode = 0x22;
 }

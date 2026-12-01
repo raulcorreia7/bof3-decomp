@@ -7,26 +7,20 @@ static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 static void func_800C1D7C(void);
 
-/* func_800C1838 */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
-/* func_800C187C */
 MATCH static void Boss_InitEnemyAction(void) {
     Boss_StartEnemyScriptAction(D_800C2078, Boss_EnemyScriptMode, D_800C2084);
 }
 
-/* func_800C18E0 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
-/* func_800C1918 */
 MATCH static void Boss_DoNothing(void) {
 }
 
-/* func_800C1920 */
 MATCH static void Boss_DoNothing_800C1920(void) {
 }
 
-/* func_800C1928 */
 MATCH static void Boss_DoNothing_800C1928(void) {
 }
 

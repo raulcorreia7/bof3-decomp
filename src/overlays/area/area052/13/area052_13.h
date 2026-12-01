@@ -10,7 +10,6 @@
 #define SCRATCH_ROW_OFFSET 0x15
 #define SCRATCH_ROW_STRIDE 0x18
 
-/* D_801F44B8 */
 extern Callback g_AreaModeHandlers[];
 extern s8       D_801F5071;
 
@@ -54,7 +53,6 @@ typedef struct AreaFlagTrigger {
 ASSERT_SIZE(AreaFlagTrigger, 0x05);
 
 extern AreaFlagTrigger D_801F5114[4];
-/* func_801F3A14 */
 void                   Area_BlockShiftX(Coord x, Coord y);
 
 /* Step the party along the bridge route while the scene event runs: walk it at

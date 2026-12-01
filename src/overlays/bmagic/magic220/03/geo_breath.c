@@ -4,7 +4,6 @@
 #include "overlays/bmagic/shared/Effect_RunSlots.h"
 
 /* Mode entry: clears the effect slots, moves the task to the scroll target, spawns effect 0x61 and brightens the palette rows. */
-/* func_801EED18 */
 MATCH static void BMagic_GeoBreathStart(void) {
     u16* dest;
     u16* src;
@@ -39,11 +38,8 @@ MATCH static void BMagic_GeoBreathStart(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEF78 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEFBC */
 MATCH static void BMagic_GeoBreathChildRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicGeoBreathChildHandlers, SELF(PartyMember)->header.step);
@@ -57,7 +53,6 @@ MATCH static void BMagic_GeoBreathChildRun(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EF078 */
 MATCH void BMagic_GeoBreathChildStart(void) {
     SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
@@ -86,7 +81,6 @@ MATCH void BMagic_GeoBreathChildStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF1F4 */
 MATCH void BMagic_GeoBreathChildSwirl(void) {
     u8 count;
 
@@ -101,7 +95,6 @@ MATCH void BMagic_GeoBreathChildSwirl(void) {
     }
 }
 
-/* func_801EF294 */
 MATCH void BMagic_GeoBreathChildBurst(void) {
     PartyMember* battler;
     PartyMember* member;
@@ -136,7 +129,6 @@ MATCH void BMagic_GeoBreathChildBurst(void) {
     }
 }
 
-/* func_801EF40C */
 MATCH void BMagic_GeoBreathChildJolt(void) {
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
@@ -152,7 +144,6 @@ MATCH void BMagic_GeoBreathChildJolt(void) {
 }
 
 /* Sways and spawns (MAGIC220_SWAY_AND_SPAWN), shakes the area camera with the ticker's low bit and steps the handler at zero. */
-/* func_801EF4EC */
 MATCH void BMagic_GeoBreathChildQuake(void) {
     PartyMember* battler;
     u8           i;
@@ -174,7 +165,6 @@ MATCH void BMagic_GeoBreathChildQuake(void) {
 }
 
 /* Sways and spawns (MAGIC220_SWAY_AND_SPAWN), shakes the area camera by half the ticker on odd ticks and steps the handler at zero. */
-/* func_801EF6B8 */
 MATCH void BMagic_GeoBreathChildSettle(void) {
     PartyMember* battler;
     u8           i;
@@ -198,7 +188,6 @@ MATCH void BMagic_GeoBreathChildSettle(void) {
 
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.h"
 
-/* func_801EF8CC */
 MATCH void BMagic_GeoBreathChildEnd(void) {
     s8 count;
 
@@ -214,7 +203,6 @@ MATCH void BMagic_GeoBreathChildEnd(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.h"
 
-/* func_801EF9F0 */
 MATCH static void BMagic_GeoBreathChildDrawGlow(void) {
     POLY_G3* prim;
     long     depth;
@@ -245,7 +233,6 @@ MATCH static void BMagic_GeoBreathChildDrawGlow(void) {
 
 static void BMagic_GeoBreathRecordDraw(void);
 
-/* func_801EFC40 */
 MATCH void BMagic_DrawDarkRing(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.tick;
@@ -254,19 +241,16 @@ MATCH void BMagic_DrawDarkRing(void) {
     BMAGIC_DRAW_DARK_RING_QUADS(BMAGIC_LAYER_BEHIND_BATTLERS, 5);
 }
 
-/* func_801EFF60 */
 MATCH static void BMagic_GeoBreathRecordTask(void) {
     SYS_DISPATCH_TASK(g_BMagicGeoBreathRecordModeHandlers, 1, g_Self);
 }
 
 /* BMagic_GeoBreathRecordRun */
 /* BMagic_GeoBreathRecordRun */
-/* func_801EFFA4 */
 MATCH static void BMagic_GeoBreathRecordRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801F0704, BMagic_GeoBreathRecordDraw);
 }
 
-/* func_801F002C */
 MATCH void BMagic_GeoBreathRecordStart(void) {
     s16* angle_cell;
     u8   phase;
@@ -282,7 +266,6 @@ MATCH void BMagic_GeoBreathRecordStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801F010C */
 MATCH void BMagic_GeoBreathRecordSpiralFast(void) {
     s16* angle_cell;
     s32  phase;
@@ -300,7 +283,6 @@ MATCH void BMagic_GeoBreathRecordSpiralFast(void) {
     }
 }
 
-/* func_801F01C8 */
 MATCH void BMagic_GeoBreathRecordSpiralSlow(void) {
     s16* angle_cell;
     s32  phase;
@@ -322,7 +304,6 @@ MATCH void BMagic_GeoBreathRecordSpiralSlow(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* Draw the magic220 glow as a textured diamond around the effect, its shade set by the timer. */
-/* func_801F0334 */
 MATCH static void BMagic_GeoBreathRecordDraw(void) {
     POLY_FT4* prim;
     long      depth;
@@ -350,11 +331,7 @@ MATCH static void BMagic_GeoBreathRecordDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }
 
-/* func_801F0628 */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801F068C */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
 

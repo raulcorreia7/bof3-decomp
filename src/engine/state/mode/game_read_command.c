@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801AF20C */
 MATCH s32 Game_ReadCommand(u8* command_stream) {
     s32 command;
     s32 count;

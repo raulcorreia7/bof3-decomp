@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801C38F4 */
 /* Counts the character's equipment slots of a group (weapon, shield/helmet/armor, accessories) that hold the item id. */
 MATCH s32 Char_CountEquipped(s32 character_index, s32 equip_group, s32 item_id) {
     Character* record;

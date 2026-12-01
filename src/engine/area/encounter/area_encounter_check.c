@@ -4,7 +4,6 @@
 static s32 Area_FindInteractTargetAt(s32 x, s32 y, s32 dir);
 static u8  Area_TestCellCodeAheadSingle(u8 wanted_code);
 
-/* func_801B3C3C */
 /* Returns the encounter zone entry of the current area that contains the cell. */
 MATCH u8* Area_EncounterFindZone(s32 bounds_x, s32 bounds_y) {
     s32 x;
@@ -168,7 +167,6 @@ MATCH s32 Area_EncounterCanStart(void) {
     return (AREA_CELL_CODE_S16(FIX_INT(x), FIX_INT(value + dy)) & BYTE_MASK) == 0;
 }
 
-/* func_801B4150 */
 MATCH s32 Area_FindInteractTarget(void) {
     s32 x;
     s32 y;
@@ -211,7 +209,6 @@ MATCH s32 Area_FindInteractTarget(void) {
     return (s8)Area_FindInteractTargetAt(x, y, SELF(Actor)->direction);
 }
 
-/* func_801B43D0 */
 MATCH static s32 Area_FindInteractTargetAt(s32 x, s32 y, s32 dir) {
     s8  slot;
     s32 diff;
@@ -232,7 +229,6 @@ MATCH static s32 Area_FindInteractTargetAt(s32 x, s32 y, s32 dir) {
     return slot & BYTE_MASK;
 }
 
-/* func_801B4494 */
 MATCH u8 Area_TestCellCodeAhead(u8 wanted_code) {
     u8 result;
 
@@ -245,7 +241,6 @@ MATCH u8 Area_TestCellCodeAhead(u8 wanted_code) {
 }
 
 /* Whether a cell beside the actor's step holds wanted_code; turns a diagonal facing onto it. */
-/* func_801B44DC */
 MATCH static u8 Area_TestCellCodeAheadSingle(u8 wanted_code) {
     s32 i;
     u8  dir;
@@ -437,7 +432,6 @@ MATCH static u8 func_801B4BE4(u8 mode, u8 code) {
 }
 
 /* Turns the work actor towards a neighbouring cell carrying the wanted code. */
-/* func_801B4D7C */
 MATCH u8 Area_TestCellCodeAheadWide(u8 wanted_code) {
     s8  delta;
     s32 x;

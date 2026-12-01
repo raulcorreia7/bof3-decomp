@@ -50,7 +50,6 @@ MATCH static void func_801F363C(void) {
 
 #include "overlays/area/shared/UI_MessageClear.h"
 
-/* func_801F36E4 */
 #include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH static void func_801F3728(void) {
@@ -87,7 +86,6 @@ MATCH static void func_801F378C(void) {
     SELF(Actor)->work[1] = 0;
 }
 
-/* func_801F3800 */
 MATCH static void Area_RunSubStep_801F3800(void) {
     SYS_DISPATCH_BYTE(D_801F4908, SELF(Actor)->work[1]);
 }

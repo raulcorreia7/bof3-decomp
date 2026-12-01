@@ -8,7 +8,6 @@ typedef union ScriptStateHead {
     u16         flags_word;
 } ScriptStateHead;
 
-/* func_801AAB00 */
 /* Runs one appearance opcode. */
 MATCH u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u8 value) {
     u8* code;

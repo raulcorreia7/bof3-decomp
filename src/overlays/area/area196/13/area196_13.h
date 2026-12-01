@@ -15,7 +15,6 @@ extern u8                  D_801F412C[];
 extern u8                  D_801F4150[];
 extern u8                  D_801F415C[];
 extern u8                  D_801F4168[];
-/* D_801F42F4 */
 extern PartyMemberMessages g_PartyMemberMessages[2];
 
 /* The image's step passes. */

@@ -2,7 +2,6 @@
 #include "magic114_03.h"
 
 /* One segment of the fan. */
-/* func_801EF280 */
 MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
     POLY_G3* prim;
     long     p;
@@ -88,7 +87,6 @@ MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
     g_GfxPrimCursor += sizeof(POLY_G3);
 }
 
-/* func_801EF6A8 */
 MATCH void BMagic_FireWhipSetModelMatrix(void) {
     PartyMember* src;
     SVECTOR      pos;
@@ -104,8 +102,6 @@ MATCH void BMagic_FireWhipSetModelMatrix(void) {
     Camera_SetModelMatrix(&rot, &matrix);
 }
 
-/* func_801EF774 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_FireWhipDrawTrail(void);
@@ -113,12 +109,10 @@ static void BMagic_FireWhipDrawBeamGlow(void);
 static void BMagic_FireWhipDrawBeamBehind(s32 semi);
 static void BMagic_FireWhipDrawBeamOver(void);
 
-/* func_801EF7B8 */
 MATCH static void BMagic_DispatchEffectStepAt3(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 3), 2, g_Self);
 }
 
-/* func_801EF7FC */
 MATCH static void BMagic_FireWhipTrailStart(void) {
     PartyMember* work;
 
@@ -136,7 +130,6 @@ MATCH static void BMagic_FireWhipTrailStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF8C0 */
 MATCH static void BMagic_FireWhipTrailSpawn(void) {
     u8 slot;
     u8 count;
@@ -167,7 +160,6 @@ MATCH static void BMagic_FireWhipTrailSpawn(void) {
     }
 }
 
-/* func_801EFA80 */
 MATCH static void BMagic_FireWhipDrawTrail(void) {
     POLY_G4* prim;
     long     depth;
@@ -214,7 +206,6 @@ MATCH static void BMagic_FireWhipDrawTrail(void) {
     Area_CellAddPrim(x, y, 0, sizeof(POLY_G4));
 }
 
-/* func_801EFDD8 */
 MATCH static void BMagic_FireWhipBeamTask(void) {
     SYS_DISPATCH_BYTE(D_801F1230, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -255,7 +246,6 @@ MATCH static void func_801EFE70(void) {
     }
 }
 
-/* func_801EFF1C */
 MATCH static void BMagic_ApplyDamageFlags(void) {
     s32 phase;
 
@@ -271,7 +261,6 @@ MATCH static void BMagic_ApplyDamageFlags(void) {
     }
 }
 
-/* func_801EFFB0 */
 MATCH static void BMagic_FireWhipBeamFade(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->arg.count - 1;
@@ -283,7 +272,6 @@ MATCH static void BMagic_FireWhipBeamFade(void) {
     }
 }
 
-/* func_801F0004 */
 MATCH static void BMagic_FireWhipDrawBeamOver(void) {
     POLY_FT4* prim;
     long      depth;
@@ -361,7 +349,6 @@ MATCH static void BMagic_FireWhipDrawBeamOver(void) {
     }
 }
 
-/* func_801F04D4 */
 MATCH static void BMagic_FireWhipDrawBeamBehind(s32 semi) {
     POLY_FT4* prim;
     long      depth;
@@ -439,7 +426,6 @@ MATCH static void BMagic_FireWhipDrawBeamBehind(s32 semi) {
     }
 }
 
-/* func_801F093C */
 MATCH static void BMagic_FireWhipDrawBeamGlow(void) {
     POLY_G4* prim;
     long     depth;
@@ -515,14 +501,12 @@ MATCH static void BMagic_FireWhipDrawBeamGlow(void) {
     }
 }
 
-/* func_801F0D08 */
 MATCH static void BMagic_FireWhipRunScript(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801F1230 + 3, SELF(PartyMember)->header.step);
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801F0D6C */
 MATCH static void BMagic_FireWhipInitActor(void) {
     PartyMember* work;
 
@@ -542,7 +526,6 @@ MATCH static void BMagic_FireWhipInitActor(void) {
     Area_AddGridActor();
 }
 
-/* func_801F0E4C */
 MATCH static void BMagic_FireWhipAnimStep(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Effect_Reset();
@@ -551,7 +534,6 @@ MATCH static void BMagic_FireWhipAnimStep(void) {
     Area_AddGridActor();
 }
 
-/* func_801F0E90 */
 MATCH static void BMagic_FireWhipSetRaysMatrix(void) {
     SVECTOR      pos;
     SVECTOR      rot;
@@ -586,7 +568,6 @@ MATCH static void BMagic_FireWhipSetRaysMatrix(void) {
 }
 
 /* A ring of 64 semi-transparent lines whose radius and shade follow the effect's counter. */
-/* func_801F0FBC */
 MATCH void BMagic_FireWhipDrawRays(void) {
     LINE_F2* prim;
     long     depth;

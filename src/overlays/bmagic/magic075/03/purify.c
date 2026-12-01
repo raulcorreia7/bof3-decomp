@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-/* func_801EEC70 */
 MATCH static void BMagic_PurifyStart(void) {
     PartyMember* actor;
     PartyMember* work;
@@ -38,7 +37,6 @@ MATCH static void BMagic_PurifyStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-/* func_801EEDE0 */
 MATCH static void BMagic_PurifyGlow(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->param.tick * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->param.tick * 2;
@@ -48,7 +46,6 @@ MATCH static void BMagic_PurifyGlow(void) {
     }
 }
 
-/* func_801EEEB0 */
 MATCH static void BMagic_PurifyFadeDown(void) {
     u16* flags;
 
@@ -63,11 +60,8 @@ MATCH static void BMagic_PurifyFadeDown(void) {
     }
 }
 
-/* func_801EEFF4 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF038 */
 MATCH static void BMagic_PurifyMoteTask(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801EF7A0 + 1, SELF(PartyMember)->header.step);
@@ -77,7 +71,6 @@ MATCH static void BMagic_PurifyMoteTask(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EF0D0 */
 MATCH static void BMagic_PurifyMotePlace(void) {
     s32          angle;
     s32*         angle_cell;
@@ -112,7 +105,6 @@ MATCH static void BMagic_PurifyMotePlace(void) {
     }
 }
 
-/* func_801EF2A8 */
 MATCH static void BMagic_PurifyMoteEnd(void) {
     PartyMember* work;
 
@@ -123,7 +115,6 @@ MATCH static void BMagic_PurifyMoteEnd(void) {
     }
 }
 
-/* func_801EF2F4 */
 MATCH static void BMagic_PurifyDrawFan(s32 radius) {
     POLY_G3* prim;
     s32      i;
@@ -147,7 +138,6 @@ MATCH static void BMagic_PurifyDrawFan(s32 radius) {
     }
 }
 
-/* func_801EF500 */
 MATCH static void BMagic_PurifyDrawRing(s32 outer, s32 inner) {
     POLY_G4* prim;
     s32      i;

@@ -97,7 +97,6 @@ MATCH void Area_DrawActors(void) {
 
 /* Draws every queued grid actor per scene layer. */
 /* FAKE: retail reserves four stack words no local explains; the pad restores its 0x58 frame. */
-/* func_8014BC70 */
 #ifdef NON_MATCHING
 NON_MATCHING void Area_DrawGridActors(void) {
     s32  layer;

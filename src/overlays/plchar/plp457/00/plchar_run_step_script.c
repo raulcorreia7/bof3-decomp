@@ -3,12 +3,10 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
 
-/* func_801CE610 */
 MATCH void PlChar_ClearFieldMode(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
-/* func_801CE620 */
 MATCH void PlChar_RunMomoRouteMode(void) {
     SYS_DISPATCH_TASK(D_801CF90C, 2, g_Self);
 }

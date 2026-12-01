@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801C7608 */
 MATCH bool Area_CanStepBetween(s16 x0, s16 y0, s16 x1, s16 y1) {
     s16 temp;
     s16 dx;

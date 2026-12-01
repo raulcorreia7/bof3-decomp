@@ -4,7 +4,6 @@
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* Spawns the stream and the actors, copies the battle palette row and advances the task mode. */
-/* func_801EEC70 */
 MATCH static void BMagic_WhelpBreathInit(void) {
     u32          slot;
     u32          i;
@@ -70,7 +69,6 @@ MATCH static void BMagic_WhelpBreathInit(void) {
 }
 
 /* Once the stream has grown (task byte 0x0B is 1), spawns the puff and shade actors. */
-/* func_801EEEC8 */
 MATCH static void BMagic_WhelpBreathWaitGrown(void) {
     u32          slot;
     PartyMember* task;
@@ -93,8 +91,6 @@ MATCH static void BMagic_WhelpBreathWaitGrown(void) {
 
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
-/* func_801EF010 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_WhelpBreathDrawStream(void);
@@ -104,7 +100,6 @@ static void BMagic_WhelpBreathSetEnemyMatrix(void);
 static void BMagic_WhelpBreathDrawShadeWedge(void);
 
 /* Runs the stream step that header.step selects and draws the stream once it has started, until the task's byte 0x0B is 0xFF. */
-/* func_801EF054 */
 MATCH static void BMagic_WhelpBreathStreamUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicWhelpBreathStreamStepHandlers, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.tick != 0xFF) {
@@ -115,7 +110,6 @@ MATCH static void BMagic_WhelpBreathStreamUpdate(void) {
 }
 
 /* Stream step 0: after the aim delay, projects the stream from the camera centre to the battler. */
-/* func_801EF0D8 */
 MATCH static void BMagic_WhelpBreathStreamStart(void) {
     u8           timer;
     PartyMember* member;
@@ -149,7 +143,6 @@ MATCH static void BMagic_WhelpBreathStreamStart(void) {
 }
 
 /* Stream step 1: lengthens the stream by 3 segments per frame for 8 frames, then sets task byte 0x0B to 1. */
-/* func_801EF270 */
 MATCH static void BMagic_WhelpBreathStreamGrow(void) {
     u8 counter;
     SELF(PartyMember)->timer += 3;
@@ -168,7 +161,6 @@ MATCH static void BMagic_WhelpBreathStreamGrow(void) {
 #include "overlays/bmagic/shared/Effect_CountUpAndEndAt136.h"
 
 /* Draws the stream as two bands of textured quads that sway along the stream's angle. */
-/* func_801EF44C */
 MATCH static void BMagic_WhelpBreathDrawStream(void) {
     POLY_GT4* prim;
     s32       tpage;
@@ -261,7 +253,6 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
 #include "overlays/bmagic/shared/BMagic_RunStep.h"
 
 /* Actor step 0: sets the actor up and, by its role, picks its script and its next step. */
-/* func_801EFDD4 */
 MATCH static void BMagic_WhelpBreathActorStart(void) {
     PartyMember* work;
     u32          i;
@@ -310,7 +301,6 @@ MATCH static void BMagic_WhelpBreathActorStart(void) {
 }
 
 /* Actor step 1: draws the actor and plays its script once. */
-/* func_801F0008 */
 MATCH static void BMagic_WhelpBreathActorPlay(void) {
     Area_AddGridActor();
     if (Script_AnimStepOnce() & BYTE_MASK) {
@@ -319,7 +309,6 @@ MATCH static void BMagic_WhelpBreathActorPlay(void) {
 }
 
 /* Actor step 2: draws the actor and loops its script for 120 frames. */
-/* func_801F0044 */
 MATCH static void BMagic_WhelpBreathActorLoop(void) {
     u8 count;
 
@@ -333,7 +322,6 @@ MATCH static void BMagic_WhelpBreathActorLoop(void) {
 }
 
 /* Puffs step 3: draws the puffs, which wrap around, for 96 frames. */
-/* func_801F009C */
 MATCH static void BMagic_WhelpBreathPuffsLoop(void) {
     u8 timer;
 
@@ -346,7 +334,6 @@ MATCH static void BMagic_WhelpBreathPuffsLoop(void) {
 }
 
 /* Puffs step 4: draws the puffs, which age out, for 16 frames. */
-/* func_801F0104 */
 MATCH static void BMagic_WhelpBreathPuffsEnd(void) {
     u8 count;
 
@@ -359,7 +346,6 @@ MATCH static void BMagic_WhelpBreathPuffsEnd(void) {
 }
 
 /* Shade step 5: draws the shade, which brightens over 16 frames. */
-/* func_801F0158 */
 MATCH static void BMagic_WhelpBreathShadeFadeIn(void) {
     u8 timer;
 
@@ -372,7 +358,6 @@ MATCH static void BMagic_WhelpBreathShadeFadeIn(void) {
 }
 
 /* Shade step 6: draws the shade for the 80 frames the actor start sets. */
-/* func_801F01C0 */
 MATCH static void BMagic_WhelpBreathShadeHold(void) {
     u8 count;
 
@@ -385,7 +370,6 @@ MATCH static void BMagic_WhelpBreathShadeHold(void) {
 }
 
 /* Shade step 7: draws the shade, which dims over 16 frames. */
-/* func_801F0224 */
 MATCH static void BMagic_WhelpBreathShadeFadeOut(void) {
     u8 count;
 
@@ -398,7 +382,6 @@ MATCH static void BMagic_WhelpBreathShadeFadeOut(void) {
 }
 
 /* Draws the puffs in three rows over each selectable enemy, then ages them. */
-/* func_801F0274 */
 MATCH static void BMagic_WhelpBreathDrawPuffRows(void) {
     PartyMember* member;
     s32          tpage;
@@ -440,7 +423,6 @@ MATCH static void BMagic_WhelpBreathDrawPuffRows(void) {
 }
 
 /* Draws a textured quad for each of the six puffs that has started and has not aged out: the quad widens and rises and its shade fades as the puff's age grows. */
-/* func_801F04B0 */
 MATCH static void BMagic_WhelpBreathDrawPuffs(void) {
     POLY_FT4* prim;
     long      depth;
@@ -474,7 +456,6 @@ MATCH static void BMagic_WhelpBreathDrawPuffs(void) {
 }
 
 /* Pushes the matrix that turns the puffs to the enemy's facing. */
-/* func_801F078C */
 MATCH static void BMagic_WhelpBreathSetEnemyMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
@@ -503,7 +484,6 @@ MATCH static void BMagic_WhelpBreathSetEnemyMatrix(void) {
 }
 
 /* Draws the shade over each selectable enemy. */
-/* func_801F08AC */
 MATCH static void BMagic_WhelpBreathDrawShade(void) {
     PartyMember* work;
     u32          i;
@@ -522,7 +502,6 @@ MATCH static void BMagic_WhelpBreathDrawShade(void) {
 }
 
 /* Draws the shade as a darkening wedge on the enemy's facing. */
-/* func_801F0974 */
 MATCH static void BMagic_WhelpBreathDrawShadeWedge(void) {
     POLY_G3* prim;
     long     depth;

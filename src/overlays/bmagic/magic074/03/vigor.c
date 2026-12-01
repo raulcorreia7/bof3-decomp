@@ -7,7 +7,6 @@
 
 static void BMagic_VigorSpawn(void);
 
-/* func_801EEC28 */
 MATCH static void BMagic_VigorTask(void) {
     PartyMember* saved;
     u8           i;
@@ -25,7 +24,6 @@ MATCH static void BMagic_VigorTask(void) {
     }
 }
 
-/* func_801EED18 */
 MATCH static void BMagic_VigorSpawn(void) {
     u32 slot;
     u8  i;
@@ -37,11 +35,8 @@ MATCH static void BMagic_VigorSpawn(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-/* func_801EEF9C */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEFE0 */
 MATCH static void BMagic_VigorRunStep(void) {
     StepHandlers6 handlers;
 

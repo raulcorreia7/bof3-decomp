@@ -5,12 +5,10 @@ static void Area_MyriaStationCopyRect(s32 source_y, s32 dest_y);
 static void Area_MyriaStationDoorDrawPart(s32 frame);
 static void Area_MyriaStationPanelDraw(s32 mode, s32 value);
 
-/* func_801F2C48 */
 MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F4ED4, SELF(Actor)->header.step);
 }
 
-/* func_801F2C8C */
 MATCH static void Area_MyriaStationTilesStart(void) {
     SELF(Actor)->timer = 0;
     if (SYS_TestFlag(g_SceneEventFlags, 128)) {
@@ -20,14 +18,12 @@ MATCH static void Area_MyriaStationTilesStart(void) {
     }
 }
 
-/* func_801F2CF0 */
 MATCH static void Area_MyriaStationTilesWait(void) {
     if (g_AreaSceneMode == 2) {
         SELF(Actor)->header.step++;
     }
 }
 
-/* func_801F2D28 */
 MATCH static void Area_MyriaStationTilesStep(void) {
     u8 mode;
 
@@ -39,7 +35,6 @@ MATCH static void Area_MyriaStationTilesStep(void) {
     }
 }
 
-/* func_801F2DAC */
 MATCH static void Area_MyriaStationTilesSet(void) {
     u32* entry;
     s32  id;
@@ -64,7 +59,6 @@ MATCH static void Area_MyriaStationTilesSet(void) {
 MATCH void func_801F2EF0(void){AREA_CYCLE_FRAME(0x18, 0xC0)}
 
 MATCH static void func_801F2FA8(void){AREA_CYCLE_FRAME(0x1C, 0)}
-/* func_801F3060 */
 #ifdef NON_MATCHING
 NON_MATCHING void Area_MyriaStationSetTileCodes(s32 index, s32 flag) {
     AreaMapBundle* map;
@@ -102,7 +96,6 @@ NON_MATCHING void Area_MyriaStationSetTileCodes(s32 index, s32 flag) {
 INCLUDE_ASM(Area_MyriaStationSetTileCodes);
 #endif
 
-/* func_801F3324 */
 MATCH static void Area_MyriaStationCopyRect(s32 source_y, s32 dest_y) {
     RECT rect;
     setRECT(&rect, 576, source_y + 256, 88, 48);
@@ -110,12 +103,10 @@ MATCH static void Area_MyriaStationCopyRect(s32 source_y, s32 dest_y) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
 }
 
-/* func_801F3380 */
 MATCH static void Area_MyriaStationDoorRun(void) {
     SYS_DISPATCH_BYTE(D_801F4ED4 + 0x20, SELF(Actor)->header.step);
 }
 
-/* func_801F33C4 */
 MATCH static void Area_MyriaStationDoorStart(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 129)) {
         SELF(Actor)->header.step = 6;
@@ -125,7 +116,6 @@ MATCH static void Area_MyriaStationDoorStart(void) {
     }
 }
 
-/* func_801F3424 */
 MATCH static void Area_MyriaStationDoorWait(void) {
     Actor* work;
 
@@ -141,12 +131,10 @@ MATCH static void Area_MyriaStationDoorWait(void) {
     }
 }
 
-/* func_801F3498 */
 MATCH static void Area_MyriaStationDoorSlideOut(void) {
     AREA_SWEEP_STEP(9);
 }
 
-/* func_801F3570 */
 MATCH static void Area_MyriaStationDoorHold(void) {
     s16* slot;
 
@@ -166,12 +154,10 @@ MATCH static void Area_MyriaStationDoorHold(void) {
     }
 }
 
-/* func_801F363C */
 MATCH static void Area_MyriaStationDoorSlideWide(void) {
     AREA_SWEEP_STEP(49);
 }
 
-/* func_801F3714 */
 MATCH static void Area_MyriaStationDoorLift(void) {
     s16* slot;
 
@@ -192,7 +178,6 @@ MATCH static void Area_MyriaStationDoorLift(void) {
     }
 }
 
-/* func_801F37EC */
 MATCH static void Area_MyriaStationDoorReopen(void) {
     s16* slot;
 
@@ -213,7 +198,6 @@ MATCH static void Area_MyriaStationDoorReopen(void) {
     }
 }
 
-/* func_801F38AC */
 MATCH static void Area_MyriaStationDoorClose(void) {
     s16* slot;
     u8   x;
@@ -237,7 +221,6 @@ MATCH static void Area_MyriaStationDoorClose(void) {
 
 /* Draws one sweep frame: each cell row builds an FT4 quad from the four vertex cells around its
  * cell pair, projects the quad and stages the cell origin for the sprite pass. */
-/* func_801F3954 */
 MATCH static void Area_MyriaStationDoorDrawPart(s32 frame) {
     POLY_FT4* prim;
     u16*      slot;
@@ -270,12 +253,10 @@ MATCH static void Area_MyriaStationDoorDrawPart(s32 frame) {
     }
 }
 
-/* func_801F3B94 */
 MATCH static void Area_MyriaStationPanelRun(void) {
     SYS_DISPATCH_BYTE(D_801F4ED4 + 0x41C, SELF(Actor)->header.step);
 }
 
-/* func_801F3BD8 */
 MATCH static void Area_MyriaStationPanelPlace(void) {
     s32 index;
 
@@ -291,7 +272,6 @@ MATCH static void Area_MyriaStationPanelPlace(void) {
     Area_MyriaStationPanelDraw(1, 1);
 }
 
-/* func_801F3C9C */
 MATCH static void Area_MyriaStationPanelWaitNear(void) {
     s32 trigger;
 
@@ -316,7 +296,6 @@ MATCH static void Area_MyriaStationPanelWaitNear(void) {
     Area_MyriaStationPanelDraw(1, 1);
 }
 
-/* func_801F3DC0 */
 MATCH static void Area_MyriaStationPanelOpen(void) {
     Actor* work;
     u16    screen_y;
@@ -344,7 +323,6 @@ MATCH static void func_801F3E4C(void) {
     }
 }
 
-/* func_801F3F08 */
 MATCH static void Area_MyriaStationPanelClose(void) {
     Actor* work;
     s32    delta;
@@ -369,7 +347,6 @@ MATCH static void Area_MyriaStationPanelClose(void) {
 }
 
 /* Draws the three runs of the mode's board: a draw-mode packet and a projected quad per run. */
-/* func_801F3FBC */
 MATCH static void Area_MyriaStationPanelDraw(s32 mode, s32 value) {
     POLY_FT4* prim;
     s32       tpage;
@@ -404,7 +381,6 @@ MATCH static void Area_MyriaStationPanelDraw(s32 mode, s32 value) {
     } while (i < 3);
 }
 
-/* func_801F4254 */
 MATCH static void Area_MyriaStationGateRun(void) {
     SYS_DISPATCH_BYTE(D_801F4ED4 + 0x4B4, SELF(Actor)->header.step);
 }
@@ -428,7 +404,6 @@ call:
     Area_Update();
 }
 
-/* func_801F4374 */
 MATCH static void Area_MyriaStationGateWaitNear(void) {
     if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1) | COORD_HALF)) <= COORD_HALF) {
         if (abs(g_Game.members[0].pos.x.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x))) <= TO_COORD(1) ||
@@ -502,14 +477,12 @@ MATCH void Area_Update(void) {
     }
 }
 
-/* func_801F48B0 */
 MATCH static void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }
 
 #include "overlays/area/shared/UI_MessageShowPartySlot0.h"
 
-/* func_801F4988 */
 MATCH static void Area_MyriaStationShowPartyMessage(void) {
     u8 i;
     u8 j;
@@ -533,7 +506,6 @@ MATCH static void func_801F4A4C(void) {
     SELF(Actor)->direction = FACING_UP;
 }
 
-/* func_801F4A9C */
 MATCH static void Area_SkipIfGarr(void) {
     if (g_Game.current->chr.character_id == CHAR_ID_GARR) {
         g_ScriptState->cursor += 1;
@@ -568,7 +540,6 @@ MATCH static void func_801F4BB0(void) {
     }
 }
 
-/* func_801F4C84 */
 MATCH void Area_AfterSamplesEvent(void) {
     switch (g_SceneEventState.step) {
         case 0:
@@ -610,7 +581,6 @@ MATCH void Area_AfterSamplesEvent(void) {
     }
 }
 
-/* func_801F4DF8 */
 MATCH s32 Area_MyriaStationArriveHook(s32 entry_x, s32 entry_y) {
     if ((g_GameCellType == 1 && entry_y == TO_COORD(70) && FIX_INT(entry_x) >= 17 && FIX_INT(entry_x) <= 19) ||
         (g_GameCellType == 2 && entry_y == TO_COORD(96) && FIX_INT(entry_x) >= 48 && FIX_INT(entry_x) <= 50)) {
@@ -620,7 +590,6 @@ MATCH s32 Area_MyriaStationArriveHook(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-/* func_801F4E90 */
 MATCH static void Area_MyriaStationInit(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 88) != 0) {
         g_SceneEventState.mode = 0x26;

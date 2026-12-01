@@ -6,7 +6,6 @@ static void BMagic_IceblastDrawSpires(void);
 static void BMagic_IceblastDrawSpiresInner(void);
 static void BMagic_IceblastIceShardDraw(void);
 
-/* func_801EEC18 */
 MATCH static void BMagic_IceblastTask(void) {
     Callback handlers[5];
 
@@ -16,7 +15,6 @@ MATCH static void BMagic_IceblastTask(void) {
     PopMatrix();
 }
 
-/* func_801EEC9C */
 MATCH static void BMagic_IceblastStart(void) {
     PartyMember* actor;
     s8*          jitter;
@@ -55,7 +53,6 @@ MATCH static void BMagic_IceblastStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* func_801EEE60 */
 MATCH static void BMagic_IceblastChill(void) {
     u32          slot;
     PartyMember* battler;
@@ -80,7 +77,6 @@ MATCH static void BMagic_IceblastChill(void) {
     }
 }
 
-/* func_801EEF64 */
 MATCH static void BMagic_IceblastRise(void) {
     u8 counter;
 
@@ -97,7 +93,6 @@ MATCH static void BMagic_IceblastRise(void) {
     }
 }
 
-/* func_801EEFFC */
 MATCH static void BMagic_IceblastSink(void) {
     u8 timer;
 
@@ -111,7 +106,6 @@ MATCH static void BMagic_IceblastSink(void) {
     }
 }
 
-/* func_801EF070 */
 MATCH static void BMagic_IceblastEnd(void) {
     u8           timer;
     u32          slot;
@@ -129,7 +123,6 @@ MATCH static void BMagic_IceblastEnd(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* Draws a six-row ring of semi-transparent gouraud line quads around the effect, eight steps per turn. */
-/* func_801EF1FC */
 MATCH static void BMagic_IceblastDrawSpires(void) {
     LINE_G4* prim;
     long     depth;
@@ -208,7 +201,6 @@ MATCH static void BMagic_IceblastDrawSpires(void) {
 }
 
 /* Draws the same six-row ring as BMagic_IceblastDrawSpires with semi-transparent gouraud quads. */
-/* func_801EF804 */
 MATCH static void BMagic_IceblastDrawSpiresInner(void) {
     POLY_G4* prim;
     long     depth;
@@ -291,7 +283,6 @@ MATCH static void BMagic_IceblastDrawSpiresInner(void) {
     }
 }
 
-/* func_801EFDDC */
 MATCH static void BMagic_IceblastDrawDisc(void) {
     POLY_G3* prim;
     long     depth;
@@ -341,7 +332,6 @@ MATCH static void func_801F0070(void) {
     }
 }
 
-/* func_801F00D8 */
 MATCH static void BMagic_IceblastIceShardRun(void) {
     u8 count;
 
@@ -354,7 +344,6 @@ MATCH static void BMagic_IceblastIceShardRun(void) {
 }
 
 /* Draws 32 semi-transparent flat triangles on a ring around the effect, one per 1/32 turn. */
-/* func_801F012C */
 MATCH static void BMagic_IceblastIceShardDraw(void) {
     POLY_F3* prim;
     SVECTOR  center;

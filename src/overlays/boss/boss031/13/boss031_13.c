@@ -6,18 +6,14 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
-/* func_800C1804 */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
-/* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
     Boss_StartEnemyScript(D_800C1AB8, Boss_EnemyScriptMode, D_800C1AC4);
 }
 
-/* func_800C18A0 */
 #include "overlays/boss/shared/Boss_RunStep.h"
 
-/* func_800C18E4 */
 MATCH static void Boss_StartDeath(void) {
     EnemyBattler* work;
 
@@ -33,18 +29,14 @@ MATCH static void Boss_StartDeath(void) {
     SELF(Actor)->work[0]     = 0;
 }
 
-/* func_800C1978 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
-/* func_800C19B0 */
 MATCH static void Boss_DoNothing(void) {
 }
 
-/* func_800C19B8 */
 MATCH static void Boss_DoNothing_800C19B8(void) {
 }
 
-/* func_800C19C0 */
 MATCH static void Boss_DoNothing_800C19C0(void) {
 }
 

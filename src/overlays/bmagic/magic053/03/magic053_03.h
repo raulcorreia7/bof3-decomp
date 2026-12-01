@@ -14,15 +14,11 @@ extern Callback     D_801F056C[];
 extern BattleEffect D_801F0578[];
 #define BMAGIC_EFFECT_SLOTS D_801F0578
 #define BMAGIC_EFFECT_COUNT 32
-/* func_801EFD50 */
 void BMagic_DispatchEffectModeAt6(void);
-/* func_801F01C0 */
 void BMagic_LavaburstRecordDraw(void);
 
-/* D_801EEC04 */
 extern StepHandlers3 g_BMagicLavaburstStepHandlers;
 
-/* D_801F0554 */
 extern Callback g_BMagicLavaburstChildHandlers[];
 
 void BMagic_LavaburstStart(void);

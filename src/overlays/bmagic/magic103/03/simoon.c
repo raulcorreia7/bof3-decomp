@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-/* func_801EEC70 */
 MATCH static void BMagic_SimoonInit(void) {
     u32  slot;
     u32  i;
@@ -44,20 +43,16 @@ MATCH static void BMagic_SimoonInit(void) {
 
 #include "shared/Effect_StartPlaying.h"
 
-/* func_801EEEC8 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_SimoonDrawDome(void);
 static void BMagic_SimoonDrawGlow(void);
 static void BMagic_SimoonDrawShadow(void);
 
-/* func_801EEF0C */
 MATCH static void BMagic_SimoonDomeUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicSimoonDomeStepHandlers, BMagic_SimoonDrawDome);
 }
 
-/* func_801EEF94 */
 MATCH void BMagic_SimoonDomePlace(void) {
     PartyMember* src;
 
@@ -70,7 +65,6 @@ MATCH void BMagic_SimoonDomePlace(void) {
     SELF(PartyMember)->header.step      = SELF(PartyMember)->header.step + 1;
 }
 
-/* func_801EEFF4 */
 MATCH void BMagic_SimoonDomeGrow(void) {
     u8 counter;
 
@@ -85,7 +79,6 @@ MATCH void BMagic_SimoonDomeGrow(void) {
     }
 }
 
-/* func_801EF094 */
 MATCH void BMagic_SimoonDomeEnd(void) {
     u8 count;
 
@@ -102,7 +95,6 @@ MATCH void BMagic_SimoonDomeEnd(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* Draws an eight-band textured dome: band 24 down to 17 is a ring of 32 semi-transparent GT4 quads between the radii and heights that rcos and rsin of the band give for the scratch radius word 0, each quad placed in its area cell. */
-/* func_801EF1D8 */
 MATCH static void BMagic_SimoonDrawDome(void) {
     POLY_GT4* prim;
     long      depth;
@@ -171,7 +163,6 @@ MATCH static void BMagic_SimoonDrawDome(void) {
     }
 }
 
-/* func_801EF7CC */
 /* Retail writes both radii to params[0], so the inner edge uses whatever params[1] holds. */
 MATCH static void BMagic_SimoonDrawRing(void) {
     POLY_G4* prim;
@@ -211,7 +202,6 @@ MATCH static void BMagic_SimoonDrawRing(void) {
     }
 }
 
-/* func_801EFB10 */
 MATCH static void BMagic_SimoonGlowUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicSimoonGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -219,7 +209,6 @@ MATCH static void BMagic_SimoonGlowUpdate(void) {
     }
 }
 
-/* func_801EFB88 */
 MATCH void BMagic_SimoonGlowPlace(void) {
     PartyMember* work;
     u8           timer;
@@ -237,7 +226,6 @@ MATCH void BMagic_SimoonGlowPlace(void) {
     }
 }
 
-/* func_801EFC70 */
 MATCH void BMagic_SimoonGlowGrow(void) {
     u8 count;
 
@@ -250,7 +238,6 @@ MATCH void BMagic_SimoonGlowGrow(void) {
     }
 }
 
-/* func_801EFCF4 */
 MATCH void BMagic_SimoonGlowRise(void) {
     PartyMember* work;
     u8           counter;
@@ -267,7 +254,6 @@ MATCH void BMagic_SimoonGlowRise(void) {
     }
 }
 
-/* func_801EFD74 */
 MATCH void BMagic_SimoonGlowEnd(void) {
     u8 counter;
 
@@ -285,7 +271,6 @@ MATCH void BMagic_SimoonGlowEnd(void) {
 }
 
 /* Draw the magic103 tinted glow quad, turning with the effect timer (byte 0x09) around the effect screen point. */
-/* func_801EFE20 */
 MATCH static void BMagic_SimoonDrawGlow(void) {
     POLY_GT4* prim;
     s32       tpage;
@@ -321,12 +306,10 @@ MATCH static void BMagic_SimoonDrawGlow(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(POLY_GT4));
 }
 
-/* func_801F02BC */
 MATCH static void BMagic_SimoonShadowUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicSimoonShadowStepHandlers, BMagic_SimoonDrawShadow);
 }
 
-/* func_801F0344 */
 MATCH void BMagic_SimoonShadowPlace(void) {
     PartyMember* src;
 
@@ -339,7 +322,6 @@ MATCH void BMagic_SimoonShadowPlace(void) {
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
 }
 
-/* func_801F03A4 */
 MATCH void BMagic_SimoonShadowGrow(void) {
     PartyMember* work;
 
@@ -357,7 +339,6 @@ MATCH void BMagic_SimoonShadowGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownTimerCapped.h"
 
-/* func_801F04E0 */
 MATCH static void BMagic_SimoonDrawShadow(void) {
     POLY_G3* prim;
     long     depth;

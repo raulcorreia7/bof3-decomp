@@ -6,7 +6,6 @@
 
 #include "overlays/area/worlds/world01.h"
 
-/* D_80142F94 */
 extern u32* g_AreaCellPacketTails[][2];
 
 extern u8 D_801F3330[];

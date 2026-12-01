@@ -38,7 +38,6 @@ INCLUDE_ASM(Battle_CanTarget);
 #endif
 
 /* Queues a 0x48 effect for the current task with the given mode, or mode 8 when the target check fails. */
-/* func_800AEEC8 */
 MATCH static void Battle_QueueModeEffect(s32 effect_mode, u8 target_slot) {
     u8 mode;
     u8 selector;
@@ -76,7 +75,6 @@ asm(".globl Actor_SelectScript_keep_a1\n.set Actor_SelectScript_keep_a1, Script_
  * through Script_Select or, for type 3 and above, forwards the type and payload through Battle_RequestScriptAsEnemyActor; restores
  * the pointer. NOTE: the type byte is read through a plain (non-volatile) MEM view; a volatile u8 load into the widened
  * local emits a redundant `andi 0xFF` that the original bytes do not have. */
-/* func_800AEF98 */
 MATCH void Battle_SelectActiveBattlerScript(s32 step, s32 payload) {
     u8*   work;
     void* saved;
@@ -126,7 +124,6 @@ MATCH static void Battle_DrawScreenGradient(void) {
 }
 
 /* Depth-sorts and links `count` primitives of `size` bytes into the battle cell at `(pos_x, pos_y)` with layer bias `seed`, or rolls back `g_GfxPrimCursor` when out of cell or arena bounds. */
-/* func_800AF0F8 */
 MATCH void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed) {
     u8*    cursor;
     u8*    next;
@@ -195,7 +192,6 @@ MATCH void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 c
     }
 }
 
-/* func_800AF2B4 */
 MATCH void Battle_MoveRangeToward(BattleRange* target, s32 step) {
     BattleRange* work;
     BattleRange* store;
@@ -215,7 +211,6 @@ MATCH void Battle_MoveRangeToward(BattleRange* target, s32 step) {
     store->unk3E += (out[2] * amount) >> 11;
 }
 
-/* func_800AF3A0 */
 MATCH void Battle_StepRangeToward(VECTOR pos, s16 step) {
     BattleRange* work;
     BattleRange* store;
@@ -237,7 +232,6 @@ MATCH void Battle_StepRangeToward(VECTOR pos, s16 step) {
     store->unk3E += ((normal.vz * step) >> 11);
 }
 
-/* func_800AF4A0 */
 MATCH static s32 Battle_StepRangeTowardOffset(BattleRange* target, s32 step, s32 angle_offset) {
     BattleRange* work;
     s32          angle;
@@ -263,7 +257,6 @@ MATCH static s32 Battle_RangeStepToward(s32 target_x, s32 target_y, s32 step, s3
     return angle;
 }
 
-/* func_800AF5FC */
 MATCH s32 Battle_IsInRangeDepth(BattleRange* target, u32 extent) {
     BattleRange* work;
     u32          half_value;
@@ -282,7 +275,6 @@ MATCH s32 Battle_IsInRangeDepth(BattleRange* target, u32 extent) {
     return 0;
 }
 
-/* func_800AF66C */
 MATCH static u32 Battle_IsInRange(BattleRange* range, u32 extent) {
     u32          half_value;
     BattleRange* work;
@@ -298,7 +290,6 @@ MATCH static u32 Battle_IsInRange(BattleRange* range, u32 extent) {
     return 0;
 }
 
-/* func_800AF6B8 */
 MATCH static u32 Battle_IsPointInRangeDepth(u32 axis_34_bound, u32 axis_38_bound, s32 packed_span, u32 extent) {
     BattleRange* work;
     u32          half_value;
@@ -333,7 +324,6 @@ MATCH u32 func_800AF720(u32 start, u32 end, u32 value) {
     return 0;
 }
 
-/* func_800AF764 */
 MATCH void Battle_ProjectRange(void) {
     s16          vec[3];
     long         flags[2];
@@ -353,7 +343,6 @@ MATCH void Battle_ProjectRange(void) {
     store->unk_30 = prim->y0;
 }
 
-/* func_800AF814 */
 MATCH void Battle_FadePoisonedBattler(u32 battler_index) {
     u8  index;
     u32 record_offset;
@@ -377,7 +366,6 @@ MATCH void Battle_FadePoisonedBattler(u32 battler_index) {
     }
 }
 
-/* func_800AF8F0 */
 MATCH void Battle_SetCellPaletteStp(PaletteOwner* record) {
     u8  index;
     u32 quotient;
@@ -406,7 +394,6 @@ MATCH void Battle_SetCellPaletteStp(PaletteOwner* record) {
     g_GfxPalettePending = 1;
 }
 
-/* func_800AF9D4 */
 MATCH static void Battle_ClearCellPaletteStp(PaletteOwner* record) {
     u8  index;
     u32 quotient;
@@ -435,7 +422,6 @@ MATCH static void Battle_ClearCellPaletteStp(PaletteOwner* record) {
     g_GfxPalettePending = 1;
 }
 
-/* func_800AFAB8 */
 MATCH void Battle_ClearCellPaletteEntry(u8* record) {
     u8 slot;
     /* FAKE: retail keeps the frame index in v1. */
@@ -468,7 +454,6 @@ MATCH void Battle_ClearCellPaletteEntry(u8* record) {
     g_GfxPalettePending                = 1;
 }
 
-/* func_800AFB48 */
 MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
     u8  index;
     u32 quotient;
@@ -498,7 +483,6 @@ MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
     return (s_BattleCellRowDivisor[record->palette_type] * 2) & 0xFE;
 }
 
-/* func_800AFC54 */
 MATCH static void Battle_CopyPalette(void) {
     u32        i;
     u16*       dest;
@@ -518,7 +502,6 @@ MATCH static void Battle_CopyPalette(void) {
  * take their 0x140-byte record and queue the two effect bytes; enemy battlers queue the base halfword, or hand the
  * record's byte (doubled, tagged 0x600) to the selection-voice step.
  */
-/* func_800AFC98 */
 MATCH void Battle_PlayActiveBattlerSE(s32 effect_0, s32 effect_1) {
     u32 type;
 
@@ -548,7 +531,6 @@ MATCH void Battle_PlayActiveBattlerSE(s32 effect_0, s32 effect_1) {
 /* Averages the x, y and vertical span of the living battlers (the enemies in
  * the enemy-side mask, otherwise the three party slots) into the camera work
  * record. */
-/* func_800AFD9C */
 MATCH void Battle_CenterCamera(void) {
     s32          i;
     s32          count;
@@ -590,16 +572,12 @@ MATCH void Battle_CenterCamera(void) {
     }
 }
 
-/* func_800AFF98 */
 MATCH static u8 Battle_SelectStepRule(void) {
     BATTLE_BATTLER_STEP_RULE(D_800B6C4C, D_800B6C40, MEM_PTR(u8, 0x800E40CEu));
 }
 
-/* D_800B6C28 */
 u8 s_BattleCellRowCount[8]   = {0x01, 0x10, 0x02, 0x04, 0x08, 0x00, 0x00, 0x00};
-/* D_800B6C30 */
 u8 s_BattleCellRowDivisor[8] = {0x10, 0x01, 0x08, 0x04, 0x02, 0x00, 0x00, 0x00};
-/* D_800B6C38 */
 u8 s_BattleCellRowScale[8]   = {0x10, 0x00, 0x20, 0x40, 0x80, 0x00, 0x00, 0x00};
 u8 D_800B6C40[12]            = {0x0D, 0x26, 0x19, 0x0A, 0x0A, 0x04, 0x23, 0x12, 0x0B, 0x0A, 0x20, 0x00};
 u8 D_800B6C4C[28]            = {0x21, 0x16, 0x10, 0x2A, 0x12, 0x16, 0x21, 0x12, 0x12, 0x21, 0x00, 0x08, 0x10, 0x2A, 0x11, 0x0D, 0x0D, 0x11, 0x11, 0x00, 0x00, 0x0F, 0x0F, 0x0C, 0x0C, 0x00, 0x00, 0x00};

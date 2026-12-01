@@ -4,7 +4,6 @@
 #include "types.h"
 #include "area/map.h"
 
-/* func_8019A194 */
 u8 WorldMap_FindRegion(void);
 
 #endif
@@ -13,11 +12,8 @@ u8 WorldMap_FindRegion(void);
 #if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_WORLDMAP_H_LOCAL)
 #define OVERLAY_WORLDMAP_H_LOCAL
 
-/* func_8019A1D4 */
 WorldMapPoint* WorldMap_GetPoints(void);
-/* func_801A839C */
 void           WorldMap_RunLocationGuide(void);
-/* func_801A852C */
 void           WorldMap_RunFairyEntry(void);
 
 #endif

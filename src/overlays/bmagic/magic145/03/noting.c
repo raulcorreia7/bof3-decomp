@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-/* func_801EEC70 */
 MATCH static void BMagic_NotingStart(void) {
     u8           i;
     u8           slot;
@@ -39,11 +38,8 @@ MATCH static void BMagic_NotingStart(void) {
 
 #include "shared/Effect_PlayOnce.h"
 
-/* func_801EEE2C */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEE70 */
 MATCH void BMagic_NotingQuadRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicNotingQuadStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -51,7 +47,6 @@ MATCH void BMagic_NotingQuadRun(void) {
     }
 }
 
-/* func_801EEEE8 */
 MATCH static void BMagic_NotingQuadPlace(void) {
     PartyMember* actor;
     PartyMember* member;
@@ -78,7 +73,6 @@ MATCH static void BMagic_NotingQuadPlace(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.h"
 
-/* func_801EF0A0 */
 MATCH static void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }

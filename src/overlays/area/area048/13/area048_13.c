@@ -7,10 +7,8 @@ static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s
 static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant);
 static void Area_LightColumnDrawGlow(s32 mode);
 
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
-/* func_801F2C48 */
 MATCH static void Area_BeamBarrierStart(void) {
     Actor* work;
     u8     step;
@@ -27,7 +25,6 @@ MATCH static void Area_BeamBarrierStart(void) {
     work->pos.z.fixed = TO_COORD(256);
 }
 
-/* func_801F2CA4 */
 MATCH static void Area_BeamBarrierOneBeam(void) {
     s32 beam_z;
 
@@ -46,7 +43,6 @@ MATCH static void Area_BeamBarrierOneBeam(void) {
     }
 }
 
-/* func_801F2D64 */
 MATCH static void Area_BeamBarrierTwoBeams(void) {
     s32 top;
 
@@ -77,13 +73,11 @@ MATCH static void Area_BeamBarrierTwoBeams(void) {
     }
 }
 
-/* func_801F2EA0 */
 MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
 /* Probe ten cells at the row's height and turn the member standing in one toward the probe. */
-/* func_801F2EC0 */
 MATCH static void Area_BeamBarrierHurtParty(void) {
     u8 i;
     u8 index;
@@ -112,7 +106,6 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
     }
 }
 
-/* func_801F302C */
 MATCH static void Area_BeamBarrierDrawBeam(s32* first, s32* second, Actor* task) {
     LINE_F2* line;
     u16      size[2];
@@ -147,7 +140,6 @@ MATCH static void Area_BeamBarrierDrawBeam(s32* first, s32* second, Actor* task)
     Area_BeamBarrierDrawSides(line->x0, line->y0, radius1, angle1, line->x1, line->y1, radius2, angle2);
 }
 
-/* func_801F3274 */
 MATCH void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle) {
     POLY_G3* prim;
     u8       i;
@@ -156,7 +148,6 @@ MATCH void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle) {
 }
 
 /* Draws the two-quad ring segment between two circles in the task colour row. */
-/* func_801F3434 */
 MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* prim;
 
@@ -179,12 +170,10 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));
 }
 
-/* func_801F37B0 */
 MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F4D80, SELF(Actor)->header.step);
 }
 
-/* func_801F37F4 */
 MATCH static void Area_DoorPairShut(void) {
     Area_DoorPairDrawLeaf(0, 0x858000, 0);
     Area_DoorPairDrawLeaf(0x800, 0x878000, 1);
@@ -194,7 +183,6 @@ MATCH static void Area_DoorPairShut(void) {
     }
 }
 
-/* func_801F3874 */
 MATCH static void Area_DoorPairSwing(void) {
     u8 timer;
 
@@ -209,7 +197,6 @@ MATCH static void Area_DoorPairSwing(void) {
     }
 }
 
-/* func_801F3944 */
 MATCH static s32 Area_DoorPairHold(void) {
     Area_DoorPairDrawLeaf(0x400, 0x858000, 0x10);
     Area_DoorPairDrawLeaf(0xC00, 0x878000, 0x11);
@@ -220,7 +207,6 @@ MATCH static s32 Area_DoorPairHold(void) {
     }
 }
 
-/* func_801F39E0 */
 MATCH static void Area_DoorPairSlide(void) {
     Area_DoorPairDrawLeaf(0x400, 0x858000 - (SELF(Actor)->timer << 12), 0x10);
     Area_DoorPairDrawLeaf(0xC00, (SELF(Actor)->timer << 12) + 0x878000, 0x11);
@@ -231,14 +217,12 @@ MATCH static void Area_DoorPairSlide(void) {
     }
 }
 
-/* func_801F3AA4 */
 MATCH static void Area_DoorPairOpen(void) {
     Area_DoorPairDrawLeaf(0x400, 0x848000, 0x10);
     Area_DoorPairDrawLeaf(0xC00, 0x888000, 0x11);
 }
 
 /* Draws the eight corner quads of the table turned by angle at pos; bit 0 of variant picks each quad's tile. */
-/* func_801F3AE4 */
 MATCH static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
     SVECTOR   trans;
     SVECTOR   rot;
@@ -281,12 +265,10 @@ MATCH static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
     PopMatrix();
 }
 
-/* func_801F3D60 */
 MATCH static void Area_RunStep_801F3D60(void) {
     SYS_DISPATCH_BYTE(D_801F4E54, SELF(Actor)->header.step);
 }
 
-/* func_801F3DA4 */
 MATCH static void Area_LightColumnStart(void) {
     SELF(Actor)->timer = 0;
     if (COORD_INT(SELF(Actor)->pos.x) == 0 && SYS_TestFlag(g_SceneEventFlags, 13) != 0) {
@@ -298,7 +280,6 @@ MATCH static void Area_LightColumnStart(void) {
     }
 }
 
-/* func_801F3E38 */
 MATCH static void Area_LightColumnWaitLit(void) {
     if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SceneEventFlags, 13) != 0)) || ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B != 0))) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0D));
@@ -307,7 +288,6 @@ MATCH static void Area_LightColumnWaitLit(void) {
     }
 }
 
-/* func_801F3EE4 */
 MATCH static void Area_LightColumnLightUp(void) {
     Area_LightColumnCopyFrame(COORD_INT(SELF(Actor)->pos.x), D_801F4E6C[SELF(Actor)->timer >> 1]);
     SELF(Actor)->timer++;
@@ -318,7 +298,6 @@ MATCH static void Area_LightColumnLightUp(void) {
     Area_LightColumnDrawGlow(COORD_INT(SELF(Actor)->pos.x));
 }
 
-/* func_801F3F98 */
 MATCH static void Area_LightColumnLit(void) {
     if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SceneEventFlags, 13) == 0)) || ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B == 0))) {
         SELF(Actor)->timer = 0;
@@ -334,7 +313,6 @@ MATCH static void Area_LightColumnLit(void) {
     Area_LightColumnDrawGlow(COORD_INT(SELF(Actor)->pos.x));
 }
 
-/* func_801F40B4 */
 MATCH static void Area_LightColumnDimOut(void) {
     Area_LightColumnCopyFrame(COORD_INT(SELF(Actor)->pos.x), D_801F4E70[(u8)(SELF(Actor)->timer / 3)]);
     SELF(Actor)->timer++;
@@ -343,7 +321,6 @@ MATCH static void Area_LightColumnDimOut(void) {
     }
 }
 
-/* func_801F4148 */
 MATCH static void Area_LightColumnFlicker(void) {
     Area_LightColumnCopyFrame(COORD_INT(SELF(Actor)->pos.x), D_801F4E74[SELF(Actor)->timer >> 1]);
     SELF(Actor)->timer++;
@@ -354,7 +331,6 @@ MATCH static void Area_LightColumnFlicker(void) {
     Area_LightColumnDrawGlow(COORD_INT(SELF(Actor)->pos.x));
 }
 
-/* func_801F41F0 */
 MATCH void Area_LightColumnCopyFrame(s32 page, s32 column) {
     RECT rect;
     s32  base;
@@ -370,7 +346,6 @@ MATCH void Area_LightColumnCopyFrame(s32 page, s32 column) {
 
 /* Draws the ground patch at one cell as four Gouraud triangles: the projected centre is the shared
  * vertex and the rim is a diamond whose extent follows the mode's radius byte and the camera angle. */
-/* func_801F4258 */
 MATCH static void Area_LightColumnDrawGlow(s32 mode) {
     POLY_G3* prim;
     s16*     screen;
@@ -462,7 +437,6 @@ MATCH static void func_801F4790(void) {
     }
 }
 
-/* func_801F4804 */
 MATCH static void Area_ToggleLightFlag(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 1) {
@@ -470,7 +444,6 @@ MATCH static void Area_ToggleLightFlag(void) {
     }
 }
 
-/* func_801F4864 */
 MATCH static void Area_LightCountBump(void) {
     u8* counter;
 
@@ -484,17 +457,14 @@ MATCH static void Area_LightCountBump(void) {
     }
 }
 
-/* func_801F48DC */
 MATCH static void Area_StartMoveDown(void) {
     Area_StartScriptedMove(FACING_DOWN);
 }
 
-/* func_801F49C8 */
 MATCH static void Area_StartMoveUp(void) {
     Area_StartScriptedMove(FACING_UP);
 }
 
-/* func_801F4AB4 */
 MATCH static void Area_PoseByLightCount(void) {
     switch (D_8014686B) {
         case 8:
@@ -513,7 +483,6 @@ MATCH static void Area_PoseByLightCount(void) {
     g_CurrentActor->unk_7E = 0xFFFE;
 }
 
-/* func_801F4B40 */
 MATCH static void Area_LightCountReset(void) {
     u8* flags;
     u8  current;
@@ -559,7 +528,6 @@ MATCH void func_801F4B60(void) {
     g_SceneEventState.selection = 0;
 }
 
-/* func_801F4C28 */
 MATCH static s32 Area_TestArriveTrigger(s32 x, s32 y) {
     if (FIX_INT(x) == 0x17 && (u32)(FIX_INT(y) - 0xD) < 2) {
         g_SceneEventState.mode      = 3;
@@ -585,7 +553,6 @@ MATCH static s32 Area_TestArriveTrigger(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801F4D2C */
 MATCH static void Area_PlayCellTypeSound(void) {
     if (g_GameCellType == 5) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));

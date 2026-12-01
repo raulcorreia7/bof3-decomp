@@ -120,7 +120,6 @@ typedef Step2 BattleScrollDelta;
 ASSERT_SIZE(BattleScrollDelta, 0x02);
 
 extern BattleScrollDelta g_BattleScrollDeltas[4];
-/* D_800B6510 */
 extern u8                g_BattleActionSelection[232];
 /* D_800B6AB0: the selection indices of an item action, by its category and then its id. */
 extern u8*               g_BattleItemSelectionRows[4];
@@ -185,14 +184,12 @@ extern volatile u8                  g_BattleUIState;
 extern u8                           g_BattleActionType_nv;
 extern u8                           D_801463B8[];
 extern volatile BattleSelectionType D_801CA71C[];
-/* D_801EB0B0 */
 extern s8                           g_BattlePanelOffsets[];
 extern BattleTurn*                  g_BattleActorTurn;
 extern BattleEventSlot              g_BattleEventSlots[8];
 /* A byte view of g_BattleEventSlots: Battle_SetSlotEvent reaches every field by byte offset. */
 extern u8                           g_BattleEventSlotBytes[];
 extern u8                           D_801EB5A8;
-/* D_801EBF08 */
 extern u8*                          g_BattleMessageSlot;
 extern u8                           D_801EC328;
 /* Queued-slot records at g_BattleEffects (stride 0x78). */
@@ -200,14 +197,10 @@ extern u8                           D_801EC328;
 
 extern PanelOwner D_801ED9B0[];
 /* Prototypes the images of this group share. */
-/* func_80096A74 */
 void              Battle_RunAttackCommand(void);
-/* func_80096F00 */
 void              Battle_RunAbilityCommand(void);
 void              Battle_RunExamineCommand(void);
-/* func_8009834C */
 void              Battle_RunItemCommand(void);
-/* func_8009B274 */
 void              Battle_RunEscapeCommand(void);
 void              Battle_TriggerEnemyEvents(void);
 void              func_800A4688(void);

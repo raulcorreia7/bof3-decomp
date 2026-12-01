@@ -466,7 +466,6 @@ MATCH void SYS_ThreadResume(s32 thread_index) {
 }
 
 /* Clears the eight halfwords ending at offset 0x6E and the 16-byte run at offset 0x70 of the g_SysCurrentThread work area. */
-/* func_8014BA04 */
 MATCH void SYS_ClearCurrentThread(void) {
     s32 i;
 

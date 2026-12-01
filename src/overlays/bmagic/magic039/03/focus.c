@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-/* func_801EEC94 */
 MATCH static void BMagic_FocusStart(void) {
     u8   i;
     u8   slot;
@@ -49,7 +48,6 @@ MATCH static void BMagic_FocusStart(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEF3C */
 MATCH static s32 BMagic_FocusPickVariant(void) {
     switch (g_Battle.action_id) {
         case ABILITY_FOCUS:
@@ -60,13 +58,10 @@ MATCH static s32 BMagic_FocusPickVariant(void) {
     }
 }
 
-/* func_801EEF64 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_FocusMoteDraw(void);
 
-/* func_801EEFA8 */
 MATCH void BMagic_FocusAuraRun(void) {
     StepHandlers6 handlers;
 
@@ -92,7 +87,6 @@ MATCH void func_801EF070(void) {
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
 }
 
-/* func_801EF0D4 */
 MATCH void BMagic_FocusAuraGrow(void) {
     u8 timer;
 
@@ -104,7 +98,6 @@ MATCH void BMagic_FocusAuraGrow(void) {
     }
 }
 
-/* func_801EF134 */
 MATCH void BMagic_FocusAuraSwell(void) {
     u8            timer_next;
     PartyMember** selected;
@@ -120,7 +113,6 @@ MATCH void BMagic_FocusAuraSwell(void) {
     }
 }
 
-/* func_801EF1F4 */
 MATCH void BMagic_FocusAuraBrighten(void) {
     SELF(PartyMember)->arg.count += 1;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r += 2;
@@ -142,7 +134,6 @@ MATCH void func_801EF320(void) {
     }
 }
 
-/* func_801EF44C */
 MATCH void BMagic_FocusAuraEnd(void) {
     u8 timer_next;
 
@@ -157,7 +148,6 @@ MATCH void BMagic_FocusAuraEnd(void) {
     }
 }
 
-/* func_801EF4E4 */
 MATCH void BMagic_FocusMoteRun(void) {
     StepHandlers3 handlers;
 
@@ -169,7 +159,6 @@ MATCH void BMagic_FocusMoteRun(void) {
     }
 }
 
-/* func_801EF584 */
 MATCH void BMagic_FocusMoteStart(void) {
     PartyMember* work;
     s16*         angle_cell;
@@ -191,7 +180,6 @@ MATCH void BMagic_FocusMoteStart(void) {
     }
 }
 
-/* func_801EF690 */
 MATCH void BMagic_FocusMoteGrow(void) {
     u8 timer;
 
@@ -203,7 +191,6 @@ MATCH void Effect_CountDownTimer(void) {
 }
 
 /* Draw the effect as a shaded box above its screen point, white at the top edge and tinted at the bottom by the colour row the effect picks. */
-/* func_801EF758 */
 MATCH static void BMagic_FocusMoteDraw(void) {
     POLY_G4* prim;
     s32      tpage;
@@ -234,7 +221,6 @@ MATCH static void BMagic_FocusMoteDraw(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* Draw the magic039 flame as 64 shaded quads round the effect. */
-/* func_801EFAA4 */
 MATCH static void BMagic_FocusAuraDrawRing(void) {
     POLY_G4* prim;
     long     depth;
@@ -297,7 +283,6 @@ MATCH static void BMagic_FocusAuraDrawRing(void) {
 }
 
 /* Draw the magic039 disc as a fan of sixteen shaded triangles. */
-/* func_801F0054 */
 MATCH static void BMagic_FocusAuraDrawDisc(void) {
     POLY_G3* prim;
     long     depth;

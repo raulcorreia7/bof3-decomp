@@ -1,7 +1,6 @@
 /* scena06: beyd battles. */
 #include "scena06_00.h"
 
-/* func_801F9DF4 */
 MATCH void Scene_BeydBattlesPart1Run(void) {
     PartyMember member;
     u8          i;
@@ -193,7 +192,6 @@ MATCH void Scene_BeydBattlesPart1Run(void) {
     }
 }
 
-/* func_801FA3D0 */
 MATCH void Scene_BeydBattlesPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -305,7 +303,6 @@ MATCH void Scene_BeydBattlesPart2Run(void) {
     }
 }
 
-/* func_801FA760 */
 MATCH void Scene_BeydBattlesPart3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:

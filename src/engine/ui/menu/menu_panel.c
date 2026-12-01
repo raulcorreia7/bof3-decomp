@@ -51,7 +51,6 @@ MATCH u8 UI_PanelOpenTask(u8 panel_index, u8 panel) {
 }
 
 /* Clears the two leading bytes and the state byte of the menu panel task. */
-/* func_80158E20 */
 MATCH void UI_PanelClear(void) {
     g_UIPanelCurrent->active = 0;
     g_UIPanelCurrent->mode   = 0;
@@ -90,7 +89,6 @@ MATCH void UI_PanelResetTasks(void) {
 }
 
 /* Dispatches through a stack copy of the three-entry g_UIMessagePanelModeHandlers table, using the menu panel task's byte at +2. */
-/* func_80158F80 */
 MATCH void UI_MessageUpdatePanel(void) {
     struct ModeHandlers3 table;
 
@@ -99,7 +97,6 @@ MATCH void UI_MessageUpdatePanel(void) {
 }
 
 /* Dispatches through a stack copy of the five-entry table using the menu panel task's state byte at +3. */
-/* func_80158FE0 */
 MATCH void UI_MessageUpdateWindow(void) {
     struct StepHandlers5 table;
 
@@ -108,7 +105,6 @@ MATCH void UI_MessageUpdateWindow(void) {
 }
 
 /* Latches the pending flags into the panel flag byte, arms the two half-centres and 12.4 slide targets from the flag-keyed centre tables, clears both remaining distances, steps the panel state and derives each per-frame step as a fifth of its centre. */
-/* func_80159050 */
 MATCH void UI_MessageOpenPanel(void) {
     volatile u8* flags;
     /* FAKE: the merged panel pointer must survive the if/else in v1; the allocator otherwise moves the branch stores off v1 (measured: a0, three sites). */
@@ -151,7 +147,6 @@ MATCH void UI_MessageOpenPanel(void) {
 }
 
 /* Advances the panel's two scroll axes toward the pending values. */
-/* func_8015920C */
 MATCH void UI_MessageGrowPanel(void) {
     MenuPanelTask* panel;
     u16            next_x;
@@ -223,7 +218,6 @@ MATCH void UI_MessageGrowPanel(void) {
     }
 }
 
-/* func_80159510 */
 MATCH void UI_MessageDrawPanel(void) {
     MenuPanelTask* task;
     task = g_UIPanelCurrent;
@@ -234,7 +228,6 @@ MATCH void UI_MessageDrawPanel(void) {
 }
 
 /* Completing both axes steps the panel state, otherwise the box is redrawn through UI_WindowDrawBoxOutline. */
-/* func_80159580 */
 MATCH void UI_MessageShrinkPanel(void) {
     MenuPanelTask* task;
     s32            count;
@@ -305,7 +298,6 @@ MATCH void UI_PanelClose(void) {
 }
 
 /* Dispatches through a stack copy of the five-entry table using the menu panel task's state byte at +3. */
-/* func_801598F4 */
 MATCH void UI_MessageUpdateChoicePanel(void) {
     struct StepHandlers5 table;
 
@@ -314,27 +306,23 @@ MATCH void UI_MessageUpdateChoicePanel(void) {
 }
 
 /* Calls UI_MessageLayoutChoicePanel, then increments the panel task's state byte. */
-/* func_80159964 */
 MATCH void UI_MessageOpenChoicePanel(void) {
     UI_MessageLayoutChoicePanel();
     g_UIPanelCurrent->state += 1;
 }
 
 /* Draws the panel box at the record's 12.4 position words and size words (>> 4), then the D_801490C6 + 1 glyph writes of UI_MessageDrawTextRows and the g_UIMessageChoice glyph of UI_MessageDrawChoiceCursor. */
-/* func_8015999C */
 MATCH void UI_MessageDrawChoicePanel(void) {
     Slus_DrawPanelBox();
     UI_MessageDrawTextRows();
     UI_MessageDrawChoiceCursor();
 }
 
-/* func_80159A00 */
 MATCH void UI_MessageReleasePanel(void) {
     UI_PanelClear();
 }
 
 /* Dispatches through a stack copy of the five-entry table using the menu panel task's state byte at +3. */
-/* func_80159A20 */
 MATCH void UI_MessageUpdatePresetPanel(void) {
     struct StepHandlers5 table;
 
@@ -343,7 +331,6 @@ MATCH void UI_MessageUpdatePresetPanel(void) {
 }
 
 /* Sets the menu panel's position from the D_8017F944/D_8017F946 lookup keyed by the g_UIPanelPlacement byte, packs the panel's window fields and advances its state byte. */
-/* func_80159A90 */
 MATCH void UI_MessageOpenPresetPanel(void) {
     /* FAKE: pins panel to v1. */
     FAKE_PIN_REG(MenuPanelTask*, panel, "v1");
@@ -373,7 +360,6 @@ MATCH void UI_MessageOpenPresetPanel(void) {
 }
 
 /* Draws the panel box at the record's 12.4 position words and size words (>> 4), then the D_801490C5 glyph writes of UI_MessageDrawPresetRows and the g_UIMessageChoice scaled glyph of UI_MessageDrawPresetCursor. */
-/* func_80159B38 */
 MATCH void UI_MessageDrawPresetPanel(void) {
     Slus_DrawPanelBox();
     UI_MessageDrawPresetRows();

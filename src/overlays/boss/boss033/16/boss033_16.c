@@ -6,15 +6,12 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
-/* func_800C1804 */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
-/* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
     Boss_StartEnemyScript(D_800C2744, Boss_EnemyScriptMode, D_800C2750);
 }
 
-/* func_800C18A0 */
 #include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void func_800C18E4(void) {
@@ -73,11 +70,9 @@ MATCH static void func_800C1AF8(void) {
     }
 }
 
-/* func_800C1B50 */
 MATCH static void Boss_DoNothing(void) {
 }
 
-/* func_800C1B58 */
 #include "overlays/boss/shared/Boss_RunStep2.h"
 
 MATCH static void func_800C1B9C(void) {
@@ -102,7 +97,6 @@ MATCH static void func_800C1BD4(void) {
     }
 }
 
-/* func_800C1CA4 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 MATCH static void func_800C1CDC(void) {
@@ -126,7 +120,6 @@ MATCH static void func_800C1D14(void) {
     enemy->hp = 65535;
 }
 
-/* func_800C1D68 */
 MATCH static void Boss_DoNothing_800C1D68(void) {
 }
 
@@ -151,7 +144,6 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 MATCH static void Boss_EndBattle(void) {
 }
 
-/* func_800C1E2C */
 #include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
 MATCH static void func_800C1E70(void) {

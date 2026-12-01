@@ -5,7 +5,6 @@
 #include "shared/Area_DrawDimQuad.h"
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801F9874 */
 MATCH static void Scene_BunyanPlateRun(void) {
     switch (g_ScenarioState.step) {
         case 0:

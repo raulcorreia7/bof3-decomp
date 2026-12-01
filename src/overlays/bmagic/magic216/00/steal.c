@@ -20,7 +20,6 @@ MATCH static void func_801EEC70(void) {
 }
 
 /* Rolls the steal: the chance is the drop rate entry of the target enemy scaled by the agility lead of the acting battler. */
-/* func_801EECDC */
 MATCH static void BMagic_StealRoll(void) {
     s32 value;
     s32 active;
@@ -81,7 +80,6 @@ MATCH static void BMagic_StealRoll(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* func_801EEF58 */
 MATCH static void BMagic_PilferEndWhenIdle(void) {
     u16* flags;
 
@@ -91,7 +89,6 @@ MATCH static void BMagic_PilferEndWhenIdle(void) {
     }
 }
 
-/* func_801EEF98 */
 MATCH void BMagic_SetTextItemName(s32 index, s32 category) {
     switch (category & BYTE_MASK) {
         case ITEM_CATEGORY_ITEM:

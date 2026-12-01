@@ -2,7 +2,6 @@
 #include "scena03_00.h"
 #include "area/map.h"
 
-/* func_801FA34C */
 MATCH static void Scene_GenmelPart1Run(void) {
     u8 slot;
 
@@ -192,7 +191,6 @@ MATCH static void Scene_GenmelPart1Run(void) {
     }
 }
 
-/* func_801FABA8 */
 MATCH static void Scene_GenmelPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:

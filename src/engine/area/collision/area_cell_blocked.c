@@ -1,7 +1,6 @@
 /* The blocked-cell test. */
 #include "engine/game/00/game_00.h"
 
-/* func_801A20F8 */
 MATCH s32 Area_CellIsBlocked(s16 cell_x, s16 cell_y) {
     s32 code_type;
 
@@ -27,7 +26,6 @@ MATCH s32 Area_CellIsBlocked(s16 cell_x, s16 cell_y) {
     }
 }
 
-/* func_801A21EC */
 MATCH s32 Area_IsStepTooHighAt(s32 x, s32 y) {
     s32 step_height;
 

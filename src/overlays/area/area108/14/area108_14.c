@@ -11,12 +11,10 @@ static void Area_ZombieDragonRefreshSprites(void);
 static void Area_DrawExpandQuad(s32 step, s32 shade);
 static void Area_SetCellsRaised(u8 raise);
 
-/* func_801F2C44 */
 MATCH static void Area_ZombieDragonShardsRun(void) {
     SYS_DISPATCH_BYTE(g_AreaZombieDragonShardsModeHandlers, SELF(Actor)->header.mode);
 }
 
-/* func_801F2C88 */
 MATCH void Area_ZombieDragonShardsStart(void) {
     Actor* work;
 
@@ -26,7 +24,6 @@ MATCH void Area_ZombieDragonShardsStart(void) {
     work->header.mode += 1;
 }
 
-/* func_801F2CC8 */
 MATCH void Area_ZombieDragonShardsBurst(void) {
     /* FAKE: unused frame, 16 bytes; pure C compiles a 24-byte frame. */
     FAKE_STACK_PAD(u8, 16);
@@ -37,13 +34,11 @@ MATCH void Area_ZombieDragonShardsBurst(void) {
     }
 }
 
-/* func_801F2D18 */
 MATCH void Area_ClearFollowerAndSelf(void) {
     g_PartyActors[1].header.flags = 0;
     Actor_Clear();
 }
 
-/* func_801F2D40 */
 MATCH static void Area_ZombieDragonDrawShard(void* sprite) {
     DVECTOR     screen;
     u16         size[2];
@@ -74,7 +69,6 @@ MATCH static void Area_ZombieDragonDrawShard(void* sprite) {
     Area_CellAddPrim(work->origin.x, work->origin.y, 2, sizeof(POLY_FT4));
 }
 
-/* func_801F2F1C */
 MATCH static void Area_ZombieDragonShardInit(AreaSprite* work) {
     volatile Actor* scratch;
 
@@ -92,7 +86,6 @@ MATCH static void Area_ZombieDragonShardInit(AreaSprite* work) {
     work->normal.vz <<= 8;
 }
 
-/* func_801F2FC8 */
 MATCH static void Area_ZombieDragonInitShards(void) {
     u8 i;
 
@@ -105,7 +98,6 @@ MATCH static void Area_ZombieDragonInitShards(void) {
     } while (i < 16u);
 }
 
-/* func_801F3034 */
 MATCH static s32 Area_ZombieDragonDrawShards(void) {
     u8  scratch[32];
     u8  i;
@@ -133,19 +125,16 @@ MATCH static s32 Area_ZombieDragonDrawShards(void) {
 
 #include "overlays/area/shared/Area_SpriteExpandStep.h"
 
-/* func_801F30FC */
 MATCH void Area_ZombieDragonShardFly(void) {
     AREA_SPRITE_EXPAND_STEP(D_801F63EC);
 }
 
 #include "overlays/area/shared/Area_SpriteDriftStep.h"
 
-/* func_801F3198 */
 MATCH void Area_ZombieDragonShardDrift(void) {
     AREA_SPRITE_DRIFT_STEP(D_801F63EC);
 }
 
-/* func_801F321C */
 MATCH static void Area_ZombieDragonSplitModel(void) {
     s32               args[3];
     s32               count;
@@ -192,7 +181,6 @@ MATCH static void Area_ZombieDragonSplitModel(void) {
     } while (((count & BYTE_MASK)) < 55u);
 }
 
-/* func_801F34B8 */
 MATCH static void Area_ZombieDragonStepPieces(void) {
     u8*            dest;
     AreaTransform* state;
@@ -237,7 +225,6 @@ MATCH static void Area_ZombieDragonStepPieces(void) {
 }
 
 /* Projects the four corners of one row through a random rotation around the row's state centre. */
-/* func_801F3588 */
 MATCH static void Area_ZombieDragonTurnPiece(u8* dest, u8* src, AreaTransform* state) {
     MATRIX  rot;
     SVECTOR in;
@@ -270,7 +257,6 @@ MATCH static void Area_ZombieDragonTurnPiece(u8* dest, u8* src, AreaTransform* s
     } while ((index & BYTE_MASK) < 4U);
 }
 
-/* func_801F36A4 */
 MATCH static void Area_ZombieDragonDiscRun(void) {
     SYS_DISPATCH_BYTE(g_AreaZombieDragonDiscModeHandlers, SELF(Actor)->header.mode);
 }
@@ -290,7 +276,6 @@ MATCH void func_801F36E8(void) {
     work->tint.bytes.rgb.r        = 0;
 }
 
-/* func_801F376C */
 MATCH void Area_ZombieDragonDiscGrow(void) {
     Actor* task;
     u16*   screen;
@@ -311,7 +296,6 @@ MATCH void Area_ZombieDragonDiscGrow(void) {
     }
 }
 
-/* func_801F384C */
 MATCH void Area_ZombieDragonDiscHold(void) {
     u16 y;
     u8  timer;
@@ -333,7 +317,6 @@ MATCH void Area_ZombieDragonDiscHold(void) {
     }
 }
 
-/* func_801F3920 */
 MATCH void Area_ZombieDragonDiscShrink(void) {
     Actor* task;
     u16    y;
@@ -354,7 +337,6 @@ MATCH void Area_ZombieDragonDiscShrink(void) {
     }
 }
 
-/* func_801F3A14 */
 MATCH void Area_ZombieDragonDiscWaitCue(void) {
     if (g_ScriptVars[0] == 0x2B) {
         SELF(Actor)->timer       = 16;
@@ -364,7 +346,6 @@ MATCH void Area_ZombieDragonDiscWaitCue(void) {
     Area_ZombieDragonRefreshSprites();
 }
 
-/* func_801F3A6C */
 MATCH s32 Area_ZombieDragonDiscFade(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
@@ -378,7 +359,6 @@ MATCH s32 Area_ZombieDragonDiscFade(void) {
     Area_ZombieDragonRefreshSprites();
 }
 
-/* func_801F3B18 */
 MATCH void Area_ZombieDragonDiscEnd(void) {
     Actor* saved = SELF(Actor);
     u8     i;
@@ -397,7 +377,6 @@ MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
-/* func_801F3C84 */
 MATCH static void Area_ZombieDragonRefreshSprites(void) {
     PartyMember* saved;
     Actor*       actor;
@@ -425,7 +404,6 @@ MATCH static void Area_ZombieDragonRefreshSprites(void) {
 
 #include "shared/GFX_DrawShadedDisc.h"
 
-/* func_801F3F34 */
 MATCH static void Area_CellPaletteFlash(void) {
     Actor* actor;
 
@@ -444,10 +422,8 @@ MATCH static void Area_CellPaletteFlash(void) {
     }
 }
 
-/* func_801F3FF8 */
 #include "overlays/area/shared/Area_RunStep.h"
 
-/* func_801F403C */
 MATCH static void Area_AdvanceActorStepOp(void) {
     Actor* actor;
 
@@ -455,7 +431,6 @@ MATCH static void Area_AdvanceActorStepOp(void) {
     actor->header.step++;
 }
 
-/* func_801F405C */
 MATCH static void Area_ExpandQuadRun(void) {
     u8 frame;
 
@@ -471,7 +446,6 @@ MATCH static void Area_ExpandQuadRun(void) {
     }
 }
 
-/* func_801F4108 */
 MATCH static s32 Area_AdvanceActorStepOp_801F4108(void) {
     Actor* actor;
 
@@ -486,7 +460,6 @@ MATCH static void func_801F4128(void) {
     }
 }
 
-/* func_801F4160 */
 MATCH static void Area_DrawExpandQuad(s32 step, s32 shade) {
     POLY_FT4* prim;
     long      depth;
@@ -508,7 +481,6 @@ MATCH static void Area_DrawExpandQuad(s32 step, s32 shade) {
     GFX_AddPrim(GFX_LAYER_SCENE_BACK, 0x28);
 }
 
-/* func_801F4298 */
 MATCH static void Area_ChoiceSetStoryFlag(void) {
     u8* flags;
     u8  flag;
@@ -543,7 +515,6 @@ block_5:
  * game-overlay state bytes to this image's cancel values. */
 #include "overlays/area/shared/UI_MessageClear.h"
 
-/* func_801F43A4 */
 MATCH static void Area_ClearScriptVar1Pair0(void) {
     u8* state;
 
@@ -551,7 +522,6 @@ MATCH static void Area_ClearScriptVar1Pair0(void) {
     *state &= 0xFC;
 }
 
-/* func_801F43C0 */
 MATCH static void Area_ClearScriptVar1Pair1(void) {
     u8* state;
 
@@ -559,7 +529,6 @@ MATCH static void Area_ClearScriptVar1Pair1(void) {
     *state &= 0xF3;
 }
 
-/* func_801F43DC */
 MATCH static s32 Area_ClearScriptVar1Pair2(void) {
     u8* state;
 
@@ -567,7 +536,6 @@ MATCH static s32 Area_ClearScriptVar1Pair2(void) {
     *state &= 0xCF;
 }
 
-/* func_801F43F8 */
 MATCH static void Area_ClearScriptVar1Pair3(void) {
     u8* state;
 
@@ -577,7 +545,6 @@ MATCH static void Area_ClearScriptVar1Pair3(void) {
 
 /* Steps the scene event the party leader's answer picks: the cell table row the leader's facing and
  * cell select chooses the branch, the party cells build the scene run and the actor step follows. */
-/* func_801F4414 */
 MATCH static void Area_ZombieDragonPlaceScene(void) {
     u8  facing;
     u8  index;
@@ -687,19 +654,16 @@ MATCH static void Area_ZombieDragonPlaceScene(void) {
 
 /* Area_PlaceActor */
 /* Area_PlaceActor */
-/* func_801F4918 */
 MATCH static void Area_PlaceActor(void) {
     AREA_PLACE_ACTOR(D_801F637C);
 }
 
 /* Area_PlaceActor_801F4998 */
 /* Area_PlaceActor_801F4998 */
-/* func_801F4998 */
 MATCH static void Area_PlaceActor_801F4998(void) {
     AREA_PLACE_ACTOR(D_801F63A0);
 }
 
-/* func_801F4A18 */
 MATCH s32 Area_PickScriptByFlags(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 30)) {
         g_CurrentActor->unk_77 = 0x12;
@@ -709,7 +673,6 @@ MATCH s32 Area_PickScriptByFlags(void) {
     g_CurrentActor->unk_7E = 0xFFFE;
 }
 
-/* func_801F4A98 */
 MATCH static void Area_SetFlagForSlot5Leader(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 5) {
@@ -719,10 +682,8 @@ MATCH static void Area_SetFlagForSlot5Leader(void) {
     }
 }
 
-/* func_801F4B14 */
 #include "overlays/area/shared/Area_RunSubStep.h"
 
-/* func_801F4B58 */
 MATCH void Area_FadeActorInit(void) {
     Actor* flags_set;
     Actor* flags_clear;
@@ -781,7 +742,6 @@ MATCH s32 func_801F4C28(void) {
     g_CurrentActor->unk_7E = (g_CurrentActor->unk_7E - 2);
 }
 
-/* func_801F4D60 */
 MATCH static void Area_ReserveActorSlot(void) {
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
     if (SELF(Actor)->param.actor_slot == GAME_NONE) {
@@ -815,17 +775,14 @@ MATCH static void func_801F4E9C(void) {
     actor->active_flags |= 0x10;
 }
 
-/* func_801F4EBC */
 MATCH static void Area_PauseBGM(void) {
     SND_BGMPause(g_SndBGMId);
 }
 
-/* func_801F4EE4 */
 MATCH static void Area_ResumeBGM(void) {
     SND_BGMResume(g_SndBGMId);
 }
 
-/* func_801F4F0C */
 MATCH static void Area_ScriptWaitLowerCells(void) {
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         Area_SetCellsRaised(0);
@@ -834,7 +791,6 @@ MATCH static void Area_ScriptWaitLowerCells(void) {
     }
 }
 
-/* func_801F4F60 */
 MATCH static u8 Area_TestCellFacing(s32 x, s32 y) {
     u8  actor_slot;
     s32 i;
@@ -865,7 +821,6 @@ MATCH static u8 Area_TestCellFacing(s32 x, s32 y) {
     return 1;
 }
 
-/* func_801F50F0 */
 MATCH void Area_ZombieDragonPlaceEvent(void) {
     SceneSampleTrack* track;
     u8                i;
@@ -975,7 +930,6 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
     }
 }
 
-/* func_801F55F0 */
 MATCH static void Area_SetCellsRaised(u8 raise) {
     u8  i;
     s16 x;
@@ -998,7 +952,6 @@ MATCH static void Area_SetCellsRaised(u8 raise) {
     }
 }
 
-/* func_801F56E0 */
 MATCH static void Area_DoNothing(void) {
 }
 

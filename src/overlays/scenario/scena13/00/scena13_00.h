@@ -17,7 +17,6 @@ extern u8  D_801468E4[];
 extern u32 D_80147B5C;
 
 extern u32      D_80147B5C;
-/* D_801FBEF0 */
 extern Callback g_SceneEntityDispatch[];
 
 extern Callback D_801FBF10[];
@@ -25,7 +24,6 @@ extern Callback D_801FBF10[];
 extern u8                 D_801FBF20[];
 extern u8                 D_801FBF78[];
 extern u8                 D_801FBF98[];
-/* D_801FBFB8 */
 extern SceneActorCallback g_SceneActorDispatch[];
 /* A byte the scene handlers store and reload. */
 extern u8                 D_801FBFEC;

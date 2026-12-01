@@ -30,8 +30,6 @@ extern u8          D_801F4C48[];
 #define WORLD_MAP_MESSAGE_ROWS 3
 /* The message rows inside the payload data. */
 extern WorldMapMessageRow D_801F4CF8[WORLD_MAP_MESSAGE_ROWS];
-/* D_801F4E10 */
-/* D_801F4E20 */
 
 /* The value of area update step in the shared Area_Update body. */
 

@@ -285,12 +285,10 @@ static u8    D_801F5AF4[12]          = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 /* Current work record; the payload starts null. */
 static volatile AreaSprite* D_801F5B00 = 0;
 
-/* func_801F2C14 */
 MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, WORLD00_AREA024_SCRATCH_PTR->header.mode);
 }
 
-/* func_801F2C58 */
 MATCH static void Area_DebrisStart(void) {
     Area_DebrisPiecesInit();
     Area_DebrisShardsInit();
@@ -299,7 +297,6 @@ MATCH static void Area_DebrisStart(void) {
     SELF(Actor)->header.mode++;
 }
 
-/* func_801F2CB0 */
 MATCH static void Area_DebrisGlow(void) {
     Area_DebrisDrawModel(SELF(Actor)->timer);
     SELF(Actor)->timer = (SELF(Actor)->timer + 2u);
@@ -312,7 +309,6 @@ MATCH static void Area_DebrisGlow(void) {
     }
 }
 
-/* func_801F2D5C */
 MATCH static void Area_DebrisBurst(void) {
     Actor* scratch;
 
@@ -324,7 +320,6 @@ MATCH static void Area_DebrisBurst(void) {
     }
 }
 
-/* func_801F2DB4 */
 MATCH static void Area_DebrisHideLeader(void) {
     Actor* work;
 
@@ -333,12 +328,10 @@ MATCH static void Area_DebrisHideLeader(void) {
     work->header.mode++;
 }
 
-/* func_801F2DD8 */
 MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
-/* func_801F2DF8 */
 MATCH static void Area_DebrisDrawShard(AreaSprite* sprite) {
     DVECTOR     screen;
     u16         size[2];
@@ -369,7 +362,6 @@ MATCH static void Area_DebrisDrawShard(AreaSprite* sprite) {
     Area_CellAddPrim(work->origin.x, work->origin.y, 2, sizeof(POLY_FT4));
 }
 
-/* func_801F2FD4 */
 MATCH static void Area_DebrisShardInit(AreaSprite* sprite) {
     AreaSprite*     work;
     volatile Actor* scratch;
@@ -389,7 +381,6 @@ MATCH static void Area_DebrisShardInit(AreaSprite* sprite) {
     work->normal.vz <<= 8;
 }
 
-/* func_801F3080 */
 MATCH static void Area_DebrisShardsInit(void) {
     u8 i;
 
@@ -403,7 +394,6 @@ MATCH static void Area_DebrisShardsInit(void) {
     } while (i < 8u);
 }
 
-/* func_801F30EC */
 MATCH static s32 Area_DebrisShardsDraw(void) {
     u8  scratch[32];
     u8  i;
@@ -433,7 +423,6 @@ MATCH static s32 Area_DebrisShardsDraw(void) {
 
 /* Area_ExpandSpriteStep */
 /* Area_ExpandSpriteStep */
-/* func_801F31B4 */
 MATCH static void Area_ExpandSpriteStep(void) {
     AREA_SPRITE_EXPAND_STEP(D_801F5B00);
 }
@@ -442,17 +431,14 @@ MATCH static void Area_ExpandSpriteStep(void) {
 
 /* Area_DriftSpriteStep */
 /* Area_DriftSpriteStep */
-/* func_801F3250 */
 MATCH static void Area_DriftSpriteStep(void) {
     AREA_SPRITE_DRIFT_STEP(D_801F5B00);
 }
 
-/* func_801F32D4 */
 MATCH static void Area_AdvanceSpriteStage(void) {
     ((AreaSprite*)D_801F5B00)->stage++;
 }
 
-/* func_801F32F4 */
 MATCH static void Area_AdvanceSpriteStage_801F32F4(void) {
     ((AreaSprite*)D_801F5B00)->stage++;
 }
@@ -592,7 +578,6 @@ MATCH static void func_801F3708(void* vertices, const void* rotated, s16* transf
     dest->points[3].z = (state->base_z + out.vz);
 }
 
-/* func_801F3944 */
 MATCH static void Area_DebrisDrawPiece(const SpinEffect* spin) {
     SpinEffect* work;
     POLY_G3*    prim;
@@ -641,7 +626,6 @@ MATCH static void Area_DebrisDrawPiece(const SpinEffect* spin) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G3));
 }
 
-/* func_801F3BE4 */
 MATCH static void Area_DebrisPieceInit(SpinEffect* spin) {
     volatile Actor* scratch;
     SpinEffect*     work;
@@ -678,7 +662,6 @@ MATCH static void Area_DebrisPieceInit(SpinEffect* spin) {
     work->fade       = 0;
 }
 
-/* func_801F3D0C */
 MATCH static void Area_DebrisPiecesInit(void) {
     SpinEffect* work;
     u8          i;
@@ -693,7 +676,6 @@ MATCH static void Area_DebrisPiecesInit(void) {
     } while (i < 16u);
 }
 
-/* func_801F3D5C */
 MATCH static void Area_DebrisPiecesDraw(void) {
     u8          scratch[32];
     SpinEffect* piece;
@@ -720,7 +702,6 @@ MATCH static void Area_DebrisPiecesDraw(void) {
     } while (i < 16u);
 }
 
-/* func_801F3E48 */
 MATCH static s32 Area_DebrisDrawModel(u8 shade) {
     SVECTOR         verts[4];
     VECTOR          vec;
@@ -780,7 +761,6 @@ MATCH static s32 Area_DebrisDrawModel(u8 shade) {
     SELF_SET(saved);
 }
 
-/* func_801F4158 */
 MATCH static s16 Area_TriangleCross(DVECTOR* a, DVECTOR* b, DVECTOR* c) {
     DVECTOR edge1;
     DVECTOR edge2;
@@ -792,12 +772,10 @@ MATCH static s16 Area_TriangleCross(DVECTOR* a, DVECTOR* b, DVECTOR* c) {
     return edge1.vx * edge2.vy - edge1.vy * edge2.vx;
 }
 
-/* func_801F41D8 */
 MATCH static void Area_ClearMessage(void) {
     MESSAGE_REQUEST_CLEAR();
 }
 
-/* func_801F41EC */
 MATCH static void Area_ClearMessage_801F41EC(void) {
     MESSAGE_REQUEST_CLEAR();
 }

@@ -97,7 +97,6 @@ NON_MATCHING u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_l
 INCLUDE_ASM(Menu_DrawGlyphAt);
 #endif
 
-/* func_801E3E34 */
 MATCH static void Menu_SetGlyphPage(u16 line_index) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, line_index));
 }

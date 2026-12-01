@@ -2,12 +2,10 @@
 #include "area191_13.h"
 #include "menu/save_data.h"
 
-/* func_801F2C80 */
 MATCH static void Area_DesertCampTintRun(void) {
     SYS_DISPATCH_BYTE(g_AreaDesertCampTintModeHandlers, SELF(Actor)->header.mode);
 }
 
-/* func_801F2CC4 */
 MATCH static void Area_DesertCampTintStart(void) {
     Actor* work;
 
@@ -19,7 +17,6 @@ MATCH static void Area_DesertCampTintStart(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-/* func_801F2D00 */
 MATCH static void Area_DesertCampTintBrighten(void) {
     u8 mode;
 
@@ -35,7 +32,6 @@ MATCH static void Area_DesertCampTintBrighten(void) {
     Area_DrawScreenTint();
 }
 
-/* func_801F2DBC */
 MATCH static void Area_DesertCampTintWaitMessage(void) {
     u8* state;
 
@@ -47,7 +43,6 @@ MATCH static void Area_DesertCampTintWaitMessage(void) {
     Area_DrawScreenTint();
 }
 
-/* func_801F2E14 */
 MATCH static void Area_DrawScreenTintOp(void) {
     Area_DrawScreenTint();
 }
@@ -58,12 +53,10 @@ MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
-/* func_801F2F18 */
 #include "overlays/area/shared/Area_AnswerSelectMessage.h"
 
 #include "overlays/area/shared/Area_SceneResumeAfterMessage.h"
 
-/* func_801F2F94 */
 MATCH static void Area_AnswerPickRecordPair(void) {
     Actor* record;
 
@@ -76,19 +69,16 @@ MATCH static void Area_AnswerPickRecordPair(void) {
     record->vars[1] = D_801F41D1[g_UIMessageChoice * 2];
 }
 
-/* func_801F2FEC */
 MATCH static void Area_AnswerSelectMessage_801F2FEC(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x6C);
 }
 
 #include "overlays/area/shared/WorldMap_SelectEventStep.h"
 
-/* func_801F3014 */
 MATCH static void Area_RunSelectEventStep(void) {
     WorldMap_SelectEventStep();
 }
 
-/* func_801F3054 */
 MATCH static void Area_AnswerBreakCamp(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
@@ -118,7 +108,6 @@ MATCH static void func_801F3130(void) {
     g_ScenarioState.step     = 0x19;
 }
 
-/* func_801F31A0 */
 MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F41D0 + 0xC, SELF(Actor)->work[1]);
 }
@@ -210,7 +199,6 @@ MATCH static void func_801F3320(void) {
     }
 }
 
-/* func_801F33C8 */
 MATCH void Area_BreakCampEvent(void) {
     switch (g_SceneEventState.step) {
         case 0:
@@ -305,12 +293,10 @@ MATCH void Area_BreakCampEvent(void) {
 
 #include "overlays/area/shared/Area_StartEntryEvent.h"
 
-/* func_801F3658 */
 MATCH static u8 Area_DesertCampFirstStartEntryEvent35(s32 x, s32 y) {
     AREA_START_ENTRY_EVENT(0x35);
 }
 
-/* func_801F37AC */
 MATCH u16 Area_CampTalkMessage(u8 character_id) {
     u8  area;
     u8  slot;
@@ -352,12 +338,10 @@ MATCH u16 Area_CampTalkMessage(u8 character_id) {
 
 #include "overlays/area/shared/Area_IndexedEntry.h"
 
-/* func_801F3924 */
 MATCH static u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode) {
     AREA_INDEXED_ENTRY(D_801F4290, D_801F4260);
 }
 
-/* func_801F3964 */
 MATCH static void Area_CampInit(void) {
     if (g_ScenarioState.scenario_id == 0xE) {
         if (SYS_TestFlag(g_SceneFlags, 5)) {

@@ -1,7 +1,6 @@
 /* The enemy sounds, drops, defeat, critical hits and the desert defeat. */
 #include "battle_03.h"
 
-/* func_801E52F0 */
 MATCH void Battle_PlayEnemySE(u16 se_id) {
     u16 masked_id;
 
@@ -15,7 +14,6 @@ MATCH void Battle_PlayEnemySE(u16 se_id) {
  * at least RANDOM_MASK(0xFF); a passing item bumps its drop count or is appended with count 1 (at most 15 entries),
  * and the row's item is cleared.
  */
-/* func_801E531C */
 MATCH static void Battle_RollEnemyDrops(void) {
     DropChances chances;
     u8          i;
@@ -44,7 +42,6 @@ MATCH static void Battle_RollEnemyDrops(void) {
     }
 }
 
-/* func_801E54EC */
 MATCH void Battle_DefeatEnemy(void) {
     u8            count;
     int           new_var;
@@ -76,7 +73,6 @@ MATCH void Battle_DefeatEnemy(void) {
     SELF(PartyMember)->sub.step    = 0;
 }
 
-/* func_801E567C */
 MATCH void Battle_ResetEnemyTurn(void) {
     SELF(PartyMember)->header.mode = 2u;
     SELF(PartyMember)->header.step = 0u;
@@ -91,7 +87,6 @@ MATCH void Battle_ResetEnemyTurn(void) {
     }
 }
 
-/* func_801E5704 */
 MATCH void Battle_TriggerCritical(void) {
     volatile u16* gate;
     u16           half;
@@ -103,7 +98,6 @@ MATCH void Battle_TriggerCritical(void) {
     }
 }
 
-/* func_801E5768 */
 MATCH void Battle_RunDesertDefeat(void) {
     if (((g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) != 0u) && (g_GameLastAreaId == AREA_ID_DESERT_OF_DEATH_MAP)) {
         g_ScenarioState.state_04 = 1u;
@@ -113,7 +107,6 @@ MATCH void Battle_RunDesertDefeat(void) {
     }
 }
 
-/* func_801E57C8 */
 MATCH void Battle_EndDesertDefeat(void) {
     if (((g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) != 0u) && (g_GameLastAreaId == AREA_ID_DESERT_OF_DEATH_MAP)) {
         UI_ModeSet(UI_MODE_SLOW_FADE_OUT);

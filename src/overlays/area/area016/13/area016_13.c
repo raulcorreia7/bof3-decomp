@@ -6,7 +6,6 @@
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.h"
 
-/* func_801F2C38 */
 MATCH void Fishing_ShowLocation(void) {
     s8*            state;
     s16*           pos;
@@ -100,5 +99,4 @@ MATCH void Fishing_ShowLocation(void) {
     }
 }
 
-/* func_801F2EEC */
 #include "overlays/area/shared/Area_StepByCellCode.h"

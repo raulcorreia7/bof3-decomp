@@ -4,12 +4,10 @@
 
 #include "shared/Area_InitSpin.h"
 
-/* func_801F31E4 */
 MATCH static void Area_DolphinFadeRun(void) {
     SYS_DISPATCH_BYTE(D_801F45EC + 0xC, SELF(Actor)->header.mode);
 }
 
-/* func_801F3228 */
 MATCH static void Area_DolphinFadeStart(void) {
     Actor* work;
 
@@ -21,7 +19,6 @@ MATCH static void Area_DolphinFadeStart(void) {
     work->tint.bytes.rgb.r   = 0;
 }
 
-/* func_801F3264 */
 MATCH static void Area_DolphinFadeIn(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
@@ -35,7 +32,6 @@ MATCH static void Area_DolphinFadeIn(void) {
     Area_DrawScreenTint();
 }
 
-/* func_801F3324 */
 MATCH static void Area_DolphinFadeWaitMessage(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         SELF(Actor)->timer       = 16;
@@ -44,7 +40,6 @@ MATCH static void Area_DolphinFadeWaitMessage(void) {
     Area_DrawScreenTint();
 }
 
-/* func_801F3374 */
 MATCH static void Area_FadeOutScreenTint(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
@@ -57,7 +52,6 @@ MATCH static void Area_FadeOutScreenTint(void) {
     Area_DrawScreenTint();
 }
 
-/* func_801F3418 */
 MATCH static void Area_ClearActor_801F3418(void) {
     Actor_Clear();
 }
@@ -70,19 +64,16 @@ MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
-/* func_801F352C */
 MATCH static void Area_RunMode_801F352C(void) {
     SYS_DISPATCH_BYTE(D_801F45EC + 0x20, SELF(Actor)->header.mode);
 }
 
-/* func_801F3570 */
 MATCH static void Area_DolphinDiscStart(void) {
     SELF(Actor)->timer = 0;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 14));
 }
 
-/* func_801F35B4 */
 MATCH static void Area_DolphinDiscGrow(void) {
     Area_DolphinDrawDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer);
     SELF(Actor)->timer += 1;
@@ -92,7 +83,6 @@ MATCH static void Area_DolphinDiscGrow(void) {
     }
 }
 
-/* func_801F3644 */
 MATCH static void Area_DolphinDiscShrink(void) {
     u8 mode;
 
@@ -103,14 +93,12 @@ MATCH static void Area_DolphinDiscShrink(void) {
     }
 }
 
-/* func_801F36BC */
 MATCH static void Area_ClearActor_801F36BC(void) {
     Actor_Clear();
 }
 
 /* Draws a filled disc as a fan of 32 semi-transparent Gouraud triangles around (x, y) with the
  * given radius; the centre corner is white and the rim black. */
-/* func_801F36DC */
 MATCH static void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius) {
     POLY_G3* packet;
     s32      angle;
@@ -180,15 +168,9 @@ MATCH static void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius) {
 
 #include "overlays/area/shared/FairyNickname_AnswerHelpNicknames.h"
 
-/* func_801F3D60 */
-
 #include "overlays/area/shared/FairyNickname_AnswerWhoGivesNicknames.h"
 
-/* func_801F3D94 */
-
 #include "overlays/area/shared/FairyNickname_AnswerThinkNewNickname.h"
-
-/* func_801F3DB8 */
 
 #include "overlays/area/shared/FairyNickname_AnswerLikeNickname.h"
 
@@ -200,7 +182,6 @@ MATCH static void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius) {
 
 #include "overlays/area/shared/FairySinger_AnswerHearSong.h"
 
-/* func_801F3F2C */
 MATCH s32 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y) {
     u8* flag;
 
@@ -221,14 +202,12 @@ MATCH s32 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y) {
 
 /* Area_PinActorToScrollX */
 /* Area_PinActorToScrollX */
-/* func_801F3FDC */
 MATCH static void Area_PinActorToScrollX(void) {
     if (g_AreaScrollTargetX <= TO_COORD(46)) {
         SELF(Actor)->pos.x.fixed = g_AreaScrollTargetX;
     }
 }
 
-/* func_801F400C */
 MATCH static void Area_FairyVillageDolphinShakeDuringMessage(void) {
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
         SELF(Actor)->pos.x.fixed += D_801F5360[g_FrameCount & 0xF] << 11;
@@ -257,7 +236,6 @@ MATCH void func_801F40AC(void) {
     g_CurrentActor->unk_7E -= 2;
 }
 
-/* func_801F4204 */
 MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F45EC + 0xD84, SELF(Actor)->work[1]);
 }
@@ -326,7 +304,6 @@ MATCH static void func_801F446C(void) {
 }
 
 /* Area_FairyVillageDisarmReturn */
-/* func_801F44D8 */
 MATCH static void Area_FairyVillageDisarmReturn(void) {
     if (g_ScenarioState.scenario_id >= 8) {
         func_801EECA4();
@@ -338,7 +315,6 @@ MATCH static void Area_FairyVillageDisarmReturn(void) {
 }
 
 /* Area_FairyVillageCheckEventCell */
-/* func_801F4528 */
 MATCH s32 Area_FairyVillageCheckEventCell(u16 handler_x, u16 handler_y) {
     if (handler_x == 0x3F && handler_y == 0xE && g_Game.members[0].facing == FACING_UP) {
         if (g_ScenarioState.scenario_id >= 8) {

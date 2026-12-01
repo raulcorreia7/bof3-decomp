@@ -1,7 +1,6 @@
 /* The usable abilities: healing and curing, and the ability use dispatch. */
 #include "start_08.h"
 
-/* func_801E7934 */
 MATCH s32 Menu_Ability_RestoreHPByInt20(u8 character_index, u8 target_index, u8 record_index) {
     s32 intelligence;
     u16 amount;
@@ -18,7 +17,6 @@ MATCH s32 Menu_Ability_RestoreHPByInt20(u8 character_index, u8 target_index, u8 
     return outcome;
 }
 
-/* func_801E79A8 */
 MATCH s32 Menu_Ability_RestoreHPByInt40(s32 character_index, s32 quarter_limit, s32 record_index) {
     s32        result;
     u16        restore_hp;
@@ -36,7 +34,6 @@ MATCH s32 Menu_Ability_RestoreHPByInt40(s32 character_index, s32 quarter_limit, 
     return result;
 }
 
-/* func_801E7A28 */
 MATCH s32 Menu_Ability_RestoreHPFull(s32 caster_index, s32 target_index, s32 use_battle_record) {
     s32 result;
 
@@ -49,7 +46,6 @@ MATCH s32 Menu_Ability_RestoreHPFull(s32 caster_index, s32 target_index, s32 use
     return result;
 }
 
-/* func_801E7A60 */
 MATCH s32 Menu_Ability_RestoreHPByInt40Party(s32 character_index, s32 intelligence_step, s32 slot_count) {
     u8  index;
     u8  updated;
@@ -69,7 +65,6 @@ MATCH s32 Menu_Ability_RestoreHPByInt40Party(s32 character_index, s32 intelligen
     return result;
 }
 
-/* func_801E7B48 */
 MATCH s32 Menu_Ability_RestoreHPByInt120Party(s32 caster_index, s32 target_index, s32 use_battle_record) {
     u32 index;
     u8  count;
@@ -98,7 +93,6 @@ MATCH s32 Menu_Ability_RestoreHPByInt120Party(s32 caster_index, s32 target_index
     return result;
 }
 
-/* func_801E7C38 */
 MATCH s32 Menu_Ability_CurePoison(s32 caster_index, s32 target_index, s32 use_battle_record) {
     s32 result;
 
@@ -115,7 +109,6 @@ MATCH s32 func_801E7C70(void) {
     return 4;
 }
 
-/* func_801E7C78 */
 MATCH s32 Menu_Ability_CureConfusionPoison(s32 caster_index, s32 target_index, s32 use_battle_record) {
     s32 result;
 
@@ -128,7 +121,6 @@ MATCH s32 Menu_Ability_CureConfusionPoison(s32 caster_index, s32 target_index, s
     return result;
 }
 
-/* func_801E7CB0 */
 MATCH s32 Menu_Ability_RestoreHPFullCureConfusionPoison(s32 caster_index, u8 target_index, u8 use_battle_record) {
     s32 result;
 
@@ -143,7 +135,6 @@ MATCH s32 Menu_Ability_RestoreHPFullCureConfusionPoison(s32 caster_index, u8 tar
 
 /* The 0xA4-byte rows of g_Characters are Character records (include/game/character.h); the 0x140-byte rows of D_80145F04 carry the same AP halfword at +0x16. */
 
-/* func_801E7D20 */
 MATCH s32 Menu_Ability_Use(s32 character_index, s32 target_index, s32 ability_id, s32 use_battle_record) {
     Character* record;
     s32        character;

@@ -7,7 +7,6 @@ static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 height)
 static void Area_AngelTowerShadePalette(s32 scale);
 static void Area_DrawGradient(s32 colors);
 
-/* func_801F2C04 */
 MATCH static s32 Area_AngelTowerRingRun(void) {
     SYS_DISPATCH_BYTE(g_AreaAngelTowerRingModeHandlers, SELF(Actor)->header.mode);
     if (SELF(Actor)->header.mode != 0) {
@@ -15,7 +14,6 @@ MATCH static s32 Area_AngelTowerRingRun(void) {
     }
 }
 
-/* func_801F2C6C */
 MATCH void Area_AngelTowerRingStart(void) {
     Actor* actor;
 
@@ -27,7 +25,6 @@ MATCH void Area_AngelTowerRingStart(void) {
     actor->header.mode    = actor->header.mode + 1;
 }
 
-/* func_801F2C9C */
 MATCH s32 Area_AngelTowerRingGrow(void) {
     u16 remaining;
 
@@ -41,7 +38,6 @@ MATCH s32 Area_AngelTowerRingGrow(void) {
     }
 }
 
-/* func_801F2CF0 */
 MATCH void Area_AngelTowerRingWait(void) {
     u16    timer;
     Actor* actor;
@@ -55,7 +51,6 @@ MATCH void Area_AngelTowerRingWait(void) {
     }
 }
 
-/* func_801F2D30 */
 MATCH void Area_AngelTowerRingRise(void) {
     Actor* work;
     u16    timer;
@@ -71,7 +66,6 @@ MATCH void Area_AngelTowerRingRise(void) {
     }
 }
 
-/* func_801F2D90 */
 MATCH void Area_AngelTowerRingShrink(void) {
     u16 remaining;
 
@@ -85,7 +79,6 @@ MATCH void Area_AngelTowerRingShrink(void) {
     }
 }
 
-/* func_801F2DE4 */
 MATCH void Area_AngelTowerRingAim(void) {
     DVECTOR from[2];
     DVECTOR to[2];
@@ -108,7 +101,6 @@ MATCH void Area_AngelTowerRingAim(void) {
     }
 }
 
-/* func_801F2EC8 */
 MATCH void Area_AngelTowerRingFall(void) {
     Actor* work = SELF(Actor);
 
@@ -168,7 +160,6 @@ MATCH static void func_801F2F50(Vec3S32* pos, s16 radius_a, s16 radius_b, u16 an
     } while (i < 16);
 }
 
-/* func_801F3264 */
 MATCH static void Area_AngelTowerRingDraw(void) {
     Vec3S32 pos;
     s16     x;
@@ -185,7 +176,6 @@ MATCH static void Area_AngelTowerRingDraw(void) {
     func_801F2F50(&pos, x, y, z, 0xC0, 0);
 }
 
-/* func_801F3304 */
 MATCH static void Area_AngelTowerSparkRun(void) {
     D_801F5750[SELF(Actor)->header.mode]();
     if (SELF(Actor)->header.mode != 0) {
@@ -193,7 +183,6 @@ MATCH static void Area_AngelTowerSparkRun(void) {
     }
 }
 
-/* func_801F336C */
 MATCH void Area_AngelTowerSparkStart(void) {
     Actor* actor;
 
@@ -204,7 +193,6 @@ MATCH void Area_AngelTowerSparkStart(void) {
     actor->header.mode = actor->header.mode + 1;
 }
 
-/* func_801F3398 */
 MATCH void Area_AngelTowerSparkRise(void) {
     s16 t;
 
@@ -219,7 +207,6 @@ MATCH void Area_AngelTowerSparkRise(void) {
     }
 }
 
-/* func_801F3408 */
 MATCH void Area_AngelTowerSparkEmit(void) {
     if (g_FrameCount & 1) {
         Area_AddSpark();
@@ -230,7 +217,6 @@ MATCH void Area_AngelTowerSparkEmit(void) {
     }
 }
 
-/* func_801F3470 */
 MATCH void Area_AngelTowerSparkSettle(void) {
     if (Area_StepSparks() == 0) {
         SELF(Actor)->sort_key = 0x10;
@@ -238,7 +224,6 @@ MATCH void Area_AngelTowerSparkSettle(void) {
     }
 }
 
-/* func_801F34B8 */
 MATCH void Area_AngelTowerSparkShrink(void) {
     u16 scroll;
     u16 count;
@@ -256,7 +241,6 @@ MATCH void Area_AngelTowerSparkShrink(void) {
 /* Draws a pillar of light at the task's position: sixteen semi-transparent Gouraud quads between a ring at the
  * task's radius and the same ring raised by the task's screen_y, with a shade that alternates each frame and
  * steps by 4 per segment. */
-/* func_801F3500 */
 MATCH static void Area_AngelTowerSparkDraw(void) {
     DVECTOR  last_inner;
     DVECTOR  last_outer;
@@ -312,21 +296,17 @@ MATCH static void Area_AngelTowerSparkDraw(void) {
 
 #include "shared/Area_DrawSparkCell.h"
 
-/* func_801F3910 */
 #include "shared/Area_ClearWorkColumn.h"
 
-/* func_801F393C */
 #include "shared/Area_AddSpark.h"
 
 #include "shared/Area_StepSparks.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F3B5C */
 MATCH static void Area_AngelTowerSpinRun(void) {
     SYS_DISPATCH_BYTE(g_AreaAngelTowerSpinHandlers, SELF(Actor)->header.step);
 }
 
-/* func_801F3BA0 */
 MATCH void Area_AngelTowerSpinStart(void) {
     Actor* task;
     s32    vx;
@@ -385,7 +365,6 @@ MATCH void func_801F3D8C(void) {
 }
 
 /* Emit the effect's four sprites, then its ring from the offset table, and advance the step. */
-/* func_801F3E08 */
 MATCH void Area_AngelTowerSpinTrailsIn(void) {
     s32 i;
     s32 x;
@@ -430,7 +409,6 @@ MATCH void Area_AngelTowerSpinTrailsIn(void) {
 }
 
 /* Emit the effect's four ring points from the offset table and step its timer. */
-/* func_801F4008 */
 MATCH void Area_AngelTowerSpinTrailsOut(void) {
     s32 i;
     s32 x;
@@ -464,7 +442,6 @@ MATCH void Area_AngelTowerSpinTrailsOut(void) {
     }
 }
 
-/* func_801F4190 */
 MATCH void Area_AngelTowerSpinTurn(void) {
     Actor* work;
     Actor* band;
@@ -506,7 +483,6 @@ MATCH void Area_AngelTowerSpinTurn(void) {
     Area_AngelTowerSpinDrawImage();
 }
 
-/* func_801F4334 */
 MATCH static void Area_AngelTowerSpinFade(void) {
     Actor* task;
     u16    x;
@@ -536,7 +512,6 @@ MATCH static void Area_AngelTowerSpinFade(void) {
 }
 
 /* Draws the four tiled sections of the actor's rotating ground ring. */
-/* func_801F4430 */
 MATCH static void Area_AngelTowerSpinDrawImage(void) {
     SVECTOR   rot;
     SVECTOR   pos;
@@ -609,7 +584,6 @@ MATCH static void Area_AngelTowerSpinDrawImage(void) {
     PopMatrix();
 }
 
-/* func_801F46C8 */
 MATCH static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 height) {
     MATRIX   matrix;
     POLY_G4* prim;
@@ -667,12 +641,10 @@ MATCH static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 h
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F49D4 */
 MATCH static void Area_AngelTowerSkyRun(void) {
     SYS_DISPATCH_BYTE(g_AreaAngelTowerSkyHandlers, SELF(Actor)->header.step);
 }
 
-/* func_801F4A18 */
 MATCH static s32 Area_AngelTowerSkyStart(void) {
     s32    x_offset = TO_COORD(35) + COORD_HALF;
     s32    y_offset = TO_COORD(27) + COORD_HALF;
@@ -695,7 +667,6 @@ MATCH static s32 Area_AngelTowerSkyStart(void) {
     work->header.step = state;
 }
 
-/* func_801F4A90 */
 MATCH static void Area_AngelTowerSkyWaitDim(void) {
     if (*g_ScriptVars == 0x26) {
         Area_AngelTowerShadePalette(0x40);
@@ -706,7 +677,6 @@ MATCH static void Area_AngelTowerSkyWaitDim(void) {
     }
 }
 
-/* func_801F4AFC */
 MATCH static void Area_AngelTowerSkyUndim(void) {
     Actor* actor;
 
@@ -716,7 +686,6 @@ MATCH static void Area_AngelTowerSkyUndim(void) {
     actor->header.step = actor->header.step + 1;
 }
 
-/* func_801F4B3C */
 MATCH static void Area_AngelTowerSkyWarm(void) {
     Actor* draw_cell;
     Actor* inc_cell;
@@ -740,7 +709,6 @@ MATCH static void Area_AngelTowerSkyWarm(void) {
     }
 }
 
-/* func_801F4C34 */
 MATCH static void Area_DrawGradientWait(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
@@ -765,7 +733,6 @@ MATCH static void func_801F4C90(void) {
     }
 }
 
-/* func_801F4D6C */
 MATCH static void Area_AngelTowerSkyWaitSound(void) {
     if (g_ScriptVars[0] == 0x32) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -776,7 +743,6 @@ MATCH static void Area_AngelTowerSkyWaitSound(void) {
 
 /* Advances the area fade: the blend colour and shade follow the timer, the
  * three offset bytes take the scroll nudge, and the step ends after 0x5B frames. */
-/* func_801F4DC8 */
 MATCH static void Area_AngelTowerSkyDim(void) {
     Actor* color_cell;
     Actor* shade_cell;
@@ -810,7 +776,6 @@ MATCH static void Area_AngelTowerSkyDim(void) {
     }
 }
 
-/* func_801F4F28 */
 MATCH static void Area_DrawGradientWait_801F4F28(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
@@ -820,7 +785,6 @@ MATCH static void Area_DrawGradientWait_801F4F28(void) {
     }
 }
 
-/* func_801F4F88 */
 MATCH static void Area_AngelTowerSkyTrail(void) {
     setVector(&g_ScratchPadVectors[0], -0x2E40, -0x3240, -0x3E0);
     setVector(&g_ScratchPadVectors[1], 0, 0, g_FrameCount << 5);
@@ -833,7 +797,6 @@ MATCH static void Area_AngelTowerSkyTrail(void) {
     }
 }
 
-/* func_801F5068 */
 MATCH static void Area_DrawGradientWait_801F5068(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
@@ -842,7 +805,6 @@ MATCH static void Area_DrawGradientWait_801F5068(void) {
     }
 }
 
-/* func_801F50C4 */
 MATCH static void Area_AngelTowerSkyFlash(void) {
     D_8014933A = 0;
     Area_DrawGradient(-1);
@@ -852,7 +814,6 @@ MATCH static void Area_AngelTowerSkyFlash(void) {
     SELF(Actor)->header.step++;
 }
 
-/* func_801F5124 */
 MATCH static void Area_AngelTowerSkySpin(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
@@ -863,7 +824,6 @@ MATCH static void Area_AngelTowerSkySpin(void) {
     }
 }
 
-/* func_801F51BC */
 MATCH static void Area_AngelTowerSkySpinFade(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
@@ -876,7 +836,6 @@ MATCH static void Area_AngelTowerSkySpinFade(void) {
     }
 }
 
-/* func_801F527C */
 MATCH static void Area_DrawGradientWait_801F527C(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
@@ -885,7 +844,6 @@ MATCH static void Area_DrawGradientWait_801F527C(void) {
     }
 }
 
-/* func_801F52D8 */
 MATCH static void Area_AngelTowerSkyWhiteOut(void) {
     POLY_F4* poly = GFX_CURSOR(POLY_F4);
 
@@ -904,7 +862,6 @@ MATCH static void Area_AngelTowerSkyWhiteOut(void) {
 
 /* Scales the 0x100 colours of the palette source window by scale (0x80 is unity)
  * into the working copy, then flags the upload. */
-/* func_801F5388 */
 MATCH static void Area_AngelTowerShadePalette(s32 scale) {
     u16*       dest;
     const u16* src;
@@ -929,7 +886,6 @@ MATCH static void Area_AngelTowerShadePalette(s32 scale) {
     g_GfxPalettePending = 1;
 }
 
-/* func_801F5428 */
 MATCH static void Area_DrawGradient(s32 colors) {
     POLY_G4* polygon;
     s32      texture_page;
@@ -986,7 +942,6 @@ MATCH void func_801F5608(void) {
     }
 }
 
-/* func_801F56EC */
 MATCH static void Area_ShowEntryDenied(void) {
     UI_MessageStartArea(SYS_TestFlag(g_SceneFlags, 4) ? MSG_AREA082_ENTRY_DENIED_HOLY_GROUND : MSG_AREA082_ENTRY_DENIED_PERMIT);
     g_GameStateIndex = GAME_REQUEST_MESSAGE;

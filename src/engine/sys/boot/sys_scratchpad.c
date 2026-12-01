@@ -3,7 +3,6 @@
 #include <inline_c.h>
 
 /* Arms the scratch task for a panel record. */
-/* func_8015AC8C */
 MATCH void SYS_InitScratchpad(u8* panel) {
     Actor* work;
     s32    value;

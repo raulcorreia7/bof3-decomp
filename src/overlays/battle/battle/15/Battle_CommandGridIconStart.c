@@ -2,7 +2,6 @@
 #define FAKE_RELOAD_SELF
 #include "battle_15.h"
 
-/* func_800ADD44 */
 MATCH void Battle_CommandGridIconStart(void) {
     volatile PartyMember* work;
     /* FAKE: retail holds the armed work pointer in a0. */

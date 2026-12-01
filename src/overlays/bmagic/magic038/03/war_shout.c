@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-/* func_801EEC70 */
 MATCH static void BMagic_WarShoutStart(void) {
     u16          i;
     u8           slot;
@@ -46,7 +45,6 @@ MATCH static void BMagic_WarShoutStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-/* func_801EEE14 */
 MATCH static void BMagic_WarShoutRally(void) {
     u8           i;
     u8           slot;
@@ -91,11 +89,8 @@ MATCH static void BMagic_WarShoutRally(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-/* func_801EF0D0 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF114 */
 MATCH static void BMagic_WarShoutMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicWarShoutMoteHandlers + 1, SELF(PartyMember)->header.step);
@@ -105,7 +100,6 @@ MATCH static void BMagic_WarShoutMoteRun(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EF1AC */
 MATCH static void BMagic_WarShoutMoteAppear(void) {
     u8           timer;
     s8           tint;
@@ -142,7 +136,6 @@ MATCH static void BMagic_WarShoutMoteAppear(void) {
     }
 }
 
-/* func_801EF3BC */
 MATCH static void BMagic_WarShoutMoteRise(void) {
     PartyMember* member;
 
@@ -169,7 +162,6 @@ MATCH static void BMagic_WarShoutMoteRise(void) {
 }
 
 /* Circles the effect round the battler on its two counters, bobbing it by a radius of 0x800, and at the 256th step darkens it and advances the step. */
-/* func_801EF590 */
 MATCH static void BMagic_WarShoutMoteCircle(void) {
     PartyMember* member;
     s8           tint;
@@ -194,7 +186,6 @@ MATCH static void BMagic_WarShoutMoteCircle(void) {
     }
 }
 
-/* func_801EF710 */
 MATCH static void BMagic_WarShoutMoteFade(void) {
     PartyMember* member;
     s8           tint = -0x80;
@@ -217,7 +208,6 @@ MATCH static void BMagic_WarShoutMoteFade(void) {
 
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
-/* func_801EF8B8 */
 MATCH static void BMagic_DispatchEffectStepAt11(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), 2, g_Self);
 }

@@ -11,7 +11,6 @@ static s8  Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y);
 static s8  Scene_MountBoumoreSecondBegin(s32 x, s32 y);
 #include "area/map.h"
 
-/* func_801FB268 */
 MATCH static void Scene_Mode7Run(void) {
     u8  slot;
     s8  staged_index;
@@ -145,7 +144,6 @@ MATCH static void Scene_Mode7Run(void) {
     }
 }
 
-/* func_801FB8A4 */
 MATCH static void Scene_Mode8Run(void) {
     u8 slot;
 
@@ -387,7 +385,6 @@ MATCH static void Scene_Mode8Run(void) {
     }
 }
 
-/* func_801FC1D0 */
 MATCH static s32 Scene_SpawnStandInAtMember(s32 member_index) {
     s32    actor_index;
     s16    height;
@@ -453,7 +450,6 @@ MATCH static void func_801FC410(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-/* func_801FC4AC */
 MATCH static void Scene_WyndiaLowerBegin(void* entity, void* bits) {
     Game_SetScriptActive();
     SYS_SetFlag(bits, 20U);
@@ -461,27 +457,22 @@ MATCH static void Scene_WyndiaLowerBegin(void* entity, void* bits) {
     g_ScenarioState.step     = 0;
 }
 
-/* func_801FC4F4 */
 MATCH static void Scene_SetFlag16ThenContinue(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x10);
 }
 
-/* func_801FC520 */
 MATCH static void Scene_SetFlag17ThenContinue(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x11);
 }
 
-/* func_801FC54C */
 MATCH static void Scene_SetFlag18ThenContinue(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x12);
 }
 
-/* func_801FC578 */
 MATCH static void Scene_SetFlag19ThenContinue(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x13);
 }
 
-/* func_801FC5A4 */
 MATCH static s32 Scene_BeginStep6WhenFourFlagsSet(void) {
     if ((D_80144EA2 & 0xF) == 0xF) {
         Game_SetScriptActive();
@@ -492,7 +483,6 @@ MATCH static s32 Scene_BeginStep6WhenFourFlagsSet(void) {
     return 0;
 }
 
-/* func_801FC5FC */
 MATCH static void Scene_GiveFlier(void) {
     Item_VitalAdd(VITAL_ITEM_FLIER);
     MESSAGE_START_WAIT(MSG_SCENA03_047);
@@ -505,11 +495,9 @@ MATCH static void Scene_GiveFlier(void) {
     SND_BGMResume(g_SndBGMId);
 }
 
-/* func_801FC688 */
 MATCH static void Scene_ModeIdle_801FC688(void) {
 }
 
-/* func_801FC690 */
 MATCH static s32 Scene_GenmelPart2Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 6;
@@ -517,7 +505,6 @@ MATCH static s32 Scene_GenmelPart2Begin(void) {
     return 0;
 }
 
-/* func_801FC6C4 */
 MATCH static s32 Scene_Mode7Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.timer_06 = 30;
@@ -526,7 +513,6 @@ MATCH static s32 Scene_Mode7Begin(void) {
     return 0;
 }
 
-/* func_801FC704 */
 MATCH static s8 Scene_Scenario3TestStepTrigger(s32 entry_x, s32 entry_y) {
     /* kept: the LOHU halfword compare matches retail; the plain u16 lvalue adds four bytes. */
     switch (g_GameAreaId) {
@@ -546,7 +532,6 @@ MATCH static s8 Scene_Scenario3TestStepTrigger(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-/* func_801FC7EC */
 MATCH static s32 Scene_MountMyrnegBegin(s32 entry_x, s32 entry_y) {
     u8 state;
 
@@ -569,7 +554,6 @@ MATCH static s32 Scene_MountMyrnegBegin(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-/* func_801FC8AC */
 MATCH static s32 Scene_WyndiaCastleBasementBeginAtStep10(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 7) == 0) {
         if (((entry_y >> 0x10) - 7) < 2U) {
@@ -586,7 +570,6 @@ MATCH static s32 Scene_WyndiaCastleBasementBeginAtStep10(s32 entry_x, s32 entry_
     return 0;
 }
 
-/* func_801FC944 */
 MATCH static s8 Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 21) == 0) {
         if (entry_y == TO_COORD(65) + COORD_HALF) {
@@ -602,7 +585,6 @@ MATCH static s8 Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-/* func_801FC9DC */
 MATCH static s8 Scene_EygnockRoadBegin(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 24) == 0) {
         if (entry_x == TO_COORD(58) + COORD_HALF) {
@@ -635,7 +617,6 @@ MATCH static s8 Scene_EygnockRoadBegin(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-/* func_801FCAB8 */
 MATCH static s8 Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 26) != 0) {
         if ((entry_x >> 0x10) == 21) {
@@ -649,7 +630,6 @@ MATCH static s8 Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-/* func_801FCB4C */
 MATCH static s8 Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 0x1B) == 0) {
         if (g_GameCellType != 2) {
@@ -683,7 +663,6 @@ MATCH static s8 Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y) {
 
 #include "overlays/scenario/shared/Scene_ShowMessage.h"
 
-/* func_801FCCDC */
 MATCH static s8 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_MOUNT_BOUMORE_SECOND) {
         return Scene_MountBoumoreSecondBegin(x, y);
@@ -691,7 +670,6 @@ MATCH static s8 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801FCD1C */
 MATCH static s8 Scene_MountBoumoreSecondBegin(s32 x, s32 y) {
     if (SYS_TestFlag(g_SceneFlags, 30) == 0) {
         if (y == TO_COORD(73)) {
@@ -708,7 +686,6 @@ MATCH static s8 Scene_MountBoumoreSecondBegin(s32 x, s32 y) {
 }
 
 /* needs: D_801FD030 and g_SceneScenario3TestCellTriggerHandlers declarations. */
-/* func_801FCDB4 */
 MATCH static s8 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
     s8  index;
     s32 result;
@@ -723,7 +700,6 @@ MATCH static s8 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
     return result;
 }
 
-/* func_801FCE18 */
 MATCH void Scene_Mode7BeginWithMessage(void) {
     MESSAGE_START_WAIT(MSG_SCENA03_025);
     Game_SetScriptActive();
@@ -732,7 +708,6 @@ MATCH void Scene_Mode7BeginWithMessage(void) {
     g_ScenarioState.step     = 0;
 }
 
-/* func_801FCE6C */
 MATCH void Party_ResetToRyuYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, EMI_FAMILY_PL);
     g_PartyFieldOrder[0]  = GAME_NONE;
@@ -745,7 +720,6 @@ MATCH void Party_ResetToRyuYoung(void) {
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);
 }
 
-/* func_801FCEDC */
 MATCH void Party_JoinNinaYoung(void) {
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
 }

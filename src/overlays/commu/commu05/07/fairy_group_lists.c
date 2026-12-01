@@ -1,6 +1,5 @@
 #include "commu05_07.h"
 
-/* func_801D129C */
 MATCH void Fairy_DrawBirthPage(s16 x, s16 y, u8 group) {
     s32 i;
     s16 row_y;
@@ -27,7 +26,6 @@ MATCH void Fairy_DrawBirthPage(s16 x, s16 y, u8 group) {
     }
 }
 
-/* func_801D14C8 */
 MATCH void Fairy_DrawUpdatePage(s16 x, s16 y, u8 group) {
     s32 i;
     s32 j;
@@ -58,7 +56,6 @@ next:
     }
 }
 
-/* func_801D1670 */
 MATCH static void Fairy_DrawReportStrip(s16 x, s16 y, u16 u, u16 v, u8 width) {
     SPRT* sprite;
 
@@ -72,7 +69,6 @@ MATCH static void Fairy_DrawReportStrip(s16 x, s16 y, u16 u, u16 v, u8 width) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-/* func_801D1724 */
 MATCH void Fairy_DrawReportFrame(u16 x, u16 y) {
     s32 dy;
     s32 i;

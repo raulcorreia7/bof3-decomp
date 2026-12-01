@@ -33,7 +33,6 @@ MATCH static s8 func_801ADC98(void) {
 
 /* K&R call forwards a0 untouched to the callee. */
 
-/* func_801ADCF4 */
 /* Spawns a type 0x32 actor that starts on the actor in the given slot. */
 MATCH void Actor_SpawnToss(u8 source_slot) {
     SELF(Actor)->param.value = Actor_FindFreeSpawned();

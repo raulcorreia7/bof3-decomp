@@ -11,7 +11,6 @@ extern u8 D_801F2C04[];
  * third channel by its own address. */
 extern u8 D_801F52C5[];
 extern u8 D_801F52C6[];
-/* D_801F52D0 */
 extern u8 g_AreaModeHandlers[];
 extern u8 D_801F52E0[];
 
@@ -28,7 +27,6 @@ extern AreaQuadCell D_801F52F4[];
 #define AREA_QUAD_PART_WORD     (AREA_QUAD_PART_TAG | AREA_QUAD_PART_TILE)
 extern u8 D_801F532C[];
 
-/* func_801F3D18 */
 void Area_LightColumnCopyFrame(s32);
 
 /* One bit per spawn-gate flag byte. */
@@ -45,7 +43,6 @@ extern u8 D_801F56D0[];
 /* The event phase the countdown picks, added to 0x5C to index the spawn-gate flags. */
 extern u8 D_801F56F8;
 
-/* func_801F30C0 */
 void      Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle);
 extern u8 D_801F52C4[];
 

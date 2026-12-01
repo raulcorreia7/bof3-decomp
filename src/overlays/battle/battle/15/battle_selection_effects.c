@@ -4,7 +4,6 @@
 /* Selection record at 0x800B65F8: a u16 id followed by the handler word that
  * D_800B65FC exposes as BattleSelectionAction. */
 
-/* func_800AE1F8 */
 MATCH void Battle_LoadSelectionEffect(s32 selection_index) {
     volatile u16* flags;
     u16           value;
@@ -16,7 +15,6 @@ MATCH void Battle_LoadSelectionEffect(s32 selection_index) {
     }
 }
 
-/* func_800AE260 */
 MATCH void Battle_AllocActionEffect(u16 selection, u32 payload) {
     u8* steps;
     u32 slot;
@@ -42,13 +40,11 @@ MATCH void func_800AE2D4(u32 selection) {
     }
 }
 
-/* func_800AE34C */
 MATCH void Battle_RunEffectMode(void) {
     g_BattleEffectActorModeHandlers[SELF(PartyMember)->header.mode]();
 }
 
 /* Starts the battle screen fade. */
-/* func_800AE390 */
 MATCH static void Battle_StartScreenFade_800AE390(void) {
     PartyMember* work;
 

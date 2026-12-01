@@ -10,12 +10,10 @@ static void Area_ContestRingDrawCone(AreaRing* ring);
 
 /* area080's code in link order: one translation unit for the whole .text run. */
 
-/* func_801F2C04 */
 MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F3DAC, SELF(Actor)->header.mode);
 }
 
-/* func_801F2C48 */
 MATCH void Area_ContestRingStart(void) {
     Actor*    work;
     AreaRing* ring;
@@ -37,7 +35,6 @@ MATCH void Area_ContestRingStart(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801F2D34 */
 MATCH static void Area_ContestRingFadeIn(void) {
     u8 remaining;
 
@@ -52,7 +49,6 @@ MATCH static void Area_ContestRingFadeIn(void) {
     }
 }
 
-/* func_801F2DE0 */
 MATCH static void Area_ContestRingSparks(void) {
     u8 remaining;
 
@@ -68,7 +64,6 @@ MATCH static void Area_ContestRingSparks(void) {
     }
 }
 
-/* func_801F2E7C */
 MATCH static void Area_ContestRingWiden(void) {
     s16 radius;
     u8  timer;
@@ -89,7 +84,6 @@ MATCH static void Area_ContestRingWiden(void) {
     }
 }
 
-/* func_801F2F50 */
 MATCH static void Area_ContestRingFollow(void) {
     u8 remaining;
 
@@ -105,7 +99,6 @@ MATCH static void Area_ContestRingFollow(void) {
     }
 }
 
-/* func_801F3018 */
 MATCH static void Area_ContestRingFadeOut(void) {
     u8 remaining;
 
@@ -124,7 +117,6 @@ MATCH static void Area_ContestRingFadeOut(void) {
 
 /* Fill the screen above and below the ring with its band shade and draw the
  * band between each pair of ring points. */
-/* func_801F31A0 */
 MATCH static void Area_ContestRingDraw(AreaRing* ring) {
     POLY_F4* poly;
     TILE*    tile;
@@ -193,7 +185,6 @@ MATCH static void Area_ContestRingDraw(AreaRing* ring) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-/* func_801F33DC */
 MATCH static void Area_ContestRingDrawCone(AreaRing* ring) {
     POLY_F3* poly;
     u8       shade;
@@ -269,7 +260,6 @@ MATCH static void Area_DrawSpark(AreaSparkSlot* spark) {
     }
 }
 
-/* func_801F3834 */
 MATCH static void Area_ClearSparks(void) {
     s32 index;
 
@@ -281,7 +271,6 @@ MATCH static void Area_ClearSparks(void) {
     } while ((index & BYTE_MASK) < AREA_SPARK_SLOT_COUNT);
 }
 
-/* func_801F3870 */
 MATCH static void Area_ContestSparksStep(void) {
     u8  index;
     s16 height;
@@ -309,7 +298,6 @@ MATCH static void Area_ContestSparksStep(void) {
     } while ((index & BYTE_MASK) < AREA_SPARK_SLOT_COUNT);
 }
 
-/* func_801F395C */
 MATCH static void Area_ContestSparkEmit(void) {
     u8       scratch[0x30];
     CVECTOR* colors;
@@ -356,7 +344,6 @@ MATCH static void Area_ContestSparkEmit(void) {
     }
 }
 
-/* func_801F3B98 */
 MATCH static void* Area_FindFreeSpark(void) {
     u8 i;
 
@@ -374,7 +361,6 @@ MATCH static void* Area_FindFreeSpark(void) {
     return 0;
 }
 
-/* func_801F3BF4 */
 MATCH static void Area_AnswerPickMessageScript(void) {
     g_UIMessageRequest = g_AreaAnswerScriptMessages[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
@@ -387,7 +373,6 @@ MATCH static void Area_AnswerPickMessageScript(void) {
     }
 }
 
-/* func_801F3C44 */
 MATCH static void Area_AnswerPickMessageScript_801F3C44(void) {
     g_UIMessageRequest = D_801F4498[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
@@ -400,7 +385,6 @@ MATCH static void Area_AnswerPickMessageScript_801F3C44(void) {
     }
 }
 
-/* func_801F3C94 */
 MATCH static void Area_AnswerPickMessageScript_801F3C94(void) {
     g_UIMessageRequest = D_801F449C[g_UIMessageChoice];
     switch (g_UIMessageChoice) {

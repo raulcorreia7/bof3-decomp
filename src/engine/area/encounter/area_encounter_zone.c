@@ -1,7 +1,6 @@
 /* The encounter zone lookup and the actor drawing beside it. */
 #include "engine/game/00/game_00.h"
 
-/* func_801A0490 */
 MATCH u8* Area_EncounterFindZoneOf(s32 map_x, s32 map_y, s32 table_index) {
     s32 x;
     s32 y;

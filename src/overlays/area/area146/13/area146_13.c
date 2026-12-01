@@ -4,7 +4,6 @@
 
 /* area146's code in link order: one translation unit for the whole .text run. */
 
-/* func_801F2C04 */
 MATCH static s32 Area_EnterRelayPointPortal(void) {
     Game_RequestAreaChange(AREA_ID_RELAY_POINT_A_PORTAL, TO_COORD(12) + COORD_HALF, TO_COORD(88), AREA_ENTRY_MAP_LOADING | FACING_UP);
 }
@@ -30,14 +29,12 @@ MATCH s32 func_801F2C9C(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801F2D50 */
 MATCH static void Area_ContainerYardStartEvent2CSelection4(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 4;
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F2D90 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_SnapToGround.h"

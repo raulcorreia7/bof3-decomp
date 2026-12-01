@@ -10,7 +10,6 @@
  * is a byte cursor, so this image views it as the record it addresses. */
 #define g_ScriptWorkRecord ((Actor*)g_ScriptWorkRecord)
 
-/* D_801F3824 */
 extern u8 g_AreaModeHandlers[];
 
 /* The first row of the trigger band in the shared Area_TestStepTrigger body. */

@@ -1,6 +1,5 @@
 #include "engine/slus/slus.h"
 
-/* func_8015D820 */
 /* Plays a cue when the leader is within a range band of the actor. */
 MATCH void Actor_PlayCueByDistance(u16 cue_id, u16 index) {
     if (COORD_INT(g_Game.members[0].pos.x) <= COORD_INT(g_Actors[index].pos.x) + 22 && COORD_INT(g_Game.members[0].pos.x) >= COORD_INT(g_Actors[index].pos.x) - 22 &&

@@ -6,7 +6,6 @@
 
 #include "overlays/area/worlds/world02.h"
 
-/* D_801F3B44 */
 extern Callback g_AreaSubStepHandlers[];
 
 /* The spiral's signed rotation step of each of the three rings. */

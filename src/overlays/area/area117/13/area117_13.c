@@ -1,12 +1,10 @@
 /* area117: one source file; the bytes show no boundary inside this image. */
 #include "area117_13.h"
 
-/* func_801F2C1C */
 MATCH static void Area_FactoryEntranceGateRun(void) {
     SYS_DISPATCH_BYTE(D_801F4624, SELF(Actor)->header.step);
 }
 
-/* func_801F2C60 */
 MATCH static void Area_FactoryEntranceGateStart(void) {
     s16 screen_y;
 
@@ -30,7 +28,6 @@ MATCH static void Area_FactoryEntranceGateStart(void) {
     Area_FactoryEntranceDrawGate();
 }
 
-/* func_801F2E08 */
 MATCH static void Area_FactoryEntranceGateWait(void) {
     if (g_AreaSceneMode != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
@@ -53,12 +50,10 @@ MATCH static void Area_FactoryEntranceGateWait(void) {
 
 #include "overlays/area/shared/Area_ScreenSlideUpStep.h"
 
-/* func_801F2F00 */
 MATCH static void Area_FactoryEntranceGateSlideOut(void) {
     AREA_SCREEN_SLIDE_UP_STEP(Area_FactoryEntranceDrawGate);
 }
 
-/* func_801F2F5C */
 MATCH static void Area_FactoryEntranceGateOpen(void) {
     if (abs(g_Game.members[0].pos.x.fixed - TO_COORD_HALF(2)) > TO_COORD_HALF(1)) {
         goto set;
@@ -85,12 +80,10 @@ static void Area_FactoryEntrancePanelHidden(void);
 static void Area_FactoryEntranceDrawPanel(s32 tile, s32 offset);
 static void Area_FactoryEntranceDrawPanelLine(void);
 
-/* func_801F3024 */
 MATCH static void Area_FactoryEntranceGateRaise(void) {
     AREA_SCREEN_SLIDE_DOWN_STEP(Area_FactoryEntranceGateWait, Area_FactoryEntranceDrawGate);
 }
 
-/* func_801F30AC */
 MATCH static void Area_FactoryEntranceGateClosed(void) {
     if (SYS_TestFlag(D_80144ED0, 12) != 0) {
         /* The map bundle's width byte, include/area/area.h. */
@@ -101,7 +94,6 @@ MATCH static void Area_FactoryEntranceGateClosed(void) {
     Area_FactoryEntranceDrawGate();
 }
 
-/* func_801F314C */
 MATCH static void Area_FactoryEntranceDrawGate(void) {
     POLY_FT4* prim;
     long      depth;
@@ -135,12 +127,10 @@ MATCH static void Area_FactoryEntranceDrawGate(void) {
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_FT4));
 }
 
-/* func_801F33B4 */
 MATCH static void Area_FactoryEntrancePanelRun(void) {
     SYS_DISPATCH_BYTE(D_801F4624 + 0x20, SELF(Actor)->header.step);
 }
 
-/* func_801F33F8 */
 MATCH static void Area_FactoryEntrancePanelStart(void) {
     SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
     SELF(Actor)->pos.x.fixed = TO_COORD(D_801F4658[SELF(Actor)->param.value * 2]);
@@ -154,7 +144,6 @@ MATCH static void Area_FactoryEntrancePanelStart(void) {
     }
 }
 
-/* func_801F34C8 */
 MATCH static void Area_FactoryEntrancePanelShown(void) {
     u8* flags;
 
@@ -167,7 +156,6 @@ MATCH static void Area_FactoryEntrancePanelShown(void) {
     Area_FactoryEntranceDrawPanelLine();
 }
 
-/* func_801F3590 */
 MATCH static void Area_FactoryEntrancePanelFall(void) {
     SELF(Actor)->timer--;
     if (SELF(Actor)->timer == 0) {
@@ -178,7 +166,6 @@ MATCH static void Area_FactoryEntrancePanelFall(void) {
     Area_FactoryEntranceDrawPanelLine();
 }
 
-/* func_801F364C */
 MATCH static void Area_FactoryEntrancePanelHidden(void) {
     if (SYS_TestFlag(D_80144ED0, D_801F463C[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
@@ -189,13 +176,11 @@ MATCH static void Area_FactoryEntrancePanelHidden(void) {
 
 #include "overlays/area/shared/Area_FadingCellStep.h"
 
-/* func_801F36CC */
 MATCH static void Area_FactoryEntrancePanelRise(void) {
     AREA_FADING_CELL_STEP(D_801F4640, Area_FactoryEntranceDrawPanel, Area_FactoryEntranceDrawPanelLine);
 }
 
 /* Lays the textured quad over the neighbouring cells at the actor's position. */
-/* func_801F3884 */
 MATCH static void Area_FactoryEntranceDrawPanel(s32 tile, s32 offset) {
     POLY_FT4* prim;
     long      depth;
@@ -229,7 +214,6 @@ MATCH static void Area_FactoryEntranceDrawPanel(s32 tile, s32 offset) {
 }
 
 /* Draws the actor's cell outline with a projected line and resets its draw mode. */
-/* func_801F3AF8 */
 MATCH static void Area_FactoryEntranceDrawPanelLine(void) {
     LINE_F2* prim;
     long     depth;
@@ -259,33 +243,28 @@ MATCH static void Area_FactoryEntranceDrawPanelLine(void) {
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
-/* func_801F3D70 */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
     Area_ClaimPartyActor(2, (D_801F4624 + 0x3Cu), 3);
 }
 
 /* Area_ClaimPartySlot2Type4 */
 /* Area_ClaimPartySlot2Type4 */
-/* func_801F3DF0 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
     Area_ClaimPartyActor(2, (D_801F4624 + 0x48u), 4);
 }
 
 /* Area_ClaimPartySlot2Type5 */
 /* Area_ClaimPartySlot2Type5 */
-/* func_801F3E70 */
 MATCH static void Area_ClaimPartySlot2Type5(void) {
     Area_ClaimPartyActor(2, (D_801F4624 + 0x48u), 5);
 }
 
 /* Area_ClaimPartySlot2Type2 */
 /* Area_ClaimPartySlot2Type2 */
-/* func_801F3EF0 */
 MATCH static void Area_ClaimPartySlot2Type2(void) {
     Area_ClaimPartyActor(2, (D_801F4624 + 0x54u), 2);
 }
 
-/* func_801F3F70 */
 MATCH static void Area_HiddenFactoryStartEvent2CSelection5(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 5;
@@ -293,7 +272,6 @@ MATCH static void Area_HiddenFactoryStartEvent2CSelection5(void) {
 
 #include "overlays/area/shared/UI_MessageClearRequest.h"
 
-/* func_801F3FF0 */
 MATCH static void Area_AnswerPickMessageScript(void) {
     s8 choice;
 

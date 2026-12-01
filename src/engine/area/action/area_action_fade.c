@@ -1,7 +1,6 @@
 /* The fade action steps, the find display and the fade. */
 #include "engine/game/00/game_00.h"
 
-/* func_801AD90C */
 MATCH void AreaAction_ShowFind(void) {
     u8     message_id;
     Actor* spad;
@@ -20,7 +19,6 @@ MATCH void AreaAction_ShowFind(void) {
     }
 }
 
-/* func_801AD9C4 */
 MATCH void AreaAction_WaitMessageFade(void) {
     if (g_SysThreads[0].tail.game_entry.request == GAME_REQUEST_MESSAGE) {
         return;
@@ -29,7 +27,6 @@ MATCH void AreaAction_WaitMessageFade(void) {
     SELF(Actor)->work[1] = AREA_ACTION_FADE_STEP_FADE;
 }
 
-/* func_801AD9F0 */
 MATCH void AreaAction_Fade(void) {
     Actor* work;
     Actor* area;

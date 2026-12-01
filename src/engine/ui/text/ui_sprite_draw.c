@@ -1,7 +1,6 @@
 /* The sprite rectangle and the sprite draw runs. */
 #include "engine/game/00/game_00.h"
 
-/* func_801AF270 */
 MATCH UvRect* UI_SpriteGetRect(u8 sprite_id, u8 flags) {
     if (flags & BYTE_MASK)
         return &g_UISpriteRects832[sprite_id & BYTE_MASK];

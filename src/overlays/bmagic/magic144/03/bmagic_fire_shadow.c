@@ -4,7 +4,6 @@
 static void Effect_DrawFlameColumn(void);
 static void BMagic_WallOfFireDrawGlow(void);
 
-/* func_801EF294 */
 MATCH void BMagic_WallOfFireDrawShadow(void) {
     POLY_G3* prim;
     long     depth;
@@ -43,12 +42,10 @@ MATCH void BMagic_WallOfFireDrawShadow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801EF510 */
 MATCH void BMagic_WallOfFireSlotUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicWallOfFireSlotModeHandlers, 1, g_Self);
 }
 
-/* func_801EF554 */
 MATCH void BMagic_WallOfFireFlameUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicWallOfFireFlameStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -59,7 +56,6 @@ MATCH void BMagic_WallOfFireFlameUpdate(void) {
 
 #include "overlays/bmagic/shared/Effect_StartAtTarget.h"
 
-/* func_801EF654 */
 MATCH void BMagic_WallOfFireFlameGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(4, 0x11);
 }
@@ -68,11 +64,8 @@ MATCH void BMagic_WallOfFireFlameGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownByTwoEndAtOne.h"
 
-/* func_801EF818 */
-
 #include "overlays/bmagic/shared/Effect_DrawFlameColumn.h"
 
-/* func_801EFF74 */
 MATCH void BMagic_WallOfFireGlowUpdate(void) {
     PartyMember* work;
     u16          x;
@@ -98,7 +91,6 @@ MATCH void BMagic_WallOfFireGlowUpdate(void) {
 
 #include "overlays/bmagic/shared/Effect_AppearAtTarget.h"
 
-/* func_801F00A0 */
 MATCH void BMagic_WallOfFireGlowGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(2, 0x10);
 }
@@ -107,7 +99,6 @@ MATCH void BMagic_WallOfFireGlowGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_TickCounter.h"
 
-/* func_801F01D0 */
 MATCH static void BMagic_WallOfFireDrawGlow(void) {
     POLY_G3* prim;
     s32      i;
@@ -132,8 +123,6 @@ MATCH static void BMagic_WallOfFireDrawGlow(void) {
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G3));
     }
 }
-
-/* func_801F046C */
 
 Callback g_BMagicWallOfFireTargetStepHandlers[4] = {BMagic_WallOfFireTargetSpawn, BMagic_WallOfFireTargetHit, Effect_StepOnOwnTickFlag, BMagic_WallOfFireTargetEnd};
 

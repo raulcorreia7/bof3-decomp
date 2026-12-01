@@ -11,13 +11,11 @@
 extern u8   D_80144908[];
 extern s16  D_801492DA;
 extern u8   D_80181BD7;
-/* D_801F6C04 */
 extern char g_FormatString[];
 extern char D_801F6C08[];
 extern char D_801F6C10[];
 
 /* A scene rectangle the panel draws: position and size. */
-/* D_801FE7CC */
 extern RectU16 g_ItemWindowBoxes[];
 extern u8      D_801FE804[2];
 extern u8      D_801FE808[2];
@@ -43,7 +41,6 @@ ASSERT_SIZE(SceneTriggerRow, 6);
 
 extern u8 D_8014554F[];
 
-/* D_801FE80C */
 extern SceneTriggerRow D_801FE894[16];
 
 extern u8 D_801FE938[];
@@ -57,7 +54,6 @@ extern u8  D_801FE970[3];
 extern u16 D_801FE974[3];
 extern u8  D_801FE9D8;
 extern u8  D_801FE9DC;
-/* D_801FE97C */
 
 /* The two end-of-pan actors of Scene_Mode12Run: spawn a type 0x13 actor on layer 0x40 with the given x and z scene rotation and the current y. */
 #define SCENA10_SPAWN_ANGLED_ACTOR(angle_x, angle_z)                                  \

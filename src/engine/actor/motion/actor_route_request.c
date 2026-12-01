@@ -1,7 +1,6 @@
 /* The route request of an actor. */
 #include "engine/game/00/game_00.h"
 
-/* func_801B5BDC */
 MATCH void Actor_RequestRoute(u8 route_index) {
     u32 index;
 
@@ -14,7 +13,6 @@ MATCH void Actor_RequestRoute(u8 route_index) {
     SELF(Actor)->mirror = s_RouteStepScratch[index + 1];
 }
 
-/* func_801B5C54 */
 MATCH void* Actor_FindExamineRecord(void) {
     Actor*    work;
     TileRuns* entry;

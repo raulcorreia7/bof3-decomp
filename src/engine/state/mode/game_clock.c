@@ -1,7 +1,6 @@
 /* The game clock and the camera ease to rest. */
 #include "engine/game/00/game_00.h"
 
-/* func_80198CAC */
 MATCH void Game_UpdateClock(void) {
     GameClock* clock;
     GameClock* timer1;
@@ -82,7 +81,6 @@ MATCH void Game_UpdateClock(void) {
     }
 }
 
-/* func_80198F1C */
 MATCH void Game_CameraOrbitByPad(void) {
     if ((g_PadStates[0].held & g_InputMasks[FIELD_INPUT_VIEW]) == 0) {
         if (g_AreaCameraAngle.vz >= ANGLE_45 + 1) {
@@ -114,7 +112,6 @@ MATCH void Game_CameraOrbitByPad(void) {
     }
 }
 
-/* func_801990D0 */
 MATCH void Game_EaseCameraToRest(void) {
     s16* pos_x;
     u16* mirror_x;

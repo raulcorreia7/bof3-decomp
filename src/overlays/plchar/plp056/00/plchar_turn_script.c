@@ -2,7 +2,6 @@
 #include "plp056_00.h"
 #include "engine/game/00/game_00.h"
 
-/* func_801CE404 */
 MATCH void PlChar_RunRyuRouteMode(void) {
     g_PlCharRyuRouteModeStepHandlers[SELF(Actor)->header.step]();
 }
@@ -11,7 +10,6 @@ MATCH void PlChar_RunRyuRouteMode(void) {
 
 #include "overlays/plchar/shared/func_801CE628.h"
 
-/* func_801CE72C */
 MATCH void PlChar_RunWalkInteractMode(void) {
     SYS_DISPATCH_TASK(g_PlCharWalkInteractModeHandlers, 2, g_Self);
 }

@@ -15,7 +15,6 @@ MATCH void Game_RequestAreaChange(u16 area_id, u32 entry_x, u32 entry_y, u8 entr
 }
 
 /* Enters an area: keeps the last position, starts its music, loads it when it changed, then sets up the view, party and entry walk. */
-/* func_8019FAA0 */
 MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing) {
     AreaLoad* entry;
     u16       world_flags;

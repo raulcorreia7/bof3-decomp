@@ -1,7 +1,6 @@
 /* The setup chain skip and the if skip. */
 #include "engine/game/00/game_00.h"
 
-/* func_801A4798 */
 /* Steps over a 0xF0 or 0xF1 block. */
 MATCH u8* Area_SkipSetupIf(u8* script) {
     u8 opcode;

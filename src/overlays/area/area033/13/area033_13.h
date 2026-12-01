@@ -30,17 +30,13 @@ extern u8 D_801F4FA0[];
 /* The world map marker rows the step handler selects by a controller mask. */
 extern WorldMapMarker D_801F4FF8[6];
 extern void (*D_801F5010[])(void);
-/* D_801F501C */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
-/* D_801F502C */
 extern void (*g_AreaMode2Handlers[])(void);
 #define AREA_HUD_MASK_TABLE D_801F4FF8
 
-/* func_801F34EC */
 void Area_Update(void);
 /* The value of area update step in the shared Area_Update body. */
 
-/* func_801F3FF8 */
 void Area_WorldMapDrawHUD(s16 x, s16 y);
 
 #include "overlays/area/shared/world_cloud.h"

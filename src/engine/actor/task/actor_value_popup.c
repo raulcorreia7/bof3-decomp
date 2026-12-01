@@ -1,7 +1,6 @@
 /* The value popup digits, the shatter start and run, and the task mode run. */
 #include "engine/game/00/game_00.h"
 
-/* func_8019F2CC */
 MATCH void Actor_ValuePopupRun(void) {
     g_ActorValuePopupModeHandlers[SELF(Actor)->header.mode]();
 }
@@ -82,7 +81,6 @@ MATCH void Actor_ValuePopupBounce(void) {
 }
 
 /* Draws the formatted work-record byte as 8x8 digit sprites starting at (x, y). */
-/* func_8019F5B8 */
 MATCH void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
     SPRT* sprt;
     s32   index;
@@ -111,7 +109,6 @@ MATCH void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
     } while (g_UITextFormatBuffer[next & BYTE_MASK] != STRING_END);
 }
 
-/* func_8019F75C */
 /* Copies the actor's model, builds its shards and starts the dust with a 16-frame timer. */
 MATCH void Actor_ShatterStart(void) {
     /* FAKE: unused frame, 8 bytes. */
@@ -137,7 +134,6 @@ MATCH void Actor_ShatterStart(void) {
     SELF(Actor)->timer = 16;
 }
 
-/* func_8019F818 */
 /* Spins the shards and runs the dust of a broken actor. */
 MATCH void Actor_ShatterRun(Actor* actor) {
     Actor_ShatterSpinShards();
@@ -185,7 +181,6 @@ MATCH void func_8019F840(void) {
     }
 }
 
-/* func_8019F98C */
 MATCH void Actor_RunTaskMode(void) {
     g_TaskModeHandlers[SELF(Actor)->header.mode]();
 }

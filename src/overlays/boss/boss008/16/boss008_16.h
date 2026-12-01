@@ -11,14 +11,11 @@ extern u8       D_800C264C[];
 extern u16      D_800C2658[];
 extern Callback D_800C26A8[];
 extern Callback D_800C26B0[];
-/* D_800C2744 */
 extern Callback g_BossEnemy4ModeHandlers[];
-/* D_800C2774 */
 extern Callback g_BossEnemyScriptEnemy4ModeHandlers[];
 
 /* The enemy-work mode dispatch each installer publishes at script_handler. */
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss008+16.toml. */
-/* D_801EB630 */
 
 /* The end-of-battle setup of one enemy slot. */
 #define BOSS008_END_BATTLE_BEGIN(slot)          \

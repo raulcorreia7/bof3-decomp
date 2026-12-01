@@ -16,9 +16,7 @@ extern u8          D_801F64E9[]; /* the y byte of each D_801F64E8 row */
 /* The area ids the message step looks the current area up in. */
 extern u16         D_801F67BC[4];
 extern Callback    D_801F67C4[];
-/* D_801F67D8 */
 extern Callback    g_AreaModeHandlers[];
-/* D_801F67F0 */
 extern Callback    g_AreaSubStepHandlers[];
 extern u8          D_801F6800[]; /* one four-byte sprite cell per id: w, h, u0, v0 */
 #define AREA_HUD_SPRITE_CELLS D_801F6800
@@ -29,19 +27,15 @@ extern WorldMapMarker D_801F6858[6];
 extern TorchGaugeCells D_801F2C04;
 extern Callback        D_801F6870[];
 extern Callback        D_801F6894[];
-/* D_801F689C */
 extern Callback        g_AreaStepGaugeHandlers[];
 
 /* sig-kept: the retail walk step tests the result unextended; the engine's s8 return adds an sll/sra. */
-/* func_801A79A4 */
 s32 Area_TestStepHooks(s32 handler_x, s32 handler_y);
 
-/* func_801F35D0 */
 void Area_Update(void);
 
 #define AREA_TURN_SYNC Area_FollowLeaderDraw
 
-/* func_801F60F4 */
 void Area_DrawRisingGroundQuad(void* actor);
 
 extern u8 D_801F68B8[];

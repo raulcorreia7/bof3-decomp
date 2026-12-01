@@ -2,7 +2,6 @@
 #include "scena14_00.h"
 #include "area/map.h"
 
-/* func_801F88DC */
 MATCH void Scene_OasisRun(void) {
     u8* mode;
 

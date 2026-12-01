@@ -2,7 +2,6 @@
 #include "scena09_00.h"
 #include "sys/exe.h"
 
-/* func_801F9498 */
 MATCH static void Scene_HiddenFactoryPart1Run(void) {
     u8* game_state_index;
     u8* script_vars;
@@ -356,7 +355,6 @@ MATCH static void Scene_HiddenFactoryPart1Run(void) {
     }
 }
 
-/* func_801FA08C */
 MATCH static void Scene_HiddenFactoryPart2Run(void) {
     u8* step = &g_ScenarioState.step;
 
@@ -393,7 +391,6 @@ MATCH static void Scene_HiddenFactoryPart2Run(void) {
     }
 }
 
-/* func_801FA1F0 */
 MATCH static void Scene_HiddenFactoryPart3Run(void) {
     Actor* work;
     u8     i;

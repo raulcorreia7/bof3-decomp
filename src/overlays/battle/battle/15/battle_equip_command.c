@@ -6,7 +6,6 @@ static void Battle_InitEquipChangePanel(void);
 static void Battle_PreviewEquipment(void);
 static void Battle_ApplyEquipment(void);
 
-/* func_80099364 */
 MATCH void Battle_ChooseEquipAction(void) {
     u8* option;
     u8* choice;
@@ -56,7 +55,6 @@ MATCH void Battle_ChooseEquipAction(void) {
 
 bool Battle_Unequip(void);
 
-/* func_80099568 */
 MATCH void Battle_SelectEquipSlot(void) {
     /* FAKE: stack_scratch reserves the retail 0x28 frame; no instruction
      * references it — keep the slot so the frame layout matches. */
@@ -290,7 +288,6 @@ MATCH void Battle_SelectEquipItem(void) {
     }
 }
 
-/* func_80099E80 */
 MATCH void Battle_RouteEquipItem(void) {
     u16 packed;
     s32 flags;
@@ -322,12 +319,10 @@ MATCH void Battle_RouteEquipItem(void) {
     g_Battle.ui_mode = 3;
 }
 
-/* func_80099F90 */
 MATCH void Battle_RunEquipItemMode(void) {
     g_BattleEquipItemModeHandlers[g_Battle.ui_mode]();
 }
 
-/* func_80099FCC */
 MATCH void Battle_SetEquipTarget(void) {
     u16 packed;
     u32 flags;
@@ -434,7 +429,6 @@ MATCH void func_8009A254(void) {
     }
 }
 
-/* func_8009A468 */
 MATCH void Battle_ConfirmEquipItem(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
     g_Battle.selection_latch        = 0;
@@ -450,7 +444,6 @@ MATCH void Battle_ConfirmEquipItem(void) {
     g_Battle.ui_mode        = 0;
 }
 
-/* func_8009A518 */
 MATCH void Battle_CancelEquipItem(void) {
     u8 mode;
 
@@ -506,7 +499,6 @@ MATCH static void func_8009A664(void) {
 }
 
 /* Applies the equipment chosen in the item list: moves the six slots through Item_Remove and Item_Add and rebuilds the stats. */
-/* func_8009A744 */
 MATCH static void Battle_ApplyEquipment(void) {
     u8* slots[6];
     u8* record;
@@ -584,7 +576,6 @@ MATCH static void Battle_ApplyEquipment(void) {
     }
 }
 
-/* func_8009AAE8 */
 MATCH static void Battle_PreviewEquipment(void) {
     s32 bit_index;
     s32 record;
@@ -612,7 +603,6 @@ MATCH static void Battle_PreviewEquipment(void) {
 
 /* Ends the battle selection: hands the chosen slot to the sound request, clears it, then copies the battler
  * work records and resets the effect slots. */
-/* func_8009AC18 */
 MATCH static bool Battle_Unequip(void) {
     u8* slots[6];
     u8* record;
@@ -683,12 +673,10 @@ MATCH static bool Battle_Unequip(void) {
     return 1;
 }
 
-/* func_8009AF7C */
 MATCH u8 Battle_ReturnTrue(void) {
     return true;
 }
 
-/* func_8009AF84 */
 MATCH void Battle_InitItemPanel(void) {
     MenuChoicePanel* panel;
 
@@ -713,7 +701,6 @@ MATCH void Battle_InitItemPanel(void) {
 }
 
 /* Opens the equipment panel (panel task 18) and its list panel (panel task 17), keeping the choice panel's position. */
-/* func_8009B03C */
 MATCH static void Battle_InitEquipChangePanel(void) {
     MenuPanelTask* panel;
     u8*            slot;
@@ -753,7 +740,6 @@ MATCH static void Battle_InitEquipChangePanel(void) {
     D_80148656                       = slot[5];
 }
 
-/* func_8009B160 */
 MATCH static void Battle_InitEquipUsePanel(void) {
     u8  one;
     u8  eight;
@@ -788,7 +774,6 @@ MATCH static void Battle_InitEquipUsePanel(void) {
     D_80148656                              = tail_index;
 }
 
-/* func_8009B20C */
 MATCH void Battle_ClearMenuPanels(void) {
     u8  i;
     u8* base;

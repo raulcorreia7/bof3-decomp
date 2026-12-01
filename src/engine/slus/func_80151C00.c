@@ -5,7 +5,6 @@
 #define BLINK (D_801490BB_byte)
 
 /* Steps the menu cursor bob and its blink timer. */
-/* func_80151C00 */
 MATCH static void func_80151C00(void) {
     s8  pos;
     u16 timer;

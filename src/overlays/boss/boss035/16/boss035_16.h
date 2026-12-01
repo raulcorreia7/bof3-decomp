@@ -9,9 +9,7 @@ extern u8       D_800C1D04[];
 extern u8       D_800C1D10[];
 extern u16      D_800C1D1C[];
 extern u16      D_800C1D24[];
-/* D_800C1DA4 */
 extern Callback g_BossModeEnemy3Handlers[];
-/* D_800C1DD4 */
 extern Callback g_BossEnemyScriptEnemy3Handlers[];
 
 void Boss_DoNothing(void);

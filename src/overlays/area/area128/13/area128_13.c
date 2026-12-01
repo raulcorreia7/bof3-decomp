@@ -46,7 +46,6 @@ MATCH static void func_801F2F84(void) {
     }
 }
 
-/* func_801F2FD8 */
 MATCH static void Area_AnswerStartNow(void) {
     if (g_UIMessageChoice == 0) {
         Scene_StartEvent(0x38, 0xA);
@@ -72,7 +71,6 @@ MATCH void func_801F3030(void) {
     SELF(Actor)->direction = FACING_UP;
 }
 
-/* func_801F307C */
 MATCH static void Area_SkipIfGarr(void) {
     if (g_Game.current->chr.character_id == CHAR_ID_GARR) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 1);

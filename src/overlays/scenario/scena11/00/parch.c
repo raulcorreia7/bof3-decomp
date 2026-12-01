@@ -2,7 +2,6 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-/* func_801F8B84 */
 MATCH void Scene_ParchPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -224,6 +223,5 @@ MATCH void Scene_ParchPart1Run(void) {
     }
 }
 
-/* func_801F917C */
 MATCH void Scene_ModeIdle_801F917C(void) {
 }

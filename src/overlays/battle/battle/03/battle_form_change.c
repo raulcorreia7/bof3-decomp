@@ -5,7 +5,6 @@ static u8   Battle_IsDragonFormQueued(void);
 static void Battle_EndFormRestore(void);
 static void Battle_StartFormRestore(void);
 
-/* func_801E7818 */
 MATCH void Battle_UpdateFormChange(void) {
     BattleFormChangeStepHandlers table = g_BattleFormChangeStepHandlers;
 
@@ -15,7 +14,6 @@ MATCH void Battle_UpdateFormChange(void) {
 /* sets the selected local record flag, advances its state, and moves
  * the shared battle work counter forward.
  */
-/* func_801E7888 */
 MATCH void Battle_StartFormChange(void) {
     PartyMember* work;
     u8           selection;
@@ -27,7 +25,6 @@ MATCH void Battle_StartFormChange(void) {
     work->header.mode++;
 }
 
-/* func_801E78F0 */
 MATCH void Battle_WaitFormChange(void) {
     Battle_DrainWorkCounter();
 }
@@ -35,7 +32,6 @@ MATCH void Battle_WaitFormChange(void) {
 /* starts the EMI load of the party sprite archive of g_EmiLoadedCharacterIndex, front or back by the facing of
  * g_BattleEffectBattler, or one of the BRT variants while the party reloads, and advances the mode.
  */
-/* func_801E7948 */
 MATCH void Battle_StartCharacterLoad(void) {
     u32 slot;
 
@@ -82,7 +78,6 @@ MATCH void Battle_StartCharacterLoad(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-/* func_801E7B34 */
 MATCH static u8 Battle_IsDragonFormQueued(void) {
     u8 index;
 
@@ -98,7 +93,6 @@ MATCH static u8 Battle_IsDragonFormQueued(void) {
 }
 
 /* Once the loader is ready, rebuilds the acting party battler from its template and refreshes its panel and palette. */
-/* func_801E7BA0 */
 MATCH void Battle_RebuildFormBattler(void) {
     PartyMember* saved;
     u8           slot;
@@ -189,7 +183,6 @@ MATCH void Battle_RebuildFormBattler(void) {
  * completion it clears the 0x48 byte, drops the 0x2000 flag on the owner's damage row and the low suppress bits, then
  * runs the queued step.
  */
-/* func_801E8558 */
 MATCH void Battle_EndFormChange(void) {
     PartyMember* work;
     PartyMember* stage;
@@ -210,13 +203,11 @@ MATCH void Battle_EndFormChange(void) {
     Effect_Reset();
 }
 
-/* func_801E862C */
 MATCH void Battle_UpdateFormRestore(void) {
     ACTOR_RUN_MODE_HANDLER(Battle_StartFormRestore, Battle_EndFormRestore);
 }
 
 /* Rebuilds the acting party battler from its template in place and shows it again. */
-/* func_801E8684 */
 MATCH static void Battle_StartFormRestore(void) {
     PartyMember* saved;
     u8*          cells;
@@ -271,7 +262,6 @@ MATCH static void Battle_StartFormRestore(void) {
  * sits in the return-jump delay slot, which the assembler's delay-slot
  * filling only moves for a non-volatile store.
  */
-/* func_801E8D04 */
 MATCH static void Battle_EndFormRestore(void) {
     u32 scale;
 
@@ -291,7 +281,6 @@ MATCH static void Battle_EndFormRestore(void) {
 /* derives queued-slot position offsets from either the local or enemy
  * source tables and writes them into the current queued object.
  */
-/* func_801E8DD8 */
 MATCH void Battle_PlaceAilmentActor(void) {
     u8* slot = (u8*)g_BattleEffectBattler;
     s8  offset_x;
@@ -326,7 +315,6 @@ MATCH void Battle_PlaceAilmentActor(void) {
     }
 }
 
-/* func_801E8FA8 */
 MATCH u8 Battle_NextAilment(void) {
     u8* field;
     u8  start_index;

@@ -1,7 +1,6 @@
 /* The frame run of the scene, menu, ability menu and shisu modes. */
 #include "engine/game/00/game_00.h"
 
-/* func_80199308 */
 MATCH void Game_RunSceneFrame(void) {
     Party_RunFrame();
     Camera_Update();
@@ -14,14 +13,12 @@ MATCH void Game_RunSceneFrame(void) {
     Area_SceneDraw();
 }
 
-/* func_80199368 */
 MATCH void Game_MenuUpdateFrame(void) {
     Game_ScenarioUpdate();
     Menu_DispatchStep();
     UI_PanelUpdateTasks();
 }
 
-/* func_80199398 */
 MATCH void Game_RunFieldFrame(void) {
     Camera_Update();
     Area_UpdateParty();
@@ -33,13 +30,11 @@ MATCH void Game_RunFieldFrame(void) {
     Shop_DispatchStep();
 }
 
-/* func_801993F0 */
 MATCH void Game_AbilityMenuUpdateFrame(void) {
     func_801D0D9C();
     UI_PanelUpdateTasks();
 }
 
-/* func_80199418 */
 MATCH void Game_ShisuUpdateFrame(void) {
     func_801D0D80();
     UI_PanelUpdateTasks();

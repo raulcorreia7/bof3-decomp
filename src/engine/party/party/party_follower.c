@@ -1,14 +1,12 @@
 /* The follower run and its helpers. */
 #include "engine/game/00/game_00.h"
 
-/* func_801BBE48 */
 /* Runs a follower's frame: the per-frame helper, then the mode handler. */
 MATCH void Party_RunFollower(void) {
     func_801C3154();
     g_PartyFollowerModeHandlers[SELF(Actor)->header.mode]();
 }
 
-/* func_801BBE98 */
 MATCH void Party_FollowerStart(void) {
     Actor* actor;
     Actor* work2;
@@ -48,14 +46,12 @@ MATCH void Party_FollowerStart(void) {
     ACTOR_CLEAR_STEP();
 }
 
-/* func_801BBFB4 */
 MATCH void Party_FollowerRun(void) {
     Callback handler = g_PartyFollowerStepHandlers[SELF(Actor)->header.step];
     handler();
     Script_AnimStepLoop();
 }
 
-/* func_801BC000 */
 MATCH void Party_FollowerWalk(void) {
     s32    temp0;
     s32    not_zero;

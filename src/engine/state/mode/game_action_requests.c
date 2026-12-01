@@ -1,7 +1,6 @@
 /* The zenny reward and the personal action requests: rock kick and push. */
 #include "engine/game/00/game_00.h"
 
-/* func_801B5E58 */
 MATCH void Game_RewardZenny(s32 zenny) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     TEXT_Format(g_TextVariables[0], g_GameRewardZennyFormat, zenny);
@@ -10,7 +9,6 @@ MATCH void Game_RewardZenny(s32 zenny) {
     Party_AddZenny(zenny, 0);
 }
 
-/* func_801B5EBC */
 MATCH bool Game_RequestPersonalAction(void) {
     u8 type;
 
@@ -29,7 +27,6 @@ MATCH bool Game_RequestPersonalAction(void) {
     return 1;
 }
 
-/* func_801B5F68 */
 MATCH bool Game_RequestRockKick(s32 walk_speed) {
     s32 type;
     s8  result;
@@ -52,7 +49,6 @@ MATCH bool Game_RequestRockKick(s32 walk_speed) {
     return true;
 }
 
-/* func_801B6044 */
 MATCH bool Game_RequestGarrPush(void) {
     if (g_Game.current->chr.character_id != CHAR_ID_GARR) {
         return 0;
@@ -70,7 +66,6 @@ MATCH bool Game_RequestGarrPush(void) {
     return 1;
 }
 
-/* func_801B60DC */
 MATCH static void Game_StartInteract(s32 actor_index) {
     s32 index;
 
@@ -96,7 +91,6 @@ MATCH static void Game_StartInteract(s32 actor_index) {
     }
 }
 
-/* func_801B6258 */
 MATCH bool Game_RequestInteract(void) {
     s8     prev;
     s32    current;
@@ -139,7 +133,6 @@ MATCH bool Game_RequestInteract(void) {
     return 0;
 }
 
-/* func_801B6418 */
 MATCH void Game_SetBattlefieldEntry(void) {
     u16 world_id;
     s32 offset;

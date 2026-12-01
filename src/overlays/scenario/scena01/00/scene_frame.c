@@ -39,7 +39,6 @@ MATCH void func_801F729C(void) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_QUARTER, 0x140, 0x140) & HALF_MASK);
 }
 
-/* func_801F73B8 */
 MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneModeTasks, 1, g_Self);
 }
@@ -104,7 +103,6 @@ MATCH static void func_801F7644(void) {
     }
 }
 
-/* func_801F7678 */
 MATCH static void func_801F7678(s32 shade_arg) {
     DVECTOR  last_inner;
     DVECTOR  last_outer;
@@ -229,10 +227,8 @@ MATCH static void func_801F7EDC(void) {
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_F4));
 }
 
-/* func_801F7FC4 */
 #include "overlays/scenario/shared/Scene_RunFrame.h"
 
-/* func_801F8000 */
 MATCH void Scene_EnterCedarWoods(void) {
     Scene_RunScenario(0);
     Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BEFORE_NUE, TO_COORD(87), TO_COORD(4), FACING_LEFT);
@@ -503,12 +499,10 @@ MATCH void func_801F8050(void) {
 #include "shared/Area_DrawDimQuad.h"
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801F8AA0 */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-/* func_801F8ADC */
 MATCH static void Scene_ModeIdle(void) {
 }
 
@@ -800,7 +794,6 @@ MATCH static void func_801F8F34(void) {
 #include "shared/Area_DrawDimQuad.h"
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801F986C */
 MATCH static void Scene_ModeIdle_801F986C(void) {
 }
 

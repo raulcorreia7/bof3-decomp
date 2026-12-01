@@ -1,15 +1,12 @@
 /* magic057: one source file; the bytes show no boundary inside this image. */
 #include "magic057_03.h"
 
-/* func_801EEC50 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 static void BMagic_BoneDanceShakeDown(void);
 static void BMagic_BoneDanceShakeUp(void);
 
 /* Places the task at the active battler, copies palette 26 and advances the task mode. */
-/* func_801EECB0 */
 MATCH static void BMagic_BoneDanceInit(void) {
     SELF(PartyMember)->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed;
@@ -20,7 +17,6 @@ MATCH static void BMagic_BoneDanceInit(void) {
 }
 
 /* Runs the task step that header.step (byte 0x02) selects from g_BMagicBoneDanceTaskStepHandlers. */
-/* func_801EED2C */
 MATCH void BMagic_BoneDanceTaskUpdate(void) {
     StepHandlers4 table;
 
@@ -29,7 +25,6 @@ MATCH void BMagic_BoneDanceTaskUpdate(void) {
 }
 
 /* Task step 0: queues the two sounds, selects script 3 for the actor of the effect the task runs on and spawns the shake effect. */
-/* func_801EED98 */
 MATCH void BMagic_BoneDanceStart(void) {
     PartyMember* work;
     s32          slot;
@@ -48,7 +43,6 @@ MATCH void BMagic_BoneDanceStart(void) {
 }
 
 /* Task step 1: plays the actor's script and zeroes the bone counts each frame until the shake effect advances the step. */
-/* func_801EEE50 */
 MATCH void BMagic_BoneDanceWaitShake(void) {
     PartyMember* work;
 
@@ -61,7 +55,6 @@ MATCH void BMagic_BoneDanceWaitShake(void) {
 }
 
 /* Task step 2: on odd frames spawns a bone effect at the effect battler, up to 32, then advances the step. */
-/* func_801EEEB0 */
 MATCH void BMagic_BoneDanceSpawnBones(void) {
     PartyMember* battler;
     s32          z;
@@ -88,7 +81,6 @@ MATCH void BMagic_BoneDanceSpawnBones(void) {
 }
 
 /* Task step 3: once every bone has ended (the ended count in byte 0x0A equals the spawned count in byte 0x09), advances the task mode. */
-/* func_801EEFA4 */
 MATCH void BMagic_BoneDanceWaitBones(void) {
     if (SELF(PartyMember)->arg.count == SELF(PartyMember)->timer) {
         SELF(PartyMember)->header.mode += 1;
@@ -97,7 +89,6 @@ MATCH void BMagic_BoneDanceWaitBones(void) {
 }
 
 /* Raises BATTLE_STATE_EFFECT_PLAYING, marks the selected battlers damaged and clears the effect. */
-/* func_801EEFEC */
 MATCH static void BMagic_BoneDanceEnd(void) {
     u16* battle_flags;
 
@@ -108,7 +99,6 @@ MATCH static void BMagic_BoneDanceEnd(void) {
 }
 
 /* Runs the effect routine that header.mode (byte 0x01) selects from g_BMagicBoneDanceEffectModeHandlers. */
-/* func_801EF02C */
 MATCH void BMagic_BoneDanceEffectUpdate(void) {
     StepHandlers3 handlers;
 
@@ -117,7 +107,6 @@ MATCH void BMagic_BoneDanceEffectUpdate(void) {
 }
 
 /* Runs the bone step that header.step selects with the battle script table set, and draws the bone while its effect is in use. */
-/* func_801EF08C */
 MATCH void BMagic_BoneDanceBoneUpdate(void) {
     StepHandlers3 handlers;
 
@@ -131,7 +120,6 @@ MATCH void BMagic_BoneDanceBoneUpdate(void) {
 }
 
 /* Places the effect at a random offset on the battler's facing side, lifts it by 0x600 and starts its arc. */
-/* func_801EF134 */
 MATCH void BMagic_BoneDanceBoneStart(void) {
     PartyMember* member;
 
@@ -176,7 +164,6 @@ MATCH void BMagic_BoneDanceBoneStart(void) {
 }
 
 /* Bone step 1: moves the bone along its arc; each time it reaches the ground it jumps to a new random offset, and after 3 bounces it advances the step. */
-/* func_801EF3C4 */
 MATCH void BMagic_BoneDanceBoneBounce(void) {
     s32 offset_x;
     s32 offset_y;
@@ -201,7 +188,6 @@ MATCH void BMagic_BoneDanceBoneBounce(void) {
 }
 
 /* Bone step 2: counts the bone as ended on the task (byte 0x0A) and clears the effect. */
-/* func_801EF528 */
 MATCH void BMagic_BoneDanceBoneEnd(void) {
     PartyMember* work;
 
@@ -211,7 +197,6 @@ MATCH void BMagic_BoneDanceBoneEnd(void) {
 }
 
 /* Runs the shake step that header.step selects from g_BMagicBoneDanceShakeStepHandlers. */
-/* func_801EF55C */
 MATCH void BMagic_BoneDanceShakeUpdate(void) {
     StepHandlers3 handlers;
 
@@ -220,7 +205,6 @@ MATCH void BMagic_BoneDanceShakeUpdate(void) {
 }
 
 /* Shake step 0: loads the length of the first shake and queues its sound. */
-/* func_801EF5BC */
 MATCH void BMagic_BoneDanceShakeStart(void) {
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = g_BMagicBoneDanceShakeFrames[SELF(PartyMember)->arg.count];
@@ -230,7 +214,6 @@ MATCH void BMagic_BoneDanceShakeStart(void) {
 }
 
 /* Shake step 1: runs the shake phase, moves the camera by its offset, and at the end of each of 3 shakes queues the sound again; after the third it advances the task. */
-/* func_801EF620 */
 MATCH void BMagic_BoneDanceShakeRun(void) {
     Callback     handlers[2] = {BMagic_BoneDanceShakeDown, BMagic_BoneDanceShakeUp};
     PartyMember* phase_record;
@@ -265,7 +248,6 @@ MATCH void BMagic_BoneDanceShakeRun(void) {
     g_AreaCameraOffsetY      = ramp << 1;
 }
 
-/* func_801EF7A0 */
 MATCH static void BMagic_BoneDanceShakeDown(void) {
     PartyMember* member;
 
@@ -278,7 +260,6 @@ MATCH static void BMagic_BoneDanceShakeDown(void) {
 }
 
 /* Shake phase 1: raises the camera offset back to 0, then switches to the drop phase. */
-/* func_801EF7E0 */
 MATCH static void BMagic_BoneDanceShakeUp(void) {
     PartyMember* member;
 
@@ -291,13 +272,11 @@ MATCH static void BMagic_BoneDanceShakeUp(void) {
 }
 
 /* Shake step 2: clears the effect. */
-/* func_801EF81C */
 MATCH void Effect_End_801EF81C(void) {
     Effect_Reset();
 }
 
 /* Runs the ground step that header.step selects with the battle script table set, and draws it until the first bone has ended (the task's byte 0x0A is 0). */
-/* func_801EF83C */
 MATCH void BMagic_BoneDanceGroundUpdate(void) {
     StepHandlers3 handlers;
 
@@ -311,7 +290,6 @@ MATCH void BMagic_BoneDanceGroundUpdate(void) {
 }
 
 /* Ground step 0: places the actor on the ground height at the effect battler and starts script 0 dark. */
-/* func_801EF900 */
 MATCH void BMagic_BoneDanceGroundStart(void) {
     PartyMember* work;
     s16          height;
@@ -343,7 +321,6 @@ MATCH void BMagic_BoneDanceGroundStart(void) {
 }
 
 /* Ground step 1: keeps the actor on the ground height at the effect battler until that effect ends. */
-/* func_801EFA38 */
 MATCH void BMagic_BoneDanceGroundFollow(void) {
     s32 x;
 
@@ -357,7 +334,6 @@ MATCH void BMagic_BoneDanceGroundFollow(void) {
 }
 
 /* Ground step 2: clears the effect. */
-/* func_801EFABC */
 MATCH void Effect_End(void) {
     Effect_Reset();
 }

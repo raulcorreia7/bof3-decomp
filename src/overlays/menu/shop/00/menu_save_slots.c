@@ -209,7 +209,6 @@ MATCH void func_801D6F00(void) {
     g_SaveSlotCount = D_801E610C;
 }
 
-/* func_801D7080 */
 MATCH static void SAVE_FormatSlot(void) {
     u8 i;
 
@@ -222,7 +221,6 @@ MATCH static void SAVE_FormatSlot(void) {
 
 /* Source record block of the slot copy. */
 
-/* func_801D7208 */
 MATCH void Menu_ClearSaveSlots(void) {
     SaveSlotRow* slot;
     u8*          first;

@@ -120,7 +120,7 @@ def test_address_renames_keep_provenance_and_other_images(repo: Path) -> None:
         )
         == 0
     )
-    assert "/* func_80000000 */" in (repo / "src/a/New.c").read_text()
+    assert "/* func_80000000 */" not in (repo / "src/a/New.c").read_text()
     assert "/* func_80000000 */" in (repo / "include/a.h").read_text()
     assert "func_80000000" in unrelated.read_text()
 

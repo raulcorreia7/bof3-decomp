@@ -4,7 +4,6 @@
 static void Effect_DrawFlameColumn(void);
 static void BMagic_FireblastDrawGlow(void);
 
-/* func_801EF580 */
 MATCH void BMagic_FireblastDrawShadow(void) {
     POLY_G3* prim;
     long     depth;
@@ -43,12 +42,10 @@ MATCH void BMagic_FireblastDrawShadow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801EF7FC */
 MATCH void BMagic_FireblastSlotUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicFireblastSlotModeHandlers, 1, g_Self);
 }
 
-/* func_801EF840 */
 MATCH void BMagic_FireblastFlameUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicFireblastFlameStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -59,7 +56,6 @@ MATCH void BMagic_FireblastFlameUpdate(void) {
 
 #include "overlays/bmagic/shared/Effect_StartAtTarget.h"
 
-/* func_801EF940 */
 MATCH void BMagic_FireblastFlameGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(4, 0x11);
 }
@@ -68,11 +64,8 @@ MATCH void BMagic_FireblastFlameGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownByTwoEndAtOne.h"
 
-/* func_801EFB04 */
-
 #include "overlays/bmagic/shared/Effect_DrawFlameColumn.h"
 
-/* func_801F0260 */
 MATCH void BMagic_FireblastGlowUpdate(void) {
     PartyMember* work;
     u16          x;
@@ -98,7 +91,6 @@ MATCH void BMagic_FireblastGlowUpdate(void) {
 
 #include "overlays/bmagic/shared/Effect_AppearAtTarget.h"
 
-/* func_801F038C */
 MATCH void BMagic_FireblastGlowGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(2, 0x10);
 }
@@ -108,7 +100,6 @@ MATCH void BMagic_FireblastGlowGrow(void) {
 #include "overlays/bmagic/shared/Effect_TickCounter.h"
 
 /* Draws the glow fan at the effect point. */
-/* func_801F04BC */
 MATCH static void BMagic_FireblastDrawGlow(void) {
     POLY_G3* prim;
     s32      angle;
@@ -135,8 +126,6 @@ MATCH static void BMagic_FireblastDrawGlow(void) {
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G3));
     } while (i < 8);
 }
-
-/* func_801F0758 */
 
 Callback g_BMagicFireblastTargetStepHandlers[4] = {BMagic_FireblastTargetSpawn, BMagic_FireblastTargetHit, Effect_StepOnOwnTickFlag, BMagic_FireblastTargetEnd};
 

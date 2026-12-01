@@ -6,10 +6,8 @@ static void Area_RingEffectDrawGlow(s16 scale);
 static u8   Area_RingEffectStep(void);
 static void Area_AllocRing(void);
 
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
-/* func_801F2C48 */
 MATCH void Area_RingEffectStart(void) {
     Actor* actor;
 
@@ -18,7 +16,6 @@ MATCH void Area_RingEffectStart(void) {
     actor->header.mode = actor->header.mode + 1;
 }
 
-/* func_801F2C6C */
 MATCH void Area_RingEffectWait(void) {
     s32 remaining;
 
@@ -31,7 +28,6 @@ MATCH void Area_RingEffectWait(void) {
     }
 }
 
-/* func_801F2CC8 */
 MATCH static void Area_RingEffectGlow(void) {
     Actor* work;
 
@@ -47,7 +43,6 @@ MATCH static void Area_RingEffectGlow(void) {
     }
 }
 
-/* func_801F2D44 */
 MATCH static void Area_RingEffectFade(void) {
     s32 val;
 
@@ -61,7 +56,6 @@ MATCH static void Area_RingEffectFade(void) {
     }
 }
 
-/* func_801F2DB4 */
 MATCH void Area_RingEffectDrawFan(s32* pos, s16 radius, u8 center_shade, u8 rim_shade) {
     DVECTOR  screen;
     Pos2     size;
@@ -143,7 +137,6 @@ MATCH static void Area_DrawRingQuads(AreaRingEffect* ring) {
     } while (pass < 2);
 }
 
-/* func_801F31F4 */
 MATCH static void Area_RingEffectDrawGlow(s16 scale) {
     VECTOR pos;
 
@@ -152,7 +145,6 @@ MATCH static void Area_RingEffectDrawGlow(s16 scale) {
     Area_RingEffectDrawFan(&pos, scale, 0x60, 0);
 }
 
-/* func_801F3298 */
 MATCH static void Area_ClearEffectRows(void) {
     s32   index;
     void* cell;
@@ -166,7 +158,6 @@ MATCH static void Area_ClearEffectRows(void) {
     } while ((index & BYTE_MASK) < 0x10U);
 }
 
-/* func_801F32C4 */
 MATCH static void Area_AllocRing(void) {
     u8* p;
     u8  i;
@@ -182,7 +173,6 @@ MATCH static void Area_AllocRing(void) {
     }
 }
 
-/* func_801F330C */
 MATCH static u8 Area_RingEffectStep(void) {
     AreaRingEffect* ring;
     s32*            pos;
@@ -310,7 +300,6 @@ MATCH void func_801F34A0(void) {
     PopMatrix();
 }
 
-/* func_801F38F4 */
 MATCH static void Area_PlaceAtStart(void) {
     SELF(Actor)->pos.x.fixed    = TO_COORD(18);
     g_AreaCamera.scroll_x.fixed = TO_COORD(18);

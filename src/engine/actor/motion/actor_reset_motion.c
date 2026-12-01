@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801A4AA8 */
 MATCH void Actor_ResetMotion(void) {
     Actor* actor;
     Actor* motion;

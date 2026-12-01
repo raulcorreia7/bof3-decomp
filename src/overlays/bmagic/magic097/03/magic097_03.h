@@ -16,9 +16,7 @@ extern s16 D_1F800008;
 /* The height in pixels of the band each bolt segment spans. */
 #define MAGIC097_BAND_HEIGHT 12
 
-/* func_801EF5C4 */
 void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask);
-/* func_801F083C */
 void BMagic_JoltBoltDrawFlash(void);
 
 void BMagic_JoltBoltRise(void);

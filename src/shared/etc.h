@@ -57,21 +57,13 @@ extern u8            D_80148661;
 extern u8            D_80148698;
 extern u8            D_8014869C;
 extern u8            D_8014869D;
-/* D_801EC628 */
 extern SpriteRunPart g_MenuStatFrameLeft[14];
-/* D_801EC654 */
 extern SpriteRunPart g_MenuStatFrameMiddle[3];
-/* D_801EC660 */
 extern SpriteRunPart g_MenuStatFrameRight[8];
-/* D_801EC678 */
 extern SpriteRunPart g_MenuCaptionLeft[4];
-/* D_801EC684 */
 extern SpriteRunPart g_MenuCaptionMiddle[3];
-/* D_801EC940 */
 extern u8            g_MenuLabelPower[4];
-/* D_801EC944 */
 extern u8            g_MenuLabelDefense[4];
-/* D_801EC948 */
 extern u8            g_MenuLabelIntelligence[4];
 
 /* D_801E5A24 (shop), D_801ECB40 (start) */
@@ -103,23 +95,18 @@ void func_801D0C44(void);
 void func_801D0C50(void);
 void func_801D0D80(void);
 void func_801D0D9C(void);
-/* func_801DA1D8 */
 void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp);
 void func_801D12FC(void);
 void func_801D2B64(void);
-/* func_801DA2F4 */
 void Menu_DrawZennyWindow(s32 panel_x, s32 panel_y, s32 panel_type, s32 caption_value);
-/* func_801DA678 */
 u8   Menu_ChooseYesNo(void);
 /* func_801D6470 (bate), func_801DBF18 (shop) */
 void Menu_DrawFilledPanel(s16 x, s16 y, s16 width, s32 height);
 /* func_801D1CC0 (sisyou), func_801D3384 (bate), func_801D432C (shisu), func_801D8E2C (shop), func_801DC324 (start) */
 void Menu_DrawCursorFrame(u16 x, u16 y, s32 width, s32 height, u8 color, s32 mask);
-/* func_801D67B0 */
 void SAVE_DrawSlots(s16 panel_x, s16 panel_y, u8 slot_cursor);
 /* func_801D78A8 (bate), func_801D8850 (shisu), func_801DD350 (shop) */
 void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
-/* func_801DBD24 */
 void Menu_DrawClutStrip(u8 clut_index);
 void func_801D3310(void);
 void Master_PickQuitter(void);
@@ -128,19 +115,12 @@ void Menu_RunConfigStep(void);
 void func_801D9110(void);
 s32  SAVE_ScanDirectory(char* prefix, u8 length);
 void func_801F03D0(void);
-/* func_801F16BC */
 void Fairy_RunCommu01Scene(void);
-/* func_801F18BC */
 void Fairy_RunGiftScene(void);
-/* func_801F1B8C */
 void Fairy_RunExploreReward(void);
-/* func_801F1E74 */
 void Fairy_RunCommu02Scene(void);
-/* func_801F1F9C */
 void Fairy_RunCommu03Scene(void);
-/* func_801F2020 */
 void Fairy_RunCommu04Scene(void);
-/* func_801F228C */
 void Fairy_RunCommu05Scene(void);
 
 extern s32 D_801457AC;

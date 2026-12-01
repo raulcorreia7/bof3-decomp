@@ -5,14 +5,11 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC04 */
 extern StepHandlers5 g_BMagicChillStepHandlers;
 extern StepHandlers3 D_801EEC18;
 /* g_BMagicChillRayStepHandlers */
-/* D_801F04C8 */
 extern Callback      g_BMagicChillRayStepHandlers[];
 /* g_BMagicChillFlashStepHandlers */
-/* D_801F04D8 */
 extern Callback      g_BMagicChillFlashStepHandlers[];
 
 void BMagic_ChillEnemyStart(void);

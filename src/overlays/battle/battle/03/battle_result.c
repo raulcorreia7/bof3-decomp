@@ -1,17 +1,14 @@
 /* The battle result: the end overlay load and the reload of party sprites, audio and text. */
 #include "battle_03.h"
 
-/* func_801D6774 */
 MATCH void Battle_UpdateResult(void) {
     g_BattleResultStepHandlers[g_Battle.phase.step]();
 }
 
-/* func_801D67B0 */
 MATCH void Battle_RunResultFormEnd(void) {
     g_BattleResultFormEndStepHandlers[g_Battle.phase.sub_step]();
 }
 
-/* func_801D67EC */
 MATCH void Battle_ResultFormEndBegin(void) {
     u8 count = g_BattleSubStep;
 
@@ -23,7 +20,6 @@ MATCH void Battle_ResultFormEndBegin(void) {
 /* finds the next local battler record with neither the 1 nor the 2 flag, marks it 0x2000, clears the first
  * three slot flags when its state is not 4, records it in the group slot and advances the selection counters.
  */
-/* func_801D6818 */
 MATCH void Battle_ResultFormEndSpawn(void) {
     u8 index;
     u8 slot;
@@ -59,7 +55,6 @@ MATCH void Battle_ResultFormEndSpawn(void) {
  * on an inconsistent selection, otherwise resets each local record's presentation, runs the followups and hands the
  * front end to the EMI loader.
  */
-/* func_801D6A14 */
 MATCH void Battle_LoadEndOverlay(void) {
     u8  i;
     u8* step;
@@ -120,12 +115,10 @@ MATCH void Battle_LoadEndOverlay(void) {
     g_Battle.phase.sub_step = 0u;
 }
 
-/* func_801D6C84 */
 MATCH void Battle_RunResultVictory(void) {
     g_BattleResultVictoryStepHandlers[g_Battle.phase.sub_step]();
 }
 
-/* func_801D6CC0 */
 MATCH void Battle_ResultVictoryStart(void) {
     if (ACTOR_IN_USE(g_Game.members[0])) {
         g_Game.members[0].header.mode = 2u;
@@ -145,7 +138,6 @@ MATCH void Battle_ResultVictoryStart(void) {
     g_Battle.phase.sub_step += 1u;
 }
 
-/* func_801D6D90 */
 MATCH void Battle_ResultVictoryWait(void) {
     if ((EMI_IsReady() != 0) && (g_PadStates[0].pressed != 0)) {
         volatile u8* state = &g_Battle.phase.sub_step;
@@ -154,12 +146,10 @@ MATCH void Battle_ResultVictoryWait(void) {
     }
 }
 
-/* func_801D6DE4 */
 MATCH void Battle_RunResultDefeat(void) {
     g_BattleResultDefeatStepHandlers[g_Battle.phase.sub_step]();
 }
 
-/* func_801D6E20 */
 MATCH void Battle_ResultDefeatStart(void) {
     if ((g_Battle.outcome.options & BATTLE_OPT_KEEP_BGM) == 0u) {
         SND_SeqStopAll();
@@ -170,7 +160,6 @@ MATCH void Battle_ResultDefeatStart(void) {
     g_Battle.phase.sub_step += 1u;
 }
 
-/* func_801D6EAC */
 MATCH void Battle_ResultDefeatWait(void) {
     if (EMI_IsReady() != 0) {
         volatile u8* state = &g_Battle.phase.sub_step;
@@ -179,7 +168,6 @@ MATCH void Battle_ResultDefeatWait(void) {
     }
 }
 
-/* func_801D6EEC */
 MATCH void Battle_RunResultReload(void) {
     g_BattleResultReloadStepHandlers[g_Battle.phase.sub_step]();
 }
@@ -236,7 +224,6 @@ MATCH void Battle_ReloadAreaAudio(void) {
     }
 }
 
-/* func_801D716C */
 MATCH void Battle_WaitAreaReload(void) {
     if (EMI_IsReady() != 0) {
         g_Battle.phase.step     = 4;
@@ -244,7 +231,6 @@ MATCH void Battle_WaitAreaReload(void) {
     }
 }
 
-/* func_801D71A4 */
 MATCH void Battle_RunResultWriteBack(void) {
     g_BattleResultWriteBackStepHandlers[g_Battle.phase.sub_step]();
 }
@@ -302,7 +288,6 @@ MATCH void Battle_ReloadMusicBank(void) {
 /* arms every active local battler's queued action, clears the battle
  * state bundle, and advances the shared scene counter.
  */
-/* func_801D7350 */
 MATCH void Battle_WriteBackParty(void) {
     s32           i;
     u32           index;
@@ -346,7 +331,6 @@ MATCH void Battle_WriteBackParty(void) {
     *counter                     = count + 1;
 }
 
-/* func_801D74D4 */
 MATCH void Battle_ResultWaitWindow(void) {
     volatile u8* counter;
     u8           steps;

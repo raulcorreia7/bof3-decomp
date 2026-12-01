@@ -16,7 +16,6 @@ static void func_801F097C(void);
 
 /* The level-ups the party member gains: the stat rows the flag selects, or the level count
  * for flag 0; each gain adds its level-up modifier and a negative total reports no gain. */
-/* func_801EF928 */
 MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
     s32 level;
     s32 new_level;
@@ -111,7 +110,6 @@ MATCH static void Battle_RunLevelUpRowsState(void) {
 }
 
 /* Draws the level-up result rows: one per stat gain, then the ability rows the next level teaches. */
-/* func_801EFE5C */
 MATCH static void Battle_DrawLevelUpRows(void) {
     s32 y;
 
@@ -187,7 +185,6 @@ MATCH static void Battle_DrawLevelUpRows(void) {
 
 /* Draws a victory result window's frame: a half-transparent tile in the window colour, the top and bottom edge
  * shapes and the four border lines. */
-/* func_801F039C */
 MATCH static void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height) {
     TILE* tile;
     u16   color;
@@ -285,7 +282,6 @@ MATCH static void func_801F09D4(void) {
     g_UIPanelCurrent->state += 1;
 }
 
-/* func_801F09F4 */
 MATCH static void Battle_DrawVictoryZenny(void) {
     func_801D8270(0x6E, 0x28);
     TEXT_Format(D_80149118, D_801EEC4C, g_Zenny);
@@ -293,7 +289,6 @@ MATCH static void Battle_DrawVictoryZenny(void) {
     UI_TextDraw(182, 42, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_BattleZennyUnitText);
 }
 
-/* func_801F0A74 */
 MATCH static void Battle_DrawResultDropRow(s16 x, s16 y, u8 clut, u8 category, u8 item, u8 amount, u8 shade) {
     u8* record;
 
@@ -314,7 +309,6 @@ MATCH static void Battle_DrawResultDropRow(s16 x, s16 y, u8 clut, u8 category, u
 }
 
 /* The exp a party member still needs for the next level; 0 once its exp covers the growth row. */
-/* func_801F0BB0 */
 MATCH static u32 Char_GetExpToNextLevel(s32 slot) {
     u8  index;
     u8  i;

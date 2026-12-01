@@ -543,16 +543,12 @@ A rename is one change: the evidence row, every user in C, Rust, JSON, the docs 
 the unit file named for the function, proven byte-exact in every touched image. Search for the
 address and the old name as well as the new one ([steps](#rename-steps)).
 
-A named function or global keeps its address name in a one-line comment directly above its
-definition and its header declaration, so a search for the address name from assembly, a diff or
-old notes still finds it. The rename that names the address writes the line.
+A named function or global keeps its address name in a one-line comment directly above its header
+declaration, so a search for the address name from assembly, a diff or old notes still finds it. The
+address of a named definition in `src/` lives in `config/symbols/<image>.toml`, not in a comment. The
+rename that names the address writes the header line.
 
 ```c
-/* Area_DeisDissolveRun */
-MATCH void UI_MessageAnswerOpen(void) {
-    WORLD_ARM_ANSWER_MESSAGE_IDLE(2, 4);
-}
-
 /* D_80148627 */
 extern volatile u8 g_BattlePanelStep;
 ```

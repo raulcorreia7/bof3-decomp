@@ -50,16 +50,13 @@ MATCH static void Shisu_UpdateToppingScale(void) {
     g_ShisuToppingB = saved[2];
 }
 
-/* func_801D2C0C */
 MATCH void Shisu_RunBase(void) {
     SYS_DISPATCH_BYTE(g_ShisuBaseModeHandlers, D_801DA048.header.mode);
 }
 
-/* func_801D2C48 */
 MATCH void Menu_DoNothing(void) {
 }
 
-/* func_801D2C50 */
 MATCH void Shisu_TurnBaseRight(void) {
     s32* angle;
 
@@ -80,7 +77,6 @@ MATCH void Shisu_TurnBaseStep(void) {
     Shisu_UpdateBaseScale();
 }
 
-/* func_801D2CE4 */
 MATCH void Shisu_DropBase(void) {
     s32* p;
     s32  h;
@@ -101,16 +97,13 @@ MATCH void Shisu_BaseHold(void) {
     Shisu_UpdateBaseScale();
 }
 
-/* func_801D2DA8 */
 MATCH void Shisu_RunTopping(void) {
     SYS_DISPATCH_BYTE(g_ShisuToppingModeHandlers, D_801DA0C0.header.mode);
 }
 
-/* func_801D2DE4 */
 MATCH void Menu_DoNothing_801D2DE4(void) {
 }
 
-/* func_801D2DEC */
 MATCH void Shisu_TurnToppingLeft(void) {
     s32* angle;
 
@@ -153,7 +146,6 @@ MATCH void Shisu_ToppingHold(void) {
     Shisu_UpdateToppingScale();
 }
 
-/* func_801D2F68 */
 MATCH void Shisu_TurnToppingRight(void) {
     s32* angle;
 
@@ -162,12 +154,10 @@ MATCH void Shisu_TurnToppingRight(void) {
     Shisu_UpdateToppingScale();
 }
 
-/* func_801D2F9C */
 MATCH void Menu_RunShisuTask(void) {
     SYS_DISPATCH_TASK(g_ShisuTaskStepHandlers, 2, g_UIPanelCurrent);
 }
 
-/* func_801D2FE0 */
 MATCH void Menu_DoNothing_801D2FE0(void) {
 }
 
@@ -175,7 +165,6 @@ MATCH void UI_CursorDrawPanel(void) {
     UI_CursorDraw(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, 0);
 }
 
-/* func_801D3018 */
 MATCH void Menu_RunShisuTask1(void) {
     s16 id;
 
@@ -187,12 +176,10 @@ MATCH void Menu_RunShisuTask1(void) {
     }
 }
 
-/* func_801D30E4 */
 MATCH void UI_PanelSlideOutTask_801D30E4(void) {
     Menu_SlidePanelUp();
 }
 
-/* func_801D3124 */
 MATCH void UI_PanelSlideInTaskTop_801D3124(void) {
     u16 next_pos;
 
@@ -204,18 +191,15 @@ MATCH void UI_PanelSlideInTaskTop_801D3124(void) {
     }
 }
 
-/* func_801D3164 */
 MATCH void Shisu_UpdateCommandPanel(void) {
     g_ShisuTask2StepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.commands.row, g_UIPanelCurrent->v.commands.selected, 0);
 }
 
-/* func_801D31CC */
 MATCH void UI_PanelSlideOutTask_801D31CC(void) {
     Menu_SlidePanelUp();
 }
 
-/* func_801D320C */
 MATCH void Menu_AdvancePanelY(void) {
     u16 next_pos;
 
@@ -227,7 +211,6 @@ MATCH void Menu_AdvancePanelY(void) {
     }
 }
 
-/* func_801D324C */
 MATCH void Menu_RunShisuTask3(void) {
     g_ShisuTask3StepHandlers[g_UIPanelCurrent->state]();
     func_801D3320(g_UIPanelCurrent);
@@ -244,7 +227,6 @@ MATCH void func_801D32A0(void) {
     }
 }
 
-/* func_801D32E0 */
 MATCH void UI_PanelSetPosX_801D32E0(void) {
     u16 next_pos;
 

@@ -2,7 +2,6 @@
 #include "area150_13.h"
 #include "menu/save_data.h"
 
-/* func_801F2C38 */
 MATCH static void func_801F2C38(void) {
     g_UIMessageRequest = D_801F3804[g_UIMessageChoice];
     if (g_UIMessageChoice == 0) {
@@ -12,10 +11,8 @@ MATCH static void func_801F2C38(void) {
     }
 }
 
-/* func_801F2CB0 */
 #include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
 
-/* func_801F2CDC */
 MATCH static void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
@@ -87,7 +84,6 @@ MATCH void func_801F2D0C(void) {
     }
 }
 
-/* func_801F2F58 */
 MATCH static u8 Area_TestEventTrigger(s32 x, s32 y) {
     if ((u32)(FIX_INT(x) - 23) < 6 && (u32)(FIX_INT(y) - 51) < 6) {
         Scene_StartEvent(0x3A, 0xA);

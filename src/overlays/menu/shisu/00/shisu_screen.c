@@ -8,7 +8,6 @@ static void Shisu_ClosePanels(void);
 static u8   Shisu_ScoreDish(void);
 
 /* The shisu overlay entry: the shared menu step byte selects the handler. */
-/* func_801D0D80 */
 MATCH void Menu_RunShisuStep(void) {
     SYS_DISPATCH_BYTE(g_ShisuStepHandlers, g_MenuStep.step);
 }
@@ -34,7 +33,6 @@ MATCH void Shisu_Begin(void) {
     }
 }
 
-/* func_801D0E4C */
 MATCH void Menu_RunShisuStep1(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep1StepHandlers, g_MenuStep.sub_step);
 }
@@ -59,7 +57,6 @@ MATCH void Shisu_FadeInWait(void) {
     }
 }
 
-/* func_801D0F24 */
 MATCH void Menu_RunShisuStep3(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep3StepHandlers, g_MenuStep.sub_step);
 }
@@ -126,7 +123,6 @@ MATCH void Shisu_End(void) {
     }
 }
 
-/* func_801D11A4 */
 MATCH void Menu_RunShisuStep2(void) {
     Menu_DrawClutStrip(g_WindowClut);
     g_ShisuStep2StepHandlers[g_MenuStep.sub_step]();
@@ -308,7 +304,6 @@ MATCH void Shisu_RunIngredientMenu(void) {
     Shisu_RunTopping();
 }
 
-/* func_801D1898 */
 MATCH void Menu_RunShisuStep2Sub2(void) {
     Callback handler;
 
@@ -318,7 +313,6 @@ MATCH void Menu_RunShisuStep2Sub2(void) {
     Shisu_RunTopping();
 }
 
-/* func_801D18E4 */
 MATCH void Menu_SetState(void) {
     u8* count;
     u8  state;
@@ -430,7 +424,6 @@ MATCH void Shisu_StepColorFade(void) {
     }
 }
 
-/* func_801D1CA4 */
 MATCH static void Shisu_CountIngredients(void) {
     g_ShisuIngredients.held[0] = Item_Count(ITEM_CATEGORY_ITEM, ITEM_MACKEREL, 0);
     g_ShisuIngredients.held[1] = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, 0);

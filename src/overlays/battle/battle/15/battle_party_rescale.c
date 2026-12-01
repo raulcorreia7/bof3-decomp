@@ -12,7 +12,6 @@ static bool Battle_SkillListFull(s32 battler_index);
  * reprisal, critical, evasion and accuracy from the base stats by the stat modifier bytes,
  * copy the resistances and apply the row's doubling and zeroing flags.
  */
-/* func_800A9BD8 */
 MATCH void Battle_RescaleStats(u8 slot) {
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
         Battle_RescalePanel(&g_Game.members[slot].chr, slot);
@@ -65,7 +64,6 @@ MATCH void Battle_RescaleStats(u8 slot) {
  * quotes and the four element gauges toward their row tables, mirrors the
  * panel bytes and applies the element and status modifiers.
  */
-/* func_800A9FC4 */
 MATCH static void Battle_RescalePanel(Character* rec, s32 slot) {
     s32 party_slot;
     s32 member_offset;
@@ -257,7 +255,6 @@ MATCH static bool func_800AA7A0(u8 slot) {
 }
 
 /* Whether the party has already learned the ability `bit_index` (its bit in g_LearnedAbilities). */
-/* func_800AA874 */
 MATCH static u32 Battle_HasLearnedAbility(u32 bit_index) {
     u32 word;
     u32 bit;
@@ -331,7 +328,6 @@ MATCH s32 func_800AA8FC(void) {
  * Char_AddStat moves a 0..999 stat by a delta; by formation (1=attack, 2=defense, 3=chain, 4=magic) the
  * base power, defence, reprisal chance, agility or intelligence of the party rows is eased.
  */
-/* func_800AAA74 */
 MATCH void Battle_ApplyFormationStats(void) {
     u16 value;
     u16 copy;

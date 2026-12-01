@@ -3,7 +3,6 @@
 
 static void Battle_CopyBattlerGhost(void);
 
-/* func_801E6C84 */
 MATCH void Battle_UpdateAilmentActor(void) {
     StepHandlers5 handlers;
 
@@ -15,7 +14,6 @@ MATCH void Battle_UpdateAilmentActor(void) {
     }
 }
 
-/* func_801E6D28 */
 MATCH void Battle_WaitAilment(void) {
     u8*  field;
     u16* status;
@@ -51,7 +49,6 @@ MATCH void Battle_WaitAilment(void) {
     }
 }
 
-/* func_801E6E54 */
 MATCH void Battle_StartAilmentActor(void) {
     PartyMember* member;
     /* FAKE: Pin the fresh work pointer to a0. */
@@ -88,12 +85,10 @@ MATCH void Battle_StartAilmentActor(void) {
     }
 }
 
-/* func_801E6FA0 */
 MATCH void Battle_RestartAilmentActor(void) {
     SELF(PartyMember)->header.mode = 0;
 }
 
-/* func_801E6FB0 */
 MATCH void Battle_RunAilmentActor(void) {
     u8 slot;
     /* FAKE: enemy slot pinned to v0 so the product takes v1; pure-C best 95.10%, a 20-minute search found nothing. */
@@ -140,7 +135,6 @@ MATCH void Battle_RunAilmentActor(void) {
     }
 }
 
-/* func_801E71EC */
 MATCH void Battle_WaitAilmentEffect(void) {
     u8* field;
     u32 flags;
@@ -162,7 +156,6 @@ MATCH void Battle_WaitAilmentEffect(void) {
     }
 }
 
-/* func_801E72A8 */
 MATCH void Battle_UpdateBattlerGhost(void) {
     Callback handlers[2];
 
@@ -170,7 +163,6 @@ MATCH void Battle_UpdateBattlerGhost(void) {
     handlers[SELF(PartyMember)->header.mode]();
 }
 
-/* func_801E72F4 */
 MATCH static void Battle_CopyBattlerGhost(void) {
     PartyMember* work;
 
@@ -210,7 +202,6 @@ MATCH static void Battle_CopyBattlerGhost(void) {
     }
 }
 
-/* func_801E74B8 */
 MATCH void Battle_DispatchAilmentMode(void) {
     StepHandlers5 handlers;
 

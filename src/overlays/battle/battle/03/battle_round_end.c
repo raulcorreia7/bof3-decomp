@@ -13,7 +13,6 @@ static u8   Battle_ApplyPartyPoison(void);
 static u8   Battle_ApplyTurnDamage(void);
 static s32  Battle_StepBattlers(void);
 
-/* func_801D3F6C */
 MATCH void Battle_EndEffectLoad(void) {
     if (EMI_IsReady() != 0) {
         if (BATTLE_IS_SCRIPTED()) {
@@ -26,7 +25,6 @@ MATCH void Battle_EndEffectLoad(void) {
     }
 }
 
-/* func_801D3FEC */
 MATCH void Battle_RunTurnLearn(void) {
     g_BattleTurnLearnStepHandlers[g_Battle.phase.sub_step]();
 }
@@ -34,7 +32,6 @@ MATCH void Battle_RunTurnLearn(void) {
 /* with the setup flag set and no pending slot, asks the selection helper for a state and advances the
  * selection stage to it, clearing the state byte when the helper accepts.
  */
-/* func_801D4028 */
 MATCH void Battle_TurnLearnTest(void) {
     u8 next;
 
@@ -55,7 +52,6 @@ MATCH void Battle_TurnLearnTest(void) {
  * appends a selection-ring record (the 0x24 ability name for the flagged type, else the 0x23 resource); when all are
  * past it advances the phase byte.
  */
-/* func_801D409C */
 MATCH void Battle_TurnLearnMessage(void) {
     u8*                     selection;
     u8*                     enemy_index;
@@ -105,7 +101,6 @@ MATCH void Battle_TurnLearnMessage(void) {
     *phase_byte = *phase_byte + 1;
 }
 
-/* func_801D42B4 */
 MATCH void Battle_TurnEnemyMessages(void) {
     u8 i;
 
@@ -129,7 +124,6 @@ MATCH void Battle_TurnEnemyMessages(void) {
 /* Restarts the round step; for a pending reprisal, swaps the acting and saved
  * battler blocks, copies the actor's stats and queues its message.
  */
-/* func_801D43EC */
 MATCH void Battle_TurnEnd(void) {
     Cpy16 saved;
     u16*  battle_flags;
@@ -185,7 +179,6 @@ MATCH void Battle_TurnEnd(void) {
  * for the current battler, except under two specific global mode/type
  * combinations.
  */
-/* func_801D4850 */
 MATCH void Battle_ResetFocusCounter(void) {
     u32 clr;
 
@@ -246,19 +239,16 @@ MATCH void Battle_ResetFocusCounter(void) {
     }
 }
 
-/* func_801D4AC0 */
 MATCH void Battle_UpdateRoundEnd(void) {
     g_BattleRoundEndStepHandlers[g_Battle.phase.step]();
 }
 
-/* func_801D4AFC */
 MATCH void Battle_RunRoundEndBegin(void) {
     g_BattleRoundEndBeginStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* Advances battle state, clears the suppression flag on the battler and enemy rows, and updates the scene counter. */
 
-/* func_801D4B38 */
 MATCH void Battle_RoundEndStartRound(void) {
     u8  action;
     u8  i;
@@ -313,7 +303,6 @@ MATCH void Battle_RoundEndStartRound(void) {
  * shared 0x10 flag across all available battlers. FAKE: each countdown byte is read through a copy; the extra
  * temporary steers global-alloc so the scaled index keeps a0 and the count keeps v1.
  */
-/* func_801D4D44 */
 MATCH static void Battle_TickCountdowns(void) {
     u8                     index;
     u32                    clr;
@@ -401,7 +390,6 @@ MATCH static void Battle_TickCountdowns(void) {
     }
 }
 
-/* func_801D5008 */
 MATCH void Battle_RoundEndAdvance(void) {
     u8* state = &g_Battle.phase.sub_step;
     *state    = *state + 1;
@@ -411,7 +399,6 @@ MATCH void Battle_RoundEndAdvance(void) {
 #define Battle_EndRound     ((u8 (*)(void))Battle_EndRound)
 #define Battle_StepBattlers ((u8 (*)(void))Battle_StepBattlers)
 
-/* func_801D5024 */
 MATCH void Battle_RoundEndStatuses(void) {
     switch (g_Battle.phase.sub_step) {
         case 0: {
@@ -534,7 +521,6 @@ MATCH void Battle_RoundEndStatuses(void) {
 
 /* Ends the round for every sprite slot whose 0x4000 flag is set and whose state reached 3: clears the slot
  * flags, arms the 0x11/6/5 action bytes and opens the round-result overlay. */
-/* func_801D527C */
 MATCH static bool Battle_EndRound(void) {
     s32 count;
     u8  slot;
@@ -617,7 +603,6 @@ MATCH static u8 func_801D54F8(void) {
     return false;
 }
 
-/* func_801D5658 */
 MATCH static u8 Battle_RecoverPartySleep(void) {
     u8 index;
     u8 count;
@@ -656,7 +641,6 @@ MATCH static u8 Battle_RecoverPartySleep(void) {
     return false;
 }
 
-/* func_801D57AC */
 MATCH static u8 Battle_RecoverEnemySleep(void) {
     u8 index;
     u8 count;
@@ -695,7 +679,6 @@ MATCH static u8 Battle_RecoverEnemySleep(void) {
     return false;
 }
 
-/* func_801D590C */
 MATCH static u8 Battle_RecoverPartyConfusion(void) {
     u8 index;
     u8 count;
@@ -734,7 +717,6 @@ MATCH static u8 Battle_RecoverPartyConfusion(void) {
     return false;
 }
 
-/* func_801D5A60 */
 MATCH static u8 Battle_RecoverEnemyConfusion(void) {
     u8 index;
     u8 count;
@@ -776,7 +758,6 @@ MATCH static u8 Battle_RecoverEnemyConfusion(void) {
 /* resets one local/enemy `0x80` path, zeroes saved values, rebuilds
  * the followup state bytes, and queues the common event when needed.
  */
-/* func_801D5BC0 */
 MATCH static u8 Battle_ApplyPartyPoison(void) {
     u8 index;
     u8 count;
@@ -825,7 +806,6 @@ MATCH static u8 Battle_ApplyPartyPoison(void) {
  * and arms the follow-up state for every battler whose change is non-zero; living enemies with status bit 1 take half
  * of their max HP. Returns whether D_801463C2 is set.
  */
-/* func_801D5DCC */
 MATCH static u8 Battle_ApplyTurnDamage(void) {
     u8  slot;
     s16 delta;
@@ -904,7 +884,6 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
  * is compared with half the party size, then either its action is queued or
  * the countdown is reduced and its state advanced.
  */
-/* func_801D62D8 */
 MATCH static s32 Battle_StepBattlers(void) {
     s32 count;
     u8  index;
@@ -955,7 +934,6 @@ MATCH static s32 Battle_StepBattlers(void) {
     return D_801463C2 != 0;
 }
 
-/* func_801D64C4 */
 MATCH static u8 Battle_GetActionLock(u8 battler_index) {
     u16 flags;
 
@@ -982,7 +960,6 @@ MATCH static u8 Battle_GetActionLock(u8 battler_index) {
  * configured reset or reinitialises the panel rows, stream slot and first three battler slots and clears the battle
  * bits.
  */
-/* func_801D656C */
 MATCH void Battle_WaitVoiceSlots(void) {
     u8 i;
 
@@ -1040,13 +1017,11 @@ MATCH void Battle_WaitVoiceSlots(void) {
 u32 D_801D0C00 = 16;
 
 /* 0x801D0C04 */
-/* D_801D0C04 */
 BattleModeHandlers g_BattleModeHandlers = {
     (Callback)Battle_DispatchStep, (Callback)Battle_UpdateCommands, (Callback)Battle_UpdateTurnSetup, (Callback)Battle_UpdateTurns, (Callback)Battle_UpdateRoundEnd, (Callback)Battle_UpdateResult,
 };
 
 /* 0x801D0C1C */
-/* D_801D0C1C */
 BattleEntranceStepHandlers g_BattleEntrances = {
     (Callback)Battle_OpenPanels,
     (Callback)Battle_WaitForUI,

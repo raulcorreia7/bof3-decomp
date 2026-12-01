@@ -4,17 +4,14 @@
 static void func_801E2650(void);
 static void func_801E2724(void);
 
-/* func_801E200C */
 MATCH void Shop_RunStep9(void) {
     SYS_DISPATCH_BYTE(g_ShopStep9StepHandlers, g_MenuStep.sub_step);
 }
 
-/* func_801E2048 */
 MATCH void Shop_RunStep9Sub0(void) {
     SYS_DISPATCH_BYTE(g_ShopStep9Sub0StepHandlers, g_MenuStep.state);
 }
 
-/* func_801E2084 */
 MATCH void Shop_Step9Sub0Step0(void) {
     u8 count;
 
@@ -25,7 +22,6 @@ MATCH void Shop_Step9Sub0Step0(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
 }
 
-/* func_801E20CC */
 MATCH void Shop_Step9Sub0Step1(void) {
     volatile u8* timer;
     u8           temp;
@@ -41,12 +37,10 @@ MATCH void Shop_Step9Sub0Step1(void) {
     }
 }
 
-/* func_801E2114 */
 MATCH void Shop_RunStep9Sub1(void) {
     SYS_DISPATCH_BYTE(g_ShopStep9Sub1StepHandlers, g_MenuStep.state);
 }
 
-/* func_801E2150 */
 MATCH void Shop_Step9Sub1Step0(void) {
     s32 buttons;
     u16 pad;
@@ -123,7 +117,6 @@ MATCH void Shop_Step9Sub1Step0(void) {
     }
 }
 
-/* func_801E2474 */
 MATCH void Shop_Step9Sub1Step1(void) {
     u8* counter;
     u8  count;
@@ -149,7 +142,6 @@ MATCH void Shop_Step9Sub1Step1(void) {
     }
 }
 
-/* func_801E254C */
 MATCH void Shop_Step9Sub1Step2(void) {
     volatile u8* timer;
     u8           temp;
@@ -162,12 +154,10 @@ MATCH void Shop_Step9Sub1Step2(void) {
     }
 }
 
-/* func_801E2590 */
 MATCH void Shop_RunStep9Sub2(void) {
     SYS_DISPATCH_BYTE(g_ShopStep9Sub2StepHandlers, g_MenuStep.state);
 }
 
-/* func_801E25CC */
 MATCH void Shop_Step9Sub2Step0(void) {
     volatile u8* p;
     u8           val;
@@ -175,14 +165,12 @@ MATCH void Shop_Step9Sub2Step0(void) {
     SHOP_TICK_COUNTDOWN_AND_STEP();
 }
 
-/* func_801E2610 */
 MATCH void Shop_Step9Sub2Step1(void) {
     u8* counter = &g_MenuStep.state;
 
     *counter += 1;
 }
 
-/* func_801E262C */
 MATCH void Shop_Step9Sub2Step2(void) {
     g_MenuStep.step     = 1;
     g_MenuStep.sub_step = 0;

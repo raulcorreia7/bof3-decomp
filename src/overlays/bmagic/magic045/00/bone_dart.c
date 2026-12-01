@@ -3,12 +3,10 @@
 
 void BMagic_BoneDartStart(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_BoneDartTask(void) {
     ACTOR_RUN_MODE_HANDLER(BMagic_BoneDartStart, func_801EEE58);
 }
 
-/* func_801EEC5C */
 MATCH static void BMagic_BoneDartStart(void) {
     u8   first;
     u16* dest;
@@ -46,11 +44,8 @@ MATCH static void BMagic_BoneDartStart(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-/* func_801EEEA4 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEEE8 */
 MATCH static void BMagic_BoneDartShaftRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicBoneDartShaftHandlers + 1, SELF(PartyMember)->header.step);
@@ -60,7 +55,6 @@ MATCH static void BMagic_BoneDartShaftRun(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EEF80 */
 MATCH static void BMagic_BoneDartShaftStart(void) {
     PartyMember* work;
     SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
@@ -92,7 +86,6 @@ MATCH static void BMagic_BoneDartShaftStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF118 */
 MATCH static void BMagic_BoneDartShaftFly(void) {
     PartyMember** selected;
     PartyMember*  member;
@@ -121,7 +114,6 @@ MATCH static void BMagic_BoneDartShaftFly(void) {
     }
 }
 
-/* func_801EF2B0 */
 MATCH static void BMagic_BoneDartShaftBounce(void) {
     s32          angle;
     s32          dz;
@@ -150,7 +142,6 @@ MATCH static void BMagic_BoneDartShaftBounce(void) {
 
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
-/* func_801EF40C */
 MATCH static void BMagic_BoneDartShadowRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicBoneDartShadowHandlers + 1, SELF(PartyMember)->header.step);
@@ -160,7 +151,6 @@ MATCH static void BMagic_BoneDartShadowRun(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* func_801EF4A4 */
 MATCH static void BMagic_BoneDartShadowStart(void) {
     s8 c                                = -0x40;
     SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed;
@@ -188,7 +178,6 @@ MATCH static void BMagic_BoneDartShadowStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF608 */
 MATCH static void BMagic_BoneDartShadowFollow(void) {
     s32 y;
 
@@ -205,7 +194,6 @@ MATCH static void BMagic_BoneDartShadowFollow(void) {
     }
 }
 
-/* func_801EF724 */
 MATCH static void BMagic_BoneDartShadowFade(void) {
     PartyMember* work;
 

@@ -34,27 +34,22 @@ MATCH static s32 Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
-/* func_801F2CCC */
 MATCH static void Area_AnswerDeclineLater(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA116_DECLINE_LATER);
 }
 
-/* func_801F2D10 */
 MATCH static void Area_AnswerDeclineLater_801F2D10(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA116_DECLINE_LATER);
 }
 
-/* func_801F2D54 */
 #include "overlays/area/shared/Area_EnterWyndiaTeleporter.h"
 
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 
-/* func_801F2DB4 */
 MATCH static s32 Area_TestStepTrigger(s32 x, s32 y) {
     return Area_StepIntoTrigger(x, y, 0x33);
 }
 
-/* func_801F2E68 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = SCENE_EVENT_MASTER;
@@ -62,7 +57,6 @@ MATCH static s32 Area_StartMasterEvent(void) {
     return 0;
 }
 
-/* func_801F2EA0 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_SnapToGround.h"

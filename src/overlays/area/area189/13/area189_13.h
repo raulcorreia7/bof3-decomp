@@ -12,7 +12,6 @@ extern SVECTOR D_1F80001C;
 /* The cell ordering-table rows: six 8-byte lists per grid row, head then tail. */
 extern u8      D_80142CC0[];
 /* The per-buffer ordering-table heads, one 8-byte entry per slot. */
-/* D_80143534 */
 extern u32*    g_AreaCellPacketTails[][2];
 
 /* The character work record, viewed as bytes here. */
@@ -21,7 +20,6 @@ extern u32*    g_AreaCellPacketTails[][2];
 /* Steps until the next encounter, rolled by Area_EncounterRollThreshold. */
 extern u16 D_80145FB8;
 /* The sorted object pointer list and its count. */
-/* D_8014828C */
 extern s32 g_AreaGridActors[];
 
 /* The party row table and the row field the drain pass reads. */
@@ -39,7 +37,6 @@ extern u8       D_801F6108[];
 extern u8       D_801F6138[];
 /* The key-state word and its mask partner (gameui.h names it g_PadStates[0].pressed). */
 /* The state handler banks the step dispatchers index. */
-/* D_801F6238 */
 extern Callback g_AreaDesertMapSkyHandlers[];
 /* The x of the five edges between the four marker quads, and the bottom y at each edge. */
 extern u16      D_801F6240[];
@@ -50,7 +47,6 @@ extern s8       D_801F6284[];
 extern s8       D_801F6285[];
 extern u8       D_801F62F0[];
 
-/* D_801F62F4 */
 extern Callback g_AreaDesertMapLeaderHandlers[];
 /* The eight-direction unit step table: the x and y words of the entry, 1/16 of a tile per unit. */
 extern Offset2  D_801F6308[];

@@ -3,12 +3,10 @@
 static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group);
 
 /* The overlay entry: the commu state byte selects the step handler. */
-/* func_801D0C10 */
 MATCH static void Fairy_RunVillageReport(void) {
     SYS_DISPATCH_BYTE(g_Commu05StepHandlers, D_801F294C);
 }
 
-/* func_801D0C4C */
 MATCH void Fairy_CountReportPages(void) {
     if (D_80145E44 != 0) {
         D_801D19F0.pages[0] = ((D_80145E44 - 1) / 7) + 1;
@@ -29,7 +27,6 @@ MATCH void Fairy_CountReportPages(void) {
     D_801F294C += 1;
 }
 
-/* func_801D0D4C */
 MATCH void Fairy_BrowseReport(void) {
     u8 page;
     u8 remaining;
@@ -78,13 +75,11 @@ MATCH void Fairy_BrowseReport(void) {
     }
 }
 
-/* func_801D0F34 */
 MATCH void Fairy_EndVillageReport(void) {
     /* FAKE: retail reads g_SceneEventState.step as u8[]. */
     ((u8*)&g_SceneEventState.step)[0] += 1;
 }
 
-/* func_801D0F50 */
 MATCH void Fairy_DrawReportIcon(s16 x, s16 y, u8 row) {
     SPRT* sprite;
     s32   tpage;
@@ -101,7 +96,6 @@ MATCH void Fairy_DrawReportIcon(s16 x, s16 y, u8 row) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-/* func_801D1048 */
 MATCH static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group) {
     s32 i;
     s16 row_y;

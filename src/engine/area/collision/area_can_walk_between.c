@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801C7824 */
 MATCH s32 Area_CanWalkBetween(s16 from_x, s16 from_y, s16 to_x, s16 to_y) {
     s16 step_x;
     s16 step_y;

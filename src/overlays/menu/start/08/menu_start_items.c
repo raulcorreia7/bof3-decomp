@@ -26,12 +26,10 @@ MATCH void Menu_StatsClosePanels(void) {
     g_UIPanelTasks[17].active                        = 0;
 }
 
-/* func_801D2DAC */
 MATCH void Menu_RunItems(void) {
     SYS_DISPATCH_BYTE(g_MenuItemsStepHandlers, g_MenuStep.sub_step);
 }
 
-/* func_801D2DE8 */
 MATCH void Menu_ItemsOpen(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_ItemsOpenPanels();
@@ -41,7 +39,6 @@ MATCH void Menu_ItemsOpen(void) {
     D_80148651 += 1;
 }
 
-/* func_801D2E48 */
 MATCH void Menu_ItemsOpenWait(void) {
     u8* timer;
     u8  count;
@@ -56,7 +53,6 @@ MATCH void Menu_ItemsOpenWait(void) {
 }
 
 /* Runs the four-row choice menu. */
-/* func_801D2EAC */
 MATCH void Menu_ItemsChooseCommand(void) {
     s32 pad;
     u8  cursor;
@@ -137,7 +133,6 @@ MATCH void Menu_ItemsChooseCommand(void) {
     }
 }
 
-/* func_801D3174 */
 MATCH void Menu_ItemsChooseItem(void) {
     EXTERN_PARTY_CURSOR_U8;
     u8* base;
@@ -299,7 +294,6 @@ MATCH void Menu_ItemsChooseItem(void) {
     }
 }
 
-/* func_801D3768 */
 MATCH void Menu_ItemsClose(void) {
     u8* counter;
     u8  count;
@@ -327,7 +321,6 @@ MATCH void Menu_ItemsClose(void) {
     }
 }
 
-/* func_801D3848 */
 MATCH void Menu_RunItemsSort(void) {
     SYS_DISPATCH_BYTE(g_MenuItemsSortStepHandlers, g_MenuStep.state);
 }
@@ -530,7 +523,6 @@ MATCH void func_801D3D00(void) {
     }
 }
 
-/* func_801D40D8 */
 MATCH void Menu_ItemsConfirmDiscard(void) {
     s32  sel;
     u16  pressed;
@@ -578,7 +570,6 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
     }
 }
 
-/* func_801D42F0 */
 MATCH void Menu_ItemsChooseTarget(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8* items;
@@ -641,11 +632,9 @@ MATCH void Menu_ItemsChooseTarget(void) {
     D_80148651 -= 4;
 }
 
-/* func_801D455C */
 MATCH void Menu_ItemsIdle(void) {
 }
 
-/* func_801D4564 */
 MATCH void Menu_ItemsBrowseVital(void) {
     MenuChoicePanel* panel;
     u8*              state_counter;
@@ -722,7 +711,6 @@ MATCH void Menu_ItemsBrowseVital(void) {
     }
 }
 
-/* func_801D485C */
 MATCH void Menu_ItemsWaitUse(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
@@ -783,14 +771,12 @@ MATCH static void Menu_ItemsOpenPanels(void) {
     ptr[0x48] = 0;
 }
 
-/* func_801D49F8 */
 MATCH void Menu_RunStartSortStep(s32 step_index) {
     g_MenuItemSortStepHandlers[step_index & BYTE_MASK]();
 }
 
 #include "overlays/menu/shared/Menu_SwapBytes.h"
 
-/* func_801D4A44 */
 MATCH void Menu_ItemSortPack(void) {
     u8* row;
     u8* pair;
@@ -811,7 +797,6 @@ MATCH void Menu_ItemSortPack(void) {
     }
 }
 
-/* func_801D4B44 */
 MATCH void Menu_ItemSortAllTargetsFirst(void) {
     s32 n;
     u8  j;
@@ -850,7 +835,6 @@ MATCH void Menu_ItemSortAllTargetsFirst(void) {
     } while (i < INV_SLOTS_PER_CATEGORY - 1);
 }
 
-/* func_801D4C68 */
 MATCH void Menu_ItemSortSelectableFirst(void) {
     u8* a;
     u8* b;
@@ -893,7 +877,6 @@ MATCH void Menu_ItemSortSelectableFirst(void) {
     }
 }
 
-/* func_801D4D8C */
 MATCH void Menu_ItemSortWeaponsByPower(void) {
     s32 ring;
     s32 inner;
@@ -936,7 +919,6 @@ MATCH void Menu_ItemSortWeaponsByPower(void) {
 
 /* Armor id list; the quantity list g_InventoryCounts[2] (0x8014534C) sits 0x200 bytes on, and retail reaches it from this single base, so it stays an offset. */
 
-/* func_801D4EA4 */
 MATCH void Menu_ItemSortArmorsByPower(void) {
     u8* ids;
     u8* qtys;
@@ -965,7 +947,6 @@ MATCH void Menu_ItemSortArmorsByPower(void) {
 }
 
 /* Bubble-sorts the group's id row by rank; the mirror row swaps in step. */
-/* func_801D4FCC */
 MATCH void Menu_ItemSortAccessoriesByIcon(void) {
     u8* ids;
     u8* mirror;
@@ -990,7 +971,6 @@ MATCH void Menu_ItemSortAccessoriesByIcon(void) {
 }
 
 /* Bubble-sorts the panel group's entries so items usable by the acting party member come first. */
-/* func_801D5114 */
 MATCH void Menu_ItemSortEquippableFirst(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8  type;
@@ -1023,7 +1003,6 @@ MATCH static void Menu_ItemsClosePanels(void) {
     g_UIPanelTasks[14].active                        = 0;
 }
 
-/* func_801D52AC */
 MATCH void Menu_RunEquip(void) {
     SYS_DISPATCH_BYTE(g_MenuEquipStepHandlers, g_MenuStep.sub_step);
 }
@@ -1096,7 +1075,6 @@ MATCH void Menu_EquipChooseCommand(void) {
 }
 
 /* Moves the start menu's party-member cursor and opens the chosen command for that member. */
-/* func_801D55B0 */
 MATCH void Menu_StartChooseMember(void) {
     MenuPanelTask* task;
     u8*            sel;
@@ -1569,7 +1547,6 @@ MATCH static void Menu_EquipOpenPanels(void) {
     panel->active = 0;
 }
 
-/* func_801D67D8 */
 MATCH static void Menu_PreviewStrongestEquipment(u8 character) {
     Character* record;
     u8*        slots[EQUIP_SLOT_ARMOR + 1];
@@ -1618,7 +1595,6 @@ MATCH static void Menu_PreviewStrongestEquipment(u8 character) {
 }
 
 /* Picks the lightest item of each equipment slot, breaking ties by the higher power and then the lower id. */
-/* func_801D6AC4 */
 MATCH static void Menu_PreviewLightestEquipment(u8 character) {
     Character* record;
     u8*        slots[EQUIP_SLOT_ARMOR + 1];
@@ -1677,7 +1653,6 @@ MATCH static void Menu_PreviewLightestEquipment(u8 character) {
     g_EquipPreview[EQUIP_SLOT_ACCESSORY_2] = record->equip.accessories[1];
 }
 
-/* func_801D6E6C */
 MATCH static void Menu_EquipApplyPreview(void) {
     u8*        ptrs[6];
     Character* record;
@@ -1706,7 +1681,6 @@ MATCH static void Menu_EquipApplyPreview(void) {
     Char_RebuildStats(record);
 }
 
-/* func_801D6FBC */
 MATCH static void Menu_EquipLoadPreview(void) {
     s32 record;
     s32 record_index;
@@ -1732,7 +1706,6 @@ MATCH static void Menu_EquipLoadPreview(void) {
     g_EquipPreview[g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group] = index;
 }
 
-/* func_801D70EC */
 MATCH static bool Menu_EquipClearSelectedSlot(void) {
     s32 record;
 
@@ -1757,7 +1730,6 @@ MATCH static void Menu_EquipClosePanels(void) {
     g_UIPanelTasks[14].active = 0;
 }
 
-/* func_801D7204 */
 MATCH void Menu_RunSkills(void) {
     SYS_DISPATCH_BYTE(g_MenuSkillsStepHandlers, g_MenuStep.sub_step);
 }

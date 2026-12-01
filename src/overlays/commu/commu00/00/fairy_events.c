@@ -1,6 +1,5 @@
 #include "commu00_00.h"
 
-/* func_801F0BF4 */
 MATCH void Fairy_SetLabelRoomType0(u8 task_index) {
     u8 variant;
 
@@ -14,7 +13,6 @@ MATCH void Fairy_SetLabelRoomType0(u8 task_index) {
 
 /* room `subtype` (+1 of the 8-byte room rows based at g_FairyRooms). */
 
-/* func_801F0C6C */
 MATCH void Fairy_SetLabelRoomType4(u8 task_index, u8 record_type_index) {
     SELF(Actor)->work[3] = 1;
 
@@ -28,7 +26,6 @@ MATCH void Fairy_SetLabelRoomType4(u8 task_index, u8 record_type_index) {
 /* Byte fields of each 8-byte record-type entry. */
 #define RECORD_TYPE_FIELD_2(index) (D_801457AA[((index) & BYTE_MASK) * 8])
 
-/* func_801F0D3C */
 MATCH void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index) {
     u32 key_term;
     u32 field_term;
@@ -46,7 +43,6 @@ MATCH void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index) {
     }
 }
 
-/* func_801F0E1C */
 MATCH void Fairy_SetLabelRoomType6(u8 task_index, u8 record_type_index) {
     if (D_801F2928[record_type_index] == 0) {
         SELF(Actor)->work[3]                    = 5;
@@ -59,13 +55,11 @@ MATCH void Fairy_SetLabelRoomType6(u8 task_index, u8 record_type_index) {
     }
 }
 
-/* func_801F0EC8 */
 MATCH void Fairy_SetLabelRoomType7(u8 task_index) {
     SELF(Actor)->work[3]                    = 1;
     g_Actors[task_index & BYTE_MASK].unk_7C = 0xC003;
 }
 
-/* func_801F0F08 */
 MATCH void Fairy_SetLabelRoomType8(u8 source_index, u8 task_index, u8 record_type_index) {
     u32 elapsed;
     u32 bucket;
@@ -84,7 +78,6 @@ MATCH void Fairy_SetLabelRoomType8(u8 source_index, u8 task_index, u8 record_typ
     g_Actors[task_index].unk_7C = D_801F2930[bucket][D_801F2928[record_type_index]];
 }
 
-/* func_801F0FBC */
 MATCH void Fairy_SetLabelRoomType9(u8 source_index, u8 task_index, u8 record_type_index) {
     if (g_FairyJobs[source_index].record_state == 0) {
         SELF(Actor)->work[3]                    = 1;
@@ -97,7 +90,6 @@ MATCH void Fairy_SetLabelRoomType9(u8 source_index, u8 task_index, u8 record_typ
     }
 }
 
-/* func_801F1064 */
 MATCH void Fairy_SetLabelRoomType10(u8 task_index, u8 record_type_index) {
     if (D_801F2928[record_type_index] != 0) {
         SELF(Actor)->work[3]                    = 1;
@@ -110,7 +102,6 @@ MATCH void Fairy_SetLabelRoomType10(u8 task_index, u8 record_type_index) {
     }
 }
 
-/* func_801F1110 */
 MATCH void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index) {
     u32 variant;
 
@@ -130,19 +121,16 @@ MATCH void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index) {
     }
 }
 
-/* func_801F1204 */
 MATCH void Fairy_SetLabelRoomType12(u8 task_index, u8 record_type_index) {
     SELF(Actor)->work[3]        = 1;
     g_Actors[task_index].unk_7C = (D_801F2928[record_type_index] + 0xC005);
 }
 
-/* func_801F1254 */
 MATCH void Fairy_SetLabelRoomType13(u8 task_index) {
     SELF(Actor)->work[3]                    = 1;
     g_Actors[task_index & BYTE_MASK].unk_7C = 0xC00A;
 }
 
-/* func_801F1294 */
 MATCH static s32 Fairy_StartCommu01Scene(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI = active_ui;
     g_SceneEventState.mode  = 14;
@@ -152,7 +140,6 @@ MATCH static s32 Fairy_StartCommu01Scene(u8* active_ui) {
 
 /* FAKE: the outer index is spelled `<< 3`; `* 8` lets combine fold the -1 into
  * the table base (D_801457AB-8) and loses the retail addiu/sll pair. */
-/* func_801F12C8 */
 MATCH static s32 Fairy_StockShopFromJob(volatile Actor* slot) {
     g_GameShopStock[slot->vars[1]].item_count = D_801457AB[(g_FairyJobs[slot->work[2]].type - 1) << 3];
     return 0;
@@ -172,7 +159,6 @@ MATCH static s32 Fairy_ShowPlayRecordMessage(void) {
     return 0;
 }
 
-/* func_801F13B8 */
 MATCH static s32 Fairy_ShowDrawerRecordMessage(void) {
     char* dest;
     char* fmt;
@@ -186,7 +172,6 @@ MATCH static s32 Fairy_ShowDrawerRecordMessage(void) {
     return 0;
 }
 
-/* func_801F1444 */
 MATCH static s32 Fairy_StartGiftScene(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
     g_SceneEventState.mode      = 21;
@@ -195,7 +180,6 @@ MATCH static s32 Fairy_StartGiftScene(u8* active_ui) {
     return 0;
 }
 
-/* func_801F1484 */
 MATCH static s32 Fairy_StartExploreRewardScene(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
     g_SceneEventState.mode      = 22;
@@ -204,7 +188,6 @@ MATCH static s32 Fairy_StartExploreRewardScene(u8* active_ui) {
     return 0;
 }
 
-/* func_801F14C4 */
 MATCH static s32 Fairy_StartCommu02Scene(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI = active_ui;
     g_SceneEventState.mode  = 23;
@@ -212,7 +195,6 @@ MATCH static s32 Fairy_StartCommu02Scene(u8* active_ui) {
     return 0;
 }
 
-/* func_801F14F8 */
 MATCH static s32 Fairy_StartCommu02SceneSetPayout(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI = active_ui;
     g_SceneEventState.mode  = 0x17;
@@ -221,7 +203,6 @@ MATCH static s32 Fairy_StartCommu02SceneSetPayout(u8* active_ui) {
     return 0;
 }
 
-/* func_801F1538 */
 MATCH static s32 Fairy_StartNicknameScene(u8* active_ui) {
     g_SceneEventState.mode      = 23;
     FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
@@ -230,7 +211,6 @@ MATCH static s32 Fairy_StartNicknameScene(u8* active_ui) {
     return 0;
 }
 
-/* func_801F1578 */
 MATCH static s32 Fairy_StartCommu03Scene(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
     g_SceneEventState.mode      = 24;
@@ -239,7 +219,6 @@ MATCH static s32 Fairy_StartCommu03Scene(u8* active_ui) {
     return 0;
 }
 
-/* func_801F15B8 */
 MATCH static s32 Fairy_StartFarewellStream(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
     g_SceneEventState.mode      = 60;
@@ -248,7 +227,6 @@ MATCH static s32 Fairy_StartFarewellStream(u8* active_ui) {
     return 0;
 }
 
-/* func_801F15F8 */
 MATCH static s32 Fairy_StartCommu04Scene(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
     g_SceneEventState.mode      = 25;
@@ -257,7 +235,6 @@ MATCH static s32 Fairy_StartCommu04Scene(u8* active_ui) {
     return 0;
 }
 
-/* func_801F1638 */
 MATCH static void Fairy_ResumeActiveActor(void) {
     u8* record = FAIRY_VILLAGE_ACTIVE_UI;
 
@@ -268,14 +245,12 @@ MATCH static void Fairy_ResumeActiveActor(void) {
 
 #include "shared/Scene_ClearEventState.h"
 
-/* func_801F16BC */
 MATCH void Fairy_RunCommu01Scene(void) {
     SYS_DISPATCH_BYTE(g_FairyCommu01StepHandlers, g_SceneEventState.step);
 }
 
 /* FAKE: holds the state cell address in a local pointer so it stays in a
  * callee-saved register across the request call, as the original does. */
-/* func_801F16F8 */
 MATCH void Fairy_AskHelpTopic(void) {
     u8* state;
     s8* variant;
@@ -303,7 +278,6 @@ MATCH void Fairy_LoadCommu01(void) {
 /* Cleared here: D_801F2944/D_801F2945 also serve Fairy_RunFarewellStream's selection
  * latch, while the four bytes D_801F294C..D_801F294F have no reader. */
 
-/* func_801F17A4 */
 MATCH void Fairy_EndEventLoad(void) {
     if (EMI_IsReady()) {
         GFX_PaletteReset();
@@ -330,7 +304,6 @@ MATCH void Fairy_ReloadPartySprites(void) {
     MEM_PTR(u8, 0x801448ECu)[0] = variant;
 }
 
-/* func_801F1874 */
 MATCH void Fairy_EndCommu01(void) {
     if (EMI_IsReady()) {
         func_801F1684();
@@ -340,7 +313,6 @@ MATCH void Fairy_EndCommu01(void) {
     }
 }
 
-/* func_801F18BC */
 MATCH void Fairy_RunGiftScene(void) {
     SYS_DISPATCH_BYTE(g_FairyGiftStepHandlers, g_SceneEventState.step);
 }
@@ -382,7 +354,6 @@ MATCH void Fairy_GrantGift(void) {
     FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
 }
 
-/* func_801F1AFC */
 MATCH void Fairy_EndGiftScene(void) {
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
         func_801F1684();
@@ -392,7 +363,6 @@ MATCH void Fairy_EndGiftScene(void) {
 
 /* FAKE: holds the state cell address in a local pointer so it stays in a
  * callee-saved register across the request call, as the original does. */
-/* func_801F1B30 */
 MATCH void Fairy_WarnGiftItemsFull(void) {
     u8* state;
 
@@ -404,7 +374,6 @@ MATCH void Fairy_WarnGiftItemsFull(void) {
     }
 }
 
-/* func_801F1B8C */
 MATCH void Fairy_RunExploreReward(void) {
     SYS_DISPATCH_BYTE(g_FairyExploreRewardStepHandlers, g_SceneEventState.step);
 }
@@ -481,7 +450,6 @@ done:
     FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
 }
 
-/* func_801F1E74 */
 MATCH void Fairy_RunCommu02Scene(void) {
     SYS_DISPATCH_BYTE(g_FairyCommu02StepHandlers, g_SceneEventState.step);
 }
@@ -496,12 +464,10 @@ MATCH void Fairy_LoadCommu02(void) {
     FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
 }
 
-/* func_801F1F10 */
 MATCH void Fairy_RunCommu02Events(void) {
     SYS_DISPATCH_BYTE(g_FairyCommu02Events, g_SceneEventState.selection);
 }
 
-/* func_801F1F4C */
 MATCH void Fairy_EndCommu02Load(void) {
     if (EMI_IsReady() != 0) {
         g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
@@ -510,7 +476,6 @@ MATCH void Fairy_EndCommu02Load(void) {
     }
 }
 
-/* func_801F1F9C */
 MATCH void Fairy_RunCommu03Scene(void) {
     SYS_DISPATCH_BYTE(g_FairyCommu03StepHandlers, g_SceneEventState.step);
 }
@@ -521,12 +486,10 @@ MATCH void Fairy_LoadCommu03(void) {
     FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
 }
 
-/* func_801F2020 */
 MATCH void Fairy_RunCommu04Scene(void) {
     SYS_DISPATCH_BYTE(g_FairyCommu04StepHandlers, g_SceneEventState.step);
 }
 
-/* func_801F205C */
 MATCH void Fairy_GrantCopyResult(void) {
     u32 record_byte;
     u8  entry_index;
@@ -583,7 +546,6 @@ MATCH void Fairy_LoadCommu04(void) {
     }
 }
 
-/* func_801F228C */
 MATCH void Fairy_RunCommu05Scene(void) {
     SYS_DISPATCH_BYTE(g_FairyCommu05StepHandlers, g_SceneEventState.step);
 }
@@ -598,7 +560,6 @@ MATCH void Fairy_LoadCommu05(void) {
     }
 }
 
-/* func_801F235C */
 MATCH void Fairy_EndCommu05Load(void) {
     if (EMI_IsReady()) {
         g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
@@ -609,7 +570,6 @@ MATCH void Fairy_EndCommu05Load(void) {
 /* Exe loader entry point (func_801636A0): resets the request block for `arg0`. */
 
 /* FAKE: the original reads the variant byte through its address, kept in one register. */
-/* func_801F23A4 */
 MATCH static void Fairy_RunFarewellStream(void) {
     s8* variant;
 

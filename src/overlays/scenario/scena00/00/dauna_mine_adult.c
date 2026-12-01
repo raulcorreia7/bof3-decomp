@@ -2,7 +2,6 @@
 #include "scena00_00.h"
 #include "area/map.h"
 
-/* func_801FB204 */
 MATCH void Scene_DaunaMineAdultPart1Run(void) {
     u8 slot;
 
@@ -107,7 +106,6 @@ MATCH void Scene_DaunaMineAdultPart1Run(void) {
     }
 }
 
-/* func_801FB620 */
 MATCH void Scene_DaunaMineAdultPart2Run(void) {
     volatile u8* state;
 
@@ -120,7 +118,6 @@ MATCH void Scene_DaunaMineAdultPart2Run(void) {
     }
 }
 
-/* func_801FB67C */
 MATCH void Scene_DaunaMineAdultPart3Run(void) {
     u8* state;
 
@@ -148,7 +145,6 @@ MATCH void Scene_DaunaMineAdultPart3Run(void) {
 
 /* Scene angle interpolation. */
 
-/* func_801FB744 */
 MATCH void Scene_DaunaMineAdultPart4Run(void) {
     u8* state;
 

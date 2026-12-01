@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_80199440 */
 MATCH void Party_RunFrame(void) {
     func_801C0A68();
     if (((g_GameFlags | g_AreaWalkFlags) & BIT(0)) == 0) {

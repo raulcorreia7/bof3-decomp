@@ -174,7 +174,6 @@ ASSERT_SIZE(SaveHeader, SAVE_HEADER_SIZE);
 #define g_SaveHeader (*MEM_PTR(SaveHeader, SAVE_FILE_ADDR))
 
 /* Retail-address data symbols, in address order. */
-/* D_8018E990 */
 extern SaveFile g_SaveCardDirectory[];
 /* The asset span asset_save_icons holds three TimIcon records at 0x801EFE54, 0x801EFF14 and 0x801EFFD4. */
 extern u8       D_801EFE68[]; /* icon 0 clut.data */

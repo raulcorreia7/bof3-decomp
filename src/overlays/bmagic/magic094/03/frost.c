@@ -4,12 +4,10 @@
 static void BMagic_FrostWait(void);
 static void BMagic_FrostStart(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_FrostTask(void) {
     ACTOR_RUN_MODE_HANDLER(BMagic_FrostStart, BMagic_FrostWait);
 }
 
-/* func_801EEC5C */
 MATCH static void BMagic_FrostStart(void) {
     PartyMember* actor;
     u32          effect_slot;
@@ -32,7 +30,6 @@ MATCH static void BMagic_FrostStart(void) {
 }
 
 /* Copies the selected actor's unk_2E and unk_30 - 0x10; at unk_0B 0xFF releases the target and plays. */
-/* func_801EED60 */
 MATCH static void BMagic_FrostWait(void) {
     u32          slot;
     u8*          selector;
@@ -45,7 +42,6 @@ MATCH static void BMagic_FrostWait(void) {
     }
 }
 
-/* func_801EEE4C */
 MATCH static void BMagic_FrostRingTask(void) {
     SYS_DISPATCH_BYTE(g_BMagicFrostRingTaskHandlers, SELF(PartyMember)->header.mode);
     if (g_BattleEffectBattler->param.tick != 0xFF) {
@@ -57,7 +53,6 @@ MATCH static void BMagic_FrostRingTask(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-/* func_801EEF1C */
 MATCH static void BMagic_FrostRingHit(void) {
     Battle_ApplyDamageFlags(g_Battle.target_selector, 32);
     SELF(PartyMember)->arg.count = 0;
@@ -65,7 +60,6 @@ MATCH static void BMagic_FrostRingHit(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-/* func_801EEF7C */
 MATCH static void BMagic_FrostRingGrow(void) {
     u32          slot;
     u8           step;
@@ -88,7 +82,6 @@ MATCH static void BMagic_FrostRingGrow(void) {
     }
 }
 
-/* func_801EF078 */
 MATCH static void BMagic_FrostRingSpin(void) {
     u8 timer;
     u8 count;
@@ -105,7 +98,6 @@ MATCH static void BMagic_FrostRingSpin(void) {
     }
 }
 
-/* func_801EF0FC */
 MATCH static void BMagic_FrostRingFade(void) {
     u8 count;
 
@@ -118,7 +110,6 @@ MATCH static void BMagic_FrostRingFade(void) {
 }
 
 /* Draws the effect's six rings of Gouraud triangles. */
-/* func_801EF14C */
 MATCH static void BMagic_FrostRingDraw(void) {
     POLY_G3* prim;
     long     depth;
@@ -197,7 +188,6 @@ MATCH static void BMagic_FrostRingDraw(void) {
     }
 }
 
-/* func_801EF654 */
 MATCH static void BMagic_FrostRingSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;

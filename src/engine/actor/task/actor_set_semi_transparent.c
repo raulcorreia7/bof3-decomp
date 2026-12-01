@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801C2438 */
 /* Makes the current actor semi-transparent. */
 MATCH void Actor_SetSemiTransparent(void) {
     Actor* actor;

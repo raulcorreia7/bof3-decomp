@@ -9,17 +9,14 @@ static void Menu_PartySwapSlideRows(void);
 static s32  Menu_PartySwapApply(void);
 static void Menu_PartySwapClearScreen(void);
 
-/* func_801DE188 */
 MATCH void Menu_RunPartySwap(void) {
     SYS_DISPATCH_BYTE(g_PartySwapStepHandlers, g_MenuStep.sub_step);
 }
 
-/* func_801DE1C4 */
 MATCH void Menu_RunPartySwapOpen(void) {
     SYS_DISPATCH_BYTE(g_PartySwapOpenStepHandlers, g_MenuStep.state);
 }
 
-/* func_801DE200 */
 MATCH void Menu_PartySwapOpenInit(void) {
     /* FAKE: retail reserves 0x18 frame bytes no statement touches (only ra at 0x28 is accessed); no struct, array or argument explains them. */
     FAKE_STACK_PAD(u8, 24);
@@ -111,7 +108,6 @@ MATCH void Menu_PartySwapOpenInit(void) {
 
 /* File-local declaration. */
 
-/* func_801DE3C8 */
 MATCH void Menu_StartFadeIn(void) {
     volatile u8* counter;
     u8           count;
@@ -124,7 +120,6 @@ MATCH void Menu_StartFadeIn(void) {
     }
 }
 
-/* func_801DE40C */
 MATCH void Menu_PartySwapOpenWait(void) {
     u8* counter;
     u8  count;
@@ -138,7 +133,6 @@ MATCH void Menu_PartySwapOpenWait(void) {
     }
 }
 
-/* func_801DE45C */
 MATCH void Menu_PartySwapSlideIn(void) {
     u8* timer;
     u8  count;
@@ -153,7 +147,6 @@ MATCH void Menu_PartySwapSlideIn(void) {
     }
 }
 
-/* func_801DE4C8 */
 MATCH void Menu_PickPartyMember(void) {
     u8  prev_index;
     u8  prev_side;
@@ -252,12 +245,10 @@ MATCH void Menu_PickPartyMember(void) {
     }
 }
 
-/* func_801DE850 */
 MATCH void Menu_RunPartySwapReplace(void) {
     SYS_DISPATCH_BYTE(g_PartySwapReplaceStepHandlers, g_MenuStep.state);
 }
 
-/* func_801DE88C */
 MATCH void Menu_PartySwapReplaceOpen(void) {
     u8 count;
 
@@ -271,7 +262,6 @@ MATCH void Menu_PartySwapReplaceOpen(void) {
     }
 }
 
-/* func_801DE8E8 */
 MATCH void Menu_PartySwapReplaceWait(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
     volatile u8* timer = &D_80148654;
@@ -286,7 +276,6 @@ MATCH void Menu_PartySwapReplaceWait(void) {
 }
 
 /* Refreshes the status-panel rows and the field-camera scroll. */
-/* func_801DE944 */
 MATCH void Menu_PartySwapReplaceChoose(void) {
     u8*  party;
     u8*  actor;
@@ -385,7 +374,6 @@ MATCH void Menu_PartySwapReplaceChoose(void) {
     (*step)++;
 }
 
-/* func_801DEE20 */
 MATCH void Menu_PartySwapReplaceEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         D_80148654          = 0;

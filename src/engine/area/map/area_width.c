@@ -1,7 +1,6 @@
 /* The area width and its helpers. */
 #include "engine/game/00/game_00.h"
 
-/* func_801C6FD4 */
 MATCH u32 Area_GetWidth(s32 map_column, s32 map_row) {
     u16 row;
     s32 index;
@@ -58,14 +57,12 @@ MATCH bool func_801C7064(s32 x, s32 y, s32 reach, s32 height) {
     return ((s16)halves[1] - (height & BYTE_MASK)) >= 8;
 }
 
-/* func_801C7188 */
 MATCH s16 Area_AbsDelta(s16 value) {
     if (value < 0)
         return -value;
     return value;
 }
 
-/* func_801C71AC */
 MATCH s32 Area_SignOfDelta(s32 delta) {
     s32 v0;
     s32 v1;

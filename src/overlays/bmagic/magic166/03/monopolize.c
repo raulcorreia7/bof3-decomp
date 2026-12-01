@@ -6,7 +6,6 @@ static void BMagic_DispatchEffectMode(void);
 static void BMagic_MonopolizeStarSetMatrix(void);
 static void BMagic_MonopolizeStarDraw(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_MonopolizeTask(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
@@ -21,17 +20,13 @@ MATCH static void BMagic_MonopolizeTask(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEEF0 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEF34 */
 MATCH static void BMagic_MonopolizeStarRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EF71C, BMagic_MonopolizeStarSetMatrix, BMagic_MonopolizeStarDraw);
 }
 
 /* At the ticker's zero, places the effect on the battler offset by the angle byte 0x0B and starts its fall from a random tint row. */
-/* func_801EEFBC */
 MATCH static void BMagic_MonopolizeStarPlace(void) {
     u8   count;
     s32  phase;
@@ -87,13 +82,11 @@ MATCH static void func_801EF138(void) {
 
 #include "overlays/bmagic/shared/BMagic_SetupEffectMatrix.h"
 
-/* func_801EF284 */
 MATCH static void BMagic_MonopolizeStarSetMatrix(void) {
     BMAGIC_SETUP_EFFECT_MATRIX();
 }
 
 /* Draw the magic166 star as five flat quads round the effect. */
-/* func_801EF380 */
 MATCH static void BMagic_MonopolizeStarDraw(void) {
     POLY_F4* prim;
     long     depth;
@@ -134,7 +127,5 @@ MATCH static void BMagic_MonopolizeStarDraw(void) {
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_F4));
     }
 }
-
-/* func_801EF69C */
 
 Callback D_801EF71C[2] = {BMagic_MonopolizeStarPlace, func_801EF138};

@@ -22,7 +22,6 @@ static void          func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 la
 static void          func_801FA19C(WorldPos* pos, s32* vx);
 static void          Party_RebuildAllStats(void);
 
-/* func_801F6F8C */
 MATCH static void Scene_BillboardEmitterInit(void) {
     Actor* work;
 
@@ -32,7 +31,6 @@ MATCH static void Scene_BillboardEmitterInit(void) {
     work->header.mode += 1;
 }
 
-/* func_801F6FC4 */
 MATCH static void Scene_BillboardEmitterRun(void) {
     if ((g_FrameCount & 0x3) == 0) {
         Scene_BillboardSpawn();
@@ -44,24 +42,20 @@ MATCH static void Scene_BillboardEmitterRun(void) {
     }
 }
 
-/* func_801F7048 */
 MATCH static void Scene_BillboardEmitterEnd(void) {
     if (Scene_BillboardsRun() & BYTE_MASK) {
         Actor_Clear();
     }
 }
 
-/* func_801F707C */
 #include "overlays/scenario/shared/Scene_RunActorMode.h"
 
-/* func_801F70C0 */
 MATCH static void Scene_SparkleStart(void) {
     u8 i;
 
     SCENA08_SPARKLE_START(i, EMI_SE_ID(SND_BANK_AREA, 0x08));
 }
 
-/* func_801F7164 */
 MATCH static void Scene_SparkleGrow(void) {
     u16 count;
     u16 timer;
@@ -69,7 +63,6 @@ MATCH static void Scene_SparkleGrow(void) {
     SCENA08_SPARKLE_STEP(count, timer, 0x96);
 }
 
-/* func_801F7200 */
 MATCH static void Scene_SparkleWait(void) {
     func_801F8534();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
@@ -79,7 +72,6 @@ MATCH static void Scene_SparkleWait(void) {
     }
 }
 
-/* func_801F7268 */
 MATCH static void Scene_SparkleShrink(void) {
     u16 timer;
 
@@ -99,7 +91,6 @@ MATCH static void Scene_SparkleShrink(void) {
     }
 }
 
-/* func_801F7320 */
 MATCH static void Scene_SparkleRingTighten(void) {
     u16 count;
     u16 timer;
@@ -117,21 +108,18 @@ MATCH static void Scene_SparkleRingTighten(void) {
     }
 }
 
-/* func_801F73D4 */
 MATCH static void Scene_SparkleRingGrow(void) {
     Actor* work;
 
     SCENA08_SCREEN_EFFECT_STEP(work, 0x10);
 }
 
-/* func_801F743C */
 MATCH static void Scene_SmallSparkleStart(void) {
     u8 i;
 
     SCENA08_SPARKLE_START(i, EMI_SE_ID(SND_BANK_AREA, 0x02));
 }
 
-/* func_801F74E0 */
 MATCH static void Scene_SmallSparkleGrow(void) {
     u16 count;
     u16 timer;
@@ -139,7 +127,6 @@ MATCH static void Scene_SmallSparkleGrow(void) {
     SCENA08_SPARKLE_STEP(count, timer, 0x2D);
 }
 
-/* func_801F757C */
 MATCH static void Scene_SmallSparkleWait(void) {
     func_801F8534();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
@@ -150,7 +137,6 @@ MATCH static void Scene_SmallSparkleWait(void) {
 }
 
 /* Draws the sprite at its projected position, advances the animation, and ends the effect when its frame timer runs out. */
-/* func_801F75E4 */
 MATCH static void Scene_SmallSparkleRingTighten(void) {
     u16 count;
     u16 timer;
@@ -190,7 +176,6 @@ MATCH static void func_801F7688(void) {
     func_801F85F0((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key);
 }
 
-/* func_801F774C */
 MATCH static void Scene_SparkleRingShrink(void) {
     Actor* work;
 
@@ -223,15 +208,12 @@ MATCH static void func_801F77B4(Scena08Billboard* sprite) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-/* func_801F7928 */
 MATCH static void Scene_RunActorMode_801F7928(void) {
     SYS_DISPATCH_TASK(D_801FE8D0, 1, g_Self);
 }
 
-/* func_801F796C */
 #include "overlays/scenario/shared/Scene_RunActorStep.h"
 
-/* func_801F79B0 */
 MATCH static void Scene_SparkEmitterInit(void) {
     Actor* work;
 
@@ -241,7 +223,6 @@ MATCH static void Scene_SparkEmitterInit(void) {
     work->header.step = work->header.step + 1;
 }
 
-/* func_801F79EC */
 MATCH static void Scene_SparkEmitterRun(void) {
     FallingSpark* spark;
 
@@ -340,7 +321,6 @@ MATCH static void func_801F7D54(void) {
     }
 }
 
-/* func_801F7DAC */
 MATCH static AreaSprite* Scene_BillboardFindFree(void) {
     u8* p;
     u8  i;
@@ -355,7 +335,6 @@ MATCH static AreaSprite* Scene_BillboardFindFree(void) {
     return NULL;
 }
 
-/* func_801F7DE8 */
 MATCH static void Scene_BillboardsClear(void) {
     s32 index;
     s8* cell;
@@ -370,7 +349,6 @@ MATCH static void Scene_BillboardsClear(void) {
 }
 
 /* steps the fade phase of each active billboard, draws it and moves it; returns 1 when none is active */
-/* func_801F7E14 */
 MATCH static s32 Scene_BillboardsRun(void) {
     Scena08Billboard* billboard;
     VECTOR            pos;
@@ -426,7 +404,6 @@ MATCH static s32 Scene_BillboardsRun(void) {
     return drawn;
 }
 
-/* func_801F802C */
 MATCH static void Scene_BillboardSpawn(void) {
     AreaSprite* work;
     u32         angle;
@@ -660,12 +637,10 @@ MATCH static void func_801F85F0(s16 x, s16 y, s16 radius) {
 
 #include "shared/GFX_DrawProjectedDisc.h"
 
-/* func_801F8964 */
 MATCH static void Scene_SparkDraw(FallingSpark* spark) {
     GFX_DRAW_PROJECTED_DISC(&spark->pos.vx, spark->header.shade, 0x20, 1);
 }
 
-/* func_801F8AE8 */
 MATCH static void Scene_SparkPoolClear(void) {
     s32           index;
     FallingSpark* spark;
@@ -679,7 +654,6 @@ MATCH static void Scene_SparkPoolClear(void) {
     } while ((index & BYTE_MASK) < SCENA08_SPARK_COUNT);
 }
 
-/* func_801F8B14 */
 MATCH static FallingSpark* Scene_SparkFindFree(void) {
     FallingSpark* spark;
     u8            i;
@@ -696,7 +670,6 @@ MATCH static FallingSpark* Scene_SparkFindFree(void) {
 
 #include "overlays/scenario/shared/Scene_InitSpark.h"
 
-/* func_801F8BF8 */
 MATCH static u8 Scene_SparksRun(void) {
     u8            i;
     s32           live;
@@ -717,7 +690,6 @@ MATCH static u8 Scene_SparksRun(void) {
     return live;
 }
 
-/* func_801F8CDC */
 MATCH static void Scene_SparkStepGlow(FallingSpark* spark) {
     u8 life;
 
@@ -732,7 +704,6 @@ MATCH static void Scene_SparkStepGlow(FallingSpark* spark) {
 
 #include "overlays/scenario/shared/Actor_Wait.h"
 
-/* func_801F8D4C */
 MATCH static void Scene_SparkStepFly(FallingSpark* spark) {
     u8  life;
     s32 speed;
@@ -756,7 +727,6 @@ MATCH static void Scene_SparkStepFly(FallingSpark* spark) {
 
 #include "shared/GFX_DrawFan.h"
 
-/* func_801F95D4 */
 MATCH static void Scene_RunActorMode_801F95D4(void) {
     SYS_DISPATCH_TASK(D_801FE908, 1, g_Self);
 }
@@ -769,7 +739,6 @@ MATCH static void func_801F9618(void) {
     }
 }
 
-/* func_801F9668 */
 MATCH static void Scene_ClearActor(void) {
     Actor_Clear();
 }
@@ -812,7 +781,6 @@ MATCH static void func_801F9688(void) {
     } while (i < 16);
 }
 
-/* func_801F986C */
 MATCH static void Scene_RunActorMode_801F986C(void) {
     SYS_DISPATCH_TASK(D_801FE910, 1, g_Self);
 }
@@ -932,7 +900,6 @@ MATCH static void func_801F9D30(void) {
     }
 }
 
-/* func_801F9DBC */
 MATCH static void Scene_RunActorMode_801F9DBC(void) {
     SYS_DISPATCH_TASK(D_801FE938, 1, g_Self);
 }
@@ -969,7 +936,6 @@ MATCH static void func_801F9EC4(void) {
     }
 }
 
-/* func_801F9F2C */
 MATCH static void Scene_StepAdvanceActorMode(void) {
     Scene_AdvanceActorMode();
 }
@@ -978,7 +944,6 @@ MATCH static void func_801F9F4C(void) {
     Scene_AdvanceActorMode();
 }
 
-/* func_801F9F6C */
 MATCH static void Scene_ClearActor_801F9F6C(void) {
     Actor_Clear();
 }
@@ -1049,10 +1014,8 @@ MATCH static void func_801FA19C(WorldPos* pos, s32* vx) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_G2));
 }
 
-/* func_801FA294 */
 #include "overlays/scenario/shared/Scene_RunFrame.h"
 
-/* func_801FA2D0 */
 MATCH void Scene_ModeStart(void) {
     D_80144EC8[0]    = 0;
     g_ScriptVarsWord = 0;
@@ -1062,7 +1025,6 @@ MATCH void Scene_ModeStart(void) {
     SYS_SetFlag(&D_80144EC8[0x60], 67);
 }
 
-/* func_801FA32C */
 MATCH static void Party_RebuildAllStats(void) {
     u8 i;
 
@@ -1076,7 +1038,6 @@ MATCH static void Party_RebuildAllStats(void) {
 }
 
 /* starts the scene events of the area and cell the party enters */
-/* func_801FA3E4 */
 MATCH void Scene_ModeEnterArea(void) {
     u8  i;
     u8  slot;
@@ -1203,16 +1164,13 @@ MATCH void Scene_ModeEnterArea(void) {
     D_80146872 = 2;
 }
 
-/* func_801FAB5C */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-/* func_801FAB98 */
 MATCH static void Scene_ModeIdle(void) {
 }
 
-/* func_801FABA0 */
 MATCH static void Scene_Mode1Run(void) {
     SpawnedActor* actor;
     SpawnedActor* spawned;
@@ -1357,7 +1315,6 @@ MATCH static void Scene_Mode1Run(void) {
     }
 }
 
-/* func_801FB168 */
 MATCH static void Scene_Mode2Run(void) {
     u8* step;
 

@@ -5,7 +5,6 @@ static void Battle_DispatchMode(void);
 static void Battle_DispatchEntrance(void);
 static void Battle_Reset(void);
 
-/* func_801D1014 */
 MATCH static void Battle_Update(void) {
     s32 status = g_Battle.flags;
 
@@ -33,7 +32,6 @@ MATCH static void Battle_Update(void) {
     Area_SceneDraw();
 }
 
-/* func_801D112C */
 MATCH void Battle_DispatchMode(void) {
     BattleModeHandlers handlers;
 
@@ -46,7 +44,6 @@ MATCH void Battle_DispatchMode(void) {
     handlers.modes[g_Battle.phase.mode]();
 }
 
-/* func_801D11D8 */
 MATCH void Battle_DispatchStep(void) {
     Callback handlers[2] = {Battle_Reset, Battle_DispatchEntrance};
 
@@ -57,7 +54,6 @@ MATCH void Battle_DispatchStep(void) {
  * count and the per-slot rows, then hands the first live battler the work
  * pointer.
  */
-/* func_801D1228 */
 MATCH static void Battle_Reset(void) {
     u8*  living_count;
     u8*  count_ptr;
@@ -168,7 +164,6 @@ MATCH static void Battle_Reset(void) {
 /* Copies the four entrance sub-step words at 0x801D0C1C to the stack
  * and dispatches the entry the sub-step byte 0x801462E2 selects.
  */
-/* func_801D17C4 */
 MATCH void Battle_DispatchEntrance(void) {
     BattleEntranceStepHandlers handlers;
 
@@ -179,7 +174,6 @@ MATCH void Battle_DispatchEntrance(void) {
 /* Reserves the battle stage's selection panel entries and fills one ring record per active battler
  * from its stage tables.
  */
-/* func_801D1828 */
 MATCH void Battle_OpenPanels(void) {
     u8* group;
     u8  slot;
@@ -229,7 +223,6 @@ MATCH void Battle_OpenPanels(void) {
     *counter += 1;
 }
 
-/* func_801D1AB4 */
 MATCH void Battle_WaitForUI(void) {
     u8* counter;
 
@@ -241,7 +234,6 @@ MATCH void Battle_WaitForUI(void) {
     }
 }
 
-/* func_801D1AE8 */
 MATCH void Battle_InitPanels(void) {
     s32 i;
     s32 index;
@@ -269,7 +261,6 @@ MATCH void Battle_InitPanels(void) {
     *counter += 1;
 }
 
-/* func_801D1B94 */
 MATCH void Battle_EnterIntro(void) {
     u8* value;
     u8  mode;

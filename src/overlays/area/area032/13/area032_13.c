@@ -110,14 +110,12 @@ static const u8        D_801F445C[1084] = {
     0x20, 0x01, 0x00, 0x00, 0x70, 0x00, 0x10, 0x01, 0x80, 0xFF, 0x85, 0x01, 0xB9, 0x0F, 0x75, 0xFD, 0x21, 0x89, 0x24, 0x79, 0x3F, 0x88, 0x3C, 0x78, 0x1B, 0x01, 0x01, 0x61};
 static const u8* const D_801F4898[1] = {D_801F445C};
 
-/* func_801F2C04 */
 MATCH static s32 Area_RunMarker(void) {
     SYS_DISPATCH_BYTE(s_MarkerModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "shared/Actor_TrackFocus.h"
 
-/* func_801F2D18 */
 MATCH void Area_DiscGrow(void) {
     GFX_DrawShadedDisc(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer, 0x80, 0);
     SELF(Actor)->timer += 15;
@@ -127,7 +125,6 @@ MATCH void Area_DiscGrow(void) {
     }
 }
 
-/* func_801F2DAC */
 MATCH static void Area_DiscGlow(void) {
     u8 count;
 
@@ -143,7 +140,6 @@ MATCH static void Area_DiscGlow(void) {
     }
 }
 
-/* func_801F2E64 */
 MATCH static void Area_ShrinkDisc(void) {
     GFX_DrawShadedDisc(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer, 0x80, 0);
     SELF(Actor)->timer -= 1;
@@ -152,19 +148,16 @@ MATCH static void Area_ShrinkDisc(void) {
     }
 }
 
-/* func_801F2EE4 */
 MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
 #include "shared/GFX_DrawShadedDisc.h"
 
-/* func_801F30A8 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 #include "shared/Actor_StartFadePair.h"
 
-/* func_801F30EC */
 MATCH void Area_StartRecordFadePair(void) {
     ACTOR_START_FADE_PAIR(D_801F3F8C);
 }

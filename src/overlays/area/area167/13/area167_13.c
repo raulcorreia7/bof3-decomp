@@ -1,14 +1,12 @@
 /* area167: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area167_13.h"
 
-/* func_801F2C88 */
 MATCH static void Area_MyriaWorkersLiftRun(void) {
     SYS_DISPATCH_BYTE(D_801F4A68 + 0x20, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/func_801F2C48.h"
 
-/* func_801F2CCC */
 MATCH static void Area_MyriaWorkersLiftStart(void) {
     Actor* work;
     Actor* cell;

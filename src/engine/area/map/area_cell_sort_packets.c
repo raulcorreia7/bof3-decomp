@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
 /* Exchange-sorts the g_AreaCellPackets words by their high halfword, swapping each out-of-order pair through the scratchpad word at +0xC. */
-/* func_80153D34 */
 MATCH void Area_CellSortPackets(void) {
     s32 i;
     s32 j;

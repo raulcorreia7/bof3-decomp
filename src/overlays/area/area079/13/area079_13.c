@@ -1,17 +1,14 @@
 /* area079: one source file; the bytes show no boundary inside this image. */
 #include "area079_13.h"
 
-/* func_801F2C34 */
 MATCH static void Area_AnswerSetChoiceResult(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(1, 0x14);
 }
 
-/* func_801F2C74 */
 MATCH static void Area_AnswerSetChoiceResult_801F2C74(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(1, 0x14);
 }
 
-/* func_801F2CB4 */
 MATCH static void Area_AnswerPickScript(void) {
     switch (g_UIMessageChoice) {
         case 0:
@@ -61,7 +58,6 @@ MATCH static void func_801F2D20(void) {
     }
 }
 
-/* func_801F2DA4 */
 MATCH static void Area_AnswerPickScript_801F2DA4(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {
@@ -74,7 +70,6 @@ MATCH static void Area_AnswerPickScript_801F2DA4(void) {
     }
 }
 
-/* func_801F2DE4 */
 MATCH static void Area_AnswerPickScript_801F2DE4(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {
@@ -88,7 +83,6 @@ MATCH static void Area_AnswerPickScript_801F2DE4(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F2E24 */
 #include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH static void func_801F2E68(void) {

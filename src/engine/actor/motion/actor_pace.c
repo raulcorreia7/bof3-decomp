@@ -1,7 +1,6 @@
 /* The actor pace by the party step bits. */
 #include "engine/game/00/game_00.h"
 
-/* func_801A225C */
 /* Pace of steps 0 to 3: starts every move at once and sets its frame count from the speed. */
 MATCH s32 Actor_PaceFree(s32 unused, s32 divisor, s32 flag_bits) {
     Actor* work;
@@ -15,19 +14,16 @@ MATCH s32 Actor_PaceFree(s32 unused, s32 divisor, s32 flag_bits) {
     return 1;
 }
 
-/* func_801A22CC */
 /* Pace of step 4: adds one move to the move counter when bit 0 of the party step count changed. */
 MATCH s32 Actor_PaceByPartyStep(Actor* value_a, s32 value_b, u8 flag_bits) {
     return Game_AddStepByFlag(1u, value_a, value_b, flag_bits);
 }
 
-/* func_801A239C */
 /* Pace of step 5: adds two moves to the move counter when bit 0 of the party step count changed. */
 MATCH s32 Actor_PaceByPartyStepDouble(Actor* value_a, s32 value_b, u8 flag_bits) {
     return Game_AddStepByFlag(2u, value_a, value_b, flag_bits);
 }
 
-/* func_801A246C */
 /* Pace of step 6: adds one move to the move counter when bit 1 of the party step count changed. */
 MATCH s32 Actor_PaceByPartyStepBit1(s32 value_a, s32 value_b, s32 flag_bits) {
     /* FAKE: retail keeps the original flag_bits in a3 across the bit-0 test; the allocator coalesces the copy without the pin. */

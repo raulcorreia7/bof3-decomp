@@ -97,7 +97,6 @@ MATCH void SND_VoiceUpdateStatus(void) {
 #include "engine/slus/func_8015D0B8.c"
 
 /* Subtracts amount from the indexed g_SndVoiceTargetVolume byte, clamping it at zero. */
-/* func_8015D104 */
 MATCH void SND_VoiceDecreaseTargetVolume(s32 slot, s32 amount) {
     u32 index;
     s8  volume;
@@ -516,13 +515,11 @@ queue_done:;
 }
 
 /* Bank 0's SE reader: loads SE g_SndSERecord of the bank into layer 0. */
-/* func_8015E994 */
 MATCH void SND_SEReadBank0(void) {
     SLUS_READ_BANK_SE(0, g_SndBankSE[0], g_SndBankHeaders[0]);
 }
 
 /* Bank 1's SE reader: loads SE g_SndSERecord of the bank into layer 0. */
-/* func_8015EFAC */
 MATCH void SND_SEReadBank1(void) {
     SLUS_READ_BANK_SE_HEAD(1, g_SndBankSE[1], g_SndBankHeaders[1])
     if (g_SndSEAliasBank != 0) {
@@ -536,7 +533,6 @@ MATCH void SND_SEReadBank1(void) {
 }
 
 /* Bank 2's SE reader: loads SE g_SndSERecord of the bank into layer 0. */
-/* func_8015F5C8 */
 MATCH void SND_SEReadBank2(void) {
     SLUS_READ_BANK_SE_HEAD(2, g_SndBankSE[2], g_SndBankHeaders[2])
     if (g_SndSEAliasBank != 0) {
@@ -550,7 +546,6 @@ MATCH void SND_SEReadBank2(void) {
 }
 
 /* Bank 3's SE reader: loads SE g_SndSERecord of the bank into layer 0. */
-/* func_8015FBE4 */
 MATCH void SND_SEReadBank3(void) {
     SLUS_READ_BANK_SE_HEAD(3, g_SndBankSE[3], g_SndBankHeaders[3])
     if (g_SndSEAliasBank != 0) {
@@ -564,19 +559,16 @@ MATCH void SND_SEReadBank3(void) {
 }
 
 /* Bank 4's SE reader: loads SE g_SndSERecord of the bank into layer 0. */
-/* func_80160200 */
 MATCH void SND_SEReadBank4(void) {
     SLUS_READ_BANK_SE(4, g_SndBankSE[4], g_SndBankHeaders[4]);
 }
 
 /* Bank 5's SE reader: loads SE g_SndSERecord of the bank into layer 0. */
-/* func_8016081C */
 MATCH void SND_SEReadBank5(void) {
     SLUS_READ_BANK_SE(5, g_SndBankSE[5], g_SndBankHeaders[5]);
 }
 
 /* Bank 6's SE reader: loads SE g_SndSERecord of the bank into layer 0. */
-/* func_80160E38 */
 MATCH void SND_SEReadBank6(void) {
     SLUS_READ_BANK_SE(6, g_SndBankSE[6], g_SndBankHeaders[6]);
 }

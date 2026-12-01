@@ -187,7 +187,6 @@ ASSERT_OFFSET(FairyVillage, labels, 0x434);
 ASSERT_SIZE(FairyVillage, FAIRY_VILLAGE_DATA_SIZE);
 
 /* Retail-address data symbols, in address order. */
-/* D_801448F2 */
 extern u8           g_CasinoPayoutSet;
 extern s32          D_80145030;
 extern s32          D_8014503C;
@@ -224,24 +223,16 @@ extern u8           D_801F2523[];
 extern u8           D_801F2560; /* the bar limit byte; Fairy_ProgressType11Rooms reads it with lbu at 0x801EFF14 and 0x801EFFE8 */
 extern u8           D_801F2568[][3];
 extern u8           D_801F25A4[][3][3];
-/* D_801F25EC */
 extern Callback     g_FairyCommu01StepHandlers[FAIRY_COMMU01_STEP_COUNT];
-/* D_801F2604 */
 extern Callback     g_FairyGiftStepHandlers[FAIRY_GIFT_STEP_COUNT];
-/* D_801F2610 */
 extern Callback     g_FairyExploreRewardStepHandlers[FAIRY_EXPLORE_REWARD_STEP_COUNT];
 extern u8           g_FairyExploreRewards[];
 extern u8           D_801F2619[];
-/* D_801F2678 */
 extern Callback     g_FairyCommu02StepHandlers[FAIRY_COMMU02_STEP_COUNT];
-/* D_801F268C */
 extern Callback     g_FairyCommu02Events[FAIRY_COMMU02_ENTRY_COUNT];
-/* D_801F269C */
 extern Callback     g_FairyCommu03StepHandlers[FAIRY_COMMU03_STEP_COUNT];
-/* D_801F26B0 */
 extern Callback     g_FairyCommu04StepHandlers[FAIRY_COMMU04_STEP_COUNT];
 extern FairyVariant D_801F26CC[1];
-/* D_801F26EC */
 extern Callback     g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT];
 extern u8           D_801F2706[][9];
 extern u8           D_801F2708[];
@@ -260,59 +251,37 @@ void func_801D3568(void);
 void func_801D5034(void);
 void func_801D5D5C(void);
 void Fairy_InitVillage(void);
-/* func_801EF52C */
 void Fairy_ProgressType5Rooms(void);
-/* func_801F0320 */
 void Fairy_SumClearBuildPower(void);
 void Fairy_StartJobs(void);
-/* func_801F0BF4 */
 void Fairy_SetLabelRoomType0(u8 task_index);
-/* func_801F0C6C */
 void Fairy_SetLabelRoomType4(u8 task_index, u8 record_type_index);
-/* func_801F0D3C */
 void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index);
-/* func_801F0E1C */
 void Fairy_SetLabelRoomType6(u8 task_index, u8 record_type_index);
-/* func_801F0EC8 */
 void Fairy_SetLabelRoomType7(u8 task_index);
-/* func_801F0F08 */
 void Fairy_SetLabelRoomType8(u8 source_index, u8 task_index, u8 record_type_index);
-/* func_801F0FBC */
 void Fairy_SetLabelRoomType9(u8 source_index, u8 task_index, u8 record_type_index);
-/* func_801F1064 */
 void Fairy_SetLabelRoomType10(u8 task_index, u8 record_type_index);
-/* func_801F1110 */
 void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index);
-/* func_801F1204 */
 void Fairy_SetLabelRoomType12(u8 task_index, u8 record_type_index);
-/* func_801F1254 */
 void Fairy_SetLabelRoomType13(u8 task_index);
 void func_801F1684(void);
-/* func_801F16F8 */
 void Fairy_AskHelpTopic(void);
 void Fairy_LoadCommu01(void);
-/* func_801F17A4 */
 void Fairy_EndEventLoad(void);
 void Fairy_ReloadPartySprites(void);
-/* func_801F1874 */
 void Fairy_EndCommu01(void);
 void Fairy_GrantGift(void);
-/* func_801F1AFC */
 void Fairy_EndGiftScene(void);
-/* func_801F1B30 */
 void Fairy_WarnGiftItemsFull(void);
 void Fairy_RollExploreReward(void);
 void Fairy_LoadCommu02(void);
-/* func_801F1F10 */
 void Fairy_RunCommu02Events(void);
-/* func_801F1F4C */
 void Fairy_EndCommu02Load(void);
 void Fairy_LoadCommu03(void);
-/* func_801F205C */
 void Fairy_GrantCopyResult(void);
 void Fairy_LoadCommu04(void);
 void Fairy_LoadCommu05(void);
-/* func_801F235C */
 void Fairy_EndCommu05Load(void);
 
 s32  Fairy_CountFairies(void);

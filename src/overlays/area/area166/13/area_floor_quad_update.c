@@ -3,12 +3,10 @@
 
 #include "overlays/area/shared/Area_FloorQuad.h"
 
-/* func_801F30D4 */
 MATCH void Area_Update(void) {
     AREA_DRAW_FLOOR_QUAD((SELF(Actor)->direction << 21) | 0x151010F);
 }
 
-/* func_801F3418 */
 MATCH static void Area_RunStep_801F3418(void) {
     SYS_DISPATCH_BYTE(D_801F3718 + 0x20, SELF(Actor)->header.step);
 }

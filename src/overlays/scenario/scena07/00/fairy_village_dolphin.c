@@ -2,7 +2,6 @@
 #include "scena07_00.h"
 #include "area/map.h"
 
-/* func_801FB6DC */
 MATCH static void Scene_FairyVillageDolphinRun(void) {
     switch (g_ScenarioState.step) {
         case 0:

@@ -2,11 +2,9 @@
 #include "area149_13.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 /* Area_LiftCameraStart */
-/* func_801F2C48 */
 MATCH void Area_LiftCameraStart(void) {
     u8* work;
 
@@ -23,13 +21,11 @@ MATCH void Area_LiftCameraStart(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-/* func_801F2CB4 */
 MATCH static void Area_DrawScreenTintOp(void) {
     Area_DrawScreenTint();
 }
 
 /* Area_LiftCameraPull */
-/* func_801F2CD4 */
 MATCH static void Area_LiftCameraPull(void) {
     s8 value;
     u8 value2;
@@ -70,7 +66,6 @@ MATCH void Area_DrawScreenTint(void) {
 static void Area_LiftDustSpawn(s8 span);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F2EFC */
 #include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH void func_801F2F40(void) {
@@ -117,7 +112,6 @@ MATCH void func_801F3108(void) {
 
 /* Every fourth frame, two spawned actors of type 0x37 one unit either side of the scroll target. */
 /* Area_LiftDustSpawn */
-/* func_801F3140 */
 MATCH static void Area_LiftDustSpawn(s8 span) {
     u8  slot;
     u8  i;
@@ -249,7 +243,6 @@ MATCH static void Area_SceneRunEvent(void) {
 }
 
 /* Area_LiftRideInit */
-/* func_801F36CC */
 MATCH static void Area_LiftRideInit(void) {
     s32 y;
     s32 x;

@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801A4400 */
 /* Runs one control record 0xF0 to 0xFA. */
 MATCH u8* Area_RunSetupBranch(u8* script) {
     u8 scenario_id;

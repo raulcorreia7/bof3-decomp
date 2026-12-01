@@ -3,7 +3,6 @@
 
 static s32 func_801F2E48(void);
 
-/* func_801F2C68 */
 MATCH static s32 Area_StartGeneFoundEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = SCENE_EVENT_GENE_FOUND;

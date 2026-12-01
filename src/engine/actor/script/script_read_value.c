@@ -1,6 +1,5 @@
 #include "engine/slus/slus.h"
 
-/* func_8015B870 */
 /* Returns the value the script test id selects; 0xFF for an id with no value. */
 MATCH s32 Script_ReadValue(u32 type) {
     switch (type & BYTE_MASK) {

@@ -7,7 +7,6 @@
 #include "sys/actor.h"
 #include "overlays/area/worlds/world03.h"
 
-/* D_801F3DD8 */
 extern Callback g_AreaModeHandlers[];
 extern Callback D_801F3DE4[];
 extern Callback D_801F3DF8[];
@@ -17,7 +16,6 @@ extern u8*      D_801F4A88;
 /* The spawn slot's draw and step; the update passes the slot it advances. */
 void func_801F3560(AreaSpawnSlot* slot);
 
-/* func_801F3800 */
 u8* Area_FindFreeEffectRow(void);
 
 void Area_DoNothing(void);

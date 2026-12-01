@@ -2,7 +2,6 @@
 #include "engine/slus/slus.h"
 
 /* Reports bit 0 of the +0x6F flag of the 0xA4-stride record selected by the byte at *cursor. */
-/* func_8015B7F0 */
 /* Script condition: the named character has the party flag set. */
 MATCH s32 Game_HasPartyFlag(u8** cursor) {
     s16 flags;
@@ -16,7 +15,6 @@ MATCH s32 Game_HasPartyFlag(u8** cursor) {
 }
 
 /* Reports bit **cursor of the found-genes mask. */
-/* func_8015B83C */
 MATCH s32 Game_IsGeneFound(u8** cursor) {
     return SYS_TestFlag((u8*)&g_SaveData.found_genes, **cursor) & BYTE_MASK;
 }

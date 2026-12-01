@@ -1,12 +1,10 @@
 /* The climb mount and dismount steps of the ladder climb. */
 #include "engine/game/00/game_00.h"
 
-/* func_801B32D0 */
 MATCH void Area_ClimbMount(void) {
     g_AreaClimbMountStepHandlers[SELF(Actor)->work[0]]();
 }
 
-/* func_801B3314 */
 /* Mount phase 0: begins the approach, scrolls the area for the leader and moves to phase 1. */
 MATCH void Area_ClimbMountApproachBeginStep(void) {
     Area_ClimbMountApproachBegin();
@@ -16,7 +14,6 @@ MATCH void Area_ClimbMountApproachBeginStep(void) {
     SELF(Actor)->work[0] = 1;
 }
 
-/* func_801B3388 */
 /* Mount phase 1: runs the approach and moves to phase 2 when it ends. */
 MATCH void Area_ClimbMountApproachStep(void) {
     if (Area_ClimbMountApproach() & BYTE_MASK) {
@@ -24,7 +21,6 @@ MATCH void Area_ClimbMountApproachStep(void) {
     }
 }
 
-/* func_801B33C4 */
 /* Mount phase 2: runs the turn and moves to phase 3 when it ends. */
 MATCH void Area_ClimbMountTurnStep(void) {
     if (Area_ClimbMountTurn() & BYTE_MASK) {
@@ -32,7 +28,6 @@ MATCH void Area_ClimbMountTurnStep(void) {
     }
 }
 
-/* func_801B3400 */
 /* Mount phase 3: waits out the turn animation and moves to phase 4. */
 MATCH void Area_ClimbMountTurnWaitStep(void) {
     if (Area_ClimbMountTurnWait() & BYTE_MASK) {
@@ -40,7 +35,6 @@ MATCH void Area_ClimbMountTurnWaitStep(void) {
     }
 }
 
-/* func_801B343C */
 /* Mount phase 4: lowers the actor onto the ladder; once it holds, the member climbs (step 2, phase 0). */
 MATCH void Area_ClimbMountLowerStep(void) {
     if (Area_ClimbMountLower() & BYTE_MASK) {
@@ -50,7 +44,6 @@ MATCH void Area_ClimbMountLowerStep(void) {
 }
 
 /* FAKE: retail reads the row through a non-volatile pointer. */
-/* func_801B3488 */
 MATCH void Area_ClimbLadder(void) {
     if (g_Game.input & PADLup) {
         Area_ClimbUp();
@@ -65,20 +58,17 @@ MATCH void Area_ClimbLadder(void) {
     }
 }
 
-/* func_801B3540 */
 MATCH void Area_ClimbDismount(void) {
     Callback handler = g_AreaClimbDismountStepHandlers[SELF(Actor)->work[0]];
     handler();
 }
 
-/* func_801B3584 */
 /* Dismount phase 0: begins the dismount and moves to phase 1. */
 MATCH void Area_ClimbDismountBeginStep(void) {
     Area_ClimbDismountBegin();
     SELF(Actor)->work[0] = 1;
 }
 
-/* func_801B35B0 */
 /* Dismount phase 1: runs the rise and moves to phase 2 when it ends. */
 MATCH void Area_ClimbDismountRiseStep(void) {
     if (Area_ClimbDismountRise() & BYTE_MASK) {
@@ -86,7 +76,6 @@ MATCH void Area_ClimbDismountRiseStep(void) {
     }
 }
 
-/* func_801B35EC */
 /* Dismount phase 2: begins the exit, scrolls the area for the leader and moves to phase 3. */
 MATCH void Area_ClimbDismountExitBeginStep(void) {
     if (Area_ClimbDismountExitBegin() & BYTE_MASK) {
@@ -97,12 +86,10 @@ MATCH void Area_ClimbDismountExitBeginStep(void) {
     }
 }
 
-/* func_801B3670 */
 MATCH void Area_ClimbDismountExitStep(void) {
     Area_ClimbDismountExit();
 }
 
-/* func_801B3690 */
 MATCH void Area_PersonalActionRun(void) {
     u8 hint;
 
@@ -115,7 +102,6 @@ MATCH void Area_PersonalActionRun(void) {
     }
 }
 
-/* func_801B371C */
 MATCH void Area_SearchRun(void) {
     Callback handler = g_AreaSearchStepHandlers[SELF(Actor)->header.step];
 
@@ -125,7 +111,6 @@ MATCH void Area_SearchRun(void) {
 
 /* Spawn counter with no registry row. */
 
-/* func_801B3768 */
 MATCH void Area_SearchGive(void) {
     Actor* work;
     Actor* saved_work;
@@ -193,7 +178,6 @@ MATCH void Area_SearchGive(void) {
 
 /* Per-slot field columns over the work-area array; one shared byte offset, each column keeping its own absolute base for slot addressing. */
 
-/* func_801B3A3C */
 MATCH void Area_SearchEnd(void) {
     Actor* saved;
     /* FAKE: pin armed work pointer to v0 so the constant keeps v1. */
@@ -229,7 +213,6 @@ MATCH void Area_SearchEnd(void) {
     ACTOR_CLEAR_STEP();
 }
 
-/* func_801B3BFC */
 MATCH void Area_RunLadderStep(void) {
     /* Non-volatile view is byte-required: the volatile read emits an extra andi and grows the function 64 -> 68 bytes. */
     if (LOHU(g_GameAreaId) == AREA_ID_TIDAL_CAVES_ENTRANCE) {

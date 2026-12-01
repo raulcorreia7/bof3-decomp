@@ -4,7 +4,6 @@
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* Starts the spell's effects and prepares the palette. */
-/* func_801EEC7C */
 MATCH static void BMagic_CoronaStart(void) {
     u16*             dest;
     u16*             src;
@@ -58,7 +57,6 @@ MATCH static void BMagic_CoronaStart(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownTimerCallSelector.h"
 
-/* func_801EEF64 */
 MATCH static void BMagic_CoronaEnd(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
@@ -67,8 +65,6 @@ MATCH static void BMagic_CoronaEnd(void) {
         Effect_Reset();
     }
 }
-
-/* func_801EEFD4 */
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
@@ -84,7 +80,6 @@ MATCH void func_801EF018(void) {
     }
 }
 
-/* func_801EF090 */
 MATCH void BMagic_CoronaRayStart(void) {
     PartyMember* member;
 
@@ -103,7 +98,6 @@ MATCH void BMagic_CoronaRayStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF174 */
 MATCH void BMagic_ChillRayGrow(void) {
     PartyMember* work = SELF(PartyMember);
     u8           count;
@@ -144,7 +138,6 @@ MATCH void func_801EF21C(void) {
 
 #include "overlays/bmagic/shared/Effect_SetFacingMatrix.h"
 
-/* func_801EF4C4 */
 MATCH static void BMagic_CoronaRayDraw(void) {
     POLY_GT4* prim;
     long      depth;
@@ -228,7 +221,6 @@ MATCH void func_801EFC58(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-/* func_801EFDF8 */
 MATCH static void BMagic_CoronaFlashDraw(void) {
     POLY_G4* prim;
     s32      tpage;
@@ -253,7 +245,6 @@ MATCH static void BMagic_CoronaFlashDraw(void) {
 
 #include "overlays/bmagic/shared/Effect_DispatchStep.h"
 
-/* func_801F001C */
 MATCH static void BMagic_CoronaEnemyStart(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 0;
@@ -265,7 +256,6 @@ MATCH static void BMagic_CoronaEnemyStart(void) {
 
 #include "overlays/bmagic/shared/Effect_AddActor.h"
 
-/* func_801F00D8 */
 MATCH static void Effect_End(void) {
     Effect_Reset();
 }

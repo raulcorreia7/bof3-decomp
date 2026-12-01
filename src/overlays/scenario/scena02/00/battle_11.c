@@ -4,7 +4,6 @@
 
 #include "shared/Actor_SeedPartySlot.h"
 
-/* func_801F9BD0 */
 MATCH static void Scene_Battle11Run(void) {
     switch (g_ScenarioState.step) {
         case 0:

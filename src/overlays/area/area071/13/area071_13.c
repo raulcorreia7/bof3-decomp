@@ -1,7 +1,6 @@
 /* area071: one source file; the bytes show no boundary inside this image. */
 #include "area071_13.h"
 
-/* func_801F2C04 */
 MATCH static void Area_SpawnLinkedEffect(void) {
     u8 actor_slot;
 

@@ -5,10 +5,8 @@ static void Area_FloorTilesDraw(s32 depth, s32 height);
 
 /* area096's code in link order: one translation unit for the whole .text run. */
 
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunStep.h"
 
-/* func_801F2C48 */
 MATCH void Area_FloorTilesStart(void) {
     u8* width;
 
@@ -24,7 +22,6 @@ MATCH void Area_FloorTilesStart(void) {
     }
 }
 
-/* func_801F2D04 */
 MATCH void Area_FloorTilesWait(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 32) != 0) {
         g_AreaSceneMode          = 1;
@@ -42,7 +39,6 @@ MATCH void Area_FloorTilesWait(void) {
 
 /* Area_SweepDepthStep */
 /* Area_SweepDepthStep */
-/* func_801F2E50 */
 MATCH void Area_SweepDepthStep(void) {
     AREA_DEPTH_SWEEP_STEP(Area_FloorTilesDraw);
 }

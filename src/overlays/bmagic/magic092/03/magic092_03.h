@@ -5,13 +5,10 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* func_801EF7FC */
 void BMagic_FireblastSlotUpdate(void);
 
-/* D_801F07C0 */
 extern Callback g_BMagicFireblastTargetStepHandlers[];
 
-/* D_801F07D0 */
 extern Callback g_BMagicFireblastSlotModeHandlers[];
 
 /* The effects of the record table: header.mode picks the handler of g_BMagicFireblastSlotModeHandlers. */
@@ -20,16 +17,12 @@ typedef enum BMagicFireblastSlotMode {
     BMAGIC_FIREBLAST_SLOT_GLOW  = 1
 } BMagicFireblastSlotMode;
 
-/* D_801F07D8 */
 extern Callback     g_BMagicFireblastFlameStepHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-/* D_801F07F8 */
 extern BattleEffect g_BMagicFireblastEffects[];
 #define BMAGIC_EFFECT_SLOTS g_BMagicFireblastEffects
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
-/* func_801EF580 */
 void            BMagic_FireblastDrawShadow(void);
-/* D_801F07E8 */
 extern Callback g_BMagicFireblastGlowStepHandlers[];
 
 /* The pixels BMagic_FireblastGlowUpdate moves a glow each frame: toward the side param.tick picks, and up. */

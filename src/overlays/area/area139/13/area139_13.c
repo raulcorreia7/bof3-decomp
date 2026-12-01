@@ -4,10 +4,8 @@
 static void Area_LineEffectDrawRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
-/* func_801F2C48 */
 MATCH void Area_LineEffectStart(void) {
     Actor* work;
     u8     step;
@@ -26,7 +24,6 @@ MATCH void Area_LineEffectStart(void) {
 }
 
 /* Sets the platform actor's start height and sweeps it up two steps, then raises the scene flag. */
-/* func_801F2CE0 */
 MATCH static void Area_LineEffectAlongZ(void) {
     u8 i;
 
@@ -61,7 +58,6 @@ MATCH static void Area_LineEffectAlongZ(void) {
 }
 
 /* Sweeps the platform actor two steps from its start cell and raises the scene flag. */
-/* func_801F2E68 */
 MATCH static void Area_LineEffectAlongX(void) {
     u8 i;
 
@@ -95,7 +91,6 @@ MATCH static void Area_LineEffectAlongX(void) {
     }
 }
 
-/* func_801F2FF0 */
 MATCH void Area_LineEffectWatch(void) {
     if (g_GameCellType == 2 && !SYS_TestFlag(g_SceneEventFlags, 92)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x06));
@@ -107,7 +102,6 @@ MATCH void Area_LineEffectWatch(void) {
     }
 }
 
-/* func_801F308C */
 MATCH static void Area_LineEffectPushParty(s32 mode) {
     s32 i;
     u8  index;
@@ -151,7 +145,6 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
     }
 }
 
-/* func_801F3288 */
 MATCH void Area_LineEffectDrawSegment(s32* first, s32* second) {
     LINE_F2* line;
     u16      size[2];
@@ -203,7 +196,6 @@ MATCH static void func_801F3504(s32 x, s32 y, s16 radius, u16 angle) {
 }
 
 /* Draws the two-quad ring segment between two circles in the task colour row. */
-/* func_801F36DC */
 MATCH static void Area_LineEffectDrawRibbon(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
 
@@ -233,7 +225,6 @@ MATCH static void func_801F3A7C(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F3A8C */
 #include "overlays/area/shared/Area_RunStep.h"
 
 #include "overlays/area/shared/func_801F2C48.h"
@@ -261,10 +252,8 @@ MATCH static void func_801F3AD0(void) {
     Area_Update();
 }
 
-/* func_801F3C68 */
 #include "overlays/area/shared/Actor_AdvanceWhenPartyNear.h"
 
-/* func_801F3DA8 */
 MATCH static void Actor_SlideScreenOffBottom(void) {
     Actor* work;
 

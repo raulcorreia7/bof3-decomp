@@ -3,7 +3,6 @@
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.h"
 
-/* func_801F2C38 */
 MATCH static void Area_Init(void) {
     SYS_ClearFlag(g_SceneEventFlags, 117U);
     SYS_ClearFlag(g_SceneEventFlags, 118U);

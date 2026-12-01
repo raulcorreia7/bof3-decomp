@@ -1,7 +1,6 @@
 /* boss038: one source file; the bytes show no boundary inside this image. */
 #include "boss038_16.h"
 
-/* func_800C1804 */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
 #include "game/enemy.h"
@@ -15,7 +14,6 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
-/* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
     g_BattleCurrentEnemy->script         = g_BossEnemyScript;
     g_BattleCurrentEnemy->script_handler = Boss_AmmoniteRunEnemyScriptMode;
@@ -28,47 +26,37 @@ MATCH static void Boss_InitEnemyScript(void) {
     }
 }
 
-/* func_800C18EC */
 MATCH static void Boss_AmmoniteRunEnemyScriptMode(u8 index) {
     g_BossAmmoniteEnemyScriptModeHandlers[index]();
 }
 
-/* func_800C1924 */
 MATCH void Boss_DoNothing(void) {
 }
 
-/* func_800C192C */
 MATCH void Boss_DoNothing_800C192C(void) {
 }
 
-/* func_800C1934 */
 MATCH void Boss_DoNothing_800C1934(void) {
 }
 
 /* Boss_AmmoniteRunStep */
-/* func_800C193C */
 MATCH void Boss_AmmoniteRunStep(void) {
     SYS_DISPATCH_TASK(g_BossAmmoniteStepHandlers, 1, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"
 
-/* func_800C19E4 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
-/* func_800C1A1C */
 MATCH void Boss_DoNothing_800C1A1C(void) {
 }
 
-/* func_800C1A24 */
 MATCH void Boss_DoNothing_800C1A24(void) {
 }
 
-/* func_800C1A2C */
 MATCH void Boss_DoNothing_800C1A2C(void) {
 }
 
-/* func_800C1A34 */
 MATCH void Boss_AmmoniteInstallBattleHooks(void) {
     g_Battle.choose_ending_hook = Boss_AmmoniteChooseBattleEnding;
     g_Battle.end_hook           = Boss_DoNothing_800C1B74;
@@ -81,14 +69,12 @@ MATCH void Boss_AmmoniteInstallBattleHooks(void) {
     g_AreaCameraSpeed              = 0x20;
 }
 
-/* func_800C1B08 */
 MATCH static u8 Boss_AmmoniteRunBattleEvent(u32 mode) {
     return 0;
 }
 
 #include "scenario/state.h"
 
-/* func_800C1B10 */
 MATCH static void Boss_AmmoniteChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
         g_ScriptVars[0]      = 5;
@@ -100,7 +86,6 @@ MATCH static void Boss_AmmoniteChooseBattleEnding(void) {
     Battle_EndDefeat();
 }
 
-/* func_800C1B74 */
 MATCH static void Boss_DoNothing_800C1B74(void) {
 }
 

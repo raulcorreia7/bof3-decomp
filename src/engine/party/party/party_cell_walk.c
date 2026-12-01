@@ -5,7 +5,6 @@ static void func_801B8A9C(void);
 static bool func_801B8D18(void);
 static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode);
 
-/* func_801B870C */
 /* Runs the cell walk sub-step the actor's unk_03 selects, then advances the animation. */
 MATCH void Party_CellWalkRun(void) {
     /* INFERRED: g_Game.current is an untyped work record in this TU. Offset 0x12B is a u8 flag (also written by Area_ClimbDismountExit). Promotion to a named field needs a proven struct owner/layout from callers, strides, and field accesses. */
@@ -14,7 +13,6 @@ MATCH void Party_CellWalkRun(void) {
     Script_AnimStepLoop();
 }
 
-/* func_801B876C */
 /* Stores the actor's facing as its walk direction and sets the run speed index. */
 MATCH void Party_CellWalkStart(void) {
     SELF(Actor)->timer                             = 0;
@@ -23,7 +21,6 @@ MATCH void Party_CellWalkStart(void) {
     SELF(Actor)->work[0]                           = 1;
 }
 
-/* func_801B87B8 */
 /* Walks the actor by the pad direction until its footprint is clear of the cell, or hands over to the jump. */
 MATCH void Party_CellWalkMove(void) {
     Actor* work;
@@ -79,7 +76,6 @@ MATCH void Party_CellWalkMove(void) {
     Script_AnimStepLoop();
 }
 
-/* func_801B8A0C */
 /* Returns the actor to mode 1, facing its stored walk direction. */
 MATCH void Party_CellWalkEnd(void) {
     Actor* work;
@@ -151,7 +147,6 @@ loop_top:
     SELF(Actor)->direction = route;
 }
 
-/* func_801B8C64 */
 MATCH static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode) {
     s16 climb;
 
@@ -260,14 +255,12 @@ MATCH static bool func_801B8D18(void) {
     return false;
 }
 
-/* func_801B9048 */
 /* Runs the fall sub-step the actor's unk_03 selects. */
 MATCH void Party_FallThroughRun(void) {
     g_Game.current->u.field.mode.unsigned_value = 6;
     g_PartyFallThroughStepHandlers[SELF(Actor)->work[0]]();
 }
 
-/* func_801B90A0 */
 /* Plays the fall sound and requests the area link of the cell. */
 MATCH void Party_FallThroughStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -277,7 +270,6 @@ MATCH void Party_FallThroughStart(void) {
     SELF(Actor)->work[0] = 1;
 }
 
-/* func_801B9100 */
 /* Spins the actor as it sinks and requests the area change once it is far below the ground. */
 MATCH void Party_FallThroughSpin(void) {
     Actor* work;

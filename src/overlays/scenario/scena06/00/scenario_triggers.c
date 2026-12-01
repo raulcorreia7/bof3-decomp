@@ -28,11 +28,9 @@ MATCH void func_801FCD38(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-/* func_801FCE10 */
 MATCH static void Scene_ModeIdle_801FCE10(void) {
 }
 
-/* func_801FCE18 */
 MATCH static void Scene_WyndiaCastleBegin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
@@ -43,7 +41,6 @@ MATCH static void Scene_WyndiaCastleBegin(void) {
     g_ScenarioState.state_04 = 1;
 }
 
-/* func_801FCE6C */
 MATCH static void Scene_RhapalaDockPart1Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
@@ -54,7 +51,6 @@ MATCH static void Scene_RhapalaDockPart1Begin(void) {
     g_ScenarioState.state_04 = 2;
 }
 
-/* func_801FCEC0 */
 MATCH static void Scene_RhapalaDockPart1BeginAtStep10(void) {
     if (SYS_TestFlag(g_SceneFlags, 5) == 0) {
         Game_SetScriptActive();
@@ -67,7 +63,6 @@ MATCH static void Scene_RhapalaDockPart1BeginAtStep10(void) {
     }
 }
 
-/* func_801FCF30 */
 MATCH static void Scene_RhapalaDockPart1BeginAtStep15(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 15;
@@ -79,12 +74,10 @@ MATCH static void Scene_RhapalaDockPart1BeginAtStep15(void) {
     SYS_SetFlag(g_SceneFlags, 4);
 }
 
-/* func_801FCF98 */
 MATCH static void Scene_SetFlag12(void) {
     SYS_SetFlag(g_SceneFlags, 12U);
 }
 
-/* func_801FCFC0 */
 MATCH static void Scene_RhapalaDockPart3Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
@@ -95,7 +88,6 @@ MATCH static void Scene_RhapalaDockPart3Begin(void) {
     g_ScenarioState.state_04 = 4;
 }
 
-/* func_801FD014 */
 MATCH static void Scene_RhapalaDockPart3BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 20;
@@ -106,7 +98,6 @@ MATCH static void Scene_RhapalaDockPart3BeginAtStep20(void) {
     g_ScenarioState.state_04 = 4;
 }
 
-/* func_801FD06C */
 MATCH static void Scene_RhapalaDockPart5Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 1;
@@ -117,7 +108,6 @@ MATCH static void Scene_RhapalaDockPart5Begin(void) {
     g_ScenarioState.state_04 = 6;
 }
 
-/* func_801FD0C4 */
 MATCH static void Scene_RhapalaDockPart5BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 20;
@@ -128,7 +118,6 @@ MATCH static void Scene_RhapalaDockPart5BeginAtStep20(void) {
     g_ScenarioState.state_04 = 6;
 }
 
-/* func_801FD11C */
 MATCH static void Scene_BeydBattlesPart3Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
@@ -139,7 +128,6 @@ MATCH static void Scene_BeydBattlesPart3Begin(void) {
     g_ScenarioState.state_04 = 10;
 }
 
-/* func_801FD170 */
 MATCH static void Scene_Battle28Part1BeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 10;
@@ -150,7 +138,6 @@ MATCH static void Scene_Battle28Part1BeginAtStep10(void) {
     g_ScenarioState.state_04 = 14;
 }
 
-/* func_801FD1C8 */
 MATCH static void Scene_RhapalaCheckpointPart1Begin(void) {
     Game_SetScriptActive();
     *g_ScriptVars   = 0;
@@ -163,7 +150,6 @@ MATCH static void Scene_RhapalaCheckpointPart1Begin(void) {
     g_ScenarioState.state_04 = 0x10;
 }
 
-/* func_801FD234 */
 MATCH static void Scene_RhapalaCheckpointPart1BeginAtStep20(void) {
     Game_SetScriptActive();
     *g_ScriptVars   = 0;
@@ -176,7 +162,6 @@ MATCH static void Scene_RhapalaCheckpointPart1BeginAtStep20(void) {
     g_ScenarioState.state_04 = 0x10;
 }
 
-/* func_801FD294 */
 MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
@@ -288,7 +273,6 @@ MATCH static s8 func_801FD748(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 v
     return 0;
 }
 
-/* func_801FD800 */
 MATCH static s8 Scene_Scenario6TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE) {
         if ((x == TO_COORD(49) || x == TO_COORD_HALF(49)) && (u32)(y - TO_COORD(39)) <= TO_COORD_HALF(2)) {
@@ -369,7 +353,6 @@ MATCH static s8 Scene_Scenario6TestStepTrigger(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801FDD14 */
 MATCH static s8 Scene_Scenario6TestCellTrigger(s32 x, s32 y) {
     SCENE_PROBE_POSITION(D_801FE478, 4, D_801FE48C);
 }
@@ -396,7 +379,6 @@ MATCH static s32 func_801FDD7C(void) {
     return 1;
 }
 
-/* func_801FDE2C */
 MATCH static void Scene_ModeIdle_801FDE2C(void) {
 }
 
@@ -450,7 +432,6 @@ MATCH static s32 func_801FDEA4(void) {
     }
 }
 
-/* func_801FDFFC */
 MATCH static void Party_LoadAndJoinRyuYoungMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
@@ -459,7 +440,6 @@ MATCH static void Party_LoadAndJoinRyuYoungMomo(void) {
     Party_LoadPalettes();
 }
 
-/* func_801FE048 */
 MATCH static void Party_LoadAndJoinMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
@@ -467,7 +447,6 @@ MATCH static void Party_LoadAndJoinMomo(void) {
     Party_LoadPalettes();
 }
 
-/* func_801FE08C */
 MATCH static void Party_LoadAndJoinNinaYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
@@ -475,7 +454,6 @@ MATCH static void Party_LoadAndJoinNinaYoung(void) {
     Party_LoadPalettes();
 }
 
-/* func_801FE0D0 */
 MATCH static void Party_LoadAndJoinNinaYoungMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
@@ -484,19 +462,16 @@ MATCH static void Party_LoadAndJoinNinaYoungMomo(void) {
     Party_LoadPalettes();
 }
 
-/* func_801FE11C */
 MATCH static void Party_JoinMomo(void) {
     Party_MemberJoin(CHAR_ID_MOMO);
 }
 
-/* func_801FE13C */
 MATCH static void Party_JoinPeco(void) {
     Party_MemberJoin(CHAR_ID_PECO);
 }
 
 #include "overlays/scenario/shared/Scene_JoinNina.h"
 
-/* func_801FE198 */
 MATCH static void Party_LoadAndJoinGarr(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
@@ -507,7 +482,6 @@ MATCH static void Scene_JoinNina_801FE1D4(void) {
     SCENE_JOIN_NINA();
 }
 
-/* func_801FE210 */
 MATCH static void Party_LoadAndJoinNinaYoungGarr(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
@@ -515,21 +489,18 @@ MATCH static void Party_LoadAndJoinNinaYoungGarr(void) {
     Party_MemberJoin(CHAR_ID_GARR);
 }
 
-/* func_801FE254 */
 MATCH static void Scene_RemoveRyuGarr(void) {
     Party_MemberRemove(CHAR_ID_RYU_YOUNG);
     Party_MemberRemove(CHAR_ID_GARR);
     Party_LoadPalettes();
 }
 
-/* func_801FE284 */
 MATCH static void Scene_RemoveRyuMomo(void) {
     Party_MemberRemove(CHAR_ID_RYU_YOUNG);
     Party_MemberRemove(CHAR_ID_MOMO);
     Party_LoadPalettes();
 }
 
-/* func_801FE2B4 */
 MATCH static void Scene_RemoveRyuPeco(void) {
     Party_MemberRemove(CHAR_ID_RYU_YOUNG);
     Party_MemberRemove(CHAR_ID_PECO);
@@ -540,7 +511,6 @@ MATCH static void Scene_RemoveRyuPeco(void) {
 
 #include "overlays/scenario/shared/Scene_RemovePeco.h"
 
-/* func_801FE334 */
 MATCH static void Scene_RemovePecoGarr(void) {
     Party_MemberRemove(CHAR_ID_PECO);
     Party_MemberRemove(CHAR_ID_GARR);
@@ -549,7 +519,6 @@ MATCH static void Scene_RemovePecoGarr(void) {
 
 #include "overlays/scenario/shared/Scene_RemoveMomo.h"
 
-/* func_801FE38C */
 MATCH static void Scene_RemoveMomoPeco(void) {
     Party_MemberRemove(CHAR_ID_MOMO);
     Party_MemberRemove(CHAR_ID_PECO);

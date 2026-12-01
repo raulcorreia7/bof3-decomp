@@ -6,7 +6,6 @@ static s32  func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index);
 static s32  func_801C0F9C(u8 source_row);
 static s32  func_801C0E48(void);
 
-/* func_801BEDD0 */
 MATCH void Game_BattleQueueEncounterTurns(void) {
     s32 index;
     u8* work;
@@ -26,7 +25,6 @@ MATCH void Game_BattleQueueEncounterTurns(void) {
     } while (index < g_Game.party_size);
 }
 
-/* func_801BEE5C */
 MATCH bool Game_BattleLoadPartyScripts(void) {
     s32 slot;
     s32 off;
@@ -130,7 +128,6 @@ phase2:
     return 1;
 }
 
-/* func_801BF11C */
 MATCH bool Game_BattleWalkMembersIn(void) {
     PartyMember* work;
     s32          i;
@@ -201,7 +198,6 @@ MATCH bool Game_BattleWalkMembersIn(void) {
     return 1;
 }
 
-/* func_801BF448 */
 MATCH void Game_BattlePlaceMembers(void) {
     s32    tab;
     s32    count;
@@ -244,7 +240,6 @@ MATCH void Game_BattlePlaceMembers(void) {
     }
 }
 
-/* func_801BF5A8 */
 /* Places the current actor at its party slot of the formation, turned to the camera scroll. */
 MATCH void Game_BattleSetEncounterSpot(s32 x, s32 y, s32 party_slot) {
     u8 base;
@@ -274,7 +269,6 @@ MATCH void Game_BattleSetEncounterSpot(s32 x, s32 y, s32 party_slot) {
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
 }
 
-/* func_801BF78C */
 MATCH bool Game_BattleIsPartyInPlace(void) {
     u8* work;
     s32 i;
@@ -304,7 +298,6 @@ MATCH bool Game_BattleIsPartyInPlace(void) {
     return 1;
 }
 
-/* func_801BF8E0 */
 MATCH void Game_BattleScrollToLeader(void) {
     s32 count;
     s32 limit;
@@ -385,7 +378,6 @@ MATCH void Game_BattleScrollToLeader(void) {
     }
 }
 
-/* func_801BFAC4 */
 MATCH void Game_BattleRunPartyAnims(void) {
     u8* work;
     s32 i;
@@ -402,7 +394,6 @@ MATCH void Game_BattleRunPartyAnims(void) {
 
 #define SCRATCH ((s32*)&g_ScratchPad)
 
-/* func_801BFB34 */
 MATCH void Game_BattlePlaceFieldMembers(void) {
     PartyMember* member;
     s32          i;
@@ -476,7 +467,6 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
     }
 }
 
-/* func_801BFE34 */
 MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode) {
     s32 offset;
     s32 type;

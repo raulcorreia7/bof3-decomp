@@ -7,7 +7,6 @@
 #include "overlays/plchar/shared/Char_CheckFacingBlocked.h"
 CHAR_DEFINE_CHECK_FACING_BLOCKED(func_801CFEAC);
 
-/* func_801D0050 */
 MATCH void PlChar_RunReiRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharReiRouteModeHandlers, 2, g_Self);
 }

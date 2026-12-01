@@ -1,7 +1,6 @@
 /* The walk into a battle: encounter turn, party sprites, archive load and entrance. */
 #include "engine/game/00/game_00.h"
 
-/* func_80197A60 */
 MATCH void Game_BattleTurnToEncounter(void) {
     u16* state;
 
@@ -61,7 +60,6 @@ MATCH void Game_BattleLoadPartySprites(void) {
     }
 }
 
-/* func_80197C1C */
 MATCH void Game_BattleWalkToEncounter(void) {
     u8   local_ready;
     u16* state;
@@ -118,7 +116,6 @@ MATCH void Game_BattleLoadArchive(void) {
     *state                       = counter + 1;
 }
 
-/* func_80197E54 */
 MATCH void Game_BattleBeginEntrance(void) {
     u8   local_ready;
     u16* state;

@@ -2,7 +2,6 @@
 #include "battle_15.h"
 
 /* Applies the queued hit's HP and AP changes to the target and runs the hit's effect handler. */
-/* func_8009D198 */
 MATCH void Battle_ApplyQueuedHit(void) {
     u8  effect;
     u16 action_word;
@@ -131,7 +130,6 @@ MATCH void Battle_ApplyQueuedHit(void) {
     }
 }
 
-/* func_8009DA94 */
 MATCH void Battle_DealNoDamage(void) {
     Battle_MarkDamageApplied();
 }
@@ -181,7 +179,6 @@ MATCH void func_8009DAB4(void) {
  * declares it volatile, whose byte load cannot feed the index arithmetic
  * without an extra mask. */
 
-/* func_8009DBA4 */
 MATCH void Battle_CastThunderStrike(void) {
     u32 index;
     u16 base;
@@ -200,12 +197,10 @@ MATCH void Battle_CastThunderStrike(void) {
     }
 }
 
-/* func_8009DC6C */
 MATCH void Battle_CastBoneDart(void) {
     Battle_ApplyHalfDamageAnim(0x20);
 }
 
-/* func_8009DCC8 */
 MATCH void Battle_ApplyAbilityDamage(void) {
     s32 index;
     u8  battler_index;
@@ -220,13 +215,11 @@ MATCH void Battle_ApplyAbilityDamage(void) {
     g_Battle.target_record->hp_change = Battle_RollActionDamage(battler_index, selection_type, base_value, 0);
 }
 
-/* func_8009DD20 */
 MATCH void Battle_CurePoison(void) {
     Battle_CureStatus(g_Battle.target, STATUS_POISONED);
     Battle_MarkDamageApplied();
 }
 
-/* func_8009DD50 */
 MATCH void Battle_CastWhelpBreath(void) {
     s16              value;
     BattlePanelTask* panel;
@@ -242,32 +235,27 @@ MATCH void Battle_CastWhelpBreath(void) {
     CLAMP_MIN(panel->x.signed_value, 0);
 }
 
-/* func_8009DE18 */
 MATCH void Battle_ApplyHeal(void) {
     g_Battle.target_record->hp_change = Battle_CalcHeal(g_Battle.active_battler, g_Battle.target);
 }
 
 /* Sets the action target's hp change to -20, a heal of 20. */
-/* func_8009DE50 */
 MATCH void Battle_Heal20HP(void) {
     g_Battle.target_record->hp_change = -20;
 }
 
 /* Sets the panel task's x half to -40. */
-/* func_8009DE64 */
 MATCH void Battle_Heal40HP(void) {
     g_Battle.target_record->hp_change = -40;
 }
 
 /* Sets the panel task's x half to -100. */
-/* func_8009DE78 */
 MATCH void Battle_Heal100HP(void) {
     g_Battle.target_record->hp_change = -100;
 }
 
 /* Active battle-selection record head (0x80146394). */
 
-/* func_8009DE8C */
 MATCH void Battle_HealFullHP(void) {
     BattleTargetSelection* ctx;
     u32                    sel;
@@ -292,7 +280,6 @@ MATCH void Battle_HealFullHP(void) {
     }
 }
 
-/* func_8009DF70 */
 MATCH void Battle_CureStatusChance(void) {
     g_Battle.target_record->hp_change = -5;
     if (RANDOM_MASK(0x7F) < 0x27) {
@@ -300,25 +287,21 @@ MATCH void Battle_CureStatusChance(void) {
     }
 }
 
-/* func_8009DFBC */
 MATCH void Battle_CurePoison_8009DFBC(void) {
     Battle_CureStatus(g_Battle.target, STATUS_POISONED);
     Battle_MarkDamageApplied();
 }
 
-/* func_8009DFEC */
 MATCH void Battle_CureBlindness(void) {
     Battle_CureStatus(g_Battle.target, STATUS_BLIND);
     Battle_MarkDamageApplied();
 }
 
-/* func_8009E01C */
 MATCH void Battle_CurePetrification(void) {
     Battle_CureStatus(g_Battle.target, STATUS_PETRIFIED);
     Battle_MarkDamageApplied();
 }
 
-/* func_8009E04C */
 MATCH void Battle_CureAilments(void) {
     Battle_CureStatus(g_Battle.target, 0xBFC);
     Battle_MarkDamageApplied();
@@ -327,7 +310,6 @@ MATCH void Battle_CureAilments(void) {
 /* Battler status words, one u16 per 0x140-byte player row. */
 /* Battler status words, one u16 per 0x118-byte enemy row. */
 
-/* func_8009E07C */
 MATCH void Battle_ReviveOneHP(void) {
     volatile u8* state;
     s32          battler;
@@ -354,7 +336,6 @@ MATCH void Battle_ReviveOneHP(void) {
     }
 }
 
-/* func_8009E184 */
 MATCH void Battle_CastChlorine(void) {
     Battle_ApplyHalfDamageAnim(0x80);
 }
@@ -365,20 +346,17 @@ MATCH void func_8009E1E0(void) {
     Battle_ApplyStatChange(0);
 }
 
-/* func_8009E200 */
 MATCH void Battle_Heal20AP(void) {
     g_Battle.target_record->target_flags = 2;
     g_Battle.target_record->ap_change    = -0x14;
 }
 
-/* func_8009E224 */
 MATCH void Battle_Heal100AP(void) {
     g_Battle.target_record->target_flags = 2;
     g_Battle.target_record->ap_change    = -0x64;
 }
 
 /* Takes a fifth of the target's HP and gives it to the active battler. */
-/* func_8009E248 */
 MATCH void Battle_DrainHP(void) {
     s16 gained;
 
@@ -414,7 +392,6 @@ MATCH void Battle_DrainHP(void) {
 }
 
 /* Takes a fifth of the target's AP and gives it to the active battler. */
-/* func_8009E500 */
 MATCH void Battle_DrainAP(void) {
     s16 gained;
 
@@ -464,14 +441,12 @@ MATCH void func_8009E7E4(void) {
 
 /* @calls Battle_InflictStatus with argument 0x40
  */
-/* func_8009E804 */
 MATCH void Battle_InflictSleep(void) {
     Battle_InflictStatus(STATUS_SLEEPING);
 }
 
 /* @calls Battle_InflictStatus with argument 0x20
  */
-/* func_8009E824 */
 MATCH void Battle_InflictConfusion(void) {
     Battle_InflictStatus(STATUS_CONFUSED);
 }
@@ -479,7 +454,6 @@ MATCH void Battle_InflictConfusion(void) {
 /* Base halfwords, one u16 per 0x140-byte player row. */
 /* Value halfwords, one u16 per 0x140-byte player row. */
 
-/* func_8009E844 */
 MATCH void Battle_ReviveQuarterHP(void) {
     volatile u8* slot;
     u8           battler;
@@ -507,7 +481,6 @@ MATCH void Battle_ReviveQuarterHP(void) {
 
 /* Battler status words, one u16 per 0x140-byte player row. */
 
-/* func_8009E98C */
 MATCH void Battle_ReviveFullHP(void) {
     volatile u8* state;
     s32          battler;

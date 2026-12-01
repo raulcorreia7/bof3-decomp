@@ -53,7 +53,6 @@ mode_3:
 /* clears the small local/enemy action scratch flags for one battler
  * and removes it from the ranked owner list if present.
  */
-/* func_801DD14C */
 MATCH void Battle_CancelTurn(u8 battler_index) {
     u8 index;
 
@@ -76,7 +75,6 @@ MATCH void Battle_CancelTurn(u8 battler_index) {
     }
 }
 
-/* func_801DD26C */
 MATCH void Battle_InsertTurnFirst(s8 battler) {
     volatile u8* cursor_cell                = &g_Battle.turn_cursor;
     s32          cursor                     = cursor_cell[0] - 1;
@@ -84,7 +82,6 @@ MATCH void Battle_InsertTurnFirst(s8 battler) {
     g_Battle.turn_order[cursor & BYTE_MASK] = battler;
 }
 
-/* func_801DD29C */
 MATCH void Battle_QueueAttackCommands(void) {
     s8* p;
     s8* r;
@@ -106,7 +103,6 @@ MATCH void Battle_QueueAttackCommands(void) {
     }
 }
 
-/* func_801DD350 */
 MATCH void Effect_RotatePosition(PartyMember* work) {
     Battle_RotateWorkPair(work, 0x0C, 0x10);
 }

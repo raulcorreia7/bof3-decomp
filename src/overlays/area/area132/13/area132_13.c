@@ -5,16 +5,13 @@ static void func_801F37A4(u8* effect);
 static u8   func_801F38B0(void);
 static void Area_ZubloRingDrawColumn(void);
 
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
-/* func_801F2C48 */
 MATCH void Area_EffectStart(void) {
     SELF(Actor)->timer       = 0;
     SELF(Actor)->header.mode = 1;
 }
 
-/* func_801F2C6C */
 MATCH void Area_SpawnPeriodicEffect(void) {
     u8 actor_slot;
 
@@ -31,16 +28,13 @@ MATCH void Area_SpawnPeriodicEffect(void) {
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x1E;
 }
 
-/* func_801F2DA8 */
 MATCH void Area_DoNothing(void) {
 }
 
-/* func_801F2DB0 */
 MATCH static void Area_RunMode_801F2DB0(void) {
     SYS_DISPATCH_BYTE(D_801F3DE4, SELF(Actor)->header.mode);
 }
 
-/* func_801F2DF4 */
 MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
@@ -75,7 +69,6 @@ MATCH void func_801F2F20(void) {
     }
 }
 
-/* func_801F2F54 */
 MATCH void Area_RunStep_801F2F54(void) {
     SYS_DISPATCH_BYTE(D_801F3DF8, SELF(Actor)->header.step);
 }
@@ -107,12 +100,10 @@ MATCH void func_801F3048(void) {
     }
 }
 
-/* func_801F307C */
 MATCH static void Area_RunMode_801F307C(void) {
     SYS_DISPATCH_BYTE(D_801F3E00, SELF(Actor)->header.mode);
 }
 
-/* func_801F30C0 */
 MATCH static void Area_ZubloRingStart(void) {
     Actor* work = SELF(Actor);
     Actor* work2;
@@ -135,7 +126,6 @@ MATCH static void Area_ZubloRingStart(void) {
 
 #include "overlays/area/shared/Area_ZubloRingGrow.h"
 
-/* func_801F31EC */
 MATCH static void Area_ZubloRingFade(void) {
     if (--SELF(Actor)->timer == 0) {
         func_80196070();
@@ -149,13 +139,11 @@ MATCH static void Area_ZubloRingFade(void) {
 
 #include "overlays/area/shared/Area_DrawRingColumn.h"
 
-/* func_801F3268 */
 MATCH static void Area_ZubloRingDrawColumn(void) {
     AREA_DRAW_RING_COLUMN(128);
 }
 
 /* Draws the spawn slot's glow as a textured quad; its corner shades come from the slot's colour and shade flags. */
-/* func_801F3560 */
 MATCH void func_801F3560(AreaSpawnSlot* slot) {
     DVECTOR   screen;
     u16       size[2];
@@ -225,7 +213,6 @@ MATCH static void func_801F37A4(u8* effect) {
     effect[2]                = 32;
 }
 
-/* func_801F3800 */
 MATCH u8* Area_FindFreeEffectRow(void) {
     u8 i;
 
@@ -242,7 +229,6 @@ MATCH u8* Area_FindFreeEffectRow(void) {
     return 0;
 }
 
-/* func_801F385C */
 MATCH static void Area_ClearEffectRows(void) {
     u8 i;
 
@@ -288,12 +274,10 @@ MATCH static u8 func_801F38B0(void) {
     return result;
 }
 
-/* func_801F3A24 */
 MATCH static void Area_PickAnimByDirection(void) {
     Script_Select((SELF(Actor)->direction & 0x4) ? 0x40 : 0x41);
 }
 
-/* func_801F3A64 */
 MATCH static void Area_SpawnType73(void) {
     SpawnedActor* actor;
     s32           slot;
@@ -310,7 +294,6 @@ MATCH static void Area_SpawnType73(void) {
     }
 }
 
-/* func_801F3AEC */
 MATCH static void Area_SpawnType73Pair(void) {
     SpawnedActor* actor;
     s32           slot;
@@ -342,7 +325,6 @@ MATCH static void Area_SpawnType73Pair(void) {
     }
 }
 
-/* func_801F3C1C */
 MATCH static void Area_SpawnType74(void) {
     s32           actor_slot;
     SpawnedActor* slot;
@@ -359,14 +341,12 @@ MATCH static void Area_SpawnType74(void) {
     slot->pos.z.fixed  = TO_COORD(Area_HeightSample(slot->pos.x.fixed, TO_COORD(40)));
 }
 
-/* func_801F3CA0 */
 MATCH static void Area_JunkBoatDisableSceneMode(void) {
     g_AreaSceneMode = 0;
 }
 
 /* Draws the area's full-screen blue-green tint quad while the scene draws cell layers. */
 /* Area_ColonyDrawGradient */
-/* func_801F3CB0 */
 MATCH static void Area_ColonyDrawGradient(void) {
     POLY_G4* prim;
     s32      tpage;

@@ -3,12 +3,10 @@
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.h"
 
-/* func_801EF0C4 */
 MATCH static void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(2);
 }
 
-/* func_801EF10C */
 MATCH static void BMagic_SteroidsFade(void) {
     u8  timer;
     u32 slot;
@@ -42,7 +40,6 @@ MATCH static void BMagic_SteroidsFade(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-/* func_801EF3A0 */
 MATCH s32 BMagic_SteroidsPickVariant(void) {
     s32 result;
 
@@ -91,14 +88,11 @@ MATCH s32 BMagic_SteroidsPickVariant(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* func_801EF56C */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_SteroidsRingDrawBand(void);
 static void BMagic_SteroidsRingDrawDisc(void);
 
-/* func_801EF5B0 */
 MATCH static void BMagic_SteroidsRingRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicSteroidsRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
@@ -116,7 +110,6 @@ MATCH static void BMagic_SteroidsRingRun(void) {
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
 /* Draw the magic082 disc as a fan of sixteen shaded triangles, grey at the centre and tinted at the rim by the colour row the effect picks, both scaled by the effect timer byte. */
-/* func_801EF720 */
 MATCH static void BMagic_SteroidsRingDrawDisc(void) {
     POLY_G3* prim;
     long     depth;
@@ -158,7 +151,6 @@ MATCH static void BMagic_SteroidsRingDrawDisc(void) {
 }
 
 /* Draw the magic082 ring as sixteen shaded quads between two radii, tinted at the inner edge by the second colour table and dark at the outer one. */
-/* func_801EFA00 */
 MATCH static void BMagic_SteroidsRingDrawBand(void) {
     POLY_G4* prim;
     long     depth;
@@ -203,7 +195,6 @@ MATCH static void BMagic_SteroidsRingDrawBand(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801EFD30 */
 MATCH static void BMagic_DispatchEffectStepAt5(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), 2, g_Self);
 }

@@ -7,7 +7,6 @@ static void BMagic_ThundrBreathThunderBoltDraw(void);
 static void BMagic_ThundrBreathThunderSparkDrawFan(void);
 static void BMagic_ThundrBreathThunderSparkDrawRing(void);
 
-/* func_801EEC14 */
 MATCH void BMagic_ThundrBreathTask(void) {
     StepHandlers4 handlers;
     PartyMember*  saved_task;
@@ -25,7 +24,6 @@ MATCH void BMagic_ThundrBreathTask(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-/* func_801EEDD8 */
 MATCH void BMagic_ThundrBreathStart(void) {
     PartyMember* task;
     u32          slot;
@@ -57,7 +55,6 @@ MATCH void BMagic_ThundrBreathStart(void) {
 
 #include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
 
-/* func_801EEFF0 */
 MATCH void BMagic_ThundrBreathWaitBolts(void) {
     u8 timer_next;
 
@@ -72,7 +69,6 @@ MATCH void BMagic_ThundrBreathWaitBolts(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EF0B0 */
 MATCH static void BMagic_ThundrBreathDrawOrb(void) {
     POLY_G3* poly;
     s32      radius;
@@ -99,15 +95,11 @@ MATCH static void BMagic_ThundrBreathDrawOrb(void) {
     } while (i < 8);
 }
 
-/* func_801EF268 */
 MATCH static void BMagic_DoNothing(void) {
 }
 
-/* func_801EF270 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF2B4 */
 MATCH void BMagic_ThundrBreathThunderBoltTask(void) {
     u8           slot;
     PartyMember* battler;
@@ -134,7 +126,6 @@ MATCH void BMagic_ThundrBreathThunderBoltTask(void) {
     }
 }
 
-/* func_801EF3FC */
 MATCH void BMagic_ThundrBreathThunderBoltAim(void) {
     PartyMember* battler;
 
@@ -160,14 +151,12 @@ MATCH void BMagic_ThundrBreathThunderBoltAim(void) {
     }
 }
 
-/* func_801EF588 */
 MATCH void BMagic_ThundrBreathThunderBoltGrow(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 4, 16);
 }
 
-/* func_801EF5D8 */
 MATCH void BMagic_ThundrBreathThunderBoltHold(void) {
     SELF(PartyMember)->timer = 16 + FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 4);
     SELF(PartyMember)->work[0]++;
@@ -176,7 +165,6 @@ MATCH void BMagic_ThundrBreathThunderBoltHold(void) {
     }
 }
 
-/* func_801EF654 */
 MATCH void BMagic_ThundrBreathThunderBoltEnd(void) {
     u8 timer;
 
@@ -198,7 +186,6 @@ MATCH void BMagic_ThundrBreathThunderBoltEnd(void) {
 #define RIBBON_PREV_X     g_ScratchPad.cells.halves[6]
 #define RIBBON_PREV_Y     g_ScratchPad.cells.halves[7]
 
-/* func_801EF6E8 */
 MATCH static void BMagic_ThundrBreathThunderBoltDraw(void) {
     POLY_G4* prim;
     s16      sway;
@@ -319,7 +306,6 @@ MATCH static void BMagic_ThundrBreathThunderBoltDraw(void) {
     }
 }
 
-/* func_801F020C */
 MATCH void BMagic_ThundrBreathThunderSparkRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicThundrBreathThunderSparkStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -328,7 +314,6 @@ MATCH void BMagic_ThundrBreathThunderSparkRun(void) {
     }
 }
 
-/* func_801F028C */
 MATCH void BMagic_ThundrBreathThunderSparkStart(void) {
     SELF(PartyMember)->unk_5D    = 8;
     SELF(PartyMember)->unk_5E    = 6;
@@ -338,7 +323,6 @@ MATCH void BMagic_ThundrBreathThunderSparkStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* func_801F02FC */
 MATCH void BMagic_ThundrBreathThunderSparkGrow(void) {
     PartyMember* work;
 
@@ -367,7 +351,6 @@ MATCH void func_801F0368(void) {
     }
 }
 
-/* func_801F03E0 */
 MATCH static void BMagic_ThundrBreathThunderSparkDrawFan(void) {
     POLY_G3* poly;
     s32      radius;
@@ -398,7 +381,6 @@ MATCH static void BMagic_ThundrBreathThunderSparkDrawFan(void) {
     } while (i < 8);
 }
 
-/* func_801F05B4 */
 MATCH static void BMagic_ThundrBreathThunderSparkDrawRing(void) {
     POLY_G4* poly;
     s32      outer;
@@ -431,11 +413,7 @@ MATCH static void BMagic_ThundrBreathThunderSparkDrawRing(void) {
     } while (i < 8);
 }
 
-/* func_801F0828 */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801F088C */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
 

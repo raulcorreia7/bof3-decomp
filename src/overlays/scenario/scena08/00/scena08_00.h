@@ -16,7 +16,6 @@ extern s16      D_801448EE;
 extern u8       D_80144EC8[];
 extern u8       D_80145FD0;
 extern u8       D_80148660;
-/* D_801FE894 */
 extern Callback D_801FE8D0[];
 extern Callback D_801FE8E4[];
 
@@ -49,7 +48,6 @@ extern Callback D_801FE910[];
 
 extern Callback D_801FE938[];
 extern u8       D_801FE9A0[];
-/* D_801FE9C0 */
 extern u16      D_801FE9EC[];
 extern u8       D_801FEA6C;
 extern u8       D_801FEA70;
@@ -58,11 +56,9 @@ extern s32      D_801FEA78;
 /* The party battle order the transition restores when it ends. */
 extern u8       D_801FEA7C[2];
 
-/* func_801F8D98 */
 void Trail_Update(Trail* trail);
 
 void Trail_Draw(Trail* trail);
-/* func_801FE12C */
 void Scene_ReplacePassportWithOldPassport(void);
 
 /* The two screen-effect steps of 348.c. */

@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/func_801EEC18.h"
 
-/* func_801EEC88 */
 MATCH static void BMagic_MyollnirStart(void) {
     PartyMember* actor;
     PartyMember* work;
@@ -40,7 +39,6 @@ MATCH static void BMagic_MyollnirStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* func_801EEE70 */
 MATCH void BMagic_MyollnirFadeOut(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
@@ -51,7 +49,6 @@ MATCH void BMagic_MyollnirFadeOut(void) {
     }
 }
 
-/* func_801EEF98 */
 MATCH static void BMagic_MyollnirWaitChildren(void) {
     PartyMember* work;
 
@@ -65,7 +62,6 @@ MATCH static void BMagic_MyollnirWaitChildren(void) {
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.h"
 
-/* func_801EF0EC */
 MATCH static void BMagic_MyollnirEnd(void) {
     if (SELF(PartyMember)->param.tick == 9) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
@@ -76,13 +72,10 @@ MATCH static void BMagic_MyollnirEnd(void) {
     }
 }
 
-/* func_801EF16C */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
 
-/* func_801EF264 */
 MATCH static void BMagic_MyollnirBoltRun(void) {
     g_BMagicMyollnirBoltHandlers[SELF(PartyMember)->header.step]();
     Battle_ProjectRange();
@@ -93,7 +86,6 @@ MATCH static void BMagic_MyollnirBoltRun(void) {
     }
 }
 
-/* func_801EF2EC */
 MATCH static void BMagic_MyollnirBoltStart(void) {
     SELF(PartyMember)->param.tick  = RANDOM_MASK(0xF);
     SELF(PartyMember)->arg.count   = 0;
@@ -104,7 +96,6 @@ MATCH static void BMagic_MyollnirBoltStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF374 */
 MATCH static void BMagic_MyollnirGrowHold(void) {
     BMagic_EffectTimerStep();
 }
@@ -130,7 +121,6 @@ MATCH static void func_801EF44C(void) {
     }
 }
 
-/* func_801EF4C4 */
 MATCH static void BMagic_MyollnirOrbRun(void) {
     PartyMember* work;
 
@@ -145,7 +135,6 @@ MATCH static void BMagic_MyollnirOrbRun(void) {
     }
 }
 
-/* func_801EF554 */
 MATCH static void BMagic_MyollnirOrbStart(void) {
     PartyMember* member;
     s32          temp;
@@ -175,12 +164,10 @@ MATCH static void BMagic_MyollnirOrbStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* func_801EF654 */
 MATCH static void BMagic_MyollnirOrbWait(void) {
     BMagic_EffectTimerStep();
 }
 
-/* func_801EF6C4 */
 MATCH static void BMagic_MyollnirOrbCircle(void) {
     BMagic_OrbitProjectionStep(0x28);
 }
@@ -216,7 +203,6 @@ MATCH static void func_801EF7D8(void) {
 }
 
 /* Draws seventeen bands of three projected POLY_G4 quads, each band 0x40 deeper than the last. */
-/* func_801EF8F0 */
 MATCH void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask) {
     POLY_G4* prim;
     long     p;
@@ -329,7 +315,6 @@ MATCH void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask)
     }
 }
 
-/* func_801F0008 */
 MATCH static void BMagic_MyollnirRingRun(void) {
     g_BMagicMyollnirRingHandlers[SELF(PartyMember)->header.step]();
     Battle_ProjectRange();
@@ -341,7 +326,6 @@ MATCH static void BMagic_MyollnirRingRun(void) {
     }
 }
 
-/* func_801F0090 */
 MATCH static void BMagic_MyollnirRingStart(void) {
     PartyMember* member;
     s32          counter;
@@ -371,7 +355,6 @@ MATCH static void BMagic_MyollnirRingStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* func_801F01AC */
 MATCH static void BMagic_MyollnirRingGrow(void) {
     PartyMember* work;
 
@@ -385,7 +368,6 @@ MATCH static void BMagic_MyollnirRingGrow(void) {
     }
 }
 
-/* func_801F0200 */
 MATCH static void BMagic_MyollnirRingCircle(void) {
     BMagic_OrbitProjectionStep(0x10);
 }
@@ -425,7 +407,6 @@ MATCH static void func_801F0314(void) {
 
 #include "overlays/bmagic/shared/Effect_DrawBolt.h"
 
-/* func_801F070C */
 MATCH static void BMagic_MyollnirDrawFlash(void) {
     POLY_G3* prim;
     s32*     radius;

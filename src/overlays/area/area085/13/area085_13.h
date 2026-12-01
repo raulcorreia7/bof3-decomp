@@ -9,9 +9,7 @@
 #define g_CurrentActor ((void*)g_CurrentActor)
 
 extern PartyMember D_801469B8;
-/* D_801F3D2C */
 extern u8          g_AreaGarrFightFlashModeHandlers[];
-/* D_801F3D40 */
 extern Callback    g_AreaGarrFightBlinkHandlers[];
 extern u8          D_801F3D4C[0x24];
 
@@ -27,7 +25,6 @@ ASSERT_SIZE(Area085ScriptPick, 0x3);
 extern Area085ScriptPick D_801F3D70[5];
 extern u8                D_801F4330[];
 
-/* func_801F3C3C */
 void Area_AngelTowerGarrFightFadePalette(s32 delta);
 
 #endif

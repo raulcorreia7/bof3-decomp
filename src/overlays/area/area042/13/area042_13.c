@@ -8,10 +8,8 @@ static void func_801F37A8(s32 depth, s32 color);
 static s32  Scene_EventBegin(void);
 static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mode);
 
-/* func_801F2C40 */
 #include "overlays/area/shared/Area_RunMode.h"
 
-/* func_801F2C84 */
 MATCH static void Area_BeamBarrierStart(void) {
     Coord x = {SELF(Actor)->vel.x};
     Coord y = {SELF(Actor)->vel.y};
@@ -31,14 +29,12 @@ MATCH static void Area_BeamBarrierStart(void) {
     }
 }
 
-/* func_801F2D08 */
 MATCH static void Area_BeamBarrierWaitFlag(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 11) != 0) {
         SELF(Actor)->header.mode = 0;
     }
 }
 
-/* func_801F2D48 */
 MATCH static void Area_BeamBarrierRun(void) {
     Area_BeamBarrierDrawLine(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
     Area_BeamBarrierHurtParty();
@@ -47,12 +43,10 @@ MATCH static void Area_BeamBarrierRun(void) {
     }
 }
 
-/* func_801F2DA4 */
 MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
-/* func_801F2DC4 */
 MATCH static void Area_BeamBarrierHurtParty(void) {
     u8 code;
     u8 i;
@@ -67,7 +61,6 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
     }
 }
 
-/* func_801F2E78 */
 MATCH static void Area_BeamBarrierDrawLine(s32* first, s32* second) {
     LINE_F2* line;
     u16      size[2];
@@ -102,7 +95,6 @@ MATCH static void Area_BeamBarrierDrawLine(s32* first, s32* second) {
     Area_BeamBarrierDrawSides(line->x0, line->y0, radius1, angle1, line->x1, line->y1, radius2, angle2);
 }
 
-/* func_801F30C0 */
 MATCH void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle) {
     POLY_G3* prim;
     u8       i;
@@ -111,7 +103,6 @@ MATCH void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle) {
 }
 
 /* Draws the two-quad ring segment between two circles in the task colour row. */
-/* func_801F3280 */
 MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* prim;
 
@@ -135,7 +126,6 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));
 }
 
-/* func_801F35FC */
 #include "overlays/area/shared/Area_RunStep.h"
 
 MATCH static void func_801F3640(void) {
@@ -204,12 +194,10 @@ MATCH static void func_801F37A8(s32 depth, s32 color) {
     } while (i < AREA_PAYLOAD_QUAD_COUNT);
 }
 
-/* func_801F3944 */
 MATCH static s32 Area_RunStep2(void) {
     SYS_DISPATCH_BYTE(D_801F5334, SELF(Actor)->header.step);
 }
 
-/* func_801F3988 */
 MATCH static void Area_LightColumnStart(void) {
     SELF(Actor)->timer = 0;
     if (SYS_TestFlag(g_SceneEventFlags, D_801F532C[COORD_INT(SELF(Actor)->pos.x)])) {
@@ -221,7 +209,6 @@ MATCH static void Area_LightColumnStart(void) {
     }
 }
 
-/* func_801F3A0C */
 MATCH static void Area_LightColumnWaitLit(void) {
     if (SYS_TestFlag(g_SceneEventFlags, D_801F532C[COORD_INT(SELF(Actor)->pos.x)]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
@@ -230,7 +217,6 @@ MATCH static void Area_LightColumnWaitLit(void) {
     }
 }
 
-/* func_801F3A88 */
 MATCH static void Area_LightColumnLightUp(void) {
     Area_LightColumnCopyFrame(D_801F534C[SELF(Actor)->timer >> 1]);
     SELF(Actor)->timer += 1;
@@ -240,7 +226,6 @@ MATCH static void Area_LightColumnLightUp(void) {
     }
 }
 
-/* func_801F3B24 */
 MATCH static void Area_LightColumnLit(void) {
     if (SYS_TestFlag(g_SceneEventFlags, D_801F532C[COORD_INT(SELF(Actor)->pos.x)]) == 0) {
         SELF(Actor)->timer = 0;
@@ -255,7 +240,6 @@ MATCH static void Area_LightColumnLit(void) {
     }
 }
 
-/* func_801F3BF8 */
 MATCH static void Area_LightColumnDimOut(void) {
     Area_LightColumnCopyFrame(D_801F5350[(u8)(SELF(Actor)->timer / 3)]);
     SELF(Actor)->timer++;
@@ -264,7 +248,6 @@ MATCH static void Area_LightColumnDimOut(void) {
     }
 }
 
-/* func_801F3C88 */
 MATCH static void Area_LightColumnFlicker(void) {
     Area_LightColumnCopyFrame(D_801F5354[SELF(Actor)->timer >> 1]);
     SELF(Actor)->timer++;
@@ -274,7 +257,6 @@ MATCH static void Area_LightColumnFlicker(void) {
     }
 }
 
-/* func_801F3D18 */
 MATCH void Area_LightColumnCopyFrame(s32 column) {
     RECT rect;
 
@@ -283,10 +265,8 @@ MATCH void Area_LightColumnCopyFrame(s32 column) {
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, 0x18);
 }
 
-/* func_801F3D90 */
 #include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
 
-/* func_801F3DBC */
 MATCH static void Area_StartTimer(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 11) == 0) && (SYS_TestFlag(g_SceneEventFlags, 17) == 0)) {
@@ -298,12 +278,10 @@ MATCH static void Area_StartTimer(void) {
     }
 }
 
-/* func_801F3E80 */
 MATCH static void Area_ClearMemberFlag(void) {
     SYS_ClearFlag(g_SceneEventFlags, (g_CurrentActor->action_index + 0x10) & BYTE_MASK);
 }
 
-/* func_801F3EB8 */
 MATCH static void Area_PressSwitch18(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 18) == 0)) {
@@ -315,7 +293,6 @@ MATCH static void Area_PressSwitch18(void) {
     }
 }
 
-/* func_801F3F6C */
 MATCH static void Area_PressSwitch19(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 19) == 0)) {
@@ -327,7 +304,6 @@ MATCH static void Area_PressSwitch19(void) {
     }
 }
 
-/* func_801F4020 */
 MATCH static void Area_PressSwitch20(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 20) == 0)) {
@@ -339,7 +315,6 @@ MATCH static void Area_PressSwitch20(void) {
     }
 }
 
-/* func_801F40D4 */
 MATCH static void Area_PressSwitch21(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 21) == 0)) {
@@ -353,7 +328,6 @@ MATCH static void Area_PressSwitch21(void) {
 
 #include "menu/save_data.h"
 
-/* func_801F4188 */
 MATCH static s32 Scene_EventBegin(void) {
     u8 i;
     u8 phase;
@@ -387,7 +361,6 @@ MATCH static s32 Scene_EventBegin(void) {
 
 #include "menu/save_data.h"
 
-/* func_801F4378 */
 MATCH void Area_TimerEvent(void) {
     u32 timer;
     u16 thirtieths;
@@ -503,7 +476,6 @@ MATCH void Area_TimerEvent(void) {
 }
 
 /* FAKE: retail reads the mode cell through its symbol base; the record member materializes the address. */
-/* func_801F4A18 */
 MATCH static s32 Area_TestArriveResetFlags(s32 entry_x, s32 entry_y) {
     if (((entry_y == TO_COORD(48) + COORD_HALF) && (((entry_x >> 0x10) - 123) < 2U)) || ((entry_y == TO_COORD(54) + COORD_HALF) && (((entry_x >> 0x10) - 29) < 3U))) {
         SYS_ClearFlag(g_SceneEventFlags, 17U);

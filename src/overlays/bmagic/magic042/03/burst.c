@@ -7,12 +7,10 @@ static void BMagic_BurstDrawRays(u8 start, u16 radius);
 static void BMagic_BurstDrawSpokes(u8 start, u16 radius);
 static void BMagic_BurstFlareOffset(void);
 
-/* func_801EEC18 */
 MATCH static void BMagic_BurstUpdate(void) {
     BMagic_DispatchTaskPair(BMagic_BurstInit, Effect_MarkDamagedOnZeroTick);
 }
 
-/* func_801EEC70 */
 MATCH static void BMagic_BurstInit(void) {
     u32 slot;
 
@@ -31,11 +29,8 @@ MATCH static void BMagic_BurstInit(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEDA4 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEDE8 */
 MATCH void BMagic_BurstFlareUpdate(void) {
     StepHandlers5 handlers;
 
@@ -50,7 +45,6 @@ MATCH void BMagic_BurstFlareUpdate(void) {
     }
 }
 
-/* func_801EEF08 */
 MATCH void BMagic_BurstFlareStart(void) {
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
@@ -63,7 +57,6 @@ MATCH void BMagic_BurstFlareStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EEFB8 */
 MATCH void BMagic_BurstFlareOpen(void) {
     PartyMember* work;
 
@@ -77,7 +70,6 @@ MATCH void BMagic_BurstFlareOpen(void) {
     }
 }
 
-/* func_801EF024 */
 MATCH void BMagic_BurstFlareLengthen(void) {
     PartyMember* work;
 
@@ -91,7 +83,6 @@ MATCH void BMagic_BurstFlareLengthen(void) {
     }
 }
 
-/* func_801EF090 */
 MATCH void BMagic_BurstFlareGrow(void) {
     u8 timer;
 
@@ -104,7 +95,6 @@ MATCH void BMagic_BurstFlareGrow(void) {
     }
 }
 
-/* func_801EF118 */
 MATCH void BMagic_BurstFlareEnd(void) {
     u8 count;
     u8 timer_next;
@@ -124,7 +114,6 @@ MATCH void BMagic_BurstFlareEnd(void) {
 
 #include "overlays/bmagic/shared/Effect_OffsetByTargetPose.h"
 
-/* func_801EF1B0 */
 MATCH static void BMagic_BurstFlareOffset(void) {
     PartyMember* work;
     u32          slot;
@@ -133,7 +122,6 @@ MATCH static void BMagic_BurstFlareOffset(void) {
     EFFECT_OFFSET_BY_TARGET_POSE(g_BMagicBurstFormTypes, g_BMagicBurstFormOffsets, g_BMagicBurstCharacterOffsets);
 }
 
-/* func_801EF380 */
 MATCH static void BMagic_BurstDrawRays(u8 start, u16 radius) {
     LINE_G2* line;
     s32      tpage;
@@ -177,7 +165,6 @@ MATCH static void BMagic_BurstDrawRays(u8 start, u16 radius) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-/* func_801EF71C */
 MATCH static void BMagic_BurstDrawSpokes(u8 start, u16 radius) {
     LINE_G2* line;
     s32      tpage;
@@ -204,7 +191,6 @@ MATCH static void BMagic_BurstDrawSpokes(u8 start, u16 radius) {
 
 #include "overlays/bmagic/shared/Effect_DrawGlowFan.h"
 
-/* func_801EF920 */
 MATCH static void BMagic_BurstDrawGlow(void) {
     POLY_G3* poly;
     s32      tpage;

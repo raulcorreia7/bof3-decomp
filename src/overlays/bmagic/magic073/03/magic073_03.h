@@ -6,7 +6,6 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* g_BMagicVitalizeRunStepHandlers */
-/* D_801EEC04 */
 extern StepHandlers6 g_BMagicVitalizeRunStepHandlers;
 extern BMagicEffect* D_801F21F0;
 

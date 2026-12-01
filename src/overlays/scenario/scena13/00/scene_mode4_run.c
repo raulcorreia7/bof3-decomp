@@ -2,7 +2,6 @@
 
 static void Scene_PulseVoiceVolume(u16 phase);
 
-/* func_801F9570 */
 MATCH void Scene_Mode4Run(void) {
     u8* state;
 
@@ -123,7 +122,6 @@ MATCH void Scene_Mode4Run(void) {
     }
 }
 
-/* func_801F9A44 */
 MATCH void Scene_Mode5Run(void) {
     u8   index;
     u32  angle;
@@ -261,7 +259,6 @@ MATCH void Scene_Mode5Run(void) {
     }
 }
 
-/* func_801F9E70 */
 MATCH static void Scene_PulseVoiceVolume(u16 phase) {
     s16 volume;
     s32 wave;

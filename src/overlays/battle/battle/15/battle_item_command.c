@@ -1,24 +1,20 @@
 /* The item command: choosing the item and its target. */
 #include "battle_15.h"
 
-/* func_8009834C */
 MATCH void Battle_RunItemCommand(void) {
     g_BattleItemCommandStepHandlers[g_Battle.ui_step]();
 }
 
-/* func_80098388 */
 MATCH void Battle_RunItemCommandMode(void) {
     g_BattleItemCommandStepHandlers[g_Battle.ui_mode + 10]();
 }
 
-/* func_800983C4 */
 MATCH void Battle_AddMessageAndStep_800983C4(void) {
     u8* temp;
 
     BATTLE_ADD_MESSAGE_AND_STEP();
 }
 
-/* func_80098408 */
 MATCH void Battle_StartItemCommand(void) {
     BattleTurn* actor_turn;
     u8*         battle_selection_state;
@@ -40,7 +36,6 @@ MATCH void Battle_StartItemCommand(void) {
  * absolute address after the pointer is dead.
  */
 /* D_8014857A stays an address symbol at the cursor steps: a g_UIPanelTasks[16] view changes the code. */
-/* func_80098450 */
 MATCH void Battle_SelectItem(void) {
     MenuChoicePanel* panel;
     s32              trigger;
@@ -162,12 +157,10 @@ MATCH void Battle_SelectItem(void) {
     }
 }
 
-/* func_800989B4 */
 MATCH void Battle_ResetItemSelection(void) {
     Battle_ResetSelectionState();
 }
 
-/* func_800989FC */
 MATCH void Battle_RouteItemTarget(void) {
     u32 flags;
 
@@ -195,12 +188,10 @@ MATCH void Battle_RouteItemTarget(void) {
     g_Battle.ui_mode = 3u;
 }
 
-/* func_80098B08 */
 MATCH void Battle_RunItemTargetMode(void) {
     g_BattleItemTargetModeHandlers[g_Battle.ui_mode]();
 }
 
-/* func_80098B44 */
 MATCH void Battle_StartItemTarget(void) {
     u32 flags;
 
@@ -219,7 +210,6 @@ MATCH void Battle_StartItemTarget(void) {
     g_Battle.selection_latch = 1u;
 }
 
-/* func_80098C18 */
 MATCH void Battle_SelectItemEnemyTarget(void) {
     u16 held;
     s32 trigger;
@@ -261,7 +251,6 @@ MATCH void Battle_SelectItemEnemyTarget(void) {
 /* applies battle-selection cursor input: a held confirm/cancel pair jumps to a selection phase, a flagged
  * secondary-panel entry consumes the 0x5000 triggers, and the D-pad scrolls the active slot with the move cue.
  */
-/* func_80098DC4 */
 MATCH void Battle_SelectItemPartyTarget(void) {
     u16 held;
     s32 trigger;
@@ -302,7 +291,6 @@ MATCH void Battle_SelectItemPartyTarget(void) {
     }
 }
 
-/* func_80098FD4 */
 MATCH void Battle_ConfirmItem(void) {
     u8* cursor;
     u8* group;
@@ -332,7 +320,6 @@ MATCH void Battle_ConfirmItem(void) {
     g_Battle.ui_mode        = 0u;
 }
 
-/* func_80099114 */
 MATCH void Battle_CancelItem(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     Battle_ShowMessage((void*)BATTLE_ACTIVE_MESSAGE_SLOT_PTR);
@@ -344,12 +331,10 @@ MATCH void Battle_CancelItem(void) {
     g_Battle.ui_mode = 1u;
 }
 
-/* func_80099178 */
 MATCH void Battle_RunItemTargetSideMode(void) {
     g_BattleItemTargetSideModeHandlers[g_Battle.ui_mode]();
 }
 
-/* func_800991B4 */
 MATCH void Battle_SetItemTargetSide(void) {
     if (Item_GetFlags(g_UIPanelTasks[16].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) & ITEM_SHOW_NAME) {
         g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE;
@@ -361,7 +346,6 @@ MATCH void Battle_SetItemTargetSide(void) {
     g_Battle.selection_latch = 1;
 }
 
-/* func_80099248 */
 MATCH void Battle_ToggleItemTargetSide(void) {
     u16 held;
 
@@ -383,7 +367,6 @@ MATCH void Battle_ToggleItemTargetSide(void) {
     }
 }
 
-/* func_80099328 */
 MATCH void Battle_RunEquipChoiceMode(void) {
     g_BattleEquipChoiceModeHandlers[g_Battle.ui_mode]();
 }

@@ -107,43 +107,31 @@ ASSERT_SIZE(WorldMapRegion, 0x1C);
 typedef u8 (*ActorStepCallback)(void* entity, u8 param, s32 phase);
 typedef void (*AreaActionCallback)(s32 character_id, s32 index);
 
-/* D_801C7B74 */
 extern Step2                s_BattleScrollCellSteps[4];
 extern WorldMapRegion       g_WorldMapRegions[WORLD_MAP_REGION_COUNT];
-/* D_801C83BC */
 extern ActorStepCallback    g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
-/* D_801C83D8 */
 extern ActorModeCallback    g_ActorModeHandlers[ACTOR_MODE_COUNT];
 extern ScenarioHandlers*    g_ScenarioHandlers[20];
 extern AreaHooks            g_AreaHooks;
-/* D_801C890C */
 extern AreaActionCallback   g_AreaActions[11];
 extern u8*                  g_ItemCategoryIds[5];
 extern u8*                  g_ItemCategoryCounts[5];
 extern ShopStock            g_GameShopStock[SHOP_COUNT];
-/* D_801CCE84 */
 extern UvRect               g_UISpriteRects896[62];
-/* D_801CCF7C */
 extern UvRect               g_UISpriteRects832[53];
-/* D_801CD224 */
 extern WorldMapBattlefields g_WorldMapBattlefields;
 #define WORLD_MAP_DESTINATION_COUNT 10
 extern WorldMapDestination D_801CD24C[WORLD_MAP_DESTINATION_COUNT];
 extern SlotSource          D_801CD4AC[5];
 extern Step2               s_CameraScrollDeltas[CAMERA_DIR_COUNT];
 extern Step2               s_EncounterSpawnOffsets[ENCOUNTER_SPAWN_OFFSET_COUNT];
-/* D_801CD620 */
 extern Offset2             s_EncounterEnemyOffsets[36];
-/* D_801CD740 */
 extern Offset2             s_EncounterOriginNudges[6];
-/* D_801CD778 */
 extern Pos2                g_CameraEncounterOffsets[5];
 extern PartySlot           D_801CD944[3];
 
-/* func_801A17A0 */
 s32 Actor_StartMessage(ScriptState* entry_record);
 u16 func_801ACE9C(s32 index);
-/* func_801A79A4 */
 s8  Area_TestStepHooks(s32 handler_x, s32 handler_y);
 
 #endif

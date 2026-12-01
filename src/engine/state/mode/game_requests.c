@@ -1,7 +1,6 @@
 /* The leader switch, menu, camera look and scene camera requests, the input read and the rock probe. */
 #include "engine/game/00/game_00.h"
 
-/* func_801B5684 */
 MATCH bool Game_LeaderSwitchRequest(void) {
     if (g_Game.party_size >= 2U) {
         if (!((g_Game.flags | g_Game.walk_flags) & AREA_WALK_ACCEPT_LOCK) && (g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_SWITCH_LEADER])) {
@@ -17,7 +16,6 @@ MATCH bool Game_LeaderSwitchRequest(void) {
     return 0;
 }
 
-/* func_801B5758 */
 /* Opens the field menu on the menu button; true when requested. */
 MATCH bool Game_MenuRequestField(void) {
     if (g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_MENU]) {
@@ -46,7 +44,6 @@ MATCH static s32 func_801B57F8(void) {
     return 0;
 }
 
-/* func_801B5884 */
 /* Starts the camera look state on the view button; true when requested. */
 MATCH bool Game_CameraLookRequest(void) {
     if (!(g_Game.flags & 0x2000) && (g_Game.input & g_InputMasks[FIELD_INPUT_VIEW])) {
@@ -59,7 +56,6 @@ MATCH bool Game_CameraLookRequest(void) {
     return 0;
 }
 
-/* func_801B5910 */
 /* Starts the scene camera state unless the area load flags forbid it; true when requested. */
 MATCH bool Game_SceneCameraRequest(void) {
     if (!(g_Game.flags & 0x2000)) {
@@ -75,7 +71,6 @@ MATCH bool Game_SceneCameraRequest(void) {
     return 0;
 }
 
-/* func_801B59B4 */
 MATCH bool Game_GetInput(void) {
     s32 type;
 
@@ -111,7 +106,6 @@ MATCH bool Game_GetInput(void) {
     return 1;
 }
 
-/* func_801B5AE4 */
 MATCH s8 Game_FindRockAhead(s32 route_index, s32 route_flags) {
     s32 index;
     s32 route;

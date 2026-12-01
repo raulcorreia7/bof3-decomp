@@ -100,7 +100,6 @@ MATCH void UI_TextQueueGlyph(s16 x, s16 y, u16 clut, u8 shade) {
 /* The unsigned casts make retail emit srl (not sra); the `tpage` local keeps the 0x2F OR on the first operand. */
 
 /* Builds the texture-page draw-mode word for the current graphics mode: modes 1 and 2 take the shifted 0x300-bit form, every other mode the 0x100/0x200-bit form, then the 12-byte primitive is appended at slot 1. */
-/* func_8014FC00 */
 MATCH void UI_TextAddDrawMode(s32 mode) {
     s32 draw_mode;
     u32 tpage;

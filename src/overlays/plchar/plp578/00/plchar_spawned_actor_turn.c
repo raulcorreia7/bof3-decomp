@@ -3,20 +3,16 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptNinaAdult.h"
 
-/* func_801CF868 */
 MATCH void PlChar_RunSpawnedActorTurnMode(void) {
     SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeHandlers, 2, g_Self);
 }
 
-/* func_801CF8AC */
 #include "overlays/plchar/shared/PlChar_StartSpawnedActorTurn.h"
 
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
 
-/* func_801CFA30 */
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
-/* func_801CFA74 */
 #include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
 Callback g_PlCharMomoRouteModeHandlers[3] = {PlChar_StartTurnMomo, PlChar_RunStepScriptMomo, func_801B2D54};

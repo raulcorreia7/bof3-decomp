@@ -1,7 +1,6 @@
 /* The toss task of an actor: run, start, launch and fall, and the linked offset run. */
 #include "engine/game/00/game_00.h"
 
-/* func_8019ADA4 */
 /* Runs the toss mode of the current type 0x32 actor. */
 MATCH void Actor_TossRun(void) {
     g_ActorTossModeHandlers[SELF(Actor)->header.mode]();
@@ -14,7 +13,6 @@ typedef struct GameRouteRequest {
     u8 pad_05[0x0B];
 } GameRouteRequest;
 
-/* func_8019ADE8 */
 /* Puts the actor on the position of its source actor, faces it like the leader, starts its route move and launches it. */
 MATCH void Actor_TossStart(void) {
     Actor*           actor;
@@ -44,7 +42,6 @@ MATCH void Actor_TossStart(void) {
     Actor_TossLaunch();
 }
 
-/* func_8019AF1C */
 /* Loads the rise speed and gravity of its toss arc when on the ground, then moves by its speeds under gravity. */
 MATCH void Actor_TossLaunch(void) {
     Actor* work;
@@ -65,7 +62,6 @@ MATCH void Actor_TossLaunch(void) {
     Area_SetDrawMode();
 }
 
-/* func_8019B024 */
 /* Moves the actor up by its vertical speed under gravity until it is 0x80 above the ground or below it, with a sound. */
 MATCH void Actor_TossFall(void) {
     Actor* work;
@@ -87,18 +83,15 @@ MATCH void Actor_TossFall(void) {
     Area_SetDrawMode();
 }
 
-/* func_8019B0EC */
 /* Frees the current actor. */
 MATCH void Actor_ClearSelf(void) {
     Actor_Clear();
 }
 
-/* func_8019B10C */
 MATCH void Actor_AnimOnceRun(void) {
     g_ActorAnimOnceModeHandlers[SELF(Actor)->header.mode]();
 }
 
-/* func_8019B150 */
 MATCH void Actor_AnimOnceStart(void) {
     Actor* actor;
     s32    flag;
@@ -117,7 +110,6 @@ MATCH void Actor_AnimOnceStart(void) {
     SELF(Actor)->header.mode = flag;
 }
 
-/* func_8019B1E8 */
 MATCH void Actor_AnimOncePlay(void) {
     Actor* work;
     s32    count;
@@ -140,7 +132,6 @@ MATCH void Actor_AnimOncePlay(void) {
 /* Per-slot column views over the 0x98-byte work records: the trailing padding carries the record stride so each column keeps its own field base. */
 /* Column bases: +0x2E, +0x30 and +0x29 of every work record. */
 
-/* func_8019B284 */
 MATCH void Actor_LinkedOffsetRun(void) {
     Actor* work;
     u8     index;

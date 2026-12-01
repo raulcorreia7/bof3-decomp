@@ -2,7 +2,6 @@
 #include "magic074_03.h"
 #include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.h"
 
-/* func_801EF058 */
 MATCH void BMagic_VigorActorStart(void) {
     PartyMember* battler;
     u8           slot;
@@ -17,15 +16,9 @@ MATCH void BMagic_VigorActorStart(void) {
 
 #include "overlays/bmagic/shared/Effect_FadePaletteIn.h"
 
-/* func_801EF4D0 */
-
 #include "overlays/bmagic/shared/Effect_NextStepUnderTickLimit.h"
 
-/* func_801EF518 */
-
 #include "overlays/bmagic/shared/Effect_FadePoisonedBattlerPalette.h"
-
-/* func_801EF6A4 */
 
 #include "overlays/bmagic/shared/Effect_EndRecovery.h"
 
@@ -33,12 +26,10 @@ static void Effect_SparkleDrawDisc(void);
 static void Effect_SparkleDrawRays(u16 angle, u16 radius);
 static void Effect_SparkleDrawWedges(u16 angle, u16 radius);
 
-/* func_801EF710 */
 MATCH void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 1, D_801F20DC);
 }
 
-/* func_801EF754 */
 MATCH static void BMagic_VigorSparkleRun(void) {
     StepHandlers3 handlers;
     u8            radius;
@@ -57,7 +48,6 @@ MATCH static void BMagic_VigorSparkleRun(void) {
 
 #include "overlays/bmagic/shared/Effect_SparkleLaunch.h"
 
-/* func_801EFA50 */
 MATCH void BMagic_VigorSparkleSway(void) {
     s32 wave;
     u16 phase;
@@ -66,7 +56,6 @@ MATCH void BMagic_VigorSparkleSway(void) {
     BMAGIC_SWAY_ADVANCE_WORK(D_801F20DC)
 }
 
-/* func_801EFB00 */
 MATCH void BMagic_VigorSparkleSwayEnd(void) {
     u16 phase;
     u8  timer;

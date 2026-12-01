@@ -1,6 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* func_801ADDD4 */
 MATCH void Char_ApplyLevelUps(s32 char_id) {
     u8  new_level;
     u8  current_level;

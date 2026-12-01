@@ -3,6 +3,4 @@
 
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
-/* func_801F0E24 */
-
 #include "overlays/bmagic/shared/Actor_Clear.h"

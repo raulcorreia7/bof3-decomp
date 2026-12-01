@@ -19,18 +19,12 @@ typedef enum BMagicBoneDanceEffectMode {
 #define BMAGIC_BONE_DANCE_BONE_BOUNCES 3
 #define BMAGIC_BONE_DANCE_SHAKE_COUNT  3
 
-/* D_801EEC10 */
 extern StepHandlers4 g_BMagicBoneDanceTaskStepHandlers;
-/* D_801EEC20 */
 extern StepHandlers3 g_BMagicBoneDanceEffectModeHandlers;
-/* D_801EEC2C */
 extern StepHandlers3 g_BMagicBoneDanceBoneStepHandlers;
-/* D_801EEC38 */
 extern StepHandlers3 g_BMagicBoneDanceShakeStepHandlers;
-/* D_801EEC44 */
 extern StepHandlers3 g_BMagicBoneDanceGroundStepHandlers;
 
-/* D_801EFADC */
 extern u8 g_BMagicBoneDanceShakeFrames[];
 
 /* The shake phase handlers BMagic_BoneDanceShakeRun runs on byte 0x03. */

@@ -2,7 +2,6 @@
 #include "shop_00.h"
 
 /* Draws the ability stock panel. */
-/* func_801E112C */
 MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
     u8       row_offset;
     u8       count;
@@ -70,7 +69,6 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
 }
 
 /* Draws the skill-ability list panel of one character. */
-/* func_801E1710 */
 MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
     Ability* ability;
     u8*      list;
@@ -133,7 +131,6 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
     }
 }
 
-/* func_801E1B80 */
 MATCH void Menu_RunAbilityStockSort(s32 cursor_row) {
     g_AbilityStockCommands[cursor_row & BYTE_MASK]();
 }
@@ -142,7 +139,6 @@ MATCH static void Menu_SwapBytes_801E1BB8(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
-/* func_801E1BCC */
 MATCH void Menu_PackAbilityStock(void) {
     u8* abilities;
     u8  i;
@@ -161,7 +157,6 @@ MATCH void Menu_PackAbilityStock(void) {
 
 /* Indexed at each use so the symbol address rematerializes per access (no held base pointer). */
 
-/* func_801E1C88 */
 MATCH void Menu_SortAbilityStockByCostDescending(void) {
     u8* abilities;
     u8  i;
@@ -187,7 +182,6 @@ MATCH void Menu_SortAbilityStockByCostDescending(void) {
 
 /* Indexed at each use so the symbol address rematerializes per access (no held base pointer). */
 
-/* func_801E1D84 */
 MATCH void Menu_SortAbilityStockByCostAscending(void) {
     u8* abilities;
     u8  i;
@@ -207,7 +201,6 @@ MATCH void Menu_SortAbilityStockByCostAscending(void) {
     }
 }
 
-/* func_801E1E80 */
 MATCH void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y) {
     s16 x;
     s16 y;

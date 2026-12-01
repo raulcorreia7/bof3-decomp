@@ -29,17 +29,14 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
-/* func_801F2CC0 */
 MATCH static s32 Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA113_MASTER_FAREWELL);
 }
 
-/* func_801F2D04 */
 MATCH static void Area_AnswerMasterFarewell_801F2D04(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA113_MASTER_FAREWELL);
 }
 
-/* func_801F2D48 */
 MATCH static void Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = SCENE_EVENT_MASTER;

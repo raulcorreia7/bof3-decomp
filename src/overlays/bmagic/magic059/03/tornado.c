@@ -8,7 +8,6 @@ static void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius);
 static void BMagic_TornadoMoteDraw(void);
 static void func_801F0544(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_TornadoTask(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
@@ -20,7 +19,6 @@ MATCH static void BMagic_TornadoTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(D_801F0694, BMagic_DispatchEffectModeAt5);
 }
 
-/* func_801EED0C */
 MATCH void BMagic_TornadoStart(void) {
     u16* palette_src;
     u16* palette_dest;
@@ -114,8 +112,6 @@ MATCH static void func_801EF118(void) {
     }
 }
 
-/* func_801EF1E0 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH static void func_801EF224(void) {
@@ -148,7 +144,6 @@ MATCH void func_801EF4C4(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF504 */
 MATCH static void BMagic_TornadoFunnelGrow(void) {
     PartyMember* work;
 
@@ -162,14 +157,12 @@ MATCH static void BMagic_TornadoFunnelGrow(void) {
     }
 }
 
-/* func_801EF570 */
 MATCH static void BMagic_TornadoHold_801EF570(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(arg.count, 1, 160);
 }
 
-/* func_801EF5C0 */
 MATCH static void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
@@ -193,7 +186,6 @@ MATCH static void func_801EF638(void) {
 }
 
 /* Draws fifteen steps of two quads each. */
-/* func_801EF70C */
 MATCH static void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
     POLY_G4* prim;
     SVECTOR  inner;
@@ -288,12 +280,10 @@ MATCH static void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
     }
 }
 
-/* func_801EFE48 */
 MATCH static void BMagic_DispatchEffectModeAt5(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 5, 1, g_Self);
 }
 
-/* func_801EFE8C */
 MATCH static void BMagic_TornadoMoteTask(void) {
     s16* angle;
 
@@ -318,7 +308,6 @@ MATCH void func_801F0018(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* func_801F0070 */
 MATCH static void BMagic_TornadoMoteRise(void) {
     PartyMember* work;
 
@@ -332,7 +321,6 @@ MATCH static void BMagic_TornadoMoteRise(void) {
     }
 }
 
-/* func_801F00DC */
 MATCH static void BMagic_TornadoHold(void) {
     u8 timer;
 
@@ -354,7 +342,6 @@ MATCH static void func_801F012C(void) {
     }
 }
 
-/* func_801F01A4 */
 MATCH static void BMagic_TornadoMoteDraw(void) {
     POLY_FT4* prim;
 
@@ -376,11 +363,7 @@ MATCH static void BMagic_TornadoMoteDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }
 
-/* func_801F0490 */
-
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801F04F4 */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
 

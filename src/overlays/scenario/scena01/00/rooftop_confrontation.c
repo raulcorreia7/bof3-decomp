@@ -6,7 +6,6 @@
 #include "shared/Actor_SeedPartySlot.h"
 
 /* The Wyndia rooftop confrontation: the shop hand-off, the party-size choice and the escape route. */
-/* func_801FA24C */
 MATCH static void Scene_RooftopConfrontationRun(void) {
     switch (g_ScenarioState.step) {
         case 0:

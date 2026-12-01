@@ -1,7 +1,6 @@
 /* magic083: code that recurs in other battle magic overlays. */
 #include "magic083_03.h"
 
-/* func_801EF844 */
 MATCH void BMagic_ShieldDrawDisc(void) {
     POLY_G3* poly;
     s32      tpage;
@@ -38,7 +37,6 @@ MATCH void BMagic_ShieldDrawDisc(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801EFB24 */
 MATCH void BMagic_ShieldDrawRing(void) {
     POLY_G4* poly;
     s32      tpage;
@@ -81,12 +79,10 @@ MATCH void BMagic_ShieldDrawRing(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* func_801EFE54 */
 MATCH void BMagic_ShieldGemDispatch(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), 1, g_Self);
 }
 
-/* func_801EFE98 */
 MATCH static void BMagic_ShieldGemUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), 2, g_Self);
 }
@@ -96,7 +92,6 @@ MATCH static void BMagic_ShieldGemUpdate(void) {
 static void BMagic_SetXFixed(s32 radius);
 static void BMagic_ShieldDrawGem(void);
 
-/* func_801F0010 */
 MATCH static void BMagic_ShieldGemRise(void) {
     s32          timer;
     s32          vel;
@@ -124,7 +119,6 @@ MATCH static void BMagic_ShieldGemRise(void) {
     }
 }
 
-/* func_801F0104 */
 MATCH static void BMagic_ShieldGemFall(void) {
     s32          timer;
     s32          vel;
@@ -148,7 +142,6 @@ MATCH static void BMagic_ShieldGemFall(void) {
     }
 }
 
-/* func_801F01F8 */
 MATCH static void BMagic_ShieldGemSpinUp(void) {
     s32 spin_ticks;
     s32 radius;
@@ -192,7 +185,6 @@ MATCH static void BMagic_ShieldGemSpinUp(void) {
     }
 }
 
-/* func_801F038C */
 MATCH static void BMagic_ShieldGemOrbit(void) {
     s16* angle;
     u16  phase;
@@ -219,7 +211,6 @@ MATCH static void BMagic_ShieldGemOrbit(void) {
     }
 }
 
-/* func_801F050C */
 MATCH static void BMagic_ShieldDrawGem(void) {
     POLY_G3* prim;
     u8*      start;
@@ -328,5 +319,3 @@ MATCH static void BMagic_SetXFixed(s32 radius) {
         i++;
     } while (i < 8);
 }
-
-/* func_801F0DC0 */

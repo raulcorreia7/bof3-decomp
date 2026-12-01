@@ -101,7 +101,6 @@ block_29:
     return 0;
 }
 
-/* func_801C63B0 */
 MATCH bool Area_EncounterPlaceParty(void) {
     u8         mode;
     u8         count;
@@ -289,7 +288,6 @@ MATCH static s32 func_801C69C8(s32 record_index) {
     return result;
 }
 
-/* func_801C6A7C */
 MATCH s32 Area_EncounterPick(void) {
     s32 sum;
     u8* base;
@@ -315,7 +313,6 @@ loop:
     return (index & BYTE_MASK);
 }
 
-/* func_801C6AEC */
 MATCH s32 Area_EncounterRollEnemies(s32 candidate_id) {
     s32             slot;
     s32             index;
@@ -348,7 +345,6 @@ MATCH s32 Area_EncounterRollEnemies(s32 candidate_id) {
     return kept & BYTE_MASK;
 }
 
-/* func_801C6BB4 */
 MATCH bool Area_EncounterPlaceEnemies(void) {
     EncounterEnemy* entry;
     Enemy*          type;

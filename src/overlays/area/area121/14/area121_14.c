@@ -3,7 +3,6 @@
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.h"
 
-/* func_801F2C3C */
 MATCH static void Area_SteelBeachRunCamera(void) {
     SYS_DISPATCH_BYTE(D_801F64E8 + 0x2CC, SELF(Actor)->work[1]);
 }
@@ -14,7 +13,6 @@ MATCH void func_801F2C80(void) {
     g_ScriptState->cursor -= 2;
 }
 
-/* func_801F2CBC */
 MATCH static void Area_SteelBeachCameraApproach(void) {
     if (g_AreaCameraOffsetZ < 0x5DC) {
         g_AreaCameraOffsetZ += 0x40;
@@ -40,7 +38,6 @@ MATCH static void func_801F2D30(void) {
     g_ScenarioState.state_04 = 4;
 }
 
-/* func_801F2DC0 */
 MATCH static void Area_SteelBeachSpawnEffectBA(void) {
     s32           actor_slot;
     SpawnedActor* slot;

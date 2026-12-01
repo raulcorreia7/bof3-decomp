@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
 
-/* func_801EF5C4 */
 MATCH void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask) {
     POLY_G4* prim;
     long     p;
@@ -280,7 +279,6 @@ MATCH void Effect_DrawBolt(void) {
 
 #include "overlays/bmagic/shared/BMagic_DrawFlickerRing.h"
 
-/* func_801F083C */
 MATCH void BMagic_JoltBoltDrawFlash(void) {
     POLY_G3* prim;
     s32      i;

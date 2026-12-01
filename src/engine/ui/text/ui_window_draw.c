@@ -89,7 +89,6 @@ MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 }
 
-/* func_801AE984 */
 MATCH void UI_GlyphDraw(s32 sprite_x, s32 sprite_y, s32 texture_index, s32 dimmed) {
     SPRT_8* sprite;
 
@@ -108,7 +107,6 @@ MATCH void UI_GlyphDraw(s32 sprite_x, s32 sprite_y, s32 texture_index, s32 dimme
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT_8));
 }
 
-/* func_801AEA80 */
 /* Draws one 8x8 icon sprite at a screen position. */
 MATCH void UI_IconDraw(s32 sprite_x, s32 sprite_y, s32 icon_id, s32 dimmed) {
     SPRT_8* sprite;
@@ -139,7 +137,6 @@ MATCH void UI_IconDraw(s32 sprite_x, s32 sprite_y, s32 icon_id, s32 dimmed) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT_8));
 }
 
-/* func_801AEBA0 */
 /* Draws the border lines of a window frame in the window style color. */
 MATCH void UI_WindowDrawFrame(s16 frame_x, s16 frame_y, s16 frame_width, s16 frame_height, s32 mode_pair_flag) {
     s16 x;

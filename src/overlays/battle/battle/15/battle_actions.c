@@ -10,7 +10,6 @@ static bool func_800AB4BC(s32 type_index);
  *           the local or enemy work record, stores the signed magnitude and
  *           sets the action state from the target's flag byte.
  */
-/* func_800AAC88 */
 MATCH void Battle_QueueAction(s16 amount, u8 battler_index) {
     u8 action_slot;
     u8 target_flags;
@@ -62,7 +61,6 @@ MATCH void Battle_QueueAction(s16 amount, u8 battler_index) {
  * battler's status flags.
  */
 
-/* func_800AAEBC */
 MATCH void Battle_QueueActionEffect(s16 target_index, u8 battler_index) {
     u8 action_slot;
     u8 target_flags;
@@ -104,7 +102,6 @@ MATCH void Battle_QueueActionEffect(s16 target_index, u8 battler_index) {
 #ifdef NON_MATCHING
 /* Commits a party battler's queued command: retargets when the battler cannot act on it, then
  * fills g_Battle.action_type and g_Battle.target_selector for the action handler. */
-/* func_800AB0B8 */
 NON_MATCHING void Battle_CommitCommand(s32 battler) {
     BattleTurn* turn;
     u8          target;
@@ -269,7 +266,6 @@ MATCH static void func_800AB570(s32 battler_index) {
     g_Battle.action_type                      = BATTLE_ACTION_ATTACK;
 }
 
-/* func_800AB68C */
 MATCH static u8 Battle_PickRandomPartySlot(u8 excluded_slot) {
     u8  choices[8];
     u8  count;
@@ -297,7 +293,6 @@ MATCH static u8 Battle_PickRandomPartySlot(u8 excluded_slot) {
 
 /* Queues the current battler's battle SE id from the event flag row.
  */
-/* func_800AB834 */
 MATCH void Battle_PlayActionSound(void) {
     u8 row;
     u8 battler;
@@ -316,7 +311,6 @@ MATCH void Battle_PlayActionSound(void) {
 }
 
 /* Queues a battler action record from the local or enemy work entry and copies its target offsets and stage id. */
-/* func_800AB910 */
 MATCH void Battle_StartHitEffect(void) {
     PartyMember* work;
     PartyMember* current;

@@ -3,21 +3,17 @@
 
 static void Area_DrawMatrixLightPillar(s32* pos);
 
-/* func_801F2C30 */
 MATCH static void Area_DispatchMode(void) {
     SYS_DISPATCH_BYTE(D_801F407C, SELF(Actor)->header.mode);
 }
 
-/* func_801F2C74 */
 MATCH static void Area_DoNothing(void) {
 }
 
-/* func_801F2C7C */
 MATCH static void Area_DispatchMode_801F2C7C(void) {
     SYS_DISPATCH_BYTE(D_801F407C, SELF(Actor)->header.mode);
 }
 
-/* func_801F2CC0 */
 MATCH s32 Area_WyndiaBasementBeamStart(void) {
     s32 ground_z;
 
@@ -28,7 +24,6 @@ MATCH s32 Area_WyndiaBasementBeamStart(void) {
     SELF(Actor)->header.mode++;
 }
 
-/* func_801F2D18 */
 MATCH void Area_DrawActorLightPillar_801F2D18(void) {
     s32    pos[3];
     Actor* work = SELF(Actor);
@@ -41,10 +36,8 @@ MATCH void Area_DrawActorLightPillar_801F2D18(void) {
 
 #include "overlays/area/shared/Area_DrawMatrixLightPillar.h"
 
-/* func_801F3070 */
 #include "overlays/area/shared/Area_RunMode.h"
 
-/* func_801F30B4 */
 MATCH static void Area_WyndiaBasementBeamPlace(void) {
     Actor* work;
     s32    ground_z;
@@ -57,7 +50,6 @@ MATCH static void Area_WyndiaBasementBeamPlace(void) {
     work->header.mode++;
 }
 
-/* func_801F3108 */
 MATCH static void Area_WyndiaBasementBeamRise(void) {
     Actor*  actor = SELF(Actor);
     Vec3S32 pos;
@@ -73,7 +65,6 @@ MATCH static void Area_WyndiaBasementBeamRise(void) {
     }
 }
 
-/* func_801F31A0 */
 MATCH static void Area_WyndiaBasementBeamHold(void) {
     Vec3S32 pos;
     Actor*  work = SELF(Actor);
@@ -84,7 +75,6 @@ MATCH static void Area_WyndiaBasementBeamHold(void) {
     Area_WyndiaBasementBeamDraw(&pos, 0x8000000);
 }
 
-/* func_801F31E8 */
 MATCH void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height) {
     DVECTOR  last_inner;
     DVECTOR  last_outer;
@@ -136,7 +126,6 @@ MATCH void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height) {
     }
 }
 
-/* func_801F34FC */
 MATCH void Area_WyndiaBasementChangeArea(void) {
     s32 base;
     u8  state;
@@ -162,7 +151,6 @@ MATCH void Area_WyndiaBasementChangeArea(void) {
 
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 
-/* func_801F3608 */
 MATCH static void Area_WyndiaBasementSetEventFlag69(void) {
     SYS_SetFlag(g_SceneEventFlags, 69);
 }
@@ -174,7 +162,6 @@ MATCH static void Area_WyndiaBasementSetEventFlag69(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 #include "common.h"
 
-/* func_801F369C */
 MATCH static void Area_WyndiaBasementPillarSpawn(void) {
     SpawnedActor* actor;
     s32           slot;
@@ -191,7 +178,6 @@ MATCH static void Area_WyndiaBasementPillarSpawn(void) {
     }
 }
 
-/* func_801F3724 */
 MATCH static void Area_SpawnActorB7(void) {
     SpawnedActor* actor;
     s32           slot;
@@ -208,7 +194,6 @@ MATCH static void Area_SpawnActorB7(void) {
     }
 }
 
-/* func_801F37AC */
 MATCH void Area_WyndiaBasementChoiceDestination(void) {
     s8 choice;
 

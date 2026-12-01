@@ -5,7 +5,6 @@
 
 static u8 BMagic_UtmostAttackDrawStreaks(void);
 
-/* func_801EEC80 */
 MATCH static void BMagic_UtmostAttackStart(void) {
     PartyMember* saved_work;
 
@@ -20,7 +19,6 @@ MATCH static void BMagic_UtmostAttackStart(void) {
     saved_work->header.mode += 1;
 }
 
-/* func_801EED2C */
 MATCH static void BMagic_UtmostAttackWaitCaster(void) {
     PartyMember* saved;
 
@@ -35,7 +33,6 @@ MATCH static void BMagic_UtmostAttackWaitCaster(void) {
     g_Self = saved;
 }
 
-/* func_801EEDB0 */
 MATCH static void BMagic_UtmostAttackStream(void) {
     u8 timer;
 
@@ -59,7 +56,6 @@ MATCH static void func_801EEE34(void) {
     }
 }
 
-/* func_801EEE7C */
 MATCH static void BMagic_UtmostAttackDrawStreak(BMagicStreakSegment* segment) {
     POLY_G4* prim;
     /* FAKE: retail reserves 8 bytes below point[] that no statement uses; pure C 60 of 79 instructions. */
@@ -99,7 +95,6 @@ MATCH static BMagicStreakSegment* func_801EEFB8(void) {
     return NULL;
 }
 
-/* func_801EEFF4 */
 MATCH static void BMagic_UtmostAttackClearStreaks(void) {
     BMagicStreakSegment* record;
     u8                   index;
@@ -113,7 +108,6 @@ MATCH static void BMagic_UtmostAttackClearStreaks(void) {
     } while (index < 128);
 }
 
-/* func_801EF020 */
 MATCH static void BMagic_UtmostAttackInitStreak(BMagicStreakSegment* record) {
     s32 offset;
 
@@ -132,7 +126,6 @@ MATCH static void BMagic_UtmostAttackInitStreak(BMagicStreakSegment* record) {
     record->tail_color.b = 0;
 }
 
-/* func_801EF118 */
 MATCH static u8 BMagic_UtmostAttackDrawStreaks(void) {
     BMagicStreakSegment* record;
     u8                   i;

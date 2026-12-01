@@ -3,7 +3,6 @@
 
 static void func_801EEC5C(void);
 
-/* func_801EEC04 */
 MATCH static void BMagic_LightningTask(void) {
     BMagic_DispatchTaskPair(func_801EEC5C, func_801EEF38);
 }
@@ -20,11 +19,8 @@ MATCH static void func_801EEC5C(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-/* func_801EEF84 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEFC8 */
 MATCH void BMagic_LightningBoltRun(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
     func_800AF764();
@@ -49,7 +45,6 @@ MATCH void BMagic_LightningBoltRun(void) {
 #include "overlays/bmagic/shared/Effect_CountDownAndPickRandom.h"
 
 /* Counts up and, at sixteen, swaps the target battler's palette fade for a black one. */
-/* func_801EF1B4 */
 MATCH void BMagic_LightningBoltRise(void) {
     PartyMember* battler;
 
@@ -71,8 +66,6 @@ MATCH void BMagic_LightningBoltRise(void) {
         SELF(PartyMember)->header.step += 1;
     }
 }
-
-/* func_801EF334 */
 
 #include "overlays/bmagic/shared/Effect_ReleaseTarget.h"
 

@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
 
-/* func_801EEC98 */
 MATCH static void BMagic_AstralWarpStart(void) {
     PartyMember* work;
     u32          index;
@@ -40,7 +39,6 @@ MATCH static void BMagic_AstralWarpStart(void) {
 
 #include "overlays/bmagic/shared/Effect_ReleaseActiveBattlerOnTickerZero.h"
 
-/* func_801EEFD8 */
 MATCH static void BMagic_AstralWarpEnd(void) {
     u16* flags;
 
@@ -49,11 +47,8 @@ MATCH static void BMagic_AstralWarpEnd(void) {
     Effect_Reset();
 }
 
-/* func_801EF014 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EF058 */
 MATCH void BMagic_AstralWarpImageRun(void) {
     StepHandlers10 handlers;
 
@@ -64,7 +59,6 @@ MATCH void BMagic_AstralWarpImageRun(void) {
     }
 }
 
-/* func_801EF11C */
 MATCH void BMagic_AstralWarpImageStart(void) {
     s8 tint;
     u8 count;
@@ -94,7 +88,6 @@ MATCH void BMagic_AstralWarpImageStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF248 */
 MATCH void BMagic_AstralWarpImageApproach(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
@@ -106,7 +99,6 @@ MATCH void BMagic_AstralWarpImageApproach(void) {
     }
 }
 
-/* func_801EF300 */
 MATCH void BMagic_AstralWarpImageLeap(void) {
     u8 count;
 
@@ -141,7 +133,6 @@ MATCH void BMagic_AstralWarpImageLeap(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-/* func_801EF460 */
 MATCH void BMagic_AstralWarpImageReturn(void) {
     PartyMember* task;
     u8           timer;
@@ -174,7 +165,6 @@ MATCH void BMagic_AstralWarpImageReturn(void) {
     }
 }
 
-/* func_801EF5FC */
 MATCH void BMagic_AstralWarpImageStrike(void) {
     u8 counter;
 
@@ -190,7 +180,6 @@ MATCH void BMagic_AstralWarpImageStrike(void) {
     }
 }
 
-/* func_801EF694 */
 MATCH void BMagic_AstralWarpImageScript(void) {
     if (Script_AnimStepOnce() != 0u) {
         SELF(PartyMember)->arg.count   = 8;
@@ -220,7 +209,6 @@ MATCH void func_801EF6EC(void) {
     }
 }
 
-/* func_801EF7E0 */
 MATCH void BMagic_AstralWarpImageDim(void) {
     u8 timer;
 
@@ -238,7 +226,6 @@ MATCH void BMagic_AstralWarpImageDim(void) {
     }
 }
 
-/* func_801EF8B4 */
 MATCH void BMagic_AstralWarpImageBrighten(void) {
     u8 count;
 
@@ -253,7 +240,6 @@ MATCH void BMagic_AstralWarpImageBrighten(void) {
     }
 }
 
-/* func_801EF970 */
 MATCH void Effect_End(void) {
     Effect_Reset();
 }

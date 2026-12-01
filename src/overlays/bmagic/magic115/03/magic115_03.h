@@ -9,10 +9,8 @@
 
 extern StepHandlers4 D_801EEC04;
 
-/* D_801EF8C0 */
 extern Callback g_BMagicRemedyOrbitHandlers[];
 
-/* D_801EF8D0 */
 extern Callback g_BMagicRemedyMoteHandlers[];
 
 #endif

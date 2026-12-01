@@ -13,12 +13,10 @@ MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
 
 #include "overlays/area/shared/Area_DrawSlotRecords.h"
 
-/* func_801F5940 */
 MATCH void Area_DeisBurstDrawShards(void) {
     AREA_DRAW_SLOT_RECORDS(func_801F5580);
 }
 
-/* func_801F59F4 */
 MATCH static void Area_AnswerSetFlag9(void) {
     MESSAGE_REQUEST_CLEAR();
     SYS_SetFlag(D_8014554C, 9);
@@ -40,17 +38,14 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
-/* func_801F5AC8 */
 MATCH static void Area_AnswerDeisComeBackSometime(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA098_COME_BACK_SOMETIME);
 }
 
-/* func_801F5B0C */
 MATCH static void Area_AnswerComeBackSometime(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA098_COME_BACK_SOMETIME);
 }
 
-/* func_801F5B50 */
 MATCH static void Area_StartEvent2D(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -58,7 +53,6 @@ MATCH static void Area_StartEvent2D(void) {
     }
 }
 
-/* func_801F5BA0 */
 MATCH static void Area_DeisSpawnType37(void) {
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
     if (SELF(Actor)->param.actor_slot == GAME_NONE) {
@@ -77,7 +71,6 @@ MATCH static void Area_DeisSpawnType37(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
 }
 
-/* func_801F5DD0 */
 MATCH static void Area_DeisInitCells(void) {
     u8 i;
 
@@ -86,7 +79,6 @@ MATCH static void Area_DeisInitCells(void) {
     }
 }
 
-/* func_801F5E1C */
 MATCH void Area_ChangeAreaEvent(void) {
     s8* flag;
 

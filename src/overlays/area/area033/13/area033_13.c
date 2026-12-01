@@ -14,7 +14,6 @@ MATCH static void func_801F2C38(void) {
     Area_CellSetCode(59, 32, 0);
 }
 
-/* func_801F2CD0 */
 MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(17, 21, 0);
     Area_CellSetCode(17, 22, 0);

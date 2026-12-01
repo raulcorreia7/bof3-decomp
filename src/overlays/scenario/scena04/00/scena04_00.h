@@ -121,25 +121,19 @@ extern s16 D_801492DA;
 
 extern s16 D_801492DC;
 
-/* D_801FA180 */
 extern s32      D_801FA1A4[];
 extern s32      D_801FA1C4[];
-/* func_801F75BC */
 void            Scene_BoxDrawLines(u8 weight, u8 shade);
 extern Callback D_801FA1E4[];
 
 extern s8       D_801FA21C[];
 extern s8       D_801FA220[];
-/* D_801FA224 */
-/* D_801FA228 */
 extern u8       g_ScenePositions;
-/* D_801FA230 */
 extern Callback g_ScenePositionDispatch[];
 
 /* The eight 16-byte path points the scene's quad draws from; Scene_BoxFillVertices stamps the box's eight corners into D_801FA240 and Scene_BoxDrawQuad draws them. */
 extern ScenePathPoint D_801FA240[];
 
-/* func_801F7CF0 */
 void Scene_ParticleDraw(SceneParticle* particle);
 
 void Scene_ModeRun(void);

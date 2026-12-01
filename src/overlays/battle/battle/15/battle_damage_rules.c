@@ -11,7 +11,6 @@ static u8   func_800A36BC(s32 battler_index, s32 compare_value);
  * damage roll percent, and halving/voiding status flags of the target
  * battler before returning the final s16 damage.
  */
-/* func_800A2880 */
 MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u8 element_flag) {
     u32 rate_scale;
     u32 rate_variance;
@@ -67,7 +66,6 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
     return damage;
 }
 
-/* func_800A2AE0 */
 MATCH static s16 Battle_GetFireResistance(u8 battler_index, u16 element_mask) {
     s32 result = 0;
     u8  element_index;
@@ -132,7 +130,6 @@ MATCH static s16 Battle_GetFireResistance(u8 battler_index, u16 element_mask) {
 /* Battler element rows: the resistance byte at +0x00 (Battle_CalcHeal) is
  * followed by the element-slot bytes the 0x1C0 element mask selects. */
 
-/* func_800A2D70 */
 MATCH static s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask) {
     s32 value = 0;
 
@@ -219,7 +216,6 @@ MATCH static s16 Battle_GetRuleResistance(u8 battler_index, u16 rule_mask) {
 
 /* Selection-type flag table: the power byte at +0 of each 0x14-byte record. */
 
-/* func_800A30E8 */
 MATCH s32 Battle_CalcHeal(u8 unused, u8 battler_index) {
     u8  power;
     u8  resistance;
@@ -245,7 +241,6 @@ MATCH s32 Battle_CalcHeal(u8 unused, u8 battler_index) {
 /* Applies the status bits named by status_mask to one battler (players below 3,
  * enemies from 3): each bit is set in g_Battle.pending_status unless the battler already has
  * it or a blocking status, then the merged word is stored back and published. */
-/* func_800A31E0 */
 MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
     u16  status;
     u8   slot;
@@ -361,7 +356,6 @@ MATCH static u8 func_800A36BC(s32 battler_index, s32 compare_value) {
 
 /* Applies the battler's status masks, updates shared defense values when the
  * magic-defense bit changes, and restores the active work pointer. */
-/* func_800A36F0 */
 MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
     u16 status;
     u32 saved_work;
@@ -441,7 +435,6 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
 /* Local weak bindings (same mechanism as symbols.c) so the diff link step
  * resolves the semantic names; they do not affect compilation. */
 
-/* func_800A39B4 */
 MATCH void Battle_AddStatClamped(s16 delta, u8 battler_index) {
     s8* record;
     s8  stat;
@@ -467,14 +460,12 @@ MATCH void Battle_AddStatClamped(s16 delta, u8 battler_index) {
 
 s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
 
-/* func_800A3A10 */
 MATCH u8 Battle_PickAbility(u8 battler_index, u8 selection_type) {
     return Battle_RollHitForSelection(selection_type, Battle_GetElementResistance);
 }
 
 s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
 
-/* func_800A3B6C */
 MATCH u8 Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_mask) {
     s32 rate;
     s32 threshold;
@@ -507,7 +498,6 @@ MATCH u8 Battle_RollKyrieHit(u8 battler_index, u8 selection_type) {
 
 s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
 
-/* func_800A3DF8 */
 MATCH u8 Battle_RollStatusHit(u8 battler_index, u8 selection_type) {
     s32 rate;
     s32 threshold;
@@ -539,7 +529,6 @@ MATCH u8 Battle_RollStatusHit(u8 battler_index, u8 selection_type) {
  * damage-status row present and clears its pending-select bit: player rows
  * below index 3, enemy rows above.
  */
-/* func_800A3F28 */
 MATCH void Battle_MarkDamageApplied(void) {
     u32           battler_index;
     volatile u16* battle_flags;
@@ -558,7 +547,6 @@ MATCH void Battle_MarkDamageApplied(void) {
     }
 }
 
-/* func_800A403C */
 MATCH u8 Battle_ApplyStatChange(u8 battler_index) {
     u16 index;
     u8  saved;
@@ -600,7 +588,6 @@ MATCH static s32 Battle_AddStatDirect(s32 selection_type, s32 battler_index) {
     return 0;
 }
 
-/* func_800A41D8 */
 MATCH u8 Battle_InflictStatus(s32 status_mask) {
     Battle_MarkDamageApplied();
     if (Battle_PickAbility(g_Battle.active_battler, g_Battle.target) == 0) {
@@ -610,7 +597,6 @@ MATCH u8 Battle_InflictStatus(s32 status_mask) {
     return 1;
 }
 
-/* func_800A4238 */
 MATCH u8 Battle_TryAddStatus(s32 status_mask) {
     if (Battle_PickAbility(g_Battle.active_battler, g_Battle.target) == 0) {
         Battle_AddStatus(g_Battle.target, status_mask);
@@ -619,7 +605,6 @@ MATCH u8 Battle_TryAddStatus(s32 status_mask) {
     return true;
 }
 
-/* func_800A4294 */
 MATCH s16 Battle_RollHPDamage(s32 divisor) {
     u32 mode;
     u16 base;
@@ -658,7 +643,6 @@ MATCH s16 Battle_RollHPDamage(s32 divisor) {
 /* resets the stats of the first three battlers from the template at 0x801EBEF0: hit points
  * scaled down by fatigue, the other stats raised by the template, resistances copied.
  */
-/* func_800A4458 */
 MATCH void Battle_ResetPartyStats(void) {
     BattleStatDisplayTemplate* tpl;
     PartyMember*               work;

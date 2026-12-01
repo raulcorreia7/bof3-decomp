@@ -3,7 +3,6 @@
 
 static u8 Battle_CalcEscapeChance(s32 diff);
 
-/* func_8009B274 */
 MATCH void Battle_RunEscapeCommand(void) {
     g_BattleEscapeCommandStepHandlers[g_Battle.ui_step]();
 }
@@ -14,7 +13,6 @@ MATCH void Battle_RunEscapeCommand(void) {
  * symbol and 98.06% with the alias.
  */
 
-/* func_8009B2B0 */
 MATCH void Battle_TryEscape(void) {
     u8* counter_byte;
     s32 slot;
@@ -71,7 +69,6 @@ MATCH void func_8009B44C(void) {
  * phase words, records the damage-delta shift, streams the three enemy slots and clears every active row's action
  * bytes. */
 /* FAKE: retail takes the s32 view of the return value. */
-/* func_8009B488 */
 MATCH void Battle_StartEscapeScroll(void) {
     s32          speed_offset;
     u8           value;
@@ -125,7 +122,6 @@ MATCH void Battle_StartEscapeScroll(void) {
     *phase += 1;
 }
 
-/* func_8009B700 */
 MATCH void Battle_ScrollEscapeOut(void) {
     volatile u16* scroll_a;
     volatile u16* scroll_b;
@@ -146,7 +142,6 @@ MATCH void Battle_ScrollEscapeOut(void) {
     }
 }
 
-/* func_8009B794 */
 MATCH void Battle_ScrollEscapeBack(void) {
     volatile u16* scroll_a;
     volatile u16* scroll_b;
@@ -171,7 +166,6 @@ MATCH void Battle_ScrollEscapeBack(void) {
  * battle scene has not been entered yet.
  */
 /* FAKE: retail reads g_Battle.flags as volatile. */
-/* func_8009B828 */
 MATCH void Battle_FailEscape(void) {
     u8 i;
     u8 flags;
@@ -204,7 +198,6 @@ MATCH void func_8009B964(void) {
     g_BattleEscapeScrollModeHandlers[g_Battle.ui_mode]();
 }
 
-/* func_8009B9A0 */
 MATCH static void Battle_SucceedEscape(void) {
     s32          count;
     u8           index;
@@ -226,7 +219,6 @@ MATCH static void Battle_SucceedEscape(void) {
     }
 }
 
-/* func_8009BA7C */
 MATCH static void Battle_EndEscape(void) {
     if (g_Battle.outcome.event_flags == 0) {
         g_Battle.phase.mode     = BATTLE_MODE_RESULT;
@@ -242,7 +234,6 @@ MATCH static void Battle_EndEscape(void) {
  * the 16-wide bucket of diff + 0x20, +8 when the flag byte is 2, +8 when a live
  * slot has bit 0x2000 set, capped at 0x40.
  */
-/* func_8009BACC */
 MATCH static u8 Battle_CalcEscapeChance(s32 diff) {
     u8 result;
     u8 slot;

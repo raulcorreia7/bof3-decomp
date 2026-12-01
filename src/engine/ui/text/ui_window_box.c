@@ -2,7 +2,6 @@
 #include "engine/slus/slus.h"
 #include "game/character.h"
 
-/* func_80159B9C */
 MATCH void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h) {
     s16       right;
     s16       bottom;
@@ -69,7 +68,6 @@ MATCH void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h) {
     UI_WindowDrawLine(x, bottom + 2, right, bottom + 2, 140);
 }
 
-/* func_80159FA0 */
 MATCH void UI_WindowDrawBoxOutline(s32 x, s32 y, u8 width, u8 height) {
     LINE_F4* line;
     s32      x0;

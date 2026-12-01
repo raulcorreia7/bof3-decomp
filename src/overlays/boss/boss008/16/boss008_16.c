@@ -19,15 +19,12 @@ static void Boss_ChooseBattleEndingSet4(void);
 static void Boss_EndBattleSet4(void);
 static u8   Boss_RunBattleEventSet4(u32 mode);
 
-/* func_800C1804 */
 #include "overlays/boss/shared/Boss_RunMode.h"
 
-/* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
     Boss_StartEnemyScript(D_800C264C, Boss_EnemyScriptMode, D_800C2658);
 }
 
-/* func_800C18A0 */
 #include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void func_800C18E4(void) {
@@ -121,94 +118,71 @@ MATCH void func_800C1B48(void) {
 }
 
 /* Boss_StepScriptAnimation */
-/* func_800C1C68 */
 MATCH void Boss_StepScriptAnimation(void) {
     Script_AnimStepLoop();
 }
 
-/* func_800C1C88 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
-/* func_800C1CC0 */
 MATCH void Boss_DoNothing(void) {
 }
 
-/* func_800C1CC8 */
 MATCH void Boss_DoNothing_800C1CC8(void) {
 }
 
-/* func_800C1CD0 */
 MATCH void Boss_DoNothing_800C1CD0(void) {
 }
 
-/* func_800C1CD8 */
 #include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
-/* func_800C1D1C */
 MATCH static void Boss_InitEnemyScriptEnemy2(void) {
     Boss_StartEnemyScript(D_800C264C, Boss_EnemyScriptModeEnemy2, D_800C2658);
 }
 
-/* func_800C1D74 */
 #include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
-/* func_800C1DAC */
 MATCH void Boss_DoNothing_800C1DAC(void) {
 }
 
-/* func_800C1DB4 */
 MATCH void Boss_DoNothing_800C1DB4(void) {
 }
 
-/* func_800C1DBC */
 MATCH void Boss_DoNothing_800C1DBC(void) {
 }
 
-/* func_800C1DC4 */
 #include "overlays/boss/shared/Boss_RunModeEnemy3.h"
 
-/* func_800C1E08 */
 MATCH static void Boss_InitEnemyScriptEnemy3(void) {
     Boss_StartEnemyScript(D_800C264C, Boss_EnemyScriptModeEnemy3, D_800C2658);
 }
 
-/* func_800C1E60 */
 #include "overlays/boss/shared/Boss_EnemyScriptModeEnemy3.h"
 
-/* func_800C1E98 */
 MATCH void Boss_DoNothing_800C1E98(void) {
 }
 
-/* func_800C1EA0 */
 MATCH void Boss_DoNothing_800C1EA0(void) {
 }
 
-/* func_800C1EA8 */
 MATCH void Boss_DoNothing_800C1EA8(void) {
 }
 
-/* func_800C1EB0 */
 #include "overlays/boss/shared/Boss_RunModeEnemy4.h"
 
-/* func_800C1EF4 */
 MATCH static void Boss_InitEnemyScriptEnemy4(void) {
     Boss_StartEnemyScript(D_800C264C, Boss_EnemyScriptModeEnemy4, D_800C2658);
 }
 
-/* func_800C1F4C */
 MATCH static void Boss_EnemyScriptModeEnemy4(s32 mode) {
     g_BossEnemyScriptEnemy4ModeHandlers[(u8)mode]();
 }
 
-/* func_800C1F84 */
 MATCH void Boss_DoNothing_800C1F84(void) {
 }
 
-/* func_800C1F8C */
 MATCH void Boss_DoNothing_800C1F8C(void) {
 }
 
-/* func_800C1F94 */
 MATCH void Boss_DoNothing_800C1F94(void) {
 }
 
@@ -274,7 +248,6 @@ MATCH static void Boss_EndBattleSet3(void) {
     BOSS008_END_BATTLE_END();
 }
 
-/* func_800C2280 */
 MATCH static void Boss_InstallBattleHooksSet4(void) {
     g_Battle.choose_ending_hook = Boss_ChooseBattleEndingSet4;
     g_Battle.end_hook           = Boss_EndBattleSet4;

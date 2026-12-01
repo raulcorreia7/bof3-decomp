@@ -1,12 +1,10 @@
 /* area171: one source file; the bytes show no boundary inside this image. */
 #include "area171_13.h"
 
-/* func_801F2C5C */
 MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3F5C, SELF(Actor)->header.step);
 }
 
-/* func_801F2CA0 */
 MATCH static void Area_StartEntryCell(void) {
     Actor* work;
     Actor* cell;
@@ -101,7 +99,6 @@ MATCH static void Area_PlantDoorClose(void) {
 }
 
 /* Draws the entry cell's two quads along the floor. */
-/* func_801F3070 */
 MATCH void Area_DrawEntryCellQuads(s32 sample_ground) {
     POLY_FT4* prim;
     long      depth;
@@ -170,7 +167,6 @@ MATCH void Area_DrawEntryCellQuads(s32 sample_ground) {
 
 #include "overlays/area/shared/Area_PlantPulseDraw.h"
 
-/* func_801F34F8 */
 MATCH static void Area_AnswerStartInn(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -220,7 +216,6 @@ MATCH static void func_801F3650(void) {
     Area_CellSetCode(3, 0x22, 0x89);
 }
 
-/* func_801F3764 */
 MATCH static void Area_ClearCellEventFlag(void) {
     if (g_GameCellType != 3) {
         SYS_ClearFlag(g_SceneEventFlags, 116);
@@ -389,7 +384,6 @@ MATCH u8 func_801F3CF0(s32 x, s32 y) {
     return 0;
 }
 
-/* func_801F3EBC */
 MATCH static s32 Area_TestCellEventTrigger(void) {
     if (g_GameCellType == 3) {
         if (!SYS_TestFlag(g_SceneEventFlags, 116)) {

@@ -18,9 +18,7 @@ extern u8                  D_801F4250[][2];
 /* The four corner offsets (x, y, z) of each quad shape, in 128-unit steps. */
 extern s8                  D_801F4258[][4][3];
 extern AreaQuadPart        D_801F4294[];
-/* D_801F48FC */
 extern PartyMemberMessages g_PartyMemberMessages[1];
-/* D_801F493C */
 extern Callback            g_AreaModeHandlers[];
 
 void func_801F3274(void);
@@ -73,7 +71,6 @@ extern CellZone D_801F492C[4];
 /* The height-table byte offset as the scalar retail reads: one lui per access.
  * Same cell as AreaMapBundle.height_offset. */
 extern u16 g_AreaMapHeightOffset;
-/* func_801F3CF0 */
 bool       Area_IsMemberNearBoxes(void);
 
 void func_801F2DA0(void);

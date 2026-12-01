@@ -242,7 +242,6 @@ MATCH void Area_SetDrawMode(void) {
 
 /* Advances the scratchpad work record's sort key from its grid position, retires the record when the key leaves the ordering table, and otherwise writes the packed key, projects its 16.16 position through the GTE and publishes the resulting screen pair. */
 /* FAKE: the key readers load unk_32 unsigned; the s16 member takes a (u16) cast at the two reads. */
-/* func_8014D290 */
 #ifdef NON_MATCHING
 NON_MATCHING void Area_AddGridActor(void) {
     SVECTOR vec;

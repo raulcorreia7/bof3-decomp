@@ -94,7 +94,6 @@ MATCH void Menu_BateEquipChooseItem(void) {
     }
 }
 
-/* func_801D153C */
 MATCH void Menu_RunBateStep2Sub2(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2Sub2StepHandlers, D_80148652);
 }
@@ -292,7 +291,6 @@ MATCH void func_801D1C90(void) {
 }
 
 /* Applies the equipment menu's trial set to the record it edits. */
-/* func_801D1E8C */
 MATCH static void Menu_ApplyEquipment(void) {
     u8* slots[EQUIP_SLOT_COUNT];
     u8  item;
@@ -339,17 +337,14 @@ MATCH static void Menu_BateSetEquipability(void) {
     D_801D8ED4.equipped_items[g_UIPanelTasks[1].v.selection.cursor] = slot;
 }
 
-/* func_801D2070 */
 MATCH void Menu_RunBateStep3(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep3StepHandlers, D_80148651);
 }
 
-/* func_801D20AC */
 MATCH void Menu_RunBateStep3Sub0(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep3Sub0StepHandlers, D_80148652);
 }
 
-/* func_801D20E8 */
 MATCH static void Menu_StartFadeIn_801D20E8(void) {
     u8* count;
 
@@ -582,7 +577,6 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
 
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.h"
 
-/* func_801D31B0 */
 MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(D_801D8B48, D_801D8B4C, D_801D8984)}
 #include "overlays/menu/shared/Menu_DrawCursorFrame.h"
 
@@ -600,7 +594,6 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_
 
 #include "overlays/menu/shared/Menu_DrawIcon.h"
 
-/* func_801D4678 */
 MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
     UI_DrawPanelIcon(x, y, u, v, clut, color);
 }
@@ -640,12 +633,10 @@ const u8   D_801D0D64[4]                = {0, 0, 0, 0};
 
 #include "overlays/menu/shared/Menu_DrawInventoryWindow.h"
 
-/* func_801D73B4 */
 #include "overlays/menu/shared/Menu_DrawAbilityList.h"
 
 #include "overlays/menu/shared/Menu_DrawPanelFrame.h"
 
-/* func_801D7AD0 */
 #include "overlays/menu/shared/Menu_DrawEquipChoiceWindow.h"
 
 #include "overlays/menu/shared/SAVE_DrawSlotRow.h"

@@ -1,7 +1,6 @@
 /* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area033_13.h"
 
-/* func_801F3FF8 */
 MATCH void Area_WorldMapDrawHUD(s16 x, s16 y) {
     if ((g_AreaDrawFlags & (AREA_DRAW_SORTED_RECORDS | 0x2 | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES)) == 0) {
         return;
@@ -11,7 +10,6 @@ MATCH void Area_WorldMapDrawHUD(s16 x, s16 y) {
     UI_TextDraw(x + 4, y + 4, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(D_80010008 + 0x80010000u));
 }
 
-/* func_801F40AC */
 MATCH static void Area_RunMode_801F40AC(void) {
     SYS_DISPATCH_BYTE(D_801F5010, SELF(Actor)->header.mode);
 }
@@ -22,7 +20,6 @@ MATCH static void Area_RunMode_801F40AC(void) {
 
 #include "overlays/area/shared/Actor_Fly.h"
 
-/* func_801F4500 */
 #include "overlays/area/shared/Area_RunMode2.h"
 
 MATCH static void func_801F4544(void) {

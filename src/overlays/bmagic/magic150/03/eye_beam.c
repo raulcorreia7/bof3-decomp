@@ -7,7 +7,6 @@ static void BMagic_EyeBeamSparksSpawn(void);
 static u8   BMagic_EyeBeamSparksDraw(void);
 static void BMagic_EyeBeamDraw(void);
 
-/* func_801EECA4 */
 MATCH static void BMagic_EyeBeamStart(void) {
     setVector(&D_801EFA9C.origin, D_801EC2E0->target.party->pos.x.fixed + 0x14000, D_801EC2E0->target.party->pos.y.fixed, D_801EC2E0->target.party->pos.z.fixed + (0x2C0 << 16));
     D_801EFA9C.radius = 0;
@@ -19,7 +18,6 @@ MATCH static void BMagic_EyeBeamStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-/* func_801EED60 */
 MATCH static void BMagic_EyeBeamCharge(void) {
     u8 timer;
 
@@ -32,7 +30,6 @@ MATCH static void BMagic_EyeBeamCharge(void) {
     }
 }
 
-/* func_801EEDCC */
 MATCH static void BMagic_EyeBeamWaitSparks(void) {
     if (BMagic_EyeBeamSparksDraw() == 0) {
         SELF(PartyMember)->arg.count   = 4;
@@ -40,7 +37,6 @@ MATCH static void BMagic_EyeBeamWaitSparks(void) {
     }
 }
 
-/* func_801EEE24 */
 MATCH static void BMagic_EyeBeamWiden(void) {
     s16* radius;
     u8   timer;
@@ -58,7 +54,6 @@ MATCH static void BMagic_EyeBeamWiden(void) {
     }
 }
 
-/* func_801EEEC4 */
 MATCH static void BMagic_EyeBeamFire(void) {
     u8 count;
 
@@ -75,7 +70,6 @@ MATCH static void BMagic_EyeBeamFire(void) {
     }
 }
 
-/* func_801EEF80 */
 MATCH void BMagic_EyeBeamShrink(void) {
     s16* radius;
     u8   timer;
@@ -93,7 +87,6 @@ MATCH void BMagic_EyeBeamShrink(void) {
 
 #include "shared/Effect_StartPlaying.h"
 
-/* func_801EF040 */
 MATCH static void BMagic_EyeBeamDrawRing(void) {
     POLY_F4* prim;
     DVECTOR  screen;
@@ -134,7 +127,6 @@ MATCH static void BMagic_EyeBeamDrawRing(void) {
     }
 }
 
-/* func_801EF254 */
 MATCH static void BMagic_EyeBeamDraw(void) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100) & HALF_MASK);
     func_801AFE18();
@@ -143,7 +135,6 @@ MATCH static void BMagic_EyeBeamDraw(void) {
 }
 
 /* Projects the point and the points half a unit to its left and right to the screen. */
-/* func_801EF2C0 */
 MATCH static void BMagic_ProjectSpan(ProjectedSpan* span) {
     Camera_ProjectPoint(&span->pos.vx, &span->screen[1]);
     span->pos.vx -= COORD_HALF;
@@ -153,7 +144,6 @@ MATCH static void BMagic_ProjectSpan(ProjectedSpan* span) {
 }
 
 /* Draws the beam segment between two projected spans. */
-/* func_801EF324 */
 MATCH static void BMagic_EyeBeamDrawSpiralSegment(Magic150SpanPair* pair) {
     POLY_G4* quad;
     LINE_F2* line;
@@ -184,7 +174,6 @@ MATCH static void BMagic_EyeBeamDrawSpiralSegment(Magic150SpanPair* pair) {
 }
 
 /* Draws the beam along its path. */
-/* func_801EF4E0 */
 MATCH void BMagic_EyeBeamDrawPath(void) {
     s32 x;
     s32 step;
@@ -211,7 +200,6 @@ MATCH void BMagic_EyeBeamDrawPath(void) {
     } while (i < 0x80);
 }
 
-/* func_801EF6B0 */
 MATCH static void BMagic_EyeBeamSparksClear(void) {
     u8 i;
 
@@ -224,7 +212,6 @@ MATCH static void BMagic_EyeBeamSparksClear(void) {
     } while (i < 8);
 }
 
-/* func_801EF6F8 */
 MATCH static void BMagic_EyeBeamSparksSpawn(void) {
     u8 i;
     D_801EFAF4 = D_801EFA9C.sparks;
@@ -242,7 +229,6 @@ MATCH static void BMagic_EyeBeamSparksSpawn(void) {
     } while (i < 8);
 }
 
-/* func_801EF790 */
 MATCH static void BMagic_EyeBeamSparkDrawDisc(s32 x, s32 y, s16 radius, u8 color, u8 alpha) {
     POLY_G3* prim;
     u16      angle;
@@ -261,7 +247,6 @@ MATCH static void BMagic_EyeBeamSparkDrawDisc(s32 x, s32 y, s16 radius, u8 color
     }
 }
 
-/* func_801EF8EC */
 MATCH static u8 BMagic_EyeBeamSparksDraw(void) {
     s32     origin[3];
     DVECTOR screen;

@@ -21,22 +21,18 @@ MATCH u8 Battle_RestoreItem(u32 counter_index, u32 packed_value) {
     return 0u;
 }
 
-/* func_801DDED8 */
 MATCH void Battle_EndVictory(void) {
     Battle_SetEnding(1);
 }
 
-/* func_801DDF00 */
 MATCH void Battle_EndDefeat(void) {
     Battle_SetEnding(2);
 }
 
-/* func_801DDF28 */
 MATCH void Battle_EndToArea(void) {
     Battle_SetEnding(3);
 }
 
-/* func_801DDF50 */
 MATCH u8 Battle_PlayVoiceLine(u16 entry_id, u32 table_index) {
     u32* table;
     u32* entry;

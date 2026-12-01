@@ -35,7 +35,6 @@ ASSERT_OFFSET(AreaRippleQuad, height, 0x06);
 ASSERT_OFFSET(AreaRippleQuad, angle, 0x08);
 ASSERT_SIZE(AreaRippleQuad, 0x0A);
 
-/* func_801F3A9C */
 s16* Area_FindFreeEffectRow(void);
 
 #endif

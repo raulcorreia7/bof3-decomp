@@ -23,17 +23,11 @@ extern SpriteRunPart g_MenuCharacterFrameSprites[47];
 extern u8            D_801D9B3C[];
 extern u8            D_801D9B44[];
 extern char          g_MenuZennyFormat[];
-/* D_801D0C2C */
 extern char          g_MenuClockFormat[];
-/* D_801D0D64 */
 extern char          g_SaveSlotLevelFormat[];
-/* D_801D0D68 */
 extern char          g_SaveSlotTimeFormat[];
-/* D_801D0D74 */
 extern u8            g_SaveSlotTimeColon[];
-/* D_801D0D78 */
 extern char          g_SaveCardPortLabelFirst[];
-/* D_801D0D7C */
 extern char          g_SaveCardPortLabelSecond[];
 /* Entries of the handler tables. */
 #define SHISU_STEP_COUNT        5
@@ -50,26 +44,16 @@ extern char          g_SaveCardPortLabelSecond[];
 #define SHISU_HEIGHT_BIAS       (512 << 16)
 
 /* The overlay's step and sub-step handler pools; the tables are views into one callback run, selected by the shared menu step byte. */
-/* D_801D96DC */
 extern Callback      g_ShisuStepHandlers[SHISU_STEP_COUNT];
-/* D_801D96F0 */
 extern Callback      g_ShisuStep1StepHandlers[SHISU_STEP1_COUNT];
-/* D_801D96F8 */
 extern Callback      g_ShisuStep3StepHandlers[SHISU_STEP3_COUNT];
-/* D_801D9700 */
 extern Callback      g_ShisuStep2StepHandlers[SHISU_STEP2_COUNT];
-/* D_801D970C */
 extern Callback      g_ShisuStep2Sub2StepHandlers[SHISU_STEP2_SUB2_COUNT];
-/* D_801D9720 */
 extern Callback      g_ShisuBaseModeHandlers[];
-/* D_801D9734 */
 extern Callback      g_ShisuToppingModeHandlers[];
 extern Callback      g_ShisuTaskStepHandlers[SHISU_TASK_COUNT];
-/* D_801D975C */
 extern Callback      g_ShisuTask1StepHandlers[SHISU_TASK1_STATE_COUNT];
-/* D_801D9768 */
 extern Callback      g_ShisuTask2StepHandlers[SHISU_TASK2_STATE_COUNT];
-/* D_801D9774 */
 extern Callback      g_ShisuTask3StepHandlers[SHISU_TASK3_STATE_COUNT];
 extern SpriteRunPart g_MenuCaptionRight[4];
 extern SpriteRunPart g_MenuClockCaption[6];
@@ -82,18 +66,13 @@ extern SpriteRunPart g_ShisuLine1Run[4];
 extern SpriteRunPart g_ShisuLine2Run[4];
 extern u8            D_801D9798[4];
 extern u8            D_801D979C[];
-/* D_801D9960 */
 extern SpriteRunPart g_MenuListTab2OffSprites[4];
-/* D_801D9978 */
 extern SpriteRunPart g_MenuListTab2OnSprites[4];
 extern SpriteRunPart g_MenuListTab1OffSprites[4];
 extern SpriteRunPart g_MenuListTab1OnSprites[4];
 extern SpriteRunPart g_MenuExperienceSprites[30];
-/* D_801D9A60 */
 extern u8            g_MenuLabelAgility[];
-/* D_801D9B5C */
 extern u8            g_MenuEquipRowIcons[];
-/* D_801D9B64 */
 extern u8            g_MenuLabelEquip[];
 extern u8            D_801D9EF0[3];
 extern u8            D_801D9EF4[3];
@@ -118,12 +97,9 @@ extern s32* D_801F501C;
 extern const char g_MenuInventoryCountFormat[];
 
 void        Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
-/* func_801AF930 */
 void        UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 extern void Shisu_UpdateBaseScale(void);
-/* func_801D2C0C */
 extern void Shisu_RunBase(void);
-/* func_801D2DA8 */
 extern void Shisu_RunTopping(void);
 extern void Menu_DrawIcon(u16 sprite_x, u16 sprite_y, u8 icon_column, u8 shade_mode);
 extern void Menu_DrawCommandRow(s16 x, s16 y, u8 row, u8 selected, s32 unused);
@@ -151,7 +127,6 @@ extern s16              D_80148364;
 extern u8               D_8014839C;
 /* Shisu_CountIngredients */
 extern void             func_801D2308(void* record);
-/* D_801DA028 */
 extern ShisuIngredients g_ShisuIngredients;
 extern s32              D_801DA034;
 extern s32              D_801DA038;

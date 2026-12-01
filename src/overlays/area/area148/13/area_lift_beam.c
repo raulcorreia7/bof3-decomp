@@ -2,12 +2,10 @@
 #include "area148_13.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F35D8 */
 MATCH static void Area_RunStep_801F35D8(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
-/* func_801F361C */
 MATCH void Area_LiftBeamArm(void) {
     s32 mode;
     s32 value;
@@ -28,7 +26,6 @@ MATCH void Area_LiftBeamArm(void) {
 }
 
 /* Area_LiftBeamWaitFlag */
-/* func_801F36A0 */
 MATCH void Area_LiftBeamWaitFlag(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 90) != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
@@ -41,7 +38,6 @@ MATCH void Area_LiftBeamWaitFlag(void) {
 }
 
 /* Area_LiftBeamOpen */
-/* func_801F3720 */
 MATCH void Area_LiftBeamOpen(void) {
     SELF(Actor)->screen_y = (SELF(Actor)->screen_y + 8);
     if (SELF(Actor)->screen_y >= 0x80) {
@@ -52,14 +48,12 @@ MATCH void Area_LiftBeamOpen(void) {
 }
 
 /* Area_LiftBeamHold */
-/* func_801F3788 */
 MATCH void Area_LiftBeamHold(void) {
     g_AreaSceneMode = 1;
     Area_LiftBeamDraw(2, 0);
 }
 
 /* Area_LiftBeamDraw */
-/* func_801F37B8 */
 MATCH void Area_LiftBeamDraw(s32 mode, s32 value) {
     POLY_FT4* prim;
     s32       i;
@@ -87,7 +81,6 @@ MATCH void Area_LiftBeamDraw(s32 mode, s32 value) {
     } while (i < 3);
 }
 
-/* func_801F3990 */
 MATCH static void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }
@@ -103,22 +96,18 @@ static void Area_LiftBeamTurnMembers(void);
 static void Area_LiftBeamDrawFan(s32 x, s32 y, s16 radius, u16 angle);
 static void Area_LiftDrawBeamBand(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
 
-/* func_801F3A0C */
 MATCH static void Area_SetSceneMode2(void) {
     g_AreaSceneMode = 2;
 }
 
 #include "overlays/area/shared/UI_MessageShowPartySlot0.h"
 
-/* func_801F3AE4 */
 #include "overlays/area/shared/Area_ShowPartyMessage1.h"
 
-/* func_801F3BA8 */
 MATCH static void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(6, 4);
 }
 
-/* func_801F3BD0 */
 MATCH static void Area_AnswerLiftNormalMode(void) {
     if (MENU_SELECTION_IDLE()) {
         g_UIMessageRequest = MSG_AREA148_NORMAL_MODE_ENGAGED;
@@ -238,7 +227,6 @@ cleanup:
     g_SceneEventStep = 0;
 }
 
-/* func_801F4108 */
 MATCH static u8 Area_TestEventTrigger(s32 x, s32 y) {
     if (FIX_INT(y) == 28 && (u32)(FIX_INT(x) - 18) < 3) {
         Scene_StartEvent(0x1F, 0);
@@ -253,22 +241,18 @@ MATCH static void func_801F4168(void) {
 
 /* Area_StartSceneTrigger */
 /* Area_StartSceneTrigger */
-/* func_801F41A0 */
 MATCH static u8 Area_StartSceneTrigger(u8 x, u8 y) {
     AREA_START_SCENE_TRIGGER(D_801F615C, 1, 0x1F);
 }
 
-/* func_801F4274 */
 MATCH static void Area_DoNothing(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-/* func_801F427C */
 MATCH static void Area_LiftBeamRun(void) {
     SYS_DISPATCH_BYTE(g_AreaLiftBeamHandlers, SELF(Actor)->header.mode);
 }
 
-/* func_801F42C0 */
 MATCH void Area_LiftBeamStart(void) {
     SELF(Actor)->direction        = SELF(Actor)->param.facing;
     COORD_INT(SELF(Actor)->pos.z) = (u16)COORD_INT(SELF(Actor)->pos.z) + 0xC0;
@@ -280,7 +264,6 @@ MATCH void Area_LiftBeamStart(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-/* func_801F435C */
 MATCH void Area_LiftBeamSweep(void) {
     Actor* actor;
 
@@ -306,7 +289,6 @@ MATCH void Area_LiftBeamSweep(void) {
     }
 }
 
-/* func_801F44B8 */
 MATCH void Area_LiftBeamPause(void) {
     Area_LiftDrawBeam(&SELF(Actor)->pos.x, &SELF(Actor)->vars[0]);
     Area_LiftBeamTurnMembers();
@@ -317,7 +299,6 @@ MATCH void Area_LiftBeamPause(void) {
     }
 }
 
-/* func_801F4544 */
 MATCH static void Area_HeightSampleForward(void) {
     s32 y;
 
@@ -332,7 +313,6 @@ MATCH static void func_801F45C8(void) {
     SELF(Actor)->vel.y = g_FacingOffsets[SELF(Actor)->direction].y << 1;
 }
 
-/* func_801F4614 */
 MATCH static void Area_LiftBeamTurnMembers(void) {
     s8* trail;
     s32 saved_z;
@@ -365,7 +345,6 @@ MATCH static void Area_LiftBeamTurnMembers(void) {
     SELF(Actor)->pos.z.fixed = saved_z;
 }
 
-/* func_801F4798 */
 MATCH static void Area_LiftDrawBeam(void* first, void* second) {
     LINE_F2* line;
     u16      size[2];
@@ -414,7 +393,6 @@ MATCH static void Area_LiftDrawBeam(void* first, void* second) {
     }
 }
 
-/* func_801F4A50 */
 MATCH static void Area_LiftDrawBeamBand(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
 
@@ -449,7 +427,6 @@ MATCH static void Area_LiftDrawBeamBand(s16 x1, s16 y1, s16 radius1, u16 angle1,
 }
 
 /* Area_LiftBeamDrawFan */
-/* func_801F4DF0 */
 MATCH static void Area_LiftBeamDrawFan(s32 x, s32 y, s16 radius, u16 angle) {
     POLY_G3* prim;
     u8       i;

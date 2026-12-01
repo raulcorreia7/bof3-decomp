@@ -1,7 +1,6 @@
 /* The status fade effects. */
 #include "battle_03.h"
 
-/* func_801DDAB4 */
 MATCH void Battle_StartStatusFade(u32 status) {
     if ((status & 0x80u) != 0u) {
         GFX_PaletteAllocFade(SELF(void), -6, -10, 0, 0);
@@ -63,7 +62,6 @@ MATCH void Battle_SpawnActorEffects(void) {
  * D_801EAFFC holds short-counter thresholds; D_801EAFF4 maps a retry-state
  * byte to the retry percentage used for the long-shot reroll below. */
 
-/* func_801DDCB4 */
 MATCH u8 Battle_RollStatusRecovery(u32 battler_index) {
     u32 id;
     u32 id2;

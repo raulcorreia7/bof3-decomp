@@ -4,7 +4,6 @@
 static void func_801EEC5C(void);
 static bool func_801EF70C(EnemyBattler* enemy);
 
-/* func_801EEC04 */
 MATCH static void BMagic_AuraBreathTask(void) {
     Callback handlers[2] = {func_801EEC5C, func_801EEDB8};
 
@@ -40,11 +39,8 @@ MATCH static void func_801EEC5C(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-/* func_801EEE18 */
-
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* func_801EEE5C */
 MATCH static void BMagic_AuraBreathDomeRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801EF774, BMagic_AuraBreathDomeDraw);
 }
@@ -66,7 +62,6 @@ MATCH void func_801EEEE4(void) {
     }
 }
 
-/* func_801EEF84 */
 MATCH static void BMagic_AuraBreathDomeGrowHit(void) {
     s32 i;
     u8  slot;
@@ -98,7 +93,6 @@ MATCH static void BMagic_AuraBreathDomeGrowHit(void) {
     }
 }
 
-/* func_801EF0F0 */
 MATCH static void BMagic_AuraBreathDomeFade(void) {
     u8 count;
     u8 timer;
@@ -120,7 +114,6 @@ MATCH static void BMagic_AuraBreathDomeFade(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* func_801EF250 */
 MATCH static void BMagic_AuraBreathDomeDraw(void) {
     POLY_FT4* poly;
     long      depth;

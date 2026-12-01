@@ -1,7 +1,6 @@
 /* The alternate action steps and rolls. */
 #include "engine/game/00/game_00.h"
 
-/* func_801AD69C */
 MATCH void AreaAction_None_801AD69C(void) {
     Actor* work;
 
@@ -9,7 +8,6 @@ MATCH void AreaAction_None_801AD69C(void) {
     work->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
 }
 
-/* func_801AD6BC */
 MATCH void AreaAction_RunFadeSteps(void) {
     Actor*        actor;
     StepHandlers6 table;

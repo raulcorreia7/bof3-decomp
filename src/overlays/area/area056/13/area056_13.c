@@ -1,7 +1,6 @@
 /* area056: one source file; the bytes show no boundary inside this image. */
 #include "area056_13.h"
 
-/* func_801F2C04 */
 MATCH static s32 Area_ChoiceSetFlag8(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -20,7 +19,6 @@ MATCH static s32 Area_ChoiceSetFlag8(void) {
 
 /* Twin of Area_ChoiceSetFlag8 in this image (scene flag 9 instead of 8);
  * consolidate the bodies in the polish pass. */
-/* func_801F2CAC */
 MATCH static void Area_ChoiceSetFlag9(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -39,7 +37,6 @@ MATCH static void Area_ChoiceSetFlag9(void) {
 
 /* Twin of Area_ChoiceSetFlag8 in this image (scene flag 10 instead of 8);
  * consolidate the bodies in the polish pass. */
-/* func_801F2D54 */
 MATCH static void Area_ChoiceSetFlag10(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -76,7 +73,6 @@ MATCH static void func_801F2DFC(void) {
 
 /* Twin of Area_ChoiceSetFlag8 in this image (scene flag 12 instead of 8);
  * consolidate the bodies in the polish pass. */
-/* func_801F2EA8 */
 MATCH static void Area_ChoiceSetFlag12(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -113,7 +109,6 @@ MATCH static void func_801F2F50(void) {
 
 /* Twin of Area_ChoiceSetFlag8 in this image (scene flag 14 instead of 8);
  * consolidate the bodies in the polish pass. */
-/* func_801F2FFC */
 MATCH static void Area_ChoiceSetFlag14(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -130,32 +125,26 @@ MATCH static void Area_ChoiceSetFlag14(void) {
     }
 }
 
-/* func_801F30A4 */
 MATCH static void Area_AnswerSelectMessage(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 9);
 }
 
-/* func_801F30CC */
 MATCH static void Area_AnswerSelectMessage_801F30CC(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0xA);
 }
 
-/* func_801F30F4 */
 MATCH static void Area_AnswerSelectMessage_801F30F4(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0xB);
 }
 
-/* func_801F311C */
 MATCH static void Area_AnswerSelectMessage_801F311C(void) {
     WORLD_SELECT_ANSWER_MESSAGE_ON_VALUE(2, 0xC);
 }
 
-/* func_801F3144 */
 MATCH static void Area_AnswerSelectMessage_801F3144(void) {
     WORLD_SELECT_ANSWER_MESSAGE_ON_VALUE(1, 0xD);
 }
 
-/* func_801F316C */
 MATCH static void Area_AnswerSelectMessage_801F316C(void) {
     WORLD_SELECT_ANSWER_MESSAGE_ON_VALUE(1, 0xE);
 }
@@ -192,7 +181,6 @@ MATCH static void func_801F3200(void) {
     Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
 }
 
-/* func_801F3284 */
 #include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH static void func_801F32C8(void) {
@@ -237,11 +225,9 @@ MATCH void func_801F3440(void) {
     SELF(Actor)->work[1] = 0;
 }
 
-/* func_801F3464 */
 MATCH static void Area_DoNothing(void) {
 }
 
-/* func_801F346C */
 MATCH static s32 Area_PressSwitch(void) {
     s32 bit;
 

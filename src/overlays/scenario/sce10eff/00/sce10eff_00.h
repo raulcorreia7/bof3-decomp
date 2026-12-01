@@ -67,48 +67,27 @@ ASSERT_SIZE(SceneBandEffect, 0x40);
 extern s32              D_1F800004;
 extern s32              D_1F800008;
 extern s32              D_1F80000C;
-/* D_801D2708 */
 extern Callback         g_SceneBandEffectStates[SCN_EFFECT_STATE_STEP_COUNT];
-/* D_801D2714 */
 extern Callback         g_SceneBandPart0Steps[];
-/* D_801D2724 */
 extern Callback         g_SceneBandPart1Steps[];
-/* D_801D2734 */
 extern Callback         g_SceneBandPart2Steps[];
-/* D_801D2744 */
 extern SceneBandEffect* g_SceneBandParent;
 
-/* func_801D0FAC */
 void Scene_BandPart0Run(void);
-/* func_801D1034 */
 void Scene_BandPart0Place(void);
-/* func_801D10C8 */
 void Scene_BandPart0Grow(void);
-/* func_801D1138 */
 void Scene_BandPart0Wait(void);
-/* func_801D11A0 */
 void Scene_BandPart0Fade(void);
-/* func_801D1218 */
 void Scene_BandPart1Run(void);
-/* func_801D12A8 */
 void Scene_BandPart1Place(void);
-/* func_801D13C0 */
 void Scene_BandPart1Grow(void);
-/* func_801D1430 */
 void Scene_BandPart1Orbit(void);
-/* func_801D1544 */
 void Scene_BandPart1OrbitFade(void);
-/* func_801D1D58 */
 void Scene_BandPart2Run(void);
-/* func_801D1DE0 */
 void Scene_BandPart2Place(void);
-/* func_801D1EFC */
 void Scene_BandPart2Grow(void);
-/* func_801D218C */
 void Scene_DrawBandLines(void);
-/* func_801D240C */
 void Scene_DrawBandGlow(void);
-/* func_801D2658 */
 void Scene_BandProjectOrigin(void);
 
 #endif

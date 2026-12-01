@@ -2,24 +2,20 @@
 #include "start_08.h"
 #include "sys/actor.h"
 
-/* func_801E1680 */
 MATCH void Menu_RunConfigStep(void) {
     SYS_DISPATCH_BYTE(g_MenuConfigStepHandlers, g_MenuStep.state);
 }
 
-/* func_801E16BC */
 MATCH void Menu_ConfigOpen(void) {
     SYS_DISPATCH_BYTE(g_MenuConfigOpenStepHandlers, D_80148653);
 }
 
-/* func_801E16F8 */
 MATCH void Menu_ConfigFadeIn(void) {
     UI_ModeSet(UI_MODE_FADE_IN);
     D_80148655 = 0;
     D_80148653 += 1;
 }
 
-/* func_801E1734 */
 MATCH void Menu_ConfigShow(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
@@ -32,7 +28,6 @@ MATCH void Menu_ConfigShow(void) {
     }
 }
 
-/* func_801E17D0 */
 MATCH void Menu_ConfigSlideIn(void) {
     u8 next;
 
@@ -55,7 +50,6 @@ MATCH void Menu_ConfigSlideIn(void) {
 
 extern void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style); /* local: void read; a sibling copy is s32 */
 
-/* func_801E18D0 */
 MATCH void Menu_ConfigChooseHeader(void) {
     s32 pressed;
 
@@ -138,7 +132,6 @@ advance:
 }
 
 /* Settings list: draws the selected row, applies the row's toggle, then moves the selection. */
-/* func_801E1C20 */
 MATCH void Menu_ConfigChooseOption(void) {
     u8*  selection;
     u8*  option;
@@ -273,7 +266,6 @@ MATCH void Menu_ConfigChooseOption(void) {
 }
 
 /* Settings screen: draws the option rows and rebinds a pressed button to its input slot. */
-/* func_801E206C */
 MATCH void Menu_ConfigChooseButtons(void) {
     u8* cursor;
     u8* row;
@@ -356,12 +348,10 @@ MATCH void Menu_ConfigChooseButtons(void) {
     }
 }
 
-/* func_801E2408 */
 MATCH void Menu_ConfigClose(void) {
     SYS_DISPATCH_BYTE(g_MenuConfigCloseStepHandlers, D_80148653);
 }
 
-/* func_801E2444 */
 MATCH void Menu_ConfigSlideOut(void) {
     u8* level;
     u8  value;

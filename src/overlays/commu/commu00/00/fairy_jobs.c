@@ -7,7 +7,6 @@ static void Fairy_SpawnWorker(u8 source_index, u8 task_index);
 
 /* 60 rows of 9 bytes (0x21C bytes); only the leading byte is read here. */
 
-/* func_801F0320 */
 MATCH void Fairy_SumClearBuildPower(void) {
     u8* sum_10;
     u8* sum_11;
@@ -39,7 +38,6 @@ MATCH void Fairy_SumClearBuildPower(void) {
     }
 }
 
-/* func_801F03D0 */
 MATCH void Fairy_RollType8Labels(void) {
     u8  caps[3];
     s32 row;
@@ -165,7 +163,6 @@ MATCH void Fairy_StartJobs(void) {
 /* Per-task rows of three bytes; byte 2 is the mode selector and bytes 0-1 seed
  * the packed coordinate pair. */
 
-/* func_801F0718 */
 MATCH static void Fairy_SetupJobActor(u8 source_index, u8 task_index) {
     s16 distance;
 
@@ -195,7 +192,6 @@ MATCH static void Fairy_SetupJobActor(u8 source_index, u8 task_index) {
 
 /* Variant rows: 8 record indices, 3 variants each, 3 bytes per variant. */
 
-/* func_801F08D8 */
 MATCH static void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
     u8  variant_index;
     s32 record_index;

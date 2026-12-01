@@ -8,11 +8,9 @@ static void Area_RippleDrawCurtain(AreaRippleQuad* quad);
 static void Area_DropLaunch(s16* row);
 static void Area_RippleDrawDisc(AreaRippleQuad* quad);
 
-/* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
 /* Anchor the message banner between the first two actor rows and start message 0x14. */
-/* func_801F2C48 */
 MATCH static void Area_RippleStart(void) {
     AreaRippleQuad* quad;
     s32             pos[3];
@@ -49,7 +47,6 @@ MATCH static void Area_RippleStart(void) {
 }
 
 /* Raises the ripple's vertical span, grows its radius and counts the step down. */
-/* func_801F2DA0 */
 MATCH static void Area_RippleSpin(void) {
     AreaRippleQuad* quad;
     u8              count;
@@ -68,7 +65,6 @@ MATCH static void Area_RippleSpin(void) {
     }
 }
 
-/* func_801F2E48 */
 MATCH static void Area_RipplePause(void) {
     Pos2* vy = (Pos2*)&SELF(Actor)->vel.y;
 
@@ -80,7 +76,6 @@ MATCH static void Area_RipplePause(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
 }
 
-/* func_801F2E98 */
 MATCH static void Area_RippleOpen(void) {
     Actor* actor;
     u16*   rect;
@@ -104,7 +99,6 @@ MATCH static void Area_RippleOpen(void) {
     }
 }
 
-/* func_801F2F5C */
 MATCH static void Area_RipplePour(void) {
     AreaRippleQuad* quad;
     s16*            row;
@@ -134,7 +128,6 @@ MATCH static void Area_RipplePour(void) {
     }
 }
 
-/* func_801F3048 */
 MATCH static void Area_RippleClose(void) {
     AreaRippleQuad* quad;
     u8              timer;
@@ -153,7 +146,6 @@ MATCH static void Area_RippleClose(void) {
     }
 }
 
-/* func_801F30EC */
 MATCH static void Area_RippleLift(void) {
     AreaRippleQuad* quad;
     u8              timer;
@@ -169,7 +161,6 @@ MATCH static void Area_RippleLift(void) {
     }
 }
 
-/* func_801F318C */
 MATCH static void Area_RippleEnd(void) {
     u16* channel = (u16*)&g_UIWindowChannel;
     u16  bits    = *channel;
@@ -180,7 +171,6 @@ MATCH static void Area_RippleEnd(void) {
 }
 
 /* Draws the eight rays of a ripple from its centre. */
-/* func_801F31C8 */
 MATCH static void Area_RippleDrawRays(AreaRippleQuad* quad) {
     LINE_G2* prim;
     u8       i;
@@ -207,7 +197,6 @@ MATCH static void Area_RippleDrawRays(AreaRippleQuad* quad) {
     Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
 }
 
-/* func_801F3394 */
 MATCH static void Area_RippleDrawDisc(AreaRippleQuad* quad) {
     TILE_1* tile;
     s32     radius2;
@@ -245,7 +234,6 @@ MATCH static void Area_RippleDrawDisc(AreaRippleQuad* quad) {
 }
 
 /* Draws the ripple as eight rings of sixteen shaded quads between two draw-mode packets. */
-/* func_801F358C */
 MATCH static void Area_RippleDrawRings(AreaRippleQuad* quad) {
     POLY_G4* prim;
     s16      ring;
@@ -290,7 +278,6 @@ MATCH static void Area_RippleDrawRings(AreaRippleQuad* quad) {
 }
 
 /* Draws the grey two-pixel bar at row[0] from row[1] - row[2] to row[1] + row[2], clamped to row[4]..row[5]. */
-/* func_801F38A0 */
 MATCH static void Area_DropDraw(s16* row) {
     POLY_F4* prim;
     s16      top;
@@ -316,7 +303,6 @@ MATCH static void Area_DropDraw(s16* row) {
     Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(POLY_F4));
 }
 
-/* func_801F39AC */
 MATCH static void Area_ClearEffectRows(void) {
     s32   index;
     void* cell;
@@ -331,7 +317,6 @@ MATCH static void Area_ClearEffectRows(void) {
 }
 
 /* The group header types this name's three-argument form; the step reads none. */
-/* func_801F39D8 */
 MATCH static void Area_DropsDraw(s32 x, s32 y, u32 sprite_id) {
     s16* row;
     u8   i;
@@ -352,7 +337,6 @@ MATCH static void Area_DropsDraw(s32 x, s32 y, u32 sprite_id) {
 }
 
 /* Finds the first row of the 14-byte work table whose halfword at +0xC is zero. */
-/* func_801F3A9C */
 MATCH s16* Area_FindFreeEffectRow(void) {
     s16* row;
     u8   i;
@@ -367,7 +351,6 @@ MATCH s16* Area_FindFreeEffectRow(void) {
     return NULL;
 }
 
-/* func_801F3AD8 */
 MATCH static void Area_RippleDrawCurtain(AreaRippleQuad* quad) {
     POLY_G4* prim;
     u8       color;
@@ -418,7 +401,6 @@ MATCH static void Area_RippleDrawCurtain(AreaRippleQuad* quad) {
     Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
 }
 
-/* func_801F3D54 */
 MATCH static void Area_DropLaunch(s16* row) {
     AreaRippleQuad* quad;
     u16             angle;
@@ -438,7 +420,6 @@ MATCH static void Area_DropLaunch(s16* row) {
     row[5] = y;
 }
 
-/* func_801F3E04 */
 MATCH static void Area_AnswerPickMessageScript(void) {
     s8 sel;
 
@@ -453,12 +434,10 @@ MATCH static void Area_AnswerPickMessageScript(void) {
     }
 }
 
-/* func_801F3E50 */
 MATCH static void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = D_801F5390[g_UIMessageChoice];
 }
 
-/* func_801F3E7C */
 MATCH static void Area_AnswerPickMessageScript_801F3E7C(void) {
     s8 sel;
 
@@ -478,12 +457,10 @@ MATCH static void func_801F3EC4(void) {
     actor->active_flags = actor->active_flags | 0x10;
 }
 
-/* func_801F3EE4 */
 MATCH static void Area_Actor0StepRight(void) {
     *(s32*)D_801468BC += 0x800;
 }
 
-/* func_801F3F00 */
 MATCH static void Area_SpawnType2DAtFocus(void) {
     SpawnedActor* actor;
     s32           slot;
@@ -554,52 +531,44 @@ MATCH static void func_801F4098(void) {
 
 /* Area_ClaimPartySlot0Type3 */
 /* Area_ClaimPartySlot0Type3 */
-/* func_801F4124 */
 MATCH static void Area_ClaimPartySlot0Type3(void) {
     Area_ClaimPartyActor(0, D_801F4644, 3);
 }
 
 /* Area_ClaimPartySlot1Type3 */
 /* Area_ClaimPartySlot1Type3 */
-/* func_801F41A4 */
 MATCH static void Area_ClaimPartySlot1Type3(void) {
     Area_ClaimPartyActor(1, D_801F4644, 3);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
-/* func_801F4224 */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
     Area_ClaimPartyActor(2, D_801F4644, 3);
 }
 
 /* Area_ClaimPartySlot0Type1 */
 /* Area_ClaimPartySlot0Type1 */
-/* func_801F42A4 */
 MATCH static void Area_ClaimPartySlot0Type1(void) {
     Area_ClaimPartyActor(0, D_801F464C, 1);
 }
 
 /* Area_ClaimPartySlot1Type1 */
 /* Area_ClaimPartySlot1Type1 */
-/* func_801F4324 */
 MATCH static void Area_ClaimPartySlot1Type1(void) {
     Area_ClaimPartyActor(1, D_801F464C, 1);
 }
 
 /* Area_ClaimPartySlot2Type1 */
 /* Area_ClaimPartySlot2Type1 */
-/* func_801F43A4 */
 MATCH static void Area_ClaimPartySlot2Type1(void) {
     Area_ClaimPartyActor(2, D_801F464C, 1);
 }
 
-/* func_801F4424 */
 MATCH static void Area_Actor0StepLeft(void) {
     *(s32*)D_801468BC -= 0x800;
 }
 
-/* func_801F4440 */
 MATCH static void Area_Actor1StepRight(void) {
     void** slot;
 
@@ -607,7 +576,6 @@ MATCH static void Area_Actor1StepRight(void) {
     *slot = (u8*)*slot + 0x800;
 }
 
-/* func_801F445C */
 MATCH static void Area_Actor1StepLeft(void) {
     void** slot;
 
@@ -615,14 +583,12 @@ MATCH static void Area_Actor1StepLeft(void) {
     *slot = (u8*)*slot - 0x800;
 }
 
-/* func_801F4478 */
 MATCH static void Area_StopSequence(void) {
     SND_SeqStop(0, 1);
 }
 
 /* Area_ClaimPartySlot0Type4 */
 /* Area_ClaimPartySlot0Type4 */
-/* func_801F449C */
 MATCH static void Area_ClaimPartySlot0Type4(void) {
     Area_ClaimPartyActor(0, D_801F4654, 4);
 }
@@ -646,7 +612,6 @@ MATCH void func_801F45BC(void) {
     Area_CellSetCode(37, 11, 0);
 }
 
-/* func_801F45E4 */
 MATCH static void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 1;

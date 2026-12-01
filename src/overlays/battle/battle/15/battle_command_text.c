@@ -1,6 +1,5 @@
 #include "battle_15.h"
 
-/* D_800B6F50 */
 u8        s_BattleEquipment[6] = {0x00};
 static u8 s_gap_800B6F56       = 0x00;
 static u8 s_gap_800B6F57       = 0x00;

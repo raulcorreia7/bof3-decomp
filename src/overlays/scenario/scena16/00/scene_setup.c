@@ -30,7 +30,6 @@ ASSERT_SIZE(ScenarioCallbacks, 0x40);
 /* Declared here for the handlers below; defined at its address after them. */
 static ScenarioCallbacks D_801F8538;
 
-/* func_801F6C90 */
 MATCH static void Scene_RunFrame(void) {
     s8 mode;
 
@@ -38,7 +37,6 @@ MATCH static void Scene_RunFrame(void) {
     D_801F8538.callbacks[SCN_MODE_HANDLER_FIRST + mode]();
 }
 
-/* func_801F6CCC */
 MATCH static void Scene_ModeStart(void) {
     u16 flags;
 
@@ -163,7 +161,6 @@ MATCH static void func_801F7144(void) {
     D_801F8538.callbacks[SCN_STATE_HANDLER_FIRST + state]();
 }
 
-/* func_801F7180 */
 MATCH static void Scene_ModeIdle_801F7180(void) {
 }
 
@@ -691,7 +688,6 @@ MATCH static void func_801F8358(void* record) {
     D_801F8538.event.events[callback_index](record, g_SceneFlags);
 }
 
-/* func_801F8398 */
 MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
@@ -706,7 +702,6 @@ MATCH static s32 func_801F83A8(void) {
 
 #include "overlays/scenario/shared/GFX_PaletteCopyCapped.h"
 
-/* func_801F845C */
 MATCH static void Scene_RestorePalette(void) {
     s32 i;
 
@@ -720,7 +715,6 @@ MATCH static void Scene_RestorePalette(void) {
 
 #include "overlays/scenario/shared/Scene_ClearParty.h"
 
-/* func_801F8530 */
 MATCH static void Scene_ModeIdle_801F8530(void) {
 }
 

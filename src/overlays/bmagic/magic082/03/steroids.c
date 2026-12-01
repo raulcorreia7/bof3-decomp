@@ -3,7 +3,6 @@
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
-/* func_801EEC94 */
 MATCH static void BMagic_SteroidsStart(void) {
     u8           i;
     u8           slot;

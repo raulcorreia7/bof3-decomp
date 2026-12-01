@@ -28,7 +28,6 @@ resume:
     }
 }
 
-/* func_801F2CDC */
 MATCH static void Area_SkipScriptUnlessRyu(void) {
     if (g_Game.current->chr.character_id != CHAR_ID_RYU_ADULT) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 0x15);
@@ -52,7 +51,6 @@ MATCH static void func_801F2D1C(void) {
     }
 }
 
-/* func_801F2DC4 */
 MATCH static s32 Area_PressSwitch(void) {
     s32 bit;
 

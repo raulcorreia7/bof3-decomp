@@ -4,7 +4,6 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptRyuAdult.h"
 
-/* func_801CFED8 */
 MATCH void PlChar_RunWalkInteractMode(void) {
     SYS_DISPATCH_TASK(g_PlCharWalkInteractModeHandlers, 2, g_Self);
 }

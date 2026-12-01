@@ -13,7 +13,6 @@ MATCH s8 Area_IsStepBlocked(s32 handler_x, s32 handler_y) {
     return result;
 }
 
-/* func_801A79A4 */
 MATCH s8 Area_TestStepHooks(s32 handler_x, s32 handler_y) {
     Actor* saved;
     s8     result;

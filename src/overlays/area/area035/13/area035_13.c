@@ -12,17 +12,14 @@ static inline void Area_BeginChoiceScript(u8 choice) {
     g_ScenarioState.step     = 20;
 }
 
-/* func_801F2C04 */
 MATCH static void Area_StartChoice1(void) {
     Area_BeginChoiceScript(1);
 }
 
-/* func_801F2C74 */
 MATCH static void Area_StartChoice2(void) {
     Area_BeginChoiceScript(2);
 }
 
-/* func_801F2CE4 */
 MATCH static void Area_StartChoice3(void) {
     Area_BeginChoiceScript(3);
 }

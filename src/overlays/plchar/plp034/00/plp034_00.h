@@ -15,7 +15,6 @@
 /* The tail callback table's entry count in this image. */
 #define PLCHAR_STEP_TABLE_COUNT      28
 
-/* D_801D030C */
 extern Callback g_PlCharTeepoRouteModeHandlers[];
 
 s32 func_801CF940(s16 x, s16 y);

@@ -59,7 +59,6 @@ MATCH static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy
 }
 
 /* Copies an area enemy record into an enemy battler and clears its turn state. */
-/* func_800AC218 */
 MATCH void Battle_LoadEnemyBattler(u8 slot, u8 enemy_index) {
     u8 i;
 
@@ -114,7 +113,6 @@ MATCH void Battle_LoadEnemyBattler(u8 slot, u8 enemy_index) {
     }
 }
 
-/* func_800AC704 */
 MATCH s32 Battle_FindEnemySlotById(s32 enemy_id) {
     s32 index;
     s32 offset;
@@ -130,7 +128,6 @@ MATCH s32 Battle_FindEnemySlotById(s32 enemy_id) {
     return 255;
 }
 
-/* func_800AC754 */
 MATCH static PartyMember* Battle_FindActorEntry(u8 entry_id) {
     s32 index;
     s32 offset;
@@ -145,7 +142,6 @@ MATCH static PartyMember* Battle_FindActorEntry(u8 entry_id) {
     return NULL;
 }
 
-/* func_800AC7D0 */
 MATCH s32 Battle_FindActorByEntry(s32 entry_id) {
     s32 index;
     s32 offset;
@@ -161,13 +157,11 @@ MATCH s32 Battle_FindActorByEntry(s32 entry_id) {
     return 0xFF;
 }
 
-/* func_800AC844 */
 MATCH void Battle_ShowActorEntry(u8 entry_id) {
     u8* entry = (u8*)Battle_FindActorEntry(entry_id);
     *entry &= ~ACTOR_FLAG_HIDDEN;
 }
 
-/* func_800AC870 */
 MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 mode) {
     PartyMember* dest;
 
@@ -187,7 +181,6 @@ MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 m
     }
 }
 
-/* func_800AC934 */
 MATCH static void Battle_ClearActorEntry(u8 entry_id) {
     u8* entry = (u8*)Battle_FindActorEntry(entry_id);
     entry[0]  = 0;
@@ -205,7 +198,6 @@ typedef struct BattleEnemyGroup {
 
 /* Groups the live enemy slots by enemy id, puts the largest group first, then opens one panel per
  * placed enemy down the column the battle's scroll direction selects. */
-/* func_800AC964 */
 MATCH void Battle_PlaceEnemyPanels(void) {
     BattleEnemyGroup groups[8];
     BattleEnemyGroup swap;
@@ -334,7 +326,6 @@ MATCH void Battle_PlaceEnemyPanels(void) {
     }
 }
 
-/* func_800ACF80 */
 MATCH void Battle_ClearEnemyBattlers(void) {
     u8 i;
 
@@ -347,7 +338,6 @@ MATCH void Battle_ClearEnemyBattlers(void) {
     }
 }
 
-/* func_800ACFF4 */
 MATCH void Actor_Clear(void) {
     SELF(PartyMember)->header.flags = 0;
     SELF(PartyMember)->header.mode  = 0;
@@ -359,7 +349,6 @@ MATCH void Actor_Clear(void) {
 /* @tests a specific bit in the bitmask array at D_80144F60.
  * Uses bit_index & 0xFFFF for index calculation.
  */
-/* func_800AD044 */
 MATCH u32 Battle_IsEnemyDefeated(u32 bit_index) {
     u32 byte_offset;
     u32 bit_mask;
@@ -374,7 +363,6 @@ MATCH u32 Battle_IsEnemyDefeated(u32 bit_index) {
 }
 
 /* Sets the bit at bit_index in the D_80144F60 bitmask. */
-/* func_800AD074 */
 MATCH static void Battle_SetEnemyDefeated(u32 bit_index) {
     u32  word_index;
     u32* bit_words;
@@ -385,7 +373,6 @@ MATCH static void Battle_SetEnemyDefeated(u32 bit_index) {
     bit_words[word_index] |= (1U << (bit_index & 0x1F));
 }
 
-/* func_800AD0A8 */
 MATCH void Battle_SetEnemyPanelOffset(s32 enemy_slot, s32 enemy_id) {
     switch (SELF(PartyMember)->facing) {
         case 0:
