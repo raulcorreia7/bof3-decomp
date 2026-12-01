@@ -36,6 +36,9 @@ The record is the last object in 80 tails; in the other 99 something follows it.
 0x28): 0, 3, 23, 87, 98, 102, 131, 135, 170 and 188. `flags` values seen: 0 (142), 0x10 fairy village (11), 0x01 world map
 (9), 0x06 (9), 0x40 shop (6), 0x21 (2).
 
+A tail symbol is named `g_Area<NNN><Member>` after the record member that points to it (`g_Area064SetupStream`,
+`g_Area093Exits`); the entries of a list add their index (`g_Area093Script0`, `g_Area114SetupChain1`).
+
 ## Section formats
 
 **Exits.** 12 bytes: `cx, cy, u16 key, u16 x, u16 y, u8 mode, u8 span, u8 kind, pad`
