@@ -70,23 +70,23 @@ MATCH static void Scene_Battle8Part1Run(void) {
             }
             break;
         case 8:
-            if (g_PartyFieldOrder[0] == 0) {
+            if (g_PartyFieldOrder[0] == CHAR_ID_RYU_YOUNG) {
                 if (!SYS_TestFlag(g_SceneFlags, 9) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 4) < 2 && COORD_INT(g_Game.members[0].pos.y) < 5 && g_Game.members[0].unk_4B == 0x42 &&
-                    g_Game.members[0].facing == 1) {
+                    g_Game.members[0].facing == FACING_UP) {
                     Game_SetScriptActive();
                     g_ScriptVars[3] = 1;
                     SYS_SetFlag(g_SceneFlags, 9);
                     g_ScenarioState.step = 9;
                 }
                 if (!SYS_TestFlag(g_SceneFlags, 0xA) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 8) < 2 && COORD_INT(g_Game.members[0].pos.y) < 9 && g_Game.members[0].unk_4B == 0x42 &&
-                    g_Game.members[0].facing == 1) {
+                    g_Game.members[0].facing == FACING_UP) {
                     Game_SetScriptActive();
                     g_ScriptVars[3] = 5;
                     SYS_SetFlag(g_SceneFlags, 0xA);
                     g_ScenarioState.step = 10;
                 }
                 if (!SYS_TestFlag(g_SceneFlags, 0xB) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 0xC) < 2 && COORD_INT(g_Game.members[0].pos.y) < 5 && g_Game.members[0].unk_4B == 0x42 &&
-                    g_Game.members[0].facing == 1) {
+                    g_Game.members[0].facing == FACING_UP) {
                     Game_SetScriptActive();
                     g_ScriptVars[3] = 10;
                     SYS_SetFlag(g_SceneFlags, 0xB);
@@ -146,7 +146,7 @@ MATCH static void Scene_Battle8Part2Run(void) {
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                          = 1;
+                g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = g_AreaCameraAngle.vx;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -162,7 +162,7 @@ MATCH static void Scene_Battle8Part2Run(void) {
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                          = 1;
+                g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = g_AreaCameraAngle.vx;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;

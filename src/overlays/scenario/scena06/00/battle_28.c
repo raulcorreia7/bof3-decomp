@@ -18,17 +18,17 @@ MATCH static void Scene_Battle28Part1Run(void) {
                 break;
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 2) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_GARR) {
                     UI_MessageStartArea(MSG_SCENA06_018);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 5) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_MOMO) {
                     UI_MessageStartArea(MSG_SCENA06_017);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 1) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_NINA_YOUNG) {
                     UI_MessageStartArea(MSG_SCENA06_016);
                 }
             }
@@ -39,11 +39,11 @@ MATCH static void Scene_Battle28Part1Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            if (g_PartyFieldOrder[0] == 0) {
+            if (g_PartyFieldOrder[0] == CHAR_ID_RYU_YOUNG) {
                 SELF_SET(&g_Game.members[0]);
                 SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
                 if (SELF(Actor)->param.actor_slot != GAME_NONE) {
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 3;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
@@ -52,11 +52,11 @@ MATCH static void Scene_Battle28Part1Run(void) {
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = SELF(Actor)->screen_y;
                 }
             }
-            if (g_PartyFieldOrder[1] == 0) {
+            if (g_PartyFieldOrder[1] == CHAR_ID_RYU_YOUNG) {
                 SELF_SET(&g_Game.members[1]);
                 SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
                 if (SELF(Actor)->param.actor_slot != GAME_NONE) {
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 3;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
@@ -65,11 +65,11 @@ MATCH static void Scene_Battle28Part1Run(void) {
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = SELF(Actor)->screen_y;
                 }
             }
-            if (g_PartyFieldOrder[2] == 0) {
+            if (g_PartyFieldOrder[2] == CHAR_ID_RYU_YOUNG) {
                 SELF_SET(&g_Game.members[2]);
                 SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
                 if (SELF(Actor)->param.actor_slot != GAME_NONE) {
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 3;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
@@ -143,17 +143,17 @@ MATCH static void Scene_Battle28Part1Run(void) {
                 break;
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 5) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_MOMO) {
                     UI_MessageStartArea(MSG_SCENA06_025);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 1) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_NINA_YOUNG) {
                     UI_MessageStartArea(MSG_SCENA06_024);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 2) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_GARR) {
                     UI_MessageStartArea(MSG_SCENA06_023);
                 }
             }
@@ -234,7 +234,7 @@ MATCH static void Scene_Battle28Part2Run(void) {
             slot = Actor_FindFreeSpawned();
             if (slot != GAME_NONE) {
                 actor               = &g_SpawnedActors[slot];
-                actor->header.flags = 1;
+                actor->header.flags = ACTOR_FLAG_IN_USE;
                 actor->type         = 0x4B;
             }
             Scene_SetupParty(6);
@@ -274,7 +274,7 @@ MATCH static void Scene_Battle28Part2Run(void) {
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                          = 1;
+                g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x32E;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -291,7 +291,7 @@ MATCH static void Scene_Battle28Part2Run(void) {
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                          = 1;
+                g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -338,17 +338,17 @@ MATCH static void Scene_Battle28Part2Run(void) {
                 break;
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 2) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_GARR) {
                     UI_MessageStartArea(MSG_SCENA06_037);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 5) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_MOMO) {
                     UI_MessageStartArea(MSG_SCENA06_036);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 1) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_NINA_YOUNG) {
                     UI_MessageStartArea(MSG_SCENA06_035);
                 }
             }

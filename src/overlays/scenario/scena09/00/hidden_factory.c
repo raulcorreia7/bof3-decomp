@@ -134,7 +134,7 @@ MATCH static void Scene_HiddenFactoryPart1Run(void) {
         case 33:
             g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
             if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = 1;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x3B2;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -198,7 +198,7 @@ MATCH static void Scene_HiddenFactoryPart1Run(void) {
         case 43:
             g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
             if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = 1;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -465,7 +465,7 @@ MATCH static void Scene_HiddenFactoryPart3Run(void) {
             Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_HUGE_SLUG, TO_COORD(9) + COORD_HALF, TO_COORD(52) + COORD_HALF, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             break;
         case 31:
-            g_GameFlags |= 8;
+            g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
@@ -485,7 +485,7 @@ MATCH static void Scene_HiddenFactoryPart3Run(void) {
                 break;
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] != 7) {
+                if (g_PartyFieldOrder[i] != CHAR_ID_RYU_ADULT) {
                     continue;
                 }
                 g_Self                        = (Actor*)&g_Game.members[i];
@@ -510,22 +510,22 @@ MATCH static void Scene_HiddenFactoryPart3Run(void) {
                 break;
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 2) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_GARR) {
                     UI_MessageStartArea(MSG_SCENA09_048);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 4) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_REI) {
                     UI_MessageStartArea(MSG_SCENA09_047);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 8) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_NINA_ADULT) {
                     UI_MessageStartArea(MSG_SCENA09_046);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == 5) {
+                if (g_PartyFieldOrder[i] == CHAR_ID_MOMO) {
                     UI_MessageStartArea(MSG_SCENA09_045);
                 }
             }
@@ -569,7 +569,7 @@ MATCH static void Scene_HiddenFactoryPart3Run(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x17);
-            g_GameFlags ^= 8;
+            g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
             Game_ClearScriptActive();
             SCENARIO_RETURN_TO_START();
             break;

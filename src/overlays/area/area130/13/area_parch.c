@@ -173,7 +173,7 @@ MATCH static void Area_ParchSpawnEffect78(void) {
     index = Actor_FindFreeSpawned();
     if (index != GAME_NONE) {
         slot               = &g_SpawnedActors[index];
-        slot->header.flags = 1;
+        slot->header.flags = ACTOR_FLAG_IN_USE;
         slot->type         = 0x78;
         work               = SELF(Actor);
         WorldPos_Copy(&slot->pos, &work->pos);

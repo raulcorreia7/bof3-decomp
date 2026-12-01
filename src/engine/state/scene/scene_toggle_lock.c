@@ -25,7 +25,7 @@ MATCH void Scene_StartToggleLock(s32 frames) {
 
     index = Actor_FindFreeSpawned() & BYTE_MASK;
     if (index != GAME_NONE) {
-        g_SpawnedActors[index].header.flags = 1;
+        g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 4;
         g_SpawnedActors[index].layer        = frames;
         SYS_SetFlag(g_SceneEventFlags, 28);

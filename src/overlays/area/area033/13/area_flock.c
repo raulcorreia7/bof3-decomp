@@ -32,7 +32,7 @@ MATCH static void func_801F4544(void) {
     s32 row_offset;
     s32 map_offset;
 
-    if (g_Characters[0].character_id == 9 || (g_ScenarioState.flags_01 & 0x1) != 0) {
+    if (g_Characters[0].character_id == CHAR_ID_RYU_PAJAMAS || (g_ScenarioState.flags_01 & 0x1) != 0) {
         Actor_Clear();
         return;
     }

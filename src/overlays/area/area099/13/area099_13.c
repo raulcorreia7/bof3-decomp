@@ -24,7 +24,7 @@ MATCH void Area_StartTurnScript(void) {
     slot                          = Actor_FindFreeSpawned();
     SELF(Actor)->param.actor_slot = slot;
     if (SELF(Actor)->param.actor_slot != GAME_NONE) {
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 0x1B;
     }
 }

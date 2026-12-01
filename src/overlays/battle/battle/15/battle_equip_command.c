@@ -107,7 +107,7 @@ MATCH void Battle_SelectEquipSlot(void) {
     if ((held & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0u) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         cursor_value                            = g_UIPanelTasks[17].v.equip.first;
-        g_UIPanelTasks[17].v.equip.category     = 0;
+        g_UIPanelTasks[17].v.equip.category     = ITEM_CATEGORY_ITEM;
         g_UIPanelTasks[17].flags                = 0;
         D_80148654                              = 0;
         counter                                 = (u8*)&g_Battle.ui_mode;

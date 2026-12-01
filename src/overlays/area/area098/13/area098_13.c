@@ -29,7 +29,7 @@ MATCH void func_801F2C48(void) {
         src                 = (SpawnedActor*)&g_Game.members[option_flags];
         *spawned_actor      = *src;
         actor               = (Actor*)spawned_actor;
-        actor->header.flags = 1;
+        actor->header.flags = ACTOR_FLAG_IN_USE;
         actor->header.mode  = 2;
         actor->header.step  = 0;
         actor->work[2]      = ACTOR_TYPE_FACING_PROBE;

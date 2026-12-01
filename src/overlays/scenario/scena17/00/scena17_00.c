@@ -71,7 +71,7 @@ MATCH static void Scene_EndingRunPartOne(void) {
 MATCH static void func_801F7924(void) {
     s8* step;
 
-    if (g_SysThreads[2].state == 0) {
+    if (WINDOW_EFFECT_IDLE()) {
         g_AreaScrollTargetX = TO_COORD(176);
         g_AreaScrollTargetY = TO_COORD(19) + COORD_HALF;
         Area_InitMapRenderer();
@@ -85,7 +85,7 @@ MATCH static void func_801F7924(void) {
 }
 
 MATCH static void func_801F79AC(void) {
-    if ((g_SysThreads[2].state == 0) && (EMI_IsReady() != 0)) {
+    if ((WINDOW_EFFECT_IDLE()) && (EMI_IsReady() != 0)) {
         g_ScenarioState.step = 0x5A;
         g_ScenarioState.state_04 += 1;
     }
@@ -274,7 +274,7 @@ MATCH static void func_801F7FF0(void) {
     s8* stage;
     u32 row;
 
-    if (g_SysThreads[2].state == 0) {
+    if (WINDOW_EFFECT_IDLE()) {
         bgm = &g_SndBGMId;
         row = *bgm * 4;
         SND_SeqStop(g_SelectionSepSlots[row], g_SelectionSequences[row]);
@@ -321,7 +321,7 @@ MATCH static void Scene_WaitEndingXA(void) {
 MATCH static void Scene_EndingRollRun(void) {
     s8* stage;
 
-    if (g_SysThreads[2].state == 0) {
+    if (WINDOW_EFFECT_IDLE()) {
         stage                    = &D_80146873;
         g_ScenarioState.state_04 = 0;
         *stage                   = *stage + 1;
@@ -352,7 +352,7 @@ MATCH static void func_801F81F8(void) {
 }
 
 MATCH static void func_801F8274(void) {
-    if (g_SysThreads[2].state == 0) {
+    if (WINDOW_EFFECT_IDLE()) {
         g_ScenarioState.step = 0;
         g_ScenarioState.state_04 += 1;
     }
@@ -495,7 +495,7 @@ MATCH static void Scene_EndingStopBgm(void) {
     s8* state;
     u8* bgm;
 
-    if (g_SysThreads[2].state == 0) {
+    if (WINDOW_EFFECT_IDLE()) {
         bgm = &g_SndBGMId;
         SND_SeqStop(g_BGMTracks[*bgm].sep_slot, g_BGMTracks[*bgm].sequence);
         *bgm = GAME_NONE;
@@ -810,7 +810,7 @@ MATCH static void Scene_EnterSaveMenu(void) {
     g_GameAreaId = AREA_ID_DRAGNIER_SURFACE;
     Game_ClearScriptActive();
     g_Game.members[0].pos.x.fixed = TO_COORD(15);
-    g_Game.members[0].facing      = 3;
+    g_Game.members[0].facing      = FACING_RIGHT;
     g_SndBGMId                    = 0x6F;
     g_ScenarioState.scenario_id   = 15;
     D_8014865C                    = -2;

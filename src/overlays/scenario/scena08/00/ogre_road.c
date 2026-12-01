@@ -27,7 +27,7 @@ MATCH static void Scene_OgreRoadRun(void) {
                 slot       = Actor_FindFreeSpawned();
                 D_801FEA6C = slot;
                 if (slot != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags         = 1;
+                    g_SpawnedActors[slot].header.flags         = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FEA6C].type           = 0x13;
                     g_SpawnedActors[D_801FEA6C].camera_angle.x = -0x318;
                     g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
@@ -43,14 +43,14 @@ MATCH static void Scene_OgreRoadRun(void) {
                 g_ScratchPad.cells.bytes[0] = slot;
                 if (slot != GAME_NONE) {
                     actor               = &g_SpawnedActors[slot];
-                    actor->header.flags = 1;
+                    actor->header.flags = ACTOR_FLAG_IN_USE;
                     actor->type         = 0x5F;
                     actor->header.mode  = 0;
                 }
                 slot       = Actor_FindFreeSpawned();
                 D_801FEA6C = slot;
                 if (slot != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags         = 1;
+                    g_SpawnedActors[slot].header.flags         = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FEA6C].type           = 0x13;
                     g_SpawnedActors[D_801FEA6C].camera_angle.x = g_AreaCameraAngle.vx;
                     g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
@@ -66,7 +66,7 @@ MATCH static void Scene_OgreRoadRun(void) {
                 slot       = Actor_FindFreeSpawned();
                 D_801FEA6C = slot;
                 if (slot != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags         = 1;
+                    g_SpawnedActors[slot].header.flags         = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FEA6C].type           = 0x13;
                     g_SpawnedActors[D_801FEA6C].camera_angle.x = -0x2AA;
                     g_SpawnedActors[D_801FEA6C].camera_angle.y = 0;

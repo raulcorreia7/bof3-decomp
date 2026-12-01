@@ -123,14 +123,14 @@ MATCH static void Area_GarrFightBlinkStart(void) {
         return;
     }
 
-    g_Actors[SELF(Actor)->work[0]].header.flags = 1;
+    g_Actors[SELF(Actor)->work[0]].header.flags = ACTOR_FLAG_IN_USE;
     SELF(Actor)->work[1]                        = Actor_FindFreeField();
     if (SELF(Actor)->work[1] == GAME_NONE) {
         g_Actors[SELF(Actor)->work[0]].header.flags = 0;
         return;
     }
 
-    g_Actors[SELF(Actor)->work[1]].header.flags = 1;
+    g_Actors[SELF(Actor)->work[1]].header.flags = ACTOR_FLAG_IN_USE;
     work                                        = g_Self;
     if (work->param.value != 0) {
         selector = g_Game.members[0].unk_4B;
@@ -234,7 +234,7 @@ MATCH static void func_801F38F0(void) {
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
     slot                          = SELF(Actor)->param.actor_slot;
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags                  = 1;
+        g_SpawnedActors[slot].header.flags                  = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type = 0x47;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].link = 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
@@ -249,7 +249,7 @@ MATCH static void func_801F39F4(void) {
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
     slot                          = SELF(Actor)->param.actor_slot;
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags                  = 1;
+        g_SpawnedActors[slot].header.flags                  = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type = 0x47;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].link = 0;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));

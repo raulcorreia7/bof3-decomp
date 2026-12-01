@@ -47,7 +47,7 @@ MATCH static void Scene_ManorCutsceneRun(void) {
             if (g_Game.party_size == 3) {
                 g_ScenarioState.step = 5;
                 Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5E), TO_COORD(0x49), 0x8E);
-            } else if (g_PartyFieldOrder[0] == 0) {
+            } else if (g_PartyFieldOrder[0] == CHAR_ID_RYU_YOUNG) {
                 g_ScenarioState.step = 5;
                 Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5E), TO_COORD(0x49), 0x8C);
             } else {
@@ -65,7 +65,7 @@ MATCH static void Scene_ManorCutsceneRun(void) {
             break;
         case 10:
             Game_SetScriptActive();
-            g_GameFlags |= 8;
+            g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             SYS_SetFlag(g_SceneFlags, 0x18);
             Scene_SetupParty(0x11);
             g_ScenarioState.step = 0xB;
@@ -83,7 +83,7 @@ MATCH static void Scene_ManorCutsceneRun(void) {
                     SND_SeqFadeOut(0, 0, 4, 0x1E);
                     func_801C16B8();
                     g_ScenarioState.step = 0;
-                    g_GameFlags ^= 8;
+                    g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
                 }
             }
             if (g_ScriptVars[0] == 6) {
@@ -91,7 +91,7 @@ MATCH static void Scene_ManorCutsceneRun(void) {
                 g_ScriptVars[2] = 0;
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();
-                g_GameFlags ^= 8;
+                g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
             }
             break;
     }

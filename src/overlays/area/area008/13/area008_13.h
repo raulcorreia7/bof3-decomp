@@ -105,7 +105,7 @@ static inline void FieldActivateActor(void) {
         return;
     }
     s = &g_Actors[SELF(Actor)->param.value];
-    s->header.flags |= 0x40;
+    s->header.flags |= ACTOR_FLAG_HIDDEN;
     s               = SELF(Actor);
     index           = s->param.value;
     g_ScriptVars[2] = 3;

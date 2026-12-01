@@ -7,7 +7,7 @@ MATCH static void Actor_Spawn(void) {
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
     if (slot != GAME_NONE) {
         spawned_actor               = &g_SpawnedActors[slot];
-        spawned_actor->header.flags = 1;
+        spawned_actor->header.flags = ACTOR_FLAG_IN_USE;
         spawned_actor->type         = 0x44;
     }
 }

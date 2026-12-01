@@ -10,7 +10,7 @@ MATCH static void Area_SpawnLinkedEffect(void) {
     if (actor_slot == GAME_NONE) {
         return;
     }
-    g_SpawnedActors[actor_slot].header.flags          = 1;
+    g_SpawnedActors[actor_slot].header.flags          = ACTOR_FLAG_IN_USE;
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type = 0x3C;
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].link = g_CurrentActor - g_Actors;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
@@ -24,7 +24,7 @@ MATCH static void func_801F2CF4(void) {
     index                       = Actor_FindFreeSpawned();
     g_ScratchPad.cells.bytes[0] = index;
     if (index != GAME_NONE) {
-        g_SpawnedActors[index].header.flags               = 1;
+        g_SpawnedActors[index].header.flags               = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type = 0x25;
     }
 }

@@ -50,7 +50,7 @@ MATCH static void Shisu_FadeInStart(void) {
 
 MATCH static void Shisu_FadeInWait(void) {
     Menu_DrawClutStrip(g_WindowClut);
-    if (g_SysThreads[2].state == 0) {
+    if (WINDOW_EFFECT_IDLE()) {
         u8* step = &g_MenuStep.step;
 
         g_MenuStep.sub_step = 0;
@@ -76,7 +76,7 @@ MATCH static void Shisu_FadeOutStart(void) {
 }
 
 MATCH static void Shisu_FadeOutWait(void) {
-    if (g_SysThreads[2].state == 0) {
+    if (WINDOW_EFFECT_IDLE()) {
         u8* step = &g_MenuStep.step;
 
         g_MenuStep.sub_step      = 0;

@@ -50,7 +50,7 @@ MATCH static void Area_SteelBeachSpawnEffectBA(void) {
         return;
     }
     slot               = &g_SpawnedActors[actor_slot];
-    slot->header.flags = 1;
+    slot->header.flags = ACTOR_FLAG_IN_USE;
     slot->type         = 0xBA;
 }
 

@@ -99,10 +99,10 @@ MATCH void Battle_StartEscapeScroll(void) {
     if (g_Game.members[0].u.turn.command.type == BATTLE_COMMAND_ITEM) {
         Battle_RestoreItem(D_80145FB2, g_Game.members[0].u.turn.command.id);
     }
-    if (g_Game.members[1].u.turn.command.type == 5) {
+    if (g_Game.members[1].u.turn.command.type == BATTLE_COMMAND_ITEM) {
         Battle_RestoreItem(g_Game.members[1].u.turn.choice, g_Game.members[1].u.turn.command.id);
     }
-    if (g_Game.members[2].u.turn.command.type == 5) {
+    if (g_Game.members[2].u.turn.command.type == BATTLE_COMMAND_ITEM) {
         Battle_RestoreItem(g_Game.members[2].u.turn.choice, g_Game.members[2].u.turn.command.id);
     }
     count = 0;

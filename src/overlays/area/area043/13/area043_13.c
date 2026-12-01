@@ -49,7 +49,7 @@ MATCH void func_801F2D0C(void) {
     SELF(Actor)->scale.y += 2048;
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0x80808000) {
         GFX_PaletteFreeFade(g_CurrentActor->fade_slot);
-        SELF(Actor)->header.flags |= 0x40;
+        SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
         SELF(Actor)->work[1] = 0;
     } else {
         g_CurrentActor->unk_7E -= 2;

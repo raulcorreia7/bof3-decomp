@@ -22,7 +22,7 @@ MATCH static void Scene_FairyVillageDolphinRun(void) {
             }
             break;
         case 3:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScriptVars[0]++;
                 func_801C16B8();
                 SND_BGMPause(g_SndBGMId);
@@ -37,20 +37,20 @@ MATCH static void Scene_FairyVillageDolphinRun(void) {
                 g_ScenarioState.flags_01 &= 0xFE;
                 SYS_SetFlag(g_SceneFlags, 2);
                 Game_RequestAreaChange(AREA_ID_FAIRY_VILLAGE_DOLPHIN, TO_COORD(0x2D) + COORD_HALF, TO_COORD(0x5E), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
-                g_GameArea.request_type = 0xFF;
-                g_GameArea.entry_mode   = 0xFF;
+                g_GameArea.request_type = GAME_NONE;
+                g_GameArea.entry_mode   = GAME_NONE;
                 g_ScenarioState.step    = 5;
             }
             break;
         case 5:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 6;
             }
             break;
         case 6:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScriptVars[0]++;
                 Game_ClearScriptActive();
                 g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;

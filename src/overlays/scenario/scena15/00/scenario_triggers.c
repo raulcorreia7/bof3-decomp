@@ -33,7 +33,7 @@ MATCH static void Scene_Mode6Run(void) {
             }
             slot = Actor_FindFreeSpawned();
             if (slot != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0xA9;
             }
             g_ScenarioState.step = 3;
@@ -77,7 +77,7 @@ MATCH static void Scene_Mode6Run(void) {
             }
             slot = Actor_FindFreeSpawned();
             if (slot != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0xA8;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -107,7 +107,7 @@ MATCH static void Scene_Mode6Run(void) {
             }
             slot = Actor_FindFreeSpawned();
             if (slot != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0xAA;
             }
             SND_SeqStop(0, 0);
@@ -148,7 +148,7 @@ MATCH static void Scene_Mode6Run(void) {
             }
             slot = Actor_FindFreeSpawned();
             if (slot != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0xAB;
             }
             g_ScenarioState.timer_06 = 0x3C;
@@ -238,7 +238,7 @@ MATCH static void Scene_Mode6Run(void) {
             }
             slot = Actor_FindFreeSpawned();
             if (slot != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0xAD;
             }
             g_ScenarioState.step = 0x1B;
@@ -257,7 +257,7 @@ MATCH static void Scene_Mode6Run(void) {
             }
             slot = Actor_FindFreeSpawned();
             if (slot != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0xAE;
             }
             g_ScenarioState.timer_06 = 0xC;
@@ -493,7 +493,7 @@ MATCH s32 Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link) {
 
     slot = Actor_FindFreeSpawned();
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].pos.x.fixed  = x;
         g_SpawnedActors[slot].type         = 0x9E;
         g_SpawnedActors[slot].pos.y.fixed  = y;
