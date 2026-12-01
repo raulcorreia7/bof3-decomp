@@ -32,3 +32,4 @@ g_PlCharGarrRouteModeHandlers = { addr = 0x801CFDAC, source = "table PlChar_RunG
 g_PlCharGarrFieldTaskModeHandlers = { addr = 0x801CFDB8, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CFDC0, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CFDCC, source = "table of PlChar_RunCharacterMode" }
+func_801B2D54 = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
