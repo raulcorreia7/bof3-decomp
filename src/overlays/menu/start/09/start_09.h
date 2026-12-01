@@ -39,10 +39,6 @@
 #define SAVE_ICON_COUNT          3
 #define SAVE_HEADER_SIZE         0x200
 
-typedef enum TimFlags {
-    TIM_FLAG_CLUT = 1 << 3,
-} TimFlags;
-
 typedef struct SaveFile {
     char name[SAVE_DIR_NAME_MAX];
     s32  size;
@@ -89,7 +85,7 @@ ASSERT_SIZE(SaveIcon, SAVE_ICON_SIZE);
 
 typedef struct {
     u32 magic; /* 0x00 0x10 = TIM magic */
-    u32 flags; /* 0x04 TimFlags; bits 0-2 0 = 4bpp */
+    u32 flags; /* 0x04 bit 3 = has CLUT; bits 0-2 0 = 4bpp */
 } TimHeader;
 
 ASSERT_OFFSET(TimHeader, magic, 0x00);

@@ -339,21 +339,6 @@ typedef struct AreaMapObjectHeader {
 
 ASSERT_SIZE(AreaMapObjectHeader, AREA_MAP_OBJECT_HEADER_SIZE);
 
-/* `0x800E3800` - the scene table: a `u32` count then 8-byte records.
- * `exe/slus_004_22@0x8014DD3C` copies `script_section` to work+0x2C;
- * `@0x8014D6DC` uses it as a script-table directory index and
- * `@0x80167E00` compares it before resolving the record id in a terminated
- * list. `g_SceneActorDefs` publishes the record array at `0x800E3800 + 4`. */
-typedef enum SpriteTextureMode {
-    SPRITE_TEXTURE_MODE_0  = 0,
-    SPRITE_TEXTURE_MODE_1  = 1,
-    SPRITE_TEXTURE_MODE_2  = 2,
-    SPRITE_TEXTURE_MODE_3  = 3,
-    SPRITE_TEXTURE_MODE_4  = 4,
-    SPRITE_TEXTURE_MODE_9  = 9,
-    SPRITE_TEXTURE_MODE_10 = 10,
-} SpriteTextureMode;
-
 typedef struct AreaActorDef {
     u16 id;             /* 0x00 - match key in @0x8014DD3C and @0x80167E00 */
     u16 clut_select;    /* 0x02 - low byte to work+0x27; the u16 is work+0x2C */

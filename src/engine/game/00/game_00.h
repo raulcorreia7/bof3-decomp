@@ -191,27 +191,6 @@ ASSERT_OFFSET(TileRuns, runs, 0x2C);
 ASSERT_OFFSET(TileRuns, last_run, 0x31);
 ASSERT_SIZE(TileRuns, 0x34);
 
-/* The party leader's field action on an actor. */
-typedef enum AreaActionStep {
-    AREA_ACTION_STEP_ROLL,
-    AREA_ACTION_STEP_SMALL_FIND,
-    AREA_ACTION_STEP_LARGE_FIND,
-    AREA_ACTION_STEP_NONE,
-    AREA_ACTION_STEP_MESSAGE,
-    AREA_ACTION_STEP_COUNT
-} AreaActionStep;
-
-/* The variant that fades the actor's tint back after the find. */
-typedef enum AreaActionFadeStep {
-    AREA_ACTION_FADE_STEP_ROLL,
-    AREA_ACTION_FADE_STEP_NONE,
-    AREA_ACTION_FADE_STEP_SMALL_FIND,
-    AREA_ACTION_FADE_STEP_LARGE_FIND,
-    AREA_ACTION_FADE_STEP_MESSAGE,
-    AREA_ACTION_FADE_STEP_FADE,
-    AREA_ACTION_FADE_STEP_COUNT
-} AreaActionFadeStep;
-
 /* Route step handler: advances one script cursor and reports a byte result. */
 
 /* An area script call: the area load record names the routine. */

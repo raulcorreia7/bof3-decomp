@@ -66,24 +66,6 @@ typedef enum DragonForm {
     DRAGON_FORM_PYGMY          = 14, /* Mutant, unnamed gene */
 } DragonForm;
 
-/* Affinity columns, in the order the dragon-id selection reads them: five elements, then five stats, then the four form affinities. */
-typedef enum GeneAffinity {
-    GENE_AFFINITY_FLAME        = 0,
-    GENE_AFFINITY_FROST        = 1,
-    GENE_AFFINITY_THUNDER      = 2,
-    GENE_AFFINITY_SHADOW       = 3,
-    GENE_AFFINITY_RADIANCE     = 4,
-    GENE_AFFINITY_HP           = 5,
-    GENE_AFFINITY_POWER        = 6,
-    GENE_AFFINITY_DEFENSE      = 7,
-    GENE_AFFINITY_SPEED        = 8,
-    GENE_AFFINITY_INTELLIGENCE = 9,
-    GENE_AFFINITY_DRAGON       = 10,
-    GENE_AFFINITY_WARRIOR      = 11,
-    GENE_AFFINITY_COUNTER      = 12,
-    GENE_AFFINITY_BEHEMOTH     = 13,
-} GeneAffinity;
-
 typedef struct Gene {
     u8 gene_index;
 } Gene;
