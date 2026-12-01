@@ -4,7 +4,7 @@ MATCH static void Scene_DrawScanBar(ScanBar* bar) {
     POLY_G4* poly;
     u8       parity;
     /* FAKE: the retail frame holds 0x10 bytes no statement explains. */
-    FAKE_STACK_PADS(u8, 0x10);
+    FAKE_STACK_PAD(u8, 0x10);
 
     parity = g_FrameCount & 1;
     poly   = (POLY_G4*)g_GfxPrimCursor;

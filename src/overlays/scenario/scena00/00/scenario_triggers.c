@@ -25,7 +25,7 @@ MATCH void func_801FB924(void) {
         base = &g_PartyPos.y.fixed;
         g_AreaFocus.y.fixed += TO_COORD(32);
         /* FAKE: barrier keeps the D_80147B28 load after the focus y store. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         D_80147B28 += TO_COORD(32);
         base[0] += TO_COORD(32);
         Area_CellRefreshGrid();

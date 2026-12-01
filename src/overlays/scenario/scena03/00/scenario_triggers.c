@@ -79,10 +79,10 @@ MATCH static void Scene_Mode7Run(void) {
                     g_SpawnedActors[staged_index].type        = 0x22;
                     staged_index                              = *staged_slot;
                     g_SpawnedActors[staged_index].pos.x.fixed = 0x230000;
-                    FAKE_BARRIER(); /* FAKE: retain the staged slot reload after x. */
+                    FAKE_KEEP_ORDER(); /* FAKE: retain the staged slot reload after x. */
                     staged_index                              = *staged_slot;
                     g_SpawnedActors[staged_index].pos.y.fixed = 0x4F0000;
-                    FAKE_BARRIER(); /* FAKE: retain the staged slot reload after y. */
+                    FAKE_KEEP_ORDER(); /* FAKE: retain the staged slot reload after y. */
                     staged_index                              = *staged_slot;
                     g_SpawnedActors[staged_index].pos.z.fixed = TO_COORD(0x480);
                 }

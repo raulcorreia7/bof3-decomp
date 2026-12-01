@@ -221,7 +221,7 @@ INCLUDE_ASM(Menu_DrawButtonConfigRow);
 MATCH static void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {
     char captions[8][3] = {"\x80", "\x81", "\x82", "\x83", "L", "R", "1", "2"};
     /* FAKE: retail keeps the row y in s0. */
-    FAKE_REG(u16, y, "s0");
+    FAKE_PIN_REG(u16, y, "s0");
 
     y = caption_y;
     if (flags & 0x20) {

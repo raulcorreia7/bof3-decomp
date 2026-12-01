@@ -378,7 +378,7 @@ MATCH void func_801D3884(void) {
         g_UIPanelTasks[14].v.equip.member = 0xFF;
         state                             = &g_MenuStep.state;
         /* FAKE: scheduler hoists the state load past the stores. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         g_UIPanelTasks[14].v.equip.first = g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group;
         *state += 1;
         return;
@@ -539,7 +539,7 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
     u8** records;
     u16* pad;
     /* FAKE: retail keeps the toggle in s1; the best pure form (no pins) scores 16 rows. */
-    FAKE_REG(s8*, toggle, "s1");
+    FAKE_PIN_REG(s8*, toggle, "s1");
 
     Menu_DrawClutStrip(g_WindowClut);
     slot = &D_80148624;
@@ -748,7 +748,7 @@ MATCH static void Menu_ItemsOpenPanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.row = 0;
     {
         /* FAKE: keep the retail byte value in $a0 across both stores. */
-        FAKE_REG(u8, byte, "a0");
+        FAKE_PIN_REG(u8, byte, "a0");
 
         byte                                                          = 0xFF;
         g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = byte;
@@ -779,7 +779,7 @@ MATCH static void Menu_ItemsOpenPanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].mode                = MENU_START_MODE_CURSOR;
     D_80148627                                                  = 0;
     /* FAKE: keep the updated record pointer for the final store. */
-    FAKE_OPAQUE(ptr);
+    FAKE_HIDE_VALUE(ptr);
     ptr[0x48] = 0;
 }
 

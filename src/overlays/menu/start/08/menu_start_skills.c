@@ -393,7 +393,7 @@ MATCH void func_801D7E4C(void) {
 MATCH void func_801D8188(void) {
     u8* slot = &g_UIPanelTasks[21].active;
     /* FAKE: branch-select byte pinned to s0; gcc swaps s0/s1 without it (94.78%). */
-    FAKE_REG(s8*, toggle, "s0");
+    FAKE_PIN_REG(s8*, toggle, "s0");
     u16* key;
     u8*  count;
     s16  bar;
@@ -401,7 +401,7 @@ MATCH void func_801D8188(void) {
 
     Menu_DrawClutStrip(g_WindowClut);
     /* FAKE: hides slot's constant so the bar read stays s1-relative; pure form 87.93%. */
-    FAKE_OPAQUE(slot);
+    FAKE_HIDE_VALUE(slot);
     bar                                                       = *(u16*)(slot - 0x164);
     *slot                                                     = 1;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x31;
@@ -531,7 +531,7 @@ MATCH void func_801D8680(void) {
     FAKE_HOLD(flag_value, 0xFF);
     panel  = &D_801484CC;
     *panel = 0x18;
-    FAKE_USE(flag_value);
+    FAKE_KEEP_LIVE(flag_value);
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 1;
     task                                           = (MenuPanelTask*)&panel[0x76];
     g_UIPanelTasks[18].v.work[4]                   = flag_value;

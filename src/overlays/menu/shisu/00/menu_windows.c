@@ -98,7 +98,7 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     s32        text_x;
     s32        exp_value;
     /* FAKE: retail reserves 24 frame bytes between the outgoing arguments and the saved registers that no statement in the body uses. */
-    FAKE_STACK_PADS(u8, 24);
+    FAKE_STACK_PAD(u8, 24);
 
     UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x65, 0x25, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
     character = (Character*)CHARACTER_BLOCK->records[index];

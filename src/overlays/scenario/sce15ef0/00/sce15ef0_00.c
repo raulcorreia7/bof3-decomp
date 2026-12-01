@@ -130,7 +130,7 @@ MATCH static void Scene_Scenario15FanDrawPanels(s32 value) {
     s32      tpage;
     u8       i;
     /* FAKE: retail reserves 8 more frame bytes than the cell position takes, between the point rows and the saved registers. */
-    FAKE_STACK_PADS(u8, 8);
+    FAKE_STACK_PAD(u8, 8);
 
     front[0] = back[0] = TO_COORD(44) + COORD_HALF;
     front[1] = back[1] = TO_COORD(113) + COORD_HALF;

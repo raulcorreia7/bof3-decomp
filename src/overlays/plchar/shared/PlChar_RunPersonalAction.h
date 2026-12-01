@@ -8,7 +8,7 @@ MATCH void PlChar_RunPersonalAction(void) {
     s32 x;
     s32 y;
     /* FAKE: retail keeps the slot byte in $s0 and its sign-extended index in $s1; pure C swaps the pair (best 10 of 147 rows differ). */
-    FAKE_REG(s8, slot, "s0");
+    FAKE_PIN_REG(s8, slot, "s0");
 
     if (SELF(Actor)->counter != 0) {
         SELF(Actor)->counter--;

@@ -264,7 +264,7 @@ MATCH void func_801F77EC(void) {
 /* func_801F78F4 */
 MATCH void Scene_PathSpawnParticles(void) {
     /* FAKE: retail reserves 16 bytes of unused stack. */
-    FAKE_STACK_PADS(u8, 16);
+    FAKE_STACK_PAD(u8, 16);
     ScenePath*     work;
     SceneParticle* particle;
     u8             i;
@@ -314,7 +314,7 @@ MATCH void func_801F7AC8(void) {
 
 MATCH void func_801F7B00(void) {
     /* FAKE: unused frame, 16 bytes; `particle` and `shade` also stay uninitialized when the frame count skips the spawn, as in retail. */
-    FAKE_STACK_PADS(u8, 16);
+    FAKE_STACK_PAD(u8, 16);
     SceneParticle* particle;
     s32            shade;
     s32            height;

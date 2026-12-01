@@ -144,7 +144,7 @@ MATCH void Menu_SkillInkSub2Step0(void) {
     u8   tbl;
     u8   tbl2;
     /* FAKE: pin keeps the shared constant 2 in the retail v1 home. */
-    FAKE_REG(u8, two, "v1");
+    FAKE_PIN_REG(u8, two, "v1");
 
     toggle     = &D_8014865B;
     pad        = &g_PadStates[0].pressed;
@@ -220,7 +220,7 @@ MATCH void Menu_SkillInkSub2Step1(void) {
 MATCH void Menu_SkillInkSub2Step2(void) {
     s32 input;
     /* FAKE: pin keeps the shared 0xFF constant in a0, so its load schedules before the other constants. */
-    FAKE_REG(s32, ff, "a0");
+    FAKE_PIN_REG(s32, ff, "a0");
 
     UI_MessageSetVariable(0, 5, g_Characters[D_801E6264[D_801E625C]].name);
     D_80148340 = 0x75;

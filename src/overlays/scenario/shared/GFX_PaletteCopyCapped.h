@@ -3,7 +3,7 @@
 MATCH static void GFX_PaletteCopyCapped(u32 intensity) {
     s32 component_index;
     /* FAKE: Pin merged accumulator to $a3. */
-    FAKE_REG(u32, merged, "a3");
+    FAKE_PIN_REG(u32, merged, "a3");
     u32                 packed;
     const u16*          src;
     s32                 color;

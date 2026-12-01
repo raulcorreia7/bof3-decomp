@@ -17,7 +17,7 @@ MATCH void Title_UpdateStartButton(void) {
     u16* timer      = (u16*)(front_gate - 0x13);
 
     /* FAKE: block boundary after the base setup keeps the field addresses off the gate base. */
-    FAKE_ORDER_FENCE();
+    FAKE_NEW_BLOCK();
     if (*front_gate != 0u) {
         if ((g_PadStates[0].pressed & INPUT_START) != 0u) {
             if (EMI_IsReady()) {

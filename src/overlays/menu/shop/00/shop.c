@@ -195,7 +195,7 @@ MATCH void Shop_BuyOpen(void) {
         MenuPanelTask* panel;
 
         /* FAKE: an unset panel live at the loop head fixes retail's temp registers; pure C best 73 differing rows. */
-        FAKE_USE(panel);
+        FAKE_KEEP_LIVE(panel);
         i = 0;
         while (i < (u8)Party_CountOrder(PARTY_ORDER_FIELD)) {
             panel                         = &g_UIPanelTasks[i + 3];
@@ -253,7 +253,7 @@ MATCH void Shop_BuyChooseItem(void) {
     g_UIPanelTasks[9].active       = 0;
     if (g_UIPanelTasks[8].state == 0) {
         /* FAKE: block boundary keeps the panel-task stores base-relative off one la. */
-        FAKE_ORDER_FENCE();
+        FAKE_NEW_BLOCK();
         g_UIPanelTasks[21].active = 1;
         g_UIPanelTasks[21].pos.vx = (u16)g_UIPanelTasks[8].pos.vx + 4;
         g_UIPanelTasks[21].pos.vy = (u16)g_UIPanelTasks[8].pos.vy + g_ShopStockIndex * 0xD + 0xA;
@@ -479,7 +479,7 @@ MATCH void Shop_BuyChooseMember(void) {
     g_UIPanelTasks[0].u.addr.unk_10 = 0x4B;
     cursor                          = &D_80148656;
     /* FAKE: block boundary keeps the panel base for the cursor panel store. Pure C: 22 rows. */
-    FAKE_ORDER_FENCE();
+    FAKE_NEW_BLOCK();
     D_80148624                = 0;
     index                     = (s8)*cursor + 3;
     g_UIPanelTasks[20].active = 1;
