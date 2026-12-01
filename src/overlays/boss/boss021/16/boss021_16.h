@@ -25,6 +25,6 @@ void Boss_DoNothing_800C1AB8(void);
 void Boss_DoNothing_800C1AC0(void);
 void Boss_DoNothing_800C1AC8(void);
 
-void Battle_EnemyRunHpChange(void);
+void Battle_EnemyRunHPChange(void);
 
 #endif

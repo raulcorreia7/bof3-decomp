@@ -94,6 +94,6 @@ void Boss_DoNothing_800C210C(void);
 void func_800C203C(void);
 void func_800C20BC(void);
 
-void Battle_EnemyRunHpChange(void);
+void Battle_EnemyRunHPChange(void);
 
 #endif

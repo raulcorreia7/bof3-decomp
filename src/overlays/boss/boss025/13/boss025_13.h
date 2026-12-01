@@ -51,6 +51,6 @@ void Boss_BeydWaitPanel(void);
 void Boss_DoNothing_800C217C(void);
 void func_800C2160(void);
 
-void Battle_EnemyRunHpChange(void);
+void Battle_EnemyRunHPChange(void);
 
 #endif

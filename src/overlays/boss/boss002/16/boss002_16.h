@@ -30,6 +30,6 @@ void Boss_DoNothing_800C1D38(void);
 void Boss_DoNothing_800C1D40(void);
 void Boss_DoNothing_800C1D48(void);
 
-void Battle_EnemyRunHpChange(void);
+void Battle_EnemyRunHPChange(void);
 
 #endif

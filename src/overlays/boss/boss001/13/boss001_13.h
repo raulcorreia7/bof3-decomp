@@ -39,6 +39,6 @@ void func_800C1CE4(void);
 void func_800C1D24(void);
 void func_800C1DE0(void);
 
-void Battle_EnemyRunHpChange(void);
+void Battle_EnemyRunHPChange(void);
 
 #endif

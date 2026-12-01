@@ -545,7 +545,7 @@ Callback D_800C2D60[13] = {func_800C1DC4,         Battle_EnemyDoNothing, Battle_
                            Boss_RunStep_800C1EE4, Battle_EnemyRunCast,   Battle_EnemyRunAction,     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288,
                            Boss_RunStep};
 
-Callback D_800C2D94[6] = {Battle_EnemyEnterStep1, Battle_EnemyRunDamage, Battle_EnemyEnterStep1, Battle_EnemyRunRecoil, func_800C1F28, Battle_EnemyRunHpChange};
+Callback D_800C2D94[6] = {Battle_EnemyEnterStep1, Battle_EnemyRunDamage, Battle_EnemyEnterStep1, Battle_EnemyRunRecoil, func_800C1F28, Battle_EnemyRunHPChange};
 
 Callback g_BossStepHandlers[3] = {func_800C203C, Boss_DoNothing_800C2064, Boss_DoNothing_800C206C};
 Callback D_800C2DB8[3]         = {Boss_ClearAction, func_800C20BC, Boss_DoNothing_800C210C};
