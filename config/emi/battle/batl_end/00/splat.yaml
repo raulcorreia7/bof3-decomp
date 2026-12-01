@@ -2,29 +2,25 @@ sha1: 0599f28de0ba49b4369f007e292038e314ff087d
 symbol_owners:
   - exe/slus_004_22
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, bin, D_801EEC00]
+  - name: main
+    type: code
+    start: 0xC
+    vram: 0x801EEC0C
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0xC, .rodata, battle_levelup]
       - [0x40, .rodata, battle_levelup_data]
       - [0x60, c, battle_victory]
       - [0xD28, c, battle_levelup]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x2098
-    vram: 0x801F0C98
-    align: 4
-    subsegments:
-      - [0x2098, bin, g_BattleVictoryStepHandlers]
-      - [0x20A4, bin, g_BattleVictoryExpStepHandlers]
-      - [0x20B8, bin, g_BattleVictoryLevelUpStepHandlers]
-      - [0x20C0, bin, g_BattleVictoryRewardsStepHandlers]
+      - [0x2098, .data, battle_victory]
       - [0x20D0, bin, g_BattleZennyUnitText]
       - [0x20D4, bin, g_BattleItemIconTextures]
   - [0x20E0, bin, D_801F0CE0]
