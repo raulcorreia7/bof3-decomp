@@ -22,5 +22,5 @@ segments:
     subsegments:
       - [0x21F0, bin, area188_13_payload]
       - [0x21F4, .data, area_black_ship_pulse_handlers]
-      - [0x2204, bin, D_801F4E04]
+      - [0x2204, bin, g_AreaBlackShipLaunchHandlers]
   - [0x3CA4]

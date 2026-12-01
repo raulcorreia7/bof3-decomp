@@ -25,5 +25,5 @@ segments:
       - [0x282C, .data, area151_13_handlers]
       - [0x2868, bin, D_801F5468]
       - [0x28D8, .data, area151_13_handlers_2]
-      - [0x28E4, bin, D_801F54E4]
+      - [0x28E4, bin, g_FlockVelocity]
   - [0x290E]

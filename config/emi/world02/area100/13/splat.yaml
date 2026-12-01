@@ -21,6 +21,6 @@ segments:
     align: 4
     subsegments:
       - [0x147C, .data, area100_13_handlers]
-      - [0x1484, bin, D_801F4084]
+      - [0x1484, bin, g_AreaModeHandlers]
       - [0x2368, .data, area100_13_handlers_2]
   - [0x2370]

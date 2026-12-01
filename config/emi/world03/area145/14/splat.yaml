@@ -22,5 +22,5 @@ segments:
       - [0x284C, .data, area145_14_handlers_2]
       - [0x285C, bin, D_801F545C]
       - [0x3094, .data, area_sub_step_handlers]
-      - [0x309C, bin, D_801F5C9C]
+      - [0x309C, bin, g_PartyMemberMessages]
   - [0x312C]
