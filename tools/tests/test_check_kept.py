@@ -9,6 +9,7 @@ from check_kept import (
     Entities,
     Snapshot,
     compare,
+    owner_files,
     parse_layouts,
     rename_problems,
     run_clang,
@@ -215,3 +216,24 @@ def test_a_record_folded_into_a_role_typedef_needs_its_line_unless_every_member_
     assert compare(before, after, set(), folds={"Anchor": "Vec12"}) == []
     generic.record_sizes["Vec12"] = 16
     assert compare(before, after, set(), folds={"Anchor": "Vec12"}) != []
+
+
+def test_a_renamed_to_name_declared_in_an_untouched_header_is_accepted(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "src" / "engine").mkdir(parents=True)
+    (tmp_path / "src" / "engine" / "owner.h").write_text("void UI_Draw(void);\n")
+    (tmp_path / "src" / "engine" / "other.h").write_text("void Other(void);\n")
+    (tmp_path / "src" / "a.c").write_text("void f(void) { UI_Draw(); }\n")
+    assert owner_files(tmp_path, {"UI_Draw"}, {"src/a.c"}) == {"src/engine/owner.h"}
+    before = snapshot(
+        Entities(functions={"func_801D0000": "a.h"}), {"a.c": {"func_801D0000"}}
+    )
+    found = Entities(functions={"UI_Draw": "src/engine/owner.h"})
+    renames = {"func_801D0000": "UI_Draw"}
+    seen = snapshot(found, {"a.c": {"UI_Draw"}})
+    assert rename_problems(renames, before, seen) == {}
+    lost = snapshot(Entities(), {"a.c": {"UI_Draw"}})
+    assert rename_problems(renames, before, lost) == {
+        "func_801D0000": "Renamed: func_801D0000 -> UI_Draw, but func_801D0000 is a function and UI_Draw is not"
+    }

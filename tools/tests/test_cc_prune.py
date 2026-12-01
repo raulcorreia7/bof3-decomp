@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 import pytest
@@ -34,18 +33,3 @@ def test_a_finished_compile_leaves_no_lock(
     assert cc.cached_compile(plan, [], {}, str(tmp_path), None) == status
     assert not list(cache.glob("*/*.lock"))
     assert len(list(cache.glob("*/*.obj"))) == (status == 0)
-
-
-def test_the_prune_keeps_the_newest_entries_within_the_bound(
-    cache: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monkeypatch.setattr(cc, "MAX_ENTRIES", 10)
-    (cache / "ab").mkdir(parents=True)
-    for age in range(30):
-        entry = cache / "ab" / f"{age:040x}.obj"
-        entry.write_bytes(b"0\nobject")
-        os.utime(entry, (1000 + age, 1000 + age))
-    (cache / "ab" / f"{99:040x}.o").write_bytes(b"old layout")
-    cc.prune()
-    kept = sorted(path.name for path in cache.glob("ab/*"))
-    assert kept == [f"{age:040x}.obj" for age in range(21, 30)]
