@@ -49,10 +49,10 @@ MATCH s32 Area_SwitchHook(s32 cell_x, s32 cell_y) {
     s32 roll;
     u8* flag_id;
 
-    if ((cell_x & 0xFF) != 0x1C) {
+    if ((cell_x & BYTE_MASK) != 0x1C) {
         return 0;
     }
-    if ((cell_y & 0xFF) != 6) {
+    if ((cell_y & BYTE_MASK) != 6) {
         return 0;
     }
     if (g_Game.members[0].facing != FACING_RIGHT) {

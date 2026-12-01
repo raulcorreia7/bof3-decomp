@@ -205,21 +205,21 @@ MATCH s32 Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode) {
             bundle     = AREA_MAP_BUNDLE;
             rect       = (s32*)(bundle->tile_offsets[sel][1] * 4 + ((part_word & 0x7FF) * 8 + (u32)bundle));
             uv[1].at.u = *rect >> 24;
-            uv[1].at.v = (*rect >> 16) & 0xFF;
-            uv[2].at.u = (*rect >> 8) & 0xFF;
-            uv[2].at.v = *rect & 0xFF;
+            uv[1].at.v = (*rect >> 16) & BYTE_MASK;
+            uv[2].at.u = (*rect >> 8) & BYTE_MASK;
+            uv[2].at.v = *rect & BYTE_MASK;
             rect++;
             uv[3].at.u = *rect >> 24;
-            uv[3].at.v = (*rect >> 16) & 0xFF;
-            uv[4].at.u = (*rect >> 8) & 0xFF;
-            uv[4].at.v = *rect & 0xFF;
+            uv[3].at.v = (*rect >> 16) & BYTE_MASK;
+            uv[4].at.u = (*rect >> 8) & BYTE_MASK;
+            uv[4].at.v = *rect & BYTE_MASK;
         } else {
             bundle     = AREA_MAP_BUNDLE;
-            rect       = (s32*)(bundle->tile_offsets[sel][0] * 4 + ((part_word & 0xFF) * 4 + (u32)bundle));
+            rect       = (s32*)(bundle->tile_offsets[sel][0] * 4 + ((part_word & BYTE_MASK) * 4 + (u32)bundle));
             uv[1].at.u = uv[3].at.u = *rect >> 24;
-            uv[1].at.v = uv[2].at.v = (*rect >> 16) & 0xFF;
-            uv[2].at.u = uv[4].at.u = uv[1].at.u + ((*rect >> 8) & 0xFF);
-            uv[3].at.v = uv[4].at.v = uv[1].at.v + (*rect & 0xFF);
+            uv[1].at.v = uv[2].at.v = (*rect >> 16) & BYTE_MASK;
+            uv[2].at.u = uv[4].at.u = uv[1].at.u + ((*rect >> 8) & BYTE_MASK);
+            uv[3].at.v = uv[4].at.v = uv[1].at.v + (*rect & BYTE_MASK);
         }
     } else {
         u          = (part_word & 0xF) << 4;
@@ -343,7 +343,7 @@ MATCH void Area_CellAddPrim(s32 x, s32 y, s32 depth, s32 size) {
     } else {
         count = cell + seed;
     }
-    if ((u32)count < 56) {
+    if ((u32)count < AREA_CELL_GRID_ROWS) {
         cursor = g_GfxPrimCursor;
         limit  = g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE;
         next   = cursor + (size & BYTE_MASK);

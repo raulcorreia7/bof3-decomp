@@ -15,4 +15,11 @@ extern u16      g_BossEnemyActions[];
 extern Callback g_BossAmmoniteEnemyScriptModeHandlers[];
 extern Callback g_BossAmmoniteStepHandlers[];
 
+void Boss_DoNothing(void);
+void Boss_DoNothing_800C192C(void);
+void Boss_DoNothing_800C1934(void);
+void Boss_DoNothing_800C1A1C(void);
+void Boss_DoNothing_800C1A24(void);
+void Boss_DoNothing_800C1A2C(void);
+
 #endif

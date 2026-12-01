@@ -102,7 +102,7 @@ MATCH static void Scene_CafeRun(void) {
             g_ScenarioState.step = 0xB;
             break;
         case 11:
-            if ((SND_XAIsIdle() & 0xFF) == 0) {
+            if ((SND_XAIsIdle() & BYTE_MASK) == 0) {
                 break;
             }
             UI_MessageStartArea(MSG_SCENA11_040);
@@ -138,7 +138,7 @@ MATCH static void Scene_CafeRun(void) {
             g_ScenarioState.step = 0x11;
             break;
         case 0x11:
-            if ((SND_XAIsIdle() & 0xFF) == 0) {
+            if ((SND_XAIsIdle() & BYTE_MASK) == 0) {
                 break;
             }
             g_ScriptVars[0]      = 2;
@@ -161,7 +161,7 @@ MATCH static void Scene_CafeRun(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            if ((Item_Add(ITEM_CATEGORY_ITEM, ITEM_VINEGAR, 4, 0) & 0xFF) == 0) {
+            if ((Item_Add(ITEM_CATEGORY_ITEM, ITEM_VINEGAR, 4, 0) & BYTE_MASK) == 0) {
                 strncpy((char*)g_TextVariables[0], (char*)Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_VINEGAR), 12);
                 D_801490E4[0] = 0;
                 UI_MessageStartArea(MSG_SCENA11_051);

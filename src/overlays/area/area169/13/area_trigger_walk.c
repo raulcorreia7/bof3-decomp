@@ -29,7 +29,7 @@ MATCH void func_801F3628(void) {
     i     = 0;
     if (g_PartySize != 0) {
         do {
-            index       = i & 0xFF;
+            index       = i & BYTE_MASK;
             record      = &g_Game.members[index];
             g_GameState = record;
             SELF_SET(record);
@@ -73,7 +73,7 @@ MATCH void func_801F3628(void) {
             g_GameFlags |= 0x2000;
         next_record:
             i++;
-        } while ((u32)(i & 0xFF) < g_PartySize);
+        } while ((u32)(i & BYTE_MASK) < g_PartySize);
     }
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         g_GameFlags &= 0xDFFF;

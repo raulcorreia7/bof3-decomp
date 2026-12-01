@@ -32,12 +32,9 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    #endif
    ```
 
-   Write the SDK's own macros, never their expansion ([SDK names](../../../../docs/conventions.md)):
-   `setRGB0`..`setRGB3`, `setXY*`, `setUV*`, `setWH`, `setPolyFT4`/`setSprt`/`setTile`,
-   `setSemiTrans`, `addPrim`, `setRECT`, `setVector`, `getClut`, the `gte_*` macros, and
-   `getTPage(tp, abr, x, y)` for an `if (GetGraphType() == 1 || GetGraphType() == 2)` pair of
-   page constants (decode both constants into one argument set). Write it open only when the macro
-   changes the bytes, and say so in the attempts row.
+   Write the SDK's own macros, never their expansion ([SDK names](../../../../docs/conventions.md)),
+   and `getTPage(tp, abr, x, y)` for a `GetGraphType()` pair of page constants (decode both into one
+   argument set). Write it open only when the macro changes the bytes, and say so in the attempts row.
 
 5. **Measure.** `tools/match.sh <target> <func>` compiles the unit and compares the function's
    `.text` with retail: `match` or the first differing instruction, in about 0.1 s. Exit 0 is a
@@ -67,8 +64,8 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    compiler pass. Name the pass, then change what that pass reads; do not permute spellings.
 
    - *Which saved register a value gets*: the allocator ranks a value by its uses over the length it
-     lives. Count both for the two values that swap, then move a last use earlier, a first use later,
-     or route a use through a `u8` or `s16` local so it stops counting.
+     lives. Count both for the two values that swap (`tools/alloc_priority.py`), then change one
+     value's uses or life with a form below.
    - *Where an instruction sits in a block*: the scheduler reorders stores, loads and constant loads
      inside a block, and moves a value across a call only when it already lives across some call.
      Test the statement orders. An unfilled load-delay `nop` means something could not move: a scalar
@@ -84,6 +81,20 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
      fixed-point pair (`Area_HeightSample`, `Area_CellAddPrim`). `Coord x = {value};` on a union held
      in a register leaves a `(clobber (reg x))` that no pass deletes. The pseudo gets no hard
      register, so reload gives it an 8-byte stack slot: 0x10 bytes per call. Pass `x.fixed`.
+
+   **Forms that broke ties** (13 drafts matched in two days; most used first, the symptom after the colon):
+   - a value's own local, or one shared local split in two: two registers rotate, the loser has fewer uses (7).
+   - a cached local or alias deleted, the expression written in place: one extra `move`, or an address folded to `lui` where retail has `1(s0)` (6).
+   - `if`/`else` with each arm assigning, not a default then an override: a value in `v1` where retail reuses `v0` (4).
+   - a record reached through its real member, not a cast or alias pointer: `cse` merges stores retail keeps apart (4).
+   - `FAKE_BARRIER()`, last: same registers, one load or store early or late (3). It orders memory accesses only.
+   - a pointer local per block, not one shared across the function: it lands in `a2` where retail has `v0`.
+   - `dx = (dx < dy) ? dy : dx`, not `if (dx < dy) dx = dy`: the next `abs()` allocates differently.
+   - a flag computed through a local keeps `xori` where the inline ternary folds to `li`/`beq`.
+   - a `Coord` parameter by value, its half updated in place: the frame is 8-16 bytes over.
+
+   A row count can rise when a body gets structurally closer but shorter: compare the aligned
+   (difflib) distance too.
 
    Ask the compiler before guessing. `tools/rtl_dump.sh <file.c> [letters] [function]` prints the
    function's part of GCC's dumps (`l` local, `g` global allocation, `L` loop, `S` schedule,

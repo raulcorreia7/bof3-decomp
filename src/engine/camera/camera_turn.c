@@ -111,9 +111,9 @@ MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
             frames                  = duration * (128 / scale);
             g_CameraAngleStepValue  = TO_COORD(g_AreaCamera.angle.vz);
             g_CameraAngleStepFrames = frames;
-            g_CameraAngleStepDelta  = ((((degrees << 12) / 360) - (g_AreaCamera.angle.vz & 0x7FF)) << 16) / frames;
+            g_CameraAngleStepDelta  = (((DEG(degrees)) - (g_AreaCamera.angle.vz & 0x7FF)) << 16) / frames;
         } else {
-            g_AreaCamera.angle.vz = (degrees << 12) / 360;
+            g_AreaCamera.angle.vz = DEG(degrees);
         }
     } else {
         *remaining -= 1;

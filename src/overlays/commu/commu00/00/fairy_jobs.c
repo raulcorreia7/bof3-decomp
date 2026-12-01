@@ -66,7 +66,7 @@ MATCH void Fairy_RollType8Labels(void) {
                 }
                 value -= RANDOM_MASK(0xF);
             }
-            candidate = (value & 0xFF) + 0x9B;
+            candidate = (value & BYTE_MASK) + 0x9B;
             for (i = 0; i < 3; i++) {
                 if ((u16)candidate == D_801F2930[row][i]) {
                     break;

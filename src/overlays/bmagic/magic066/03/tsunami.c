@@ -305,7 +305,7 @@ MATCH static void BMagic_TsunamiRingsDraw(void) {
         }
     }
     for (j = 0; j < 3; j++) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (Battle_SlotIsBlocked(i & BYTE_MASK) != 0) {
                 continue;
             }

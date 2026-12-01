@@ -103,7 +103,7 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
 
     outer_color = 0x80;
     step_limit  = angle;
-    step_low    = step_limit & 0xFFFF;
+    step_low    = step_limit & HALF_MASK;
     if (step_low > 0x400) {
         difference  = 0x500 - step_low;
         outer_color = (difference + (difference >> 31)) >> 1;
@@ -116,8 +116,8 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
         inner_color = (u32)(-step + ((u32)-step >> 31)) >> 1;
         inner_step  = 0;
     }
-    outer_angle = step_limit & 0xFFFF;
-    inner_angle = inner_step & 0xFFFF;
+    outer_angle = step_limit & HALF_MASK;
+    inner_angle = inner_step & HALF_MASK;
     radial      = 0;
     next_radial = 0x100;
     segment     = 0;

@@ -51,7 +51,7 @@ MATCH static void BMagic_QuakeStart(void) {
             D_801F0ED4[i] = COORD_INT(g_Actors[i].pos.z) - Area_HeightSample(g_Actors[i].pos.x.fixed, g_Actors[i].pos.y.fixed);
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < PARTY_ACTOR_COUNT; i++) {
         if (g_PartyActors[i].header.flags) {
             D_801F0F10[i] = COORD_INT(g_PartyActors[i].pos.z) - Area_HeightSample(g_PartyActors[i].pos.x.fixed, g_PartyActors[i].pos.y.fixed);
         }
@@ -164,7 +164,7 @@ MATCH static void BMagic_QuakeHeave(void) {
         }
     }
     if (g_Battle.target_selector & BATTLE_TARGET_PARTY_SIDE) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (g_Game.members[i].header.flags) {
                 COORD_INT(g_Game.members[i].pos.z) = D_801F0ECC[i] + Area_HeightSample(g_BattleEffects[i].pos.x.fixed, g_BattleEffects[i].pos.y.fixed);
             }
@@ -180,17 +180,17 @@ MATCH static void BMagic_QuakeHeave(void) {
             }
         }
     }
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ACTOR_COUNT; i++) {
         if (g_Actors[i].header.flags) {
             COORD_INT(g_Actors[i].pos.z) = D_801F0ED4[i] + Area_HeightSample(g_Actors[i].pos.x.fixed, g_Actors[i].pos.y.fixed);
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < PARTY_ACTOR_COUNT; i++) {
         if (g_PartyActors[i].header.flags) {
             COORD_INT(g_PartyActors[i].pos.z) = D_801F0F10[i] + Area_HeightSample(g_PartyActors[i].pos.x.fixed, g_PartyActors[i].pos.y.fixed);
         }
     }
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < ACTOR_SLOT_COUNT; i++) {
         if (g_SpawnedActors[i].header.flags && g_SpawnedActors[i].type == 0x17) {
             COORD_INT(g_SpawnedActors[i].pos.z) = D_801F0F18[i] + Area_HeightSample(g_SpawnedActors[i].pos.x.fixed, g_SpawnedActors[i].pos.y.fixed);
         }

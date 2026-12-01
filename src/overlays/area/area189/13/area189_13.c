@@ -115,10 +115,10 @@ MATCH static void func_801F2DE0(void) {
     orientation                  = angle & 7;
     side                         = (angle & 1) ^ 1;
     facing                       = orientation * 6;
-    sx                           = (s8)D_801F6108[facing] - (((((u32)g_AreaCameraX >> 8) + 0x80) & 0xFF) - 0x100);
+    sx                           = (s8)D_801F6108[facing] - (((((u32)g_AreaCameraX >> 8) + 0x80) & BYTE_MASK) - 0x100);
     g_ScratchPad.cells.halves[0] = sx;
     g_AreaTileOriginX            = sx;
-    sy                           = (s8)D_801F6108[facing + 3] - (((((u32)g_AreaCameraY >> 8) + 0x80) & 0xFF) - 0x100);
+    sy                           = (s8)D_801F6108[facing + 3] - (((((u32)g_AreaCameraY >> 8) + 0x80) & BYTE_MASK) - 0x100);
     g_ScratchPad.cells.words[1]  = AREA_CELL_GRID_ROWS - side * 12;
     g_ScratchPad.cells.words[2]  = side * 12 + AREA_CELL_GRID_COLS;
     g_AreaCellPrimFreeIndex      = 0;
@@ -258,8 +258,8 @@ MATCH static void Area_DesertMapSkyFollow(void) {
     /* Stored through a pointer: a member store lets the scroll loads move above it. */
     out                       = &SELF(Actor)->sort_key;
     *out                      = 0x3200;
-    vertex->vx                = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
-    g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
+    vertex->vx                = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN);
+    g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN);
     g_ScratchPadVectors[0].vz = (s16)(-COORD_INT(g_Game.members[0].pos.z) / 2);
     RotTransPers(vertex, (long*)screen, &depth, &flag);
 
@@ -379,7 +379,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            setXYWH(prim, (((g_AreaCameraAngle.vz * 5) >> 4) & 0xFF) + (i - 1) * 0x100, 0, 0x100, 0x5A);
+            setXYWH(prim, (((g_AreaCameraAngle.vz * 5) >> 4) & BYTE_MASK) + (i - 1) * 0x100, 0, 0x100, 0x5A);
             setRGB0(prim, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
             prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 448, 256);
             prim->clut  = getClut(0, j + 0x1E6);
@@ -520,9 +520,9 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
         SetTile1(tile);
         PSX_SET_SEMI_TRANSPARENT(tile);
         tile->x0 = (((g_AreaCameraAngle.vz - ANGLE_45) * 5) >> 4) + (g_AreaTargetCellY - 0x1480) / 17;
-        tile->r0 = ((rand() + 0x80) & 0xFF) * scale / 128;
-        tile->g0 = ((rand() + 0x80) & 0xFF) * scale / 128;
-        tile->b0 = ((rand() + 0x80) & 0xFF) * scale / 128;
+        tile->r0 = ((rand() + 0x80) & BYTE_MASK) * scale / 128;
+        tile->g0 = ((rand() + 0x80) & BYTE_MASK) * scale / 128;
+        tile->b0 = ((rand() + 0x80) & BYTE_MASK) * scale / 128;
         Area_ReservePrimBytes(sizeof(TILE_1));
         Area_DesertMapSkyDrawTwinkle(tile);
     }
@@ -680,7 +680,7 @@ MATCH static void Area_DesertMapLeaderStart(void) {
     x                        = LOW(SELF(Actor)->pos.x.fixed);
     y                        = LOW(SELF(Actor)->pos.y.fixed);
     g_AreaCameraRefreshCount = 4;
-    SELF(Actor)->pos.z.fixed = func_801F4A04(x, y) << 16;
+    SELF(Actor)->pos.z.fixed = TO_COORD(func_801F4A04(x, y));
     Actor_ClearVelocity_801F5F20();
     SELF(Actor)->active_flags  = 0;
     SELF(Actor)->script_record = 0;
@@ -726,8 +726,8 @@ MATCH static void Area_DesertMapLeaderProject(void) {
     long depth;
     long flag;
 
-    g_ScratchPadVectors[0].vx = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
-    g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
+    g_ScratchPadVectors[0].vx = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN);
+    g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN);
     g_ScratchPadVectors[0].vz = -COORD_INT(SELF(Actor)->pos.z) / 2;
     RotTransPers(&g_ScratchPadVectors[0], (long*)D_1F800034, &depth, &flag);
 

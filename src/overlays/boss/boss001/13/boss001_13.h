@@ -26,4 +26,17 @@ extern volatile u16 D_801463BE;
 
 /* The enemy-work mode dispatch each installer publishes at script_handler. */
 
+void Boss_DoNothing(void);
+void Boss_DoNothing_800C1B30(void);
+void Boss_DoNothing_800C1B38(void);
+void Boss_StepScriptAnimation(void);
+void func_800C19C4(void);
+void func_800C1A08(void);
+void Boss_DoNothing_800C1E38(void);
+void Boss_DoNothing_800C1E40(void);
+void Boss_DoNothing_800C1E48(void);
+void func_800C1CE4(void);
+void func_800C1D24(void);
+void func_800C1DE0(void);
+
 #endif

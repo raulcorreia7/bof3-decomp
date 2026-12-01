@@ -119,7 +119,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 func_801C1DF0(0xC);
                 func_801BE1B0(0xB);
                 SYS_SetFlag(g_SceneFlags, 0x30);
-                slot = func_8019601C() & 0xFF;
+                slot = func_8019601C() & BYTE_MASK;
                 if (slot != 0xFF) {
                     actor               = &g_SpawnedActors[slot];
                     actor->pos.x.fixed  = 0x1C8000;
@@ -193,21 +193,21 @@ MATCH void func_801F7960(void) {
     row = 0;
     do {
         col      = 0;
-        row_base = AREA_PALETTE_WORK + (row & 0xFF) * AREA_PALETTE_ROW;
+        row_base = AREA_PALETTE_WORK + (row & BYTE_MASK) * AREA_PALETTE_ROW;
         do {
-            cell    = MEM_PTR(u16, (col & 0xFFFF) * 2 + row_base);
+            cell    = MEM_PTR(u16, (col & HALF_MASK) * 2 + row_base);
             color   = *cell;
             red     = PSX_COLOR_R(color);
-            rgb     = color & 0xFFFF;
+            rgb     = color & HALF_MASK;
             average = (red + PSX_COLOR_G(rgb) + ((rgb >> 10) & 0x1F)) / 3;
             packed  = color & 0x8000;
             packed |= average << 10;
             packed |= average << 5;
             *cell = average | packed;
             col++;
-        } while ((col & 0xFFFF) < AREA_PALETTE_COLORS);
+        } while ((col & HALF_MASK) < AREA_PALETTE_COLORS);
         row++;
-    } while ((row & 0xFF) < AREA_PALETTE_ROWS);
+    } while ((row & BYTE_MASK) < AREA_PALETTE_ROWS);
     g_GfxPalettePending = 1;
 }
 

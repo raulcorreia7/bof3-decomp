@@ -108,7 +108,7 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     if (flag == 0) {
         exp_value = character->exp;
     } else {
-        exp_value = Char_GetExpForLevel(index, (character->level + 1) & 0xFF);
+        exp_value = Char_GetExpForLevel(index, (character->level + 1) & BYTE_MASK);
     }
     if (exp_value != -1) {
         sprintf(g_UITextFormatBuffer, &g_MenuStatFormat[0x14], exp_value);

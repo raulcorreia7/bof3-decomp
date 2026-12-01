@@ -15,7 +15,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
             break;
         case 1:
             if (g_ScriptVars[3] == 0x10) {
-                slot = func_8019601C() & 0xFF;
+                slot = func_8019601C() & BYTE_MASK;
                 if (slot != 0xFF) {
                     actor               = &g_SpawnedActors[slot];
                     actor->header.flags = ACTOR_FLAG_IN_USE;

@@ -30,7 +30,7 @@ MATCH void func_800C18FC(void) {
     SYS_DISPATCH_TASK(D_800C2714, 3, g_Self);
 }
 
-MATCH static void func_800C1940(void) {
+MATCH void func_800C1940(void) {
     if (Script_AnimStepLoop() != 0) {
         SELF(PartyMember)->arg.count = 64;
         SELF(PartyMember)->timer     = 32;
@@ -38,7 +38,7 @@ MATCH static void func_800C1940(void) {
     }
 }
 
-MATCH static void func_800C199C(void) {
+MATCH void func_800C199C(void) {
     u8* flags;
     u8  timer;
 
@@ -59,7 +59,7 @@ MATCH static void func_800C199C(void) {
     }
 }
 
-MATCH static void func_800C1A78(void) {
+MATCH void func_800C1A78(void) {
     Script_AnimStepOnce();
     GFX_ClearRect(832, 256, 192, 256);
     SELF(PartyMember)->work[3]               = SELF(PartyMember)->screen_x.signed_value;
@@ -96,7 +96,7 @@ MATCH void func_800C1B40(void) {
     }
 }
 
-MATCH static void func_800C1C44(void) {
+MATCH void func_800C1C44(void) {
     Area_SceneSelectRecord(0x1C1);
     SELF(PartyMember)->unk_2A = 1;
     Script_Select(8U);
@@ -106,7 +106,7 @@ MATCH static void func_800C1C44(void) {
     SELF(PartyMember)->sub.step += 1;
 }
 
-MATCH static void func_800C1CBC(void) {
+MATCH void func_800C1CBC(void) {
     Script_AnimStepLoop();
     if (EMI_IsReady() != 0) {
         Battle_DefeatEnemy();
@@ -119,7 +119,7 @@ MATCH static void func_800C1CBC(void) {
 
 /* Boss_StepScriptAnimation */
 /* func_800C1D40 */
-MATCH static void Boss_StepScriptAnimation(void) {
+MATCH void Boss_StepScriptAnimation(void) {
     Script_AnimStepLoop();
 }
 
@@ -129,15 +129,15 @@ MATCH static void Boss_EnemyScriptMode(s32 mode) {
 }
 
 /* func_800C1D98 */
-MATCH static void Boss_DoNothing_800C1D98(void) {
+MATCH void Boss_DoNothing_800C1D98(void) {
 }
 
 /* func_800C1DA0 */
-MATCH static void Boss_DoNothing(void) {
+MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1DA8 */
-MATCH static void Boss_DoNothing_800C1DA8(void) {
+MATCH void Boss_DoNothing_800C1DA8(void) {
 }
 
 /* func_800C1DB0 */
@@ -156,21 +156,21 @@ MATCH static void Boss_EnemyScriptModeEnemy2(s32 mode) {
 }
 
 /* func_800C1E90 */
-MATCH static void Boss_DoNothing_800C1E90(void) {
+MATCH void Boss_DoNothing_800C1E90(void) {
 }
 
 /* func_800C1E98 */
-MATCH static void Boss_DoNothing_800C1E98(void) {
+MATCH void Boss_DoNothing_800C1E98(void) {
 }
 
 /* func_800C1EA0 */
-MATCH static void Boss_DoNothing_800C1EA0(void) {
+MATCH void Boss_DoNothing_800C1EA0(void) {
 }
 
 MATCH static void func_800C1EA8(void) {
     u8 i;
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
         if (g_Game.members[i].unk_13A[2] == D_80181B14) {
             D_800C2778 = i;
         }

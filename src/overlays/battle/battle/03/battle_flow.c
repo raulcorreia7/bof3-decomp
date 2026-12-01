@@ -106,7 +106,7 @@ MATCH static void Battle_Reset(void) {
     func_800ABBA4();
     Battle_ClearEffectSlots();
     Battle_SpawnActorEffects();
-    for (slot = 0; slot < 3; slot++) {
+    for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         if (ACTOR_IN_USE(g_Game.members[slot])) {
             g_Game.members[slot].chr.base = g_Game.members[slot].chr.stats;
             if (g_Game.members[slot].chr.hp < (u32)(g_Game.members[slot].chr.stats.max_hp >> 2)) {
@@ -128,7 +128,7 @@ MATCH static void Battle_Reset(void) {
         }
     }
     Battle_ApplyFormationStats();
-    for (slot = 0; slot < 3; slot++) {
+    for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         if (ACTOR_IN_USE(g_Game.members[slot])) {
             g_Game.members[slot].chr.stats = g_Game.members[slot].chr.base;
         }

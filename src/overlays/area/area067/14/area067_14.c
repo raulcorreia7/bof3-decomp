@@ -385,7 +385,7 @@ MATCH static void Area_RippleDrawCurtain(AreaRippleQuad* quad) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY0(prim, prim->x1 = quad->x + ((quad->radius * rcos(angle)) >> 12), 0);
+        setXY0(prim, prim->x1 = quad->x + FIXED_MUL(quad->radius, rcos(angle)), 0);
         prim->y1 = quad->y + ((quad->radius * rsin(angle)) >> 13);
         color    = shade;
         if (shade >= 0x100) {
@@ -402,7 +402,7 @@ MATCH static void Area_RippleDrawCurtain(AreaRippleQuad* quad) {
             shade -= 4;
         }
         angle += 0x100;
-        prim->x2 = prim->x3 = quad->x + ((quad->radius * rcos(angle)) >> 12);
+        prim->x2 = prim->x3 = quad->x + FIXED_MUL(quad->radius, rcos(angle));
         prim->y2            = 0;
         prim->y3            = quad->y + ((quad->radius * rsin(angle)) >> 13);
         color               = shade;

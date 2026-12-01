@@ -1033,7 +1033,7 @@ MATCH static void Party_SaveCompanionAndReplaceWithWhelp(void) {
     u8 ids[3];
     u8 slot;
 
-    for (slot = 0; slot < 3; slot++) {
+    for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         if (g_Game.members[slot].chr.character_id != CHAR_ID_RYU_ADULT && g_Game.members[slot].chr.character_id != CHAR_ID_REI) {
             D_80144908[0] = g_Game.members[slot].chr.character_id;
         }
@@ -1094,7 +1094,7 @@ MATCH static void Party_SaveAndReplaceWithRyuNinaRei(void) {
     /* FAKE: the retail frame holds 8 bytes no statement explains. */
     FAKE_STACK_PADS(u8, 8);
 
-    for (slot = 0; slot < 3; slot++) {
+    for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         D_80144908[slot] = g_Game.members[slot].chr.character_id;
     }
     for (slot = 0; slot < 3; slot++) {

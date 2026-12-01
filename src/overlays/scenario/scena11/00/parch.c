@@ -118,7 +118,7 @@ MATCH static void Scene_ParchPart1Run(void) {
             g_ScenarioState.step = 0x20;
             break;
         case 32:
-            if ((SND_XAIsIdle() & 0xFF) == 0) {
+            if ((SND_XAIsIdle() & BYTE_MASK) == 0) {
                 break;
             }
             g_ScenarioState.step = 0x21;
@@ -131,7 +131,7 @@ MATCH static void Scene_ParchPart1Run(void) {
             g_ScenarioState.step = 0x22;
             break;
         case 34:
-            if ((SND_XAIsIdle() & 0xFF) == 0) {
+            if ((SND_XAIsIdle() & BYTE_MASK) == 0) {
                 break;
             }
             g_ScriptVars[0]      = 5;
@@ -203,7 +203,7 @@ MATCH static void Scene_ParchPart1Run(void) {
             g_ScenarioState.step = 0x2F;
             break;
         case 47:
-            if ((SND_XAIsIdle() & 0xFF) == 0) {
+            if ((SND_XAIsIdle() & BYTE_MASK) == 0) {
                 break;
             }
             SND_BGMResume(0x83);

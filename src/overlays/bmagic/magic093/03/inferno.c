@@ -462,7 +462,7 @@ MATCH static void BMagic_InfernoTargetCenter(void) {
             }
         }
     } else {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (!Battle_SlotIsBlocked(i)) {
                 count++;
                 x += (g_Game.members[i].pos.x.fixed >> 9) - AREA_CELL_ORIGIN;

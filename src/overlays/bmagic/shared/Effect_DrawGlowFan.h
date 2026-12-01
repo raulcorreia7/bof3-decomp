@@ -11,9 +11,9 @@
         poly = (POLY_G3*)g_GfxPrimCursor;                                                                                                                                                        \
         SetPolyG3(poly);                                                                                                                                                                         \
         SetSemiTrans(poly, 1);                                                                                                                                                                   \
-        setXY3(poly, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[0] + ((rsin(i << 9) * g_ScratchPad.cells.halves[2]) >> 12),                           \
-               g_ScratchPad.cells.halves[1] + ((rcos(i << 9) * g_ScratchPad.cells.halves[2]) >> 12), g_ScratchPad.cells.halves[0] + ((rsin((i + 1) << 9) * g_ScratchPad.cells.halves[2]) >> 12), \
-               g_ScratchPad.cells.halves[1] + ((rcos((i + 1) << 9) * g_ScratchPad.cells.halves[2]) >> 12));                                                                                      \
+        setXY3(poly, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[2]),                           \
+               g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[2]), \
+               g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos((i + 1) << 9), g_ScratchPad.cells.halves[2]));                                                                                      \
         setRGB0(poly, (SHADE), (SHADE), (SHADE));                                                                                                                                                \
         setRGB1(poly, 1, 1, 1);                                                                                                                                                                  \
         setRGB2(poly, 1, 1, 1);                                                                                                                                                                  \

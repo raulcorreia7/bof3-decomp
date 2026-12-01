@@ -200,7 +200,7 @@ MATCH void Battle_SelectEquipChoice(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
     item_id                                         = g_UIPanelTasks[17].flags;
-    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(Item_GetDescription(g_UIPanelTasks[17].v.equip.category, item_id) & 0xFFFF);
+    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(Item_GetDescription(g_UIPanelTasks[17].v.equip.category, item_id) & HALF_MASK);
     pad_state                                       = &g_PadStates[0].pressed;
     if (*pad_state & g_InputMasks[BATTLE_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -572,7 +572,7 @@ MATCH static void Battle_ApplyEquipment(void) {
                 memcpy((u8*)(member_offset + (u32)dest_base), (u8*)(member_offset + (u32)src_base), 0x20);
             }
             i++;
-        } while ((u8)i < 3);
+        } while ((u8)i < PARTY_SLOT_COUNT);
     }
     i = 0;
     Battle_ResetPartyStats();
@@ -670,7 +670,7 @@ MATCH static bool Battle_Unequip(void) {
                 memcpy((u8*)(member_offset + (u32)dest_base), (u8*)(member_offset + (u32)src_base), 0x20);
             }
             i++;
-        } while ((u8)i < 3);
+        } while ((u8)i < PARTY_SLOT_COUNT);
     }
     i = 0;
     Battle_ResetPartyStats();

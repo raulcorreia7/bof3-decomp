@@ -1449,7 +1449,7 @@ MATCH void func_801D639C(void) {
     choice = &g_WindowClut;
     Menu_DrawClutStrip(*choice);
     choice += 0x15;
-    record = (g_CharSlot[g_PartyFieldOrder[g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]] * 0xA4) + choice;
+    record = (g_CharSlot[g_PartyFieldOrder[g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]] * PARTY_RECORD_STRIDE) + choice;
     switch (g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group) {
         case EQUIP_SLOT_WEAPON:
         default:

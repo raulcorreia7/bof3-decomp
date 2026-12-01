@@ -37,7 +37,7 @@ void Battle_StepRangeToward(VECTOR pos, s16 step);
         g_ScratchPad.cells.halves[1] = (i & 0x1F) << 7;                                                                                                                                 \
         sine                         = rsin(g_ScratchPad.cells.halves[1]);                                                                                                              \
         g_ScratchPad.cells.halves[0] += FIXED_MUL(sine, rand() & (s16)SPREAD);                                                                                                          \
-        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[2] + (rand() & WOBBLE)) & 0xFFF;                                                                                      \
+        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[2] + (rand() & WOBBLE)) & ANGLE_MASK;                                                                                 \
         prim->x1                     = x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);                                                                 \
         prim->y1                     = y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);                                                                 \
         if (SELF(PartyMember)->header.step < 3) {                                                                                                                                       \

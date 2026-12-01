@@ -3,15 +3,15 @@
 MATCH u32 MATH_AverageAngle(u16 a, u16 b) {
     u16 t;
 
-    a &= 0xFFF;
-    b &= 0xFFF;
+    a &= ANGLE_MASK;
+    b &= ANGLE_MASK;
     if (b < a) {
         t = a;
         a = b;
         b = t;
     }
-    if ((b - a) < ONE / 2) {
+    if ((b - a) < ANGLE_180) {
         return (u32)(b + a) >> 1;
     }
-    return (u16)(((b + a) >> 1) + ONE / 2);
+    return (u16)(((b + a) >> 1) + ANGLE_180);
 }

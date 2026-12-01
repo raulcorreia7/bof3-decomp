@@ -216,7 +216,7 @@ MATCH static void Menu_BateCalcPreviewStats(u16* base, u16* current, u16* trial,
     trial[3] = base[3] - (weapon->weight + armor->weight);
     if ((s16)trial[3] < 0)
         trial[3] = 0;
-    for (i = 0; (u8)i < 4; i++) {
+    for (i = 0; (u8)i < EQUIP_PREVIEW_STAT_COUNT; i++) {
         if (current[(u8)i] < trial[(u8)i])
             change[(u8)i] = 2;
         else if (trial[(u8)i] < current[(u8)i])

@@ -12,7 +12,7 @@ MATCH static void Area_StepHUDBannerDown(void) {
     actor           = SELF(Actor);
     origin_y        = actor->screen_y + 0xA;
     actor->screen_y = origin_y;
-    if (origin_y >= 240) {
+    if (origin_y >= SCREEN_HEIGHT) {
         actor->work[0] = 0;
     }
 

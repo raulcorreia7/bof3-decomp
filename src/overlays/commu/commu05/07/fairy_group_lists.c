@@ -35,7 +35,7 @@ MATCH void Fairy_DrawUpdatePage(s16 x, s16 y, u8 group) {
     u8(*names)[5];
 
     UI_TextDraw((s16)(x + 0x52), (s16)y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, 0xEC));
-    i     = (group & 0xFF) * 8;
+    i     = (group & BYTE_MASK) * 8;
     j     = 0;
     names = D_801457E8;
 next:

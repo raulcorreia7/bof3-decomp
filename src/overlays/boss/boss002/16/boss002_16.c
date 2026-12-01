@@ -29,12 +29,12 @@ MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
 }
 
-MATCH static void func_800C18E4(void) {
+MATCH void func_800C18E4(void) {
     Script_Select(6);
     SELF(Actor)->header.step++;
 }
 
-MATCH static void func_800C191C(void) {
+MATCH void func_800C191C(void) {
     u8* record;
     u8* flags;
     s32 index;
@@ -55,7 +55,7 @@ MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeHandlers[(u8)mode]();
 }
 
-MATCH static void func_800C1A00(void) {
+MATCH void func_800C1A00(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
@@ -66,7 +66,7 @@ MATCH static void func_800C1A00(void) {
     }
 }
 
-MATCH static void func_800C1A4C(void) {
+MATCH void func_800C1A4C(void) {
     EnemyBattler* work;
     u8*           flags;
     u32           limit;
@@ -83,7 +83,7 @@ MATCH static void func_800C1A4C(void) {
 }
 
 /* func_800C1AA0 */
-MATCH static void Boss_DoNothing_800C1AA0(void) {
+MATCH void Boss_DoNothing_800C1AA0(void) {
 }
 
 /* func_800C1AA8 */
@@ -111,15 +111,15 @@ MATCH static void Boss_EnemyScriptModeEnemy2(s32 mode) {
 }
 
 /* func_800C1C40 */
-MATCH static void Boss_DoNothing(void) {
+MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1C48 */
-MATCH static void Boss_DoNothing_800C1C48(void) {
+MATCH void Boss_DoNothing_800C1C48(void) {
 }
 
 /* func_800C1C50 */
-MATCH static void Boss_DoNothing_800C1C50(void) {
+MATCH void Boss_DoNothing_800C1C50(void) {
 }
 
 /* func_800C1C58 */
@@ -138,15 +138,15 @@ MATCH static void Boss_EnemyScriptModeEnemy3(s32 mode) {
 }
 
 /* func_800C1D38 */
-MATCH static void Boss_DoNothing_800C1D38(void) {
+MATCH void Boss_DoNothing_800C1D38(void) {
 }
 
 /* func_800C1D40 */
-MATCH static void Boss_DoNothing_800C1D40(void) {
+MATCH void Boss_DoNothing_800C1D40(void) {
 }
 
 /* func_800C1D48 */
-MATCH static void Boss_DoNothing_800C1D48(void) {
+MATCH void Boss_DoNothing_800C1D48(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

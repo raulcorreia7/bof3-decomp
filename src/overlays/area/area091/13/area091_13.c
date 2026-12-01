@@ -251,8 +251,8 @@ MATCH void func_801F35F4(void) {
     if (g_AreaSceneMode == 0) {
         return;
     }
-    g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - 0x4000;
-    D_1F800016                = (SELF(Actor)->pos.y.fixed >> 9) - 0x4000;
+    g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+    D_1F800016                = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
     D_1F800018                = 0x80;
     RotTransPers(g_ScratchPadVectors, (long*)D_1F800034, &depth, &flag);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
@@ -280,8 +280,8 @@ MATCH void func_801F35F4(void) {
             SetTile1(tile);
             PSX_SET_SEMI_TRANSPARENT(tile);
             setRGB0(tile, shade, shade, shade);
-            setXY0(tile, D_1F800034[0] + ((rsin((i << 8) + ((g_FrameCount << 4) & 0xFF) * D_801F3BA4[ring]) * radius) >> 13),
-                   D_1F800034[1] + ((rcos((i << 8) + ((g_FrameCount << 4) & 0xFF) * D_801F3BA4[ring]) * radius) >> 14) - radius / 2);
+            setXY0(tile, D_1F800034[0] + ((rsin((i << 8) + ((g_FrameCount << 4) & BYTE_MASK) * D_801F3BA4[ring]) * radius) >> 13),
+                   D_1F800034[1] + ((rcos((i << 8) + ((g_FrameCount << 4) & BYTE_MASK) * D_801F3BA4[ring]) * radius) >> 14) - radius / 2);
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(TILE_1));
         }
     }
