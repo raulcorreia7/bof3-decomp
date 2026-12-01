@@ -29,5 +29,5 @@ MATCH void Area_CellResetPacketLists(void) {
         } while (column < 2);
         row++;
         row_offset += 0x30;
-    } while (row < 56);
+    } while (row < AREA_CELL_GRID_ROWS);
 }

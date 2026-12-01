@@ -82,7 +82,7 @@ MATCH static void BMagic_UpdateBurnSprites(void) {
 }
 
 /* func_801EEFF4 */
-MATCH static void BMagic_BurnFlameStart(void) {
+MATCH void BMagic_BurnFlameStart(void) {
     PartyMember* src;
     PartyMember* dest;
     s32          z;
@@ -103,7 +103,7 @@ MATCH static void BMagic_BurnFlameStart(void) {
     }
 }
 
-MATCH static void func_801EF0A4(void) {
+MATCH void func_801EF0A4(void) {
     PartyMember* member;
     s32          sum;
 

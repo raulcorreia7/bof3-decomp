@@ -354,7 +354,7 @@ MATCH static void Scene_Mode9Run(void) {
         case 1:
             progress       = &g_ScriptVars[0];
             progress_value = *progress;
-            if ((progress_value & 0xFF) != 0x14) {
+            if ((progress_value & BYTE_MASK) != 0x14) {
                 break;
             }
             *progress                = progress_value + 1;

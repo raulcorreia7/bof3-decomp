@@ -159,7 +159,8 @@ MATCH static void func_801F6E48(void) {
 
     func_801AC1DC(origin, work_cell->channel_1C);
 
-    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - 0x4000, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - 0x4000, -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
+    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
+              -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
     work_cell->projected = RotTransPers(&projection, (long*)&poly->x0, &depth, &flag);
 
@@ -438,14 +439,14 @@ MATCH static void Scene_DrawLine(volatile SceneLinePoint to, volatile SceneLineP
     prim = GFX_CURSOR(LINE_F2);
     SetLineF2(prim);
 
-    vec.vx  = ((from.x >> 9) - 0x4000);
-    vec.vy  = ((from.y >> 9) - 0x4000);
+    vec.vx  = ((from.x >> 9) - AREA_CELL_ORIGIN);
+    vec.vy  = ((from.y >> 9) - AREA_CELL_ORIGIN);
     point_z = (Coord*)&from.z;
     vec.vz  = (-point_z->part.integer / 2);
     RotTransPers(&vec, (long*)&prim->x0, &p, &flag);
 
-    vec.vx  = ((to.x >> 9) - 0x4000);
-    vec.vy  = ((to.y >> 9) - 0x4000);
+    vec.vx  = ((to.x >> 9) - AREA_CELL_ORIGIN);
+    vec.vy  = ((to.y >> 9) - AREA_CELL_ORIGIN);
     point_z = (Coord*)&to.z;
     vec.vz  = (-point_z->part.integer / 2);
     RotTransPers(&vec, (long*)&prim->x1, &p, &flag);
@@ -686,7 +687,7 @@ MATCH static void Scene_BladesDraw(void) {
     POLY_G3*     prim;
 
     work          = SELF(SceneEffect);
-    work->angle.z = (work->counter_09 << 12) / 360;
+    work->angle.z = DEG(work->counter_09);
     angle         = work->counter_10;
     size          = work->counter_0C;
 
@@ -971,7 +972,8 @@ MATCH static void func_801F8D90(void) {
 
     func_801AC1DC(origin, work[0x10]);
 
-    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - 0x4000, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - 0x4000, -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
+    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
+              -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
     work_cell->projected = RotTransPers(&projection, (long*)&poly->x0, &depth, &flag);
 
@@ -983,7 +985,8 @@ MATCH static void func_801F8D90(void) {
     SELF_SET(second);
     func_801AC1DC(origin, work[0x1C]);
 
-    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - 0x4000, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - 0x4000, -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
+    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
+              -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
     work_cell->projected = RotTransPers(&projection, (long*)&poly->x2, &depth, &flag);
 

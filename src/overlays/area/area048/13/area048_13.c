@@ -252,7 +252,7 @@ MATCH static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
     s32       i;
     s32       j;
 
-    trans.vx = (pos >> 9) - 0x4000;
+    trans.vx = (pos >> 9) - AREA_CELL_ORIGIN;
     trans.vy = -0x3A40;
     rot.vx = rot.vy = 0;
     rot.vz          = angle;

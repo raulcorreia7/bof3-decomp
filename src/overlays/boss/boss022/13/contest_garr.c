@@ -79,3 +79,5 @@ MATCH static void Boss_EndBattle(void) {
     SELF(Actor)->scale_flag = 0;
     Script_Select(6);
 }
+
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19F8, Boss_DoNothing_800C1A00};

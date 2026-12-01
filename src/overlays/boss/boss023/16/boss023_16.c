@@ -53,3 +53,5 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 
 #include "overlays/boss/shared/Boss_ChooseBattleEndingSet3.h"
 #include "overlays/boss/shared/Boss_EndBattleSet2.h"
+
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1974, Boss_DoNothing_800C197C};

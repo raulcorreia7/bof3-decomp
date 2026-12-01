@@ -320,7 +320,7 @@ MATCH void Menu_SkillInkSub2Step3(void) {
     if (previous != *index) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
-    g_UIPanelTasks[3].v.skills.mark = 0xFF;
+    g_UIPanelTasks[3].v.skills.mark = GAME_NONE;
     cell                            = (u8*)&g_Characters[g_UIPanelTasks[3].v.skills.member] + DECOMP_OFFSETOF(Character, abilities.skill) + *index;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         u8* step;
@@ -348,7 +348,7 @@ MATCH void Menu_SkillInkSub2Step3(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_UIPanelTasks[2].state         = 2;
         g_UIPanelTasks[3].state         = 4;
-        g_UIPanelTasks[3].v.skills.mark = 0xFF;
+        g_UIPanelTasks[3].v.skills.mark = GAME_NONE;
         g_BattleMessageState            = 1;
         step                            = &D_80148652;
         (*step)--;
@@ -461,7 +461,7 @@ MATCH void Menu_SkillInkSub3Step0(void) {
         g_UIPanelTasks[5].panel                = 7;
         g_UIPanelTasks[5].mode                 = 0xE;
         g_UIPanelTasks[5].active               = 1;
-        g_UIPanelTasks[5].v.selection.selected = 0xFF;
+        g_UIPanelTasks[5].v.selection.selected = GAME_NONE;
         g_UIPanelTasks[5].pos.vx               = 0xC8;
         g_UIPanelTasks[5].v.selection.cursor   = 0;
         g_UIPanelTasks[5].pos.vy               = 0x3F;
@@ -653,7 +653,7 @@ MATCH static void func_801E0F78(void) {
     g_UIPanelTasks[1].state                = 2;
     g_UIPanelTasks[1].active               = 1;
     g_UIPanelTasks[1].v.selection.cursor   = 4;
-    g_UIPanelTasks[1].v.selection.selected = 0xFF;
+    g_UIPanelTasks[1].v.selection.selected = GAME_NONE;
     g_UIPanelTasks[1].pos.vx               = 0x70;
     g_UIPanelTasks[1].pos.vy               = -0x14;
     g_UIPanelTasks[21].panel               = 7;

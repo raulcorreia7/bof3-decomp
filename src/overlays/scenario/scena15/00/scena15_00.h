@@ -45,7 +45,6 @@ extern Scena15SpriteCell D_801FE5E8[];
 void            Area_AddSpark(void);
 /* func_801F7FFC */
 void            Scene_GlowDrawBright(s16 x, s16 y);
-/* D_801FE6EC */
 /* D_80143F49 */
 extern u8       g_AreaScrollMode;
 extern u8       D_80148660;
@@ -64,5 +63,9 @@ extern u8      D_801FE748;
 extern u8      D_801FE74C;
 extern u8      D_801FE750;
 extern u8      D_801FE754;
+
+void Scene_ModeEnterArea(void);
+void Scene_ModeRun(void);
+void Scene_SelectFrameHandler1(void);
 
 #endif

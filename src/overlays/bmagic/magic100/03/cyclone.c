@@ -311,3 +311,5 @@ MATCH static void BMagic_CycloneFunnelDrawGround(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
+
+Callback g_BMagicCycloneFunnelTaskHandlers[4] = {BMagic_CycloneFunnelWait, BMagic_CycloneFunnelApproach, BMagic_CycloneFunnelOrbit, BMagic_CycloneFunnelRise};

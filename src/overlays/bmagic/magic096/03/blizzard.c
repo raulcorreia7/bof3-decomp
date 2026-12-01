@@ -320,7 +320,7 @@ MATCH static void BMagic_BlizzardTargetCenter(void) {
             }
         }
     } else {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (Battle_SlotIsBlocked(i) == 0) {
                 MAGIC096_SUM_X += (g_Game.members[i].pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
                 MAGIC096_SUM_Y += (g_Game.members[i].pos.y.fixed >> 9) - AREA_CELL_ORIGIN;

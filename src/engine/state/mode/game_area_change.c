@@ -36,7 +36,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     g_GameLastY        = g_AreaScrollTargetY;
     seed               = g_GamePrevSelection;
     if (seed != 0xFFu)
-        SND_BGMStart(seed, 100, 8);
+        SND_BGMStart(seed, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
     else
         g_SndBGMId = BGM_NONE;
 

@@ -421,3 +421,6 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
 /* func_801F04A4 */
 
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+
+Callback g_BMagicSilenceOrbitHandlers[4] = {BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin, BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
+Callback D_801F0540[2]                   = {BMagic_SilenceRiseStart, func_801EFE90};

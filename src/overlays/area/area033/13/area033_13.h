@@ -45,5 +45,19 @@ void Area_WorldMapDrawHud(s16 x, s16 y);
 
 #include "overlays/area/shared/world_cloud.h"
 
+void Actor_SetScreenBottom(void);
+void Actor_SlideScreenLeft(void);
+void Actor_SlideScreenX(void);
+void Area_HudBoxHold(void);
+void Area_HudBoxSlideIn(void);
+void Area_HudBoxSlideOut(void);
+void Area_RequestRestartOnEntryChange(void);
+void Area_RunStepAndSubStep_801F33D4(void);
+void Area_SlideHUDBannerLeft(void);
+void Area_WidenActor(void);
+void func_801F2F94(void);
+void func_801F3020(void);
+void Actor_SpawnFlock(void);
+void Actor_StartFlying(void);
 
 #endif

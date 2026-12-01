@@ -21,7 +21,7 @@ segments:
       - [0x7BCC, bin, g_ItemWindowBoxes]
       - [0x7C0C, bin, g_SceneEntityDispatch]
       - [0x7C20, bin, g_SceneActorModeHandlers]
-      - [0x7CF4, bin, g_SceneFrameHandlers]
+      - [0x7CF4, .data, scene_frame_handlers]
       - [0x7D00, bin, g_SceneStateHandlers]
       - [0x7D7C, bin, g_SceneActorDispatch]
   - [0x7DE0]

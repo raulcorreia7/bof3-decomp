@@ -18,7 +18,7 @@ MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH static void func_801F2CD4(void) {
+MATCH void func_801F2CD4(void) {
     SELF(Actor)->pos.x.fixed = TO_COORD(49) + COORD_HALF;
     SELF(Actor)->pos.y.fixed = TO_COORD(99) + COORD_HALF;
     SELF(Actor)->gravity     = 0x500000;
@@ -28,7 +28,7 @@ MATCH static void func_801F2CD4(void) {
     SELF(Actor)->header.step = 0;
 }
 
-MATCH static void func_801F2D44(void) {
+MATCH void func_801F2D44(void) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -41,7 +41,7 @@ MATCH static void func_801F2D44(void) {
     D_801F544C[SELF(Actor)->header.step]();
 }
 
-MATCH static void func_801F2E2C(void) {
+MATCH void func_801F2E2C(void) {
     if (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) {
         SELF(Actor)->header.step = 1;
     }
@@ -50,7 +50,7 @@ MATCH static void func_801F2E2C(void) {
 /* Area_PlaySEOnAreaChange */
 /* Area_PlaySEOnAreaChange */
 /* func_801F2E58 */
-MATCH static void Area_PlaySEOnAreaChange(void) {
+MATCH void Area_PlaySEOnAreaChange(void) {
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
     }
@@ -65,7 +65,7 @@ MATCH static void Area_RunMode_801F2E88(void) {
 /* Area_BeamBarrierStart */
 /* Area_BeamBarrierStart */
 /* func_801F2ECC */
-MATCH static void Area_BeamBarrierStart(void) {
+MATCH void Area_BeamBarrierStart(void) {
     u8* work;
 
     work = SELF(u8);
@@ -74,7 +74,7 @@ MATCH static void Area_BeamBarrierStart(void) {
 }
 
 /* func_801F2F10 */
-MATCH static void Area_ClearActor(void) {
+MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -301,7 +301,7 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 /* func_801F3E10 */
-MATCH static void Area_ColonyDropStart(void) {
+MATCH void Area_ColonyDropStart(void) {
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 2000;
     SELF(Actor)->gravity          = -8;
@@ -316,7 +316,7 @@ MATCH static void Area_ColonyDropStart(void) {
 }
 
 /* func_801F3F18 */
-MATCH static void Area_ColonyDropFall(void) {
+MATCH void Area_ColonyDropFall(void) {
     s16 result;
 
     SELF(Actor)->vel.z += SELF(Actor)->gravity;

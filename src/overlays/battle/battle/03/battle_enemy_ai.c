@@ -180,7 +180,7 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
     }
     if (g_Battle.target_selector == GAME_NONE) {
         g_Battle.action_type                             = 0;
-        g_BattleEnemyBattlers[battler].turn.command.type = 0;
+        g_BattleEnemyBattlers[battler].turn.command.type = BATTLE_COMMAND_EXAMINE;
     } else {
         g_BattleEnemyBattlers[battler].turn.command.type = g_Battle.action_type;
     }
@@ -1148,7 +1148,7 @@ MATCH void Battle_EnemyPayCommandAp(void) {
     }
     battle_flags = &g_Battle.flags;
     *battle_flags |= 0x800;
-    g_BattleCurrentEnemy->turn.command.type = 0;
+    g_BattleCurrentEnemy->turn.command.type = BATTLE_COMMAND_EXAMINE;
     if ((D_801CA71C[g_Battle.action_id].mask & 0x800u) == 0u) {
         Battle_IsEnemyBlockedOnce();
     }

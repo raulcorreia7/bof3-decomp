@@ -17,7 +17,7 @@ MATCH void func_801F2C48(void) {
     func_801F3850();
 }
 
-MATCH static void func_801F2CA4(void) {
+MATCH void func_801F2CA4(void) {
     if (g_AreaSceneMode == 1) {
         SELF(Actor)->header.step += 1;
     }
@@ -54,7 +54,7 @@ MATCH void Area_RingHold(void) {
 }
 
 /* func_801F2E48 */
-MATCH static void Area_RingFade(void) {
+MATCH void Area_RingFade(void) {
     u8* shade0;
     u8* shade1;
     u8* shade2;
@@ -108,7 +108,7 @@ MATCH static void Area_RingFade(void) {
 }
 
 /* func_801F2FC4 */
-MATCH static void Area_RingClose(void) {
+MATCH void Area_RingClose(void) {
     SELF(Actor)->timer -= 4;
     if (SELF(Actor)->timer == 0) {
         Actor_Clear();
@@ -129,8 +129,8 @@ MATCH static void Area_DrawRingCone(s32 tint) {
 
     /* The scratchpad screen pair: the actor's projected x and y at +0x00, the projected rim point at +0x0C. */
     row           = 0;
-    D_1F800034[0] = (SELF(PartyMember)->pos.x.fixed >> 9) - 0x4000;
-    D_1F800034[1] = (SELF(PartyMember)->pos.y.fixed >> 9) - 0x4000;
+    D_1F800034[0] = (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+    D_1F800034[1] = (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
 
     for (; row < 16; row++) {
         for (i = 7; i >= 0; i--) {
@@ -152,7 +152,7 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&quad->x0, (long*)&quad->x1, (long*)&quad->x2, (long*)&quad->x3,
                           &p, &flag);
             setUV4(quad, 0xB0, 0x20, 0xCF, 0x20, 0xB0, 0x3F, 0xCF, 0x3F);
-            quad->tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x325 : 0xD5;
+            quad->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 320, 256);
             quad->clut  = getClut(0, 485);
             setRGB0(quad, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
             setRGB1(quad, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
@@ -170,7 +170,7 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             *(long*)&back->x2 = *(long*)&quad->x2;
             *(long*)&back->x3 = *(long*)&quad->x3;
             setUV4(back, 0xB0, 0x20, 0xCF, 0x20, 0xB0, 0x3F, 0xCF, 0x3F);
-            back->tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5;
+            back->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
             back->clut  = getClut(0, 484);
             setRGB0(back, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
             setRGB1(back, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
@@ -200,7 +200,7 @@ MATCH static void Area_DrawRingCone(s32 tint) {
                    (u16)D_1F800034[6] + size, (u16)D_1F800034[7] + size);
             SetSemiTrans(((POLY_FT4*)quad), 1);
             setUV4(((POLY_FT4*)quad), 0xE0, 0x30, 0xFF, 0x30, 0xE0, 0x4F, 0xFF, 0x4F);
-            ((POLY_FT4*)quad)->tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0xAB : 0x3B;
+            ((POLY_FT4*)quad)->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
             setRGB0(((POLY_FT4*)quad), tint, tint, tint / 2);
             ((POLY_FT4*)quad)->clut = getClut(160, 483);
             Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, (s8)(D_801F4168[row] + 1), sizeof(POLY_FT4));

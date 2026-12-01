@@ -22,4 +22,9 @@ u32 func_800AF720(s32 start, s32 end, s32 value);
 extern StepHandlers4 g_BMagicMagmaBreathStepHandlers;
 extern u8            D_801EF9E8[];
 
+void BMagic_MagmaBreathRecordFly(void);
+void BMagic_MagmaBreathRecordLand(void);
+void BMagic_MagmaBreathRecordLaunch(void);
+void func_801EF5DC(void);
+
 #endif

@@ -147,3 +147,5 @@ MATCH static void func_800C1E7C(void) {
 MATCH static void Boss_ResetEffect(void) {
     Effect_Reset();
 }
+
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19C4, func_800C19CC};

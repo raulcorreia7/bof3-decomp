@@ -306,7 +306,7 @@ MATCH static void Area_RunStep(void) {
 }
 
 /* func_80117A74 */
-MATCH static void Area_DimPaletteStart(void) {
+MATCH void Area_DimPaletteStart(void) {
     if (SYS_TestFlag(D_80144ED0, 62) != 0) {
         Area_DimPalette(0x40);
         Actor_Clear();
@@ -315,7 +315,7 @@ MATCH static void Area_DimPaletteStart(void) {
 }
 
 /* func_80117ACC */
-MATCH static void Area_DimPaletteFade(void) {
+MATCH void Area_DimPaletteFade(void) {
     if (SYS_TestFlag(D_80144ED0, 62) != 0) {
         SELF(Actor)->timer++;
         Area_DimPalette(0x80 - (SELF(Actor)->timer >> 1));
@@ -339,8 +339,8 @@ MATCH static void Area_DimPalette(s32 scale) {
     do {
         color = dest[-0x2000];
         red   = ((s32)(PSX_COLOR_R(color)) * scale) / 0x80;
-        green = (color & 0xFFFF) >> 5 & 0x1F;
-        blue  = ((s32)((color & 0xFFFF) >> 10 & 0x1F) * scale) / 0x80;
+        green = (color & HALF_MASK) >> 5 & 0x1F;
+        blue  = ((s32)((color & HALF_MASK) >> 10 & 0x1F) * scale) / 0x80;
         *dest = (u16)((color & PSX_COLOR_STP_BIT) | (blue << 10) | (green << 5) | red);
         dest++;
         i++;

@@ -1,7 +1,7 @@
 /* Slides the actor screen origin by 0x10 and advances the step at 0x80. */
 /* func_801F2F34 (area147) */
 /* func_801F2FA4 (area148) */
-MATCH static void Actor_SlideScreenToEdge(void) {
+MATCH void Actor_SlideScreenToEdge(void) {
     Actor* work;
     u16    screen_y;
     s16    v;

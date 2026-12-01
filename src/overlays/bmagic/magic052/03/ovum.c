@@ -75,7 +75,7 @@ MATCH void BMagic_OvumChildRun(void) {
 }
 
 /* func_801EEF84 */
-MATCH static void BMagic_OvumChildStart(void) {
+MATCH void BMagic_OvumChildStart(void) {
     PartyMember* work;
     s32          cue;
     u8           timer;
@@ -104,7 +104,7 @@ MATCH static void BMagic_OvumChildStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF070(void) {
+MATCH void func_801EF070(void) {
     PartyMember* work;
 
     if (Script_AnimStepLoop() != 0u) {
@@ -116,6 +116,6 @@ MATCH static void func_801EF070(void) {
 }
 
 /* func_801EF0C4 */
-MATCH static void Effect_End(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }

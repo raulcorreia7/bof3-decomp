@@ -222,7 +222,7 @@ MATCH static void func_800C2158(void) {
     }
     state = &g_Battle.flags;
     *state |= 0x800;
-    g_BattleCurrentEnemy->turn.command.type = 0;
+    g_BattleCurrentEnemy->turn.command.type = BATTLE_COMMAND_EXAMINE;
     SELF(PartyMember)->header.step += 1;
 }
 

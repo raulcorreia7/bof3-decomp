@@ -18,4 +18,8 @@ segments:
     align: 4
     subsegments:
       - [0x2B24, bin, area134_13_payload]
+      - [0x2B44, .data, area_mode_handlers]
+      - [0x2C18, bin, D_801F5818]
+      - [0x2C1C, .data, area134_13_handlers_2]
+      - [0x2C48, bin, D_801F5848]
   - [0x37B8]

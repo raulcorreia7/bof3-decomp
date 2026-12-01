@@ -70,12 +70,12 @@ ASSERT_SIZE(AreaPosEntry, 0x04);
 
 /* The game-overlay state bytes the cancel path resets. */
 /* D_801F56E8 */
-extern u8       g_AreaZombieDragonShardsModeHandlers[];
+extern Callback g_AreaZombieDragonShardsModeHandlers[];
 extern Callback D_801F56F4[];
 /* D_801F56FC */
-extern u8       g_AreaZombieDragonDiscModeHandlers[];
+extern Callback g_AreaZombieDragonDiscModeHandlers[];
 /* D_801F63C4 */
-extern u8       g_AreaSubStepHandlers[];
+extern Callback g_AreaSubStepHandlers[];
 extern Pos2     D_801F63DC[];
 
 extern u8* D_801F63EC;
@@ -130,5 +130,20 @@ ASSERT_SIZE(Area108Trigger, 0x04);
 #define AREA108_TRIGGER_COUNT 4
 
 extern Area108Trigger D_801F63CC[];
+
+void Area_ClearFollowerAndSelf(void);
+void Area_ZombieDragonDiscEnd(void);
+s32  Area_ZombieDragonDiscFade(void);
+void Area_ZombieDragonDiscGrow(void);
+void Area_ZombieDragonDiscHold(void);
+void Area_ZombieDragonDiscShrink(void);
+void Area_ZombieDragonDiscWaitCue(void);
+void Area_ZombieDragonShardDrift(void);
+void Area_ZombieDragonShardFly(void);
+void Area_ZombieDragonShardsBurst(void);
+void Area_ZombieDragonShardsStart(void);
+void func_801F36E8(void);
+void Area_FadeActorInit(void);
+s32  func_801F4C28(void);
 
 #endif

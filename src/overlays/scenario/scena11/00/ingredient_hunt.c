@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801F7F08 */
-MATCH static void Scene_IngredientHuntRun(void) {
+MATCH void Scene_IngredientHuntRun(void) {
     u8  index;
     u8* name;
     u32 roll;
@@ -58,7 +58,7 @@ MATCH static void Scene_IngredientHuntRun(void) {
             g_ScenarioState.step = 0x32;
             break;
         case 5:
-            if ((Item_Add(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, 9, 0) & 0xFF) == 0) {
+            if ((Item_Add(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, 9, 0) & BYTE_MASK) == 0) {
                 name = Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED);
                 strncpy((char*)g_TextVariables[0], (char*)name, 12);
                 D_801490E4[0] = 0;

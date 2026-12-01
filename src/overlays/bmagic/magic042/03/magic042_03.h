@@ -14,4 +14,10 @@ extern Pos2          g_BMagicBurstFormOffsets[][2];
 /* D_801EFC24 */
 extern u8            g_BMagicBurstFormTypes[];
 
+void BMagic_BurstFlareEnd(void);
+void BMagic_BurstFlareGrow(void);
+void BMagic_BurstFlareLengthen(void);
+void BMagic_BurstFlareOpen(void);
+void BMagic_BurstFlareStart(void);
+
 #endif

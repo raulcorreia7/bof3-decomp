@@ -4,7 +4,7 @@
  */
 /* func_801F3754 (area115), func_801F3768 (area121), func_801F3814
  * (area104), func_801F42B4 (area088) */
-MATCH static void Area_RaiseHUDBanner(void) {
+MATCH void Area_RaiseHUDBanner(void) {
     Actor* actor;
     s16    origin_y;
 

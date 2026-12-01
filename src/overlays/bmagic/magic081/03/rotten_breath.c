@@ -172,7 +172,7 @@ MATCH void BMagic_RottenBreathMoteRun(void) {
 }
 
 /* func_801EF39C */
-MATCH static void BMagic_RottenBreathMoteStart(void) {
+MATCH void BMagic_RottenBreathMoteStart(void) {
     u8 effect_slot;
 
     SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + TO_COORD(1) / 8;
@@ -185,7 +185,7 @@ MATCH static void BMagic_RottenBreathMoteStart(void) {
 }
 
 /* func_801EF44C */
-MATCH static void BMagic_RottenBreathMoteSwirl(void) {
+MATCH void BMagic_RottenBreathMoteSwirl(void) {
     s32 angle;
     s32 phase;
     u8  count;
@@ -207,7 +207,7 @@ MATCH static void BMagic_RottenBreathMoteSwirl(void) {
 }
 
 /* func_801EF57C */
-MATCH static void BMagic_RottenBreathMoteFly(void) {
+MATCH void BMagic_RottenBreathMoteFly(void) {
     u8 timer;
     func_800AF2B4((BattleRange*)&g_BattleEffects[g_BattleEffectBattler->timer], 3);
     Battle_ProjectRange();
@@ -220,7 +220,7 @@ MATCH static void BMagic_RottenBreathMoteFly(void) {
 }
 
 /* func_801EF614 */
-MATCH static void BMagic_RottenBreathMoteEnd(void) {
+MATCH void BMagic_RottenBreathMoteEnd(void) {
     Battle_ProjectRange();
     BMagic_RottenBreathMoteDraw();
     BATTLE_ACTIVE_WORK->param.tick -= 1;

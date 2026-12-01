@@ -268,7 +268,7 @@ MATCH static void BMagic_SiroccoDrawDisc(void) {
     s32      radius;
 
     radius                       = rcos(ANGLE_180) * 30;
-    g_ScratchPad.cells.halves[0] = radius * SELF(PartyMember)->arg.count >> 12;
+    g_ScratchPad.cells.halves[0] = FIXED_MUL(radius, SELF(PartyMember)->arg.count);
     g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
     for (i = 1; i <= 32; i++) {
@@ -316,7 +316,7 @@ MATCH static void BMagic_SiroccoDrawRing(void) {
     radius                       = rcos(ANGLE_180) * 34;
     g_ScratchPad.cells.halves[0] = FIXED_MUL(radius, (SELF(PartyMember)->arg.count + 1));
     radius                       = rcos(ANGLE_180) * 34;
-    g_ScratchPad.cells.halves[1] = radius * SELF(PartyMember)->arg.count >> 12;
+    g_ScratchPad.cells.halves[1] = FIXED_MUL(radius, SELF(PartyMember)->arg.count);
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[3].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);
@@ -443,3 +443,6 @@ MATCH static void BMagic_SiroccoDrawSphere(void) {
         }
     }
 }
+
+Callback g_BMagicSiroccoWhirlHandlers[4] = {func_801EF178, BMagic_SiroccoWhirlGrow, BMagic_SiroccoWhirlSpin, BMagic_SiroccoWhirlEnd};
+Callback g_BMagicSiroccoBurstHandlers[2] = {BMagic_SiroccoBurstDelay, func_801F034C};

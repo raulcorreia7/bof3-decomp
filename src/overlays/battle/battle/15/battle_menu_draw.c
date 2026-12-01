@@ -258,7 +258,7 @@ MATCH static void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y) {
             func_801AF390(base_x + slot * 0x30, base_y, (u8*)g_BattleChoiceBoxMarker, 1);
         }
         slot++;
-    } while (slot < 3);
+    } while (slot < ARRAY_COUNT(g_BattleChoiceLabels));
 
     selection = g_Battle.selection;
     if (!(selection & 0x80)) {
@@ -1025,7 +1025,7 @@ MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patc
         shade = CHARACTER_NAME_LENGTH;
     }
     UI_TextDraw((s16)(x + (0x3E - shade * 6)), (s16)(y + 7), UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, (u8*)chr);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(s_BattlePanelEquipTables.stat_labels); i++) {
         UI_TextDraw((s16)(x + 5), (s16)(y + (i * 13 + 0x1A)), UI_TEXT_NORMAL, 4, s_BattlePanelEquipTables.stat_labels[i]);
     }
 

@@ -14,4 +14,14 @@ extern Callback g_BossModeEnemy3Handlers[];
 /* D_800C1DD4 */
 extern Callback g_BossEnemyScriptEnemy3Handlers[];
 
+void Boss_DoNothing(void);
+void Boss_DoNothing_800C18FC(void);
+void func_800C190C(void);
+void Boss_DoNothing_800C1A44(void);
+void Boss_DoNothing_800C1A4C(void);
+void func_800C1A30(void);
+void Boss_DoNothing_800C1B34(void);
+void Boss_DoNothing_800C1B3C(void);
+void Boss_DoNothing_800C1B44(void);
+
 #endif

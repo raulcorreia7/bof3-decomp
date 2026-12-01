@@ -19,4 +19,8 @@ extern AreaQuadCell g_AreaFloorTileCells[];
 /* func_801F2C48 */
 void Area_FloorTilesStart(void);
 
+void Area_FloorTilesCountdown(void);
+void Area_FloorTilesWait(void);
+void Area_SweepDepthStep(void);
+
 #endif

@@ -147,11 +147,11 @@ MATCH void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 c
     s32    tile_y;
     u32    frac_x;
 
-    tile_x = (pos_x >> 16) - g_AreaTileOriginX;
+    tile_x = FIX_INT(pos_x) - g_AreaTileOriginX;
     frac_x = pos_x & HALF_MASK;
     /* FAKE: keeps tile_x ahead of tile_y without raising its ref count above seed; pure C best 4 rows. */
     FAKE_BARRIER();
-    tile_y = (pos_y >> 16) - g_AreaTileOriginY;
+    tile_y = FIX_INT(pos_y) - g_AreaTileOriginY;
     if (frac_x) {
         tile_y += 1;
     }
@@ -223,8 +223,8 @@ MATCH void Battle_StepRangeToward(VECTOR pos, s16 step) {
     s32          vec[3];
 
     work   = SELF(BattleRange);
-    vec[0] = ((s32)work->range_x >> 9) - 0x4000;
-    vec[1] = ((s32)work->range_y >> 9) - 0x4000;
+    vec[0] = ((s32)work->range_x >> 9) - AREA_CELL_ORIGIN;
+    vec[1] = ((s32)work->range_y >> 9) - AREA_CELL_ORIGIN;
     vec[2] = ((s16)work->unk3E) >> 1;
     pos.vx -= vec[0];
     pos.vy -= vec[1];
@@ -342,9 +342,9 @@ MATCH void Battle_ProjectRange(void) {
     BattleRange* store;
 
     work   = SELF(BattleRange);
-    vec[0] = ((s32)work->range_x >> 9) - 0x4000;
+    vec[0] = ((s32)work->range_x >> 9) - AREA_CELL_ORIGIN;
     prim   = GFX_CURSOR(TILE_1);
-    vec[1] = ((s32)work->range_y >> 9) - 0x4000;
+    vec[1] = ((s32)work->range_y >> 9) - AREA_CELL_ORIGIN;
     vec[2] = -((s16)work->unk3E / 2);
     SetTile1(prim);
     RotTransPers((SVECTOR*)vec, (long*)&prim->x0, &flags[0], &flags[1]);

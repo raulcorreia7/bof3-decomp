@@ -745,6 +745,22 @@ def record_files(tree: Path, names: set[str]) -> set[str]:
     return found
 
 
+def owner_files(tree: Path, names: set[str], changed: set[str]) -> set[str]:
+    """Untouched headers of the engine and include trees that mention a renamed-to name."""
+    if not names:
+        return set()
+    pattern = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b")
+    found = set()
+    for top in ("src/engine", "include"):
+        for path in (tree / top).glob("**/*.h"):
+            rel = path.relative_to(tree).as_posix()
+            if rel in changed or rel.startswith("include/psyq") or not tracked(rel):
+                continue
+            if pattern.search(path.read_text(encoding="utf-8", errors="replace")):
+                found.add(rel)
+    return found
+
+
 def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[1] in ("-h", "--help"):
         print(__doc__.strip())
@@ -790,6 +806,15 @@ def main(argv: list[str]) -> int:
         )
         if extra:
             merge(after_entities, scan(trees["after"], extra))
+        # A renamed-to name may be declared in an untouched owner header.
+        wanted = {
+            n
+            for n in renaming.since(base, head).values()
+            if n not in after_entities.functions and n not in after_entities.globals
+        }
+        owners = sorted(owner_files(trees["after"], wanted, set(changed) | set(extra)))
+        if owners:
+            merge(after_entities, scan(trees["after"], owners))
         before = Snapshot(
             before_entities,
             *read_tree(trees["before"]),

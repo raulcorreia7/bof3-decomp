@@ -8,8 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x1C, bin, g_BMagicDisembowelLeadStepHandlers]
-      - [0x3C, bin, g_BMagicDisembowelShadowStepHandlers]
+      - [0x1C, .data, bmagic_disembowel_lead_step_handlers]
       - [0x48, c, disembowel]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

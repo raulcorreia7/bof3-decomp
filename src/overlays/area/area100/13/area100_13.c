@@ -29,7 +29,7 @@ MATCH s32 Area_WyndiaBasementBeamStart(void) {
 }
 
 /* func_801F2D18 */
-MATCH static void Area_DrawActorLightPillar_801F2D18(void) {
+MATCH void Area_DrawActorLightPillar_801F2D18(void) {
     s32    pos[3];
     Actor* work = SELF(Actor);
 

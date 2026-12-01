@@ -15,7 +15,7 @@ MATCH static s32 Area_RunMode(void) {
 }
 
 /* func_801F2C48 */
-MATCH static void Area_SparksStart(void) {
+MATCH void Area_SparksStart(void) {
     Actor* work;
 
     work              = SELF(Actor);
@@ -29,7 +29,7 @@ MATCH static void Area_SparksStart(void) {
 }
 
 /* func_801F2CB4 */
-MATCH static void Area_SparksPour(void) {
+MATCH void Area_SparksPour(void) {
     if (g_ScriptVars[0] == 0xC) {
         SELF(Actor)->header.mode++;
     }
@@ -38,7 +38,7 @@ MATCH static void Area_SparksPour(void) {
 }
 
 /* func_801F2D08 */
-MATCH static void Area_SparksEnd(void) {
+MATCH void Area_SparksEnd(void) {
     if (!(Area_SparksStep() & BYTE_MASK)) {
         Actor_Clear();
     }
@@ -160,7 +160,7 @@ MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH static void func_801F3230(void) {
+MATCH void func_801F3230(void) {
     if (g_AreaSceneMode != 1) {
         return;
     }
@@ -169,7 +169,7 @@ MATCH static void func_801F3230(void) {
     SELF(Actor)->header.step += 1;
 }
 
-MATCH static void func_801F3278(void) {
+MATCH void func_801F3278(void) {
     s32 z;
     s32 height;
     s32 top;

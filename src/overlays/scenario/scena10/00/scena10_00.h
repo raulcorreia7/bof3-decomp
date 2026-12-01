@@ -99,4 +99,8 @@ extern u8  D_801FE9DC;
         return (none);                                                        \
     } while (0)
 
+void Scene_ModeEnterArea(void);
+void Scene_ModeRun(void);
+void Scene_SelectFrameHandler1(void);
+
 #endif

@@ -159,7 +159,7 @@ MATCH static void Scene_PartsBoardSelect(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
         SELF(Actor)->header.mode = 3;
     } else if (g_PadStates[0].pressed & PADRdown) {
-        if (Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->work[3], 0) & 0xFFFF) {
+        if (Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->work[3], 0) & HALF_MASK) {
             if (D_80144908[SELF(Actor)->header.step] < 100) {
                 D_80144908[SELF(Actor)->header.step]++;
             }
@@ -295,12 +295,12 @@ MATCH static void Scene_RunFrame(void) {
 }
 
 /* func_801F7F8C */
-MATCH static void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
 /* func_801F7FA0 */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     s32 actor_index;
     u16 updated_flags;
     u8  slot;
@@ -383,7 +383,7 @@ MATCH static void Scene_ModeEnterArea(void) {
         D_801FE9DC           = 1;
         g_AreaCameraAngle.vz = 0x302;
         slot                 = func_8019601C();
-        actor_index          = slot & 0xFF;
+        actor_index          = slot & BYTE_MASK;
         D_801FE9D8           = slot;
         if (actor_index != 0xFF) {
             g_SpawnedActors[actor_index].header.flags = ACTOR_FLAG_IN_USE;
@@ -425,7 +425,7 @@ MATCH static void Scene_ModeEnterAreaSetup(void) {
 }
 
 /* func_801F8694 */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
@@ -510,21 +510,21 @@ MATCH static void Scene_Mode1Run(void) {
             row = 0;
             do {
                 col      = 0;
-                row_base = AREA_PALETTE_WORK + (row & 0xFF) * AREA_PALETTE_ROW;
+                row_base = AREA_PALETTE_WORK + (row & BYTE_MASK) * AREA_PALETTE_ROW;
                 do {
-                    cell    = MEM_PTR(u16, (col & 0xFFFF) * 2 + row_base);
+                    cell    = MEM_PTR(u16, (col & HALF_MASK) * 2 + row_base);
                     color   = *cell;
                     red     = PSX_COLOR_R(color);
-                    rgb     = color & 0xFFFF;
+                    rgb     = color & HALF_MASK;
                     average = (red + PSX_COLOR_G(rgb) + ((rgb >> 10) & 0x1F)) / 3;
                     packed  = color & 0x8000;
                     packed |= average << 10;
                     packed |= average << 5;
                     *cell = average | packed;
                     col++;
-                } while ((col & 0xFFFF) < AREA_PALETTE_COLORS);
+                } while ((col & HALF_MASK) < AREA_PALETTE_COLORS);
                 row++;
-            } while ((row & 0xFF) < AREA_PALETTE_ROWS);
+            } while ((row & BYTE_MASK) < AREA_PALETTE_ROWS);
             g_GfxPalettePending  = 1;
             g_ScenarioState.step = 8;
             break;
@@ -1089,7 +1089,7 @@ MATCH static void Scene_Mode4Run(void) {
             break;
         case 4:
             if ((g_SpawnedActors[D_801FE9D8].header.flags & 1) == 0) {
-                if ((Scene_HasEnoughParts() & 0xFF) != 0) {
+                if ((Scene_HasEnoughParts() & BYTE_MASK) != 0) {
                     for (i = 0; i < 8; i++) {
                         D_80144908[i] = 0;
                     }
@@ -1845,7 +1845,7 @@ MATCH static void Scene_Mode6Run(void) {
             g_GameFlags &= ~0x80;
             func_8019FA28(AREA_ID_RHAPALA_DOCK, 0x320000, 0x210000, 0x8D);
             g_GameRequestType    = GAME_NONE;
-            g_GameEntryMode      = 0;
+            g_GameEntryMode      = UI_MODE_FADE_OUT;
             g_ScenarioState.step = 0x30;
             break;
         case 48:

@@ -17,18 +17,18 @@
             blocked = 1;                                                      \
         }                                                                     \
                                                                               \
-        cell = Area_CellGetCode(x >> 16, y >> 16);                            \
+        cell = Area_CellGetCode(FIX_INT(x), FIX_INT(y));                      \
         if (CHAR_CELL_CODE_BLOCKS_CHARACTER(cell)) {                          \
             blocked = 1;                                                      \
         }                                                                     \
         if ((x & HALF_MASK) != 0) {                                           \
-            cell = Area_CellGetCode((s16)((x >> 16) + 1), y >> 16);           \
+            cell = Area_CellGetCode((s16)(FIX_INT(x) + 1), FIX_INT(y));       \
             if (CHAR_CELL_CODE_BLOCKS_CHARACTER(cell)) {                      \
                 blocked = 1;                                                  \
             }                                                                 \
         }                                                                     \
         if ((y & HALF_MASK) != 0) {                                           \
-            cell = Area_CellGetCode(x >> 16, (s16)((y >> 16) + 1));           \
+            cell = Area_CellGetCode(FIX_INT(x), (s16)(FIX_INT(y) + 1));       \
             if (CHAR_CELL_CODE_BLOCKS_CHARACTER(cell)) {                      \
                 blocked = 1;                                                  \
             }                                                                 \

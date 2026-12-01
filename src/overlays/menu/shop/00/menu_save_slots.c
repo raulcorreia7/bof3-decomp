@@ -94,7 +94,7 @@ MATCH void SAVE_BuildSlotImage(void) {
     g_SaveData.entry_y        = (u32)g_Game.members[0].pos.y.fixed;
     g_SaveData.area_id        = g_GameAreaId;
     g_SaveData.entry_facing   = g_Game.members[0].facing;
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < ARRAY_COUNT(SAVE_INPUT_MASKS.mask); i++) {
         SAVE_INPUT_MASKS.mask[i] = g_InputMasks[i];
     }
     work    = &g_SaveData;
@@ -214,7 +214,7 @@ MATCH static void SAVE_FormatSlot(void) {
     u8 i;
 
     for (i = 0; i < 64; i++) {
-        g_UITextFormatBuffer[i] = 0;
+        g_UITextFormatBuffer[i] = STRING_END;
     }
     TEXT_Format(g_UITextFormatBuffer, D_801D0C98, D_801E5434[D_801E6108], D_801E5434[g_PlayClock.hours / 10], D_801E5434[g_PlayClock.hours % 10], D_801E5434[g_PlayClock.minutes / 10],
                 D_801E5434[g_PlayClock.minutes % 10], D_801E5434[g_Characters[CHAR_INDEX_RYU].level / 10], D_801E5434[*MEM_PTR(u8, SHOP_CLOCK_SECONDS_ADDR) % 10]);

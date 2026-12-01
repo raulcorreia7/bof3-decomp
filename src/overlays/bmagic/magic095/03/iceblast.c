@@ -415,3 +415,5 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
         Area_CellAddPrim(x, y, 0, sizeof(POLY_F3));
     }
 }
+
+Callback D_801F0654[2] = {func_801F0070, BMagic_IceblastIceShardRun};

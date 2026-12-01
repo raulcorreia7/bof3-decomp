@@ -78,4 +78,20 @@ extern u16   D_801FD702;
     }                                                             \
     return 0
 
+void Boss_DoNothing(void);
+void Boss_DoNothing_800C19E0(void);
+void func_800C19B4(void);
+void Boss_DoNothing_800C1B74(void);
+void Boss_DoNothing_800C1B7C(void);
+void func_800C1B50(void);
+void Boss_DoNothing_800C1CC8(void);
+void Boss_DoNothing_800C1CD0(void);
+void func_800C1CA4(void);
+void Boss_ClearAction(void);
+void Boss_DoNothing_800C2064(void);
+void Boss_DoNothing_800C206C(void);
+void Boss_DoNothing_800C210C(void);
+void func_800C203C(void);
+void func_800C20BC(void);
+
 #endif

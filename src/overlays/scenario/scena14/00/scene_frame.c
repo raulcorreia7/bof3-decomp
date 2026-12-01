@@ -119,7 +119,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 Scene_RunScenario(0xC);
                 Scene_SetupParty(0xB);
                 SYS_SetFlag(g_SceneFlags, 0x30);
-                slot = Actor_FindFreeSpawned() & 0xFF;
+                slot = Actor_FindFreeSpawned() & BYTE_MASK;
                 if (slot != 0xFF) {
                     actor               = &g_SpawnedActors[slot];
                     actor->pos.x.fixed  = 0x1C8000;
@@ -193,21 +193,21 @@ MATCH void func_801F7960(void) {
     row = 0;
     do {
         col      = 0;
-        row_base = AREA_PALETTE_WORK + (row & 0xFF) * AREA_PALETTE_ROW;
+        row_base = AREA_PALETTE_WORK + (row & BYTE_MASK) * AREA_PALETTE_ROW;
         do {
-            cell    = MEM_PTR(u16, (col & 0xFFFF) * 2 + row_base);
+            cell    = MEM_PTR(u16, (col & HALF_MASK) * 2 + row_base);
             color   = *cell;
             red     = PSX_COLOR_R(color);
-            rgb     = color & 0xFFFF;
+            rgb     = color & HALF_MASK;
             average = (red + PSX_COLOR_G(rgb) + ((rgb >> 10) & 0x1F)) / 3;
             packed  = color & 0x8000;
             packed |= average << 10;
             packed |= average << 5;
             *cell = average | packed;
             col++;
-        } while ((col & 0xFFFF) < AREA_PALETTE_COLORS);
+        } while ((col & HALF_MASK) < AREA_PALETTE_COLORS);
         row++;
-    } while ((row & 0xFF) < AREA_PALETTE_ROWS);
+    } while ((row & BYTE_MASK) < AREA_PALETTE_ROWS);
     g_GfxPalettePending = 1;
 }
 
@@ -559,7 +559,7 @@ MATCH static void func_801F7FB8(void) {
         case 36:
             Game_RequestAreaChange(AREA_ID_OASIS, TO_COORD_HALF(28), TO_COORD_HALF(20), FACING_DOWN);
             exit_flags               = &g_ScenarioState.flags_01;
-            g_GameEntryMode          = 0;
+            g_GameEntryMode          = UI_MODE_FADE_OUT;
             bits                     = *exit_flags;
             g_ScenarioState.state_04 = 3;
             g_ScenarioState.step     = 0;

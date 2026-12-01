@@ -48,7 +48,7 @@ MATCH static void Area_ZubloSpiralRise(void) {
         effect->scale -= 0x18;
         effect++;
     }
-    if (!(--SELF(Actor)->timer & 0xFF)) {
+    if (!(--SELF(Actor)->timer & BYTE_MASK)) {
         SELF(Actor)->timer = 32;
         SELF(Actor)->header.mode += 1;
     }
@@ -78,7 +78,7 @@ MATCH static void Area_ZubloSpiralFade(void) {
         effect++;
     }
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
-    if (!(timer & 0xFF)) {
+    if (!(timer & BYTE_MASK)) {
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -144,12 +144,12 @@ MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
         from.vx = -from.vy;
         from.vy = from.vz;
         from.vz = 0;
-        edge.vx = point.vx + (((length * rsin(0x40)) / rcos(0x80) * from.vx) >> 12);
-        edge.vy = point.vy + (((length * rsin(0x40)) / rcos(0x80) * from.vy) >> 12);
+        edge.vx = point.vx + FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vx);
+        edge.vy = point.vy + FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vy);
         edge.vz = point.vz;
         Camera_ProjectPoint((s32*)&edge, &screen);
-        edge.vx = point.vx - (((length * rsin(0x40)) / rcos(0x80) * from.vx) >> 12);
-        edge.vy = point.vy - (((length * rsin(0x40)) / rcos(0x80) * from.vy) >> 12);
+        edge.vx = point.vx - FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vx);
+        edge.vy = point.vy - FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vy);
         edge.vz = point.vz;
         Camera_ProjectPoint((s32*)&edge, &screen2);
         prim->x2 = screen.vx;
@@ -636,8 +636,8 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) == 0) {
         return;
     }
-    D_1F800034_U16[0] = (SELF(Actor)->pos.x.fixed >> 9) - 0x4000;
-    D_1F800034_U16[1] = (SELF(Actor)->pos.y.fixed >> 9) - 0x4000;
+    D_1F800034_U16[0] = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+    D_1F800034_U16[1] = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
     for (i = 0; i < 16; i++) {
         GFX_SET_DRAW_MODE(getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
         cell_y = i >> 2;

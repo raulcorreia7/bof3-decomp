@@ -8,11 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x10, bin, g_BMagicBoneDanceTaskStepHandlers]
-      - [0x20, bin, g_BMagicBoneDanceEffectModeHandlers]
-      - [0x2C, bin, g_BMagicBoneDanceBoneStepHandlers]
-      - [0x38, bin, g_BMagicBoneDanceShakeStepHandlers]
-      - [0x44, bin, g_BMagicBoneDanceGroundStepHandlers]
+      - [0x10, .data, bmagic_bone_dance_task_step_handlers]
       - [0x50, c, bone_dance]
   - [0xEDC, bin, g_BMagicBoneDanceShakeFrames]
   - [0xEDF]

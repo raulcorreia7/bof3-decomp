@@ -444,3 +444,6 @@ MATCH static void BMagic_MagicBallDrawTrail(void) {
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G3));
     }
 }
+
+Callback g_BMagicMagicBallCoreStepHandlers[5]  = {BMagic_MagicBallCorePlace, BMagic_MagicBallCoreFly, BMagic_MagicBallCoreBurst, BMagic_MagicBallCoreFade, Effect_TickOnTimerZero};
+Callback g_BMagicMagicBallTrailStepHandlers[3] = {BMagic_MagicBallTrailPlace, BMagic_MagicBallTrailFly, Effect_TickOnTimerNegative};

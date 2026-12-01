@@ -100,4 +100,25 @@ ASSERT_SIZE(CaptureRect, 8);
 extern CaptureRect D_801F5F58[];
 extern u8          D_801F6520;
 
+void Area_DeisBurstFade(void);
+void Area_DeisBurstFly(void);
+void Area_DeisBurstFlyWait(void);
+void Area_DeisBurstGrow(void);
+void Area_DeisBurstLaunch(void);
+void Area_DeisBurstRise(void);
+void Area_DeisBurstStart(void);
+void Area_DeisDissolveCopyImage(void);
+void Area_DeisDissolveScatter(void);
+void Area_DeisDissolveShuffle(void);
+void Area_DeisDissolveTwinkle(void);
+void Area_DeisGlowHold(void);
+void Area_DeisMoteRise(void);
+void Area_DeisMoteStart(void);
+void Area_DeisMoteWall(void);
+void Area_DeisMoteWallFade(void);
+void Area_DeisRayBlast(void);
+void Area_DeisRayStart(void);
+void Area_UpdateSpawn(void);
+void func_801F35B0(void);
+
 #endif

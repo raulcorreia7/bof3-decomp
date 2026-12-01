@@ -82,7 +82,7 @@ MATCH static void BMagic_MightyChopEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF104 */
-MATCH static void BMagic_MightyChopBladeRun(void) {
+MATCH void BMagic_MightyChopBladeRun(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers + 2, SELF(PartyMember)->header.step);
@@ -93,7 +93,7 @@ MATCH static void BMagic_MightyChopBladeRun(void) {
 }
 
 /* func_801EF1EC */
-MATCH static void BMagic_MightyChopBladeStart(void) {
+MATCH void BMagic_MightyChopBladeStart(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -126,7 +126,7 @@ MATCH static void BMagic_MightyChopBladeStart(void) {
 }
 
 /* func_801EF380 */
-MATCH static void BMagic_MightyChopBladeGrow(void) {
+MATCH void BMagic_MightyChopBladeGrow(void) {
     PartyMember* work;
     u8           count;
 
@@ -141,7 +141,7 @@ MATCH static void BMagic_MightyChopBladeGrow(void) {
 }
 
 /* func_801EF3E4 */
-MATCH static void BMagic_MightyChopBladeShrink(void) {
+MATCH void BMagic_MightyChopBladeShrink(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
     work->scale.x -= 0x4000;
@@ -154,7 +154,7 @@ MATCH static void BMagic_MightyChopBladeShrink(void) {
     }
 }
 
-MATCH static void func_801EF454(void) {
+MATCH void func_801EF454(void) {
     SELF(PartyMember)->scale.y -= 0x1000;
     if ((s8)SELF(PartyMember)->unk_5F == -0x80) {
         g_BattleEffectBattler->param.tick -= 1;

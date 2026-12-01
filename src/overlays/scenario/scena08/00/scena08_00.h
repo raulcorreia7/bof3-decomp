@@ -71,7 +71,7 @@ void Scene_ReplacePassportWithOldPassport(void);
     (work) = g_Self;                                                                              \
     (work)->sort_key += (step);                                                                   \
     if (--(work)->frame_cells == 0) {                                                             \
-        Actor_Clear();                                                                          \
+        Actor_Clear();                                                                            \
     }
 
 /* The two sparkle steps of 348.c: stir the seed, advance the frame counters and move to the next mode after `reset` frames. They differ only in `reset`. */
@@ -105,5 +105,9 @@ void Scene_ReplacePassportWithOldPassport(void);
 
 extern u8 D_80181B17;
 extern u8 D_80181B18;
+
+void Scene_ModeEnterArea(void);
+void Scene_ModeRun(void);
+void Scene_ModeStart(void);
 
 #endif

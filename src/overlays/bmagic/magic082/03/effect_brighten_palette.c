@@ -76,7 +76,7 @@ MATCH s32 BMagic_SteroidsPickVariant(void) {
                 g_Battle.action_id = ABILITY_SPEED;
                 result             = 1;
                 break;
-            case 0x14:
+            case ABILITY_DISEMBOWEL:
             case 0x117:
                 g_Battle.action_id = ABILITY_MIGHT;
                 result             = 2;
@@ -261,3 +261,6 @@ MATCH static void func_801EFFE8(void) {
         SELF(PartyMember)->header.step += 1;
     }
 }
+
+Callback g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingRun, BMagic_DispatchEffectStepAt5};
+Callback g_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};

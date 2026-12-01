@@ -3,7 +3,7 @@
 
 /* Advances the actor by its velocity, damps vz by 0x700 and requests script 0x51 when it lands. */
 /* func_801F2FD4 */
-MATCH static void Area_HopStep(void) {
+MATCH void Area_HopStep(void) {
     Actor* actor;
     Actor* task;
     /* FAKE: retail keeps the mode byte in a2 and the x velocity in a0; against 53 instructions the pure-C best leaves 7 rows. */

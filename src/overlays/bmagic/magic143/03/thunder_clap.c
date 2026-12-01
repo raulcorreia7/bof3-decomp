@@ -242,3 +242,5 @@ MATCH static void BMagic_ThunderClapBoltDrawFlash(void) {
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G3));
     }
 }
+
+Callback g_BMagicEffectModeHandlers[5] = {BMagic_ThunderClapBoltRun, BMagic_ThunderClapBoltStart, BMagic_ThunderClapBoltRise, BMagic_ThunderClapBoltFade, Effect_CountDownByTwoAndEnd};

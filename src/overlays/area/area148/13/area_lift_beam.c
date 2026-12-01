@@ -8,7 +8,7 @@ MATCH static void Area_RunStep_801F35D8(void) {
 }
 
 /* func_801F361C */
-MATCH static void Area_LiftBeamArm(void) {
+MATCH void Area_LiftBeamArm(void) {
     s32 mode;
     s32 value;
 
@@ -29,7 +29,7 @@ MATCH static void Area_LiftBeamArm(void) {
 
 /* Area_LiftBeamWaitFlag */
 /* func_801F36A0 */
-MATCH static void Area_LiftBeamWaitFlag(void) {
+MATCH void Area_LiftBeamWaitFlag(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 90) != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -42,7 +42,7 @@ MATCH static void Area_LiftBeamWaitFlag(void) {
 
 /* Area_LiftBeamOpen */
 /* func_801F3720 */
-MATCH static void Area_LiftBeamOpen(void) {
+MATCH void Area_LiftBeamOpen(void) {
     SELF(Actor)->screen_y = (SELF(Actor)->screen_y + 8);
     if (SELF(Actor)->screen_y >= 0x80) {
         SELF(Actor)->header.step++;
@@ -53,7 +53,7 @@ MATCH static void Area_LiftBeamOpen(void) {
 
 /* Area_LiftBeamHold */
 /* func_801F3788 */
-MATCH static void Area_LiftBeamHold(void) {
+MATCH void Area_LiftBeamHold(void) {
     g_AreaSceneMode = 1;
     Area_LiftBeamDraw(2, 0);
 }
@@ -279,7 +279,7 @@ MATCH static void Area_LiftBeamRun(void) {
 }
 
 /* func_801F42C0 */
-MATCH static void Area_LiftBeamStart(void) {
+MATCH void Area_LiftBeamStart(void) {
     SELF(Actor)->direction        = SELF(Actor)->param.facing;
     COORD_INT(SELF(Actor)->pos.z) = (u16)COORD_INT(SELF(Actor)->pos.z) + 0xC0;
     Area_HeightSampleForward();
@@ -291,7 +291,7 @@ MATCH static void Area_LiftBeamStart(void) {
 }
 
 /* func_801F435C */
-MATCH static void Area_LiftBeamSweep(void) {
+MATCH void Area_LiftBeamSweep(void) {
     Actor* actor;
 
     if (g_GameStateIndex != GAME_REQUEST_IDLE) {
@@ -317,7 +317,7 @@ MATCH static void Area_LiftBeamSweep(void) {
 }
 
 /* func_801F44B8 */
-MATCH static void Area_LiftBeamPause(void) {
+MATCH void Area_LiftBeamPause(void) {
     Area_LiftDrawBeam(&SELF(Actor)->pos.x, &SELF(Actor)->vars[0]);
     Area_LiftBeamTurnMembers();
     SELF(Actor)->counter -= 1;

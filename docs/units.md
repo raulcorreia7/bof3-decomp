@@ -257,6 +257,14 @@ bytes. Text is written as text (string literals, `\xNN` only for glyph codes) in
 `Menu_DrawButtonCaption` (`menu_config_window.c`) is the first form: its `captions[8][3]` is
 copied to the stack and read only there.
 
+A group of globals is declared as one record only when the code shows one object (a shared base
+register, a stride, a block copy or a passed address) and the retail addressing survives: GCC 2.7.2
+shares one `lui` across the members of a record, where separate symbols get one each, so a regroup
+can change matched bytes. Where it does, the group stays loose: the EMI ring and stream loader names,
+the XA block and the `g_UITitle*` words
+(`config/attempts/polish+records-1228-palette-owner.jsonl`), and the message-state words
+(`config/attempts.jsonl`, `exe/slus_004_22@0x80151D8C`).
+
 ## Splitting a unit
 
 A unit splits where the retail layout shows an object boundary, never where the names differ:

@@ -14,7 +14,7 @@ MATCH static void Battle_ChoicePanelOpen(void) {
     panel->mode         = 1;
     panel->panel        = 8;
     panel->state        = 2;
-    panel->drawn_cursor = 0xFF;
+    panel->drawn_cursor = GAME_NONE;
     panel->pos.vx       = -0xAA;
     panel->group        = 0;
     panel->group_first  = 0;

@@ -16,4 +16,4 @@
         FIELD(u16, angle, 0) += 0x10;                                                    \
         i += 1;                                                                          \
         angle += 0x2C;                                                                   \
-    } while ((i & 0xFF) < 0x10U);
+    } while ((i & BYTE_MASK) < 0x10U);

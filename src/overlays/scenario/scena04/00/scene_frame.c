@@ -526,14 +526,14 @@ MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
-MATCH static void func_801F8160(void) {
+MATCH void func_801F8160(void) {
     D_80146872 = 1;
     D_80144EA8 = 0;
 }
 
 /* Momo Tower First Floor: run the scene hand-over for area 0x28, then the area 0x2A, 0x30, 0x36 and 0x41 tail. */
 /* func_801F817C */
-MATCH static void Scene_MomoTowerHandOver(void) {
+MATCH void Scene_MomoTowerHandOver(void) {
     u8  index;
     u8* slot;
     u8* pad_flag;
@@ -633,7 +633,7 @@ MATCH static void Scene_MomoTowerHandOver(void) {
 }
 
 /* func_801F863C */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 

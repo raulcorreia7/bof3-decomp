@@ -121,7 +121,7 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
         table = &D_801F442C[0x14];
         do {
             SELF(Actor)->pos.x.fixed = 0x5C0000;
-            SELF(Actor)->pos.y.fixed = (s32)table[(u8)i] << 16;
+            SELF(Actor)->pos.y.fixed = TO_COORD((s32)table[(u8)i]);
             index                    = Game_GetPartySize(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
             if (index != GAME_NONE && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 && g_GameStateIndex == GAME_REQUEST_IDLE) {
                 if (SELF(Actor)->pos.x.fixed - g_Game.members[index].pos.x.fixed > 0) {
@@ -137,7 +137,7 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
         i     = 0;
         table = &D_801F442C[0x18];
         do {
-            SELF(Actor)->pos.x.fixed = (s32)table[(u8)i] << 16;
+            SELF(Actor)->pos.x.fixed = TO_COORD((s32)table[(u8)i]);
             SELF(Actor)->pos.y.fixed = 0x440000;
             index                    = Game_GetPartySize(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
             if (index != GAME_NONE && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 && g_GameStateIndex == GAME_REQUEST_IDLE) {

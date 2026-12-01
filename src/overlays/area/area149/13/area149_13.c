@@ -77,7 +77,7 @@ MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
-MATCH static void func_801F2F40(void) {
+MATCH void func_801F2F40(void) {
     if (g_AreaCameraOffsetZ < 0x880) {
         g_PartyActors[0].unk_78 = 1;
         g_ScriptVars[0]         = 10;
@@ -88,7 +88,7 @@ MATCH static void func_801F2F40(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F2FC4(void) {
+MATCH void func_801F2FC4(void) {
     if (g_AreaCameraOffsetZ < 0x680) {
         *g_ScriptVars = 0xF;
         SND_SEPlay(0U);
@@ -101,7 +101,7 @@ MATCH static void func_801F2FC4(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F3068(void) {
+MATCH void func_801F3068(void) {
     if (g_AreaCameraOffsetZ == 0) {
         *g_ScriptVars = 0x14;
         SND_SEPlay(1);
@@ -114,7 +114,7 @@ MATCH static void func_801F3068(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F3108(void) {
+MATCH void func_801F3108(void) {
     Area_LiftDustSpawn(-1);
     g_ScriptState->cursor = (g_ScriptState->cursor - 2);
 }

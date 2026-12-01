@@ -267,7 +267,7 @@ MATCH static void func_801F7F78(void) {
                 break;
             case 3:
                 g_GameFlags |= 0xE;
-                switch (g_EmiLoadedCharacterIndex & 0x7F) {
+                switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                     case 7:
                         break;
                     case 8:
@@ -976,7 +976,7 @@ MATCH static void func_801F9680(void) {
             g_ScriptVars[2]      = 3;
             g_ScenarioState.step = 41;
             SYS_SetFlag(g_SceneFlags, 0x26);
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 17:
                     g_ScriptVars[1] = 0;
                     Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(6), TO_COORD(92), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
@@ -1003,7 +1003,7 @@ MATCH static void func_801F9680(void) {
             g_ScriptVars[0]      = 0;
             g_ScriptVars[2]      = 0;
             SYS_SetFlag(g_SceneFlags, 0x27);
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 8:
                     Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD_HALF(49), TO_COORD_HALF(38), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
                     break;
@@ -1032,7 +1032,7 @@ MATCH static void func_801F9680(void) {
             g_ScriptVars[0]      = 0;
             g_AreaDrawFlags      = 0;
             g_GameFlags ^= 0xE;
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     Game_ScenarioDispatch(1);
                     Game_ScenarioDispatch(0);
@@ -1115,7 +1115,7 @@ MATCH static void func_801F9F0C(void) {
         case 3:
             g_AreaSceneMode             = 1;
             g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
-            if ((g_ScratchPad.cells.bytes[0] & 0xFF) == 0xFF) {
+            if ((g_ScratchPad.cells.bytes[0] & BYTE_MASK) == 0xFF) {
                 break;
             }
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
@@ -1299,7 +1299,7 @@ MATCH static void func_801F9F0C(void) {
                 break;
             }
             g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
-            if ((g_ScratchPad.cells.bytes[0] & 0xFF) == 0xFF) {
+            if ((g_ScratchPad.cells.bytes[0] & BYTE_MASK) == 0xFF) {
                 break;
             }
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;

@@ -7,7 +7,7 @@ static void Actor_SetScreenOrigin(void);
 static void Area_RunStep(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
-MATCH static void func_801F305C(void) {
+MATCH void func_801F305C(void) {
     Actor* scratch;
     s32    i;
     u32    key;
@@ -37,7 +37,7 @@ MATCH static void Area_RunMode(void) {
 /* Area_RunStepAndSubStep_801F3410 */
 /* Area_RunStepAndSubStep_801F3410 */
 /* func_801F3410 */
-MATCH static void Area_RunStepAndSubStep_801F3410(void) {
+MATCH void Area_RunStepAndSubStep_801F3410(void) {
     Area_RunStep();
     Area_RunSubStep();
 }
@@ -65,7 +65,7 @@ MATCH static void Area_RunSubStep(void) {
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
 /* func_801F36C0 */
-MATCH static void Area_RaiseHUDBanner(void) {
+MATCH void Area_RaiseHUDBanner(void) {
     Actor* actor;
 
     actor = SELF(Actor);
@@ -92,7 +92,7 @@ done:
 #include "overlays/area/shared/Area_CountHUDBannerHold.h"
 
 /* func_801F3898 */
-MATCH static void Area_StepHUDBannerDown(void) {
+MATCH void Area_StepHUDBannerDown(void) {
     Actor* actor;
     /* FAKE: value pinned to v0. */
     s32    armed;

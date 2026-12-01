@@ -2,7 +2,7 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-MATCH static void func_801F9184(void) {
+MATCH void func_801F9184(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -452,7 +452,7 @@ MATCH static void func_801F9184(void) {
     }
 }
 
-MATCH static void func_801FA3A4(void) {
+MATCH void func_801FA3A4(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {

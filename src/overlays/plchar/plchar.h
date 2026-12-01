@@ -62,23 +62,23 @@
 /* Chooses a direction and requests its script. */
 /* PlChar_FaceFreeDirection (plp016 0x801CF7B4, plp026 0x801CFBD8, plp056 0x801CF9DC, plp267 0x801CEEB0, plp467
  * 0x801CE8D4, plp567 0x801CECB4, plp678 0x801CE6B8) */
-#define CHAR_FACE_FREE_DIRECTION(CHECK, PREPARE)                             \
-    u8 direction;                                                            \
-                                                                             \
-    direction = SELF(Actor)->direction;                                      \
-    if (!(direction & 1)) {                                                  \
-        SELF(Actor)->direction = (direction - 1) & 7;                        \
-        if (!(CHECK() & 0xFF)) {                                             \
-            SELF(Actor)->direction = (SELF(Actor)->direction + 2) & 7;       \
-            if (!(CHECK() & 0xFF)) {                                         \
-                SELF(Actor)->direction = (SELF(Actor)->direction - 2) & 7;   \
-            }                                                                \
-        }                                                                    \
-    }                                                                        \
-    PREPARE();                                                               \
-    Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & 0xFF); \
-    SELF(Actor)->param.value = 0;                                            \
-    SELF(Actor)->counter     = 0xB;                                          \
+#define CHAR_FACE_FREE_DIRECTION(CHECK, PREPARE)                                  \
+    u8 direction;                                                                 \
+                                                                                  \
+    direction = SELF(Actor)->direction;                                           \
+    if (!(direction & 1)) {                                                       \
+        SELF(Actor)->direction = (direction - 1) & 7;                             \
+        if (!(CHECK() & BYTE_MASK)) {                                             \
+            SELF(Actor)->direction = (SELF(Actor)->direction + 2) & 7;            \
+            if (!(CHECK() & BYTE_MASK)) {                                         \
+                SELF(Actor)->direction = (SELF(Actor)->direction - 2) & 7;        \
+            }                                                                     \
+        }                                                                         \
+    }                                                                             \
+    PREPARE();                                                                    \
+    Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & BYTE_MASK); \
+    SELF(Actor)->param.value = 0;                                                 \
+    SELF(Actor)->counter     = 0xB;                                               \
     SELF(Actor)->work[0]     = 1
 
 /* Probes facing clearance for the character's free-direction choice; sets SELF(Actor)->rotation to 0 when blocked. */

@@ -159,7 +159,7 @@ MATCH static void func_801EF1FC(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2) 
         dot            = normal.vx * light.vx + normal.vy * light.vy + normal.vz * light.vz;
         ring_mirror[0] = (u8)((u32)SquareRoot0(dot) >> 4);
 
-        angle = y1 & 0xFF;
+        angle = y1 & BYTE_MASK;
         for (point = 1; angle < ANGLE_180; point++, angle += 0x100) {
             ring_x[point] = FIXED_MUL(ring_radius, rcos(angle));
             ring_z[point] = FIXED_MUL(ring_radius, rsin(angle));

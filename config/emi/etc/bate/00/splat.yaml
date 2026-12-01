@@ -38,11 +38,9 @@ segments:
     subsegments:
       - [0x7AE0, .data, g_MenuBateStepHandlers]
       - [0x7AF0, bin, bate_00_data]
-      - [0x7B00, bin, g_MenuBateStep2StepHandlers]
-      - [0x7B0C, bin, g_MenuBateStep2Sub0StepHandlers]
-      - [0x7B18, bin, g_MenuBateStep2Sub1StepHandlers]
+      - [0x7B00, .data, menu_bate_step2_step_handlers]
       - [0x7B20, bin, g_MenuBateStep2Sub2StepHandlers]
-      - [0x7B64, bin, g_MenuBateStep3StepHandlers]
+      - [0x7B64, .data, menu_bate_step3_step_handlers]
       - [0x7B70, bin, g_MenuBateStep3Sub0StepHandlers]
       - [0x7C10, bin, g_MenuStatFrameLeft]
       - [0x7C3C, bin, g_MenuStatFrameMiddle]

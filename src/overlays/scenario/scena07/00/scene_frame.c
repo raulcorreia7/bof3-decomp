@@ -941,8 +941,8 @@ MATCH static void Scene_BuildSphereMesh(void) {
     for (ring = 0; ring < 15; ring++) {
         angle += 0x80;
         for (phase = 0, col = 0; col < 32; phase += 0x80, col++) {
-            vertex->vx = (rsin((u16)angle) * rcos(phase)) >> 12;
-            vertex->vy = (rsin((u16)angle) * rsin(phase)) >> 12;
+            vertex->vx = FIXED_MUL(rsin((u16)angle), rcos(phase));
+            vertex->vy = FIXED_MUL(rsin((u16)angle), rsin(phase));
             vertex->vz = rcos((u16)angle);
             vertex++;
         }
@@ -1062,14 +1062,14 @@ MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
-MATCH static void func_801FA698(void) {
+MATCH void func_801FA698(void) {
     D_80144EC0 = 0;
     D_80146872 = 1;
 }
 
 /* Sets up the scena07 areas on entry: scroll, tiles and the scene script each area starts with. */
 /* func_801FA6B4 */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     u8* bgm;
 
     if (g_GameAreaId == AREA_ID_CAMP_BEFORE_ANGEL_TOWER && !SYS_TestFlag(g_SceneFlags, 7)) {
@@ -1140,7 +1140,7 @@ MATCH static void Scene_ModeEnterArea(void) {
 }
 
 /* func_801FAA2C */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 

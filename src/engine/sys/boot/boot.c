@@ -26,7 +26,7 @@ MATCH void SYS_Main(void) {
         g_GfxBufferIndex ^= 1;
         work               = &g_GfxBuffers[g_GfxBufferIndex];
         g_GfxCurrentBuffer = work;
-        ClearOTagR(work->ot, 8);
+        ClearOTagR(work->ot, GFX_LAYER_COUNT);
         SYS_PrepareFrame();
 
         if ((g_PadStates[0].held & (PADselect | PADstart)) == (PADselect | PADstart)) {
@@ -112,7 +112,7 @@ MATCH void SYS_InitDisplay(void) {
 MATCH void SYS_ResetDisplayFrame(struct GfxFrame* frame) {
     DRAWENV* draw;
 
-    ClearOTagR(frame->ot, 8);
+    ClearOTagR(frame->ot, GFX_LAYER_COUNT);
     draw       = &frame->draw;
     draw->isbg = 1;
     draw->r0   = 0;
@@ -140,10 +140,10 @@ MATCH void SYS_StartLogo(void) {
     SYS_InitHardware();
 
     ordering_table = g_GfxBuffers[0].ot;
-    ClearOTag(ordering_table, 8);
+    ClearOTag(ordering_table, GFX_LAYER_COUNT);
     DrawOTag(ordering_table);
     ordering_table = g_GfxBuffers[1].ot;
-    ClearOTag(ordering_table, 8);
+    ClearOTag(ordering_table, GFX_LAYER_COUNT);
     DrawOTag(ordering_table);
 
     GFX_ClearRect(0, 0, GFX_VRAM_WIDTH, GFX_VRAM_HEIGHT);
@@ -325,7 +325,7 @@ MATCH void SYS_ShowException(void) {
         g_GfxBufferIndex   = g_GfxBufferIndex ^ 0x1;
         g_GfxCurrentBuffer = &g_GfxBuffers[g_GfxBufferIndex];
 
-        ClearOTagR(g_GfxCurrentBuffer->ot, 8);
+        ClearOTagR(g_GfxCurrentBuffer->ot, GFX_LAYER_COUNT);
         SYS_PrepareFrame();
 
         for (i = 0; i < 18; i++) {

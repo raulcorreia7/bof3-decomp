@@ -18,10 +18,7 @@ segments:
     align: 4
     subsegments:
       - [0x3FB8, bin, g_FairyListMessages]
-      - [0x3FCC, bin, g_Commu01StepHandlers]
-      - [0x3FD8, bin, g_Commu01Step2StepHandlers]
-      - [0x3FE4, bin, g_Commu01MoveStepHandlers]
-      - [0x3FEC, bin, g_Commu01Step2Sub1StepHandlers]
+      - [0x3FCC, .data, commu01_step_handlers]
       - [0x4004, bin, g_FairyListOptionTypes]
       - [0x4010, bin, g_FairyOptionMessages]
       - [0x4018, bin, g_FairyOptionLines]

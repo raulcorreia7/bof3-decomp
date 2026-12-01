@@ -80,3 +80,5 @@ MATCH static void Boss_EndBattle(void) {
     Script_Select(1);
     SELF(Actor)->mirror = 1;
 }
+
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19B8, Boss_DoNothing_800C19C0};

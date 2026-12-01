@@ -462,7 +462,7 @@ MATCH static void BMagic_InfernoTargetCenter(void) {
             }
         }
     } else {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (!Battle_SlotIsBlocked(i)) {
                 count++;
                 x += (g_Game.members[i].pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
@@ -475,3 +475,7 @@ MATCH static void BMagic_InfernoTargetCenter(void) {
     SELF(PartyMember)->pos.y.fixed      = (y / count + AREA_CELL_ORIGIN) << 9;
     COORD_INT(SELF(PartyMember)->pos.z) = z / count;
 }
+
+Callback g_BMagicEffectModeHandlers[10] = {BMagic_InfernoScorchRun,      BMagic_InfernoScorchStart,      BMagic_InfernoScorchHit,        BMagic_InfernoScorchEnd,       BMagic_InfernoFlameColumnRun,
+                                           BMagic_InfernoFlameSparkTask, BMagic_InfernoFlameColumnStart, BMagic_InfernoFlameColumnPlace, BMagic_InfernoFlameColumnHold, BMagic_InfernoFlameColumnEnd};
+Callback D_801F08C4[4]                  = {BMagic_InfernoFlameSparkStart, BMagic_InfernoFlameSparkGrow, BMagic_InfernoFlameSparkStretch, BMagic_InfernoFlameSparkEnd};

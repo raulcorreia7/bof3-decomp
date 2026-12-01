@@ -22,7 +22,7 @@ MATCH static void Battle_RollEnemyDrops(void) {
     u8          j;
 
     chances = g_BattleDropChances;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(g_BattleCurrentEnemy->drops); i++) {
         if (g_BattleCurrentEnemy->drops[i].item != 0 && g_BattleCurrentEnemy->drops[i].rate != 0) {
             if (chances.chance[g_BattleCurrentEnemy->drops[i].rate] >= (RANDOM_MASK(BYTE_MASK))) {
                 for (j = 0; j < g_Battle.outcome.drop_count; j++) {
@@ -86,7 +86,7 @@ MATCH void Battle_ResetEnemyTurn(void) {
         volatile EnemyBattler* enemy = BATTLE_CURRENT_ENEMY_PTR;
         enemy->turn.damage_flags.volatile_value &= 0xFFFFFDFFu;
         if ((g_Battle.flags & BATTLE_STATE_REPRISAL_PENDING) == 0u) {
-            enemy->turn.command.type = 0u;
+            enemy->turn.command.type = BATTLE_COMMAND_EXAMINE;
         }
     }
 }

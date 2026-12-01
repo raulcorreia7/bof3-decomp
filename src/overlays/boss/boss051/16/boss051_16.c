@@ -155,3 +155,6 @@ MATCH static void func_800C1CE4(void) {
 }
 
 #include "shared/Effect_StartPlaying.h"
+
+Callback g_BossStepHandlers[2]            = {func_800C1900, Boss_DoNothing_800C1984};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1A04, Boss_DoNothing_800C1A0C};

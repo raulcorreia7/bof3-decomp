@@ -37,7 +37,7 @@ MATCH void func_800C18FC(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C1980(void) {
+MATCH void func_800C1980(void) {
     PartyMember* member;
 
     if (--SELF(PartyMember)->arg.count == 0) {
@@ -60,7 +60,7 @@ MATCH static void Boss_RunStep2(void) {
     SYS_DISPATCH_TASK(g_BossStep2Handlers, 2, g_Self);
 }
 
-MATCH static void func_800C1A98(void) {
+MATCH void func_800C1A98(void) {
     Actor* work = SELF(Actor);
 
     work->pos.x.fixed -= work->vel.x;
@@ -70,7 +70,7 @@ MATCH static void func_800C1A98(void) {
     func_801E30F8();
 }
 
-MATCH static void func_800C1AE8(void) {
+MATCH void func_800C1AE8(void) {
     u16* flags;
 
     func_801E30F8();
@@ -84,11 +84,11 @@ MATCH static void Boss_EnemyScriptMode(s32 mode) {
 }
 
 /* func_800C1B5C */
-MATCH static void Boss_DoNothing(void) {
+MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1B64 */
-MATCH static void Boss_DoNothing_800C1B64(void) {
+MATCH void Boss_DoNothing_800C1B64(void) {
 }
 
 MATCH void func_800C1B6C(void) {

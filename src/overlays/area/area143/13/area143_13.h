@@ -50,4 +50,13 @@ extern u16 D_801F5310;
 /* The emitters seeded at fixed cells, resting at the ground height. */
 #define SPARK_EMITTER_COUNT 16
 
+void Area_SparksEnd(void);
+void Area_SparksPour(void);
+void Area_SparksStart(void);
+void func_801F3230(void);
+void func_801F3278(void);
+void func_801F3304(void);
+void Actor_SnapToGround(void);
+void Area_DrawActorLightPillar(void);
+
 #endif

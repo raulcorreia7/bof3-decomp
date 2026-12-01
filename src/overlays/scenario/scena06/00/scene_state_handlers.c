@@ -1,0 +1,20 @@
+#include "scena06_00.h"
+
+Callback g_SceneStateHandlers[18] = {Scene_ModeIdle,
+                                     Scene_WyndiaCastleRun,
+                                     Scene_RhapalaDockPart1Run,
+                                     Scene_RhapalaDockPart2Run,
+                                     Scene_RhapalaDockPart3Run,
+                                     Scene_RhapalaDockPart4Run,
+                                     Scene_RhapalaDockPart5Run,
+                                     Scene_BeydTrainingRun,
+                                     Scene_BeydBattlesPart1Run,
+                                     Scene_BeydBattlesPart2Run,
+                                     Scene_BeydBattlesPart3Run,
+                                     Scene_MaekyssGorgePart1Run,
+                                     Scene_MaekyssGorgePart2Run,
+                                     Scene_MaekyssGorgePart3Run,
+                                     Scene_Battle28Part1Run,
+                                     Scene_Battle28Part2Run,
+                                     Scene_RhapalaCheckpointPart1Run,
+                                     Scene_RhapalaCheckpointPart2Run};

@@ -21,4 +21,6 @@ segments:
     align: 4
     subsegments:
       - [0x3358, bin, area098_13_payload]
+      - [0x3368, .data, area_deis_dissolve_handlers]
+      - [0x33BC, bin, D_801F5FBC]
   - [0x3924]

@@ -17,5 +17,8 @@ segments:
     vram: 0x801F56E8
     align: 4
     subsegments:
-      - [0x2AE8, bin, area108_14_payload]
+      - [0x2AE8, .data, area_zombie_dragon_shards_mode_handlers]
+      - [0x2B18, bin, g_AreaStepHandlers]
+      - [0x37C4, .data, area_sub_step_handlers]
+      - [0x37CC, bin, D_801F63CC]
   - [0x37F0]

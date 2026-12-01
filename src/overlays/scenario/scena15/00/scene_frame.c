@@ -898,7 +898,7 @@ MATCH static void func_801F9A20(WorldPos* pos, s32* vx) {
     POLY_F4* poly;
     s32      point[3];
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y) & 0xFFFF, NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
     {
         Coord cell_x = {pos->x.fixed};
         Coord cell_y = {pos->y.fixed};
@@ -956,13 +956,13 @@ MATCH static void Scene_RunFrame(void) {
 }
 
 /* func_801F9CE8 */
-MATCH static void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
 /* Sets up the scene of the area being entered. */
 /* func_801F9CFC */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     u8 slot;
 
     if (g_GameAreaId == AREA_ID_DAUNA_MINE_WORKER && SYS_TestFlag(g_SceneFlags, 7) && !SYS_TestFlag(g_SceneFlags, 8)) {
@@ -1149,7 +1149,7 @@ MATCH static void func_801FA6BC(u8 point) {
 MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(D_801FE748)}
 
 /* func_801FA998 */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
@@ -1240,7 +1240,7 @@ MATCH static void func_801FA9DC(void) {
                     g_GameEntryMode = GAME_NONE;
                 }
                 SYS_SetFlag(g_SceneEventFlags, 0x8A);
-                g_GameRequestType               = 0xFF;
+                g_GameRequestType        = 0xFF;
                 g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
@@ -1419,7 +1419,7 @@ MATCH static void func_801FAFA8(void) {
             SYS_SetFlag(g_SceneFlags, 2);
             Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x3E0000, 0x210000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameEntryMode      = GAME_NONE;
-            g_GameRequestType           = 0xFF;
+            g_GameRequestType    = 0xFF;
             g_GamePrevSelection  = 0x8E;
             g_ScenarioState.step = 0x19;
             break;
@@ -1492,7 +1492,7 @@ MATCH static void func_801FAFA8(void) {
         case 50:
             SYS_SetFlag(g_SceneFlags, 7);
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_WORKER, 0x1A0000, 0x170000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
-            g_GameRequestType           = 0xFF;
+            g_GameRequestType    = 0xFF;
             g_GamePrevSelection  = 0x8E;
             g_ScenarioState.step = 0x33;
             break;

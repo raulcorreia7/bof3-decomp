@@ -136,3 +136,5 @@ MATCH static void BMagic_MonopolizeStarDraw(void) {
 }
 
 /* func_801EF69C */
+
+Callback D_801EF71C[2] = {BMagic_MonopolizeStarPlace, func_801EF138};

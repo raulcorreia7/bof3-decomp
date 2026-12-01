@@ -8,10 +8,10 @@
 #include "sys/exe.h"
 #include "area/effects.h"
 
-extern u8  D_80144E90[];
-extern u8  D_80145004[];
-extern u8  D_80145FA8;
-extern u8  D_801460E8;
+extern u8 D_80144E90[];
+extern u8 D_80145004[];
+extern u8 D_80145FA8;
+extern u8 D_801460E8;
 
 extern u8 D_80146871;
 
@@ -28,5 +28,9 @@ extern s8 (*D_801FE35C[])(void);
 void Area_AddSpark(void);
 
 void func_801FD28C(s32 variant);
+
+void Scene_EnterCedarWoods(void);
+void Scene_ModeRun(void);
+void func_801F8050(void);
 
 #endif

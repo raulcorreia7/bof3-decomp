@@ -19,7 +19,7 @@ MATCH s32 Party_MemberJoin(s32 char_id) {
         /* FAKE: retail reads g_CharSlot as u8[]. */
         g_Game.members[g_Game.party_size].chr             = g_Characters[((u8*)g_CharSlot)[id]];
         SELF(Actor)->work[2]                              = g_PartySize;
-        SELF(Actor)->script_record                        = 0xFF;
+        SELF(Actor)->script_record                        = GAME_NONE;
         /* FAKE: retail reads g_CharSlot as u8[]. */
         g_Game.members[g_Game.party_size].character_index = ((u8*)g_CharSlot)[char_id & BYTE_MASK];
         /* FAKE: retail keeps the incremented party count in v0. */
@@ -63,7 +63,7 @@ MATCH void Party_MemberRemove(s32 character_id) {
             SELF(Actor)->work[2]                 = slot;
             SELF(Actor)->sheet_row               = slot * 0x50;
             SELF(Actor)->clut_select             = slot + 0x78;
-            SELF(Actor)->script_record           = 0xFF;
+            SELF(Actor)->script_record           = GAME_NONE;
             g_Game.members[slot].character_index = g_CharSlot[g_Game.members[slot].chr.character_id];
         }
     }

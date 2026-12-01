@@ -24,7 +24,7 @@ extern s16 D_1F800008[];
     }                                                                                                                                           \
     g_ScratchPadVectors[1].vx    = g_ScratchPad.cells.halves[4];                                                                                \
     g_ScratchPadVectors[1].vy    = g_ScratchPad.cells.halves[5];                                                                                \
-    g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->work[2] + (TURN)) & 0xFFF;                                                               \
+    g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->work[2] + (TURN)) & ANGLE_MASK;                                                          \
     g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 32);                            \
     g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), 32);                            \
     g_ScratchPad.cells.halves[0] = (u32)rsin(0) >> 8;                                                                                           \

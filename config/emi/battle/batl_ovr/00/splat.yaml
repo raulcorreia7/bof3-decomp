@@ -2,22 +2,21 @@ sha1: e3c94ee01969e242b77482ec8c11e978c3c5d0f3
 symbol_owners:
   - exe/slus_004_22
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, D_801EEC00]
-      - [0xC, c, battle_game_over]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x9F8
-    vram: 0x801EF5F8
+    start: 0xC
+    vram: 0x801EEC0C
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x9F8, bin, g_BattleGameOverStepHandlers]
+      - [0xC, c, battle_game_over]
+      - [0x9F8, .data, battle_game_over]
       - [0xA0C, bin, g_BattleGameOverPartyPositions]
   - [0xA54]

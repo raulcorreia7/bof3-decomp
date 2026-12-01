@@ -17,4 +17,5 @@ segments:
     align: 4
     subsegments:
       - [0xBD0, bin, area149_13_payload]
+      - [0x1980, .data, area_sub_step_handlers]
   - [0x1990]

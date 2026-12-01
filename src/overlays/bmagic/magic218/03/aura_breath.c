@@ -196,3 +196,5 @@ MATCH static bool func_801EF70C(EnemyBattler* enemy) {
     record_y   = radius * radius;
     return horizontal <= record_y;
 }
+
+Callback D_801EF774[2] = {func_801EEEE4, BMagic_AuraBreathDomeGrowHit};

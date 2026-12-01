@@ -5,14 +5,14 @@
  */
 /* func_801F392C (area115), func_801F3940 (area121), func_801F448C
  * (area088), func_801F37EC (area152), func_801F395C (area087) */
-MATCH static void Area_StepHUDBannerDown(void) {
+MATCH void Area_StepHUDBannerDown(void) {
     Actor* actor;
     s16    origin_y;
 
     actor           = SELF(Actor);
     origin_y        = actor->screen_y + 0xA;
     actor->screen_y = origin_y;
-    if (origin_y >= 240) {
+    if (origin_y >= SCREEN_HEIGHT) {
         actor->work[0] = 0;
     }
 

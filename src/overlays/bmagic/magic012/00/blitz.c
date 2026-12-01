@@ -257,3 +257,7 @@ MATCH static void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
     setRGB0(prim, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }
+
+Callback g_BMagicEffectModeHandlers[13] = {BMagic_BlitzBoltRun,  BMagic_BlitzBoltStart,   BMagic_BlitzBoltSeek, BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,
+                                           BMagic_BlitzBoltSeek, BMagic_BlitzBoltBounce,  BMagic_BlitzBoltNext, BMagic_BlitzBoltSeek,   BMagic_BlitzBoltBounce,
+                                           BMagic_BlitzBoltNext, Effect_TickDownAndClear, BMagic_BlitzBoltDrift};

@@ -18,8 +18,7 @@ segments:
     align: 4
     subsegments:
       - [0x2D18, bin, g_SceneEntityDispatch]
-      - [0x2D54, bin, g_Scenario15DissolveModes]
-      - [0x2D6C, bin, g_Scenario15RingModes]
+      - [0x2D54, .data, scenario15_dissolve_modes]
       - [0x2D7C, bin, g_Scenario15ReformModes]
       - [0x2F28, bin, g_WorldSpins]
   - [0x34B8]

@@ -205,21 +205,21 @@ MATCH s32 Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode) {
             bundle     = AREA_MAP_BUNDLE;
             rect       = (s32*)(bundle->tile_offsets[sel][1] * 4 + ((part_word & 0x7FF) * 8 + (u32)bundle));
             uv[1].at.u = *rect >> 24;
-            uv[1].at.v = (*rect >> 16) & 0xFF;
-            uv[2].at.u = (*rect >> 8) & 0xFF;
-            uv[2].at.v = *rect & 0xFF;
+            uv[1].at.v = (*rect >> 16) & BYTE_MASK;
+            uv[2].at.u = (*rect >> 8) & BYTE_MASK;
+            uv[2].at.v = *rect & BYTE_MASK;
             rect++;
             uv[3].at.u = *rect >> 24;
-            uv[3].at.v = (*rect >> 16) & 0xFF;
-            uv[4].at.u = (*rect >> 8) & 0xFF;
-            uv[4].at.v = *rect & 0xFF;
+            uv[3].at.v = (*rect >> 16) & BYTE_MASK;
+            uv[4].at.u = (*rect >> 8) & BYTE_MASK;
+            uv[4].at.v = *rect & BYTE_MASK;
         } else {
             bundle     = AREA_MAP_BUNDLE;
-            rect       = (s32*)(bundle->tile_offsets[sel][0] * 4 + ((part_word & 0xFF) * 4 + (u32)bundle));
+            rect       = (s32*)(bundle->tile_offsets[sel][0] * 4 + ((part_word & BYTE_MASK) * 4 + (u32)bundle));
             uv[1].at.u = uv[3].at.u = *rect >> 24;
-            uv[1].at.v = uv[2].at.v = (*rect >> 16) & 0xFF;
-            uv[2].at.u = uv[4].at.u = uv[1].at.u + ((*rect >> 8) & 0xFF);
-            uv[3].at.v = uv[4].at.v = uv[1].at.v + (*rect & 0xFF);
+            uv[1].at.v = uv[2].at.v = (*rect >> 16) & BYTE_MASK;
+            uv[2].at.u = uv[4].at.u = uv[1].at.u + ((*rect >> 8) & BYTE_MASK);
+            uv[3].at.v = uv[4].at.v = uv[1].at.v + (*rect & BYTE_MASK);
         }
     } else {
         u          = (part_word & 0xF) << 4;
@@ -343,7 +343,7 @@ MATCH void Area_CellAddPrim(s32 x, s32 y, s32 depth, s32 size) {
     } else {
         count = cell + seed;
     }
-    if ((u32)count < 56) {
+    if ((u32)count < AREA_CELL_GRID_ROWS) {
         cursor = g_GfxPrimCursor;
         limit  = g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE;
         next   = cursor + (size & BYTE_MASK);
@@ -612,8 +612,12 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
     z                                 = (s16) - ((s16)Area_HeightSample((x - 1) << 0x10, y << 0x10) / 2);
     screen                            = D_1F800034;
     g_ScratchPad.cells.words[2]       = z;
+    /* FAKE: keeps the scratchpad stores in source order ahead of the vz pairs; pure C best 140 rows, 125 with the three barriers. */
+    FAKE_BARRIER();
     g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = *(s32*)(g_ScratchPad.cells.bytes);
+    FAKE_BARRIER();
     g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = g_ScratchPad.cells.words[1];
+    FAKE_BARRIER();
     g_ScratchPadVectors[1].vz = g_ScratchPadVectors[3].vz = z;
     g_ScratchPadVectors[0].vz = g_ScratchPadVectors[2].vz = z - D_8017F880[index];
     RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (s32*)screen, (s32*)(screen + 2), (s32*)(screen + 4), &depth, &flag);

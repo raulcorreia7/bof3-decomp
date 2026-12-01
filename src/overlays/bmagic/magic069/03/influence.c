@@ -468,3 +468,8 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
         }
     }
 }
+
+Callback g_BMagicInfluenceRightRingStepHandlers[5] = {BMagic_InfluenceRightRingStart, BMagic_InfluenceRightRingApproach, BMagic_InfluenceRightRingSpawnMarks, BMagic_InfluenceRightRingPulse,
+                                                      BMagic_InfluenceRightRingEnd};
+Callback g_BMagicInfluenceLeftRingStepHandlers[2]  = {BMagic_InfluenceLeftRingStart, BMagic_InfluenceLeftRingApproach};
+Callback g_BMagicInfluenceMarkStepHandlers[5]      = {BMagic_InfluenceMarkStart, BMagic_InfluenceMarkFadeIn, BMagic_InfluenceMarkFadeOut, BMagic_InfluenceMarkGrow, Effect_TickDownAndClear};

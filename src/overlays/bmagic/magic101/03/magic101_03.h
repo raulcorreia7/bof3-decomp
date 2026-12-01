@@ -12,4 +12,10 @@ extern u16      D_801EFCC0[];
 extern u16      D_801EFCE0[];
 extern Callback D_801EFCE8[];
 
+void BMagic_TyphoonSpiralGrow(void);
+void BMagic_TyphoonSpiralHold(void);
+void BMagic_TyphoonSpiralStart(void);
+void func_801EF690(void);
+void func_801EF700(void);
+
 #endif

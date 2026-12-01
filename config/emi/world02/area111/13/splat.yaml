@@ -17,5 +17,6 @@ segments:
     vram: 0x801F4890
     align: 4
     subsegments:
-      - [0x1C90, bin, area111_13_payload]
+      - [0x1C90, .data, area_mode_handlers]
+      - [0x1C9C, bin, g_AreaRelayPlatformSlideStepHandlers]
   - [0x3034]

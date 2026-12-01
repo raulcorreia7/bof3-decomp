@@ -17,7 +17,7 @@ extern s8 D_80181B00[][2];
 
 /* The state handler tables the dispatchers index. */
 /* D_801F5434 */
-extern u8        g_AreaModeHandlers[];
+extern Callback  g_AreaModeHandlers[];
 extern CellBlock D_801F543C[4];
 extern Callback  D_801F544C[];
 
@@ -61,5 +61,14 @@ extern Area145Step D_801F5CEC[];
 extern Area145Step D_801F5CFC[];
 extern Area145Step D_801F5D0C[];
 extern Area145Step D_801F5D1C[];
+
+void func_801F2CD4(void);
+void func_801F2D44(void);
+void Area_BeamBarrierStart(void);
+void Area_ClearActor(void);
+void Area_PlaySEOnAreaChange(void);
+void func_801F2E2C(void);
+void Area_ColonyDropFall(void);
+void Area_ColonyDropStart(void);
 
 #endif

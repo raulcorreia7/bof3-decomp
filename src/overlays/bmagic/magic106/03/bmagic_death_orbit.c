@@ -100,3 +100,5 @@ MATCH static void BMagic_DeathSparkClear(void) {
     g_BMagicOrbit->unk_03       = 0;
     g_BMagicOrbit->unk_04       = 0;
 }
+
+Callback D_801EF9C4[4] = {Effect_StartOrbit, BMagic_DeathSparkConverge, Effect_StepOrbit, BMagic_DeathSparkRun};

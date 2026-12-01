@@ -20,4 +20,10 @@ extern PartyMemberMessages g_PartyMemberMessages[2];
 
 /* The image's step passes. */
 
+void Area_RingClose(void);
+void Area_RingFade(void);
+void Area_RingHold(void);
+void Area_RingRise(void);
+void func_801F2CA4(void);
+
 #endif

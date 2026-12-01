@@ -188,7 +188,7 @@ MATCH static void BMagic_AccessionMerge(void) {
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         if (g_Game.members[i].header.flags & 1) {
             GFX_PaletteFreeFadeTarget(&g_Game.members[i]);
-            s_BattleBattlerTemplates[i].u.turn.command.type       = 0;
+            s_BattleBattlerTemplates[i].u.turn.command.type       = BATTLE_COMMAND_EXAMINE;
             s_BattleBattlerTemplates[i].u.turn.damage_flags.value = 0;
             s_BattleBattlerTemplates[i].unk_27                    = g_Game.members[i].unk_27;
             func_801DDFEC(i);

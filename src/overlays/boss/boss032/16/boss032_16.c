@@ -82,3 +82,5 @@ MATCH static void Boss_EndBattle(void) {
     SELF_SET(entry);
     Script_Select(0);
 }
+
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19B8, Boss_DoNothing_800C19C0};
