@@ -101,6 +101,3 @@ MATCH void func_801F2E5C(void) {
 
     D_801F542C[SELF(Actor)->header.mode]();
 }
-
-/* D_801F2C00 */
-EMIModuleId g_AreaModuleId = AREA_MODULE_ID(151);
