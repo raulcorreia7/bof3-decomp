@@ -1,4 +1,3 @@
-/* scena13: one object of the overlay link; its role is not known yet. */
 #include "scena13_00.h"
 
 static void Scene_PulseVoiceVolume(u16 phase);

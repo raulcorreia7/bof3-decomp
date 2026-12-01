@@ -1,4 +1,3 @@
-/* scena08: one object of the overlay link; its role is not known yet. */
 #include "scena08_00.h"
 #include "area/map.h"
 #include "audio/audio.h"
