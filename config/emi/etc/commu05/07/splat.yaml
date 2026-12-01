@@ -18,5 +18,5 @@ segments:
     vram: 0x801D1950
     align: 4
     subsegments:
-      - [0xD50, .data, g_Commu05StepHandlers]
+      - [0xD50, .data, commu05_step_handlers]
   - [0xDF8]

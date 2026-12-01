@@ -47,7 +47,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x220, .data, g_MenuInventoryCountFormat]
+      - [0x220, .data, menu_inventory_count_format]
       - [0x22C, .rodata, menu_inventory_windows]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: main
@@ -57,7 +57,7 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x244, .data, g_SaveSlotLevelFormat]
+      - [0x244, .data, save_slot_level_format]
       - [0x2A0, c, shop]
   # Placement: .text resumes after another section in the retail bytes; one segment would group both .text runs.
   - name: text
@@ -80,16 +80,16 @@ segments:
       - [0x1140C, c, shop_step9]
       - [0x11C00, c, shop_panels]
       - [0x14544, .data, shop_data_2]
-      - [0x145D4, .data, g_ShopSellOnlySellStepHandlers]
-      - [0x146C4, .data, g_InnStepHandlers]
+      - [0x145D4, .data, shop_sell_only_sell_step_handlers]
+      - [0x146C4, .data, inn_step_handlers]
       - [0x14784, .data, menu_save_slots_data_2]
-      - [0x14B38, .data, g_SaveSlotFrameSprites]
+      - [0x14B38, .data, save_slot_frame_sprites]
       - [0x14C14, .data, menu_windows]
-      - [0x14E24, .data, g_MenuClutStripCells]
+      - [0x14E24, .data, menu_clut_strip_cells]
       - [0x14F20, .data, shop_category_labels]
       - [0x14FC8, .data, menu_party_swap]
-      - [0x15168, .data, g_ShopPanelModeHandlers]
-      - [0x151B4, .data, g_ShopMessageStepHandlers]
-      - [0x15544, .data, g_MenuEquipChoiceIds]
+      - [0x15168, .data, shop_panel_mode_handlers]
+      - [0x151B4, .data, shop_message_step_handlers]
+      - [0x15544, .data, menu_equip_choice_ids]
       - [0x15644, .data, menu_party_swap_data_2]
   - [0x1566C]
