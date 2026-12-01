@@ -687,6 +687,7 @@ MATCH static void Area_ContestDrawCounters(void) {
 }
 
 #include "overlays/area/shared/UI_WindowDrawPanel.h"
+#include "common.h"
 
 /* func_801F4FCC */
 MATCH static void Area_DoNothing_801F4FCC(void) {
@@ -696,4 +697,9 @@ Callback g_AreaModeHandlers[] = {
     (Callback)func_801F2CE4,
     func_801F2D88,
     func_801F2DD8,
+};
+
+/* The 12 bytes from 0x801F2C94 to 0x801F2CA0. */
+const u8 D_801F2C94[12] = {
+    0x25, 0x30, 0x32, 0x64, 0x2E, 0x25, 0x30, 0x32, 0x64, 0x4D, 0x00, 0xEF,
 };

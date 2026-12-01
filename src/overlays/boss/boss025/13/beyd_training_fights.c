@@ -567,6 +567,7 @@ MATCH static void Boss_EndBattle(void) {
 
 /* func_800C2FF4 */
 #include "overlays/boss/shared/Boss_RunModeEnemy4.h"
+#include "common.h"
 
 /* func_800C3038 */
 MATCH void Boss_BeydWaitPanel(void) {
@@ -627,3 +628,6 @@ Callback g_BossEnemyScriptEnemy3ModeHandlers[3] = {Boss_BeydSelectTargetOrSkip, 
 Callback g_BossEnemy4ModeHandlers[2]            = {Boss_BeydWaitPanel, Boss_BeydDrawTurnCounter};
 
 u8 D_800C32A8[12] = {0x74, 0x75, 0x72, 0x6E, 0x73, 0xFF, 0x6C, 0x65, 0x66, 0x74, 0x00, 0x00};
+
+/* The 4 bytes from 0x800C184C to 0x800C1850. */
+const u8 g_BossBeydTurnCounterFormat[4] = "%2d";

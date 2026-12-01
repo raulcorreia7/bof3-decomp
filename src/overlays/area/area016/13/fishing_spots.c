@@ -1,5 +1,11 @@
 #include "area016_13.h"
 
+WorldMapKey D_801F4D7C[9] = {
+    {0x0017, 0x08, 0x00}, {0x0003, 0x06, 0x00}, {0x0000, 0x04, 0x00}, {0x000D, 0x05, 0x00}, {0x0012, 0x0A, 0x00},
+    {0x005F, 0x02, 0x00}, {0x0046, 0x09, 0x00}, {0x0024, 0x02, 0x00}, {0x003D, 0x02, 0x00},
+};
+
+
 /* The first three rows are the fishing spots: x, y, the fishing area (AREA_ID_FISHING_YRAAL) and the spot selector
  * Fishing_ShowLocation matches against D_801F50E4; it walks the rows until x and y equal the party cell. func_801F4610
  * marks the cell of the row chosen by the work byte 0x0B. The rows after them hold other records at the same stride
@@ -113,3 +119,5 @@ u8 D_801F51DC[4] = {
     0x00,
     0x00,
 };
+
+u8 D_801F51E0[2] = {0x0A, 0x0C};

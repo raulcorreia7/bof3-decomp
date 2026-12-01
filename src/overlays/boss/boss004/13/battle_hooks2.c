@@ -5,6 +5,7 @@ static void Boss_ChooseBattleEndingSet2(void);
 static void Boss_EndBattleSet2(void);
 
 #include "overlays/boss/shared/Boss_InstallBattleHooksSet2.h"
+#include "common.h"
 
 MATCH static u8 Boss_RunBattleEventSet2(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
@@ -50,3 +51,11 @@ MATCH static void Boss_EndBattleSet2(void) {
     SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[1].unk_58;
     SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[1].unk_5A;
 }
+
+/* The 4 bytes from 0x800C1840 to 0x800C1844. */
+const u8 D_800C1840[4] = {
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+};

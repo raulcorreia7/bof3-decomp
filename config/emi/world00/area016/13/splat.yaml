@@ -20,7 +20,5 @@ segments:
       - [0x460, c, area_scene_init_actor]
       - [0x4EC, c, area_screen]
       - [0x14C4, c, area_flock]
-      - [0x217C, .data, world_map_keys]
-      - [0x21A0, .data, fishing_spots]
-      - [0x25E0, .data, D_801F51E0]
+      - [0x217C, .data, fishing_spots]
   - [0x25E2]

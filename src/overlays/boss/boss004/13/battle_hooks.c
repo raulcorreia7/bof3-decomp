@@ -79,6 +79,7 @@ MATCH static void Boss_DoNothing_800C1C04(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+#include "common.h"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
@@ -127,3 +128,11 @@ MATCH static void Boss_EndBattle(void) {
 
 Callback g_BossStepHandlers[3]            = {func_800C1A04, func_800C1A4C, Boss_StepScriptAnimation};
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1BFC, Boss_DoNothing_800C1C04};
+
+/* The 4 bytes from 0x800C1820 to 0x800C1824. */
+const u8 D_800C1820[4] = {
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+};

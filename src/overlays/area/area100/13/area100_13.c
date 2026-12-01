@@ -172,6 +172,7 @@ MATCH static void Area_WyndiaBasementSetEventFlag69(void) {
 #include "overlays/area/shared/Area_SubCameraOffsetY4.h"
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+#include "common.h"
 
 /* func_801F369C */
 MATCH static void Area_WyndiaBasementPillarSpawn(void) {
@@ -390,3 +391,11 @@ u8 D_801F4F3C[44] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xD8, 0x40,
                      0x00, 0x00, 0xF4, 0x4E, 0x1F, 0x80, 0x2C, 0x3C, 0x1F, 0x80, 0x04, 0x00, 0x05, 0x00, 0x06, 0x00, 0x08, 0x00, 0xFF, 0xFF, 0x00, 0x00};
 
 Callback D_801F4F68[2] = {Actor_SnapToGround, Area_DrawActorLightPillar};
+
+/* The 4 bytes from 0x801F2C18 to 0x801F2C1C. */
+const u8 D_801F2C18[4] = {
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+};

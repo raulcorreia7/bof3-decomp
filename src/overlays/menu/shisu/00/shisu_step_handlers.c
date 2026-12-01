@@ -10,3 +10,5 @@ Callback g_ShisuToppingModeHandlers[6]   = {Menu_DoNothing_801D2DE4, Shisu_TurnT
 Callback g_ShisuTaskStepHandlers[4]      = {UI_CursorDrawPanel, Menu_RunShisuTask1, Shisu_UpdateCommandPanel, Menu_RunShisuTask3};
 Callback g_ShisuTask1StepHandlers[3]     = {Menu_DoNothing_801D2FE0, UI_PanelSlideOutTask_801D30E4, UI_PanelSlideInTaskTop_801D3124};
 Callback g_ShisuTask2StepHandlers[3]     = {Menu_DoNothing_801D2FE0, UI_PanelSlideOutTask_801D31CC, Menu_AdvancePanelY};
+
+Callback g_ShisuTask3StepHandlers[3] = {Menu_DoNothing_801D2FE0, func_801D32A0, UI_PanelSetPosX_801D32E0};

@@ -698,3 +698,26 @@ Callback g_ShopStep9Sub0StepHandlers[SHOP_STEP9_SUB0_COUNT] = {Shop_Step9Sub0Ste
 Callback g_ShopStep9Sub1StepHandlers[SHOP_STEP9_SUB1_COUNT] = {Shop_Step9Sub1Step0, Shop_Step9Sub1Step1, Shop_Step9Sub1Step2};
 
 Callback g_ShopStep9Sub2StepHandlers[SHOP_STEP9_SUB2_COUNT] = {Shop_Step9Sub2Step0, Shop_Step9Sub2Step1, Shop_Step9Sub2Step2};
+
+/* clang-format off */
+Callback g_ShopPanelModeHandlers[SHOP_MODE_COUNT] = {
+    Menu_MessagePanel,
+    Menu_ZennyPanel,
+    Menu_CommandsPanel,
+    UI_CursorDrawPanel,
+    Menu_CursorFramePanel,
+    Menu_EquipStatPanel,
+    Menu_EquipmentPanel,
+    Menu_ItemsPanel,
+    Shop_PanelMode8,
+    Menu_InventoryPanel,
+    Shop_PanelMode10,
+    Shop_AbilityStockPanel,
+    Shop_SkillListPanel,
+    Menu_CharacterPanel,
+    Shop_PanelMode14,
+    Shop_PanelMode15,
+    Shop_CuePanel,
+    Shop_PanelMode17,
+    Shop_SkillInkCountPanel,
+};

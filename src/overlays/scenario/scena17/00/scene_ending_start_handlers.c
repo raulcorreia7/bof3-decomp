@@ -9,3 +9,7 @@ Callback g_SceneEndingPartOneHandlers[16] = {func_801F7924, func_801F79AC, Scene
                                              func_801F7F04, func_801F7F3C, func_801F7F94,
                                              func_801F7FF0};
 Callback g_SceneEndingPartTwoHandlers[3]  = {Scene_StartEndingXA, Scene_WaitEndingXA, Scene_EndingRollRun};
+
+Callback g_SceneStateHandlers[13] = {func_801F81F8,           func_801F8274, func_801F82C0, func_801F833C, func_801F83A8,       func_801F8404,
+                                     func_801F8480,           func_801F84F4, func_801F8594, func_801F8664, Scene_EndingStopBGM, Scene_EndingStartFrontend,
+                                     Scene_EndingOpenSaveMenu};

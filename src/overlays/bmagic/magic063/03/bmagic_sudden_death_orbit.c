@@ -110,3 +110,5 @@ MATCH void func_801F03B0(void) {
 }
 
 Callback g_BMagicSuddenDeathOrbitHandlers[5] = {BMagic_SuddenDeathOrbitStart, BMagic_SuddenDeathOrbitBrighten, BMagic_SuddenDeathOrbitCircle, BMagic_SuddenDeathOrbitSpin, BMagic_SuddenDeathOrbitFade};
+
+u8 D_801F0454[4] = {0x00, 0x00, 0x00, 0x00};

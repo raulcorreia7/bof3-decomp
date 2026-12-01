@@ -8,7 +8,7 @@
 
 /* The scratchpad work area is a PartyMember record in this image. */
 
-extern u8          g_BossBeydTurnCounterFormat[];
+extern const u8    g_BossBeydTurnCounterFormat[];
 extern u8          g_BossBeydEnemyScript[];
 extern u8          D_800C3180[];
 extern u16         g_BossBeydEnemyActions[];

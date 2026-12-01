@@ -21,5 +21,4 @@ segments:
       - [0x7EC, .rodata, area026_13]
       - [0x81C, bin, area026_13_payload]
       - [0x20DC, .data, area026_13]
-      - [0x20E4, .data, world_tail_byte]
   - [0x20E5]

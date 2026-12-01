@@ -1,6 +1,12 @@
 /* area068: one source file; the bytes show no boundary inside this image. */
 #include "area068_13.h"
 
+/* Frames the lowering and raising phases last, picked at random by Well_Begin. */
+u8 g_WellTimeLimits[WELL_TIME_LIMIT_COUNT] = {
+    0x5F, 0x64, 0x69, 0x55, 0x50, 0x50, 0x5F, 0x64, 0x69, 0x55, 0x50, 0x4B, 0x5F, 0x64, 0x69, 0x69,
+};
+
+
 /* func_801F2C04 */
 MATCH static s32 Area_RunMode_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F3FF4, SELF(Actor)->header.mode);

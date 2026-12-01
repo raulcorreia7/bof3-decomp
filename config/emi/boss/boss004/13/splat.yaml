@@ -19,9 +19,7 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, .rodata, battle_hooks]
-      - [0x20, .rodata, D_800C1820]
       - [0x24, .rodata, battle_hooks2]
-      - [0x40, .rodata, D_800C1840]
       - [0x44, .rodata, battle_hooks3]
       - [0x60, c, battle_hooks]
       - [0x7B0, c, battle_hooks2]
