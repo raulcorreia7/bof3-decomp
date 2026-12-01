@@ -49,7 +49,7 @@ MATCH static void Area_FactoryClockTick(void) {
     }
     clock      = (phase << 15) | (frames << 8) | tick;
     D_801F59E4 = clock;
-    if ((clock & 0xFF) >= 15) {
+    if ((clock & BYTE_MASK) >= 15) {
         SELF(Actor)->header.mode++;
     }
 }

@@ -110,7 +110,7 @@ MATCH void func_801F3234(void) {
     SELF(Actor)->timer += 2;
 
     for (i = 0; i < 16; i++) {
-        shade = ~(SELF(Actor)->timer - i * 16) & 0xFF;
+        shade = ~(SELF(Actor)->timer - i * 16) & BYTE_MASK;
         for (j = 0; j < 16; j++) {
             tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);

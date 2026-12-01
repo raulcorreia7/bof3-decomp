@@ -920,8 +920,8 @@ MATCH static void Area_AngelTowerShadePalette(s32 scale) {
     do {
         color = *src++;
         red   = ((s32)(PSX_COLOR_R(color)) * scale) >> 7;
-        green = ((s32)((color & 0xFFFF) >> 5 & 0x1F) * scale) >> 7;
-        blue  = ((s32)((color & 0xFFFF) >> 10 & 0x1F) * scale) >> 7;
+        green = ((s32)((color & HALF_MASK) >> 5 & 0x1F) * scale) >> 7;
+        blue  = ((s32)((color & HALF_MASK) >> 10 & 0x1F) * scale) >> 7;
         *dest = (u16)((color & PSX_COLOR_STP_BIT) | (blue << 10) | (green << 5) | red);
         dest++;
         i++;

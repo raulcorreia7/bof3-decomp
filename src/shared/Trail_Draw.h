@@ -9,7 +9,7 @@ MATCH void Trail_Draw(Trail* trail) {
     u16         i;
     TrailPoint* next;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x3C0, 0) & 0xFFFF, NULL);
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x3C0, 0) & HALF_MASK, NULL);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
     GFX_DrawFan(&trail->point[0].screen, trail->point[0].width, (u16)(trail->point[0].angle - ANGLE_90), 0x80);
     color = 0x80;
@@ -48,5 +48,5 @@ MATCH void Trail_Draw(Trail* trail) {
         shade -= 4;
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
     }
-    GFX_DrawFan(&point->screen, point->width, (u16)(point->angle + ANGLE_90), color & 0xFF);
+    GFX_DrawFan(&point->screen, point->width, (u16)(point->angle + ANGLE_90), color & BYTE_MASK);
 }

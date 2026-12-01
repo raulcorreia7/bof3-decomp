@@ -14,7 +14,7 @@ MATCH static void Area_UpdateSpawn(void) {
     Area_UpdateSpawnSlots();
     timer              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = timer;
-    if (!(timer & 0xFF)) {
+    if (!(timer & BYTE_MASK)) {
         work          = SELF(Actor);
         work->vel.x   = -0x1000;
         work->vel.y   = -0x400;

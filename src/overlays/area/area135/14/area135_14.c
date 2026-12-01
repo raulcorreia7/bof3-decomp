@@ -100,7 +100,7 @@ MATCH void func_801F2D20(void) {
         SetSemiTrans(poly, 0);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
     } else if (SELF(Actor)->unk_60 >= 0x1E1) {
-        shade = ((SELF(Actor)->unk_60 & 0xFF) - 0x1E0) << 1;
+        shade = ((SELF(Actor)->unk_60 & BYTE_MASK) - 0x1E0) << 1;
         setRGB0(poly, shade, shade, shade);
         SetSemiTrans(poly, 1);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));

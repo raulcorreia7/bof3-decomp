@@ -226,7 +226,7 @@ MATCH static void Scene_ShowCaption(s32 message, u8 frames) {
         limit   = g_ScratchPad.cells.halves[0];
         elapsed = limit;
         if (elapsed < 0x20) {
-            GFX_PaletteCopyCapped(limit & 0xFF);
+            GFX_PaletteCopyCapped(limit & BYTE_MASK);
         } else if (elapsed == 0x20) {
             Scene_RestorePalette();
         } else if (*cell - 0x20 < elapsed) {

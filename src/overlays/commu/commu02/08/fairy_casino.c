@@ -2045,7 +2045,7 @@ MATCH static void Fairy_NameMemberSlideApart(void) {
             } else {
                 x         = (drawn & 1) * 34;
                 remaining = 4 - g_Commu02Tick;
-                Fairy_DrawMemberWindow((s16)(x * remaining + 32), (s16)((((drawn_index >> 1) * 14) & 0xFF) * remaining + 43), (u8)i, 0);
+                Fairy_DrawMemberWindow((s16)(x * remaining + 32), (s16)((((drawn_index >> 1) * 14) & BYTE_MASK) * remaining + 43), (u8)i, 0);
             }
             drawn++;
         }

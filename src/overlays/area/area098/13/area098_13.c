@@ -362,7 +362,7 @@ MATCH static void Area_DeisBurstFly(void) {
     task->work[0] -= 4;
     task->vars[1] += task->vel.y;
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
-    if (!(remaining & 0xFF)) {
+    if (!(remaining & BYTE_MASK)) {
         SELF(Actor)->timer = 128;
         SELF(Actor)->header.mode += 1;
     }

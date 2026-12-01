@@ -139,7 +139,7 @@ MATCH void func_801F3118(void) {
     SELF(Actor)->timer += 2;
 
     for (i = 0; i < 16; i++) {
-        fade = ~(SELF(Actor)->timer - (i << 4)) & 0xFF;
+        fade = ~(SELF(Actor)->timer - (i << 4)) & BYTE_MASK;
         for (j = 0; j < 16; j++) {
             tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);

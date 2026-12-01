@@ -277,7 +277,7 @@ MATCH static void func_801FAE04(void) {
         case 3:
             if (!WINDOW_EFFECT_BUSY()) {
                 g_AreaDrawFlags = 0;
-                if (SND_XAIsIdle() & 0xFF) {
+                if (SND_XAIsIdle() & BYTE_MASK) {
                     g_ScenarioState.step = 4;
                 }
             }

@@ -170,7 +170,7 @@ MATCH static void Area_BlackShipLaunchFly(void) {
     task->work[0] -= 4;
     task->vars[1] += task->vel.y;
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
-    if (!(remaining & 0xFF)) {
+    if (!(remaining & BYTE_MASK)) {
         SELF(Actor)->timer = 16;
         SELF(Actor)->header.mode += 1;
     }

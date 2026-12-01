@@ -227,9 +227,9 @@ MATCH static void func_801F35A0(void) {
     row            = 0x29;
     do {
         Area_HeightSet(initial_column + (i & BYTE_MASK), row, 0);
-        Area_CellSetCode(initial_column + (i & BYTE_MASK), row, (SELF(Actor)->vars[0] >> ((i & BYTE_MASK) * 8)) & 0xFF);
+        Area_CellSetCode(initial_column + (i & BYTE_MASK), row, (SELF(Actor)->vars[0] >> ((i & BYTE_MASK) * 8)) & BYTE_MASK);
         Area_HeightSet(initial_column + (i & BYTE_MASK), row + 1, 0);
-        Area_CellSetCode(initial_column + (i & BYTE_MASK), row + 1, (SELF(Actor)->vars[1] >> ((i & BYTE_MASK) * 8)) & 0xFF);
+        Area_CellSetCode(initial_column + (i & BYTE_MASK), row + 1, (SELF(Actor)->vars[1] >> ((i & BYTE_MASK) * 8)) & BYTE_MASK);
         i++;
     } while ((u32)(i & BYTE_MASK) < 2U);
 
@@ -346,9 +346,9 @@ MATCH static void Area_BlockRestore(s32 x, s32 y) {
     row    = FIX_INT(y);
     do {
         Area_HeightSet(column + i, row, 0);
-        Area_CellSetCode(column + i, row, (SELF(Actor)->vars[0] >> (i * 8)) & 0xFF);
+        Area_CellSetCode(column + i, row, (SELF(Actor)->vars[0] >> (i * 8)) & BYTE_MASK);
         Area_HeightSet(column + i, row + 1, 0);
-        Area_CellSetCode(column + i, row + 1, (SELF(Actor)->vars[1] >> (i * 8)) & 0xFF);
+        Area_CellSetCode(column + i, row + 1, (SELF(Actor)->vars[1] >> (i * 8)) & BYTE_MASK);
         i++;
     } while (i < 2);
 }

@@ -141,7 +141,7 @@ MATCH void func_801576FC(u8* record) {
         entry  = &list[i];
         word   = entry->word;
         column = entry->head.column;
-        row    = word & 0xFF;
+        row    = word & BYTE_MASK;
         switch (word >> 24) {
             case 0:
                 dest  = &AREA_MAP_TILES[*(AREA_MAP_GRID + column + row * AREA_MAP_BUNDLE->width)];

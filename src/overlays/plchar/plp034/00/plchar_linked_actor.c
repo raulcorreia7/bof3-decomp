@@ -27,7 +27,7 @@ MATCH static void PlChar_RunFacingTurnSubMode(void) {
 MATCH static void func_801CFC7C(void) {
     /* FAKE: retail reads SND_SEPlay as void(s32). */
     ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
-    Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & 0xFF);
+    Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & BYTE_MASK);
     SELF(Actor)->counter = 8;
     SELF(Actor)->work[0] = 1;
 }

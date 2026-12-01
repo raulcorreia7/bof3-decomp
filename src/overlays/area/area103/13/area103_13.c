@@ -48,7 +48,7 @@ MATCH static void Area_ZubloSpiralRise(void) {
         effect->scale -= 0x18;
         effect++;
     }
-    if (!(--SELF(Actor)->timer & 0xFF)) {
+    if (!(--SELF(Actor)->timer & BYTE_MASK)) {
         SELF(Actor)->timer = 32;
         SELF(Actor)->header.mode += 1;
     }
@@ -78,7 +78,7 @@ MATCH static void Area_ZubloSpiralFade(void) {
         effect++;
     }
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
-    if (!(timer & 0xFF)) {
+    if (!(timer & BYTE_MASK)) {
         SELF(Actor)->header.mode += 1;
     }
 }

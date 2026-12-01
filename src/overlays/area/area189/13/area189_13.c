@@ -115,10 +115,10 @@ MATCH static void func_801F2DE0(void) {
     orientation                  = angle & 7;
     side                         = (angle & 1) ^ 1;
     facing                       = orientation * 6;
-    sx                           = (s8)D_801F6108[facing] - (((((u32)g_AreaCameraX >> 8) + 0x80) & 0xFF) - 0x100);
+    sx                           = (s8)D_801F6108[facing] - (((((u32)g_AreaCameraX >> 8) + 0x80) & BYTE_MASK) - 0x100);
     g_ScratchPad.cells.halves[0] = sx;
     g_AreaTileOriginX            = sx;
-    sy                           = (s8)D_801F6108[facing + 3] - (((((u32)g_AreaCameraY >> 8) + 0x80) & 0xFF) - 0x100);
+    sy                           = (s8)D_801F6108[facing + 3] - (((((u32)g_AreaCameraY >> 8) + 0x80) & BYTE_MASK) - 0x100);
     g_ScratchPad.cells.words[1]  = AREA_CELL_GRID_ROWS - side * 12;
     g_ScratchPad.cells.words[2]  = side * 12 + AREA_CELL_GRID_COLS;
     g_AreaCellPrimFreeIndex      = 0;
@@ -379,7 +379,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            setXYWH(prim, (((g_AreaCameraAngle.vz * 5) >> 4) & 0xFF) + (i - 1) * 0x100, 0, 0x100, 0x5A);
+            setXYWH(prim, (((g_AreaCameraAngle.vz * 5) >> 4) & BYTE_MASK) + (i - 1) * 0x100, 0, 0x100, 0x5A);
             setRGB0(prim, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
             prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 448, 256);
             prim->clut  = getClut(0, j + 0x1E6);
@@ -520,9 +520,9 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
         SetTile1(tile);
         PSX_SET_SEMI_TRANSPARENT(tile);
         tile->x0 = (((g_AreaCameraAngle.vz - ANGLE_45) * 5) >> 4) + (g_AreaTargetCellY - 0x1480) / 17;
-        tile->r0 = ((rand() + 0x80) & 0xFF) * scale / 128;
-        tile->g0 = ((rand() + 0x80) & 0xFF) * scale / 128;
-        tile->b0 = ((rand() + 0x80) & 0xFF) * scale / 128;
+        tile->r0 = ((rand() + 0x80) & BYTE_MASK) * scale / 128;
+        tile->g0 = ((rand() + 0x80) & BYTE_MASK) * scale / 128;
+        tile->b0 = ((rand() + 0x80) & BYTE_MASK) * scale / 128;
         Area_ReservePrimBytes(sizeof(TILE_1));
         Area_DesertMapSkyDrawTwinkle(tile);
     }
