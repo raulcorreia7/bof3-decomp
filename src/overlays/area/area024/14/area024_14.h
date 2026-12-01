@@ -6,7 +6,7 @@
  * file. */
 
 #include "common/geometry.h"
-#include "overlays/area/shared/AreaSprite.h"
+#include "shared/AreaSprite.h"
 #include "overlays/area/worlds/world00.h"
 #include "area/effects.h"
 

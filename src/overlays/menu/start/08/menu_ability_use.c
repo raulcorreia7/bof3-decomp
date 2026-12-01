@@ -21,13 +21,13 @@ MATCH s32 Menu_Ability_RestoreHPByInt20(u8 character_index, u8 target_index, u8 
 /* func_801E79A8 */
 MATCH s32 Menu_Ability_RestoreHPByInt40(s32 character_index, s32 quarter_limit, s32 record_index) {
     s32        result;
-    u16        step;
+    u16        restore_hp;
     Character* rec;
 
-    rec  = &g_Characters[character_index & BYTE_MASK];
-    step = (rec->stats.intelligence + 0x64) * 0x28 / PERCENT_FULL;
+    rec        = &g_Characters[character_index & BYTE_MASK];
+    restore_hp = (rec->stats.intelligence + 0x64) * 0x28 / PERCENT_FULL;
 
-    if (Char_HPRestore(quarter_limit & BYTE_MASK, step & HALF_MASK, record_index & BYTE_MASK) & BYTE_MASK) {
+    if (Char_HPRestore(quarter_limit & BYTE_MASK, restore_hp & HALF_MASK, record_index & BYTE_MASK) & BYTE_MASK) {
         result = 1;
     } else {
         result = 4;

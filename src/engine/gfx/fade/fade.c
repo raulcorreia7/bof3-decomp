@@ -193,22 +193,22 @@ MATCH void GFX_FadeFromWhiteSlower(void) {
 /* Spins GFX_FadeUpdateScreen until it reports a nonzero masked status. */
 /* func_8014F24C */
 MATCH void GFX_ZoomToBlackSlower(void) {
-    s32  flag;
+    s32  refresh_count;
     u16* angle;
     u16  fade_level;
     u16  angle_x;
     u16  angle_z;
     u16  offset_z;
 
-    flag       = 2;
-    angle      = (u16*)&g_AreaCameraAngle.vx;
-    fade_level = 0;
+    refresh_count = 2;
+    angle         = (u16*)&g_AreaCameraAngle.vx;
+    fade_level    = 0;
 
 loop:
-    if ((GFX_FadeUpdateScreen(&fade_level, 0x200, 1, GFX_LAYER_TOP, flag) & BYTE_MASK) == 0) {
+    if ((GFX_FadeUpdateScreen(&fade_level, 0x200, 1, GFX_LAYER_TOP, refresh_count) & BYTE_MASK) == 0) {
         angle_x                  = angle[0];
         offset_z                 = g_AreaCameraOffsetZ;
-        g_AreaCameraRefreshCount = flag;
+        g_AreaCameraRefreshCount = refresh_count;
         angle_x += 0xB;
         angle[0] = angle_x;
         /* FAKE: hold the second coordinate load after the first store. */

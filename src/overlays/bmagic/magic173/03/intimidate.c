@@ -69,19 +69,19 @@ MATCH static void BMagic_IntimidateStreakUpdate(void) {
 /* func_801EEEEC */
 MATCH static void BMagic_IntimidateStreakPlace(void) {
     PartyMember* target;
-    u8           battler;
+    u8           battler_index;
     u8           type;
     PartyMember* member;
 
     target                    = g_Battle.selected_actor;
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
-    battler                   = g_Battle.active_battler;
-    if (battler < BATTLE_PARTY_CHARACTERS_COUNT) {
+    battler_index             = g_Battle.active_battler;
+    if (battler_index < BATTLE_PARTY_CHARACTERS_COUNT) {
         SELF(PartyMember)->work[0] = 0x4000;
         SELF(PartyMember)->work[1] = 0;
         SELF(PartyMember)->work[2] = 0xC00000;
     } else {
-        type = g_BattleEnemyBattlers[battler - BATTLE_PARTY_CHARACTERS_COUNT].enemy_id.byte.type;
+        type = g_BattleEnemyBattlers[battler_index - BATTLE_PARTY_CHARACTERS_COUNT].enemy_id.byte.type;
         switch (type) {
             case 0x61:
                 SELF(PartyMember)->work[0] = 0x38000;

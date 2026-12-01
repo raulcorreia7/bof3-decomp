@@ -129,7 +129,7 @@ MATCH void Battle_StartEscapeScroll(void) {
 MATCH void Battle_ScrollEscapeOut(void) {
     volatile u16* scroll_a;
     volatile u16* scroll_b;
-    u8            counter;
+    u8            ui_mode;
     s8            delta;
     u32           index;
 
@@ -138,9 +138,9 @@ MATCH void Battle_ScrollEscapeOut(void) {
         g_AreaCameraSpeed = 0x80;
         scroll_a          = &g_AreaTargetCellX;
         *scroll_a -= g_BattleScrollDeltas[index].x;
-        counter          = g_Battle.ui_mode;
+        ui_mode          = g_Battle.ui_mode;
         delta            = g_BattleScrollDeltas[index].y;
-        g_Battle.ui_mode = counter + 2;
+        g_Battle.ui_mode = ui_mode + 2;
         scroll_b         = &g_AreaTargetCellY;
         *scroll_b -= delta;
     }
