@@ -32,7 +32,7 @@ MATCH void BMagic_EvilEyeSparkGrow(void) {
     rand();
     work = SELF(PartyMember);
     work->screen_x.value -= 1;
-    FAKE_BARRIER(); /* FAKE: reloads the g_Self cell after the store, as retail does; plain C caches it (0x78 vs 0x8C), FAKE_DECL_SELF_VOLATILE re-reads each use (0x84) and moves seven other functions. */
+    FAKE_KEEP_ORDER(); /* FAKE: reloads the g_Self cell after the store, as retail does; plain C caches it (0x78 vs 0x8C), FAKE_DECL_SELF_VOLATILE re-reads each use (0x84) and moves seven other functions. */
     next = SELF(PartyMember);
     next->arg.count += 4;
     next->screen_y.value -= 1;
@@ -55,7 +55,7 @@ MATCH void BMagic_EvilEyeSparkFade(void) {
     rand();
     next = SELF(PartyMember);
     next->screen_x.value -= 1;
-    FAKE_BARRIER(); /* FAKE: reloads the g_Self cell before the timer, as retail does; plain C caches it (0x88 vs 0xA0), FAKE_DECL_SELF_VOLATILE re-reads each use (0x98) and moves seven other functions. */
+    FAKE_KEEP_ORDER(); /* FAKE: reloads the g_Self cell before the timer, as retail does; plain C caches it (0x88 vs 0xA0), FAKE_DECL_SELF_VOLATILE re-reads each use (0x98) and moves seven other functions. */
     state        = SELF(PartyMember);
     timer        = state->timer - 1;
     state->timer = timer;

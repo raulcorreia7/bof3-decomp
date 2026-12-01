@@ -101,7 +101,7 @@ MATCH void func_800C1B6C(void) {
         effect_index  = effect_slot & BYTE_MASK;
         effect_offset = effect_index * BATTLE_EFFECT_STRIDE;
         /* FAKE: retail reads the active enemy after computing the effect offset. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         enemy_index = g_Battle.active_battler;
         effect_base = (u8*)g_BattleEffects;
         dest        = (Cpy16*)(effect_base + effect_offset);

@@ -321,10 +321,10 @@ MATCH void BMagic_ShadowBreathOrbStart(void) {
         member                    = SELF(PartyMember);
         member->pos.x.fixed       = g_BattleActiveActor->pos.x.fixed;
         /* FAKE: retail re-reads the party cell for the next copy. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         member->pos.y.fixed = g_BattleActiveActor->pos.y.fixed;
         /* FAKE: retail re-reads the party cell for the next copy. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         member->pos.z.fixed = g_BattleActiveActor->pos.z.fixed;
         member->work[0]     = 0x8000;
         member->work[1]     = 0;
