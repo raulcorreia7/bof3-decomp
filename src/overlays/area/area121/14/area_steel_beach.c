@@ -17,7 +17,7 @@ MATCH static void Area_RunStepGauge(void) {
 
 /* func_801F4B4C */
 MATCH static void Area_SteelBeachWalkLeaderByPad(s32 input) {
-    AREA_WALK_BY_PAD(Area_ProbeStep, Area_TestViewInput_801F55EC, Area_InteractStep);
+    AREA_WALK_BY_PAD(Area_TryFreeFacingStep, Area_TestViewInput_801F55EC, Area_InteractStep);
 }
 
 #include "overlays/area/shared/Actor_FacingToward.h"
@@ -53,7 +53,7 @@ MATCH static void Area_InteractStep(void) {
 #include "overlays/area/shared/Area_SteelBeachProbeStep.h"
 
 /* func_801F5268 */
-MATCH static bool Area_ProbeStep(void) {
+MATCH static bool Area_TryFreeFacingStep(void) {
     AREA_STEEL_BEACH_PROBE_STEP(Area_TurnToFreeFacing);
 }
 

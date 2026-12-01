@@ -199,25 +199,25 @@ MATCH static void func_801F33C4(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
-/* Area_ProbePartySlot0Type4 */
-/* Area_ProbePartySlot0Type4 */
+/* Area_ClaimPartySlot0Type4 */
+/* Area_ClaimPartySlot0Type4 */
 /* func_801F3454 */
-MATCH static void Area_ProbePartySlot0Type4(void) {
-    Area_ProbeParty(0, D_801F398C, 4);
+MATCH static void Area_ClaimPartySlot0Type4(void) {
+    Area_ClaimPartyActor(0, D_801F398C, 4);
 }
 
-/* Area_ProbePartySlot1Type4 */
-/* Area_ProbePartySlot1Type4 */
+/* Area_ClaimPartySlot1Type4 */
+/* Area_ClaimPartySlot1Type4 */
 /* func_801F34D4 */
-MATCH static void Area_ProbePartySlot1Type4(void) {
-    Area_ProbeParty(1, D_801F398C, 4);
+MATCH static void Area_ClaimPartySlot1Type4(void) {
+    Area_ClaimPartyActor(1, D_801F398C, 4);
 }
 
-/* Area_ProbePartySlot2Type4 */
-/* Area_ProbePartySlot2Type4 */
+/* Area_ClaimPartySlot2Type4 */
+/* Area_ClaimPartySlot2Type4 */
 /* func_801F3554 */
-MATCH static void Area_ProbePartySlot2Type4(void) {
-    Area_ProbeParty(2, D_801F398C, 4);
+MATCH static void Area_ClaimPartySlot2Type4(void) {
+    Area_ClaimPartyActor(2, D_801F398C, 4);
 }
 
 /* func_801F35D4 */
@@ -265,11 +265,11 @@ MATCH static void Area_ResetCameraOffsetY_801F3750(void) {
     AREA_RESET_CAMERA_OFFSET_Y();
 }
 
-/* Area_ProbePartySlot2Type3 */
-/* Area_ProbePartySlot2Type3 */
+/* Area_ClaimPartySlot2Type3 */
+/* Area_ClaimPartySlot2Type3 */
 /* func_801F376C */
-MATCH static void Area_ProbePartySlot2Type3(void) {
-    Area_ProbeParty(2, D_801F398C, 3);
+MATCH static void Area_ClaimPartySlot2Type3(void) {
+    Area_ClaimPartyActor(2, D_801F398C, 3);
 }
 
 /* func_801F37EC */

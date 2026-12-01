@@ -33,10 +33,10 @@ Callback g_PlCharGarrFieldTaskModeHandlers[2] = {PlChar_RunGarrFieldTask, PlChar
 
 Callback g_PlCharRyuAdultRouteModeHandlers[3] = {PlChar_StartFacingTurn, PlChar_RunStepScript, func_801B2D54};
 
-Callback g_PlCharWalkProbeModeHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingProbe, PlChar_AdvanceScript};
+Callback g_PlCharWalkInteractModeHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
 
 Callback g_PlCharNinaAdultRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptNinaAdult, func_801B2D54};
 
 Callback g_PlCharSpawnedActorTurnModeHandlers[2] = {PlChar_StartSpawnedActorTurn, PlChar_ClearModeIfSlotFree};
 Callback g_PlCharRouteModeHandlers[3]            = {PlChar_RunGarrRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode};
-Callback g_PlCharCharacterModeHandlers[3]        = {PlChar_RunGarrFieldTaskMode, PlChar_RunWalkProbeMode, PlChar_RunSpawnedActorTurnMode};
+Callback g_PlCharCharacterModeHandlers[3]        = {PlChar_RunGarrFieldTaskMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode};

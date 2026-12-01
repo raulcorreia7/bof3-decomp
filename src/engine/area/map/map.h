@@ -205,7 +205,7 @@ void        Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y);
 /* func_801BB9B4 */
 void        Area_WalkTurnFromHighStep(s16 probe_x, s16 probe_y);
 /* func_801BBBC8 */
-void        Area_WalkProbeCells(s16 from_x, s16 from_y);
+void        Area_CheckWalkCells(s16 from_x, s16 from_y);
 
 /* Control records of the area setup stream. */
 typedef enum AreaSetupControl {

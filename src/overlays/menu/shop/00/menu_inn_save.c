@@ -348,12 +348,12 @@ MATCH void Menu_SaveBegin(void) {
 }
 
 /* func_801D472C */
-MATCH void Menu_SaveWaitProbe(void) {
+MATCH void Menu_SaveWaitCardCheck(void) {
     u8* state;
     u8  count;
 
     D_801E6110 = 0;
-    D_801E60EC = SAVE_WAIT_PROBE;
+    D_801E60EC = SAVE_WAIT_CARD_CHECK;
     MENU_DRAW_HEADER();
     D_801E6080 = 0;
     /* Pointer form: retail keeps one base register across the counter read and the store, which symbol accesses would re-materialize. */
@@ -365,7 +365,7 @@ MATCH void Menu_SaveWaitProbe(void) {
 }
 
 /* func_801D47AC */
-MATCH void Menu_SaveProbeCards(void) {
+MATCH void Menu_SaveCheckCards(void) {
     s32 first_status;
     s32 second_status;
     u8  count;

@@ -31,16 +31,16 @@ Area_DrawTimedStep = { addr = 0x801F3D90, type = "func", source = "AREA_TIMED_DR
 Area_HugeSlugColumnHold = { addr = 0x801F3E18, type = "func", source = "Draws the full column for 30 frames; port routine as evidence" }
 Area_HugeSlugColumnFade = { addr = 0x801F3E94, type = "func", source = "Draws the column from the timer while it shrinks, then clears the actor" }
 Area_HugeSlugDrawColumn = { addr = 0x801F3F04, type = "func", source = "Draws eight textured squares up the actor's point; port routine as evidence" }
-Area_ProbePartySlot0Type1 = { addr = 0x801F4138, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+Area_ClaimPartySlot0Type1 = { addr = 0x801F4138, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_AddCameraOffsetY2 = { addr = 0x801F41B8, type = "func", source = "Adds 2 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SubCameraOffsetY2 = { addr = 0x801F41E0, type = "func", source = "Subtracts 2 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetY = { addr = 0x801F4208, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
-Area_ProbePartySlot0Type4 = { addr = 0x801F4224, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot0Type1_801F42A4 = { addr = 0x801F42A4, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot1Type1 = { addr = 0x801F4324, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot2Type1 = { addr = 0x801F43A4, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot2Type3 = { addr = 0x801F4424, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot2Type4 = { addr = 0x801F44A4, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+Area_ClaimPartySlot0Type4 = { addr = 0x801F4224, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot0Type1_801F42A4 = { addr = 0x801F42A4, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot1Type1 = { addr = 0x801F4324, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot2Type1 = { addr = 0x801F43A4, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot2Type3 = { addr = 0x801F4424, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot2Type4 = { addr = 0x801F44A4, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_HugeSlugSetSceneFlag60 = { addr = 0x801F4524, type = "func", source = "area119 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_HugeSlugClearSceneFlag60 = { addr = 0x801F4554, type = "func", source = "area119 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_AnswerPickScript = { addr = 0x801F4584, type = "func", source = "choice selects the script variable value" }

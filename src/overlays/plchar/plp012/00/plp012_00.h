@@ -16,7 +16,7 @@
 #define PLCHAR_STEP_TABLE_COUNT 22
 
 void PlChar_AdvanceScript(void);
-void PlChar_RunFacingProbe(void);
+void PlChar_RunFacingInteract(void);
 void func_801CE770(void);
 void PlChar_ClearModeIfSlotFree(void);
 void PlChar_StartSpawnedActorTurn(void);
@@ -26,7 +26,7 @@ void PlChar_RunGarrRouteMode(void);
 void PlChar_RunNinaRouteMode(void);
 void PlChar_RunRyuRouteMode(void);
 void PlChar_RunSpawnedActorTurnMode(void);
-void PlChar_RunWalkProbeMode(void);
+void PlChar_RunWalkInteractMode(void);
 void PlChar_TickPauseTimer(void);
 
 void func_801B2D54(void);

@@ -99,7 +99,7 @@ MATCH void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIE
 
 #include "shared/Menu_DrawPortrait.h"
 
-#include "shared/Menu_DrawCharacterPortrait.h"
+#include "overlays/menu/shared/Menu_DrawCharacterPortrait.h"
 
 #include "overlays/menu/shared/Menu_DrawTintedLine.h"
 

@@ -554,46 +554,46 @@ MATCH static void func_801F4098(void) {
     }
 }
 
-/* Area_ProbePartySlot0Type3 */
-/* Area_ProbePartySlot0Type3 */
+/* Area_ClaimPartySlot0Type3 */
+/* Area_ClaimPartySlot0Type3 */
 /* func_801F4124 */
-MATCH static void Area_ProbePartySlot0Type3(void) {
-    Area_ProbeParty(0, D_801F4644, 3);
+MATCH static void Area_ClaimPartySlot0Type3(void) {
+    Area_ClaimPartyActor(0, D_801F4644, 3);
 }
 
-/* Area_ProbePartySlot1Type3 */
-/* Area_ProbePartySlot1Type3 */
+/* Area_ClaimPartySlot1Type3 */
+/* Area_ClaimPartySlot1Type3 */
 /* func_801F41A4 */
-MATCH static void Area_ProbePartySlot1Type3(void) {
-    Area_ProbeParty(1, D_801F4644, 3);
+MATCH static void Area_ClaimPartySlot1Type3(void) {
+    Area_ClaimPartyActor(1, D_801F4644, 3);
 }
 
-/* Area_ProbePartySlot2Type3 */
-/* Area_ProbePartySlot2Type3 */
+/* Area_ClaimPartySlot2Type3 */
+/* Area_ClaimPartySlot2Type3 */
 /* func_801F4224 */
-MATCH static void Area_ProbePartySlot2Type3(void) {
-    Area_ProbeParty(2, D_801F4644, 3);
+MATCH static void Area_ClaimPartySlot2Type3(void) {
+    Area_ClaimPartyActor(2, D_801F4644, 3);
 }
 
-/* Area_ProbePartySlot0Type1 */
-/* Area_ProbePartySlot0Type1 */
+/* Area_ClaimPartySlot0Type1 */
+/* Area_ClaimPartySlot0Type1 */
 /* func_801F42A4 */
-MATCH static void Area_ProbePartySlot0Type1(void) {
-    Area_ProbeParty(0, D_801F464C, 1);
+MATCH static void Area_ClaimPartySlot0Type1(void) {
+    Area_ClaimPartyActor(0, D_801F464C, 1);
 }
 
-/* Area_ProbePartySlot1Type1 */
-/* Area_ProbePartySlot1Type1 */
+/* Area_ClaimPartySlot1Type1 */
+/* Area_ClaimPartySlot1Type1 */
 /* func_801F4324 */
-MATCH static void Area_ProbePartySlot1Type1(void) {
-    Area_ProbeParty(1, D_801F464C, 1);
+MATCH static void Area_ClaimPartySlot1Type1(void) {
+    Area_ClaimPartyActor(1, D_801F464C, 1);
 }
 
-/* Area_ProbePartySlot2Type1 */
-/* Area_ProbePartySlot2Type1 */
+/* Area_ClaimPartySlot2Type1 */
+/* Area_ClaimPartySlot2Type1 */
 /* func_801F43A4 */
-MATCH static void Area_ProbePartySlot2Type1(void) {
-    Area_ProbeParty(2, D_801F464C, 1);
+MATCH static void Area_ClaimPartySlot2Type1(void) {
+    Area_ClaimPartyActor(2, D_801F464C, 1);
 }
 
 /* func_801F4424 */
@@ -622,11 +622,11 @@ MATCH static void Area_StopSequence(void) {
     SND_SeqStop(0, 1);
 }
 
-/* Area_ProbePartySlot0Type4 */
-/* Area_ProbePartySlot0Type4 */
+/* Area_ClaimPartySlot0Type4 */
+/* Area_ClaimPartySlot0Type4 */
 /* func_801F449C */
-MATCH static void Area_ProbePartySlot0Type4(void) {
-    Area_ProbeParty(0, D_801F4654, 4);
+MATCH static void Area_ClaimPartySlot0Type4(void) {
+    Area_ClaimPartyActor(0, D_801F4654, 4);
 }
 
 MATCH static void func_801F451C(void) {

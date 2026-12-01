@@ -1,5 +1,5 @@
 /* Probes facing clearance for the free-direction choice; verify every image after a change. */
-MATCH void PlChar_ProbeFacingClearance(void) {
+MATCH void PlChar_CheckFacingClearance(void) {
     s16 dist;
     s32 x;
     s32 y;

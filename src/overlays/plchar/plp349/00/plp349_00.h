@@ -6,7 +6,7 @@
 #include "overlays/plchar/plchar.h"
 
 /* The image's map-cell probe, and whether its personal action plays the character's cue. */
-#define CHAR_CELL_PROBE              PlChar_ProbeCellSpawnLinked
+#define CHAR_CELL_PROBE              PlChar_SpawnLinkedFromCell
 #define CHAR_PERSONAL_ACTION_HAS_CUE 0
 
 /* The tail callback table's entry count in this image. */
@@ -16,7 +16,7 @@
 extern Callback g_PlCharTeepoRouteModeHandlers[];
 
 /* func_801CEC18 */
-s32 PlChar_ProbeCellSpawnLinked(s16 x, s16 y);
+s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y);
 
 void PlChar_AdvancePaletteScript(void);
 void PlChar_ClearPanelModeIfUnused(void);

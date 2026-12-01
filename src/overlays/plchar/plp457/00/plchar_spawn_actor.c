@@ -21,6 +21,6 @@ Callback g_PlCharLinkSlotModeHandlers[3] = {PlChar_StartFreeFacing, PlChar_Claim
 
 Callback g_PlCharRyuAdultRouteModeHandlers[3] = {PlChar_StartNearestFacingTurn, PlChar_RunStepScriptRyuAdult, func_801B2D54};
 
-Callback g_PlCharWalkProbeModeHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingProbe, PlChar_AdvanceScript};
-Callback g_PlCharRouteModeHandlers[3]     = {PlChar_RunReiRouteMode, PlChar_RunMomoRouteMode, PlChar_RunRyuAdultRouteMode};
-Callback g_PlCharCharacterModeHandlers[3] = {PlChar_ClearFieldMode, PlChar_RunLinkSlotMode, PlChar_RunWalkProbeMode};
+Callback g_PlCharWalkInteractModeHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
+Callback g_PlCharRouteModeHandlers[3]        = {PlChar_RunReiRouteMode, PlChar_RunMomoRouteMode, PlChar_RunRyuAdultRouteMode};
+Callback g_PlCharCharacterModeHandlers[3]    = {PlChar_ClearFieldMode, PlChar_RunLinkSlotMode, PlChar_RunWalkInteractMode};

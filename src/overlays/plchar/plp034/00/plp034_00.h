@@ -23,7 +23,7 @@ s32 func_801CF940(s16 x, s16 y);
 void func_801CFB4C(s32 type, s32 x, s32 y, s32 code);
 
 void PlChar_AdvanceScript(void);
-void PlChar_RunFacingProbe(void);
+void PlChar_RunFacingInteract(void);
 void func_801CE770(void);
 void PlChar_AdvancePaletteScript(void);
 void PlChar_ClearPanelModeIfUnused(void);
@@ -40,7 +40,7 @@ void PlChar_RunPersonalActionMode(void);
 void PlChar_RunReiRouteMode(void);
 void PlChar_RunRyuRouteMode(void);
 void PlChar_RunTeepoRouteMode(void);
-void PlChar_RunWalkProbeMode(void);
+void PlChar_RunWalkInteractMode(void);
 
 void func_801B2D54(void);
 

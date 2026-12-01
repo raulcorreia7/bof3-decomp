@@ -73,8 +73,8 @@ Menu_InnRestWaitSaveAnswer = { addr = 0x801D456C, type = "func", source = "Step 
 Menu_InnRestEnd = { addr = 0x801D4614, type = "func", source = "Step 6 of g_InnRestStepHandlers, referenced nowhere else; its role is the index" }
 SAVE_DispatchState = { addr = 0x801D46A4, type = "func", source = "Runs the save state handler selected by g_MenuStep.state from the 21-entry table D_801E530C." }
 Menu_SaveBegin = { addr = 0x801D46E0, type = "func", source = "Step 0 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }
-Menu_SaveWaitProbe = { addr = 0x801D472C, type = "func", source = "Step 1 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }
-Menu_SaveProbeCards = { addr = 0x801D47AC, type = "func", source = "Step 2 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }
+Menu_SaveWaitCardCheck = { addr = 0x801D472C, type = "func", source = "Step 1 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }
+Menu_SaveCheckCards = { addr = 0x801D47AC, type = "func", source = "Step 2 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }
 Menu_SavePortTabsIn = { addr = 0x801D4970, type = "func", source = "Step 3 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }
 Menu_SaveChoosePort = { addr = 0x801D4A3C, type = "func", source = "Step 4 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }
 Menu_SaveScanPort = { addr = 0x801D4BBC, type = "func", source = "Step 5 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }

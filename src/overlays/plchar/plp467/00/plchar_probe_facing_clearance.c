@@ -3,7 +3,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801CF564 */
-#include "overlays/plchar/shared/PlChar_ProbeFacingClearance.h"
+#include "overlays/plchar/shared/PlChar_CheckFacingClearance.h"
 
 /* func_801CF6C8 */
 MATCH void PlChar_RunRyuAdultRouteMode(void) {

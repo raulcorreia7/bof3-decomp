@@ -24,4 +24,4 @@ Area_FactoryWallWaitSet = { addr = 0x801F43FC, type = "func", source = "Draws th
 Area_FactoryWallFlash = { addr = 0x801F447C, type = "func", source = "Flashes the wall while its timer runs down; port routine as evidence" }
 Area_FactoryDrawWall = { addr = 0x801F4634, type = "func", source = "Draws the wall as a vertical textured quad; port routine as evidence" }
 Area_FactoryDrawWallLine = { addr = 0x801F48E0, type = "func", source = "Draws a semi-transparent line along the wall; port routine as evidence" }
-Area_ProbePartySlot0Type1 = { addr = 0x801F4B88, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+Area_ClaimPartySlot0Type1 = { addr = 0x801F4B88, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
