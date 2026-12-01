@@ -168,9 +168,9 @@ MATCH static void BMagic_KaiserBreathLoadCharacter(void) {
         }
     } else {
         if (g_Battle.scroll_dir & 0x2) {
-            EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & 0x7F, 2);
+            EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, 2);
         } else {
-            EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & 0x7F, 1);
+            EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, 1);
         }
     }
     SELF(PartyMember)->header.mode += 1;

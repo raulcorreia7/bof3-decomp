@@ -87,7 +87,7 @@ MATCH void Battle_BuildTurnOrder(void) {
     }
 
     for (count = 0; count < 11; count++) {
-        g_Battle.turn_order[count] = 0xFF;
+        g_Battle.turn_order[count] = GAME_NONE;
     }
     for (count = 0; count < g_Battle.turn_count; count++) {
         g_Battle.turn_order[count] = D_801EB550[count].index;

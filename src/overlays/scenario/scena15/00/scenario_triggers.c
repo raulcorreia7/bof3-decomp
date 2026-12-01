@@ -416,8 +416,8 @@ MATCH static void Scene_Mode6Run(void) {
             }
             SYS_SetFlag(g_SceneFlags, 0x16);
             func_8019FA28(0x95, TO_COORD(0x8), TO_COORD(0xC), 0x82);
-            g_GameEntryMode      = 8;
-            g_GameRequestType    = 9;
+            g_GameEntryMode      = UI_MODE_WHITE_OUT;
+            g_GameRequestType    = UI_MODE_WHITE_IN;
             g_GamePrevSelection  = 0x5F;
             g_ScenarioState.step = 0x32;
             break;

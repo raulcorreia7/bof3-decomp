@@ -108,7 +108,7 @@ MATCH void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
         x += 8;
         next  = index + 1;
         index = next;
-    } while (g_UITextFormatBuffer[next & BYTE_MASK] != 0);
+    } while (g_UITextFormatBuffer[next & BYTE_MASK] != STRING_END);
 }
 
 /* func_8019F75C */

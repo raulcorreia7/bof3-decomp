@@ -91,7 +91,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.state_04 = 8;
-                switch (g_EmiLoadedCharacterIndex & 0x7F) {
+                switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                     case 7:
                         func_801C1E3C(1);
                         func_801C1E3C(0);

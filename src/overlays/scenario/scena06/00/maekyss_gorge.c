@@ -180,7 +180,7 @@ MATCH static void Scene_MaekyssGorgePart2Run(void) {
         case 17:
             g_ScenarioState.step = 18;
             SYS_SetFlag(g_SceneFlags, 1);
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 0:
                     g_ScriptVars[2] = 0;
                     func_8019FA28(0x43, TO_COORD(0x1D), TO_COORD(0x1C), 0x82);

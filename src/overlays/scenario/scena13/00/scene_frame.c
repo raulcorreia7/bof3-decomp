@@ -675,7 +675,7 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScriptVars[0] == 1) {
                 Game_SetScriptActive();
                 func_8019FA28(0x58, TO_COORD(19), TO_COORD(37), 0x80);
-                g_GameRequestType    = 1;
+                g_GameRequestType    = UI_MODE_FADE_IN;
                 g_ScenarioState.step = 21;
             }
             break;
@@ -703,7 +703,7 @@ MATCH static void Scene_Mode3Run(void) {
                 g_ScenarioState.timer_06--;
             } else {
                 func_8019FA28(0x70, TO_COORD_HALF(12), TO_COORD(88), 0x81);
-                g_GameEntryMode      = 0;
+                g_GameEntryMode      = UI_MODE_FADE_OUT;
                 g_ScenarioState.step = 24;
             }
             break;

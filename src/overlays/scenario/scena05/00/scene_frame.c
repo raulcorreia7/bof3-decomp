@@ -183,7 +183,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScenarioState.state_04 = 6;
             g_ScenarioState.step     = 0;
             SCRIPT_VARS_CLEAR_ALL();
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 2:
                     func_801C1E3C(3);
                     func_801C1DF0(5);

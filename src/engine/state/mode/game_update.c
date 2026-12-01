@@ -139,7 +139,7 @@ MATCH void Game_UpdateAreaLoad(void) {
     } else if (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP) {
         g_GameEntryMode = 20u;
     } else {
-        g_GameEntryMode = 0u;
+        g_GameEntryMode = UI_MODE_FADE_OUT;
     }
 
     pending_world = LOHU(g_GameAreaId);

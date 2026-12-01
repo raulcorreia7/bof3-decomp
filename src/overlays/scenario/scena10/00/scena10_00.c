@@ -1479,7 +1479,7 @@ MATCH static void Scene_Mode6Run(void) {
             g_GameFlags |= 0x80;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
             func_8019FA28(0x79, 0x2A0000, 0x180000, 0x80);
-            g_GameRequestType    = 1;
+            g_GameRequestType    = UI_MODE_FADE_IN;
             g_ScenarioState.step = 0x12;
             break;
         case 18:
@@ -1491,7 +1491,7 @@ MATCH static void Scene_Mode6Run(void) {
             }
             func_801C1E3C(1);
             func_8019FA28(0x84, 0x50000, 0x460000, 0x80);
-            g_GameEntryMode      = 0;
+            g_GameEntryMode      = UI_MODE_FADE_OUT;
             g_ScenarioState.step = 0x13;
             break;
         case 19:
@@ -1817,7 +1817,7 @@ MATCH static void Scene_Mode6Run(void) {
             func_801C1DF0(3);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
             func_8019FA28(0x79, 0x2C0000, 0x370000, 0x80);
-            g_GameRequestType    = 1;
+            g_GameRequestType    = UI_MODE_FADE_IN;
             g_ScenarioState.step = 0x2E;
             break;
         case 46:
@@ -1845,7 +1845,7 @@ MATCH static void Scene_Mode6Run(void) {
             g_GameFlags &= ~0x80;
             func_8019FA28(0x5E, 0x320000, 0x210000, 0x8D);
             g_GameRequestType    = GAME_NONE;
-            g_GameEntryMode      = 0;
+            g_GameEntryMode      = UI_MODE_FADE_OUT;
             g_ScenarioState.step = 0x30;
             break;
         case 48:
@@ -1956,7 +1956,7 @@ MATCH static void Scene_Mode7Run(void) {
                 g_SpawnedActors[D_801FE9D8].vx             = -0x2A4;
                 g_SpawnedActors[D_801FE9D8].layer          = 0x3E;
                 func_8019FA28(0x83, TO_COORD(7), TO_COORD(92), 0x81);
-                g_GameEntryMode      = 0xD;
+                g_GameEntryMode      = UI_MODE_LONG_FADE_OUT;
                 g_ScenarioState.step = 7;
             }
             break;

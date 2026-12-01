@@ -2,7 +2,7 @@
 #include "scena06_00.h"
 
 MATCH void func_801FCD38(void) {
-    switch (g_EmiLoadedCharacterIndex & 0x7F) {
+    switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
         case 0:
             func_801C1E3C(3);
             Scene_RunScenario(1);
