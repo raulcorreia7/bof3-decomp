@@ -17,7 +17,6 @@ segments:
     vram: 0x801F05B4
     align: 4
     subsegments:
-      - [0x19B4, bin, g_BMagicEffectModeHandlers]
-      - [0x19B8, .data, bmagic_holocaust_beam_step_handlers]
+      - [0x19B4, .data, bmagic_holocaust_beam_step_handlers]
       - [0x19D8, bin, D_801F05D8]
   - [0x37D8]
