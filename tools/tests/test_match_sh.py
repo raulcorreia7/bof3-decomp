@@ -184,7 +184,21 @@ def test_the_units_own_rodata_links_at_its_retail_address(tmp_path: Path) -> Non
     )
 
 
-def test_the_units_own_data_is_still_not_covered(tmp_path: Path) -> None:
-    result = run_with(rodata_repo(tmp_path), ".data")
+def test_the_units_own_data_links_at_its_row_or_is_not_covered(tmp_path: Path) -> None:
+    repo = rodata_repo(tmp_path)
+    result = run_with(repo, ".data")
     assert result.returncode == 2
     assert "not covered" in result.stderr
+
+    (repo / "config" / TARGET / "splat.yaml").write_text(
+        SPLAT + "      - [0xC0, .data, C]\n"
+    )
+    (repo / "build" / "ld" / "emi+test+00.ld").write_text(
+        LINK_SCRIPT + "        src+overlays+test+00+C.c.o(.data);\n"
+    )
+    result = run_with(repo, ".data")
+    assert result.returncode == 0, result.stderr
+    assert (
+        ".data 0x800000C0 (NOLOAD) : SUBALIGN(4)"
+        in (repo / "linkscript.ld").read_text()
+    )

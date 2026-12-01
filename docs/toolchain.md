@@ -138,13 +138,14 @@ differ. Rows pair by position, so one inserted instruction marks every row after
 `!` rows, then use `objdiff` for alignment.
 
 It compares `.text` only. A function that reads its unit's own `.rodata` (jump table, string,
-constant) is measured: the partial link places that section at the address of the unit's
-`.rodata` row in `config/<image>/splat.yaml`, with the `SUBALIGN` of the link script section that
-holds it, so the `lui`/`addiu` pair compares as in the image. The table's contents are not
-compared. A unit with no such row has no `.rodata` in retail, and the function shows a difference.
-It refuses, and never passes, a function that reads its unit's own `.data` or `.bss`, is
-gp-relative, is still `INCLUDE_ASM`, or references a symbol that no map defines. Those and the
-final verdict need `check-<image>`, the only acceptance gate.
+constant) or `.data` (a variable the unit defines, `static` or not) is measured: the partial link
+places that section at the address of the unit's `.rodata` or `.data` row in
+`config/<image>/splat.yaml`, with the `SUBALIGN` of the link script section that holds it, so the
+`lui`/`addiu` pair compares as in the image. The section's contents are not compared. A unit with
+no `.rodata` row has no `.rodata` in retail, and the function shows a difference. It refuses, and
+never passes, a function that reads its unit's own `.data` when the unit has no single `.data`
+row, reads its own `.bss`, is gp-relative, is still `INCLUDE_ASM`, or references a symbol that no
+map defines. Those and the final verdict need `check-<image>`, the only acceptance gate.
 
 ### Reconfigure
 
