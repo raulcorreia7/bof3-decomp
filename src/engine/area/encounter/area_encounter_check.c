@@ -430,8 +430,7 @@ MATCH static u8 func_801B4BE4(u8 mode, u8 code) {
 
 /* Turns the work actor towards a neighbouring cell carrying the wanted code. */
 /* func_801B4D7C */
-#ifdef NON_MATCHING
-NON_MATCHING u8 Area_TestCellCodeAheadWide(u8 wanted_code) {
+MATCH u8 Area_TestCellCodeAheadWide(u8 wanted_code) {
     s8  delta;
     s32 x;
     s32 y;
@@ -486,10 +485,12 @@ NON_MATCHING u8 Area_TestCellCodeAheadWide(u8 wanted_code) {
             }
             g_ScratchPad.cells.ray.y = g_ScratchPad.cells.ray.y + 1;
         }
-        if (!func_801B4BE4((SELF(Actor)->direction + 2) & 7, wanted_code) && !func_801B4BE4((SELF(Actor)->direction - 2) & 7, wanted_code)) {
-            return 0;
+        if (func_801B4BE4((SELF(Actor)->direction + 2) & 7, wanted_code)) {
+            return 1;
         }
-        return 1;
+        if (func_801B4BE4((SELF(Actor)->direction - 2) & 7, wanted_code)) {
+            return 1;
+        }
     } else if (SELF(Actor)->pos.x.part.fraction == 0) {
         g_ScratchPad.cells.halves[0] = SELF(Actor)->pos.x.part.integer - 1;
         D_1F800002                   = y;
@@ -532,17 +533,13 @@ NON_MATCHING u8 Area_TestCellCodeAheadWide(u8 wanted_code) {
                 g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] + 1;
             }
         }
-        return 0;
     } else {
         g_ScratchPad.cells.halves[0] = x;
         D_1F800002                   = SELF(Actor)->pos.y.part.integer - 1;
         for (; i < 3; i++) {
             if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) == wanted_code) {
                 if (SELF(Actor)->direction & 1) {
-                    if (SELF(Actor)->direction == FACING_LEFT) {
-                        return 1;
-                    }
-                    if (SELF(Actor)->direction == FACING_RIGHT) {
+                    if ((SELF(Actor)->direction == FACING_LEFT) || (SELF(Actor)->direction == FACING_RIGHT)) {
                         return 1;
                     }
                 } else {
@@ -578,12 +575,9 @@ NON_MATCHING u8 Area_TestCellCodeAheadWide(u8 wanted_code) {
                 g_ScratchPad.cells.halves[1] = g_ScratchPad.cells.halves[1] + 1;
             }
         }
-        return 0;
     }
+    return 0;
 }
-#else
-INCLUDE_ASM(Area_TestCellCodeAheadWide);
-#endif
 
 MATCH bool func_801B544C(void) {
     bool found = false;
