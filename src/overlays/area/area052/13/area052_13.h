@@ -55,7 +55,7 @@ ASSERT_SIZE(AreaFlagTrigger, 0x05);
 
 extern AreaFlagTrigger D_801F5114[4];
 /* func_801F3A14 */
-void                   Area_BlockShiftX(s32 x, s32 y);
+void                   Area_BlockShiftX(Coord x, Coord y);
 void                   func_801A4BC0(s32 x, s32 y, s32 value);
 
 /* Step the party along the bridge route while the scene event runs: walk it at
@@ -65,15 +65,15 @@ void                   func_801A4BC0(s32 x, s32 y, s32 value);
  * branch, and an inline argument would keep it in a saved register. */
 #define AREA_STEP_PARTY_TO_BRIDGE(stop_x)                                    \
     do {                                                                     \
-        s32 x;                                                               \
-        s32 y;                                                               \
-        u8  ok;                                                              \
+        Coord x;                                                             \
+        Coord y;                                                             \
+        u8    ok;                                                            \
                                                                              \
-        ok = Area_GetCursor(&x, &y);                                         \
+        ok = Area_GetCursor(&x.fixed, &y.fixed);                             \
         if (ok != 0) {                                                       \
             if (g_ScriptVars[3] == 10) {                                     \
                 if (SELF(Actor)->pos.x.fixed != (stop_x)) {                  \
-                    Area_BlockDropColumn(x, y);                              \
+                    Area_BlockDropColumn(x.fixed, y.fixed);                  \
                     g_ScriptState->cursor += 6;                              \
                 }                                                            \
             } else if (g_ScriptVars[3] == 20) {                              \
