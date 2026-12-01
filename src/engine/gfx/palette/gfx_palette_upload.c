@@ -82,25 +82,22 @@ MATCH void GFX_PaletteFreeSlot(s32 slot) {
     }
 }
 
-/* Scans the 0x10-stride slot table at D_80145DA0 and hands the index of every entry whose key word equals owner to GFX_PaletteFreeSlot. */
+/* Scans the g_PaletteAnimations slots and hands the index of every entry whose key word equals owner to GFX_PaletteFreeSlot. */
 MATCH void GFX_PaletteFreeSlotOwner(void* owner) {
     s32   index;
-    s32   offset;
     void* key;
 
-    key    = owner;
-    index  = 0;
-    offset = 0;
+    key   = owner;
+    index = 0;
     do {
-        if (*(void**)(((u8*)&D_80145DA0) + offset) == key) {
+        if (g_PaletteAnimations[index].owner == key) {
             GFX_PaletteFreeSlot(index & BYTE_MASK);
         }
         index += 1;
-        offset += 0x10;
     } while (index < 8);
 }
 
-/* Hands every slot index 0..7 of the D_80145DA0 table to GFX_PaletteFreeSlot (refresh-all). */
+/* Hands every slot index 0..7 of g_PaletteAnimations to GFX_PaletteFreeSlot (refresh-all). */
 MATCH void GFX_PaletteFreeAllSlots(void) {
     s32 index;
 

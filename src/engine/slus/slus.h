@@ -356,7 +356,6 @@ extern u16                   D_80145A54[];
 /* Text cursor cells: the draw-text entry seeds them and the line printer computes with them. */
 extern u16                   D_80145ACA;
 extern u16                   D_80145ACC;
-extern s32                   D_80145DA0;
 extern u8                    D_80145E9B[];
 extern s32                   D_80145EC4;
 extern u8                    D_8014626C[];
