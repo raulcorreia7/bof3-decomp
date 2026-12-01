@@ -612,8 +612,12 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
     z                                 = (s16) - ((s16)Area_HeightSample((x - 1) << 0x10, y << 0x10) / 2);
     screen                            = D_1F800034;
     g_ScratchPad.cells.words[2]       = z;
+    /* FAKE: keeps the scratchpad stores in source order ahead of the vz pairs; pure C best 140 rows, 125 with the three barriers. */
+    FAKE_BARRIER();
     g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = *(s32*)(g_ScratchPad.cells.bytes);
+    FAKE_BARRIER();
     g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = g_ScratchPad.cells.words[1];
+    FAKE_BARRIER();
     g_ScratchPadVectors[1].vz = g_ScratchPadVectors[3].vz = z;
     g_ScratchPadVectors[0].vz = g_ScratchPadVectors[2].vz = z - D_8017F880[index];
     RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (s32*)screen, (s32*)(screen + 2), (s32*)(screen + 4), &depth, &flag);

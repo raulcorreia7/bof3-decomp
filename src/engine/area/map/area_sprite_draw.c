@@ -269,9 +269,11 @@ NON_MATCHING void Area_AddGridActor(void) {
     key  = COORD_INT(work->pos.x) - g_AreaTileOriginX;
     col  = COORD_INT(work->pos.y) - g_AreaTileOriginY;
     if (COORD_FRAC(work->pos.x) != 0) {
-        col++;
+        sum = col + 1;
+    } else {
+        sum = col;
     }
-    key += col;
+    key += sum;
 
     zero  = (COORD_FRAC(SELF(Actor)->pos.x) == 0);
     table = &g_SpriteCellRotations[SELF(Actor)->rotation * 3];
