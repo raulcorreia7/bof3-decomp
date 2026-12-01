@@ -353,3 +353,5 @@ MATCH static void BMagic_SnapSparkDraw(void) {
 /* func_801F0358 */
 
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+
+StepHandlers4 g_BMagicSnapStepHandlers = {{BMagic_SnapStart, Effect_Pause, BMagic_SnapBuff, Effect_StartOnZeroTick}};

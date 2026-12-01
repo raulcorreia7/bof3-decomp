@@ -1,22 +1,21 @@
 sha1: 7fec179eeb3d214c94551643a3d0ed2008c318d3
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x4, c, leech_power]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x1C78
-    vram: 0x801F0878
+    start: 0x4
+    vram: 0x801EEC04
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x1C78, .data, bmagic_effect_mode_handlers]
+      - [0x4, c, leech_power]
+      - [0x1C78, .data, leech_power]
       - [0x1C9C, bin, D_801F089C]
       - [0x1CC4, .data, leech_power_handlers_2]
   - [0x1CDC]

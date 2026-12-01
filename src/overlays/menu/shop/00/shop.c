@@ -466,8 +466,7 @@ store:
 }
 
 /* func_801D20D0 */
-#ifdef NON_MATCHING
-NON_MATCHING void Shop_BuyChooseMember(void) {
+MATCH void Shop_BuyChooseMember(void) {
     s32 buttons;
     u8  count;
     u8  old;
@@ -478,10 +477,10 @@ NON_MATCHING void Shop_BuyChooseMember(void) {
 
     UI_MessageSetVariable(0, 0xC, Item_GetRecord(g_ShopItemCategory, g_ShopItemId));
     g_UIPanelTasks[0].u.addr.unk_10 = 0x4B;
-    g_UIPanelTasks[21].active       = 0;
     cursor                          = &D_80148656;
-    /* FAKE: block boundary keeps the panel-task stores base-relative off one la. */
+    /* FAKE: block boundary keeps the panel base for the cursor panel store. Pure C: 22 rows. */
     FAKE_ORDER_FENCE();
+    D_80148624                = 0;
     index                     = (s8)*cursor + 3;
     g_UIPanelTasks[20].active = 1;
     g_UIPanelTasks[20].pos.vx = g_UIPanelTasks[index].pos.vx;
@@ -532,9 +531,6 @@ NON_MATCHING void Shop_BuyChooseMember(void) {
         D_80148652 -= 4;
     }
 }
-#else
-INCLUDE_ASM(Shop_BuyChooseMember);
-#endif
 
 /* func_801D23E4 */
 MATCH void Shop_BuyEquip(void) {

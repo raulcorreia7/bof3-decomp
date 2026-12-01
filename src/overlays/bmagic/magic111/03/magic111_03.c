@@ -192,3 +192,5 @@ MATCH static void func_801EF970(void) {
 
     EFFECT_DRAW_FULL_SCREEN_QUAD(BMAGIC_LAYER_OVER_BATTLERS);
 }
+
+StepHandlers3 D_801EEC10 = {{func_801EF0C0, func_801EF0F0, Effect_End}};

@@ -398,3 +398,5 @@ MATCH static void BMagic_HolocaustSparkDraw(void) {
 /* func_801F0564 */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
+
+StepHandlers3 g_BMagicHolocaustStepHandlers = {{BMagic_HolocaustStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};

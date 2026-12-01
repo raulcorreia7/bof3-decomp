@@ -210,3 +210,5 @@ MATCH void func_801EF814(void) {
 MATCH void Effect_End(void) {
     Effect_Reset();
 }
+
+StepHandlers4 g_BMagicChlorineCopyStepHandlers = {{Effect_SetDuration, BMagic_ChlorineCopyPlay, func_801EF814, Effect_End}};
