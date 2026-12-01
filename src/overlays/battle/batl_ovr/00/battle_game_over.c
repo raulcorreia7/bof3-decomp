@@ -2,9 +2,7 @@
 #include "batl_ovr_00.h"
 
 static void Battle_DrawBlackScreen(void);
-static void func_801EF180(s32 shade);
 static void func_801EF3B4(s32 shade);
-static void func_801EF47C(s32 x);
 
 /* func_801EEC0C */
 MATCH static void Battle_DispatchGameOverStep(void) {
@@ -156,7 +154,7 @@ MATCH static void Battle_UpdateGameOver(void) {
     }
 }
 
-MATCH static void func_801EF180(s32 shade) {
+MATCH void func_801EF180(s32 shade) {
     SPRT* sprt;
     s16   y;
     /* FAKE: keeps the last two sprites' x coordinate in retail register s1. */
@@ -211,7 +209,7 @@ MATCH static void Battle_DrawBlackScreen(void) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));
 }
 
-MATCH static void func_801EF3B4(s32 shade) {
+MATCH void func_801EF3B4(s32 shade) {
     SPRT* sprt;
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 0x340, 0x100));
@@ -227,7 +225,7 @@ MATCH static void func_801EF3B4(s32 shade) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 }
 
-MATCH static void func_801EF47C(s32 x) {
+MATCH void func_801EF47C(s32 x) {
     TILE*    tile;
     POLY_G4* poly;
 

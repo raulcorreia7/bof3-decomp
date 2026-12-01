@@ -7,7 +7,7 @@
 
 /* Raises the red, green and blue offsets of the palette fade row the byte at +0x0B names by one per frame and advances header.mode (byte 0x01) at sixteen. */
 /* func_801EED0C */
-MATCH static void Effect_BrightenPalette(void) {
+MATCH void Effect_BrightenPalette(void) {
     g_PaletteFades[SELF(Magic010Task)->timer].offset.r++;
     g_PaletteFades[SELF(Magic010Task)->timer].offset.g++;
     g_PaletteFades[SELF(Magic010Task)->timer].offset.b++;

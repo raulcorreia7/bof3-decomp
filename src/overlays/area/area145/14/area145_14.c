@@ -253,7 +253,7 @@ MATCH static void func_801F38E0(void) {
 }
 
 /* func_801F3938 */
-MATCH static void Area_DrawActorLightPillar(void) {
+MATCH void Area_DrawActorLightPillar(void) {
     Actor* work;
     u32    pos[3];
 

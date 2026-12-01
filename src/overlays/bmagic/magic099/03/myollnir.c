@@ -217,7 +217,7 @@ MATCH static void func_801EF7D8(void) {
 
 /* Draws seventeen bands of three projected POLY_G4 quads, each band 0x40 deeper than the last. */
 /* func_801EF8F0 */
-MATCH static void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask) {
+MATCH void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask) {
     POLY_G4* prim;
     long     p;
     long     flag;

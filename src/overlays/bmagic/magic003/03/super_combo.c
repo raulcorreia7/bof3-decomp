@@ -2,16 +2,10 @@
 #include "magic003_03.h"
 
 static void BMagic_DispatchEffectMode(void);
-static void BMagic_SuperComboDrawBox(s32 box_index);
 static void BMagic_SuperComboDrawLabel(s32 label_index);
-static void BMagic_SuperComboDrawButton(s32 button);
-static void BMagic_SuperComboDrawHitCount(s32 hits);
 static void BMagic_SuperComboStrikeSpawn(void);
-static void BMagic_SuperComboAfterimageSpawn(void);
-static void BMagic_SuperComboAfterimageUpdate(void);
 static void BMagic_SuperComboStrikeUpdate(void);
 static void BMagic_SuperComboHitImageSpawn(void);
-static void BMagic_SuperComboHitImagePlay(void);
 static void BMagic_SuperComboHitImageStart(void);
 
 /* func_801EEC28 */
@@ -383,7 +377,7 @@ MATCH static void BMagic_SuperComboHitImageUpdate(void) {
 }
 
 /* func_801EFB8C */
-MATCH static void BMagic_SuperComboHitImageStart(void) {
+MATCH void BMagic_SuperComboHitImageStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u8           timer;
@@ -417,7 +411,7 @@ MATCH static void BMagic_SuperComboHitImageStart(void) {
 }
 
 /* func_801EFCF8 */
-MATCH static void BMagic_SuperComboHitImagePlay(void) {
+MATCH void BMagic_SuperComboHitImagePlay(void) {
     PartyMember* work;
 
     Script_AnimStepOnce();
@@ -431,7 +425,7 @@ MATCH static void BMagic_SuperComboHitImagePlay(void) {
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
 
 /* func_801EFD4C */
-MATCH static void BMagic_SuperComboStrikeSpawn(void) {
+MATCH void BMagic_SuperComboStrikeSpawn(void) {
     BattleEffect* strike;
     u32           slot;
 
@@ -448,7 +442,7 @@ MATCH static void BMagic_SuperComboStrikeSpawn(void) {
 }
 
 /* func_801EFEC8 */
-MATCH static void BMagic_SuperComboAfterimageSpawn(void) {
+MATCH void BMagic_SuperComboAfterimageSpawn(void) {
     BattleEffect* image;
     u32           slot;
     u8            i;
@@ -469,7 +463,7 @@ MATCH static void BMagic_SuperComboAfterimageSpawn(void) {
 }
 
 /* func_801F0078 */
-MATCH static void BMagic_SuperComboHitImageSpawn(void) {
+MATCH void BMagic_SuperComboHitImageSpawn(void) {
     PartyMember* battler;
     u8           i;
     u8           slot;
@@ -488,7 +482,7 @@ MATCH static void BMagic_SuperComboHitImageSpawn(void) {
 }
 
 /* func_801F0164 */
-MATCH static void BMagic_SuperComboDrawLabel(s32 label_index) {
+MATCH void BMagic_SuperComboDrawLabel(s32 label_index) {
     POLY_FT4* prim;
     s32       tpage;
     u16       x;
@@ -525,7 +519,7 @@ MATCH static void BMagic_SuperComboDrawLabel(s32 label_index) {
 }
 
 /* func_801F03F0 */
-MATCH static void BMagic_SuperComboDrawButton(s32 button) {
+MATCH void BMagic_SuperComboDrawButton(s32 button) {
     POLY_FT4* prim;
     s32       tpage;
     u16       x;
@@ -548,7 +542,7 @@ MATCH static void BMagic_SuperComboDrawButton(s32 button) {
 }
 
 /* func_801F0550 */
-MATCH static void BMagic_SuperComboDrawHitCount(s32 hits) {
+MATCH void BMagic_SuperComboDrawHitCount(s32 hits) {
     POLY_FT4* prim;
     s32       tpage;
     u16       x;
@@ -589,7 +583,7 @@ MATCH static void BMagic_SuperComboDrawHitCount(s32 hits) {
 }
 
 /* func_801F07B0 */
-MATCH static void BMagic_SuperComboDrawBox(s32 box_index) {
+MATCH void BMagic_SuperComboDrawBox(s32 box_index) {
     TILE* tile;
     s32   tpage;
 

@@ -242,7 +242,7 @@ MATCH void UI_PanelSetPosX_801D32E0(void) {
     }
 }
 
-MATCH static void func_801D3320(MenuPanelTask* task) {
+MATCH void func_801D3320(MenuPanelTask* task) {
     u8 i;
 
     UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 0x95, 0xA0, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);

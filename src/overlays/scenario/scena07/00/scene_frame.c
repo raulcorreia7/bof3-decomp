@@ -2,7 +2,6 @@
 #include "scena07_00.h"
 
 static void          Scene_InitSpark(FallingSpark* spark);
-static void          Scene_SparkDraw(FallingSpark* spark);
 static FallingSpark* Scene_SparkFindFree(void);
 static u8            Scene_SparksRun(void);
 static void          Scene_EffectRowsClear(void);
@@ -139,7 +138,7 @@ MATCH static void Scene_PanelFadeStep(void) {
     SCENA07_PANEL_FADE_STEP();
 }
 
-MATCH static void func_801F7364(void) {
+MATCH void func_801F7364(void) {
     Scene_AdvanceActorStep();
 }
 
@@ -454,7 +453,7 @@ MATCH static void Scene_ClearActor_801F81B4(void) {
 #include "shared/GFX_DrawProjectedDisc.h"
 
 /* func_801F81D4 */
-MATCH static void Scene_SparkDraw(FallingSpark* spark) {
+MATCH void Scene_SparkDraw(FallingSpark* spark) {
     GFX_DRAW_PROJECTED_DISC(&spark->pos.vx, spark->header.shade, 0x20, 1);
 }
 

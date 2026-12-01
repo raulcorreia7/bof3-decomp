@@ -159,7 +159,7 @@ MATCH static void Area_HugeSlugSlideStart(void) {
 }
 
 /* func_801F301C */
-MATCH static void Area_HugeSlugSlideWait(void) {
+MATCH void Area_HugeSlugSlideWait(void) {
     if (g_AreaSceneMode != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));

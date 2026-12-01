@@ -169,7 +169,7 @@ MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
 }
 
 /* func_801F349C */
-MATCH static void Area_ZubloInitSpirals(void) {
+MATCH void Area_ZubloInitSpirals(void) {
     AreaSpinEffect* effect = (AreaSpinEffect*)AREA_WORK;
     u8              i;
     /* FAKE: retail reserves 0x10 frame bytes nothing in the body uses. */

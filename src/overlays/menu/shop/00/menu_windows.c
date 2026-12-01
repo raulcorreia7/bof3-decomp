@@ -104,7 +104,7 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
 
 #include "overlays/menu/shared/Menu_DrawTintedLine.h"
 
-static s32 Char_GetExpForLevel(s32 character, s32 level);
+s32 Char_GetExpForLevel(s32 character, s32 level);
 
 #include "overlays/menu/shared/Menu_DrawItemRow.h"
 

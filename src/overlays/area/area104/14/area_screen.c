@@ -66,7 +66,7 @@ MATCH static void Area_RunSubStep(void) {
 #include "overlays/area/shared/Area_CountHUDBannerHold.h"
 
 /* func_801F39EC */
-MATCH static void Area_StepHUDBannerDown(void) {
+MATCH void Area_StepHUDBannerDown(void) {
     SELF(Actor)->screen_y += 0xA;
     if (SELF(Actor)->screen_y >= 0xF0) {
         SELF(Actor)->work[0] = 0;

@@ -32,7 +32,7 @@ MATCH static void func_801F6D44(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH static void func_801F6DD4(void) {
+MATCH void func_801F6DD4(void) {
     Actor*    work;
     SceneBox* box;
     s32       fraction;

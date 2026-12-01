@@ -1,7 +1,7 @@
 /* area188: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area188_13.h"
 
-static void GFX_DrawColorFan(void* position, s32 radius, s32 colors);
+void GFX_DrawColorFan(void* position, s32 radius, s32 colors);
 
 /* func_801F2C3C */
 MATCH static void Area_BlackShipDrawShadeSub(void) {
@@ -210,7 +210,7 @@ MATCH static void Area_ClearActor(void) {
 
 /* Draws a fan of colored triangles. */
 /* func_801F38E0 */
-MATCH static void GFX_DrawColorFan(void* position, s32 radius, s32 colors) {
+MATCH void GFX_DrawColorFan(void* position, s32 radius, s32 colors) {
     Area_DrawRadialLight(position, radius, colors, 5);
 }
 

@@ -63,7 +63,7 @@ MATCH static void Area_RunSubStep(void) {
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
 /* func_801F3614 */
-MATCH static void Area_RaiseHUDBanner(void) {
+MATCH void Area_RaiseHUDBanner(void) {
     Actor* actor;
 
     actor = SELF(Actor);
