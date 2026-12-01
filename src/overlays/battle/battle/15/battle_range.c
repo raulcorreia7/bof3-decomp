@@ -147,11 +147,11 @@ MATCH void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 c
     s32    tile_y;
     u32    frac_x;
 
-    tile_x = (pos_x >> 16) - g_AreaTileOriginX;
+    tile_x = FIX_INT(pos_x) - g_AreaTileOriginX;
     frac_x = pos_x & HALF_MASK;
     /* FAKE: keeps tile_x ahead of tile_y without raising its ref count above seed; pure C best 4 rows. */
     FAKE_BARRIER();
-    tile_y = (pos_y >> 16) - g_AreaTileOriginY;
+    tile_y = FIX_INT(pos_y) - g_AreaTileOriginY;
     if (frac_x) {
         tile_y += 1;
     }
