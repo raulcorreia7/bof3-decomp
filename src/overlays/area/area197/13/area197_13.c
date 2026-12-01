@@ -337,7 +337,7 @@ MATCH static void Area_ChimeraDrawFloor(s32 shade, s32 rise) {
             setUVWH(prim, u, 0x30, 0x1F, 0x1F);
             cell_x      = TO_COORD(col);
             cell_y      = TO_COORD(row);
-            prim->tpage = getTPage(0, 1, 0x2C0, 0x100);
+            prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100);
             prim->clut  = getClut(160, 483);
             setRGB0(prim, shade / 2, shade, shade / 2);
             Area_CellAddPrim(cell_x, cell_y, 1, sizeof(POLY_FT4));

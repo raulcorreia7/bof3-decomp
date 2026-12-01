@@ -671,7 +671,7 @@ MATCH static void Party_ReplaceWithRyuReiGarr(void) {
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         Party_MemberRemove(ids[slot]);
     }
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_GARR, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_GARR, EMI_FAMILY_PL);
     g_PartySize = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
     Party_LoadPalettes();

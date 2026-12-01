@@ -509,7 +509,7 @@ MATCH static void func_801EA1F0(MenuPanelTask* task) {
     s16 row;
     u8  i;
     u8* color;
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 101, (g_MenuSortLists[task->v.sort.list][0] * 16) + 25, 0, g_WindowStyle);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 101, (g_MenuSortLists[task->v.sort.list][0] * 16) + 25, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     UI_TextDraw((task->pos.vx + 39), (task->pos.vy + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuSortLabels[0]);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_MenuSortWindowHeader, UI_SPRITE_ALT_PAGE);
     group_index = task->v.sort.list;
@@ -784,7 +784,7 @@ MATCH void Menu_DrawGenePanel(MenuPanelTask* task) {
         D_801ED878[count] = 0;
         count++;
     }
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, 0, g_WindowStyle);
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     first  = UI_ScrollList(&task->v.rows.first, &scroll_y, &scroll_rows, &task->v.rows.scroll);
     /* FAKE: retail reads the scroll byte with lbu and sign-extends it by shifts; pure C best 6 hunks. */
     dy     = (s8)FAKE_VOLATILE(u8, scroll_y);
@@ -809,8 +809,10 @@ MATCH void Menu_DrawGenePanel(MenuPanelTask* task) {
     task->v.rows.mark = D_801ED878[task->v.rows.cursor];
     /* FAKE: keeps the window-style address in a saved register for both draws, as retail; pure C best 6 hunks. */
     style             = &g_WindowStyle;
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, 0, *FAKE_VOLATILE_PTR(u8, style));
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 146) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, 0, *FAKE_VOLATILE_PTR(u8, style));
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, UI_WINDOW_STYLE_PLAIN,
+                  *FAKE_VOLATILE_PTR(u8, style));
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 146) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, UI_WINDOW_STYLE_PLAIN,
+                  *FAKE_VOLATILE_PTR(u8, style));
     title   = g_MenuGeneTitle;
     title_x = (Game_ReadCommand(title) & BYTE_MASK) * 4 - 78;
     UI_TextDraw(((u16)task->pos.vx - title_x), ((u16)task->pos.vy + 7), 0, MENU_LABEL_LENGTH, title);

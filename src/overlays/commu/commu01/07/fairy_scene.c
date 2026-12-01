@@ -751,7 +751,7 @@ MATCH static void Fairy_DrawOverview(void) {
         UI_TextDraw(0x1D, 0x15, UI_TEXT_NORMAL, 0xFF, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMessage));
 
         if (g_FairyMessage == 0x3D) {
-            GFX_ADD_DRAW_MODE(getTPage(0, 0, 0, 0));
+            GFX_ADD_DRAW_MODE(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0, 0));
             shade = ((g_FrameCount & 8) ? (g_FrameCount & 6) : (~g_FrameCount & 6)) << 5 | 0x3F;
             tile  = GFX_CURSOR(TILE);
             SetTile(tile);
@@ -764,7 +764,7 @@ MATCH static void Fairy_DrawOverview(void) {
         }
     }
 
-    UI_WindowDraw(0x15, 0x2E, 0x114, 0xAA, 0x80, g_WindowStyle);
+    UI_WindowDraw(0x15, 0x2E, 0x114, 0xAA, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
     Fairy_DrawOverviewGrid(0x14, 0x2D);
     UI_WindowDrawOutline(0x20, 0x38, 0xA8, 0x10, 1);
 
@@ -788,7 +788,7 @@ MATCH static void Fairy_DrawOverview(void) {
     for (i = 0; i < FAIRY_OVERVIEW_ROOM_COUNT; i++) {
         UI_WindowDrawOutline((s16)(FAIRY_OVERVIEW_ROOM_X(i) + 0x20), (s16)(FAIRY_OVERVIEW_ROOM_Y(i) + 0x6B), 0x28, 0x28, 1);
         if (i >= D_801F286D[g_GameAreaId]) {
-            UI_WindowDraw(FAIRY_OVERVIEW_ROOM_X(i) + 0x20, FAIRY_OVERVIEW_ROOM_Y(i) + 0x6B, 0x28, 0x28, 1, g_WindowStyle);
+            UI_WindowDraw(FAIRY_OVERVIEW_ROOM_X(i) + 0x20, FAIRY_OVERVIEW_ROOM_Y(i) + 0x6B, 0x28, 0x28, UI_WINDOW_STYLE_DARK, g_WindowStyle);
         } else {
             Fairy_DrawPiece(FAIRY_OVERVIEW_ROOM_X(i) + 0x1A, FAIRY_OVERVIEW_ROOM_Y(i) + 0x5B, 0);
             room_type = g_FairyRooms[i * 8];

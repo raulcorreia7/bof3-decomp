@@ -330,7 +330,7 @@ MATCH static void func_800C236C(u8 phase) {
         i++;
     } while (i < 64);
 
-    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, GetTPage(0, 0, 0x3C0, 0));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x3C0, 0));
     i = 0;
     do {
         prim = GFX_CURSOR(POLY_G3);

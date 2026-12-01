@@ -2,7 +2,7 @@
 MATCH void Menu_DrawFilledPanel(s16 x, s16 y, s16 width, s32 height) {
     u8 i;
 
-    UI_WindowDraw((x + 3) & HALF_MASK, (y + 3) & HALF_MASK, (u8)width * 8 + 45, (u8)height * 8 + 24, 0, g_WindowStyle);
+    UI_WindowDraw((x + 3) & HALF_MASK, (y + 3) & HALF_MASK, (u8)width * 8 + 45, (u8)height * 8 + 24, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256) & HALF_MASK);
 
     UI_SpriteDraw(x, y, 0, UI_SPRITE_ALT_PAGE);

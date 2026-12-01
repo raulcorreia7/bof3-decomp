@@ -11,7 +11,7 @@ MATCH void Menu_DrawZennyWindow(s32 panel_x, s32 panel_y, s32 panel_type, s32 ca
     base_x   = panel_x;
     base_y   = y;
     scaled_y = y << 16;
-    UI_WindowDraw(panel_x + 3, y + 3, MENU_ZENNY_WINDOW_WIDTH, MENU_ZENNY_WINDOW_HEIGHT, 0, g_WindowStyle);
+    UI_WindowDraw(panel_x + 3, y + 3, MENU_ZENNY_WINDOW_WIDTH, MENU_ZENNY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     TEXT_Format(g_UITextFormatBuffer, g_MenuZennyFormat, caption_value);
     y += 4;
     UI_TextDrawAscii((s16)(panel_x + 20), y, UI_TEXT_NORMAL, g_UITextFormatBuffer);

@@ -240,7 +240,7 @@ MATCH static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u
     s32 i;
 
     enabled = style & BYTE_MASK;
-    UI_WindowDraw(x + 3, y + 3, 158, 112, 0, enabled);
+    UI_WindowDraw(x + 3, y + 3, 158, 112, UI_WINDOW_STYLE_PLAIN, enabled);
     Menu_DrawPanelFrame(x, y, 18, 13);
     item  = g_Game.members[slot].character_index;
     value = g_Characters[item].level * 10;

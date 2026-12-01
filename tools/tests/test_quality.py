@@ -145,3 +145,23 @@ def test_a_draft_body_does_not_count() -> None:
         0,
         0,
     )
+
+
+def test_literal_args_counts_bare_literals_at_enum_parameters() -> None:
+    header = (
+        "typedef enum Mode { MODE_A, MODE_B } Mode;\n"
+        "void Mode_Set(u8 x, Mode mode);\n"
+        "void Plain_Set(u8 x, s32 mode);\n"
+    )
+    body = (
+        "MATCH void F(void) {\n"
+        "    Mode_Set(0, 1);\n"
+        "    Mode_Set(0, MODE_B);\n"
+        "    Mode_Set(Mode_Get(1), 0x2u);\n"
+        "    Plain_Set(0, 1);\n"
+        "}\n"
+    )
+    rows = quality.scan({"src/a/m.h": header, "src/a/x.c": body})
+    assert rows["src/a/x.c"]["literal_args"] == 2
+    assert quality.literal_args(body, {"Plain_Set": (1,)}) == 1
+    assert quality.literal_args(body, {}) == 0

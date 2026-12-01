@@ -81,7 +81,7 @@ MATCH s32 Item_CureBlind(u8 character_index, u8 record_index) {
 
 /* func_801E8208 */
 MATCH s32 Menu_Item_CurePetrify(u8 character_index, u8 use_battle_copy) {
-    return (Char_ClearStatus(character_index, 0x100, use_battle_copy) & BYTE_MASK) == 0 ? 3 : 0;
+    return (Char_ClearStatus(character_index, STATUS_PETRIFIED, use_battle_copy) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E823C */
@@ -99,7 +99,7 @@ MATCH s32 Item_Revive(s32 character_index, s32 record_index) {
         rec = &g_Game.members[character_index & BYTE_MASK].chr;
     }
     rec->hp = 1;
-    return -((Char_ClearStatus(character_index & BYTE_MASK, 0x4000, record_index & BYTE_MASK) & BYTE_MASK) == 0) & 0x3;
+    return -((Char_ClearStatus(character_index & BYTE_MASK, STATUS_KO, record_index & BYTE_MASK) & BYTE_MASK) == 0) & 0x3;
 }
 
 /* func_801E82F8 */

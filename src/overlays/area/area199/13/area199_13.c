@@ -220,7 +220,7 @@ MATCH static void Area_DrawRisingGlow(void) {
     s32 radius;
     s32 size;
 
-    GFX_ADD_DITHERED_DRAW_MODE(4, getTPage(1, 1, 320, 256));
+    GFX_ADD_DITHERED_DRAW_MODE(4, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
 
     if (SELF(Actor)->timer < 0xFF) {
         SELF(Actor)->timer++;

@@ -146,7 +146,7 @@ MATCH void Menu_InnDrawChoiceWindow(s32 strip_x, s32 strip_y) {
 
     x = strip_x;
     y = strip_y;
-    UI_WindowDraw((x + 4), (y + 4), 82, 72, 0, g_WindowStyle);
+    UI_WindowDraw((x + 4), (y + 4), 82, 72, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     Menu_DrawPanelFrame(x, y, 9, 8);
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
         /* The inner u16 cast keeps the sum grouped as the retail code does. */

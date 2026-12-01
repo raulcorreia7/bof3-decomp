@@ -95,10 +95,10 @@ references under `build/symbol-xrefs`.
 ## Quality
 
 `quality.py` counts, per directory and in total: matched functions still named `func_<ADDR>`, `D_`
-and `unk_` tokens, raw width casts, harmful fake helpers, bare `do { } while (0)` blocks (`blocks`, trended), `FAKE:` notes, and bodies pasted into
+and `unk_` tokens, raw width casts, harmful fake helpers, bare integer literals at an enum argument (`literal_args`, roles in `ENUM_ARGS` and enum-typed prototypes), bare `do { } while (0)` blocks (`blocks`, trended), `FAKE:` notes, and bodies pasted into
 several images under one name (`pasted`, one `Name.h` is the rule) or several names (`twins`).
 `--queue` lists files worst first. `--diff BASE` compares BASE (at its merge-base with `--to`,
-default `HEAD`) with `--to` and exits 1 when `casts`, `harmful` or `pasted` rose over the touched
+default `HEAD`) with `--to` and exits 1 when `casts`, `harmful`, `literal_args` or `pasted` rose over the touched
 files, when a function holds more `D_`/`unk_` tokens (`names`), or when a named body is now
 `func_<ADDR>` (`addr`); a new `MATCH` body is exempt. `--gate` picks other metrics. A commit message
 line `Quality-Allowed: <path> <metric>` accepts one rise in one file. Old debt in an untouched file
