@@ -518,6 +518,3 @@ MATCH static void Area_SetTriggerFlag(u8* actor) {
     SYS_SetFlag(g_SceneEventFlags, D_801F5651[actor[0x7A]]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
 }
-
-/* D_801F2C00 */
-EMIModuleId g_AreaModuleId = AREA_MODULE_ID(41);
