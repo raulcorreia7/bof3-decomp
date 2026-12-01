@@ -61,9 +61,7 @@
 
 #include "overlays/area/shared/Area_FairyVillageDisarmReturn.h"
 
-MATCH static void Area_QueueSelectEffect(void) {
-    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 1));
-}
+#include "overlays/area/shared/Area_QueueSelectEffect.h"
 
 #include "overlays/area/shared/Area_PinActorToScrollX.h"
 

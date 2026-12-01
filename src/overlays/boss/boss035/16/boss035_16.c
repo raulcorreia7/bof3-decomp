@@ -49,9 +49,7 @@ MATCH static void Boss_InitEnemyActionEnemy2(void) {
 }
 
 /* func_800C19F8 */
-MATCH static void Boss_EnemyScriptModeEnemy2(s32 mode) {
-    g_BossEnemyScriptEnemy2ModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
 MATCH void func_800C1A30(void) {
     g_Battle.target_selector = 3;

@@ -120,9 +120,7 @@ MATCH static void func_801F76D0(void) {
 }
 
 /* func_801F78D0 */
-MATCH static void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
-}
+#include "overlays/scenario/shared/Scene_RunFrame.h"
 
 /* func_801F790C */
 MATCH void Scene_SelectFrameHandler1(void) {

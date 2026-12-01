@@ -98,9 +98,7 @@ MATCH static void Boss_EndDefeat(void) {
 }
 
 /* func_800C1C08 */
-MATCH static void Boss_EnemyScriptModeEnemy2(s32 mode) {
-    g_BossEnemyScriptEnemy2ModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
 /* func_800C1C40 */
 MATCH void Boss_DoNothing(void) {

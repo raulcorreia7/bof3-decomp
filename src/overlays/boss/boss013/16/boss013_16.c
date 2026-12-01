@@ -185,9 +185,7 @@ MATCH static void func_800C1DF4(void) {
 }
 
 /* func_800C1E58 */
-MATCH static void Boss_EnemyScriptModeEnemy2(s32 mode) {
-    g_BossEnemyScriptEnemy2ModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
 MATCH void func_800C1E90(void) {
     u8* flags;

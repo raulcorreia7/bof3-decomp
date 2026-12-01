@@ -143,9 +143,7 @@ MATCH static void Boss_InitEnemyActionEnemy2(void) {
 }
 
 /* func_800C1E58 */
-MATCH static void Boss_EnemyScriptModeEnemy2(s32 mode) {
-    g_BossEnemyScriptEnemy2ModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
 /* func_800C1E90 */
 MATCH void Boss_DoNothing_800C1E90(void) {

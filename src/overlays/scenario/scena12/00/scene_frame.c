@@ -111,9 +111,7 @@ MATCH static void Scene_BoostCounterDraw(void) {
 #include "shared/Menu_DrawHeaderBar.h"
 
 /* func_801F7BA8 */
-MATCH static void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
-}
+#include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 MATCH void func_801F7BEC(void) {
     Actor* actor;

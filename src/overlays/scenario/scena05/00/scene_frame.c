@@ -34,9 +34,7 @@ MATCH static void Scene_ClearActor(void) {
 }
 
 /* func_801F74EC */
-MATCH static void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
-}
+#include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 MATCH static void func_801F7530(void) {
     Actor* actor;
@@ -157,9 +155,7 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
 }
 
 /* func_801F7A78 */
-MATCH static void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
-}
+#include "overlays/scenario/shared/Scene_RunFrame.h"
 
 /* func_801F7AB4 */
 MATCH void Scene_SelectFrameHandler1(void) {
