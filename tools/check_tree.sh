@@ -95,7 +95,8 @@ if [ -n "$base" ]; then
 	diff_file=$(mktemp)
 	git diff -U0 "$base...HEAD" -- src include >"$diff_file"
 	fresh=$(awk '
-		function lits(s, out,   n) { n = 0; while (match(s, /0x[0-9A-Fa-f]{7,8}/)) { out[++n] = substr(s, RSTART, RLENGTH); s = substr(s, RSTART + RLENGTH) } return n }
+		function isaddr(t,   h) { h = toupper(substr(t, 3)); while (length(h) < 8) h = "0" h; return h ~ /^(80[01]|1F80[0-2]|A0[01]|BFC)/ }
+		function lits(s, out,   n, t) { n = 0; while (match(s, /0x[0-9A-Fa-f]{7,8}/)) { t = substr(s, RSTART, RLENGTH); if (isaddr(t)) out[++n] = t; s = substr(s, RSTART + RLENGTH) } return n }
 		NR == FNR { if ($0 ~ /^\+\+\+ /) f = $0; else if ($0 ~ /^-[^-]/) { n = lits($0, a); for (i = 1; i <= n; i++) pool[a[i]]++ } next }
 		$0 ~ /^\+\+\+ / { f = $0; next }
 		$0 ~ /^\+[^+]/ { n = lits($0, a); keep = 0

@@ -86,6 +86,12 @@ CASES = [
         "raw address",
     ),
     (
+        "raw address",
+        {},
+        {"src/overlays/test/arc/00/a.c": "u32 x = 0x1F800010;\n"},
+        "raw address",
+    ),
+    (
         "register pin",
         {},
         {"src/overlays/test/arc/00/a.c": 'asm("$0");\n'},
@@ -201,7 +207,7 @@ def test_renamed_file_gaining_a_local_fails(tmp_path: Path) -> None:
     assert "decompiler local" in output and "var_s1" in output, output
 
 
-MOVED_LITERAL = '#include "battle_03.h"\nMATCH void func_801D9C80(void) {\n    g_Self->pos.z.fixed = 0x04000000;\n}\n'
+MOVED_LITERAL = '#include "battle_03.h"\nMATCH void func_801D9C80(void) {\n    g_Self->work = 0x80100000;\n}\n'
 
 
 def test_literal_moved_to_another_file_passes(tmp_path: Path) -> None:
@@ -220,7 +226,7 @@ def test_new_literal_in_another_file_fails(tmp_path: Path) -> None:
         {"src/overlays/test/arc/00/a.c": MOVED_LITERAL},
         {
             "src/overlays/test/arc/00/b.c": MOVED_LITERAL.replace(
-                "0x04000000", "0x05000000"
+                "0x80100000", "0x80100004"
             )
         },
         removed=("src/overlays/test/arc/00/a.c",),
@@ -283,4 +289,11 @@ def test_a_use_renamed_by_a_commit_line_passes(tmp_path: Path) -> None:
 def test_a_bare_block_three_deep_passes(tmp_path: Path) -> None:
     body = "MATCH void f(void) {\n    do { do { do { x = 1; } while (0); } while (0); } while (0);\n}\n"
     result = run_tree(tmp_path, {}, {"src/overlays/test/arc/00/a.c": body})
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_wide_literal_that_is_not_an_address_passes(tmp_path: Path) -> None:
+    result = run_tree(
+        tmp_path, {}, {"src/overlays/test/arc/00/a.c": "u32 x = 0x10101010;\n"}
+    )
     assert result.returncode == 0, result.stdout + result.stderr
