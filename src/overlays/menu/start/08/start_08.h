@@ -1006,6 +1006,8 @@ void func_801E7720(s16 tile_x, s8 tile_type);
     }
 
 /* The handler tables of the data file call these functions. */
+void Menu_SkillOrderPickMember(void);
+void Menu_RunStartSkillsListStep(void);
 s32  Item_AddAgility(s32 character_index, s32 record_index);
 s32  Item_AddDefense(s32 character_index, s32 record_index);
 s32  Item_AddIntelligence(s32 character_index, s32 record_index);
