@@ -375,7 +375,8 @@ def split_words(name: str) -> list[str]:
 
 def rejected_reason(name: str) -> str | None:
     """Why a new identifier breaks the vocabulary, or ``None`` when it follows it."""
-    if name.startswith("FAKE_"):  # the matching helpers of include/match/match.h name the bytes' trick
+    # The helpers of include/match/match.h are named by what they do to the bytes.
+    if name.startswith("FAKE_"):
         return None
     for pattern, replacement in PREFIXES:
         if pattern.search(name):
