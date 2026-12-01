@@ -79,7 +79,7 @@ Engine modules (`src/engine/<module>`):
 | message window and answers      | `UI_`                | `ui/message`, `ui/message_answers` |
 | panels and their tasks          | `UI_`                | `ui/panel`, `ui/menu`              |
 | list rows and scrollbars        | `UI_`                | `ui/list`                          |
-| memory card, save slots         | `SAVE_`              | `overlays/menu/shared`             |
+| memory card, save slots         | `SAVE_ Menu_ Char_ Item_` | `overlays/menu/shared`        |
 | unnamed files                   | none                 | `slus`, `game/00`                  |
 
 Game parts (`src/overlays`, `src/logo`):
