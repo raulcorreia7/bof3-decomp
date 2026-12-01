@@ -82,7 +82,7 @@ MATCH void Area_ClearActor(void) {
 MATCH static void Area_ChimeraDrawChip(SparkParticle* spark) {
     POLY_F3* poly;
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
-    FAKE_STACK_PADS(u8, 16);
+    FAKE_STACK_PAD(u8, 16);
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
     {
@@ -182,7 +182,7 @@ MATCH static void Area_ChimeraInitChips(u16 start, u16 end, Vec3S32* from, Vec3S
 MATCH static void Area_ChimeraDrawDot(Actor* actor) {
     TILE_1* tile;
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
-    FAKE_STACK_PADS(u8, 16);
+    FAKE_STACK_PAD(u8, 16);
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
     {
