@@ -137,7 +137,6 @@ MATCH static void func_801AC0A0(s8 tuning_delta) {
     work->vel.z        = (buf[2] - COORD_INT(work->pos.z)) / step;
 }
 
-/* func_801AC1DC */
 MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
     SVECTOR rot;
     VECTOR  trans;

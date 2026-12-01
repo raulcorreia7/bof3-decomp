@@ -46,7 +46,6 @@ void PlChar_RunRyuAdultRouteMode(void);
 void PlChar_RunWalkInteractMode(void);
 void PlChar_WalkStep(void);
 
-/* func_801B2D54 */
 void Actor_EndRoute(void);
 
 void PlChar_RunStepScriptMomo(void);

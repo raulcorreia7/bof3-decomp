@@ -110,7 +110,6 @@ MATCH s32 SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset) {
 }
 
 /* Tests software-card events in order and returns the first active event. */
-/* func_801EEEC8 */
 MATCH s32 Menu_SaveWaitSoftwareEvent(void) {
     for (;;) {
         if (TestEvent(g_SysCardSoftwareIoEvent) != 0) {
@@ -196,7 +195,6 @@ MATCH static void SAVE_PollCardLoad(void) { /* func_801EF0B4 */
 }
 
 /* Retries card clear for up to 60 frames and stores its event handle. */
-/* func_801EF148 */
 MATCH static void Menu_SaveRetryClearCard(void) {
     s32 count;
     s32 status;

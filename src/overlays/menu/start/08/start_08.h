@@ -523,7 +523,6 @@ void        Menu_ConfigChooseHeader(void);
 void        Menu_ConfigChooseOption(void);
 void        Menu_ConfigChooseButtons(void);
 void        Menu_ConfigClose(void);
-/* func_801E2668 */
 extern void Menu_DrawConfigCommandRow(s32 icon_type, s32 icon_x, s32 icon_y);
 /* Menu_DrawConfigWindow */
 extern void Menu_DrawConfigWindow(s32 x, s32 y);

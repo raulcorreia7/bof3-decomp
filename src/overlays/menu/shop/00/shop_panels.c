@@ -572,7 +572,6 @@ MATCH void UI_PanelSlideLeft_801E4580(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 210);
 }
 
-/* func_801E45C0 */
 MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
     u8  entries[17];
     u8  row_offset;

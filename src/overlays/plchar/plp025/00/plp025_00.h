@@ -13,7 +13,6 @@
 
 void PlChar_AdvanceScript(void);
 void PlChar_RunFacingInteract(void);
-/* func_801CE770 */
 void PlChar_StartFacingInteract(void);
 void PlChar_RunGarrFieldTask(void);
 void PlChar_TickPauseTimer(void);
@@ -27,15 +26,12 @@ void PlChar_RunRyuRouteMode(void);
 void PlChar_RunWalkInteractMode(void);
 void PlChar_StartFreeFacing(void);
 
-/* func_801B2D54 */
 void Actor_EndRoute(void);
 
 void PlChar_RunStepScript(void);
 void PlChar_StartTurn(void);
 void PlChar_StartTurnMomo(void);
-/* func_801CE448 */
 void PlChar_StartTurnRyu(void);
-/* func_801CE628 */
 void PlChar_RunStepScriptRyu(void);
 
 #endif

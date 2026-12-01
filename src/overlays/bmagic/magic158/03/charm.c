@@ -88,7 +88,6 @@ MATCH static void func_801EF1C8(void) {
 
 #include "overlays/bmagic/shared/BMagic_SetupEffectMatrix.h"
 
-/* func_801EF2F0 */
 MATCH void BMagic_MonopolizeStarSetMatrix(void) {
     BMAGIC_SETUP_EFFECT_MATRIX();
 }

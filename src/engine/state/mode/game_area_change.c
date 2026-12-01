@@ -117,7 +117,6 @@ end:
     g_AreaWalkFlags &= 0xEE7Fu;
 }
 
-/* func_8019FF88 */
 MATCH static void Game_SetAreaEntry(s32 entry_mode, s32 entry_index, s32 entry_flags) {
     s32 i;
 

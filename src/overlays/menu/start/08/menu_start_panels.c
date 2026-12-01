@@ -446,7 +446,6 @@ MATCH void Menu_SortPanel(void) {
     Menu_DrawSortPanel(g_UIPanelCurrent);
 }
 
-/* func_801EA1F0 */
 MATCH static void Menu_DrawSortPanel(MenuPanelTask* task) {
     u8  group_index;
     s16 row;
@@ -572,7 +571,6 @@ MATCH void UI_PanelSlideLeft_801EA9D4(void) {
 }
 
 /* Draws the party summary rows of the character panel. */
-/* func_801EAA14 */
 MATCH static void Menu_DrawPartyListPanel(MenuPanelTask* task) {
     Character* character;
     u8*        item;

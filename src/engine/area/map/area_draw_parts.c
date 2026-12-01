@@ -77,7 +77,6 @@ MATCH void Area_DrawParts(ScenePart* part_list, s32 x, s32 y) {
 }
 
 /* No-op (empty body in retail). */
-/* func_8015763C */
 MATCH void Area_CellDrawNone(void) {
 }
 

@@ -24,7 +24,6 @@ void func_801CF868(void);
 void PlChar_RunGarrFieldTask(void);
 void PlChar_TickPauseTimer(void);
 
-/* func_801B2D54 */
 void Actor_EndRoute(void);
 
 void PlChar_RunStepScript(void);
