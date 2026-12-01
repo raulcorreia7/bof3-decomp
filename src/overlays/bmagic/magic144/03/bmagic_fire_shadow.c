@@ -134,3 +134,11 @@ MATCH static void BMagic_WallOfFireDrawGlow(void) {
 }
 
 /* func_801F046C */
+
+Callback g_BMagicWallOfFireTargetStepHandlers[4] = {BMagic_WallOfFireTargetSpawn, BMagic_WallOfFireTargetHit, Effect_StepOnOwnTickFlag, BMagic_WallOfFireTargetEnd};
+
+Callback g_BMagicWallOfFireSlotModeHandlers[2] = {BMagic_WallOfFireFlameUpdate, BMagic_WallOfFireGlowUpdate};
+
+Callback g_BMagicWallOfFireFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_WallOfFireFlameGrow, Effect_CountUpAndMarkBattler, Effect_CountDownByTwoEndAtOne};
+
+Callback g_BMagicWallOfFireGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_WallOfFireGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};
