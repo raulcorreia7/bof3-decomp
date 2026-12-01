@@ -10,10 +10,10 @@ static void Battle_DrawGeneList(void);
 static void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_b, u8 title_index);
 static void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type);
 static void Battle_DrawCommandList(void);
-void Menu_DrawInventoryWindow(MenuPanelTask* task);
+void        Menu_DrawInventoryWindow(MenuPanelTask* task);
 static void func_800B2C90(MenuPanelTask* task);
 static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 hide_changes, MenuPanelTask* task);
-void Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
+void        Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
 static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected);
 
 MATCH u8 func_800B0058(void) {

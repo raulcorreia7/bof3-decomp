@@ -9,6 +9,6 @@
 /* D_80142F94 */
 extern u32* g_AreaCellPacketTails[][2];
 
-extern u8   D_801F3330[];
+extern u8 D_801F3330[];
 
 #endif

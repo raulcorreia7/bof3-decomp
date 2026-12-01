@@ -1,7 +1,6 @@
 /* The character, stat, equipment and portrait windows the menu overlays share. */
 #include "start_08.h"
 
-
 MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused) {
     Character* records;
     Character* stats;

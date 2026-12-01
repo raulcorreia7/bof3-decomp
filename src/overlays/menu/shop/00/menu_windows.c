@@ -90,9 +90,7 @@ MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shad
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.h"
 
 /* func_801D8C58 */
-MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
-    MENU_DRAW_EXPERIENCE_WINDOW(D_801E5844, D_801E5848, g_MenuExperienceSprites)
-}
+MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(D_801E5844, D_801E5848, g_MenuExperienceSprites)}
 
 #include "overlays/menu/shared/Menu_DrawCursorFrame.h"
 
