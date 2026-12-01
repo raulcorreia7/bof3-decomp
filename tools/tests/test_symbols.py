@@ -54,6 +54,16 @@ def test_resolve_fails_for_an_unknown_name_and_for_two_addresses(
         symbols.resolve(tmp_path, "exe/a", listed, scan("g_Nope"), frozenset(), {})
 
 
+def test_a_draft_takes_the_image_own_row_when_a_resident_image_shares_the_name(
+    tmp_path: Path,
+) -> None:
+    listed = maps(tmp_path, **{"exe+a": "g_Two 0x10\n", "exe+b": "g_Two 0x20\n"})
+    found = symbols.resolve(
+        tmp_path, "exe/a", listed, scan("g_Two"), frozenset(), {}, partial=True
+    )
+    assert found == {"g_Two": 0x10}
+
+
 def test_own_rows_are_proven_against_the_linked_address(tmp_path: Path) -> None:
     (tmp_path / "build/symbols").mkdir(parents=True)
     (tmp_path / "build/symbols/exe+a.link").write_text(

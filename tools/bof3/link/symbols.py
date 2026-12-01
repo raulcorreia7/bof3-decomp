@@ -292,6 +292,9 @@ def resolve(
                 result[name] = spelled
         elif len(rows) == 1:
             result[name] = next(iter(rows))
+        elif partial and sum(owner == target for owner in rows.values()) == 1:
+            # a draft links alone: the image's own definition of the name stands, as in the full link
+            result[name] = next(a for a, owner in rows.items() if owner == target)
         elif rows:
             problems.append(
                 f"{name} (needed by {Path(owner).name}) has {len(rows)} addresses visible to "
