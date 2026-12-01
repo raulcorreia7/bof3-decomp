@@ -1242,7 +1242,7 @@ static inline void Battle_SelectionDelta(s32 mode) {
     /* FAKE: retail keeps the cell address in $s0 across both selection calls;
      * without the pin GCC rematerialises it after each call and the function
      * measured 0xC short. */
-    FAKE_REG(BattleTargetSelection*, ctx, "s0");
+    FAKE_PIN_REG(BattleTargetSelection*, ctx, "s0");
     BattleTurn* result;
     u16         value;
 

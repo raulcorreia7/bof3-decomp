@@ -84,7 +84,7 @@ MATCH void Battle_SelectAbility(void) {
 MATCH void Battle_TurnAbilityLoad(void) {
     u16* setup_flags;
     /* FAKE: allocator tie, record pointer in a1. */
-    FAKE_REG(PartyMember*, work, "a1");
+    FAKE_PIN_REG(PartyMember*, work, "a1");
     u32 enemy_offset;
     u8  type_index;
     u16 mode;

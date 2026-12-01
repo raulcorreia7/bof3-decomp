@@ -259,7 +259,7 @@ MATCH void BMagic_SimoonGlowRise(void) {
     Battle_ProjectRange();
     work            = SELF(PartyMember);
     counter         = work->arg.count + 1;
-    drop            = (FAKE_VOLATILE(u8, work->arg.count) - 8) / 2;
+    drop            = (FAKE_RELOAD(u8, work->arg.count) - 8) / 2;
     work->arg.count = counter;
     work->screen_y.value -= drop;
     if ((counter & BYTE_MASK) == 0x1C) {

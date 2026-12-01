@@ -59,7 +59,7 @@ MATCH static void func_801F3728(void) {
     u8   flag;
     /* FAKE: pin the reloaded cell pointer to v1 (retail's second
      * g_Self load lands in $v1; allocator picks $v0 without it). */
-    FAKE_REG(Actor*, work, "$3");
+    FAKE_PIN_REG(Actor*, work, "$3");
 
     Actor_SetSemiTransparent();
     flag                          = 1;
@@ -94,7 +94,7 @@ MATCH static void Area_RunSubStep_801F3800(void) {
 
 MATCH static void func_801F3844(void) {
     /* FAKE: v1 pin keeps slot pointer live; unpinned spills to a1. */
-    FAKE_REG(Actor*, work, "v1");
+    FAKE_PIN_REG(Actor*, work, "v1");
     Actor* slot;
     s32    value;
     Actor* base;

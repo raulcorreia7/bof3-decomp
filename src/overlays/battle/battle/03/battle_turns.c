@@ -149,7 +149,7 @@ MATCH void Battle_TurnNextPick(void) {
             action                = (BattleAction*)&g_Game.members[id].u.turn.command.target;
             g_Battle.active_actor = &g_Game.members[id];
             /* FAKE: prevents sched1 from hoisting the aliased g_BattleActiveActor load above the g_Battle.active_actor store. */
-            FAKE_BARRIER();
+            FAKE_KEEP_ORDER();
             actor                = g_BattleActiveActor;
             g_Battle.action      = (BattleAction*)&g_Game.members[id].u.turn.command.target;
             index                = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
@@ -176,7 +176,7 @@ MATCH void Battle_TurnNextPick(void) {
         if (target < 3) {
             TARGET_ACTOR = &g_Game.members[target];
             /* FAKE: prevents sched1 from hoisting the aliased g_BattleSelectedActor load above the TARGET_ACTOR store. */
-            FAKE_BARRIER();
+            FAKE_KEEP_ORDER();
             actor         = g_BattleSelectedActor;
             TARGET_ACTION = &g_Game.members[target].u.turn.command.target;
             index         = actor->facing * 2 + g_Game.members[target].chr.character_id * 8;

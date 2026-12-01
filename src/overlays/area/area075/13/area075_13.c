@@ -511,7 +511,7 @@ MATCH static void Area_DealPhase(void) {
         D_801F58C8 = 0;
         D_801F58C9 = D_801F5870[RANDOM_MASK(0xF)];
         /* FAKE: cse folds the constant base into absolute symbol loads. */
-        FAKE_OPAQUE(state);
+        FAKE_HIDE_VALUE(state);
         state[0x10] += 1;
         if (state[0x10] >= D_801F5858[state[0xF]].count) {
             state[0xF]  = D_801F5880[RANDOM_MASK(0xF)];
@@ -585,7 +585,7 @@ MATCH static void Area_ContestPhaseReached(void) {
         actor_id                   = &D_801F58D1;
         g_Actors[*actor_id].unk_77 = 4;
         g_Actors[*actor_id].unk_7E = 0;
-        FAKE_BARRIER(); /* FAKE: keeps the second actor's id load below the first actor's halfword store. */
+        FAKE_KEEP_ORDER(); /* FAKE: keeps the second actor's id load below the first actor's halfword store. */
         g_Actors[D_801F58D0].unk_77 = 5;
         g_Actors[D_801F58D0].unk_7E = 0;
         g_SceneEventState.mode      = 0;

@@ -88,7 +88,7 @@ MATCH static void BMagic_KyrieOrbRun(void) {
 MATCH static void BMagic_KyrieOrbPlace(void) {
     PartyMember* src;
     PartyMember* member;
-    FAKE_STACK_PADS(u8, 8);
+    FAKE_STACK_PAD(u8, 8);
 
     src                          = BATTLE_ACTIVE_WORK;
     member                       = SELF(PartyMember);

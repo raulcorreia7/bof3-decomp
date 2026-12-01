@@ -55,7 +55,7 @@ MATCH void Battle_WaitAilment(void) {
 MATCH void Battle_StartAilmentActor(void) {
     PartyMember* member;
     /* FAKE: Pin the fresh work pointer to a0. */
-    FAKE_REG(PartyMember*, next, "a0");
+    FAKE_PIN_REG(PartyMember*, next, "a0");
     s32 index;
     u8  slot;
 
@@ -97,7 +97,7 @@ MATCH void Battle_RestartAilmentActor(void) {
 MATCH void Battle_RunAilmentActor(void) {
     u8 slot;
     /* FAKE: enemy slot pinned to v0 so the product takes v1; pure-C best 95.10%, a 20-minute search found nothing. */
-    FAKE_REG(s32, enemy_slot, "v0");
+    FAKE_PIN_REG(s32, enemy_slot, "v0");
     u16 flags;
     u8  id;
 

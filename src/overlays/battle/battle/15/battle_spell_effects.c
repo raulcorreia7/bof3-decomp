@@ -38,9 +38,9 @@ MATCH void Battle_CastAirRaid(void) {
     u32           battler;
     u16           base;
     /* FAKE: retail keeps the loaded scaled halfword in v0. */
-    FAKE_REG(s32, scaled, "v0");
+    FAKE_PIN_REG(s32, scaled, "v0");
     /* FAKE: retail keeps the shift result in v1. */
-    FAKE_REG(s32, shifted, "v1");
+    FAKE_PIN_REG(s32, shifted, "v1");
     u8  battler_check;
     u8  selection;
     u32 enemy;
@@ -55,9 +55,9 @@ MATCH void Battle_CastAirRaid(void) {
         g_BattleCalcStats[1].power = base;
     } else {
         /* FAKE: retail computes the enemy row index in v0, the row offset in v1. */
-        FAKE_REG(u32, enemy, "v0") = battler - 3;
-        base                       = g_BattleEnemyBattlers[enemy].stats.power;
-        g_BattleCalcStats[1].power = base;
+        FAKE_PIN_REG(u32, enemy, "v0") = battler - 3;
+        base                           = g_BattleEnemyBattlers[enemy].stats.power;
+        g_BattleCalcStats[1].power     = base;
     }
     battlerp                          = &g_Battle.active_battler;
     battler_check                     = *battlerp;
@@ -172,7 +172,7 @@ MATCH void func_8009EF08(void) {
 MATCH void func_8009EF28(void) {
     u16 flag_value;
     /* FAKE: pin the halfword address to v0. */
-    FAKE_REG(volatile u16*, half, "v0");
+    FAKE_PIN_REG(volatile u16*, half, "v0");
     BattleTurn* record;
     u16         updated;
     u8          battler_index;
@@ -219,7 +219,7 @@ MATCH void Battle_DealActionElementDamage(void) {
 /* func_8009F010 */
 MATCH void Battle_CastMindSword(void) {
     /* FAKE: retail keeps the enemy row index in v0. */
-    FAKE_REG(s32, enemy_index, "v0");
+    FAKE_PIN_REG(s32, enemy_index, "v0");
     u8  index;
     u16 value;
     u8  battler_index;
@@ -237,7 +237,7 @@ MATCH void Battle_CastMindSword(void) {
     battler_index  = g_BattleActiveBattler;
     selection_type = g_Battle.target;
     /* FAKE: keeps the 0xFFFF load in the jal delay slot. */
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
     selection                         = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON);
     g_Battle.target_record->hp_change = selection;
 }
@@ -250,7 +250,7 @@ MATCH void Battle_CastFlyingKick(void) {
     s32           slot;
     s32           enemy_slot;
     /* FAKE: pin the delta counter to retail a1. */
-    FAKE_REG(u16, delta_raw, "a1");
+    FAKE_PIN_REG(u16, delta_raw, "a1");
     u8            battler_index;
     u8            selection_type;
     s16           result;
@@ -310,7 +310,7 @@ MATCH void Battle_CastAura(void) {
     battler_index  = g_BattleActiveBattler;
     selection_type = g_Battle.target;
     /* FAKE: keeps the type-0x20 materialization in the jal delay slot. */
-    FAKE_BARRIER();
+    FAKE_KEEP_ORDER();
     res                               = Battle_CalcDamage(battler_index, selection_type, ELEM_HOLY);
     g_Battle.target_record->hp_change = res;
 }
@@ -564,7 +564,7 @@ MATCH void func_8009FA20(void) {
     u8  battler;
     u16 value;
     /* FAKE: retail keeps the enemy index in v0 and the scaled row offset in v1. */
-    FAKE_REG(u32, enemy_index, "v0");
+    FAKE_PIN_REG(u32, enemy_index, "v0");
     u8  battler_index;
     u8  selection_type;
     s16 res;

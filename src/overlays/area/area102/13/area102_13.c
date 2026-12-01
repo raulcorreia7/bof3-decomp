@@ -61,7 +61,7 @@ MATCH void Area_PillarSink(void) {
 MATCH static void Area_PillarDraw(s32 steps) {
     POLY_FT4* prim;
     /* FAKE: retail keeps the scratchpad vector base in s7; a plain pointer or direct members move every saved register. */
-    FAKE_REG(SVECTOR*, corners, "s7");
+    FAKE_PIN_REG(SVECTOR*, corners, "s7");
     s16* out;
     long p;
     long flag;
@@ -234,7 +234,7 @@ MATCH void Area_LeaningPillarSink(void) {
 MATCH static void Area_LeaningPillarDraw(s32 steps) {
     POLY_FT4* prim;
     /* FAKE: retail keeps the scratchpad vector base in s7; a plain pointer or direct members move every saved register. */
-    FAKE_REG(SVECTOR*, corners, "s7");
+    FAKE_PIN_REG(SVECTOR*, corners, "s7");
     s16* out;
     long depth;
     long flag;

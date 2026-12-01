@@ -27,7 +27,7 @@
 MATCH void SND_SEQueueProximity(s32 se_id) {
     Actor* work;
     /* FAKE: the axis value stays in a0 across both range tests. */
-    FAKE_REG(s32, x, "a0");
+    FAKE_PIN_REG(s32, x, "a0");
     s32 y;
     s32 target;
     s32 edge;

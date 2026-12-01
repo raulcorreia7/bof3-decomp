@@ -258,7 +258,7 @@ MATCH static void Area_LiftRideInit(void) {
         D_80147A8E += 22;
         y = g_AreaFocus.y.fixed;
         /* FAKE: keeps the focus x load after the integer-half store; pure C differs in 11 rows. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         x                        = g_PartyActors[0].pos.x.fixed;
         g_PartyActors[0].unk_77  = 1;
         g_PartyActors[0].unk_7E  = 0;

@@ -229,7 +229,7 @@ MATCH static void Area_LineEffectDrawRibbon(s16 x1, s16 y1, s16 radius1, u16 ang
 
 MATCH static void func_801F3A7C(void) {
     /* FAKE: retail reserves 0x10 unused frame bytes. */
-    FAKE_STACK_PADS(u8, 0x10);
+    FAKE_STACK_PAD(u8, 0x10);
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */

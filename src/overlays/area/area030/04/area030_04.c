@@ -2813,7 +2813,7 @@ MATCH void func_801D6CB0(void) {
     direction = 1;
     if (D_801E207C[SELF(FishingState)->step_index - 1].delta_y < 0) {
         /* FAKE: keeps GCC from turning the flag into sge (nor/srl); 7 pure-C spellings stayed at 96.24%. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         direction = 0;
     }
     Fishing_ClampHUDMarkers(direction);
@@ -2883,7 +2883,7 @@ MATCH void func_801D6F34(void) {
     direction = 1;
     if (D_801E20CC[SELF(FishingState)->step_index - 1].delta_y < 0) {
         /* FAKE: keeps GCC from turning the flag into sge (nor/srl); 7 pure-C spellings stayed at 96.24%. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         direction = 0;
     }
     Fishing_ClampHUDMarkers(direction);
@@ -2919,7 +2919,7 @@ MATCH static void Fishing_DrawRecordWindow(s16 panel_x, s16 panel_y) {
     s32 member;
     u8* text;
     /* FAKE: unused frame, 8 bytes. */
-    FAKE_STACK_PADS(u8, 8);
+    FAKE_STACK_PAD(u8, 8);
 
     UI_WindowDraw(panel_x & HALF_MASK, panel_y & HALF_MASK, 242, 159, UI_WINDOW_OPEN_ALL, (s32)g_WindowStyle);
     if (SELF(FishingState)->counter_08 != 0) {
@@ -6533,7 +6533,7 @@ MATCH void Fishing_StepCellSnap(void) {
     u8            timer;
     u8            state;
     /* FAKE: retail reuses v0 as the halfword accumulator. */
-    FAKE_REG(u16, value, "v0");
+    FAKE_PIN_REG(u16, value, "v0");
     FishingState* ended;
 
     work                = SELF(FishingState);
@@ -6794,7 +6794,7 @@ MATCH static bool Fishing_LureInRange(void) {
             entry_byte = g_SpawnedActors[0].unk_07;
             /* FAKE: keeps the unk_07 byte load ahead of the scratchpad
              * pointer load (retail +0x8C before +0x90). */
-            FAKE_BARRIER();
+            FAKE_KEEP_ORDER();
             work  = SELF(FishingState);
             range = (entry_byte - target->unk_0F + 3) & BYTE_MASK;
             /* FAKE: Actor_IsInRange reads the slot through the field actor layout. */
@@ -6817,10 +6817,10 @@ MATCH static s32 Fishing_CheckAnchorSettle(void) {
     s32           d;
     s32           dz;
     /* FAKE: retail keeps the y anchor in $a0. */
-    FAKE_REG(s32, anchor, "a0");
+    FAKE_PIN_REG(s32, anchor, "a0");
     s32 limit;
     /* FAKE: retail holds the failure status in $v0 across the guard chain. */
-    FAKE_REG(s32, result, "v0");
+    FAKE_PIN_REG(s32, result, "v0");
 
     result = 0;
     if (4 != g_SpawnedActors[0].header.mode) {

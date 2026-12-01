@@ -20,7 +20,7 @@ MATCH void func_80161454(u32 index) {
     s32 temp3;
     u8  temp4;
     /* FAKE: The counter pin keeps retail's s1 assignment. */
-    FAKE_REG(u8, val4, "s1");
+    FAKE_PIN_REG(u8, val4, "s1");
     s32    val5;
     s32    val6;
     u32    temp5;

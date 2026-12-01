@@ -158,7 +158,7 @@ MATCH void func_801EF180(s32 shade) {
     SPRT* sprt;
     s16   y;
     /* FAKE: keeps the last two sprites' x coordinate in retail register s1. */
-    FAKE_REG(s16, x, "s1");
+    FAKE_PIN_REG(s16, x, "s1");
 
     y = 60;
     x = 272;

@@ -70,9 +70,9 @@ NON_MATCHING void Battle_StartDamageNumber(void) {
         offset                 = g_BattleEnemyBattlers[type].panel_offset_y;
     }
     /* FAKE: holds the running-slot reload below this store, as retail orders them. */
-    FAKE_VOLATILE(s16, COORD_INT(slot->pos.y)) = source->screen_y.value + (s8)offset;
+    FAKE_RELOAD(s16, COORD_INT(slot->pos.y)) = source->screen_y.value + (s8)offset;
     /* The running slot can change hands, so re-read it before each phase. */
-    check                                      = D_801EC2E0;
+    check                                    = D_801EC2E0;
     if (check->param.work == 1) {
         COORD_INT(check->pos.y) -= 9;
     }

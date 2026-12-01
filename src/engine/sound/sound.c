@@ -23,19 +23,19 @@ MATCH void SND_Init(void) {
     g_SelectionEffectVoices[5] = -1;
     g_SelectionEffectVoices[6] = -1;
     SND_SeqInstallFuncs();
-    D_8018B410                                       = 0xFFFF;
-    D_8018B414                                       = 3;
-    D_80148A04                                       = 0x7FF;
-    D_80148A06                                       = 0x7FF;
-    D_8018B418                                       = 0x7FF;
-    D_8018B41A                                       = 0x7FF;
+    D_8018B410                                     = 0xFFFF;
+    D_8018B414                                     = 3;
+    D_80148A04                                     = 0x7FF;
+    D_80148A06                                     = 0x7FF;
+    D_8018B418                                     = 0x7FF;
+    D_8018B41A                                     = 0x7FF;
     /* FAKE: the volatile store keeps D_8018B414 ahead of the voice word. */
-    FAKE_VOLATILE(u32, g_SndReservedVoiceAttr.voice) = (SPU_16CH | SPU_17CH | SPU_18CH | SPU_19CH | SPU_20CH | SPU_21CH | SPU_22CH | SPU_23CH);
-    g_SndReservedVoiceAttr.mask                      = SPU_VOICE_VOLL | SPU_VOICE_VOLR;
-    D_80148A0C                                       = 0x3FFF;
-    D_80148A0E                                       = 0x3FFF;
-    g_SndReservedVoiceAttr.volume.left               = 0x3FFF;
-    g_SndReservedVoiceAttr.volume.right              = 0x3FFF;
+    FAKE_RELOAD(u32, g_SndReservedVoiceAttr.voice) = (SPU_16CH | SPU_17CH | SPU_18CH | SPU_19CH | SPU_20CH | SPU_21CH | SPU_22CH | SPU_23CH);
+    g_SndReservedVoiceAttr.mask                    = SPU_VOICE_VOLL | SPU_VOICE_VOLR;
+    D_80148A0C                                     = 0x3FFF;
+    D_80148A0E                                     = 0x3FFF;
+    g_SndReservedVoiceAttr.volume.left             = 0x3FFF;
+    g_SndReservedVoiceAttr.volume.right            = 0x3FFF;
     SpuSetVoiceAttr(&g_SndReservedVoiceAttr);
 }
 
@@ -587,18 +587,18 @@ MATCH void SND_SEReadBank6(void) {
 MATCH void SND_SetBankLayout(u32 layout) {
     s32 off;
     /* FAKE: pin keeps the accumulator in v1. */
-    FAKE_REG(s32, v, "v1");
+    FAKE_PIN_REG(s32, v, "v1");
     /* FAKE: pin keeps the width in a0. */
-    FAKE_REG(s32, w, "a0");
+    FAKE_PIN_REG(s32, w, "a0");
     u8* layer2;
     /* FAKE: pin keeps the stride in v0. */
-    FAKE_REG(s32, size, "v0");
+    FAKE_PIN_REG(s32, size, "v0");
     /* FAKE: pin keeps the end offset in t0. */
-    FAKE_REG(s32, end, "t0");
+    FAKE_PIN_REG(s32, end, "t0");
     /* FAKE: pin keeps the next index in a2. */
-    FAKE_REG(s32, next, "a2");
+    FAKE_PIN_REG(s32, next, "a2");
     /* FAKE: pin keeps the last index in a3. */
-    FAKE_REG(s32, last, "a3");
+    FAKE_PIN_REG(s32, last, "a3");
 
     s32 heap_base             = 0x8011A000;
     off                       = (layout & BYTE_MASK) * (SND_BANK_COUNT * sizeof(u32));
