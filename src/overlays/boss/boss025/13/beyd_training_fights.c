@@ -608,3 +608,34 @@ MATCH void Boss_BeydDrawTurnCounter(void) {
         Effect_Reset();
     }
 }
+
+u8 g_BossBeydEnemyScript[12] = {0x8B, 0x0B, 0x8C, 0x0C, 0x8D, 0x0D, 0x8C, 0x0C, 0x8E, 0x0E, 0x00, 0x00};
+
+u8 D_800C3180[12] = {0x04, 0x84, 0x0A, 0x8A, 0x0B, 0x8B, 0x0A, 0x8A, 0x09, 0x89, 0x00, 0x00};
+
+u16 g_BossBeydEnemyActions[4] = {0x0600, 0x0600, 0x0601, 0x0601};
+
+u16 D_800C3194[4] = {0x0602, 0x0602, 0x0603, 0x0603};
+
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle, Battle_EnemyModeStartAction, Battle_EnemyRunStrike, Boss_RunStep, Battle_EnemyRunCast, Battle_EnemyRunAction, Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+
+Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyRunDamage, Battle_EnemyEnterStep1, Battle_EnemyRunRecoil, Boss_StartDeath, Battle_EnemyRunHpChange};
+
+Callback g_BossBeydEnemyScriptModeHandlers[3] = {Boss_BeydForceAttack, Boss_DoNothing, Boss_BeydShowActorEntry};
+
+Callback g_BossModeEnemy2Handlers[12] = {Boss_InitEnemyScriptEnemy2, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle, Battle_EnemyModeStartAction, Battle_EnemyRunStrike, Boss_RunStepEnemy2, Battle_EnemyRunCast, Battle_EnemyRunAction, Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+
+Callback g_BossEnemy2StepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyRunDamage, Battle_EnemyEnterStep1, Battle_EnemyRunRecoil, Boss_StartDeathEnemy2, Battle_EnemyRunHpChange};
+
+Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {Boss_BeydSelectTarget, Boss_DoNothing_800C1D78, Boss_DoNothing_800C1D80};
+
+Callback g_BossEnemy3ModeHandlers[12] = {Boss_InitEnemyScriptEnemy3, Battle_EnemyDoNothing, Boss_BeydPickEnemyScript, Battle_EnemyRunIdle, Battle_EnemyModeStartAction, Boss_RunStepEnemy3, Boss_RunStep4, Battle_EnemyRunCast, Battle_EnemyRunAction, Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+
+Callback g_BossEnemy3StepHandlers[2] = {Boss_BeydWaitThenPlaySound, Boss_BeydApplyHit};
+
+Callback g_BossBeydStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyRunDamage, Battle_EnemyEnterStep1, Battle_EnemyRunRecoil, Boss_StartDeathEnemy3, Battle_EnemyRunHpChange};
+
+Callback g_BossEnemyScriptEnemy3ModeHandlers[3] = {Boss_BeydSelectTargetOrSkip, func_800C2160, Boss_DoNothing_800C217C};
+Callback g_BossEnemy4ModeHandlers[2]            = {Boss_BeydWaitPanel, Boss_BeydDrawTurnCounter};
+
+u8 D_800C32A8[12] = {0x74, 0x75, 0x72, 0x6E, 0x73, 0xFF, 0x6C, 0x65, 0x66, 0x74, 0x00, 0x00};
