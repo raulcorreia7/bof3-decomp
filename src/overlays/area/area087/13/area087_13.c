@@ -199,3 +199,6 @@ MATCH void Area_RaiseHUDBanner(void) {
 #include "overlays/area/shared/Area_DrawHUD.h"
 
 #include "overlays/area/shared/Area_DrawGradientDiamond.h"
+
+/* D_801F2C00 */
+EMIModuleId g_AreaModuleId = AREA_MODULE_ID(87);
