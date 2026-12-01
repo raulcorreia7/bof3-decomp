@@ -30,7 +30,7 @@ Battle_AddMessageAndStep = { addr = 0x80096F78, type = "func", source = "BATTLE_
 Battle_SetCommandType = { addr = 0x80096FBC, type = "func", source = "the body stores into g_BattleActorTurn->command.type" }
 Battle_ChooseAbility = { addr = 0x8009704C, type = "func", source = "Ability list step: moves the group and page cursor; confirm stores the ability id as the command id." }
 Battle_IsAbilityLocked = { addr = 0x80097574, type = "func", source = "returns true when the selected ability cannot be used in battle" }
-Battle_ResetAbilitySelection = { addr = 0x800975D4, type = "func", source = "Ability step that calls BattleResetSelectionState." }
+Battle_ResetAbilitySelection = { addr = 0x800975D4, type = "func", source = "Ability step that calls Battle_ResetSelectionState." }
 Battle_RouteAbilityTarget = { addr = 0x8009761C, type = "func", source = "Reads the ability flags of the menu entry and picks the next ui_step or the action target." }
 Battle_RunAbilityCommandSubstate = { addr = 0x8009773C, type = "func", source = "dispatches D_800B43D4 at the substate byte + 8; slot 4 of the command table" }
 Battle_SetCommandId = { addr = 0x80097778, type = "func", source = "the body stores into g_BattleActorTurn->command.id" }
@@ -54,7 +54,7 @@ Battle_RunItemCommandMode = { addr = 0x80098388, type = "func", source = "dispat
 Battle_AddMessageAndStep_800983C4 = { addr = 0x800983C4, type = "func", source = "BATTLE_ADD_MESSAGE_AND_STEP; slot 10 of the item command table" }
 Battle_StartItemCommand = { addr = 0x80098408, type = "func", source = "Sets the command type to Item, initializes the item panel and moves the party-state step on." }
 Battle_SelectItem = { addr = 0x80098450, type = "func", source = "Item picker: directions move the panel mode and the group and page cursor; confirm tests the item." }
-Battle_ResetItemSelection = { addr = 0x800989B4, type = "func", source = "Item step that calls BattleResetSelectionState." }
+Battle_ResetItemSelection = { addr = 0x800989B4, type = "func", source = "Item step that calls Battle_ResetSelectionState." }
 Battle_RouteItemTarget = { addr = 0x800989FC, type = "func", source = "Reads the item flags of the menu entry and picks the next ui_step or the action target." }
 Battle_RunItemTargetMode = { addr = 0x80098B08, type = "func", source = "dispatches the item target mode table D_800B4458 by ui_mode" }
 Battle_StartItemTarget = { addr = 0x80098B44, type = "func", source = "Sets the action target and ui_mode from the item flags, clears the repeat buttons and sets the selection latch." }

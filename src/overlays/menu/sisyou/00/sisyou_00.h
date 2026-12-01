@@ -207,7 +207,7 @@ void Menu_ApplyMasterMode(void);
 void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, u8 mask);
 
 /* The caller passes the state pointer so its saved register matches the original. */
-static inline void MasterMenuRequestMasterMessage(u8* state, s32 offset) {
+static inline void Master_RequestMasterMessage(u8* state, s32 offset) {
     if (*state == GAME_REQUEST_MESSAGE) {
         return;
     }
@@ -217,7 +217,7 @@ static inline void MasterMenuRequestMasterMessage(u8* state, s32 offset) {
 }
 
 /* Request the active master's panel message once, then latch the UI state. */
-static inline void MasterMenuRunActivePanelMessage(u8* state) {
+static inline void Master_RunActivePanelMessage(u8* state) {
     if (*state == GAME_REQUEST_MESSAGE) {
         return;
     }

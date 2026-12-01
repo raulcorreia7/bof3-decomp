@@ -891,7 +891,7 @@ typedef enum BattleMode {
 } BattleMode;
 
 /* The battle's phase tuple at 0x801462E0: the mode selects the g_BattleModeHandlers handler, the step runs inside it and
- * the sub-step inside the step. BattleSetEnding writes the three bytes together; the intro and panel code reset
+ * the sub-step inside the step. Battle_SetEnding writes the three bytes together; the intro and panel code reset
  * step and sub-step together and advance the mode through one base. */
 typedef struct BattlePhase {
     u8 mode;     /* 0x00 BattleMode */

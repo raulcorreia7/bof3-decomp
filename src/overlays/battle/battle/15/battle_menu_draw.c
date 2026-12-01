@@ -276,7 +276,7 @@ MATCH void Battle_RunGeneListStep(void) {
 
 /* func_800B0D54 */
 MATCH void Battle_GeneListOpen(void) {
-    BattleFillEffectGrid(0xD);
+    Battle_FillEffectGrid(0xD);
     Battle_SeedQueuedSlotPanel(6, 0x10);
 }
 
@@ -396,7 +396,7 @@ MATCH void Battle_RunCommandListStep(void) {
 
 /* func_800B13EC */
 MATCH void Battle_CommandListOpen(void) {
-    BattleFillEffectGrid(0xE);
+    Battle_FillEffectGrid(0xE);
     Battle_SeedQueuedSlotPanel(0xC, 0x18);
 }
 
@@ -984,7 +984,7 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
 
 /* func_800B326C */
 MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
-    MenuDrawPanelIcon(x, y, u, v, clut, color);
+    UI_DrawPanelIcon(x, y, u, v, clut, color);
 }
 
 /* func_80164EF8 and Menu_DrawPanelIcon are not declared by the shared headers. */

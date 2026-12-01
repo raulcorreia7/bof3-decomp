@@ -896,7 +896,7 @@ MATCH void Battle_EnemyRecoilStart(void) {
 }
 
 MATCH void Battle_EnemyRecoilSlide(void) {
-    BattleAdvanceCoords(Battle_IsEnemyBlocked);
+    Battle_AdvanceCoords(Battle_IsEnemyBlocked);
 }
 
 MATCH void Battle_EnemyRecoilApply(void) {

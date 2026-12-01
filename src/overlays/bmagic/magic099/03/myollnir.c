@@ -106,7 +106,7 @@ MATCH static void BMagic_MyollnirBoltStart(void) {
 
 /* func_801EF374 */
 MATCH static void BMagic_MyollnirGrowHold(void) {
-    BattleEffectTimerStep();
+    BMagic_EffectTimerStep();
 }
 
 #include "overlays/bmagic/shared/Effect_Wait.h"
@@ -177,12 +177,12 @@ MATCH static void BMagic_MyollnirOrbStart(void) {
 
 /* func_801EF654 */
 MATCH static void BMagic_MyollnirOrbWait(void) {
-    BattleEffectTimerStep();
+    BMagic_EffectTimerStep();
 }
 
 /* func_801EF6C4 */
 MATCH static void BMagic_MyollnirOrbCircle(void) {
-    MagicOrbitProjectionStep(0x28);
+    BMagic_OrbitProjectionStep(0x28);
 }
 
 MATCH static void func_801EF7D8(void) {
@@ -387,7 +387,7 @@ MATCH static void BMagic_MyollnirRingGrow(void) {
 
 /* func_801F0200 */
 MATCH static void BMagic_MyollnirRingCircle(void) {
-    MagicOrbitProjectionStep(0x10);
+    BMagic_OrbitProjectionStep(0x10);
 }
 
 MATCH static void func_801F0314(void) {

@@ -156,7 +156,7 @@ MATCH void Menu_InnDrawChoiceWindow(s32 strip_x, s32 strip_y) {
 }
 
 MATCH void Shop_ClearScreenTile(void) {
-    MenuClearScreenTile();
+    Menu_ClearScreenTile();
 }
 
 /* One 0x18-byte shop filter record: the 0x10-byte key and the packed count word. */

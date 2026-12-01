@@ -68,7 +68,7 @@ typedef struct {
     u8         pad_2B[5];
     Record6    unk_30;
     u8         pad_36[2];
-    Record8    unk_38;
+    Cpy8u      unk_38;
     Record11   unk_40;
     u8         pad_4B[5];
     ConfigText chosen;

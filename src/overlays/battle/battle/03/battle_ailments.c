@@ -227,7 +227,7 @@ MATCH void Battle_GhostStart(void) {
 }
 
 MATCH void Battle_GhostWait(void) {
-    BattleDrainWorkCounter();
+    Battle_DrainWorkCounter();
 }
 
 MATCH void Battle_GhostLoad(void) {

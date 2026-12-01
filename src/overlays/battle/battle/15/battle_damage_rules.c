@@ -349,11 +349,11 @@ MATCH static bool func_800A3638(s32 battler_index, s32 compare_value) {
 }
 
 MATCH static s32 func_800A3688(s32 battler_index, s32 compare_value) {
-    return BattleCompareStatusByte(battler_index, compare_value, 0x85);
+    return Battle_CompareStatusByte(battler_index, compare_value, 0x85);
 }
 
 MATCH static u8 func_800A36BC(s32 battler_index, s32 compare_value) {
-    return BattleCompareStatusByte(battler_index, compare_value, 0x84);
+    return Battle_CompareStatusByte(battler_index, compare_value, 0x84);
 }
 
 /* Non-volatile scratchpad work cell (0x1F800044), read/saved/restored around
@@ -469,7 +469,7 @@ s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
 
 /* func_800A3A10 */
 MATCH u8 Battle_PickAbility(u8 battler_index, u8 selection_type) {
-    return BattleRollHitChance(selection_type, Battle_GetElementResistance);
+    return Battle_RollHitForSelection(selection_type, Battle_GetElementResistance);
 }
 
 s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
@@ -502,7 +502,7 @@ MATCH u8 Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_ma
 s16 Battle_GetRuleResistance(u8 battler_index, u16 rule_mask);
 
 MATCH u8 Battle_RollKyrieHit(u8 battler_index, u8 selection_type) {
-    return BattleRollHitChance(selection_type, Battle_GetRuleResistance);
+    return Battle_RollHitForSelection(selection_type, Battle_GetRuleResistance);
 }
 
 s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);

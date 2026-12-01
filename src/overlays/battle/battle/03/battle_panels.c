@@ -141,16 +141,16 @@ MATCH static void Battle_DrawIcon(u8 clut_index, u16 x, u16 y, u16 width, u8 hei
 
 /* func_801D7EB0 */
 MATCH void Battle_DrawMessagePanelFrame(s32 x, s32 y) {
-    BattleDrawPanelFrame(x, y, 3, BATTLE_BEVEL_MESSAGE_TOP, 0x115);
+    Battle_DrawBevelFrame(x, y, 3, BATTLE_BEVEL_MESSAGE_TOP, 0x115);
 }
 
 MATCH static void Battle_DrawSmallPanelFrame(s32 x, s32 y) {
-    BattleDrawPanelFrame(x, y, 6, BATTLE_BEVEL_SMALL_TOP, 0x45);
+    Battle_DrawBevelFrame(x, y, 6, BATTLE_BEVEL_SMALL_TOP, 0x45);
 }
 
 /* func_801D8270 */
 MATCH void Battle_DrawEventPanelFrame(s32 x, s32 y) {
-    BattleDrawPanelFrame(x, y, 0xA, BATTLE_BEVEL_EVENT_TOP, 0x65);
+    Battle_DrawBevelFrame(x, y, 0xA, BATTLE_BEVEL_EVENT_TOP, 0x65);
 }
 
 MATCH void func_801D8450(u32 panel_index) {

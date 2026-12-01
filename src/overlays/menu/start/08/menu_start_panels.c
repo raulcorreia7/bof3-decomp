@@ -83,7 +83,7 @@ MATCH void UI_PanelSlideUp_801E8FA8(void) {
 
 /* func_801E8FE8 */
 MATCH void Menu_CharacterPanelAdvanceY(void) {
-    MenuAdvancePanelYField6();
+    Menu_AdvancePanelYField6();
 }
 
 /* func_801E9040 */
@@ -269,7 +269,7 @@ MATCH void UI_PanelSlideUp_801E97E0(void) {
 
 /* func_801E9820 */
 MATCH void Menu_StatsPanelAdvanceY(void) {
-    MenuAdvancePanelYField6();
+    Menu_AdvancePanelYField6();
 }
 
 /* func_801E9878 */
@@ -454,7 +454,7 @@ MATCH void Menu_InventoryPanel(void) {
 
 /* func_801E9FB0 */
 MATCH void Menu_InventoryPanelSlideOut(void) {
-    MenuRetreatPanelXToMinus200();
+    Menu_RetreatPanelXToMinus200();
 }
 
 /* func_801E9FF0 */
@@ -601,7 +601,7 @@ MATCH void Menu_EquipChoicePanel(void) {
 
 /* func_801EA840 */
 MATCH void Menu_EquipChoicePanelSlideOut(void) {
-    MenuRetreatPanelXToMinus200();
+    Menu_RetreatPanelXToMinus200();
 }
 
 /* func_801EA880 */

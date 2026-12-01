@@ -3,7 +3,7 @@
 
 /* func_8009EA30 */
 MATCH void Battle_CastBlind(void) {
-    BattleApplyHalfDamage(0x8);
+    Battle_ApplyHalfDamageAnim(0x8);
 }
 
 /* func_8009EA8C */

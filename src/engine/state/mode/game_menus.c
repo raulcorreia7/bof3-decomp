@@ -1,6 +1,27 @@
 /* The update, overlay load and return of the shop, fishing, ability menu and shisu modes. */
 #include "engine/game/00/game_00.h"
 
+static inline void Game_RunMapLoadHandshake(void) {
+    SYS_ThreadWait(1U);
+    SYS_ThreadWait(1U);
+    g_EmiStreamFlags = 0x20;
+    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
+    while (EMI_IsReady() == 0) {
+        SYS_ThreadWait(1U);
+    }
+    UI_ModeSet(UI_MODE_FAST_FADE_IN);
+    if (WINDOW_EFFECT_BUSY()) {
+        do {
+            Area_RunLoadingFrame();
+            SYS_ThreadWait(1U);
+        } while (WINDOW_EFFECT_BUSY());
+    }
+    g_GameEntryState    = GAME_MODE_FIELD;
+    g_GameEntrySubstate = 0;
+    g_GameStateIndex    = GAME_REQUEST_IDLE;
+    Area_RunFrame();
+}
+
 MATCH void Game_ShopUpdate(void) {
     Callback* handlers;
     u16       state;
@@ -150,7 +171,7 @@ MATCH void Game_AbilityMenuLoad(void) {
 }
 
 MATCH void Game_AbilityMenuReturn(void) {
-    GameRunMapLoadHandshake();
+    Game_RunMapLoadHandshake();
 }
 
 MATCH void Game_ShisuUpdate(void) {
@@ -170,5 +191,5 @@ MATCH void Game_ShisuLoad(void) {
 }
 
 MATCH void Game_ShisuReturn(void) {
-    GameRunMapLoadHandshake();
+    Game_RunMapLoadHandshake();
 }

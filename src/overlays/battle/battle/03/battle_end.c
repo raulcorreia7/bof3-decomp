@@ -23,17 +23,17 @@ MATCH u8 Battle_RestoreItem(u32 counter_index, u32 packed_value) {
 
 /* func_801DDED8 */
 MATCH void Battle_EndVictory(void) {
-    BattleSetEnding(1);
+    Battle_SetEnding(1);
 }
 
 /* func_801DDF00 */
 MATCH void Battle_EndDefeat(void) {
-    BattleSetEnding(2);
+    Battle_SetEnding(2);
 }
 
 /* func_801DDF28 */
 MATCH void Battle_EndToArea(void) {
-    BattleSetEnding(3);
+    Battle_SetEnding(3);
 }
 
 /* func_801DDF50 */

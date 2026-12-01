@@ -10,7 +10,7 @@ MATCH void AreaAction_FindSmall(void) {
         TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, 2);
         UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
         g_SysThreads[0].tail.game_entry.request = ui_mode;
-        SELF(Actor)->work[1]                    = 4;
+        SELF(Actor)->work[1]                    = AREA_ACTION_STEP_MESSAGE;
     }
 }
 
@@ -20,7 +20,7 @@ MATCH void AreaAction_FindLarge(void) {
         TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, 5);
         UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
         g_SysThreads[0].tail.game_entry.request = GAME_REQUEST_MESSAGE;
-        SELF(Actor)->work[1]                    = 4;
+        SELF(Actor)->work[1]                    = AREA_ACTION_STEP_MESSAGE;
     }
 }
 

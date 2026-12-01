@@ -59,11 +59,11 @@ MATCH void Battle_QueueAttackCommands(void) {
 
 /* func_801DD350 */
 MATCH void Effect_RotatePosition(PartyMember* work) {
-    BattleRotateWorkPair(work, 0x0C, 0x10);
+    Battle_RotateWorkPair(work, 0x0C, 0x10);
 }
 
 MATCH void func_801DD3CC(PartyMember* work) {
-    BattleRotateWorkPair(work, 0x18, 0x1C);
+    Battle_RotateWorkPair(work, 0x18, 0x1C);
 }
 
 /* The battle-local work pointer cell lives in normal RAM, not scratchpad;

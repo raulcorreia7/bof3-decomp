@@ -145,7 +145,7 @@ MATCH void Battle_CastJump(void) {
 
 /* func_800A0564 */
 MATCH void Battle_CastDouse(void) {
-    BattleSetSelectionFlag(0x2000u);
+    Battle_SetSelectionFlag(0x2000u);
 }
 
 /* func_800A0660 */
@@ -400,7 +400,7 @@ MATCH void func_800A0D64(void) {
 
 /* func_800A0E68 */
 MATCH void Battle_CastBoneDance(void) {
-    BattleApplyHalfDamage(0x20);
+    Battle_ApplyHalfDamageAnim(0x20);
 }
 
 /* A party actor's fatigue rises below 5 and the party stats are rebuilt; an enemy actor loses a tenth of its
@@ -651,7 +651,7 @@ MATCH void Battle_CastKyrie(void) {
 }
 
 MATCH void func_800A1BE4(void) {
-    BattleSelectionDelta(1);
+    Battle_SelectionDelta(1);
 }
 
 /* INFERRED: the +0x00 flag word and 0x140-byte row match Battle_SelectStepRule. */
@@ -745,7 +745,7 @@ MATCH void Battle_CastLastResort(void) {
 
 /* func_800A21D0 */
 MATCH void Battle_CastGloom(void) {
-    BattleSetSelectionFlag(0x800u);
+    Battle_SetSelectionFlag(0x800u);
 }
 
 /* func_800A22CC */
@@ -783,7 +783,7 @@ MATCH void Battle_CastDeath(void) {
 
 /* func_800A243C */
 MATCH void Battle_CastDragonBreath(void) {
-    BattleSelectionDelta(2);
+    Battle_SelectionDelta(2);
 }
 
 MATCH void func_800A250C(void) {

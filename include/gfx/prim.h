@@ -191,7 +191,7 @@ static inline void GFX_AddDitheredDrawMode(u32 layer, s32 tpage) {
 #define GFX_CURSOR(type) ((type*)g_GfxPrimCursor)
 
 /* Begin a semi-transparent, neutral-colour sprite at (x, y) on the shared cursor and return it. */
-static inline SPRT* GfxBeginSprite(s32 x, s32 y, u32 clut) {
+static inline SPRT* GFX_BeginSprite(s32 x, s32 y, u32 clut) {
     SPRT* sprt = (SPRT*)g_GfxPrimCursor;
     SetSprt(sprt);
     PSX_SET_SEMI_TRANSPARENT(sprt);

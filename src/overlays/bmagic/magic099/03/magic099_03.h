@@ -26,7 +26,7 @@ extern Callback      g_BMagicMyollnirOrbHandlers[4];
 extern Callback      g_BMagicMyollnirRingHandlers[4];
 
 /* Advance the effect timer: one step of the counter, reloading the work cell on every store. */
-static inline void BattleEffectTimerStep(void) {
+static inline void BMagic_EffectTimerStep(void) {
     PartyMember* work;
 
     /* A store through the pointer may alias the cell, so each step reloads it. */
@@ -41,7 +41,7 @@ static inline void BattleEffectTimerStep(void) {
     }
 }
 
-static inline void MagicOrbitProjectionStep(s32 depth) {
+static inline void BMagic_OrbitProjectionStep(s32 depth) {
     PartyMember* member;
     s32          counter;
     s32          angle;

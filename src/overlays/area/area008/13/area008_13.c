@@ -89,7 +89,7 @@ MATCH void Area_TrialCountdown(void) {
 
 /* func_801F2F24 */
 MATCH void Area_DrawSelectMode(void) {
-    FieldSelectDrawMode();
+    Area_FieldSelectDrawMode();
 }
 
 /* func_801F2F78 */
@@ -155,7 +155,7 @@ MATCH void Area_TrialWaitPose8(void) {
 
 /* func_801F317C */
 MATCH void Area_DrawSelectMode_801F317C(void) {
-    FieldSelectDrawMode();
+    Area_FieldSelectDrawMode();
 }
 
 /* func_801F31D0 */
@@ -275,7 +275,7 @@ MATCH void Area_TargetWaitPose2(void) {
 
 /* func_801F357C */
 MATCH void Area_TargetRearm(void) {
-    FieldActivateActor();
+    Area_FieldActivateActor();
 }
 
 /* func_801F3654 */
@@ -301,7 +301,7 @@ MATCH void Area_TargetWaitPose8(void) {
 }
 
 MATCH void func_801F36DC(void) {
-    FieldActivateActor();
+    Area_FieldActivateActor();
 }
 
 /* func_801F37B4 */
@@ -345,7 +345,7 @@ MATCH void func_801F385C(void) {
 }
 
 MATCH void func_801F38DC(void) {
-    FieldActivateActor();
+    Area_FieldActivateActor();
 }
 
 /* func_801F39B4 */

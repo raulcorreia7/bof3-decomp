@@ -811,7 +811,7 @@ u32  func_801EF200(void);
 s32  func_801EF27C(s32, s32, u8*);
 
 /* Decrement the countdown; on zero run the panel reset and latch g_MenuStep.step. */
-static inline void MenuTickCountdown(void) {
+static inline void Menu_TickCountdown(void) {
     volatile u8* p   = &D_80148654;
     u8           val = *p - 1;
 
@@ -823,7 +823,7 @@ static inline void MenuTickCountdown(void) {
 }
 
 /* Fill the screen with an opaque black 320x240 tile. */
-static inline void MenuClearScreenTile(void) {
+static inline void Menu_ClearScreenTile(void) {
     TILE* prim = (TILE*)g_GfxPrimCursor;
 
     SetTile(prim);

@@ -227,7 +227,7 @@ MATCH void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y) {
 }
 
 MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
-    MenuDrawPanelIcon(x, y, u, v, clut, color);
+    UI_DrawPanelIcon(x, y, u, v, clut, color);
 }
 
 /* func_801D9B80 */

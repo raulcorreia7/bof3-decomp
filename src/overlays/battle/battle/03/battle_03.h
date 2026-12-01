@@ -1059,7 +1059,7 @@ void               func_801EEEC8(void);
 
 /* Drain 0x2000 from the battle work counter; at zero set flags bit 6 and
  * advance the spad step. */
-static inline void BattleDrainWorkCounter(void) {
+static inline void Battle_DrainWorkCounter(void) {
     PartyMember* work;
 
     work = g_BattleEffectBattler;
@@ -1072,7 +1072,7 @@ static inline void BattleDrainWorkCounter(void) {
 }
 
 /* Advance the work coordinates and run the overlay tail update. */
-static inline void BattleAdvanceCoords(u8 (*tail_update)(void)) {
+static inline void Battle_AdvanceCoords(u8 (*tail_update)(void)) {
     PartyMember* member;
     u8           timer;
 
@@ -1089,7 +1089,7 @@ static inline void BattleAdvanceCoords(u8 (*tail_update)(void)) {
 }
 
 /* Rotate one signed work pair according to the mode byte. */
-static inline void BattleRotateWorkPair(PartyMember* work, s32 offset_a, s32 offset_b) {
+static inline void Battle_RotateWorkPair(PartyMember* work, s32 offset_a, s32 offset_b) {
     s32 new_a;
     s32 new_b;
     s32 mode;
@@ -1138,7 +1138,7 @@ mode_3:
 }
 
 /* Seed the battle mode tuple with five and the selected element. */
-static inline void BattleSetEnding(u32 value) {
+static inline void Battle_SetEnding(u32 value) {
     s32 ending_third;
     u32 ending_second;
     s32 ending_first;
@@ -1152,7 +1152,7 @@ static inline void BattleSetEnding(u32 value) {
 }
 
 /* Draw the battle panel frame, its two glyphs and the horizontal rails. */
-static inline void BattleDrawPanelFrame(s32 x, s32 y, s32 type, s32 bevel, s32 width) {
+static inline void Battle_DrawBevelFrame(s32 x, s32 y, s32 type, s32 bevel, s32 width) {
     u16 color;
     u8  r;
     u8  g;

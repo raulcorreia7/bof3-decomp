@@ -14,7 +14,7 @@ extern u8       D_801F0454[];
 extern u8       D_801F0470[];
 
 /* The task that claimed the claim-table row at `offset`. */
-static inline PartyMember* Magic063ClaimTask(u32 offset) {
+static inline PartyMember* BMagic_ClaimTask(u32 offset) {
     return *(PartyMember**)((u8*)D_801F0470 + offset);
 }
 

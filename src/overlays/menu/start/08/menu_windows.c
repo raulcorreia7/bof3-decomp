@@ -114,7 +114,7 @@ MATCH void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIE
 
 /* func_801DD618 */
 MATCH void Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u16 icon_clut, u8 icon_shade) {
-    MenuDrawPanelIcon(icon_x, icon_y, icon_u, icon_v, icon_clut, icon_shade);
+    UI_DrawPanelIcon(icon_x, icon_y, icon_u, icon_v, icon_clut, icon_shade);
 }
 
 #include "overlays/menu/shared/Menu_DrawExperienceLine.h"

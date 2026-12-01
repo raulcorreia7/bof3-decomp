@@ -684,7 +684,7 @@ MATCH void Battle_PartyRecoilStart(void) {
 }
 
 MATCH void Battle_PartyRecoilSlide(void) {
-    BattleAdvanceCoords(Battle_IsPartyMemberBlocked);
+    Battle_AdvanceCoords(Battle_IsPartyMemberBlocked);
 }
 
 /* on expiry, runs a flagged response or queues a work slot and

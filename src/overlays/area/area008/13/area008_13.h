@@ -83,7 +83,7 @@ void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 
 /* Select the work mode from the area flag bytes: mode 9 when bit 7 is set,
  * else mode 5 when the second byte is 3. */
-static inline void FieldSelectDrawMode(void) {
+static inline void Area_FieldSelectDrawMode(void) {
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
         SELF(Actor)->header.mode = 9;
         return;
@@ -95,7 +95,7 @@ static inline void FieldSelectDrawMode(void) {
 
 /* Clear the mode guard, mark the slot live, point the work pointer at the
  * indexed row and hand control to the area script. */
-static inline void FieldActivateActor(void) {
+static inline void Area_FieldActivateActor(void) {
     Actor* s;
     Actor* e;
     s32    index;

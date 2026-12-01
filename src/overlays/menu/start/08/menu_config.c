@@ -272,17 +272,16 @@ MATCH void Menu_ConfigChooseOption(void) {
     }
 }
 
-#ifdef NON_MATCHING
 /* Settings screen: draws the option rows and rebinds a pressed button to its input slot. */
 /* func_801E206C */
-NON_MATCHING void Menu_ConfigChooseButtons(void) {
+MATCH void Menu_ConfigChooseButtons(void) {
     u8* cursor;
     u8* row;
     s32 cue;
-    u16 buttons; /* the pressed actions, reduced to the first one */
+    s32 buttons; /* the pressed actions, reduced to the first one; then the repeated directions */
+    s32 pressed; /* the pressed actions before the reduction */
     u16 scan;    /* the pressed actions, scanned for the first one */
     s32 i;
-    s32 keys;
     u8* step;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -294,20 +293,19 @@ NON_MATCHING void Menu_ConfigChooseButtons(void) {
     if (cue != 9) {
         cue += 0xBC;
         cue = (u16)cue;
-    } else if (g_AutoRun == 0) {
-        cue = 0xC5;
+        WinDrawCueText(28, 19, cue);
     } else {
-        cue = 0xCA;
+        WinDrawCueText(28, 19, (g_AutoRun == 0) ? 0xC5 : 0xCA);
     }
-    WinDrawCueText(28, 19, cue);
     Menu_DrawButtonConfigWindow(0xA8, 0x62);
     UI_CursorDraw(0xB0, (((s8)D_80148655 - 8) * 0x12 + 0x6A) & 0xFFFE, 0);
     buttons = g_PadStates[0].pressed & (PADRup | PADRdown | PADRleft | PADRright | PADL1 | PADR1);
-    scan    = buttons;
-    if (buttons != 0) {
+    pressed = (u16)buttons;
+    if (pressed != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         g_InputMasks[INPUT_SLOT_SPEAK] &= ~(PADL2 | PADR2);
         g_InputMasks[INPUT_SLOT_CONFIRM] &= ~(PADL2 | PADR2);
+        scan = pressed;
         for (i = 0; i < 16; i++) {
             if ((scan >> i) & 1) {
                 i += 1;
@@ -318,7 +316,7 @@ NON_MATCHING void Menu_ConfigChooseButtons(void) {
             buttons &= ~(1 << i);
         }
         for (i = 0; i < 6; i++) {
-            if (buttons & g_InputMasks[D_801ECD14[i]]) {
+            if (g_InputMasks[D_801ECD14[i]] & buttons) {
                 break;
             }
         }
@@ -329,8 +327,8 @@ NON_MATCHING void Menu_ConfigChooseButtons(void) {
         g_InputMasks[INPUT_SLOT_SPEAK] |= PADL2 | PADR2;
         g_InputMasks[INPUT_SLOT_CONFIRM] |= PADL2 | PADR2;
     }
-    keys = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
-    if (keys & PADLup) {
+    buttons = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
+    if (buttons & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         row  = &D_80148655;
         *row = *row - 1;
@@ -338,7 +336,7 @@ NON_MATCHING void Menu_ConfigChooseButtons(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
             *row = 0xD;
         }
-    } else if (keys & PADLdown) {
+    } else if (buttons & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         row  = &D_80148655;
         *row = *row + 1;
@@ -354,13 +352,9 @@ NON_MATCHING void Menu_ConfigChooseButtons(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         step       = &D_80148652;
         D_80148655 = 0;
-        buttons    = *step;
-        *step      = buttons - 2;
+        *step      = *step - 2;
     }
 }
-#else
-INCLUDE_ASM(Menu_ConfigChooseButtons);
-#endif
 
 /* func_801E2408 */
 MATCH void Menu_ConfigClose(void) {
