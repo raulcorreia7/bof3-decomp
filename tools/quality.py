@@ -16,7 +16,7 @@ Metrics, counted inside ``MATCH`` function bodies unless noted:
               per-function ratchet also counts raw width casts and constant indexes into a
               byte-pointer local (``panel[0x10]``) the same way
 - ``casts``   lines with a raw width cast: ``*(u8 *)p``, ``((u8 *)p)[n]``, ``(u8 *)p + 0x10``
-- ``harmful`` ``FAKE_REG``, ``FAKE_OPAQUE``, ``FAKE_USE``, ``FAKE_CLOBBER_*``
+- ``harmful`` ``FAKE_PIN_REG``, ``FAKE_HIDE_VALUE``, ``FAKE_KEEP_LIVE``, ``FAKE_CLOBBER_*``
 - ``literal_args`` bare integer literals passed to a parameter that takes an enum: the roles in
               ``ENUM_ARGS`` (callee to argument positions) plus any prototype whose parameter is an
               enum type; the name of the enum value goes there instead (``UI_ModeSet(UI_MODE_FADE_IN)``)
@@ -133,11 +133,11 @@ RAW_CAST = re.compile(
     rf"|\(\s*{WIDTH}\)\s*\w+\s*\+\s*(?:0x)?[0-9]"  # (u8 *)p + 0x10
 )
 # A byte-pointer local (`u8* panel`), whose constant indexes are unnamed members.
-# A byte-pointer local, declared plainly or through a register pin (`FAKE_REG(u8*, p, "v0")`).
+# A byte-pointer local, declared plainly or through a register pin (`FAKE_PIN_REG(u8*, p, "v0")`).
 BYTE_LOCAL = re.compile(r"\b[us]8\s*\*\s*,?\s*(\w+)\s*[;=,)]")
 # The pre-rename spellings stay in the pattern so a base revision counts the same helpers.
 HARMFUL = re.compile(
-    r"\b(?:FAKE_REG|FAKE_OPAQUE|FAKE_USE|FAKE_CLOBBER_\w+"
+    r"\b(?:FAKE_PIN_REG|FAKE_HIDE_VALUE|FAKE_KEEP_LIVE|FAKE_REG|FAKE_OPAQUE|FAKE_USE|FAKE_CLOBBER_\w+"
     r"|MATCH_FAKE_PIN|MATCH_REG|MATCH_FAKE_OPAQUE|MATCH_FAKE_USE|CLOBBER_\w+)\b"
 )
 # The removed FAKE_ORDER_LOCK spellings still count, so a base revision counts the same blocks.

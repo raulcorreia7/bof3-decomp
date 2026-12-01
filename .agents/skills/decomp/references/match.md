@@ -58,7 +58,7 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    ([helpers](../../../../docs/matching.md#fake-match-helpers)); a near match goes to the
    [permuter](../../../../docs/matching.md#permuter), which rarely closes a register or order
    difference; name the compiler pass first (below). `__builtin_memcpy` is not 1997 source: write a
-   constant copy into a local as `memcpy(dst, src, size)`. A `FAKE_REG` is not source either:
+   constant copy into a local as `memcpy(dst, src, size)`. A `FAKE_PIN_REG` is not source either:
    measure the plain, `register`, width, declaration-order and inlined forms before keeping one.
 
    **A near miss** (the same instructions, other registers or order) is a question about one
@@ -78,7 +78,7 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    - *A register reused as a constant in a compare*: reuse does not cross widths; make the flag `u8`.
    - *One odd instruction after everything else matches*: read what the form implies about the
      source (a raw `andi` beside an `andi 0xFF` copy is an `s32` parameter with a `u8` local).
-   - *Frame bytes no local explains*: before a `FAKE_STACK_PADS`, look for a call that takes a
+   - *Frame bytes no local explains*: before a `FAKE_STACK_PAD`, look for a call that takes a
      fixed-point pair (`Area_HeightSample`, `Area_CellAddPrim`). `Coord x = {value};` on a union held
      in a register leaves a `(clobber (reg x))` that no pass deletes. The pseudo gets no hard
      register, so reload gives it an 8-byte stack slot: 0x10 bytes per call. Pass `x.fixed`.
@@ -88,7 +88,7 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    - a cached local or alias deleted, the expression written in place: one extra `move`, or an address folded to `lui` where retail has `1(s0)` (6).
    - `if`/`else` with each arm assigning, not a default then an override: a value in `v1` where retail reuses `v0` (4).
    - a record reached through its real member, not a cast or alias pointer: `cse` merges stores retail keeps apart (4).
-   - `FAKE_BARRIER()`, last: same registers, one load or store early or late (3). It orders memory accesses only.
+   - `FAKE_KEEP_ORDER()`, last: same registers, one load or store early or late (3). It orders memory accesses only.
    - a pointer local per block, not one shared across the function: it lands in `a2` where retail has `v0`.
    - `dx = (dx < dy) ? dy : dx`, not `if (dx < dy) dx = dy`: the next `abs()` allocates differently.
    - a flag computed through a local keeps `xori` where the inline ternary folds to `li`/`beq`.

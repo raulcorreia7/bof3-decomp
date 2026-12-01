@@ -32,9 +32,9 @@
  *   3. adjust temporary lifetimes and declaration order;
  *   4. correct casts and expression grouping;
  *   5. match compiler/version/flags per translation unit (build description);
- *   6. FAKE_VOLATILE and FAKE_VOLATILE_PTR when it affects required codegen;
- *   7. FAKE_BARRIER, FAKE_ORDER_FENCE, FAKE_STACK_PADS, FAKE_HOLD;
- *   8. FAKE_REG, FAKE_OPAQUE, FAKE_USE, FAKE_CLOBBER;
+ *   6. FAKE_RELOAD and FAKE_RELOAD_PTR when it affects required codegen;
+ *   7. FAKE_KEEP_ORDER, FAKE_NEW_BLOCK, FAKE_STACK_PAD, FAKE_HOLD;
+ *   8. FAKE_PIN_REG, FAKE_HIDE_VALUE, FAKE_KEEP_LIVE, FAKE_CLOBBER;
  *   9. inline ASM as the final escape hatch.
  *
  * The whole vocabulary is gated by MATCHING: live in the canonical matching
@@ -43,7 +43,7 @@
  */
 #if defined(MATCHING)
 /* Barrier that constrains scheduling and reloads. */
-#define FAKE_BARRIER()                __asm__ __volatile__("" : : : "memory")
+#define FAKE_KEEP_ORDER()             __asm__ __volatile__("" : : : "memory")
 
 /*
  * Last-resort local allocator constraint. After the clean-C ladder and
@@ -53,29 +53,32 @@
  * name. Legacy pins using numeric "$N" register spellings remain direct
  * declarations until their compiler syntax is separately verified.
  */
-#define FAKE_REG(type, name, reg)     register type name asm(reg)
+#define FAKE_PIN_REG(type, name, reg) register type name asm(reg)
 
 /* Force one access to go through a volatile pointer when codegen depends on
  * the reload, without declaring a volatile object or local. */
-#define FAKE_VOLATILE_PTR(type, expr) (volatile type*)(expr)
+#define FAKE_RELOAD_PTR(type, expr)   (volatile type*)(expr)
 
 /* Volatile access to an existing object. */
-#define FAKE_VOLATILE(type, x)        (*FAKE_VOLATILE_PTR(type, &(x)))
+#define FAKE_RELOAD(type, x)          (*FAKE_RELOAD_PTR(type, &(x)))
 
-/* Register-level operand constraints. FAKE_OPAQUE hides x's value from the
+/* Register-level operand constraints. FAKE_HIDE_VALUE hides x's value from the
  * optimizer (it may have changed), so the compiler keeps x in a register;
- * FAKE_USE forces x live in a register at this point. */
-#define FAKE_OPAQUE(x)                __asm__ __volatile__("" : "=r"(x) : "0"(x))
-#define FAKE_USE(x)                   __asm__ __volatile__("" : : "r"(x))
+ * FAKE_KEEP_LIVE forces x live in a register at this point. */
+#define FAKE_HIDE_VALUE(x)            __asm__ __volatile__("" : "=r"(x) : "0"(x))
+#define FAKE_KEEP_LIVE(x)             __asm__ __volatile__("" : : "r"(x))
 
 #else
-#define FAKE_BARRIER()
-#define FAKE_REG(type, name, reg)     type name
-#define FAKE_VOLATILE_PTR(type, expr) (type*)(expr)
-#define FAKE_VOLATILE(type, x)        (*(type*)&(x))
-#define FAKE_OPAQUE(x)
-#define FAKE_USE(x)
+#define FAKE_KEEP_ORDER()
+#define FAKE_PIN_REG(type, name, reg) type name
+#define FAKE_RELOAD_PTR(type, expr)   (type*)(expr)
+#define FAKE_RELOAD(type, x)          (*(type*)&(x))
+#define FAKE_HIDE_VALUE(x)
+#define FAKE_KEEP_LIVE(x)
 #endif
+
+/* Call fn as retail did, without its prototype: arguments get only the default promotions. */
+#define FAKE_NO_PROTO(fn)       ((void (*)())(fn))
 
 /* Retail frame bytes that no statement, struct, array, spilled argument or
  * local type explains: n unused objects of type, declared the same in every mode
@@ -83,12 +86,12 @@
  * place it with the other locals at block start. First try a brace-initialised
  * union local for each fixed-point argument of a call (`Coord x = {value};`):
  * its constructor leaves an 8-byte slot (docs/matching.md, tactics). */
-#define FAKE_STACK_PADS(type, n) type stack_pad[n]
+#define FAKE_STACK_PAD(type, n) type stack_pad[n]
 
 /* A local holds a constant so the loop pass hoists it in retail order. A
  * declaration, the same in every mode: `s32 FAKE_HOLD(x, 4);`. Needs an
  * adjacent FAKE: note with the best pure-C match % and the rewrites tried. */
-#define FAKE_HOLD(name, value)   name = (value)
+#define FAKE_HOLD(name, value)  name = (value)
 
 /*
  * Register-clobber barriers for MIPS delay-slot ordering.
@@ -106,12 +109,22 @@
 
 /* An empty boundary: splits the schedule at this point without holding any statement. */
 #if defined(MATCHING)
-#define FAKE_ORDER_FENCE() \
-    do {                   \
+#define FAKE_NEW_BLOCK() \
+    do {                 \
     } while (0)
 #else
-#define FAKE_ORDER_FENCE() ((void)0)
+#define FAKE_NEW_BLOCK() ((void)0)
 #endif
+
+/* Old spellings, removed once every use is renamed. */
+#define FAKE_BARRIER()                FAKE_KEEP_ORDER()
+#define FAKE_ORDER_FENCE()            FAKE_NEW_BLOCK()
+#define FAKE_REG(type, name, reg)     FAKE_PIN_REG(type, name, reg)
+#define FAKE_VOLATILE_PTR(type, expr) FAKE_RELOAD_PTR(type, expr)
+#define FAKE_VOLATILE(type, x)        FAKE_RELOAD(type, x)
+#define FAKE_OPAQUE(x)                FAKE_HIDE_VALUE(x)
+#define FAKE_USE(x)                   FAKE_KEEP_LIVE(x)
+#define FAKE_STACK_PADS(type, n)      FAKE_STACK_PAD(type, n)
 
 /*
  * Declaration switches. A unit that needs a global declared with another type than

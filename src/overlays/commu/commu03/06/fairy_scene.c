@@ -166,10 +166,10 @@ NON_MATCHING void Fairy_DrawMusicRoom(s16 x, s16 y) {
     s32       sums[2];
     POLY_FT4* prim;
 
-    ((void (*)())UI_WindowDraw)(x, y, 0xDC, 0x6E, 0xF0, *(s8*)&g_WindowStyle);
-    ((void (*)())UI_WindowDrawOutline)(x + 4, y + 4, 0xD2, 0x66, 0);
-    ((void (*)())UI_WindowDrawOutline)(x + 8, y + 8, 0xCA, 0x5E, 0);
-    ((void (*)())UI_WindowDrawOutline)(x + 0x10, y + 0x12, 0xBC, 0x22, 1);
+    FAKE_NO_PROTO(UI_WindowDraw)(x, y, 0xDC, 0x6E, 0xF0, (s8)g_WindowStyle);
+    FAKE_NO_PROTO(UI_WindowDrawOutline)(x + 4, y + 4, 0xD2, 0x66, 0);
+    FAKE_NO_PROTO(UI_WindowDrawOutline)(x + 8, y + 8, 0xCA, 0x5E, 0);
+    FAKE_NO_PROTO(UI_WindowDrawOutline)(x + 0x10, y + 0x12, 0xBC, 0x22, 1);
 
     if (g_SndBGMId == D_801D1918[D_801D1940]) {
         UI_TextDraw(x + 0x14, y + 0x17, 2, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, D_801D1940 + 0x271));
@@ -177,8 +177,8 @@ NON_MATCHING void Fairy_DrawMusicRoom(s16 x, s16 y) {
         UI_TextDraw(x + 0x14, y + 0x17, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, D_801D1940 + 0x271));
     }
 
-    ((void (*)())UI_WindowDraw)(x + 0x48, y + 0x3C, 0x7C, 0xE, 1, *(s8*)&g_WindowStyle);
-    ((void (*)())UI_WindowDrawOutline)(x + 0x48, y + 0x3C, 0x7C, 0xE, 1);
+    FAKE_NO_PROTO(UI_WindowDraw)(x + 0x48, y + 0x3C, 0x7C, 0xE, 1, (s8)g_WindowStyle);
+    FAKE_NO_PROTO(UI_WindowDrawOutline)(x + 0x48, y + 0x3C, 0x7C, 0xE, 1);
 
     if (g_SndMono == 0) {
         Fairy_DrawFontText(x + 0x10, y + 0x40, 0, D_801D1904);

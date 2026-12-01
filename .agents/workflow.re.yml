@@ -56,7 +56,7 @@ quality:  # what "as the original" means; at match time and in the quality lanes
     - structs, not offsets: a member, an array element or a typed global; no FIELD(), MEM() or cast with + 0xNN
     - records, not scalars: locals that walk one record are a typed pointer; a word shifted apart is a struct of bytes or bit-fields
     - typed strides: the array or pointer has its element type; `i * sizeof(Type)` only where byte math must stay; never a literal size
-    - a FAKE_ helper is first a wrong type: try the SDK type and the plain widths before keeping a pin (u16 tpage replaced a FAKE_REG)
+    - a FAKE_ helper is first a wrong type: try the SDK type and the plain widths before keeping a pin (u16 tpage replaced a FAKE_PIN_REG)
     - organic names: what the thing is to the game or the SDK; never tmp10, var_s0, new_var, value2, a constant named by its value, or a name that records how the code matched
     - owner-first prefix: the module the code is linked in; the subsystem is the first word after it (docs/naming.md)
     - one body per repeated function (src/shared), one declaration per symbol in its owner header

@@ -296,8 +296,7 @@ MATCH void func_801F60C0(void) {
             SELF(Actor)->counter--;
         }
     }
-    /* FAKE: the prototype takes u8, which zero-extends; retail calls without it and sign-extends. */
-    ((void (*)())UI_WindowDraw)(0x7E, 0x2E, 0x48, 0x11, 0xF2, (s8)g_WindowStyle);
+    FAKE_NO_PROTO(UI_WindowDraw)(0x7E, 0x2E, 0x48, 0x11, 0xF2, (s8)g_WindowStyle);
     UI_WindowDrawFrame(0x80, 0x30, 0x44, 0xD, 2);
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
         digit = RANDOM_MASK(3);

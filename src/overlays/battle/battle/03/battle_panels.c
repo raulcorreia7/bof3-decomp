@@ -10,7 +10,7 @@ static inline void Battle_DrawBevelFrame(s32 x, s32 y, s32 type, s32 bevel, s32 
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     /* FAKE: retail reads g_WindowStyle as s8. */
-    color = *(u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*(s8*)&g_WindowStyle) << 6) | 0x20));
+    color = *(u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((((s8)g_WindowStyle) << 6) | 0x20));
     r     = PSX_COLOR_R(color) << 3;
     g     = PSX_COLOR_G(color) << 3;
     b     = PSX_COLOR_B(color) << 3;
