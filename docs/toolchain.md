@@ -453,8 +453,8 @@ is a starting point; only `check-<image>` accepts it.
 ### Permuter
 
 `.venv/bin/python tools/permuter_import.py <source.c>` imports the unit's first `NON_MATCHING`
-definition, else its first `MATCH` definition, into `third_party/decomp-permuter`
-(`tools/setup.sh --matching`), with the flags in `build/meson/tools/build/emit/cflags.txt`. The settings call the repo's
+definition, else its first `MATCH` definition, into `work/permute/nonmatchings/<func>` for
+`third_party/decomp-permuter` (`tools/setup.sh --matching`), with the flags in `build/meson/tools/build/emit/cflags.txt`. The settings call the repo's
 `bin/internal/binutils/objdump` and `as`, so the permuter needs no MIPS binutils on `PATH`. Search the
 imported function with:
 
@@ -463,7 +463,7 @@ imported function with:
 ```
 
 `tools/near_miss.sh <target>@0x<ADDR> <source.c> [SECONDS]` runs the opcode diff, imports, searches for
-SECONDS (default 300) and appends the best score to `config/attempts.jsonl`.
+SECONDS (default 300) and appends the best score to `config/attempts/<branch>.jsonl`.
 
 The permuter directory is scratch and never enters `src/`. When to use it:
 [matching](matching.md#permuter).

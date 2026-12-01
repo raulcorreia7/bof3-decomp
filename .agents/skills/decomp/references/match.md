@@ -101,6 +101,9 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    - `sched1` takes a ready load or store ahead of equal-priority moves only when the block holds more than one, and code that cross-jumping joins is scheduled per arm: a stacked argument stored before the register arguments means one call per arm.
    - The loop pass sets up the values it reduces after the addresses it moves out; write grid loops by index, positions as `(s16)(col * 12 + 132)`: a preheader order or register rank that only a weight block fixes.
    - A 32-bit local used again takes its saved register; a 16-bit view kept in its own 32-bit local keeps `andi 0xFFFF`: a value in `v1` where retail reuses `s0`, or a `move` where retail masks.
+   - `sched1` never lifts a load over an earlier store to an address it cannot tell apart (a table indexed by a register), so write a load that retail has first before that store: a later scan's index and offset in the wrong registers (`Fairy_ProgressType5Rooms`, the update count before the room timer store).
+   - A loop built with a backward `goto` has no loop notes, so the loop pass leaves its byte offset as one register under `lui at; addu at,reg` and does not reduce it into address givs. It also drops the loop-depth weight on its references, which can reorder allocation: the form a `FAKE_PIN_REG` on a loop offset stands in for.
+   - Global allocation gives a pseudo with no preference the first free register in order (`v0`, `v1`, `a0`...), so a value allocated before the one whose register it should share takes `v1`. Read `.greg` (priority list, conflicts) before trying forms. On GCC 2.7.2 this tie did not move for a nested or chained assignment, a dead store, a duplicated expression or a typed-record read (`Fairy_ProgressType5Rooms` divisor).
 
    A row count can rise when a body gets closer but shorter: compare the aligned (difflib) distance too.
 

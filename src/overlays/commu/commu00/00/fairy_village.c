@@ -550,7 +550,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
     /* FAKE: retains the group byte offset in a2. */
     FAKE_PIN_REG(s32, group_byte_offset, "a2");
     s32  group_number;
-    s32  active_record_offset;
+    s32  job;
     s32  queue_record_index;
     s32  record_group_number;
     s32  queue_group_number;
@@ -577,8 +577,8 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
                 *timer_ptr                    = *battle_count_ptr;
             } else if (current_progress < (&D_801F2560)[D_801455C4]) {
                 record_group_number = group_number;
-                for (active_record_offset = 0; active_record_offset < 480; active_record_offset += 8) {
-                    if (((u8*)g_FairyJobs)[active_record_offset] != 0 && ((u8*)g_FairyJobs)[active_record_offset + 1] == record_group_number) {
+                for (job = 0; job < FAIRY_JOB_COUNT; job++) {
+                    if (g_FairyJobs[job].active != 0 && g_FairyJobs[job].type == record_group_number) {
                         active_record_count += 1;
                     }
                 }
