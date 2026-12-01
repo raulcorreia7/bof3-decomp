@@ -252,3 +252,5 @@ MATCH static void func_801EF47C(s32 x) {
     PSX_SET_SEMI_TRANSPARENT(poly);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
 }
+
+Callback g_BattleGameOverStepHandlers[5] = {Battle_StartGameOver, Battle_PlaceGameOverParty, func_801EEEB8, Battle_RunDefeatFade, Battle_UpdateGameOver};
