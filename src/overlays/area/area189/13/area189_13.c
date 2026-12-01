@@ -1071,6 +1071,3 @@ MATCH static void func_801F6088(void) {
         g_Characters[i].hp -= loss;
     }
 }
-
-/* D_801F2C00 */
-EMIModuleId g_AreaModuleId = AREA_MODULE_ID(189);
