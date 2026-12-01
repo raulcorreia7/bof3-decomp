@@ -221,7 +221,7 @@ Callback g_AreaCellTypeStepHandlers[5] = {func_801F3064, func_801F30F0, Area_Wid
 
 Callback g_AreaModeHandlers[2] = {Actor_NextStep, Area_RunStepAndSubStep_801F34A4};
 
-Callback g_AreaStepHandlers[4] = {Actor_SlideScreenLeft, Actor_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
+#include "overlays/area/shared/g_AreaStepHandlers.h"
 
 Callback g_AreaSubStepHandlers[4] = {Actor_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold, Area_StepHUDBannerDown};
 
