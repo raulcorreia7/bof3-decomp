@@ -266,10 +266,10 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
 
     x = SELF(PartyMember)->pos.x.fixed;
     y = SELF(PartyMember)->pos.y.fixed;
-    func_800AF0F8(x, y, values, base, 16, sizeof(POLY_F4), 2);
+    Battle_CellAddPrims(x, y, values, base, 16, sizeof(POLY_F4), 2);
     x = SELF(PartyMember)->pos.x.fixed;
     y = SELF(PartyMember)->pos.y.fixed;
-    func_800AF0F8(x, y, line_values, line_base, 12, sizeof(LINE_F4), 2);
+    Battle_CellAddPrims(x, y, line_values, line_base, 12, sizeof(LINE_F4), 2);
     g_GfxPrimCursor = (u8*)line;
 }
 

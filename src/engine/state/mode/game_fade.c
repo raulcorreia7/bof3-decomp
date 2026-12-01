@@ -8,7 +8,7 @@ MATCH void Game_FadeDispatchWhite(void) {
 
 /* func_801A35D8 */
 MATCH void Game_FadeStartWhite(void) {
-    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(SELF(u8), COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX, 1);
+    g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(u8), COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX, 1);
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     SELF(Actor)->work[1] = 1;
 }
@@ -17,19 +17,19 @@ MATCH void Game_FadeStartWhite(void) {
 MATCH void Game_FadeWhiteUpdate(void) {
     u8 index;
 
-    index = g_CurrentActor->unk_93;
+    index = g_CurrentActor->fade_slot;
     if (g_PaletteFades[index].offset.r != 0) {
         g_PaletteFades[index].offset.r -= 1;
     }
-    index = g_CurrentActor->unk_93;
+    index = g_CurrentActor->fade_slot;
     if (g_PaletteFades[index].offset.g != 0) {
         g_PaletteFades[index].offset.g -= 1;
     }
-    index = g_CurrentActor->unk_93;
+    index = g_CurrentActor->fade_slot;
     if (g_PaletteFades[index].offset.b != 0) {
         g_PaletteFades[index].offset.b -= 1;
     }
-    index = g_CurrentActor->unk_93;
+    index = g_CurrentActor->fade_slot;
     if ((g_PaletteFades[index].offset.b + g_PaletteFades[index].offset.g + g_PaletteFades[index].offset.r) == 0) {
         GFX_PaletteFreeFade(index);
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_FADE_WHITE;
@@ -45,24 +45,24 @@ MATCH void Game_FadeDispatchBlack(void) {
 
 /* func_801A3818 */
 MATCH void Game_FadeStartBlack(void) {
-    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(SELF(u8), 0, 0, 0, 1);
-    SELF(Actor)->work[1]   = 1;
+    g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(u8), 0, 0, 0, 1);
+    SELF(Actor)->work[1]      = 1;
 }
 
 /* func_801A386C */
 MATCH void Game_FadeBlackUpdate(void) {
     u8 index;
 
-    if (g_PaletteFades[g_CurrentActor->unk_93].offset.r < COLOR_CHANNEL_MAX) {
-        g_PaletteFades[g_CurrentActor->unk_93].offset.r = g_PaletteFades[g_CurrentActor->unk_93].offset.r + 1;
+    if (g_PaletteFades[g_CurrentActor->fade_slot].offset.r < COLOR_CHANNEL_MAX) {
+        g_PaletteFades[g_CurrentActor->fade_slot].offset.r = g_PaletteFades[g_CurrentActor->fade_slot].offset.r + 1;
     }
-    if (g_PaletteFades[g_CurrentActor->unk_93].offset.g < COLOR_CHANNEL_MAX) {
-        g_PaletteFades[g_CurrentActor->unk_93].offset.g = g_PaletteFades[g_CurrentActor->unk_93].offset.g + 1;
+    if (g_PaletteFades[g_CurrentActor->fade_slot].offset.g < COLOR_CHANNEL_MAX) {
+        g_PaletteFades[g_CurrentActor->fade_slot].offset.g = g_PaletteFades[g_CurrentActor->fade_slot].offset.g + 1;
     }
-    if (g_PaletteFades[g_CurrentActor->unk_93].offset.b < COLOR_CHANNEL_MAX) {
-        g_PaletteFades[g_CurrentActor->unk_93].offset.b = g_PaletteFades[g_CurrentActor->unk_93].offset.b + 1;
+    if (g_PaletteFades[g_CurrentActor->fade_slot].offset.b < COLOR_CHANNEL_MAX) {
+        g_PaletteFades[g_CurrentActor->fade_slot].offset.b = g_PaletteFades[g_CurrentActor->fade_slot].offset.b + 1;
     }
-    index = g_CurrentActor->unk_93;
+    index = g_CurrentActor->fade_slot;
     if ((g_PaletteFades[index].offset.b + g_PaletteFades[index].offset.g + g_PaletteFades[index].offset.r) == 3 * COLOR_CHANNEL_MAX) {
         GFX_PaletteFreeFade(index);
         GAME_WORK_AREA_PTR->interaction_flags = GAME_WORK_AREA_PTR->interaction_flags & ~ACTOR_INTERACTION_FADE_BLACK;

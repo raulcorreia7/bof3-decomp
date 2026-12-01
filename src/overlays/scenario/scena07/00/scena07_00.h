@@ -123,9 +123,6 @@ ASSERT_OFFSET(SceneSphereWork, normal, 0x39D8);
 
 #define SCENE_SPHERE_WORK MEM_PTR(SceneSphereWork, AREA_WORK)
 
-extern s16                 D_800E595C;
-extern s16                 D_800E595E;
-extern s16                 D_800E5960;
 extern s32                 D_800E81D8;
 extern s32                 D_800E81DC;
 extern s32                 D_800E81E0;

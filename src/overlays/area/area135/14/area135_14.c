@@ -32,8 +32,7 @@ MATCH static void func_801F2CD0(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-#ifdef NON_MATCHING
-NON_MATCHING void func_801F2D20(void) {
+MATCH void func_801F2D20(void) {
     Actor*    work;
     Actor*    adopted;
     POLY_FT4* poly;
@@ -42,10 +41,11 @@ NON_MATCHING void func_801F2D20(void) {
     long      depth;
     long      flag;
     s16       left;
-    s16       v;
+    s16       right;
+    s16       clut;
     s16       shade;
 
-    work    = g_Self;
+    work    = SELF(Actor);
     adopted = &g_PartyActors[work->vars[0]];
 
     work->pos.x       = adopted->pos.x.fixed;
@@ -72,25 +72,23 @@ NON_MATCHING void func_801F2D20(void) {
 
     left     = poly->x3;
     poly->y0 = 0;
-    v        = poly->x3;
+    right    = poly->x3;
     poly->y1 = 0;
     left -= 8;
-    v += 8;
-    poly->x1 = v;
-    poly->x3 = v;
+    right += 8;
+    poly->x1 = right;
+    poly->x3 = right;
     poly->x0 = left;
     poly->x2 = left;
-    v        = poly->y3;
-    if (v >= 240) {
-        v        = 240;
-        poly->y3 = v;
-        poly->y2 = v;
+    if (poly->y3 >= 240) {
+        poly->y3 = 240;
+        poly->y2 = 240;
     } else {
-        poly->y2 = v;
+        poly->y2 = poly->y3;
     }
-    g_Self      = work;
-    v           = GetClut(0, STAGE_PALETTE_Y + 3);
-    poly->clut  = v;
+    SELF_SET(work);
+    clut        = GetClut(0, STAGE_PALETTE_Y + 3);
+    poly->clut  = clut;
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
 
     setUV4(poly, 0, SELF(Actor)->timer & 0x15, 16, SELF(Actor)->timer & 0x15, 0, (SELF(Actor)->timer & 0x15) + poly->y2, 16, (SELF(Actor)->timer & 0x15) + poly->y2);
@@ -109,9 +107,6 @@ NON_MATCHING void func_801F2D20(void) {
     }
     func_801F3004(0, 0, 256, 256);
 }
-#else
-INCLUDE_ASM(func_801F2D20);
-#endif
 
 MATCH static void func_801F3004(s32 x, s32 y, s32 width, s32 height) {
     s16*   rect;

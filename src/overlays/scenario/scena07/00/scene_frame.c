@@ -11,6 +11,7 @@ static u8            Scene_EffectRowsRun(void);
 static void          Scene_DrawBurstColumn(Scena07Burst* burst);
 static void          func_801F90F4(Scena07BurstBuffer* buffer);
 static void          Scene_SparkStart(FallingSpark* spark);
+static void          Scene_BuildSphereMesh(void);
 static void          func_801FA38C(void);
 #include "area/map.h"
 
@@ -370,7 +371,7 @@ MATCH static void Scene_RunActorStep_801F7D28(void) {
 
 MATCH static void func_801F7D6C(void) {
     Scene_PlaceAtLead();
-    func_801FA01C();
+    Scene_BuildSphereMesh();
     SELF(Actor)->vel.x = 120;
     SELF(Actor)->header.step += 1;
 }
@@ -919,8 +920,8 @@ MATCH static u8 Scene_EffectRowsRun(void) {
     return ran;
 }
 
-#ifdef NON_MATCHING
-NON_MATCHING void func_801FA01C(void) {
+/* func_801FA01C */
+MATCH static void Scene_BuildSphereMesh(void) {
     SVECTOR* vertex;
     u16*     quad;
     u8*      shade;
@@ -931,11 +932,12 @@ NON_MATCHING void func_801FA01C(void) {
     u16      next;
     s32      dot;
 
-    D_800E595C = 0;
-    D_800E595E = 0;
-    D_800E5960 = 0x1000;
-    vertex     = &SCENE_SPHERE_WORK->vertices[1];
-    angle      = 0;
+    vertex     = SCENE_SPHERE_WORK->vertices;
+    vertex->vx = 0;
+    vertex->vy = 0;
+    vertex->vz = 0x1000;
+    vertex++;
+    angle = 0;
     for (ring = 0; ring < 15; ring++) {
         angle += 0x80;
         for (phase = 0, col = 0; col < 32; phase += 0x80, col++) {
@@ -946,12 +948,9 @@ NON_MATCHING void func_801FA01C(void) {
         }
     }
     angle -= 0x80;
-    quad = (u16*)SCENE_SPHERE_WORK->quads;
-    /* FAKE: the loop weight lifts the ring vertex pointer over the phase counter in the allocator (s5 above s6); pure C best 17 rows. */
-    do {
-        vertex->vx = 0;
-        vertex->vy = 0;
-    } while (0);
+    quad       = &SCENE_SPHERE_WORK->quads[0][0];
+    vertex->vx = 0;
+    vertex->vy = 0;
     vertex->vz = -0x1000;
     for (col = 0; col < 32; col++) {
         if (col + 1 < 32) {
@@ -990,7 +989,6 @@ NON_MATCHING void func_801FA01C(void) {
         quad[2] = quad[3] = 0x1E1;
         quad += 4;
     }
-
     D_800E81D8 = 0;
     D_800E81DC = 0x1000;
     D_800E81E0 = 0x1000;
@@ -1012,9 +1010,6 @@ NON_MATCHING void func_801FA01C(void) {
         shade++;
     }
 }
-#else
-INCLUDE_ASM(func_801FA01C);
-#endif
 
 MATCH static void func_801FA38C(void) {
     s32      pos[3];

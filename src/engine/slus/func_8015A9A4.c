@@ -3,8 +3,7 @@
 #include <inline_c.h>
 
 /* Projects the area position through the GTE and registers visible actors. */
-#ifdef NON_MATCHING
-NON_MATCHING void func_8015A9A4(void) {
+MATCH void func_8015A9A4(void) {
     SVECTOR vec;
     s16     sxy[2];
     Actor*  task;
@@ -14,13 +13,10 @@ NON_MATCHING void func_8015A9A4(void) {
     s32     dy;
     s32     sum;
     u16     key;
+    u16     cell;
     s32     x;
-    s32     y;
     s32     pad;
-    u8      count;
     u16     sy;
-    u8      step;
-    s8      sstep;
 
     task = SELF(Actor);
     dx   = COORD_INT(task->pos.x) - g_AreaTileOriginX;
@@ -32,25 +28,27 @@ NON_MATCHING void func_8015A9A4(void) {
     dx++;
     dx--;
     sum = dx + dy;
-    key = sum + 1;
-    if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
-        key = sum;
+    /* FAKE: stops sched1 from sinking sum = dx + dy past the g_Self reload; pure C best 5 rows. */
+    FAKE_BARRIER();
+    if (COORD_FRAC(SELF(Actor)->pos.y) != 0) {
+        cell = sum + 1;
+    } else {
+        cell = sum;
     }
     actor           = SELF(Actor);
-    task->sort_key  = key;
-    key             = (actor->sort_key + (s8)((u8*)actor->range_54.table)[1]) << 8;
+    task->sort_key  = cell;
+    key             = (actor->sort_key + (s8)actor->range_54.table[1]) << 8;
     actor->sort_key = key;
     if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
         if (D_8014933F != 0) {
-            sum             = actor->pos.x.fixed >> 15;
-            actor->sort_key = key | (sum & BYTE_MASK);
+            actor->sort_key = key | ((actor->pos.x.fixed >> 15) & BYTE_MASK);
         } else {
             actor->sort_key = key | ((actor->pos.y.fixed >> 15) & BYTE_MASK);
         }
     } else {
         actor->sort_key = key | ((((u16)COORD_INT(actor->pos.z) >> 5) & BYTE_MASK) ^ 0x80);
     }
-    if (!(((u8*)SELF(Actor)->range_54.table)[3] & 0x10)) {
+    if (!(SELF(Actor)->range_54.table[3] & 0x10)) {
         Actor_ReadValue();
     }
     view = SELF(Actor);
@@ -63,19 +61,16 @@ NON_MATCHING void func_8015A9A4(void) {
     actor->screen_x = sxy[0];
     sy              = sxy[1];
     actor->screen_y = sy;
-    pad             = (((u8*)actor->range_54.table)[3] >> 1) & 4;
+    pad             = (actor->range_54.table[3] >> 1) & 4;
     x               = (s16)actor->screen_x;
     if ((((&D_80182174)[pad] + 320) < x) || (x < -(s32)(&D_80182175)[pad]) || (((&D_80182176)[pad] + 240) < (s16)sy) || ((s16)sy < -(s32)(&D_80182177)[pad])) {
         SELF(Actor)->header.flags |= 0x80;
         return;
     }
     actor->header.flags &= 0x7F;
-    count = g_AreaGridActorCount;
-    if (count < 40) {
-        g_AreaGridActorCount    = count + 1;
-        g_AreaGridActors[count] = (s32)g_Self;
+    sum = g_AreaGridActorCount;
+    if ((sum & BYTE_MASK) < 40u) {
+        g_AreaGridActorCount              = sum + 1;
+        g_AreaGridActors[sum & BYTE_MASK] = (s32)g_Self;
     }
 }
-#else
-INCLUDE_ASM(func_8015A9A4);
-#endif

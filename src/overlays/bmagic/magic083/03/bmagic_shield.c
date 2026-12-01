@@ -268,7 +268,7 @@ MATCH static void BMagic_ShieldDrawGem(void) {
     }
     x = SELF(PartyMember)->pos.x.fixed;
     y = SELF(PartyMember)->pos.y.fixed;
-    func_800AF0F8(x, y, depths, start, 4, sizeof(POLY_G3), 0);
+    Battle_CellAddPrims(x, y, depths, start, 4, sizeof(POLY_G3), 0);
     start = g_GfxPrimCursor;
     for (i = SELF(PartyMember)->arg.count; i < SELF(PartyMember)->arg.count + 32; i += 8) {
         g_ScratchPad.cells.halves[7] = (i - SELF(PartyMember)->arg.count) / 8;
@@ -300,7 +300,7 @@ MATCH static void BMagic_ShieldDrawGem(void) {
     }
     x = SELF(PartyMember)->pos.x.fixed;
     y = SELF(PartyMember)->pos.y.fixed;
-    func_800AF0F8(x, y, depths, start, 4, sizeof(POLY_G3), 0);
+    Battle_CellAddPrims(x, y, depths, start, 4, sizeof(POLY_G3), 0);
 }
 
 MATCH static void BMagic_SetXFixed(s32 radius) {

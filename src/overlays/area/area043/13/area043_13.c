@@ -9,7 +9,7 @@ MATCH static s32 Area_RunActorStep(void) {
 MATCH void func_801F2C48(void) {
     Actor* tint;
 
-    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(g_Self, 0, 0, 0, 1);
+    g_CurrentActor->fade_slot = GFX_PaletteAllocFade(g_Self, 0, 0, 0, 1);
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     /* The ActorTint word: its flags byte and three signed fade steps; unk_04 and
      * unk_7E have no names. */
@@ -48,7 +48,7 @@ MATCH void func_801F2D0C(void) {
     SELF(Actor)->scale.x += 2048;
     SELF(Actor)->scale.y += 2048;
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0x80808000) {
-        GFX_PaletteFreeFade(g_CurrentActor->unk_93);
+        GFX_PaletteFreeFade(g_CurrentActor->fade_slot);
         SELF(Actor)->header.flags |= 0x40;
         SELF(Actor)->work[1] = 0;
     } else {
@@ -84,7 +84,7 @@ MATCH static void func_801F2FBC(void) {
     SELF(Actor)->mirror           = 0;
     SELF(Actor)->scale.x          = 57344;
     SELF(Actor)->scale.y          = 57344;
-    g_CurrentActor->unk_93        = func_8019651C(SELF(u8), 0, 0, 0, 1);
+    g_CurrentActor->fade_slot     = func_8019651C(SELF(u8), 0, 0, 0, 1);
     SELF(Actor)->tint.bytes.flags = 1;
     work                          = SELF(Actor);
     work->tint.steps.delta.b      = 0x14;

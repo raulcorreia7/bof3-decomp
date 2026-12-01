@@ -13,8 +13,8 @@ MATCH void Script_TintLightenStart(void) {
     Actor* tint;
     Actor* actor;
 
-    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(SELF(Actor), 0U, 0U, 0U, 1);
-    flags_set              = SELF(Actor);
+    g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(Actor), 0U, 0U, 0U, 1);
+    flags_set                 = SELF(Actor);
     flags_set->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     tint                          = SELF(Actor);
     tint->tint.steps.delta.b      = -0x40;
@@ -50,7 +50,7 @@ MATCH void Script_TintLightenStep(void) {
         SELF(Actor)->tint.steps.delta.b = (tint_5F - 4);
     }
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0x80808000) {
-        GFX_PaletteFreeFade(g_CurrentActor->unk_93);
+        GFX_PaletteFreeFade(g_CurrentActor->fade_slot);
         work_flags               = SELF(Actor);
         work_flags->header.flags = (work_flags->header.flags | ACTOR_FLAG_HIDDEN);
         SELF(Actor)->work[1]     = 0;
@@ -71,8 +71,8 @@ MATCH void Script_TintDarkenStart(void) {
     Actor* flags_clear;
     Actor* tint;
 
-    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(SELF(Actor), 0U, 0U, 0U, 1);
-    flags_set              = SELF(Actor);
+    g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(Actor), 0U, 0U, 0U, 1);
+    flags_set                 = SELF(Actor);
     flags_set->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     flags_clear = SELF(Actor);
     flags_clear->header.flags &= ~ACTOR_FLAG_HIDDEN;
@@ -110,7 +110,7 @@ MATCH void Script_TintDarkenStep(void) {
         SELF(Actor)->tint.steps.delta.b = (tuneC + 4);
     }
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0xC0C0C000) {
-        GFX_PaletteFreeFade(g_CurrentActor->unk_93);
+        GFX_PaletteFreeFade(g_CurrentActor->fade_slot);
         spad3                         = SELF(Actor);
         spad3->header.flags           = (spad3->header.flags & ~ACTOR_FLAG_SEMI_TRANSPARENT);
         SELF(Actor)->tint.bytes.flags = 0;

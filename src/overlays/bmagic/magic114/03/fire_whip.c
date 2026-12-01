@@ -149,6 +149,6 @@ MATCH static void BMagic_FireWhipDrawRing(void) {
     } while (i < 8);
     pos_x = g_BattleEffectBattler->pos.x.fixed;
     pos_y = g_BattleEffectBattler->pos.y.fixed;
-    func_800AF0F8(pos_x, pos_y, values, prim, 8, 0x1C, 2);
+    Battle_CellAddPrims(pos_x, pos_y, values, prim, 8, 0x1C, 2);
     PopMatrix();
 }

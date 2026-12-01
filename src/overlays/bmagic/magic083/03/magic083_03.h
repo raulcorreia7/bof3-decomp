@@ -23,7 +23,8 @@ void BMagic_ShieldDrawDisc(void);
 /* func_801EFB24 */
 void BMagic_ShieldDrawRing(void);
 
-void func_800AF0F8(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
+/* func_800AF0F8 */
+void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
 
 /* The BMagic_ShieldDrawGem fan shades: per effect variant (byte 0x04), four RGB rows for the upper fan and four for the lower. */
 /* D_801F0E74 */

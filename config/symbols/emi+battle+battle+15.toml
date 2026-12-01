@@ -374,6 +374,7 @@ Battle_CanTarget = { addr = 0x800AED5C, type = "func", source = "Tells whether t
 Battle_QueueModeEffect = { addr = 0x800AEEC8, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", source = "Selects the active battler's actor script for a step and payload; a party member's facing offsets the step." }
 Battle_DrawScreenGradient = { addr = 0x800AF014, type = "func", source = "draws a full screen gradient quad" }
+Battle_CellAddPrims = { addr = 0x800AF0F8, type = "func", source = "Depth-sorts and links a batch of primitives into the battle cell at (pos_x, pos_y) with layer bias seed, or rolls back g_GfxPrimCursor when out of bounds; called by battle magic overlays (magic062, magic078, magic082, magic083, magic114)." }
 Battle_MoveRangeToward = { addr = 0x800AF2B4, type = "func", source = "moves the range work toward the target along a normalized vector by the step" }
 Battle_StepRangeToward = { addr = 0x800AF3A0, type = "func", source = "Moves the battle range one step toward a point: the range's x and y axes and its vertical span each move by the step along the unit direction to the point." }
 Battle_StepRangeTowardOffset = { addr = 0x800AF4A0, type = "func", source = "battle routine; role read from the body and its callers" }

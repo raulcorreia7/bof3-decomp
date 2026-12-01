@@ -56,7 +56,8 @@ extern u16 D_80145A54[];
 /* func_801F5BB0 */
 void Area_DrawRisingGroundQuad(s32 actor);
 
-void func_801F656C(void);
+/* func_801F656C */
+void Area_BuildMinimap(void);
 
 extern const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
 

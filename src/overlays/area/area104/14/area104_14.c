@@ -57,7 +57,7 @@ MATCH static void Area_TidalCavesInit(void) {
         g_SceneEventState.step = 0;
         g_AreaSceneMode++;
     } else {
-        func_801F656C();
+        Area_BuildMinimap();
         g_SceneEventState.step = 2;
     }
 }

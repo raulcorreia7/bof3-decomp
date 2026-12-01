@@ -758,16 +758,17 @@ MATCH void UI_PanelSlideLeft_801EAF58(void) {
     MENU_STEP_PANEL_LEFT();
 }
 
-/* Draws the inventory panel of the character menu. */
+/* Draws the gene list panel of the character menu. */
 /* func_801EAF98 */
-#ifdef NON_MATCHING
-NON_MATCHING void Menu_DrawGenePanel(MenuPanelTask* task) {
+MATCH void Menu_DrawGenePanel(MenuPanelTask* task) {
     u8   scroll_y;
     u8   scroll_rows;
     u8   first;
     u8   i;
     u8   count;
     s32  y;
+    s32  dy;
+    s32  base_y;
     s32  title_x;
     u8*  title;
     u32* flags;
@@ -784,9 +785,11 @@ NON_MATCHING void Menu_DrawGenePanel(MenuPanelTask* task) {
         count++;
     }
     UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, 0, g_WindowStyle);
-    first = UI_ScrollList(&task->v.rows.first, &scroll_y, &scroll_rows, &task->v.rows.scroll);
+    first  = UI_ScrollList(&task->v.rows.first, &scroll_y, &scroll_rows, &task->v.rows.scroll);
     /* FAKE: retail reads the scroll byte with lbu and sign-extends it by shifts; pure C best 6 hunks. */
-    y     = ((u16)task->pos.vy + 0x1A) + (s8)FAKE_VOLATILE(u8, scroll_y);
+    dy     = (s8)FAKE_VOLATILE(u8, scroll_y);
+    base_y = (u16)task->pos.vy + 0x1A;
+    y      = dy + base_y;
     for (i = first; i < first + (s16)(scroll_rows + 9); i++) {
         if (D_801ED878[i] == 0) {
             break;
@@ -832,6 +835,3 @@ NON_MATCHING void Menu_DrawGenePanel(MenuPanelTask* task) {
     UI_SpriteDraw(((u16)task->pos.vx + 144), (u16)task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
     UI_ListDrawScrollbar(D_801ED878, task->v.rows.first, ((u16)task->pos.vx + 0x90), ((u16)task->pos.vy + 0x18), 9, 0x12, 0x74);
 }
-#else
-INCLUDE_ASM(Menu_DrawGenePanel);
-#endif

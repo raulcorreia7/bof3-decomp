@@ -125,11 +125,9 @@ MATCH static void Battle_DrawScreenGradient(void) {
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));
 }
 
-/* claims `count` packets of `size` bytes for the map cell at the packed (pos_x, pos_y) position: in
- * each pass the largest remaining value pins the packet at base + its index * size.
- */
-#ifdef NON_MATCHING
-NON_MATCHING void func_800AF0F8(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed) {
+/* Depth-sorts and links `count` primitives of `size` bytes into the battle cell at `(pos_x, pos_y)` with layer bias `seed`, or rolls back `g_GfxPrimCursor` when out of cell or arena bounds. */
+/* func_800AF0F8 */
+MATCH void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed) {
     u8*    cursor;
     u8*    next;
     P_TAG* packet;
@@ -147,15 +145,16 @@ NON_MATCHING void func_800AF0F8(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 
     u32    buffer;
     s32    tile_x;
     s32    tile_y;
+    u32    frac_x;
 
     tile_x = (pos_x >> 16) - g_AreaTileOriginX;
+    frac_x = pos_x & HALF_MASK;
+    /* FAKE: keeps tile_x ahead of tile_y without raising its ref count above seed; pure C best 4 rows. */
+    FAKE_BARRIER();
     tile_y = (pos_y >> 16) - g_AreaTileOriginY;
-    if (pos_x & HALF_MASK) {
+    if (frac_x) {
         tile_y += 1;
     }
-    /* FAKE: keeps tile_x in its own pseudo so the sum lands in a fresh register, as Area_CellAddPrim. */
-    tile_x++;
-    tile_x--;
     cell = tile_x;
     cell += tile_y;
     addend = seed & BYTE_MASK;
@@ -187,7 +186,7 @@ NON_MATCHING void func_800AF0F8(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 
                     offset       = (buffer + 4) * 8 + total * 0x30;
                     packet       = *(P_TAG**)(D_80142CC4 + offset);
                     setaddr(packet, address);
-                    *(u8**)(D_80142CC4 + offset) = (u8*)address;
+                    *(P_TAG**)(D_80142CC4 + offset) = (P_TAG*)address;
                 }
             }
         } else {
@@ -195,9 +194,6 @@ NON_MATCHING void func_800AF0F8(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 
         }
     }
 }
-#else
-INCLUDE_ASM(func_800AF0F8);
-#endif
 
 /* func_800AF2B4 */
 MATCH void Battle_MoveRangeToward(BattleRange* target, s32 step) {
