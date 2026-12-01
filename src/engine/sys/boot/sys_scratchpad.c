@@ -152,7 +152,7 @@ MATCH void func_8015B2AC(s16* out, s32* in) {
     long    flag;
 
     vec = D_80149BF0;
-    setVector(&D_801481D8, D_801481E0, D_801481E2, D_801481E4);
+    setVector(&D_801481D8, g_AreaCameraBias.vx, g_AreaCameraBias.vy, g_AreaCameraBias.vz);
     PushMatrix();
     RotMatrix(&D_801481D8, &matrix);
     TransMatrix(&matrix, &vec);
@@ -160,7 +160,7 @@ MATCH void func_8015B2AC(s16* out, s32* in) {
     SetTransMatrix(&matrix);
     rot.vy = 0;
     rot.vx = 0;
-    rot.vz = D_801481E6;
+    rot.vz = g_AreaCameraBias.pad;
     RotTrans(&rot, &vec, &flag);
     setVector(&rot, in[0], in[1], in[2]);
     RotMatrix(&rot, &matrix);

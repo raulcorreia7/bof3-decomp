@@ -294,6 +294,7 @@ g_PartyActors = { addr = 0x80147A58, source = "The four party actor rows after g
 g_AreaFocus = { addr = 0x80147A8C, size = 0xC, alias = true, source = "The area's focus point in 16.16; the area placement and scene camera code copy it to actors and scroll targets." }
 g_AreaFocusY = { addr = 0x80147A90, source = "Y focus of the area." }
 g_ActorTurnRamps = { addr = 0x80147CB8, type = "ActorTurnRamp", size = 0x50, source = "The turn ramps of the four party slots and one non-party slot: the steps and frame counts that turn an actor's angle words over several frames." }
+g_AreaCameraBias = { addr = 0x801481E0, type = "SVECTOR", size = 0x8, source = "Per-area camera rotation bias: Camera_StepX, Camera_StepY and Camera_StepZ add its x, y and z to the camera target to form the view angle D_801481D8; the area change copies it from the area load record as one 8-byte block." }
 g_CameraAngleStepValue = { addr = 0x801481F0, source = "Camera_StepAngle: the angle (vz) being stepped, 16.16" }
 g_CameraAngleStepFrames = { addr = 0x801481F4, source = "Camera_StepAngle: the frames left" }
 g_CameraAngleStepDelta = { addr = 0x80148200, source = "Camera_StepAngle: the per-frame delta added to the value" }
