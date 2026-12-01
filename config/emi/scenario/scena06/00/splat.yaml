@@ -1,13 +1,19 @@
 sha1: e08c1476574bab8ff2bb375c278b68238ddff401
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801F6C00
     align: 4
-    section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
+  - name: main
+    type: code
+    start: 0x4
+    vram: 0x801F6C04
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x4, .rodata, scene_frame]
       - [0x38, .rodata, scene_modes_fill]
       - [0x3C, .rodata, wyndia_castle]
@@ -35,14 +41,7 @@ segments:
       - [0x470C, c, battle_28]
       - [0x5898, c, rhapala_checkpoint]
       - [0x6138, c, scenario_triggers]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x77BC
-    vram: 0x801FE3BC
-    align: 4
-    subsegments:
       - [0x77BC, bin, g_PartySlotSelection]
-      - [0x77E4, .data, scene_state_handlers]
+      - [0x77E4, .data, rhapala_dock]
       - [0x782C, bin, g_SceneActorDispatch]
   - [0x78F4]

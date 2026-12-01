@@ -2,7 +2,7 @@
 #include "scena05_00.h"
 #include "area/map.h"
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8564 */
 MATCH void Scene_ContestOuterPart1Run(void) {
@@ -73,7 +73,7 @@ MATCH void Scene_ContestOuterPart1Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F87C4 */
 MATCH void Scene_ContestOuterPart2Run(void) {
@@ -221,7 +221,7 @@ MATCH void Scene_ContestOuterPart2Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8B94 */
 MATCH void Scene_ContestOuterPart3Run(void) {
@@ -255,7 +255,7 @@ MATCH void Scene_ContestOuterPart4Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8CAC */
 MATCH void Scene_ContestOuterPart5Run(void) {
@@ -309,7 +309,7 @@ MATCH void Scene_ContestOuterPart5Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8EB0 */
 MATCH void Scene_ContestOuterPart6Run(void) {
@@ -382,7 +382,7 @@ MATCH void Scene_ContestOuterPart6Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F9148 */
 MATCH void Scene_ContestOuterPart7Run(void) {
@@ -449,3 +449,28 @@ MATCH void Scene_ContestOuterPart8Run(void) {
 /* func_801F937C */
 MATCH void Scene_ModeIdle_801F937C(void) {
 }
+
+Callback g_SceneFrameHandlers[3]  = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};
+Callback g_SceneStateHandlers[23] = {Scene_ModeIdle,
+                                     func_801F8430,
+                                     Scene_ModeIdle_801F8554,
+                                     Scene_ModeIdle_801F855C,
+                                     Scene_ContestOuterPart1Run,
+                                     Scene_ContestOuterPart2Run,
+                                     Scene_ContestOuterPart3Run,
+                                     Scene_ContestOuterPart4Run,
+                                     Scene_ContestOuterPart5Run,
+                                     Scene_ContestOuterPart6Run,
+                                     Scene_ContestOuterPart7Run,
+                                     Scene_ContestOuterPart8Run,
+                                     Scene_ModeIdle_801F937C,
+                                     func_801F9384,
+                                     func_801F96E0,
+                                     Scene_ModeIdle_801F989C,
+                                     Scene_ContestFirstFightRun,
+                                     Scene_EmitaiFightRun,
+                                     Scene_GarrFightPart1Run,
+                                     Scene_GarrFightPart2Run,
+                                     func_801FC380,
+                                     func_801FC6A8,
+                                     func_801FC778};

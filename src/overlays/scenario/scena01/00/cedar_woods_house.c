@@ -3,8 +3,8 @@
 #include "area/map.h"
 #include "menu/panel.h"
 
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801FA844 */
 MATCH static void Scene_CedarWoodsHousePart1Run(void) {
@@ -301,8 +301,8 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
     }
 }
 
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801FB218 */
 MATCH static void Scene_CedarWoodsHousePart2Run(void) {
@@ -410,8 +410,8 @@ MATCH static void Scene_CedarWoodsHousePart2Run(void) {
     }
 }
 
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801FB5BC */
 MATCH static void Scene_CedarWoodsHousePart3Run(void) {
@@ -533,8 +533,8 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
 }
 
 #include "shared/etc.h"
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801FBB1C */
 MATCH static void Scene_CedarWoodsHousePart4Run(void) {

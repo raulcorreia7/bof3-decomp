@@ -169,7 +169,7 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
 MATCH void func_801FCB80(s32 variant) {

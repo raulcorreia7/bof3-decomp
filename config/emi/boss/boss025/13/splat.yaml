@@ -13,7 +13,7 @@ segments:
     subsegments:
       - [0x0, bin, g_EmiOverlayHeader]
       - [0x4, .rodata, beyd_training_fights]
-      - [0x4C, .rodata, g_BossBeydTurnCounterFormat]
+      - [0x4C, .rodata, boss_beyd_turn_counter_format]
       - [0x50, c, beyd_training_fights]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

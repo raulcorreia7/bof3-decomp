@@ -2,7 +2,7 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F8740 */
@@ -125,7 +125,7 @@ MATCH static void Scene_Battle8Part1Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8C78 */
 MATCH static void Scene_Battle8Part2Run(void) {
@@ -218,7 +218,7 @@ MATCH static void Scene_Battle8Part2Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F9134 */
 MATCH static void Scene_Battle8Part3Run(void) {
