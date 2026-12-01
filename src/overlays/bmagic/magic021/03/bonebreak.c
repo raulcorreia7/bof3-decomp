@@ -28,7 +28,7 @@ MATCH static void BMagic_BonebreakStart(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
-    index  = Battle_AllocEffect(1, 9) & BYTE_MASK;
+    index  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 9) & BYTE_MASK;
     active = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
         BattleWorkImage* image;

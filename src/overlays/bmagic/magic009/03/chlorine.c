@@ -22,7 +22,7 @@ MATCH static void BMagic_ChlorineStart(void) {
         g_BattleEnemyBattlers[active - BATTLE_PARTY_CHARACTERS_COUNT].unk_4B = 0xFF;
     }
     Battle_SelectActiveBattlerScript(0x2C, 6);
-    index  = Battle_AllocEffect(1, 42) & BYTE_MASK;
+    index  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 42) & BYTE_MASK;
     active = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
         BattleWorkImage* image;
@@ -67,7 +67,7 @@ MATCH static void BMagic_ChlorineRelease(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         i = 0;
         do {
-            slot                               = Battle_AllocEffect(1, 42) & BYTE_MASK;
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 42) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
             g_BattleEffects[slot].param.tick   = i;

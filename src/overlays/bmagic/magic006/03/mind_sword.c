@@ -21,7 +21,7 @@ MATCH static void BMagic_MindSwordStart(void) {
     SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 4; i++) {
-        slot                               = Battle_AllocEffect(1, 83) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 83) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].param.tick   = i;
@@ -140,7 +140,7 @@ MATCH void BMagic_MindSwordBladeBurst(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         i = 0;
         do {
-            slot                               = Battle_AllocEffect(1, 83);
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 83);
             g_BattleEffects[slot].target.party = g_BattleEffectBattler;
             g_BattleEffects[slot].header.mode  = 1;
             g_BattleEffects[slot].param.tick   = i;
@@ -148,7 +148,7 @@ MATCH void BMagic_MindSwordBladeBurst(void) {
             g_BattleEffects[slot].arg.count = RANDOM_MASK(0xF) + 1;
             g_BattleEffectBattler->param.tick += 1;
         } while (i < 8);
-        slot                               = Battle_AllocEffect(1, 83);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 83);
         g_BattleEffects[slot].target.party = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = 2;
         g_BattleEffectBattler->param.tick += 1;

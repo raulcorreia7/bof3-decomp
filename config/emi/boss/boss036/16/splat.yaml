@@ -4,27 +4,20 @@ symbol_owners:
   - emi/battle/battle/03
   - emi/boss/boss036/16
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x800C1800
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_EmiOverlayHeader]
-      - [0x10, c, boss036_16]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x820
-    vram: 0x800C2020
+    start: 0x10
+    vram: 0x800C1810
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x820, bin, D_800C2020]
-      - [0x82C, bin, D_800C202C]
-      - [0x834, bin, g_BossModeHandlers]
-      - [0x864, .data, boss_step_handlers]
-      - [0x880, bin, g_BossModeEnemy2Handlers]
-      - [0x8B0, .data, boss_enemy_script_enemy2_mode_handlers]
-      - [0x8BC, bin, g_BossEnemy3ModeHandlers]
+      - [0x10, c, boss036_16]
+      - [0x820, .data, boss036_16]
   - [0x8C0]

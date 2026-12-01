@@ -1,13 +1,19 @@
 sha1: 63c398c3831ab9bfad347a9d640f1d9ef4344fa3
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801CE400
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
+  - name: main
+    type: code
+    start: 0x4
+    vram: 0x801CE404
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x4, c, plchar_turn_script]
       - [0x114, c, plchar_poll_script_request]
       - [0x738, c, plchar_walk_step]
@@ -15,17 +21,5 @@ segments:
       - [0xE4C, c, plchar_probe_cell_spawn]
       - [0x1044, c, plchar_spawn_actor]
       - [0x136C, c, plchar_spawned_actor_turn]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x16B8
-    vram: 0x801CFAB8
-    align: 4
-    subsegments:
-      - [0x16B8, bin, g_PlCharMomoRouteModeHandlers]
-      - [0x16C4, .data, plchar_link_slot_mode_handlers]
-      - [0x16D0, bin, g_PlCharRyuAdultRouteModeHandlers]
-      - [0x16DC, .data, plchar_walk_probe_mode_handlers]
-      - [0x16E8, bin, g_PlCharNinaAdultRouteModeHandlers]
-      - [0x16F4, .data, plchar_spawned_actor_turn_mode_handlers]
+      - [0x16B8, .data, plchar_spawned_actor_turn]
   - [0x1714]

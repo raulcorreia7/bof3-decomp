@@ -18,7 +18,7 @@ MATCH static void BMagic_AstralWarpStart(void) {
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 0);
     for (i = 0; i < 6; i++) {
-        index = Battle_AllocEffect(1, 33);
+        index = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 33);
         Effect_CopyActiveBattlerToSlot(index);
         work                                            = SELF(PartyMember);
         g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;

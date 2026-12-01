@@ -19,7 +19,7 @@ MATCH static void BMagic_GeoBreathStart(void) {
     SELF(PartyMember)->arg.count   = 0x38;
     SELF(PartyMember)->header.mode += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    slot                               = Battle_AllocEffect(1, 97) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 97) & BYTE_MASK;
     g_BattleEffects[slot].target.party = g_Self;
     g_BattleEffects[slot].header.mode  = 0;
     SELF(PartyMember)->param.tick += 1;

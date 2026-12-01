@@ -101,7 +101,7 @@ MATCH void func_800C1B40(void) {
 MATCH static void func_800C1BA8(void) {
     u32 slot;
 
-    slot                               = Battle_AllocEffect(1, 93) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 93) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     SELF(PartyMember)->timer += 1;
     SELF(PartyMember)->header.mode += 1;

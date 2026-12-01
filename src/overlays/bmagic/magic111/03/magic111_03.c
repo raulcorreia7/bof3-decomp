@@ -15,7 +15,7 @@ MATCH static void func_801EEC7C(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
-    index = Battle_AllocEffect(1, 87) & BYTE_MASK;
+    index = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 87) & BYTE_MASK;
     Effect_CopyActiveBattlerToSlot(index);
     work                                = SELF(PartyMember);
     g_BattleEffects[index].header.mode  = 0;
@@ -24,12 +24,12 @@ MATCH static void func_801EEC7C(void) {
     g_BattleEffects[index].effect_type  = 87;
     g_BattleEffects[index].target.party = work;
     SELF(PartyMember)->param.tick++;
-    index                               = Battle_AllocEffect(1, 87) & BYTE_MASK;
+    index                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 87) & BYTE_MASK;
     work                                = SELF(PartyMember);
     g_BattleEffects[index].header.mode  = 1;
     g_BattleEffects[index].target.party = work;
     SELF(PartyMember)->param.tick++;
-    index                               = Battle_AllocEffect(1, 87) & BYTE_MASK;
+    index                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 87) & BYTE_MASK;
     owner                               = SELF(PartyMember);
     g_BattleEffects[index].header.mode  = 2;
     g_BattleEffects[index].target.party = owner;

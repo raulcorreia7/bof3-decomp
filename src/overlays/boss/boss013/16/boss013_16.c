@@ -16,9 +16,9 @@ MATCH static void Boss_RunMode(void) {
 }
 
 MATCH void func_800C1860(void) {
-    g_BattleCurrentEnemy->script         = &D_800C25D8;
+    g_BattleCurrentEnemy->script         = D_800C25D8;
     g_BattleCurrentEnemy->script_handler = func_800C18FC;
-    g_BattleCurrentEnemy->sound_ids      = &D_800C2608;
+    g_BattleCurrentEnemy->sound_ids      = D_800C2608;
     SELF(PartyMember)->header.mode       = 2;
     if (g_Battle.encounter == 0xD) {
         g_BattleCurrentEnemy->base.max_hp  = 0xFFFF;
@@ -79,9 +79,9 @@ MATCH static void Boss_RunMode_800C1A34(void) {
 }
 
 MATCH static void func_800C1A78(void) {
-    g_BattleCurrentEnemy->script         = &D_800C25E4;
+    g_BattleCurrentEnemy->script         = D_800C25E4;
     g_BattleCurrentEnemy->script_handler = Boss_EnemyScriptMode;
-    g_BattleCurrentEnemy->sound_ids      = &D_800C2610;
+    g_BattleCurrentEnemy->sound_ids      = D_800C2610;
     SELF(PartyMember)->header.mode       = 2;
     if (g_Battle.encounter == 0xD) {
         g_BattleCurrentEnemy->base.max_hp  = 0xFFFF;
@@ -221,7 +221,7 @@ MATCH void func_800C1F24(void) {
     D_800C26E0 = 0;
     Party_MemberLoadSprite(CHAR_ID_NINA_YOUNG, 1);
     SELF(PartyMember)->unk_29    = 4;
-    g_BattleCurrentEnemy->script = &D_800C25FC;
+    g_BattleCurrentEnemy->script = D_800C25FC;
     Script_Select((SELF(PartyMember)->facing + 4) & BYTE_MASK);
     flags = &g_Battle.boss_flags;
     *flags |= 0x40;
@@ -285,7 +285,7 @@ MATCH static u8 func_800C2138(u32 mode) {
             SELF_SET(&D_801EB860);
             g_BattleCurrentEnemy = (EnemyBattler*)&D_801EB860;
             Party_MemberLoadSprite(1, 1);
-            g_BattleCurrentEnemy->script = &D_800C25FC;
+            g_BattleCurrentEnemy->script = D_800C25FC;
             SELF(PartyMember)->unk_29    = 4;
             Script_Select((SELF(PartyMember)->facing + 4) & BYTE_MASK);
             *flags |= 0x40;
@@ -353,3 +353,36 @@ MATCH static void func_800C243C(void) {
         g_Game.battle_order = 7;
     }
 }
+
+u8 D_800C25D8[12] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
+
+u8 D_800C25E4[12] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
+
+u8 D_800C25F0[12] = {0x05, 0x85, 0x01, 0x81, 0x05, 0x05, 0x01, 0x81, 0x05, 0x85, 0x00, 0x00};
+
+u8 D_800C25FC[12] = {0x05, 0x05, 0x0D, 0x0D, 0x11, 0x11, 0x01, 0x01, 0x05, 0x05, 0x00, 0x00};
+
+u16 D_800C2608[4] = {0x0600, 0x0600, 0x0602, 0xFFFF};
+
+u16 D_800C2610[4] = {0x0600, 0x0600, 0x0603, 0xFFFF};
+
+u16 D_800C2618[4] = {0x0601, 0x0601, 0x0400, 0xFFFF};
+
+Callback g_BossModeHandlers[12] = {func_800C1860,      Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
+                                   Battle_EnemyRunHit, Battle_EnemyRunCast,   Battle_EnemyRunAction,     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+
+Callback D_800C2650[3] = {func_800C1934, func_800C1A04, Boss_DoNothing};
+
+Callback D_800C265C[12] = {func_800C1A78,      Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
+                           Battle_EnemyRunHit, Battle_EnemyRunCast,   Battle_EnemyRunAction,     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+
+Callback g_BossEnemyScriptModeHandlers[3] = {func_800C1B4C, func_800C1C4C, Boss_DoNothing_800C1CBC};
+
+Callback g_BossModeEnemy2Handlers[12] = {func_800C1D08,      Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle, Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
+                                         Battle_EnemyRunHit, Battle_EnemyRunCast,   Battle_EnemyRunAction,     Boss_RunStepEnemy2,  Battle_EnemyDoNothing,       func_801E5288};
+
+Callback g_BossEnemy2StepHandlers[3] = {func_800C1D9C, func_800C1DF4, Battle_EnemyEndEscape};
+
+Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {func_800C1E90, func_800C1F24, Boss_DoNothing_800C2004};
+
+u8 D_800C26E0 = 0x00;

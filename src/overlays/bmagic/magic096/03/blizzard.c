@@ -21,7 +21,7 @@ MATCH static void BMagic_BlizzardStart(void) {
     SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 16; i++) {
-        slot                               = Battle_AllocEffect(1, 76) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 76) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].arg.count    = D_801F0498[i] + 1;
         g_BattleEffects[slot].pick.variant = i;

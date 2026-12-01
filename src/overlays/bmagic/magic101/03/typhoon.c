@@ -40,7 +40,7 @@ MATCH void BMagic_TyphoonStart(void) {
     SELF(PartyMember)->header.mode += 1;
     counter = 0;
     do {
-        slot                               = Battle_AllocEffect(1, 27) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 27) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].pick.variant = counter;

@@ -4,39 +4,24 @@ symbol_owners:
   - emi/battle/battle/03
   - emi/boss/boss025/13
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x800C1800
     align: 4
-    section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, bin, g_EmiOverlayHeader]
+  - name: main
+    type: code
+    start: 0x4
+    vram: 0x800C1804
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x4, .rodata, beyd_training_fights]
       - [0x4C, .rodata, boss_beyd_turn_counter_format]
       - [0x50, c, beyd_training_fights]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x1974
-    vram: 0x800C3174
-    align: 4
-    subsegments:
-      - [0x1974, bin, g_BossBeydEnemyScript]
-      - [0x1980, bin, D_800C3180]
-      - [0x198C, bin, g_BossBeydEnemyActions]
-      - [0x1994, bin, D_800C3194]
-      - [0x199C, bin, g_BossModeHandlers]
-      - [0x19CC, bin, g_BossStepHandlers]
-      - [0x19E4, .data, boss_beyd_enemy_script_mode_handlers]
-      - [0x19F0, bin, g_BossModeEnemy2Handlers]
-      - [0x1A20, bin, g_BossEnemy2StepHandlers]
-      - [0x1A38, .data, boss_enemy_script_enemy2_mode_handlers]
-      - [0x1A44, bin, g_BossEnemy3ModeHandlers]
-      - [0x1A74, .data, boss_enemy3_step_handlers]
-      - [0x1A7C, bin, g_BossBeydStepHandlers]
-      - [0x1A94, .data, boss_enemy_script_enemy3_mode_handlers]
-      - [0x1AA8, bin, D_800C32A8]
+      - [0x1974, .data, beyd_training_fights]
       - [0x1AB4, bin, D_800C32B4]
       - [0x1AB8, bin, D_800C32B8]
   - [0x1ABC]
