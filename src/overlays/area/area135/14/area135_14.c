@@ -80,7 +80,7 @@ MATCH void func_801F2D20(void) {
     poly->x3 = right;
     poly->x0 = left;
     poly->x2 = left;
-    if (poly->y3 >= 240) {
+    if (poly->y3 >= SCREEN_HEIGHT) {
         poly->y3 = 240;
         poly->y2 = 240;
     } else {
