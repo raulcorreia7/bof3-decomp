@@ -43,9 +43,7 @@ MATCH static void Boss_EndEntrance(void) {
 }
 
 /* func_800C197C */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 MATCH void func_800C19B4(void) {
     if (g_Game.members[0].u.turn.command.target == 4) {

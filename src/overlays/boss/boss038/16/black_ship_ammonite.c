@@ -54,9 +54,7 @@ MATCH void Boss_AmmoniteRunStep(void) {
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"
 
 /* func_800C19E4 */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 /* func_800C1A1C */
 MATCH void Boss_DoNothing_800C1A1C(void) {

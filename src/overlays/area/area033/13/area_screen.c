@@ -56,9 +56,7 @@ MATCH static void Area_RunStep(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* func_801F35C0 */
-MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[0]);
-}
+#include "overlays/area/shared/Area_RunSubStep.h"
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 

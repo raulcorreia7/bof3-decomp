@@ -107,9 +107,7 @@ MATCH static void func_800C1BD4(void) {
 }
 
 /* func_800C1CA4 */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 MATCH static void func_800C1CDC(void) {
     if (g_BattleCurrentEnemy->hp == 65535) {

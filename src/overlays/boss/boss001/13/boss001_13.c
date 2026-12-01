@@ -135,9 +135,7 @@ MATCH void func_800C1DE0(void) {
 }
 
 /* func_800C1E00 */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 /* func_800C1E38 */
 MATCH void Boss_DoNothing_800C1E38(void) {

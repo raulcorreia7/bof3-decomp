@@ -49,9 +49,7 @@ MATCH void func_800C191C(void) {
 }
 
 /* func_800C19C8 */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 MATCH void func_800C1A00(void) {
     EnemyBattler* work;

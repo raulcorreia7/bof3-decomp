@@ -66,9 +66,7 @@ MATCH void func_800C1A54(void) {
 #include "overlays/boss/shared/Boss_RaiseEffectPlaying.h"
 
 /* func_800C1AF0 */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 /* func_800C1B28 */
 MATCH static void Boss_DoNothing(void) {

@@ -66,9 +66,7 @@ MATCH static void Boss_StepScriptAnimation(void) {
 }
 
 /* func_800C1BBC */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 /* func_800C1BF4 */
 MATCH static void Boss_DoNothing(void) {

@@ -37,9 +37,7 @@ MATCH void Boss_StartDeath(void) {
 }
 
 /* func_800C198C */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 /* Boss_EmitaiClearAction */
 /* func_800C19C4 */
