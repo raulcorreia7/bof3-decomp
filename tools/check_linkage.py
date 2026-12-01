@@ -29,7 +29,6 @@ import check_sources
 from bof3.core.io import repo_layout
 from bof3.source import ctext, decls
 
-
 RULES = (
     "static-vs-header",
     "static-used-elsewhere",
@@ -124,7 +123,7 @@ def analyze(
     texts = {n: drop_dead(t) for n, t in texts.items()}
     tree = decls.Tree(texts)
     BODIES.clear()
-    for name, found_decls in tree.decls.items():
+    for found_decls in tree.decls.values():
         for d in found_decls:
             if (
                 d.kind == "def"
@@ -132,7 +131,6 @@ def analyze(
                 and not ({"inline", "INLINE"} & marks(texts, d))
             ):
                 BODIES.add(d.file)
-    views = tree.views()
     units = sorted(n for n in texts if n.endswith(".c"))
     closure = {u: tree.closure(u) for u in units}
     image = lambda path, _keys=None: images.get(path, "")  # noqa: E731
@@ -234,7 +232,7 @@ def analyze(
                     )
         # 5
         shapes = {}
-        for p, m in header_protos:
+        for p, _ in header_protos:
             if p.unspecified:
                 continue
             if shapes and not any(
