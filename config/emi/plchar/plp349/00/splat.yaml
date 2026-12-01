@@ -1,27 +1,23 @@
 sha1: 960ec0aa0340aa229c9b0c04690a0b7a4ac64ef7
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801CE400
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
+  - name: main
+    type: code
+    start: 0x4
+    vram: 0x801CE404
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x4, c, plchar]
       - [0x114, c, plchar_run_personal_action]
       - [0x5F4, c, plchar_linked_actor]
       - [0xD84, c, plchar_probe_facing_blocked]
       - [0x1038, c, plchar_run_step_script]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x11EC
-    vram: 0x801CF5EC
-    align: 4
-    subsegments:
-      - [0x11EC, bin, g_PlCharTeepoRouteModeHandlers]
-      - [0x11F8, .data, plchar_personal_action_mode_handlers]
-      - [0x1220, bin, g_PlCharReiRouteModeHandlers]
-      - [0x122C, .data, plchar_route_mode_handlers]
+      - [0x11EC, .data, plchar_run_step_script]
   - [0x1244]
