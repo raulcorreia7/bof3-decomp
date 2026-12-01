@@ -32,9 +32,7 @@ MATCH void Boss_DoNothing_800C1904(void) {
 }
 
 /* func_800C190C */
-MATCH static void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(g_BossModeEnemy2Handlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
 MATCH void func_800C1950(void) {
     EnemyBattler* work;

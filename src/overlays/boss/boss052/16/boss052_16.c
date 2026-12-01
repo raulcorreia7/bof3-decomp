@@ -100,9 +100,7 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C1D54 */
-MATCH static void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(g_BossModeEnemy2Handlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
 #include "overlays/boss/shared/Boss_RunSubStep.h"
 

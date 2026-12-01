@@ -144,9 +144,7 @@ MATCH void Boss_DoNothing_800C1CD0(void) {
 }
 
 /* func_800C1CD8 */
-MATCH static void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(g_BossModeEnemy2Handlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
 /* func_800C1D1C */
 MATCH static void Boss_InitEnemyScriptEnemy2(void) {

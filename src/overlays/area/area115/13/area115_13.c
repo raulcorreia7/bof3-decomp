@@ -140,9 +140,7 @@ MATCH static void func_801F30F0(void) {
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
 /* func_801F3420 */
-MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_NextStep.h"
 

@@ -28,9 +28,7 @@ MATCH void func_801F305C(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F338C */
-MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_NextStep.h"
 

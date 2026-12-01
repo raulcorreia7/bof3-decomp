@@ -282,9 +282,7 @@ MATCH static void Area_StartPaletteAnimation_801F39B4(void) {
 }
 
 /* func_801F3A24 */
-MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 MATCH static void func_801F3A68(void) {
     SELF(Actor)->pos.x.fixed = g_Actors[SELF(Actor)->option_flags].pos.x.fixed;

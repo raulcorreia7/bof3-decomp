@@ -41,9 +41,7 @@ MATCH void func_800C190C(void) {
 }
 
 /* func_800C1950 */
-MATCH static void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(g_BossModeEnemy2Handlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
 /* func_800C1994 */
 MATCH static void Boss_InitEnemyActionEnemy2(void) {

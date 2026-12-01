@@ -316,9 +316,7 @@ MATCH bool Area_IsMemberNearBoxes(void) {
 }
 
 /* func_801F3E14 */
-MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_SnapToGround.h"
 
