@@ -416,8 +416,8 @@ MATCH static void Scene_Mode6Run(void) {
             }
             SYS_SetFlag(g_SceneFlags, 0x16);
             func_8019FA28(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(0x8), TO_COORD(0xC), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
-            g_GameEntryMode      = UI_MODE_WHITE_OUT;
-            g_GameRequestType    = UI_MODE_WHITE_IN;
+            g_GameEntryMode      = 8;
+            g_GameRequestType    = 9;
             g_GamePrevSelection  = 0x5F;
             g_ScenarioState.step = 0x32;
             break;

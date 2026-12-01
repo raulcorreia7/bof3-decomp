@@ -85,10 +85,10 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     }
 
     for (i = 0; i < 10; i++) {
-        UI_SpriteDraw(task->pos.vx + (i + 5) * 8, task->pos.vy, 1, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + (i + 5) * 8, task->pos.vy, UI_SPRITE_FRAME_TOP_EDGE, UI_SPRITE_ALT_PAGE);
     }
     for (i = 0; i < 15; i++) {
-        UI_SpriteDraw(task->pos.vx, task->pos.vy + (i + 3) * 8, 4, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx, task->pos.vy + (i + 3) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 24, 0x16, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 12; i++) {
@@ -105,7 +105,7 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     }
     UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 144, 0x1D, UI_SPRITE_ALT_PAGE);
     if (task->v.items.group == ITEM_CATEGORY_VITAL) {
-        UI_SpriteDraw(task->pos.vx + 8, task->pos.vy, 0x32, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + 8, task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
         UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
     }
 

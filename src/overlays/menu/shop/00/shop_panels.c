@@ -705,10 +705,10 @@ MATCH static void func_801E45C0(MenuPanelTask* task) {
     UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, g_ShopMasterLine1Run, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, g_ShopMasterLine2Run, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 5; i++) {
-        UI_SpriteDraw(((u16)task->pos.vx + (i + 5) * 8), (u16)task->pos.vy, 1, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(((u16)task->pos.vx + (i + 5) * 8), (u16)task->pos.vy, UI_SPRITE_FRAME_TOP_EDGE, UI_SPRITE_ALT_PAGE);
     }
     for (i = 0; i < 15; i++) {
-        UI_SpriteDraw((u16)task->pos.vx, ((u16)task->pos.vy + (i + 3) * 8), 4, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw((u16)task->pos.vx, ((u16)task->pos.vy + (i + 3) * 8), UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x18), 0x16, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 12; i++) {
@@ -719,7 +719,7 @@ MATCH static void func_801E45C0(MenuPanelTask* task) {
     for (i = 0; i < 12; i++) {
         UI_SpriteDraw(((u16)task->pos.vx + (i + 1) * 8), ((u16)task->pos.vy + 0x90), 0x1A, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(((u16)task->pos.vx + 8), (u16)task->pos.vy, 0x32, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(((u16)task->pos.vx + 8), (u16)task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw(((u16)task->pos.vx + 0x68), (u16)task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
     UI_ListDrawScrollbar(entries, task->v.rows.first, ((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x18), 9, 0x11, 0x74);
 }

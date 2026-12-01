@@ -675,7 +675,7 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScriptVars[0] == 1) {
                 Game_SetScriptActive();
                 func_8019FA28(AREA_ID_URKAN_TAPA_WORLD_MAP, TO_COORD(19), TO_COORD(37), AREA_ENTRY_MAP_LOADING);
-                g_GameRequestType    = UI_MODE_FADE_IN;
+                g_GameRequestType    = 1;
                 g_ScenarioState.step = 21;
             }
             break;
@@ -703,7 +703,7 @@ MATCH static void Scene_Mode3Run(void) {
                 g_ScenarioState.timer_06--;
             } else {
                 func_8019FA28(AREA_ID_RELAY_POINT_A_PORTAL, TO_COORD_HALF(12), TO_COORD(88), AREA_ENTRY_MAP_LOADING | FACING_UP);
-                g_GameEntryMode      = UI_MODE_FADE_OUT;
+                g_GameEntryMode      = 0;
                 g_ScenarioState.step = 24;
             }
             break;

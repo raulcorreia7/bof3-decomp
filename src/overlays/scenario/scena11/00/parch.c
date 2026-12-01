@@ -141,7 +141,7 @@ MATCH static void Scene_ParchPart1Run(void) {
             if (g_ScriptVars[0] != 6) {
                 break;
             }
-            Char_HPLose(0xFFFF, 7);
+            Char_HPLose(0xFFFF, CHAR_ID_RYU_ADULT);
             Game_ClearScriptActive();
             g_ScriptVars[1]          = 0;
             g_ScriptVars[2]          = 0;

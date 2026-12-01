@@ -1435,7 +1435,7 @@ MATCH static void func_801FAFA8(void) {
         case 26:
             if (g_ScriptVars[0] == 5) {
                 func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x440000, 0x38000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
-                g_GameEntryMode      = UI_MODE_FADE_OUT;
+                g_GameEntryMode      = 0;
                 g_ScenarioState.step = 0x1B;
             }
             break;

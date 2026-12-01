@@ -991,7 +991,7 @@ MATCH static void Scene_Mode3Run(void) {
             break;
         case 17:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Item_VitalAdd(9);
+                Item_VitalAdd(VITAL_ITEM_MEMO);
                 SND_BGMPause(0x3F);
                 SND_XAStartStream(2, 1);
                 D_80144908[0]        = 0;
@@ -1479,7 +1479,7 @@ MATCH static void Scene_Mode6Run(void) {
             g_GameFlags |= 0x80;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
             func_8019FA28(AREA_ID_STEEL_BEACH_MAP, 0x2A0000, 0x180000, AREA_ENTRY_MAP_LOADING);
-            g_GameRequestType    = UI_MODE_FADE_IN;
+            g_GameRequestType    = 1;
             g_ScenarioState.step = 0x12;
             break;
         case 18:
@@ -1491,7 +1491,7 @@ MATCH static void Scene_Mode6Run(void) {
             }
             func_801C1E3C(1);
             func_8019FA28(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000, AREA_ENTRY_MAP_LOADING);
-            g_GameEntryMode      = UI_MODE_FADE_OUT;
+            g_GameEntryMode      = 0;
             g_ScenarioState.step = 0x13;
             break;
         case 19:
@@ -1817,7 +1817,7 @@ MATCH static void Scene_Mode6Run(void) {
             func_801C1DF0(3);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
             func_8019FA28(AREA_ID_STEEL_BEACH_MAP, 0x2C0000, 0x370000, AREA_ENTRY_MAP_LOADING);
-            g_GameRequestType    = UI_MODE_FADE_IN;
+            g_GameRequestType    = 1;
             g_ScenarioState.step = 0x2E;
             break;
         case 46:
@@ -1956,7 +1956,7 @@ MATCH static void Scene_Mode7Run(void) {
                 g_SpawnedActors[D_801FE9D8].vx             = -0x2A4;
                 g_SpawnedActors[D_801FE9D8].layer          = 0x3E;
                 func_8019FA28(AREA_ID_ZIG_BOAT, TO_COORD(7), TO_COORD(92), AREA_ENTRY_MAP_LOADING | FACING_UP);
-                g_GameEntryMode      = UI_MODE_LONG_FADE_OUT;
+                g_GameEntryMode      = 0xD;
                 g_ScenarioState.step = 7;
             }
             break;

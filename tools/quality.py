@@ -156,6 +156,11 @@ ENUM_ARGS: dict[str, tuple[int, ...]] = {
     "EMI_ArchiveLoadFamily": (1,),  # EMIFamily
     "EMI_PartyLoadArchives": (3,),  # EMIFamily
     "Game_RequestAreaChange": (0,),  # AreaId
+    "func_8019FA28": (
+        0,
+    ),  # AreaId, the scenario overlays' spelling of Game_RequestAreaChange
+    "Item_VitalAdd": (0,),  # VitalItemId
+    "UI_SpriteDraw": (2,),  # UI_SPRITE_* ids (defines)
     "UI_ModeSet": (0,),  # UIMode
 }
 

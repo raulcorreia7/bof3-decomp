@@ -96,7 +96,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
 
                 loaded     = &g_EmiLoadedCharacterIndex;
                 D_801FE74C = *loaded;
-                EMI_PartyLoad(7, 4, 2, 0);
+                EMI_PartyLoad(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_GARR, EMI_FAMILY_PL);
                 if (D_801FE74C != *loaded) {
                     D_801FE74C = *loaded;
                     *loaded    = 0xFF;
@@ -118,7 +118,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
                     *loaded = D_801FE74C;
                     func_801C1DF0(0);
                     *loaded = 0xFF;
-                    EMI_PartyLoadCode(7, 4, 2);
+                    EMI_PartyLoadCode(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_GARR);
                     *loaded = D_801FE74C;
                 } else {
                     func_801C1DF0(0);
@@ -144,7 +144,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
         case 13:
             if (g_ScriptVars[0] == 1) {
                 func_8019FA28(AREA_ID_WYNDIA_WORLD_MAP, 0xF8000, 0x358000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
-                g_GameRequestType    = UI_MODE_FADE_IN;
+                g_GameRequestType    = 1;
                 g_GamePrevSelection  = 0xA2;
                 g_ScenarioState.step = 14;
             }
@@ -161,7 +161,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
             if (g_ScriptVars[0] == 0xD) {
                 SYS_SetFlag(g_SceneFlags, 0xA);
                 func_8019FA28(AREA_ID_DRAGNIER_WORLD_MAP, 0x180000, 0x270000, AREA_ENTRY_MAP_LOADING);
-                g_GameRequestType    = UI_MODE_FADE_IN;
+                g_GameRequestType    = 1;
                 g_GamePrevSelection  = 0xA2;
                 g_ScenarioState.step = 16;
             }

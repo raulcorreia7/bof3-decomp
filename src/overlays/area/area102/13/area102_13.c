@@ -203,7 +203,7 @@ MATCH static void Area_LeaningPillarHurt(void) {
         saved       = SELF(Actor);
         g_GameState = member;
         SELF_SET(member);
-        result = Char_CountEquipped(g_GameState->character_index, EQUIP_GROUP_ACCESSORY, 8);
+        result = Char_CountEquipped(g_GameState->character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_BALANCE_RING);
         if (result == 0) {
             if ((g_Characters[g_GameState->character_index].status & 0x20) == 0) {
                 Party_FlashDamage(PARTY_DAMAGE_COLOR_YELLOW);
