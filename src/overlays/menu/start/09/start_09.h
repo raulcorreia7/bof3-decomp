@@ -25,7 +25,6 @@
 #define TIM_HEADER_SIZE          0x08
 #define TIM_CLUT_BLOCK_SIZE      0x2C
 #define TIM_IMAGE_BLOCK_SIZE     0x8C
-#define TIM_ICON_SIZE            0xC0
 #define TIM_CLUT_COLORS          16
 #define TIM_IMAGE_WORDS          64
 #define TIM_ICON_COUNT           3
@@ -139,17 +138,6 @@ ASSERT_OFFSET(TimImageBlock, height, 0x0A);
 ASSERT_OFFSET(TimImageBlock, data, 0x0C);
 ASSERT_SIZE(TimImageBlock, TIM_IMAGE_BLOCK_SIZE);
 
-typedef struct {
-    TimHeader     header; /* 0x00 */
-    TimClutBlock  clut;   /* 0x08 */
-    TimImageBlock image;  /* 0x34 */
-} TimIcon;
-
-ASSERT_OFFSET(TimIcon, header, 0x00);
-ASSERT_OFFSET(TimIcon, clut, 0x08);
-ASSERT_OFFSET(TimIcon, image, 0x34);
-ASSERT_SIZE(TimIcon, TIM_ICON_SIZE);
-
 /* The memory card file header block: the PsyQ sample's _CARD. */
 typedef struct {
     char         magic[SAVE_MAGIC_SIZE];     /* 0x00 "SC" */
@@ -176,7 +164,7 @@ ASSERT_SIZE(SaveHeader, SAVE_HEADER_SIZE);
 /* Retail-address data symbols, in address order. */
 /* D_8018E990 */
 extern SaveFile g_SaveCardDirectory[];
-/* The asset span asset_save_icons holds three TimIcon records at 0x801EFE54, 0x801EFF14 and 0x801EFFD4. */
+/* The asset span asset_save_icons holds three TIM icons at 0x801EFE54, 0x801EFF14 and 0x801EFFD4. */
 extern u8       D_801EFE68[]; /* icon 0 clut.data */
 extern u8       D_801EFE94[]; /* icon 0 image.data */
 extern u8       D_801EFF54[]; /* icon 1 image.data */

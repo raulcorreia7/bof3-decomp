@@ -67,14 +67,11 @@
 #define LEVEL_GROWTH_LEVEL_COUNT       99
 
 #define PARTY_RECORD_STRIDE            0xa4
-#define MASTER_SKILLS_STRIDE           0x0c
 #define MASTER_STATS_STRIDE            0x06
 #define ENEMY_STRIDE                   0x88
 #define ENCOUNTER_STRIDE               0x09
 #define CHEST_STRIDE                   0x03
 #define FAIRY_STRIDE                   0x09
-#define MANILLO_ITEM_STRIDE            0x08
-#define MANILLO_STOCK_STRIDE           0x0a
 #define FAIRY_GIFT_STRIDE              0x04
 #define FAIRY_EXPLORE_STRIDE           0x02
 #define FAIRY_PRIZE_STRIDE             0x02

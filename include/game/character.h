@@ -278,12 +278,6 @@ typedef struct CharacterRoster {
 ASSERT_OFFSET(CharacterRoster, records, CHARACTER_BLOCK_RECORDS);
 ASSERT_SIZE(CharacterRoster, CHARACTER_BLOCK_RECORDS + 8 * PARTY_RECORD_STRIDE);
 
-typedef struct MasterSkills {
-    u8 skill_levels[MASTER_SKILL_COUNT][2];
-} MasterSkills;
-
-ASSERT_SIZE(MasterSkills, MASTER_SKILLS_STRIDE);
-
 typedef struct MasterStats {
     s8 hp_bonus;
     s8 ap_bonus;

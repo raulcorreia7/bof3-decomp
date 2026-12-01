@@ -17,8 +17,6 @@
 
 #define GENE_OBJECT_SIZE        0x01
 
-#define DRAGON_POINTERS_SIZE    0x28
-
 #define DRAGON_FORM_STATS_SIZE  0x0E
 
 /*
@@ -91,13 +89,6 @@ typedef struct Gene {
 } Gene;
 
 ASSERT_SIZE(Gene, GENE_OBJECT_SIZE);
-
-/* The ten per-gene pointers. Their owner and consumer are unverified. */
-typedef struct DragonPointers {
-    u32 pointer[10];
-} DragonPointers;
-
-ASSERT_SIZE(DragonPointers, DRAGON_POINTERS_SIZE);
 
 /* 0x800B4EE0: per-form multipliers plus nine resistances. */
 typedef struct DragonFormStats {

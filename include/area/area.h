@@ -21,8 +21,7 @@
  * The formats:
  *
  * - `AreaMapBundle` and its cell rows: map bundle.
- * - `AreaActorDef`, `AreaActorDefs`: scene/step table.
- * - `AreaScripts`, `AreaScriptSection`: area script table.
+ * - `AreaActorDef`: scene/step table.
  * - `Vec2U16`: a neighboring buffer; the area program owns it.
  *
  * The format sections are in @source: wiki:formats/area.
@@ -43,39 +42,35 @@
  * the AREA027 trail rows, the AREA028 slot rows and the AREA028 position ring
  * live there, each overlay reading its own shape of the same bytes. */
 
-#define AREA_MAP_BUNDLE_SIZE             0x30
+#define AREA_MAP_BUNDLE_SIZE            0x30
 
 /* The opcode mask of each record list's first byte: the +0x20 list keeps six
  * bits, the +0x22 list seven (Area_BundleRunOpcodes/Area_BundleRunRecords). */
-#define WORLD_BUNDLE_OPCODE_MASK         0x3F
-#define WORLD_BUNDLE_RECORD_OPCODE_MASK  0x7F
+#define WORLD_BUNDLE_OPCODE_MASK        0x3F
+#define WORLD_BUNDLE_RECORD_OPCODE_MASK 0x7F
 
 /* A scenario script owns the field while the active bit is set. */
-#define GAME_SCRIPT_ACTIVE()             (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE)
+#define GAME_SCRIPT_ACTIVE()            (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE)
 
-#define AREA_MAP_CELL_RECORD_SIZE        0x04
+#define AREA_MAP_CELL_RECORD_SIZE       0x04
 
-#define AREA_TILE_RECT_SIZE              0x04
+#define AREA_TILE_RECT_SIZE             0x04
 
-#define AREA_MAP_LIST_RECORD_HEADER_SIZE 0x04
+#define AREA_MAP_CELL_HEADER_SIZE       0x04
 
-#define AREA_MAP_CELL_HEADER_SIZE        0x04
+#define AREA_MAP_OBJECT_HEADER_SIZE     0x04
 
-#define AREA_MAP_OBJECT_HEADER_SIZE      0x04
-
-#define AREA_ACTOR_DEF_SIZE              0x08
-
-#define AREA_WORK_POINTERS_SIZE          0x10
+#define AREA_ACTOR_DEF_SIZE             0x08
 
 /* The palette arena: one 16 KB CLUT arena (256 units of 0x40 bytes) that the
  * area, ETC, BATTLE and BMAGIC families fill in slices, with a working copy the
  * engine uploads wholesale when `g_GfxPalettePending` is set (`@0x8014E22C`, 32 rows of
  * 0x200 bytes; `@0x8014E284` does the copy). `include/gfx/prim.h` names
  * the working copy. */
-#define AREA_PALETTE_ARENA               0x80033800u /* offset 0 in the arena */
-#define AREA_PALETTE_ARENA_33A00         0x80033A00u /* +0x200, 512 B; panel colors at +8 */
-#define AREA_PALETTE_ARENA_33C00         0x80033C00u /* +0x400, 512 B, BMAGIC/BATTLE */
-#define AREA_PALETTE_ARENA_33E00         0x80033E00u /* +0x600, 1024-6144 B, 200 archives */
+#define AREA_PALETTE_ARENA              0x80033800u /* offset 0 in the arena */
+#define AREA_PALETTE_ARENA_33A00        0x80033A00u /* +0x200, 512 B; panel colors at +8 */
+#define AREA_PALETTE_ARENA_33C00        0x80033C00u /* +0x400, 512 B, BMAGIC/BATTLE */
+#define AREA_PALETTE_ARENA_33E00        0x80033E00u /* +0x600, 1024-6144 B, 200 archives */
 #define AREA_PALETTE_ARENA_35800                         \
     0x80035800u /* +0x2000, 1024-3584 B, no literal    \
                                         * reader: reached through the base */
@@ -126,7 +121,7 @@ ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
 #define AREA_AUX_ID_FIRST          0xFCu
 #define AREA_AUX_ID_LAST           0x104u
 
-/* The area program's work memory (AreaWorkPointers.work). */
+/* The area program's work memory. */
 #define AREA_WORK                  0x800E4800u
 
 /* The work memory read as one layout: each task names the table it lays there for its effect. */
@@ -327,15 +322,6 @@ typedef union AreaTileRect {
 
 ASSERT_SIZE(AreaTileRect, AREA_TILE_RECT_SIZE);
 
-/* +0x20/+0x22 list entry header; the body follows as u32 words. */
-typedef struct AreaMapListHeader {
-    u8 operand[2];
-    u8 size; /* includes this 4-byte header */
-    u8 opcode;
-} AreaMapListHeader;
-
-ASSERT_SIZE(AreaMapListHeader, AREA_MAP_LIST_RECORD_HEADER_SIZE);
-
 /* +0x24 cell header; words_02 includes this header and its record chain. */
 typedef struct AreaMapCellHeader {
     u8  y_00;
@@ -352,31 +338,6 @@ typedef struct AreaMapObjectHeader {
 } AreaMapObjectHeader;
 
 ASSERT_SIZE(AreaMapObjectHeader, AREA_MAP_OBJECT_HEADER_SIZE);
-
-/* `0x800D3800` - the area script table, a table of actor animation streams: a
- * `u32` directory, then per section a `u16` slot table followed by its
- * records. Each record is one stream (see `Script_AnimStageStep`). `dir_size == 4 * L` is the
- * directory's own size, not an entry count: read as a count it overruns the
- * payload (`WORLD00/AREA016.EMI` slot 4: `u32[0] = 28`, `u32[29] = 0x240018` in
- * 2,708 bytes). The only reader is `exe/slus_004_22@0x8014D6DC`, which reaches
- * the block through `g_Scripts`: `section = u32[table + 4*lhu(work+0x2C)]`,
- * `record = table + section + u16[table + section + 2*lbu(work+0x4B)]`, stored to
- * `work+0x50`. The battle overlays swap `BATTLE_SCRIPT_TABLE` in for the duration of a
- * battle handler. */
-typedef struct AreaScripts {
-    u32 dir_size;          /* 0x00 - == 4 * L, the directory's own size */
-    u32 section_offset[1]; /* 0x04 - L-1 entries, block-relative, strictly increasing */
-} AreaScripts;
-
-ASSERT_SIZE(AreaScripts, 0x8);
-
-/* One section: `slot_size == 2 * M`, and the distinct `record_offset` values increase strictly and tile the section, one stream each. */
-typedef struct AreaScriptSection {
-    u16 slot_size;        /* 0x00 - == 2 * M */
-    u16 record_offset[1]; /* 0x02 - M entries, relative to the section base */
-} AreaScriptSection;
-
-ASSERT_SIZE(AreaScriptSection, 0x4);
 
 /* `0x800E3800` - the scene table: a `u32` count then 8-byte records.
  * `exe/slus_004_22@0x8014DD3C` copies `script_section` to work+0x2C;
@@ -404,26 +365,6 @@ typedef struct AreaActorDef {
 
 ASSERT_OFFSET(AreaActorDef, script_section, 0x07);
 ASSERT_SIZE(AreaActorDef, AREA_ACTOR_DEF_SIZE);
-
-typedef struct AreaActorDefs {
-    u32          count;      /* 0x00 - == (size - 4) / 8 in 200/200, count 4-51 */
-    AreaActorDef records[1]; /* 0x04 */
-} AreaActorDefs;
-
-ASSERT_SIZE(AreaActorDefs, 0xc);
-
-/* `0x801459F0` - the four pointers the loader publishes together. Each word has
- * its own name in the tree (`g_Scripts` the script table, `g_SceneActorDefs` the scene
- * records); this type is what a reader casts the address to when it wants all
- * four, so the words keep their own declarations. */
-typedef struct AreaWorkPointers {
-    u32 scripts;       /* 0x00 -> 0x800D3800 (swapped per battle handler) */
-    u32 scene_records; /* 0x04 -> 0x800E3804 */
-    u32 work;          /* 0x08 -> 0x800E4800 */
-    u32 code_base;     /* 0x0C -> 0x800F5000 */
-} AreaWorkPointers;
-
-ASSERT_SIZE(AreaWorkPointers, AREA_WORK_POINTERS_SIZE);
 
 #define AREA_SPAWN_SLOT_COUNT 8
 

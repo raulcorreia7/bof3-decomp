@@ -33,15 +33,6 @@ typedef enum CDState {
 /* The loader's step counter, a word in the bank mapped at 0x80140000 (EMI_LdrLoadVabBody, EMI_LdrLoadVabCues, EMI_LdrLoadSequence). */
 #define EMI_LOADER_STEP (*(volatile u32*)(D_80140000 + 0x646C))
 
-/* The load in flight: the disc sector it reads from, then its TOC row with `size` counting down. */
-typedef struct EMIActiveLoad {
-    u32         active_lba;
-    EMITocEntry entry;
-} EMIActiveLoad;
-
-ASSERT_OFFSET(EMIActiveLoad, entry, 0x04);
-ASSERT_SIZE(EMIActiveLoad, 0x14);
-
 /* The CD/EMI stream: the entry being transferred, its ring cursor, the CD callback state and the last sync result. */
 typedef struct EMIStream {
     /* 0x00 */ volatile u32 start_sector;

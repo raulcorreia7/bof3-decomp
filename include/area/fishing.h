@@ -38,26 +38,23 @@ ASSERT_SIZE(FishingEquipment, 0x03);
 /* D_80145026 */
 extern FishingEquipment g_FishingEquipment;
 
-#define FISHING_ROD_TABLE                  0x801E2748u
-#define FISHING_LURE_TABLE                 0x801E2720u
+#define FISHING_ROD_TABLE         0x801E2748u
+#define FISHING_LURE_TABLE        0x801E2720u
 
 /* One byte per fish, index order shared with the count table. */
-#define FISHING_CATCH_SAVE_OFFSET          0x90Cu
+#define FISHING_CATCH_SAVE_OFFSET 0x90Cu
 
-#define FISHING_RECORD_COUNT               32 /* func_801E0B6C walks all 32 bytes */
+#define FISHING_RECORD_COUNT      32 /* func_801E0B6C walks all 32 bytes */
 /* [inferred] the six rod accessories, ids 46 to 51; no code bounds the rod selector. */
-#define FISHING_ROD_COUNT                  6
-#define FISHING_ROD_STRIDE                 0x0a
-#define FISHING_LURE_STRIDE                0x14
-#define FISHING_POND_STRIDE                0x98 /* size of one entity-table record */
-#define FISHING_POND_ROWS                  30   /* entity-table record count */
+#define FISHING_ROD_COUNT         6
+#define FISHING_ROD_STRIDE        0x0a
+#define FISHING_LURE_STRIDE       0x14
+#define FISHING_POND_STRIDE       0x98 /* size of one entity-table record */
+#define FISHING_POND_ROWS         30   /* entity-table record count */
 
 /* Lure rows are 20 bytes. The notes span the three float-rate groups as
  * `+1..3`, `+4..7`, and `+8..11` while calling each a 16-bit value, so the
  * groups keep their byte spans and their widths stay unresolved. */
-#define FISHING_LURE_IDLE_FLOAT_OFFSET     0x01u
-#define FISHING_LURE_REELING_FLOAT_OFFSET  0x04u
-#define FISHING_LURE_SIDEWAYS_FLOAT_OFFSET 0x08u
 
 /* Rod table row; every field is one byte (@source: wiki:data/field#fairy-village-and-fishing). */
 typedef struct FishingRod {
@@ -75,19 +72,6 @@ typedef struct FishingRod {
 } FishingRod;
 
 ASSERT_SIZE(FishingRod, FISHING_ROD_STRIDE);
-
-typedef struct FishingLure {
-    u8 unk_00;
-    u8 idle_float[3];
-    u8 reeling_float[4];
-    u8 sideways_float[4];
-    u8 unk_0C[8];
-} FishingLure;
-
-ASSERT_SIZE(FishingLure, FISHING_LURE_STRIDE);
-ASSERT_OFFSET(FishingLure, idle_float, FISHING_LURE_IDLE_FLOAT_OFFSET);
-ASSERT_OFFSET(FishingLure, reeling_float, FISHING_LURE_REELING_FLOAT_OFFSET);
-ASSERT_OFFSET(FishingLure, sideways_float, FISHING_LURE_SIDEWAYS_FLOAT_OFFSET);
 
 /* D_80144FE4 */
 extern u8 g_FishingBestCatch[FISHING_RECORD_COUNT];

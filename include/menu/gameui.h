@@ -56,17 +56,6 @@ ASSERT_OFFSET(MessageState, cursor, 0x10);
 ASSERT_OFFSET(MessageState, scroll, 0x28);
 ASSERT_SIZE(MessageState, 0x2C);
 
-typedef struct AreaDrawState {
-    u8 actor_count;
-    u8 unk_01;
-    u8 flags;
-    u8 unk_03;
-} AreaDrawState;
-
-ASSERT_OFFSET(AreaDrawState, actor_count, 0x00);
-ASSERT_OFFSET(AreaDrawState, flags, 0x02);
-ASSERT_SIZE(AreaDrawState, 4);
-
 /* retail addresses */
 
 /* The menu header bar every screen draws at the top: geometry in pixels, y at its resting row. */
