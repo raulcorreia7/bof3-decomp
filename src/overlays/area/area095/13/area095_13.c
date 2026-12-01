@@ -109,3 +109,5 @@ MATCH static void func_801F336C(void) {
 
 #include "overlays/area/shared/Area_FlipStoredActorFacingX.h"
 #include "overlays/area/shared/Area_UpdateCameraHeight.h"
+
+Callback g_AreaStepHandlers[4] = {Area_FloorTilesStart, Area_FloorTilesWait, Area_FloorTilesCountdown, Area_SweepDepthStep};

@@ -58,3 +58,5 @@ MATCH static s32 Scene_Scenario19TestStepTrigger(void) {
 /* func_801F6DB4 */
 MATCH static void Scene_ModeIdle_801F6DB4(void) {
 }
+
+Callback D_801F6DD0[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};
