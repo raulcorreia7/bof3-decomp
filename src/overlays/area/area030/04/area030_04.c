@@ -2632,20 +2632,12 @@ MATCH void func_801D6598(void) {
     Script_Select(3);
 }
 
-/* Draws the area-030 HUD cell grid: steps the page timer, draws each of the 32 cells with its selected color,
- * and advances the page row when the timer expires. */
-#ifdef NON_MATCHING
-NON_MATCHING void func_801D6684(void) {
-    u8(*cells)[8];
-    u8* cell_ptr;
+/* Draws the area-030 HUD cell grid, steps the page timer and advances the page row when it expires. */
+MATCH void func_801D6684(void) {
     s32 row;
     s32 col;
-    s32 x;
-    s32 y;
-    s32 y_page;
     u8  page;
     u8  cell;
-    u8* text;
 
     if (SELF(FishingState)->step_index != 0) {
         Fishing_DrawIconStrip(0xD4, 0x8A, 0, (u8)(SELF(FishingState)->saved_index + 1));
@@ -2657,47 +2649,26 @@ NON_MATCHING void func_801D6684(void) {
             SELF(FishingState)->step_index = 50;
         }
     }
-    row = 0;
     if (SELF(FishingState)->step_index == 0 && D_801E2050[SELF(FishingState)->saved_index][page] == 1 && (u8)(SELF(FishingState)->timer % 12) < 10) {
         Script_AnimStepLoop();
     }
-    cells  = D_801E2050;
-    y      = TO_COORD(158);
-    y_page = TO_COORD(155);
-    do {
-        col      = 0;
-        x        = TO_COORD(132);
-        cell_ptr = *cells;
-    next_cell:
-        cell = *cell_ptr;
-        if (cell != 0xFF) {
+    for (row = 0; row < 4; row++) {
+        for (col = 0; col < 8; col++) {
+            cell = D_801E2050[row][col];
+            if (cell == 0xFF) {
+                break;
+            }
             if (row == SELF(FishingState)->saved_index) {
                 if ((u8)(SELF(FishingState)->timer % 12) < 10 && col == page) {
-                    /* FAKE: the loop weight lifts the glyph table over the cell rows in the allocator (s6 above s7); pure C best 22 rows. */
-                    do {
-                        do {
-                            text = D_801E2070[cell];
-                        } while (0);
-                    } while (0);
-                    UI_TextDraw(x >> 16, y_page >> 16, cell, 1, text);
+                    UI_TextDraw((s16)(col * 12 + 132), (s16)(row * 13 + 155), cell, 1, D_801E2070[cell]);
                 } else {
-                    UI_TextDrawString(x >> 16, y >> 16, (u8)(*cell_ptr * 3), 1, D_801E2070[*cell_ptr]);
+                    UI_TextDrawString((s16)(col * 12 + 132), (s16)(row * 13 + 158), (u8)(D_801E2050[row][col] * 3), 1, D_801E2070[D_801E2050[row][col]]);
                 }
             } else {
-                UI_TextDrawString(x >> 16, y >> 16, (u8)(7 - cell), 1, D_801E2070[cell]);
-            }
-            x += TO_COORD(12);
-            col++;
-            cell_ptr++;
-            if (col < 8) {
-                goto next_cell;
+                UI_TextDrawString((s16)(col * 12 + 132), (s16)(row * 13 + 158), (u8)(7 - cell), 1, D_801E2070[cell]);
             }
         }
-        y += TO_COORD(13);
-        y_page += TO_COORD(13);
-        row++;
-        cells++;
-    } while (row < 4);
+    }
     Area_AddActor();
     if (SELF(FishingState)->step_index != 0) {
         SELF(FishingState)->step_index--;
@@ -2710,9 +2681,6 @@ NON_MATCHING void func_801D6684(void) {
         }
     }
 }
-#else
-INCLUDE_ASM(func_801D6684);
-#endif
 
 /* Reads the byte at offset 0x03 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
