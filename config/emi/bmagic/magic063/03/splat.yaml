@@ -26,7 +26,7 @@ segments:
       - [0x1834, bin, D_801F0434]
       - [0x183C, bin, D_801F043C]
       - [0x1840, .data, bmagic_sudden_death_orbit]
-      - [0x1854, bin, D_801F0454]
+      - [0x1854, .data, bmagic_sudden_death_orbit_data]
       - [0x1858, bin, D_801F0458]
       - [0x185C, bin, D_801F045C]
       - [0x1870, bin, D_801F0470]
