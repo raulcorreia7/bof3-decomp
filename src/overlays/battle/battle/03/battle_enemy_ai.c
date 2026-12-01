@@ -1008,12 +1008,12 @@ MATCH void Battle_EnemyShrinkDefeat(void) {
 }
 
 /* func_801E4928 */
-MATCH void Battle_EnemyRunHpChange(void) {
-    g_BattleEnemyHpChangeStepHandlers[SELF(PartyMember)->sub.step]();
+MATCH void Battle_EnemyRunHPChange(void) {
+    g_BattleEnemyHPChangeStepHandlers[SELF(PartyMember)->sub.step]();
 }
 
 /* func_801E496C */
-MATCH void Battle_EnemyApplyHpChange(void) {
+MATCH void Battle_EnemyApplyHPChange(void) {
     u16 remainder;
     u16 cap;
 
@@ -1040,7 +1040,7 @@ MATCH void Battle_EnemyApplyHpChange(void) {
 }
 
 /* func_801E4A50 */
-MATCH void Battle_EnemyEndHpChange(void) {
+MATCH void Battle_EnemyEndHPChange(void) {
     if ((g_BattleCurrentEnemy->status & STATUS_KO) != 0u) {
         SELF(PartyMember)->header.mode = 6;
         SELF(PartyMember)->header.step = 4;
@@ -1136,7 +1136,7 @@ MATCH void Battle_EnemyWaitAnimNextStep(void) {
 }
 
 /* func_801E4E10 */
-MATCH void Battle_EnemyPayCommandAp(void) {
+MATCH void Battle_EnemyPayCommandAP(void) {
     u16*          battle_flags;
     EnemyBattler* enemy;
     u32           expected;

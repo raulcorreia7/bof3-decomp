@@ -464,7 +464,7 @@ MATCH static void FairyCasino_HighLowSlideOutWindows(void) {
 }
 
 /* func_801D25CC */
-MATCH static void FairyCasino_RestoreBgm(void) {
+MATCH static void FairyCasino_RestoreBGM(void) {
     s32 bgm_offset;
     u8* step;
 
@@ -757,12 +757,12 @@ MATCH static void FairyCasino_NumbersRunStart(void) {
 }
 
 /* func_801D35E0 */
-MATCH static void FairyCasino_StartBgm_801D35E0(void) {
-    /* Plain pointers: const lifts the two reads above the g_Commu02SavedBgm store. */
+MATCH static void FairyCasino_StartBGM_801D35E0(void) {
+    /* Plain pointers: const lifts the two reads above the g_Commu02SavedBGM store. */
     u8* cues;
     u8* sequences;
 
-    g_Commu02SavedBgm = g_SndBGMId;
+    g_Commu02SavedBGM = g_SndBGMId;
     cues              = g_SelectionSepSlots + g_SndBGMId * 4;
     sequences         = g_SelectionSequences + g_SndBGMId * 4;
     SND_SeqStop(*cues, *sequences);
@@ -771,7 +771,7 @@ MATCH static void FairyCasino_StartBgm_801D35E0(void) {
 }
 
 /* func_801D364C */
-MATCH static void FairyCasino_NumbersPlayBgm(void) {
+MATCH static void FairyCasino_NumbersPlayBGM(void) {
     if (EMI_IsReady() != 0) {
         SND_BGMPlay(BGM_COMMU02, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         MESSAGE_START_WAIT(MSG_AREA175_NUMBERS_START);
@@ -1164,7 +1164,7 @@ MATCH static void FairyCasino_DrawNumbers(void) {
 }
 
 /* func_801D4840 */
-MATCH static void FairyCasino_RestoreBgm_801D4840(void) {
+MATCH static void FairyCasino_RestoreBGM_801D4840(void) {
     s32 bgm_offset;
     u8* step;
 
@@ -1313,7 +1313,7 @@ MATCH static void Fairy_FadeOutForWordPhrase(void) {
 }
 
 /* func_801D50E4 */
-MATCH static void Fairy_StartWordPhraseBgm(void) {
+MATCH static void Fairy_StartWordPhraseBGM(void) {
     s32 selection_offset;
     u8  bgm;
     u8  state;
@@ -1323,7 +1323,7 @@ MATCH static void Fairy_StartWordPhraseBgm(void) {
     }
     bgm               = g_SndBGMId;
     g_AreaDrawFlags   = 0;
-    g_Commu02SavedBgm = bgm;
+    g_Commu02SavedBGM = bgm;
     selection_offset  = bgm * BGM_TRACK_SIZE;
     SND_SeqStop(g_SelectionSepSlots[selection_offset], g_SelectionSequences[selection_offset]);
     SND_BGMRequest(0x67);
@@ -1504,19 +1504,19 @@ MATCH static void Fairy_WaitWordPhraseKey(void) {
 }
 
 /* func_801D5978 */
-MATCH static void Fairy_RestoreWordPhraseBgm(void) {
+MATCH static void Fairy_RestoreWordPhraseBGM(void) {
     s32 offset;
 
     if (WINDOW_EFFECT_IDLE()) {
         offset = g_SndBGMId * 4;
         SND_SeqStop(g_SelectionSepSlots[offset], g_SelectionSepSlots[offset + 1]);
-        SND_BGMRequest(g_Commu02SavedBgm);
+        SND_BGMRequest(g_Commu02SavedBGM);
     loop_2:
         if (EMI_IsReady() == 0) {
             SYS_ThreadWait(1U);
             goto loop_2;
         }
-        SND_BGMPlay(g_Commu02SavedBgm, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+        SND_BGMPlay(g_Commu02SavedBGM, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
         UI_ModeSet(UI_MODE_FADE_IN);
         D_801F294D += 1;

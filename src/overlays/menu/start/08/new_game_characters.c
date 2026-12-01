@@ -700,30 +700,30 @@ u8        s_PanelIconValues[52]         = {
     0x30, 0x00, 0x30, 0x00, 0xE5, 0x01, 0x00, 0x00, 0x00, 0x00, 0xE0, 0x00, 0x80, 0x00, 0xE4, 0x01, 0x00, 0x00, 0x80, 0x00, 0x60, 0x00, 0x80, 0x00, 0xE4, 0x01,
 };
 MenuAbilityHandler g_MenuAbilityUseHandlers[10] = {(MenuAbilityHandler)func_801E792C,
-                                                   Menu_Ability_RestoreHpByInt20,
-                                                   (MenuAbilityHandler)Menu_Ability_RestoreHpByInt40,
-                                                   (MenuAbilityHandler)Menu_Ability_RestoreHpFull,
-                                                   (MenuAbilityHandler)Menu_Ability_RestoreHpByInt40Party,
-                                                   (MenuAbilityHandler)Menu_Ability_RestoreHpByInt120Party,
+                                                   Menu_Ability_RestoreHPByInt20,
+                                                   (MenuAbilityHandler)Menu_Ability_RestoreHPByInt40,
+                                                   (MenuAbilityHandler)Menu_Ability_RestoreHPFull,
+                                                   (MenuAbilityHandler)Menu_Ability_RestoreHPByInt40Party,
+                                                   (MenuAbilityHandler)Menu_Ability_RestoreHPByInt120Party,
                                                    (MenuAbilityHandler)Menu_Ability_CurePoison,
                                                    (MenuAbilityHandler)func_801E7C70,
                                                    (MenuAbilityHandler)Menu_Ability_CureConfusionPoison,
-                                                   (MenuAbilityHandler)Menu_Ability_RestoreHpFullCureConfusionPoison};
+                                                   (MenuAbilityHandler)Menu_Ability_RestoreHPFullCureConfusionPoison};
 MenuItemHandler    g_MenuItemUseHandlers[34]    = {(MenuItemHandler)func_801E7EB4,
                                                    func_801E7EBC,
-                                                   Menu_Item_RestoreHp40,
-                                                   Menu_Item_RestoreHp100,
-                                                   Menu_Item_RestoreHpFull,
-                                                   (MenuItemHandler)Menu_Item_RestoreHp100Party,
-                                                   Menu_Item_RestoreAp20,
-                                                   Menu_Item_RestoreAp100,
-                                                   (MenuItemHandler)Menu_Item_RestoreHp5CureStatusChance,
+                                                   Menu_Item_RestoreHP40,
+                                                   Menu_Item_RestoreHP100,
+                                                   Menu_Item_RestoreHPFull,
+                                                   (MenuItemHandler)Menu_Item_RestoreHP100Party,
+                                                   Menu_Item_RestoreAP20,
+                                                   Menu_Item_RestoreAP100,
+                                                   (MenuItemHandler)Menu_Item_RestoreHP5CureStatusChance,
                                                    Item_CurePoison,
                                                    Item_CureBlind,
                                                    Menu_Item_CurePetrify,
                                                    Menu_Item_CureConfusionPoison,
                                                    (MenuItemHandler)Item_Revive,
-                                                   (MenuItemHandler)Menu_Item_RestoreHpFullCureStatusParty,
+                                                   (MenuItemHandler)Menu_Item_RestoreHPFullCureStatusParty,
                                                    (MenuItemHandler)Item_AddMaxHP,
                                                    (MenuItemHandler)Item_AddMaxAP,
                                                    (MenuItemHandler)Item_AddPower,
@@ -731,16 +731,16 @@ MenuItemHandler    g_MenuItemUseHandlers[34]    = {(MenuItemHandler)func_801E7EB
                                                    (MenuItemHandler)Item_AddAgility,
                                                    (MenuItemHandler)Item_AddIntelligence,
                                                    (MenuItemHandler)Item_AddWillpower,
-                                                   (MenuItemHandler)Menu_Item_AddFatigueFullHp,
-                                                   Menu_Item_RestoreHp1,
-                                                   Menu_Item_RestoreAp5,
-                                                   Menu_Item_RestoreHp80,
-                                                   (MenuItemHandler)Menu_Item_RestoreHp80Party,
-                                                   (MenuItemHandler)Menu_Item_RestoreHp240Party,
+                                                   (MenuItemHandler)Menu_Item_AddFatigueFullHP,
+                                                   Menu_Item_RestoreHP1,
+                                                   Menu_Item_RestoreAP5,
+                                                   Menu_Item_RestoreHP80,
+                                                   (MenuItemHandler)Menu_Item_RestoreHP80Party,
+                                                   (MenuItemHandler)Menu_Item_RestoreHP240Party,
                                                    (MenuItemHandler)Item_CurePoisonParty,
-                                                   Menu_Item_RestoreAp40,
-                                                   Menu_Item_RestoreAp5_801E8B38,
-                                                   Menu_Item_RestoreHp5,
+                                                   Menu_Item_RestoreAP40,
+                                                   Menu_Item_RestoreAP5_801E8B38,
+                                                   Menu_Item_RestoreHP5,
                                                    (MenuItemHandler)func_801E8BA0,
                                                    (MenuItemHandler)Menu_Item_SetDesertReserve};
 u8                 g_SaveRecordTypeCommands[92] = {0x00, 0x01, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -796,15 +796,15 @@ static u8 s_SortCombatItem[12]    = "CombatItem";
 static u8 s_SortPower[8]          = "Power";
 static u8 s_SortDefense[8]        = "Defence";
 static u8 s_SortType[8]           = "Kind";
-static u8 s_SortHighAp[8]         = "High"
+static u8 s_SortHighAP[8]         = "High"
                                     "\xFF"
                                     "AP";
-static u8 s_SortLowAp[8]          = "Low"
+static u8 s_SortLowAP[8]          = "Low"
                                     "\xFF"
                                     "AP";
 static u8 s_SortNormalAbility[12] = "NormalAbil";
 static u8 s_SortCombatAbility[12] = "CombatAbil";
-u8* g_MenuSortLabels[11] = {s_SortTitle, s_SortManual, s_SortNormalItem, s_SortCombatItem, s_SortPower, s_SortDefense, s_SortType, s_SortHighAp, s_SortLowAp, s_SortNormalAbility, s_SortCombatAbility};
+u8* g_MenuSortLabels[11] = {s_SortTitle, s_SortManual, s_SortNormalItem, s_SortCombatItem, s_SortPower, s_SortDefense, s_SortType, s_SortHighAP, s_SortLowAP, s_SortNormalAbility, s_SortCombatAbility};
 u8  g_MenuSortLists[7][6] = {
     {3, 1, 2, 3, 0, 0}, {2, 1, 4, 0, 0, 0}, {3, 1, 5, 6, 0, 0}, {2, 1, 6, 0, 0, 0}, {1, 1, 0, 0, 0, 0}, {3, 1, 7, 8, 0, 0}, {3, 1, 7, 8, 0, 0},
 };

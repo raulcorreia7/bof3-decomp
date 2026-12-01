@@ -382,7 +382,7 @@ extern Callback         g_BattlePartyKnockoutStepHandlers[];
 /* D_801EB210 */
 extern Callback         g_BattlePartyKnockoutPhaseHandlers[];
 /* D_801EB218 */
-extern Callback         g_BattlePartyHpChangeStepHandlers[];
+extern Callback         g_BattlePartyHPChangeStepHandlers[];
 /* D_801EB224 */
 extern Callback         g_BattlePartyCastStepHandlers[];
 /* D_801EB230 */
@@ -427,7 +427,7 @@ extern Callback         g_BattleEnemyRecoilPhaseHandlers[];
 /* D_801EB444 */
 extern Callback         g_BattleEnemyDefeatStepHandlers[];
 /* D_801EB454 */
-extern Callback         g_BattleEnemyHpChangeStepHandlers[];
+extern Callback         g_BattleEnemyHPChangeStepHandlers[];
 /* D_801EB460 */
 extern Callback         g_BattleEnemyCastStepHandlers[];
 /* D_801EB46C */
@@ -787,7 +787,7 @@ extern void        Battle_PartyKnockoutStart(void);
 /* func_801E0B64 */
 void               Battle_RebuildPartyStats(void);
 /* func_801E0F0C */
-extern void        Battle_PartySurviveWithOneHp(void);
+extern void        Battle_PartySurviveWithOneHP(void);
 /* func_801E1050 */
 extern void        Battle_PartyEnterMode3(void);
 extern void        Battle_PartyKnockoutBreakGear(void);
@@ -796,11 +796,11 @@ void               Battle_PartyRunKnockoutPhase(void);
 extern void        Battle_PartyKnockoutFormEnd(void);
 extern void        Battle_PartyKnockoutRelease(void);
 /* func_801E1450 */
-void               Battle_PartyRunHpChange(void);
+void               Battle_PartyRunHPChange(void);
 /* func_801E1494 */
-extern void        Battle_PartyApplyHpChange(void);
+extern void        Battle_PartyApplyHPChange(void);
 /* func_801E15CC */
-extern void        Battle_PartyEndHpChange(void);
+extern void        Battle_PartyEndHPChange(void);
 /* func_801E1670 */
 void               Battle_PartyRunCast(void);
 /* func_801E16B4 */
@@ -814,7 +814,7 @@ extern void        Battle_PartyRunAction(void);
 /* func_801E19DC */
 extern void        Battle_PartyWaitAnimNextStep(void);
 /* func_801E1A14 */
-extern void        Battle_PartyPayCommandAp(void);
+extern void        Battle_PartyPayCommandAP(void);
 /* func_801E1ADC */
 extern void        Battle_PartyDoNothing_801E1ADC(void);
 /* func_801E1AE4 */
@@ -889,11 +889,11 @@ extern void        Battle_EnemyFlashDefeat(void);
 /* func_801E48D4 */
 extern void        Battle_EnemyShrinkDefeat(void);
 /* func_801E4928 */
-void               Battle_EnemyRunHpChange(void);
+void               Battle_EnemyRunHPChange(void);
 /* func_801E496C */
-extern void        Battle_EnemyApplyHpChange(void);
+extern void        Battle_EnemyApplyHPChange(void);
 /* func_801E4A50 */
-extern void        Battle_EnemyEndHpChange(void);
+extern void        Battle_EnemyEndHPChange(void);
 /* func_801E4B2C */
 extern void        Battle_EnemyStartCast(void);
 /* func_801E4C7C */
@@ -903,7 +903,7 @@ extern void        Battle_EnemyAdvanceMode(void);
 /* func_801E4DD8 */
 extern void        Battle_EnemyWaitAnimNextStep(void);
 /* func_801E4E10 */
-extern void        Battle_EnemyPayCommandAp(void);
+extern void        Battle_EnemyPayCommandAP(void);
 extern void        func_801E4ECC(void);
 /* func_801E4FA8 */
 extern void        Battle_EnemyStartEscape(void);

@@ -116,7 +116,7 @@ MATCH void Fairy_RunMusicRoomClose(void) {
 }
 
 /* func_801D1094 */
-MATCH void Fairy_RestoreMusicRoomBgm(void) {
+MATCH void Fairy_RestoreMusicRoomBGM(void) {
     s32 bgm_offset;
 
     if (g_SndBGMId != BGM_NONE) {
@@ -131,7 +131,7 @@ MATCH void Fairy_RestoreMusicRoomBgm(void) {
 }
 
 /* func_801D1124 */
-MATCH void Fairy_PlayRestoredBgm(void) {
+MATCH void Fairy_PlayRestoredBGM(void) {
     if (EMI_IsReady() != 0) {
         SND_BGMPlay(D_801D1944, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         D_801D1948 = 0;

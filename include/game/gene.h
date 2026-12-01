@@ -116,7 +116,7 @@ ASSERT_OFFSET(DragonFormStats, resistances, 0x05);
 ASSERT_SIZE(DragonFormStats, DRAGON_FORM_STATS_SIZE);
 
 /* 0x800B4C7C: per-gene AP cost, 8-bit entries, padded to 0x10 bytes. */
-extern u8 g_GeneApCosts[GENE_ID_COUNT + 2];
+extern u8 g_GeneAPCosts[GENE_ID_COUNT + 2];
 /* 0x800B4D4C / 0x800B4D58: 11 predetermined forms; 0xFF is a wildcard gene and
  * the dragon id is `row + 4`. D_800B4D58 is read as [selection id][slot]. */
 extern u8 D_800B4D4C[11];

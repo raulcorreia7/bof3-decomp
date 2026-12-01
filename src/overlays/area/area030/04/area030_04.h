@@ -370,13 +370,13 @@ extern FishingIcons          g_FishingRankIcons;
 extern FishingThreshold      D_801D0C70;
 extern u8                    D_801D0C8C[];
 /* D_801E1CD4 */
-extern Callback              g_FishingHudStepHandlers[];
+extern Callback              g_FishingHUDStepHandlers[];
 /* D_801E1CE8 */
-extern Callback              g_FishingHudModeHandlers[];
+extern Callback              g_FishingHUDModeHandlers[];
 /* D_801E1CF8 */
 extern Callback              g_FishingSubStepHandlers[];
 /* D_801E1D00 */
-extern Callback              g_FishingHudInitStepHandlers[];
+extern Callback              g_FishingHUDInitStepHandlers[];
 extern u8                    D_801E1D0C[];
 /* D_801E1D10 */
 extern Callback              g_FishingCastGaugeStepHandlers[];
@@ -520,29 +520,29 @@ s32  Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 select
 /* func_801D0C90 */
 void Area_DoNothing(void);
 /* func_801D0CDC */
-void Fishing_HudInit(void);
+void Fishing_HUDInit(void);
 /* func_801D0DDC */
-void Fishing_HudSlideIn(void);
+void Fishing_HUDSlideIn(void);
 /* func_801D0E40 */
-void Fishing_HudRunMode(void);
+void Fishing_HUDRunMode(void);
 /* func_801D0E9C */
-void Fishing_HudSlideOut(void);
+void Fishing_HUDSlideOut(void);
 /* func_801D0F18 */
 void Fishing_RunSubStep(void);
 /* func_801D0F5C */
 void Fishing_LoadAreaClut(void);
 /* func_801D10AC */
-void Fishing_HudTintBrighten(void);
+void Fishing_HUDTintBrighten(void);
 /* func_801D11C0 */
 void Fishing_CopyPlayerAnim(void);
 /* func_801D12C8 */
-void Fishing_RunHudInitStep(void);
+void Fishing_RunHUDInitStep(void);
 /* func_801D130C */
-void Fishing_InitHudClut(void);
+void Fishing_InitHUDClut(void);
 /* func_801D1434 */
-void Fishing_HudTintDarken(void);
+void Fishing_HUDTintDarken(void);
 /* func_801D1538 */
-void Fishing_SelectHudMode(void);
+void Fishing_SelectHUDMode(void);
 /* func_801D1B54 */
 void Fishing_CastGaugeInit(void);
 /* func_801D1CF0 */

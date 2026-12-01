@@ -924,7 +924,7 @@ MATCH static u8 Battle_IsPartyDefeated(void) {
  * 0x206 and, when g_Battle.outcome.event_flags is clear, runs the cleanup calls and advances the battle work.
  */
 /* func_801E0F0C */
-MATCH void Battle_PartySurviveWithOneHp(void) {
+MATCH void Battle_PartySurviveWithOneHP(void) {
     PartyMember* spad;
     PartyMember* spad2;
     PartyMember* work;
@@ -1081,8 +1081,8 @@ MATCH void Battle_PartyKnockoutRelease(void) {
 }
 
 /* func_801E1450 */
-MATCH void Battle_PartyRunHpChange(void) {
-    (*g_BattlePartyHpChangeStepHandlers[SELF(PartyMember)->sub.step])();
+MATCH void Battle_PartyRunHPChange(void) {
+    (*g_BattlePartyHPChangeStepHandlers[SELF(PartyMember)->sub.step])();
 }
 
 /* consumes the signed counter at +0x11C against the bar at +0x88: a counter not above the bar re-arms the
@@ -1090,7 +1090,7 @@ MATCH void Battle_PartyRunHpChange(void) {
  * +0x120 flag bits and advances the scratch work step.
  */
 /* func_801E1494 */
-MATCH void Battle_PartyApplyHpChange(void) {
+MATCH void Battle_PartyApplyHPChange(void) {
     s16          value;
     u16          amount;
     u16          cap;
@@ -1130,7 +1130,7 @@ MATCH void Battle_PartyApplyHpChange(void) {
 }
 
 /* func_801E15CC */
-MATCH void Battle_PartyEndHpChange(void) {
+MATCH void Battle_PartyEndHPChange(void) {
     Battle_StepActorAnim();
     if (HAS_STATUS(*g_Game.current, STATUS_KO)) {
         SELF(PartyMember)->header.mode = 6;
@@ -1236,7 +1236,7 @@ MATCH void Battle_PartyWaitAnimNextStep(void) {
 }
 
 /* func_801E1A14 */
-MATCH void Battle_PartyPayCommandAp(void) {
+MATCH void Battle_PartyPayCommandAP(void) {
     volatile PartyMember* work;
     u16*                  battle_flags;
     u32                   expected;

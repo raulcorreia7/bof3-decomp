@@ -3,7 +3,7 @@
 #include "menu/inventory.h"
 #include "sys/exe.h"
 
-static void Battle_DrawApPanel(void);
+static void Battle_DrawAPPanel(void);
 static void Battle_DrawPanelFrame(s16 x, s16 y, u8 width, u8 height);
 static void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y);
 static void Battle_DrawGeneList(void);
@@ -39,15 +39,15 @@ MATCH static void Battle_RunChoicePanelMode(void) {
 }
 
 /* func_800B01F0 */
-MATCH void Battle_RunApPanelStep(void) {
+MATCH void Battle_RunAPPanelStep(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleApPanelStepHandlers;
+    handlers = g_BattleAPPanelStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
 /* func_800B0250 */
-MATCH void Battle_ApPanelOpen(void) {
+MATCH void Battle_APPanelOpen(void) {
     u8  i;
     u8  j;
     u32 slot;
@@ -71,10 +71,10 @@ MATCH void Battle_ApPanelOpen(void) {
 }
 
 /* func_800B0398 */
-MATCH void Battle_ApPanelSlideIn(void) {
+MATCH void Battle_APPanelSlideIn(void) {
     BattlePanelTask* panel;
 
-    Battle_DrawApPanel();
+    Battle_DrawAPPanel();
     panel = BATTLE_PANEL_TASK;
     if (panel->selection.mode == 0) {
         if (panel->x.signed_value < 0x43) {
@@ -92,10 +92,10 @@ MATCH void Battle_ApPanelSlideIn(void) {
 }
 
 /* func_800B0410 */
-MATCH void Battle_ApPanelSlideOut(void) {
+MATCH void Battle_APPanelSlideOut(void) {
     BattlePanelTask* panel;
 
-    Battle_DrawApPanel();
+    Battle_DrawAPPanel();
     panel = BATTLE_PANEL_TASK;
     if (panel->selection.mode == 0) {
         if (panel->x.signed_value < 0x142) {
@@ -123,7 +123,7 @@ MATCH void Battle_ApPanelSlideOut(void) {
 #define SEL_SLOT     (*MEM_PTR(u8, &D_801462E7))
 
 /* func_800B0498 */
-MATCH static void Battle_DrawApPanel(void) {
+MATCH static void Battle_DrawAPPanel(void) {
     u8*  style;
     s32  sel_substate;
     s32  panel_count;
@@ -351,13 +351,13 @@ MATCH static void Battle_DrawGeneList(void) {
         line   = i & BYTE_MASK;
         entry  = (s16)g_UIPanelCurrent->u.battle.row_base + line;
         slot_b = g_BattleTargetRows[entry].slot_01;
-        sum    = g_GeneApCosts[g_BattleTargetRows[entry].slot_00];
+        sum    = g_GeneAPCosts[g_BattleTargetRows[entry].slot_00];
         if (slot_b != GAME_NONE) {
-            sum += g_GeneApCosts[slot_b];
+            sum += g_GeneAPCosts[slot_b];
         }
         slot_c = g_BattleTargetRows[entry].slot_02;
         if (slot_c != GAME_NONE) {
-            sum += g_GeneApCosts[slot_c];
+            sum += g_GeneAPCosts[slot_c];
         }
         clut = 0;
         if (g_Game.members[BATTLE_ACTIVE_MEMBER->slot].chr.ap < (sum & BYTE_MASK)) {
@@ -498,13 +498,13 @@ MATCH static void Battle_DrawCommandList(void) {
         slot_a = D_80145518[entry].gate_03;
         if (slot_a != GAME_NONE) {
             slot_b = D_80145518[entry].slot_01;
-            sum    = g_GeneApCosts[D_80145518[entry].slot_00];
+            sum    = g_GeneAPCosts[D_80145518[entry].slot_00];
             if (slot_b != GAME_NONE) {
-                sum += g_GeneApCosts[slot_b];
+                sum += g_GeneAPCosts[slot_b];
             }
             slot_c = D_80145518[entry].slot_02;
             if (slot_c != GAME_NONE) {
-                sum += g_GeneApCosts[slot_c];
+                sum += g_GeneAPCosts[slot_c];
             }
             line_y = line << 5;
             clut   = 0;

@@ -63,7 +63,7 @@ MATCH static void Area_RunSubStep(void) {
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
 /* func_801F3684 */
-MATCH void Area_HudBoxSlideIn(void) {
+MATCH void Area_HUDBoxSlideIn(void) {
     Actor* actor;
 
     actor = SELF(Actor);
@@ -75,11 +75,11 @@ MATCH void Area_HudBoxSlideIn(void) {
     if ((D_801454F2 != 0 && SELF(Actor)->param.value != 0) || g_GameStateIndex == GAME_REQUEST_MESSAGE || (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) != 0) {
         SELF(Actor)->work[0] = 3;
     }
-    Area_WorldMapDrawHud(0x5C, SELF(Actor)->screen_y);
+    Area_WorldMapDrawHUD(0x5C, SELF(Actor)->screen_y);
 }
 
 /* func_801F375C */
-MATCH void Area_HudBoxHold(void) {
+MATCH void Area_HUDBoxHold(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -103,11 +103,11 @@ MATCH void Area_HudBoxHold(void) {
 bump:
     SELF(Actor)->work[0]++;
 done:
-    Area_WorldMapDrawHud(0x5C, SELF(Actor)->screen_y);
+    Area_WorldMapDrawHUD(0x5C, SELF(Actor)->screen_y);
 }
 
 /* func_801F385C */
-MATCH void Area_HudBoxSlideOut(void) {
+MATCH void Area_HUDBoxSlideOut(void) {
     Actor* actor;
     s32    armed;
 
@@ -120,7 +120,7 @@ MATCH void Area_HudBoxSlideOut(void) {
         armed                = 1;
         SELF(Actor)->work[0] = armed;
     }
-    Area_WorldMapDrawHud(0x5C, SELF(Actor)->screen_y);
+    Area_WorldMapDrawHUD(0x5C, SELF(Actor)->screen_y);
 }
 
 #include "overlays/area/shared/Area_DrawHUDSprite.h"

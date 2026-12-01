@@ -2,7 +2,7 @@
 #include "start_08.h"
 
 /* func_801E7934 */
-MATCH s32 Menu_Ability_RestoreHpByInt20(u8 character_index, u8 target_index, u8 record_index) {
+MATCH s32 Menu_Ability_RestoreHPByInt20(u8 character_index, u8 target_index, u8 record_index) {
     s32 intelligence;
     u16 amount;
     u8  updated;
@@ -19,7 +19,7 @@ MATCH s32 Menu_Ability_RestoreHpByInt20(u8 character_index, u8 target_index, u8 
 }
 
 /* func_801E79A8 */
-MATCH s32 Menu_Ability_RestoreHpByInt40(s32 character_index, s32 quarter_limit, s32 record_index) {
+MATCH s32 Menu_Ability_RestoreHPByInt40(s32 character_index, s32 quarter_limit, s32 record_index) {
     s32        result;
     u16        step;
     Character* rec;
@@ -37,7 +37,7 @@ MATCH s32 Menu_Ability_RestoreHpByInt40(s32 character_index, s32 quarter_limit, 
 }
 
 /* func_801E7A28 */
-MATCH s32 Menu_Ability_RestoreHpFull(s32 caster_index, s32 target_index, s32 use_battle_record) {
+MATCH s32 Menu_Ability_RestoreHPFull(s32 caster_index, s32 target_index, s32 use_battle_record) {
     s32 result;
 
     if (Char_HPRestore(target_index & BYTE_MASK, 0, use_battle_record & BYTE_MASK) & BYTE_MASK) {
@@ -50,7 +50,7 @@ MATCH s32 Menu_Ability_RestoreHpFull(s32 caster_index, s32 target_index, s32 use
 }
 
 /* func_801E7A60 */
-MATCH s32 Menu_Ability_RestoreHpByInt40Party(s32 character_index, s32 intelligence_step, s32 slot_count) {
+MATCH s32 Menu_Ability_RestoreHPByInt40Party(s32 character_index, s32 intelligence_step, s32 slot_count) {
     u8  index;
     u8  updated;
     u16 amount;
@@ -70,7 +70,7 @@ MATCH s32 Menu_Ability_RestoreHpByInt40Party(s32 character_index, s32 intelligen
 }
 
 /* func_801E7B48 */
-MATCH s32 Menu_Ability_RestoreHpByInt120Party(s32 caster_index, s32 target_index, s32 use_battle_record) {
+MATCH s32 Menu_Ability_RestoreHPByInt120Party(s32 caster_index, s32 target_index, s32 use_battle_record) {
     u32 index;
     u8  count;
     s32 i;
@@ -129,7 +129,7 @@ MATCH s32 Menu_Ability_CureConfusionPoison(s32 caster_index, s32 target_index, s
 }
 
 /* func_801E7CB0 */
-MATCH s32 Menu_Ability_RestoreHpFullCureConfusionPoison(s32 caster_index, u8 target_index, u8 use_battle_record) {
+MATCH s32 Menu_Ability_RestoreHPFullCureConfusionPoison(s32 caster_index, u8 target_index, u8 use_battle_record) {
     s32 result;
 
     result = Char_HPRestore(target_index, 0, use_battle_record);

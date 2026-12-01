@@ -11,4 +11,4 @@ Area_BeydSpawnType3AtMember2 = { addr = 0x801F33AC, type = "func", source = "are
 Area_BeydSpawnType1AtMember0 = { addr = 0x801F355C, type = "func", source = "area092 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BeydSpawnType1AtMember1 = { addr = 0x801F3708, type = "func", source = "area092 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BeydSpawnType1AtMember2 = { addr = 0x801F38B4, type = "func", source = "area092 routine; role read from the body, the PC port routine at the same address agrees" }
-Area_BeydPlayBgm3D = { addr = 0x801F3A60, type = "func", source = "area092 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BeydPlayBGM3D = { addr = 0x801F3A60, type = "func", source = "area092 routine; role read from the body, the PC port routine at the same address agrees" }

@@ -8,14 +8,14 @@ void Fairy_RunMusicRoomSelect(void);
 void Fairy_SelectMusicTrack(void);
 void Fairy_PlayMusicTrack(void);
 void Fairy_RunMusicRoomClose(void);
-void Fairy_RestoreMusicRoomBgm(void);
-void Fairy_PlayRestoredBgm(void);
+void Fairy_RestoreMusicRoomBGM(void);
+void Fairy_PlayRestoredBGM(void);
 void Fairy_SlideOutMusicRoom(void);
 
 Callback    g_Commu03StepHandlers[3]      = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect, Fairy_RunMusicRoomClose};
 Callback    g_Commu03Step0StepHandlers[2] = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
 Callback    g_Commu03Step1StepHandlers[2] = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
-Callback    g_Commu03Step2StepHandlers[4] = {Fairy_RestoreMusicRoomBgm, Fairy_PlayRestoredBgm, Fairy_SlideOutMusicRoom, Fairy_EndCommuScene};
+Callback    g_Commu03Step2StepHandlers[4] = {Fairy_RestoreMusicRoomBGM, Fairy_PlayRestoredBGM, Fairy_SlideOutMusicRoom, Fairy_EndCommuScene};
 static char s_gap_801D18F4[]              = ">>>";
 static u8   s_gap_801D18F8[8]             = {
     0x81, 0x00, 0x00, 0x00, 0x82, 0x00, 0x00, 0x00,
