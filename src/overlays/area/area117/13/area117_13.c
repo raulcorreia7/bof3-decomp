@@ -143,8 +143,8 @@ MATCH static void Area_FactoryEntrancePanelRun(void) {
 /* func_801F33F8 */
 MATCH static void Area_FactoryEntrancePanelStart(void) {
     SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->pos.x.fixed = D_801F4658[SELF(Actor)->param.value * 2] << 16;
-    SELF(Actor)->pos.y.fixed = D_801F4659[SELF(Actor)->param.value * 2] << 16;
+    SELF(Actor)->pos.x.fixed = TO_COORD(D_801F4658[SELF(Actor)->param.value * 2]);
+    SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4659[SELF(Actor)->param.value * 2]);
     if (SYS_TestFlag(D_80144ED0, D_801F463C[SELF(Actor)->param.value])) {
         SELF(Actor)->header.step++;
         Area_FactoryEntrancePanelShown();

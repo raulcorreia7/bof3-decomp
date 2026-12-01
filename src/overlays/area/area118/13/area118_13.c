@@ -371,7 +371,7 @@ MATCH static void Area_FactoryMirrorGateWait(void) {
 MATCH static void func_801F3FD0(void) {
     if (g_AreaSceneMode != SELF(Actor)->counter) {
         if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) > TO_COORD(2) ||
-            (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(SELF(Actor)->pos.y) << 16)) > TO_COORD(2) &&
+            (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y))) > TO_COORD(2) &&
              abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1)) > TO_COORD(2))) {
             (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)]       = 0x52;
             (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + 1) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] = 0x52;
@@ -392,7 +392,7 @@ MATCH static void Area_FactoryWallStart(void) {
     s32 y;
 
     SELF(Actor)->param.value      = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->pos.x.fixed      = (s32)D_801F51B0[SELF(Actor)->param.value * 2] << 16;
+    SELF(Actor)->pos.x.fixed      = TO_COORD((s32)D_801F51B0[SELF(Actor)->param.value * 2]);
     y                             = (s32)D_801F51B1[SELF(Actor)->param.value * 2] << 16;
     SELF(Actor)->pos.y.fixed      = y;
     distance                      = Area_HeightSample(SELF(Actor)->pos.x.fixed, y);

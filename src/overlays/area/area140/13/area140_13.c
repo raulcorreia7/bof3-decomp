@@ -70,7 +70,7 @@ MATCH static void func_801F2EC0(void) {
     if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(work->pos.x) + 1) | COORD_HALF)) > TO_COORD(2)) {
         goto advance;
     }
-    if (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(work->pos.y) << 16)) <= TO_COORD(2)) {
+    if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(work->pos.y))) <= TO_COORD(2)) {
         goto call;
     }
     if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(work->pos.y) + 1)) <= TO_COORD(2)) {
@@ -530,8 +530,8 @@ MATCH u8 Area_BlockRoomCellHook(s32 x, s32 y) {
         if (actor_slot != GAME_NONE) {
             g_SpawnedActors[actor_slot].type         = 0x71;
             g_SpawnedActors[actor_slot].header.flags = ACTOR_FLAG_IN_USE;
-            g_SpawnedActors[actor_slot].pos.x.fixed  = D_801F4A84[i].x << 16;
-            g_SpawnedActors[actor_slot].pos.y.fixed  = D_801F4A84[i].y << 16;
+            g_SpawnedActors[actor_slot].pos.x.fixed  = TO_COORD(D_801F4A84[i].x);
+            g_SpawnedActors[actor_slot].pos.y.fixed  = TO_COORD(D_801F4A84[i].y);
             g_SpawnedActors[actor_slot].link         = D_801F4A84[i].flag;
         }
     }

@@ -15,7 +15,7 @@ MATCH static s8 Area_FindMemberAt(s32 x, s32 y) {
             px    = g_Game.members[i].pos.x.fixed + sx;
             py    = g_Game.members[i].pos.y.fixed + sy;
             reach = (g_Game.members[i].speed + 2) << 15;
-            if (abs(px - (x << 16)) < reach && abs(py - (y << 16)) < reach) {
+            if (abs(px - TO_COORD(x)) < reach && abs(py - TO_COORD(y)) < reach) {
                 return i;
             }
         }

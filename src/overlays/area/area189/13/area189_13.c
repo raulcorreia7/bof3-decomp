@@ -680,7 +680,7 @@ MATCH static void Area_DesertMapLeaderStart(void) {
     x                        = LOW(SELF(Actor)->pos.x.fixed);
     y                        = LOW(SELF(Actor)->pos.y.fixed);
     g_AreaCameraRefreshCount = 4;
-    SELF(Actor)->pos.z.fixed = func_801F4A04(x, y) << 16;
+    SELF(Actor)->pos.z.fixed = TO_COORD(func_801F4A04(x, y));
     Actor_ClearVelocity_801F5F20();
     SELF(Actor)->active_flags  = 0;
     SELF(Actor)->script_record = 0;
