@@ -15,9 +15,7 @@ MATCH static void Boss_InitEnemyAction(void) {
 }
 
 /* func_800C18B8 */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 /* func_800C18FC */
 MATCH void Boss_StartDeath(void) {

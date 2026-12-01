@@ -12,9 +12,7 @@ MATCH void PlChar_ClearFieldMode(void) {
 }
 
 /* func_801D026C */
-MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeHandlers[SELF(Actor)->script_section]();
-}
+#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801D02B0 */
 MATCH static void PlChar_RunCharacterMode(void) {

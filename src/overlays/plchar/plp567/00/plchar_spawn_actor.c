@@ -7,9 +7,7 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
 /* func_801D0704 */
-MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeHandlers[SELF(Actor)->script_section]();
-}
+#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801D0748 */
 MATCH static void PlChar_RunCharacterMode(void) {

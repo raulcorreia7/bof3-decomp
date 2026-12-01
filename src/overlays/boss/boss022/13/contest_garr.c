@@ -28,9 +28,7 @@ MATCH static void Boss_EndEntrance(void) {
 }
 
 /* func_800C18F4 */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void Boss_EndDefeat(void) {
     BOSS_END_DEFEAT();

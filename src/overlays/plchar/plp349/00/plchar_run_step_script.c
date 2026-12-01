@@ -18,9 +18,7 @@ MATCH void func_801CF554(void) {
 }
 
 /* func_801CF564 */
-MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeHandlers[SELF(Actor)->script_section]();
-}
+#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801CF5A8 */
 MATCH static void PlChar_RunCharacterMode(void) {

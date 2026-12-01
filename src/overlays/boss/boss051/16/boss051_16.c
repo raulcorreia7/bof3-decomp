@@ -12,9 +12,7 @@ static void Boss_EndBattle(void);
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"
 
 /* func_800C18BC */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void func_800C1900(void) {
     u8           slot;

@@ -22,9 +22,7 @@ MATCH void PlChar_StartFreeFacing(void) {
 #include "overlays/plchar/shared/PlChar_PollScriptRequest.h"
 
 /* func_801CFF20 */
-MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeHandlers[SELF(Actor)->script_section]();
-}
+#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801CFF64 */
 MATCH static void PlChar_RunCharacterMode(void) {

@@ -20,9 +20,7 @@ MATCH static void func_800C1848(void) {
 }
 
 /* func_800C18A0 */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void Boss_EndDefeat(void) {
     BOSS_END_DEFEAT();

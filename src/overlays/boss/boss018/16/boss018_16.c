@@ -204,9 +204,7 @@ MATCH static void func_800C1F28(void) {
 }
 
 /* func_800C1FF8 */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH void func_800C203C(void) {
     Actor* work;

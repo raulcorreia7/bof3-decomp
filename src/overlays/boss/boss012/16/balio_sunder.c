@@ -25,9 +25,7 @@ MATCH static void Boss_BalioSunderInitEnemyScript(void) {
 }
 
 /* func_800C18B4 */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 /* Boss_BalioSunderRunDeathStep */
 MATCH static void Boss_BalioSunderRunDeathStep(void) {

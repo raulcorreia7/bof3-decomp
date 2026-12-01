@@ -6,9 +6,7 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingClearance.h"
 
 /* func_801D09CC */
-MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeHandlers[SELF(Actor)->script_section]();
-}
+#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801D0A10 */
 MATCH static void PlChar_RunCharacterMode(void) {

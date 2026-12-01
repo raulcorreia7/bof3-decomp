@@ -23,9 +23,7 @@ MATCH static void Boss_EndDefeat(void) {
 }
 
 /* func_800C19C0 */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void func_800C1A04(void) {
     Battle_RequestEnemyScript(4);
