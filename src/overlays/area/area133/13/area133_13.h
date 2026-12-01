@@ -16,6 +16,7 @@ ASSERT_SIZE(MessageChoiceEntry, 2);
 
 /* The return counter the confirm step restarts. */
 extern u8                 D_8014865F;
+extern u8                 D_801F2DD4[];
 extern MessageChoiceEntry D_801F3DF0[];
 
 #endif
