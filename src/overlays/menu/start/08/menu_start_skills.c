@@ -528,9 +528,9 @@ MATCH void func_801D8680(void) {
 
     Menu_DrawClutStrip(g_WindowClut);
     /* FAKE: pure C reaches 92.0% after the panel, table, mask, and counter rewrites. */
-    FAKE_HOLD(flag_value, 0xFF);
-    panel  = &D_801484CC;
-    *panel = 0x18;
+    flag_value = 0xFF;
+    panel      = &D_801484CC;
+    *panel     = 0x18;
     FAKE_KEEP_LIVE(flag_value);
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 1;
     task                                           = (MenuPanelTask*)&panel[0x76];

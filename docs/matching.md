@@ -177,10 +177,10 @@ behavior C cannot express; `include/match/match.h` defines them and they are ine
 matching build. Try in order: correct types and signedness, the original control flow, temporary
 lifetimes and declaration order, casts and grouping, the unit's compiler profile, then a helper.
 
-| Group   | Helpers                                                                                                                                                          |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| benign  | `FAKE_RELOAD_PTR`, `FAKE_KEEP_ORDER`, `FAKE_NEW_BLOCK`, a bare `do { ... } while (0)` block, `FAKE_STACK_PAD` (retail frame bytes nothing explains), `FAKE_HOLD` |
-| harmful | `FAKE_PIN_REG` (register pin), `FAKE_CLOBBER_*`, `FAKE_HIDE_VALUE`/`FAKE_KEEP_LIVE`                                                                              |
+| Group   | Helpers                                                                                                                                             |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| benign  | `FAKE_RELOAD_PTR`, `FAKE_KEEP_ORDER`, `FAKE_NEW_BLOCK`, a bare `do { ... } while (0)` block, `FAKE_STACK_PAD` (retail frame bytes nothing explains) |
+| harmful | `FAKE_PIN_REG` (register pin), `FAKE_CLOBBER_*`, `FAKE_HIDE_VALUE`/`FAKE_KEEP_LIVE`                                                                 |
 
 Each use carries an adjacent `/* FAKE: <reason>. */`; a dummy local counts as one, and its note
 carries the best pure-C score. `FAKE_NEW_BLOCK()` is the empty boundary. A statement or run the
