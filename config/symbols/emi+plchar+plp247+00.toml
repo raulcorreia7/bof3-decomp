@@ -32,3 +32,4 @@ g_PlCharRyuAdultRouteModeHandlers = { addr = 0x801CFB1C, source = "table PlChar_
 g_PlCharWalkProbeModeHandlers = { addr = 0x801CFB28, source = "table PlChar_RunWalkProbeMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CFB34, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CFB40, source = "table of PlChar_RunCharacterMode" }
+func_801B2D54 = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
