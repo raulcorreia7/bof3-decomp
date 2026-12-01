@@ -193,8 +193,6 @@ void            func_801F3264(void);
 /* func_801F3360 */
 void            Actor_ZoomOut(void);
 s32             Actor_StartMessage(ScriptState* entry_record);
-/* func_801F33A8 */
-extern u8       D_801F2DD4[];
 void            func_801F34E0(void);
 void            func_801F35FC(void);
 void            func_801F3690(void);
