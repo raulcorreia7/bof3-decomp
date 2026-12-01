@@ -43,3 +43,4 @@ g_PlCharPersonalActionSubModeHandlers = { addr = 0x801D0670, source = "table of 
 g_PlCharFacingTurnSubModeHandlers = { addr = 0x801D0684, source = "table of PlChar_RunFacingTurnSubMode" }
 g_PlCharRouteModeHandlers = { addr = 0x801D0690, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801D069C, source = "table of PlChar_RunCharacterMode" }
+func_801B2D54 = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
