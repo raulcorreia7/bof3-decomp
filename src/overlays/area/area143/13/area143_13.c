@@ -514,6 +514,3 @@ MATCH static void Area_RunMode_801F3F04(void) {
 #include "overlays/area/shared/Area_DrawActorLightPillar.h"
 
 #include "overlays/area/shared/Area_DrawLightPillar.h"
-
-/* D_801F2C00 */
-EMIModuleId g_AreaModuleId = AREA_MODULE_ID(143);
