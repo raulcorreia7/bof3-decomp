@@ -50,23 +50,21 @@ segments:
       - [0x220, .data, menu_inventory_count_format]
       - [0x22C, .rodata, menu_inventory_windows]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: main
+  - name: header
     type: code
     start: 0x244
     vram: 0x801D0E44
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x244, .data, save_slot_level_format]
-      - [0x2A0, c, shop]
-  # Placement: .text resumes after another section in the retail bytes; one segment would group both .text runs.
-  - name: text
+  - name: main
     type: code
-    start: 0x2DBC
-    vram: 0x801D39BC
+    start: 0x2A0
+    vram: 0x801D0EA0
     align: 4
-    section_order: [.text, .data, .rodata, .bss]
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x2A0, c, shop]
       - [0x2DBC, c, menu_inn_save]
       - [0x5288, c, menu_inn_rest]
       - [0x5AF8, c, menu_save_slots]
@@ -79,11 +77,7 @@ segments:
       - [0x1052C, c, menu_ability_stock]
       - [0x1140C, c, shop_step9]
       - [0x11C00, c, shop_panels]
-      - [0x14544, .data, shop_data_2]
-      - [0x145D4, .data, shop_sell_only_sell_step_handlers]
-      - [0x146C4, .data, inn_step_handlers]
-      - [0x14784, .data, menu_save_slots_data_2]
-      - [0x14B38, .data, save_slot_frame_sprites]
+      - [0x14544, .data, menu_inn_rest]
       - [0x14C14, .data, menu_windows]
       - [0x14E24, .data, menu_clut_strip_cells]
       - [0x14F20, .data, shop_category_labels]
