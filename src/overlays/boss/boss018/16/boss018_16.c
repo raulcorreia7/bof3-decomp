@@ -17,9 +17,7 @@ static void Boss_ChooseBattleEndingSet3(void);
 static void Boss_EndBattleSet3(void);
 
 /* func_800C184C */
-MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunMode.h"
 
 MATCH static void func_800C1890(void) {
     EnemyBattler* work;
@@ -45,9 +43,7 @@ MATCH static void Boss_EndEntrance(void) {
 }
 
 /* func_800C197C */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 MATCH void func_800C19B4(void) {
     if (g_Game.members[0].u.turn.command.target == 4) {
@@ -208,9 +204,7 @@ MATCH static void func_800C1F28(void) {
 }
 
 /* func_800C1FF8 */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH void func_800C203C(void) {
     Actor* work;

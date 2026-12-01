@@ -1,6 +1,26 @@
 /* The master menu steps: the offer, the farewell and the skill lessons. */
 #include "sisyou_00.h"
 
+/* Request the active master's panel message once, then latch the UI state. */
+static inline void Master_RunActivePanelMessage(u8* state) {
+    if (*state == GAME_REQUEST_MESSAGE) {
+        return;
+    }
+    UI_MessageStartArea((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
+    *state           = GAME_REQUEST_MESSAGE;
+    g_MenuMasterStep = MASTER_STEP_APPLY_MODE;
+}
+
+/* The caller passes the state pointer so its saved register matches the original. */
+static inline void Master_RequestMasterMessage(u8* state, s32 offset) {
+    if (*state == GAME_REQUEST_MESSAGE) {
+        return;
+    }
+    UI_MessageStartArea((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + offset));
+    *state = GAME_REQUEST_MESSAGE;
+    g_MenuMasterSubStep++;
+}
+
 /* Sisyou step table: the seven step handlers Master_Start, Master_RunGreeting, Master_RunOffer, Master_RunEnroll, Master_RunQuit, Master_RunLesson and Menu_ApplyMasterMode, indexed by the step byte g_MenuMasterStep. */
 
 MATCH void Menu_UpdateMaster(void) {

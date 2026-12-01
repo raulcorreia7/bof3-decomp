@@ -70,9 +70,7 @@ MATCH static void func_801F70DC(void) {
 }
 
 /* func_801F7198 */
-MATCH static void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
-}
+#include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 MATCH void func_801F71DC(void) {
     Actor* work;
@@ -247,9 +245,7 @@ MATCH void Scene_ReleaseActors(void) {
 }
 
 /* func_801F7D14 */
-MATCH static void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
-}
+#include "overlays/scenario/shared/Scene_RunFrame.h"
 
 /* func_801F7D50 */
 MATCH void Scene_ModeStart(void) {

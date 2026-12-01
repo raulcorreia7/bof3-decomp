@@ -27,9 +27,7 @@ MATCH static void Area_RunMode(void) {
 #include "overlays/area/shared/Actor_Fly.h"
 
 /* func_801F45CC */
-MATCH static void Area_RunMode2(void) {
-    SYS_DISPATCH_BYTE(g_AreaMode2Handlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode2.h"
 
 /* Each access reloads the work cell: the stores go through its pointer, which
  * the compiler must assume may alias the cell. */

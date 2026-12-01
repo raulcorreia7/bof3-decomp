@@ -23,9 +23,7 @@ MATCH static void Area_RunMode_801F40AC(void) {
 #include "overlays/area/shared/Actor_Fly.h"
 
 /* func_801F4500 */
-MATCH static void Area_RunMode2(void) {
-    SYS_DISPATCH_BYTE(g_AreaMode2Handlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode2.h"
 
 MATCH static void func_801F4544(void) {
     u8* scratch;

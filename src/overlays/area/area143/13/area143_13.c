@@ -156,9 +156,7 @@ MATCH static void Area_SparkEmittersSeed(void){AREA_SEED_SPARK_EMITTERS(D_801F42
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F31EC */
-MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 MATCH void func_801F3230(void) {
     if (g_AreaSceneMode != 1) {

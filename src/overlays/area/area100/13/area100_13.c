@@ -42,9 +42,7 @@ MATCH void Area_DrawActorLightPillar_801F2D18(void) {
 #include "overlays/area/shared/Area_DrawMatrixLightPillar.h"
 
 /* func_801F3070 */
-MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 /* func_801F30B4 */
 MATCH static void Area_WyndiaBasementBeamPlace(void) {

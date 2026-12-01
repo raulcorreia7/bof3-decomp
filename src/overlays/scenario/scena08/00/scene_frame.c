@@ -52,9 +52,7 @@ MATCH static void Scene_BillboardEmitterEnd(void) {
 }
 
 /* func_801F707C */
-MATCH static void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
-}
+#include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 /* func_801F70C0 */
 MATCH static void Scene_SparkleStart(void) {
@@ -1058,9 +1056,7 @@ MATCH static void func_801FA19C(WorldPos* pos, s32* vx) {
 }
 
 /* func_801FA294 */
-MATCH static void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
-}
+#include "overlays/scenario/shared/Scene_RunFrame.h"
 
 /* func_801FA2D0 */
 MATCH void Scene_ModeStart(void) {

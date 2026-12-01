@@ -179,9 +179,7 @@ MATCH static bool Scene_DrawSparks(void) {
 }
 
 /* func_801F77F8 */
-MATCH static void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
-}
+#include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 MATCH void func_801F783C(void) {
     Actor*       work;
@@ -951,9 +949,7 @@ MATCH static void func_801F9A20(WorldPos* pos, s32* vx) {
 }
 
 /* func_801F9CAC */
-MATCH static void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
-}
+#include "overlays/scenario/shared/Scene_RunFrame.h"
 
 /* func_801F9CE8 */
 MATCH void Scene_SelectFrameHandler1(void) {

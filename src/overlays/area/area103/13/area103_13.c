@@ -706,9 +706,7 @@ MATCH void Area_ZubloSceneCopyFrame(s32 frame) {
 }
 
 /* func_801F4F00 */
-MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 /* Area_ColumnGrow */
 /* Area_ColumnGrow */

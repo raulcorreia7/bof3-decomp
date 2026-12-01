@@ -2,6 +2,14 @@
 #include "start_08.h"
 #include "menu/save_data.h"
 
+static inline Character* Menu_PickPartyRecord(s32 character_index, s32 record_index) {
+    if ((record_index & BYTE_MASK) == 0) {
+        return &g_Characters[character_index & BYTE_MASK];
+    } else {
+        return &g_Game.members[character_index & BYTE_MASK].chr;
+    }
+}
+
 /* func_801E7EF0 */
 MATCH s32 Menu_Item_RestoreHP40(u8 character_index, u8 record_index) {
     return (Char_HPRestore(character_index, 40, record_index) & BYTE_MASK) == 0 ? 3 : 0;

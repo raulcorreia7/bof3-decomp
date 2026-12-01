@@ -127,9 +127,7 @@ MATCH void Scene_ClearActor(void) {
 }
 
 /* func_801F7518 */
-MATCH static void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
-}
+#include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 MATCH void Scene_PartsBoardStart(void) {
     SELF(Actor)->work[3] = 0x4E;
@@ -290,9 +288,7 @@ MATCH static void Scene_PartsBoardDrawWindow(void) {
 }
 
 /* func_801F7F50 */
-MATCH static void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
-}
+#include "overlays/scenario/shared/Scene_RunFrame.h"
 
 /* func_801F7F8C */
 MATCH void Scene_SelectFrameHandler1(void) {

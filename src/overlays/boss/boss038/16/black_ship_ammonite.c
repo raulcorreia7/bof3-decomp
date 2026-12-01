@@ -2,9 +2,7 @@
 #include "boss038_16.h"
 
 /* func_800C1804 */
-MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunMode.h"
 
 #include "game/enemy.h"
 
@@ -56,9 +54,7 @@ MATCH void Boss_AmmoniteRunStep(void) {
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"
 
 /* func_800C19E4 */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 /* func_800C1A1C */
 MATCH void Boss_DoNothing_800C1A1C(void) {

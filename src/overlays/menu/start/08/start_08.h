@@ -949,14 +949,6 @@ extern u8              D_801ED69C;
 extern u8              D_801ED7FC;
 extern u8              D_801ED878[];
 
-static inline Character* Menu_PickPartyRecord(s32 character_index, s32 record_index) {
-    if ((record_index & BYTE_MASK) == 0) {
-        return &g_Characters[character_index & BYTE_MASK];
-    } else {
-        return &g_Game.members[character_index & BYTE_MASK].chr;
-    }
-}
-
 void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
 
 /* func_801AF930 */

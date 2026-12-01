@@ -11,9 +11,7 @@ static void func_800C243C(void);
 static u8   func_800C2138(u32 mode);
 
 /* func_800C181C */
-MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunMode.h"
 
 MATCH void func_800C1860(void) {
     g_BattleCurrentEnemy->script         = D_800C25D8;
@@ -94,9 +92,7 @@ MATCH static void func_800C1A78(void) {
 }
 
 /* func_800C1B14 */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 MATCH void func_800C1B4C(void) {
     u8           flags;
@@ -150,9 +146,7 @@ MATCH void Boss_DoNothing_800C1CBC(void) {
 }
 
 /* func_800C1CC4 */
-MATCH static void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(g_BossModeEnemy2Handlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
 MATCH static void func_800C1D08(void) {
     EnemyBattler* work;
@@ -191,9 +185,7 @@ MATCH static void func_800C1DF4(void) {
 }
 
 /* func_800C1E58 */
-MATCH static void Boss_EnemyScriptModeEnemy2(s32 mode) {
-    g_BossEnemyScriptEnemy2ModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
 MATCH void func_800C1E90(void) {
     u8* flags;

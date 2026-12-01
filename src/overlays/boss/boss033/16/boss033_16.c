@@ -7,9 +7,7 @@ static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
 /* func_800C1804 */
-MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunMode.h"
 
 /* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
@@ -17,9 +15,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 }
 
 /* func_800C18A0 */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void func_800C18E4(void) {
     u32    slot;
@@ -109,9 +105,7 @@ MATCH static void func_800C1BD4(void) {
 }
 
 /* func_800C1CA4 */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 MATCH static void func_800C1CDC(void) {
     if (g_BattleCurrentEnemy->hp == 65535) {
@@ -160,9 +154,7 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C1E2C */
-MATCH static void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(g_BossModeEnemy2Handlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
 MATCH static void func_800C1E70(void) {
     D_800C27B4[SELF(Actor)->header.step]();

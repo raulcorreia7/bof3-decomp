@@ -230,9 +230,7 @@ MATCH static void func_801F7EDC(void) {
 }
 
 /* func_801F7FC4 */
-MATCH static void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
-}
+#include "overlays/scenario/shared/Scene_RunFrame.h"
 
 /* func_801F8000 */
 MATCH void Scene_EnterCedarWoods(void) {

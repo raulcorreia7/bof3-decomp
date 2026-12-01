@@ -217,9 +217,7 @@ MATCH s32 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH static void Area_QueueSelectEffect(void) {
-    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 1));
-}
+#include "overlays/area/shared/Area_QueueSelectEffect.h"
 
 /* Area_PinActorToScrollX */
 /* Area_PinActorToScrollX */

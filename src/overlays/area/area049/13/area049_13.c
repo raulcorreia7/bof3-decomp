@@ -301,9 +301,7 @@ MATCH static u8 Area_ShardsDraw(void) {
 }
 
 /* func_80117A30 */
-MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 /* func_80117A74 */
 MATCH void Area_DimPaletteStart(void) {
