@@ -340,7 +340,7 @@ NON_MATCHING void Fairy_ProgressType5Rooms(void) {
                 }
                 if ((u8)active_job_count != 0) {
                     battle_delta = *battle_count_ptr - *timer_ptr;
-                    limit      = D_801457AA[group_byte_offset] * 6 - (weighted_progress - 12);
+                    limit        = D_801457AA[group_byte_offset] * 6 - (weighted_progress - 12);
                     if (limit < 5) {
                         limit = 5;
                     }
