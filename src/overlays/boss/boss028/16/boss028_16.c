@@ -219,3 +219,7 @@ MATCH static void func_800C20C8(void) {
 MATCH static void Boss_ResetEffect(void) {
     Effect_Reset();
 }
+
+Callback g_BossStepHandlers[3]            = {func_800C18E4, func_800C1950, Boss_DoNothing_800C1A08};
+Callback g_BossStep2Handlers[2]           = {func_800C1A54, Boss_RaiseEffectPlaying};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothing_800C1B38};

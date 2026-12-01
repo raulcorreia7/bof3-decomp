@@ -35,7 +35,7 @@ MATCH void func_800C18FC(s32 mode) {
     D_800C2650[(u8)mode]();
 }
 
-MATCH static void func_800C1934(void) {
+MATCH void func_800C1934(void) {
     register u8* flags;
 
     if (g_Battle.encounter != 0x10) {
@@ -60,7 +60,7 @@ MATCH static void func_800C1934(void) {
     *flags |= 0x20;
 }
 
-MATCH static void func_800C1A04(void) {
+MATCH void func_800C1A04(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
@@ -70,7 +70,7 @@ MATCH static void func_800C1A04(void) {
 }
 
 /* func_800C1A2C */
-MATCH static void Boss_DoNothing(void) {
+MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1A34 */
@@ -98,7 +98,7 @@ MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeHandlers[(u8)mode]();
 }
 
-MATCH static void func_800C1B4C(void) {
+MATCH void func_800C1B4C(void) {
     u8           flags;
     volatile u8* live;
 
@@ -130,7 +130,7 @@ MATCH static void func_800C1B4C(void) {
     }
 }
 
-MATCH static void func_800C1C4C(void) {
+MATCH void func_800C1C4C(void) {
     EnemyBattler* work;
 
     if ((g_Battle.encounter == 16) && (g_Battle.active_battler == 8)) {
@@ -146,7 +146,7 @@ MATCH static void func_800C1C4C(void) {
 }
 
 /* func_800C1CBC */
-MATCH static void Boss_DoNothing_800C1CBC(void) {
+MATCH void Boss_DoNothing_800C1CBC(void) {
 }
 
 /* func_800C1CC4 */
@@ -195,7 +195,7 @@ MATCH static void Boss_EnemyScriptModeEnemy2(s32 mode) {
     g_BossEnemyScriptEnemy2ModeHandlers[(u8)mode]();
 }
 
-MATCH static void func_800C1E90(void) {
+MATCH void func_800C1E90(void) {
     u8* flags;
 
     flags = &g_Battle.boss_flags;
@@ -212,7 +212,7 @@ MATCH static void func_800C1E90(void) {
     }
 }
 
-MATCH static void func_800C1F24(void) {
+MATCH void func_800C1F24(void) {
     u8* flags;
 
     func_801D9484();
@@ -228,7 +228,7 @@ MATCH static void func_800C1F24(void) {
 }
 
 /* func_800C2004 */
-MATCH static void Boss_DoNothing_800C2004(void) {
+MATCH void Boss_DoNothing_800C2004(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

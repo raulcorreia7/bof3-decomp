@@ -23,15 +23,15 @@ MATCH static void func_800C18AC(s32 mode) {
 }
 
 /* func_800C18E4 */
-MATCH static void Boss_DoNothing(void) {
+MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C18EC */
-MATCH static void Boss_DoNothing_800C18EC(void) {
+MATCH void Boss_DoNothing_800C18EC(void) {
 }
 
 /* func_800C18F4 */
-MATCH static void Boss_DoNothing_800C18F4(void) {
+MATCH void Boss_DoNothing_800C18F4(void) {
 }
 
 /* func_800C18FC */
@@ -48,15 +48,15 @@ MATCH static void func_800C19A4(s32 mode) {
 
 /* Boss_DoNothing_800C19DC */
 /* func_800C19DC */
-MATCH static void Boss_DoNothing_800C19DC(void) {
+MATCH void Boss_DoNothing_800C19DC(void) {
 }
 
 /* func_800C19E4 */
-MATCH static void Boss_DoNothing_800C19E4(void) {
+MATCH void Boss_DoNothing_800C19E4(void) {
 }
 
 /* func_800C19EC */
-MATCH static void Boss_DoNothing_800C19EC(void) {
+MATCH void Boss_DoNothing_800C19EC(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
