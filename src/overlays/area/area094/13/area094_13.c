@@ -182,9 +182,7 @@ MATCH static void Area_ClaimSlotType1AtMember2(void) {
 }
 
 /* func_801F3218 */
-MATCH static void Area_SaveLeaderFacing(void) {
-    g_ScriptVars[1] = g_Game.members[0].facing;
-}
+#include "overlays/area/shared/Area_SaveLeaderFacing.h"
 
 /* Area_ClaimPartySlot0Type3 */
 /* Area_ClaimPartySlot0Type3 */

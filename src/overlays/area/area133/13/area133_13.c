@@ -51,6 +51,4 @@ MATCH static void func_801F2CEC(void) {
 #include "overlays/area/shared/Area_AddCameraOffsetY4.h"
 
 /* func_801F2DBC */
-MATCH static void Area_SaveLeaderFacing(void) {
-    g_ScriptVars[1] = g_Game.members[0].facing;
-}
+#include "overlays/area/shared/Area_SaveLeaderFacing.h"

@@ -133,9 +133,7 @@ MATCH void func_801EF080(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
 /* func_801EF36C */
-MATCH static void BMagic_DispatchEffectModeAt1(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 1, g_Self);
-}
+#include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.h"
 
 MATCH static void func_801EF3B0(void) {
     StepHandlers3 handlers;

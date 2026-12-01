@@ -314,12 +314,7 @@ MATCH static void UI_MessageShowParty(void) {
 }
 
 /* func_801F4054 */
-MATCH static void Area_ShowPartyMessage1(void) {
-    u8 i;
-    u8 j;
-
-    WORLD_SHOW_PARTY_MESSAGE(1, i, j);
-}
+#include "overlays/area/shared/Area_ShowPartyMessage1.h"
 
 /* func_801F4118 */
 MATCH static void Area_SetSceneMode1(void) {

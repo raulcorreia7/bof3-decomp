@@ -61,9 +61,7 @@ MATCH static void Area_ZigBoatAddCameraOffsetY30(void) {
 #include "overlays/area/shared/Area_AddCameraOffsetY2.h"
 
 /* func_801F2EB8 */
-MATCH static void Area_SaveLeaderFacing(void) {
-    g_ScriptVars[1] = g_Game.members[0].facing;
-}
+#include "overlays/area/shared/Area_SaveLeaderFacing.h"
 
 MATCH static void func_801F2ED0(void) {
     s32* counter;

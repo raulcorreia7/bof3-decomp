@@ -283,9 +283,7 @@ MATCH void Effect_StartPlaying_801EFA84(void) {
 }
 
 /* func_801EFAB8 */
-MATCH static void BMagic_DispatchEffectModeAt1(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 1, g_Self);
-}
+#include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.h"
 
 /* func_801EFAFC */
 MATCH void BMagic_NueStompJumpChildRun(void) {

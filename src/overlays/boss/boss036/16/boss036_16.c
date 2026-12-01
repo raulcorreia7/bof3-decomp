@@ -52,9 +52,7 @@ MATCH void func_800C1980(void) {
 }
 
 /* func_800C1A54 */
-MATCH static void Boss_RunStep2(void) {
-    SYS_DISPATCH_TASK(g_BossStep2Handlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep2.h"
 
 MATCH void func_800C1A98(void) {
     Actor* work = SELF(Actor);
@@ -168,9 +166,7 @@ MATCH static void Boss_EndBattleSet2(void) {
 }
 
 /* func_800C1EA0 */
-MATCH static void Boss_RunModeEnemy3(void) {
-    SYS_DISPATCH_TASK(g_BossEnemy3ModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunModeEnemy3.h"
 
 #include "overlays/boss/shared/Boss_RunSubStep.h"
 

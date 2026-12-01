@@ -160,9 +160,7 @@ MATCH static void func_800C1D08(void) {
 }
 
 /* func_800C1D58 */
-MATCH static void Boss_RunStepEnemy2(void) {
-    SYS_DISPATCH_TASK(g_BossEnemy2StepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStepEnemy2.h"
 
 MATCH static void func_800C1D9C(void) {
     Area_SceneSelectRecord(0xF9);

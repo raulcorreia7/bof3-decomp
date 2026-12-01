@@ -136,9 +136,7 @@ MATCH static void Effect_End(void) {
 #include "overlays/bmagic/shared/Effect_DrawScreenFade.h"
 
 /* func_801EF534 */
-MATCH static void BMagic_DispatchEffectModeAt1(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 1, g_Self);
-}
+#include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.h"
 
 /* func_801EF578 */
 MATCH static void BMagic_BonebreakMoteRun(void) {

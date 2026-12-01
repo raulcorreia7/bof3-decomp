@@ -116,12 +116,7 @@ MATCH static void UI_MessageShowParty(void) {
 }
 
 /* func_801F3AE4 */
-MATCH static void Area_ShowPartyMessage1(void) {
-    u8 i;
-    u8 j;
-
-    WORLD_SHOW_PARTY_MESSAGE(1, i, j);
-}
+#include "overlays/area/shared/Area_ShowPartyMessage1.h"
 
 /* func_801F3BA8 */
 MATCH static void UI_MessageAnswerSelect(void) {

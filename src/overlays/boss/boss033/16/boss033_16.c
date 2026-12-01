@@ -78,9 +78,7 @@ MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1B58 */
-MATCH static void Boss_RunStep2(void) {
-    SYS_DISPATCH_TASK(g_BossStep2Handlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep2.h"
 
 MATCH static void func_800C1B9C(void) {
     Script_Select(0);

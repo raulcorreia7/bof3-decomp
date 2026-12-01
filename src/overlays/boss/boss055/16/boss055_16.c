@@ -61,9 +61,7 @@ MATCH static void func_800C19FC(void) {
 }
 
 /* func_800C1A48 */
-MATCH static void Boss_RunStep2(void) {
-    SYS_DISPATCH_TASK(g_BossStep2Handlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep2.h"
 
 MATCH static void func_800C1A8C(void) {
     u8 type;

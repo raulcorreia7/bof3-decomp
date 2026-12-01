@@ -134,9 +134,7 @@ MATCH static void Boss_InitEnemyScriptEnemy2(void) {
 }
 
 /* func_800C1C6C */
-MATCH static void Boss_RunStepEnemy2(void) {
-    SYS_DISPATCH_TASK(g_BossEnemy2StepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStepEnemy2.h"
 
 /* func_800C1CB0 */
 MATCH static void Boss_StartDeathEnemy2(void) {
@@ -168,9 +166,7 @@ MATCH void Boss_DoNothing_800C1D80(void) {
 }
 
 /* func_800C1D88 */
-MATCH static void Boss_RunModeEnemy3(void) {
-    SYS_DISPATCH_TASK(g_BossEnemy3ModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunModeEnemy3.h"
 
 /* func_800C1DCC */
 MATCH static void Boss_InitEnemyScriptEnemy3(void) {
