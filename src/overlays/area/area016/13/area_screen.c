@@ -24,9 +24,7 @@ MATCH static void Area_RunMode_801F341C(void) {
 #include "overlays/area/shared/func_801F34A0.h"
 
 /* func_801F34C8 */
-MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
 

@@ -25,9 +25,7 @@ MATCH void PlChar_StartFreeFacing(void) {
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801CFF64 */
-MATCH static void PlChar_RunCharacterMode(void) {
-    g_PlCharCharacterModeHandlers[SELF(Actor)->script_section]();
-}
+#include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
 Callback g_PlCharRyuRouteModeStepHandlers[3] = {func_801CE448, func_801CE628, func_801B2D54};
 

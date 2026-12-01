@@ -136,9 +136,7 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
 }
 
 /* func_801F35FC */
-MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 MATCH static void func_801F3640(void) {
     Actor* actor;

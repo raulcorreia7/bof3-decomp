@@ -18,9 +18,7 @@ MATCH void PlChar_RunSpawnedActorTurnMode(void) {
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801D0520 */
-MATCH static void PlChar_RunCharacterMode(void) {
-    g_PlCharCharacterModeHandlers[SELF(Actor)->script_section]();
-}
+#include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
 Callback g_PlCharPecoRouteModeHandlers[3]         = {PlChar_StartTurn, PlChar_RunStepScript, PlChar_RunAnimation};
 Callback g_PlCharPersonalActionModeHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};

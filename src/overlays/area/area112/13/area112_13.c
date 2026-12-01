@@ -5,9 +5,7 @@ static void func_801F2EA8(void);
 static void Area_DrawLightPillar(s32* pos);
 
 /* func_801F2C18 */
-MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 /* func_801F2C5C */
 MATCH void func_801F2C5C(void) {

@@ -9,9 +9,7 @@
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801CF8BC */
-MATCH static void PlChar_RunCharacterMode(void) {
-    g_PlCharCharacterModeHandlers[SELF(Actor)->script_section]();
-}
+#include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
 Callback g_PlCharReiRouteModeHandlers[6] = {PlChar_StartTurn, PlChar_RunStepScript, func_801B2D54, PlChar_StartTurnMomo, PlChar_RunStepScriptMomo, func_801B2D54};
 

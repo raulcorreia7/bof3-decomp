@@ -42,9 +42,7 @@ MATCH void Area_RunStepAndSubStep_801F3410(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3438 */
-MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
 

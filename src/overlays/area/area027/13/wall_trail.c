@@ -156,9 +156,7 @@ MATCH static void func_801F304C(AreaTrail* trail) {
 }
 
 /* func_801F3120 */
-MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 /* func_801F3164 */
 MATCH static void Area_WallTrailArm(void) {
