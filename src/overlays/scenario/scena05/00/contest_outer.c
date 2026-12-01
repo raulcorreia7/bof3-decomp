@@ -267,7 +267,7 @@ MATCH static void Scene_ContestOuterPart5Run(void) {
             UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             break;
         case 1:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = 0;
                 func_801C16B8();
                 g_ScenarioState.step = 2;

@@ -10,7 +10,7 @@ static inline void PlChar_ClaimSpawnedSlotStep(void) {
     slot                          = func_8019601C();
     SELF(Actor)->param.actor_slot = slot;
     if (SELF(Actor)->param.actor_slot != 0xFF) {
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 0x1B;
     }
     Script_Request((SELF(Actor)->direction >> 1) + 0x42);

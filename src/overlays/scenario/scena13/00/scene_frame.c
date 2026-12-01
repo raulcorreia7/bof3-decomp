@@ -179,7 +179,7 @@ MATCH static void func_801F763C(void) {
         return;
     }
 
-    g_Actors[SELF(Actor)->work[0]].header.flags = 1;
+    g_Actors[SELF(Actor)->work[0]].header.flags = ACTOR_FLAG_IN_USE;
     SELF(Actor)->work[1]                        = Actor_FindFreeField();
     if (SELF(Actor)->work[1] == GAME_NONE) {
         g_Actors[SELF(Actor)->work[0]].header.flags = 0;
@@ -188,7 +188,7 @@ MATCH static void func_801F763C(void) {
 
     scratch                                     = (s16*)g_ScratchPad.cells.bytes;
     data                                        = (u8*)D_801FBF20;
-    g_Actors[SELF(Actor)->work[1]].header.flags = 1;
+    g_Actors[SELF(Actor)->work[1]].header.flags = ACTOR_FLAG_IN_USE;
     work                                        = SELF(u8);
     *scratch                                    = work[3];
     Actor_SpawnFromRecord(data);
@@ -300,7 +300,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 g_AreaCameraAngle.vz = 0x10E;
                 D_801FBFEC           = func_8019601C();
                 if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags   = 1;
+                    g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type           = 0x13;
                     g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x2AA;
                     g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
@@ -357,7 +357,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_AreaCameraOffsetZ = -0xE00;
             D_801FBFEC          = func_8019601C();
             if (D_801FBFEC != 0xFF) {
-                g_SpawnedActors[D_801FBFEC].header.flags   = 1;
+                g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[D_801FBFEC].type           = 0x31;
                 g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x2AA;
                 g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
@@ -389,7 +389,7 @@ MATCH static void Scene_Mode1Run(void) {
         case 0:
             D_801FBFEC = func_8019601C();
             if (D_801FBFEC != 0xFF) {
-                g_SpawnedActors[D_801FBFEC].header.flags   = 1;
+                g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[D_801FBFEC].type           = 0x13;
                 g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x2AA;
                 g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
@@ -405,10 +405,10 @@ MATCH static void Scene_Mode1Run(void) {
             }
             break;
         case 2:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = 0;
                 SYS_ThreadWait(1);
-                g_GameStateIndex     = 6;
+                g_GameStateIndex     = GAME_REQUEST_SHOP;
                 g_ScenarioState.step = 3;
             }
             break;
@@ -430,8 +430,8 @@ MATCH static void Scene_Mode1Run(void) {
             }
             break;
         case 5:
-            if (g_SysThreads[2].state == 0) {
-                g_GameFlags &= 0xFFF7;
+            if (WINDOW_EFFECT_IDLE()) {
+                g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
                 Game_ClearScriptActive();
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
@@ -451,7 +451,7 @@ MATCH static void Scene_Mode2Run(void) {
             if (g_ScriptVars[0] == 3) {
                 D_801FBFEC = func_8019601C();
                 if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags = 1;
+                    g_SpawnedActors[D_801FBFEC].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type         = 0x75;
                 }
                 SND_BGMFadeOut(0x71, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -471,7 +471,7 @@ MATCH static void Scene_Mode2Run(void) {
             if (g_ScriptVars[0] == 2) {
                 D_801FBFEC = func_8019601C();
                 if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags = 1;
+                    g_SpawnedActors[D_801FBFEC].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type         = 0x75;
                 }
                 g_ScenarioState.step = 4;
@@ -488,7 +488,7 @@ MATCH static void Scene_Mode2Run(void) {
             if (g_ScriptVars[0] == 5) {
                 D_801FBFEC = func_8019601C();
                 if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags = 1;
+                    g_SpawnedActors[D_801FBFEC].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type         = 0x75;
                 }
                 SND_BGMFadeOut(0x71, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -511,7 +511,7 @@ MATCH static void Scene_Mode2Run(void) {
             }
             break;
         case 8:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.timer_06 = 120;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.step     = 9;
@@ -535,10 +535,10 @@ MATCH static void Scene_Mode2Run(void) {
             }
             break;
         case 11:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(0xB);
-                g_GameFlags &= 0xFFF7;
+                g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
                 Game_ClearScriptActive();
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
@@ -567,7 +567,7 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScriptVars[0] == 2) {
                 D_801FBFEC = func_8019601C();
                 if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags   = 1;
+                    g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type           = 0x13;
                     g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x370;
                     g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
@@ -590,7 +590,7 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScriptVars[0] == 3) {
                 D_801FBFEC = func_8019601C();
                 if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags   = 1;
+                    g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type           = 0x13;
                     g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x2AA;
                     g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
@@ -652,7 +652,7 @@ MATCH static void Scene_Mode3Run(void) {
                 g_AreaCameraAngle.vz = 0x3A2;
                 D_801FBFEC           = func_8019601C();
                 if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags   = 1;
+                    g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type           = 0x13;
                     g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x2AA;
                     g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
@@ -691,7 +691,7 @@ MATCH static void Scene_Mode3Run(void) {
             } else {
                 slot = func_8019601C();
                 if (slot != 0xFF) {
-                    g_SpawnedActors[slot].header.flags = 1;
+                    g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[slot].type         = 0x80;
                 }
                 g_ScenarioState.timer_06 = 0x46;

@@ -66,14 +66,14 @@ MATCH void Battle_SelectItem(void) {
         g_UIPanelTasks[16].u.message.id = 0x32;
         D_8014857A -= 1;
         if ((s8)D_8014857A < 0) {
-            g_UIPanelTasks[16].v.items.group = 3;
+            g_UIPanelTasks[16].v.items.group = ITEM_CATEGORY_ACCESSORY;
         }
     } else if ((trigger & PADLright) != 0) {
         g_UIPanelTasks[16].u.message.id = 0x31;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         D_8014857A += 1;
         if (D_8014857A >= 4u) {
-            g_UIPanelTasks[16].v.items.group = 0;
+            g_UIPanelTasks[16].v.items.group = ITEM_CATEGORY_ITEM;
         }
     }
     old_cursor = panel->group_cursor;

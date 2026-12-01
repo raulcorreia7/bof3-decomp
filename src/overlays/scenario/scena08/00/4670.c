@@ -145,7 +145,7 @@ MATCH static void Scene_Mode3Run(void) {
             g_ScratchPad.cells.bytes[0] = slot;
             if (slot != 0xFF) {
                 record               = &g_SpawnedActors[slot];
-                record->header.flags = 1;
+                record->header.flags = ACTOR_FLAG_IN_USE;
                 record->type         = 0x63;
             }
             g_ScenarioState.timer_06 = 0x3C;

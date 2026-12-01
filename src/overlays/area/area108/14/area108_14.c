@@ -734,7 +734,7 @@ MATCH static void Area_FadeActorInit(void) {
 
     g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(Actor), 0U, 0U, 0U, 1);
     flags_set                 = SELF(Actor);
-    flags_set->header.flags |= 0x20;
+    flags_set->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     flags_clear = SELF(Actor);
     flags_clear->header.flags &= ~ACTOR_FLAG_HIDDEN;
     SELF(Actor)->tint.bytes.flags = 1;
@@ -802,7 +802,7 @@ MATCH static void func_801F4DC8(void) {
     if (index != GAME_NONE) {
         slot               = &g_SpawnedActors[index];
         slot->pos.x.fixed  = TO_COORD(21) + COORD_HALF;
-        slot->header.flags = 1;
+        slot->header.flags = ACTOR_FLAG_IN_USE;
         slot->type         = 0x51;
         slot->header.mode  = 0xA;
         slot->pos.y.fixed  = TO_COORD(65) + COORD_HALF;
@@ -862,7 +862,7 @@ MATCH static u8 Area_TestCellFacing(s32 x, s32 y) {
         g_SpawnedActors[actor_slot].type             = 0x18;
         g_SpawnedActors[actor_slot].link             = 0x1B;
         g_SpawnedActors[actor_slot].header.mode      = 0;
-        g_SpawnedActors[actor_slot].header.flags     = 1;
+        g_SpawnedActors[actor_slot].header.flags     = ACTOR_FLAG_IN_USE;
         COORD_INT(g_SpawnedActors[actor_slot].pos.x) = D_801F63CC[i].x;
         COORD_INT(g_SpawnedActors[actor_slot].pos.y) = D_801F63CC[i].y;
     }

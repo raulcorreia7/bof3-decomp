@@ -61,10 +61,10 @@ MATCH static void Scene_ParchPart1Run(void) {
             g_ScenarioState.step = 0xB;
             break;
         case 11:
-            if (g_SysThreads[2].state != 0) {
+            if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_GameStateIndex = 8;
+            g_GameStateIndex = GAME_REQUEST_SHISU;
             g_AreaDrawFlags  = 0;
             SND_SeqPlay(0, 1, 0x64, 0x64);
             break;
@@ -173,7 +173,7 @@ MATCH static void Scene_ParchPart1Run(void) {
             break;
         }
         case 43:
-            if (g_SysThreads[2].state != 0) {
+            if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
             g_AreaDrawFlags      = 0;

@@ -142,7 +142,7 @@ MATCH static void Scene_Mode6Run(void) {
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if (slot != 0xFF) {
-                    g_SpawnedActors[slot].header.flags                = 1;
+                    g_SpawnedActors[slot].header.flags                = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type = 0x46;
                     g_ScenarioState.step                              = 22;
                 }
@@ -316,7 +316,7 @@ MATCH static void Scene_Mode6Run(void) {
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if (slot != 0xFF) {
-                    g_SpawnedActors[slot].header.flags                          = 1;
+                    g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x370;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -331,7 +331,7 @@ MATCH static void Scene_Mode6Run(void) {
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if (slot != 0xFF) {
-                    g_SpawnedActors[slot].header.flags                          = 1;
+                    g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -545,7 +545,7 @@ MATCH static SpawnedActor* func_801FD610(u8 mode) {
     index = Actor_FindFreeSpawned() & BYTE_MASK;
     slot  = &g_SpawnedActors[index];
     if (index != GAME_NONE) {
-        slot->header.flags = 1;
+        slot->header.flags = ACTOR_FLAG_IN_USE;
         slot->type         = 0x49;
         slot->header.mode  = mode;
     }
@@ -578,7 +578,7 @@ MATCH static s8 Scene_Scenario7TestStepTrigger(s32 x, s32 y) {
         g_GameStateIndex         = GAME_REQUEST_MESSAGE;
         g_ScenarioState.state_04 = 6;
         g_ScenarioState.step     = 5;
-        g_GameFlags |= 0x100;
+        g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
         return 1;
     }
     if (g_GameAreaId == AREA_ID_TIDAL_CAVES_OUTSIDE) {

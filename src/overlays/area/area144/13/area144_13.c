@@ -385,13 +385,13 @@ MATCH static void func_801F3A20(void) {
 }
 
 MATCH static void func_801F3AB4(void) {
-    if (g_Game.members[2].chr.character_id == 4) {
+    if (g_Game.members[2].chr.character_id == CHAR_ID_REI) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 3);
     }
 }
 
 MATCH static void func_801F3AEC(void) {
-    if (g_Game.members[2].chr.character_id == 2) {
+    if (g_Game.members[2].chr.character_id == CHAR_ID_GARR) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 3);
     }
 }
@@ -413,7 +413,7 @@ MATCH static void func_801F3BAC(void) {
 
     slot = Actor_FindFreeSpawned();
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x85;
         g_SpawnedActors[slot].unk_06       = g_CurrentActor - g_Actors;
     } else {

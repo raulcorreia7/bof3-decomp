@@ -220,7 +220,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                     break;
                 }
                 record               = g_SpawnedActors + index;
-                record->header.flags = 1;
+                record->header.flags = ACTOR_FLAG_IN_USE;
                 record->type         = 0x77;
                 record->header.mode  = 1;
                 break;

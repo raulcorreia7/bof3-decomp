@@ -1318,7 +1318,7 @@ MATCH static void Fairy_StartWordPhraseBgm(void) {
     u8  bgm;
     u8  state;
 
-    if (g_SysThreads[2].state != 0) {
+    if (WINDOW_EFFECT_BUSY()) {
         return;
     }
     bgm               = g_SndBGMId;
@@ -1507,7 +1507,7 @@ MATCH static void Fairy_WaitWordPhraseKey(void) {
 MATCH static void Fairy_RestoreWordPhraseBgm(void) {
     s32 offset;
 
-    if (g_SysThreads[2].state == 0) {
+    if (WINDOW_EFFECT_IDLE()) {
         offset = g_SndBGMId * 4;
         SND_SeqStop(g_SelectionSepSlots[offset], g_SelectionSepSlots[offset + 1]);
         SND_BGMRequest(g_Commu02SavedBgm);
@@ -1527,7 +1527,7 @@ MATCH static void Fairy_RestoreWordPhraseBgm(void) {
 
 /* func_801D5A48 */
 MATCH static void Fairy_EndWordPhraseMessage(void) {
-    if (g_SysThreads[2].state == 0) {
+    if (WINDOW_EFFECT_IDLE()) {
         MESSAGE_START_WAIT(MSG_AREA175_CANNOT_HELP);
         D_801F294D = 0;
         D_801F294C += 1;
@@ -1688,7 +1688,7 @@ MATCH static void Fairy_NameFairyAsk(void) {
             cue = 0x104;
             goto play_cue;
         }
-        g_Commu02HeaderMessage = -1;
+        g_Commu02HeaderMessage = MESSAGE_NONE;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x04));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_Commu02Tick = 0;
@@ -1703,7 +1703,7 @@ MATCH static void Fairy_NameFairyAsk(void) {
         g_Commu02ChoiceCursor ^= 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
     }
-    if (g_Commu02HeaderMessage != 0xFFFF) {
+    if (g_Commu02HeaderMessage != MESSAGE_NONE) {
         Fairy_DrawHeaderMessage();
         if (g_Commu02HeaderMessage == 0xF1) {
             UI_CursorDraw(((s32)g_Commu02ChoiceCursor * 32 + 0xF4) & 0xFFFC, 0x15, 0);
@@ -1994,7 +1994,7 @@ MATCH static void Fairy_NameMemberAsk(void) {
             cue = 0x104;
             goto play_cue;
         }
-        g_Commu02HeaderMessage = -1;
+        g_Commu02HeaderMessage = MESSAGE_NONE;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x04));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_Commu02Tick = 0;
@@ -2009,7 +2009,7 @@ MATCH static void Fairy_NameMemberAsk(void) {
         g_Commu02ChoiceCursor ^= 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
     }
-    if (g_Commu02HeaderMessage != 0xFFFF) {
+    if (g_Commu02HeaderMessage != MESSAGE_NONE) {
         Fairy_DrawHeaderMessage();
         if (g_Commu02HeaderMessage == 0xF1) {
             UI_CursorDraw(((s32)g_Commu02ChoiceCursor * 32 + 0xF4) & 0xFFFC, 0x15, 0);

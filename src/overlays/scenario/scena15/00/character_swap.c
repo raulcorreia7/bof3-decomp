@@ -18,7 +18,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
                 slot = func_8019601C() & 0xFF;
                 if (slot != 0xFF) {
                     actor               = &g_SpawnedActors[slot];
-                    actor->header.flags = 1;
+                    actor->header.flags = ACTOR_FLAG_IN_USE;
                     actor->pos.x.fixed  = 0x3B8000;
                     actor->type         = 0x88;
                     actor->unk_06       = 1;
@@ -48,7 +48,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
             if (EMI_IsReady() && g_ScriptVars[0] == 0xF) {
                 D_801FE748 = func_8019601C();
                 if (D_801FE748 != 0xFF) {
-                    g_SpawnedActors[D_801FE748].header.flags = 1;
+                    g_SpawnedActors[D_801FE748].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FE748].type         = 0xA0;
                 }
                 SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x10);
@@ -59,7 +59,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
             if (g_ScriptVars[0] == 0x11) {
                 D_801FE748 = func_8019601C();
                 if (D_801FE748 != 0xFF) {
-                    g_SpawnedActors[D_801FE748].header.flags = 1;
+                    g_SpawnedActors[D_801FE748].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FE748].type         = 0x9F;
                     g_ScenarioState.step                     = 6;
                 }
@@ -177,7 +177,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
             }
             break;
         case 17:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA15_030, 18);
             }
             break;

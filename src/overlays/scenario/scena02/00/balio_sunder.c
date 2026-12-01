@@ -59,7 +59,7 @@ MATCH static void Scene_BalioSunderPart1Run(void) {
             }
             break;
         case 16:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScriptVars[0]      = 0x1A;
                 g_AreaDrawFlags      = 0;
                 g_ScenarioState.step = 0x11;
@@ -95,7 +95,7 @@ MATCH static void Scene_BalioSunderPart1Run(void) {
             }
             break;
         case 21:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags      = 0;
                 g_ScenarioState.step = 0x16;
             }
@@ -123,7 +123,7 @@ MATCH static void Scene_BalioSunderPart1Run(void) {
             }
             break;
         case 26:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags      = 0;
                 g_ScenarioState.step = 0x1B;
             }
@@ -228,7 +228,7 @@ MATCH static void Scene_BalioSunderPart3Run(void) {
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                          = 1;
+                g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x4D0;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -244,7 +244,7 @@ MATCH static void Scene_BalioSunderPart3Run(void) {
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                          = 1;
+                g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;

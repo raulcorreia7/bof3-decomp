@@ -296,7 +296,7 @@ MATCH static void BMagic_DisembowelSlashStart(void) {
         work->unk_2C.value        = 0;
         SELF(PartyMember)->unk_28 = 0;
         SELF(PartyMember)->unk_27 = D_801EFEC4[SELF(PartyMember)->param.tick] + 0xB0;
-        if (SELF(PartyMember)->facing == 1 || SELF(PartyMember)->facing == 2) {
+        if (SELF(PartyMember)->facing == FACING_UP || SELF(PartyMember)->facing == FACING_UP_RIGHT) {
             SELF(PartyMember)->unk_2A = 1;
         } else {
             SELF(PartyMember)->unk_2A = 0;

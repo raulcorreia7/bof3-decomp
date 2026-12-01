@@ -14,7 +14,7 @@ MATCH static void func_801FBD6C(void) {
             }
             D_801FE554 = Actor_FindFreeSpawned();
             if (D_801FE554 != GAME_NONE) {
-                g_SpawnedActors[D_801FE554].header.flags   = 1;
+                g_SpawnedActors[D_801FE554].header.flags   = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[D_801FE554].type           = 0x13;
                 g_SpawnedActors[D_801FE554].camera_angle.x = -0x3C8;
                 g_SpawnedActors[D_801FE554].camera_angle.y = g_AreaCameraAngle.vy;
@@ -29,7 +29,7 @@ MATCH static void func_801FBD6C(void) {
             }
             D_801FE554 = Actor_FindFreeSpawned();
             if (D_801FE554 != GAME_NONE) {
-                g_SpawnedActors[D_801FE554].header.flags = 1;
+                g_SpawnedActors[D_801FE554].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[D_801FE554].type         = 0x2B;
                 g_SpawnedActors[D_801FE554].pos.x.fixed  = TO_COORD_HALF(35);
                 g_SpawnedActors[D_801FE554].pos.y.fixed  = TO_COORD_HALF(31);
@@ -51,7 +51,7 @@ MATCH static void func_801FBD6C(void) {
             }
             D_801FE554 = Actor_FindFreeSpawned();
             if (D_801FE554 != GAME_NONE) {
-                g_SpawnedActors[D_801FE554].header.flags   = 1;
+                g_SpawnedActors[D_801FE554].header.flags   = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[D_801FE554].type           = 0x13;
                 g_SpawnedActors[D_801FE554].camera_angle.x = g_AreaCameraAngle.vx;
                 g_SpawnedActors[D_801FE554].camera_angle.y = g_AreaCameraAngle.vy;
@@ -73,7 +73,7 @@ MATCH static void func_801FBD6C(void) {
             }
             D_801FE554 = Actor_FindFreeSpawned();
             if (D_801FE554 != GAME_NONE) {
-                g_SpawnedActors[D_801FE554].header.flags   = 1;
+                g_SpawnedActors[D_801FE554].header.flags   = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[D_801FE554].type           = 0x13;
                 g_SpawnedActors[D_801FE554].camera_angle.x = g_AreaCameraAngle.vx;
                 g_SpawnedActors[D_801FE554].camera_angle.y = g_AreaCameraAngle.vy;
@@ -88,7 +88,7 @@ MATCH static void func_801FBD6C(void) {
             }
             D_801FE554 = Actor_FindFreeSpawned();
             if (D_801FE554 != GAME_NONE) {
-                g_SpawnedActors[D_801FE554].header.flags   = 1;
+                g_SpawnedActors[D_801FE554].header.flags   = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[D_801FE554].type           = 0x13;
                 g_SpawnedActors[D_801FE554].camera_angle.x = -0x2AA;
                 g_SpawnedActors[D_801FE554].camera_angle.y = g_AreaCameraAngle.vy;

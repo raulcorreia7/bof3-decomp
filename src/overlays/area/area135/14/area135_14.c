@@ -503,7 +503,7 @@ MATCH static void Area_BlackShipAnswerChoice(void) {
     g_SceneEventStep = 0x14;
     g_SceneActorSlot = Actor_FindFreeSpawned();
     if (g_SceneActorSlot != GAME_NONE) {
-        g_SpawnedActors[g_SceneActorSlot].header.flags = 1;
+        g_SpawnedActors[g_SceneActorSlot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[g_SceneActorSlot].type         = 0x66;
         g_SpawnedActors[g_SceneActorSlot].unk_06       = answer;
     }
@@ -1139,12 +1139,12 @@ MATCH static void Area_BlackShipInit(void) {
         g_ActorTurnRamps[3].flags |= 1;
     }
     if (g_GameCellType == 4 || (u8)(g_GameCellType - 6) < 2) {
-        g_PartyActors[3].header.flags = 1;
+        g_PartyActors[3].header.flags = ACTOR_FLAG_IN_USE;
     }
     if (g_GameCellType == 0) {
         g_ScriptVars[3] = Actor_FindFreeSpawned();
         if (g_ScriptVars[3] != GAME_NONE) {
-            g_SpawnedActors[g_ScriptVars[3]].header.flags = 1;
+            g_SpawnedActors[g_ScriptVars[3]].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScriptVars[3]].type         = 0x53;
             g_SpawnedActors[g_ScriptVars[3]].counter_18   = 0;
             g_SpawnedActors[g_ScriptVars[3]].counter_1C   = 6;

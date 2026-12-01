@@ -12,7 +12,7 @@ MATCH static void Scene_Battle30Part1Run(void) {
             slot                         = Actor_FindFreeSpawned();
             g_Game.members[0].param.work = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                      = 1;
+                g_SpawnedActors[slot].header.flags                      = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_Game.members[0].param.work].type      = 6;
                 g_SpawnedActors[g_Game.members[0].param.work].unk_06    = 1;
                 g_SpawnedActors[g_Game.members[0].param.work].vx        = 0;
@@ -52,7 +52,7 @@ MATCH static void Scene_Battle30Part1Run(void) {
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                       = 1;
+                g_SpawnedActors[slot].header.flags                       = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type        = 0x3B;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.x.fixed = g_Actors[0].pos.x.fixed;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.y.fixed = g_Actors[0].pos.y.fixed;
@@ -66,7 +66,7 @@ MATCH static void Scene_Battle30Part1Run(void) {
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if ((slot & BYTE_MASK) != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags                          = 1;
+                    g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x33E;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -97,7 +97,7 @@ MATCH static void Scene_Battle30Part1Run(void) {
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if ((slot & BYTE_MASK) != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags                          = 1;
+                    g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -148,7 +148,7 @@ MATCH static void func_801FC094(void) {
         if (slot_index == GAME_NONE) {
             break;
         }
-        g_SpawnedActors[slot_index].header.flags     = 1;
+        g_SpawnedActors[slot_index].header.flags     = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot_index].type             = 0x18;
         g_SpawnedActors[slot_index].link             = 0x18;
         COORD_INT(g_SpawnedActors[slot_index].pos.x) = D_801FDE40[i].x;
@@ -169,7 +169,7 @@ MATCH static void Scene_Battle30Part2Run(void) {
             *step               = 1;
             break;
         case 1:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 *step = 2;
             }
             break;

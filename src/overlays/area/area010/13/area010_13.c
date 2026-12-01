@@ -28,7 +28,7 @@ MATCH void func_801F2CDC(void) {
     index = Actor_FindFreeSpawned();
     if (index != GAME_NONE) {
         slot               = &g_SpawnedActors[index];
-        slot->header.flags = 1;
+        slot->header.flags = ACTOR_FLAG_IN_USE;
         slot->type         = 0x1C;
         slot->pos.x.fixed  = SELF(Actor)->pos.x.fixed;
         slot->pos.y.fixed  = SELF(Actor)->pos.y.fixed;

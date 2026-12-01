@@ -10,7 +10,7 @@ MATCH void Actor_SpawnSceneActor(s8 actor_slot) {
 
     SELF(Actor)->param.value = Actor_FindFreeSpawned();
     if (SELF(Actor)->param.value != GAME_NONE) {
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 0x19;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = actor_slot;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
@@ -38,7 +38,7 @@ MATCH static s8 func_801ADC98(void) {
 MATCH void Actor_SpawnToss(u8 source_slot) {
     SELF(Actor)->param.value = Actor_FindFreeSpawned();
     if (SELF(Actor)->param.value != GAME_NONE) {
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 0x32;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = source_slot;
     }

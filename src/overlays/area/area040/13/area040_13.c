@@ -120,7 +120,7 @@ MATCH static void Area_AnswerStartPuzzle(void) {
     request  = &g_UIMessageRequest;
     *request = MESSAGE_NONE;
     if (MENU_SELECTION_IDLE()) {
-        if (g_Game.members[0].chr.character_id != 2) {
+        if (g_Game.members[0].chr.character_id != CHAR_ID_GARR) {
             mode = &g_SceneEventState.mode;
             if (*mode == 0) {
                 Game_SetScriptActive();

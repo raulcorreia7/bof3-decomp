@@ -45,7 +45,7 @@ MATCH void Actor_Create(u8* request) {
 
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags      = 1;
+        g_SpawnedActors[slot].header.flags      = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type              = request[1];
         COORD_INT(g_SpawnedActors[slot].pos.x)  = request[3];
         COORD_FRAC(g_SpawnedActors[slot].pos.x) = (request[2] != 0) << 0xF;

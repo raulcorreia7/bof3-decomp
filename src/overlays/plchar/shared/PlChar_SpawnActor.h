@@ -4,7 +4,7 @@ MATCH void PlChar_SpawnActor(u8 type, s32 x, s32 y) {
 
     slot = Actor_FindFreeSpawned();
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags     = 1;
+        g_SpawnedActors[slot].header.flags     = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type             = 0x34;
         g_SpawnedActors[slot].header.mode      = type;
         g_SpawnedActors[slot].pos.x.fixed      = x << 16;

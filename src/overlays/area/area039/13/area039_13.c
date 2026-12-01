@@ -33,7 +33,7 @@ MATCH static void func_801F2D54(void) {
     s32 slot = Actor_FindFreeSpawned() & BYTE_MASK;
 
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x36;
         g_SpawnedActors[slot].layer        = 0;
     } else {
@@ -106,7 +106,7 @@ MATCH static void Area_FadeOutMusic(void) {
 }
 
 MATCH static void func_801F2F94(void) {
-    if (g_PartyFieldOrder[0] == 4) {
+    if (g_PartyFieldOrder[0] == CHAR_ID_REI) {
         g_ScriptVars[1] = 0;
         return;
     }

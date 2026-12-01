@@ -46,7 +46,7 @@ MATCH static void Fairy_Commu01PickCell(void) {
     pad = g_PadStates[0].pressed;
     if (pad & g_InputMasks[MENU_INPUT_CANCEL]) {
         counter        = (u8*)&g_SceneEventState.step;
-        g_FairyMessage = 0xFFFF;
+        g_FairyMessage = MESSAGE_NONE;
         *counter += 1;
     } else if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         D_801F294D                = 0;
@@ -747,7 +747,7 @@ MATCH static void Fairy_DrawOverview(void) {
 
     UI_WindowDraw(0x14, 0x12, 0x118, 0x13, 0xF2, g_WindowStyle);
     UI_WindowDrawOutline(0x16, 0x14, 0x113, 0x0F, 0);
-    if (g_FairyMessage != 0xFFFF) {
+    if (g_FairyMessage != MESSAGE_NONE) {
         UI_TextDraw(0x1D, 0x15, UI_TEXT_NORMAL, 0xFF, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMessage));
 
         if (g_FairyMessage == 0x3D) {

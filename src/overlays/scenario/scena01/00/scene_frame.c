@@ -364,7 +364,7 @@ MATCH static void func_801F8050(void) {
                 if (!SYS_TestFlag(g_SceneFlags, 1)) {
                     g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
                     if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = 1;
+                        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;
                         g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type         = 0x12;
                     }
                     g_ScenarioState.state_04 = 2;
@@ -468,7 +468,7 @@ MATCH static void func_801F8050(void) {
             case 3:
                 g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
                 if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = 1;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type         = 0x11;
                     func_801C1DF0(2);
                 }
@@ -704,7 +704,7 @@ MATCH static void func_801F8F34(void) {
             if (g_ScratchPad.cells.bytes[0] == GAME_NONE) {
                 break;
             }
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = 1;
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x1CE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -734,7 +734,7 @@ MATCH static void func_801F8F34(void) {
             if (g_ScratchPad.cells.bytes[0] == GAME_NONE) {
                 break;
             }
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = 1;
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -750,7 +750,7 @@ MATCH static void func_801F8F34(void) {
             if (g_ScratchPad.cells.bytes[0] == GAME_NONE) {
                 break;
             }
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = 1;
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x35A;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -768,7 +768,7 @@ MATCH static void func_801F8F34(void) {
             if (g_ScratchPad.cells.bytes[0] == GAME_NONE) {
                 break;
             }
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = 1;
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -784,14 +784,14 @@ MATCH static void func_801F8F34(void) {
             g_ScriptVars[3]      = 0;
             g_ScriptVars[0]      = 0x19;
             g_ScenarioState.step = 0x16;
-            g_GameFlags |= 8;
+            g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             break;
         case 22:
             if (g_ScriptVars[0] != 0x22) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 3);
-            g_GameFlags ^= 8;
+            g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
             Game_ClearScriptActive();
             SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
             SCENARIO_RETURN_TO_START();

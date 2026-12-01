@@ -75,7 +75,7 @@ MATCH static void Area_GaistTilesCapture(void) {
         slot = &g_SpawnedActors[index];
         GFX_ClearRect(832, 256, 128, 256);
         *slot              = *(SpawnedActor*)&g_Actors[2];
-        slot->header.flags = 1;
+        slot->header.flags = ACTOR_FLAG_IN_USE;
         slot->pos.x.fixed  = g_Actors[2].pos.x.fixed;
         slot->pos.y.fixed  = g_Actors[2].pos.y.fixed;
         slot->pos.z.fixed  = g_Actors[2].pos.z.fixed;

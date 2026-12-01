@@ -37,7 +37,7 @@ MATCH void Actor_SpawnFlock(void) {
         if (index == GAME_NONE) {
             break;
         }
-        g_SpawnedActors[index].header.flags     = 1;
+        g_SpawnedActors[index].header.flags     = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type             = 0x16;
         g_SpawnedActors[index].header.mode      = 1;
         g_SpawnedActors[index].unk_06           = (u8)i;

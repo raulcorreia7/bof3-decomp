@@ -26,7 +26,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     if ((entry_facing & 0x80u) != 0)
         g_AreaWalkFlags |= AREA_WALK_MAP_LOADING;
     else
-        g_AreaWalkFlags &= 0x7FFFu;
+        g_AreaWalkFlags &= ~AREA_WALK_MAP_LOADING;
     Actor_ClearAll();
     GFX_PaletteResetFades();
 
@@ -38,7 +38,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     if (seed != 0xFFu)
         SND_BGMStart(seed, 100, 8);
     else
-        g_SndBGMId = 0xFFu;
+        g_SndBGMId = BGM_NONE;
 
     if (g_GameAreaId != area_id && g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         g_GameAreaId = area_id;

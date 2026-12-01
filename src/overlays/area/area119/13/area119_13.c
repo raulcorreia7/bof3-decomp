@@ -402,7 +402,7 @@ MATCH static void Area_HugeSlugSpawnStep(void) {
     }
     index = Actor_FindFreeSpawned();
     if (index != GAME_NONE) {
-        g_SpawnedActors[index].header.flags = 1;
+        g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 0x18;
         g_SpawnedActors[index].header.mode  = 0x58;
         g_SpawnedActors[index].header.step  = 0;

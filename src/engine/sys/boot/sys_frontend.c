@@ -27,7 +27,7 @@ MATCH void SYS_StartFrontend(void) {
     i                         = 0;
     dest                      = g_InputMasks;
     src                       = s_DefaultInputMasks;
-    g_EmiLoadedCharacterIndex = 0xFF;
+    g_EmiLoadedCharacterIndex = GAME_NONE;
     g_Game.flags              = 0;
     g_Game.walk_flags         = 0;
     g_MessageSpeed            = 1;

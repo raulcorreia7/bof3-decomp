@@ -64,10 +64,10 @@ MATCH void func_8015A9A4(void) {
     pad             = (actor->range_54.table[3] >> 1) & 4;
     x               = (s16)actor->screen_x;
     if ((((&D_80182174)[pad] + 320) < x) || (x < -(s32)(&D_80182175)[pad]) || (((&D_80182176)[pad] + 240) < (s16)sy) || ((s16)sy < -(s32)(&D_80182177)[pad])) {
-        SELF(Actor)->header.flags |= 0x80;
+        SELF(Actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;
         return;
     }
-    actor->header.flags &= 0x7F;
+    actor->header.flags &= ~ACTOR_FLAG_OFFSCREEN;
     sum = g_AreaGridActorCount;
     if ((sum & BYTE_MASK) < 40u) {
         g_AreaGridActorCount              = sum + 1;

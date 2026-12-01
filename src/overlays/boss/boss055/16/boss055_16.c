@@ -319,7 +319,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
         BOSS_SEND_PARTY_TO_ENDING_POSE(2)
         g_ScenarioState.step = 15;
         Battle_EndToArea();
-        g_SndBGMId = 0xFF;
+        g_SndBGMId = BGM_NONE;
         return;
     }
     Battle_EndDefeat();
