@@ -450,7 +450,7 @@ MATCH static void Menu_BateStatsInit(void) {
     do {
         D_801D8F00[i] = 0;
         i++;
-    } while (i < 6);
+    } while (i < ARRAY_COUNT(D_801D8F00));
     D_801D8EE8[0] = D_801FE4EF;
     D_801D8EE8[1] = D_801FE4E8;
     D_801D8EE8[2] = D_801FE4F0;

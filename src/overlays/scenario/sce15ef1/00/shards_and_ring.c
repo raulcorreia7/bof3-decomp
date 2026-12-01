@@ -325,7 +325,7 @@ MATCH static void Scene_Scenario15DissolveScatterDots(void) {
     u8        temp;
     TrailDot* dot;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(order); i++) {
         order[i] = i & 1;
     }
 
@@ -583,7 +583,7 @@ MATCH static void Scene_Scenario15ReformScatterDots(void) {
     u8        temp;
     TrailDot* dot;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(order); i++) {
         order[i] = i & 1;
     }
 

@@ -179,7 +179,7 @@ MATCH static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count) {
     u8 b;
     u8 held;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(order); i++) {
         order[i] = i;
     }
     for (i = 0; i < 16; i++) {

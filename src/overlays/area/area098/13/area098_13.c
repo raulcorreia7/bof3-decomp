@@ -108,7 +108,7 @@ MATCH static void Area_DeisDissolveShuffle(void) {
     u8        b;
     u8        temp;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(order); i++) {
         order[i] = i & 1;
     }
 

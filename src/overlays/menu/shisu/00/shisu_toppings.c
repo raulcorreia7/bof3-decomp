@@ -267,7 +267,7 @@ MATCH static void func_801D3320(MenuPanelTask* task) {
             UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)(task->pos.vy + i * 13 + 0x18), shade, 0, D_801D9798[i], MEM_PTR(u8, task->item_table)[i], flag);
         }
         i++;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(D_801D9798));
     UI_TextDraw((s16)((u16)task->pos.vx + 0x4E - strlen((char*)D_801D979C) * 4), (s16)(task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, D_801D979C);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShisuLine1Run, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShisuLine2Run, UI_SPRITE_ALT_PAGE);

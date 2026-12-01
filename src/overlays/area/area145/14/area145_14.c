@@ -31,7 +31,7 @@ MATCH static void func_801F2CD4(void) {
 MATCH static void func_801F2D44(void) {
     u8 i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(D_801F543C); i++) {
         SELF(Actor)->vel.x   = (D_801F543C[i].x0 << 16) | 0x8000;
         SELF(Actor)->vel.y   = (D_801F543C[i].y0 << 16) | 0x8000;
         SELF(Actor)->vars[0] = (D_801F543C[i].x1 << 16) | 0x8000;

@@ -221,7 +221,7 @@ MATCH void Battle_PlaceEnemyPanels(void) {
     s16              saved_y;
 
     total = 0;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(groups); i++) {
         groups[i].id = -1;
     }
     for (i = 0; i < g_Battle.enemy_count; i++) {
