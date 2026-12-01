@@ -139,10 +139,10 @@ MATCH void SYS_StartLogo(void) {
     ExitCriticalSection();
     SYS_InitHardware();
 
-    ordering_table = &D_80143DB8;
+    ordering_table = g_GfxBuffers[0].ot;
     ClearOTag(ordering_table, 8);
     DrawOTag(ordering_table);
-    ordering_table += 0x24;
+    ordering_table = g_GfxBuffers[1].ot;
     ClearOTag(ordering_table, 8);
     DrawOTag(ordering_table);
 
