@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801F778C */
-MATCH static void Scene_ZigBoatPart1Run(void) {
+MATCH void Scene_ZigBoatPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
@@ -174,7 +174,7 @@ MATCH static void Scene_ZigBoatPart1Run(void) {
 }
 
 /* func_801F7BFC */
-MATCH static void Scene_ZigBoatPart2Run(void) {
+MATCH void Scene_ZigBoatPart2Run(void) {
     u8* state;
     s32 next;
 

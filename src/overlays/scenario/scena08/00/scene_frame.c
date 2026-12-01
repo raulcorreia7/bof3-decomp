@@ -1063,7 +1063,7 @@ MATCH static void Scene_RunFrame(void) {
 }
 
 /* func_801FA2D0 */
-MATCH static void Scene_ModeStart(void) {
+MATCH void Scene_ModeStart(void) {
     D_80144EC8[0]    = 0;
     g_ScriptVarsWord = 0;
     D_80146872       = 1;
@@ -1087,7 +1087,7 @@ MATCH static void Party_RebuildAllStats(void) {
 
 /* starts the scene events of the area and cell the party enters */
 /* func_801FA3E4 */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     u8  i;
     u8  slot;
     u8* flags;
@@ -1214,7 +1214,7 @@ MATCH static void Scene_ModeEnterArea(void) {
 }
 
 /* func_801FAB5C */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 

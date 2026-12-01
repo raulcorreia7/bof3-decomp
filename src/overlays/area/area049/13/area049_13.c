@@ -17,7 +17,7 @@ MATCH static void Area_SparkRunMode(void) {
 }
 
 /* func_80117048 */
-MATCH void Area_SparkStart(void) {
+MATCH static void Area_SparkStart(void) {
     SELF(Actor)->pos.x.fixed = TO_COORD(11) + COORD_HALF;
     SELF(Actor)->pos.y.fixed = TO_COORD(84) + COORD_HALF;
     SELF(Actor)->pos.z.fixed = TO_COORD(256);
@@ -26,7 +26,7 @@ MATCH void Area_SparkStart(void) {
 }
 
 /* func_801170A4 */
-MATCH void Area_SparkRun(void) {
+MATCH static void Area_SparkRun(void) {
     if (!(Area_SparksDraw() & BYTE_MASK)) {
         Actor_Clear();
     }
@@ -137,7 +137,7 @@ MATCH static u8 Area_SparksDraw(void) {
 }
 
 /* func_80117514 */
-MATCH void Area_SparkFly(void) {
+MATCH static void Area_SparkFly(void) {
     AreaSprite* work = D_801181DC;
     u8          count;
 
@@ -153,7 +153,7 @@ MATCH void Area_SparkFly(void) {
 }
 
 /* func_8011759C */
-MATCH void Area_SparkDrift(void) {
+MATCH static void Area_SparkDrift(void) {
     AreaSprite* work = D_801181DC;
     u8          count;
 
@@ -173,7 +173,7 @@ MATCH static void Area_ShardsRun(void) {
 }
 
 /* func_8011765C */
-MATCH void Area_ShardsStart(void) {
+MATCH static void Area_ShardsStart(void) {
     g_GameFlags |= GAME_FLAG_MENU_LOCK;
     Area_SparkScatter();
     SELF(Actor)->timer = 180;
@@ -181,7 +181,7 @@ MATCH void Area_ShardsStart(void) {
 }
 
 /* func_801176B8 */
-MATCH void Area_ShardsEmit(void) {
+MATCH static void Area_ShardsEmit(void) {
     u8     timer;
     Actor* task;
 
@@ -203,7 +203,7 @@ MATCH void Area_ShardsEmit(void) {
 }
 
 /* func_80117768 */
-MATCH void Area_ShardsEmitSlower(void) {
+MATCH static void Area_ShardsEmitSlower(void) {
     u8 timer;
 
     if (!(g_FrameCount & 3)) {
@@ -222,7 +222,7 @@ MATCH void Area_ShardsEmitSlower(void) {
 }
 
 /* func_80117818 */
-MATCH void Area_ShardsFade(void) {
+MATCH static void Area_ShardsFade(void) {
     if (Area_ShardsDraw() == 0) {
         func_80196070();
         D_80146258 &= ~0x40;
@@ -354,12 +354,12 @@ MATCH static void Area_RunStep2(void) {
 }
 
 /* func_80117C38 */
-MATCH void Area_AdvanceActorStepOp(void) {
+MATCH static void Area_AdvanceActorStepOp(void) {
     Scene_AdvanceActorStep();
 }
 
 /* func_80117C58 */
-MATCH void Area_SpawnShardsOnFlag(void) {
+MATCH static void Area_SpawnShardsOnFlag(void) {
     u32 slot;
 
     if (SYS_TestFlag(D_80144ED0, D_801181D0[COORD_INT(SELF(Actor)->pos.x)]) != 0) {
@@ -385,7 +385,7 @@ MATCH void Area_SpawnShardsOnFlag(void) {
 }
 
 /* func_80117DF0 */
-MATCH void Area_GlowFadeOut(void) {
+MATCH static void Area_GlowFadeOut(void) {
     if (!(g_FrameCount & 0x1)) {
         SELF(Actor)->timer += 1;
     }

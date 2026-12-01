@@ -58,6 +58,10 @@ extern u8                 D_801FBFEC;
         }                                                               \
     } while (0)
 
+void Scene_ModeEnterArea(void);
+void Scene_ModeRun(void);
+void Scene_ModeStart(void);
+
 #endif
 
 /* The character whose party setup the Dragonier elder event selects. */

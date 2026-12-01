@@ -125,13 +125,13 @@ MATCH static void Scene_RunFrame(void) {
 }
 
 /* func_801F790C */
-MATCH static void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
 /* starts the scene events of the area and cell the party enters */
 /* func_801F7920 */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER) {
         if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x2F)) {
             Game_SetScriptActive();
@@ -400,7 +400,7 @@ MATCH static void Scene_ModeEnterArea(void) {
 }
 
 /* func_801F83D8 */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 

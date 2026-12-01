@@ -37,7 +37,6 @@ segments:
     align: 4
     subsegments:
       - [0x42C0, bin, g_SceneEntityTypeHandlers]
-      - [0x42F0, bin, g_SceneFrameHandlers]
-      - [0x42FC, bin, g_SceneStateHandlers]
+      - [0x42F0, .data, scene_frame_handlers]
       - [0x4324, bin, g_SceneActorDispatch]
   - [0x4398]

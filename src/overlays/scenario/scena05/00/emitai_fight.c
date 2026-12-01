@@ -5,7 +5,7 @@
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801FB66C */
-MATCH static void Scene_EmitaiFightRun(void) {
+MATCH void Scene_EmitaiFightRun(void) {
     u8*  mode;
     u16* timer;
 
