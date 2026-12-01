@@ -28,6 +28,6 @@ MATCH void Menu_StartNewGame(void) {
         Menu_DrawClutStrip(g_WindowClut);
         Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
         Menu_DrawConfigWindow(0x1C, 0x40);
-        func_801E2668(0, 0x70, 0x26);
+        Menu_DrawConfigCommandRow(0, 0x70, 0x26);
     }
 }

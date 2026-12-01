@@ -77,7 +77,8 @@ MATCH void Area_DrawParts(ScenePart* part_list, s32 x, s32 y) {
 }
 
 /* No-op (empty body in retail). */
-MATCH void func_8015763C(void) {
+/* func_8015763C */
+MATCH void Area_CellDrawNone(void) {
 }
 
 /* Keeps the low 24 bits of the word at record and forces its top byte to 0x25, then runs the (MAP_BUNDLE_BASE + 0x00)-bundle list entry that g_AreaMapBundle.object_list_28 plus the word's low halfword selects. */

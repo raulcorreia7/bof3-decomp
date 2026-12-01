@@ -89,8 +89,9 @@ void Actor_TurnRampStep(void* unused);
 void Actor_SpawnPartyFromDefRow(u8* record);
 /* func_801A7330 */
 void Actor_SpawnSearchSpot(const volatile u8* data);
+/* Area_GetRoutePointOffset */
 /* func_801AC1DC */
-void func_801AC1DC(s32* out, u8 selector);
+void Area_GetRoutePointOffset(s32* out, u8 selector);
 /* func_801AE214 */
 void UI_CursorDrawName(s32 line_x, s32 line_y, s32 line_length, s32 line_mode);
 /* func_801AF390 */
@@ -101,6 +102,7 @@ u8   Char_CanUseAbility(s32 item_category, s32 character_index, s32 ability_type
 s32  UI_ScrollList(u8* first_row, u8* scroll_y, u8* extra_rows, u8* scroll);
 /* func_801AFF90 */
 s16  MATH_TriangleWinding(Pos2* origin, Pos2* first_point, Pos2* second_point);
+/* func_801B0E44 */
 /* func_801B0E44 */
 u8   func_801B0E44(void);
 /* func_801B6610 */

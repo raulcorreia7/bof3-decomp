@@ -1,5 +1,6 @@
 /* One route step for a field character that takes the step height at face value. */
-MATCH void func_801CE770(void) {
+/* func_801CE770 */
+MATCH void PlChar_StartFacingInteract(void) {
     s16 dist;
     s32 x;
     s32 y;

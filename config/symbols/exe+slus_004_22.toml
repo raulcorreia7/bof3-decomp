@@ -634,6 +634,7 @@ Area_CellDrawAtPoint = { addr = 0x80156E00, type = "func", source = "probes the 
 Area_CellDrawQuad = { addr = 0x80156ED4, type = "func", source = "Copies the selected pool records into one flat quad and appends it." }
 Area_DrawGouraudQuads = { addr = 0x8015707C, type = "func", source = "Draws one Gouraud-shaded quadrangle per eight-record part." }
 Area_DrawParts = { addr = 0x80157358, type = "func", source = "Draws the textured quads in part_list through the GTE." }
+Area_CellDrawNone = { addr = 0x8015763C, type = "func", source = "The empty cell draw handler: map cell types that draw nothing point at it." }
 Area_SceneDrawSprite = { addr = 0x801579A8, type = "func", source = "Draws one scene record's sprite as an FT4 quad." }
 Area_CellDrawSides = { addr = 0x80157CE4, type = "func", source = "draws one or two vertical side quads of a map cell, with the heights of the lower neighbour" }
 Area_BundleRunOpcodes = { addr = 0x80157F98, type = "func", source = "Runs the opcodes of the area bundle." }

@@ -1,8 +1,11 @@
 ["emi/plchar/plp034/00"]
-func_801B2D54 = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
+Actor_EndRoute = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
 g_PlCharModuleId = { addr = 0x801CE400, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 PlChar_RunRyuRouteMode = { addr = 0x801CE404, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Ryu along its route: the turn toward the route facing, then the route script." }
+PlChar_StartTurnRyu = { addr = 0x801CE448, type = "func", source = "Ryu's first route-mode step: picks the target facing from the scene flag and party order and starts the turn." }
+PlChar_RunStepScriptRyu = { addr = 0x801CE628, type = "func", source = "Ryu's second route-mode step: turns toward the target facing, then begins the step script." }
 PlChar_RunWalkInteractMode = { addr = 0x801CE72C, type = "func", source = "Runs the step table, selected by header.step, of the mode that walks one route step and probes the facing cell ahead." }
+PlChar_StartFacingInteract = { addr = 0x801CE770, type = "func", source = "First step of the walk-interact mode: probes the facing cells for a step and requests the interact script." }
 PlChar_RunFacingInteract = { addr = 0x801CEA94, type = "func", source = "body is the named plchar.h macro for this routine" }
 PlChar_AdvanceScript = { addr = 0x801CEC30, type = "func", source = "Advances the character script by its phase in byte 0x0B: phase 0 and the final phase wait for Script_AnimStepOnce; on completion it clears the marker at byte 0x2B and the panel mode byte of g_Game.current." }
 PlChar_PickUpCell = { addr = 0x801CED1C, type = "func", source = "Probes a map cell for the character: cell 0xF2 claims a free actor slot, spawns a field record (sometimes a second) and clears the cell; cell 0xF8 spawns a record, hands out item 0x56 with a message and clears the cell. Returns 1 when it handled the cell." }
@@ -17,6 +20,7 @@ PlChar_RunPersonalAction = { addr = 0x801CF4E0, type = "func", source = "Runs th
 PlChar_AdvancePaletteScript = { addr = 0x801CF71C, type = "func", source = "Advances the character script by its phase in byte 0x0B: phase 1 stages the palette of byte 0x05, phase 2 selects the script of direction once Script_AnimStepOnce reports ready; ends and clears the panel mode when g_GameStateIndex is GAME_REQUEST_IDLE." }
 PlChar_StartFacingScript = { addr = 0x801CF84C, type = "func", source = "Selects the script of direction once Script_AnimStepOnce reports ready and adds 1 to byte 0x03." }
 PlChar_ClearSlotRefIfUnused = { addr = 0x801CF8AC, type = "func", source = "When the actor slot in byte 0x06 is free or has header.mode (byte 0x01) 1 and g_AreaCameraMoving is 0, clears byte 0x06 and lowers byte 0x03 by 2." }
+PlChar_SpawnLinkedFromCell = { addr = 0x801CF940, type = "func", source = "Same body as its twin in another image, named there." }
 PlChar_SpawnLinkedActor = { addr = 0x801CFB4C, type = "func", source = "Claims a free g_SpawnedActors entry for a linked character proximity actor: header.flags 1, type 0x34, header.mode from the type argument, position from the x and y arguments (16.16), z one 0x200 above the ground height and link 1." }
 PlChar_RunFacingTurnSubMode = { addr = 0x801CFC38, type = "func", source = "dispatches unk_03 over: func_801CFC7C, PlChar_UpdateLinkedFacing, PlChar_ClearPanelModeIfUnused, PlChar_StartTurnRei" }
 PlChar_UpdateLinkedFacing = { addr = 0x801CFCF4, type = "func", source = "Requests the script of direction and sets byte 0x03 to 2 once Script_AnimStepOnce reports ready; otherwise counts byte 0x0A down and at 0 copies direction and option_flags into the linked actor slot and plays SE 0x10B." }

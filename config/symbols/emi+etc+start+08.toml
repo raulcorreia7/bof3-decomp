@@ -167,6 +167,7 @@ Menu_ConfigChooseButtons = { addr = 0x801E206C, type = "func", source = "Step 3 
 Menu_ConfigClose = { addr = 0x801E2408, type = "func", source = "Step 4 of g_MenuConfigStepHandlers, referenced nowhere else; its role is the index" }
 Menu_ConfigSlideOut = { addr = 0x801E2444, type = "func", source = "slides the config window out, or fades out on entry state 2" }
 Menu_StartNewGame = { addr = 0x801E2584, type = "func", source = "Starts a new game: clears g_GameAreaId, calls Scene_Start(0) and replaces the callback with Game_RunMain." }
+Menu_DrawConfigCommandRow = { addr = 0x801E2668, type = "func", source = "Draws the config window's command row at a position with the given icon type." }
 Menu_DrawConfigWindow = { addr = 0x801E26A8, type = "func", source = "draws the window frame and the six Menu_DrawConfigRow rows" }
 Menu_DrawConfigRow = { addr = 0x801E2898, type = "func", source = "Draws one row of the config screen (rows 0 to 5): a window grown by the selection step, the option name centred at x + 58 (Msg Speed, Window Clr, Background, Sound, Autorun or Controller) and the divider line." }
 Menu_DrawConfigLabels = { addr = 0x801E2C00, type = "func", source = "draws the label rows of one config group, highlighting the selected one" }
@@ -320,6 +321,7 @@ UI_PanelSlideOutTask_801EA118 = { addr = 0x801EA118, type = "func", source = "sa
 Menu_AdvancePanelY = { addr = 0x801EA158, type = "func", source = "same body as emi/etc/shisu/00@0x801D320C Menu_AdvancePanelY" }
 UI_CursorDrawPanel = { addr = 0x801EA198, type = "func", source = "Draws the menu panel cursor at the x and y of the current task root through UI_CursorDraw." }
 Menu_SortPanel = { addr = 0x801EA1C8, type = "func", source = "Mode 15 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
+Menu_DrawSortPanel = { addr = 0x801EA1F0, type = "func", source = "Draws the sort window: its frame, header, labels and the cursor row; called by Menu_SortPanel." }
 Menu_EquipComparePanel = { addr = 0x801EA50C, type = "func", source = "panel mode 16 of the start menu: the equipment compare window" }
 UI_PanelSlideOutOption_801EA598 = { addr = 0x801EA598, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801EA5D8 = { addr = 0x801EA5D8, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
@@ -338,6 +340,7 @@ UI_PanelSlideLeft_801EA900 = { addr = 0x801EA900, type = "func", source = "Moves
 Menu_PartyListPanel = { addr = 0x801EA940, type = "func", source = "Mode 19 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
 UI_PanelSlideOutOption_801EA994 = { addr = 0x801EA994, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801EA9D4 = { addr = 0x801EA9D4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_DrawPartyListPanel = { addr = 0x801EAA14, type = "func", source = "Draws the party summary rows of the character panel; called by Menu_PartyListPanel." }
 Menu_GenePanel = { addr = 0x801EAEC4, type = "func", source = "Mode 20 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
 UI_PanelSlideOutOption_801EAF18 = { addr = 0x801EAF18, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801EAF58 = { addr = 0x801EAF58, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
