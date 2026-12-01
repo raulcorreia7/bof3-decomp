@@ -59,8 +59,8 @@ extern u32         g_IdentifiedEnemies[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)];
 
 extern u8 D_8014546C[ABILITY_STOCK_SLOT_COUNT];
 extern u8 D_801454F4[][3];
-/* A unit that must re-read the cell after every store (etc/game/00) defines FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE before its first include. */
-#ifdef FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
+/* A unit that must re-read the cell after every store (etc/game/00) defines FAKE_RELOAD_GRAPHICS_PALETTE_PENDING before its first include. */
+#ifdef FAKE_RELOAD_GRAPHICS_PALETTE_PENDING
 /* D_80145988 */
 extern volatile u8 g_GfxPalettePending; /* 0x80145988 */
 #else
@@ -132,8 +132,8 @@ static inline void Camera_SetModelMatrix(SVECTOR* rot, MATRIX* matrix) {
 typedef Vec2S32 AreaScrollTarget;
 
 /* D_80149308 */
-/* A unit that must re-read the target after storing it defines FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE before its first include. */
-#ifdef FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
+/* A unit that must re-read the target after storing it defines FAKE_RELOAD_AREA_SCROLL_TARGET before its first include. */
+#ifdef FAKE_RELOAD_AREA_SCROLL_TARGET
 extern volatile s32 g_AreaScrollTargetX;
 #else
 extern s32 g_AreaScrollTargetX;
@@ -141,7 +141,7 @@ extern s32 g_AreaScrollTargetX;
 /* The targets as Coord members: a member read stays behind a pointer store, a plain s32 read moves ahead of it. */
 extern Coord g_AreaScrollTargetCoordX;
 /* D_8014930C */
-#ifdef FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
+#ifdef FAKE_RELOAD_AREA_SCROLL_TARGET_Y
 extern volatile s32 g_AreaScrollTargetY;
 #else
 extern s32 g_AreaScrollTargetY; /* 0x8014930C */

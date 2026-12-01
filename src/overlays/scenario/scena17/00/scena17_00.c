@@ -1,5 +1,5 @@
 /* scena17: one source file; the bytes show no boundary inside this image. */
-#define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
+#define FAKE_RELOAD_AREA_SCROLL_TARGET
 #include "scena17_00.h"
 #include "area/map.h"
 

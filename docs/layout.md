@@ -120,7 +120,7 @@ To convert an image:
    `NON_MATCHING`, no `INCLUDE_ASM`, no file-scope `static`).
 2. Write `<archive>_<slot>.c` from the rows in order, include each shared body in place of its thin
    wrapper and delete the wrapper, then replace those rows by the one row at the first offset. A
-   per-unit switch (`FAKE_DECL_SELF_VOLATILE`) applies to the whole unit, so every function of the
+   per-unit switch (`FAKE_RELOAD_SELF`) applies to the whole unit, so every function of the
    run must take it or none.
 3. Run `meson setup --reconfigure build/meson`, then `ninja -C build/meson check-<image>` and the
    full `pre-push`.
@@ -315,7 +315,7 @@ macro, not a second `extern`. A cast macro that names the object itself keeps th
   reachable without a view. Read `SELF(Type)->member`; set `SELF_SET(record)`; save and restore through a
   typed local or `SELF(void)`; read the bytes of a record with no type through `SELF_BYTES[n]`, which
   `check-tree` rejects in new lines: a new record gets a type. An image that reads it as `volatile`
-  defines `FAKE_DECL_SELF_VOLATILE` before the first include.
+  defines `FAKE_RELOAD_SELF` before the first include.
 - Task header: every record the cell points at starts with the same three bytes: `flags` (0x00),
   `mode` (0x01) and `step` (0x02). A type with a `u8` there uses these names, not `unk_01` or
   `state_02`. Per-object scratch (fishing, a boss) is a union at the record's tail, one view per
@@ -328,12 +328,12 @@ header reads the macro when it is first included; a later `#define` changes noth
 declarations has one name and gives a different qualifier or width, so a pair is not a duplicate to
 merge, and the macro is not a setting to move into a header.
 
-| Macro                                         | Header                  | Selects                                              |
-| --------------------------------------------- | ----------------------- | ---------------------------------------------------- |
-| `FAKE_DECL_SELF_VOLATILE`                     | `include/psx/mem.h`     | `volatile` view of `g_Self`                          |
-| `SCRIPT_VARS_VOLATILE`                        | `include/game/script.h` | `volatile u8 g_ScriptVars`                           |
-| `FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE` | `include/slus/data.h`   | `volatile u8 g_GfxPalettePending`                    |
-| `ENGINE_LOCAL_DECLS`                          | engine module headers   | the prototypes only the executable and `game/00` see |
+| Macro                                  | Header                  | Selects                                              |
+| -------------------------------------- | ----------------------- | ---------------------------------------------------- |
+| `FAKE_RELOAD_SELF`                     | `include/psx/mem.h`     | `volatile` view of `g_Self`                          |
+| `SCRIPT_VARS_VOLATILE`                 | `include/game/script.h` | `volatile u8 g_ScriptVars`                           |
+| `FAKE_RELOAD_GRAPHICS_PALETTE_PENDING` | `include/slus/data.h`   | `volatile u8 g_GfxPalettePending`                    |
+| `ENGINE_LOCAL_DECLS`                   | engine module headers   | the prototypes only the executable and `game/00` see |
 
 ## Code-side data and asset data
 

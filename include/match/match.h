@@ -133,10 +133,10 @@
  * retail code takes of the global, and each is a matching workaround like the rest
  * of the FAKE_ family, so a new one is added here and in the header that tests it.
  *
- *   FAKE_DECL_SELF_VOLATILE                     psx/mem.h        g_Self read after every store
- *   FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE slus/data.h      the pending palette flag read as volatile
- *   FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE       slus/data.h      the scroll target read as volatile
- *   FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE       menu/gameui.h    the request flags read as volatile
+ *   FAKE_RELOAD_SELF                     psx/mem.h        g_Self read after every store
+ *   FAKE_RELOAD_GRAPHICS_PALETTE_PENDING slus/data.h      the pending palette flag read as volatile
+ *   FAKE_RELOAD_AREA_SCROLL_TARGET       slus/data.h      the scroll target read as volatile
+ *   FAKE_RELOAD_GAME_REQUEST_FLAGS       menu/gameui.h    the request flags read as volatile
  */
 
 /*

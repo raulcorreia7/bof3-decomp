@@ -3,7 +3,7 @@
 
 /* The scenario/scena13/00 overlay's local declarations. */
 
-#define FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
+#define FAKE_RELOAD_GRAPHICS_PALETTE_PENDING
 #include "overlays/scenario/scenario.h"
 #include "engine/game/00/game_00.h"
 

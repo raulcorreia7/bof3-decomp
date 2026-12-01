@@ -1,5 +1,5 @@
 /* area099: a second object, set off by its own .rodata. */
-#define FAKE_DECL_SELF_VOLATILE
+#define FAKE_RELOAD_SELF
 #include "area099_13.h"
 
 /* func_801F2E9C */

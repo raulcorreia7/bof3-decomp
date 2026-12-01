@@ -1,4 +1,4 @@
-#define FAKE_DECL_SELF_VOLATILE
+#define FAKE_RELOAD_SELF
 #include "engine/slus/slus.h"
 #include <inline_c.h>
 

@@ -1,5 +1,5 @@
 /* Dropping the volatile cell changes the code: retail reloads it. */
-#define FAKE_DECL_SELF_VOLATILE
+#define FAKE_RELOAD_SELF
 #include "battle_15.h"
 
 /* func_800ADD44 */

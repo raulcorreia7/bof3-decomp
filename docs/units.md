@@ -211,7 +211,7 @@ is its own unit and takes one name in every image: `area_screen`, `area_screen_s
 `area_scene_init_actor` (area), `effect_brighten_palette`, `effect_sparkle_fade`, `effect_sparkle`,
 `bmagic_alloc_effect`, `bmagic_ring_band`, `bmagic_ring_disc`, `bmagic_fire_shadow`,
 `bmagic_vitalize_actor`, `effect_draw_textured_quad` (battle magic). The first unit of an image is
-`<archive>_<slot>.c`. A function that needs `FAKE_DECL_SELF_VOLATILE` is its own unit, because the
+`<archive>_<slot>.c`. A function that needs `FAKE_RELOAD_SELF` is its own unit, because the
 define is per unit; `area099/13` is the example. An image whose draft row names a function file
 (`magic060/00`, `func_801EFCE8`) keeps that file until the draft is matched.
 
@@ -221,7 +221,7 @@ draft measurement must still see stays in its own `<unit>_data.c`, since `tools/
 cover a draft whose data its own unit defines. The window kit that recurs in the menu overlays is one
 name in every image: `menu_windows`, `menu_equip_windows`, `menu_inventory_windows`. A function that
 declares a global at another width than its image header, or that defines a macro before the header
-include (`TASK_VOLATILE`, `FAKE_DECL_SELF_VOLATILE`), either spells the declaration through a one-line
+include (`TASK_VOLATILE`, `FAKE_RELOAD_SELF`), either spells the declaration through a one-line
 macro in its unit or is its own unit. A header that holds a function body keeps the position of that
 function in its unit, because the include sets the link order.
 
@@ -245,7 +245,7 @@ unit:
   `D_80149F6C`, `D_80149F84`), the 8-byte object start, so each is its own object; one unit packs
   the tables without the fills and the image no longer matches;
 - `func_800ADD44` in `battle/15` (address `0x800ADD44` is inside the image, which loads at
-  `0x80096800`): it defines `FAKE_DECL_SELF_VOLATILE`, which is per unit;
+  `0x80096800`): it defines `FAKE_RELOAD_SELF`, which is per unit;
 - `sound` and `emi`: each is already one unit whose body includes functions of other modules
   (`Actor_PlayCueByDistance`, `CD_OnSync`), so a fold puts functions with another module's tag in the
   module's folder and the `check-names` folder tag rejects it.
