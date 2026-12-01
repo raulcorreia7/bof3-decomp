@@ -19,11 +19,8 @@ segments:
     align: 4
     subsegments:
       - [0x7BCC, bin, g_ItemWindowBoxes]
-      - [0x7C0C, bin, g_SceneEntityDispatch]
-      - [0x7C20, .data, scene_actor_mode_handlers]
+      - [0x7C0C, .data, scene_actor_mode_handlers]
       - [0x7C30, bin, D_801FE830]
       - [0x7CF4, .data, scene_frame_handlers]
-      - [0x7D00, .data, scene_state_handlers]
-      - [0x7D38, bin, D_801FE938]
       - [0x7D7C, bin, g_SceneActorDispatch]
   - [0x7DE0]

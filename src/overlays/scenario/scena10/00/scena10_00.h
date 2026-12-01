@@ -120,4 +120,9 @@ void Scene_Mode7Run(void);
 void Scene_ModeIdle(void);
 void func_801FCD80(void);
 
+void Scene_PartsWindowsGrow(void);
+void Scene_PartsWindowsShow(void);
+void Scene_PartsWindowsShrink(void);
+void Scene_PartsWindowsStart(void);
+
 #endif
