@@ -42,7 +42,7 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
     for (i = 0; i < 8; i++) {
         battler = i + BATTLE_PARTY_CHARACTERS_COUNT;
         if (!Battle_SlotIsBlocked(battler) && g_Battle.active_battler != i + BATTLE_PARTY_CHARACTERS_COUNT) {
-            slot                               = Battle_AllocEffect(1, 104);
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 104);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
             g_BattleEffects[slot].pick.work    = battler;
@@ -52,7 +52,7 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         battler = i;
         if (!Battle_SlotIsBlocked(battler) && g_Battle.active_battler != battler) {
-            slot                               = Battle_AllocEffect(1, 104);
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 104);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
             g_BattleEffects[slot].pick.work    = i;

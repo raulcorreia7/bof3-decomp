@@ -22,7 +22,7 @@ MATCH static void BMagic_InfernoStart(void) {
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
             if (!Battle_SlotIsBlocked((u8)(i + 3))) {
-                slot                               = Battle_AllocEffect(1, 77) & BYTE_MASK;
+                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 77) & BYTE_MASK;
                 owner                              = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].sub.battler  = i;
@@ -34,7 +34,7 @@ MATCH static void BMagic_InfernoStart(void) {
     } else {
         for (i = 0; i < 3; i++) {
             if (!Battle_SlotIsBlocked((u8)i)) {
-                slot                               = Battle_AllocEffect(1, 77) & BYTE_MASK;
+                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 77) & BYTE_MASK;
                 owner                              = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].sub.battler  = i;

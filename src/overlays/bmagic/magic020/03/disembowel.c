@@ -21,7 +21,7 @@ MATCH static void BMagic_DisembowelStart(void) {
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     for (i = 0; (u32)(i & BYTE_MASK) < 4; i++) {
-        index = Battle_AllocEffect(1, 46);
+        index = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 46);
         Effect_CopyActiveBattlerToSlot(index);
         g_BattleEffects[index & BYTE_MASK].target.party = SELF(PartyMember);
         g_BattleEffects[index & BYTE_MASK].header.mode  = 1;
@@ -31,7 +31,7 @@ MATCH static void BMagic_DisembowelStart(void) {
         g_BattleEffects[index & BYTE_MASK].arg.count    = (i ^ 3) + 1;
         g_BattleEffects[index & BYTE_MASK].param.tick   = i ^ 3;
     }
-    index = Battle_AllocEffect(1, 46);
+    index = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 46);
     Effect_CopyActiveBattlerToSlot(index);
     g_BattleEffects[index & BYTE_MASK].target.party = SELF(PartyMember);
     g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
@@ -64,7 +64,7 @@ MATCH static void BMagic_DisembowelDarken(void) {
             SELF(PartyMember)->param.tick = 0;
             SELF(PartyMember)->header.mode += 1;
             for (i = 0; i < 8; i++) {
-                slot                               = Battle_AllocEffect(1, 46) & BYTE_MASK;
+                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 46) & BYTE_MASK;
                 work                               = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 2;
                 g_BattleEffects[slot].header.step  = 0;

@@ -32,7 +32,7 @@ MATCH void BMagic_ReviveStart(void) {
     SELF(PartyMember)->arg.count   = 60;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(1, 98);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 98);
     owner                              = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 1;

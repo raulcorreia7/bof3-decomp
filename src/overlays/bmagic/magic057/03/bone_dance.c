@@ -40,7 +40,7 @@ MATCH void BMagic_BoneDanceStart(void) {
     g_Self = D_801EC2E0->target.party;
     Script_Select(3U);
     g_Self                             = work;
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_BONE_DANCE) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_BONE_DANCE) & BYTE_MASK;
     g_BattleEffects[slot].header.mode  = BMAGIC_BONE_DANCE_EFFECT_SHAKE;
     g_BattleEffects[slot].header.step  = 0;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -69,7 +69,7 @@ MATCH void BMagic_BoneDanceSpawnBones(void) {
 
     if (g_FrameCount & 1) {
         if (SELF(PartyMember)->arg.count < BMAGIC_BONE_DANCE_BONE_COUNT) {
-            slot = Battle_AllocEffect(1, BMAGIC_EFFECT_BONE_DANCE) & BYTE_MASK;
+            slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_BONE_DANCE) & BYTE_MASK;
             if (slot != 0xFF) {
                 g_BattleEffects[slot].header.mode  = BMAGIC_BONE_DANCE_EFFECT_BONE;
                 g_BattleEffects[slot].header.step  = 0;

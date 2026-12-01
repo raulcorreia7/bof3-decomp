@@ -21,7 +21,7 @@ MATCH static void BMagic_WarShoutStart(void) {
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 16; i++) {
-        slot                               = Battle_AllocEffect(1, 89);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 89);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].param.tick   = i;
@@ -57,7 +57,7 @@ MATCH static void BMagic_WarShoutRally(void) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
             for (i = 0; i < 8; i++) {
                 if (!Battle_SlotIsBlocked((u8)(i + BATTLE_PARTY_CHARACTERS_COUNT))) {
-                    slot                               = Battle_AllocEffect(1, 89);
+                    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 89);
                     work                               = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 1;
                     g_BattleEffects[slot].sub.work     = i;
@@ -72,7 +72,7 @@ MATCH static void BMagic_WarShoutRally(void) {
         } else {
             for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
                 if (!Battle_SlotIsBlocked(i)) {
-                    slot                               = Battle_AllocEffect(1, 89);
+                    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 89);
                     work                               = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 1;
                     g_BattleEffects[slot].pick.work    = 2;

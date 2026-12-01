@@ -13,12 +13,12 @@ MATCH static void BMagic_WhelpBreathInit(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_STREAM;
     g_BattleEffects[slot].arg.count    = BMAGIC_WHELP_BREATH_AIM_DELAY;
     g_BattleEffects[slot].target.party = work;
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
     battler                            = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
     g_BattleEffects[slot].param.tick   = BMAGIC_WHELP_BREATH_ACTOR_PLAY;
@@ -26,7 +26,7 @@ MATCH static void BMagic_WhelpBreathInit(void) {
     if (!(SELF(PartyMember)->facing & 2)) {
         PartyMember* owner;
 
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
         owner                              = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
         g_BattleEffects[slot].param.tick   = BMAGIC_WHELP_BREATH_ACTOR_LOOP;
@@ -77,12 +77,12 @@ MATCH static void BMagic_WhelpBreathWaitGrown(void) {
     PartyMember* task2;
 
     if (SELF(PartyMember)->param.tick == BMAGIC_WHELP_BREATH_GROWN) {
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
         task                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
         g_BattleEffects[slot].param.tick   = BMAGIC_WHELP_BREATH_ACTOR_PUFFS;
         g_BattleEffects[slot].target.party = task;
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
         task2                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
         g_BattleEffects[slot].param.tick   = BMAGIC_WHELP_BREATH_ACTOR_SHADE;

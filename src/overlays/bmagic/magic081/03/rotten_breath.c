@@ -66,7 +66,7 @@ MATCH void BMagic_RottenBreathCloudSpawn(void) {
     PartyMember* saved;
     u8           index;
 
-    index                               = Battle_AllocEffect(1, 66);
+    index                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 66);
     published                           = SELF(PartyMember);
     g_BattleEffects[index].header.mode  = 0;
     saved                               = SELF(PartyMember);
@@ -114,7 +114,7 @@ MATCH void BMagic_RottenBreathCloudStart(void) {
     SELF(PartyMember)->pos.x.fixed             = g_BattleEffectBattler->pos.x.fixed + TO_COORD(2);
     SELF(PartyMember)->pos.y.fixed             = g_BattleEffectBattler->pos.y.fixed;
     COORD_INT(SELF(PartyMember)->pos.z)        = COORD_INT(g_BattleEffectBattler->pos.z);
-    slot                                       = Battle_AllocEffect(1, 66);
+    slot                                       = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 66);
     effect_index                               = slot & BYTE_MASK;
     task                                       = SELF(PartyMember);
     g_BattleEffects[effect_index].header.mode  = 1;

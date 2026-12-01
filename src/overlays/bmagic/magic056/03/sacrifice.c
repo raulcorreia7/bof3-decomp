@@ -22,7 +22,7 @@ MATCH static void BMagic_SacrificeInit(void) {
     SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(8, 0);
-    index  = Battle_AllocEffect(1, BMAGIC_EFFECT_SACRIFICE) & BYTE_MASK;
+    index  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SACRIFICE) & BYTE_MASK;
     active = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
         slot   = (BattleWorkImage*)&g_BattleEffects[index];
@@ -313,11 +313,11 @@ MATCH void BMagic_SacrificeCloneCast(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SACRIFICE);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SACRIFICE);
         g_BattleEffects[slot].target.party = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = BMAGIC_SACRIFICE_EFFECT_DOME;
         g_BattleEffectBattler->param.tick += 1;
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SACRIFICE);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SACRIFICE);
         g_BattleEffects[slot].target.party = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = BMAGIC_SACRIFICE_EFFECT_SHADOW;
         g_BattleEffectBattler->param.tick += 1;

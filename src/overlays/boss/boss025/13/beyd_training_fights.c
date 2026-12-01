@@ -233,7 +233,7 @@ MATCH void Boss_BeydApplyHit(void) {
         if (RANDOM_MASK(3) == 0) {
             g_Battle.flags |= BATTLE_STATE_CRITICAL;
             g_Battle.boss_flags |= 0x10;
-            Battle_AllocEffect(0, 2);
+            Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 2);
         }
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         func_801E567C();
@@ -310,7 +310,7 @@ MATCH static u8 Boss_BeydRunBattleEvent(u32 mode) {
     switch (mode & BYTE_MASK) {
         case BOSS_EVENT_TICK:
             if (!(g_Battle.boss_flags & 0x20) && g_Battle.phase.mode == 1) {
-                Battle_AllocEffect(0, 8);
+                Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 8);
                 g_Battle.boss_flags |= 0x20;
             }
             if (!(g_Battle.boss_flags & 0x10) && LOHU(g_Battle.phase) == 3) {
@@ -476,7 +476,7 @@ MATCH static u8 Boss_RunBattleEventSet2(u32 mode) {
             if (g_Battle.phase.mode != BATTLE_MODE_COMMANDS) {
                 break;
             }
-            Battle_AllocEffect(0, 8);
+            Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 8);
             g_Battle.boss_flags |= 0x20;
             break;
         case BOSS_EVENT_EFFECTS_LOADED:

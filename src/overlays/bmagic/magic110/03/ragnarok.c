@@ -19,11 +19,11 @@ MATCH static void BMagic_RagnarokStart(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 0x58;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(1, 16) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 16) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     SELF(PartyMember)->param.tick += 1;
-    slot                               = Battle_AllocEffect(1, 16) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 16) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 0x28;
@@ -86,7 +86,7 @@ MATCH static void BMagic_RagnarokBurst(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         func_800A9610(g_Battle.target_selector, 16);
         for (i = 0; i < 6; i++) {
-            slot                               = Battle_AllocEffect(1, 16) & BYTE_MASK;
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 16) & BYTE_MASK;
             work                               = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 2;
             g_BattleEffects[slot].param.tick   = i;

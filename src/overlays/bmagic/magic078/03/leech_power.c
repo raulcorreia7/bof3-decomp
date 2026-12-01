@@ -30,7 +30,7 @@ MATCH static void BMagic_LeechPowerStart(void) {
 
     /* kept: retail rescales the slot index and re-reads g_BattleEffects at every store; a row pointer changes the bytes. */
     actor                               = g_Battle.selected_actor;
-    first                               = Battle_AllocEffect(1, 0xD);
+    first                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0xD);
     g_BattleEffects[first].target.party = SELF(PartyMember);
     g_BattleEffects[first].header.mode  = 0;
     g_BattleEffects[first].arg.count    = 0;
@@ -38,7 +38,7 @@ MATCH static void BMagic_LeechPowerStart(void) {
     g_BattleEffects[first].pos.x.fixed  = battler->pos.x.fixed;
     g_BattleEffects[first].pos.y.fixed  = battler->pos.y.fixed;
     g_BattleEffects[first].pos.z.fixed  = battler->pos.z.fixed + TO_COORD(512);
-    slot                                = Battle_AllocEffect(1, 0xD);
+    slot                                = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0xD);
     g_BattleEffects[slot].target.effect = &g_BattleEffects[first];
     g_BattleEffects[slot].linked        = SELF(PartyMember);
     g_BattleEffects[slot].header.mode   = 1;

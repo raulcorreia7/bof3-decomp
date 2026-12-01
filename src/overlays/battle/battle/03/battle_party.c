@@ -444,7 +444,7 @@ MATCH void Battle_PartyEndStrike(void) {
     if (Battle_IsPartyMemberBlocked() != 0u) {
         gate = &g_Battle.flags;
         if ((*gate & BATTLE_STATE_CRITICAL) != 0u) {
-            Battle_AllocEffect(0, 2);
+            Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 2);
         }
         Battle_MarkDamaged(g_Battle.target_selector);
         half        = (*gate | BATTLE_STATE_EFFECT_PLAYING);
@@ -703,7 +703,7 @@ MATCH void Battle_PartyRecoilApply(void) {
         if (battle->u.turn.target_flags & BATTLE_HIT_HP_LANDED) {
             Battle_QueueAction(battle->u.turn.hp_change, member->slot);
         } else {
-            slot                               = Battle_AllocEffect(0U, 1U) & BYTE_MASK;
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 1U) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].detail.label = 3;
             g_BattleEffects[slot].palette      = 0;
@@ -944,7 +944,7 @@ MATCH void Battle_PartySurviveWithOneHp(void) {
         work->chr.status &= ~STATUS_KO;
         work->chr.willpower >>= 1;
         work->u.turn.damage_flags.value &= mask;
-        slot                               = Battle_AllocEffect(0, 1) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 1) & BYTE_MASK;
         spad                               = SELF(PartyMember);
         g_BattleEffects[slot].detail.label = 1;
         g_BattleEffects[slot].palette      = 6;
@@ -1001,7 +1001,7 @@ MATCH void Battle_PartyKnockoutBreakGear(void) {
         current->chr.status &= ~STATUS_KO;
         current->chr.hp                    = current->chr.stats.max_hp;
         current->chr.willpower             = current->chr.stats.willpower;
-        slot                               = Battle_AllocEffect(0, 1) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 1) & BYTE_MASK;
         owner                              = SELF(PartyMember);
         g_BattleEffects[slot].detail.label = 2;
         g_BattleEffects[slot].palette      = 6;
@@ -1046,9 +1046,9 @@ MATCH void Battle_PartyKnockoutFormEnd(void) {
     work = g_Game.current;
     work->u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     if (work->chr.character_id == CHAR_ID_REI) {
-        slot = Battle_AllocEffect(0, 11) & BYTE_MASK;
+        slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 11) & BYTE_MASK;
     } else {
-        slot = Battle_AllocEffect(0, 12) & BYTE_MASK;
+        slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 12) & BYTE_MASK;
     }
     slot_work                          = SELF(PartyMember);
     g_BattleEffects[slot].target.party = slot_work;
@@ -1294,7 +1294,7 @@ MATCH void func_801E1BA8(void) {
     PartyMember*  work;
     PartyMember*  current;
 
-    slot              = &g_BattleEffects[Battle_AllocEffect(0, 5) & BYTE_MASK];
+    slot              = &g_BattleEffects[Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 5) & BYTE_MASK];
     work              = SELF(PartyMember);
     current           = g_Game.current;
     slot->screen_x    = work->screen_x.value - (s8)s_LoaderRecordBytes[current->chr.character_id * 2];
@@ -1374,7 +1374,7 @@ MATCH void Battle_PartyStartFormEffect(void) {
     Cpy16*                end;
     volatile PartyMember* work;
 
-    effect_slot = Battle_AllocEffect(0, 15);
+    effect_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 15);
     dest        = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
     src         = (Cpy16*)&BATTLE_ACTIVE_PARTY;
     end         = src + 7;

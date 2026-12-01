@@ -102,7 +102,7 @@ MATCH void Battle_StartBattlerGhosts(void) {
             if (g_Game.members[index].u.turn.action_flags.value & BATTLER_ACTION_OWN_MODE) {
                 continue;
             }
-            slot                                          = Battle_AllocEffect(0, 7);
+            slot                                          = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 7);
             *(BattleWorkImage*)&g_BattleEffects[(u8)slot] = *(BattleWorkImage*)&g_Game.members[index];
             (&g_BattleEffects[(u8)slot])->target.party    = &g_Game.members[index];
             SELF_SET(&g_Game.members[index]);
@@ -114,7 +114,7 @@ MATCH void Battle_StartBattlerGhosts(void) {
             if (g_BattleEnemyBattlers[enemy].turn.action_flags.value & BATTLER_ACTION_OWN_MODE) {
                 continue;
             }
-            slot                                          = Battle_AllocEffect(0, 7);
+            slot                                          = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 7);
             *(BattleWorkImage*)&g_BattleEffects[(u8)slot] = *(BattleWorkImage*)&g_BattleEnemyBattlers[enemy];
             (&g_BattleEffects[(u8)slot])->target.enemy    = (EnemyBattler*)g_BattleEnemies + index;
             SELF_SET((EnemyBattler*)g_BattleEnemies + index);

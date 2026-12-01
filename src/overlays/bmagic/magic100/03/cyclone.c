@@ -22,7 +22,7 @@ MATCH static void BMagic_CycloneStart(void) {
     i   = 0;
     odd = 1;
     do {
-        slot                              = Battle_AllocEffect(1, 10) & BYTE_MASK;
+        slot                              = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 10) & BYTE_MASK;
         work                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode = 0;
         g_BattleEffects[slot].param.tick  = i;

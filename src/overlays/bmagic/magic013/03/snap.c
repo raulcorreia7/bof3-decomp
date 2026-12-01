@@ -42,7 +42,7 @@ MATCH void BMagic_SnapStart(void) {
         i++;
     } while (i < 16);
     g_GfxPalettePending                = 1;
-    slot                               = Battle_AllocEffect(1, 41) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 41) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     SELF(PartyMember)->param.tick      = 2;
     SELF(PartyMember)->header.mode += 1;
@@ -58,7 +58,7 @@ MATCH void BMagic_SnapBuff(void) {
 
     selector = (u8*)&g_Battle.target_selector;
     if (!(Battle_SlotIsBlocked(*selector) & BYTE_MASK) && (Battle_CanTarget(1, *selector) & BYTE_MASK)) {
-        slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].pick.work    = 4;
         g_BattleEffects[slot].arg.count    = 0x18;
