@@ -109,4 +109,6 @@ void BMagic_SuperComboAfterimageJump(void);
 void BMagic_SuperComboAfterimageStart(void);
 void BMagic_SuperComboAfterimageTurn(void);
 
+void BMagic_SuperComboHitImageUpdate(void);
+
 #endif

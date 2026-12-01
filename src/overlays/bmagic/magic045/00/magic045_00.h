@@ -13,4 +13,6 @@ extern Callback g_BMagicBoneDartShadowHandlers[];
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);
 
+void BMagic_BoneDartShaftRun(void);
+
 #endif

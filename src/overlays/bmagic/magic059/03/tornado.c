@@ -129,7 +129,7 @@ MATCH static void func_801EF118(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EF224(void) {
+MATCH void func_801EF224(void) {
     SYS_DISPATCH_BYTE(D_801F0670, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EF638();
@@ -160,7 +160,7 @@ MATCH void func_801EF4C4(void) {
 }
 
 /* func_801EF504 */
-MATCH static void BMagic_TornadoFunnelGrow(void) {
+MATCH void BMagic_TornadoFunnelGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -174,14 +174,14 @@ MATCH static void BMagic_TornadoFunnelGrow(void) {
 }
 
 /* func_801EF570 */
-MATCH static void BMagic_TornadoHold_801EF570(void) {
+MATCH void BMagic_TornadoHold_801EF570(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(arg.count, 1, 160);
 }
 
 /* func_801EF5C0 */
-MATCH static void Effect_CountDownTimer(void) {
+MATCH void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
@@ -305,7 +305,7 @@ MATCH static void BMagic_DispatchEffectModeAt5(void) {
 }
 
 /* func_801EFE8C */
-MATCH static void BMagic_TornadoMoteTask(void) {
+MATCH void BMagic_TornadoMoteTask(void) {
     s16* angle;
 
     SYS_DISPATCH_BYTE(g_BMagicTornadoMoteTaskHandlers, SELF(PartyMember)->header.step);

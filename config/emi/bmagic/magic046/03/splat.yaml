@@ -17,6 +17,6 @@ segments:
     vram: 0x801EFF34
     align: 4
     subsegments:
-      - [0x1334, bin, g_BMagicEffectModeHandlers]
+      - [0x1334, .data, firebreath_handlers]
       - [0x133C, bin, D_801EFF3C]
   - [0x29BC]

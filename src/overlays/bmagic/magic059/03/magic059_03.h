@@ -28,4 +28,10 @@ void BMagic_TornadoStart(void);
 
 /* func_801F01A4 */
 
+void BMagic_TornadoFunnelGrow(void);
+void BMagic_TornadoHold_801EF570(void);
+void BMagic_TornadoMoteTask(void);
+void Effect_CountDownTimer(void);
+void func_801EF224(void);
+
 #endif

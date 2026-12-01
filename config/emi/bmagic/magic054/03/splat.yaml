@@ -18,5 +18,5 @@ segments:
     vram: 0x801EF658
     align: 4
     subsegments:
-      - [0xA58, bin, g_BMagicEffectModeHandlers]
+      - [0xA58, .data, howling_handlers]
   - [0xA5C]

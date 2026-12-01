@@ -106,4 +106,11 @@ extern BattleEffectTargetColumn D_801EC3A4[];
         SELF(PartyMember)->header.mode += 1;                                 \
     }
 
+void BMagic_SkillStrikeDashRun(void);
+void BMagic_SkillStrikeEffectUpdate(void);
+void BMagic_SkillStrikeGlowRun(void);
+void BMagic_SkillStrikeGrowRun(void);
+void BMagic_SkillStrikeThreeBlowsRun(void);
+void BMagic_SkillStrikeTwoBlowsRun(void);
+
 #endif

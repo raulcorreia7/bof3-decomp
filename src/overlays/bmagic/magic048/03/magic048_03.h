@@ -13,4 +13,6 @@ void            Battle_StepRangeToward(VECTOR pos, s16 step);
 
 void func_801EF05C(void);
 
+void BMagic_DreamBreathMoteRun(void);
+
 #endif

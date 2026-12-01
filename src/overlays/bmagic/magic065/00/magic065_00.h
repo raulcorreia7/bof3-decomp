@@ -35,4 +35,6 @@ void BMagic_PilferCloneRun(void);
 void Effect_End(void);
 void Effect_SetDuration(void);
 
+void BMagic_PilferCloneTask(void);
+
 #endif

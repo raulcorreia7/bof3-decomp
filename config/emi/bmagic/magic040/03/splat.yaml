@@ -17,9 +17,9 @@ segments:
     vram: 0x801EFC6C
     align: 4
     subsegments:
-      - [0x106C, bin, g_BMagicEffectModeHandlers]
+      - [0x106C, .data, enlighten_handlers]
       - [0x1074, bin, D_801EFC74]
       - [0x10CC, bin, D_801EFCCC]
-      - [0x1124, bin, D_801EFD24]
+      - [0x1124, .data, enlighten_data]
   - [0x113C, bin, D_801EFD3C]
   - [0x113D]

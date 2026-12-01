@@ -28,4 +28,8 @@ void func_801EF5A4(void);
 void func_801EF678(void);
 void func_801EF720(void);
 
+void BMagic_DisembowelLeadRun(void);
+void BMagic_DisembowelShadowRun(void);
+void BMagic_DisembowelSlashRun(void);
+
 #endif

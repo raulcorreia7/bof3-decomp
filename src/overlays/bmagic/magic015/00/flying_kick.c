@@ -377,7 +377,7 @@ static void BMagic_PushTargetMatrix(void);
 static void BMagic_DrawShadow(void);
 
 /* func_801F0334 */
-MATCH static void BMagic_ChargeImageUpdate(void) {
+MATCH void BMagic_ChargeImageUpdate(void) {
     Callback handlers[7];
 
     __builtin_memcpy(handlers, D_801EEC68, sizeof(handlers));
@@ -566,7 +566,7 @@ MATCH static void BMagic_ChargeImageFade(void) {
 }
 
 /* func_801F0C30 */
-MATCH static void BMagic_FlyingKickImageUpdate(void) {
+MATCH void BMagic_FlyingKickImageUpdate(void) {
     Callback handlers[7];
 
     __builtin_memcpy(handlers, g_BMagicFlyingKickImageStepHandlers, sizeof(handlers));
@@ -586,7 +586,7 @@ MATCH static void BMagic_FlyingKickImageUpdate(void) {
 }
 
 /* func_801F0D48 */
-MATCH static void BMagic_FlyingKickImageStart(void) {
+MATCH void BMagic_FlyingKickImageStart(void) {
     SELF(PartyMember)->work[2]   = 0x80;
     SELF(PartyMember)->work[5]   = -0x10;
     SELF(PartyMember)->unk_27    = BATTLE_ACTIVE_WORK->unk_27;
@@ -596,7 +596,7 @@ MATCH static void BMagic_FlyingKickImageStart(void) {
 }
 
 /* func_801F0DB4 */
-MATCH static void BMagic_FlyingKickImageRise(void) {
+MATCH void BMagic_FlyingKickImageRise(void) {
     PartyMember* member;
     s32          dz;
     u8           timer;
@@ -614,7 +614,7 @@ MATCH static void BMagic_FlyingKickImageRise(void) {
 }
 
 /* func_801F0E54 */
-MATCH static void BMagic_FlyingKickImageStrike(void) {
+MATCH void BMagic_FlyingKickImageStrike(void) {
     PartyMember** selected;
     u8            count;
 
@@ -637,7 +637,7 @@ MATCH static void BMagic_FlyingKickImageStrike(void) {
 }
 
 /* func_801F0F2C */
-MATCH static void BMagic_FlyingKickImageFall(void) {
+MATCH void BMagic_FlyingKickImageFall(void) {
     s32 speed;
     u8  timer;
 
@@ -666,14 +666,14 @@ MATCH static void BMagic_FlyingKickImageFall(void) {
 }
 
 /* func_801F1088 */
-MATCH static void BMagic_FlyingKickImageRejoin(void) {
+MATCH void BMagic_FlyingKickImageRejoin(void) {
     s8 tint;
 
     EFFECT_APPEAR_AT_BATTLER();
 }
 
 /* func_801F1180 */
-MATCH static void BMagic_FlyingKickImageFade(void) {
+MATCH void BMagic_FlyingKickImageFade(void) {
     SELF(PartyMember)->unk_5D += 0x10;
     SELF(PartyMember)->unk_5E += 0x10;
     SELF(PartyMember)->unk_5F += 0x10;
@@ -684,7 +684,7 @@ MATCH static void BMagic_FlyingKickImageFade(void) {
 }
 
 /* func_801F1230 */
-MATCH static void Effect_End_801F1230(void) {
+MATCH void Effect_End_801F1230(void) {
     Effect_Reset();
 }
 

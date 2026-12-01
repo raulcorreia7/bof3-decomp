@@ -30,4 +30,8 @@ extern Callback g_BMagicInfluenceMarkStepHandlers[];
 /* D_801F0534 */
 extern u8 g_BMagicInfluenceFanPhases[];
 
+void BMagic_InfluenceLeftRingUpdate(void);
+void BMagic_InfluenceMarkUpdate(void);
+void BMagic_InfluenceRightRingUpdate(void);
+
 #endif

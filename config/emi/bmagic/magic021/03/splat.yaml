@@ -18,7 +18,6 @@ segments:
     vram: 0x801EFE00
     align: 4
     subsegments:
-      - [0x1200, bin, g_BMagicEffectModeHandlers]
-      - [0x1208, bin, g_BMagicBonebreakMoteHandlers]
+      - [0x1200, .data, bonebreak_handlers]
       - [0x1214, bin, D_801EFE14]
   - [0x3014]

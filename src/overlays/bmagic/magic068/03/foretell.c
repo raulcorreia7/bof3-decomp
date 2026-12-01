@@ -281,7 +281,7 @@ MATCH static void BMagic_ForetellDrawTiles(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF780 */
-MATCH static void BMagic_DispatchEffectStepAt1(void) {
+MATCH void BMagic_DispatchEffectStepAt1(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, 2, g_Self);
 }
 

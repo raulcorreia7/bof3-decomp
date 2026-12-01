@@ -25,4 +25,7 @@ void BMagic_EvilEyeSparkFade(void);
 void BMagic_EvilEyeSparkGrow(void);
 void BMagic_EvilEyeSparkStart(void);
 
+void BMagic_EvilEyeBeamRun(void);
+void BMagic_EvilEyeSparkRun(void);
+
 #endif

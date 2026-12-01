@@ -50,4 +50,16 @@ extern Callback      g_BMagicFlyingKickImageStepHandlers[];
         SELF(PartyMember)->header.step++;                                                                                              \
     }
 
+void BMagic_ChargeImageUpdate(void);
+void BMagic_ChargeLeadUpdate(void);
+void BMagic_ChargeTrailUpdate(void);
+void BMagic_FlyingKickImageFade(void);
+void BMagic_FlyingKickImageFall(void);
+void BMagic_FlyingKickImageRejoin(void);
+void BMagic_FlyingKickImageRise(void);
+void BMagic_FlyingKickImageStart(void);
+void BMagic_FlyingKickImageStrike(void);
+void BMagic_FlyingKickImageUpdate(void);
+void Effect_End_801F1230(void);
+
 #endif

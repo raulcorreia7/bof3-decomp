@@ -15,7 +15,7 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, influence]
-      - [0x18F8, bin, g_BMagicEffectModeHandlers]
+      - [0x18F8, .data, influence_handlers]
       - [0x1904, .data, influence]
-      - [0x1934, bin, g_BMagicInfluenceFanPhases]
+      - [0x1934, .data, influence_data]
   - [0x1938]

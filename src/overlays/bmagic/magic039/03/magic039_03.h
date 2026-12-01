@@ -31,4 +31,7 @@ void Effect_CountDownTimer(void);
 void func_801EF070(void);
 void func_801EF320(void);
 
+void BMagic_FocusAuraRun(void);
+void BMagic_FocusMoteRun(void);
+
 #endif

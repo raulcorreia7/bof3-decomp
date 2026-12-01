@@ -57,7 +57,7 @@ MATCH static void BMagic_FirebreathBreathStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEFB4 */
-MATCH static void BMagic_FirebreathBreathRun(void) {
+MATCH void BMagic_FirebreathBreathRun(void) {
     /* Retail dispatches a stack copy of the handlers. */
     StepHandlers3 handlers;
 

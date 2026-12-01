@@ -17,9 +17,9 @@ segments:
     vram: 0x801EFB70
     align: 4
     subsegments:
-      - [0xF70, bin, g_BMagicEffectModeHandlers]
+      - [0xF70, .data, burst_handlers]
       - [0xF74, bin, g_BMagicBurstCharacterOffsets]
       - [0xFCC, bin, g_BMagicBurstFormOffsets]
-      - [0x1024, bin, g_BMagicBurstFormTypes]
+      - [0x1024, .data, burst_data]
   - [0x103C, bin, D_801EFC3C]
   - [0x103D]

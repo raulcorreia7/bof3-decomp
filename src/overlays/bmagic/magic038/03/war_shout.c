@@ -96,7 +96,7 @@ MATCH static void BMagic_WarShoutRally(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF114 */
-MATCH static void BMagic_WarShoutMoteRun(void) {
+MATCH void BMagic_WarShoutMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicWarShoutMoteHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -218,7 +218,7 @@ MATCH static void BMagic_WarShoutMoteFade(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
 /* func_801EF8B8 */
-MATCH static void BMagic_DispatchEffectStepAt11(void) {
+MATCH void BMagic_DispatchEffectStepAt11(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), 2, g_Self);
 }
 

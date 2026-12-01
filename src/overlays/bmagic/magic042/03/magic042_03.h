@@ -20,4 +20,6 @@ void BMagic_BurstFlareLengthen(void);
 void BMagic_BurstFlareOpen(void);
 void BMagic_BurstFlareStart(void);
 
+void BMagic_BurstFlareUpdate(void);
+
 #endif

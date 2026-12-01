@@ -15,8 +15,7 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x10, c, pollen]
-      - [0xE90, bin, D_801EFA90]
-      - [0xE9C, bin, g_BMagicEffectModeHandlers]
+      - [0xE90, .data, pollen_data]
       - [0xEA0, bin, D_801EFAA0]
       - [0xEA4, bin, D_801EFAA4]
       - [0xEF0, .data, pollen]

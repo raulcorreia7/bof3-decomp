@@ -17,9 +17,5 @@ segments:
     vram: 0x801EFE10
     align: 4
     subsegments:
-      - [0x1210, bin, D_801EFE10]
-      - [0x1234, bin, g_BMagicThundrStrikePlaceAtActorStepHandlers]
-      - [0x1240, bin, g_BMagicThundrStrikeHitCues]
-      - [0x1258, bin, g_BMagicEffectModeHandlers]
-      - [0x1260, bin, BMagic_StepHandlers]
+      - [0x1210, .data, thundr_strike_data]
   - [0x126C]

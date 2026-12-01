@@ -378,7 +378,7 @@ MATCH void BMagic_SuperComboAfterimageEnd(void) {
 #include "overlays/bmagic/shared/BMagic_RunEffectStep.h"
 
 /* func_801EFAE0 */
-MATCH static void BMagic_SuperComboHitImageUpdate(void) {
+MATCH void BMagic_SuperComboHitImageUpdate(void) {
     BMAGIC_RUN_EFFECT_STEP(BMagic_SuperComboHitImageStart, BMagic_SuperComboHitImagePlay);
 }
 

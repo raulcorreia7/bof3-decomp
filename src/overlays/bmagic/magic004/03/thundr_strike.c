@@ -245,7 +245,7 @@ MATCH void Effect_End_801EFAD4(void) {
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
 
 /* func_801EFBEC */
-MATCH static void BMagic_ThundrStrikePlaceAtActor(void) {
+MATCH void BMagic_ThundrStrikePlaceAtActor(void) {
     PartyMember* work;
 
     work                      = SELF(PartyMember);
@@ -276,7 +276,7 @@ MATCH static void BMagic_ThundrStrikePlaceAtActor(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EFD84(void) {
+MATCH void func_801EFD84(void) {
     u8 count;
 
     count = SELF(PartyMember)->arg.count;

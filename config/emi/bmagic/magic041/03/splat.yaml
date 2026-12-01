@@ -17,5 +17,5 @@ segments:
     vram: 0x801EFD8C
     align: 4
     subsegments:
-      - [0x118C, bin, g_BMagicEffectModeHandlers]
+      - [0x118C, .data, berserk_handlers]
   - [0x1194]

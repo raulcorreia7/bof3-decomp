@@ -11,4 +11,6 @@
 /* D_801F01B0 */
 extern void (*g_BMagicSparkleRecordModeHandlers[])(void);
 
+void Effect_SparkleStep(void);
+
 #endif

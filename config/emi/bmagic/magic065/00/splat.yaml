@@ -17,6 +17,5 @@ segments:
     vram: 0x801EF508
     align: 4
     subsegments:
-      - [0x908, bin, pilfer_data]
-      - [0x910, bin, g_BMagicEffectModeHandlers]
+      - [0x908, .data, pilfer_data_2]
   - [0x914]

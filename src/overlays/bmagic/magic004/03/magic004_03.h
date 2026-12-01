@@ -25,4 +25,10 @@ void Effect_End_801EFAD4(void);
 void Effect_LowerTickerStepOnReady(void);
 void Effect_SetDuration(void);
 
+void BMagic_RunStep(void);
+void BMagic_ThundrStrikeCopyRun(void);
+void BMagic_ThundrStrikePlaceAtActor(void);
+void Effect_StepWhileTickUnderTwo(void);
+void func_801EFD84(void);
+
 #endif

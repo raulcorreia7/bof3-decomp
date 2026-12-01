@@ -15,6 +15,6 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, bone_dart]
-      - [0xCD8, bin, g_BMagicEffectModeHandlers]
+      - [0xCD8, .data, bone_dart_handlers]
       - [0xCDC, .data, bone_dart]
   - [0xD00]

@@ -22,4 +22,6 @@ void BMagic_AstralWarpImageStrike(void);
 void Effect_End(void);
 void func_801EF6EC(void);
 
+void BMagic_AstralWarpImageRun(void);
+
 #endif

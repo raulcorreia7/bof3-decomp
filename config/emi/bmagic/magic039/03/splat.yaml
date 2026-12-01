@@ -20,6 +20,5 @@ segments:
       - [0x1804, bin, g_BMagicFocusAuraDiscColors]
       - [0x180C, bin, g_BMagicFocusMoteColors]
       - [0x1814, bin, g_BMagicFocusAuraRingColors]
-      - [0x181C, bin, D_801F041C]
-      - [0x1824, bin, g_BMagicEffectModeHandlers]
+      - [0x181C, .data, focus_data]
   - [0x182C]

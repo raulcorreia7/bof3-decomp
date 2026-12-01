@@ -268,7 +268,7 @@ MATCH void Effect_End_801EFAD4(void) {
 #include "overlays/bmagic/shared/BMagic_RunEffectStep.h"
 
 /* func_801EFAF4 */
-MATCH static void BMagic_DisembowelSlashRun(void) {
+MATCH void BMagic_DisembowelSlashRun(void) {
     BMAGIC_RUN_EFFECT_STEP(BMagic_DisembowelSlashStart, func_801EFD10);
 }
 

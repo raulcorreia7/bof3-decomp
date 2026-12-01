@@ -23,6 +23,6 @@ segments:
     vram: 0x801F1BEC
     align: 4
     subsegments:
-      - [0x2FEC, bin, g_BMagicEffectModeHandlers]
+      - [0x2FEC, .data, skill_strike_handlers]
       - [0x3004, bin, skill_strike_data_4]
   - [0x301C]

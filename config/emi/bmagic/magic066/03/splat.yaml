@@ -20,5 +20,5 @@ segments:
       - [0x148C, bin, D_801F008C]
       - [0x1490, bin, D_801F0090]
       - [0x1494, bin, D_801F0094]
-      - [0x14B0, bin, D_801F00B0]
+      - [0x14B0, .data, tsunami_data]
   - [0x14B4]

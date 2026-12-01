@@ -21,4 +21,7 @@ void BMagic_FirebreathBreathMoteFade(void);
 void BMagic_FirebreathBreathMoteFlow(void);
 void BMagic_FirebreathBreathMoteStart(void);
 
+void BMagic_FirebreathBreathRun(void);
+void Effect_DispatchStep(void);
+
 #endif

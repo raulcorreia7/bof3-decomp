@@ -67,7 +67,7 @@ MATCH static void BMagic_InfluenceInit(void) {
 
 /* Runs the right ring step that header.step selects and draws its ring and fans, and from step 3 a cross. */
 /* func_801EEED4 */
-MATCH static void BMagic_InfluenceRightRingUpdate(void) {
+MATCH void BMagic_InfluenceRightRingUpdate(void) {
     s32 tpage;
 
     SYS_DISPATCH_BYTE(g_BMagicInfluenceRightRingStepHandlers, SELF(PartyMember)->header.step);
@@ -182,7 +182,7 @@ MATCH static void BMagic_InfluenceRightRingEnd(void) {
 
 /* Runs the left ring step that header.step selects and draws its ring and fans. */
 /* func_801EF30C */
-MATCH static void BMagic_InfluenceLeftRingUpdate(void) {
+MATCH void BMagic_InfluenceLeftRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicInfluenceLeftRingStepHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     if (SELF(PartyMember)->header.flags & 0x1 && SELF(PartyMember)->header.step != 0) {
@@ -226,7 +226,7 @@ MATCH static void BMagic_InfluenceLeftRingApproach(void) {
 
 /* Runs the mark step that header.step selects from g_BMagicInfluenceMarkStepHandlers. */
 /* func_801EF520 */
-MATCH static void BMagic_InfluenceMarkUpdate(void) {
+MATCH void BMagic_InfluenceMarkUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicInfluenceMarkStepHandlers, 2, g_Self);
 }
 

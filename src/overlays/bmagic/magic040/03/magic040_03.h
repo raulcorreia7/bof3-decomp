@@ -15,4 +15,7 @@ void Effect_CountDownTimer(void);
 void Effect_CountUpAndStepAt32(void);
 void Effect_CountUpTimersAndStep(void);
 
+void BMagic_EnlightenRaysRun(void);
+void BMagic_EnlightenRingRun(void);
+
 #endif

@@ -21,4 +21,10 @@ extern StepHandlers3 g_BMagicBonebreakStepHandlers;
 
 extern StepHandlers6 D_801EEC10;
 
+void BMagic_BonebreakEffectEnd(void);
+void BMagic_BonebreakMoteLaunch(void);
+void BMagic_BonebreakMoteRun(void);
+void BMagic_BonebreakRunStep(void);
+void Effect_CountUpByTwoAndStep(void);
+
 #endif

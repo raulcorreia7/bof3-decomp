@@ -51,7 +51,7 @@ MATCH static void BMagic_BoneDartStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEEE8 */
-MATCH static void BMagic_BoneDartShaftRun(void) {
+MATCH void BMagic_BoneDartShaftRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicBoneDartShaftHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {

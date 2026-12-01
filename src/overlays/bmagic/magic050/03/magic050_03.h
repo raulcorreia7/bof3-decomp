@@ -11,4 +11,6 @@ extern Offset2  D_801EFAA0[];
 /* D_801EFAF0 */
 extern Callback g_BMagicPollenMoteHandlers[];
 
+void BMagic_PollenMoteRun(void);
+
 #endif

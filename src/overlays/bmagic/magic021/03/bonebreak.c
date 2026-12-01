@@ -64,7 +64,7 @@ MATCH static void BMagic_BonebreakStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF020 */
-MATCH static void BMagic_BonebreakRunStep(void) {
+MATCH void BMagic_BonebreakRunStep(void) {
     StepHandlers6 handlers;
 
     handlers = D_801EEC10;
@@ -141,7 +141,7 @@ MATCH static void BMagic_DispatchEffectModeAt1(void) {
 }
 
 /* func_801EF578 */
-MATCH static void BMagic_BonebreakMoteRun(void) {
+MATCH void BMagic_BonebreakMoteRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicBonebreakMoteHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -151,7 +151,7 @@ MATCH static void BMagic_BonebreakMoteRun(void) {
 }
 
 /* func_801EF600 */
-MATCH static void BMagic_BonebreakMoteLaunch(void) {
+MATCH void BMagic_BonebreakMoteLaunch(void) {
     PartyMember* actor;
     PartyMember* work;
     s16*         radius_cell;
@@ -184,7 +184,7 @@ MATCH static void BMagic_BonebreakMoteLaunch(void) {
 #include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
 
 /* func_801EF7A0 */
-MATCH static void BMagic_BonebreakEffectEnd(void) {
+MATCH void BMagic_BonebreakEffectEnd(void) {
     PartyMember* work;
 
     work        = SELF(PartyMember);

@@ -21,4 +21,7 @@ void func_801EF27C(void);
 void func_801EF358(void);
 void func_801EF484(void);
 
+void BMagic_BerserkGlowRun(void);
+void BMagic_BerserkRingRun(void);
+
 #endif
