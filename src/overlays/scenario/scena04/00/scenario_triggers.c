@@ -327,7 +327,7 @@ MATCH static void Scene_Mode2Begin(void) {
 
 /* func_801FA0B4 */
 MATCH static void Party_ResetToRyuNinaYoung(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     g_PartyFieldOrder     = GAME_NONE;
     D_80144F5B            = 255;
     D_80144F5C            = 255;

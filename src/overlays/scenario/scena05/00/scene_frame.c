@@ -98,7 +98,7 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
     u32      outer_color;
     POLY_G4* prim;
 
-    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(0, 1, 0x3C0, 0) & 0xFFFF);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x3C0, 0) & 0xFFFF);
     Camera_SetMatrix(&matrix);
 
     outer_color = 0x80;

@@ -21,7 +21,7 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
     u8  flags;
     u8  n;
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 154, 160, 0, g_WindowStyle);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 154, 160, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     text = Party_GetAbilities(task->v.abilities.member, task->v.abilities.ability_type, 0);
     y    = task->pos.vy;
     for (n = 0; n < 10; n++, y += 13, text++) {

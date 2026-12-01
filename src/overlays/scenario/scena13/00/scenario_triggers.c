@@ -462,7 +462,7 @@ MATCH static s8 Scene_Scenario13TestArriveTrigger(s32 x, s32 y) {
 }
 
 MATCH static void Scene_JoinPartyRyuAdultPecoMomo(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_PECO, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_PECO, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
     Party_MemberJoin(CHAR_ID_PECO);
@@ -480,7 +480,7 @@ MATCH static void Party_SaveAndReplaceWithRyuReiNina(void) {
     for (slot = 0; slot < 3; slot++) {
         Party_MemberRemove(D_80144908[slot]);
     }
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
     Party_LoadPalettes();
@@ -488,7 +488,7 @@ MATCH static void Party_SaveAndReplaceWithRyuReiNina(void) {
 
 /* func_801FBC88 */
 MATCH static void Scene_LoadPartyRyuAdult(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_NINA_ADULT, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_NINA_ADULT, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
 }
@@ -501,7 +501,7 @@ MATCH static void Party_RestoreSavedParty(void) {
     for (slot = 0; slot < 3; slot++) {
         ids[slot] = D_80144908[slot];
     }
-    EMI_PartyLoadArchives(ids[0], ids[1], ids[2], 0);
+    EMI_PartyLoadArchives(ids[0], ids[1], ids[2], EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(ids[0]);
     Party_MemberJoin(ids[1]);
@@ -526,7 +526,7 @@ MATCH static void Party_ReplaceWithRyuReiGarr(void) {
     for (slot = 0; slot < 3; slot++) {
         Party_MemberRemove(ids[slot]);
     }
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_GARR, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_GARR, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
     Party_LoadPalettes();

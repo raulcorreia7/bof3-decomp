@@ -149,9 +149,9 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
                             return 0;
                         }
                         if (g_ScratchPad.cells.bytes[9] == 0x10) {
-                            Actor_SnapFacing(2, 4, 3);
+                            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                         } else if (PAD_C == 0x10) {
-                            Actor_SnapFacing(4, 6, 5);
+                            Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
                         } else {
                             SELF(Actor)->direction = (WDIR + 1) & 7;
                         }
@@ -165,25 +165,25 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
                         }
                         if ((PAD_B & 0xF0) == 0xA0) {
                             WDIR = dir;
-                            Actor_SnapFacing(4, 6, 5);
+                            Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
                             return func_801BB7B0(9) & BYTE_MASK;
                         }
                         if ((PAD_C & 0xF0) == 0xA0) {
                             WDIR = dir;
-                            Actor_SnapFacing(2, 4, 3);
+                            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                             return func_801BB7B0(0xA) & BYTE_MASK;
                         }
                     }
                     if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
-                        height = Area_HeightReadStep(STEP_TILE_X(x), y << 0x10, 3);
+                        height = Area_HeightReadStep(STEP_TILE_X(x), y << 0x10, FACING_RIGHT);
                         if (PAD_FLAG != 0 && height >= 0x41) {
-                            Actor_SnapFacing(4, 6, 5);
+                            Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
                             return 1;
                         }
                         if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
-                            height = Area_HeightReadStep(x << 0x10, (((s16)COORD_INT(SELF(Actor)->pos.y) + y) << 0x10) >> 1, 1);
+                            height = Area_HeightReadStep(x << 0x10, (((s16)COORD_INT(SELF(Actor)->pos.y) + y) << 0x10) >> 1, FACING_UP);
                             if (PAD_FLAG != 0 && height >= 0x41) {
-                                Actor_SnapFacing(2, 4, 3);
+                                Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                                 return 1;
                             }
                         }
@@ -196,37 +196,37 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
         if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
             PAD_A = func_801B9F08(2, 4, 0);
             if (PAD_A == 0x70) {
-                Actor_SnapFacing(4, 6, 5);
+                Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
                 return 7;
             }
             if (PAD_A == 0x10 || PAD_A == 0x20) {
-                Actor_SnapFacing(2, 4, 3);
+                Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
             }
             if ((PAD_A & 0xF0) != 0xA0) {
                 return 3;
             }
             if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
-                Actor_SnapFacing(4, 6, 5);
+                Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
             return func_801BB7B0(8) & BYTE_MASK;
         }
     north_south:
         PAD_A = func_801B9F08(3, 5, 0);
         if (PAD_A == 0x70) {
-            Actor_SnapFacing(2, 4, 3);
+            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
             return 7;
         }
         if (PAD_A == 0xB0) {
             return 6;
         }
         if (PAD_A == 0x10 || PAD_A == 0x20) {
-            Actor_SnapFacing(4, 6, 5);
+            Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
         }
         if ((PAD_A & 0xF0) != 0xA0) {
             return 3;
         }
         if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
-            Actor_SnapFacing(2, 4, 3);
+            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
         }
         return func_801BB7B0(8) & BYTE_MASK;
     }
@@ -282,7 +282,7 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
         if ((PAD_A & 0xF0) == 0xA0) {
             return func_801BB7B0(8) & BYTE_MASK;
         }
-        height = Area_HeightReadStep(((((s16)COORD_INT(SELF(Actor)->pos.x) * 2) + 1) << 0x10) >> 1, y_arg << 0x10, 1);
+        height = Area_HeightReadStep(((((s16)COORD_INT(SELF(Actor)->pos.x) * 2) + 1) << 0x10) >> 1, y_arg << 0x10, FACING_UP);
         if (PAD_FLAG != 0 && height >= 0x41) {
             WDIR = 7;
             return 1;
@@ -324,7 +324,7 @@ diag_south:
     if ((PAD_A & 0xF0) == 0xA0) {
         return func_801BB7B0(8) & BYTE_MASK;
     }
-    height = Area_HeightReadStep(x << 0x10, ((((s16)COORD_INT(SELF(Actor)->pos.y) * 2) + 1) << 0x10) >> 1, 1);
+    height = Area_HeightReadStep(x << 0x10, ((((s16)COORD_INT(SELF(Actor)->pos.y) * 2) + 1) << 0x10) >> 1, FACING_UP);
     if (PAD_FLAG != 0 && height >= 0x41) {
         WDIR = 1;
         return 1;
@@ -803,11 +803,11 @@ MATCH static bool func_801BB1B8(void) {
             return 1;
         }
         if (SP_REF(u8, 0x9) == 0x10 || SP_REF(u8, 0x9) == 0x20) {
-            Actor_SnapFacing(2, 4, 3);
+            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
             return 0;
         }
         if (SP_REF(u8, 0xA) == 0x10 || SP_REF(u8, 0xA) == 0x20) {
-            Actor_SnapFacing(4, 6, 5);
+            Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             return 0;
         }
         SELF(Actor)->direction = (SELF(Actor)->direction + 1) & 0x7;

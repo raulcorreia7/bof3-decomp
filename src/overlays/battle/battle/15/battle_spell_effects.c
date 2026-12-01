@@ -319,7 +319,7 @@ MATCH void Battle_CastAura(void) {
  */
 /* func_8009F258 */
 MATCH void Battle_InflictSilence(void) {
-    Battle_InflictStatus(0x10);
+    Battle_InflictStatus(STATUS_SILENCED);
 }
 
 /* func_8009F278 */
@@ -426,7 +426,7 @@ MATCH void Battle_CastCyclone(void) {
 MATCH void Battle_CastSilence(void) {
     g_Battle.action_type = BATTLE_ACTION_ABILITY;
     g_Battle.action_id   = ABILITY_SILENCE;
-    Battle_InflictStatus(0x10);
+    Battle_InflictStatus(STATUS_SILENCED);
 }
 
 /* func_8009F60C */
@@ -503,7 +503,7 @@ MATCH void Battle_HalfHPDamage(void) {
 
 /* func_8009F864 */
 MATCH void Battle_InflictParalysis(void) {
-    Battle_InflictStatus(0x4);
+    Battle_InflictStatus(STATUS_PARALYZED);
 }
 
 /* func_8009F884 */
@@ -528,26 +528,26 @@ MATCH void Battle_CastFrostStrike(void) {
     ((volatile BattleTurn*)g_Battle.target_record)->hp_change = Battle_CalcDamage(battler_index, selection_type, ELEM_FROST);
     record                                                    = g_Battle.target_record->hp_change;
     if (record < base && !(flags & STATUS_SLEEPING) && record != 0) {
-        Battle_TryAddStatus(0x40);
+        Battle_TryAddStatus(STATUS_SLEEPING);
     }
 }
 
 /* func_8009F978 */
 MATCH void Battle_InflictBlindness(void) {
-    Battle_InflictStatus(0x8);
+    Battle_InflictStatus(STATUS_BLIND);
 }
 
 /* @calls Battle_InflictStatus with argument 0x80
  */
 /* func_8009F998 */
 MATCH void Battle_InflictPoison(void) {
-    Battle_InflictStatus(0x80);
+    Battle_InflictStatus(STATUS_POISONED);
 }
 
 /* func_8009F9B8 */
 MATCH void Battle_CastHowling(void) {
     Battle_MarkDamageApplied();
-    Battle_TryAddStatus(0x20);
+    Battle_TryAddStatus(STATUS_CONFUSED);
 }
 
 /* func_8009F9E0 */
@@ -659,7 +659,7 @@ MATCH void Battle_CastWeretiger(void) {
 
 /* func_8009FE10 */
 MATCH void Battle_CastSnooze(void) {
-    Battle_AddStatus(g_Battle.target, 0x40);
+    Battle_AddStatus(g_Battle.target, STATUS_SLEEPING);
     g_Battle.target_record->target_flags |= BATTLE_HIT_AP;
     g_Battle.target_record->hp_change = -0x14;
     g_Battle.target_record->ap_change = -4;

@@ -17,7 +17,7 @@ MATCH void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index) {
 
     base = &g_WindowStyle;
     y15  = panel_x + 5;
-    UI_WindowDraw((s32)((u16)y15), (s32)((u16)(panel_y + 3)), MENU_STAT_WINDOW_WIDTH, MENU_STAT_WINDOW_HEIGHT, 0, (s32)base[0]);
+    UI_WindowDraw((s32)((u16)y15), (s32)((u16)(panel_y + 3)), MENU_STAT_WINDOW_WIDTH, MENU_STAT_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, (s32)base[0]);
     xb        = panel_x + 0xB;
     y8        = panel_y + 8;
     /* FAKE: pointer local. The index product is materialised first and the `+0x16` in its own statement, so the constant lands on the base pointer's register instead of folding onto the index register; `base` is dead after this point, so base16 reuses it. */

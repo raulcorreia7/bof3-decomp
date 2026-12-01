@@ -769,9 +769,9 @@ MATCH void Battle_CastBerserk(void) {
 /* func_800A23CC */
 MATCH void Battle_CastVenom(void) {
     Battle_MarkDamageApplied();
-    Battle_TryAddStatus(0x20);
-    Battle_TryAddStatus(0x80);
-    Battle_TryAddStatus(0x08);
+    Battle_TryAddStatus(STATUS_CONFUSED);
+    Battle_TryAddStatus(STATUS_POISONED);
+    Battle_TryAddStatus(STATUS_BLIND);
 }
 
 /* func_800A2404 */
@@ -797,7 +797,7 @@ MATCH void func_800A250C(void) {
         selection_type = g_BattleTarget;
     } while (0);
     if (Battle_RollElementHit(battler_index, selection_type, 0x80) == 0) {
-        Battle_AddStatus(g_Battle.target, 8);
+        Battle_AddStatus(g_Battle.target, STATUS_BLIND);
     }
 }
 
@@ -844,7 +844,7 @@ MATCH void Battle_CastParalyzer(void) {
     half                              = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON) / 2;
     g_Battle.target_record->hp_change = half;
     if (half != 0 && Battle_PickAbility(*battler, g_Battle.target) == 0) {
-        Battle_TryAddStatus(4);
+        Battle_TryAddStatus(STATUS_PARALYZED);
     }
 }
 

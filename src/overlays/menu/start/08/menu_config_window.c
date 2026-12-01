@@ -102,7 +102,7 @@ MATCH static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index,
     work.fields.all.text[4] = (char*)&work.fields.unk_38;
     work.fields.all.text[5] = (char*)&work.fields.unk_40;
     work.fields.chosen      = work.fields.all;
-    UI_WindowDraw(x & HALF_MASK, (y - (select_step & BYTE_MASK)) & HALF_MASK, 249, ((select_step & BYTE_MASK) * 2) + 11, 0, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(x & HALF_MASK, (y - (select_step & BYTE_MASK)) & HALF_MASK, 249, ((select_step & BYTE_MASK) * 2) + 11, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
     if ((u8)select_step == 3) {
         UI_TextDraw((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y - 1), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
         if (g_MenuStep.state != 1) {

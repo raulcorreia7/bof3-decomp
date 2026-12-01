@@ -119,8 +119,7 @@ MATCH void Battle_RunTurnNext(void) {
  * the actor and of its target, and copies the actor's stats into the damage-calculation pair.
  */
 /* func_801D2B58 */
-#ifdef NON_MATCHING
-NON_MATCHING void Battle_TurnNextPick(void) {
+MATCH void Battle_TurnNextPick(void) {
     PartyMember*  actor;
     BattleAction* action;
     u8            id;
@@ -146,25 +145,27 @@ NON_MATCHING void Battle_TurnNextPick(void) {
         g_Battle.active_battler = id;
 
         if (id < 3) {
+            /* FAKE: keeps the g_Game.members[0].u.turn.command.target base hoisted in s4 ahead of g_Game.members[0] in s5. */
             action                = (BattleAction*)&g_Game.members[id].u.turn.command.target;
             g_Battle.active_actor = &g_Game.members[id];
-            actor                 = g_BattleActiveActor;
-            g_Battle.action       = action;
-            index                 = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
-            dx                    = g_BattlePanelOffsets[(u16)index];
-            ACTIVE_X              = actor->screen_x.value + dx;
-            index                 = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
-            dy                    = D_801EB0B1[(u16)index];
-            ACTIVE_Y              = actor->screen_y.value + dy;
-            ACTIVE_DEPTH          = actor->depth;
-            g_BattleCalcStats[1]  = g_Game.members[id].chr.stats;
+            /* FAKE: prevents sched1 from hoisting the aliased g_BattleActiveActor load above the g_Battle.active_actor store. */
+            FAKE_BARRIER();
+            actor                = g_BattleActiveActor;
+            g_Battle.action      = (BattleAction*)&g_Game.members[id].u.turn.command.target;
+            index                = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
+            dx                   = g_BattlePanelOffsets[(u16)index];
+            ACTIVE_X             = actor->screen_x.value + dx;
+            index                = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
+            dy                   = D_801EB0B1[(u16)index];
+            ACTIVE_Y             = actor->screen_y.value + dy;
+            ACTIVE_DEPTH         = actor->depth;
+            g_BattleCalcStats[1] = g_Game.members[id].chr.stats;
         } else {
             g_Battle.action       = (BattleAction*)&ENEMY_COMBATANT(id).turn.command.target;
             g_Battle.active_actor = (PartyMember*)&ENEMY_COMBATANT(id);
             enemy                 = id - 3;
-            dx                    = g_BattleEnemyBattlers[enemy].panel_offset_x;
             actor                 = g_BattleActiveActor;
-            ACTIVE_X              = actor->screen_x.value + dx;
+            ACTIVE_X              = actor->screen_x.value + g_BattleEnemyBattlers[enemy].panel_offset_x;
             dy                    = g_BattleEnemyBattlers[enemy].panel_offset_y;
             ACTIVE_Y              = actor->screen_y.value + dy;
             ACTIVE_DEPTH          = actor->depth;
@@ -173,13 +174,15 @@ NON_MATCHING void Battle_TurnNextPick(void) {
 
         target = g_Battle.target_selector;
         if (target < 3) {
-            TARGET_ACTOR  = &g_Game.members[target];
-            TARGET_ACTION = &g_Game.members[target].u.turn.command.target;
+            TARGET_ACTOR = &g_Game.members[target];
+            /* FAKE: prevents sched1 from hoisting the aliased g_BattleSelectedActor load above the TARGET_ACTOR store. */
+            FAKE_BARRIER();
             actor         = g_BattleSelectedActor;
-            index         = g_Game.members[target].chr.character_id * 8 + actor->facing * 2;
+            TARGET_ACTION = &g_Game.members[target].u.turn.command.target;
+            index         = actor->facing * 2 + g_Game.members[target].chr.character_id * 8;
             dx            = g_BattlePanelOffsets[(u16)index];
             TARGET_X      = actor->screen_x.value + dx;
-            index         = g_Game.members[target].chr.character_id * 8 + actor->facing * 2;
+            index         = actor->facing * 2 + g_Game.members[target].chr.character_id * 8;
             dy            = D_801EB0B1[(u16)index];
             TARGET_Y      = actor->screen_y.value + dy;
             TARGET_DEPTH  = actor->depth;
@@ -187,9 +190,8 @@ NON_MATCHING void Battle_TurnNextPick(void) {
             TARGET_ACTOR  = (PartyMember*)(g_BattleEnemies + target * BATTLE_ENEMY_STRIDE);
             TARGET_ACTION = &ENEMY_COMBATANT(target).turn.command.target;
             target_enemy  = target - 3;
-            dx            = g_BattleEnemyBattlers[target_enemy].panel_offset_x;
             actor         = g_BattleSelectedActor;
-            TARGET_X      = actor->screen_x.value + dx;
+            TARGET_X      = actor->screen_x.value + g_BattleEnemyBattlers[target_enemy].panel_offset_x;
             dy            = g_BattleEnemyBattlers[target_enemy].panel_offset_y;
             TARGET_Y      = actor->screen_y.value + dy;
             TARGET_DEPTH  = actor->depth;
@@ -201,9 +203,6 @@ NON_MATCHING void Battle_TurnNextPick(void) {
     g_Battle.phase.mode = BATTLE_MODE_ROUND_END;
     g_Battle.phase.step = 0;
 }
-#else
-INCLUDE_ASM(Battle_TurnNextPick);
-#endif
 
 /* func_801D2FC0 */
 MATCH void Battle_TurnNextStart(void) {

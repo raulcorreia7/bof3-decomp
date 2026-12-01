@@ -852,7 +852,7 @@ MATCH static s8 Scene_Scenario8TestArriveTrigger(s32 x, s32 y) {
 
 /* func_801FE698 */
 MATCH static void Scene_SetPartyWhelp(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_WHELP, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_WHELP, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_WHELP);
     Party_LoadPalettes();
@@ -872,7 +872,7 @@ MATCH static void Party_JoinGarr(void) {
 
 /* func_801FE760 */
 MATCH static void Party_LoadAndJoinRyuGarrAdult(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_REI, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_REI, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
     Party_MemberJoin(CHAR_ID_GARR);
@@ -892,7 +892,7 @@ MATCH static void Party_JoinRyuNinaReiAdult(void) {
 
 /* func_801FE840 */
 MATCH static void Party_LoadAndJoinRyuNinaReiAdult(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_REI, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_REI, EMI_FAMILY_PL);
     Party_JoinRyuNinaReiAdult();
 }
 
