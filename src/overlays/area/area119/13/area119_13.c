@@ -286,8 +286,7 @@ MATCH static void Area_HugeSlugRaysStep(void) {
 }
 
 /* func_801F369C */
-#ifdef NON_MATCHING
-NON_MATCHING void Area_HugeSlugDrawRays(s32 level) {
+MATCH void Area_HugeSlugDrawRays(s32 level) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -348,6 +347,8 @@ NON_MATCHING void Area_HugeSlugDrawRays(s32 level) {
         }
 
         /* the band's own sprite, projected from one point behind the pillar */
+        /* FAKE: pure C differs by six rows; keep the halfword x load ahead of the projection arguments. */
+        FAKE_USE((s16)center_x);
         setVector(&g_ScratchPadVectors[0], center_x, band_y, glow_z);
         RotTransPers(g_ScratchPadVectors, (long*)D_1F800034, &depth, &flag);
 
@@ -370,9 +371,6 @@ NON_MATCHING void Area_HugeSlugDrawRays(s32 level) {
         }
     }
 }
-#else
-INCLUDE_ASM(Area_HugeSlugDrawRays);
-#endif
 
 /* func_801F3AFC */
 MATCH static void Area_HugeSlugSpawnRun(void) {
