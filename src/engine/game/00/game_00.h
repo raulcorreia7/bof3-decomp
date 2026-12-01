@@ -1158,27 +1158,6 @@ void  func_801F95D4(void);
 void  func_801F986C(void);
 void  func_801F9DBC(void);
 
-static inline void GameRunMapLoadHandshake(void) {
-    SYS_ThreadWait(1U);
-    SYS_ThreadWait(1U);
-    g_EmiStreamFlags = 0x20;
-    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
-    while (EMI_IsReady() == 0) {
-        SYS_ThreadWait(1U);
-    }
-    UI_ModeSet(UI_MODE_FAST_FADE_IN);
-    if (WINDOW_EFFECT_BUSY()) {
-        do {
-            Area_RunLoadingFrame();
-            SYS_ThreadWait(1U);
-        } while (WINDOW_EFFECT_BUSY());
-    }
-    g_GameEntryState    = GAME_MODE_FIELD;
-    g_GameEntrySubstate = 0;
-    g_GameStateIndex    = GAME_REQUEST_IDLE;
-    Area_RunFrame();
-}
-
 /* Adds step moves to the actor's move counter when bit 0 of g_EncounterSteps changed since the last actor update. */
 static inline s32 Game_AddStepByFlag(s32 step, Actor* actor, s32 value_b, u8 flag_bits) {
     s32 bit0;

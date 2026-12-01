@@ -156,9 +156,9 @@ Battle_ResultWaitWindow = { addr = 0x801D74D4, type = "func", source = "slot 3 o
 Battle_DrawPartyPanel = { addr = 0x801D750C, type = "func", source = "Draws the party panel, one cell per party member." }
 Battle_DrawPanels = { addr = 0x801D7A40, type = "func", source = "Draws the queued battle panels and the two entrance origins around (x, y)." }
 Battle_DrawIcon = { addr = 0x801D7D10, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_DrawMessagePanelFrame = { addr = 0x801D7EB0, type = "func", source = "BattleDrawPanelFrame of the message panel size; called by Battle_DrawMessagePanel, Battle_SlideOutMessagePanel and Battle_UpdateEventPanel" }
+Battle_DrawMessagePanelFrame = { addr = 0x801D7EB0, type = "func", source = "Battle_DrawBevelFrame of the message panel size; called by Battle_DrawMessagePanel, Battle_SlideOutMessagePanel and Battle_UpdateEventPanel" }
 Battle_DrawSmallPanelFrame = { addr = 0x801D8090, type = "func", source = "draws a 6 by 4 panel frame at the position" }
-Battle_DrawEventPanelFrame = { addr = 0x801D8270, type = "func", source = "BattleDrawPanelFrame of the event panel size; called by the event panel text draw" }
+Battle_DrawEventPanelFrame = { addr = 0x801D8270, type = "func", source = "Battle_DrawBevelFrame of the event panel size; called by the event panel text draw" }
 Battle_DrawEnemyPanel = { addr = 0x801D8690, type = "func", source = "battle/03: draws the enemy selection panel placed by Battle_PlaceEnemyPanel (frame via Battle_DrawWindowTile and Battle_DrawFrameBevel, name via UI_TextDrawString, border via Battle_DrawPanelLine and Battle_DrawLine)" }
 Battle_DrawEnemyNamePanel = { addr = 0x801D8AE4, type = "func", source = "Draws the 0x4B-pixel name panel of enemy slot minus 3 at (x, y) in the window style colour, with the enemy name text when func_801DA69C allows it and an icon in place when its unk_7F is 1." }
 Battle_OpenPartyPanel = { addr = 0x801D9304, type = "func", source = "Opens panel task 1 for the party list: sizes it from the party count through D_801EAF27 and places it at x 0xF0. Called by Battle_OpenPanels." }

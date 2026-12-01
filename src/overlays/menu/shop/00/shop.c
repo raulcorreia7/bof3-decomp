@@ -891,7 +891,7 @@ MATCH void Shop_SellEnd(void) {
 
 /* func_801D32C0 */
 MATCH void Shop_WaitClose(void) {
-    MenuTickCountdown();
+    Menu_TickCountdown();
 }
 
 /* Step table dispatched by the shop state counter. */

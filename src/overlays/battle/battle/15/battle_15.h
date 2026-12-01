@@ -1147,7 +1147,7 @@ extern u8   g_BattleUIStep_nv;
 extern u8   D_80145F20[];
 
 /* Store half the calculated damage and queue its animation. */
-static inline void BattleApplyHalfDamage(s32 anim) {
+static inline void Battle_ApplyHalfDamageAnim(s32 anim) {
     s32 half;
 
     half                              = Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) / 2;
@@ -1160,7 +1160,7 @@ static inline void BattleApplyHalfDamage(s32 anim) {
 /* Fill the 3x3 slot grid from the queued-slot allocator, then raise the panel.
  * The trailing values differ per member, so each member writes them; the loop
  * is the shared helper. */
-static inline void BattleFillEffectGrid(s32 type) {
+static inline void Battle_FillEffectGrid(s32 type) {
     s32 offset;
     s32 slot;
     s32 row;
@@ -1176,7 +1176,7 @@ static inline void BattleFillEffectGrid(s32 type) {
 
 /* Report whether the status byte at offset differs from the masked compare
  * value, for the first three battlers. */
-static inline s32 BattleCompareStatusByte(s32 battler_index, s32 compare_value, s32 offset) {
+static inline s32 Battle_CompareStatusByte(s32 battler_index, s32 compare_value, s32 offset) {
     volatile u8* entry;
     s32          result;
 
@@ -1202,7 +1202,7 @@ static inline void Battle_DispatchEffect(StepHandlers3* table) {
 
 /* Reset the three selection bytes once the lock at -0x7A8D is clear, then run
  * the selection update. */
-static inline void BattleResetSelectionState(void) {
+static inline void Battle_ResetSelectionState(void) {
     volatile u8* battle_selection_state;
     volatile u8* battle_selection_lock;
 
@@ -1224,7 +1224,7 @@ static inline void BattleResetSelectionState(void) {
  * u16 load widened to the signed /5 dividend emits a redundant `andi 0xFFFF`
  * zero-extend the original bytes do not have.
  */
-static inline u8 BattleRollHitChance(u8 selection_type, s16 (*hit_rate)(s32, s32)) {
+static inline u8 Battle_RollHitForSelection(u8 selection_type, s16 (*hit_rate)(s32, s32)) {
     s32 rate;
     s32 threshold;
     s32 roll_seed;
@@ -1250,7 +1250,7 @@ static inline u8 BattleRollHitChance(u8 selection_type, s16 (*hit_rate)(s32, s32
 
 /* Write the selected battler's action result from the selection value that the
  * mode selects, clamped at zero. */
-static inline void BattleSelectionDelta(s32 mode) {
+static inline void Battle_SelectionDelta(s32 mode) {
     /* FAKE: retail keeps the cell address in $s0 across both selection calls;
      * without the pin GCC rematerialises it after each call and the function
      * measured 0xC short. */
@@ -1273,7 +1273,7 @@ static inline void BattleSelectionDelta(s32 mode) {
 
 /* Set the selection flag on the chosen battler or mark the pending record,
  * then run the panel update. */
-static inline void BattleSetSelectionFlag(u32 flag) {
+static inline void Battle_SetSelectionFlag(u32 flag) {
     u32         mode;
     BattleTurn* record;
     u8          one;

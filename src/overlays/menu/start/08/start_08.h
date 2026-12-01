@@ -831,7 +831,7 @@ static inline void Menu_SlidePanelIn(void) {
 }
 
 /* Retreat the master panel left and clamp it. */
-static inline void MenuRetreatPanelXToMinus200(void) {
+static inline void Menu_RetreatPanelXToMinus200(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -843,7 +843,7 @@ static inline void MenuRetreatPanelXToMinus200(void) {
 }
 
 /* Step the master panel down and clamp it at the field limit. */
-static inline void MenuAdvancePanelYField6(void) {
+static inline void Menu_AdvancePanelYField6(void) {
     MenuPanelTask* panel;
     u8*            bytes;
     u16            next;

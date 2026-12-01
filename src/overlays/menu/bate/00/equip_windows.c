@@ -602,7 +602,7 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_
 
 /* func_801D4678 */
 MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
-    MenuDrawPanelIcon(x, y, u, v, clut, color);
+    UI_DrawPanelIcon(x, y, u, v, clut, color);
 }
 
 #include "overlays/menu/shared/Menu_DrawExperienceLine.h"

@@ -876,7 +876,7 @@ void Fishing_FishStepHeading(void);
 
 /* When the AREA030 state byte is 3, arm the selection cue and advance the
  * sub-state, then run the shared world update. */
-static inline void WorldAdvanceFishingSubState(u8 sub_state) {
+static inline void Fishing_AdvanceSubState(u8 sub_state) {
     if (g_SpawnedActors[4].header.mode == 3) {
         SND_SeqStop(0, 1);
         SND_BGMPlay(0x28, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -889,7 +889,7 @@ static inline void WorldAdvanceFishingSubState(u8 sub_state) {
 
 /* Draw the area030 cue row and its cell; the cell drawer is the overlay's
  * accessory drawer or the default drawer. */
-static inline void FishingDrawCue(u8 accessory_cue) {
+static inline void Fishing_DrawCue(u8 accessory_cue) {
     FishingState* record;
     s32           mask;
 

@@ -243,5 +243,5 @@ MATCH static void Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade) {
 }
 
 MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
-    MenuDrawPanelIcon(x, y, u, v, clut, color);
+    UI_DrawPanelIcon(x, y, u, v, clut, color);
 }

@@ -628,7 +628,7 @@ MATCH void Menu_SkillInkSub3Step2(void) {
 
 /* func_801E0F28 */
 MATCH void Menu_SkillInkWaitClose(void) {
-    MenuTickCountdown();
+    Menu_TickCountdown();
 }
 
 MATCH static void func_801E0F78(void) {

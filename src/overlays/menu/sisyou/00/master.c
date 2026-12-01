@@ -74,7 +74,7 @@ MATCH void Master_StartOffer(void) {
 MATCH void Master_WaitOfferReply(void) {
     u8* state = &g_GameStateIndex;
 
-    MasterMenuRequestMasterMessage(state, MASTER_MESSAGE_OFFER_REPLY);
+    Master_RequestMasterMessage(state, MASTER_MESSAGE_OFFER_REPLY);
 }
 
 /* Panel-lock flag owned by the main executable. */
@@ -106,7 +106,7 @@ MATCH void Master_TestAllEnrolled(void) {
 MATCH void Master_WaitAllEnrolledReply(void) {
     u8* state = &g_GameStateIndex;
 
-    MasterMenuRequestMasterMessage(state, MASTER_MESSAGE_ALL_ENROLLED_QUERY);
+    Master_RequestMasterMessage(state, MASTER_MESSAGE_ALL_ENROLLED_QUERY);
 }
 
 /* Work-entry count and the two strided per-entry tables (0x140-byte work records, 0xA4-byte stock records); the 2-D form keeps the original's symbol+index addressing. */
@@ -201,7 +201,7 @@ MATCH void Master_Enroll(void) {
 MATCH void Master_WaitEnrollReply(void) {
     u8* state = &g_GameStateIndex;
 
-    MasterMenuRequestMasterMessage(state, MASTER_MESSAGE_ENROLLED_MORE_QUERY);
+    Master_RequestMasterMessage(state, MASTER_MESSAGE_ENROLLED_MORE_QUERY);
 }
 
 /* Panel-lock flag owned by the main executable. */
@@ -232,7 +232,7 @@ MATCH void Master_NextEnroll(void) {
 MATCH void Master_WaitEnrollMessage(void) {
     u8* state = &g_GameStateIndex;
 
-    MasterMenuRunActivePanelMessage(state);
+    Master_RunActivePanelMessage(state);
 }
 
 /* Sub-handler table of sisyou step 4 (g_MasterMenuStepHandlers[4] is Master_RunQuit); the sub-step byte g_MenuMasterSubStep selects the entry. */
@@ -287,7 +287,7 @@ MATCH void Master_Quit(void) {
 MATCH void Master_WaitQuitReply(void) {
     u8* state = &g_GameStateIndex;
 
-    MasterMenuRequestMasterMessage(state, MASTER_MESSAGE_DISMISSED_MORE_QUERY);
+    Master_RequestMasterMessage(state, MASTER_MESSAGE_DISMISSED_MORE_QUERY);
 }
 
 /* Panel-lock flag owned by the main executable. */
@@ -318,7 +318,7 @@ MATCH void Master_NextQuit(void) {
 MATCH void Master_WaitQuitMessage(void) {
     u8* state = &g_GameStateIndex;
 
-    MasterMenuRunActivePanelMessage(state);
+    Master_RunActivePanelMessage(state);
 }
 
 /* Sub-handler table of sisyou step 5 (g_MasterMenuStepHandlers[5] is Master_RunLesson); the sub-step byte g_MenuMasterSubStep selects the entry. */

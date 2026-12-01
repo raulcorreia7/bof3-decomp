@@ -207,7 +207,7 @@ MATCH static bool Battle_IsAbilityLocked(void) {
 
 /* func_800975D4 */
 MATCH void Battle_ResetAbilitySelection(void) {
-    BattleResetSelectionState();
+    Battle_ResetSelectionState();
 }
 
 /* func_8009761C */

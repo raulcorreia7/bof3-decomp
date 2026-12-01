@@ -164,7 +164,7 @@ MATCH void Battle_SelectItem(void) {
 
 /* func_800989B4 */
 MATCH void Battle_ResetItemSelection(void) {
-    BattleResetSelectionState();
+    Battle_ResetSelectionState();
 }
 
 /* func_800989FC */

@@ -202,7 +202,7 @@ MATCH void Battle_CastThunderStrike(void) {
 
 /* func_8009DC6C */
 MATCH void Battle_CastBoneDart(void) {
-    BattleApplyHalfDamage(0x20);
+    Battle_ApplyHalfDamageAnim(0x20);
 }
 
 /* func_8009DCC8 */
@@ -356,7 +356,7 @@ MATCH void Battle_ReviveOneHP(void) {
 
 /* func_8009E184 */
 MATCH void Battle_CastChlorine(void) {
-    BattleApplyHalfDamage(0x80);
+    Battle_ApplyHalfDamageAnim(0x80);
 }
 
 /* @calls Battle_ApplyStatChange with argument 0

@@ -15,7 +15,7 @@ MATCH static void BMagic_SuddenDeathTask(void) {
     do {
         if (D_801F0454[(u8)count << 5] & 0x1) {
             saved                 = g_BattleEffectBattler;
-            swap                  = Magic063ClaimTask((u8)count << 5);
+            swap                  = BMagic_ClaimTask((u8)count << 5);
             g_BMagicOrbit         = D_801F0454 + ((u8)count << 5);
             g_BattleEffectBattler = swap;
             BMagic_DispatchEffectModeAt1();

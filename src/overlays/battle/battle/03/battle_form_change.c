@@ -29,7 +29,7 @@ MATCH void Battle_StartFormChange(void) {
 
 /* func_801E78F0 */
 MATCH void Battle_WaitFormChange(void) {
-    BattleDrainWorkCounter();
+    Battle_DrainWorkCounter();
 }
 
 /* starts the EMI load of the party sprite archive of g_EmiLoadedCharacterIndex, front or back by the facing of

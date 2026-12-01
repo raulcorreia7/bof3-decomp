@@ -1703,7 +1703,7 @@ MATCH void Fishing_StepPanelBack(void) {
  * three panel draws. */
 /* func_801D4570 */
 MATCH void Fishing_DrawCue0(void) {
-    FishingDrawCue(0);
+    Fishing_DrawCue(0);
 }
 
 /* Runs the panel helper, derives the option mask from the scratch
@@ -1711,7 +1711,7 @@ MATCH void Fishing_DrawCue0(void) {
  * three panel draws. */
 /* func_801D45F8 */
 MATCH void Fishing_DrawCue1(void) {
-    FishingDrawCue(1);
+    Fishing_DrawCue(1);
 }
 
 /* Advances the area panel's cursor step and draws its rows: the
@@ -4975,7 +4975,7 @@ MATCH void Fishing_RunSubStep_801DC590(void) {
 
 /* func_801DC5D4 */
 MATCH void Fishing_AdvanceToSubState4(void) {
-    WorldAdvanceFishingSubState(4);
+    Fishing_AdvanceSubState(4);
 }
 
 /* Reads the byte at offset 0x03 of the scratchpad work object
@@ -4992,7 +4992,7 @@ MATCH void Fishing_RunSubStep_801DC64C(void) {
 
 /* func_801DC690 */
 MATCH void Fishing_AdvanceToSubState5(void) {
-    WorldAdvanceFishingSubState(5);
+    Fishing_AdvanceSubState(5);
 }
 
 /* Reads the byte at offset 0x03 of the scratchpad work object

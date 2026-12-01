@@ -507,7 +507,7 @@ extern u8             D_80148699;
 
 /* Draw the panel's icon through the PsyQ 8x8 sprite primitive. The panel writes
  * the sprite fields itself at the primitive cursor; SetSprt8 only tags it. */
-static inline void MenuDrawPanelIcon(s16 x, s16 y, s32 u, s32 v, u16 clut, u8 color) {
+static inline void UI_DrawPanelIcon(s16 x, s16 y, s32 u, s32 v, u16 clut, u8 color) {
     SPRT_8* icon;
 
     icon = (SPRT_8*)g_GfxPrimCursor;

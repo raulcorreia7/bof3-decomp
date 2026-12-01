@@ -126,31 +126,31 @@ Callback g_FishingPopupStepHandlers[5] = {
 u16 D_801E1DA0[6] = {
     0x0208, 0xFFFF, 0x0209, 0x020A, 0xFFFF, 0x0000,
 };
-static u8             sCastingLabel[12]       = "Casting>>>";
-static u8             sSetRodLabel[20]        = "Set" T_SP "rod" T_SP "\x8D" T_SP "lure>>>";
-static u8             sQuitFishingLabel[16]   = "Quit" T_SP "fishing>>>";
-static u8             sWindReelLabel[12]      = "Wind" T_SP "reel>>>";
-static u8             sMoveRodLabel[32]       = "Move" T_SP "Rod>>>Directional" T_SP "button";
-static u8             sResetLureLabel[16]     = "Reset" T_SP "lure>>>";
-static u8             sOpenBracketLabel[4]    = "[[";
-static u8             sOpenBracketAltLabel[4] = "[[";
-static u8             sLineOnRocksLabel[28]   = "Line" T_SP "got" T_SP "caught" T_SP "on" T_SP "rocks]";
-static u8             sLineBrokeLabel[24]     = "Line" T_SP "broke"
+static u8             s_FishingCastingLabel[12]       = "Casting>>>";
+static u8             s_FishingSetRodLabel[20]        = "Set" T_SP "rod" T_SP "\x8D" T_SP "lure>>>";
+static u8             s_FishingQuitFishingLabel[16]   = "Quit" T_SP "fishing>>>";
+static u8             s_FishingWindReelLabel[12]      = "Wind" T_SP "reel>>>";
+static u8             s_FishingMoveRodLabel[32]       = "Move" T_SP "Rod>>>Directional" T_SP "button";
+static u8             s_FishingResetLureLabel[16]     = "Reset" T_SP "lure>>>";
+static u8             s_FishingOpenBracketLabel[4]    = "[[";
+static u8             s_FishingOpenBracketAltLabel[4] = "[[";
+static u8             s_FishingLineOnRocksLabel[28]   = "Line" T_SP "got" T_SP "caught" T_SP "on" T_SP "rocks]";
+static u8             s_FishingLineBrokeLabel[24]     = "Line" T_SP "broke"
                                                 "\x91" T_SP "lure" T_SP "lost]";
-static u8             sLureFellLabel[32]      = "Lure" T_SP "fell" T_SP "off"
+static u8             s_FishingLureFellLabel[32]      = "Lure" T_SP "fell" T_SP "off"
                                                 "\x91" T_SP "catch" T_SP "got" T_SP "away]";
-static u8             sLessThanLabel[4]       = "<";
+static u8             s_FishingLessThanLabel[4]       = "<";
 /* Fishing prompt and status messages; D_801E1E7C names the text word at +4
  * and D_801E1E80 the palette byte at +8 of a row. */
-static FishingMessage sFishingMessages[13]    = {
-    {0x0A, {0, 0, 0}, sCastingLabel, 0x00, 0x0C, {0, 0}},     {0x11, {0, 0, 0}, sSetRodLabel, 0x02, 0x0C, {0, 0}},         {0x0F, {0, 0, 0}, sQuitFishingLabel, 0x01, 0x0C, {0, 0}},
-    {0x0C, {0, 0, 0}, sWindReelLabel, 0x00, 0x0C, {0, 0}},    {0x1D, {0, 0, 0}, sMoveRodLabel, 0xFF, 0x0C, {0, 0}},        {0x0D, {0, 0, 0}, sResetLureLabel, 0x01, 0x0C, {0, 0}},
-    {0x02, {0, 0, 0}, sOpenBracketLabel, 0xFF, 0x0C, {0, 0}}, {0x02, {0, 0, 0}, sOpenBracketAltLabel, 0xFF, 0x0C, {0, 0}}, {0x19, {0, 0, 0}, sLineOnRocksLabel, 0xFF, 0x0C, {0, 0}},
-    {0x17, {0, 0, 0}, sLineBrokeLabel, 0xFF, 0x0C, {0, 0}},   {0x1E, {0, 0, 0}, sLureFellLabel, 0xFF, 0x0C, {0, 0}},       {0x01, {0, 0, 0}, sLessThanLabel, 0x00, 0x0C, {0, 0}},
-    {0x11, {0, 0, 0}, sSetRodLabel, 0x02, 0x01, {0, 0}},
+static FishingMessage s_FishingMessages[13]    = {
+    {0x0A, {0, 0, 0}, s_FishingCastingLabel, 0x00, 0x0C, {0, 0}},     {0x11, {0, 0, 0}, s_FishingSetRodLabel, 0x02, 0x0C, {0, 0}},         {0x0F, {0, 0, 0}, s_FishingQuitFishingLabel, 0x01, 0x0C, {0, 0}},
+    {0x0C, {0, 0, 0}, s_FishingWindReelLabel, 0x00, 0x0C, {0, 0}},    {0x1D, {0, 0, 0}, s_FishingMoveRodLabel, 0xFF, 0x0C, {0, 0}},        {0x0D, {0, 0, 0}, s_FishingResetLureLabel, 0x01, 0x0C, {0, 0}},
+    {0x02, {0, 0, 0}, s_FishingOpenBracketLabel, 0xFF, 0x0C, {0, 0}}, {0x02, {0, 0, 0}, s_FishingOpenBracketAltLabel, 0xFF, 0x0C, {0, 0}}, {0x19, {0, 0, 0}, s_FishingLineOnRocksLabel, 0xFF, 0x0C, {0, 0}},
+    {0x17, {0, 0, 0}, s_FishingLineBrokeLabel, 0xFF, 0x0C, {0, 0}},   {0x1E, {0, 0, 0}, s_FishingLureFellLabel, 0xFF, 0x0C, {0, 0}},       {0x01, {0, 0, 0}, s_FishingLessThanLabel, 0x00, 0x0C, {0, 0}},
+    {0x11, {0, 0, 0}, s_FishingSetRodLabel, 0x02, 0x01, {0, 0}},
 };
 /* Color entries; the two tables are read together with a 3-byte stride. */
-static struct FishingCueColors sCueColors = {
+static struct FishingCueColors s_FishingCueColors = {
     {0x81, 0x00},
     {0x01, 0x82, 0x00, 0x06, 0x83, 0x00, 0x05, 0x00, 0x00, 0x00},
 };
@@ -178,7 +178,7 @@ Callback D_801E1FD4[5] = {
 };
 /* Step rows: a sound byte, a state byte, the handler table and two more
  * byte columns, all read with the same row index. */
-static struct FishingStepRows sStepRows = {
+static struct FishingStepRows s_FishingStepRows = {
     {0x01},
     {0x10, 0x02, 0x14, 0x03, 0x1E, 0x04, 0x10, 0x03, 0x10, 0x04, 0x10, 0x03, 0x10, 0x05, 0x1E, 0x03, 0x10, 0x06, 0x1E, 0xFF, 0x02, 0x00, 0x00},
     {(Callback)func_801D5C8C, (Callback)Fishing_ScrollBanner},
@@ -192,7 +192,7 @@ Callback D_801E2014[4] = {
     (Callback)func_801D6414,
     (Callback)Fishing_BlinkUntilTimeout,
 };
-static struct FishingBannerRows sBannerRows = {
+static struct FishingBannerRows s_FishingBannerRows = {
     {1},
     {0x10},
     {
@@ -203,7 +203,7 @@ Callback D_801E2048[2] = {
     (Callback)func_801D6598,
     (Callback)func_801D6684,
 };
-static u8 sFishingCells[32] = {
+static u8 s_FishingCells[32] = {
     0x01, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0xFF,
 };
 u8       D_801E2070[][2] = {{0x92, 0x00}, {0x81, 0x00}};
@@ -235,11 +235,11 @@ PanelTexture D_801E218C[] = {
     {0x0000, 0x0098, 0x0008, 0x0008, 0x0340}, {0x0010, 0x0098, 0x0008, 0x0008, 0x0340}, {0x0000, 0x00C8, 0x0008, 0x0008, 0x0380},
     {0x0010, 0x00C8, 0x0008, 0x0008, 0x0380}, {0x00A0, 0x0090, 0x0010, 0x0008, 0x0340},
 };
-static u8                       sGearDataRule[12] = "GearDataRule";
+static u8                       s_FishingGearRule[12] = "GearDataRule";
 u8                              D_801E21CC[]      = "ROD";
 /* "LURE" read as a word by the cursor draw. */
 s32                             D_801E21D0        = 0x4552554C;
-static struct FishingMenuLabels sMenuLabels       = {
+static struct FishingMenuLabels s_FishingMenuLabels       = {
     "EQUIP",
     "GUIDE",
 };
@@ -330,7 +330,7 @@ void (*g_FishingFishStepHandlers[7])(void) = {
     (void (*)(void))Fishing_FishAppear, (void (*)(void))Fishing_FishSwim,        (void (*)(void))Fishing_FishTurn,   (void (*)(void))func_801DECDC,
     (void (*)(void))Fishing_FishFight,  (void (*)(void))Fishing_RunCellSnapStep, (void (*)(void))Fishing_RunCueStep,
 };
-static struct FishingPanelRows sPanelRows = {
+static struct FishingPanelRows s_FishingPanelRows = {
     {{0x04, 0x00}, {0x03, 0x00}, {0x02, 0x00}, {0x01, 0x00}, {0x00, 0x00}, {0x01, 0x01}, {0x02, 0x01}, {0x03, 0x01}},
 };
 Callback g_FishingCellSnapStepHandlers[2] = {
@@ -393,19 +393,19 @@ u8 D_801E28C4[12] = "Manillo";
 u8 D_801E28D0[12] = {
     0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C,
 };
-static u8               sLureState0[4]        = {0x01, 0x00, 0x01, 0x80};
-static u8               sLureState1[4]        = {0x01, 0x01, 0x80, 0x00};
-static u8               sLureState2[8]        = {0x01, 0x01, 0x00, 0x01, 0x80, 0x00, 0x00, 0x00};
-static u8               sLureState3[8]        = {0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x81, 0x00};
+static u8               s_FishingLureState0[4]        = {0x01, 0x00, 0x01, 0x80};
+static u8               s_FishingLureState1[4]        = {0x01, 0x01, 0x80, 0x00};
+static u8               s_FishingLureState2[8]        = {0x01, 0x01, 0x00, 0x01, 0x80, 0x00, 0x00, 0x00};
+static u8               s_FishingLureState3[8]        = {0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x81, 0x00};
 /* Four lure label slots; D_801E28F4 and D_801E28F8 are byte views of a row. */
-static FishingLureLabel sFishingLureLabels[4] = {
-    {sLureState0, 1},
-    {sLureState1, 2},
-    {sLureState2, 3},
-    {sLureState3, 4},
+static FishingLureLabel s_FishingLureLabels[4] = {
+    {s_FishingLureState0, 1},
+    {s_FishingLureState1, 2},
+    {s_FishingLureState2, 3},
+    {s_FishingLureState3, 4},
 };
 /* Remaining lure-slot bytes: no reader names a row inside this block. */
-static u8 sLureTail[420] = {
+static u8 s_FishingLureTail[420] = {
     0x08, 0x00, 0x32, 0x00, 0xFF, 0xFE, 0x03, 0xFD, 0x0F, 0x0F, 0x10, 0x01, 0x41, 0x00, 0xFE, 0xFD, 0x04, 0xFC, 0x0F, 0x0F, 0x02, 0x02, 0x41, 0x01, 0xFF, 0xFE, 0x04, 0xFD, 0x0F, 0x14,
     0x14, 0x00, 0x5F, 0x01, 0xFE, 0xFD, 0x05, 0xFB, 0x0A, 0x0A, 0x14, 0x00, 0x41, 0x02, 0xFF, 0xFE, 0x05, 0xFC, 0x14, 0x14, 0x14, 0x00, 0x5F, 0x02, 0xFE, 0xFD, 0x05, 0xFB, 0x14, 0x14,
     0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x04, 0x00, 0x1C, 0x00, 0x01, 0x00, 0x1E, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00,

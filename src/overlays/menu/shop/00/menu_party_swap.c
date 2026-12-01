@@ -585,7 +585,7 @@ MATCH static void Menu_PartySwapDrawRows(void) {
 }
 
 MATCH static void Menu_PartySwapClearScreen(void) {
-    MenuClearScreenTile();
+    Menu_ClearScreenTile();
 }
 
 /* Cells of 6 bytes, two cells per 0xC row: Menu_PartySwapDrawRows reads [a * 6 + b * 0xC]. needs: type, the cell members. */
