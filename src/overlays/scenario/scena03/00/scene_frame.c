@@ -427,13 +427,13 @@ MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
-MATCH static void func_801F8DE4(void) {
+MATCH void func_801F8DE4(void) {
     D_80146872 = 1;
     D_80144EA0 = 0;
 }
 
 /* func_801F8E00 */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER && !SYS_TestFlag(g_SceneFlags, 0x15)) {
         g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     }
@@ -527,7 +527,7 @@ MATCH static void Scene_ModeEnterArea(void) {
 }
 
 /* func_801F92F4 */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 

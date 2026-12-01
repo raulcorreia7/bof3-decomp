@@ -16,4 +16,8 @@ extern BattleEffect  D_801F0900[];
 #define BMAGIC_EFFECT_COUNT 64
 void func_800B0118(void);
 
+void BMagic_ThundrBreathStart(void);
+void BMagic_ThundrBreathWaitBolts(void);
+void Effect_RequestTargetOnTimerZero(void);
+
 #endif

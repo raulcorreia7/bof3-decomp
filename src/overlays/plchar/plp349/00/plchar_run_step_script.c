@@ -5,15 +5,15 @@
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
 
 /* func_801CF534 */
-MATCH static void PlChar_ClearFieldMode(void) {
+MATCH void PlChar_ClearFieldMode(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
-MATCH static void func_801CF544(void) {
+MATCH void func_801CF544(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
-MATCH static void func_801CF554(void) {
+MATCH void func_801CF554(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 

@@ -2,7 +2,7 @@
 /* func_801CE898 (plp478), func_801CEC78 (plp578), func_801CEE74 (plp278), func_801CEE74 (plp27a), func_801CEE94
    (plp457), func_801CF090 (plp247), func_801CF470 (plp257), func_801CF724 (plp678), func_801CF940 (plp467),
    func_801CFD20 (plp567), func_801CFF1C (plp267) */
-MATCH static void PlChar_WalkStep(void) {
+MATCH void PlChar_WalkStep(void) {
     s16 dist;
     s32 x;
     s32 y;

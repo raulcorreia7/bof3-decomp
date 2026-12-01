@@ -92,7 +92,7 @@ MATCH void BMagic_MainCannonShellRun(void) {
 }
 
 /* func_801EF04C */
-MATCH static void BMagic_MainCannonShellAim(void) {
+MATCH void BMagic_MainCannonShellAim(void) {
     s32 left;
 
     if (g_Battle.active_battler < 3) {
@@ -138,7 +138,7 @@ MATCH static void BMagic_MainCannonShellAim(void) {
 }
 
 /* func_801EF3A0 */
-MATCH static void BMagic_MainCannonShellFly(void) {
+MATCH void BMagic_MainCannonShellFly(void) {
     u8 slot;
 
     SELF(PartyMember)->screen_x.value = SELF(PartyMember)->work[3] >> 4;
@@ -172,7 +172,7 @@ MATCH static void BMagic_MainCannonShellFly(void) {
 }
 
 /* func_801EF50C */
-MATCH static void Effect_End(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -190,7 +190,7 @@ MATCH void BMagic_MainCannonBlastRun(void) {
 }
 
 /* func_801EF5D0 */
-MATCH static void BMagic_MainCannonBlastStart(void) {
+MATCH void BMagic_MainCannonBlastStart(void) {
     PartyMember* work;
     SELF(PartyMember)->unk_29 = 0;
     SELF(PartyMember)->unk_25 = 0x1D;
@@ -207,7 +207,7 @@ MATCH static void BMagic_MainCannonBlastStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF6A4(void) {
+MATCH void func_801EF6A4(void) {
     if (Script_AnimStepLoop() != 0u) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     } else {

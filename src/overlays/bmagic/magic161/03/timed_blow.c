@@ -73,7 +73,7 @@ MATCH void BMagic_TimedBlowCopyRun(void) {
 static void BMagic_TimedBlowDrawFlash(void);
 
 /* func_801EF06C */
-MATCH static void BMagic_TimedBlowCopyStrike(void) {
+MATCH void BMagic_TimedBlowCopyStrike(void) {
     u8 count;
 
     Script_AnimStepOnce();
@@ -87,7 +87,7 @@ MATCH static void BMagic_TimedBlowCopyStrike(void) {
 }
 
 /* func_801EF0E8 */
-MATCH static void BMagic_TimedBlowCopyFlash(void) {
+MATCH void BMagic_TimedBlowCopyFlash(void) {
     u8 count;
 
     count = SELF(PartyMember)->arg.count;
@@ -104,7 +104,7 @@ MATCH static void BMagic_TimedBlowCopyFlash(void) {
 #include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.h"
 
 /* func_801EF1BC */
-MATCH static void Effect_End(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 

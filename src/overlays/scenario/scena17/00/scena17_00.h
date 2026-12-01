@@ -31,4 +31,23 @@ extern u16 g_EndingRollLine;
 extern u8  g_EndingRollScroll;
 extern u8  D_801F9DD8;
 
+void Scene_EndingOpenSaveMenu(void);
+void Scene_EndingStartFrontend(void);
+void Scene_EndingStopBgm(void);
+void func_801F81F8(void);
+void func_801F8274(void);
+void func_801F82C0(void);
+void func_801F833C(void);
+void func_801F83A8(void);
+void func_801F8404(void);
+void func_801F8480(void);
+void func_801F84F4(void);
+void func_801F8594(void);
+void func_801F8664(void);
+void Scene_EnterSaveMenu(void);
+void Scene_ExitToTitle(void);
+void Scene_ModeIdle_801F9720(void);
+void Scene_SetPartyRyuYoungTeepoRei(void);
+void Scene_UpdateSaveMenu(void);
+
 #endif

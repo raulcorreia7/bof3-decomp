@@ -215,7 +215,7 @@ MATCH void BMagic_ThundrStrikeCopyRun(void) {
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
 /* func_801EF9E8 */
-MATCH static void BMagic_ThundrStrikeCopyPlay(void) {
+MATCH void BMagic_ThundrStrikeCopyPlay(void) {
     u8 counter;
 
     Script_AnimStepOnce();
@@ -234,7 +234,7 @@ MATCH static void BMagic_ThundrStrikeCopyPlay(void) {
 #include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.h"
 
 /* func_801EFAD4 */
-MATCH static void Effect_End_801EFAD4(void) {
+MATCH void Effect_End_801EFAD4(void) {
     Effect_Reset();
 }
 

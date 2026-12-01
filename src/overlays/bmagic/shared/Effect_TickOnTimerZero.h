@@ -14,7 +14,7 @@
         Effect_Reset();                                         \
     }
 
-MATCH static void Effect_TickOnTimerZero(void) {
+MATCH void Effect_TickOnTimerZero(void) {
     PartyMember* work;
 
     BMAGIC_TICK_ON_TIMER_ZERO(EFFECT_TIMER_TICK);

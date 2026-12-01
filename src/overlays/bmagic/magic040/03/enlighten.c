@@ -94,7 +94,7 @@ MATCH static void BMagic_EnlightenRaysRun(void) {
 }
 
 /* func_801EF074 */
-MATCH static void BMagic_EnlightenRaysPlace(void) {
+MATCH void BMagic_EnlightenRaysPlace(void) {
     SELF(PartyMember)->facing      = BATTLE_ACTIVE_WORK->facing;
     SELF(PartyMember)->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed;
@@ -110,7 +110,7 @@ MATCH static void BMagic_EnlightenRaysPlace(void) {
 #include "overlays/bmagic/shared/Effect_CountUpAndStepAt32.h"
 
 /* func_801EF1D0 */
-MATCH static void Effect_CountDownTimer(void) {
+MATCH void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 

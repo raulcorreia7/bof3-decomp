@@ -13,6 +13,6 @@
         }                                                                        \
     } while (0)
 
-MATCH static void Effect_CountDownTimerStep(void) {
+MATCH void Effect_CountDownTimerStep(void) {
     BMAGIC_COUNT_DOWN_TIMER_STEP();
 }

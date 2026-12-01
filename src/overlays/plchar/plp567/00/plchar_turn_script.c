@@ -3,7 +3,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801CE404 */
-MATCH static void PlChar_RunMomoRouteMode(void) {
+MATCH void PlChar_RunMomoRouteMode(void) {
     g_PlCharMomoRouteModeHandlers[SELF(Actor)->header.step]();
 }
 

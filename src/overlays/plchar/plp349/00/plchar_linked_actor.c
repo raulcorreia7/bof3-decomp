@@ -19,11 +19,11 @@ MATCH s32 PlChar_ProbeCellSpawnLinked(s16 x, s16 y) {
 #include "overlays/plchar/shared/PlChar_SpawnLinkedActor.h"
 
 /* func_801CEF10 */
-MATCH static void PlChar_RunFacingTurnSubMode(void) {
+MATCH void PlChar_RunFacingTurnSubMode(void) {
     SYS_DISPATCH_TASK(g_PlCharFacingTurnSubModeHandlers, 3, g_Self);
 }
 
-MATCH static void func_801CEF54(void) {
+MATCH void func_801CEF54(void) {
     /* FAKE: retail reads SND_SEPlay as void(s32). */
     ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
     Script_Request(((SELF(Actor)->direction - 1) / 2) + 0x42);

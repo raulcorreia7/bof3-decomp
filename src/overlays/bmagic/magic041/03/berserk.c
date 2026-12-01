@@ -112,13 +112,13 @@ MATCH void func_801EF27C(void) {
 }
 
 /* func_801EF308 */
-MATCH static void BMagic_BerserkRingGrow(void) {
+MATCH void BMagic_BerserkRingGrow(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 4, 32);
 }
 
-MATCH static void func_801EF358(void) {
+MATCH void func_801EF358(void) {
     PartyMember* work;
     PartyMember* active;
     u8           count;
@@ -146,7 +146,7 @@ MATCH void BMagic_BerserkGlowRun(void) {
     }
 }
 
-MATCH static void func_801EF484(void) {
+MATCH void func_801EF484(void) {
     PartyMember* src;
 
     src                            = (PartyMember*)g_BattleEffectBattler;

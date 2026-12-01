@@ -64,4 +64,8 @@ u8 Battle_CanTarget(s32 selector, u32 battler_index);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));                                                                                     \
     }
 
+void BMagic_SnapBuff(void);
+void BMagic_SnapStart(void);
+void Effect_Pause(void);
+
 #endif

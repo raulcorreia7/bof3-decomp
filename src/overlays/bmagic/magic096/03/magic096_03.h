@@ -20,4 +20,10 @@ extern u8      g_BMagicBlizzardShardGrowLimits[];
 /* One byte per spawned effect. */
 extern u8      D_801F0498[];
 
+void BMagic_BlizzardShardGrow(void);
+void BMagic_BlizzardShardStart(void);
+void Effect_CountDownAndEnd(void);
+void Effect_CountDownTickerAndStep(void);
+void Effect_CountDownTimerStep(void);
+
 #endif

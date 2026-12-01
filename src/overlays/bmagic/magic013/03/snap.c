@@ -22,7 +22,7 @@ MATCH void BMagic_SnapTask(void) {
 }
 
 /* func_801EED28 */
-MATCH static void BMagic_SnapStart(void) {
+MATCH void BMagic_SnapStart(void) {
     PartyMember* actor;
     PartyMember* task;
     u16*         dest;
@@ -51,7 +51,7 @@ MATCH static void BMagic_SnapStart(void) {
 #include "overlays/bmagic/shared/Effect_Pause.h"
 
 /* func_801EEEA0 */
-MATCH static void BMagic_SnapBuff(void) {
+MATCH void BMagic_SnapBuff(void) {
     u8*          selector;
     u32          slot;
     PartyMember* work;
