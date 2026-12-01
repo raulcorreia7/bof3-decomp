@@ -30,3 +30,4 @@ g_PlCharMomoRouteModeHandlers = { addr = 0x801CFBB0, source = "table PlChar_RunM
 g_PlCharLinkSlotModeHandlers = { addr = 0x801CFBBC, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CFBC8, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CFBD4, source = "table of PlChar_RunCharacterMode" }
+func_801B2D54 = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
