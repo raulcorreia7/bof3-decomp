@@ -3,7 +3,7 @@
 
 /* func_80096A74 */
 MATCH void Battle_RunAttackCommand(void) {
-    func_800B43B8[g_Battle.ui_step]();
+    g_BattleAttackCommandStepHandlers[g_Battle.ui_step]();
 }
 
 /* func_80096AB0 */
@@ -120,3 +120,6 @@ MATCH static void Battle_CancelAttack(void) {
     g_Battle.ui_step        = 0u;
     g_Battle.ui_mode        = 0u;
 }
+
+Callback g_BattleAttackCommandStepHandlers[7] = {Battle_ShowAttackName,          Battle_RunAttackCommandMode, Battle_StartAttackTarget, Battle_SelectAttackEnemyTarget,
+                                                 Battle_SelectAttackPartyTarget, Battle_ConfirmAttack,        Battle_CancelAttack};

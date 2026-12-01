@@ -803,3 +803,9 @@ MATCH void Battle_ClearMenuPanels(void) {
         UI_PanelClear();
     } while (i < 20);
 }
+
+Callback  g_BattleEquipItemModeHandlers[5]    = {Battle_SetEquipTarget, func_8009A0A4, func_8009A254, Battle_ConfirmEquipItem, Battle_CancelEquipItem};
+Callback  g_BattleEquipCommandModeHandlers[4] = {Battle_SetItemCommandTarget, func_8009A664, Battle_ConfirmEquipItem, Battle_CancelEquipItem};
+static u8 s_gap_800B44B0[16]                  = {
+    0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00, 0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00,
+};

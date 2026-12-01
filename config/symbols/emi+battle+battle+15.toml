@@ -448,6 +448,7 @@ Menu_DrawPanelIcon = { addr = 0x800B326C, type = "func", source = "Draws one Men
 Battle_DrawEquipCompareWindow = { addr = 0x800B3324, type = "func", source = "battle routine; role read from the body and its callers" }
 Menu_DrawEquipChoiceWindow = { addr = 0x800B3AE8, type = "func", source = "Draws the equip list: gathers the inventory rows of the equipment slot's category (unk_09) that the party member can equip, armor only of the slot's type, into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts, then draws them with the category title, the choice count and the scroll bar." }
 Battle_DrawUseEquipBoxes = { addr = 0x800B4220, type = "func", source = "battle routine; role read from the body and its callers" }
+g_BattleAttackCommandStepHandlers = { addr = 0x800B43B8, source = "table Battle_RunAttackCommand dispatches by the UI step" }
 g_BattleAbilityCommandStepHandlers = { addr = 0x800B43D4, source = "table Battle_RunAbilityCommand dispatches by g_Battle.ui_step" }
 g_BattleExamineStepHandlers = { addr = 0x800B4418, source = "The Examine command's four step routines (start, pick enemy, confirm, cancel); Battle_RunExamineCommand and func_80097D1C index it." }
 g_BattleItemCommandStepHandlers = { addr = 0x800B4428, source = "table Battle_RunItemCommand dispatches by g_Battle.ui_step" }
@@ -458,6 +459,7 @@ g_BattleEquipItemModeHandlers = { addr = 0x800B448C, source = "table Battle_RunE
 g_BattleEquipCommandModeHandlers = { addr = 0x800B44A0, source = "indexed by ui_mode in Battle_RunEquipCommandMode" }
 g_BattleScrollDeltas = { addr = 0x800B44C0, source = "The camera scroll step of each scroll direction; the battle scroll routines add one entry indexed by g_Battle.scroll_dir." }
 g_BattleEscapeCommandStepHandlers = { addr = 0x800B44C8, source = "table Battle_RunEscapeCommand dispatches by g_Battle.ui_step" }
+g_BattleEscapeScrollModeHandlers = { addr = 0x800B44E4, source = "the escape scroll, its success and its end; func_8009B964 dispatches by the UI mode" }
 g_BattleEscapeThresholds = { addr = 0x800B44F0, source = "Escape chances by party and enemy agility difference." }
 g_BattleAbilityEffectIds = { addr = 0x800B44F8, source = "The battle effect id of each ability: func_8009D198 reads the row the ability id selects and runs the handler of g_BattleItemEffects the id names." }
 g_BattleItemEffectIds = { addr = 0x800B45E0, source = "The battle effect id of each ITEM-category item: D_800B470C[0] reads the row the item id selects and D_800B471C runs the handler the id names. The Antidote row holds the cure-poison id, the Firecracker row the Inferno id." }
