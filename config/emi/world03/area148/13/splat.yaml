@@ -21,4 +21,8 @@ segments:
     align: 4
     subsegments:
       - [0x23C4, bin, area148_13_payload]
+      - [0x2424, .data, area_step_handlers]
+      - [0x2434, bin, D_801F5034]
+      - [0x3560, .data, area_lift_beam_handlers]
+      - [0x356C, bin, g_PartyTrailStep]
   - [0x35C0]

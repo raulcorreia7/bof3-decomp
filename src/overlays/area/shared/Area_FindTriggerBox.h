@@ -14,7 +14,7 @@
                                                                                                                                                             \
     while (i < (count)) {                                                                                                                                   \
         if (x >= ((s32)(table)[j + 0] << 16) && x <= ((s32)(table)[j + 2] << 16) && y >= ((s32)(table)[j + 1] << 16) && y <= ((s32)(table)[j + 3] << 16)) { \
-            return i & 0xFF;                                                                                                                                \
+            return i & BYTE_MASK;                                                                                                                           \
         }                                                                                                                                                   \
         i++;                                                                                                                                                \
         j += 6;                                                                                                                                             \

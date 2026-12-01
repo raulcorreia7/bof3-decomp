@@ -17,5 +17,7 @@ segments:
     vram: 0x801F41F8
     align: 4
     subsegments:
-      - [0x15F8, bin, area112_13_payload]
+      - [0x15F8, .data, area_step_handlers]
+      - [0x160C, bin, D_801F420C]
+      - [0x1D3C, .data, area_mode_handlers]
   - [0x1D44]

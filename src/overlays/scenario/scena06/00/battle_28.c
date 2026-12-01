@@ -4,7 +4,7 @@
 
 /* Step script: party lines, a field actor for Ryu in the party, then scripted battle 0x1C. */
 /* func_801FB30C */
-MATCH static void Scene_Battle28Part1Run(void) {
+MATCH void Scene_Battle28Part1Run(void) {
     u8 i;
 
     switch (g_ScenarioState.step) {
@@ -206,7 +206,7 @@ MATCH static void func_801FBC88(void) {
 }
 
 /* func_801FBD88 */
-MATCH static void Scene_Battle28Part2Run(void) {
+MATCH void Scene_Battle28Part2Run(void) {
     SpawnedActor* actor;
     u8            slot;
     u8            i;

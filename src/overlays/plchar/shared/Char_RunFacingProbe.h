@@ -18,8 +18,8 @@
             if (hit != -1) {                                                                        \
                 g_Actors[hit].interaction_flags |= ACTOR_INTERACTION_PENDING;                       \
             }                                                                                       \
-            cell_x = x >> 16;                                                                       \
-            cell_y = y >> 16;                                                                       \
+            cell_x = FIX_INT(x);                                                                    \
+            cell_y = FIX_INT(y);                                                                    \
             hit    = PlChar_ProbeCellSpawn(cell_x, cell_y);                                         \
             if ((hit & BYTE_MASK) == 0) {                                                           \
                 if ((x & HALF_MASK) != 0) {                                                         \

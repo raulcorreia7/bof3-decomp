@@ -51,4 +51,15 @@ void Scene_Scenario15OrbClearSparks(void);
 /* func_801D2138 */
 void Scene_SwapWords(s32* first, s32* second);
 
+void Scene_ClearActor(void);
+void Scene_Scenario15DissolveCapture(void);
+void Scene_Scenario15DissolveSampleDots(void);
+void Scene_Scenario15DissolveScatterDots(void);
+void Scene_Scenario15DissolveSpawnCopy(void);
+void Scene_Scenario15DissolveStepDots(void);
+void Scene_Scenario15RingGrow(void);
+void Scene_Scenario15RingRewind(void);
+void Scene_Scenario15RingShrink(void);
+void Scene_Scenario15RingStart(void);
+
 #endif

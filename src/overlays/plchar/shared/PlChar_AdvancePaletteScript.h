@@ -11,7 +11,7 @@ MATCH static void PlChar_AdvancePaletteScript(void) {
     state = SELF(Actor)->param.value;
     if (state != 0) {
         if (state == 2) {
-            if (Script_AnimStepOnce() & 0xFF) {
+            if (Script_AnimStepOnce() & BYTE_MASK) {
                 Script_Select(SELF(Actor)->direction);
                 SELF(Actor)->param.value = 3;
             }
@@ -21,10 +21,10 @@ MATCH static void PlChar_AdvancePaletteScript(void) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             done = 1;
         }
-    } else if (Script_AnimStepOnce() & 0xFF) {
+    } else if (Script_AnimStepOnce() & BYTE_MASK) {
         done = 1;
     }
-    if (done & 0xFF) {
+    if (done & BYTE_MASK) {
         SELF(Actor)->rotation              = 0;
         g_Game.current->u.field.mode.value = 0;
     }

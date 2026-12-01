@@ -8,7 +8,7 @@ MATCH static void Area_RyuDreamTilesRun(void) {
 }
 
 /* func_801F2D2C */
-MATCH static void Area_RyuDreamTilesPlace(void) {
+MATCH void Area_RyuDreamTilesPlace(void) {
     u32* entry;
     s32  row;
     s32  col;
@@ -30,7 +30,7 @@ MATCH static void Area_RyuDreamTilesPlace(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH static void func_801F2F14(void) {
+MATCH void func_801F2F14(void) {
     switch (COORD_INT(SELF(Actor)->pos.x)) {
         case 0:
             if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 20)) {
@@ -61,7 +61,7 @@ MATCH static void func_801F2F14(void) {
 }
 
 /* func_801F2FE4 */
-MATCH static void Area_RyuDreamTilesFade(void) {
+MATCH void Area_RyuDreamTilesFade(void) {
     u32* entry;
     s32  row;
     s32  col;
@@ -110,14 +110,14 @@ MATCH void func_801F3234(void) {
     SELF(Actor)->timer += 2;
 
     for (i = 0; i < 16; i++) {
-        shade = ~(SELF(Actor)->timer - i * 16) & 0xFF;
+        shade = ~(SELF(Actor)->timer - i * 16) & BYTE_MASK;
         for (j = 0; j < 16; j++) {
             tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);
             PSX_SET_SEMI_TRANSPARENT(tile);
             setRGB0(tile, shade, shade, shade);
-            g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - 0x4000 + (rsin((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;
-            g_ScratchPadVectors[0].vy = (SELF(Actor)->pos.y.fixed >> 9) - 0x4000 + (rcos((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;
+            g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN + (rsin((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;
+            g_ScratchPadVectors[0].vy = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN + (rcos((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;
             g_ScratchPadVectors[0].vz = -SELF(Actor)->pos.z.fixed / 2 - (u8)(SELF(Actor)->timer - i * 16) * 2;
             RotTransPers(&g_ScratchPadVectors[0], (long*)&tile->x0, &depth, &flag);
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(TILE_1));
@@ -163,7 +163,7 @@ MATCH static void Area_RyuDreamRunShadeDown(void) {
     SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeDownHandlers, SELF(Actor)->work[1]);
 }
 
-MATCH static void func_801F36CC(void) {
+MATCH void func_801F36CC(void) {
     Actor* task;
 
     task = SELF(Actor);
@@ -217,7 +217,7 @@ MATCH static void Area_RyuDreamRunShadeUp(void) {
 }
 
 /* func_801F387C */
-MATCH static void Area_RyuDreamShadeUpStart(void) {
+MATCH void Area_RyuDreamShadeUpStart(void) {
     Actor* work;
 
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;

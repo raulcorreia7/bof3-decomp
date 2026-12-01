@@ -462,7 +462,7 @@ MATCH void Battle_CopyCharactersToMembers(void) {
         Cpy16* dest;
         Cpy16* end;
 
-        work_offset    = index * 0x140u;
+        work_offset    = index * BATTLE_PARTY_STRIDE;
         template_index = g_Game.members[index].character_index;
         src            = (Cpy16*)(&g_Characters[template_index]);
         dest           = (Cpy16*)(g_Game.members[0].chr.name + work_offset);

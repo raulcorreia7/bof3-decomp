@@ -18,4 +18,8 @@ segments:
     subalign: 1
     subsegments:
       - [0x3508, bin, area189_13_payload]
+      - [0x3638, .data, area_desert_map_sky_handlers]
+      - [0x3640, bin, D_801F6240]
+      - [0x36F4, .data, area_desert_map_leader_handlers]
+      - [0x3708, bin, D_801F6308]
   - [0x378E]

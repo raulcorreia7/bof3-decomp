@@ -608,7 +608,7 @@ MATCH void BMagic_FireWhipDrawRays(void) {
         radius = ~SELF(PartyMember)->arg.count & 0x1F;
         shade  = 0x80 - radius * 16;
         do {
-            tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5;
+            tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
             SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
             Area_CellAddPrim(x, y, z, sizeof(DR_MODE));
             prim = GFX_CURSOR(LINE_F2);
@@ -629,3 +629,6 @@ MATCH void BMagic_FireWhipDrawRays(void) {
         PopMatrix();
     }
 }
+
+Callback g_BMagicEffectModeHandlers[5] = {BMagic_DispatchEffectStepAt3, BMagic_FireWhipBeamTask, BMagic_FireWhipRunScript, BMagic_FireWhipTrailStart, BMagic_FireWhipTrailSpawn};
+Callback D_801F1230[5]                 = {func_801EFE70, BMagic_ApplyDamageFlags, BMagic_FireWhipBeamFade, BMagic_FireWhipInitActor, BMagic_FireWhipAnimStep};

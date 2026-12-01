@@ -42,7 +42,7 @@ MATCH static void func_801EED04(void) {
             }
         }
     } else {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (!(Battle_SlotIsBlocked(i) & BYTE_MASK)) {
                 slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SHIELD) & BYTE_MASK;
                 owner                              = SELF(PartyMember);
@@ -179,3 +179,5 @@ MATCH static void BMagic_ShieldBattlerRestore(void) {
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+
+Callback g_BMagicShieldBattlerStepHandlers[5] = {BMagic_ShieldBattlerStart, BMagic_ShieldBattlerGlow, Effect_StepOnZeroTick, BMagic_ShieldBattlerRestore, Effect_TickOnZeroTick};

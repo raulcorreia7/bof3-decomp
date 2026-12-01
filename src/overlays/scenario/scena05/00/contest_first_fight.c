@@ -5,7 +5,7 @@
 void func_801FC808(void);
 
 /* func_801F98A4 */
-MATCH static void Scene_ContestFirstFightRun(void) {
+MATCH void Scene_ContestFirstFightRun(void) {
     u8* mode;
     s32 lineup;
     s16 message;

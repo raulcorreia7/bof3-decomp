@@ -40,7 +40,7 @@ g_UITitleChoicePhase = { addr = 0x80143C32, source = "Phase of the title choices
 g_UITitleInputGate = { addr = 0x80143C33, source = "Gate of the title start button: 1 from the title screen start until the button is accepted or the game starts, then 0." }
 g_UIWindowEffectBusy = { addr = 0x80143C40, source = "Tells whether a window effect is running." }
 g_UIModeLocal = { addr = 0x80143C90, source = "Set by UI_ModeSet, which arms UI_ModeDispatchLocal." }
-g_SysCurrentThread = { addr = 0x80143D40, type = "Thread", source = "The thread record the scheduler runs now." }
+g_SysCurrentThread = { addr = 0x80143D40, type = "Thread*", source = "The thread record the scheduler runs now." }
 g_GfxBufferIndex = { addr = 0x80143D44, source = "Index of the frame buffer being drawn." }
 g_GfxBuffers = { addr = 0x80143D48, source = "SYS_InitRuntime initializes the display frames and SYS_Main selects one by g_GfxBufferIndex" }
 g_GfxCurrentBuffer = { addr = 0x80143E68, source = "SYS_Main selects a display frame and passes its display and draw environments to PsyQ" }
@@ -395,7 +395,6 @@ g_LogoExePath = { addr = 0x80149800, size = 0x14, source = "SYS_StartLogo passes
 D_80149814 = { addr = 0x80149814, size = 0x184, source = "The 51 name cells of the executable's export strings, starting at 0x80149814; g_ExceptionNames holds their pointers." }
 g_ExceptionHexFormat = { addr = 0x80149990, alias = true, source = "The %08X format SYS_ShowException passes to TEXT_Format for the saved registers and the faulting PC." }
 jtbl_80149998 = { addr = 0x80149998, type = "Callback", source = "The switch table of Area_BuildClut: the jump targets of its jr dispatch." }
-D_80149998 = { addr = 0x80149998, size = 0x178, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
 g_UIModeLocals = { addr = 0x801499AC, size = 0x54, alias = true, source = "Local UI mode handlers." }
 jtbl_80149A00 = { addr = 0x80149A00, type = "Callback", source = "The switch table of UI_MessageDrawScript: the jump targets of its jr dispatch." }
 g_UIMessageStateStepHandlers = { addr = 0x80149A5C, size = 0x20, alias = true, source = "Message state handlers." }

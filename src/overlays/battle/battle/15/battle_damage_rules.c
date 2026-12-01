@@ -286,11 +286,11 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         func_801DDFEC(battler_index);
         g_BattleEffects[battler_index].arg.sway = 0;
         if (battler_index < 3) {
-            g_Game.members[battler_index].u.turn.command.type = 0;
+            g_Game.members[battler_index].u.turn.command.type = BATTLE_COMMAND_EXAMINE;
             g_Game.members[battler_index].u.turn.damage_flags.volatile_value &= ~2;
             g_Game.members[battler_index].u.turn.action_flags.volatile_value &= ~4;
         } else {
-            ENEMY_COMBATANT(battler_index).turn.command.type = 0;
+            ENEMY_COMBATANT(battler_index).turn.command.type = BATTLE_COMMAND_EXAMINE;
             ENEMY_COMBATANT(battler_index).turn.damage_flags.value &= ~2;
         }
     }

@@ -90,7 +90,7 @@ MATCH void Battle_StartEscapeScroll(void) {
     value = ((u8*)g_BattleScrollDeltas)[speed_offset + 1];
     LOHU(g_AreaTargetCellY) += (s8)value;
     if (g_Battle.ui_step == 2) {
-        g_AreaCameraHeightDelta = (((((s32 (*)(s32, s32))Area_HeightSample)(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed) - g_AreaCameraHeight) << 16) >> 21);
+        g_AreaCameraHeightDelta = (TO_COORD((((s32 (*)(s32, s32))Area_HeightSample)(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed) - g_AreaCameraHeight)) >> 21);
     } else {
         g_AreaCameraHeightDelta = 0;
     }
@@ -110,7 +110,7 @@ MATCH void Battle_StartEscapeScroll(void) {
         do {
             index = count & BYTE_MASK;
             if (!(Battle_SlotIsBlocked(index) & BYTE_MASK)) {
-                g_Game.members[index].u.turn.command.type = 0;
+                g_Game.members[index].u.turn.command.type = BATTLE_COMMAND_EXAMINE;
                 g_Game.members[index].header.mode         = 2;
                 state                                     = g_Game.members[index].facing;
                 g_Game.members[index].header.step         = 0;

@@ -92,7 +92,7 @@ MATCH static void func_801F2E64(s32 phase, s32 semi_trans) {
 
     setUVWH(prim, SELF(Actor)->counter & 0x7, 0, 0x80, 0x10);
     setRGB0(prim, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.r);
-    SetSemiTrans(prim, semi_trans & 0xFF);
+    SetSemiTrans(prim, semi_trans & BYTE_MASK);
     SetShadeTex(prim, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));
 

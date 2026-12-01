@@ -291,3 +291,6 @@ MATCH static void BMagic_HypnotizeDrawQuads(void) {
     setRGB3(prim, g_ScratchPad.cells.words[1], 1, 1);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(POLY_G4));
 }
+
+Callback g_BMagicHypnotizeChildHandlers[6] = {BMagic_HypnotizeChildInit, BMagic_HypnotizeChildFly,  BMagic_HypnotizeChildChime,
+                                              Effect_AdvanceOnTick,      BMagic_HypnotizeChildHold, BMagic_HypnotizeChildEnd};

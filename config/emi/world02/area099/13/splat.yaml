@@ -19,4 +19,7 @@ segments:
     align: 4
     subsegments:
       - [0x54C, bin, area099_13_payload]
+      - [0x1D88, .data, area_rise_handlers]
+      - [0x1D90, bin, D_801F4990]
+      - [0x1DA0, .data, area_hop_handlers]
   - [0x1DA8]

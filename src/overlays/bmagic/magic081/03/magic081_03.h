@@ -22,4 +22,9 @@ static inline PartyMember* Effect_GetTarget(BattleEffect* effect) {
     return *(PartyMember**)&effect->target.party;
 }
 
+void BMagic_RottenBreathMoteEnd(void);
+void BMagic_RottenBreathMoteFly(void);
+void BMagic_RottenBreathMoteStart(void);
+void BMagic_RottenBreathMoteSwirl(void);
+
 #endif

@@ -4,7 +4,7 @@
  * coordinate.
  */
 /* func_801F36EC (area152), func_801F3798 (area151), func_801F382C (area115), func_801F3840 (area121), func_801F385C (area087), func_801F438C (area088), func_801F38EC (area104) */
-MATCH static void Area_CountHUDBannerHold(void) {
+MATCH void Area_CountHUDBannerHold(void) {
     Actor* work;
 
     work = SELF(Actor);

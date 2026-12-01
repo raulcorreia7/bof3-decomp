@@ -112,7 +112,7 @@ MATCH void func_801EF080(void) {
             }
         }
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
         if (D_801F0FD4[i] == 0 && !(Battle_SlotIsBlocked((u8)i) & BYTE_MASK) && func_801EFDD4(&g_Game.members[i]) && g_Battle.active_battler != i) {
             D_801F0FD4[i] = -1;
             for (j = 0; j < 2; j++) {
@@ -301,3 +301,5 @@ MATCH static s32 func_801EFDD4(void* battler) {
 /* func_801EFE9C */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
+
+Callback g_BMagicEffectModeHandlers[2] = {func_801EEF74, func_801EF3B0};

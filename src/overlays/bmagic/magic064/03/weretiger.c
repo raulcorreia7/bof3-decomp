@@ -702,7 +702,7 @@ MATCH static void BMagic_WeretigerRebuildMap(void) {
     g_AreaCameraHeightDelta   = 0;
     g_AreaHeightOffsetEnabled = 0;
     g_AreaCameraRefreshCount  = 3;
-    for (row = 0; row < 56; row++) {
+    for (row = 0; row < AREA_CELL_GRID_ROWS; row++) {
         for (col = 0; col < 28; col++) {
             cell            = &g_AreaCells[row][col];
             cell->prim_slot = 0;

@@ -2,7 +2,7 @@
 #include "scena06_00.h"
 
 /* func_801FA8EC */
-MATCH static void Scene_MaekyssGorgePart1Run(void) {
+MATCH void Scene_MaekyssGorgePart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -74,7 +74,7 @@ MATCH static void Scene_MaekyssGorgePart1Run(void) {
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801FAB08 */
-MATCH static void Scene_MaekyssGorgePart2Run(void) {
+MATCH void Scene_MaekyssGorgePart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             func_801FCB80(0x91);
@@ -180,7 +180,7 @@ MATCH static void Scene_MaekyssGorgePart2Run(void) {
         case 17:
             g_ScenarioState.step = 18;
             SYS_SetFlag(g_SceneFlags, 1);
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 0:
                     g_ScriptVars[2] = 0;
                     Game_RequestAreaChange(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
@@ -217,7 +217,7 @@ MATCH static void Scene_MaekyssGorgePart2Run(void) {
 }
 
 /* func_801FB014 */
-MATCH static void Scene_MaekyssGorgePart3Run(void) {
+MATCH void Scene_MaekyssGorgePart3Run(void) {
     SpawnedActor* actor;
     s32           index;
 

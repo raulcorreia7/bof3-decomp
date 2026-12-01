@@ -143,8 +143,8 @@ MATCH static void Area_FactoryEntrancePanelRun(void) {
 /* func_801F33F8 */
 MATCH static void Area_FactoryEntrancePanelStart(void) {
     SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->pos.x.fixed = D_801F4658[SELF(Actor)->param.value * 2] << 16;
-    SELF(Actor)->pos.y.fixed = D_801F4659[SELF(Actor)->param.value * 2] << 16;
+    SELF(Actor)->pos.x.fixed = TO_COORD(D_801F4658[SELF(Actor)->param.value * 2]);
+    SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4659[SELF(Actor)->param.value * 2]);
     if (SYS_TestFlag(D_80144ED0, D_801F463C[SELF(Actor)->param.value])) {
         SELF(Actor)->header.step++;
         Area_FactoryEntrancePanelShown();
@@ -351,7 +351,7 @@ MATCH void func_801F41D8(void) {
     i     = 0;
     if (g_PartySize != 0) {
         do {
-            index       = i & 0xFF;
+            index       = i & BYTE_MASK;
             record      = &g_Game.members[index];
             g_GameState = record;
             SELF_SET(record);
@@ -401,7 +401,7 @@ MATCH void func_801F41D8(void) {
             g_GameFlags |= 0x2000;
         next_record:
             i++;
-        } while ((u32)(i & 0xFF) < g_PartySize);
+        } while ((u32)(i & BYTE_MASK) < g_PartySize);
     }
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         g_GameFlags &= 0xDFFF;

@@ -19,10 +19,10 @@
     angle = 0;                                                                                                                                \
     do {                                                                                                                                      \
         packet = GFX_BeginPolyG3(1);                                                                                                          \
-        setXY2(packet, screen.vx, screen.vy, screen.vx + ((scale * rcos((u16)angle)) >> 12), screen.vy + ((scale * rsin((u16)angle)) >> 12)); \
+        setXY2(packet, screen.vx, screen.vy, screen.vx + FIXED_MUL(scale, rcos((u16)angle)), screen.vy + FIXED_MUL(scale, rsin((u16)angle))); \
         angle += 256;                                                                                                                         \
-        packet->x2 = screen.vx + ((scale * rcos((u16)angle)) >> 12);                                                                          \
-        packet->y2 = screen.vy + ((scale * rsin((u16)angle)) >> 12);                                                                          \
+        packet->x2 = screen.vx + FIXED_MUL(scale, rcos((u16)angle));                                                                          \
+        packet->y2 = screen.vy + FIXED_MUL(scale, rsin((u16)angle));                                                                          \
         shade      = (SHADE);                                                                                                                 \
         packet->r2 = packet->g2 = packet->b2 = 0;                                                                                             \
         packet->r1 = packet->g1 = packet->b1 = 0;                                                                                             \

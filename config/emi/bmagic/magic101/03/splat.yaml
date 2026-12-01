@@ -20,5 +20,5 @@ segments:
       - [0x10BC, bin, g_BMagicEffectModeHandlers]
       - [0x10C0, bin, D_801EFCC0]
       - [0x10E0, bin, D_801EFCE0]
-      - [0x10E8, bin, D_801EFCE8]
+      - [0x10E8, .data, typhoon_handlers]
   - [0x10FC]

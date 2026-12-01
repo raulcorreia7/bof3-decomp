@@ -127,7 +127,7 @@ MATCH static void BMagic_TyphoonSpiralRun(void) {
 }
 
 /* func_801EF3DC */
-MATCH static void BMagic_TyphoonSpiralStart(void) {
+MATCH void BMagic_TyphoonSpiralStart(void) {
     PartyMember* member;
     u8           counter;
     s32          value;
@@ -152,7 +152,7 @@ MATCH static void BMagic_TyphoonSpiralStart(void) {
 }
 
 /* func_801EF4DC */
-MATCH static void BMagic_TyphoonSpiralGrow(void) {
+MATCH void BMagic_TyphoonSpiralGrow(void) {
     PartyMember* effect;
     s32          wave;
     u8           timer;
@@ -169,7 +169,7 @@ MATCH static void BMagic_TyphoonSpiralGrow(void) {
 }
 
 /* func_801EF580 */
-MATCH static void BMagic_TyphoonSpiralHold(void) {
+MATCH void BMagic_TyphoonSpiralHold(void) {
     PartyMember* effect;
     PartyMember* effectForFacing;
     PartyMember* effectForSetup;
@@ -198,7 +198,7 @@ MATCH static void BMagic_TyphoonSpiralHold(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF690(void) {
+MATCH void func_801EF690(void) {
     u8           counter;
     PartyMember* member;
 
@@ -212,7 +212,7 @@ MATCH static void func_801EF690(void) {
     }
 }
 
-MATCH static void func_801EF700(void) {
+MATCH void func_801EF700(void) {
     u8           counter;
     s32          value;
     PartyMember* member;

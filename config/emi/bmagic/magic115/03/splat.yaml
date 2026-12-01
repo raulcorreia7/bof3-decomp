@@ -1,22 +1,20 @@
 sha1: 7351f7b91b5cbefd19651214f7969cdbbd71678b
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x14, c, remedy]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0xCBC
-    vram: 0x801EF8BC
+    start: 0x14
+    vram: 0x801EEC14
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x14, c, remedy]
       - [0xCBC, bin, g_BMagicEffectModeHandlers]
-      - [0xCC0, bin, g_BMagicRemedyOrbitHandlers]
-      - [0xCD0, bin, g_BMagicRemedyMoteHandlers]
+      - [0xCC0, .data, remedy]
   - [0xCE4]

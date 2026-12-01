@@ -21,4 +21,8 @@ segments:
     subalign: 1
     subsegments:
       - [0x1BD4, bin, area141_13_payload]
+      - [0x1BE8, .data, area_ryu_dream_tiles_handlers]
+      - [0x1BF4, bin, D_801F47F4]
+      - [0x21C4, .data, area_ryu_dream_shade_down_handlers]
+      - [0x21D4, bin, D_801F4DD4]
   - [0x2261]

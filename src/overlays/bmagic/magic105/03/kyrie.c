@@ -325,3 +325,5 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
         cell += 5;
     }
 }
+
+Callback g_BMagicKyrieMoteHandlers[2] = {BMagic_KyrieMoteStart, BMagic_KyrieMoteDrift};

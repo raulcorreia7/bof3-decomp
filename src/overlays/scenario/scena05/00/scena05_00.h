@@ -41,4 +41,31 @@ extern s8 (*D_801FD674[])(void);
 
 void func_801FC808(void);
 
+void Scene_ContestFirstFightRun(void);
+void Scene_ContestOuterPart1Run(void);
+void Scene_ContestOuterPart2Run(void);
+void Scene_ContestOuterPart3Run(void);
+void Scene_ContestOuterPart4Run(void);
+void Scene_ContestOuterPart5Run(void);
+void Scene_ContestOuterPart6Run(void);
+void Scene_ContestOuterPart7Run(void);
+void Scene_ContestOuterPart8Run(void);
+void Scene_EmitaiFightRun(void);
+void Scene_GarrFightPart1Run(void);
+void Scene_GarrFightPart2Run(void);
+void Scene_ModeEnterArea(void);
+void Scene_ModeIdle(void);
+void Scene_ModeIdle_801F8554(void);
+void Scene_ModeIdle_801F855C(void);
+void Scene_ModeIdle_801F937C(void);
+void Scene_ModeIdle_801F989C(void);
+void Scene_ModeRun(void);
+void Scene_SelectFrameHandler1(void);
+void func_801F8430(void);
+void func_801F9384(void);
+void func_801F96E0(void);
+void func_801FC380(void);
+void func_801FC6A8(void);
+void func_801FC778(void);
+
 #endif

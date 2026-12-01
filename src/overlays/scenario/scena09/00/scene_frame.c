@@ -125,13 +125,13 @@ MATCH static void Scene_RunFrame(void) {
 }
 
 /* func_801F790C */
-MATCH static void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
 /* starts the scene events of the area and cell the party enters */
 /* func_801F7920 */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER) {
         if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x2F)) {
             Game_SetScriptActive();
@@ -142,7 +142,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_AreaDrawFlags          = 0;
             g_ScenarioState.step     = 0xA;
             g_ScriptVars[0]          = 0;
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     Game_ScenarioDispatch(2);
                     Scene_RunScenario(0xA);
@@ -234,7 +234,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScenarioState.step     = 0;
             g_ScriptVars[0]          = 0;
             g_AreaCameraOffsetZ += 0xA80;
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     Game_ScenarioDispatch(1);
                     Scene_RunScenario(2);
@@ -273,7 +273,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScenarioState.state_04 = 1;
             g_ScenarioState.step     = 0;
             g_ScriptVars[0]          = 0;
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     Game_ScenarioDispatch(0);
                     Scene_RunScenario(0);
@@ -290,7 +290,7 @@ MATCH static void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_PLANT) {
         if (SYS_TestFlag(g_SceneFlags, 2) && !SYS_TestFlag(g_SceneFlags, 3)) {
             Area_ScrollStartRoute(2);
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     Game_ScenarioDispatch(1);
                     Scene_RunScenario(2);
@@ -400,7 +400,7 @@ MATCH static void Scene_ModeEnterArea(void) {
 }
 
 /* func_801F83D8 */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 

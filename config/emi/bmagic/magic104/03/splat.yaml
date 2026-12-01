@@ -1,23 +1,21 @@
 sha1: 02446afeff4bd3e8d289b8877c51e383e57e3b35
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x14, c, sirocco]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x1CA8
-    vram: 0x801F08A8
+    start: 0x14
+    vram: 0x801EEC14
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x14, c, sirocco]
       - [0x1CA8, bin, sirocco_data]
       - [0x1CE8, bin, g_BMagicEffectModeHandlers]
-      - [0x1CF0, bin, g_BMagicSiroccoWhirlHandlers]
-      - [0x1D00, bin, g_BMagicSiroccoBurstHandlers]
+      - [0x1CF0, .data, sirocco]
   - [0x1D08]

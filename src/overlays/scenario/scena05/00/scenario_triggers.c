@@ -4,7 +4,7 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-MATCH static void func_801FC380(void) {
+MATCH void func_801FC380(void) {
     switch (g_ScenarioState.step) {
         case 0:
             func_801FC8A0(0x91);
@@ -85,7 +85,7 @@ MATCH static void func_801FC380(void) {
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-MATCH static void func_801FC6A8(void) {
+MATCH void func_801FC6A8(void) {
     u8* state;
     u8  next;
 
@@ -114,7 +114,7 @@ MATCH static void func_801FC6A8(void) {
     }
 }
 
-MATCH static void func_801FC778(void) {
+MATCH void func_801FC778(void) {
     u8* state;
 
     state = &g_ScenarioState.step;

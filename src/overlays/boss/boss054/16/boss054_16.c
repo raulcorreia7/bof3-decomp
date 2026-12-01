@@ -190,3 +190,5 @@ MATCH static void func_800C2030(void) {
     g_BattleEffectBattler->timer--;
     Effect_Reset();
 }
+
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1920, Boss_DoNothing_800C1928};

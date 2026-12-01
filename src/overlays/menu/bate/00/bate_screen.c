@@ -33,7 +33,7 @@ MATCH void Menu_RunBateStep2Sub0(void) {
 }
 
 /* func_801D0EB0 */
-MATCH static void Menu_StartFadeIn(void) {
+MATCH void Menu_StartFadeIn(void) {
     u8* count;
 
     UI_ModeSet(UI_MODE_FAST_FADE_IN);
@@ -41,7 +41,7 @@ MATCH static void Menu_StartFadeIn(void) {
     *count += 1;
 }
 
-MATCH static void func_801D0EE4(void) {
+MATCH void func_801D0EE4(void) {
     u8* base = &g_WindowClut;
     Menu_DrawClutStrip(*base);
     if (WINDOW_EFFECT_BUSY()) {
@@ -54,7 +54,7 @@ MATCH static void func_801D0EE4(void) {
     strncpy((char*)(base + 0x491), (char*)D_801D86F8, 5);
 }
 
-MATCH static void func_801D0F70(void) {
+MATCH void func_801D0F70(void) {
     u8* timer;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -75,7 +75,7 @@ MATCH void Menu_RunBateStep2Sub1(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
 
-MATCH static void func_801D1044(void) {
+MATCH void func_801D1044(void) {
     s32 pressed;
     u8* item;
     u8* step;
@@ -85,7 +85,7 @@ MATCH static void func_801D1044(void) {
     g_UIPanelTasks[4].pos.vx               = D_80148358 + 6;
     g_UIPanelTasks[4].pos.vy               = (u16)(D_8014835A + (g_UIPanelTasks[1].v.selection.cursor * 13 + 0x57));
     pressed                                = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL) & (PADLup | PADLdown);
-    g_UIPanelTasks[1].v.selection.selected = 0xFF;
+    g_UIPanelTasks[1].v.selection.selected = GAME_NONE;
     g_UIPanelTasks[1].flags                = 1;
     if (pressed != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x01));

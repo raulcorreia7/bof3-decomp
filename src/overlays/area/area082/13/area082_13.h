@@ -13,7 +13,7 @@
 #define SCRATCH_COLUMN_COUNT  0x80
 
 /* D_801F5734 */
-extern u8 g_AreaAngelTowerRingModeHandlers[];
+extern Callback g_AreaAngelTowerRingModeHandlers[];
 
 /* One ring point: the x and y byte offsets from the effect origin. */
 extern Vec2S8   D_801F5764[];
@@ -34,5 +34,25 @@ extern Callback g_AreaAngelTowerSkyHandlers[];
 
 /* func_801F393C */
 void Area_AddSpark(void);
+
+void Area_AngelTowerRingAim(void);
+void Area_AngelTowerRingFall(void);
+s32  Area_AngelTowerRingGrow(void);
+void Area_AngelTowerRingRise(void);
+void Area_AngelTowerRingShrink(void);
+void Area_AngelTowerRingStart(void);
+void Area_AngelTowerRingWait(void);
+void Area_AngelTowerSparkEmit(void);
+void Area_AngelTowerSparkRise(void);
+void Area_AngelTowerSparkSettle(void);
+void Area_AngelTowerSparkShrink(void);
+void Area_AngelTowerSparkStart(void);
+void Area_AngelTowerSpinStart(void);
+void Area_AngelTowerSpinTrailsIn(void);
+void Area_AngelTowerSpinTrailsOut(void);
+void Area_AngelTowerSpinTurn(void);
+void func_801F3C7C(void);
+void func_801F3D04(void);
+void func_801F3D8C(void);
 
 #endif

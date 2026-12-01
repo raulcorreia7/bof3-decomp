@@ -73,7 +73,7 @@ MATCH void Menu_ChoosePartyCommand(void) {
         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 0;
     }
     pad                                    = &g_PadStates[0].pressed;
-    g_UIPanelTasks[18].v.commands.selected = 0xFF;
+    g_UIPanelTasks[18].v.commands.selected = GAME_NONE;
     if (INPUT_REPEATED(*pad, (PADLright | PADLleft)) & (PADLright | PADLleft)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         g_MenuPartyCommand ^= 1;
@@ -383,7 +383,7 @@ MATCH void Menu_UpdatePartyChange(void) {
         s32 offset;
         u8* name;
 
-        offset = g_CharSlot[D_801ED69C] * 0xA4;
+        offset = g_CharSlot[D_801ED69C] * PARTY_RECORD_STRIDE;
         name   = clut + 0x15;
         UI_MessageSetVariable(0, 5, name + offset);
         D_801484CC = 0x61;

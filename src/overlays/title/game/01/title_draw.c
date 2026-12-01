@@ -238,7 +238,7 @@ MATCH void Title_UpdateBannerFade(void) { /* func_801D18F8 */
     one                   = 1;
     alpha                 = &state->alpha;
     sc                    = g_UITitleBannerScroll + 2;
-    x                     = 320 - sc;
+    x                     = SCREEN_WIDTH - sc;
     g_UITitleBannerScroll = sc;
     marker                = 320;
 

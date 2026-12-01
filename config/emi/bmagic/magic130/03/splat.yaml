@@ -1,23 +1,21 @@
 sha1: 297f2930310603a0b6f719266c406347643e0564
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x10, c, venom]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0xE44
-    vram: 0x801EFA44
+    start: 0x10
+    vram: 0x801EEC10
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x10, c, venom]
       - [0xE44, bin, g_BMagicEffectModeHandlers]
-      - [0xE4C, bin, g_BMagicVenomSpriteHandlers]
-      - [0xE5C, bin, g_BMagicVenomRingHandlers]
+      - [0xE4C, .data, venom]
       - [0xE6C, bin, D_801EFA6C]
   - [0xE78]

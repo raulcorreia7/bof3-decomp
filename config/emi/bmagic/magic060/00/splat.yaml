@@ -1,25 +1,24 @@
 sha1: c4b7436afa7ce2d88b43cd98e626c8b1b72094a4
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
       - [0x4, bin, g_BMagicIdentifyStepHandlers]
+  - name: main
+    type: code
+    start: 0x1C
+    vram: 0x801EEC1C
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x1C, .rodata, BMagic_IdentifyDrawResistances]
       - [0x34, c, identify]
       - [0x10E8, c, BMagic_IdentifyDrawResistances]
       - [0x1344, c, bmagic_dispatch_effect_mode]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x1F64
-    vram: 0x801F0B64
-    align: 4
-    subsegments:
       - [0x1F64, bin, D_801F0B64]
       - [0x1F6C, bin, D_801F0B6C]
       - [0x1F70, bin, D_801F0B70]
@@ -28,8 +27,6 @@ segments:
       - [0x1F88, bin, D_801F0B88]
       - [0x1F8C, bin, D_801F0B8C]
       - [0x1F98, bin, g_BMagicIdentifyResistanceCells]
-      - [0x1FB0, bin, D_801F0BB2]
-      - [0x1FBC, bin, g_BMagicIdentifyDimStepHandlers]
-      - [0x1FCC, bin, g_BMagicIdentifySquareStepHandlers]
+      - [0x1FB0, .data, bmagic_dispatch_effect_mode]
       - [0x1FDC, bin, D_801F0BDC]
   - [0x1FE8]

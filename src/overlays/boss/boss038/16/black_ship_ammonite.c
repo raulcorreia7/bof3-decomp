@@ -36,15 +36,15 @@ MATCH static void Boss_AmmoniteRunEnemyScriptMode(u8 index) {
 }
 
 /* func_800C1924 */
-MATCH static void Boss_DoNothing(void) {
+MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C192C */
-MATCH static void Boss_DoNothing_800C192C(void) {
+MATCH void Boss_DoNothing_800C192C(void) {
 }
 
 /* func_800C1934 */
-MATCH static void Boss_DoNothing_800C1934(void) {
+MATCH void Boss_DoNothing_800C1934(void) {
 }
 
 /* Boss_AmmoniteRunStep */
@@ -61,15 +61,15 @@ MATCH static void Boss_EnemyScriptMode(s32 mode) {
 }
 
 /* func_800C1A1C */
-MATCH static void Boss_DoNothing_800C1A1C(void) {
+MATCH void Boss_DoNothing_800C1A1C(void) {
 }
 
 /* func_800C1A24 */
-MATCH static void Boss_DoNothing_800C1A24(void) {
+MATCH void Boss_DoNothing_800C1A24(void) {
 }
 
 /* func_800C1A2C */
-MATCH static void Boss_DoNothing_800C1A2C(void) {
+MATCH void Boss_DoNothing_800C1A2C(void) {
 }
 
 /* func_800C1A34 */

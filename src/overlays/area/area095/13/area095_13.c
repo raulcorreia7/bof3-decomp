@@ -27,7 +27,7 @@ MATCH void Area_FloorTilesStart(void) {
 }
 
 /* func_801F2D3C */
-MATCH static void Area_FloorTilesWait(void) {
+MATCH void Area_FloorTilesWait(void) {
     if ((SYS_TestFlag(g_SceneEventFlags, 34) != 0) || ((SYS_TestFlag(g_SceneEventFlags, 33) != 0) && (g_ScenarioState.scenario_id < 8))) {
         g_AreaSceneMode          = 1;
         SELF(Actor)->pos.z.fixed = -0x100;
@@ -45,7 +45,7 @@ MATCH static void Area_FloorTilesWait(void) {
 /* Area_SweepDepthStep */
 /* Area_SweepDepthStep */
 /* func_801F2EC0 */
-MATCH static void Area_SweepDepthStep(void) {
+MATCH void Area_SweepDepthStep(void) {
     AREA_DEPTH_SWEEP_STEP(Area_FloorTilesDraw);
 }
 

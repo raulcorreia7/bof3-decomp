@@ -142,9 +142,9 @@ MATCH void Scene_BandProjectOrigin(void) {
     s16     vec[3];
     TILE_1* prim;
 
-    vec[0] = (SELF(SceneBandEffect)->proj.x >> 9) - 0x4000;
+    vec[0] = (SELF(SceneBandEffect)->proj.x >> 9) - AREA_CELL_ORIGIN;
     prim   = GFX_CURSOR(TILE_1);
-    vec[1] = (SELF(SceneBandEffect)->proj.y >> 9) - 0x4000;
+    vec[1] = (SELF(SceneBandEffect)->proj.y >> 9) - AREA_CELL_ORIGIN;
     vec[2] = -(SELF(SceneBandEffect)->proj_z / 2);
     SetTile1(prim);
     RotTransPers((SVECTOR*)vec, (long*)&prim->x0, (long*)vec, (long*)&vec[2]);

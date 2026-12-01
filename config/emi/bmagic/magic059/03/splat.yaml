@@ -1,23 +1,22 @@
 sha1: 5394ff5b2315a6f12f7ede00c229fb278b6def24
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x4, c, tornado]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x1A5C
-    vram: 0x801F065C
+    start: 0x4
+    vram: 0x801EEC04
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x4, c, tornado]
       - [0x1A5C, bin, tornado_data]
       - [0x1A6C, bin, g_BMagicEffectModeHandlers]
-      - [0x1A84, bin, g_BMagicTornadoMoteTaskHandlers]
+      - [0x1A84, .data, tornado]
       - [0x1A94, bin, D_801F0694]
   - [0x25D4]

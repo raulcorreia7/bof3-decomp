@@ -17,7 +17,7 @@ MATCH void func_801F2C48(void) {
     func_801F3070();
 }
 
-MATCH static void func_801F2CAC(void) {
+MATCH void func_801F2CAC(void) {
     if (SYS_TestFlag(g_SceneEventFlags, COORD_FRAC(SELF(Actor)->pos.x)) != 0) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
@@ -27,7 +27,7 @@ MATCH static void func_801F2CAC(void) {
     func_801F3070();
 }
 
-MATCH static void func_801F2D28(void) {
+MATCH void func_801F2D28(void) {
     COORD_INT(SELF(Actor)->pos.z) += D_801F3670[COORD_INT(SELF(Actor)->pos.y)];
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 16) {
@@ -79,7 +79,7 @@ MATCH void func_801F3070(void) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         COORD_INT(x) = (((D_801F36C0[part].cell.packed >> 24) - 0x80) << 7) + 0x40;
-        COORD_INT(y) = ((((D_801F36C0[part].cell.packed >> 16) & 0xFF) - 0x80) << 7) + 0x40;
+        COORD_INT(y) = ((((D_801F36C0[part].cell.packed >> 16) & BYTE_MASK) - 0x80) << 7) + 0x40;
         for (corner = 0; corner < 4; corner++) {
             g_ScratchPadVectors[corner].vx = COORD_INT(x) - (D_801F3684[D_801F36C0[part].cell.bytes[1]][corner][0] * 128);
             g_ScratchPadVectors[corner].vy = COORD_INT(y) - (D_801F3684[D_801F36C0[part].cell.bytes[1]][corner][1] * 128);
@@ -90,7 +90,7 @@ MATCH void func_801F3070(void) {
         Area_ApplyTileToQuad(D_801F36C0[part].tile, prim, 1);
         x.fixed = (D_801F36C0[part].cell.packed >> 8) & 0xFF0000;
         y.fixed = D_801F36C0[part].cell.packed & 0xFF0000;
-        Area_CellAddPrim(x.fixed, y.fixed, D_801F3674[D_801F36C0[part].cell.packed & 0xFF][COORD_INT(SELF(Actor)->pos.z) != -0x200], sizeof(POLY_FT4));
+        Area_CellAddPrim(x.fixed, y.fixed, D_801F3674[D_801F36C0[part].cell.packed & BYTE_MASK][COORD_INT(SELF(Actor)->pos.z) != -0x200], sizeof(POLY_FT4));
     }
 }
 

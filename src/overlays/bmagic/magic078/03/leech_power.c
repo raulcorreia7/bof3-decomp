@@ -111,7 +111,7 @@ MATCH static void BMagic_LeechPowerShellAim(void) {
         dir += 0x3F;
     }
     dir >>= 6;
-    target = angle & 0xFFF;
+    target = angle & ANGLE_MASK;
     if (target < 0) {
         target += 0x3F;
     }
@@ -297,7 +297,7 @@ MATCH static void func_801EFEB8(void) {
     if (member->slot == 13) {
         rot.vz = member->work[0];
     }
-    setVector(&pos, (member->pos.x.fixed >> 9) - 0x4000, (member->pos.y.fixed >> 9) - 0x4000, -COORD_INT(member->pos.z) / 2);
+    setVector(&pos, (member->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (member->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(member->pos.z) / 2);
     RotTransMatrix(&pos, matrix, &flags);
     Camera_SetModelMatrix(&rot, &matrix);
 }

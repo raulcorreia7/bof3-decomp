@@ -39,7 +39,6 @@ segments:
     subsegments:
       - [0x69A8, bin, g_SceneEntityDispatch]
       - [0x69B4, bin, g_SceneActorModeHandlers]
-      - [0x69DC, bin, g_SceneFrameHandlers]
-      - [0x69E8, bin, g_SceneStateHandlers]
+      - [0x69DC, .data, scene_frame_handlers]
       - [0x6A44, bin, g_SceneActorDispatch]
   - [0x6B04]

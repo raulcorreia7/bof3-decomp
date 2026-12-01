@@ -130,3 +130,6 @@ MATCH static void Boss_EndBattle(void) {
     SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[1].unk_58;
     SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[1].unk_5A;
 }
+
+Callback g_BossStepHandlers[3]            = {func_800C1A04, func_800C1A4C, Boss_StepScriptAnimation};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1BFC, Boss_DoNothing_800C1C04};

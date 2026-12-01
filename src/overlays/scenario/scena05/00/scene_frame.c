@@ -103,7 +103,7 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
 
     outer_color = 0x80;
     step_limit  = angle;
-    step_low    = step_limit & 0xFFFF;
+    step_low    = step_limit & HALF_MASK;
     if (step_low > 0x400) {
         difference  = 0x500 - step_low;
         outer_color = (difference + (difference >> 31)) >> 1;
@@ -116,8 +116,8 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
         inner_color = (u32)(-step + ((u32)-step >> 31)) >> 1;
         inner_step  = 0;
     }
-    outer_angle = step_limit & 0xFFFF;
-    inner_angle = inner_step & 0xFFFF;
+    outer_angle = step_limit & HALF_MASK;
+    inner_angle = inner_step & HALF_MASK;
     radial      = 0;
     next_radial = 0x100;
     segment     = 0;
@@ -162,14 +162,14 @@ MATCH static void Scene_RunFrame(void) {
 }
 
 /* func_801F7AB4 */
-MATCH static void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F7AC8 */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 0x32)) {
             if (!SYS_TestFlag(g_SceneFlags, 0x3E)) {
@@ -183,7 +183,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScenarioState.state_04 = 6;
             g_ScenarioState.step     = 0;
             SCRIPT_VARS_CLEAR_ALL();
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 2:
                     Game_ScenarioDispatch(3);
                     Scene_RunScenario(5);
@@ -402,15 +402,15 @@ MATCH static void Scene_ModeEnterArea(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F83EC */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F8428 */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH static void func_801F8430(void) {
+MATCH void func_801F8430(void) {
     u8* step;
 
     step = &g_ScenarioState.step;
@@ -442,9 +442,9 @@ MATCH static void func_801F8430(void) {
 }
 
 /* func_801F8554 */
-MATCH static void Scene_ModeIdle_801F8554(void) {
+MATCH void Scene_ModeIdle_801F8554(void) {
 }
 
 /* func_801F855C */
-MATCH static void Scene_ModeIdle_801F855C(void) {
+MATCH void Scene_ModeIdle_801F855C(void) {
 }
