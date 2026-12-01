@@ -34,7 +34,7 @@ MATCH static void Scene_Mode4Run(void) {
             break;
         case 20:
             g_ScriptVars[0] = 0;
-            func_8019FA28(0x56, TO_COORD(12), TO_COORD(9) + COORD_HALF, 3);
+            func_8019FA28(AREA_ID_STEEL_BEACH_FREIGHTER, TO_COORD(12), TO_COORD(9) + COORD_HALF, FACING_RIGHT);
             g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 21;
             break;
@@ -53,7 +53,7 @@ MATCH static void Scene_Mode4Run(void) {
         case 23:
             if (g_ScriptVars[0] == 8) {
                 SYS_SetFlag(g_SceneFlags, 0xE);
-                func_8019FA28(0x58, TO_COORD(36), TO_COORD(32), 0x81);
+                func_8019FA28(AREA_ID_URKAN_TAPA_WORLD_MAP, TO_COORD(36), TO_COORD(32), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GamePrevSelection  = GAME_NONE;
                 g_GameRequestType    = 1;
                 g_ScenarioState.step = 24;
@@ -67,7 +67,7 @@ MATCH static void Scene_Mode4Run(void) {
         case 25:
             if (g_ScriptVars[0] == 1) {
                 g_ScriptVars[0] = 0;
-                func_8019FA28(0x56, TO_COORD(16), TO_COORD(9) + COORD_HALF, 0x81);
+                func_8019FA28(AREA_ID_STEEL_BEACH_FREIGHTER, TO_COORD(16), TO_COORD(9) + COORD_HALF, AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GamePrevSelection  = 0x5C;
                 g_GameEntryMode      = 0;
                 g_ScenarioState.step = 26;
@@ -100,7 +100,7 @@ MATCH static void Scene_Mode4Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0] = 0;
                 SYS_SetFlag(g_SceneFlags, 0xF);
-                func_8019FA28(0x56, TO_COORD(16), TO_COORD(9) + COORD_HALF, 3);
+                func_8019FA28(AREA_ID_STEEL_BEACH_FREIGHTER, TO_COORD(16), TO_COORD(9) + COORD_HALF, FACING_RIGHT);
                 g_GameRequestType    = GAME_NONE;
                 g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 30;

@@ -507,7 +507,7 @@ MATCH static void func_801F7FB8(void) {
             Game_ClearScriptActive();
             Scene_SetupParty(3);
             SYS_SetFlag(g_SceneFlags, 8);
-            Item_Add(0, 0x5A, 1, 0);
+            Item_Add(ITEM_CATEGORY_ITEM, ITEM_RAKDA_MEAT, 1, 0);
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
             break;

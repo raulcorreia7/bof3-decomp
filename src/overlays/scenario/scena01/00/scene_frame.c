@@ -521,7 +521,7 @@ MATCH static void func_801F8AE4(void) {
                 g_ScriptVars[1]      = 1;
                 g_ScriptVars[2]      = 1;
                 g_ScenarioState.step = 1;
-                func_8019FA28(0x9, 0x470000, 0x1D0000, 3);
+                func_8019FA28(AREA_ID_CEDAR_WOODS_BEFORE_NUE, 0x470000, 0x1D0000, FACING_RIGHT);
             }
             break;
         case 1:
@@ -536,7 +536,7 @@ MATCH static void func_801F8AE4(void) {
                 g_ScriptVars[1] = 0;
                 g_ScriptVars[2] = 0;
                 SCENARIO_RETURN_TO_START();
-                func_8019FA28(0xA, 0x2B0000, 0x200000, 3);
+                func_8019FA28(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, 0x2B0000, 0x200000, FACING_RIGHT);
             }
             break;
     }

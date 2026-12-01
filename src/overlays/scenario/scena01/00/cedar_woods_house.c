@@ -162,7 +162,7 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
         case 23:
             if (g_ScriptVars[0] == 0x45) {
                 g_ScenarioState.step = 0x18;
-                func_8019FA28(0x16, 0x540000, 0x70000, 0x86);
+                func_8019FA28(AREA_ID_NUE_CAVE, 0x540000, 0x70000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
             }
             break;
         case 24:
@@ -170,10 +170,10 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
                 if (SYS_TestFlag(g_SceneFlags, 0x1D) == 0) {
                     g_ScenarioState.step = 0x19;
                     SYS_SetFlag(g_SceneFlags, 0x1D);
-                    func_8019FA28(0x16, 0x3D0000, 0x470000, 0x87);
+                    func_8019FA28(AREA_ID_NUE_CAVE, 0x3D0000, 0x470000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
                 } else {
                     g_ScenarioState.step = 0x19;
-                    func_8019FA28(0x16, 0x3D0000, 0x470000, 0x8E);
+                    func_8019FA28(AREA_ID_NUE_CAVE, 0x3D0000, 0x470000, 0x8E);
                 }
             }
             break;
@@ -206,7 +206,7 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.state_04 = 0xA;
                 Game_SetScriptActive();
-                func_8019FA28(0x16, 0x540000, 0xA0000, 0x8C);
+                func_8019FA28(AREA_ID_NUE_CAVE, 0x540000, 0xA0000, 0x8C);
             }
             break;
         case 27:
@@ -277,7 +277,7 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
             break;
         case 40:
             g_ScenarioState.step = 0x29;
-            func_8019FA28(0x16, 0x2A0000, 0x490000, 0x8D);
+            func_8019FA28(AREA_ID_NUE_CAVE, 0x2A0000, 0x490000, 0x8D);
             break;
         case 41:
             Game_ClearScriptActive();
@@ -294,7 +294,7 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
                     g_ScenarioState.step     = 0;
                     g_ScenarioState.state_04 = 0xA;
                     Game_SetScriptActive();
-                    func_8019FA28(0x16, 0x540000, 0xA0000, 0x8C);
+                    func_8019FA28(AREA_ID_NUE_CAVE, 0x540000, 0xA0000, 0x8C);
                 }
             }
             break;

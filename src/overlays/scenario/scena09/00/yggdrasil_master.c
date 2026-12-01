@@ -22,7 +22,7 @@ MATCH static void Scene_YggdrasilMasterPart1Run(void) {
             g_ScriptVars[2]      = 0;
             g_ScenarioState.step = 3;
             SYS_SetFlag(g_SceneFlags, 2);
-            func_8019FA28(0x31, 0x540000, 0x640000, 0x86);
+            func_8019FA28(AREA_ID_PLANT, 0x540000, 0x640000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
             break;
         case 3:
             if (g_AreaCameraMoving) {
@@ -61,7 +61,7 @@ MATCH static void Scene_YggdrasilMasterPart1Run(void) {
         case 10:
             g_ScenarioState.step = 0xB;
             SYS_SetFlag(g_SceneFlags, 4);
-            func_8019FA28(0x31, 0x3F8000, 0x140000, 0x87);
+            func_8019FA28(AREA_ID_PLANT, 0x3F8000, 0x140000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             break;
         case 11:
             if (*g_ScriptVars != 0xB) {
@@ -318,14 +318,14 @@ MATCH static void Scene_YggdrasilMasterPart3Run(void) {
             if (g_ScriptVars[0] == 7) {
                 g_ScenarioState.step = 32;
                 g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-                func_8019FA28(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0x3F0000, 0x58000, 0x80);
+                func_8019FA28(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0x3F0000, 0x58000, AREA_ENTRY_MAP_LOADING);
             }
             break;
         case 32:
             if (g_ScriptVars[0] == 5) {
                 g_ScenarioState.step = 33;
                 g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-                func_8019FA28(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0xE0000, 0x148000, 0x81);
+                func_8019FA28(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0xE0000, 0x148000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             }
             break;
         case 33:

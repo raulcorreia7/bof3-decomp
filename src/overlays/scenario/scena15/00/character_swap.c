@@ -96,7 +96,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
 
                 loaded     = &g_EmiLoadedCharacterIndex;
                 D_801FE74C = *loaded;
-                EMI_PartyLoad(7, 4, 2, 0);
+                EMI_PartyLoad(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_GARR, EMI_FAMILY_PL);
                 if (D_801FE74C != *loaded) {
                     D_801FE74C = *loaded;
                     *loaded    = 0xFF;
@@ -118,7 +118,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
                     *loaded = D_801FE74C;
                     func_801C1DF0(0);
                     *loaded = 0xFF;
-                    EMI_PartyLoadCode(7, 4, 2);
+                    EMI_PartyLoadCode(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_GARR);
                     *loaded = D_801FE74C;
                 } else {
                     func_801C1DF0(0);
@@ -136,14 +136,14 @@ MATCH static void Scene_CharacterSwapRun(void) {
         case 12:
             if (g_ScriptVars[0] == 0x2B && EMI_IsReady()) {
                 SYS_SetFlag(g_SceneFlags, 9);
-                func_8019FA28(0xC4, 0x120000, 0x140000, 0x81);
+                func_8019FA28(AREA_ID_DESERT_MANMO, 0x120000, 0x140000, AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GamePrevSelection  = 0x95;
                 g_ScenarioState.step = 13;
             }
             break;
         case 13:
             if (g_ScriptVars[0] == 1) {
-                func_8019FA28(0x2D, 0xF8000, 0x358000, 0x87);
+                func_8019FA28(AREA_ID_WYNDIA_WORLD_MAP, 0xF8000, 0x358000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
                 g_GameRequestType    = 1;
                 g_GamePrevSelection  = 0xA2;
                 g_ScenarioState.step = 14;
@@ -151,7 +151,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
             break;
         case 14:
             if (g_ScriptVars[0] == 2) {
-                func_8019FA28(0xAE, 0x320000, 0x270000, 0x89);
+                func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x320000, 0x270000, 0x89);
                 g_GamePrevSelection  = 0xA2;
                 g_GameEntryMode      = 0;
                 g_ScenarioState.step = 15;
@@ -160,7 +160,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
         case 15:
             if (g_ScriptVars[0] == 0xD) {
                 SYS_SetFlag(g_SceneFlags, 0xA);
-                func_8019FA28(0x98, 0x180000, 0x270000, 0x80);
+                func_8019FA28(AREA_ID_DRAGNIER_WORLD_MAP, 0x180000, 0x270000, AREA_ENTRY_MAP_LOADING);
                 g_GameRequestType    = 1;
                 g_GamePrevSelection  = 0xA2;
                 g_ScenarioState.step = 16;
@@ -169,7 +169,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
         case 16:
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 0xA);
-                func_8019FA28(0xAE, 0x2F8000, 0x278000, 0x8A);
+                func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x2F8000, 0x278000, 0x8A);
                 g_GameRequestType    = GAME_NONE;
                 g_GamePrevSelection  = GAME_NONE;
                 g_GameEntryMode      = 0;

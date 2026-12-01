@@ -183,19 +183,19 @@ MATCH static void Scene_MaekyssGorgePart2Run(void) {
             switch (g_EmiLoadedCharacterIndex & 0x7F) {
                 case 0:
                     g_ScriptVars[2] = 0;
-                    func_8019FA28(0x43, TO_COORD(0x1D), TO_COORD(0x1C), 0x82);
+                    func_8019FA28(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                     break;
                 case 3:
                     g_ScriptVars[2] = 0;
                     func_801C1E3C(6);
                     func_801C1DF0(6);
-                    func_8019FA28(0x43, TO_COORD(0x1D), TO_COORD(0x1C), 0x82);
+                    func_8019FA28(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                     break;
                 case 4:
                     g_ScriptVars[2] = 0;
                     func_801C1E3C(4);
                     func_801C1DF0(6);
-                    func_8019FA28(0x43, TO_COORD(0x1D), TO_COORD(0x1C), 0x82);
+                    func_8019FA28(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                     break;
             }
             break;

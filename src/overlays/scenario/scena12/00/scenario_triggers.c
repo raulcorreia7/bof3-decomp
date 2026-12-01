@@ -439,7 +439,7 @@ MATCH static void func_801FAE04(void) {
                     SYS_ClearFlag(g_SceneFlags, 0x3A);
                     break;
             }
-            func_8019FA28(0xBC, 0xC8000, 0xA8000, 0x95);
+            func_8019FA28(AREA_ID_BLACK_SHIP, 0xC8000, 0xA8000, 0x95);
             break;
         case 21:
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -743,7 +743,7 @@ MATCH static void func_801FB864(void) {
                 g_ScenarioState.state_04 = 0;
                 SYS_SetFlag(g_SceneFlags, 0x3F);
                 func_801A78F8();
-                func_8019FA28(0x7E, 0x500000, 0x1E0000, 4);
+                func_8019FA28(AREA_ID_KOMBINAT_ARRIVAL, 0x500000, 0x1E0000, FACING_DOWN_RIGHT);
             }
             break;
     }

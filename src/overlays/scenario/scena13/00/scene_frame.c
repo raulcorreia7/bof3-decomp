@@ -416,7 +416,7 @@ MATCH static void Scene_Mode1Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0] = 0;
                 SYS_SetFlag(g_SceneFlags, 0);
-                func_8019FA28(0x7E, 0x4E0000, 0x2C8000, 1);
+                func_8019FA28(AREA_ID_KOMBINAT_ARRIVAL, 0x4E0000, 0x2C8000, FACING_UP);
                 g_GameRequestType    = GAME_NONE;
                 g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 4;
@@ -444,7 +444,7 @@ MATCH static void Scene_Mode1Run(void) {
 MATCH static void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
-            func_8019FA28(0xC2, TO_COORD(19), TO_COORD(25), 1);
+            func_8019FA28(AREA_ID_KOMBINAT_CAMP, TO_COORD(19), TO_COORD(25), FACING_UP);
             g_ScenarioState.step = 1;
             break;
         case 1:
@@ -461,7 +461,7 @@ MATCH static void Scene_Mode2Run(void) {
         case 2:
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 2);
-                func_8019FA28(0xC2, TO_COORD(60) + COORD_HALF, TO_COORD(11), 0x81);
+                func_8019FA28(AREA_ID_KOMBINAT_CAMP, TO_COORD(60) + COORD_HALF, TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GameEntryMode      = GAME_NONE;
                 g_GamePrevSelection  = GAME_NONE;
                 g_ScenarioState.step = 3;
@@ -480,7 +480,7 @@ MATCH static void Scene_Mode2Run(void) {
         case 4:
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 3);
-                func_8019FA28(0xC2, TO_COORD(19), TO_COORD(19), 3);
+                func_8019FA28(AREA_ID_KOMBINAT_CAMP, TO_COORD(19), TO_COORD(19), FACING_RIGHT);
                 g_ScenarioState.step = 5;
             }
             break;
@@ -498,7 +498,7 @@ MATCH static void Scene_Mode2Run(void) {
         case 6:
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 4);
-                func_8019FA28(0xC2, TO_COORD(60) + COORD_HALF, TO_COORD(11), 0x83);
+                func_8019FA28(AREA_ID_KOMBINAT_CAMP, TO_COORD(60) + COORD_HALF, TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 g_GamePrevSelection  = GAME_NONE;
                 g_ScenarioState.step = 7;
             }
@@ -528,7 +528,7 @@ MATCH static void Scene_Mode2Run(void) {
         case 10:
             if ((u8)SND_XAIsIdle() != 0) {
                 func_801C16B8();
-                func_8019FA28(0x97, TO_COORD(51), TO_COORD(55), 1);
+                func_8019FA28(AREA_ID_KOMBINAT_WORLD_MAP, TO_COORD(51), TO_COORD(55), FACING_UP);
                 g_GameRequestType    = GAME_NONE;
                 g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 11;
@@ -665,7 +665,7 @@ MATCH static void Scene_Mode3Run(void) {
         case 13:
             if (!(g_SpawnedActors[D_801FBFEC].header.flags & 1) && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 9);
-                func_8019FA28(0x91, TO_COORD_HALF(63), TO_COORD(94), 0x88);
+                func_8019FA28(AREA_ID_COLONY_OUTSIDE, TO_COORD_HALF(63), TO_COORD(94), 0x88);
                 g_SndBGMId               = 0x5C;
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
@@ -674,7 +674,7 @@ MATCH static void Scene_Mode3Run(void) {
         case 20:
             if (g_ScriptVars[0] == 1) {
                 Game_SetScriptActive();
-                func_8019FA28(0x58, TO_COORD(19), TO_COORD(37), 0x80);
+                func_8019FA28(AREA_ID_URKAN_TAPA_WORLD_MAP, TO_COORD(19), TO_COORD(37), AREA_ENTRY_MAP_LOADING);
                 g_GameRequestType    = 1;
                 g_ScenarioState.step = 21;
             }
@@ -702,7 +702,7 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
             } else {
-                func_8019FA28(0x70, TO_COORD_HALF(12), TO_COORD(88), 0x81);
+                func_8019FA28(AREA_ID_RELAY_POINT_A_PORTAL, TO_COORD_HALF(12), TO_COORD(88), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GameEntryMode      = 0;
                 g_ScenarioState.step = 24;
             }

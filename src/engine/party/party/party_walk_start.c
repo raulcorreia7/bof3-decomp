@@ -80,7 +80,7 @@ MATCH void Party_FloorDamageApply(u8 damage_index) {
     status        = damage->status;
     record_index2 = g_GameState->character_index;
     g_Characters[record_index2].status |= status;
-    if ((u8)Char_CountEquipped(g_GameState->character_index, EQUIP_GROUP_ACCESSORY, 8) != 0) {
+    if ((u8)Char_CountEquipped(g_GameState->character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_BALANCE_RING) != 0) {
         record_index3 = g_GameState->character_index;
         g_Characters[record_index3].status &= ~STATUS_CONFUSED;
         g_GameState->u.field.countdown = 0;
@@ -319,13 +319,13 @@ MATCH bool Party_TestFloorDamageMedium(s32 mode_byte) {
 
 /* func_801C3828 */
 MATCH void Party_RegenHPByEquipment(void) {
-    if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ACCESSORY, 0x16) & BYTE_MASK) {
+    if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_CUPIDS_LYRE) & BYTE_MASK) {
         Char_HPAdd(1, g_Game.current->chr.character_id);
     }
-    if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ACCESSORY, 0x17) & BYTE_MASK) {
+    if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_IVORY_CHARM) & BYTE_MASK) {
         Char_HPAdd(1, g_Game.current->chr.character_id);
     }
-    if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ARMOR, 0x1F) & BYTE_MASK) {
+    if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ARMOR, ARMOR_LIFE_ARMOR) & BYTE_MASK) {
         Char_HPAdd(1, g_Game.current->chr.character_id);
     }
 }

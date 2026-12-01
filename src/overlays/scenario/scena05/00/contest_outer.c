@@ -10,7 +10,7 @@ MATCH static void Scene_ContestOuterPart1Run(void) {
         case 0:
             g_ScriptVars[2]      = 2;
             g_ScenarioState.step = 1;
-            func_8019FA28(0x34, TO_COORD(0x3E), TO_COORD(0x27), 0x84);
+            func_8019FA28(AREA_ID_DUMP, TO_COORD(0x3E), TO_COORD(0x27), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             g_GamePrevSelection = GAME_NONE;
             break;
         case 1:
@@ -42,7 +42,7 @@ MATCH static void Scene_ContestOuterPart1Run(void) {
                 g_ScriptVars[2]      = 3;
                 g_ScenarioState.step = 9;
                 SYS_SetFlag(g_SceneFlags, 5);
-                func_8019FA28(0x34, TO_COORD(0x85), TO_COORD(0xF), 0x85);
+                func_8019FA28(AREA_ID_DUMP, TO_COORD(0x85), TO_COORD(0xF), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 g_GamePrevSelection = 0x3B;
             }
             break;
