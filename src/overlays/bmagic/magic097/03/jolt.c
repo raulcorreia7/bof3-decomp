@@ -72,3 +72,5 @@ MATCH void BMagic_JoltBoltRise(void) {
 }
 
 #include "overlays/bmagic/shared/Effect_ReleaseTarget.h"
+
+Callback g_BMagicEffectModeHandlers[5] = {BMagic_JoltBoltRun, Effect_CountDownAndPickRandom, BMagic_JoltBoltRise, Effect_ReleaseTarget, Effect_CountDownByTwoAndEnd};

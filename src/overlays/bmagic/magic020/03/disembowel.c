@@ -336,3 +336,7 @@ MATCH static void func_801EFD88(void) {
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(TILE));
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
+
+StepHandlers8 g_BMagicDisembowelLeadStepHandlers = {
+    {BMagic_DisembowelLeadStart, BMagic_DisembowelLeadApproach, func_801EF5A4, BMagic_DisembowelLeadWaitSlashes, func_801EF678, func_801EF720, BMagic_DisembowelLeadBrighten, Effect_End}};
+StepHandlers3 g_BMagicDisembowelShadowStepHandlers = {{BMagic_DisembowelShadowStart, BMagic_DisembowelShadowApproach, Effect_End_801EFAD4}};
