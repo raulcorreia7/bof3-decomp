@@ -411,7 +411,7 @@ MATCH void func_801F8050(void) {
                     *script_phase   = 0;
                     g_ScriptVars[3] = 0;
                     SYS_SetFlag(scene_flags, 0x1C);
-                    func_801C1DF0(1);
+                    Scene_RunScenario(1);
                     g_AreaCameraRefreshCount = 2;
                     g_AreaCameraOffsetZ += 0xB80;
                 }
@@ -470,7 +470,7 @@ MATCH void func_801F8050(void) {
                 if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type         = 0x11;
-                    func_801C1DF0(2);
+                    Scene_RunScenario(2);
                 }
                 break;
             case 4:
@@ -521,7 +521,7 @@ MATCH static void func_801F8AE4(void) {
                 g_ScriptVars[1]      = 1;
                 g_ScriptVars[2]      = 1;
                 g_ScenarioState.step = 1;
-                func_8019FA28(AREA_ID_CEDAR_WOODS_BEFORE_NUE, 0x470000, 0x1D0000, FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BEFORE_NUE, 0x470000, 0x1D0000, FACING_RIGHT);
             }
             break;
         case 1:
@@ -536,7 +536,7 @@ MATCH static void func_801F8AE4(void) {
                 g_ScriptVars[1] = 0;
                 g_ScriptVars[2] = 0;
                 SCENARIO_RETURN_TO_START();
-                func_8019FA28(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, 0x2B0000, 0x200000, FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, 0x2B0000, 0x200000, FACING_RIGHT);
             }
             break;
     }

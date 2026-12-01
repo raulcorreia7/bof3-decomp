@@ -63,7 +63,7 @@ MATCH void func_801F9384(void) {
                     g_ScenarioState.step = 6;
                     SYS_SetFlag(g_SceneFlags, 0x17);
                     SYS_ClearFlag(g_SceneFlags, 0x16);
-                    func_8019FA28(AREA_ID_CONTEST_OUTER, 0x270000, 0xAD0000, FACING_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, 0x270000, 0xAD0000, FACING_RIGHT);
                 }
             }
             break;
@@ -108,7 +108,7 @@ MATCH void func_801F9384(void) {
                     g_ScenarioState.step = 6;
                     SYS_SetFlag(g_SceneFlags, 0x16);
                     SYS_ClearFlag(g_SceneFlags, 0x17);
-                    func_8019FA28(AREA_ID_CONTEST_OUTER, 0x270000, 0xAD0000, FACING_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, 0x270000, 0xAD0000, FACING_RIGHT);
                 }
             }
             break;

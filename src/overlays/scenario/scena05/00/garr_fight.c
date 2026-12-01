@@ -69,11 +69,11 @@ MATCH void Scene_GarrFightPart1Run(void) {
         case 6:
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    func_801C1E3C(0);
+                    Game_ScenarioDispatch(0);
                     break;
                 case 2:
-                    func_801C1E3C(1);
-                    func_801C1E3C(3);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(3);
                     break;
             }
             g_ScriptVars[2]      = 1;
@@ -104,7 +104,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             if (g_ScriptVars[0] != 0xB) {
                 break;
             }
-            func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x16);
+            Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x16);
             Game_BattleStartScripted(0x16);
             g_ScenarioState.step = 11;
             break;
@@ -155,7 +155,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             if (g_ScriptVars[0] != 8) {
                 break;
             }
-            func_801C16B8();
+            Char_RebuildPartyStats();
             g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
             SYS_SetFlag(g_SceneFlags, 0x3D);
             Game_ClearScriptActive();

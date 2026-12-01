@@ -81,8 +81,8 @@ MATCH void Scene_MaekyssGorgePart2Run(void) {
             g_ScenarioState.step = 1;
             break;
         case 1:
-            func_801BE1B0(0);
-            func_801C601C(0);
+            Scene_SetupParty(0);
+            Area_ScrollStartRoute(0);
             g_ScenarioState.step = 2;
             break;
         case 2:
@@ -94,19 +94,19 @@ MATCH void Scene_MaekyssGorgePart2Run(void) {
             break;
         case 3:
             if (g_ScriptVars[0] == 3) {
-                func_801BFE34(TO_COORD(0x1D), TO_COORD(0x1D), 0x17);
+                Game_BattleStartEncounter(TO_COORD(0x1D), TO_COORD(0x1D), 0x17);
                 g_ScenarioState.step = 4;
             }
             break;
         case 4:
             if (g_ScriptVars[0] == 5) {
-                func_801C7A54(0x17);
+                Game_BattleStartScripted(0x17);
                 g_ScenarioState.step = 5;
             }
             break;
         case 5:
             if (g_ScriptVars[0] == 10) {
-                func_801BE1B0(1);
+                Scene_SetupParty(1);
                 g_ScenarioState.step = 6;
             }
             break;
@@ -147,7 +147,7 @@ MATCH void Scene_MaekyssGorgePart2Run(void) {
         case 12:
             if (D_80148660 == 0) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-                func_801BFE34(TO_COORD(0x1D), TO_COORD(0x1D), 0x18);
+                Game_BattleStartEncounter(TO_COORD(0x1D), TO_COORD(0x1D), 0x18);
                 SND_BGMPlay(0x45, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 13;
             }
@@ -159,13 +159,13 @@ MATCH void Scene_MaekyssGorgePart2Run(void) {
             break;
         case 14:
             if (g_ScriptVars[0] == 0x3C) {
-                func_801C7A54(0x18);
+                Game_BattleStartScripted(0x18);
                 g_ScenarioState.step = 15;
             }
             break;
         case 15:
             if (g_ScriptVars[0] == 5) {
-                func_801BE1B0(3);
+                Scene_SetupParty(3);
                 SYS_SetFlag(g_SceneFlags, 0);
                 g_ScenarioState.step = 16;
                 UI_ModeSet(UI_MODE_LONG_FADE_OUT);
@@ -183,19 +183,19 @@ MATCH void Scene_MaekyssGorgePart2Run(void) {
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 0:
                     g_ScriptVars[2] = 0;
-                    func_8019FA28(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                     break;
                 case 3:
                     g_ScriptVars[2] = 0;
-                    func_801C1E3C(6);
-                    func_801C1DF0(6);
-                    func_8019FA28(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                    Game_ScenarioDispatch(6);
+                    Scene_RunScenario(6);
+                    Game_RequestAreaChange(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                     break;
                 case 4:
                     g_ScriptVars[2] = 0;
-                    func_801C1E3C(4);
-                    func_801C1DF0(6);
-                    func_8019FA28(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                    Game_ScenarioDispatch(4);
+                    Scene_RunScenario(6);
+                    Game_RequestAreaChange(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                     break;
             }
             break;

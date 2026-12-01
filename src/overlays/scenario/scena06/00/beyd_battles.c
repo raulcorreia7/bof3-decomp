@@ -31,7 +31,7 @@ MATCH void Scene_BeydBattlesPart1Run(void) {
             g_ScenarioState.step  = 1;
             break;
         case 1:
-            func_801BFE34(TO_COORD(25), TO_COORD(65), 25);
+            Game_BattleStartEncounter(TO_COORD(25), TO_COORD(65), 25);
             g_ScenarioState.step = 2;
             break;
         case 2:
@@ -63,7 +63,7 @@ MATCH void Scene_BeydBattlesPart1Run(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            func_801BFE34(TO_COORD(25), TO_COORD(65), 26);
+            Game_BattleStartEncounter(TO_COORD(25), TO_COORD(65), 26);
             g_ScenarioState.step = 12;
             break;
         case 12:

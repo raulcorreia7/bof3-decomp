@@ -12,10 +12,10 @@ MATCH static void PlChar_StartNearestFacingTurn(void) {
         to_away = SELF(Actor)->direction - FACING_DOWN;
         to_away = ABS(to_away);
         if (to_away < to_back) {
-            SELF(Actor)->param.turn_delta = func_801B2D00(FACING_DOWN);
+            SELF(Actor)->param.turn_delta = Actor_GetTurnStep(FACING_DOWN);
             SELF(Actor)->work[0]          = FACING_DOWN;
         } else {
-            SELF(Actor)->param.turn_delta = func_801B2D00(FACING_RIGHT);
+            SELF(Actor)->param.turn_delta = Actor_GetTurnStep(FACING_RIGHT);
             SELF(Actor)->work[0]          = FACING_RIGHT;
         }
         SELF(Actor)->timer = 2;

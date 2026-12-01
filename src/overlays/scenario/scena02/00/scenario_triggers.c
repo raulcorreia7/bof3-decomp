@@ -56,7 +56,7 @@ MATCH static void func_801FB868(void) {
 
             counter = &g_ScriptVars[3];
             if (*counter == 0x4B) {
-                func_801C601C(2);
+                Area_ScrollStartRoute(2);
                 Scene_SetupParty(0xF);
                 g_ScenarioState.step = 2;
             }
@@ -118,13 +118,13 @@ MATCH static void func_801FB868(void) {
             SND_SeqStop(0, 0);
             g_ScriptVars[0] = 0x41;
             Scene_SetupParty(0x11);
-            func_801C601C(3);
+            Area_ScrollStartRoute(3);
             g_ScenarioState.step = 0x15;
             break;
         case 21:
             if (g_ScriptVars[0] == 0x47) {
-                func_801BFE34(TO_COORD(64), TO_COORD_HALF(39), 0xF);
-                func_801C7A54(0xF);
+                Game_BattleStartEncounter(TO_COORD(64), TO_COORD_HALF(39), 0xF);
+                Game_BattleStartScripted(0xF);
                 g_ScenarioState.step = 0x18;
             }
             break;
@@ -232,7 +232,7 @@ MATCH static void func_801FBC6C(void) {
         case 20:
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = 0;
-                func_801C16B8();
+                Char_RebuildPartyStats();
                 g_ScenarioState.step = 21;
                 SND_BGMPause(0x21);
             }
@@ -751,7 +751,7 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
         g_ScriptVars[3]          = 0;
         g_ScenarioState.state_04 = 0x15;
         g_AreaDrawFlags          = 0;
-        func_8019FA28(AREA_ID_CEDAR_WOODS_BUNYAN, TO_COORD(51), TO_COORD(20), AREA_ENTRY_MAP_LOADING | FACING_UP);
+        Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN, TO_COORD(51), TO_COORD(20), AREA_ENTRY_MAP_LOADING | FACING_UP);
         return 1;
     }
     if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_AREA) {
@@ -769,13 +769,13 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
                     g_ScriptVars[2]          = 0;
                     g_ScenarioState.step     = 0;
                     g_ScenarioState.state_04 = 8;
-                    func_8019FA28(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(7), TO_COORD(13), AREA_ENTRY_MAP_LOADING);
+                    Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(7), TO_COORD(13), AREA_ENTRY_MAP_LOADING);
                 }
             } else if (SYS_TestFlag(g_SceneFlags, 0x34) && !SYS_TestFlag(g_SceneFlags, 0x35) && y == TO_COORD(8) && (u32)(x - TO_COORD(52)) <= TO_COORD_HALF(1)) {
                 g_ScenarioState.step     = 5;
                 g_ScriptVars[2]          = 0;
                 g_ScenarioState.state_04 = 8;
-                func_8019FA28(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(7), TO_COORD(13), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(7), TO_COORD(13), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GamePrevSelection = 0x1F;
             }
         }
@@ -853,7 +853,7 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
                             g_ScriptVars[2]          = 0;
                             g_ScriptVars[3]          = 0;
                             g_ScenarioState.state_04 = 0x18;
-                            func_801BE1B0(0xD);
+                            Scene_SetupParty(0xD);
                             return 1;
                     }
                 }
@@ -869,7 +869,7 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
                         g_ScriptVars[2]          = 0;
                         g_ScriptVars[3]          = 0;
                         g_ScenarioState.state_04 = 0x18;
-                        func_801BE1B0(0xD);
+                        Scene_SetupParty(0xD);
                         return 1;
                     case 1:
                         Game_SetScriptActive();
@@ -879,7 +879,7 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
                         g_ScriptVars[2]          = 0;
                         g_ScriptVars[3]          = 0;
                         g_ScenarioState.state_04 = 0x18;
-                        func_801BE1B0(0xD);
+                        Scene_SetupParty(0xD);
                         return 1;
                 }
             }

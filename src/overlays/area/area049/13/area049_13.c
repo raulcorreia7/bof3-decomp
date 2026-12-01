@@ -224,8 +224,8 @@ MATCH static void Area_ShardsEmitSlower(void) {
 /* func_80117818 */
 MATCH static void Area_ShardsFade(void) {
     if (Area_ShardsDraw() == 0) {
-        func_80196070();
-        D_80146258 &= ~0x40;
+        Actor_Clear();
+        g_GameFlags &= ~0x40;
     }
 }
 
@@ -309,7 +309,7 @@ MATCH static void Area_RunStep(void) {
 MATCH void Area_DimPaletteStart(void) {
     if (SYS_TestFlag(D_80144ED0, 62) != 0) {
         Area_DimPalette(0x40);
-        func_80196070();
+        Actor_Clear();
     }
     SELF(Actor)->header.step++;
 }
@@ -320,7 +320,7 @@ MATCH void Area_DimPaletteFade(void) {
         SELF(Actor)->timer++;
         Area_DimPalette(0x80 - (SELF(Actor)->timer >> 1));
         if (SELF(Actor)->timer >= 128) {
-            func_80196070();
+            Actor_Clear();
         }
     }
 }

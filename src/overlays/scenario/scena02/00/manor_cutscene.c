@@ -29,7 +29,7 @@ MATCH static void Scene_ManorCutsceneRun(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            func_801C16B8();
+            Char_RebuildPartyStats();
             g_ScenarioState.step = 2;
             SND_SeqFadeOut(0, 0, 4, 0x1E);
             break;
@@ -81,7 +81,7 @@ MATCH static void Scene_ManorCutsceneRun(void) {
             if (g_ScriptVars[0] == 5) {
                 if ((g_UIWindowChannel & 2) != 0) {
                     SND_SeqFadeOut(0, 0, 4, 0x1E);
-                    func_801C16B8();
+                    Char_RebuildPartyStats();
                     g_ScenarioState.step = 0;
                     g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
                 }

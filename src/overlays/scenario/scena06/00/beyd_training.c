@@ -30,7 +30,7 @@ MATCH void Scene_BeydTrainingRun(void) {
         case 3:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-                func_801C601C(0);
+                Area_ScrollStartRoute(0);
                 g_ScenarioState.step = 4;
             }
             break;
@@ -87,7 +87,7 @@ MATCH void Scene_BeydTrainingRun(void) {
         case 20:
             if (g_ScriptVars[0] == 4) {
                 g_ScenarioState.step = 0x15;
-                func_801C16B8();
+                Char_RebuildPartyStats();
                 g_ScenarioState.flags_01 ^= 1;
                 SYS_ClearFlag(g_SceneFlags, 0x15);
                 SYS_ClearFlag(g_SceneFlags, 0x17);
@@ -118,7 +118,7 @@ MATCH void Scene_BeydTrainingRun(void) {
         case 28:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-                func_801C601C(0);
+                Area_ScrollStartRoute(0);
                 g_ScenarioState.step = 0x1D;
             }
             break;
@@ -154,13 +154,13 @@ MATCH void Scene_BeydTrainingRun(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0]      = 1;
                 g_ScenarioState.step = 0x24;
-                func_801BE1B0(3);
+                Scene_SetupParty(3);
             }
             break;
         case 36:
             if (g_ScriptVars[0] == 3) {
                 g_ScenarioState.step = 0x25;
-                func_801C16B8();
+                Char_RebuildPartyStats();
                 g_ScenarioState.flags_01 ^= 1;
                 SYS_ClearFlag(g_SceneFlags, 0x15);
                 SYS_ClearFlag(g_SceneFlags, 0x17);

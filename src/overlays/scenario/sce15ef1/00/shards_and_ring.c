@@ -285,7 +285,7 @@ MATCH void Scene_Scenario15DissolveSpawnCopy(void) {
             }
         }
         Area_AddGridActor();
-        func_80196070();
+        Actor_Clear();
         g_Self        = parent;
         parent->timer = 2;
     }
@@ -542,7 +542,7 @@ MATCH static void Scene_Scenario15ReformSpawnCopy(void) {
             g_Self = actor;
             Script_Select(7);
             Area_AddGridActor();
-            func_80196070();
+            Actor_Clear();
             g_Self        = parent;
             parent->timer = 2;
         }

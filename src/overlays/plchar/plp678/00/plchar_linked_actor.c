@@ -19,11 +19,11 @@ MATCH s32 PlChar_ProbeCellSpawnLinked(s16 x, s16 y) {
 #include "overlays/plchar/shared/PlChar_SpawnLinkedActor.h"
 
 /* func_801CEF20 */
-MATCH static void PlChar_RunFacingTurnSubMode(void) {
+MATCH void PlChar_RunFacingTurnSubMode(void) {
     SYS_DISPATCH_TASK(g_PlCharFacingTurnSubModeHandlers, 3, g_Self);
 }
 
-MATCH static void func_801CEF64(void) {
+MATCH void func_801CEF64(void) {
     CHAR_START_FACING_TURN(PlChar_ProbeFacingClearance);
 }
 

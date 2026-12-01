@@ -458,7 +458,7 @@ MATCH void func_801F40C0(void) {
             g_Game.members[0].unk_48 = 0;
             g_GameFlags              = flags & 0xED8F;
             SYS_ClearFlag(g_SceneEventFlags, 102);
-            func_801B3CCC(0);
+            Area_EncounterRollThreshold(0);
             g_SceneEventState.mode = SCENE_EVENT_NONE;
             g_SceneEventState.step = 0;
             break;

@@ -119,7 +119,7 @@ MATCH void Scene_Battle28Part1Run(void) {
             g_ScenarioState.state_04 = 0;
             break;
         case 20:
-            D_80146258 |= 8;
+            g_GameFlags |= 8;
             SND_SeqStop(0, 0);
             Scene_SetupParty(5);
             g_ScenarioState.step = 21;
@@ -135,7 +135,7 @@ MATCH void Scene_Battle28Part1Run(void) {
             if (g_ScriptVars[0] != 0x1A) {
                 break;
             }
-            func_801BFE34(0x2E0000, 0x60000, 0x1C);
+            Game_BattleStartEncounter(0x2E0000, 0x60000, 0x1C);
             g_ScenarioState.step = 23;
             break;
         case 23:
@@ -171,7 +171,7 @@ MATCH void Scene_Battle28Part1Run(void) {
             if (g_ScriptVars[0] != 30) {
                 break;
             }
-            D_80146258 ^= 8;
+            g_GameFlags ^= 8;
             SYS_SetFlag(g_SceneFlags, 42);
             g_ScriptVars[1] = 0;
             g_ScriptVars[2] = 0;

@@ -148,16 +148,16 @@ MATCH void Area_WyndiaBasementChangeArea(void) {
     switch (state) {
         case 0:
         default:
-            func_8019FA28(AREA_ID_DURANDAL, 0x478000, 0x2A0000, AREA_ENTRY_MAP_LOADING | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_DURANDAL, 0x478000, 0x2A0000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
         case 1:
-            func_8019FA28(AREA_ID_NO_SCRIPT_36, 0x478000, 0x240000, AREA_ENTRY_MAP_LOADING | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_NO_SCRIPT_36, 0x478000, 0x240000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
         case 2:
-            func_8019FA28(AREA_ID_EMITAI_HOUSE, 0x478000, 0x340000, AREA_ENTRY_MAP_LOADING | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_EMITAI_HOUSE, 0x478000, 0x340000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
         case 3:
-            func_8019FA28(AREA_ID_RELAY_POINT_A_PORTAL, 0xC8000, 0x580000, AREA_ENTRY_MAP_LOADING | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_RELAY_POINT_A_PORTAL, 0xC8000, 0x580000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
     }
 }

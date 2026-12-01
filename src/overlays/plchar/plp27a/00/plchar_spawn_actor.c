@@ -9,11 +9,11 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
 /* func_801CF858 */
-MATCH static void PlChar_ClearFieldMode(void) {
+MATCH void PlChar_ClearFieldMode(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
-MATCH static void func_801CF868(void) {
+MATCH void func_801CF868(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 

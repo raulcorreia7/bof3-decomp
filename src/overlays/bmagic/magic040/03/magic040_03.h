@@ -10,4 +10,9 @@ extern Pos2          D_801EFC74[][2];
 extern Pos2          D_801EFCCC[][2];
 extern u8            D_801EFD24[];
 
+void BMagic_EnlightenRaysPlace(void);
+void Effect_CountDownTimer(void);
+void Effect_CountUpAndStepAt32(void);
+void Effect_CountUpTimersAndStep(void);
+
 #endif

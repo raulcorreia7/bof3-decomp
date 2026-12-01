@@ -1,5 +1,5 @@
 /* Advances the script after staging the palette. Check every including image after changes. */
-MATCH static void PlChar_AdvancePaletteScript(void) {
+MATCH void PlChar_AdvancePaletteScript(void) {
     u8 done;
     u8 state;
 

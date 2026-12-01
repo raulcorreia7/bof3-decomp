@@ -374,7 +374,7 @@ MATCH static void func_801F7CA8(void) {
     Scene_ParticlesDrawAll();
     SELF(Actor)->vel.x = SELF(Actor)->vel.x - 1;
     if (SELF(Actor)->vel.x == 0) {
-        func_80196070();
+        Actor_Clear();
     }
 }
 
@@ -587,7 +587,7 @@ MATCH void Scene_MomoTowerHandOver(void) {
             g_ScriptVarsWord = 0;
             if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
                 SYS_SetFlag(g_SceneFlags, 6);
-                D_80143F1D = 5;
+                g_GameRequestType = 5;
                 Scene_SetupParty(3);
             }
             if (SYS_TestFlag(g_SceneFlags, 7) == 0) {
@@ -800,7 +800,7 @@ MATCH static void Scene_Mode1Run(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            func_801C16B8();
+            Char_RebuildPartyStats();
             SND_StartDecrescendo(0, 1, BGM_CUE_LEVEL_DEFAULT, 0x10);
             SND_XAStartStream(0, 1);
             g_AreaScrollTargetX = TO_COORD(0xAC);

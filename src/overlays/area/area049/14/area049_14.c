@@ -96,9 +96,9 @@ MATCH void func_801F2DCC(void) {
                 goto next_record;
             }
             if (SELF(PartyMember)->arg.count == 0) {
-                func_801C2538();
+                Area_SetWalkVelocity();
                 if (index == 0) {
-                    func_801C2710();
+                    Area_ScrollUpdateWalk();
                 }
             } else {
                 type = D_801F5C08[bounds * 6 + 4];
@@ -113,7 +113,7 @@ MATCH void func_801F2DCC(void) {
                     SELF(PartyMember)->arg.count = 8 - SELF(PartyMember)->arg.count;
                 }
             }
-            func_801B0DFC();
+            Actor_MovementUpdate();
             SELF(PartyMember)->arg.count--;
             Script_AnimStepLoop();
             g_GameFlags |= 0x2000;
@@ -232,7 +232,7 @@ MATCH static void Area_SpawnSparksForMomo(void) {
     s32           actor_index;
 
     if (g_Game.members[0].chr.character_id == CHAR_ID_MOMO) {
-        actor_index = func_8019601C() & BYTE_MASK;
+        actor_index = Actor_FindFreeSpawned() & BYTE_MASK;
         if (actor_index != GAME_NONE) {
             actor_slot               = &g_SpawnedActors[actor_index];
             actor_slot->header.flags = ACTOR_FLAG_IN_USE;

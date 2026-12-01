@@ -146,7 +146,6 @@ void UI_ListDrawAbilityRow(s16 x, s16 y, u8 shade, u8 element, volatile Ability*
 void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
 
 void func_801D2304(s32 x, s32 y);
-void func_801AE3F0(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u8 palette);
 
 /* The stat, empty and blank cell formats. */
 extern char D_801D0C04[];

@@ -25,13 +25,7 @@ segments:
     align: 4
     subsegments:
       - [0x2654, bin, g_PlCharRyuRouteModeStepHandlers]
-      - [0x2660, bin, g_PlCharWalkProbeModeHandlers]
+      - [0x2660, .data, plchar_walk_probe_mode_handlers]
       - [0x266C, bin, g_PlCharGarrRouteModeHandlers]
-      - [0x2678, bin, g_PlCharGarrFieldTaskModeHandlers]
-      - [0x2680, bin, g_PlCharPecoRouteModeHandlers]
-      - [0x268C, bin, g_PlCharPersonalActionModeHandlers]
-      - [0x2694, bin, g_PlCharPersonalActionSubModeHandlers]
-      - [0x26A8, bin, g_PlCharFacingTurnSubModeHandlers]
-      - [0x26B4, bin, g_PlCharRouteModeHandlers]
-      - [0x26C0, bin, g_PlCharCharacterModeHandlers]
+      - [0x2678, .data, plchar_garr_field_task_mode_handlers]
   - [0x26CC]

@@ -23,7 +23,6 @@ extern u16 D_801FC458[];
 extern u16 D_801FC460[];
 extern u8  D_801FC4C0;
 
-void func_801C7A54(s32 arg);
 void func_801F4400(void);
 void func_801F4508(void);
 void func_801F4674(void);

@@ -26,7 +26,7 @@ MATCH void BMagic_ThundrBreathTask(void) {
 }
 
 /* func_801EEDD8 */
-MATCH static void BMagic_ThundrBreathStart(void) {
+MATCH void BMagic_ThundrBreathStart(void) {
     PartyMember* task;
     u32          slot;
     u32          i;
@@ -58,7 +58,7 @@ MATCH static void BMagic_ThundrBreathStart(void) {
 #include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
 
 /* func_801EEFF0 */
-MATCH static void BMagic_ThundrBreathWaitBolts(void) {
+MATCH void BMagic_ThundrBreathWaitBolts(void) {
     u8 timer_next;
 
     if (SELF(PartyMember)->param.tick < 3U) {

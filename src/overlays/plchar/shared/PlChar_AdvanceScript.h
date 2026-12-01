@@ -1,5 +1,5 @@
 /* Advances the character's script phase: the work byte at +0x0B selects idle (0), the select-and-advance step (1) or the finished-scene check (anything else). */
-MATCH static void PlChar_AdvanceScript(void) {
+MATCH void PlChar_AdvanceScript(void) {
     u8 done;
 
     done = 0;

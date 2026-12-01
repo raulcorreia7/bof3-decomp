@@ -15,7 +15,6 @@ extern u16      D_800E4C1E;
 extern s16      D_801448EE;
 extern u8       D_80144EC8[];
 extern u8       D_80145FD0;
-extern u16      D_80146258;
 extern u8       D_80148660;
 /* D_801FE894 */
 extern Callback D_801FE8D0[];
@@ -72,7 +71,7 @@ void Scene_ReplacePassportWithOldPassport(void);
     (work) = g_Self;                                                                              \
     (work)->sort_key += (step);                                                                   \
     if (--(work)->frame_cells == 0) {                                                             \
-        func_80196070();                                                                          \
+        Actor_Clear();                                                                            \
     }
 
 /* The two sparkle steps of 348.c: stir the seed, advance the frame counters and move to the next mode after `reset` frames. They differ only in `reset`. */

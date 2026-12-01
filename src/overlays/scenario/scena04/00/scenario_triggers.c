@@ -233,7 +233,7 @@ MATCH static void Scene_Mode2Run(void) {
             Game_ClearScriptActive();
             g_ScriptVars[0] = 0;
             SYS_SetFlag(g_SceneFlags, 0xC);
-            func_801A78F8();
+            Scene_RequestChapterAdvance();
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
             break;

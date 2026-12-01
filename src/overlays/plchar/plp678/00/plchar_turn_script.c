@@ -3,7 +3,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801CE404 */
-MATCH static void PlChar_RunPecoRouteMode(void) {
+MATCH void PlChar_RunPecoRouteMode(void) {
     g_PlCharPecoRouteModeHandlers[SELF(Actor)->header.step]();
 }
 

@@ -264,7 +264,7 @@ MATCH static void func_801F8370(void) {
     u8            remaining;
 
     if (SELF(Actor)->timer & 0x4) {
-        actor_index = func_8019601C() & BYTE_MASK;
+        actor_index = Actor_FindFreeSpawned() & BYTE_MASK;
         if (actor_index != 0xFF) {
             actor               = &g_SpawnedActors[actor_index];
             actor->header.flags = ACTOR_FLAG_IN_USE;
@@ -427,13 +427,13 @@ MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
-MATCH static void func_801F8DE4(void) {
+MATCH void func_801F8DE4(void) {
     D_80146872 = 1;
     D_80144EA0 = 0;
 }
 
 /* func_801F8E00 */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER && !SYS_TestFlag(g_SceneFlags, 0x15)) {
         g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     }
@@ -487,7 +487,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 Game_SetScriptActive();
                 SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 SND_BGMPlay(20, 0, BGM_CUE_SHAPE_DEFAULT);
-                D_80146258 |= 0x80;
+                g_GameFlags |= 0x80;
                 Scene_SetupParty(5);
                 SYS_SetFlag(g_SceneFlags, 0x18);
                 g_ScenarioState.state_04 = 5;
@@ -495,7 +495,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             }
         }
         if (g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x17)) {
-            func_801C1E3C(0);
+            Game_ScenarioDispatch(0);
             Scene_SetupParty(4);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             SYS_SetFlag(g_SceneFlags, 0x17);
@@ -527,7 +527,7 @@ MATCH static void Scene_ModeEnterArea(void) {
 }
 
 /* func_801F92F4 */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
@@ -780,7 +780,7 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScriptVars[0] != 0xF) {
                 break;
             }
-            func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x10);
+            Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x10);
             Game_BattleStartScripted(0x10);
             g_ScenarioState.step = 12;
             break;

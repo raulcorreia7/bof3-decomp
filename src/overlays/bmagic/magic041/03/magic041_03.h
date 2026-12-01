@@ -13,4 +13,12 @@ extern StepHandlers3 g_BMagicBerserkRingStepHandlers;
 /* D_801EEC28 */
 extern StepHandlers4 g_BMagicBerserkGlowStepHandlers;
 
+void BMagic_BerserkRingGrow(void);
+void Effect_CountUpByTwoAndStep(void);
+void Effect_NextStepOnLastTick(void);
+void Effect_TickOnTimerZero(void);
+void func_801EF27C(void);
+void func_801EF358(void);
+void func_801EF484(void);
+
 #endif

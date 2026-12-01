@@ -504,7 +504,7 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
     s32        y;
 
     clut = (u8)shaded ? 7 : 0;
-    func_801AE3F0(px + 3, py + 3, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, (u8)shaded, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(px + 3, py + 3, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, (u8)shaded, CHARACTER_BLOCK->window_style);
     x = px;
     y = py;
     /* FAKE: the block keeps the x and y copies below the window call. */
@@ -569,7 +569,7 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
     clut = (u8)shaded ? 7 : 0;
     TEXT_Format(g_UITextFormatBuffer, D_801D0C2C, stats->stats.max_ap);
     UI_TextDrawGlyphString(x + 22, y + 39, clut, g_UITextFormatBuffer);
-    func_801AF390(x, y, D_801D8780, 0);
+    UI_SpriteDrawRun(x, y, D_801D8780, 0);
     Menu_DrawExperienceLine(x + 0x14, y + 0x12, character_index, stats->level, stats->exp);
     /* FAKE: dead stores keep px and py the CSE heads of their x and y copies. */
     px = 0;

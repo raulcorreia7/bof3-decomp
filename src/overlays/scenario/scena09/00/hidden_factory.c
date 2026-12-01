@@ -71,7 +71,7 @@ MATCH static void Scene_HiddenFactoryPart1Run(void) {
             g_ScenarioState.state_04 = 0;
             break;
         case 20:
-            func_801BE1B0(3);
+            Scene_SetupParty(3);
             g_ScenarioState.step = 0x15;
             break;
         case 21:
@@ -115,7 +115,7 @@ MATCH static void Scene_HiddenFactoryPart1Run(void) {
             }
             break;
         case 30:
-            func_801BE1B0(8);
+            Scene_SetupParty(8);
             g_ScenarioState.step = 0x1F;
             break;
         case 31:
@@ -179,7 +179,7 @@ MATCH static void Scene_HiddenFactoryPart1Run(void) {
             }
             break;
         case 40:
-            func_801BE1B0(0xA);
+            Scene_SetupParty(0xA);
             g_ScenarioState.step = 0x29;
             break;
         case 41:
@@ -249,7 +249,7 @@ MATCH static void Scene_HiddenFactoryPart1Run(void) {
         case 51:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0xA) {
-                    func_801BE1B0(0xC);
+                    Scene_SetupParty(0xC);
                     g_ScenarioState.step = 0x34;
                 } else if (g_ScriptVars[0] == 0x14) {
                     g_ScenarioState.step = 0x35;
@@ -319,7 +319,7 @@ MATCH static void Scene_HiddenFactoryPart1Run(void) {
                 script_vars[0]       = 0;
                 g_ScenarioState.step = 0x66;
                 UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                func_801C16B8();
+                Char_RebuildPartyStats();
                 SND_SeqFadeOut(0, 0, 4, 0x1E);
             } else if (script_vars[0] == 0x65) {
                 script_vars[0] = 0;

@@ -48,7 +48,7 @@ MATCH static void func_801C1F4C(s32 key) {
 
     outer = 0;
     key &= BYTE_MASK;
-    counter = &D_801448D8;
+    counter = &g_SaveData;
     step    = 0;
     do {
         total = 0;

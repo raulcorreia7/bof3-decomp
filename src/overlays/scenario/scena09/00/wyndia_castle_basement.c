@@ -34,7 +34,7 @@ MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
             if (g_ScriptVars[0] != 0x19) {
                 break;
             }
-            func_801C1E3C(9);
+            Game_ScenarioDispatch(9);
             SYS_SetFlag(g_SceneFlags, 0x2F);
             Game_ClearScriptActive();
             SCENARIO_RETURN_TO_START();
@@ -261,7 +261,7 @@ MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
             g_ScriptVars[0]      = 0;
             g_AreaDrawFlags      = 0;
             g_ScenarioState.step = 92;
-            D_80146258 |= 0x88;
+            g_GameFlags |= 0x88;
             SYS_SetFlag(g_SceneFlags, 0x37);
             Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE_BASEMENT, TO_COORD(64), TO_COORD_HALF(39), 0x8A);
             g_GamePrevSelection = 0x87;
@@ -291,7 +291,7 @@ MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
             SYS_SetFlag(g_SceneFlags, 0x38);
             Game_ClearScriptActive();
             SCENARIO_RETURN_TO_START();
-            D_80146258 ^= 8;
+            g_GameFlags ^= 8;
             break;
         case 100:
             SCENARIO_MESSAGE_WAIT(0x94, 101);
@@ -333,7 +333,7 @@ MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
             g_ScriptVars[2] = 2;
             Game_ClearScriptActive();
             SCENARIO_RETURN_TO_START();
-            D_80146258 ^= 8;
+            g_GameFlags ^= 8;
             break;
         case 120:
             if (D_801460FB == 3) {
@@ -383,7 +383,7 @@ MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
             }
             g_ScriptVars[0]      = 0;
             g_ScenarioState.step = 127;
-            D_80146258 ^= 0x80;
+            g_GameFlags ^= 0x80;
             SYS_SetFlag(g_SceneEventFlags, 0x40);
             Game_RequestAreaChange(AREA_ID_DURANDAL, TO_COORD(72), TO_COORD(42), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             break;
@@ -441,7 +441,7 @@ MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            func_801C16B8();
+            Char_RebuildPartyStats();
             g_ScenarioState.step = 145;
             SND_SeqFadeOut(0, 0, 4, 0x1E);
             break;

@@ -29,8 +29,8 @@ segments:
     subsegments:
       - [0x6324, bin, g_SceneEntityDispatch]
       - [0x6350, bin, g_SceneActorModeHandlers]
-      - [0x63D4, bin, g_SceneFrameHandlers]
+      - [0x63D4, .data, scene_frame_handlers]
       - [0x63E0, bin, g_SceneStateHandlers]
       - [0x640C, bin, g_SceneActorDispatch]
-      - [0x6438, bin, g_SceneScenario3TestCellTriggerHandlers]
+      - [0x6438, .data, scene_scenario3_test_cell_trigger_handlers]
   - [0x6448]

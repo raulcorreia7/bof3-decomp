@@ -185,13 +185,13 @@ MATCH void Scene_ModeEnterArea(void) {
             SCRIPT_VARS_CLEAR_ALL();
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 2:
-                    func_801C1E3C(3);
-                    func_801C1DF0(5);
+                    Game_ScenarioDispatch(3);
+                    Scene_RunScenario(5);
                     Scene_SetupParty(4);
                     break;
                 case 6:
-                    func_801C1E3C(3);
-                    func_801C1DF0(6);
+                    Game_ScenarioDispatch(3);
+                    Scene_RunScenario(6);
                     Scene_SetupParty(4);
                     break;
                 case 1:
@@ -213,7 +213,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 case 2:
                     break;
                 case 3:
-                    func_801C1E3C(0);
+                    Game_ScenarioDispatch(0);
                     SCRIPT_VARS_CLEAR_ALL();
                     break;
                 case 4:
@@ -296,7 +296,7 @@ MATCH void Scene_ModeEnterArea(void) {
                     g_ScenarioState.state_04 = 0xA;
                     g_ScenarioState.step     = 0;
                     SCRIPT_VARS_CLEAR_ALL();
-                    func_801C1DF0(5);
+                    Scene_RunScenario(5);
                     Scene_SetupParty(0);
                 }
                 break;
@@ -310,41 +310,41 @@ MATCH void Scene_ModeEnterArea(void) {
                     g_ScenarioState.state_04 = 0xA;
                     g_ScenarioState.step     = 0;
                     SCRIPT_VARS_CLEAR_ALL();
-                    func_801C1DF0(6);
+                    Scene_RunScenario(6);
                     Scene_SetupParty(0);
                 }
                 break;
             case 4:
                 if (!SYS_TestFlag(g_SceneFlags, 0x14)) {
-                    func_801C1E3C(2);
+                    Game_ScenarioDispatch(2);
                     g_ScenarioState.state_04 = 0xA;
                     g_ScenarioState.step     = 4;
                     SCRIPT_VARS_CLEAR_ALL();
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
-                    func_801C1DF0(7);
+                    Scene_RunScenario(7);
                     g_Characters[CHAR_ID_MOMO].party_flags &= 0xFE;
                     g_Characters[CHAR_ID_PECO].party_flags |= PARTY_FLAG_JOINED;
                     Scene_SetupParty(4);
                 }
                 break;
             case 5:
-                func_801C1E3C(2);
+                Game_ScenarioDispatch(2);
                 g_ScenarioState.state_04 = 0xD;
                 g_ScenarioState.step     = 6;
                 SCRIPT_VARS_CLEAR_ALL();
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
-                func_801C1DF0(7);
+                Scene_RunScenario(7);
                 g_Characters[CHAR_ID_MOMO].party_flags &= 0xFE;
                 g_Characters[CHAR_ID_PECO].party_flags |= PARTY_FLAG_JOINED;
                 Scene_SetupParty(0xF);
                 break;
             case 6:
-                func_801C1E3C(3);
+                Game_ScenarioDispatch(3);
                 g_ScenarioState.state_04 = 0xD;
                 g_ScenarioState.step     = 6;
                 SCRIPT_VARS_CLEAR_ALL();
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
-                func_801C1DF0(5);
+                Scene_RunScenario(5);
                 g_Characters[CHAR_ID_PECO].party_flags &= 0xFE;
                 g_Characters[CHAR_ID_MOMO].party_flags |= PARTY_FLAG_JOINED;
                 Scene_SetupParty(0x10);
@@ -392,7 +392,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 g_ScriptVars[1] = 0;
                 *script_phase   = 0;
                 g_ScriptVars[3] = 0;
-                func_801BFE34(TO_COORD(0xC9), TO_COORD(0xE), 0x15);
+                Game_BattleStartEncounter(TO_COORD(0xC9), TO_COORD(0xE), 0x15);
                 break;
         }
     }
@@ -424,7 +424,7 @@ MATCH void func_801F8430(void) {
                 g_ScriptVars[2] = 1;
                 *step           = 2;
                 SYS_SetFlag(g_SceneFlags, 0);
-                func_8019FA28(AREA_ID_CAFE, 0x1D0000, 0x1E0000, AREA_ENTRY_MAP_LOADING);
+                Game_RequestAreaChange(AREA_ID_CAFE, 0x1D0000, 0x1E0000, AREA_ENTRY_MAP_LOADING);
             }
             break;
         case 2:

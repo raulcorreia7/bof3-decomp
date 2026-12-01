@@ -16,7 +16,7 @@ MATCH void Scene_DaunaMineAdultPart1Run(void) {
 
         case 1:
             if (g_ScriptVarsReq.byte == 0xD) {
-                func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 7);
+                Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 7);
                 Game_BattleStartScripted(7);
                 g_ScenarioState.step = 2;
             }

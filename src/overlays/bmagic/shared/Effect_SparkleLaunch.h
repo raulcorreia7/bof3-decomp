@@ -4,7 +4,7 @@
 
 /* Waits out the launch delay of the current sparkle. */
 /* Effect_SparkleLaunch (magic070, magic071, magic072, magic073, magic074, magic162, magic168) */
-MATCH static void Effect_SparkleLaunch(void) {
+MATCH void Effect_SparkleLaunch(void) {
     PartyMember* battler;
 
     if (--EFFECT_SPARKLE_TASK->timer_05 == 0) {

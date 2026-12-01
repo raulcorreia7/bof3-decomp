@@ -1,11 +1,11 @@
 /* Turns the character and claims a type 0x1B spawned actor slot; verify every image after a change. */
-MATCH static void PlChar_StartSpawnedActorTurn(void) {
+MATCH void PlChar_StartSpawnedActorTurn(void) {
     u8 slot;
 
     if (!(SELF(Actor)->direction & 1)) {
         SELF(Actor)->direction = (SELF(Actor)->direction - 1) & 7;
     }
-    slot                          = func_8019601C();
+    slot                          = Actor_FindFreeSpawned();
     SELF(Actor)->param.actor_slot = slot;
     if (SELF(Actor)->param.actor_slot != GAME_NONE) {
         g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;

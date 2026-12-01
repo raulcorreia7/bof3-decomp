@@ -4,21 +4,21 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptPeco.h"
 
-MATCH static void PlChar_RunAnimation(void) {
+MATCH void PlChar_RunAnimation(void) {
     Script_AnimStepLoop();
 }
 
 /* func_801CE84C */
-MATCH static void PlChar_RunPersonalActionMode(void) {
+MATCH void PlChar_RunPersonalActionMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPersonalActionModeHandlers, 2, g_Self);
 }
 
 /* func_801CE890 */
-MATCH static void PlChar_RunPersonalActionSubMode(void) {
+MATCH void PlChar_RunPersonalActionSubMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPersonalActionSubModeHandlers, 3, g_Self);
 }
 
-MATCH static void PlChar_FaceFreeDirection(void) {
+MATCH void PlChar_FaceFreeDirection(void) {
     CHAR_FACE_FREE_DIRECTION(func_801CF3C0, PlChar_ProbeFacingClearance);
 }
 

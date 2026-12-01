@@ -8,14 +8,14 @@ MATCH static void Scene_CedarWoodsBunyanPart1Run(void) {
         case 0:
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             SND_BGMPlay(15, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-            func_801C601C(0);
+            Area_ScrollStartRoute(0);
             g_ScenarioState.step = 1;
             break;
         case 1:
             if (g_AreaCameraMoving != 0 || g_ScriptVars[0] != 3) {
                 break;
             }
-            func_801C16B8();
+            Char_RebuildPartyStats();
             g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
             SYS_SetFlag(g_SceneFlags, 0x1F);
             g_ScriptVars[0] = 0;
@@ -48,7 +48,7 @@ MATCH static void Scene_CedarWoodsBunyanPart1Run(void) {
                 g_GameFlags ^= 0x80;
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();
-                func_801A78F8();
+                Scene_RequestChapterAdvance();
             }
             break;
     }

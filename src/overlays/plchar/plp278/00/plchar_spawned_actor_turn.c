@@ -4,14 +4,14 @@
 #include "overlays/plchar/shared/PlChar_RunStepScriptNinaAdult.h"
 
 /* func_801CFA64 */
-MATCH static void PlChar_RunSpawnedActorTurnMode(void) {
+MATCH void PlChar_RunSpawnedActorTurnMode(void) {
     SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeHandlers, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_ClaimSpawnedSlotStep.h"
 
 /* func_801CFAA8 */
-MATCH static void PlChar_StartSpawnedActorTurn(void) {
+MATCH void PlChar_StartSpawnedActorTurn(void) {
     PlChar_ClaimSpawnedSlotStep();
 }
 

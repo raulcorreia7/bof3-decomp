@@ -144,47 +144,47 @@ MATCH void Scene_ModeEnterArea(void) {
             g_ScriptVars[0]          = 0;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
-                    func_801C1E3C(2);
+                    Game_ScenarioDispatch(2);
                     Scene_RunScenario(0xA);
                     break;
                 case 8:
-                    func_801C1E3C(2);
-                    func_801C1E3C(7);
+                    Game_ScenarioDispatch(2);
+                    Game_ScenarioDispatch(7);
                     Scene_RunScenario(0xB);
                     break;
                 case 9:
-                    func_801C1E3C(2);
-                    func_801C1E3C(8);
+                    Game_ScenarioDispatch(2);
+                    Game_ScenarioDispatch(8);
                     Scene_RunScenario(0xB);
                     break;
                 case 10:
-                    func_801C1E3C(2);
+                    Game_ScenarioDispatch(2);
                     Scene_RunScenario(0xC);
                     break;
                 case 11:
                 case 12:
                     break;
                 case 13:
-                    func_801C1E3C(7);
+                    Game_ScenarioDispatch(7);
                     Scene_RunScenario(0xA);
                     break;
                 case 14:
-                    func_801C1E3C(8);
+                    Game_ScenarioDispatch(8);
                     Scene_RunScenario(0xA);
                     break;
                 case 15:
                     break;
                 case 16:
-                    func_801C1E3C(7);
-                    func_801C1E3C(8);
+                    Game_ScenarioDispatch(7);
+                    Game_ScenarioDispatch(8);
                     Scene_RunScenario(0xB);
                     break;
                 case 17:
-                    func_801C1E3C(7);
+                    Game_ScenarioDispatch(7);
                     Scene_RunScenario(0xC);
                     break;
                 case 18:
-                    func_801C1E3C(8);
+                    Game_ScenarioDispatch(8);
                     Scene_RunScenario(0xC);
                     break;
             }
@@ -236,11 +236,11 @@ MATCH void Scene_ModeEnterArea(void) {
             g_AreaCameraOffsetZ += 0xA80;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
-                    func_801C1E3C(1);
+                    Game_ScenarioDispatch(1);
                     Scene_RunScenario(2);
                     break;
                 case 8:
-                    func_801C1E3C(2);
+                    Game_ScenarioDispatch(2);
                     Scene_RunScenario(4);
                     break;
                 case 9:
@@ -248,18 +248,18 @@ MATCH void Scene_ModeEnterArea(void) {
                 case 12:
                     break;
                 case 10:
-                    func_801C1E3C(2);
+                    Game_ScenarioDispatch(2);
                     Scene_RunScenario(3);
                     break;
                 case 13:
-                    func_801C1E3C(0);
+                    Game_ScenarioDispatch(0);
                     Scene_RunScenario(2);
                     break;
                 case 14:
                 case 16:
                     break;
                 case 15:
-                    func_801C1E3C(0);
+                    Game_ScenarioDispatch(0);
                     Scene_RunScenario(3);
                     break;
                 case 17:
@@ -275,13 +275,13 @@ MATCH void Scene_ModeEnterArea(void) {
             g_ScriptVars[0]          = 0;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
-                    func_801C1E3C(0);
+                    Game_ScenarioDispatch(0);
                     Scene_RunScenario(0);
                     break;
                 case 10:
                     break;
                 case 15:
-                    func_801C1E3C(0);
+                    Game_ScenarioDispatch(0);
                     Scene_RunScenario(1);
                     break;
             }
@@ -292,15 +292,15 @@ MATCH void Scene_ModeEnterArea(void) {
             Area_ScrollStartRoute(2);
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
-                    func_801C1E3C(1);
+                    Game_ScenarioDispatch(1);
                     Scene_RunScenario(2);
                     break;
                 case 10:
-                    func_801C1E3C(2);
+                    Game_ScenarioDispatch(2);
                     Scene_RunScenario(3);
                     break;
                 case 15:
-                    func_801C1E3C(0);
+                    Game_ScenarioDispatch(0);
                     Scene_RunScenario(3);
                     break;
             }

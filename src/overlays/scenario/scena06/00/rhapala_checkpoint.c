@@ -105,7 +105,7 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
         case 3:
             if (g_ScriptVars[0] == 0xF) {
                 g_ScenarioState.step = 4;
-                D_80146258 |= 8;
+                g_GameFlags |= 8;
             }
             break;
         case 4:
@@ -146,7 +146,7 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
             break;
         case 7:
             g_ScenarioState.step = 8;
-            D_80146258 ^= 8;
+            g_GameFlags ^= 8;
             break;
         case 8:
             if (g_ScriptVars[0] == 9) {

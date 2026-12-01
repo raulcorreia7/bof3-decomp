@@ -45,8 +45,6 @@ void Area_WorldMapDrawHud(s16 x, s16 y);
 
 #include "overlays/area/shared/world_cloud.h"
 
-void func_801A4BC0(s32 column, s32 row, s32 code);
-
 void Actor_SetScreenBottom(void);
 void Actor_SlideScreenLeft(void);
 void Actor_SlideScreenX(void);

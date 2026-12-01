@@ -473,7 +473,7 @@ MATCH static void func_801F8618(void) {
         for (i = 0; i < g_PartySize; i++) {
             g_Game.members[i].unk_29 = g_AreaDrawMode;
         }
-        func_80196070();
+        Actor_Clear();
         return;
     }
     Scene_DrawDarkenLayer();
@@ -1062,7 +1062,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 g_SpawnedActors[slot].type         = 0xAF;
             }
             Scene_BandSpawn(TO_COORD_HALF(46), TO_COORD(109), 2, 3, 3);
-            func_801C1DF0(3);
+            Scene_RunScenario(3);
             Scene_SetupParty(0xA);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
         }
@@ -1078,7 +1078,7 @@ MATCH void Scene_ModeEnterArea(void) {
         if (SYS_TestFlag(g_SceneFlags, 0x13)) {
             if (!SYS_TestFlag(g_SceneFlags, 0x14)) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-                func_801C1DF0(2);
+                Scene_RunScenario(2);
                 Scene_SetupParty(0x13);
             } else if (!SYS_TestFlag(g_SceneFlags, 0x15)) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -1138,7 +1138,7 @@ MATCH static void func_801FA6BC(u8 point) {
     x = LOH(D_801FE608[row + 4]) << 8;
     y = LOH(D_801FE608[row + 6]) << 8;
     g_Game.walk_flags &= ~AREA_WALK_ACCEPT_LOCK;
-    func_801BFE34(x, y, D_801FE608[row + 9]);
+    Game_BattleStartEncounter(x, y, D_801FE608[row + 9]);
     g_AreaDrawMode           = GFX_LAYER_BATTLE_SCENE;
     g_ScenarioState.state_04 = 2;
     g_ScenarioState.step     = 0;
@@ -1171,7 +1171,7 @@ MATCH static void func_801FA9DC(void) {
                 u8* flags;
 
                 SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO);
-                func_8019FA28(AREA_ID_DESERT_OF_DEATH_MAP, TO_COORD(0x1000), TO_COORD(0x1400), FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_DESERT_OF_DEATH_MAP, TO_COORD(0x1000), TO_COORD(0x1400), FACING_UP_RIGHT);
                 flags                          = &g_ScenarioState.flags_01;
                 g_SaveData.return_point.facing = FACING_UP_RIGHT;
                 g_SaveData.desert.clock        = 0;
@@ -1217,7 +1217,7 @@ MATCH static void func_801FA9DC(void) {
 
                 Game_ClearScriptActive();
                 SYS_ClearFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO);
-                func_8019FA28(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 flags                    = &g_ScenarioState.flags_01;
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
@@ -1232,15 +1232,15 @@ MATCH static void func_801FA9DC(void) {
                 if (g_ScenarioState.step == 20) {
                     SYS_ClearFlag(g_SceneEventFlags, 0x77);
                     g_SaveData.return_point.pending = 0;
-                    func_8019FA28(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 } else {
                     SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 2);
                     SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 3);
-                    func_8019FA28(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                     g_GameEntryMode = GAME_NONE;
                 }
                 SYS_SetFlag(g_SceneEventFlags, 0x8A);
-                D_80143F1D               = 0xFF;
+                g_GameRequestType        = 0xFF;
                 g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
@@ -1285,7 +1285,7 @@ MATCH static void Scene_Mode2Run(void) {
         case 2:
             break;
         case 3:
-            func_801C7A54(D_801FE608[g_SpawnedActors[D_801FE748].link * 10 + 9]);
+            Game_BattleStartScripted(D_801FE608[g_SpawnedActors[D_801FE748].link * 10 + 9]);
             g_ScenarioState.timer_06 = 0x78;
             g_ScenarioState.step     = 4;
             break;
@@ -1417,9 +1417,9 @@ MATCH static void func_801FAFA8(void) {
             break;
         case 24:
             SYS_SetFlag(g_SceneFlags, 2);
-            func_8019FA28(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x3E0000, 0x210000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x3E0000, 0x210000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameEntryMode      = GAME_NONE;
-            D_80143F1D           = 0xFF;
+            g_GameRequestType    = 0xFF;
             g_GamePrevSelection  = 0x8E;
             g_ScenarioState.step = 0x19;
             break;
@@ -1434,7 +1434,7 @@ MATCH static void func_801FAFA8(void) {
             break;
         case 26:
             if (g_ScriptVars[0] == 5) {
-                func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x440000, 0x38000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x440000, 0x38000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 g_GameEntryMode      = 0;
                 g_ScenarioState.step = 0x1B;
             }
@@ -1470,14 +1470,14 @@ MATCH static void func_801FAFA8(void) {
         case 41:
             if (g_ScriptVars[0] == 0xC) {
                 SYS_SetFlag(g_SceneFlags, 5);
-                func_8019FA28(AREA_ID_JUNK_TOWN, 0x140000, 0x10000, AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_JUNK_TOWN, 0x140000, 0x10000, AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_ScenarioState.step = 0x2A;
                 g_GamePrevSelection  = g_SndBGMId;
             }
             break;
         case 42:
             if (g_ScriptVars[0] == 0xE) {
-                func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x250000, 0x3A0000, AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x250000, 0x3A0000, AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 g_ScenarioState.step = 0x2B;
             }
             break;
@@ -1491,8 +1491,8 @@ MATCH static void func_801FAFA8(void) {
             break;
         case 50:
             SYS_SetFlag(g_SceneFlags, 7);
-            func_8019FA28(AREA_ID_DAUNA_MINE_WORKER, 0x1A0000, 0x170000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
-            D_80143F1D           = 0xFF;
+            Game_RequestAreaChange(AREA_ID_DAUNA_MINE_WORKER, 0x1A0000, 0x170000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+            g_GameRequestType    = 0xFF;
             g_GamePrevSelection  = 0x8E;
             g_ScenarioState.step = 0x33;
             break;
@@ -1507,7 +1507,7 @@ MATCH static void func_801FAFA8(void) {
             if (g_ScriptVars[0] == 2) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SceneFlags, 8);
-                func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0xA0000, 0x78000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
+                Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0xA0000, 0x78000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
             }

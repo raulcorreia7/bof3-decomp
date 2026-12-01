@@ -6,11 +6,11 @@
 MATCH static void Scene_YggdrasilMasterPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
-            if (D_8014625A & 7) {
+            if (g_AreaWalkFlags & 7) {
                 break;
             }
-            D_80146258 |= 8;
-            func_801C601C(1);
+            g_GameFlags |= 8;
+            Area_ScrollStartRoute(1);
             Scene_SetupParty(5);
             g_ScenarioState.step = 2;
             break;
@@ -22,7 +22,7 @@ MATCH static void Scene_YggdrasilMasterPart1Run(void) {
             g_ScriptVars[2]      = 0;
             g_ScenarioState.step = 3;
             SYS_SetFlag(g_SceneFlags, 2);
-            func_8019FA28(AREA_ID_PLANT, 0x540000, 0x640000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
+            Game_RequestAreaChange(AREA_ID_PLANT, 0x540000, 0x640000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
             break;
         case 3:
             if (g_AreaCameraMoving) {
@@ -51,7 +51,7 @@ MATCH static void Scene_YggdrasilMasterPart1Run(void) {
             if (*g_ScriptVars != 0x12) {
                 break;
             }
-            D_80146258 ^= 8;
+            g_GameFlags ^= 8;
             SYS_SetFlag(g_SceneFlags, 3);
             SYS_ClearFlag(g_SceneFlags, 0x25);
             Game_ClearScriptActive();
@@ -61,7 +61,7 @@ MATCH static void Scene_YggdrasilMasterPart1Run(void) {
         case 10:
             g_ScenarioState.step = 0xB;
             SYS_SetFlag(g_SceneFlags, 4);
-            func_8019FA28(AREA_ID_PLANT, 0x3F8000, 0x140000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+            Game_RequestAreaChange(AREA_ID_PLANT, 0x3F8000, 0x140000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             break;
         case 11:
             if (*g_ScriptVars != 0xB) {
@@ -168,7 +168,7 @@ MATCH static void Scene_YggdrasilMasterPart2Run(void) {
             break;
         case 11:
             if ((u8)SND_XAIsIdle() != 0) {
-                func_801C1DF0(5);
+                Scene_RunScenario(5);
                 g_ScenarioState.step = 0xC;
                 SYS_SetFlag(g_SceneFlags, 6);
             }
@@ -199,7 +199,7 @@ MATCH static void Scene_YggdrasilMasterPart3Run(void) {
         case 0:
             g_ScenarioState.step = 1;
             SYS_SetFlag(g_SceneFlags, 7);
-            func_8019FA28(AREA_ID_PLANT, 0x490000, 0x238000, 0x88);
+            Game_RequestAreaChange(AREA_ID_PLANT, 0x490000, 0x238000, 0x88);
             break;
         case 1:
             g_ScenarioState.step = 2;
@@ -240,7 +240,7 @@ MATCH static void Scene_YggdrasilMasterPart3Run(void) {
             if (g_ScriptVars[0] == 7) {
                 g_ScriptVars[2]      = 1;
                 g_ScenarioState.step = 12;
-                func_8019FA28(AREA_ID_PLANT, 0x248000, 0x210000, 0x8A);
+                Game_RequestAreaChange(AREA_ID_PLANT, 0x248000, 0x210000, 0x8A);
             }
             break;
         case 12:
@@ -290,10 +290,10 @@ MATCH static void Scene_YggdrasilMasterPart3Run(void) {
                 SYS_SetFlag(g_SceneFlags, 8);
                 switch (g_ScriptVars[1]) {
                     case 1:
-                        func_8019FA28(AREA_ID_PLANT, 0x80000, 0x378000, 0x8B);
+                        Game_RequestAreaChange(AREA_ID_PLANT, 0x80000, 0x378000, 0x8B);
                         break;
                     case 2:
-                        func_8019FA28(AREA_ID_PLANT, 0x1A0000, 0x2F0000, 0x8C);
+                        Game_RequestAreaChange(AREA_ID_PLANT, 0x1A0000, 0x2F0000, 0x8C);
                         break;
                 }
             }
@@ -318,14 +318,14 @@ MATCH static void Scene_YggdrasilMasterPart3Run(void) {
             if (g_ScriptVars[0] == 7) {
                 g_ScenarioState.step = 32;
                 g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-                func_8019FA28(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0x3F0000, 0x58000, AREA_ENTRY_MAP_LOADING);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0x3F0000, 0x58000, AREA_ENTRY_MAP_LOADING);
             }
             break;
         case 32:
             if (g_ScriptVars[0] == 5) {
                 g_ScenarioState.step = 33;
                 g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-                func_8019FA28(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0xE0000, 0x148000, AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0xE0000, 0x148000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             }
             break;
         case 33:

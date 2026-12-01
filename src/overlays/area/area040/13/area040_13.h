@@ -25,6 +25,4 @@ extern u8 D_801F4970[];
 /* The event's lookup table of pad-direction overrides, indexed by the held pad's top nibble. */
 extern u8 D_801F4984[];
 
-void func_801A4BC0(s32 x, s32 y, s32 value);
-
 #endif

@@ -64,10 +64,7 @@ extern u8 D_80144F5B;
 extern u8 D_80144F5C;
 extern u8 D_80144F5F;
 
-s32 func_8019601C();
-
 extern u16      D_8014600E;
-extern u16      D_80146258;
 extern s8       D_801FD004[4];
 extern s8       D_801FD008[2];
 extern u8       D_801FD030;
@@ -88,5 +85,13 @@ extern Callback g_SceneScenario3TestCellTriggerHandlers[];
 
 /* func_801F7FFC */
 void Scene_ArmBuildQuad(Scena03Quad* quad);
+
+void Scene_ModeEnterArea(void);
+void Scene_ModeRun(void);
+void func_801F8DE4(void);
+void Party_JoinNinaYoung(void);
+void Party_ResetToRyuYoung(void);
+void Scene_Mode7BeginWithMessage(void);
+void Scene_RemoveNina(void);
 
 #endif

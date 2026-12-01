@@ -25,8 +25,8 @@ MATCH void Area_SlideStart(void) {
     } else {
         SELF(Actor)->header.step++;
         SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.value];
-        func_801A4BC0(0x29, D_801F42C8[SELF(Actor)->param.value], 0x50);
-        func_801A4BC0(0x29, D_801F42C8[SELF(Actor)->param.value] + 1, 0x50);
+        Area_CellSetCode(0x29, D_801F42C8[SELF(Actor)->param.value], 0x50);
+        Area_CellSetCode(0x29, D_801F42C8[SELF(Actor)->param.value] + 1, 0x50);
     }
     SELF(Actor)->pos.x.fixed = -0x2B80;
     SELF(Actor)->pos.y.fixed = (SELF(Actor)->pos.y.fixed << 7) - 0x4040;

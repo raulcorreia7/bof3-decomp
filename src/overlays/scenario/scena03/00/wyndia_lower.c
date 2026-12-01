@@ -86,7 +86,7 @@ MATCH static void Scene_WyndiaLowerRun(void) {
         case 10:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.step = 5;
-                D_80146258 &= ~0x100;
+                g_GameFlags &= ~0x100;
             }
             break;
     }

@@ -167,7 +167,7 @@ MATCH static void Scene_SmallSparkleRingTighten(void) {
     SELF(Actor)->sort_key    = count;
     SELF(Actor)->frame_cells = timer;
     if (timer == 0) {
-        func_80196070();
+        Actor_Clear();
     }
 }
 
@@ -891,7 +891,7 @@ MATCH static void func_801F9B68(void) {
     SELF(Actor)->vel.z -= 1048576;
     func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 0);
     if (SELF(Actor)->pos.y.fixed == 0x360000) {
-        func_80196070();
+        Actor_Clear();
     }
 }
 
@@ -914,7 +914,7 @@ MATCH static void func_801F9C58(void) {
     SELF(Actor)->vel.z -= 2097152;
     func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 0);
     if (SELF(Actor)->pos.x.fixed == 0xF0000) {
-        func_80196070();
+        Actor_Clear();
     }
 }
 
@@ -936,7 +936,7 @@ MATCH static void func_801F9D30(void) {
     SELF(Actor)->vel.z -= 2097152;
     func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 4);
     if (SELF(Actor)->pos.y.fixed > 0x18FFFF) {
-        func_80196070();
+        Actor_Clear();
     }
 }
 

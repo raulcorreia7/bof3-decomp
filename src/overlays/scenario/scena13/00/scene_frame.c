@@ -271,8 +271,8 @@ MATCH void Scene_ModeEnterArea(void) {
             g_ScenarioState.step     = 0xA;
         }
         if (g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0xD) != 0 && SYS_TestFlag(g_SceneFlags, 0xE) == 0) {
-            func_801C1DF0(4);
-            func_801BE1B0(0);
+            Scene_RunScenario(4);
+            Scene_SetupParty(0);
         }
     }
 
@@ -282,11 +282,11 @@ MATCH void Scene_ModeEnterArea(void) {
         g_AreaCameraOffsetZ  = 0x5DC;
     }
     if (g_GameAreaId == AREA_ID_RELAY_POINT_A_PORTAL && g_GameCellType == 4 && SYS_TestFlag(g_SceneFlags, 0xC) == 0) {
-        func_801BE1B0(2);
+        Scene_SetupParty(2);
         SYS_SetFlag(g_SceneFlags, 0xC);
     }
     if (g_GameAreaId == AREA_ID_KOMBINAT_ARRIVAL && SYS_TestFlag(g_SceneFlags, 0) == 0) {
-        func_801BE1B0(0);
+        Scene_SetupParty(0);
         g_AreaCameraAngle.vx     = -0x386;
         g_AreaCameraAngle.vz     = 0x150;
         g_ScenarioState.state_04 = 1;
@@ -298,7 +298,7 @@ MATCH void Scene_ModeEnterArea(void) {
             if (SYS_TestFlag(g_SceneFlags, 0x11) == 0) {
                 g_AreaCameraAngle.vx = -0x2C0;
                 g_AreaCameraAngle.vz = 0x10E;
-                D_801FBFEC           = func_8019601C();
+                D_801FBFEC           = Actor_FindFreeSpawned();
                 if (D_801FBFEC != 0xFF) {
                     g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type           = 0x13;
@@ -312,15 +312,15 @@ MATCH void Scene_ModeEnterArea(void) {
                 g_AreaDrawFlags = 0;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
             } else if (SYS_TestFlag(g_SceneFlags, 0x13) == 0) {
-                func_801C1DF0(6);
-                func_801BE1B0(6);
+                Scene_RunScenario(6);
+                Scene_SetupParty(6);
                 SYS_SetFlag(g_SceneFlags, 0x13);
             }
         }
         if (g_GameCellType == 2) {
             if (SYS_TestFlag(g_SceneFlags, 0x11) == 0) {
-                func_801C1DF0(5);
-                func_801BE1B0(3);
+                Scene_RunScenario(5);
+                Scene_SetupParty(3);
             } else if (SYS_TestFlag(g_SceneFlags, 0x12) == 0) {
                 func_801F3E60(0);
             }
@@ -331,7 +331,7 @@ MATCH void Scene_ModeEnterArea(void) {
         SYS_SetFlag(g_SceneFlags, 0x1F);
         if (g_GameCellType == 2 && SYS_TestFlag(g_SceneFlags, 0x17) == 0) {
             SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x10);
-            func_801BE1B0(0);
+            Scene_SetupParty(0);
             g_ScenarioState.state_04 = 7;
             g_ScenarioState.step     = 0;
         }
@@ -339,23 +339,23 @@ MATCH void Scene_ModeEnterArea(void) {
 
     if (g_GameAreaId == AREA_ID_COLONY_OUTSIDE) {
         if (g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 7) == 0) {
-            func_801BE1B0(5);
+            Scene_SetupParty(5);
             g_ScenarioState.state_04 = 3;
             g_ScenarioState.step     = 0;
         }
         if (g_GameCellType == 4 && SYS_TestFlag(g_SceneFlags, 8) == 0) {
-            func_801BE1B0(6);
+            Scene_SetupParty(6);
             SYS_SetFlag(g_SceneFlags, 8);
         }
     }
 
     if (g_GameAreaId == AREA_ID_KOMBINAT_CAMP) {
         if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
-            func_801C1DF0(1);
-            func_801BE1B0(0);
+            Scene_RunScenario(1);
+            Scene_SetupParty(0);
             func_801F8C1C();
             g_AreaCameraOffsetZ = -0xE00;
-            D_801FBFEC          = func_8019601C();
+            D_801FBFEC          = Actor_FindFreeSpawned();
             if (D_801FBFEC != 0xFF) {
                 g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[D_801FBFEC].type           = 0x31;
@@ -366,8 +366,8 @@ MATCH void Scene_ModeEnterArea(void) {
                 g_SpawnedActors[D_801FBFEC].layer          = 0x1E;
             }
         } else if (SYS_TestFlag(g_SceneFlags, 3) != 0 && SYS_TestFlag(g_SceneFlags, 4) == 0) {
-            func_801C1DF0(2);
-            func_801BE1B0(2);
+            Scene_RunScenario(2);
+            Scene_SetupParty(2);
             func_801F8D0C();
         }
     }
@@ -387,7 +387,7 @@ MATCH static void Scene_ModeIdle(void) {
 MATCH static void Scene_Mode1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
-            D_801FBFEC = func_8019601C();
+            D_801FBFEC = Actor_FindFreeSpawned();
             if (D_801FBFEC != 0xFF) {
                 g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[D_801FBFEC].type           = 0x13;
@@ -416,7 +416,7 @@ MATCH static void Scene_Mode1Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0] = 0;
                 SYS_SetFlag(g_SceneFlags, 0);
-                func_8019FA28(AREA_ID_KOMBINAT_ARRIVAL, 0x4E0000, 0x2C8000, FACING_UP);
+                Game_RequestAreaChange(AREA_ID_KOMBINAT_ARRIVAL, 0x4E0000, 0x2C8000, FACING_UP);
                 g_GameRequestType    = GAME_NONE;
                 g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 4;
@@ -444,12 +444,12 @@ MATCH static void Scene_Mode1Run(void) {
 MATCH static void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
-            func_8019FA28(AREA_ID_KOMBINAT_CAMP, TO_COORD(19), TO_COORD(25), FACING_UP);
+            Game_RequestAreaChange(AREA_ID_KOMBINAT_CAMP, TO_COORD(19), TO_COORD(25), FACING_UP);
             g_ScenarioState.step = 1;
             break;
         case 1:
             if (g_ScriptVars[0] == 3) {
-                D_801FBFEC = func_8019601C();
+                D_801FBFEC = Actor_FindFreeSpawned();
                 if (D_801FBFEC != 0xFF) {
                     g_SpawnedActors[D_801FBFEC].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type         = 0x75;
@@ -461,7 +461,7 @@ MATCH static void Scene_Mode2Run(void) {
         case 2:
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 2);
-                func_8019FA28(AREA_ID_KOMBINAT_CAMP, TO_COORD(60) + COORD_HALF, TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_KOMBINAT_CAMP, TO_COORD(60) + COORD_HALF, TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GameEntryMode      = GAME_NONE;
                 g_GamePrevSelection  = GAME_NONE;
                 g_ScenarioState.step = 3;
@@ -469,7 +469,7 @@ MATCH static void Scene_Mode2Run(void) {
             break;
         case 3:
             if (g_ScriptVars[0] == 2) {
-                D_801FBFEC = func_8019601C();
+                D_801FBFEC = Actor_FindFreeSpawned();
                 if (D_801FBFEC != 0xFF) {
                     g_SpawnedActors[D_801FBFEC].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type         = 0x75;
@@ -480,13 +480,13 @@ MATCH static void Scene_Mode2Run(void) {
         case 4:
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 3);
-                func_8019FA28(AREA_ID_KOMBINAT_CAMP, TO_COORD(19), TO_COORD(19), FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_KOMBINAT_CAMP, TO_COORD(19), TO_COORD(19), FACING_RIGHT);
                 g_ScenarioState.step = 5;
             }
             break;
         case 5:
             if (g_ScriptVars[0] == 5) {
-                D_801FBFEC = func_8019601C();
+                D_801FBFEC = Actor_FindFreeSpawned();
                 if (D_801FBFEC != 0xFF) {
                     g_SpawnedActors[D_801FBFEC].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type         = 0x75;
@@ -498,7 +498,7 @@ MATCH static void Scene_Mode2Run(void) {
         case 6:
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 4);
-                func_8019FA28(AREA_ID_KOMBINAT_CAMP, TO_COORD(60) + COORD_HALF, TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_KOMBINAT_CAMP, TO_COORD(60) + COORD_HALF, TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 g_GamePrevSelection  = GAME_NONE;
                 g_ScenarioState.step = 7;
             }
@@ -519,7 +519,7 @@ MATCH static void Scene_Mode2Run(void) {
             break;
         case 9:
             if (--g_ScenarioState.timer_06 == 0) {
-                func_801C1DF0(3);
+                Scene_RunScenario(3);
                 SND_XAStartStream(0, 1);
                 SYS_SetFlag(g_SceneFlags, 5);
                 g_ScenarioState.step = 10;
@@ -527,8 +527,8 @@ MATCH static void Scene_Mode2Run(void) {
             break;
         case 10:
             if ((u8)SND_XAIsIdle() != 0) {
-                func_801C16B8();
-                func_8019FA28(AREA_ID_KOMBINAT_WORLD_MAP, TO_COORD(51), TO_COORD(55), FACING_UP);
+                Char_RebuildPartyStats();
+                Game_RequestAreaChange(AREA_ID_KOMBINAT_WORLD_MAP, TO_COORD(51), TO_COORD(55), FACING_UP);
                 g_GameRequestType    = GAME_NONE;
                 g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 11;
@@ -565,7 +565,7 @@ MATCH static void Scene_Mode3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScriptVars[0] == 2) {
-                D_801FBFEC = func_8019601C();
+                D_801FBFEC = Actor_FindFreeSpawned();
                 if (D_801FBFEC != 0xFF) {
                     g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type           = 0x13;
@@ -588,7 +588,7 @@ MATCH static void Scene_Mode3Run(void) {
             break;
         case 2:
             if (g_ScriptVars[0] == 3) {
-                D_801FBFEC = func_8019601C();
+                D_801FBFEC = Actor_FindFreeSpawned();
                 if (D_801FBFEC != 0xFF) {
                     g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type           = 0x13;
@@ -618,13 +618,13 @@ MATCH static void Scene_Mode3Run(void) {
             break;
         case 5:
             Game_ClearScriptActive();
-            func_801BE1B0(7);
+            Scene_SetupParty(7);
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
             break;
         case 10:
             Item_VitalRemove(0xB);
-            func_801C601C(2);
+            Area_ScrollStartRoute(2);
             g_ScenarioState.step = 11;
             break;
         case 11:
@@ -650,7 +650,7 @@ MATCH static void Scene_Mode3Run(void) {
                 g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_AreaCameraAngle.vx = -0x344;
                 g_AreaCameraAngle.vz = 0x3A2;
-                D_801FBFEC           = func_8019601C();
+                D_801FBFEC           = Actor_FindFreeSpawned();
                 if (D_801FBFEC != 0xFF) {
                     g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type           = 0x13;
@@ -665,7 +665,7 @@ MATCH static void Scene_Mode3Run(void) {
         case 13:
             if (!(g_SpawnedActors[D_801FBFEC].header.flags & 1) && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 9);
-                func_8019FA28(AREA_ID_COLONY_OUTSIDE, TO_COORD_HALF(63), TO_COORD(94), 0x88);
+                Game_RequestAreaChange(AREA_ID_COLONY_OUTSIDE, TO_COORD_HALF(63), TO_COORD(94), 0x88);
                 g_SndBGMId               = 0x5C;
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
@@ -674,7 +674,7 @@ MATCH static void Scene_Mode3Run(void) {
         case 20:
             if (g_ScriptVars[0] == 1) {
                 Game_SetScriptActive();
-                func_8019FA28(AREA_ID_URKAN_TAPA_WORLD_MAP, TO_COORD(19), TO_COORD(37), AREA_ENTRY_MAP_LOADING);
+                Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, TO_COORD(19), TO_COORD(37), AREA_ENTRY_MAP_LOADING);
                 g_GameRequestType    = 1;
                 g_ScenarioState.step = 21;
             }
@@ -689,7 +689,7 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
             } else {
-                slot = func_8019601C();
+                slot = Actor_FindFreeSpawned();
                 if (slot != 0xFF) {
                     g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[slot].type         = 0x80;
@@ -702,7 +702,7 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
             } else {
-                func_8019FA28(AREA_ID_RELAY_POINT_A_PORTAL, TO_COORD_HALF(12), TO_COORD(88), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_RELAY_POINT_A_PORTAL, TO_COORD_HALF(12), TO_COORD(88), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GameEntryMode      = 0;
                 g_ScenarioState.step = 24;
             }

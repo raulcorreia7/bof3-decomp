@@ -26,7 +26,7 @@ MATCH static void Scene_Battle11Run(void) {
         case 3:
             if (g_ScriptVars[0] == 0x42) {
                 SYS_SetFlag(g_SceneFlags, 0x17);
-                func_801BFE34(TO_COORD(59), TO_COORD_HALF(72), 0xB);
+                Game_BattleStartEncounter(TO_COORD(59), TO_COORD_HALF(72), 0xB);
                 g_ScenarioState.step = 4;
             }
             break;

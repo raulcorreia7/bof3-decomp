@@ -23,17 +23,17 @@ MATCH static void Scene_ModeEnterArea(void) {
                 case 0:
                     g_Characters[g_CharSlot[5]].party_flags &= 0xFE;
                     g_Characters[g_CharSlot[6]].party_flags &= 0xFE;
-                    func_801C1E3C(0);
+                    Game_ScenarioDispatch(0);
                     break;
                 case 1:
                     g_Characters[g_CharSlot[6]].party_flags &= 0xFE;
                     g_Characters[g_CharSlot[2]].party_flags &= 0xFE;
-                    func_801C1E3C(1);
+                    Game_ScenarioDispatch(1);
                     break;
                 case 2:
                     g_Characters[g_CharSlot[2]].party_flags &= 0xFE;
                     g_Characters[g_CharSlot[5]].party_flags &= 0xFE;
-                    func_801C1E3C(2);
+                    Game_ScenarioDispatch(2);
                     break;
             }
         }
@@ -50,33 +50,33 @@ MATCH static void Scene_ModeEnterArea(void) {
                 case 0:
                     break;
                 case 1:
-                    func_801C1E3C(6);
-                    func_801C1DF0(7);
+                    Game_ScenarioDispatch(6);
+                    Scene_RunScenario(7);
                     break;
                 case 2:
-                    func_801C1E3C(4);
-                    func_801C1DF0(7);
+                    Game_ScenarioDispatch(4);
+                    Scene_RunScenario(7);
                     break;
                 case 3:
-                    func_801C1E3C(6);
-                    func_801C1DF0(8);
+                    Game_ScenarioDispatch(6);
+                    Scene_RunScenario(8);
                     break;
                 case 4:
-                    func_801C1E3C(4);
-                    func_801C1DF0(8);
+                    Game_ScenarioDispatch(4);
+                    Scene_RunScenario(8);
                     break;
                 case 5:
                     break;
                 case 6:
-                    func_801C1E3C(7);
-                    func_801C1DF0(9);
+                    Game_ScenarioDispatch(7);
+                    Scene_RunScenario(9);
                     break;
             }
         }
     }
     if (g_GameAreaId == AREA_ID_CAMP_BEFORE_ANGEL_TOWER) {
         if (!SYS_TestFlag(g_SceneFlags, 0xB)) {
-            func_801C1DF0(0);
+            Scene_RunScenario(0);
             SCRIPT_VARS_CLEAR_ALL();
         }
         if (SYS_TestFlag(g_SceneFlags, 0xE) && !SYS_TestFlag(g_SceneFlags, 0x11)) {
@@ -138,7 +138,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             case 3:
                 break;
             case 4:
-                func_801BFE34(TO_COORD(0x1D), TO_COORD(0x3E), 0x1B);
+                Game_BattleStartEncounter(TO_COORD(0x1D), TO_COORD(0x3E), 0x1B);
                 break;
         }
     }

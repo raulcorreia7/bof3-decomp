@@ -23,7 +23,5 @@ segments:
     subsegments:
       - [0x1500, bin, g_PlCharGarrRouteModeHandlers]
       - [0x1514, bin, g_PlCharRyuAdultRouteModeHandlers]
-      - [0x1520, bin, g_PlCharWalkProbeModeHandlers]
-      - [0x152C, bin, g_PlCharRouteModeHandlers]
-      - [0x1538, bin, g_PlCharCharacterModeHandlers]
+      - [0x1520, .data, plchar_walk_probe_mode_handlers]
   - [0x1544]

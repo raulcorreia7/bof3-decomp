@@ -397,7 +397,7 @@ MATCH static void Area_LighthouseTrailFollow(void) {
     Area_LighthouseDrawFan((s32*)AREA_LIGHTHOUSE_TRAIL->slots, 128, 128, 0);
     PopMatrix();
     if (--SELF(Actor)->vel.x == 0) {
-        func_80196070();
+        Actor_Clear();
     }
 }
 
@@ -463,7 +463,7 @@ MATCH static void Area_LighthouseScatterSpread(void) {
     frame       = work->vel.x + 1;
     work->vel.x = frame;
     if (frame >= 0xB9) {
-        func_80196070();
+        Actor_Clear();
     }
 }
 
@@ -494,7 +494,7 @@ MATCH static void Area_LighthouseCrackle(void) {
         Area_LighthouseDrawSpark();
     }
     if (--SELF(Actor)->vel.x == 0) {
-        func_80196070();
+        Actor_Clear();
     }
 }
 

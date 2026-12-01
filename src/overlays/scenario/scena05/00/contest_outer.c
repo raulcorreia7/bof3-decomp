@@ -10,24 +10,24 @@ MATCH void Scene_ContestOuterPart1Run(void) {
         case 0:
             g_ScriptVars[2]      = 2;
             g_ScenarioState.step = 1;
-            func_8019FA28(AREA_ID_DUMP, TO_COORD(0x3E), TO_COORD(0x27), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+            Game_RequestAreaChange(AREA_ID_DUMP, TO_COORD(0x3E), TO_COORD(0x27), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             g_GamePrevSelection = GAME_NONE;
             break;
         case 1:
             if (g_ScriptVars[0] == 3) {
-                func_801C601C(0);
+                Area_ScrollStartRoute(0);
                 g_ScenarioState.step = 2;
             }
             break;
         case 2:
             if (g_ScriptVars[0] == 0xD) {
-                func_801BFE34(TO_COORD(0x3E), TO_COORD(0x20), 0x11);
+                Game_BattleStartEncounter(TO_COORD(0x3E), TO_COORD(0x20), 0x11);
                 g_ScenarioState.step = 3;
             }
             break;
         case 3:
             if (g_ScriptVars[0] == 0xF) {
-                func_801C7A54(0x11);
+                Game_BattleStartScripted(0x11);
                 g_ScenarioState.step = 7;
             }
             break;
@@ -42,7 +42,7 @@ MATCH void Scene_ContestOuterPart1Run(void) {
                 g_ScriptVars[2]      = 3;
                 g_ScenarioState.step = 9;
                 SYS_SetFlag(g_SceneFlags, 5);
-                func_8019FA28(AREA_ID_DUMP, TO_COORD(0x85), TO_COORD(0xF), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                Game_RequestAreaChange(AREA_ID_DUMP, TO_COORD(0x85), TO_COORD(0xF), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 g_GamePrevSelection = 0x3B;
             }
             break;
@@ -269,7 +269,7 @@ MATCH void Scene_ContestOuterPart5Run(void) {
         case 1:
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = 0;
-                func_801C16B8();
+                Char_RebuildPartyStats();
                 g_ScenarioState.step = 2;
                 SND_SeqFadeOut(0, 0, 4, 0x1E);
             }
@@ -365,14 +365,14 @@ MATCH void Scene_ContestOuterPart6Run(void) {
                     case 2:
                         g_ScriptVars[2] = 2;
                         SYS_SetFlag(g_SceneFlags, 0x13);
-                        func_801C1E3C(3);
+                        Game_ScenarioDispatch(3);
                         Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(36), TO_COORD(173), FACING_RIGHT);
                         g_GamePrevSelection = GAME_NONE;
                         break;
                     case 6:
                         g_ScriptVars[2] = 3;
                         SYS_SetFlag(g_SceneFlags, 0x13);
-                        func_801C1E3C(3);
+                        Game_ScenarioDispatch(3);
                         Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(36), TO_COORD(173), FACING_RIGHT);
                         g_GamePrevSelection = GAME_NONE;
                         break;

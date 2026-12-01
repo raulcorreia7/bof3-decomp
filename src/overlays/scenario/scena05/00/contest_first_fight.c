@@ -277,38 +277,38 @@ MATCH void Scene_ContestFirstFightRun(void) {
             switch (g_ScriptVars[3]) {
                 case 1:
                 case 2:
-                    func_801C1E3C(1);
-                    func_801C1E3C(2);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(2);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
                     break;
                 case 3:
                 case 4:
-                    func_801C1E3C(2);
-                    func_801C1E3C(4);
+                    Game_ScenarioDispatch(2);
+                    Game_ScenarioDispatch(4);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8B);
                     break;
                 case 5:
                 case 6:
-                    func_801C1E3C(1);
-                    func_801C1E3C(4);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(4);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8C);
                     break;
                 case 11:
                 case 12:
-                    func_801C1E3C(1);
-                    func_801C1E3C(3);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(3);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
                     break;
                 case 13:
                 case 14:
-                    func_801C1E3C(3);
-                    func_801C1E3C(4);
+                    Game_ScenarioDispatch(3);
+                    Game_ScenarioDispatch(4);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8B);
                     break;
                 case 15:
                 case 16:
-                    func_801C1E3C(1);
-                    func_801C1E3C(4);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(4);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8D);
                     break;
                 default:
@@ -355,7 +355,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 break;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
-            func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x12);
+            Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x12);
             Game_BattleStartScripted(0x12);
             g_ScenarioState.step = 25;
             break;
@@ -524,7 +524,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             if (g_ScriptVars[0] != 0x1B) {
                 break;
             }
-            func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x13);
+            Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x13);
             Game_BattleStartScripted(0x13);
             g_ScenarioState.step = 34;
             break;
@@ -600,7 +600,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             if (g_ScriptVars[0] != 0x1B) {
                 break;
             }
-            func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x14);
+            Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x14);
             Game_BattleStartScripted(0x14);
             g_ScenarioState.step = 40;
             break;
@@ -674,85 +674,85 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 case 1:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(4);
-                    func_801C1E3C(2);
+                    Game_ScenarioDispatch(4);
+                    Game_ScenarioDispatch(2);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8B);
                     break;
                 case 2:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(4);
-                    func_801C1E3C(1);
+                    Game_ScenarioDispatch(4);
+                    Game_ScenarioDispatch(1);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8C);
                     break;
                 case 3:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(1);
-                    func_801C1E3C(2);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(2);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
                     break;
                 case 4:
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                     g_AreaDrawFlags = 0;
-                    func_801C1E3C(1);
-                    func_801C1E3C(4);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(4);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8C);
                     break;
                 case 5:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(2);
-                    func_801C1E3C(1);
+                    Game_ScenarioDispatch(2);
+                    Game_ScenarioDispatch(1);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
                     break;
                 case 6:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(2);
-                    func_801C1E3C(4);
+                    Game_ScenarioDispatch(2);
+                    Game_ScenarioDispatch(4);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8B);
                     break;
                 case 11:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(4);
-                    func_801C1E3C(3);
+                    Game_ScenarioDispatch(4);
+                    Game_ScenarioDispatch(3);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8B);
                     break;
                 case 12:
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                     g_AreaDrawFlags = 0;
-                    func_801C1E3C(4);
-                    func_801C1E3C(1);
+                    Game_ScenarioDispatch(4);
+                    Game_ScenarioDispatch(1);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8D);
                     break;
                 case 13:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(1);
-                    func_801C1E3C(3);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(3);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
                     break;
                 case 14:
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                     g_AreaDrawFlags = 0;
-                    func_801C1E3C(1);
-                    func_801C1E3C(4);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(4);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8D);
                     break;
                 case 15:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(3);
-                    func_801C1E3C(1);
+                    Game_ScenarioDispatch(3);
+                    Game_ScenarioDispatch(1);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
                     break;
                 case 16:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(3);
-                    func_801C1E3C(4);
+                    Game_ScenarioDispatch(3);
+                    Game_ScenarioDispatch(4);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8B);
                     break;
                 default:
@@ -844,14 +844,14 @@ MATCH void Scene_ContestFirstFightRun(void) {
             }
             if (SYS_TestFlag(g_SceneFlags, 0x1E) != 0) {
                 if (SYS_TestFlag(g_SceneFlags, 0x1F) != 0) {
-                    func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x14);
+                    Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x14);
                     Game_BattleStartScripted(0x14);
                 } else {
-                    func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x13);
+                    Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x13);
                     Game_BattleStartScripted(0x13);
                 }
             } else {
-                func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x12);
+                Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x12);
                 Game_BattleStartScripted(0x12);
             }
             g_ScenarioState.step = 57;
@@ -1013,85 +1013,85 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 case 1:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(4);
-                    func_801C1E3C(1);
+                    Game_ScenarioDispatch(4);
+                    Game_ScenarioDispatch(1);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8C);
                     break;
                 case 2:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(4);
-                    func_801C1E3C(2);
+                    Game_ScenarioDispatch(4);
+                    Game_ScenarioDispatch(2);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8B);
                     break;
                 case 3:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(1);
-                    func_801C1E3C(4);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(4);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8C);
                     break;
                 case 4:
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                     g_AreaDrawFlags = 0;
-                    func_801C1E3C(1);
-                    func_801C1E3C(2);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(2);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
                     break;
                 case 5:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(2);
-                    func_801C1E3C(4);
+                    Game_ScenarioDispatch(2);
+                    Game_ScenarioDispatch(4);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8B);
                     break;
                 case 6:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(2);
-                    func_801C1E3C(1);
+                    Game_ScenarioDispatch(2);
+                    Game_ScenarioDispatch(1);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
                     break;
                 case 11:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(4);
-                    func_801C1E3C(1);
+                    Game_ScenarioDispatch(4);
+                    Game_ScenarioDispatch(1);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8D);
                     break;
                 case 12:
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                     g_AreaDrawFlags = 0;
-                    func_801C1E3C(4);
-                    func_801C1E3C(3);
+                    Game_ScenarioDispatch(4);
+                    Game_ScenarioDispatch(3);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8B);
                     break;
                 case 13:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(1);
-                    func_801C1E3C(4);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(4);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8D);
                     break;
                 case 14:
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                     g_AreaDrawFlags = 0;
-                    func_801C1E3C(1);
-                    func_801C1E3C(3);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(3);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
                     break;
                 case 15:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(3);
-                    func_801C1E3C(4);
+                    Game_ScenarioDispatch(3);
+                    Game_ScenarioDispatch(4);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8B);
                     break;
                 case 16:
                     g_AreaDrawFlags = 0;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C1E3C(3);
-                    func_801C1E3C(1);
+                    Game_ScenarioDispatch(3);
+                    Game_ScenarioDispatch(1);
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
                     break;
                 default:
@@ -1183,14 +1183,14 @@ MATCH void Scene_ContestFirstFightRun(void) {
             }
             if (SYS_TestFlag(g_SceneFlags, 0x1E) != 0) {
                 if (SYS_TestFlag(g_SceneFlags, 0x1F) != 0) {
-                    func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x14);
+                    Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x14);
                     Game_BattleStartScripted(0x14);
                 } else {
-                    func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x13);
+                    Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x13);
                     Game_BattleStartScripted(0x13);
                 }
             } else {
-                func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x12);
+                Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x12);
                 Game_BattleStartScripted(0x12);
             }
             g_ScenarioState.step = 67;

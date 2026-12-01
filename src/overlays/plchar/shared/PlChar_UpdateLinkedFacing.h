@@ -1,5 +1,5 @@
 /* Updates the linked actor facing after the timer expires. Check every including image after changes. */
-MATCH static void PlChar_UpdateLinkedFacing(void) {
+MATCH void PlChar_UpdateLinkedFacing(void) {
     u8 timer;
 
     if (Script_AnimStepOnce() & BYTE_MASK) {

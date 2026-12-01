@@ -36,8 +36,6 @@ extern u8 D_801F5CDF[];
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING; \
     }
 
-s32 func_8019601C();
-
 /* The area-change flag handover; the trigger box containing a party member, or 0xFF. */
 
 #endif
