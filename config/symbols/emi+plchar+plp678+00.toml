@@ -45,3 +45,4 @@ g_PlCharNinaAdultRouteModeHandlers = { addr = 0x801D05B0, source = "table PlChar
 g_PlCharSpawnedActorTurnModeHandlers = { addr = 0x801D05BC, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801D05C4, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801D05D0, source = "table of PlChar_RunCharacterMode" }
+func_801B2D54 = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
