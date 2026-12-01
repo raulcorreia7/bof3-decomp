@@ -382,13 +382,13 @@ MATCH static u8 Area_TestCellCodeAheadSingle(u8 wanted_code) {
     return false;
 }
 
+/* FAKE: single-pass blocks keep the scan counter in its retail allocation without a pin. */
 MATCH static u8 func_801B4BE4(u8 mode, u8 code) {
     s16* cells;
-    /* FAKE: allocator pin puts the loop counter in s0, as retail. */
-    FAKE_REG(s32, count, "s0");
-    s32 index;
-    s32 want;
-    s8  delta;
+    s32  count;
+    s32  index;
+    s32  want;
+    s8   delta;
 
     delta                         = D_80181B00[mode][0];
     /* FAKE: the scratchpad cell is stored through a volatile halfword view, as retail. */
@@ -399,7 +399,9 @@ MATCH static u8 func_801B4BE4(u8 mode, u8 code) {
 
     index = mode;
     if ((index == 1) || (index == 5)) {
-        count = 0;
+        do {
+            count = 0;
+        } while (0);
         cells = (s16*)g_ScratchPad.cells.bytes;
         want  = code;
         do {
@@ -408,12 +410,16 @@ MATCH static u8 func_801B4BE4(u8 mode, u8 code) {
                 return true;
             }
             ((u16*)cells)[0] = ((u16*)cells)[0] + 1;
-            count += 1;
+            do {
+                count += 1;
+            } while (0);
         } while (count < 2);
         return false;
     }
     if ((index == 3) | (index == 7)) {
-        count = 0;
+        do {
+            count = 0;
+        } while (0);
         cells = (s16*)g_ScratchPad.cells.bytes;
         want  = code;
         do {
@@ -422,7 +428,9 @@ MATCH static u8 func_801B4BE4(u8 mode, u8 code) {
                 return true;
             }
             ((u16*)cells)[1] = ((u16*)cells)[1] + 1;
-            count += 1;
+            do {
+                count += 1;
+            } while (0);
         } while (count < 2);
     }
     return false;
