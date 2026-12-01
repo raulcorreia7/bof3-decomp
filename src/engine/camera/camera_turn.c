@@ -6,7 +6,7 @@ MATCH s32 Camera_TurnX(s16 target_degrees, s8 step_degrees) {
     return Camera_StepX(DEG(target_degrees) & ANGLE_MASK, DEG(step_degrees)) & BYTE_MASK;
 }
 
-/* Otherwise it snaps to target and rebuilds D_801481D8 from D_801481E0 + 0x2AA. The two arms spell the comparison with the masked accumulator on the left. */
+/* Otherwise it snaps to target and rebuilds D_801481D8 from g_AreaCameraBias.vx + 0x2AA. The two arms spell the comparison with the masked accumulator on the left. */
 MATCH u8 Camera_StepX(s16 target, s8 step) {
     s32  next_angle;
     u16* angle;
@@ -27,7 +27,7 @@ MATCH u8 Camera_StepX(s16 target, s8 step) {
         }
     }
     g_AreaCamera.angle.vx = target;
-    coord                 = D_801481E0 + 682;
+    coord                 = (u16)g_AreaCameraBias.vx + 682;
     D_801481D8.vx         = target + coord;
     return 0;
 }
@@ -37,7 +37,7 @@ MATCH s32 Camera_TurnY(s16 target_degrees, s8 step_degrees) {
     return Camera_StepY(DEG(target_degrees) & ANGLE_MASK, DEG(step_degrees)) & BYTE_MASK;
 }
 
-/* Steps the scene angle g_AreaCameraAngle.vy by step and reports 1 once the masked accumulator has passed target; otherwise it snaps to target and rebuilds D_801481DA from D_801481E2. */
+/* Steps the scene angle g_AreaCameraAngle.vy by step and reports 1 once the masked accumulator has passed target; otherwise it snaps to target and rebuilds D_801481DA from g_AreaCameraBias.vy. */
 MATCH u8 Camera_StepY(s16 target, s8 step) {
     s32  next_angle;
     u16* angle;
@@ -57,7 +57,7 @@ MATCH u8 Camera_StepY(s16 target, s8 step) {
         }
     }
     g_AreaCamera.angle.vy = target;
-    D_801481DA            = target + D_801481E2;
+    D_801481DA            = target + g_AreaCameraBias.vy;
     return 0;
 }
 
@@ -66,7 +66,7 @@ MATCH s32 Camera_TurnZ(s16 target_degrees, s8 step_degrees) {
     return Camera_StepZ(DEG(target_degrees) & ANGLE_MASK, DEG(step_degrees)) & BYTE_MASK;
 }
 
-/* Advances the 12-bit rotation position g_AreaCameraAngle.vz by the signed step step toward target and reports 1 once it has passed the target; otherwise it snaps to target and rebuilds D_801481DC from D_801481E4 - ANGLE_45. */
+/* Advances the 12-bit rotation position g_AreaCameraAngle.vz by the signed step step toward target and reports 1 once it has passed the target; otherwise it snaps to target and rebuilds D_801481DC from g_AreaCameraBias.vz - ANGLE_45. */
 MATCH u8 Camera_StepZ(s16 target, s8 step) {
     s32  next_angle;
     u16* angle;
@@ -87,7 +87,7 @@ MATCH u8 Camera_StepZ(s16 target, s8 step) {
         }
     }
     g_AreaCameraAngle.vz = target;
-    coord                = D_801481E4 - ANGLE_45;
+    coord                = (u16)g_AreaCameraBias.vz - ANGLE_45;
     D_801481DC           = target + coord;
     return 0;
 }

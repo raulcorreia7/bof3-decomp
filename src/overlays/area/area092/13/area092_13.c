@@ -33,7 +33,7 @@ MATCH void Area_AnswerSetScenarioStep(void) {
 }
 
 /* func_801F2CD8 */
-MATCH static void Area_AnswerRunPlain(void) {
+MATCH static void Area_AnswerRunStep0(void) {
     s8 choice;
 
     choice             = g_UIMessageChoice;
@@ -66,7 +66,7 @@ MATCH static void func_801F2D54(void) {
 }
 
 /* func_801F2DD4 */
-MATCH static void Area_AnswerRunByFlag1B(void) {
+MATCH static void Area_AnswerRunByFlag27(void) {
     s8 choice;
     u8 event;
 

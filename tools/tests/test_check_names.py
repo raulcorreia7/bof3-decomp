@@ -372,3 +372,9 @@ def test_period_words_are_allowed_and_the_rare_ones_are_rejected() -> None:
         "dst",
         "tmp",
     }
+
+
+def test_an_acronym_is_written_in_capitals() -> None:
+    assert check_names.rejected_names(
+        "u8 g_FooAiSlots; u8 g_FooAISlots; u8 Aim_Set;"
+    ) == {"g_FooAiSlots"}

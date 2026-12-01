@@ -124,7 +124,7 @@ extern BattleScrollDelta g_BattleScrollDeltas[4];
 extern u8                g_BattleActionSelection[232];
 /* D_800B6AB0: the selection indices of an item action, by its category and then its id. */
 extern u8*               g_BattleItemSelectionRows[4];
-extern u8                g_BattleAiActionSlots[36];
+extern u8                g_BattleAIActionSlots[36];
 
 /* One voice line of a g_BattleVoiceLists list: the stream, started as stream + 0x1000, and the id it answers. */
 typedef struct BattleVoiceLine {

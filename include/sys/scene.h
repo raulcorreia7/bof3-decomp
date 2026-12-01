@@ -12,6 +12,7 @@ typedef SVECTOR CameraAngle;
 
 /* D_801492D8 */
 extern CameraAngle g_AreaCameraAngle; /* x, y, z scene rotation halfwords */
+extern CameraAngle g_AreaCameraBias;  /* per-area rotation bias added to the camera target */
 /* D_801492E0 */
 extern CameraAngle g_AreaPreviousCameraAngle;
 

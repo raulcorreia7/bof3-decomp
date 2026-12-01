@@ -295,9 +295,6 @@ extern u16          D_80145ACE;
 extern u8           D_80145AD0;
 extern u8           D_80145AE5;
 extern u16          D_801481DA;
-extern u16          D_801481E2;
-extern u16          D_801481E4;
-extern u16          D_801481E6;
 /* D_80148210 */
 extern ScriptState* g_ScriptState;
 /* D_8014832C */

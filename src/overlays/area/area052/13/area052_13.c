@@ -286,34 +286,36 @@ MATCH static s32 Area_GetCursor(s32* x, s32* y) {
 }
 
 /* func_801F3A14 */
-#ifdef NON_MATCHING
-NON_MATCHING void Area_BlockShiftX(s32 x, s32 y) {
-    s16 column;
-    s16 row;
+MATCH void Area_BlockShiftX(Coord x, Coord y) {
+    Actor* actor;
+    s32    next_row;
+    u8     left_code;
+    u8     right_code;
 
-    column = FIX_INT(x);
-    row    = FIX_INT(y);
-    Area_HeightSet(column, row, 0);
-    Area_CellSetCode(column, row, (u8)SELF(Actor)->vars[0]);
-    Area_HeightSet(column, row + 1, 0);
-    Area_CellSetCode(column, row + 1, (u8)SELF(Actor)->vars[1]);
-    column += 2;
-    SELF(Actor)->vars[0] >>= 8;
-    SELF(Actor)->vars[1] >>= 8;
-    Area_HeightSet(column, row, 0x10);
-    SELF(Actor)->vars[0] |= (u8)Area_CellGetCode(column, row) << 8;
-    Area_CellSetCode(column, row, 0x11);
-    row++;
-    Area_HeightSet(column, row, 0x10);
-    SELF(Actor)->vars[1] |= (u8)Area_CellGetCode(column, row) << 8;
-    Area_CellSetCode(column, row, 0x11);
+    Area_HeightSet(COORD_INT(x), COORD_INT(y), 0);
+    Area_CellSetCode(COORD_INT(x), COORD_INT(y), (u8)SELF(Actor)->vars[0]);
+    next_row = COORD_INT(y) + 1;
+    Area_HeightSet(COORD_INT(x), next_row, 0);
+    Area_CellSetCode(COORD_INT(x), next_row, (u8)SELF(Actor)->vars[1]);
+
+    COORD_INT(x) += 2;
+    actor = SELF(Actor);
+    actor->vars[0] >>= 8;
+    actor->vars[1] >>= 8;
+    Area_HeightSet(COORD_INT(x), COORD_INT(y), 0x10);
+    left_code = Area_CellGetCode(COORD_INT(x), COORD_INT(y));
+    SELF(Actor)->vars[0] |= left_code << 8;
+    Area_CellSetCode(COORD_INT(x), COORD_INT(y), 0x11);
+
+    COORD_INT(y)++;
+    Area_HeightSet(COORD_INT(x), COORD_INT(y), 0x10);
+    right_code = Area_CellGetCode(COORD_INT(x), COORD_INT(y));
+    SELF(Actor)->vars[1] |= right_code << 8;
+    Area_CellSetCode(COORD_INT(x), COORD_INT(y), 0x11);
     SELF(Actor)->direction = FACING_RIGHT;
     Area_MoveActorRoute(g_ScriptState, 3);
     g_ScriptState->steps = 2;
 }
-#else
-INCLUDE_ASM(Area_BlockShiftX);
-#endif
 
 /* func_801F3BA0 */
 MATCH static void Area_BlockDropColumn(s32 x, s32 y) {
