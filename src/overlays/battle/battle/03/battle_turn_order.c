@@ -184,7 +184,7 @@ MATCH static u8 Battle_IsBattlerAble(u32 battler_index) {
 
     index = battler_index & BYTE_MASK;
     if (index < 3u) {
-        offset = index * 320u;
+        offset = index * BATTLE_PARTY_STRIDE;
         if (!ACTOR_IN_USE(g_Game.members[index])) {
             return false;
         }
@@ -193,7 +193,7 @@ MATCH static u8 Battle_IsBattlerAble(u32 battler_index) {
         }
     } else {
         subindex = (battler_index - 3u) & BYTE_MASK;
-        offset   = subindex * 280u;
+        offset   = subindex * BATTLE_ENEMY_STRIDE;
         if ((g_BattleEnemyBattlers[subindex].header.flags & 0x1u) == 0u) {
             return false;
         }
@@ -213,7 +213,7 @@ MATCH static u8 Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_thresho
 
     threshold = average_threshold & HALF_MASK;
     battler_index &= BYTE_MASK;
-    offset  = battler_index * 320u;
+    offset  = battler_index * BATTLE_PARTY_STRIDE;
     agility = FIELD(u16, &g_Game.members[0].chr.stats.agility, offset);
     if ((threshold << 1) <= agility) {
         return agility >= (max_threshold & HALF_MASK);
@@ -230,7 +230,7 @@ MATCH static u8 Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_thresho
 
     threshold     = average_threshold & HALF_MASK;
     battler_index = (battler_index & BYTE_MASK) - 3u;
-    offset        = battler_index * 280u;
+    offset        = battler_index * BATTLE_ENEMY_STRIDE;
     agility       = FIELD(u16, &g_BattleEnemyBattlers[0].stats.agility, offset);
     if ((threshold << 1) <= agility) {
         return agility >= (max_threshold & HALF_MASK);
@@ -285,7 +285,7 @@ MATCH u8 Battle_SlotIsBlocked(u32 slot) {
 
     index = slot & BYTE_MASK;
     if (index < 3u) {
-        offset = index * 320u;
+        offset = index * BATTLE_PARTY_STRIDE;
         if ((g_Game.members[index].header.flags & PARTY_MEMBER_FLAG_OCCUPIED) == 0) {
             return true;
         }
@@ -294,7 +294,7 @@ MATCH u8 Battle_SlotIsBlocked(u32 slot) {
         }
     } else {
         subindex = (slot - 3u) & BYTE_MASK;
-        offset   = subindex * 280u;
+        offset   = subindex * BATTLE_ENEMY_STRIDE;
         if ((g_BattleEnemyBattlers[subindex].header.flags & 0x1u) == 0u) {
             return true;
         }
@@ -395,7 +395,7 @@ MATCH u8 Battle_CanBattlerCommand(u32 battler_index) {
 
     index = battler_index & BYTE_MASK;
     if (index < 3u) {
-        offset = index * 320u;
+        offset = index * BATTLE_PARTY_STRIDE;
         if (!ACTOR_IN_USE(g_Game.members[index])) {
             return false;
         }
@@ -414,7 +414,7 @@ MATCH u8 Battle_CanBattlerCommand(u32 battler_index) {
         }
     } else {
         index  = (battler_index - 3u) & BYTE_MASK;
-        offset = index * 280u;
+        offset = index * BATTLE_ENEMY_STRIDE;
         if ((g_BattleEnemyBattlers[index].header.flags & 0x1u) == 0u) {
             return false;
         }
