@@ -50,4 +50,11 @@ void PlChar_StartFacingTurn(void);
 void PlChar_StartFreeFacing(void);
 void PlChar_StartTurnPeco(void);
 
+void func_801B2D54(void);
+
+void PlChar_AdvanceFacingTurn(void);
+void PlChar_StartTurn(void);
+void func_801CE448(void);
+void func_801CE628(void);
+
 #endif
