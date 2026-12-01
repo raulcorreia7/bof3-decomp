@@ -5,7 +5,6 @@ WorldMapKey D_801F4D7C[9] = {
     {0x005F, 0x02, 0x00}, {0x0046, 0x09, 0x00}, {0x0024, 0x02, 0x00}, {0x003D, 0x02, 0x00},
 };
 
-
 /* The first three rows are the fishing spots: x, y, the fishing area (AREA_ID_FISHING_YRAAL) and the spot selector
  * Fishing_ShowLocation matches against D_801F50E4; it walks the rows until x and y equal the party cell. func_801F4610
  * marks the cell of the row chosen by the work byte 0x0B. The rows after them hold other records at the same stride
