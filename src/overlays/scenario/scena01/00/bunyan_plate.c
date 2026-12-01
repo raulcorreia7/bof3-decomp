@@ -2,8 +2,8 @@
 #include "scena01_00.h"
 #include "area/map.h"
 
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F9874 */
 MATCH static void Scene_BunyanPlateRun(void) {

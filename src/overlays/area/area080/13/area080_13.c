@@ -120,7 +120,7 @@ MATCH static void Area_ContestRingFadeOut(void) {
     }
 }
 
-#include "overlays/area/shared/Area_ProjectRing.h"
+#include "Area_ProjectRing.h"
 
 /* Fill the screen above and below the ring with its band shade and draw the
  * band between each pair of ring points. */

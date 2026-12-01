@@ -2,7 +2,7 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F9800 */
 MATCH static void Scene_Battle10Run(void) {

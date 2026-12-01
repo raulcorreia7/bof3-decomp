@@ -2,7 +2,7 @@
 #include "scena05_00.h"
 #include "area/map.h"
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8564 */
 MATCH void Scene_ContestOuterPart1Run(void) {
@@ -73,7 +73,7 @@ MATCH void Scene_ContestOuterPart1Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F87C4 */
 MATCH void Scene_ContestOuterPart2Run(void) {
@@ -221,7 +221,7 @@ MATCH void Scene_ContestOuterPart2Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8B94 */
 MATCH void Scene_ContestOuterPart3Run(void) {
@@ -255,7 +255,7 @@ MATCH void Scene_ContestOuterPart4Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8CAC */
 MATCH void Scene_ContestOuterPart5Run(void) {
@@ -309,7 +309,7 @@ MATCH void Scene_ContestOuterPart5Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8EB0 */
 MATCH void Scene_ContestOuterPart6Run(void) {
@@ -382,7 +382,7 @@ MATCH void Scene_ContestOuterPart6Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F9148 */
 MATCH void Scene_ContestOuterPart7Run(void) {
