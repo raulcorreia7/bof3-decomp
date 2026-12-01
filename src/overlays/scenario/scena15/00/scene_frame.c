@@ -1240,7 +1240,7 @@ MATCH static void func_801FA9DC(void) {
                     g_GameEntryMode = GAME_NONE;
                 }
                 SYS_SetFlag(g_SceneEventFlags, 0x8A);
-                g_GameRequestType               = 0xFF;
+                g_GameRequestType        = 0xFF;
                 g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
@@ -1419,7 +1419,7 @@ MATCH static void func_801FAFA8(void) {
             SYS_SetFlag(g_SceneFlags, 2);
             Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x3E0000, 0x210000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameEntryMode      = GAME_NONE;
-            g_GameRequestType           = 0xFF;
+            g_GameRequestType    = 0xFF;
             g_GamePrevSelection  = 0x8E;
             g_ScenarioState.step = 0x19;
             break;
@@ -1492,7 +1492,7 @@ MATCH static void func_801FAFA8(void) {
         case 50:
             SYS_SetFlag(g_SceneFlags, 7);
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_WORKER, 0x1A0000, 0x170000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
-            g_GameRequestType           = 0xFF;
+            g_GameRequestType    = 0xFF;
             g_GamePrevSelection  = 0x8E;
             g_ScenarioState.step = 0x33;
             break;

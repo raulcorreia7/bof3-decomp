@@ -64,7 +64,6 @@ extern u8 D_80144F5B;
 extern u8 D_80144F5C;
 extern u8 D_80144F5F;
 
-
 extern u16      D_8014600E;
 extern s8       D_801FD004[4];
 extern s8       D_801FD008[2];

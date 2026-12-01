@@ -190,10 +190,10 @@ MATCH static void func_801F3558(void) {
             return;
         }
         SYS_SetFlag(state + 0x27E, 115);
-        func_801A4BC0(2, 33, 0xC0);
-        func_801A4BC0(2, 34, 0xC0);
-        func_801A4BC0(3, 33, 0);
-        func_801A4BC0(3, 34, 0);
+        Area_CellSetCode(2, 33, 0xC0);
+        Area_CellSetCode(2, 34, 0xC0);
+        Area_CellSetCode(3, 33, 0);
+        Area_CellSetCode(3, 34, 0);
         g_CurrentActor->unk_7E += 1;
     }
 
@@ -205,7 +205,7 @@ MATCH static void func_801F3558(void) {
 MATCH static void func_801F3650(void) {
     s32 index;
 
-    index = func_8019601C() & BYTE_MASK;
+    index = Actor_FindFreeSpawned() & BYTE_MASK;
     if (index != 0xFF) {
         g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 0x92;
@@ -214,10 +214,10 @@ MATCH static void func_801F3650(void) {
         g_SpawnedActors[index].screen_x     = 0;
         g_SpawnedActors[index].link         = g_CurrentActor - g_Actors;
     }
-    func_801A4BC0(2, 0x21, 0x89);
-    func_801A4BC0(2, 0x22, 0x89);
-    func_801A4BC0(3, 0x21, 0x89);
-    func_801A4BC0(3, 0x22, 0x89);
+    Area_CellSetCode(2, 0x21, 0x89);
+    Area_CellSetCode(2, 0x22, 0x89);
+    Area_CellSetCode(3, 0x21, 0x89);
+    Area_CellSetCode(3, 0x22, 0x89);
 }
 
 /* func_801F3764 */
@@ -270,9 +270,9 @@ MATCH void func_801F3868(void) {
                 goto next_record;
             }
             if (SELF(PartyMember)->arg.count == 0) {
-                func_801C2538();
+                Area_SetWalkVelocity();
                 if (index == 0) {
-                    func_801C2710();
+                    Area_ScrollUpdateWalk();
                 }
             } else {
                 type = D_801F4188[bounds].unk_04;
@@ -284,7 +284,7 @@ MATCH void func_801F3868(void) {
                     SELF(PartyMember)->arg.count = 8 - SELF(PartyMember)->arg.count;
                 }
             }
-            func_801B0DFC();
+            Actor_MovementUpdate();
             SELF(PartyMember)->arg.count--;
             Script_AnimStepLoop();
             g_GameFlags |= 0x2000;
