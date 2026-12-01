@@ -28,7 +28,7 @@ MATCH static void func_800C18E4(void) {
     Cpy16* dest;
     Cpy16* end;
 
-    slot  = Battle_AllocEffect(3, 6);
+    slot  = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 6);
     dest  = (Cpy16*)&g_BattleEffects[slot & BYTE_MASK];
     enemy = g_Battle.active_battler;
     enemy -= 3;
@@ -221,7 +221,7 @@ MATCH static void func_800C20CC(void) {
     BattleWorkImage* slot;
     u32              index;
 
-    index = Battle_AllocEffect(3, 6);
+    index = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 6);
     if ((index & BYTE_MASK) != GAME_NONE) {
         slot                                            = (BattleWorkImage*)&g_BattleEffects[index & BYTE_MASK];
         *slot                                           = *SELF(BattleWorkImage);

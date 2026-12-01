@@ -29,4 +29,12 @@ void PlChar_RunSpawnedActorTurnMode(void);
 void PlChar_RunWalkProbeMode(void);
 void PlChar_TickPauseTimer(void);
 
+void func_801B2D54(void);
+
+void PlChar_RunStepScript(void);
+void PlChar_StartTurn(void);
+void PlChar_StartTurnGarr(void);
+void func_801CE448(void);
+void func_801CE628(void);
+
 #endif

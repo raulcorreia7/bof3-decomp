@@ -280,7 +280,7 @@ extern StepHandlers3   g_BattleCommandGridIconStepHandlers;
 /* D_800969E4 */
 extern ModeHandlers5   g_BattleChoicePanelModeHandlers;
 /* D_800969F8 */
-extern StepHandlers3   g_BattleApPanelStepHandlers;
+extern StepHandlers3   g_BattleAPPanelStepHandlers;
 extern volatile u8     D_80096A04[4];
 /* D_80096A08 */
 extern StepHandlers3   g_BattleChoiceBoxesStepHandlers;
@@ -1039,13 +1039,13 @@ void        Battle_CommandGridIconUpdate(void);
 void        Battle_EndEffect_800ADF9C(void);
 void        func_800AE9C4(u8 texture_index);
 /* func_800B01F0 */
-void        Battle_RunApPanelStep(void);
+void        Battle_RunAPPanelStep(void);
 /* func_800B0250 */
-void        Battle_ApPanelOpen(void);
+void        Battle_APPanelOpen(void);
 /* func_800B0398 */
-void        Battle_ApPanelSlideIn(void);
+void        Battle_APPanelSlideIn(void);
 /* func_800B0410 */
-void        Battle_ApPanelSlideOut(void);
+void        Battle_APPanelSlideOut(void);
 /* func_800B09CC */
 void        Battle_RunChoiceBoxesStep(void);
 /* func_800B0A2C */
@@ -1167,7 +1167,7 @@ static inline void BattleFillEffectGrid(s32 type) {
 
     for (row = 0; (u32)(row & BYTE_MASK) < 3U; row++) {
         for (slot = 0; (u32)(slot & BYTE_MASK) < 3U; slot++) {
-            offset                          = Battle_AllocEffect(0, type) & BYTE_MASK;
+            offset                          = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, type) & BYTE_MASK;
             g_BattleEffects[offset].timer   = slot;
             g_BattleEffects[offset].arg.row = row;
         }

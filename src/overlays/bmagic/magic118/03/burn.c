@@ -33,7 +33,7 @@ MATCH void BMagic_SpawnBurnFlames(void) {
     WorldPos_Copy(&task->pos, &actor->pos);
     task->param.tick = 0;
     for (i = 0; i < 8; i++) {
-        slot                               = Battle_AllocEffect(1, 47);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 47);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].arg.count    = (i + 1) * 4;
         g_BattleEffects[slot].target.party = work;

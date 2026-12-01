@@ -1,25 +1,23 @@
 sha1: 02fb1416bf57c5218edd3c18de5c0923fb9530d8
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
       - [0x10, .data, accession]
+  - name: main
+    type: code
+    start: 0x50
+    vram: 0x801EEC50
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x50, c, accession]
       - [0x2808, c, bmagic_accession]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x38A4
-    vram: 0x801F24A4
-    align: 4
-    subsegments:
-      - [0x38A4, bin, g_BMagicEffectModeHandlers]
-      - [0x38B8, .data, bmagic_accession_dome_step_handlers]
+      - [0x38A4, .data, bmagic_accession]
       - [0x38D0, bin, g_BMagicAccessionRayAngles]
       - [0x38F0, .data, bmagic_accession_ray_step_handlers]
       - [0x38FC, .data, bmagic_accession_band_step_handlers]

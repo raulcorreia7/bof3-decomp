@@ -39,7 +39,7 @@ MATCH static void BMagic_IceblastStart(void) {
         jitter++;
     } while (jitter < &D_801F065C[56]);
     for (i = 0; i < 12; i++) {
-        slot                               = Battle_AllocEffect(1, 23);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 23);
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].facing       = actor->facing;
         g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;

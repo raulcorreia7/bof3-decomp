@@ -22,7 +22,7 @@ MATCH static void BMagic_CelerityStart(void) {
     SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->arg.count   = 16;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(1, 74);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 74);
     owner                              = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 0;
@@ -32,7 +32,7 @@ MATCH static void BMagic_CelerityStart(void) {
     g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
     SELF(PartyMember)->param.tick += 1;
     for (i = 0; i < 4; i++) {
-        slot                               = Battle_AllocEffect(1, 74);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 74);
         spawner                            = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].param.tick   = i * 8;

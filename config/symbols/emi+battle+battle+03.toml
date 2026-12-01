@@ -279,22 +279,22 @@ Battle_PartyRunKnockout = { addr = 0x801E0744, type = "func", source = "dispatch
 Battle_PartyKnockoutStart = { addr = 0x801E0788, type = "func", source = "Cancels the turn, picks survive, dragon form, soul gem or KO." }
 Battle_RebuildPartyStats = { addr = 0x801E0B64, type = "func", source = "Char_RebuildStats, formation stats and rescale of the party" }
 Battle_IsPartyDefeated = { addr = 0x801E0E0C, type = "func", source = "every member down, no survivor, no dragon form, no Soul Gem" }
-Battle_PartySurviveWithOneHp = { addr = 0x801E0F0C, type = "func", source = "counts down, then sets hp to 1 and clears KO" }
+Battle_PartySurviveWithOneHP = { addr = 0x801E0F0C, type = "func", source = "counts down, then sets hp to 1 and clears KO" }
 Battle_PartyEnterMode3 = { addr = 0x801E1050, type = "func", source = "clears the slot pending flag, damage flags, mode 3 step 0" }
 Battle_PartyKnockoutBreakGear = { addr = 0x801E10C8, type = "func", source = "Timer, then the equipment lost to the KO." }
 Battle_PartyRunKnockoutPhase = { addr = 0x801E1298, type = "func", source = "dispatches by unk_04 the table under mode 6 step 4" }
 Battle_PartyKnockoutFormEnd = { addr = 0x801E12DC, type = "func", source = "Spawns the dragon form return effect." }
 Battle_PartyKnockoutRelease = { addr = 0x801E13B8, type = "func", source = "Clears the flags and returns to idle." }
-Battle_PartyRunHpChange = { addr = 0x801E1450, type = "func", source = "dispatches by unk_03 the table of mode 6 step 5" }
-Battle_PartyApplyHpChange = { addr = 0x801E1494, type = "func", source = "subtracts hp_change or sets KO" }
-Battle_PartyEndHpChange = { addr = 0x801E15CC, type = "func", source = "anim; KO goes to mode 6 step 4, else clears pending and mode 3" }
+Battle_PartyRunHPChange = { addr = 0x801E1450, type = "func", source = "dispatches by unk_03 the table of mode 6 step 5" }
+Battle_PartyApplyHPChange = { addr = 0x801E1494, type = "func", source = "subtracts hp_change or sets KO" }
+Battle_PartyEndHPChange = { addr = 0x801E15CC, type = "func", source = "anim; KO goes to mode 6 step 4, else clears pending and mode 3" }
 Battle_PartyRunCast = { addr = 0x801E1670, type = "func", source = "dispatches the mode 7 table by header.step" }
 Battle_PartyStartCast = { addr = 0x801E16B4, type = "func", source = "EMI ready, ability command: voice line and cast setup" }
 Battle_PartyPlayCastSE = { addr = 0x801E1888, type = "func", source = "countdown then cast sound effects" }
 Battle_PartyAdvanceMode = { addr = 0x801E1938, type = "func", source = "after the animation mode + 1 step 0" }
 Battle_PartyRunAction = { addr = 0x801E1990, type = "func", source = "dispatches the mode 8 table by header.step" }
 Battle_PartyWaitAnimNextStep = { addr = 0x801E19DC, type = "func", source = "anim wait then step + 1" }
-Battle_PartyPayCommandAp = { addr = 0x801E1A14, type = "func", source = "an ability command spends unk_E8 AP and the command is cleared" }
+Battle_PartyPayCommandAP = { addr = 0x801E1A14, type = "func", source = "an ability command spends unk_E8 AP and the command is cleared" }
 Battle_PartyDoNothing_801E1ADC = { addr = 0x801E1ADC, type = "func", source = "empty; step 2 of the mode 8 routines" }
 Battle_PartyStepAnim = { addr = 0x801E1AE4, type = "func", source = "calls Battle_StepActorAnim" }
 Battle_PartySetBlocked = { addr = 0x801E1B04, type = "func", source = "stores whether the party member is blocked in the tick" }
@@ -360,16 +360,16 @@ Battle_EnemyStartDefeatEffect = { addr = 0x801E47A4, type = "func", source = "sc
 Battle_EnemyGrowDefeat = { addr = 0x801E47E0, type = "func", source = "grows the scale until 0x14000" }
 Battle_EnemyFlashDefeat = { addr = 0x801E483C, type = "func", source = "area SE, white palette fade" }
 Battle_EnemyShrinkDefeat = { addr = 0x801E48D4, type = "func", source = "scale shrinks; below zero Battle_DefeatEnemy" }
-Battle_EnemyRunHpChange = { addr = 0x801E4928, type = "func", source = "dispatches by unk_03 the table of mode 6 step 5" }
-Battle_EnemyApplyHpChange = { addr = 0x801E496C, type = "func", source = "subtracts hp_change or sets KO" }
-Battle_EnemyEndHpChange = { addr = 0x801E4A50, type = "func", source = "KO goes to mode 6 step 4, else clears pending and mode 2" }
+Battle_EnemyRunHPChange = { addr = 0x801E4928, type = "func", source = "dispatches by unk_03 the table of mode 6 step 5" }
+Battle_EnemyApplyHPChange = { addr = 0x801E496C, type = "func", source = "subtracts hp_change or sets KO" }
+Battle_EnemyEndHPChange = { addr = 0x801E4A50, type = "func", source = "KO goes to mode 6 step 4, else clears pending and mode 2" }
 Battle_EnemyRunCast = { addr = 0x801E4AE8, type = "func", source = "dispatches the mode 7 table by header.step" }
 Battle_EnemyStartCast = { addr = 0x801E4B2C, type = "func", source = "EMI ready, ability command: voice line and cast setup" }
 Battle_EnemyPlayCastSE = { addr = 0x801E4C7C, type = "func", source = "countdown then the enemy sound effect" }
 Battle_EnemyAdvanceMode = { addr = 0x801E4D34, type = "func", source = "after the animation mode + 1 step 0" }
 Battle_EnemyRunAction = { addr = 0x801E4D8C, type = "func", source = "dispatches the mode 8 table by header.step, then resets on effect" }
 Battle_EnemyWaitAnimNextStep = { addr = 0x801E4DD8, type = "func", source = "anim wait then step + 1" }
-Battle_EnemyPayCommandAp = { addr = 0x801E4E10, type = "func", source = "an ability command spends unk_E8 AP and the command is cleared" }
+Battle_EnemyPayCommandAP = { addr = 0x801E4E10, type = "func", source = "an ability command spends unk_E8 AP and the command is cleared" }
 Battle_EnemyResetWhenEffectPlaying = { addr = 0x801E4F34, type = "func", source = "effect-playing flag set: Battle_ResetEnemyTurn" }
 Battle_EnemyRunEscapeStep = { addr = 0x801E4F64, type = "func", source = "dispatches the mode 9 table by header.step" }
 Battle_EnemyStartEscape = { addr = 0x801E4FA8, type = "func", source = "turns the facing around and starts moving off" }
@@ -516,7 +516,7 @@ g_BattlePartyDamagePhaseHandlers = { addr = 0x801EB1D4, source = "phase table in
 g_BattlePartyRecoilPhaseHandlers = { addr = 0x801EB1E0, source = "phase table indexed by unk_03 in Battle_PartyRunRecoil" }
 g_BattlePartyKnockoutStepHandlers = { addr = 0x801EB1F4, source = "phase table indexed by unk_03 in Battle_PartyRunKnockout" }
 g_BattlePartyKnockoutPhaseHandlers = { addr = 0x801EB210, source = "sub-phase table indexed by unk_04 in Battle_PartyRunKnockoutPhase" }
-g_BattlePartyHpChangeStepHandlers = { addr = 0x801EB218, source = "phase table indexed by unk_03 in Battle_PartyRunHpChange" }
+g_BattlePartyHPChangeStepHandlers = { addr = 0x801EB218, source = "phase table indexed by unk_03 in Battle_PartyRunHPChange" }
 g_BattlePartyCastStepHandlers = { addr = 0x801EB224, source = "step table indexed by header.step in Battle_PartyRunCast" }
 g_BattleCharacterStepIds = { addr = 0x801EB230, source = "Step id of each character (0x28 entries) that func_801E16B4 stores in the task byte 0x09 by character_id." }
 g_BattlePartyActionStepHandlers = { addr = 0x801EB258, source = "step table indexed by header.step in Battle_PartyRunAction" }
@@ -537,7 +537,7 @@ g_BattleEnemyHitStepHandlers = { addr = 0x801EB40C, source = "step table indexed
 g_BattleEnemyDamagePhaseHandlers = { addr = 0x801EB424, source = "phase table indexed by unk_03 in Battle_EnemyRunDamage" }
 g_BattleEnemyRecoilPhaseHandlers = { addr = 0x801EB430, source = "phase table indexed by unk_03 in Battle_EnemyRunRecoil" }
 g_BattleEnemyDefeatStepHandlers = { addr = 0x801EB444, source = "phase table indexed by unk_03 in Battle_EnemyRunDefeat" }
-g_BattleEnemyHpChangeStepHandlers = { addr = 0x801EB454, source = "phase table indexed by unk_03 in Battle_EnemyRunHpChange" }
+g_BattleEnemyHPChangeStepHandlers = { addr = 0x801EB454, source = "phase table indexed by unk_03 in Battle_EnemyRunHPChange" }
 g_BattleEnemyCastStepHandlers = { addr = 0x801EB460, source = "step table indexed by header.step in Battle_EnemyRunCast" }
 g_BattleEnemyActionStepHandlers = { addr = 0x801EB46C, source = "step table indexed by header.step in Battle_EnemyRunAction" }
 g_BattleEnemyEscapeStepHandlers = { addr = 0x801EB478, source = "step table indexed by header.step in Battle_EnemyRunEscapeStep" }

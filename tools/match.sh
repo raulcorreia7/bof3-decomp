@@ -15,9 +15,9 @@
 # MATCH_SRC=FILE compiles FILE with the unit's command instead of the unit's source, into a
 # private object, so several copies can be measured at once without touching the tree.
 # MATCH_CAND_OUT=FILE also writes the candidate's bytes there (try_body.py counts differences).
-# Only .text is compared, with the unit's own .rodata (jump table, string) placed at its retail
-# address; own .data/.bss and gp-relative code are not covered. `check-<image>` stays the
-# acceptance gate. Method and limits: docs/toolchain.md#matchsh.
+# Only .text is compared, with the unit's own .rodata (jump table, string) and .data (a variable
+# the unit defines) placed at their retail addresses; own .bss and gp-relative code are not
+# covered. `check-<image>` stays the acceptance gate. Method and limits: docs/toolchain.md#matchsh.
 set -eu
 case "${1:-}" in
 -h | --help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
@@ -183,7 +183,8 @@ coff=$((0x$1)) csize=$((0x$2))
 
 # Relocations in the function that point into the unit's own data (a section, or a symbol the
 # object defines in .data/.rodata/.bss) or use the gp. The unit's own .rodata (a jump table, a
-# string) is placed at its retail address below; the rest is not covered.
+# string) and .data (a variable the unit defines) are placed at their retail addresses below; the
+# rest is not covered.
 refused=$("$BIN/objdump" -r -j .text "$co" | awk -v lo="$coff" -v hi="$((coff + csize))" '
 	NR == FNR { if ($(NF - 1) ~ /^[DdBbRrGgSsCc]$/) own[$NF] = $(NF - 1); next }
 	$2 ~ /^R_MIPS_/ {
@@ -191,52 +192,69 @@ refused=$("$BIN/objdump" -r -j .text "$co" | awk -v lo="$coff" -v hi="$((coff + 
 		for (i = 1; i <= length(o); i++) n = n * 16 + index("0123456789abcdef", tolower(substr(o, i, 1))) - 1
 		if (n < lo || n >= hi) next
 		if ($3 == ".rodata" || (($3 in own) && own[$3] ~ /^[Rr]$/)) { rodata = 1; next }
+		if ($3 == ".data" || (($3 in own) && own[$3] ~ /^[Dd]$/)) { if (data == "") data = $3; next }
 		if (($3 ~ /^\./ && $3 !~ /^\.text/) || $3 in own) { print "own " $3; exit }
 		if ($2 ~ /GPREL|LITERAL|GOT/) { print "gp " $2; exit }
 	}
-	END { if (rodata) print "rodata" }' "$tmp/nm.txt" -)
-rodata=
+	END { if (rodata) print "rodata"; if (data != "") print "data " data }' "$tmp/nm.txt" -)
+rodata='' data=''
 case $refused in
-'') ;;
-rodata) rodata=1 ;;
 gp*) die "not covered: $fname uses the gp register (${refused#gp }); the partial link has no gp value. Run: meson compile -C $B check-$flat" ;;
-*) die "not covered: $fname reads ${refused#own }, which its own unit defines (string, constant or data) and the partial link does not place. Run: meson compile -C $B check-$flat" ;;
+own*) die "not covered: $fname reads ${refused#own }, which its own unit defines outside .rodata and .data, and the partial link does not place it. Run: meson compile -C $B check-$flat" ;;
 esac
+case $refused in rodata*) rodata=1 ;; esac
+case $refused in *data\ *) data=${refused##*data } ;; esac
 
-# The unit's retail .rodata address: the unit's `.rodata` row in splat.yaml, segment vram plus
-# the row's offset, and the SUBALIGN of the link script section that places the object's
-# .rodata. A unit with no row or no placement has no .rodata in the retail image; its candidate
-# then links at 0x10, where no retail instruction points, and shows as a difference.
-rodata_addr=10 rodata_align=4
-if [ -n "$rodata" ] && grep -qF "$obj(.rodata);" "$ldscript"; then
-	rodata_align=$(awk -v o="$obj(.rodata);" '/SUBALIGN\(/ { a = $0; sub(/.*SUBALIGN\(/, "", a); sub(/\).*/, "", a) } $1 == o { print a; exit }' "$ldscript")
-	case $rodata_align in
-	1 | 2 | 4 | 8 | 16) ;;
-	*) die "not covered: $fname reads .rodata, and $ldscript gives no section alignment for $obj. Run: meson compile -C $B check-$flat" ;;
-	esac
-	row=$(awk -v u="$unit" '
+sec_align() { # <section>: the SUBALIGN of the link script section that places the object's <section>
+	awk -v o="$obj($1);" '/SUBALIGN\(/ { a = $0; sub(/.*SUBALIGN\(/, "", a); sub(/\).*/, "", a) } $1 == o { print a; exit }' "$ldscript"
+}
+sec_row() { # <section>: the retail address of the unit's <section> row in splat.yaml, segment vram plus the row's offset; "dup" for several rows
+	awk -v u="$unit" -v s="$1" '
 		function hex(s,  n, i) { n = 0; s = tolower(s); sub(/^0x/, "", s); for (i = 1; i <= length(s); i++) n = n * 16 + index("0123456789abcdef", substr(s, i, 1)) - 1; return n }
 		/^  - name:/ { start = vram = 0 }
 		/^    start:/ { start = hex($2) }
 		/^    vram:/ { vram = hex($2) }
 		/^      - \[0x/ {
 			l = $0; gsub(/[][,]/, " ", l); split(l, a, " ")
-			if (a[3] == ".rodata" && a[4] == u) { n++; v = vram + hex(a[2]) - start }
+			if (a[3] == s && a[4] == u) { n++; v = vram + hex(a[2]) - start }
 		}
-		END { if (n == 1) printf "%08X\n", v; else if (n > 1) print "dup" }' "config/$target/splat.yaml")
+		END { if (n == 1) printf "%08X\n", v; else if (n > 1) print "dup" }' "config/$target/splat.yaml"
+}
+
+# The unit's retail .rodata address and the SUBALIGN of the link script section that places it.
+# A unit with no row or no placement has no .rodata in the retail image; its candidate then
+# links at 0x10, where no retail instruction points, and shows as a difference.
+rodata_addr=10 rodata_align=4
+if [ -n "$rodata" ] && grep -qF "$obj(.rodata);" "$ldscript"; then
+	rodata_align=$(sec_align .rodata)
+	case $rodata_align in
+	1 | 2 | 4 | 8 | 16) ;;
+	*) die "not covered: $fname reads .rodata, and $ldscript gives no section alignment for $obj. Run: meson compile -C $B check-$flat" ;;
+	esac
+	row=$(sec_row .rodata)
 	[ "$row" != dup ] || die "not covered: $fname reads .rodata, and [$target] splat.yaml has several .rodata rows for $unit. Run: meson compile -C $B check-$flat"
 	[ -z "$row" ] || rodata_addr=$row
+fi
+# The unit's retail .data address, the same way. Without one row the address is unknown.
+data_addr=10 data_align=4
+if [ -n "$data" ]; then
+	data_addr=$(sec_row .data)
+	data_align=$(sec_align .data)
+	case $data_addr:$data_align in
+	'':* | dup:* | *:) die "not covered: $fname reads $data, which its own unit defines in .data, and [$target] splat.yaml and $ldscript do not give $unit one .data row with a section alignment. Run: meson compile -C $B check-$flat" ;;
+	esac
 fi
 
 # Partial link: .text at the unit's retail address; every other symbol from the maps.
 .venv/bin/python tools/link_symbols.py --root . --build-dir "$B" --target "$target" --partial "$co" \
 	--output "$tmp/syms.ld" || die "the symbol maps cannot resolve a name of $co (message above)."
 {
-	if [ -n "$rodata" ]; then
-		printf 'SECTIONS {\n  .text 0x%s : { *(.text) }\n  .rodata 0x%s (NOLOAD) : SUBALIGN(%s) { *(.rodata .rodata.*) }\n  .data 0x10 : { *(.data .sdata .lit4 .lit8 .sbss .bss .scommon COMMON) }\n  /DISCARD/ : { *(*) }\n}\n' "$base" "$rodata_addr" "$rodata_align"
-	else
-		printf 'SECTIONS {\n  .text 0x%s : { *(.text) }\n  .data 0x10 : { *(.data .sdata .rodata .rodata.* .lit4 .lit8 .sbss .bss .scommon COMMON) }\n  /DISCARD/ : { *(*) }\n}\n' "$base"
-	fi
+	# .text at the unit's retail address, its .rodata and .data at theirs when the function reads
+	# them (0x10 otherwise), everything else at 0x10.
+	printf 'SECTIONS {\n  .text 0x%s : { *(.text) }\n' "$base"
+	[ -z "$rodata" ] || printf '  .rodata 0x%s (NOLOAD) : SUBALIGN(%s) { *(.rodata .rodata.*) }\n' "$rodata_addr" "$rodata_align"
+	[ -z "$data" ] || printf '  .data 0x%s (NOLOAD) : SUBALIGN(%s) { *(.data) }\n' "$data_addr" "$data_align"
+	printf '  .rest 0x10 : { *(.data .sdata .rodata .rodata.* .lit4 .lit8 .sbss .bss .scommon COMMON) }\n  /DISCARD/ : { *(*) }\n}\n'
 	for f in "build/asm/$target/undefined_syms_auto.txt" "build/asm/$target/undefined_funcs_auto.txt"; do
 		[ ! -f "$f" ] || cat "$f"
 	done

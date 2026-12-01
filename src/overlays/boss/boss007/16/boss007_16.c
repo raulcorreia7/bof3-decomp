@@ -152,3 +152,21 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 }
 
 #include "overlays/boss/shared/Boss_EndBattle.h"
+
+u8 g_BossEnemyScript[12] = {0x01, 0x88, 0x01, 0x87, 0x01, 0x89, 0x01, 0x83, 0x01, 0x88, 0x00, 0x00};
+
+u8 D_800C1D84[12] = {0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00};
+
+u16 g_BossEnemyActions[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+
+u16 D_800C1D98[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
+                                   Battle_EnemyRunHit,   Battle_EnemyRunCast,   Battle_EnemyRunAction,     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18FC, Boss_DoNothing_800C1904};
+
+Callback g_BossModeEnemy2Handlers[12] = {func_800C1950,      Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
+                                         Battle_EnemyRunHit, Battle_EnemyRunCast,   Battle_EnemyRunAction,     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+
+Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {Boss_DoNothing_800C19EC, func_800C19F4, Boss_DoNothing_800C1A04};

@@ -31,7 +31,7 @@ MATCH void Battle_UpdateEffects(void) {
 /* Queued-slot entries (stride 0x78). */
 
 /* func_801E590C */
-MATCH u32 Battle_AllocEffect(u32 mode, u32 effect_type) {
+MATCH u32 Battle_AllocEffect(BattleEffectMode mode, u32 effect_type) {
     u8 index;
 
     for (index = 0u; index < BATTLE_EFFECT_COUNT; index++) {

@@ -176,7 +176,7 @@ MATCH void Area_RunSubStep(void) {
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
 /* func_801F3788 */
-MATCH static void Area_HudBoxSlideIn(void) {
+MATCH static void Area_HUDBoxSlideIn(void) {
     Actor* actor;
 
     actor = SELF(Actor);
@@ -201,7 +201,7 @@ done:
 }
 
 /* func_801F3860 */
-MATCH static void Area_HudBoxHold(void) {
+MATCH static void Area_HUDBoxHold(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -229,7 +229,7 @@ done:
 }
 
 /* func_801F3960 */
-MATCH static void Area_HudBoxSlideOut(void) {
+MATCH static void Area_HUDBoxSlideOut(void) {
     Actor* actor;
     s32    armed;
 
@@ -317,7 +317,7 @@ Callback g_AreaModeHandlers[2] = {Actor_NextStep, Area_RunStepAndSubStep};
 
 #include "overlays/area/shared/g_AreaStepHandlers.h"
 
-Callback g_AreaSubStepHandlers[4] = {Actor_SetScreenBottom, Area_HudBoxSlideIn, Area_HudBoxHold, Area_HudBoxSlideOut};
+Callback g_AreaSubStepHandlers[4] = {Actor_SetScreenBottom, Area_HUDBoxSlideIn, Area_HUDBoxHold, Area_HUDBoxSlideOut};
 
 u8 D_801F52B0[112] = {
     0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18, 0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50,

@@ -27,12 +27,12 @@ MATCH void BMagic_ChillStart(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 0x18;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(1, 0x13) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x13) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].facing       = g_BattleEffectBattler->facing;
     SELF(PartyMember)->param.tick += 1;
-    slot                               = Battle_AllocEffect(1, 0x13) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x13) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = work;
@@ -54,7 +54,7 @@ MATCH void BMagic_ChillStart(void) {
     g_GfxPalettePending = 1;
     if (g_Battle.encounter != 0) {
         if (g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].unk_F0 == 0x29) {
-            slot          = Battle_AllocEffect(1, 0x13) & BYTE_MASK;
+            slot          = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x13) & BYTE_MASK;
             effect_offset = slot * sizeof(g_BattleEffects[0]);
             enemy         = g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT;
             effect_slots  = g_BattleEffects;
@@ -96,7 +96,7 @@ MATCH void BMagic_ChillSpawnMarks(void) {
             for (i = 0; i < 8; i++) {
                 battler = i + BATTLE_PARTY_CHARACTERS_COUNT;
                 if (!Battle_SlotIsBlocked(battler)) {
-                    slot                               = Battle_AllocEffect(1, 0x13);
+                    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x13);
                     g_BattleEffects[slot].target.party = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 2;
                     g_BattleEffects[slot].sub.work     = i;
@@ -110,7 +110,7 @@ MATCH void BMagic_ChillSpawnMarks(void) {
         } else {
             for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
                 if (!Battle_SlotIsBlocked(i)) {
-                    slot                               = Battle_AllocEffect(1, 0x13);
+                    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x13);
                     g_BattleEffects[slot].target.party = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 2;
                     g_BattleEffects[slot].pick.work    = 5;

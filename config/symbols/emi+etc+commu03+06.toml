@@ -8,8 +8,8 @@ Fairy_RunMusicRoomSelect = { addr = 0x801D0DEC, type = "func", source = "Step 1 
 Fairy_SelectMusicTrack = { addr = 0x801D0E28, type = "func", source = "Music room sub-step: left and right pick the track; the confirm button starts it, the cancel button leaves." }
 Fairy_PlayMusicTrack = { addr = 0x801D1000, type = "func", source = "Music room sub-step: plays the picked BGM once it is loaded." }
 Fairy_RunMusicRoomClose = { addr = 0x801D1058, type = "func", source = "Step 2 of the music room: dispatches the BGM restore and slide-out sub-steps." }
-Fairy_RestoreMusicRoomBgm = { addr = 0x801D1094, type = "func", source = "Music room sub-step: stops the picked track and requests the saved BGM." }
-Fairy_PlayRestoredBgm = { addr = 0x801D1124, type = "func", source = "Music room sub-step: plays the saved BGM once it is loaded." }
+Fairy_RestoreMusicRoomBGM = { addr = 0x801D1094, type = "func", source = "Music room sub-step: stops the picked track and requests the saved BGM." }
+Fairy_PlayRestoredBGM = { addr = 0x801D1124, type = "func", source = "Music room sub-step: plays the saved BGM once it is loaded." }
 Fairy_SlideOutMusicRoom = { addr = 0x801D1184, type = "func", source = "Music room sub-step: slides the window out and shows THANKS_COME_BACK." }
 Fairy_EndCommuScene = { addr = 0x801D121C, type = "func", source = "Last slot of g_Commu03Step2StepHandlers; adds 1 to g_SceneEventStep unless g_GameStateIndex is GAME_REQUEST_MESSAGE." }
 Fairy_DrawMusicRoom = { addr = 0x801D1250, type = "func", source = "Draws the music room window: the track title, the volume labels and the left and right volume bars." }

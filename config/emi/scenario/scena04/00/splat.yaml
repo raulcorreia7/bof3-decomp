@@ -1,32 +1,25 @@
 sha1: a96da98b91207e826c64ad45e6a3408a60cf066d
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801F6C00
     align: 4
-    section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
+  - name: main
+    type: code
+    start: 0x4
+    vram: 0x801F6C04
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x4, .rodata, scene_frame]
       - [0x80, .rodata, scene_modes_fill]
       - [0x84, .rodata, scenario_triggers]
       - [0x100, c, scene_frame]
       - [0x2398, c, scenario_triggers]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x3580
-    vram: 0x801FA180
-    align: 4
-    subsegments:
-      - [0x3580, bin, g_SceneEntityDispatch]
-      - [0x3598, .data, scene_actor_mode_handlers]
-      - [0x35A4, bin, D_801FA1A4]
-      - [0x35E4, .data, scene_frame_handlers_2]
-      - [0x3604, .data, scene_frame_handlers]
-      - [0x3610, .data, scene_state_handlers]
-      - [0x361C, bin, D_801FA21C]
+      - [0x3580, .data, scene_frame]
       - [0x3624, bin, g_SceneActorDispatch]
       - [0x3628, bin, g_ScenePositions]
       - [0x3630, bin, g_ScenePositionDispatch]

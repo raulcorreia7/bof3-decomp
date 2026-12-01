@@ -49,7 +49,7 @@ segments:
       - [0xA4C0, bin, g_HighLowLost]
       - [0xA4C4, bin, g_Commu02Tick]
       - [0xA4C8, bin, g_Commu02HeaderMessage]
-      - [0xA4CC, bin, g_Commu02SavedBgm]
+      - [0xA4CC, bin, g_Commu02SavedBGM]
       - [0xA4D0, bin, g_NameEntryPosition]
       - [0xA4D4, bin, g_NameEntryColumn]
       - [0xA4D8, bin, g_NameEntryRow]

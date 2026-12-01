@@ -35,3 +35,17 @@ MATCH static void PlChar_RunCharacterRouteMode(void) {
 MATCH static void PlChar_RunCharacterMode(void) {
     g_PlCharCharacterModeHandlers[SELF(Actor)->script_section]();
 }
+
+Callback g_PlCharRyuRouteModeStepHandlers[3] = {func_801CE448, func_801CE628, func_801B2D54};
+
+Callback g_PlCharWalkProbeModeHandlers[3] = {func_801CE770, PlChar_RunFacingProbe, PlChar_AdvanceScript};
+
+Callback g_PlCharNinaRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, func_801B2D54};
+
+Callback g_PlCharSpawnedActorTurnModeHandlers[2] = {PlChar_StartSpawnedActorTurn, PlChar_ClearModeIfSlotFree};
+
+Callback g_PlCharGarrRouteModeHandlers[3] = {PlChar_StartTurnGarr, PlChar_RunStepScriptGarr, func_801B2D54};
+
+Callback g_PlCharGarrFieldTaskModeHandlers[2] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
+Callback g_PlCharRouteModeHandlers[3]         = {PlChar_RunRyuRouteMode, PlChar_RunNinaRouteMode, PlChar_RunGarrRouteMode};
+Callback g_PlCharCharacterModeHandlers[3]     = {PlChar_RunWalkProbeMode, PlChar_RunSpawnedActorTurnMode, PlChar_RunGarrFieldTaskMode};

@@ -54,7 +54,7 @@ MATCH void BMagic_KaiserBreathInit(void) {
     SELF(PartyMember)->arg.count  = 10;
     SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
     target                             = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_FLASH;
     g_BattleEffects[slot].target.party = target;
@@ -102,7 +102,7 @@ MATCH void BMagic_KaiserBreathStartDragon(void) {
     g_Game.members[0].header.flags     = 0;
     g_Game.members[1].header.flags     = 0;
     g_Game.members[2].header.flags     = 0;
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].pick.variant = 0x21;
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_DRAGON;
@@ -122,7 +122,7 @@ MATCH void BMagic_KaiserBreathWaitDragon(void) {
     u32          slot;
 
     if (SELF(PartyMember)->param.tick == 0) {
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_FLASH;
         g_BattleEffects[slot].target.party = work;
@@ -394,12 +394,12 @@ MATCH void BMagic_KaiserBreathDragonBreathe(void) {
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
     func_800A9610(g_Battle.target_selector, 16);
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
     battler                            = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_RINGS;
     g_BattleEffects[slot].target.party = battler;
     g_BattleEffectBattler->param.tick += 1;
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
     battler                            = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_BEAM;
     g_BattleEffects[slot].target.party = battler;

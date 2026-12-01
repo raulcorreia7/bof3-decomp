@@ -21,11 +21,11 @@ MATCH static void BMagic_IdentifyStart(void) {
     PartyMember* work2;
     u32          slot;
 
-    slot                               = Battle_AllocEffect(1, 18) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 18) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = work;
-    slot                               = Battle_AllocEffect(1, 18) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 18) & BYTE_MASK;
     work2                              = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = work2;
@@ -40,7 +40,7 @@ MATCH static void BMagic_IdentifyWaitOpen(void) {
     PartyMember* work;
 
     if (SELF(PartyMember)->param.tick == 2) {
-        slot                               = Battle_AllocEffect(1, 18) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 18) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 2;
         g_BattleEffects[slot].target.party = work;

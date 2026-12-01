@@ -84,35 +84,44 @@ void        Battle_LoadEnemyBattler(u8 slot, u8 enemy_index);
 
 /* One hit's damage, defined by the battle/battle/03 overlay at this address. */
 /* func_801DC044 */
-s16         Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id);
-void        func_801DD14C(u8 battler_index);
-void        Battle_PlayEffectSE(u32 effect_index);
+s16  Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id);
+void func_801DD14C(u8 battler_index);
+void Battle_PlayEffectSE(u32 effect_index);
 /* func_801DDAB4 */
-void        Battle_StartStatusFade(u32 status);
+void Battle_StartStatusFade(u32 status);
 /* func_801DDF50 */
-u8          Battle_PlayVoiceLine(u16 entry_id, u32 table_index);
-void        func_801DDFEC(u32 battler_index);
+u8   Battle_PlayVoiceLine(u16 entry_id, u32 table_index);
+void func_801DDFEC(u32 battler_index);
 /* func_801DE0AC */
-s16         Battle_ScaleStat(s32 stat, s32 percent);
-void        Battle_SetSlotPending(u32 slot);
-void        func_801DE560(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
-void        Battle_EnemyRequestStance(void);
-void        Battle_EnemyRunIdle(void);
-void        Battle_EnemyModeStartAction(void);
-void        Battle_EnemyRunStrike(void);
-void        Battle_EnemyRunHit(void);
-void        Battle_EnemyEnterStep1(void);
-void        Battle_EnemyRunDamage(void);
-void        Battle_EnemyRunRecoil(void);
-void        Battle_EnemyRunCast(void);
-void        Battle_EnemyRunAction(void);
-void        Battle_EnemyRunEscapeStep(void);
-void        func_801E5288(void);
-void        Battle_EnemyDoNothing(void);
+s16  Battle_ScaleStat(s32 stat, s32 percent);
+void Battle_SetSlotPending(u32 slot);
+void func_801DE560(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
+void Battle_EnemyRequestStance(void);
+void Battle_EnemyRunIdle(void);
+void Battle_EnemyModeStartAction(void);
+void Battle_EnemyRunStrike(void);
+void Battle_EnemyRunHit(void);
+void Battle_EnemyEnterStep1(void);
+void Battle_EnemyRunDamage(void);
+void Battle_EnemyRunRecoil(void);
+void Battle_EnemyRunCast(void);
+void Battle_EnemyRunAction(void);
+void Battle_EnemyRunEscapeStep(void);
+void func_801E5288(void);
+void Battle_EnemyDoNothing(void);
 /* func_801E52F0 */
-void        Battle_PlayEnemySE(u16 se_id);
+void Battle_PlayEnemySE(u16 se_id);
+
+/* The slot mode Battle_AllocEffect stores; Battle_UpdateEffects indexes g_BattleEffectModeHandlers with it. */
+typedef enum BattleEffectMode {
+    BATTLE_EFFECT_MODE_BATTLER, /* Battle_RunBattlerEffect */
+    BATTLE_EFFECT_MODE_MAGIC,   /* Battle_RunMagicEffect */
+    BATTLE_EFFECT_MODE_ACTION,  /* Battle_RunActionEffect */
+    BATTLE_EFFECT_MODE_BOSS,    /* Battle_RunBossEffect */
+} BattleEffectMode;
+
 /* func_801E590C */
-u32         Battle_AllocEffect(u32 mode, u32 effect_type);
+u32         Battle_AllocEffect(BattleEffectMode mode, u32 effect_type);
 /* func_801E5988 */
 void        Effect_Reset(void);
 /* func_801E5A38 */

@@ -18,3 +18,9 @@ MATCH void BMagic_DispatchEffectModeAt6(void) {
 MATCH static void BMagic_LavaburstRecordRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801F056C, BMagic_LavaburstRecordDraw);
 }
+
+u8 D_801F0548[8] = {0x10, 0x50, 0x30, 0x00, 0x40, 0x70, 0x20, 0x60};
+
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_LavaburstChildRun};
+
+Callback g_BMagicLavaburstChildHandlers[5] = {BMagic_LavaburstChildLaunch, BMagic_LavaburstChildRise, BMagic_LavaburstChildQuake, BMagic_LavaburstChildSettle, BMagic_LavaburstChildEnd};

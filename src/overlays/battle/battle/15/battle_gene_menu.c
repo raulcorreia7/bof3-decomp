@@ -322,7 +322,7 @@ MATCH void Battle_GeneLeftListPick(void) {
 }
 
 /* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
- * slot bytes at +0x00..+0x02 index the g_GeneApCosts value table. */
+ * slot bytes at +0x00..+0x02 index the g_GeneAPCosts value table. */
 
 /* func_800A4FD8 */
 MATCH static bool Battle_CanPayLeftGeneRow(void) {
@@ -335,14 +335,14 @@ MATCH static bool Battle_CanPayLeftGeneRow(void) {
     if (g_BattleTargetRows[entry_index].gate_03 == GAME_NONE) {
         return 0;
     }
-    sum     = g_GeneApCosts[g_BattleTargetRows[entry_index].slot_00];
+    sum     = g_GeneAPCosts[g_BattleTargetRows[entry_index].slot_00];
     slot_01 = g_BattleTargetRows[entry_index].slot_01;
     if (slot_01 != GAME_NONE) {
-        sum += g_GeneApCosts[slot_01];
+        sum += g_GeneAPCosts[slot_01];
     }
     slot_02 = g_BattleTargetRows[entry_index].slot_02;
     if (slot_02 != GAME_NONE) {
-        sum += g_GeneApCosts[slot_02];
+        sum += g_GeneAPCosts[slot_02];
     }
     return g_Game.members[g_BattleMessageSlot[5]].chr.ap >= (sum & BYTE_MASK);
 }
@@ -744,7 +744,7 @@ MATCH void Battle_GeneRightListPick(void) {
 }
 
 /* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
- * slot bytes at +0x00..+0x02 index the g_GeneApCosts value table. */
+ * slot bytes at +0x00..+0x02 index the g_GeneAPCosts value table. */
 
 /* func_800A5D00 */
 MATCH static bool Battle_CanPayRightGeneRow(void) {
@@ -759,14 +759,14 @@ MATCH static bool Battle_CanPayRightGeneRow(void) {
     if (D_80145518[entry_index].gate_03 == GAME_NONE) {
         return 0;
     }
-    sum     = g_GeneApCosts[D_80145518[entry_index].slot_00];
+    sum     = g_GeneAPCosts[D_80145518[entry_index].slot_00];
     slot_01 = D_80145518[entry_index].slot_01;
     if (slot_01 != GAME_NONE) {
-        sum += g_GeneApCosts[slot_01];
+        sum += g_GeneAPCosts[slot_01];
     }
     slot_02 = D_80145518[entry_index].slot_02;
     if (slot_02 != GAME_NONE) {
-        sum += g_GeneApCosts[slot_02];
+        sum += g_GeneAPCosts[slot_02];
     }
     return g_Game.members[g_BattleMessageSlot[5]].chr.ap >= (sum & BYTE_MASK);
 }
@@ -999,7 +999,7 @@ MATCH static void Battle_GeneEditConfirmPrompt(void) {
 }
 
 /* Four-byte battle slot rows: the gate byte at +0x03 skips the row, the three
- * slot bytes at +0x00..+0x02 index the g_GeneApCosts value table. */
+ * slot bytes at +0x00..+0x02 index the g_GeneAPCosts value table. */
 
 MATCH static void Battle_GeneEditCopyRow(void) {
     u8* counter = (u8*)&g_Battle.ui_mode;
@@ -1782,7 +1782,7 @@ MATCH static void Battle_SetGeneCount(void) {
     D_801463B8[0] = 0;
     if (g_Battle.gene_count != 0) {
         do {
-            D_801463B8[0] = (D_801463B8[0] + g_GeneApCosts[g_Battle.genes[index & BYTE_MASK]]);
+            D_801463B8[0] = (D_801463B8[0] + g_GeneAPCosts[g_Battle.genes[index & BYTE_MASK]]);
             index++;
         } while ((u32)(index & BYTE_MASK) < g_Battle.gene_count);
     }
@@ -1835,7 +1835,7 @@ u16 g_BattleDragonArchiveRowsC[6][20] = {
     {0x0209, 0x0209, 0x0209, 0x0209, 0x0209, 0x020A, 0x0209, 0x0244, 0x0244, 0x0244, 0x0245, 0x0245, 0x0000, 0x0246, 0x0246, 0x0247, 0x0246, 0x0247, 0x0247, 0x0000},
     {0x020B, 0x020B, 0x020B, 0x020B, 0x020B, 0x020C, 0x020B, 0x024C, 0x024C, 0x024C, 0x024D, 0x024D, 0x0000, 0x024E, 0x024E, 0x024F, 0x024E, 0x024F, 0x024F, 0x0000},
 };
-u8        g_GeneApCosts[GENE_ID_COUNT + 2]     = {0x05, 0x05, 0x05, 0x05, 0x05, 0x08, 0x08, 0x08, 0x10, 0x08, 0x08, 0x03, 0x03, 0x08, 0x08, 0x01, 0x10, 0x28, 0x00, 0x00};
+u8        g_GeneAPCosts[GENE_ID_COUNT + 2]     = {0x05, 0x05, 0x05, 0x05, 0x05, 0x08, 0x08, 0x08, 0x10, 0x08, 0x08, 0x03, 0x03, 0x08, 0x08, 0x01, 0x10, 0x28, 0x00, 0x00};
 u8        g_DragonFormMessageIds[28]           = {0x67, 0x6D, 0x6E, 0x6F, 0x64, 0x65, 0x66, 0x64, 0x64, 0x67, 0x6C, 0x68, 0x69, 0x6A,
                                                   0x6B, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x00, 0x00, 0x00};
 Callback  g_BattleGeneStepHandlers[7]          = {Battle_RunGeneLoad, Battle_OpenMenu, Battle_RunGeneChoice, Battle_RunGeneLeftList, Battle_RunGeneGrid, Battle_RunGeneRightList, Battle_RunGeneStep6};

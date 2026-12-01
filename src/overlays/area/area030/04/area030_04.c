@@ -44,14 +44,14 @@ MATCH void Area_DoNothing(void) {
 /* Dispatches the AREA030 scratchpad work byte 0x01 through the
  * overlay's handler table. */
 /* func_801D0C98 */
-MATCH void Fishing_RunHudStep(void) {
-    g_FishingHudStepHandlers[SELF(FishingState)->handler_index]();
+MATCH void Fishing_RunHUDStep(void) {
+    g_FishingHUDStepHandlers[SELF(FishingState)->handler_index]();
 }
 
 /* Copies the four AREA030 entry bytes into the scratch record and
  * seeds its panel fields, position limit and state counter. */
 /* func_801D0CDC */
-MATCH void Fishing_HudInit(void) {
+MATCH void Fishing_HUDInit(void) {
     FishingState* panel;
     FishingState* blank;
     FishingState* state;
@@ -81,7 +81,7 @@ MATCH void Fishing_HudInit(void) {
 /* Subtracts 8 from the work position, clamps it to 0xAE when lower, increments the work state byte, and
  * submits the position. */
 /* func_801D0DDC */
-MATCH void Fishing_HudSlideIn(void) {
+MATCH void Fishing_HUDSlideIn(void) {
     FishingState* work;
     u8            state;
     s32           position;
@@ -100,8 +100,8 @@ MATCH void Fishing_HudSlideIn(void) {
 /* Dispatches the per-slot handler selected by scratchpad work byte
  * 0x02, then opens dialog 0xC at the work area's halfword 0x10. */
 /* func_801D0E40 */
-MATCH void Fishing_HudRunMode(void) {
-    g_FishingHudModeHandlers[SELF(FishingState)->mode_index]();
+MATCH void Fishing_HUDRunMode(void) {
+    g_FishingHUDModeHandlers[SELF(FishingState)->mode_index]();
     Fishing_DrawHUD(12, SELF(FishingState)->cursor_10);
 }
 
@@ -109,7 +109,7 @@ MATCH void Fishing_HudRunMode(void) {
  * position to 0xF0, clears the sub-state bytes and steps the work state, then
  * submits the position. */
 /* func_801D0E9C */
-MATCH void Fishing_HudSlideOut(void) {
+MATCH void Fishing_HUDSlideOut(void) {
     FishingState* work;
     s32           position;
     FishingState* sub;
@@ -188,7 +188,7 @@ MATCH void Fishing_LoadAreaClut(void) {
  * one reaches -0x40, clears them and the scratch flags before stepping the
  * scratch state, then defers to the AREA030 handler. */
 /* func_801D10AC */
-MATCH void Fishing_HudTintBrighten(void) {
+MATCH void Fishing_HUDTintBrighten(void) {
     SELF(FishingState)->tint.r += 0x10;
     SELF(FishingState)->tint.g += 0x10;
     SELF(FishingState)->tint.b += 0x10;
@@ -233,15 +233,15 @@ MATCH void Fishing_CopyPlayerAnim(void) {
 /* Dispatches the AREA030 scratchpad mode byte through the overlay's
  * jump table. */
 /* func_801D12C8 */
-MATCH void Fishing_RunHudInitStep(void) {
-    g_FishingHudInitStepHandlers[SELF(FishingState)->sub_index]();
+MATCH void Fishing_RunHUDInitStep(void) {
+    g_FishingHUDInitStepHandlers[SELF(FishingState)->sub_index]();
 }
 
 /* Fills area palette entries 1-30 from the selected CLUT block,
  * marks them opaque, resets palette state, initializes scratchpad values,
  * and advances the work state before calling func_8014D4E0. */
 /* func_801D130C */
-MATCH void Fishing_InitHudClut(void) {
+MATCH void Fishing_InitHUDClut(void) {
     s32           i;
     u8*           selected;
     u16*          dest;
@@ -285,7 +285,7 @@ MATCH void Fishing_InitHudClut(void) {
  * one wraps to -0x80, clears them and the scratch flags before advancing the
  * scratch state byte; any other value defers to the AREA030 handler. */
 /* func_801D1434 */
-MATCH void Fishing_HudTintDarken(void) {
+MATCH void Fishing_HUDTintDarken(void) {
     SELF(FishingState)->tint.r -= 0x10;
     SELF(FishingState)->tint.g -= 0x10;
     SELF(FishingState)->tint.b -= 0x10;
@@ -306,7 +306,7 @@ MATCH void Fishing_HudTintDarken(void) {
  * mode 1 clears the flag, otherwise a low world halfword sets it; either
  * way the follow byte is cleared. */
 /* func_801D1538 */
-MATCH void Fishing_SelectHudMode(void) {
+MATCH void Fishing_SelectHUDMode(void) {
     FishingState* spike;
 
     if (D_80145E92[0] == 1) {
@@ -2775,7 +2775,7 @@ MATCH void func_801D6A2C(void) {
 /* Refreshes the AREA030 HUD panel state, clamps the two tracked x
  * positions into their visible ranges, then routes the two marker helpers. */
 /* func_801D6B28 */
-MATCH static void Fishing_ClampHudMarkers(s8 panel_type) {
+MATCH static void Fishing_ClampHUDMarkers(s8 panel_type) {
     s32 left_x;
     s32 right_x;
 
@@ -2848,7 +2848,7 @@ MATCH void func_801D6CB0(void) {
         FAKE_BARRIER();
         direction = 0;
     }
-    Fishing_ClampHudMarkers(direction);
+    Fishing_ClampHUDMarkers(direction);
     Fishing_DrawReelCursor(0xCE, 0x5C, 0x20, 0, GFX_LAYER_UI, 0);
     Fishing_DrawFishArrow(227, 105, 0, 1);
 }
@@ -2918,7 +2918,7 @@ MATCH void func_801D6F34(void) {
         FAKE_BARRIER();
         direction = 0;
     }
-    Fishing_ClampHudMarkers(direction);
+    Fishing_ClampHUDMarkers(direction);
     if (!(g_FrameCount & 0xF)) {
         if (D_801E20CC[SELF(FishingState)->step_index - 1].delta_y > 0) {
             SELF(FishingState)->saved_index = SELF(FishingState)->saved_index + 1;

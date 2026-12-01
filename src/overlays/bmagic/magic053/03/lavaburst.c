@@ -39,7 +39,7 @@ MATCH void BMagic_LavaburstStart(void) {
     SELF(PartyMember)->arg.count  = 16;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
-        slot                               = Battle_AllocEffect(1, 94);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 94);
         owner                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].target.party = owner;
@@ -68,7 +68,7 @@ MATCH void BMagic_LavaburstStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF0A8 */
-MATCH static void BMagic_LavaburstChildRun(void) {
+MATCH void BMagic_LavaburstChildRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicLavaburstChildHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags & 0x1) {

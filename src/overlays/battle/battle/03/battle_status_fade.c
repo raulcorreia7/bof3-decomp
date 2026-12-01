@@ -13,7 +13,7 @@ MATCH static void Battle_SpawnPartyEffect(void) {
     volatile PartyMember* work_b;
     u32                   index;
 
-    index                               = Battle_AllocEffect(0u, 6u) & BYTE_MASK;
+    index                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 6u) & BYTE_MASK;
     work_a                              = SELF(PartyMember);
     g_BattleEffects[index].arg.count    = 0u;
     work_b                              = SELF(PartyMember);
@@ -39,7 +39,7 @@ MATCH void Battle_SpawnActorEffects(void) {
             g_GameState = work;
             Battle_SpawnPartyEffect();
         } else {
-            Battle_AllocEffect(0u, 0u);
+            Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 0u);
         }
         index += 1u;
     }
@@ -52,7 +52,7 @@ MATCH void Battle_SpawnActorEffects(void) {
             BATTLE_CURRENT_ENEMY_PTR = enemy;
             Battle_SpawnPartyEffect();
         } else {
-            Battle_AllocEffect(0u, 0u);
+            Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 0u);
         }
         index += 1u;
     }

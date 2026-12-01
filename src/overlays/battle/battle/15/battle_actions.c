@@ -15,7 +15,7 @@ MATCH void Battle_QueueAction(s16 amount, u8 battler_index) {
     u8 action_slot;
     u8 target_flags;
 
-    action_slot = Battle_AllocEffect(0, 1);
+    action_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 1);
 
     g_BattleEffects[action_slot].param.work = 0;
 
@@ -67,7 +67,7 @@ MATCH void Battle_QueueActionEffect(s16 target_index, u8 battler_index) {
     u8 action_slot;
     u8 target_flags;
 
-    action_slot                             = Battle_AllocEffect(0, 1);
+    action_slot                             = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 1);
     g_BattleEffects[action_slot].param.work = 1u;
 
     if (BATTLER_IS_PLAYER(battler_index)) {
@@ -324,7 +324,7 @@ MATCH void Battle_StartHitEffect(void) {
     u8           target;
     s32          panel_index;
 
-    slot                               = Battle_AllocEffect(0, 3);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 3);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     target                             = g_Battle.active_battler;
     if ((u32)target < 3) {

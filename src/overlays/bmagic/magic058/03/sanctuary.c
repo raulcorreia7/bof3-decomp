@@ -38,7 +38,7 @@ MATCH static void func_801EED30(void) {
     work->param.tick          = 0;
     work->pos.z.fixed         = z;
     SELF(PartyMember)->header.mode += 1;
-    slot                                           = Battle_AllocEffect(1, 63);
+    slot                                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 63);
     g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
     g_BattleEffects[slot & BYTE_MASK].header.mode  = 0;
     SELF(PartyMember)->param.tick += 1;

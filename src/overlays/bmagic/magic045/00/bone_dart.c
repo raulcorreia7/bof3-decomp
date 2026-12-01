@@ -25,10 +25,10 @@ MATCH static void BMagic_BoneDartStart(void) {
         SELF(PartyMember)->pos.x                        = g_BattleEffectBattler->pos.x;
         SELF(PartyMember)->pos.y                        = g_BattleEffectBattler->pos.y;
         SELF(PartyMember)->pos.z                        = g_BattleEffectBattler->pos.z;
-        first                                           = Battle_AllocEffect(1, 49);
+        first                                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 49);
         g_BattleEffects[first & BYTE_MASK].target.party = SELF(PartyMember);
         g_BattleEffects[first & BYTE_MASK].header.mode  = 0;
-        slot                                            = Battle_AllocEffect(1, 49) & BYTE_MASK;
+        slot                                            = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 49) & BYTE_MASK;
         g_BattleEffects[slot].target.party              = SELF(PartyMember);
         g_BattleEffects[slot].param.tick                = first;
         g_BattleEffects[slot].header.mode               = 1;

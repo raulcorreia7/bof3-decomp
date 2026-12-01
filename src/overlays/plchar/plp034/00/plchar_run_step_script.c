@@ -20,3 +20,18 @@ MATCH static void PlChar_RunCharacterRouteMode(void) {
 MATCH static void PlChar_RunCharacterMode(void) {
     g_PlCharCharacterModeHandlers[SELF(Actor)->script_section]();
 }
+
+Callback g_PlCharRyuRouteModeStepHandlers[3] = {func_801CE448, func_801CE628, func_801B2D54};
+
+Callback g_PlCharWalkProbeModeHandlers[3] = {func_801CE770, PlChar_RunFacingProbe, PlChar_AdvanceScript};
+
+Callback g_PlCharTeepoRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptTeepo, func_801B2D54};
+
+Callback g_PlCharPersonalActionModeHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};
+Callback g_PlCharPersonalActionSubModeHandlers[5] = {func_801CF3C0, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript, PlChar_ClearSlotRefIfUnused};
+Callback g_PlCharFacingTurnSubModeHandlers[3]     = {func_801CFC7C, PlChar_UpdateLinkedFacing, PlChar_ClearPanelModeIfUnused};
+
+Callback g_PlCharReiRouteModeHandlers[3] = {PlChar_StartTurnRei, PlChar_RunStepScript, func_801B2D54};
+
+Callback g_PlCharRouteModeHandlers[3]     = {PlChar_RunRyuRouteMode, PlChar_RunTeepoRouteMode, PlChar_RunReiRouteMode};
+Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunWalkProbeMode, PlChar_RunPersonalActionMode, PlChar_ClearFieldMode};

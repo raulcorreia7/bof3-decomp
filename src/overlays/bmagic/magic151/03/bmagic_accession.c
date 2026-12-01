@@ -246,3 +246,8 @@ MATCH static void BMagic_DrawGlowRingOuter(void) {
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_G4));
     }
 }
+
+Callback g_BMagicEffectModeHandlers[5] = {BMagic_AccessionDomeUpdate, BMagic_AccessionRayUpdate, BMagic_AccessionBandUpdate, BMagic_AccessionGlowUpdate, BMagic_AccessionSequenceUpdate};
+
+Callback g_BMagicAccessionDomeStepHandlers[6] = {BMagic_AccessionDomeStart, BMagic_AccessionDomeGrow, BMagic_AccessionDomeSpawnRays,
+                                                 Effect_StepOnZeroTick,     BMagic_AccessionDomeDim,  BMagic_AccessionDomeEnd};

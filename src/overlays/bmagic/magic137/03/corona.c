@@ -20,13 +20,13 @@ MATCH static void BMagic_CoronaStart(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 0x18;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = (u8)Battle_AllocEffect(1, 0x4B);
+    slot                               = (u8)Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x4B);
     g_BattleEffects[slot].target.party = g_Self;
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].facing       = g_BattleEffectBattler->facing;
 
     SELF(PartyMember)->param.tick += 1;
-    slot                               = (u8)Battle_AllocEffect(1, 0x4B);
+    slot                               = (u8)Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x4B);
     g_BattleEffects[slot].target.party = g_Self;
     g_BattleEffects[slot].header.mode  = 1;
 
@@ -38,7 +38,7 @@ MATCH static void BMagic_CoronaStart(void) {
     g_GfxPalettePending = 1;
     if (g_Battle.encounter != 0) {
         if (g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].unk_F0 == 0x29) {
-            slot          = (u8)Battle_AllocEffect(1, 0x4B);
+            slot          = (u8)Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x4B);
             effect_offset = slot * sizeof(g_BattleEffects[0]);
             enemy         = g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT;
             effect_slots  = g_BattleEffects;
