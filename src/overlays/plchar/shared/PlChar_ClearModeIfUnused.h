@@ -5,7 +5,7 @@ MATCH static void PlChar_ClearModeIfUnused(void) {
     Actor* work = SELF(Actor);
 
     if ((g_SpawnedActors[work->param.actor_slot].header.flags == 0 || g_SpawnedActors[work->param.actor_slot].header.mode == 1) && g_AreaCameraMoving == 0) {
-        work->unk_2B                       = 0;
+        work->rotation                     = 0;
         g_Game.current->u.field.mode.value = 0;
     }
     Script_AnimStepLoop();

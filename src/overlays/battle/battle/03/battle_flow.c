@@ -96,8 +96,8 @@ MATCH static void Battle_Reset(void) {
     g_Battle.pending_status       = 0;
     g_Battle.outcome.drop_count   = 0;
     D_801463C2                    = 0;
-    g_Battle.unk_EA[1]            = 0;
-    g_Battle.unk_EA[0]            = 0;
+    g_Battle.last_target          = 0;
+    g_Battle.last_battler         = 0;
     g_Battle.action_lock          = 0;
     g_Battle.unk_F4[3]            = 0;
     g_Battle.selection_latch      = 0;

@@ -160,14 +160,14 @@ MATCH void Party_LadderDownLeave(void) {
 /* func_801B7EF0 */
 /* Places the actor above the ground at the ladder top, ready to climb down. */
 MATCH void Party_LadderDownEnter(void) {
-    s32 value;
+    s32 script_id;
 
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 0x200;
-    value                         = 0x3D;
+    script_id                     = 0x3D;
     if (SELF(Actor)->direction == FACING_RIGHT) {
-        value = 0x3C;
+        script_id = 0x3C;
     }
-    Script_Request(value);
+    Script_Request(script_id);
     if (SELF(Actor)->work[2] != 0) {
         Actor_SetSemiTransparent();
         SELF(Actor)->tint.steps.delta.r = -0x80;
@@ -186,17 +186,17 @@ MATCH void Party_LadderDownEnter(void) {
 MATCH void Party_LadderDownDescend(void) {
     Actor* work;
     Actor* store;
-    s16    value;
+    s16    floor_z;
     u8     arg;
 
     work = SELF(Actor);
     COORD_INT(work->pos.z) -= 16;
     if ((s16)COORD_INT(work->pos.z) < Area_HeightRead(work->pos.x.fixed, work->pos.y.fixed)) {
-        value                   = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+        floor_z                 = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
         store                   = SELF(Actor);
         store->timer            = 2;
-        COORD_INT(store->pos.z) = value;
-        SELF(Actor)->unk_0A     = 0;
+        COORD_INT(store->pos.z) = floor_z;
+        SELF(Actor)->counter    = 0;
         Script_Request((SELF(Actor)->direction == FACING_RIGHT) ? 7 : 1);
         SELF(Actor)->work[1] = 9;
     }
@@ -212,21 +212,21 @@ MATCH void Party_LadderDownDismount(void) {
     if (SELF(Actor)->timer != 0) {
         return;
     }
-    SELF(Actor)->unk_0A = (SELF(Actor)->unk_0A + 1);
+    SELF(Actor)->counter = (SELF(Actor)->counter + 1);
     if (SELF(Actor)->direction == FACING_RIGHT) {
         next_step = 7;
-        next_step -= SELF(Actor)->unk_0A;
+        next_step -= SELF(Actor)->counter;
     } else {
-        next_step = SELF(Actor)->unk_0A;
+        next_step = SELF(Actor)->counter;
         next_step += 1;
     }
     Script_Request(next_step);
-    if (SELF(Actor)->unk_0A == 4) {
+    if (SELF(Actor)->counter == 4) {
         if (SELF(Actor)->work[2] == 0) {
             g_AreaWalkFlags &= ~AREA_WALK_ENTRY_ACTIVE;
         }
         SELF(Actor)->timer       = 0;
-        SELF(Actor)->unk_0A      = 0;
+        SELF(Actor)->counter     = 0;
         SELF(Actor)->header.mode = 1;
         ACTOR_CLEAR_STEP();
         SELF(Actor)->work[0] = 0;

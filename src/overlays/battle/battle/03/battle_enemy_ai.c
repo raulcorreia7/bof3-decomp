@@ -131,7 +131,7 @@ MATCH static void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index
 MATCH void Battle_ChooseEnemyAction(u8 battler) {
     EnemyBattler* enemy;
 
-    g_Battle.action_type = (D_800B51F8[g_BattleEnemyBattlers[battler].choice_ai] >> (RANDOM_MASK(3) * 2)) & 3;
+    g_Battle.action_type = (g_BattleAiActionSlots[g_BattleEnemyBattlers[battler].choice_ai] >> (RANDOM_MASK(3) * 2)) & 3;
     if ((g_Battle.flags & BATTLE_STATE_OVER) && g_BattleEnemyBattlers[battler].stats.intelligence < 2) {
         g_Battle.action_type = 0;
     }
@@ -274,58 +274,58 @@ MATCH static u8 Battle_PickEnemyTarget(u8 enemy_index) {
 
 /* func_801E2CA4 */
 MATCH static u8 Battle_PickLowestHPTarget(void) {
-    u8  result;
-    u16 best;
+    u8  best_slot;
+    u16 best_hp;
     u8  slot;
-    u16 value;
+    u16 hp;
 
-    result = 0u;
-    best   = 0xFFFFu;
+    best_slot = 0u;
+    best_hp   = 0xFFFFu;
     for (slot = 3u; slot < 11u; slot++) {
         if (Battle_SlotIsBlocked(slot) == 0u) {
-            value = ENEMY_COMBATANT(slot).hp;
-            if (value < best) {
-                best   = value;
-                result = slot;
+            hp = ENEMY_COMBATANT(slot).hp;
+            if (hp < best_hp) {
+                best_hp   = hp;
+                best_slot = slot;
             }
         }
     }
 
-    return result;
+    return best_slot;
 }
 
 MATCH static u8 Battle_PickFormationOrRandom(u8 slot_offset) {
-    u8 value;
+    u8 slot;
 
     if (g_Battle.living_enemy_count == 1u) {
-        value = Battle_PickFormationTarget();
+        slot = Battle_PickFormationTarget();
     } else {
-        value = Battle_PickRandomTarget((slot_offset + 3));
+        slot = Battle_PickRandomTarget((slot_offset + 3));
     }
 
-    return value;
+    return slot;
 }
 
 /* func_801E2D90 */
 MATCH static u8 Battle_PickWeakestPartySlot(u8 slot_offset) {
-    u8  result;
-    u16 best;
+    u8  best_slot;
+    u16 best_hp;
     u8  slot;
-    u16 value;
+    u16 hp;
 
-    result = 0u;
-    best   = 10000u;
+    best_slot = 0u;
+    best_hp   = 10000u;
     for (slot = 0u; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
         if (Battle_SlotIsBlocked(slot) == 0u) {
-            value = g_Game.members[slot].chr.hp;
-            if (value < best) {
-                best   = value;
-                result = slot;
+            hp = g_Game.members[slot].chr.hp;
+            if (hp < best_hp) {
+                best_hp   = hp;
+                best_slot = slot;
             }
         }
     }
 
-    return result;
+    return best_slot;
 }
 
 /* The battler counts the two weight tables are sized for. */
@@ -602,11 +602,11 @@ MATCH void Battle_EnemyRunIdle(void) {
 
 /* func_801E383C */
 MATCH void Battle_EnemyStartTargetFlash(void) {
-    u8 value;
+    u8 target;
 
     if (g_Battle.selection_latch != 0) {
-        value = g_BattleActorTurn->command.target;
-        if ((value == SELF(PartyMember)->slot) || (value & BATTLE_TARGET_ENEMY_SIDE)) {
+        target = g_BattleActorTurn->command.target;
+        if ((target == SELF(PartyMember)->slot) || (target & BATTLE_TARGET_ENEMY_SIDE)) {
             SELF(PartyMember)->fade.slot   = GFX_PaletteAllocFade(SELF(void), 0, 0, 0, 0);
             SELF(PartyMember)->header.step = 1;
         }
@@ -626,7 +626,7 @@ MATCH void Battle_EnemyRunTargetFlash(void) {
 
     offset                                     = SELF(PartyMember)->fade.slot * sizeof(PaletteFade);
     entry                                      = (PaletteFade*)((u8*)g_PaletteFades + offset);
-    sprite                                     = g_Battle.unk_24[4];
+    sprite                                     = g_Battle.blink;
     entry->offset.b                            = sprite;
     entry->offset.g                            = sprite;
     *((u8*)&g_PaletteFades->offset.r + offset) = sprite;
@@ -1064,7 +1064,7 @@ MATCH void Battle_EnemyStartCast(void) {
     if (EMI_IsReady() != 0) {
         if (((EnemyBattler*)g_BattleCurrentEnemy)->turn.command.type == BATTLE_COMMAND_ABILITY) {
             if (BATTLE_IS_SCRIPTED()) {
-                if (!(Battle_PlayVoiceLine((((EnemyBattler*)g_BattleCurrentEnemy)->unk_F0 + 0x20) & BYTE_MASK, g_Battle.unk_EA[3]) & BYTE_MASK)) {
+                if (!(Battle_PlayVoiceLine((((EnemyBattler*)g_BattleCurrentEnemy)->unk_F0 + 0x20) & BYTE_MASK, g_Battle.last_action) & BYTE_MASK)) {
                     SELF(PartyMember)->arg.work = 0x1EU;
                 } else {
                     /* Shared zero store: blocked ability or non-4 state. */
@@ -1144,7 +1144,7 @@ MATCH void Battle_EnemyPayCommandAp(void) {
     expected = 4;
     enemy    = g_BattleCurrentEnemy;
     if (enemy->turn.command.type == expected) {
-        enemy->ap = enemy->ap - g_Battle.unk_E8;
+        enemy->ap = enemy->ap - g_Battle.ap_cost;
     }
     battle_flags = &g_Battle.flags;
     *battle_flags |= 0x800;

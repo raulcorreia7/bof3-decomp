@@ -18,12 +18,12 @@ MATCH static void Area_BeamBarrierStart(void) {
     Coord x = {SELF(Actor)->vel.x};
     Coord y = {SELF(Actor)->vel.y};
     s16   height;
-    s32   value;
+    s32   beam_z;
 
     height                        = Area_HeightSample(x.fixed, y.fixed);
-    value                         = (height << 0x10) + TO_COORD(0x100);
-    SELF(Actor)->vel.z            = value;
-    SELF(Actor)->gravity          = value;
+    beam_z                        = (height << 0x10) + TO_COORD(0x100);
+    SELF(Actor)->vel.z            = beam_z;
+    SELF(Actor)->gravity          = beam_z;
     COORD_INT(SELF(Actor)->pos.z) = height;
     SELF(Actor)->voice_flags.raw  = 0;
     if (SYS_TestFlag(g_SceneEventFlags, 0xB) == 0) {
@@ -42,7 +42,7 @@ MATCH static void Area_BeamBarrierWaitFlag(void) {
 
 /* func_801F2D48 */
 MATCH static void Area_BeamBarrierRun(void) {
-    Area_BeamBarrierDrawLine(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
+    Area_BeamBarrierDrawLine(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
     Area_BeamBarrierTurnParty();
     if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
         SELF(Actor)->header.mode = 0;
@@ -64,7 +64,7 @@ MATCH static void Area_BeamBarrierTurnParty(void) {
         SELF(Actor)->pos.y.fixed = TO_COORD(16);
         code                     = Game_GetPartySize(SELF(Actor)->pos.x.fixed, TO_COORD(16), 0);
         if (code != 0xFF && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 && g_GameStateIndex == GAME_REQUEST_IDLE) {
-            func_8015C214(code, 2);
+            Actor_StartMemberFloorDamage(code, 2);
         }
     }
 }
@@ -147,10 +147,10 @@ MATCH static void func_801F3640(void) {
 
     if (SYS_TestFlag(g_SceneEventFlags, 17)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
-        actor               = SELF(Actor);
-        actor->param.unk_0B = 0x80;
-        actor->pos.z.fixed  = -0x180;
-        SELF(Actor)->timer  = 0;
+        actor              = SELF(Actor);
+        actor->param.value = 0x80;
+        actor->pos.z.fixed = -0x180;
+        SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
         func_801F37A8(-0x180, 0x800000);
     }
@@ -170,9 +170,9 @@ MATCH static void func_801F36BC(void) {
 MATCH static void func_801F3720(void) {
     Actor* work;
 
-    func_801F37A8(SELF(Actor)->pos.z.fixed, (SELF(Actor)->param.unk_0B & 0xF8) << 0x10);
+    func_801F37A8(SELF(Actor)->pos.z.fixed, (SELF(Actor)->param.value & 0xF8) << 0x10);
     work = SELF(Actor);
-    work->param.unk_0B -= 4;
+    work->param.value -= 4;
     work->pos.z.fixed += 4;
     if (SELF(Actor)->pos.z.fixed >= -0x7F) {
         g_SceneEventState.step = 4;
@@ -292,7 +292,8 @@ MATCH static void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
-MATCH static void func_801F3DBC(void) {
+/* func_801F3DBC */
+MATCH static void Area_StartTimer(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 11) == 0) && (SYS_TestFlag(g_SceneEventFlags, 17) == 0)) {
         SYS_SetFlag(g_SceneEventFlags, 11U);
@@ -303,7 +304,8 @@ MATCH static void func_801F3DBC(void) {
     }
 }
 
-MATCH static void func_801F3E80(void) {
+/* func_801F3E80 */
+MATCH static void Area_ClearMemberFlag(void) {
     SYS_ClearFlag(g_SceneEventFlags, (g_CurrentActor->action_index + 0x10) & BYTE_MASK);
 }
 
@@ -391,7 +393,8 @@ MATCH static s32 Scene_EventBegin(void) {
 
 #include "menu/save_data.h"
 
-MATCH void func_801F4378(void) {
+/* func_801F4378 */
+MATCH void Area_TimerEvent(void) {
     u32 timer;
     u16 thirtieths;
     u16 seconds;

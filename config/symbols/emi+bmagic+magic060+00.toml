@@ -44,6 +44,7 @@ BMagic_DispatchEffectStepAt11 = { addr = 0x801F07E8, type = "func", source = "di
 BMagic_IdentifyFadeStart = { addr = 0x801F082C, type = "func", source = "Allocates a palette fade on the active battler and moves to the next step in magic060 (Identify)." }
 BMagic_IdentifyFadeUp = { addr = 0x801F08B8, type = "func", source = "Raises the palette fade offset on odd frames until it reaches 8 in magic060 (Identify)." }
 BMagic_IdentifyFadeDown = { addr = 0x801F09E0, type = "func", source = "Lowers the palette fade offset to zero, then ends the effect in magic060 (Identify)." }
+g_BMagicIdentifyResistanceCells = { addr = 0x801F0B98, source = "The texture origin (u, v) of the glyph of each of the six resistance elements that BMagic_IdentifyDrawResistances draws." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0BB0, source = "Handlers of magic060 (Identify), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
 g_BMagicIdentifyDimStepHandlers = { addr = 0x801F0BBC, source = "Handlers that BMagic_IdentifyDimRun runs by the step byte (header.step) in magic060." }
 g_BMagicIdentifySquareStepHandlers = { addr = 0x801F0BCC, source = "Handlers that BMagic_IdentifySquareRun runs by the step byte (header.step) in magic060." }

@@ -1,6 +1,7 @@
 ["emi/world02/area099/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 Area_ResetCameraOffsetZ = { addr = 0x801F2C24, type = "func", source = "Zeroes g_AreaCameraOffsetZ, the Z shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
+Area_StartTurnScript = { addr = 0x801F2C40, type = "func", source = "turns by direction with a sound effect" }
 Area_RiseRun = { addr = 0x801F2D68, type = "func", source = "Runs the rise state table of the actor through its state byte." }
 Area_RiseStart = { addr = 0x801F2DAC, type = "func", source = "Starts a 72 frame rise of the actor and moves it to state 1." }
 Area_RiseStep = { addr = 0x801F2DEC, type = "func", source = "Lifts the actor by the table entry for its remaining frames and returns to state 0 when it ends." }

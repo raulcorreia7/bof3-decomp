@@ -18,7 +18,8 @@ MATCH static void Area_WaitForBattle(void) {
     }
 }
 
-MATCH static void func_801F2C74(void) {
+/* func_801F2C74 */
+MATCH static void Area_CheckBattleCount(void) {
     if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
         if (g_BattleCount % 5 != 0) {
             SELF(Actor)->header.mode = 0;
@@ -29,7 +30,8 @@ MATCH static void func_801F2C74(void) {
     }
 }
 
-MATCH void func_801F2CF0(void) {
+/* func_801F2CF0 */
+MATCH void Area_WaitInputToggle(void) {
     if (g_PadStates[0].held != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         SYS_ToggleFlag(g_SceneEventFlags, 79);

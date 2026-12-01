@@ -17,12 +17,13 @@ MATCH static void Area_RunStepGauge(void) {
 
 /* func_801F4B4C */
 MATCH static void Area_SteelBeachWalkLeaderByPad(s32 input) {
-    AREA_WALK_BY_PAD(func_801F5268, Area_TestViewInput_801F55EC, func_801F50F4);
+    AREA_WALK_BY_PAD(Area_ProbeStep, Area_TestViewInput_801F55EC, Area_InteractStep);
 }
 
 #include "overlays/area/shared/Actor_FacingToward.h"
 
-MATCH static u8 func_801F5028(s32 x, s32 y, u8 dir) {
+/* func_801F5028 */
+MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, u8 dir) {
     s32 tries;
 
     if (dir != 0xFF) {
@@ -44,14 +45,16 @@ MATCH static u8 func_801F5028(s32 x, s32 y, u8 dir) {
 
 #include "overlays/area/shared/Area_SteelBeachInteractStep.h"
 
-MATCH static void func_801F50F4(void) {
-    AREA_STEEL_BEACH_INTERACT_STEP(func_801F5028);
+/* func_801F50F4 */
+MATCH static void Area_InteractStep(void) {
+    AREA_STEEL_BEACH_INTERACT_STEP(Area_TurnToFreeFacing);
 }
 
 #include "overlays/area/shared/Area_SteelBeachProbeStep.h"
 
-MATCH static bool func_801F5268(void) {
-    AREA_STEEL_BEACH_PROBE_STEP(func_801F5028);
+/* func_801F5268 */
+MATCH static bool Area_ProbeStep(void) {
+    AREA_STEEL_BEACH_PROBE_STEP(Area_TurnToFreeFacing);
 }
 
 MATCH static void func_801F5324(void) {
@@ -128,7 +131,7 @@ MATCH static void Area_TorchGaugeUpdate(void) {
 MATCH static void func_801F6068(void) {
     u8 count;
 
-    count = SELF(Actor)->unk_0A;
+    count = SELF(Actor)->counter;
     if (count == 0) {
         SELF(Actor)->pos.x.fixed = g_Game.members[0].pos.x.fixed;
         SELF(Actor)->pos.y.fixed = g_Game.members[0].pos.y.fixed;
@@ -137,7 +140,7 @@ MATCH static void func_801F6068(void) {
         SELF(Actor)->header.mode += 1;
         return;
     }
-    SELF(Actor)->unk_0A = count - 1;
+    SELF(Actor)->counter = count - 1;
 }
 
 #include "overlays/area/shared/Area_DrawRisingGroundQuad.h"

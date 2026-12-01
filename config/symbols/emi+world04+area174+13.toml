@@ -1,8 +1,10 @@
 ["emi/world04/area174/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_MyriaRoomParticlesRun = { addr = 0x801F2C04, type = "func", source = "Dispatches the particle effect's mode routines; port routine at the same address as evidence" }
+Area_MyriaRoomParticlesStop = { addr = 0x801F2C48, type = "func", source = "clears the particles and advances the mode when work 3 is set" }
 Area_MyriaRoomParticlesEmit = { addr = 0x801F2CA8, type = "func", source = "Adds a free particle every eighth count; port routine as evidence" }
 Area_MyriaRoomParticlesEmitOn = { addr = 0x801F2D68, type = "func", source = "Adds particles as Area_MyriaRoomParticlesEmit until its limit; port routine as evidence" }
+Area_MyriaRoomShotsRun = { addr = 0x801F2E28, type = "func", source = "updates the shots and clears the actor when none remain" }
 Area_MyriaRoomClearParticles = { addr = 0x801F2E5C, type = "func", source = "Clears the 32 particle records; port routine as evidence" }
 Area_MyriaRoomFindParticle = { addr = 0x801F2E88, type = "func", source = "Returns the first free particle record or null; port routine as evidence" }
 Area_UpdateShots = { addr = 0x801F2EC4, type = "func", source = "Updates the active shots: moves them by their velocities, re-aims them, ages and frees them, and draws each; returns whether any was active." }
@@ -21,13 +23,16 @@ Area_PaletteFreeOnChange = { addr = 0x801F3CE4, type = "func", source = "same bo
 Area_MyriaRoomWaitWhileAreaChange = { addr = 0x801F3D40, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomSpawnEffect9DVariant0 = { addr = 0x801F3D78, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomSpawnEffect9DVariant1 = { addr = 0x801F3E68, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_MyriaRoomSinkAndBrighten = { addr = 0x801F3FFC, type = "func", source = "sinks the actor and brightens its tint" }
 Actor_BeginScriptFromAreaTable = { addr = 0x801F4100, type = "func", source = "Reads the script row of the loaded area at the script state row and cursor, begins the actor script of that step at the saved script_pc - 2, stores the row argument in byte 0x2A and advances the cursor by 2." }
 Actor_BeginScriptFromAreaTableAtStart = { addr = 0x801F41A8, type = "func", source = "Starts the area script step at the cursor once the task script_pc is 2, otherwise moves the cursor back 2 to repeat the command." }
 Area_MyriaRoomSpawnAheadActor0 = { addr = 0x801F4278, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomSpawnLinkedActorA1 = { addr = 0x801F43FC, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_MyriaRoomStepByScript = { addr = 0x801F4594, type = "func", source = "steps the actor by the script record byte" }
 Area_MyriaRoomSpawnAheadActor2 = { addr = 0x801F4688, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomTurnRightStep = { addr = 0x801F4810, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomTurnLeftStep = { addr = 0x801F48EC, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_MyriaRoomFaceAwayFromLeader = { addr = 0x801F49C8, type = "func", source = "turns the actor away from the leader by the sound table row" }
 Area_MyriaRoomSetPose = { addr = 0x801F4A5C, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomRunFade = { addr = 0x801F4AB4, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomFadeTintUp = { addr = 0x801F4B0C, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }

@@ -12,6 +12,7 @@ extern u8  g_AreaModeHandlers[];
 extern u16 D_801F4F5C[];
 extern u8  D_801F4F68[];
 
-void func_801F31E8(Vec3S32* pos, s32 height);
+/* func_801F31E8 */
+void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height);
 
 #endif

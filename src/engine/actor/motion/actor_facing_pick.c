@@ -192,18 +192,18 @@ NON_MATCHING void func_801A3080(Actor* actor, u8 facing) {
             SELF(Actor)->angle.y = 0;
         }
     }
-    if (SELF(Actor)->unk_0A != 0) {
-        g_ActorTurnRamps[n].frames_xy = SELF(Actor)->unk_0A * 2;
-        g_ActorTurnRamps[n].frames_z  = SELF(Actor)->unk_0A * 4;
+    if (SELF(Actor)->counter != 0) {
+        g_ActorTurnRamps[n].frames_xy = SELF(Actor)->counter * 2;
+        g_ActorTurnRamps[n].frames_z  = SELF(Actor)->counter * 4;
         work                          = SELF(Actor);
-        g_ActorTurnRamps[n].delta.x   = (angle_x - work->angle.x) / (work->unk_0A * 2);
-        g_ActorTurnRamps[n].delta.y   = (angle_y - work->angle.y) / (work->unk_0A * 2);
+        g_ActorTurnRamps[n].delta.x   = (angle_x - work->angle.x) / (work->counter * 2);
+        g_ActorTurnRamps[n].delta.y   = (angle_y - work->angle.y) / (work->counter * 2);
         if ((u8)(facing - 5) < 2 && g_ActorFacingAngles[3] < (work->angle.z & ANGLE_MASK)) {
             angle = g_ActorFacingAngles[(u8)facing] + ONE;
         } else {
             angle = g_ActorFacingAngles[(u8)facing];
         }
-        g_ActorTurnRamps[n].delta.z = ((s16)angle - (SELF(Actor)->angle.z & ANGLE_MASK)) / (SELF(Actor)->unk_0A * 4);
+        g_ActorTurnRamps[n].delta.z = ((s16)angle - (SELF(Actor)->angle.z & ANGLE_MASK)) / (SELF(Actor)->counter * 4);
         return;
     }
     g_ActorTurnRamps[n].delta.x = g_ActorTurnRamps[n].delta.y = g_ActorTurnRamps[n].delta.z = 0;
@@ -221,7 +221,7 @@ MATCH void Actor_RunAttach(void* work_index) {
     s32    delta[3];
     u8     index;
 
-    index = Script_FindSlot(LOBU(SELF(Actor)->unk_18));
+    index = Script_FindSlot(LOBU(SELF(Actor)->vars[0]));
     actor = SELF(Actor);
     if (actor->timer == 0) {
         actor->active_flags |= 0x20;
@@ -234,7 +234,7 @@ MATCH void Actor_RunAttach(void* work_index) {
             actor->angle.y = g_Actors[index].angle.y;
             actor->angle.z = g_Actors[index].angle.z;
         }
-        func_801AC1DC(delta, LOBU(SELF(Actor)->unk_1C));
+        func_801AC1DC(delta, LOBU(SELF(Actor)->vars[1]));
         actor = SELF(Actor);
         actor->pos.x.fixed += delta[0];
         actor->pos.y.fixed += delta[1];

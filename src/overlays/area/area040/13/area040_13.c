@@ -1,11 +1,11 @@
 /* area040: one source file; the bytes show no boundary inside this image. */
 #include "area040_13.h"
 
-static s32  func_801F2E78(void);
+static s32  Area_GateUpdateCells(void);
 static void Area_DrawMarkedCellQuads(void);
-static void func_801F369C(void);
+static void Area_PuzzleClearGrid(void);
 static void func_801F372C(s32 pos0, s32 pos1);
-static s32  func_801F3570(void);
+static s32  Area_IsPuzzleSolved(void);
 
 /* func_801F2C04 */
 MATCH static s32 Area_SpawnActorFromRecord(void) {
@@ -29,7 +29,7 @@ MATCH static void Area_NudgeActorX(void) {
     }
 }
 
-MATCH static void func_801F2CB4(void) {
+MATCH static void Area_ChoiceSetGateFlag5(void) {
     u8* flags;
 
     MESSAGE_REQUEST_CLEAR();
@@ -49,7 +49,7 @@ MATCH static void Area_ChoiceSetGateFlag11(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         SYS_SetFlag(D_80144EA8, 11);
-        func_801F2E78();
+        Area_GateUpdateCells();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     }
 }
@@ -59,7 +59,7 @@ MATCH static void Area_ChoiceSetGateFlag10(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         SYS_SetFlag(D_80144EA8, 10);
-        func_801F2E78();
+        Area_GateUpdateCells();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     }
 }
@@ -69,21 +69,21 @@ MATCH static void Area_ChoiceSetGateFlag9(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         SYS_SetFlag(D_80144EA8, 9);
-        func_801F2E78();
+        Area_GateUpdateCells();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     }
 }
 
-MATCH static void func_801F2E24(void) {
+MATCH static void Area_ChoiceSetGateFlag8(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         SYS_SetFlag(D_80144EA8, 8);
-        func_801F2E78();
+        Area_GateUpdateCells();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     }
 }
 
-MATCH static s32 func_801F2E78(void) {
+MATCH static s32 Area_GateUpdateCells(void) {
     s32 value;
     s32 value2;
     s32 i;
@@ -113,7 +113,7 @@ MATCH static s32 func_801F2E78(void) {
     return 0;
 }
 
-MATCH static void func_801F2F80(void) {
+MATCH static void Area_AnswerStartPuzzle(void) {
     u16* request;
     s8*  mode;
 
@@ -141,7 +141,7 @@ MATCH static void func_801F2F80(void) {
 
 #include "overlays/area/shared/UI_MessageClear.h"
 
-MATCH static s32 func_801F30B8(s32 x, s32 y) {
+MATCH static s32 Area_PuzzleTileLit(s32 x, s32 y) {
     s16  dx;
     s16  dy;
     s32  row;
@@ -195,7 +195,7 @@ MATCH static s32 func_801F30B8(s32 x, s32 y) {
     return 0;
 }
 
-MATCH void func_801F3254(void) {
+MATCH void Area_PuzzleRun(void) {
     u16  held;
     u16* input;
     s8*  step;
@@ -239,7 +239,7 @@ MATCH void func_801F3254(void) {
     }
 }
 
-MATCH s32 func_801F3400(s32 x, s32 y) {
+MATCH s32 Area_PuzzleArriveHook(s32 x, s32 y) {
     s32 i;
     s32 j;
     /* FAKE: un-pinned C leaves 6 rows different; keep the x range value in a0. */
@@ -263,13 +263,13 @@ MATCH s32 func_801F3400(s32 x, s32 y) {
     if (g_SceneEventState.mode != 0x10) {
         return 0;
     }
-    func_801F369C();
+    Area_PuzzleClearGrid();
     test_x = FIX_INT(x);
     test_y = FIX_INT(y);
     if ((u32)(test_x - 0x94) < 4U && (u32)(test_y - 0x20) < 4U) {
         cell_x = test_x;
         cell_y = test_y;
-        if ((func_801F30B8(cell_x, cell_y) & BYTE_MASK) == 0) {
+        if ((Area_PuzzleTileLit(cell_x, cell_y) & BYTE_MASK) == 0) {
             Area_CellSetPalette(cell_x, cell_y);
         } else {
             Area_CellClearPalette(cell_x, cell_y);
@@ -278,7 +278,7 @@ MATCH s32 func_801F3400(s32 x, s32 y) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
         return 0;
     }
-    if ((func_801F3570() & BYTE_MASK) != 0) {
+    if ((Area_IsPuzzleSolved() & BYTE_MASK) != 0) {
         return 0;
     }
     for (i = 0; (i & BYTE_MASK) < 4U; i++) {
@@ -289,13 +289,13 @@ MATCH s32 func_801F3400(s32 x, s32 y) {
     return 0;
 }
 
-MATCH static s32 func_801F3570(void) {
+MATCH static s32 Area_IsPuzzleSolved(void) {
     u8 row;
     u8 column;
 
     for (row = 0; row < 4; row++) {
         for (column = 0; column < 4; column++) {
-            if ((func_801F30B8((s16)(column + 0x94), (s16)(row + 0x20)) & BYTE_MASK) != D_801F4960[row][column]) {
+            if ((Area_PuzzleTileLit((s16)(column + 0x94), (s16)(row + 0x20)) & BYTE_MASK) != D_801F4960[row][column]) {
                 return 0;
             }
         }
@@ -312,7 +312,7 @@ MATCH static s32 func_801F3570(void) {
     return 1;
 }
 
-MATCH static void func_801F369C(void) {
+MATCH static void Area_PuzzleClearGrid(void) {
     s8 row;
     s8 col;
 
@@ -383,7 +383,7 @@ MATCH static void Area_DrawMarkedCellQuads(void) {
     }
 }
 
-MATCH static void func_801F3A00(void) {
+MATCH static void Area_PuzzleInitCells(void) {
     u8* mode;
     u8  y;
     u8  x;

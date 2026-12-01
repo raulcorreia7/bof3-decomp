@@ -3,10 +3,16 @@ g_AreaMapHeightOffset = { addr = 0x8010402A, type = "u16", source = "Height-tabl
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of func_801F3730: 5 jump targets of its jr dispatch." }
 Area_RunStep = { addr = 0x801F2C18, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_RelayChangeArea = { addr = 0x801F3558, type = "func", source = "picks the destination area from story flags 52 and 53" }
 Actor_RunAreaStep = { addr = 0x801F3638, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }
 UI_MessageShowParty = { addr = 0x801F366C, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }
+Area_RelayChoiceDestination = { addr = 0x801F3730, type = "func", source = "sets the destination flags from the answer and the reply message" }
 UI_MessageAnswerSelect = { addr = 0x801F3870, type = "func", source = "Sets g_UIMessageRequest to 0x14 when g_UIMessageChoice is nonzero, otherwise to 0x13." }
+Area_RelayChoiceClearFlags = { addr = 0x801F3898, type = "func", source = "answer yes clears the relay place flags" }
+Area_RelayStepTrigger = { addr = 0x801F3944, type = "func", source = "starts the party setup when stepping on the pad facing up-left with flag 51 set" }
+Area_RelayCellHook = { addr = 0x801F3A14, type = "func", source = "matches the leader's cell and facing against the four hook cells" }
 Area_FindMemberAt = { addr = 0x801F3BE4, type = "func", source = "Returns the first party member (g_Game.members, header.flags set) whose position plus unk_0C/unk_10 times unk_09 lies within (speed + 2) << 15 of (x << 16, y << 16), or -1." }
+Area_IsMemberNearBoxes = { addr = 0x801F3CF0, type = "func", source = "true when some party member's next position falls in a box" }
 Area_RunMode = { addr = 0x801F3E14, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Actor_SnapToGround = { addr = 0x801F3E58, type = "func", source = "Stores the ground height Area_HeightSample returns at the actor position, shifted left 16, at byte 0x3C and adds 1 to header.mode (byte 0x01)." }
 Area_DrawActorLightPillar = { addr = 0x801F3EA4, type = "func", source = "draws a light pillar at the actor's position" }

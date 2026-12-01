@@ -2,9 +2,19 @@
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_SpawnActorFromRecord = { addr = 0x801F2C04, type = "func", source = "Spawns the actor record D_801F4970 into a free field actor, else rewinds the script cursor by 2; the port's area 40 places the object." }
 Area_NudgeActorX = { addr = 0x801F2C74, type = "func", source = "moves the actor half a cell in x" }
+Area_ChoiceSetGateFlag5 = { addr = 0x801F2CB4, type = "func", source = "answer picks the scenario step and sets scene flag 5" }
 Area_ChoiceSetGateFlag11 = { addr = 0x801F2D28, type = "func", source = "answer sets flag 11, sets the gate, plays the sound" }
 Area_ChoiceSetGateFlag10 = { addr = 0x801F2D7C, type = "func", source = "same with flag 10" }
 Area_ChoiceSetGateFlag9 = { addr = 0x801F2DD0, type = "func", source = "same with flag 9" }
+Area_ChoiceSetGateFlag8 = { addr = 0x801F2E24, type = "func", source = "sets scene flag 8, updates the gate cells and plays the lever sound" }
+Area_GateUpdateCells = { addr = 0x801F2E78, type = "func", source = "opens or closes the gate cell columns from the nibble of the lever flags" }
+Area_AnswerStartPuzzle = { addr = 0x801F2F80, type = "func", source = "answer yes starts the tile puzzle event tail" }
 UI_MessageClearRequest = { addr = 0x801F3034, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 UI_MessageClear = { addr = 0x801F3074, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
+Area_PuzzleTileLit = { addr = 0x801F30B8, type = "func", source = "reads whether a grid tile is lit" }
+Area_PuzzleRun = { addr = 0x801F3254, type = "func", source = "event tail that runs the tile puzzle by step" }
+Area_PuzzleArriveHook = { addr = 0x801F3400, type = "func", source = "arrival hook that arms the puzzle event when the leader reaches a grid cell" }
+Area_IsPuzzleSolved = { addr = 0x801F3570, type = "func", source = "compares the 16 grid tiles against the solution pattern" }
+Area_PuzzleClearGrid = { addr = 0x801F369C, type = "func", source = "clears the 4 by 4 grid cells" }
 Area_DrawMarkedCellQuads = { addr = 0x801F37D4, type = "func", source = "Draws a flat quad, grey pulsing with the frame, at each 4x4 cell with code 0x50 and a cell id." }
+Area_PuzzleInitCells = { addr = 0x801F3A00, type = "func", source = "resets the lever nibble and fills the gate cells on entry" }

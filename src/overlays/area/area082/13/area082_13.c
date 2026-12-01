@@ -19,24 +19,24 @@ MATCH static s32 Area_AngelTowerRingRun(void) {
 MATCH static void Area_AngelTowerRingStart(void) {
     Actor* actor;
 
-    actor              = SELF(Actor);
-    actor->unk_2C      = 0x20;
-    actor->angle.x     = 0;
-    actor->angle.y     = 0;
-    actor->angle.z     = 0;
-    actor->header.mode = actor->header.mode + 1;
+    actor                 = SELF(Actor);
+    actor->script_section = 0x20;
+    actor->angle.x        = 0;
+    actor->angle.y        = 0;
+    actor->angle.z        = 0;
+    actor->header.mode    = actor->header.mode + 1;
 }
 
 /* func_801F2C9C */
 MATCH static s32 Area_AngelTowerRingGrow(void) {
     u16 remaining;
 
-    remaining           = SELF(Actor)->unk_2C - 1;
-    SELF(Actor)->unk_2C = remaining;
+    remaining                   = SELF(Actor)->script_section - 1;
+    SELF(Actor)->script_section = remaining;
     SELF(Actor)->angle.x += 4;
     SELF(Actor)->angle.y += 4;
     if (!(remaining & HALF_MASK)) {
-        SELF(Actor)->unk_2C = 0x10;
+        SELF(Actor)->script_section = 0x10;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -46,12 +46,12 @@ MATCH static void Area_AngelTowerRingWait(void) {
     u16    timer;
     Actor* actor;
 
-    actor         = SELF(Actor);
-    timer         = actor->unk_2C - 1;
-    actor->unk_2C = timer;
+    actor                 = SELF(Actor);
+    timer                 = actor->script_section - 1;
+    actor->script_section = timer;
     if (!(timer & HALF_MASK)) {
-        actor->unk_2C      = 12;
-        actor->header.mode = actor->header.mode + 1;
+        actor->script_section = 12;
+        actor->header.mode    = actor->header.mode + 1;
     }
 }
 
@@ -60,13 +60,13 @@ MATCH static void Area_AngelTowerRingRise(void) {
     Actor* work;
     u16    timer;
 
-    work         = SELF(Actor);
-    work->unk_2C = timer = work->unk_2C - 1;
+    work                 = SELF(Actor);
+    work->script_section = timer = work->script_section - 1;
     work->pos.z.fixed += TO_COORD(64);
     work->angle.x -= 6;
     work->angle.y += 6;
     if (timer == 0) {
-        work->unk_2C = 0x18;
+        work->script_section = 0x18;
         work->header.mode++;
     }
 }
@@ -75,12 +75,12 @@ MATCH static void Area_AngelTowerRingRise(void) {
 MATCH static void Area_AngelTowerRingShrink(void) {
     u16 remaining;
 
-    remaining           = SELF(Actor)->unk_2C - 1;
-    SELF(Actor)->unk_2C = remaining;
+    remaining                   = SELF(Actor)->script_section - 1;
+    SELF(Actor)->script_section = remaining;
     SELF(Actor)->angle.x += 3;
     SELF(Actor)->angle.y -= 3;
     if (!(remaining & HALF_MASK)) {
-        SELF(Actor)->unk_2C = 0x10;
+        SELF(Actor)->script_section = 0x10;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -92,8 +92,8 @@ MATCH static void Area_AngelTowerRingAim(void) {
     s32     pos[3];
     MATRIX  matrix;
 
-    SELF(Actor)->unk_2C -= 1;
-    if (SELF(Actor)->unk_2C == 0) {
+    SELF(Actor)->script_section -= 1;
+    if (SELF(Actor)->script_section == 0) {
         Camera_SetMatrix(&matrix);
         pos[0] = SELF(Actor)->pos.x.fixed;
         pos[1] = SELF(Actor)->pos.y.fixed;
@@ -101,9 +101,9 @@ MATCH static void Area_AngelTowerRingAim(void) {
         Camera_ProjectPoint(pos, from);
         pos[1] += COORD_ONE;
         Camera_ProjectPoint(pos, to);
-        SELF(Actor)->angle.z = ratan2(to[0].vy - from[0].vy, to[0].vx - from[0].vx) + ANGLE_90;
-        SELF(Actor)->unk_2C  = 30;
-        SELF(Actor)->vel.y   = 0;
+        SELF(Actor)->angle.z        = ratan2(to[0].vy - from[0].vy, to[0].vx - from[0].vx) + ANGLE_90;
+        SELF(Actor)->script_section = 30;
+        SELF(Actor)->vel.y          = 0;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -119,7 +119,7 @@ MATCH static void Area_AngelTowerRingFall(void) {
         work->angle.x = 8;
     }
     SELF(Actor)->angle.y += 6;
-    if (--SELF(Actor)->unk_2C == 0) {
+    if (--SELF(Actor)->script_section == 0) {
         Actor_Clear();
     }
 }
@@ -200,7 +200,7 @@ MATCH static void Area_AngelTowerSparkStart(void) {
     actor              = SELF(Actor);
     actor->screen_x    = 256;
     actor->screen_y    = 0;
-    actor->unk_32      = 24;
+    actor->sort_key    = 24;
     actor->header.mode = actor->header.mode + 1;
 }
 
@@ -209,11 +209,11 @@ MATCH static void Area_AngelTowerSparkRise(void) {
     s16 t;
 
     SELF(Actor)->screen_y += 0x80;
-    t                   = SELF(Actor)->unk_32 - 1;
-    SELF(Actor)->unk_32 = t;
+    t                     = SELF(Actor)->sort_key - 1;
+    SELF(Actor)->sort_key = t;
     if (t == 0) {
         Area_ClearWorkColumn();
-        SELF(Actor)->unk_32 = 300;
+        SELF(Actor)->sort_key = 300;
         SELF(Actor)->header.mode++;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
     }
@@ -233,7 +233,7 @@ MATCH static void Area_AngelTowerSparkEmit(void) {
 /* func_801F3470 */
 MATCH static void Area_AngelTowerSparkSettle(void) {
     if (Area_StepSparks() == 0) {
-        SELF(Actor)->unk_32 = 0x10;
+        SELF(Actor)->sort_key = 0x10;
         SELF(Actor)->header.mode++;
     }
 }
@@ -244,8 +244,8 @@ MATCH static void Area_AngelTowerSparkShrink(void) {
     u16 count;
 
     scroll                = SELF(Actor)->screen_x - 0x10;
-    count                 = SELF(Actor)->unk_32 - 1;
-    SELF(Actor)->unk_32   = count;
+    count                 = SELF(Actor)->sort_key - 1;
+    SELF(Actor)->sort_key = count;
     SELF(Actor)->screen_x = scroll;
     scroll                = (count << 16) == 0;
     if (scroll) {
@@ -344,10 +344,10 @@ MATCH static void Area_AngelTowerSpinStart(void) {
     task->pos.y.fixed  = ((vy + 0x568000) >> 9) - AREA_CELL_ORIGIN;
     task->vel.z        = 340000;
     task->screen_y     = 128;
-    task->unk_32       = 0;
+    task->sort_key     = 0;
     task->vel.y        = 0;
     task->vel.x        = 0;
-    task->param.unk_0B = 2;
+    task->param.value  = 2;
     SELF(Actor)->timer = 0;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
     SELF(Actor)->header.step++;
@@ -357,8 +357,8 @@ MATCH static void Area_AngelTowerSpinStart(void) {
 MATCH static void func_801F3C7C(void) {
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 17U) {
-        SELF(Actor)->timer        = 0;
-        SELF(Actor)->param.unk_0B = 1;
+        SELF(Actor)->timer       = 0;
+        SELF(Actor)->param.value = 1;
         SELF(Actor)->header.step += 1;
     }
     Area_AngelTowerSpinDrawImage();
@@ -367,8 +367,8 @@ MATCH static void func_801F3C7C(void) {
 MATCH static void func_801F3D04(void) {
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 17U) {
-        SELF(Actor)->timer        = 0;
-        SELF(Actor)->param.unk_0B = 2;
+        SELF(Actor)->timer       = 0;
+        SELF(Actor)->param.value = 2;
         SELF(Actor)->header.step += 1;
     }
     Area_AngelTowerSpinDrawImage();
@@ -477,13 +477,13 @@ MATCH static void Area_AngelTowerSpinTurn(void) {
     value    = work->vel.z;
     quotient = value / 10000;
     value += quotient * (quotient - 10);
-    work->unk_32 = (work->unk_32 - work->vel.z / 10000) & 0xFFD;
-    work->vel.z  = value;
-    if ((work->screen_x & 0x800) != (work->unk_32 & 0x800)) {
-        work->param.unk_0B = ((s16)work->unk_32 >> 11) + 1;
+    work->sort_key = (work->sort_key - work->vel.z / 10000) & 0xFFD;
+    work->vel.z    = value;
+    if ((work->screen_x & 0x800) != (work->sort_key & 0x800)) {
+        work->param.value = ((s16)work->sort_key >> 11) + 1;
     }
     band           = SELF(Actor);
-    band->screen_x = band->unk_32;
+    band->screen_x = band->sort_key;
     if ((u32)(band->vel.z - 680000) <= 340000u) {
         roll               = rand();
         SELF(Actor)->vel.x = roll & 0x1000;
@@ -512,20 +512,20 @@ MATCH static void Area_AngelTowerSpinFade(void) {
     u16    x;
     s16    y;
 
-    task         = SELF(Actor);
-    task->unk_32 = (task->unk_32 - (task->vel.z / 10000)) & 0xFFD;
+    task           = SELF(Actor);
+    task->sort_key = (task->sort_key - (task->vel.z / 10000)) & 0xFFD;
 
     SELF(Actor)->vel.x = RANDOM_MASK(0x2000);
     SELF(Actor)->vel.y = RANDOM_MASK(0x2000);
 
-    if ((SELF(Actor)->screen_x & 0x800) != (SELF(Actor)->unk_32 & 0x800)) {
+    if ((SELF(Actor)->screen_x & 0x800) != (SELF(Actor)->sort_key & 0x800)) {
         if (SELF(Actor)->screen_y >= 0x41) {
-            SELF(Actor)->param.facing = ((s16)SELF(Actor)->unk_32 >> 11) + 1;
+            SELF(Actor)->param.facing = ((s16)SELF(Actor)->sort_key >> 11) + 1;
         }
     }
 
     y                     = SELF(Actor)->screen_y - 2;
-    x                     = SELF(Actor)->unk_32;
+    x                     = SELF(Actor)->sort_key;
     SELF(Actor)->screen_y = y;
     SELF(Actor)->screen_x = x;
     if (y == 0) {
@@ -554,7 +554,7 @@ MATCH static void Area_AngelTowerSpinDrawImage(void) {
     setVector(&pos, SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->pos.z.fixed);
     rot.vy = 0;
     rot.vx = 0;
-    rot.vz = SELF(Actor)->unk_32;
+    rot.vz = SELF(Actor)->sort_key;
 
     PushMatrix();
     RotTransMatrix(&pos, matrix, &flag);
@@ -563,10 +563,10 @@ MATCH static void Area_AngelTowerSpinDrawImage(void) {
     SetRotMatrix(&matrix);
     SetTransMatrix(&matrix);
 
-    if (SELF(Actor)->param.unk_0B != 0) {
+    if (SELF(Actor)->param.value != 0) {
         tile = (1U << 28) | (3U << 24) | (1U << 15) | (TPAGE_ABR_ADD << 12) | 0x0F;
-        SND_SEPlay(SELF(Actor)->param.unk_0B + 0x201);
-        SELF(Actor)->param.unk_0B = 0;
+        SND_SEPlay(SELF(Actor)->param.value + 0x201);
+        SELF(Actor)->param.value = 0;
     } else {
         tile = (1U << 28) | (3U << 24) | (1U << 15) | (TPAGE_ABR_ADD << 12) | (1U << 11) | 0x0C;
     }
@@ -596,7 +596,7 @@ MATCH static void Area_AngelTowerSpinDrawImage(void) {
 
         screen_y = SELF(Actor)->screen_y;
         if (screen_y >= 0x41) {
-            y = (rcos(SELF(Actor)->unk_32 + (i << 10)) >> 7) + 0x20;
+            y = (rcos(SELF(Actor)->sort_key + (i << 10)) >> 7) + 0x20;
             y = SELF(Actor)->screen_y - y;
         } else {
             y = screen_y;
@@ -686,7 +686,7 @@ MATCH static s32 Area_AngelTowerSkyStart(void) {
     y                 = work->vel.y;
     state             = work->header.step + 1;
     work->vel.z       = 340000;
-    work->unk_32      = 0;
+    work->sort_key    = 0;
     work->screen_y    = 96;
     work->vel.y       = 0;
     work->vel.x       = 0;
@@ -856,7 +856,7 @@ MATCH static void Area_AngelTowerSkyFlash(void) {
 MATCH static void Area_AngelTowerSkySpin(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
-    SELF(Actor)->unk_32 = (SELF(Actor)->unk_32 - SELF(Actor)->vel.z / 10000) & 0xFFD;
+    SELF(Actor)->sort_key = (SELF(Actor)->sort_key - SELF(Actor)->vel.z / 10000) & 0xFFD;
     Area_AngelTowerSpinDrawImage();
     if (*g_ScriptVars == 0x3A) {
         SELF(Actor)->header.step++;
@@ -868,7 +868,7 @@ MATCH static void Area_AngelTowerSkySpinFade(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
     SELF(Actor)->screen_y -= 6;
-    SELF(Actor)->unk_32 = (SELF(Actor)->unk_32 - (SELF(Actor)->vel.z / 10000)) & 0xFFD;
+    SELF(Actor)->sort_key = (SELF(Actor)->sort_key - (SELF(Actor)->vel.z / 10000)) & 0xFFD;
     Area_AngelTowerSpinDrawImage();
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 16U) {

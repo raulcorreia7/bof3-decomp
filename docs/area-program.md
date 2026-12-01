@@ -48,10 +48,29 @@ types 0 to E. Control records: `F0`/`F1` (test block), `F4` (if chain with `F6 a
 `FE`; `FF` ends the stream. A test is `F0 test arg`: one argument byte for tests 0, 2, 8 and 12, three for test 9
 (`g_AreaScriptTests`). Walked with these lengths, 175 of 179 setup streams reach `FF`.
 
-**Actor scripts (0x10, 0x14, 0x18, 0x1C).** Byte code run by `Script_Run`; the operand length of each opcode is
-`s_ActorScriptLengths[256]` (`src/engine/game/00/data.c`). A walk with it lands on the next section start for 1,091 of
-1,510 `scripts` entries, 1,669 of 2,043 `0x18` entries and 199 of 351 camera entries. The rest end in padding or in a
-table the walk does not explain yet.
+**Actor scripts (0x10, 0x14, 0x18, 0x1C).** Byte code run by `Script_Run`. `s_ActorScriptLengths[256]`
+(`src/engine/game/00/data.c`) holds the total bytes of each opcode, the opcode byte included; `Script_FindLabel` steps by it.
+With the rules below, 3,482 of the 3,497 script, index and camera entries tile (99.6%): the walk ends inside the entry with only
+zero padding left. A zero table entry (`00`, `67`..`7F`, `8D`..`8F`, `96`, `97`, `9E`, `B6`, `B7`, `BF`, `CF`) is not an opcode.
+
+| Opcode                                 | Bytes      | Rule                                                                                                                             |
+| -------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `0E`, `0F` run script, run talk script | 4, or 5    | 5 when operand 3 has `ACTOR_SCRIPT_RUN_BEGIN`: one more operand, the route row                                                   |
+| `F8` set actor mode                    | 2, or 5    | 5 when operand 1 is `ACTOR_MODE_ATTACH` (`Area_SetActorMode` moves the cursor 3 more)                                            |
+| `03`, `DE` call area script            | 2 and more | the area script may move `g_ScriptState->cursor` itself, so the length depends on the area and the script index                  |
+| `C1` add palette fade                  | 4          | the handler advances 4; the table says 5, so the label search steps one byte too far over a `C1`                                 |
+| `A0`..`AF` variable ops                | 2, 2, 1, 1 | by `opcode & 3`: set, is-equal, inc, never (`Game_ScriptVarSet`, `Game_ScriptVarIsEqual`, `Game_ScriptVarInc`, `Game_TestNever`) |
+
+Every other opcode takes its table total; `04`..`09` are 7 bytes, `01` and `02` 3, `C7` 11, `FE` 3. Of the 15 entries that do not
+tile, 12 follow a `03` or `DE`.
+
+The enums in `src/engine/actor/ops/ops.h` lack: the `A0` group (its four ops and the `opcode & 3` selector), the walk
+opcodes `10`..`4F` (facing in bits 3 to 5, count in bits 0 to 2) and the route-wait opcodes `50`..`5F` (wait in the low
+nibble). Two comments disagree with the handlers: `ACTOR_SCRIPT_APPEARANCE_ADD_PALETTE_FADE` lists three operands where the
+table gives 5 bytes (the handler reads three and takes 4), and `ACTOR_SCRIPT_CONTROL_RUN_ACTOR` says seven operand bytes where
+the handler reads eight.
+
+The setup record list entries are setup chains, not actor scripts: records and control codes of the setup grammar above, ended by `FF`. Walked with `s_ScriptOpcodeLengths` and one test argument byte, 654 of 670 reach their end; 15 never reach an `FF` and 1 stops short.
 
 **Actor definition rows (0x08).** Bytes 0 to 3 are the scratchpad setup the row copies; bytes 4 to 7 are a pointer into the
 tail. A setup record of type A or B names a row by `script[9]`.
@@ -84,8 +103,7 @@ them.
 
 1. A reader for `scripts_14` and `unk_2C` (nothing in `src/engine` references them; scenario code may).
 2. The bytes 0 to 3 of a definition row and the row layout of `unk_2C`.
-3. The opcodes whose lengths do not tile the actor scripts.
+3. The 15 actor script entries that do not tile, and the per-area lengths of `03` and `DE`.
 4. Tail bytes that neither a pointer nor a code read reaches.
 
-Splitting a tail into one `bin` row per section waits for the actor-script streams to parse: each row would need an address
-anchor, and a fifth of the streams do not tile.
+Splitting a tail into one `bin` row per section needs an address anchor for each row; the actor-script streams and the setup chains parse.

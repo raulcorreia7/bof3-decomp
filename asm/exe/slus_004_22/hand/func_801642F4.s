@@ -1,11 +1,11 @@
-/* func_801642F4 - handwritten original (assembly-match, Main-approved).
+/* LZ77_CopyBytes - handwritten original (assembly-match, Main-approved).
  * handwritten stream decoder. C89 cannot express the entry-live registers, the $t0
  * context base 0x800327A0, or the computed-jump dispatch; the body
  * is included verbatim from the original image (0x1e4 bytes).
  */
-.globl func_801642F4
-.type func_801642F4, @function
-func_801642F4:
+.globl LZ77_CopyBytes
+.type LZ77_CopyBytes, @function
+LZ77_CopyBytes:
     /* CE2F4 801642F4 21808002 */  addu       $s0, $s4, $zero
   .L801642F8:
     /* CE2F8 801642F8 21600002 */  addu       $t4, $s0, $zero
@@ -132,4 +132,4 @@ func_801644CC:
     /* CE4CC 801644CC 8D010100 */  break      1, 6
     /* CE4D0 801644D0 0800E003 */  jr         $ra
     /* CE4D4 801644D4 00000000 */   nop
-.size func_801642F4, . - func_801642F4
+.size LZ77_CopyBytes, . - LZ77_CopyBytes

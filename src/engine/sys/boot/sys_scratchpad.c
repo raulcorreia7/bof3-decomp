@@ -11,7 +11,7 @@ MATCH void SYS_InitScratchpad(u8* panel) {
 
     SELF(Actor)->header.flags = ACTOR_FLAG_IN_USE;
     SELF(Actor)->active_flags = ACTOR_ACTIVE_READY;
-    SELF(Actor)->unk_48       = 1;
+    SELF(Actor)->scale_flag   = 1;
     work                      = SELF(Actor);
     work->scale.x             = ONE;
     work->scale.y             = ONE;
@@ -49,7 +49,7 @@ MATCH s8 func_8015AD00(PanelSortItem* sort_list) {
     Actor_BuildTransformMatrix(&m);
     SetRotMatrix(&m);
     SetTransMatrix(&m);
-    if (SELF(Actor)->unk_48 == 0) {
+    if (SELF(Actor)->scale_flag == 0) {
         normal.vx = normal.vy = normal.vz = SELF(Actor)->scale.x;
         ScaleMatrix(&m, &normal);
     }

@@ -17,16 +17,16 @@ MATCH static s32 Area_RunStep_801F2C04(void) {
 MATCH static void Area_SlideStart(void) {
     u8 index;
 
-    SELF(Actor)->param.unk_0B = COORD_INT(SELF(Actor)->pos.x);
-    index                     = SELF(Actor)->param.unk_0B;
+    SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
+    index                    = SELF(Actor)->param.value;
     if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[index]], D_801F42D0[index])) {
         SELF(Actor)->header.step = 3;
-        SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.unk_0B] + 2;
+        SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.value] + 2;
     } else {
         SELF(Actor)->header.step++;
-        SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.unk_0B];
-        func_801A4BC0(0x29, D_801F42C8[SELF(Actor)->param.unk_0B], 0x50);
-        func_801A4BC0(0x29, D_801F42C8[SELF(Actor)->param.unk_0B] + 1, 0x50);
+        SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.value];
+        func_801A4BC0(0x29, D_801F42C8[SELF(Actor)->param.value], 0x50);
+        func_801A4BC0(0x29, D_801F42C8[SELF(Actor)->param.value] + 1, 0x50);
     }
     SELF(Actor)->pos.x.fixed = -0x2B80;
     SELF(Actor)->pos.y.fixed = (SELF(Actor)->pos.y.fixed << 7) - 0x4040;
@@ -38,7 +38,7 @@ MATCH static void Area_SlideStart(void) {
 /* Area_SlideWait */
 /* func_801F2DA8 */
 MATCH static void Area_SlideWait(void) {
-    if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[SELF(Actor)->param.unk_0B]], D_801F42D0[SELF(Actor)->param.unk_0B])) {
+    if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[SELF(Actor)->param.value]], D_801F42D0[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
     }
@@ -54,8 +54,8 @@ MATCH static void Area_SlideDown(void) {
     SELF(Actor)->pos.y.fixed += 8;
     if (SELF(Actor)->timer >= 32) {
         SELF(Actor)->header.step++;
-        Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.unk_0B], 0);
-        Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.unk_0B] + 1, 0);
+        Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.value], 0);
+        Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.value] + 1, 0);
     }
     Area_SlideDraw();
 }
@@ -323,18 +323,18 @@ MATCH static void Area_ToppleDrawTilted(s32 angle) {
 /* func_801F3A48 */
 MATCH static void Area_AnswerSetupParty(void) {
     s32 sel;
-    u8  value;
+    u8  step;
 
     sel = g_UIMessageChoice;
     MESSAGE_REQUEST_CLEAR();
     if (sel == 0) {
         Scene_SetupParty(1);
-        value = 0xA;
+        step = 0xA;
     } else {
         Scene_SetupParty(2);
-        value = 0x14;
+        step = 0x14;
     }
-    g_ScriptVars[1] = value;
+    g_ScriptVars[1] = step;
 }
 
 /* func_801F3AA0 */
@@ -427,7 +427,7 @@ MATCH static void Area_RunSubStep(void) {
 MATCH static void Area_TintStart(void) {
     SELF(Actor)->vel.x = 16384;
     Area_TintUp();
-    SELF(Actor)->unk_0A  = 7;
+    SELF(Actor)->counter = 7;
     SELF(Actor)->work[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
@@ -437,9 +437,9 @@ MATCH static void Area_TintStart(void) {
 /* func_801F3EE4 */
 MATCH static void Area_TintRise(void) {
     Area_TintUp();
-    SELF(Actor)->unk_0A -= 1;
-    if (SELF(Actor)->unk_0A == 0) {
-        SELF(Actor)->unk_0A  = 8;
+    SELF(Actor)->counter -= 1;
+    if (SELF(Actor)->counter == 0) {
+        SELF(Actor)->counter = 8;
         SELF(Actor)->work[1] = 2;
     }
     g_Game.current->u.field.unk_122 -= 2;
@@ -451,10 +451,10 @@ MATCH s32 func_801F3F68(void) {
 
     actor = SELF(Actor);
     speed = actor->vel.x;
-    actor->unk_0A -= 1;
+    actor->counter -= 1;
     actor->pos.x.fixed += speed;
-    if (SELF(Actor)->unk_0A == 0) {
-        SELF(Actor)->unk_0A  = 8;
+    if (SELF(Actor)->counter == 0) {
+        SELF(Actor)->counter = 8;
         SELF(Actor)->work[1] = 3;
     }
     g_Game.current->u.field.unk_122 -= 2;
@@ -471,8 +471,8 @@ MATCH static void Area_TintDown(void) {
     g_PaletteFades[cur->palette_fade].offset.r -= 2;
     g_PaletteFades[g_Game.current->palette_fade].offset.g -= 2;
     g_PaletteFades[g_Game.current->palette_fade].offset.b -= 2;
-    SELF(Actor)->unk_0A--;
-    if (SELF(Actor)->unk_0A == 0) {
+    SELF(Actor)->counter--;
+    if (SELF(Actor)->counter == 0) {
         SELF(Actor)->work[1] = 0;
     } else {
         g_Game.current->u.field.unk_122 -= 2;

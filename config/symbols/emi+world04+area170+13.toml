@@ -10,6 +10,7 @@ Area_HeShellsFillQuad = { addr = 0x801F3594, type = "func", source = "Draws a fi
 Area_HeShellsFillTriangle = { addr = 0x801F3698, type = "func", source = "Draws a filled triangle with the stored colour; port routine as evidence" }
 Area_HeShellsDrawLine = { addr = 0x801F3774, type = "func", source = "Draws a line with a colour and a blend flag" }
 Area_HeShellsDrawMode = { addr = 0x801F3838, type = "func", source = "Sets the draw mode for the next primitives from a blend value; port routine as evidence" }
+Area_HeShellsDrawMark = { addr = 0x801F388C, type = "func", source = "draws the dial mark by type" }
 Area_HeShellsSetMap = { addr = 0x801F3994, type = "func", source = "Builds the 7 by 9 dial map from the map cells; port routine as evidence" }
 Area_HeShellsLiftRun = { addr = 0x801F3BE8, type = "func", source = "Dispatches the lift effect's steps; port routine as evidence" }
 Area_HeShellsLiftStart = { addr = 0x801F3C2C, type = "func", source = "Places the lift at the cell its placement names; port routine as evidence" }
@@ -29,4 +30,6 @@ Area_StartEvent25Step19 = { addr = 0x801F49F8, type = "func", source = "Clears t
 Area_AnswerPickStep = { addr = 0x801F4A4C, type = "func", source = "armed selection picks the scene event step" }
 Area_HeShellsSetGameFlags1010 = { addr = 0x801F4A7C, type = "func", source = "area170 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_HeShellsClearGameFlags1010 = { addr = 0x801F4A9C, type = "func", source = "area170 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_HeShellsInit = { addr = 0x801F4ABC, type = "func", source = "sets the mode and the step from the flags on entry" }
+Area_HeShellsStepHook = { addr = 0x801F53A4, type = "func", source = "starts the event when stepping on the marked cells of cell type 4" }
 Area_HeShellsSetEventFlag103 = { addr = 0x801F56E0, type = "func", source = "area170 routine; role read from the body, the PC port routine at the same address agrees" }

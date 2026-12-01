@@ -1,7 +1,7 @@
 /* area198: one source file; the bytes show no boundary inside this image. */
 #include "area198_13.h"
 
-static void func_801F2D28(s32 scale);
+static void Area_MyriaFightFadePalette(s32 scale);
 
 /* area198's code in link order: one translation unit for the whole .text run. */
 
@@ -10,8 +10,9 @@ MATCH static s32 Area_MyriaFightFadeRun(void) {
     SYS_DISPATCH_BYTE(g_AreaMyriaFightFadeStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F2C48(void) {
-    func_801F2D28(0);
+/* func_801F2C48 */
+MATCH void Area_MyriaFightFadeStart(void) {
+    Area_MyriaFightFadePalette(0);
     SELF(Actor)->header.step += 1;
 }
 
@@ -30,13 +31,14 @@ MATCH static void Area_MyriaFightFadeWait(void) {
 /* func_801F2CB8 */
 MATCH static void Area_MyriaFightFadeIn(void) {
     SELF(Actor)->timer += 1;
-    func_801F2D28(SELF(Actor)->timer);
+    Area_MyriaFightFadePalette(SELF(Actor)->timer);
     if (SELF(Actor)->timer >= 128) {
         Actor_Clear();
     }
 }
 
-MATCH static void func_801F2D28(s32 scale) {
+/* func_801F2D28 */
+MATCH static void Area_MyriaFightFadePalette(s32 scale) {
     s32        block;
     u16*       destination;
     const u16* source;
@@ -161,10 +163,10 @@ MATCH static void func_801F3388(void) {
     Actor* task;
 
     work = SELF(Actor);
-    work->pos.x.fixed += D_801F43B0[work->unk_0A & 0xF] << 11;
-    work->pos.y.fixed -= D_801F43B0[work->unk_0A & 0xF] << 11;
-    COORD_INT(work->pos.z) += D_801F43B0[work->unk_0A & 0xF] * 16;
-    work->unk_0A -= 1;
+    work->pos.x.fixed += D_801F43B0[work->counter & 0xF] << 11;
+    work->pos.y.fixed -= D_801F43B0[work->counter & 0xF] << 11;
+    COORD_INT(work->pos.z) += D_801F43B0[work->counter & 0xF] * 16;
+    work->counter -= 1;
     g_ScriptState->cursor -= 2;
 
     if (g_ScriptVars[1] != 0) {
@@ -213,7 +215,7 @@ MATCH static void func_801F3600(void) {
     if ((g_FrameCount & 7) == 0) {
         if (g_ScriptVars[0] >= 3) {
             /* FAKE: the best unpinned form differs in two instructions; retail loads the task byte into v1. */
-            FAKE_REG(u8, task_step, "v1")    = SELF(Actor)->param.unk_0B;
+            FAKE_REG(u8, task_step, "v1")    = SELF(Actor)->param.value;
             /* FAKE: the best unpinned form differs in two instructions; retail masks the byte into v0. */
             FAKE_REG(s32, masked_step, "v0") = task_step & 7;
             if (masked_step == 0) {
@@ -245,7 +247,7 @@ MATCH static void func_801F36B4(void) {
         SELF(Actor)->vel.x            = 0;
         SELF(Actor)->timer            = 0x10;
         COORD_INT(SELF(Actor)->pos.z) = (RANDOM_MOD(30) - 6) << 5;
-        SELF(Actor)->unk_2B           = 1;
+        SELF(Actor)->rotation         = 1;
         do {
             x = RANDOM_MOD(14) + 0x10;
             y = RANDOM_MOD(25) + 0xB;
@@ -254,7 +256,7 @@ MATCH static void func_801F36B4(void) {
         SELF(Actor)->pos.y.fixed = TO_COORD(y);
     }
     SELF_SET(work);
-    work->param.unk_0B += 1;
+    work->param.value += 1;
 }
 
 MATCH static void func_801F3854(void) {
@@ -289,7 +291,7 @@ MATCH static void func_801F3A68(void) {
     SELF(Actor)->pos.y.fixed = g_Actors[SELF(Actor)->option_flags].pos.y.fixed;
     SELF(Actor)->pos.z.fixed = g_Actors[SELF(Actor)->option_flags].pos.z.fixed;
     Area_SceneSelectRecord(D_801F43D8[SELF(Actor)->work[3]].scene_record);
-    SELF(Actor)->unk_48       = 1;
+    SELF(Actor)->scale_flag   = 1;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     Script_Select(D_801F43D8[SELF(Actor)->work[3]].script);
@@ -309,15 +311,15 @@ MATCH static void func_801F3B98(void) {
     SELF(Actor)->tint.bytes.rgb.g = actor->tint.bytes.rgb.g;
     SELF(Actor)->tint.bytes.rgb.b = actor->tint.bytes.rgb.b;
     SELF(Actor)->clut_select      = actor->clut_select;
-    SELF(Actor)->unk_48           = actor->unk_48;
+    SELF(Actor)->scale_flag       = actor->scale_flag;
     SELF(Actor)->scale.x          = actor->scale.x;
     SELF(Actor)->scale.y          = actor->scale.y;
     SELF(Actor)->screen_x         = actor->screen_x;
     SELF(Actor)->screen_y         = actor->screen_y;
-    SELF(Actor)->unk_32           = actor->unk_32;
+    SELF(Actor)->sort_key         = actor->sort_key;
     SELF(Actor)->unk_60           = actor->unk_60;
     SELF(Actor)->draw_layer       = 6;
-    if (SELF(Actor)->unk_48 != 0) {
+    if (SELF(Actor)->scale_flag != 0) {
         SELF(Actor)->screen_x += Area_RoundSpriteCoordinate_801F3DCC(D_801F43D4[SELF(Actor)->work[3]].x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
         SELF(Actor)->screen_y += Area_RoundSpriteCoordinate_801F3DCC(D_801F43D4[SELF(Actor)->work[3]].y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
     } else {

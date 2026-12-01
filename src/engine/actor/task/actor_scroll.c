@@ -8,8 +8,8 @@ MATCH s8 Actor_StepScroll(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
     COORD_INT(SELF(Actor)->pos.z) += (SELF(Actor)->vel.z >> 8);
     SELF(Actor)->vel.z = SELF(Actor)->vel.z + vz_delta;
     Area_ScrollAdvance(COORD_INT(g_PartyPos.z));
-    SELF(Actor)->unk_0A = SELF(Actor)->unk_0A - 1;
-    limit               = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+    SELF(Actor)->counter = SELF(Actor)->counter - 1;
+    limit                = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
     if (SELF(Actor)->vel.z < 0 && limit > COORD_INT(SELF(Actor)->pos.z)) {
         COORD_INT(SELF(Actor)->pos.z) = (u16)limit;
         Area_ScrollAdvance(limit);
@@ -20,10 +20,10 @@ MATCH s8 Actor_StepScroll(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
             }
         } while (0);
     }
-    if (SELF(Actor)->unk_0A == 0) {
-        if (SELF(Actor)->param.unk_0B != 0) {
-            SELF(Actor)->unk_0A       = 0x10 / (s32)g_RouteSpeedScale[((u8*)entry)[4]];
-            SELF(Actor)->param.unk_0B = SELF(Actor)->param.unk_0B - 1;
+    if (SELF(Actor)->counter == 0) {
+        if (SELF(Actor)->param.value != 0) {
+            SELF(Actor)->counter     = 0x10 / (s32)g_RouteSpeedScale[((u8*)entry)[4]];
+            SELF(Actor)->param.value = SELF(Actor)->param.value - 1;
         } else {
             if (limit >= COORD_INT(SELF(Actor)->pos.z)) {
                 /* FAKE: byte-view stores keep the g_AreaScrollTargetY load after the 0x34 store. */
@@ -34,7 +34,7 @@ MATCH s8 Actor_StepScroll(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
                 SELF(Actor)->work[1] = 0;
                 return 0;
             }
-            SELF(Actor)->unk_0A = 1;
+            SELF(Actor)->counter = 1;
         }
     }
     return 1;

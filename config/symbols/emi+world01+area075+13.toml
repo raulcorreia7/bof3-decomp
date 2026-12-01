@@ -5,15 +5,19 @@ Area_RunMode = { addr = 0x801F2CA0, type = "func", source = "body runs the table
 Area_StartEvent30 = { addr = 0x801F319C, type = "func", source = "starts scene event 30" }
 Area_MarkActorSlot = { addr = 0x801F31D0, type = "func", source = "stores the running actor's slot in a global" }
 Area_MarkActorSlot_801F321C = { addr = 0x801F321C, type = "func", source = "stores the running actor's slot in a global" }
+Area_ShowSlotEffects = { addr = 0x801F3268, type = "func", source = "sets both marked spawned actors to mode 2" }
+Area_SpawnFiveActors = { addr = 0x801F32FC, type = "func", source = "spawns five actors from the table" }
 Area_RunSubStep = { addr = 0x801F33D0, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_RunSubStep_801F35F4 = { addr = 0x801F35F4, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_AnswerForemanStartTest = { addr = 0x801F3740, type = "func", source = "Answer callback: accepting shows MSG_AREA075_FOREMAN_START_TEST and starts the test step, else MSG_AREA075_FOREMAN_ASK_REPEAT." }
 Area_AnswerForemanReady = { addr = 0x801F3790, type = "func", source = "Answer callback: accepting clears the message and starts the test run, else shows MSG_AREA075_FOREMAN_ASK_READY." }
+Area_PressesEvent = { addr = 0x801F37EC, type = "func", source = "event tail with the press steps" }
 Area_TestStepTrigger = { addr = 0x801F3F68, type = "func", source = "script var 3 = 10 on the entry cells" }
 Area_StartGeneFoundEvent = { addr = 0x801F3FF4, type = "func", source = "Scene_StartEvent(44) is SCENE_EVENT_GENE_FOUND" }
 Area_ContestReset = { addr = 0x801F4034, type = "func", source = "clears the contest counters" }
 Area_ContestRunPhase = { addr = 0x801F4080, type = "func", source = "runs the phase routine and draws the counters" }
 Area_DoNothing = { addr = 0x801F40C4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DealPhase = { addr = 0x801F40CC, type = "func", source = "deals the cards of the phase" }
 Area_ContestPhasePlay = { addr = 0x801F42F0, type = "func", source = "runs partner and player presses by phase" }
 Area_ContestPhaseMissed = { addr = 0x801F443C, type = "func", source = "sets flag 1, step 30" }
 Area_ContestPhaseReached = { addr = 0x801F4470, type = "func", source = "clears flag 0x41, poses the actor" }

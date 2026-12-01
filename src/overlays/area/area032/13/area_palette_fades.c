@@ -82,8 +82,8 @@ MATCH static void func_801F3844(void) {
     s32    value;
     Actor* base;
 
-    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(g_Self, 0, 0, 0, 1);
-    work                   = SELF(Actor);
+    g_CurrentActor->fade_slot = GFX_PaletteAllocFade(g_Self, 0, 0, 0, 1);
+    work                      = SELF(Actor);
     work->header.flags |= 0x20;
     work = SELF(Actor);
     work->header.flags &= 0xBF;
@@ -117,7 +117,7 @@ MATCH static void func_801F3920(void) {
     }
     work = SELF(Actor);
     if ((work->tint.raw & ~0xFF) == 0xC0C0C000) {
-        GFX_PaletteFreeFade(g_CurrentActor->unk_93);
+        GFX_PaletteFreeFade(g_CurrentActor->fade_slot);
         SELF(Actor)->header.flags     = (SELF(Actor)->header.flags & 0xDF);
         SELF(Actor)->tint.bytes.flags = 0;
         slot                          = SELF(Actor);
@@ -137,40 +137,40 @@ MATCH static void func_801F3920(void) {
 MATCH void func_801F3A78(void) {
     u8 index;
 
-    index                     = Actor_FindFreeSpawned();
-    SELF(Actor)->param.unk_0B = index;
-    if (SELF(Actor)->param.unk_0B == GAME_NONE) {
+    index                    = Actor_FindFreeSpawned();
+    SELF(Actor)->param.value = index;
+    if (SELF(Actor)->param.value == GAME_NONE) {
         return;
     }
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].header.flags = 1;
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].type         = 0x50;
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].unk_06       = SELF(Actor)->direction;
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].pos.y.fixed  = SELF(Actor)->pos.y.fixed + 0x4000;
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].pos.z.fixed  = SELF(Actor)->pos.z.fixed + 0x01000000;
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].layer        = 0x78;
+    g_SpawnedActors[SELF(Actor)->param.value].header.flags = 1;
+    g_SpawnedActors[SELF(Actor)->param.value].type         = 0x50;
+    g_SpawnedActors[SELF(Actor)->param.value].unk_06       = SELF(Actor)->direction;
+    g_SpawnedActors[SELF(Actor)->param.value].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
+    g_SpawnedActors[SELF(Actor)->param.value].pos.y.fixed  = SELF(Actor)->pos.y.fixed + 0x4000;
+    g_SpawnedActors[SELF(Actor)->param.value].pos.z.fixed  = SELF(Actor)->pos.z.fixed + 0x01000000;
+    g_SpawnedActors[SELF(Actor)->param.value].layer        = 0x78;
 }
 
 MATCH static void func_801F3C18(void) {
-    u8 value;
+    u8 slot;
 
-    value                     = Actor_FindFreeSpawned();
-    SELF(Actor)->param.unk_0B = value;
-    if (SELF(Actor)->param.unk_0B != GAME_NONE) {
-        g_SpawnedActors[SELF(Actor)->param.unk_0B].header.flags = 1;
-        g_SpawnedActors[SELF(Actor)->param.unk_0B].type         = 0x4F;
-        g_SpawnedActors[SELF(Actor)->param.unk_0B].link         = ((s32)(-(((s32)g_CurrentActor - (s32)g_Actors) * 0xD79435E5)) >> 3);
+    slot                     = Actor_FindFreeSpawned();
+    SELF(Actor)->param.value = slot;
+    if (SELF(Actor)->param.value != GAME_NONE) {
+        g_SpawnedActors[SELF(Actor)->param.value].header.flags = 1;
+        g_SpawnedActors[SELF(Actor)->param.value].type         = 0x4F;
+        g_SpawnedActors[SELF(Actor)->param.value].link         = ((s32)(-(((s32)g_CurrentActor - (s32)g_Actors) * 0xD79435E5)) >> 3);
     }
 }
 
 MATCH void func_801F3D28(void) {
-    u8 value;
+    u8 slot;
 
-    value                     = Actor_FindFreeSpawned();
-    SELF(Actor)->param.unk_0B = value;
-    if (SELF(Actor)->param.unk_0B != GAME_NONE) {
-        g_SpawnedActors[SELF(Actor)->param.unk_0B].header.flags = 1;
-        g_SpawnedActors[SELF(Actor)->param.unk_0B].type         = 0x4E;
+    slot                     = Actor_FindFreeSpawned();
+    SELF(Actor)->param.value = slot;
+    if (SELF(Actor)->param.value != GAME_NONE) {
+        g_SpawnedActors[SELF(Actor)->param.value].header.flags = 1;
+        g_SpawnedActors[SELF(Actor)->param.value].type         = 0x4E;
     }
 }
 
@@ -179,16 +179,16 @@ MATCH void func_801F3D28(void) {
 MATCH static void func_801F3DCC(void) {
     u8 index;
 
-    index                     = Actor_FindFreeSpawned();
-    SELF(Actor)->param.unk_0B = index;
-    if (SELF(Actor)->param.unk_0B == GAME_NONE) {
+    index                    = Actor_FindFreeSpawned();
+    SELF(Actor)->param.value = index;
+    if (SELF(Actor)->param.value == GAME_NONE) {
         return;
     }
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].header.flags = 1;
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].type         = 0x50;
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].unk_06       = SELF(Actor)->direction;
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].pos.y.fixed  = SELF(Actor)->pos.y.fixed + COORD_HALF;
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].pos.z.fixed  = SELF(Actor)->pos.z.fixed + 0x01000000;
-    g_SpawnedActors[SELF(Actor)->param.unk_0B].layer        = 0x3C;
+    g_SpawnedActors[SELF(Actor)->param.value].header.flags = 1;
+    g_SpawnedActors[SELF(Actor)->param.value].type         = 0x50;
+    g_SpawnedActors[SELF(Actor)->param.value].unk_06       = SELF(Actor)->direction;
+    g_SpawnedActors[SELF(Actor)->param.value].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
+    g_SpawnedActors[SELF(Actor)->param.value].pos.y.fixed  = SELF(Actor)->pos.y.fixed + COORD_HALF;
+    g_SpawnedActors[SELF(Actor)->param.value].pos.z.fixed  = SELF(Actor)->pos.z.fixed + 0x01000000;
+    g_SpawnedActors[SELF(Actor)->param.value].layer        = 0x3C;
 }

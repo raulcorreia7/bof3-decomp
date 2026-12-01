@@ -71,11 +71,11 @@ MATCH static void Area_AnswerPickRecordPair(void) {
 
     record = g_ScriptWorkRecord;
     MESSAGE_REQUEST_CLEAR();
-    record->unk_18 = D_801F41D0[g_UIMessageChoice * 2];
+    record->vars[0] = D_801F41D0[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection byte after the 0x18 store; the
      * compiler keeps the first load without a barrier (pure-C best 0x48/0x58). */
     FAKE_BARRIER();
-    record->unk_1C = D_801F41D1[g_UIMessageChoice * 2];
+    record->vars[1] = D_801F41D1[g_UIMessageChoice * 2];
 }
 
 /* func_801F2FEC */
@@ -90,7 +90,8 @@ MATCH static void Area_RunSelectEventStep(void) {
     WorldMap_SelectEventStep();
 }
 
-MATCH static void func_801F3054(void) {
+/* func_801F3054 */
+MATCH static void Area_AnswerBreakCamp(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
         Scene_StartEvent(0x35, 0x1E);
@@ -125,10 +126,10 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH void func_801F31E4(void) {
-    SELF(Actor)->unk_48           = 2;
+    SELF(Actor)->scale_flag       = 2;
     SELF(Actor)->scale.x          = 65536;
     SELF(Actor)->scale.y          = 65536;
-    SELF(Actor)->unk_0A           = 0xFF;
+    SELF(Actor)->counter          = 0xFF;
     SELF(Actor)->voice_flags.raw  = 1;
     SELF(Actor)->tint.bytes.rgb.r = 0x50;
     SELF(Actor)->tint.bytes.rgb.g = 0x3C;
@@ -148,18 +149,18 @@ MATCH static void func_801F3278(void) {
     s32    spin;
 
     scratch              = SELF(Actor);
-    mode                 = scratch->unk_0A - 1;
+    mode                 = scratch->counter - 1;
     x                    = scratch->pos.x.fixed;
     step                 = scratch->vel.x;
     angle                = scratch->scale.x;
     scratch->pos.x.fixed = x + step;
     spin                 = scratch->scale.y;
     scratch->scale.x     = angle + 0x2000;
-    scratch->unk_0A      = mode;
+    scratch->counter     = mode;
     check                = SELF(Actor);
     scratch->scale.y     = spin + 0x2000;
 
-    if ((check->unk_0A & 0x3) == 0) {
+    if ((check->counter & 0x3) == 0) {
         check->work[1] = 2;
     }
 
@@ -167,7 +168,7 @@ MATCH static void func_801F3278(void) {
      * in one register. */
     actor   = SELF(Actor);
     scratch = actor;
-    if (scratch->unk_0A == 0) {
+    if (scratch->counter == 0) {
         actor->work[1] = 0;
     } else {
         g_ScriptState->cursor -= 2;
@@ -185,18 +186,18 @@ MATCH static void func_801F3320(void) {
     s32    spin;
 
     scratch              = SELF(Actor);
-    mode                 = scratch->unk_0A - 1;
+    mode                 = scratch->counter - 1;
     x                    = scratch->pos.x.fixed;
     step                 = scratch->vel.x;
     angle                = scratch->scale.x;
     scratch->pos.x.fixed = x + step;
     spin                 = scratch->scale.y;
     scratch->scale.x     = angle - 0x2000;
-    scratch->unk_0A      = mode;
+    scratch->counter     = mode;
     check                = SELF(Actor);
     scratch->scale.y     = spin - 0x2000;
 
-    if ((check->unk_0A & 0x3) == 0) {
+    if ((check->counter & 0x3) == 0) {
         check->work[1] = 1;
     }
 
@@ -204,14 +205,15 @@ MATCH static void func_801F3320(void) {
      * in one register. */
     actor   = SELF(Actor);
     scratch = actor;
-    if (scratch->unk_0A == 0) {
+    if (scratch->counter == 0) {
         actor->work[1] = 0;
     } else {
         g_ScriptState->cursor -= 2;
     }
 }
 
-MATCH void func_801F33C8(void) {
+/* func_801F33C8 */
+MATCH void Area_BreakCampEvent(void) {
     switch (g_SceneEventState.step) {
         case 0:
             MESSAGE_START_WAIT(MSG_AREA191_ASK_BREAK_CAMP);
@@ -310,7 +312,8 @@ MATCH static u8 Area_DesertCampFirstStartEntryEvent35(s32 x, s32 y) {
     AREA_START_ENTRY_EVENT(0x35);
 }
 
-MATCH u16 func_801F37AC(u8 character_id) {
+/* func_801F37AC */
+MATCH u16 Area_CampTalkMessage(u8 character_id) {
     u8  area;
     u8  slot;
     u8  fatigue;
@@ -356,7 +359,8 @@ MATCH static u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s3
     AREA_INDEXED_ENTRY(D_801F4290, D_801F4260);
 }
 
-MATCH static void func_801F3964(void) {
+/* func_801F3964 */
+MATCH static void Area_CampInit(void) {
     if (g_ScenarioState.scenario_id == 0xE) {
         if (SYS_TestFlag(g_SceneFlags, 5)) {
             return;

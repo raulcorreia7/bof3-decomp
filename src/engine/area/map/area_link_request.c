@@ -58,7 +58,7 @@ MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
             }
             g_ScratchPad.cells.bytes[1] = (g_GameEntryFacing >> 4) & 7;
             g_GameEntryFacing &= 0x8F;
-            func_801A02E8();
+            Area_PickEntryRequestType();
             func_801A0380(D_80143F16, D_80143F1A, g_GameEntryAreaId);
             return false;
         }
@@ -66,7 +66,8 @@ MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
     return true;
 }
 
-MATCH void func_801A02E8(void) {
+/* func_801A02E8 */
+MATCH void Area_PickEntryRequestType(void) {
     u16* seed;
     s32  i;
 

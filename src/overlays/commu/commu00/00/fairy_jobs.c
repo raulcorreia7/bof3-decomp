@@ -218,7 +218,7 @@ MATCH static void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
     distance                       = Area_HeightSample(*((u32*)(&COORD_FRAC(SELF(Actor)->pos.x))), *((u32*)(&COORD_FRAC(SELF(Actor)->pos.y))));
     COORD_INT(SELF(Actor)->pos.z)  = distance;
     SELF(Actor)->direction         = D_801F25A4[variant_index][D_801F2928[variant_index]][2];
-    SELF(Actor)->unk_48            = 0;
+    SELF(Actor)->scale_flag        = 0;
     Area_SceneSelectRecord(D_801F24FC[SELF(Actor)->work[2] % 6]);
     Script_DispatchSelector(SELF(Actor)->direction);
     switch (g_FairyRooms[variant_index * 8]) {

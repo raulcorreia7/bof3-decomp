@@ -128,7 +128,8 @@ MATCH void Battle_PartyDoNothing(void) {
 /* stages the battle script record selected by the active battler's status flags and action state
  * into the battle script table, or arms the record already staged.
  */
-MATCH static void func_801DEFE4(void) {
+/* func_801DEFE4 */
+MATCH static void Battle_PartyPickAnimScript(void) {
     PartyMember* work;
     PartyMember* battler;
     u16          flags;
@@ -229,7 +230,7 @@ MATCH static void Battle_PartyRequestFacingAnim(void) {
 MATCH void func_801DF3B8(void) {
     PartyMember* work;
 
-    func_801DEFE4();
+    Battle_PartyPickAnimScript();
     Battle_StepActorAnim();
     work = SELF(PartyMember);
     work->header.mode += 1;
@@ -260,7 +261,7 @@ MATCH void Battle_PartyRunIdle(void) {
     if ((g_Battle.phase.mode == BATTLE_MODE_COMMANDS) && (g_Battle.phase.step >= 2U)) {
         PartyMember* work;
 
-        if (g_Game.current->chr.character_id != g_Game.members[g_Battle.unk_0E].chr.character_id) {
+        if (g_Game.current->chr.character_id != g_Game.members[g_Battle.member_index].chr.character_id) {
             offset       = -0x1E;
             work         = SELF(PartyMember);
             work->unk_5F = offset;
@@ -349,7 +350,7 @@ MATCH void Battle_PartyRunTargetFlash(void) {
 
     offset                                     = SELF(PartyMember)->fade.slot * sizeof(PaletteFade);
     entry                                      = (PaletteFade*)((u8*)g_PaletteFades + offset);
-    sprite                                     = g_Battle.unk_24[4];
+    sprite                                     = g_Battle.blink;
     entry->offset.b                            = sprite;
     entry->offset.g                            = sprite;
     *((u8*)&g_PaletteFades->offset.r + offset) = sprite;
@@ -598,7 +599,7 @@ MATCH void Battle_PartyWaitHitAnim(void) {
     if (Script_AnimStepOnce() != 0u) {
         SELF(PartyMember)->sub.step += 1u;
         if (!HAS_STATUS(*g_Game.current, STATUS_PARALYZED)) {
-            func_801DEFE4();
+            Battle_PartyPickAnimScript();
         }
     }
 }
@@ -745,7 +746,7 @@ MATCH void Battle_PartyRecoilWaitAnim(void) {
     work->sub.step += 1;
     battle_work = g_Game.current;
     if (!HAS_STATUS(*battle_work, STATUS_PARALYZED)) {
-        func_801DEFE4();
+        Battle_PartyPickAnimScript();
     }
 }
 
@@ -771,7 +772,7 @@ MATCH void Battle_PartyKnockoutStart(void) {
         SELF(PartyMember)->pick.variant = 0;
     } else if (w->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM) {
         half = &g_Battle.flags;
-        if ((*half & 0x4000) && (g_Battle.unk_EA[0] == SELF(PartyMember)->slot)) {
+        if ((*half & 0x4000) && (g_Battle.last_battler == SELF(PartyMember)->slot)) {
             *half &= 0xBFFF;
         }
         SELF(PartyMember)->sub.step = 4;
@@ -805,7 +806,7 @@ MATCH void Battle_PartyKnockoutStart(void) {
             g_Battle.outcome.result |= BATTLE_RESULT_DEFEAT;
         }
         half2 = &g_Battle.flags;
-        if ((*half2 & 0x4000) && (g_Battle.unk_EA[0] == SELF(PartyMember)->slot)) {
+        if ((*half2 & 0x4000) && (g_Battle.last_battler == SELF(PartyMember)->slot)) {
             *half2 &= 0xBFFF;
         }
         if (g_Game.current->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED) {
@@ -1157,12 +1158,12 @@ MATCH void Battle_PartyStartCast(void) {
         state = work->u.turn.command.type;
         if (state == 4) {
             if (!(work->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
-                if (!(Battle_PlayVoiceLine(work->chr.character_id, g_Battle.unk_EA[3]) & BYTE_MASK)) {
+                if (!(Battle_PlayVoiceLine(work->chr.character_id, g_Battle.last_action) & BYTE_MASK)) {
                     SELF(PartyMember)->arg.work = 0x1E;
                 } else {
                     goto block_8;
                 }
-            } else if (((g_Battle.dragon_form == state) || ((g_Battle.dragon_form - 7) < 2U)) && (Battle_PlayVoiceLine(work->chr.character_id, g_Battle.unk_EA[3]) & BYTE_MASK)) {
+            } else if (((g_Battle.dragon_form == state) || ((g_Battle.dragon_form - 7) < 2U)) && (Battle_PlayVoiceLine(work->chr.character_id, g_Battle.last_action) & BYTE_MASK)) {
                 goto block_8;
             }
         } else {
@@ -1243,7 +1244,7 @@ MATCH void Battle_PartyPayCommandAp(void) {
     expected = 4;
     work     = g_Game.current;
     if (work->u.turn.command.type == expected) {
-        work->chr.ap = work->chr.ap - g_Battle.unk_E8;
+        work->chr.ap = work->chr.ap - g_Battle.ap_cost;
     }
     battle_flags = &g_Battle.flags;
     *battle_flags |= 0x800;

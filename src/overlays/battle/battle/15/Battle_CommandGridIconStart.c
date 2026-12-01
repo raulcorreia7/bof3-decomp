@@ -2,7 +2,8 @@
 #define FAKE_DECL_SELF_VOLATILE
 #include "battle_15.h"
 
-MATCH void func_800ADD44(void) {
+/* func_800ADD44 */
+MATCH void Battle_CommandGridIconStart(void) {
     volatile PartyMember* work;
     /* FAKE: retail holds the armed work pointer in a0. */
     FAKE_REG(PartyMember*, next, "a0");

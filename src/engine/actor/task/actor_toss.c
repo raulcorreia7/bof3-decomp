@@ -24,7 +24,7 @@ MATCH void Actor_TossStart(void) {
 
     SELF(Actor)->direction = g_Game.members[0].facing & 0x7;
     Area_SceneSelectRecord(0x18);
-    SELF(Actor)->unk_48       = 0;
+    SELF(Actor)->scale_flag   = 0;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     Script_Select(8);
@@ -104,9 +104,9 @@ MATCH void Actor_AnimOnceStart(void) {
     s32    flag;
 
     flag = 1;
-    Area_SceneSelectRecord(SELF(Actor)->unk_2C);
+    Area_SceneSelectRecord(SELF(Actor)->script_section);
 
-    SELF(Actor)->unk_48 = flag;
+    SELF(Actor)->scale_flag = flag;
 
     SELF(Actor)->active_flags = 0;
 
@@ -146,7 +146,7 @@ MATCH void Actor_LinkedOffsetRun(void) {
     u8     index;
 
     work  = SELF(Actor);
-    index = work->param.unk_0B;
+    index = work->param.value;
     if ((work->header.flags & ACTOR_FLAG_HIDDEN) == 0) {
         g_Actors[index].screen_x += work->screen_x;
         g_Actors[index].screen_y += work->screen_y;

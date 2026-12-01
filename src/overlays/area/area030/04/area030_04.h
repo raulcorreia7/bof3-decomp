@@ -604,8 +604,10 @@ void Fishing_PromptShrinkGlyphs(void);
 void Fishing_InitCursor(void);
 /* func_801D4378 */
 void Fishing_StepPanelBack(void);
-void func_801D4570(void);
-void func_801D45F8(void);
+/* func_801D4570 */
+void Fishing_DrawCue0(void);
+/* func_801D45F8 */
+void Fishing_DrawCue1(void);
 /* func_801D4680 */
 void Fishing_ShopPageSlideIn(void);
 /* func_801D4884 */
@@ -779,12 +781,14 @@ void Fishing_EndWait(void);
 /* Fishing_RunSubStep_801DC590 */
 /* func_801DC590 */
 void Fishing_RunSubStep_801DC590(void);
-void func_801DC5D4(void);
+/* func_801DC5D4 */
+void Fishing_AdvanceToSubState4(void);
 /* Fishing_RunSubStep_801DC64C */
 /* Fishing_RunSubStep_801DC64C */
 /* func_801DC64C */
 void Fishing_RunSubStep_801DC64C(void);
-void func_801DC690(void);
+/* func_801DC690 */
+void Fishing_AdvanceToSubState5(void);
 /* Fishing_RunSubStep_801DC708 */
 /* Fishing_RunSubStep_801DC708 */
 /* func_801DC708 */

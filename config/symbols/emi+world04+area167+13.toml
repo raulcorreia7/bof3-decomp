@@ -25,3 +25,4 @@ Area_SetSceneMode1 = { addr = 0x801F446C, type = "func", source = "Sets g_AreaSc
 Area_MyriaWorkersSetSceneMode16 = { addr = 0x801F4480, type = "func", source = "area167 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TestEventTrigger = { addr = 0x801F48B4, type = "func", source = "position test that starts a scene event" }
 Area_MyriaStationWorkersStartTrigger = { addr = 0x801F4914, type = "func", source = "Sets the flag bit of the trigger record matching the two cell coordinates and starts scene event 0x20 in area167." }
+Area_MyriaWorkersInit = { addr = 0x801F49F0, type = "func", source = "raises the camera and starts the scene when flag 143 is set and 144 clear" }

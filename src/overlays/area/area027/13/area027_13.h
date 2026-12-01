@@ -22,8 +22,11 @@ ASSERT_SIZE(AreaTrail, WORLD_TRAIL_SIZE);
 /* Reset sentinel stored to g_UIMessageRequest by the request handlers. */
 #define RESET_SENTINEL 0xFFFF
 
-void func_801F33A8(void);
-void func_801F37E4(void);
-void func_801F394C(void);
+/* func_801F33A8 */
+void Area_WallTrailOpen(void);
+/* func_801F37E4 */
+void Area_DropInEvent1(void);
+/* func_801F394C */
+void Area_DropInEvent2(void);
 
 #endif

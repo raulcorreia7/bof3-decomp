@@ -82,11 +82,11 @@ MATCH void func_801F2C90(void) {
         poly->x3    = x + 0x100;
         poly->tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x229 : 0x99;
         poly->clut  = getClut(0, 486);
-        func_801F3288(sizeof(POLY_FT4));
+        Area_ReservePrimBytes(sizeof(POLY_FT4));
     }
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, NULL);
-    func_801F3288(sizeof(DR_MODE));
+    Area_ReservePrimBytes(sizeof(DR_MODE));
 
     /* The step table's payload: the band's x stops at +8 and its top and bottom rows at +0x14. */
     x_stops     = (u16*)(D_801F3330 + 8);
@@ -102,11 +102,11 @@ MATCH void func_801F2C90(void) {
         setRGB1(quad, 0xFF, 0xFF, 0xFF);
         setRGB2(quad, 0, 0, 0);
         setRGB3(quad, 0, 0, 0);
-        func_801F3288(sizeof(POLY_G4));
+        Area_ReservePrimBytes(sizeof(POLY_G4));
     }
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, NULL);
-    func_801F3288(sizeof(DR_MODE));
+    Area_ReservePrimBytes(sizeof(DR_MODE));
 
     for (i = 0; i < 10; i++) {
         s32 row = i + 4;
@@ -130,16 +130,7 @@ MATCH void func_801F2C90(void) {
     }
 }
 
-MATCH void func_801F3288(u8 size) {
-    u8* prim;
-
-    prim = g_GfxPrimCursor;
-    if ((u8*)(g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) > (prim + size)) {
-        g_GfxPrimCursor = prim + size;
-        setaddr(D_80142F94[g_GfxBufferIndex + 4][0], prim);
-        D_80142F94[g_GfxBufferIndex + 4][0] = (u32*)prim;
-    }
-}
+#include "overlays/area/shared/Area_ReservePrimBytes.h"
 
 MATCH static void func_801F3310(void) {
     g_GameFlags |= 0x2000;

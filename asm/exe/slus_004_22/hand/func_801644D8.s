@@ -1,7 +1,7 @@
 /* UI_IconDrawCell - handwritten original (assembly-match, Main-approved).
  * handwritten sprite-quad emitter, called from the battle and shop overlays;
  * the body is included verbatim from the original image (0x2ec bytes).
- * SDK call targets (numeric, as in func_801642F4): SetDrawMode=0x8017C2D8,
+ * SDK call targets (numeric, as in LZ77_CopyBytes): SetDrawMode=0x8017C2D8,
  * SetPolyFT4=0x8017A9B8.
  */
 .globl UI_IconDrawCell

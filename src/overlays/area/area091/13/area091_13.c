@@ -59,8 +59,8 @@ MATCH void func_801F2DB0(void) {
 MATCH static void func_801F2E6C(void) {
     if (g_Game.members[0].u.field.mode.unsigned_value == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
-        SELF(Actor)->unk_0A       = 0;
-        SELF(Actor)->param.unk_0B = 0;
+        SELF(Actor)->counter     = 0;
+        SELF(Actor)->param.value = 0;
         SELF(Actor)->work[1] += 1;
     }
 }
@@ -122,8 +122,8 @@ MATCH static void func_801F312C(void) {
     Actor* actor;
     u32    value;
 
-    SELF(Actor)->unk_0A += 1;
-    if (SELF(Actor)->unk_0A == 0x1E) {
+    SELF(Actor)->counter += 1;
+    if (SELF(Actor)->counter == 0x1E) {
         actor = SELF(Actor);
         if (SYS_TestFlag(g_SceneEventFlags, 107) == 0) {
             SYS_SetFlag(g_SceneEventFlags, 107U);
@@ -138,7 +138,7 @@ MATCH static void func_801F312C(void) {
         g_AreaCameraSpeed           = 0x20;
         actor->work[1] += 1;
     }
-    func_801F2ED4(SELF(Actor)->unk_0A * 0xA, 0xFF);
+    func_801F2ED4(SELF(Actor)->counter * 0xA, 0xFF);
 }
 
 MATCH static void func_801F3228(void) {
@@ -169,8 +169,8 @@ MATCH static void func_801F3228(void) {
             i++;
         } while (i < 32);
         g_GfxPalettePending++;
-        SELF(Actor)->param.unk_0B = 0;
-        SELF(Actor)->unk_0A       = 2;
+        SELF(Actor)->param.value = 0;
+        SELF(Actor)->counter     = 2;
     }
     func_801F2ED4(300, 0xFF);
 }
@@ -184,28 +184,28 @@ NON_MATCHING void func_801F3318(void) {
     u32  arena;
     u32  work;
 
-    SELF(Actor)->unk_0A--;
-    if (SELF(Actor)->unk_0A != 0) {
+    SELF(Actor)->counter--;
+    if (SELF(Actor)->counter != 0) {
         arena   = AREA_PALETTE_ARENA;
         colors  = MEM_PTR(u16, arena + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT);
-        index   = SELF(Actor)->param.unk_0B;
+        index   = SELF(Actor)->param.value;
         color_a = (colors[index] & 0x7BDE) >> 1;
         color_b = (colors[31 - index] & 0x7BDE) >> 1;
     } else {
         arena   = AREA_PALETTE_ARENA;
         colors  = MEM_PTR(u16, arena + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT);
-        index   = SELF(Actor)->param.unk_0B;
+        index   = SELF(Actor)->param.value;
         color_a = colors[index];
         color_b = colors[31 - index];
     }
-    work                                                                                                                                                         = AREA_PALETTE_WORK;
-    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[SELF(Actor)->param.unk_0B]      = color_a;
-    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[31 - SELF(Actor)->param.unk_0B] = color_b;
-    if (SELF(Actor)->unk_0A == 0) {
-        SELF(Actor)->unk_0A = 2;
-        SELF(Actor)->param.unk_0B++;
-        if (SELF(Actor)->param.unk_0B == 0x10) {
-            SELF(Actor)->unk_0A = 0x1E;
+    work                                                                                                                                                        = AREA_PALETTE_WORK;
+    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[SELF(Actor)->param.value]      = color_a;
+    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[31 - SELF(Actor)->param.value] = color_b;
+    if (SELF(Actor)->counter == 0) {
+        SELF(Actor)->counter = 2;
+        SELF(Actor)->param.value++;
+        if (SELF(Actor)->param.value == 0x10) {
+            SELF(Actor)->counter = 0x1E;
             SELF(Actor)->work[1]++;
         }
     }
@@ -217,15 +217,15 @@ INCLUDE_ASM(func_801F3318);
 #endif
 
 MATCH static void func_801F3504(void) {
-    SELF(Actor)->unk_0A -= 1;
-    if (SELF(Actor)->unk_0A == 0) {
+    SELF(Actor)->counter -= 1;
+    if (SELF(Actor)->counter == 0) {
         g_ScriptVars[3]      = 1;
         SELF(Actor)->work[1] = 0;
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
         g_CurrentActor->unk_7E += 1;
         Game_ClearScriptActive();
     }
-    func_801F2ED4(SELF(Actor)->unk_0A * 0xA, 0xFF);
+    func_801F2ED4(SELF(Actor)->counter * 0xA, 0xFF);
 }
 
 /* func_801F35BC */

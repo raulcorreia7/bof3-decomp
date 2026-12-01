@@ -144,7 +144,8 @@ NON_MATCHING void func_801F3274(void) {
 INCLUDE_ASM(func_801F3274);
 #endif
 
-MATCH static void func_801F3558(void) {
+/* func_801F3558 */
+MATCH static void Area_RelayChangeArea(void) {
     s32 base;
     u8  state;
 
@@ -177,7 +178,8 @@ MATCH static void UI_MessageShowParty(void) {
     WORLD_SHOW_PARTY_MESSAGE(0, i, j);
 }
 
-MATCH static void func_801F3730(void) {
+/* func_801F3730 */
+MATCH static void Area_RelayChoiceDestination(void) {
     g_UIMessageRequest = g_UIMessageChoice + 3;
     SYS_SetFlag(g_SceneEventFlags, 0x33);
     switch (g_UIMessageChoice) {
@@ -214,7 +216,8 @@ MATCH static void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0x14, 0x13);
 }
 
-MATCH static void func_801F3898(void) {
+/* func_801F3898 */
+MATCH static void Area_RelayChoiceClearFlags(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         SYS_ClearFlag(g_SceneEventFlags, 60U);
@@ -229,7 +232,8 @@ MATCH static void func_801F3898(void) {
     }
 }
 
-MATCH s32 func_801F3944(s32 entry_x, s32 entry_y) {
+/* func_801F3944 */
+MATCH s32 Area_RelayStepTrigger(s32 entry_x, s32 entry_y) {
     if ((g_GameCellType == 3) && (SYS_TestFlag(g_SceneEventFlags, 51) != 0) && (SYS_TestFlag(g_SceneEventFlags - 0x38, 16) != 0) && (((entry_x >> 0x10) - 11) < 3U)) {
         if ((((entry_y >> 0x10) - 87) < 3U) && ((g_Game.members[0].facing == FACING_UP_LEFT) || ((g_Game.members[0].facing - 6) < 2U))) {
             *g_ScriptVars = 0;
@@ -243,7 +247,8 @@ MATCH s32 func_801F3944(s32 entry_x, s32 entry_y) {
 
 /* Runs the answer cell the party stands on: the first cell whose leader is not
  * facing right sets its scene flag and the direction flags its mask names. */
-MATCH u8 func_801F3A14(u8 x, u8 y) {
+/* func_801F3A14 */
+MATCH u8 Area_RelayCellHook(u8 x, u8 y) {
     s32 i;
     s32 j;
 
@@ -261,7 +266,7 @@ MATCH u8 func_801F3A14(u8 x, u8 y) {
     if (SYS_TestFlag(g_SceneEventFlags, D_801F4908[i].flag_id) != 0) {
         return 0;
     }
-    if ((func_801F3CF0() & BYTE_MASK) != 0) {
+    if ((Area_IsMemberNearBoxes() & BYTE_MASK) != 0) {
         Scene_StartEvent(SCENE_EVENT_INN, 10);
         g_SceneEventState.selection = 0x15;
         return 0;
@@ -284,7 +289,8 @@ MATCH u8 func_801F3A14(u8 x, u8 y) {
 #include "shared/Area_FindMemberAt.h"
 
 /* Returns whether a party member's offset position lies inside one of the four zones. */
-MATCH bool func_801F3CF0(void) {
+/* func_801F3CF0 */
+MATCH bool Area_IsMemberNearBoxes(void) {
     s32 i;
     s32 j;
     s32 x;

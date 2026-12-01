@@ -25,7 +25,8 @@ extern u8 D_801F0BA4[][4][3];
 extern u8 D_801F0BD4[][4][3];
 /* The ring shade triple of each effect type. */
 extern u8 D_801F0C04[][3];
-void      func_800AF0F8(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
+/* func_800AF0F8 */
+void      Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
 
 /* func_801F0910 */
 void BMagic_SteroidsSpikeDrawGlow(s32 shade);

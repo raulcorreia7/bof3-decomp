@@ -328,7 +328,9 @@ MATCH static void Area_DragnierMidpoint(u8 from, u8 to, u8 dest) {
     D_801F3D80[dest].vz = (D_801F3D80[from].vz + D_801F3D80[to].vz) >> 1;
 }
 
-MATCH static void func_801F3818(void) {
+/* Area_PickSceneScript */
+/* func_801F3818 */
+MATCH static void Area_PickSceneScript(void) {
     if (SYS_TestFlag(g_SceneFlags, 23) == 0) {
         g_ScriptState->script_index = 2;
         g_ScriptState->cursor       = 0xFFFE;
@@ -443,7 +445,9 @@ MATCH static void Area_AnswerPickScript(void) {
     }
 }
 
-MATCH static void func_801F3D14(void) {
+/* Area_AnswerDropIn */
+/* func_801F3D14 */
+MATCH static void Area_AnswerDropIn(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 5;

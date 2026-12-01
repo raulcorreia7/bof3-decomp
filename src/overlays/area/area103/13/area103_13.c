@@ -14,8 +14,8 @@ MATCH static s32 Area_ZubloSpiralRun(void) {
 
 MATCH void func_801F2C48(void) {
     Area_ZubloInitSpirals();
-    SELF(Actor)->timer  = 128;
-    SELF(Actor)->unk_0A = 0;
+    SELF(Actor)->timer   = 128;
+    SELF(Actor)->counter = 0;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
@@ -32,16 +32,16 @@ MATCH static void Area_ZubloSpiralRise(void) {
     pos.x = SELF(Actor)->pos.x.fixed;
     pos.y = SELF(Actor)->pos.y.fixed;
     pos.z = SELF(Actor)->pos.z.fixed;
-    Area_ZubloDrawGlow(&pos, SELF(Actor)->unk_0A << 2, 0x80, 0);
+    Area_ZubloDrawGlow(&pos, SELF(Actor)->counter << 2, 0x80, 0);
     Camera_SetMatrix(&matrix);
     effect = (AreaSpinEffect*)AREA_WORK;
     for (i = 0; i < 3; i++) {
         Area_ZubloDrawSpiral(effect);
         effect->unk_14 += 4;
-        SELF(Actor)->unk_0A++;
-        if (SELF(Actor)->unk_0A > 32) {
-            SELF(Actor)->unk_0A = 32;
-            effect->unk_14      = 0x80;
+        SELF(Actor)->counter++;
+        if (SELF(Actor)->counter > 32) {
+            SELF(Actor)->counter = 32;
+            effect->unk_14       = 0x80;
         }
         effect->pos.z -= 0x70000;
         effect->angle += 64;
@@ -245,7 +245,7 @@ MATCH static void Area_ZubloRingStart(void) {
     work->vel.x            = x;
     work->vel.y            = y;
     work->vel.z            = z;
-    work->unk_1C           = z;
+    work->vars[1]          = z;
     work2->header.mode++;
     SND_SEPlay(D_801F5934[16] == 0 ? 0x208 : 0x209);
 }
@@ -254,10 +254,10 @@ MATCH static void Area_ZubloRingStart(void) {
 MATCH static void Area_ZubloRingGrow(void) {
     s32 limit;
 
-    SELF(Actor)->unk_1C += 0x1000000;
+    SELF(Actor)->vars[1] += 0x1000000;
     limit = SELF(Actor)->vel.z + 0x8000000;
-    if (limit < SELF(Actor)->unk_1C) {
-        SELF(Actor)->unk_1C = limit;
+    if (limit < SELF(Actor)->vars[1]) {
+        SELF(Actor)->vars[1] = limit;
     }
     /* FAKE: gravity is s32 but asm accesses offset 0x20 as u16 */
     LOHU(SELF(Actor)->gravity) -= 0x200;
@@ -303,11 +303,11 @@ MATCH static void Area_ZubloDrawRing(void) {
     }
     Camera_ProjectPoint(pt, &a);
     pt[2] = org.vz;
-    if (SELF(Actor)->unk_1C < pt[2]) {
-        pt[2] = SELF(Actor)->unk_1C;
+    if (SELF(Actor)->vars[1] < pt[2]) {
+        pt[2] = SELF(Actor)->vars[1];
     }
     Camera_ProjectPoint(pt, &b);
-    while (org.vz < SELF(Actor)->unk_1C + TO_COORD(256)) {
+    while (org.vz < SELF(Actor)->vars[1] + TO_COORD(256)) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetSemiTrans(prim, 0);
@@ -322,8 +322,8 @@ MATCH static void Area_ZubloDrawRing(void) {
         }
         Camera_ProjectPoint(pt, &a);
         pt[2] = org.vz;
-        if (SELF(Actor)->unk_1C < pt[2]) {
-            pt[2] = SELF(Actor)->unk_1C;
+        if (SELF(Actor)->vars[1] < pt[2]) {
+            pt[2] = SELF(Actor)->vars[1];
         }
         Camera_ProjectPoint(pt, &b);
         prim->x2 = a.vx;
@@ -347,12 +347,12 @@ MATCH static void Area_ZubloSceneRun(void) {
 MATCH static void Area_ZubloSceneStart(void) {
     Actor* work = SELF(Actor);
 
-    work->timer               = 0;
-    work->pos.x.fixed         = TO_COORD(87);
-    work->pos.y.fixed         = TO_COORD(20);
-    COORD_INT(work->pos.z)    = -0x100;
-    work->unk_32              = 0;
-    SELF(Actor)->param.unk_0B = 0;
+    work->timer              = 0;
+    work->pos.x.fixed        = TO_COORD(87);
+    work->pos.y.fixed        = TO_COORD(20);
+    COORD_INT(work->pos.z)   = -0x100;
+    work->sort_key           = 0;
+    SELF(Actor)->param.value = 0;
     SELF(Actor)->header.step++;
 }
 
@@ -375,9 +375,9 @@ MATCH static void Area_ZubloSceneWaitCue(void) {
 MATCH static void func_801F3D68(void) {
     s16 timer;
 
-    timer = SELF(Actor)->unk_32;
+    timer = SELF(Actor)->sort_key;
     if (timer < 128) {
-        SELF(Actor)->unk_32 = timer + 1;
+        SELF(Actor)->sort_key = timer + 1;
     } else {
         SELF(Actor)->header.step++;
         *g_ScriptVars = 0xD;
@@ -457,9 +457,9 @@ MATCH static void Area_ZubloSceneSettle(void) {
     if (SELF(Actor)->timer == 15) {
         SELF(Actor)->timer = 0;
     }
-    remaining = SELF(Actor)->unk_32;
+    remaining = SELF(Actor)->sort_key;
     if (remaining > 0) {
-        SELF(Actor)->unk_32 = remaining - 1;
+        SELF(Actor)->sort_key = remaining - 1;
     } else if (!((SELF(Actor)->timer / 5) & BYTE_MASK)) {
         SELF(Actor)->header.step += 1;
     }
@@ -491,9 +491,9 @@ MATCH static void Area_ZubloBeatStart(void) {
     SELF(Actor)->pos.x.fixed      = TO_COORD(67);
     SELF(Actor)->pos.y.fixed      = TO_COORD(26);
     COORD_INT(SELF(Actor)->pos.z) = -0x100;
-    SELF(Actor)->unk_32           = 0x80;
+    SELF(Actor)->sort_key         = 0x80;
     SELF(Actor)->timer            = 0;
-    SELF(Actor)->param.unk_0B     = 1;
+    SELF(Actor)->param.value      = 1;
     Area_CellSetPalette(85, 25);
     SELF(Actor)->header.step += 1;
 }
@@ -554,9 +554,9 @@ MATCH static void Area_ZubloBeatSettle(void) {
     if (SELF(Actor)->timer == 15) {
         SELF(Actor)->timer = 0;
     }
-    count = SELF(Actor)->unk_32;
+    count = SELF(Actor)->sort_key;
     if (count > 0) {
-        SELF(Actor)->unk_32 = count - 1;
+        SELF(Actor)->sort_key = count - 1;
     } else if (!((SELF(Actor)->timer / 5) & BYTE_MASK)) {
         SELF(Actor)->header.step += 1;
     }
@@ -564,7 +564,7 @@ MATCH static void Area_ZubloBeatSettle(void) {
         Area_ZubloSceneCopyFrame(((SELF(Actor)->timer / 5) & BYTE_MASK) + 7);
     }
     SELF(Actor)->timer += 1;
-    Area_CellSetPalette(66, (s16)(((s16)SELF(Actor)->unk_32 / 6) + 0x18));
+    Area_CellSetPalette(66, (s16)(((s16)SELF(Actor)->sort_key / 6) + 0x18));
 }
 
 /* Area_ZubloSceneClose */
@@ -653,7 +653,7 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         g_ScratchPadVectors[0].vx = x;
         g_ScratchPadVectors[0].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
-        g_ScratchPadVectors[0].vz = (-height / 2) - (D_801F5994[i].shade[0] * SELF(Actor)->unk_32) / 128;
+        g_ScratchPadVectors[0].vz = (-height / 2) - (D_801F5994[i].shade[0] * SELF(Actor)->sort_key) / 128;
 
         x                         = D_1F800034_U16[0] + cell_x * 128 + 0x40;
         y                         = D_1F800034_U16[1] + cell_y * 128 - 0x40;
@@ -661,21 +661,21 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         g_ScratchPadVectors[1].vx = x;
         g_ScratchPadVectors[1].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
-        g_ScratchPadVectors[1].vz = (-height / 2) - (D_801F5994[i].shade[1] * SELF(Actor)->unk_32) / 128;
+        g_ScratchPadVectors[1].vz = (-height / 2) - (D_801F5994[i].shade[1] * SELF(Actor)->sort_key) / 128;
 
         x                         = D_1F800034_U16[0] + cell_x * 128 - 0x40;
         y                         = D_1F800034_U16[1] + cell_y * 128 + 0x40;
         g_ScratchPadVectors[2].vx = x;
         g_ScratchPadVectors[2].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
-        g_ScratchPadVectors[2].vz = (-height / 2) - (D_801F5994[i].shade[2] * SELF(Actor)->unk_32) / 128;
+        g_ScratchPadVectors[2].vz = (-height / 2) - (D_801F5994[i].shade[2] * SELF(Actor)->sort_key) / 128;
 
         x                         = D_1F800034_U16[0] + cell_x * 128 + 0x40;
         y                         = D_1F800034_U16[1] + row_step + 0x40;
         g_ScratchPadVectors[3].vx = x;
         g_ScratchPadVectors[3].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
-        g_ScratchPadVectors[3].vz = (-height / 2) - (D_801F5994[i].shade[3] * SELF(Actor)->unk_32) / 128;
+        g_ScratchPadVectors[3].vz = (-height / 2) - (D_801F5994[i].shade[3] * SELF(Actor)->sort_key) / 128;
 
         if (D_801F5994[i].page != 0) {
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x1, (long*)&prim->x0, (long*)&prim->x3, (long*)&prim->x2,
@@ -701,7 +701,7 @@ MATCH void Area_ZubloSceneCopyFrame(s32 frame) {
 
     index = frame * 2;
     setRECT(&rect, D_801F5A14[index] + 576, D_801F5A15[index] + 256, 32, 64);
-    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, SELF(Actor)->param.unk_0B * 48 + 576, 256);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, SELF(Actor)->param.value * 48 + 576, 256);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, 24);
 }
 
@@ -726,12 +726,12 @@ MATCH static void Area_ColumnGrow(void) {
 /* Area_ColumnHold */
 /* func_801F4FD4 */
 MATCH static void Area_ColumnHold(void) {
-    u8 value;
+    u8 frame;
 
     Area_ColumnDraw(7, 0x80);
-    value = SELF(Actor)->timer;
-    if (value < 0x10U) {
-        Area_ColumnDrawRing(value);
+    frame = SELF(Actor)->timer;
+    if (frame < 0x10U) {
+        Area_ColumnDrawRing(frame);
     }
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 32U) {
@@ -927,9 +927,9 @@ MATCH static void Area_ZubloShakeCameraHeight(void) {
 
 /* func_801F57FC */
 MATCH static void Actor_SetGroundHeight(void) {
-    s32 value = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    s32 ground_z = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
 
-    COORD_INT(SELF(Actor)->pos.z) = value;
+    COORD_INT(SELF(Actor)->pos.z) = ground_z;
 }
 
 /* Area_SpawnType4DAtActor */

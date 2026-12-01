@@ -276,7 +276,8 @@ MATCH static void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_off
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-MATCH static void func_801DA328(s16 x, s16 y, u8 u, u8 v, u8 clut_x) {
+/* func_801DA328 */
+MATCH static void Battle_DrawGlyph(s16 x, s16 y, u8 u, u8 v, u8 clut_x) {
     SPRT* sprite;
     u16   clut;
 

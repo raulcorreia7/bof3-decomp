@@ -2,6 +2,9 @@
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_AnswerPickMessage = { addr = 0x801F2C04, type = "func", source = "Sets the message request from a table indexed by the chosen answer; the port's area 94 chooses the message." }
 Area_AnswerRhapalaPickMessage = { addr = 0x801F2C30, type = "func", source = "area094 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_AnswerSetFlag15 = { addr = 0x801F2C5C, type = "func", source = "answer handler that sets flag 15 by the choice" }
+Area_AnswerRunByFlags16 = { addr = 0x801F2CB4, type = "func", source = "answer handler 16 that branches on story flags" }
+Area_AnswerRunByFlag20 = { addr = 0x801F2DC4, type = "func", source = "answer handler 17 that branches on one story flag" }
 Area_ProbePartySlot0Type2 = { addr = 0x801F2ED0, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_ProbePartySlot1Type3 = { addr = 0x801F2F50, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_ProbePartySlot2Type3 = { addr = 0x801F2FD0, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
@@ -14,4 +17,5 @@ Area_ClaimSlotType4AtMember1 = { addr = 0x801F32B0, type = "func", source = "cla
 Area_ClaimSlotType4AtMember2 = { addr = 0x801F3330, type = "func", source = "claims actor type 4 at party member 2" }
 Area_RhapalaGiveGuildBadge = { addr = 0x801F33B0, type = "func", source = "area094 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ProbePartySlot0Type4 = { addr = 0x801F33E0, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+Area_InitFromLastArea = { addr = 0x801F3460, type = "func", source = "entry init that patches the map when coming from area 0x79" }
 g_AreaAnswerMessages = { addr = 0x801F533C, source = "message id chosen by the answer in Area_AnswerPickMessage" }

@@ -1,7 +1,7 @@
 /* area096: one source file; the bytes show no boundary inside this image. */
 #include "area096_13.h"
 
-static void func_801F2ECC(s32 depth, s32 height);
+static void Area_FloorTilesDraw(s32 depth, s32 height);
 
 /* area096's code in link order: one translation unit for the whole .text run. */
 
@@ -10,7 +10,8 @@ MATCH static s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_FloorTilesStart(void) {
     u8* width;
 
     if (SYS_TestFlag(g_SceneEventFlags, 32) != 0) {
@@ -20,34 +21,24 @@ MATCH void func_801F2C48(void) {
         width                               = &AREA_MAP_BUNDLE->width;
         g_AreaCellCodes[*width * 60 + 0x45] = 0x10;
         g_AreaCellCodes[*width * 60 + 0x46] = 0x10;
-        func_801F2ECC(-0x100, 0x80);
+        Area_FloorTilesDraw(-0x100, 0x80);
         SELF(Actor)->header.step += 1;
     }
 }
 
-MATCH static void func_801F2D04(void) {
+/* func_801F2D04 */
+MATCH static void Area_FloorTilesWait(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 32) != 0) {
-        g_AreaSceneMode           = 1;
-        SELF(Actor)->pos.z.fixed  = -0x100;
-        SELF(Actor)->param.unk_0B = 0x80;
-        SELF(Actor)->timer        = 10;
+        g_AreaSceneMode          = 1;
+        SELF(Actor)->pos.z.fixed = -0x100;
+        SELF(Actor)->param.value = 0x80;
+        SELF(Actor)->timer       = 10;
         SELF(Actor)->header.step++;
-        func_801F2ECC(-0x100, 0x80);
+        Area_FloorTilesDraw(-0x100, 0x80);
     }
 }
 
-MATCH static void func_801F2D84(void) {
-    u8* width;
-
-    func_801F2ECC(SELF(Actor)->pos.z.fixed, 0x80);
-    SELF(Actor)->timer -= 1;
-    if (SELF(Actor)->timer == 0) {
-        width                               = &AREA_MAP_BUNDLE->width;
-        g_AreaCellCodes[*width * 60 + 0x45] = 0;
-        g_AreaCellCodes[*width * 60 + 0x46] = 0;
-        SELF(Actor)->header.step += 1;
-    }
-}
+#include "overlays/area/shared/Area_FloorTilesCountdown.h"
 
 #include "overlays/area/shared/Area_DepthSweepStep.h"
 
@@ -55,35 +46,10 @@ MATCH static void func_801F2D84(void) {
 /* Area_SweepDepthStep */
 /* func_801F2E50 */
 MATCH static void Area_SweepDepthStep(void) {
-    AREA_DEPTH_SWEEP_STEP(func_801F2ECC);
+    AREA_DEPTH_SWEEP_STEP(Area_FloorTilesDraw);
 }
 
-MATCH static void func_801F2ECC(s32 depth, s32 height) {
-    SVECTOR* vectors;
-    u8*      prim;
-    long     p;
-    long     flag;
-    s32      i;
-
-    i       = 0;
-    vectors = g_ScratchPadVectors;
-    do {
-        prim = g_GfxPrimCursor;
-        SetPolyFT4(prim);
-        SetShadeTex(prim, 0);
-        /* Cell coordinates into area view space, 128 units per cell: 0x80 cells is the grid
-         * origin, so a corner sits half a cell out from the cell's centre. */
-        vectors[0].vx = vectors[2].vx = (D_801F3624[i].x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
-        vectors[0].vy = vectors[1].vy = ((D_801F3624[i].y - 0x80) << 7) - (s16)(height + AREA_CELL_HALF);
-        vectors[1].vx = vectors[3].vx = ((D_801F3624[i].x - 0x80) << 7) | AREA_CELL_HALF;
-        vectors[2].vy = vectors[3].vy = ((D_801F3624[i].y - 0x80) << 7) + (s16)(height - AREA_CELL_HALF);
-        vectors[0].vz = vectors[1].vz = vectors[2].vz = vectors[3].vz = depth;
-        RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (long*)(prim + 8), (long*)(prim + 0x10), (long*)(prim + 0x18), (long*)(prim + 0x20), &p, &flag);
-        Area_ApplyTileToQuad(AREA_QUAD_PART_WORD | (height << 16), prim, 1);
-        Area_CellAddPrim(TO_COORD(D_801F3624[i].x), TO_COORD(D_801F3624[i].y), D_801F3624[i].z, sizeof(POLY_FT4));
-        i++;
-    } while (i < AREA_PAYLOAD_QUAD_COUNT);
-}
+#include "overlays/area/shared/Area_FloorTilesDraw.h"
 
 #include "overlays/area/shared/Area_RewindCursorForSpawnedActorBody.h"
 
@@ -136,32 +102,9 @@ MATCH static void func_801F32FC(void) {
 
 #include "overlays/area/shared/Area_StartDirectionalScript.h"
 
-MATCH static void func_801F34AC(void) {
-    Actor* actor = SELF(Actor);
+#include "overlays/area/shared/Area_TurnAtCell.h"
 
-    if (COORD_INT(actor->pos.y) == 58) {
-        switch ((u16)(COORD_INT(actor->pos.x) - 0x40)) {
-            case 0:
-                actor->direction = FACING_RIGHT;
-                Area_StartDirectionalScript(actor);
-                return;
-            case 2:
-                actor->direction = FACING_LEFT;
-                Area_StartDirectionalScript(actor);
-                return;
-        }
-    }
-    g_ScriptState->cursor += 2;
-}
-
-/* func_801F3534 */
-MATCH static void Area_ToggleCellCode_801F3534(void) {
-    if ((Area_CellGetCode(65, 57) & BYTE_MASK) == 0) {
-        Area_CellSetCode(65, 57, 0x10);
-    } else {
-        Area_CellSetCode(65, 57, 0);
-    }
-}
+#include "overlays/area/shared/Area_ToggleCellCode.h"
 
 #include "overlays/area/shared/Area_FlipStoredActorFacingX.h"
 

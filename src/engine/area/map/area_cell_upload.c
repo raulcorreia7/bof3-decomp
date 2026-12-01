@@ -7,7 +7,7 @@ MATCH void Area_CellGet(s32 px, s32 py, AreaCell* out) {
     s32            width;
     s32            x;
     s32            y;
-    u16            value;
+    u16            tile;
 
     x = g_AreaMap.tile_origin_x + (px + 1) / 2 + py;
     y = g_AreaMap.tile_origin_y + px / 2 - py;
@@ -18,8 +18,8 @@ MATCH void Area_CellGet(s32 px, s32 py, AreaCell* out) {
         if (x < width - 1) {
             if (y > 0) {
                 if (y < g_AreaMapBundle.height - 1) {
-                    value = *(AREA_MAP_GRID + x + y * width);
-                    if (value != 0) {
+                    tile = *(AREA_MAP_GRID + x + y * width);
+                    if (tile != 0) {
                         out->tile_x = x;
                         out->tile_y = y;
                         return;
@@ -35,8 +35,8 @@ MATCH void Area_CellGet(s32 px, s32 py, AreaCell* out) {
 /* Resolves the bundle cell at (column, row) and uploads its word list plus the pad2 and pad1 linked rows to the g_AreaCellPrims row context for display buffer slot. */
 MATCH s32 Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot) {
     u8* entry;
-    s32 value;
-    s32 result;
+    s32 tile_word;
+    s32 flags;
     s32 cell;
     s32 size;
     u16 id;
@@ -45,30 +45,30 @@ MATCH s32 Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot) {
     if (cell == 0) {
         return 0;
     }
-    entry  = (u8*)&AREA_MAP_TILES[cell];
-    value  = *(u32*)entry;
-    result = ((value & 0x40000000) >> 15) | (value & 0x4000);
-    Area_ApplyTileToQuad(value, &context[slot], 1);
+    entry     = (u8*)&AREA_MAP_TILES[cell];
+    tile_word = *(u32*)entry;
+    flags     = ((tile_word & 0x40000000) >> 15) | (tile_word & 0x4000);
+    Area_ApplyTileToQuad(tile_word, &context[slot], 1);
     entry += 4;
     id = context[1].pad2;
     if (id != 0) {
-        value = *(u32*)entry;
-        Area_ApplyTileToQuad(value, &g_AreaCellPrims[id][slot], 1);
-        result |= (*(s32*)entry & 0x40000000) >> 18;
+        tile_word = *(u32*)entry;
+        Area_ApplyTileToQuad(tile_word, &g_AreaCellPrims[id][slot], 1);
+        flags |= (*(s32*)entry & 0x40000000) >> 18;
         entry += 4;
     }
     size = context[1].pad1;
     if (size != 0) {
-        value = *(u32*)entry;
-        if (value != 0) {
-            Area_ApplyTileToQuad(value, &g_AreaCellPrims[size][slot], 1);
-            result |= (*(s32*)entry & 0x40000000) >> 17;
+        tile_word = *(u32*)entry;
+        if (tile_word != 0) {
+            Area_ApplyTileToQuad(tile_word, &g_AreaCellPrims[size][slot], 1);
+            flags |= (*(s32*)entry & 0x40000000) >> 17;
         } else {
             Area_CellFreePrimSlot(size);
             context[1].pad1 = 0;
         }
     }
-    return result;
+    return flags;
 }
 
 /* Walks the bundle record list g_AreaMapBundle.object_list_28: a header of 0x8001 marks a palette entry whose low flag bit is cleared, and its twelve-byte entries each write their payload word into the map row that the halfword table and the entry's row and bits 14-19 select. */
@@ -164,20 +164,20 @@ MATCH u16 Area_CellAllocPrimSlot(void) {
 /* Releases the cell's low-12-bit prim_slot, then the nonzero pad1 and pad2 link slots of its g_AreaCellPrims slot. */
 MATCH void Area_CellReleasePrims(AreaCell* entry) {
     u16 id;
-    u16 value;
+    u16 linked_id;
 
     id = entry->prim_slot & AREA_CELL_PRIM_MASK;
     if (id != 0) {
         Area_CellFreePrimSlot(id);
         entry->prim_slot = 0;
-        value            = g_AreaCellPrims[id][1].pad1;
-        if (value != 0) {
-            Area_CellFreePrimSlot(value);
+        linked_id        = g_AreaCellPrims[id][1].pad1;
+        if (linked_id != 0) {
+            Area_CellFreePrimSlot(linked_id);
             g_AreaCellPrims[id][1].pad1 = 0;
         }
-        value = g_AreaCellPrims[id][1].pad2;
-        if (value != 0) {
-            Area_CellFreePrimSlot(value);
+        linked_id = g_AreaCellPrims[id][1].pad2;
+        if (linked_id != 0) {
+            Area_CellFreePrimSlot(linked_id);
             g_AreaCellPrims[id][1].pad2 = 0;
         }
     }

@@ -8,8 +8,8 @@
         s32 cell_y;                                                                                 \
         s32 y_ahead;                                                                                \
                                                                                                     \
-        SELF(Actor)->unk_0A--;                                                                      \
-        if (SELF(Actor)->unk_0A == 0) {                                                             \
+        SELF(Actor)->counter--;                                                                     \
+        if (SELF(Actor)->counter == 0) {                                                            \
             x       = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[SELF(Actor)->direction].x * 2; \
             /* FAKE: retail keeps a second copy of the row for the edge test. */                    \
             y_ahead = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[SELF(Actor)->direction].y * 2; \

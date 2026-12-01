@@ -3,10 +3,10 @@
 
 /* func_801A20F8 */
 MATCH s32 Area_CellIsBlocked(s16 cell_x, s16 cell_y) {
-    s32 value;
+    s32 code_type;
 
-    value = Area_CellGetCode(cell_x, cell_y) & 0xF0;
-    switch (value) {
+    code_type = Area_CellGetCode(cell_x, cell_y) & 0xF0;
+    switch (code_type) {
         case 0x10:
         case 0x20:
         case 0x30:
@@ -29,10 +29,10 @@ MATCH s32 Area_CellIsBlocked(s16 cell_x, s16 cell_y) {
 
 /* func_801A21EC */
 MATCH s32 Area_IsStepTooHighAt(s32 x, s32 y) {
-    s32 value;
+    s32 step_height;
 
-    value = Area_HeightGet(x, y, SELF(Actor)->direction & 0x7);
-    if (SP_REF(u8, 0x0u) != 0 && (value << 16) > 0x400000) {
+    step_height = Area_HeightGet(x, y, SELF(Actor)->direction & 0x7);
+    if (SP_REF(u8, 0x0u) != 0 && (step_height << 16) > 0x400000) {
         return 1;
     }
     return 0;

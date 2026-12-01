@@ -365,7 +365,7 @@ MATCH void Area_PaletteUpdateTint(s32 delta) {
     }
 }
 
-/* Rotates the row/column cursors, walks a segment of the g_AreaCellGrid cell table and dispatches every populated cell's record list through the D_8017F668 callbacks. */
+/* Rotates the row/column cursors, walks a segment of the g_AreaCellGrid cell table and dispatches every populated cell's record list through the g_AreaCellDrawHandlers callbacks. */
 MATCH void Area_CellDrawLayer(s32 layer) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
@@ -423,7 +423,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
                 cell_x = (header >> 8) & BYTE_MASK;
                 cell_y = header & BYTE_MASK;
                 while (record != end) {
-                    D_8017F668[record[3]](record, cell_x, cell_y);
+                    g_AreaCellDrawHandlers[record[3]](record, cell_x, cell_y);
                     record += record[2] * 4;
                 }
             }

@@ -54,12 +54,12 @@ MATCH static void BMagic_MolassesStart(void) {
 /* func_801EEEF4 */
 MATCH static void BMagic_MolassesTintOn(void) {
     PartyMember* battler;
-    u8           value;
+    u8           frames_left;
 
     battler                      = g_Battle.selected_actor;
-    value                        = SELF(PartyMember)->arg.count - 1;
-    SELF(PartyMember)->arg.count = value;
-    if (!(value & BYTE_MASK)) {
+    frames_left                  = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = frames_left;
+    if (!(frames_left & BYTE_MASK)) {
         battler->unk_5C = 1;
         GFX_PaletteFreeFadeTarget(battler);
         SELF(PartyMember)->timer     = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
@@ -279,9 +279,9 @@ MATCH static void BMagic_MolassesDrawWave(void) {
     for (band = 0; band < 6; band++) {
         g_ScratchPad.cells.halves[0] = band << 5;
         g_ScratchPad.cells.halves[1] = (band + 1) << 5;
-        g_ScratchPad.cells.halves[5] = D_801EFFE0[SELF(PartyMember)->pick.variant][band][0] * (SELF(PartyMember)->arg.count >> 1);
-        g_ScratchPad.cells.halves[6] = D_801EFFE0[SELF(PartyMember)->pick.variant][band][1] * (SELF(PartyMember)->arg.count >> 1);
-        g_ScratchPad.cells.halves[7] = D_801EFFE0[SELF(PartyMember)->pick.variant][band][2] * (SELF(PartyMember)->arg.count >> 1);
+        g_ScratchPad.cells.halves[5] = g_BMagicMolassesWaveBandColors[SELF(PartyMember)->pick.variant][band][0] * (SELF(PartyMember)->arg.count >> 1);
+        g_ScratchPad.cells.halves[6] = g_BMagicMolassesWaveBandColors[SELF(PartyMember)->pick.variant][band][1] * (SELF(PartyMember)->arg.count >> 1);
+        g_ScratchPad.cells.halves[7] = g_BMagicMolassesWaveBandColors[SELF(PartyMember)->pick.variant][band][2] * (SELF(PartyMember)->arg.count >> 1);
         g_ScratchPad.cells.halves[3] = (D_801F003C[band] & 0xF) << 8;
         g_ScratchPadVectors[1].vx    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[1].vy    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);

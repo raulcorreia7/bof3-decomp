@@ -6,7 +6,8 @@ MATCH void Battle_CastBlind(void) {
     BattleApplyHalfDamage(0x8);
 }
 
-MATCH void func_8009EA8C(void) {
+/* func_8009EA8C */
+MATCH void Battle_DealHalfWeaponDamage(void) {
     s16 new_var;
     new_var                           = Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) >> 1;
     g_Battle.target_record->hp_change = new_var;
@@ -193,7 +194,8 @@ MATCH void func_8009EF28(void) {
     Battle_MarkDamageApplied();
 }
 
-MATCH void func_8009EFB8(void) {
+/* func_8009EFB8 */
+MATCH void Battle_DealActionElementDamage(void) {
     u16 index;
     u8  battler_index;
     u16 mask;
@@ -475,7 +477,8 @@ MATCH void Battle_CastBonebreak(void) {
     g_GameBonebreakTimer.hours        = 5;
 }
 
-MATCH void func_8009F758(void) {
+/* func_8009F758 */
+MATCH void Battle_DealQuarterWeaponDamage(void) {
     if (g_Battle.action_type == BATTLE_ACTION_ABILITY && g_Battle.action_id == ABILITY_MIGHTY_CHOP) {
         g_Battle.flags |= BATTLE_STATE_DAMAGE_APPLIED;
     }
@@ -589,13 +592,13 @@ MATCH void Battle_CastInfluence(void) {
     u8            a;
     u8            b;
 
-    flags              = &g_Battle.flags;
-    value              = *flags;
-    a                  = g_Battle.active_battler;
-    b                  = g_Battle.target_selector;
-    *flags             = value | 0x4000;
-    g_Battle.unk_EA[0] = a;
-    g_Battle.unk_EA[1] = b;
+    flags                 = &g_Battle.flags;
+    value                 = *flags;
+    a                     = g_Battle.active_battler;
+    b                     = g_Battle.target_selector;
+    *flags                = value | 0x4000;
+    g_Battle.last_battler = a;
+    g_Battle.last_target  = b;
     Battle_MarkDamageApplied();
 }
 
@@ -688,7 +691,8 @@ MATCH void Battle_Heal5AP(void) {
 }
 
 /* Sets the panel task's unk_08 byte to 2 and its y half to -40. */
-MATCH void func_8009FED0(void) {
+/* func_8009FED0 */
+MATCH void Battle_Heal40AP(void) {
     g_Battle.target_record->target_flags = 2;
     g_Battle.target_record->ap_change    = -0x28;
 }

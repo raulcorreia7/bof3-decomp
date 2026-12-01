@@ -2,8 +2,8 @@
 #include "area047_13.h"
 
 static void Area_ClearEffectRows(void);
-static void func_801F31F4(s16 scale);
-static u8   func_801F330C(void);
+static void Area_RingEffectDrawGlow(s16 scale);
+static u8   Area_RingEffectStep(void);
 static void Area_AllocRing(void);
 
 /* func_801F2C04 */
@@ -11,7 +11,8 @@ MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_RingEffectStart(void) {
     Actor* actor;
 
     actor              = SELF(Actor);
@@ -19,7 +20,8 @@ MATCH void func_801F2C48(void) {
     actor->header.mode = actor->header.mode + 1;
 }
 
-MATCH void func_801F2C6C(void) {
+/* func_801F2C6C */
+MATCH void Area_RingEffectWait(void) {
     s32 remaining;
 
     remaining          = SELF(Actor)->vel.x - 1;
@@ -31,11 +33,12 @@ MATCH void func_801F2C6C(void) {
     }
 }
 
-MATCH static void func_801F2CC8(void) {
+/* func_801F2CC8 */
+MATCH static void Area_RingEffectGlow(void) {
     Actor* work;
 
-    func_801F31F4(0x80);
-    func_801F330C();
+    Area_RingEffectDrawGlow(0x80);
+    Area_RingEffectStep();
     if ((g_FrameCount & 0x7) == 0) {
         Area_AllocRing();
     }
@@ -46,20 +49,22 @@ MATCH static void func_801F2CC8(void) {
     }
 }
 
-MATCH static void func_801F2D44(void) {
+/* func_801F2D44 */
+MATCH static void Area_RingEffectFade(void) {
     s32 val;
 
     val = SELF(Actor)->vel.x;
     if (val > 0) {
         SELF(Actor)->vel.x = val - 1;
     }
-    func_801F31F4((SELF(Actor)->vel.x << 19) >> 16);
-    if ((u8)func_801F330C() == 0) {
+    Area_RingEffectDrawGlow((SELF(Actor)->vel.x << 19) >> 16);
+    if ((u8)Area_RingEffectStep() == 0) {
         Actor_Clear();
     }
 }
 
-MATCH void func_801F2DB4(s32* pos, s16 radius, u8 center_shade, u8 rim_shade) {
+/* func_801F2DB4 */
+MATCH void Area_RingEffectDrawFan(s32* pos, s16 radius, u8 center_shade, u8 rim_shade) {
     DVECTOR  screen;
     Pos2     size;
     Vec2U16  projected;
@@ -140,12 +145,13 @@ MATCH static void Area_DrawRingQuads(AreaRingEffect* ring) {
     } while (pass < 2);
 }
 
-MATCH static void func_801F31F4(s16 scale) {
+/* func_801F31F4 */
+MATCH static void Area_RingEffectDrawGlow(s16 scale) {
     VECTOR pos;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100) & HALF_MASK);
     setVector(&pos, g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, g_Game.members[0].pos.z.fixed + 0x800000);
-    func_801F2DB4(&pos, scale, 0x60, 0);
+    Area_RingEffectDrawFan(&pos, scale, 0x60, 0);
 }
 
 /* func_801F3298 */
@@ -178,7 +184,8 @@ MATCH static void Area_AllocRing(void) {
     }
 }
 
-MATCH static u8 func_801F330C(void) {
+/* func_801F330C */
+MATCH static u8 Area_RingEffectStep(void) {
     AreaRingEffect* ring;
     s32*            pos;
     u8              alive;
@@ -305,7 +312,8 @@ MATCH void func_801F34A0(void) {
     PopMatrix();
 }
 
-MATCH static void func_801F38F4(void) {
+/* func_801F38F4 */
+MATCH static void Area_PlaceAtStart(void) {
     SELF(Actor)->pos.x.fixed    = TO_COORD(18);
     g_AreaCamera.scroll_x.fixed = TO_COORD(18);
     SELF(Actor)->pos.y.fixed    = TO_COORD(36);
@@ -331,8 +339,8 @@ MATCH static void func_801F396C(void) {
 }
 
 Callback g_AreaModeHandlers[] = {
-    func_801F2C48,
-    func_801F2C6C,
-    func_801F2CC8,
-    func_801F2D44,
+    Area_RingEffectStart,
+    Area_RingEffectWait,
+    Area_RingEffectGlow,
+    Area_RingEffectFade,
 };

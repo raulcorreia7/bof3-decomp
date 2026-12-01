@@ -37,12 +37,12 @@ MATCH static void Area_HugeSlugShakeNudgeY(void) {
 /* func_801F2CE0 */
 MATCH static void Area_HugeSlugShakeHoldY(void) {
     Actor* work;
-    u8     value;
+    u8     timer;
 
     work        = SELF(Actor);
-    value       = work->timer;
-    work->timer = value + 0xFF;
-    if (value == 0) {
+    timer       = work->timer;
+    work->timer = timer + 0xFF;
+    if (timer == 0) {
         SELF(Actor)->header.mode = 3;
     }
 }
@@ -88,12 +88,12 @@ MATCH static void Area_HugeSlugShakeNudgeX(void) {
 /* func_801F2DC4 */
 MATCH static void Area_HugeSlugShakeHoldX(void) {
     Actor* work;
-    u8     value;
+    u8     timer;
 
     work        = SELF(Actor);
-    value       = work->timer;
-    work->timer = value + 0xFF;
-    if (value == 0) {
+    timer       = work->timer;
+    work->timer = timer + 0xFF;
+    if (timer == 0) {
         SELF(Actor)->header.mode = 6;
     }
 }
@@ -382,8 +382,8 @@ MATCH static void Area_HugeSlugSpawnRun(void) {
 /* func_801F3B40 */
 MATCH static void Area_HugeSlugSpawnStart(void) {
     if (g_AreaSceneMode != 0) {
-        SELF(Actor)->timer        = 1;
-        SELF(Actor)->param.unk_0B = 0;
+        SELF(Actor)->timer       = 1;
+        SELF(Actor)->param.value = 0;
         SELF(Actor)->header.step++;
     }
 }
@@ -406,10 +406,10 @@ MATCH static void Area_HugeSlugSpawnStep(void) {
         g_SpawnedActors[index].type         = 0x18;
         g_SpawnedActors[index].header.mode  = 0x58;
         g_SpawnedActors[index].header.step  = 0;
-        g_SpawnedActors[index].pos.x.fixed  = D_801F4614[SELF(Actor)->param.unk_0B].x << 12;
-        g_SpawnedActors[index].pos.y.fixed  = D_801F4614[SELF(Actor)->param.unk_0B].y << 12;
+        g_SpawnedActors[index].pos.x.fixed  = D_801F4614[SELF(Actor)->param.value].x << 12;
+        g_SpawnedActors[index].pos.y.fixed  = D_801F4614[SELF(Actor)->param.value].y << 12;
         SELF(Actor)->timer                  = RANDOM_MASK(15) + 20;
-        SELF(Actor)->param.unk_0B           = (SELF(Actor)->param.unk_0B + 1) & 0x7;
+        SELF(Actor)->param.value            = (SELF(Actor)->param.value + 1) & 0x7;
     }
 }
 

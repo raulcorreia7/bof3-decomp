@@ -41,7 +41,7 @@ MATCH void Area_SetXFixed(Actor* entity) {
     }
     Actor_TurnRampStep(&entity->interaction_flags);
     if (g_SysThreads[0].tail.game_entry.request != GAME_REQUEST_MESSAGE) {
-        if (SELF(Actor)->timer <= SELF(Actor)->unk_0A) {
+        if (SELF(Actor)->timer <= SELF(Actor)->counter) {
             flags = entity->interaction_flags | ACTOR_INTERACTION_SCRIPT_REQUEST;
         } else {
             flags = entity->interaction_flags & ~ACTOR_INTERACTION_SCRIPT_REQUEST;

@@ -13,7 +13,8 @@ MATCH static void Area_AnswerRhapalaPickMessage(void) {
     g_UIMessageRequest = D_801F5348[g_UIMessageChoice];
 }
 
-MATCH void func_801F2C5C(void) {
+/* func_801F2C5C */
+MATCH void Area_AnswerSetFlag15(void) {
     g_UIMessageRequest = D_801F5354[g_UIMessageChoice];
     if (g_UIMessageChoice != 0) {
         if (g_UIMessageChoice == 1) {
@@ -22,7 +23,8 @@ MATCH void func_801F2C5C(void) {
     }
 }
 
-MATCH static void func_801F2CB4(void) {
+/* func_801F2CB4 */
+MATCH static void Area_AnswerRunByFlags16(void) {
     u8 value;
 
     g_UIMessageRequest = D_801F5358[g_UIMessageChoice];
@@ -55,7 +57,8 @@ MATCH static void func_801F2CB4(void) {
     }
 }
 
-MATCH static void func_801F2DC4(void) {
+/* func_801F2DC4 */
+MATCH static void Area_AnswerRunByFlag20(void) {
     u8 state;
 
     g_UIMessageRequest = D_801F535C[g_UIMessageChoice];
@@ -245,7 +248,8 @@ MATCH static void Area_ProbePartySlot0Type4(void) {
     Area_ProbeParty(0, D_801F536C, 4);
 }
 
-MATCH void func_801F3460(void) {
+/* func_801F3460 */
+MATCH void Area_InitFromLastArea(void) {
     if (g_GameLastAreaId == 0x79) {
         SYS_SetFlag(g_SceneEventFlags, 66);
         SYS_ClearFlag(g_SceneEventFlags, 67);

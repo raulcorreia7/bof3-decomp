@@ -123,9 +123,6 @@ ASSERT_OFFSET(SceneSphereWork, normal, 0x39D8);
 
 #define SCENE_SPHERE_WORK MEM_PTR(SceneSphereWork, AREA_WORK)
 
-extern s16                 D_800E595C;
-extern s16                 D_800E595E;
-extern s16                 D_800E5960;
 extern s32                 D_800E81D8;
 extern s32                 D_800E81DC;
 extern s32                 D_800E81E0;
@@ -133,7 +130,7 @@ extern Scena07BurstBuffer* D_801FDFC0;
 /* func_801F9330 */
 void                       Scene_DrawBurstRings(Scena07BurstBuffer* buffer);
 
-/* The burst rotation step func_801F7960 and func_801F7C9C share. Every change must keep both members matching. */
+/* The burst rotation step Scene_TurnBurstRight and Scene_TurnBurstLeft share. Every change must keep both members matching. */
 static inline void Scene_TurnBurst(s32 step) {
     Scene_DrawBurstRings(D_801FDFC0);
     if (SELF(Actor)->vel.x >= 9) {
@@ -168,7 +165,7 @@ extern u8 D_801FDFC8;
 /* The panel's trail in the work memory: 32 points of 0x18 bytes. kept: a folded constant, so a symbol cannot replace it without growing every panel step. */
 #define SCENA07_TRAIL (&SCENE_SPHERE_WORK->panel_trail)
 
-/* The panel fade step func_801F72E0 and func_801F80F0 share. Every change must keep both members matching. */
+/* The panel fade step Scene_PanelFadeStep and func_801F80F0 share. Every change must keep both members matching. */
 #define SCENA07_PANEL_FADE_STEP()    \
     Trail_Update(SCENA07_TRAIL);     \
     Trail_Draw(SCENA07_TRAIL);       \
@@ -177,7 +174,7 @@ extern u8 D_801FDFC8;
         SELF(Actor)->header.step++;  \
     }
 
-/* The panel brighten step func_801F724C and func_801F805C share. Every change must keep both members matching. */
+/* The panel brighten step Scene_PanelBrightenStep and func_801F805C share. Every change must keep both members matching. */
 #define SCENA07_PANEL_BRIGHTEN_STEP() \
     Trail_Update(SCENA07_TRAIL);      \
     Trail_Draw(SCENA07_TRAIL);        \

@@ -1,9 +1,15 @@
 ["emi/world02/area096/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_FloorTilesStart = { addr = 0x801F2C48, type = "func", source = "starts the floor tiles when flag 32 is set" }
+Area_FloorTilesWait = { addr = 0x801F2D04, type = "func", source = "waits for flag 32, then raises the scene mode" }
+Area_FloorTilesCountdown = { addr = 0x801F2D84, type = "func", source = "draws the tiles and counts the timer down" }
 Area_SweepDepthStep = { addr = 0x801F2E50, type = "func", source = "AREA_DEPTH_SWEEP_STEP macro" }
+Area_FloorTilesDraw = { addr = 0x801F2ECC, type = "func", source = "draws the floor tiles at a depth and height" }
 Area_StartDirectionalScript = { addr = 0x801F33E0, type = "func", source = "Starts the directional script of the actor: selects script direction | 8 from direction & 7, sets ACTOR_OPT_ROUTE_LOCKED, then turns the actor to direction 3 when it faced 7, otherwise to 7." }
-Area_ToggleCellCode_801F3534 = { addr = 0x801F3534, type = "func", source = "flips one cell code between 0 and 0x10" }
+Area_TurnAtCell = { addr = 0x801F34AC, type = "func", source = "turns the actor at the marked cell" }
+Area_ToggleCellCode = { addr = 0x801F3534, type = "func", source = "flips one cell code between 0 and 0x10" }
 Area_FlipStoredActorFacingX = { addr = 0x801F3580, type = "func", source = "Sets direction of the actor stored at scratch cell 0x44 to FACING_RIGHT when it is FACING_LEFT, otherwise to FACING_LEFT." }
 Area_UpdateCameraHeight = { addr = 0x801F35A8, type = "func", source = "Stores the ground height at the party position D_80145EC4/D_80145EC8 in g_AreaCameraHeight, 0x20 lower when the camera already sits at that height, and advances g_AreaCameraRefreshCount by 2 (func_801F3618 in area095/13, func_801F35A8 in area096/13)." }
 g_AreaStepHandlers = { addr = 0x801F3614, source = "routine table dispatched by Area_RunStep (Step byte)" }
+g_AreaFloorTileCells = { addr = 0x801F3624, source = "the cell each of the fifteen floor tile quads is drawn at" }

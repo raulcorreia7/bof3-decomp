@@ -1,8 +1,10 @@
 ["emi/world04/area198/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_MyriaFightFadeRun = { addr = 0x801F2C04, type = "func", source = "Dispatches the fade effect's steps; port routine at the same address as evidence" }
+Area_MyriaFightFadeStart = { addr = 0x801F2C48, type = "func", source = "builds the first faded palette and advances the step" }
 Area_MyriaFightFadeWait = { addr = 0x801F2C80, type = "func", source = "Waits for the battle byte to reach 0xD, then takes the next step; port routine as evidence" }
 Area_MyriaFightFadeIn = { addr = 0x801F2CB8, type = "func", source = "Fades the palette in each frame, then ends the effect; port routine as evidence" }
+Area_MyriaFightFadePalette = { addr = 0x801F2D28, type = "func", source = "writes the palette scaled by the given fade level" }
 Area_StartPaletteAnimation = { addr = 0x801F2E04, type = "func", source = "frees the palette slot and starts a palette animation" }
 Actor_BeginScriptFromAreaTable = { addr = 0x801F2E5C, type = "func", source = "Starts an actor script from the area table." }
 Actor_BeginScriptFromAreaTableAtStart = { addr = 0x801F2F04, type = "func", source = "Starts the area script step at the cursor once the task script_pc is 2, otherwise moves the cursor back 2 to repeat the command." }

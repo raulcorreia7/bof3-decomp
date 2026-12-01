@@ -87,7 +87,7 @@ MATCH static void func_801F2F98(void) {
     u8* effect;
 
     i = 0;
-    if (SELF(Actor)->param.unk_0B != 0) {
+    if (SELF(Actor)->param.value != 0) {
         Area_ClearEffectRows();
     }
     do {
@@ -130,7 +130,7 @@ MATCH static void Area_ZubloRingStart(void) {
     work->vel.x            = x;
     work->vel.y            = y;
     work->vel.z            = z;
-    work->unk_1C           = z;
+    work->vars[1]          = z;
     work2->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
 }

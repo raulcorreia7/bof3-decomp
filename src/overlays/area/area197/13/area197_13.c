@@ -187,7 +187,7 @@ MATCH static void Area_ChimeraDrawDot(Actor* actor) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
     {
         Coord cell_x = {actor->vel.z};
-        Coord cell_y = {actor->unk_18};
+        Coord cell_y = {actor->vars[0]};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, -2, sizeof(DR_MODE));
     }
@@ -199,7 +199,7 @@ MATCH static void Area_ChimeraDrawDot(Actor* actor) {
     setRGB0(tile, 0, actor->work[0], actor->work[0]);
     {
         Coord cell_x = {actor->vel.z};
-        Coord cell_y = {actor->unk_18};
+        Coord cell_y = {actor->vars[0]};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, -2, sizeof(TILE_1));
     }
@@ -405,16 +405,16 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH void func_801F3F80(void) {
-    SELF(Actor)->unk_0A  = 4;
+    SELF(Actor)->counter = 4;
     SELF(Actor)->work[1] = 1;
     g_CurrentActor->unk_7E -= 2;
 }
 
 MATCH static void func_801F3FC0(void) {
-    if (SELF(Actor)->unk_0A != 0) {
-        SELF(Actor)->pos.x.fixed += D_801F4A88[SELF(Actor)->unk_0A & 0xF] << 11;
-        SELF(Actor)->pos.y.fixed -= D_801F4A88[SELF(Actor)->unk_0A & 0xF] << 11;
-        SELF(Actor)->unk_0A -= 1;
+    if (SELF(Actor)->counter != 0) {
+        SELF(Actor)->pos.x.fixed += D_801F4A88[SELF(Actor)->counter & 0xF] << 11;
+        SELF(Actor)->pos.y.fixed -= D_801F4A88[SELF(Actor)->counter & 0xF] << 11;
+        SELF(Actor)->counter -= 1;
         g_CurrentActor->unk_7E -= 2;
     } else {
         SELF(Actor)->work[1] = 0;
@@ -437,7 +437,8 @@ MATCH static void func_801F4050(void) {
 
 #include "overlays/area/shared/Area_SkipScriptIfAdultRyu.h"
 
-MATCH void func_801F4164(void) {
+/* func_801F4164 */
+MATCH void Area_ChimeraEvent(void) {
     s8* state;
 
     state = (s8*)&g_SceneEventState.step;
@@ -456,7 +457,8 @@ MATCH void func_801F4164(void) {
     }
 }
 
-MATCH s32 func_801F41F4(s32 entry_x, s32 entry_y) {
+/* func_801F41F4 */
+MATCH s32 Area_MyriaChimeraStepHook(s32 entry_x, s32 entry_y) {
     if (g_GameCellType == 4) {
         if ((((entry_y == TO_COORD(112) + COORD_HALF) || (entry_y == TO_COORD(115) + COORD_HALF)) && (((entry_x >> 0x10) - 3) < 3U)) ||
             ((entry_x == TO_COORD(2) + COORD_HALF) && (((entry_y >> 0x10) - 113) < 3U)) || ((entry_x == TO_COORD(5) + COORD_HALF) && (((entry_y >> 0x10) - 113) < 3U))) {

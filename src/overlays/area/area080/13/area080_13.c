@@ -3,10 +3,10 @@
 
 static void Area_ClearSparks(void);
 static void Area_ProjectRing(AreaRing* ring);
-static void func_801F31A0(AreaRing* ring);
-static void func_801F3870(void);
-static void func_801F395C(void);
-static void func_801F33DC(AreaRing* ring);
+static void Area_ContestRingDraw(AreaRing* ring);
+static void Area_ContestSparksStep(void);
+static void Area_ContestSparkEmit(void);
+static void Area_ContestRingDrawCone(AreaRing* ring);
 
 /* area080's code in link order: one translation unit for the whole .text run. */
 
@@ -15,7 +15,8 @@ MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F3DAC, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_ContestRingStart(void) {
     Actor*    work;
     AreaRing* ring;
 
@@ -36,12 +37,13 @@ MATCH void func_801F2C48(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH static void func_801F2D34(void) {
+/* func_801F2D34 */
+MATCH static void Area_ContestRingFadeIn(void) {
     u8 remaining;
 
     D_801F44A0->unk_23 += 3;
     Area_ProjectRing(D_801F44A0);
-    func_801F31A0(D_801F44A0);
+    Area_ContestRingDraw(D_801F44A0);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         Area_ClearSparks();
@@ -50,13 +52,14 @@ MATCH static void func_801F2D34(void) {
     }
 }
 
-MATCH static void func_801F2DE0(void) {
+/* func_801F2DE0 */
+MATCH static void Area_ContestRingSparks(void) {
     u8 remaining;
 
     Area_ProjectRing(D_801F44A0);
-    func_801F31A0(D_801F44A0);
-    func_801F3870();
-    func_801F395C();
+    Area_ContestRingDraw(D_801F44A0);
+    Area_ContestSparksStep();
+    Area_ContestSparkEmit();
     remaining          = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = remaining;
     if (!(remaining & BYTE_MASK)) {
@@ -65,7 +68,8 @@ MATCH static void func_801F2DE0(void) {
     }
 }
 
-MATCH static void func_801F2E7C(void) {
+/* func_801F2E7C */
+MATCH static void Area_ContestRingWiden(void) {
     s16 radius;
     u8  timer;
 
@@ -75,9 +79,9 @@ MATCH static void func_801F2E7C(void) {
         D_801F44A0->radius = 384;
     }
     Area_ProjectRing(D_801F44A0);
-    func_801F31A0((s32)D_801F44A0);
-    func_801F33DC(D_801F44A0);
-    func_801F3870();
+    Area_ContestRingDraw((s32)D_801F44A0);
+    Area_ContestRingDrawCone(D_801F44A0);
+    Area_ContestSparksStep();
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if ((timer & BYTE_MASK) == 0) {
         SELF(Actor)->timer = 120;
@@ -85,14 +89,15 @@ MATCH static void func_801F2E7C(void) {
     }
 }
 
-MATCH static void func_801F2F50(void) {
+/* func_801F2F50 */
+MATCH static void Area_ContestRingFollow(void) {
     u8 remaining;
 
     setVector(&D_801F44A0->center, D_80146954.x.fixed, D_80146954.y.fixed, D_80146954.z.fixed);
     Area_ProjectRing(D_801F44A0);
-    func_801F31A0(D_801F44A0);
-    func_801F33DC(D_801F44A0);
-    func_801F3870();
+    Area_ContestRingDraw(D_801F44A0);
+    Area_ContestRingDrawCone(D_801F44A0);
+    Area_ContestSparksStep();
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         SELF(Actor)->timer = AREA_RING_STEP_FRAMES;
@@ -100,14 +105,15 @@ MATCH static void func_801F2F50(void) {
     }
 }
 
-MATCH static void func_801F3018(void) {
+/* func_801F3018 */
+MATCH static void Area_ContestRingFadeOut(void) {
     u8 remaining;
 
     D_801F44A0->unk_23 -= 3;
     Area_ProjectRing(D_801F44A0);
-    func_801F31A0(D_801F44A0);
-    func_801F33DC(D_801F44A0);
-    func_801F3870();
+    Area_ContestRingDraw(D_801F44A0);
+    Area_ContestRingDrawCone(D_801F44A0);
+    Area_ContestSparksStep();
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         func_80196070();
@@ -118,7 +124,8 @@ MATCH static void func_801F3018(void) {
 
 /* Fill the screen above and below the ring with its band shade and draw the
  * band between each pair of ring points. */
-MATCH static void func_801F31A0(AreaRing* ring) {
+/* func_801F31A0 */
+MATCH static void Area_ContestRingDraw(AreaRing* ring) {
     POLY_F4* poly;
     TILE*    tile;
     u8       shade;
@@ -186,7 +193,8 @@ MATCH static void func_801F31A0(AreaRing* ring) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-MATCH static void func_801F33DC(AreaRing* ring) {
+/* func_801F33DC */
+MATCH static void Area_ContestRingDrawCone(AreaRing* ring) {
     POLY_F3* poly;
     u8       shade;
     u8       i;
@@ -273,7 +281,8 @@ MATCH static void Area_ClearSparks(void) {
     } while ((index & BYTE_MASK) < AREA_SPARK_SLOT_COUNT);
 }
 
-MATCH static void func_801F3870(void) {
+/* func_801F3870 */
+MATCH static void Area_ContestSparksStep(void) {
     u8  index;
     s16 height;
 
@@ -300,7 +309,8 @@ MATCH static void func_801F3870(void) {
     } while ((index & BYTE_MASK) < AREA_SPARK_SLOT_COUNT);
 }
 
-MATCH static void func_801F395C(void) {
+/* func_801F395C */
+MATCH static void Area_ContestSparkEmit(void) {
     u8       scratch[0x30];
     CVECTOR* colors;
     u16      angle;

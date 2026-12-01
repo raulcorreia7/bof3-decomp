@@ -50,6 +50,7 @@ Shop_SellOnlyOpen = { addr = 0x801D334C, type = "func", source = "Step 0 of g_Sh
 Shop_SellOnlySlideIn = { addr = 0x801D349C, type = "func", source = "Step 1 of g_ShopSellOnlyStepHandlers, referenced nowhere else; its role is the index" }
 Shop_RunSellOnlySell = { addr = 0x801D34F0, type = "func", source = "step 2 of g_ShopSellOnlyStepHandlers: runs the g_ShopSellOnlySellStepHandlers step the sub-step byte selects" }
 Shop_SellOnlyClose = { addr = 0x801D352C, type = "func", source = "Step 3 of g_ShopSellOnlyStepHandlers, referenced nowhere else; its role is the index" }
+Shop_PickPricePercent = { addr = 0x801D3560, type = "func", source = "sets g_ShopPricePercent to 100, or 80 (0x50) when a party member wears the Coupons accessory" }
 Shop_ApplyPercent = { addr = 0x801D3654, type = "func", source = "Returns value * percent / 100, at least 1; the item list prices its rows through it." }
 Shop_GetSellPrice = { addr = 0x801D3688, type = "func", source = "Returns half the item price, or 50 times the price for antique shop items from Clay Vase through Dragon Tear." }
 Shop_Equip = { addr = 0x801D3828, type = "func", source = "Swaps one equipment slot of a party member for the chosen item; called by the shop equip step func_801D23E4." }
@@ -125,6 +126,7 @@ Menu_InoculationDrawCursor = { addr = 0x801D81B4, type = "func", source = "draws
 Menu_DrawCharacterWindow = { addr = 0x801D826C, type = "func", source = "Draws the window of one party member of the Bate menu from g_Characters: portrait, name, level, poison and confusion labels, HP and AP values and the experience bar." }
 Menu_DrawStatPanel = { addr = 0x801D86D4, type = "func", source = "Draws the stat panel of party member palette_index at panel_x, panel_y: the power, defense, intelligence and agility labels with their u16 values from the character record, the status text when the status byte is not GAME_NONE, and the panel border sprite runs." }
 Menu_DrawEquipmentPanel = { addr = 0x801D8A0C, type = "func", source = "Draws the equipment panel of character record_index: the filled panel, the EQUIP caption, the emblem and six rows with the weapon, shield, helmet, armor and two accessories, each with its row icon." }
+Menu_DrawExpWindow = { addr = 0x801D8C58, type = "func", source = "draws the EXP and NEXT captions window of one party member (shared body)" }
 Menu_DrawCursorFrame = { addr = 0x801D8E2C, type = "func", source = "Draws the cursor frame of a menu cell at x, y as one LINE_F3 and one LINE_F4. The colour is white, or blinks with g_FrameCount bit 3 when color is nonzero, and each party slot bit set in frame_mode lights one colour channel." }
 Menu_DrawPortrait = { addr = 0x801D8FC0, type = "func", source = "Draws a 40x48 character portrait from g_MenuPortraitAtlas record atlas_index at sprite_x, sprite_y, shaded dark when shade_mode is nonzero." }
 Menu_DrawCharacterPortrait = { addr = 0x801D910C, type = "func", source = "Draws the portrait of a character id with Menu_DrawPortrait; Rei (CHAR_ID_REI) shows portrait 0xB once g_ScenarioState.scenario_id reaches 8." }
@@ -232,10 +234,12 @@ Shop_DrawItems = { addr = 0x801E2F04, type = "func", source = "Draws the shop it
 UI_PanelSlideOutOption_801E31C4 = { addr = 0x801E31C4, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801E3204 = { addr = 0x801E3204, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 UI_PanelSlideLeft_801E3244 = { addr = 0x801E3244, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_DrawBuyCountWindow = { addr = 0x801E3284, type = "func", source = "draws the item name, total price, quantity and held count for the buy count panel (Shop_PanelMode8)" }
 Shop_PanelMode8 = { addr = 0x801E36F8, type = "func", source = "Mode 8 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
 Menu_InventoryPanel = { addr = 0x801E3720, type = "func", source = "panel mode 9 of the shop: the inventory window" }
 UI_PanelSlideOutOption_801E3774 = { addr = 0x801E3774, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801E37B4 = { addr = 0x801E37B4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_DrawSaleWindow = { addr = 0x801E37F4, type = "func", source = "draws the item name, unit price, total and quantity for the sale panel (Shop_PanelMode10)" }
 Shop_PanelMode10 = { addr = 0x801E3B7C, type = "func", source = "Mode 10 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
 Shop_AbilityStockPanel = { addr = 0x801E3BA4, type = "func", source = "Mode 11 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
 UI_PanelSlideOutOption_801E3BF8 = { addr = 0x801E3BF8, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
@@ -251,6 +255,7 @@ Menu_CharacterPanel = { addr = 0x801E3E4C, type = "func", source = "panel mode 1
 Menu_RetreatPanelX_801E3EB4 = { addr = 0x801E3EB4, type = "func", source = "same body as emi/etc/shop/00@0x801E2E30 Menu_RetreatPanelX" }
 UI_PanelSlideRight_801E3EF4 = { addr = 0x801E3EF4, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Shop_PanelMode14 = { addr = 0x801E3F34, type = "func", source = "Mode 14 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
+Shop_DrawSortWindow = { addr = 0x801E3F5C, type = "func", source = "draws the sort window rows with g_MenuSortWindowHeader and g_MenuSortRowFrame (Shop_PanelMode14)" }
 Shop_PanelMode15 = { addr = 0x801E4224, type = "func", source = "Mode 15 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
 Shop_Panel15Step1 = { addr = 0x801E4278, type = "func", source = "Step 1 of g_ShopPanel15StepHandlers, referenced nowhere else; its role is the index" }
 UI_PanelSlideRight_801E42B8 = { addr = 0x801E42B8, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }

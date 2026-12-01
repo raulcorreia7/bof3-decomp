@@ -62,7 +62,8 @@ MATCH static void Area_RunSubStep(void) {
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
-MATCH static void func_801F3684(void) {
+/* func_801F3684 */
+MATCH static void Area_HudBoxSlideIn(void) {
     Actor* actor;
 
     actor = SELF(Actor);
@@ -71,25 +72,26 @@ MATCH static void func_801F3684(void) {
         actor->work[0]++;
     }
 
-    if ((D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) || g_GameStateIndex == GAME_REQUEST_MESSAGE || (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) != 0) {
+    if ((D_801454F2 != 0 && SELF(Actor)->param.value != 0) || g_GameStateIndex == GAME_REQUEST_MESSAGE || (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) != 0) {
         SELF(Actor)->work[0] = 3;
     }
-    func_801F3FF8(0x5C, SELF(Actor)->screen_y);
+    Area_WorldMapDrawHud(0x5C, SELF(Actor)->screen_y);
 }
 
-MATCH static void func_801F375C(void) {
+/* func_801F375C */
+MATCH static void Area_HudBoxHold(void) {
     Actor* work;
 
     work = SELF(Actor);
-    if (work->param.unk_0B == 0) {
+    if (work->param.value == 0) {
         work->timer++;
         work = SELF(Actor);
         if (work->timer >= 0x5A) {
-            work->param.unk_0B++;
+            work->param.value++;
         }
     }
 
-    if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
+    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
         goto bump;
     }
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -101,10 +103,11 @@ MATCH static void func_801F375C(void) {
 bump:
     SELF(Actor)->work[0]++;
 done:
-    func_801F3FF8(0x5C, SELF(Actor)->screen_y);
+    Area_WorldMapDrawHud(0x5C, SELF(Actor)->screen_y);
 }
 
-MATCH void func_801F385C(void) {
+/* func_801F385C */
+MATCH void Area_HudBoxSlideOut(void) {
     Actor* actor;
     s32    armed;
 
@@ -117,7 +120,7 @@ MATCH void func_801F385C(void) {
         armed                = 1;
         SELF(Actor)->work[0] = armed;
     }
-    func_801F3FF8(0x5C, SELF(Actor)->screen_y);
+    Area_WorldMapDrawHud(0x5C, SELF(Actor)->screen_y);
 }
 
 #include "overlays/area/shared/Area_DrawHUDSprite.h"

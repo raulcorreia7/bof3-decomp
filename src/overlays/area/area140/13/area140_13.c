@@ -153,7 +153,7 @@ MATCH static void Area_BlockRoomLiftStart(void) {
     COORD_INT(SELF(Actor)->pos.x) = D_801F47F4[i].x;
     COORD_INT(SELF(Actor)->pos.y) = D_801F47F4[i].y;
     SELF(Actor)->direction        = D_801F47F4[i].facing;
-    SELF(Actor)->param.unk_0B     = D_801F47F4[i].param;
+    SELF(Actor)->param.value      = D_801F47F4[i].param;
     if (SELF(Actor)->direction == FACING_UP_LEFT) {
         COORD_INT(SELF(Actor)->pos.z) = 0;
         SELF(Actor)->header.step++;
@@ -384,7 +384,7 @@ MATCH static void func_801F3E30(void) {
             SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;
             Script_Select(D_801F4A6C[index * 2]);
             SELF(Actor)->mirror = D_801F4A6D[index * 2];
-            func_801F4380(x, y);
+            Area_BlockRoomCellHook(x, y);
         } else {
             g_ScriptState->cursor += 4;
         }
@@ -476,7 +476,8 @@ MATCH void func_801F40C0(void) {
     }
 }
 
-MATCH s32 func_801F42F4(s32 entry_x, s32 entry_y) {
+/* func_801F42F4 */
+MATCH s32 Area_BlockRoomStepHook(s32 entry_x, s32 entry_y) {
     if (g_GameCellType == 0 && SYS_TestFlag(g_SceneEventFlags, 102)) {
         if (entry_x != TO_COORD(85) + COORD_HALF) {
             return 0;
@@ -491,7 +492,8 @@ MATCH s32 func_801F42F4(s32 entry_x, s32 entry_y) {
 
 /* The party at (x, y) facing the leader's way stands on a trigger: sets its flag and recolours the cell, or starts
  * the scene event while a party member stands ahead on the trigger's cell. Returns 1 when the trigger fired. */
-MATCH u8 func_801F4380(s32 x, s32 y) {
+/* func_801F4380 */
+MATCH u8 Area_BlockRoomCellHook(s32 x, s32 y) {
     s32 i;
     s32 j;
     u8  actor_slot;

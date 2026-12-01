@@ -796,7 +796,7 @@ MATCH void func_800A250C(void) {
     do {
         selection_type = g_BattleTarget;
     } while (0);
-    if (func_800A3B6C(battler_index, selection_type, 0x80) == 0) {
+    if (Battle_RollElementHit(battler_index, selection_type, 0x80) == 0) {
         Battle_AddStatus(g_Battle.target, 8);
     }
 }

@@ -15,12 +15,12 @@ MATCH static void Scene_PartsWindowsStart(void) {
 
     Area_SceneSelectRecord(0x1EA);
     work                      = SELF(Actor);
-    work->unk_48              = 0;
+    work->scale_flag          = 0;
     COORD_INT(work->pos.z)    = 0x64;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     SELF(Actor)->timer        = 0;
-    SELF(Actor)->unk_0A       = 0x1E;
+    SELF(Actor)->counter      = 0x1E;
     SELF(Actor)->draw_layer   = 1;
     Script_Select((u8)(SELF(Actor)->work[3] - 0x4E));
     SELF(Actor)->header.mode = 1;
@@ -84,8 +84,8 @@ MATCH static void Scene_PartsWindowsShow(void) {
         UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 0x48), (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 2, g_UITextFormatBuffer);
     }
     Scene_PartsBoardDrawFrame((u16)g_ItemWindowBoxes[2].signed_box.x + 1, (u16)g_ItemWindowBoxes[2].signed_box.y + 1, 0x80, 0x68);
-    if (SELF(Actor)->unk_0A != 0) {
-        SELF(Actor)->unk_0A--;
+    if (SELF(Actor)->counter != 0) {
+        SELF(Actor)->counter--;
     } else if (g_PadStates[0].held != 0) {
         SELF(Actor)->header.mode = 3;
     }
@@ -153,7 +153,7 @@ MATCH static void Scene_PartsBoardSelect(void) {
     }
     if (g_PadStates[0].pressed & PADRleft) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
-        SELF(Actor)->unk_0A      = 20;
+        SELF(Actor)->counter     = 20;
         SELF(Actor)->header.mode = 2;
     } else if (g_PadStates[0].pressed & PADRup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
@@ -177,8 +177,8 @@ MATCH static void Scene_PartsBoardShow(void) {
     rect = &g_ItemWindowBoxes[2];
     UI_WindowDrawPanelBox(rect->signed_box.x, rect->signed_box.y, (u8)rect->signed_box.w, (u8)rect->signed_box.h);
     Scene_PartsBoardDrawFrame((u16)rect->signed_box.x + 1, (u16)rect->signed_box.y + 1, 128, 104);
-    if (SELF(Actor)->unk_0A != 0) {
-        SELF(Actor)->unk_0A--;
+    if (SELF(Actor)->counter != 0) {
+        SELF(Actor)->counter--;
     } else if (g_PadStates[0].pressed != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
         SELF(Actor)->header.mode = 1;
@@ -2293,10 +2293,10 @@ MATCH static void Scene_PickUpItem(Actor* actor) {
     i = 0;
     do {
         if (D_801FE894[i].x == COORD_INT(SELF(Actor)->pos.x) && D_801FE894[i].y == COORD_INT(SELF(Actor)->pos.y)) {
-            SELF(Actor)->param.unk_0B = D_801FE894[i].script + ITEM_PART_A;
-            strncpy(g_TextVariables[0], Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->param.unk_0B), 12);
+            SELF(Actor)->param.value = D_801FE894[i].script + ITEM_PART_A;
+            strncpy(g_TextVariables[0], Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->param.value), 12);
             g_TextVariables[0][12] = 0;
-            if (Item_Add(ITEM_CATEGORY_ITEM, SELF(Actor)->param.unk_0B, 1, 0)) {
+            if (Item_Add(ITEM_CATEGORY_ITEM, SELF(Actor)->param.value, 1, 0)) {
                 /* FAKE: retail passes the bit index unmasked, as s32. */
                 ((void (*)(void*, s32))SYS_SetFlag)(g_SceneFlags, SCENE_TRIGGER_FLAG_BASE + D_801FE894[i].flag);
                 UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM);

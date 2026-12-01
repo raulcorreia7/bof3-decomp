@@ -47,18 +47,18 @@ MATCH static void Menu_DoNothing(void) {
 
 /* func_801D2C50 */
 MATCH static void Shisu_TurnBaseRight(void) {
-    s32* value;
+    s32* angle;
 
-    value = &g_ShisuBaseAngle;
-    *value += 0x20;
+    angle = &g_ShisuBaseAngle;
+    *angle += 0x20;
     Shisu_UpdateBaseScale();
 }
 
 MATCH static void Shisu_TurnBaseStep(void) {
-    s32* value = &g_ShisuBaseAngle;
+    s32* angle = &g_ShisuBaseAngle;
 
-    if ((*value & 0xFFF) != 0) {
-        *value     = (*value + 0x40) & 0xFC0;
+    if ((*angle & 0xFFF) != 0) {
+        *angle     = (*angle + 0x40) & 0xFC0;
         D_801DA04E = 0;
     } else {
         D_801DA04E = 1;
@@ -98,18 +98,18 @@ MATCH static void Menu_DoNothing_801D2DE4(void) {
 
 /* func_801D2DEC */
 MATCH static void Shisu_TurnToppingLeft(void) {
-    s32* value;
+    s32* angle;
 
-    value = &g_ShisuToppingAngle;
-    *value -= 0x20;
+    angle = &g_ShisuToppingAngle;
+    *angle -= 0x20;
     Shisu_UpdateToppingScale();
 }
 
 MATCH static void Shisu_TurnToppingStep(void) {
-    s32* value = &g_ShisuToppingAngle;
+    s32* angle = &g_ShisuToppingAngle;
 
-    if ((*value & 0xFFF) != 0) {
-        *value     = (*value - 0x40) & 0xFC0;
+    if ((*angle & 0xFFF) != 0) {
+        *angle     = (*angle - 0x40) & 0xFC0;
         D_801DA0C6 = 0;
     } else {
         D_801DA0C6 = 1;
@@ -141,10 +141,10 @@ MATCH static void Shisu_ToppingHold(void) {
 
 /* func_801D2F68 */
 MATCH static void Shisu_TurnToppingRight(void) {
-    s32* value;
+    s32* angle;
 
-    value = &g_ShisuToppingAngle;
-    *value += 0x20;
+    angle = &g_ShisuToppingAngle;
+    *angle += 0x20;
     Shisu_UpdateToppingScale();
 }
 
@@ -269,8 +269,8 @@ MATCH static void func_801D3320(MenuPanelTask* task) {
         i++;
     } while (i < 4);
     UI_TextDraw((s16)((u16)task->pos.vx + 0x4E - strlen((char*)D_801D979C) * 4), (s16)(task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, D_801D979C);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801D9780, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801D978C, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShisuLine1Run, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShisuLine2Run, UI_SPRITE_ALT_PAGE);
     i = 0;
     do {
         UI_SpriteDraw((s16)(task->pos.vx + (i + 5) * 8), task->pos.vy, 1, UI_SPRITE_ALT_PAGE);

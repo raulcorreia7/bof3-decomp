@@ -1,7 +1,8 @@
 /* area139: code that recurs in other area overlays. */
 #include "area139_13.h"
 
-MATCH s32 func_801F42F4(void) {
+/* func_801F42F4 */
+MATCH s32 Area_SetFlagForMomoLeader(void) {
     u8* work;
 
     work = g_CurrentActor;
@@ -14,7 +15,8 @@ MATCH s32 func_801F42F4(void) {
 }
 
 /* Sets the flag bit of the trigger record that matches the two cell coordinates and queues its cue. */
-MATCH s32 func_801F4364(s32 x, s32 y) {
+/* func_801F4364 */
+MATCH s32 Area_FactoryOutsideCellHook(s32 x, s32 y) {
     s32 i;
     s32 off;
     u8* mode;

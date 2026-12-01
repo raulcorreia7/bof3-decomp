@@ -315,8 +315,8 @@ MATCH static void Area_RelayPlatformAttachAhead(void) {
     u8  party;
     u16 cursor;
 
-    y      = (COORD_INT(g_PartyActors[LOBU(SELF(Actor)->unk_18)].pos.y) - 177) / 2;
-    x      = (COORD_INT(g_PartyActors[LOBU(SELF(Actor)->unk_18)].pos.x) - 11) / 2;
+    y      = (COORD_INT(g_PartyActors[LOBU(SELF(Actor)->vars[0])].pos.y) - 177) / 2;
+    x      = (COORD_INT(g_PartyActors[LOBU(SELF(Actor)->vars[0])].pos.x) - 11) / 2;
     facing = SELF(Actor)->direction & 7;
     x += D_80181B00[facing][0];
     y += D_80181B00[facing][1];
@@ -397,8 +397,8 @@ MATCH static void func_801F3D3C(void) {
     s32   frames;
     u8    facing;
 
-    target_x.fixed = g_PartyActors[SELF(Actor)->unk_18].pos.x.fixed;
-    target_y.fixed = g_PartyActors[SELF(Actor)->unk_18].pos.y.fixed;
+    target_x.fixed = g_PartyActors[SELF(Actor)->vars[0]].pos.x.fixed;
+    target_y.fixed = g_PartyActors[SELF(Actor)->vars[0]].pos.y.fixed;
     facing         = SELF(Actor)->direction & 7;
     /* The facing step bytes count half cells. */
     COORD_INT(target_x) += D_80181B00[facing][0] << 1;
@@ -488,7 +488,8 @@ MATCH void func_801F3EE8(void) {
 }
 
 /* Tests the area's crossing boundaries and scene trigger. */
-MATCH s32 func_801F4140(s32 x, s32 y) {
+/* func_801F4140 */
+MATCH s32 Area_RelayPlatformArriveHook(s32 x, s32 y) {
     s16 cell_x;
     s16 cell_y;
 
@@ -501,35 +502,35 @@ MATCH s32 func_801F4140(s32 x, s32 y) {
     cell_x = x >> 15;
     cell_y = y >> 15;
     if (cell_x == 22 && (u16)(cell_y - 354) < 27 && cell_x - D_80181B00[SELF(Actor)->direction & 7][0] == 21) {
-        func_801F4510(3);
+        Area_RelayPlatformArmEvent(3);
         return 0;
     }
     if (cell_x == 48 && (u16)(cell_y - 354) < 27 && cell_x - D_80181B00[SELF(Actor)->direction & 7][0] == 49) {
-        func_801F4510(7);
+        Area_RelayPlatformArmEvent(7);
         return 0;
     }
     if (cell_y == 354 && (u16)(cell_x - 22) < 27 && cell_y - D_80181B00[SELF(Actor)->direction & 7][1] == 353) {
-        func_801F4510(5);
+        Area_RelayPlatformArmEvent(5);
         return 0;
     }
     if (cell_y == 380 && (u16)(cell_x - 22) < 27 && cell_y - D_80181B00[SELF(Actor)->direction & 7][1] == 381) {
-        func_801F4510(1);
+        Area_RelayPlatformArmEvent(1);
         return 0;
     }
     if (cell_x == 32 && (u16)(cell_y - 366) < 3 && cell_x - D_80181B00[SELF(Actor)->direction & 7][0] == 33) {
-        func_801F4510(7);
+        Area_RelayPlatformArmEvent(7);
         return 0;
     }
     if (cell_x == 38 && (u16)(cell_y - 366) < 3 && cell_x - D_80181B00[SELF(Actor)->direction & 7][0] == 37) {
-        func_801F4510(3);
+        Area_RelayPlatformArmEvent(3);
         return 0;
     }
     if (cell_y == 364 && (u16)(cell_x - 34) < 3 && cell_y - D_80181B00[SELF(Actor)->direction & 7][1] == 365) {
-        func_801F4510(1);
+        Area_RelayPlatformArmEvent(1);
         return 0;
     }
     if (cell_y == 370 && (u16)(cell_x - 34) < 3 && cell_y - D_80181B00[SELF(Actor)->direction & 7][1] == 369) {
-        func_801F4510(5);
+        Area_RelayPlatformArmEvent(5);
         return 0;
     }
     if ((u32)(FIX_INT(x) - 17) < 2 && (u32)(FIX_INT(y) - 183) < 2 && !SYS_TestFlag(g_SceneEventFlags, 40)) {
@@ -540,7 +541,8 @@ MATCH s32 func_801F4140(s32 x, s32 y) {
     return 0;
 }
 
-MATCH static void func_801F4510(s32 direction) {
+/* func_801F4510 */
+MATCH static void Area_RelayPlatformArmEvent(s32 direction) {
     u8 row;
     u8 column;
     u8 selection;
@@ -584,7 +586,8 @@ MATCH void func_801F4604(s32 cell_x, s32 cell_y, s32 tile_value) {
     func_801A4BC0(x_right, y_bottom, value);
 }
 
-MATCH static void func_801F46A8(void) {
+/* func_801F46A8 */
+MATCH static void Area_RelayPlatformInit(void) {
     s16 i;
     s16 j;
 

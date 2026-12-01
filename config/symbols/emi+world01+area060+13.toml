@@ -1,3 +1,5 @@
 ["emi/world01/area060/13"]
+g_AreaCellPacketTails = { addr = 0x80142F94, source = "tail words of one grid row of the cell ordering lists (g_AreaCellPacketLists row 15, offset 4), indexed by the buffer plus 4" }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_ReservePrimBytes = { addr = 0x801F3288, type = "func", source = "advances the primitive cursor when the arena has room for the size" }

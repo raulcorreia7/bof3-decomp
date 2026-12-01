@@ -67,6 +67,7 @@ UI_PanelSetPosX_801D32E0 = { addr = 0x801D32E0, type = "func", source = "the bod
 Menu_DrawCharacterWindow = { addr = 0x801D376C, type = "func", source = "Draws the window of one party member of the Bate menu from g_Characters: portrait, name, level, poison and confusion labels, HP and AP values and the experience bar." }
 Menu_DrawStatPanel = { addr = 0x801D3BD4, type = "func", source = "Draws the stat panel of party member palette_index at panel_x, panel_y: the power, defense, intelligence and agility labels with their u16 values from the character record, the status text when the status byte is not GAME_NONE, and the panel border sprite runs." }
 Menu_DrawEquipmentPanel = { addr = 0x801D3F0C, type = "func", source = "Draws the equipment panel of character record_index: the filled panel, the EQUIP caption, the emblem and six rows with the weapon, shield, helmet, armor and two accessories, each with its row icon." }
+Menu_DrawExpWindow = { addr = 0x801D4158, type = "func", source = "draws the EXP and NEXT captions window of one party member (shared body)" }
 Menu_DrawCursorFrame = { addr = 0x801D432C, type = "func", source = "Draws the cursor frame of a menu cell at x, y as one LINE_F3 and one LINE_F4. The colour is white, or blinks with g_FrameCount bit 3 when color is nonzero, and each party slot bit set in frame_mode lights one colour channel." }
 Menu_DrawPortrait = { addr = 0x801D44C0, type = "func", source = "Draws a 40x48 character portrait from g_MenuPortraitAtlas record atlas_index at sprite_x, sprite_y, shaded dark when shade_mode is nonzero." }
 Menu_DrawCharacterPortrait = { addr = 0x801D460C, type = "func", source = "Draws the portrait of a character id with Menu_DrawPortrait; Rei (CHAR_ID_REI) shows portrait 0xB once g_ScenarioState.scenario_id reaches 8." }
@@ -108,7 +109,9 @@ g_ShisuTaskStepHandlers = { addr = 0x801D974C, source = "Task state handlers of 
 g_ShisuTask1StepHandlers = { addr = 0x801D975C, source = "the state handlers of panel task mode 1, indexed by the panel task state" }
 g_ShisuTask2StepHandlers = { addr = 0x801D9768, source = "the state handlers of panel task mode 2, indexed by the panel task state" }
 g_ShisuTask3StepHandlers = { addr = 0x801D9774, source = "the state handlers of panel task mode 3, indexed by the panel task state" }
-D_801D97A4 = { addr = 0x801D97A4, source = "Sprite run drawn by Menu_DrawCharacterWindow: it follows D_801D979C, the play time caption, by 8 bytes." }
+g_ShisuLine1Run = { addr = 0x801D9780, source = "Sprite run of the first line of the topping list panel, drawn by the topping panel." }
+g_ShisuLine2Run = { addr = 0x801D978C, source = "Sprite run of the second line of the topping list panel." }
+g_MenuCharacterFrameSprites = { addr = 0x801D97A4, source = "Sprite run drawn over the character window by Menu_DrawCharacterWindow." }
 g_MenuStatFrameLeft = { addr = 0x801D9834, source = "Sprite run of the left end of the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameMiddle = { addr = 0x801D9860, source = "Sprite run repeated 16 times along the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameRight = { addr = 0x801D986C, source = "Sprite run of the right end of the stat panel border, drawn by Menu_DrawStatPanel." }
@@ -152,6 +155,7 @@ g_MenuClutStripCells = { addr = 0x801D9D4C, source = "Cell rectangles that Menu_
 g_MenuClutStripEntries = { addr = 0x801D9DF8, source = "Cell ids that Menu_DrawClutStrip draws down each strip column, a run per palette." }
 g_MenuClutStripPalettes = { addr = 0x801D9E44, source = "Entry offset of each clut strip palette, indexed by the clut index." }
 g_MenuInventoryTitles = { addr = 0x801D9E70, source = "the inventory panel's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
+g_MenuAbilityListNames = { addr = 0x801D9EA4, source = "the list names indexed by the ability type, drawn above the ability list" }
 g_MenuEquipTitles = { addr = 0x801D9EDC, source = "the equip list's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 g_MenuFormationArrowTurned = { addr = 0x801D9EF8, source = "The ground arrow corners turned by the preview angle, x at twice the scale of y." }
 g_MenuFormationSpots = { addr = 0x801D9F10, source = "Each party member's formation offset turned by the preview angle; Menu_DrawFormationPreview sorts them back to front with the member order." }

@@ -1,11 +1,12 @@
 /* area109: one source file; the bytes show no boundary inside this image. */
 #include "area109_13.h"
 
-static s32 func_801F2D04(void);
+static s32 Area_SwitchPatternState(void);
 
 /* area109's code in link order: one translation unit for the whole .text run. */
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_SwitchPatternUpdate(void) {
     u8  step;
     u16 height;
     s32 shade;
@@ -13,8 +14,8 @@ MATCH void func_801F2C04(void) {
     s32 col;
 
     step = SELF(Actor)->header.step;
-    if (step != func_801F2D04()) {
-        SELF(Actor)->header.step      = func_801F2D04();
+    if (step != Area_SwitchPatternState()) {
+        SELF(Actor)->header.step      = Area_SwitchPatternState();
         height                        = g_AreaStepHeights[SELF(Actor)->header.step];
         COORD_INT(SELF(Actor)->pos.z) = height;
         shade                         = ((s16)height != -0x80) << 4;
@@ -27,7 +28,8 @@ MATCH void func_801F2C04(void) {
     g_AreaSceneMode = g_AreaStepModes[SELF(Actor)->header.step];
 }
 
-MATCH static s32 func_801F2D04(void) {
+/* func_801F2D04 */
+MATCH static s32 Area_SwitchPatternState(void) {
     s32 i;
     s32 flags;
 
@@ -42,14 +44,15 @@ MATCH static s32 func_801F2D04(void) {
     return flags + 1;
 }
 
-MATCH s32 func_801F2D78(s32 arg0, s32 arg1) {
+/* func_801F2D78 */
+MATCH s32 Area_SwitchHook(s32 cell_x, s32 cell_y) {
     s32 roll;
     u8* flag_id;
 
-    if ((arg0 & 0xFF) != 0x1C) {
+    if ((cell_x & 0xFF) != 0x1C) {
         return 0;
     }
-    if ((arg1 & 0xFF) != 6) {
+    if ((cell_y & 0xFF) != 6) {
         return 0;
     }
     if (g_Game.members[0].facing != FACING_RIGHT) {
@@ -59,7 +62,7 @@ MATCH s32 func_801F2D78(s32 arg0, s32 arg1) {
         return 0;
     }
     flag_id = D_801F2E90;
-    roll    = func_801F2D04() % 6;
+    roll    = Area_SwitchPatternState() % 6;
     do {
         SYS_ClearFlag(g_SceneEventFlags, *flag_id);
         if (roll & 1) {

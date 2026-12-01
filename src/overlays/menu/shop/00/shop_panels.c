@@ -2,7 +2,7 @@
 #include "shop_00.h"
 
 static void Shop_DrawItems(MenuListPanel* panel);
-static void func_801E3F5C(MenuPanelTask* panel);
+static void Shop_DrawSortWindow(MenuPanelTask* panel);
 static void func_801E45C0(MenuPanelTask* task);
 static void Menu_DrawCuePanel(MenuPanelTask* panel_task);
 static void Shop_DrawPortraitPanel(MenuPanelTask* panel_task);
@@ -279,7 +279,8 @@ MATCH void UI_PanelSlideLeft_801E3244(void) {
 #define ITEM_COUNT_MODE_HELD         0
 #define ITEM_COUNT_MODE_EQUIPPED     1
 
-MATCH static void func_801E3284(MenuPanelTask* task) {
+/* func_801E3284 */
+MATCH static void Shop_DrawBuyCountWindow(MenuPanelTask* task) {
     u8* entry;
     u8* icon;
     u8  group;
@@ -334,7 +335,7 @@ MATCH static void func_801E3284(MenuPanelTask* task) {
 
 /* func_801E36F8 */
 MATCH void Shop_PanelMode8(void) {
-    func_801E3284(g_UIPanelCurrent);
+    Shop_DrawBuyCountWindow(g_UIPanelCurrent);
 }
 
 /* func_801E3720 */
@@ -375,7 +376,8 @@ MATCH void UI_PanelSlideLeft_801E37B4(void) {
 
 /* The shared panel task names the shop fields only by offset. */
 
-MATCH static void func_801E37F4(MenuPanelTask* task) {
+/* func_801E37F4 */
+MATCH static void Shop_DrawSaleWindow(MenuPanelTask* task) {
     char* buffer;
     u8*   record;
     u32   price;
@@ -421,7 +423,7 @@ MATCH static void func_801E37F4(MenuPanelTask* task) {
 
 /* func_801E3B7C */
 MATCH void Shop_PanelMode10(void) {
-    func_801E37F4(g_UIPanelCurrent);
+    Shop_DrawSaleWindow(g_UIPanelCurrent);
 }
 
 /* func_801E3BA4 */
@@ -496,10 +498,11 @@ MATCH void UI_PanelSlideRight_801E3EF4(void) {
 
 /* func_801E3F34 */
 MATCH void Shop_PanelMode14(void) {
-    func_801E3F5C(g_UIPanelCurrent);
+    Shop_DrawSortWindow(g_UIPanelCurrent);
 }
 
-MATCH static void func_801E3F5C(MenuPanelTask* panel) {
+/* func_801E3F5C */
+MATCH static void Shop_DrawSortWindow(MenuPanelTask* panel) {
     u32 color;
     u8  i;
     u8* count;

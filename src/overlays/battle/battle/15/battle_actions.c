@@ -209,15 +209,15 @@ INCLUDE_ASM(Battle_CommitCommand);
 #endif
 
 MATCH static bool func_800AB470(u8 battler_index) {
-    u16 value;
+    u16 command_id;
 
-    value = g_Game.members[battler_index].u.turn.command.id;
-    if (value == 0x4C)
+    command_id = g_Game.members[battler_index].u.turn.command.id;
+    if (command_id == 0x4C)
         return 1;
-    if (value == 0x4D)
+    if (command_id == 0x4D)
         return 1;
-    if (value != 0xB4)
-        return value == 0xB5;
+    if (command_id != 0xB4)
+        return command_id == 0xB5;
     return 1;
 }
 
@@ -225,11 +225,11 @@ MATCH static bool func_800AB470(u8 battler_index) {
  * 0x128.
  */
 MATCH static bool func_800AB4BC(s32 type_index) {
-    u16 value;
+    u16 command_id;
 
-    value = g_Game.members[type_index & BYTE_MASK].u.turn.command.id;
-    if (value != 0xE)
-        return value == 0x128;
+    command_id = g_Game.members[type_index & BYTE_MASK].u.turn.command.id;
+    if (command_id != 0xE)
+        return command_id == 0x128;
     return 1;
 }
 
@@ -251,20 +251,20 @@ MATCH static void Battle_PickEnemyTarget(s32 excluded_id) {
 
 MATCH static void func_800AB570(s32 battler_index) {
     u8 index;
-    u8 value;
-    u8 result;
+    u8 charge;
+    u8 target;
 
-    index = battler_index & BYTE_MASK;
-    value = g_Game.members[index].charge_counter;
+    index  = battler_index & BYTE_MASK;
+    charge = g_Game.members[index].charge_counter;
     if ((s8)g_Game.members[index].charge_counter >= 6) {
-        value = 5;
+        charge = 5;
     }
-    if ((RANDOM_MOD(20)) < (s8)value && g_Battle.living_party_count != 1) {
-        result = Battle_PickRandomPartySlot(index);
+    if ((RANDOM_MOD(20)) < (s8)charge && g_Battle.living_party_count != 1) {
+        target = Battle_PickRandomPartySlot(index);
     } else {
-        result = Battle_TargetNext(RANDOM_MASK(7) + 3);
+        target = Battle_TargetNext(RANDOM_MASK(7) + 3);
     }
-    g_Battle.target_selector                  = result;
+    g_Battle.target_selector                  = target;
     g_Game.members[index].u.turn.command.type = BATTLE_COMMAND_ATTACK;
     g_Battle.action_type                      = BATTLE_ACTION_ATTACK;
 }
@@ -316,7 +316,8 @@ MATCH void Battle_PlayActionSound(void) {
 }
 
 /* Queues a battler action record from the local or enemy work entry and copies its target offsets and stage id. */
-MATCH void func_800AB910(void) {
+/* func_800AB910 */
+MATCH void Battle_StartHitEffect(void) {
     PartyMember* work;
     PartyMember* current;
     u8           slot;

@@ -38,7 +38,7 @@ HAND_ASM s32 LZ77_DecodeStep(void) {
             /* The remainder of a literal run: the original copies it straight from the refilled window without re-checking the limit. */
             src  = (u8*)SCRATCH_PAD;
             len  = ctx->pending;
-            dest = func_801642F4(dest, src, len);
+            dest = LZ77_CopyBytes(dest, src, len);
             src += len;
             ctx->state = LZ77_DECODER_MAIN;
             goto window_check;
@@ -94,7 +94,7 @@ match_offset:
     }
 
 copy_match:
-    dest = func_801642F4(dest, match, len + 3);
+    dest = LZ77_CopyBytes(dest, match, len + 3);
     goto window_check;
 
 literal_run:
@@ -102,13 +102,13 @@ literal_run:
         ctx->pending = len - (limit - src);
         len          = (limit - src);
         if (src != limit) {
-            dest = func_801642F4(dest, src, len);
+            dest = LZ77_CopyBytes(dest, src, len);
         }
         ctx->dest  = dest;
         ctx->state = LZ77_DECODER_LITERAL_TAIL;
         return 0;
     }
-    dest = func_801642F4(dest, src, len);
+    dest = LZ77_CopyBytes(dest, src, len);
     src += len;
     ctx->state = LZ77_DECODER_MAIN; /* the original clears the state here, mid-loop */
 

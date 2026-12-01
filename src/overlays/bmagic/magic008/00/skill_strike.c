@@ -147,8 +147,9 @@ MATCH static void Effect_StartPlaying_801EF728(void) {
     BATTLE_RAISE_EFFECT_PLAYING();
 }
 
+/* BMagic_SkillStrikeGrowUpdate_801EF75C */
 /* func_801EF75C */
-MATCH void func_801EF75C(void) {
+MATCH void BMagic_SkillStrikeGrowUpdate_801EF75C(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC30;
@@ -590,15 +591,15 @@ MATCH static void BMagic_SkillStrikeDashStart(void) {
 
 /* func_801F0FA4 */
 MATCH static void BMagic_SkillStrikeDashFlicker(void) {
-    u8 value;
+    u8 frames_left;
 
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
         Script_AnimStepOnce();
-        value                        = SELF(PartyMember)->arg.count - 1;
-        SELF(PartyMember)->arg.count = value;
-        if (!(value & BYTE_MASK)) {
+        frames_left                  = SELF(PartyMember)->arg.count - 1;
+        SELF(PartyMember)->arg.count = frames_left;
+        if (!(frames_left & BYTE_MASK)) {
             SELF(PartyMember)->arg.count = SELF(PartyMember)->param.tick + 4;
             SELF(PartyMember)->header.step += 1;
         }
@@ -610,14 +611,14 @@ MATCH static void BMagic_SkillStrikeDashFlicker(void) {
 
 /* func_801F1090 */
 MATCH static void BMagic_SkillStrikeDashStrike(void) {
-    u8 value;
+    u8 frames_left;
 
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-        value                          = SELF(PartyMember)->arg.count - 1;
-        SELF(PartyMember)->arg.count   = value;
-        if (!(value & BYTE_MASK)) {
+        frames_left                    = SELF(PartyMember)->arg.count - 1;
+        SELF(PartyMember)->arg.count   = frames_left;
+        if (!(frames_left & BYTE_MASK)) {
             if (SELF(PartyMember)->param.tick == 0) {
                 Battle_PlayActiveBattlerSE(2, 4);
                 Battle_MarkDamaged(g_BattleTargetSelector);

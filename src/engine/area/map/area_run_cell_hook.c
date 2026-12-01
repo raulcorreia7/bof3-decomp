@@ -1,6 +1,7 @@
-#include "game_00.h"
+#include "engine/game/00/game_00.h"
 
-MATCH s8 func_801A8728(s32 entry_x, s32 entry_y) {
+/* func_801A8728 */
+MATCH s8 Area_RunCellHook(s32 entry_x, s32 entry_y) {
     s32 shifted_result;
 
     if (!(Scene_TestReturnPoint(entry_x, entry_y) & BYTE_MASK)) {

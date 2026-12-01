@@ -3,7 +3,8 @@
 #include "menu/save_data.h"
 
 /* Runs the area 141 cell-band scene: the two messages, the timed beat and the three bands the script retires. */
-MATCH void func_801F3D28(void) {
+/* func_801F3D28 */
+MATCH void Area_RyuDreamEvent(void) {
     u8* request;
 
     switch (g_SceneEventState.step) {
@@ -215,7 +216,8 @@ MATCH static void Area_SpawnOneAnimated(void) {
     }
 }
 
-MATCH void func_801F4584(void) {
+/* func_801F4584 */
+MATCH void Area_SpawnPair(void) {
     s32 first;
     s32 second;
     s32 first_index;
@@ -263,7 +265,8 @@ MATCH void func_801F4674(void) {
     }
 }
 
-MATCH void func_801F4764(void) {
+/* func_801F4764 */
+MATCH void Area_SpawnOne(void) {
     u8 slot;
 
     slot = Actor_FindFreeField();

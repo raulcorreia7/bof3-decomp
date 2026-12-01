@@ -141,7 +141,8 @@ MATCH static void Area_RyuDreamShadeOff(void) {
     GFX_PaletteFreeFadeTarget(g_Self);
 }
 
-MATCH static void func_801F35E4(void) {
+/* func_801F35E4 */
+MATCH static void Area_WalkToColumn69(void) {
     s32 scale;
 
     scale = (SELF(Actor)->pos.x.fixed - 0x450000) >> 15;
@@ -252,7 +253,8 @@ MATCH void func_801F3A38(void) {
 
 #include "overlays/area/shared/UI_MessageClear.h"
 
-MATCH static void func_801F3B04(void) {
+/* func_801F3B04 */
+MATCH static void Area_RyuDreamInitCells(void) {
     u8 i;
 
     if (g_GameCellType == 0) {

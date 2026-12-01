@@ -69,8 +69,9 @@ void Area_QueueBattleActors(void);
 void func_801A18C8(Actor* record);
 /* func_801A1AE4 */
 bool Actor_IsAheadBlocked(Actor* arg);
+/* Game_RunAreaAction */
 /* func_801A3A08 */
-void func_801A3A08(void);
+void Game_RunAreaAction(void);
 /* func_801A3D1C */
 void Actor_TurnRampStep(void* unused);
 /* func_801A6C98 */
@@ -93,8 +94,9 @@ s16  MATH_TriangleWinding(Pos2* origin, Pos2* first_point, Pos2* second_point);
 u8   func_801B0E44(void);
 /* func_801B6610 */
 bool func_801B6610(s16 map_x, s16 map_y);
+/* Area_QueuePartyDraw */
 /* func_801BDAB8 */
-void func_801BDAB8(void);
+void Area_QueuePartyDraw(void);
 /* func_801BFE34 */
 void func_801BFE34(s32 work_type, s32 work_index, s32 work_mode);
 /* func_801C1E3C */

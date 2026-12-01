@@ -20,10 +20,17 @@ jtbl_801F70B4 = { addr = 0x801F70B4, type = "Callback", source = "The switch tab
 Scene_DispatchEntity = { addr = 0x801F7174, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F717C = { addr = 0x801F717C, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_RunActorStep = { addr = 0x801F71B8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_StepCounter = { addr = 0x801F7240, type = "func", source = "runs the scenario step counter macro" }
+Scene_StartScript = { addr = 0x801F7348, type = "func", source = "starts the scenario script macro" }
 Scene_RunActorStep_801F73CC = { addr = 0x801F73CC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_StepCounter_801F7410 = { addr = 0x801F7410, type = "func", source = "runs the scenario step counter macro" }
+Scene_StartScript_801F7518 = { addr = 0x801F7518, type = "func", source = "starts the scenario script macro" }
+Scene_BoostCounterRun = { addr = 0x801F759C, type = "func", source = "draws the counter and ends the task once the message request is gone" }
+Scene_BoostCounterDraw = { addr = 0x801F75EC, type = "func", source = "draws the header bar and the boost counter number" }
 Menu_DrawHeaderBar = { addr = 0x801F765C, type = "func", source = "Draws the header bar window from x, y, width and height with window_style (the callers pass the master menu frame rect and D_80144952)." }
 Scene_RunActorMode = { addr = 0x801F7BA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor = { addr = 0x801F7E14, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_DrawBeamLine = { addr = 0x801F7E34, type = "func", source = "draws one additive line between two projected points at a shade" }
 Scene_RunFrame = { addr = 0x801F7F28, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_SelectFrameHandler1 = { addr = 0x801F7F64, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
 Scene_ModeRun = { addr = 0x801F886C, type = "func", source = "dispatches the state_04 table" }

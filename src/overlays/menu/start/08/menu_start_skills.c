@@ -100,7 +100,8 @@ MATCH static void Menu_SkillsChooseCommand(void) {
 }
 
 /* Updates the party and ability group cursors in the skill order menu. */
-MATCH void func_801D759C(void) {
+/* func_801D759C */
+MATCH void Menu_SkillOrderPickMember(void) {
     MenuPanelTask* task;
     u8*            window;
     s8*            chosen;

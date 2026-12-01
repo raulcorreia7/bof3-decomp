@@ -248,13 +248,13 @@ MATCH static void Area_TeepoBurstFlash(void) {
     if (scratch->timer != 0) {
         return;
     }
-    cell_2          = SELF(Actor);
-    scratch         = (Actor*)cell_2;
-    scratch->unk_32 = 0x140;
-    scratch->timer  = 16;
-    check           = SELF(Actor);
-    scratch->vel.x  = 256;
-    scratch->vel.y  = 256;
+    cell_2            = SELF(Actor);
+    scratch           = (Actor*)cell_2;
+    scratch->sort_key = 0x140;
+    scratch->timer    = 16;
+    check             = SELF(Actor);
+    scratch->vel.x    = 256;
+    scratch->vel.y    = 256;
     check->header.mode++;
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
 }
@@ -278,7 +278,7 @@ MATCH static void Area_TeepoBurstRise(void) {
     work->screen_x = screen.vx;
     work->screen_y = screen.vy;
     work->vel.y -= 16;
-    Area_TeepoDrawBurst((s16)work->screen_x, work->screen_y, (s16)work->unk_32, (s16)work->vel.x, (s16)work->vel.y);
+    Area_TeepoDrawBurst((s16)work->screen_x, work->screen_y, (s16)work->sort_key, (s16)work->vel.x, (s16)work->vel.y);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         SELF(Actor)->timer = 16;
@@ -305,8 +305,8 @@ MATCH static void Area_TeepoBurstFall(void) {
     work->screen_x = screen.vx;
     work->screen_y = screen.vy;
     work->vel.x -= 16;
-    work->unk_32 -= 20;
-    Area_TeepoDrawBurst((s16)work->screen_x, work->screen_y, (s16)work->unk_32, (s16)work->vel.x, (s16)work->vel.y);
+    work->sort_key -= 20;
+    Area_TeepoDrawBurst((s16)work->screen_x, work->screen_y, (s16)work->sort_key, (s16)work->vel.x, (s16)work->vel.y);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         Actor_Clear();
@@ -590,7 +590,8 @@ MATCH static void Area_TeepoFightRunSlide(void) {
     SYS_DISPATCH_BYTE(D_801F507C + 0x16FC, SELF(Actor)->work[1]);
 }
 
-MATCH static void func_801F4760(void) {
+/* func_801F4760 */
+MATCH static void Area_TeepoSlideStart(void) {
     Actor* work;
 
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
@@ -610,15 +611,16 @@ MATCH static void func_801F47F0(void) {
     AREA_FADE_ACTOR_TINT_BODY(2);
 }
 
-MATCH static void func_801F491C(void) {
+/* func_801F491C */
+MATCH static void Area_TeepoDrift(void) {
     Actor* work;
     Actor* other;
 
     if (g_ScriptVars[0] < 7) {
         work = SELF(Actor);
-        work->pos.x.fixed += D_801F6780[work->unk_0A & 0xF] << 11;
-        work->pos.y.fixed -= D_801F6780[work->unk_0A & 0xF] << 11;
-        work->unk_0A--;
+        work->pos.x.fixed += D_801F6780[work->counter & 0xF] << 11;
+        work->pos.y.fixed -= D_801F6780[work->counter & 0xF] << 11;
+        work->counter--;
         FIELD(u16, g_GameState, 0x122) -= 2;
     } else {
         other = SELF(Actor);
@@ -678,7 +680,8 @@ MATCH static void func_801F4B3C(void) {
     }
 }
 
-MATCH void func_801F4BC0(void) {
+/* func_801F4BC0 */
+MATCH void Area_TeepoFightEvent(void) {
     s8* state;
 
     state = &g_SceneEventState.step;
@@ -713,7 +716,8 @@ MATCH void func_801F4BC0(void) {
 /* Script condition: with g_GameCellType clear, x is exactly 0x248000, y falls in the
  * 0x35..0x37 block and g_Game.members[0].facing is 0, 6 or 7; the match starts the script and
  * queues g_SceneEventState.mode = 0x23. */
-MATCH s32 func_801F4CC4(s32 x, s32 y) {
+/* func_801F4CC4 */
+MATCH s32 Area_TeepoStepHook(s32 x, s32 y) {
     if (g_GameCellType == 0) {
         if (x == TO_COORD(36) + COORD_HALF && (FIX_INT(y) - 53) < 3U && ((g_Game.members[0].facing - 6) < 2U || g_Game.members[0].facing == FACING_UP_LEFT)) {
             Scene_StartEvent(0x23, 0);
@@ -723,7 +727,8 @@ MATCH s32 func_801F4CC4(s32 x, s32 y) {
     return 0;
 }
 
-MATCH static void func_801F4D58(void) {
+/* func_801F4D58 */
+MATCH static void Area_TeepoInitCell(void) {
     Area_CellSetCode(9, 3, 0x50);
 }
 

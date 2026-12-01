@@ -25,13 +25,13 @@ MATCH static void FairyCasino_HighLowSlideInWindows(void) {
     s32 zenny_y_step;
     s32 value_x_step;
     s32 value_y_step;
-    s8  value;
+    s8  tick;
 
-    value         = g_Commu02Tick - 1;
-    g_Commu02Tick = value;
+    tick          = g_Commu02Tick - 1;
+    g_Commu02Tick = tick;
     zenny_x_step  = -0x12;
     zenny_y_step  = -0xE;
-    FairyCasino_DrawZennyWindow(0x26 - ((value & BYTE_MASK) * zenny_x_step), 0x10 - ((value & BYTE_MASK) * zenny_y_step));
+    FairyCasino_DrawZennyWindow(0x26 - ((tick & BYTE_MASK) * zenny_x_step), 0x10 - ((tick & BYTE_MASK) * zenny_y_step));
     value_x_step = 0xE;
     value_y_step = -0x19;
     FairyCasino_DrawValueWindow(0xA8 - ((u8)g_Commu02Tick * value_x_step), 0x10 - ((u8)g_Commu02Tick * value_y_step), 0);
@@ -43,11 +43,11 @@ MATCH static void FairyCasino_HighLowSlideInWindows(void) {
 
 /* func_801D143C */
 MATCH static void FairyCasino_HighLowSlideOutBetWindows(void) {
-    s8 value;
+    s8 tick;
 
-    value         = g_Commu02Tick + 1;
-    g_Commu02Tick = value;
-    FairyCasino_DrawZennyWindow(0x6E - ((value & BYTE_MASK) * 0x28), 0x48);
+    tick          = g_Commu02Tick + 1;
+    g_Commu02Tick = tick;
+    FairyCasino_DrawZennyWindow(0x6E - ((tick & BYTE_MASK) * 0x28), 0x48);
     FairyCasino_DrawValueWindow(0x6E - ((u8)g_Commu02Tick * 0x28), 0x74, 1);
     if ((u8)g_Commu02Tick == 4) {
         FairyCasino_HighLowDecline();
@@ -526,19 +526,19 @@ MATCH static void FairyCasino_DrawCardRow(s32 count, s32 shown, s32 chosen) {
 MATCH static void FairyCasino_ShuffleCards(void) {
     s32 i;
     s32 j;
-    s32 value;
+    s32 card;
 
     g_Commu02Scratch.bytes[0] = FairyCasino_RollCardValue(9);
     for (i = 1; i < 9; i++) {
         do {
-            value = FairyCasino_RollCardValue(9);
+            card = FairyCasino_RollCardValue(9);
             for (j = 0; j < i; j++) {
-                if ((u8)value == g_Commu02Scratch.bytes[j]) {
+                if ((u8)card == g_Commu02Scratch.bytes[j]) {
                     break;
                 }
             }
         } while (j != i);
-        g_Commu02Scratch.bytes[i] = value;
+        g_Commu02Scratch.bytes[i] = card;
     }
 }
 
@@ -1731,16 +1731,16 @@ MATCH static void Fairy_NameFairySlideOut(void) {
 
 /* func_801D6390 */
 MATCH static void Fairy_NameFairyWaitPickAnswer(void) {
-    u8 value;
+    u8 step;
 
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         if (D_801F2944 == 0) {
-            value = 6;
+            step = 6;
         } else {
             g_Commu02Tick = 5;
-            value         = 7;
+            step          = 7;
         }
-        D_801F294D = value;
+        D_801F294D = step;
     }
     Fairy_DrawFairyBox(0x44, 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 0);
 }
@@ -2058,16 +2058,16 @@ MATCH static void Fairy_NameMemberSlideApart(void) {
 
 /* func_801D73F8 */
 MATCH static void Fairy_NameMemberWaitPickAnswer(void) {
-    u8 value;
+    u8 step;
 
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         if (D_801F2944 == 0) {
-            value = 6;
+            step = 6;
         } else {
             g_Commu02Tick = 4;
-            value         = 7;
+            step          = 7;
         }
-        D_801F294D = value;
+        D_801F294D = step;
     }
     Fairy_DrawMemberWindow(0x20, 0x2B, Party_GetJoinedCharacter(g_Commu02Selection) & BYTE_MASK, 0);
 }

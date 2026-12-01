@@ -10,12 +10,12 @@ MATCH static void PlChar_RunPersonalAction(void) {
     /* FAKE: retail keeps the slot byte in $s0 and its sign-extended index in $s1; pure C swaps the pair (best 10 of 147 rows differ). */
     FAKE_REG(s8, slot, "s0");
 
-    if (SELF(Actor)->unk_0A != 0) {
-        SELF(Actor)->unk_0A--;
-        if (SELF(Actor)->unk_0A == 0) {
+    if (SELF(Actor)->counter != 0) {
+        SELF(Actor)->counter--;
+        if (SELF(Actor)->counter == 0) {
             if (CHAR_PERSONAL_ACTION_HAS_CUE) {
                 /* FAKE: retail reads SND_SEPlay as void(s32). */
-                ((void (*)(s32))SND_SEPlay)(SELF(Actor)->unk_2C + 0x100);
+                ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
             }
             slot = ((s8 (*)(void))Game_FindRockAhead)();
             if (slot != -1) {

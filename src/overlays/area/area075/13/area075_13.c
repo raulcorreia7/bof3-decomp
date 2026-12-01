@@ -13,17 +13,17 @@ MATCH static void Area_RunMode(void) {
 }
 
 MATCH s32 func_801F2CE4(void) {
-    D_801F58CE[SELF(Actor)->param.unk_0B] = SELF(SpawnedActor) - g_SpawnedActors;
-    SELF(Actor)->unk_0A                   = 0x80;
-    SELF(Actor)->vel.x                    = 0;
-    SELF(Actor)->work[3]                  = 0x1E;
-    SELF(Actor)->tint.steps.delta.r       = -0x80;
+    D_801F58CE[SELF(Actor)->param.value] = SELF(SpawnedActor) - g_SpawnedActors;
+    SELF(Actor)->counter                 = 0x80;
+    SELF(Actor)->vel.x                   = 0;
+    SELF(Actor)->work[3]                 = 0x1E;
+    SELF(Actor)->tint.steps.delta.r      = -0x80;
     SELF(Actor)->header.mode += 1;
 }
 
 MATCH static void func_801F2D88(void) {
-    SELF(Actor)->unk_0A = SELF(Actor)->unk_0A + SELF(Actor)->vel.x;
-    SELF(Actor)->vel.x  = 0;
+    SELF(Actor)->counter = SELF(Actor)->counter + SELF(Actor)->vel.x;
+    SELF(Actor)->vel.x   = 0;
     func_801F2E64(SELF(Actor)->work[3], 0);
 }
 
@@ -90,7 +90,7 @@ MATCH static void func_801F2E64(s32 phase, s32 semi_trans) {
     setClut(prim, 0xD0, 0x1E3);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
 
-    setUVWH(prim, SELF(Actor)->unk_0A & 0x7, 0, 0x80, 0x10);
+    setUVWH(prim, SELF(Actor)->counter & 0x7, 0, 0x80, 0x10);
     setRGB0(prim, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.r);
     SetSemiTrans(prim, semi_trans & 0xFF);
     SetShadeTex(prim, 0);
@@ -126,7 +126,8 @@ MATCH static void Area_MarkActorSlot_801F321C(void) {
     D_801F58D0 = g_CurrentActor - g_Actors;
 }
 
-MATCH static void func_801F3268(void) {
+/* func_801F3268 */
+MATCH static void Area_ShowSlotEffects(void) {
     g_SpawnedActors[D_801F58CE[0]].header.mode = 2;
     g_SpawnedActors[D_801F58CE[1]].header.mode = 2;
 }
@@ -138,7 +139,8 @@ MATCH static void func_801F32C8(void) {
     D_80146B81 = 4;
 }
 
-MATCH static void func_801F32FC(void) {
+/* func_801F32FC */
+MATCH static void Area_SpawnFiveActors(void) {
     Actor* actor;
     Actor* saved;
     Actor* work;
@@ -151,11 +153,11 @@ MATCH static void func_801F32FC(void) {
         slot = g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
         if (slot != 0xFF) {
             Actor_SpawnFromRecord(D_801F57B0[i]);
-            work               = SELF(Actor);
-            work->pos.x.fixed  = actor->pos.x.fixed + TO_COORD(3);
-            work->pos.y.fixed  = actor->pos.y.fixed;
-            work->pos.z.fixed  = actor->pos.z.fixed;
-            work->param.unk_0B = i;
+            work              = SELF(Actor);
+            work->pos.x.fixed = actor->pos.x.fixed + TO_COORD(3);
+            work->pos.y.fixed = actor->pos.y.fixed;
+            work->pos.z.fixed = actor->pos.z.fixed;
+            work->param.value = i;
         }
     }
     SELF_SET(actor);
@@ -168,9 +170,9 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH static void func_801F3414(void) {
-    SELF(Actor)->vel.z   = D_801F5810[SELF(Actor)->param.unk_0B];
-    SELF(Actor)->unk_2B  = 3;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vel.z    = D_801F5810[SELF(Actor)->param.value];
+    SELF(Actor)->rotation = 3;
+    SELF(Actor)->work[1]  = 1;
     g_ScriptState->cursor -= 2;
 }
 
@@ -261,7 +263,8 @@ MATCH static void Area_AnswerForemanReady(void) {
 
 /* The area's scene event: the cutscene steps that arm the window effect and the
  * music, hand the script request to the two actors and give the field back. */
-MATCH void func_801F37EC(void) {
+/* func_801F37EC */
+MATCH void Area_PressesEvent(void) {
     switch (g_SceneEventStep) {
         case 0:
             UI_ModeSet(UI_MODE_FADE_OUT);
@@ -488,7 +491,8 @@ MATCH static void Area_ContestRunPhase(void) {
 MATCH static void Area_DoNothing(void) {
 }
 
-MATCH static void func_801F40CC(void) {
+/* func_801F40CC */
+MATCH static void Area_DealPhase(void) {
     u8* state;
     u8  index;
     u8  step;

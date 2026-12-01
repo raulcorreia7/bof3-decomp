@@ -3,11 +3,11 @@ MATCH static void PlChar_AdvanceScript(void) {
     u8 done;
 
     done = 0;
-    if (SELF(Actor)->param.unk_0B != 0) {
-        if (SELF(Actor)->param.unk_0B == 1) {
+    if (SELF(Actor)->param.value != 0) {
+        if (SELF(Actor)->param.value == 1) {
             if (Script_AnimStepOnce() & BYTE_MASK) {
                 Script_Select(SELF(Actor)->direction);
-                SELF(Actor)->param.unk_0B = 2;
+                SELF(Actor)->param.value = 2;
             }
         } else {
             Script_AnimStepLoop();
@@ -21,7 +21,7 @@ MATCH static void PlChar_AdvanceScript(void) {
         }
     }
     if (done & BYTE_MASK) {
-        SELF(Actor)->unk_2B                         = 0;
+        SELF(Actor)->rotation                       = 0;
         g_Game.current->u.field.mode.unsigned_value = 0;
     }
 }

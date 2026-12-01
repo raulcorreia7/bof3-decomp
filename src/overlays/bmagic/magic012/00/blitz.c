@@ -90,11 +90,11 @@ MATCH static void BMagic_BlitzBoltRun(void) {
 
 /* func_801EF080 */
 MATCH static void BMagic_BlitzBoltStart(void) {
-    u8 value;
+    u8 frames_left;
 
-    value                        = SELF(PartyMember)->arg.count - 1;
-    SELF(PartyMember)->arg.count = value;
-    if (!(value & BYTE_MASK)) {
+    frames_left                  = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = frames_left;
+    if (!(frames_left & BYTE_MASK)) {
         SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
         SELF(PartyMember)->work[0] = 0x20000;
         SELF(PartyMember)->work[1] = 0;

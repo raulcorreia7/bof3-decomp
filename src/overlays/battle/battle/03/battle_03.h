@@ -181,8 +181,6 @@ typedef struct {
 extern u8              D_1F800002;
 extern u16*            D_800B4A64;
 extern u16*            D_800B4A68;
-extern u8              D_800B51F8[];
-extern void*           D_800B6178[];
 /* D_800B65F8 */
 extern BattleSelection g_BattleSelections[];
 /* D_80143F00 */
@@ -702,11 +700,14 @@ u8                 Battle_CanBattlerAct(u32 battler_index);
 u32                Battle_ApplyDamage(u8 attacker_slot, u8 target_slot);
 /* func_801DCEF8 */
 void               Battle_SetPoisonDamage(u32 battler_index);
-void               func_801DD08C(void);
-void               func_801DD29C(void);
+/* func_801DD08C */
+void               Battle_CopyCharactersToMembers(void);
+/* func_801DD29C */
+void               Battle_QueueAttackCommands(void);
 void               func_801DD3CC(PartyMember* work);
 u8                 Battle_CanPartyReprisal(void);
-void               func_801DD800(void);
+/* func_801DD800 */
+void               Battle_UpdateBlink(void);
 /* func_801DD8AC */
 void               Battle_SaveMemberStats(u32 battler_index);
 void               Battle_SpawnActorEffects(void);

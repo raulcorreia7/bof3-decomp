@@ -118,7 +118,7 @@ MATCH void Area_MyriaStationWorkersFallEffectDraw(void) {
     s32       left;
     s32       top;
 
-    layer = SELF(Actor)->param.unk_0B - 0x4B;
+    layer = SELF(Actor)->param.value - 0x4B;
     if (SELF(Actor)->header.step == 0) {
         SELF(Actor)->vel.y    = ((layer * 3) << 9) + 0xC00 + RANDOM_MASK(0xFF);
         side                  = COORD_FRAC(SELF(Actor)->pos.x) == 0;
@@ -524,7 +524,9 @@ MATCH s32 Area_MyriaStationWorkersStartTrigger(s32 x, s32 y) {
     return 1;
 }
 
-MATCH static void func_801F49F0(void) {
+/* Area_MyriaWorkersInit */
+/* func_801F49F0 */
+MATCH static void Area_MyriaWorkersInit(void) {
     if ((g_GameCellType == 0) && (SYS_TestFlag(g_SceneEventFlags, 143) != 0) && (SYS_TestFlag(g_SceneEventFlags, 144) == 0)) {
         g_AreaCameraOffsetZ    = 0x980;
         g_SceneEventState.mode = 0x20;

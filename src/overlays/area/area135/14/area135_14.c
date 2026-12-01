@@ -26,14 +26,13 @@ MATCH static void func_801F2CD0(void) {
     s32    value;
 
     actor                    = SELF(Actor);
-    value                    = g_PartyActors[actor->unk_18].range_54.raw;
+    value                    = g_PartyActors[actor->vars[0]].range_54.raw;
     actor->timer             = 0;
     actor->range_54.raw      = value;
     SELF(Actor)->header.mode = 1;
 }
 
-#ifdef NON_MATCHING
-NON_MATCHING void func_801F2D20(void) {
+MATCH void func_801F2D20(void) {
     Actor*    work;
     Actor*    adopted;
     POLY_FT4* poly;
@@ -42,11 +41,12 @@ NON_MATCHING void func_801F2D20(void) {
     long      depth;
     long      flag;
     s16       left;
-    s16       v;
+    s16       right;
+    s16       clut;
     s16       shade;
 
-    work    = g_Self;
-    adopted = &g_PartyActors[work->unk_18];
+    work    = SELF(Actor);
+    adopted = &g_PartyActors[work->vars[0]];
 
     work->pos.x       = adopted->pos.x.fixed;
     work->pos.y       = adopted->pos.y.fixed;
@@ -64,7 +64,7 @@ NON_MATCHING void func_801F2D20(void) {
     poly = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(poly);
 
-    func_801AC1DC(origin, work->unk_1C);
+    func_801AC1DC(origin, work->vars[1]);
 
     setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - 0x4000, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - 0x4000, -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
@@ -72,25 +72,23 @@ NON_MATCHING void func_801F2D20(void) {
 
     left     = poly->x3;
     poly->y0 = 0;
-    v        = poly->x3;
+    right    = poly->x3;
     poly->y1 = 0;
     left -= 8;
-    v += 8;
-    poly->x1 = v;
-    poly->x3 = v;
+    right += 8;
+    poly->x1 = right;
+    poly->x3 = right;
     poly->x0 = left;
     poly->x2 = left;
-    v        = poly->y3;
-    if (v >= 240) {
-        v        = 240;
-        poly->y3 = v;
-        poly->y2 = v;
+    if (poly->y3 >= 240) {
+        poly->y3 = 240;
+        poly->y2 = 240;
     } else {
-        poly->y2 = v;
+        poly->y2 = poly->y3;
     }
-    g_Self      = work;
-    v           = GetClut(0, STAGE_PALETTE_Y + 3);
-    poly->clut  = v;
+    SELF_SET(work);
+    clut        = GetClut(0, STAGE_PALETTE_Y + 3);
+    poly->clut  = clut;
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
 
     setUV4(poly, 0, SELF(Actor)->timer & 0x15, 16, SELF(Actor)->timer & 0x15, 0, (SELF(Actor)->timer & 0x15) + poly->y2, 16, (SELF(Actor)->timer & 0x15) + poly->y2);
@@ -109,9 +107,6 @@ NON_MATCHING void func_801F2D20(void) {
     }
     func_801F3004(0, 0, 256, 256);
 }
-#else
-INCLUDE_ASM(func_801F2D20);
-#endif
 
 MATCH static void func_801F3004(s32 x, s32 y, s32 width, s32 height) {
     s16*   rect;
@@ -879,8 +874,8 @@ MATCH static void Area_BlackShipSpawnSearchSpot(void) {
     next->pos.z.fixed = work->pos.z.fixed;
     SELF_SET(work);
     Actor_ShatterStart();
-    SELF(Actor)->unk_0A = SELF(Actor)->timer;
-    SELF(Actor)->timer  = 0;
+    SELF(Actor)->counter = SELF(Actor)->timer;
+    SELF(Actor)->timer   = 0;
     SELF(Actor)->work[1]++;
 }
 
@@ -889,14 +884,14 @@ MATCH static void func_801F5020(void) {
     u8     count;
 
     g_ScriptState->cursor -= 2;
-    work         = SELF(Actor);
-    count        = work->unk_0A;
-    work->unk_0A = count + 0xFF;
+    work          = SELF(Actor);
+    count         = work->counter;
+    work->counter = count + 0xFF;
     if (count == 0) {
         SELF(Actor)->header.flags = 0;
         SELF(Actor)->work[1]      = 0;
     } else {
-        SELF(Actor)->timer = SELF(Actor)->unk_0A;
+        SELF(Actor)->timer = SELF(Actor)->counter;
         Actor_ShatterRun(work);
         SELF(Actor)->timer = 0;
     }
@@ -918,8 +913,8 @@ MATCH static void Area_BlackShipSpawnAtLeader(void) {
     selection = D_801F626C[index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -1078,9 +1073,9 @@ MATCH void func_801F529C(void) {
                 if (*selection != GAME_NONE) {
                     /* FAKE: each actor write reloads the selection byte; plain C measures 474 of 490 instructions. */
                     g_Actors[*selection].header.mode = 7;
-                    g_Actors[*selection].unk_18      = 0;
+                    g_Actors[*selection].vars[0]     = 0;
                     FAKE_BARRIER();
-                    g_Actors[*selection].unk_1C = 5;
+                    g_Actors[*selection].vars[1] = 5;
                     FAKE_BARRIER();
                     g_Actors[*selection].unk_7E += 3;
                     g_SceneEventState.step = 28;

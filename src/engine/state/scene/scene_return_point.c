@@ -22,7 +22,8 @@ MATCH bool Scene_TestReturnPoint(s32 candidate_x, s32 candidate_y) {
     return 0;
 }
 
-MATCH s8 func_801A8B84(s32 handler_x, s32 handler_y) {
+/* func_801A8B84 */
+MATCH s8 Scene_RunReturnPointHook(s32 handler_x, s32 handler_y) {
     s32 type;
 
     type = LOHU(g_GameAreaId);

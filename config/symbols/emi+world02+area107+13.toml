@@ -2,5 +2,7 @@
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_WaitForBattle = { addr = 0x801F2C48, type = "func", source = "Sets the actor mode to 1 once the game state is the battle request; the port's area 107 waits for the request." }
+Area_CheckBattleCount = { addr = 0x801F2C74, type = "func", source = "rolls the random battle check unless a battle is requested" }
+Area_WaitInputToggle = { addr = 0x801F2CF0, type = "func", source = "waits for input then plays the sound and toggles the flag" }
 Area_EndMessage = { addr = 0x801F2DFC, type = "func", source = "Last step of the area107 task step table D_801F2E44: func_801F2D4C starts message 1 and sets mode 4, and this step waits until g_GameStateIndex leaves GAME_REQUEST_MESSAGE, then clears the script-active flag, plays area SE 6 and returns the task to mode 0." }
 g_AreaModeHandlers = { addr = 0x801F2E44, source = "routine table dispatched by Area_RunMode (Mode byte)" }

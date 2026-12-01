@@ -112,7 +112,7 @@ MATCH void Battle_RebuildFormBattler(void) {
     GFX_PaletteFreeFadeTarget(&g_Game.members[g_BattleEffectBattler->slot]);
     if (g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) {
         g_Battle.living_party_count = 0;
-        g_Battle.party_count        = g_Battle.unk_EF;
+        g_Battle.party_count        = g_Battle.saved_party_count;
         for (i = 0; i < g_Battle.party_count; i++) {
             if (!(s_BattleBattlerTemplates[i].chr.status & 0x4000)) {
                 g_Battle.living_party_count++;
@@ -273,12 +273,12 @@ MATCH static void Battle_StartFormRestore(void) {
  */
 /* func_801E8D04 */
 MATCH static void Battle_EndFormRestore(void) {
-    u32 value;
+    u32 scale;
 
     BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    value = BATTLE_ACTIVE_WORK->scale.x;
-    if (value != COORD_ONE) {
-        BATTLE_ACTIVE_WORK->scale.x = value + 0x2000;
+    scale = BATTLE_ACTIVE_WORK->scale.x;
+    if (scale != COORD_ONE) {
+        BATTLE_ACTIVE_WORK->scale.x = scale + 0x2000;
         return;
     }
     BATTLE_ACTIVE_WORK->unk_48 = 0;

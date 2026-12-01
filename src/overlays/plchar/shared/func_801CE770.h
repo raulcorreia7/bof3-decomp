@@ -20,24 +20,24 @@ MATCH static void func_801CE770(void) {
         Script_Request((SELF(Actor)->direction - 1) / 2 + 0x46);
         SELF(Actor)->header.step++;
     } else {
-        SELF(Actor)->unk_2B = 1;
-        x                   = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[FACING_RIGHT].x;
-        y                   = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[FACING_RIGHT].y;
-        dist                = Area_HeightReadStep(x, y, FACING_RIGHT);
+        SELF(Actor)->rotation = 1;
+        x                     = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[FACING_RIGHT].x;
+        y                     = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[FACING_RIGHT].y;
+        dist                  = Area_HeightReadStep(x, y, FACING_RIGHT);
         if (g_ScratchPad.cells.bytes[0] != 0 && dist >= 65 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(x, y)) {
-            SELF(Actor)->unk_2B = 0;
+            SELF(Actor)->rotation = 0;
         }
         x    = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[FACING_DOWN].x;
         y    = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[FACING_DOWN].y;
         dist = Area_HeightReadStep(x, y, FACING_DOWN);
         if (g_ScratchPad.cells.bytes[0] != 0 && dist >= 65 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(x, y)) {
-            SELF(Actor)->unk_2B = 0;
+            SELF(Actor)->rotation = 0;
         }
         /* FAKE: retail reads SND_SEPlay as void(s32). */
-        ((void (*)(s32))SND_SEPlay)(SELF(Actor)->unk_2C + 0x100);
+        ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
         Script_Request((SELF(Actor)->direction - 1) / 2 + 0x42);
-        SELF(Actor)->unk_0A = 5;
+        SELF(Actor)->counter = 5;
     }
-    SELF(Actor)->param.unk_0B = 0;
+    SELF(Actor)->param.value = 0;
     SELF(Actor)->header.step++;
 }

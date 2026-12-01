@@ -113,7 +113,7 @@ MATCH static void BMagic_AccessionSoloShow(void) {
 
     if (EMI_IsReady()) {
         if (g_Battle.flags & BATTLE_STATE_OVER) {
-            if (g_Battle.unk_EA[0] == g_Battle.active_battler) {
+            if (g_Battle.last_battler == g_Battle.active_battler) {
                 g_Battle.flags &= ~BATTLE_STATE_OVER;
             }
         }
@@ -208,7 +208,7 @@ MATCH static void BMagic_AccessionMerge(void) {
     g_Game.members[2].header.flags     = 0;
     g_Battle.active_battler            = 0;
     g_Battle.flags |= BATTLE_STATE_RELOAD_PARTY;
-    g_Battle.unk_EF             = g_Battle.party_count;
+    g_Battle.saved_party_count  = g_Battle.party_count;
     g_Battle.party_count        = 1;
     g_Battle.living_party_count = 1;
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {

@@ -21,8 +21,8 @@ MATCH void Party_FollowerStart(void) {
     actor               = SELF(Actor);
     actor->work[3]      = actor->work[2] - 1;
     work2               = SELF(Actor);
-    actor->unk_18       = 0;
-    actor->unk_1C       = 0;
+    actor->vars[0]      = 0;
+    actor->vars[1]      = 0;
     actor->gravity      = 0;
     work2->option_flags = 0;
 
@@ -84,7 +84,7 @@ MATCH void Party_FollowerWalk(void) {
         temp5->header.mode       = 5;
         SELF(Actor)->header.step = 0;
         temp9                    = SELF(Actor);
-        temp9->param.unk_0B      = 0;
+        temp9->param.value       = 0;
         return;
     }
     bit = g_Game.walk_flags & AREA_WALK_LEADER_SWITCH_ACTIVE;

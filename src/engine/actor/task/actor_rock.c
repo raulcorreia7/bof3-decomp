@@ -15,19 +15,19 @@ MATCH void Actor_RockStart(void) {
     Area_SceneSelectRecord(SELF(Actor)->param.scene_record_id);
     Actor_RockClaimCell();
     SELF(Actor)->draw_layer   = 6;
-    SELF(Actor)->unk_48       = 1;
+    SELF(Actor)->scale_flag   = 1;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     ACTOR_CLEAR_TINT();
-    work                = SELF(Actor);
-    work->option_flags  = 0;
-    work->vel.x         = 0;
-    work->vel.y         = 0;
-    work->vel.z         = 0;
-    work->unk_18        = 0;
-    work->unk_1C        = 0;
-    work->gravity       = 0;
-    SELF(Actor)->unk_0A = 0;
+    work                 = SELF(Actor);
+    work->option_flags   = 0;
+    work->vel.x          = 0;
+    work->vel.y          = 0;
+    work->vel.z          = 0;
+    work->vars[0]        = 0;
+    work->vars[1]        = 0;
+    work->gravity        = 0;
+    SELF(Actor)->counter = 0;
     Script_Select(0);
     SELF(Actor)->header.mode++;
 }
@@ -43,13 +43,13 @@ MATCH void Actor_RockWait(void) {
     /* Non-volatile view of the shared state word (see Game_LoadCampMenu). */
     state = (u16*)&g_SysThreads[0].tail.game_entry.state;
     if (*state != 1) {
-        if (SELF(Actor)->unk_0A != 0) {
+        if (SELF(Actor)->counter != 0) {
             if ((Actor_RockIsBlockedAhead() & BYTE_MASK) == 0) {
-                Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.unk_0B);
-                SELF(Actor)->unk_0A = (u8)((SELF(Actor)->unk_0A + 1) >> 1);
-                vx                  = g_FacingOffsets[SELF(Actor)->direction].x;
-                span                = (SELF(Actor)->unk_0A - 1) * 0xC00;
-                SELF(Actor)->vel.x  = vx * 4;
+                Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.value);
+                SELF(Actor)->counter = (u8)((SELF(Actor)->counter + 1) >> 1);
+                vx                   = g_FacingOffsets[SELF(Actor)->direction].x;
+                span                 = (SELF(Actor)->counter - 1) * 0xC00;
+                SELF(Actor)->vel.x   = vx * 4;
                 if ((vx * 4) > 0) {
                     SELF(Actor)->vel.x = vx * 4 + span;
                 } else if ((vx * 4) < 0) {
@@ -65,30 +65,30 @@ MATCH void Actor_RockWait(void) {
                 SELF(Actor)->gravity = 0;
                 SELF(Actor)->vel.z   = 0;
                 if (SELF(Actor)->vel.x > 0) {
-                    SELF(Actor)->unk_18 = -0x400;
+                    SELF(Actor)->vars[0] = -0x400;
                 } else if (SELF(Actor)->vel.x < 0) {
-                    SELF(Actor)->unk_18 = 0x400;
+                    SELF(Actor)->vars[0] = 0x400;
                 } else {
-                    SELF(Actor)->unk_18 = 0;
+                    SELF(Actor)->vars[0] = 0;
                 }
                 if (SELF(Actor)->vel.y > 0) {
-                    SELF(Actor)->unk_1C = -0x400;
+                    SELF(Actor)->vars[1] = -0x400;
                 } else if (SELF(Actor)->vel.y < 0) {
-                    SELF(Actor)->unk_1C = 0x400;
+                    SELF(Actor)->vars[1] = 0x400;
                 } else {
-                    SELF(Actor)->unk_1C = 0;
+                    SELF(Actor)->vars[1] = 0;
                 }
                 SELF(Actor)->gravity = 0;
                 Script_Select(1);
                 SELF(Actor)->timer       = 0;
                 SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
             } else {
-                Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.unk_0B);
+                Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.value);
                 SELF(Actor)->timer       = 0;
                 SELF(Actor)->header.mode = ACTOR_ROCK_MODE_END;
             }
         } else if (g_SysThreads[0].tail.game_entry.request == GAME_REQUEST_AREA_CHANGE) {
-            Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.unk_0B);
+            Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.value);
         }
     }
     Area_SetDrawMode();
@@ -110,12 +110,12 @@ MATCH void Actor_RockRoll(void) {
         s32 sum;
 
         saved              = SELF(Actor)->vel.x;
-        acc                = saved + SELF(Actor)->unk_18;
+        acc                = saved + SELF(Actor)->vars[0];
         SELF(Actor)->vel.x = acc;
         acc                = ABS(acc);
         if (acc < ONE) {
-            SELF(Actor)->vel.x  = saved;
-            SELF(Actor)->unk_18 = 0;
+            SELF(Actor)->vel.x   = saved;
+            SELF(Actor)->vars[0] = 0;
         }
         self  = SELF(Actor);
         sum   = self->pos.x.fixed;
@@ -127,12 +127,12 @@ MATCH void Actor_RockRoll(void) {
         s32 sum;
 
         saved              = SELF(Actor)->vel.y;
-        acc                = saved + SELF(Actor)->unk_1C;
+        acc                = saved + SELF(Actor)->vars[1];
         SELF(Actor)->vel.y = acc;
         acc                = ABS(acc);
         if (acc < ONE) {
-            SELF(Actor)->vel.y  = saved;
-            SELF(Actor)->unk_1C = 0;
+            SELF(Actor)->vel.y   = saved;
+            SELF(Actor)->vars[1] = 0;
         }
         self  = SELF(Actor);
         sum   = self->pos.y.fixed;
@@ -141,7 +141,7 @@ MATCH void Actor_RockRoll(void) {
         self->pos.y.fixed = sum;
         gap               = abs(sum - g_Game.members[0].pos.y.fixed);
     }
-    if ((SELF(Actor)->unk_18 == 0) && (SELF(Actor)->unk_1C == 0)) {
+    if ((SELF(Actor)->vars[0] == 0) && (SELF(Actor)->vars[1] == 0)) {
         SELF(Actor)->work[3]      = 1;
         SELF(Actor)->option_flags = 0;
     }
@@ -186,7 +186,7 @@ MATCH void Actor_RockRoll(void) {
                 case 0:
                     if ((COORD_FRAC(SELF(Actor)->pos.x) == 0) && (COORD_FRAC(SELF(Actor)->pos.y) == 0)) {
                         SELF(Actor)->option_flags = 0;
-                        SELF(Actor)->unk_0A       = 0;
+                        SELF(Actor)->counter      = 0;
                         Script_Select(0);
                         SELF(Actor)->header.mode = ACTOR_ROCK_MODE_REST;
                     } else {
@@ -216,31 +216,31 @@ MATCH void Actor_RockSettle(void) {
 
     x = SELF(Actor)->pos.x.fixed;
     y = SELF(Actor)->pos.y.fixed;
-    if (SELF(Actor)->unk_18 != 0) {
+    if (SELF(Actor)->vars[0] != 0) {
         if (SELF(Actor)->vel.x != 0) {
             SELF(Actor)->pos.x.fixed = x + SELF(Actor)->vel.x;
             if (SELF(Actor)->vel.x > 0) {
-                if (SELF(Actor)->unk_18 < SELF(Actor)->pos.x.fixed) {
-                    SELF(Actor)->pos.x.fixed = SELF(Actor)->unk_18;
-                    SELF(Actor)->unk_18      = 0;
+                if (SELF(Actor)->vars[0] < SELF(Actor)->pos.x.fixed) {
+                    SELF(Actor)->pos.x.fixed = SELF(Actor)->vars[0];
+                    SELF(Actor)->vars[0]     = 0;
                 }
             } else {
-                if (SELF(Actor)->pos.x.fixed < SELF(Actor)->unk_18) {
-                    SELF(Actor)->pos.x.fixed = SELF(Actor)->unk_18;
-                    SELF(Actor)->unk_18      = 0;
+                if (SELF(Actor)->pos.x.fixed < SELF(Actor)->vars[0]) {
+                    SELF(Actor)->pos.x.fixed = SELF(Actor)->vars[0];
+                    SELF(Actor)->vars[0]     = 0;
                 }
             }
         } else {
             SELF(Actor)->pos.y.fixed = y + SELF(Actor)->vel.y;
             if (SELF(Actor)->vel.y > 0) {
-                if (SELF(Actor)->unk_18 < SELF(Actor)->pos.y.fixed) {
-                    SELF(Actor)->pos.y.fixed = SELF(Actor)->unk_18;
-                    SELF(Actor)->unk_18      = 0;
+                if (SELF(Actor)->vars[0] < SELF(Actor)->pos.y.fixed) {
+                    SELF(Actor)->pos.y.fixed = SELF(Actor)->vars[0];
+                    SELF(Actor)->vars[0]     = 0;
                 }
             } else {
-                if (SELF(Actor)->pos.y.fixed < SELF(Actor)->unk_18) {
-                    SELF(Actor)->pos.y.fixed = SELF(Actor)->unk_18;
-                    SELF(Actor)->unk_18      = 0;
+                if (SELF(Actor)->pos.y.fixed < SELF(Actor)->vars[0]) {
+                    SELF(Actor)->pos.y.fixed = SELF(Actor)->vars[0];
+                    SELF(Actor)->vars[0]     = 0;
                 }
             }
         }
@@ -260,7 +260,7 @@ MATCH void Actor_RockSettle(void) {
             SELF(Actor)->vel.z            = 0;
             SELF(Actor)->gravity          = 0;
         }
-        if ((SELF(Actor)->unk_18 == 0) && (SELF(Actor)->vel.z == 0)) {
+        if ((SELF(Actor)->vars[0] == 0) && (SELF(Actor)->vel.z == 0)) {
             limit = SELF(Actor)->vel.x;
             limit = ABS(limit);
             if (limit >= 16385) {
@@ -274,7 +274,7 @@ MATCH void Actor_RockSettle(void) {
                     SELF(Actor)->header.mode = ACTOR_ROCK_MODE_END;
                 } else {
                     SELF(Actor)->option_flags = 0;
-                    SELF(Actor)->unk_0A       = 0;
+                    SELF(Actor)->counter      = 0;
                     Actor_RockClaimCell();
                     Script_Select(0);
                     SELF(Actor)->header.mode = ACTOR_ROCK_MODE_REST;
@@ -291,8 +291,8 @@ MATCH void Actor_RockSettle(void) {
 MATCH void Actor_RockEnd(void) {
     Actor* work;
 
-    SELF(Actor)->unk_48 = 2;
-    work                = SELF(Actor);
+    SELF(Actor)->scale_flag = 2;
+    work                    = SELF(Actor);
     work->scale.x += 0x4000;
     work->scale.y += 0x4000;
     if (work->timer != 0) {
@@ -334,7 +334,7 @@ MATCH void Actor_RockRest(void) {
 /* func_8019BF78 */
 /* Saves the cell code under the rock and marks the cell 0x10. */
 MATCH void Actor_RockClaimCell(void) {
-    SELF(Actor)->param.unk_0B = (u8)Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
+    SELF(Actor)->param.value = (u8)Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
     Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0x10);
 }
 
@@ -388,7 +388,7 @@ MATCH void Actor_RockSetTarget(s32 step_byte) {
         vel = work->vel.x;
         if (vel > 0) {
             if ((step_byte & BYTE_MASK) == 0) {
-                work->unk_18 = (work->pos.x.fixed + TO_COORD(1)) & 0xFFFF0000;
+                work->vars[0] = (work->pos.x.fixed + TO_COORD(1)) & 0xFFFF0000;
                 goto set_state;
             }
         } else if (vel < 0) {
@@ -396,12 +396,12 @@ MATCH void Actor_RockSetTarget(s32 step_byte) {
         } else {
             goto set_state;
         }
-        work->unk_18 = work->pos.x.fixed & 0xFFFF0000;
+        work->vars[0] = work->pos.x.fixed & 0xFFFF0000;
     } else if (COORD_FRAC(work->pos.y) != 0) {
         vel = work->vel.y;
         if (vel > 0) {
             if ((step_byte & BYTE_MASK) == 0) {
-                work->unk_18 = (work->pos.y.fixed + TO_COORD(1)) & 0xFFFF0000;
+                work->vars[0] = (work->pos.y.fixed + TO_COORD(1)) & 0xFFFF0000;
                 goto set_state;
             }
         } else if (vel < 0) {
@@ -409,7 +409,7 @@ MATCH void Actor_RockSetTarget(s32 step_byte) {
         } else {
             goto set_state;
         }
-        work->unk_18 = work->pos.y.fixed & 0xFFFF0000;
+        work->vars[0] = work->pos.y.fixed & 0xFFFF0000;
     } else {
         return;
     }
@@ -602,9 +602,9 @@ MATCH void Actor_ProjectileStart(void) {
     work->vel.x            = (s32)(g_FacingOffsets[work->direction].x * 0x10);
     work->vel.y            = (s32)(g_FacingOffsets[work->direction].y * 0x10);
     if (g_Game.members[0].chr.character_id == CHAR_ID_NINA_YOUNG) {
-        work->unk_0A = 0xA;
+        work->counter = 0xA;
     } else {
-        work->unk_0A = 0x12;
+        work->counter = 0x12;
     }
     flags              = SELF(void);
     *(u8*)(flags)      = (u8)(*(u8*)(flags) | ACTOR_FLAG_SKIP_PALETTE_STAGE);
@@ -620,9 +620,9 @@ MATCH void Actor_ProjectileFly(void) {
 
     work = SELF(Actor);
     work->pos.x.fixed += work->vel.x;
-    work->unk_0A -= 1;
+    work->counter -= 1;
     work->pos.y.fixed += work->vel.y;
-    if (SELF(Actor)->unk_0A == 0 || AREA_MAP_GRID_ROW(COORD_INT(SELF(Actor)->pos.y))[COORD_INT(SELF(Actor)->pos.x)] == 0) {
+    if (SELF(Actor)->counter == 0 || AREA_MAP_GRID_ROW(COORD_INT(SELF(Actor)->pos.y))[COORD_INT(SELF(Actor)->pos.x)] == 0) {
         code = 0x4E;
         goto report;
     }
@@ -631,7 +631,7 @@ MATCH void Actor_ProjectileFly(void) {
     report:
         Script_Select(code);
         SELF(Actor)->header.mode += 1;
-    } else if ((SELF(Actor)->unk_0A & 0x1) == 0) {
+    } else if ((SELF(Actor)->counter & 0x1) == 0) {
         index = Actor_FindFreeSpawned();
         if (index != GAME_NONE) {
             g_SpawnedActors[index].header.flags = 1;
@@ -660,17 +660,17 @@ MATCH void Actor_ProjectileTrailStart(void) {
 
     index = D_80145E9B;
     SELF(Actor)->header.flags |= ACTOR_FLAG_SKIP_PALETTE_STAGE;
-    SELF(Actor)->active_flags = 1;
-    record                    = (Actor*)&g_SpawnedActors[index];
-    SELF(Actor)->unk_2C       = record->unk_2C;
-    SELF(Actor)->clut_select  = 0x7B;
-    SELF(Actor)->palette_8bit = PALETTE_TYPE_CELLS_2;
-    SELF(Actor)->sheet_page   = 0x1D;
-    SELF(Actor)->sheet_row    = 0;
-    SELF(Actor)->unk_4C       = record->unk_4C;
-    SELF(Actor)->unk_2B       = 1;
-    SELF(Actor)->draw_layer   = record->draw_layer;
-    SELF(Actor)->unk_48       = 0;
+    SELF(Actor)->active_flags   = 1;
+    record                      = (Actor*)&g_SpawnedActors[index];
+    SELF(Actor)->script_section = record->script_section;
+    SELF(Actor)->clut_select    = 0x7B;
+    SELF(Actor)->palette_8bit   = PALETTE_TYPE_CELLS_2;
+    SELF(Actor)->sheet_page     = 0x1D;
+    SELF(Actor)->sheet_row      = 0;
+    SELF(Actor)->unk_4C         = record->unk_4C;
+    SELF(Actor)->rotation       = 1;
+    SELF(Actor)->draw_layer     = record->draw_layer;
+    SELF(Actor)->scale_flag     = 0;
     {
         Actor* work;
         Actor* next;

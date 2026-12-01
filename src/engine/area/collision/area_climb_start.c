@@ -24,12 +24,12 @@ MATCH void Area_ClimbMountApproachBegin(void) {
 
     g_Game.current->u.field.counter.value = (SELF(Actor)->voice_flags.raw + 2);
     Area_SetWalkVelocity();
-    work          = SELF(Actor);
-    doubled       = work->timer * 2;
-    work->timer   = (doubled * (work->voice_flags.raw + 1));
-    state         = SELF(Actor);
-    work->vel.z   = 0;
-    state->unk_0A = (state->timer >> 1);
+    work           = SELF(Actor);
+    doubled        = work->timer * 2;
+    work->timer    = (doubled * (work->voice_flags.raw + 1));
+    state          = SELF(Actor);
+    work->vel.z    = 0;
+    state->counter = (state->timer >> 1);
     Script_Request((SELF(Actor)->direction + 8) & BYTE_MASK);
     Actor_Move();
     reload        = SELF(Actor);
@@ -52,7 +52,7 @@ MATCH s32 Area_ClimbMountApproach(void) {
         actor->timer = (frames - 1);
         Actor_Move();
         actor_b = SELF(Actor);
-        if (actor_b->timer == actor_b->unk_0A) {
+        if (actor_b->timer == actor_b->counter) {
             slot                                            = actor_b->work[2];
             g_GfxPalettePending                             = 1;
             *(u16*)(MEM_PTR(u8, 0x8003963Eu) + (slot << 6)) = 0;
@@ -60,7 +60,7 @@ MATCH s32 Area_ClimbMountApproach(void) {
     } else {
         ended = 1;
         Script_Request(actor->direction);
-        SELF(Actor)->unk_0A = 4U;
+        SELF(Actor)->counter = 4U;
     }
     Script_AnimStepLoop();
     return ended;
@@ -71,8 +71,8 @@ MATCH s32 Area_ClimbMountApproach(void) {
 MATCH bool Area_ClimbMountTurn(void) {
     u8 frames;
 
-    SELF(Actor)->unk_0A = (SELF(Actor)->unk_0A - 1);
-    frames              = SELF(Actor)->unk_0A;
+    SELF(Actor)->counter = (SELF(Actor)->counter - 1);
+    frames               = SELF(Actor)->counter;
     if (frames == 0) {
         Script_Request(SELF(Actor)->direction == FACING_RIGHT ? 0x37 : 0x34);
         SELF(Actor)->direction ^= 4;
@@ -217,12 +217,12 @@ MATCH bool Area_ClimbDismountExitBegin(void) {
     }
     g_Game.current->u.field.counter.value = (SELF(Actor)->voice_flags.raw + 2);
     Area_SetWalkVelocity();
-    work          = SELF(Actor);
-    doubled       = work->timer * 2;
-    work->timer   = (doubled * (work->voice_flags.raw + 1));
-    state         = SELF(Actor);
-    work->vel.z   = 0;
-    state->unk_0A = (state->timer >> 1);
+    work           = SELF(Actor);
+    doubled        = work->timer * 2;
+    work->timer    = (doubled * (work->voice_flags.raw + 1));
+    state          = SELF(Actor);
+    work->vel.z    = 0;
+    state->counter = (state->timer >> 1);
     Script_Request((SELF(Actor)->direction + 8) & BYTE_MASK);
     Actor_Move();
     reload        = SELF(Actor);
@@ -251,7 +251,7 @@ MATCH s32 Area_ClimbDismountExit(void) {
     actor->timer = (frames - 1);
     Actor_Move();
     actor_b = SELF(Actor);
-    if (actor_b->timer == actor_b->unk_0A) {
+    if (actor_b->timer == actor_b->counter) {
         GFX_PaletteLoad(((actor_b->work[2] << 6) + GAME_PALETTE_STAGE), 0);
     }
     Script_AnimStepLoop();

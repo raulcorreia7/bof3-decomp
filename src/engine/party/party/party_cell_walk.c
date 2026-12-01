@@ -3,7 +3,7 @@
 
 static void func_801B8A9C(void);
 static bool func_801B8D18(void);
-static bool func_801B8C64(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode);
+static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode);
 
 /* func_801B870C */
 /* Runs the cell walk sub-step the actor's unk_03 selects, then advances the animation. */
@@ -18,7 +18,7 @@ MATCH void Party_CellWalkRun(void) {
 /* Stores the actor's facing as its walk direction and sets the run speed index. */
 MATCH void Party_CellWalkStart(void) {
     SELF(Actor)->timer                             = 0;
-    SELF(Actor)->param.unk_0B                      = SELF(Actor)->direction;
+    SELF(Actor)->param.value                       = SELF(Actor)->direction;
     g_Game.current->u.field.counter.unsigned_value = 4;
     SELF(Actor)->work[0]                           = 1;
 }
@@ -47,31 +47,31 @@ MATCH void Party_CellWalkMove(void) {
         }
         switch (g_PadStates[0].held & INPUT_DIRECTIONAL) {
             case PADLup:
-                SELF(Actor)->param.unk_0B = 0;
+                SELF(Actor)->param.value = 0;
                 break;
             case PADLup | PADLright:
-                SELF(Actor)->param.unk_0B = 1;
+                SELF(Actor)->param.value = 1;
                 break;
             case PADLright:
-                SELF(Actor)->param.unk_0B = 2;
+                SELF(Actor)->param.value = 2;
                 break;
             case PADLright | PADLdown:
-                SELF(Actor)->param.unk_0B = 3;
+                SELF(Actor)->param.value = 3;
                 break;
             case PADLdown:
-                SELF(Actor)->param.unk_0B = 4;
+                SELF(Actor)->param.value = 4;
                 break;
             case PADLdown | PADLleft:
-                SELF(Actor)->param.unk_0B = 5;
+                SELF(Actor)->param.value = 5;
                 break;
             case PADLleft:
-                SELF(Actor)->param.unk_0B = 6;
+                SELF(Actor)->param.value = 6;
                 break;
             case PADLleft | PADLup:
-                SELF(Actor)->param.unk_0B = 7;
+                SELF(Actor)->param.value = 7;
                 break;
         }
-        Script_Request((SELF(Actor)->param.unk_0B + 8) & BYTE_MASK);
+        Script_Request((SELF(Actor)->param.value + 8) & BYTE_MASK);
         Area_RunWalk();
     }
     SELF(Actor)->timer -= 1;
@@ -86,7 +86,7 @@ MATCH void Party_CellWalkEnd(void) {
 
     g_Game.current->u.field.counter.value = 3;
     work                                  = SELF(Actor);
-    work->direction                       = work->param.unk_0B;
+    work->direction                       = work->param.value;
     Script_Request(SELF(Actor)->direction);
     g_Game.current->u.field.mode.value = 0;
     SELF(Actor)->header.mode           = 1;
@@ -133,7 +133,7 @@ loop_top:
             index_copy = iter * 2 + 1;
             px         = &g_FacingStepOffsets[(index_copy & BYTE_MASK)].x;
             py         = &g_FacingStepY[(index_copy & BYTE_MASK) * 2];
-            if ((func_801B8C64(SELF(Actor)->pos.x.fixed + *px, SELF(Actor)->pos.y.fixed + *py, &vals[found], 1) & BYTE_MASK) != 0u) {
+            if ((Party_CanClimbStep(SELF(Actor)->pos.x.fixed + *px, SELF(Actor)->pos.y.fixed + *py, &vals[found], 1) & BYTE_MASK) != 0u) {
                 found++;
             }
             if (found == 2) {
@@ -151,12 +151,13 @@ loop_top:
     SELF(Actor)->direction = route;
 }
 
-MATCH static bool func_801B8C64(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode) {
-    s16 value;
+/* func_801B8C64 */
+MATCH static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode) {
+    s16 climb;
 
-    value         = Area_HeightReadStep(pos_x, pos_y, probe_mode & BYTE_MASK);
-    *distance_out = value;
-    if (SP_REF(u8, 0x0u) != 0 && value >= 0x41 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(pos_x, pos_y)) {
+    climb         = Area_HeightReadStep(pos_x, pos_y, probe_mode & BYTE_MASK);
+    *distance_out = climb;
+    if (SP_REF(u8, 0x0u) != 0 && climb >= 0x41 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(pos_x, pos_y)) {
         return 0;
     }
     *distance_out = Area_HeightRead(pos_x, pos_y);

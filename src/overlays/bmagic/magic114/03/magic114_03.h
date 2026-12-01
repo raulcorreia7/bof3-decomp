@@ -11,7 +11,8 @@ extern Callback D_801EEC04[];
 extern s32      D_801F11F4[][2];
 extern Callback D_801F1230[];
 
-void func_800AF0F8(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
+/* func_800AF0F8 */
+void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
 /* func_801EF280 */
 void BMagic_FireWhipDrawTriangle(s32* values);
 /* func_801F0FBC */

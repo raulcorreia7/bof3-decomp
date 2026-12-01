@@ -8,12 +8,13 @@ MATCH static void Area_RunMode_801F31E8(void) {
     SYS_DISPATCH_BYTE(D_801F3ED8 + 0xC, SELF(Actor)->header.mode);
 }
 
-MATCH static void func_801F322C(void) {
+/* func_801F322C */
+MATCH static void Area_ParchRingStart(void) {
     Actor* work;
     Actor* next;
 
     work           = SELF(Actor);
-    work->unk_32   = g_Actors[2].unk_32;
+    work->sort_key = g_Actors[2].sort_key;
     work->timer    = 20;
     next           = SELF(Actor);
     next->vel.x    = 0;
@@ -23,7 +24,8 @@ MATCH static void func_801F322C(void) {
     next->header.mode++;
 }
 
-MATCH static void func_801F3284(void) {
+/* func_801F3284 */
+MATCH static void Area_ParchRingGrow(void) {
     u16* cell;
     u8   timer;
 
@@ -31,7 +33,7 @@ MATCH static void func_801F3284(void) {
     *cell += 0xF00;
     SELF(Actor)->vel.x += 15;
     SELF(Actor)->vel.y += 10;
-    func_801F3400(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->vel.x, SELF(Actor)->vel.y);
+    Area_ParchRingDraw(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->vel.x, SELF(Actor)->vel.y);
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if (timer == 0) {
         SELF(Actor)->timer = 60;
@@ -45,21 +47,23 @@ MATCH static void func_801F333C(void) {
 
     cell = &D_801469EA;
     *cell += 0xF00;
-    func_801F3400(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->vel.x, SELF(Actor)->vel.y);
+    Area_ParchRingDraw(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->vel.x, SELF(Actor)->vel.y);
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if (timer == 0) {
         SELF(Actor)->header.mode++;
     }
 }
 
-MATCH static void func_801F33CC(void) {
-    g_Actors[2].unk_32 = SELF(Actor)->unk_32;
+/* func_801F33CC */
+MATCH static void Area_ParchRingEnd(void) {
+    g_Actors[2].sort_key = SELF(Actor)->sort_key;
     Actor_Clear();
 }
 
 /* Draws a 32-wedge triangle fan around the screen point, alternating red and white with the frame
  * clock, and files it into the actor's cell. */
-MATCH void func_801F3400(s16 x, s16 y, s16 radius_x, s16 radius_y) {
+/* func_801F3400 */
+MATCH void Area_ParchRingDraw(s16 x, s16 y, s16 radius_x, s16 radius_y) {
     POLY_F3* prim;
     Vec2U16  point;
     u16      angle;
@@ -155,8 +159,8 @@ MATCH static void Area_ParchSpawnType3AtMember2(void) {
     selection = D_801F3ED8[0x28u + index];
     result    = Actor_ClaimSlot(3, 0, selection, x, y);
     if ((u8)result != GAME_NONE) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -192,8 +196,8 @@ MATCH static void Area_ParchSpawnType1AtMember1(void) {
     selection = D_801F3ED8[0x28u + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -213,8 +217,8 @@ MATCH static void Area_ParchSpawnType1AtMember2(void) {
     selection = D_801F3ED8[0x28u + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -234,8 +238,8 @@ MATCH static void Area_ParchSpawnType4AtMember1(void) {
     selection = D_801F3ED8[0x34u + index];
     result    = Actor_ClaimSlot(4, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -255,8 +259,8 @@ MATCH static void Area_ParchSpawnType4AtMember2(void) {
     selection = D_801F3ED8[0x34u + index];
     result    = Actor_ClaimSlot(4, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -276,8 +280,8 @@ MATCH static void Area_ParchSpawnType5AtMember1(void) {
     selection = D_801F3ED8[0x34u + index];
     result    = Actor_ClaimSlot(5, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -297,8 +301,8 @@ MATCH static void Area_ParchSpawnType5AtMember2(void) {
     selection = D_801F3ED8[0x34u + index];
     result    = Actor_ClaimSlot(5, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -314,7 +318,8 @@ MATCH static void Area_ParchStartEvent3F(void) {
     g_SceneEventState.selection = 0;
 }
 
-MATCH void func_801F3CD0(void) {
+/* func_801F3CD0 */
+MATCH void Area_ParchGiveItemEvent(void) {
     u8* record;
 
     switch (g_ScenarioState.step) {

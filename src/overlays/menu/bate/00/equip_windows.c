@@ -582,7 +582,8 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
 
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.h"
 
-MATCH static void func_801D31B0(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(D_801D8B48, D_801D8B4C, D_801D8984)}
+/* func_801D31B0 */
+MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(D_801D8B48, D_801D8B4C, D_801D8984)}
 #include "overlays/menu/shared/Menu_DrawCursorFrame.h"
 
 #include "shared/Menu_DrawPortrait.h"

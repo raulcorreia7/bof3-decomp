@@ -14,7 +14,7 @@ MATCH void Party_WalkExitBegin(void) {
     g_AreaWalkFlags |= AREA_WALK_ENTRY_ACTIVE;
     Script_Request((SELF(Actor)->direction + 8));
     SELF(Actor)->timer   = 0;
-    SELF(Actor)->unk_0A  = 0;
+    SELF(Actor)->counter = 0;
     SELF(Actor)->work[0] = (SELF(Actor)->work[0] + 1);
 }
 
@@ -24,8 +24,8 @@ MATCH void Party_WalkExit(void) {
     u8 step;
 
     if (SELF(Actor)->timer == 0) {
-        step                = SELF(Actor)->unk_0A + 1;
-        SELF(Actor)->unk_0A = step;
+        step                 = SELF(Actor)->counter + 1;
+        SELF(Actor)->counter = step;
         if (step == 3) {
             g_GameStateIndex = GAME_REQUEST_AREA_CHANGE;
         }
@@ -42,11 +42,11 @@ MATCH void Party_WalkEnterBegin(void) {
     if (SELF(Actor)->voice_flags.scene_flag != 0) {
         SELF(Actor)->pos.x.fixed -= g_FacingOffsets[SELF(Actor)->direction].x * 0x60;
         SELF(Actor)->pos.y.fixed -= g_FacingOffsets[SELF(Actor)->direction].y * 0x60;
-        SELF(Actor)->unk_0A = 7;
+        SELF(Actor)->counter = 7;
     } else {
         SELF(Actor)->pos.x.fixed -= g_FacingOffsets[SELF(Actor)->direction].x * 0x40;
         SELF(Actor)->pos.y.fixed -= g_FacingOffsets[SELF(Actor)->direction].y * 0x40;
-        SELF(Actor)->unk_0A = 5;
+        SELF(Actor)->counter = 5;
     }
     SELF(Actor)->timer                             = 0;
     COORD_INT(SELF(Actor)->pos.z)                  = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
@@ -80,8 +80,8 @@ MATCH void Party_WalkEnter(void) {
     u8* record;
 
     if (SELF(Actor)->timer == 0) {
-        delay               = SELF(Actor)->unk_0A - 1;
-        SELF(Actor)->unk_0A = delay;
+        delay                = SELF(Actor)->counter - 1;
+        SELF(Actor)->counter = delay;
         if ((delay & BYTE_MASK) == 0) {
             if (SELF(Actor)->work[2] == 0) {
                 g_AreaWalkFlags &= ~AREA_WALK_ENTRY_ACTIVE;
@@ -95,7 +95,7 @@ MATCH void Party_WalkEnter(void) {
             ACTOR_CLEAR_STEP();
             SELF(Actor)->work[0] = 0;
             SELF(Actor)->timer   = 0;
-            SELF(Actor)->unk_0A  = 0;
+            SELF(Actor)->counter = 0;
             Script_Request(SELF(Actor)->direction);
             return;
         }

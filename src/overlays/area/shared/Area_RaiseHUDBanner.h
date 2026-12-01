@@ -15,7 +15,7 @@ MATCH static void Area_RaiseHUDBanner(void) {
         actor->work[0]++;
     }
 
-    if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
+    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
         goto force;
     }
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {

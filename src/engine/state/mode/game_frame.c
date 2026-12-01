@@ -7,8 +7,8 @@ MATCH void Game_RunSceneFrame(void) {
     Camera_Update();
     func_80167910();
     Area_UpdateParty();
-    func_801BDAB8();
-    func_80167E00();
+    Area_QueuePartyDraw();
+    Area_AssignDrawLayers();
     Actor_DispatchAll();
     Actor_PaletteFadesApply();
     Area_SceneDraw();
@@ -21,10 +21,11 @@ MATCH void Game_MenuUpdateFrame(void) {
     UI_PanelUpdateTasks();
 }
 
-MATCH void func_80199398(void) {
+/* func_80199398 */
+MATCH void Game_RunFieldFrame(void) {
     Camera_Update();
     Area_UpdateParty();
-    func_801BDAB8();
+    Area_QueuePartyDraw();
     Area_QueueActors();
     Actor_DispatchAll();
     Area_SceneDraw();

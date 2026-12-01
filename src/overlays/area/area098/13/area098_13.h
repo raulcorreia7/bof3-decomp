@@ -77,7 +77,8 @@ extern u8 D_8014554C[];
 void        GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);
 /* func_801F48E8 */
 void        Area_DrawYellowLine(s32* from, s32* to, u8 intensity);
-void        func_801F4BC0(FallingSpark* slot);
+/* func_801F4BC0 */
+void        Area_DeisDrawMote(FallingSpark* slot);
 /* func_801F4DBC */
 void        Area_DeisInitMote(FallingSpark* slot);
 /* func_801F4E7C */

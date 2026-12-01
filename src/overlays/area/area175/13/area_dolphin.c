@@ -270,7 +270,7 @@ MATCH static void func_801F4248(void) {
 
     scratchpad    = SP_PTR(void*, 0u);
     work          = scratchpad[0x44u / sizeof(void*)];
-    work->unk_0A  = 0x20;
+    work->counter = 0x20;
     work          = g_Self;
     work->work[1] = 1;
 }
@@ -280,11 +280,11 @@ MATCH static void func_801F426C(void) {
     Actor* check;
 
     work = SELF(Actor);
-    work->unk_0A--;
-    if (work->unk_0A != 0) {
+    work->counter--;
+    if (work->counter != 0) {
         check = SELF(Actor);
-        check->pos.x.fixed += D_801F5378[check->unk_0A & 0xF] << 11;
-        check->pos.y.fixed -= D_801F5378[check->unk_0A & 0xF] << 11;
+        check->pos.x.fixed += D_801F5378[check->counter & 0xF] << 11;
+        check->pos.y.fixed -= D_801F5378[check->counter & 0xF] << 11;
         g_CurrentActor->unk_7E -= 2;
     } else {
         SELF(Actor)->work[1] = 0;

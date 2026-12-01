@@ -5,17 +5,17 @@ MATCH u8 Battle_RestoreItem(u32 counter_index, u32 packed_value) {
     u32   table_index;
     char* counter_table;
     char* value_table;
-    char* ptr;
+    char* counter_ptr;
     char  counter;
 
     table_index   = (packed_value >> 6) & 0x3FCu;
     counter_table = *(char**)((char*)g_ItemCategoryCounts + table_index);
-    ptr           = counter_table + (counter_index & BYTE_MASK);
-    counter       = *ptr;
+    counter_ptr   = counter_table + (counter_index & BYTE_MASK);
+    counter       = *counter_ptr;
     if (counter == 'c') {
         return 1u;
     }
-    *ptr                                   = counter + 1;
+    *counter_ptr                           = counter + 1;
     value_table                            = *(char**)((char*)g_ItemCategoryIds + table_index);
     value_table[counter_index & BYTE_MASK] = packed_value;
     return 0u;
@@ -42,7 +42,7 @@ MATCH u8 Battle_PlayVoiceLine(u16 entry_id, u32 table_index) {
     u32* entry;
     u32  id;
 
-    table = *(u32**)((char*)D_800B6178 + ((table_index & BYTE_MASK) << 2));
+    table = (u32*)g_BattleVoiceLists[table_index & BYTE_MASK];
     if (table == (u32*)0) {
         /* no table for this type */
         goto no_match;

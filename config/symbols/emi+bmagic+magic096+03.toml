@@ -27,6 +27,6 @@ Effect_SetActorMatrix = { addr = 0x801EFA8C, type = "func", source = "Sets the a
 BMagic_BlizzardShardDrawFan = { addr = 0x801EFB3C, type = "func", source = "Blizzard effect routine: shard draw fan. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DrawGlowRing = { addr = 0x801EFDF4, type = "func", source = "draws 8 additive POLY_G4 quads in a ring that grows with the effect timer (byte 0x0A), coloured at the inner edge, at the effect cell, in magic096 (Blizzard)" }
 BMagic_BlizzardTargetCenter = { addr = 0x801F0164, type = "func", source = "Sums the cell positions of the unblocked targets on the targeted side for the effect centre in magic096 (Blizzard)." }
-g_BMagicBlizzardShardGrowStepHandlers = { addr = 0x801F0488, source = "routine table dispatched by BMagic_BlizzardShardGrow (Step byte)" }
+g_BMagicBlizzardShardGrowLimits = { addr = 0x801F0488, source = "count at which BMagic_BlizzardShardGrow stops growing the shard, indexed by the effect variant" }
 D_801F0498 = { addr = 0x801F0498, source = "Per-index byte of the magic096 effect: the start count its queued handler takes." }
 g_BMagicEffectModeHandlers = { addr = 0x801F04A8, source = "Handlers of magic096 (Blizzard), run by header.mode (byte 0x01)." }

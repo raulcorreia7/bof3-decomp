@@ -6,9 +6,11 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern u32* D_80142F94[][2];
+/* D_80142F94 */
+extern u32* g_AreaCellPacketTails[][2];
 
-void      func_801F3288(u8 size);
-extern u8 D_801F3330[];
+/* func_801F3288 */
+static void Area_ReservePrimBytes(u8 size);
+extern u8   D_801F3330[];
 
 #endif

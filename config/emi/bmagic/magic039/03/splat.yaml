@@ -18,9 +18,9 @@ segments:
     vram: 0x801F0404
     align: 4
     subsegments:
-      - [0x1804, bin, g_BMagicFocusAuraDrawDiscStepHandlers]
-      - [0x180C, bin, g_BMagicFocusMoteDrawStepHandlers]
-      - [0x1814, bin, g_BMagicFocusAuraDrawRingStepHandlers]
+      - [0x1804, bin, g_BMagicFocusAuraDiscColors]
+      - [0x180C, bin, g_BMagicFocusMoteColors]
+      - [0x1814, bin, g_BMagicFocusAuraRingColors]
       - [0x181C, bin, D_801F041C]
       - [0x1824, bin, g_BMagicEffectModeHandlers]
   - [0x182C]

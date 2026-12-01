@@ -8,15 +8,15 @@ MATCH static void Area_CountHUDBannerHold(void) {
     Actor* work;
 
     work = SELF(Actor);
-    if (work->param.unk_0B == 0) {
+    if (work->param.value == 0) {
         work->timer++;
         work = SELF(Actor);
         if (work->timer >= 90) {
-            work->param.unk_0B++;
+            work->param.value++;
         }
     }
 
-    if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
+    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
         goto bump;
     }
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {

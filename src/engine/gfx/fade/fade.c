@@ -65,33 +65,33 @@ MATCH void GFX_FadeFromWhite(void) {
 /* func_8014EF80 */
 MATCH void GFX_ZoomToBlackSlow(void) {
     s32  flag;
-    u16* level;
-    u16  value;
-    u16  first_coordinate;
-    u16  second_coordinate;
-    u16  countdown;
+    u16* angle;
+    u16  fade_level;
+    u16  angle_x;
+    u16  angle_z;
+    u16  offset_z;
 
-    flag  = 2;
-    level = (u16*)&g_AreaCameraAngle.vx;
-    value = 0;
+    flag       = 2;
+    angle      = (u16*)&g_AreaCameraAngle.vx;
+    fade_level = 0;
 
 loop:
-    if ((GFX_FadeUpdateScreen(&value, 0x400, 1, GFX_LAYER_TOP, flag) & BYTE_MASK) == 0) {
-        first_coordinate         = level[0];
-        countdown                = g_AreaCameraOffsetZ;
+    if ((GFX_FadeUpdateScreen(&fade_level, 0x400, 1, GFX_LAYER_TOP, flag) & BYTE_MASK) == 0) {
+        angle_x                  = angle[0];
+        offset_z                 = g_AreaCameraOffsetZ;
         g_AreaCameraRefreshCount = flag;
-        first_coordinate += 0xB;
-        level[0] = first_coordinate;
+        angle_x += 0xB;
+        angle[0] = angle_x;
         /* FAKE: hold the second coordinate load after the first store. */
         do {
-            second_coordinate = level[2];
+            angle_z = angle[2];
         } while (0);
-        countdown -= 0x32;
+        offset_z -= 0x32;
         /* FAKE: hold the count store ahead of the coordinate add. */
         do {
-            g_AreaCameraOffsetZ = countdown;
+            g_AreaCameraOffsetZ = offset_z;
         } while (0);
-        level[2] = second_coordinate + 0xB;
+        angle[2] = angle_z + 0xB;
         SYS_ThreadWait(1);
         /* Retail keeps this spin as a goto loop (as in GFX_SpinToBlack). */
         goto loop;
@@ -159,7 +159,8 @@ MATCH void GFX_ZoomFromBlackSlow(void) {
 }
 
 /* Arms the fade timer and mode byte, then calls GFX_FadeRunBlack with delta -0x800, semi-transparency 1 and order 0. */
-MATCH void func_8014F16C(void) {
+/* func_8014F16C */
+MATCH void GFX_StartBlackFade(void) {
     g_AreaCameraOffsetZ      = 0x5DC;
     g_AreaCameraRefreshCount = 2;
     GFX_FadeRunBlack(-0x800, 1, 0);
@@ -193,33 +194,33 @@ MATCH void GFX_FadeFromWhiteSlower(void) {
 /* func_8014F24C */
 MATCH void GFX_ZoomToBlackSlower(void) {
     s32  flag;
-    u16* level;
-    u16  value;
-    u16  first_coordinate;
-    u16  second_coordinate;
-    u16  countdown;
+    u16* angle;
+    u16  fade_level;
+    u16  angle_x;
+    u16  angle_z;
+    u16  offset_z;
 
-    flag  = 2;
-    level = (u16*)&g_AreaCameraAngle.vx;
-    value = 0;
+    flag       = 2;
+    angle      = (u16*)&g_AreaCameraAngle.vx;
+    fade_level = 0;
 
 loop:
-    if ((GFX_FadeUpdateScreen(&value, 0x200, 1, GFX_LAYER_TOP, flag) & BYTE_MASK) == 0) {
-        first_coordinate         = level[0];
-        countdown                = g_AreaCameraOffsetZ;
+    if ((GFX_FadeUpdateScreen(&fade_level, 0x200, 1, GFX_LAYER_TOP, flag) & BYTE_MASK) == 0) {
+        angle_x                  = angle[0];
+        offset_z                 = g_AreaCameraOffsetZ;
         g_AreaCameraRefreshCount = flag;
-        first_coordinate += 0xB;
-        level[0] = first_coordinate;
+        angle_x += 0xB;
+        angle[0] = angle_x;
         /* FAKE: hold the second coordinate load after the first store. */
         do {
-            second_coordinate = level[2];
+            angle_z = angle[2];
         } while (0);
-        countdown -= 0x32;
+        offset_z -= 0x32;
         /* FAKE: hold the count store ahead of the coordinate add. */
         do {
-            g_AreaCameraOffsetZ = countdown;
+            g_AreaCameraOffsetZ = offset_z;
         } while (0);
-        level[2] = second_coordinate + 0xB;
+        angle[2] = angle_z + 0xB;
         SYS_ThreadWait(1);
         /* Retail keeps this spin as a goto loop (as in GFX_SpinToBlack). */
         goto loop;
@@ -295,16 +296,16 @@ MATCH void GFX_FadeToBlackSlowest(void) {
 /* func_8014F460 */
 MATCH void GFX_SpinToBlack(void) {
     s32  flag;
-    u16* level;
-    u16  value;
+    u16* angle;
+    u16  fade_level;
 
-    flag  = 2;
-    level = (u16*)&g_AreaCameraAngle.vz;
-    value = 0;
+    flag       = 2;
+    angle      = (u16*)&g_AreaCameraAngle.vz;
+    fade_level = 0;
 
 loop:
-    if ((GFX_FadeUpdateScreen(&value, 0x800, 1, GFX_LAYER_TOP, flag) & BYTE_MASK) == 0) {
-        *level = (*level + 0x20) & ANGLE_MASK;
+    if ((GFX_FadeUpdateScreen(&fade_level, 0x800, 1, GFX_LAYER_TOP, flag) & BYTE_MASK) == 0) {
+        *angle = (*angle + 0x20) & ANGLE_MASK;
         SYS_ThreadWait(1);
         /* Retail keeps this spin as a goto loop (as in GFX_FadeRunWhite). */
         goto loop;

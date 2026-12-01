@@ -7,7 +7,9 @@ MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* Area_LiftCameraStart */
+/* func_801F2C48 */
+MATCH void Area_LiftCameraStart(void) {
     u8* work;
 
     g_AreaCameraOffsetZ      = 0x1C80;
@@ -28,7 +30,9 @@ MATCH static void Area_DrawScreenTintOp(void) {
     Area_DrawScreenTint();
 }
 
-MATCH static void func_801F2CD4(void) {
+/* Area_LiftCameraPull */
+/* func_801F2CD4 */
+MATCH static void Area_LiftCameraPull(void) {
     s8 value;
     u8 value2;
 
@@ -65,7 +69,7 @@ MATCH void Area_DrawScreenTint(void) {
 
 #include "overlays/area/shared/Actor_PlaceAtFocus.h"
 
-static void func_801F3140(s8 span);
+static void Area_LiftDustSpawn(s8 span);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2EFC */
@@ -80,7 +84,7 @@ MATCH static void func_801F2F40(void) {
         SND_SEPlay(1);
         SELF(Actor)->work[1]++;
     }
-    func_801F3140(-4);
+    Area_LiftDustSpawn(-4);
     g_ScriptState->cursor -= 2;
 }
 
@@ -93,7 +97,7 @@ MATCH static void func_801F2FC4(void) {
     if (g_PartyActors[0].pos.x.fixed < (g_AreaScrollTargetX + TO_COORD(2))) {
         g_PartyActors[0].unk_78 = 3;
     }
-    func_801F3140(-3);
+    Area_LiftDustSpawn(-3);
     g_ScriptState->cursor -= 2;
 }
 
@@ -106,17 +110,19 @@ MATCH static void func_801F3068(void) {
     if (g_PartyActors[0].pos.x.fixed < g_AreaScrollTargetX + TO_COORD(2)) {
         g_PartyActors[0].unk_78 = 3;
     }
-    func_801F3140(-2);
+    Area_LiftDustSpawn(-2);
     g_ScriptState->cursor -= 2;
 }
 
 MATCH static void func_801F3108(void) {
-    func_801F3140(-1);
+    Area_LiftDustSpawn(-1);
     g_ScriptState->cursor = (g_ScriptState->cursor - 2);
 }
 
 /* Every fourth frame, two spawned actors of type 0x37 one unit either side of the scroll target. */
-MATCH static void func_801F3140(s8 span) {
+/* Area_LiftDustSpawn */
+/* func_801F3140 */
+MATCH static void Area_LiftDustSpawn(s8 span) {
     u8  slot;
     u8  i;
     s32 y;
@@ -246,7 +252,9 @@ MATCH static void Area_SceneRunEvent(void) {
     }
 }
 
-MATCH static void func_801F36CC(void) {
+/* Area_LiftRideInit */
+/* func_801F36CC */
+MATCH static void Area_LiftRideInit(void) {
     s32 y;
     s32 x;
 

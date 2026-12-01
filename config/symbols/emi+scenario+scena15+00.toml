@@ -20,6 +20,7 @@ Area_AddSpark = { addr = 0x801F75D8, type = "func", source = "Adds one falling s
 Scene_DrawSparks = { addr = 0x801F7748, type = "func", source = "Falls and draws every active light pillar spark, retiring one below the task; returns whether any remain." }
 Scene_RunActorMode = { addr = 0x801F77F8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_DarkenRun = { addr = 0x801F7900, type = "func", source = "draws the darken layer" }
+Scene_TintFadeOutStep = { addr = 0x801F7920, type = "func", source = "lowers the tint by 2 per frame and advances the step at zero" }
 Scene_ModeIdle_801F79BC = { addr = 0x801F79BC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_DrawDarkenLayer = { addr = 0x801F79C4, type = "func", source = "screen tint layer 3 with a subtractive tpage" }
 Scene_RunActorMode_801F7AA8 = { addr = 0x801F7AA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
@@ -30,6 +31,8 @@ Scene_GlowDrawBright = { addr = 0x801F7FFC, type = "func", source = "draws the g
 Scene_GlowDraw = { addr = 0x801F81D8, type = "func", source = "draws the glow POLY_GT4 with the tint corners" }
 Scene_GlowProject = { addr = 0x801F83AC, type = "func", source = "projects the glow actor to the screen" }
 Scene_RunActorMode_801F8488 = { addr = 0x801F8488, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_PartySetup = { addr = 0x801F84CC, type = "func", source = "runs the scenario party setup macro" }
+Scene_TintFadeInStep = { addr = 0x801F8548, type = "func", source = "raises the tint by 4 per frame up to 0x7C and advances the script variable" }
 Scene_DarkenPartyRun = { addr = 0x801F85F0, type = "func", source = "draws the darken layer and tints the party except Ryu" }
 Scene_TintPartyExceptRyu = { addr = 0x801F8704, type = "func", source = "shades every party member that is not the adult Ryu by the actor tint" }
 Scene_RunActorMode_801F87B4 = { addr = 0x801F87B4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }

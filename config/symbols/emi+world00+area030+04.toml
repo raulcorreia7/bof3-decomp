@@ -68,6 +68,8 @@ Fishing_PromptShrinkGlyphs = { addr = 0x801D41E4, type = "func", source = "step 
 Fishing_CatchPageRun = { addr = 0x801D42A0, type = "func", source = "runs the Data page actor: g_FishingStepHandlers[handler_index_01]" }
 Fishing_InitCursor = { addr = 0x801D42E4, type = "func", source = "Sets the cursor actor direction, timer and option flags and advances the handler index." }
 Fishing_StepPanelBack = { addr = 0x801D4378, type = "func", source = "Steps the panel back one cursor row and draws the frame and rows." }
+Fishing_DrawCue0 = { addr = 0x801D4570, type = "func", source = "draws fishing cue 0" }
+Fishing_DrawCue1 = { addr = 0x801D45F8, type = "func", source = "draws fishing cue 1" }
 Fishing_ShopPageSlideIn = { addr = 0x801D4680, type = "func", source = "slides the shop panels in with the timer and picks the next step by cue_index" }
 Fishing_CatchPageNext = { addr = 0x801D4884, type = "func", source = "Data page step: finds the next recorded fish in g_FishingBestCatch (key_3E) and starts the page slide" }
 Fishing_CatchPageSlideIn = { addr = 0x801D4984, type = "func", source = "timer counts down moving the catch rows in" }
@@ -152,7 +154,9 @@ Fishing_LureConsume = { addr = 0x801DC4B8, type = "func", source = "removes one 
 Fishing_FailWaitBanner = { addr = 0x801DC514, type = "func", source = "waits for banner mode 3 then requests banner type 3" }
 Fishing_EndWait = { addr = 0x801DC568, type = "func", source = "waits for the confirm button while the animation loops" }
 Fishing_RunSubStep_801DC590 = { addr = 0x801DC590, type = "func", source = "dispatch table indexed by the actor unk_03" }
+Fishing_AdvanceToSubState4 = { addr = 0x801DC5D4, type = "func", source = "advances the fishing sub-state to 4" }
 Fishing_RunSubStep_801DC64C = { addr = 0x801DC64C, type = "func", source = "dispatch table indexed by the actor unk_03" }
+Fishing_AdvanceToSubState5 = { addr = 0x801DC690, type = "func", source = "advances the fishing sub-state to 5" }
 Fishing_RunSubStep_801DC708 = { addr = 0x801DC708, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Fishing_EntryStart = { addr = 0x801DC74C, type = "func", source = "Once the window is idle, sets the scroll, resets actors, fades in and starts the script." }
 Fishing_EntryEnd = { addr = 0x801DC7EC, type = "func", source = "Once the window is idle, sets mode 1 and clears the sub index and flag." }

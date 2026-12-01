@@ -177,7 +177,7 @@ MATCH static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count) {
     u8 i;
     u8 a;
     u8 b;
-    u8 temp;
+    u8 held;
 
     for (i = 0; i < 16; i++) {
         order[i] = i;
@@ -185,9 +185,9 @@ MATCH static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count) {
     for (i = 0; i < 16; i++) {
         a        = RANDOM_MASK(0xF);
         b        = RANDOM_MASK(0xF);
-        temp     = order[a];
+        held     = order[a];
         order[a] = order[b];
-        order[b] = temp;
+        order[b] = held;
     }
     for (i = 0; i < count; i++) {
         Area_DesertBattlefieldQuadSpriteSpawn(order[i]);

@@ -82,7 +82,8 @@ MATCH void Game_UpdateClock(void) {
     }
 }
 
-MATCH void func_80198F1C(void) {
+/* func_80198F1C */
+MATCH void Game_CameraOrbitByPad(void) {
     if ((g_PadStates[0].held & g_InputMasks[FIELD_INPUT_VIEW]) == 0) {
         if (g_AreaCameraAngle.vz >= ANGLE_45 + 1) {
             D_80143BB1 = 0;

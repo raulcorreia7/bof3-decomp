@@ -38,13 +38,13 @@ MATCH void Battle_UpdateMemberActEffect(void) {
 /* func_800A8450 */
 MATCH static void Battle_EffectActivateMember(void) {
     volatile u8* selection_index;
-    u8           value;
+    u8           step;
 
     selection_index                              = &g_Battle.active_battler;
     g_Game.members[*selection_index].header.mode = 6u;
-    value                                        = 4u;
-    g_Game.members[*selection_index].header.step = value;
-    g_Game.members[*selection_index].sub.step    = value;
+    step                                         = 4u;
+    g_Game.members[*selection_index].header.step = step;
+    g_Game.members[*selection_index].sub.step    = step;
     g_Game.members[*selection_index].pick.work   = 0u;
     SELF(PartyMember)->header.mode++;
 }

@@ -21,26 +21,26 @@ MATCH s32 Actor_FindFreeField(void) {
 MATCH u16 Actor_ReadState(void) {
     Actor* record;
     u8*    entry;
-    u32    value;
-    s32    result;
+    u32    pc;
+    s32    next_pc;
 
     record = SELF(Actor);
     if (record->unk_4A == 1) {
-        value = record->script_pc;
-        if (((u16)value >> 1) == record->unk_49) {
-            result = 2;
+        pc = record->script_pc;
+        if (((u16)pc >> 1) == record->unk_49) {
+            next_pc = 2;
         } else {
-            entry = record->script + (u16)value;
+            entry = record->script + (u16)pc;
             if (*entry >= 0x80) {
-                result = (entry[1] << 1) + 2;
+                next_pc = (entry[1] << 1) + 2;
             } else {
-                result = value + 2;
+                next_pc = pc + 2;
             }
         }
     } else {
-        result = record->script_pc;
+        next_pc = record->script_pc;
     }
-    return result;
+    return next_pc;
 }
 
 /* Claims the free record slot reported by Actor_FindFreeSpawned and fills its header, the two signed words, the id byte and the two halfword fields. */

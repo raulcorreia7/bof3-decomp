@@ -280,7 +280,7 @@ MATCH static void Area_MyriaStationPanelPlace(void) {
     s32 index;
 
     index                         = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->param.unk_0B     = index;
+    SELF(Actor)->param.value      = index;
     COORD_INT(SELF(Actor)->pos.x) = D_801F5304[index].x;
     COORD_INT(SELF(Actor)->pos.y) = D_801F5304[index].y;
     SELF(Actor)->direction        = D_801F5308[index];
@@ -398,7 +398,7 @@ MATCH static void Area_MyriaStationPanelDraw(s32 mode, s32 value) {
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
                       &flag);
-        Area_ApplyTileToQuad(D_801F5358[SELF(Actor)->param.unk_0B][mode][i], prim, 1);
+        Area_ApplyTileToQuad(D_801F5358[SELF(Actor)->param.value][mode][i], prim, 1);
         i++;
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)value, sizeof(POLY_FT4));
     } while (i < 3);
@@ -573,7 +573,8 @@ MATCH static void func_801F4BB0(void) {
     }
 }
 
-MATCH void func_801F4C84(void) {
+/* func_801F4C84 */
+MATCH void Area_AfterSamplesEvent(void) {
     switch (g_SceneEventState.step) {
         case 0:
             Scene_SetupParty(0);
@@ -614,7 +615,8 @@ MATCH void func_801F4C84(void) {
     }
 }
 
-MATCH s32 func_801F4DF8(s32 entry_x, s32 entry_y) {
+/* func_801F4DF8 */
+MATCH s32 Area_MyriaStationArriveHook(s32 entry_x, s32 entry_y) {
     if ((g_GameCellType == 1 && entry_y == TO_COORD(70) && FIX_INT(entry_x) >= 17 && FIX_INT(entry_x) <= 19) ||
         (g_GameCellType == 2 && entry_y == TO_COORD(96) && FIX_INT(entry_x) >= 48 && FIX_INT(entry_x) <= 50)) {
         Scene_StartEvent(0x26, 0);
@@ -623,7 +625,8 @@ MATCH s32 func_801F4DF8(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH static void func_801F4E90(void) {
+/* func_801F4E90 */
+MATCH static void Area_MyriaStationInit(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 88) != 0) {
         g_SceneEventState.mode = 0x26;
         g_SceneEventState.step = 0xA;

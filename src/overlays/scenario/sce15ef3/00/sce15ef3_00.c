@@ -137,7 +137,7 @@ MATCH static void Scene_Scenario15BeamStart(void) {
     SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed)) + TO_COORD(0x800);
     SELF(Actor)->screen_x    = 0x80;
     SELF(Actor)->screen_y    = 0x180;
-    SELF(Actor)->unk_32      = 0;
+    SELF(Actor)->sort_key    = 0;
     SELF(Actor)->timer       = 8;
     SELF(Actor)->header.mode++;
     Camera_SetMatrix(&camera);
@@ -147,7 +147,7 @@ MATCH static void Scene_Scenario15BeamStart(void) {
     Camera_ProjectPoint(point, &start);
     point[2] -= TO_COORD(256);
     Camera_ProjectPoint(point, &end);
-    SELF(Actor)->unk_32 = ratan2(end.vy - start.vy, end.vx - start.vx) + ANGLE_90;
+    SELF(Actor)->sort_key = ratan2(end.vy - start.vy, end.vx - start.vx) + ANGLE_90;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
 }
 
@@ -499,7 +499,7 @@ MATCH static void Scene_Scenario15BeamDrawRing(void) {
     pos.z = SELF(Actor)->pos.z.fixed;
     x     = SELF(Actor)->screen_x;
     y     = SELF(Actor)->screen_y;
-    angle = SELF(Actor)->unk_32;
+    angle = SELF(Actor)->sort_key;
     Scene_Scenario15BeamDrawRingFan(&pos, x, y, angle, 192, 0);
 }
 

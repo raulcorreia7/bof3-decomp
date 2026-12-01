@@ -1,7 +1,7 @@
 /* area139: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area139_13.h"
 
-static void func_801F36DC(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
+static void Area_LineEffectDrawRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
@@ -9,7 +9,8 @@ MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_LineEffectStart(void) {
     Actor* work;
     u8     step;
 
@@ -27,31 +28,32 @@ MATCH void func_801F2C48(void) {
 }
 
 /* Sets the platform actor's start height and sweeps it up two steps, then raises the scene flag. */
-MATCH static void func_801F2CE0(void) {
+/* func_801F2CE0 */
+MATCH static void Area_LineEffectAlongZ(void) {
     u8 i;
 
     SELF(Actor)->work[3]          = 0;
     SELF(Actor)->vel.x            = TO_COORD(92);
-    SELF(Actor)->unk_18           = TO_COORD(92);
+    SELF(Actor)->vars[0]          = TO_COORD(92);
     SELF(Actor)->vel.y            = TO_COORD_HALF(9);
-    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->vel.x, (SELF(Actor)->unk_1C + SELF(Actor)->vel.y) / 2);
-    func_801F308C(0);
+    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->vel.x, (SELF(Actor)->vars[1] + SELF(Actor)->vel.y) / 2);
+    Area_LineEffectPushParty(0);
 
     for (i = 0; i < 2; i++) {
-        SELF(Actor)->unk_1C      = SELF(Actor)->vel.y + TO_COORD(2);
+        SELF(Actor)->vars[1]     = SELF(Actor)->vel.y + TO_COORD(2);
         SELF(Actor)->pos.x.fixed = SELF(Actor)->vel.x;
         SELF(Actor)->gravity     = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 256);
         SELF(Actor)->vel.z       = SELF(Actor)->gravity;
-        SELF(Actor)->pos.y.fixed = (SELF(Actor)->vel.y + SELF(Actor)->unk_1C) / 2;
-        func_801F3288(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
+        SELF(Actor)->pos.y.fixed = (SELF(Actor)->vel.y + SELF(Actor)->vars[1]) / 2;
+        Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
 
         SELF(Actor)->gravity = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 512);
         SELF(Actor)->vel.z   = SELF(Actor)->gravity;
-        func_801F3288(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
-        func_801F3A7C(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
+        Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
+        func_801F3A7C(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
 
-        SELF(Actor)->vel.y = SELF(Actor)->unk_1C;
-        SELF(Actor)->unk_1C += TO_COORD(2);
+        SELF(Actor)->vel.y = SELF(Actor)->vars[1];
+        SELF(Actor)->vars[1] += TO_COORD(2);
     }
 
     if (SYS_TestFlag(g_SceneEventFlags, 0x5C) != 0) {
@@ -61,31 +63,32 @@ MATCH static void func_801F2CE0(void) {
 }
 
 /* Sweeps the platform actor two steps from its start cell and raises the scene flag. */
-MATCH static void func_801F2E68(void) {
+/* func_801F2E68 */
+MATCH static void Area_LineEffectAlongX(void) {
     u8 i;
 
     SELF(Actor)->work[3]          = 0;
     SELF(Actor)->vel.x            = TO_COORD_HALF(61);
-    SELF(Actor)->unk_1C           = TO_COORD(68);
+    SELF(Actor)->vars[1]          = TO_COORD(68);
     SELF(Actor)->vel.y            = TO_COORD(68);
-    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample((SELF(Actor)->vel.x + SELF(Actor)->unk_18) / 2, SELF(Actor)->vel.y);
-    func_801F308C(1);
+    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample((SELF(Actor)->vel.x + SELF(Actor)->vars[0]) / 2, SELF(Actor)->vel.y);
+    Area_LineEffectPushParty(1);
 
     for (i = 0; i < 2; i++) {
-        SELF(Actor)->unk_18      = SELF(Actor)->vel.x + TO_COORD(2);
-        SELF(Actor)->pos.x.fixed = (SELF(Actor)->vel.x + SELF(Actor)->unk_18) / 2;
+        SELF(Actor)->vars[0]     = SELF(Actor)->vel.x + TO_COORD(2);
+        SELF(Actor)->pos.x.fixed = (SELF(Actor)->vel.x + SELF(Actor)->vars[0]) / 2;
         SELF(Actor)->pos.y.fixed = SELF(Actor)->vel.y;
         SELF(Actor)->gravity     = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 256);
         SELF(Actor)->vel.z       = SELF(Actor)->gravity;
-        func_801F3288(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
+        Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
 
         SELF(Actor)->gravity = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 512);
         SELF(Actor)->vel.z   = SELF(Actor)->gravity;
-        func_801F3288(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
-        func_801F3A7C(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
+        Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
+        func_801F3A7C(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
 
-        SELF(Actor)->vel.x = SELF(Actor)->unk_18;
-        SELF(Actor)->unk_18 += TO_COORD(2);
+        SELF(Actor)->vel.x = SELF(Actor)->vars[0];
+        SELF(Actor)->vars[0] += TO_COORD(2);
     }
 
     if (SYS_TestFlag(g_SceneEventFlags, 0x5D) == 0) {
@@ -94,7 +97,8 @@ MATCH static void func_801F2E68(void) {
     }
 }
 
-MATCH void func_801F2FF0(void) {
+/* func_801F2FF0 */
+MATCH void Area_LineEffectWatch(void) {
     if (g_GameCellType == 2 && !SYS_TestFlag(g_SceneEventFlags, 92)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x06));
         SELF(Actor)->header.mode = 0;
@@ -105,7 +109,8 @@ MATCH void func_801F2FF0(void) {
     }
 }
 
-MATCH static void func_801F308C(s32 mode) {
+/* func_801F308C */
+MATCH static void Area_LineEffectPushParty(s32 mode) {
     s32 i;
     u8  index;
     u8* table;
@@ -124,7 +129,7 @@ MATCH static void func_801F308C(s32 mode) {
                 } else {
                     g_Game.members[index].facing = 7;
                 }
-                func_8015C214(index, 2);
+                Actor_StartMemberFloorDamage(index, 2);
             }
             i++;
         } while ((u8)i < 4);
@@ -141,14 +146,15 @@ MATCH static void func_801F308C(s32 mode) {
                 } else {
                     g_Game.members[index].facing = 1;
                 }
-                func_8015C214(index, 2);
+                Actor_StartMemberFloorDamage(index, 2);
             }
             i++;
         } while ((u8)i < 4);
     }
 }
 
-MATCH void func_801F3288(s32* first, s32* second) {
+/* func_801F3288 */
+MATCH void Area_LineEffectDrawSegment(s32* first, s32* second) {
     LINE_F2* line;
     u16      size[2];
     u16      scale[2];
@@ -174,7 +180,7 @@ MATCH void func_801F3288(s32* first, s32* second) {
     radius1 = scale[0] + (g_FrameCount & 1);
     Game_ProjectWorldPoint(second, size, scale);
     radius2 = scale[0] + (g_FrameCount & 1);
-    func_801F36DC(line->x0, line->y0, radius1, angle + ANGLE_90, line->x1, line->y1, radius2, angle + ANGLE_270);
+    Area_LineEffectDrawRibbon(line->x0, line->y0, radius1, angle + ANGLE_90, line->x1, line->y1, radius2, angle + ANGLE_270);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
@@ -199,7 +205,8 @@ MATCH static void func_801F3504(s32 x, s32 y, s16 radius, u16 angle) {
 }
 
 /* Draws the two-quad ring segment between two circles in the task colour row. */
-MATCH static void func_801F36DC(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
+/* func_801F36DC */
+MATCH static void Area_LineEffectDrawRibbon(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
 
     poly = GFX_CURSOR(POLY_G4);

@@ -189,12 +189,12 @@ MATCH static void Well_ReadSwishInput(void) {
 
 MATCH static void func_801F32CC(void) {
     Actor* work;
-    u8     value;
+    u8     timer;
 
     work        = SELF(Actor);
-    value       = work->timer;
-    work->timer = value + 0xFF;
-    if (value == 0) {
+    timer       = work->timer;
+    work->timer = timer + 0xFF;
+    if (timer == 0) {
         SELF(Actor)->header.mode = WELL_MODE_SWISH_STEP;
     }
 }
@@ -339,13 +339,15 @@ MATCH static void Well_TestRaiseCount(void) {
     }
 }
 
-MATCH static void func_801F37BC(void) {
+/* func_801F37BC */
+MATCH static void Well_EndPass(void) {
     g_ScriptVars[0]      = 0;
     g_ScenarioState.step = 0xF;
     Actor_Clear();
 }
 
-MATCH static void func_801F37F0(void) {
+/* func_801F37F0 */
+MATCH static void Well_EndFail(void) {
     g_ScenarioState.step = 8;
     Actor_Clear();
 }
@@ -388,7 +390,8 @@ MATCH static void Area_AnswerPickMessageScript_801F386C(void) {
     }
 }
 
-MATCH static void func_801F38C8(void) {
+/* func_801F38C8 */
+MATCH static void Area_AnswerMasterApprentice(void) {
     u16 message;
 
     if (g_UIMessageChoice == 0) {
@@ -444,7 +447,7 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH void func_801F3B5C(void) {
-    SELF(Actor)->unk_0A  = 0x10;
+    SELF(Actor)->counter = 0x10;
     SELF(Actor)->work[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
@@ -461,7 +464,7 @@ MATCH static void Area_RunSubStep_801F3C2C(void) {
 }
 
 MATCH static void func_801F3C70(void) {
-    SELF(Actor)->unk_0A  = 0x10;
+    SELF(Actor)->counter = 0x10;
     SELF(Actor)->work[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
@@ -569,6 +572,6 @@ Callback g_AreaModeHandlers[] = {
     Well_RaiseRepeat,
     Area_DoNothing_801F375C,
     Well_TestRaiseCount,
-    func_801F37BC,
-    func_801F37F0,
+    Well_EndPass,
+    Well_EndFail,
 };

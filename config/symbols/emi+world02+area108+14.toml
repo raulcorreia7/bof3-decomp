@@ -38,8 +38,11 @@ Area_ClearScriptVar1Pair0 = { addr = 0x801F43A4, type = "func", source = "Clears
 Area_ClearScriptVar1Pair1 = { addr = 0x801F43C0, type = "func", source = "Clears bits 2 and 3 of script variable 1; port routine as evidence" }
 Area_ClearScriptVar1Pair2 = { addr = 0x801F43DC, type = "func", source = "Clears bits 4 and 5 of script variable 1; port routine as evidence" }
 Area_ClearScriptVar1Pair3 = { addr = 0x801F43F8, type = "func", source = "Clears bits 6 and 7 of script variable 1; port routine as evidence" }
+Area_ZombieDragonPlaceScene = { addr = 0x801F4414, type = "func", source = "places the scene members and arms the placement event" }
 Area_PlaceActor = { addr = 0x801F4918, type = "func", source = "AREA_PLACE_ACTOR macro" }
 Area_PlaceActor_801F4998 = { addr = 0x801F4998, type = "func", source = "AREA_PLACE_ACTOR macro" }
+Area_PickScriptByFlags = { addr = 0x801F4A18, type = "func", source = "picks the member script from flags 30 and 31" }
+Area_SetFlagForSlot5Leader = { addr = 0x801F4A98, type = "func", source = "sets flag 48 when the leader is character slot 5" }
 Area_RunSubStep = { addr = 0x801F4B14, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_FadeActorInit = { addr = 0x801F4B58, type = "func", source = "allocates a fade palette and starts a black tint fade" }
 Area_ReserveActorSlot = { addr = 0x801F4D60, type = "func", source = "finds a free actor slot or backs up the script" }
@@ -47,6 +50,7 @@ Area_PauseBGM = { addr = 0x801F4EBC, type = "func", source = "pauses the BGM" }
 Area_ResumeBGM = { addr = 0x801F4EE4, type = "func", source = "resumes the BGM" }
 Area_ScriptWaitLowerCells = { addr = 0x801F4F0C, type = "func", source = "lowers the cells once the area change is requested" }
 Area_TestCellFacing = { addr = 0x801F4F60, type = "func", source = "finds the cell and facing entry" }
+Area_ZombieDragonPlaceEvent = { addr = 0x801F50F0, type = "func", source = "event tail with the placement steps" }
 Area_SetCellsRaised = { addr = 0x801F55F0, type = "func", source = "raises or lowers the four listed cells by height and code" }
 Area_DoNothing = { addr = 0x801F56E0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 g_AreaZombieDragonShardsModeHandlers = { addr = 0x801F56E8, source = "routine table dispatched by Area_ZombieDragonShardsRun (Mode byte)" }

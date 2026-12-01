@@ -9,24 +9,24 @@ MATCH static void Area_UpdateRunGauge(void) {
     u8     held;
     u8     level;
 
-    timer = SELF(Actor)->unk_0A;
+    timer = SELF(Actor)->counter;
 
     if (timer != 0) {
-        SELF(Actor)->unk_0A = timer - 1;
+        SELF(Actor)->counter = timer - 1;
     }
 
-    if (SELF(Actor)->unk_0A == 0) {
+    if (SELF(Actor)->counter == 0) {
         if (g_PadStates[0].held & g_InputMasks[WORLD_INPUT_RUN]) {
-            held = SELF(Actor)->param.unk_0B;
+            held = SELF(Actor)->param.value;
             if (held < 0x40U) {
-                SELF(Actor)->param.unk_0B = held + 1;
+                SELF(Actor)->param.value = held + 1;
             }
 
-            if (SELF(Actor)->param.unk_0B == 0x40) {
-                SELF(Actor)->unk_0A = 0x1E;
+            if (SELF(Actor)->param.value == 0x40) {
+                SELF(Actor)->counter = 0x1E;
             }
         } else {
-            level = SELF(Actor)->param.unk_0B;
+            level = SELF(Actor)->param.value;
             if (level != 0) {
                 if (level >= 0x31U) {
                     step = 3;
@@ -38,18 +38,18 @@ MATCH static void Area_UpdateRunGauge(void) {
                 }
 
                 if (SELF(Actor)->header.step != 0) {
-                    SELF(Actor)->param.unk_0B -= step >> 1;
+                    SELF(Actor)->param.value -= step >> 1;
                     if (g_FrameCount & 1) {
-                        SELF(Actor)->param.unk_0B -= step & 1;
+                        SELF(Actor)->param.value -= step & 1;
                     }
                 } else {
-                    SELF(Actor)->param.unk_0B -= step;
+                    SELF(Actor)->param.value -= step;
                 }
             }
         }
 
         w       = SELF(Actor);
-        clamped = (s8)w->param.unk_0B;
+        clamped = (s8)w->param.value;
         if (clamped >= 0) {
             stored = 0x40;
             if (clamped < 0x41) {
@@ -58,6 +58,6 @@ MATCH static void Area_UpdateRunGauge(void) {
         } else {
             stored = 0;
         }
-        w->param.unk_0B = (u8)stored;
+        w->param.value = (u8)stored;
     }
 }

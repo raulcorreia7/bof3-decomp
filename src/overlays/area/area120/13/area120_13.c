@@ -16,9 +16,9 @@ MATCH static void Area_GaistSparksStart(void) {
     Actor* actor;
 
     Area_GaistInitSparks();
-    actor          = SELF(Actor);
-    actor->work[3] = 0;
-    actor->unk_32  = 0x78;
+    actor           = SELF(Actor);
+    actor->work[3]  = 0;
+    actor->sort_key = 0x78;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
 }
@@ -32,11 +32,11 @@ MATCH static void Area_GaistSparksGather(void) {
     Area_GaistAddSpark();
     Area_GaistAddSpark();
     Area_GaistRunSparks();
-    timer               = SELF(Actor)->unk_32 - 1;
-    SELF(Actor)->unk_32 = timer;
+    timer                 = SELF(Actor)->sort_key - 1;
+    SELF(Actor)->sort_key = timer;
     if (timer == 0) {
-        SELF(Actor)->work[3] = 1;
-        SELF(Actor)->unk_32  = 0x3C;
+        SELF(Actor)->work[3]  = 1;
+        SELF(Actor)->sort_key = 0x3C;
         SELF(Actor)->header.mode++;
     }
 }
@@ -362,7 +362,7 @@ MATCH static void Area_GaistPulsePlace(void) {
     SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4405[index * 2]);
     SELF(Actor)->vel.x       = (s32)(D_801EB748 + index * 0x118);
     SELF(Actor)->timer       = 0;
-    SELF(Actor)->unk_0A      = 0;
+    SELF(Actor)->counter     = 0;
     SELF(Actor)->header.step += 1;
     Area_GaistDrawPulse(0x80, 0x40, 1, 0);
 }
@@ -398,7 +398,7 @@ MATCH static void func_801F3B84(void) {
     }
     arg = 0x80;
     if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x10300) {
-        arg = (g_Battle.unk_24[4] * 6 + 0x3F) & 0xF8;
+        arg = (g_Battle.blink * 6 + 0x3F) & 0xF8;
     }
     Area_GaistDrawPulse(arg, 0x40, 1, 0);
 }
@@ -483,10 +483,10 @@ MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 of
     s32       tpage;
     s32       i;
 
-    SELF(Actor)->unk_0A += phase_step;
-    SELF(Actor)->unk_0A = (SELF(Actor)->unk_0A < 12) ? SELF(Actor)->unk_0A : SELF(Actor)->unk_0A - 12;
-    part_words[0]       = SELF(Actor)->unk_0A >> 1;
-    part_words[1]       = (part_words[0] + 2 < 6U) ? part_words[0] + 2 : part_words[0] - 4;
+    SELF(Actor)->counter += phase_step;
+    SELF(Actor)->counter = (SELF(Actor)->counter < 12) ? SELF(Actor)->counter : SELF(Actor)->counter - 12;
+    part_words[0]        = SELF(Actor)->counter >> 1;
+    part_words[1]        = (part_words[0] + 2 < 6U) ? part_words[0] + 2 : part_words[0] - 4;
     for (i = 0; i < 2; i++) {
         part_words[i] = (((u32)part << 16) | AREA_EFFECT_PART_WORD) + part_words[i];
     }

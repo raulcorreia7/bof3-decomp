@@ -336,10 +336,10 @@ MATCH static void BMagic_HolocaustSparkPlace(void) {
 MATCH static void BMagic_HolocaustSparkRise(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->arg.count - 1;
-    s32          value  = member->work[2] + member->work[5];
+    s32          rise   = member->work[2] + member->work[5];
     member->arg.count   = timer;
-    member->work[2]     = value;
-    member->pos.z.fixed += value;
+    member->work[2]     = rise;
+    member->pos.z.fixed += rise;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -349,10 +349,10 @@ MATCH static void BMagic_HolocaustSparkRise(void) {
 MATCH static void BMagic_HolocaustSparkEnd(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->timer - 1;
-    s32          value  = member->work[2] + member->work[5];
+    s32          rise   = member->work[2] + member->work[5];
     member->timer       = timer;
-    member->work[2]     = value;
-    member->pos.z.fixed += value;
+    member->work[2]     = rise;
+    member->pos.z.fixed += rise;
     if (timer == 0) {
         g_BattleEffectBattler->param.tick -= 1;
         Actor_Clear();

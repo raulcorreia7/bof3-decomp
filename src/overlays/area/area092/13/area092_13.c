@@ -1,7 +1,8 @@
 /* area092: one source file; the bytes show no boundary inside this image. */
 #include "area092_13.h"
 
-MATCH void func_801F2C1C(void) {
+/* func_801F2C1C */
+MATCH void Area_AnswerSetScenarioStep(void) {
     s8 choice = g_UIMessageChoice;
 
     g_UIMessageRequest = D_801F41B0[choice];
@@ -31,7 +32,8 @@ MATCH void func_801F2C1C(void) {
     g_ScenarioState.state_04 = 8;
 }
 
-MATCH static void func_801F2CD8(void) {
+/* func_801F2CD8 */
+MATCH static void Area_AnswerRunPlain(void) {
     s8 choice;
 
     choice             = g_UIMessageChoice;
@@ -63,7 +65,8 @@ MATCH static void func_801F2D54(void) {
     }
 }
 
-MATCH static void func_801F2DD4(void) {
+/* func_801F2DD4 */
+MATCH static void Area_AnswerRunByFlag1B(void) {
     s8 choice;
     u8 event;
 

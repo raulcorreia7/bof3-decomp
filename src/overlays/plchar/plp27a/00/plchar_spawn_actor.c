@@ -19,10 +19,10 @@ MATCH static void func_801CF868(void) {
 
 /* func_801CF878 */
 MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeHandlers[SELF(Actor)->unk_2C]();
+    g_PlCharRouteModeHandlers[SELF(Actor)->script_section]();
 }
 
 /* func_801CF8BC */
 MATCH static void PlChar_RunCharacterMode(void) {
-    g_PlCharCharacterModeHandlers[SELF(Actor)->unk_2C]();
+    g_PlCharCharacterModeHandlers[SELF(Actor)->script_section]();
 }

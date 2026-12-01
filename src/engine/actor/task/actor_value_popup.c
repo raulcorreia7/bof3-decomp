@@ -90,7 +90,7 @@ MATCH void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
     u8    ch;
 
     index = 0;
-    TEXT_Format(g_UITextFormatBuffer, D_80195860, SELF(Actor)->work[3]);
+    TEXT_Format(g_UITextFormatBuffer, g_ActorValueDigitsFormat, SELF(Actor)->work[3]);
     GFX_ADD_LAYER_DRAW_MODE(SELF(Actor)->draw_layer, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     do {
         ch = g_UITextFormatBuffer[index & BYTE_MASK];
@@ -168,7 +168,7 @@ MATCH void func_8019F840(void) {
             i      = 0;
             offset = 0;
             do {
-                if ((SELF(Actor)->param.unk_0B >> i) & 0x1) {
+                if ((SELF(Actor)->param.value >> i) & 0x1) {
                     D_80145E91[offset] = 1;
                     if (i != 0) {
                         D_80145E92[offset] = 1;
@@ -191,7 +191,7 @@ MATCH void Actor_RunTaskMode(void) {
 }
 
 MATCH void Actor_SelectModeFromParam(void) {
-    SELF(Actor)->header.mode = SELF(Actor)->param.unk_0B;
+    SELF(Actor)->header.mode = SELF(Actor)->param.value;
     ACTOR_CLEAR_STEP();
     SELF(Actor)->work[0] = 0;
     SELF(Actor)->work[1] = 0;

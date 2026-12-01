@@ -32,7 +32,7 @@ Callback g_GameBattleStepHandlers[8] = {Game_BattleTurnToEncounter, Game_BattleL
 
 Step2 s_BattleScrollCellSteps[4] = {{4, 0}, {0, 4}, {-4, 0}, {0, -4}};
 
-Callback g_GameShopStepHandlers[3] = {Game_ShopLoadOverlay, func_80199398, Game_ShopReturn};
+Callback g_GameShopStepHandlers[3] = {Game_ShopLoadOverlay, Game_RunFieldFrame, Game_ShopReturn};
 
 Callback g_GameFishingStepHandlers[4] = {Game_FishingEnd, Fishing_RunFrame, Game_FishingReturn, Fishing_RunShopStep};
 
@@ -42,13 +42,33 @@ Callback g_GameShisuStepHandlers[3] = {Game_ShisuLoad, Game_ShisuUpdateFrame, Ga
 
 Callback g_GameSceneCameraStepHandlers[3] = {Game_RunScene, Game_SceneCameraOrbit, Game_SceneCameraEnd};
 
-u8 s_MenuLine1Run[12] = {0x00, 0x00, 0x0B, 0x01, 0x00, 0x14, 0x02, 0x00, 0x0C, 0x00, 0x00, 0xFF};
+SpriteRunPart s_MenuLine1Run[4] = {
+    {0, 0, 11},
+    {1, 0, 20},
+    {2, 0, 12},
+    {0, 0, SPRITE_RUN_END},
+};
 
-u8 s_MenuLine2Run[12] = {0x0F, 0x00, 0x09, 0x11, 0x00, 0x0A, 0x12, 0x00, 0x15, 0x00, 0x00, 0xFF};
+SpriteRunPart s_MenuLine2Run[4] = {
+    {15, 0, 9},
+    {17, 0, 10},
+    {18, 0, 21},
+    {0, 0, SPRITE_RUN_END},
+};
 
-u8 s_MenuLine1FlagRun[12] = {0x00, 0x00, 0x0B, 0x01, 0x00, 0x2D, 0x02, 0x00, 0x0C, 0x00, 0x00, 0xFF};
+SpriteRunPart s_MenuLine1FlagRun[4] = {
+    {0, 0, 11},
+    {1, 0, 45},
+    {2, 0, 12},
+    {0, 0, SPRITE_RUN_END},
+};
 
-u8 s_MenuLine2FlagRun[12] = {0x0F, 0x00, 0x09, 0x11, 0x00, 0x0A, 0x12, 0x00, 0x2E, 0x00, 0x00, 0xFF};
+SpriteRunPart s_MenuLine2FlagRun[4] = {
+    {15, 0, 9},
+    {17, 0, 10},
+    {18, 0, 46},
+    {0, 0, SPRITE_RUN_END},
+};
 
 Callback g_UIPanelModeHandlers[5] = {UI_PanelRunMenu, UI_CursorDrawPanel, UI_PanelRunOption, UI_PanelRunAction, UI_PanelRunTask};
 
@@ -274,7 +294,8 @@ Callback g_ActorScreenSpriteTypeHandlers[6] = {Actor_ScreenSpriteBlink, Actor_Sc
 
 Callback g_ActorScreenSpriteDriftModeHandlers[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteDriftTypeRun, Actor_ScreenSpriteEnd};
 
-Callback g_ActorScreenSpriteDriftTypeHandlers[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteFade, Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
+Callback g_ActorScreenSpriteDriftTypeHandlers[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink,
+                                                    Actor_ScreenSpriteFade,  Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
 
 Callback g_CameraAnglePanModeHandlers[3] = {Camera_PanAngleStart, Camera_PanAngleStep, Camera_PanAngleEnd};
 
@@ -338,22 +359,111 @@ Callback g_ActorFacingCheckModeHandlers[3] = {Actor_FacingCheckStart, Actor_Faci
 
 Callback g_ActorValuePopupModeHandlers[4] = {Actor_ValuePopupStart, Actor_ValuePopupHold, Actor_ValuePopupFall, Actor_ValuePopupBounce};
 
-Callback g_TaskModeHandlers[105] = {
-    Actor_SelectModeFromParam,           func_801F7D04,           WorldMap_DrawClouds,     WorldMap_DrawClouds,     func_801F3120,           func_801F4CDC,           (Callback)func_801F2C04,
-    (Callback)func_801F2C04, func_801F31AC,           (Callback)func_801F2C04, func_801F37B0,           func_801F35FC,           (Callback)func_801F3944, func_801F3D60,
-    func_801F2C1C,           func_801F3014,           func_801F2E98,           (Callback)func_801F2C04, (Callback)func_801F2C04, func_801F33B4,           func_80117A30,
-    (Callback)func_801F2C04, func_801F3448,           func_801F3BD0,           func_801F4F00,           (Callback)func_801F2C04, func_801F52F8,           func_801F3F34,
-    (Callback)func_801F2C04, func_801F3264,           func_80117BF4,           func_801F5608,           func_801F3A78,           (Callback)func_801F2C04, func_801F2C18,
-    func_801F30EC,           func_801F3B5C,           (Callback)func_801F2C04, func_801F2C5C,           func_801F3A8C,           func_801F2C34,           func_801F2C88,
-    func_801F3BE8,           func_801F2C5C,           func_801F33E0,           (Callback)func_801F2C04, (Callback)func_801F2C04, (Callback)func_801F2C04, (Callback)func_801F2C04,
-    (Callback)func_801F2C04, (Callback)func_801F2C04, (Callback)func_801F2C04, (Callback)func_801F2C04, (Callback)func_801F2C04, func_801F33D8,           func_801F3418,
-    func_801F3418,           func_801F35D8,           func_801F3D6C,           (Callback)func_801F2C04, func_801F44F8,           func_801F2C14,           func_801F3440,
-    func_801F49D4,           (Callback)func_801F2C04, func_801F2C48,           func_801F32DC,           func_801F3FF8,           func_801F343C,           func_801F31EC,
-    func_801F6390,           func_801F35F4,           func_801F35E0,           func_801F3764,           func_801F44B0,           func_801F39BC,           func_801F39BC,
-    func_801F3BE0,           func_801F3678,           func_801F3C10,           func_801F410C,           func_801F2CE8,           (Callback)func_801F3118, func_801F3234,
-    func_801F3404,           (Callback)func_801F3628, func_801F358C,           func_801F3AFC,           func_801F3D08,           (Callback)func_801F2C04, func_801F2C48,
-    func_801F3380,           func_801F3B94,           func_801F344C,           func_801F4254,           func_801F3CB0,           func_801F532C,           (Callback)func_801F2C04,
-    (Callback)func_801F2C04, (Callback)func_801F2C04, func_801F3A38,           (Callback)func_801F2C04, func_801F38C0,           func_801F3474,           func_801F31B0};
+Callback g_TaskModeHandlers[105] = {Actor_SelectModeFromParam,
+                                    func_801F7D04,
+                                    WorldMap_DrawClouds,
+                                    WorldMap_DrawClouds,
+                                    func_801F3120,
+                                    func_801F4CDC,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    func_801F31AC,
+                                    (Callback)func_801F2C04,
+                                    func_801F37B0,
+                                    func_801F35FC,
+                                    (Callback)func_801F3944,
+                                    func_801F3D60,
+                                    func_801F2C1C,
+                                    func_801F3014,
+                                    func_801F2E98,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    func_801F33B4,
+                                    func_80117A30,
+                                    (Callback)func_801F2C04,
+                                    func_801F3448,
+                                    func_801F3BD0,
+                                    func_801F4F00,
+                                    (Callback)func_801F2C04,
+                                    func_801F52F8,
+                                    func_801F3F34,
+                                    (Callback)func_801F2C04,
+                                    func_801F3264,
+                                    func_80117BF4,
+                                    func_801F5608,
+                                    func_801F3A78,
+                                    (Callback)func_801F2C04,
+                                    func_801F2C18,
+                                    func_801F30EC,
+                                    func_801F3B5C,
+                                    (Callback)func_801F2C04,
+                                    func_801F2C5C,
+                                    func_801F3A8C,
+                                    func_801F2C34,
+                                    func_801F2C88,
+                                    func_801F3BE8,
+                                    func_801F2C5C,
+                                    func_801F33E0,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    func_801F33D8,
+                                    func_801F3418,
+                                    func_801F3418,
+                                    func_801F35D8,
+                                    func_801F3D6C,
+                                    (Callback)func_801F2C04,
+                                    func_801F44F8,
+                                    func_801F2C14,
+                                    func_801F3440,
+                                    func_801F49D4,
+                                    (Callback)func_801F2C04,
+                                    func_801F2C48,
+                                    func_801F32DC,
+                                    func_801F3FF8,
+                                    func_801F343C,
+                                    func_801F31EC,
+                                    func_801F6390,
+                                    func_801F35F4,
+                                    func_801F35E0,
+                                    func_801F3764,
+                                    func_801F44B0,
+                                    func_801F39BC,
+                                    func_801F39BC,
+                                    func_801F3BE0,
+                                    func_801F3678,
+                                    func_801F3C10,
+                                    func_801F410C,
+                                    func_801F2CE8,
+                                    (Callback)func_801F3118,
+                                    func_801F3234,
+                                    func_801F3404,
+                                    (Callback)func_801F3628,
+                                    func_801F358C,
+                                    func_801F3AFC,
+                                    func_801F3D08,
+                                    (Callback)func_801F2C04,
+                                    func_801F2C48,
+                                    func_801F3380,
+                                    func_801F3B94,
+                                    func_801F344C,
+                                    func_801F4254,
+                                    func_801F3CB0,
+                                    func_801F532C,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    func_801F3A38,
+                                    (Callback)func_801F2C04,
+                                    func_801F38C0,
+                                    func_801F3474,
+                                    func_801F31B0};
 
 u8 s_EntityModes[4] = {0x00, 0x03, 0x02, 0x06};
 
@@ -1629,21 +1739,22 @@ LevelGrowth g_LevelGrowth[LEVEL_GROWTH_CHARACTER_COUNT][LEVEL_GROWTH_LEVEL_COUNT
      LEVEL(65535, 1, 2, 0, 1, 0, 0, ABILITY_NONE, ABILITY_NONE),
      LEVEL(0, 0, 0, 0, 0, 0, 0, ABILITY_NONE, ABILITY_NONE)}};
 
-UvRect D_801CCE84[62] = {{120, 144, 24, 16}, {144, 144, 8, 16}, {120, 160, 24, 40}, {144, 160, 8, 8},  {144, 168, 8, 16}, {144, 184, 8, 8},  {144, 192, 8, 8},  {112, 192, 8, 16}, {152, 144, 8, 56},
-                         {160, 144, 8, 8},   {160, 152, 8, 8},  {160, 160, 8, 8},   {160, 168, 8, 8},  {160, 176, 8, 8},  {160, 184, 8, 16}, {168, 144, 8, 8},  {168, 152, 8, 8},  {168, 160, 8, 16},
-                         {168, 176, 8, 8},   {168, 184, 8, 16}, {176, 144, 48, 40}, {224, 144, 8, 40}, {232, 144, 8, 40}, {240, 0, 8, 56},   {248, 0, 8, 56},   {240, 56, 8, 56},  {248, 56, 8, 56},
-                         {240, 112, 8, 56},  {176, 184, 8, 8},  {176, 192, 8, 8},   {184, 184, 8, 16}, {192, 184, 8, 24}, {200, 184, 8, 16}, {208, 192, 8, 16}, {216, 184, 8, 24}, {168, 200, 24, 8},
-                         {224, 184, 8, 24},  {232, 184, 8, 24}, {240, 184, 8, 24},  {248, 184, 8, 24}, {0, 192, 8, 8},    {8, 192, 8, 8},    {16, 192, 8, 8},   {0, 200, 8, 8},    {16, 200, 8, 8},
-                         {0, 208, 8, 8},     {8, 208, 8, 8},    {16, 208, 8, 8},    {24, 192, 32, 16}, {248, 112, 8, 56}, {56, 192, 48, 16}, {24, 208, 8, 8},   {32, 208, 8, 8},   {40, 208, 8, 8},
-                         {48, 208, 48, 16},  {96, 208, 8, 8},   {104, 208, 8, 8},   {112, 208, 8, 8},  {96, 216, 8, 8},   {104, 216, 8, 8},  {112, 216, 8, 8},  {200, 48, 27, 13}};
+UvRect g_UISpriteRects896[62] = {{120, 144, 24, 16}, {144, 144, 8, 16}, {120, 160, 24, 40}, {144, 160, 8, 8},  {144, 168, 8, 16},  {144, 184, 8, 8},  {144, 192, 8, 8},  {112, 192, 8, 16},
+                                 {152, 144, 8, 56},  {160, 144, 8, 8},  {160, 152, 8, 8},   {160, 160, 8, 8},  {160, 168, 8, 8},   {160, 176, 8, 8},  {160, 184, 8, 16}, {168, 144, 8, 8},
+                                 {168, 152, 8, 8},   {168, 160, 8, 16}, {168, 176, 8, 8},   {168, 184, 8, 16}, {176, 144, 48, 40}, {224, 144, 8, 40}, {232, 144, 8, 40}, {240, 0, 8, 56},
+                                 {248, 0, 8, 56},    {240, 56, 8, 56},  {248, 56, 8, 56},   {240, 112, 8, 56}, {176, 184, 8, 8},   {176, 192, 8, 8},  {184, 184, 8, 16}, {192, 184, 8, 24},
+                                 {200, 184, 8, 16},  {208, 192, 8, 16}, {216, 184, 8, 24},  {168, 200, 24, 8}, {224, 184, 8, 24},  {232, 184, 8, 24}, {240, 184, 8, 24}, {248, 184, 8, 24},
+                                 {0, 192, 8, 8},     {8, 192, 8, 8},    {16, 192, 8, 8},    {0, 200, 8, 8},    {16, 200, 8, 8},    {0, 208, 8, 8},    {8, 208, 8, 8},    {16, 208, 8, 8},
+                                 {24, 192, 32, 16},  {248, 112, 8, 56}, {56, 192, 48, 16},  {24, 208, 8, 8},   {32, 208, 8, 8},    {40, 208, 8, 8},   {48, 208, 48, 16}, {96, 208, 8, 8},
+                                 {104, 208, 8, 8},   {112, 208, 8, 8},  {96, 216, 8, 8},    {104, 216, 8, 8},  {112, 216, 8, 8},   {200, 48, 27, 13}};
 
-UvRect D_801CCF7C[53] = {{0, 128, 32, 24},   {32, 128, 8, 24},   {40, 128, 16, 24},  {56, 128, 8, 24},   {0, 152, 8, 8},    {0, 160, 8, 8},     {8, 160, 8, 8},     {16, 160, 8, 8},
-                         {16, 152, 8, 8},    {64, 128, 16, 24},  {80, 128, 8, 24},   {88, 128, 8, 24},   {96, 128, 24, 24}, {24, 152, 8, 8},    {32, 152, 8, 8},    {40, 152, 8, 8},
-                         {24, 160, 8, 8},    {32, 160, 8, 8},    {40, 160, 8, 8},    {120, 128, 16, 24}, {136, 128, 8, 24}, {144, 128, 16, 24}, {160, 128, 16, 16}, {160, 144, 16, 8},
-                         {176, 128, 16, 24}, {48, 152, 8, 16},   {56, 152, 8, 16},   {64, 152, 8, 16},   {72, 152, 8, 16},  {80, 152, 8, 16},   {88, 152, 8, 8},    {192, 128, 16, 24},
-                         {208, 128, 16, 8},  {208, 136, 16, 8},  {224, 128, 16, 16}, {96, 152, 16, 16},  {112, 152, 8, 8},  {112, 160, 8, 8},   {120, 152, 16, 16}, {136, 152, 16, 16},
-                         {152, 160, 8, 8},   {160, 152, 16, 16}, {176, 152, 8, 8},   {176, 160, 8, 8},   {0, 168, 40, 48},  {208, 144, 8, 24},  {216, 144, 16, 24}, {232, 144, 16, 24},
-                         {40, 168, 48, 24},  {88, 168, 48, 24},  {136, 168, 8, 24},  {144, 168, 16, 24}, {160, 168, 16, 24}};
+UvRect g_UISpriteRects832[53] = {{0, 128, 32, 24},   {32, 128, 8, 24},   {40, 128, 16, 24},  {56, 128, 8, 24},   {0, 152, 8, 8},    {0, 160, 8, 8},     {8, 160, 8, 8},     {16, 160, 8, 8},
+                                 {16, 152, 8, 8},    {64, 128, 16, 24},  {80, 128, 8, 24},   {88, 128, 8, 24},   {96, 128, 24, 24}, {24, 152, 8, 8},    {32, 152, 8, 8},    {40, 152, 8, 8},
+                                 {24, 160, 8, 8},    {32, 160, 8, 8},    {40, 160, 8, 8},    {120, 128, 16, 24}, {136, 128, 8, 24}, {144, 128, 16, 24}, {160, 128, 16, 16}, {160, 144, 16, 8},
+                                 {176, 128, 16, 24}, {48, 152, 8, 16},   {56, 152, 8, 16},   {64, 152, 8, 16},   {72, 152, 8, 16},  {80, 152, 8, 16},   {88, 152, 8, 8},    {192, 128, 16, 24},
+                                 {208, 128, 16, 8},  {208, 136, 16, 8},  {224, 128, 16, 16}, {96, 152, 16, 16},  {112, 152, 8, 8},  {112, 160, 8, 8},   {120, 152, 16, 16}, {136, 152, 16, 16},
+                                 {152, 160, 8, 8},   {160, 152, 16, 16}, {176, 152, 8, 8},   {176, 160, 8, 8},   {0, 168, 40, 48},  {208, 144, 8, 24},  {216, 144, 16, 24}, {232, 144, 16, 24},
+                                 {40, 168, 48, 24},  {88, 168, 48, 24},  {136, 168, 8, 24},  {144, 168, 16, 24}, {160, 168, 16, 24}};
 
 u8 s_ItemSpriteIds[16] = {0x06, 0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x06, 0x06, 0x06, 0x06, 0x14, 0x15, 0x16, 0x00, 0x00, 0x00};
 
@@ -1657,8 +1768,9 @@ s8 s_EntityPlacementOffsets[32] = {
     0x00, 0x03, 0x03, 0x00, 0xFE, 0x02, 0x01, 0x04, 0xFD, 0x00, 0x00, 0x03, 0xFE, 0xFE, 0xFC, 0x01, 0x00, 0xFD, 0xFD, 0x00, 0x02, 0xFE, 0xFF, 0xFC, 0x03, 0x00, 0x00, 0xFD, 0x02, 0x02, 0x04, 0xFF,
 };
 
-Callback g_PartyLeaderModeHandlers[15] = {Party_LeaderStart, Party_LeaderRun, Party_RunMoveStep, Game_LeaderSwitchRun, Game_MenuRun, Game_BattleGatherRun, func_801B2C38, Actor_LeaderExamineRun,
-                                          Area_Climb,    func_801D9B14, Area_PersonalActionRun,     Area_SearchRun,        func_801B3BFC, func_801F4D9C, func_801C22D8};
+Callback g_PartyLeaderModeHandlers[15] = {Party_LeaderStart,      Party_LeaderRun, Party_RunMoveStep,      Game_LeaderSwitchRun, Game_MenuRun,
+                                          Game_BattleGatherRun,   func_801B2C38,   Actor_LeaderExamineRun, Area_Climb,           func_801D9B14,
+                                          Area_PersonalActionRun, Area_SearchRun,  Area_RunLadderStep,     func_801F4D9C,        func_801C22D8};
 
 Callback g_PartyLeaderStepHandlers[3] = {func_801B036C, func_801B0568, func_801B0DA0};
 
@@ -1666,7 +1778,7 @@ u16 D_801CD0F4[4] = {0x0103, 0x0109, 0x010A, 0x0000};
 
 Callback g_GameLeaderSwitchStepHandlers[5] = {Game_LeaderSwitchGather, Game_LeaderSwitchSpinDarken, Game_LeaderSwitchPlaceMembers, Game_LeaderSwitchSpinRestore, Game_LeaderSwitchEnd};
 
-Callback D_801CD110[2] = {Game_MenuRequest, Game_MenuWaitClose};
+Callback g_GameMenuRunHandlers[2] = {Game_MenuRequest, Game_MenuWaitClose};
 
 Callback g_GameBattleGatherStepHandlers[2] = {Game_BattleGatherStart, Game_BattleGatherWait};
 
@@ -1694,16 +1806,16 @@ u8 s_RouteSlotAlternates[12] = {0x00, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x01, 
 Callback D_801CD1D8[19] = {func_801CFCF8, func_801CFAFC, func_801D05A8, func_801CFF20, func_801D09CC, func_801D026C, func_801D07D0, func_801CFA74, func_801CFE54, func_801D0900,
                            func_801CFC2C, func_801CF878, func_801CF564, func_801CF878, func_801D0324, func_801CF650, func_801D0704, func_801CFA30, func_801D04DC};
 
-WorldMapBattlefields D_801CD224 = {{{AREA_ID_YRAAL_WORLD_MAP, AREA_ID_YRAAL_BATTLEFIELD},
-                                    {AREA_ID_YRAAL_WORLD_MAP_BEFORE_NUE, AREA_ID_YRAAL_BATTLEFIELD_BEFORE_NUE},
-                                    {AREA_ID_WYNDIA_WORLD_MAP, AREA_ID_WYNDIA_CENTRAL_BATTLEFIELD},
-                                    {AREA_ID_MOMO_TOWER_WORLD_MAP, AREA_ID_WYNDIA_EASTERN_BATTLEFIELD},
-                                    {AREA_ID_RHAPALA_WORLD_MAP, AREA_ID_RHAPALA_BATTLEFIELD},
-                                    {AREA_ID_URKAN_TAPA_WORLD_MAP, AREA_ID_URKAN_BATTLEFIELD},
-                                    {AREA_ID_DAUNA_WORLD_MAP, AREA_ID_DAUNA_HILLS_BATTLEFIELD},
-                                    {AREA_ID_STEEL_BEACH_MAP, AREA_ID_YRAAL_BATTLEFIELD},
-                                    {AREA_ID_KOMBINAT_WORLD_MAP, AREA_ID_LOST_SHORE_BATTLEFIELD},
-                                    {AREA_ID_DRAGNIER_WORLD_MAP, AREA_ID_DESERT_BATTLEFIELD}}};
+WorldMapBattlefields g_WorldMapBattlefields = {{{AREA_ID_YRAAL_WORLD_MAP, AREA_ID_YRAAL_BATTLEFIELD},
+                                                {AREA_ID_YRAAL_WORLD_MAP_BEFORE_NUE, AREA_ID_YRAAL_BATTLEFIELD_BEFORE_NUE},
+                                                {AREA_ID_WYNDIA_WORLD_MAP, AREA_ID_WYNDIA_CENTRAL_BATTLEFIELD},
+                                                {AREA_ID_MOMO_TOWER_WORLD_MAP, AREA_ID_WYNDIA_EASTERN_BATTLEFIELD},
+                                                {AREA_ID_RHAPALA_WORLD_MAP, AREA_ID_RHAPALA_BATTLEFIELD},
+                                                {AREA_ID_URKAN_TAPA_WORLD_MAP, AREA_ID_URKAN_BATTLEFIELD},
+                                                {AREA_ID_DAUNA_WORLD_MAP, AREA_ID_DAUNA_HILLS_BATTLEFIELD},
+                                                {AREA_ID_STEEL_BEACH_MAP, AREA_ID_YRAAL_BATTLEFIELD},
+                                                {AREA_ID_KOMBINAT_WORLD_MAP, AREA_ID_LOST_SHORE_BATTLEFIELD},
+                                                {AREA_ID_DRAGNIER_WORLD_MAP, AREA_ID_DESERT_BATTLEFIELD}}};
 
 WorldMapDestination D_801CD24C[WORLD_MAP_DESTINATION_COUNT] = {
     {AREA_ID_YRAAL_WORLD_MAP, AREA_ID_CAMP_ANGEL_TOWER, {0x13, 0x16}},   {AREA_ID_YRAAL_WORLD_MAP_BEFORE_NUE, AREA_ID_CAMP_ANGEL_TOWER, {0x13, 0x16}},
@@ -1777,8 +1889,8 @@ u8 D_801CD384[128] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00
                       0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x00, 0x00,
                       0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFF, 0xFF};
 
-Callback g_PartyFollowerModeHandlers[15] = {Party_FollowerStart,      Party_FollowerRun, Party_RunMoveStep, Area_WaitLeaderSwitch, Area_WaitMenu, func_801BD38C, func_801BD394, func_801BD5A4,
-                                            Area_ClimbFollower, (Callback)0,   (Callback)0,       (Callback)0,   (Callback)0,   (Callback)0,   func_801C22D8};
+Callback g_PartyFollowerModeHandlers[15] = {Party_FollowerStart, Party_FollowerRun, Party_RunMoveStep, Area_WaitLeaderSwitch, Area_WaitMenu, func_801BD38C, func_801BD394, func_801BD5A4,
+                                            Area_ClimbFollower,  (Callback)0,       (Callback)0,       (Callback)0,           (Callback)0,   (Callback)0,   func_801C22D8};
 
 Callback g_PartyFollowerStepHandlers[2] = {Party_FollowerWalk, Area_StepIdleActorTimer};
 
@@ -1813,9 +1925,9 @@ Callback* D_801CD510[20] = {(Callback*)0,           (Callback*)&D_801FE370, (Cal
 
 u8 s_AreaProbeCellCodes[8] = {0x30, 0x40, 0x50, 0x80, 0x90, 0xE0, 0xF0, 0xFF};
 
-Callback D_801CD568[2] = {func_801C5830, func_801C5838};
+Callback g_AreaScrollModeHandlers[2] = {Actor_ScrollModeIdle, Actor_RunScrollStep};
 
-Callback D_801CD570[5] = {func_801C5874, func_801C5BB8, func_801C5C7C, func_801C5CB4, func_801C5D68};
+Callback g_AreaScrollStepHandlers[5] = {Actor_ScrollScriptStep, Actor_ScrollStepPan, Actor_ScrollStepWaitMessage, Actor_ScrollStepRamp, Actor_ScrollStepCount};
 
 u8 D_801CD584[56] = {0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00, 0x01, 0x02, 0x00, 0x00, 0x02, 0x01, 0x01, 0x02, 0x02, 0x02, 0x00, 0x00, 0x03, 0x02, 0x00, 0x00,
                      0x02, 0x03, 0x00, 0x00, 0x03, 0x02, 0x02, 0x03, 0x03, 0x03, 0x00, 0x00, 0x04, 0x03, 0x00, 0x00, 0x03, 0x04, 0x00, 0x00, 0x04, 0x03, 0x03, 0x04, 0x04, 0x04, 0x00, 0x00};
@@ -1870,7 +1982,7 @@ Offset2 s_EncounterOriginNudges[6] = {{0, 0}, {TO_COORD(1), 0}, {-TO_COORD(1), 0
 u8 s_EncounterSpawnChances[8] = {0x10, 0x10, 0x10, 0x0A, 0x08, 0x06, 0x04, 0x02};
 
 /* Camera offsets per mode: x, y pairs. */
-Pos2 D_801CD778[5] = {
+Pos2 g_CameraEncounterOffsets[5] = {
     {4, 0}, {0, 4}, {-4, 0}, {0, -4}, {0, 0},
 };
 

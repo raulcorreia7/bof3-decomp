@@ -50,14 +50,14 @@ MATCH void Battle_SelectAbility(void) {
     action = g_Battle.action_id;
     if (action != 0x97) {
         if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
-            g_Battle.unk_E8 = Char_AbilityGetCost(BATTLE_ACTIVE_PARTY.slot, action & BYTE_MASK, 1);
+            g_Battle.ap_cost = Char_AbilityGetCost(BATTLE_ACTIVE_PARTY.slot, action & BYTE_MASK, 1);
         } else {
-            g_Battle.unk_E8 = Char_AbilityGetCost(ENEMY_COMBATANT(g_Battle.active_battler).slot, action & BYTE_MASK, 1);
+            g_Battle.ap_cost = Char_AbilityGetCost(ENEMY_COMBATANT(g_Battle.active_battler).slot, action & BYTE_MASK, 1);
         }
     } else {
-        g_Battle.unk_E8 = D_801463B8[0];
+        g_Battle.ap_cost = D_801463B8[0];
     }
-    if (ap < g_Battle.unk_E8) {
+    if (ap < g_Battle.ap_cost) {
         Battle_OpenPanel();
         Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0x36));
         g_Battle.phase.step     = 0;
@@ -99,8 +99,8 @@ MATCH void Battle_TurnAbilityLoad(void) {
     g_BattleActiveActor->header.mode = 7;
     g_BattleActiveActor->header.step = 0;
     Battle_SetSlotPending(g_Battle.active_battler);
-    mode               = g_Battle.action_id;
-    g_Battle.unk_EA[3] = mode;
+    mode                 = g_Battle.action_id;
+    g_Battle.last_action = mode;
     if ((u16)(mode - 0x24) < 2 || mode == 0x8C) {
         type                     = Battle_PickTarget();
         type_index               = type;
@@ -306,7 +306,7 @@ MATCH void Battle_TurnEffectKeyOff(void) {
     }
     if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ITEM) {
         selection   = g_Battle.action->unk_02;
-        entry_index = D_800B6AB0[selection >> 8][selection & BYTE_MASK];
+        entry_index = g_BattleItemSelectionRows[selection >> 8][selection & BYTE_MASK];
     check_entry:
         if (g_BattleSelections[entry_index].id != 0xFFFFu) {
             EMI_ArchiveLoad(EMI_SLOT_BATL_RET);

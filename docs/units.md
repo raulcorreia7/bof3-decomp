@@ -225,7 +225,7 @@ unit:
 
 - a function with a `section_placements` row in `target.toml` (the link keys the placement by the
   function's own unit name; folding it drops its jump table);
-- a function with a second entry point inside its asm file (`func_801642CC`, `func_801642F4` in
+- a function with a second entry point inside its asm file (`func_801642CC`, `LZ77_CopyBytes` in
   `lz77_decode`): the per-function split cuts at the inner label and shortens the image;
 - a draft whose call needs the header's old-style declaration (`func_801B6674` calls
   `func_801B6470` with arguments);

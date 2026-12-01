@@ -77,7 +77,7 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
     clut = (u8)shaded ? 7 : 0;
     TEXT_Format(g_UITextFormatBuffer, g_MenuMaxValueFormat, stats->stats.max_ap);
     UI_TextDrawGlyphString(x + 22, y + 39, clut, g_UITextFormatBuffer);
-    UI_SpriteDrawRun(x, y, D_801D97A4, 0);
+    UI_SpriteDrawRun(x, y, g_MenuCharacterFrameSprites, 0);
     Menu_DrawExperienceLine(x + 0x14, y + 0x12, character_index, stats->level, stats->exp);
     /* FAKE: dead stores keep px and py the CSE heads of their x and y copies. */
     px = 0;
@@ -91,7 +91,8 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
 static s32  Char_GetExpForLevel(s32 character, s32 level);
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
-MATCH static void func_801D4158(s16 x, s16 y, u8 index, u8 flag) {
+/* func_801D4158 */
+MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     Character* character;
     s16        label_x;
     s32        text_x;
@@ -214,7 +215,7 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
         list++;
     } while (n < 10);
     x = (u16)panel->pos.vx + 0x4E;
-    UI_TextDraw((x - strlen(D_801D9EA4[panel->group_first]) * 4), (panel->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, D_801D9EA4[panel->group_first]);
+    UI_TextDraw((x - strlen(g_MenuAbilityListNames[panel->group_first]) * 4), (panel->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, g_MenuAbilityListNames[panel->group_first]);
     UI_SpriteDrawRun(panel->pos.vx, panel->pos.vy, (panel->unk_09 & MENU_LIST_FLAG_TAB_2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(panel->pos.vx, panel->pos.vy, (panel->unk_09 & MENU_LIST_FLAG_TAB_1) ? g_MenuListTab1OnSprites : g_MenuListTab1OffSprites, UI_SPRITE_ALT_PAGE);
     flags = panel->unk_09;

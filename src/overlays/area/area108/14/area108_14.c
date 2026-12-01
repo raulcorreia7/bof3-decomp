@@ -281,7 +281,7 @@ MATCH static void func_801F36E8(void) {
     SELF(Actor)->pos.x.fixed      = TO_COORD(36);
     SELF(Actor)->pos.y.fixed      = TO_COORD(65) + COORD_HALF;
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(65) + COORD_HALF);
-    SELF(Actor)->unk_18           = 0;
+    SELF(Actor)->vars[0]          = 0;
     SELF(Actor)->tint.bytes.flags = 0x3D;
     SELF(Actor)->header.mode      = 1;
     work                          = SELF(Actor);
@@ -301,11 +301,11 @@ MATCH static void Area_ZombieDragonDiscGrow(void) {
     SELF(Actor)->screen_x = screen[0];
     screen_y              = screen[1];
     SELF(Actor)->screen_y = screen_y;
-    GFX_DrawShadedDisc(SELF(Actor)->screen_x, (s16)screen_y, SELF(Actor)->unk_18, 0xFF, SELF(Actor)->tint.bytes.flags);
+    GFX_DrawShadedDisc(SELF(Actor)->screen_x, (s16)screen_y, SELF(Actor)->vars[0], 0xFF, SELF(Actor)->tint.bytes.flags);
     task = SELF(Actor);
     task->tint.bytes.flags += 2;
-    task->unk_18 += 5;
-    if (SELF(Actor)->unk_18 >= 0x191) {
+    task->vars[0] += 5;
+    if (SELF(Actor)->vars[0] >= 0x191) {
         SELF(Actor)->timer = 0xF;
         SELF(Actor)->header.mode += 1;
     }
@@ -320,7 +320,7 @@ MATCH static void Area_ZombieDragonDiscHold(void) {
     SELF(Actor)->screen_x = D_1F800034[0];
     y                     = D_1F800034[1];
     SELF(Actor)->screen_y = y;
-    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->unk_18, 0xFF, 0xFF);
+    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->vars[0], 0xFF, 0xFF);
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if ((timer & BYTE_MASK) == 0) {
         Actor* task;
@@ -342,13 +342,13 @@ MATCH static void Area_ZombieDragonDiscShrink(void) {
     SELF(Actor)->screen_x = D_1F800034[0];
     y                     = D_1F800034[1];
     SELF(Actor)->screen_y = y;
-    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->unk_18, 0xFF, SELF(Actor)->tint.bytes.flags);
+    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->vars[0], 0xFF, SELF(Actor)->tint.bytes.flags);
     Area_DrawScreenTint();
     Area_ZombieDragonRefreshSprites();
     task = SELF(Actor);
     task->tint.bytes.flags -= 2;
-    task->unk_18 -= 0xA;
-    if (SELF(Actor)->unk_18 <= 0) {
+    task->vars[0] -= 0xA;
+    if (SELF(Actor)->vars[0] <= 0) {
         g_ScriptVars[0]++;
         SELF(Actor)->header.mode++;
     }
@@ -459,11 +459,11 @@ MATCH static void Area_AdvanceActorStepOp(void) {
 
 /* func_801F405C */
 MATCH static void Area_ExpandQuadRun(void) {
-    u8 value;
+    u8 frame;
 
     if (*g_ScriptVars == 0xE) {
-        value = SELF(Actor)->timer;
-        Area_DrawExpandQuad(value, value);
+        frame = SELF(Actor)->timer;
+        Area_DrawExpandQuad(frame, frame);
         SELF(Actor)->timer += 1;
         if (SELF(Actor)->timer >= 109U) {
             g_AreaSceneMode = 1;
@@ -579,7 +579,8 @@ MATCH static void Area_ClearScriptVar1Pair3(void) {
 
 /* Steps the scene event the party leader's answer picks: the cell table row the leader's facing and
  * cell select chooses the branch, the party cells build the scene run and the actor step follows. */
-MATCH static void func_801F4414(void) {
+/* func_801F4414 */
+MATCH static void Area_ZombieDragonPlaceScene(void) {
     u8  facing;
     u8  index;
     u8  i;
@@ -700,7 +701,8 @@ MATCH static void Area_PlaceActor_801F4998(void) {
     AREA_PLACE_ACTOR(D_801F63A0);
 }
 
-MATCH s32 func_801F4A18(void) {
+/* func_801F4A18 */
+MATCH s32 Area_PickScriptByFlags(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 30)) {
         g_CurrentActor->unk_77 = 0x12;
     } else if (SYS_TestFlag(g_SceneEventFlags, 31)) {
@@ -709,7 +711,8 @@ MATCH s32 func_801F4A18(void) {
     g_CurrentActor->unk_7E = 0xFFFE;
 }
 
-MATCH static void func_801F4A98(void) {
+/* func_801F4A98 */
+MATCH static void Area_SetFlagForSlot5Leader(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 5) {
         SYS_SetFlag(g_SceneEventFlags, 48U);
@@ -729,8 +732,8 @@ MATCH static void Area_FadeActorInit(void) {
     Actor* flags_clear;
     Actor* tint;
 
-    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(SELF(Actor), 0U, 0U, 0U, 1);
-    flags_set              = SELF(Actor);
+    g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(Actor), 0U, 0U, 0U, 1);
+    flags_set                 = SELF(Actor);
     flags_set->header.flags |= 0x20;
     flags_clear = SELF(Actor);
     flags_clear->header.flags &= ~ACTOR_FLAG_HIDDEN;
@@ -768,7 +771,7 @@ MATCH s32 func_801F4C28(void) {
         spad2->tint.steps.delta.b = (tuneC + 1);
     }
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0xD0D0D000) {
-        GFX_PaletteFreeFade(g_CurrentActor->unk_93);
+        GFX_PaletteFreeFade(g_CurrentActor->fade_slot);
         spad3                         = SELF(Actor);
         spad3->header.flags           = (spad3->header.flags & 0xDF);
         SELF(Actor)->tint.bytes.flags = 0;
@@ -866,7 +869,8 @@ MATCH static u8 Area_TestCellFacing(s32 x, s32 y) {
     return 1;
 }
 
-MATCH void func_801F50F0(void) {
+/* func_801F50F0 */
+MATCH void Area_ZombieDragonPlaceEvent(void) {
     SceneSampleTrack* track;
     u8                i;
     u8                index;

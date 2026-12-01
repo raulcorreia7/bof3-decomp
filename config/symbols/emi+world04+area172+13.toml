@@ -32,9 +32,14 @@ Area_TeepoFightSkipScriptIfReiPresent = { addr = 0x801F434C, type = "func", sour
 Area_TeepoFightRunFall = { addr = 0x801F43C8, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TeepoFightFallStep = { addr = 0x801F44C4, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TeepoFightRunSlide = { addr = 0x801F471C, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_TeepoSlideStart = { addr = 0x801F4760, type = "func", source = "makes the actor semi-transparent and starts its tint" }
+Area_TeepoDrift = { addr = 0x801F491C, type = "func", source = "moves the actor while script var 0 is below 7" }
 Area_TeepoFightSpawnEffect92 = { addr = 0x801F49DC, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TeepoFightTintOn = { addr = 0x801F4AAC, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TeepoFightTintOff = { addr = 0x801F4AF4, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_TeepoFightEvent = { addr = 0x801F4BC0, type = "func", source = "event tail with the Teepo fight steps" }
+Area_TeepoStepHook = { addr = 0x801F4CC4, type = "func", source = "starts event 35 when stepping on the marked cells" }
+Area_TeepoInitCell = { addr = 0x801F4D58, type = "func", source = "sets the cell code of the room entry" }
 Area_TeepoPanelRun = { addr = 0x801F4D80, type = "func", source = "Dispatches the panel effect's mode routines; port routine as evidence" }
 Area_TeepoPanelGrow = { addr = 0x801F4DE0, type = "func", source = "Widens the panel each frame; port routine as evidence" }
 Area_TeepoPanelHold = { addr = 0x801F4E68, type = "func", source = "Draws the panel until its cue; port routine as evidence" }

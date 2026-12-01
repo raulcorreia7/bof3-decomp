@@ -1045,7 +1045,7 @@ MATCH void Fishing_ReelGaugeUpdate(void) {
     Fishing_DrawSprite(0x11, 2, 135, 180);
     work = SELF(FishingState);
     if (work->cursor_10 == 0) {
-        limit  = (s8)g_Actors[g_FishingHookedFish].unk_0A;
+        limit  = (s8)g_Actors[g_FishingHookedFish].counter;
         origin = work->origin_y;
         step   = g_FishingRodRow->reel_cursor_size * 4;
         if ((origin + step + 12 < limit) || (limit < origin - step - 12)) {
@@ -1091,7 +1091,7 @@ MATCH void Fishing_ReelGaugeUpdate(void) {
     band     = size * 8 + 24;
     line     = panel->origin_y - size * 4 + 173;
     marker_y = line + size * 8 + 24;
-    fish_y   = (s8)g_Actors[g_FishingHookedFish].unk_0A + 185;
+    fish_y   = (s8)g_Actors[g_FishingHookedFish].counter + 185;
     if ((fish_y > marker_y) || (fish_y < line)) {
         Fishing_DrawReelCursor(line, 203, band, (panel->step_index & 7) * 2, 2, 1);
     } else {
@@ -1231,10 +1231,10 @@ MATCH void Fishing_PopupSlideIn(void) {
 MATCH void Fishing_PopupHold(void) {
     u8* head = SELF(u8);
     u8* tail;
-    u8  value;
+    u8  frames_left;
 
-    value   = (head[9] - 1);
-    head[9] = value;
+    frames_left = (head[9] - 1);
+    head[9]     = frames_left;
 
     tail = SELF(u8);
     if (tail[9] == 0) {
@@ -1647,7 +1647,7 @@ MATCH void Fishing_InitCursor(void) {
     SELF(Actor)->work[3]      = 0;
     SELF(Actor)->option_flags = ACTOR_OPT_NO_TARGET;
     SELF(Actor)->timer        = 4;
-    SELF(Actor)->unk_0A       = 0;
+    SELF(Actor)->counter      = 0;
 
     work              = SELF(FishingState);
     work->saved_index = 0;
@@ -1703,14 +1703,16 @@ MATCH void Fishing_StepPanelBack(void) {
 /* Runs the panel helper, derives the option mask from the scratch
  * record byte at +6 when the progress counter reaches 3, then issues the
  * three panel draws. */
-MATCH void func_801D4570(void) {
+/* func_801D4570 */
+MATCH void Fishing_DrawCue0(void) {
     FishingDrawCue(0);
 }
 
 /* Runs the panel helper, derives the option mask from the scratch
  * record byte at +6 when the progress counter reaches 3, then issues the
  * three panel draws. */
-MATCH void func_801D45F8(void) {
+/* func_801D45F8 */
+MATCH void Fishing_DrawCue1(void) {
     FishingDrawCue(1);
 }
 
@@ -2869,7 +2871,7 @@ MATCH void Fishing_RunSubStep_801D6EC4(void) {
  * pointer cell at `0x1F800044` to byte offset `0x0B`. */
 MATCH void func_801D6F08(void) {
     func_801D6A2C();
-    SELF(Actor)->param.unk_0B = 0x37;
+    SELF(Actor)->param.value = 0x37;
 }
 
 /* Advances the accessory panel's step cursor through the
@@ -3455,7 +3457,7 @@ MATCH void Fishing_ShopDrawEquipment(s16 x, s16 y) {
         UI_TextDraw((s16)(x + 28), (s16)(y + 40), SELF(Actor)->option_flags & ACTOR_OPT_KEEP_FACING, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
     }
     UI_TextDraw((s16)(x0 + 51), (s16)(y0 + 71), UI_TEXT_NORMAL, 5U, D_801E21D9);
-    guide = SELF(Actor)->unk_2C;
+    guide = SELF(Actor)->script_section;
     if (guide != 0xFFFF) {
         UI_TextDraw(25, 154, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, guide));
     }
@@ -4530,15 +4532,15 @@ MATCH void Fishing_HookedReel(void) {
 /* func_801DB554 */
 MATCH void Fishing_CatchRecord(void) {
     FishingState* record;
-    u8            value;
+    u8            fish_type;
     u16           limit;
 
     if (g_SpawnedActors[4].header.mode == 4) {
-        value = g_Actors[g_FishingHookedFish].work[3];
-        limit = g_Actors[g_FishingHookedFish].roll_90;
-        if (g_FishingBestCatch[value] < limit) {
-            g_FishingBestCatch[value] = limit;
-            g_FishingNewRecord        = 1;
+        fish_type = g_Actors[g_FishingHookedFish].work[3];
+        limit     = g_Actors[g_FishingHookedFish].roll_90;
+        if (g_FishingBestCatch[fish_type] < limit) {
+            g_FishingBestCatch[fish_type] = limit;
+            g_FishingNewRecord            = 1;
         }
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
@@ -4973,7 +4975,8 @@ MATCH void Fishing_RunSubStep_801DC590(void) {
     handler();
 }
 
-MATCH void func_801DC5D4(void) {
+/* func_801DC5D4 */
+MATCH void Fishing_AdvanceToSubState4(void) {
     WorldAdvanceFishingSubState(4);
 }
 
@@ -4989,7 +4992,8 @@ MATCH void Fishing_RunSubStep_801DC64C(void) {
     handler();
 }
 
-MATCH void func_801DC690(void) {
+/* func_801DC690 */
+MATCH void Fishing_AdvanceToSubState5(void) {
     WorldAdvanceFishingSubState(5);
 }
 
@@ -5168,12 +5172,12 @@ MATCH void Fishing_MenuEquipRun(void) {
 /* func_801DCCF4 */
 MATCH void Fishing_MenuEquipCategory(void) {
     FishingState* record;
-    s32           value;
+    s32           row;
 
     if ((u8)(g_SpawnedActors[6].header.mode - 3) < 2) {
-        value                     = g_SpawnedActors[6].unk_07 & 0x7F;
-        g_SpawnedActors[6].unk_07 = value;
-        UI_CursorDraw(28, ((value << 4) + 88), 0);
+        row                       = g_SpawnedActors[6].unk_07 & 0x7F;
+        g_SpawnedActors[6].unk_07 = row;
+        UI_CursorDraw(28, ((row << 4) + 88), 0);
 
         record          = SELF(FishingState);
         record->flag_04 = (record->flag_04 + 1);
@@ -6653,26 +6657,26 @@ MATCH void func_801E023C(void) {
 /* func_801E026C */
 MATCH static void Fishing_FishStaminaAdd(s8 delta) {
     Actor* work;
-    s32    value;
+    s32    stamina;
     s16    max;
-    u16    result;
+    u16    clamped;
 
-    value                            = FISHING_ROW->ext.fishing.stamina + delta;
-    FISHING_ROW->ext.fishing.stamina = value;
+    stamina                          = FISHING_ROW->ext.fishing.stamina + delta;
+    FISHING_ROW->ext.fishing.stamina = stamina;
     work                             = FISHING_ROW;
-    result                           = work->ext.fishing.stamina;
-    if ((s16)value >= 0) {
+    clamped                          = work->ext.fishing.stamina;
+    if ((s16)stamina >= 0) {
         max = work->ext.fishing.stamina_max;
-        if (max < (s16)value) {
-            result = max;
+        if (max < (s16)stamina) {
+            clamped = max;
         }
     } else {
         /* FAKE: the block steers regalloc */
         do {
-            result = 0;
+            clamped = 0;
         } while (0);
     }
-    work->ext.fishing.stamina = result;
+    work->ext.fishing.stamina = clamped;
 }
 
 /* Picks a randomised reaction tier from the distance between the
@@ -6689,7 +6693,7 @@ MATCH static bool Fishing_CursorDistanceFlag(u8 current_byte, u8 target_byte) {
 
     raw      = (g_FishingRodRow->reel_cursor_size * 8 + 0x18) * target_byte;
     /* FAKE: retail reads the byte at +0x0A signed (lb). */
-    distance = (s8)SELF(Actor)->unk_0A - current_byte;
+    distance = (s8)SELF(Actor)->counter - current_byte;
     distance = ABS(distance);
 
     diff      = distance & BYTE_MASK;
@@ -7014,7 +7018,7 @@ MATCH void Fishing_RunFrame(void) {
     func_80199440();
     Fishing_UpdateFish();
     Camera_Update();
-    func_801BDAB8();
+    Area_QueuePartyDraw();
     Fishing_DrawActors();
     Actor_DispatchAll();
     Area_SceneDraw();
@@ -7032,7 +7036,7 @@ MATCH void Fishing_RunShopStep(void) {
 /* func_801E0C40 */
 MATCH void Fishing_RunSceneFrame(void) {
     Camera_Update();
-    func_801BDAB8();
+    Area_QueuePartyDraw();
     Fishing_DrawActors();
     Actor_DispatchAll();
     Area_SceneDraw();

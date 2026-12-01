@@ -4,13 +4,13 @@
 /* Steps over the records of one if-chain branch up to its end code, or stops at the next else-if. */
 MATCH u8* Area_SkipSetupChainBody(u8* cursor) {
     u8 keep_going;
-    u8 value;
+    u8 opcode;
 
     keep_going = 1;
     while (keep_going) {
-        value = *cursor;
-        if (value >= AREA_SETUP_CONTROL_IF) {
-            switch (value) {
+        opcode = *cursor;
+        if (opcode >= AREA_SETUP_CONTROL_IF) {
+            switch (opcode) {
                 case AREA_SETUP_CONTROL_IF:
                 case AREA_SETUP_CONTROL_IF_NOT:
                 case AREA_SETUP_CONTROL_IF_CHAIN:
@@ -29,7 +29,7 @@ MATCH u8* Area_SkipSetupChainBody(u8* cursor) {
                     break;
             }
         } else {
-            cursor += s_ScriptOpcodeLengths[value >> 4];
+            cursor += s_ScriptOpcodeLengths[opcode >> 4];
         }
     }
     return cursor;

@@ -7,10 +7,10 @@ MATCH s32 Actor_PaceFree(s32 unused, s32 divisor, s32 flag_bits) {
     Actor* work;
 
     if (flag_bits & 0x2) {
-        work         = SELF(Actor);
-        work->timer  = (0x20 / (divisor & BYTE_MASK));
-        work         = SELF(Actor);
-        work->unk_0A = (work->timer >> 1);
+        work          = SELF(Actor);
+        work->timer   = (0x20 / (divisor & BYTE_MASK));
+        work          = SELF(Actor);
+        work->counter = (work->timer >> 1);
     }
     return 1;
 }
@@ -34,16 +34,16 @@ MATCH s32 Actor_PaceByPartyStepBit1(s32 value_a, s32 value_b, s32 flag_bits) {
     u16 saved;
     /* FAKE: retail computes the merged bit-1 test into v0 so both branch delay slots carry it; the allocator otherwise places it in a3. */
     s32 flags;
-    u8  value;
+    u8  count;
     u8* work;
 
     saved = flag_bits;
     flag_bits &= 1;
     if (flag_bits != 0) {
         if ((g_ScenarioState.unk_08 & 0x2) != (g_EncounterSteps & 0x2)) {
-            value = FIELD(u8, value_a, 0x7Bu);
-            if (value < 0xFAu) {
-                FIELD(u8, value_a, 0x7Bu) = (value + 1u);
+            count = FIELD(u8, value_a, 0x7Bu);
+            if (count < 0xFAu) {
+                FIELD(u8, value_a, 0x7Bu) = (count + 1u);
             }
             return 1;
         }

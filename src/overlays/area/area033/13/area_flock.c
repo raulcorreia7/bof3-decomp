@@ -1,7 +1,8 @@
 /* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area033_13.h"
 
-MATCH void func_801F3FF8(s16 x, s16 y) {
+/* func_801F3FF8 */
+MATCH void Area_WorldMapDrawHud(s16 x, s16 y) {
     if ((g_AreaDrawFlags & (AREA_DRAW_SORTED_RECORDS | 0x2 | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES)) == 0) {
         return;
     }
@@ -38,7 +39,7 @@ MATCH static void func_801F4544(void) {
     WorldMap_FindRegion();
     Area_SceneSelectRecord(0x205);
 
-    SELF(Actor)->unk_48       = 0;
+    SELF(Actor)->scale_flag   = 0;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     ACTOR_CLEAR_TINT();

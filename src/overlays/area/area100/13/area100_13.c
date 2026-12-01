@@ -17,13 +17,14 @@ MATCH static void Area_DispatchMode_801F2C7C(void) {
     SYS_DISPATCH_BYTE(D_801F407C, SELF(Actor)->header.mode);
 }
 
-MATCH s32 func_801F2CC0(void) {
-    s32 value;
+/* func_801F2CC0 */
+MATCH s32 Area_WyndiaBasementBeamStart(void) {
+    s32 ground_z;
 
     SELF(Actor)->pos.x.fixed = TO_COORD(10);
     SELF(Actor)->pos.y.fixed = TO_COORD(99);
-    value                    = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
-    SELF(Actor)->pos.z.fixed = value;
+    ground_z                 = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
+    SELF(Actor)->pos.z.fixed = ground_z;
     SELF(Actor)->header.mode++;
 }
 
@@ -45,19 +46,21 @@ MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH static void func_801F30B4(void) {
+/* func_801F30B4 */
+MATCH static void Area_WyndiaBasementBeamPlace(void) {
     Actor* work;
-    s32    value;
+    s32    ground_z;
 
-    value             = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
+    ground_z          = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
     work              = SELF(Actor);
-    work->pos.z.fixed = value;
+    work->pos.z.fixed = ground_z;
     work->vel.z       = 0;
     work->gravity     = 0;
     work->header.mode++;
 }
 
-MATCH static void func_801F3108(void) {
+/* func_801F3108 */
+MATCH static void Area_WyndiaBasementBeamRise(void) {
     Actor*  actor = SELF(Actor);
     Vec3S32 pos;
 
@@ -66,23 +69,25 @@ MATCH static void func_801F3108(void) {
     pos.x = actor->pos.x.fixed;
     pos.y = actor->pos.y.fixed;
     pos.z = actor->pos.z.fixed;
-    func_801F31E8(&pos, actor->vel.z);
+    Area_WyndiaBasementBeamDraw(&pos, actor->vel.z);
     if (SELF(Actor)->vel.z > 0x07FFFFFF) {
         SELF(Actor)->header.mode++;
     }
 }
 
-MATCH static void func_801F31A0(void) {
+/* func_801F31A0 */
+MATCH static void Area_WyndiaBasementBeamHold(void) {
     Vec3S32 pos;
     Actor*  work = SELF(Actor);
 
     pos.x = work->pos.x.fixed;
     pos.y = work->pos.y.fixed;
     pos.z = work->pos.z.fixed;
-    func_801F31E8(&pos, 0x8000000);
+    Area_WyndiaBasementBeamDraw(&pos, 0x8000000);
 }
 
-MATCH void func_801F31E8(Vec3S32* pos, s32 height) {
+/* func_801F31E8 */
+MATCH void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height) {
     DVECTOR  last_inner;
     DVECTOR  last_outer;
     DVECTOR  inner;
@@ -133,7 +138,8 @@ MATCH void func_801F31E8(Vec3S32* pos, s32 height) {
     }
 }
 
-MATCH void func_801F34FC(void) {
+/* func_801F34FC */
+MATCH void Area_WyndiaBasementChangeArea(void) {
     s32 base;
     u8  state;
 
@@ -169,7 +175,8 @@ MATCH static void Area_WyndiaBasementSetEventFlag69(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
-MATCH static void func_801F369C(void) {
+/* func_801F369C */
+MATCH static void Area_WyndiaBasementPillarSpawn(void) {
     SpawnedActor* actor;
     s32           slot;
 
@@ -185,7 +192,8 @@ MATCH static void func_801F369C(void) {
     }
 }
 
-MATCH static void func_801F3724(void) {
+/* func_801F3724 */
+MATCH static void Area_SpawnEffectB7(void) {
     SpawnedActor* actor;
     s32           slot;
 
@@ -201,7 +209,8 @@ MATCH static void func_801F3724(void) {
     }
 }
 
-MATCH void func_801F37AC(void) {
+/* func_801F37AC */
+MATCH void Area_WyndiaBasementChoiceDestination(void) {
     s8 choice;
 
     choice             = g_UIMessageChoice;

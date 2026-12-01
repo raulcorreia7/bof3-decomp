@@ -4,17 +4,17 @@
 MATCH void SYS_CopyString(u8* dest, u8* src, s32 limit) {
     u32 count;
     u32 index;
-    u8  value;
+    u8  byte;
 
     count = limit & BYTE_MASK;
     index = 0;
     if (count != 0) {
         do {
-            value = *src;
-            if (value == 0) {
+            byte = *src;
+            if (byte == 0) {
                 break;
             }
-            *dest = value;
+            *dest = byte;
             src += 1;
             index += 1;
             dest += 1;

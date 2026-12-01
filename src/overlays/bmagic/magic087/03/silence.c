@@ -241,11 +241,11 @@ MATCH static void BMagic_SilenceOrbitRun(void) {
 
 /* func_801EFA2C */
 MATCH static void BMagic_SilenceOrbitStart(void) {
-    u8 value;
+    u8 frames_left;
 
-    value                        = SELF(PartyMember)->arg.count - 1;
-    SELF(PartyMember)->arg.count = value;
-    if (!(value & BYTE_MASK)) {
+    frames_left                  = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = frames_left;
+    if (!(frames_left & BYTE_MASK)) {
         SELF(PartyMember)->work[0] = 0x100;
         SELF(PartyMember)->work[3] = 4;
         if (SELF(PartyMember)->header.mode != 0) {

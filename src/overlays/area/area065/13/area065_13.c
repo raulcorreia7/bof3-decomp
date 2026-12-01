@@ -146,15 +146,17 @@ MATCH static void Area_RunMode(void) {
 
 #include "overlays/area/shared/Actor_NextStep.h"
 
-static void func_801F3500(void); /* extern */
-static void func_801F36C4(void); /* extern */
+static void Area_RunStep(void);    /* extern */
+static void Area_RunSubStep(void); /* extern */
 
-MATCH static void func_801F34D8(void) {
-    func_801F3500();
-    func_801F36C4();
+/* func_801F34D8 */
+MATCH static void Area_RunStepAndSubStep(void) {
+    Area_RunStep();
+    Area_RunSubStep();
 }
 
-MATCH void func_801F3500(void) {
+/* func_801F3500 */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F5290, SELF(Actor)->header.step);
 }
 
@@ -166,13 +168,15 @@ MATCH void func_801F3500(void) {
 
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
-MATCH void func_801F36C4(void) {
+/* func_801F36C4 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F52A0, SELF(Actor)->work[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
-MATCH static void func_801F3788(void) {
+/* func_801F3788 */
+MATCH static void Area_HudBoxSlideIn(void) {
     Actor* actor;
 
     actor = SELF(Actor);
@@ -181,7 +185,7 @@ MATCH static void func_801F3788(void) {
         actor->work[0]++;
     }
 
-    if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
+    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
         goto force; /* skips the 0x100 test: force state byte 0x03 */
     }
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -196,19 +200,20 @@ done:
     func_801F40FC(92, SELF(Actor)->screen_y);
 }
 
-MATCH static void func_801F3860(void) {
+/* func_801F3860 */
+MATCH static void Area_HudBoxHold(void) {
     Actor* work;
 
     work = SELF(Actor);
-    if (work->param.unk_0B == 0) {
+    if (work->param.value == 0) {
         work->timer++;
         work = SELF(Actor);
         if (work->timer >= 90) {
-            work->param.unk_0B++;
+            work->param.value++;
         }
     }
 
-    if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
+    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
         goto bump; /* skips the 0x100 test: advance state byte 0x03 */
     }
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -223,7 +228,8 @@ done:
     func_801F40FC(92, SELF(Actor)->screen_y);
 }
 
-MATCH static void func_801F3960(void) {
+/* func_801F3960 */
+MATCH static void Area_HudBoxSlideOut(void) {
     Actor* actor;
     s32    armed;
 

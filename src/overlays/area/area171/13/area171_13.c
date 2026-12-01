@@ -28,7 +28,7 @@ MATCH static void Area_StartEntryCell(void) {
     point                  = (u16*)&D_801F3F5C[0x14 + pair];
     cell                   = SELF(Actor);
     COORD_INT(cell->pos.z) = z - *point;
-    cell->unk_32           = *point;
+    cell->sort_key         = *point;
     cell->vel.x            = (s32)(AREA_PAYLOAD_FIELD(D_801F3F5C, u8, 0x1C, entry) << 24);
     cell->header.step += 1;
     cell->screen_y = 0;
@@ -44,7 +44,7 @@ MATCH static void Area_StartEntryCell(void) {
     Area_DrawEntryCellQuads(1);
 }
 
-MATCH void func_801F2E1C(void) {
+MATCH void Area_PlantDoorWait(void) {
     if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) <= COORD_HALF) {
         if (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(SELF(Actor)->pos.y) << 16)) <= TO_COORD(1) ||
             abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1)) <= TO_COORD(1)) {
@@ -58,7 +58,7 @@ MATCH void func_801F2E1C(void) {
 }
 
 /* Draft matches; shared slide body needs typed origin and update. */
-MATCH static void func_801F2F00(void) {
+MATCH static void Area_PlantDoorOpen(void) {
     u16 screen_y;
 
     screen_y              = SELF(Actor)->screen_y + 0x10;
@@ -86,7 +86,7 @@ advance:
     work->header.step++;
 }
 
-MATCH static void func_801F3000(void) {
+MATCH static void Area_PlantDoorClose(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -155,8 +155,8 @@ MATCH void Area_DrawEntryCellQuads(s32 sample_ground) {
             g_ScratchPadVectors[1].vz = -Area_HeightSample(y, (far_row + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z) - 0x180;
             g_ScratchPadVectors[3].vz = -Area_HeightSample(y, (far_row + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z);
         } else {
-            g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = SELF(Actor)->unk_32 - 0x180;
-            g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = SELF(Actor)->unk_32;
+            g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = SELF(Actor)->sort_key - 0x180;
+            g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = SELF(Actor)->sort_key;
         }
         xy0 = &prim->x0;
         xy1 = &prim->x1;
@@ -168,22 +168,7 @@ MATCH void Area_DrawEntryCellQuads(s32 sample_ground) {
     }
 }
 
-MATCH void func_801F33D8(void) {
-    POLY_F4* prim;
-    s32      mode;
-
-    mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, mode);
-    prim = GFX_CURSOR(POLY_F4);
-    SetPolyF4(prim);
-    PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
-    setRGB0(prim, 0, 0x30, D_801F3F88[SELF(Actor)->header.step] * 8);
-    GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_F4));
-    if ((g_FrameCount & 7) == 0) {
-        SELF(Actor)->header.step = (SELF(Actor)->header.step + 1) & 3;
-    }
-}
+#include "overlays/area/shared/Area_PlantPulseDraw.h"
 
 /* func_801F34F8 */
 MATCH static void Area_AnswerStartInn(void) {
@@ -313,7 +298,7 @@ MATCH void func_801F3868(void) {
     SELF_SET(saved);
 }
 
-MATCH void func_801F3B4C(void) {
+MATCH void Area_PlantHealPartyEvent(void) {
     switch (g_SceneEventState.step) {
         case 0:
             if (g_GameCellType == 3) {

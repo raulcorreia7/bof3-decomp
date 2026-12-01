@@ -15,6 +15,8 @@ Area_BlockRoomLiftWaitFlagBack = { addr = 0x801F37C4, type = "func", source = "W
 Area_BlockRoomLiftLower = { addr = 0x801F38C4, type = "func", source = "Lowers the lift until its limit; port routine as evidence" }
 Area_BlockRoomDrawLift = { addr = 0x801F3950, type = "func", source = "Draws the six pieces of the lift variant; port routine as evidence" }
 Area_BlockRoomMemberNear = { addr = 0x801F3C44, type = "func", source = "Tells whether a party member is within reach of the lift" }
+Area_BlockRoomStepHook = { addr = 0x801F42F4, type = "func", source = "starts the scene step 5 when stepping on the marked cell with flag 102 set" }
+Area_BlockRoomCellHook = { addr = 0x801F4380, type = "func", source = "matches the position against the cell entries" }
 Area_BlockRoomCountdownRun = { addr = 0x801F46A0, type = "func", source = "Dispatches the countdown effect's mode routines; port routine as evidence" }
 Area_BlockRoomCountdownStart = { addr = 0x801F46E4, type = "func", source = "Sets the timer to 210 and takes the next mode; port routine as evidence" }
 Area_BlockRoomCountdownTick = { addr = 0x801F4708, type = "func", source = "Counts the timer down, then takes the next mode; port routine as evidence" }

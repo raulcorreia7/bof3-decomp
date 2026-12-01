@@ -4,8 +4,8 @@
 /* Makes the current actor semi-transparent. */
 MATCH void Actor_SetSemiTransparent(void) {
     Actor* actor;
-    u16*   table;
-    u16    value;
+    u16*   entry;
+    u16    color;
     s32    i;
     u32    base;
     u8     field;
@@ -14,10 +14,10 @@ MATCH void Actor_SetSemiTransparent(void) {
     base  = GAME_PALETTE_MIRROR;
     actor = SELF(Actor);
     do {
-        table = (u16*)(i * 2 + ((actor->work[2] << 6) + base));
-        value = *table;
+        entry = (u16*)(i * 2 + ((actor->work[2] << 6) + base));
+        color = *entry;
         i += 1;
-        *table = (value | 0x8000);
+        *entry = (color | 0x8000);
     } while (i < 31);
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     field                                                            = SELF(Actor)->work[2];
