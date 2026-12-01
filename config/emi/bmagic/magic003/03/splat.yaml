@@ -24,7 +24,7 @@ segments:
       - [0x1E9C, bin, g_BMagicSuperComboLabelLengths]
       - [0x1EA0, bin, g_BMagicSuperComboLabels]
       - [0x1ED4, bin, g_BMagicSuperComboButtonCluts]
-      - [0x1ED8, bin, g_BMagicSuperComboModeHandlers]
+      - [0x1ED8, .data, bmagic_super_combo_mode_handlers]
       - [0x1F00, bin, g_BMagicEffectModeHandlers]
       - [0x1F04, bin, D_801F0B04]
       - [0x1F10, bin, g_BMagicSuperComboBoxes]

@@ -420,3 +420,5 @@ MATCH static void func_801F0544(void) {
     }
     COORD_INT(SELF(PartyMember)->pos.z) = sum / count;
 }
+
+Callback g_BMagicTornadoMoteTaskHandlers[4] = {func_801F0018, BMagic_TornadoMoteRise, BMagic_TornadoHold, func_801F012C};

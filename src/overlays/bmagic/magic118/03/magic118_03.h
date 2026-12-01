@@ -10,4 +10,8 @@ extern StepHandlers5 g_BMagicBurnStepHandlers;
 /* D_801EFCD4 */
 extern Callback      g_BMagicUpdateBurnSpritesHandlers[];
 
+void BMagic_BurnFlameStart(void);
+void func_801EF0A4(void);
+void func_801EF108(void);
+
 #endif

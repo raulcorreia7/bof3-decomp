@@ -94,7 +94,7 @@ MATCH static void BMagic_MagmaBreathRecordRun(void) {
 }
 
 /* func_801EF118 */
-MATCH static void BMagic_MagmaBreathRecordLaunch(void) {
+MATCH void BMagic_MagmaBreathRecordLaunch(void) {
     PartyMember* cell;
     u8           timer;
 
@@ -139,7 +139,7 @@ MATCH static void BMagic_MagmaBreathRecordLaunch(void) {
 }
 
 /* func_801EF3CC */
-MATCH static void BMagic_MagmaBreathRecordFly(void) {
+MATCH void BMagic_MagmaBreathRecordFly(void) {
     s32 vec[4];
     s32 x;
     s32 y;
@@ -176,7 +176,7 @@ MATCH static void BMagic_MagmaBreathRecordFly(void) {
 }
 
 /* func_801EF530 */
-MATCH static void BMagic_MagmaBreathRecordLand(void) {
+MATCH void BMagic_MagmaBreathRecordLand(void) {
     PartyMember* member = SELF(PartyMember);
 
     member->unk_25            = 0x1D;
@@ -192,7 +192,7 @@ MATCH static void BMagic_MagmaBreathRecordLand(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF5DC(void) {
+MATCH void func_801EF5DC(void) {
     u8 timer_next;
     u8 count;
 

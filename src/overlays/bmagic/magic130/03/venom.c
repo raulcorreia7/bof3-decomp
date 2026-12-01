@@ -213,3 +213,6 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
     }
 }
+
+Callback g_BMagicVenomSpriteHandlers[4] = {BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp, Effect_CountDownTimerStep, func_801EF1E0};
+Callback g_BMagicVenomRingHandlers[4]   = {BMagic_VenomRingStart, BMagic_VenomRingGrow, Effect_CountDownTimerStep_801EF42C, Effect_CountDownAndEnd};

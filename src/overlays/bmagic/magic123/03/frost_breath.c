@@ -288,3 +288,5 @@ draw:
 /* func_801EFD04 */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
+
+Callback g_BMagicEffectModeHandlers[2] = {func_801EF108, func_801EF108};
