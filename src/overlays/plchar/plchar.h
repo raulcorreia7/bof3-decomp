@@ -174,8 +174,8 @@ extern Callback D_801CF90C[];
    (plp457), func_801CF940 (plp247), func_801CFD20 (plp257), func_801CFFD4 (plp678), func_801D01F0 (plp467),
    func_801D05D0 (plp567), func_801D07CC (plp267) */
 s32 PlChar_CheckFacingCell(void);
-s32 PlChar_ProbeCellSpawn(s16 x, s16 y);
-s32 PlChar_ProbeCellSpawn(s16 x, s16 y);
+s32 PlChar_PickUpCell(s16 x, s16 y);
+s32 PlChar_PickUpCell(s16 x, s16 y);
 
 /* Probes the cell one facing step (doubled) from the indexed route record for a party member. */
 #define PLCHAR_CHECK_FACING_FOLLOWER(index)                                                                                  \
@@ -192,7 +192,7 @@ s32 PlChar_ProbeCellSpawn(s16 x, s16 y);
     }
 
 extern Callback g_PlCharRyuRouteModeStepHandlers[];
-extern Callback g_PlCharWalkProbeModeHandlers[];
+extern Callback g_PlCharWalkInteractModeHandlers[];
 extern Callback g_PlCharNinaRouteModeHandlers[];
 extern Callback g_PlCharSpawnedActorTurnModeHandlers[];
 extern Callback g_PlCharGarrRouteStepHandlers[];

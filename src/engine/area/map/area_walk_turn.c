@@ -47,7 +47,7 @@ MATCH void Area_WalkTurnFromHighStep(s16 probe_x, s16 probe_y) {
 
 /* Probes the five neighbouring cells of the actor's tile and stores each result byte in scratchpad cells 1 to 5. */
 /* func_801BBBC8 */
-MATCH void Area_WalkProbeCells(s16 from_x, s16 from_y) {
+MATCH void Area_CheckWalkCells(s16 from_x, s16 from_y) {
     SP_REF(u8, 0x1u) = func_801BB2B8(from_x, from_y, COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
     SP_REF(u8, 0x2u) = func_801BB2B8(COORD_INT(SELF(Actor)->pos.x), from_y, COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
     SP_REF(u8, 0x3u) = func_801BB2B8(from_x, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));

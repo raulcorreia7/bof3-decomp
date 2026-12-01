@@ -109,12 +109,12 @@ MATCH static void func_801F35B0(void) {
 
 /* func_801F363C */
 MATCH static void Area_ParchSpawnType4AtMember0(void) {
-    Area_ProbeParty(0, (D_801F3ED8 + 0x1Cu), 4);
+    Area_ClaimPartyActor(0, (D_801F3ED8 + 0x1Cu), 4);
 }
 
 /* func_801F36BC */
 MATCH static void Area_ParchSpawnType3AtMember0(void) {
-    Area_ProbeParty(0, (D_801F3ED8 + 0x28u), 3);
+    Area_ClaimPartyActor(0, (D_801F3ED8 + 0x28u), 3);
 }
 
 /* func_801F373C */
@@ -140,7 +140,7 @@ MATCH static void Area_PlayBGM(void) {
 
 /* func_801F37F0 */
 MATCH static void Area_ParchSpawnType3AtMember1(void) {
-    Area_ProbeParty(1, (D_801F3ED8 + 0x28u), 3);
+    Area_ClaimPartyActor(1, (D_801F3ED8 + 0x28u), 3);
 }
 
 /* func_801F3870 */

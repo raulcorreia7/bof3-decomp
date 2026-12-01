@@ -33,16 +33,16 @@ Area_AnswerMasterSubStep3 = { addr = 0x801F3930, type = "func", source = "Area b
 Area_AnswerMasterSubStep5 = { addr = 0x801F3960, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterFarewell = { addr = 0x801F3990, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA068_MASTER_FAREWELL and arms the master panel step, else clears the request." }
 Area_AnswerMasterFarewell_801F39D4 = { addr = 0x801F39D4, type = "func", source = "Second copy of the answer callback for MSG_AREA068_MASTER_FAREWELL." }
-Area_ProbePartySlot1Type4 = { addr = 0x801F3A18, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot2Type4 = { addr = 0x801F3A98, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+Area_ClaimPartySlot1Type4 = { addr = 0x801F3A18, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot2Type4 = { addr = 0x801F3A98, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_RunSubStep = { addr = 0x801F3B18, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_RunSubStep_801F3C2C = { addr = 0x801F3C2C, type = "func", source = "dispatch table indexed by the actor unk_04" }
 func_801F3CB0 = { addr = 0x801F3CB0, type = "func", source = "AREA_SLIDE_ACTOR_STEP macro" }
-Area_ProbePartySlot1Type1 = { addr = 0x801F3D40, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot2Type1 = { addr = 0x801F3DC0, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+Area_ClaimPartySlot1Type1 = { addr = 0x801F3D40, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot2Type1 = { addr = 0x801F3DC0, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_DoNothing_801F3E40 = { addr = 0x801F3E40, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_ProbePartySlot1Type3 = { addr = 0x801F3E48, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot2Type3 = { addr = 0x801F3EC8, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+Area_ClaimPartySlot1Type3 = { addr = 0x801F3E48, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot2Type3 = { addr = 0x801F3EC8, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 g_AreaModeHandlers = { addr = 0x801F4004, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
 g_AreaAnswerScriptMessages = { addr = 0x801F4D64, source = "message id chosen by state in Area_AnswerPickMessageScript" }
 g_WellLowerTimer = { addr = 0x801F4DFC, source = "frames left in the well minigame's bucket-lowering phase; the Triangle presses are counted until it runs out" }

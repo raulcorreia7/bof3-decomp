@@ -6,7 +6,7 @@
 #include "overlays/plchar/plchar.h"
 
 /* The image's map-cell probe, and whether its personal action plays the character's cue. */
-#define CHAR_CELL_PROBE              PlChar_ProbeCellSpawnLinked
+#define CHAR_CELL_PROBE              PlChar_SpawnLinkedFromCell
 #define CHAR_PERSONAL_ACTION_HAS_CUE 1
 
 /* The SE id multiplier of this image's rare spawn cue. */
@@ -20,10 +20,10 @@ extern Callback g_PlCharGarrRouteStepHandlers[];
 
 extern s32  func_801CF99C(void);
 /* func_801CFB40 */
-extern void PlChar_ProbeFacingClearance(void);
+extern void PlChar_CheckFacingClearance(void);
 
 /* func_801CF420 */
-s32 PlChar_ProbeCellSpawnLinked(s16 x, s16 y);
+s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y);
 
 void PlChar_AdvancePaletteScript(void);
 void PlChar_ClearModeIfUnused(void);
@@ -41,13 +41,13 @@ void PlChar_StartFacingTurn(void);
 void PlChar_StartTurn(void);
 void PlChar_TickPauseTimer(void);
 void PlChar_AdvanceScript(void);
-void PlChar_RunFacingProbe(void);
+void PlChar_RunFacingInteract(void);
 void PlChar_RunGarrFieldTaskMode(void);
 void PlChar_RunGarrRouteMode(void);
 void PlChar_RunPecoRouteMode(void);
 void PlChar_RunPersonalActionMode(void);
 void PlChar_RunRyuAdultRouteMode(void);
-void PlChar_RunWalkProbeMode(void);
+void PlChar_RunWalkInteractMode(void);
 void PlChar_WalkStep(void);
 
 void func_801B2D54(void);

@@ -1,5 +1,5 @@
 /* The cell probe of the plchar programs that react to map cells 0xF2 and 0xF8 with the shared PlChar_SpawnActor. */
-MATCH s32 PlChar_ProbeCellSpawn(s16 x, s16 y) {
+MATCH s32 PlChar_PickUpCell(s16 x, s16 y) {
     s32 cell;
     s32 i;
     u32 roll;

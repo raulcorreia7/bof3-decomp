@@ -23,16 +23,16 @@ UI_MessageAnswerSet = { addr = 0x801F3E50, type = "func", source = "Stores the m
 Area_AnswerPickMessageScript_801F3E7C = { addr = 0x801F3E7C, type = "func", source = "choice selects the message and script variable" }
 Area_Actor0StepRight = { addr = 0x801F3EE4, type = "func", source = "actor 0 x + 0x800" }
 Area_SpawnType2DAtFocus = { addr = 0x801F3F00, type = "func", source = "spawns actor type 2D" }
-Area_ProbePartySlot0Type3 = { addr = 0x801F4124, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot1Type3 = { addr = 0x801F41A4, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot2Type3 = { addr = 0x801F4224, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot0Type1 = { addr = 0x801F42A4, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot1Type1 = { addr = 0x801F4324, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot2Type1 = { addr = 0x801F43A4, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+Area_ClaimPartySlot0Type3 = { addr = 0x801F4124, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot1Type3 = { addr = 0x801F41A4, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot2Type3 = { addr = 0x801F4224, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot0Type1 = { addr = 0x801F42A4, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot1Type1 = { addr = 0x801F4324, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot2Type1 = { addr = 0x801F43A4, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_Actor0StepLeft = { addr = 0x801F4424, type = "func", source = "actor 0 x - 0x800" }
 Area_Actor1StepRight = { addr = 0x801F4440, type = "func", source = "actor 1 x + 0x800" }
 Area_Actor1StepLeft = { addr = 0x801F445C, type = "func", source = "actor 1 x - 0x800" }
 Area_StopSequence = { addr = 0x801F4478, type = "func", source = "stops the sequence" }
-Area_ProbePartySlot0Type4 = { addr = 0x801F449C, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+Area_ClaimPartySlot0Type4 = { addr = 0x801F449C, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_StartGeneFoundEvent = { addr = 0x801F45E4, type = "func", source = "Scene_StartEvent(44) is SCENE_EVENT_GENE_FOUND" }
 g_AreaModeHandlers = { addr = 0x801F4624, source = "routine table dispatched by Area_RunMode (Mode byte)" }
