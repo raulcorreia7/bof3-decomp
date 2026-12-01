@@ -18,6 +18,7 @@ extern BattleEffect D_801EF794[];
 #define BMAGIC_EFFECT_SETUP_HANDLER func_801EED04
 #define BMAGIC_EFFECT_START_HANDLER Effect_MarkDamagedOnZeroTick
 #define BMAGIC_EFFECT_SLOT_STEP     BMagic_DispatchEffectMode
-void func_801EF2F0(void);
+/* func_801EF2F0 */
+void BMagic_MonopolizeStarSetMatrix(void);
 
 #endif

@@ -3,7 +3,7 @@
 
 static void Shop_DrawItems(MenuListPanel* panel);
 static void Shop_DrawSortWindow(MenuPanelTask* panel);
-static void func_801E45C0(MenuPanelTask* task);
+static void Shop_DrawTypeList(MenuPanelTask* task);
 static void Menu_DrawCuePanel(MenuPanelTask* panel_task);
 static void Shop_DrawPortraitPanel(MenuPanelTask* panel_task);
 static s32  Shop_IsTypeEnabled(s32 item_class);
@@ -542,7 +542,7 @@ MATCH static void Shop_DrawSortWindow(MenuPanelTask* panel) {
 /* func_801E4224 */
 MATCH void Shop_PanelMode15(void) {
     g_ShopPanel15StepHandlers[g_UIPanelCurrent->state]();
-    func_801E45C0(g_UIPanelCurrent);
+    Shop_DrawTypeList(g_UIPanelCurrent);
 }
 
 /* func_801E4278 */
@@ -628,7 +628,8 @@ MATCH void UI_PanelSlideLeft_801E4580(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 210);
 }
 
-MATCH static void func_801E45C0(MenuPanelTask* task) {
+/* func_801E45C0 */
+MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
     u8  entries[17];
     u8  row_offset;
     u8  count;

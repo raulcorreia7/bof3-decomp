@@ -3,8 +3,8 @@
 
 static void Menu_DrawCharacterPanel(MenuPanelTask* task);
 static void Menu_DrawCampIcons(void);
-static void func_801EA1F0(MenuPanelTask* task);
-static void func_801EAA14(MenuPanelTask* task);
+static void Menu_DrawSortPanel(MenuPanelTask* task);
+static void Menu_DrawPartyListPanel(MenuPanelTask* task);
 
 /* func_801E8D14 */
 MATCH void Menu_RunStartPanel(void) {
@@ -499,10 +499,11 @@ MATCH void UI_CursorDrawPanel(void) {
 
 /* func_801EA1C8 */
 MATCH void Menu_SortPanel(void) {
-    func_801EA1F0(g_UIPanelCurrent);
+    Menu_DrawSortPanel(g_UIPanelCurrent);
 }
 
-MATCH static void func_801EA1F0(MenuPanelTask* task) {
+/* func_801EA1F0 */
+MATCH static void Menu_DrawSortPanel(MenuPanelTask* task) {
     u8  group_index;
     s16 row;
     u8  i;
@@ -628,7 +629,7 @@ MATCH static void UI_PanelSlideLeft_801EA900(void) {
 /* func_801EA940 */
 MATCH void Menu_PartyListPanel(void) {
     g_MenuPartyListStepHandlers[g_UIPanelCurrent->state]();
-    func_801EAA14(g_UIPanelCurrent);
+    Menu_DrawPartyListPanel(g_UIPanelCurrent);
 }
 
 /* func_801EA994 */
@@ -644,7 +645,8 @@ MATCH void UI_PanelSlideLeft_801EA9D4(void) {
 }
 
 /* Draws the party summary rows of the character panel. */
-MATCH static void func_801EAA14(MenuPanelTask* task) {
+/* func_801EAA14 */
+MATCH static void Menu_DrawPartyListPanel(MenuPanelTask* task) {
     Character* character;
     u8*        item;
     u8         count;

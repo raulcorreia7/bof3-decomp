@@ -321,6 +321,7 @@ UI_PanelSlideOutTask_801EA118 = { addr = 0x801EA118, type = "func", source = "sa
 Menu_AdvancePanelY = { addr = 0x801EA158, type = "func", source = "same body as emi/etc/shisu/00@0x801D320C Menu_AdvancePanelY" }
 UI_CursorDrawPanel = { addr = 0x801EA198, type = "func", source = "Draws the menu panel cursor at the x and y of the current task root through UI_CursorDraw." }
 Menu_SortPanel = { addr = 0x801EA1C8, type = "func", source = "Mode 15 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
+Menu_DrawSortPanel = { addr = 0x801EA1F0, type = "func", source = "Draws the sort window: its frame, header, labels and the cursor row; called by Menu_SortPanel." }
 Menu_EquipComparePanel = { addr = 0x801EA50C, type = "func", source = "panel mode 16 of the start menu: the equipment compare window" }
 UI_PanelSlideOutOption_801EA598 = { addr = 0x801EA598, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801EA5D8 = { addr = 0x801EA5D8, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
@@ -339,6 +340,7 @@ UI_PanelSlideLeft_801EA900 = { addr = 0x801EA900, type = "func", source = "Moves
 Menu_PartyListPanel = { addr = 0x801EA940, type = "func", source = "Mode 19 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
 UI_PanelSlideOutOption_801EA994 = { addr = 0x801EA994, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801EA9D4 = { addr = 0x801EA9D4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_DrawPartyListPanel = { addr = 0x801EAA14, type = "func", source = "Draws the party summary rows of the character panel; called by Menu_PartyListPanel." }
 Menu_GenePanel = { addr = 0x801EAEC4, type = "func", source = "Mode 20 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
 UI_PanelSlideOutOption_801EAF18 = { addr = 0x801EAF18, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801EAF58 = { addr = 0x801EAF58, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }

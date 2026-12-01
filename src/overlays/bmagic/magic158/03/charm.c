@@ -18,7 +18,7 @@ static void BMagic_CharmMoteDraw(void);
 /* BMagic_CharmMoteRun */
 /* func_801EEF34 */
 MATCH static void BMagic_CharmMoteRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EF788, func_801EF2F0, BMagic_CharmMoteDraw);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EF788, BMagic_MonopolizeStarSetMatrix, BMagic_CharmMoteDraw);
 }
 
 /* At the ticker's zero, places the effect half a cell from the battler by the angle byte 0x0B and starts its rise from a random tint row. */
@@ -92,7 +92,8 @@ MATCH static void func_801EF1C8(void) {
 
 #include "overlays/bmagic/shared/BMagic_SetupEffectMatrix.h"
 
-MATCH void func_801EF2F0(void) {
+/* func_801EF2F0 */
+MATCH void BMagic_MonopolizeStarSetMatrix(void) {
     BMAGIC_SETUP_EFFECT_MATRIX();
 }
 
