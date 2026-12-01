@@ -81,4 +81,7 @@ void func_801F2E14(void);
 void Actor_SnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
+extern u8*      D_801F485C[];
+extern u8       D_801F488C[];
+extern Callback D_801F48A0[];
 #endif

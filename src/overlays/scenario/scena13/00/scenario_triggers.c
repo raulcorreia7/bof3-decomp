@@ -337,7 +337,7 @@ MATCH static void func_801FB414(void) {
 }
 
 /* func_801FB464 */
-MATCH static s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_STEEL_BEACH_FREIGHTER && g_GameCellType == 1 && SYS_TestFlag(g_SceneFlags, 14) == 0 && x == TO_COORD(66) + COORD_HALF && (u32)(FIX_INT(y) - 58) < 2U) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 4;
@@ -433,7 +433,7 @@ MATCH static s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FBA34 */
-MATCH static s8 Scene_Scenario13TestArriveTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario13TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_DRAGNIER_SURFACE && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0x1C) != 0 && SYS_TestFlag(g_SceneFlags, 0x1D) == 0 && FIX_INT(x) == 0x2E &&
         (u32)(FIX_INT(y) - 0x1F) < 4U) {
         Game_SetScriptActive();

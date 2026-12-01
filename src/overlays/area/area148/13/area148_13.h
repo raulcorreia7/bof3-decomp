@@ -57,4 +57,8 @@ void Area_LiftBeamPause(void);
 void Area_LiftBeamStart(void);
 void Area_LiftBeamSweep(void);
 
+extern u8* D_801F52BC[];
+extern u8  D_801F52D4[];
+extern u8* D_801F54B4[];
+extern u8  D_801F5504[];
 #endif

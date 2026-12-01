@@ -79,6 +79,9 @@ void Scene_Mode7Run(void);
 void Scene_Mode8Run(void);
 void Scene_ModeIdle(void);
 
+s8   Scene_Scenario13TestArriveTrigger(s32 x, s32 y);
+s8   Scene_Scenario13TestStepTrigger(s32 x, s32 y);
+void Scene_DispatchActor(Actor* entity);
 #endif
 
 /* The character whose party setup the Dragonier elder event selects. */

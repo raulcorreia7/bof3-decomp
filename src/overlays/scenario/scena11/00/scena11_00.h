@@ -36,4 +36,8 @@ s32  func_801F7104(void);
 void func_801F7178(void);
 void func_801F7200(void);
 
+s32  Scene_CheckNever(void);
+s8   Scene_Scenario11TestArriveTrigger(s32 y);
+s8   Scene_Scenario11TestCellTrigger(void);
+void Scene_DispatchActor(Actor* entity);
 #endif

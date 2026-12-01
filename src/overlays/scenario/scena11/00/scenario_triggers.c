@@ -665,7 +665,7 @@ MATCH static void Scene_CafeBeginAtStep40(void) {
 }
 
 /* func_801FAA74 */
-MATCH static s8 Scene_Scenario11TestArriveTrigger(s32 y) {
+MATCH s8 Scene_Scenario11TestArriveTrigger(s32 y) {
     if (g_GameAreaId == AREA_ID_STEEL_BEACH_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 0) == 0) {
             if (y <= TO_COORD(22)) {
@@ -694,12 +694,12 @@ MATCH static s8 Scene_Scenario11TestArriveTrigger(s32 y) {
 }
 
 /* func_801FAB64 */
-MATCH static s32 Scene_CheckNever(void) {
+MATCH s32 Scene_CheckNever(void) {
     return 0;
 }
 
 /* func_801FAB6C */
-MATCH static s8 Scene_Scenario11TestCellTrigger(void) {
+MATCH s8 Scene_Scenario11TestCellTrigger(void) {
     return -1;
 }
 
