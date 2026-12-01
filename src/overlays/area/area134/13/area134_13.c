@@ -19,14 +19,14 @@ MATCH void Area_BlackShipAmmoniteEnterMode1(void) {
     Area_EnterMode1();
 }
 
-MATCH static void func_801F2C78(void) {
+MATCH void func_801F2C78(void) {
     Actor* work;
 
     AREA_STEP_SCENE_MODES(work);
 }
 
 /* func_801F2D94 */
-MATCH static void Area_Row0AdvanceMode3(void) {
+MATCH void Area_Row0AdvanceMode3(void) {
     u8* work;
 
     work    = Area_AdvanceRow(0);
@@ -35,14 +35,14 @@ MATCH static void Area_Row0AdvanceMode3(void) {
 }
 
 /* func_801F2DE8 */
-MATCH static void Area_Row0TestCaughtMode4(void) {
+MATCH void Area_Row0TestCaughtMode4(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 4);
 }
 
 /* func_801F2E68 */
-MATCH static void Area_Row0AdvanceMode5(void) {
+MATCH void Area_Row0AdvanceMode5(void) {
     u8* work;
 
     work    = Area_AdvanceRow(0);
@@ -51,14 +51,14 @@ MATCH static void Area_Row0AdvanceMode5(void) {
 }
 
 /* func_801F2EBC */
-MATCH static void Area_Row0TestCaughtMode6(void) {
+MATCH void Area_Row0TestCaughtMode6(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 6);
 }
 
 /* func_801F2F3C */
-MATCH static void Area_Row0AdvanceMode7(void) {
+MATCH void Area_Row0AdvanceMode7(void) {
     u8* work;
 
     work    = Area_AdvanceRow(0);
@@ -67,14 +67,14 @@ MATCH static void Area_Row0AdvanceMode7(void) {
 }
 
 /* func_801F2F90 */
-MATCH static void Area_Row0TestCaughtMode8(void) {
+MATCH void Area_Row0TestCaughtMode8(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 8);
 }
 
 /* func_801F3010 */
-MATCH static void Area_Row0AdvanceMode9(void) {
+MATCH void Area_Row0AdvanceMode9(void) {
     u8* work;
 
     work    = Area_AdvanceRow(0);
@@ -83,14 +83,14 @@ MATCH static void Area_Row0AdvanceMode9(void) {
 }
 
 /* func_801F3064 */
-MATCH static void Area_Row0TestCaughtMode10(void) {
+MATCH void Area_Row0TestCaughtMode10(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 0xA);
 }
 
 /* func_801F30E4 */
-MATCH static void Area_Row0AdvanceMode11(void) {
+MATCH void Area_Row0AdvanceMode11(void) {
     u8* work;
 
     work    = Area_AdvanceRow(0);
@@ -99,14 +99,14 @@ MATCH static void Area_Row0AdvanceMode11(void) {
 }
 
 /* func_801F3138 */
-MATCH static void Area_Row0TestCaughtMode12(void) {
+MATCH void Area_Row0TestCaughtMode12(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 0xC);
 }
 
 /* func_801F31B8 */
-MATCH static void Area_ChaserRestart(void) {
+MATCH void Area_ChaserRestart(void) {
     Actor* work;
     u8*    flag;
 
@@ -119,7 +119,7 @@ MATCH static void Area_ChaserRestart(void) {
 }
 
 /* func_801F31FC */
-MATCH static void Area_BlackShipAmmoniteRow0StepDownToMode14(void) {
+MATCH void Area_BlackShipAmmoniteRow0StepDownToMode14(void) {
     Actor* actor;
     u8*    work;
     s32    i;
@@ -138,7 +138,7 @@ MATCH static void Area_BlackShipAmmoniteRow0StepDownToMode14(void) {
 }
 
 /* func_801F3254 */
-MATCH static void Area_Row0HoldThenMode15(void) {
+MATCH void Area_Row0HoldThenMode15(void) {
     u8* work;
     u8  timer;
 
@@ -146,7 +146,7 @@ MATCH static void Area_Row0HoldThenMode15(void) {
 }
 
 /* func_801F328C */
-MATCH static void Area_BlackShipAmmoniteRow0StepUpToMode16(void) {
+MATCH void Area_BlackShipAmmoniteRow0StepUpToMode16(void) {
     Actor* actor;
     u8*    work;
     s32    i;
@@ -165,7 +165,7 @@ MATCH static void Area_BlackShipAmmoniteRow0StepUpToMode16(void) {
 }
 
 /* func_801F32E4 */
-MATCH static void Area_Row0HoldThenMode17(void) {
+MATCH void Area_Row0HoldThenMode17(void) {
     u8* work;
     u8  timer;
 
@@ -173,7 +173,7 @@ MATCH static void Area_Row0HoldThenMode17(void) {
 }
 
 /* func_801F331C */
-MATCH static void Area_BlackShipAmmoniteRow0StepDownToMode18(void) {
+MATCH void Area_BlackShipAmmoniteRow0StepDownToMode18(void) {
     Actor* actor;
     u8*    work;
     s32    i;
@@ -191,7 +191,7 @@ MATCH static void Area_BlackShipAmmoniteRow0StepDownToMode18(void) {
 }
 
 /* func_801F3370 */
-MATCH static void Area_Row0CountSteps(void) {
+MATCH void Area_Row0CountSteps(void) {
     Actor* work;
     u8     step;
 
@@ -206,12 +206,12 @@ MATCH static void Area_Row0CountSteps(void) {
 }
 
 /* func_801F33B8 */
-MATCH static void Area_DoNothing(void) {
+MATCH void Area_DoNothing(void) {
 }
 
 /* FAKE: pin the scratchpad base to v0 for the mode branch. */
 /* func_801F33C0 */
-MATCH static void Area_ChaserRetry(void) {
+MATCH void Area_ChaserRetry(void) {
     FAKE_REG(Actor*, work, "v0");
 
     if (g_ScriptVars[1] == GAME_NONE || g_ScriptVars[2] == 0x80) {
@@ -225,7 +225,7 @@ MATCH static void Area_ChaserRetry(void) {
 }
 
 /* func_801F3420 */
-MATCH static void Area_ClearActor(void) {
+MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -250,7 +250,7 @@ MATCH void func_801F3440(void) {
     func_80196070();
 }
 
-MATCH static void func_801F34DC(void) {
+MATCH void func_801F34DC(void) {
     u8     scene_step = 0x1E;
     Actor* work;
     s32    edge;
@@ -276,21 +276,21 @@ MATCH static void Area_RunMode_801F3560(void) {
 }
 
 /* func_801F35A4 */
-MATCH static void Area_BlackShipAmmoniteRow1EnterMode1(void) {
+MATCH void Area_BlackShipAmmoniteRow1EnterMode1(void) {
     Area_EnterMode1();
 }
 
 /* Area_StepSceneModes_801F35D4 */
 /* Area_StepSceneModes_801F35D4 */
 /* func_801F35D4 */
-MATCH static void Area_StepSceneModes_801F35D4(void) {
+MATCH void Area_StepSceneModes_801F35D4(void) {
     Actor* work;
 
     AREA_STEP_SCENE_MODES(work);
 }
 
 /* func_801F36F0 */
-MATCH static void Area_Row1AdvanceMode3(void) {
+MATCH void Area_Row1AdvanceMode3(void) {
     u8* work;
 
     work    = Area_AdvanceRow(1);
@@ -299,14 +299,14 @@ MATCH static void Area_Row1AdvanceMode3(void) {
 }
 
 /* func_801F3744 */
-MATCH static void Area_Row1TestCaughtMode4(void) {
+MATCH void Area_Row1TestCaughtMode4(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 4);
 }
 
 /* func_801F37C4 */
-MATCH static void Area_Row1AdvanceMode5(void) {
+MATCH void Area_Row1AdvanceMode5(void) {
     u8* work;
 
     work    = Area_AdvanceRow(1);
@@ -315,14 +315,14 @@ MATCH static void Area_Row1AdvanceMode5(void) {
 }
 
 /* func_801F3818 */
-MATCH static void Area_Row1TestCaughtMode6(void) {
+MATCH void Area_Row1TestCaughtMode6(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 6);
 }
 
 /* func_801F3898 */
-MATCH static void Area_Row1AdvanceMode7(void) {
+MATCH void Area_Row1AdvanceMode7(void) {
     u8* work;
 
     work    = Area_AdvanceRow(1);
@@ -331,14 +331,14 @@ MATCH static void Area_Row1AdvanceMode7(void) {
 }
 
 /* func_801F38EC */
-MATCH static void Area_Row1TestCaughtMode8(void) {
+MATCH void Area_Row1TestCaughtMode8(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 8);
 }
 
 /* func_801F396C */
-MATCH static void Area_Row1AdvanceMode9(void) {
+MATCH void Area_Row1AdvanceMode9(void) {
     u8* work;
 
     work    = Area_AdvanceRow(1);
@@ -347,14 +347,14 @@ MATCH static void Area_Row1AdvanceMode9(void) {
 }
 
 /* func_801F39C0 */
-MATCH static void Area_Row1TestCaughtMode10(void) {
+MATCH void Area_Row1TestCaughtMode10(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 0xA);
 }
 
 /* func_801F3A40 */
-MATCH static void Area_Row1AdvanceMode11(void) {
+MATCH void Area_Row1AdvanceMode11(void) {
     u8* work;
 
     work    = Area_AdvanceRow(1);
@@ -363,19 +363,19 @@ MATCH static void Area_Row1AdvanceMode11(void) {
 }
 
 /* func_801F3A94 */
-MATCH static void Area_Row1TestCaughtMode12(void) {
+MATCH void Area_Row1TestCaughtMode12(void) {
     Actor* work;
 
     AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 0xC);
 }
 
 /* func_801F3B14 */
-MATCH static void Area_ClearMode(void) {
+MATCH void Area_ClearMode(void) {
     SELF(Actor)->header.mode = 0;
 }
 
 /* func_801F3B24 */
-MATCH static void Area_BlackShipAmmoniteRow1StepDownToMode14(void) {
+MATCH void Area_BlackShipAmmoniteRow1StepDownToMode14(void) {
     Actor* actor;
     u8*    work;
     s32    i;
@@ -394,7 +394,7 @@ MATCH static void Area_BlackShipAmmoniteRow1StepDownToMode14(void) {
 }
 
 /* func_801F3B7C */
-MATCH static void Area_Row1HoldThenMode15(void) {
+MATCH void Area_Row1HoldThenMode15(void) {
     u8* work;
     u8  timer;
 
@@ -402,7 +402,7 @@ MATCH static void Area_Row1HoldThenMode15(void) {
 }
 
 /* func_801F3BB4 */
-MATCH static void Area_BlackShipAmmoniteRow1StepUpToMode16(void) {
+MATCH void Area_BlackShipAmmoniteRow1StepUpToMode16(void) {
     Actor* actor;
     u8*    work;
     s32    i;
@@ -421,7 +421,7 @@ MATCH static void Area_BlackShipAmmoniteRow1StepUpToMode16(void) {
 }
 
 /* func_801F3C0C */
-MATCH static void Area_Row1HoldThenMode17(void) {
+MATCH void Area_Row1HoldThenMode17(void) {
     u8* work;
     u8  timer;
 
@@ -429,7 +429,7 @@ MATCH static void Area_Row1HoldThenMode17(void) {
 }
 
 /* func_801F3C44 */
-MATCH static void Area_BlackShipAmmoniteRow1StepDownToMode18(void) {
+MATCH void Area_BlackShipAmmoniteRow1StepDownToMode18(void) {
     Actor* actor;
     u8*    work;
     s32    i;
@@ -447,7 +447,7 @@ MATCH static void Area_BlackShipAmmoniteRow1StepDownToMode18(void) {
 }
 
 /* func_801F3C98 */
-MATCH static void Area_Row1CountSteps(void) {
+MATCH void Area_Row1CountSteps(void) {
     u8 step;
 
     step                     = SELF(Actor)->header.step;
@@ -469,24 +469,24 @@ MATCH static void Area_Row1CountSteps(void) {
 }
 
 /* func_801F3D38 */
-MATCH static void Area_DoNothing_801F3D38(void) {
+MATCH void Area_DoNothing_801F3D38(void) {
 }
 
 /* func_801F3D40 */
-MATCH static void Area_DoNothing_801F3D40(void) {
+MATCH void Area_DoNothing_801F3D40(void) {
 }
 
 /* func_801F3D48 */
-MATCH static void Area_ClearActor_801F3D48(void) {
+MATCH void Area_ClearActor_801F3D48(void) {
     Actor_Clear();
 }
 
 /* func_801F3D68 */
-MATCH static void Area_ClearActor_801F3D68(void) {
+MATCH void Area_ClearActor_801F3D68(void) {
     Actor_Clear();
 }
 
-MATCH static void func_801F3D88(void) {
+MATCH void func_801F3D88(void) {
     Actor* work;
     void*  address;
     s32*   edge_address;
@@ -514,13 +514,13 @@ MATCH static void Area_DispatchMode(void) {
 }
 
 /* func_801F3E50 */
-MATCH static void Area_WaitPressRight(void) {
+MATCH void Area_WaitPressRight(void) {
     if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) || g_PadStates[0].held == PADLright) {
         SELF(Actor)->header.mode = 1;
     }
 }
 
-MATCH static void func_801F3E8C(void) {
+MATCH void func_801F3E8C(void) {
     Actor* actor;
     u8*    state;
 
@@ -545,7 +545,7 @@ MATCH static void func_801F3E8C(void) {
     }
 }
 
-MATCH static void func_801F3F78(void) {
+MATCH void func_801F3F78(void) {
     u8*    state;
     Actor* actor;
     u8*    p;
@@ -585,7 +585,7 @@ MATCH static void func_801F3F78(void) {
     }
 }
 
-MATCH static void func_801F40C8(void) {
+MATCH void func_801F40C8(void) {
     Actor* actor;
     u8*    state;
 
@@ -613,7 +613,7 @@ MATCH static void func_801F40C8(void) {
 }
 
 /* func_801F41B0 */
-MATCH static void Area_ClearActor_801F41B0(void) {
+MATCH void Area_ClearActor_801F41B0(void) {
     Actor_Clear();
 }
 
@@ -624,7 +624,7 @@ MATCH static void Area_RunMode_801F41D0(void) {
 }
 
 /* func_801F4214 */
-MATCH static void Area_QuadEmitterInit(void) {
+MATCH void Area_QuadEmitterInit(void) {
     s32 count;
 
     if (D_801F5818 == 0) {
@@ -638,7 +638,7 @@ MATCH static void Area_QuadEmitterInit(void) {
 }
 
 /* func_801F4288 */
-MATCH static void Area_QuadEmitterRun(void) {
+MATCH void Area_QuadEmitterRun(void) {
     u8 timer;
 
     if (!(SELF(Actor)->timer & 0x3)) {
@@ -652,7 +652,7 @@ MATCH static void Area_QuadEmitterRun(void) {
 }
 
 /* func_801F4310 */
-MATCH static void Area_QuadEmitterEnd(void) {
+MATCH void Area_QuadEmitterEnd(void) {
     if (!(Area_QuadSpritesRun() & BYTE_MASK)) {
         Actor_Clear();
     }
@@ -665,7 +665,7 @@ MATCH static void Area_RunMode_801F4344(void) {
 }
 
 /* func_801F4388 */
-MATCH static void Area_ZubloRingStart(void) {
+MATCH void Area_ZubloRingStart(void) {
     Actor* work;
     Actor* work2;
     s32    x;
@@ -693,7 +693,7 @@ MATCH static void Area_ZubloRingStart(void) {
 #include "overlays/area/shared/Area_ZubloRingGrow.h"
 
 /* func_801F44C0 */
-MATCH static void Area_ZubloRingFade(void) {
+MATCH void Area_ZubloRingFade(void) {
     if (--SELF(Actor)->timer == 0) {
         Actor_Clear();
     } else {
@@ -705,7 +705,7 @@ MATCH static void Area_ZubloRingFade(void) {
 }
 
 /* func_801F453C */
-MATCH static void Area_ClearActor_801F453C(void) {
+MATCH void Area_ClearActor_801F453C(void) {
     Actor_Clear();
 }
 
@@ -716,7 +716,7 @@ MATCH static void Area_RunMode_801F455C(void) {
 }
 
 /* func_801F45A0 */
-MATCH static void Area_BlackShipAmmoniteSeedVelocity(void) {
+MATCH void Area_BlackShipAmmoniteSeedVelocity(void) {
     Actor* work;
     s32    sample_y;
 
@@ -736,7 +736,7 @@ MATCH static void Area_BlackShipAmmoniteSeedVelocity(void) {
 }
 
 /* func_801F4624 */
-MATCH static void Area_TurnSpinEffect(void) {
+MATCH void Area_TurnSpinEffect(void) {
     Actor* work;
     Actor* work2;
     Actor* work3;
@@ -756,12 +756,12 @@ MATCH static void Area_TurnSpinEffect(void) {
 }
 
 /* func_801F46AC */
-MATCH static void Area_ClearActor_801F46AC(void) {
+MATCH void Area_ClearActor_801F46AC(void) {
     Actor_Clear();
 }
 
 /* func_801F46CC */
-MATCH static void Area_ClearActor_801F46CC(void) {
+MATCH void Area_ClearActor_801F46CC(void) {
     Actor_Clear();
 }
 

@@ -288,7 +288,7 @@ MATCH static void BMagic_DispatchEffectModeAt1(void) {
 }
 
 /* func_801EFAFC */
-MATCH static void BMagic_NueStompJumpChildRun(void) {
+MATCH void BMagic_NueStompJumpChildRun(void) {
     Callback handlers[7];
 
     memcpy(handlers, D_801EEC48, sizeof(handlers));

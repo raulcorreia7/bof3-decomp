@@ -443,3 +443,6 @@ MATCH static void BMagic_SiroccoDrawSphere(void) {
         }
     }
 }
+
+Callback g_BMagicSiroccoWhirlHandlers[4] = {func_801EF178, BMagic_SiroccoWhirlGrow, BMagic_SiroccoWhirlSpin, BMagic_SiroccoWhirlEnd};
+Callback g_BMagicSiroccoBurstHandlers[2] = {BMagic_SiroccoBurstDelay, func_801F034C};

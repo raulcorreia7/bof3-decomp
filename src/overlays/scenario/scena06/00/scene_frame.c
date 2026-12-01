@@ -181,5 +181,5 @@ MATCH static void Scene_ModeRun(void) {
 }
 
 /* func_801F7A3C */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }

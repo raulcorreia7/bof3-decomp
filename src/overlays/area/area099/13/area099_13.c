@@ -36,14 +36,14 @@ MATCH static void Area_RiseRun(void) {
 }
 
 /* func_801F2DAC */
-MATCH static void Area_RiseStart(void) {
+MATCH void Area_RiseStart(void) {
     SELF(Actor)->counter = 0x48;
     SELF(Actor)->work[1] = 1;
     g_CurrentActor->unk_7E -= 2;
 }
 
 /* func_801F2DEC */
-MATCH static void Area_RiseStep(void) {
+MATCH void Area_RiseStep(void) {
     Actor* actor;
 
     actor = SELF(Actor);

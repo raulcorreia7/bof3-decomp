@@ -17,4 +17,6 @@ segments:
     align: 4
     subsegments:
       - [0x152C, bin, area196_13_payload]
+      - [0x1538, .data, area_step_handlers]
+      - [0x1550, bin, D_801F4150]
   - [0x170C]

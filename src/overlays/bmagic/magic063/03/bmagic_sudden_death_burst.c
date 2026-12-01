@@ -72,3 +72,5 @@ MATCH void BMagic_SuddenDeathMoteDraw(void) {
         Area_CellAddPrim(g_BMagicOrbit->pos.x.fixed, g_BMagicOrbit->pos.y.fixed, 2, sizeof(POLY_G3));
     }
 }
+
+Callback D_801F040C[4] = {Effect_StartOrbit, BMagic_SuddenDeathBurstClose, Effect_StepOrbit, func_801EF880};

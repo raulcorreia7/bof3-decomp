@@ -61,4 +61,12 @@ extern u8 D_801F6388[];
 extern u8 D_801F6389[];
 extern u8 D_801F638A[];
 
+void Area_DesertMapSkyStep(void);
+void func_801F3480(void);
+void Area_DesertMapLeaderControl(void);
+void Area_DesertMapLeaderProject(void);
+void Area_DesertMapLeaderStart(void);
+void Area_DesertMapLeaderTurn(void);
+void func_801F53E4(void);
+
 #endif

@@ -8,7 +8,7 @@
 #include "area/effects.h"
 /* The state handler banks the step dispatchers index. */
 /* D_801F431C */
-extern u8       g_AreaChimeraShardsModeHandlers[];
+extern Callback g_AreaChimeraShardsModeHandlers[];
 /* D_801F4368 */
 extern Callback g_AreaChimeraFloorHandlers[];
 
@@ -50,5 +50,9 @@ typedef struct AreaDropParticle {
 ASSERT_OFFSET(AreaDropParticle, velocity, 0x04);
 ASSERT_OFFSET(AreaDropParticle, pos, 0x14);
 ASSERT_SIZE(AreaDropParticle, 0x24);
+
+void Area_ChimeraShardsFall(void);
+void Area_ClearActor(void);
+void func_801F3FC0(void);
 
 #endif

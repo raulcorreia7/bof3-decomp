@@ -179,3 +179,5 @@ MATCH static void BMagic_ShieldBattlerRestore(void) {
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+
+Callback g_BMagicShieldBattlerStepHandlers[5] = {BMagic_ShieldBattlerStart, BMagic_ShieldBattlerGlow, Effect_StepOnZeroTick, BMagic_ShieldBattlerRestore, Effect_TickOnZeroTick};

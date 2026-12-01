@@ -25,4 +25,8 @@ segments:
     subalign: 1
     subsegments:
       - [0x2D1C, bin, area088_13_payload]
+      - [0x35A0, .data, area088_13_handlers]
+      - [0x35DC, bin, D_801F61DC]
+      - [0x364C, .data, area088_13_handlers_2]
+      - [0x3658, bin, g_FlockVelocity]
   - [0x3682]

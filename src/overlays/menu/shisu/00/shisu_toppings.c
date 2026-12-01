@@ -42,11 +42,11 @@ MATCH void Shisu_RunBase(void) {
 }
 
 /* func_801D2C48 */
-MATCH static void Menu_DoNothing(void) {
+MATCH void Menu_DoNothing(void) {
 }
 
 /* func_801D2C50 */
-MATCH static void Shisu_TurnBaseRight(void) {
+MATCH void Shisu_TurnBaseRight(void) {
     s32* angle;
 
     angle = &g_ShisuBaseAngle;
@@ -54,7 +54,7 @@ MATCH static void Shisu_TurnBaseRight(void) {
     Shisu_UpdateBaseScale();
 }
 
-MATCH static void Shisu_TurnBaseStep(void) {
+MATCH void Shisu_TurnBaseStep(void) {
     s32* angle = &g_ShisuBaseAngle;
 
     if ((*angle & ANGLE_MASK) != 0) {
@@ -67,7 +67,7 @@ MATCH static void Shisu_TurnBaseStep(void) {
 }
 
 /* func_801D2CE4 */
-MATCH static void Shisu_DropBase(void) {
+MATCH void Shisu_DropBase(void) {
     s32* p;
     s32  h;
 
@@ -83,7 +83,7 @@ MATCH static void Shisu_DropBase(void) {
     Shisu_UpdateBaseScale();
 }
 
-MATCH static void Shisu_BaseHold(void) {
+MATCH void Shisu_BaseHold(void) {
     Shisu_UpdateBaseScale();
 }
 
@@ -93,11 +93,11 @@ MATCH void Shisu_RunTopping(void) {
 }
 
 /* func_801D2DE4 */
-MATCH static void Menu_DoNothing_801D2DE4(void) {
+MATCH void Menu_DoNothing_801D2DE4(void) {
 }
 
 /* func_801D2DEC */
-MATCH static void Shisu_TurnToppingLeft(void) {
+MATCH void Shisu_TurnToppingLeft(void) {
     s32* angle;
 
     angle = &g_ShisuToppingAngle;
@@ -105,7 +105,7 @@ MATCH static void Shisu_TurnToppingLeft(void) {
     Shisu_UpdateToppingScale();
 }
 
-MATCH static void Shisu_TurnToppingStep(void) {
+MATCH void Shisu_TurnToppingStep(void) {
     s32* angle = &g_ShisuToppingAngle;
 
     if ((*angle & ANGLE_MASK) != 0) {
@@ -117,7 +117,7 @@ MATCH static void Shisu_TurnToppingStep(void) {
     Shisu_UpdateToppingScale();
 }
 
-MATCH static void Shisu_ToppingFall(void) {
+MATCH void Shisu_ToppingFall(void) {
     s32* follow;
     s32  target;
     s32  delta;
@@ -135,12 +135,12 @@ MATCH static void Shisu_ToppingFall(void) {
     Shisu_UpdateToppingScale();
 }
 
-MATCH static void Shisu_ToppingHold(void) {
+MATCH void Shisu_ToppingHold(void) {
     Shisu_UpdateToppingScale();
 }
 
 /* func_801D2F68 */
-MATCH static void Shisu_TurnToppingRight(void) {
+MATCH void Shisu_TurnToppingRight(void) {
     s32* angle;
 
     angle = &g_ShisuToppingAngle;
@@ -154,7 +154,7 @@ MATCH void Menu_RunShisuTask(void) {
 }
 
 /* func_801D2FE0 */
-MATCH static void Menu_DoNothing_801D2FE0(void) {
+MATCH void Menu_DoNothing_801D2FE0(void) {
 }
 
 MATCH void UI_CursorDrawPanel(void) {
@@ -162,7 +162,7 @@ MATCH void UI_CursorDrawPanel(void) {
 }
 
 /* func_801D3018 */
-MATCH static void Menu_RunShisuTask1(void) {
+MATCH void Menu_RunShisuTask1(void) {
     s16 id;
 
     g_ShisuTask1StepHandlers[g_UIPanelCurrent->state]();
@@ -174,12 +174,12 @@ MATCH static void Menu_RunShisuTask1(void) {
 }
 
 /* func_801D30E4 */
-MATCH static void UI_PanelSlideOutTask_801D30E4(void) {
+MATCH void UI_PanelSlideOutTask_801D30E4(void) {
     Menu_SlidePanelUp();
 }
 
 /* func_801D3124 */
-MATCH static void UI_PanelSlideInTaskTop_801D3124(void) {
+MATCH void UI_PanelSlideInTaskTop_801D3124(void) {
     u16 next_pos;
 
     next_pos                 = g_UIPanelCurrent->pos.vy + 0x10;
@@ -197,12 +197,12 @@ MATCH void Shisu_UpdateCommandPanel(void) {
 }
 
 /* func_801D31CC */
-MATCH static void UI_PanelSlideOutTask_801D31CC(void) {
+MATCH void UI_PanelSlideOutTask_801D31CC(void) {
     Menu_SlidePanelUp();
 }
 
 /* func_801D320C */
-MATCH static void Menu_AdvancePanelY(void) {
+MATCH void Menu_AdvancePanelY(void) {
     u16 next_pos;
 
     next_pos                 = g_UIPanelCurrent->pos.vy + 0x10;

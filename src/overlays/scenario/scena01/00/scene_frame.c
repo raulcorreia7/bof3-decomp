@@ -235,7 +235,7 @@ MATCH static void Scene_RunFrame(void) {
 }
 
 /* func_801F8000 */
-MATCH static void Scene_EnterCedarWoods(void) {
+MATCH void Scene_EnterCedarWoods(void) {
     Scene_RunScenario(0);
     Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BEFORE_NUE, TO_COORD(87), TO_COORD(4), FACING_LEFT);
     *D_80144E90          = 0;
@@ -243,7 +243,7 @@ MATCH static void Scene_EnterCedarWoods(void) {
     D_80146872           = 1;
 }
 
-MATCH static void func_801F8050(void) {
+MATCH void func_801F8050(void) {
     s32 phase;
     u32 scene_flags;
     u8* flags_byte;
@@ -506,7 +506,7 @@ MATCH static void func_801F8050(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F8AA0 */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 

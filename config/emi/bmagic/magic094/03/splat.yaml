@@ -2,21 +2,20 @@ sha1: 5975376eb0a5dc109ae04f7315ec3a11669161d5
 symbol_owners:
   - exe/slus_004_22
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x4, c, frost]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0xD88
-    vram: 0x801EF988
+    start: 0x4
+    vram: 0x801EEC04
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0xD88, bin, g_BMagicFrostRingTaskHandlers]
+      - [0x4, c, frost]
+      - [0xD88, .data, frost]
   - [0xD98]

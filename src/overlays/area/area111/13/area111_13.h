@@ -7,18 +7,18 @@
 #include "overlays/area/worlds/world02.h"
 
 /* The facing step bytes the cell walk advances by: x and y, one byte per facing. */
-extern s8 D_80181B00[][2];
+extern s8       D_80181B00[][2];
 /* D_801F4890 */
-extern u8 g_AreaModeHandlers[];
+extern Callback g_AreaModeHandlers[];
 /* D_801F489C */
-extern u8 g_AreaRelayPlatformSlideStepHandlers[];
+extern u8       g_AreaRelayPlatformSlideStepHandlers[];
 /* One byte per cell of the 7x7 cell grid, read by Area_RelayPlatformInit. */
-extern u8 D_801F5BC8[7][7];
-extern u8 D_801F5BFC[][4];
+extern u8       D_801F5BC8[7][7];
+extern u8       D_801F5BFC[][4];
 /* The cell grid's nibble table: four bytes per row, one nibble per cell. */
-extern u8 D_801F5C18[][4];
+extern u8       D_801F5C18[][4];
 /* g_SceneEventStep read unsigned: func_801F3EE8 switches on a byte load. */
-extern u8 g_SceneEventStep_u8[];
+extern u8       g_SceneEventStep_u8[];
 
 void func_801F4604(s32 cell_x, s32 cell_y, s32 tile_value);
 
@@ -26,5 +26,9 @@ void func_801A4BC0(s32 arg0, s32 arg1, s32 arg2);
 /* sig-kept: the engine and this overlay share the 12-byte ScriptState record (once the engine's GameCursorState). */
 /* func_801AC768 */
 void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value_18, s32 value_1C, s32 extra_value);
+
+void Area_ClearActor(void);
+void Area_RingGrowRun(void);
+void Area_RingGrowStart(void);
 
 #endif

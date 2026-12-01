@@ -34,7 +34,7 @@ extern char D_801F2C04[];
 /* D_80149340 */
 
 /* The state handler tables the dispatchers index. */
-extern u8       D_801F61F8[];
+extern Callback D_801F61F8[];
 /* D_801F6200 */
 extern Callback g_AreaBlackShipMarkersHandlers[];
 
@@ -116,5 +116,32 @@ void UI_WindowDrawBoxOutline();
 extern SceneTrigger D_801F6BA8[];
 /* The party spawn record Actor_SpawnPartyFromDefRow places when the area request returns. */
 extern u8           D_801F6BB0[];
+
+void Area_BlackShipMarkersDraw(void);
+void Area_BlackShipMarkersPlaceFirst(void);
+void Area_BlackShipMarkersStart(void);
+void Area_BlackShipMarkersWait(void);
+void func_801F2CD0(void);
+void func_801F2D20(void);
+void Area_BlackShipPanelClose(void);
+void Area_BlackShipPanelDraw(void);
+void Area_BlackShipPanelOpen(void);
+void Area_BlackShipPanelStart(void);
+void Area_DrawBlackShipPanel(void);
+void Area_DrawBlackShipPanel_801F3604(void);
+void Area_BlackShipGateLower(void);
+void Area_BlackShipGateRaise(void);
+void Area_BlackShipGateStart(void);
+void Area_BlackShipGateWaitClose(void);
+void Area_BlackShipGateWaitOpen(void);
+void Area_BlackShipQueueMoveX(void);
+void Area_BlackShipQueueMoveY(void);
+void Area_BlackShipCameraLowerStep(void);
+void Area_BlackShipLiftRise(void);
+void Area_BlackShipSpawnSearchSpot(void);
+void func_801F4C18(void);
+void func_801F4D0C(void);
+void func_801F4E7C(void);
+void func_801F5020(void);
 
 #endif

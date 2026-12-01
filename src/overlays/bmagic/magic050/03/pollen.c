@@ -236,3 +236,5 @@ MATCH static void BMagic_PollenMoteDrawSparks(void) {
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(TILE_1));
     }
 }
+
+Callback g_BMagicPollenMoteHandlers[3] = {BMagic_PollenMoteStart, Effect_CountUpTimerByTwoAndStep, func_801EF138};

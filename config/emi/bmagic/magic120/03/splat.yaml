@@ -1,23 +1,22 @@
 sha1: 4f8640570369abff35c4b3ecb1941c2e1b2526c5
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x10, c, whelp_breath]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x20A8
-    vram: 0x801F0CA8
+    start: 0x10
+    vram: 0x801EEC10
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x10, c, whelp_breath]
       - [0x20A8, bin, g_BMagicEffectModeHandlers]
-      - [0x20B0, bin, g_BMagicWhelpBreathStreamStepHandlers]
+      - [0x20B0, .data, whelp_breath]
       - [0x20C4, bin, BMagic_StepHandlers]
       - [0x20E4, bin, g_BMagicWhelpBreathPuffOffsets]
       - [0x20E8, bin, D_801F0CE8]

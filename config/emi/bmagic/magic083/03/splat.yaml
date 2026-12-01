@@ -1,29 +1,28 @@
 sha1: dbe4db9276d945e213d7ee9614052e0715e97ecf
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
+  - name: main
+    type: code
+    start: 0x4
+    vram: 0x801EEC04
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x4, c, shield]
       - [0xC44, c, bmagic_shield]
       - [0x21C0, c, bmagic_alloc_effect]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x2274
-    vram: 0x801F0E74
-    align: 4
-    subsegments:
       - [0x2274, bin, g_BMagicShieldGemUpperShades]
       - [0x22A4, bin, g_BMagicShieldGemLowerShades]
       - [0x22D4, bin, g_BMagicShieldDiscTints]
       - [0x22E0, bin, g_BMagicShieldRingTints]
       - [0x22EC, bin, g_BMagicEffectModeHandlers]
-      - [0x22F0, bin, g_BMagicShieldBattlerStepHandlers]
+      - [0x22F0, .data, shield]
       - [0x2304, bin, D_801F0F04]
       - [0x2308, bin, D_801F0F08]
       - [0x231C, bin, g_BMagicShieldGems]

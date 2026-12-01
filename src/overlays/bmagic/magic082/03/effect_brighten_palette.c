@@ -261,3 +261,6 @@ MATCH static void func_801EFFE8(void) {
         SELF(PartyMember)->header.step += 1;
     }
 }
+
+Callback g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingRun, BMagic_DispatchEffectStepAt5};
+Callback g_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};

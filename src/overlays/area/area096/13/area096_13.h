@@ -16,4 +16,9 @@ extern AreaQuadCell g_AreaFloorTileCells[];
 /* The quad part word: the tag in the high half, the tile in the low half. */
 #define AREA_QUAD_PART_WORD     ((0xB600u << 16) | 0xB102u)
 
+void Area_FloorTilesCountdown(void);
+void Area_FloorTilesStart(void);
+void Area_FloorTilesWait(void);
+void Area_SweepDepthStep(void);
+
 #endif

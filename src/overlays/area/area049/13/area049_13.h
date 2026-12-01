@@ -34,4 +34,7 @@ extern u16         D_1F800034_U16[2];
 /* func_80117E78 */
 void Area_GlowDraw(s32 brightness, s32 unused);
 
+void Area_DimPaletteFade(void);
+void Area_DimPaletteStart(void);
+
 #endif

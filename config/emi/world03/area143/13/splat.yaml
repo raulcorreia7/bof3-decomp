@@ -17,4 +17,8 @@ segments:
     align: 4
     subsegments:
       - [0x16E8, bin, area143_13_payload]
+      - [0x1708, .data, area_mode_handlers]
+      - [0x1720, bin, D_801F4320]
+      - [0x2708, .data, area143_13_handlers_2]
+      - [0x2710, bin, D_801F5310]
   - [0x2714]

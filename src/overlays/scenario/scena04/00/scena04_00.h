@@ -144,4 +144,8 @@ extern ScenePathPoint D_801FA240[];
 /* func_801F7CF0 */
 void Scene_ParticleDraw(SceneParticle* particle);
 
+void Scene_ModeRun(void);
+void Scene_MomoTowerHandOver(void);
+void func_801F8160(void);
+
 #endif

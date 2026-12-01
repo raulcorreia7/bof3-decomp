@@ -37,16 +37,7 @@ segments:
     align: 4
     subsegments:
       - [0x8A88, bin, g_ShisuScales]
-      - [0x8ADC, bin, g_ShisuStepHandlers]
-      - [0x8AF0, bin, g_ShisuStep1StepHandlers]
-      - [0x8AF8, bin, g_ShisuStep3StepHandlers]
-      - [0x8B00, bin, g_ShisuStep2StepHandlers]
-      - [0x8B0C, bin, g_ShisuStep2Sub2StepHandlers]
-      - [0x8B20, bin, g_ShisuBaseModeHandlers]
-      - [0x8B34, bin, g_ShisuToppingModeHandlers]
-      - [0x8B4C, bin, g_ShisuTaskStepHandlers]
-      - [0x8B5C, bin, g_ShisuTask1StepHandlers]
-      - [0x8B68, bin, g_ShisuTask2StepHandlers]
+      - [0x8ADC, .data, shisu_step_handlers]
       - [0x8B74, bin, g_ShisuTask3StepHandlers]
       - [0x8BA4, bin, shisu_00_data]
       - [0x8C34, bin, g_MenuStatFrameLeft]

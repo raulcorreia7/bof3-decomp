@@ -15,4 +15,9 @@ extern s8 D_801F4990[];
 /* D_801F49A0 */
 extern Callback g_AreaHopHandlers[];
 
+void Area_RiseStart(void);
+void Area_RiseStep(void);
+void Area_HopStart(void);
+void Area_HopStep(void);
+
 #endif

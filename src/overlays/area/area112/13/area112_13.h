@@ -21,7 +21,7 @@ extern AreaQuadPart        D_801F4294[];
 /* D_801F48FC */
 extern PartyMemberMessages g_PartyMemberMessages[1];
 /* D_801F493C */
-extern u8                  g_AreaModeHandlers[];
+extern Callback            g_AreaModeHandlers[];
 
 void func_801F3274(void);
 
@@ -75,5 +75,10 @@ extern CellZone D_801F492C[4];
 extern u16 g_AreaMapHeightOffset;
 /* func_801F3CF0 */
 bool       Area_IsMemberNearBoxes(void);
+
+void func_801F2DA0(void);
+void func_801F2E14(void);
+void Actor_SnapToGround(void);
+void Area_DrawActorLightPillar(void);
 
 #endif

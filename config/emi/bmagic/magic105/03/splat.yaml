@@ -1,26 +1,25 @@
 sha1: ab297652753a50b7f32a18fda7de825138ebf222
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x14, c, kyrie]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x1448
-    vram: 0x801F0048
+    start: 0x14
+    vram: 0x801EEC14
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x14, c, kyrie]
       - [0x1448, bin, g_BMagicEffectModeHandlers]
       - [0x144C, bin, D_801F004C]
       - [0x145C, bin, D_801F005C]
       - [0x1474, bin, D_801F0074]
-      - [0x1478, bin, g_BMagicKyrieMoteHandlers]
+      - [0x1478, .data, kyrie]
       - [0x1480, bin, D_801F0080]
       - [0x14A0, bin, D_801F00A0]
       - [0x14A8, bin, D_801F00A8]

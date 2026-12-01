@@ -10,7 +10,7 @@ MATCH s32 func_801F2C04(void) {
 
 /* Clears the effect timer and advances to the next step. */
 /* func_801F2C60 */
-MATCH static void Effect_ClearTimerNextStep(void) {
+MATCH void Effect_ClearTimerNextStep(void) {
     SELF(Actor)->timer = 0;
     SELF(Actor)->header.step += 1;
 }
@@ -165,7 +165,7 @@ MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
-MATCH static void func_801F3458(void) {
+MATCH void func_801F3458(void) {
     if (g_ScriptVars[0] != 1) {
         if (g_GameStateIndex == GAME_REQUEST_BATTLE) {
             SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
@@ -175,7 +175,7 @@ MATCH static void func_801F3458(void) {
     }
 }
 
-MATCH static void func_801F34D0(void) {
+MATCH void func_801F34D0(void) {
     if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         Script_Select(SELF(Actor)->direction);

@@ -119,7 +119,7 @@ MATCH void BMagic_DisembowelLeadRun(void) {
 }
 
 /* func_801EF498 */
-MATCH static void BMagic_DisembowelLeadStart(void) {
+MATCH void BMagic_DisembowelLeadStart(void) {
     PartyMember* work;
     s32          z;
 
@@ -135,7 +135,7 @@ MATCH static void BMagic_DisembowelLeadStart(void) {
 }
 
 /* func_801EF518 */
-MATCH static void BMagic_DisembowelLeadApproach(void) {
+MATCH void BMagic_DisembowelLeadApproach(void) {
     PartyMember** selected;
 
     selected = &g_Battle.selected_actor;
@@ -147,7 +147,7 @@ MATCH static void BMagic_DisembowelLeadApproach(void) {
     }
 }
 
-MATCH static void func_801EF5A4(void) {
+MATCH void func_801EF5A4(void) {
     u8 timer;
 
     Script_AnimStepOnce();
@@ -159,14 +159,14 @@ MATCH static void func_801EF5A4(void) {
 }
 
 /* func_801EF608 */
-MATCH static void BMagic_DisembowelLeadWaitSlashes(void) {
+MATCH void BMagic_DisembowelLeadWaitSlashes(void) {
     if ((BATTLE_ACTIVE_WORK->param.tick == 0) && (Script_AnimStepOnce() & BYTE_MASK)) {
         SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
     }
 }
 
-MATCH static void func_801EF678(void) {
+MATCH void func_801EF678(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -184,7 +184,7 @@ MATCH static void func_801EF678(void) {
     }
 }
 
-MATCH static void func_801EF720(void) {
+MATCH void func_801EF720(void) {
     PartyMember* work;
     PartyMember* source;
 
@@ -200,7 +200,7 @@ MATCH static void func_801EF720(void) {
 }
 
 /* func_801EF7D0 */
-MATCH static void BMagic_DisembowelLeadBrighten(void) {
+MATCH void BMagic_DisembowelLeadBrighten(void) {
     SELF(PartyMember)->unk_5D += 0x10;
     SELF(PartyMember)->unk_5E += 0x10;
     SELF(PartyMember)->unk_5F += 0x10;
@@ -211,7 +211,7 @@ MATCH static void BMagic_DisembowelLeadBrighten(void) {
 }
 
 /* func_801EF874 */
-MATCH static void Effect_End(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -227,7 +227,7 @@ MATCH void BMagic_DisembowelShadowRun(void) {
 }
 
 /* func_801EF928 */
-MATCH static void BMagic_DisembowelShadowStart(void) {
+MATCH void BMagic_DisembowelShadowStart(void) {
     PartyMember* work;
     PartyMember* source;
     u8           count;
@@ -250,7 +250,7 @@ MATCH static void BMagic_DisembowelShadowStart(void) {
 }
 
 /* func_801EFA70 */
-MATCH static void BMagic_DisembowelShadowApproach(void) {
+MATCH void BMagic_DisembowelShadowApproach(void) {
     PartyMember** selected;
 
     selected = &g_Battle.selected_actor;
@@ -261,7 +261,7 @@ MATCH static void BMagic_DisembowelShadowApproach(void) {
 }
 
 /* func_801EFAD4 */
-MATCH static void Effect_End_801EFAD4(void) {
+MATCH void Effect_End_801EFAD4(void) {
     Effect_Reset();
 }
 

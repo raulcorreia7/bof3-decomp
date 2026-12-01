@@ -17,7 +17,7 @@ MATCH void func_801F2C48(void) {
     func_801F3850();
 }
 
-MATCH static void func_801F2CA4(void) {
+MATCH void func_801F2CA4(void) {
     if (g_AreaSceneMode == 1) {
         SELF(Actor)->header.step += 1;
     }
@@ -54,7 +54,7 @@ MATCH void Area_RingHold(void) {
 }
 
 /* func_801F2E48 */
-MATCH static void Area_RingFade(void) {
+MATCH void Area_RingFade(void) {
     u8* shade0;
     u8* shade1;
     u8* shade2;
@@ -108,7 +108,7 @@ MATCH static void Area_RingFade(void) {
 }
 
 /* func_801F2FC4 */
-MATCH static void Area_RingClose(void) {
+MATCH void Area_RingClose(void) {
     SELF(Actor)->timer -= 4;
     if (SELF(Actor)->timer == 0) {
         Actor_Clear();

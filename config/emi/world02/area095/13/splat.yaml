@@ -16,5 +16,6 @@ segments:
     vram: 0x801F3684
     align: 4
     subsegments:
-      - [0xA84, bin, area095_13_payload]
+      - [0xA84, .data, area_step_handlers]
+      - [0xA94, bin, g_AreaFloorTileCells]
   - [0x129C]

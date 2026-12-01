@@ -17,5 +17,14 @@ segments:
     vram: 0x801F61F8
     align: 4
     subsegments:
-      - [0x35F8, bin, area135_14_payload]
+      - [0x35F8, .data, area135_14_handlers]
+      - [0x3610, bin, D_801F6210]
+      - [0x3618, .data, area_black_ship_panel_handlers]
+      - [0x3630, bin, D_801F6230]
+      - [0x3658, .data, area_black_ship_gate_handlers]
+      - [0x366C, bin, D_801F626C]
+      - [0x3F34, .data, area_black_ship_queue_handlers]
+      - [0x3F3C, bin, D_801F6B3C]
+      - [0x3F40, .data, area_black_ship_walk_handlers]
+      - [0x3F74, bin, D_801F6B74]
   - [0x3FC4]

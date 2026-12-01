@@ -43,6 +43,6 @@ segments:
     align: 4
     subsegments:
       - [0x77BC, bin, g_PartySlotSelection]
-      - [0x77E4, bin, g_SceneStateHandlers]
+      - [0x77E4, .data, scene_state_handlers]
       - [0x782C, bin, g_SceneActorDispatch]
   - [0x78F4]

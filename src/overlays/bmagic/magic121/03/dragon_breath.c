@@ -343,3 +343,6 @@ MATCH static void func_801F06E8(u8 count) {
 
     MAGIC121_DRAW_BOLT(count, -0x400);
 }
+
+Callback g_BMagicEffectModeHandlers[8] = {BMagic_UpdateDragonBreath,     BMagic_DragonBreathBeamAim,  BMagic_DragonBreathBeamWiden, BMagic_DragonBreathBeamHit,
+                                          Effect_CountUpWorkByteAndStep, BMagic_DragonBreathBeamHold, BMagic_DragonBreathBeamWait,  BMagic_DragonBreathBeamEnd};

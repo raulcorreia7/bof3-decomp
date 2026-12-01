@@ -17,5 +17,10 @@ segments:
     vram: 0x801F5434
     align: 4
     subsegments:
-      - [0x2834, bin, area145_14_payload]
+      - [0x2834, .data, area_mode_handlers]
+      - [0x283C, bin, D_801F543C]
+      - [0x284C, .data, area145_14_handlers_2]
+      - [0x285C, bin, D_801F545C]
+      - [0x3094, .data, area_sub_step_handlers]
+      - [0x309C, bin, g_PartyMemberMessages]
   - [0x312C]

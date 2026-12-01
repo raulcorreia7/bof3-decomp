@@ -32,4 +32,8 @@ extern u8 D_801FE474;
 extern s8 (*D_801FE4BC[])(void);
 extern u8 D_801FE554;
 
+void Scene_ModeEnterArea(void);
+void Scene_ModeRun(void);
+void Scene_SelectFrameHandler1(void);
+
 #endif
