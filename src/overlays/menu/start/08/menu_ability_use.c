@@ -2,7 +2,7 @@
 #include "start_08.h"
 
 /* func_801E7934 */
-MATCH static s32 Menu_Ability_RestoreHpByInt20(u8 character_index, u8 target_index, u8 record_index) {
+MATCH s32 Menu_Ability_RestoreHpByInt20(u8 character_index, u8 target_index, u8 record_index) {
     s32 intelligence;
     u16 amount;
     u8  updated;
@@ -19,7 +19,7 @@ MATCH static s32 Menu_Ability_RestoreHpByInt20(u8 character_index, u8 target_ind
 }
 
 /* func_801E79A8 */
-MATCH static s32 Menu_Ability_RestoreHpByInt40(s32 character_index, s32 quarter_limit, s32 record_index) {
+MATCH s32 Menu_Ability_RestoreHpByInt40(s32 character_index, s32 quarter_limit, s32 record_index) {
     s32        result;
     u16        step;
     Character* rec;
@@ -37,7 +37,7 @@ MATCH static s32 Menu_Ability_RestoreHpByInt40(s32 character_index, s32 quarter_
 }
 
 /* func_801E7A28 */
-MATCH static s32 Menu_Ability_RestoreHpFull(s32 caster_index, s32 target_index, s32 use_battle_record) {
+MATCH s32 Menu_Ability_RestoreHpFull(s32 caster_index, s32 target_index, s32 use_battle_record) {
     s32 result;
 
     if (Char_HPRestore(target_index & BYTE_MASK, 0, use_battle_record & BYTE_MASK) & BYTE_MASK) {
@@ -50,7 +50,7 @@ MATCH static s32 Menu_Ability_RestoreHpFull(s32 caster_index, s32 target_index, 
 }
 
 /* func_801E7A60 */
-MATCH static s32 Menu_Ability_RestoreHpByInt40Party(s32 character_index, s32 intelligence_step, s32 slot_count) {
+MATCH s32 Menu_Ability_RestoreHpByInt40Party(s32 character_index, s32 intelligence_step, s32 slot_count) {
     u8  index;
     u8  updated;
     u16 amount;
@@ -70,7 +70,7 @@ MATCH static s32 Menu_Ability_RestoreHpByInt40Party(s32 character_index, s32 int
 }
 
 /* func_801E7B48 */
-MATCH static s32 Menu_Ability_RestoreHpByInt120Party(s32 caster_index, s32 target_index, s32 use_battle_record) {
+MATCH s32 Menu_Ability_RestoreHpByInt120Party(s32 caster_index, s32 target_index, s32 use_battle_record) {
     u32 index;
     u8  count;
     s32 i;
@@ -99,7 +99,7 @@ MATCH static s32 Menu_Ability_RestoreHpByInt120Party(s32 caster_index, s32 targe
 }
 
 /* func_801E7C38 */
-MATCH static s32 Menu_Ability_CurePoison(s32 caster_index, s32 target_index, s32 use_battle_record) {
+MATCH s32 Menu_Ability_CurePoison(s32 caster_index, s32 target_index, s32 use_battle_record) {
     s32 result;
 
     if (Char_ClearStatus(target_index & BYTE_MASK, STATUS_POISONED, use_battle_record & BYTE_MASK) & BYTE_MASK) {
@@ -111,12 +111,12 @@ MATCH static s32 Menu_Ability_CurePoison(s32 caster_index, s32 target_index, s32
     return result;
 }
 
-MATCH static s32 func_801E7C70(void) {
+MATCH s32 func_801E7C70(void) {
     return 4;
 }
 
 /* func_801E7C78 */
-MATCH static s32 Menu_Ability_CureConfusionPoison(s32 caster_index, s32 target_index, s32 use_battle_record) {
+MATCH s32 Menu_Ability_CureConfusionPoison(s32 caster_index, s32 target_index, s32 use_battle_record) {
     s32 result;
 
     if (Char_ClearStatus(target_index & BYTE_MASK, 0xA0U, use_battle_record & BYTE_MASK) & BYTE_MASK) {
@@ -129,7 +129,7 @@ MATCH static s32 Menu_Ability_CureConfusionPoison(s32 caster_index, s32 target_i
 }
 
 /* func_801E7CB0 */
-MATCH static s32 Menu_Ability_RestoreHpFullCureConfusionPoison(s32 caster_index, u8 target_index, u8 use_battle_record) {
+MATCH s32 Menu_Ability_RestoreHpFullCureConfusionPoison(s32 caster_index, u8 target_index, u8 use_battle_record) {
     s32 result;
 
     result = Char_HPRestore(target_index, 0, use_battle_record);
@@ -175,7 +175,7 @@ MATCH s32 Menu_Ability_Use(s32 character_index, s32 target_index, s32 ability_id
     }
 
     character = character_index & BYTE_MASK;
-    ability   = D_801ED224[cost & BYTE_MASK](character, target_index & BYTE_MASK, use_battle_record & BYTE_MASK);
+    ability   = g_MenuAbilityUseHandlers[cost & BYTE_MASK](character, target_index & BYTE_MASK, use_battle_record & BYTE_MASK);
     if ((ability & BYTE_MASK) == 1 || (ability & BYTE_MASK) == 5) {
         record->ap -= Char_AbilityGetCost(character, ability_id & BYTE_MASK, 0) & BYTE_MASK;
     }
@@ -183,10 +183,10 @@ MATCH s32 Menu_Ability_Use(s32 character_index, s32 target_index, s32 ability_id
     return ability & BYTE_MASK;
 }
 
-MATCH static s32 func_801E7EB4(void) {
+MATCH s32 func_801E7EB4(void) {
     return 2;
 }
 
-MATCH static s32 func_801E7EBC(u8 character_index, u8 record_index) {
+MATCH s32 func_801E7EBC(u8 character_index, u8 record_index) {
     return (Char_HPRestore(character_index, 20, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }

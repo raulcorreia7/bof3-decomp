@@ -13,14 +13,14 @@ MATCH void Menu_ConfigOpen(void) {
 }
 
 /* func_801E16F8 */
-MATCH static void Menu_ConfigFadeIn(void) {
+MATCH void Menu_ConfigFadeIn(void) {
     UI_ModeSet(UI_MODE_FADE_IN);
     D_80148655 = 0;
     D_80148653 += 1;
 }
 
 /* func_801E1734 */
-MATCH static void Menu_ConfigShow(void) {
+MATCH void Menu_ConfigShow(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     Menu_DrawConfigWindow(0x1C, 0x40);
@@ -33,7 +33,7 @@ MATCH static void Menu_ConfigShow(void) {
 }
 
 /* func_801E17D0 */
-MATCH static void Menu_ConfigSlideIn(void) {
+MATCH void Menu_ConfigSlideIn(void) {
     u8 next;
 
     D_80148655 = 0;
@@ -368,7 +368,7 @@ MATCH void Menu_ConfigClose(void) {
 }
 
 /* func_801E2444 */
-MATCH static void Menu_ConfigSlideOut(void) {
+MATCH void Menu_ConfigSlideOut(void) {
     u8* level;
     u8  value;
 
