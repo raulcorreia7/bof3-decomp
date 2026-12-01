@@ -47,7 +47,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return (u8)new_level - level;
         case 1:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + g_LevelGrowth[(u8)id][(u8)i].hp + (s8)g_Characters[(u8)id].level_up_modifiers[0];
+                delta = delta + g_LevelGrowth[(u8)id][(u8)i].hp + g_Characters[(u8)id].level_up_modifiers[0];
             }
             if (delta < 0) {
                 return 0;
@@ -55,7 +55,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 2:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + g_LevelGrowth[(u8)id][(u8)i].ap + (s8)g_Characters[(u8)id].level_up_modifiers[1];
+                delta = delta + g_LevelGrowth[(u8)id][(u8)i].ap + g_Characters[(u8)id].level_up_modifiers[1];
             }
             if (delta < 0) {
                 return 0;
@@ -63,7 +63,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 3:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense >> 4) + (s8)g_Characters[(u8)id].level_up_modifiers[2];
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense >> 4) + g_Characters[(u8)id].level_up_modifiers[2];
             }
             if (delta < 0) {
                 return 0;
@@ -71,7 +71,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 4:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense & 0xF) + (s8)g_Characters[(u8)id].level_up_modifiers[3];
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense & 0xF) + g_Characters[(u8)id].level_up_modifiers[3];
             }
             if (delta < 0) {
                 return 0;
@@ -79,7 +79,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 5:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence >> 4) + (s8)g_Characters[(u8)id].level_up_modifiers[4];
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence >> 4) + g_Characters[(u8)id].level_up_modifiers[4];
             }
             if (delta < 0) {
                 return 0;
@@ -87,7 +87,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 6:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence & 0xF) + (s8)g_Characters[(u8)id].level_up_modifiers[5];
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence & 0xF) + g_Characters[(u8)id].level_up_modifiers[5];
             }
             if (delta < 0) {
                 return 0;

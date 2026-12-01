@@ -247,7 +247,7 @@ typedef struct Character {
     Stats      base;
     AbilitySet abilities;
     u8         master_level; /* the level when the current master was assigned */
-    u8         level_up_modifiers[CHARACTER_LEVEL_MODIFIER_COUNT];
+    s8         level_up_modifiers[CHARACTER_LEVEL_MODIFIER_COUNT];
     u8         unk_8B[0x19];
 } Character;
 
