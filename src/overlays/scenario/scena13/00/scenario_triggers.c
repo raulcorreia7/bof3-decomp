@@ -473,7 +473,7 @@ MATCH static void Scene_JoinPartyRyuAdultPecoMomo(void) {
 MATCH static void Party_SaveAndReplaceWithRyuReiNina(void) {
     u8 slot;
 
-    for (slot = 0; slot < 3; slot++) {
+    for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         D_80144908[slot] = g_PartyFieldOrder[slot];
         D_8014490B[slot] = g_PartyBattleOrder[slot];
     }
@@ -520,7 +520,7 @@ MATCH static void Party_ReplaceWithRyuReiGarr(void) {
     u8 ids[3];
     u8 slot;
 
-    for (slot = 0; slot < 3; slot++) {
+    for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         ids[slot] = g_Game.members[slot].chr.character_id;
     }
     for (slot = 0; slot < 3; slot++) {

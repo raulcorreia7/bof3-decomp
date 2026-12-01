@@ -21,7 +21,7 @@ MATCH void Battle_BuildTurnOrder(void) {
 
     total   = 0;
     maximum = 0;
-    for (count = 0; count < 3; count++) {
+    for (count = 0; count < PARTY_SLOT_COUNT; count++) {
         if (D_801463BA == 0 || (g_Game.members[count].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerAct(count)) {
                 agility = g_Game.members[count].chr.stats.agility;
@@ -33,7 +33,7 @@ MATCH void Battle_BuildTurnOrder(void) {
         }
     }
 
-    for (count = (u8)total >> 8, index = 0; index < 3; index++) {
+    for (count = (u8)total >> 8, index = 0; index < PARTY_SLOT_COUNT; index++) {
         if (D_801463BA == 0 || (g_Game.members[index].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerAct(index)) {
                 D_801EB550[count].index = index;

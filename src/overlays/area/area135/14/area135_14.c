@@ -1172,7 +1172,7 @@ MATCH static s32 func_801F5BCC(s16 height) {
 MATCH static u8 Area_BlackShipFindActorAtCell(s32 x, s32 y) {
     u8 i;
 
-    for (i = 0; i < 0x1E; i++) {
+    for (i = 0; i < ACTOR_COUNT; i++) {
         if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && &g_Actors[i] != g_Self && g_Actors[i].work[3] == 0xA && g_Actors[i].pos.x.fixed == x && g_Actors[i].pos.y.fixed == y) {
             return i;
         }

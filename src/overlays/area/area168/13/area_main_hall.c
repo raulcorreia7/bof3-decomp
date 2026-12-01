@@ -33,7 +33,7 @@ MATCH static void Area_MainHallPanelWaitParty(void) {
     s32  i;
 
     found = false;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
         if (g_Game.members[i].header.flags == 0) {
             continue;
         }
@@ -74,7 +74,7 @@ MATCH static void Area_MainHallPanelWaitClear(void) {
     s32  i;
 
     found = false;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
         if (g_Game.members[i].header.flags == 0) {
             continue;
         }

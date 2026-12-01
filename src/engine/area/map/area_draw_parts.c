@@ -675,7 +675,7 @@ MATCH void func_80158940(void* obj) {
         y      = cursor->rect >> 16;
         width  = (cursor->rect >> 9) & 0x7F;
         height = (cursor->rect >> 2) & 0x7F;
-        for (; j < 3; flag += sizeof(PartyMember), marker += sizeof(PartyMember), j++) {
+        for (; j < PARTY_SLOT_COUNT; flag += sizeof(PartyMember), marker += sizeof(PartyMember), j++) {
             point_x = g_Game.members[j].pos.x.fixed + COORD_HALF;
             point_y = g_Game.members[j].pos.y.fixed + COORD_HALF;
             if (FIX_INT(point_x) >= x && FIX_INT(point_x) < width + x && FIX_INT(point_y) >= y && FIX_INT(point_y) < height + y) {

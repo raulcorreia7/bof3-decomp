@@ -484,7 +484,7 @@ MATCH static void Scene_HiddenFactoryPart3Run(void) {
             if (g_ScriptVars[0] != 3) {
                 break;
             }
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < PARTY_SLOT_COUNT; i++) {
                 if (g_PartyFieldOrder[i] != 7) {
                     continue;
                 }

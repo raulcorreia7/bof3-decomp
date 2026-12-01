@@ -7004,7 +7004,7 @@ MATCH static s32 Fishing_TotalScore(void) {
     s32 total;
 
     total = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < FISHING_RECORD_COUNT; i++) {
         if (g_FishingBestCatch[i] != 0) {
             total += Fishing_CatchScore(i, g_FishingBestCatch[i]);
         }

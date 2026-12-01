@@ -572,7 +572,7 @@ MATCH static void Battle_ApplyEquipment(void) {
                 memcpy((u8*)(member_offset + (u32)dest_base), (u8*)(member_offset + (u32)src_base), 0x20);
             }
             i++;
-        } while ((u8)i < 3);
+        } while ((u8)i < PARTY_SLOT_COUNT);
     }
     i = 0;
     Battle_ResetPartyStats();
@@ -670,7 +670,7 @@ MATCH static bool Battle_Unequip(void) {
                 memcpy((u8*)(member_offset + (u32)dest_base), (u8*)(member_offset + (u32)src_base), 0x20);
             }
             i++;
-        } while ((u8)i < 3);
+        } while ((u8)i < PARTY_SLOT_COUNT);
     }
     i = 0;
     Battle_ResetPartyStats();

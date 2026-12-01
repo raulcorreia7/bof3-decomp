@@ -39,7 +39,7 @@ MATCH static void BMagic_ForetellRead(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         party_count  = 0;
         party_levels = 0;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (g_Game.members[i].header.flags) {
                 if (g_Game.members[i].chr.status & STATUS_KO) {
                     score -= 24;

@@ -42,7 +42,7 @@ MATCH static void func_801EED04(void) {
             }
         }
     } else {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (!(Battle_SlotIsBlocked(i) & BYTE_MASK)) {
                 slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SHIELD) & BYTE_MASK;
                 owner                              = SELF(PartyMember);

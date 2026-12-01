@@ -50,7 +50,7 @@ MATCH static void BMagic_HowlingStart(void) {
             g_BattleEnemyBattlers[i].header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
         }
     } else {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             BattleWorkImage* image;
             BattleWorkImage* slot;
             PartyMember*     work;

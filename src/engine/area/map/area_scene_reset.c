@@ -131,7 +131,7 @@ MATCH void Area_AssignDrawLayers(void) {
     u8 slot;
     u8 j;
 
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ACTOR_COUNT; i++) {
         SELF_SET(&g_Actors[i]);
         if (!(SELF(Actor)->header.flags & ACTOR_FLAG_IN_USE)) {
             continue;

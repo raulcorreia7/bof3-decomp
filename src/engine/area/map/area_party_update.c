@@ -5,7 +5,7 @@
 MATCH void Area_UpdateParty(void) {
     u8 index;
 
-    for (index = 0; index < 4; index++) {
+    for (index = 0; index < PARTY_ACTOR_COUNT; index++) {
         Actor* work;
 
         work = &g_PartyActors[index];
