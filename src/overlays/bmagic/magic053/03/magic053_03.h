@@ -35,4 +35,6 @@ void BMagic_LavaburstChildSettle(void);
 void BMagic_CombustionSparkPlace(void);
 void func_801EFF24(void);
 
+void BMagic_LavaburstChildRun(void);
+
 #endif
