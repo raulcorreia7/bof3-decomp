@@ -357,3 +357,12 @@ MATCH static void BMagic_GeoBreathRecordDraw(void) {
 /* func_801F068C */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
+
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_GeoBreathChildRun};
+
+Callback g_BMagicGeoBreathChildHandlers[8] = {BMagic_GeoBreathChildStart, BMagic_GeoBreathChildSwirl,  BMagic_GeoBreathChildBurst,     BMagic_GeoBreathChildJolt,
+                                              BMagic_GeoBreathChildQuake, BMagic_GeoBreathChildSettle, Effect_StepWhileTickUnderThree, BMagic_GeoBreathChildEnd};
+
+Callback g_BMagicGeoBreathRecordModeHandlers[1] = {BMagic_GeoBreathRecordRun};
+
+Callback D_801F0704[3] = {BMagic_GeoBreathRecordStart, BMagic_GeoBreathRecordSpiralFast, BMagic_GeoBreathRecordSpiralSlow};
