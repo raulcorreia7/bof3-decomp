@@ -442,3 +442,19 @@ MATCH static void BMagic_DrainOrbDrawDisc(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
+
+Callback g_BMagicEffectModeHandlers[4] = {BMagic_DrainOrbATask, BMagic_DrainOrbRun, BMagic_DrainOrbDiscRun, BMagic_DrainOrbDiscRun_801EFE00};
+
+Callback D_801F02B4[5] = {BMagic_DrainOrbAPlace, BMagic_DrainOrbASink, BMagic_DrainOrbARun, BMagic_DrainOrbASignal, BMagic_DrainOrbAEnd};
+
+Callback D_801F02C8[5] = {BMagic_DrainOrbBPlace, BMagic_DrainOrbBDrop, BMagic_DrainOrbBRun, BMagic_DrainOrbBWait, BMagic_DrainOrbBEnd};
+
+s32 D_801F02DC[16] = {96, 128, 160, 192, 192, 160, 128, 96, 64, 32, 16, 8, 8, 16, 32, 64};
+
+s32 D_801F031C[16] = {64, 32, 16, 8, 8, 16, 32, 64, 64, 32, 16, 8, 8, 16, 32, 64};
+
+Callback D_801F035C[4] = {BMagic_DrainOrbCPlace, Effect_CountUpAndStep, BMagic_DrainOrbCWait, BMagic_DrainOrbCEnd};
+
+Callback D_801F036C[4] = {BMagic_DrainOrbDiscPlace, Effect_CountUpAndStep_801EFF08, BMagic_DrainOrbDiscWait, BMagic_DrainOrbDiscEnd};
+
+s32 D_801F037C[16] = {96, 64, 32, 16, 16, 32, 64, 96, 128, 160, 192, 224, 224, 192, 160, 128};

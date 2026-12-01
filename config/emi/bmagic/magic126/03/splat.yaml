@@ -1,28 +1,21 @@
 sha1: 28db1ba303b924bc41ac6fc04ba79842247273bc
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x4, c, shadow_breath]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x265C
-    vram: 0x801F125C
+    start: 0x4
+    vram: 0x801EEC04
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x265C, bin, g_BMagicEffectModeHandlers]
-      - [0x2668, .data, bmagic_shadow_breath_glow_step_handlers]
-      - [0x2678, .data, bmagic_shadow_breath_pillar_step_handlers]
-      - [0x2688, .data, bmagic_shadow_breath_orb_step_handlers]
-      - [0x2698, bin, g_BMagicShadowBreathOrbTints]
-      - [0x26A8, bin, g_BMagicShadowBreathMoteModeHandlers]
-      - [0x26AC, .data, bmagic_shadow_breath_mote_step_handlers]
+      - [0x4, c, shadow_breath]
+      - [0x265C, .data, shadow_breath]
       - [0x26BC, bin, g_BMagicShadowBreathMotes]
       - [0x26C0, bin, D_801F12C0]
       - [0x26D8, bin, D_801F12D8]

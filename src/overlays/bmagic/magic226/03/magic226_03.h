@@ -57,4 +57,6 @@ void BMagic_MeteorStrikeRingFade(void);
 void BMagic_MeteorStrikeRingPlace(void);
 void BMagic_MeteorStrikeRingRise(void);
 
+void BMagic_MeteorStrikeUpdate(void);
+
 #endif
