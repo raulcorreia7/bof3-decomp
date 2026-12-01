@@ -388,6 +388,8 @@ MATCH static void Scene_Scenario15SparksSeed(void){AREA_SEED_SPARK_EMITTERS(g_Sc
 
 /* func_801D1D20 */
 MATCH static void Scene_Scenario15PillarDraw(WorldPos* pos, s32* step, u8 red, u8 green) {
+    FAKE_STACK_PADS(u8, 0x10); /* FAKE: retain the retail frame and projected-point spacing. */
+
     s32      point[3];
     s32      point2[3];
     SVECTOR  screen[2];
