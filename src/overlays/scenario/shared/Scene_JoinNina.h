@@ -5,6 +5,6 @@
     Party_BattlersBuild(PARTY_ORDER_FIELD);                                         \
     Party_MemberJoin(CHAR_ID_NINA_YOUNG)
 
-MATCH static void Scene_JoinNina(void) {
+MATCH void Scene_JoinNina(void) {
     SCENE_JOIN_NINA();
 }

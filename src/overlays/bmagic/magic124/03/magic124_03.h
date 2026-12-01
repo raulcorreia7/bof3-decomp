@@ -20,4 +20,14 @@ void BMagic_ThundrBreathStart(void);
 void BMagic_ThundrBreathWaitBolts(void);
 void Effect_RequestTargetOnTimerZero(void);
 
+void BMagic_ThundrBreathThunderBoltAim(void);
+void BMagic_ThundrBreathThunderBoltEnd(void);
+void BMagic_ThundrBreathThunderBoltGrow(void);
+void BMagic_ThundrBreathThunderBoltHold(void);
+void BMagic_ThundrBreathThunderBoltTask(void);
+void BMagic_ThundrBreathThunderSparkGrow(void);
+void BMagic_ThundrBreathThunderSparkRun(void);
+void BMagic_ThundrBreathThunderSparkStart(void);
+void func_801F0368(void);
+
 #endif

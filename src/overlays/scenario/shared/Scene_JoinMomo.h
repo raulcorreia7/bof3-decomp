@@ -7,6 +7,6 @@
     Party_MemberJoin(CHAR_ID_MOMO);                                                 \
     Party_LoadPalettes()
 
-MATCH static void Scene_JoinMomo(void) {
+MATCH void Scene_JoinMomo(void) {
     SCENE_JOIN_MOMO();
 }

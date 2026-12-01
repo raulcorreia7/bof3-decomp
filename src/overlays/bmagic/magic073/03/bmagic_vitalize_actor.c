@@ -3,7 +3,7 @@
 #include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.h"
 
 /* func_801EF06C */
-MATCH static void BMagic_VitalizeActorStart(void) {
+MATCH void BMagic_VitalizeActorStart(void) {
     PartyMember* battler;
     u8           slot;
     u8           index;
