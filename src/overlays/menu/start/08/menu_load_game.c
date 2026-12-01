@@ -7,14 +7,14 @@ MATCH void Menu_RunLoadGame(void) {
 }
 
 /* func_801E4F10 */
-MATCH static void Menu_LoadGameFadeIn(void) {
+MATCH void Menu_LoadGameFadeIn(void) {
     UI_ModeSet(UI_MODE_FADE_IN);
     g_MenuStartTimer = 3;
     g_MenuCampStep += 1;
 }
 
 /* func_801E4F50 */
-MATCH static void Menu_LoadGameHeaderIn(void) {
+MATCH void Menu_LoadGameHeaderIn(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, (g_MenuStartTimer * 20 + 0x12) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     if (g_MenuStartTimer > 0) {
@@ -26,7 +26,7 @@ MATCH static void Menu_LoadGameHeaderIn(void) {
 }
 
 /* func_801E4FFC */
-MATCH static void Menu_LoadGameShowChecking(void) {
+MATCH void Menu_LoadGameShowChecking(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
     g_MenuStartTimer      = 2;
@@ -38,7 +38,7 @@ MATCH static void Menu_LoadGameShowChecking(void) {
 /* start_08.h declares the card-port cell u8; retail stores it with `sw`, and the etc/start/09 view owns the same cell as an s32. */
 
 /* func_801E5078 */
-MATCH static void Menu_LoadGameScanCards(void) {
+MATCH void Menu_LoadGameScanCards(void) {
     s32 port;
     s32 first_status;
     s32 second_status;
@@ -82,7 +82,7 @@ MATCH static void Menu_LoadGameScanCards(void) {
 }
 
 /* func_801E524C */
-MATCH static void Menu_LoadGameCardPanelIn(void) {
+MATCH void Menu_LoadGameCardPanelIn(void) {
     s8 count;
 
     if (g_MenuStartTimer == 4) {
@@ -99,7 +99,7 @@ MATCH static void Menu_LoadGameCardPanelIn(void) {
 }
 
 /* func_801E5320 */
-MATCH static void Menu_LoadGameChooseCard(void) {
+MATCH void Menu_LoadGameChooseCard(void) {
     u32  prev;
     u8   prev_byte;
     u16* pad;
@@ -137,7 +137,7 @@ MATCH static void Menu_LoadGameChooseCard(void) {
 }
 
 /* func_801E54A4 */
-MATCH static void Menu_LoadGameReadDirectory(void) {
+MATCH void Menu_LoadGameReadDirectory(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
     Menu_DrawCardPanel(0x62, 0x4C, D_801ED870, g_SaveCardPort, 0);
@@ -161,7 +161,7 @@ queue_cue:
 }
 
 /* func_801E55B8 */
-MATCH static void Menu_LoadGameCardPanelOut(void) {
+MATCH void Menu_LoadGameCardPanelOut(void) {
     s8 count;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -175,7 +175,7 @@ MATCH static void Menu_LoadGameCardPanelOut(void) {
 }
 
 /* func_801E5674 */
-MATCH static void Menu_LoadGameSlotsIn(void) {
+MATCH void Menu_LoadGameSlotsIn(void) {
     s8 count;
 
     if (g_MenuStartTimer == 4) {
@@ -195,7 +195,7 @@ MATCH static void Menu_LoadGameSlotsIn(void) {
 #define SHOP_SLOT_STRIDE 0x1C
 
 /* func_801E5738 */
-MATCH static void Menu_LoadGameChooseSlot(void) {
+MATCH void Menu_LoadGameChooseSlot(void) {
     s32 pressed;
     u8  prev_slot;
     u8  slot;
@@ -240,7 +240,7 @@ MATCH static void Menu_LoadGameChooseSlot(void) {
 }
 
 /* func_801E590C */
-MATCH static void Menu_LoadGameConfirm(void) {
+MATCH void Menu_LoadGameConfirm(void) {
     u8 count;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -260,7 +260,7 @@ MATCH static void Menu_LoadGameConfirm(void) {
     }
 }
 
-MATCH static void SAVE_RunLoadVerify(void) {
+MATCH void SAVE_RunLoadVerify(void) {
     u32* clear;
     u8*  src;
     u8*  dest;
@@ -311,7 +311,7 @@ MATCH static void SAVE_RunLoadVerify(void) {
 }
 
 /* func_801E5BCC */
-MATCH static void Menu_LoadGameSlotsOut(void) {
+MATCH void Menu_LoadGameSlotsOut(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
     SAVE_DrawSlots((g_MenuStartTimer * 0x50) + SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
@@ -322,7 +322,7 @@ MATCH static void Menu_LoadGameSlotsOut(void) {
 }
 
 /* func_801E5C68 */
-MATCH static void Menu_LoadGameReportStatus(void) {
+MATCH void Menu_LoadGameReportStatus(void) {
     u8* timer;
     u16 step;
 
@@ -375,7 +375,7 @@ MATCH static void Menu_LoadGameReportStatus(void) {
 }
 
 /* func_801E5E30 */
-MATCH static void Menu_LoadGameShowMessage(void) {
+MATCH void Menu_LoadGameShowMessage(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
     switch (D_801ED7FC) {
@@ -396,7 +396,7 @@ MATCH static void Menu_LoadGameShowMessage(void) {
 }
 
 /* func_801E5F34 */
-MATCH static void Menu_LoadGameFadeOut(void) {
+MATCH void Menu_LoadGameFadeOut(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
@@ -406,7 +406,7 @@ MATCH static void Menu_LoadGameFadeOut(void) {
     g_MenuCampStep += 1;
 }
 
-MATCH static void SAVE_RunLoadRestore(void) {
+MATCH void SAVE_RunLoadRestore(void) {
     u8  countdown;
     s32 i;
 

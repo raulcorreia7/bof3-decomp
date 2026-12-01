@@ -24,7 +24,7 @@ static void Menu_SwapBytes_801D933C(u8* first, u8* second);
 static void Menu_SkillsClosePanels(void);
 static void Menu_SkillsListOpenPanel(void);
 
-MATCH static void Menu_SkillsOpenWait(void) {
+MATCH void Menu_SkillsOpenWait(void) {
     u8* timer;
     u8  count;
 
@@ -32,7 +32,7 @@ MATCH static void Menu_SkillsOpenWait(void) {
 }
 
 /* Runs the command-row cursor of the start menu. */
-MATCH static void Menu_SkillsChooseCommand(void) {
+MATCH void Menu_SkillsChooseCommand(void) {
     s32 buttons;
     u8  old;
 
@@ -192,7 +192,7 @@ MATCH void Menu_SkillOrderPickMember(void) {
 }
 
 /* Updates the start menu's ability order list: the group and entry cursors. */
-MATCH static void func_801D78FC(void) {
+MATCH void func_801D78FC(void) {
     MenuPanelTask* panel;
     u8*            abilities;
     s32            buttons;
@@ -312,7 +312,7 @@ MATCH static void func_801D78FC(void) {
     }
 }
 
-MATCH static void func_801D7E4C(void) {
+MATCH void func_801D7E4C(void) {
     s32 buttons;
     u8  count;
     u8  old;
@@ -390,7 +390,7 @@ MATCH static void func_801D7E4C(void) {
     }
 }
 
-MATCH static void func_801D8188(void) {
+MATCH void func_801D8188(void) {
     u8* slot = &g_UIPanelTasks[21].active;
     /* FAKE: branch-select byte pinned to s0; gcc swaps s0/s1 without it (94.78%). */
     FAKE_REG(s8*, toggle, "s0");
@@ -436,11 +436,11 @@ MATCH static void func_801D8188(void) {
     }
 }
 
-MATCH static void Menu_RunSkillsSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801EC498, g_MenuStep.state);
+MATCH void Menu_RunSkillsSubStep(void) {
+    SYS_DISPATCH_BYTE(g_MenuSkillsSubStepHandlers, g_MenuStep.state);
 }
 
-MATCH static void func_801D8390(void) {
+MATCH void func_801D8390(void) {
     EXTERN_PARTY_CURSOR_U8;
     u16*           message;
     MenuPanelTask* list;
@@ -514,7 +514,7 @@ MATCH static void func_801D8390(void) {
 }
 
 /* Handles the start menu command list. */
-MATCH static void func_801D8680(void) {
+MATCH void func_801D8680(void) {
     EXTERN_PARTY_CURSOR_S8;
     s16*           panel;
     MenuPanelTask* task;
@@ -577,7 +577,7 @@ MATCH static void func_801D8680(void) {
 }
 
 /* func_801D8908 */
-MATCH static void Menu_ReorderSkills(void) {
+MATCH void Menu_ReorderSkills(void) {
     EXTERN_PARTY_CURSOR_S8;
     SkillOrder* rec;
     u8*         table;
@@ -643,7 +643,7 @@ MATCH static void Menu_ReorderSkills(void) {
     }
 }
 
-MATCH static void func_801D8BA0(void) {
+MATCH void func_801D8BA0(void) {
     EXTERN_PARTY_CURSOR_U8;
     s32 i;
     s32 off;
@@ -902,7 +902,7 @@ MATCH static u8* func_801D9274(const u8* name, u8 mode) {
 }
 
 MATCH static void func_801D9304(s32 step_index) {
-    D_801EC4C4[step_index & BYTE_MASK]();
+    g_MenuSkillsSortHandlers[step_index & BYTE_MASK]();
 }
 
 MATCH static void Menu_SwapBytes_801D933C(u8* first, u8* second) {
@@ -910,7 +910,7 @@ MATCH static void Menu_SwapBytes_801D933C(u8* first, u8* second) {
 }
 
 /* func_801D9350 */
-MATCH static void Menu_PackSkills(void) {
+MATCH void Menu_PackSkills(void) {
     SkillOrder* work;
     u8*         abilities;
     u8*         next;
@@ -941,7 +941,7 @@ MATCH static void Menu_PackSkills(void) {
 
 /* Bubble-sorts the ten-entry party id list of the selection work record into descending order of the item table's sort key, skipping zero entries. */
 /* func_801D942C */
-MATCH static void Menu_SortSkillsDescending(void) {
+MATCH void Menu_SortSkillsDescending(void) {
     u8* list;
     u8* next;
     u8* work;
@@ -981,7 +981,7 @@ MATCH static void Menu_SortSkillsDescending(void) {
 
 /* Bubble-sorts the nine-entry item-id list the battle selection resolves by ability cost, after Menu_PackSkills has moved the empty entries to the end. */
 /* func_801D9548 */
-MATCH static void Menu_SortSkillsAscending(void) {
+MATCH void Menu_SortSkillsAscending(void) {
     u8* work;
     u8* abilities;
     u8  i;

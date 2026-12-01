@@ -171,57 +171,54 @@ static u8 s_gap_801EBA44[2320] = {
 };
 u8 s_CampMenuPanelIds[8] = {0x02, 0x01, 0x00, 0x0A, 0x08, 0x13, 0x09, 0x00};
 Callback g_MenuStartStepHandlers[MENU_START_STEP_COUNT] = {Menu_StartInit, Menu_RunStartMain, Menu_RunItems, Menu_RunSkills, Menu_RunEquip, Menu_RunPartyScreen, Menu_RunStats, Menu_RunConfig, Menu_StartStep8};
-static u8 s_gap_801EC380[20] = {
-    0x60, 0x1B, 0x1D, 0x80, 0x38, 0x1F, 0x1D, 0x80, 0xB4, 0x1F, 0x1D, 0x80, 0x09, 0x0B, 0x0A, 0x0C,
-    0x08, 0x0D, 0x0E, 0x00,
+Callback g_MenuStartMainStepHandlers[3] = {Menu_StartChooseCampIcon, Menu_StartEnterCommand, func_801D1FB4};
+static u8 s_gap_801EC38C[8] = {
+    0x09, 0x0B, 0x0A, 0x0C, 0x08, 0x0D, 0x0E, 0x00,
 };
 Callback g_MenuStatsStepHandlers[MENU_START_STEP6_COUNT] = {Menu_StatsOpen, Menu_StatsOpenWait, Menu_StatsChooseMember, Menu_StatsShowMember, Menu_StatsClose};
 Callback g_MenuItemsStepHandlers[MENU_START_STEP2_COUNT] = {Menu_ItemsOpen, Menu_ItemsOpenWait, Menu_ItemsChooseCommand, Menu_ItemsChooseItem, Menu_ItemsClose, Menu_RunItemsSort, Menu_ItemsConfirmDiscard, Menu_ItemsChooseTarget, Menu_ItemsIdle, Menu_ItemsBrowseVital, Menu_ItemsWaitUse};
-static u8 s_gap_801EC3D4[44] = {
-    0x84, 0x38, 0x1D, 0x80, 0x98, 0x3A, 0x1D, 0x80, 0x00, 0x3D, 0x1D, 0x80, 0x03, 0x00, 0x01, 0x02,
-    0x00, 0x00, 0x02, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03, 0x00, 0x04, 0x05, 0x00, 0x00, 0x02, 0x00,
-    0x05, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+Callback g_MenuItemsSortStepHandlers[3] = {func_801D3884, func_801D3A98, func_801D3D00};
+static u8 s_gap_801EC3E0[32] = {
+    0x03, 0x00, 0x01, 0x02, 0x00, 0x00, 0x02, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03, 0x00, 0x04, 0x05,
+    0x00, 0x00, 0x02, 0x00, 0x05, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 Callback g_MenuItemSortStepHandlers[7] = {Menu_ItemSortPack, Menu_ItemSortAllTargetsFirst, Menu_ItemSortSelectableFirst, Menu_ItemSortWeaponsByPower, Menu_ItemSortArmorsByPower, Menu_ItemSortAccessoriesByIcon, Menu_ItemSortEquippableFirst};
-static u8 s_gap_801EC41C[60] = {
-    0xE8, 0x52, 0x1D, 0x80, 0x48, 0x53, 0x1D, 0x80, 0xAC, 0x53, 0x1D, 0x80, 0xB0, 0x55, 0x1D, 0x80,
-    0xC4, 0x59, 0x1D, 0x80, 0x28, 0x5A, 0x1D, 0x80, 0x90, 0x5E, 0x1D, 0x80, 0xAC, 0x62, 0x1D, 0x80,
-    0x9C, 0x63, 0x1D, 0x80, 0x22, 0x00, 0x23, 0x00, 0x29, 0x00, 0x2A, 0x00, 0x24, 0x00, 0x25, 0x00,
-    0x2B, 0x00, 0x1E, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
+Callback g_MenuEquipStepHandlers[9] = {Menu_EquipOpen, Menu_EquipOpenWait, Menu_EquipChooseCommand, Menu_StartChooseMember, func_801D59C4, func_801D5A28, func_801D5E90, func_801D62AC, func_801D639C};
+static u8 s_gap_801EC440[24] = {
+    0x22, 0x00, 0x23, 0x00, 0x29, 0x00, 0x2A, 0x00, 0x24, 0x00, 0x25, 0x00, 0x2B, 0x00, 0x1E, 0x00,
+    0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
 };
 u8 s_EquipSlotCategories[8] = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x46, 0x5F};
-static u8 s_gap_801EC460[56] = {
-    0x40, 0x72, 0x1D, 0x80, 0xB0, 0x72, 0x1D, 0x80, 0x14, 0x73, 0x1D, 0x80, 0x9C, 0x75, 0x1D, 0x80,
-    0xFC, 0x78, 0x1D, 0x80, 0x4C, 0x7E, 0x1D, 0x80, 0x88, 0x81, 0x1D, 0x80, 0x54, 0x83, 0x1D, 0x80,
-    0xA0, 0x8B, 0x1D, 0x80, 0x8C, 0x8C, 0x1D, 0x80, 0x2C, 0x00, 0x00, 0x00, 0x2D, 0x00, 0x00, 0x00,
-    0x2E, 0x00, 0x00, 0x00, 0x26, 0x00, 0x00, 0x00,
+Callback g_MenuSkillsStepHandlers[10] = {Menu_StartCursorReset, Menu_SkillsOpenWait, Menu_SkillsChooseCommand, Menu_SkillOrderPickMember, func_801D78FC, func_801D7E4C, func_801D8188, Menu_RunSkillsSubStep, func_801D8BA0, Menu_RunStartSkillsListStep};
+static u8 s_gap_801EC488[16] = {
+    0x2C, 0x00, 0x00, 0x00, 0x2D, 0x00, 0x00, 0x00, 0x2E, 0x00, 0x00, 0x00, 0x26, 0x00, 0x00, 0x00,
 };
-static u8 s_gap_801EC498[24] = {
-    0x90, 0x83, 0x1D, 0x80, 0x80, 0x86, 0x1D, 0x80, 0x08, 0x89, 0x1D, 0x80, 0x03, 0x00, 0x01, 0x02,
-    0x00, 0x00, 0x03, 0x00, 0x01, 0x02, 0x00, 0x00,
+Callback g_MenuSkillsSubStepHandlers[3] = {func_801D8390, func_801D8680, Menu_ReorderSkills};
+static u8 s_gap_801EC4A4[12] = {
+    0x03, 0x00, 0x01, 0x02, 0x00, 0x00, 0x03, 0x00, 0x01, 0x02, 0x00, 0x00,
 };
 Callback g_MenuSkillsListStepHandlers[5] = {Menu_SkillsListOpen, Menu_SkillsListSlideIn, Menu_SkillsListChoose, Menu_SkillsListSlideOut, Menu_SkillsListClose};
-static u8 s_gap_801EC4C4[84] = {
-    0x50, 0x93, 0x1D, 0x80, 0x2C, 0x94, 0x1D, 0x80, 0x48, 0x95, 0x1D, 0x80, 0x11, 0x00, 0x3E, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x9A, 0x00, 0x3E, 0x00, 0x01, 0x00, 0x00, 0x00, 0xE5, 0x00, 0x3E, 0x00,
-    0x01, 0x00, 0x00, 0x00, 0x11, 0x00, 0x74, 0x00, 0x00, 0x00, 0x00, 0x00, 0x9A, 0x00, 0x74, 0x00,
-    0x01, 0x00, 0x00, 0x00, 0xE5, 0x00, 0x74, 0x00, 0x01, 0x00, 0x00, 0x00, 0x11, 0x00, 0xAA, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x9A, 0x00, 0xAA, 0x00, 0x01, 0x00, 0x00, 0x00, 0xE5, 0x00, 0xAA, 0x00,
-    0x01, 0x00, 0x00, 0x00,
+Callback g_MenuSkillsSortHandlers[3] = {Menu_PackSkills, Menu_SortSkillsDescending, Menu_SortSkillsAscending};
+static u8 s_gap_801EC4D0[72] = {
+    0x11, 0x00, 0x3E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x9A, 0x00, 0x3E, 0x00, 0x01, 0x00, 0x00, 0x00,
+    0xE5, 0x00, 0x3E, 0x00, 0x01, 0x00, 0x00, 0x00, 0x11, 0x00, 0x74, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x9A, 0x00, 0x74, 0x00, 0x01, 0x00, 0x00, 0x00, 0xE5, 0x00, 0x74, 0x00, 0x01, 0x00, 0x00, 0x00,
+    0x11, 0x00, 0xAA, 0x00, 0x00, 0x00, 0x00, 0x00, 0x9A, 0x00, 0xAA, 0x00, 0x01, 0x00, 0x00, 0x00,
+    0xE5, 0x00, 0xAA, 0x00, 0x01, 0x00, 0x00, 0x00,
 };
 Callback g_MenuPartyStepHandlers[MENU_PARTY_STEP_COUNT] = {Menu_OpenPartyScreen, Menu_ChoosePartyCommand, Menu_RunFormation, Menu_RunPartyChange, Menu_ClosePartyScreen, Menu_OpenFormationScreen};
 Callback g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT] = {Menu_FormationOpen, Menu_UpdateFormation, Menu_FormationClose};
-static u8 s_gap_801EC53C[60] = {
-    0x5C, 0xA3, 0x1D, 0x80, 0x74, 0xA4, 0x1D, 0x80, 0xE0, 0xA8, 0x1D, 0x80, 0x11, 0x00, 0x3E, 0x00,
-    0x01, 0x00, 0x00, 0x00, 0x9D, 0x00, 0x41, 0x00, 0x03, 0x00, 0x00, 0x00, 0x11, 0x00, 0x74, 0x00,
-    0x01, 0x00, 0x00, 0x00, 0x9D, 0x00, 0x75, 0x00, 0x03, 0x00, 0x00, 0x00, 0x11, 0x00, 0xAA, 0x00,
-    0x01, 0x00, 0x00, 0x00, 0x9D, 0x00, 0xA9, 0x00, 0x03, 0x00, 0x00, 0x00,
+Callback g_MenuPartyChangeHandlers[3] = {func_801DA35C, Menu_UpdatePartyChange, func_801DA8E0};
+static u8 s_gap_801EC548[48] = {
+    0x11, 0x00, 0x3E, 0x00, 0x01, 0x00, 0x00, 0x00, 0x9D, 0x00, 0x41, 0x00, 0x03, 0x00, 0x00, 0x00,
+    0x11, 0x00, 0x74, 0x00, 0x01, 0x00, 0x00, 0x00, 0x9D, 0x00, 0x75, 0x00, 0x03, 0x00, 0x00, 0x00,
+    0x11, 0x00, 0xAA, 0x00, 0x01, 0x00, 0x00, 0x00, 0x9D, 0x00, 0xA9, 0x00, 0x03, 0x00, 0x00, 0x00,
 };
-static u8 s_gap_801EC578[20] = {
-    0x8C, 0xB5, 0x1D, 0x80, 0x94, 0xB5, 0x1D, 0x80, 0x9C, 0xB5, 0x1D, 0x80, 0xA4, 0xB5, 0x1D, 0x80,
+Callback g_MenuStartStep8Handlers[4] = {Menu_DoNothing, Menu_DoNothing_801DB594, Menu_DoNothing_801DB59C, Menu_DoNothing_801DB5A4};
+static u8 s_gap_801EC588[4] = {
     0x0A, 0x0B, 0x00, 0x00,
 };
-static u8 s_gap_801EC58C[12] = {0xE8, 0xB5, 0x1D, 0x80, 0x5C, 0xB6, 0x1D, 0x80, 0x7C, 0xB6, 0x1D, 0x80};
+Callback g_MenuConfigScreenStepHandlers[3] = {func_801DB5E8, func_801DB65C, func_801DB67C};
 SpriteRunPart g_MenuCharacterFrameSprites[47] = {
     {0, 0, 0}, {0, 2, 2}, {3, 0, 1}, {3, 2, 3},
     {3, 5, 4}, {4, 0, 1}, {4, 2, 3}, {4, 5, 4},
@@ -458,31 +455,31 @@ u8 g_MenuClutStripEntries[0x4C] = {
     0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x0F, 0x10, 0x0E, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x19, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x20, 0x21,
     0x1A, 0x1B, 0x1F, 0x1A, 0x1B, 0x1C, 0x1E, 0x20, 0x29, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x2A,
 };
-u8        g_MenuClutStripPalettes[4]  = {0x00, 0x16, 0x2A, 0x3C};
-static u8 s_InventoryTitleItem[8]     = "ITEM" T_END;
-static u8 s_InventoryTitleWeapon[8]   = "WEAPON" T_END;
-static u8 s_InventoryTitleArmor[8]    = "ARMOR" T_END;
-static u8 s_InventoryTitleOption[8]   = "OPTION" T_END;
-static u8 s_InventoryTitleVital[8]    = "VITAL" T_END;
-u8*       g_MenuInventoryTitles[5]    = {s_InventoryTitleItem, s_InventoryTitleWeapon, s_InventoryTitleArmor, s_InventoryTitleOption, s_InventoryTitleVital};
-static u8 s_AbilityTitleHeal[8]       = "HEAL" T_END;
-static u8 s_AbilityTitleAssist[8]     = "ASSIST" T_END;
-static u8 s_AbilityTitleAttack[8]     = "ATTACK" T_END;
-static u8 s_AbilityTitleSkill[8]      = "SKILL" T_END;
-u8*       g_MenuAbilityListNames[4]   = {s_AbilityTitleHeal, s_AbilityTitleAssist, s_AbilityTitleAttack, s_AbilityTitleSkill};
-static u8 s_EquipTitleItem[8]         = "ITEM" T_END;
-static u8 s_EquipTitleWeapon[8]       = "WEAPON" T_END;
-static u8 s_EquipTitleArmor[8]        = "ARMOR" T_END;
-static u8 s_EquipTitleOption[8]       = "OPTION" T_END;
-static u8 s_EquipTitleVital[8]        = "VITAL" T_END;
-u8*       g_MenuEquipTitles[5]        = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleArmor, s_EquipTitleOption, s_EquipTitleVital};
-Callback  g_MenuConfigStepHandlers[5] = {Menu_ConfigOpen, Menu_ConfigChooseHeader, Menu_ConfigChooseOption, Menu_ConfigChooseButtons, Menu_ConfigClose};
-static u8 s_gap_801ECCF8[36]          = {
-    0xF8, 0x16, 0x1E, 0x80, 0x34, 0x17, 0x1E, 0x80, 0xD0, 0x17, 0x1E, 0x80, 0xBE, 0x00, 0x00, 0x00, 0xC7, 0x00,
-    0x00, 0x00, 0xBD, 0x00, 0x00, 0x00, 0xBC, 0x00, 0x00, 0x00, 0x00, 0x01, 0x06, 0x02, 0x03, 0x04, 0x00, 0x00,
+u8        g_MenuClutStripPalettes[4]      = {0x00, 0x16, 0x2A, 0x3C};
+static u8 s_InventoryTitleItem[8]         = "ITEM" T_END;
+static u8 s_InventoryTitleWeapon[8]       = "WEAPON" T_END;
+static u8 s_InventoryTitleArmor[8]        = "ARMOR" T_END;
+static u8 s_InventoryTitleOption[8]       = "OPTION" T_END;
+static u8 s_InventoryTitleVital[8]        = "VITAL" T_END;
+u8*       g_MenuInventoryTitles[5]        = {s_InventoryTitleItem, s_InventoryTitleWeapon, s_InventoryTitleArmor, s_InventoryTitleOption, s_InventoryTitleVital};
+static u8 s_AbilityTitleHeal[8]           = "HEAL" T_END;
+static u8 s_AbilityTitleAssist[8]         = "ASSIST" T_END;
+static u8 s_AbilityTitleAttack[8]         = "ATTACK" T_END;
+static u8 s_AbilityTitleSkill[8]          = "SKILL" T_END;
+u8*       g_MenuAbilityListNames[4]       = {s_AbilityTitleHeal, s_AbilityTitleAssist, s_AbilityTitleAttack, s_AbilityTitleSkill};
+static u8 s_EquipTitleItem[8]             = "ITEM" T_END;
+static u8 s_EquipTitleWeapon[8]           = "WEAPON" T_END;
+static u8 s_EquipTitleArmor[8]            = "ARMOR" T_END;
+static u8 s_EquipTitleOption[8]           = "OPTION" T_END;
+static u8 s_EquipTitleVital[8]            = "VITAL" T_END;
+u8*       g_MenuEquipTitles[5]            = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleArmor, s_EquipTitleOption, s_EquipTitleVital};
+Callback  g_MenuConfigStepHandlers[5]     = {Menu_ConfigOpen, Menu_ConfigChooseHeader, Menu_ConfigChooseOption, Menu_ConfigChooseButtons, Menu_ConfigClose};
+Callback  g_MenuConfigOpenStepHandlers[3] = {Menu_ConfigFadeIn, Menu_ConfigShow, Menu_ConfigSlideIn};
+static u8 s_gap_801ECD04[24]              = {
+    0xBE, 0x00, 0x00, 0x00, 0xC7, 0x00, 0x00, 0x00, 0xBD, 0x00, 0x00, 0x00, 0xBC, 0x00, 0x00, 0x00, 0x00, 0x01, 0x06, 0x02, 0x03, 0x04, 0x00, 0x00,
 };
-static u8  s_gap_801ECD1C[8]      = {0x44, 0x24, 0x1E, 0x80, 0x84, 0x25, 0x1E, 0x80};
-StartLabel g_MenuConfigLabels[17] = {
+Callback   g_MenuConfigCloseStepHandlers[2] = {Menu_ConfigSlideOut, Menu_StartNewGame};
+StartLabel g_MenuConfigLabels[17]           = {
     {4, 0x1E, "Fast"}, {4, 0x42, "Med>"}, {4, 0x66, "Slow"},   {1, 0x14, "1"},    {1, 0x33, "2"},   {1, 0x52, "3"},  {1, 0x71, "4"},      {1, 0x14, "1"},    {1, 0x33, "2"},
     {1, 0x52, "3"},    {1, 0x71, "4"},    {6, 0x26, "Stereo"}, {4, 0x66, "Mono"}, {6, 0x26, "Off"}, {4, 0x66, "On"}, {6, 0x26, "Manual"}, {4, 0x66, "Auto"},
 };
@@ -612,108 +609,145 @@ SpriteRunPart g_NameEntryControlsFrame[54] = {
     {10, 3, 10}, {10, 4, 10}, {10, 5, 11}, {10, 6, 12}, {11, 0, 13}, {11, 5, 14}, {12, 0, 13}, {12, 5, 14}, {13, 0, 13},
     {13, 5, 14}, {14, 0, 18}, {14, 1, 16}, {14, 2, 16}, {14, 3, 16}, {14, 4, 16}, {14, 5, 19}, {15, 0, 49}, {0, 0, SPRITE_RUN_END},
 };
-u8        s_CampMenuState[8] __attribute__((aligned(4))) = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00};
-Callback  g_MenuCampStepHandlers[5]                      = {Menu_CampInit, Menu_RunCampChoice, Menu_UpdateCamp, Menu_RunLoadGame, Menu_ExitCamp};
-Callback  g_MenuCampChoiceStepHandlers[7]                = {Menu_CampChoiceBegin,   Menu_CampChoiceDelay, Menu_CampChoiceScanCards, Menu_CampChoiceSetupSlide,
-                                                            Menu_CampChoiceSlideIn, Menu_CampChoicePick,  Menu_CampChoiceEnd};
-Callback  D_801ED138[4]                                  = {Menu_NameEntryInit, Menu_NameEntryFadeIn, Menu_NameEntryPick, Menu_NameEntryEnd};
-static u8 s_gap_801ED148[68]                             = {
-    0x10, 0x4F, 0x1E, 0x80, 0x50, 0x4F, 0x1E, 0x80, 0xFC, 0x4F, 0x1E, 0x80, 0x78, 0x50, 0x1E, 0x80, 0x4C, 0x52, 0x1E, 0x80, 0x20, 0x53, 0x1E,
-    0x80, 0xA4, 0x54, 0x1E, 0x80, 0xB8, 0x55, 0x1E, 0x80, 0x74, 0x56, 0x1E, 0x80, 0x38, 0x57, 0x1E, 0x80, 0x0C, 0x59, 0x1E, 0x80, 0x00, 0x5A,
-    0x1E, 0x80, 0xCC, 0x5B, 0x1E, 0x80, 0x68, 0x5C, 0x1E, 0x80, 0x30, 0x5E, 0x1E, 0x80, 0x34, 0x5F, 0x1E, 0x80, 0xD4, 0x5F, 0x1E, 0x80,
-};
-u8        D_801ED18C                   = 0x00;
-static u8 s_gap_801ED18D               = 0x00;
-static u8 s_gap_801ED18E               = 0x00;
-static u8 s_gap_801ED18F               = 0x00;
-static u8 s_gap_801ED190               = 0x4F;
-static u8 s_gap_801ED191               = 0x4B;
-static u8 s_gap_801ED192               = 0x00;
-static u8 s_gap_801ED193               = 0x00;
-static u8 s_gap_801ED194               = 0x44;
-static u8 s_gap_801ED195               = 0x65;
-static u8 s_gap_801ED196               = 0x6C;
-static u8 s_gap_801ED197               = 0x00;
-static u8 s_gap_801ED198               = 0x4E;
-static u8 s_gap_801ED199               = 0x65;
-static u8 s_gap_801ED19A               = 0x78;
-static u8 s_gap_801ED19B               = 0x74;
-static u8 s_gap_801ED19C               = 0x00;
-static u8 s_gap_801ED19D               = 0x00;
-static u8 s_gap_801ED19E               = 0x00;
-static u8 s_gap_801ED19F               = 0x00;
-static u8 s_gap_801ED1A0               = 0x42;
-static u8 s_gap_801ED1A1               = 0x61;
-static u8 s_gap_801ED1A2               = 0x63;
-static u8 s_gap_801ED1A3               = 0x6B;
-static u8 s_gap_801ED1A4               = 0x00;
-static u8 s_gap_801ED1A5               = 0x00;
-static u8 s_gap_801ED1A6               = 0x00;
-static u8 s_gap_801ED1A7               = 0x00;
-static u8 s_gap_801ED1A8               = 0x00;
-static u8 s_gap_801ED1A9               = 0x00;
-static u8 s_gap_801ED1AA               = 0x00;
-static u8 s_gap_801ED1AB               = 0x00;
-static u8 s_gap_801ED1AC               = 0x00;
-static u8 s_gap_801ED1AD               = 0x00;
-static u8 s_gap_801ED1AE               = 0x00;
-static u8 s_gap_801ED1AF               = 0x00;
-static u8 s_gap_801ED1B0               = 0x00;
-static u8 s_gap_801ED1B1               = 0x00;
-static u8 s_gap_801ED1B2               = 0x00;
-static u8 s_gap_801ED1B3               = 0x00;
-static u8 s_gap_801ED1B4               = 0x3E;
-static u8 s_gap_801ED1B5               = 0x00;
-static u8 s_gap_801ED1B6               = 0x00;
-static u8 s_gap_801ED1B7               = 0x00;
-static u8 s_gap_801ED1B8               = 0x90;
-static u8 s_gap_801ED1B9               = 0xD1;
-static u8 s_gap_801ED1BA               = 0x1E;
-static u8 s_gap_801ED1BB               = 0x80;
-static u8 s_gap_801ED1BC               = 0x94;
-static u8 s_gap_801ED1BD               = 0xD1;
-static u8 s_gap_801ED1BE               = 0x1E;
-static u8 s_gap_801ED1BF               = 0x80;
-static u8 s_gap_801ED1C0               = 0x98;
-static u8 s_gap_801ED1C1               = 0xD1;
-static u8 s_gap_801ED1C2               = 0x1E;
-static u8 s_gap_801ED1C3               = 0x80;
-static u8 s_gap_801ED1C4               = 0xA0;
-static u8 s_gap_801ED1C5               = 0xD1;
-static u8 s_gap_801ED1C6               = 0x1E;
-static u8 s_gap_801ED1C7               = 0x80;
-static u8 s_gap_801ED1C8               = 0xA8;
-static u8 s_gap_801ED1C9               = 0xD1;
-static u8 s_gap_801ED1CA               = 0x1E;
-static u8 s_gap_801ED1CB               = 0x80;
-static u8 s_gap_801ED1CC               = 0xAC;
-static u8 s_gap_801ED1CD               = 0xD1;
-static u8 s_gap_801ED1CE               = 0x1E;
-static u8 s_gap_801ED1CF               = 0x80;
-static u8 s_gap_801ED1D0               = 0xB0;
-static u8 s_gap_801ED1D1               = 0xD1;
-static u8 s_gap_801ED1D2               = 0x1E;
-static u8 s_gap_801ED1D3               = 0x80;
-static u8 s_gap_801ED1D4               = 0xB4;
-static u8 s_gap_801ED1D5               = 0xD1;
-static u8 s_gap_801ED1D6               = 0x1E;
-static u8 s_gap_801ED1D7               = 0x80;
+u8       s_CampMenuState[8] __attribute__((aligned(4))) = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00};
+Callback g_MenuCampStepHandlers[5]                      = {Menu_CampInit, Menu_RunCampChoice, Menu_UpdateCamp, Menu_RunLoadGame, Menu_ExitCamp};
+Callback g_MenuCampChoiceStepHandlers[7]                = {Menu_CampChoiceBegin,   Menu_CampChoiceDelay, Menu_CampChoiceScanCards, Menu_CampChoiceSetupSlide,
+                                                           Menu_CampChoiceSlideIn, Menu_CampChoicePick,  Menu_CampChoiceEnd};
+Callback D_801ED138[4]                                  = {Menu_NameEntryInit, Menu_NameEntryFadeIn, Menu_NameEntryPick, Menu_NameEntryEnd};
+Callback g_MenuLoadGameStepHandlers[17] = {Menu_LoadGameFadeIn,        Menu_LoadGameHeaderIn,     Menu_LoadGameShowChecking, Menu_LoadGameScanCards,  Menu_LoadGameCardPanelIn, Menu_LoadGameChooseCard,
+                                           Menu_LoadGameReadDirectory, Menu_LoadGameCardPanelOut, Menu_LoadGameSlotsIn,      Menu_LoadGameChooseSlot, Menu_LoadGameConfirm,     SAVE_RunLoadVerify,
+                                           Menu_LoadGameSlotsOut,      Menu_LoadGameReportStatus, Menu_LoadGameShowMessage,  Menu_LoadGameFadeOut,    SAVE_RunLoadRestore};
+u8       D_801ED18C                     = 0x00;
+static u8 s_gap_801ED18D                = 0x00;
+static u8 s_gap_801ED18E                = 0x00;
+static u8 s_gap_801ED18F                = 0x00;
+static u8 s_gap_801ED190                = 0x4F;
+static u8 s_gap_801ED191                = 0x4B;
+static u8 s_gap_801ED192                = 0x00;
+static u8 s_gap_801ED193                = 0x00;
+static u8 s_gap_801ED194                = 0x44;
+static u8 s_gap_801ED195                = 0x65;
+static u8 s_gap_801ED196                = 0x6C;
+static u8 s_gap_801ED197                = 0x00;
+static u8 s_gap_801ED198                = 0x4E;
+static u8 s_gap_801ED199                = 0x65;
+static u8 s_gap_801ED19A                = 0x78;
+static u8 s_gap_801ED19B                = 0x74;
+static u8 s_gap_801ED19C                = 0x00;
+static u8 s_gap_801ED19D                = 0x00;
+static u8 s_gap_801ED19E                = 0x00;
+static u8 s_gap_801ED19F                = 0x00;
+static u8 s_gap_801ED1A0                = 0x42;
+static u8 s_gap_801ED1A1                = 0x61;
+static u8 s_gap_801ED1A2                = 0x63;
+static u8 s_gap_801ED1A3                = 0x6B;
+static u8 s_gap_801ED1A4                = 0x00;
+static u8 s_gap_801ED1A5                = 0x00;
+static u8 s_gap_801ED1A6                = 0x00;
+static u8 s_gap_801ED1A7                = 0x00;
+static u8 s_gap_801ED1A8                = 0x00;
+static u8 s_gap_801ED1A9                = 0x00;
+static u8 s_gap_801ED1AA                = 0x00;
+static u8 s_gap_801ED1AB                = 0x00;
+static u8 s_gap_801ED1AC                = 0x00;
+static u8 s_gap_801ED1AD                = 0x00;
+static u8 s_gap_801ED1AE                = 0x00;
+static u8 s_gap_801ED1AF                = 0x00;
+static u8 s_gap_801ED1B0                = 0x00;
+static u8 s_gap_801ED1B1                = 0x00;
+static u8 s_gap_801ED1B2                = 0x00;
+static u8 s_gap_801ED1B3                = 0x00;
+static u8 s_gap_801ED1B4                = 0x3E;
+static u8 s_gap_801ED1B5                = 0x00;
+static u8 s_gap_801ED1B6                = 0x00;
+static u8 s_gap_801ED1B7                = 0x00;
+static u8 s_gap_801ED1B8                = 0x90;
+static u8 s_gap_801ED1B9                = 0xD1;
+static u8 s_gap_801ED1BA                = 0x1E;
+static u8 s_gap_801ED1BB                = 0x80;
+static u8 s_gap_801ED1BC                = 0x94;
+static u8 s_gap_801ED1BD                = 0xD1;
+static u8 s_gap_801ED1BE                = 0x1E;
+static u8 s_gap_801ED1BF                = 0x80;
+static u8 s_gap_801ED1C0                = 0x98;
+static u8 s_gap_801ED1C1                = 0xD1;
+static u8 s_gap_801ED1C2                = 0x1E;
+static u8 s_gap_801ED1C3                = 0x80;
+static u8 s_gap_801ED1C4                = 0xA0;
+static u8 s_gap_801ED1C5                = 0xD1;
+static u8 s_gap_801ED1C6                = 0x1E;
+static u8 s_gap_801ED1C7                = 0x80;
+static u8 s_gap_801ED1C8                = 0xA8;
+static u8 s_gap_801ED1C9                = 0xD1;
+static u8 s_gap_801ED1CA                = 0x1E;
+static u8 s_gap_801ED1CB                = 0x80;
+static u8 s_gap_801ED1CC                = 0xAC;
+static u8 s_gap_801ED1CD                = 0xD1;
+static u8 s_gap_801ED1CE                = 0x1E;
+static u8 s_gap_801ED1CF                = 0x80;
+static u8 s_gap_801ED1D0                = 0xB0;
+static u8 s_gap_801ED1D1                = 0xD1;
+static u8 s_gap_801ED1D2                = 0x1E;
+static u8 s_gap_801ED1D3                = 0x80;
+static u8 s_gap_801ED1D4                = 0xB4;
+static u8 s_gap_801ED1D5                = 0xD1;
+static u8 s_gap_801ED1D6                = 0x1E;
+static u8 s_gap_801ED1D7                = 0x80;
 /* Stride 3: func_801E7210 takes the row at [panel_index * 3]. needs: type, the three members. */
-u8        s_PanelIconSelectors[24]     = {0x01, 0x02, 0x04, 0x01, 0x03, 0x03, 0x00, 0x02, 0x04, 0x01, 0x02, 0x04, 0x00, 0x04, 0x02, 0x01, 0x03, 0x03, 0x00, 0x0A, 0x01, 0x05, 0x05, 0x01};
-u8        s_PanelIconValues[228]       = {0xFD, 0xFE, 0xFE, 0xFF, 0xFF, 0x00, 0x01, 0x01, 0x02, 0x03, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0x00, 0xA0, 0x00, 0xE5, 0x01, 0x00, 0x00, 0xA0, 0x00,
-                                          0x30, 0x00, 0x30, 0x00, 0xE5, 0x01, 0x00, 0x00, 0x00, 0x00, 0xE0, 0x00, 0x80, 0x00, 0xE4, 0x01, 0x00, 0x00, 0x80, 0x00, 0x60, 0x00, 0x80, 0x00, 0xE4, 0x01,
-                                          0x2C, 0x79, 0x1E, 0x80, 0x34, 0x79, 0x1E, 0x80, 0xA8, 0x79, 0x1E, 0x80, 0x28, 0x7A, 0x1E, 0x80, 0x60, 0x7A, 0x1E, 0x80, 0x48, 0x7B, 0x1E, 0x80, 0x38, 0x7C,
-                                          0x1E, 0x80, 0x70, 0x7C, 0x1E, 0x80, 0x78, 0x7C, 0x1E, 0x80, 0xB0, 0x7C, 0x1E, 0x80, 0xB4, 0x7E, 0x1E, 0x80, 0xBC, 0x7E, 0x1E, 0x80, 0xF0, 0x7E, 0x1E, 0x80,
-                                          0x24, 0x7F, 0x1E, 0x80, 0x58, 0x7F, 0x1E, 0x80, 0x8C, 0x7F, 0x1E, 0x80, 0x20, 0x80, 0x1E, 0x80, 0x54, 0x80, 0x1E, 0x80, 0x88, 0x80, 0x1E, 0x80, 0xA0, 0x81,
-                                          0x1E, 0x80, 0xD4, 0x81, 0x1E, 0x80, 0x08, 0x82, 0x1E, 0x80, 0x3C, 0x82, 0x1E, 0x80, 0x70, 0x82, 0x1E, 0x80, 0xF8, 0x82, 0x1E, 0x80, 0xAC, 0x83, 0x1E, 0x80,
-                                          0x48, 0x84, 0x1E, 0x80, 0xE4, 0x84, 0x1E, 0x80, 0x80, 0x85, 0x1E, 0x80, 0x1C, 0x86, 0x1E, 0x80, 0xB8, 0x86, 0x1E, 0x80, 0x54, 0x87, 0x1E, 0x80, 0xF0, 0x87,
-                                          0x1E, 0x80, 0xAC, 0x88, 0x1E, 0x80, 0xE0, 0x88, 0x1E, 0x80, 0x14, 0x89, 0x1E, 0x80, 0x48, 0x89, 0x1E, 0x80, 0xDC, 0x89, 0x1E, 0x80, 0x70, 0x8A, 0x1E, 0x80,
-                                          0x04, 0x8B, 0x1E, 0x80, 0x38, 0x8B, 0x1E, 0x80, 0x6C, 0x8B, 0x1E, 0x80, 0xA0, 0x8B, 0x1E, 0x80, 0x88, 0x8C, 0x1E, 0x80};
-u8        g_SaveRecordTypeCommands[92] = {0x00, 0x01, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                          0x00, 0x00, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x00, 0x00, 0x00, 0x1F, 0x08, 0x00, 0x00, 0x03, 0x01, 0x1F, 0x16, 0x00, 0x00, 0x00,
-                                          0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x17, 0x01, 0x00, 0x02, 0x1E, 0x00, 0x19, 0x00, 0x1A, 0x1B, 0x17, 0x01, 0x1C,
-                                          0x1E, 0x19, 0x06, 0x00, 0x00, 0x00, 0x1B, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1F, 0x20, 0x00, 0x00, 0x03, 0x21};
-Callback  g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT] = {
+u8        s_PanelIconSelectors[24]      = {0x01, 0x02, 0x04, 0x01, 0x03, 0x03, 0x00, 0x02, 0x04, 0x01, 0x02, 0x04, 0x00, 0x04, 0x02, 0x01, 0x03, 0x03, 0x00, 0x0A, 0x01, 0x05, 0x05, 0x01};
+u8        s_PanelIconValues[52]         = {
+    0xFD, 0xFE, 0xFE, 0xFF, 0xFF, 0x00, 0x01, 0x01, 0x02, 0x03, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0x00, 0xA0, 0x00, 0xE5, 0x01, 0x00, 0x00, 0xA0, 0x00,
+    0x30, 0x00, 0x30, 0x00, 0xE5, 0x01, 0x00, 0x00, 0x00, 0x00, 0xE0, 0x00, 0x80, 0x00, 0xE4, 0x01, 0x00, 0x00, 0x80, 0x00, 0x60, 0x00, 0x80, 0x00, 0xE4, 0x01,
+};
+MenuAbilityHandler g_MenuAbilityUseHandlers[10] = {(MenuAbilityHandler)func_801E792C,
+                                                   Menu_Ability_RestoreHpByInt20,
+                                                   (MenuAbilityHandler)Menu_Ability_RestoreHpByInt40,
+                                                   (MenuAbilityHandler)Menu_Ability_RestoreHpFull,
+                                                   (MenuAbilityHandler)Menu_Ability_RestoreHpByInt40Party,
+                                                   (MenuAbilityHandler)Menu_Ability_RestoreHpByInt120Party,
+                                                   (MenuAbilityHandler)Menu_Ability_CurePoison,
+                                                   (MenuAbilityHandler)func_801E7C70,
+                                                   (MenuAbilityHandler)Menu_Ability_CureConfusionPoison,
+                                                   (MenuAbilityHandler)Menu_Ability_RestoreHpFullCureConfusionPoison};
+MenuItemHandler    g_MenuItemUseHandlers[34]    = {(MenuItemHandler)func_801E7EB4,
+                                                   func_801E7EBC,
+                                                   Menu_Item_RestoreHp40,
+                                                   Menu_Item_RestoreHp100,
+                                                   Menu_Item_RestoreHpFull,
+                                                   (MenuItemHandler)Menu_Item_RestoreHp100Party,
+                                                   Menu_Item_RestoreAp20,
+                                                   Menu_Item_RestoreAp100,
+                                                   (MenuItemHandler)Menu_Item_RestoreHp5CureStatusChance,
+                                                   Item_CurePoison,
+                                                   Item_CureBlind,
+                                                   Menu_Item_CurePetrify,
+                                                   Menu_Item_CureConfusionPoison,
+                                                   (MenuItemHandler)Item_Revive,
+                                                   (MenuItemHandler)Menu_Item_RestoreHpFullCureStatusParty,
+                                                   (MenuItemHandler)Item_AddMaxHP,
+                                                   (MenuItemHandler)Item_AddMaxAP,
+                                                   (MenuItemHandler)Item_AddPower,
+                                                   (MenuItemHandler)Item_AddDefense,
+                                                   (MenuItemHandler)Item_AddAgility,
+                                                   (MenuItemHandler)Item_AddIntelligence,
+                                                   (MenuItemHandler)Item_AddWillpower,
+                                                   (MenuItemHandler)Menu_Item_AddFatigueFullHp,
+                                                   Menu_Item_RestoreHp1,
+                                                   Menu_Item_RestoreAp5,
+                                                   Menu_Item_RestoreHp80,
+                                                   (MenuItemHandler)Menu_Item_RestoreHp80Party,
+                                                   (MenuItemHandler)Menu_Item_RestoreHp240Party,
+                                                   (MenuItemHandler)Item_CurePoisonParty,
+                                                   Menu_Item_RestoreAp40,
+                                                   Menu_Item_RestoreAp5_801E8B38,
+                                                   Menu_Item_RestoreHp5,
+                                                   (MenuItemHandler)func_801E8BA0,
+                                                   (MenuItemHandler)Menu_Item_SetDesertReserve};
+u8                 g_SaveRecordTypeCommands[92] = {0x00, 0x01, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                                                   0x00, 0x00, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x00, 0x00, 0x00, 0x1F, 0x08, 0x00, 0x00, 0x03, 0x01, 0x1F, 0x16, 0x00, 0x00, 0x00,
+                                                   0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x17, 0x01, 0x00, 0x02, 0x1E, 0x00, 0x19, 0x00, 0x1A, 0x1B, 0x17, 0x01, 0x1C,
+                                                   0x1E, 0x19, 0x06, 0x00, 0x00, 0x00, 0x1B, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1F, 0x20, 0x00, 0x00, 0x03, 0x21};
+Callback           g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT] = {
     Menu_CharacterPanel,  Menu_ZennyPanel,          Menu_PlayTimePanel,     Menu_CampIconsPanel,   Menu_TitlePanel,       Menu_StatsPanel,     Menu_EquipmentPanel,
     Menu_ExperiencePanel, Menu_ExperienceNextPanel, Menu_MessagePanel,      Menu_CursorFramePanel, Menu_FormationPanel,   Menu_InventoryPanel, Menu_CommandsPanel,
     UI_CursorDrawPanel,   Menu_SortPanel,           Menu_EquipComparePanel, Menu_AbilitiesPanel,   Menu_EquipChoicePanel, Menu_PartyListPanel, Menu_GenePanel};

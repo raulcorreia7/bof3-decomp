@@ -9,7 +9,7 @@ extern volatile u8 D_80148665;
 extern u8          D_801ED648;
 
 /* func_801D7240 */
-MATCH static void Menu_StartCursorReset(void) {
+MATCH void Menu_StartCursorReset(void) {
     u8 state;
     u8 pending;
 

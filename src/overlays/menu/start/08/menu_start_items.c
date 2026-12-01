@@ -332,7 +332,7 @@ MATCH void Menu_RunItemsSort(void) {
     SYS_DISPATCH_BYTE(g_MenuItemsSortStepHandlers, g_MenuStep.state);
 }
 
-MATCH static void func_801D3884(void) {
+MATCH void func_801D3884(void) {
     s32 trigger;
     s8  step_down;
     u8  step_up;
@@ -390,7 +390,7 @@ MATCH static void func_801D3884(void) {
     }
 }
 
-MATCH static void func_801D3A98(void) {
+MATCH void func_801D3A98(void) {
     MenuPanelTask* task;
     s32            input;
     u8             entry;
@@ -439,7 +439,7 @@ MATCH static void func_801D3A98(void) {
     }
 }
 
-MATCH static void func_801D3D00(void) {
+MATCH void func_801D3D00(void) {
     MenuChoicePanel* panel;
     u8*              state_counter;
     u8               cursor;
@@ -1028,7 +1028,7 @@ MATCH void Menu_RunEquip(void) {
     SYS_DISPATCH_BYTE(g_MenuEquipStepHandlers, g_MenuStep.sub_step);
 }
 
-MATCH static void Menu_EquipOpen(void) {
+MATCH void Menu_EquipOpen(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_EquipOpenPanels();
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
@@ -1037,14 +1037,14 @@ MATCH static void Menu_EquipOpen(void) {
     D_80148651 += 1;
 }
 
-MATCH static void Menu_EquipOpenWait(void) {
+MATCH void Menu_EquipOpenWait(void) {
     u8* timer;
     u8  count;
 
     ETC_TICK_SCENE_TIMER();
 }
 
-MATCH static void Menu_EquipChooseCommand(void) {
+MATCH void Menu_EquipChooseCommand(void) {
     s32 pressed;
     u8  old;
 
@@ -1097,7 +1097,7 @@ MATCH static void Menu_EquipChooseCommand(void) {
 
 /* Moves the start menu's party-member cursor and opens the chosen command for that member. */
 /* func_801D55B0 */
-MATCH static void Menu_StartChooseMember(void) {
+MATCH void Menu_StartChooseMember(void) {
     MenuPanelTask* task;
     u8*            sel;
     MenuPanelTask* frame;
@@ -1185,14 +1185,14 @@ MATCH static void Menu_StartChooseMember(void) {
     }
 }
 
-MATCH static void func_801D59C4(void) {
+MATCH void func_801D59C4(void) {
     u8* timer;
     u8  count;
 
     ETC_TICK_SCENE_TIMER();
 }
 
-MATCH static void func_801D5A28(void) {
+MATCH void func_801D5A28(void) {
     s32            buttons;
     u8             count;
     u8             group_index;
@@ -1313,7 +1313,7 @@ MATCH static void func_801D5A28(void) {
 }
 
 /* Runs the skill-order type list: scrolls panel 14 by the pad, stores the pick in the order tables, and confirms or cancels. */
-MATCH static void func_801D5E90(void) {
+MATCH void func_801D5E90(void) {
     MenuPanelTask* panel;
     MenuPanelTask* frame;
     s32            buttons;
@@ -1404,7 +1404,7 @@ MATCH static void func_801D5E90(void) {
     }
 }
 
-MATCH static void func_801D62AC(void) {
+MATCH void func_801D62AC(void) {
     EXTERN_PARTY_CURSOR_U8;
     s32 i;
     s32 off;
@@ -1436,7 +1436,7 @@ MATCH static void func_801D62AC(void) {
     }
 }
 
-MATCH static void func_801D639C(void) {
+MATCH void func_801D639C(void) {
     s32 input;
     s32 slot_flag;
     s32 group_index;

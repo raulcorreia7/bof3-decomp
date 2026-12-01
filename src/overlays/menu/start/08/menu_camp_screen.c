@@ -175,6 +175,6 @@ MATCH void Menu_ClearSaveSlots(void) {
     }
 }
 
-MATCH static s32 func_801E792C(void) {
+MATCH s32 func_801E792C(void) {
     return 3;
 }

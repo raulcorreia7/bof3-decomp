@@ -76,3 +76,5 @@ MATCH void Battle_CancelExamine(void) {
     g_Battle.phase.sub_step = 0u;
     g_Battle.ui_step        = 0u;
 }
+
+Callback g_BattleExamineStepHandlers[4] = {Battle_StartExamineTarget, Battle_SelectExamineEnemyTarget, Battle_ConfirmExamine, Battle_CancelExamine};

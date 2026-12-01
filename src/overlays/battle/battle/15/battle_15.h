@@ -294,7 +294,8 @@ extern StepHandlers3   g_BattleCommandListStepHandlers;
 /* D_80096A40 */
 extern StepHandlers3   g_BattleCommandGridStepHandlers;
 extern char            D_80096A54[];
-extern Callback        func_800B43B8[];
+/* D_800B43B8 */
+extern Callback        g_BattleAttackCommandStepHandlers[7];
 /* D_800B43D4 */
 extern Callback        g_BattleAbilityCommandStepHandlers[17];
 extern Callback        g_BattleExamineStepHandlers[4];
@@ -309,13 +310,15 @@ extern Callback        g_BattleEquipChoiceModeHandlers[4];
 /* D_800B448C */
 extern Callback        g_BattleEquipItemModeHandlers[5];
 /* D_800B44A0 */
-extern Callback        g_BattleEquipCommandModeHandlers[];
+void                   Effect_ShakeScreen(void);
+extern Callback        g_BattleEquipCommandModeHandlers[4];
 extern u8              D_800B44B0[];
 extern u8              D_800B44B8[];
 /* D_800B44C8 */
 extern Callback        g_BattleEscapeCommandStepHandlers[3];
 extern Callback        D_800B44D4[4];
-extern Callback        D_800B44E4[];
+/* D_800B44E4 */
+extern Callback        g_BattleEscapeScrollModeHandlers[3];
 /* D_800B46E4 */
 extern u8*             D_800B470C[4];
 /* D_800B471C */
@@ -350,7 +353,7 @@ extern Callback        g_BattleGeneGridStepHandlers[5];
 /* D_800B4D14 */
 extern Callback        g_BattleGeneRightListStepHandlers[7];
 /* D_800B4D30 */
-extern Callback        g_BattleGeneStep6Handlers[];
+extern Callback        g_BattleGeneStep6Handlers[7];
 extern u8              D_800B4D7C[18][14];
 extern u8              D_800B4E78[5][5];
 /* D_800B4E94 */
@@ -369,7 +372,7 @@ extern PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 extern Callback    g_BattleJumpAttackStepHandlers[7];
 extern Callback    D_800B50CC[2];
 /* D_800B50D4 */
-extern Callback    g_BattleUpdateAfterimageHandlers[];
+extern Callback    g_BattleUpdateAfterimageHandlers[2];
 extern u8          D_800B50DC[];
 extern u8          D_800B50E4[];
 extern u16         D_800B50EC[][7];
@@ -385,7 +388,7 @@ extern BattleSelection       g_BattleSelections[];
 extern BattleSelectionAction D_800B65FC[];
 extern u8                    D_800B6BF0[4];
 /* D_800B6BF4 */
-extern Callback              g_BattleEffectActorModeHandlers[];
+extern Callback              g_BattleEffectActorModeHandlers[4];
 /* D_800B6C04 */
 extern u8                    g_BattlePanelUV[];
 /* D_800B6C28 */
@@ -435,7 +438,7 @@ extern Callback              g_BattleAbilityListPanelStepHandlers[3];
 /* D_800B6E40 */
 extern Callback              g_BattleEquipComparePanelStepHandlers[4];
 /* D_800B6E50 */
-extern Callback              g_BattleEquipChoicePanelHandlers[];
+extern Callback              g_BattleEquipChoicePanelHandlers[4];
 extern char*                 D_800B6EC4[];
 extern char*                 D_800B6ED4;
 

@@ -354,7 +354,9 @@ g_MenuItemSortStepHandlers = { addr = 0x801EC400, source = "table Menu_RunStartS
 g_MenuEquipStepHandlers = { addr = 0x801EC41C, source = "table Menu_RunEquip dispatches by its mode, step or sub-step index" }
 s_EquipSlotCategories = { addr = 0x801EC458, source = "The category codes passed to Item_Remove and Item_Add for the six equipment slots." }
 g_MenuSkillsStepHandlers = { addr = 0x801EC460, source = "table Menu_RunSkills dispatches by its mode, step or sub-step index" }
+g_MenuSkillsSubStepHandlers = { addr = 0x801EC498, source = "table Menu_RunSkillsSubStep dispatches by the step state" }
 g_MenuSkillsListStepHandlers = { addr = 0x801EC4B0, source = "table Menu_RunStartSkillsListStep dispatches by g_MenuStep.state" }
+g_MenuSkillsSortHandlers = { addr = 0x801EC4C4, source = "the skill list packing and the two sort orders; the skill sort step picks one by index" }
 g_MenuPartyStepHandlers = { addr = 0x801EC518, source = "6 sub-step handlers of step 5 of the start menu, called by Menu_RunPartyScreen (the step 5 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuFormationStepHandlers = { addr = 0x801EC530, source = "3 handlers of sub-step 2 of step 5 of the start menu, called by Menu_RunFormation (the sub-step 2 handler of step 5) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_MenuPartyChangeHandlers = { addr = 0x801EC53C, source = "table Menu_RunPartyChange dispatches by its mode, step or sub-step index" }
@@ -421,6 +423,8 @@ g_NameEntryCommandLabels = { addr = 0x801ED1B8, source = "the name entry screen'
 g_NameEntryGridDot = { addr = 0x801ED1D4, source = "the dot string the name entry control window repeats in its 5x3 grid beside the command labels" }
 s_PanelIconSelectors = { addr = 0x801ED1D8, source = "func_801E7210 reads the three selector bytes per panel slot from this table" }
 s_PanelIconValues = { addr = 0x801ED1F0, source = "func_801E7210 fills the panel icon bytes from this value table" }
+g_MenuAbilityUseHandlers = { addr = 0x801ED224, source = "the effect of an ability, picked by its cost class in Menu_Ability_Use" }
+g_MenuItemUseHandlers = { addr = 0x801ED24C, source = "the effect of an item, picked by its save record type (g_SaveRecordTypeCommands) in Menu_Item_Use" }
 g_SaveRecordTypeCommands = { addr = 0x801ED2D4, source = "func_801E8C9C picks the record-type handler through this table" }
 g_MenuStartPanelModeHandlers = { addr = 0x801ED330, source = "the MenuStart panel handlers, indexed by the panel task mode; the dispatcher of each is one entry" }
 g_MenuStartCharacterStepHandlers = { addr = 0x801ED384, source = "the state handlers of panel mode 0, indexed by the panel task state" }
