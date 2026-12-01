@@ -189,7 +189,7 @@ def test_report_pairs_only_the_linked_unit_span(
 def test_icon_hand_source_can_have_an_address_filename(tmp_path: Path) -> None:
     p = project(tmp_path)
     image = "exe/slus_004_22"
-    relative = Path("engine/ui/text/UI_IconDrawCell.c")
+    relative = Path("engine/ui/text/ui_icon_draw_cell.c")
     source = p.root / "src" / relative
     source.parent.mkdir(parents=True)
     source.write_text("/* Port model */\nHAND_ASM void UI_IconDrawCell(void) {}\n")
@@ -205,6 +205,36 @@ def test_icon_hand_source_can_have_an_address_filename(tmp_path: Path) -> None:
     )
 
     assert p.source_asm(image, source) == ([hand], "hand-asm")
+
+
+@pytest.mark.parametrize(
+    "relative, model, assembly",
+    [
+        ("engine/cd/lz77/lz77_decode_begin.c", "LZ77_DecodeBegin", "LZ77_DecodeBegin"),
+        ("engine/cd/lz77/lz77_decode_step.c", "LZ77_DecodeStep", "LZ77_DecodeStep"),
+        ("engine/slus/LZ77_CopyBytes.c", "LZ77_CopyBytes", "func_801642F4"),
+    ],
+)
+def test_hand_lz77_model_uses_retail_split(
+    tmp_path: Path, relative: str, model: str, assembly: str
+) -> None:
+    p = project(tmp_path)
+    image = "exe/slus_004_22"
+    source = p.root / "src" / relative
+    source.parent.mkdir(parents=True)
+    hand = p.root / "asm" / image / "hand" / f"{assembly}.s"
+    hand.parent.mkdir(parents=True)
+    split = p.root / "build/asm" / image / f"{source.stem}.s"
+    split.parent.mkdir(parents=True)
+    split.touch()
+
+    source.write_text(f"/* Port model */\nHAND_ASM void {model}(void) {{}}\n")
+    assert p.source_asm(image, source) == ([split], "game")
+    hand.touch()
+    assert p.source_asm(image, source) == ([split], "hand-asm")
+
+    source.write_text(f"INCLUDE_ASM({model});\n")
+    assert p.source_asm(image, source) == ([split], "game")
 
 
 @pytest.mark.parametrize(

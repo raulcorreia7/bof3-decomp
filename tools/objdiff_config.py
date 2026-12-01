@@ -9,7 +9,7 @@ hand-written assembly units carry their own progress categories, so the game tot
 game-only. ``report`` runs objdiff's report step and stamps ``build/report.json``
 with its provenance and one row per image.
 
-A function whose body is an ``INCLUDE_ASM`` is the split assembly the target comes from,
+A game function whose body is an ``INCLUDE_ASM`` is the split assembly the target comes from,
 so it is not lifted C. The compiled object marks each such body with a
 ``<name>.NON_MATCHING`` alias; the report compares a copy of the object with those
 bodies overwritten, so they score 0%, and no unit holding one is complete. The copy
@@ -100,10 +100,17 @@ REPORT_ALIASES = {
         ("func_801D92F4", "Party_FindJoinedCharacter", 0x801D92F4, 0x54),
     ),
 }
-ICON_HAND_UNIT = ("exe/slus_004_22", "engine/ui/text/UI_IconDrawCell.c")
+ICON_HAND_UNIT = ("exe/slus_004_22", "engine/ui/text/ui_icon_draw_cell.c")
 ICON_HAND_SOURCE = Path(ASM) / ICON_HAND_UNIT[0] / HAND_DIR / "func_801644D8.s"
+ICON_FUNCTION = "UI_IconDrawCell"
 ICON_ADDRESS = 0x801644D8
 ICON_SIZE = 0x2EC
+#: These units link the retail split, which preserves the copy kernel's trap entry.
+HAND_SPLIT_SOURCES = {
+    ("exe/slus_004_22", "engine/cd/lz77/lz77_decode_begin.c"): "LZ77_DecodeBegin.s",
+    ("exe/slus_004_22", "engine/cd/lz77/lz77_decode_step.c"): "LZ77_DecodeStep.s",
+    ("exe/slus_004_22", "engine/slus/LZ77_CopyBytes.c"): "func_801642F4.s",
+}
 SDK_TAIL_IMAGE = "exe/slus_004_22"
 SDK_TAIL_NAME = "func_801787FC"
 
@@ -160,7 +167,7 @@ class Project:
             self._strip(source, output)
             output.touch()
         if icon_hand and (
-            _unique_function(_function_spans(output), "UI_IconDrawCell", ICON_SIZE) != 0
+            _unique_function(_function_spans(output), ICON_FUNCTION, ICON_SIZE) != 0
         ):
             raise SystemExit(
                 f"{sources[0]}: expected UI_IconDrawCell to span {ICON_SIZE:#x} bytes"
@@ -255,10 +262,11 @@ class Project:
                 and self.hand_complete(source)
                 and linked.is_file()
                 and _linked_offset(
-                    self, target, linked_name, stem, ICON_ADDRESS, ICON_SIZE
+                    self, target, linked_name, ICON_FUNCTION, ICON_ADDRESS, ICON_SIZE
                 )
                 == 0
-                and _unique_function(_function_spans(linked), stem, ICON_SIZE) == 0
+                and _unique_function(_function_spans(linked), ICON_FUNCTION, ICON_SIZE)
+                == 0
             ):
                 return [hand], HAND_CATEGORY
         directory = self.root / SPLIT / target
@@ -267,6 +275,13 @@ class Project:
         if data.is_dir():
             found.extend(sorted(data.glob(f"{stem}.*.s")))
         found.extend(sorted(directory.glob(f"{stem}.*.s")))
+        hand_name = HAND_SPLIT_SOURCES.get((target, relative.as_posix()))
+        if (
+            hand_name
+            and (self.root / ASM / target / HAND_DIR / hand_name).is_file()
+            and self.hand_complete(source)
+        ):
+            return _unique(found), HAND_CATEGORY
         return _unique(found), GAME_CATEGORY
 
     def report_base(self, base: Path) -> tuple[Path, bool]:
@@ -534,7 +549,11 @@ def _game_unit(
     hand = category == HAND_CATEGORY
     comparison = None
     unlifted = False
-    if not (broken or hand):
+    unit_key = target_id, relative.as_posix()
+    if not broken and hand:
+        if unit_key in HAND_SPLIT_SOURCES or unit_key == ICON_HAND_UNIT:
+            comparison = base
+    elif not broken:
         comparison, unlifted = project.report_base(base)
     target_object = project.assemble(
         asm, project.build_dir / "objdiff/target" / relative.with_suffix(".o"), readable
