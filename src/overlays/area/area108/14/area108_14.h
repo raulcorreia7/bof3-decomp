@@ -5,7 +5,7 @@
  * and its data. Only this image includes the file. */
 
 #include "common/geometry.h"
-#include "overlays/area/shared/AreaSprite.h"
+#include "shared/AreaSprite.h"
 #include "overlays/area/worlds/world02.h"
 #include <rand.h>
 
