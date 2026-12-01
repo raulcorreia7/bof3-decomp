@@ -30,4 +30,26 @@ void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 extern u8 D_801FD228;
 extern s8 (*D_801FD23C[])(void);
 
+void Scene_ClearActor(void);
+void Scene_DispatchActor(Actor* entity);
+void Scene_ModeIdle(void);
+void Scene_ModeIdle_801F89FC(void);
+void Scene_ModeRun(void);
+void Scene_RunFrame(void);
+s8   Scene_Scenario12TestArriveTrigger(s32 y);
+s8   Scene_Scenario12TestCellTrigger(s32 x, s32 y);
+s8   Scene_Scenario12TestStepTrigger(s32 x, s32 y);
+void Scene_SelectFrameHandler1(void);
+void func_801F7BEC(void);
+void func_801F7C24(void);
+void func_801F7F78(void);
+void func_801F88B0(void);
+void func_801F894C(void);
+void func_801F8A04(void);
+void func_801F9680(void);
+void func_801F9F0C(void);
+void func_801FA7DC(void);
+void func_801FAE04(void);
+void func_801FB864(void);
+
 #endif

@@ -11,4 +11,9 @@ extern StepHandlers4 D_801EEC04;
 /* D_801EEC14 */
 extern StepHandlers4 g_BMagicRestTaskBStepHandlers;
 
+void BMagic_RestLighten(void);
+void Effect_PlayOnce_801EF344(void);
+void Effect_StartPaletteFade(void);
+void func_801EF0F8(void);
+
 #endif

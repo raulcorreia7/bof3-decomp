@@ -5,7 +5,7 @@
 #include "overlays/plchar/shared/Char_RunFacingProbe.h"
 
 /* func_801CFA70 */
-MATCH static void PlChar_RunFacingProbe(void) {
+MATCH void PlChar_RunFacingProbe(void) {
     CHAR_RUN_FACING_PROBE()
 }
 

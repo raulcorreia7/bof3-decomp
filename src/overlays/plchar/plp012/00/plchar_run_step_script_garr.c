@@ -4,14 +4,14 @@
 #include "overlays/plchar/shared/PlChar_RunStepScriptGarr.h"
 
 /* func_801CF70C */
-MATCH static void PlChar_RunGarrFieldTaskMode(void) {
+MATCH void PlChar_RunGarrFieldTaskMode(void) {
     SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskModeHandlers, 2, g_Self);
 }
 
 /* func_801CF750 */
 #include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
 
-MATCH static void PlChar_RunGarrFieldTask(void) {
+MATCH void PlChar_RunGarrFieldTask(void) {
     PLCHAR_RUN_GARR_FIELD_TASK(func_801CFBDC);
 }
 

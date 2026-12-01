@@ -22,11 +22,9 @@ segments:
     align: 4
     subsegments:
       - [0x1BA8, bin, g_PlCharRyuRouteModeStepHandlers]
-      - [0x1BB4, bin, g_PlCharWalkProbeModeHandlers]
+      - [0x1BB4, .data, plchar_walk_probe_mode_handlers]
       - [0x1BC0, bin, g_PlCharGarrRouteModeHandlers]
-      - [0x1BCC, bin, g_PlCharGarrFieldTaskModeHandlers]
+      - [0x1BCC, .data, plchar_garr_field_task_mode_handlers]
       - [0x1BD4, bin, g_PlCharMomoRouteModeHandlers]
-      - [0x1BE0, bin, g_PlCharLinkSlotModeHandlers]
-      - [0x1BEC, bin, g_PlCharRouteModeHandlers]
-      - [0x1BF8, bin, g_PlCharCharacterModeHandlers]
+      - [0x1BE0, .data, plchar_link_slot_mode_handlers]
   - [0x1C04]

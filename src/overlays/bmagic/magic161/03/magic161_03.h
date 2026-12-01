@@ -8,4 +8,10 @@
 /* D_801EEC10 */
 extern StepHandlers5 g_BMagicTimedBlowCopyStepHandlers;
 
+void BMagic_TimedBlowCopyFlash(void);
+void BMagic_TimedBlowCopyStrike(void);
+void Effect_End(void);
+void Effect_LowerTickerStepOnReady(void);
+void Effect_SetDuration(void);
+
 #endif

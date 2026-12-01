@@ -22,4 +22,29 @@ s32 func_801CF1A4(void);
 /* func_801CF348 */
 void PlChar_ProbeFacingClearance(void);
 
+void PlChar_AdvancePaletteScript(void);
+void PlChar_ClearModeIfUnused(void);
+void PlChar_ClearSlotRefIfUnused(void);
+void PlChar_FaceFreeDirection(void);
+void PlChar_ReleaseSpawnedActor(void);
+void PlChar_RunAnimation(void);
+void PlChar_RunFacingTurnSubMode(void);
+void PlChar_RunPersonalAction(void);
+void PlChar_RunPersonalActionSubMode(void);
+void PlChar_RunStepScript(void);
+void PlChar_StartFacingScript(void);
+void PlChar_StartTurn(void);
+void func_801CEF64(void);
+void PlChar_AdvanceScript(void);
+void PlChar_RunFacingProbe(void);
+void PlChar_WalkStep(void);
+void PlChar_ClearModeIfSlotFree(void);
+void PlChar_RunNinaAdultRouteMode(void);
+void PlChar_RunPecoRouteMode(void);
+void PlChar_RunPersonalActionMode(void);
+void PlChar_RunRyuAdultRouteMode(void);
+void PlChar_RunSpawnedActorTurnMode(void);
+void PlChar_RunWalkProbeMode(void);
+void PlChar_StartSpawnedActorTurn(void);
+
 #endif

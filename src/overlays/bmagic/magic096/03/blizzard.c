@@ -71,7 +71,7 @@ MATCH void BMagic_BlizzardShardRun(void) {
 }
 
 /* func_801EEFB8 */
-MATCH static void BMagic_BlizzardShardStart(void) {
+MATCH void BMagic_BlizzardShardStart(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -138,7 +138,7 @@ MATCH static void BMagic_BlizzardShardStart(void) {
 }
 
 /* func_801EF2CC */
-MATCH static void BMagic_BlizzardShardGrow(void) {
+MATCH void BMagic_BlizzardShardGrow(void) {
     SELF(PartyMember)->arg.count += 2;
     SELF(PartyMember)->timer += 2;
     if (SELF(PartyMember)->arg.count == g_BMagicBlizzardShardGrowLimits[SELF(PartyMember)->pick.variant]) {

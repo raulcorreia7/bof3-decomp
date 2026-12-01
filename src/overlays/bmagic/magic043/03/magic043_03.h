@@ -17,4 +17,9 @@ extern BattleEffect D_801EFCA4[];
 /* func_800AED5C */
 u8 Battle_CanTarget(s32 selector, u32 battler_index);
 
+void BMagic_WardOfLightBrighten(void);
+void BMagic_WardOfLightFade(void);
+void func_801EED30(void);
+void func_801EEEF0(void);
+
 #endif

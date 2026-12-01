@@ -1,5 +1,5 @@
 /* Answers the character's script request once ready. */
-MATCH static void PlChar_PollScriptRequest(void) {
+MATCH void PlChar_PollScriptRequest(void) {
     if (SELF(Actor)->option_flags != 0) {
         if (Script_AnimStepOnce() & BYTE_MASK) {
             Script_Request(SELF(Actor)->direction);

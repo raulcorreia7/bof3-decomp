@@ -11,4 +11,14 @@
 /* The tail callback table's entry count in this image. */
 #define PLCHAR_STEP_TABLE_COUNT 17
 
+void PlChar_AdvanceScript(void);
+void PlChar_ClearFieldMode(void);
+void PlChar_RunFacingProbe(void);
+void PlChar_RunGarrFieldTaskMode(void);
+void PlChar_RunGarrRouteMode(void);
+void PlChar_RunRyuAdultRouteMode(void);
+void PlChar_RunWalkProbeMode(void);
+void PlChar_WalkStep(void);
+void func_801CF868(void);
+
 #endif

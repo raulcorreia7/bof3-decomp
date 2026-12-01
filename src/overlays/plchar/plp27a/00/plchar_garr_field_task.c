@@ -4,7 +4,7 @@
 #include "overlays/plchar/shared/PlChar_RunStepScriptGarr.h"
 
 /* func_801CE610 */
-MATCH static void PlChar_RunGarrFieldTaskMode(void) {
+MATCH void PlChar_RunGarrFieldTaskMode(void) {
     SYS_DISPATCH_TASK(D_801CF90C, 2, g_Self);
 }
 
@@ -25,7 +25,7 @@ MATCH static void PlChar_RunGarrFieldTask(void) {
 #include "overlays/plchar/shared/PlChar_CheckFacingFollower.h"
 
 /* func_801CEBFC */
-MATCH static void PlChar_RunRyuAdultRouteMode(void) {
+MATCH void PlChar_RunRyuAdultRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteModeHandlers, 2, g_Self);
 }
 

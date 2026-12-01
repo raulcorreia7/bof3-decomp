@@ -21,11 +21,9 @@ segments:
     align: 4
     subsegments:
       - [0x1980, bin, g_PlCharRyuRouteModeStepHandlers]
-      - [0x198C, bin, g_PlCharWalkProbeModeHandlers]
+      - [0x198C, .data, plchar_walk_probe_mode_handlers]
       - [0x1998, bin, g_PlCharNinaRouteModeHandlers]
-      - [0x19A4, bin, g_PlCharSpawnedActorTurnModeHandlers]
+      - [0x19A4, .data, plchar_spawned_actor_turn_mode_handlers]
       - [0x19AC, bin, g_PlCharGarrRouteModeHandlers]
-      - [0x19B8, bin, g_PlCharGarrFieldTaskModeHandlers]
-      - [0x19C0, bin, g_PlCharRouteModeHandlers]
-      - [0x19CC, bin, g_PlCharCharacterModeHandlers]
+      - [0x19B8, .data, plchar_garr_field_task_mode_handlers]
   - [0x19D8]

@@ -30,4 +30,9 @@ void func_801DE8C0(s32 arg0, s32 arg1, s32 arg2);
 u32  func_801E590C(u32 mode, u32 effect_type);
 void BMagic_SetTextItemName(u8 item_id, u8 category);
 
+void BMagic_PilferCloneMarkDamaged(void);
+void BMagic_PilferCloneRun(void);
+void Effect_End(void);
+void Effect_SetDuration(void);
+
 #endif

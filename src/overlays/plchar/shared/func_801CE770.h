@@ -1,5 +1,5 @@
 /* One route step for a field character that takes the step height at face value. */
-MATCH static void func_801CE770(void) {
+MATCH void func_801CE770(void) {
     s16 dist;
     s32 x;
     s32 y;

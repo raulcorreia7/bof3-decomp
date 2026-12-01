@@ -4,7 +4,7 @@
 #include "overlays/plchar/shared/PlChar_RunStepScriptRyuAdult.h"
 
 /* func_801CEE50 */
-MATCH static void PlChar_RunWalkProbeMode(void) {
+MATCH void PlChar_RunWalkProbeMode(void) {
     SYS_DISPATCH_TASK(g_PlCharWalkProbeModeHandlers, 2, g_Self);
 }
 

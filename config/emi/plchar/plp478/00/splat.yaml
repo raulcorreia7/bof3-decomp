@@ -24,9 +24,7 @@ segments:
     subsegments:
       - [0x12D8, bin, g_PlCharReiRouteModeHandlers]
       - [0x12E4, bin, g_PlCharRyuAdultRouteModeHandlers]
-      - [0x12F0, bin, g_PlCharWalkProbeModeHandlers]
+      - [0x12F0, .data, plchar_walk_probe_mode_handlers]
       - [0x12FC, bin, g_PlCharNinaAdultRouteModeHandlers]
-      - [0x1308, bin, g_PlCharSpawnedActorTurnModeHandlers]
-      - [0x1310, bin, g_PlCharRouteModeHandlers]
-      - [0x131C, bin, g_PlCharCharacterModeHandlers]
+      - [0x1308, .data, plchar_spawned_actor_turn_mode_handlers]
   - [0x1328]

@@ -89,4 +89,12 @@ extern Callback g_SceneScenario3TestCellTriggerHandlers[];
 /* func_801F7FFC */
 void Scene_ArmBuildQuad(Scena03Quad* quad);
 
+void Scene_ModeEnterArea(void);
+void Scene_ModeRun(void);
+void func_801F8DE4(void);
+void Party_JoinNinaYoung(void);
+void Party_ResetToRyuYoung(void);
+void Scene_Mode7BeginWithMessage(void);
+void Scene_RemoveNina(void);
+
 #endif

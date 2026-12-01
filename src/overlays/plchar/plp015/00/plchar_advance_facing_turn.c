@@ -5,12 +5,12 @@
 #include "overlays/plchar/shared/PlChar_AdvanceFacingTurn.h"
 
 /* func_801CF70C */
-MATCH static void PlChar_RunLinkSlotMode(void) {
+MATCH void PlChar_RunLinkSlotMode(void) {
     SYS_DISPATCH_TASK(g_PlCharLinkSlotModeHandlers, 2, g_Self);
 }
 
 /* func_801CF750 */
-MATCH static void PlChar_StartFreeFacing(void) {
+MATCH void PlChar_StartFreeFacing(void) {
     CHAR_START_FREE_FACING;
 }
 

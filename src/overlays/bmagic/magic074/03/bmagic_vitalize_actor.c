@@ -58,7 +58,7 @@ MATCH static void BMagic_VigorSparkleRun(void) {
 #include "overlays/bmagic/shared/Effect_SparkleLaunch.h"
 
 /* func_801EFA50 */
-MATCH static void BMagic_VigorSparkleSway(void) {
+MATCH void BMagic_VigorSparkleSway(void) {
     s32 wave;
     u16 phase;
     u8  tick;
@@ -67,7 +67,7 @@ MATCH static void BMagic_VigorSparkleSway(void) {
 }
 
 /* func_801EFB00 */
-MATCH static void BMagic_VigorSparkleSwayEnd(void) {
+MATCH void BMagic_VigorSparkleSwayEnd(void) {
     u16 phase;
     u8  timer;
 

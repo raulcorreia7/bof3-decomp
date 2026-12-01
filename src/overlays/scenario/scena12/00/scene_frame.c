@@ -115,7 +115,7 @@ MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
-MATCH static void func_801F7BEC(void) {
+MATCH void func_801F7BEC(void) {
     Actor* actor;
 
     actor              = SELF(Actor);
@@ -125,7 +125,7 @@ MATCH static void func_801F7BEC(void) {
 }
 
 /* Places the task on an orbit round the focus point by its angle; at frame 330 it plays a sound and moves on. */
-MATCH static void func_801F7C24(void) {
+MATCH void func_801F7C24(void) {
     VECTOR from;
     VECTOR to;
     s32    cos;
@@ -151,7 +151,7 @@ MATCH static void func_801F7C24(void) {
 }
 
 /* func_801F7E14 */
-MATCH static void Scene_ClearActor(void) {
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -176,16 +176,16 @@ MATCH static void Scene_DrawBeamLine(s32* pos_a, s32* pos_b, u8 shade) {
 }
 
 /* func_801F7F28 */
-MATCH static void Scene_RunFrame(void) {
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
 /* func_801F7F64 */
-MATCH static void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
-MATCH static void func_801F7F78(void) {
+MATCH void func_801F7F78(void) {
     u8 slot;
 
     if (g_GameAreaId == AREA_ID_LEGENDARY_MARINER_HUT) {
@@ -436,15 +436,15 @@ MATCH static void func_801F7F78(void) {
 }
 
 /* func_801F886C */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F88A8 */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH static void func_801F88B0(void) {
+MATCH void func_801F88B0(void) {
     u8* state;
     u8* script;
 
@@ -468,7 +468,7 @@ MATCH static void func_801F88B0(void) {
     }
 }
 
-MATCH static void func_801F894C(void) {
+MATCH void func_801F894C(void) {
     switch (g_ScenarioState.step) {
         case 51:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -489,10 +489,10 @@ MATCH static void func_801F894C(void) {
 }
 
 /* func_801F89FC */
-MATCH static void Scene_ModeIdle_801F89FC(void) {
+MATCH void Scene_ModeIdle_801F89FC(void) {
 }
 
-MATCH static void func_801F8A04(void) {
+MATCH void func_801F8A04(void) {
     u8   row;
     u16  column;
     u16* line;
@@ -803,7 +803,7 @@ MATCH static void func_801F8A04(void) {
 }
 
 /* The step sequence of one scena12 scenario state. */
-MATCH static void func_801F9680(void) {
+MATCH void func_801F9680(void) {
     u8* state;
     u8  slot;
 
@@ -1083,7 +1083,7 @@ MATCH static void func_801F9680(void) {
 }
 
 /* Word 1 of the overlay's secondary-state handler run: the step sequence of primary state 6. */
-MATCH static void func_801F9F0C(void) {
+MATCH void func_801F9F0C(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScriptVars[2]      = 1;
