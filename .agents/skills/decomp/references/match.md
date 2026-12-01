@@ -83,7 +83,7 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
      in a register leaves a `(clobber (reg x))` that no pass deletes. The pseudo gets no hard
      register, so reload gives it an 8-byte stack slot: 0x10 bytes per call. Pass `x.fixed`.
 
-   **Forms that broke ties** (13 drafts matched in two days; most used first, the symptom after the colon):
+   **Forms that broke ties** (most used first, the symptom after the colon):
    - a value's own local, or one shared local split in two: two registers rotate, the loser has fewer uses (7).
    - a cached local or alias deleted, the expression written in place: one extra `move`, or an address folded to `lui` where retail has `1(s0)` (6).
    - `if`/`else` with each arm assigning, not a default then an override: a value in `v1` where retail reuses `v0` (4).
@@ -94,8 +94,15 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    - a flag computed through a local keeps `xori` where the inline ternary folds to `li`/`beq`.
    - a `Coord` parameter by value, its half updated in place: the frame is 8-16 bytes over.
 
-   A row count can rise when a body gets structurally closer but shorter: compare the aligned
-   (difflib) distance too.
+   **Compiler rules behind them** (the symptom after the colon):
+   - `sched1` puts the instruction that sets a once-set value right before its first use and leaves a re-assigned one in place: an address or constant load that retail has late, or early (`record = &table[19] + i`).
+   - A value takes the register preference of the value it dies into unless the two conflict; one function-level local shared by both arms conflicts: a temporary takes the argument register and shifts a pointer by one.
+   - A value set before a `do`-`while` and again after the increment exists before the loop pass, so `cse2` reuses it: the base and offset setup swapped ahead of the loop.
+   - `sched1` takes a ready load or store ahead of equal-priority moves only when the block holds more than one, and code that cross-jumping joins is scheduled per arm: a stacked argument stored before the register arguments means one call per arm.
+   - The loop pass sets up the values it reduces after the addresses it moves out; write grid loops by index, positions as `(s16)(col * 12 + 132)`: a preheader order or register rank that only a weight block fixes.
+   - A 32-bit local used again takes its saved register; a 16-bit view kept in its own 32-bit local keeps `andi 0xFFFF`: a value in `v1` where retail reuses `s0`, or a `move` where retail masks.
+
+   A row count can rise when a body gets closer but shorter: compare the aligned (difflib) distance too.
 
    Ask the compiler before guessing. `tools/rtl_dump.sh <file.c> [letters] [function]` prints the
    function's part of GCC's dumps (`l` local, `g` global allocation, `L` loop, `S` schedule,
