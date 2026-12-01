@@ -97,7 +97,7 @@ REPORT_ALIASES = {
         ("func_801F01D0", "Effect_PlayCueOnTimeout", 0x801F01D0, 0x60),
     ),
     ("emi/etc/commu02/08", "overlays/commu/commu02/08/794.c"): (
-        ("func_801D92F4", "Party_GetJoinedCharacter", 0x801D92F4, 0x54),
+        ("func_801D92F4", "Party_FindJoinedCharacter", 0x801D92F4, 0x54),
     ),
 }
 ICON_HAND_UNIT = ("exe/slus_004_22", "engine/ui/text/UI_IconDrawCell.c")

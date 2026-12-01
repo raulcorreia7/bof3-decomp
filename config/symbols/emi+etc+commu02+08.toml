@@ -132,7 +132,7 @@ Menu_DrawPortrait = { addr = 0x801D8F8C, type = "func", source = "Draws a 40x48 
 Fairy_DrawMemberWindow = { addr = 0x801D90D8, type = "func", source = "Draws the window of a party member: portrait and name, or the typed name in the other mode." }
 Fairy_DrawMemberGrid = { addr = 0x801D9210, type = "func", source = "Draws the windows of all joined members in two columns." }
 Fairy_CountJoinedMembers = { addr = 0x801D92B0, type = "func", source = "Returns the number of joined party members." }
-Party_GetJoinedCharacter = { addr = 0x801D92F4, type = "func", source = "Returns the g_Characters index of the arg-th character whose party_flags has PARTY_FLAG_JOINED, counting the 7 characters in order, or 0xFF when fewer have joined." }
+Party_FindJoinedCharacter = { addr = 0x801D92F4, type = "func", source = "Returns the g_Characters index of the arg-th character whose party_flags has PARTY_FLAG_JOINED, counting the 7 characters in order, or 0xFF when fewer have joined." }
 Fairy_DrawCursorFrame = { addr = 0x801D9348, type = "func", source = "Draws the 127 by 53 cursor frame, blinking when color is set." }
 Fairy_DrawNameGrid = { addr = 0x801D94D0, type = "func", source = "Draws one page of the name-entry letter grid and its cursor." }
 Fairy_DrawStatLegend = { addr = 0x801D97C8, type = "func", source = "Draws the stat legend panel." }

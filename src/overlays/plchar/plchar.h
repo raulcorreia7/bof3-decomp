@@ -195,7 +195,7 @@ extern Callback g_PlCharRyuRouteModeStepHandlers[];
 extern Callback g_PlCharWalkProbeModeHandlers[];
 extern Callback g_PlCharNinaRouteModeHandlers[];
 extern Callback g_PlCharSpawnedActorTurnModeHandlers[];
-extern Callback g_PlCharGarrRouteModeHandlers[];
+extern Callback g_PlCharGarrRouteStepHandlers[];
 extern Callback g_PlCharGarrFieldTaskModeHandlers[];
 extern Callback g_PlCharRouteModeHandlers[];
 extern Callback g_PlCharCharacterModeHandlers[];

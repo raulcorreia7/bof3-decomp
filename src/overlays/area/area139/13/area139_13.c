@@ -122,7 +122,7 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
         do {
             SELF(Actor)->pos.x.fixed = 0x5C0000;
             SELF(Actor)->pos.y.fixed = TO_COORD((s32)table[(u8)i]);
-            index                    = Game_GetPartySize(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
+            index                    = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
             if (index != GAME_NONE && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 && g_GameStateIndex == GAME_REQUEST_IDLE) {
                 if (SELF(Actor)->pos.x.fixed - g_Game.members[index].pos.x.fixed > 0) {
                     g_Game.members[index].facing = FACING_RIGHT;
@@ -139,7 +139,7 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
         do {
             SELF(Actor)->pos.x.fixed = TO_COORD((s32)table[(u8)i]);
             SELF(Actor)->pos.y.fixed = 0x440000;
-            index                    = Game_GetPartySize(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
+            index                    = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
             if (index != GAME_NONE && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 && g_GameStateIndex == GAME_REQUEST_IDLE) {
                 if (SELF(Actor)->pos.y.fixed - g_Game.members[index].pos.y.fixed > 0) {
                     g_Game.members[index].facing = FACING_DOWN;

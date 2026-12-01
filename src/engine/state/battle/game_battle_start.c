@@ -20,7 +20,7 @@ MATCH void Game_BattleQueueEncounterTurns(void) {
     work = (u8*)g_Game.members + index * BATTLE_PARTY_STRIDE;
     do {
         SELF_SET(work);
-        SELF(Actor)->param.value = Actor_GetTurnStep(s_RouteIndexByMode[g_Battle.scroll_dir]);
+        SELF(Actor)->param.value = Actor_GetTurnStep(s_BattleScrollFacings[g_Battle.scroll_dir]);
         work += BATTLE_PARTY_STRIDE;
         index += 1;
     } while (index < g_Game.party_size);
@@ -81,7 +81,7 @@ found:
             SELF(Actor)->param.value = 0;
         } else {
             sel = rec[0x08];
-            if ((sel & BYTE_MASK) == s_RouteIndexByMode[g_Battle.scroll_dir]) {
+            if ((sel & BYTE_MASK) == s_BattleScrollFacings[g_Battle.scroll_dir]) {
                 if (rec[0x0B] != 0) {
                     Script_Stage(sel, 0, MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0xA00);
                     SELF(Actor)->param.value = 0;
@@ -461,7 +461,7 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
             member      = &g_Game.members[i];
             g_GameState = member;
             SELF_SET(member);
-            SELF(Actor)->direction    = s_RouteIndexByMode[g_Battle.scroll_dir];
+            SELF(Actor)->direction    = s_BattleScrollFacings[g_Battle.scroll_dir];
             SELF(PartyMember)->unk_29 = 6;
             if (i != 0) {
                 SELF(PartyMember)->fade.work = 0;
@@ -511,7 +511,7 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
             *(s32*)((u8*)g_AreaEncounterPlacement.party + type)       = SELF(Actor)->pos.x.fixed;
             *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + type) = SELF(Actor)->pos.y.fixed;
             SELF(Actor)->scale_flag                                   = 0;
-            SELF(Actor)->direction                                    = s_RouteIndexByMode[g_Battle.scroll_dir];
+            SELF(Actor)->direction                                    = s_BattleScrollFacings[g_Battle.scroll_dir];
             Script_Request(SELF(Actor)->direction);
             offset += BATTLE_PARTY_STRIDE;
             count += 1;

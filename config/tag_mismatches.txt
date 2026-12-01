@@ -90,7 +90,7 @@ src/overlays/bmagic/magic102/03/BMagic_Effect.c	Area_SceneDrawGroundSprite
 src/overlays/bmagic/shared/Actor_Clear.h	Actor_Clear
 src/overlays/boss/boss036/16/Effect_AddActor.c	Effect_AddActor
 src/overlays/commu/commu02/08/794.c	Menu_DrawPanelIcon
-src/overlays/commu/commu02/08/794.c	Party_GetJoinedCharacter
+src/overlays/commu/commu02/08/794.c	Party_FindJoinedCharacter
 src/overlays/menu/shared/Char_GetExpForLevel.h	Char_GetExpForLevel
 src/overlays/menu/shared/Char_GetExpProgress.h	Char_GetExpProgress
 src/overlays/menu/shared/Item_GetPrice.h	Item_GetPrice
@@ -153,7 +153,3 @@ src/overlays/scenario/scena03/00/270.c	Area_ShrinkDisc
 src/overlays/scenario/scena13/00/2A4.c	Area_DrawScreenTint
 src/overlays/scenario/shared/Actor_Wait.h	Actor_Wait
 src/overlays/scenario/shared/GFX_PaletteCopyCapped.h	GFX_PaletteCopyCapped
-src/overlays/title/game/01/title_draw.c	GFX_BuildGlyphPrimitive
-src/overlays/title/game/01/title_draw.c	GFX_SetPrimitiveAlpha
-src/overlays/title/game/01/title_draw.c	SND_StartSelectionEffect
-src/overlays/title/game/01/title_draw.c	SND_StopSelectionEffect

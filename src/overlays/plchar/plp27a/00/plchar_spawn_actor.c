@@ -27,7 +27,7 @@ MATCH static void PlChar_RunCharacterMode(void) {
     g_PlCharCharacterModeHandlers[SELF(Actor)->script_section]();
 }
 
-Callback g_PlCharGarrRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptGarr, func_801B2D54};
+Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptGarr, func_801B2D54};
 
 Callback D_801CF90C[2] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
 

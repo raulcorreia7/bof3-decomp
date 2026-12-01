@@ -23,7 +23,7 @@ PlChar_CheckFacingCell = { addr = 0x801CF724, type = "func", source = "Returns 1
 PlChar_ClearFieldMode = { addr = 0x801CF858, type = "func", source = "Clears the field mode value of the current character." }
 PlChar_RunCharacterRouteMode = { addr = 0x801CF878, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrRouteMode, PlChar_RunRyuAdultRouteMode, func_801CF858" }
 PlChar_RunCharacterMode = { addr = 0x801CF8BC, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrFieldTaskMode, PlChar_RunWalkProbeMode, func_801CF868" }
-g_PlCharGarrRouteModeHandlers = { addr = 0x801CF900, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharGarrRouteStepHandlers = { addr = 0x801CF900, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharRyuAdultRouteModeHandlers = { addr = 0x801CF914, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharWalkProbeModeHandlers = { addr = 0x801CF920, source = "table PlChar_RunWalkProbeMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CF92C, source = "table of PlChar_RunCharacterRouteMode" }

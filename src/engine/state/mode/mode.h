@@ -35,9 +35,9 @@ void       Game_ProjectWorldPoint(const void* world_position, void* screen_xy, v
 bool       Game_GetInput(void);
 /* func_801B5E58 */
 void       Game_RewardZenny(s32 zenny);
-/* Game_GetPartySize */
+/* Game_FindPartyMemberAt */
 /* func_801BE0C0 */
-s8         Game_GetPartySize(s32 pos_x, s32 pos_y, s32 range_mode);
+s8         Game_FindPartyMemberAt(s32 pos_x, s32 pos_y, s32 range_mode);
 /* func_8015C088; int with no value returned (see its definition) */
 extern s32 Game_SetScriptActive(void);
 
