@@ -33,4 +33,6 @@ void func_801EEF54(void);
 
 void BMagic_MagmaBreathRecordRun(void);
 
+void Battle_StepRangeToward();
+
 #endif

@@ -98,4 +98,8 @@ void Scene_TeepoMyriaFightsRun(void);
 void func_801FA9DC(void);
 void func_801FAFA8(void);
 
+void func_801F32D4(void);
+/* sig-kept: the retail callers compare the word result without a u16 mask. */
+s32  func_801ACE9C(s32 index);
+
 #endif

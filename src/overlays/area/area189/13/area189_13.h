@@ -67,6 +67,7 @@ void Area_DesertMapLeaderControl(void);
 void Area_DesertMapLeaderProject(void);
 void Area_DesertMapLeaderStart(void);
 void Area_DesertMapLeaderTurn(void);
+s32  Area_TestStepHooks(s32 handler_x, s32 handler_y);
 void func_801F53E4(void);
 
 #endif

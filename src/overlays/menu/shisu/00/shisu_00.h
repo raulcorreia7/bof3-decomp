@@ -237,4 +237,6 @@ void func_801D1A20(void);
 void UI_PanelSetPosX_801D32E0(void);
 void func_801D32A0(void);
 
+void func_8015B2AC(s16* out, s32* in);
+void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
 #endif

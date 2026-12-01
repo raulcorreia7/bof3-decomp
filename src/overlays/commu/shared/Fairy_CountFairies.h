@@ -1,6 +1,6 @@
 /* Counts the active rows of the 60-row fairy roster. */
 /* func_801D7E64 (commu02), func_801F02E4 (commu00) */
-MATCH u8 Fairy_CountFairies(void) {
+MATCH s32 Fairy_CountFairies(void) {
     s32 count = 0;
     s32 index;
 
@@ -10,5 +10,5 @@ MATCH u8 Fairy_CountFairies(void) {
         }
     }
 
-    return count;
+    return (u8)count;
 }

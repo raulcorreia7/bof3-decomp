@@ -21,6 +21,7 @@ void Effect_SetOrbitModelMatrix(void);
 /* func_801EF5F4 */
 void BMagic_DeathDrawSpark(void);
 
+u32                 BMagic_DeathSparkAlloc(void);
 /* The battler column of the D_801EF9F8 rows, eight words to a row. */
 extern PartyMember* D_801EFA14[];
 

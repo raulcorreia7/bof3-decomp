@@ -17,6 +17,8 @@
 #include "scenario/runtime.h"
 #include "common/util.h"
 #include "area/effects.h"
+#include <memory.h>
+#include <stdio.h>
 
 /* A ring of glow points around `center`: screen positions of the ring points, projected each frame. */
 typedef struct AreaRing {
@@ -190,6 +192,7 @@ void            func_801F3244(void);
 void            func_801F3264(void);
 /* func_801F3360 */
 void            Actor_ZoomOut(void);
+s32             Actor_StartMessage(ScriptState* entry_record);
 /* func_801F33A8 */
 extern u8       D_801F2DD4[];
 void            func_801F34E0(void);
@@ -211,6 +214,8 @@ void            func_801F41D8(void);
 void            func_801F455C(void);
 void            func_801F45CC(void);
 void            func_801F4768(void);
+void            func_801F34C8(void);
+void            func_801F368C(void);
 extern u8       D_801F3424[];
 extern u8       D_801F4624[];
 extern Callback D_801F4F64[];
@@ -349,6 +354,9 @@ void Area_ClaimSpawnSlot(void);
 s32  Area_UpdateSpawnSlots(void);
 void Area_DrawSpawnSlot(AreaSpawnSlot* slot);
 
+void            Area_EncounterRollThreshold(u32 keep_armed);
+s8              Area_FindOverlappingActor(void);
+u8              Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
 extern Callback g_AreaStepHandlers[];
 extern u16      g_AreaAnswerMessages[];
 

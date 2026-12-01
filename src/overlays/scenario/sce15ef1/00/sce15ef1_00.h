@@ -69,4 +69,6 @@ void Scene_Scenario15ReformSampleDots(void);
 void Scene_Scenario15ReformScatterDots(void);
 void Scene_Scenario15ReformSpawnCopy(void);
 
+void Area_InitSpin(SpinEffect* spin);
+
 #endif

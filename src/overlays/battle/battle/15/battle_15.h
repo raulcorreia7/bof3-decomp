@@ -1328,6 +1328,7 @@ void Battle_MoveRangeToward(BattleRange* target, s32 step);
 /* func_800ABCE0 */
 void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y);
 
+void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* Add the queued text message and advance the battle UI state. The member declares temp. */
 #define BATTLE_ADD_MESSAGE_AND_STEP() \
     temp = UI_MessageGetText(0x4000); \

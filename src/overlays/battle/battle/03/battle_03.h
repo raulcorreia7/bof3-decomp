@@ -1053,6 +1053,9 @@ extern void        Battle_HoldMessagePanel(void);
 extern void        Battle_SlideOutMessagePanel(void);
 /* func_801EAB64 */
 extern void        Battle_DoNothing(void);
+void               Battle_BuildTurnOrder(void);
+void               Battle_CancelTurn(u8 battler_index);
+void               Battle_DrawEventPanelFrame(s32 x, s32 y);
 extern volatile u8 D_801F0000[];
 /* The effect entry points this overlay calls by their fixed address. */
 void               func_801EEEC8(void);

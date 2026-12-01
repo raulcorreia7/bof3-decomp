@@ -988,7 +988,6 @@ MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 co
 }
 
 /* func_80164EF8 and Menu_DrawPanelIcon are not declared by the shared headers. */
-void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
 void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
 /* Battle_DrawEquipCompareWindow */

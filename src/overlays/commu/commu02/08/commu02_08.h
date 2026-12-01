@@ -5,6 +5,7 @@
  * includes the file. */
 
 #include "shared/etc.h"
+#include <stdio.h>
 
 extern u8 D_801457E8[][5];
 /* g_EmiOverlayHeader */
@@ -188,6 +189,8 @@ void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height);
 /* func_801DA7A4 */
 void Fairy_ApplyMemberName(void);
 
+s32  Fairy_CountJoinedMembers(void);
+void Fairy_DrawMemberGrid(void);
 /* Stop the current selection BGM and request the scene cue once the scene is free, then play it when
  * the overlay is ready and step the scene event. A statement macro: the member declares s32 bgm_offset
  * and u8* step. */

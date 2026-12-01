@@ -29,6 +29,7 @@ extern u8  D_801F043C[];
 void       Effect_SetOrbitModelMatrix(void);
 /* func_801EFA5C */
 void       BMagic_SuddenDeathMoteDraw(void);
+u32        BMagic_SuddenDeathMoteAlloc(void);
 void       func_801F03B0(void);
 
 #endif

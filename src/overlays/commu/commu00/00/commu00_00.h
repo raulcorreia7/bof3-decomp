@@ -315,4 +315,6 @@ void Fairy_LoadCommu05(void);
 /* func_801F235C */
 void Fairy_EndCommu05Load(void);
 
+s32  Fairy_CountFairies(void);
+void Fairy_RollType8Labels(void);
 #endif

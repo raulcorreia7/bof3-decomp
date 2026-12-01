@@ -570,7 +570,6 @@ void        Menu_SkillsListChoose(void);
 void        Menu_SkillsListSlideOut(void);
 /* Menu_SkillsListClose */
 void        Menu_SkillsListClose(void);
-void        func_801D9110(void);
 /* func_801D970C */
 void        Menu_RunPartyScreen(void);
 /* func_801D9748 */
@@ -1085,6 +1084,7 @@ void Menu_StartCursorReset(void);
 void Menu_StartEnterCommand(void);
 void Menu_StartNewGame(void);
 void Menu_UpdatePartyChange(void);
+void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
 void SAVE_RunLoadRestore(void);
 void SAVE_RunLoadVerify(void);
 void func_801D1FB4(void);
@@ -1113,4 +1113,5 @@ s32  func_801E7EB4(void);
 s32  func_801E7EBC(u8 character_index, u8 record_index);
 s32  func_801E8BA0(void);
 
+void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
 #endif
