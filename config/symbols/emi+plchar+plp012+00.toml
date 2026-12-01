@@ -1,4 +1,5 @@
 ["emi/plchar/plp012/00"]
+func_801B2D54 = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
 g_PlCharModuleId = { addr = 0x801CE400, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 PlChar_RunRyuRouteMode = { addr = 0x801CE404, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Ryu along its route: the turn toward the route facing, then the route script." }
 PlChar_RunWalkProbeMode = { addr = 0x801CE72C, type = "func", source = "Runs the step table, selected by header.step, of the mode that walks one route step and probes the facing cell ahead." }
@@ -32,4 +33,3 @@ g_PlCharGarrRouteModeHandlers = { addr = 0x801CFDAC, source = "table PlChar_RunG
 g_PlCharGarrFieldTaskModeHandlers = { addr = 0x801CFDB8, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CFDC0, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CFDCC, source = "table of PlChar_RunCharacterMode" }
-func_801B2D54 = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
