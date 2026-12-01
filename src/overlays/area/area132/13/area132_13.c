@@ -140,7 +140,7 @@ MATCH static void Area_ZubloRingStart(void) {
 /* func_801F31EC */
 MATCH static void Area_ZubloRingFade(void) {
     if (--SELF(Actor)->timer == 0) {
-        Actor_Clear();
+        func_80196070();
     } else {
         /* FAKE: gravity is s32 but asm accesses offset 0x20 as u16; active_flags is u8 but asm accesses 0x24 as s32 */
         LOHU(SELF(Actor)->gravity) -= 0x200;
