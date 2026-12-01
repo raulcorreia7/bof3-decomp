@@ -622,10 +622,12 @@ MATCH static void Scene_BandFlash(void) {
 /* Spin the actor's sweep value, shift its position on alternate frames, and advance when the script variable equals its option. */
 MATCH static void func_801F8D30(void) {
     MATRIX camera;
+    s32*   cell;
 
-    D_801FE738.z += SELF(Actor)->gravity >> 1;
-    if (D_801FE738.z == SELF(Actor)->vel.z) {
-        D_801FE738.z = -D_801FE738.z;
+    cell = &D_801FE738.z;
+    *cell += SELF(Actor)->gravity >> 1;
+    if (*cell == SELF(Actor)->vel.z) {
+        *cell = -*cell;
     }
     Camera_SetMatrix(&camera);
     if (g_FrameCount & 1) {
@@ -642,7 +644,7 @@ MATCH static void func_801F8D30(void) {
             SELF(Actor)->pos.y.fixed -= 0x4000;
         }
     } else {
-        Scene_BandDrawWall(&SELF(Actor)->pos, &D_801FE738.x);
+        Scene_BandDrawWall(&SELF(Actor)->pos, cell - 2);
     }
     if (g_ScriptVarsReq.byte == SELF(Actor)->option_flags) {
         SELF(Actor)->header.mode++;
