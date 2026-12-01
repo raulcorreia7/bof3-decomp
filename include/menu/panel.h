@@ -197,7 +197,7 @@ ASSERT_SIZE(MenuPanelIcons, 0x2);
 
 typedef struct MenuPanelBattle {
     u16 cursor;   /* 0x10 */
-    u16 row_base; /* 0x12 the list's first row */
+    s16 row_base; /* 0x12 the list's first row */
     u16 hp;       /* 0x14 */
     u16 ap;       /* 0x16 */
     u16 pad_18[2];
