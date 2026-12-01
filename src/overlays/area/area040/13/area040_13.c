@@ -293,7 +293,7 @@ MATCH static s32 Area_IsPuzzleSolved(void) {
     u8 row;
     u8 column;
 
-    for (row = 0; row < ARRAY_COUNT(D_801F4960); row++) {
+    for (row = 0; row < 4; row++) {
         for (column = 0; column < 4; column++) {
             if ((Area_PuzzleTileLit((s16)(column + 0x94), (s16)(row + 0x20)) & BYTE_MASK) != D_801F4960[row][column]) {
                 return 0;
@@ -412,7 +412,7 @@ MATCH static void Area_PuzzleInitCells(void) {
         }
     }
     if (g_GameLastCellType == 4) {
-        for (y = 0; y < ARRAY_COUNT(D_801F4960); y++) {
+        for (y = 0; y < 4; y++) {
             for (x = 0; x < 4; x++) {
                 if (D_801F4960[y][x] != 0) {
                     Area_CellSetPalette((s16)(x + 0x94), (s16)(y + 0x20));

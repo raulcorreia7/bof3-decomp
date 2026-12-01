@@ -214,7 +214,7 @@ MATCH static void Scene_PartsBoardDrawFrame(u16 x, u16 y, u16 width, u16 height)
             }
         }
         i++;
-    } while (i < ARRAY_COUNT(D_801FE830));
+    } while (i < 8);
 }
 
 MATCH static void Scene_PartsBoardDrawCorner(u16 x, u16 y) {

@@ -790,7 +790,7 @@ MATCH void Battle_PartyKnockoutStart(void) {
         SELF(PartyMember)->sub.step             = 5;
     } else {
         g_Battle.living_party_count -= 1;
-        for (i = 0; (u8)i < ARRAY_COUNT(g_Game.current->status.unk_12C); i++) {
+        for (i = 0; (u8)i < 8; i++) {
             g_Game.current->status.unk_12C[(u8)i] = 0;
         }
         w2                 = g_Game.current;

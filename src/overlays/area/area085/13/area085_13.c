@@ -137,7 +137,7 @@ MATCH static void Area_GarrFightBlinkStart(void) {
     } else {
         selector = g_Actors[2].script_record;
     }
-    for (index = 0; index < ARRAY_COUNT(D_801F3D70); index++) {
+    for (index = 0; index < 5; index++) {
         if (selector == D_801F3D70[index].selector) {
             break;
         }
