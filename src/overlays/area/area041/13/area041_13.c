@@ -1,7 +1,7 @@
 /* area041: one source file; the bytes show no boundary inside this image. */
 #include "area041_13.h"
 
-static void Area_SlideDraw(void);
+void        Area_SlideDraw(void);
 static void Area_SlideDrawTop(void);
 static void Area_ToppleDrawTilted(s32 angle);
 static void Area_TintUp(void);
@@ -14,7 +14,7 @@ MATCH static s32 Area_RunStep_801F2C04(void) {
 /* Area_SlideStart */
 /* Area_SlideStart */
 /* func_801F2C48 */
-MATCH static void Area_SlideStart(void) {
+MATCH void Area_SlideStart(void) {
     u8 index;
 
     SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
@@ -37,7 +37,7 @@ MATCH static void Area_SlideStart(void) {
 /* Area_SlideWait */
 /* Area_SlideWait */
 /* func_801F2DA8 */
-MATCH static void Area_SlideWait(void) {
+MATCH void Area_SlideWait(void) {
     if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[SELF(Actor)->param.value]], D_801F42D0[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
@@ -49,7 +49,7 @@ MATCH static void Area_SlideWait(void) {
 /* Area_SlideDown */
 /* Area_SlideDown */
 /* func_801F2E3C */
-MATCH static void Area_SlideDown(void) {
+MATCH void Area_SlideDown(void) {
     SELF(Actor)->timer++;
     SELF(Actor)->pos.y.fixed += 8;
     if (SELF(Actor)->timer >= 32) {
@@ -64,7 +64,7 @@ MATCH static void Area_SlideDown(void) {
 /* Area_SlideDraw */
 /* Area_SlideDraw */
 /* func_801F2EFC */
-MATCH static void Area_SlideDraw(void) {
+MATCH void Area_SlideDraw(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
     s32       i;
@@ -131,7 +131,7 @@ MATCH static void Area_RunStep(void) {
 /* Area_ToppleStart */
 /* Area_ToppleStart */
 /* func_801F31F0 */
-MATCH static void Area_ToppleStart(void) {
+MATCH void Area_ToppleStart(void) {
     if (SYS_TestFlag(D_80144EA0, 6)) {
         SELF(Actor)->header.step = 6;
         SELF(Actor)->pos.x.fixed = -0x2940;
@@ -148,7 +148,7 @@ MATCH static void Area_ToppleStart(void) {
 /* Area_ToppleWait */
 /* Area_ToppleWait */
 /* func_801F3290 */
-MATCH static void Area_ToppleWait(void) {
+MATCH void Area_ToppleWait(void) {
     if (SYS_TestFlag(D_80144EA0, 5)) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
@@ -160,7 +160,7 @@ MATCH static void Area_ToppleWait(void) {
 /* Area_ToppleShake */
 /* Area_ToppleShake */
 /* func_801F32FC */
-MATCH static void Area_ToppleShake(void) {
+MATCH void Area_ToppleShake(void) {
     SELF(Actor)->timer += 1;
     SELF(Actor)->pos.x.fixed = ((SELF(Actor)->timer & 0x1) * 8) - 0x2B80;
     if (SELF(Actor)->timer >= 8U) {
@@ -175,7 +175,7 @@ MATCH static void Area_ToppleShake(void) {
 /* Area_ToppleWaitPush */
 /* Area_ToppleWaitPush */
 /* func_801F338C */
-MATCH static void Area_ToppleWaitPush(void) {
+MATCH void Area_ToppleWaitPush(void) {
     if (SYS_TestFlag(D_80144EA0, 6)) {
         Actor* a = SELF(Actor);
         s32    x = a->pos.x.fixed;
@@ -191,7 +191,7 @@ MATCH static void Area_ToppleWaitPush(void) {
 /* Area_ToppleFall */
 /* Area_ToppleFall */
 /* func_801F3400 */
-MATCH static s32 Area_ToppleFall(void) {
+MATCH s32 Area_ToppleFall(void) {
     Area_ToppleDrawTilted(D_801F4308[SELF(Actor)->timer] << 4);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 41U) {
@@ -205,7 +205,7 @@ MATCH static s32 Area_ToppleFall(void) {
 /* Area_ToppleCrash */
 /* Area_ToppleCrash */
 /* func_801F34AC */
-MATCH static void Area_ToppleCrash(void) {
+MATCH void Area_ToppleCrash(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
     u16*      sxy;
@@ -246,7 +246,7 @@ MATCH static void Area_ToppleCrash(void) {
 /* Area_ToppleDrawFallen */
 /* Area_ToppleDrawFallen */
 /* func_801F3704 */
-MATCH static void Area_ToppleDrawFallen(void) {
+MATCH void Area_ToppleDrawFallen(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
     u8*       cell_y;
@@ -424,7 +424,7 @@ MATCH static void Area_RunSubStep(void) {
 /* Area_TintStart */
 /* Area_TintStart */
 /* func_801F3E80 */
-MATCH static void Area_TintStart(void) {
+MATCH void Area_TintStart(void) {
     SELF(Actor)->vel.x = 16384;
     Area_TintUp();
     SELF(Actor)->counter = 7;
@@ -435,7 +435,7 @@ MATCH static void Area_TintStart(void) {
 /* Area_TintRise */
 /* Area_TintRise */
 /* func_801F3EE4 */
-MATCH static void Area_TintRise(void) {
+MATCH void Area_TintRise(void) {
     Area_TintUp();
     SELF(Actor)->counter -= 1;
     if (SELF(Actor)->counter == 0) {
@@ -463,7 +463,7 @@ MATCH s32 func_801F3F68(void) {
 /* Area_TintDown */
 /* Area_TintDown */
 /* func_801F3FDC */
-MATCH static void Area_TintDown(void) {
+MATCH void Area_TintDown(void) {
     PartyMember* cur;
 
     cur = g_Game.current;

@@ -4,7 +4,7 @@
 static void Area_DrawMemberTrails(void);
 static void Area_DrawLightPillar(void);
 static void Area_DrawRisingGlow(void);
-static void func_801F2E14(void);
+void        func_801F2E14(void);
 
 /* func_801F2C04 */
 MATCH static s32 Area_RunSceneMode(void) {
@@ -16,7 +16,7 @@ MATCH static s32 Area_RunSceneMode(void) {
     Area_DrawLightPillar();
 }
 
-MATCH static void func_801F2C50(void) {
+MATCH void func_801F2C50(void) {
     if (g_AreaCameraX == 0x16FF) {
         SELF(Actor)->header.step = 4;
     }
@@ -34,7 +34,7 @@ MATCH s32 func_801F2CC0(void) {
     Area_DrawBackdrop(0);
 }
 
-MATCH static void func_801F2CE0(void) {
+MATCH void func_801F2CE0(void) {
     Actor* actor = SELF(Actor);
     s32    y     = actor->pos.y.fixed;
 
@@ -49,7 +49,7 @@ MATCH static void func_801F2CE0(void) {
     Area_DrawBackdrop(SELF(Actor)->pos.y.fixed);
 }
 
-MATCH static void func_801F2D7C(void) {
+MATCH void func_801F2D7C(void) {
     Actor* work;
 
     do {
@@ -67,12 +67,12 @@ MATCH static void func_801F2D7C(void) {
     } while (0);
 }
 
-MATCH static void func_801F2DE8(void) {
+MATCH void func_801F2DE8(void) {
     func_801F2E14();
     g_AreaSceneMode = 1;
 }
 
-MATCH static void func_801F2E14(void) {
+MATCH void func_801F2E14(void) {
     s32 i;
     s32 offset;
     s32 j;

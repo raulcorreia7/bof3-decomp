@@ -15,7 +15,7 @@ MATCH void func_801F2C48(void) {
     }
 }
 
-MATCH static void func_801F2C94(void) {
+MATCH void func_801F2C94(void) {
     if (g_AreaSceneMode == 1) {
         SELF(Actor)->header.step += 1;
         func_801F2D9C(0);
@@ -31,7 +31,7 @@ MATCH void func_801F2CDC(void) {
     func_801F2D9C(0);
 }
 
-MATCH static void func_801F2D38(void) {
+MATCH void func_801F2D38(void) {
     SELF(Actor)->timer++;
     if (g_AreaSceneMode == 0) {
         Actor_Clear();

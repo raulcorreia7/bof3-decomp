@@ -16,5 +16,8 @@ segments:
     vram: 0x801F5734
     align: 4
     subsegments:
-      - [0x2B34, bin, area082_13_payload]
+      - [0x2B34, .data, area_angel_tower_ring_mode_handlers]
+      - [0x2B64, bin, D_801F5764]
+      - [0x2B6C, .data, area_angel_tower_spin_handlers]
+      - [0x2B88, bin, D_801F5788]
   - [0x36EC]

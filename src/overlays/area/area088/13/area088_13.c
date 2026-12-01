@@ -203,7 +203,7 @@ MATCH void func_801F3A50(void) {
     AREA_RUN_CELL_TYPE_STEP(D_801F61A0);
 }
 
-MATCH static void func_801F3BC4(void) {
+MATCH void func_801F3BC4(void) {
     SELF(Actor)->active_flags = 0x80;
     Area_SceneSelectRecord(0x157);
     SELF(Actor)->draw_layer = 5;
@@ -219,7 +219,7 @@ static void Area_RunStep(void);
 static void Area_RunSubStep(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
-MATCH static void func_801F3C50(void) {
+MATCH void func_801F3C50(void) {
     Actor* scratch;
     s32    i;
     u32    key;
@@ -249,7 +249,7 @@ MATCH static void Area_RunMode_801F3F80(void) {
 /* Area_RunStepAndSubStep_801F4004 */
 /* Area_RunStepAndSubStep_801F4004 */
 /* func_801F4004 */
-MATCH static void Area_RunStepAndSubStep_801F4004(void) {
+MATCH void Area_RunStepAndSubStep_801F4004(void) {
     Area_RunStep();
     Area_RunSubStep();
 }

@@ -8,7 +8,7 @@ MATCH static void Area_RyuDreamTilesRun(void) {
 }
 
 /* func_801F2D2C */
-MATCH static void Area_RyuDreamTilesPlace(void) {
+MATCH void Area_RyuDreamTilesPlace(void) {
     u32* entry;
     s32  row;
     s32  col;
@@ -30,7 +30,7 @@ MATCH static void Area_RyuDreamTilesPlace(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH static void func_801F2F14(void) {
+MATCH void func_801F2F14(void) {
     switch (COORD_INT(SELF(Actor)->pos.x)) {
         case 0:
             if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 20)) {
@@ -61,7 +61,7 @@ MATCH static void func_801F2F14(void) {
 }
 
 /* func_801F2FE4 */
-MATCH static void Area_RyuDreamTilesFade(void) {
+MATCH void Area_RyuDreamTilesFade(void) {
     u32* entry;
     s32  row;
     s32  col;
@@ -163,7 +163,7 @@ MATCH static void Area_RyuDreamRunShadeDown(void) {
     SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeDownHandlers, SELF(Actor)->work[1]);
 }
 
-MATCH static void func_801F36CC(void) {
+MATCH void func_801F36CC(void) {
     Actor* task;
 
     task = SELF(Actor);
@@ -217,7 +217,7 @@ MATCH static void Area_RyuDreamRunShadeUp(void) {
 }
 
 /* func_801F387C */
-MATCH static void Area_RyuDreamShadeUpStart(void) {
+MATCH void Area_RyuDreamShadeUpStart(void) {
     Actor* work;
 
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;

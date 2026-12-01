@@ -18,4 +18,8 @@ ASSERT_SIZE(Area105CellRow, 0x4);
 
 extern Area105CellRow g_Area105CellRows[3]; /* g_AreaStepHandlers + 0x10 */
 
+void func_801F2C94(void);
+void func_801F2CDC(void);
+void func_801F2D38(void);
+
 #endif

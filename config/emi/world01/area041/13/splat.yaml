@@ -18,4 +18,8 @@ segments:
     subalign: 1
     subsegments:
       - [0x16C8, bin, area041_13_payload]
+      - [0x16DC, .data, area041_13_handlers]
+      - [0x1708, bin, D_801F4308]
+      - [0x2A7C, .data, area_sub_step_handlers]
+      - [0x2A8C, bin, D_801F568C]
   - [0x2A8E]

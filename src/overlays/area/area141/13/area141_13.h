@@ -54,4 +54,10 @@ extern u8 D_801F4E50[];
 extern CellBlock D_801F47D4[];
 /* The primitive rows one cell id selects, two per row. */
 
+void Area_RyuDreamTilesFade(void);
+void Area_RyuDreamTilesPlace(void);
+void func_801F2F14(void);
+void Area_RyuDreamShadeUpStart(void);
+void func_801F36CC(void);
+
 #endif

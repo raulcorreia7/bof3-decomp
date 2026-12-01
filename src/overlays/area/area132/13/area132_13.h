@@ -8,7 +8,7 @@
 #include "overlays/area/worlds/world03.h"
 
 /* D_801F3DD8 */
-extern u8       g_AreaModeHandlers[];
+extern Callback g_AreaModeHandlers[];
 extern Callback D_801F3DE4[];
 extern Callback D_801F3DF8[];
 extern Callback D_801F3E00[];
@@ -19,5 +19,16 @@ void func_801F3560(AreaSpawnSlot* slot);
 
 /* func_801F3800 */
 u8* Area_FindFreeEffectRow(void);
+
+void Area_DoNothing(void);
+void Area_EffectStart(void);
+void Area_RunStep(void);
+void Area_RunStep_801F2F54(void);
+void Area_SpawnPeriodicEffect(void);
+void func_801F2E38(void);
+void func_801F2E88(void);
+void func_801F2F20(void);
+void func_801F2F98(void);
+void func_801F3048(void);
 
 #endif

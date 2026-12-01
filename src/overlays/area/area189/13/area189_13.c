@@ -205,7 +205,7 @@ MATCH static void Area_DesertMapSkyRun(void) {
     SYS_DISPATCH_BYTE(g_AreaDesertMapSkyHandlers, SELF(Actor)->header.step);
 }
 
-MATCH static void func_801F3480(void) {
+MATCH void func_801F3480(void) {
     Area_SceneSelectRecord(680);
     SELF(Actor)->active_flags = 0;
     Script_Select(0);
@@ -215,7 +215,7 @@ MATCH static void func_801F3480(void) {
 }
 
 /* func_801F34EC */
-MATCH static void Area_DesertMapSkyStep(void) {
+MATCH void Area_DesertMapSkyStep(void) {
     Area_DesertMapSkyFollow();
     Area_DesertMapSkyDraw();
 }
@@ -661,7 +661,7 @@ MATCH static void Area_DesertMapLeaderRun(void) {
 
 /* Start the Desert of Death walk: camera, leader height and the encounter pace from the party equipment. */
 /* func_801F4DE0 */
-MATCH static void Area_DesertMapLeaderStart(void) {
+MATCH void Area_DesertMapLeaderStart(void) {
     s32 value;
     s32 count;
     s32 i;
@@ -721,7 +721,7 @@ MATCH static void Area_DesertMapLeaderStart(void) {
 
 /* Project the leader onto the screen, then pick its next step from the two scenario flags. */
 /* func_801F5038 */
-MATCH static void Area_DesertMapLeaderProject(void) {
+MATCH void Area_DesertMapLeaderProject(void) {
     u8*  flags;
     long depth;
     long flag;
@@ -749,7 +749,7 @@ MATCH static void Area_DesertMapLeaderProject(void) {
  * camera angle advances, the actor walks into the exit cells, or the area message
  * starts. Message path 2 writes the state byte through its pointer, path 3 by name. */
 /* func_801F518C */
-MATCH static void Area_DesertMapLeaderControl(void) {
+MATCH void Area_DesertMapLeaderControl(void) {
     u8*  state;
     u16* angle;
     s32  x;
@@ -804,7 +804,7 @@ MATCH static void Area_DesertMapLeaderControl(void) {
     }
 }
 
-MATCH static void func_801F53E4(void) {
+MATCH void func_801F53E4(void) {
     Actor* work;
 
     g_Game.current->u.field.mode.unsigned_value = 1;
@@ -818,7 +818,7 @@ MATCH static void func_801F53E4(void) {
 }
 
 /* func_801F5440 */
-MATCH static void Area_DesertMapLeaderTurn(void) {
+MATCH void Area_DesertMapLeaderTurn(void) {
     Actor* work;
     u16*   angle;
 

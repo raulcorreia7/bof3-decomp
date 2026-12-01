@@ -42,7 +42,7 @@ MATCH void func_801F2D18(void) {
     func_801F3274();
 }
 
-MATCH static void func_801F2DA0(void) {
+MATCH void func_801F2DA0(void) {
     Actor* work  = SELF(Actor);
     u8     timer = work->timer + 1;
     u16    y     = COORD_INT(work->pos.y);
@@ -56,7 +56,7 @@ MATCH static void func_801F2DA0(void) {
     func_801F3274();
 }
 
-MATCH static void func_801F2E14(void) {
+MATCH void func_801F2E14(void) {
     if (!SYS_TestFlag(g_SceneEventFlags, COORD_FRAC(SELF(Actor)->pos.x))) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;

@@ -29,4 +29,9 @@ extern u32 D_801F35D8[];
 /* The part word each floor-part quad is queued with: the quad's tile adds into the low half. */
 #define AREA147_FLOOR_PART_WORD (0x1450u << 16)
 
+void Actor_AdvanceOutsidePartyCell(void);
+void Actor_SlideScreenToEdge(void);
+void Area_AdvanceCountdown(void);
+void WorldMap_AdvanceAreaWhenPartyNear(void);
+
 #endif

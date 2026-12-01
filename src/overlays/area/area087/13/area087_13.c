@@ -104,7 +104,7 @@ MATCH void func_801F2F20(void) {
     AREA_RUN_CELL_TYPE_STEP(D_801F5734);
 }
 
-MATCH static void func_801F3094(void) {
+MATCH void func_801F3094(void) {
     SELF(Actor)->active_flags = 0x80;
     Area_SceneSelectRecord(0x156);
     SELF(Actor)->draw_layer = 5;
@@ -150,7 +150,7 @@ MATCH static void Area_RunMode(void) {
 /* Area_RunStepAndSubStep_801F34D4 */
 /* Area_RunStepAndSubStep_801F34D4 */
 /* func_801F34D4 */
-MATCH static void Area_RunStepAndSubStep_801F34D4(void) {
+MATCH void Area_RunStepAndSubStep_801F34D4(void) {
     Area_RunStep();
     Area_RunSubStep();
 }
@@ -178,7 +178,7 @@ MATCH static void Area_RunSubStep(void) {
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
 /* func_801F3784 */
-MATCH static void Area_RaiseHUDBanner(void) {
+MATCH void Area_RaiseHUDBanner(void) {
     SELF(Actor)->screen_y -= 0xA;
     if (SELF(Actor)->screen_y < 0xC9) {
         SELF(Actor)->work[0]++;

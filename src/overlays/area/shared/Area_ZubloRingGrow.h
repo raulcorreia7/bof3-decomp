@@ -1,6 +1,6 @@
 /* Grows the ring radius toward its limit. */
 /* func_801F312C (area132), func_801F4400 (area134) */
-MATCH static void Area_ZubloRingGrow(void) {
+MATCH void Area_ZubloRingGrow(void) {
     Actor* work;
     s32    limit;
     u8     timer;
