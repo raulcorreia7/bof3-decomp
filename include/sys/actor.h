@@ -190,8 +190,8 @@ typedef union ActorTail {
     } bounds;
 
     struct {
-        s16 stamina_max;
-        u16 stamina;
+        u16 stamina_max;
+        s16 stamina;
     } fishing;
 } ActorTail;
 
