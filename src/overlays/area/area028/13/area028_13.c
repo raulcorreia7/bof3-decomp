@@ -95,7 +95,7 @@ static u8 D_801F34B4[2380] = {
 static AreaSlotWork* D_801F3E00 = 0;
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(s_PositionRingModeHandlers, SELF(Actor)->header.mode);
 }
 

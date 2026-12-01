@@ -7,9 +7,7 @@ static u8   Area_RingEffectStep(void);
 static void Area_AllocRing(void);
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 /* func_801F2C48 */
 MATCH void Area_RingEffectStart(void) {

@@ -172,12 +172,7 @@ MATCH static void Area_RelayChangeArea(void) {
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 
 /* func_801F366C */
-MATCH static void UI_MessageShowParty(void) {
-    u8 i;
-    u8 j;
-
-    WORLD_SHOW_PARTY_MESSAGE(0, i, j);
-}
+#include "overlays/area/shared/UI_MessageShowPartySlot0.h"
 
 /* func_801F3730 */
 MATCH static void Area_RelayChoiceDestination(void) {

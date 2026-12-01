@@ -11,7 +11,7 @@ static void Area_ContestRingDrawCone(AreaRing* ring);
 /* area080's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F3DAC, SELF(Actor)->header.mode);
 }
 

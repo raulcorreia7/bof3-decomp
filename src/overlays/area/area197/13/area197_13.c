@@ -345,12 +345,7 @@ MATCH static void Area_ChimeraDrawFloor(s32 shade, s32 rise) {
     }
 }
 
-MATCH static void UI_MessageShowParty(void) {
-    u8 i;
-    u8 j;
-
-    WORLD_SHOW_PARTY_MESSAGE(0, i, j);
-}
+#include "overlays/area/shared/UI_MessageShowPartySlot0.h"
 
 /* func_801F3AA4 */
 #include "overlays/area/shared/Area_ShowPartyMessage1.h"
@@ -390,9 +385,7 @@ MATCH static void Area_ShowPartyMessage6(void) {
 }
 
 /* func_801F3F3C */
-MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
-}
+#include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH void func_801F3F80(void) {
     SELF(Actor)->counter = 4;

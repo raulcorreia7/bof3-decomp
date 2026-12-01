@@ -5,9 +5,7 @@ static void Area_DrawRingCone(s32 tint);
 static void func_801F3850(void);
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 MATCH void func_801F2C48(void) {
     SELF(Actor)->timer   = 0;
@@ -306,12 +304,7 @@ MATCH void func_801F38C0(void) {
     }
 }
 
-MATCH static void UI_MessageShowParty(void) {
-    u8 i;
-    u8 j;
-
-    WORLD_SHOW_PARTY_MESSAGE(0, i, j);
-}
+#include "overlays/area/shared/UI_MessageShowPartySlot0.h"
 
 /* func_801F4054 */
 #include "overlays/area/shared/Area_ShowPartyMessage1.h"

@@ -32,9 +32,8 @@ extern Callback g_BossEnemyScriptEnemy4ModeHandlers[];
     SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[0].unk_5A
 
 /* One enemy type's colour, from type 8 up. */
-extern RGBU8    D_800C2640[];
-extern Callback g_BossEnemyScriptEnemy2Handlers[];
-void            func_801D9DBC(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
+extern RGBU8 D_800C2640[];
+void         func_801D9DBC(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
 
 void Boss_DoNothing(void);
 void Boss_DoNothing_800C1CC8(void);

@@ -294,9 +294,7 @@ MATCH static void func_801F3CE4(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3DCC */
-MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
-}
+#include "overlays/area/shared/Area_RunSubStep.h"
 
 /* func_801F3E10 */
 MATCH void Area_ColonyDropStart(void) {
@@ -337,12 +335,7 @@ MATCH void Area_ColonyDropFall(void) {
 
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 
-MATCH static void UI_MessageShowParty(void) {
-    u8 i;
-    u8 j;
-
-    WORLD_SHOW_PARTY_MESSAGE(0, i, j);
-}
+#include "overlays/area/shared/UI_MessageShowPartySlot0.h"
 
 /* func_801F4100 */
 #include "overlays/area/shared/Area_ShowPartyMessage1.h"

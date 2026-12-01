@@ -2,9 +2,7 @@
 #include "area057_13.h"
 
 /* func_801F2C04 */
-MATCH static void UI_MessageAnswerSet(void) {
-    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
-}
+#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
 
 /* Area_ClaimPartySlot0Type2 */
 /* Area_ClaimPartySlot0Type2 */

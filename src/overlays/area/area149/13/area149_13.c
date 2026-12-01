@@ -3,9 +3,7 @@
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
-MATCH static s32 Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 /* Area_LiftCameraStart */
 /* func_801F2C48 */
@@ -73,9 +71,7 @@ static void Area_LiftDustSpawn(s8 span);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2EFC */
-MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
-}
+#include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH void func_801F2F40(void) {
     if (g_AreaCameraOffsetZ < 0x880) {

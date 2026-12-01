@@ -27,9 +27,7 @@ MATCH static void Area_EnableAllDrawFlags(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
 /* func_801F2D78 */
-MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
-}
+#include "overlays/area/shared/Area_RunSubStep.h"
 
 #include "common/util.h"
 #include "menu/gameui.h"

@@ -61,9 +61,7 @@ MATCH static void Boss_InitEnemyScriptEnemy2(void) {
 }
 
 /* func_800C1A80 */
-MATCH static void Boss_EnemyScriptModeEnemy2(s32 mode) {
-    g_BossEnemyScriptEnemy2Handlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
 /* func_800C1AB8 */
 MATCH void Boss_DoNothing_800C1AB8(void) {
@@ -137,4 +135,4 @@ Callback g_BossEnemyScriptModeHandlers[3] = {Boss_EmitaiClearAction, Boss_DoNoth
 Callback g_BossModeEnemy2Handlers[12] = {Boss_InitEnemyScriptEnemy2, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
                                          Battle_EnemyRunHit,         Battle_EnemyRunCast,   Battle_EnemyRunAction,     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
-Callback g_BossEnemyScriptEnemy2Handlers[3] = {Boss_DoNothing_800C1AB8, Boss_DoNothing_800C1AC0, Boss_DoNothing_800C1AC8};
+Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {Boss_DoNothing_800C1AB8, Boss_DoNothing_800C1AC0, Boss_DoNothing_800C1AC8};

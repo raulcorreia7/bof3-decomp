@@ -51,9 +51,7 @@ MATCH static void func_801F363C(void) {
 #include "overlays/area/shared/UI_MessageClear.h"
 
 /* func_801F36E4 */
-MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
-}
+#include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH static void func_801F3728(void) {
     u16* counter;

@@ -507,12 +507,7 @@ MATCH static void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }
 
-MATCH static void UI_MessageShowParty(void) {
-    u8 i;
-    u8 j;
-
-    WORLD_SHOW_PARTY_MESSAGE(0, i, j);
-}
+#include "overlays/area/shared/UI_MessageShowPartySlot0.h"
 
 /* func_801F4988 */
 MATCH static void Area_MyriaStationShowPartyMessage(void) {

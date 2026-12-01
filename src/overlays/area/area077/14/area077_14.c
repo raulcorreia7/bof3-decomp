@@ -973,9 +973,7 @@ MATCH static void Area_StartGeneFoundEvent(void) {
 }
 
 /* func_801F59DC */
-MATCH static void UI_MessageAnswerSet(void) {
-    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
-}
+#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
 
 /* func_801F5A08 */
 MATCH static void Area_AnswerPickScript(void) {

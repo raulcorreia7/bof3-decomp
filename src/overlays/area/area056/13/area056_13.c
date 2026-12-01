@@ -193,9 +193,7 @@ MATCH static void func_801F3200(void) {
 }
 
 /* func_801F3284 */
-MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
-}
+#include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH static void func_801F32C8(void) {
     Actor* actor;

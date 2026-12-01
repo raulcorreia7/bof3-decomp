@@ -8,9 +8,7 @@ static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant);
 static void Area_LightColumnDrawGlow(s32 mode);
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 /* func_801F2C48 */
 MATCH static void Area_BeamBarrierStart(void) {

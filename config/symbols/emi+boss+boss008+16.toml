@@ -47,7 +47,7 @@ g_BossModeHandlers = { addr = 0x800C2660, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C2690, source = "table of Boss_RunStep" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C26C0, source = "table of Boss_EnemyScriptMode" }
 g_BossModeEnemy2Handlers = { addr = 0x800C26CC, source = "table Boss_RunModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossEnemyScriptEnemy2Handlers = { addr = 0x800C26FC, source = "table Boss_EnemyScriptModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossEnemyScriptEnemy2ModeHandlers = { addr = 0x800C26FC, source = "table Boss_EnemyScriptModeEnemy2 dispatches by its mode, step or sub-step index" }
 g_BossEnemy3ModeHandlers = { addr = 0x800C2708, source = "table of Boss_RunModeEnemy3: the routine its mode byte selects" }
 g_BossEnemyScriptEnemy3ModeHandlers = { addr = 0x800C2738, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
 g_BossEnemy4ModeHandlers = { addr = 0x800C2744, source = "table of Boss_RunModeEnemy4: the routine its mode byte selects" }

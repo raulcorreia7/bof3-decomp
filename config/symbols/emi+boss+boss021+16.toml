@@ -26,7 +26,7 @@ g_BossModeHandlers = { addr = 0x800C1CD8, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C1D08, source = "table of Boss_RunStep" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1D20, source = "table of Boss_EnemyScriptMode" }
 g_BossModeEnemy2Handlers = { addr = 0x800C1D2C, source = "table Boss_RunModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossEnemyScriptEnemy2Handlers = { addr = 0x800C1D5C, source = "table Boss_EnemyScriptModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossEnemyScriptEnemy2ModeHandlers = { addr = 0x800C1D5C, source = "table Boss_EnemyScriptModeEnemy2 dispatches by its mode, step or sub-step index" }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }
 Battle_EnemyRunIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
 Battle_EnemyModeStartAction = { addr = 0x801E3980, type = "func", source = "requests script 2, loads the timer from the enemy type, mode + 1" }

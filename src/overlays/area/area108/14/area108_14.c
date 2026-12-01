@@ -720,9 +720,7 @@ MATCH static void Area_SetFlagForSlot5Leader(void) {
 }
 
 /* func_801F4B14 */
-MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
-}
+#include "overlays/area/shared/Area_RunSubStep.h"
 
 /* func_801F4B58 */
 MATCH void Area_FadeActorInit(void) {

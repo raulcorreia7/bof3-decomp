@@ -89,9 +89,7 @@ MATCH static void Area_AnswerPickScript_801F2DE4(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2E24 */
-MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
-}
+#include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH static void func_801F2E68(void) {
     SELF(Actor)->counter = 0x40;

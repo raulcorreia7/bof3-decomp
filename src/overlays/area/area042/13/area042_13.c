@@ -284,9 +284,7 @@ MATCH void Area_LightColumnCopyFrame(s32 column) {
 }
 
 /* func_801F3D90 */
-MATCH static void UI_MessageAnswerSet(void) {
-    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
-}
+#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
 
 /* func_801F3DBC */
 MATCH static void Area_StartTimer(void) {

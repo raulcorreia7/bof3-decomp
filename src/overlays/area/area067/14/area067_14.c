@@ -9,9 +9,7 @@ static void Area_DropLaunch(s16* row);
 static void Area_RippleDrawDisc(AreaRippleQuad* quad);
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 /* Anchor the message banner between the first two actor rows and start message 0x14. */
 /* func_801F2C48 */

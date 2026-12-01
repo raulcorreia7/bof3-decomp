@@ -415,9 +415,7 @@ MATCH static s32 Area_AnswerComeAgain_801F3D78(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetZ.h"
 
 /* func_801F3E3C */
-MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
-}
+#include "overlays/area/shared/Area_RunSubStep.h"
 
 /* Area_TintStart */
 /* Area_TintStart */

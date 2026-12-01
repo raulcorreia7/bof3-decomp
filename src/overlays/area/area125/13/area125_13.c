@@ -7,7 +7,7 @@ static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count);
 /* area125's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F364C + 0x80, SELF(Actor)->header.mode);
 }
 

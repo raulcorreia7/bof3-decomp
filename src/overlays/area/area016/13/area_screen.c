@@ -35,7 +35,7 @@ MATCH static void Area_RunMode_801F341C(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* func_801F368C */
-#include "overlays/area/shared/Area_RunSubStep.h"
+#include "overlays/area/shared/Area_RunSubStepByWork0.h"
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 

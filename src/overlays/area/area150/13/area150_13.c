@@ -13,9 +13,7 @@ MATCH static void func_801F2C38(void) {
 }
 
 /* func_801F2CB0 */
-MATCH static void UI_MessageAnswerSet(void) {
-    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
-}
+#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
 
 /* func_801F2CDC */
 MATCH static void Area_AnswerPickStep(void) {

@@ -2,9 +2,7 @@
 #include "area088_13.h"
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 /* func_801F2C48 */
 MATCH void Area_TrailStart(void) {
@@ -216,7 +214,7 @@ MATCH void func_801F3BC4(void) {
 
 static void Actor_SetScreenOrigin(void);
 static void Area_RunStep(void);
-static void Area_RunSubStep(void);
+static void Area_RunSubStepByWork0(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
 MATCH void func_801F3C50(void) {
@@ -251,7 +249,7 @@ MATCH static void Area_RunMode_801F3F80(void) {
 /* func_801F4004 */
 MATCH void Area_RunStepAndSubStep_801F4004(void) {
     Area_RunStep();
-    Area_RunSubStep();
+    Area_RunSubStepByWork0();
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
@@ -268,7 +266,7 @@ MATCH void Area_RunStepAndSubStep_801F4004(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F41F0 */
-#include "overlays/area/shared/Area_RunSubStep.h"
+#include "overlays/area/shared/Area_RunSubStepByWork0.h"
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 

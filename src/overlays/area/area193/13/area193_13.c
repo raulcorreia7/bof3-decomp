@@ -3,9 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801F2C70 */
-MATCH static void UI_MessageAnswerSet(void) {
-    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
-}
+#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
 
 MATCH s32 func_801F2C9C(void) {
     g_UIMessageRequest = D_801F3A08[g_UIMessageChoice];

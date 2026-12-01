@@ -4,7 +4,7 @@
 static void Area_ReservePrimBytes(u8 size);
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3330, SELF(Actor)->header.step);
 }
 

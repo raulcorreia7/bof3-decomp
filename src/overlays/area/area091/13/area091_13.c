@@ -37,9 +37,7 @@ MATCH static void Area_AnswerMasterFarewell_801F2D28(void) {
 }
 
 /* func_801F2D6C */
-MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
-}
+#include "overlays/area/shared/Area_RunSubStep.h"
 
 MATCH void func_801F2DB0(void) {
     if (*g_PartyFieldOrder != CHAR_ID_PECO && *g_PartyFieldOrder != CHAR_ID_TEEPO) {
