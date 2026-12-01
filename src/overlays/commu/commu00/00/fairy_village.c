@@ -297,16 +297,16 @@ MATCH static void Fairy_RaiseType4BaseLevel(void) {
 }
 
 /* func_801EF52C */
-#ifdef NON_MATCHING
-NON_MATCHING void Fairy_ProgressType5Rooms(void) {
+MATCH void Fairy_ProgressType5Rooms(void) {
     s32 more_group_rows;
     s32 active_job_count;
-    /* FAKE: the group byte offset stays in a3 so the table bases stay direct; the plain form is 139 rows off. */
+    /* FAKE: the group byte offset stays in a3 so the table bases stay direct; the plain form is 143 rows off. */
     FAKE_PIN_REG(s32, group_byte_offset, "a3");
     s32  group_number;
     s32  job;
     s32  queue_record_index;
     s32  record_group_number;
+    s32  queue_group_number;
     u32* battle_count_ptr;
     u32* timer_ptr;
     u16  weighted_progress;
@@ -351,12 +351,13 @@ NON_MATCHING void Fairy_ProgressType5Rooms(void) {
                         if (limit < (s32)(updated_progress & BYTE_MASK)) {
                             D_801457AB[group_byte_offset] = limit;
                         }
-                        *(u32*)((u8*)&D_801457AC + group_byte_offset) = *battle_count_ptr;
                         queue_record_index                            = 0;
+                        queue_group_number                            = group_number;
                         queue_offset                                  = g_FairyVillageUpdateCount * 2;
+                        *(u32*)((u8*)&D_801457AC + group_byte_offset) = *battle_count_ptr;
                         D_80145E60[queue_offset]                      = 0;
                         while (queue_record_index < FAIRY_VILLAGE_COUNT) {
-                            if (g_FairyJobs[queue_record_index].active != 0 && g_FairyJobs[queue_record_index].type == group_number) {
+                            if (g_FairyJobs[queue_record_index].active != 0 && g_FairyJobs[queue_record_index].type == queue_group_number) {
                                 break;
                             }
                             queue_record_index += 1;
@@ -374,9 +375,6 @@ NON_MATCHING void Fairy_ProgressType5Rooms(void) {
         group_byte_offset += 8;
     } while (more_group_rows != 0);
 }
-#else
-INCLUDE_ASM(Fairy_ProgressType5Rooms);
-#endif
 
 /* The exploration success roll of each trip type, copied out of the overlay header. */
 typedef struct FairyTripRolls {
