@@ -641,7 +641,7 @@ MATCH static void Area_LighthouseDrawFan(s32* pos, s16 radius, u8 center_shade, 
     } while ((u16)angle < ONE);
 }
 
-#include "shared/Area_DrawSpinTriangle.h"
+#include "overlays/area/shared/Area_DrawSpinTriangle.h"
 
 MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
     Area_DrawSpinTriangleOn(spin, 1);

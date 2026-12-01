@@ -443,3 +443,11 @@ NON_MATCHING void Area_GlowDraw(s32 brightness, s32 unused) {
 #else
 INCLUDE_ASM(Area_GlowDraw);
 #endif
+
+Callback D_8011818C[2] = {Area_SparkStart, Area_SparkRun};
+Callback D_80118194[2] = {Area_SparkFly, Area_SparkDrift};
+Callback D_8011819C[4] = {Area_ShardsStart, Area_ShardsEmit, Area_ShardsEmitSlower, Area_ShardsFade};
+
+Callback g_AreaStepHandlers[2] = {Area_DimPaletteStart, Area_DimPaletteFade};
+
+Callback g_AreaStep2Handlers[3] = {Area_AdvanceActorStepOp, Area_SpawnShardsOnFlag, Area_GlowFadeOut};

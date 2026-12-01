@@ -148,14 +148,15 @@ MATCH u8 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
     return best;
 }
 
-#ifdef NON_MATCHING
-NON_MATCHING void func_801A3080(Actor* actor, u8 facing) {
+MATCH void func_801A3080(Actor* actor, u8 facing) {
     Actor* work;
     s32    angle_x;
     s32    angle_y;
     s8     n;
     s16    rise;
     u16    angle;
+    s32    slope;
+    s32    shifted;
 
     n       = actor - g_PartyActors;
     work    = SELF(Actor);
@@ -170,27 +171,21 @@ NON_MATCHING void func_801A3080(Actor* actor, u8 facing) {
     if (work->vel.x + work->vel.y != 0) {
         rise = Area_HeightSample(work->pos.x.fixed + g_FacingStepOffsets[(u8)facing].x, work->pos.y.fixed + g_FacingStepOffsets[(u8)facing].y) - COORD_INT(SELF(Actor)->pos.z);
         if (facing & 2) {
-            {
-                s32 slope = rise;
-
-                SELF(Actor)->angle.x = 0;
-
-                if ((u8)facing != 3) {
-                    slope = -slope;
-                }
-                angle_y = ratan2((s16)slope, 0x80);
+            slope                = rise;
+            SELF(Actor)->angle.x = 0;
+            if ((u8)facing != 3) {
+                slope = -slope;
             }
+            shifted = slope << 16;
+            angle_y = ratan2(shifted >> 16, 0x80);
         } else {
-            {
-                s32 slope        = rise;
-                u32 packed_slope = (u32)slope << 16;
-
-                if ((u8)facing != 1) {
-                    slope        = -slope;
-                    packed_slope = (u32)slope << 16;
-                }
-                angle_x = ratan2((s32)packed_slope >> 16, 0x80);
+            slope   = rise;
+            shifted = slope << 16;
+            if ((u8)facing != 1) {
+                slope   = -slope;
+                shifted = slope << 16;
             }
+            angle_x              = ratan2(shifted >> 16, 0x80);
             SELF(Actor)->angle.y = 0;
         }
     }
@@ -211,9 +206,6 @@ NON_MATCHING void func_801A3080(Actor* actor, u8 facing) {
     g_ActorTurnRamps[n].delta.x = g_ActorTurnRamps[n].delta.y = g_ActorTurnRamps[n].delta.z = 0;
     SELF(Actor)->angle.z                                                                    = g_ActorFacingAngles[(u8)facing];
 }
-#else
-INCLUDE_ASM(func_801A3080);
-#endif
 
 /* func_801A3410 */
 /* Mode 7: copies the position of another actor plus an offset row, then runs the route. */

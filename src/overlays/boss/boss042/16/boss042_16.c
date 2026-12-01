@@ -40,3 +40,5 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 
 MATCH static void Boss_EndBattle(void) {
 }
+
+Callback D_800C19D4[3] = {Boss_DoNothing, Boss_DoNothing_800C18EC, Boss_DoNothing_800C18F4};

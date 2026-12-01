@@ -227,3 +227,5 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
+
+StepHandlers4 D_801EEC10 = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_CountUpAndStepAt32, Effect_CountDownTimer}};

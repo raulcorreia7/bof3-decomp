@@ -247,3 +247,12 @@ MATCH void BMagic_DrawDarkRing(void) {
 MATCH static void BMagic_CombustionSparkUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicCombustionSparkStepHandlers, Effect_SetActorMatrix_801F0168, BMagic_CombustionDrawSpark);
 }
+
+Callback g_BMagicCombustionActorStepHandlers[6] = {BMagic_CombustionActorPlace,     BMagic_CombustionActorFall, Effect_SwingCameraAngle,
+                                                   BMagic_CombustionActorSpawnWave, Effect_StartTint,           BMagic_CombustionActorFade};
+
+Callback g_BMagicCombustionShadowStepHandlers[4] = {BMagic_CombustionShadowPlace, BMagic_CombustionShadowGrow, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+
+Callback g_BMagicCombustionSparkStepHandlers[3] = {BMagic_CombustionSparkPlace, BMagic_CombustionSparkFly, BMagic_CombustionSparkEnd};
+
+Callback g_BMagicCombustionWaveStepHandlers[5] = {BMagic_CombustionWavePlace, Effect_CountUpByTwoAndStep, BMagic_CombustionWaveWait, BMagic_CombustionWaveRise, BMagic_CombustionWaveEnd};

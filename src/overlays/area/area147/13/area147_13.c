@@ -38,3 +38,5 @@ MATCH void func_801F2C48(void) {
 #include "overlays/area/shared/WorldMap_AdvanceAreaWhenPartyNear.h"
 
 #include "overlays/area/shared/Actor_SlideScreenToEdge.h"
+
+Callback g_AreaStepHandlers[5] = {func_801F2C48, WorldMap_AdvanceAreaWhenPartyNear, Actor_SlideScreenToEdge, Actor_AdvanceOutsidePartyCell, Area_AdvanceCountdown};

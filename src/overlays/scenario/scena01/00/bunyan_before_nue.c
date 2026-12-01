@@ -2,8 +2,8 @@
 #include "scena01_00.h"
 #include "area/map.h"
 
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F9AA0 */
@@ -179,8 +179,8 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
     }
 }
 
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801FA244 */
 MATCH static void Scene_ModeIdle_801FA244(void) {

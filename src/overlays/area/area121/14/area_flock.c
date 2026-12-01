@@ -1,7 +1,7 @@
 /* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area121_14.h"
 
-#include "shared/Area_DrawHUDBanner.h"
+#include "overlays/area/shared/Area_DrawHUDBanner.h"
 
 /* func_801F418C */
 MATCH static void Area_RunMode_801F418C(void) {
