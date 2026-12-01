@@ -513,17 +513,17 @@ MATCH static s32 func_801F3F48(void) {
      * the readable form is the actor index g_ScriptWorkRecord - g_Actors (the same as in
      * area059 func_801F2F34). */
     /* FAKE: the product needs the retail temporary registers. */
-    FAKE_REG(s32, step, "v1");
-    FAKE_REG(s32, part, "a0");
+    FAKE_PIN_REG(s32, step, "v1");
+    FAKE_PIN_REG(s32, part, "a0");
     s32    request;
     Actor* record1;
     Actor* record2;
     /* FAKE: pin carries the record row in a1 so the difference recycles
      * into it (subu a1,a1,v1). */
-    FAKE_REG(Actor*, record, "a1");
+    FAKE_PIN_REG(Actor*, record, "a1");
     /* FAKE: pin carries the g_Actors row in v1; unpinned the address
      * materialization sinks and the schedule breaks. */
-    FAKE_REG(s32, base, "v1");
+    FAKE_PIN_REG(s32, base, "v1");
 
     Game_SetScriptActive();
     record1              = g_ScriptWorkRecord;

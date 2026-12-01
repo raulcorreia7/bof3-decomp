@@ -31,15 +31,15 @@ MATCH void SND_XAResolveStream(s32 stream_id) {
     s32  index;
     s32  base;
     /* FAKE: bound stays in v1. */
-    FAKE_REG(s32, bound, "v1");
+    FAKE_PIN_REG(s32, bound, "v1");
     s32 second_offset;
     /* FAKE: address-taken 8-byte local reserves retail's unused frame slot; the pointer itself is never dereferenced. */
     u8  buffer[8];
     u8* buffer_ptr;
     /* FAKE: extra stays in a1. */
-    FAKE_REG(s32, extra, "a1");
+    FAKE_PIN_REG(s32, extra, "a1");
     /* FAKE: filter_file pointer stays in a2. */
-    FAKE_REG(volatile u8*, filter_file, "a2");
+    FAKE_PIN_REG(volatile u8*, filter_file, "a2");
 
     buffer_ptr      = buffer;
     scale           = ((stream_id >> 12) != 0) ? 0x10 : 8;

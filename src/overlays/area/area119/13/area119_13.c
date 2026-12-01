@@ -348,7 +348,7 @@ MATCH void Area_HugeSlugDrawRays(s32 level) {
 
         /* the band's own sprite, projected from one point behind the pillar */
         /* FAKE: the barrier and empty block keep the x load before the projection arguments. */
-        FAKE_BARRIER();
+        FAKE_KEEP_ORDER();
         do {
         } while (0);
         setVector(&g_ScratchPadVectors[0], center_x, band_y, glow_z);

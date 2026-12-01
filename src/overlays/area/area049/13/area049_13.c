@@ -405,7 +405,7 @@ NON_MATCHING void Area_GlowDraw(s32 brightness, s32 unused) {
     long      depth;
     long      flag;
     /* FAKE: retail frame is 0x50; no statement explains the last 8 bytes. */
-    FAKE_STACK_PADS(u8, 8);
+    FAKE_STACK_PAD(u8, 8);
 
     corner = g_ScratchPadVectors;
     for (row = D_801181D4[COORD_INT(SELF(Actor)->pos.x)][1]; row < D_801181D4[COORD_INT(SELF(Actor)->pos.x)][3]; row++) {

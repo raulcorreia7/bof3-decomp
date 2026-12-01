@@ -424,8 +424,8 @@ MATCH static void func_801F3D94(void) {
 /* func_801F3DF0 */
 MATCH static void Area_GaistPulseStep(void) {
     Actor* t;
-    FAKE_REG(u32, timer, "v1");
-    FAKE_REG(s32, a, "a0");
+    FAKE_PIN_REG(u32, timer, "v1");
+    FAKE_PIN_REG(s32, a, "a0");
     s32 v;
 
     SELF(Actor)->timer++;

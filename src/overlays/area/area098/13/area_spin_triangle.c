@@ -104,17 +104,17 @@ MATCH void Area_ChangeAreaEvent(void) {
 
 MATCH static s32 func_801F5EBC(void) {
     /* FAKE: the product needs the retail temporary registers. */
-    FAKE_REG(s32, step, "v1");
-    FAKE_REG(s32, part, "a0");
+    FAKE_PIN_REG(s32, step, "v1");
+    FAKE_PIN_REG(s32, part, "a0");
     s32    request;
     Actor* record1;
     Actor* record2;
     /* FAKE: pin carries the record row in a1 so the difference recycles
      * into it (subu a1,a1,v1). */
-    FAKE_REG(Actor*, record, "a1");
+    FAKE_PIN_REG(Actor*, record, "a1");
     /* FAKE: pin carries the g_Actors row in v1; unpinned the address
      * materialization sinks and the schedule breaks. */
-    FAKE_REG(s32, base, "v1");
+    FAKE_PIN_REG(s32, base, "v1");
 
     Game_SetScriptActive();
     record1              = g_ScriptWorkRecord;
@@ -125,7 +125,7 @@ MATCH static s32 func_801F5EBC(void) {
     record2->unk_77      = 0;
     /* FAKE: use keeps the g_Actors row materialized before the unk_77
      * store. */
-    FAKE_USE(base);
+    FAKE_KEEP_LIVE(base);
     record         = g_ScriptWorkRecord;
     record->unk_7E = 0;
     AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
