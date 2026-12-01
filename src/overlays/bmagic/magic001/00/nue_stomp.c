@@ -5,7 +5,7 @@
 
 /* func_801EECC4 */
 MATCH static void BMagic_NueStompStart(void) {
-    BattleEffect* slot;
+    BattleEffect* effect;
     PartyMember*  work;
     u32           index;
     u8            active;
@@ -18,17 +18,17 @@ MATCH static void BMagic_NueStompStart(void) {
     if (BATTLER_IS_PLAYER(active)) {
         BattleWorkImage* image;
 
-        image                   = (BattleWorkImage*)&g_Game.members[active];
-        slot                    = &g_BattleEffects[index & BYTE_MASK];
-        *(BattleWorkImage*)slot = *image;
+        image                     = (BattleWorkImage*)&g_Game.members[active];
+        effect                    = &g_BattleEffects[index & BYTE_MASK];
+        *(BattleWorkImage*)effect = *image;
     } else {
         BattleWorkImage* image;
-        u32              enemy;
+        u32              enemy_index;
 
-        slot                    = &g_BattleEffects[index & BYTE_MASK];
-        enemy                   = active - BATTLE_PARTY_CHARACTERS_COUNT;
-        image                   = (BattleWorkImage*)&g_BattleEnemyBattlers[enemy];
-        *(BattleWorkImage*)slot = *image;
+        effect                    = &g_BattleEffects[index & BYTE_MASK];
+        enemy_index               = active - BATTLE_PARTY_CHARACTERS_COUNT;
+        image                     = (BattleWorkImage*)&g_BattleEnemyBattlers[enemy_index];
+        *(BattleWorkImage*)effect = *image;
     }
     work                                            = SELF(PartyMember);
     g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;

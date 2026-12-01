@@ -269,7 +269,7 @@ MATCH void BMagic_AccessionSequenceUpdate(void) {
 MATCH void BMagic_AccessionSequenceSpawnBand(void) {
     PartyMember* work;
     s32          y;
-    u32          slot;
+    u32          effect_index;
 
     SELF(PartyMember)->facing           = g_BattleSelectedActor->facing;
     SELF(PartyMember)->pos.x.fixed      = g_EncounterOriginX;
@@ -279,11 +279,11 @@ MATCH void BMagic_AccessionSequenceSpawnBand(void) {
     SELF(PartyMember)->param.tick       = 0;
     SELF(PartyMember)->arg.count        = 4;
     SELF(PartyMember)->header.step += 1;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
-    work                               = SELF(PartyMember);
-    g_BattleEffects[slot].header.mode  = BMAGIC_ACCESSION_EFFECT_BAND;
-    g_BattleEffects[slot].arg.count    = 1;
-    g_BattleEffects[slot].target.party = work;
+    effect_index                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
+    work                                       = SELF(PartyMember);
+    g_BattleEffects[effect_index].header.mode  = BMAGIC_ACCESSION_EFFECT_BAND;
+    g_BattleEffects[effect_index].arg.count    = 1;
+    g_BattleEffects[effect_index].target.party = work;
     SELF(PartyMember)->param.tick += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x02));
 }

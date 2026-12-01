@@ -448,7 +448,7 @@ MATCH static void BMagic_ShadowBreathMoteUpdate(void) {
 MATCH void BMagic_ShadowBreathMoteStart(void) {
     s16* angle_cell;
     u8   timer;
-    s32  angle;
+    s32  angle_step;
 
     timer                          = g_BMagicShadowBreathMote->slot - 1;
     g_BMagicShadowBreathMote->slot = timer;
@@ -456,8 +456,8 @@ MATCH void BMagic_ShadowBreathMoteStart(void) {
         return;
     }
     angle_cell                        = &D_1F800004;
-    angle                             = g_BMagicShadowBreathMote->pick.work & 0xF;
-    *angle_cell                       = angle << 8;
+    angle_step                        = g_BMagicShadowBreathMote->pick.work & 0xF;
+    *angle_cell                       = angle_step << 8;
     g_ScratchPadHalves                = ((g_BMagicShadowBreathMote->pick.work >> 4) + 1) << 3;
     g_BMagicShadowBreathMote->work[1] = g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * g_ScratchPadHalves;
     g_BMagicShadowBreathMote->work[2] = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * g_ScratchPadHalves;

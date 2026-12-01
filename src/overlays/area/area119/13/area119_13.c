@@ -138,7 +138,7 @@ MATCH static void Area_HugeSlugSlideStart(void) {
     /* The map bundle's fixed address; its width is the cell row stride. */
     u8* bundle;
     s32 dx;
-    s16 span;
+    s16 screen_y_offset;
 
     SELF(Actor)->screen_y = 0;
     if (SYS_TestFlag(D_80144ED0, 0x0F) == 0) {
@@ -150,8 +150,8 @@ MATCH static void Area_HugeSlugSlideStart(void) {
         SELF(Actor)->header.step += 1;
         dx = g_Game.members[0].pos.x.fixed - 0x428000;
         if (ABS(dx) <= 0x8000 && (Area_DistanceTo(g_Game.members[0].pos.y.fixed, -0x3E0000) <= 0x10000 || Area_DistanceTo(g_Game.members[0].pos.y.fixed, -0x3F0000) <= 0x10000)) {
-            span                     = -0x100;
-            SELF(Actor)->screen_y    = span;
+            screen_y_offset          = -0x100;
+            SELF(Actor)->screen_y    = screen_y_offset;
             SELF(Actor)->header.step = 3;
         }
     }

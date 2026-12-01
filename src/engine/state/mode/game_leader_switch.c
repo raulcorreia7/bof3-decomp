@@ -373,11 +373,11 @@ MATCH void Game_BattleGatherStart(void) {
 
 /* func_801B2B6C */
 MATCH void Game_BattleGatherWait(void) {
-    u8 route;
+    u8 actor_index;
 
-    route = SELF(Actor)->param.value;
-    if (route != GAME_NONE) {
-        if (g_SpawnedActors[route].header.flags == 0) {
+    actor_index = SELF(Actor)->param.value;
+    if (actor_index != GAME_NONE) {
+        if (g_SpawnedActors[actor_index].header.flags == 0) {
             SELF(Actor)->param.value = 0xFF;
         }
     } else if ((g_Game.party_size < 2) || ((g_Game.members[1].header.mode == 5) && ((g_Game.party_size != 3) || (g_Game.members[2].header.mode == g_Game.members[1].header.mode)))) {

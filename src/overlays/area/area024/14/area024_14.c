@@ -642,26 +642,26 @@ MATCH static void Area_DebrisPiecesInit(void) {
 /* func_801F3D5C */
 MATCH static void Area_DebrisPiecesDraw(void) {
     u8          scratch[32];
-    SpinEffect* work;
+    SpinEffect* piece;
     u8          i;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 896, 256));
     Camera_SetMatrix(scratch);
 
-    work = (SpinEffect*)WORLD00_AREA024_SPIN_WORK_BASE;
-    i    = 0u;
+    piece = (SpinEffect*)WORLD00_AREA024_SPIN_WORK_BASE;
+    i     = 0u;
 
     do {
-        Area_DebrisDrawPiece(work);
-        work->spin_angle = (work->spin_angle + 16);
+        Area_DebrisDrawPiece(piece);
+        piece->spin_angle = (piece->spin_angle + 16);
 
         if (WORLD00_AREA024_SCRATCH_PTR->timer < 4u) {
-            work->fade = (work->fade + 0x20);
+            piece->fade = (piece->fade + 0x20);
         } else {
-            work->fade = (work->fade - 2);
+            piece->fade = (piece->fade - 2);
         }
 
-        work++;
+        piece++;
         i += 1u;
     } while (i < 16u);
 }
