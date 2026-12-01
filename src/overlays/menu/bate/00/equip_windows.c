@@ -267,7 +267,7 @@ MATCH void func_801D1C90(void) {
     g_UIPanelTasks[1].pos.vy               = 0x3E;
     g_UIPanelTasks[1].v.selection.cursor   = 0;
     g_UIPanelTasks[1].v.selection.member   = 7;
-    g_UIPanelTasks[1].v.selection.selected = 0xFF;
+    g_UIPanelTasks[1].v.selection.selected = GAME_NONE;
     g_UIPanelTasks[1].flags                = 1;
     g_UIPanelTasks[1].item_table           = (s32)D_801D8EE0;
     g_UIPanelTasks[2].panel                = 2;

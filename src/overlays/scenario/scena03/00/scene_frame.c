@@ -636,7 +636,7 @@ MATCH static void Scene_Mode1Run(void) {
                 g_GameFlags |= 0x80;
                 Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD(0x29), TO_COORD(0x27), FACING_DOWN);
                 g_GameRequestType        = GAME_NONE;
-                g_GameEntryMode          = 0;
+                g_GameEntryMode          = UI_MODE_FADE_OUT;
                 g_ScenarioState.state_04 = 3;
                 g_ScenarioState.step     = 0;
             }

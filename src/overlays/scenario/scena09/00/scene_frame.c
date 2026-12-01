@@ -142,7 +142,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_AreaDrawFlags          = 0;
             g_ScenarioState.step     = 0xA;
             g_ScriptVars[0]          = 0;
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     func_801C1E3C(2);
                     Scene_RunScenario(0xA);
@@ -234,7 +234,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScenarioState.step     = 0;
             g_ScriptVars[0]          = 0;
             g_AreaCameraOffsetZ += 0xA80;
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     func_801C1E3C(1);
                     Scene_RunScenario(2);
@@ -273,7 +273,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScenarioState.state_04 = 1;
             g_ScenarioState.step     = 0;
             g_ScriptVars[0]          = 0;
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     func_801C1E3C(0);
                     Scene_RunScenario(0);
@@ -290,7 +290,7 @@ MATCH static void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_PLANT) {
         if (SYS_TestFlag(g_SceneFlags, 2) && !SYS_TestFlag(g_SceneFlags, 3)) {
             Area_ScrollStartRoute(2);
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     func_801C1E3C(1);
                     Scene_RunScenario(2);

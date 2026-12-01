@@ -559,7 +559,7 @@ MATCH static void func_801F7FB8(void) {
         case 36:
             Game_RequestAreaChange(AREA_ID_OASIS, TO_COORD_HALF(28), TO_COORD_HALF(20), FACING_DOWN);
             exit_flags               = &g_ScenarioState.flags_01;
-            g_GameEntryMode          = 0;
+            g_GameEntryMode          = UI_MODE_FADE_OUT;
             bits                     = *exit_flags;
             g_ScenarioState.state_04 = 3;
             g_ScenarioState.step     = 0;

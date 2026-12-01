@@ -5,7 +5,7 @@
 MATCH void Game_RunCampMenu(void) {
     const Callback* callbacks;
 
-    g_GameEntryState    = 0u;
+    g_GameEntryState    = GAME_MODE_NEW_GAME;
     g_GameEntrySubstate = 0u;
     SYS_ClearCurrentThread();
     UI_PanelResetTasks();
@@ -139,7 +139,7 @@ MATCH void Game_UpdateAreaLoad(void) {
     } else if (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP) {
         g_GameEntryMode = 20u;
     } else {
-        g_GameEntryMode = 0u;
+        g_GameEntryMode = UI_MODE_FADE_OUT;
     }
 
     pending_world = LOHU(g_GameAreaId);
@@ -163,7 +163,7 @@ MATCH void Game_UpdateField(void) {
         case GAME_REQUEST_IDLE:
             break;
         case GAME_REQUEST_MENU:
-            UI_ModeSet(2);
+            UI_ModeSet(UI_MODE_FAST_FADE_OUT);
             Area_WaitWindowEffect(0);
             g_GameEntryState    = GAME_MODE_MENU;
             g_GameEntrySubstate = 0;
@@ -192,7 +192,7 @@ MATCH void Game_UpdateField(void) {
             g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
             selection = g_SndBGMId;
             if (selection != GAME_NONE && g_GamePrevSelection != selection) {
-                SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, 100, 16);
+                SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, BGM_CUE_LEVEL_DEFAULT, 16);
             }
             if (g_GameEntryMode != GAME_NONE) {
                 UI_ModeSet(g_GameEntryMode);
@@ -262,7 +262,7 @@ MATCH void Game_MenuLoad(void) {
     D_80148654          = 3;
     /* FAKE: keep the mode argument in the call delay slot. */
     do {
-        UI_ModeSet(3);
+        UI_ModeSet(UI_MODE_FAST_FADE_IN);
     } while (0);
     UI_WindowWaitEffect(1u);
     if ((D_80143F20 == 0x6Eu) && !(SND_VoiceTestEffectsBusy(&sep_index, &seq_index) & BYTE_MASK)) {
@@ -283,11 +283,11 @@ MATCH void Game_MenuReturn(void) {
     u8* pending;
 
     Game_MenuUpdateFrame();
-    UI_ModeSet(2u);
+    UI_ModeSet(UI_MODE_FAST_FADE_OUT);
     UI_WindowWaitEffect(0u);
     SYS_ThreadWait(1u);
     if (D_80148661 != 0u) {
-        EMI_PartyLoadArchives(g_PartyFieldOrder[0], g_PartyFieldOrder[1], g_PartyFieldOrder[2], 0u);
+        EMI_PartyLoadArchives(g_PartyFieldOrder[0], g_PartyFieldOrder[1], g_PartyFieldOrder[2], EMI_FAMILY_PL);
         while (EMI_IsReady() == 0) {
             SYS_ThreadWait(1u);
         }
@@ -305,7 +305,7 @@ MATCH void Game_MenuReturn(void) {
         }
         func_801F03D0();
     }
-    UI_ModeSet(3u);
+    UI_ModeSet(UI_MODE_FAST_FADE_IN);
     Area_WaitWindowEffect(1u);
     if ((D_80143F20 == 0x6Eu) && !(SND_VoiceTestEffectsBusy(&sep_index, &seq_index) & BYTE_MASK)) {
         SND_SeqFadeIn(sep_index, seq_index, 0x14, 0x10);

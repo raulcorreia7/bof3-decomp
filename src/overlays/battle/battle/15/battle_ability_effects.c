@@ -245,7 +245,7 @@ MATCH void Battle_StopTurns(void) {
         do {
             if (g_Battle.turn_order[slot] != GAME_NONE) {
                 func_801DDFEC(slot);
-                g_Battle.turn_order[slot] = 0xFF;
+                g_Battle.turn_order[slot] = GAME_NONE;
             }
             base += 1;
             slot = base & BYTE_MASK;

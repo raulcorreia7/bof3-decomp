@@ -133,8 +133,8 @@ MATCH static void Scene_Mode6Run(void) {
         case 20:
             SYS_SetFlag(g_SceneFlags, 9);
             Game_RequestAreaChange(AREA_ID_ANGEL_TOWER_GARR_FIGHT, 0x258000, 0x410000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
-            g_GameRequestType    = 5;
-            g_GameEntryMode      = 4;
+            g_GameRequestType    = UI_MODE_SLOW_FADE_IN;
+            g_GameEntryMode      = UI_MODE_SLOW_FADE_OUT;
             g_ScenarioState.step = 21;
             break;
         case 21:
@@ -355,7 +355,7 @@ MATCH static void Scene_Mode6Run(void) {
                 g_ScenarioState.step     = 0;
                 func_801A78F8();
                 Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, 0x900000, 0x550000, FACING_RIGHT);
-                g_GameEntryMode = 4;
+                g_GameEntryMode = UI_MODE_SLOW_FADE_OUT;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
                 g_GameFlags &= ~0x80;
             }

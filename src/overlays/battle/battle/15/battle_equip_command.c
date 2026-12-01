@@ -213,7 +213,7 @@ MATCH void Battle_SelectEquipChoice(void) {
             Battle_ApplyEquipment();
         equip_exit:
             g_UIPanelTasks[17].v.equip.cursor       = 0xFF;
-            g_UIPanelTasks[18].v.selection.selected = 0xFF;
+            g_UIPanelTasks[18].v.selection.selected = GAME_NONE;
             g_UIPanelTasks[18].flags                = 1;
             g_Battle.ui_mode -= 1;
             return;
@@ -698,7 +698,7 @@ MATCH void Battle_InitItemPanel(void) {
     panel->state        = 2;
     panel->mode         = 1;
     panel->unk_09       = 0;
-    panel->drawn_cursor = 0xFF;
+    panel->drawn_cursor = GAME_NONE;
     panel->type         = 2;
     panel->pos.vx       = -0xAA;
     panel->group        = D_801454FD;
@@ -727,7 +727,7 @@ MATCH static void Battle_InitEquipChangePanel(void) {
     panel->mode                 = 3;
     panel->state                = 2;
     panel->v.selection.cursor   = 0;
-    panel->v.selection.selected = 0xFF;
+    panel->v.selection.selected = GAME_NONE;
     panel->v.selection.member   = slot[5];
     D_801485D8                  = &s_BattleEquipment[0];
     panel->pos.vx               = -0xAA;
@@ -775,7 +775,7 @@ MATCH static void Battle_InitEquipUsePanel(void) {
     g_UIPanelTasks[18].mode                 = three;
     g_BattlePanelMode                       = three;
     g_BattleEquipSlot                       = 0;
-    g_UIPanelTasks[18].v.selection.selected = 0xFF;
+    g_UIPanelTasks[18].v.selection.selected = GAME_NONE;
     entry_index                             = slot[5];
     D_801485D8                              = &s_BattleEquipment[0];
     g_UIPanelTasks[18].pos.vx               = -0xAA;

@@ -223,7 +223,7 @@ MATCH static void Scene_Mode2Run(void) {
             }
             g_GameFlags &= ~0x80;
             Game_RequestAreaChange(AREA_ID_ROCKET_LANDING, TO_COORD(14), TO_COORD(16), AREA_ENTRY_MAP_LOADING);
-            g_GameEntryMode      = 0;
+            g_GameEntryMode      = UI_MODE_FADE_OUT;
             g_ScenarioState.step = 22;
             break;
         case 22:

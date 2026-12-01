@@ -75,13 +75,13 @@ MATCH static void func_801FB868(void) {
         case 5:
             g_ScriptVars[0] = 0x37;
             switch (g_PartyFieldOrder[0]) {
-                case 0:
+                case CHAR_ID_RYU_YOUNG:
                     Scene_SetupParty(0x10);
                     break;
-                case 3:
+                case CHAR_ID_TEEPO:
                     Scene_SetupParty(0x1A);
                     break;
-                case 4:
+                case CHAR_ID_REI:
                     Scene_SetupParty(0x19);
                     break;
             }
@@ -140,23 +140,23 @@ MATCH static void func_801FB868(void) {
             break;
         case 25:
             switch (g_Game.members[0].facing) {
-                case 0:
+                case FACING_UP_LEFT:
                     Scene_SetupParty(0x16);
                     g_ScenarioState.step = 0x1A;
                     break;
-                case 1:
+                case FACING_UP:
                     Scene_SetupParty(0x14);
                     g_ScenarioState.step = 0x1A;
                     break;
-                case 2:
+                case FACING_UP_RIGHT:
                     Scene_SetupParty(0x17);
                     g_ScenarioState.step = 0x1A;
                     break;
-                case 3:
+                case FACING_RIGHT:
                     Scene_SetupParty(0x13);
                     g_ScenarioState.step = 0x1A;
                     break;
-                case 7:
+                case FACING_LEFT:
                     Scene_SetupParty(0x15);
                     g_ScenarioState.step = 0x1A;
                     break;

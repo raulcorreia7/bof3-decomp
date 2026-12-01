@@ -459,7 +459,7 @@ MATCH static void Shisu_OpenPanels(void) {
     g_UIPanelTasks[2].pos.vx               = 0x70;
     g_UIPanelTasks[2].pos.vy               = -0x64;
     g_UIPanelTasks[2].v.selection.cursor   = 8;
-    g_UIPanelTasks[2].v.selection.selected = 0xFF;
+    g_UIPanelTasks[2].v.selection.selected = GAME_NONE;
     g_UIPanelTasks[3].active               = 1;
     g_UIPanelTasks[3].panel                = 1;
     g_UIPanelTasks[3].mode                 = 3;

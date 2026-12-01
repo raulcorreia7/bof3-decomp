@@ -35,7 +35,7 @@ MATCH static void Scene_GenmelPart1Run(void) {
             if (g_ScenarioState.timer_06 == 0) {
                 g_GameFlags |= 0x80;
                 Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(40), TO_COORD(34), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
-                g_GameRequestType    = 1;
+                g_GameRequestType    = UI_MODE_FADE_IN;
                 g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 4;
             } else {
@@ -49,7 +49,7 @@ MATCH static void Scene_GenmelPart1Run(void) {
             g_GameFlags &= ~0x80;
             Game_RequestAreaChange(AREA_ID_GENMEL, TO_COORD(41), TO_COORD(37), FACING_DOWN);
             g_GameRequestType    = 0xFE;
-            g_GameEntryMode      = 0;
+            g_GameEntryMode      = UI_MODE_FADE_OUT;
             g_ScenarioState.step = 5;
             break;
         case 5:

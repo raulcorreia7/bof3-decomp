@@ -88,13 +88,13 @@ MATCH static void Scene_CedarWoodsBunyanPart3Run(void) {
             }
             g_ScriptVars[0] = 1;
             switch (g_PartyFieldOrder[0]) {
-                case 0:
+                case CHAR_ID_RYU_YOUNG:
                     Scene_SetupParty(0xC);
                     break;
-                case 3:
+                case CHAR_ID_TEEPO:
                     Scene_SetupParty(0x1C);
                     break;
-                case 4:
+                case CHAR_ID_REI:
                     Scene_SetupParty(0x1B);
                     break;
             }

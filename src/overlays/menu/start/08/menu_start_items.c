@@ -65,7 +65,7 @@ MATCH void Menu_ItemsChooseCommand(void) {
     D_80148504.type                                               = 0;
     D_80148504.group_cursor                                       = 0xFF;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active                = 1;
-    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = 0xFF;
+    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = GAME_NONE;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id     = D_801ED618 + 0x13;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx                = g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx + D_801ED618 * 0x30;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy                = g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vy + 4;
@@ -115,7 +115,7 @@ MATCH void Menu_ItemsChooseCommand(void) {
             D_80148504.group_first = s_ChoiceMenuValues[group];
             group_cursor           = s_ChoiceMenuCursors[group];
             next += 1;
-            D_80148504.drawn_cursor = 0xFF;
+            D_80148504.drawn_cursor = GAME_NONE;
             *step                   = next;
             D_80148504.group_cursor = group_cursor;
             return;
@@ -517,7 +517,7 @@ MATCH void func_801D3D00(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             Menu_SwapBytes(&g_ItemCategoryIds[panel->group][panel->drawn_cursor], &g_ItemCategoryIds[panel->group][panel->group_cursor]);
             Menu_SwapBytes(&g_ItemCategoryCounts[panel->group][panel->drawn_cursor], &g_ItemCategoryCounts[panel->group][panel->group_cursor]);
-            panel->drawn_cursor = 0xFF;
+            panel->drawn_cursor = GAME_NONE;
         } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             if (panel->drawn_cursor == GAME_NONE) {
@@ -525,7 +525,7 @@ MATCH void func_801D3D00(void) {
                 *state_counter = *state_counter - 1;
                 return;
             }
-            panel->drawn_cursor = 0xFF;
+            panel->drawn_cursor = GAME_NONE;
         }
     }
 }
@@ -573,7 +573,7 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
     }
     if (pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_80148504.drawn_cursor = 0xFF;
+        D_80148504.drawn_cursor = GAME_NONE;
         D_80148651 -= 3;
     }
 }
@@ -715,7 +715,7 @@ MATCH void Menu_ItemsBrowseVital(void) {
             state_counter       = &D_80148651;
             panel->group        = 0;
             panel->group_cursor = 0xFF;
-            panel->drawn_cursor = 0xFF;
+            panel->drawn_cursor = GAME_NONE;
             *state_counter      = *state_counter - 7;
             panel->group_first  = s_ChoiceMenuValues[0];
         }
@@ -1054,7 +1054,7 @@ MATCH void Menu_EquipChooseCommand(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx                = (u16)g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx + (s8)D_801ED620 * 0x30;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy                = (u16)g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vy + 4;
     g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags                  = 1;
-    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = 0xFF;
+    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = GAME_NONE;
     pressed                                                       = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLright | PADLleft));
     old                                                           = D_801ED620;
     if (pressed & PADLleft) {

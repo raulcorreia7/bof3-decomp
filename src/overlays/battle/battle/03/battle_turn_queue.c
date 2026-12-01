@@ -10,18 +10,18 @@ MATCH void Battle_CancelTurn(u8 battler_index) {
 
     if (BATTLER_IS_PLAYER(battler_index)) {
         g_Game.members[battler_index].u.turn.damage_flags.value &= ~BATTLER_DAMAGE_DEFENDING;
-        g_Game.members[battler_index].u.turn.command.type = 0u;
+        g_Game.members[battler_index].u.turn.command.type = BATTLE_COMMAND_EXAMINE;
         g_Game.members[battler_index].u.turn.action_flags.value &= ~BATTLER_ACTION_ABILITY_ALT_POSE;
     } else {
         u32 damage_flags                                       = ENEMY_COMBATANT(battler_index).turn.damage_flags.value;
-        ENEMY_COMBATANT(battler_index).turn.command.type       = 0u;
+        ENEMY_COMBATANT(battler_index).turn.command.type       = BATTLE_COMMAND_EXAMINE;
         ENEMY_COMBATANT(battler_index).turn.damage_flags.value = damage_flags & ~2u;
     }
 
     index = 0u;
     while (index < *(&g_Battle.turn_count)) {
         if (battler_index == g_Battle.turn_order[index]) {
-            g_Battle.turn_order[index] = 0xFFu;
+            g_Battle.turn_order[index] = GAME_NONE;
         }
         index += 1u;
     }

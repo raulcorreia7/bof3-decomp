@@ -87,7 +87,7 @@ MATCH void Battle_BuildTurnOrder(void) {
     }
 
     for (count = 0; count < 11; count++) {
-        g_Battle.turn_order[count] = 0xFF;
+        g_Battle.turn_order[count] = GAME_NONE;
     }
     for (count = 0; count < g_Battle.turn_count; count++) {
         g_Battle.turn_order[count] = D_801EB550[count].index;
@@ -264,14 +264,14 @@ MATCH void Battle_ClearTurnRecords(void) {
 
     index = 0u;
     while (index < 3u) {
-        g_Game.members[index].u.turn.command.type       = 0u;
+        g_Game.members[index].u.turn.command.type       = BATTLE_COMMAND_EXAMINE;
         g_Game.members[index].u.turn.damage_flags.value = 0u;
         index += 1u;
     }
 
     index = 0u;
     while (index < 8u) {
-        g_BattleEnemyBattlers[index].turn.command.type       = 0u;
+        g_BattleEnemyBattlers[index].turn.command.type       = BATTLE_COMMAND_EXAMINE;
         g_BattleEnemyBattlers[index].turn.damage_flags.value = 0u;
         index += 1u;
     }

@@ -130,7 +130,7 @@ MATCH static void func_801FA7DC(void) {
             SND_SeqStop(0, 1);
             SYS_SetFlag(g_SceneFlags, 0x2C);
             Char_RebuildPartyStats();
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     SYS_SetFlag(g_SceneFlags, 0x32);
                     break;
@@ -314,7 +314,7 @@ MATCH static void func_801FAE04(void) {
                 break;
             }
             g_ScenarioState.step = 0x15;
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     SYS_SetFlag(g_SceneFlags, 0x32);
                     SYS_ClearFlag(g_SceneFlags, 0x33);

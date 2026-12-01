@@ -55,7 +55,7 @@ MATCH static void Scene_Mode4Run(void) {
                 SYS_SetFlag(g_SceneFlags, 0xE);
                 func_8019FA28(AREA_ID_URKAN_TAPA_WORLD_MAP, TO_COORD(36), TO_COORD(32), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GamePrevSelection  = GAME_NONE;
-                g_GameRequestType    = 1;
+                g_GameRequestType    = UI_MODE_FADE_IN;
                 g_ScenarioState.step = 24;
             }
             break;
@@ -69,7 +69,7 @@ MATCH static void Scene_Mode4Run(void) {
                 g_ScriptVars[0] = 0;
                 func_8019FA28(AREA_ID_STEEL_BEACH_FREIGHTER, TO_COORD(16), TO_COORD(9) + COORD_HALF, AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GamePrevSelection  = 0x5C;
-                g_GameEntryMode      = 0;
+                g_GameEntryMode      = UI_MODE_FADE_OUT;
                 g_ScenarioState.step = 26;
             }
             break;

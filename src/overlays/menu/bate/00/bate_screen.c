@@ -85,7 +85,7 @@ MATCH static void func_801D1044(void) {
     g_UIPanelTasks[4].pos.vx               = D_80148358 + 6;
     g_UIPanelTasks[4].pos.vy               = (u16)(D_8014835A + (g_UIPanelTasks[1].v.selection.cursor * 13 + 0x57));
     pressed                                = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL) & (PADLup | PADLdown);
-    g_UIPanelTasks[1].v.selection.selected = 0xFF;
+    g_UIPanelTasks[1].v.selection.selected = GAME_NONE;
     g_UIPanelTasks[1].flags                = 1;
     if (pressed != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x01));

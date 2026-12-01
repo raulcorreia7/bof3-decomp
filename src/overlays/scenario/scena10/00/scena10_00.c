@@ -1845,7 +1845,7 @@ MATCH static void Scene_Mode6Run(void) {
             g_GameFlags &= ~0x80;
             func_8019FA28(AREA_ID_RHAPALA_DOCK, 0x320000, 0x210000, 0x8D);
             g_GameRequestType    = GAME_NONE;
-            g_GameEntryMode      = 0;
+            g_GameEntryMode      = UI_MODE_FADE_OUT;
             g_ScenarioState.step = 0x30;
             break;
         case 48:

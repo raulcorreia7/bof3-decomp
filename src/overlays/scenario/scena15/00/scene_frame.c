@@ -624,7 +624,7 @@ MATCH static void func_801F8D30(void) {
     MATRIX camera;
     s32*   cell;
 
-    cell = &D_801FE740;
+    cell = &D_801FE738.z;
     *cell += SELF(Actor)->gravity >> 1;
     if (*cell == SELF(Actor)->vel.z) {
         *cell = -*cell;

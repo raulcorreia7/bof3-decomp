@@ -516,7 +516,7 @@ MATCH static void func_801F9834(void) {
                 break;
             }
             Game_RequestAreaChange(AREA_ID_RYU_DREAM_FIRST, TO_COORD_HALF(95), TO_COORD_HALF(10), FACING_UP_LEFT);
-            g_GameRequestType    = 0xE;
+            g_GameRequestType    = UI_MODE_LONG_FADE_IN;
             g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 0x44;
             break;

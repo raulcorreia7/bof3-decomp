@@ -153,7 +153,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
             if (g_ScriptVars[0] == 2) {
                 func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x320000, 0x270000, 0x89);
                 g_GamePrevSelection  = 0xA2;
-                g_GameEntryMode      = 0;
+                g_GameEntryMode      = UI_MODE_FADE_OUT;
                 g_ScenarioState.step = 15;
             }
             break;
@@ -172,7 +172,7 @@ MATCH static void Scene_CharacterSwapRun(void) {
                 func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x2F8000, 0x278000, 0x8A);
                 g_GameRequestType    = GAME_NONE;
                 g_GamePrevSelection  = GAME_NONE;
-                g_GameEntryMode      = 0;
+                g_GameEntryMode      = UI_MODE_FADE_OUT;
                 g_ScenarioState.step = 17;
             }
             break;
