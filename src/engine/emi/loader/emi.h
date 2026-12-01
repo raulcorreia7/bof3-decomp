@@ -50,13 +50,13 @@ void    EMI_SectorCopyToScratchpad(void);
 /* func_80163378 */
 void    EMI_SectorUploadImage(void);
 /* func_80163418 */
-void    EMI_VabUploadBody(void);
+void    EMI_VABUploadBody(void);
 void    EMI_ReadToc(void);
 void    EMI_LoadToRam(void);
 void    EMI_LoadCompressed(void);
-void    EMI_LoadToVram(void);
-void    EMI_VabLoadHeader(void);
-void    EMI_VabLoadBody(void);
+void    EMI_LoadToVRAM(void);
+void    EMI_VABLoadHeader(void);
+void    EMI_VABLoadBody(void);
 void    EMI_LoadSE(void);
 void    EMI_LoadSequence(void);
 s32     EMI_NextEntry(u8 slot);

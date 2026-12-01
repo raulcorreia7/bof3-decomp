@@ -86,7 +86,7 @@ MATCH void SND_XASetSyncResult(s32 intr, u8* result) {
             /* The folded pair preserves the original GCC setup scheduling. */
             i++;
             i--;
-            g_SndXACdResult[i] = *result--;
+            g_SndXACDResult[i] = *result--;
         } while (i-- != 0x0);
         return;
     }
@@ -123,10 +123,10 @@ MATCH void SND_XAStateSeek(void) {
     u8 mode;
 
     mode = CdlModeSpeed | CdlModeRT | CdlModeSF;
-    if ((CdSync(1, NULL) != CdlNoIntr) && (CdControl(CdlSetmode, &mode, g_SndXACdResult) != 0)) {
+    if ((CdSync(1, NULL) != CdlNoIntr) && (CdControl(CdlSetmode, &mode, g_SndXACDResult) != 0)) {
         g_SndXASyncResult = 0;
         /* Seek param is the word at 0x80146838 (sibling reaches it as g_SndXAFilterFile + 4); aggregate layout unrecovered. */
-        if (CdSeekP(&g_SndXACdResult[0x14]) != 0) {
+        if (CdSeekP(&g_SndXACDResult[0x14]) != 0) {
             g_EmiServiceState = SND_XA_STATE_SEEK_RESULT;
             D_80146832        = 0;
         }
@@ -152,7 +152,7 @@ MATCH void SND_XAStateSeekResult(void) {
 MATCH void SND_XAStateRead(void) {
     if ((CdSync(1, NULL) != CdlNoIntr) && (CdControl(CdlSetfilter, &g_SndXAFilterFile, NULL) != 0)) {
         g_SndXASyncResult = 0;
-        /* Param is the word at 0x80146838 (sibling reaches it as g_SndXACdResult[0x14]); aggregate layout unrecovered. */
+        /* Param is the word at 0x80146838 (sibling reaches it as g_SndXACDResult[0x14]); aggregate layout unrecovered. */
         if (CdControl(CdlReadS, &g_SndXAFilterFile + 4, NULL) != 0) {
             g_EmiServiceState = SND_XA_STATE_READ_PROGRESS;
             g_SndXAStateFrame = 0;
@@ -252,7 +252,7 @@ MATCH void SND_XAStateWaitSync(void) {
 
     base  = &g_SndXAWaitFrames;
     *base = 0;
-    /* Result buffer is g_SndXACdResult; aggregate layout unrecovered. */
+    /* Result buffer is g_SndXACDResult; aggregate layout unrecovered. */
     if (CdSync(1, (u8*)base + 8) != CdlNoIntr) {
         g_EmiServiceState = SND_XA_STATE_PAUSE;
         *base             = 0;
@@ -262,7 +262,7 @@ MATCH void SND_XAStateWaitSync(void) {
 /* true when the drive status of the last command has the shell-open bit. */
 
 MATCH bool SND_XAIsShellOpen(void) {
-    if ((g_SndXACdResult[0] & CdlStatShellOpen) == 0)
+    if ((g_SndXACDResult[0] & CdlStatShellOpen) == 0)
         return false;
     return true;
 }

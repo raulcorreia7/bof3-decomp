@@ -7,14 +7,14 @@ static u16 g_SndXACueStream2[22];
 /* clang-format off */
 /* Resident-executable variables and tables 0x801821E0..0x80183B78; widths follow the loads and stores of the consumers, no field meaning is proven. */
 
-u16 g_VabProgramOffsets[4] = {
+u16 g_VABProgramOffsets[4] = {
     0x0000,
     0x0200,
     0x0400,
     0x0000,
 };
 
-u16 g_VabToneOffsets[80] = {
+u16 g_VABToneOffsets[80] = {
     0x0000, 0x0020, 0x0040, 0x0060, 0x0080, 0x00A0, 0x00C0, 0x00E0, 0x0100, 0x0120, 0x0140, 0x0160, 0x0180, 0x01A0,
     0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340, 0x0360,
     0x0380, 0x03A0, 0x03C0, 0x03E0, 0x0400, 0x0420, 0x0440, 0x0460, 0x0480, 0x04A0, 0x04C0, 0x04E0, 0x0500, 0x0520,
@@ -180,8 +180,8 @@ u32 g_SndXACues[SND_XA_STREAM_COUNT] = {
 };
 
 u32 g_EmiEntryTypes[11] = {
-    (u32)EMI_LoadToRam, (u32)EMI_LoadCompressed, (u32)EMI_LoadCompressed,  (u32)EMI_LoadToVram,
-    (u32)EMI_ReadToc,     (u32)EMI_ReadToc,      (u32)EMI_VabLoadHeader, (u32)EMI_VabLoadBody,
+    (u32)EMI_LoadToRam, (u32)EMI_LoadCompressed, (u32)EMI_LoadCompressed,  (u32)EMI_LoadToVRAM,
+    (u32)EMI_ReadToc,     (u32)EMI_ReadToc,      (u32)EMI_VABLoadHeader, (u32)EMI_VABLoadBody,
     (u32)EMI_LoadSE, (u32)EMI_LoadSequence, (u32)EMI_LoadSequence,
 };
 

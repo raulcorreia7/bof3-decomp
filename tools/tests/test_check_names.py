@@ -378,3 +378,6 @@ def test_an_acronym_is_written_in_capitals() -> None:
     assert check_names.rejected_names(
         "u8 g_FooAiSlots; u8 g_FooAISlots; u8 Aim_Set;"
     ) == {"g_FooAiSlots"}
+    assert check_names.rejected_names(
+        "u8 g_FooVramRow; u8 g_FooVRAMRow; u8 g_FooOtHeads; u8 g_FooRgbMask; u8 g_FooVabId; u8 g_FooCdState;"
+    ) == {"g_FooVramRow", "g_FooOtHeads", "g_FooRgbMask", "g_FooVabId", "g_FooCdState"}
