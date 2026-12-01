@@ -18,4 +18,11 @@ extern u8       g_BossEnemyScript[];
 
 /* The enemy-work mode dispatch each installer publishes at script_handler. */
 
+void Boss_DoNothing(void);
+void Boss_DoNothing_800C19DC(void);
+void Boss_EmitaiClearAction(void);
+void Boss_DoNothing_800C1AB8(void);
+void Boss_DoNothing_800C1AC0(void);
+void Boss_DoNothing_800C1AC8(void);
+
 #endif

@@ -37,4 +37,18 @@ extern EnemyBattler D_801EB748[];
 extern u8           D_801FE4E4;
 extern u8           D_801FE4EC[];
 
+void Boss_BeydForceAttack(void);
+void Boss_BeydShowActorEntry(void);
+void Boss_DoNothing(void);
+void Boss_BeydSelectTarget(void);
+void Boss_DoNothing_800C1D78(void);
+void Boss_DoNothing_800C1D80(void);
+void Boss_BeydApplyHit(void);
+void Boss_BeydWaitThenPlaySound(void);
+void Boss_BeydDrawTurnCounter(void);
+void Boss_BeydSelectTargetOrSkip(void);
+void Boss_BeydWaitPanel(void);
+void Boss_DoNothing_800C217C(void);
+void func_800C2160(void);
+
 #endif

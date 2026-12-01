@@ -349,3 +349,10 @@ MATCH static void func_800C25D4(void) {
 }
 
 #include "shared/Effect_ShakeScreen.h"
+
+Callback g_BossStepHandlers[3]            = {func_800C18E4, func_800C1A58, func_800C1AF8};
+Callback g_BossStep2Handlers[2]           = {func_800C1B9C, func_800C1BD4};
+Callback g_BossEnemyScriptModeHandlers[3] = {func_800C1CDC, func_800C1D14, Boss_DoNothing_800C1D68};
+Callback g_BossModeEnemy2Handlers[2]      = {func_800C1E70, func_800C256C};
+Callback D_800C27B4[7]                    = {func_800C1ED8, func_800C1F38, func_800C1F88, func_800C20CC, func_800C2310, func_800C244C, func_800C24DC};
+Callback D_800C27D0[2]                    = {func_800C25D4, Effect_ShakeScreen};
