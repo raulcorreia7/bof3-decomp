@@ -46,7 +46,7 @@ MATCH static void Scene_IngredientHuntRun(void) {
             SELF_SET(&g_Game.members[0]);
             g_GameState = &g_Game.members[0];
             Party_FlashDamage(PARTY_DAMAGE_COLOR_RED);
-            Char_HPLose(1, 6);
+            Char_HPLose(1, CHAR_ID_PECO);
             UI_MessageRequest(MSG_SYSTEM_STUNG_BY_CATERPILLAR);
             g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 2;

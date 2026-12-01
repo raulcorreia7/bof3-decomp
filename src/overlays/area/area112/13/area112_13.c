@@ -154,16 +154,16 @@ MATCH static void Area_RelayChangeArea(void) {
     switch (state) {
         case 0:
         default:
-            func_8019FA28(0x91, 0xA8000, 0x630000, 0x84);
+            func_8019FA28(AREA_ID_COLONY_OUTSIDE, 0xA8000, 0x630000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             break;
         case 1:
-            func_8019FA28(0x8F, 0x388000, 0x650000, 0x81);
+            func_8019FA28(AREA_ID_DRAGNIER_SURFACE, 0x388000, 0x650000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
         case 2:
-            func_8019FA28(0x92, 0x458000, 0x2B0000, 0x81);
+            func_8019FA28(AREA_ID_CONTAINER_YARD, 0x458000, 0x2B0000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
         case 3:
-            func_8019FA28(0x64, 0x468000, 0x340000, 0x81);
+            func_8019FA28(AREA_ID_WYNDIA_BASEMENT_TELEPORTER, 0x468000, 0x340000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
     }
 }

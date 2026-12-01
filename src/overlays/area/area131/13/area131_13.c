@@ -114,7 +114,7 @@ MATCH void func_801F2F54(void) {
             Scene_ClearEventState();
             g_SaveData.return_point.pending = 0;
             SYS_ClearFlag(state + 0x63C, 119);
-            func_8019FA28(0x79, 0x1A0000, 0x350000, 3);
+            func_8019FA28(AREA_ID_STEEL_BEACH_MAP, 0x1A0000, 0x350000, FACING_RIGHT);
             break;
     }
 }

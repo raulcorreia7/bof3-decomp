@@ -499,7 +499,7 @@ MATCH static void Scene_Mode1Run(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            func_8019FA28(0x42, 0x190000, 0x120000, 0x80);
+            func_8019FA28(AREA_ID_GARR_DEIS_SCENE, 0x190000, 0x120000, AREA_ENTRY_MAP_LOADING);
             g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 7;
             break;
@@ -550,7 +550,7 @@ MATCH static void Scene_Mode1Run(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 5);
-            func_8019FA28(0x52, 0x480000, 0x580000, 0x81);
+            func_8019FA28(AREA_ID_ANGEL_TOWER_OUTSIDE, 0x480000, 0x580000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 11;
             break;
@@ -631,7 +631,7 @@ MATCH static void Scene_Mode2Run(void) {
             break;
         case 5:
             if (g_ScriptVars[0] == 8) {
-                func_8019FA28(0x62, TO_COORD(56), TO_COORD(36), 1);
+                func_8019FA28(AREA_ID_DEIS_ROOM, TO_COORD(56), TO_COORD(36), FACING_UP);
                 g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.timer_06 = 0x55;
                 g_ScenarioState.step     = 6;
@@ -837,7 +837,7 @@ MATCH static void Scene_Mode2Run(void) {
             break;
         case 24:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_ScriptVars[0] == 0x25) {
-                func_8019FA28(0x62, TO_COORD_HALF(6), TO_COORD(7), 0x82);
+                func_8019FA28(AREA_ID_DEIS_ROOM, TO_COORD_HALF(6), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 g_ScenarioState.step = 25;
             }
             break;
@@ -928,7 +928,7 @@ MATCH static void Scene_Mode3Run(void) {
             break;
         case 12:
             if (--g_ScenarioState.timer_06 == 0) {
-                func_8019FA28(0x80, TO_COORD(81), TO_COORD(9), 0x82);
+                func_8019FA28(AREA_ID_MACHINE_GUILD_DOCK, TO_COORD(81), TO_COORD(9), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 g_GamePrevSelection  = 0x3F;
                 g_ScenarioState.step = 13;
             }
@@ -991,7 +991,7 @@ MATCH static void Scene_Mode3Run(void) {
             break;
         case 17:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Item_VitalAdd(9);
+                Item_VitalAdd(VITAL_ITEM_MEMO);
                 SND_BGMPause(0x3F);
                 SND_XAStartStream(2, 1);
                 D_80144908[0]        = 0;
@@ -1310,7 +1310,7 @@ MATCH static void Scene_Mode6Run(void) {
             g_ScenarioState.step = 2;
             break;
         case 2:
-            func_8019FA28(0x80, 0x580000, 0x390000, 0x85);
+            func_8019FA28(AREA_ID_MACHINE_GUILD_DOCK, 0x580000, 0x390000, AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             g_GameRequestType    = GAME_NONE;
             g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x88;
@@ -1478,7 +1478,7 @@ MATCH static void Scene_Mode6Run(void) {
             D_801FE9DC = 0;
             g_GameFlags |= 0x80;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
-            func_8019FA28(0x79, 0x2A0000, 0x180000, 0x80);
+            func_8019FA28(AREA_ID_STEEL_BEACH_MAP, 0x2A0000, 0x180000, AREA_ENTRY_MAP_LOADING);
             g_GameRequestType    = 1;
             g_ScenarioState.step = 0x12;
             break;
@@ -1490,7 +1490,7 @@ MATCH static void Scene_Mode6Run(void) {
                 break;
             }
             func_801C1E3C(1);
-            func_8019FA28(0x84, 0x50000, 0x460000, 0x80);
+            func_8019FA28(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000, AREA_ENTRY_MAP_LOADING);
             g_GameEntryMode      = 0;
             g_ScenarioState.step = 0x13;
             break;
@@ -1519,7 +1519,7 @@ MATCH static void Scene_Mode6Run(void) {
             }
             g_AreaDrawFlags = 0;
             func_801C1DF0(2);
-            func_8019FA28(0x84, 0x50000, 0x460000, 0x82);
+            func_8019FA28(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameRequestType        = GAME_NONE;
             g_GameEntryMode          = GAME_NONE;
             g_ScenarioState.timer_06 = 4;
@@ -1816,7 +1816,7 @@ MATCH static void Scene_Mode6Run(void) {
             D_801FE9DC = 0;
             func_801C1DF0(3);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
-            func_8019FA28(0x79, 0x2C0000, 0x370000, 0x80);
+            func_8019FA28(AREA_ID_STEEL_BEACH_MAP, 0x2C0000, 0x370000, AREA_ENTRY_MAP_LOADING);
             g_GameRequestType    = 1;
             g_ScenarioState.step = 0x2E;
             break;
@@ -1843,7 +1843,7 @@ MATCH static void Scene_Mode6Run(void) {
             }
             SYS_SetFlag(g_SceneFlags, 0x16);
             g_GameFlags &= ~0x80;
-            func_8019FA28(0x5E, 0x320000, 0x210000, 0x8D);
+            func_8019FA28(AREA_ID_RHAPALA_DOCK, 0x320000, 0x210000, 0x8D);
             g_GameRequestType    = GAME_NONE;
             g_GameEntryMode      = 0;
             g_ScenarioState.step = 0x30;
@@ -1921,7 +1921,7 @@ MATCH static void Scene_Mode7Run(void) {
             break;
         case 3:
             SYS_SetFlag(g_SceneFlags, 0x12);
-            func_8019FA28(0x79, TO_COORD(43), TO_COORD(57), 0x80);
+            func_8019FA28(AREA_ID_STEEL_BEACH_MAP, TO_COORD(43), TO_COORD(57), AREA_ENTRY_MAP_LOADING);
             g_GameRequestType    = GAME_NONE;
             g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x86;
@@ -1955,7 +1955,7 @@ MATCH static void Scene_Mode7Run(void) {
                 g_SpawnedActors[D_801FE9D8].camera_angle.z = g_AreaCameraAngle.vz;
                 g_SpawnedActors[D_801FE9D8].vx             = -0x2A4;
                 g_SpawnedActors[D_801FE9D8].layer          = 0x3E;
-                func_8019FA28(0x83, TO_COORD(7), TO_COORD(92), 0x81);
+                func_8019FA28(AREA_ID_ZIG_BOAT, TO_COORD(7), TO_COORD(92), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GameEntryMode      = 0xD;
                 g_ScenarioState.step = 7;
             }
@@ -1999,7 +1999,7 @@ MATCH static void Scene_Mode7Run(void) {
         case 15:
             g_ScriptVars[0] = 0;
             SYS_SetFlag(g_SceneFlags, 0x12);
-            func_8019FA28(0x79, TO_COORD(39), TO_COORD(55), 7);
+            func_8019FA28(AREA_ID_STEEL_BEACH_MAP, TO_COORD(39), TO_COORD(55), FACING_LEFT);
             g_GameEntryMode = GAME_NONE;
             Game_ClearScriptActive();
             if (SYS_TestFlag(g_SceneFlags, 0x1A)) {
@@ -2116,7 +2116,7 @@ MATCH static void func_801FCD80(void) {
         case 0:
             if (g_ScriptVars[0] == 4) {
                 SYS_SetFlag(g_SceneFlags, 0x38);
-                func_8019FA28(0x78, TO_COORD(32) + COORD_HALF, TO_COORD(115) + COORD_HALF, 0x81);
+                func_8019FA28(AREA_ID_CLIFF_GAIST, TO_COORD(32) + COORD_HALF, TO_COORD(115) + COORD_HALF, AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GamePrevSelection  = 0x7B;
                 g_ScenarioState.step = 1;
             }
@@ -2203,7 +2203,7 @@ MATCH static void func_801FCD80(void) {
             break;
         case 21:
             SYS_SetFlag(g_SceneFlags, 0x3C);
-            func_8019FA28(0x78, TO_COORD(31) + COORD_HALF, TO_COORD(116) + COORD_HALF, 7);
+            func_8019FA28(AREA_ID_CLIFF_GAIST, TO_COORD(31) + COORD_HALF, TO_COORD(116) + COORD_HALF, FACING_LEFT);
             g_GameRequestType    = GAME_NONE;
             g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x49;
@@ -2428,7 +2428,7 @@ MATCH static s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
             if (i < g_Game.party_size) {
                 Game_SetScriptActive();
                 SYS_SetFlag(g_SceneFlags, 0x37);
-                func_8019FA28(0x78, 0x260000, 0x710000, 0x80);
+                func_8019FA28(AREA_ID_CLIFF_GAIST, 0x260000, 0x710000, AREA_ENTRY_MAP_LOADING);
                 g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.state_04 = 0xD;
                 g_ScenarioState.step     = 0;

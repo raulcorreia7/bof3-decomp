@@ -48,6 +48,17 @@
 #define UI_SPRITE_ALT_PAGE                  0x01
 #define UI_SPRITE_ALT_CLUT                  0x02
 
+/* The sprite ids UI_SpriteDraw takes: the frame pieces by the edge they sit on, and the row marks. */
+#define UI_SPRITE_FRAME_TOP_EDGE            1
+#define UI_SPRITE_FRAME_LEFT_EDGE           4
+#define UI_SPRITE_FRAME_BOTTOM_LEFT         5
+#define UI_SPRITE_FRAME_BOTTOM_EDGE         6
+#define UI_SPRITE_FRAME_RIGHT_TOP           0x20
+#define UI_SPRITE_FRAME_RIGHT_EDGE          0x21
+#define UI_SPRITE_FRAME_BOTTOM_RIGHT        0x22
+#define UI_SPRITE_MARK_LEFT                 0x32
+#define UI_SPRITE_MARK_RIGHT                0x34
+
 /* Actor_PaletteFadesApply */
 /* func_8019625C */
 void Actor_PaletteFadesApply(void);

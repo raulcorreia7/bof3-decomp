@@ -367,7 +367,7 @@ MATCH static void Scene_Battle28Part2Run(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x2C);
-            Item_Add(0, 0x57, 1, 0);
+            Item_Add(ITEM_CATEGORY_ITEM, ITEM_FAERIE_TIARA, 1, 0);
             g_ScriptVars[1] = 0;
             g_ScriptVars[2] = 0;
             g_ScriptVars[3] = 0;

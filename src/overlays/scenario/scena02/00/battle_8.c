@@ -33,7 +33,7 @@ MATCH static void Scene_Battle8Part1Run(void) {
                 g_ScenarioState.step = 4;
                 SYS_SetFlag(g_SceneFlags, 7);
                 SYS_SetFlag(g_SceneFlags, 0x3E);
-                func_8019FA28(0x1A, TO_COORD(0x34), TO_COORD(8), 0x84);
+                func_8019FA28(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(0x34), TO_COORD(8), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                 g_GamePrevSelection = 0x1F;
             }
             break;
