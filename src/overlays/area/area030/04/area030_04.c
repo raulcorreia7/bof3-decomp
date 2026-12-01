@@ -708,7 +708,6 @@ MATCH void Fishing_LureCast(void) {
  * its Y coordinate toward the target and updates X/Z from the current motion. */
 /* func_801D23F4 */
 MATCH void Fishing_LureFly(void) {
-    s32           row;
     s32           target_y;
     s32           step;
     s32           current_y;
@@ -747,9 +746,8 @@ MATCH void Fishing_LureFly(void) {
         }
         Script_Select(4U);
     } else {
-        row = work_a->cue_index * 8;
-        if (current_y == (target_y + *(s32*)((u8*)&g_FishingLureFlyCueSteps + row))) {
-            work_a->bounce_accel = *(s32*)((u8*)&D_801E1D5C + row);
+        if (current_y == (target_y + g_FishingLureFlyCueSteps[work_a->cue_index].height_offset)) {
+            work_a->bounce_accel = g_FishingLureFlyCueSteps[work_a->cue_index].step_delta;
         }
         work_d               = SELF(FishingState);
         step                 = work_d->bounce_speed + work_d->bounce_accel;

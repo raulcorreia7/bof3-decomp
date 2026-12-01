@@ -386,7 +386,6 @@ extern Callback              g_FishingLureStepHandlers[];
 extern FishingCastStep       g_FishingLureCastSteps[];
 /* D_801E1D58 */
 extern FishingCueStep        g_FishingLureFlyCueSteps[];
-extern s32                   D_801E1D5C;
 /* D_801E1D78 */
 extern Callback              g_FishingActorRunHandlers[];
 /* D_801E1D80 */
