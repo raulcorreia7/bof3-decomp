@@ -252,8 +252,8 @@ MATCH void Battle_PlaceEnemyPanels(void) {
             }
         }
     }
-    x      = D_800B51E8[g_Battle.scroll_dir][0];
-    y      = D_800B51E8[g_Battle.scroll_dir][1];
+    x      = g_BattleEnemyPanelOrigins[g_Battle.scroll_dir][0];
+    y      = g_BattleEnemyPanelOrigins[g_Battle.scroll_dir][1];
     panels = 0;
     /* The enemy panels take the slots from 0xC down, one per enemy the side shows. */
     if (g_Battle.scroll_dir >= 2) {
