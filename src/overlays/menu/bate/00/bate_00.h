@@ -67,7 +67,7 @@ extern u8            g_SaveCardPortLabelSecond[];
 /* The overlay's step and sub-step handler pools; the tables are views into one callback run, selected by the shared menu step bytes. */
 /* D_801D86E0 */
 extern Callback      g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT];
-extern s8            D_801D86F0;
+extern s8            D_801D86F0[];
 extern u8            g_MenuLabelAgility[];
 extern u8            D_801D8B18[];
 extern u8            D_801D8B20[];

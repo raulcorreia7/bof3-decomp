@@ -37,8 +37,6 @@ segments:
     align: 4
     subsegments:
       - [0x7AE0, .data, menu_bate_step_handlers]
-      - [0x7AF0, bin, bate_00_data]
-      - [0x7B00, .data, menu_bate_step2_step_handlers]
       - [0x7B20, bin, g_MenuBateStep2Sub2StepHandlers]
       - [0x7B64, .data, menu_bate_step3_step_handlers]
       - [0x7B70, bin, g_MenuBateStep3Sub0StepHandlers]
@@ -71,8 +69,7 @@ segments:
       - [0x7F40, bin, g_MenuLabelEquip]
       - [0x7F54, bin, g_MenuPortraitAtlas]
       - [0x7F9C, bin, g_MenuFormationArrow]
-      - [0x7FB4, bin, g_MenuCaptionIcon]
-      - [0x7FB8, .data, menu_command_labels]
+      - [0x7FB4, .data, menu_command_labels]
       - [0x80C4, bin, g_MenuCommandRows]
       - [0x80F4, bin, g_MenuEquipCompareLabels]
       - [0x810C, bin, g_MenuEquipSlotIcons]
