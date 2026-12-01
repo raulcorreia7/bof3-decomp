@@ -249,3 +249,6 @@ MATCH static void BMagic_BerserkGlowDraw(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
+
+StepHandlers3 g_BMagicBerserkRingStepHandlers = {{func_801EF27C, BMagic_BerserkRingGrow, func_801EF358}};
+StepHandlers4 g_BMagicBerserkGlowStepHandlers = {{func_801EF484, Effect_CountUpByTwoAndStep, Effect_NextStepOnLastTick, Effect_TickOnTimerZero}};

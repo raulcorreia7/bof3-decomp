@@ -312,3 +312,5 @@ MATCH static void BMagic_FirebreathBreathMoteDrawFlare(void) {
 /* func_801EFED0 */
 
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+
+StepHandlers3 D_801EEC1C = {{BMagic_FirebreathBreathMoteStart, BMagic_FirebreathBreathMoteFlow, BMagic_FirebreathBreathMoteFade}};
