@@ -6356,11 +6356,11 @@ MATCH void Fishing_FishFight(void) {
     }
 
     if (SELF(FishingState)->timer == 0) {
-        if ((s16)FISHING_ROW->ext.fishing.stamina < ((u16)FISHING_ROW->ext.fishing.stamina_max << 16 >> 18)) {
+        if (FISHING_ROW->ext.fishing.stamina < (FISHING_ROW->ext.fishing.stamina_max << 16 >> 18)) {
             grade = 3;
-        } else if ((s16)FISHING_ROW->ext.fishing.stamina < ((u16)FISHING_ROW->ext.fishing.stamina_max << 16 >> 17)) {
+        } else if (FISHING_ROW->ext.fishing.stamina < (FISHING_ROW->ext.fishing.stamina_max << 16 >> 17)) {
             grade = 2;
-        } else if ((s16)FISHING_ROW->ext.fishing.stamina < ((u16)FISHING_ROW->ext.fishing.stamina_max << 16 >> 18) * 3) {
+        } else if (FISHING_ROW->ext.fishing.stamina < (FISHING_ROW->ext.fishing.stamina_max << 16 >> 18) * 3) {
             grade = 1;
         } else {
             grade = 0;
@@ -6381,7 +6381,7 @@ MATCH void Fishing_FishFight(void) {
             return;
         }
         if (RANDOM_MASK(0xF) < (&odds[grade << 2])[1]) {
-            if ((s16)FISHING_ROW->ext.fishing.stamina > ((u16)FISHING_ROW->ext.fishing.stamina_max << 16 >> 20)) {
+            if (FISHING_ROW->ext.fishing.stamina > (FISHING_ROW->ext.fishing.stamina_max << 16 >> 20)) {
                 SELF(FishingState)->cursor_10 = (rand() & (D_801E2AD5[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)] & 0x7)) + 1;
                 if ((s8)SELF(FishingState)->step_index < 0) {
                     SELF(FishingState)->cursor_10 += RANDOM_MASK(1);
@@ -6437,7 +6437,7 @@ MATCH void Fishing_FishFight(void) {
     } else {
         SELF(FishingState)->timer -= 1;
         if ((s8)FISHING_ROW->timer_75 > 0) {
-            if ((g_FrameCount & 0xF) == 0 && SELF(FishingState)->cursor_10 >= 0 && (s16)FISHING_ROW->ext.fishing.stamina < ((u16)FISHING_ROW->ext.fishing.stamina_max << 16 >> 17)) {
+            if ((g_FrameCount & 0xF) == 0 && SELF(FishingState)->cursor_10 >= 0 && FISHING_ROW->ext.fishing.stamina < (FISHING_ROW->ext.fishing.stamina_max << 16 >> 17)) {
                 Fishing_FishStaminaAdd(FISHING_ROW->timer_75);
             }
         } else if ((g_FrameCount & 1) != 0) {
@@ -6659,12 +6659,12 @@ MATCH static void Fishing_FishStaminaAdd(s8 delta) {
     s16    max;
     u16    clamped;
 
-    stamina                          = FISHING_ROW->ext.fishing.stamina + delta;
+    stamina                          = (u16)FISHING_ROW->ext.fishing.stamina + delta;
     FISHING_ROW->ext.fishing.stamina = stamina;
     work                             = FISHING_ROW;
-    clamped                          = work->ext.fishing.stamina;
+    clamped                          = (u16)work->ext.fishing.stamina;
     if ((s16)stamina >= 0) {
-        max = work->ext.fishing.stamina_max;
+        max = (s16)work->ext.fishing.stamina_max;
         if (max < (s16)stamina) {
             clamped = max;
         }
