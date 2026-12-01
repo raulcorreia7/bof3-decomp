@@ -306,7 +306,7 @@ MATCH void func_801F4140(void) {
             } else {
                 COORD_INT(SELF(Actor)->pos.z) = -0x240;
             }
-            SELF(Actor)->header.flags |= 0x40;
+            SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
             return;
         }
     }
@@ -320,7 +320,7 @@ MATCH void func_801F4140(void) {
         }
         if (SYS_TestFlag(g_SceneEventFlags, 73) == 0) {
             COORD_INT(SELF(Actor)->pos.z) = 2496;
-            SELF(Actor)->header.flags |= 0x40;
+            SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
             return;
         }
     }
@@ -330,7 +330,7 @@ MATCH void func_801F4140(void) {
 
 MATCH static void func_801F42C4(void) {
     if (COORD_INT(SELF(Actor)->pos.z) != 960) {
-        SELF(Actor)->header.flags &= ~0x40;
+        SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         if (g_GameCellType == 1) {
             SYS_SetFlag(g_SceneEventFlags, 72);
             SYS_ClearFlag(g_SceneEventFlags, 73);

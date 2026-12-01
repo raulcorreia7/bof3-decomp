@@ -120,7 +120,7 @@ MATCH static void Boss_InitEnemyScriptEnemy2(void) {
 
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();
-    SELF(PartyMember)->facing = 1;
+    SELF(PartyMember)->facing = FACING_UP;
 
     g_BattleCurrentEnemy->unk_7F = 1;
 

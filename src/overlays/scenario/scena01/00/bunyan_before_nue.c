@@ -61,7 +61,7 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
             }
             break;
         case 15:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.step = 0x10;
                 g_ScriptVars[2]      = 4;
                 g_AreaDrawFlags      = 0;
@@ -83,13 +83,13 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if (slot != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags                = 1;
+                    g_SpawnedActors[slot].header.flags                = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type = 0x15;
                 }
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if (slot != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags                = 1;
+                    g_SpawnedActors[slot].header.flags                = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type = 0x55;
                 }
                 g_ScenarioState.step = 0x12;
@@ -139,13 +139,13 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if (slot != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags                = 1;
+                    g_SpawnedActors[slot].header.flags                = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type = 0x15;
                 }
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if (slot != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags                = 1;
+                    g_SpawnedActors[slot].header.flags                = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type = 0x55;
                 }
                 g_GameState = &g_Game.members[0];

@@ -249,7 +249,7 @@ MATCH void func_801F40AC(void) {
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
     slot                          = SELF(Actor)->param.actor_slot;
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags                         = 1;
+        g_SpawnedActors[slot].header.flags                         = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type        = 0x1F;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.x.fixed = TO_COORD(46);
         g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.y.fixed = TO_COORD(92);
@@ -298,7 +298,7 @@ MATCH static void func_801F431C(void) {
     index = Actor_FindFreeSpawned() & BYTE_MASK;
     if (index != GAME_NONE) {
         slot               = &g_SpawnedActors[index];
-        slot->header.flags = 1;
+        slot->header.flags = ACTOR_FLAG_IN_USE;
         slot->type         = 0x39;
         slot->screen_x     = SELF(Actor)->screen_x;
         slot->screen_y     = SELF(Actor)->screen_y;
@@ -323,7 +323,7 @@ MATCH static void func_801F439C(void) {
 MATCH static void func_801F446C(void) {
     g_ScriptState->flags |= 0x40;
     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;
-    SELF(Actor)->header.flags |= 0x10;
+    SELF(Actor)->header.flags |= ACTOR_FLAG_STEP_MOVE;
     Script_Select(0xAU);
 }
 

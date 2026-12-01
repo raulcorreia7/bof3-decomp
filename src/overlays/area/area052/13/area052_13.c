@@ -531,7 +531,7 @@ MATCH static void func_801F4290(void) {
         return;
     }
     slot               = &g_SpawnedActors[actor_slot];
-    slot->header.flags = 1;
+    slot->header.flags = ACTOR_FLAG_IN_USE;
     slot->type         = 0x48;
     slot->pos.x.fixed  = TO_COORD(136);
     slot->pos.y.fixed  = TO_COORD(17);
@@ -554,7 +554,7 @@ MATCH static void func_801F431C(void) {
         return;
     }
     slot               = &g_SpawnedActors[actor_slot];
-    slot->header.flags = 1;
+    slot->header.flags = ACTOR_FLAG_IN_USE;
     slot->pos.x.fixed  = TO_COORD(137);
     slot->type         = 0x48;
     slot->pos.y.fixed  = TO_COORD(17) + COORD_HALF;

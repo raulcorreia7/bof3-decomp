@@ -147,7 +147,7 @@ MATCH u8 Actor_FacingCheckHit(void) {
             }
             index = (s8)Actor_FindFreeSpawned();
             if (index != -1) {
-                g_SpawnedActors[index].header.flags     = 1;
+                g_SpawnedActors[index].header.flags     = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[index].type             = 0x34;
                 g_SpawnedActors[index].header.mode      = 1;
                 g_SpawnedActors[index].pos.x.fixed      = SELF(Actor)->pos.x.fixed;

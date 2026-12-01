@@ -42,7 +42,7 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH void func_801F2DB0(void) {
-    if (*g_PartyFieldOrder != 6 && *g_PartyFieldOrder != 3) {
+    if (*g_PartyFieldOrder != CHAR_ID_PECO && *g_PartyFieldOrder != CHAR_ID_TEEPO) {
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
         return;
     }
@@ -156,7 +156,7 @@ MATCH static void func_801F3228(void) {
         task->voice_flags.raw  = 0;
         task->pos.y.fixed      = TO_COORD(26);
         COORD_INT(task->pos.z) = -0x100;
-        task->header.flags &= ~0x40;
+        task->header.flags &= ~ACTOR_FLAG_HIDDEN;
         SELF(Actor)->work[1]++;
         i = 0;
         do {

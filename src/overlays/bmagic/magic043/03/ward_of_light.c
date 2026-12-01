@@ -224,7 +224,7 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 8;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 12;
-    if (g_Battle.action_id == 0x2B) {
+    if (g_Battle.action_id == ABILITY_WARDOFLIGHT) {
         g_ScratchPad.cells.halves[3] = (RANDOM_MASK(7) + 4) * SELF(PartyMember)->timer;
         g_ScratchPad.cells.halves[4] = (RANDOM_MASK(7) + 4) * SELF(PartyMember)->timer;
         g_ScratchPad.cells.halves[5] = (RANDOM_MASK(7) + 4) * SELF(PartyMember)->timer;

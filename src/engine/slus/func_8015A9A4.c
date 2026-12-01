@@ -52,7 +52,7 @@ MATCH void func_8015A9A4(void) {
         Actor_ReadValue();
     }
     view = SELF(Actor);
-    setVector(&vec, (view->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (view->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(view->pos.z) / 2);
+    setVector(&vec, (view->pos.x.fixed >> 9) - 0x4000, (view->pos.y.fixed >> 9) - 0x4000, -COORD_INT(view->pos.z) / 2);
     gte_ldv0(&vec);
     gte_rtps();
     gte_stsxy(sxy);
@@ -64,10 +64,10 @@ MATCH void func_8015A9A4(void) {
     pad             = (actor->range_54.table[3] >> 1) & 4;
     x               = (s16)actor->screen_x;
     if ((((&D_80182174)[pad] + SCREEN_WIDTH) < x) || (x < -(s32)(&D_80182175)[pad]) || (((&D_80182176)[pad] + SCREEN_HEIGHT) < (s16)sy) || ((s16)sy < -(s32)(&D_80182177)[pad])) {
-        SELF(Actor)->header.flags |= 0x80;
+        SELF(Actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;
         return;
     }
-    actor->header.flags &= 0x7F;
+    actor->header.flags &= ~ACTOR_FLAG_OFFSCREEN;
     sum = g_AreaGridActorCount;
     if ((sum & BYTE_MASK) < 40u) {
         g_AreaGridActorCount              = sum + 1;

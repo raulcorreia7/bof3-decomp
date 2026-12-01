@@ -54,7 +54,7 @@ MATCH static void Scene_ManorRoofRun(void) {
             break;
         case 17:
             if (g_ScriptVars[0] == 0x12) {
-                g_GameFlags |= 8;
+                g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
                 Area_ScrollStartRoute(1);
                 g_ScenarioState.step = 0x12;
             }
@@ -85,7 +85,7 @@ MATCH static void Scene_ManorRoofRun(void) {
             if (g_ScriptVars[0] == 0x1A) {
                 g_ScriptVars[2]      = 2;
                 g_ScenarioState.step = 0x16;
-                g_GameFlags ^= 8;
+                g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
                 Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x27), TO_COORD(9), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             }
             break;

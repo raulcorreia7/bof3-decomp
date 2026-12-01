@@ -62,7 +62,7 @@ MATCH void Scene_DaunaMineAdultPart1Run(void) {
                     slot                        = Actor_FindFreeSpawned();
                     g_ScratchPad.cells.bytes[0] = slot;
                     if ((slot & BYTE_MASK) != GAME_NONE) {
-                        g_SpawnedActors[slot].header.flags                          = 1;
+                        g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                         g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                         g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -682;
                         g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;

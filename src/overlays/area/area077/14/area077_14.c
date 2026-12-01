@@ -1129,7 +1129,7 @@ MATCH static void Actor_InitSlot(s32 type) {
     slot = Actor_FindFreeSpawned();
     if (slot != GAME_NONE) {
         record               = &g_SpawnedActors[slot];
-        record->header.flags = 1;
+        record->header.flags = ACTOR_FLAG_IN_USE;
         record->type         = type;
     }
 }

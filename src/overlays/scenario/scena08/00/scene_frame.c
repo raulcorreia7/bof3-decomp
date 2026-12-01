@@ -1116,7 +1116,7 @@ MATCH static void Scene_ModeEnterArea(void) {
         g_ScratchPad.cells.bytes[0] = slot;
         g_AreaCameraAngle.vx        = -0x23C;
         if (slot != GAME_NONE) {
-            g_SpawnedActors[slot].header.flags                          = 1;
+            g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x302;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -1303,11 +1303,11 @@ MATCH static void Scene_Mode1Run(void) {
             }
             SND_SeqStop(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4]);
             character                                     = &D_80181B17;
-            g_Characters[*character].character_id         = 7;
+            g_Characters[*character].character_id         = CHAR_ID_RYU_ADULT;
             g_Characters[*character].base.surprise_chance = 0x37;
             g_Characters[*character].base.evasion         = 8;
             g_Characters[*character].base.accuracy        = 0x64;
-            g_Characters[D_80181B18].character_id         = 8;
+            g_Characters[D_80181B18].character_id         = CHAR_ID_NINA_ADULT;
             g_Characters[D_80181B18].base.evasion         = 0xC;
             Scene_RunScenario(0);
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, TO_COORD(101), TO_COORD(8), FACING_UP);

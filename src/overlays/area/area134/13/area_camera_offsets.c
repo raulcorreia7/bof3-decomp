@@ -142,7 +142,7 @@ MATCH static void Area_SpawnType93AtFocus(void) {
     index = Actor_FindFreeSpawned();
     if (index != GAME_NONE) {
         slot               = &g_SpawnedActors[index];
-        slot->header.flags = 1;
+        slot->header.flags = ACTOR_FLAG_IN_USE;
         slot->type         = 0x93;
         work               = SELF(Actor);
         WorldPos_Copy(&slot->pos, &work->pos);
@@ -158,7 +158,7 @@ MATCH static void Area_SpawnType99AtFocus(void) {
     index = Actor_FindFreeSpawned();
     if (index != GAME_NONE) {
         slot               = &g_SpawnedActors[index];
-        slot->header.flags = 1;
+        slot->header.flags = ACTOR_FLAG_IN_USE;
         slot->type         = 0x99;
         work               = SELF(Actor);
         WorldPos_Copy(&slot->pos, &work->pos);

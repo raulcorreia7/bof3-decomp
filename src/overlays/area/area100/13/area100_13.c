@@ -187,7 +187,7 @@ MATCH static void Area_WyndiaBasementPillarSpawn(void) {
         actor               = &g_SpawnedActors[slot];
         actor->type         = 0x9B;
         actor->pos.x.fixed  = TO_COORD(70);
-        actor->header.flags = 1;
+        actor->header.flags = ACTOR_FLAG_IN_USE;
         actor->pos.y.fixed  = TO_COORD(52);
     }
 }
@@ -204,7 +204,7 @@ MATCH static void Area_SpawnActorB7(void) {
         actor               = &g_SpawnedActors[slot];
         actor->type         = 0xB7;
         actor->pos.x.fixed  = TO_COORD(70);
-        actor->header.flags = 1;
+        actor->header.flags = ACTOR_FLAG_IN_USE;
         actor->pos.y.fixed  = TO_COORD(52);
     }
 }

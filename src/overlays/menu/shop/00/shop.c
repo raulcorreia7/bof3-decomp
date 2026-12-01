@@ -636,7 +636,7 @@ MATCH void Shop_SellOpen(void) {
     g_UIPanelTasks[7].state          = 2;
     /* Pointer form: retail keeps one base register across the counter load and the store, which a symbol access would re-materialize. */
     state                            = &g_MenuStep.state;
-    g_UIPanelTasks[7].v.items.group  = 0;
+    g_UIPanelTasks[7].v.items.group  = ITEM_CATEGORY_ITEM;
     g_UIPanelTasks[7].v.items.first  = 0;
     g_UIPanelTasks[7].v.items.cursor = 0;
     g_UIPanelTasks[7].flags          = 0xFF;

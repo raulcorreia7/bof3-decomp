@@ -15,7 +15,7 @@ MATCH static void Area_SpawnPeriodicEffect(void) {
     if (actor_slot == GAME_NONE) {
         return;
     }
-    g_SpawnedActors[actor_slot].header.flags                = 1;
+    g_SpawnedActors[actor_slot].header.flags                = ACTOR_FLAG_IN_USE;
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type       = 0xB;
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].counter_1C = 6;
     if (g_ScriptVars[2] < 0x14) {

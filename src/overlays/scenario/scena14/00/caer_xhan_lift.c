@@ -68,7 +68,7 @@ MATCH static void Scene_CaerXhanLiftRun(void) {
             }
             D_801FC4C0 = Actor_FindFreeSpawned();
             if (D_801FC4C0 != GAME_NONE) {
-                g_SpawnedActors[D_801FC4C0].header.flags = 1;
+                g_SpawnedActors[D_801FC4C0].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[D_801FC4C0].type         = 0x8D;
             }
             func_801F924C();

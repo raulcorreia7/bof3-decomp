@@ -60,7 +60,7 @@ static inline void Area_SpawnActorAtFocus(void) {
     index = Actor_FindFreeSpawned();
     if (index != GAME_NONE) {
         slot               = &g_SpawnedActors[index];
-        slot->header.flags = 1;
+        slot->header.flags = ACTOR_FLAG_IN_USE;
         slot->type         = 0x90;
         slot->header.mode  = 0;
         work               = SELF(Actor);

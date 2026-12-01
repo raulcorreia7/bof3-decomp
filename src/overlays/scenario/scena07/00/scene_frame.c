@@ -1154,7 +1154,7 @@ MATCH static void Scene_Mode1Run(void) {
 
     switch (*step) {
         case 0:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 MESSAGE_START_WAIT(MSG_SCENA07_001);
                 *step = 1;
             }
@@ -1170,7 +1170,7 @@ MATCH static void Scene_Mode1Run(void) {
             }
             break;
         case 2:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 *g_ScriptVars = 1;
                 *step         = 3;
             }
@@ -1207,14 +1207,14 @@ MATCH static void Scene_Mode2Run(void) {
         case 3:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                if (g_SndBGMId != 0xFF) {
+                if (g_SndBGMId != BGM_NONE) {
                     SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 }
                 g_ScenarioState.step = 4;
             }
             break;
         case 4:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.timer_06 = 0x1E;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.step     = 5;
@@ -1225,20 +1225,20 @@ MATCH static void Scene_Mode2Run(void) {
                 g_ScenarioState.flags_01 |= 1;
                 func_801C1DF0(0);
                 func_8019FA28(0xAF, 0x240000, 0x1E0000, 0x81);
-                g_GameArea.entry_mode   = 0xFF;
-                g_GameArea.request_type = 0xFF;
+                g_GameArea.entry_mode   = GAME_NONE;
+                g_GameArea.request_type = GAME_NONE;
                 g_ScenarioState.step    = 6;
             }
             break;
         case 6:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 7;
             }
             break;
         case 7:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.timer_06 = 0x1E;
                 g_ScenarioState.step     = 8;
             }
@@ -1253,7 +1253,7 @@ MATCH static void Scene_Mode2Run(void) {
             if (g_ScriptVars[0] == 3) {
                 g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
                 if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = 1;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = g_AreaCameraAngle.vx;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -1273,7 +1273,7 @@ MATCH static void Scene_Mode2Run(void) {
             if (g_ScriptVars[0] == 5) {
                 g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
                 if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = 1;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = g_AreaCameraAngle.vx;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -1294,7 +1294,7 @@ MATCH static void Scene_Mode2Run(void) {
             if (g_ScriptVars[0] == 0xB) {
                 g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
                 if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = 1;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x35A;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -1309,7 +1309,7 @@ MATCH static void Scene_Mode2Run(void) {
             if (g_ScriptVars[0] == 0xC) {
                 g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
                 if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = 1;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x31;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = g_AreaCameraAngle.vx;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -1327,7 +1327,7 @@ MATCH static void Scene_Mode2Run(void) {
             }
             break;
         case 16:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 SND_BGMFadeOut(0x63, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_AreaDrawFlags      = 0;
                 g_ScenarioState.step = 0x11;
@@ -1346,7 +1346,7 @@ MATCH static void Scene_Mode2Run(void) {
             }
             break;
         case 18:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.step = 0x13;
                 g_ScriptVars[0]++;
             }
@@ -1355,7 +1355,7 @@ MATCH static void Scene_Mode2Run(void) {
             if (g_ScriptVars[0] == 0x22) {
                 g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
                 if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
-                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = 1;
+                    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type         = 0x38;
                     g_ScenarioState.step                                      = 0x14;
                 }
@@ -1366,7 +1366,7 @@ MATCH static void Scene_Mode2Run(void) {
             g_ScenarioState.step = 0x16;
             break;
         case 22:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScriptVars[0]++;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 0x19;
