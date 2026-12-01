@@ -110,7 +110,7 @@ MATCH static void func_801EF120(void) {
 }
 
 /* func_801EF198 */
-MATCH static void BMagic_ChlorineCloudStart(void) {
+MATCH void BMagic_ChlorineCloudStart(void) {
     PartyMember* actor;
     PartyMember* member;
     u8           count;
@@ -136,7 +136,7 @@ MATCH static void BMagic_ChlorineCloudStart(void) {
 #include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.h"
 
 /* func_801EF340 */
-MATCH static void Effect_CountDownTimer(void) {
+MATCH void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
@@ -177,7 +177,7 @@ MATCH void BMagic_ChlorineCopyTask(void) {
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
 /* func_801EF788 */
-MATCH static void BMagic_ChlorineCopyPlay(void) {
+MATCH void BMagic_ChlorineCopyPlay(void) {
     u8 timer;
     u8 next;
 
@@ -195,7 +195,7 @@ MATCH static void BMagic_ChlorineCopyPlay(void) {
     }
 }
 
-MATCH static void func_801EF814(void) {
+MATCH void func_801EF814(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -207,6 +207,6 @@ MATCH static void func_801EF814(void) {
 }
 
 /* func_801EF87C */
-MATCH static void Effect_End(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }

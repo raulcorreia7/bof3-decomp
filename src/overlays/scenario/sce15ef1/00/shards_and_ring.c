@@ -515,7 +515,7 @@ MATCH static void Scene_Scenario15ReformRun(void) {
 
 /* At script value 0x29 spawn an actor from the current one's record and run its script, then advance the mode. */
 /* func_801D2E30 */
-MATCH static void Scene_Scenario15ReformSpawnCopy(void) {
+MATCH void Scene_Scenario15ReformSpawnCopy(void) {
     u8            slot;
     SpawnedActor* spawned_actor;
     Actor*        actor;
@@ -551,7 +551,7 @@ MATCH static void Scene_Scenario15ReformSpawnCopy(void) {
 }
 
 /* func_801D2FD8 */
-MATCH static void Scene_Scenario15ReformCapture(void) {
+MATCH void Scene_Scenario15ReformCapture(void) {
     u8     mode;
     RECT   rect;
     Actor* actor;
@@ -571,10 +571,10 @@ MATCH static void Scene_Scenario15ReformCapture(void) {
 }
 
 /* func_801D30AC */
-MATCH static void Scene_Scenario15ReformSampleDots(void){SCENE_APPEND_TRAIL_DOTS()}
+MATCH void Scene_Scenario15ReformSampleDots(void){SCENE_APPEND_TRAIL_DOTS()}
 
 /* func_801D32F4 */
-MATCH static void Scene_Scenario15ReformScatterDots(void) {
+MATCH void Scene_Scenario15ReformScatterDots(void) {
     u8        order[16];
     u16       i;
     u16       j;
@@ -625,7 +625,7 @@ MATCH static void Scene_Scenario15ReformScatterDots(void) {
 
 /* Step the dot trail: move and draw each live dot, then advance when the countdown ends. */
 /* func_801D34F0 */
-MATCH static void Scene_Scenario15ReformGatherDots(void) {
+MATCH void Scene_Scenario15ReformGatherDots(void) {
     TrailDot* dot;
     u16       i;
     TILE_1*   tile;
@@ -654,7 +654,7 @@ MATCH static void Scene_Scenario15ReformGatherDots(void) {
 }
 
 /* func_801D369C */
-MATCH static void Scene_ClearActor_801D369C(void) {
+MATCH void Scene_ClearActor_801D369C(void) {
     Actor_Clear();
 }
 

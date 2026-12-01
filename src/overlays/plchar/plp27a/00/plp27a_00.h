@@ -21,4 +21,7 @@ void PlChar_RunWalkProbeMode(void);
 void PlChar_WalkStep(void);
 void func_801CF868(void);
 
+void PlChar_RunGarrFieldTask(void);
+void PlChar_TickPauseTimer(void);
+
 #endif

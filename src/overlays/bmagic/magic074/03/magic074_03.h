@@ -40,4 +40,11 @@ void BMagic_VigorSparkleSway(void);
 void BMagic_VigorSparkleSwayEnd(void);
 void Effect_SparkleLaunch(void);
 
+void BMagic_VigorActorStart(void);
+void Effect_EndRecovery(void);
+void Effect_FadePaletteIn(void);
+void Effect_FadePoisonedBattlerPalette(void);
+void Effect_NextStepUnderTickLimit(void);
+void Effect_ReplaceSlotPaletteFade(void);
+
 #endif

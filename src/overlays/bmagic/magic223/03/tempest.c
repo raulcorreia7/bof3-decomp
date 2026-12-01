@@ -85,7 +85,7 @@ static void BMagic_TempestFlashDraw(void);
 static void BMagic_TempestGustDraw(void);
 
 /* func_801EF050 */
-MATCH static void BMagic_TempestFlashRun(void) {
+MATCH void BMagic_TempestFlashRun(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_TempestFlashDraw();
@@ -140,7 +140,7 @@ MATCH static void BMagic_TempestGustStep(void) {
 }
 
 /* func_801EF47C */
-MATCH static void BMagic_TempestGustLaunch(void) {
+MATCH void BMagic_TempestGustLaunch(void) {
     s32* angle_cell;
     s32  phase;
 
@@ -170,7 +170,7 @@ MATCH static void BMagic_TempestGustLaunch(void) {
 }
 
 /* func_801EF628 */
-MATCH static void BMagic_TempestGustDrift(void) {
+MATCH void BMagic_TempestGustDrift(void) {
     s32 offset;
     u8  timer;
 
@@ -186,7 +186,7 @@ MATCH static void BMagic_TempestGustDrift(void) {
 }
 
 /* func_801EF6E0 */
-MATCH static void BMagic_TempestGustSweep(void) {
+MATCH void BMagic_TempestGustSweep(void) {
     s32 cosine;
 
     SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(SELF(PartyMember)->work[2]), 0x18);

@@ -12,7 +12,7 @@ MATCH static void BMagic_EvilEyeSparkRun(void) {
 }
 
 /* func_801F04F0 */
-MATCH static void BMagic_EvilEyeSparkStart(void) {
+MATCH void BMagic_EvilEyeSparkStart(void) {
     Battle_ProjectRange();
     SELF(PartyMember)->screen_y.value += 8;
     SELF(PartyMember)->unk_5D    = (RANDOM_MASK(3)) + 1;
@@ -24,7 +24,7 @@ MATCH static void BMagic_EvilEyeSparkStart(void) {
 }
 
 /* func_801F05AC */
-MATCH static void BMagic_EvilEyeSparkGrow(void) {
+MATCH void BMagic_EvilEyeSparkGrow(void) {
     PartyMember* work;
     PartyMember* next;
     PartyMember* state;
@@ -43,7 +43,7 @@ MATCH static void BMagic_EvilEyeSparkGrow(void) {
 }
 
 /* func_801F0638 */
-MATCH static void BMagic_EvilEyeSparkFade(void) {
+MATCH void BMagic_EvilEyeSparkFade(void) {
     PartyMember* work;
     PartyMember* next;
     PartyMember* state;

@@ -36,4 +36,16 @@ void Area_GlowDraw(s32 brightness, s32 unused);
 void Area_DimPaletteFade(void);
 void Area_DimPaletteStart(void);
 
+void Area_ShardsEmit(void);
+void Area_ShardsEmitSlower(void);
+void Area_ShardsFade(void);
+void Area_ShardsStart(void);
+void Area_SparkDrift(void);
+void Area_SparkFly(void);
+void Area_SparkRun(void);
+void Area_SparkStart(void);
+void Area_AdvanceActorStepOp(void);
+void Area_GlowFadeOut(void);
+void Area_SpawnShardsOnFlag(void);
+
 #endif

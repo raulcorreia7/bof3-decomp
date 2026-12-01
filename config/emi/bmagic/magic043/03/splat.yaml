@@ -18,6 +18,7 @@ segments:
     align: 4
     subsegments:
       - [0x1088, bin, g_BMagicEffectModeHandlers]
-      - [0x108C, bin, ward_of_light_data]
+      - [0x108C, .data, ward_of_light_handlers]
+      - [0x109C, bin, D_801EFC9C]
       - [0x10A4, bin, D_801EFCA4]
   - [0x2EA4]

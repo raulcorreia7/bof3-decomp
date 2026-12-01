@@ -18,8 +18,8 @@ segments:
     align: 4
     subsegments:
       - [0x2154, bin, g_BMagicEffectModeHandlers]
-      - [0x2164, bin, g_BMagicCombustionActorStepHandlers]
-      - [0x217C, bin, g_BMagicCombustionShadowStepHandlers]
-      - [0x218C, bin, g_BMagicCombustionSparkStepHandlers]
-      - [0x2198, bin, g_BMagicCombustionWaveStepHandlers]
+      - [0x2164, .data, bmagic_combustion_actor_step_handlers]
+      - [0x217C, .data, bmagic_combustion_shadow_step_handlers]
+      - [0x218C, .data, bmagic_combustion_spark_step_handlers]
+      - [0x2198, .data, bmagic_combustion_wave_step_handlers]
   - [0x21AC]

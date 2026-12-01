@@ -36,7 +36,8 @@ segments:
     vram: 0x801FAEC0
     align: 4
     subsegments:
-      - [0x42C0, bin, g_SceneEntityTypeHandlers]
+      - [0x42C0, .data, scene_entity_type_handlers]
+      - [0x42CC, bin, D_801FAECC]
       - [0x42F0, .data, scene_frame_handlers]
       - [0x4324, bin, g_SceneActorDispatch]
   - [0x4398]

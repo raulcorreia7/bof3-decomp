@@ -68,4 +68,12 @@ void BMagic_SnapBuff(void);
 void BMagic_SnapStart(void);
 void Effect_Pause(void);
 
+void BMagic_SnapWaveBurst(void);
+void BMagic_SnapWaveStart(void);
+void BMagic_SnapWaveSwing(void);
+void Effect_CountUpWorkByteAndStep(void);
+void func_801EF484(void);
+void BMagic_SnapSparkLaunch(void);
+void func_801EFF88(void);
+
 #endif

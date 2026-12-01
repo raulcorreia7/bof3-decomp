@@ -239,7 +239,7 @@ MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
-MATCH static void func_801F77EC(void) {
+MATCH void func_801F77EC(void) {
     ScenePath* work;
     u8         i;
 
@@ -264,7 +264,7 @@ MATCH static void func_801F77EC(void) {
 
 /* Every 16 ticks, spawn a particle from the path origin toward each path point; then follow the focus and leave on the last tick. */
 /* func_801F78F4 */
-MATCH static void Scene_PathSpawnParticles(void) {
+MATCH void Scene_PathSpawnParticles(void) {
     /* FAKE: retail reserves 16 bytes of unused stack. */
     FAKE_STACK_PADS(u8, 16);
     ScenePath*     work;
@@ -297,7 +297,7 @@ MATCH static void Scene_PathSpawnParticles(void) {
 }
 
 /* func_801F7A64 */
-MATCH static void Scene_ClearActor_801F7A64(void) {
+MATCH void Scene_ClearActor_801F7A64(void) {
     Actor_Clear();
 }
 
@@ -306,7 +306,7 @@ MATCH static void Scene_RunActorMode_801F7A84(void) {
     SYS_DISPATCH_TASK(D_801FA1E4, 1, g_Self);
 }
 
-MATCH static void func_801F7AC8(void) {
+MATCH void func_801F7AC8(void) {
     Actor* work;
 
     Scene_ParticlesClear();
@@ -314,7 +314,7 @@ MATCH static void func_801F7AC8(void) {
     work->header.mode += 1;
 }
 
-MATCH static void func_801F7B00(void) {
+MATCH void func_801F7B00(void) {
     /* FAKE: unused frame, 16 bytes; `particle` and `shade` also stay uninitialized when the frame count skips the spawn, as in retail. */
     FAKE_STACK_PADS(u8, 16);
     SceneParticle* particle;
@@ -343,7 +343,7 @@ MATCH static void func_801F7B00(void) {
     }
 }
 
-MATCH static void func_801F7BC0(void) {
+MATCH void func_801F7BC0(void) {
     SceneParticle* particle;
     u8             i;
     s32            angle;
@@ -522,7 +522,7 @@ MATCH static void func_801F8034(s32 x, s32 y, s32 depth, s32 size, u32 tag) {
 }
 
 /* func_801F8124 */
-MATCH static void Scene_RunFrame(void) {
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
@@ -638,12 +638,12 @@ MATCH void Scene_ModeRun(void) {
 }
 
 /* func_801F8678 */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }
 
 /* Runs one step of the scena04 scenario script, picked by g_ScenarioState.step. */
 /* func_801F8680 */
-MATCH static void Scene_Mode1Run(void) {
+MATCH void Scene_Mode1Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {

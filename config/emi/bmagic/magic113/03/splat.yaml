@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x4, bin, g_BMagicNotingStepHandlers]
+      - [0x4, .data, bmagic_noting_step_handlers]
       - [0x24, c, noting]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -19,9 +19,9 @@ segments:
     subsegments:
       - [0x1F94, bin, g_BMagicEffectModeHandlers]
       - [0x1FA4, bin, g_BMagicNotingRingRadii]
-      - [0x1FAC, bin, g_BMagicNotingRingStepHandlers]
+      - [0x1FAC, .data, bmagic_noting_ring_step_handlers]
       - [0x1FB8, bin, g_BMagicNotingStarCorners]
-      - [0x1FC0, bin, g_BMagicNotingStarStepHandlers]
-      - [0x1FCC, bin, g_BMagicNotingWallStepHandlers]
-      - [0x1FD8, bin, g_BMagicNotingActorStepHandlers]
+      - [0x1FC0, .data, bmagic_noting_star_step_handlers]
+      - [0x1FCC, .data, bmagic_noting_wall_step_handlers]
+      - [0x1FD8, .data, bmagic_noting_actor_step_handlers]
   - [0x1FE4]

@@ -16,7 +16,7 @@ MATCH void BMagic_MagmaBreathTask(void) {
 }
 
 /* Clears the effect slots, centers the camera and reloads palette rows 2 and 26 of the work copy with the STP bit set. */
-MATCH static void func_801EED28(void) {
+MATCH void func_801EED28(void) {
     u16* dest;
     u16* src;
     u16* row_dest;
@@ -43,7 +43,7 @@ MATCH static void func_801EED28(void) {
 }
 
 /* func_801EEE50 */
-MATCH static void BMagic_MagmaBreathSpawn(void) {
+MATCH void BMagic_MagmaBreathSpawn(void) {
     u8 i;
     u8 slot;
 
@@ -62,7 +62,7 @@ MATCH static void BMagic_MagmaBreathSpawn(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-MATCH static void func_801EEF54(void) {
+MATCH void func_801EEF54(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;

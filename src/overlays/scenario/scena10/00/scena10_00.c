@@ -122,7 +122,7 @@ MATCH static void Scene_PartsWindowsShrink(void) {
 }
 
 /* func_801F74F8 */
-MATCH static void Scene_ClearActor(void) {
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -131,14 +131,14 @@ MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
-MATCH static void Scene_PartsBoardStart(void) {
+MATCH void Scene_PartsBoardStart(void) {
     SELF(Actor)->work[3] = 0x4E;
     Scene_PartsWindowsStart();
     SELF(Actor)->header.step = 0;
 }
 
 /* Item panel step: move the cursor, switch panel, or move one of the selected item into the stock at D_80144908. */
-MATCH static void Scene_PartsBoardSelect(void) {
+MATCH void Scene_PartsBoardSelect(void) {
     Scene_PartsBoardDrawWindow();
     if (g_PadStates[0].pressed & (PADLup | PADLdown)) {
         if (g_PadStates[0].pressed & PADLup) {
@@ -171,7 +171,7 @@ MATCH static void Scene_PartsBoardSelect(void) {
     }
 }
 
-MATCH static void Scene_PartsBoardShow(void) {
+MATCH void Scene_PartsBoardShow(void) {
     RectU16* rect;
 
     rect = &g_ItemWindowBoxes[2];
@@ -430,11 +430,11 @@ MATCH void Scene_ModeRun(void) {
 }
 
 /* func_801F86D0 */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }
 
 /* Runs one step of a scena10 scene script, picked by g_ScenarioState.step: spawns its actors, greys the palette and moves the camera. */
-MATCH static void Scene_Mode1Run(void) {
+MATCH void Scene_Mode1Run(void) {
     u32           row;
     u32           col;
     u32           row_base;
@@ -582,7 +582,7 @@ MATCH static void Scene_Mode1Run(void) {
 }
 
 /* Step script: the cutscene actors, timers and music cues that end with scene flag 8. */
-MATCH static void Scene_Mode2Run(void) {
+MATCH void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             func_801BE1B0(0);
@@ -854,7 +854,7 @@ MATCH static void Scene_Mode2Run(void) {
 }
 
 /* Step script: camera-actor cuts, the scene messages and the stream that end with scene flags 0xA and 0xB. */
-MATCH static void Scene_Mode3Run(void) {
+MATCH void Scene_Mode3Run(void) {
     s16 message;
 
     switch (g_ScenarioState.step) {
@@ -1042,7 +1042,7 @@ MATCH static void Scene_SpawnFromRecord(void) {
 }
 
 /* The scene's opening message handshake, its spawned actors and the map transition. */
-MATCH static void Scene_Mode4Run(void) {
+MATCH void Scene_Mode4Run(void) {
     u8 i;
     u8 message_index;
     u8 slot;
@@ -1219,7 +1219,7 @@ MATCH static s32 Scene_HasEnoughParts(void) {
     return 0;
 }
 
-MATCH static void Scene_Mode5Run(void) {
+MATCH void Scene_Mode5Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScriptVars[0] == 0x1F) {
@@ -1292,7 +1292,7 @@ MATCH static void Scene_Mode5Run(void) {
 }
 
 /* Scene 10's step script: one case per g_ScenarioState.step. */
-MATCH static void Scene_Mode6Run(void) {
+MATCH void Scene_Mode6Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -1887,7 +1887,7 @@ MATCH static void Scene_ShakeCameraY(void) {
     }
 }
 
-MATCH static void Scene_Mode7Run(void) {
+MATCH void Scene_Mode7Run(void) {
     u8 i;
 
     switch (g_ScenarioState.step) {
@@ -2025,7 +2025,7 @@ MATCH static void Scene_Mode7Run(void) {
     }
 }
 
-MATCH static void Scene_Mode10Run(void) {
+MATCH void Scene_Mode10Run(void) {
     if (g_ScenarioState.step == 1) {
         if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
             Scene_SetupParty(2);
@@ -2036,7 +2036,7 @@ MATCH static void Scene_Mode10Run(void) {
     }
 }
 
-MATCH static void Scene_Mode11Run(void) {
+MATCH void Scene_Mode11Run(void) {
     if (g_ScenarioState.step == 0x23) {
         Game_ClearScriptActive();
         Scene_SetupParty(4);
@@ -2046,7 +2046,7 @@ MATCH static void Scene_Mode11Run(void) {
     }
 }
 
-MATCH static void Scene_Mode12Run(void) {
+MATCH void Scene_Mode12Run(void) {
     u16* timer;
 
     switch (g_ScenarioState.step) {
@@ -2109,7 +2109,7 @@ MATCH static void Scene_Mode12Run(void) {
     }
 }
 
-MATCH static void func_801FCD80(void) {
+MATCH void func_801FCD80(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {

@@ -18,13 +18,13 @@ segments:
     align: 4
     subsegments:
       - [0x2040, bin, g_BMagicEffectModeHandlers]
-      - [0x2044, bin, g_BMagicMeteorStrikeStepHandlers]
+      - [0x2044, .data, bmagic_meteor_strike_step_handlers]
       - [0x2058, bin, g_BMagicMeteorStrikeFragmentTints]
       - [0x205C, bin, D_801F0C5C]
-      - [0x2060, bin, g_BMagicMeteorStrikeSlotModeHandlers]
+      - [0x2060, .data, bmagic_meteor_strike_slot_mode_handlers]
       - [0x2068, bin, g_BMagicMeteorStrikeFragmentRiseSpeeds]
-      - [0x2078, bin, g_BMagicMeteorStrikeFragmentStepHandlers]
-      - [0x2084, bin, g_BMagicMeteorStrikeRingStepHandlers]
+      - [0x2078, .data, bmagic_meteor_strike_fragment_step_handlers]
+      - [0x2084, .data, bmagic_meteor_strike_ring_step_handlers]
       - [0x2090, bin, D_801F0C92]
       - [0x2098, bin, D_801F0C98]
       - [0x20EC, bin, D_801F0CEC]

@@ -32,4 +32,8 @@ void Scene_ZigBoatPart2Run(void);
 void func_801F9184(void);
 void func_801FA3A4(void);
 
+s32  func_801F7104(void);
+void func_801F7178(void);
+void func_801F7200(void);
+
 #endif

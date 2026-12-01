@@ -10,4 +10,8 @@ extern Callback D_801F6DD0[];
 
 /* D_801F6DE0 */
 
+void Scene_ModeEnterArea(void);
+void Scene_ModeRun(void);
+void Scene_SelectFrameHandler1(void);
+
 #endif

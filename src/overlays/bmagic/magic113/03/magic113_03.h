@@ -80,4 +80,25 @@ extern Callback g_BMagicNotingActorStepHandlers[];
         work->header.step = work->header.step + 1;  \
     }
 
+void BMagic_NotingInit(void);
+void BMagic_NotingRelease(void);
+void BMagic_NotingSpawnActors(void);
+void BMagic_NotingSpawnRings(void);
+void BMagic_NotingSpawnStar(void);
+void BMagic_NotingSpawnWall(void);
+void BMagic_NotingWait(void);
+void Effect_CountDownAndMarkDamaged(void);
+void BMagic_NotingRingFade(void);
+void BMagic_NotingRingGrow(void);
+void BMagic_NotingRingHold(void);
+void BMagic_NotingStarFade(void);
+void BMagic_NotingStarGrow(void);
+void BMagic_NotingStarHold(void);
+void BMagic_NotingWallFade(void);
+void BMagic_NotingWallHold(void);
+void BMagic_NotingWallRise(void);
+void BMagic_NotingActorPlace(void);
+void BMagic_NotingActorPlay(void);
+void Effect_CountDownTimerStep(void);
+
 #endif

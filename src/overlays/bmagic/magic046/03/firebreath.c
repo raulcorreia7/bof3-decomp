@@ -143,7 +143,7 @@ MATCH static void BMagic_FirebreathBreathMoteRun(void) {
 }
 
 /* func_801EF3B8 */
-MATCH static void BMagic_FirebreathBreathMoteStart(void) {
+MATCH void BMagic_FirebreathBreathMoteStart(void) {
     PartyMember* member;
     PartyMember* actor;
     s32          angle;
@@ -182,7 +182,7 @@ MATCH static void BMagic_FirebreathBreathMoteStart(void) {
 }
 
 /* func_801EF540 */
-MATCH static void BMagic_FirebreathBreathMoteFlow(void) {
+MATCH void BMagic_FirebreathBreathMoteFlow(void) {
     s32 angle;
     s32 phase;
     u8  count;
@@ -203,7 +203,7 @@ MATCH static void BMagic_FirebreathBreathMoteFlow(void) {
 }
 
 /* func_801EF660 */
-MATCH static void BMagic_FirebreathBreathMoteFade(void) {
+MATCH void BMagic_FirebreathBreathMoteFade(void) {
     s32 angle;
     s32 phase;
     u8  timer_next;

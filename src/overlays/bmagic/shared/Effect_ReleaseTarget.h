@@ -1,6 +1,6 @@
 /* Releases the battle effect target when the timer expires. */
 /* func_801EF324 (magic097), func_801EF334 (magic098) */
-MATCH static void Effect_ReleaseTarget(void) {
+MATCH void Effect_ReleaseTarget(void) {
     u8 count;
 
     SELF(PartyMember)->param.tick += 1;

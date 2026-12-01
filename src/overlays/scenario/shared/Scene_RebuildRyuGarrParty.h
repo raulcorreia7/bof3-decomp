@@ -1,6 +1,6 @@
 /* Rebuilds the three-member party around the fixed members Ryu (adult) and Garr. */
 /* func_801FDF54 (scena09), func_801FE4F0 (scena10) */
-MATCH static void Scene_RebuildRyuGarrParty(void) {
+MATCH void Scene_RebuildRyuGarrParty(void) {
     s32 slot;
     u8  character;
     u8  id;

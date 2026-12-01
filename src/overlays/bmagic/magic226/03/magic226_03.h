@@ -43,4 +43,18 @@ extern StepHandlers3 D_801EEC04;
 /* func_801EFD84 */
 void                 BMagic_MeteorStrikeSlotUpdate(void);
 
+void BMagic_MeteorStrikeEnd(void);
+void BMagic_MeteorStrikeFall(void);
+void BMagic_MeteorStrikeStart(void);
+void Effect_StartTint(void);
+void Effect_SwingCameraAngle(void);
+void BMagic_MeteorStrikeFragmentUpdate(void);
+void BMagic_MeteorStrikeRingUpdate(void);
+void BMagic_MeteorStrikeFragmentFall(void);
+void BMagic_MeteorStrikeFragmentLaunch(void);
+void BMagic_MeteorStrikeFragmentRise(void);
+void BMagic_MeteorStrikeRingFade(void);
+void BMagic_MeteorStrikeRingPlace(void);
+void BMagic_MeteorStrikeRingRise(void);
+
 #endif

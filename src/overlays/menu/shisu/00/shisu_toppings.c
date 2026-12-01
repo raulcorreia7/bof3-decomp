@@ -219,7 +219,7 @@ MATCH void Menu_RunShisuTask3(void) {
     func_801D3320(g_UIPanelCurrent);
 }
 
-MATCH static void func_801D32A0(void) {
+MATCH void func_801D32A0(void) {
     u16 x;
 
     x                        = g_UIPanelCurrent->pos.vx - 0x20;
@@ -231,7 +231,7 @@ MATCH static void func_801D32A0(void) {
 }
 
 /* func_801D32E0 */
-MATCH static void UI_PanelSetPosX_801D32E0(void) {
+MATCH void UI_PanelSetPosX_801D32E0(void) {
     u16 next_pos;
 
     next_pos                 = g_UIPanelCurrent->pos.vx + 0x20;

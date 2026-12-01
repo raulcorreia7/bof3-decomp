@@ -22,6 +22,7 @@ segments:
     align: 4
     subsegments:
       - [0x1500, bin, g_PlCharGarrRouteModeHandlers]
+      - [0x150C, .data, plchar_handlers]
       - [0x1514, bin, g_PlCharRyuAdultRouteModeHandlers]
       - [0x1520, .data, plchar_walk_probe_mode_handlers]
   - [0x1544]

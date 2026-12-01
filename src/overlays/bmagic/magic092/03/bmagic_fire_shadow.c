@@ -49,7 +49,7 @@ MATCH void BMagic_FireblastSlotUpdate(void) {
 }
 
 /* func_801EF840 */
-MATCH static void BMagic_FireblastFlameUpdate(void) {
+MATCH void BMagic_FireblastFlameUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicFireblastFlameStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -60,7 +60,7 @@ MATCH static void BMagic_FireblastFlameUpdate(void) {
 #include "overlays/bmagic/shared/Effect_StartAtTarget.h"
 
 /* func_801EF940 */
-MATCH static void BMagic_FireblastFlameGrow(void) {
+MATCH void BMagic_FireblastFlameGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(4, 0x11);
 }
 
@@ -73,7 +73,7 @@ MATCH static void BMagic_FireblastFlameGrow(void) {
 #include "overlays/bmagic/shared/Effect_DrawFlameColumn.h"
 
 /* func_801F0260 */
-MATCH static void BMagic_FireblastGlowUpdate(void) {
+MATCH void BMagic_FireblastGlowUpdate(void) {
     PartyMember* work;
     u16          x;
     u16          y;
@@ -99,7 +99,7 @@ MATCH static void BMagic_FireblastGlowUpdate(void) {
 #include "overlays/bmagic/shared/Effect_AppearAtTarget.h"
 
 /* func_801F038C */
-MATCH static void BMagic_FireblastGlowGrow(void) {
+MATCH void BMagic_FireblastGlowGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(2, 0x10);
 }
 

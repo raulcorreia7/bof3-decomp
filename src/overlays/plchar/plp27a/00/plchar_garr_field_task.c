@@ -11,7 +11,7 @@ MATCH void PlChar_RunGarrFieldTaskMode(void) {
 /* func_801CE654 */
 #include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
 
-MATCH static void PlChar_RunGarrFieldTask(void) {
+MATCH void PlChar_RunGarrFieldTask(void) {
     PLCHAR_RUN_GARR_FIELD_TASK(func_801CEAE0);
 }
 

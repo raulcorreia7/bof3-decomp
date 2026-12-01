@@ -22,4 +22,9 @@ void BMagic_WardOfLightFade(void);
 void func_801EED30(void);
 void func_801EEEF0(void);
 
+void BMagic_WardOfLightMoteFly(void);
+void BMagic_WardOfLightMoteGrow(void);
+void BMagic_WardOfLightMoteLaunch(void);
+void func_801EF64C(void);
+
 #endif

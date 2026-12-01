@@ -161,7 +161,7 @@ MATCH static void BMagic_RagnarokSpriteChild(void) {
 #include "overlays/bmagic/shared/Effect_CountDownTimerStep.h"
 
 /* func_801EF528 */
-MATCH static void BMagic_RagnarokSpriteInit(void) {
+MATCH void BMagic_RagnarokSpriteInit(void) {
     PartyMember* work;
     PartyMember* next;
 
@@ -195,7 +195,7 @@ MATCH static void BMagic_RagnarokSpriteInit(void) {
 }
 
 /* func_801EF648 */
-MATCH static void BMagic_RagnarokSpriteRise(void) {
+MATCH void BMagic_RagnarokSpriteRise(void) {
     PartyMember* work;
 
     SELF(PartyMember)->screen_x.value = (RANDOM_MASK(3)) + 0x9F;
@@ -208,7 +208,7 @@ MATCH static void BMagic_RagnarokSpriteRise(void) {
 }
 
 /* func_801EF6B4 */
-MATCH static void BMagic_RagnarokSpriteClimb(void) {
+MATCH void BMagic_RagnarokSpriteClimb(void) {
     u16 position;
 
     SELF(PartyMember)->screen_x.value = RANDOM_MASK(3) + 0x9F;
@@ -221,7 +221,7 @@ MATCH static void BMagic_RagnarokSpriteClimb(void) {
 }
 
 /* func_801EF740 */
-MATCH static void BMagic_RagnarokSpriteLeave(void) {
+MATCH void BMagic_RagnarokSpriteLeave(void) {
     u16 position;
 
     SELF(PartyMember)->screen_x.value = RANDOM_MASK(3) + 0x9F;
@@ -244,7 +244,7 @@ MATCH static void func_801EF7B4(void) {
 }
 
 /* func_801EF844 */
-MATCH static void BMagic_RagnarokRingInit(void) {
+MATCH void BMagic_RagnarokRingInit(void) {
     PartyMember* member;
 
     member              = SELF(PartyMember);
@@ -259,7 +259,7 @@ MATCH static void BMagic_RagnarokRingInit(void) {
 }
 
 /* func_801EF8C0 */
-MATCH static void BMagic_RagnarokRingGrow(void) {
+MATCH void BMagic_RagnarokRingGrow(void) {
     PartyMember* member;
 
     member = SELF(PartyMember);
@@ -320,7 +320,7 @@ MATCH static void BMagic_RagnarokSparkRun(void) {
 }
 
 /* func_801F0040 */
-MATCH static void BMagic_RagnarokSparkInit(void) {
+MATCH void BMagic_RagnarokSparkInit(void) {
     PartyMember* work;
     s32*         channel;
 
@@ -334,7 +334,7 @@ MATCH static void BMagic_RagnarokSparkInit(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801F00D8(void) {
+MATCH void func_801F00D8(void) {
     PartyMember* work;
 
     work            = SELF(PartyMember);

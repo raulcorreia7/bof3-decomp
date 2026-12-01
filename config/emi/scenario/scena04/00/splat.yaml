@@ -21,9 +21,12 @@ segments:
     align: 4
     subsegments:
       - [0x3580, bin, g_SceneEntityDispatch]
-      - [0x3598, bin, g_SceneActorModeHandlers]
+      - [0x3598, .data, scene_actor_mode_handlers]
+      - [0x35A4, bin, D_801FA1A4]
+      - [0x35E4, .data, scene_frame_handlers_2]
       - [0x3604, .data, scene_frame_handlers]
-      - [0x3610, bin, g_SceneStateHandlers]
+      - [0x3610, .data, scene_state_handlers]
+      - [0x361C, bin, D_801FA21C]
       - [0x3624, bin, g_SceneActorDispatch]
       - [0x3628, bin, g_ScenePositions]
       - [0x3630, bin, g_ScenePositionDispatch]

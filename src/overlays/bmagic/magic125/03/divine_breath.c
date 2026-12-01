@@ -48,7 +48,7 @@ MATCH static void BMagic_DivineBreathStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEF04 */
-MATCH static void BMagic_DivineBreathBeamRun(void) {
+MATCH void BMagic_DivineBreathBeamRun(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 2), 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x1) == 0) {
@@ -84,7 +84,7 @@ MATCH void BMagic_DivineBreathBeamPlace(void) {
 }
 
 /* func_801EF0F8 */
-MATCH static void Effect_Rise(void) {
+MATCH void Effect_Rise(void) {
     PartyMember* work  = SELF(PartyMember);
     u8           timer = work->timer - 1;
     work->timer        = timer;
@@ -185,12 +185,12 @@ MATCH static void BMagic_DivineBreathBeamDrawWall(void) {
 /* BMagic_DivineBreathBeamWallRun */
 /* BMagic_DivineBreathBeamWallRun */
 /* func_801EF808 */
-MATCH static void BMagic_DivineBreathBeamWallRun(void) {
+MATCH void BMagic_DivineBreathBeamWallRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801F05EC, BMagic_DivineBreathBeamDrawWall);
 }
 
 /* func_801EF890 */
-MATCH static void BMagic_DivineBreathBurstWait(void) {
+MATCH void BMagic_DivineBreathBurstWait(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -211,7 +211,7 @@ MATCH static void BMagic_DivineBreathBurstWait(void) {
 }
 
 /* func_801EF960 */
-MATCH static void BMagic_DivineBreathBurstShrink(void) {
+MATCH void BMagic_DivineBreathBurstShrink(void) {
     PartyMember* battler;
     s32          speed;
     u8           i;
@@ -238,7 +238,7 @@ MATCH static void BMagic_DivineBreathBurstShrink(void) {
     }
 }
 
-MATCH static void func_801EFAB0(void) {
+MATCH void func_801EFAB0(void) {
     s32 level;
     u8  counter;
 
@@ -262,7 +262,7 @@ MATCH static void BMagic_DispatchEffectModeAt8(void) {
 }
 
 /* func_801EFB8C */
-MATCH static void BMagic_DivineBreathMoteRun(void) {
+MATCH void BMagic_DivineBreathMoteRun(void) {
     s32 tpage;
 
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 9), SELF(PartyMember)->header.step);
@@ -280,7 +280,7 @@ MATCH static void BMagic_DivineBreathMoteRun(void) {
 }
 
 /* func_801EFCE4 */
-MATCH static void BMagic_DivineBreathMoteLaunch(void) {
+MATCH void BMagic_DivineBreathMoteLaunch(void) {
     s32 phase;
 
     if (--SELF(PartyMember)->arg.count == 0) {
@@ -305,7 +305,7 @@ MATCH static void BMagic_DivineBreathMoteLaunch(void) {
 
 /* Orbits the effect around its battler, the radius shrinking each frame, and releases the battler once the radius is gone. */
 /* func_801EFE8C */
-MATCH static void BMagic_DivineBreathMoteOrbit(void) {
+MATCH void BMagic_DivineBreathMoteOrbit(void) {
     s32 phase;
 
     SELF(PartyMember)->arg.count += 1;

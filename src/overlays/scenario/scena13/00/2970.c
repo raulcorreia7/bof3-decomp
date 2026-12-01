@@ -4,7 +4,7 @@
 static void Scene_PulseVoiceVolume(u16 phase);
 
 /* func_801F9570 */
-MATCH static void Scene_Mode4Run(void) {
+MATCH void Scene_Mode4Run(void) {
     u8* state;
 
     switch (g_ScenarioState.step) {
@@ -125,7 +125,7 @@ MATCH static void Scene_Mode4Run(void) {
 }
 
 /* func_801F9A44 */
-MATCH static void Scene_Mode5Run(void) {
+MATCH void Scene_Mode5Run(void) {
     u8   index;
     u32  angle;
     u32* angle_cell;

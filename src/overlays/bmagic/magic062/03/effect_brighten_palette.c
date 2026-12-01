@@ -84,7 +84,7 @@ static void BMagic_CelerityAuraDrawSpokes();
 static void BMagic_CelerityAuraDrawRing(void);
 
 /* func_801EF508 */
-MATCH static void BMagic_CelerityAuraRun(void) {
+MATCH void BMagic_CelerityAuraRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicCelerityAuraStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
@@ -177,7 +177,7 @@ MATCH static void BMagic_CelerityAuraDrawRing(void) {
 }
 
 /* func_801EFBBC */
-MATCH static void BMagic_DispatchEffectStepAt5(void) {
+MATCH void BMagic_DispatchEffectStepAt5(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), 2, g_Self);
 }
 
@@ -185,7 +185,7 @@ MATCH static void BMagic_DispatchEffectStepAt5(void) {
 
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.h"
 
-MATCH static void func_801EFD80(void) {
+MATCH void func_801EFD80(void) {
     s32          timer;
     s32          vel;
     PartyMember* task;
@@ -212,7 +212,7 @@ MATCH static void func_801EFD80(void) {
     }
 }
 
-MATCH static void func_801EFE74(void) {
+MATCH void func_801EFE74(void) {
     s32          timer;
     s32          vel;
     PartyMember* task;

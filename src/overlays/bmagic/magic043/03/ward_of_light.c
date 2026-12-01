@@ -140,7 +140,7 @@ MATCH static void BMagic_WardOfLightMoteRun(void) {
 }
 
 /* func_801EF42C */
-MATCH static void BMagic_WardOfLightMoteLaunch(void) {
+MATCH void BMagic_WardOfLightMoteLaunch(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -164,7 +164,7 @@ MATCH static void BMagic_WardOfLightMoteLaunch(void) {
 }
 
 /* func_801EF55C */
-MATCH static void BMagic_WardOfLightMoteGrow(void) {
+MATCH void BMagic_WardOfLightMoteGrow(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
     SELF(PartyMember)->arg.count += 1;
@@ -175,7 +175,7 @@ MATCH static void BMagic_WardOfLightMoteGrow(void) {
 }
 
 /* func_801EF5E0 */
-MATCH static void BMagic_WardOfLightMoteFly(void) {
+MATCH void BMagic_WardOfLightMoteFly(void) {
     PartyMember* member;
     u8           count;
 
@@ -189,7 +189,7 @@ MATCH static void BMagic_WardOfLightMoteFly(void) {
     }
 }
 
-MATCH static void func_801EF64C(void) {
+MATCH void func_801EF64C(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
     SELF(PartyMember)->arg.count += 1;

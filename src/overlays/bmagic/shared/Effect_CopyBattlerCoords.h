@@ -14,6 +14,6 @@
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;  \
     } while (0)
 
-MATCH static void Effect_CopyBattlerCoords(void) {
+MATCH void Effect_CopyBattlerCoords(void) {
     BMAGIC_COPY_BATTLER_COORDS();
 }

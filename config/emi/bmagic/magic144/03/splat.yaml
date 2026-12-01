@@ -19,9 +19,9 @@ segments:
     align: 4
     subsegments:
       - [0x18D0, bin, g_BMagicEffectModeHandlers]
-      - [0x18D4, bin, g_BMagicWallOfFireTargetStepHandlers]
-      - [0x18E4, bin, g_BMagicWallOfFireSlotModeHandlers]
-      - [0x18EC, bin, g_BMagicWallOfFireFlameStepHandlers]
-      - [0x18FC, bin, g_BMagicWallOfFireGlowStepHandlers]
+      - [0x18D4, .data, bmagic_wall_of_fire_target_step_handlers]
+      - [0x18E4, .data, bmagic_wall_of_fire_slot_mode_handlers]
+      - [0x18EC, .data, bmagic_wall_of_fire_flame_step_handlers]
+      - [0x18FC, .data, bmagic_wall_of_fire_glow_step_handlers]
       - [0x190C, bin, g_BMagicWallOfFireEffects]
   - [0x2F8C]

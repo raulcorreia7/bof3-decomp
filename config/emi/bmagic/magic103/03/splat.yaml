@@ -17,10 +17,10 @@ segments:
     align: 4
     subsegments:
       - [0x1B94, bin, g_BMagicEffectModeHandlers]
-      - [0x1BA0, bin, g_BMagicSimoonDomeStepHandlers]
+      - [0x1BA0, .data, bmagic_simoon_dome_step_handlers]
       - [0x1BAC, bin, g_BMagicSimoonGlowOffsets]
       - [0x1BB0, bin, D_801F07B0]
       - [0x1BB4, bin, D_801F07B4]
-      - [0x1BC4, bin, g_BMagicSimoonGlowStepHandlers]
-      - [0x1BD4, bin, g_BMagicSimoonShadowStepHandlers]
+      - [0x1BC4, .data, bmagic_simoon_glow_step_handlers]
+      - [0x1BD4, .data, bmagic_simoon_shadow_step_handlers]
   - [0x1BE4]

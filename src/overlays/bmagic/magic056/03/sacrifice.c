@@ -98,7 +98,7 @@ MATCH static void BMagic_SacrificeDomeUpdate(void) {
 #include "overlays/bmagic/shared/Effect_CopyBattlerCoords.h"
 
 /* func_801EF2DC */
-MATCH static void BMagic_SacrificeDomeExpand(void) {
+MATCH void BMagic_SacrificeDomeExpand(void) {
     u8 counter;
 
     if (SELF(PartyMember)->arg.count == 4) {
@@ -113,7 +113,7 @@ MATCH static void BMagic_SacrificeDomeExpand(void) {
 }
 
 /* func_801EF37C */
-MATCH static void BMagic_SacrificeDomeEnd(void) {
+MATCH void BMagic_SacrificeDomeEnd(void) {
     u8 count;
 
     g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->arg.count * 4) + 0x120;
@@ -201,12 +201,12 @@ MATCH static void BMagic_SacrificeShadowUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeShadowStepHandlers, BMagic_SacrificeDrawShadow);
 }
 
-MATCH static void Effect_CopyBattlerCoords_801EFAD8(void) {
+MATCH void Effect_CopyBattlerCoords_801EFAD8(void) {
     BMAGIC_COPY_BATTLER_COORDS();
 }
 
 /* func_801EFB38 */
-MATCH static void BMagic_SacrificeShadowGrow(void) {
+MATCH void BMagic_SacrificeShadowGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -267,7 +267,7 @@ MATCH void BMagic_SacrificeCloneUpdate(void) {
 }
 
 /* func_801EFFE8 */
-MATCH static void BMagic_SacrificeCloneStart(void) {
+MATCH void BMagic_SacrificeCloneStart(void) {
     SELF(PartyMember)->unk_27 = BATTLE_ACTIVE_WORK->unk_27;
     SELF(PartyMember)->header.step++;
 }
@@ -275,7 +275,7 @@ MATCH static void BMagic_SacrificeCloneStart(void) {
 #include "overlays/bmagic/shared/Effect_PrimeTintOnScriptReady.h"
 
 /* func_801F00C8 */
-MATCH static void BMagic_SacrificeCloneHide(void) {
+MATCH void BMagic_SacrificeCloneHide(void) {
     PartyMember* work;
     PartyMember* source;
 
@@ -291,7 +291,7 @@ MATCH static void BMagic_SacrificeCloneHide(void) {
 }
 
 /* func_801F0178 */
-MATCH static void BMagic_SacrificeCloneShow(void) {
+MATCH void BMagic_SacrificeCloneShow(void) {
     SELF(PartyMember)->unk_5D += 0x10;
     SELF(PartyMember)->unk_5E += 0x10;
     SELF(PartyMember)->unk_5F += 0x10;
@@ -304,7 +304,7 @@ MATCH static void BMagic_SacrificeCloneShow(void) {
 }
 
 /* func_801F023C */
-MATCH static void BMagic_SacrificeCloneCast(void) {
+MATCH void BMagic_SacrificeCloneCast(void) {
     PartyMember* saved;
     PartyMember* task;
     u8           slot;
@@ -343,7 +343,7 @@ MATCH static void BMagic_SacrificeCloneCast(void) {
 }
 
 /* func_801F042C */
-MATCH static void BMagic_SacrificeCloneHold(void) {
+MATCH void BMagic_SacrificeCloneHold(void) {
     u8 count;
 
     Script_AnimStepLoop();
@@ -360,7 +360,7 @@ MATCH static void BMagic_SacrificeCloneHold(void) {
 }
 
 /* func_801F04EC */
-MATCH static void BMagic_SacrificeCloneVanish(void) {
+MATCH void BMagic_SacrificeCloneVanish(void) {
     PartyMember* member;
     PartyMember* work;
 
@@ -391,7 +391,7 @@ MATCH static void BMagic_SacrificeCloneVanish(void) {
 }
 
 /* func_801F0658 */
-MATCH static void BMagic_SacrificeCloneReturn(void) {
+MATCH void BMagic_SacrificeCloneReturn(void) {
     if (g_BattleEffectBattler->param.tick == 1) {
         SELF(PartyMember)->unk_5D += 0x10;
         SELF(PartyMember)->unk_5E += 0x10;
@@ -404,6 +404,6 @@ MATCH static void BMagic_SacrificeCloneReturn(void) {
 }
 
 /* func_801F0724 */
-MATCH static void Effect_End(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }

@@ -19,9 +19,9 @@ segments:
     align: 4
     subsegments:
       - [0x1BBC, bin, g_BMagicEffectModeHandlers]
-      - [0x1BC0, bin, g_BMagicFireblastTargetStepHandlers]
-      - [0x1BD0, bin, g_BMagicFireblastSlotModeHandlers]
-      - [0x1BD8, bin, g_BMagicFireblastFlameStepHandlers]
-      - [0x1BE8, bin, g_BMagicFireblastGlowStepHandlers]
+      - [0x1BC0, .data, bmagic_fireblast_target_step_handlers]
+      - [0x1BD0, .data, bmagic_fireblast_slot_mode_handlers]
+      - [0x1BD8, .data, bmagic_fireblast_flame_step_handlers]
+      - [0x1BE8, .data, bmagic_fireblast_glow_step_handlers]
       - [0x1BF8, bin, g_BMagicFireblastEffects]
   - [0x3278]

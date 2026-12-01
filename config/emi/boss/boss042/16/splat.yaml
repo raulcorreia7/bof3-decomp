@@ -22,4 +22,5 @@ segments:
     subsegments:
       - [0x190, bin, boss042_16_data]
       - [0x1A4, bin, g_BossModeHandlers]
+      - [0x1D4, .data, boss042_16_handlers]
   - [0x1E0]

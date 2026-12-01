@@ -16,4 +16,12 @@ extern Callback      D_801EF8A4[];
 /* The per-ticker position offset BMagic_ChlorineCloudStart adds to the selected actor. */
 extern Vec3S32       D_801EF8B0[];
 
+void BMagic_ChlorineCopyPlay(void);
+void Effect_End(void);
+void Effect_SetDuration(void);
+void func_801EF814(void);
+void BMagic_ChlorineCloudStart(void);
+void Effect_CountDownTimer(void);
+void Effect_CountUpTimersByTwoNextStep(void);
+
 #endif

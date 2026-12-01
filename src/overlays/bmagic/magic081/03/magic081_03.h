@@ -27,4 +27,12 @@ void BMagic_RottenBreathMoteFly(void);
 void BMagic_RottenBreathMoteStart(void);
 void BMagic_RottenBreathMoteSwirl(void);
 
+void BMagic_RottenBreathCloudSpawn(void);
+void BMagic_RottenBreathCloudSpawnMotes(void);
+void BMagic_RottenBreathCloudStart(void);
+void BMagic_RottenBreathEnd(void);
+void BMagic_RottenBreathStart(void);
+void BMagic_RottenBreathWaitScript(void);
+void Effect_TickOnZeroTick(void);
+
 #endif

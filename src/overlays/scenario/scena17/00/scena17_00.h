@@ -50,4 +50,31 @@ void Scene_ModeIdle_801F9720(void);
 void Scene_SetPartyRyuYoungTeepoRei(void);
 void Scene_UpdateSaveMenu(void);
 
+void Scene_EndingRollRun(void);
+void Scene_EndingRunPartOne(void);
+void Scene_EndingRunPartTwo(void);
+void Scene_EndingRunStage(void);
+void Scene_EndingSaveSnapshot(void);
+void Scene_EndingWaitThenPlayBgm(void);
+void Scene_EnterSaveArea(void);
+void Scene_ModeIdle_801F78D8(void);
+void Scene_ModeRun(void);
+void Scene_StartEndingXA(void);
+void Scene_WaitEndingXA(void);
+void func_801F7924(void);
+void func_801F79AC(void);
+void func_801F7A84(void);
+void func_801F7B20(void);
+void func_801F7B88(void);
+void func_801F7BC0(void);
+void func_801F7C14(void);
+void func_801F7C6C(void);
+void func_801F7D08(void);
+void func_801F7DF4(void);
+void func_801F7E9C(void);
+void func_801F7F04(void);
+void func_801F7F3C(void);
+void func_801F7F94(void);
+void func_801F7FF0(void);
+
 #endif
