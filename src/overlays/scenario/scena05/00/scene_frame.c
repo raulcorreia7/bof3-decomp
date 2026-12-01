@@ -2,7 +2,7 @@
 #include "scena05_00.h"
 #include "area/map.h"
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
@@ -166,7 +166,7 @@ MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F7AC8 */
 MATCH void Scene_ModeEnterArea(void) {
@@ -399,7 +399,7 @@ MATCH void Scene_ModeEnterArea(void) {
     g_ScenarioState.mode_02 = 2;
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F83EC */
 MATCH void Scene_ModeRun(void) {

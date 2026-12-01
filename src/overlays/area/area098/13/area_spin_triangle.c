@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 #include "area/map.h"
 
-#include "shared/Area_DrawSpinTriangle.h"
+#include "overlays/area/shared/Area_DrawSpinTriangle.h"
 
 MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
     Area_DrawSpinTriangleOn(spin, 2);

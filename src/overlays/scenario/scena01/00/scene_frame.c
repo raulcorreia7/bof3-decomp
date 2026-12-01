@@ -2,8 +2,8 @@
 #include "scena01_00.h"
 #include "area/map.h"
 
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 static void func_801F7678(s32);
 static void func_801F7DCC(s32 red, s32 green, s32 blue);
@@ -502,8 +502,8 @@ MATCH void func_801F8050(void) {
     g_ScenarioState.mode_02 = 2;
 }
 
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8AA0 */
 MATCH void Scene_ModeRun(void) {
@@ -799,8 +799,8 @@ MATCH static void func_801F8F34(void) {
     }
 }
 
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F986C */
 MATCH static void Scene_ModeIdle_801F986C(void) {

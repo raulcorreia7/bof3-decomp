@@ -114,16 +114,16 @@ MATCH static void Scene_FarmPart2Run(void) {
     }
 }
 
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801FC890 */
 MATCH static void Scene_ModeIdle_801FC890(void) {
 }
 
 #include "shared/etc.h"
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801FC898 */
 MATCH static void Scene_FarmPart4Run(void) {
@@ -243,8 +243,8 @@ MATCH static void Scene_FarmPart4Run(void) {
     }
 }
 
-#include "overlays/area/shared/Area_DrawDimQuad.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Area_DrawDimQuad.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801FCC24 */
 MATCH static void Scene_FarmPart5Run(void) {

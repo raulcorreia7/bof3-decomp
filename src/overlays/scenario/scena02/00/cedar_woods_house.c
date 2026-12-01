@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 #include "shared/etc.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F936C */
 MATCH static void Scene_CedarWoodsHouseRun(void) {

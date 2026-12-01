@@ -2,7 +2,7 @@
 #include "scena05_00.h"
 #include "area/map.h"
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 MATCH void func_801FC380(void) {
     switch (g_ScenarioState.step) {
@@ -83,7 +83,7 @@ MATCH void func_801FC380(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 MATCH void func_801FC6A8(void) {
     u8* state;

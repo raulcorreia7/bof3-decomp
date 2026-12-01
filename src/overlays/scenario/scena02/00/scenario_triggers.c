@@ -186,7 +186,7 @@ MATCH static void func_801FB868(void) {
 }
 
 #include "shared/etc.h"
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 MATCH static void func_801FBC6C(void) {
     switch (g_ScenarioState.step) {
@@ -319,7 +319,7 @@ reset:
     SCENARIO_RETURN_TO_START();
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 static void Scene_ManorAreaPart2Begin(void);
 
