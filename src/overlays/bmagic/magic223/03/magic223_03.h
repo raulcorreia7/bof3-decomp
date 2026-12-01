@@ -34,4 +34,6 @@ void BMagic_TempestGustDrift(void);
 void BMagic_TempestGustLaunch(void);
 void BMagic_TempestGustSweep(void);
 
+void BMagic_TempestGustStep(void);
+
 #endif
