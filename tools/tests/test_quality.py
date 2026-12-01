@@ -165,3 +165,15 @@ def test_literal_args_counts_bare_literals_at_enum_parameters() -> None:
     assert rows["src/a/x.c"]["literal_args"] == 2
     assert quality.literal_args(body, {"Plain_Set": (1,)}) == 1
     assert quality.literal_args(body, {}) == 0
+
+
+def test_packed_counts_arrays_that_hold_four_retail_addresses() -> None:
+    as_bytes = "u8 D_801F0000[16] = {0xA0, 0x2C, 0x1F, 0x80, 0x64, 0x2E, 0x1F, 0x80, 0xA4, 0x2F, 0x1F, 0x80, 0x20, 0x30, 0x1F, 0x80};\n"
+    as_words = "s32 Table[4] = {-2145428224, -2145428220, -2145428216, -2145428212};\n"
+    as_hex = "u32 Other[4] = {0x801F2CA0, 0x801F2E64, 0x801F2FA4, 0x801F3020};\n"
+    few = "u32 Few[3] = {0x801F2CA0, 0x801F2E64, 0x10101010};\n"
+    flags = "u8 Flags[16] = {0x80, 0x00, 0x00, 0x80, 0x80, 0x01, 0x00, 0x00, 1, 2, 3, 4, 5, 6, 7, 8};\n"
+    assert row(as_bytes)["packed"] == 1
+    assert row(as_words)["packed"] == 1
+    assert row(as_hex)["packed"] == 1
+    assert row(few + flags)["packed"] == 0
