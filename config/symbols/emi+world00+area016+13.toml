@@ -27,7 +27,7 @@ Area_StepStreamSetDrawMode = { addr = 0x801F4740, source = "Calls Script_AnimSte
 g_AreaCellCodeStepHandlers = { addr = 0x801F5100, source = "table Area_StepByCellCode dispatches by the cell code" }
 g_AreaStepHandlers = { addr = 0x801F511C, source = "table Area_RunStep dispatches by header.step" }
 g_AreaSubStepHandlers = { addr = 0x801F512C, source = "table Area_RunSubStep dispatches by unk_03" }
-g_AreaModeHandlers = { addr = 0x801F51AC, source = "table Area_RunMode dispatches by header.mode" }
+g_AreaFlockModeHandlers = { addr = 0x801F51AC, source = "table Area_RunMode dispatches by header.mode" }
 g_FlockVelocity = { addr = 0x801F51B8, source = "Velocity per facing of the world map flock (x, y), read by Actor_StartFlying." }
 g_FlockScript = { addr = 0x801F51C8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Actor_StartFlying." }
 g_AreaMode2Handlers = { addr = 0x801F51D0, source = "table Area_RunMode2 dispatches by header.mode" }

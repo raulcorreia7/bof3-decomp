@@ -17,7 +17,7 @@ MATCH void func_801F40C4(s16 x, s16 y) {
 
 /* func_801F4178 */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaFlockModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_SpawnFlock.h"

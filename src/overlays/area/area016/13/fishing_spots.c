@@ -56,12 +56,7 @@ Callback D_801F5114[2] = {
     func_801F34A0,
 };
 
-Callback g_AreaStepHandlers[4] = {
-    Actor_SlideScreenLeft,
-    Actor_SlideScreenX,
-    Area_Update,
-    Area_SlideHUDBannerLeft,
-};
+#include "overlays/area/shared/g_AreaStepHandlers.h"
 
 Callback g_AreaSubStepHandlers[4] = {
     Actor_SetScreenBottom,
@@ -88,11 +83,7 @@ WorldMapMarker D_801F5194[6] = {
 };
 /* clang-format on */
 
-Callback g_AreaModeHandlers[3] = {
-    Actor_SpawnFlock,
-    Actor_StartFlying,
-    Actor_Fly,
-};
+#include "overlays/area/shared/g_AreaFlockModeHandlers.h"
 
 /* Spawn offsets selected by the work byte at +0x08. */
 Vec2U16 g_FlockVelocity[4] = {
