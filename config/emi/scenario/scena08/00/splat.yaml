@@ -32,7 +32,7 @@ segments:
       - [0x7C94, bin, g_SceneEntityDispatch]
       - [0x7CA0, bin, g_SceneActorModeHandlers]
       - [0x7CD8, bin, g_SceneActorStepHandlers]
-      - [0x7D64, bin, g_SceneFrameHandlers]
+      - [0x7D64, .data, scene_frame_handlers]
       - [0x7D70, bin, g_SceneStateHandlers]
       - [0x7DC0, bin, g_SceneActorDispatch]
       - [0x7E6C, bin, scena08_00_data]

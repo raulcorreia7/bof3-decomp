@@ -194,4 +194,8 @@ extern u8       g_ScenePositions;
 /* D_801FDFA8 */
 extern Callback g_ScenePositionDispatch[];
 
+void Scene_ModeEnterArea(void);
+void Scene_ModeRun(void);
+void func_801FA698(void);
+
 #endif

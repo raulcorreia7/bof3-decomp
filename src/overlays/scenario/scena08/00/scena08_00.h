@@ -107,4 +107,8 @@ void Scene_ReplacePassportWithOldPassport(void);
 extern u8 D_80181B17;
 extern u8 D_80181B18;
 
+void Scene_ModeEnterArea(void);
+void Scene_ModeRun(void);
+void Scene_ModeStart(void);
+
 #endif

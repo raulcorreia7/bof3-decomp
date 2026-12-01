@@ -39,6 +39,6 @@ segments:
     align: 4
     subsegments:
       - [0x766C, bin, g_SceneModeTasks]
-      - [0x769C, bin, g_SceneFrameHandlers]
+      - [0x769C, .data, scene_frame_handlers]
       - [0x76A8, bin, g_SceneStateHandlers]
   - [0x7774]

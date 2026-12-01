@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801F7CC8 */
-MATCH static void Scene_ShisuIngredientsRun(void) {
+MATCH void Scene_ShisuIngredientsRun(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {

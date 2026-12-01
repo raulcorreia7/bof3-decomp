@@ -295,12 +295,12 @@ MATCH static void Scene_RunFrame(void) {
 }
 
 /* func_801F7F8C */
-MATCH static void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
 /* func_801F7FA0 */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     s32 actor_index;
     u16 updated_flags;
     u8  slot;
@@ -425,7 +425,7 @@ MATCH static void Scene_ModeEnterAreaSetup(void) {
 }
 
 /* func_801F8694 */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 

@@ -162,14 +162,14 @@ MATCH static void Scene_RunFrame(void) {
 }
 
 /* func_801F7AB4 */
-MATCH static void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F7AC8 */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 0x32)) {
             if (!SYS_TestFlag(g_SceneFlags, 0x3E)) {
@@ -402,15 +402,15 @@ MATCH static void Scene_ModeEnterArea(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F83EC */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F8428 */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH static void func_801F8430(void) {
+MATCH void func_801F8430(void) {
     u8* step;
 
     step = &g_ScenarioState.step;
@@ -442,9 +442,9 @@ MATCH static void func_801F8430(void) {
 }
 
 /* func_801F8554 */
-MATCH static void Scene_ModeIdle_801F8554(void) {
+MATCH void Scene_ModeIdle_801F8554(void) {
 }
 
 /* func_801F855C */
-MATCH static void Scene_ModeIdle_801F855C(void) {
+MATCH void Scene_ModeIdle_801F855C(void) {
 }

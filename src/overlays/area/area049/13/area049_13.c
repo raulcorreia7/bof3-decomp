@@ -306,7 +306,7 @@ MATCH static void Area_RunStep(void) {
 }
 
 /* func_80117A74 */
-MATCH static void Area_DimPaletteStart(void) {
+MATCH void Area_DimPaletteStart(void) {
     if (SYS_TestFlag(D_80144ED0, 62) != 0) {
         Area_DimPalette(0x40);
         func_80196070();
@@ -315,7 +315,7 @@ MATCH static void Area_DimPaletteStart(void) {
 }
 
 /* func_80117ACC */
-MATCH static void Area_DimPaletteFade(void) {
+MATCH void Area_DimPaletteFade(void) {
     if (SYS_TestFlag(D_80144ED0, 62) != 0) {
         SELF(Actor)->timer++;
         Area_DimPalette(0x80 - (SELF(Actor)->timer >> 1));

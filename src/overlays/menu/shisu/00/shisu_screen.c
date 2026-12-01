@@ -13,7 +13,7 @@ MATCH void Menu_RunShisuStep(void) {
     SYS_DISPATCH_BYTE(g_ShisuStepHandlers, g_MenuStep.step);
 }
 
-MATCH static void Shisu_Begin(void) {
+MATCH void Shisu_Begin(void) {
     Shisu_CountIngredients();
     g_ShisuIngredients.command      = 0;
     g_ShisuIngredients.cursor       = 0;
@@ -39,7 +39,7 @@ MATCH void Menu_RunShisuStep1(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep1StepHandlers, g_MenuStep.sub_step);
 }
 
-MATCH static void Shisu_FadeInStart(void) {
+MATCH void Shisu_FadeInStart(void) {
     u8* counter;
 
     UI_ModeSet(UI_MODE_FAST_FADE_IN);
@@ -48,7 +48,7 @@ MATCH static void Shisu_FadeInStart(void) {
     *counter += 1;
 }
 
-MATCH static void Shisu_FadeInWait(void) {
+MATCH void Shisu_FadeInWait(void) {
     Menu_DrawClutStrip(g_WindowClut);
     if (WINDOW_EFFECT_IDLE()) {
         u8* step = &g_MenuStep.step;
@@ -64,7 +64,7 @@ MATCH void Menu_RunShisuStep3(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep3StepHandlers, g_MenuStep.sub_step);
 }
 
-MATCH static void Shisu_FadeOutStart(void) {
+MATCH void Shisu_FadeOutStart(void) {
     Menu_DrawClutStrip(g_WindowClut);
     UI_ModeSet(UI_MODE_FAST_FADE_OUT);
     Shisu_ClosePanels();
@@ -75,7 +75,7 @@ MATCH static void Shisu_FadeOutStart(void) {
     }
 }
 
-MATCH static void Shisu_FadeOutWait(void) {
+MATCH void Shisu_FadeOutWait(void) {
     if (WINDOW_EFFECT_IDLE()) {
         u8* step = &g_MenuStep.step;
 
@@ -89,7 +89,7 @@ MATCH static void Shisu_FadeOutWait(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
 
-MATCH static void Shisu_End(void) {
+MATCH void Shisu_End(void) {
     if (g_ShisuIngredients.rounds != 0) {
         Item_Remove(ITEM_CATEGORY_ITEM, ITEM_MACKEREL, g_ShisuIngredients.used[0], 0);
         Item_Remove(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, g_ShisuIngredients.used[1], 0);
@@ -127,13 +127,13 @@ MATCH static void Shisu_End(void) {
 }
 
 /* func_801D11A4 */
-MATCH static void Menu_RunShisuStep2(void) {
+MATCH void Menu_RunShisuStep2(void) {
     Menu_DrawClutStrip(g_WindowClut);
     g_ShisuStep2StepHandlers[g_MenuStep.sub_step]();
 }
 
 /* Reads the command row input: left and right flip mix or leave, up and down open the ingredient list. */
-MATCH static void Shisu_RunCommandMenu(void) {
+MATCH void Shisu_RunCommandMenu(void) {
     u16* input;
     u8*  step;
     u8   current;
@@ -196,7 +196,7 @@ MATCH static void Shisu_RunCommandMenu(void) {
     Shisu_RunTopping();
 }
 
-MATCH static void Shisu_RunIngredientMenu(void) {
+MATCH void Shisu_RunIngredientMenu(void) {
     volatile u16* input;
     s32           buttons;
     u8            cursor;
@@ -309,7 +309,7 @@ MATCH static void Shisu_RunIngredientMenu(void) {
 }
 
 /* func_801D1898 */
-MATCH static void Menu_RunShisuStep2Sub2(void) {
+MATCH void Menu_RunShisuStep2Sub2(void) {
     Callback handler;
 
     handler = g_ShisuStep2Sub2StepHandlers[g_MenuStep.state];
@@ -319,7 +319,7 @@ MATCH static void Menu_RunShisuStep2Sub2(void) {
 }
 
 /* func_801D18E4 */
-MATCH static void Menu_SetState(void) {
+MATCH void Menu_SetState(void) {
     u8* count;
     u8  state;
 
@@ -330,7 +330,7 @@ MATCH static void Menu_SetState(void) {
     *count                 = state + 1;
 }
 
-MATCH static void func_801D1910(void) {
+MATCH void func_801D1910(void) {
     if ((D_801DA0C6 != 0) && (D_801DA04E != 0)) {
         D_801DA0C0.header.mode = 3;
         D_801DA048.header.mode = 3;
@@ -343,7 +343,7 @@ MATCH static void func_801D1910(void) {
 }
 
 /* Copies the equipped item's status values onto the equip list's title row. */
-MATCH static void Shisu_StartColorFade(void) {
+MATCH void Shisu_StartColorFade(void) {
     if ((D_801DA0C6 != 0) && (D_801DA04E != 0)) {
         D_801DA0C0.header.mode = 4;
         D_801DA048.header.mode = 4;
@@ -359,7 +359,7 @@ MATCH static void Shisu_StartColorFade(void) {
 }
 
 /* Fades the six tint channels up to the fade level. */
-MATCH static void func_801D1A20(void) {
+MATCH void func_801D1A20(void) {
     u8  base2;
     u8  base1;
     u8  base0;
@@ -402,7 +402,7 @@ MATCH static void func_801D1A20(void) {
 }
 
 /* Fades the topping and base tints down to their own colours, 8 levels a frame, then opens the next round. */
-MATCH static void Shisu_StepColorFade(void) {
+MATCH void Shisu_StepColorFade(void) {
     u8* fade;
     u8  level;
 

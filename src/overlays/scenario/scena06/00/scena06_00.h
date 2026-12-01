@@ -29,4 +29,23 @@ extern u8 D_801FE4EC[];
 void func_801FCB80(s32 variant);
 void func_801FCD38(void);
 
+void Scene_Battle28Part1Run(void);
+void Scene_Battle28Part2Run(void);
+void Scene_BeydBattlesPart1Run(void);
+void Scene_BeydBattlesPart2Run(void);
+void Scene_BeydBattlesPart3Run(void);
+void Scene_BeydTrainingRun(void);
+void Scene_MaekyssGorgePart1Run(void);
+void Scene_MaekyssGorgePart2Run(void);
+void Scene_MaekyssGorgePart3Run(void);
+void Scene_ModeIdle(void);
+void Scene_RhapalaCheckpointPart1Run(void);
+void Scene_RhapalaCheckpointPart2Run(void);
+void Scene_RhapalaDockPart1Run(void);
+void Scene_RhapalaDockPart2Run(void);
+void Scene_RhapalaDockPart3Run(void);
+void Scene_RhapalaDockPart4Run(void);
+void Scene_RhapalaDockPart5Run(void);
+void Scene_WyndiaCastleRun(void);
+
 #endif

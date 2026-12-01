@@ -956,13 +956,13 @@ MATCH static void Scene_RunFrame(void) {
 }
 
 /* func_801F9CE8 */
-MATCH static void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
 /* Sets up the scene of the area being entered. */
 /* func_801F9CFC */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     u8 slot;
 
     if (g_GameAreaId == AREA_ID_DAUNA_MINE_WORKER && SYS_TestFlag(g_SceneFlags, 7) && !SYS_TestFlag(g_SceneFlags, 8)) {
@@ -1149,7 +1149,7 @@ MATCH static void func_801FA6BC(u8 point) {
 MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(D_801FE748)}
 
 /* func_801FA998 */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 

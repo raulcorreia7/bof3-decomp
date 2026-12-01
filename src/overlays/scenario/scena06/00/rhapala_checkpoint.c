@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801FC498 */
-MATCH static void Scene_RhapalaCheckpointPart1Run(void) {
+MATCH void Scene_RhapalaCheckpointPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -83,7 +83,7 @@ MATCH static void Scene_RhapalaCheckpointPart1Run(void) {
 }
 
 /* func_801FC718 */
-MATCH static void Scene_RhapalaCheckpointPart2Run(void) {
+MATCH void Scene_RhapalaCheckpointPart2Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {

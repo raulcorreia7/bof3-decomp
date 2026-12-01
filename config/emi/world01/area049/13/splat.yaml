@@ -18,6 +18,6 @@ segments:
     align: 4
     subsegments:
       - [0x118C, bin, area049_13_data]
-      - [0x11AC, bin, g_AreaStepHandlers]
+      - [0x11AC, .data, area_step_handlers]
       - [0x11B4, bin, g_AreaStep2Handlers]
   - [0x11E0]

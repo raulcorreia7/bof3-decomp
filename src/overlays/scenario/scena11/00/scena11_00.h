@@ -18,4 +18,18 @@ extern u16 g_AreaCameraOffsetZHalf;
 extern Vec3S32 D_801481E8;
 extern Vec3S32 D_801481F8;
 
+void Scene_CafeRun(void);
+void Scene_IngredientHuntRun(void);
+void Scene_ModeEnterArea(void);
+void Scene_ModeIdle(void);
+void Scene_ModeIdle_801F917C(void);
+void Scene_ModeRun(void);
+void Scene_ModeStart(void);
+void Scene_ParchPart1Run(void);
+void Scene_ShisuIngredientsRun(void);
+void Scene_ZigBoatPart1Run(void);
+void Scene_ZigBoatPart2Run(void);
+void func_801F9184(void);
+void func_801FA3A4(void);
+
 #endif

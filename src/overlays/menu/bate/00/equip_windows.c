@@ -6,7 +6,7 @@ static void Menu_BateDrawTick(s16 x, s16 y);
 static s32  Char_GetExpForLevel(s32 character, s32 level);
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
-MATCH static void Menu_BateEquipChooseItem(void) {
+MATCH void Menu_BateEquipChooseItem(void) {
     s32 cursor_x;
     s32 row;
     s32 first;
@@ -370,7 +370,7 @@ MATCH static void Menu_BateStatsOpen(void) {
 }
 
 /* Counts each shown stat gain up to its target in turn; a press jumps to the target, the last press leaves. */
-MATCH static void Menu_BateStatsCount(void) {
+MATCH void Menu_BateStatsCount(void) {
     s8*  stat;
     s32* shown;
     s32* counter;
@@ -393,7 +393,7 @@ MATCH static void Menu_BateStatsCount(void) {
     }
 }
 
-MATCH static void Menu_BateStatsEnd(void) {
+MATCH void Menu_BateStatsEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         D_80148654 = 0;
         D_80148650 = 1;

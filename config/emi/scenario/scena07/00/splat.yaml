@@ -28,7 +28,7 @@ segments:
     subsegments:
       - [0x7114, bin, g_SceneEntityDispatch]
       - [0x713C, bin, g_SceneActorStepHandlers]
-      - [0x7210, bin, g_SceneFrameHandlers]
+      - [0x7210, .data, scene_frame_handlers]
       - [0x721C, bin, g_SceneStateHandlers]
       - [0x738C, bin, g_SceneActorDispatch]
       - [0x73A0, bin, g_ScenePositions]
