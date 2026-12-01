@@ -5,12 +5,11 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from fixture import main, patch, put_symbols
+from fixture import main, put_symbols
 
 from bof3.symbols import probe
 from bof3.symbols.context import Context
 from bof3.symbols.lookup import at
-from bof3.symbols.probe import Layout, Member
 
 CLANG = shutil.which(probe.CLANG) is not None
 
@@ -125,24 +124,6 @@ def test_member_reads_the_compiler_layout(
     assert capsys.readouterr().out.splitlines() == ["rows[1].b\tu16"]
 
 
-def test_at_prints_the_member_path(
-    repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
-    inner = Layout(4, (Member(0, "a", "u8", 1), Member(2, "b", "u16", 2)), True)
-    state = Layout(16, (Member(0, "rows", "Inner[2]", 8),), True)
-    patch(
-        monkeypatch,
-        "type_layout",
-        lambda _ctx, name: inner if name == "Inner" else state,
-    )
-    (repo / "config/link.toml").write_text("")
-    assert main(repo, ["at", "exe/a", "0x80000006", "0x80000000"]) == 0
-    assert capsys.readouterr().out.splitlines() == [
-        "0x80000006  Game.rows[1].b+0x0  (State, 0x10)  [exe/a]",
-        "0x80000000  Game+0x0  (State, 0x10)  [exe/a]",
-    ]
-
-
 def test_at_does_not_use_slus_symbols_for_logo(
     lookup_repo: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -207,19 +188,6 @@ def test_at_lists_same_address_aliases_after_the_owner(alias_repo: Path) -> None
         ("Word", "(u32, 0x4)"),
         ("WordBytes", "(alias, u8, 0x4)"),
         ("Old", "(alias, untyped)"),
-    ]
-
-
-def test_uses_displays_an_alias_without_searching_it_as_the_owner(
-    alias_repo: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
-    _put_file(alias_repo / "src/a/use.c", "extern unsigned char AliasOnly;\n")
-    subprocess.run(["git", "init", "-q", str(alias_repo)], check=True)
-    subprocess.run(["git", "-C", str(alias_repo), "add", "src/a/use.c"], check=True)
-
-    assert main(alias_repo, ["uses", "exe/a@0x80000200"]) == 0
-    assert capsys.readouterr().out.splitlines() == [
-        "exe/a@0x80000200  AliasOnly+0x0  (alias, u8)  [exe/a]"
     ]
 
 

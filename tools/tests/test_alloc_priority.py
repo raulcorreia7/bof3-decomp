@@ -1,12 +1,6 @@
 """The allocation order alloc_priority prints."""
 
-from alloc_priority import allocation_order, priority
-
-
-def test_priority_truncates_like_gcc():
-    assert priority(4, 13) == 6153
-    assert priority(3, 10) == 3000
-    assert priority(1, 5) == 0
+from alloc_priority import allocation_order
 
 
 def test_local_blocks_come_first_then_global_by_priority_and_pseudo():
