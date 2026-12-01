@@ -147,11 +147,8 @@ MATCH static void Scene_Scenario15FanDrawPanels(s32 value) {
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, 0xC);
         }
         i++;
-        /* FAKE: the copy in its own block fixes the cursor pointer's allocation; retail keeps the load and the draw setup apart. */
-        do {
-            new_var = GFX_CURSOR(POLY_F4);
-            prim    = new_var;
-        } while (0);
+        new_var = GFX_CURSOR(POLY_F4);
+        prim    = new_var;
         SetPolyF4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         Camera_ProjectPoint(front, (DVECTOR*)&prim->x0);
