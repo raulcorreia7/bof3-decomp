@@ -28,7 +28,7 @@ MATCH void Title_UpdateStartButton(void) {
                             *state = 2u;
                         } else if ((g_SysThreads[1].tail.title_screen.popup.request & WIN_POPUP_PENDING_MASK) == WIN_POPUP_PENDING_OPEN) {
                             UI_ModeSet(UI_MODE_FADE_OUT);
-                            SND_StartSelectionEffect();
+                            Title_StartSelectionEffect();
                             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
                             *front_gate = 0u;
                             *state      = 7u;
