@@ -5543,7 +5543,7 @@ MATCH void func_801DD9A0(void) {
             i += 1;
             SetLineF2(line);
             pos.vx = -0x4000;
-            y      = ((TO_COORD(62) - line_offset) >> 9) - 0x4000;
+            y      = ((TO_COORD(62) - line_offset) >> 9) - AREA_CELL_ORIGIN;
             pos.vy = y;
             pos.vz = 0;
             RotTransPers(&pos, sxy_out, depth_out, flag_out);

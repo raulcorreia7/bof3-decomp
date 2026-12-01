@@ -223,8 +223,8 @@ MATCH void Battle_StepRangeToward(VECTOR pos, s16 step) {
     s32          vec[3];
 
     work   = SELF(BattleRange);
-    vec[0] = ((s32)work->range_x >> 9) - 0x4000;
-    vec[1] = ((s32)work->range_y >> 9) - 0x4000;
+    vec[0] = ((s32)work->range_x >> 9) - AREA_CELL_ORIGIN;
+    vec[1] = ((s32)work->range_y >> 9) - AREA_CELL_ORIGIN;
     vec[2] = ((s16)work->unk3E) >> 1;
     pos.vx -= vec[0];
     pos.vy -= vec[1];
@@ -342,9 +342,9 @@ MATCH void Battle_ProjectRange(void) {
     BattleRange* store;
 
     work   = SELF(BattleRange);
-    vec[0] = ((s32)work->range_x >> 9) - 0x4000;
+    vec[0] = ((s32)work->range_x >> 9) - AREA_CELL_ORIGIN;
     prim   = GFX_CURSOR(TILE_1);
-    vec[1] = ((s32)work->range_y >> 9) - 0x4000;
+    vec[1] = ((s32)work->range_y >> 9) - AREA_CELL_ORIGIN;
     vec[2] = -((s16)work->unk3E / 2);
     SetTile1(prim);
     RotTransPers((SVECTOR*)vec, (long*)&prim->x0, &flags[0], &flags[1]);

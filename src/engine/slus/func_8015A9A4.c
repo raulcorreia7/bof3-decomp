@@ -52,7 +52,7 @@ MATCH void func_8015A9A4(void) {
         Actor_ReadValue();
     }
     view = SELF(Actor);
-    setVector(&vec, (view->pos.x.fixed >> 9) - 0x4000, (view->pos.y.fixed >> 9) - 0x4000, -COORD_INT(view->pos.z) / 2);
+    setVector(&vec, (view->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (view->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(view->pos.z) / 2);
     gte_ldv0(&vec);
     gte_rtps();
     gte_stsxy(sxy);

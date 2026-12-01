@@ -258,8 +258,8 @@ MATCH static void Area_DesertMapSkyFollow(void) {
     /* Stored through a pointer: a member store lets the scroll loads move above it. */
     out                       = &SELF(Actor)->sort_key;
     *out                      = 0x3200;
-    vertex->vx                = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
-    g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
+    vertex->vx                = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN);
+    g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN);
     g_ScratchPadVectors[0].vz = (s16)(-COORD_INT(g_Game.members[0].pos.z) / 2);
     RotTransPers(vertex, (long*)screen, &depth, &flag);
 
@@ -726,8 +726,8 @@ MATCH static void Area_DesertMapLeaderProject(void) {
     long depth;
     long flag;
 
-    g_ScratchPadVectors[0].vx = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
-    g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
+    g_ScratchPadVectors[0].vx = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN);
+    g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN);
     g_ScratchPadVectors[0].vz = -COORD_INT(SELF(Actor)->pos.z) / 2;
     RotTransPers(&g_ScratchPadVectors[0], (long*)D_1F800034, &depth, &flag);
 

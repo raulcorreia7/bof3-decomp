@@ -251,8 +251,8 @@ MATCH void func_801F35F4(void) {
     if (g_AreaSceneMode == 0) {
         return;
     }
-    g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - 0x4000;
-    D_1F800016                = (SELF(Actor)->pos.y.fixed >> 9) - 0x4000;
+    g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+    D_1F800016                = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
     D_1F800018                = 0x80;
     RotTransPers(g_ScratchPadVectors, (long*)D_1F800034, &depth, &flag);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);

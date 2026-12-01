@@ -66,7 +66,8 @@ MATCH void func_801F2D20(void) {
 
     func_801AC1DC(origin, work->vars[1]);
 
-    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - 0x4000, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - 0x4000, -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
+    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
+              -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
     work->unk_60 = RotTransPers(&projection, (long*)&poly->x3, &depth, &flag);
 

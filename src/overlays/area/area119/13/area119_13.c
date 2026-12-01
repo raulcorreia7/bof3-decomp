@@ -470,8 +470,8 @@ MATCH static void Area_HugeSlugDrawColumn(s32 steps) {
 
     phase = (g_FrameCount * 4) & 7;
     step  = phase * steps;
-    x     = (SELF(Actor)->pos.x.fixed >> 9) - 0x4000;
-    y     = (SELF(Actor)->pos.y.fixed >> 9) - 0x4000;
+    x     = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+    y     = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
     top   = -0x80;
     i     = 0;
     do {

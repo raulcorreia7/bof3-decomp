@@ -690,8 +690,8 @@ MATCH static s32 Area_AngelTowerSkyStart(void) {
     work->screen_y    = 96;
     work->vel.y       = 0;
     work->vel.x       = 0;
-    work->pos.x.fixed = ((x + x_offset) >> 9) - 0x4000;
-    work->pos.y.fixed = ((y + y_offset) >> 9) - 0x4000;
+    work->pos.x.fixed = ((x + x_offset) >> 9) - AREA_CELL_ORIGIN;
+    work->pos.y.fixed = ((y + y_offset) >> 9) - AREA_CELL_ORIGIN;
     work->header.step = state;
 }
 

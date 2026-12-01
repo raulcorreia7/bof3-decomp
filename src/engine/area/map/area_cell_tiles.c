@@ -343,7 +343,7 @@ MATCH void Area_CellAddPrim(s32 x, s32 y, s32 depth, s32 size) {
     } else {
         count = cell + seed;
     }
-    if ((u32)count < 56) {
+    if ((u32)count < AREA_CELL_GRID_ROWS) {
         cursor = g_GfxPrimCursor;
         limit  = g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE;
         next   = cursor + (size & BYTE_MASK);

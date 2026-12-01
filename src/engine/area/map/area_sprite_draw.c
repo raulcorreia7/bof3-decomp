@@ -305,7 +305,7 @@ NON_MATCHING void Area_AddGridActor(void) {
     task->sort_key = sort;
     Actor_ReadValue();
 
-    setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - 0x4000, (SELF(Actor)->pos.y.fixed >> 9) - 0x4000, -COORD_INT(SELF(Actor)->pos.z) / 2);
+    setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(Actor)->pos.z) / 2);
     rot = RotTransPers(&vec, (s32*)&sxy, &p, &flag);
 
     SELF(Actor)->unk_60   = rot;

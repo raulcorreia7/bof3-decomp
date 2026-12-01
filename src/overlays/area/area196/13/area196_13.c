@@ -129,8 +129,8 @@ MATCH static void Area_DrawRingCone(s32 tint) {
 
     /* The scratchpad screen pair: the actor's projected x and y at +0x00, the projected rim point at +0x0C. */
     row           = 0;
-    D_1F800034[0] = (SELF(PartyMember)->pos.x.fixed >> 9) - 0x4000;
-    D_1F800034[1] = (SELF(PartyMember)->pos.y.fixed >> 9) - 0x4000;
+    D_1F800034[0] = (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+    D_1F800034[1] = (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
 
     for (; row < 16; row++) {
         for (i = 7; i >= 0; i--) {

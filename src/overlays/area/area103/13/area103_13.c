@@ -636,8 +636,8 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) == 0) {
         return;
     }
-    D_1F800034_U16[0] = (SELF(Actor)->pos.x.fixed >> 9) - 0x4000;
-    D_1F800034_U16[1] = (SELF(Actor)->pos.y.fixed >> 9) - 0x4000;
+    D_1F800034_U16[0] = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+    D_1F800034_U16[1] = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
     for (i = 0; i < 16; i++) {
         GFX_SET_DRAW_MODE(getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
         cell_y = i >> 2;

@@ -605,8 +605,8 @@ MATCH static void func_801F8B10(s32 scale, s32 shade) {
     col    = shade;
     PushMatrix();
     setVector(&axis, 0, 0, 0);
-    rot.vx = (g_AreaScrollTargetX >> 9) - 0x4000;
-    rot.vy = (g_AreaScrollTargetCoordY.fixed >> 9) - 0x4000;
+    rot.vx = (g_AreaScrollTargetX >> 9) - AREA_CELL_ORIGIN;
+    rot.vy = (g_AreaScrollTargetCoordY.fixed >> 9) - AREA_CELL_ORIGIN;
     rot.vz = -Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetY) / 2;
     RotTransMatrix(&rot, mtx, &flag);
     RotMatrix(&axis, &mtx);

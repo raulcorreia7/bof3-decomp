@@ -30,8 +30,8 @@
     }                                                                          \
     rot.vz = (roll & 0x1F) << 7;                                               \
     FAKE_BARRIER(); /* FAKE: keeps the roll store before the position load. */ \
-    pos.vx = (SELF(PartyMember)->pos.x.fixed >> 9) - 0x4000;                   \
-    pos.vy = (SELF(PartyMember)->pos.y.fixed >> 9) - 0x4000;                   \
+    pos.vx = (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;         \
+    pos.vy = (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;         \
     pos.vz = -COORD_INT(SELF(PartyMember)->pos.z) / 2;                         \
     RotTrans(&pos, (VECTOR*)matrix.t, &flags);                                 \
     RotMatrix(&rot, &matrix);                                                  \

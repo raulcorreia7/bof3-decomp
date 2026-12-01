@@ -90,7 +90,7 @@ MATCH static void Scene_EffectSetMatrix(void) { /* func_801D0EE0 */
         rotation.vz = 0;
     }
 
-    setVector(&vertex, (work->proj.x >> 9) - 0x4000, (work->proj.y >> 9) - 0x4000, (-work->proj_z / 2));
+    setVector(&vertex, (work->proj.x >> 9) - AREA_CELL_ORIGIN, (work->proj.y >> 9) - AREA_CELL_ORIGIN, (-work->proj_z / 2));
 
     RotTransMatrix(&vertex, matrix, &flag);
     Camera_SetModelMatrix(&rotation, &matrix);
