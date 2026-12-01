@@ -64,10 +64,8 @@ extern u8 D_80144F5B;
 extern u8 D_80144F5C;
 extern u8 D_80144F5F;
 
-s32 func_8019601C();
 
 extern u16      D_8014600E;
-extern u16      D_80146258;
 extern s8       D_801FD004[4];
 extern s8       D_801FD008[2];
 extern u8       D_801FD030;

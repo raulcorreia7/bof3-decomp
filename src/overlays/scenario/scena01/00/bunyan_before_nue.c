@@ -22,7 +22,7 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
         case 1:
             SYS_SetFlag(g_SceneFlags, 6);
             g_ScenarioState.step = 2;
-            func_801BE1B0(2);
+            Scene_SetupParty(2);
             g_ScriptVars[3] = 0;
             break;
         case 2:
@@ -44,7 +44,7 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
             if (g_ScriptVars[0] == 2) {
                 SND_BGMPlay(10, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_AreaDrawFlags = 0;
-                func_801C601C(1);
+                Area_ScrollStartRoute(1);
                 g_ScenarioState.step = 0xB;
             }
             break;
@@ -66,7 +66,7 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
                 g_ScriptVars[2]      = 4;
                 g_AreaDrawFlags      = 0;
                 g_Characters[g_CharSlot[CHAR_ID_REI]].party_flags &= ~PARTY_FLAG_JOINED;
-                func_801C1E3C(0);
+                Game_ScenarioDispatch(0);
                 SYS_SetFlag(g_SceneFlags, 5);
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, TO_COORD(0x32), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             }
@@ -154,18 +154,18 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
                 SELF_SET(&g_Game.members[1]);
                 D_80145FA8 |= 0x40;
                 D_801460E8 |= 0x40;
-                func_801BE1B0(5);
+                Scene_SetupParty(5);
                 g_ScenarioState.step = 0x12;
             }
             break;
         case 25:
-            func_801BE1B0(6);
-            func_801C601C(2);
+            Scene_SetupParty(6);
+            Area_ScrollStartRoute(2);
             g_ScenarioState.step = 0x1A;
             break;
         case 26:
             if (g_ScriptVars[0] == 0xF && !g_AreaCameraMoving) {
-                D_80146258 ^= 0x10;
+                g_GameFlags ^= 0x10;
                 SYS_SetFlag(g_SceneFlags, 7);
                 Game_ClearScriptActive();
                 g_ScriptVars[1]          = 0;

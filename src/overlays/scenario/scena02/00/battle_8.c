@@ -10,30 +10,30 @@ MATCH static void Scene_Battle8Part1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScriptVars[0] == 3) {
-                func_801C601C(4);
+                Area_ScrollStartRoute(4);
                 g_ScenarioState.step = 1;
             }
             break;
         case 1:
             if (g_ScriptVars[0] == 8) {
-                func_801BFE34(TO_COORD(7), TO_COORD(0xE), 0xE);
+                Game_BattleStartEncounter(TO_COORD(7), TO_COORD(0xE), 0xE);
                 g_ScenarioState.step = 2;
             }
             break;
         case 2:
             if (g_ScriptVars[0] == 0xB) {
-                func_801C7A54(0xE);
+                Game_BattleStartScripted(0xE);
                 g_ScenarioState.step = 3;
             }
             break;
         case 3:
             if (g_ScriptVars[0] == 0xC) {
                 g_ScriptVars[2] = 1;
-                func_801BE1B0(0x12);
+                Scene_SetupParty(0x12);
                 g_ScenarioState.step = 4;
                 SYS_SetFlag(g_SceneFlags, 7);
                 SYS_SetFlag(g_SceneFlags, 0x3E);
-                func_8019FA28(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(0x34), TO_COORD(8), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(0x34), TO_COORD(8), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                 g_GamePrevSelection = 0x1F;
             }
             break;
@@ -185,10 +185,10 @@ MATCH static void Scene_Battle8Part2Run(void) {
             if (g_ScriptVars[0] != 0x63) {
                 break;
             }
-            D_80146258 |= 8;
+            g_GameFlags |= 8;
             SND_BGMPlay(0x20, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.step = 5;
-            D_80146258 |= 0x80;
+            g_GameFlags |= 0x80;
             break;
         case 5:
             if (g_ScriptVars[0] != 0x71) {
@@ -202,10 +202,10 @@ MATCH static void Scene_Battle8Part2Run(void) {
                 break;
             }
             g_ScriptVars[2] = 0;
-            D_80146258 ^= 8;
-            func_801C1E3C(0);
+            g_GameFlags ^= 8;
+            Game_ScenarioDispatch(0);
             g_ScenarioState.step = 7;
-            D_80146258 ^= 0x80;
+            g_GameFlags ^= 0x80;
             Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x22), TO_COORD(0x26), AREA_ENTRY_MAP_LOADING);
             break;
         case 7:
@@ -257,7 +257,7 @@ MATCH static void Scene_Battle8Part3Run(void) {
             break;
         case 7:
             if (g_ScriptVars[0] == 2) {
-                func_801BFE34(0x200000, 0x260000, 8);
+                Game_BattleStartEncounter(0x200000, 0x260000, 8);
                 g_ScenarioState.step = 8;
             }
             break;

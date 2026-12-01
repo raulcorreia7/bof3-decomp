@@ -56,7 +56,6 @@ ASSERT_SIZE(AreaFlagTrigger, 0x05);
 extern AreaFlagTrigger D_801F5114[4];
 /* func_801F3A14 */
 void                   Area_BlockShiftX(Coord x, Coord y);
-void                   func_801A4BC0(s32 x, s32 y, s32 value);
 
 /* Step the party along the bridge route while the scene event runs: walk it at
  * the lane the event byte names and advance the script cursor once it stops at

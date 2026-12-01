@@ -27,7 +27,7 @@ MATCH static void Scene_BalioSunderPart1Run(void) {
             if (g_ScriptVars[0] == 6) {
                 SND_SeqStop(0, 1);
                 g_ScenarioState.step = 4;
-                D_80146258 |= GAME_FLAG_SCROLL_LOCK;
+                g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             }
             break;
         case 4:
@@ -70,7 +70,7 @@ MATCH static void Scene_BalioSunderPart1Run(void) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_LONG_WHITE_IN);
                 g_ScenarioState.step = 0x12;
-                func_801BFE34(0x1C0000, 0x5B0000, 0xC);
+                Game_BattleStartEncounter(0x1C0000, 0x5B0000, 0xC);
                 g_ScriptVars[0] = 0x1C;
             }
             break;
@@ -143,7 +143,7 @@ MATCH static void Scene_BalioSunderPart1Run(void) {
         case 29:
             if (g_ScriptVars[0] == 6) {
                 Char_RebuildPartyStats();
-                D_80146258 ^= GAME_FLAG_SCROLL_LOCK;
+                g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
                 SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();
@@ -224,7 +224,7 @@ MATCH static void Scene_BalioSunderPart3Run(void) {
                 break;
             }
             g_ScriptVars[0] = 1;
-            func_801C601C(0);
+            Area_ScrollStartRoute(0);
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
@@ -257,7 +257,7 @@ MATCH static void Scene_BalioSunderPart3Run(void) {
             if (g_ScriptVars[0] != 3) {
                 break;
             }
-            D_80146258 |= 8;
+            g_GameFlags |= 8;
             Scene_SetupParty(1);
             g_ScenarioState.step = 0xF;
             break;
@@ -276,8 +276,8 @@ MATCH static void Scene_BalioSunderPart3Run(void) {
             if (g_ScriptVars[0] != 0x27) {
                 break;
             }
-            func_801BFE34(TO_COORD(0x1E), TO_COORD(0x11), 0xD);
-            func_801C7A54(0xD);
+            Game_BattleStartEncounter(TO_COORD(0x1E), TO_COORD(0x11), 0xD);
+            Game_BattleStartScripted(0xD);
             g_ScenarioState.step = 0x11;
             break;
         case 17:

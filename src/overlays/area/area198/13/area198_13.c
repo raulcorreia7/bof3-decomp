@@ -172,7 +172,7 @@ MATCH static void func_801F3388(void) {
     if (g_ScriptVars[1] != 0) {
         s32 index;
 
-        index = func_8019601C() & BYTE_MASK;
+        index = Actor_FindFreeSpawned() & BYTE_MASK;
         if (index != GAME_NONE) {
             g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[index].type         = 0xAC;

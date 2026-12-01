@@ -10,7 +10,6 @@
 
 void func_801FD29C(void);
 
-extern u16                   D_80146258;
 extern s8                    D_8014865F;
 extern u8                    D_80148660;
 extern u8                    D_8018E244;

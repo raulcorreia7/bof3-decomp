@@ -7,7 +7,6 @@
 
 extern s32          D_80146144;
 extern u8           D_8014623B;
-extern u16          D_80146258;
 extern u8           D_80146865;
 extern u8           D_80146866;
 extern u8           D_80146867;

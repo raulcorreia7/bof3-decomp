@@ -21,7 +21,7 @@ MATCH static void Scene_Battle9Run(void) {
             break;
         case 2:
             if (g_ScriptVars[0] == 0x1F) {
-                func_801BFE34(TO_COORD(5), TO_COORD(55), 9);
+                Game_BattleStartEncounter(TO_COORD(5), TO_COORD(55), 9);
                 Game_BattleStartScripted(9);
                 g_ScenarioState.step = 3;
             }

@@ -31,7 +31,7 @@ MATCH static void Scene_CedarWoodsHouseRun(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            func_801C16B8();
+            Char_RebuildPartyStats();
             g_ScenarioState.step = 0x15;
             SND_SeqFadeOut(0, 0, 4, 0x1E);
             break;

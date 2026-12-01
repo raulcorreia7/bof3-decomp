@@ -35,7 +35,7 @@ MATCH static void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_CEDAR_WOODS_BUNYAN) {
         if (SYS_TestFlag(g_SceneFlags, 0x1D)) {
             if (!SYS_TestFlag(g_SceneFlags, 0x1F)) {
-                func_801C1E3C(1);
+                Game_ScenarioDispatch(1);
                 func_801FD6FC(3);
                 func_801FD6FC(4);
                 SCRIPT_VARS_CLEAR_ALL();

@@ -202,11 +202,11 @@ MATCH static void Scene_Mode8Run(void) {
             break;
         case 14:
             if (!(g_SpawnedActors[D_801FEA6C].header.flags & 1)) {
-                D_80146258 |= 0x20;
+                g_GameFlags |= 0x20;
                 g_ScriptVars[0] = g_ScriptVars[0] + 1;
                 D_801FEA7C[0]   = g_PartyBattleOrder[0];
                 D_801FEA7C[1]   = g_PartyBattleOrder[1];
-                func_801C1E3C(0);
+                Game_ScenarioDispatch(0);
                 Scene_SpawnTwoPartyActors();
                 g_ScenarioState.step = 15;
             }
@@ -243,7 +243,7 @@ MATCH static void Scene_Mode8Run(void) {
                     g_SpawnedActors[D_801FEA6C].layer          = 0x20;
                     Area_ScrollStartRoute(0);
                     g_ScenarioState.step = 23;
-                    D_80146258 |= GAME_FLAG_SCROLL_LOCK;
+                    g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
                 }
             }
             break;
@@ -289,7 +289,7 @@ MATCH static void Scene_Mode8Run(void) {
         case 27:
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 0xE);
-                D_80146258 &= ~0x20;
+                g_GameFlags &= ~0x20;
                 g_Actors[D_801FEA70].header.flags = 0;
                 Scene_RunScenario(2);
                 g_PartyBattleOrder[0]              = D_801FEA7C[0];
@@ -597,7 +597,7 @@ MATCH static void Scene_Mode11Run(void) {
             Scene_SetupParty(2);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(UI_MODE_FADE_IN);
-            func_801BFE34(TO_COORD(21), TO_COORD(25), 0x22);
+            Game_BattleStartEncounter(TO_COORD(21), TO_COORD(25), 0x22);
             g_ScenarioState.step = 10;
             break;
         case 10:

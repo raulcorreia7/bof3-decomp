@@ -93,10 +93,10 @@ MATCH static s32 Area_GateUpdateCells(void) {
         i = 0;
         do {
             value = (i & BYTE_MASK) + 3;
-            func_801A4BC0(65, value, 0);
-            func_801A4BC0(66, value, 0);
-            func_801A4BC0(67, value, 0);
-            func_801A4BC0(68, value, 0);
+            Area_CellSetCode(65, value, 0);
+            Area_CellSetCode(66, value, 0);
+            Area_CellSetCode(67, value, 0);
+            Area_CellSetCode(68, value, 0);
             i += 1;
         } while ((i & BYTE_MASK) < 7U);
         return 1;
@@ -104,10 +104,10 @@ MATCH static s32 Area_GateUpdateCells(void) {
     j = 0;
     do {
         value2 = (j & BYTE_MASK) + 3;
-        func_801A4BC0(65, value2, 0xA4);
-        func_801A4BC0(66, value2, 0xA4);
-        func_801A4BC0(67, value2, 0xA4);
-        func_801A4BC0(68, value2, 0xA4);
+        Area_CellSetCode(65, value2, 0xA4);
+        Area_CellSetCode(66, value2, 0xA4);
+        Area_CellSetCode(67, value2, 0xA4);
+        Area_CellSetCode(68, value2, 0xA4);
         j += 1;
     } while ((j & BYTE_MASK) < 7U);
     return 0;
@@ -302,10 +302,10 @@ MATCH static s32 Area_IsPuzzleSolved(void) {
     }
 
     SYS_SetFlag(g_SceneEventFlags, 0x27);
-    func_801A4BC0(0x92, 0x1C, 0xA1);
-    func_801A4BC0(0x93, 0x1C, 0xA1);
-    func_801A4BC0(0x92, 0x1D, 0xC0);
-    func_801A4BC0(0x93, 0x1D, 0xC0);
+    Area_CellSetCode(0x92, 0x1C, 0xA1);
+    Area_CellSetCode(0x93, 0x1C, 0xA1);
+    Area_CellSetCode(0x92, 0x1D, 0xC0);
+    Area_CellSetCode(0x93, 0x1D, 0xC0);
     g_SceneEventState.step = 0xA;
     Area_CellSetPalette(0x92, 0x1D);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
@@ -318,7 +318,7 @@ MATCH static void Area_PuzzleClearGrid(void) {
 
     for (row = 0; row < 4; row++) {
         for (col = 0; col < 4; col++) {
-            func_801A4BC0(col + 0x94, row + 0x20, 0);
+            Area_CellSetCode(col + 0x94, row + 0x20, 0);
         }
     }
 }
@@ -343,7 +343,7 @@ MATCH static void func_801F372C(s32 pos0, s32 pos1) {
     if ((u32)(x - 0x94) < 4) {
         y = FIX_INT(pos1);
         if ((u32)(y - 0x20) < 4) {
-            func_801A4BC0(x, y, 0x50);
+            Area_CellSetCode(x, y, 0x50);
         }
     }
 }
@@ -392,17 +392,17 @@ MATCH static void Area_PuzzleInitCells(void) {
     if (g_GameCellType != 1) {
         *mode &= 0xF0;
         for (y = 0; y < 7; y++) {
-            func_801A4BC0(0x41, y + 3, 0xA4);
-            func_801A4BC0(0x42, y + 3, 0xA4);
-            func_801A4BC0(0x43, y + 3, 0xA4);
-            func_801A4BC0(0x44, y + 3, 0xA4);
+            Area_CellSetCode(0x41, y + 3, 0xA4);
+            Area_CellSetCode(0x42, y + 3, 0xA4);
+            Area_CellSetCode(0x43, y + 3, 0xA4);
+            Area_CellSetCode(0x44, y + 3, 0xA4);
         }
     }
     if (g_GameCellType == 6 && SYS_TestFlag(g_SceneEventFlags, 0x27) == 0) {
-        func_801A4BC0(0x92, 0x1D, 0);
-        func_801A4BC0(0x93, 0x1D, 0);
-        func_801A4BC0(0x92, 0x1C, 0x50);
-        func_801A4BC0(0x93, 0x1C, 0x50);
+        Area_CellSetCode(0x92, 0x1D, 0);
+        Area_CellSetCode(0x93, 0x1D, 0);
+        Area_CellSetCode(0x92, 0x1C, 0x50);
+        Area_CellSetCode(0x93, 0x1C, 0x50);
     }
     if (g_GameLastCellType == 6) {
         if (g_GameCellType == 2) {

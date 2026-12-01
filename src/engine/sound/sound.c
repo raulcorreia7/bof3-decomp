@@ -610,7 +610,7 @@ MATCH void SND_SetBankLayout(u32 layout) {
     v += heap_base;
     g_EmiBank0SequenceBuffer[0] = v;
     w                           = FIELD(s32, g_SndBankSPUAddress, off);
-    g_EmiBank0SERecords         = D_801486A0;
+    g_EmiBank0SERecords         = g_SndBankSE;
     g_SndBank0Sequence          = v;
     g_EmiBank1VabId             = 1;
     g_EmiBanks[0].spu_address   = w;

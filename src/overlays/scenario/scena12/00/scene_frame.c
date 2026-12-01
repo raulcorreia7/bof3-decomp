@@ -271,19 +271,19 @@ MATCH static void func_801F7F78(void) {
                     case 7:
                         break;
                     case 8:
-                        func_801C1E3C(1);
+                        Game_ScenarioDispatch(1);
                         Scene_RunScenario(3);
                         break;
                     case 13:
-                        func_801C1E3C(0);
+                        Game_ScenarioDispatch(0);
                         Scene_RunScenario(3);
                         break;
                     case 16:
-                        func_801C1E3C(2);
+                        Game_ScenarioDispatch(2);
                         Scene_RunScenario(3);
                         break;
                     case 17:
-                        func_801C1E3C(4);
+                        Game_ScenarioDispatch(4);
                         Scene_RunScenario(9);
                         break;
                     case 18:
@@ -333,7 +333,7 @@ MATCH static void func_801F7F78(void) {
             case 3:
                 break;
             case 1:
-                func_801C1E3C(3);
+                Game_ScenarioDispatch(3);
                 break;
             case 2:
                 Area_ScrollAdvance(0x200);
@@ -388,8 +388,8 @@ MATCH static void func_801F7F78(void) {
                 g_AreaCameraRefreshCount = 2;
                 break;
             case 5:
-                func_801C1E3C(2);
-                func_801C1E3C(3);
+                Game_ScenarioDispatch(2);
+                Game_ScenarioDispatch(3);
                 Scene_RunScenario(8);
                 break;
             case 6:
@@ -543,7 +543,7 @@ MATCH static void func_801F8A04(void) {
                 break;
             }
             g_ScriptVars[0] = 1;
-            func_801BE1B0(1);
+            Scene_SetupParty(1);
             g_ScenarioState.step = 21;
             break;
         case 21:
@@ -1034,43 +1034,43 @@ MATCH static void func_801F9680(void) {
             g_GameFlags ^= 0xE;
             switch (g_EmiLoadedCharacterIndex & 0x7F) {
                 case 7:
-                    func_801C1E3C(1);
-                    func_801C1E3C(0);
-                    func_801C1DF0(6);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(0);
+                    Scene_RunScenario(6);
                     break;
                 case 8:
-                    func_801C1E3C(1);
-                    func_801C1DF0(7);
+                    Game_ScenarioDispatch(1);
+                    Scene_RunScenario(7);
                     break;
                 case 9:
-                    func_801C1E3C(1);
-                    func_801C1DF0(6);
+                    Game_ScenarioDispatch(1);
+                    Scene_RunScenario(6);
                     break;
                 case 10:
-                    func_801C1E3C(1);
-                    func_801C1E3C(4);
-                    func_801C1DF0(6);
+                    Game_ScenarioDispatch(1);
+                    Game_ScenarioDispatch(4);
+                    Scene_RunScenario(6);
                     break;
                 case 13:
-                    func_801C1E3C(0);
-                    func_801C1DF0(7);
+                    Game_ScenarioDispatch(0);
+                    Scene_RunScenario(7);
                     break;
                 case 14:
-                    func_801C1E3C(0);
-                    func_801C1DF0(6);
+                    Game_ScenarioDispatch(0);
+                    Scene_RunScenario(6);
                     break;
                 case 15:
-                    func_801C1E3C(0);
-                    func_801C1E3C(4);
-                    func_801C1DF0(6);
+                    Game_ScenarioDispatch(0);
+                    Game_ScenarioDispatch(4);
+                    Scene_RunScenario(6);
                     break;
                 case 17:
-                    func_801C1E3C(4);
-                    func_801C1DF0(7);
+                    Game_ScenarioDispatch(4);
+                    Scene_RunScenario(7);
                     break;
                 case 18:
-                    func_801C1E3C(4);
-                    func_801C1DF0(6);
+                    Game_ScenarioDispatch(4);
+                    Scene_RunScenario(6);
                     break;
             }
             break;

@@ -176,7 +176,7 @@ MATCH static void Scene_Mode8Run(void) {
             break;
         case 3:
             SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x20);
-            func_801BE1B0(0);
+            Scene_SetupParty(0);
             g_ScenarioState.step = 4;
             break;
         case 4:
@@ -382,7 +382,7 @@ MATCH static void Scene_Mode8Run(void) {
             g_ScriptVars[0]          = 0;
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
-            func_801A78F8();
+            Scene_RequestChapterAdvance();
             break;
     }
 }

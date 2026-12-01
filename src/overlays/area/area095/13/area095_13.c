@@ -16,7 +16,7 @@ MATCH void Area_FloorTilesStart(void) {
 
     if ((SYS_TestFlag(g_SceneEventFlags, 34) != 0) || ((SYS_TestFlag(g_SceneEventFlags, 33) != 0) && (g_ScenarioState.scenario_id < 8))) {
         g_AreaSceneMode = 1;
-        func_80196070();
+        Actor_Clear();
     } else {
         width                               = &AREA_MAP_BUNDLE->width;
         g_AreaCellCodes[*width * 60 + 0x45] = 0x10;

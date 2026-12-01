@@ -71,7 +71,7 @@ MATCH static void Scene_FarmPart2Run(void) {
                     g_ScriptVars[0]      = 0;
                     g_ScenarioState.step = 1;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                    func_801C16B8();
+                    Char_RebuildPartyStats();
                     SND_SeqFadeOut(0, 0, 4, 0x1E);
                 } else if (g_ScriptVars[0] == 0x65) {
                     Game_ClearScriptActive();
@@ -152,7 +152,7 @@ MATCH static void Scene_FarmPart4Run(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            func_801C16B8();
+            Char_RebuildPartyStats();
             g_ScenarioState.step = 0x15;
             SND_SeqFadeOut(0, 0, 4, 0x1E);
             break;
@@ -206,7 +206,7 @@ MATCH static void Scene_FarmPart4Run(void) {
                 g_ScenarioState.step = 6;
                 g_ScriptVars[0]      = 0;
                 g_ScriptVars[2]      = 5;
-                func_801C16B8();
+                Char_RebuildPartyStats();
                 SND_XAStartStream(0, 1);
                 if (g_Game.party_size == 3) {
                     Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x51), TO_COORD(8), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);

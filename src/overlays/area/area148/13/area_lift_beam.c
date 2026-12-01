@@ -157,11 +157,11 @@ MATCH void func_801F3C24(void) {
                 *event_mode      = SCENE_EVENT_NONE;
                 g_SceneEventStep = 0;
                 SYS_SetFlag(event_mode + 0x63D, 70);
-                func_8019FA28(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(28), TO_COORD(12), AREA_ENTRY_MAP_LOADING);
+                Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(28), TO_COORD(12), AREA_ENTRY_MAP_LOADING);
             }
             break;
         case 10:
-            slot       = func_8019601C();
+            slot       = Actor_FindFreeSpawned();
             selection  = &g_SceneEventSelection;
             *selection = slot;
             if (slot != GAME_NONE) {
@@ -179,7 +179,7 @@ MATCH void func_801F3C24(void) {
             break;
         case 11:
             if ((g_SpawnedActors[g_SceneEventSelection].header.flags & ACTOR_FLAG_IN_USE) == 0) {
-                func_801C601C(2);
+                Area_ScrollStartRoute(2);
                 g_SceneEventStep = 12;
             }
             break;
@@ -196,7 +196,7 @@ MATCH void func_801F3C24(void) {
             timer--;
             *timer_ptr = timer;
             if (timer == 0) {
-                slot                  = func_8019601C();
+                slot                  = Actor_FindFreeSpawned();
                 g_SceneEventSelection = slot;
                 if (slot != GAME_NONE) {
                     g_SpawnedActors[slot].header.flags                    = ACTOR_FLAG_IN_USE;

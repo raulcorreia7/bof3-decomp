@@ -530,7 +530,7 @@ MATCH static void Area_AngelTowerSpinFade(void) {
     SELF(Actor)->screen_x = x;
     if (y == 0) {
         g_ScriptVars[0] += 1;
-        func_80196070();
+        Actor_Clear();
     }
     Area_AngelTowerSpinDrawImage();
 }
@@ -899,7 +899,7 @@ MATCH static void Area_AngelTowerSkyWhiteOut(void) {
     D_80145EED[2] = 0;
     D_80145EED[1] = 0;
     D_80145EED[0] = 0;
-    func_80196070();
+    Actor_Clear();
 }
 
 /* Scales the 0x100 colours of the palette source window by scale (0x80 is unity)

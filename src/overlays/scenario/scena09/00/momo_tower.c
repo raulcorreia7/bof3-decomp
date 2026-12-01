@@ -10,9 +10,9 @@ MATCH static void Scene_MomoTowerPart1Run(void) {
             if (D_8014623B == 3) {
                 break;
             }
-            D_80146258 |= 8;
+            g_GameFlags |= 8;
             Scene_SetupParty(5);
-            func_801C601C(1);
+            Area_ScrollStartRoute(1);
             g_ScenarioState.step = 1;
             break;
         case 1:
@@ -38,8 +38,8 @@ MATCH static void Scene_MomoTowerPart1Run(void) {
             if (*g_ScriptVars != 0x28) {
                 break;
             }
-            func_801BFE34(0xE8000, 0xE8000, 0x36);
-            func_801C7A54(0x36);
+            Game_BattleStartEncounter(0xE8000, 0xE8000, 0x36);
+            Game_BattleStartScripted(0x36);
             g_ScenarioState.step = 4;
             break;
         case 4:
@@ -58,7 +58,7 @@ MATCH static void Scene_MomoTowerPart1Run(void) {
             g_AreaDrawFlags      = 0;
             g_ScenarioState.step = 6;
             SYS_SetFlag(g_SceneFlags, 0x1E);
-            func_8019FA28(AREA_ID_HIDDEN_FACTORY_HUGE_SLUG, 0xA8000, 0xB0000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+            Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_HUGE_SLUG, 0xA8000, 0xB0000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             g_GamePrevSelection = 0x61;
             break;
         case 6:
@@ -81,7 +81,7 @@ MATCH static void Scene_MomoTowerPart1Run(void) {
             if (*g_ScriptVars != 0x0E) {
                 break;
             }
-            D_80146258 ^= 8;
+            g_GameFlags ^= 8;
             goto clear_script_state;
         case 20:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA09_075, 0x15);

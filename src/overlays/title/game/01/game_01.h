@@ -35,7 +35,6 @@ typedef struct GameUIBannerState {
 
 ASSERT_SIZE(GameUIBannerState, 0x10);
 
-extern volatile u16 D_80143B40;
 /* Address symbols name the first record's interior fields. */
 extern const u16    D_801D1C6E;
 extern const u16    D_801D1C70;

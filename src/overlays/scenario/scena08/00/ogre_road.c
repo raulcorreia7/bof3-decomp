@@ -18,7 +18,7 @@ MATCH static void Scene_OgreRoadRun(void) {
             if (g_ScenarioState.timer_06-- == 0) {
                 SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScriptVars[0] = 0;
-                func_801BE1B0(0);
+                Scene_SetupParty(0);
                 g_ScenarioState.step = 2;
             }
             break;
@@ -74,8 +74,8 @@ MATCH static void Scene_OgreRoadRun(void) {
                     g_SpawnedActors[D_801FEA6C].layer          = 0x5A;
                 }
                 g_ScriptVars[0]++;
-                func_801BFE34(TO_COORD(0x43), TO_COORD(0x38), 0x21);
-                func_801BE1B0(1);
+                Game_BattleStartEncounter(TO_COORD(0x43), TO_COORD(0x38), 0x21);
+                Scene_SetupParty(1);
                 g_ScenarioState.step = 5;
             }
             break;
@@ -87,7 +87,7 @@ MATCH static void Scene_OgreRoadRun(void) {
             break;
         case 6:
             if (g_ScriptVars[0] == 5) {
-                func_801C7A54(0x21);
+                Game_BattleStartScripted(0x21);
                 g_ScenarioState.step = 7;
             }
             break;
@@ -97,7 +97,7 @@ MATCH static void Scene_OgreRoadRun(void) {
             SYS_SetFlag(g_SceneFlags, 8);
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
-            D_80146258 &= ~GAME_FLAG_SCROLL_LOCK;
+            g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
             break;
     }
 }

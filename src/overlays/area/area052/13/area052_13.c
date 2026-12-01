@@ -327,10 +327,10 @@ MATCH static void Area_BlockDropColumn(s32 x, s32 y) {
     column      = FIX_INT(x) + 1;
     row         = row_integer;
     Area_HeightSet(column, row, 0);
-    func_801A4BC0(column, row, (u8)(SELF(Actor)->vars[0] >> 8));
+    Area_CellSetCode(column, row, (u8)(SELF(Actor)->vars[0] >> 8));
     row++;
     Area_HeightSet(column, row, 0);
-    func_801A4BC0(column, row, (u8)(SELF(Actor)->vars[1] >> 8));
+    Area_CellSetCode(column, row, (u8)(SELF(Actor)->vars[1] >> 8));
     SELF(Actor)->vars[0] <<= 8;
     SELF(Actor)->vars[1] <<= 8;
 }
@@ -576,10 +576,10 @@ MATCH static void Area_BlockShiftXBack(void) {
     Area_GetCursor(&x.fixed, &y.fixed);
     Area_HeightSet(--COORD_INT(x), COORD_INT(y), 0x10);
     SELF(Actor)->vars[0] |= (u8)Area_CellGetCode(COORD_INT(x), COORD_INT(y));
-    func_801A4BC0(COORD_INT(x), COORD_INT(y), 0x11);
+    Area_CellSetCode(COORD_INT(x), COORD_INT(y), 0x11);
     Area_HeightSet(COORD_INT(x), ++COORD_INT(y), 0x10);
     SELF(Actor)->vars[1] |= (u8)Area_CellGetCode(COORD_INT(x), COORD_INT(y));
-    func_801A4BC0(COORD_INT(x), COORD_INT(y), 0x11);
+    Area_CellSetCode(COORD_INT(x), COORD_INT(y), 0x11);
     SELF(Actor)->direction = FACING_LEFT;
     Area_MoveActorRoute(g_ScriptState, 7);
     g_ScriptState->steps = 2;

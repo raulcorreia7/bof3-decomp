@@ -12,7 +12,7 @@ MATCH static void Scene_Mode3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             *(u32*)g_ScriptVars = 0;
-            func_801BE1B0(6);
+            Scene_SetupParty(6);
             g_AreaScrollTargetX  = D_80145EC4;
             g_AreaScrollTargetY  = D_80145EC8;
             g_AreaCameraSpeed    = g_RouteSpeedScale[4] << 3;
@@ -63,7 +63,7 @@ MATCH static void Scene_Mode3Run(void) {
                 break;
             }
             g_ScriptVars[0]++;
-            func_801BFE34(0x1C8000, 0x418000, 0x20);
+            Game_BattleStartEncounter(0x1C8000, 0x418000, 0x20);
             SND_SeqStop(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4]);
             g_ScenarioState.step = 5;
             break;
@@ -121,16 +121,16 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScriptVars[0] != 0x19) {
                 break;
             }
-            func_801C7A54(0x20);
+            Game_BattleStartScripted(0x20);
             g_ScenarioState.step = 13;
             break;
         case 14:
             EMI_ArchiveLoad(EMI_SLOT_A108SE2);
             while (EMI_IsReady() == 0) {
-                func_801992B8();
+                Area_RunLoadingFrame();
                 SYS_ThreadWait(1);
             }
-            func_801BE1B0(7);
+            Scene_SetupParty(7);
             g_ScriptVars[0]++;
             g_ScenarioState.step = 15;
             break;
@@ -173,7 +173,7 @@ MATCH static void Scene_Mode3Run(void) {
             SYS_SetFlag((u8*)&g_SaveData.found_genes, 3);
             SYS_SetFlag((u8*)&g_SaveData.found_genes, 0x10);
             SYS_SetFlag(g_SceneFlags, 4);
-            D_80146258 &= ~GAME_FLAG_SCROLL_LOCK;
+            g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
             Game_ClearScriptActive();
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;

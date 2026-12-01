@@ -78,13 +78,13 @@ MATCH static void func_801F2E28(void) {
 MATCH static void func_801F2FBC(void) {
     Actor* work;
 
-    func_80196718(g_Self);
+    GFX_PaletteFreeFadeTarget(g_Self);
     Area_SceneSelectRecord(0x1BD);
     Script_Select(0);
     SELF(Actor)->mirror           = 0;
     SELF(Actor)->scale.x          = 57344;
     SELF(Actor)->scale.y          = 57344;
-    g_CurrentActor->fade_slot     = func_8019651C(SELF(u8), 0, 0, 0, 1);
+    g_CurrentActor->fade_slot     = GFX_PaletteAllocFade(SELF(u8), 0, 0, 0, 1);
     SELF(Actor)->tint.bytes.flags = 1;
     work                          = SELF(Actor);
     work->tint.steps.delta.b      = 0x14;

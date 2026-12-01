@@ -116,7 +116,7 @@ MATCH static void Area_ContestRingFadeOut(void) {
     Area_ContestSparksStep();
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
-        func_80196070();
+        Actor_Clear();
     }
 }
 

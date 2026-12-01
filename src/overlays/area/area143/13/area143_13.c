@@ -298,7 +298,7 @@ MATCH void func_801F3304(void) {
     }
     if (point8 >= 0x100) {
         g_AreaSceneMode = 2;
-        func_80196070();
+        Actor_Clear();
     }
 }
 

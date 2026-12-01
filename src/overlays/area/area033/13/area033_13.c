@@ -4,14 +4,14 @@
 #include "overlays/area/shared/UI_MessageClearOnCancel.h"
 
 MATCH static void func_801F2C38(void) {
-    func_801A4BC0(58, 28, 0);
-    func_801A4BC0(59, 28, 0);
-    func_801A4BC0(58, 29, 0);
-    func_801A4BC0(59, 29, 0);
-    func_801A4BC0(58, 31, 0);
-    func_801A4BC0(59, 31, 0);
-    func_801A4BC0(58, 32, 0);
-    func_801A4BC0(59, 32, 0);
+    Area_CellSetCode(58, 28, 0);
+    Area_CellSetCode(59, 28, 0);
+    Area_CellSetCode(58, 29, 0);
+    Area_CellSetCode(59, 29, 0);
+    Area_CellSetCode(58, 31, 0);
+    Area_CellSetCode(59, 31, 0);
+    Area_CellSetCode(58, 32, 0);
+    Area_CellSetCode(59, 32, 0);
 }
 
 /* func_801F2CD0 */

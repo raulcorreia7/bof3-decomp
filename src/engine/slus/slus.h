@@ -463,7 +463,6 @@ extern u8*                   g_EmiBank6SERecords;
 extern s32                   g_EmiBank6SequenceBuffer;
 /* D_80146804 */
 extern u16                   g_EmiBank6VabId;
-extern u8                    D_801486A0[];
 extern u8                    D_8014871C[];
 extern u8                    D_80148798[];
 extern u8                    D_80148814[];
@@ -1083,7 +1082,6 @@ void                              func_801576FC(u8* record);
 void                              func_801583BC(void* obj);
 void                              func_80158830(void* obj);
 void                              func_80158940(void* obj);
-extern void                       func_8015A170(void);
 extern void                       func_8015A9A4(void);
 s8                                func_8015AD00(PanelSortItem* sort_list);
 void                              func_8015B2AC(s16* out, s32* in);

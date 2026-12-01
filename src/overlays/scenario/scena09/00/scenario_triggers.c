@@ -371,7 +371,7 @@ MATCH static s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
         if (SYS_TestFlag(g_SceneFlags, 0x1E) && !SYS_TestFlag(g_SceneFlags, 0x2E) && (u32)(x - TO_COORD(78)) <= COORD_HALF && (u32)(y - TO_COORD(34)) <= TO_COORD_HALF(3)) {
-            D_80146258 |= 0xE;
+            g_GameFlags |= 0xE;
             Game_SetScriptActive();
             g_ScriptVars[0]          = 0;
             g_ScenarioState.step     = 0;

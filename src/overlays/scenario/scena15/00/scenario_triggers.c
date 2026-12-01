@@ -81,7 +81,7 @@ MATCH static void Scene_Mode6Run(void) {
                 g_SpawnedActors[slot].type         = 0xA8;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            func_801BFE34(TO_COORD(0x17), TO_COORD(0x12), 0x22);
+            Game_BattleStartEncounter(TO_COORD(0x17), TO_COORD(0x12), 0x22);
             g_ScenarioState.step = 8;
             break;
         case 8:
@@ -127,7 +127,7 @@ MATCH static void Scene_Mode6Run(void) {
             if (g_SpawnedActors[D_801FE748].header.flags & 1) {
                 break;
             }
-            func_801C7A54(0x37);
+            Game_BattleStartScripted(0x37);
             g_ScenarioState.step = 0xE;
             break;
         case 15:
@@ -136,7 +136,7 @@ MATCH static void Scene_Mode6Run(void) {
             }
             g_ScriptVars[0] = 0;
             EMI_ArchiveLoad(0x294);
-            func_801BE1B0(1);
+            Scene_SetupParty(1);
             g_ScenarioState.step = 0x10;
             break;
         case 16:
@@ -199,7 +199,7 @@ MATCH static void Scene_Mode6Run(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x13);
-            func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_ROOM, TO_COORD(0x35), TO_COORD(0x27), FACING_UP_LEFT);
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_ROOM, TO_COORD(0x35), TO_COORD(0x27), FACING_UP_LEFT);
             g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 0x17;
@@ -247,7 +247,7 @@ MATCH static void Scene_Mode6Run(void) {
             if (g_ScriptVars[0] != 0xB) {
                 break;
             }
-            func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(0x17), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(0x17), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GamePrevSelection  = 0x5F;
             g_ScenarioState.step = 0x1C;
             break;
@@ -294,7 +294,7 @@ MATCH static void Scene_Mode6Run(void) {
             break;
         case 33:
             SYS_SetFlag(g_SceneFlags, 0x14);
-            func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_ROOM, TO_COORD(0x34), TO_COORD(0x27), 0x94);
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_ROOM, TO_COORD(0x34), TO_COORD(0x27), 0x94);
             g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x5F;
             g_ScenarioState.step = 0x22;
@@ -322,7 +322,7 @@ MATCH static void Scene_Mode6Run(void) {
             g_ScenarioState.step = 0x25;
             break;
         case 37:
-            func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(0x17), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(0x17), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x5F;
             g_ScenarioState.step = 0x26;
@@ -353,7 +353,7 @@ MATCH static void Scene_Mode6Run(void) {
         case 41:
             SYS_SetFlag(g_SceneFlags, 0x15);
             SYS_SetFlag(g_SceneEventFlags, 0x58);
-            func_8019FA28(AREA_ID_MYRIA_STATION_AFTER_SAMPLES, TO_COORD(0x2E), TO_COORD(0x61), FACING_UP_LEFT);
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_AFTER_SAMPLES, TO_COORD(0x2E), TO_COORD(0x61), FACING_UP_LEFT);
             g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0xA1;
             g_ScenarioState.step = 0x2A;
@@ -389,7 +389,7 @@ MATCH static void Scene_Mode6Run(void) {
             g_ScenarioState.step = 0x2E;
             break;
         case 46:
-            func_8019FA28(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(0x17), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(0x17), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x5F;
             g_ScenarioState.step = 0x2F;
@@ -415,7 +415,7 @@ MATCH static void Scene_Mode6Run(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x16);
-            func_8019FA28(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(0x8), TO_COORD(0xC), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(0x8), TO_COORD(0xC), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameEntryMode      = 8;
             g_GameRequestType    = 9;
             g_GamePrevSelection  = 0x5F;
@@ -456,12 +456,12 @@ MATCH static void Scene_Mode6Run(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            func_8019FA28(AREA_ID_END_GAME_SAVE, TO_COORD(0xB6), TO_COORD_HALF(0x12), FACING_LEFT);
+            Game_RequestAreaChange(AREA_ID_END_GAME_SAVE, TO_COORD(0xB6), TO_COORD_HALF(0x12), FACING_LEFT);
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
             g_AreaScrollMode         = 0;
-            D_80146258 &= 0xFFF7;
-            func_801A78F8();
+            g_GameFlags &= 0xFFF7;
+            Scene_RequestChapterAdvance();
             break;
     }
     Scene_ShakeCameraY(D_801FE754);

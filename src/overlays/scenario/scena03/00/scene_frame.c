@@ -264,7 +264,7 @@ MATCH static void func_801F8370(void) {
     u8            remaining;
 
     if (SELF(Actor)->timer & 0x4) {
-        actor_index = func_8019601C() & BYTE_MASK;
+        actor_index = Actor_FindFreeSpawned() & BYTE_MASK;
         if (actor_index != 0xFF) {
             actor               = &g_SpawnedActors[actor_index];
             actor->header.flags = ACTOR_FLAG_IN_USE;
@@ -487,7 +487,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 Game_SetScriptActive();
                 SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 SND_BGMPlay(20, 0, BGM_CUE_SHAPE_DEFAULT);
-                D_80146258 |= 0x80;
+                g_GameFlags |= 0x80;
                 Scene_SetupParty(5);
                 SYS_SetFlag(g_SceneFlags, 0x18);
                 g_ScenarioState.state_04 = 5;
@@ -495,7 +495,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             }
         }
         if (g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x17)) {
-            func_801C1E3C(0);
+            Game_ScenarioDispatch(0);
             Scene_SetupParty(4);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             SYS_SetFlag(g_SceneFlags, 0x17);
@@ -780,7 +780,7 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScriptVars[0] != 0xF) {
                 break;
             }
-            func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x10);
+            Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x10);
             Game_BattleStartScripted(0x10);
             g_ScenarioState.step = 12;
             break;

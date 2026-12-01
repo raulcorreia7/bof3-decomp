@@ -28,7 +28,6 @@ extern u8      D_801181D0[];
 extern u8          D_801181D4[][4];
 extern AreaSprite* D_801181DC;
 extern u8          D_80144ED0[];
-extern u16         D_80146258;
 extern u16         D_1F800034_U16[2];
 
 /* func_80117E78 */

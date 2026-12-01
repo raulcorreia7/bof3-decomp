@@ -19,7 +19,7 @@ MATCH static void Scene_RooftopConfrontationRun(void) {
                 g_SndVoiceTargetVolume[23] = 0x7F;
                 g_SndVoiceVolume[23]       = 0;
                 Scene_SetupParty(6);
-                func_801C601C(0);
+                Area_ScrollStartRoute(0);
                 g_AreaSceneMode = 1;
             }
             if (COORD_INT(g_Game.members[0].pos.x) == 0x1C && COORD_INT(g_Game.members[0].pos.y) < 0x24) {
@@ -31,7 +31,7 @@ MATCH static void Scene_RooftopConfrontationRun(void) {
                 g_SndVoiceTargetVolume[23] = 0x7F;
                 g_SndVoiceVolume[23]       = 0;
                 Scene_SetupParty(6);
-                func_801C601C(0);
+                Area_ScrollStartRoute(0);
                 g_AreaSceneMode = 1;
             }
             break;
@@ -80,14 +80,14 @@ MATCH static void Scene_RooftopConfrontationRun(void) {
                 g_ScenarioState.step = 0xE;
                 *flags |= 1;
                 SYS_SetFlag(g_SceneFlags, 9);
-                func_8019FA28(AREA_ID_MOUNT_GLAUS, TO_COORD(0x48), TO_COORD(6), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+                Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0x48), TO_COORD(6), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             }
             break;
         case 14:
             if (g_ScriptVars[0] == 0x14) {
                 g_ScriptVars[2]      = 4;
                 g_ScenarioState.step = 15;
-                func_8019FA28(AREA_ID_MOUNT_GLAUS, TO_COORD(0x4B), TO_COORD(5), 0x88);
+                Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0x4B), TO_COORD(5), 0x88);
             }
             break;
         case 15:
@@ -119,7 +119,7 @@ MATCH static void Scene_RooftopConfrontationRun(void) {
             if (WINDOW_EFFECT_IDLE()) {
                 g_ScriptVars[0]      = 6;
                 g_ScenarioState.step = 19;
-                func_801C16B8();
+                Char_RebuildPartyStats();
                 SND_BGMPlay(0x1D, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_GameFlags |= 0x80;
             }
@@ -135,21 +135,21 @@ MATCH static void Scene_RooftopConfrontationRun(void) {
             break;
         case 55:
             if (g_ScriptVars[0] == 0x1F) {
-                func_801C601C(1);
+                Area_ScrollStartRoute(1);
                 g_ScenarioState.step = 56;
             }
             break;
         case 56:
             if (g_ScriptVars[0] == 0x20) {
-                func_801BFE34(TO_COORD(30), TO_COORD(26), 2);
-                func_801C601C(2);
+                Game_BattleStartEncounter(TO_COORD(30), TO_COORD(26), 2);
+                Area_ScrollStartRoute(2);
                 g_ScenarioState.step = 57;
             }
             break;
         case 57:
             if (g_ScriptVars[0] == 0x23) {
                 g_ScenarioState.step = 58;
-                func_801C7A54(2);
+                Game_BattleStartScripted(2);
             }
             break;
         case 58:

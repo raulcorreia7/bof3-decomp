@@ -17,7 +17,7 @@ MATCH static void Area_BlackShipDrawShadeSubUntilCue(void) {
     AREA_DRAW_DIM_QUAD(2, 0);
 
     if (g_ScriptVars[0] == 1) {
-        func_80196070();
+        Actor_Clear();
     }
 }
 
