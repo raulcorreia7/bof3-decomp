@@ -91,7 +91,7 @@ static void BMagic_SacrificeDrawDome(void);
 static void BMagic_SacrificeDrawShadow(void);
 
 /* func_801EF1F4 */
-MATCH static void BMagic_SacrificeDomeUpdate(void) {
+MATCH void BMagic_SacrificeDomeUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeDomeStepHandlers, BMagic_SacrificeDrawDome);
 }
 
@@ -197,7 +197,7 @@ MATCH static void BMagic_SacrificeDrawDome(void) {
 }
 
 /* func_801EFA50 */
-MATCH static void BMagic_SacrificeShadowUpdate(void) {
+MATCH void BMagic_SacrificeShadowUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeShadowStepHandlers, BMagic_SacrificeDrawShadow);
 }
 

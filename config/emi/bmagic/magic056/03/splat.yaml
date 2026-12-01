@@ -17,7 +17,5 @@ segments:
     vram: 0x801F0744
     align: 4
     subsegments:
-      - [0x1B44, bin, g_BMagicEffectModeHandlers]
-      - [0x1B54, .data, bmagic_sacrifice_dome_step_handlers]
-      - [0x1B60, .data, bmagic_sacrifice_shadow_step_handlers]
+      - [0x1B44, .data, bmagic_sacrifice_dome_step_handlers]
   - [0x1B70]

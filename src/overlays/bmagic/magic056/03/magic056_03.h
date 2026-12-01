@@ -39,4 +39,8 @@ void Effect_CopyBattlerCoords_801EFAD8(void);
 void Effect_CountDownTimerCapped(void);
 void Effect_CountUpAndStepAt30(void);
 
+void BMagic_SacrificeCloneUpdate(void);
+void BMagic_SacrificeDomeUpdate(void);
+void BMagic_SacrificeShadowUpdate(void);
+
 #endif
