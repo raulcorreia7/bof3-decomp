@@ -158,7 +158,7 @@ MATCH static void Scene_Mode2Run(void) {
             if (g_ScratchPad.cells.bytes[0] == GAME_NONE) {
                 break;
             }
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = 1;
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type         = 0x2C;
             g_ScenarioState.step                                      = 15;
             break;
@@ -328,10 +328,10 @@ MATCH static void Scene_Mode2Begin(void) {
 /* func_801FA0B4 */
 MATCH static void Party_ResetToRyuNinaYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0);
-    g_PartyFieldOrder     = 255;
+    g_PartyFieldOrder     = GAME_NONE;
     D_80144F5B            = 255;
     D_80144F5C            = 255;
-    g_PartyBattleOrder[0] = 255;
+    g_PartyBattleOrder[0] = GAME_NONE;
     D_80144F5E            = 255;
     D_80144F5F            = 255;
     g_Game.party_size     = 0;

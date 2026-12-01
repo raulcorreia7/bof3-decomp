@@ -26,7 +26,7 @@ MATCH static void Scene_EffectBegin(void) { /* func_801D0C70 */
     g_SceneBandParent = SELF(SceneBandEffect);
 
     slot                               = Actor_FindFreeSpawned();
-    g_SpawnedActors[slot].header.flags = 1;
+    g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
     g_SpawnedActors[slot].type         = 0x69;
     g_SpawnedActors[slot].header.mode  = 2;
     g_SpawnedActors[slot].header.step  = 0;
@@ -37,7 +37,7 @@ MATCH static void Scene_EffectBegin(void) { /* func_801D0C70 */
         slot                         = Actor_FindFreeSpawned();
         g_SpawnedActors[slot].unk_04 = i;
         i++;
-        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x69;
         g_SpawnedActors[slot].header.mode  = 2;
         g_SpawnedActors[slot].header.step  = 1;
@@ -49,7 +49,7 @@ MATCH static void Scene_EffectBegin(void) { /* func_801D0C70 */
         slot                         = Actor_FindFreeSpawned();
         g_SpawnedActors[slot].unk_04 = i;
         i++;
-        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x69;
         g_SpawnedActors[slot].header.mode  = 2;
         g_SpawnedActors[slot].header.step  = 2;

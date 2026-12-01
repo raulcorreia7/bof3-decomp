@@ -303,7 +303,7 @@ MATCH static void Area_SpawnType73(void) {
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
     if (slot != GAME_NONE) {
         actor               = &g_SpawnedActors[slot];
-        actor->header.flags = 1;
+        actor->header.flags = ACTOR_FLAG_IN_USE;
         actor->type         = 0x73;
         actor->pos.x.fixed  = TO_COORD(42);
         actor->header.mode  = 0;
@@ -354,7 +354,7 @@ MATCH static void Area_SpawnType74(void) {
         return;
     }
     slot               = &g_SpawnedActors[actor_slot];
-    slot->header.flags = 1;
+    slot->header.flags = ACTOR_FLAG_IN_USE;
     slot->type         = 0x74;
     slot->pos.x.fixed  = TO_COORD(43);
     slot->pos.y.fixed  = TO_COORD(40);

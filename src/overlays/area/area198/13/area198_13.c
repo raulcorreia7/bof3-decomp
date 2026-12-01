@@ -137,21 +137,21 @@ MATCH static void func_801F319C(void) {
 
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0xA6;
         g_SpawnedActors[slot].unk_06       = 1;
         g_SpawnedActors[slot].unk_07       = g_CurrentActor - g_Actors;
     }
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0xA6;
         g_SpawnedActors[slot].unk_06       = 0;
         g_SpawnedActors[slot].unk_07       = g_CurrentActor - g_Actors;
     }
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0xA6;
         g_SpawnedActors[slot].unk_06       = 2;
         g_SpawnedActors[slot].unk_07       = g_CurrentActor - g_Actors;
@@ -262,7 +262,7 @@ MATCH static void func_801F36B4(void) {
 MATCH static void func_801F3854(void) {
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
     if (SELF(Actor)->param.actor_slot != GAME_NONE) {
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 0xA7;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.y.fixed  = SELF(Actor)->pos.y.fixed;

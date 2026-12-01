@@ -186,14 +186,14 @@ MATCH static void Area_SpawnPairAnimated(void) {
     first       = Actor_FindFreeField();
     first_index = first & BYTE_MASK;
     if (first_index != GAME_NONE) {
-        g_Actors[first_index].header.flags = 1;
+        g_Actors[first_index].header.flags = ACTOR_FLAG_IN_USE;
         second                             = Actor_FindFreeField();
         second_index                       = second & BYTE_MASK;
         if (second_index == GAME_NONE) {
             g_Actors[first_index].header.flags = 0;
             return;
         }
-        g_Actors[second_index].header.flags = 1;
+        g_Actors[second_index].header.flags = ACTOR_FLAG_IN_USE;
         g_ScratchPad.cells.halves[0]        = (u8)first;
         Actor_SpawnPartyFromRecord(D_801F4DDC);
         Script_Begin(107, 0);
@@ -226,14 +226,14 @@ MATCH void Area_SpawnPair(void) {
     first       = Actor_FindFreeField();
     first_index = first & BYTE_MASK;
     if (first_index != GAME_NONE) {
-        g_Actors[first_index].header.flags = 1;
+        g_Actors[first_index].header.flags = ACTOR_FLAG_IN_USE;
         second                             = Actor_FindFreeField();
         second_index                       = second & BYTE_MASK;
         if (second_index == GAME_NONE) {
             g_Actors[first_index].header.flags = 0;
             return;
         }
-        g_Actors[second_index].header.flags = 1;
+        g_Actors[second_index].header.flags = ACTOR_FLAG_IN_USE;
         g_ScratchPad.cells.halves[0]        = (u8)first;
         Actor_SpawnPartyFromRecord(D_801F4E0C);
         g_ScratchPad.cells.halves[0] = (u8)second;
@@ -250,14 +250,14 @@ MATCH void func_801F4674(void) {
     first       = Actor_FindFreeField();
     first_index = first & BYTE_MASK;
     if (first_index != GAME_NONE) {
-        g_Actors[first_index].header.flags = 1;
+        g_Actors[first_index].header.flags = ACTOR_FLAG_IN_USE;
         second                             = Actor_FindFreeField();
         second_index                       = second & BYTE_MASK;
         if (second_index == GAME_NONE) {
             g_Actors[first_index].header.flags = 0;
             return;
         }
-        g_Actors[second_index].header.flags = 1;
+        g_Actors[second_index].header.flags = ACTOR_FLAG_IN_USE;
         g_ScratchPad.cells.halves[0]        = (u8)first;
         Actor_SpawnFromRecord(D_801F4E2C);
         g_ScratchPad.cells.halves[0] = (u8)second;
@@ -271,7 +271,7 @@ MATCH void Area_SpawnOne(void) {
 
     slot = Actor_FindFreeField();
     if (slot != GAME_NONE) {
-        g_Actors[slot].header.flags  = 1;
+        g_Actors[slot].header.flags  = ACTOR_FLAG_IN_USE;
         g_ScratchPad.cells.halves[0] = slot;
         Actor_SpawnFromRecord(D_801F4E50);
     }

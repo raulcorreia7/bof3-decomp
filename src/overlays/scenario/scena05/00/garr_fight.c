@@ -60,7 +60,7 @@ MATCH static void Scene_GarrFightPart1Run(void) {
             g_ScenarioState.step = 5;
             break;
         case 5:
-            if (g_SysThreads[2].state != 0) {
+            if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
             g_AreaDrawFlags      = 0;
@@ -125,7 +125,7 @@ MATCH static void Scene_GarrFightPart1Run(void) {
             UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             break;
         case 13:
-            if (g_SysThreads[2].state != 0) {
+            if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
             g_AreaDrawFlags      = 0;

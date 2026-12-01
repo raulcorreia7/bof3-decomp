@@ -44,7 +44,7 @@ MATCH static void func_801F2D48(void) {
     u8 dir;
 
     g_CurrentActor->interaction_flags &= 0xFE;
-    if (g_Game.members[0].chr.character_id != 2) {
+    if (g_Game.members[0].chr.character_id != CHAR_ID_GARR) {
         return;
     }
     dir = g_Game.members[0].facing & 0x7;

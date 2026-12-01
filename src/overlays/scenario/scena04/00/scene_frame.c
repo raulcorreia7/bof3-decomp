@@ -760,7 +760,7 @@ MATCH static void Scene_Mode1Run(void) {
             }
             break;
         case 11:
-            if (g_SysThreads[2].state != 0) {
+            if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
             g_ScenarioState.timer_06 = 0x3C;
@@ -797,7 +797,7 @@ MATCH static void Scene_Mode1Run(void) {
             }
             break;
         case 15:
-            if (g_SysThreads[2].state != 0) {
+            if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
             func_801C16B8();

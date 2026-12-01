@@ -84,7 +84,7 @@ MATCH static void Scene_GenmelPart1Run(void) {
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                          = 1;
+                g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2EC;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -131,7 +131,7 @@ MATCH static void Scene_GenmelPart1Run(void) {
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                          = 1;
+                g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x1B8;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -147,7 +147,7 @@ MATCH static void Scene_GenmelPart1Run(void) {
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags                          = 1;
+                g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -203,7 +203,7 @@ MATCH static void Scene_GenmelPart2Run(void) {
             }
             break;
         case 1:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.timer_06 = 60;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.step     = 2;
@@ -235,7 +235,7 @@ MATCH static void Scene_GenmelPart2Run(void) {
                 g_ScriptVars[1]          = 0;
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
-                g_GameFlags &= 0xFEFF;
+                g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
             }
             break;
         case 6:
@@ -255,7 +255,7 @@ MATCH static void Scene_GenmelPart2Run(void) {
             }
             break;
         case 8:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.timer_06 = 60;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.step     = 9;
@@ -281,7 +281,7 @@ MATCH static void Scene_GenmelPart2Run(void) {
             }
             break;
         case 11:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScriptVars[0]      = 6;
                 g_ScenarioState.step = 12;
             }
@@ -304,7 +304,7 @@ MATCH static void Scene_GenmelPart2Run(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
-                g_GameFlags &= 0xFEFF;
+                g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
             }
             break;
         case 15:

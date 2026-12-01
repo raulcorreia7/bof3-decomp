@@ -270,7 +270,7 @@ MATCH void Master_Quit(void) {
             g_TextVariables[0][i] = g_Characters[g_Game.members[g_MenuMasterCursor].character_index].name[i];
         }
         g_TextVariables[0][5]                                                                  = 0;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].master_id             = 0xFF;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].master_id             = MASTER_ID_NONE;
         g_Characters[g_Game.members[g_MenuMasterCursor].character_index].master_level          = 0;
         g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[0] = 0;
         g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[1] = 0;

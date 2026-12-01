@@ -334,7 +334,7 @@ MATCH static void func_801F396C(void) {
         return;
     }
     slot               = &g_SpawnedActors[actor_slot];
-    slot->header.flags = 1;
+    slot->header.flags = ACTOR_FLAG_IN_USE;
     slot->type         = 0x3D;
 }
 

@@ -59,7 +59,7 @@ MATCH s32 Actor_ClaimSlot(s32 raw_id, s32 raw_vx, s32 raw_selection, s32 raw_x, 
     byte_value = id;
     half_value = x;
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 6;
         g_SpawnedActors[slot].vx           = vx;
         g_SpawnedActors[slot].unk_06       = byte_value;
@@ -79,7 +79,7 @@ MATCH s32 Actor_SpawnAt(u8 id, s32 vx, s32 selection, s32 x, s32 y, s32 z) {
     actor_slot = Actor_FindFreeSpawned() & BYTE_MASK;
     if (actor_slot != GAME_NONE) {
         offset                                   = actor_slot * 0x74u;
-        g_SpawnedActors[actor_slot].header.flags = 1;
+        g_SpawnedActors[actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[actor_slot].type         = 0x19;
         g_SpawnedActors[actor_slot].unk_06       = id;
         g_SpawnedActors[actor_slot].vx           = (s8)vx;

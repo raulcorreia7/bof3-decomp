@@ -10,7 +10,7 @@ MATCH static void Scene_IngredientHuntRun(void) {
 
     switch (g_ScenarioState.step) {
         case 0:
-            if (g_Game.members[0].chr.character_id != 6) {
+            if (g_Game.members[0].chr.character_id != CHAR_ID_PECO) {
                 g_ScenarioState.step = 0x32;
                 break;
             }
@@ -19,7 +19,7 @@ MATCH static void Scene_IngredientHuntRun(void) {
             if (index == 0xFF) {
                 break;
             }
-            g_SpawnedActors[index].header.flags                      = 1;
+            g_SpawnedActors[index].header.flags                      = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type        = 0x34;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.x.fixed = TO_COORD(37);
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.y.fixed = TO_COORD(11);
@@ -79,7 +79,7 @@ MATCH static void Scene_IngredientHuntRun(void) {
             g_ScenarioState.step = 0x32;
             break;
         case 0x14:
-            if (g_Game.members[0].chr.character_id != 7) {
+            if (g_Game.members[0].chr.character_id != CHAR_ID_RYU_ADULT) {
                 g_ScenarioState.step = 0x32;
                 break;
             }

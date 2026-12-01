@@ -44,7 +44,7 @@ MATCH static void Menu_StartFadeIn(void) {
 MATCH static void func_801D0EE4(void) {
     u8* base = &g_WindowClut;
     Menu_DrawClutStrip(*base);
-    if (g_SysThreads[2].state != 0) {
+    if (WINDOW_EFFECT_BUSY()) {
         return;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));

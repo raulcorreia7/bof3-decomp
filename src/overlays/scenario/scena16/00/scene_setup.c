@@ -136,7 +136,7 @@ MATCH static void func_801F6F30(void) {
         g_ScratchPad.cells.bytes[0] = object_index;
 
         if (object_index != GAME_NONE) {
-            g_SpawnedActors[object_index].header.flags                  = 1u;
+            g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13u;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = ((s16)*base - 170);
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -332,7 +332,7 @@ MATCH static void func_801F7230(void) {
             g_ScratchPad.cells.bytes[0] = object_index;
 
             if (object_index != GAME_NONE) {
-                g_SpawnedActors[object_index].header.flags                  = 1u;
+                g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13u;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = (g_AreaCameraAngle.vx + 384);
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -403,7 +403,7 @@ MATCH static void func_801F7790(void) {
             g_ScratchPad.cells.bytes[0] = object_index;
 
             if (object_index != GAME_NONE) {
-                g_SpawnedActors[object_index].header.flags                  = 1u;
+                g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13u;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = (g_AreaCameraAngle.vx + 448);
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -589,7 +589,7 @@ MATCH static void func_801F7CC4(void) {
             object_index                = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = object_index;
             if (object_index != GAME_NONE) {
-                g_SpawnedActors[object_index].header.flags                  = 1u;
+                g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13u;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -842;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -607,7 +607,7 @@ MATCH static void func_801F7CC4(void) {
             object_index                = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = object_index;
             if (object_index != GAME_NONE) {
-                g_SpawnedActors[object_index].header.flags                  = 1u;
+                g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13u;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -684;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;

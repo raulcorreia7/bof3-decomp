@@ -250,7 +250,7 @@ MATCH static void Area_ProbePartySlot0Type4(void) {
 
 /* func_801F3460 */
 MATCH void Area_InitFromLastArea(void) {
-    if (g_GameLastAreaId == 0x79) {
+    if (g_GameLastAreaId == AREA_ID_STEEL_BEACH_MAP) {
         SYS_SetFlag(g_SceneEventFlags, 66);
         SYS_ClearFlag(g_SceneEventFlags, 67);
         Area_RunBundleObjects();

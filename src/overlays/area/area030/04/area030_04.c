@@ -696,7 +696,7 @@ MATCH void Fishing_LureCast(void) {
     Script_Select(1);
     index = Actor_FindFreeSpawned() & BYTE_MASK;
     if (index != GAME_NONE) {
-        g_SpawnedActors[index].header.flags = 1;
+        g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 10;
     }
     SELF(FishingState)->counter_07 = g_FishingLureRow->unk_0F;
@@ -812,7 +812,7 @@ MATCH void Fishing_LureFloat(void) {
             SELF(FishingState)->bounce_accel = -0x8000;
             slot                             = Actor_FindFreeSpawned() & BYTE_MASK;
             if (slot != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0xA;
             }
         }
@@ -1321,7 +1321,7 @@ MATCH void Fishing_PromptSpawnIcon(void) {
     if (g_FishingPromptSets[record->cue_index][3] != 0) {
         slot = Actor_FindFreeSpawned();
         if (slot != -1) {
-            g_SpawnedActors[slot].header.flags = 1;
+            g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[slot].type         = 0xF;
             area                               = SELF(FishingState)->cue_index;
             g_SpawnedActors[slot].unk_4A       = 0;
@@ -1530,7 +1530,7 @@ MATCH void Fishing_PromptGrowGlyphs(void) {
             if (g_SpawnedActors[3].header.mode != 7) {
                 entry = Actor_FindFreeSpawned();
                 if (entry != -1) {
-                    g_SpawnedActors[entry].header.flags = 1;
+                    g_SpawnedActors[entry].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[entry].type         = 0xF;
                     g_SpawnedActors[entry].header.mode  = 8;
                     g_SpawnedActors[entry].unk_06       = SELF(FishingState)->cue_index;
@@ -2061,7 +2061,7 @@ MATCH void func_801D5398(void) {
 
     if (SELF(FishingState)->timer == 0) {
         index                               = Actor_FindFreeSpawned() & BYTE_MASK;
-        g_SpawnedActors[index].header.flags = 1;
+        g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 0x1A;
         g_SpawnedActors[index].header.mode  = 0x10;
         g_SpawnedActors[index].header.step  = (u8) * (u16*)&COORD_INT(SELF(Actor)->pos.z);
@@ -2163,7 +2163,7 @@ MATCH void func_801D57B0(void) {
 
     index = Actor_FindFreeSpawned() & BYTE_MASK;
     if (index != GAME_NONE) {
-        g_SpawnedActors[index].header.flags = 1;
+        g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 0x1A;
         g_SpawnedActors[index].header.mode  = 0x10;
         g_SpawnedActors[index].unk_03       = 2;
@@ -2171,7 +2171,7 @@ MATCH void func_801D57B0(void) {
 
     index = Actor_FindFreeSpawned() & BYTE_MASK;
     if (index != GAME_NONE) {
-        g_SpawnedActors[index].header.flags = 1;
+        g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 0x1A;
         g_SpawnedActors[index].header.mode  = 0x10;
         g_SpawnedActors[index].unk_03       = 4;
@@ -2491,7 +2491,7 @@ MATCH void Fishing_ScrollTitleBanner(void) {
         BANNER_TIMER = D_801E2025[BANNER_INDEX * 3];
         if (D_801E2026[BANNER_INDEX * 3] == 0x50) {
             entry                               = Actor_FindFreeSpawned() & BYTE_MASK;
-            g_SpawnedActors[entry].header.flags = 1;
+            g_SpawnedActors[entry].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[entry].type         = 0x1A;
             g_SpawnedActors[entry].header.mode  = 0x10;
             g_SpawnedActors[entry].header.step  = 2;
@@ -2892,7 +2892,7 @@ MATCH void func_801D6F34(void) {
         if ((D_801E20CC[SELF(FishingState)->step_index].animation_id & 0x7F) == 9) {
             slot = Actor_FindFreeSpawned();
             if (slot != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0x1A;
                 g_SpawnedActors[slot].header.mode  = 0x10;
                 g_SpawnedActors[slot].header.step  = 2;
@@ -2975,7 +2975,7 @@ MATCH static void Fishing_DrawRecordWindow(s16 panel_x, s16 panel_y) {
                 SELF(FishingState)->timer            = 0U;
                 SELF(FishingState)->counter_08       = 0U;
                 member                               = Actor_FindFreeSpawned() & BYTE_MASK;
-                g_SpawnedActors[member].header.flags = 1;
+                g_SpawnedActors[member].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[member].type         = 0x1A;
                 g_SpawnedActors[member].header.mode  = 0x10;
                 g_SpawnedActors[member].header.step  = (u8)SELF(FishingState)->bounce.half.key;
@@ -3826,7 +3826,7 @@ MATCH void Fishing_ReadyBegin(void) {
 
     Fishing_SelectGear();
 
-    g_FishingHookedFish      = 0xFF;
+    g_FishingHookedFish      = GAME_NONE;
     /* FAKE: typed word stores let the scheduler hoist the later byte store; retail keeps them in order. */
     *(u32*)(SELF(u8) + 0x0C) = 0;
     *(u32*)(SELF(u8) + 0x10) = 0;
@@ -6312,7 +6312,7 @@ MATCH void Fishing_FishFight(void) {
             SELF(FishingState)->flag_04         = 0;
             SELF(FishingState)->counter_48      = 2;
             SELF(FishingState)->cursor_10       = 0;
-            g_SpawnedActors[0].header.flags &= ~0x40;
+            g_SpawnedActors[0].header.flags &= ~ACTOR_FLAG_HIDDEN;
         }
         if (SELF(FishingState)->flags_58 >= 0x15) {
             SELF(FishingState)->step_index += SELF(FishingState)->cursor_10;
@@ -6367,7 +6367,7 @@ MATCH void Fishing_FishFight(void) {
         }
 
         if (RANDOM_MASK(0xF) < odds[grade << 2] && SELF(FishingState)->bounce.half.key >= -0x3F && (s8)SELF(FishingState)->step_index > 0) {
-            g_SpawnedActors[0].header.flags |= 0x40;
+            g_SpawnedActors[0].header.flags |= ACTOR_FLAG_HIDDEN;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
             Area_SceneSelectRecord(FISHING_ENTRY(SELF(FishingState)->cue_index)->hook_scene_id);
             SELF(FishingState)->flags &= ~0x20;

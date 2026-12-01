@@ -703,7 +703,7 @@ MATCH void Battle_UseAngler(void) {
     s16         value;
 
     g_Battle.action_type                                      = BATTLE_ACTION_ABILITY;
-    g_Battle.action_id                                        = 0x66;
+    g_Battle.action_id                                        = ABILITY_QUAKE;
     value                                                     = Battle_RollActionDamage(g_Battle.active_battler, g_Battle.target, D_801CAF13, 0);
     ((volatile BattleTurn*)g_Battle.target_record)->hp_change = value;
     record                                                    = g_Battle.target_record;

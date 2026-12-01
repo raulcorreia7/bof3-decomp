@@ -55,7 +55,7 @@ MATCH static void func_801F7554(void) {
         slot = Actor_FindFreeSpawned();
         if (slot != GAME_NONE) {
             spawned               = &g_SpawnedActors[slot];
-            spawned->header.flags = 1;
+            spawned->header.flags = ACTOR_FLAG_IN_USE;
             spawned->type         = 0x26;
             actor                 = SELF(Actor);
             spawned->pos.x.fixed  = actor->pos.x.fixed;

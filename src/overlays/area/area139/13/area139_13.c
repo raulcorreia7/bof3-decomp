@@ -125,9 +125,9 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
             index                    = Game_GetPartySize(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
             if (index != GAME_NONE && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 && g_GameStateIndex == GAME_REQUEST_IDLE) {
                 if (SELF(Actor)->pos.x.fixed - g_Game.members[index].pos.x.fixed > 0) {
-                    g_Game.members[index].facing = 3;
+                    g_Game.members[index].facing = FACING_RIGHT;
                 } else {
-                    g_Game.members[index].facing = 7;
+                    g_Game.members[index].facing = FACING_LEFT;
                 }
                 Actor_StartMemberFloorDamage(index, 2);
             }
@@ -142,9 +142,9 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
             index                    = Game_GetPartySize(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
             if (index != GAME_NONE && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 && g_GameStateIndex == GAME_REQUEST_IDLE) {
                 if (SELF(Actor)->pos.y.fixed - g_Game.members[index].pos.y.fixed > 0) {
-                    g_Game.members[index].facing = 5;
+                    g_Game.members[index].facing = FACING_DOWN;
                 } else {
-                    g_Game.members[index].facing = 1;
+                    g_Game.members[index].facing = FACING_UP;
                 }
                 Actor_StartMemberFloorDamage(index, 2);
             }

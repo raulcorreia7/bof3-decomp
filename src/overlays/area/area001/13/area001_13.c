@@ -23,7 +23,7 @@ MATCH static void func_801F2CD4(void) {
     if (actor_slot == GAME_NONE) {
         return;
     }
-    g_SpawnedActors[actor_slot].header.flags                = 1;
+    g_SpawnedActors[actor_slot].header.flags                = ACTOR_FLAG_IN_USE;
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type       = 0xB;
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].counter_1C = 5;
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].unk_07     = 3;

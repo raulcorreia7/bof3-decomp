@@ -207,7 +207,7 @@ MATCH static void func_801F3650(void) {
 
     index = func_8019601C() & 0xFF;
     if (index != 0xFF) {
-        g_SpawnedActors[index].header.flags = 1;
+        g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 0x92;
         g_SpawnedActors[index].screen_y     = -30;
         g_SpawnedActors[index].unk_29       = 6;

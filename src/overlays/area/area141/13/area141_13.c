@@ -203,7 +203,7 @@ MATCH void func_801F3740(void) {
         spad2->tint.steps.delta.b = (tuneC - 2);
     }
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0x80808000) {
-        SELF(Actor)->header.flags |= 0x40;
+        SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
         SELF(Actor)->work[1] = 0;
     } else {
         g_ScriptState->cursor -= 2;

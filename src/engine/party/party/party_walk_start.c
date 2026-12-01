@@ -230,7 +230,7 @@ MATCH void func_801C329C(void) {
         if ((found & BYTE_MASK) != 0) {
             slot = Actor_FindFreeSpawned() & BYTE_MASK;
             if (slot != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags     = 1;
+                g_SpawnedActors[slot].header.flags     = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type             = 0x41;
                 g_SpawnedActors[slot].unk_08           = SELF(Actor)->direction;
                 COORD_INT(g_SpawnedActors[slot].pos.x) = SELF(Actor)->screen_x;

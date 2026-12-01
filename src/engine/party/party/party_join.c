@@ -42,23 +42,23 @@ MATCH void Party_MemberRemove(s32 character_id) {
     while (slot < g_PartySize && g_PartyBattleOrder[slot] != (u8)character_id) {
         slot++;
     }
-    g_PartyBattleOrder[slot] = 0xFF;
+    g_PartyBattleOrder[slot] = GAME_NONE;
     for (; slot < g_PartySize - 1; slot++) {
-        if (g_PartyBattleOrder[slot] == 0xFF) {
+        if (g_PartyBattleOrder[slot] == GAME_NONE) {
             g_PartyBattleOrder[slot]     = g_PartyBattleOrder[slot + 1];
-            g_PartyBattleOrder[slot + 1] = 0xFF;
+            g_PartyBattleOrder[slot + 1] = GAME_NONE;
         }
     }
     slot = 0;
     while (slot < g_PartySize && g_PartyFieldOrder[slot] != (u8)character_id) {
         slot++;
     }
-    g_PartyFieldOrder[slot] = 0xFF;
+    g_PartyFieldOrder[slot] = GAME_NONE;
     for (slot = 0; slot < g_PartySize - 1; slot++) {
-        if (g_PartyFieldOrder[slot] == 0xFF) {
+        if (g_PartyFieldOrder[slot] == GAME_NONE) {
             SELF_SET(&g_Game.members[slot]);
             g_PartyFieldOrder[slot]              = g_PartyFieldOrder[slot + 1];
-            g_PartyFieldOrder[slot + 1]          = 0xFF;
+            g_PartyFieldOrder[slot + 1]          = GAME_NONE;
             g_Game.members[slot]                 = g_Game.members[slot + 1];
             SELF(Actor)->work[2]                 = slot;
             SELF(Actor)->sheet_row               = slot * 0x50;

@@ -13,7 +13,7 @@ MATCH static void Scene_DragnierSurfaceRun(void) {
             if (g_ScriptVars[0] == 7) {
                 D_801FBFEC = func_8019601C();
                 if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags   = 1;
+                    g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type           = 0x13;
                     g_SpawnedActors[D_801FBFEC].camera_angle.x = g_AreaCameraAngle.vx;
                     g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
@@ -47,7 +47,7 @@ MATCH static void Scene_DragnierSurfaceRun(void) {
             }
             break;
         case 5:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 SYS_ClearFlag(g_SceneFlags, 0x20);
                 g_ScenarioState.timer_06 = 0x3C;
                 g_ScenarioState.step     = 6;
@@ -61,7 +61,7 @@ MATCH static void Scene_DragnierSurfaceRun(void) {
                 g_AreaCameraOffsetZ  = -0x780;
                 D_801FBFEC           = func_8019601C();
                 if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags   = 1;
+                    g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type           = 0x31;
                     g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x2AA;
                     g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
@@ -82,7 +82,7 @@ MATCH static void Scene_DragnierSurfaceRun(void) {
             if (g_ScriptVars[0] == 0xB) {
                 D_801FBFEC = func_8019601C();
                 if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags = 1;
+                    g_SpawnedActors[D_801FBFEC].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type         = 0x81;
                 }
                 g_ScenarioState.step = 9;
@@ -95,7 +95,7 @@ MATCH static void Scene_DragnierSurfaceRun(void) {
             }
             break;
         case 10:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.timer_06 = 0x3C;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.step     = 11;
@@ -118,14 +118,14 @@ MATCH static void Scene_DragnierSurfaceRun(void) {
             }
             break;
         case 13:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 14;
             }
             break;
         case 14:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.step = 15;
                 g_ScriptVars[0]++;
             }
@@ -172,7 +172,7 @@ MATCH static void Scene_DragnierSurfaceRun(void) {
             }
             break;
         case 27:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA13_042, 28);
             }

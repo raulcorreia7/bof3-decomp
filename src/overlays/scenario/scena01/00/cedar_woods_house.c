@@ -11,7 +11,7 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
-            g_GameFlags |= 0x100;
+            g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
             break;
         case 1:
             UI_MessageStartArea(1);
@@ -23,26 +23,26 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.state_04 = 0;
                 g_ScriptVars[0]          = 0;
-                g_GameFlags ^= 0x100;
+                g_GameFlags ^= GAME_FLAG_SCRIPT_ACTIVE;
             }
             break;
         case 3:
             if (COORD_INT(g_Game.members[0].pos.y) == 0xD) {
                 if (COORD_INT(g_Game.members[0].pos.x) == 0x5B) {
                     g_ScenarioState.step = 4;
-                    g_GameFlags |= 0x100;
+                    g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
                 }
                 if (COORD_INT(g_Game.members[0].pos.x) == 0x5C) {
                     g_ScenarioState.step = 4;
-                    g_GameFlags |= 0x100;
+                    g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
                 }
                 if (COORD_INT(g_Game.members[0].pos.x) == 0x5D) {
                     g_ScenarioState.step = 4;
-                    g_GameFlags |= 0x100;
+                    g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
                 }
                 if (COORD_INT(g_Game.members[0].pos.x) == 0x5E) {
                     g_ScenarioState.step = 4;
-                    g_GameFlags |= 0x100;
+                    g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
                 }
             }
             break;
@@ -58,7 +58,7 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
                 func_801A4BC0(0x51, 0x20, 0);
                 func_801A4BC0(0x52, 0x20, 0);
                 g_ScenarioState.step = 6;
-                g_GameFlags ^= 0x100;
+                g_GameFlags ^= GAME_FLAG_SCRIPT_ACTIVE;
                 SYS_SetFlag(g_SceneFlags, 0xC);
             }
             break;
@@ -181,7 +181,7 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
             if (g_ScriptVars[0] == 9) {
                 Game_ClearScriptActive();
                 g_ScenarioState.step = 0x1A;
-                g_GameFlags ^= 8;
+                g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
             }
             break;
         case 26:
@@ -438,7 +438,7 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
             if ((slot & BYTE_MASK) == GAME_NONE) {
                 break;
             }
-            g_SpawnedActors[slot].header.flags                          = 1;
+            g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = g_AreaCameraAngle.vx;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -455,7 +455,7 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
             if ((slot & BYTE_MASK) == GAME_NONE) {
                 break;
             }
-            g_SpawnedActors[slot].header.flags                          = 1;
+            g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = g_AreaCameraAngle.vx;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
@@ -572,7 +572,7 @@ MATCH static void Scene_CedarWoodsHousePart4Run(void) {
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if ((slot & BYTE_MASK) != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags                          = 1;
+                    g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = g_AreaCameraAngle.vx;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;

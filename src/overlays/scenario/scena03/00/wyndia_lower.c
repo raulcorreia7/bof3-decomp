@@ -21,7 +21,7 @@ MATCH static void Scene_WyndiaLowerRun(void) {
             break;
 
         case 2:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 UI_MessageStartArea(MSG_SCENA03_032);
                 g_GameStateIndex     = GAME_REQUEST_MESSAGE;
                 g_AreaDrawFlags      = 0;
@@ -38,7 +38,7 @@ MATCH static void Scene_WyndiaLowerRun(void) {
             break;
 
         case 4:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScriptVars[0]++;
                 Game_ClearScriptActive();
                 g_ScenarioState.step = 5;
@@ -65,7 +65,7 @@ MATCH static void Scene_WyndiaLowerRun(void) {
             break;
 
         case 7:
-            if (g_SysThreads[2].state == 0) {
+            if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.step = 8;
                 g_ScriptVars[0]++;
             }

@@ -113,7 +113,7 @@ MATCH static void Menu_BateFadeOutCountdown(void) {
 }
 
 MATCH static void Menu_BateFadeOutEnd(void) {
-    if (g_SysThreads[2].state == 0) {
+    if (WINDOW_EFFECT_IDLE()) {
         D_80148654 = 0;
         D_80148650 = 1;
         D_80148651 = 0;
@@ -255,7 +255,7 @@ MATCH void func_801D1C90(void) {
     g_UIPanelTasks[0].v.equip.slot         = 0;
     g_UIPanelTasks[0].v.equip.cursor       = 0;
     g_UIPanelTasks[0].v.equip.first        = 0;
-    g_UIPanelTasks[0].v.equip.category     = 0;
+    g_UIPanelTasks[0].v.equip.category     = ITEM_CATEGORY_ITEM;
     g_UIPanelTasks[0].flags                = 0;
     g_UIPanelTasks[0].u.addr.unk_10        = 0;
     g_UIPanelTasks[0].item_table           = (s32)D_801D8EE0;
@@ -361,7 +361,7 @@ MATCH static void Menu_StartFadeIn_801D20E8(void) {
 MATCH static void Menu_BateStatsOpen(void) {
     Menu_DrawClutStrip(g_WindowClut);
     func_801D2304(0x37, 0x37);
-    if (g_SysThreads[2].state == 0) {
+    if (WINDOW_EFFECT_IDLE()) {
         Menu_BateStatsInit();
         D_80148658 = 0;
         D_80148652 = 0;
@@ -394,7 +394,7 @@ MATCH static void Menu_BateStatsCount(void) {
 }
 
 MATCH static void Menu_BateStatsEnd(void) {
-    if (g_SysThreads[2].state == 0) {
+    if (WINDOW_EFFECT_IDLE()) {
         D_80148654 = 0;
         D_80148650 = 1;
         D_80148651 = 0;
