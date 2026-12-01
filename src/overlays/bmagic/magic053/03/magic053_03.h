@@ -25,4 +25,14 @@ extern StepHandlers3 g_BMagicLavaburstStepHandlers;
 /* D_801F0554 */
 extern Callback g_BMagicLavaburstChildHandlers[];
 
+void BMagic_LavaburstStart(void);
+void Effect_RequestTargetOnTimerZero(void);
+void BMagic_LavaburstChildEnd(void);
+void BMagic_LavaburstChildLaunch(void);
+void BMagic_LavaburstChildQuake(void);
+void BMagic_LavaburstChildRise(void);
+void BMagic_LavaburstChildSettle(void);
+void BMagic_CombustionSparkPlace(void);
+void func_801EFF24(void);
+
 #endif

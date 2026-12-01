@@ -65,4 +65,36 @@ extern u8  g_AreaCellPacketCount;
 extern Magic064Ring  D_801F13B4[MAGIC064_RING_COUNT];
 extern Magic064Ring* D_801F28B4;
 
+void BMagic_DoNothing(void);
+void BMagic_DoNothing_801EF29C(void);
+void BMagic_WeretigerBurst(void);
+void BMagic_WeretigerCopyAlloc(void);
+void BMagic_WeretigerFadeIn(void);
+void BMagic_WeretigerFocusActor(void);
+void BMagic_WeretigerFreeFadeTarget(void);
+void BMagic_WeretigerLoadForm(void);
+void BMagic_WeretigerPose(void);
+void BMagic_WeretigerReturn(void);
+void BMagic_WeretigerWaitPose(void);
+void BMagic_WeretigerWaitScript(void);
+void BMagic_DispatchEffectStep(void);
+void BMagic_WeretigerBurstRun(void);
+void BMagic_WeretigerCopyRun(void);
+void BMagic_WeretigerImageRun(void);
+void BMagic_WeretigerBurstEnd(void);
+void BMagic_WeretigerBurstGrow(void);
+void BMagic_WeretigerBurstSpawn(void);
+void BMagic_WeretigerBurstStart(void);
+void BMagic_WeretigerBurstWaitOwner(void);
+void BMagic_WeretigerCopyDispatch(void);
+void BMagic_WeretigerNextStep(void);
+void Effect_End(void);
+void BMagic_WeretigerImageEnd(void);
+void BMagic_WeretigerImageNext(void);
+void BMagic_WeretigerImagePlay(void);
+void BMagic_WeretigerDimDown(void);
+void BMagic_WeretigerDimUp(void);
+void BMagic_WeretigerDimWaitOwner(void);
+void Effect_ClearTimerNextStep(void);
+
 #endif

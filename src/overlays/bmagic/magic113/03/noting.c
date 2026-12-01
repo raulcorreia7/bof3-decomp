@@ -10,7 +10,7 @@ MATCH void BMagic_NotingUpdate(void) {
 }
 
 /* func_801EECE0 */
-MATCH static void BMagic_NotingInit(void) {
+MATCH void BMagic_NotingInit(void) {
     u8   i;
     u16* dest;
     u16* src;
@@ -36,7 +36,7 @@ MATCH static void BMagic_NotingInit(void) {
 }
 
 /* func_801EEE24 */
-MATCH static void BMagic_NotingSpawnRings(void) {
+MATCH void BMagic_NotingSpawnRings(void) {
     u8           timer;
     u32          slot;
     PartyMember* work;
@@ -76,7 +76,7 @@ MATCH static void BMagic_NotingSpawnRings(void) {
 
 /* BMagic_NotingSpawnStar */
 /* func_801EF000 */
-MATCH static void BMagic_NotingSpawnStar(void) {
+MATCH void BMagic_NotingSpawnStar(void) {
     u32          slot;
     PartyMember* work;
     u8           facing;
@@ -87,7 +87,7 @@ MATCH static void BMagic_NotingSpawnStar(void) {
 }
 
 /* func_801EF0F0 */
-MATCH static void BMagic_NotingSpawnWall(void) {
+MATCH void BMagic_NotingSpawnWall(void) {
     u32          slot;
     PartyMember* work;
     u8           facing;
@@ -101,7 +101,7 @@ MATCH static void BMagic_NotingSpawnWall(void) {
 }
 
 /* func_801EF1F8 */
-MATCH static void BMagic_NotingSpawnActors(void) {
+MATCH void BMagic_NotingSpawnActors(void) {
     u8           i;
     u32          slot;
     PartyMember* work;
@@ -131,7 +131,7 @@ MATCH static void BMagic_NotingSpawnActors(void) {
 }
 
 /* func_801EF35C */
-MATCH static void BMagic_NotingRelease(void) {
+MATCH void BMagic_NotingRelease(void) {
     if (SELF(PartyMember)->param.tick == BMAGIC_NOTING_STAGE_ACTORS) {
         SELF(PartyMember)->param.tick = BMAGIC_NOTING_STAGE_RELEASE;
         SELF(PartyMember)->header.mode += 1;
@@ -139,7 +139,7 @@ MATCH static void BMagic_NotingRelease(void) {
 }
 
 /* func_801EF3A0 */
-MATCH static void BMagic_NotingWait(void) {
+MATCH void BMagic_NotingWait(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -204,7 +204,7 @@ MATCH static void BMagic_NotingRingUpdate(void) {
 }
 
 /* func_801EF844 */
-MATCH static void BMagic_NotingRingGrow(void) {
+MATCH void BMagic_NotingRingGrow(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count + 1;
@@ -216,7 +216,7 @@ MATCH static void BMagic_NotingRingGrow(void) {
 }
 
 /* func_801EF8A4 */
-MATCH static void BMagic_NotingRingHold(void) {
+MATCH void BMagic_NotingRingHold(void) {
     PartyMember* active;
     PartyMember* work;
 
@@ -224,7 +224,7 @@ MATCH static void BMagic_NotingRingHold(void) {
 }
 
 /* func_801EF8E4 */
-MATCH static void BMagic_NotingRingFade(void) {
+MATCH void BMagic_NotingRingFade(void) {
     Effect_CountUpTimer();
 }
 
@@ -267,7 +267,7 @@ MATCH static void BMagic_NotingStarUpdate(void) {
 }
 
 /* func_801EFCA0 */
-MATCH static void BMagic_NotingStarGrow(void) {
+MATCH void BMagic_NotingStarGrow(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count + 1;
@@ -279,7 +279,7 @@ MATCH static void BMagic_NotingStarGrow(void) {
 }
 
 /* func_801EFD00 */
-MATCH static void BMagic_NotingStarHold(void) {
+MATCH void BMagic_NotingStarHold(void) {
     PartyMember* active;
     PartyMember* work;
 
@@ -287,7 +287,7 @@ MATCH static void BMagic_NotingStarHold(void) {
 }
 
 /* func_801EFD40 */
-MATCH static void BMagic_NotingStarFade(void) {
+MATCH void BMagic_NotingStarFade(void) {
     Effect_CountUpTimer();
 }
 
@@ -342,7 +342,7 @@ MATCH static void BMagic_NotingWallUpdate(void) {
 }
 
 /* func_801F01B8 */
-MATCH static void BMagic_NotingWallRise(void) {
+MATCH void BMagic_NotingWallRise(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count + 1;
@@ -354,7 +354,7 @@ MATCH static void BMagic_NotingWallRise(void) {
 }
 
 /* func_801F0218 */
-MATCH static void BMagic_NotingWallHold(void) {
+MATCH void BMagic_NotingWallHold(void) {
     if (g_BattleEffectBattler->param.tick == BMAGIC_NOTING_STAGE_RELEASE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x03));
         SELF(PartyMember)->header.step += 1;
@@ -362,7 +362,7 @@ MATCH static void BMagic_NotingWallHold(void) {
 }
 
 /* func_801F026C */
-MATCH static void BMagic_NotingWallFade(void) {
+MATCH void BMagic_NotingWallFade(void) {
     PartyMember* work;
     u8           next;
 
@@ -446,7 +446,7 @@ MATCH static void BMagic_NotingActorUpdate(void) {
 #include "overlays/bmagic/shared/Effect_CountDownTimerStep.h"
 
 /* func_801F08B4 */
-MATCH static void BMagic_NotingActorPlace(void) {
+MATCH void BMagic_NotingActorPlace(void) {
     PartyMember* task;
     s8           tint;
 
@@ -484,7 +484,7 @@ MATCH static void BMagic_NotingActorPlace(void) {
 }
 
 /* func_801F0A80 */
-MATCH static void BMagic_NotingActorPlay(void) {
+MATCH void BMagic_NotingActorPlay(void) {
     u8 count;
 
     if (Script_AnimStepOnce() & BYTE_MASK) {

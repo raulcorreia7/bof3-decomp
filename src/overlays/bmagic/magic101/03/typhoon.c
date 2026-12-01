@@ -16,7 +16,7 @@ MATCH void BMagic_TyphoonTask(void) {
 }
 
 /* func_801EECCC */
-MATCH static void BMagic_TyphoonStart(void) {
+MATCH void BMagic_TyphoonStart(void) {
     u32 slot;
     u32 counter;
 
@@ -66,7 +66,7 @@ MATCH void BMagic_TyphoonHit(void) {
 #include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.h"
 
 /* func_801EEF20 */
-MATCH static void BMagic_TyphoonWait(void) {
+MATCH void BMagic_TyphoonWait(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer - 1;

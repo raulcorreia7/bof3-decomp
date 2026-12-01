@@ -18,4 +18,9 @@ void BMagic_TyphoonSpiralStart(void);
 void func_801EF690(void);
 void func_801EF700(void);
 
+void BMagic_TyphoonHit(void);
+void BMagic_TyphoonStart(void);
+void BMagic_TyphoonWait(void);
+void Effect_CountDownTimerNextStep(void);
+
 #endif

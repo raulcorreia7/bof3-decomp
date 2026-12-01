@@ -40,4 +40,19 @@ void BMagic_WallOfFireDrawShadow(void);
 /* func_801EF510 */
 void BMagic_WallOfFireSlotUpdate(void);
 
+void BMagic_WallOfFireTargetEnd(void);
+void BMagic_WallOfFireTargetHit(void);
+void BMagic_WallOfFireTargetSpawn(void);
+void Effect_StepOnOwnTickFlag(void);
+void BMagic_WallOfFireFlameUpdate(void);
+void BMagic_WallOfFireGlowUpdate(void);
+void BMagic_WallOfFireFlameGrow(void);
+void Effect_CountDownByTwoEndAtOne(void);
+void Effect_CountUpAndMarkBattler(void);
+void Effect_StartAtTarget(void);
+void BMagic_WallOfFireGlowGrow(void);
+void Effect_AppearAtTarget(void);
+void Effect_StepOnTickFlag(void);
+void Effect_TickCounter(void);
+
 #endif

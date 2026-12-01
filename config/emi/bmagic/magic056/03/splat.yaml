@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x10, bin, g_BMagicSacrificeCloneStepHandlers]
+      - [0x10, .data, bmagic_sacrifice_clone_step_handlers]
       - [0x34, c, sacrifice]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -18,6 +18,6 @@ segments:
     align: 4
     subsegments:
       - [0x1B44, bin, g_BMagicEffectModeHandlers]
-      - [0x1B54, bin, g_BMagicSacrificeDomeStepHandlers]
-      - [0x1B60, bin, g_BMagicSacrificeShadowStepHandlers]
+      - [0x1B54, .data, bmagic_sacrifice_dome_step_handlers]
+      - [0x1B60, .data, bmagic_sacrifice_shadow_step_handlers]
   - [0x1B70]

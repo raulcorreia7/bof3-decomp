@@ -57,4 +57,34 @@ extern Callback g_BMagicAccessionBandStepHandlers[];
 /* D_801F250C */
 extern Callback g_BMagicAccessionGlowStepHandlers[];
 
+void BMagic_AccessionCastStart(void);
+void BMagic_AccessionCastWait(void);
+void BMagic_AccessionSoloLoad(void);
+void BMagic_AccessionSoloShow(void);
+void BMagic_AccessionTransformEnd(void);
+void BMagic_AccessionMerge(void);
+void BMagic_AccessionMergeLoad(void);
+void BMagic_AccessionSequenceEnd(void);
+void BMagic_AccessionSequenceSpawnBand(void);
+void BMagic_AccessionSequenceSpawnDome(void);
+void BMagic_AccessionSequenceSpawnGlow(void);
+void BMagic_AccessionSequenceWait(void);
+void func_801EFD80(void);
+void BMagic_AccessionDomeDim(void);
+void BMagic_AccessionDomeEnd(void);
+void BMagic_AccessionDomeGrow(void);
+void BMagic_AccessionDomeSpawnRays(void);
+void BMagic_AccessionDomeStart(void);
+void Effect_StepOnZeroTick(void);
+void BMagic_AccessionRayFade(void);
+void BMagic_AccessionRayGrow(void);
+void BMagic_AccessionRayStart(void);
+void BMagic_AccessionBandGrow(void);
+void BMagic_AccessionBandStart(void);
+void Effect_CountDownByTwoAndEnd(void);
+void Effect_Wait(void);
+void BMagic_AccessionGlowGrow(void);
+void BMagic_AccessionGlowStart(void);
+void Effect_RiseUntilTimerZero(void);
+
 #endif

@@ -4,7 +4,7 @@
 static void GFX_PaletteCopyCapped(u32);
 
 /* func_801FA844 */
-MATCH static void Scene_Mode7Run(void) {
+MATCH void Scene_Mode7Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -252,7 +252,7 @@ MATCH static void Scene_RestorePalette(void) {
 }
 
 /* func_801FB1B4 */
-MATCH static void Scene_Mode8Run(void) {
+MATCH void Scene_Mode8Run(void) {
     u8* progress;
 
     switch (g_ScenarioState.step) {

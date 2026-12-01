@@ -17,4 +17,12 @@ extern Callback         g_BMagicEvilEyeSparkStepHandlers[];
 extern BMagicTrailPoint BMagic_Trail[][BMAGIC_TRAIL_LENGTH];
 /* func_801F0390 */
 
+void BMagic_EvilEyeBeamAim(void);
+void BMagic_EvilEyeBeamTrail(void);
+void Effect_EndTrail(void);
+void func_801EF138(void);
+void BMagic_EvilEyeSparkFade(void);
+void BMagic_EvilEyeSparkGrow(void);
+void BMagic_EvilEyeSparkStart(void);
+
 #endif

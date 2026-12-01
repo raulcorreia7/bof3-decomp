@@ -16,5 +16,5 @@ segments:
     vram: 0x801F00F8
     align: 4
     subsegments:
-      - [0x14F8, bin, g_BMagicEffectModeHandlers]
+      - [0x14F8, .data, bmagic_effect_mode_handlers]
   - [0x1524]

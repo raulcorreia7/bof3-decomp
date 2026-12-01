@@ -4,11 +4,11 @@
 #include "overlays/bmagic/shared/Effect_BrightenPalette.h"
 
 /* func_801EF11C */
-MATCH static void Effect_NextStep(void) {
+MATCH void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(1);
 }
 
-MATCH static void Effect_DarkenPalette(void) {
+MATCH void Effect_DarkenPalette(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
@@ -55,7 +55,7 @@ MATCH static void BMagic_RevivePillarRun(void) {
 }
 
 /* func_801EF3F4 */
-MATCH static void BMagic_RevivePillarPlace(void) {
+MATCH void BMagic_RevivePillarPlace(void) {
     PartyMember* work;
     u8           timer;
 
@@ -74,7 +74,7 @@ MATCH static void BMagic_RevivePillarPlace(void) {
 }
 
 /* func_801EF4A8 */
-MATCH static void BMagic_RevivePillarSpawnSparks(void) {
+MATCH void BMagic_RevivePillarSpawnSparks(void) {
     PartyMember* battler;
     u8           tick;
     u8           i;

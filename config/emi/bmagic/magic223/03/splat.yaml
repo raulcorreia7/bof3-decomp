@@ -16,6 +16,9 @@ segments:
     vram: 0x801EFC2C
     align: 4
     subsegments:
-      - [0x102C, bin, g_BMagicEffectModeHandlers]
+      - [0x102C, .data, bmagic_effect_mode_handlers]
+      - [0x1040, bin, g_BMagicTempestGustModeHandlers]
+      - [0x1044, .data, bmagic_tempest_gust_step_handlers]
+      - [0x1050, bin, D_801EFC50]
       - [0x1060, bin, D_801EFC60]
   - [0x2E60]

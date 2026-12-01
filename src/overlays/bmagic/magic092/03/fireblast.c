@@ -76,7 +76,7 @@ MATCH static void BMagic_FireblastTargetUpdate(void) {
 }
 
 /* func_801EF0CC */
-MATCH static void BMagic_FireblastTargetSpawn(void) {
+MATCH void BMagic_FireblastTargetSpawn(void) {
     PartyMember* work;
     u8           count;
     u8           i;
@@ -104,7 +104,7 @@ MATCH static void BMagic_FireblastTargetSpawn(void) {
 }
 
 /* func_801EF1F0 */
-MATCH static void BMagic_FireblastTargetHit(void) {
+MATCH void BMagic_FireblastTargetHit(void) {
     void* battler;
     u8    count;
 
@@ -129,7 +129,7 @@ MATCH static void BMagic_FireblastTargetHit(void) {
 #include "overlays/bmagic/shared/Effect_StepOnOwnTickFlag.h"
 
 /* func_801EF388 */
-MATCH static void BMagic_FireblastTargetEnd(void) {
+MATCH void BMagic_FireblastTargetEnd(void) {
     u8 count;
 
     count = SELF(PartyMember)->arg.count;

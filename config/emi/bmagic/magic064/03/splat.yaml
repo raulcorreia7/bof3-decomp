@@ -8,9 +8,10 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x40, bin, g_BMagicWeretigerChildStepHandlers]
-      - [0x50, bin, g_BMagicWeretigerCopyStepHandlers]
-      - [0x70, bin, g_BMagicWeretigerImageStepHandlers]
+      - [0x10, .data, weretiger_handlers]
+      - [0x40, .data, bmagic_weretiger_child_step_handlers]
+      - [0x50, .data, bmagic_weretiger_copy_step_handlers]
+      - [0x70, .data, bmagic_weretiger_image_step_handlers]
       - [0x7C, c, weretiger]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -20,7 +21,7 @@ segments:
     align: 4
     subsegments:
       - [0x278C, bin, D_801F138C]
-      - [0x2794, bin, g_BMagicEffectModeHandlers]
+      - [0x2794, .data, bmagic_effect_mode_handlers]
       - [0x27A4, bin, D_801F13A4]
       - [0x27B4, bin, D_801F13B4]
       - [0x3CB4, bin, D_801F28B4]

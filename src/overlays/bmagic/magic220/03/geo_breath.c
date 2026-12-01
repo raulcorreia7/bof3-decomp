@@ -58,7 +58,7 @@ MATCH static void BMagic_GeoBreathChildRun(void) {
 }
 
 /* func_801EF078 */
-MATCH static void BMagic_GeoBreathChildStart(void) {
+MATCH void BMagic_GeoBreathChildStart(void) {
     SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed + TO_COORD(0x160);
@@ -87,7 +87,7 @@ MATCH static void BMagic_GeoBreathChildStart(void) {
 }
 
 /* func_801EF1F4 */
-MATCH static void BMagic_GeoBreathChildSwirl(void) {
+MATCH void BMagic_GeoBreathChildSwirl(void) {
     u8 count;
 
     Script_AnimStepOnce();
@@ -102,7 +102,7 @@ MATCH static void BMagic_GeoBreathChildSwirl(void) {
 }
 
 /* func_801EF294 */
-MATCH static void BMagic_GeoBreathChildBurst(void) {
+MATCH void BMagic_GeoBreathChildBurst(void) {
     PartyMember* battler;
     PartyMember* member;
     u8           i;
@@ -137,7 +137,7 @@ MATCH static void BMagic_GeoBreathChildBurst(void) {
 }
 
 /* func_801EF40C */
-MATCH static void BMagic_GeoBreathChildJolt(void) {
+MATCH void BMagic_GeoBreathChildJolt(void) {
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->work[0];
@@ -153,7 +153,7 @@ MATCH static void BMagic_GeoBreathChildJolt(void) {
 
 /* Sways and spawns (MAGIC220_SWAY_AND_SPAWN), shakes the area camera with the ticker's low bit and steps the handler at zero. */
 /* func_801EF4EC */
-MATCH static void BMagic_GeoBreathChildQuake(void) {
+MATCH void BMagic_GeoBreathChildQuake(void) {
     PartyMember* battler;
     u8           i;
     u8           slot;
@@ -175,7 +175,7 @@ MATCH static void BMagic_GeoBreathChildQuake(void) {
 
 /* Sways and spawns (MAGIC220_SWAY_AND_SPAWN), shakes the area camera by half the ticker on odd ticks and steps the handler at zero. */
 /* func_801EF6B8 */
-MATCH static void BMagic_GeoBreathChildSettle(void) {
+MATCH void BMagic_GeoBreathChildSettle(void) {
     PartyMember* battler;
     u8           i;
     u8           slot;
@@ -267,7 +267,7 @@ MATCH static void BMagic_GeoBreathRecordRun(void) {
 }
 
 /* func_801F002C */
-MATCH static void BMagic_GeoBreathRecordStart(void) {
+MATCH void BMagic_GeoBreathRecordStart(void) {
     s16* angle_cell;
     u8   phase;
 
@@ -283,7 +283,7 @@ MATCH static void BMagic_GeoBreathRecordStart(void) {
 }
 
 /* func_801F010C */
-MATCH static void BMagic_GeoBreathRecordSpiralFast(void) {
+MATCH void BMagic_GeoBreathRecordSpiralFast(void) {
     s16* angle_cell;
     s32  phase;
     u8   count;
@@ -301,7 +301,7 @@ MATCH static void BMagic_GeoBreathRecordSpiralFast(void) {
 }
 
 /* func_801F01C8 */
-MATCH static void BMagic_GeoBreathRecordSpiralSlow(void) {
+MATCH void BMagic_GeoBreathRecordSpiralSlow(void) {
     s16* angle_cell;
     s32  phase;
     u8   count;

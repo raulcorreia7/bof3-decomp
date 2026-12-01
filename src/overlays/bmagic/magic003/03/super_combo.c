@@ -196,7 +196,7 @@ MATCH void BMagic_SuperComboStrikeUpdate(void) {
 }
 
 /* func_801EF3C8 */
-MATCH static void BMagic_SuperComboStrikeStart(void) {
+MATCH void BMagic_SuperComboStrikeStart(void) {
     s32 x;
     s32 y;
     u32 z;
@@ -222,7 +222,7 @@ MATCH static void BMagic_SuperComboStrikeStart(void) {
 }
 
 /* func_801EF478 */
-MATCH static void BMagic_SuperComboStrikeJump(void) {
+MATCH void BMagic_SuperComboStrikeJump(void) {
     u8 timer;
 
     timer = SELF(PartyMember)->arg.count;
@@ -248,7 +248,7 @@ MATCH static void BMagic_SuperComboStrikeJump(void) {
 }
 
 /* func_801EF578 */
-MATCH static void BMagic_SuperComboStrikeHit(void) {
+MATCH void BMagic_SuperComboStrikeHit(void) {
     u8 timer;
 
     timer = SELF(PartyMember)->arg.count;
@@ -273,7 +273,7 @@ MATCH static void BMagic_SuperComboStrikeHit(void) {
 }
 
 /* func_801EF644 */
-MATCH static void BMagic_SuperComboStrikeReturn(void) {
+MATCH void BMagic_SuperComboStrikeReturn(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
     Script_AnimStepOnce();
@@ -283,7 +283,7 @@ MATCH static void BMagic_SuperComboStrikeReturn(void) {
 }
 
 /* func_801EF6CC */
-MATCH static void BMagic_SuperComboStrikeEnd(void) {
+MATCH void BMagic_SuperComboStrikeEnd(void) {
     PartyMember* work;
     u8           step;
 
@@ -307,7 +307,7 @@ MATCH void BMagic_SuperComboAfterimageUpdate(void) {
 }
 
 /* func_801EF7A8 */
-MATCH static void BMagic_SuperComboAfterimageStart(void) {
+MATCH void BMagic_SuperComboAfterimageStart(void) {
     s32 x;
     s32 y;
     u32 z;
@@ -339,7 +339,7 @@ MATCH static void BMagic_SuperComboAfterimageStart(void) {
 }
 
 /* func_801EF918 */
-MATCH static void BMagic_SuperComboAfterimageJump(void) {
+MATCH void BMagic_SuperComboAfterimageJump(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
     SELF(PartyMember)->pos.z.fixed += SELF(PartyMember)->work[2];
@@ -351,7 +351,7 @@ MATCH static void BMagic_SuperComboAfterimageJump(void) {
 }
 
 /* func_801EF9AC */
-MATCH static void BMagic_SuperComboAfterimageTurn(void) {
+MATCH void BMagic_SuperComboAfterimageTurn(void) {
     SELF(PartyMember)->work[0] = -0x2000;
     SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
@@ -360,7 +360,7 @@ MATCH static void BMagic_SuperComboAfterimageTurn(void) {
 }
 
 /* func_801EF9FC */
-MATCH static void BMagic_SuperComboAfterimageEnd(void) {
+MATCH void BMagic_SuperComboAfterimageEnd(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
     Script_AnimStepOnce();

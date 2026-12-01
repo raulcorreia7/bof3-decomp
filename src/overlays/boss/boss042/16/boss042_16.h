@@ -7,4 +7,8 @@
 
 extern u16 D_800C199C[];
 
+void Boss_DoNothing(void);
+void Boss_DoNothing_800C18EC(void);
+void Boss_DoNothing_800C18F4(void);
+
 #endif

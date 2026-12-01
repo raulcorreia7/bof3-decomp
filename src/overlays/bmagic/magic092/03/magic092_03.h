@@ -39,4 +39,19 @@ extern Callback g_BMagicFireblastGlowStepHandlers[];
 /* The frames between the starts of the target effects of two battlers. */
 #define BMAGIC_FIREBLAST_TARGET_DELAY 16
 
+void BMagic_FireblastTargetEnd(void);
+void BMagic_FireblastTargetHit(void);
+void BMagic_FireblastTargetSpawn(void);
+void Effect_StepOnOwnTickFlag(void);
+void BMagic_FireblastFlameUpdate(void);
+void BMagic_FireblastGlowUpdate(void);
+void BMagic_FireblastFlameGrow(void);
+void Effect_CountDownByTwoEndAtOne(void);
+void Effect_CountUpAndMarkBattler(void);
+void Effect_StartAtTarget(void);
+void BMagic_FireblastGlowGrow(void);
+void Effect_AppearAtTarget(void);
+void Effect_StepOnTickFlag(void);
+void Effect_TickCounter(void);
+
 #endif

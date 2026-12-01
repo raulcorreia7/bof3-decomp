@@ -4,7 +4,7 @@
 
 static u16 func_801FA904(u8* tags, u16* messages);
 
-MATCH static void func_801F9320(void) {
+MATCH void func_801F9320(void) {
     u16*          timer;
     u8            slot;
     SpawnedActor* actor;
@@ -181,7 +181,7 @@ MATCH static void func_801F9320(void) {
     g_GamePrevSelection = GAME_NONE
 
 /* Scene 14's event script: one case per g_ScenarioState.step. */
-MATCH static void func_801F9834(void) {
+MATCH void func_801F9834(void) {
     switch (g_ScenarioState.step) {
         case 0:
             Game_SetScriptActive();
@@ -607,7 +607,7 @@ MATCH static u16 func_801FA904(u8* tags, u16* messages) {
 
 /* The scena14 Eden scenes: the party setups that end each one, the Teepo fight's approach and the
  * party restore after it. */
-MATCH static void func_801FA9C8(void) {
+MATCH void func_801FA9C8(void) {
     u8  slot;
     u8* state;
 
@@ -832,7 +832,7 @@ MATCH static void func_801FA9C8(void) {
 }
 
 /* func_801FB374 */
-MATCH static void Scene_ModeIdle_801FB374(void) {
+MATCH void Scene_ModeIdle_801FB374(void) {
 }
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"

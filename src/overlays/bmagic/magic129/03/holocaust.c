@@ -17,7 +17,7 @@ MATCH void BMagic_HolocaustTask(void) {
 }
 
 /* func_801EED18 */
-MATCH static void BMagic_HolocaustStart(void) {
+MATCH void BMagic_HolocaustStart(void) {
     u16          i;
     u8           slot;
     u32          member;
@@ -65,7 +65,7 @@ MATCH static void BMagic_HolocaustBeamRun(void) {
 }
 
 /* func_801EF058 */
-MATCH static void BMagic_HolocaustBeamAim(void) {
+MATCH void BMagic_HolocaustBeamAim(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -106,7 +106,7 @@ MATCH static void BMagic_HolocaustBeamAim(void) {
 #include "overlays/bmagic/shared/Effect_CountUpTimerByTwoAndStep.h"
 
 /* func_801EF3DC */
-MATCH static void BMagic_HolocaustBeamSpawnSparks(void) {
+MATCH void BMagic_HolocaustBeamSpawnSparks(void) {
     PartyMember* battler;
     u8           slot;
     u8           timer;
@@ -128,7 +128,7 @@ MATCH static void BMagic_HolocaustBeamSpawnSparks(void) {
 }
 
 /* func_801EF4F0 */
-MATCH static void BMagic_HolocaustBeamEnd(void) {
+MATCH void BMagic_HolocaustBeamEnd(void) {
     PartyMember* work;
     s8           timer;
 
@@ -291,7 +291,7 @@ MATCH static void BMagic_DispatchEffectModeAt5(void) {
 }
 
 /* func_801EFF84 */
-MATCH static void BMagic_HolocaustSparkRun(void) {
+MATCH void BMagic_HolocaustSparkRun(void) {
     s32 tpage;
 
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
@@ -308,7 +308,7 @@ MATCH static void BMagic_HolocaustSparkRun(void) {
 }
 
 /* func_801F00D4 */
-MATCH static void BMagic_HolocaustSparkPlace(void) {
+MATCH void BMagic_HolocaustSparkPlace(void) {
     s32 value;
     s32 value2;
     u8  value3;
@@ -333,7 +333,7 @@ MATCH static void BMagic_HolocaustSparkPlace(void) {
 }
 
 /* func_801F023C */
-MATCH static void BMagic_HolocaustSparkRise(void) {
+MATCH void BMagic_HolocaustSparkRise(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->arg.count - 1;
     s32          rise   = member->work[2] + member->work[5];
@@ -346,7 +346,7 @@ MATCH static void BMagic_HolocaustSparkRise(void) {
 }
 
 /* func_801F029C */
-MATCH static void BMagic_HolocaustSparkEnd(void) {
+MATCH void BMagic_HolocaustSparkEnd(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->timer - 1;
     s32          rise   = member->work[2] + member->work[5];

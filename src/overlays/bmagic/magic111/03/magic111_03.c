@@ -73,7 +73,7 @@ MATCH void func_801EF0C0(void) {
     work->header.step = (work->header.step + 1);
 }
 
-MATCH static void func_801EF0F0(void) {
+MATCH void func_801EF0F0(void) {
     u8           step;
     PartyMember* work;
 
@@ -86,7 +86,7 @@ MATCH static void func_801EF0F0(void) {
 }
 
 /* func_801EF138 */
-MATCH static void Effect_End(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -99,7 +99,7 @@ MATCH void func_801EF158(void) {
     }
 }
 
-MATCH static void func_801EF1D4(void) {
+MATCH void func_801EF1D4(void) {
     s32 start;
 
     start                        = RANDOM_MASK(0x3F);
@@ -168,7 +168,7 @@ MATCH static void func_801EF7F8(void) {
     }
 }
 
-MATCH static void func_801EF870(void) {
+MATCH void func_801EF870(void) {
     if (g_BattleEffectBattler->param.tick < 3U) {
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.step += 1;
@@ -177,7 +177,7 @@ MATCH static void func_801EF870(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
 
-MATCH static void Effect_TickOnTimerZero_801EF914(void) {
+MATCH void Effect_TickOnTimerZero_801EF914(void) {
     PartyMember* work;
 
     BMAGIC_TICK_ON_TIMER_ZERO(2);

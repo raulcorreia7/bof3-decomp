@@ -1,6 +1,6 @@
 /* Dispatches a scene handler by position index. */
 /* func_801FA010 (scena04), func_801FDA98 (scena07) */
-MATCH static s32 Scene_DispatchByPosition(s32 x, s32 y) {
+MATCH s32 Scene_DispatchByPosition(s32 x, s32 y) {
     s8  index;
     s32 result;
 
