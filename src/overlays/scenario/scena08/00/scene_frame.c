@@ -229,9 +229,7 @@ MATCH static void Scene_RunActorMode_801F7928(void) {
 }
 
 /* func_801F796C */
-MATCH static void Scene_RunActorStep(void) {
-    SYS_DISPATCH_TASK(g_SceneActorStepHandlers, 2, g_Self);
-}
+#include "overlays/scenario/shared/Scene_RunActorStep.h"
 
 /* func_801F79B0 */
 MATCH static void Scene_SparkEmitterInit(void) {
@@ -263,11 +261,7 @@ MATCH static void Scene_SparkEmitterRun(void) {
 }
 
 /* Scene_RunSparksThenClear */
-MATCH static void Scene_SparkEmitterEnd(void) {
-    if (!(Scene_SparksRun() & BYTE_MASK)) {
-        Actor_Clear();
-    }
-}
+#include "overlays/scenario/shared/Scene_SparkEmitterEnd.h"
 
 MATCH static void func_801F7AD0(void) {
     SYS_DISPATCH_TASK(D_801FE8E4, 2, g_Self);
