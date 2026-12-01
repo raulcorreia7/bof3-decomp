@@ -22,7 +22,7 @@ MATCH void GFX_UpdateTransferQueue(void) {
             setWH(&rect, *record++, *record++);
             type = *(s32*)record;
             if (type == 1) {
-                GFX_ExpandRgb555((u32*)(record + 2), rect);
+                GFX_ExpandRGB555((u32*)(record + 2), rect);
             } else if (type == 2) {
                 GFX_DecodeLzss((u32*)(record + 2), rect);
             } else {
@@ -35,7 +35,7 @@ MATCH void GFX_UpdateTransferQueue(void) {
 }
 
 /* Expands packed RGB555 pixel pairs into RGB24 bytes, then uploads the result and advances the shared image cursor past the aligned block. */
-MATCH void GFX_ExpandRgb555(u32* pixels, RECT rect) {
+MATCH void GFX_ExpandRGB555(u32* pixels, RECT rect) {
     u8* dest;
     u32 color;
     s32 count;

@@ -48,7 +48,7 @@ MATCH void SYS_Main(void) {
         EMI_Update();
         g_SysLastVSync = VSync(1);
         DrawSync(0);
-        SYS_LinkOt();
+        SYS_LinkOT();
         g_FrameCount++;
     }
 }
@@ -188,7 +188,7 @@ MATCH void SYS_PrepareFrame(void) {
     s32   index;
 
     index           = 0;
-    ordering        = g_GfxOtHeads;
+    ordering        = g_GfxOTHeads;
     buffer_index    = g_GfxBufferIndex;
     packet          = (u8*)g_GfxLayerLinks;
     g_GfxPrimCursor = (u8*)(0x80020000u + ((buffer_index * 9) << 12));
@@ -215,14 +215,14 @@ MATCH void SYS_PrepareFrame(void) {
 }
 
 /* Links the active frame's eight ordering-table heads to their packet chains with the PsyQ AddPrims helper. */
-MATCH void SYS_LinkOt(void) {
+MATCH void SYS_LinkOT(void) {
     s32   index;
     u32** ordering_table;
     u8*   packet;
     s32   work_offset;
 
     index          = 0;
-    ordering_table = g_GfxOtHeads;
+    ordering_table = g_GfxOTHeads;
     packet         = (u8*)g_GfxLayerLinks;
     work_offset    = 0x70;
     do {
@@ -355,7 +355,7 @@ MATCH void SYS_ShowException(void) {
         UI_TextDrawGlyphString(142, 36, 4, (void*)g_UITextFormatBuffer);
 
         DrawSync(0);
-        SYS_LinkOt();
+        SYS_LinkOT();
         g_FrameCount += 1;
     }
 }

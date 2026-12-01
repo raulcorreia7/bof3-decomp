@@ -11,7 +11,7 @@ const EmiRingSteps g_EmiRingSteps = {{
     (u32)EMI_SectorCopyToScratchpad,
     (u32)EMI_SectorDecompress,
     (u32)EMI_SectorUploadImage,
-    (u32)EMI_VabUploadBody,
+    (u32)EMI_VABUploadBody,
     (u32)func_80163698,
 }};
 

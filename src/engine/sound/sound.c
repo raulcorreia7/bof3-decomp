@@ -8,13 +8,13 @@ MATCH void SND_Init(void) {
     SsUtReverbOn();
     SsSetAutoKeyOffMode(0);
     SsSetReservedVoice(0x10);
-    g_SndVabIds[1]             = 1;
-    g_SndVabIds[2]             = 2;
-    g_SndVabIds[3]             = 3;
-    g_SndVabIds[4]             = 4;
-    g_SndVabIds[5]             = 5;
-    g_SndVabIds[6]             = 6;
-    g_SndVabIds[0]             = 0;
+    g_SndVABIds[1]             = 1;
+    g_SndVABIds[2]             = 2;
+    g_SndVABIds[3]             = 3;
+    g_SndVABIds[4]             = 4;
+    g_SndVABIds[5]             = 5;
+    g_SndVABIds[6]             = 6;
+    g_SndVABIds[0]             = 0;
     g_SelectionEffectVoices[0] = -1;
     g_SelectionEffectVoices[1] = -1;
     g_SelectionEffectVoices[2] = -1;
@@ -50,13 +50,13 @@ MATCH void SND_Start(void) {
 /* Releases the sound system. */
 MATCH void SND_Exit(void) {
     SsUtAllKeyOff(0);
-    SsVabClose(g_SndVabIds[0]);
-    SsVabClose(g_SndVabIds[1]);
-    SsVabClose(g_SndVabIds[2]);
-    SsVabClose(g_SndVabIds[3]);
-    SsVabClose(g_SndVabIds[4]);
-    SsVabClose(g_SndVabIds[5]);
-    SsVabClose(g_SndVabIds[6]);
+    SsVabClose(g_SndVABIds[0]);
+    SsVabClose(g_SndVABIds[1]);
+    SsVabClose(g_SndVABIds[2]);
+    SsVabClose(g_SndVABIds[3]);
+    SsVabClose(g_SndVABIds[4]);
+    SsVabClose(g_SndVABIds[5]);
+    SsVabClose(g_SndVABIds[6]);
     if (g_SelectionEffectVoices[0] != -1) {
         SsSepClose(g_SelectionEffectVoices[0]);
     }
@@ -376,25 +376,25 @@ MATCH void SND_SEPlay(u16 se_id) {
         }
     initial_mode3:
         g_SndSELayer3KeyedVoice =
-            SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVabId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note, g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
+            SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVABId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note, g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
         if (g_SndSEUseVolume == 0x80) {
             SsUtSetDetVVol(g_SndSELayer3KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
         }
     initial_mode2:
         g_SndSELayer2KeyedVoice =
-            SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVabId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note, g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
+            SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVABId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note, g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
         if (g_SndSEUseVolume == 0x80) {
             SsUtSetDetVVol(g_SndSELayer2KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
         }
     initial_mode1:
         g_SndSELayer1KeyedVoice =
-            SsUtKeyOnV(g_SndSELayer1SPUVoice, g_SndSEVabId, g_SndSELayer1Program, g_SndSELayer1Tone, g_SndSELayer1Note, g_SndSELayer1Fine, g_SndSELayer1VolumeL, g_SndSELayer1VolumeR);
+            SsUtKeyOnV(g_SndSELayer1SPUVoice, g_SndSEVABId, g_SndSELayer1Program, g_SndSELayer1Tone, g_SndSELayer1Note, g_SndSELayer1Fine, g_SndSELayer1VolumeL, g_SndSELayer1VolumeR);
         if (g_SndSEUseVolume == 0x80) {
             SsUtSetDetVVol(g_SndSELayer1KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
         }
     initial_mode0:
         g_SndSELayer0KeyedVoice =
-            SsUtKeyOnV(g_SndSELayer0SPUVoice, g_SndSEVabId, g_SndSELayer0Program, g_SndSELayer0Tone, g_SndSELayer0Note, g_SndSELayer0Fine, g_SndSELayer0VolumeL, g_SndSELayer0VolumeR);
+            SsUtKeyOnV(g_SndSELayer0SPUVoice, g_SndSEVABId, g_SndSELayer0Program, g_SndSELayer0Tone, g_SndSELayer0Note, g_SndSELayer0Fine, g_SndSELayer0VolumeL, g_SndSELayer0VolumeR);
         if (g_SndSEUseVolume == 0x80) {
             SsUtSetDetVVol(g_SndSELayer0KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
         }
@@ -432,25 +432,25 @@ MATCH void SND_SEPlay(u16 se_id) {
 
 queue_special3:
     g_SndSELayer3KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVabId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note, g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
+        SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVABId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note, g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer3KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
 queue_special2:
     g_SndSELayer2KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVabId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note, g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
+        SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVABId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note, g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer2KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
 queue_special1:
     g_SndSELayer1KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer1SPUVoice, g_SndSEVabId, g_SndSELayer1Program, g_SndSELayer1Tone, g_SndSELayer1Note, g_SndSELayer1Fine, g_SndSELayer1VolumeL, g_SndSELayer1VolumeR);
+        SsUtKeyOnV(g_SndSELayer1SPUVoice, g_SndSEVABId, g_SndSELayer1Program, g_SndSELayer1Tone, g_SndSELayer1Note, g_SndSELayer1Fine, g_SndSELayer1VolumeL, g_SndSELayer1VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer1KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
 queue_special0:
     g_SndSELayer0KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer0SPUVoice, g_SndSEVabId, g_SndSELayer0Program, g_SndSELayer0Tone, g_SndSELayer0Note, g_SndSELayer0Fine, g_SndSELayer0VolumeL, g_SndSELayer0VolumeR);
+        SsUtKeyOnV(g_SndSELayer0SPUVoice, g_SndSEVABId, g_SndSELayer0Program, g_SndSELayer0Tone, g_SndSELayer0Note, g_SndSELayer0Fine, g_SndSELayer0VolumeL, g_SndSELayer0VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer0KeyedVoice, g_SndSEVolumeR, g_SndSEVolumeR);
     }
@@ -487,25 +487,25 @@ queue_standard23:
     }
 queue_standard3:
     g_SndSELayer3KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVabId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note, g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
+        SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVABId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note, g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer3KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
 queue_standard2:
     g_SndSELayer2KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVabId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note, g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
+        SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVABId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note, g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer2KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
 queue_standard1:
     g_SndSELayer1KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer1SPUVoice, g_SndSEVabId, g_SndSELayer1Program, g_SndSELayer1Tone, g_SndSELayer1Note, g_SndSELayer1Fine, g_SndSELayer1VolumeL, g_SndSELayer1VolumeR);
+        SsUtKeyOnV(g_SndSELayer1SPUVoice, g_SndSEVABId, g_SndSELayer1Program, g_SndSELayer1Tone, g_SndSELayer1Note, g_SndSELayer1Fine, g_SndSELayer1VolumeL, g_SndSELayer1VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer1KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
 queue_standard0:
     g_SndSELayer0KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer0SPUVoice, g_SndSEVabId, g_SndSELayer0Program, g_SndSELayer0Tone, g_SndSELayer0Note, g_SndSELayer0Fine, g_SndSELayer0VolumeL, g_SndSELayer0VolumeR);
+        SsUtKeyOnV(g_SndSELayer0SPUVoice, g_SndSEVABId, g_SndSELayer0Program, g_SndSELayer0Tone, g_SndSELayer0Note, g_SndSELayer0Fine, g_SndSELayer0VolumeL, g_SndSELayer0VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer0KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
@@ -526,8 +526,8 @@ MATCH void SND_SEReadBank0(void) {
 MATCH void SND_SEReadBank1(void) {
     SLUS_READ_BANK_SE_HEAD(1, g_SndBankSE[1], g_SndBankHeaders[1])
     if (g_SndSEAliasBank != 0) {
-        g_SndSEVabId = g_SndSEAliasBank & EMI_SE_ALIAS_MASK;
-        switch (g_SndSEVabId) {
+        g_SndSEVABId = g_SndSEAliasBank & EMI_SE_ALIAS_MASK;
+        switch (g_SndSEVABId) {
             SLUS_SE_ALIAS_ARM(2, g_SndBankHeaders[2], g_SndBankSE[2])
             SLUS_SE_ALIAS_ARM(3, g_SndBankHeaders[3], g_SndBankSE[3])
             SLUS_SE_ALIAS_ARM(4, g_SndBankHeaders[4], g_SndBankSE[4])
@@ -540,8 +540,8 @@ MATCH void SND_SEReadBank1(void) {
 MATCH void SND_SEReadBank2(void) {
     SLUS_READ_BANK_SE_HEAD(2, g_SndBankSE[2], g_SndBankHeaders[2])
     if (g_SndSEAliasBank != 0) {
-        g_SndSEVabId = g_SndSEAliasBank & EMI_SE_ALIAS_MASK;
-        switch (g_SndSEVabId) {
+        g_SndSEVABId = g_SndSEAliasBank & EMI_SE_ALIAS_MASK;
+        switch (g_SndSEVABId) {
             SLUS_SE_ALIAS_ARM(1, g_SndBankHeaders[1], g_SndBankSE[1])
             SLUS_SE_ALIAS_ARM(3, g_SndBankHeaders[3], g_SndBankSE[3])
             SLUS_SE_ALIAS_ARM(4, g_SndBankHeaders[4], g_SndBankSE[4])
@@ -554,8 +554,8 @@ MATCH void SND_SEReadBank2(void) {
 MATCH void SND_SEReadBank3(void) {
     SLUS_READ_BANK_SE_HEAD(3, g_SndBankSE[3], g_SndBankHeaders[3])
     if (g_SndSEAliasBank != 0) {
-        g_SndSEVabId = g_SndSEAliasBank & EMI_SE_ALIAS_MASK;
-        switch (g_SndSEVabId) {
+        g_SndSEVABId = g_SndSEAliasBank & EMI_SE_ALIAS_MASK;
+        switch (g_SndSEVABId) {
             SLUS_SE_ALIAS_ARM(1, g_SndBankHeaders[1], g_SndBankSE[1])
             SLUS_SE_ALIAS_ARM(2, g_SndBankHeaders[2], g_SndBankSE[2])
             SLUS_SE_ALIAS_ARM(4, g_SndBankHeaders[4], g_SndBankSE[4])
@@ -602,7 +602,7 @@ MATCH void SND_SetBankLayout(u32 layout) {
 
     s32 heap_base             = 0x8011A000;
     off                       = (layout & BYTE_MASK) * (SND_BANK_COUNT * sizeof(u32));
-    g_EmiBank0VabId           = 0;
+    g_EmiBank0VABId           = 0;
     v                         = FIELD(s32, g_SndBankHeaderSize, off);
     layer2                    = D_8014871C;
     g_SndBank0Header          = heap_base;
@@ -612,7 +612,7 @@ MATCH void SND_SetBankLayout(u32 layout) {
     w                           = FIELD(s32, g_SndBankSPUAddress, off);
     g_EmiBank0SERecords         = g_SndBankSE;
     g_SndBank0Sequence          = v;
-    g_EmiBank1VabId             = 1;
+    g_EmiBank1VABId             = 1;
     g_EmiBanks[0].spu_address   = w;
     size                        = FIELD(s32, g_SndBankSequenceSize, off);
     w                           = FIELD(s32, g_SndBankHeaderSize, off + 4);
@@ -620,11 +620,11 @@ MATCH void SND_SetBankLayout(u32 layout) {
     w                        = v + w;
     g_SndBank1Header         = v;
     g_EmiBank1SequenceBuffer = w;
-    g_EmiBank1VabHeader      = v;
+    g_EmiBank1VABHeader      = v;
     v                        = FIELD(s32, g_SndBankSPUAddress, off + 4);
     g_EmiBank1SERecords      = layer2;
     g_SndBank1Sequence       = w;
-    g_EmiBank2VabId          = 2;
+    g_EmiBank2VABId          = 2;
     g_EmiBank1SPUAddress     = v;
     size                     = FIELD(s32, g_SndBankSequenceSize, off + 4);
     v                        = FIELD(s32, g_SndBankHeaderSize, off + 8);
@@ -632,11 +632,11 @@ MATCH void SND_SetBankLayout(u32 layout) {
     v                        = w + v;
     g_SndBank2Header         = w;
     g_EmiBank2SequenceBuffer = v;
-    g_EmiBank2VabHeader      = w;
+    g_EmiBank2VABHeader      = w;
     w                        = FIELD(s32, g_SndBankSPUAddress, off + 8);
     g_EmiBank2SERecords      = D_80148798;
     g_SndBank2Sequence       = v;
-    g_EmiBank3VabId          = 3;
+    g_EmiBank3VABId          = 3;
     g_EmiBank2SPUAddress     = w;
     size                     = FIELD(s32, g_SndBankSequenceSize, off + 8);
     w                        = FIELD(s32, g_SndBankHeaderSize, off + 12);
@@ -647,37 +647,37 @@ MATCH void SND_SetBankLayout(u32 layout) {
         g_SndBank3Header         = v;
         g_SndBank3Sequence       = w;
         g_EmiBank3SequenceBuffer = w;
-        g_EmiBank3VabHeader      = v;
+        g_EmiBank3VABHeader      = v;
         v                        = FIELD(s32, g_SndBankSPUAddress, off + 12);
         g_EmiBank3SERecords      = D_80148814;
-        g_EmiBank4VabId          = 4;
+        g_EmiBank4VABId          = 4;
         g_EmiBank3SPUAddress     = v;
         size                     = FIELD(s32, g_SndBankSequenceSize, off + 12);
         end                      = FIELD(s32, g_SndBankHeaderSize, off + 16);
         w += size;
         end                      = w + end;
         g_EmiBank4SequenceBuffer = end;
-        g_EmiBank4VabHeader      = w;
+        g_EmiBank4VABHeader      = w;
         v                        = FIELD(s32, g_SndBankSPUAddress, off + 16);
         g_EmiBank4SERecords      = D_80148890;
-        g_EmiBank5VabId          = 5;
+        g_EmiBank5VABId          = 5;
         g_EmiBank4SPUAddress     = v;
         next                     = FIELD(s32, g_SndBankSequenceSize, off + 16);
         last                     = FIELD(s32, g_SndBankHeaderSize, off + 20);
         next                     = end + next;
         last                     = next + last;
         g_EmiBank5SequenceBuffer = last;
-        g_EmiBank5VabHeader      = next;
+        g_EmiBank5VABHeader      = next;
         v                        = FIELD(s32, g_SndBankSPUAddress, off + 20);
         g_EmiBank5SERecords      = D_8014890C;
-        g_EmiBank6VabId          = 6;
+        g_EmiBank6VABId          = 6;
         g_EmiBank5SPUAddress     = v;
         size                     = FIELD(s32, g_SndBankSequenceSize, off + 20);
         v                        = FIELD(s32, g_SndBankHeaderSize, off + 24);
         size                     = last + size;
         v                        = size + v;
         g_EmiBank6SequenceBuffer = v;
-        g_EmiBank6VabHeader      = size;
+        g_EmiBank6VABHeader      = size;
         off                      = FIELD(s32, g_SndBankSPUAddress, off + 24);
         g_SndBank4Header         = w;
         g_SndBank4Sequence       = end;

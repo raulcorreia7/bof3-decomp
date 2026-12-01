@@ -199,7 +199,7 @@ MATCH void EMI_LoadCompressed(void) {
 }
 
 /* On the first call resets the strip and unpacks its type, row and entry count from g_EmiLoadArg. */
-MATCH void EMI_LoadToVram(void) {
+MATCH void EMI_LoadToVRAM(void) {
     u32* loader_step;
     u32* dispatches;
     u32  packed;
@@ -208,30 +208,30 @@ MATCH void EMI_LoadToVram(void) {
 
     loader_step = &g_EmiStep;
     if (*loader_step == 0) {
-        g_EmiVramStep       = 0;
+        g_EmiVRAMStep       = 0;
         packed              = g_EmiLoadArg;
-        g_EmiVramType       = (packed >> 24) & 0x3F;
-        g_EmiVramRow        = (packed >> 16) & 0x1F;
-        g_EmiVramEntryCount = (packed >> 8) & 0x3F;
+        g_EmiVRAMType       = (packed >> 24) & 0x3F;
+        g_EmiVRAMRow        = (packed >> 16) & 0x1F;
+        g_EmiVRAMEntryCount = (packed >> 8) & 0x3F;
     }
 
     g_EmiRingStates[g_EmiRingSlot] = 3;
-    dispatch                       = g_EmiVramStep;
-    next_index                     = g_EmiVramStep + 1;
-    g_EmiVramStep                  = next_index;
+    dispatch                       = g_EmiVRAMStep;
+    next_index                     = g_EmiVRAMStep + 1;
+    g_EmiVRAMStep                  = next_index;
     dispatches                     = loader_step + 19;
-    dispatches[g_EmiRingSlot]      = ((dispatch + g_EmiVramType) << 24) + (g_EmiVramRow << 16);
+    dispatches[g_EmiRingSlot]      = ((dispatch + g_EmiVRAMType) << 24) + (g_EmiVRAMRow << 16);
 
-    if (next_index >= g_EmiVramEntryCount) {
-        g_EmiVramStep = 0;
-        g_EmiVramRow++;
+    if (next_index >= g_EmiVRAMEntryCount) {
+        g_EmiVRAMStep = 0;
+        g_EmiVRAMRow++;
     }
 
     *loader_step = *loader_step + 1;
 }
 
 /* Selects the next EMI entry, transfers its dispatch metadata into loader state, releases any prior owner, and advances the loader step. */
-MATCH void EMI_VabLoadHeader(void) {
+MATCH void EMI_VABLoadHeader(void) {
     /* FAKE: unused frame, 64 bytes. */
     FAKE_STACK_PADS(u8, 64);
     volatile u32* table_word;
@@ -272,7 +272,7 @@ MATCH void EMI_VabLoadHeader(void) {
 }
 
 /* Starts the current EMI entry transfer and records either its active-slot state or a terminal loader error before advancing the step. */
-MATCH void EMI_VabLoadBody(void) {
+MATCH void EMI_VABLoadBody(void) {
     u32 read_cursor;
     u8  entry_index;
     u8  source_index;
@@ -556,7 +556,7 @@ MATCH void EMI_SectorUploadImage(void) {
 }
 
 /* Sends the next chunk of the pending sound bank body to the SPU; when the body is in, opens the bank's sequence set and plays the queued sequence. */
-MATCH void EMI_VabUploadBody(void) {
+MATCH void EMI_VABUploadBody(void) {
     s32*          state;
     s32*          sizes;
     s8*           slot;

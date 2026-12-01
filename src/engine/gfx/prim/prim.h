@@ -17,7 +17,7 @@ void GFX_UpdateTransferQueue(void);
 #define OVERLAY_GFX_PRIM_H_LOCAL
 
 void        GFX_DrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b, s32 blend);
-extern void GFX_ExpandRgb555(u32* pixels, RECT rect);
+extern void GFX_ExpandRGB555(u32* pixels, RECT rect);
 extern void GFX_DecodeLzss(u32* packed, RECT rect);
 
 #endif
