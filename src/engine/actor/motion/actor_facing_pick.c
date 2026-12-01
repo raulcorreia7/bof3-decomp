@@ -182,12 +182,14 @@ NON_MATCHING void func_801A3080(Actor* actor, u8 facing) {
             }
         } else {
             {
-                s32 slope = rise;
+                s32 slope        = rise;
+                u32 packed_slope = (u32)slope << 16;
 
                 if ((u8)facing != 1) {
-                    slope = -slope;
+                    slope        = -slope;
+                    packed_slope = (u32)slope << 16;
                 }
-                angle_x = ratan2((s16)slope, 0x80);
+                angle_x = ratan2((s32)packed_slope >> 16, 0x80);
             }
             SELF(Actor)->angle.y = 0;
         }
