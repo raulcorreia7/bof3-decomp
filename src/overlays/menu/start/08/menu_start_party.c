@@ -13,14 +13,11 @@ MATCH void Menu_RunPartyScreen(void) {
 }
 
 /* func_801D9748 */
-#ifdef NON_MATCHING
-NON_MATCHING void Menu_OpenPartyScreen(void) {
+MATCH void Menu_OpenPartyScreen(void) {
     MenuPanelTask* record;
-    MenuPanelTask* panels;
     u8             i;
 
     record               = &g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION];
-    panels               = &g_UIPanelTasks[19];
     record->panel        = 6;
     record->mode         = MENU_START_MODE_MESSAGE;
     record->state        = 2;
@@ -29,10 +26,11 @@ NON_MATCHING void Menu_OpenPartyScreen(void) {
     record->pos.vy       = -0x14;
     record->u.message.id = 0;
     for (i = 0; i < 2; i++) {
-        panels[i].panel        = 6;
-        panels[i].mode         = MENU_START_MODE_CURSOR_FRAME;
-        panels[i].active       = 0;
-        panels[i].v.frame.size = 0;
+        record               = &g_UIPanelTasks[19] + i;
+        record->panel        = 6;
+        record->mode         = MENU_START_MODE_CURSOR_FRAME;
+        record->active       = 0;
+        record->v.frame.size = 0;
     }
     g_UIPanelTasks[18].panel                       = 6;
     g_UIPanelTasks[18].mode                        = MENU_START_MODE_COMMANDS;
@@ -52,9 +50,6 @@ NON_MATCHING void Menu_OpenPartyScreen(void) {
     g_MenuStep.state = 0;
     g_MenuStep.sub_step += 1;
 }
-#else
-INCLUDE_ASM(Menu_OpenPartyScreen);
-#endif
 
 /* func_801D98BC */
 MATCH void Menu_ChoosePartyCommand(void) {
