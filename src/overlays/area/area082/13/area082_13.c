@@ -718,25 +718,25 @@ MATCH static void Area_AngelTowerSkyUndim(void) {
 
 /* func_801F4B3C */
 MATCH static void Area_AngelTowerSkyWarm(void) {
-    Actor* drawCell;
-    Actor* incCell;
-    Actor* gateCell;
-    Actor* resetCell;
+    Actor* draw_cell;
+    Actor* inc_cell;
+    Actor* gate_cell;
+    Actor* reset_cell;
     s32    level;
     u32    color;
 
-    drawCell   = SELF(Actor);
-    level      = drawCell->timer;
+    draw_cell  = SELF(Actor);
+    level      = draw_cell->timer;
     color      = (u32)1 << 28 | ((u32)(0x1F - level * 27 / 100) << 10) | ((u32)(0x19 - level * 27 / 100) << 5) | (u32)(u8)((u32)level / 17);
     D_8014933A = 0;
     Area_DrawGradient((s32)color);
-    incCell = SELF(Actor);
-    incCell->timer++;
-    gateCell = SELF(Actor);
-    if (gateCell->timer >= 0x5B) {
-        gateCell->timer = 0;
-        resetCell       = SELF(Actor);
-        resetCell->header.step++;
+    inc_cell = SELF(Actor);
+    inc_cell->timer++;
+    gate_cell = SELF(Actor);
+    if (gate_cell->timer >= 0x5B) {
+        gate_cell->timer = 0;
+        reset_cell       = SELF(Actor);
+        reset_cell->header.step++;
     }
 }
 
@@ -778,35 +778,35 @@ MATCH static void Area_AngelTowerSkyWaitSound(void) {
  * three offset bytes take the scroll nudge, and the step ends after 0x5B frames. */
 /* func_801F4DC8 */
 MATCH static void Area_AngelTowerSkyDim(void) {
-    Actor* colorCell;
-    Actor* shadeCell;
-    Actor* offsetCell;
-    Actor* incCell;
-    Actor* gateCell;
-    Actor* resetCell;
+    Actor* color_cell;
+    Actor* shade_cell;
+    Actor* offset_cell;
+    Actor* inc_cell;
+    Actor* gate_cell;
+    Actor* reset_cell;
     s32    level;
     s32    offset;
     u32    color;
 
-    colorCell  = SELF(Actor);
-    level      = colorCell->timer;
+    color_cell = SELF(Actor);
+    level      = color_cell->timer;
     color      = (u32)1 << 28 | ((u32)(0x1F - level * 27 / 100) << 10) | ((u32)(0x19 - level * 27 / 100) << 5) | (u32)(u8)((u32)level / 17);
     D_8014933A = 0;
     Area_DrawGradient((s32)color);
-    shadeCell = SELF(Actor);
-    Area_AngelTowerShadePalette(0x80 - (u8)((u32)shadeCell->timer / 3));
-    offsetCell               = SELF(Actor);
-    offset                   = -(s32)offsetCell->timer / 3;
+    shade_cell = SELF(Actor);
+    Area_AngelTowerShadePalette(0x80 - (u8)((u32)shade_cell->timer / 3));
+    offset_cell              = SELF(Actor);
+    offset                   = -(s32)offset_cell->timer / 3;
     g_Game.members[0].unk_5F = offset;
     g_Game.members[0].unk_5E = offset;
     g_Game.members[0].unk_5D = offset;
-    incCell                  = SELF(Actor);
-    incCell->timer++;
-    gateCell = SELF(Actor);
-    if (gateCell->timer >= 0x5B) {
-        gateCell->timer = 0;
-        resetCell       = SELF(Actor);
-        resetCell->header.step++;
+    inc_cell                 = SELF(Actor);
+    inc_cell->timer++;
+    gate_cell = SELF(Actor);
+    if (gate_cell->timer >= 0x5B) {
+        gate_cell->timer = 0;
+        reset_cell       = SELF(Actor);
+        reset_cell->header.step++;
     }
 }
 
@@ -932,26 +932,26 @@ MATCH static void Area_AngelTowerShadePalette(s32 scale) {
 /* func_801F5428 */
 MATCH static void Area_DrawGradient(s32 colors) {
     POLY_G4* polygon;
-    s32      texturePage;
-    u32      packedColors = colors;
-    u8       topRed, topGreen, topBlue, bottomRed, bottomGreen, bottomBlue;
+    s32      texture_page;
+    u32      packed_colors = colors;
+    u8       top_red, top_green, top_blue, bottom_red, bottom_green, bottom_blue;
 
-    texturePage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
-    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_FIELD_SCENE, texturePage);
+    texture_page = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_FIELD_SCENE, texture_page);
     polygon = GFX_CURSOR(POLY_G4);
     SetPolyG4(polygon);
-    topRed      = (packedColors & 31) << 3;
-    topGreen    = (packedColors >> 2) & 0xF8;
-    topBlue     = (packedColors >> 7) & 0xF8;
-    bottomRed   = (packedColors >> 13) & 0xF8;
-    bottomGreen = (packedColors >> 18) & 0xF8;
-    bottomBlue  = (packedColors >> 23) & 0xF8;
+    top_red      = (packed_colors & 31) << 3;
+    top_green    = (packed_colors >> 2) & 0xF8;
+    top_blue     = (packed_colors >> 7) & 0xF8;
+    bottom_red   = (packed_colors >> 13) & 0xF8;
+    bottom_green = (packed_colors >> 18) & 0xF8;
+    bottom_blue  = (packed_colors >> 23) & 0xF8;
     setXY4(polygon, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
-    setRGB0(polygon, polygon->r1 = topRed, polygon->g1 = topGreen, polygon->b1 = topBlue);
-    setRGB2(polygon, polygon->r3 = bottomRed, polygon->g3 = bottomGreen, polygon->b3 = bottomBlue);
+    setRGB0(polygon, polygon->r1 = top_red, polygon->g1 = top_green, polygon->b1 = top_blue);
+    setRGB2(polygon, polygon->r3 = bottom_red, polygon->g3 = bottom_green, polygon->b3 = bottom_blue);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_G4));
-    texturePage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
-    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, texturePage);
+    texture_page = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, texture_page);
 }
 
 MATCH static void func_801F5594(void) {

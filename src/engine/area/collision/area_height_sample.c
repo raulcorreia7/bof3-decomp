@@ -198,17 +198,22 @@ NON_MATCHING s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
     g_ScratchPad.cells.bytes[0] = 1;
     turn                        = mode;
     if (mode & 1) {
+        s32 drop;
+
         side = turn >> 1;
         top  = corner[side];
         if (corner[side] < corner[(side + 1) & 3]) {
             top = corner[(side + 1) & 3];
         }
-        diff = (s8)top - corner[(side + 2) & 3];
+        drop = (s8)top - corner[(side + 2) & 3];
+        return (s16)(ABS(drop) * 32);
     } else {
+        s32 drop;
+
         facing = turn >> 1;
-        diff   = corner[facing] - corner[(facing + 2) & 3];
+        drop   = corner[facing] - corner[(facing + 2) & 3];
+        return (s16)(ABS(drop) * 32);
     }
-    return (s16)(ABS(diff) * 32);
 }
 #else
 INCLUDE_ASM(Area_HeightGet);

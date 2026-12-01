@@ -27,9 +27,6 @@ extern u8 D_801F2C04[];
 
 /* The scratchpad cell holding this mode's work pointer. */
 
-/* The cell a state lands on, in tile units. */
-typedef Cell2 CellOffset;
-
 /* A part row: the base cell and the four corner cell offsets around it. */
 typedef struct AreaPart {
     u8  x;           /* 0x00 */
@@ -65,7 +62,7 @@ extern u16     D_1F800034_U16[4];
 
 /* The payload's first words: the per-state handler pointers. */
 extern u8                  D_801F4ED4[];
-extern CellOffset          D_801F5304[];
+extern Cell2               D_801F5304[]; /* the cell a state lands on, in tile units */
 extern u8                  D_801F5308[];
 /* D_801F5914 */
 extern PartyMemberMessages g_PartyMemberMessages[2];

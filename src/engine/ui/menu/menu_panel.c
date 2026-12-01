@@ -5,7 +5,7 @@
 MATCH void UI_PanelUpdateTasks(void) {
     MenuPanelFuncs handlers;
     Callback*      funcs;
-    u8*            taskBase;
+    u8*            task_base;
     u8*            task;
     s32            mode;
     s32            i;
@@ -14,11 +14,11 @@ MATCH void UI_PanelUpdateTasks(void) {
     handlers = g_UIPanels;
     mode     = g_UIPanelMode;
     if (mode < 3) {
-        funcs    = handlers.handlers;
-        taskBase = (u8*)g_UIPanelTasks;
-        i        = 0;
+        funcs     = handlers.handlers;
+        task_base = (u8*)g_UIPanelTasks;
+        i         = 0;
         do {
-            task   = taskBase;
+            task   = task_base;
             offset = 0;
             do {
                 if ((((u8*)g_UIPanelTasks)[offset] != 0) && (*((u8*)&g_UIPanelTasks[0].layer + offset) == mode)) {

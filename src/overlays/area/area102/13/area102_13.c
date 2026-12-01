@@ -195,7 +195,7 @@ MATCH void Area_LeaningPillarHurt(void) {
         work  = SELF(Actor);
         x     = work->pos.x.fixed + (i + 1) * TO_COORD(work->vel.x);
         y     = work->pos.y.fixed + (i + 1) * TO_COORD(work->vel.y);
-        index = Game_GetPartySize(x, y, 0);
+        index = Game_FindPartyMemberAt(x, y, 0);
         if (index < 0) {
             continue;
         }

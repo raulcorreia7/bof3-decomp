@@ -23,7 +23,7 @@ Fairy_DrawOverview = { addr = 0x801D3038, type = "func", source = "Draws the vil
 Fairy_DrawOverviewGrid = { addr = 0x801D3594, type = "func", source = "Draws the grid over the body of the overview window." }
 Fairy_DrawCellFrame = { addr = 0x801D36FC, type = "func", source = "Outlines one cell of the overview, yellow when selected and blinking otherwise." }
 Fairy_DrawCursor = { addr = 0x801D3984, type = "func", source = "Draws the blinking triangle cursor at a point of the overview." }
-Fairy_GetJobActive = { addr = 0x801D3A48, type = "func", source = "the body returns g_FairyJobs[i].active" }
+Fairy_CountActiveJobs = { addr = 0x801D3A48, type = "func", source = "the body returns g_FairyJobs[i].active" }
 Fairy_FindJob = { addr = 0x801D3AA0, type = "func", source = "Returns the slot of the index-th active job of a job type, or GAME_NONE." }
 Fairy_MoveCursor = { addr = 0x801D3B0C, type = "func", source = "Steps the cell cursor over the idle fairies, the room grid and the job types by the pad direction and writes the job type under it." }
 Fairy_DrawRoomIcon = { addr = 0x801D3EFC, type = "func", source = "Draws the icon of a room type at a point of the overview." }

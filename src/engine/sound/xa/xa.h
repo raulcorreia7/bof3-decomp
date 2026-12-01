@@ -30,7 +30,7 @@ void SND_XAStatePauseResult(void);
 /* func_80163E3C */
 void SND_XAStateWaitSync(void);
 /* func_80163E88 */
-bool SND_XAHasCDError(void);
+bool SND_XAIsShellOpen(void);
 /* func_80163EA0 */
 u8   SND_XAIsIdle(void);
 /* func_80163EB0 */

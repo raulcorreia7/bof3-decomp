@@ -141,7 +141,7 @@ MATCH void Battle_SaveMemberStats(u32 battler_index) {
 /* Enemy base halfwords, one u16 per 0x118-byte enemy row. */
 
 /* func_801DD978 */
-MATCH void Battle_GetMaxEnemyLevel(void) {
+MATCH void Battle_PickTopLevelEnemy(void) {
     u8  max;
     u8  slot;
     u8  result;

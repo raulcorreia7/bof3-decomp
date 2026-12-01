@@ -39,7 +39,7 @@ PlChar_SpawnActor = { addr = 0x801D06E8, type = "func", source = "Claims a free 
 PlChar_CheckFacingCell = { addr = 0x801D07CC, type = "func", source = "Returns 1 when the cell two facing steps ahead of the character holds a record (Actor_FindInRange) or has map cell code 0xF2, also testing the next cell when the x or y fraction is nonzero." }
 PlChar_RunCharacterRouteMode = { addr = 0x801D0900, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrRouteMode, PlChar_RunPecoRouteMode, PlChar_RunRyuAdultRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801D0944, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrFieldTaskMode, PlChar_RunPersonalActionMode, PlChar_RunWalkProbeMode" }
-g_PlCharGarrRouteModeHandlers = { addr = 0x801D0988, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharGarrRouteStepHandlers = { addr = 0x801D0988, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharGarrFieldTaskModeHandlers = { addr = 0x801D0994, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
 g_PlCharPecoRouteModeHandlers = { addr = 0x801D099C, source = "table PlChar_RunPecoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionModeHandlers = { addr = 0x801D09A8, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }

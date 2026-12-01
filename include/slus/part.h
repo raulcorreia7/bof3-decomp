@@ -12,6 +12,8 @@ typedef struct {
     s8  x;
 } PartVertex;
 
+ASSERT_SIZE(PartVertex, 0x4);
+
 /* One word of a scene part list: a packed cell, the record header (id and run count), the four colour bytes of a part, or a run's frame pick. */
 typedef union ScenePart {
     u32        raw;

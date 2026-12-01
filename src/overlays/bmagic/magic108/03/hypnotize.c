@@ -90,11 +90,11 @@ MATCH static void BMagic_HypnotizeChildFly(void) {
 
 /* func_801EF020 */
 MATCH static void BMagic_HypnotizeChildChime(void) {
-    u8 temp_v0;
+    u8 ticks;
 
-    temp_v0                  = SELF(PartyMember)->timer + 1;
-    SELF(PartyMember)->timer = temp_v0;
-    if (!(temp_v0 & 0x1F)) {
+    ticks                    = SELF(PartyMember)->timer + 1;
+    SELF(PartyMember)->timer = ticks;
+    if (!(ticks & 0x1F)) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.mode += 1;

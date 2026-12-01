@@ -811,7 +811,7 @@ SND_XAStateReadResult = { addr = 0x80163C58, type = "func", source = "XA audio s
 SND_XAStatePause = { addr = 0x80163D20, type = "func", source = "State 6, issues CdlPause, accepted goes to state 7." }
 SND_XAStatePauseResult = { addr = 0x80163D80, type = "func", source = "State 7, negative retries state 6 or 8, success resets to state 0 and sets progress 3." }
 SND_XAStateWaitSync = { addr = 0x80163E3C, type = "func", source = "State 8, waits for CdSync, completion returns to state 6." }
-SND_XAHasCDError = { addr = 0x80163E88, type = "func", source = "Tells whether the CD reported an error." }
+SND_XAIsShellOpen = { addr = 0x80163E88, type = "func", source = "Tells whether the CD reported an error." }
 SND_XAIsIdle = { addr = 0x80163EA0, type = "func", source = "Tells whether the CD is idle." }
 SND_SetCDVolume = { addr = 0x80163EB0, type = "func", source = "Latches the level and halves the four CdMix output bytes when the mode flag is set." }
 SND_FadeCDVolume = { addr = 0x80163F50, type = "func", source = "Steps the latched level toward the requested level through SND_SetCDVolume." }

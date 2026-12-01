@@ -179,28 +179,28 @@ MATCH void func_801F36CC(void) {
 }
 
 MATCH void func_801F3740(void) {
-    s8     tuneA;
-    s8     tuneB;
-    s8     tuneC;
+    s8     tune_a;
+    s8     tune_b;
+    s8     tune_c;
     Actor* spad;
     Actor* spad2;
 
     spad = SELF(Actor);
     spad->pos.x.fixed += spad->vel.x;
     spad->pos.y.fixed += spad->vel.y;
-    tuneA = spad->tint.steps.delta.r;
-    if (tuneA != -0x80) {
-        spad->tint.steps.delta.r = (tuneA - 2);
+    tune_a = spad->tint.steps.delta.r;
+    if (tune_a != -0x80) {
+        spad->tint.steps.delta.r = (tune_a - 2);
     }
-    spad2 = SELF(Actor);
-    tuneB = spad2->tint.steps.delta.g;
-    if (tuneB != -0x80) {
-        spad2->tint.steps.delta.g = (tuneB - 2);
+    spad2  = SELF(Actor);
+    tune_b = spad2->tint.steps.delta.g;
+    if (tune_b != -0x80) {
+        spad2->tint.steps.delta.g = (tune_b - 2);
         spad2                     = SELF(Actor);
     }
-    tuneC = spad2->tint.steps.delta.b;
-    if (tuneC != -0x80) {
-        spad2->tint.steps.delta.b = (tuneC - 2);
+    tune_c = spad2->tint.steps.delta.b;
+    if (tune_c != -0x80) {
+        spad2->tint.steps.delta.b = (tune_c - 2);
     }
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0x80808000) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;

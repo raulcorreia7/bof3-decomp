@@ -361,7 +361,7 @@ MATCH bool Actor_RockHit(void) {
     if (slot != -1) {
         g_Actors[slot].interaction_flags |= ACTOR_INTERACTION_PENDING;
     } else {
-        other = Game_GetPartySize(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
+        other = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
         if (other == slot) {
             goto fail;
         }

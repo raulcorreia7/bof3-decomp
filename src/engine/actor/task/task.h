@@ -150,10 +150,14 @@ typedef struct ShatterDust {
     s16 size;
 } ShatterDust;
 
+ASSERT_SIZE(ShatterDust, 0x4);
+
 typedef struct ShatterPuff {
     VECTOR pos;
     VECTOR vel;
 } ShatterPuff;
+
+ASSERT_SIZE(ShatterPuff, 0x20);
 
 /* The shatter effect's tables in the area work memory: the 24 shards, then the dust state and its eight puffs. */
 typedef struct ShatterWork {

@@ -42,11 +42,9 @@ ASSERT_SIZE(LightRow, 0x1C);
 /* The 14 projected points of D_801F3D80, after the six rows. */
 #define g_LightPoints   MEM_PTR(DVECTOR, AREA_WORK + LIGHT_ROW_COUNT * sizeof(LightRow))
 
-/* A 16-byte point row of the table at D_801F3D80. */
-typedef VECTOR AreaPoint;
-
-extern AreaPoint D_801F3D80[];
+/* The 16-byte point rows. */
+extern VECTOR D_801F3D80[];
 /* The sound effect ids the rising records play in turn, after the 14 points of D_801F3D80. */
-extern u16       D_801F3E60[];
+extern u16    D_801F3E60[];
 
 #endif

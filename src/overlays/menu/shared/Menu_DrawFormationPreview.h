@@ -5,6 +5,8 @@ typedef struct Formations {
     FormationLayout layouts[FORMATION_COUNT];
 } Formations;
 
+ASSERT_SIZE(Formations, 0xc8);
+
 /* Centre of the preview inside its frame; the ground arrow sits one pixel left of it. */
 #define FORMATION_PREVIEW_CENTER_X 39
 #define FORMATION_PREVIEW_CENTER_Y 23

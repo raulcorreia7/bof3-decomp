@@ -215,7 +215,7 @@ Battle_WrapTargetIndex = { addr = 0x801DD7D8, type = "func", source = "battle ro
 Battle_UpdateBlink = { addr = 0x801DD800, type = "func", source = "steps g_Battle.blink by 2 between 0 and 0x1F, turning at both ends" }
 Battle_PlayEffectSE = { addr = 0x801DD858, type = "func", source = "plays the SE of one battle effect for the current character from the effect SE table" }
 Battle_SaveMemberStats = { addr = 0x801DD8AC, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_GetMaxEnemyLevel = { addr = 0x801DD978, type = "func", source = "highest level over the live enemy rows" }
+Battle_PickTopLevelEnemy = { addr = 0x801DD978, type = "func", source = "highest level over the live enemy rows" }
 Battle_StartStatusFade = { addr = 0x801DDAB4, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_SpawnPartyEffect = { addr = 0x801DDAF0, type = "func", source = "Allocs the effect at the party member's position." }
 Battle_SpawnActorEffects = { addr = 0x801DDB7C, type = "func", source = "One effect per party member and enemy slot." }

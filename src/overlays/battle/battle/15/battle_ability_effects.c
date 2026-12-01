@@ -266,14 +266,14 @@ MATCH void Battle_CastWardOfLight(void) {
 
 /* func_800A0A40 */
 MATCH void Battle_CastTimedBlow(void) {
-    volatile u16* pFlag;
+    volatile u16* battle_flags;
     u16           flag;
     u32           battler_index;
 
-    pFlag         = &g_Battle.flags;
-    flag          = *pFlag;
+    battle_flags  = &g_Battle.flags;
+    flag          = *battle_flags;
     battler_index = g_Battle.active_battler;
-    *pFlag        = flag | BATTLE_STATE_DAMAGE_APPLIED;
+    *battle_flags = flag | BATTLE_STATE_DAMAGE_APPLIED;
     if (BATTLER_IS_PLAYER(battler_index)) {
         u16 base;
 
@@ -521,24 +521,24 @@ MATCH void Battle_CastFocus(void) {
  */
 /* func_800A15DC */
 MATCH void Battle_CastMeditation(void) {
-    u32          playerIndex;
+    u32          player_index;
     s32          enemy_index;
     u8           counter;
-    volatile u8* battlerPtr;
+    volatile u8* active_battler;
     u32          battler;
 
     Battle_MarkDamageApplied();
-    battlerPtr = &g_Battle.active_battler;
-    if ((battler = LOBU(*battlerPtr)) < 3U) {
+    active_battler = &g_Battle.active_battler;
+    if ((battler = LOBU(*active_battler)) < 3U) {
         g_Game.members[battler].u.turn.action_flags.value |= BATTLER_ACTION_MEDITATION;
-        playerIndex = *battlerPtr;
-        counter     = g_Game.members[playerIndex].unk_139;
+        player_index = *active_battler;
+        counter      = g_Game.members[player_index].unk_139;
         if (counter < 2U) {
-            g_Game.members[playerIndex].unk_139 = counter + 1;
+            g_Game.members[player_index].unk_139 = counter + 1;
         }
     } else {
         ENEMY_COMBATANT(battler).turn.action_flags.value |= BATTLER_ACTION_MEDITATION;
-        enemy_index = *battlerPtr - 3;
+        enemy_index = *active_battler - 3;
         counter     = g_BattleEnemyBattlers[enemy_index].unk_115;
         if (counter < 2U) {
             g_BattleEnemyBattlers[enemy_index].unk_115 = counter + 1;

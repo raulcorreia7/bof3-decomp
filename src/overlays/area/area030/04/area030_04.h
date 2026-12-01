@@ -876,12 +876,12 @@ void Fishing_FishStepHeading(void);
 
 /* When the AREA030 state byte is 3, arm the selection cue and advance the
  * sub-state, then run the shared world update. */
-static inline void WorldAdvanceFishingSubState(u8 subState) {
+static inline void WorldAdvanceFishingSubState(u8 sub_state) {
     if (g_SpawnedActors[4].header.mode == 3) {
         SND_SeqStop(0, 1);
         SND_BGMPlay(0x28, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
-        Fishing_BannerRequest(subState);
+        Fishing_BannerRequest(sub_state);
         SELF(FishingState)->sub_index += 1;
     }
     Script_AnimStepLoop();
@@ -889,7 +889,7 @@ static inline void WorldAdvanceFishingSubState(u8 subState) {
 
 /* Draw the area030 cue row and its cell; the cell drawer is the overlay's
  * accessory drawer or the default drawer. */
-static inline void FishingDrawCue(u8 accessoryCue) {
+static inline void FishingDrawCue(u8 accessory_cue) {
     FishingState* record;
     s32           mask;
 
@@ -901,7 +901,7 @@ static inline void FishingDrawCue(u8 accessoryCue) {
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
     Fishing_ShopDrawEquipment(FISHING_EQUIP_PANEL_X, FISHING_PANEL_CONTENT_Y);
-    if (accessoryCue) {
+    if (accessory_cue) {
         Fishing_ShopDrawLureList(FISHING_ITEM_PANEL_X, FISHING_PANEL_CONTENT_Y);
     } else {
         Fishing_ShopDrawRodList(FISHING_ITEM_PANEL_X, FISHING_PANEL_CONTENT_Y);

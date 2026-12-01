@@ -107,7 +107,7 @@ MATCH void SND_XAUpdate(void) {
         *mode             = SND_XA_STATE_WAIT_SYNC;
     }
 
-    if (g_SndXAWaitFrames >= 0xB5 && ((g_EmiServiceState = SND_XA_STATE_SEEK, temp = (s16)g_SndXARetryCount++ < 6, temp == 0) || SND_XAHasCDError() != 0) && g_EmiServiceState < SND_XA_STATE_PAUSE) {
+    if (g_SndXAWaitFrames >= 0xB5 && ((g_EmiServiceState = SND_XA_STATE_SEEK, temp = (s16)g_SndXARetryCount++ < 6, temp == 0) || SND_XAIsShellOpen() != 0) && g_EmiServiceState < SND_XA_STATE_PAUSE) {
         g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
     }
 }
@@ -138,7 +138,7 @@ MATCH void SND_XAStateSeek(void) {
 MATCH void SND_XAStateSeekResult(void) {
     if (g_SndXASyncResult < 0) {
         g_EmiServiceState = SND_XA_STATE_SEEK;
-        if ((((s16)g_SndXARetryCount++ < 6) == 0) || (SND_XAHasCDError() != 0)) {
+        if ((((s16)g_SndXARetryCount++ < 6) == 0) || (SND_XAIsShellOpen() != 0)) {
             g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
         }
     } else if (g_SndXASyncResult != 0) {
@@ -170,7 +170,7 @@ MATCH void SND_XAStateReadProgress(void) {
     flag = &g_SndXASyncResult;
     if (*flag < 0) {
         g_EmiServiceState = SND_XA_STATE_READ;
-        if ((((s16)g_SndXARetryCount++ < 6) == 0) || (SND_XAHasCDError() != 0)) {
+        if ((((s16)g_SndXARetryCount++ < 6) == 0) || (SND_XAIsShellOpen() != 0)) {
             g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
         }
     } else if (*flag != 0) {
@@ -233,7 +233,7 @@ MATCH void SND_XAStatePauseResult(void) {
     flag = &g_SndXASyncResult;
     if (*flag < 0) {
         g_EmiServiceState = SND_XA_STATE_PAUSE;
-        if ((((s16)g_SndXARetryCount++ < 6) == 0) || (SND_XAHasCDError() != 0)) {
+        if ((((s16)g_SndXARetryCount++ < 6) == 0) || (SND_XAIsShellOpen() != 0)) {
             g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
         }
     } else if (*flag != 0) {
@@ -261,7 +261,7 @@ MATCH void SND_XAStateWaitSync(void) {
 
 /* true when the drive status of the last command has the shell-open bit. */
 
-MATCH bool SND_XAHasCDError(void) {
+MATCH bool SND_XAIsShellOpen(void) {
     if ((g_SndXACdResult[0] & CdlStatShellOpen) == 0)
         return false;
     return true;

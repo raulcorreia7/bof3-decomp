@@ -174,7 +174,7 @@ MATCH static bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index
     s32 flip;
     s32 sub;
     s32 count;
-    s32 new_var;
+    s32 origin_y;
     s32 temp;
     s32 neg_a;
     s32 mask_a;
@@ -218,10 +218,10 @@ MATCH static bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index
     sel  = 0;
     sub  = table_slot & BYTE_MASK;
     do {
-        new_var                                     = g_AreaEncounterPlacement.origin.y.fixed;
+        origin_y                                    = g_AreaEncounterPlacement.origin.y.fixed;
         count                                       = 0;
         g_AreaEncounterPlacement.party[sub].x.fixed = g_AreaEncounterPlacement.origin.x.fixed + current_a;
-        g_AreaEncounterPlacement.party[sub].y.fixed = new_var + current_b;
+        g_AreaEncounterPlacement.party[sub].y.fixed = origin_y + current_b;
         do {
             if (((func_801C6888(sub) & BYTE_MASK) != 0) && ((func_801C69C8(sub) & BYTE_MASK) != 0)) {
                 D_801CD944[sub].active = 1;

@@ -1227,12 +1227,12 @@ static inline void BattleResetSelectionState(void) {
 static inline u8 BattleRollHitChance(u8 selection_type, s16 (*hit_rate)(s32, s32)) {
     s32 rate;
     s32 threshold;
-    s32 rollSeed;
+    s32 roll_seed;
     s16 temp;
     u8  ret;
 
-    rollSeed  = *(u16*)&D_801EC312;
-    threshold = (rollSeed / 5) + BATTLE_HIT_THRESHOLD_BASE;
+    roll_seed = *(u16*)&D_801EC312;
+    threshold = (roll_seed / 5) + BATTLE_HIT_THRESHOLD_BASE;
     if (threshold >= BATTLE_HIT_THRESHOLD_MAX + 1) {
         threshold = BATTLE_HIT_THRESHOLD_MAX;
     }
