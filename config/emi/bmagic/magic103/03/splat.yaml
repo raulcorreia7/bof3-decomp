@@ -20,5 +20,4 @@ segments:
       - [0x1BB0, bin, D_801F07B0]
       - [0x1BB4, bin, D_801F07B4]
       - [0x1BC4, .data, bmagic_simoon_glow_step_handlers]
-      - [0x1BD4, .data, bmagic_simoon_shadow_step_handlers]
   - [0x1BE4]
