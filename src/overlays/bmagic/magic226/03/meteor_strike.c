@@ -57,7 +57,7 @@ MATCH static void BMagic_MeteorStrikeInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF048 */
-MATCH static void BMagic_MeteorStrikeUpdate(void) {
+MATCH void BMagic_MeteorStrikeUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeStepHandlers, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & BMAGIC_EFFECT_IN_USE) != 0 && SELF(PartyMember)->header.step != 0) {
