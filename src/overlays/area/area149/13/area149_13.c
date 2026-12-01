@@ -283,3 +283,5 @@ MATCH static void Area_LiftRideInit(void) {
         D_801448EE              = 0x5A;
     }
 }
+
+Callback g_AreaSubStepHandlers[4] = {func_801F2F40, func_801F2FC4, func_801F3068, func_801F3108};
