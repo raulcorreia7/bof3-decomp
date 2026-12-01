@@ -12,6 +12,6 @@ MATCH void PlChar_RunReiRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharReiRouteModeHandlers, 2, g_Self);
 }
 
-MATCH static void PlChar_StartTurnRei(void) {
+MATCH void PlChar_StartTurnRei(void) {
     CHAR_START_TURN(CHARACTER_FACING_BACK, CHARACTER_FACING_AWAY);
 }
