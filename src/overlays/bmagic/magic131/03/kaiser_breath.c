@@ -231,7 +231,7 @@ MATCH void BMagic_KaiserBreathShowParty(void) {
 
 /* Runs the effect step with g_Scripts on the character sprites, then cycles nine colours of the battle magic palette row every fourth frame. */
 /* func_801EF6AC */
-MATCH static void BMagic_KaiserBreathRunDragon(void) {
+MATCH void BMagic_KaiserBreathRunDragon(void) {
     u16* dest;
     u16* src;
     u8   i;
@@ -492,7 +492,7 @@ MATCH void BMagic_KaiserBreathDragonEnd(void) {
 }
 
 /* func_801F0100 */
-MATCH static void BMagic_KaiserBreathRunFlash(void) {
+MATCH void BMagic_KaiserBreathRunFlash(void) {
     SYS_DISPATCH_BYTE(g_BMagicKaiserBreathFlashStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_KaiserBreathDrawFlash();
@@ -527,7 +527,7 @@ MATCH static void BMagic_KaiserBreathDrawFlash(void) {
 }
 
 /* func_801F0438 */
-MATCH static void BMagic_KaiserBreathRunRings(void) {
+MATCH void BMagic_KaiserBreathRunRings(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicKaiserBreathRingsStepHandlers, BMagic_KaiserBreathDrawRings);
 }
 
@@ -638,7 +638,7 @@ MATCH static void BMagic_KaiserBreathDrawRings(void) {
 }
 
 /* func_801F0B44 */
-MATCH static void BMagic_KaiserBreathRunBeam(void) {
+MATCH void BMagic_KaiserBreathRunBeam(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicKaiserBreathBeamStepHandlers, Effect_SetActorMatrix_801F0D44, BMagic_KaiserBreathDrawBeam);
 }
 

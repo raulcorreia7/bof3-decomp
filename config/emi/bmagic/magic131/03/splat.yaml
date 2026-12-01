@@ -17,19 +17,10 @@ segments:
     vram: 0x801F1BC4
     align: 4
     subsegments:
-      - [0x2FC4, bin, g_BMagicEffectModeHandlers]
-      - [0x2FD4, .data, bmagic_kaiser_breath_dragon_step_handlers]
-      - [0x2FF4, .data, bmagic_kaiser_breath_flash_step_handlers]
-      - [0x3008, .data, bmagic_kaiser_breath_rings_step_handlers]
+      - [0x2FC4, .data, bmagic_kaiser_breath_dragon_step_handlers]
       - [0x3010, bin, D_801F1C10]
       - [0x3018, bin, D_801F1C18]
       - [0x3024, .data, bmagic_kaiser_breath_beam_step_handlers]
-      - [0x3030, .data, bmagic_kaiser_breath_particle_mode_handlers]
-      - [0x3038, bin, g_BMagicKaiserBreathOrbPhases]
-      - [0x3048, .data, bmagic_kaiser_breath_orb_step_handlers]
-      - [0x3054, bin, g_BMagicKaiserBreathSparkPhases]
-      - [0x3074, bin, g_BMagicKaiserBreathSparkDepths]
-      - [0x3094, .data, bmagic_kaiser_breath_spark_step_handlers]
       - [0x30A0, bin, g_BMagicKaiserBreathParticles]
       - [0x30A4, bin, D_801F1CA4]
       - [0x30C4, bin, D_801F1CC4]

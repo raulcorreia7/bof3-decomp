@@ -25,4 +25,7 @@ void Effect_TickOnTimerZero_801EF914(void);
 void func_801EF1D4(void);
 void func_801EF870(void);
 
+void func_801EF03C(void);
+void func_801EF7F8(void);
+
 #endif

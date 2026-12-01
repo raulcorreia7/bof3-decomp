@@ -8,11 +8,11 @@ static void Scene_BoostCounterDraw(void);
 static void Scene_DrawBeamLine(s32* pos_a, s32* pos_b, u8 shade);
 
 /* func_801F71B8 */
-MATCH static void Scene_RunActorStep(void) {
+MATCH void Scene_RunActorStep(void) {
     SYS_DISPATCH_TASK(g_SceneActorStepHandlers, 2, g_Self);
 }
 
-MATCH static void func_801F71FC(void) {
+MATCH void func_801F71FC(void) {
     Actor* actor;
 
     D_801FD288.half    = (RANDOM_MASK(1)) << 15;
@@ -53,7 +53,7 @@ MATCH static void func_801F71FC(void) {
     }
 
 /* func_801F7240 */
-MATCH static void Scene_StepCounter(void) {
+MATCH void Scene_StepCounter(void) {
     SCENA12_STEP_COUNTER();
 }
 
@@ -67,17 +67,17 @@ MATCH static void Scene_StepCounter(void) {
     }
 
 /* func_801F7348 */
-MATCH static void Scene_StartScript(void) {
+MATCH void Scene_StartScript(void) {
     SCENA12_START_SCRIPT();
 }
 
 /* func_801F73CC */
-MATCH static void Scene_RunActorStep_801F73CC(void) {
+MATCH void Scene_RunActorStep_801F73CC(void) {
     SYS_DISPATCH_TASK(D_801FD190, 2, g_Self);
 }
 
 /* func_801F7410 */
-MATCH static void Scene_StepCounter_801F7410(void) {
+MATCH void Scene_StepCounter_801F7410(void) {
     SCENA12_STEP_COUNTER();
 }
 
@@ -87,7 +87,7 @@ MATCH void Scene_StartScript_801F7518(void) {
 }
 
 /* func_801F759C */
-MATCH static void Scene_BoostCounterRun(void) {
+MATCH void Scene_BoostCounterRun(void) {
     Scene_BoostCounterDraw();
     if ((g_GameStateIndex != GAME_REQUEST_MESSAGE) && (g_GameEntryState != GAME_MODE_MESSAGE)) {
         Actor_Clear();

@@ -17,8 +17,7 @@ segments:
     vram: 0x801EF89C
     align: 4
     subsegments:
-      - [0xC9C, bin, g_BMagicEffectModeHandlers]
-      - [0xCA4, .data, chlorine_handlers_2]
+      - [0xC9C, .data, chlorine_handlers_2]
       - [0xCB0, bin, D_801EF8B0]
       - [0xCB4, bin, D_801EF8B4]
       - [0xCB8, bin, D_801EF8B8]

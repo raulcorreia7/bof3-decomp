@@ -27,4 +27,6 @@ void BMagic_WardOfLightMoteGrow(void);
 void BMagic_WardOfLightMoteLaunch(void);
 void func_801EF64C(void);
 
+void BMagic_WardOfLightMoteRun(void);
+
 #endif

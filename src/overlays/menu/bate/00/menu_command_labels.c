@@ -1,5 +1,7 @@
 #include "bate_00.h"
 
+u8 g_MenuCaptionIcon[4] = {0x60, 0x00, 0x00, 0x00};
+
 u8 g_MenuClockColon[4] = ">" T_END;
 
 static u8 s_CommandUse[4]       = "Use" T_END;

@@ -132,7 +132,7 @@ MATCH static void BMagic_TempestGustRun(void) {
 }
 
 /* func_801EF404 */
-MATCH static void BMagic_TempestGustStep(void) {
+MATCH void BMagic_TempestGustStep(void) {
     SYS_DISPATCH_BYTE(g_BMagicTempestGustStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_TempestGustDraw();

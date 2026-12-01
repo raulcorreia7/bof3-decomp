@@ -10,7 +10,7 @@ static s32  Scene_HasEnoughParts(void);
 static u16  Scene_Mode5MemberMessage(void);
 static u8   func_801FE2B0(void);
 
-MATCH static void Scene_PartsWindowsStart(void) {
+MATCH void Scene_PartsWindowsStart(void) {
     Actor* work;
 
     Area_SceneSelectRecord(0x1EA);
@@ -27,7 +27,7 @@ MATCH static void Scene_PartsWindowsStart(void) {
 }
 
 /* Grows the three window outlines with the actor timer; mode 2 once all six sides are full. */
-MATCH static void Scene_PartsWindowsGrow(void) {
+MATCH void Scene_PartsWindowsGrow(void) {
     u8  i;
     u8  count;
     u32 limit;
@@ -61,7 +61,7 @@ MATCH static void Scene_PartsWindowsGrow(void) {
     }
 }
 
-MATCH static void Scene_PartsWindowsShow(void) {
+MATCH void Scene_PartsWindowsShow(void) {
     u8 i;
 
     i = 0;
@@ -91,7 +91,7 @@ MATCH static void Scene_PartsWindowsShow(void) {
     }
 }
 
-MATCH static void Scene_PartsWindowsShrink(void) {
+MATCH void Scene_PartsWindowsShrink(void) {
     s32 width;
     s32 height;
     s32 limit;

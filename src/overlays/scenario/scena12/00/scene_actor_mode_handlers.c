@@ -1,5 +1,9 @@
 #include "scena12_00.h"
 
+Callback g_SceneEntityDispatch[3] = {Scene_RunActorStep, Scene_RunActorStep_801F73CC, Scene_BoostCounterRun};
+
+Callback g_SceneActorStepHandlers[5] = {func_801F71FC, Scene_StepCounter, Scene_StartScript, Scene_StepCounter_801F7410, Scene_StartScript_801F7518};
+
 Callback g_SceneActorModeHandlers[8] = {
     func_801F7BEC, func_801F7C24, Scene_ClearActor, Scene_RunFrame, Scene_DispatchActor, Scene_Scenario12TestStepTrigger, Scene_Scenario12TestArriveTrigger, Scene_Scenario12TestCellTrigger};
 Callback g_SceneFrameHandlers[3]  = {Scene_SelectFrameHandler1, func_801F7F78, Scene_ModeRun};

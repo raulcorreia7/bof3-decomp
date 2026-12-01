@@ -17,11 +17,5 @@ segments:
     vram: 0x801F0B94
     align: 4
     subsegments:
-      - [0x1F94, bin, g_BMagicEffectModeHandlers]
-      - [0x1FA4, bin, g_BMagicNotingRingRadii]
-      - [0x1FAC, .data, bmagic_noting_ring_step_handlers]
-      - [0x1FB8, bin, g_BMagicNotingStarCorners]
-      - [0x1FC0, .data, bmagic_noting_star_step_handlers]
-      - [0x1FCC, .data, bmagic_noting_wall_step_handlers]
-      - [0x1FD8, .data, bmagic_noting_actor_step_handlers]
+      - [0x1F94, .data, bmagic_noting_ring_step_handlers]
   - [0x1FE4]

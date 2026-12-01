@@ -23,4 +23,6 @@ void BMagic_TyphoonStart(void);
 void BMagic_TyphoonWait(void);
 void Effect_CountDownTimerNextStep(void);
 
+void BMagic_TyphoonSpiralRun(void);
+
 #endif

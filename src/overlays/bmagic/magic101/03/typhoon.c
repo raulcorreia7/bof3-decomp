@@ -122,7 +122,7 @@ MATCH static void BMagic_TyphoonDrawFan(void) {
 /* BMagic_TyphoonSpiralRun */
 /* BMagic_TyphoonSpiralRun */
 /* func_801EF354 */
-MATCH static void BMagic_TyphoonSpiralRun(void) {
+MATCH void BMagic_TyphoonSpiralRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFCE8, BMagic_TyphoonSpiralSetMatrix, BMagic_TyphoonSpiralDraw);
 }
 

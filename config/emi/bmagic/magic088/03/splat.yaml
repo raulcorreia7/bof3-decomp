@@ -17,8 +17,5 @@ segments:
     align: 4
     subsegments:
       - [0x13E0, bin, g_BMagicMolassesWaveBandColors]
-      - [0x1428, bin, g_BMagicEffectModeHandlers]
-      - [0x1430, .data, bmagic_molasses_fan_step_handlers]
-      - [0x143C, bin, D_801F003C]
-      - [0x145C, .data, bmagic_molasses_wave_step_handlers]
+      - [0x1428, .data, bmagic_molasses_fan_step_handlers]
   - [0x146C]

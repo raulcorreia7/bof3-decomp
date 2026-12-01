@@ -16,8 +16,6 @@ segments:
     subsegments:
       - [0x10, c, tempest]
       - [0x102C, .data, tempest]
-      - [0x1040, bin, g_BMagicTempestGustModeHandlers]
-      - [0x1044, .data, bmagic_tempest_gust_step_handlers]
-      - [0x1050, bin, D_801EFC50]
+      - [0x1040, .data, bmagic_tempest_gust_step_handlers]
       - [0x1060, bin, D_801EFC60]
   - [0x2E60]

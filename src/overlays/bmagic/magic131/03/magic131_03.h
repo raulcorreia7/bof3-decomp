@@ -124,4 +124,9 @@ void BMagic_KaiserBreathSparkEnd(void);
 void BMagic_KaiserBreathSparkGrow(void);
 void BMagic_KaiserBreathSparkStart(void);
 
+void BMagic_KaiserBreathRunBeam(void);
+void BMagic_KaiserBreathRunDragon(void);
+void BMagic_KaiserBreathRunFlash(void);
+void BMagic_KaiserBreathRunRings(void);
+
 #endif

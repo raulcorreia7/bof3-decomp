@@ -102,7 +102,7 @@ MATCH void func_801EF09C(void) {
 
 static void BMagic_ChlorineCloudDraw(void);
 
-MATCH static void func_801EF120(void) {
+MATCH void func_801EF120(void) {
     SYS_DISPATCH_BYTE(D_801EF8A4, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_ChlorineCloudDraw();

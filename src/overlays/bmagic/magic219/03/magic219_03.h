@@ -31,4 +31,6 @@ void BMagic_MagmaBreathSpawn(void);
 void func_801EED28(void);
 void func_801EEF54(void);
 
+void BMagic_MagmaBreathRecordRun(void);
+
 #endif

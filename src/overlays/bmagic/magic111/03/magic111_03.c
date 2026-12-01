@@ -54,7 +54,7 @@ MATCH static void func_801EEF44(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EF03C(void) {
+MATCH void func_801EF03C(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC10;
@@ -161,7 +161,7 @@ MATCH void func_801EF330(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-MATCH static void func_801EF7F8(void) {
+MATCH void func_801EF7F8(void) {
     SYS_DISPATCH_BYTE(D_801EFAB8, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EF970();

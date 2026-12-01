@@ -30,4 +30,6 @@ void BMagic_HolocaustSparkRise(void);
 void BMagic_HolocaustSparkRun(void);
 void Effect_CountUpTimerByTwoAndStep(void);
 
+void BMagic_HolocaustBeamRun(void);
+
 #endif

@@ -17,8 +17,7 @@ segments:
     vram: 0x801F03BC
     align: 4
     subsegments:
-      - [0x17BC, bin, g_BMagicEffectModeHandlers]
-      - [0x17C0, .data, bmagic_snap_wave_handlers]
+      - [0x17BC, .data, bmagic_snap_wave_handlers]
       - [0x17D4, bin, D_801F03D4]
       - [0x17DC, .data, snap_handlers_2]
       - [0x17E4, bin, D_801F03E4]

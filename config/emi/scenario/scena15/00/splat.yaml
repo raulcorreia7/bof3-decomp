@@ -28,7 +28,5 @@ segments:
       - [0x797C, .data, scene_frame]
       - [0x79E8, bin, D_801FE5E8]
       - [0x7A6C, .data, scene_frame_handlers]
-      - [0x7A78, .data, scene_state_handlers]
-      - [0x7A94, bin, D_801FE694]
       - [0x7AEC, bin, g_SceneActorDispatch]
   - [0x7B58]

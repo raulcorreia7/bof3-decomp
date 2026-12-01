@@ -101,4 +101,9 @@ void BMagic_NotingActorPlace(void);
 void BMagic_NotingActorPlay(void);
 void Effect_CountDownTimerStep(void);
 
+void BMagic_NotingActorUpdate(void);
+void BMagic_NotingRingUpdate(void);
+void BMagic_NotingStarUpdate(void);
+void BMagic_NotingWallUpdate(void);
+
 #endif
