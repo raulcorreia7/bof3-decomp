@@ -246,9 +246,7 @@ MATCH static void Boss_StartDeathEnemy3(void) {
 }
 
 /* func_800C20F0 */
-MATCH static void Boss_EnemyScriptModeEnemy3(s32 mode) {
-    g_BossEnemyScriptEnemy3ModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy3.h"
 
 /* func_800C2128 */
 MATCH void Boss_BeydSelectTargetOrSkip(void) {
@@ -568,9 +566,7 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C2FF4 */
-MATCH static void Boss_RunModeEnemy4(void) {
-    SYS_DISPATCH_TASK(g_BossEnemy4ModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunModeEnemy4.h"
 
 /* func_800C3038 */
 MATCH void Boss_BeydWaitPanel(void) {

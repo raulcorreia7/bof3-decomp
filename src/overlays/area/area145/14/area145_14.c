@@ -333,9 +333,7 @@ MATCH void Area_ColonyDropFall(void) {
 }
 
 /* func_801F3FD8 */
-MATCH static void Area_EnterRelayPointPortal(void) {
-    Game_RequestAreaChange(AREA_ID_RELAY_POINT_A_PORTAL, TO_COORD(12) + COORD_HALF, TO_COORD(88), AREA_ENTRY_MAP_LOADING | FACING_UP);
-}
+#include "overlays/area/shared/Area_EnterRelayPointPortal.h"
 
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 
@@ -350,12 +348,7 @@ MATCH static void UI_MessageShowParty(void) {
 #include "overlays/area/shared/Area_ShowPartyMessage1.h"
 
 /* func_801F41C4 */
-MATCH static void Area_ShowPartyMessage2(void) {
-    u8 i;
-    u8 j;
-
-    WORLD_SHOW_PARTY_MESSAGE(2, i, j);
-}
+#include "overlays/area/shared/Area_ShowPartyMessage2.h"
 
 /* func_801F4288 */
 MATCH static void Area_ShowFoundKeyItem(void) {

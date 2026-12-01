@@ -3,9 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801F2C80 */
-MATCH static void Area_AnswerSelectMessage(void) {
-    WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x68);
-}
+#include "overlays/area/shared/Area_AnswerSelectMessage.h"
 
 #include "overlays/area/shared/Area_SceneResumeAfterMessage.h"
 

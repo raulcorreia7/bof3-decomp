@@ -116,16 +116,12 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
 #include "overlays/area/shared/Area_SteelBeachInteractStep.h"
 
 /* func_801F4BB0 */
-MATCH static void Area_InteractStep(void) {
-    AREA_STEEL_BEACH_INTERACT_STEP(Area_TurnToFreeFacing);
-}
+#include "overlays/area/shared/Area_InteractStep.h"
 
 #include "overlays/area/shared/Area_SteelBeachProbeStep.h"
 
 /* func_801F4D24 */
-MATCH static bool Area_TryFreeFacingStep(void) {
-    AREA_STEEL_BEACH_PROBE_STEP(Area_TurnToFreeFacing);
-}
+#include "overlays/area/shared/Area_TryFreeFacingStep.h"
 
 MATCH static void func_801F4DE0(void) {
     u8 count;
@@ -182,9 +178,7 @@ MATCH static void Area_RunMode_801F53D4(void) {
 #include "overlays/area/shared/Area_UpdateTorchGauge.h"
 
 /* func_801F564C */
-MATCH static void Area_TorchGaugeUpdate(void) {
-    AREA_UPDATE_TORCH_GAUGE(!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE), (g_Game.members[0].timer == 0), Area_TorchGaugeDrawSprite, Area_TorchGaugeDrawBar);
-}
+#include "overlays/area/shared/Area_TorchGaugeUpdate.h"
 
 #include "overlays/area/shared/Area_FollowLeaderDraw.h"
 

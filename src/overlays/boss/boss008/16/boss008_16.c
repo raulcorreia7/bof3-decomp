@@ -175,9 +175,7 @@ MATCH static void Boss_InitEnemyScriptEnemy3(void) {
 }
 
 /* func_800C1E60 */
-MATCH static void Boss_EnemyScriptModeEnemy3(s32 mode) {
-    g_BossEnemyScriptEnemy3ModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy3.h"
 
 /* func_800C1E98 */
 MATCH void Boss_DoNothing_800C1E98(void) {
@@ -192,9 +190,7 @@ MATCH void Boss_DoNothing_800C1EA8(void) {
 }
 
 /* func_800C1EB0 */
-MATCH static void Boss_RunModeEnemy4(void) {
-    SYS_DISPATCH_TASK(g_BossEnemy4ModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunModeEnemy4.h"
 
 /* func_800C1EF4 */
 MATCH static void Boss_InitEnemyScriptEnemy4(void) {
