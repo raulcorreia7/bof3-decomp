@@ -51,4 +51,13 @@ void func_801FA7DC(void);
 void func_801FAE04(void);
 void func_801FB864(void);
 
+void Scene_BoostCounterRun(void);
+void Scene_RunActorStep(void);
+void Scene_RunActorStep_801F73CC(void);
+void Scene_StartScript(void);
+void Scene_StartScript_801F7518(void);
+void Scene_StepCounter(void);
+void Scene_StepCounter_801F7410(void);
+void func_801F71FC(void);
+
 #endif
