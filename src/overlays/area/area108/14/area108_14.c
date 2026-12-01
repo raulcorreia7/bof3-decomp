@@ -445,9 +445,7 @@ MATCH static void Area_CellPaletteFlash(void) {
 }
 
 /* func_801F3FF8 */
-MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 /* func_801F403C */
 MATCH static void Area_AdvanceActorStepOp(void) {

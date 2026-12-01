@@ -7,14 +7,10 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
 /* func_801D0704 */
-MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeHandlers[SELF(Actor)->script_section]();
-}
+#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801D0748 */
-MATCH static void PlChar_RunCharacterMode(void) {
-    g_PlCharCharacterModeHandlers[SELF(Actor)->script_section]();
-}
+#include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
 Callback g_PlCharMomoRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptMomo, func_801B2D54};
 

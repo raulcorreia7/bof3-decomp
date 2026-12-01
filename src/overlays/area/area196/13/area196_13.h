@@ -26,4 +26,5 @@ void Area_RingHold(void);
 void Area_RingRise(void);
 void func_801F2CA4(void);
 
+void func_801F3030();
 #endif

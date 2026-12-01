@@ -1,6 +1,28 @@
 /* The party and enemy panels the battle draws. */
 #include "battle_03.h"
 
+/* Draw the battle panel frame, its two glyphs and the horizontal rails. */
+static inline void Battle_DrawBevelFrame(s32 x, s32 y, s32 type, s32 bevel, s32 width) {
+    u16 color;
+    u8  r;
+    u8  g;
+    u8  b;
+
+    GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
+    /* FAKE: retail reads g_WindowStyle as s8. */
+    color = *(u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*(s8*)&g_WindowStyle) << 6) | 0x20));
+    r     = PSX_COLOR_R(color) << 3;
+    g     = PSX_COLOR_G(color) << 3;
+    b     = PSX_COLOR_B(color) << 3;
+    Battle_DrawWindowTile((s16)x, (s16)(y + 2), type, 1);
+    Battle_DrawFrameBevel((s16)x, (s16)y, bevel, 1);
+    Battle_DrawFrameBevel((s16)x, (s16)(y + 0x11), bevel + 1, 1);
+    Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 2), (s16)(x + width), (s16)(y + 2), r, g, b);
+    Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 3), (s16)(x + 2), (s16)(y + 0x10), r, g, b);
+    Battle_DrawBlendedLine((s16)(x + width), (s16)(y + 2), (s16)(x + width), (s16)(y + 0x10), r, g, b);
+    Battle_DrawBlendedLine((s16)(x + 2), (s16)(y + 0x10), (s16)(x + width), (s16)(y + 0x10), r, g, b);
+}
+
 static void Battle_DrawIcon(u8 clut_index, u16 x, u16 y, u16 width, u8 height, u8 shade);
 
 /* Draws one battle panel per party member: the frame, the member's name and

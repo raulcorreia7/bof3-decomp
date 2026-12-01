@@ -570,7 +570,6 @@ void        Menu_SkillsListChoose(void);
 void        Menu_SkillsListSlideOut(void);
 /* Menu_SkillsListClose */
 void        Menu_SkillsListClose(void);
-void        func_801D9110(void);
 /* func_801D970C */
 void        Menu_RunPartyScreen(void);
 /* func_801D9748 */
@@ -950,14 +949,6 @@ extern u8              D_801ED69C;
 extern u8              D_801ED7FC;
 extern u8              D_801ED878[];
 
-static inline Character* Menu_PickPartyRecord(s32 character_index, s32 record_index) {
-    if ((record_index & BYTE_MASK) == 0) {
-        return &g_Characters[character_index & BYTE_MASK];
-    } else {
-        return &g_Game.members[character_index & BYTE_MASK].chr;
-    }
-}
-
 void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
 
 /* func_801AF930 */
@@ -1085,6 +1076,7 @@ void Menu_StartCursorReset(void);
 void Menu_StartEnterCommand(void);
 void Menu_StartNewGame(void);
 void Menu_UpdatePartyChange(void);
+void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
 void SAVE_RunLoadRestore(void);
 void SAVE_RunLoadVerify(void);
 void func_801D1FB4(void);
@@ -1113,4 +1105,5 @@ s32  func_801E7EB4(void);
 s32  func_801E7EBC(u8 character_index, u8 record_index);
 s32  func_801E8BA0(void);
 
+void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
 #endif

@@ -15,9 +15,7 @@ static void Boss_ChooseBattleEndingSet3(void);
 static void Boss_EndBattleSet3(void);
 
 /* func_800C1804 */
-MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunMode.h"
 
 /* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
@@ -25,9 +23,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 }
 
 /* func_800C18A0 */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH void func_800C18E4(void) {
     Script_Select(6);
@@ -42,7 +38,7 @@ MATCH void func_800C191C(void) {
     Script_AnimStepOnce();
     index  = (u8)Battle_FindActorByEntry(0);
     record = &g_Actors[index].interaction_flags;
-    if (!Actor_Run(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
+    if (!Actor_RunWord(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
         Battle_ClearSlotPending(SELF(Actor)->work[2]);
         flags = &g_Battle.outcome.result;
         *flags |= BATTLE_RESULT_VICTORY;
@@ -51,9 +47,7 @@ MATCH void func_800C191C(void) {
 }
 
 /* func_800C19C8 */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 MATCH void func_800C1A00(void) {
     EnemyBattler* work;
@@ -87,9 +81,7 @@ MATCH void Boss_DoNothing_800C1AA0(void) {
 }
 
 /* func_800C1AA8 */
-MATCH static void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(g_BossModeEnemy2Handlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
 /* func_800C1AEC */
 MATCH static void Boss_InitEnemyScriptEnemy2(void) {

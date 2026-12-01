@@ -1,6 +1,55 @@
 /* The turn queue: cancelling and inserting a turn. */
 #include "battle_03.h"
 
+/* Rotate one signed work pair according to the mode byte. */
+static inline void Battle_RotateWorkPair(PartyMember* work, s32 offset_a, s32 offset_b) {
+    s32 new_a;
+    s32 new_b;
+    s32 mode;
+
+    mode = work->facing;
+    if (mode == 1) {
+        goto mode_1; /* swap and negate: (a, b) -> (-b, a) */
+    }
+    if (mode < 2) {
+        return;
+    }
+    if (mode == 2) {
+        goto mode_2; /* negate both: (a, b) -> (-a, -b) */
+    }
+    if (mode == 3) {
+        goto mode_3; /* swap and negate first: (a, b) -> (b, -a) */
+    }
+    return;
+
+mode_1:
+    new_a = -FIELD(s32, work, offset_b);
+    new_b = FIELD(s32, work, offset_a);
+    goto done; /* shared store of the new pair */
+
+mode_2:
+    new_a = -FIELD(s32, work, offset_a);
+    new_b = -FIELD(s32, work, offset_b);
+    goto done; /* shared store of the new pair */
+
+done:
+    FIELD(s32, work, offset_a) = new_a;
+    FIELD(s32, work, offset_b) = new_b;
+    return;
+
+mode_3:
+    {
+        s32 old_a;
+        s32 old_b;
+
+        old_a                      = FIELD(s32, work, offset_a);
+        old_b                      = FIELD(s32, work, offset_b);
+        mode                       = old_a;
+        FIELD(s32, work, offset_a) = old_b;
+        FIELD(s32, work, offset_b) = -mode;
+    }
+}
+
 /* clears the small local/enemy action scratch flags for one battler
  * and removes it from the ranked owner list if present.
  */

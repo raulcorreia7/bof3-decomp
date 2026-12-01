@@ -244,6 +244,8 @@ void              func_800C193C(void);
 void              func_800C1950(void);
 void              func_800C19E4(void);
 void              func_800C19E8(void);
+void              func_800B0118(void);
+void              func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
 u8                Battle_TargetPrev(u8);
 void              Battle_SetTextActionName(u32, s8);
 

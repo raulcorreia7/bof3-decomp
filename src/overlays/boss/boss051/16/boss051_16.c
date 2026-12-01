@@ -7,16 +7,12 @@ static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
 /* func_800C1814 */
-MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunMode.h"
 
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"
 
 /* func_800C18BC */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void func_800C1900(void) {
     u8           slot;
@@ -42,9 +38,7 @@ MATCH static void func_800C198C(void) {
 }
 
 /* func_800C19C4 */
-MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
-}
+#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 /* func_800C19FC */
 MATCH static void Boss_DoNothing(void) {

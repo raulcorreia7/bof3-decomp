@@ -14,9 +14,7 @@ static u8   func_801F4EDC(s32 t, u32 stage);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C90 */
-MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 MATCH void func_801F2CD4(void) {
     SELF(Actor)->pos.x.fixed = TO_COORD(49) + COORD_HALF;
@@ -253,7 +251,7 @@ MATCH static void func_801F38E0(void) {
 }
 
 /* func_801F3938 */
-MATCH static void Area_DrawActorLightPillar(void) {
+MATCH void Area_DrawActorLightPillar(void) {
     Actor* work;
     u32    pos[3];
 

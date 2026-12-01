@@ -1,6 +1,20 @@
 /* The shisu base and topping steps and the panel tasks of the shisu menu. */
 #include "shisu_00.h"
 
+/* Slide the master panel up to y -20 and stop it there. */
+static inline void Menu_SlidePanelUp(void) {
+    MenuPanelTask* task;
+    u16            y;
+
+    task         = g_UIPanelCurrent;
+    y            = task->pos.vy - MENU_PANEL_STEP_Y;
+    task->pos.vy = y;
+    if ((s16)y < MENU_PANEL_HIDDEN_Y) {
+        task->pos.vy = MENU_PANEL_HIDDEN_Y;
+        task->state  = 0;
+    }
+}
+
 MATCH static void Shisu_UpdateToppingScale(void) {
     u8  saved[3];
     s8  shade;
@@ -242,7 +256,7 @@ MATCH void UI_PanelSetPosX_801D32E0(void) {
     }
 }
 
-MATCH static void func_801D3320(MenuPanelTask* task) {
+MATCH void func_801D3320(MenuPanelTask* task) {
     u8 i;
 
     UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 0x95, 0xA0, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);

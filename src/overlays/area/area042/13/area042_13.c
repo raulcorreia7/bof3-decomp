@@ -9,9 +9,7 @@ static s32  Scene_EventBegin(void);
 static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mode);
 
 /* func_801F2C40 */
-MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 /* func_801F2C84 */
 MATCH static void Area_BeamBarrierStart(void) {
@@ -138,9 +136,7 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
 }
 
 /* func_801F35FC */
-MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 MATCH static void func_801F3640(void) {
     Actor* actor;

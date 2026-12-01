@@ -9,8 +9,6 @@
 /* D_80142F94 */
 extern u32* g_AreaCellPacketTails[][2];
 
-/* func_801F3288 */
-static void Area_ReservePrimBytes(u8 size);
-extern u8   D_801F3330[];
+extern u8 D_801F3330[];
 
 #endif

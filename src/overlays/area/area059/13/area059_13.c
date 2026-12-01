@@ -95,9 +95,7 @@ MATCH static s32 func_801F2F34(void) {
 }
 
 /* func_801F2FD0 */
-MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_SnapToGround.h"
 

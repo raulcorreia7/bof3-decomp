@@ -810,6 +810,8 @@ s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
 u32  func_801EF200(void);
 s32  func_801EF27C(s32, s32, u8*);
 
+void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
+
 /* Decrement the countdown; on zero run the panel reset and latch g_MenuStep.step. */
 static inline void Menu_TickCountdown(void) {
     volatile u8* p   = &D_80148654;

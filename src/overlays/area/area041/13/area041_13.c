@@ -124,9 +124,7 @@ MATCH static void Area_SlideDrawTop(void) {
 }
 
 /* func_801F31AC */
-MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 /* Area_ToppleStart */
 /* Area_ToppleStart */

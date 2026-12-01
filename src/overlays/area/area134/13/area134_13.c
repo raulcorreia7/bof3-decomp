@@ -903,7 +903,7 @@ MATCH static void Area_ZubloRingDrawColumn(void) {
 }
 
 /* func_801F4E64 */
-MATCH static void Area_ZubloRingDraw(s32* center, s32 radius) {
+MATCH void Area_ZubloRingDraw(s32* center, s32 radius) {
     u8  scratch[32];
     s32 i;
     s32 index;

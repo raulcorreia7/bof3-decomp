@@ -9,9 +9,7 @@ static void Area_BlockRestore(s32 x, s32 y);
 static void func_801F431C(void);
 
 /* func_801F2CC4 */
-MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 MATCH static void func_801F2D08(void) {
     SpawnedActor* slot;

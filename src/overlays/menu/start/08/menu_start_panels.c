@@ -233,8 +233,6 @@ MATCH void UI_PanelSlideInTaskTop_801E968C(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 16);
 }
 
-void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
-
 /* func_801E96CC */
 MATCH void Menu_StatsPanel(void) {
     g_MenuStartStatsStepHandlers[g_UIPanelCurrent->state]();

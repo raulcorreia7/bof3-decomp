@@ -55,9 +55,7 @@ MATCH static void func_801F2D88(void) {
 }
 
 /* func_801F2DA4 */
-MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 /* func_801F2DE8 */
 MATCH static void Well_Begin(void) {

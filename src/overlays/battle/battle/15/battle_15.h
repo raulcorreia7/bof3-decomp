@@ -1188,18 +1188,6 @@ static inline s32 Battle_CompareStatusByte(s32 battler_index, s32 compare_value,
     return result;
 }
 
-/* Run the handler the spad step byte selects out of the caller's table. */
-static inline void Battle_DispatchEffect(StepHandlers3* table) {
-    StepHandlers3 handlers;
-    PartyMember*  work;
-
-    handlers  = *table;
-    work      = SELF(PartyMember);
-    g_Scripts = BATTLE_SCRIPT_TABLE;
-    ((Callback*)&handlers)[work->header.mode]();
-    g_Scripts = AREA_SCRIPT_TABLE;
-}
-
 /* Reset the three selection bytes once the lock at -0x7A8D is clear, then run
  * the selection update. */
 static inline void Battle_ResetSelectionState(void) {
@@ -1328,6 +1316,7 @@ void Battle_MoveRangeToward(BattleRange* target, s32 step);
 /* func_800ABCE0 */
 void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y);
 
+void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* Add the queued text message and advance the battle UI state. The member declares temp. */
 #define BATTLE_ADD_MESSAGE_AND_STEP() \
     temp = UI_MessageGetText(0x4000); \

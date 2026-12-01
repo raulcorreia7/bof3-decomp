@@ -6,6 +6,7 @@
 #include "sys/exe.h"
 #include "battle/functions.h"
 #include <memory.h>
+#include <stdio.h>
 
 extern u8       D_800C1990[];
 extern Callback D_800C19D4[];

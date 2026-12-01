@@ -3,7 +3,7 @@
 static void Menu_BateCalcPreviewStats(u16* base, u16* current, u16* trial, u8* change, u8* equipped, u8 swap, u8 slot);
 static void Menu_BateStatsInit(void);
 static void Menu_BateDrawTick(s16 x, s16 y);
-static s32  Char_GetExpForLevel(s32 character, s32 level);
+s32         Char_GetExpForLevel(s32 character, s32 level);
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
 MATCH void Menu_BateEquipChooseItem(void) {

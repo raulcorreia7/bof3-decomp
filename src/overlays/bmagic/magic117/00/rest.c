@@ -16,7 +16,7 @@ MATCH static void BMagic_RestTintSet(void) {
 }
 
 /* func_801EED2C */
-MATCH static void Effect_BrightenPalette(void) {
+MATCH void Effect_BrightenPalette(void) {
     /* kept: a helper taking the step shares func_801EF0F8's body but drops retail's 16-byte frame here, 4 bytes short; the channels need ++ and --. */
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r++;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.g++;

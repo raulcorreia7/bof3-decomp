@@ -15,4 +15,6 @@ extern Callback g_BossEnemyScript[];
 
 /* The battle target calls the battle image defines. */
 
+s32 Battle_FindActorByEntry(s32 entry_id);
+
 #endif

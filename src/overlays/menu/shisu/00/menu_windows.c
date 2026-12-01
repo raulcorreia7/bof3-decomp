@@ -88,7 +88,7 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
 
 #include "overlays/menu/shared/Menu_DrawEquipmentPanel.h"
 
-static s32  Char_GetExpForLevel(s32 character, s32 level);
+s32         Char_GetExpForLevel(s32 character, s32 level);
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
 /* func_801D4158 */

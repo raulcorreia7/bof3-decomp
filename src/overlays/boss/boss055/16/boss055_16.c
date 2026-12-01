@@ -22,9 +22,7 @@ static void func_800C2ECC(void);
 static void func_800C2FA4(void);
 
 /* func_800C1864 */
-MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunMode.h"
 
 /* func_800C18A8 */
 MATCH static void Boss_InitEnemyScript(void) {
@@ -45,9 +43,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 }
 
 /* func_800C1960 */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void func_800C19A4(void) {
     SELF(PartyMember)->param.tick = 1;

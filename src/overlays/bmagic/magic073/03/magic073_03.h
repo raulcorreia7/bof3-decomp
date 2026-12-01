@@ -39,6 +39,7 @@ void BMagic_VitalizeSparkleSwayEnd(void);
 void Effect_SparkleLaunch(void);
 
 void BMagic_VitalizeActorStart(void);
+void BMagic_DispatchEffectModeAt1(void);
 void Effect_EndRecovery(void);
 void Effect_FadePaletteIn(void);
 void Effect_FadePoisonedBattlerPalette(void);

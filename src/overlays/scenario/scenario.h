@@ -13,6 +13,9 @@
 #include "sys/emi.h"
 #include "scenario/runtime.h"
 #include "sys/cd.h"
+#include <memory.h>
+#include <stdio.h>
+#include <strings.h>
 
 extern const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
 
@@ -136,5 +139,7 @@ extern Callback           g_SceneActorModeHandlers[];
 extern Callback           g_SceneActorStepHandlers[];
 extern Callback           g_SceneFrameHandlers[];
 extern Callback           g_SceneStateHandlers[];
+
+void Game_ScenarioDispatch(s32 handler_index);
 
 #endif

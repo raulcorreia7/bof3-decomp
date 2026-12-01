@@ -42,7 +42,7 @@ MATCH void Fairy_DrawMemberGrid(void) {
 }
 
 /* func_801D92B0 */
-MATCH u8 Fairy_CountJoinedMembers(void) {
+MATCH s32 Fairy_CountJoinedMembers(void) {
     s32 count = 0;
     s32 i;
 
@@ -51,7 +51,7 @@ MATCH u8 Fairy_CountJoinedMembers(void) {
             count++;
         }
     }
-    return count;
+    return (u8)count;
 }
 
 MATCH u8 Party_FindJoinedCharacter(u8 arg) {

@@ -69,6 +69,7 @@ void func_801F7444(void);
 void func_801F763C(void);
 void func_801F7958(void);
 void func_801F7A1C(void);
+void func_801F3E60(s32 shift);
 void Scene_DragnierSurfaceRun(void);
 void Scene_Mode1Run(void);
 void Scene_Mode2Run(void);

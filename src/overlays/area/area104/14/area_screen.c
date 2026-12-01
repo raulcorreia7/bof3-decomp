@@ -27,9 +27,7 @@ MATCH void func_801F31B0(void) {
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
 /* func_801F34E0 */
-MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
-}
+#include "overlays/area/shared/Area_RunMode.h"
 
 #include "overlays/area/shared/Actor_NextStep.h"
 
@@ -42,9 +40,7 @@ MATCH static void Area_RunStepAndSubStep_801F3564(void) {
 }
 
 /* func_801F358C */
-MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
-}
+#include "overlays/area/shared/Area_RunStep.h"
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
 
@@ -55,9 +51,7 @@ MATCH static void Area_RunStep(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* func_801F3750 */
-MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[0]);
-}
+#include "overlays/area/shared/Area_RunSubStep.h"
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
@@ -66,7 +60,7 @@ MATCH static void Area_RunSubStep(void) {
 #include "overlays/area/shared/Area_CountHUDBannerHold.h"
 
 /* func_801F39EC */
-MATCH static void Area_StepHUDBannerDown(void) {
+MATCH void Area_StepHUDBannerDown(void) {
     SELF(Actor)->screen_y += 0xA;
     if (SELF(Actor)->screen_y >= 0xF0) {
         SELF(Actor)->work[0] = 0;

@@ -10,10 +10,10 @@ static void Battle_DrawGeneList(void);
 static void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_b, u8 title_index);
 static void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type);
 static void Battle_DrawCommandList(void);
-static void Menu_DrawInventoryWindow(MenuPanelTask* task);
+void        Menu_DrawInventoryWindow(MenuPanelTask* task);
 static void func_800B2C90(MenuPanelTask* task);
 static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 hide_changes, MenuPanelTask* task);
-static void Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
+void        Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
 static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected);
 
 MATCH u8 func_800B0058(void) {
@@ -786,7 +786,7 @@ MATCH void Battle_RunUseEquipPanel(void) {
 
 /* The battle copy of the menu inventory panel: seven visible lines and a shorter frame, without the vital-tab marks. */
 /* func_800B25C0 */
-MATCH static void Menu_DrawInventoryWindow(MenuPanelTask* task) {
+MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     u8   scroll_y;
     u8   line_count;
     u8   item;
@@ -988,7 +988,6 @@ MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 co
 }
 
 /* func_80164EF8 and Menu_DrawPanelIcon are not declared by the shared headers. */
-void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
 void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
 /* Battle_DrawEquipCompareWindow */
@@ -1112,7 +1111,7 @@ MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patc
 
 /* The battle copy of the equip list: seven visible rows and a shorter frame. */
 /* func_800B3AE8 */
-MATCH static void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
+MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     u8   scroll_y;
     u8   scroll_rows;
     u8   slot;

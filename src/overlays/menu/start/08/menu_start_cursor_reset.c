@@ -1,7 +1,5 @@
 #include "shared/etc.h"
 
-void func_801D9110(void);
-
 /* start_08.h cannot be included here: it declares D_80148654 and D_80148665 as plain bytes; this unit polls both as volatile. */
 extern volatile u8 D_80148654;
 extern u8          D_80148656;

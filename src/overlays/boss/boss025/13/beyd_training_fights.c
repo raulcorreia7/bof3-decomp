@@ -15,9 +15,7 @@ static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
 /* func_800C1850 */
-MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunMode.h"
 
 /* func_800C1894 */
 MATCH static void Boss_InitEnemyScript(void) {
@@ -53,9 +51,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 }
 
 /* func_800C197C */
-MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunStep.h"
 
 /* func_800C19C0 */
 MATCH static void Boss_StartDeath(void) {
@@ -104,9 +100,7 @@ MATCH void Boss_BeydShowActorEntry(void) {
 }
 
 /* func_800C1B6C */
-MATCH static void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(g_BossModeEnemy2Handlers, 1, g_Self);
-}
+#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
 
 /* func_800C1BB0 */
 MATCH static void Boss_InitEnemyScriptEnemy2(void) {
