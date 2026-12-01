@@ -22,4 +22,30 @@ extern s32 func_801CF7A0(void);
 /* func_801CF944 */
 extern void PlChar_ProbeFacingClearance(void);
 
+void PlChar_AdvancePaletteScript(void);
+void PlChar_ClaimLinkSlot(void);
+void PlChar_ClearModeIfUnused(void);
+void PlChar_ClearSlotRefIfUnused(void);
+void PlChar_FaceFreeDirection(void);
+void PlChar_PollScriptRequest(void);
+void PlChar_ReleaseSpawnedActor(void);
+void PlChar_RunAnimation(void);
+void PlChar_RunFacingTurnSubMode(void);
+void PlChar_RunPersonalAction(void);
+void PlChar_RunPersonalActionSubMode(void);
+void PlChar_RunStepScript(void);
+void PlChar_StartFacingScript(void);
+void PlChar_StartFacingTurn(void);
+void PlChar_StartFreeFacing(void);
+void PlChar_StartTurnPeco(void);
+void PlChar_AdvanceScript(void);
+void PlChar_RunFacingProbe(void);
+void PlChar_RunLinkSlotMode(void);
+void PlChar_RunMomoRouteMode(void);
+void PlChar_RunPecoRouteMode(void);
+void PlChar_RunPersonalActionMode(void);
+void PlChar_RunRyuAdultRouteMode(void);
+void PlChar_RunWalkProbeMode(void);
+void PlChar_WalkStep(void);
+
 #endif

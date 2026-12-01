@@ -54,7 +54,7 @@ MATCH void BMagic_RestTaskB(void) {
 
 #include "overlays/bmagic/shared/Effect_StartPaletteFade.h"
 
-MATCH static void func_801EF0F8(void) {
+MATCH void func_801EF0F8(void) {
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r--;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.g--;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.b--;
@@ -64,7 +64,7 @@ MATCH static void func_801EF0F8(void) {
 }
 
 /* func_801EF20C */
-MATCH static void BMagic_RestLighten(void) {
+MATCH void BMagic_RestLighten(void) {
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r++;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.g++;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.b++;
@@ -75,6 +75,8 @@ MATCH static void BMagic_RestLighten(void) {
     }
 }
 
-MATCH static void Effect_PlayOnce_801EF344(void) {
+MATCH void Effect_PlayOnce_801EF344(void) {
     BATTLE_PLAY_ONCE();
 }
+
+StepHandlers4 g_BMagicRestTaskBStepHandlers = {{Effect_StartPaletteFade, func_801EF0F8, BMagic_RestLighten, Effect_PlayOnce_801EF344}};

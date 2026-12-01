@@ -724,7 +724,7 @@ MATCH static s8 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
 }
 
 /* func_801FCE18 */
-MATCH static void Scene_Mode7BeginWithMessage(void) {
+MATCH void Scene_Mode7BeginWithMessage(void) {
     MESSAGE_START_WAIT(MSG_SCENA03_025);
     Game_SetScriptActive();
     g_ScenarioState.timer_06 = 30;
@@ -733,7 +733,7 @@ MATCH static void Scene_Mode7BeginWithMessage(void) {
 }
 
 /* func_801FCE6C */
-MATCH static void Party_ResetToRyuYoung(void) {
+MATCH void Party_ResetToRyuYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, EMI_FAMILY_PL);
     g_PartyFieldOrder[0]  = GAME_NONE;
     D_80144F5B            = 255;
@@ -746,7 +746,7 @@ MATCH static void Party_ResetToRyuYoung(void) {
 }
 
 /* func_801FCEDC */
-MATCH static void Party_JoinNinaYoung(void) {
+MATCH void Party_JoinNinaYoung(void) {
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
 }
 

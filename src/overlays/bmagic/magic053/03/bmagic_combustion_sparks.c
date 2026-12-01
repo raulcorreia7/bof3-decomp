@@ -3,7 +3,7 @@
 
 #include "overlays/bmagic/shared/BMagic_CombustionSparkPlace.h"
 
-MATCH static void func_801EFF24(void) {
+MATCH void func_801EFF24(void) {
     PartyMember* task;
     s16*         angle_cell;
     s32          direction;

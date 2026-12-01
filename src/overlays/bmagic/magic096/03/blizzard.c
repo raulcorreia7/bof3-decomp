@@ -71,7 +71,7 @@ MATCH void BMagic_BlizzardShardRun(void) {
 }
 
 /* func_801EEFB8 */
-MATCH static void BMagic_BlizzardShardStart(void) {
+MATCH void BMagic_BlizzardShardStart(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -138,7 +138,7 @@ MATCH static void BMagic_BlizzardShardStart(void) {
 }
 
 /* func_801EF2CC */
-MATCH static void BMagic_BlizzardShardGrow(void) {
+MATCH void BMagic_BlizzardShardGrow(void) {
     SELF(PartyMember)->arg.count += 2;
     SELF(PartyMember)->timer += 2;
     if (SELF(PartyMember)->arg.count == g_BMagicBlizzardShardGrowLimits[SELF(PartyMember)->pick.variant]) {
@@ -333,3 +333,5 @@ MATCH static void BMagic_BlizzardTargetCenter(void) {
     SELF(PartyMember)->pos.y.fixed      = (MAGIC096_SUM_Y / MAGIC096_SUM_COUNT + AREA_CELL_ORIGIN) << 9;
     COORD_INT(SELF(PartyMember)->pos.z) = MAGIC096_SUM_Z / MAGIC096_SUM_COUNT;
 }
+
+StepHandlers5 D_801EEC10 = {{BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep, Effect_CountDownAndEnd}};

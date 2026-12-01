@@ -1,23 +1,23 @@
 sha1: 8251c1a655a9febe6330294921ecffc75d0ea455
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801F6C00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
       - [0x4, bin, D_801F6C04]
-      - [0xC, c, scena19_00]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x1BC
-    vram: 0x801F6DBC
+    start: 0xC
+    vram: 0x801F6C0C
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0xC, c, scena19_00]
       - [0x1BC, bin, g_Scenario19Handlers]
+      - [0x1D0, .data, scena19_00]
       - [0x1DC, bin, g_SceneStateHandlers]
       - [0x1E0, bin, g_SceneActorDispatch]
   - [0x1EC]

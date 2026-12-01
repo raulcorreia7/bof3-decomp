@@ -6,7 +6,7 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
 /* func_801CF65C */
-MATCH static void PlChar_RunNinaAdultRouteMode(void) {
+MATCH void PlChar_RunNinaAdultRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharNinaAdultRouteModeHandlers, 2, g_Self);
 }
 

@@ -16,7 +16,7 @@ MATCH void BMagic_TyphoonTask(void) {
 }
 
 /* func_801EECCC */
-MATCH static void BMagic_TyphoonStart(void) {
+MATCH void BMagic_TyphoonStart(void) {
     u32 slot;
     u32 counter;
 
@@ -66,7 +66,7 @@ MATCH void BMagic_TyphoonHit(void) {
 #include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.h"
 
 /* func_801EEF20 */
-MATCH static void BMagic_TyphoonWait(void) {
+MATCH void BMagic_TyphoonWait(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer - 1;
@@ -299,3 +299,5 @@ MATCH static void BMagic_TyphoonSpiralDraw(void) {
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
     }
 }
+
+StepHandlers5 g_BMagicTyphoonStepHandlers = {{BMagic_TyphoonStart, BMagic_TyphoonHit, Effect_CountDownTimerNextStep, BMagic_TyphoonWait, Effect_MarkDamagedOnZeroTick}};

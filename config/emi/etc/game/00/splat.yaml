@@ -137,7 +137,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x6D4, .data, g_AreaActionStepHandlers]
+      - [0x6D4, .data, area_action_step_handlers]
       - [0x6EC, .rodata, engine/area/action/area_action_roll_step]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_14
@@ -157,7 +157,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x744, .data, g_AreaActionFadeStepHandlers]
+      - [0x744, .data, area_action_fade_step_handlers]
       - [0x75C, .rodata, engine/area/action/area_action_roll_fade]
       - [0x77C, .rodata, engine/party/item/item_passes_test]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
@@ -178,7 +178,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x7BC, .data, g_GameRewardZennyFormat]
+      - [0x7BC, .data, game_reward_zenny_format]
       - [0x7C0, .rodata, func_801BC4D0]
   # Placement: a source shared with the earlier segment must claim its sections first.
   - name: main

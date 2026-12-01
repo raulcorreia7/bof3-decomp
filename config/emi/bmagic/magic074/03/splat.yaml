@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x1C, bin, vigor_data]
+      - [0x4, .data, bmagic_vitalize_actor]
       - [0x28, c, vigor]
       - [0x458, c, bmagic_vitalize_actor]
       - [0x17D4, c, bmagic_alloc_effect]

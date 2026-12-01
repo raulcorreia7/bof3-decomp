@@ -50,7 +50,7 @@ MATCH static void Scene_Scenario15RedGradientRun(void) {
 }
 
 /* func_801D0D7C */
-MATCH static void Scene_Scenario15RedGradientStart(void) {
+MATCH void Scene_Scenario15RedGradientStart(void) {
     Actor* work;
 
     work        = SELF(Actor);
@@ -60,7 +60,7 @@ MATCH static void Scene_Scenario15RedGradientStart(void) {
 }
 
 /* func_801D0DAC */
-MATCH static void Scene_Scenario15RedGradientFadeIn(void) {
+MATCH void Scene_Scenario15RedGradientFadeIn(void) {
     Scene_DrawRedGradient(-(SELF(Actor)->timer << 5) & BYTE_MASK);
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->timer = 8;
@@ -69,7 +69,7 @@ MATCH static void Scene_Scenario15RedGradientFadeIn(void) {
 }
 
 /* func_801D0E38 */
-MATCH static void Scene_Scenario15RedGradientFadeOut(void) {
+MATCH void Scene_Scenario15RedGradientFadeOut(void) {
     u8 timer;
 
     SCENE_RED_GRADIENT_FADE(timer, 0x8, 5);
@@ -81,7 +81,7 @@ MATCH static void Scene_Scenario15PillarRun(void) {
 }
 
 /* func_801D0EF0 */
-MATCH static void Scene_Scenario15PillarStart(void) {
+MATCH void Scene_Scenario15PillarStart(void) {
     SELF(Actor)->pos.x.fixed        = g_Game.members[2].pos.x.fixed;
     SELF(Actor)->pos.y.fixed        = g_Game.members[2].pos.y.fixed;
     SELF(Actor)->pos.z.fixed        = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
@@ -95,7 +95,7 @@ MATCH static void Scene_Scenario15PillarStart(void) {
 }
 
 /* func_801D0F94 */
-MATCH static void Scene_Scenario15PillarRise(void) {
+MATCH void Scene_Scenario15PillarRise(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -107,16 +107,16 @@ MATCH static void Scene_Scenario15PillarRise(void) {
 }
 
 /* func_801D1008 */
-MATCH static void Scene_StepAdvanceActorMode(void) {
+MATCH void Scene_StepAdvanceActorMode(void) {
     Scene_AdvanceActorMode();
 }
 
-MATCH static void func_801D1028(void) {
+MATCH void func_801D1028(void) {
     Scene_AdvanceActorMode();
 }
 
 /* func_801D1048 */
-MATCH static void Scene_ClearActor_801D1048(void) {
+MATCH void Scene_ClearActor_801D1048(void) {
     Actor_Clear();
 }
 
@@ -126,7 +126,7 @@ MATCH static void Scene_Scenario15BeamRun(void) {
 }
 
 /* func_801D10AC */
-MATCH static void Scene_Scenario15BeamStart(void) {
+MATCH void Scene_Scenario15BeamStart(void) {
     DVECTOR start;
     DVECTOR end;
     s32     point[3];
@@ -152,7 +152,7 @@ MATCH static void Scene_Scenario15BeamStart(void) {
 }
 
 /* func_801D11C8 */
-MATCH static void Scene_Scenario15BeamDrop(void) {
+MATCH void Scene_Scenario15BeamDrop(void) {
     SELF(Actor)->pos.z.fixed += 0xFF000000;
     Scene_Scenario15BeamDrawRing();
     if (--SELF(Actor)->timer == 0) {
@@ -162,7 +162,7 @@ MATCH static void Scene_Scenario15BeamDrop(void) {
 }
 
 /* func_801D1250 */
-MATCH static void Scene_Scenario15BeamOpen(void) {
+MATCH void Scene_Scenario15BeamOpen(void) {
     u8 timer;
 
     SELF(Actor)->screen_x += 64;
@@ -177,7 +177,7 @@ MATCH static void Scene_Scenario15BeamOpen(void) {
 }
 
 /* func_801D12E0 */
-MATCH static void Scene_Scenario15BeamClose(void) {
+MATCH void Scene_Scenario15BeamClose(void) {
     u8 timer;
 
     SELF(Actor)->screen_x -= 64;
@@ -192,7 +192,7 @@ MATCH static void Scene_Scenario15BeamClose(void) {
 }
 
 /* func_801D1370 */
-MATCH static void Scene_Scenario15BeamShrink(void) {
+MATCH void Scene_Scenario15BeamShrink(void) {
     Actor* work;
     u8     timer;
 
@@ -213,14 +213,14 @@ MATCH static void Scene_Scenario15RedFadeRun(void) {
 }
 
 /* func_801D1420 */
-MATCH static void Scene_Scenario15RedFadeStart(void) {
+MATCH void Scene_Scenario15RedFadeStart(void) {
     SELF(Actor)->timer       = 0;
     SELF(Actor)->work[3]     = 0x10;
     SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
 }
 
 /* func_801D1460 */
-MATCH static void Scene_Scenario15RedFadeIn(void) {
+MATCH void Scene_Scenario15RedFadeIn(void) {
     SELF(Actor)->timer += 16;
     if (SELF(Actor)->timer == 0) {
         Scene_DrawRedFade(255);
@@ -231,7 +231,7 @@ MATCH static void Scene_Scenario15RedFadeIn(void) {
 }
 
 /* func_801D14DC */
-MATCH static void Scene_Scenario15RedFadeOut(void) {
+MATCH void Scene_Scenario15RedFadeOut(void) {
     SELF(Actor)->timer -= 16;
     if (g_AreaDrawFlags != 0) {
         Scene_DrawRedFade(SELF(Actor)->timer);
@@ -253,7 +253,7 @@ MATCH static void Scene_Scenario15ScanRun(void) {
 #include "overlays/scenario/shared/Scene_EndScan.h"
 
 /* func_801D1614 */
-MATCH static void Scene_Scenario15ScanSpawn(void) {
+MATCH void Scene_Scenario15ScanSpawn(void) {
     if (SELF(Actor)->timer == 0) {
         Scene_ClaimScanBar();
         SELF(Actor)->timer = RANDOM_MASK(0xF) + 0x18;
@@ -269,7 +269,7 @@ MATCH static void Scene_Scenario15ScanSpawn(void) {
 }
 
 /* func_801D16BC */
-MATCH static void Scene_ClearActor_801D16BC(void) {
+MATCH void Scene_ClearActor_801D16BC(void) {
     Actor_Clear();
 }
 
@@ -524,3 +524,9 @@ MATCH static void Scene_DrawRedFade(u8 red) {
 #include "overlays/scenario/shared/Scene_ClaimScanBar.h"
 
 #include "overlays/scenario/shared/Scene_UpdateScanBars.h"
+
+Callback g_SceneScenario15RedGradientHandlers[3] = {Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};
+Callback g_SceneScenario15PillarHandlers[5]      = {Scene_Scenario15PillarStart, Scene_Scenario15PillarRise, Scene_StepAdvanceActorMode, func_801D1028, Scene_ClearActor_801D1048};
+Callback g_SceneScenario15BeamHandlers[5]        = {Scene_Scenario15BeamStart, Scene_Scenario15BeamDrop, Scene_Scenario15BeamOpen, Scene_Scenario15BeamClose, Scene_Scenario15BeamShrink};
+Callback g_SceneScenario15RedFadeHandlers[3]     = {Scene_Scenario15RedFadeStart, Scene_Scenario15RedFadeIn, Scene_Scenario15RedFadeOut};
+Callback g_SceneScenario15ScanHandlers[3]        = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_ClearActor_801D16BC};

@@ -1,22 +1,21 @@
 sha1: 39546ee0b87de0191f5482fc8c2d8e19d6a5bb3a
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x1C, c, ragnarok]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x186C
-    vram: 0x801F046C
+    start: 0x1C
+    vram: 0x801EEC1C
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x1C, c, ragnarok]
       - [0x186C, bin, g_BMagicEffectModeHandlers]
-      - [0x1878, bin, g_BMagicRagnarokSpriteChildHandlers]
+      - [0x1878, .data, ragnarok]
       - [0x18A4, bin, ragnarok_data]
   - [0x18D4]

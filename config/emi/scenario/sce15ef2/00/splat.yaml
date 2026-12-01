@@ -16,8 +16,5 @@ segments:
     vram: 0x801D1B1C
     align: 4
     subsegments:
-      - [0xF1C, bin, g_SceneEntityDispatch]
-      - [0xF2C, bin, g_SceneScenario15ScanHandlers]
-      - [0xF38, bin, g_SceneScenario15EllipseHandlers]
-      - [0xF48, bin, g_SceneScenario15RedGradientHandlers]
+      - [0xF1C, .data, scene_entity_dispatch]
   - [0xF54]

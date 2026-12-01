@@ -63,7 +63,7 @@ MATCH static void BMagic_CombustionActorUpdate(void) {
 }
 
 /* func_801EEFC8 */
-MATCH static void BMagic_CombustionActorPlace(void) {
+MATCH void BMagic_CombustionActorPlace(void) {
     PartyMember* work;
 
     if (--SELF(PartyMember)->arg.count == 0) {
@@ -96,7 +96,7 @@ MATCH static void BMagic_CombustionActorPlace(void) {
 }
 
 /* func_801EF148 */
-MATCH static void BMagic_CombustionActorFall(void) {
+MATCH void BMagic_CombustionActorFall(void) {
     u32 slot;
     u8  i;
 
@@ -118,12 +118,12 @@ MATCH static void BMagic_CombustionActorFall(void) {
 }
 
 /* func_801EF274 */
-MATCH static void Effect_SwingCameraAngle(void) {
+MATCH void Effect_SwingCameraAngle(void) {
     BMAGIC_SWING_CAMERA(22);
 }
 
 /* func_801EF324 */
-MATCH static void BMagic_CombustionActorSpawnWave(void) {
+MATCH void BMagic_CombustionActorSpawnWave(void) {
     u8           count;
     u32          slot;
     PartyMember* work;
@@ -150,7 +150,7 @@ MATCH static void BMagic_CombustionActorSpawnWave(void) {
 #include "overlays/bmagic/shared/Effect_StartTint.h"
 
 /* func_801EF4F0 */
-MATCH static void BMagic_CombustionActorFade(void) {
+MATCH void BMagic_CombustionActorFade(void) {
     SELF(PartyMember)->unk_5D -= 0x10;
     SELF(PartyMember)->unk_5E -= 0x10;
     SELF(PartyMember)->unk_5F -= 0x10;
@@ -173,7 +173,7 @@ MATCH static void BMagic_CombustionShadowUpdate(void) {
 }
 
 /* func_801EF634 */
-MATCH static void BMagic_CombustionShadowPlace(void) {
+MATCH void BMagic_CombustionShadowPlace(void) {
     PartyMember* src;
     PartyMember* dest;
 
@@ -191,7 +191,7 @@ MATCH static void BMagic_CombustionShadowPlace(void) {
 }
 
 /* func_801EF6C8 */
-MATCH static void BMagic_CombustionShadowGrow(void) {
+MATCH void BMagic_CombustionShadowGrow(void) {
     SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->work[2] += 6;
     if (SELF(PartyMember)->arg.count == 0x10) {
@@ -247,3 +247,12 @@ MATCH void BMagic_DrawDarkRing(void) {
 MATCH static void BMagic_CombustionSparkUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicCombustionSparkStepHandlers, Effect_SetActorMatrix_801F0168, BMagic_CombustionDrawSpark);
 }
+
+Callback g_BMagicCombustionActorStepHandlers[6] = {BMagic_CombustionActorPlace,     BMagic_CombustionActorFall, Effect_SwingCameraAngle,
+                                                   BMagic_CombustionActorSpawnWave, Effect_StartTint,           BMagic_CombustionActorFade};
+
+Callback g_BMagicCombustionShadowStepHandlers[4] = {BMagic_CombustionShadowPlace, BMagic_CombustionShadowGrow, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+
+Callback g_BMagicCombustionSparkStepHandlers[3] = {BMagic_CombustionSparkPlace, BMagic_CombustionSparkFly, BMagic_CombustionSparkEnd};
+
+Callback g_BMagicCombustionWaveStepHandlers[5] = {BMagic_CombustionWavePlace, Effect_CountUpByTwoAndStep, BMagic_CombustionWaveWait, BMagic_CombustionWaveRise, BMagic_CombustionWaveEnd};

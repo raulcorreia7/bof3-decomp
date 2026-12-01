@@ -18,4 +18,21 @@ extern Callback g_PlCharTeepoRouteModeHandlers[];
 /* func_801CEC18 */
 s32 PlChar_ProbeCellSpawnLinked(s16 x, s16 y);
 
+void PlChar_AdvancePaletteScript(void);
+void PlChar_ClearPanelModeIfUnused(void);
+void PlChar_ClearSlotRefIfUnused(void);
+void PlChar_RunFacingTurnSubMode(void);
+void PlChar_RunPersonalAction(void);
+void PlChar_RunPersonalActionSubMode(void);
+void PlChar_StartFacingScript(void);
+void PlChar_UpdateLinkedFacing(void);
+void func_801CE698(void);
+void func_801CEF54(void);
+void PlChar_ClearFieldMode(void);
+void PlChar_RunPersonalActionMode(void);
+void PlChar_RunReiRouteMode(void);
+void PlChar_RunTeepoRouteMode(void);
+void func_801CF544(void);
+void func_801CF554(void);
+
 #endif

@@ -143,7 +143,7 @@ MATCH s32 func_801F3350(s32 x, s32 y) {
     return 1;
 }
 
-#include "shared/Area_FindMemberAt.h"
+#include "overlays/area/shared/Area_FindMemberAt.h"
 
 MATCH static void func_801F3604(void) {
     if (g_ScenarioState.scenario_id < 13) {
@@ -151,3 +151,5 @@ MATCH static void func_801F3604(void) {
         Area_CellSetCode(11, 10, 0x50);
     }
 }
+
+Callback g_AreaStepHandlers[3] = {func_801F2C48, func_801F2CAC, func_801F2D28};

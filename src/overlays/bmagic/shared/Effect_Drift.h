@@ -1,6 +1,6 @@
 /* Moves the effect's actor one drift step and releases the ticker when the timer runs out. */
 /* func_801EF59C (magic067), func_801EF2C4 (magic137) */
-MATCH static void Effect_Drift(void) {
+MATCH void Effect_Drift(void) {
     PartyMember* member;
     u8           timer;
     u8           ticks;

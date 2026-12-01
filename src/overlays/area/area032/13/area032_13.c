@@ -144,7 +144,7 @@ MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
-#include "overlays/Actor_StartFadePair.h"
+#include "shared/Actor_StartFadePair.h"
 
 /* func_801F30EC */
 MATCH void Area_StartRecordFadePair(void) {

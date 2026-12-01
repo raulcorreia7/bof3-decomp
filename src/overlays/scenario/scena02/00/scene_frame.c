@@ -2,7 +2,7 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 MATCH static void func_801F71A4(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
@@ -17,7 +17,7 @@ MATCH static void func_801F71D8(void) {
     D_80146872        = 1;
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F71FC */
 MATCH static void Scene_ModeEnterArea(void) {
@@ -233,7 +233,7 @@ MATCH static void Scene_ModeEnterArea(void) {
     g_ScenarioState.mode_02 = 2;
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F7A60 */
 MATCH static void Scene_ModeRun(void) {

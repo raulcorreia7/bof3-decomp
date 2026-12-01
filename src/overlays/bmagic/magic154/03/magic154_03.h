@@ -17,4 +17,9 @@ void BMagic_MightyChopBladeStart(void);
 void BMagic_MightyChopCopyRun(void);
 void func_801EF454(void);
 
+void BMagic_MightyChopCopyPlay(void);
+void Effect_End(void);
+void Effect_LowerTickerStepOnReady(void);
+void Effect_SetDuration(void);
+
 #endif

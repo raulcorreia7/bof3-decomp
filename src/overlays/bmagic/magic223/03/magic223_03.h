@@ -25,4 +25,13 @@ extern BattleEffect D_801EFC60[];
 #define BMAGIC_EFFECT_SLOT_STEP BMagic_TempestGustRun
 extern StepHandlers3 D_801EEC04;
 
+void BMagic_TempestFlashRun(void);
+void Effect_ArmCounterNextStep(void);
+void Effect_CountUpAndStep(void);
+void Effect_StepWhileTickUnderTwo(void);
+void Effect_TickOnTimerZero(void);
+void BMagic_TempestGustDrift(void);
+void BMagic_TempestGustLaunch(void);
+void BMagic_TempestGustSweep(void);
+
 #endif

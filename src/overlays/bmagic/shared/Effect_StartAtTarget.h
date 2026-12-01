@@ -1,5 +1,5 @@
 /* Copies the coordinates and height span of the g_BattleEffectBattler into the effect work, clears the flag bit 0x40 of the work flags, sets the effect timer (work byte 0x09) and counter (work byte 0x0A) to one and advances the effect step (work byte 0x02). */
-MATCH static void Effect_StartAtTarget(void) {
+MATCH void Effect_StartAtTarget(void) {
     PartyMember* work;
     PartyMember* actor;
     s32          z;

@@ -34,4 +34,15 @@ extern u8 D_801F0660[];
 #define EFFECT_SPARKLE_COLORS D_801F0644
 extern u8 D_801F0644[][4][3];
 
+void BMagic_VitalizeSparkleSway(void);
+void BMagic_VitalizeSparkleSwayEnd(void);
+void Effect_SparkleLaunch(void);
+
+void BMagic_VitalizeActorStart(void);
+void Effect_EndRecovery(void);
+void Effect_FadePaletteIn(void);
+void Effect_FadePoisonedBattlerPalette(void);
+void Effect_NextStepUnderTickLimit(void);
+void Effect_ReplaceSlotPaletteFade(void);
+
 #endif

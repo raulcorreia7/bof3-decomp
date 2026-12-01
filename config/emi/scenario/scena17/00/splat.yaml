@@ -18,11 +18,12 @@ segments:
     align: 4
     subsegments:
       - [0x2B28, bin, g_Scenario17Handlers]
-      - [0x2BA4, bin, g_SceneStateHandlers]
+      - [0x2B3C, .data, scene_ending_start_handlers]
+      - [0x2BA4, .data, scene_state_handlers]
       - [0x2BD8, bin, g_SceneActorDispatch]
       - [0x2BDC, bin, g_EndingGlyphWidth]
       - [0x2C1C, bin, g_EndingRollText]
-      - [0x31BC, bin, g_SceneSaveMenuHandlers]
+      - [0x31BC, .data, scene_save_menu_handlers]
       - [0x31D0, bin, g_EndingRollLine]
       - [0x31D4, bin, g_EndingRollScroll]
   - [0x31DC]

@@ -11,4 +11,6 @@ extern Callback g_BMagicDreamBreathMoteStepHandlers[];
 /* func_800AF3A0 */
 void            Battle_StepRangeToward(VECTOR pos, s16 step);
 
+void func_801EF05C(void);
+
 #endif

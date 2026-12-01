@@ -23,5 +23,7 @@ segments:
       - [0x328, bin, boss014_16_data]
       - [0x334, bin, g_BossEnemyActions]
       - [0x344, bin, g_BossModeHandlers]
-      - [0x374, bin, g_BossEnemyScriptModeHandlers]
+      - [0x374, .data, boss_enemy_script_mode_handlers]
+      - [0x380, bin, D_800C1B80]
+      - [0x3B0, .data, boss014_16_handlers_2]
   - [0x3BC]

@@ -9,6 +9,6 @@
     SELF(PartyMember)->arg.count   = EFFECT_TIMER_RELOAD();             \
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1
 
-MATCH static void Effect_SetDuration(void) {
+MATCH void Effect_SetDuration(void) {
     BMAGIC_RELOAD_TIMER_AND_STEP();
 }

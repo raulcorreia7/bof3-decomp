@@ -431,3 +431,5 @@ MATCH static void func_801F841C(void) {
             break;
     }
 }
+
+Callback g_SceneFrameHandlers[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};

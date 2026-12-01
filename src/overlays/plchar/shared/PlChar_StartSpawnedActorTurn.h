@@ -1,5 +1,5 @@
 /* Turns the character and claims a type 0x1B spawned actor slot; verify every image after a change. */
-MATCH static void PlChar_StartSpawnedActorTurn(void) {
+MATCH void PlChar_StartSpawnedActorTurn(void) {
     u8 slot;
 
     if (!(SELF(Actor)->direction & 1)) {

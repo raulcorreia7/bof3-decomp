@@ -19,7 +19,7 @@ MATCH void BMagic_UpdateBurn(void) {
     }
 }
 
-MATCH static void BMagic_SpawnBurnFlames(void) {
+MATCH void BMagic_SpawnBurnFlames(void) {
     u32          i;
     u8           slot;
     PartyMember* actor;
@@ -56,7 +56,7 @@ MATCH static void BMagic_SpawnBurnFlames(void) {
 
 /* Counts the effect timer up; at 16 applies the damage flags 0x10 to the battlers of the target selector and advances the mode. */
 /* func_801EEE20 */
-MATCH static void BMagic_ApplyBurnDamage(void) {
+MATCH void BMagic_ApplyBurnDamage(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count + 1;
@@ -261,3 +261,5 @@ MATCH static void BMagic_DrawBurnFlameTris(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
+
+StepHandlers5 g_BMagicBurnStepHandlers = {{BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep, Effect_MarkDamagedOnZeroTick}};

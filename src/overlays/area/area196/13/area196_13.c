@@ -325,3 +325,5 @@ MATCH static void Area_ShowPartyMessage1(void) {
 MATCH static void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }
+
+Callback g_AreaStepHandlers[6] = {func_801F2C48, func_801F2CA4, Area_RingRise, Area_RingHold, Area_RingFade, Area_RingClose};

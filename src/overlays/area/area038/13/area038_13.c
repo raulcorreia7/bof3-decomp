@@ -10,7 +10,7 @@ MATCH static void func_801F2C4C(void) {
     Area_CellSetColumn(0xC, 0x1E, 0x1C, 0x1D, 0xC0);
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 MATCH static void func_801F2C94(void) {
     if (g_PartyFieldOrder[1] != CHAR_ID_RYU_YOUNG) {
@@ -19,7 +19,7 @@ MATCH static void func_801F2C94(void) {
     ACTOR_SEED_PARTY_SLOT(1, D_801F302C, 6, 3)
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 MATCH static void func_801F2E60(void) {
     if (g_PartyFieldOrder[2] != CHAR_ID_RYU_YOUNG) {

@@ -20,4 +20,9 @@ extern u16           g_BMagicThundrStrikeHitCues[];
 extern Callback BMagic_StepHandlers[];
 extern u8       g_BMagicThundrStrikePlaceAtActorStepHandlers[];
 
+void BMagic_ThundrStrikeCopyPlay(void);
+void Effect_End_801EFAD4(void);
+void Effect_LowerTickerStepOnReady(void);
+void Effect_SetDuration(void);
+
 #endif

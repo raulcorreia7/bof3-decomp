@@ -139,6 +139,15 @@ the file need not repeat it.
 | a one-function unit                                                | the function's name in lower snake case, with a leading `Get` and the `Run` of `Ops` dropped: `item_record.c`, `script_ops_flow.c`; its data files take `<unit>_data[_n]`                                                                                                                                                                                                                                                 |
 | a function file a unit includes                                    | inlined into the unit where its tag is the module's (`sound.c` holds the `SND_` bodies, `emi.c` the `EMI_` ones); a body with another module's tag keeps a file of its own in that module's folder (`cd_update.c`)                                                                                                                                                                                                        |
 
+### Handler tables beside their unit
+
+A run of tables that sits in one piece beside the unit defining its handlers (after its text, or before it in a
+bmagic image) is one `.data` row named for the unit, and the tables are file-scope definitions at the end of the
+unit's file. Where the run follows the text in a second segment, the overlay header takes its own segment and
+`main` takes `section_order: [.rodata, .text, .data, .bss]`, so the unit's `.data` lands at the run (`area049/13`).
+A run split by `bin` rows, or beside a unit that already owns a `.data` or `.rodata` row, stays one data file per
+run until the rows between them are tables.
+
 ## Splat rows
 
 A `c` row names a unit, never a function. A unit's tables are one `.rodata` row at their first

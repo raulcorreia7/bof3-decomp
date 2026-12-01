@@ -5,7 +5,7 @@
 #include "overlays/plchar/shared/PlChar_RunStepScriptNinaAdult.h"
 
 /* func_801D0314 */
-MATCH static void PlChar_RunSpawnedActorTurnMode(void) {
+MATCH void PlChar_RunSpawnedActorTurnMode(void) {
     SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeHandlers, 2, g_Self);
 }
 

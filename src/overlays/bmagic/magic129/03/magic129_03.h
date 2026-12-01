@@ -19,4 +19,15 @@ extern s16           D_1F800008[];
 /* D_801EEC04 */
 extern StepHandlers3 g_BMagicHolocaustStepHandlers;
 
+void BMagic_HolocaustStart(void);
+void Effect_RequestTargetOnTimerZero(void);
+void BMagic_HolocaustBeamAim(void);
+void BMagic_HolocaustBeamEnd(void);
+void BMagic_HolocaustBeamSpawnSparks(void);
+void BMagic_HolocaustSparkEnd(void);
+void BMagic_HolocaustSparkPlace(void);
+void BMagic_HolocaustSparkRise(void);
+void BMagic_HolocaustSparkRun(void);
+void Effect_CountUpTimerByTwoAndStep(void);
+
 #endif

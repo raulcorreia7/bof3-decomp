@@ -13,4 +13,11 @@ extern StepHandlers3 g_BMagicMainCannonShellStepHandlers;
 /* D_801EEC1C */
 extern StepHandlers3 g_BMagicMainCannonBlastStepHandlers;
 
+void BMagic_MainCannonBlastStart(void);
+void BMagic_MainCannonShellAim(void);
+void BMagic_MainCannonShellFly(void);
+void Effect_End(void);
+void Effect_TickDownAndClear(void);
+void func_801EF6A4(void);
+
 #endif

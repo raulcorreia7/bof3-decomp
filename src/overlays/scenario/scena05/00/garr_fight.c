@@ -2,7 +2,7 @@
 #include "scena05_00.h"
 #include "area/map.h"
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801FBDBC */
 MATCH void Scene_GarrFightPart1Run(void) {
@@ -164,7 +164,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801FC2F0 */
 MATCH void Scene_GarrFightPart2Run(void) {

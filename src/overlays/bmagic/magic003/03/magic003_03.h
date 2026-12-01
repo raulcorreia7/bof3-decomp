@@ -99,4 +99,14 @@ void BMagic_SuperComboShowReady(void);
 void BMagic_SuperComboStartAttack(void);
 void BMagic_SuperComboWaitResult(void);
 
+void BMagic_SuperComboStrikeEnd(void);
+void BMagic_SuperComboStrikeHit(void);
+void BMagic_SuperComboStrikeJump(void);
+void BMagic_SuperComboStrikeReturn(void);
+void BMagic_SuperComboStrikeStart(void);
+void BMagic_SuperComboAfterimageEnd(void);
+void BMagic_SuperComboAfterimageJump(void);
+void BMagic_SuperComboAfterimageStart(void);
+void BMagic_SuperComboAfterimageTurn(void);
+
 #endif

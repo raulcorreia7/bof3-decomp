@@ -1,27 +1,23 @@
 sha1: bf7a24229b346aaa9028dce6847f5c6f4d7e4670
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
+  - name: main
+    type: code
+    start: 0x4
+    vram: 0x801EEC04
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x4, c, fireblast]
       - [0x980, c, bmagic_fire_shadow]
       - [0x1B58, c, bmagic_alloc_effect]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x1BBC
-    vram: 0x801F07BC
-    align: 4
-    subsegments:
       - [0x1BBC, bin, g_BMagicEffectModeHandlers]
-      - [0x1BC0, bin, g_BMagicFireblastTargetStepHandlers]
-      - [0x1BD0, bin, g_BMagicFireblastSlotModeHandlers]
-      - [0x1BD8, bin, g_BMagicFireblastFlameStepHandlers]
-      - [0x1BE8, bin, g_BMagicFireblastGlowStepHandlers]
+      - [0x1BC0, .data, bmagic_fire_shadow]
       - [0x1BF8, bin, g_BMagicFireblastEffects]
   - [0x3278]

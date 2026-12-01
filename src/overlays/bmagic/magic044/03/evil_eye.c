@@ -65,7 +65,7 @@ MATCH static void BMagic_EvilEyeBeamRun(void) {
 }
 
 /* func_801EEEFC */
-MATCH static void BMagic_EvilEyeBeamAim(void) {
+MATCH void BMagic_EvilEyeBeamAim(void) {
     PartyMember* source;
     PartyMember* record;
     PartyMember* member;
@@ -117,7 +117,7 @@ MATCH static void BMagic_EvilEyeBeamAim(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_801EF138(void) {
+MATCH void func_801EF138(void) {
     VECTOR       pos;
     PartyMember* actor;
     s32          diff;
@@ -156,7 +156,7 @@ MATCH static void func_801EF138(void) {
 }
 
 /* func_801EF320 */
-MATCH static void BMagic_EvilEyeBeamTrail(void) {
+MATCH void BMagic_EvilEyeBeamTrail(void) {
     PartyMember* work;
     u32          slot;
     u8           count;
@@ -341,3 +341,7 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
 /* func_801F0390 */
 
 #include "overlays/bmagic/shared/Effect_ClearTrail.h"
+
+Callback g_BMagicEvilEyeBeamStepHandlers[4] = {BMagic_EvilEyeBeamAim, func_801EF138, BMagic_EvilEyeBeamTrail, Effect_EndTrail};
+
+Callback g_BMagicEvilEyeSparkStepHandlers[3] = {BMagic_EvilEyeSparkStart, BMagic_EvilEyeSparkGrow, BMagic_EvilEyeSparkFade};

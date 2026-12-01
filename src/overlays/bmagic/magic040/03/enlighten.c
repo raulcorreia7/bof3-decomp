@@ -94,7 +94,7 @@ MATCH static void BMagic_EnlightenRaysRun(void) {
 }
 
 /* func_801EF074 */
-MATCH static void BMagic_EnlightenRaysPlace(void) {
+MATCH void BMagic_EnlightenRaysPlace(void) {
     SELF(PartyMember)->facing      = BATTLE_ACTIVE_WORK->facing;
     SELF(PartyMember)->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed;
@@ -110,7 +110,7 @@ MATCH static void BMagic_EnlightenRaysPlace(void) {
 #include "overlays/bmagic/shared/Effect_CountUpAndStepAt32.h"
 
 /* func_801EF1D0 */
-MATCH static void Effect_CountDownTimer(void) {
+MATCH void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
@@ -227,3 +227,5 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
+
+StepHandlers4 D_801EEC10 = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_CountUpAndStepAt32, Effect_CountDownTimer}};

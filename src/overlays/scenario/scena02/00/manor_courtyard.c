@@ -123,7 +123,7 @@ MATCH static void Scene_ManorCourtyardPart1Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8068 */
 MATCH static void Scene_ModeIdle_801F8068(void) {
@@ -184,7 +184,7 @@ MATCH static void Scene_ManorCourtyardPart3Run(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8264 */
 MATCH static void Scene_ManorCourtyardPart4Run(void) {

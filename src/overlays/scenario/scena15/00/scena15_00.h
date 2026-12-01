@@ -68,4 +68,34 @@ void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
 void Scene_SelectFrameHandler1(void);
 
+void Scene_BandFlash(void);
+void Scene_BandGrow(void);
+void Scene_BandShrink(void);
+void Scene_BandStart(void);
+void Scene_ClearActor(void);
+void Scene_DarkenPartyRun(void);
+void Scene_DarkenRun(void);
+void Scene_GlowFadeIn(void);
+void Scene_GlowFadeOut(void);
+void Scene_GlowFollow(void);
+void Scene_ModeIdle_801F79BC(void);
+void Scene_PartySetup(void);
+void Scene_TintFadeInStep(void);
+void Scene_TintFadeOutStep(void);
+void func_801F783C(void);
+void func_801F7AEC(void);
+void func_801F8618(void);
+void func_801F87F8(void);
+void func_801F8874(void);
+void func_801F8930(void);
+void func_801F8D30(void);
+void func_801F8EA8(void);
+void Scene_CharacterSwapRun(void);
+void Scene_Mode2Run(void);
+void Scene_Mode6Run(void);
+void Scene_ModeIdle(void);
+void Scene_TeepoMyriaFightsRun(void);
+void func_801FA9DC(void);
+void func_801FAFA8(void);
+
 #endif

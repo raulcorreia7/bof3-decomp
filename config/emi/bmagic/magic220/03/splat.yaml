@@ -17,6 +17,8 @@ segments:
     align: 4
     subsegments:
       - [0x1ADC, bin, g_BMagicEffectModeHandlers]
-      - [0x1AE0, bin, g_BMagicGeoBreathChildHandlers]
+      - [0x1AE0, .data, bmagic_geo_breath_child_handlers]
+      - [0x1B00, bin, g_BMagicGeoBreathRecordModeHandlers]
+      - [0x1B04, .data, geo_breath_handlers_2]
       - [0x1B10, bin, D_801F0710]
   - [0x3910]

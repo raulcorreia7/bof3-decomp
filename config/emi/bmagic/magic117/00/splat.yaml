@@ -10,6 +10,6 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x14, bin, g_BMagicRestTaskBStepHandlers]
+      - [0x14, .data, rest]
       - [0x24, c, rest]
   - [0x78C]

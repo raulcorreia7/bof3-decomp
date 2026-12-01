@@ -1,8 +1,7 @@
 #include "game_00.h"
 #include "menu/save_data.h"
 
-#ifdef NON_MATCHING
-NON_MATCHING bool func_801B6674(void) {
+MATCH bool func_801B6674(void) {
     s32 cell;
     u8  flags;
     u16 pressed;
@@ -47,17 +46,15 @@ NON_MATCHING bool func_801B6674(void) {
             Actor_RequestRoute(SELF(Actor)->direction);
         }
         {
-            u16 area   = g_GameEntryAreaId;
-            u32 x      = g_GameEntryPosX;
-            u32 y      = g_GameEntryPosY;
-            u8  facing = g_GameEntryFacing;
+            u8 pending;
 
             g_SaveData.return_point.x = SELF(Actor)->pos.x.fixed;
-            g_SaveData.return_point.pending += 1;
+            pending                   = g_SaveData.return_point.pending + 1;
+            g_SaveData.return_point.y = SELF(Actor)->pos.y.fixed;
             g_AreaWalkFlags &= ~AREA_WALK_TRANSITION;
-            g_SaveData.return_point.y       = SELF(Actor)->pos.y.fixed;
             g_SaveData.return_point.area_id = g_GameAreaId;
-            Game_RequestAreaChange(area, x, y, facing);
+            g_SaveData.return_point.pending = pending;
+            Game_RequestAreaChange(g_GameEntryAreaId, g_GameEntryPosX, g_GameEntryPosY, g_GameEntryFacing);
         }
         return 1;
     }
@@ -71,6 +68,3 @@ NON_MATCHING bool func_801B6674(void) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM(func_801B6674);
-#endif

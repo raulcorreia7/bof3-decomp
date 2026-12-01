@@ -140,7 +140,7 @@ MATCH void BMagic_PilferCloneTask(void) {
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
 /* func_801EF328 */
-MATCH static void BMagic_PilferCloneRun(void) {
+MATCH void BMagic_PilferCloneRun(void) {
     u8 timer;
 
     Script_AnimStepOnce();
@@ -153,7 +153,7 @@ MATCH static void BMagic_PilferCloneRun(void) {
 }
 
 /* func_801EF394 */
-MATCH static void BMagic_PilferCloneMarkDamaged(void) {
+MATCH void BMagic_PilferCloneMarkDamaged(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
         BATTLE_ACTIVE_WORK->param.tick -= 1;
@@ -162,7 +162,7 @@ MATCH static void BMagic_PilferCloneMarkDamaged(void) {
 }
 
 /* func_801EF408 */
-MATCH static void Effect_End(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -184,3 +184,5 @@ MATCH void BMagic_SetTextItemName(u8 item_id, u8 category) {
             break;
     }
 }
+
+StepHandlers4 g_BMagicPilferCloneStepHandlers = {{Effect_SetDuration, BMagic_PilferCloneRun, BMagic_PilferCloneMarkDamaged, Effect_End}};

@@ -22,7 +22,7 @@ MATCH void BMagic_SnapTask(void) {
 }
 
 /* func_801EED28 */
-MATCH static void BMagic_SnapStart(void) {
+MATCH void BMagic_SnapStart(void) {
     PartyMember* actor;
     PartyMember* task;
     u16*         dest;
@@ -51,7 +51,7 @@ MATCH static void BMagic_SnapStart(void) {
 #include "overlays/bmagic/shared/Effect_Pause.h"
 
 /* func_801EEEA0 */
-MATCH static void BMagic_SnapBuff(void) {
+MATCH void BMagic_SnapBuff(void) {
     u8*          selector;
     u32          slot;
     PartyMember* work;
@@ -89,7 +89,7 @@ MATCH static void BMagic_SnapWaveRun(void) {
 }
 
 /* func_801EF0A4 */
-MATCH static void BMagic_SnapWaveStart(void) {
+MATCH void BMagic_SnapWaveStart(void) {
     SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
     SELF(PartyMember)->work[0] = 0x20000;
     SELF(PartyMember)->work[1] = 0;
@@ -110,7 +110,7 @@ MATCH static void BMagic_SnapWaveStart(void) {
 #include "overlays/bmagic/shared/Effect_CountUpWorkByteAndStep.h"
 
 /* func_801EF1F0 */
-MATCH static void BMagic_SnapWaveBurst(void) {
+MATCH void BMagic_SnapWaveBurst(void) {
     s32 i;
     u8  slot;
     u8  timer;
@@ -142,7 +142,7 @@ MATCH static void BMagic_SnapWaveBurst(void) {
 }
 
 /* func_801EF36C */
-MATCH static void BMagic_SnapWaveSwing(void) {
+MATCH void BMagic_SnapWaveSwing(void) {
     s32 limit;
     u8  count;
 
@@ -166,7 +166,7 @@ MATCH static void BMagic_SnapWaveSwing(void) {
     }
 }
 
-MATCH static void func_801EF484(void) {
+MATCH void func_801EF484(void) {
     PartyMember* work;
     PartyMember* active;
 
@@ -278,7 +278,7 @@ MATCH static void func_801EFDF8(void) {
 }
 
 /* func_801EFE80 */
-MATCH static void BMagic_SnapSparkLaunch(void) {
+MATCH void BMagic_SnapSparkLaunch(void) {
     PartyMember* actor;
     s32*         angle_cell;
     u8           count;
@@ -301,7 +301,7 @@ MATCH static void BMagic_SnapSparkLaunch(void) {
     }
 }
 
-MATCH static void func_801EFF88(void) {
+MATCH void func_801EFF88(void) {
     s32* angle_cell;
 
     angle_cell  = &D_1F800004;
@@ -353,3 +353,5 @@ MATCH static void BMagic_SnapSparkDraw(void) {
 /* func_801F0358 */
 
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+
+StepHandlers4 g_BMagicSnapStepHandlers = {{BMagic_SnapStart, Effect_Pause, BMagic_SnapBuff, Effect_StartOnZeroTick}};

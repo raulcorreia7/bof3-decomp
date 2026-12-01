@@ -466,21 +466,21 @@ store:
 }
 
 /* func_801D20D0 */
-#ifdef NON_MATCHING
-NON_MATCHING void Shop_BuyChooseMember(void) {
+MATCH void Shop_BuyChooseMember(void) {
     s32 buttons;
     u8  count;
     u8  old;
     u8* cursor;
+    u8* pick;
     s8  i;
     s32 index;
 
     UI_MessageSetVariable(0, 0xC, Item_GetRecord(g_ShopItemCategory, g_ShopItemId));
     g_UIPanelTasks[0].u.addr.unk_10 = 0x4B;
-    g_UIPanelTasks[21].active       = 0;
-    /* FAKE: block boundary keeps the panel-task stores base-relative off one la. */
+    cursor                          = &D_80148656;
+    /* FAKE: block boundary keeps the panel base for the cursor panel store. Pure C: 22 rows. */
     FAKE_ORDER_FENCE();
-    cursor                    = &D_80148656;
+    D_80148624                = 0;
     index                     = (s8)*cursor + 3;
     g_UIPanelTasks[20].active = 1;
     g_UIPanelTasks[20].pos.vx = g_UIPanelTasks[index].pos.vx;
@@ -497,12 +497,12 @@ NON_MATCHING void Shop_BuyChooseMember(void) {
             *cursor = 0;
         }
     }
-    cursor = &D_80148656;
-    if ((s8)old != (s8)*cursor) {
+    pick = &D_80148656;
+    if ((s8)old != (s8)*pick) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        if ((Item_GetEquipability(g_ShopItemCategory, g_ShopItemId) >> g_CharSlot[g_PartyFieldOrder[(s8)*cursor]]) & 1) {
+        if ((Item_GetEquipability(g_ShopItemCategory, g_ShopItemId) >> g_CharSlot[g_PartyFieldOrder[(s8)*pick]]) & 1) {
             for (i = 0; i < (u8)Party_CountOrder(PARTY_ORDER_FIELD); i++) {
                 if (i == (s8)D_80148656) {
                     g_UIPanelTasks[i + 3].state = 3;
@@ -531,9 +531,6 @@ NON_MATCHING void Shop_BuyChooseMember(void) {
         D_80148652 -= 4;
     }
 }
-#else
-INCLUDE_ASM(Shop_BuyChooseMember);
-#endif
 
 /* func_801D23E4 */
 MATCH void Shop_BuyEquip(void) {

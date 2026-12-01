@@ -1,6 +1,6 @@
 /* When the effect timer reaches zero, frees the palette fade of the battler that slot byte 0x04 names (party slots first, then enemy slots), allocates a new one, stores its index in the timer, restarts the effect timer at 8 and advances the effect step. */
 /* func_801EF2DC (magic073), func_801EF2C8 (magic074) */
-MATCH static void Effect_ReplaceSlotPaletteFade(void) {
+MATCH void Effect_ReplaceSlotPaletteFade(void) {
     void* battler;
     u8    slot;
     u8    count;

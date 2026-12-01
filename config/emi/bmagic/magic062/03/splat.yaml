@@ -1,25 +1,24 @@
 sha1: 55a6120535050524ea235ee5f2b2200b306d48d6
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
+  - name: main
+    type: code
+    start: 0x1C
+    vram: 0x801EEC1C
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x1C, c, celerity]
       - [0x368, c, effect_brighten_palette]
       - [0x1368, c, bmagic_steroids_spike_spin]
       - [0x14EC, c, bmagic_steroids_spike_orbit]
       - [0x166C, c, bmagic_steroids_spike_draw]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x1FA4
-    vram: 0x801F0BA4
-    align: 4
-    subsegments:
       - [0x1FA4, bin, celerity_data]
-      - [0x2010, bin, g_BMagicEffectModeHandlers]
+      - [0x2010, .data, effect_brighten_palette]
   - [0x203C]

@@ -72,7 +72,7 @@ MATCH static void BMagic_MeteorStrikeUpdate(void) {
 }
 
 /* func_801EF10C */
-MATCH static void BMagic_MeteorStrikeStart(void) {
+MATCH void BMagic_MeteorStrikeStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
@@ -112,7 +112,7 @@ MATCH static void BMagic_MeteorStrikeStart(void) {
 }
 
 /* func_801EF310 */
-MATCH static void BMagic_MeteorStrikeFall(void) {
+MATCH void BMagic_MeteorStrikeFall(void) {
     PartyMember* member;
     PartyMember* owner;
     PartyMember* battler;
@@ -167,14 +167,14 @@ MATCH static void BMagic_MeteorStrikeFall(void) {
 }
 
 /* func_801EF540 */
-MATCH static void Effect_SwingCameraAngle(void) {
+MATCH void Effect_SwingCameraAngle(void) {
     BMAGIC_SWING_CAMERA(60);
 }
 
 #include "overlays/bmagic/shared/Effect_StartTint.h"
 
 /* func_801EF698 */
-MATCH static void BMagic_MeteorStrikeEnd(void) {
+MATCH void BMagic_MeteorStrikeEnd(void) {
     u8 timer_next;
 
     timer_next = SELF(PartyMember)->timer;

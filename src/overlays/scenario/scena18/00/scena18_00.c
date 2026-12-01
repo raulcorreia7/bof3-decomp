@@ -9,17 +9,17 @@ MATCH static void func_801F6C0C(void) {
 }
 
 /* func_801F6C40 */
-MATCH static void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 
 /* func_801F6C54 */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     D_80146872 = 2;
 }
 
 /* func_801F6C68 */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
@@ -48,3 +48,5 @@ MATCH static s32 Scene_Scenario18TestStepTrigger(void) {
 /* func_801F6D50 */
 MATCH static void Scene_ModeIdle_801F6D50(void) {
 }
+
+Callback D_801F6D6C[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};

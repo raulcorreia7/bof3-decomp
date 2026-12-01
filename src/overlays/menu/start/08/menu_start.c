@@ -10,10 +10,8 @@ static void Menu_StartOpenStatsPanels(void);
 static void Menu_StartOpenEquipmentPanel(void);
 
 /* Seeds the save image from one starting point of the D_801EBA44 table. */
-#ifdef NON_MATCHING
-NON_MATCHING void func_801D0F2C(u8 start) {
+MATCH void func_801D0F2C(u8 start) {
     u8*       stage;
-    u8*       cell;
     u8*       src;
     u8        member;
     u16       item;
@@ -21,6 +19,7 @@ NON_MATCHING void func_801D0F2C(u8 start) {
     u8        id;
     u8        vital;
     s32       i;
+    s32       scenario_count;
     s32       j;
     SaveData* save;
     u8*       row;
@@ -47,7 +46,7 @@ NON_MATCHING void func_801D0F2C(u8 start) {
         g_Characters[D_80181B18].character_id                = 8;
         g_Characters[D_80181B18].base.evasion                = 0xC;
     }
-    EMI_PartyLoadArchives(g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2], 0);
+    EMI_PartyLoadArchives(g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2], EMI_FAMILY_PL);
     g_PartySize = 0;
     src         = D_801EBA44[start].party;
     for (i = 0; i < 3; i++) {
@@ -86,8 +85,9 @@ NON_MATCHING void func_801D0F2C(u8 start) {
     for (i = 0; i < 0x10; i++) {
         g_SaveData.scene_event_flags[i] = D_801EC214[start][i];
     }
-    save = &g_SaveData;
-    for (i = 0; i < SCENARIO_COUNT; i++) {
+    save           = &g_SaveData;
+    scenario_count = SCENARIO_COUNT;
+    for (i = 0; i < scenario_count; i++) {
         row = g_SaveData.scene_flag_rows[i];
         if (i < start) {
             row[0]                           = D_801EC174[i][0];
@@ -110,12 +110,12 @@ NON_MATCHING void func_801D0F2C(u8 start) {
         }
     }
     for (i = 0; i < 6; i++) {
-        for (j = 3; j >= 0; j--) {
+        for (j = 0; j < 4; j++) {
             g_BattleTargetRows[i][j] = 0xFF;
         }
     }
     for (i = 0; i < 0xC; i++) {
-        for (j = 3; j >= 0; j--) {
+        for (j = 0; j < 4; j++) {
             D_80145518[i][j] = 0xFF;
         }
     }
@@ -128,14 +128,10 @@ NON_MATCHING void func_801D0F2C(u8 start) {
         D_801454F4[i][1] = 0;
         D_801454F4[i][2] = 0;
     }
-    cell = &D_801454FF;
     for (j = 0; j < 3; j++) {
-        *cell-- = 0;
+        D_801454F4[3][j] = 0;
     }
 }
-#else
-INCLUDE_ASM(func_801D0F2C);
-#endif
 
 /* D_801448D8 spelled from g_Characters so the block base stays one symbol. */
 #define START_PARTY ((SaveData*)((u8*)g_Characters - DECOMP_OFFSETOF(SaveData, characters)))

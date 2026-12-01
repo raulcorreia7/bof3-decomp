@@ -17,5 +17,5 @@ segments:
     vram: 0x801D18C8
     align: 4
     subsegments:
-      - [0xCC8, .data, g_Commu03StepHandlers]
+      - [0xCC8, .data, commu03_step_handlers]
   - [0xD4C]

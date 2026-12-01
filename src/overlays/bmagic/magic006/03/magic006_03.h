@@ -19,4 +19,18 @@ extern s16           D_801F0A30[];
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);
 
+void BMagic_MindSwordBladeAppear(void);
+void BMagic_MindSwordBladeBurst(void);
+void BMagic_MindSwordBladeFly(void);
+void BMagic_MindSwordBladeSpin(void);
+void BMagic_MindSwordFlashGrow(void);
+void BMagic_MindSwordSparkGrow(void);
+void BMagic_MindSwordSparkStart(void);
+void Effect_CountDownTimer(void);
+void Effect_NextStepOnLastTick(void);
+void Effect_TickOnTimerZero(void);
+void Effect_TickOnTimerZero_801F0684(void);
+void func_801EF0B8(void);
+void func_801F05A4(void);
+
 #endif

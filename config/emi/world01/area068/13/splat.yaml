@@ -15,7 +15,7 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, area068_13]
-      - [0x13E4, .data, g_WellTimeLimits]
+      - [0x13E4, .data, well_time_limits]
       - [0x13F4, .data, area068_13]
       - [0x1460, bin, area068_13_payload]
   - [0x2218]

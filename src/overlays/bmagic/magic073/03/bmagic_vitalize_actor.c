@@ -3,7 +3,7 @@
 #include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.h"
 
 /* func_801EF06C */
-MATCH static void BMagic_VitalizeActorStart(void) {
+MATCH void BMagic_VitalizeActorStart(void) {
     PartyMember* battler;
     u8           slot;
     u8           index;
@@ -58,7 +58,7 @@ MATCH static void BMagic_VitalizeSparkleRun(void) {
 #include "overlays/bmagic/shared/Effect_SparkleLaunch.h"
 
 /* func_801EFA64 */
-MATCH static void BMagic_VitalizeSparkleSway(void) {
+MATCH void BMagic_VitalizeSparkleSway(void) {
     s32 wave;
     u16 phase;
     u8  tick;
@@ -67,7 +67,7 @@ MATCH static void BMagic_VitalizeSparkleSway(void) {
 }
 
 /* func_801EFB14 */
-MATCH static void BMagic_VitalizeSparkleSwayEnd(void) {
+MATCH void BMagic_VitalizeSparkleSwayEnd(void) {
     u16 phase;
     u8  timer;
 
@@ -79,3 +79,8 @@ MATCH static void BMagic_VitalizeSparkleSwayEnd(void) {
 #include "overlays/bmagic/shared/Effect_SparkleDrawWedges.h"
 
 #include "overlays/bmagic/shared/Effect_SparkleDrawDisc.h"
+
+StepHandlers6 g_BMagicVitalizeRunStepHandlers = {
+    {BMagic_VitalizeActorStart, Effect_ReplaceSlotPaletteFade, Effect_FadePaletteIn, Effect_NextStepUnderTickLimit, Effect_FadePoisonedBattlerPalette, Effect_EndRecovery}};
+
+StepHandlers3 D_801EEC1C = {{Effect_SparkleLaunch, BMagic_VitalizeSparkleSway, BMagic_VitalizeSparkleSwayEnd}};

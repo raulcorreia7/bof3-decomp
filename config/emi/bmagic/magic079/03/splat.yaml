@@ -17,11 +17,11 @@ segments:
     align: 4
     subsegments:
       - [0x16A4, bin, g_BMagicEffectModeHandlers]
-      - [0x16B4, bin, D_801F02B4]
-      - [0x16C8, bin, D_801F02C8]
+      - [0x16B4, .data, drain_handlers]
+      - [0x16C8, .data, drain_handlers_2]
       - [0x16DC, bin, D_801F02DC]
       - [0x171C, bin, D_801F031C]
-      - [0x175C, bin, D_801F035C]
-      - [0x176C, bin, D_801F036C]
+      - [0x175C, .data, drain_handlers_3]
+      - [0x176C, .data, drain_handlers_4]
       - [0x177C, bin, D_801F037C]
   - [0x17BC]

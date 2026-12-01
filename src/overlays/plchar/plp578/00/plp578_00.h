@@ -11,4 +11,19 @@
 /* The tail callback table's entry count in this image. */
 #define PLCHAR_STEP_TABLE_COUNT 23
 
+void PlChar_ClaimLinkSlot(void);
+void PlChar_PollScriptRequest(void);
+void PlChar_StartFreeFacing(void);
+void PlChar_AdvanceScript(void);
+void PlChar_RunFacingProbe(void);
+void PlChar_WalkStep(void);
+void PlChar_ClearModeIfSlotFree(void);
+void PlChar_RunLinkSlotMode(void);
+void PlChar_RunMomoRouteMode(void);
+void PlChar_RunNinaAdultRouteMode(void);
+void PlChar_RunRyuAdultRouteMode(void);
+void PlChar_RunSpawnedActorTurnMode(void);
+void PlChar_RunWalkProbeMode(void);
+void PlChar_StartSpawnedActorTurn(void);
+
 #endif

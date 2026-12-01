@@ -1,5 +1,5 @@
 /* Fades the palette of the poisoned battler and advances the step when the counter ends; verify every image after a change. */
-MATCH static void Effect_FadePoisonedBattlerPalette(void) {
+MATCH void Effect_FadePoisonedBattlerPalette(void) {
     u8           unk04;
     PartyMember* battler;
 

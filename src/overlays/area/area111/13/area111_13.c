@@ -620,3 +620,5 @@ MATCH static void Area_RelayPlatformInit(void) {
         func_801A4BC0(0xB, 8, 0x50);
     }
 }
+
+Callback g_AreaModeHandlers[3] = {Area_RingGrowStart, Area_RingGrowRun, Area_ClearActor};

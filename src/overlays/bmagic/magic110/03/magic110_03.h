@@ -22,4 +22,16 @@ void func_801F0138(void);
 
 /* func_801F01E8 */
 
+void BMagic_RagnarokRingGrow(void);
+void BMagic_RagnarokRingInit(void);
+void BMagic_RagnarokSparkInit(void);
+void BMagic_RagnarokSpriteClimb(void);
+void BMagic_RagnarokSpriteInit(void);
+void BMagic_RagnarokSpriteLeave(void);
+void BMagic_RagnarokSpriteRise(void);
+void Effect_CountDownTimerStep(void);
+void Effect_StepWhileTickUnderThree(void);
+void Effect_TickOnTimerZero(void);
+void func_801F00D8(void);
+
 #endif

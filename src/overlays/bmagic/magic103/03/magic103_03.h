@@ -23,4 +23,16 @@ extern Callback g_BMagicSimoonGlowStepHandlers[];
 /* D_801F07D4 */
 extern Callback g_BMagicSimoonShadowStepHandlers[];
 
+void BMagic_SimoonDomeEnd(void);
+void BMagic_SimoonDomeGrow(void);
+void BMagic_SimoonDomePlace(void);
+void BMagic_SimoonGlowEnd(void);
+void BMagic_SimoonGlowGrow(void);
+void BMagic_SimoonGlowPlace(void);
+void BMagic_SimoonGlowRise(void);
+void BMagic_SimoonShadowGrow(void);
+void BMagic_SimoonShadowPlace(void);
+void Effect_CountDownTimerCapped(void);
+void Effect_CountUpAndStepAt30(void);
+
 #endif

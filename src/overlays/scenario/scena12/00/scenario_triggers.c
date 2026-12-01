@@ -4,7 +4,7 @@
 #include "sys/exe.h"
 
 /* Word 1 of the overlay's secondary-state handler run: the step sequence of primary state 7. */
-MATCH static void func_801FA7DC(void) {
+MATCH void func_801FA7DC(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -201,7 +201,7 @@ MATCH static void func_801FA7DC(void) {
 }
 
 /* Scene 12 area entry: picks the join message by cell and character, and sets the party flag. */
-MATCH static void func_801FAE04(void) {
+MATCH void func_801FAE04(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -489,7 +489,7 @@ MATCH static void func_801FAE04(void) {
 }
 
 /* The party's walk to the Wyndia balcony, the bridge scene and the world-map return. */
-MATCH static void func_801FB864(void) {
+MATCH void func_801FB864(void) {
     u8 slot;
     u8 i;
 
@@ -852,7 +852,7 @@ MATCH static void Scene_Mode1BeginAtStep10(void) {
 }
 
 /* func_801FC80C */
-MATCH static s8 Scene_Scenario12TestArriveTrigger(s32 y) {
+MATCH s8 Scene_Scenario12TestArriveTrigger(s32 y) {
     if ((g_GameAreaId == AREA_ID_STEEL_BEACH_MAP) && (SYS_TestFlag(g_SceneFlags, 0) != 0)) {
         if (y <= TO_COORD(22)) {
             Game_SetScriptActive();
@@ -868,7 +868,7 @@ MATCH static s8 Scene_Scenario12TestArriveTrigger(s32 y) {
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
 /* func_801FC890 */
-MATCH static s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_BLACK_SHIP_AMMONITE) {
         if (!SYS_TestFlag(g_SceneFlags, 1)) {
             if ((u32)(x - TO_COORD_HALF(31)) <= TO_COORD(1) && (u32)(y - TO_COORD_HALF(36)) <= TO_COORD_HALF(2)) {
@@ -939,7 +939,7 @@ MATCH static s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FCC54 */
-MATCH static s8 Scene_Scenario12TestCellTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario12TestCellTrigger(s32 x, s32 y) {
     SCENE_PROBE_POSITION(D_801FD228, 4, D_801FD23C);
 }
 
