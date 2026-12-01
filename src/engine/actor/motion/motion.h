@@ -75,7 +75,7 @@ void Actor_ResetMotion(void);
 /* func_801B5BDC */
 void Actor_RequestRoute(u8 route_index);
 /* func_801BB8E8 */
-void Actor_SnapFacing(u8 arg_a, u8 arg_b, u8 arg_c);
+void Actor_SnapFacing(u8 first_facing, u8 second_facing, u8 facing);
 /* func_801C57B4 */
 void Actor_Move(void);
 #endif

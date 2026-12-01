@@ -258,15 +258,15 @@ MATCH void Actor_RunRoute(void* entity) {
     u8* sub;
     u8  sel;
     u8  rate;
-    u8  savedFlag;
-    u16 savedState;
-    u8  savedRoute;
+    u8  saved_flag;
+    u16 saved_state;
+    u8  saved_route;
     u8  mode;
 
-    rec        = entity;
-    savedRoute = SELF(Actor)->direction;
-    savedState = LOHU(rec[0x7E]);
-    savedFlag  = rec[0x76];
+    rec         = entity;
+    saved_route = SELF(Actor)->direction;
+    saved_state = LOHU(rec[0x7E]);
+    saved_flag  = rec[0x76];
     if (SELF(Actor)->timer != 0) {
         goto only_update;
     }
@@ -294,11 +294,11 @@ MATCH void Actor_RunRoute(void* entity) {
                 rec[0x7B]--;
                 if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) && ((Actor_IsAheadOccupied((Actor*)rec) << 0x18) != 0)) {
                     SELF(Actor)->direction &= 7;
-                    rec[0x76] = savedFlag;
+                    rec[0x76] = saved_flag;
                     rec[0x7B] = 0;
                     rec[0x74] |= ACTOR_INTERACTION_MOVING | ACTOR_INTERACTION_SCRIPT_REQUEST;
                     spad            = SELF(Actor);
-                    LOHU(rec[0x7E]) = savedState;
+                    LOHU(rec[0x7E]) = saved_state;
                     spad->timer     = 0;
                     return;
                 }
@@ -332,7 +332,7 @@ MATCH void Actor_RunRoute(void* entity) {
         SELF(Actor)->direction |= 8;
         rec[0x74] |= ACTOR_INTERACTION_MOVING;
     }
-    func_801A2AE4((Actor*)rec, savedRoute);
+    func_801A2AE4((Actor*)rec, saved_route);
 only_update:
     Area_SetXFixed((Actor*)rec);
 }

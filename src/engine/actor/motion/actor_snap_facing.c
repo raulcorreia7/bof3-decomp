@@ -2,7 +2,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801BB8E8 */
-MATCH void Actor_SnapFacing(u8 arg_a, u8 arg_b, u8 arg_c) {
+MATCH void Actor_SnapFacing(u8 first_facing, u8 second_facing, u8 facing) {
     Actor* work;
     u8     current;
 
@@ -13,12 +13,12 @@ MATCH void Actor_SnapFacing(u8 arg_a, u8 arg_b, u8 arg_c) {
         return;
     }
 
-    if (current == arg_a) {
-        work->direction = arg_c;
-    } else if (current == arg_b) {
-        work->direction = arg_c;
+    if (current == first_facing) {
+        work->direction = facing;
+    } else if (current == second_facing) {
+        work->direction = facing;
     } else {
-        work->direction = arg_c ^ 0x4;
+        work->direction = facing ^ 0x4;
     }
 }
 

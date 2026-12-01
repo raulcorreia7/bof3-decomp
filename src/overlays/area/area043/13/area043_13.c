@@ -24,26 +24,26 @@ MATCH void func_801F2C48(void) {
 }
 
 MATCH void func_801F2D0C(void) {
-    s8     tuneA;
-    s8     tuneB;
-    s8     tuneC;
+    s8     tune_a;
+    s8     tune_b;
+    s8     tune_c;
     Actor* spad;
     Actor* spad2;
 
-    spad  = SELF(Actor);
-    tuneA = spad->tint.steps.delta.r;
-    if (tuneA != -0x80) {
-        spad->tint.steps.delta.r = (tuneA - 2);
+    spad   = SELF(Actor);
+    tune_a = spad->tint.steps.delta.r;
+    if (tune_a != -0x80) {
+        spad->tint.steps.delta.r = (tune_a - 2);
     }
-    spad2 = SELF(Actor);
-    tuneB = spad2->tint.steps.delta.g;
-    if (tuneB != -0x80) {
-        spad2->tint.steps.delta.g = (tuneB - 2);
+    spad2  = SELF(Actor);
+    tune_b = spad2->tint.steps.delta.g;
+    if (tune_b != -0x80) {
+        spad2->tint.steps.delta.g = (tune_b - 2);
         spad2                     = SELF(Actor);
     }
-    tuneC = spad2->tint.steps.delta.b;
-    if (tuneC != -0x80) {
-        spad2->tint.steps.delta.b = (tuneC - 2);
+    tune_c = spad2->tint.steps.delta.b;
+    if (tune_c != -0x80) {
+        spad2->tint.steps.delta.b = (tune_c - 2);
     }
     SELF(Actor)->scale.x += 2048;
     SELF(Actor)->scale.y += 2048;

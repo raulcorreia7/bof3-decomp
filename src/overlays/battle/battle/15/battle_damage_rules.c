@@ -478,12 +478,12 @@ s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
 MATCH u8 Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_mask) {
     s32 rate;
     s32 threshold;
-    s32 rollSeed;
+    s32 roll_seed;
     s16 temp;
     u8  ret;
 
-    rollSeed  = LOHU(D_801EC312);
-    threshold = (rollSeed / 5) + BATTLE_HIT_THRESHOLD_BASE;
+    roll_seed = LOHU(D_801EC312);
+    threshold = (roll_seed / 5) + BATTLE_HIT_THRESHOLD_BASE;
     if (threshold >= BATTLE_HIT_THRESHOLD_MAX + 1) {
         threshold = BATTLE_HIT_THRESHOLD_MAX;
     }
@@ -511,12 +511,12 @@ s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
 MATCH u8 Battle_RollStatusHit(u8 battler_index, u8 selection_type) {
     s32 rate;
     s32 threshold;
-    s32 rollSeed;
+    s32 roll_seed;
     s16 temp;
     u8  ret;
 
-    rollSeed  = LOHU(D_801EC312);
-    threshold = (rollSeed / 5) + BATTLE_HIT_THRESHOLD_BASE;
+    roll_seed = LOHU(D_801EC312);
+    threshold = (roll_seed / 5) + BATTLE_HIT_THRESHOLD_BASE;
     if (threshold >= BATTLE_HIT_THRESHOLD_MAX + 1) {
         threshold = BATTLE_HIT_THRESHOLD_MAX;
     }
@@ -542,13 +542,13 @@ MATCH u8 Battle_RollStatusHit(u8 battler_index, u8 selection_type) {
 /* func_800A3F28 */
 MATCH void Battle_MarkDamageApplied(void) {
     u32           battler_index;
-    volatile u16* pFlag;
+    volatile u16* battle_flags;
     u16           flag;
 
-    pFlag         = &g_Battle.flags;
-    flag          = *pFlag;
+    battle_flags  = &g_Battle.flags;
+    flag          = *battle_flags;
     battler_index = LOBU(g_Battle.target);
-    *pFlag        = flag | BATTLE_STATE_DAMAGE_APPLIED;
+    *battle_flags = flag | BATTLE_STATE_DAMAGE_APPLIED;
     if (BATTLER_IS_PLAYER(battler_index)) {
         g_Game.members[battler_index].u.turn.damage_flags.volatile_value |= BATTLER_DAMAGE_ROW_PRESENT;
         g_Game.members[g_Battle.target].u.turn.target_flags &= ~BATTLE_HIT_HP;

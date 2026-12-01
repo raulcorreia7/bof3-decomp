@@ -171,30 +171,30 @@ MATCH void BMagic_TyphoonSpiralGrow(void) {
 /* func_801EF580 */
 MATCH void BMagic_TyphoonSpiralHold(void) {
     PartyMember* effect;
-    PartyMember* effectForFacing;
-    PartyMember* effectForSetup;
+    PartyMember* effect_for_facing;
+    PartyMember* effect_for_setup;
     s32          wave;
-    u8           ticksRemaining;
+    u8           ticks_remaining;
 
     SELF(PartyMember)->param.tick += 8;
     wave                       = ((rsin((g_FrameCount & 0x1F) << 7) << 5) >> 12) + 384;
     effect                     = SELF(PartyMember);
     effect->pos.z.part.integer = (u16)g_BattleEffectBattler->pos.z.part.integer + wave;
-    ticksRemaining             = effect->arg.count - 1;
-    effect->arg.count          = ticksRemaining;
-    if (ticksRemaining != 0) {
+    ticks_remaining            = effect->arg.count - 1;
+    effect->arg.count          = ticks_remaining;
+    if (ticks_remaining != 0) {
         return;
     }
     if (SELF(PartyMember)->pick.variant == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
-    effectForFacing             = SELF(PartyMember);
-    effectForFacing->param.tick = D_801EFCE0[effectForFacing->facing];
-    effectForSetup              = SELF(PartyMember);
-    effectForSetup->work[1]     = 128;
-    effectForSetup->work[2]     = 128;
-    effectForSetup->arg.count   = 16;
-    effectForSetup->work[4]     = 24;
+    effect_for_facing             = SELF(PartyMember);
+    effect_for_facing->param.tick = D_801EFCE0[effect_for_facing->facing];
+    effect_for_setup              = SELF(PartyMember);
+    effect_for_setup->work[1]     = 128;
+    effect_for_setup->work[2]     = 128;
+    effect_for_setup->arg.count   = 16;
+    effect_for_setup->work[4]     = 24;
     SELF(PartyMember)->header.step += 1;
 }
 

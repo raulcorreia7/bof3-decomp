@@ -1139,16 +1139,16 @@ mode_3:
 
 /* Seed the battle mode tuple with five and the selected element. */
 static inline void BattleSetEnding(u32 value) {
-    s32 new_var3;
-    u32 new_var2;
-    s32 new_var;
+    s32 ending_third;
+    u32 ending_second;
+    s32 ending_first;
 
-    new_var3                      = 2;
-    new_var                       = 0;
-    BATTLE_ENDING_BYTES[new_var]  = 5u;
-    new_var2                      = 1;
-    BATTLE_ENDING_BYTES[new_var2] = value;
-    BATTLE_ENDING_BYTES[new_var3] = 0u;
+    ending_third                       = 2;
+    ending_first                       = 0;
+    BATTLE_ENDING_BYTES[ending_first]  = 5u;
+    ending_second                      = 1;
+    BATTLE_ENDING_BYTES[ending_second] = value;
+    BATTLE_ENDING_BYTES[ending_third]  = 0u;
 }
 
 /* Draw the battle panel frame, its two glyphs and the horizontal rails. */

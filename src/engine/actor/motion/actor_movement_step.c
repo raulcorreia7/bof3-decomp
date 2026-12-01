@@ -4,20 +4,20 @@
 /* Seeds the work area from the selected handler entry: the size byte sets the hold counter and the two velocity dividers, and mode 2 instead publishes the direction vector into the movement globals. */
 MATCH s8 Actor_MovementInit(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, s32 flags) {
     u8  size;
-    s32 absX;
-    s32 absY;
+    s32 abs_x;
+    s32 abs_y;
     u8  span;
 
     size = g_RouteSpeedScale[((u8*)entry)[4]];
     if (size == 0) {
         return 0;
     }
-    absY               = abs(dir_y);
+    abs_y              = abs(dir_y);
     SELF(Actor)->timer = 0;
-    span               = absY;
-    absX               = abs(dir_x);
-    if (absX >= absY) {
-        span = absX;
+    span               = abs_y;
+    abs_x              = abs(dir_x);
+    if (abs_x >= abs_y) {
+        span = abs_x;
     }
     if (span != 0) {
         SELF(Actor)->param.value = span - 1;
