@@ -5,7 +5,7 @@ Area_BeamBarrierStart = { addr = 0x801F2C48, type = "func", source = "picks one 
 Area_BeamBarrierOneBeam = { addr = 0x801F2CA4, type = "func", source = "one beam row; turns the party member in its cells" }
 Area_BeamBarrierTwoBeams = { addr = 0x801F2D64, type = "func", source = "two beam rows" }
 Area_ClearActor = { addr = 0x801F2EA0, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Area_BeamBarrierTurnParty = { addr = 0x801F2EC0, type = "func", source = "probes ten cells and turns the member standing in one" }
+Area_BeamBarrierHurtParty = { addr = 0x801F2EC0, type = "func", source = "probes ten cells and turns the member standing in one" }
 Area_BeamBarrierDrawBeam = { addr = 0x801F302C, type = "func", source = "line, end fans and side quad" }
 Area_BeamBarrierDrawEnd = { addr = 0x801F3274, type = "func", source = "triangle fan at a beam end" }
 Area_BeamBarrierDrawSides = { addr = 0x801F3434, type = "func", source = "two quads along the beam" }

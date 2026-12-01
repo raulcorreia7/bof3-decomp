@@ -155,7 +155,7 @@ extern u8             D_801F2944;
 extern u8             D_801F2945;
 extern u8             D_801F294F;
 
-u8 Party_GetJoinedCharacter(u8);
+u8 Party_FindJoinedCharacter(u8);
 
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 /* func_801D2E60 */

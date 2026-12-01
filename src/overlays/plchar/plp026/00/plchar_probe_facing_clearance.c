@@ -19,7 +19,7 @@ Callback g_PlCharRyuRouteModeStepHandlers[3] = {func_801CE448, func_801CE628, fu
 
 Callback g_PlCharWalkProbeModeHandlers[3] = {func_801CE770, PlChar_RunFacingProbe, PlChar_AdvanceScript};
 
-Callback g_PlCharGarrRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptGarr, func_801B2D54};
+Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptGarr, func_801B2D54};
 
 Callback g_PlCharGarrFieldTaskModeHandlers[2]     = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
 Callback g_PlCharPecoRouteModeHandlers[3]         = {PlChar_StartTurnPeco, PlChar_RunStepScript, PlChar_RunAnimation};

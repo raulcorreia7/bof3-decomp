@@ -1,7 +1,7 @@
 #include "commu01_07.h"
 #include "overlays/commu/shared/Commu_CursorTriangle.h"
 
-static u8   Fairy_GetJobActive(u8 job_type);
+static u8   Fairy_CountActiveJobs(u8 job_type);
 static void Fairy_ShowTypeMessage(void);
 static void Fairy_MoveCursor(u8* cell);
 static void Fairy_DrawOverview(void);
@@ -58,7 +58,7 @@ MATCH void Fairy_Commu01PickCell(void) {
         switch (mode) {
             case FAIRY_CURSOR_IDLE:
             case FAIRY_CURSOR_JOBS:
-                if (Fairy_GetJobActive(g_SceneEventState.selection) != 0) {
+                if (Fairy_CountActiveJobs(g_SceneEventState.selection) != 0) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
                     Fairy_ShowTypeMessage();
                     D_801F294C++;
@@ -125,7 +125,7 @@ MATCH void Fairy_Commu01PickJob(void) {
         D_801D4E28     = g_SceneEventState.selection;
         D_801F294D++;
     } else {
-        count     = Fairy_GetJobActive(g_SceneEventState.selection);
+        count     = Fairy_CountActiveJobs(g_SceneEventState.selection);
         direction = INPUT_REPEATED(*pad_word, (PADLleft | PADLright));
         ordinal   = g_FairyJobOrdinal;
         if (direction & PADLright) {
@@ -251,7 +251,7 @@ MATCH void Fairy_Commu01PickRoomJob(void) {
     } else {
         buttons = INPUT_REPEATED(g_PadStates[0].pressed, (PADLright | PADLleft));
         old_row = g_FairyJobOrdinal;
-        count   = Fairy_GetJobActive(g_SceneEventState.selection);
+        count   = Fairy_CountActiveJobs(g_SceneEventState.selection);
         if (buttons & PADLleft) {
             g_FairyJobOrdinal--;
             if ((s8)g_FairyJobOrdinal < 0) {
@@ -768,7 +768,7 @@ MATCH static void Fairy_DrawOverview(void) {
     Fairy_DrawOverviewGrid(0x14, 0x2D);
     UI_WindowDrawOutline(0x20, 0x38, 0xA8, 0x10, 1);
 
-    count = Fairy_GetJobActive(FAIRY_JOB_IDLE);
+    count = Fairy_CountActiveJobs(FAIRY_JOB_IDLE);
     for (i = 0; i < count; i++) {
         Fairy_DrawPiece(0x24 + i * FAIRY_OVERVIEW_JOB_COLUMN_STEP, 0x3A, 1);
     }
@@ -777,7 +777,7 @@ MATCH static void Fairy_DrawOverview(void) {
         y = i * FAIRY_OVERVIEW_JOB_ROW_STEP;
         UI_WindowDrawOutline(0xF2, (s16)(y + 0x36), 0x30, 0x30, 1);
         Fairy_DrawPiece(0xEF, y + 0x33, i + 3);
-        active = Fairy_GetJobActive(FAIRY_JOB_HUNT + i);
+        active = Fairy_CountActiveJobs(FAIRY_JOB_HUNT + i);
         for (job = 0; job < active; job++) {
             column = job % FAIRY_OVERVIEW_JOB_COLUMNS;
             row    = job / FAIRY_OVERVIEW_JOB_COLUMNS;
@@ -799,7 +799,7 @@ MATCH static void Fairy_DrawOverview(void) {
                     Fairy_DrawRoomIcon(FAIRY_OVERVIEW_ROOM_X(i) + 0x22, FAIRY_OVERVIEW_ROOM_Y(i) + 0x6C, g_FairyRoomIcons[5] + D_801457A9[i][0]);
                 }
             }
-            active = Fairy_GetJobActive(i + 1);
+            active = Fairy_CountActiveJobs(i + 1);
             for (job = 1; job <= active; job++) {
                 Fairy_GetJobPos(&marker_x, &marker_y, (u8)(i + 1), job);
                 Fairy_DrawPiece(marker_x, marker_y, 1);
@@ -887,7 +887,7 @@ MATCH static void Fairy_DrawCursor(s32 x, s32 y, s32 bright) {
 
 /* Returns how many active jobs have the job type. */
 /* func_801D3A48 */
-MATCH static u8 Fairy_GetJobActive(u8 job_type) {
+MATCH static u8 Fairy_CountActiveJobs(u8 job_type) {
     s32 count = 0;
     s32 i;
 
@@ -1195,7 +1195,7 @@ MATCH static void Fairy_GetJobPos(s16* out_x, s16* out_y, s32 type, s32 ordinal)
     x     = base % 4 * 52 + 0x20;
     row   = base >> 2;
     y     = row * 61 + 0x6B;
-    slots = Fairy_GetJobActive(type);
+    slots = Fairy_CountActiveJobs(type);
     switch (slots) {
         case 2:
             slot = 2;
@@ -1237,7 +1237,7 @@ MATCH static s32 Fairy_MoveJob(s32 ordinal_offset) {
     committed = 0;
     switch (g_FairyCursorZone) {
         case FAIRY_CURSOR_ROOMS:
-            if (Fairy_GetJobActive(D_801D4E28) == 3) {
+            if (Fairy_CountActiveJobs(D_801D4E28) == 3) {
                 break;
             }
             if (D_801F286D[g_GameAreaId] < (s8)D_801D4E28) {
