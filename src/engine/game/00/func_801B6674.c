@@ -51,12 +51,14 @@ NON_MATCHING bool func_801B6674(void) {
             u32 x      = g_GameEntryPosX;
             u32 y      = g_GameEntryPosY;
             u8  facing = g_GameEntryFacing;
+            u8  pending;
 
             g_SaveData.return_point.x = SELF(Actor)->pos.x.fixed;
-            g_SaveData.return_point.pending += 1;
+            pending                   = g_SaveData.return_point.pending;
+            g_SaveData.return_point.y = SELF(Actor)->pos.y.fixed;
             g_AreaWalkFlags &= ~AREA_WALK_TRANSITION;
-            g_SaveData.return_point.y       = SELF(Actor)->pos.y.fixed;
             g_SaveData.return_point.area_id = g_GameAreaId;
+            g_SaveData.return_point.pending = pending + 1;
             Game_RequestAreaChange(area, x, y, facing);
         }
         return 1;
