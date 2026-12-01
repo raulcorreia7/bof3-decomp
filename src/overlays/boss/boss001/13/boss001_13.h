@@ -8,9 +8,9 @@
 /* The scratchpad work area is a PartyMember record in this image. */
 
 extern u8           D_800C217C[];
-extern u8           D_800C2188;
+extern u8           D_800C2188[];
 extern u8           D_800C2194[];
-extern u8           D_800C21A0;
+extern u8           D_800C21A0[];
 extern u16          D_800C21AC[];
 extern u16          D_800C21B4[];
 extern Callback     D_800C2204[];
@@ -38,5 +38,7 @@ void Boss_DoNothing_800C1E48(void);
 void func_800C1CE4(void);
 void func_800C1D24(void);
 void func_800C1DE0(void);
+
+void Battle_EnemyRunHpChange(void);
 
 #endif
