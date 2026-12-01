@@ -1,7 +1,7 @@
 /* area049: one source file; the bytes show no boundary inside this image. */
 #include "area049_13.h"
 
-#include "overlays/area/shared/AreaSprite.h"
+#include "shared/AreaSprite.h"
 
 static void Area_SparkScatter(void);
 static u8   Area_SparksDraw(void);

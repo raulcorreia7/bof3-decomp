@@ -7,7 +7,7 @@
 #include "overlays/scenario/scenario.h"
 #include "engine/game/00/game_00.h"
 #include "area/effects.h"
-#include "overlays/area/shared/AreaSprite.h"
+#include "shared/AreaSprite.h"
 #define SCRATCH_ROW_STRIDE 0x28
 #define SCRATCH_ROW_OFFSET 0x00
 
