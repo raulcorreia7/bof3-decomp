@@ -308,7 +308,8 @@ extern Callback        g_BattleItemTargetSideModeHandlers[4];
 extern Callback        g_BattleEquipChoiceModeHandlers[4];
 /* D_800B448C */
 extern Callback        g_BattleEquipItemModeHandlers[5];
-extern Callback        D_800B44A0[];
+/* D_800B44A0 */
+extern Callback        g_BattleEquipCommandModeHandlers[];
 extern u8              D_800B44B0[];
 extern u8              D_800B44B8[];
 /* D_800B44C8 */
@@ -357,8 +358,10 @@ extern u8              s_BattleAffinityLevelBonus[5];
 extern u8              D_800B4E99[5];
 extern u8              D_800B4E9E[5];
 extern DragonFormStats g_DragonFormStats[21];
-extern u8              D_800B5008[21][8];
-extern u16             D_800B51E8[4][2];
+/* D_800B5008 */
+extern u8              g_BattleFormAbilityIds[21][8];
+/* D_800B51E8 */
+extern u16             g_BattleEnemyPanelOrigins[4][2];
 
 extern u8          D_800B70AC[];
 extern PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
@@ -381,7 +384,8 @@ extern u8 g_BattleBossModule[];
 extern BattleSelection       g_BattleSelections[];
 extern BattleSelectionAction D_800B65FC[];
 extern u8                    D_800B6BF0[4];
-extern Callback              D_800B6BF4[];
+/* D_800B6BF4 */
+extern Callback              g_BattleEffectActorModeHandlers[];
 /* D_800B6C04 */
 extern u8                    g_BattlePanelUV[];
 /* D_800B6C28 */

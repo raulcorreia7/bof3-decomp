@@ -44,7 +44,7 @@ MATCH void func_800AE2D4(u32 selection) {
 
 /* func_800AE34C */
 MATCH void Battle_RunEffectMode(void) {
-    D_800B6BF4[SELF(PartyMember)->header.mode]();
+    g_BattleEffectActorModeHandlers[SELF(PartyMember)->header.mode]();
 }
 
 /* Starts the battle screen fade. */

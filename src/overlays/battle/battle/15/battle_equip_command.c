@@ -468,7 +468,7 @@ MATCH void Battle_CancelEquipItem(void) {
 }
 
 MATCH void Battle_RunEquipCommandMode(void) {
-    D_800B44A0[g_Battle.ui_mode]();
+    g_BattleEquipCommandModeHandlers[g_Battle.ui_mode]();
 }
 
 MATCH static void Battle_SetItemCommandTarget(void) {
