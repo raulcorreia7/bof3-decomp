@@ -95,10 +95,9 @@ MATCH s16 Area_HeightSample(s32 x, s32 y) {
     return corner[2] << 5;
 }
 
-#ifdef NON_MATCHING
 /* The height step at the 16.16 point (x, y) for one facing: 0 off the grid, the corner rise on a
  * half-cell edge, else the slope between the corners `mode` picks; byte 0 of the scratchpad says if it is one. */
-NON_MATCHING s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
+MATCH s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
     s8   corner[4];
     s8   first;
     s8   second;
@@ -128,7 +127,7 @@ NON_MATCHING s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
     u32  outside;
     u32  side;
     u32  facing;
-    u32  turn;
+    u8   odd_mode;
     s8*  heights;
     u32* cell;
     u8*  bundle;
@@ -196,11 +195,14 @@ NON_MATCHING s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
         return (s16)(first << 5);
     }
     g_ScratchPad.cells.bytes[0] = 1;
-    turn                        = mode;
-    if (mode & 1) {
+    /* FAKE: plain C differs by three rows; weight the mode test to keep the direction in its retail register. */
+    do {
+        odd_mode = mode & 1;
+    } while (0);
+    if (odd_mode) {
         s32 drop;
 
-        side = turn >> 1;
+        side = mode >> 1;
         top  = corner[side];
         if (corner[side] < corner[(side + 1) & 3]) {
             top = corner[(side + 1) & 3];
@@ -210,14 +212,11 @@ NON_MATCHING s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
     } else {
         s32 drop;
 
-        facing = turn >> 1;
+        facing = mode >> 1;
         drop   = corner[facing] - corner[(facing + 2) & 3];
         return (s16)(ABS(drop) * 32);
     }
 }
-#else
-INCLUDE_ASM(Area_HeightGet);
-#endif
 
 /* Latches the active mode's sub-state flag into g_AreaHeightOffsetEnabled. */
 MATCH void Area_HeightEnableOffset(void) {
