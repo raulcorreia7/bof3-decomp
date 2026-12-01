@@ -28,9 +28,7 @@ extern StepHandlers3 g_BMagicWeretigerImageStepHandlers;
 extern s8 D_801F138C[][2];
 
 /* One sprite cell's texture coordinates: u and v of the cell in the effect's texture page. */
-typedef Vec2U16 Magic064SpriteUv;
-
-extern Magic064SpriteUv D_801F13A4[];
+extern Vec2U16 D_801F13A4[];
 
 /* The record D_801F28B4 points at: a ring of line segments that spreads from its centre. */
 typedef struct Magic064Ring {

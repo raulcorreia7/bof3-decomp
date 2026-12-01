@@ -17,8 +17,6 @@
 
 #define GENE_OBJECT_SIZE        0x01
 
-#define CHRYSM_OBJECT_SIZE      0x01
-
 #define DRAGON_POINTERS_SIZE    0x28
 
 #define DRAGON_FORM_STATS_SIZE  0x0E
@@ -93,11 +91,6 @@ typedef struct Gene {
 } Gene;
 
 ASSERT_SIZE(Gene, GENE_OBJECT_SIZE);
-
-/* A Chrysm object has the layout of a Gene object. */
-typedef Gene Chrysm;
-
-ASSERT_SIZE(Chrysm, CHRYSM_OBJECT_SIZE);
 
 /* The ten per-gene pointers. Their owner and consumer are unverified. */
 typedef struct DragonPointers {
