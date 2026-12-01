@@ -586,3 +586,17 @@ MATCH static void BMagic_ShadowBreathMoteProject(void) {
     ((s16*)&g_BMagicShadowBreathMote->work[0])[0] = prim->x0;
     ((s16*)&g_BMagicShadowBreathMote->work[0])[1] = prim->y0;
 }
+
+Callback g_BMagicEffectModeHandlers[3] = {BMagic_ShadowBreathGlowUpdate, BMagic_ShadowBreathPillarUpdate, BMagic_ShadowBreathOrbUpdate};
+
+Callback g_BMagicShadowBreathGlowStepHandlers[4] = {Effect_CopyBattlerCoords, BMagic_ShadowBreathGlowGrow, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
+
+Callback g_BMagicShadowBreathPillarStepHandlers[4] = {BMagic_ShadowBreathPillarStart, Effect_CountUpTimersAndStep, BMagic_ShadowBreathPillarRise, BMagic_ShadowBreathPillarEnd};
+
+Callback g_BMagicShadowBreathOrbStepHandlers[4] = {BMagic_ShadowBreathOrbStart, BMagic_ShadowBreathOrbSeek, BMagic_ShadowBreathOrbBurst, Effect_TickOnTimerNegative};
+
+BMagicTint g_BMagicShadowBreathOrbTints[8] = {{0x0C, 0x0E}, {0x0A, 0x0C}, {0x08, 0x0A}, {0x06, 0x08}, {0x04, 0x06}, {0x03, 0x04}, {0x01, 0x02}, {0x01, 0x01}};
+
+Callback g_BMagicShadowBreathMoteModeHandlers[1] = {BMagic_ShadowBreathMoteUpdate};
+
+Callback g_BMagicShadowBreathMoteStepHandlers[4] = {BMagic_ShadowBreathMoteStart, BMagic_ShadowBreathMoteRise, BMagic_ShadowBreathMoteAccelerate, BMagic_ShadowBreathMoteEnd};
