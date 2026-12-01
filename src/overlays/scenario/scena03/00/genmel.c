@@ -213,7 +213,7 @@ MATCH static void Scene_GenmelPart2Run(void) {
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
             } else {
-                func_8019FA28(0x63, TO_COORD(6), TO_COORD(38), 0x80);
+                func_8019FA28(AREA_ID_MOUNT_BOUMORE_FIRST, TO_COORD(6), TO_COORD(38), AREA_ENTRY_MAP_LOADING);
                 g_ScenarioState.step = 3;
                 g_ScenarioState.flags_01 |= 1;
             }
@@ -318,7 +318,7 @@ MATCH static void Scene_GenmelPart2Run(void) {
             }
             break;
         case 17:
-            func_8019FA28(0x63, TO_COORD_HALF(6), TO_COORD(35), 0x83);
+            func_8019FA28(AREA_ID_MOUNT_BOUMORE_FIRST, TO_COORD_HALF(6), TO_COORD(35), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             g_GameRequestType    = GAME_NONE;
             g_GameEntryMode      = GAME_NONE;
             g_ScenarioState.step = 18;

@@ -1248,7 +1248,7 @@ MATCH void Battle_PartyPayCommandAp(void) {
     }
     battle_flags = &g_Battle.flags;
     *battle_flags |= 0x800;
-    g_Game.current->u.turn.command.type = 0;
+    g_Game.current->u.turn.command.type = BATTLE_COMMAND_EXAMINE;
     if ((D_801CA71C[g_Battle.action_id].mask & 0x800u) != 0u) {
         SELF(PartyMember)->header.step += 1;
     } else {
@@ -1358,7 +1358,7 @@ MATCH static void Battle_PartyResetToMode2(void) {
     work = g_Game.current;
     work->u.turn.damage_flags.volatile_value &= ~0x200u;
     if ((g_Battle.flags & BATTLE_STATE_REPRISAL_PENDING) == 0u) {
-        work->u.turn.command.type = 0;
+        work->u.turn.command.type = BATTLE_COMMAND_EXAMINE;
     }
 }
 

@@ -157,7 +157,7 @@ MATCH void func_801F3C24(void) {
                 *event_mode      = SCENE_EVENT_NONE;
                 g_SceneEventStep = 0;
                 SYS_SetFlag(event_mode + 0x63D, 70);
-                func_8019FA28(149, TO_COORD(28), TO_COORD(12), 128);
+                func_8019FA28(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(28), TO_COORD(12), AREA_ENTRY_MAP_LOADING);
             }
             break;
         case 10:

@@ -800,7 +800,7 @@ MATCH void Menu_DrawGenePanel(MenuPanelTask* task) {
             y -= 2;
         }
         UI_IconDraw(((u16)task->pos.vx + 7) & HALF_MASK, (y + 2) & HALF_MASK, 6, 0);
-        UI_TextDraw(((u16)task->pos.vx + 17), (s16)y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(D_801ED878[i] + 0x4171));
+        UI_TextDraw(((u16)task->pos.vx + 17), (s16)y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(D_801ED878[i] + 0x4171));
         if (task->v.rows.cursor == i) {
             y += 2;
         }
@@ -815,7 +815,7 @@ MATCH void Menu_DrawGenePanel(MenuPanelTask* task) {
                   *FAKE_VOLATILE_PTR(u8, style));
     title   = g_MenuGeneTitle;
     title_x = (Game_ReadCommand(title) & BYTE_MASK) * 4 - 78;
-    UI_TextDraw(((u16)task->pos.vx - title_x), ((u16)task->pos.vy + 7), 0, MENU_LABEL_LENGTH, title);
+    UI_TextDraw(((u16)task->pos.vx - title_x), ((u16)task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, title);
     UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, g_MenuGeneBarLeft, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, g_MenuGeneBarRight, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 0xA; i++) {

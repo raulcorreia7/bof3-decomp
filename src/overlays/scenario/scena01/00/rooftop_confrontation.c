@@ -80,14 +80,14 @@ MATCH static void Scene_RooftopConfrontationRun(void) {
                 g_ScenarioState.step = 0xE;
                 *flags |= 1;
                 SYS_SetFlag(g_SceneFlags, 9);
-                func_8019FA28(0x17, TO_COORD(0x48), TO_COORD(6), 0x87);
+                func_8019FA28(AREA_ID_MOUNT_GLAUS, TO_COORD(0x48), TO_COORD(6), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             }
             break;
         case 14:
             if (g_ScriptVars[0] == 0x14) {
                 g_ScriptVars[2]      = 4;
                 g_ScenarioState.step = 15;
-                func_8019FA28(0x17, TO_COORD(0x4B), TO_COORD(5), 0x88);
+                func_8019FA28(AREA_ID_MOUNT_GLAUS, TO_COORD(0x4B), TO_COORD(5), 0x88);
             }
             break;
         case 15:

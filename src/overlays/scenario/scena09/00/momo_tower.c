@@ -58,7 +58,7 @@ MATCH static void Scene_MomoTowerPart1Run(void) {
             g_AreaDrawFlags      = 0;
             g_ScenarioState.step = 6;
             SYS_SetFlag(g_SceneFlags, 0x1E);
-            func_8019FA28(0x77, 0xA8000, 0xB0000, 0x87);
+            func_8019FA28(AREA_ID_HIDDEN_FACTORY_HUGE_SLUG, 0xA8000, 0xB0000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             g_GamePrevSelection = 0x61;
             break;
         case 6:

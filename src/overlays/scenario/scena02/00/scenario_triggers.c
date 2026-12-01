@@ -751,7 +751,7 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
         g_ScriptVars[3]          = 0;
         g_ScenarioState.state_04 = 0x15;
         g_AreaDrawFlags          = 0;
-        func_8019FA28(3, TO_COORD(51), TO_COORD(20), 0x81);
+        func_8019FA28(AREA_ID_CEDAR_WOODS_BUNYAN, TO_COORD(51), TO_COORD(20), AREA_ENTRY_MAP_LOADING | FACING_UP);
         return 1;
     }
     if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_AREA) {
@@ -769,13 +769,13 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
                     g_ScriptVars[2]          = 0;
                     g_ScenarioState.step     = 0;
                     g_ScenarioState.state_04 = 8;
-                    func_8019FA28(0x1A, TO_COORD(7), TO_COORD(13), 0x80);
+                    func_8019FA28(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(7), TO_COORD(13), AREA_ENTRY_MAP_LOADING);
                 }
             } else if (SYS_TestFlag(g_SceneFlags, 0x34) && !SYS_TestFlag(g_SceneFlags, 0x35) && y == TO_COORD(8) && (u32)(x - TO_COORD(52)) <= TO_COORD_HALF(1)) {
                 g_ScenarioState.step     = 5;
                 g_ScriptVars[2]          = 0;
                 g_ScenarioState.state_04 = 8;
-                func_8019FA28(0x1A, TO_COORD(7), TO_COORD(13), 0x81);
+                func_8019FA28(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(7), TO_COORD(13), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GamePrevSelection = 0x1F;
             }
         }

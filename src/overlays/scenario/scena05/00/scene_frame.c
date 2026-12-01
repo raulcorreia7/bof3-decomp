@@ -424,7 +424,7 @@ MATCH static void func_801F8430(void) {
                 g_ScriptVars[2] = 1;
                 *step           = 2;
                 SYS_SetFlag(g_SceneFlags, 0);
-                func_8019FA28(0x44, 0x1D0000, 0x1E0000, 0x80);
+                func_8019FA28(AREA_ID_CAFE, 0x1D0000, 0x1E0000, AREA_ENTRY_MAP_LOADING);
             }
             break;
         case 2:

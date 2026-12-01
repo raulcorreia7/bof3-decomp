@@ -82,7 +82,7 @@ MATCH void Game_FishingEnd(void) {
 
     *ptr_503C = *ptr_503C + 1;
     func_801DE1C0();
-    UI_ModeSet(1u);
+    UI_ModeSet(UI_MODE_FADE_IN);
     Camera_Update();
     Area_SceneDraw();
     rect.w = 64;
@@ -117,9 +117,9 @@ MATCH void Game_FishingReturn(void) {
     }
     selection = g_SndBGMId;
     if (selection != GAME_NONE && g_GamePrevSelection != selection) {
-        SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, 100, 16);
+        SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, BGM_CUE_LEVEL_DEFAULT, 16);
     }
-    UI_ModeSet(0);
+    UI_ModeSet(UI_MODE_FADE_OUT);
     while (WINDOW_EFFECT_BUSY()) {
         Fishing_RunSceneFrame();
         SYS_ThreadWait(1);

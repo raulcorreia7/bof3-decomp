@@ -116,7 +116,7 @@ MATCH static void Battle_Reset(void) {
             }
             g_Game.members[slot].u.turn.damage_flags.value          = 0;
             g_Game.members[slot].u.turn.action_flags.volatile_value = 0;
-            g_Game.members[slot].u.turn.command.type                = 0;
+            g_Game.members[slot].u.turn.command.type                = BATTLE_COMMAND_EXAMINE;
             g_Game.members[slot].u.turn.counter                     = 0;
             g_Game.members[slot].charge_counter                     = 0;
             g_Game.members[slot].status_counter                     = 0;
