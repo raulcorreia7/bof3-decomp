@@ -339,7 +339,6 @@ extern u8                    D_80142CC0[];
 /* D_80143740 */
 extern u32                   g_AreaCellPackets[];
 /* SLUS-only state: overlays declare these addresses with their own views, so the registry does not emit them; g_SysThreads stays in sys/sched.h. */
-extern u_long                D_80143DB8;
 extern struct XF_HDR         g_LogoHeader;
 extern u8                    D_80143F48[];
 extern s16                   g_ScrollHeight[]; /* low half (+2) of the big-endian 0x80143F84 scroll word */
@@ -356,7 +355,6 @@ extern u16                   D_80145A54[];
 /* Text cursor cells: the draw-text entry seeds them and the line printer computes with them. */
 extern u16                   D_80145ACA;
 extern u16                   D_80145ACC;
-extern s32                   D_80145DA0;
 extern u8                    D_80145E9B[];
 extern s32                   D_80145EC4;
 extern u8                    D_8014626C[];
