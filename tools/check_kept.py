@@ -808,7 +808,8 @@ def main(argv: list[str]) -> int:
             merge(after_entities, scan(trees["after"], extra))
         # A renamed-to name may be declared in an untouched owner header.
         wanted = {
-            n for n in renaming.since(base, head).values()
+            n
+            for n in renaming.since(base, head).values()
             if n not in after_entities.functions and n not in after_entities.globals
         }
         owners = sorted(owner_files(trees["after"], wanted, set(changed) | set(extra)))
