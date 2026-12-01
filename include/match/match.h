@@ -116,16 +116,6 @@
 #define FAKE_NEW_BLOCK() ((void)0)
 #endif
 
-/* Old spellings, removed once every use is renamed. */
-#define FAKE_BARRIER()                FAKE_KEEP_ORDER()
-#define FAKE_ORDER_FENCE()            FAKE_NEW_BLOCK()
-#define FAKE_REG(type, name, reg)     FAKE_PIN_REG(type, name, reg)
-#define FAKE_VOLATILE_PTR(type, expr) FAKE_RELOAD_PTR(type, expr)
-#define FAKE_VOLATILE(type, x)        FAKE_RELOAD(type, x)
-#define FAKE_OPAQUE(x)                FAKE_HIDE_VALUE(x)
-#define FAKE_USE(x)                   FAKE_KEEP_LIVE(x)
-#define FAKE_STACK_PADS(type, n)      FAKE_STACK_PAD(type, n)
-
 /*
  * Declaration switches. A unit that needs a global declared with another type than
  * the shared header gives it defines one of these before its first include; the

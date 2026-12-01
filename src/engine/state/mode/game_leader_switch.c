@@ -89,7 +89,7 @@ MATCH static s32 func_801B1C18(s32 x, s32 y, s32 mode) {
 /* func_801B1E24 */
 MATCH void Game_LeaderSwitchGather(void) {
     /* FAKE: retail frame reserves 8 bytes no statement uses. */
-    FAKE_STACK_PADS(u8, 8);
+    FAKE_STACK_PAD(u8, 8);
     PartyMember* leader;
     PartyMember* member;
     s32          i;
