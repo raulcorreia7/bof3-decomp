@@ -23,3 +23,81 @@ Area_TriangleCross = { addr = 0x801F4158, type = "func", source = "cross product
 Area_ClearMessage = { addr = 0x801F41D8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearMessage_801F41EC = { addr = 0x801F41EC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 g_AreaModeHandlers = { addr = 0x801F4200, source = "table Area_RunMode dispatches by the scenario state" }
+g_Area024Exits = { addr = 0x801F4224, source = "Exit records of the area program, 12 bytes each, read by Area_RequestLinkAtCell through AreaLoad.exits." }
+g_Area024SetupStream = { addr = 0x801F4290, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
+g_Area024Script0 = { addr = 0x801F46F0, source = "Actor script 0, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script1 = { addr = 0x801F4704, source = "Actor script 1, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script2 = { addr = 0x801F4710, source = "Actor script 2, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script3 = { addr = 0x801F4784, source = "Actor script 3, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script4 = { addr = 0x801F47D0, source = "Actor script 4, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script5 = { addr = 0x801F47F8, source = "Actor script 5, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script6 = { addr = 0x801F4810, source = "Actor script 6, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script7 = { addr = 0x801F4820, source = "Actor script 7, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script8 = { addr = 0x801F4830, source = "Actor script 8, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script9 = { addr = 0x801F4840, source = "Actor script 9, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script10 = { addr = 0x801F4850, source = "Actor script 10, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script11 = { addr = 0x801F4860, source = "Actor script 11, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script12 = { addr = 0x801F487C, source = "Actor script 12, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script13 = { addr = 0x801F4898, source = "Actor script 13, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script14 = { addr = 0x801F48B4, source = "Actor script 14, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script15 = { addr = 0x801F48D0, source = "Actor script 15, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script16 = { addr = 0x801F4908, source = "Actor script 16, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script17 = { addr = 0x801F494C, source = "Actor script 17, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script18 = { addr = 0x801F497C, source = "Actor script 18, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script19 = { addr = 0x801F4988, source = "Actor script 19, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script20 = { addr = 0x801F498C, source = "Actor script 20, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script21 = { addr = 0x801F49AC, source = "Actor script 21, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script22 = { addr = 0x801F49BC, source = "Actor script 22, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script23 = { addr = 0x801F49D4, source = "Actor script 23, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script24 = { addr = 0x801F49E4, source = "Actor script 24, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script25 = { addr = 0x801F4A00, source = "Actor script 25, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script26 = { addr = 0x801F4A1C, source = "Actor script 26, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script27 = { addr = 0x801F4A2C, source = "Actor script 27, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script28 = { addr = 0x801F4A44, source = "Actor script 28, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script29 = { addr = 0x801F4A5C, source = "Actor script 29, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script30 = { addr = 0x801F4A74, source = "Actor script 30, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script31 = { addr = 0x801F4A8C, source = "Actor script 31, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script32 = { addr = 0x801F4AA4, source = "Actor script 32, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script33 = { addr = 0x801F4ABC, source = "Actor script 33, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script34 = { addr = 0x801F4AD4, source = "Actor script 34, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script35 = { addr = 0x801F4AEC, source = "Actor script 35, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script36 = { addr = 0x801F4B08, source = "Actor script 36, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script37 = { addr = 0x801F4B24, source = "Actor script 37, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script38 = { addr = 0x801F4B40, source = "Actor script 38, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script39 = { addr = 0x801F4B48, source = "Actor script 39, run by Script_Run through AreaLoad.scripts." }
+g_Area024Script40 = { addr = 0x801F4B50, source = "Actor script 40, run by Script_Run through AreaLoad.scripts." }
+g_Area024Scripts = { addr = 0x801F4B70, source = "Table of the area actor scripts, indexed by ScriptState.script_index." }
+g_Area024Scripts14Entry0 = { addr = 0x801F4C14, source = "Actor script 0 of the AreaLoad.scripts_14 list; no reader found." }
+g_Area024Scripts14Entry1 = { addr = 0x801F4C18, source = "Actor script 1 of the AreaLoad.scripts_14 list; no reader found." }
+g_Area024Scripts14Entry2 = { addr = 0x801F4C1C, source = "Actor script 2 of the AreaLoad.scripts_14 list; no reader found." }
+g_Area024Scripts14Entry3 = { addr = 0x801F4C20, source = "Actor script 3 of the AreaLoad.scripts_14 list; no reader found." }
+g_Area024Scripts14Entry4 = { addr = 0x801F4C24, source = "Actor script 4 of the AreaLoad.scripts_14 list; no reader found." }
+g_Area024Scripts14Entry5 = { addr = 0x801F4C28, source = "Actor script 5 of the AreaLoad.scripts_14 list; no reader found." }
+g_Area024Scripts14Entry6 = { addr = 0x801F4C2C, source = "Actor script 6 of the AreaLoad.scripts_14 list; no reader found." }
+g_Area024Scripts14Entry7 = { addr = 0x801F4C30, source = "Actor script 7 of the AreaLoad.scripts_14 list; no reader found." }
+g_Area024Scripts14Entry8 = { addr = 0x801F4C34, source = "Actor script 8 of the AreaLoad.scripts_14 list; no reader found." }
+g_Area024ActorIndexScript0 = { addr = 0x801F4C38, source = "Actor script 0 of the AreaLoad.actor_indices list." }
+g_Area024ActorIndexScript1 = { addr = 0x801F4C70, source = "Actor script 1 of the AreaLoad.actor_indices list." }
+g_Area024ActorIndexScript2 = { addr = 0x801F4CAC, source = "Actor script 2 of the AreaLoad.actor_indices list." }
+g_Area024ActorIndexScript3 = { addr = 0x801F4CC8, source = "Actor script 3 of the AreaLoad.actor_indices list." }
+g_Area024ActorIndexScript4 = { addr = 0x801F4CDC, source = "Actor script 4 of the AreaLoad.actor_indices list." }
+g_Area024ActorIndexScript5 = { addr = 0x801F4CEC, source = "Actor script 5 of the AreaLoad.actor_indices list." }
+g_Area024ActorIndexScript6 = { addr = 0x801F4CF0, source = "Actor script 6 of the AreaLoad.actor_indices list." }
+g_Area024ActorIndexScript7 = { addr = 0x801F4D00, source = "Actor script 7 of the AreaLoad.actor_indices list." }
+g_Area024ActorIndexScript8 = { addr = 0x801F4D08, source = "Actor script 8 of the AreaLoad.actor_indices list." }
+g_Area024Scripts14 = { addr = 0x801F4D10, source = "Second actor script list of the area program (AreaLoad.scripts_14); no reader found." }
+g_Area024ActorIndices = { addr = 0x801F4D34, source = "Actor script list indexed by the SET_RECORD_INDEX operand and the party slot (AreaLoad.actor_indices)." }
+g_Area024CameraScript0 = { addr = 0x801F4D58, source = "Camera script 0 of the area program." }
+g_Area024CameraScript1 = { addr = 0x801F4D68, source = "Camera script 1 of the area program." }
+g_Area024CameraScript2 = { addr = 0x801F4D7C, source = "Camera script 2 of the area program." }
+g_Area024CameraScript3 = { addr = 0x801F4D84, source = "Camera script 3 of the area program." }
+g_Area024CameraScript4 = { addr = 0x801F4D90, source = "Camera script 4 of the area program." }
+g_Area024CameraScript5 = { addr = 0x801F4D9C, source = "Camera script 5 of the area program." }
+g_Area024CameraScripts = { addr = 0x801F4DA4, source = "Table of the camera scripts of the area program, read by the actor move code through AreaLoad.camera_scripts." }
+g_Area024DefRow0Setup = { addr = 0x801F5A64, source = "Actor definition rows of the area program, read by the actor spawn code through AreaLoad.def_rows." }
+g_Area024DefRow0Pointer = { addr = 0x801F5A68, source = "Bytes 4 to 7 of actor definition row 0, a pointer into the area tail (AreaLoad.def_rows)." }
+g_Area024DefRow1Setup = { addr = 0x801F5A6C, source = "Bytes 0 to 3 of actor definition row 1, the scratchpad setup the row copies (AreaLoad.def_rows)." }
+g_Area024DefRow1Pointer = { addr = 0x801F5A70, source = "Bytes 4 to 7 of actor definition row 1, a pointer into the area tail (AreaLoad.def_rows)." }
+g_Area024DefRow2Setup = { addr = 0x801F5A74, source = "Bytes 0 to 3 of actor definition row 2, the scratchpad setup the row copies (AreaLoad.def_rows)." }
+g_Area024DefRow2Pointer = { addr = 0x801F5A78, source = "Bytes 4 to 7 of actor definition row 2, a pointer into the area tail (AreaLoad.def_rows)." }
+g_Area024RoutePoints = { addr = 0x801F5A7C, source = "Route points of the area program (x, y, z as u16), read by the area route move through AreaLoad.route_points." }
