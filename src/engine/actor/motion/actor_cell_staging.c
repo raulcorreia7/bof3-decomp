@@ -79,7 +79,7 @@ MATCH void func_801B146C(void) {
             if ((Area_CellGetCode(COORD_INT(work_c->pos.x), COORD_INT(work_c->pos.y)) & BYTE_MASK) == 0xAF) {
                 Actor_RequestRoute(SELF(Actor)->direction);
                 Game_RequestAreaChange(g_GameEntryAreaId, g_GameEntryPosX, g_GameEntryPosY, g_GameEntryFacing);
-                g_GameEntryMode   = 0;
+                g_GameEntryMode   = UI_MODE_FADE_OUT;
                 g_GameRequestType = 0xC;
                 return;
             }

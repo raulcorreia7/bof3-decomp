@@ -2,7 +2,7 @@
 #include "scena06_00.h"
 
 MATCH void func_801FCD38(void) {
-    switch (g_EmiLoadedCharacterIndex & 0x7F) {
+    switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
         case 0:
             func_801C1E3C(3);
             Scene_RunScenario(1);
@@ -452,7 +452,7 @@ MATCH static s32 func_801FDEA4(void) {
 
 /* func_801FDFFC */
 MATCH static void Party_LoadAndJoinRyuYoungMomo(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);
     Party_MemberJoin(CHAR_ID_MOMO);
@@ -461,7 +461,7 @@ MATCH static void Party_LoadAndJoinRyuYoungMomo(void) {
 
 /* func_801FE048 */
 MATCH static void Party_LoadAndJoinMomo(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_MOMO);
     Party_LoadPalettes();
@@ -469,7 +469,7 @@ MATCH static void Party_LoadAndJoinMomo(void) {
 
 /* func_801FE08C */
 MATCH static void Party_LoadAndJoinNinaYoung(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
     Party_LoadPalettes();
@@ -477,7 +477,7 @@ MATCH static void Party_LoadAndJoinNinaYoung(void) {
 
 /* func_801FE0D0 */
 MATCH static void Party_LoadAndJoinNinaYoungMomo(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
     Party_MemberJoin(CHAR_ID_MOMO);
@@ -498,7 +498,7 @@ MATCH static void Party_JoinPeco(void) {
 
 /* func_801FE198 */
 MATCH static void Party_LoadAndJoinGarr(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_GARR);
 }
@@ -509,7 +509,7 @@ MATCH static void Scene_JoinNina_801FE1D4(void) {
 
 /* func_801FE210 */
 MATCH static void Party_LoadAndJoinNinaYoungGarr(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
     Party_MemberJoin(CHAR_ID_GARR);

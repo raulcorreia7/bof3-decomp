@@ -16,7 +16,7 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
     u8*      types;
     Ability* ability;
 
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, 0, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
     /* The ability stock begins 0xB1A bytes past the window style the panel block opens with. */
     types = MEM_PTR(u8, CHARACTER_BLOCK) + 0xB1A + (UI_ScrollList(&task->v.rows.first, &row_offset, &count, MEM_PTR(u8, &task->flags)) & BYTE_MASK);
     y     = task->pos.vy + (s8)row_offset;
@@ -47,10 +47,10 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShopLine1Run, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShopLine2Run, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 10; i++) {
-        UI_SpriteDraw(task->pos.vx + (i + 5) * 8, task->pos.vy, 1, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + (i + 5) * 8, task->pos.vy, UI_SPRITE_FRAME_TOP_EDGE, UI_SPRITE_ALT_PAGE);
     }
     for (i = 0; i < 15; i++) {
-        UI_SpriteDraw(task->pos.vx, task->pos.vy + (i + 3) * 8, 4, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx, task->pos.vy + (i + 3) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 24, 0x16, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 12; i++) {
@@ -82,7 +82,7 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
     u8       flags;
     u8       n;
 
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 146, 160, 0, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 146, 160, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
     n    = 0;
     y    = task->pos.vy;
     list = &CHARACTER_BLOCK->records[task->v.skills.member][DECOMP_OFFSETOF(Character, abilities.skill)];
@@ -117,19 +117,19 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
         task->flags = flags - MENU_LIST_FRAME_STEP;
     }
     for (n = 0; n < 9; n++) {
-        UI_SpriteDraw(task->pos.vx + (n + 5) * 8, task->pos.vy, 1, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + (n + 5) * 8, task->pos.vy, UI_SPRITE_FRAME_TOP_EDGE, UI_SPRITE_ALT_PAGE);
     }
     for (n = 0; n < 17; n++) {
-        UI_SpriteDraw(task->pos.vx, task->pos.vy + (n + 3) * 8, 4, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx, task->pos.vy + (n + 3) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 24, 0x20, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 24, UI_SPRITE_FRAME_RIGHT_TOP, UI_SPRITE_ALT_PAGE);
     for (n = 0; n < 15; n++) {
-        UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + (n + 4) * 8, 0x21, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + (n + 4) * 8, UI_SPRITE_FRAME_RIGHT_EDGE, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(task->pos.vx, task->pos.vy + 160, 5, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 152, 0x22, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx, task->pos.vy + 160, UI_SPRITE_FRAME_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 152, UI_SPRITE_FRAME_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
     for (n = 0; n < 16; n++) {
-        UI_SpriteDraw(task->pos.vx + (n + 1) * 8, task->pos.vy + 160, 6, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + (n + 1) * 8, task->pos.vy + 160, UI_SPRITE_FRAME_BOTTOM_EDGE, UI_SPRITE_ALT_PAGE);
     }
 }
 
@@ -223,7 +223,7 @@ MATCH void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y) {
     base_y = y;
 
     scaled_y = TO_COORD(y);
-    UI_WindowDraw(x + 3, y + 3, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, 0, g_WindowStyle);
+    UI_WindowDraw(x + 3, y + 3, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     y += 4;
     UI_TextDraw(x + 4, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, D_801E5D38);
     value = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 0);

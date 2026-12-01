@@ -376,7 +376,7 @@ MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
         } else if (SYS_TestFlag(g_SceneFlags, 5) == 0 && (u32)(x - TO_COORD_HALF(85)) <= TO_COORD(1) && (u32)(y - TO_COORD(28)) <= TO_COORD_HALF(1)) {
             Game_SetScriptActive();
             g_GameFlags = (g_GameFlags ^ 6) & 0xFF7F;
-            func_8019FA28(8, TO_COORD(52), TO_COORD_HALF(23), 0x83);
+            func_8019FA28(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, TO_COORD(52), TO_COORD_HALF(23), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             return 1;
         }
     }
@@ -401,7 +401,7 @@ MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
             Game_SetScriptActive();
             g_ScriptVars[0] = 0;
             g_ScriptVars[2] = 7;
-            func_8019FA28(23, TO_COORD(24), TO_COORD(24), 0x82);
+            func_8019FA28(AREA_ID_MOUNT_GLAUS, TO_COORD(24), TO_COORD(24), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             return 1;
         }
     }
@@ -411,7 +411,7 @@ MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
                 if ((u32)(y - TO_COORD_HALF(31)) <= COORD_HALF && (u32)(x - TO_COORD(81)) <= TO_COORD(1)) {
                     g_ScriptVars[0]      = 0;
                     g_ScenarioState.step = 8;
-                    func_8019FA28(22, TO_COORD_HALF(5), TO_COORD(20), 0x80);
+                    func_8019FA28(AREA_ID_NUE_CAVE, TO_COORD_HALF(5), TO_COORD(20), AREA_ENTRY_MAP_LOADING);
                     return 1;
                 }
             } else if (SYS_TestFlag(g_SceneFlags, 15) == 0) {
@@ -419,7 +419,7 @@ MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
                     Game_SetScriptActive();
                     g_ScriptVars[0]      = 0;
                     g_ScenarioState.step = 11;
-                    func_8019FA28(22, TO_COORD(69), TO_COORD_HALF(11), 0x81);
+                    func_8019FA28(AREA_ID_NUE_CAVE, TO_COORD(69), TO_COORD_HALF(11), AREA_ENTRY_MAP_LOADING | FACING_UP);
                     return 1;
                 }
             } else {
@@ -459,7 +459,7 @@ MATCH static s32 Scene_BunyanPlateBegin(void) {
 /* func_801FE10C */
 MATCH static void Scene_InitOpeningParty(void) {
     g_Characters[g_CharSlot[10]].party_flags &= ~PARTY_FLAG_JOINED;
-    EMI_PartyLoadArchives(CHAR_ID_RYU_PAJAMAS, CHAR_ID_TEEPO, CHAR_ID_REI, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_PAJAMAS, CHAR_ID_TEEPO, CHAR_ID_REI, EMI_FAMILY_PL);
     g_Game.party_size                        = 0;
     g_Characters[g_CharSlot[9]].character_id = CHAR_ID_RYU_PAJAMAS;
     Party_MemberJoin(CHAR_ID_RYU_PAJAMAS);
@@ -468,7 +468,7 @@ MATCH static void Scene_InitOpeningParty(void) {
 /* func_801FE1B0 */
 MATCH static void Scene_SetPartyRyuTeepoRei(void) {
     g_Characters[g_CharSlot[0]].character_id = CHAR_ID_RYU_YOUNG;
-    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_TEEPO, CHAR_ID_REI, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_TEEPO, CHAR_ID_REI, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);
     Party_MemberJoin(CHAR_ID_TEEPO);

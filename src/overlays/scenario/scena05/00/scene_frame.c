@@ -98,7 +98,7 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
     u32      outer_color;
     POLY_G4* prim;
 
-    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(0, 1, 0x3C0, 0) & HALF_MASK);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x3C0, 0) & 0xFFFF);
     Camera_SetMatrix(&matrix);
 
     outer_color = 0x80;
@@ -183,7 +183,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScenarioState.state_04 = 6;
             g_ScenarioState.step     = 0;
             SCRIPT_VARS_CLEAR_ALL();
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 2:
                     func_801C1E3C(3);
                     func_801C1DF0(5);
@@ -424,7 +424,7 @@ MATCH static void func_801F8430(void) {
                 g_ScriptVars[2] = 1;
                 *step           = 2;
                 SYS_SetFlag(g_SceneFlags, 0);
-                func_8019FA28(0x44, 0x1D0000, 0x1E0000, 0x80);
+                func_8019FA28(AREA_ID_CAFE, 0x1D0000, 0x1E0000, AREA_ENTRY_MAP_LOADING);
             }
             break;
         case 2:

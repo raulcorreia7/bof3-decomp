@@ -8,7 +8,7 @@ MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
     s32 base_x = overlay_x;
     s32 base_y = overlay_y;
 
-    UI_WindowDraw((base_x + 3) & HALF_MASK, (base_y + 3) & HALF_MASK, 125, 47, 0, g_WindowStyle);
+    UI_WindowDraw((base_x + 3) & HALF_MASK, (base_y + 3) & HALF_MASK, 125, 47, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     Menu_DrawPortrait((base_x + 6) & HALF_MASK, (base_y + 2) & HALF_MASK, 0U, 0U);
     UI_TextDraw((base_x + 59), (base_y + 25), (D_801ED105 != 0) * 2, CHARACTER_NAME_LENGTH, s_CampMenuState);
     UI_CursorDrawName((s16)(base_x + ((u32)D_801ED7DC * 8 + 0x3B)), (s16)(base_y + 0x25), 8, 0);
@@ -30,7 +30,7 @@ MATCH static void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
 
     memcpy(&labels, &D_801D0F00, sizeof(labels));
     base_y = grid_y;
-    UI_WindowDraw(grid_x & HALF_MASK, base_y, 272, 123, 0, g_WindowStyle);
+    UI_WindowDraw(grid_x & HALF_MASK, base_y, 272, 123, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     cell = g_NameEntryGrid[page & BYTE_MASK][0];
     y    = base_y + 6;
     for (row = 0; row < 8; row++) {
@@ -143,7 +143,7 @@ MATCH static s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     top  = y;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    UI_WindowDraw(x + CONTROLS_WINDOW_INSET, y + CONTROLS_WINDOW_INSET, CONTROLS_WINDOW_WIDTH, CONTROLS_WINDOW_HEIGHT, 0, g_WindowStyle);
+    UI_WindowDraw(x + CONTROLS_WINDOW_INSET, y + CONTROLS_WINDOW_INSET, CONTROLS_WINDOW_WIDTH, CONTROLS_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, CONTROLS_SPRITE_TPAGE_X, CONTROLS_SPRITE_TPAGE_Y));
     rect   = UI_SpriteGetRect(CONTROLS_SPRITE_ID, 1);

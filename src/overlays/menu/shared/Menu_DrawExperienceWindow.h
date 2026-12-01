@@ -14,7 +14,7 @@
         FAKE_STACK_PADS(u8, 24);                                                                                                                                                            \
                                                                                                                                                                                             \
         base = &g_WindowStyle;                                                                                                                                                              \
-        UI_WindowDraw((u16)(x + 3), (u16)(y + 3), MENU_EXPERIENCE_WINDOW_WIDTH, MENU_EXPERIENCE_WINDOW_HEIGHT, 0, base[0]);                                                                 \
+        UI_WindowDraw((u16)(x + 3), (u16)(y + 3), MENU_EXPERIENCE_WINDOW_WIDTH, MENU_EXPERIENCE_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, base[0]);                                             \
         index_off = index * PARTY_RECORD_STRIDE;                                                                                                                                            \
         base16    = base + CHARACTER_BLOCK_RECORDS;                                                                                                                                         \
         entryp    = base16 + index_off;                                                                                                                                                     \

@@ -41,7 +41,7 @@ MATCH void Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value) 
         }
 
         x += 5;
-    } while (g_UITextFormatBuffer[++index] != 0);
+    } while (g_UITextFormatBuffer[++index] != STRING_END);
 }
 
 /* renders the formatted capture count as a row of digit sprites,
@@ -68,7 +68,7 @@ MATCH void Battle_DrawNumber(s16 x, s16 y, u8 palette, u16 value) {
             GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
         }
         x += 8;
-    } while (g_UITextFormatBuffer[++i] != 0);
+    } while (g_UITextFormatBuffer[++i] != STRING_END);
 }
 
 /* func_801D9804 */

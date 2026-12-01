@@ -6,7 +6,7 @@
 MATCH static void Scene_DragnierSurfaceRun(void) {
     switch (g_ScenarioState.step) {
         case 0:
-            func_8019FA28(0x8F, 0x3A8000, 0x1F8000, 0x82);
+            func_8019FA28(AREA_ID_DRAGNIER_SURFACE, 0x3A8000, 0x1F8000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_ScenarioState.step = 1;
             break;
         case 1:
@@ -32,7 +32,7 @@ MATCH static void Scene_DragnierSurfaceRun(void) {
         case 3:
             if (g_ScriptVars[0] == 0xE) {
                 SYS_SetFlag(g_SceneFlags, 0x20);
-                func_8019FA28(0x8F, 0x98000, 0x518000, 0x28);
+                func_8019FA28(AREA_ID_DRAGNIER_SURFACE, 0x98000, 0x518000, 0x28);
                 g_ScenarioState.step = 4;
             }
             break;
@@ -40,7 +40,7 @@ MATCH static void Scene_DragnierSurfaceRun(void) {
             if (g_ScriptVars[0] == 0xD) {
                 SYS_SetFlag(g_SceneFlags, 0x11);
                 SYS_SetFlag(g_SceneFlags, 0x21);
-                func_8019FA28(0x8F, 0x350000, 0x330000, 0x84);
+                func_8019FA28(AREA_ID_DRAGNIER_SURFACE, 0x350000, 0x330000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                 g_GameRequestType    = GAME_NONE;
                 g_GamePrevSelection  = GAME_NONE;
                 g_ScenarioState.step = 5;
@@ -111,7 +111,7 @@ MATCH static void Scene_DragnierSurfaceRun(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 0x22);
                 SYS_ClearFlag(g_SceneFlags, 0x21);
-                func_8019FA28(0x8F, 0x90000, 0x4C0000, 0x85);
+                func_8019FA28(AREA_ID_DRAGNIER_SURFACE, 0x90000, 0x4C0000, AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 g_GameEntryMode      = GAME_NONE;
                 g_GameRequestType    = GAME_NONE;
                 g_ScenarioState.step = 13;
@@ -164,7 +164,7 @@ MATCH static void Scene_DragnierSurfaceRun(void) {
             if (g_ScriptVars[0] == 2) {
                 SYS_SetFlag(g_SceneFlags, 0x14);
                 SYS_ClearFlag(g_SceneFlags, 0x22);
-                func_8019FA28(0x8F, 0x78000, 0x508000, 0x88);
+                func_8019FA28(AREA_ID_DRAGNIER_SURFACE, 0x78000, 0x508000, 0x88);
                 g_GameEntryMode      = GAME_NONE;
                 g_GameRequestType    = GAME_NONE;
                 g_AreaDrawFlags      = 0;
@@ -180,7 +180,7 @@ MATCH static void Scene_DragnierSurfaceRun(void) {
         case 28:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 0x15);
-                func_8019FA28(0x8F, 0xC8000, 0x218000, 0x89);
+                func_8019FA28(AREA_ID_DRAGNIER_SURFACE, 0xC8000, 0x218000, 0x89);
                 g_ScenarioState.step = 29;
             }
             break;

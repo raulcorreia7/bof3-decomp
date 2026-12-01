@@ -146,7 +146,7 @@ MATCH void Menu_InnDrawChoiceWindow(s32 strip_x, s32 strip_y) {
 
     x = strip_x;
     y = strip_y;
-    UI_WindowDraw((x + 4), (y + 4), 82, 72, 0, g_WindowStyle);
+    UI_WindowDraw((x + 4), (y + 4), 82, 72, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     Menu_DrawPanelFrame(x, y, 9, 8);
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
         /* The inner u16 cast keeps the sum grouped as the retail code does. */
@@ -214,7 +214,7 @@ MATCH static void SAVE_FormatSlot(void) {
     u8 i;
 
     for (i = 0; i < 64; i++) {
-        g_UITextFormatBuffer[i] = 0;
+        g_UITextFormatBuffer[i] = STRING_END;
     }
     TEXT_Format(g_UITextFormatBuffer, D_801D0C98, D_801E5434[D_801E6108], D_801E5434[g_PlayClock.hours / 10], D_801E5434[g_PlayClock.hours % 10], D_801E5434[g_PlayClock.minutes / 10],
                 D_801E5434[g_PlayClock.minutes % 10], D_801E5434[g_Characters[CHAR_INDEX_RYU].level / 10], D_801E5434[*MEM_PTR(u8, SHOP_CLOCK_SECONDS_ADDR) % 10]);

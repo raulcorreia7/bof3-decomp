@@ -223,7 +223,7 @@ MATCH static void Scene_Mode2Run(void) {
             }
             g_GameFlags &= ~0x80;
             Game_RequestAreaChange(AREA_ID_ROCKET_LANDING, TO_COORD(14), TO_COORD(16), AREA_ENTRY_MAP_LOADING);
-            g_GameEntryMode      = 0;
+            g_GameEntryMode      = UI_MODE_FADE_OUT;
             g_ScenarioState.step = 22;
             break;
         case 22:
@@ -327,7 +327,7 @@ MATCH static void Scene_Mode2Begin(void) {
 
 /* func_801FA0B4 */
 MATCH static void Party_ResetToRyuNinaYoung(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     g_PartyFieldOrder     = GAME_NONE;
     D_80144F5B            = 255;
     D_80144F5C            = 255;

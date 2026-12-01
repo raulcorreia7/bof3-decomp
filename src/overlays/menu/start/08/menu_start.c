@@ -121,7 +121,7 @@ NON_MATCHING void func_801D0F2C(u8 start) {
     }
     g_SaveData.found_genes = D_801EBA44[start].unk_58;
     if (D_801EBA44[start].unk_58 != 0) {
-        Char_AbilityAdd(0x97, D_80181B17, 0, 0);
+        Char_AbilityAdd(ABILITY_ACCESSION, D_80181B17, 0, 0);
     }
     for (i = 0; i < 3; i++) {
         D_801454F4[i][0] = 0;

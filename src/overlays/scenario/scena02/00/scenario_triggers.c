@@ -75,13 +75,13 @@ MATCH static void func_801FB868(void) {
         case 5:
             g_ScriptVars[0] = 0x37;
             switch (g_PartyFieldOrder[0]) {
-                case 0:
+                case CHAR_ID_RYU_YOUNG:
                     Scene_SetupParty(0x10);
                     break;
-                case 3:
+                case CHAR_ID_TEEPO:
                     Scene_SetupParty(0x1A);
                     break;
-                case 4:
+                case CHAR_ID_REI:
                     Scene_SetupParty(0x19);
                     break;
             }
@@ -140,23 +140,23 @@ MATCH static void func_801FB868(void) {
             break;
         case 25:
             switch (g_Game.members[0].facing) {
-                case 0:
+                case FACING_UP_LEFT:
                     Scene_SetupParty(0x16);
                     g_ScenarioState.step = 0x1A;
                     break;
-                case 1:
+                case FACING_UP:
                     Scene_SetupParty(0x14);
                     g_ScenarioState.step = 0x1A;
                     break;
-                case 2:
+                case FACING_UP_RIGHT:
                     Scene_SetupParty(0x17);
                     g_ScenarioState.step = 0x1A;
                     break;
-                case 3:
+                case FACING_RIGHT:
                     Scene_SetupParty(0x13);
                     g_ScenarioState.step = 0x1A;
                     break;
-                case 7:
+                case FACING_LEFT:
                     Scene_SetupParty(0x15);
                     g_ScenarioState.step = 0x1A;
                     break;
@@ -751,7 +751,7 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
         g_ScriptVars[3]          = 0;
         g_ScenarioState.state_04 = 0x15;
         g_AreaDrawFlags          = 0;
-        func_8019FA28(3, TO_COORD(51), TO_COORD(20), 0x81);
+        func_8019FA28(AREA_ID_CEDAR_WOODS_BUNYAN, TO_COORD(51), TO_COORD(20), AREA_ENTRY_MAP_LOADING | FACING_UP);
         return 1;
     }
     if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_AREA) {
@@ -769,13 +769,13 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
                     g_ScriptVars[2]          = 0;
                     g_ScenarioState.step     = 0;
                     g_ScenarioState.state_04 = 8;
-                    func_8019FA28(0x1A, TO_COORD(7), TO_COORD(13), 0x80);
+                    func_8019FA28(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(7), TO_COORD(13), AREA_ENTRY_MAP_LOADING);
                 }
             } else if (SYS_TestFlag(g_SceneFlags, 0x34) && !SYS_TestFlag(g_SceneFlags, 0x35) && y == TO_COORD(8) && (u32)(x - TO_COORD(52)) <= TO_COORD_HALF(1)) {
                 g_ScenarioState.step     = 5;
                 g_ScriptVars[2]          = 0;
                 g_ScenarioState.state_04 = 8;
-                func_8019FA28(0x1A, TO_COORD(7), TO_COORD(13), 0x81);
+                func_8019FA28(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(7), TO_COORD(13), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GamePrevSelection = 0x1F;
             }
         }

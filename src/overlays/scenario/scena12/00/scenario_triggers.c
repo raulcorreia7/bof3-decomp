@@ -130,7 +130,7 @@ MATCH static void func_801FA7DC(void) {
             SND_SeqStop(0, 1);
             SYS_SetFlag(g_SceneFlags, 0x2C);
             Char_RebuildPartyStats();
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     SYS_SetFlag(g_SceneFlags, 0x32);
                     break;
@@ -314,7 +314,7 @@ MATCH static void func_801FAE04(void) {
                 break;
             }
             g_ScenarioState.step = 0x15;
-            switch (g_EmiLoadedCharacterIndex & 0x7F) {
+            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     SYS_SetFlag(g_SceneFlags, 0x32);
                     SYS_ClearFlag(g_SceneFlags, 0x33);
@@ -439,7 +439,7 @@ MATCH static void func_801FAE04(void) {
                     SYS_ClearFlag(g_SceneFlags, 0x3A);
                     break;
             }
-            func_8019FA28(0xBC, 0xC8000, 0xA8000, 0x95);
+            func_8019FA28(AREA_ID_BLACK_SHIP, 0xC8000, 0xA8000, 0x95);
             break;
         case 21:
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -743,7 +743,7 @@ MATCH static void func_801FB864(void) {
                 g_ScenarioState.state_04 = 0;
                 SYS_SetFlag(g_SceneFlags, 0x3F);
                 func_801A78F8();
-                func_8019FA28(0x7E, 0x500000, 0x1E0000, 4);
+                func_8019FA28(AREA_ID_KOMBINAT_ARRIVAL, 0x500000, 0x1E0000, FACING_DOWN_RIGHT);
             }
             break;
     }
@@ -1004,7 +1004,7 @@ MATCH static void Scene_JoinMomo_801FCF44(void) {
 
 /* func_801FD064 */
 MATCH static void Party_JoinGarrMomo(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_GARR, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_GARR, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_GARR);
     Party_MemberJoin(CHAR_ID_MOMO);

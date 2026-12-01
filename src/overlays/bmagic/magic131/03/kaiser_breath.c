@@ -168,9 +168,9 @@ MATCH static void BMagic_KaiserBreathLoadCharacter(void) {
         }
     } else {
         if (g_Battle.scroll_dir & 0x2) {
-            EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & 0x7F, 2);
+            EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_BPLU);
         } else {
-            EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & 0x7F, 1);
+            EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_BPLD);
         }
     }
     SELF(PartyMember)->header.mode += 1;
@@ -587,7 +587,7 @@ MATCH static void BMagic_KaiserBreathDrawRings(void) {
     u8        i;
     s16       angle;
 
-    tpage = getTPage(0, 1, 320, 256);
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_EFFECT, tpage);
 
     g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->unk_5D * 8;

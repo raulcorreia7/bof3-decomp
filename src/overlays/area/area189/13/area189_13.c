@@ -689,7 +689,7 @@ MATCH static void Area_DesertMapLeaderStart(void) {
     value = RANDOM_MASK(0x1F) + 0x96;
     count = Party_CountOrder(PARTY_ORDER_FIELD);
     for (i = 0; i < count; i++) {
-        if ((Char_CountEquipped(g_Game.members[i].character_index, EQUIP_GROUP_ACCESSORY, 0x15) & BYTE_MASK) != 0) {
+        if ((Char_CountEquipped(g_Game.members[i].character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_HOLY_MANTLE) & BYTE_MASK) != 0) {
             break;
         }
     }
@@ -697,7 +697,7 @@ MATCH static void Area_DesertMapLeaderStart(void) {
         value <<= 1;
     }
     for (i = 0; i < count; i++) {
-        if ((Char_CountEquipped(g_Game.members[i].character_index, EQUIP_GROUP_ACCESSORY, 0x14) & BYTE_MASK) != 0) {
+        if ((Char_CountEquipped(g_Game.members[i].character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_BELL_COLLAR) & BYTE_MASK) != 0) {
             break;
         }
     }

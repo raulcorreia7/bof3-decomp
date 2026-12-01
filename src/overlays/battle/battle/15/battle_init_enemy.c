@@ -17,7 +17,7 @@ MATCH void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y) {
 
     first = &g_BattleEnemyBattlers[enemy_slot];
     SELF_SET(first);
-    first->header.flags = 1;
+    first->header.flags = ACTOR_FLAG_IN_USE;
     record_id           = ENCOUNTER_ENEMIES[enemy_index & HALF_MASK].scene_record_id;
     if (record_id == 717 || record_id == 737) {
         SELF(EnemyBattler)->header.flags = 0x21;

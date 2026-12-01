@@ -27,17 +27,6 @@
 #define MENU_ABILITY_LIST_ICON_ENABLED  0
 #define MENU_ABILITY_LIST_ICON_DIMMED   1
 
-/* The frame sprites, by the edge they sit on. */
-#define MENU_LIST_SPRITE_TOP_EDGE       1
-#define MENU_LIST_SPRITE_LEFT_EDGE      4
-#define MENU_LIST_SPRITE_BOTTOM_LEFT    5
-#define MENU_LIST_SPRITE_BOTTOM_EDGE    6
-#define MENU_LIST_SPRITE_RIGHT_TOP      0x20
-#define MENU_LIST_SPRITE_RIGHT_EDGE     0x21
-#define MENU_LIST_SPRITE_BOTTOM_RIGHT   0x22
-#define MENU_LIST_SPRITE_MARK_LEFT      0x32
-#define MENU_LIST_SPRITE_MARK_RIGHT     0x34
-
 MATCH static void Menu_DrawAbilityList(MenuListPanel* panel) {
     volatile Ability* ability;
     u8*               list;
@@ -51,7 +40,7 @@ MATCH static void Menu_DrawAbilityList(MenuListPanel* panel) {
     u8                n;
 
     UI_WindowDraw((panel->pos.x + MENU_ABILITY_LIST_SHADOW_OFFSET) & HALF_MASK, (panel->pos.y + MENU_ABILITY_LIST_SHADOW_OFFSET) & HALF_MASK, MENU_ABILITY_LIST_WINDOW_WIDTH,
-                  MENU_ABILITY_LIST_WINDOW_HEIGHT, 0, CHARACTER_BLOCK->window_style);
+                  MENU_ABILITY_LIST_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
 
     n    = 0;
     list = Party_GetAbilities(panel->source.abilities.member, panel->source.abilities.type, 0);
@@ -97,27 +86,27 @@ MATCH static void Menu_DrawAbilityList(MenuListPanel* panel) {
     }
 
     for (n = 0; n < MENU_ABILITY_LIST_TOP_CELLS; n++) {
-        UI_SpriteDraw(panel->pos.x + (n + MENU_ABILITY_LIST_TOP_FIRST) * MENU_ABILITY_LIST_CELL, panel->pos.y, MENU_LIST_SPRITE_TOP_EDGE, MENU_ABILITY_LIST_SPRITE_FLAGS);
+        UI_SpriteDraw(panel->pos.x + (n + MENU_ABILITY_LIST_TOP_FIRST) * MENU_ABILITY_LIST_CELL, panel->pos.y, UI_SPRITE_FRAME_TOP_EDGE, MENU_ABILITY_LIST_SPRITE_FLAGS);
     }
     for (n = 0; n < MENU_ABILITY_LIST_SIDE_CELLS; n++) {
-        UI_SpriteDraw(panel->pos.x, panel->pos.y + (n + MENU_ABILITY_LIST_SIDE_FIRST) * MENU_ABILITY_LIST_CELL, MENU_LIST_SPRITE_LEFT_EDGE, MENU_ABILITY_LIST_SPRITE_FLAGS);
+        UI_SpriteDraw(panel->pos.x, panel->pos.y + (n + MENU_ABILITY_LIST_SIDE_FIRST) * MENU_ABILITY_LIST_CELL, UI_SPRITE_FRAME_LEFT_EDGE, MENU_ABILITY_LIST_SPRITE_FLAGS);
     }
 
-    UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_RIGHT_X, panel->pos.y + MENU_ABILITY_LIST_ROW_Y, MENU_LIST_SPRITE_RIGHT_TOP, MENU_ABILITY_LIST_SPRITE_FLAGS);
+    UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_RIGHT_X, panel->pos.y + MENU_ABILITY_LIST_ROW_Y, UI_SPRITE_FRAME_RIGHT_TOP, MENU_ABILITY_LIST_SPRITE_FLAGS);
     for (n = 0; n < MENU_ABILITY_LIST_RIGHT_CELLS; n++) {
-        UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_RIGHT_X, panel->pos.y + (n + MENU_ABILITY_LIST_RIGHT_FIRST) * MENU_ABILITY_LIST_CELL, MENU_LIST_SPRITE_RIGHT_EDGE,
+        UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_RIGHT_X, panel->pos.y + (n + MENU_ABILITY_LIST_RIGHT_FIRST) * MENU_ABILITY_LIST_CELL, UI_SPRITE_FRAME_RIGHT_EDGE,
                       MENU_ABILITY_LIST_SPRITE_FLAGS);
     }
 
-    UI_SpriteDraw(panel->pos.x, panel->pos.y + MENU_ABILITY_LIST_WINDOW_HEIGHT, MENU_LIST_SPRITE_BOTTOM_LEFT, MENU_ABILITY_LIST_SPRITE_FLAGS);
-    UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_RIGHT_X, panel->pos.y + MENU_ABILITY_LIST_WINDOW_HEIGHT - MENU_ABILITY_LIST_CELL, MENU_LIST_SPRITE_BOTTOM_RIGHT, MENU_ABILITY_LIST_SPRITE_FLAGS);
+    UI_SpriteDraw(panel->pos.x, panel->pos.y + MENU_ABILITY_LIST_WINDOW_HEIGHT, UI_SPRITE_FRAME_BOTTOM_LEFT, MENU_ABILITY_LIST_SPRITE_FLAGS);
+    UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_RIGHT_X, panel->pos.y + MENU_ABILITY_LIST_WINDOW_HEIGHT - MENU_ABILITY_LIST_CELL, UI_SPRITE_FRAME_BOTTOM_RIGHT, MENU_ABILITY_LIST_SPRITE_FLAGS);
 
     if (panel->unk_10 != 0) {
-        UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_CELL, panel->pos.y, MENU_LIST_SPRITE_MARK_LEFT, MENU_ABILITY_LIST_SPRITE_FLAGS);
-        UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_RIGHT_X, panel->pos.y, MENU_LIST_SPRITE_MARK_RIGHT, MENU_ABILITY_LIST_SPRITE_FLAGS);
+        UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_CELL, panel->pos.y, UI_SPRITE_MARK_LEFT, MENU_ABILITY_LIST_SPRITE_FLAGS);
+        UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_RIGHT_X, panel->pos.y, UI_SPRITE_MARK_RIGHT, MENU_ABILITY_LIST_SPRITE_FLAGS);
     }
 
     for (n = 0; n < MENU_ABILITY_LIST_SIDE_CELLS; n++) {
-        UI_SpriteDraw(panel->pos.x + (n + 1) * MENU_ABILITY_LIST_CELL, panel->pos.y + MENU_ABILITY_LIST_WINDOW_HEIGHT, MENU_LIST_SPRITE_BOTTOM_EDGE, MENU_ABILITY_LIST_SPRITE_FLAGS);
+        UI_SpriteDraw(panel->pos.x + (n + 1) * MENU_ABILITY_LIST_CELL, panel->pos.y + MENU_ABILITY_LIST_WINDOW_HEIGHT, UI_SPRITE_FRAME_BOTTOM_EDGE, MENU_ABILITY_LIST_SPRITE_FLAGS);
     }
 }

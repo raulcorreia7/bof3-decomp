@@ -96,7 +96,7 @@ MATCH void Battle_ReadCommandMenu(void) {
             }
         }
         ((PartyMember*)g_BattleMessageSlot)->u.turn.damage_flags.value = 0;
-        ((PartyMember*)g_BattleMessageSlot)->u.turn.command.type       = 0;
+        ((PartyMember*)g_BattleMessageSlot)->u.turn.command.type       = BATTLE_COMMAND_EXAMINE;
         return;
     }
     if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CONFIRM]) {

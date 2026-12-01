@@ -42,7 +42,7 @@ MATCH void Menu_SkillsChooseCommand(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active                = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx                = g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx + (s8)D_801ED648 * 0x30;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy                = g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vy + 4;
-    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = 0xFF;
+    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = GAME_NONE;
     buttons                                                       = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLright | PADLleft));
     old                                                           = D_801ED648;
     if (buttons & PADLleft) {
@@ -631,14 +631,14 @@ MATCH void Menu_ReorderSkills(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             cursor = Party_GetAbilities(rec->party_slot, rec->ability_group, 0) + rec->swap_cursor;
             Menu_SwapBytes_801D933C(cursor, Party_GetAbilities(rec->party_slot, rec->ability_group, 0) + rec->cursor);
-            rec->swap_cursor = 0xFF;
+            rec->swap_cursor = GAME_NONE;
         }
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         if (rec->swap_cursor == GAME_NONE) {
             D_80148652 -= 1;
         } else {
-            rec->swap_cursor = 0xFF;
+            rec->swap_cursor = GAME_NONE;
         }
     }
 }

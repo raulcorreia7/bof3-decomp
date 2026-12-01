@@ -594,7 +594,7 @@ MATCH static void Scene_Mode1Run(void) {
 
         case 4:
             if (g_ScriptVars[0] == 0x32) {
-                Char_AbilityAdd(0x97, g_CharSlot[0], 0, 0);
+                Char_AbilityAdd(ABILITY_ACCESSION, g_CharSlot[0], 0, 0);
                 SYS_SetFlag(&g_SaveData.found_genes, 0);
                 SYS_SetFlag(g_SceneFlags, 1);
                 Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(0x28), TO_COORD(0x35), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
@@ -636,7 +636,7 @@ MATCH static void Scene_Mode1Run(void) {
                 g_GameFlags |= 0x80;
                 Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD(0x29), TO_COORD(0x27), FACING_DOWN);
                 g_GameRequestType        = GAME_NONE;
-                g_GameEntryMode          = 0;
+                g_GameEntryMode          = UI_MODE_FADE_OUT;
                 g_ScenarioState.state_04 = 3;
                 g_ScenarioState.step     = 0;
             }

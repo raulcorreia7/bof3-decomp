@@ -1224,7 +1224,7 @@ MATCH static void Scene_Mode2Run(void) {
             if (--g_ScenarioState.timer_06 == 0) {
                 g_ScenarioState.flags_01 |= 1;
                 func_801C1DF0(0);
-                func_8019FA28(0xAF, 0x240000, 0x1E0000, 0x81);
+                func_8019FA28(AREA_ID_FAIRY_VILLAGE_DOLPHIN, 0x240000, 0x1E0000, AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GameArea.entry_mode   = GAME_NONE;
                 g_GameArea.request_type = GAME_NONE;
                 g_ScenarioState.step    = 6;

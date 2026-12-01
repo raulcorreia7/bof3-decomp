@@ -9,13 +9,13 @@ MATCH static void Scene_ZigBoatPart1Run(void) {
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             g_ScenarioState.step = 1;
             switch (g_Game.members[0].facing) {
-                case 6:
+                case FACING_DOWN_LEFT:
                     Scene_SetupParty(3);
                     break;
-                case 7:
+                case FACING_LEFT:
                     Scene_SetupParty(1);
                     break;
-                case 0:
+                case FACING_UP_LEFT:
                     Scene_SetupParty(4);
                     break;
             }

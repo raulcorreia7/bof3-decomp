@@ -76,7 +76,7 @@ MATCH s32 BMagic_SteroidsPickVariant(void) {
                 g_Battle.action_id = ABILITY_SPEED;
                 result             = 1;
                 break;
-            case 0x14:
+            case ABILITY_DISEMBOWEL:
             case 0x117:
                 g_Battle.action_id = ABILITY_MIGHT;
                 result             = 2;

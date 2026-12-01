@@ -41,7 +41,7 @@ MATCH void Party_LeaderStart(void) {
     g_Game.current->u.field.step.value       = 0;
     g_Game.current->u.field.mode.value       = 0;
     g_Game.current->status.field.flags.value = 0;
-    SELF(Actor)->script_record               = 0xFF;
+    SELF(Actor)->script_record               = GAME_NONE;
     if (g_GameRequestFlags & AREA_LOAD_FLAG_NO_ACTOR_SCRIPT) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
         SELF(Actor)->header.mode = 0xC;

@@ -17,7 +17,7 @@ MATCH void Area_Update(void) {
     s32       x1;
     s32       tpage;
 
-    tpage = getTPage(1, 0, 320, 256);
+    tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, -2, sizeof(DR_MODE));
     prim = GFX_CURSOR(POLY_FT4);

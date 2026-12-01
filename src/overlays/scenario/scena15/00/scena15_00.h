@@ -26,7 +26,6 @@ s32  Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
 extern Callback D_801FE5A0[];
 extern Callback D_801FE5B0[];
 extern Callback D_801FE5C0[];
-extern s32      D_801FE740;
 
 /* One textured cell of the scene's sprite sheet. */
 typedef struct Scena15SpriteCell {

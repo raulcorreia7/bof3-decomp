@@ -10,25 +10,25 @@ MATCH void Area_WalkTurnFromHighStep(s16 probe_x, s16 probe_y) {
         return;
     }
     if (Area_IsStepTooHigh(probe_x, probe_x, COORD_INT(SELF(Actor)->pos.y), (s16)(COORD_INT(SELF(Actor)->pos.y) + 1), 1) & BYTE_MASK) {
-        Actor_SnapFacing(4, 6, 5);
+        Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
     }
     if (SELF(Actor)->direction & 0x1) {
         return;
     }
     if (!(SELF(Actor)->direction & 0x4)) {
         if (Area_IsStepTooHigh(probe_x, probe_x, COORD_INT(SELF(Actor)->pos.y), probe_y, 1) & BYTE_MASK) {
-            Actor_SnapFacing(4, 6, 5);
+            Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
         }
     } else {
         if (Area_IsStepTooHigh(probe_x, probe_x, probe_y, (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), 1) & BYTE_MASK) {
-            Actor_SnapFacing(4, 6, 5);
+            Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
         }
     }
     if (SELF(Actor)->direction & 0x1) {
         return;
     }
     if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), (s16)(COORD_INT(SELF(Actor)->pos.x) + 1), probe_y, probe_y, 3) & BYTE_MASK) {
-        Actor_SnapFacing(2, 4, 3);
+        Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
     }
     route = SELF(Actor)->direction;
     if (route & 0x1) {
@@ -36,11 +36,11 @@ MATCH void Area_WalkTurnFromHighStep(s16 probe_x, s16 probe_y) {
     }
     if ((route == FACING_UP_LEFT) || (route == FACING_DOWN_LEFT)) {
         if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), probe_x, probe_y, probe_y, 3) & BYTE_MASK) {
-            Actor_SnapFacing(2, 4, 3);
+            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
         }
     } else {
         if (Area_IsStepTooHigh((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), probe_x, probe_y, probe_y, 3) & BYTE_MASK) {
-            Actor_SnapFacing(2, 4, 3);
+            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
         }
     }
 }

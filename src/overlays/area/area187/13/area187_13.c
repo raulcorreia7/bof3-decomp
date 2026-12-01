@@ -37,7 +37,7 @@ MATCH void func_801F2CDC(void) {
                 Scene_ClearEventState();
                 g_SaveData.return_point.pending = 0;
                 SYS_ClearFlag(state + 0x63C, 119);
-                func_8019FA28(g_SaveData.return_point.area_id, g_SaveData.return_point.x, g_SaveData.return_point.y, 4);
+                func_8019FA28(g_SaveData.return_point.area_id, g_SaveData.return_point.x, g_SaveData.return_point.y, FACING_DOWN_RIGHT);
             }
             break;
     }

@@ -24,7 +24,7 @@ MATCH void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index) {
     u8         i;
     base = &g_WindowStyle;
     y15  = panel_x + 5;
-    UI_WindowDraw((y15), ((panel_y + 3)), MENU_STAT_WINDOW_WIDTH, MENU_STAT_WINDOW_HEIGHT, 0, base[0]);
+    UI_WindowDraw((y15), ((panel_y + 3)), MENU_STAT_WINDOW_WIDTH, MENU_STAT_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, base[0]);
     xb     = panel_x + 0xB;
     y8     = panel_y + 8;
     entryp = (Character*)(&g_WindowStyle + 22 + palette_index * PARTY_RECORD_STRIDE);
@@ -68,7 +68,7 @@ MATCH void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon) {
     s32        align;
 
     base = &g_WindowStyle;
-    UI_WindowDraw((x + 3), (y + 3), MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, 0, base[0]);
+    UI_WindowDraw((x + 3), (y + 3), MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, base[0]);
     /* FAKE: the record base is formed straight from the byte symbol; folding the offset through the pointer local places the address pair too early. */
     record = (Character*)(&g_WindowStyle + 0x16) + entry;
     Menu_DrawPortrait((x + 86), (y + 0x2), record->character_id, ((record->status >> 6) & 2));

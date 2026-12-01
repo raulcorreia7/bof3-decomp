@@ -509,7 +509,7 @@ MATCH static void func_801EA1F0(MenuPanelTask* task) {
     s16 row;
     u8  i;
     u8* color;
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 101, (g_MenuSortLists[task->v.sort.list][0] * 16) + 25, 0, g_WindowStyle);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 101, (g_MenuSortLists[task->v.sort.list][0] * 16) + 25, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     UI_TextDraw((task->pos.vx + 39), (task->pos.vy + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuSortLabels[0]);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_MenuSortWindowHeader, UI_SPRITE_ALT_PAGE);
     group_index = task->v.sort.list;
@@ -784,7 +784,7 @@ MATCH void Menu_DrawGenePanel(MenuPanelTask* task) {
         D_801ED878[count] = 0;
         count++;
     }
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, 0, g_WindowStyle);
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     first  = UI_ScrollList(&task->v.rows.first, &scroll_y, &scroll_rows, &task->v.rows.scroll);
     /* FAKE: retail reads the scroll byte with lbu and sign-extends it by shifts; pure C best 6 hunks. */
     dy     = (s8)FAKE_VOLATILE(u8, scroll_y);
@@ -800,7 +800,7 @@ MATCH void Menu_DrawGenePanel(MenuPanelTask* task) {
             y -= 2;
         }
         UI_IconDraw(((u16)task->pos.vx + 7) & HALF_MASK, (y + 2) & HALF_MASK, 6, 0);
-        UI_TextDraw(((u16)task->pos.vx + 17), (s16)y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(D_801ED878[i] + 0x4171));
+        UI_TextDraw(((u16)task->pos.vx + 17), (s16)y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(D_801ED878[i] + 0x4171));
         if (task->v.rows.cursor == i) {
             y += 2;
         }
@@ -809,18 +809,20 @@ MATCH void Menu_DrawGenePanel(MenuPanelTask* task) {
     task->v.rows.mark = D_801ED878[task->v.rows.cursor];
     /* FAKE: keeps the window-style address in a saved register for both draws, as retail; pure C best 6 hunks. */
     style             = &g_WindowStyle;
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, 0, *FAKE_VOLATILE_PTR(u8, style));
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 146) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, 0, *FAKE_VOLATILE_PTR(u8, style));
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, UI_WINDOW_STYLE_PLAIN,
+                  *FAKE_VOLATILE_PTR(u8, style));
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 146) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, UI_WINDOW_STYLE_PLAIN,
+                  *FAKE_VOLATILE_PTR(u8, style));
     title   = g_MenuGeneTitle;
     title_x = (Game_ReadCommand(title) & BYTE_MASK) * 4 - 78;
-    UI_TextDraw(((u16)task->pos.vx - title_x), ((u16)task->pos.vy + 7), 0, MENU_LABEL_LENGTH, title);
+    UI_TextDraw(((u16)task->pos.vx - title_x), ((u16)task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, title);
     UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, g_MenuGeneBarLeft, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, g_MenuGeneBarRight, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 0xA; i++) {
-        UI_SpriteDraw(((u16)task->pos.vx + (i + 5) * 8), (u16)task->pos.vy, 1, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(((u16)task->pos.vx + (i + 5) * 8), (u16)task->pos.vy, UI_SPRITE_FRAME_TOP_EDGE, UI_SPRITE_ALT_PAGE);
     }
     for (i = 0; i < 0xF; i++) {
-        UI_SpriteDraw((u16)task->pos.vx, ((u16)task->pos.vy + (i + 3) * 8), 4, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw((u16)task->pos.vx, ((u16)task->pos.vy + (i + 3) * 8), UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(((u16)task->pos.vx + 144), ((u16)task->pos.vy + 24), 0x16, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 0xC; i++) {
@@ -831,7 +833,7 @@ MATCH void Menu_DrawGenePanel(MenuPanelTask* task) {
     for (i = 0; i < 0x11; i++) {
         UI_SpriteDraw(((u16)task->pos.vx + (i + 1) * 8), ((u16)task->pos.vy + 144), 0x1A, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(((u16)task->pos.vx + 8), (u16)task->pos.vy, 0x32, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(((u16)task->pos.vx + 8), (u16)task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw(((u16)task->pos.vx + 144), (u16)task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
     UI_ListDrawScrollbar(D_801ED878, task->v.rows.first, ((u16)task->pos.vx + 0x90), ((u16)task->pos.vy + 0x18), 9, 0x12, 0x74);
 }

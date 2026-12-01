@@ -20,7 +20,7 @@ MATCH void Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hid
 
     left = x;
     top  = y;
-    UI_WindowDraw(x + 4, y + 4, MENU_EQUIP_COMPARE_WINDOW_WIDTH, MENU_EQUIP_COMPARE_WINDOW_HEIGHT, 0, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(x + 4, y + 4, MENU_EQUIP_COMPARE_WINDOW_WIDTH, MENU_EQUIP_COMPARE_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
     chr   = (Character*)CHARACTER_BLOCK->records[index];
     stats = &chr->stats;
     UI_TextDraw(x + 32, y + 7, UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, chr->name);
@@ -78,11 +78,11 @@ MATCH void Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hid
 
     UI_SpriteDrawRun(left, top, g_MenuEquipCompareSprites, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 7; i++) {
-        UI_SpriteDraw(left, top + (i + 3) * 8, 4, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(left, top + (i + 3) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
         UI_SpriteDraw(left + 120, top + (i + 3) * 8, 8, UI_SPRITE_ALT_PAGE);
     }
     for (i = 0; i < 9; i++) {
-        UI_SpriteDraw(left, top + (i + 11) * 8, 4, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(left, top + (i + 11) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
         UI_SpriteDraw(left + 120, top + (i + 11) * 8, 8, UI_SPRITE_ALT_PAGE);
     }
     for (i = 0; i < 14; i++) {

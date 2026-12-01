@@ -442,32 +442,32 @@ MATCH static void Fishing_ShopDrawListWindow(u16 x, u16 y, u8 color) {
     s16 y2;
 
     UI_WindowDraw(x, (y + 1), 140, 160, (color | 0x80), g_WindowStyle);
-    Fishing_SetDrawMode(9, 1);
-    Fishing_DrawSprite(37, 1, x, y);
+    Fishing_SetDrawMode(9, GFX_LAYER_UI);
+    Fishing_DrawSprite(37, GFX_LAYER_UI, x, y);
 
     for (i = 0; i < 10; i++) {
         offset = i * 8 + 0x20;
-        Fishing_DrawSprite(38, 1, (x + offset), y);
+        Fishing_DrawSprite(38, GFX_LAYER_UI, (x + offset), y);
     }
 
-    Fishing_DrawSprite(39, 1, (x + 0x70), y);
+    Fishing_DrawSprite(39, GFX_LAYER_UI, (x + 0x70), y);
 
     x2 = x + 0x88;
-    Fishing_DrawSprite(40, 1, x2, y);
+    Fishing_DrawSprite(40, GFX_LAYER_UI, x2, y);
 
     y2 = y + 0x18;
     Fishing_DrawWindowFill(x, y2, 132, 0);
     Fishing_DrawWindowFill(x2, y2, 132, 1);
 
     y2 = y + 0x9C;
-    Fishing_DrawSprite(48, 1, x, y2);
+    Fishing_DrawSprite(48, GFX_LAYER_UI, x, y2);
 
     for (i = 0; i < 16; i++) {
         offset = i * 8 + 0x8;
-        Fishing_DrawSprite(49, 1, (x + offset), y2);
+        Fishing_DrawSprite(49, GFX_LAYER_UI, (x + offset), y2);
     }
 
-    Fishing_DrawSprite(50, 1, (x + 0x88), (y + 0x9C));
+    Fishing_DrawSprite(50, GFX_LAYER_UI, (x + 0x88), (y + 0x9C));
 }
 
 /* func_800F65A8 */
@@ -545,35 +545,35 @@ MATCH static void Fishing_ShopDrawNeededWindow(u16 x, u16 y) {
 
     UI_WindowDraw(x, (y + 1), 132, 66, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
 
-    Fishing_SetDrawMode(9, 1);
-    Fishing_DrawSprite(37, 1, x, y);
+    Fishing_SetDrawMode(9, GFX_LAYER_UI);
+    Fishing_DrawSprite(37, GFX_LAYER_UI, x, y);
 
     for (i = 0; i < 9; i++) {
         offset = i * 8 + 0x20;
-        Fishing_DrawSprite(38, 1, (x + offset), y);
+        Fishing_DrawSprite(38, GFX_LAYER_UI, (x + offset), y);
     }
 
-    Fishing_DrawSprite(39, 1, (x + 0x68), y);
+    Fishing_DrawSprite(39, GFX_LAYER_UI, (x + 0x68), y);
 
     x2 = x + 0x80;
-    Fishing_DrawSprite(40, 1, x2, y);
+    Fishing_DrawSprite(40, GFX_LAYER_UI, x2, y);
 
     y2 = y + 0x18;
     Fishing_DrawWindowFill(x, y2, 40, 0);
     Fishing_DrawWindowFill(x2, y2, 40, 1);
 
     y2 = y + 0x40;
-    Fishing_DrawSprite(48, 1, x, y2);
+    Fishing_DrawSprite(48, GFX_LAYER_UI, x, y2);
 
     i      = 0;
     offset = 8;
     do {
-        Fishing_DrawSprite(49, 1, (x + offset), y2);
+        Fishing_DrawSprite(49, GFX_LAYER_UI, (x + offset), y2);
         i += 1;
         offset += 8;
     } while (i < 15);
 
-    Fishing_DrawSprite(50, 1, (x + 0x80), (y + 0x40));
+    Fishing_DrawSprite(50, GFX_LAYER_UI, (x + 0x80), (y + 0x40));
 }
 
 /* func_800F6C5C */
@@ -615,28 +615,28 @@ MATCH static void Fishing_ShopDrawQuantityWindow(u16 x, u16 y) {
     s16 y2;
 
     UI_WindowDraw(x, y, 136, 54, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
-    Fishing_SetDrawMode(8, 1);
-    Fishing_DrawSprite(51, 1, x, y);
+    Fishing_SetDrawMode(8, GFX_LAYER_UI);
+    Fishing_DrawSprite(51, GFX_LAYER_UI, x, y);
 
     for (i = 0; i < 16; i++) {
         offset = i * 8 + 0x8;
-        Fishing_DrawSprite(52, 1, (x + offset), y);
+        Fishing_DrawSprite(52, GFX_LAYER_UI, (x + offset), y);
     }
 
-    Fishing_DrawSprite(53, 1, (x + 0x84), y);
+    Fishing_DrawSprite(53, GFX_LAYER_UI, (x + 0x84), y);
 
     y2 = y + 0x8;
     Fishing_DrawWindowFill(x, y2, 44, 2);
     Fishing_DrawWindowFill((x + 0x84), y2, 44, 3);
 
-    Fishing_DrawSprite(54, 1, x, (y + 0x34));
+    Fishing_DrawSprite(54, GFX_LAYER_UI, x, (y + 0x34));
 
     for (i = 0; i < 16; i++) {
         offset = i * 8 + 0x8;
-        Fishing_DrawSprite(55, 1, (x + offset), (y + 0x34));
+        Fishing_DrawSprite(55, GFX_LAYER_UI, (x + offset), (y + 0x34));
     }
 
-    Fishing_DrawSprite(56, 1, (x + 0x84), (y + 0x34));
+    Fishing_DrawSprite(56, GFX_LAYER_UI, (x + 0x84), (y + 0x34));
 }
 
 /* func_800F7094 */

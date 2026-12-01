@@ -79,7 +79,7 @@ MATCH void Area_PickEntryRequestType(void) {
         }
     }
     if (i == 11) {
-        g_GameRequestType = 1;
+        g_GameRequestType = UI_MODE_FADE_IN;
     }
 }
 

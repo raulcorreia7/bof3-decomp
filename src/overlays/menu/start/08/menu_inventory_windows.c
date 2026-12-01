@@ -21,7 +21,7 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
     u8  flags;
     u8  n;
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 154, 160, 0, g_WindowStyle);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 154, 160, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     text = Party_GetAbilities(task->v.abilities.member, task->v.abilities.ability_type, 0);
     y    = task->pos.vy;
     for (n = 0; n < 10; n++, y += 13, text++) {
@@ -55,23 +55,23 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
         task->v.abilities.tabs = flags - MENU_LIST_FRAME_STEP;
     }
     for (n = 0; n < 10; n++) {
-        UI_SpriteDraw(task->pos.vx + (n + 5) * 8, task->pos.vy, 1, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + (n + 5) * 8, task->pos.vy, UI_SPRITE_FRAME_TOP_EDGE, UI_SPRITE_ALT_PAGE);
     }
     for (n = 0; n < 17; n++) {
-        UI_SpriteDraw(task->pos.vx, task->pos.vy + (n + 3) * 8, 4, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx, task->pos.vy + (n + 3) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 24, 0x20, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 24, UI_SPRITE_FRAME_RIGHT_TOP, UI_SPRITE_ALT_PAGE);
     for (n = 0; n < 15; n++) {
-        UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + (n + 4) * 8, 0x21, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + (n + 4) * 8, UI_SPRITE_FRAME_RIGHT_EDGE, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(task->pos.vx, task->pos.vy + 160, 5, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 152, 0x22, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx, task->pos.vy + 160, UI_SPRITE_FRAME_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 152, UI_SPRITE_FRAME_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
     if ((s16)task->u.list.tabs != 0) {
-        UI_SpriteDraw(task->pos.vx + 8, task->pos.vy, 0x32, UI_SPRITE_ALT_PAGE);
-        UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, 0x34, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + 8, task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, UI_SPRITE_MARK_RIGHT, UI_SPRITE_ALT_PAGE);
     }
     for (n = 0; n < 17; n++) {
-        UI_SpriteDraw(task->pos.vx + (n + 1) * 8, task->pos.vy + 160, 6, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + (n + 1) * 8, task->pos.vy + 160, UI_SPRITE_FRAME_BOTTOM_EDGE, UI_SPRITE_ALT_PAGE);
     }
 }
 

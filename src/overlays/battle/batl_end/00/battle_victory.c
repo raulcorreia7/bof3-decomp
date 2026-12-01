@@ -29,7 +29,7 @@ MATCH static void Battle_VictoryExpSplit(void) {
     }
     TEXT_Format(g_TextVariables, D_801EEC04, g_Battle.outcome.reward_exp);
     g_BattleEventSlots[0].payload = UI_MessageGetText(5);
-    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & 0x7F, 0);
+    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
     g_Battle.ui_mode += 1;
 }
 
@@ -310,3 +310,8 @@ MATCH static void Battle_GrantQueuedItems(void) {
         g_Battle.ui_mode        = 0;
     }
 }
+
+Callback g_BattleVictoryStepHandlers[3]        = {Battle_DispatchVictoryExp, Battle_DispatchVictoryLevelUp, Battle_DispatchVictoryRewards};
+Callback g_BattleVictoryExpStepHandlers[5]     = {Battle_VictoryExpSplit, Battle_VictoryExpPanel, Battle_AdvanceUIModeOnPress, Battle_VictoryExpGive, Battle_WaitVictoryLoad};
+Callback g_BattleVictoryLevelUpStepHandlers[2] = {Battle_NextLevelUpMember, Battle_OpenLevelUpPanel};
+Callback g_BattleVictoryRewardsStepHandlers[4] = {Battle_EndVictoryScreen, Battle_VictoryRewardsWait, Battle_PayRewardZenny, Battle_GrantQueuedItems};

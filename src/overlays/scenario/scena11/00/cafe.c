@@ -85,7 +85,7 @@ MATCH static void Scene_CafeRun(void) {
         case 9:
             SELF_SET(&g_Game.members[0]);
             SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
-            if (SELF(Actor)->param.actor_slot != 0xFF) {
+            if (SELF(Actor)->param.actor_slot != GAME_NONE) {
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 3;

@@ -7,7 +7,7 @@ MATCH void Actor_StartFacingScript(void) {
     Actor* work;
     u8     flags;
 
-    SELF(Actor)->script_record = 0xFF;
+    SELF(Actor)->script_record = GAME_NONE;
     work                       = SELF(Actor);
     flags                      = work->option_flags;
     if (flags & ACTOR_OPT_ROUTE_LOCKED) {

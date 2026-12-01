@@ -80,7 +80,7 @@ MATCH void Fairy_DrawReportFrame(u16 x, u16 y) {
     s32 tpage;
     s16 row_y;
 
-    tpage = getTPage(0, 0, 832, 256);
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256);
     GFX_SET_DRAW_MODE(tpage);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
     for (i = 0; i < 16; i++) {

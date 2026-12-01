@@ -100,7 +100,7 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     /* FAKE: retail reserves 24 frame bytes between the outgoing arguments and the saved registers that no statement in the body uses. */
     FAKE_STACK_PADS(u8, 24);
 
-    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x65, 0x25, 0, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x65, 0x25, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
     character = (Character*)CHARACTER_BLOCK->records[index];
     text_x    = x;
     label_x   = text_x + 0x26;
@@ -187,7 +187,7 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
     u8       flags;
     u8       n;
 
-    UI_WindowDraw((panel->pos.vx + 3) & HALF_MASK, (panel->pos.vy + 3) & HALF_MASK, 154, 160, 0, g_WindowStyle);
+    UI_WindowDraw((panel->pos.vx + 3) & HALF_MASK, (panel->pos.vy + 3) & HALF_MASK, 154, 160, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     n    = 0;
     list = Party_GetAbilities(panel->group, panel->group_first, 0);
     y    = panel->pos.vy;
@@ -225,23 +225,23 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
         panel->unk_09 = flags - MENU_LIST_FRAME_STEP;
     }
     for (n = 0; n < 10; n++) {
-        UI_SpriteDraw(panel->pos.vx + (n + 5) * 8, panel->pos.vy, 1, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(panel->pos.vx + (n + 5) * 8, panel->pos.vy, UI_SPRITE_FRAME_TOP_EDGE, UI_SPRITE_ALT_PAGE);
     }
     for (n = 0; n < 17; n++) {
-        UI_SpriteDraw(panel->pos.vx, panel->pos.vy + (n + 3) * 8, 4, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(panel->pos.vx, panel->pos.vy + (n + 3) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(panel->pos.vx + 144, panel->pos.vy + 24, 0x20, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(panel->pos.vx + 144, panel->pos.vy + 24, UI_SPRITE_FRAME_RIGHT_TOP, UI_SPRITE_ALT_PAGE);
     for (n = 0; n < 15; n++) {
-        UI_SpriteDraw(panel->pos.vx + 144, panel->pos.vy + (n + 4) * 8, 0x21, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(panel->pos.vx + 144, panel->pos.vy + (n + 4) * 8, UI_SPRITE_FRAME_RIGHT_EDGE, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(panel->pos.vx, panel->pos.vy + 160, 5, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(panel->pos.vx + 144, panel->pos.vy + 152, 0x22, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(panel->pos.vx, panel->pos.vy + 160, UI_SPRITE_FRAME_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(panel->pos.vx + 144, panel->pos.vy + 152, UI_SPRITE_FRAME_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
     if (panel->message_id != 0) {
-        UI_SpriteDraw(panel->pos.vx + 8, panel->pos.vy, 0x32, UI_SPRITE_ALT_PAGE);
-        UI_SpriteDraw(panel->pos.vx + 144, panel->pos.vy, 0x34, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(panel->pos.vx + 8, panel->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(panel->pos.vx + 144, panel->pos.vy, UI_SPRITE_MARK_RIGHT, UI_SPRITE_ALT_PAGE);
     }
     for (n = 0; n < 17; n++) {
-        UI_SpriteDraw(panel->pos.vx + (n + 1) * 8, panel->pos.vy + 160, 6, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(panel->pos.vx + (n + 1) * 8, panel->pos.vy + 160, UI_SPRITE_FRAME_BOTTOM_EDGE, UI_SPRITE_ALT_PAGE);
     }
 }
 

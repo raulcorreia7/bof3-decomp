@@ -65,13 +65,13 @@ MATCH u32 Battle_ApplyDamage(u8 attacker_slot, u8 target_slot) {
     }
     if (attacker_slot < 3 && g_Game.members[attacker_slot].unk_13A[2] == 5 && damage != 0) {
         if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_SLEEP_SHELLS && !func_800A3DF8(attacker_slot, target_slot)) {
-            Battle_AddStatus(target_slot, 0x40);
+            Battle_AddStatus(target_slot, STATUS_SLEEPING);
         }
         if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_FLASH_SHELLS && !func_800A3DF8(attacker_slot, target_slot)) {
-            Battle_AddStatus(target_slot, 8);
+            Battle_AddStatus(target_slot, STATUS_BLIND);
         }
         if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_GAS_SHELLS && !func_800A3DF8(attacker_slot, target_slot)) {
-            Battle_AddStatus(target_slot, 0x20);
+            Battle_AddStatus(target_slot, STATUS_CONFUSED);
         }
     }
     return (s16)damage;
@@ -136,10 +136,10 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
         if (status & STATUS_SLEEPING) {
             *(volatile s16*)&D_801463DA |= 0x40;
             if (BATTLER_IS_PLAYER(target_slot)) {
-                Battle_CureStatus(g_Game.members[target_slot].slot, 0x40);
+                Battle_CureStatus(g_Game.members[target_slot].slot, STATUS_SLEEPING);
                 g_Game.members[target_slot].u.turn.counter = 0;
             } else {
-                Battle_CureStatus(ENEMY_COMBATANT(target_slot).slot, 0x40);
+                Battle_CureStatus(ENEMY_COMBATANT(target_slot).slot, STATUS_SLEEPING);
                 ENEMY_COMBATANT(target_slot).turn.counter = 0;
             }
             if (damage == 0) {
@@ -149,10 +149,10 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
         if (status & STATUS_CONFUSED) {
             *(volatile s16*)&D_801463DA |= 0x20;
             if (BATTLER_IS_PLAYER(target_slot)) {
-                Battle_CureStatus(g_Game.members[target_slot].slot, 0x20);
+                Battle_CureStatus(g_Game.members[target_slot].slot, STATUS_CONFUSED);
                 g_Game.members[target_slot].u.turn.counter = 0;
             } else {
-                Battle_CureStatus(ENEMY_COMBATANT(target_slot).slot, 0x20);
+                Battle_CureStatus(ENEMY_COMBATANT(target_slot).slot, STATUS_CONFUSED);
                 ENEMY_COMBATANT(target_slot).turn.counter = 0;
             }
             if (damage == 0) {
