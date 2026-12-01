@@ -1075,7 +1075,8 @@ extern s8*                        D_1F800010;
 void                              func_8015642C(u8* obj, s32 x, s32 y);
 void                              func_8015684C(u32* record, s32 cell_x, s32 cell_y);
 void                              func_801569B8(u8* record, s32 cell_x, s32 cell_y);
-void                              func_8015763C(void);
+/* func_8015763C */
+void                              Area_CellDrawNone(void);
 void                              func_80157644(u32* record);
 void                              func_801576A0(u32* record);
 void                              func_801576FC(u8* record);

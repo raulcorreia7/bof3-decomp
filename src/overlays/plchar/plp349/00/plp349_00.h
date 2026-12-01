@@ -35,7 +35,8 @@ void PlChar_RunTeepoRouteMode(void);
 void func_801CF544(void);
 void func_801CF554(void);
 
-void func_801B2D54(void);
+/* func_801B2D54 */
+void Actor_EndRoute(void);
 
 void PlChar_RunStepScriptTeepo(void);
 void PlChar_StartTurn(void);

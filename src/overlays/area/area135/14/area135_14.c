@@ -64,7 +64,7 @@ MATCH void func_801F2D20(void) {
     poly = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(poly);
 
-    func_801AC1DC(origin, work->vars[1]);
+    Area_GetRoutePointOffset(origin, work->vars[1]);
 
     setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);

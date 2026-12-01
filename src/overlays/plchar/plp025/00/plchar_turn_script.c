@@ -6,13 +6,13 @@ MATCH void PlChar_RunRyuRouteMode(void) {
     g_PlCharRyuRouteModeStepHandlers[SELF(Actor)->header.step]();
 }
 
-#include "overlays/plchar/shared/func_801CE448.h"
+#include "overlays/plchar/shared/PlChar_StartTurnRyu.h"
 
-#include "overlays/plchar/shared/func_801CE628.h"
+#include "overlays/plchar/shared/PlChar_RunStepScriptRyu.h"
 
 /* func_801CE72C */
 MATCH void PlChar_RunWalkInteractMode(void) {
     SYS_DISPATCH_TASK(g_PlCharWalkInteractModeHandlers, 2, g_Self);
 }
 
-#include "overlays/plchar/shared/func_801CE770.h"
+#include "overlays/plchar/shared/PlChar_StartFacingInteract.h"

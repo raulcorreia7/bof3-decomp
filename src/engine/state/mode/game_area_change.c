@@ -2,7 +2,7 @@
 #include "engine/game/00/game_00.h"
 #include "common/copy.h"
 
-static void func_8019FF88(s32 entry_mode, s32 entry_index, s32 entry_flags);
+static void Game_SetAreaEntry(s32 entry_mode, s32 entry_index, s32 entry_flags);
 
 MATCH void Game_RequestAreaChange(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing) {
     g_GameEntryAreaId = area_id;
@@ -88,15 +88,15 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     if (!(world_flags & AREA_WALK_MAP_LOADING)) {
         if (!(g_GameFlags & 0x800u)) {
             if (world_flags & 0x80u) {
-                func_8019FF88(1, entry_x, entry_y);
+                Game_SetAreaEntry(1, entry_x, entry_y);
             } else if (world_flags & 0x100u) {
-                func_8019FF88(2, entry_x, entry_y);
+                Game_SetAreaEntry(2, entry_x, entry_y);
             } else if (world_flags & 0x200u) {
-                func_8019FF88(3, entry_x, entry_y);
+                Game_SetAreaEntry(3, entry_x, entry_y);
             } else {
                 if (g_PartySize < 2u)
                     goto end;
-                func_8019FF88(0, entry_x, entry_y);
+                Game_SetAreaEntry(0, entry_x, entry_y);
                 if (!(g_GameFlags & 0x800u) && !(g_AreaWalkFlags & AREA_WALK_MAP_LOADING))
                     Area_CellSetPalette(g_AreaTargetCellX, g_AreaTargetCellY);
             }
@@ -118,7 +118,8 @@ end:
     g_AreaWalkFlags &= 0xEE7Fu;
 }
 
-MATCH static void func_8019FF88(s32 entry_mode, s32 entry_index, s32 entry_flags) {
+/* func_8019FF88 */
+MATCH static void Game_SetAreaEntry(s32 entry_mode, s32 entry_index, s32 entry_flags) {
     s32 i;
 
     if (entry_mode & BYTE_MASK) {

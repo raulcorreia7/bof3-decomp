@@ -623,7 +623,8 @@ void        Menu_ConfigChooseOption(void);
 void        Menu_ConfigChooseButtons(void);
 /* func_801E2408 */
 void        Menu_ConfigClose(void);
-extern void func_801E2668(s32 icon_type, s32 icon_x, s32 icon_y);
+/* func_801E2668 */
+extern void Menu_DrawConfigCommandRow(s32 icon_type, s32 icon_x, s32 icon_y);
 /* Menu_DrawConfigWindow */
 extern void Menu_DrawConfigWindow(s32 x, s32 y);
 u8*         Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_left, u8 glyph_right);

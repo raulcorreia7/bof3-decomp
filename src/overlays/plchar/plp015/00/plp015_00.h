@@ -17,7 +17,8 @@
 
 void PlChar_AdvanceScript(void);
 void PlChar_RunFacingInteract(void);
-void func_801CE770(void);
+/* func_801CE770 */
+void PlChar_StartFacingInteract(void);
 void PlChar_ClearModeIfSlotFree(void);
 void PlChar_StartSpawnedActorTurn(void);
 void PlChar_ClaimLinkSlot(void);
@@ -30,12 +31,15 @@ void PlChar_RunSpawnedActorTurnMode(void);
 void PlChar_RunWalkInteractMode(void);
 void PlChar_StartFreeFacing(void);
 
-void func_801B2D54(void);
+/* func_801B2D54 */
+void Actor_EndRoute(void);
 
 void PlChar_RunStepScript(void);
 void PlChar_StartTurn(void);
 void PlChar_StartTurnMomo(void);
-void func_801CE448(void);
-void func_801CE628(void);
+/* func_801CE448 */
+void PlChar_StartTurnRyu(void);
+/* func_801CE628 */
+void PlChar_RunStepScriptRyu(void);
 
 #endif

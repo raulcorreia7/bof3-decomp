@@ -17,17 +17,17 @@ MATCH void PlChar_ClearFieldMode(void) {
 /* func_801D02B0 */
 #include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
-Callback g_PlCharRyuRouteModeStepHandlers[3] = {func_801CE448, func_801CE628, func_801B2D54};
+Callback g_PlCharRyuRouteModeStepHandlers[3] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu, Actor_EndRoute};
 
-Callback g_PlCharWalkInteractModeHandlers[3] = {func_801CE770, PlChar_RunFacingInteract, PlChar_AdvanceScript};
+Callback g_PlCharWalkInteractModeHandlers[3] = {PlChar_StartFacingInteract, PlChar_RunFacingInteract, PlChar_AdvanceScript};
 
-Callback g_PlCharTeepoRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptTeepo, func_801B2D54};
+Callback g_PlCharTeepoRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptTeepo, Actor_EndRoute};
 
 Callback g_PlCharPersonalActionModeHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};
 Callback g_PlCharPersonalActionSubModeHandlers[5] = {func_801CF3C0, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript, PlChar_ClearSlotRefIfUnused};
 Callback g_PlCharFacingTurnSubModeHandlers[3]     = {func_801CFC7C, PlChar_UpdateLinkedFacing, PlChar_ClearPanelModeIfUnused};
 
-Callback g_PlCharReiRouteModeHandlers[3] = {PlChar_StartTurnRei, PlChar_RunStepScript, func_801B2D54};
+Callback g_PlCharReiRouteModeHandlers[3] = {PlChar_StartTurnRei, PlChar_RunStepScript, Actor_EndRoute};
 
 Callback g_PlCharRouteModeHandlers[3]     = {PlChar_RunRyuRouteMode, PlChar_RunTeepoRouteMode, PlChar_RunReiRouteMode};
 Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunWalkInteractMode, PlChar_RunPersonalActionMode, PlChar_ClearFieldMode};

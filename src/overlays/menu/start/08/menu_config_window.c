@@ -28,7 +28,8 @@ static char s_ConfigCaptionRows[6][21]  = {"\x05"
                                            "Change"};
 static u8   s_ConfigRowFlags[8]         = {0x0C, 0x0C, 0x0E, 0x09, 0x08, 0x0C, 0x0C, 0x00};
 
-MATCH void func_801E2668(s32 icon_type, s32 icon_x, s32 icon_y) {
+/* func_801E2668 */
+MATCH void Menu_DrawConfigCommandRow(s32 icon_type, s32 icon_x, s32 icon_y) {
     Menu_DrawCommandRow(icon_x, icon_y, 6, icon_type & BYTE_MASK, g_WindowStyle);
 }
 

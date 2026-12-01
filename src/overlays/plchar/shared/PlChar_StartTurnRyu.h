@@ -1,6 +1,6 @@
 /* Starts the character turn on the script its scenario flag and party order select: stores facing 3 or 5 at byte 0x03, its Actor_GetTurnStep sign in param.turn_delta, arms the step timer and advances the task state. */
 /* func_801CE448 (plp012, plp015, plp016, plp025, plp026, plp034, plp056) */
-MATCH void func_801CE448(void) {
+MATCH void PlChar_StartTurnRyu(void) {
     s32 direction;
 
     if (SYS_TestFlag(g_SceneFlagRows[1], 0x16)) {

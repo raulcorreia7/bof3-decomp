@@ -205,7 +205,7 @@ MATCH void Party_AttachRun(void) {
         work->angle.x     = g_PartyActors[work->vars[0]].angle.x;
         work->angle.y     = g_PartyActors[work->vars[0]].angle.y;
         work->angle.z     = g_PartyActors[work->vars[0]].angle.z;
-        func_801AC1DC(delta, LOBU(SELF(Actor)->vars[1]));
+        Area_GetRoutePointOffset(delta, LOBU(SELF(Actor)->vars[1]));
         work = SELF(Actor);
         work->pos.x.fixed += delta[0];
         work->pos.y.fixed += delta[1];

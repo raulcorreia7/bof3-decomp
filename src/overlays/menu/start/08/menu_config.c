@@ -24,7 +24,7 @@ MATCH void Menu_ConfigShow(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     Menu_DrawConfigWindow(0x1C, 0x40);
-    func_801E2668(0xFF, 0x70, 0x26);
+    Menu_DrawConfigCommandRow(0xFF, 0x70, 0x26);
     if (WINDOW_EFFECT_IDLE()) {
         D_80148654 = 0;
         D_80148653 = 0;
@@ -43,7 +43,7 @@ MATCH void Menu_ConfigSlideIn(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - D_80148654 * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     Menu_DrawConfigWindow((D_80148654 << 6) | 0x1C, 0x40);
-    func_801E2668(0xFF, 0x70, 0x26 - D_80148654 * 0x10);
+    Menu_DrawConfigCommandRow(0xFF, 0x70, 0x26 - D_80148654 * 0x10);
     next       = D_80148654 - 1;
     D_80148654 = next;
     if (next == 0) {
@@ -64,7 +64,7 @@ MATCH void Menu_ConfigChooseHeader(void) {
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     WinDrawCueText(28, 19, (u16)((s8)D_80148655 + 0xBC));
     Menu_DrawConfigWindow(0x1C, 0x40);
-    func_801E2668(0xFF, 0x70, 0x26);
+    Menu_DrawConfigCommandRow(0xFF, 0x70, 0x26);
     UI_CursorDraw((((s8)D_80148655 * 0x30) + 0x76) & 0xFFFE, 42, 0);
     pressed = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL);
     if (pressed & (PADLright | PADLleft)) {
@@ -102,7 +102,7 @@ MATCH void Menu_ConfigChooseHeader(void) {
             return;
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-        func_801E2668((u8)*mode, 0x70, 0x26);
+        Menu_DrawConfigCommandRow((u8)*mode, 0x70, 0x26);
         UI_CursorDraw(((*mode * 0x30) + 0x76) & 0xFFFE, 42, 0);
         g_MessageSpeed                  = 1;
         g_InputMasks[INPUT_SLOT_SPEAK]  = PADRdown | PADL2 | PADR2;
@@ -153,7 +153,7 @@ MATCH void Menu_ConfigChooseOption(void) {
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     WinDrawCueText(28, 19, (u16)((s8)*selection + 0xBC));
     Menu_DrawConfigWindow(0x1C, 0x40);
-    func_801E2668(*selection, 0x70, 0x26);
+    Menu_DrawConfigCommandRow(*selection, 0x70, 0x26);
     switch ((s8)*selection - 2) {
         case 0:
             if (g_PadStates[0].pressed & PADLright) {
@@ -288,7 +288,7 @@ MATCH void Menu_ConfigChooseButtons(void) {
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     Menu_DrawConfigWindow(0x1C, 0x40);
     cursor = &D_80148655;
-    func_801E2668(*cursor, 0x70, 0x26);
+    Menu_DrawConfigCommandRow(*cursor, 0x70, 0x26);
     cue = (s8)*cursor;
     if (cue != 9) {
         cue += 0xBC;
@@ -370,7 +370,7 @@ MATCH void Menu_ConfigSlideOut(void) {
     if (g_GameEntryState == GAME_MODE_FIELD) {
         Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
         Menu_DrawConfigWindow(0x1C, 0x40);
-        func_801E2668(0, 0x70, 0x26);
+        Menu_DrawConfigCommandRow(0, 0x70, 0x26);
         UI_ModeSet(UI_MODE_FADE_OUT);
         D_8014865F = 0x1E;
         D_80148653 += 1;
@@ -379,7 +379,7 @@ MATCH void Menu_ConfigSlideOut(void) {
     level = &D_80148654;
     Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - *level * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     Menu_DrawConfigWindow((*level << 6) | 0x1C, 0x40);
-    func_801E2668(0, 0x70, 0x26 - *level * 0x10);
+    Menu_DrawConfigCommandRow(0, 0x70, 0x26 - *level * 0x10);
     value  = *level + 1;
     *level = value;
     if (value == 5) {

@@ -183,6 +183,7 @@ extern u8       D_801EFF54[]; /* icon 1 image.data */
 extern u8       D_801F0014[]; /* icon 2 image.data */
 
 /* SDK and cross-unit functions used by this image. */
-extern s32 func_801EEEC8(void);
+/* func_801EEEC8 */
+extern s32 Menu_SaveWaitSoftwareEvent(void);
 
 #endif

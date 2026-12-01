@@ -157,7 +157,7 @@ MATCH static void func_801F6E48(void) {
     poly = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
 
-    func_801AC1DC(origin, work_cell->channel_1C);
+    Area_GetRoutePointOffset(origin, work_cell->channel_1C);
 
     setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
@@ -871,7 +871,7 @@ MATCH static void func_801F89F0(void) {
     setup_work->angle.x = g_PartyActors[0].angle.x;
     setup_work->angle.y = g_PartyActors[0].angle.y;
     setup_work->angle.z = g_PartyActors[0].angle.z;
-    func_801AC1DC(deltas, FIELD(u8, setup_work, 0x1Cu));
+    Area_GetRoutePointOffset(deltas, FIELD(u8, setup_work, 0x1Cu));
     update_work                   = SELF(SceneEffect);
     update_work->pos.x            = (update_work->pos.x + deltas[0]);
     update_work->pos.y            = (update_work->pos.y + deltas[1]);
@@ -970,7 +970,7 @@ MATCH static void func_801F8D90(void) {
     poly = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
 
-    func_801AC1DC(origin, work[0x10]);
+    Area_GetRoutePointOffset(origin, work[0x10]);
 
     setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
@@ -983,7 +983,7 @@ MATCH static void func_801F8D90(void) {
 
     second = &g_PartyActors[work_cell->channel_18];
     SELF_SET(second);
-    func_801AC1DC(origin, work[0x1C]);
+    Area_GetRoutePointOffset(origin, work[0x1C]);
 
     setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);

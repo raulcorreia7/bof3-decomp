@@ -23,13 +23,13 @@ MATCH void func_801CF554(void) {
 /* func_801CF5A8 */
 #include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
-Callback g_PlCharTeepoRouteModeHandlers[3] = {PlChar_StartTurnTeepo, PlChar_RunStepScriptTeepo, func_801B2D54};
+Callback g_PlCharTeepoRouteModeHandlers[3] = {PlChar_StartTurnTeepo, PlChar_RunStepScriptTeepo, Actor_EndRoute};
 
 Callback g_PlCharPersonalActionModeHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};
 Callback g_PlCharPersonalActionSubModeHandlers[5] = {func_801CE698, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript, PlChar_ClearSlotRefIfUnused};
 Callback g_PlCharFacingTurnSubModeHandlers[3]     = {func_801CEF54, PlChar_UpdateLinkedFacing, PlChar_ClearPanelModeIfUnused};
 
-Callback g_PlCharReiRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, func_801B2D54};
+Callback g_PlCharReiRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
 
 Callback g_PlCharRouteModeHandlers[3]     = {PlChar_RunTeepoRouteMode, PlChar_RunReiRouteMode, func_801CF544};
 Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunPersonalActionMode, PlChar_ClearFieldMode, func_801CF554};

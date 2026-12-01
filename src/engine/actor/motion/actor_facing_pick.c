@@ -228,7 +228,7 @@ MATCH void Actor_RunAttach(void* work_index) {
             actor->angle.y = g_Actors[index].angle.y;
             actor->angle.z = g_Actors[index].angle.z;
         }
-        func_801AC1DC(delta, LOBU(SELF(Actor)->vars[1]));
+        Area_GetRoutePointOffset(delta, LOBU(SELF(Actor)->vars[1]));
         actor = SELF(Actor);
         actor->pos.x.fixed += delta[0];
         actor->pos.y.fixed += delta[1];

@@ -24,7 +24,8 @@ void func_801CFB4C(s32 type, s32 x, s32 y, s32 code);
 
 void PlChar_AdvanceScript(void);
 void PlChar_RunFacingInteract(void);
-void func_801CE770(void);
+/* func_801CE770 */
+void PlChar_StartFacingInteract(void);
 void PlChar_AdvancePaletteScript(void);
 void PlChar_ClearPanelModeIfUnused(void);
 void PlChar_ClearSlotRefIfUnused(void);
@@ -42,12 +43,15 @@ void PlChar_RunRyuRouteMode(void);
 void PlChar_RunTeepoRouteMode(void);
 void PlChar_RunWalkInteractMode(void);
 
-void func_801B2D54(void);
+/* func_801B2D54 */
+void Actor_EndRoute(void);
 
 void PlChar_RunStepScriptTeepo(void);
 void PlChar_StartTurn(void);
 void PlChar_StartTurnRei(void);
-void func_801CE448(void);
-void func_801CE628(void);
+/* func_801CE448 */
+void PlChar_StartTurnRyu(void);
+/* func_801CE628 */
+void PlChar_RunStepScriptRyu(void);
 
 #endif

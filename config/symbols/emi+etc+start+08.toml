@@ -167,6 +167,7 @@ Menu_ConfigChooseButtons = { addr = 0x801E206C, type = "func", source = "Step 3 
 Menu_ConfigClose = { addr = 0x801E2408, type = "func", source = "Step 4 of g_MenuConfigStepHandlers, referenced nowhere else; its role is the index" }
 Menu_ConfigSlideOut = { addr = 0x801E2444, type = "func", source = "slides the config window out, or fades out on entry state 2" }
 Menu_StartNewGame = { addr = 0x801E2584, type = "func", source = "Starts a new game: clears g_GameAreaId, calls Scene_Start(0) and replaces the callback with Game_RunMain." }
+Menu_DrawConfigCommandRow = { addr = 0x801E2668, type = "func", source = "Draws the config window's command row at a position with the given icon type." }
 Menu_DrawConfigWindow = { addr = 0x801E26A8, type = "func", source = "draws the window frame and the six Menu_DrawConfigRow rows" }
 Menu_DrawConfigRow = { addr = 0x801E2898, type = "func", source = "Draws one row of the config screen (rows 0 to 5): a window grown by the selection step, the option name centred at x + 58 (Msg Speed, Window Clr, Background, Sound, Autorun or Controller) and the divider line." }
 Menu_DrawConfigLabels = { addr = 0x801E2C00, type = "func", source = "draws the label rows of one config group, highlighting the selected one" }

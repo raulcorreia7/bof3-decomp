@@ -109,7 +109,7 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
     SELF_SET(work);
     /* FAKE: keeps the scratchpad store ahead of the call-argument setup. */
     FAKE_KEEP_ORDER();
-    func_801AC1DC((s32*)&buf.vx, selector_type);
+    Area_GetRoutePointOffset((s32*)&buf.vx, selector_type);
     current = SELF(Actor);
     buf.vx += current->pos.x.fixed;
     buf.vy += current->pos.y.fixed;
@@ -141,7 +141,8 @@ MATCH static void func_801AC0A0(s8 tuning_delta) {
     work->vel.z        = (buf[2] - COORD_INT(work->pos.z)) / step;
 }
 
-MATCH void func_801AC1DC(s32* out, u8 selector) {
+/* func_801AC1DC */
+MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
     SVECTOR rot;
     VECTOR  trans;
     MATRIX  matrix;

@@ -18,7 +18,8 @@ MATCH s32 Actor_GetTurnStep(s32 target_facing) {
     return 1;
 }
 
-MATCH void func_801B2D54(void) {
+/* func_801B2D54 */
+MATCH void Actor_EndRoute(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         g_Game.current->u.field.mode.value = 0;
     }

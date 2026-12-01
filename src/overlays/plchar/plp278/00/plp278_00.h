@@ -25,7 +25,8 @@ void PlChar_RunSpawnedActorTurnMode(void);
 void PlChar_RunWalkInteractMode(void);
 void PlChar_StartSpawnedActorTurn(void);
 
-void func_801B2D54(void);
+/* func_801B2D54 */
+void Actor_EndRoute(void);
 
 void PlChar_RunStepScript(void);
 void PlChar_RunStepScriptGarr(void);

@@ -6,7 +6,7 @@ static void SAVE_PollSoftwareEvents(void);
 static void SAVE_PollCardLoad(void);
 static s32  SAVE_OpenFile(u8 port, char* name, s32 mode);
 static s32  SAVE_TransferFile(s32 fd, s32 mode, s32 size, s32 offset);
-static void func_801EF148(void);
+static void Menu_SaveRetryClearCard(void);
 
 /* Card-name strings and patterns used by the save-card directory scan. */
 static const CardNames s_CardNames = {
@@ -65,7 +65,7 @@ MATCH s32 SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset) {
                 /* Retail clears the outer counter before the wait loop. */
                 retry = 0;
                 while (wait != 0) {
-                    func_801EF148();
+                    Menu_SaveRetryClearCard();
                     switch (g_SaveCardStatus) {
                         case CARD_EVENT_OK:
                             SAVE_PollCardLoad();
@@ -110,7 +110,8 @@ MATCH s32 SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset) {
 }
 
 /* Tests software-card events in order and returns the first active event. */
-MATCH s32 func_801EEEC8(void) {
+/* func_801EEEC8 */
+MATCH s32 Menu_SaveWaitSoftwareEvent(void) {
     for (;;) {
         if (TestEvent(g_SysCardSoftwareIoEvent) != 0) {
             return CARD_EVENT_OK;
@@ -171,7 +172,7 @@ MATCH static void SAVE_PollCard(void) { /* func_801EF040 */
     do {
         if (_card_info(g_SaveCardPort * 0x10) != 0) {
             count            = 0;
-            g_SaveCardStatus = func_801EEEC8();
+            g_SaveCardStatus = Menu_SaveWaitSoftwareEvent();
         } else {
             g_SaveCardStatus = status;
             count -= 1;
@@ -189,7 +190,7 @@ MATCH static void SAVE_PollCardLoad(void) { /* func_801EF0B4 */
     status = -1;
     do {
         if (_card_load(g_SaveCardPort * 0x10) != 0) {
-            g_SaveCardStatus = func_801EEEC8();
+            g_SaveCardStatus = Menu_SaveWaitSoftwareEvent();
             SAVE_PollSoftwareEvents();
             count = (g_SaveCardStatus == CARD_EVENT_PENDING) ? (count - 1) : 0;
         } else {
@@ -200,7 +201,8 @@ MATCH static void SAVE_PollCardLoad(void) { /* func_801EF0B4 */
 }
 
 /* Retries card clear for up to 60 frames and stores its event handle. */
-MATCH static void func_801EF148(void) {
+/* func_801EF148 */
+MATCH static void Menu_SaveRetryClearCard(void) {
     s32 count;
     s32 status;
 
@@ -224,7 +226,7 @@ MATCH static void SAVE_ClearCard(void) { /* func_801EF1C0 */
     s32 result;
 
     if (_card_clear((*(s32*)&g_SaveCardPort) << 4) != 0) {
-        result = func_801EEEC8();
+        result = Menu_SaveWaitSoftwareEvent();
     } else {
         result = CARD_EVENT_ERROR;
     }

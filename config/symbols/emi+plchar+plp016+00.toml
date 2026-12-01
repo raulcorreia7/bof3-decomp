@@ -1,8 +1,11 @@
 ["emi/plchar/plp016/00"]
-func_801B2D54 = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
+Actor_EndRoute = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
 g_PlCharModuleId = { addr = 0x801CE400, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 PlChar_RunRyuRouteMode = { addr = 0x801CE404, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Ryu along its route: the turn toward the route facing, then the route script." }
+PlChar_StartTurnRyu = { addr = 0x801CE448, type = "func", source = "Ryu's first route-mode step: picks the target facing from the scene flag and party order and starts the turn." }
+PlChar_RunStepScriptRyu = { addr = 0x801CE628, type = "func", source = "Ryu's second route-mode step: turns toward the target facing, then begins the step script." }
 PlChar_RunWalkInteractMode = { addr = 0x801CE72C, type = "func", source = "Runs the step table, selected by header.step, of the mode that walks one route step and probes the facing cell ahead." }
+PlChar_StartFacingInteract = { addr = 0x801CE770, type = "func", source = "First step of the walk-interact mode: probes the facing cells for a step and requests the interact script." }
 PlChar_RunFacingInteract = { addr = 0x801CEA94, type = "func", source = "body is the named plchar.h macro for this routine" }
 PlChar_AdvanceScript = { addr = 0x801CEC30, type = "func", source = "Advances the character script by its phase in byte 0x0B: phase 0 and the final phase wait for Script_AnimStepOnce; on completion it clears the marker at byte 0x2B and the panel mode byte of g_Game.current." }
 PlChar_PickUpCell = { addr = 0x801CED1C, type = "func", source = "Probes a map cell for the character: cell 0xF2 claims a free actor slot, spawns a field record (sometimes a second) and clears the cell; cell 0xF8 spawns a record, hands out item 0x56 with a message and clears the cell. Returns 1 when it handled the cell." }
