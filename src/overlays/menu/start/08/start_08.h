@@ -9,6 +9,9 @@
 #include <stdio.h>
 
 /* FAKE: the callers pass and read the cost as s32, the width the real prototype (u8) lacks. */
+typedef s32 (*MenuAbilityHandler)(u8 caster_index, u8 target_index, u8 use_battle_record);
+typedef s32 (*MenuItemHandler)(u8 save_slot, u8 record_value);
+
 #define Char_AbilityGetCost           ((s32 (*)(s32, s32, s32))Char_AbilityGetCost)
 
 /* The start-menu units read the party cursor at both widths, so each function declares the one it needs. */
@@ -311,96 +314,98 @@ typedef enum MenuStartStep {
 #define MENU_START_PANEL20_STATE_COUNT 3
 
 /* D_801EC35C */
-extern Callback      g_MenuStartStepHandlers[MENU_START_STEP_COUNT];
+extern Callback           g_MenuStartStepHandlers[MENU_START_STEP_COUNT];
 /* D_801EC380 */
-extern Callback      g_MenuStartMainStepHandlers[];
-extern u8            D_801EC38C[];
+extern Callback           g_MenuStartMainStepHandlers[3];
+extern u8                 D_801EC38C[];
 /* D_801EC394 */
-extern Callback      g_MenuStatsStepHandlers[MENU_START_STEP6_COUNT];
+extern Callback           g_MenuStatsStepHandlers[MENU_START_STEP6_COUNT];
 /* D_801EC3A8 */
-extern Callback      g_MenuItemsStepHandlers[MENU_START_STEP2_COUNT];
+extern Callback           g_MenuItemsStepHandlers[MENU_START_STEP2_COUNT];
 /* D_801EC3D4 */
-extern Callback      g_MenuItemsSortStepHandlers[];
+extern Callback           g_MenuItemsSortStepHandlers[3];
 /* D_801EC400 */
-extern Callback      g_MenuItemSortStepHandlers[7];
+extern Callback           g_MenuItemSortStepHandlers[7];
 /* D_801EC41C */
-extern Callback      g_MenuEquipStepHandlers[];
-extern u16           D_801EC440[];
-extern u16           D_801EC448[];
-extern u16           D_801EC450[];
-extern u8            s_EquipSlotCategories[8];
+extern Callback           g_MenuEquipStepHandlers[9];
+extern u16                D_801EC440[];
+extern u16                D_801EC448[];
+extern u16                D_801EC450[];
+extern u8                 s_EquipSlotCategories[8];
 /* D_801EC460 */
-extern Callback      g_MenuSkillsStepHandlers[];
-extern Callback      D_801EC498[];
+extern Callback           g_MenuSkillsStepHandlers[10];
+extern Callback           g_MenuSkillsSubStepHandlers[3];
 /* D_801EC4B0 */
-extern Callback      g_MenuSkillsListStepHandlers[5];
-extern Callback      D_801EC4C4[];
+extern Callback           g_MenuSkillsListStepHandlers[5];
+extern Callback           g_MenuSkillsSortHandlers[3];
 /* D_801EC518 */
-extern Callback      g_MenuPartyStepHandlers[MENU_PARTY_STEP_COUNT];
+extern Callback           g_MenuPartyStepHandlers[MENU_PARTY_STEP_COUNT];
 /* D_801EC530 */
-extern Callback      g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT];
+extern Callback           g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT];
 /* D_801EC53C */
-extern Callback      g_MenuPartyChangeHandlers[];
+extern Callback           g_MenuPartyChangeHandlers[3];
 /* D_801EC578 */
-extern Callback      g_MenuStartStep8Handlers[];
+extern Callback           g_MenuStartStep8Handlers[4];
 /* D_801EC58C */
-extern Callback      g_MenuConfigScreenStepHandlers[];
+extern Callback           g_MenuConfigScreenStepHandlers[3];
 /* A glyph row is a run of 3-byte records {s8 dx, s8 dy, u8 glyph} in 8-pixel units that UI_SpriteDrawRun draws until glyph 0xFF; g_MenuCaptionRight packs several such runs and the label strings in one row. */
-extern SpriteRunPart g_MenuCaptionRight[4];
+extern SpriteRunPart      g_MenuCaptionRight[4];
 /* D_801EC754 */
-extern SpriteRunPart g_MenuListTab2OffSprites[4];
+extern SpriteRunPart      g_MenuListTab2OffSprites[4];
 /* D_801EC76C */
-extern SpriteRunPart g_MenuListTab2OnSprites[4];
-extern char          g_MenuInventoryCountFormat[];
+extern SpriteRunPart      g_MenuListTab2OnSprites[4];
+extern char               g_MenuInventoryCountFormat[];
 /* D_801EC784 */
-extern SpriteRunPart g_MenuListTab1OffSprites[4];
+extern SpriteRunPart      g_MenuListTab1OffSprites[4];
 /* D_801EC790 */
-extern SpriteRunPart g_MenuListTab1OnSprites[4];
-extern SpriteRunPart g_MenuExperienceSprites[30];
-extern u8            g_MenuLabelAgility[4];
-extern u8            g_MenuEquipRowIcons[8]; /* equipment-row sprites. @source: read:Menu_DrawEquipmentPanel */
-extern u8            g_MenuLabelEquip[8];    /* the equipment panel caption. @source: read:Menu_DrawEquipmentPanel */
-extern u8            g_MenuPortraitAtlas[96];
-extern u8            g_MenuCaptionIcon[4];
-extern u8*           g_MenuAbilityListNames[];
+extern SpriteRunPart      g_MenuListTab1OnSprites[4];
+extern SpriteRunPart      g_MenuExperienceSprites[30];
+extern u8                 g_MenuLabelAgility[4];
+extern u8                 g_MenuEquipRowIcons[8]; /* equipment-row sprites. @source: read:Menu_DrawEquipmentPanel */
+extern u8                 g_MenuLabelEquip[8];    /* the equipment panel caption. @source: read:Menu_DrawEquipmentPanel */
+extern u8                 g_MenuPortraitAtlas[96];
+extern u8                 g_MenuCaptionIcon[4];
+extern u8*                g_MenuAbilityListNames[];
 /* D_801ECCF8 */
-extern Callback      g_MenuConfigOpenStepHandlers[];
+extern Callback           g_MenuConfigOpenStepHandlers[3];
 /* D_801ECD1C */
-extern Callback      g_MenuConfigCloseStepHandlers[];
-extern u8            s_CampMenuState[8];
+extern Callback           g_MenuConfigCloseStepHandlers[2];
+extern u8                 s_CampMenuState[8];
 /* D_801ED11C */
-extern Callback      g_MenuCampChoiceStepHandlers[7];
-extern Callback      D_801ED138[4];
+extern Callback           g_MenuCampChoiceStepHandlers[7];
+extern Callback           D_801ED138[4];
 /* D_801ED148 */
-extern Callback      g_MenuLoadGameStepHandlers[17];
-extern u8            D_801ED18C;
-extern u8            s_PanelIconSelectors[24];
-extern u8            s_PanelIconValues[228];
-extern s32 (*D_801ED224[])(u8 caster_index, u8 target_index, u8 use_battle_record);
-extern s32 (*D_801ED24C[])(u8 save_slot, u8 record_value);
-extern u8       g_SaveRecordTypeCommands[92];
+extern Callback           g_MenuLoadGameStepHandlers[17];
+extern u8                 D_801ED18C;
+extern u8                 s_PanelIconSelectors[24];
+extern u8                 s_PanelIconValues[52];
+/* D_801ED224 */
+extern MenuAbilityHandler g_MenuAbilityUseHandlers[10];
+/* D_801ED24C */
+extern MenuItemHandler    g_MenuItemUseHandlers[];
+extern u8                 g_SaveRecordTypeCommands[92];
 /* D_801ED330 */
-extern Callback g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT];
+extern Callback           g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT];
 /* D_801ED384 */
-extern Callback g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT];
+extern Callback           g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT];
 /* D_801ED3B0 */
-extern Callback g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT];
+extern Callback           g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT];
 /* D_801ED3BC */
-extern Callback g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT];
+extern Callback           g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT];
 /* D_801ED3C8 */
-extern Callback g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT];
+extern Callback           g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT];
 /* D_801ED3D4 */
-extern Callback g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT];
+extern Callback           g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT];
 /* D_801ED3E0 */
-extern Callback g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT];
+extern Callback           g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT];
 /* D_801ED3FC */
-extern Callback g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT];
+extern Callback           g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT];
 /* D_801ED408 */
-extern Callback g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT];
+extern Callback           g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT];
 /* D_801ED414 */
-extern Callback g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT];
+extern Callback           g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT];
 /* D_801ED420 */
-extern Callback g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT];
+extern Callback           g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT];
 
 typedef struct CursorFrameSize {
     u16 w;
@@ -999,5 +1004,114 @@ void func_801E7720(s16 tile_x, s8 tile_type);
         task->pos.vx = 150;            \
         task->state  = 0;              \
     }
+
+/* The handler tables of the data file call these functions. */
+void Menu_SkillOrderPickMember(void);
+void Menu_RunStartSkillsListStep(void);
+s32  Item_AddAgility(s32 character_index, s32 record_index);
+s32  Item_AddDefense(s32 character_index, s32 record_index);
+s32  Item_AddIntelligence(s32 character_index, s32 record_index);
+s32  Item_AddMaxAP(s32 character_index, s32 record_index);
+s32  Item_AddMaxHP(s32 character_index, s32 record_index);
+s32  Item_AddPower(s32 character_index, s32 record_index);
+s32  Item_AddWillpower(s32 character_index, s32 record_index);
+s32  Item_CureBlind(u8 character_index, u8 record_index);
+s32  Item_CurePoison(u8 character_index, u8 record_index);
+s32  Item_CurePoisonParty(s32 slot_count, u8 record_index);
+s32  Item_Revive(s32 character_index, s32 record_index);
+s32  Menu_Ability_CureConfusionPoison(s32 caster_index, s32 target_index, s32 use_battle_record);
+s32  Menu_Ability_CurePoison(s32 caster_index, s32 target_index, s32 use_battle_record);
+s32  Menu_Ability_RestoreHpByInt120Party(s32 caster_index, s32 target_index, s32 use_battle_record);
+s32  Menu_Ability_RestoreHpByInt20(u8 character_index, u8 target_index, u8 record_index);
+s32  Menu_Ability_RestoreHpByInt40(s32 character_index, s32 quarter_limit, s32 record_index);
+s32  Menu_Ability_RestoreHpByInt40Party(s32 character_index, s32 intelligence_step, s32 slot_count);
+s32  Menu_Ability_RestoreHpFull(s32 caster_index, s32 target_index, s32 use_battle_record);
+s32  Menu_Ability_RestoreHpFullCureConfusionPoison(s32 caster_index, u8 target_index, u8 use_battle_record);
+void Menu_ConfigFadeIn(void);
+void Menu_ConfigShow(void);
+void Menu_ConfigSlideIn(void);
+void Menu_ConfigSlideOut(void);
+void Menu_DoNothing(void);
+void Menu_DoNothing_801DB594(void);
+void Menu_DoNothing_801DB59C(void);
+void Menu_DoNothing_801DB5A4(void);
+void Menu_EquipChooseCommand(void);
+void Menu_EquipOpen(void);
+void Menu_EquipOpenWait(void);
+s32  Menu_Item_AddFatigueFullHp(s32 record_index, s32 use_battle_record);
+s32  Menu_Item_CureConfusionPoison(u8 character_index, u8 use_battle_copy);
+s32  Menu_Item_CurePetrify(u8 character_index, u8 use_battle_copy);
+s32  Menu_Item_RestoreAp100(u8 character_index, u8 record_index);
+s32  Menu_Item_RestoreAp20(u8 character_index, u8 record_index);
+s32  Menu_Item_RestoreAp40(u8 character_index, u8 record_index);
+s32  Menu_Item_RestoreAp5(u8 character_index, u8 record_index);
+s32  Menu_Item_RestoreAp5_801E8B38(u8 character_index, u8 record_index);
+s32  Menu_Item_RestoreHp1(u8 character_index, u8 record_index);
+s32  Menu_Item_RestoreHp100(u8 character_index, u8 record_index);
+s32  Menu_Item_RestoreHp100Party(s32 slot_count, s32 record_index);
+s32  Menu_Item_RestoreHp240Party(s32 slot_count, u8 record_index);
+s32  Menu_Item_RestoreHp40(u8 character_index, u8 record_index);
+s32  Menu_Item_RestoreHp5(u8 character_index, u8 record_index);
+s32  Menu_Item_RestoreHp5CureStatusChance(s32 character_index, s32 record_index);
+s32  Menu_Item_RestoreHp80(u8 character_index, u8 record_index);
+s32  Menu_Item_RestoreHp80Party(s32 slot_count, u8 record_index);
+s32  Menu_Item_RestoreHpFull(u8 character_index, u8 record_index);
+s32  Menu_Item_RestoreHpFullCureStatusParty(s32 first_index, u8 last_index, s32 update_mask);
+s32  Menu_Item_SetDesertReserve(void);
+void Menu_LoadGameCardPanelIn(void);
+void Menu_LoadGameCardPanelOut(void);
+void Menu_LoadGameChooseCard(void);
+void Menu_LoadGameChooseSlot(void);
+void Menu_LoadGameConfirm(void);
+void Menu_LoadGameFadeIn(void);
+void Menu_LoadGameFadeOut(void);
+void Menu_LoadGameHeaderIn(void);
+void Menu_LoadGameReadDirectory(void);
+void Menu_LoadGameReportStatus(void);
+void Menu_LoadGameScanCards(void);
+void Menu_LoadGameShowChecking(void);
+void Menu_LoadGameShowMessage(void);
+void Menu_LoadGameSlotsIn(void);
+void Menu_LoadGameSlotsOut(void);
+void Menu_PackSkills(void);
+void Menu_ReorderSkills(void);
+void Menu_RunSkillsSubStep(void);
+void Menu_SkillsChooseCommand(void);
+void Menu_SkillsOpenWait(void);
+void Menu_SortSkillsAscending(void);
+void Menu_SortSkillsDescending(void);
+void Menu_StartChooseCampIcon(void);
+void Menu_StartChooseMember(void);
+void Menu_StartCursorReset(void);
+void Menu_StartEnterCommand(void);
+void Menu_StartNewGame(void);
+void Menu_UpdatePartyChange(void);
+void SAVE_RunLoadRestore(void);
+void SAVE_RunLoadVerify(void);
+void func_801D1FB4(void);
+void func_801D3884(void);
+void func_801D3A98(void);
+void func_801D3D00(void);
+void func_801D59C4(void);
+void func_801D5A28(void);
+void func_801D5E90(void);
+void func_801D62AC(void);
+void func_801D639C(void);
+void func_801D78FC(void);
+void func_801D7E4C(void);
+void func_801D8188(void);
+void func_801D8390(void);
+void func_801D8680(void);
+void func_801D8BA0(void);
+void func_801DA35C(void);
+void func_801DA8E0(void);
+void func_801DB5E8(void);
+void func_801DB65C(void);
+void func_801DB67C(void);
+s32  func_801E792C(void);
+s32  func_801E7C70(void);
+s32  func_801E7EB4(void);
+s32  func_801E7EBC(u8 character_index, u8 record_index);
+s32  func_801E8BA0(void);
 
 #endif

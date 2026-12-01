@@ -311,7 +311,7 @@ MATCH void Menu_RunPartyChange(void) {
     SYS_DISPATCH_BYTE(g_MenuPartyChangeHandlers, g_MenuStep.state);
 }
 
-MATCH static void func_801DA35C(void) {
+MATCH void func_801DA35C(void) {
     u8             index;
     u8*            panel_data;
     u8             remaining;
@@ -343,7 +343,7 @@ MATCH static void func_801DA35C(void) {
 }
 
 /* func_801DA474 */
-MATCH static void Menu_UpdatePartyChange(void) {
+MATCH void Menu_UpdatePartyChange(void) {
     u8*            clut;
     MenuPanelTask* frame;
     u8*            side;
@@ -454,7 +454,7 @@ MATCH static void Menu_UpdatePartyChange(void) {
     }
 }
 
-MATCH static void func_801DA8E0(void) {
+MATCH void func_801DA8E0(void) {
     u8* timer;
     u8  i;
 
@@ -773,19 +773,19 @@ MATCH void Menu_StartStep8(void) {
 }
 
 /* func_801DB58C */
-MATCH static void Menu_DoNothing(void) {
+MATCH void Menu_DoNothing(void) {
 }
 
 /* func_801DB594 */
-MATCH static void Menu_DoNothing_801DB594(void) {
+MATCH void Menu_DoNothing_801DB594(void) {
 }
 
 /* func_801DB59C */
-MATCH static void Menu_DoNothing_801DB59C(void) {
+MATCH void Menu_DoNothing_801DB59C(void) {
 }
 
 /* func_801DB5A4 */
-MATCH static void Menu_DoNothing_801DB5A4(void) {
+MATCH void Menu_DoNothing_801DB5A4(void) {
 }
 
 /* func_801DB5AC */
@@ -793,7 +793,7 @@ MATCH void Menu_RunConfig(void) {
     SYS_DISPATCH_BYTE(g_MenuConfigScreenStepHandlers, g_MenuStep.sub_step);
 }
 
-MATCH static void func_801DB5E8(void) {
+MATCH void func_801DB5E8(void) {
     u8 state;
     u8 pending;
 
@@ -808,11 +808,11 @@ MATCH static void func_801DB5E8(void) {
     D_801ED6A0 = pending;
 }
 
-MATCH static void func_801DB65C(void) {
+MATCH void func_801DB65C(void) {
     Menu_RunConfigStep();
 }
 
-MATCH static void func_801DB67C(void) {
+MATCH void func_801DB67C(void) {
     u8  i;
     u8  value;
     s16 offset;

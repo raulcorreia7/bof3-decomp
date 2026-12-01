@@ -243,7 +243,7 @@ MATCH void Menu_RunStartMain(void) {
 }
 
 /* func_801D1B60 */
-MATCH static void Menu_StartChooseCampIcon(void) {
+MATCH void Menu_StartChooseCampIcon(void) {
     u8*  saved_work;
     u8*  step;
     u16* counter;
@@ -335,7 +335,7 @@ MATCH static void Menu_StartChooseCampIcon(void) {
 }
 
 /* func_801D1F38 */
-MATCH static void Menu_StartEnterCommand(void) {
+MATCH void Menu_StartEnterCommand(void) {
     u8* timer;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -349,7 +349,7 @@ MATCH static void Menu_StartEnterCommand(void) {
     }
 }
 
-MATCH static void func_801D1FB4(void) {
+MATCH void func_801D1FB4(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
 

@@ -501,3 +501,9 @@ MATCH void Battle_OpenChoicePanel(void) {
     panel->panel  = eight;
     panel->mode   = 0;
 }
+
+Callback g_BattleAbilityCommandStepHandlers[17] = {
+    Battle_RunAbilityCommandMode,    Battle_ChooseAbility,       Battle_ResetAbilitySelection, Battle_RouteAbilityTarget,   Battle_RunAbilityCommandSubstate,
+    Battle_RunExamineCommandMode,    Battle_AddMessageAndStep,   Battle_SetCommandType,        Battle_SetCommandId,         Battle_SelectAbilityEnemyTarget,
+    Battle_SelectAbilityPartyTarget, Battle_ResetSelectionLatch, Battle_SetPhaseStep,          Battle_SetAbilityTargetSide, Battle_ToggleAbilityTargetSide,
+    Battle_ResetSelectionLatch,      Battle_SetPhaseStep};

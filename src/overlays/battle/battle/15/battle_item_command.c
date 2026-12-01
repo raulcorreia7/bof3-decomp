@@ -387,3 +387,10 @@ MATCH void Battle_ToggleItemTargetSide(void) {
 MATCH void Battle_RunEquipChoiceMode(void) {
     g_BattleEquipChoiceModeHandlers[g_Battle.ui_mode]();
 }
+
+Callback g_BattleItemCommandStepHandlers[12]   = {Battle_RunItemCommandMode,         Battle_SelectItem,         Battle_ResetItemSelection, Battle_RouteItemTarget,  Battle_RunItemTargetMode,
+                                                  Battle_RunItemTargetSideMode,      Battle_RunEquipChoiceMode, Battle_RouteEquipItem,     Battle_RunEquipItemMode, Battle_RunEquipCommandMode,
+                                                  Battle_AddMessageAndStep_800983C4, Battle_StartItemCommand};
+Callback g_BattleItemTargetModeHandlers[5]     = {Battle_StartItemTarget, Battle_SelectItemEnemyTarget, Battle_SelectItemPartyTarget, Battle_ConfirmItem, Battle_CancelItem};
+Callback g_BattleItemTargetSideModeHandlers[4] = {Battle_SetItemTargetSide, Battle_ToggleItemTargetSide, Battle_ConfirmItem, Battle_CancelItem};
+Callback g_BattleEquipChoiceModeHandlers[4]    = {Battle_ChooseEquipAction, Battle_SelectEquipSlot, Battle_SelectEquipChoice, Battle_SelectEquipItem};
