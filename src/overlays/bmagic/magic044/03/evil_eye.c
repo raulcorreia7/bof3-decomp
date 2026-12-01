@@ -341,3 +341,7 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
 /* func_801F0390 */
 
 #include "overlays/bmagic/shared/Effect_ClearTrail.h"
+
+Callback g_BMagicEvilEyeBeamStepHandlers[4] = {BMagic_EvilEyeBeamAim, func_801EF138, BMagic_EvilEyeBeamTrail, Effect_EndTrail};
+
+Callback g_BMagicEvilEyeSparkStepHandlers[3] = {BMagic_EvilEyeSparkStart, BMagic_EvilEyeSparkGrow, BMagic_EvilEyeSparkFade};

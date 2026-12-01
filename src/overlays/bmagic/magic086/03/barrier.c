@@ -350,3 +350,7 @@ MATCH static void BMagic_BarrierSparkDraw(void) {
     setRGB2(prim, 1, 1, 1);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(LINE_G3));
 }
+
+Callback g_BMagicBarrierDiscStepHandlers[3] = {BMagic_BarrierDiscGrow, BMagic_BarrierDiscWait, BMagic_BarrierDiscEnd};
+Callback g_BMagicBarrierRingStepHandlers[6] = {Effect_CountUpAndStep, BMagic_BarrierRingGrow, BMagic_BarrierRingHold, Effect_CountDownTickerAndStep, BMagic_BarrierRingShrink, BMagic_BarrierRingEnd};
+Callback D_801F0384[3]                      = {Effect_NextStepOnLastTick, BMagic_BarrierSparkWait, BMagic_BarrierSparkFall};

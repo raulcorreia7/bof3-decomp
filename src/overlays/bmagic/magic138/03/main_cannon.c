@@ -216,3 +216,6 @@ MATCH void func_801EF6A4(void) {
 }
 
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+
+StepHandlers3 g_BMagicMainCannonShellStepHandlers = {{BMagic_MainCannonShellAim, BMagic_MainCannonShellFly, Effect_End}};
+StepHandlers3 g_BMagicMainCannonBlastStepHandlers = {{BMagic_MainCannonBlastStart, func_801EF6A4, Effect_TickDownAndClear}};
