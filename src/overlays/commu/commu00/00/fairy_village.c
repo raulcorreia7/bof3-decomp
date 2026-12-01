@@ -311,13 +311,12 @@ NON_MATCHING void Fairy_ProgressType5Rooms(void) {
     u32* battle_count_ptr;
     u32* timer_ptr;
     u16  weighted_progress;
-    s16  divisor;
     u32  battle_delta;
     u8   current_progress;
     u32  updated_progress;
     u32  queue_offset;
     u32  queue_entry_offset;
-    s16  progress_cap;
+    s16  limit;
 
     group_number      = 1;
     battle_count_ptr  = &g_BattleCount;
@@ -341,17 +340,17 @@ NON_MATCHING void Fairy_ProgressType5Rooms(void) {
                 }
                 if ((u8)active_job_count != 0) {
                     battle_delta = *battle_count_ptr - *timer_ptr;
-                    divisor      = D_801457AA[group_byte_offset] * 6 - (weighted_progress - 12);
-                    if (divisor < 5) {
-                        divisor = 5;
+                    limit        = D_801457AA[group_byte_offset] * 6 - (weighted_progress - 12);
+                    if (limit < 5) {
+                        limit = 5;
                     }
-                    battle_delta /= divisor;
-                    progress_cap = FIELD(u8, battle_count_ptr, 0x598u) + 4;
-                    if (battle_delta != 0 && D_801457AB[group_byte_offset] < progress_cap) {
+                    battle_delta /= limit;
+                    limit = FIELD(u8, battle_count_ptr, 0x598u) + 4;
+                    if (battle_delta != 0 && D_801457AB[group_byte_offset] < limit) {
                         updated_progress              = D_801457AB[group_byte_offset] + battle_delta;
                         D_801457AB[group_byte_offset] = updated_progress;
-                        if (progress_cap < (s32)(updated_progress & BYTE_MASK)) {
-                            D_801457AB[group_byte_offset] = progress_cap;
+                        if (limit < (s32)(updated_progress & BYTE_MASK)) {
+                            D_801457AB[group_byte_offset] = limit;
                         }
                         *(u32*)((u8*)&D_801457AC + group_byte_offset) = *battle_count_ptr;
                         queue_record_index                            = 0;
