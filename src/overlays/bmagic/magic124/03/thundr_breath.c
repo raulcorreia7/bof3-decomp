@@ -438,3 +438,5 @@ MATCH static void BMagic_ThundrBreathThunderSparkDrawRing(void) {
 /* func_801F088C */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
+
+StepHandlers4 g_BMagicThundrBreathStepHandlers = {{BMagic_ThundrBreathStart, Effect_RequestTargetOnTimerZero, BMagic_ThundrBreathWaitBolts, Effect_MarkDamagedOnZeroTick}};

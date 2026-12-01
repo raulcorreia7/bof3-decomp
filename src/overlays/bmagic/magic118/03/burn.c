@@ -261,3 +261,5 @@ MATCH static void BMagic_DrawBurnFlameTris(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
+
+StepHandlers5 g_BMagicBurnStepHandlers = {{BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep, Effect_MarkDamagedOnZeroTick}};

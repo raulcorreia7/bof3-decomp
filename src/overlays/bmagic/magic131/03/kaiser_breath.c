@@ -916,3 +916,6 @@ MATCH static void BMagic_KaiserBreathProjectParticle(void) {
     g_BMagicKaiserBreathParticle->unk_20 = prim->x0;
     g_BMagicKaiserBreathParticle->unk_22 = prim->y0;
 }
+
+Callback g_BMagicKaiserBreathModeHandlers[8] = {BMagic_KaiserBreathInit,          BMagic_KaiserBreathLoadDragon,        BMagic_KaiserBreathStartDragon, BMagic_KaiserBreathWaitDragon,
+                                                BMagic_KaiserBreathLoadCharacter, BMagic_KaiserBreathLoadCharacterForm, BMagic_KaiserBreathShowParty,   Effect_StartOnZeroTick};

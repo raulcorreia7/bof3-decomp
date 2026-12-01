@@ -441,3 +441,6 @@ MATCH static void BMagic_LeechPowerOrbDrawRings(void) {
 }
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+
+Callback g_BMagicEffectModeHandlers[9] = {BMagic_LeechPowerShellTask, BMagic_LeechPowerOrbTask,      BMagic_LeechPowerShellGrow, Effect_CountDownAndStep,  BMagic_LeechPowerShellAim,
+                                          BMagic_LeechPowerSignal,    BMagic_LeechPowerShellWaitOrb, BMagic_LeechPowerRamp,      BMagic_LeechPowerShellEnd};

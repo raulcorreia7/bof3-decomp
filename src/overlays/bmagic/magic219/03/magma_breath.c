@@ -245,3 +245,5 @@ MATCH static void BMagic_MagmaBreathRecordDrawGlow(void) {
 /* func_801EF998 */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
+
+StepHandlers4 g_BMagicMagmaBreathStepHandlers = {{func_801EED28, BMagic_MagmaBreathSpawn, func_801EEF54, Effect_MarkDamagedOnZeroTick}};

@@ -407,3 +407,6 @@ MATCH void BMagic_SacrificeCloneReturn(void) {
 MATCH void Effect_End(void) {
     Effect_Reset();
 }
+
+StepHandlers9 g_BMagicSacrificeCloneStepHandlers = {{BMagic_SacrificeCloneStart, Effect_PrimeTintOnScriptReady, BMagic_SacrificeCloneHide, BMagic_SacrificeCloneShow, BMagic_SacrificeCloneCast,
+                                                     BMagic_SacrificeCloneHold, BMagic_SacrificeCloneVanish, BMagic_SacrificeCloneReturn, Effect_End}};

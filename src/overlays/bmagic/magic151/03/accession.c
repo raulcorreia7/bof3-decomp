@@ -709,3 +709,10 @@ MATCH void BMagic_AccessionBandGrow(void) {
 #include "overlays/bmagic/shared/Effect_Wait.h"
 
 #include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.h"
+
+StepHandlers5 g_BMagicAccessionSoloStepHandlers = {{BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionSoloLoad, BMagic_AccessionSoloShow, BMagic_AccessionTransformEnd}};
+
+StepHandlers5 g_BMagicAccessionMergeStepHandlers = {{BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionMergeLoad, BMagic_AccessionMerge, BMagic_AccessionTransformEnd}};
+
+StepHandlers6 g_BMagicAccessionSequenceStepHandlers = {
+    {BMagic_AccessionSequenceSpawnBand, BMagic_AccessionSequenceSpawnGlow, BMagic_AccessionSequenceSpawnDome, BMagic_AccessionSequenceWait, func_801EFD80, BMagic_AccessionSequenceEnd}};

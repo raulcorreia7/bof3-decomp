@@ -205,3 +205,5 @@ MATCH void Effect_LowerTickerStepOnReady(void) {
 MATCH void Effect_End(void) {
     Effect_Reset();
 }
+
+StepHandlers4 g_BMagicMightyChopCopyStepHandlers = {{Effect_SetDuration, BMagic_MightyChopCopyPlay, Effect_LowerTickerStepOnReady, Effect_End}};
