@@ -28,22 +28,26 @@ typedef s32 (*MenuItemHandler)(u8 save_slot, u8 record_value);
 #define MENU_START_PANEL_CURSOR_FRAME 19 /* frame drawn around the cursor */
 #define MENU_START_PANEL_CURSOR       21 /* pointing-hand cursor */
 
-/* Panel modes of the start menu. */
-#define MENU_START_MODE_CHARACTER     0
-#define MENU_START_MODE_ZENNY         1
-#define MENU_START_MODE_PLAY_TIME     2
-#define MENU_START_MODE_CAMP_ICONS    3
-#define MENU_START_MODE_TITLE         4
-#define MENU_START_MODE_STATS         5
-#define MENU_START_MODE_EQUIPMENT     6
-#define MENU_START_MODE_MESSAGE       9
-#define MENU_START_MODE_CURSOR_FRAME  10
-#define MENU_START_MODE_INVENTORY     12
-#define MENU_START_MODE_COMMANDS      13
-#define MENU_START_MODE_CURSOR        14
-#define MENU_START_MODE_EQUIP_COMPARE 16
-#define MENU_START_MODE_ABILITIES     17
-#define g_SceneFlags                  ((void*)g_SceneFlags)
+/* Panel modes of the start menu; the member stays u8. */
+typedef enum MenuStartMode {
+    MENU_START_MODE_CHARACTER     = 0,
+    MENU_START_MODE_ZENNY         = 1,
+    MENU_START_MODE_PLAY_TIME     = 2,
+    MENU_START_MODE_CAMP_ICONS    = 3,
+    MENU_START_MODE_TITLE         = 4,
+    MENU_START_MODE_STATS         = 5,
+    MENU_START_MODE_EQUIPMENT     = 6,
+    MENU_START_MODE_MESSAGE       = 9,
+    MENU_START_MODE_CURSOR_FRAME  = 10,
+    MENU_START_MODE_FORMATION     = 11,
+    MENU_START_MODE_INVENTORY     = 12,
+    MENU_START_MODE_COMMANDS      = 13,
+    MENU_START_MODE_CURSOR        = 14,
+    MENU_START_MODE_EQUIP_COMPARE = 16,
+    MENU_START_MODE_ABILITIES     = 17,
+} MenuStartMode;
+
+#define g_SceneFlags ((void*)g_SceneFlags)
 
 /* Kept: tested as an inline, the member's local frame disappears and the bytes move; the do/while form moves bytes too. */
 #define ETC_TICK_SCENE_TIMER()        \

@@ -226,7 +226,7 @@ MATCH void Menu_UpdateFormation(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
             /* The six party cards sit seven slots before the cursor frame. */
             for (i = 0, cards = closed - 7; i < 6; i++) {
-                if (cards[i].active != 0 && cards[i].mode == 0xB) {
+                if (cards[i].active != 0 && cards[i].mode == MENU_START_MODE_FORMATION) {
                     cards[i].state = 1;
                 }
             }
@@ -600,7 +600,7 @@ MATCH static void Menu_OpenFormation(void) {
                     table[col]               = 1;
                     panel                    = &g_UIPanelTasks[MENU_PANEL_CARD_FIRST] + panel_index;
                     panel->panel             = 6;
-                    panel->mode              = 0xB;
+                    panel->mode              = MENU_START_MODE_FORMATION;
                     panel->state             = 2;
                     panel->pos.vx            = (col - 1) * 0x4B + 0x140;
                     panel->v.formation.index = group_base + panel_index;
