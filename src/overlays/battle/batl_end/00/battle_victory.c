@@ -29,7 +29,7 @@ MATCH static void Battle_VictoryExpSplit(void) {
     }
     TEXT_Format(g_TextVariables, D_801EEC04, g_Battle.outcome.reward_exp);
     g_BattleEventSlots[0].payload = UI_MessageGetText(5);
-    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & 0x7F, 0);
+    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & 0x7F, EMI_FAMILY_PL);
     g_Battle.ui_mode += 1;
 }
 

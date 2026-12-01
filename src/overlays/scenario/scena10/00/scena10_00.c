@@ -240,7 +240,7 @@ MATCH static void Scene_PartsBoardDrawCounts(void) {
     u8       i;
 
     rect = &g_ItemWindowBoxes[4];
-    UI_WindowDraw(rect->box.x, rect->box.y, rect->box.w, rect->box.h, 0, g_WindowStyle);
+    UI_WindowDraw(rect->box.x, rect->box.y, rect->box.w, rect->box.h, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     x = rect->box.x + 8;
     y = rect->box.y + 4;
     i = 0;
@@ -2524,7 +2524,7 @@ MATCH static void Party_LoadAndJoinRyuMomoAdult(void) {
     for (i = 0; i < g_Game.party_size; i++) {
         Party_MemberRemove(g_Game.members[i].chr.character_id);
     }
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_NINA_ADULT, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_NINA_ADULT, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
     Party_MemberJoin(CHAR_ID_MOMO);
@@ -2548,7 +2548,7 @@ MATCH static void Party_RestoreSavedMembers(void) {
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         ids[slot] = D_80144908[slot];
     }
-    EMI_PartyLoadArchives(ids[0], ids[1], ids[2], 0);
+    EMI_PartyLoadArchives(ids[0], ids[1], ids[2], EMI_FAMILY_PL);
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         if (ids[slot] != CHAR_ID_RYU_ADULT) {
             Party_MemberJoin(ids[slot]);

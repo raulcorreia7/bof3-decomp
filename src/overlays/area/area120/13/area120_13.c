@@ -494,7 +494,7 @@ MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 of
     y = ((COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7) + 0x10;
     x = ((COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7) + 0x10;
     for (i = 0; i < 2; i++) {
-        tpage = getTPage(1, 0, 320, 256);
+        tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
         GFX_SET_DRAW_MODE(tpage);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0xC);
         prim = GFX_CURSOR(POLY_FT4);

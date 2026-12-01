@@ -15,7 +15,7 @@ MATCH void Menu_DrawCommandRow(s16 x, s16 y, u8 row, u8 selected, s32 unused) {
         return;
     }
     do {
-        UI_WindowDraw((s32)(u16)(x + i * 48), (s32)(u16)y, 45, 20, 0, g_WindowStyle);
+        UI_WindowDraw((s32)(u16)(x + i * 48), (s32)(u16)y, 45, 20, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
         color = UI_TEXT_NORMAL;
         if (selected < g_MenuCommandRows[row][0]) {
             color = (i != selected) ? UI_TEXT_DIM : UI_TEXT_NORMAL;

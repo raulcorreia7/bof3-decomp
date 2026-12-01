@@ -1004,7 +1004,7 @@ MATCH static void Scene_JoinMomo_801FCF44(void) {
 
 /* func_801FD064 */
 MATCH static void Party_JoinGarrMomo(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_GARR, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_GARR, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_GARR);
     Party_MemberJoin(CHAR_ID_MOMO);

@@ -67,7 +67,7 @@ MATCH static void Area_ClearActor_801F3418(void) {
 static void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius);
 
 MATCH void Area_DrawScreenTint(void) {
-    Screen_DrawTintLayer(2, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
+    Screen_DrawTintLayer(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
 /* func_801F352C */

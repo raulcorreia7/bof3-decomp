@@ -12,7 +12,7 @@ MATCH void Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y) {
     y        = panel_y;
     window_y = y + 3;
     text_y   = y + 4;
-    UI_WindowDraw((u16)(x + 3), (u16)window_y, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, 0, g_WindowStyle);
+    UI_WindowDraw((u16)(x + 3), (u16)window_y, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     TEXT_Format(g_UITextFormatBuffer, g_MenuClockFormat, g_PlayClock.hours);
     UI_TextDrawAscii(x + 33, text_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     TEXT_Format(g_UITextFormatBuffer, g_MenuClockFormat, g_PlayClock.minutes);

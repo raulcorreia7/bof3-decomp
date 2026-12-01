@@ -459,7 +459,7 @@ MATCH static s32 Scene_BunyanPlateBegin(void) {
 /* func_801FE10C */
 MATCH static void Scene_InitOpeningParty(void) {
     g_Characters[g_CharSlot[10]].party_flags &= ~PARTY_FLAG_JOINED;
-    EMI_PartyLoadArchives(CHAR_ID_RYU_PAJAMAS, CHAR_ID_TEEPO, CHAR_ID_REI, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_PAJAMAS, CHAR_ID_TEEPO, CHAR_ID_REI, EMI_FAMILY_PL);
     g_Game.party_size                        = 0;
     g_Characters[g_CharSlot[9]].character_id = CHAR_ID_RYU_PAJAMAS;
     Party_MemberJoin(CHAR_ID_RYU_PAJAMAS);
@@ -468,7 +468,7 @@ MATCH static void Scene_InitOpeningParty(void) {
 /* func_801FE1B0 */
 MATCH static void Scene_SetPartyRyuTeepoRei(void) {
     g_Characters[g_CharSlot[0]].character_id = CHAR_ID_RYU_YOUNG;
-    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_TEEPO, CHAR_ID_REI, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_TEEPO, CHAR_ID_REI, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);
     Party_MemberJoin(CHAR_ID_TEEPO);

@@ -196,7 +196,7 @@ MATCH void Battle_CastThunderStrike(void) {
     }
     value = g_Battle.target_record->hp_change;
     if ((value < base) && (value != 0)) {
-        Battle_TryAddStatus(4);
+        Battle_TryAddStatus(STATUS_PARALYZED);
     }
 }
 
@@ -222,7 +222,7 @@ MATCH void Battle_ApplyAbilityDamage(void) {
 
 /* func_8009DD20 */
 MATCH void Battle_CurePoison(void) {
-    Battle_CureStatus(g_Battle.target, 0x80);
+    Battle_CureStatus(g_Battle.target, STATUS_POISONED);
     Battle_MarkDamageApplied();
 }
 
@@ -302,19 +302,19 @@ MATCH void Battle_CureStatusChance(void) {
 
 /* func_8009DFBC */
 MATCH void Battle_CurePoison_8009DFBC(void) {
-    Battle_CureStatus(g_Battle.target, 0x80);
+    Battle_CureStatus(g_Battle.target, STATUS_POISONED);
     Battle_MarkDamageApplied();
 }
 
 /* func_8009DFEC */
 MATCH void Battle_CureBlindness(void) {
-    Battle_CureStatus(g_Battle.target, 0x8);
+    Battle_CureStatus(g_Battle.target, STATUS_BLIND);
     Battle_MarkDamageApplied();
 }
 
 /* func_8009E01C */
 MATCH void Battle_CurePetrification(void) {
-    Battle_CureStatus(g_Battle.target, 0x100);
+    Battle_CureStatus(g_Battle.target, STATUS_PETRIFIED);
     Battle_MarkDamageApplied();
 }
 
@@ -343,7 +343,7 @@ MATCH void Battle_ReviveOneHP(void) {
     if (status != 0) {
         state                             = &g_Battle.target;
         g_Battle.target_record->hp_change = -1;
-        Battle_CureStatus(*state, 0x4000U);
+        Battle_CureStatus(*state, STATUS_KO);
         if (*state < 3u) {
             g_Battle.living_party_count += 1;
         } else {
@@ -466,14 +466,14 @@ MATCH void func_8009E7E4(void) {
  */
 /* func_8009E804 */
 MATCH void Battle_InflictSleep(void) {
-    Battle_InflictStatus(0x40);
+    Battle_InflictStatus(STATUS_SLEEPING);
 }
 
 /* @calls Battle_InflictStatus with argument 0x20
  */
 /* func_8009E824 */
 MATCH void Battle_InflictConfusion(void) {
-    Battle_InflictStatus(0x20);
+    Battle_InflictStatus(STATUS_CONFUSED);
 }
 
 /* Base halfwords, one u16 per 0x140-byte player row. */
@@ -498,7 +498,7 @@ MATCH void Battle_ReviveQuarterHP(void) {
                 g_Battle.target_record->hp_change = (-ENEMY_COMBATANT(battler).stats.max_hp >> 2);
                 g_Battle.living_enemy_count++;
             }
-            Battle_CureStatus(g_Battle.target, 0x4000);
+            Battle_CureStatus(g_Battle.target, STATUS_KO);
             return;
         }
         g_Battle.target_record->target_flags = 1;
@@ -526,7 +526,7 @@ MATCH void Battle_ReviveFullHP(void) {
             do {
                 g_BattleLivingPartyCount += 1;
             } while (0);
-            Battle_CureStatus(*state, 0x4000);
+            Battle_CureStatus(*state, STATUS_KO);
             return;
         }
         g_Battle.target_record->hp_change = 0;

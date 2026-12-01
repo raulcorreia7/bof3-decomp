@@ -177,7 +177,7 @@ MATCH static void Area_DragnierDrawPane(u8* data) {
     POLY_G3* poly;
     u8       half_color;
 
-    GFX_ADD_DITHERED_DRAW_MODE(data[0x1B], GetTPage(0, 1, 0x380, 0x100));
+    GFX_ADD_DITHERED_DRAW_MODE(data[0x1B], GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
 
     poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);

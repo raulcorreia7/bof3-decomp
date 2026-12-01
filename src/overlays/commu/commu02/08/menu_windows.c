@@ -14,7 +14,7 @@ MATCH void Fairy_DrawMemberWindow(s32 x, s32 y, s32 character, s32 frame_mode) {
     u8* text;
 
     slot = character;
-    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 125, 45, 0, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 125, 45, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
     Menu_DrawPortrait((u16)(x + 6), (u16)(y + 2), g_Characters[slot].character_id, 0);
     frame_x = x;
     frame_y = y;
@@ -136,7 +136,7 @@ MATCH void Fairy_DrawNameGrid(s32 raw_page, s32 raw_left, s32 raw_top, s32 raw_c
     u16 col;
 
     memcpy(tags, D_801D0C3C, sizeof(tags));
-    UI_WindowDraw(left, top, 0x110, 123, 0, g_WindowStyle);
+    UI_WindowDraw(left, top, 0x110, 123, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     cell = D_801DAAAC[page][0];
     y    = top + 6;
     for (row = 0; row < 8; row++) {
@@ -197,7 +197,7 @@ MATCH void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y) {
 
     left = x;
     top  = y;
-    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x4D, 0x2F, 0, g_WindowStyle);
+    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x4D, 0x2F, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     for (row = 0; row < 5; row++) {
         UI_TextDrawString((s16)(x + 0x2A), (s16)(top + (row * 8) + 6), 0, MENU_LABEL_LENGTH, D_801DB038[row]);
     }
@@ -208,7 +208,7 @@ MATCH void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y) {
         }
     }
 
-    tpage = getTPage(0, 1, 960, 0);
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 0);
     GFX_ADD_DRAW_MODE(tpage);
 
     clut = GetClut(0x30, 0x1E0);

@@ -305,7 +305,7 @@ MATCH void Menu_PartySwapReplaceChoose(void) {
     party = g_SaveData.party.order[0];
     actor = &g_Game.members[0].chr.character_id;
     mode  = actor[0];
-    EMI_PartyLoadArchives(party[0], g_PartyFieldOrder[1], g_PartyFieldOrder[2], 0);
+    EMI_PartyLoadArchives(party[0], g_PartyFieldOrder[1], g_PartyFieldOrder[2], EMI_FAMILY_PL);
     if (g_SaveData.return_point.pending == 0 || (SYS_TestFlag(g_SaveData.scene_event_flags, 119) != 0 && g_GameAreaId != AREA_ID_ADULT_CAMP) || g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
         g_PartySize = Party_CountOrder(PARTY_ORDER_FIELD);
         Party_BattlersBuild(PARTY_ORDER_FIELD);

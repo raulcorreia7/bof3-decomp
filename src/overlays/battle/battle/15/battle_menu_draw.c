@@ -135,11 +135,12 @@ MATCH static void Battle_DrawApPanel(void) {
     Battle_DrawPanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.gauge.w, g_UIPanelCurrent->v.gauge.h);
 
     style = &g_WindowStyle;
-    UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 6u), (u16)(g_UIPanelCurrent->pos.vy + 33u), (u16)(g_UIPanelCurrent->v.gauge.w * 8u - 15u), (u16)(g_UIPanelCurrent->v.gauge.h * 8u - 39u), 0, *style);
+    UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 6u), (u16)(g_UIPanelCurrent->pos.vy + 33u), (u16)(g_UIPanelCurrent->v.gauge.w * 8u - 15u), (u16)(g_UIPanelCurrent->v.gauge.h * 8u - 39u),
+                  UI_WINDOW_STYLE_PLAIN, *style);
 
-    UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 54u), (u16)(g_UIPanelCurrent->pos.vy + 6u), 72, 24, 0, *style);
+    UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 54u), (u16)(g_UIPanelCurrent->pos.vy + 6u), 72, 24, UI_WINDOW_STYLE_PLAIN, *style);
 
-    UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 135u), (u16)(g_UIPanelCurrent->pos.vy + 10u), 48, 16, 0, *style);
+    UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 135u), (u16)(g_UIPanelCurrent->pos.vy + 10u), 48, 16, UI_WINDOW_STYLE_PLAIN, *style);
 
     panel_count = -(BATTLE_ACTIVE_MEMBER->chr.ap < D_801463B8[0]) & 0x7;
     UI_TextDrawAscii((u16)(g_UIPanelCurrent->pos.vx + 136u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count, (const void*)(D_800B6D1C));
@@ -242,7 +243,7 @@ MATCH static void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y) {
 
     slot = 0;
     do {
-        UI_WindowDraw(base_x + slot * 0x30, base_y, 45, 20, 0, g_WindowStyle);
+        UI_WindowDraw(base_x + slot * 0x30, base_y, 45, 20, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
         selection = g_Battle.selection;
         if (selection & 0x80) {
             if (slot == (selection & 0x7F)) {
@@ -533,9 +534,9 @@ MATCH static void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_
     u8* style;
 
     style = &g_WindowStyle;
-    UI_WindowDraw(x + 3, y + 3, 137, 130, 0, *style);
-    UI_WindowDraw(x + 3, y + 3, 137, 20, 0, *style);
-    UI_WindowDraw(x + 3, y + 122, 137, 8, 0, *style);
+    UI_WindowDraw(x + 3, y + 3, 137, 130, UI_WINDOW_STYLE_PLAIN, *style);
+    UI_WindowDraw(x + 3, y + 3, 137, 20, UI_WINDOW_STYLE_PLAIN, *style);
+    UI_WindowDraw(x + 3, y + 122, 137, 8, UI_WINDOW_STYLE_PLAIN, *style);
     title = s_BattleFrameTitles[title_index];
     shift = (u8)Game_ReadCommand(title) * 4 - 70;
     UI_TextDraw(x - shift, y + 7, UI_TEXT_NORMAL, MENU_LABEL_LENGTH, title);
@@ -904,7 +905,7 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
     char*    text_table;
     u8       flags;
 
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 153, 130, 0, (s32)g_WindowStyle);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 153, 130, UI_WINDOW_STYLE_PLAIN, (s32)g_WindowStyle);
     index     = 0;
     selection = UI_ScrollList(&task->u.battle.cursor, &scroll_y, &count, &task->u.battle.row_base);
     types     = Party_GetAbilities((u32)task->v.abilities.member, (u32)task->v.abilities.ability_type, 1U) + (u8)selection;
@@ -935,7 +936,7 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
             line_y += 0xD;
         } while (index < count + 7);
     }
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 153, 20, 0, (s32)g_WindowStyle);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 153, 20, UI_WINDOW_STYLE_PLAIN, (s32)g_WindowStyle);
     if ((s16)task->u.addr.unk_14 != 0) {
         text_table = D_800B6ED4;
     } else {
@@ -1013,7 +1014,7 @@ MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patc
     s32        left;
     s32        top;
 
-    UI_WindowDraw((u16)(x + 4), (u16)(y + 4), 0x78, 0xA3, 0, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw((u16)(x + 4), (u16)(y + 4), 0x78, 0xA3, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
     chr = (Character*)CHARACTER_BLOCK->records[index];
 
     shade = (u8)Game_ReadCommand((u8*)chr);
@@ -1162,7 +1163,7 @@ MATCH static void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     }
     task->flags = g_MenuEquipChoiceIds[task->v.equip.cursor];
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 130, 0, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 130, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
     first  = UI_ScrollList(&task->v.equip.first, &scroll_y, &scroll_rows, (u8*)&task->u.addr.unk_10);
     ids    = &g_MenuEquipChoiceIds[first];
     counts = &g_MenuEquipChoiceCounts[first];
@@ -1181,8 +1182,8 @@ MATCH static void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
         y += 13;
     }
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 20, 0, CHARACTER_BLOCK->window_style);
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 122, 153, 8, 0, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 20, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 122, 153, 8, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
     title   = &g_MenuEquipTitles[task->v.equip.category];
     length  = Game_ReadCommand(*title);
     title_x = length * 4 - 78;
@@ -1228,12 +1229,12 @@ MATCH static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected) {
     u8* style;
 
     style = &g_WindowStyle;
-    UI_WindowDraw((u16)x, (u16)y, 45u, 20u, 0u, *style);
+    UI_WindowDraw((u16)x, (u16)y, 45u, 20u, UI_WINDOW_STYLE_PLAIN, *style);
     UI_TextDraw((x + 12), (y + 3), selected != GAME_NONE && selected != 0 ? 7 : 0, MENU_LABEL_LENGTH, (u8*)&s_BattlePanelUseLabel);
     UI_SpriteDrawRun(x, y, selected == 0 ? s_BattlePanelUnselectedMarker : s_BattlePanelSelectedMarker, UI_SPRITE_ALT_PAGE);
 
     slot_x = (x + 0x30);
-    UI_WindowDraw((u16)slot_x, (u16)y, 45u, 20u, 0u, *style);
+    UI_WindowDraw((u16)slot_x, (u16)y, 45u, 20u, UI_WINDOW_STYLE_PLAIN, *style);
     UI_TextDraw((x + 55), (y + 3), selected != GAME_NONE && selected != 1 ? 7 : 0, MENU_LABEL_LENGTH, (u8*)&s_BattlePanelEquipLabel);
     UI_SpriteDrawRun(slot_x, y, selected == 1 ? s_BattlePanelUnselectedMarker : s_BattlePanelSelectedMarker, UI_SPRITE_ALT_PAGE);
 }

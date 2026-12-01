@@ -772,7 +772,7 @@ MATCH static s32 func_801FDC70(void) {
 
 /* func_801FDCF4 */
 MATCH static void Scene_JoinAdultNinaWithGarr(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_GARR, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_GARR, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_NINA_ADULT);
     Party_LoadPalettes();
@@ -780,7 +780,7 @@ MATCH static void Scene_JoinAdultNinaWithGarr(void) {
 
 /* func_801FDD38 */
 MATCH static void Scene_JoinGarrWithAdultNina(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_GARR, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_GARR, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_GARR);
     Party_LoadPalettes();
@@ -805,7 +805,7 @@ MATCH static void Party_JoinPeco(void) {
 
 /* func_801FDF10 */
 MATCH static void Scene_JoinMomoWithPeco(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_PECO, CHAR_ID_MOMO, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_PECO, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_MOMO);
     Party_LoadPalettes();
@@ -815,7 +815,7 @@ MATCH static void Scene_JoinMomoWithPeco(void) {
 
 /* func_801FE014 */
 MATCH static void Scene_JoinAdultNinaWithRei(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_NINA_ADULT);
     Party_LoadPalettes();
@@ -823,7 +823,7 @@ MATCH static void Scene_JoinAdultNinaWithRei(void) {
 
 /* func_801FE058 */
 MATCH static void Scene_JoinReiAdultNina(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, 0);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_REI);
     Party_MemberJoin(CHAR_ID_NINA_ADULT);
@@ -832,7 +832,7 @@ MATCH static void Scene_JoinReiAdultNina(void) {
 
 /* func_801FE0A4 */
 MATCH static void Scene_JoinReiWithAdultNina(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_REI);
     Party_LoadPalettes();
@@ -840,7 +840,7 @@ MATCH static void Scene_JoinReiWithAdultNina(void) {
 
 /* func_801FE0E8 */
 MATCH static void Scene_JoinRyuAdult(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, 0U);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
     Party_LoadPalettes();

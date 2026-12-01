@@ -342,7 +342,7 @@ MATCH static void func_801F6368(void) {
     centre_x = FIXED_MUL((x - y), rcos(ANGLE_45)) + 0xFA;
     centre_y = FIXED_MUL((x + y), rcos(ANGLE_45)) + 0xAF;
 
-    tpage = getTPage(0, 1, 896, 256);
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 896, 256);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
 
     radius = 8 - ((g_FrameCount >> 1) & 7);
