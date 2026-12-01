@@ -364,7 +364,7 @@ An asset row names the format and the role when a reader shows them; otherwise i
 row (a `D_<ADDR>` name needs no symbol row; a named one has its row in `config/symbols/`).
 
 Three cases. `g_Weapons` is indexed as `Weapon` records: C. `area049_14_payload` (9,076 bytes after
-the last function of `area049/14`) is handed to `Area_ProbeParty` and holds streams with absolute
+the last function of `area049/14`) is handed to `Area_ClaimPartyActor` and holds streams with absolute
 pointers into the overlay: a `bin` row. The first eight words of the `area067/14` tail are
 `Area_Ripple*` function pointers that `Area_RunMode` dispatches: the typed `g_AreaModeHandlers`
 table in C, with the rest of the tail a `bin` row.

@@ -35,7 +35,7 @@ MATCH void Actor_ValuePopupHold(void) {
 }
 
 MATCH void Actor_ValuePopupFall(void) {
-    s32    heightOffset;
+    s32    height_offset;
     s32    step;
     Actor* record;
     Actor* slot;
@@ -51,9 +51,9 @@ MATCH void Actor_ValuePopupFall(void) {
         record->vel.y     = (s32)-record->vel.y;
         work->header.mode = (u8)(work->header.mode + 1);
     }
-    slot         = SELF(Actor);
-    heightOffset = slot->param.party_index * BATTLE_PARTY_STRIDE;
-    Actor_DrawValueDigits(*(s16*)((u8*)((u8*)&g_Game.members[0].screen_x) + heightOffset), (s16)(*(u16*)((u8*)((u8*)&g_Game.members[0].screen_y) + heightOffset) + (u16)COORD_INT(slot->pos.y)),
+    slot          = SELF(Actor);
+    height_offset = slot->param.party_index * BATTLE_PARTY_STRIDE;
+    Actor_DrawValueDigits(*(s16*)((u8*)((u8*)&g_Game.members[0].screen_x) + height_offset), (s16)(*(u16*)((u8*)((u8*)&g_Game.members[0].screen_y) + height_offset) + (u16)COORD_INT(slot->pos.y)),
                           slot->work[3], slot->clut_select);
 }
 
@@ -61,7 +61,7 @@ MATCH void Actor_ValuePopupBounce(void) {
     u8  timer;
     s32 step;
     s32 active;
-    s32 routeOffset;
+    s32 route_offset;
 
     timer = SELF(Actor)->timer;
     if (timer != 0) {
@@ -72,8 +72,8 @@ MATCH void Actor_ValuePopupBounce(void) {
         SELF(Actor)->pos.y.fixed += step;
         SELF(Actor)->vel.y = step;
         if (active != 0) {
-            routeOffset = (s32)SELF(Actor)->param.party_index * BATTLE_PARTY_STRIDE;
-            Actor_DrawValueDigits(*(s16*)(((u8*)&g_Game.members[0].screen_x) + routeOffset), (s16)(*(u16*)(((u8*)&g_Game.members[0].screen_y) + routeOffset) + (u16)COORD_INT(SELF(Actor)->pos.y)),
+            route_offset = (s32)SELF(Actor)->param.party_index * BATTLE_PARTY_STRIDE;
+            Actor_DrawValueDigits(*(s16*)(((u8*)&g_Game.members[0].screen_x) + route_offset), (s16)(*(u16*)(((u8*)&g_Game.members[0].screen_y) + route_offset) + (u16)COORD_INT(SELF(Actor)->pos.y)),
                                   SELF(Actor)->work[3], SELF(Actor)->clut_select);
         }
     } else {

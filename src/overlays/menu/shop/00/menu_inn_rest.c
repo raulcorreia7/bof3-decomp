@@ -8,7 +8,7 @@ MATCH void Menu_SaveWaitMessage(void) {
     u8           val;
 
     switch (D_801E60EC) {
-        case SAVE_WAIT_PROBE:
+        case SAVE_WAIT_CARD_CHECK:
             MENU_DRAW_HEADER();
             WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x9C);
             break;

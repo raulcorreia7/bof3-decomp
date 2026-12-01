@@ -3,7 +3,7 @@
 
 #include "overlays/plchar/shared/Char_RunFacingProbe.h"
 
-MATCH static void PlChar_RunStepScript(void) {
+MATCH void PlChar_RunStepScript(void) {
     CHAR_RUN_STEP_SCRIPT(CHARACTER_FACING_AWAY, CHARACTER_FACING_BACK);
 }
 

@@ -28,7 +28,7 @@ MATCH static void BMagic_MeteorStrikeInit(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 0x10;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_METEOR_STRIKE) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_METEOR_STRIKE) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     SELF(PartyMember)->param.tick += 1;
@@ -57,7 +57,7 @@ MATCH static void BMagic_MeteorStrikeInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF048 */
-MATCH static void BMagic_MeteorStrikeUpdate(void) {
+MATCH void BMagic_MeteorStrikeUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeStepHandlers, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & BMAGIC_EFFECT_IN_USE) != 0 && SELF(PartyMember)->header.step != 0) {

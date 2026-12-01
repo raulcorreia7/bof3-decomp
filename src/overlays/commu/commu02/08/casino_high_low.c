@@ -12,7 +12,7 @@ MATCH static void FairyCasino_HighLowRunStart(void) {
 }
 
 /* func_801D0CC8 */
-MATCH static void FairyCasino_StartBgm(void) {
+MATCH static void FairyCasino_StartBGM(void) {
     u8* cues;
     u8* sequences;
     u8* dest;
@@ -25,7 +25,7 @@ MATCH static void FairyCasino_StartBgm(void) {
         *dest-- = space;
         i--;
     }
-    g_Commu02SavedBgm = g_SndBGMId;
+    g_Commu02SavedBGM = g_SndBGMId;
     cues              = g_SelectionSepSlots + g_SndBGMId * 4;
     sequences         = g_SelectionSequences + g_SndBGMId * 4;
     SND_SeqStop(*cues, *sequences);
@@ -34,7 +34,7 @@ MATCH static void FairyCasino_StartBgm(void) {
 }
 
 /* func_801D0D54 */
-MATCH static void FairyCasino_PlayBgm(void) {
+MATCH static void FairyCasino_PlayBGM(void) {
     if (EMI_IsReady() != 0) {
         SND_BGMPlay(BGM_COMMU02, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         D_801F294D = 0;

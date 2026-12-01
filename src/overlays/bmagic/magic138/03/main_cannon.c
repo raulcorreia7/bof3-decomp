@@ -35,7 +35,7 @@ MATCH static void BMagic_MainCannonFire(void) {
     u8           slot;
 
     if ((g_FrameCount & 7) == 0) {
-        slot = Battle_AllocEffect(1, 86);
+        slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 86);
         if (slot != 0xFF) {
             g_BattleEffects[slot].header.mode = 0;
             g_BattleEffects[slot].header.step = 0;
@@ -147,7 +147,7 @@ MATCH void BMagic_MainCannonShellFly(void) {
     SELF(PartyMember)->work[4] += SELF(PartyMember)->work[1];
     if (g_Battle.active_battler < 3) {
         if (SELF(PartyMember)->screen_y.signed_value < g_Game.members[g_Battle.active_battler].screen_y.signed_value - 20) {
-            slot                               = Battle_AllocEffect(1, 86);
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 86);
             g_BattleEffects[slot].header.mode  = 1;
             g_BattleEffects[slot].header.step  = 0;
             g_BattleEffects[slot].screen_x     = SELF(PartyMember)->screen_x.value;
@@ -158,7 +158,7 @@ MATCH void BMagic_MainCannonShellFly(void) {
         }
     } else {
         if (SELF(PartyMember)->screen_y.signed_value < g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y - 40) {
-            slot                               = Battle_AllocEffect(1, 86);
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 86);
             g_BattleEffects[slot].header.mode  = 1;
             g_BattleEffects[slot].header.step  = 0;
             g_BattleEffects[slot].screen_x     = SELF(PartyMember)->screen_x.value;

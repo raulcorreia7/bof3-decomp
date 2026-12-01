@@ -20,7 +20,7 @@ MATCH static void BMagic_LastResortStart(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 16;
     SELF(PartyMember)->header.mode += 1;
-    first_slot                                   = Battle_AllocEffect(1, 0x47) & BYTE_MASK;
+    first_slot                                   = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x47) & BYTE_MASK;
     g_BattleEffects[first_slot].target.party     = SELF(PartyMember);
     g_BattleEffects[first_slot].header.mode      = 0;
     g_BattleEffects[first_slot].arg.count        = 0;
@@ -30,7 +30,7 @@ MATCH static void BMagic_LastResortStart(void) {
     SELF(PartyMember)->param.tick += 1;
     i = 0;
     do {
-        slot                               = Battle_AllocEffect(1, 0x47);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x47);
         target                             = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].param.tick   = (i & 0x3) * 8;

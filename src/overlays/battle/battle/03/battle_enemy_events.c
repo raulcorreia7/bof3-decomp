@@ -99,7 +99,7 @@ MATCH void Battle_TriggerCritical(void) {
         gate        = &g_Battle.flags;
         half        = (*gate | BATTLE_STATE_CRITICAL);
         *(u16*)gate = half;
-        Battle_AllocEffect(0u, 2u);
+        Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 2u);
     }
 }
 

@@ -27,7 +27,7 @@ MATCH static void BMagic_OvumSpawn(void) {
         return;
     }
 
-    index                               = Battle_AllocEffect(1, 80) & BYTE_MASK;
+    index                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 80) & BYTE_MASK;
     target                              = SELF(PartyMember);
     g_BattleEffects[index].header.mode  = 0;
     g_BattleEffects[index].header.step  = 0;

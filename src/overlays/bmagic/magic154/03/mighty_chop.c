@@ -14,7 +14,7 @@ MATCH static void BMagic_MightyChopStart(void) {
     u16*         src;
 
     Battle_SelectActiveBattlerScript(12, 2);
-    slot = Battle_AllocEffect(1, 82) & BYTE_MASK;
+    slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 82) & BYTE_MASK;
     Effect_CopyActiveBattlerToSlot(slot);
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     work                               = SELF(PartyMember);
@@ -52,7 +52,7 @@ MATCH static void BMagic_MightyChopThrow(void) {
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
         for (i = 0, anchor = 1; i < 6; i++) {
-            slot                               = Battle_AllocEffect(1, 82) & BYTE_MASK;
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 82) & BYTE_MASK;
             work                               = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
             g_BattleEffects[slot].param.tick   = i;

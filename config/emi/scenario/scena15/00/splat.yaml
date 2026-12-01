@@ -1,13 +1,19 @@
 sha1: a8b37488f93fc050dc6925307e635275ef38f0a1
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801F6C00
     align: 4
-    section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
+  - name: main
+    type: code
+    start: 0x4
+    vram: 0x801F6C04
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x4, .rodata, scene_frame]
       - [0x158, .rodata, scene_modes_fill]
       - [0x15C, .rodata, character_swap]
@@ -19,15 +25,7 @@ segments:
       - [0x4B88, c, character_swap]
       - [0x55D8, c, teepo_myria_fights]
       - [0x5FAC, c, scenario_triggers]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x797C
-    vram: 0x801FE57C
-    align: 4
-    subsegments:
-      - [0x797C, bin, g_SceneEntityDispatch]
-      - [0x7990, .data, scene_actor_mode_handlers]
+      - [0x797C, .data, scene_frame]
       - [0x79E8, bin, D_801FE5E8]
       - [0x7A6C, .data, scene_frame_handlers]
       - [0x7A78, .data, scene_state_handlers]

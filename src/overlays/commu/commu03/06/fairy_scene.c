@@ -116,7 +116,7 @@ MATCH void Fairy_RunMusicRoomClose(void) {
 }
 
 /* func_801D1094 */
-MATCH void Fairy_RestoreMusicRoomBgm(void) {
+MATCH void Fairy_RestoreMusicRoomBGM(void) {
     s32 bgm_offset;
 
     if (g_SndBGMId != BGM_NONE) {
@@ -131,7 +131,7 @@ MATCH void Fairy_RestoreMusicRoomBgm(void) {
 }
 
 /* func_801D1124 */
-MATCH void Fairy_PlayRestoredBgm(void) {
+MATCH void Fairy_PlayRestoredBGM(void) {
     if (EMI_IsReady() != 0) {
         SND_BGMPlay(D_801D1944, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         D_801D1948 = 0;
@@ -166,10 +166,10 @@ NON_MATCHING void Fairy_DrawMusicRoom(s16 x, s16 y) {
     s32       sums[2];
     POLY_FT4* prim;
 
-    func_801AE3F0(x, y, 0xDC, 0x6E, 0xF0, *(s8*)&g_WindowStyle);
-    func_801AED54(x + 4, y + 4, 0xD2, 0x66, 0);
-    func_801AED54(x + 8, y + 8, 0xCA, 0x5E, 0);
-    func_801AED54(x + 0x10, y + 0x12, 0xBC, 0x22, 1);
+    UI_WindowDraw(x, y, 0xDC, 0x6E, 0xF0, *(s8*)&g_WindowStyle);
+    UI_WindowDrawOutline(x + 4, y + 4, 0xD2, 0x66, 0);
+    UI_WindowDrawOutline(x + 8, y + 8, 0xCA, 0x5E, 0);
+    UI_WindowDrawOutline(x + 0x10, y + 0x12, 0xBC, 0x22, 1);
 
     if (g_SndBGMId == D_801D1918[D_801D1940]) {
         UI_TextDraw(x + 0x14, y + 0x17, 2, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, D_801D1940 + 0x271));
@@ -177,8 +177,8 @@ NON_MATCHING void Fairy_DrawMusicRoom(s16 x, s16 y) {
         UI_TextDraw(x + 0x14, y + 0x17, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, D_801D1940 + 0x271));
     }
 
-    func_801AE3F0(x + 0x48, y + 0x3C, 0x7C, 0xE, 1, *(s8*)&g_WindowStyle);
-    func_801AED54(x + 0x48, y + 0x3C, 0x7C, 0xE, 1);
+    UI_WindowDraw(x + 0x48, y + 0x3C, 0x7C, 0xE, 1, *(s8*)&g_WindowStyle);
+    UI_WindowDrawOutline(x + 0x48, y + 0x3C, 0x7C, 0xE, 1);
 
     if (g_SndMono == 0) {
         Fairy_DrawFontText(x + 0x10, y + 0x40, 0, D_801D1904);

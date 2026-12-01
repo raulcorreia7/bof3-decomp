@@ -54,33 +54,33 @@ file sits. A compound tag (`FairyCasino_`) names a part inside a part. The tag i
 
 Engine modules (`src/engine/<module>`):
 
-| Module                          | Tag                  | Folders                            |
-| ------------------------------- | -------------------- | ---------------------------------- |
-| boot, threads, frame, bits      | `SYS_`               | `sys/boot`, `sys/flags`            |
-| the game's own math             | `MATH_`              | `sys/math`                         |
-| pad                             | `INPUT_`             | `input/pad`                        |
-| disc drive                      | `CD_`                | `cd/drive`                         |
-| LZ77 decoder                    | `LZ77_`              | `cd/lz77`                          |
-| EMI archive loader              | `EMI_`               | `emi/loader`                       |
-| graphics, fades, palettes       | `GFX_`               | `gfx/*`                            |
-| sound, music, SE, XA            | `SND_`               | `sound/*`                          |
-| actor records and motion        | `Actor_`             | `actor/task`, `actor/motion`       |
-| actor script machine            | `Script_`            | `actor/script`, `actor/ops`        |
-| map, cells, heights, encounters | `Area_ AreaAction_`  | `area/*`                           |
-| camera                          | `Camera_`            | `camera`                           |
-| world-map actors                | `WorldMap_`          | `worldmap`                         |
-| party, characters, items        | `Party_ Char_ Item_` | `party/*`                          |
-| game loop and modes             | `Game_`              | `state/mode`, `state/progress`     |
-| scene host                      | `Scene_`             | `state/scene`                      |
-| field to battle hand-over       | `Game_`              | `state/battle`                     |
-| text, fonts, glyphs             | `UI_`                | `ui/text`                          |
-| windows, frames, boxes, lines   | `UI_`                | `ui/window`                        |
-| sprites, icons, cursors         | `UI_`                | `ui/sprite`                        |
-| message window and answers      | `UI_`                | `ui/message`, `ui/message_answers` |
-| panels and their tasks          | `UI_`                | `ui/panel`, `ui/menu`              |
-| list rows and scrollbars        | `UI_`                | `ui/list`                          |
-| memory card, save slots         | `SAVE_`              | `overlays/menu/shared`             |
-| unnamed files                   | none                 | `slus`, `game/00`                  |
+| Module                          | Tag                       | Folders                            |
+| ------------------------------- | ------------------------- | ---------------------------------- |
+| boot, threads, frame, bits      | `SYS_`                    | `sys/boot`, `sys/flags`            |
+| the game's own math             | `MATH_`                   | `sys/math`                         |
+| pad                             | `INPUT_`                  | `input/pad`                        |
+| disc drive                      | `CD_`                     | `cd/drive`                         |
+| LZ77 decoder                    | `LZ77_`                   | `cd/lz77`                          |
+| EMI archive loader              | `EMI_`                    | `emi/loader`                       |
+| graphics, fades, palettes       | `GFX_`                    | `gfx/*`                            |
+| sound, music, SE, XA            | `SND_`                    | `sound/*`                          |
+| actor records and motion        | `Actor_`                  | `actor/task`, `actor/motion`       |
+| actor script machine            | `Script_`                 | `actor/script`, `actor/ops`        |
+| map, cells, heights, encounters | `Area_ AreaAction_`       | `area/*`                           |
+| camera                          | `Camera_`                 | `camera`                           |
+| world-map actors                | `WorldMap_`               | `worldmap`                         |
+| party, characters, items        | `Party_ Char_ Item_`      | `party/*`                          |
+| game loop and modes             | `Game_`                   | `state/mode`, `state/progress`     |
+| scene host                      | `Scene_`                  | `state/scene`                      |
+| field to battle hand-over       | `Game_`                   | `state/battle`                     |
+| text, fonts, glyphs             | `UI_`                     | `ui/text`                          |
+| windows, frames, boxes, lines   | `UI_`                     | `ui/window`                        |
+| sprites, icons, cursors         | `UI_`                     | `ui/sprite`                        |
+| message window and answers      | `UI_`                     | `ui/message`, `ui/message_answers` |
+| panels and their tasks          | `UI_`                     | `ui/panel`, `ui/menu`              |
+| list rows and scrollbars        | `UI_`                     | `ui/list`                          |
+| memory card, save slots         | `SAVE_ Menu_ Char_ Item_` | `overlays/menu/shared`             |
+| unnamed files                   | none                      | `slus`, `game/00`                  |
 
 Game parts (`src/overlays`, `src/logo`):
 

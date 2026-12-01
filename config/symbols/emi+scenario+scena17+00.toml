@@ -7,13 +7,13 @@ Scene_EndingSaveSnapshot = { addr = 0x801F77B4, type = "func", source = "Draws t
 Scene_EndingRunStage = { addr = 0x801F789C, type = "func", source = "Dispatches D_801F9748 by the stage byte D_80146873." }
 Scene_ModeIdle_801F78D8 = { addr = 0x801F78D8, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_EndingRunPartOne = { addr = 0x801F78E0, type = "func", source = "Dispatches D_801F9758 by the scenario state and draws the top bar." }
-Scene_EndingWaitThenPlayBgm = { addr = 0x801F7A08, type = "func", source = "Counts the step timer down and starts BGM 0x96 at zero." }
+Scene_EndingWaitThenPlayBGM = { addr = 0x801F7A08, type = "func", source = "Counts the step timer down and starts BGM 0x96 at zero." }
 Scene_EndingRunPartTwo = { addr = 0x801F8088, type = "func", source = "Dispatches D_801F9798 by the scenario state and draws the top bar." }
 Scene_StartEndingXA = { addr = 0x801F80CC, type = "func", source = "starts XA stream 8, resets the stream counters and advances the scene step" }
 Scene_WaitEndingXA = { addr = 0x801F8110, type = "func", source = "waits for the ending XA stream and scene ready state, then starts the long fade out and advances the scene step" }
 Scene_EndingRollRun = { addr = 0x801F8170, type = "func", source = "advances the stage when the thread is idle, else calls Scene_UpdateEndingRoll" }
 Scene_ModeRun = { addr = 0x801F81BC, type = "func", source = "dispatches the state_04 table" }
-Scene_EndingStopBgm = { addr = 0x801F8710, type = "func", source = "Stops the current BGM sequence once the system thread is idle." }
+Scene_EndingStopBGM = { addr = 0x801F8710, type = "func", source = "Stops the current BGM sequence once the system thread is idle." }
 Scene_EndingStartFrontend = { addr = 0x801F87D0, type = "func", source = "when no message is pending, advances the state or replaces the thread with SYS_StartFrontend" }
 Scene_EndingOpenSaveMenu = { addr = 0x801F8844, type = "func", source = "clears the stage and state and replaces the thread with Scene_RunSaveMenu" }
 Scene_DispatchActor = { addr = 0x801F887C, type = "func", source = "dispatches a scenario actor to its callback handler" }

@@ -17,10 +17,10 @@ Area_FactoryEntrancePanelHidden = { addr = 0x801F364C, type = "func", source = "
 Area_FactoryEntrancePanelRise = { addr = 0x801F36CC, type = "func", source = "Raises the panel while its timer runs down; port routine as evidence" }
 Area_FactoryEntranceDrawPanel = { addr = 0x801F3884, type = "func", source = "Draws the panel as a vertical textured quad; port routine as evidence" }
 Area_FactoryEntranceDrawPanelLine = { addr = 0x801F3AF8, type = "func", source = "Draws a semi-transparent line along the panel; port routine as evidence" }
-Area_ProbePartySlot2Type3 = { addr = 0x801F3D70, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot2Type4 = { addr = 0x801F3DF0, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot2Type5 = { addr = 0x801F3E70, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
-Area_ProbePartySlot2Type2 = { addr = 0x801F3EF0, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
+Area_ClaimPartySlot2Type3 = { addr = 0x801F3D70, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot2Type4 = { addr = 0x801F3DF0, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot2Type5 = { addr = 0x801F3E70, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimPartySlot2Type2 = { addr = 0x801F3EF0, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_HiddenFactoryStartEvent2CSelection5 = { addr = 0x801F3F70, type = "func", source = "area117 routine; role read from the body, the PC port routine at the same address agrees" }
 UI_MessageClearRequest = { addr = 0x801F3FB0, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 Area_AnswerPickMessageScript = { addr = 0x801F3FF0, type = "func", source = "choice selects the message, script variable and sound" }

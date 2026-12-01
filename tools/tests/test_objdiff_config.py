@@ -138,7 +138,7 @@ def test_a_split_asm_source_absent_from_the_link_map_has_no_unit(
             "emi/etc/commu02/08",
             0x801D92F4,
             (),
-            {"func_801D92F4": "Party_GetJoinedCharacter"},
+            {"func_801D92F4": "Party_FindJoinedCharacter"},
         ),
         ("emi/etc/commu02/09", 0x801D92F4, (), {}),
         ("emi/etc/commu02/08", 0x801D92F8, (), {}),
@@ -165,19 +165,19 @@ def test_report_pairs_only_the_linked_unit_span(
     source = p.root / "src" / relative
     source.parent.mkdir(parents=True)
     source.write_text(
-        "MATCH unsigned char Party_GetJoinedCharacter(unsigned char arg) {}\n"
+        "MATCH unsigned char Party_FindJoinedCharacter(unsigned char arg) {}\n"
     )
     linked_name = objdiff_config.source_object(relative)
     body = bytes(0x54)
     linked = unit_object(
-        p.build_dir / linked_name, body, ((b"Party_GetJoinedCharacter", 0, 0x54),)
+        p.build_dir / linked_name, body, ((b"Party_FindJoinedCharacter", 0, 0x54),)
     )
     target = unit_object(
         p.build_dir / "target.o", body, ((b"func_801D92F4", 0, 0x54), *extra)
     )
     (p.build_dir / f"{image.replace('/', '+')}.map").write_text(
         f" .text 0x801d92f4 0x54 {linked_name}\n"
-        f"        {entry:#x} Party_GetJoinedCharacter\n"
+        f"        {entry:#x} Party_FindJoinedCharacter\n"
     )
 
     assert (

@@ -246,3 +246,12 @@ MATCH void Scene_ModeRun(void) {
 /* func_801F7784 */
 MATCH void Scene_ModeIdle(void) {
 }
+
+Callback g_SceneEntityTypeHandlers[3] = {func_801F7104, func_801F7178, func_801F7200};
+
+u8 D_801FAECC[36] = {0x00, 0x00, 0x02, 0x02, 0x02, 0x04, 0x04, 0x04, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x88, 0x72,
+                     0x1F, 0x80, 0xB8, 0xA5, 0x1F, 0x80, 0x64, 0xAB, 0x1F, 0x80, 0x74, 0xAA, 0x1F, 0x80, 0x6C, 0xAB, 0x1F, 0x80};
+
+Callback g_SceneFrameHandlers[3]  = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+Callback g_SceneStateHandlers[10] = {Scene_ModeIdle,          Scene_ZigBoatPart1Run, Scene_ZigBoatPart2Run, Scene_ShisuIngredientsRun, Scene_IngredientHuntRun, Scene_CafeRun, Scene_ParchPart1Run,
+                                     Scene_ModeIdle_801F917C, func_801F9184,         func_801FA3A4};

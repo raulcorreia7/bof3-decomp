@@ -72,7 +72,7 @@ typedef struct BattlePanelTask {
     u8                   ap_bar;    /* +0x0C the AP bar length, as MenuPanelGauge.ap_bar */
     u8                   cursor;    /* +0x0D cleared on panel entry; MenuPanelTask.flags */
     u8                   pad_0E[4]; /* +0x0E .. +0x11 */
-    u16                  row_base;  /* +0x12 the panel list's first row (Battle_DrawCommandList) */
+    s16                  row_base;  /* +0x12 the panel list's first row (Battle_DrawCommandList) */
     u16                  hp;        /* +0x14 copied from EnemyBattler.hp; the HP bar's numerator */
     u8                   pad_16[6]; /* +0x16 .. +0x1B */
     u16                  max_hp;    /* +0x1C copied from EnemyBattler.stats.max_hp; the HP bar's divisor */

@@ -25,7 +25,7 @@ MATCH static void BMagic_EvilEyeStart(void) {
     task->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 2; i++) {
-        slot                               = Battle_AllocEffect(1, 6) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 6) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].pick.variant = i;
@@ -168,7 +168,7 @@ MATCH void BMagic_EvilEyeBeamTrail(void) {
         Effect_RecordTrail();
     }
     if ((g_FrameCount & 0x3) == 0) {
-        slot = Battle_AllocEffect(1, 6) & BYTE_MASK;
+        slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 6) & BYTE_MASK;
         if (slot != GAME_NONE) {
             work                               = g_BattleEffectBattler;
             g_BattleEffects[slot].header.mode  = 1;

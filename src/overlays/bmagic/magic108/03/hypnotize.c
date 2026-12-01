@@ -18,7 +18,7 @@ MATCH static void func_801EEC5C(void) {
     u32          slot;
 
     src                                = g_Battle.selected_actor;
-    slot                               = Battle_AllocEffect(1, 26) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 26) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].facing       = src->facing;
     g_BattleEffects[slot].pos.x.fixed  = src->pos.x.fixed;
@@ -90,11 +90,11 @@ MATCH static void BMagic_HypnotizeChildFly(void) {
 
 /* func_801EF020 */
 MATCH static void BMagic_HypnotizeChildChime(void) {
-    u8 temp_v0;
+    u8 ticks;
 
-    temp_v0                  = SELF(PartyMember)->timer + 1;
-    SELF(PartyMember)->timer = temp_v0;
-    if (!(temp_v0 & 0x1F)) {
+    ticks                    = SELF(PartyMember)->timer + 1;
+    SELF(PartyMember)->timer = ticks;
+    if (!(ticks & 0x1F)) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.mode += 1;

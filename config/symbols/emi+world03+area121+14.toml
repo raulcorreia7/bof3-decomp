@@ -37,7 +37,7 @@ Area_SteelBeachWalkLeaderByPad = { addr = 0x801F4B4C, type = "func", source = "a
 Actor_FacingToward = { addr = 0x801F4F78, type = "func", source = "Returns the eight-way facing code (a g_FacingStepOffsets row) that points from the actor row to the given position: the signs of dx and dy against the row's x and y select 0 to 7, and equal positions give 1 (func_801F4A34 in area104/14, func_801F4F78 in area121/14)." }
 Area_TurnToFreeFacing = { addr = 0x801F5028, type = "func", source = "turns the actor toward the target and retries until the cell ahead is free" }
 Area_InteractStep = { addr = 0x801F50F4, type = "func", source = "runs the interact step with the free-facing helper" }
-Area_ProbeStep = { addr = 0x801F5268, type = "func", source = "runs the probe step with the free-facing helper" }
+Area_TryFreeFacingStep = { addr = 0x801F5268, type = "func", source = "runs the probe step with the free-facing helper" }
 Area_SteelBeachWalkLeaderStep = { addr = 0x801F5380, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
 Game_RequestMenuOnInput = { addr = 0x801F5578, type = "func", source = "When the FIELD_INPUT_MENU button is pressed and GAME_FLAG_MENU_LOCK is clear: plays SE EMI_SE_ID(1, 5), sets g_GameStateIndex to GAME_REQUEST_MENU, clears the actor step and returns 1; otherwise returns 0." }
 Area_TestViewInput_801F55EC = { addr = 0x801F55EC, type = "func", source = "WORLD_INPUT_VIEW press starts game state 4" }

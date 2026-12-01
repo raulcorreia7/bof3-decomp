@@ -139,6 +139,6 @@ MATCH static void Area_BeydSpawnType1AtMember1(void){ACTOR_SEED_PARTY_SLOT(1, D_
 MATCH static void Area_BeydSpawnType1AtMember2(void){ACTOR_SEED_PARTY_SLOT(2, D_801F3A90, 6, 1)}
 
 /* func_801F3A60 */
-MATCH static void Area_BeydPlayBgm3D(void) {
+MATCH static void Area_BeydPlayBGM3D(void) {
     SND_BGMPlay(0x3D, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
 }

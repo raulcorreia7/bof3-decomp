@@ -11,7 +11,7 @@
 static void PlChar_SpawnLinkedActor(u8 type, s32 x, s32 y, s32 cell_code);
 
 /* func_801CEC18 */
-MATCH s32 PlChar_ProbeCellSpawnLinked(s16 x, s16 y) {
+MATCH s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y) {
     CHAR_PROBE_CELL_CODE(PlChar_SpawnLinkedActor);
 }
 

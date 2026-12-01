@@ -13,15 +13,22 @@
 
 void PlChar_AdvanceScript(void);
 void PlChar_ClearFieldMode(void);
-void PlChar_RunFacingProbe(void);
+void PlChar_RunFacingInteract(void);
 void PlChar_RunGarrFieldTaskMode(void);
 void PlChar_RunGarrRouteMode(void);
 void PlChar_RunRyuAdultRouteMode(void);
-void PlChar_RunWalkProbeMode(void);
+void PlChar_RunWalkInteractMode(void);
 void PlChar_WalkStep(void);
 void func_801CF868(void);
 
 void PlChar_RunGarrFieldTask(void);
 void PlChar_TickPauseTimer(void);
+
+void func_801B2D54(void);
+
+void PlChar_RunStepScript(void);
+void PlChar_RunStepScriptGarr(void);
+void PlChar_StartFacingTurn(void);
+void PlChar_StartTurn(void);
 
 #endif

@@ -1,30 +1,22 @@
 sha1: dce397eed8c7b7e82895c7c45a163daab459a9f7
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
+  - name: main
+    type: code
+    start: 0x10
+    vram: 0x801EEC10
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x10, c, meteor_strike]
       - [0xC14, c, bmagic_meteor]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x2040
-    vram: 0x801F0C40
-    align: 4
-    subsegments:
-      - [0x2040, bin, g_BMagicEffectModeHandlers]
-      - [0x2044, .data, bmagic_meteor_strike_step_handlers]
-      - [0x2058, bin, g_BMagicMeteorStrikeFragmentTints]
-      - [0x205C, bin, D_801F0C5C]
-      - [0x2060, .data, bmagic_meteor_strike_slot_mode_handlers]
-      - [0x2068, bin, g_BMagicMeteorStrikeFragmentRiseSpeeds]
-      - [0x2078, .data, bmagic_meteor_strike_fragment_step_handlers]
-      - [0x2084, .data, bmagic_meteor_strike_ring_step_handlers]
+      - [0x2040, .data, bmagic_meteor]
       - [0x2090, bin, D_801F0C92]
       - [0x2098, bin, D_801F0C98]
       - [0x20EC, bin, D_801F0CEC]

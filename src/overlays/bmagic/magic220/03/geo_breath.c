@@ -19,7 +19,7 @@ MATCH static void BMagic_GeoBreathStart(void) {
     SELF(PartyMember)->arg.count   = 0x38;
     SELF(PartyMember)->header.mode += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    slot                               = Battle_AllocEffect(1, 97) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 97) & BYTE_MASK;
     g_BattleEffects[slot].target.party = g_Self;
     g_BattleEffects[slot].header.mode  = 0;
     SELF(PartyMember)->param.tick += 1;
@@ -357,3 +357,12 @@ MATCH static void BMagic_GeoBreathRecordDraw(void) {
 /* func_801F068C */
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
+
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_GeoBreathChildRun};
+
+Callback g_BMagicGeoBreathChildHandlers[8] = {BMagic_GeoBreathChildStart, BMagic_GeoBreathChildSwirl,  BMagic_GeoBreathChildBurst,     BMagic_GeoBreathChildJolt,
+                                              BMagic_GeoBreathChildQuake, BMagic_GeoBreathChildSettle, Effect_StepWhileTickUnderThree, BMagic_GeoBreathChildEnd};
+
+Callback g_BMagicGeoBreathRecordModeHandlers[1] = {BMagic_GeoBreathRecordRun};
+
+Callback D_801F0704[3] = {BMagic_GeoBreathRecordStart, BMagic_GeoBreathRecordSpiralFast, BMagic_GeoBreathRecordSpiralSlow};

@@ -28,7 +28,7 @@ MATCH static void BMagic_TemptationInit(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 24;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_TEMPTATION) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_TEMPTATION) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = work;
@@ -90,7 +90,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                     battler = i + BATTLE_PARTY_CHARACTERS_COUNT;
                     do {
                         if (Battle_CanTarget(D_800B6BF0[j & BYTE_MASK], battler & BYTE_MASK) & BYTE_MASK) {
-                            slot = Battle_AllocEffect(1, 2);
+                            slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                                 g_BattleEffects[slot].pick.work    = j + 4;
@@ -100,7 +100,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                                 SELF(PartyMember)->param.tick += 1;
                             }
                         } else {
-                            slot = Battle_AllocEffect(1, 2);
+                            slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                                 g_BattleEffects[slot].pick.work    = 8;
@@ -122,7 +122,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                     j = 0;
                     do {
                         if (Battle_CanTarget(D_800B6BF0[j & BYTE_MASK], i & BYTE_MASK) & BYTE_MASK) {
-                            slot = Battle_AllocEffect(1, 2);
+                            slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                                 g_BattleEffects[slot].pick.work    = j + 4;
@@ -132,7 +132,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                                 SELF(PartyMember)->param.tick += 1;
                             }
                         } else {
-                            slot = Battle_AllocEffect(1, 2);
+                            slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                                 g_BattleEffects[slot].pick.work    = 8;

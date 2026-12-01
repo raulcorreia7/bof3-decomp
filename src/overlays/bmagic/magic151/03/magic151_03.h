@@ -87,4 +87,9 @@ void BMagic_AccessionGlowGrow(void);
 void BMagic_AccessionGlowStart(void);
 void Effect_RiseUntilTimerZero(void);
 
+void BMagic_AccessionBandUpdate(void);
+void BMagic_AccessionDomeUpdate(void);
+void BMagic_AccessionRayUpdate(void);
+void BMagic_AccessionSequenceUpdate(void);
+
 #endif

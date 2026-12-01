@@ -219,7 +219,7 @@ extern u8       D_801F5364[];
 extern Callback D_801F5804[];
 
 /* Ask Actor_ClaimSlot what the party battler in `slot` finds at its position: aim the task at the battler, look the party slot's selection up in `table`, run the probe of `type`, and store a found result in the battler's unk_0B. */
-static inline void Area_ProbeParty(s32 slot, const u8* table, s32 type) {
+static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {
     PartyMember* battler;
     u8           index;
     s16          y;

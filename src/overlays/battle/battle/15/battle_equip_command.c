@@ -586,28 +586,28 @@ MATCH static void Battle_ApplyEquipment(void) {
 
 /* func_8009AAE8 */
 MATCH static void Battle_PreviewEquipment(void) {
-    s32 bitIndex;
+    s32 bit_index;
     s32 record;
-    u8  saveBuf;
-    u32 selectBit;
+    u8  save_buffer;
+    u32 select_bit;
 
-    saveBuf   = g_UIPanelTasks[17].flags;
-    selectBit = g_CharSlot[g_PartyBattleOrder[g_UIPanelTasks[18].v.selection.member]];
-    if (((Item_GetEquipability(g_UIPanelTasks[17].v.equip.category, saveBuf) & BYTE_MASK) >> selectBit) & 0x1) {
+    save_buffer = g_UIPanelTasks[17].flags;
+    select_bit  = g_CharSlot[g_PartyBattleOrder[g_UIPanelTasks[18].v.selection.member]];
+    if (((Item_GetEquipability(g_UIPanelTasks[17].v.equip.category, save_buffer) & BYTE_MASK) >> select_bit) & 0x1) {
         g_UIPanelTasks[18].flags = 0;
-        bitIndex                 = selectBit & BYTE_MASK;
+        bit_index                = select_bit & BYTE_MASK;
     } else {
         g_UIPanelTasks[18].flags = 1;
-        bitIndex                 = selectBit & BYTE_MASK;
+        bit_index                = select_bit & BYTE_MASK;
     }
-    record                               = bitIndex;
+    record                               = bit_index;
     s_BattleEquipment[0]                 = g_Characters[record].equip.weapon;
     s_BattleEquipment[1]                 = g_Characters[record].equip.shield;
     s_BattleEquipment[2]                 = g_Characters[record].equip.helmet;
     s_BattleEquipment[3]                 = g_Characters[record].equip.armor;
     s_BattleEquipment[4]                 = g_Characters[record].equip.accessories[0];
     s_BattleEquipment[5]                 = g_Characters[record].equip.accessories[1];
-    s_BattleEquipment[g_BattleEquipSlot] = saveBuf;
+    s_BattleEquipment[g_BattleEquipSlot] = save_buffer;
 }
 
 /* Ends the battle selection: hands the chosen slot to the sound request, clears it, then copies the battler

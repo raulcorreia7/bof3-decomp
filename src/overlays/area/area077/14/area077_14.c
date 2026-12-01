@@ -1004,12 +1004,12 @@ MATCH static void Area_LighthouseDisableSceneMode(void) {
 
 /* func_801F5AAC */
 MATCH static void Area_LighthouseSpawnType3AtMember0(void) {
-    Area_ProbeParty(0, D_801F6B28, 3);
+    Area_ClaimPartyActor(0, D_801F6B28, 3);
 }
 
 /* func_801F5B2C */
 MATCH static void Area_LighthouseSpawnType4AtMember0(void) {
-    Area_ProbeParty(0, D_801F6B30, 4);
+    Area_ClaimPartyActor(0, D_801F6B30, 4);
 }
 
 /* func_801F5BAC */
@@ -1024,17 +1024,17 @@ MATCH static void Area_LighthouseSetSceneEventFlag4(void) {
 
 /* func_801F5C00 */
 MATCH static void Area_LighthouseSpawnType2AtMember0(void) {
-    Area_ProbeParty(0, D_801F6B38, 2);
+    Area_ClaimPartyActor(0, D_801F6B38, 2);
 }
 
 /* func_801F5C80 */
 MATCH static void Area_LighthouseSpawnType3AtMember1(void) {
-    Area_ProbeParty(1, D_801F6B40, 3);
+    Area_ClaimPartyActor(1, D_801F6B40, 3);
 }
 
 /* func_801F5D00 */
 MATCH static void Area_LighthouseSpawnType3AtMember2(void) {
-    Area_ProbeParty(2, D_801F6B48, 3);
+    Area_ClaimPartyActor(2, D_801F6B48, 3);
 }
 
 /* func_801F5D80 */
@@ -1050,27 +1050,27 @@ MATCH static void Area_LighthouseLowerCameraWithSound(void) {
 
 /* func_801F5E04 */
 MATCH static void Area_LighthouseSpawnType4AtMember1(void) {
-    Area_ProbeParty(1, D_801F62EC, 4);
+    Area_ClaimPartyActor(1, D_801F62EC, 4);
 }
 
 /* func_801F5E84 */
 MATCH static void Area_LighthouseSpawnType4AtMember2(void) {
-    Area_ProbeParty(2, D_801F62EC, 4);
+    Area_ClaimPartyActor(2, D_801F62EC, 4);
 }
 
 /* func_801F5F04 */
 MATCH static void Area_LighthouseSpawnType4AtMember0_801F5F04(void) {
-    Area_ProbeParty(0, D_801F62EC, 4);
+    Area_ClaimPartyActor(0, D_801F62EC, 4);
 }
 
 /* func_801F5F84 */
 MATCH static void Area_LighthouseSpawnType1AtMember0(void) {
-    Area_ProbeParty(0, D_801F6B50, 1);
+    Area_ClaimPartyActor(0, D_801F6B50, 1);
 }
 
 /* func_801F6004 */
 MATCH static void Area_LighthouseSpawnType3AtMember0_801F6004(void) {
-    Area_ProbeParty(0, D_801F6B58, 3);
+    Area_ClaimPartyActor(0, D_801F6B58, 3);
 }
 
 /* func_801F6084 */

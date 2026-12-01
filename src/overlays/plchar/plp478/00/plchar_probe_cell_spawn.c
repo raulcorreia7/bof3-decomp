@@ -3,4 +3,4 @@
 
 #include "overlays/plchar/shared/Char_RunFacingProbe.h"
 
-#include "overlays/plchar/shared/PlChar_ProbeCellSpawn.h"
+#include "overlays/plchar/shared/PlChar_PickUpCell.h"

@@ -87,11 +87,11 @@ ASSERT_SIZE(ShopSelection, 0x40);
 
 /* D_801E60EC: the save message shown during the timed wait, named for the step it precedes. */
 enum {
-    SAVE_WAIT_OVERWRITE = 20,
-    SAVE_WAIT_FORMAT    = 21,
-    SAVE_WAIT_CREATE    = 22,
-    SAVE_WAIT_PROBE     = 23,
-    SAVE_WAIT_SCAN      = 25,
+    SAVE_WAIT_OVERWRITE  = 20,
+    SAVE_WAIT_FORMAT     = 21,
+    SAVE_WAIT_CREATE     = 22,
+    SAVE_WAIT_CARD_CHECK = 23,
+    SAVE_WAIT_SCAN       = 25,
 };
 
 extern u8          D_80143BB4;
@@ -505,9 +505,9 @@ void SAVE_DispatchState(void);
 /* func_801D46E0 */
 void Menu_SaveBegin(void);
 /* func_801D472C */
-void Menu_SaveWaitProbe(void);
+void Menu_SaveWaitCardCheck(void);
 /* func_801D47AC */
-void Menu_SaveProbeCards(void);
+void Menu_SaveCheckCards(void);
 /* func_801D4970 */
 void Menu_SavePortTabsIn(void);
 /* func_801D4A3C */

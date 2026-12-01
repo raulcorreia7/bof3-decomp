@@ -141,8 +141,8 @@ extern s8             g_HighLowLost;
 extern u8             g_Commu02Tick;
 /* g_Commu02HeaderMessage */
 extern u16            g_Commu02HeaderMessage;
-/* g_Commu02SavedBgm */
-extern u8             g_Commu02SavedBgm;
+/* g_Commu02SavedBGM */
+extern u8             g_Commu02SavedBGM;
 /* g_NameEntryPosition */
 extern u8             g_NameEntryPosition;
 /* g_NameEntryColumn */
@@ -155,7 +155,7 @@ extern u8             D_801F2944;
 extern u8             D_801F2945;
 extern u8             D_801F294F;
 
-u8 Party_GetJoinedCharacter(u8);
+u8 Party_FindJoinedCharacter(u8);
 
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 /* func_801D2E60 */
@@ -196,11 +196,11 @@ void Fairy_ApplyMemberName(void);
         if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {                                        \
             bgm_offset = g_SndBGMId * 4;                                                       \
             SND_SeqStop(g_SelectionSepSlots[bgm_offset], g_SelectionSepSlots[bgm_offset + 1]); \
-            SND_BGMRequest(g_Commu02SavedBgm);                                                 \
+            SND_BGMRequest(g_Commu02SavedBGM);                                                 \
             D_801F294D += 1;                                                                   \
         }                                                                                      \
     } else if (EMI_IsReady() != 0) {                                                           \
-        SND_BGMPlay(g_Commu02SavedBgm, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);          \
+        SND_BGMPlay(g_Commu02SavedBGM, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);          \
         step  = &g_SceneEventState.step;                                                       \
         *step = *step + 1;                                                                     \
     }

@@ -172,7 +172,7 @@ ASSERT_SIZE(ActorTint, 0x04);
 /* The word at +0x70: the scene flag-table byte alone, or the whole word. The word
  * packs voice numbers above the byte (SND_SEQueueSelection ORs them in,
  * Area_SceneSelectRecord masks and loads it); area code clears it or passes it
- * whole as the range mode of Game_GetPartySize. */
+ * whole as the range mode of Game_FindPartyMemberAt. */
 typedef union ActorVoiceFlags {
     u32 raw;
     u8  scene_flag;
@@ -190,8 +190,8 @@ typedef union ActorTail {
     } bounds;
 
     struct {
-        s16 stamina_max;
-        u16 stamina;
+        u16 stamina_max;
+        s16 stamina;
     } fishing;
 } ActorTail;
 

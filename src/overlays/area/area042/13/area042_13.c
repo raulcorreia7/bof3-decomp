@@ -2,7 +2,7 @@
 #include "area042_13.h"
 
 static void Area_BeamBarrierDrawLine(s32* first, s32* second);
-static void Area_BeamBarrierTurnParty(void);
+static void Area_BeamBarrierHurtParty(void);
 static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
 static void func_801F37A8(s32 depth, s32 color);
 static s32  Scene_EventBegin(void);
@@ -43,7 +43,7 @@ MATCH static void Area_BeamBarrierWaitFlag(void) {
 /* func_801F2D48 */
 MATCH static void Area_BeamBarrierRun(void) {
     Area_BeamBarrierDrawLine(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
-    Area_BeamBarrierTurnParty();
+    Area_BeamBarrierHurtParty();
     if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
         SELF(Actor)->header.mode = 0;
     }
@@ -55,14 +55,14 @@ MATCH static void Area_ClearActor(void) {
 }
 
 /* func_801F2DC4 */
-MATCH static void Area_BeamBarrierTurnParty(void) {
+MATCH static void Area_BeamBarrierHurtParty(void) {
     u8 code;
     u8 i;
 
     for (i = 0; i < 8; i++) {
         SELF(Actor)->pos.x.fixed = TO_COORD(D_801F52E0[i]);
         SELF(Actor)->pos.y.fixed = TO_COORD(16);
-        code                     = Game_GetPartySize(SELF(Actor)->pos.x.fixed, TO_COORD(16), 0);
+        code                     = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, TO_COORD(16), 0);
         if (code != 0xFF && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 && g_GameStateIndex == GAME_REQUEST_IDLE) {
             Actor_StartMemberFloorDamage(code, 2);
         }

@@ -33,7 +33,7 @@ extern u8  D_801F9DD8;
 
 void Scene_EndingOpenSaveMenu(void);
 void Scene_EndingStartFrontend(void);
-void Scene_EndingStopBgm(void);
+void Scene_EndingStopBGM(void);
 void func_801F81F8(void);
 void func_801F8274(void);
 void func_801F82C0(void);
@@ -55,7 +55,7 @@ void Scene_EndingRunPartOne(void);
 void Scene_EndingRunPartTwo(void);
 void Scene_EndingRunStage(void);
 void Scene_EndingSaveSnapshot(void);
-void Scene_EndingWaitThenPlayBgm(void);
+void Scene_EndingWaitThenPlayBGM(void);
 void Scene_EnterSaveArea(void);
 void Scene_ModeIdle_801F78D8(void);
 void Scene_ModeRun(void);

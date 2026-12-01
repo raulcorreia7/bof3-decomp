@@ -13,9 +13,9 @@ Callback g_InnRestStepHandlers[INN_REST_STATE_COUNT] = {
 };
 
 Callback g_SaveStepHandlers[SAVE_STATE_COUNT] = {
-    Menu_SaveBegin,      Menu_SaveWaitProbe,  Menu_SaveProbeCards,       Menu_SavePortTabsIn,    Menu_SaveChoosePort, Menu_SaveScanPort,     Menu_SavePortTabsOut,
-    Menu_SaveSlotsIn,    Menu_SaveChooseSlot, Menu_SaveConfirmOverwrite, Menu_SaveOverwriteSlot, Menu_SaveSlotsOut,   Menu_SaveReportResult, Menu_SaveConfirmCreate,
-    Menu_SaveCreateSlot, Menu_SaveAskFormat,  Menu_SaveConfirmFormat,    Menu_SaveFormatCard,    Menu_SaveAskNext,    Menu_SaveWaitMessage,  Menu_SaveWaitAnswer,
+    Menu_SaveBegin,      Menu_SaveWaitCardCheck, Menu_SaveCheckCards,       Menu_SavePortTabsIn,    Menu_SaveChoosePort, Menu_SaveScanPort,     Menu_SavePortTabsOut,
+    Menu_SaveSlotsIn,    Menu_SaveChooseSlot,    Menu_SaveConfirmOverwrite, Menu_SaveOverwriteSlot, Menu_SaveSlotsOut,   Menu_SaveReportResult, Menu_SaveConfirmCreate,
+    Menu_SaveCreateSlot, Menu_SaveAskFormat,     Menu_SaveConfirmFormat,    Menu_SaveFormatCard,    Menu_SaveAskNext,    Menu_SaveWaitMessage,  Menu_SaveWaitAnswer,
 };
 
 Callback g_ShopCampRestStepHandlers[SHOP_STEP10_COUNT] = {

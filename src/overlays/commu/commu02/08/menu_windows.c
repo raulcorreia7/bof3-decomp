@@ -54,7 +54,7 @@ MATCH u8 Fairy_CountJoinedMembers(void) {
     return count;
 }
 
-MATCH u8 Party_GetJoinedCharacter(u8 arg) {
+MATCH u8 Party_FindJoinedCharacter(u8 arg) {
     s32 active_count;
     s32 i;
 
@@ -476,14 +476,14 @@ MATCH void Fairy_ApplyMemberName(void) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        g_TextVariables[0][i] = g_Characters[Party_GetJoinedCharacter(g_Commu02Selection)].name[i];
+        g_TextVariables[0][i] = g_Characters[Party_FindJoinedCharacter(g_Commu02Selection)].name[i];
     }
     g_TextVariables[0][5] = 0;
     for (i = 0; i < 6; i++) {
         D_801490F8[i] = g_Commu02Scratch.bytes[i];
     }
     for (i = 0; i < 5; i++) {
-        g_Characters[Party_GetJoinedCharacter(g_Commu02Selection)].name[i] = g_Commu02Scratch.bytes[i];
+        g_Characters[Party_FindJoinedCharacter(g_Commu02Selection)].name[i] = g_Commu02Scratch.bytes[i];
     }
     MESSAGE_START_WAIT(MSG_AREA175_NICKNAME_REMINDER);
     D_801F294C = 3;

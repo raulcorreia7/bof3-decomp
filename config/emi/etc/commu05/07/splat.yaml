@@ -1,22 +1,21 @@
 sha1: 9fc3fe17b7bf2fcc1b3be0272ec959104d12437c
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801D0C00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
       - [0x4, .data, fairy_scene]
+  - name: main
+    type: code
+    start: 0x10
+    vram: 0x801D0C10
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x10, c, fairy_scene]
       - [0x69C, c, fairy_group_lists]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0xD50
-    vram: 0x801D1950
-    align: 4
-    subsegments:
-      - [0xD50, .data, commu05_step_handlers]
+      - [0xD50, .data, fairy_group_lists]
   - [0xDF8]

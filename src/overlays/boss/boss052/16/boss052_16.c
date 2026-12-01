@@ -61,7 +61,7 @@ MATCH static void func_800C19CC(void) {
         return;
     }
 
-    effect_slot                                          = Battle_AllocEffect(3, 4);
+    effect_slot                                          = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 4);
     offset                                               = (effect_slot & BYTE_MASK) * sizeof(BattleEffect);
     enemy                                                = g_Battle.active_battler;
     slot                                                 = (BattleWorkImage*)((u8*)g_BattleEffects + offset);

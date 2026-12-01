@@ -427,18 +427,18 @@ MATCH static void Area_AnswerMasterFarewell_801F39D4(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA068_MASTER_FAREWELL);
 }
 
-/* Area_ProbePartySlot1Type4 */
-/* Area_ProbePartySlot1Type4 */
+/* Area_ClaimPartySlot1Type4 */
+/* Area_ClaimPartySlot1Type4 */
 /* func_801F3A18 */
-MATCH static void Area_ProbePartySlot1Type4(void) {
-    Area_ProbeParty(1, D_801F4060, 4);
+MATCH static void Area_ClaimPartySlot1Type4(void) {
+    Area_ClaimPartyActor(1, D_801F4060, 4);
 }
 
-/* Area_ProbePartySlot2Type4 */
-/* Area_ProbePartySlot2Type4 */
+/* Area_ClaimPartySlot2Type4 */
+/* Area_ClaimPartySlot2Type4 */
 /* func_801F3A98 */
-MATCH static void Area_ProbePartySlot2Type4(void) {
-    Area_ProbeParty(2, D_801F4060, 4);
+MATCH static void Area_ClaimPartySlot2Type4(void) {
+    Area_ClaimPartyActor(2, D_801F4060, 4);
 }
 
 /* func_801F3B18 */
@@ -478,36 +478,36 @@ MATCH void func_801F3CB0(void) {
     AREA_SLIDE_ACTOR_STEP(D_801F4DE4);
 }
 
-/* Area_ProbePartySlot1Type1 */
-/* Area_ProbePartySlot1Type1 */
+/* Area_ClaimPartySlot1Type1 */
+/* Area_ClaimPartySlot1Type1 */
 /* func_801F3D40 */
-MATCH static void Area_ProbePartySlot1Type1(void) {
-    Area_ProbeParty(1, D_801F406C, 1);
+MATCH static void Area_ClaimPartySlot1Type1(void) {
+    Area_ClaimPartyActor(1, D_801F406C, 1);
 }
 
-/* Area_ProbePartySlot2Type1 */
-/* Area_ProbePartySlot2Type1 */
+/* Area_ClaimPartySlot2Type1 */
+/* Area_ClaimPartySlot2Type1 */
 /* func_801F3DC0 */
-MATCH static void Area_ProbePartySlot2Type1(void) {
-    Area_ProbeParty(2, D_801F406C, 1);
+MATCH static void Area_ClaimPartySlot2Type1(void) {
+    Area_ClaimPartyActor(2, D_801F406C, 1);
 }
 
 /* func_801F3E40 */
 MATCH static void Area_DoNothing_801F3E40(void) {
 }
 
-/* Area_ProbePartySlot1Type3 */
-/* Area_ProbePartySlot1Type3 */
+/* Area_ClaimPartySlot1Type3 */
+/* Area_ClaimPartySlot1Type3 */
 /* func_801F3E48 */
-MATCH static void Area_ProbePartySlot1Type3(void) {
-    Area_ProbeParty(1, D_801F406C, 3);
+MATCH static void Area_ClaimPartySlot1Type3(void) {
+    Area_ClaimPartyActor(1, D_801F406C, 3);
 }
 
-/* Area_ProbePartySlot2Type3 */
-/* Area_ProbePartySlot2Type3 */
+/* Area_ClaimPartySlot2Type3 */
+/* Area_ClaimPartySlot2Type3 */
 /* func_801F3EC8 */
-MATCH static void Area_ProbePartySlot2Type3(void) {
-    Area_ProbeParty(2, D_801F406C, 3);
+MATCH static void Area_ClaimPartySlot2Type3(void) {
+    Area_ClaimPartyActor(2, D_801F406C, 3);
 }
 
 MATCH static s32 func_801F3F48(void) {

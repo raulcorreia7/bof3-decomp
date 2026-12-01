@@ -35,7 +35,7 @@ MATCH void BMagic_HolocaustStart(void) {
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         member = i;
         if (g_Game.members[member].header.flags & PARTY_MEMBER_FLAG_OCCUPIED) {
-            slot                               = Battle_AllocEffect(1, 106);
+            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 106);
             work                               = SELF(PartyMember);
             g_BattleEffects[slot].param.tick   = member << 4;
             g_BattleEffects[slot].header.mode  = 0;

@@ -47,7 +47,8 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    compare a jump table's contents and passes a switch whose table has no `splat.yaml` row: only
    `BOF3_CC_CACHE=0 meson compile -C build/meson check-<image>` proves a match. Give each
    jump-table function its own unit and `.rodata` row. One that reads the unit's
-   own `.data` or `.bss`, or the gp, needs the `cc` wrapper
+   own `.data` is measured through the unit's `.data` row; its own `.bss`, or the gp, needs the
+   `cc` wrapper
    ([compiler wrapper](../../../../docs/toolchain.md#compiler-wrapper)).
 
 6. **Tactics.** The [tactics table](../../../../docs/matching.md#tactics-for-gcc-272) maps each

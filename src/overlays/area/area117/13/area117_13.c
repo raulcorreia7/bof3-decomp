@@ -257,32 +257,32 @@ MATCH static void Area_FactoryEntranceDrawPanelLine(void) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 
-/* Area_ProbePartySlot2Type3 */
-/* Area_ProbePartySlot2Type3 */
+/* Area_ClaimPartySlot2Type3 */
+/* Area_ClaimPartySlot2Type3 */
 /* func_801F3D70 */
-MATCH static void Area_ProbePartySlot2Type3(void) {
-    Area_ProbeParty(2, (D_801F4624 + 0x3Cu), 3);
+MATCH static void Area_ClaimPartySlot2Type3(void) {
+    Area_ClaimPartyActor(2, (D_801F4624 + 0x3Cu), 3);
 }
 
-/* Area_ProbePartySlot2Type4 */
-/* Area_ProbePartySlot2Type4 */
+/* Area_ClaimPartySlot2Type4 */
+/* Area_ClaimPartySlot2Type4 */
 /* func_801F3DF0 */
-MATCH static void Area_ProbePartySlot2Type4(void) {
-    Area_ProbeParty(2, (D_801F4624 + 0x48u), 4);
+MATCH static void Area_ClaimPartySlot2Type4(void) {
+    Area_ClaimPartyActor(2, (D_801F4624 + 0x48u), 4);
 }
 
-/* Area_ProbePartySlot2Type5 */
-/* Area_ProbePartySlot2Type5 */
+/* Area_ClaimPartySlot2Type5 */
+/* Area_ClaimPartySlot2Type5 */
 /* func_801F3E70 */
-MATCH static void Area_ProbePartySlot2Type5(void) {
-    Area_ProbeParty(2, (D_801F4624 + 0x48u), 5);
+MATCH static void Area_ClaimPartySlot2Type5(void) {
+    Area_ClaimPartyActor(2, (D_801F4624 + 0x48u), 5);
 }
 
-/* Area_ProbePartySlot2Type2 */
-/* Area_ProbePartySlot2Type2 */
+/* Area_ClaimPartySlot2Type2 */
+/* Area_ClaimPartySlot2Type2 */
 /* func_801F3EF0 */
-MATCH static void Area_ProbePartySlot2Type2(void) {
-    Area_ProbeParty(2, (D_801F4624 + 0x54u), 2);
+MATCH static void Area_ClaimPartySlot2Type2(void) {
+    Area_ClaimPartyActor(2, (D_801F4624 + 0x54u), 2);
 }
 
 /* func_801F3F70 */

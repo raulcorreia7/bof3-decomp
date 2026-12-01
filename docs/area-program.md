@@ -86,7 +86,7 @@ actor scripts 48%, setup stream 21%, setup chains 13%, exits 4%, overlay-private
 
 ## Overlay-private tables
 
-The overlay's own code reads 582 tables at fixed offsets in the tail (`AREA_PAYLOAD_FIELD`, `Area_ProbeParty`, the cell-actor
+The overlay's own code reads 582 tables at fixed offsets in the tail (`AREA_PAYLOAD_FIELD`, `Area_ClaimPartyActor`, the cell-actor
 macros, `SYS_DISPATCH_BYTE`). They are parallel arrays indexed by a pair or an entry, for example in `area148` x at `0x40 +
 pair`, y at `0x41 + pair`, z `u16` at `0x14 + pair`. Each tail keeps one `bin` row, `<archive>_<slot>_payload`, that covers
 them.

@@ -10,19 +10,19 @@ MATCH static void BMagic_SimoonInit(void) {
     u16* dest;
     u16* src;
 
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SIMOON) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SIMOON) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_SIMOON_EFFECT_SHADOW;
     SELF(PartyMember)->param.tick      = 1;
     for (i = 0; i < 2; i++) {
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SIMOON) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SIMOON) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_SIMOON_EFFECT_GLOW;
         g_BattleEffects[slot].param.tick   = i;
         g_BattleEffects[slot].arg.count    = i + 1;
         SELF(PartyMember)->param.tick += 1;
     }
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SIMOON) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SIMOON) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_SIMOON_EFFECT_DOME;
     SELF(PartyMember)->param.tick += 1;
@@ -390,3 +390,7 @@ MATCH static void BMagic_SimoonDrawShadow(void) {
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G3));
     }
 }
+
+Callback g_BMagicEffectModeHandlers[3] = {BMagic_SimoonDomeUpdate, BMagic_SimoonGlowUpdate, BMagic_SimoonShadowUpdate};
+
+Callback g_BMagicSimoonDomeStepHandlers[3] = {BMagic_SimoonDomePlace, BMagic_SimoonDomeGrow, BMagic_SimoonDomeEnd};

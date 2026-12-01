@@ -26,7 +26,7 @@ MATCH static void BMagic_WallOfFireInit(void) {
     SELF(PartyMember)->param.tick = 0;
     BMAGIC_CLEAR_EFFECTS(i);
     actor                              = g_Battle.selected_actor;
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WALL_OF_FIRE) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WALL_OF_FIRE) & BYTE_MASK;
     i                                  = 1;
     dest                               = BATTLE_EFFECT_PALETTE_COLORS;
     src                                = BATTLE_PALETTE_SOURCE_COLORS;
@@ -60,19 +60,19 @@ MATCH static void BMagic_WallOfFireTargetUpdate(void) {
 MATCH void BMagic_WallOfFireTargetSpawn(void) {
     PartyMember* work;
     u8           i;
-    u8           slot;
+    u8           effect_index;
 
     SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < 3; i++) {
-        slot = BMagic_AllocEffect();
-        if (slot != GAME_NONE) {
-            work                                  = SELF(PartyMember);
-            BMAGIC_EFFECT_SLOTS[slot].header.mode = (i != 0) ? BMAGIC_WALL_OF_FIRE_SLOT_GLOW : BMAGIC_WALL_OF_FIRE_SLOT_FLAME;
-            BMAGIC_EFFECT_SLOTS[slot].header.step = 0;
-            BMAGIC_EFFECT_SLOTS[slot].param.tick  = i;
-            BMAGIC_EFFECT_SLOTS[slot].header.flags |= BMAGIC_EFFECT_IN_USE | ACTOR_FLAG_HIDDEN;
-            BMAGIC_EFFECT_SLOTS[slot].target.party = work;
+        effect_index = BMagic_AllocEffect();
+        if (effect_index != GAME_NONE) {
+            work                                          = SELF(PartyMember);
+            BMAGIC_EFFECT_SLOTS[effect_index].header.mode = (i != 0) ? BMAGIC_WALL_OF_FIRE_SLOT_GLOW : BMAGIC_WALL_OF_FIRE_SLOT_FLAME;
+            BMAGIC_EFFECT_SLOTS[effect_index].header.step = 0;
+            BMAGIC_EFFECT_SLOTS[effect_index].param.tick  = i;
+            BMAGIC_EFFECT_SLOTS[effect_index].header.flags |= BMAGIC_EFFECT_IN_USE | ACTOR_FLAG_HIDDEN;
+            BMAGIC_EFFECT_SLOTS[effect_index].target.party = work;
             SELF(PartyMember)->param.tick += 1;
         }
     }

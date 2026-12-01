@@ -41,16 +41,16 @@ void Area_Update(void);
 /* The value of area update step in the shared Area_Update body. */
 
 /* func_801F3FF8 */
-void Area_WorldMapDrawHud(s16 x, s16 y);
+void Area_WorldMapDrawHUD(s16 x, s16 y);
 
 #include "overlays/area/shared/world_cloud.h"
 
 void Actor_SetScreenBottom(void);
 void Actor_SlideScreenLeft(void);
 void Actor_SlideScreenX(void);
-void Area_HudBoxHold(void);
-void Area_HudBoxSlideIn(void);
-void Area_HudBoxSlideOut(void);
+void Area_HUDBoxHold(void);
+void Area_HUDBoxSlideIn(void);
+void Area_HUDBoxSlideOut(void);
 void Area_RequestRestartOnEntryChange(void);
 void Area_RunStepAndSubStep_801F33D4(void);
 void Area_SlideHUDBannerLeft(void);

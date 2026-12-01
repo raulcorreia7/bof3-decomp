@@ -3,7 +3,7 @@
 #include "menu/inventory.h"
 #include "sys/exe.h"
 
-static void Battle_DrawApPanel(void);
+static void Battle_DrawAPPanel(void);
 static void Battle_DrawPanelFrame(s16 x, s16 y, u8 width, u8 height);
 static void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y);
 static void Battle_DrawGeneList(void);
@@ -39,15 +39,15 @@ MATCH static void Battle_RunChoicePanelMode(void) {
 }
 
 /* func_800B01F0 */
-MATCH void Battle_RunApPanelStep(void) {
+MATCH void Battle_RunAPPanelStep(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleApPanelStepHandlers;
+    handlers = g_BattleAPPanelStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
 /* func_800B0250 */
-MATCH void Battle_ApPanelOpen(void) {
+MATCH void Battle_APPanelOpen(void) {
     u8  i;
     u8  j;
     u32 slot;
@@ -60,21 +60,21 @@ MATCH void Battle_ApPanelOpen(void) {
     for (j = 0; j < BATTLE_PARTY_CHARACTERS_COUNT; j++) {
         for (i = 0; i < 6; i++) {
             if (D_800B7070[j][i] != 0) {
-                slot                             = Battle_AllocEffect(0, 9) & BYTE_MASK;
+                slot                             = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 9) & BYTE_MASK;
                 g_BattleEffects[slot].cell_index = i + j * 6;
                 g_BattleEffects[slot].param.work = i + j * 6;
             }
         }
     }
-    Battle_AllocEffect(0, 10);
+    Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 10);
     g_UIPanelCurrent->state++;
 }
 
 /* func_800B0398 */
-MATCH void Battle_ApPanelSlideIn(void) {
+MATCH void Battle_APPanelSlideIn(void) {
     BattlePanelTask* panel;
 
-    Battle_DrawApPanel();
+    Battle_DrawAPPanel();
     panel = BATTLE_PANEL_TASK;
     if (panel->selection.mode == 0) {
         if (panel->x.signed_value < 0x43) {
@@ -92,10 +92,10 @@ MATCH void Battle_ApPanelSlideIn(void) {
 }
 
 /* func_800B0410 */
-MATCH void Battle_ApPanelSlideOut(void) {
+MATCH void Battle_APPanelSlideOut(void) {
     BattlePanelTask* panel;
 
-    Battle_DrawApPanel();
+    Battle_DrawAPPanel();
     panel = BATTLE_PANEL_TASK;
     if (panel->selection.mode == 0) {
         if (panel->x.signed_value < 0x142) {
@@ -123,7 +123,7 @@ MATCH void Battle_ApPanelSlideOut(void) {
 #define SEL_SLOT     (*MEM_PTR(u8, &D_801462E7))
 
 /* func_800B0498 */
-MATCH static void Battle_DrawApPanel(void) {
+MATCH static void Battle_DrawAPPanel(void) {
     u8*  style;
     s32  sel_substate;
     s32  panel_count;
@@ -349,15 +349,15 @@ MATCH static void Battle_DrawGeneList(void) {
                          ((BattlePanelByteCells*)(void*)g_UIPanelCurrent)->rows, 0x5C);
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
         line   = i & BYTE_MASK;
-        entry  = (s16)g_UIPanelCurrent->u.battle.row_base + line;
+        entry  = g_UIPanelCurrent->u.battle.row_base + line;
         slot_b = g_BattleTargetRows[entry].slot_01;
-        sum    = g_GeneApCosts[g_BattleTargetRows[entry].slot_00];
+        sum    = g_GeneAPCosts[g_BattleTargetRows[entry].slot_00];
         if (slot_b != GAME_NONE) {
-            sum += g_GeneApCosts[slot_b];
+            sum += g_GeneAPCosts[slot_b];
         }
         slot_c = g_BattleTargetRows[entry].slot_02;
         if (slot_c != GAME_NONE) {
-            sum += g_GeneApCosts[slot_c];
+            sum += g_GeneAPCosts[slot_c];
         }
         clut = 0;
         if (g_Game.members[BATTLE_ACTIVE_MEMBER->slot].chr.ap < (sum & BYTE_MASK)) {
@@ -366,12 +366,12 @@ MATCH static void Battle_DrawGeneList(void) {
         TEXT_Format(g_UITextFormatBuffer, D_80096A28, entry + 1);
         line_y = line << 5;
         UI_TextDrawAscii((g_UIPanelCurrent->pos.vx + 4), (g_UIPanelCurrent->pos.vy + (line_y + 0x20)), clut, g_UITextFormatBuffer);
-        slot_a = g_BattleTargetRows[(s16)g_UIPanelCurrent->u.battle.row_base + line].gate_03;
+        slot_a = g_BattleTargetRows[g_UIPanelCurrent->u.battle.row_base + line].gate_03;
         if (slot_a != GAME_NONE) {
             Battle_DrawAbilityIcon((g_UIPanelCurrent->pos.vx + 0x10), (g_UIPanelCurrent->pos.vy + (line_y + 0x18)), slot_a & 0x1F);
             line_y += 0x2D;
             UI_TextDrawString((g_UIPanelCurrent->pos.vx + 16), (g_UIPanelCurrent->pos.vy + line_y), clut, TEXT_LENGTH_MAX,
-                              UI_MessageGetText(g_DragonFormMessageIds[g_BattleTargetRows[(s16)g_UIPanelCurrent->u.battle.row_base + line].gate_03 & 0x1F]));
+                              UI_MessageGetText(g_DragonFormMessageIds[g_BattleTargetRows[g_UIPanelCurrent->u.battle.row_base + line].gate_03 & 0x1F]));
             TEXT_Format(g_UITextFormatBuffer, D_80096A2C, sum & BYTE_MASK);
             UI_TextDrawGlyphString((g_UIPanelCurrent->pos.vx + 88), (g_UIPanelCurrent->pos.vy + line_y), clut, g_UITextFormatBuffer);
         }
@@ -440,7 +440,7 @@ MATCH void Battle_CommandGridOpen(void) {
 
     for (row = 0; (row & BYTE_MASK) < 3U; row++) {
         for (slot = 0; (slot & BYTE_MASK) < 3U; slot++) {
-            offset                          = Battle_AllocEffect(0, 14) & BYTE_MASK;
+            offset                          = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 14) & BYTE_MASK;
             g_BattleEffects[offset].timer   = slot;
             g_BattleEffects[offset].arg.row = row;
         }
@@ -494,17 +494,17 @@ MATCH static void Battle_DrawCommandList(void) {
                          ((BattlePanelByteCells*)(void*)g_UIPanelCurrent)->rows, 0x5C);
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
         line   = i & BYTE_MASK;
-        entry  = (s16)g_UIPanelCurrent->u.battle.row_base + line;
+        entry  = g_UIPanelCurrent->u.battle.row_base + line;
         slot_a = D_80145518[entry].gate_03;
         if (slot_a != GAME_NONE) {
             slot_b = D_80145518[entry].slot_01;
-            sum    = g_GeneApCosts[D_80145518[entry].slot_00];
+            sum    = g_GeneAPCosts[D_80145518[entry].slot_00];
             if (slot_b != GAME_NONE) {
-                sum += g_GeneApCosts[slot_b];
+                sum += g_GeneAPCosts[slot_b];
             }
             slot_c = D_80145518[entry].slot_02;
             if (slot_c != GAME_NONE) {
-                sum += g_GeneApCosts[slot_c];
+                sum += g_GeneAPCosts[slot_c];
             }
             line_y = line << 5;
             clut   = 0;
@@ -514,7 +514,7 @@ MATCH static void Battle_DrawCommandList(void) {
             Battle_DrawAbilityIcon((g_UIPanelCurrent->pos.vx + 0x10), (g_UIPanelCurrent->pos.vy + (line_y + 0x18)), slot_a & 0x1F);
             line_y += 0x2D;
             UI_TextDrawString((g_UIPanelCurrent->pos.vx + 16), (g_UIPanelCurrent->pos.vy + line_y), clut, TEXT_LENGTH_MAX,
-                              UI_MessageGetText(((u8*)&g_DragonFormMessageIds)[D_80145518[(s16)g_UIPanelCurrent->u.battle.row_base + line].gate_03 & 0x1F]));
+                              UI_MessageGetText(((u8*)&g_DragonFormMessageIds)[D_80145518[g_UIPanelCurrent->u.battle.row_base + line].gate_03 & 0x1F]));
             TEXT_Format(g_UITextFormatBuffer, D_80096A2C, sum & BYTE_MASK);
             UI_TextDrawGlyphString((g_UIPanelCurrent->pos.vx + 88), (g_UIPanelCurrent->pos.vy + line_y), clut, g_UITextFormatBuffer);
         }

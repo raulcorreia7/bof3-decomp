@@ -16,12 +16,21 @@ void PlChar_PollScriptRequest(void);
 void PlChar_StartFreeFacing(void);
 void PlChar_AdvanceScript(void);
 void PlChar_ClearFieldMode(void);
-void PlChar_RunFacingProbe(void);
+void PlChar_RunFacingInteract(void);
 void PlChar_RunLinkSlotMode(void);
 void PlChar_RunMomoRouteMode(void);
 void PlChar_RunReiRouteMode(void);
 void PlChar_RunRyuAdultRouteMode(void);
-void PlChar_RunWalkProbeMode(void);
+void PlChar_RunWalkInteractMode(void);
 void PlChar_WalkStep(void);
+
+void func_801B2D54(void);
+
+void PlChar_RunStepScript(void);
+void PlChar_RunStepScriptMomo(void);
+void PlChar_RunStepScriptRyuAdult(void);
+void PlChar_StartNearestFacingTurn(void);
+void PlChar_StartTurn(void);
+void PlChar_StartTurnMomo(void);
 
 #endif

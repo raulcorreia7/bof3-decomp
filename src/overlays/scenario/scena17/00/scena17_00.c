@@ -93,7 +93,7 @@ MATCH void func_801F79AC(void) {
 }
 
 /* func_801F7A08 */
-MATCH void Scene_EndingWaitThenPlayBgm(void) {
+MATCH void Scene_EndingWaitThenPlayBGM(void) {
     u8* timer;
 
     timer = &g_ScenarioState.step;
@@ -491,7 +491,7 @@ MATCH void func_801F8664(void) {
 }
 
 /* func_801F8710 */
-MATCH void Scene_EndingStopBgm(void) {
+MATCH void Scene_EndingStopBGM(void) {
     s8* state;
     u8* bgm;
 

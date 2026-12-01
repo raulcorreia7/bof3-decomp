@@ -22,7 +22,7 @@ MATCH void PlChar_RunPersonalActionSubMode(void) {
 }
 
 MATCH void PlChar_FaceFreeDirection(void) {
-    CHAR_FACE_FREE_DIRECTION(func_801D06C4, PlChar_ProbeFacingClearance);
+    CHAR_FACE_FREE_DIRECTION(func_801D06C4, PlChar_CheckFacingClearance);
 }
 
 #include "overlays/plchar/shared/PlChar_RunPersonalAction.h"

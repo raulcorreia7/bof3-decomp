@@ -132,7 +132,7 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
     }
     x     = COORD_INT(SELF(Actor)->pos.x) + (s8)D_80181B00[WDIR][0];
     y_arg = y = COORD_INT(SELF(Actor)->pos.y) + (s8)D_80181B00[WDIR][1];
-    Area_WalkProbeCells(x, y_arg);
+    Area_CheckWalkCells(x, y_arg);
 
     if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
         if (COORD_FRAC(SELF(Actor)->pos.x) == 0) {

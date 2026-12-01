@@ -24,7 +24,7 @@ MATCH static void BMagic_ChargeInit(void) {
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(8, 2);
     for (i = 0; i < 4; i++) {
-        index = Battle_AllocEffect(1, BMAGIC_EFFECT_CHARGE_FLYING_KICK);
+        index = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_CHARGE_FLYING_KICK);
         Effect_CopyActiveBattlerToSlot(index);
         work                                            = SELF(PartyMember);
         g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_CHARGE_FLYING_KICK;
@@ -36,7 +36,7 @@ MATCH static void BMagic_ChargeInit(void) {
         g_BattleEffects[index & BYTE_MASK].target.party = work;
         SELF(PartyMember)->param.tick++;
     }
-    index = Battle_AllocEffect(1, BMAGIC_EFFECT_CHARGE_FLYING_KICK);
+    index = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_CHARGE_FLYING_KICK);
     Effect_CopyActiveBattlerToSlot(index);
     owner                                           = SELF(PartyMember);
     g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
@@ -86,7 +86,7 @@ MATCH static void BMagic_ChargeCopyBattler(void) {
     Battle_SelectActiveBattlerScript(8, 2);
     SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < 3; i++) {
-        index = Battle_AllocEffect(1, BMAGIC_EFFECT_CHARGE_FLYING_KICK);
+        index = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_CHARGE_FLYING_KICK);
         Effect_CopyActiveBattlerToSlot(index);
         work                                            = SELF(PartyMember);
         g_BattleEffects[index & BYTE_MASK].header.mode  = 2;
@@ -132,7 +132,7 @@ MATCH static void BMagic_FlyingKickInit(void) {
     SELF(PartyMember)->pos.z.part.integer = g_BattleEffectBattler->pos.z.part.integer;
     SELF(PartyMember)->param.tick         = 1;
     Battle_SelectActiveBattlerScript(8, 0);
-    index = Battle_AllocEffect(1, BMAGIC_EFFECT_CHARGE_FLYING_KICK);
+    index = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_CHARGE_FLYING_KICK);
     Effect_CopyActiveBattlerToSlot(index);
     work                                            = SELF(PartyMember);
     g_BattleEffects[index & BYTE_MASK].header.mode  = BMAGIC_FLYING_KICK_EFFECT_IMAGE;

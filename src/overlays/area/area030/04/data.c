@@ -65,23 +65,23 @@ struct FishingPanelRows {
     u8 heading[8][2]; /* D_801E2330 */
 };
 
-Callback g_FishingHudStepHandlers[5] = {
-    (Callback)Fishing_HudInit, (Callback)Area_DoNothing, (Callback)Fishing_HudSlideIn, (Callback)Fishing_HudRunMode, (Callback)Fishing_HudSlideOut,
+Callback g_FishingHUDStepHandlers[5] = {
+    (Callback)Fishing_HUDInit, (Callback)Area_DoNothing, (Callback)Fishing_HUDSlideIn, (Callback)Fishing_HUDRunMode, (Callback)Fishing_HUDSlideOut,
 };
-Callback g_FishingHudModeHandlers[4] = {
+Callback g_FishingHUDModeHandlers[4] = {
     (Callback)Area_DoNothing,
     (Callback)Fishing_RunSubStep,
     (Callback)Fishing_CopyPlayerAnim,
-    (Callback)Fishing_RunHudInitStep,
+    (Callback)Fishing_RunHUDInitStep,
 };
 Callback g_FishingSubStepHandlers[2] = {
     (Callback)Fishing_LoadAreaClut,
-    (Callback)Fishing_HudTintBrighten,
+    (Callback)Fishing_HUDTintBrighten,
 };
-Callback g_FishingHudInitStepHandlers[3] = {
-    (Callback)Fishing_InitHudClut,
-    (Callback)Fishing_HudTintDarken,
-    (Callback)Fishing_SelectHudMode,
+Callback g_FishingHUDInitStepHandlers[3] = {
+    (Callback)Fishing_InitHUDClut,
+    (Callback)Fishing_HUDTintDarken,
+    (Callback)Fishing_SelectHUDMode,
 };
 u8 D_801E1D0C[4] = {
     0xC0,

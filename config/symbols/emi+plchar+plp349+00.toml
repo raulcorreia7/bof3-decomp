@@ -1,4 +1,5 @@
 ["emi/plchar/plp349/00"]
+func_801B2D54 = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
 g_PlCharModuleId = { addr = 0x801CE400, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 PlChar_RunTeepoRouteMode = { addr = 0x801CE404, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Teepo along its route: the turn toward the route facing, then the route script." }
 PlChar_StartTurnTeepo = { addr = 0x801CE448, type = "func", source = "Starts the character turn: picks the farther of this image's two turn facings from direction, stores it in byte 0x03 and its Actor_GetTurnStep sign in param.turn_step, sets timer to 2 and advances header.step. It is the step-table copy of Teepo, route 0 of this image's party row (the task's byte 0x2C selects the route)." }
@@ -9,7 +10,7 @@ PlChar_RunPersonalAction = { addr = 0x801CE7B8, type = "func", source = "Runs th
 PlChar_AdvancePaletteScript = { addr = 0x801CE9F4, type = "func", source = "Advances the character script by its phase in byte 0x0B: phase 1 stages the palette of byte 0x05, phase 2 selects the script of direction once Script_AnimStepOnce reports ready; ends and clears the panel mode when g_GameStateIndex is GAME_REQUEST_IDLE." }
 PlChar_StartFacingScript = { addr = 0x801CEB24, type = "func", source = "Selects the script of direction once Script_AnimStepOnce reports ready and adds 1 to byte 0x03." }
 PlChar_ClearSlotRefIfUnused = { addr = 0x801CEB84, type = "func", source = "When the actor slot in byte 0x06 is free or has header.mode (byte 0x01) 1 and g_AreaCameraMoving is 0, clears byte 0x06 and lowers byte 0x03 by 2." }
-PlChar_ProbeCellSpawnLinked = { addr = 0x801CEC18, type = "func", source = "body is the named plchar.h macro for this routine" }
+PlChar_SpawnLinkedFromCell = { addr = 0x801CEC18, type = "func", source = "body is the named plchar.h macro for this routine" }
 PlChar_SpawnLinkedActor = { addr = 0x801CEE24, type = "func", source = "Claims a free g_SpawnedActors entry for a linked character proximity actor: header.flags 1, type 0x34, header.mode from the type argument, position from the x and y arguments (16.16), z one 0x200 above the ground height and link 1." }
 PlChar_RunFacingTurnSubMode = { addr = 0x801CEF10, type = "func", source = "dispatches unk_03 over: func_801CEF54, PlChar_UpdateLinkedFacing, PlChar_ClearPanelModeIfUnused, PlChar_StartTurn" }
 PlChar_UpdateLinkedFacing = { addr = 0x801CEFCC, type = "func", source = "Requests the script of direction and sets byte 0x03 to 2 once Script_AnimStepOnce reports ready; otherwise counts byte 0x0A down and at 0 copies direction and option_flags into the linked actor slot and plays SE 0x10B." }

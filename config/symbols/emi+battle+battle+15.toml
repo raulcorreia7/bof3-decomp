@@ -9,7 +9,7 @@ jtbl_80096974 = { addr = 0x80096974, type = "Callback", source = "The switch tab
 g_BattleGeneIconStepHandlers = { addr = 0x80096994, source = "steps of the gene icon effect: Battle_GeneIconStart, Battle_GeneIconRun, Battle_EndEffect" }
 g_BattleCommandGridIconStepHandlers = { addr = 0x800969B8, source = "steps of the type 14 icon effect" }
 g_BattleChoicePanelModeHandlers = { addr = 0x800969E4, source = "modes of the choice panel: AP panel, choice boxes, gene list, command list, command grid" }
-g_BattleApPanelStepHandlers = { addr = 0x800969F8, source = "steps of the AP panel: open, slide in, slide out" }
+g_BattleAPPanelStepHandlers = { addr = 0x800969F8, source = "steps of the AP panel: open, slide in, slide out" }
 g_BattleChoiceBoxesStepHandlers = { addr = 0x80096A08, source = "steps of the choice boxes" }
 g_BattleGeneListStepHandlers = { addr = 0x80096A14, source = "steps of the gene list" }
 g_BattleCommandListStepHandlers = { addr = 0x80096A34, source = "steps of the command list" }
@@ -393,11 +393,11 @@ Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", source = "Plays
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the battle camera on the living battlers." }
 Battle_SelectStepRule = { addr = 0x800AFF98, type = "func", source = "existing proposal: selects a battle step rule for a player battler" }
 Battle_RunChoicePanelMode = { addr = 0x800B0180, type = "func", source = "dispatches g_BattleChoicePanelModeHandlers by the panel task mode" }
-Battle_RunApPanelStep = { addr = 0x800B01F0, type = "func", source = "dispatches the AP panel steps by the panel state" }
-Battle_ApPanelOpen = { addr = 0x800B0250, type = "func", source = "sizes the panel and spawns an entry effect per occupied row" }
-Battle_ApPanelSlideIn = { addr = 0x800B0398, type = "func", source = "draws the AP panel and slides it to x 0x42" }
-Battle_ApPanelSlideOut = { addr = 0x800B0410, type = "func", source = "draws the AP panel and slides it off, then clears the task" }
-Battle_DrawApPanel = { addr = 0x800B0498, type = "func", source = "draws the framed panel with the AP label and cost" }
+Battle_RunAPPanelStep = { addr = 0x800B01F0, type = "func", source = "dispatches the AP panel steps by the panel state" }
+Battle_APPanelOpen = { addr = 0x800B0250, type = "func", source = "sizes the panel and spawns an entry effect per occupied row" }
+Battle_APPanelSlideIn = { addr = 0x800B0398, type = "func", source = "draws the AP panel and slides it to x 0x42" }
+Battle_APPanelSlideOut = { addr = 0x800B0410, type = "func", source = "draws the AP panel and slides it off, then clears the task" }
+Battle_DrawAPPanel = { addr = 0x800B0498, type = "func", source = "draws the framed panel with the AP label and cost" }
 Battle_DrawPanelFrame = { addr = 0x800B06F4, type = "func", source = "draws the tiled panel border from the corner and edge sprites" }
 Battle_RunChoiceBoxesStep = { addr = 0x800B09CC, type = "func", source = "dispatches the choice box steps by the panel state" }
 Battle_ChoiceBoxesOpen = { addr = 0x800B0A2C, type = "func", source = "sets the start position of the choice boxes" }
@@ -475,7 +475,7 @@ g_BattleDragonArchiveSoloA = { addr = 0x800B4B5C, size = 0x4, source = "Archive 
 g_BattleDragonArchiveRowB = { addr = 0x800B4B60, size = 0x28, source = "Row of 20 archive ids by character that g_BattleDragonArchives points to." }
 g_BattleDragonArchiveSoloB = { addr = 0x800B4B88, size = 0x4, source = "Archive id row of one character that g_BattleDragonArchives points to." }
 g_BattleDragonArchiveRowsC = { addr = 0x800B4B8C, size = 0xF0, source = "Six rows of 20 archive ids by character that g_BattleDragonArchives points to." }
-g_GeneApCosts = { addr = 0x800B4C7C, size = 0x14, source = "AP cost of each gene, summed by the gene menu for a target row." }
+g_GeneAPCosts = { addr = 0x800B4C7C, size = 0x14, source = "AP cost of each gene, summed by the gene menu for a target row." }
 g_DragonFormMessageIds = { addr = 0x800B4C90, size = 0x1C, source = "UI message id of the dragon form's name, by form or gene." }
 g_BattleGeneStepHandlers = { addr = 0x800B4CAC, source = "table Battle_RunGeneStep dispatches by g_Battle.ui_step" }
 g_BattleGeneLoadStepHandlers = { addr = 0x800B4CC8, source = "table Battle_RunGeneLoad dispatches by g_Battle.ui_mode" }

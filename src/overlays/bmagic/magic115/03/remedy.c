@@ -16,7 +16,7 @@ MATCH static void BMagic_RemedyStart(void) {
     SELF(PartyMember)->pos.x.fixed     = actor->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed     = actor->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed     = actor->pos.z.fixed;
-    slot                               = Battle_AllocEffect(1, 48) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 48) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = work;
@@ -116,7 +116,7 @@ MATCH static void BMagic_RemedyOrbit(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(angle), 0xC000);
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0xC000);
     if ((SELF(PartyMember)->arg.count & 7) == 0) {
-        slot                               = Battle_AllocEffect(1, 48) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 48) & BYTE_MASK;
         battler                            = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].target.party = battler;

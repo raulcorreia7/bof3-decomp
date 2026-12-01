@@ -79,7 +79,7 @@ MATCH void BMagic_WeretigerFocusActor(void) {
     *scroll_y                           = g_Game.members[g_Battle.active_battler].pos.y.fixed;
     g_AreaCameraHeight                  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
     BMagic_WeretigerRebuildMap();
-    index                               = Battle_AllocEffect(1, 0x3A) & BYTE_MASK;
+    index                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x3A) & BYTE_MASK;
     target                              = SELF(PartyMember);
     g_BattleEffects[index].header.mode  = 3;
     g_BattleEffects[index].target.party = target;
@@ -105,7 +105,7 @@ MATCH void BMagic_WeretigerBurst(void) {
         return;
     }
 
-    effect_slot                               = Battle_AllocEffect(1, 58) & BYTE_MASK;
+    effect_slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 58) & BYTE_MASK;
     task                                      = SELF(PartyMember);
     g_BattleEffects[effect_slot].header.mode  = 1;
     g_BattleEffects[effect_slot].target.party = task;
@@ -125,7 +125,7 @@ MATCH void BMagic_WeretigerCopyAlloc(void) {
     Cpy16* dest;
     Cpy16* end;
 
-    effect_slot = Battle_AllocEffect(1, 58);
+    effect_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 58);
     dest        = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
     src         = (Cpy16*)&BATTLE_ACTIVE_PARTY;
     end         = src + 7;
@@ -321,7 +321,7 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     g_GfxPalettePending = 1;
     GFX_ClearRect(0x340, 0x100, 0xC0, 0x100);
 
-    slot                               = Battle_AllocEffect(1, 0x3A);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x3A);
     image                              = (BattleWorkImage*)&g_BattleEffects[slot];
     *image                             = *BMagic_MemberImage(&BATTLE_ACTIVE_PARTY);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -342,7 +342,7 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     GFX_PaletteUploadRows();
     SELF_SET(saved);
 
-    slot                               = Battle_AllocEffect(1, 0x3A);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x3A);
     image                              = (BattleWorkImage*)&g_BattleEffects[slot];
     *image                             = *BMagic_MemberImage(&BATTLE_ACTIVE_PARTY);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -357,7 +357,7 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     g_BattleEffects[slot].active_flags |= 0x88;
     g_BattleEffects[slot].palette = 0x7D;
 
-    slot                               = Battle_AllocEffect(1, 0x3A);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x3A);
     image                              = (BattleWorkImage*)&g_BattleEffects[slot];
     *image                             = *BMagic_MemberImage(&BATTLE_ACTIVE_PARTY);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -378,7 +378,7 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     GFX_PaletteUploadRows();
     SELF_SET(saved);
 
-    slot                               = Battle_AllocEffect(1, 0x3A);
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x3A);
     image                              = (BattleWorkImage*)&g_BattleEffects[slot];
     *image                             = *BMagic_MemberImage(&BATTLE_ACTIVE_PARTY);
     g_BattleEffects[slot].target.party = SELF(PartyMember);

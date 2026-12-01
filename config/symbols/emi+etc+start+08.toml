@@ -219,28 +219,28 @@ Menu_ScanSaveCards = { addr = 0x801E7348, type = "func", source = "runs SAVE_Acc
 Menu_DrawIconSprite = { addr = 0x801E7514, type = "func", source = "one SPRT from the icon geometry tables" }
 Menu_DrawBackdrop = { addr = 0x801E7608, type = "func", source = "Draws the four fixed backdrop icons of the start-menu screens." }
 Menu_ClearSaveSlots = { addr = 0x801E77F0, type = "func", source = "sets every g_SaveSlots card_index to GAME_NONE" }
-Menu_Ability_RestoreHpByInt20 = { addr = 0x801E7934, type = "func", source = "Char_HPRestore of (INT+100)/5 to one target" }
-Menu_Ability_RestoreHpByInt40 = { addr = 0x801E79A8, type = "func", source = "Char_HPRestore of (INT+100)*40/100 to one target" }
-Menu_Ability_RestoreHpFull = { addr = 0x801E7A28, type = "func", source = "Char_HPRestore amount 0 (full) to one target" }
-Menu_Ability_RestoreHpByInt40Party = { addr = 0x801E7A60, type = "func", source = "(INT+100)*40/100 to every field member" }
-Menu_Ability_RestoreHpByInt120Party = { addr = 0x801E7B48, type = "func", source = "(INT+100)*120/100 to every field member" }
+Menu_Ability_RestoreHPByInt20 = { addr = 0x801E7934, type = "func", source = "Char_HPRestore of (INT+100)/5 to one target" }
+Menu_Ability_RestoreHPByInt40 = { addr = 0x801E79A8, type = "func", source = "Char_HPRestore of (INT+100)*40/100 to one target" }
+Menu_Ability_RestoreHPFull = { addr = 0x801E7A28, type = "func", source = "Char_HPRestore amount 0 (full) to one target" }
+Menu_Ability_RestoreHPByInt40Party = { addr = 0x801E7A60, type = "func", source = "(INT+100)*40/100 to every field member" }
+Menu_Ability_RestoreHPByInt120Party = { addr = 0x801E7B48, type = "func", source = "(INT+100)*120/100 to every field member" }
 Menu_Ability_CurePoison = { addr = 0x801E7C38, type = "func", source = "Char_ClearStatus STATUS_POISONED" }
 Menu_Ability_CureConfusionPoison = { addr = 0x801E7C78, type = "func", source = "Char_ClearStatus 0xA0 = confused and poisoned" }
-Menu_Ability_RestoreHpFullCureConfusionPoison = { addr = 0x801E7CB0, type = "func", source = "full HP restore and clears confused and poisoned" }
+Menu_Ability_RestoreHPFullCureConfusionPoison = { addr = 0x801E7CB0, type = "func", source = "full HP restore and clears confused and poisoned" }
 Menu_Ability_Use = { addr = 0x801E7D20, type = "func", source = "checks AP cost then dispatches D_801ED224 by ability" }
-Menu_Item_RestoreHp40 = { addr = 0x801E7EF0, type = "func", source = "Char_HPRestore amount 40" }
-Menu_Item_RestoreHp100 = { addr = 0x801E7F24, type = "func", source = "Char_HPRestore amount 100" }
-Menu_Item_RestoreHpFull = { addr = 0x801E7F58, type = "func", source = "Char_HPRestore amount 0 (full)" }
-Menu_Item_RestoreHp100Party = { addr = 0x801E7F8C, type = "func", source = "Char_HPRestore 100 over the field party" }
-Menu_Item_RestoreAp20 = { addr = 0x801E8020, type = "func", source = "Char_APRestore amount 20" }
-Menu_Item_RestoreAp100 = { addr = 0x801E8054, type = "func", source = "Char_APRestore amount 100" }
-Menu_Item_RestoreHp5CureStatusChance = { addr = 0x801E8088, type = "func", source = "Char_HPRestore 5 and a 30 percent chance to clear confusion and poison" }
+Menu_Item_RestoreHP40 = { addr = 0x801E7EF0, type = "func", source = "Char_HPRestore amount 40" }
+Menu_Item_RestoreHP100 = { addr = 0x801E7F24, type = "func", source = "Char_HPRestore amount 100" }
+Menu_Item_RestoreHPFull = { addr = 0x801E7F58, type = "func", source = "Char_HPRestore amount 0 (full)" }
+Menu_Item_RestoreHP100Party = { addr = 0x801E7F8C, type = "func", source = "Char_HPRestore 100 over the field party" }
+Menu_Item_RestoreAP20 = { addr = 0x801E8020, type = "func", source = "Char_APRestore amount 20" }
+Menu_Item_RestoreAP100 = { addr = 0x801E8054, type = "func", source = "Char_APRestore amount 100" }
+Menu_Item_RestoreHP5CureStatusChance = { addr = 0x801E8088, type = "func", source = "Char_HPRestore 5 and a 30 percent chance to clear confusion and poison" }
 Item_CurePoison = { addr = 0x801E81A0, type = "func", source = "clears the poisoned status of one character" }
 Item_CureBlind = { addr = 0x801E81D4, type = "func", source = "clears the blind status of one character" }
 Menu_Item_CurePetrify = { addr = 0x801E8208, type = "func", source = "Char_ClearStatus STATUS_PETRIFIED (0x100), sibling of Item_CurePoison" }
 Menu_Item_CureConfusionPoison = { addr = 0x801E823C, type = "func", source = "Char_ClearStatus confused|poisoned" }
 Item_Revive = { addr = 0x801E8270, type = "func", source = "Item effect that revives a character: sets the field or party record's HP to 1 and clears status 0x4000 through Char_ClearStatus; returns 3 when Char_ClearStatus returns 0, else 0." }
-Menu_Item_RestoreHpFullCureStatusParty = { addr = 0x801E82F8, type = "func", source = "HPRestore full and ClearStatus confused|poisoned over the field party" }
+Menu_Item_RestoreHPFullCureStatusParty = { addr = 0x801E82F8, type = "func", source = "HPRestore full and ClearStatus confused|poisoned over the field party" }
 Item_AddMaxHP = { addr = 0x801E83AC, type = "func", source = "raises max HP by 1 in both character records" }
 Item_AddMaxAP = { addr = 0x801E8448, type = "func", source = "raises max AP by 1 in both character records" }
 Item_AddPower = { addr = 0x801E84E4, type = "func", source = "raises power by 1 in both character records" }
@@ -248,16 +248,16 @@ Item_AddDefense = { addr = 0x801E8580, type = "func", source = "raises defense b
 Item_AddAgility = { addr = 0x801E861C, type = "func", source = "raises agility by 1 in both character records" }
 Item_AddIntelligence = { addr = 0x801E86B8, type = "func", source = "raises intelligence by 1 in both character records" }
 Item_AddWillpower = { addr = 0x801E8754, type = "func", source = "raises willpower by 1 in both character records" }
-Menu_Item_AddFatigueFullHp = { addr = 0x801E87F0, type = "func", source = "raises fatigue below 9, rebuilds stats, fills HP" }
-Menu_Item_RestoreHp1 = { addr = 0x801E88AC, type = "func", source = "Char_HPRestore amount 1" }
-Menu_Item_RestoreAp5 = { addr = 0x801E88E0, type = "func", source = "Char_APRestore amount 5" }
-Menu_Item_RestoreHp80 = { addr = 0x801E8914, type = "func", source = "Char_HPRestore amount 80" }
-Menu_Item_RestoreHp80Party = { addr = 0x801E8948, type = "func", source = "Char_HPRestore 80 over the field party" }
-Menu_Item_RestoreHp240Party = { addr = 0x801E89DC, type = "func", source = "Char_HPRestore 240 over the field party" }
+Menu_Item_AddFatigueFullHP = { addr = 0x801E87F0, type = "func", source = "raises fatigue below 9, rebuilds stats, fills HP" }
+Menu_Item_RestoreHP1 = { addr = 0x801E88AC, type = "func", source = "Char_HPRestore amount 1" }
+Menu_Item_RestoreAP5 = { addr = 0x801E88E0, type = "func", source = "Char_APRestore amount 5" }
+Menu_Item_RestoreHP80 = { addr = 0x801E8914, type = "func", source = "Char_HPRestore amount 80" }
+Menu_Item_RestoreHP80Party = { addr = 0x801E8948, type = "func", source = "Char_HPRestore 80 over the field party" }
+Menu_Item_RestoreHP240Party = { addr = 0x801E89DC, type = "func", source = "Char_HPRestore 240 over the field party" }
 Item_CurePoisonParty = { addr = 0x801E8A70, type = "func", source = "clears poison status from all field party members in the start menu item effects" }
-Menu_Item_RestoreAp40 = { addr = 0x801E8B04, type = "func", source = "Char_APRestore amount 40" }
-Menu_Item_RestoreAp5_801E8B38 = { addr = 0x801E8B38, type = "func", source = "Char_APRestore amount 5" }
-Menu_Item_RestoreHp5 = { addr = 0x801E8B6C, type = "func", source = "Char_HPRestore amount 5" }
+Menu_Item_RestoreAP40 = { addr = 0x801E8B04, type = "func", source = "Char_APRestore amount 40" }
+Menu_Item_RestoreAP5_801E8B38 = { addr = 0x801E8B38, type = "func", source = "Char_APRestore amount 5" }
+Menu_Item_RestoreHP5 = { addr = 0x801E8B6C, type = "func", source = "Char_HPRestore amount 5" }
 Menu_Item_SetDesertReserve = { addr = 0x801E8C88, type = "func", source = "sets g_SaveData.desert.reserve to 0xF0" }
 Menu_Item_Use = { addr = 0x801E8C9C, type = "func", source = "dispatches D_801ED24C by g_SaveRecordTypeCommands" }
 Menu_RunStartPanel = { addr = 0x801E8D14, type = "func", source = "dispatches g_MenuStartPanelModeHandlers by panel mode" }

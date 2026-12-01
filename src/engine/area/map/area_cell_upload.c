@@ -197,14 +197,14 @@ MATCH void Area_CellRefreshGrid(void) {
     s32 row;
     s32 col;
     s32 grid_row;
-    s32 rotCol;
+    s32 rotated_column;
 
     grid_row = g_AreaMap.grid_row;
     for (row = 0; row < AREA_CELL_GRID_ROWS; row++) {
         grid_row = (grid_row == AREA_CELL_GRID_ROWS - 1) ? 0 : grid_row + 1;
-        for (col = 0, rotCol = g_AreaMap.grid_column; col < AREA_CELL_GRID_COLS; col++) {
-            rotCol = (rotCol == AREA_CELL_GRID_COLS - 1) ? 0 : rotCol + 1;
-            Area_CellGet(row, col, &g_AreaCells[grid_row][rotCol]);
+        for (col = 0, rotated_column = g_AreaMap.grid_column; col < AREA_CELL_GRID_COLS; col++) {
+            rotated_column = (rotated_column == AREA_CELL_GRID_COLS - 1) ? 0 : rotated_column + 1;
+            Area_CellGet(row, col, &g_AreaCells[grid_row][rotated_column]);
         }
     }
     Area_CellIndex();

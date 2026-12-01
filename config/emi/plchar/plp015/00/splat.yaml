@@ -1,29 +1,23 @@
 sha1: 88a2a763da0b2205faee57973b8a035b1cccd785
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801CE400
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
+  - name: main
+    type: code
+    start: 0x4
+    vram: 0x801CE404
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x4, c, plchar_turn_script]
       - [0x694, c, plchar_advance_script]
       - [0x91C, c, plchar_probe_cell_spawn]
       - [0xB14, c, plchar_spawn_actor]
       - [0x1210, c, plchar_advance_facing_turn]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x1784
-    vram: 0x801CFB84
-    align: 4
-    subsegments:
-      - [0x1784, bin, g_PlCharRyuRouteModeStepHandlers]
-      - [0x1790, .data, plchar_walk_probe_mode_handlers]
-      - [0x179C, bin, g_PlCharNinaRouteModeHandlers]
-      - [0x17A8, .data, plchar_spawned_actor_turn_mode_handlers]
-      - [0x17B0, bin, g_PlCharMomoRouteModeHandlers]
-      - [0x17BC, .data, plchar_link_slot_mode_handlers]
+      - [0x1784, .data, plchar_advance_facing_turn]
   - [0x17E0]

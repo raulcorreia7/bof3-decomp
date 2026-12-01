@@ -57,9 +57,9 @@ MATCH void Battle_TurnLearnTest(void) {
  */
 /* func_801D409C */
 MATCH void Battle_TurnLearnMessage(void) {
-    u8*                     state;
-    u8*                     battler;
-    const volatile Ability* ability;
+    u8*                     selection;
+    u8*                     enemy_index;
+    const volatile Ability* abilities;
     BattleAction*           action_ref;
     u16                     mask;
     u8                      index;
@@ -70,32 +70,32 @@ MATCH void Battle_TurnLearnMessage(void) {
         return;
     }
 
-    state = &g_Battle.selection;
-    if (*state < 3) {
-        clear_flag = ~8;
-        battler    = state + 0x8F;
-        ability    = g_Abilities;
+    selection = &g_Battle.selection;
+    if (*selection < 3) {
+        clear_flag  = ~8;
+        enemy_index = selection + 0x8F;
+        abilities   = g_Abilities;
         do {
-            (*state)++;
+            (*selection)++;
             action_ref = g_Battle.action;
             mask       = D_801CA71C[action_ref->unk_02].mask;
             if (mask & 0x200) {
-                if (!(g_Game.members[*state - 1].u.turn.damage_flags.value & BATTLER_DAMAGE_UNK_3)) {
+                if (!(g_Game.members[*selection - 1].u.turn.damage_flags.value & BATTLER_DAMAGE_UNK_3)) {
                     continue;
                 }
-                g_Game.members[*state - 1].u.turn.damage_flags.value &= clear_flag;
-                Battle_SetTextPartyName((u8)(*state - 1));
+                g_Game.members[*selection - 1].u.turn.damage_flags.value &= clear_flag;
+                Battle_SetTextPartyName((u8)(*selection - 1));
                 for (index = 0; index < 32; index++) {
                     D_801490F8[index] = 0;
                 }
                 for (index = 0; index < 12; index++) {
-                    D_801490F8[index] = ability[ENEMY_COMBATANT(*battler).turn.command.id].name[index];
+                    D_801490F8[index] = abilities[ENEMY_COMBATANT(*enemy_index).turn.command.id].name[index];
                 }
                 Battle_AddMessage(1, 0, UI_MessageGetText(BATTLE_TEXT_LEARNED));
                 return;
             }
-            if (g_Game.members[*state - 1].u.turn.damage_flags.value & BATTLER_DAMAGE_UNK_3) {
-                g_Game.members[*state - 1].u.turn.damage_flags.value &= clear_flag;
+            if (g_Game.members[*selection - 1].u.turn.damage_flags.value & BATTLER_DAMAGE_UNK_3) {
+                g_Game.members[*selection - 1].u.turn.damage_flags.value &= clear_flag;
                 Battle_AddMessage(1, 0, UI_MessageGetText(BATTLE_TEXT_CANT_LEARN));
                 return;
             }

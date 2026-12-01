@@ -5,7 +5,7 @@
 
 /* func_801EECC4 */
 MATCH static void BMagic_NueStompStart(void) {
-    BattleEffect* slot;
+    BattleEffect* effect;
     PartyMember*  work;
     u32           index;
     u8            active;
@@ -13,22 +13,22 @@ MATCH static void BMagic_NueStompStart(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.tick = 1;
-    index                         = Battle_AllocEffect(1, 73);
+    index                         = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 73);
     active                        = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
         BattleWorkImage* image;
 
-        image                   = (BattleWorkImage*)&g_Game.members[active];
-        slot                    = &g_BattleEffects[index & BYTE_MASK];
-        *(BattleWorkImage*)slot = *image;
+        image                     = (BattleWorkImage*)&g_Game.members[active];
+        effect                    = &g_BattleEffects[index & BYTE_MASK];
+        *(BattleWorkImage*)effect = *image;
     } else {
         BattleWorkImage* image;
-        u32              enemy;
+        u32              enemy_index;
 
-        slot                    = &g_BattleEffects[index & BYTE_MASK];
-        enemy                   = active - BATTLE_PARTY_CHARACTERS_COUNT;
-        image                   = (BattleWorkImage*)&g_BattleEnemyBattlers[enemy];
-        *(BattleWorkImage*)slot = *image;
+        effect                    = &g_BattleEffects[index & BYTE_MASK];
+        enemy_index               = active - BATTLE_PARTY_CHARACTERS_COUNT;
+        image                     = (BattleWorkImage*)&g_BattleEnemyBattlers[enemy_index];
+        *(BattleWorkImage*)effect = *image;
     }
     work                                            = SELF(PartyMember);
     g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
@@ -238,7 +238,7 @@ MATCH void BMagic_NueStompJumpStart(void) {
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.tick = 1;
     Battle_SelectActiveBattlerScript(8, 0);
-    index  = Battle_AllocEffect(1, 79);
+    index  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 79);
     active = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
         BattleWorkImage* image;

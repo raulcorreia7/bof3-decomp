@@ -2,7 +2,7 @@
 #include "area048_13.h"
 
 static void Area_BeamBarrierDrawBeam(s32* first, s32* second, Actor* task);
-static void Area_BeamBarrierTurnParty(void);
+static void Area_BeamBarrierHurtParty(void);
 static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
 static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant);
 static void Area_LightColumnDrawGlow(s32 mode);
@@ -42,7 +42,7 @@ MATCH static void Area_BeamBarrierOneBeam(void) {
     SELF(Actor)->gravity = beam_z;
     SELF(Actor)->vel.z   = beam_z;
     Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0], SELF(Actor));
-    Area_BeamBarrierTurnParty();
+    Area_BeamBarrierHurtParty();
     if (SYS_TestFlag(g_SceneEventFlags, 13) == 0) {
         SELF(Actor)->header.mode = 2;
     }
@@ -61,7 +61,7 @@ MATCH static void Area_BeamBarrierTwoBeams(void) {
     SELF(Actor)->gravity = top;
     SELF(Actor)->vel.z   = top;
     Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0], SELF(Actor));
-    Area_BeamBarrierTurnParty();
+    Area_BeamBarrierHurtParty();
 
     SELF(Actor)->work[3] = 2;
     SELF(Actor)->vel.x   = TO_COORD_HALF(96);
@@ -72,7 +72,7 @@ MATCH static void Area_BeamBarrierTwoBeams(void) {
     SELF(Actor)->gravity = top;
     SELF(Actor)->vel.z   = top;
     Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0], SELF(Actor));
-    Area_BeamBarrierTurnParty();
+    Area_BeamBarrierHurtParty();
 
     if (SYS_TestFlag(g_SceneEventFlags, 13) != 0) {
         SELF(Actor)->header.mode = 1;
@@ -86,14 +86,14 @@ MATCH static void Area_ClearActor(void) {
 
 /* Probe ten cells at the row's height and turn the member standing in one toward the probe. */
 /* func_801F2EC0 */
-MATCH static void Area_BeamBarrierTurnParty(void) {
+MATCH static void Area_BeamBarrierHurtParty(void) {
     u8 i;
     u8 index;
 
     for (i = 0; i < 10u; i++) {
         SELF(Actor)->pos.x.fixed = TO_COORD(i + 97) | COORD_HALF;
         SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4D78[SELF(Actor)->work[3] * 2]);
-        index                    = Game_GetPartySize(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
+        index                    = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
         if (index == GAME_NONE) {
             continue;
         }

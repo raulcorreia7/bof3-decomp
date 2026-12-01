@@ -238,7 +238,7 @@ MATCH void Battle_TurnActionPass(void) {
             i++;
         } while (i < 8);
         Battle_OpenPanel();
-        Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(SYS_THREAD_IDLE));
+        Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0x7F));
     }
     g_Battle.phase.mode     = BATTLE_MODE_TURNS;
     g_Battle.phase.step     = 0;

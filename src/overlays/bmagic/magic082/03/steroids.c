@@ -18,7 +18,7 @@ MATCH static void BMagic_SteroidsStart(void) {
     SELF(PartyMember)->param.tick   = 0;
     SELF(PartyMember)->arg.count    = 16;
     SELF(PartyMember)->header.mode += 1;
-    slot = Battle_AllocEffect(1, 5);
+    slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 5);
     {
         PartyMember* work;
 
@@ -40,7 +40,7 @@ MATCH static void BMagic_SteroidsStart(void) {
     for (i = 0; i < 4; i++) {
         PartyMember* work;
 
-        slot                               = Battle_AllocEffect(1, 5);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 5);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].target.party = work;

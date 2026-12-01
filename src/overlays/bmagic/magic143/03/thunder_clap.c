@@ -17,7 +17,7 @@ MATCH static void BMagic_ThunderClapStart(void) {
     PartyMember* task;
 
     src                                = g_Battle.selected_actor;
-    slot                               = Battle_AllocEffect(1, 53) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 53) & BYTE_MASK;
     task                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = task;

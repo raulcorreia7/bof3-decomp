@@ -91,25 +91,25 @@ state_store:
     g_ScenarioState.state_04 = state;
 }
 
-/* Area_ProbePartySlot0Type2 */
-/* Area_ProbePartySlot0Type2 */
+/* Area_ClaimPartySlot0Type2 */
+/* Area_ClaimPartySlot0Type2 */
 /* func_801F2ED0 */
-MATCH static void Area_ProbePartySlot0Type2(void) {
-    Area_ProbeParty(0, D_801F3504, 2);
+MATCH static void Area_ClaimPartySlot0Type2(void) {
+    Area_ClaimPartyActor(0, D_801F3504, 2);
 }
 
-/* Area_ProbePartySlot1Type3 */
-/* Area_ProbePartySlot1Type3 */
+/* Area_ClaimPartySlot1Type3 */
+/* Area_ClaimPartySlot1Type3 */
 /* func_801F2F50 */
-MATCH static void Area_ProbePartySlot1Type3(void) {
-    Area_ProbeParty(1, D_801F3504, 3);
+MATCH static void Area_ClaimPartySlot1Type3(void) {
+    Area_ClaimPartyActor(1, D_801F3504, 3);
 }
 
-/* Area_ProbePartySlot2Type3 */
-/* Area_ProbePartySlot2Type3 */
+/* Area_ClaimPartySlot2Type3 */
+/* Area_ClaimPartySlot2Type3 */
 /* func_801F2FD0 */
-MATCH static void Area_ProbePartySlot2Type3(void) {
-    Area_ProbeParty(2, D_801F3504, 3);
+MATCH static void Area_ClaimPartySlot2Type3(void) {
+    Area_ClaimPartyActor(2, D_801F3504, 3);
 }
 
 MATCH static void func_801F3050(void) {
@@ -186,11 +186,11 @@ MATCH static void Area_SaveLeaderFacing(void) {
     g_ScriptVars[1] = g_Game.members[0].facing;
 }
 
-/* Area_ProbePartySlot0Type3 */
-/* Area_ProbePartySlot0Type3 */
+/* Area_ClaimPartySlot0Type3 */
+/* Area_ClaimPartySlot0Type3 */
 /* func_801F3230 */
-MATCH static void Area_ProbePartySlot0Type3(void) {
-    Area_ProbeParty(0, D_801F5364, 3);
+MATCH static void Area_ClaimPartySlot0Type3(void) {
+    Area_ClaimPartyActor(0, D_801F5364, 3);
 }
 
 /* func_801F32B0 */
@@ -241,11 +241,11 @@ MATCH static void Area_RhapalaGiveGuildBadge(void) {
     SYS_SetFlag(g_SceneFlags, 30);
 }
 
-/* Area_ProbePartySlot0Type4 */
-/* Area_ProbePartySlot0Type4 */
+/* Area_ClaimPartySlot0Type4 */
+/* Area_ClaimPartySlot0Type4 */
 /* func_801F33E0 */
-MATCH static void Area_ProbePartySlot0Type4(void) {
-    Area_ProbeParty(0, D_801F536C, 4);
+MATCH static void Area_ClaimPartySlot0Type4(void) {
+    Area_ClaimPartyActor(0, D_801F536C, 4);
 }
 
 /* func_801F3460 */

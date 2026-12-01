@@ -31,7 +31,7 @@ MATCH static void BMagic_IntimidateInit(void) {
     task->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 2; i++) {
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_INTIMIDATE);
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INTIMIDATE);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].pick.variant = i;
@@ -69,19 +69,19 @@ MATCH static void BMagic_IntimidateStreakUpdate(void) {
 /* func_801EEEEC */
 MATCH static void BMagic_IntimidateStreakPlace(void) {
     PartyMember* target;
-    u8           battler;
+    u8           battler_index;
     u8           type;
     PartyMember* member;
 
     target                    = g_Battle.selected_actor;
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
-    battler                   = g_Battle.active_battler;
-    if (battler < BATTLE_PARTY_CHARACTERS_COUNT) {
+    battler_index             = g_Battle.active_battler;
+    if (battler_index < BATTLE_PARTY_CHARACTERS_COUNT) {
         SELF(PartyMember)->work[0] = 0x4000;
         SELF(PartyMember)->work[1] = 0;
         SELF(PartyMember)->work[2] = 0xC00000;
     } else {
-        type = g_BattleEnemyBattlers[battler - BATTLE_PARTY_CHARACTERS_COUNT].enemy_id.byte.type;
+        type = g_BattleEnemyBattlers[battler_index - BATTLE_PARTY_CHARACTERS_COUNT].enemy_id.byte.type;
         switch (type) {
             case 0x61:
                 SELF(PartyMember)->work[0] = 0x38000;
@@ -162,7 +162,7 @@ MATCH static void BMagic_IntimidateStreakFly(void) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
     }
     if (SELF(PartyMember)->header.step == 2) {
-        slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_INTIMIDATE) & BYTE_MASK;
+        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INTIMIDATE) & BYTE_MASK;
         battler                            = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].target.party = battler;

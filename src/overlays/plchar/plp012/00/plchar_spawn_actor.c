@@ -32,7 +32,7 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
 
 /* func_801CF500 */
 MATCH void PlChar_RunGarrRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharGarrRouteModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharGarrRouteStepHandlers, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnGarr.h"

@@ -3,14 +3,14 @@
 
 /* func_801AD90C */
 MATCH void AreaAction_ShowFind(void) {
-    u8     msgId;
+    u8     message_id;
     Actor* spad;
 
     spad = SELF(Actor);
     if (!ACTOR_IN_USE(g_SpawnedActors[spad->param.actor_slot])) {
-        msgId = g_FindZenny[spad->work[1]];
-        if (msgId != 0) {
-            TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, msgId);
+        message_id = g_FindZenny[spad->work[1]];
+        if (message_id != 0) {
+            TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, message_id);
             UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
             g_SysThreads[0].tail.game_entry.request = GAME_REQUEST_MESSAGE;
             SELF(Actor)->work[1]                    = 4U;

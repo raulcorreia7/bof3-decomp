@@ -27,35 +27,35 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
     }
     level = current_level;
     while (level < new_level) {
-        work = g_LevelGrowth[(u8)char_id][level].hp + ((s8)g_Characters[(u8)char_id].level_up_modifiers[0]);
+        work = g_LevelGrowth[(u8)char_id][level].hp + g_Characters[(u8)char_id].level_up_modifiers[0];
         CLAMP_MIN(work, 0);
         value                                 = g_Characters[(u8)char_id].base.max_hp + work;
         g_Characters[(u8)char_id].base.max_hp = value;
         if (value >= 1000) {
             g_Characters[(u8)char_id].base.max_hp = 999;
         }
-        work = g_LevelGrowth[(u8)char_id][level].ap + ((s8)g_Characters[(u8)char_id].level_up_modifiers[1]);
+        work = g_LevelGrowth[(u8)char_id][level].ap + g_Characters[(u8)char_id].level_up_modifiers[1];
         CLAMP_MIN(work, 0);
         value                                 = g_Characters[(u8)char_id].base.max_ap + work;
         g_Characters[(u8)char_id].base.max_ap = value;
         if (value >= 1000) {
             g_Characters[(u8)char_id].base.max_ap = 999;
         }
-        work = (g_LevelGrowth[(u8)char_id][level].power_defense >> 4) + ((s8)g_Characters[(u8)char_id].level_up_modifiers[2]);
+        work = (g_LevelGrowth[(u8)char_id][level].power_defense >> 4) + g_Characters[(u8)char_id].level_up_modifiers[2];
         CLAMP_MIN(work, 0);
         value                                = g_Characters[(u8)char_id].base.power + work;
         g_Characters[(u8)char_id].base.power = value;
         if (value >= 1000) {
             g_Characters[(u8)char_id].base.power = 999;
         }
-        work = (g_LevelGrowth[(u8)char_id][level].power_defense & 0xF) + ((s8)g_Characters[(u8)char_id].level_up_modifiers[3]);
+        work = (g_LevelGrowth[(u8)char_id][level].power_defense & 0xF) + g_Characters[(u8)char_id].level_up_modifiers[3];
         CLAMP_MIN(work, 0);
         value                                  = g_Characters[(u8)char_id].base.defense + work;
         g_Characters[(u8)char_id].base.defense = value;
         if (value >= 1000) {
             g_Characters[(u8)char_id].base.defense = 999;
         }
-        work = (g_LevelGrowth[(u8)char_id][level].agility_intelligence >> 4) + ((s8)g_Characters[(u8)char_id].level_up_modifiers[4]);
+        work = (g_LevelGrowth[(u8)char_id][level].agility_intelligence >> 4) + g_Characters[(u8)char_id].level_up_modifiers[4];
         CLAMP_MIN(work, 0);
         value                                  = g_Characters[(u8)char_id].base.agility + work;
         g_Characters[(u8)char_id].base.agility = value;
@@ -63,7 +63,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
             g_Characters[(u8)char_id].base.agility = 999;
         }
         temp = g_LevelGrowth[(u8)char_id][level].agility_intelligence & 0xF;
-        work = temp + ((s8)g_Characters[(u8)char_id].level_up_modifiers[5]);
+        work = temp + g_Characters[(u8)char_id].level_up_modifiers[5];
         CLAMP_MIN(work, 0);
         value                                       = g_Characters[(u8)char_id].base.intelligence + work;
         g_Characters[(u8)char_id].base.intelligence = value;

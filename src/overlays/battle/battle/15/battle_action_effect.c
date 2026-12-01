@@ -16,7 +16,7 @@ MATCH void Battle_CommandGridIconUpdate(void) {
         SELF(PartyMember)->header.step = 0;
         return;
     }
-    if ((s16)g_UIPanelTasks[19].u.addr.unk_1E != (s16)g_UIPanelTasks[19].u.battle.row_base) {
+    if ((s16)g_UIPanelTasks[19].u.addr.unk_1E != g_UIPanelTasks[19].u.battle.row_base) {
         SELF(PartyMember)->header.mode = 0;
         return;
     }
@@ -24,7 +24,7 @@ MATCH void Battle_CommandGridIconUpdate(void) {
     work->screen_x.value = g_UIPanelTasks[19].pos.vx + (work->timer * 0x16 + 0x44);
     work->screen_y.value = g_UIPanelTasks[19].pos.vy + (work->arg.count * 0x20 + 0x22);
     entries              = D_80145518;
-    entry                = &entries[(s16)g_UIPanelTasks[19].u.battle.row_base + work->arg.count];
+    entry                = &entries[g_UIPanelTasks[19].u.battle.row_base + work->arg.count];
     slot                 = (&entry->slot_00)[work->timer];
     if (slot != GAME_NONE) {
         Script_Request(slot);
@@ -97,10 +97,10 @@ MATCH void Battle_StartActionEffect(s32 battler_index, s32 work_ptr) {
     action_id                                   = battler_index;
     active_index                                = &g_Battle.action_id;
     *active_index                               = action_id & BYTE_MASK;
-    queued_slot                                 = Battle_AllocEffect(2, g_BattleActionSelection[action_id & BYTE_MASK]) & BYTE_MASK;
+    queued_slot                                 = Battle_AllocEffect(BATTLE_EFFECT_MODE_ACTION, g_BattleActionSelection[action_id & BYTE_MASK]) & BYTE_MASK;
     g_BattleEffects[queued_slot].target.address = work_cell;
     if (D_801CA71C[*active_index].mask & 0x1000) {
-        linked_slot                                = Battle_AllocEffect(1, 67U) & BYTE_MASK;
+        linked_slot                                = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 67U) & BYTE_MASK;
         g_BattleEffects[linked_slot].target.effect = &g_BattleEffects[queued_slot];
         g_BattleEffects[linked_slot].param.work    = action_id;
     }

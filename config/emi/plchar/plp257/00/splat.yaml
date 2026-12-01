@@ -1,13 +1,19 @@
 sha1: 912fcf96ee02c04bfc8777a8cb4300f4d0a052f9
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801CE400
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
+  - name: main
+    type: code
+    start: 0x4
+    vram: 0x801CE404
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
       - [0x4, c, plchar_turn_script]
       - [0x114, c, plchar_garr_field_task]
       - [0x90C, c, plchar_advance_facing_turn]
@@ -15,17 +21,5 @@ segments:
       - [0x13BC, c, plchar_advance_script]
       - [0x1644, c, plchar_probe_cell_spawn]
       - [0x183C, c, plchar_spawn_actor]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x1ADC
-    vram: 0x801CFEDC
-    align: 4
-    subsegments:
-      - [0x1ADC, bin, g_PlCharGarrRouteModeHandlers]
-      - [0x1AE8, .data, plchar_garr_field_task_mode_handlers]
-      - [0x1AF0, bin, g_PlCharMomoRouteModeHandlers]
-      - [0x1AFC, .data, plchar_link_slot_mode_handlers]
-      - [0x1B08, bin, g_PlCharRyuAdultRouteModeHandlers]
-      - [0x1B14, .data, plchar_walk_probe_mode_handlers]
+      - [0x1ADC, .data, plchar_spawn_actor]
   - [0x1B38]
