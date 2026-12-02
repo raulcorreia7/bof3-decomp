@@ -309,9 +309,9 @@ MATCH void func_801F60C0(void) {
     sprintf(g_UITextFormatBuffer, D_801F2C08, SELF(Actor)->timer, (u8)(SELF(Actor)->counter / 3), digit);
     g_UITextFormatBuffer[2] = 0x8F;
     if (SELF(Actor)->timer < 10 && (g_FrameCount & 4)) {
-        UI_TextDrawAscii(0x8E, 0x30, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
+        UI_TextDrawASCII(0x8E, 0x30, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
     } else {
-        UI_TextDrawAscii(0x8E, 0x30, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+        UI_TextDrawASCII(0x8E, 0x30, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     }
     func_801F6774();
     func_801F6368();

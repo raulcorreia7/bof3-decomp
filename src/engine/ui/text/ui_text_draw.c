@@ -173,7 +173,7 @@ MATCH const u8* UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, cons
 }
 
 /* Draws the ASCII string at (x, y + 1) as 8x12 sprite cells. */
-MATCH void UI_TextDrawAscii(s16 left, s16 top, s32 flags, u8* text) {
+MATCH void UI_TextDrawASCII(s16 left, s16 top, s32 flags, u8* text) {
     /* FAKE: the two pins reproduce retail's callee-saved assignment; the logic alone lets the allocator pick different saved registers. */
     FAKE_PIN_REG(SPRT*, sprite, "s1"); /* FAKE: sprite cursor */
     u8* str;

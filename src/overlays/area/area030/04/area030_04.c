@@ -351,9 +351,9 @@ MATCH static void Fishing_DrawHUD(s16 panel_x, s16 panel_y) {
     TEXT_Format(g_UITextFormatBuffer, D_801D0C04, remaining);
 
     if (remaining >= 0x32 && D_80145E92[0] == 0x4 && (g_FrameCount & 4) != 0) {
-        UI_TextDrawAscii((panel_x + 240), (panel_y + 26), UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
+        UI_TextDrawASCII((panel_x + 240), (panel_y + 26), UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
     } else {
-        UI_TextDrawAscii((panel_x + 240), (panel_y + 26), UI_TEXT_NORMAL, g_UITextFormatBuffer);
+        UI_TextDrawASCII((panel_x + 240), (panel_y + 26), UI_TEXT_NORMAL, g_UITextFormatBuffer);
     }
     Fishing_DrawDepthGauge(panel_x, panel_y);
 }
@@ -2416,7 +2416,7 @@ MATCH void Fishing_ScrollBanner(void) {
     }
     Fishing_DrawGaugeFill(57, 151, SELF(FishingState)->pos_x, 1);
     TEXT_Format(g_UITextFormatBuffer, D_801D0C04, SELF(FishingState)->cue_index);
-    UI_TextDrawAscii(172, 148, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+    UI_TextDrawASCII(172, 148, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     Area_AddActor();
 }
 
@@ -2897,9 +2897,9 @@ MATCH void func_801D6F34(void) {
     }
     TEXT_Format(g_UITextFormatBuffer, D_801D0C04, SELF(FishingState)->saved_index);
     if (g_FrameCount & 0x4) {
-        UI_TextDrawAscii(172, 176, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
+        UI_TextDrawASCII(172, 176, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
     } else {
-        UI_TextDrawAscii(172, 176, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+        UI_TextDrawASCII(172, 176, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     }
 }
 
@@ -3106,7 +3106,7 @@ MATCH static void Fishing_DrawPageNumber(void) {
 
     Fishing_SetDrawMode(0, GFX_LAYER_UI);
     Fishing_DrawSprite(18, GFX_LAYER_UI, 240, 66);
-    UI_TextDrawAscii(284, 69, UI_TEXT_NORMAL, D_801D0C10);
+    UI_TextDrawASCII(284, 69, UI_TEXT_NORMAL, D_801D0C10);
 
     buffer = g_UITextFormatBuffer;
     record = SELF(FishingState);

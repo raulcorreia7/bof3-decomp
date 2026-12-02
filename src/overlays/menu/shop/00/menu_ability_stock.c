@@ -228,7 +228,7 @@ MATCH void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y) {
     UI_TextDraw(x + 4, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, D_801E5D38);
     value = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 0);
     TEXT_Format(g_UITextFormatBuffer, D_801D0E84, value & HALF_MASK);
-    UI_TextDrawAscii(x + 52, y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+    UI_TextDrawASCII(x + 52, y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     UI_SpriteDrawRun(x, FIX_INT(scaled_y), g_ShopSkillInkCaptionLeft, 0);
     for (i = 0; i < 9; i++) {
         UI_SpriteDrawRun((base_x + (i * 8)), FIX_INT(scaled_y), g_ShopSkillInkCaptionMiddle, 0);

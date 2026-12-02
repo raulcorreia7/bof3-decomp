@@ -583,7 +583,7 @@ MATCH void Boss_BeydDrawTurnCounter(void) {
     func_801D8270(0x6B, 0x10);
     buf = D_801490F8;
     sprintf((char*)buf, (char*)g_BossBeydTurnCounterFormat, 0x15 - D_801463D0);
-    UI_TextDrawAscii(0x70, 0x12, 4, buf);
+    UI_TextDrawASCII(0x70, 0x12, 4, buf);
     UI_TextDraw(128, 18, UI_TEXT_NORMAL, 10, D_800C32A8);
 
     if (g_UIPanelTasks[20].state != 0 || (g_Battle.outcome.event_flags & 0x2) != 0) {
