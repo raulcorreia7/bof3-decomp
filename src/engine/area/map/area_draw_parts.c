@@ -129,7 +129,7 @@ MATCH void func_801576FC(u8* record) {
     s32            type;
     s32            id;
     /* FAKE: unused frame, 16 bytes. */
-    FAKE_STACK_PAD(u8, 16);
+    FAKE_STACK_PADS(u8, 16);
 
     i     = 0;
     cond  = Area_TestCondition(list->header.request);
@@ -339,7 +339,7 @@ MATCH void Area_PaletteCycle(void) {
         type   = header >> 24;
         tag    = 0x80;
         /* FAKE: retail reloads the 0x80 tag each record. */
-        FAKE_HIDE_VALUE(tag);
+        FAKE_OPAQUE(tag);
         if (type == tag) {
             select = (g_FrameCount % (header & BYTE_MASK)) + 1;
             src    = record + 1;
@@ -466,7 +466,7 @@ MATCH void Area_PaletteApplyTint(s32 column_mask, s32 row_mask, s32 red, s32 gre
 MATCH void func_801583BC(void* obj) {
     s32 first;
     /* FAKE: pin the second field result in the retail destination register. */
-    FAKE_PIN_REG(s32, second, "v1");
+    FAKE_REG(s32, second, "v1");
 
     if (D_8014933C != 0) {
         first  = *(u16*)((u8*)obj + 6);
@@ -704,7 +704,7 @@ MATCH void func_80158940(void* obj) {
 
 MATCH void Area_CellIndex(void) {
     /* FAKE: unused frame, 8 bytes. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
     s16* table_base;
     s16* value;
     s16* cell;
@@ -740,7 +740,7 @@ MATCH void Area_CellIndex(void) {
         column_offset = g_AreaMap.grid_column;
         do {
             /* FAKE: Reuse v1 for the x delta, difference and adjusted column. */
-            FAKE_PIN_REG(s32, difference, "v1");
+            FAKE_REG(s32, difference, "v1");
             s32 raw_row;
             difference = record[1] - origin_x;
             dy         = record[0] - origin_y;
@@ -750,7 +750,7 @@ MATCH void Area_CellIndex(void) {
                 {
                     s32 row_delta;
                     /* FAKE: Pin wrapped row to a0. */
-                    FAKE_PIN_REG(s32, table_row, "a0");
+                    FAKE_REG(s32, table_row, "a0");
                     row_delta = raw_row + 1;
                     raw_row   = row_offset + row_delta;
                     if (raw_row < AREA_CELL_GRID_ROWS) {
@@ -761,12 +761,12 @@ MATCH void Area_CellIndex(void) {
                     raw_row = table_row;
                 }
                 /* FAKE: Preserve row scheduling. */
-                FAKE_KEEP_ORDER();
+                FAKE_BARRIER();
                 {
                     /* FAKE: Pin column step to v0 for the retail calculation. */
-                    FAKE_PIN_REG(s32, column_delta, "v0");
+                    FAKE_REG(s32, column_delta, "v0");
                     /* FAKE: Pin wrapped column to a0 after row use ends. */
-                    FAKE_PIN_REG(s32, table_column, "a0");
+                    FAKE_REG(s32, table_column, "a0");
                     column_delta = difference / 2 + 1;
                     difference   = column_offset + column_delta;
                     if (difference < AREA_CELL_GRID_COLS) {
@@ -778,7 +778,7 @@ MATCH void Area_CellIndex(void) {
                     base       = raw_row * 0x38 + (u32)table;
                     cell       = (s16*)((table_column * 2) + base);
                     /* FAKE: Preserve wrapped-index order. */
-                    FAKE_KEEP_ORDER();
+                    FAKE_BARRIER();
                     record_index = g_AreaMapBundle.cell_record_offset;
                     difference += record;
                     difference -= record_index * 4;

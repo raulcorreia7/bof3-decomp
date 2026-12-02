@@ -16,7 +16,7 @@ MATCH static void Area_AnswerPickRecordPair_801F2CFC(void) {
     record->vars[0] = D_801F380C[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection byte after the 0x18 store; the
      * compiler keeps the first load without a barrier (pure-C best 0x48/0x58). */
-    FAKE_KEEP_ORDER();
+    FAKE_BARRIER();
     record->vars[1] = D_801F380D[g_UIMessageChoice * 2];
 }
 
@@ -81,7 +81,7 @@ MATCH void func_801F2E98(void) {
                 D_80146880              = 0;
                 D_80146881              = 0;
                 /* FAKE: barrier keeps the flag load below the zero stores. */
-                FAKE_KEEP_ORDER();
+                FAKE_BARRIER();
                 flag_value             = *flag;
                 g_SceneEventState.step = 0xA;
                 flag_value &= ~1;

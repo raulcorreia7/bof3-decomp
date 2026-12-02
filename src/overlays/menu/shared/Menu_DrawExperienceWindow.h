@@ -11,7 +11,7 @@
         s32        value;                                                                                                                                                                   \
         s32        index_off;                                                                                                                                                               \
         /* FAKE: retail reserves 24 unused frame bytes. */                                                                                                                                  \
-        FAKE_STACK_PAD(u8, 24);                                                                                                                                                             \
+        FAKE_STACK_PADS(u8, 24);                                                                                                                                                            \
                                                                                                                                                                                             \
         base = &g_WindowStyle;                                                                                                                                                              \
         UI_WindowDraw((u16)(x + 3), (u16)(y + 3), MENU_EXPERIENCE_WINDOW_WIDTH, MENU_EXPERIENCE_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, base[0]);                                             \

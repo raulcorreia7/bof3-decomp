@@ -58,7 +58,7 @@ MATCH static void Area_ZubloSpiralRise(void) {
 MATCH static void Area_ZubloSpiralFade(void) {
     Vec3S32 pos;
     /* FAKE: unused frame, 8 bytes between pos and matrix. */
-    FAKE_STACK_PAD(s32, 2);
+    FAKE_STACK_PADS(s32, 2);
     MATRIX          matrix;
     AreaSpinEffect* effect;
     s32             timer;
@@ -104,7 +104,7 @@ MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
     s32      length;
     u8       i;
     /* FAKE: retail reserves 8 frame bytes past the screen points that no statement uses; best pure C 28 rows. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
 
     angle    = effect->angle;
     scale    = effect->scale;
@@ -173,7 +173,7 @@ MATCH void Area_ZubloInitSpirals(void) {
     AreaSpinEffect* effect = (AreaSpinEffect*)AREA_WORK;
     u8              i;
     /* FAKE: retail reserves 0x10 frame bytes nothing in the body uses. */
-    FAKE_STACK_PAD(u8, 16);
+    FAKE_STACK_PADS(u8, 16);
 
     for (i = 0; i < 3; i++) {
         effect->pos.x  = SELF(Actor)->pos.x.fixed;

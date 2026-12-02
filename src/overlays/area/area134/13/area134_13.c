@@ -210,7 +210,7 @@ MATCH void Area_DoNothing(void) {
 /* FAKE: pin the scratchpad base to v0 for the mode branch. */
 /* func_801F33C0 */
 MATCH void Area_ChaserRetry(void) {
-    FAKE_PIN_REG(Actor*, work, "v0");
+    FAKE_REG(Actor*, work, "v0");
 
     if (g_ScriptVars[1] == GAME_NONE || g_ScriptVars[2] == 0x80) {
         work              = SELF(Actor);
@@ -455,7 +455,7 @@ MATCH void Area_Row1CountSteps(void) {
     } else {
         if (g_ScriptVars[1] == GAME_NONE || g_ScriptVars[2] == 0x80) {
             /* FAKE: pin the scratchpad base to v0 for the mode store. */
-            FAKE_PIN_REG(Actor*, work, "v0");
+            FAKE_REG(Actor*, work, "v0");
             work              = SELF(Actor);
             work->header.mode = 0x17;
         } else {

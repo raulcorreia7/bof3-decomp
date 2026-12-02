@@ -41,14 +41,14 @@ MATCH bool Game_BattleLoadPartyScripts(void) {
     u8* rec;
     u8* phase2_rec;
     /* FAKE: pin base to v0 for copy. */
-    FAKE_PIN_REG(u8*, phase2_base, "v0");
+    FAKE_REG(u8*, phase2_base, "v0");
     u8*  tbl;
     u8*  base;
     u16* source;
     u16* destination;
     s32  neg;
     /* FAKE: unused frame, 24 bytes. */
-    FAKE_STACK_PAD(u8, 24);
+    FAKE_STACK_PADS(u8, 24);
 
     slot          = 0;
     initial_count = g_Game.party_size;
@@ -313,7 +313,7 @@ MATCH void Game_BattleScrollToLeader(void) {
     s32 src;
     s32 dest;
     /* FAKE: dx pinned to a0, retail's register for the x delta; pure-C best 81.82%. */
-    FAKE_PIN_REG(s32, dx, "a0");
+    FAKE_REG(s32, dx, "a0");
     s32  dy;
     s32  member_offset;
     s16  ret;
@@ -526,18 +526,18 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
     s32        id;
     s32        off;
     s8*        flags;
-    FAKE_PIN_REG(u8*, work, "s1"); /* FAKE: work pointer stays in s1. */
+    FAKE_REG(u8*, work, "s1"); /* FAKE: work pointer stays in s1. */
     u8* base;
     u8* order;
     u8* dest;
-    FAKE_PIN_REG(u8*, feed, "t1"); /* FAKE: record base reloads into t1. */
+    FAKE_REG(u8*, feed, "t1"); /* FAKE: record base reloads into t1. */
     u8* mask;
-    FAKE_PIN_REG(u32, addr, "v0"); /* FAKE: work base staged in v0. */
+    FAKE_REG(u32, addr, "v0"); /* FAKE: work base staged in v0. */
     u8  type;
     s32 koff; /* FAKE: retail scales the record index before the base add. */
     /* FAKE: retail holds the three arguments in s7/fp/s6. */
     s32 z;
-    FAKE_PIN_REG(s32, c41, "v1"); /* FAKE: TO_COORD(65) materializes in v1. */
+    FAKE_REG(s32, c41, "v1"); /* FAKE: TO_COORD(65) materializes in v1. */
     s32 x;
     s32 y;
 
@@ -624,7 +624,7 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
                     *(Character*)dest                         = *rec;
                     if (!(SELF(Actor)->active_flags & 0x1)) {
                         Party_MemberLoadSprite(*order, i & BYTE_MASK);
-                        FAKE_KEEP_ORDER(); /* FAKE: keeps order++ past the call. */
+                        FAKE_BARRIER(); /* FAKE: keeps order++ past the call. */
                         order++;
                     } else {
                         Party_MemberLoadSprite(*order, i & BYTE_MASK);

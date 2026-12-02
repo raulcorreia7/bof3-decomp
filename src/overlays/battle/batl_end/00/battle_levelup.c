@@ -246,14 +246,14 @@ MATCH static void Battle_ResultPanelAdvance(void) {
 MATCH static void Battle_DrawResultText(void) {
     u8 i;
     /* FAKE: retail keeps the row coordinate in s5 across the panel call. */
-    FAKE_PIN_REG(u8, y, "s5");
+    FAKE_REG(u8, y, "s5");
     u8* buffer;
     u8* text;
 
     y = 0x2C;
     Battle_DrawResultWindow(0x14, 0x28, 0x118, g_UIPanelCurrent->v.result.height);
     /* FAKE: keep the row coordinate live across the panel call. */
-    FAKE_KEEP_LIVE(y);
+    FAKE_USE(y);
     if (g_Battle.party_count != 0) {
         i      = 0;
         buffer = (u8*)g_TextVariables[2];

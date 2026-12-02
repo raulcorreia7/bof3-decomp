@@ -1,5 +1,5 @@
 /* FAKE: the area id read stays below the actor address; a plain read moves above it. */
-#define FAKE_RELOAD_GAME_AREA_ID
+#define FAKE_DECL_GAME_AREA_ID_VOLATILE
 #include "engine/game/00/game_00.h"
 
 /* func_801A68C0 */

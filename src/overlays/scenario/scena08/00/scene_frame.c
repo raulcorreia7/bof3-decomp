@@ -1,6 +1,6 @@
 /* scena08: scene modes. */
-#define FAKE_RELOAD_AREA_SCROLL_TARGET
-#define FAKE_RELOAD_AREA_SCROLL_TARGET_Y
+#define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
+#define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
 #include "scena08_00.h"
 #include "area/map.h"
 #include "audio/audio.h"

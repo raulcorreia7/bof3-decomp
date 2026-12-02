@@ -22,7 +22,7 @@ MATCH void Menu_RunPartySwapOpen(void) {
 /* func_801DE200 */
 MATCH void Menu_PartySwapOpenInit(void) {
     /* FAKE: retail reserves 0x18 frame bytes no statement touches (only ra at 0x28 is accessed); no struct, array or argument explains them. */
-    FAKE_STACK_PAD(u8, 24);
+    FAKE_STACK_PADS(u8, 24);
     s32 party_count;
     s32 search_limit;
     s32 count;
@@ -30,12 +30,12 @@ MATCH void Menu_PartySwapOpenInit(void) {
     s32 standby_index;
     s32 record_offset;
     /* FAKE: retail homes the inner search index in $v1; gcc 2.7.2 assigns the opposite pair without a pin. */
-    FAKE_PIN_REG(s32, order_index, "v1");
+    FAKE_REG(s32, order_index, "v1");
     /* FAKE: retail homes the flag counter in $v1; the flag loop and the standby loop share that home. */
-    FAKE_PIN_REG(s32, marked, "v1");
+    FAKE_REG(s32, marked, "v1");
     s32 clear_index;
     /* FAKE: retail homes the standby counter in $v1; gcc 2.7.2 assigns the pair swapped. */
-    FAKE_PIN_REG(s32, standby_count, "v1");
+    FAKE_REG(s32, standby_count, "v1");
     u8* record;
     u8  standby_total;
     s32 limit;
@@ -299,7 +299,7 @@ MATCH void Menu_PartySwapReplaceChoose(void) {
     s32  scroll_y;
     s32  count;
     /* FAKE: the member reads need no spill slots; retail reserves 8 bytes. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
 
     Menu_PartySwapClearScreen();
     party = g_SaveData.party.order[0];

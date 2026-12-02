@@ -72,6 +72,6 @@ MATCH static void func_801F3674(void) {
     record          = (u8*)g_ScriptWorkRecord;
     record->vars[0] = D_801F3940[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection byte after the 0x18 store. */
-    FAKE_KEEP_ORDER();
+    FAKE_BARRIER();
     record->vars[1] = D_801F3941[g_UIMessageChoice * 2];
 }

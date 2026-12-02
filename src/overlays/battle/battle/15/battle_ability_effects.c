@@ -113,7 +113,7 @@ MATCH void Battle_CastJump(void) {
     u8  battler_index;
     u8  target_selector;
     /* FAKE: the retail enemy row index is in v0 and the offset chain in v1. */
-    FAKE_PIN_REG(u32, enemy_index, "v0");
+    FAKE_REG(u32, enemy_index, "v0");
 
     battler = LOBU(g_Battle.active_battler);
     if (BATTLER_IS_PLAYER(battler)) {
@@ -336,14 +336,14 @@ MATCH void Battle_CastTransfer(void) {
  */
 MATCH void func_800A0C68(void) {
     /* FAKE: retail reserves 8 stack bytes that no statement uses. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
     u8* p;
     u8* base;
     s32 total;
-    FAKE_PIN_REG(u8, i, "s2");
+    FAKE_REG(u8, i, "s2");
     s32 weight;
     /* FAKE: pin the divided increment to retail v0. */
-    FAKE_PIN_REG(s32, value, "v0");
+    FAKE_REG(s32, value, "v0");
 
     p     = (u8*)&g_Battle.unk_F4[2];
     i     = 0;
@@ -387,7 +387,7 @@ MATCH void func_800A0D64(void) {
     base_value                        = ((Ability*)g_Abilities)[index].power;
     g_Battle.target_record->hp_change = Battle_RollActionDamage(g_BattleActiveBattler_nv, g_BattleTarget_nv, base_value, 0);
     /* FAKE: keeps the record store ahead of the selector read. */
-    FAKE_KEEP_ORDER();
+    FAKE_BARRIER();
     battler = g_BattleTarget_nv;
     if (BATTLER_IS_PLAYER(battler)) {
         g_Battle.target_record->hp_change -= g_Game.members[battler].chr.stats.defense;

@@ -1,4 +1,4 @@
-#define FAKE_RELOAD_SELF
+#define FAKE_DECL_SELF_VOLATILE
 #include "engine/slus/slus.h"
 #include <inline_c.h>
 
@@ -29,7 +29,7 @@ MATCH void func_8015A9A4(void) {
     dx--;
     sum = dx + dy;
     /* FAKE: stops sched1 from sinking sum = dx + dy past the g_Self reload; pure C best 5 rows. */
-    FAKE_KEEP_ORDER();
+    FAKE_BARRIER();
     if (COORD_FRAC(SELF(Actor)->pos.y) != 0) {
         cell = sum + 1;
     } else {

@@ -321,7 +321,7 @@ MATCH void Battle_ConfirmItem(void) {
         g_ItemCategoryCounts[*group][*cursor] -= 1u;
     } else {
         /* FAKE: block boundary keeps the group read base-relative off the cursor la. */
-        FAKE_NEW_BLOCK();
+        FAKE_ORDER_FENCE();
         g_ItemCategoryIds[*group][*cursor]    = 0;
         g_ItemCategoryCounts[*group][*cursor] = 0;
     }

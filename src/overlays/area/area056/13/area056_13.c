@@ -219,7 +219,7 @@ MATCH static void func_801F3354(void) {
     Actor_MovementUpdate();
     height         = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     landing_height = height;
-    FAKE_HIDE_VALUE(height); /* FAKE: keeps the compare's sign extension on the call result in v0. */
+    FAKE_OPAQUE(height); /* FAKE: keeps the compare's sign extension on the call result in v0. */
     if (COORD_INT(SELF(Actor)->pos.z) < height) {
         COORD_INT(SELF(Actor)->pos.z) = landing_height;
         SELF(Actor)->vel.z            = 0;

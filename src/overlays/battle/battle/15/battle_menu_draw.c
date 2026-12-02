@@ -131,7 +131,7 @@ MATCH static void Battle_DrawAPPanel(void) {
     s32* panel_sink = &panel_home;
     s32  entry_index;
     /* FAKE: pin shared fourth argument in a3. */
-    FAKE_PIN_REG(s32, selection, "a3");
+    FAKE_REG(s32, selection, "a3");
     Battle_DrawPanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.gauge.w, g_UIPanelCurrent->v.gauge.h);
 
     style = &g_WindowStyle;

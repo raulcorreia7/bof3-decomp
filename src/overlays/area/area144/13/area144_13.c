@@ -145,7 +145,7 @@ MATCH static void func_801F2E18(void) {
 /* func_801F30CC */
 MATCH static void Area_DragnierFadePanes(void) {
     /* FAKE: unused frame, 16 bytes. */
-    FAKE_STACK_PAD(u8, 16);
+    FAKE_STACK_PADS(u8, 16);
     /* FAKE: the held constants keep their loads ahead of the entry base; plain stores put the base first. */
     u8           one;
     u8           thirty;

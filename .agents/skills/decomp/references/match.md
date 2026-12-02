@@ -58,7 +58,7 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    ([helpers](../../../../docs/matching.md#fake-match-helpers)); a near match goes to the
    [permuter](../../../../docs/matching.md#permuter), which rarely closes a register or order
    difference; name the compiler pass first (below). `__builtin_memcpy` is not 1997 source: write a
-   constant copy into a local as `memcpy(dst, src, size)`. A `FAKE_PIN_REG` is not source either:
+   constant copy into a local as `memcpy(dst, src, size)`. A `FAKE_REG` is not source either:
    measure the plain, `register`, width, declaration-order and inlined forms before keeping one.
 
    **A near miss** (the same instructions, other registers or order) is a question about one
@@ -78,7 +78,7 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    - *A register reused as a constant in a compare*: reuse does not cross widths; make the flag `u8`.
    - *One odd instruction after everything else matches*: read what the form implies about the
      source (a raw `andi` beside an `andi 0xFF` copy is an `s32` parameter with a `u8` local).
-   - *Frame bytes no local explains*: before a `FAKE_STACK_PAD`, look for a call that takes a
+   - *Frame bytes no local explains*: before a `FAKE_STACK_PADS`, look for a call that takes a
      fixed-point pair (`Area_HeightSample`, `Area_CellAddPrim`). `Coord x = {value};` on a union held
      in a register leaves a `(clobber (reg x))` that no pass deletes. The pseudo gets no hard
      register, so reload gives it an 8-byte stack slot: 0x10 bytes per call. Pass `x.fixed`.
@@ -89,9 +89,9 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    - `if`/`else` with each arm assigning, not a default then an override: a value in `v1` where retail reuses `v0` (4).
    - a table lookup split into the row byte offset, the column, then the row pointer: `sched1` loads the table base after both indices (`func_801DECDC`). Take the byte pointer from the whole table, not its first row.
    - a record reached through its real member, not a cast or alias pointer: `cse` merges stores retail keeps apart (4).
-   - `FAKE_KEEP_ORDER()`, last: same registers, one load or store early or late (3). It orders memory accesses only.
-   - a sound ID loaded before panel setup: a plain local still lets GCC sink the load; the `a0` argument pin and `FAKE_KEEP_ORDER()` preserve its order relative to the panel number (`Menu_SkillInkChooseCommand`).
-   - a cached pad word with `FAKE_HIDE_VALUE()` before masking it keeps the mask in the call delay slot; hiding a pointer after loading it preserves the same base across a call (`Battle_ChooseAbility`).
+   - `FAKE_BARRIER()`, last: same registers, one load or store early or late (3). It orders memory accesses only.
+   - a sound ID loaded before panel setup: a plain local still lets GCC sink the load; the `a0` argument pin and `FAKE_BARRIER()` preserve its order relative to the panel number (`Menu_SkillInkChooseCommand`).
+   - a cached pad word with `FAKE_OPAQUE()` before masking it keeps the mask in the call delay slot; hiding a pointer after loading it preserves the same base across a call (`Battle_ChooseAbility`).
    - a pointer local per block, not one shared across the function: it lands in `a2` where retail has `v0`.
    - `dx = (dx < dy) ? dy : dx`, not `if (dx < dy) dx = dy`: the next `abs()` allocates differently.
    - a flag computed through a local keeps `xori` where the inline ternary folds to `li`/`beq`.
@@ -106,7 +106,7 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    - The loop pass sets up the values it reduces after the addresses it moves out; write grid loops by index, positions as `(s16)(col * 12 + 132)`: a preheader order or register rank that only a weight block fixes.
    - A 32-bit local used again takes its saved register; a 16-bit view kept in its own 32-bit local keeps `andi 0xFFFF`: a value in `v1` where retail reuses `s0`, or a `move` where retail masks.
    - `sched1` never lifts a load over an earlier store to an address it cannot tell apart (a table indexed by a register), so write a load that retail has first before that store: a later scan's index and offset in the wrong registers (`Fairy_ProgressType5Rooms`, the update count before the room timer store).
-   - A loop built with a backward `goto` has no loop notes, so the loop pass leaves its byte offset as one register under `lui at; addu at,reg` and does not reduce it into address givs. It also drops the loop-depth weight on its references, which can reorder allocation: the form a `FAKE_PIN_REG` on a loop offset stands in for.
+   - A loop built with a backward `goto` has no loop notes, so the loop pass leaves its byte offset as one register under `lui at; addu at,reg` and does not reduce it into address givs. It also drops the loop-depth weight on its references, which can reorder allocation: the form a `FAKE_REG` on a loop offset stands in for.
    - Global allocation gives a pseudo with no preference the first free register in order (`v0`, `v1`, `a0`...), so a value allocated before the one whose register it should share takes `v1`. Read `.greg` (priority list, conflicts) before trying forms. On GCC 2.7.2 this tie did not move for a nested or chained assignment, a dead store, a duplicated expression, a typed-record read or a 25-minute permuter run (`Fairy_ProgressType5Rooms` divisor).
    - A register tie in cc1's own `.s` (`-S` before maspsx) is allocation, not assembler expansion. A cc1 flag (`-fno-strength-reduce`, `-fno-expensive-optimizations`, `-fno-rerun-cse-after-loop`, `-fno-cse-follow-jumps`, `-fno-schedule-insns`) did not replace a loop-offset pin, and the build has one `-O2` for every unit (`Fairy_ProgressType5Rooms`).
 

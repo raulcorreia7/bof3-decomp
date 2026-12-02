@@ -459,10 +459,10 @@ MATCH void Actor_SpawnPartyFromRecord(u8* script) {
         work->pos.x.fixed             = coord_x;
         g_ActorWalkDestX[*counter][0] = coord_x;
         /* FAKE: barrier pins the x store before the y loads. */
-        FAKE_KEEP_ORDER();
+        FAKE_BARRIER();
         g_ActorWalkDestY[*counter][0] = work->pos.y.fixed = TO_COORD(script[7]) | (script[6] != 0 ? COORD_HALF : 0);
         /* FAKE: forces the counter re-read before the next shadow store. */
-        FAKE_KEEP_ORDER();
+        FAKE_BARRIER();
         D_80146910[*counter][0]  = 0;
         dist                     = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
         record                   = SELF(Actor);

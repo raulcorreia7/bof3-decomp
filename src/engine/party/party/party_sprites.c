@@ -13,7 +13,7 @@ MATCH void Party_MemberLoadSprite(s32 character_id, s32 party_slot) {
     u8        hint;
     s32       slot;
     /* FAKE: retail accumulates the record value in v0. */
-    FAKE_PIN_REG(s32, value, "v0");
+    FAKE_REG(s32, value, "v0");
     Actor* first;
     u8*    next;
     Actor* next_5d;

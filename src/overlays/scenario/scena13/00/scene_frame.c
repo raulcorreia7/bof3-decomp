@@ -1,7 +1,7 @@
 /* scena13: scene modes. */
 /* FAKE: retail re-reads each scroll target right after storing it. */
-#define FAKE_RELOAD_AREA_SCROLL_TARGET
-#define FAKE_RELOAD_AREA_SCROLL_TARGET_Y
+#define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
+#define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
 #include "scena13_00.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"

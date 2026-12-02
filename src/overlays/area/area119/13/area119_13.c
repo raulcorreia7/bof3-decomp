@@ -348,8 +348,8 @@ MATCH void Area_HugeSlugDrawRays(s32 level) {
 
         /* the band's own sprite, projected from one point behind the pillar */
         /* FAKE: the barrier and empty block keep the x load before the projection arguments. */
-        FAKE_KEEP_ORDER();
-        FAKE_NEW_BLOCK();
+        FAKE_BARRIER();
+        FAKE_ORDER_FENCE();
         setVector(&g_ScratchPadVectors[0], center_x, band_y, glow_z);
         RotTransPers(g_ScratchPadVectors, (long*)D_1F800034, &depth, &flag);
 

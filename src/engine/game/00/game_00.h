@@ -4,8 +4,8 @@
 
 /* The etc/game/00 overlay's local declarations. */
 
-#define FAKE_RELOAD_GRAPHICS_PALETTE_PENDING
-#define FAKE_RELOAD_GAME_REQUEST_FLAGS
+#define FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
+#define FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE
 #include "shared/etc.h"
 
 #include "shared.h"
@@ -254,8 +254,8 @@ extern u16 D_1F80000E; /* 0x1F80000E */
 extern s8  D_800E4D40; /* 0x800E4D40 */
 extern s16 D_800E4D42; /* 0x800E4D42 */
 extern u8  D_80143BB1;
-/* A unit that must keep the read where it is written (Actor_SpawnFromDefRow) defines FAKE_RELOAD_GAME_AREA_ID before its first include. */
-#ifdef FAKE_RELOAD_GAME_AREA_ID
+/* A unit that must keep the read where it is written (Actor_SpawnFromDefRow) defines FAKE_DECL_GAME_AREA_ID_VOLATILE before its first include. */
+#ifdef FAKE_DECL_GAME_AREA_ID_VOLATILE
 extern volatile u16 g_GameAreaId;
 #endif
 /* D_80143F06 */

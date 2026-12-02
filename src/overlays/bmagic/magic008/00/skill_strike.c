@@ -687,7 +687,7 @@ MATCH static void BMagic_SkillStrikeTwoBlowsWait(void) {
 /* func_801F1474 */
 MATCH static void BMagic_SkillStrikeTwoBlowsHit(void) {
     /* FAKE: retail reserves 16 bytes of frame that no statement uses; pure C differs only in that frame. */
-    FAKE_STACK_PAD(u8, 16);
+    FAKE_STACK_PADS(u8, 16);
     u8 count;
 
     MAGIC008_HIT_OR_ABORT(6);
@@ -733,7 +733,7 @@ MATCH static void BMagic_SkillStrikeThreeBlowsWait(void) {
 /* func_801F18F4 */
 MATCH static void BMagic_SkillStrikeThreeBlowsHit(void) {
     /* FAKE: retail reserves 16 bytes of frame that no statement uses; pure C differs only in that frame. */
-    FAKE_STACK_PAD(u8, 16);
+    FAKE_STACK_PADS(u8, 16);
     u8 count;
 
     MAGIC008_HIT_OR_ABORT(9);

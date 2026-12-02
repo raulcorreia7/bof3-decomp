@@ -5,9 +5,9 @@ MATCH s8 Game_FindPartyMemberAt(s32 pos_x, s32 pos_y, s32 range_mode) {
     s16 v;
     s32 a1v;
     /* FAKE: loop bound in the retail register. */
-    FAKE_PIN_REG(s32, limit, "v0");
+    FAKE_REG(s32, limit, "v0");
     /* FAKE: unused frame, 8 bytes. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
     s32 count;
     s32 index;
     s32 off;

@@ -112,7 +112,7 @@ MATCH void UI_MessageUpdateWindow(void) {
 MATCH void UI_MessageOpenPanel(void) {
     volatile u8* flags;
     /* FAKE: the merged panel pointer must survive the if/else in v1; the allocator otherwise moves the branch stores off v1 (measured: a0, three sites). */
-    FAKE_PIN_REG(MenuPanelTask*, task, "v1");
+    FAKE_REG(MenuPanelTask*, task, "v1");
     u8  flag_byte;
     s32 next_y;
 
@@ -346,7 +346,7 @@ MATCH void UI_MessageUpdatePresetPanel(void) {
 /* func_80159A90 */
 MATCH void UI_MessageOpenPresetPanel(void) {
     /* FAKE: pins panel to v1. */
-    FAKE_PIN_REG(MenuPanelTask*, panel, "v1");
+    FAKE_REG(MenuPanelTask*, panel, "v1");
     u8* mode;
     u16 x;
     u16 y;
@@ -357,7 +357,7 @@ MATCH void UI_MessageOpenPresetPanel(void) {
     x             = *(u16*)((u8*)&D_8017F944 + (*mode * 4));
     panel->pos.vx = ((x + 35) << 4);
 
-    y                          = *(u16*)((u8*)&D_8017F946 + (FAKE_RELOAD(u8, *mode) * 4));
+    y                          = *(u16*)((u8*)&D_8017F946 + (FAKE_VOLATILE(u8, *mode) * 4));
     panel->u.grow.width_delta  = 0xE3;
     panel->u.grow.height_delta = 0x66;
     panel->u.grow.w            = 0;

@@ -363,7 +363,7 @@ MATCH void Scene_TraceGreyLineDraw(void) {
 /* Draws the scenario line forward from the active point to the actor point in 0x8000 steps, then back from the far corner to the actor point. */
 /* func_801F7670 */
 MATCH static void Scene_TraceLinesDraw(void) {
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
     SceneEffect*   work;
     Actor*         actor;
     SceneLinePoint point;

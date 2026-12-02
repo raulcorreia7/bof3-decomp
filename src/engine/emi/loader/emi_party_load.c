@@ -139,7 +139,7 @@ done:
 /* Maps a BOF3 content family plus index into the slot id used by the EXE loader path. */
 MATCH void EMI_ArchiveLoadFamily(u8 index, u8 family) {
     /* FAKE: retail holds the switch index in a0. */
-    FAKE_PIN_REG(u8, archive_index, "a0");
+    FAKE_REG(u8, archive_index, "a0");
     u8* hint;
     u32 emi_id;
 

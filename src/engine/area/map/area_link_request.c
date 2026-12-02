@@ -98,7 +98,7 @@ MATCH void func_801A0380(s16 x, s16 y, u16 type) {
     u8* table;
     s32 index;
     /* FAKE: unused frame, 8 bytes. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
 
     if (g_Game.flags & 0x80) {
         result = g_SndBGMId;

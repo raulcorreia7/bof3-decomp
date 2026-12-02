@@ -124,7 +124,7 @@ MATCH void Game_EaseCameraToRest(void) {
     s16  clamp;
     u16  mirror_x_value;
     /* FAKE: pin the mirror halfword to v1 so the address keeps v0, as retail. */
-    FAKE_PIN_REG(u16, mirror_y_value, "v1");
+    FAKE_REG(u16, mirror_y_value, "v1");
 
     pos_x   = &g_AreaCameraAngle.vx;
     current = *pos_x;

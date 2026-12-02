@@ -203,7 +203,7 @@ MATCH static void func_801F3590(void) {
     }
     work = SELF(Actor);
     /* FAKE: keeps the work pseudo first in allocation, so the task pointer stays in a1 as retail has it. */
-    FAKE_KEEP_LIVE(work);
+    FAKE_USE(work);
     if (work->direction != 0) {
         if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD(COORD_INT(work->pos.y) + 1) | COORD_HALF)) > TO_COORD(2)) {
             goto advance;

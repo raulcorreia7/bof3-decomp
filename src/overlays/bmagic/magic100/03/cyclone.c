@@ -180,7 +180,7 @@ MATCH static void BMagic_CycloneFunnelRise(void) {
         angle = position_task->work[5] - ANGLE_45;
     }
     position_task->work[5] = angle & ANGLE_MASK;
-    FAKE_KEEP_ORDER(); /* FAKE: keeps the timer load after the angle store. */
+    FAKE_BARRIER(); /* FAKE: keeps the timer load after the angle store. */
     timer_task        = SELF(PartyMember);
     timer             = timer_task->timer - 1;
     timer_task->timer = timer;

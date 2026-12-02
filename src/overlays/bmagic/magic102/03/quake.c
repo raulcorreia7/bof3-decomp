@@ -484,7 +484,7 @@ MATCH static s32 func_801F0ADC(s32 x, s32 y) {
     s32 col;
     s32 row;
     /* FAKE: retail reserves 8 unused frame bytes. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
 
     if (D_801F0CBC & 1) {
         col = ((y + 0x4000) >> 6) - D_801F0CC8 * 2;

@@ -78,9 +78,9 @@ MATCH void Battle_UpdateBlink(void) {
 
     u8 level;
     /* FAKE: the -2 operand is a live copy in a1 in the retail tail. */
-    FAKE_PIN_REG(u8, keep, "a1");
+    FAKE_REG(u8, keep, "a1");
     /* FAKE: v0 holds the step result so a0/a1 stay live at the latch compare. */
-    FAKE_PIN_REG(u8, next, "v0");
+    FAKE_REG(u8, next, "v0");
 
     blink = &g_Battle.blink;
     level = *blink;
@@ -122,18 +122,18 @@ MATCH void Battle_SaveMemberStats(u32 battler_index) {
     battler_index &= BYTE_MASK;
     off = battler_index * BATTLE_PARTY_STRIDE;
     if ((((u8*)(g_Game.members))[off] & 0x1u) != 0u) {
-        character_offset                                                           = g_Game.members[battler_index].character_index * PARTY_RECORD_STRIDE;
+        character_offset                                                             = g_Game.members[battler_index].character_index * PARTY_RECORD_STRIDE;
         /* FAKE: volatile-drop keeps the original load and store order. */
-        *FAKE_RELOAD_PTR(u16, ((u8*)&g_Characters[0].hp + character_offset))       = g_Game.members[battler_index].chr.hp;
+        *FAKE_VOLATILE_PTR(u16, ((u8*)&g_Characters[0].hp + character_offset))       = g_Game.members[battler_index].chr.hp;
         /* FAKE: volatile-drop keeps the original load and store order. */
-        *FAKE_RELOAD_PTR(u16, ((u8*)&g_Characters[0].ap + character_offset))       = g_Game.members[battler_index].chr.ap;
+        *FAKE_VOLATILE_PTR(u16, ((u8*)&g_Characters[0].ap + character_offset))       = g_Game.members[battler_index].chr.ap;
         /* FAKE: volatile-drop keeps the original load and store order. */
-        *FAKE_RELOAD_PTR(u8, ((u8*)&g_Characters[0].willpower + character_offset)) = g_Game.members[battler_index].chr.willpower;
+        *FAKE_VOLATILE_PTR(u8, ((u8*)&g_Characters[0].willpower + character_offset)) = g_Game.members[battler_index].chr.willpower;
         /* FAKE: volatile-drop keeps the original load and store order. */
         /* The chr.status view changes the schedule and size, so the flags keep the D_80145F10 address view. */
-        flags                                                                      = *FAKE_RELOAD_PTR(u16, (D_80145F10 + off)) & 0x60A0u;
-        *(u16*)((D_80145F10 + off))                                                = flags;
-        *(u16*)((u8*)&g_Characters[0].status + character_offset)                   = flags;
+        flags                                                                        = *FAKE_VOLATILE_PTR(u16, (D_80145F10 + off)) & 0x60A0u;
+        *(u16*)((D_80145F10 + off))                                                  = flags;
+        *(u16*)((u8*)&g_Characters[0].status + character_offset)                     = flags;
     }
 }
 

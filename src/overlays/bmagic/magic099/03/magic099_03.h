@@ -46,7 +46,7 @@ static inline void BMagic_OrbitProjectionStep(s32 depth) {
     s32          counter;
     s32          angle;
     /* FAKE: retail keeps the angle cell in $s0 across both scratchpad stores; without the pin GCC rematerialises its address and the function measured 0x8 short. */
-    FAKE_PIN_REG(s32*, angle_cell, "s0");
+    FAKE_REG(s32*, angle_cell, "s0");
     s32 velocity;
 
     SELF(PartyMember)->param.tick++;

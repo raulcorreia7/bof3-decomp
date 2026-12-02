@@ -341,10 +341,10 @@ MATCH s32 func_801E8BA0(void) {
     bitset          = g_SceneEventFlags;
     counter_address = &D_8014869D;
     /* FAKE: keep pointer in register. */
-    FAKE_KEEP_LIVE(counter_address);
+    FAKE_USE(counter_address);
     counter_byte = counter_address;
     /* FAKE: keep saved pointer live. */
-    FAKE_KEEP_LIVE(counter_byte);
+    FAKE_USE(counter_byte);
     global_counter      = &g_GameEntrySubstate;
     g_MenuStep.sub_step = 0xA;
     *counter_byte       = 0xB9;

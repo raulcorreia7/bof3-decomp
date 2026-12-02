@@ -82,7 +82,7 @@ MATCH void Battle_ChooseAbility(void) {
     D_801485E0 = g_UIPanelTasks[16].pos.vx + 7u;
     D_801485E2 = g_UIPanelTasks[16].pos.vy + ((g_UIPanelTasks[16].v.abilities.cursor - sel->scroll_base) * 13 + 0x1A);
     /* FAKE: keep the button mask in the call's delay slot, after the position stores. */
-    FAKE_HIDE_VALUE(pressed);
+    FAKE_OPAQUE(pressed);
     trigger = INPUT_REPEATED(pressed, INPUT_DIRECTIONAL | PADL1 | PADR1);
     if ((g_BattleActorTurn->action_flags.value & (BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_DRAGON_FORM_CONTROLLED)) != (u32)BATTLER_ACTION_DRAGON_FORM) {
         if ((trigger & PADLleft) != 0) {
@@ -144,10 +144,10 @@ MATCH void Battle_ChooseAbility(void) {
     }
     message = (u8*)&D_80148656;
     /* FAKE: materialize the message address before the group address. */
-    FAKE_KEEP_ORDER();
+    FAKE_BARRIER();
     group = (BattleSelectionGroup*)&D_8014857B;
     /* FAKE: keep the group pointer across Party_GetAbilities so the cursor load uses it. */
-    FAKE_HIDE_VALUE(group);
+    FAKE_OPAQUE(group);
     entry                             = Party_GetAbilities(message[0], group->index, 1);
     type                              = entry[group->cursor];
     handle                            = UI_MessageGetText(*(u16*)(D_801CA71E + type * 0x14));

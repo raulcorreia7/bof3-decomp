@@ -102,7 +102,7 @@ MATCH void Shop_CampRestPauseMusic(void) {
         if (value != 0) {
             SsSepPause(0, i);
             /* FAKE: the new block keeps the next-value increment in the cue call's delay slot. */
-            FAKE_NEW_BLOCK();
+            FAKE_ORDER_FENCE();
         }
         next = i + 1;
         i    = next;

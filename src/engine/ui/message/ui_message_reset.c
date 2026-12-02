@@ -9,7 +9,7 @@ MATCH void UI_MessageReset(void) {
 
     base = (u8*)&g_UIWindowChannel;
     /* FAKE: opaque base keeps one register for the -4..0x2A record accesses (match.h operand fake-match helper). */
-    FAKE_HIDE_VALUE(base);
+    FAKE_OPAQUE(base);
     base[-4]               = 0;
     g_UIMessageStep        = 0;
     g_UIMessageChoiceMode  = 0;

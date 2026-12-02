@@ -207,7 +207,7 @@ MATCH void Battle_ResetFocusCounter(void) {
 
                 if (flags != 0u) {
                     /* FAKE: retail keeps the enemy index in v1. */
-                    FAKE_PIN_REG(u32, eindex, "v1");
+                    FAKE_REG(u32, eindex, "v1");
 
                     ENEMY_COMBATANT(g_Battle.active_battler).unk_114 = 0u;
                     eindex                                           = g_Battle.active_battler;
@@ -235,7 +235,7 @@ MATCH void Battle_ResetFocusCounter(void) {
 
                 if (flags != 0u) {
                     /* FAKE: retail keeps the enemy index in v1. */
-                    FAKE_PIN_REG(u32, eindex, "v1");
+                    FAKE_REG(u32, eindex, "v1");
 
                     ENEMY_COMBATANT(g_Battle.active_battler).unk_115 = 0u;
                     eindex                                           = g_Battle.active_battler;
@@ -835,7 +835,7 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
             g_Game.members[slot].u.turn.hp_change = 0;
             g_Game.members[slot].u.turn.ap_change = 0;
             /* FAKE: keeps the mode byte load after the two stores (the scheduler hoists it above them). */
-            FAKE_KEEP_ORDER();
+            FAKE_BARRIER();
             if (g_PartyFormation == 5) {
                 g_Game.members[slot].u.turn.hp_change -= 1;
             }

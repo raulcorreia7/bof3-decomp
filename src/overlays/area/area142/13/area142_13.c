@@ -33,7 +33,7 @@ MATCH static void func_801F2CB0(s32 timer) {
     s32                   angle;
     s32                   next_angle;
     /* FAKE: The outer angle needs s1 to preserve the retail loop's saved-register allocation. */
-    FAKE_PIN_REG(s32, outer_angle, "s1");
+    FAKE_REG(s32, outer_angle, "s1");
     register s32 rim_y;
     s32          shade;
     s32          color;

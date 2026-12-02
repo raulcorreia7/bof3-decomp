@@ -72,7 +72,7 @@ MATCH static void Area_AnswerPickRecordPair(void) {
     record->vars[0] = D_801F41D0[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection byte after the 0x18 store; the
      * compiler keeps the first load without a barrier (pure-C best 0x48/0x58). */
-    FAKE_KEEP_ORDER();
+    FAKE_BARRIER();
     record->vars[1] = D_801F41D1[g_UIMessageChoice * 2];
 }
 
@@ -235,7 +235,7 @@ MATCH void Area_BreakCampEvent(void) {
         case 4:
             if ((SND_XAIsIdle() & BYTE_MASK) != 0) {
                 u8* flag;
-                FAKE_PIN_REG(u8, counter, "v0"); /* FAKE: retail keeps the counter in v0. */
+                FAKE_REG(u8, counter, "v0"); /* FAKE: retail keeps the counter in v0. */
                 u8 flag_value;
 
                 SYS_SetFlag(g_SceneEventFlags, 0x82);
@@ -249,7 +249,7 @@ MATCH void Area_BreakCampEvent(void) {
                 D_80146880 = 0;
                 D_80146881 = 0;
                 /* FAKE: barrier keeps the flag load below the zero stores. */
-                FAKE_KEEP_ORDER();
+                FAKE_BARRIER();
                 flag_value = *flag;
                 counter++;
                 flag_value |= 1;
@@ -443,13 +443,13 @@ MATCH static void func_801F3AB0(void) {
 MATCH void func_801F3BE0(void) {
     /* FAKE: Retail keeps the scene-flag address in v0; no pure-C shape moves
      * it off a0 without the pin (best draft 96.93%, work/.../801F3BE0). */
-    FAKE_PIN_REG(u8*, flag, "v0");
+    FAKE_REG(u8*, flag, "v0");
     u8 counter;
 
     flag = g_SceneEventFlags;
     if (SYS_TestFlag(flag, 119)) {
         /* FAKE: Retail keeps the scene flag byte in a0 through the delay slot. */
-        FAKE_PIN_REG(u8, flag_value, "a0");
+        FAKE_REG(u8, flag_value, "a0");
 
         counter    = D_80144F56;
         flag       = &g_ScenarioState.flags_01;

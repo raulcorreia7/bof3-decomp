@@ -25,7 +25,7 @@ MATCH void Master_PartyListSlideIn(void) {
     u8* entryp;
     u16 y;
     /* FAKE: unused frame, 8 bytes. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
 
     g_MenuMasterScrollOffset -= 1;
     row   = 0;
@@ -55,7 +55,7 @@ MATCH void func_801D0DD4(s32 message_id, s32 confirm) {
     s32  trig;
     u16  pad;
     /* FAKE: unused frame, 16 bytes. */
-    FAKE_STACK_PAD(u8, 16);
+    FAKE_STACK_PADS(u8, 16);
     s32 count;
     u8  item;
     s32 sel;
@@ -135,7 +135,7 @@ MATCH void func_801D10AC(u32 message_id) {
     s32  trig;
     u16  pad;
     /* FAKE: unused frame, 16 bytes. */
-    FAKE_STACK_PAD(u8, 16);
+    FAKE_STACK_PADS(u8, 16);
     s32 count;
     u8  handler;
     s32 i;
@@ -194,7 +194,7 @@ MATCH void func_801D12FC(void) {
     u8* entryp;
     u16 y;
     /* FAKE: unused frame, 8 bytes. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
 
     g_MenuMasterScrollOffset += 1;
     row   = 0;

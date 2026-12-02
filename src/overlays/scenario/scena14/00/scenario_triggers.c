@@ -1092,7 +1092,7 @@ MATCH static void Party_JoinRyuReiSaved(void) {
 MATCH static void Party_SaveAndReplaceWithRyuNinaRei(void) {
     u8 slot;
     /* FAKE: the retail frame holds 8 bytes no statement explains. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
 
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         D_80144908[slot] = g_Game.members[slot].chr.character_id;

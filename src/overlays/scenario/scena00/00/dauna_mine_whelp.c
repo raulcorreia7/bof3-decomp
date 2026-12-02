@@ -83,7 +83,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
 
         case 5: {
             /* FAKE: index copy stays in v0 across the schedule wall. */
-            FAKE_PIN_REG(s32, index_raw, "v0");
+            FAKE_REG(s32, index_raw, "v0");
 
             if (g_ScriptVarsReq.byte == 0x11u) {
                 g_ScenarioState.timer_06 = 0x3Cu;
@@ -100,7 +100,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             accum      = &COORD_INT(g_AreaFocus.z);
             D_80146866 = (D_80146866 - 1u);
             /* FAKE: the barrier is the schedule wall after the fade store. */
-            FAKE_KEEP_ORDER();
+            FAKE_BARRIER();
             value = D_801FCA4C[index_raw & 0xFu];
         }
         accumulate:

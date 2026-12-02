@@ -257,7 +257,7 @@ MATCH void Battle_PlaceEnemyPanel(void) {
     adj            = ((type == 0) || (type == 3)) ? D_801EAEA4[0] : D_801EAEA4[2];
     panel->x.value = base + adj;
     /* FAKE: retail keeps the second slot read after the x store. */
-    FAKE_KEEP_ORDER();
+    FAKE_BARRIER();
     y                          = g_BattleEnemyBattlers[enemy_slot].screen_y + g_BattleEnemyBattlers[enemy_slot].panel_offset_y + 0xC;
     BATTLE_PANEL_TASK->y.value = y;
     Battle_DrawEnemyPanel((s16)BATTLE_PANEL_TASK->x.value, (s16)y, BATTLE_PANEL_TASK->selection.slot);

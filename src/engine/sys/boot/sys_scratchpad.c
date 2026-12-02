@@ -27,7 +27,7 @@ MATCH void SYS_InitScratchpad(u8* panel) {
 /* Projects the panel's textured-quad table through the GTE into the primitive list, fills one sort-list row per quad and returns the quad count. */
 MATCH s8 func_8015AD00(PanelSortItem* sort_list) {
     CVECTOR color;
-    FAKE_STACK_PAD(VECTOR, 1); /* FAKE: retail keeps a dead 16-byte VECTOR slot at sp+0x18. */
+    FAKE_STACK_PADS(VECTOR, 1); /* FAKE: retail keeps a dead 16-byte VECTOR slot at sp+0x18. */
     VECTOR         normal;
     VECTOR         vec;
     MATRIX         light;

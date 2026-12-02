@@ -34,7 +34,7 @@ MATCH static void func_80151C00(void) {
             case 0:
                 g_UIMessageWindow.cue_timer = 15;
                 /* FAKE: the barrier keeps the timer load below the cue_timer store. */
-                FAKE_KEEP_ORDER();
+                FAKE_BARRIER();
                 timer                         = g_UIMessageChoiceTimer;
                 g_UIMessageWindow.cue_counter = -1;
                 if (timer != 0xFFFF) {

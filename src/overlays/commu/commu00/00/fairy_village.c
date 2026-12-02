@@ -301,7 +301,7 @@ MATCH void Fairy_ProgressType5Rooms(void) {
     s32 more_group_rows;
     s32 active_job_count;
     /* FAKE: the group byte offset stays in a3 so the table bases stay direct; the plain form is 143 rows off. */
-    FAKE_PIN_REG(s32, group_byte_offset, "a3");
+    FAKE_REG(s32, group_byte_offset, "a3");
     s32  group_number;
     s32  job;
     s32  queue_record_index;
@@ -548,7 +548,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
     s32 queue_scan_offset;
     s32 active_record_count;
     /* FAKE: retains the group byte offset in a2. */
-    FAKE_PIN_REG(s32, group_byte_offset, "a2");
+    FAKE_REG(s32, group_byte_offset, "a2");
     s32  group_number;
     s32  job;
     s32  queue_record_index;
@@ -627,7 +627,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
 MATCH static void Fairy_JoinVillage(void) {
     u32* count_ptr;
     /* FAKE: keeps the advanced destination pointer in v1. */
-    FAKE_PIN_REG(u8*, dest, "v1");
+    FAKE_REG(u8*, dest, "v1");
     u8* src;
     u8* copy_src;
     u8* end;

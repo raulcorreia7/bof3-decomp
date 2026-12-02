@@ -111,11 +111,11 @@ MATCH void GFX_PaletteUploadRows(void) {
     Actor* work;
     u32    table_index;
     /* FAKE: retail keeps the dividend in v1. */
-    FAKE_PIN_REG(u32, value, "v1");
+    FAKE_REG(u32, value, "v1");
     /* FAKE: retail keeps the divisor in v0. */
-    FAKE_PIN_REG(u32, divisor, "v0");
+    FAKE_REG(u32, divisor, "v0");
     /* FAKE: retail keeps the quotient in a3. */
-    FAKE_PIN_REG(u32, quotient, "a3");
+    FAKE_REG(u32, quotient, "a3");
     u32           remainder;
     u32           flags;
     u32           stride;
@@ -214,11 +214,11 @@ MATCH void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot) {
     u32                       index;
     u32                       stride;
     /* FAKE: retail keeps the dividend in v1. */
-    FAKE_PIN_REG(u32, value, "v1");
+    FAKE_REG(u32, value, "v1");
     /* FAKE: retail keeps the divisor in v0. */
-    FAKE_PIN_REG(u32, divisor, "v0");
+    FAKE_REG(u32, divisor, "v0");
     /* FAKE: retail keeps the quotient in t0. */
-    FAKE_PIN_REG(u32, quotient, "t0");
+    FAKE_REG(u32, quotient, "t0");
     u32 remainder;
     u32 flags;
     u32 product;

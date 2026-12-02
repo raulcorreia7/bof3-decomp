@@ -29,7 +29,7 @@ MATCH void Battle_CommandGridIconUpdate(void) {
     if (slot != GAME_NONE) {
         Script_Request(slot);
         /* FAKE: opaque slot so CSE cannot fold the second test. */
-        FAKE_HIDE_VALUE(slot);
+        FAKE_OPAQUE(slot);
     }
     if (slot != GAME_NONE) {
         Script_AnimStepLoop();

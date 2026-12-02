@@ -69,7 +69,7 @@ metrics are `addr`, `names`, `casts`, `harmful`, `notes`, `pasted`, `twins`.
 3. Names: what the thing is to the game or the SDK, owner-first prefix, no mechanical locals
    (`tmp*`, `var_*`, `new_var`, `arg<N>`), no constant named by its value, no name that records how
    it matched. A `case` label gets the enum member its users give it.
-4. `FAKE_` is the last resort: first try the right type (a `u16 tpage` replaced a `FAKE_PIN_REG`), then
+4. `FAKE_` is the last resort: first try the right type (a `u16 tpage` replaced a `FAKE_REG`), then
    the width/declaration-order/inline forms; every kept pin carries its `FAKE:` note and its byte
    proof on the same line.
 5. One body per repeated function (`src/shared`, or the group's `shared/` header), one declaration

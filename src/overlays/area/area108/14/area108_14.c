@@ -29,7 +29,7 @@ MATCH void Area_ZombieDragonShardsStart(void) {
 /* func_801F2CC8 */
 MATCH void Area_ZombieDragonShardsBurst(void) {
     /* FAKE: unused frame, 16 bytes; pure C compiles a 24-byte frame. */
-    FAKE_STACK_PAD(u8, 16);
+    FAKE_STACK_PADS(u8, 16);
 
     Area_ZombieDragonStepPieces();
     if ((Area_ZombieDragonDrawShards() & BYTE_MASK) == 0) {
@@ -591,7 +591,7 @@ MATCH static void Area_ZombieDragonPlaceScene(void) {
     leader = &g_Game.members[0].chr.character_id;
     /* FAKE: the leader id's address must stay in a0 for the facing read at -0x71(a0); a plain
      * member load folds to an absolute lui/lbu and grows the body by 4 bytes (0x508 against 0x504). */
-    FAKE_HIDE_VALUE(leader);
+    FAKE_OPAQUE(leader);
     if (*leader != CHAR_ID_GARR) {
         return;
     }
@@ -676,7 +676,7 @@ MATCH static void Area_ZombieDragonPlaceScene(void) {
     g_CurrentActor->unk_7E = 0;
     /* FAKE: holds the actor's clear store before the scene-state byte's address load; without the
      * fence the address fills the store's load delay. */
-    FAKE_NEW_BLOCK();
+    FAKE_ORDER_FENCE();
     active = &g_ActorTurnRamps[1].flags;
     *active |= 1;
     Game_SetScriptActive();

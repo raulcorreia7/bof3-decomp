@@ -185,7 +185,7 @@ MATCH static void Area_BlackShipMarkersPlace(s32 value) {
     Actor* work;
     s32    x;
     /* FAKE: pin the focus z copy to a2. */
-    FAKE_PIN_REG(s32, z, "a2");
+    FAKE_REG(s32, z, "a2");
 
     work                      = SELF(Actor);
     work->pos.x.fixed         = g_PartyActors[0].pos.x.fixed;
@@ -247,7 +247,7 @@ MATCH void Area_BlackShipPanelStart(void) {
 /* func_801F34BC */
 MATCH void Area_BlackShipPanelOpen(void) {
     /* FAKE: unused frame, 8 bytes. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
     s32 sample_w;
     s32 sample_h;
     s16 x;
@@ -302,7 +302,7 @@ MATCH void Area_BlackShipPanelDraw(void) {
 /* func_801F3700 */
 MATCH void Area_BlackShipPanelClose(void) {
     /* FAKE: unused frame, 8 bytes. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
     s32 sample_w;
     s32 sample_h;
     s16 x;
@@ -333,7 +333,7 @@ MATCH static void Area_BlackShipPanelMessage(void) {
 
     message = (u8*)&g_UIMessageRequest;
     /* FAKE: opaque base keeps one register for the state bytes across the layout call. */
-    FAKE_HIDE_VALUE(message);
+    FAKE_OPAQUE(message);
     if (*(u16*)message != MESSAGE_NONE) {
         UI_MessageUpdateLayout();
         if (message[-8] == 2) {
@@ -752,7 +752,7 @@ MATCH void Area_BlackShipQueueMoveY(void) {
     count    = Area_BlackShipFindFreeRow();
     y_offset = -TO_COORD_HALF(12);
     /* FAKE: retail forms the fixed-point offset before the task read. */
-    FAKE_KEEP_ORDER();
+    FAKE_BARRIER();
     SELF(Actor)->direction = FACING_DOWN;
     delta                  = SELF(Actor)->pos.y.fixed + y_offset;
     g_ScriptState->steps   = ((s32)((count << 17) - delta) >> 0xF);
@@ -1075,9 +1075,9 @@ MATCH void func_801F529C(void) {
                     /* FAKE: each actor write reloads the selection byte; plain C measures 474 of 490 instructions. */
                     g_Actors[*selection].header.mode = 7;
                     g_Actors[*selection].vars[0]     = 0;
-                    FAKE_KEEP_ORDER();
+                    FAKE_BARRIER();
                     g_Actors[*selection].vars[1] = 5;
-                    FAKE_KEEP_ORDER();
+                    FAKE_BARRIER();
                     g_Actors[*selection].unk_7E += 3;
                     g_SceneEventState.step = 28;
                 } else {

@@ -22,7 +22,7 @@ MATCH static void func_801F73F0(void) {
 MATCH static void func_801F7424(Actor* actor) {
     POLY_F3* poly;
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
-    FAKE_STACK_PAD(u8, 16);
+    FAKE_STACK_PADS(u8, 16);
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
     {
@@ -95,7 +95,7 @@ MATCH static void func_801F76D0(void) {
     u8             mode;
     u8             i;
 
-    FAKE_STACK_PAD(u8, 0x20); /* FAKE: retail reserves 32 unused stack bytes. */
+    FAKE_STACK_PADS(u8, 0x20); /* FAKE: retail reserves 32 unused stack bytes. */
     mode  = SELF(Actor)->work[3];
     spark = SCENE_SPARK_POOLS[mode];
     i     = 0;

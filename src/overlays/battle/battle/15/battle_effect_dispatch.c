@@ -234,9 +234,9 @@ MATCH void func_800AD9CC(void) {
 MATCH void func_800ADA4C(void) {
     PartyMember* work;
     /* FAKE: retail holds the armed work pointer in a0. */
-    FAKE_PIN_REG(PartyMember*, next, "a0");
+    FAKE_REG(PartyMember*, next, "a0");
     /* FAKE: retail holds the queued work pointer in a1 for the slot lookup. */
-    FAKE_PIN_REG(PartyMember*, slotp, "a1");
+    FAKE_REG(PartyMember*, slotp, "a1");
     u8*  base;
     s16* pair;
     u8*  row;
@@ -293,7 +293,7 @@ MATCH void func_800ADB74(void) {
     if (slot != GAME_NONE) {
         Script_Request(slot);
         /* FAKE: opaque slot so CSE cannot fold the second test. */
-        FAKE_HIDE_VALUE(slot);
+        FAKE_OPAQUE(slot);
     }
     if (slot != GAME_NONE) {
         Script_AnimStepLoop();

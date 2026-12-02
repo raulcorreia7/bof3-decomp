@@ -5,7 +5,7 @@
 #define BATTLE_PLAY_ONCE()                                  \
     Battle_MarkDamaged(g_Battle.target_selector);           \
     /* FAKE: keeps the flag load after the request call. */ \
-    FAKE_KEEP_ORDER();                                      \
+    FAKE_BARRIER();                                         \
     g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;          \
     Effect_Reset()
 

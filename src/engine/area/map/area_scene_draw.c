@@ -53,11 +53,11 @@ MATCH void Area_SwapActors(s32 first, s32 second) {
 
 /* Sorts the active work-record table by its 0x3E key with a descending bubble pass. */
 MATCH void Area_DrawActors(void) {
-    FAKE_PIN_REG(s32, count, "a0"); /* FAKE: retail keeps the record count in a0. */
+    FAKE_REG(s32, count, "a0"); /* FAKE: retail keeps the record count in a0. */
     s32 i;
     s32 j;
     s32 start;
-    FAKE_PIN_REG(s32, index, "a2"); /* FAKE: retail keeps the row index in a2. */
+    FAKE_REG(s32, index, "a2"); /* FAKE: retail keeps the row index in a2. */
 
     if (g_AreaDrawFlags & AREA_DRAW_SORTED_RECORDS) {
         count = g_AreaDrawActorCount;
@@ -126,7 +126,7 @@ NON_MATCHING void Area_DrawGridActors(void) {
     s32  tpage;
     u32* packet_slot;
     u32  actor_key;
-    FAKE_STACK_PAD(u8, 16);
+    FAKE_STACK_PADS(u8, 16);
 
     count = g_AreaGridActorCount;
     scene = 0;

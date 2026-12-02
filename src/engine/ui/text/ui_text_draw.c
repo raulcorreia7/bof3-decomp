@@ -175,7 +175,7 @@ MATCH const u8* UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, cons
 /* Draws the ASCII string at (x, y + 1) as 8x12 sprite cells. */
 MATCH void UI_TextDrawASCII(s16 left, s16 top, s32 flags, u8* text) {
     /* FAKE: the two pins reproduce retail's callee-saved assignment; the logic alone lets the allocator pick different saved registers. */
-    FAKE_PIN_REG(SPRT*, sprite, "s1"); /* FAKE: sprite cursor */
+    FAKE_REG(SPRT*, sprite, "s1"); /* FAKE: sprite cursor */
     u8* str;
     s16 x;
     s16 y;
@@ -189,7 +189,7 @@ MATCH void UI_TextDrawASCII(s16 left, s16 top, s32 flags, u8* text) {
     y   = top + 1;
     {
         /* FAKE: the attribute copy shares s0 with the divisor constant. */
-        FAKE_PIN_REG(s32, attr, "s0");
+        FAKE_REG(s32, attr, "s0");
         attr = flags;
         UI_TextAddDrawMode(0);
         color = ((attr & 0x3F) | STAGE_PALETTE_CLUT);
@@ -223,7 +223,7 @@ MATCH void UI_TextDrawASCII(s16 left, s16 top, s32 flags, u8* text) {
 MATCH void UI_TextDrawGlyphString(s16 x, s16 y, u32 clut, const u8* text) {
     s16 start_x;
     /* FAKE: retail keeps the CLUT argument in s0 across the calls. */
-    FAKE_PIN_REG(u32, cl, "s0");
+    FAKE_REG(u32, cl, "s0");
     s16     X;
     s16     Y;
     s32     t1;

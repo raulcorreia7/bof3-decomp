@@ -129,12 +129,12 @@ MATCH void Area_DrawEntryCellQuads(s32 sample_ground) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         /* FAKE: keeps the step load unsigned until the multiply (26 rows with plain C). */
-        row_offset                = (u16)SELF(Actor)->screen_y * (s8)FAKE_RELOAD(u8, D_801F3F84[i]) + 0x40;
+        row_offset                = (u16)SELF(Actor)->screen_y * (s8)FAKE_VOLATILE(u8, D_801F3F84[i]) + 0x40;
         y                         = ((COORD_INT(SELF(Actor)->pos.y) - 0x7F) << 7) + row_offset;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = y;
 
         /* FAKE: keeps the second step load unsigned until the multiply (26 rows with plain C). */
-        row_offset                = (u16)SELF(Actor)->screen_y * (s8)FAKE_RELOAD(u8, D_801F3F84[i]) - 0x40;
+        row_offset                = (u16)SELF(Actor)->screen_y * (s8)FAKE_VOLATILE(u8, D_801F3F84[i]) - 0x40;
         far_y                     = ((COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7) + row_offset;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = far_y;
 

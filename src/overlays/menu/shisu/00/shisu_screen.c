@@ -739,7 +739,7 @@ MATCH void Shisu_UpdateBaseScale(void) {
         shade = -1;
     }
     g_ShisuBaseR = shade;
-    FAKE_KEEP_ORDER(); /* FAKE: keeps the tint store ahead of the next color's address. */
+    FAKE_BARRIER(); /* FAKE: keeps the tint store ahead of the next color's address. */
     {
         u8* green = &g_ShisuBaseG;
 
@@ -750,7 +750,7 @@ MATCH void Shisu_UpdateBaseScale(void) {
         }
         *green = shade;
     }
-    FAKE_KEEP_ORDER(); /* FAKE: keeps the tint store ahead of the next color's address. */
+    FAKE_BARRIER(); /* FAKE: keeps the tint store ahead of the next color's address. */
     {
         u8* blue = &g_ShisuBaseB;
 

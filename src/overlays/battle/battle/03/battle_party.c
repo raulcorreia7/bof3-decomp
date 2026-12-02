@@ -716,15 +716,15 @@ MATCH void Battle_PartyRecoilApply(void) {
         u8  countdown;
         s32 position_x;
         /* FAKE: pin x delta to a1. */
-        FAKE_PIN_REG(s32, delta_x, "a1");
+        FAKE_REG(s32, delta_x, "a1");
         /* FAKE: pin y position to v1. */
-        FAKE_PIN_REG(s32, position_y, "v1");
+        FAKE_REG(s32, position_y, "v1");
         /* FAKE: pin y delta to a2. */
-        FAKE_PIN_REG(s32, delta_y, "a2");
+        FAKE_REG(s32, delta_y, "a2");
 
         /* FAKE: volatile byte view keeps the reload separate from the branch
          * test load. */
-        countdown           = FAKE_RELOAD(u8, member->timer);
+        countdown           = FAKE_VOLATILE(u8, member->timer);
         position_x          = member->pos.x.fixed;
         delta_x             = member->work[0];
         position_y          = member->pos.y.fixed;
@@ -931,9 +931,9 @@ MATCH void Battle_PartySurviveWithOneHP(void) {
     s32          count;
     u32          slot;
     /* FAKE: retail materializes the bar reset constant in v1. */
-    FAKE_PIN_REG(s16, one, "v1");
+    FAKE_REG(s16, one, "v1");
     /* FAKE: retail materializes the +0x124 mask in a3. */
-    FAKE_PIN_REG(s32, mask, "a3");
+    FAKE_REG(s32, mask, "a3");
 
     ACTOR_COUNT_DOWN(SELF(PartyMember), count, arg.count);
     if ((count & BYTE_MASK) == 0) {

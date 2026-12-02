@@ -236,7 +236,7 @@ MATCH void Battle_GeneLeftListOpen(void) {
 MATCH void Battle_GeneLeftListPick(void) {
     /* FAKE: retail keeps the cursor pair base in a2 for every access; cse folds the +2 word into
      * g_BattleTargetCursorCol+2. */
-    FAKE_PIN_REG(u16*, cursor_words, "a2");
+    FAKE_REG(u16*, cursor_words, "a2");
     u16* padp;
     u8*  state;
     u16  pad;
@@ -276,7 +276,7 @@ MATCH void Battle_GeneLeftListPick(void) {
     }
     cursor_words = (u16*)&g_BattleTargetCursorCol;
     /* FAKE: hides the constant base from cse so the row word stays 2(a2). */
-    FAKE_HIDE_VALUE(cursor_words);
+    FAKE_OPAQUE(cursor_words);
     cursor_col   = cursor_words[0];
     cursor_row   = cursor_words[1];
     cursor_total = cursor_col + cursor_row;
@@ -668,7 +668,7 @@ MATCH void Battle_GeneRightListPick(void) {
     u16 cursor_sum;
     /* FAKE: cursor base pinned to a2 so the page word loads as 2(a2); pure C folds it into the constant address
      * D_801485EE (72.73%). */
-    FAKE_PIN_REG(BattleMenuCursor*, cursor, "a2");
+    FAKE_REG(BattleMenuCursor*, cursor, "a2");
     u16* pad_state;
     u16  pad_bits;
     s32  input;
@@ -699,7 +699,7 @@ MATCH void Battle_GeneRightListPick(void) {
 
     cursor = (BattleMenuCursor*)&D_801485EC;
     /* FAKE: hides the constant base from cse; with the pin it keeps 2(a2) (pure-C best 72.73%). */
-    FAKE_HIDE_VALUE(cursor);
+    FAKE_OPAQUE(cursor);
     cursor_index = cursor->index;
     cursor_page  = cursor->page;
     cursor_sum   = cursor_index + cursor_page;
@@ -881,7 +881,7 @@ MATCH static void Battle_GeneEditWaitSlide(void) {
 MATCH static void func_800A60DC(void) {
     /* FAKE: retail keeps the cursor pair base in a2 for all nine accesses; 76.28% in pure C (cse folds the +2 word
      * into D_801485EC+2). */
-    FAKE_PIN_REG(u16*, cursor_words, "a2");
+    FAKE_REG(u16*, cursor_words, "a2");
     u16* pad_state;
     s32  input;
     u16  pad;
@@ -914,7 +914,7 @@ MATCH static void func_800A60DC(void) {
 
     cursor_words = (u16*)&D_801485EC;
     /* FAKE: hides the constant base from cse so the row word stays 2(a2), pure-C best 76.28%. */
-    FAKE_HIDE_VALUE(cursor_words);
+    FAKE_OPAQUE(cursor_words);
     cursor_col   = cursor_words[0];
     cursor_row   = cursor_words[1];
     cursor_total = cursor_col + cursor_row;
@@ -1014,7 +1014,7 @@ MATCH static void Battle_GeneEditCopyRow(void) {
 MATCH static void Battle_GeneEditLeftListPick(void) {
     /* FAKE: retail keeps the cursor pair base in a2 for every access; cse folds the +2 word into
      * g_BattleTargetCursorCol+2. */
-    FAKE_PIN_REG(u16*, cursor_words, "a2");
+    FAKE_REG(u16*, cursor_words, "a2");
     s16  cursor_col;
     s16  cursor_row;
     u16  cursor_total;
@@ -1052,7 +1052,7 @@ MATCH static void Battle_GeneEditLeftListPick(void) {
     }
     cursor_words = (u16*)&g_BattleTargetCursorCol;
     /* FAKE: hides the constant base from cse so the row word stays 2(a2). */
-    FAKE_HIDE_VALUE(cursor_words);
+    FAKE_OPAQUE(cursor_words);
     cursor_col   = cursor_words[0];
     cursor_row   = cursor_words[1];
     cursor_total = cursor_col + cursor_row;

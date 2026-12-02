@@ -243,13 +243,13 @@ MATCH s32 Area_PuzzleArriveHook(s32 x, s32 y) {
     s32 i;
     s32 j;
     /* FAKE: un-pinned C leaves 6 rows different; keep the x range value in a0. */
-    FAKE_PIN_REG(s32, test_x, "a0");
+    FAKE_REG(s32, test_x, "a0");
     /* FAKE: un-pinned C leaves 6 rows different; keep the y range value in a1. */
-    FAKE_PIN_REG(s32, test_y, "a1");
+    FAKE_REG(s32, test_y, "a1");
     /* FAKE: un-pinned C leaves 6 rows different; preserve the accepted x in s0. */
-    FAKE_PIN_REG(s32, cell_x, "s0");
+    FAKE_REG(s32, cell_x, "s0");
     /* FAKE: un-pinned C leaves 6 rows different; preserve the accepted y in s1. */
-    FAKE_PIN_REG(s32, cell_y, "s1");
+    FAKE_REG(s32, cell_y, "s1");
 
     if (g_GameCellType != 6) {
         return 0;

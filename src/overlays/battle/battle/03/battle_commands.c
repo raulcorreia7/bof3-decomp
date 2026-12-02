@@ -56,7 +56,7 @@ MATCH void Battle_NextCommandMember(void) {
             }
         }
         state = &g_Battle.selection;
-        FAKE_HIDE_VALUE(state);
+        FAKE_OPAQUE(state);
         state[0]                 = 0;
         g_Battle.cursor.gene.row = 0;
         mode                     = state[-5];

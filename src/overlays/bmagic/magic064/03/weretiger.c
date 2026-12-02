@@ -643,7 +643,7 @@ MATCH void BMagic_WeretigerDimUp(void) {
 MATCH static void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color) {
     SPRT* prim;
     /* FAKE: the task pointer must stay in v0 across the branch; an unpinned local lands in v1, and the best pure-C body is 0x14C against retail's 0x150. */
-    FAKE_PIN_REG(PartyMember*, task, "v0");
+    FAKE_REG(PartyMember*, task, "v0");
     u16 tpage;
 
     tpage = GetTPage(TPAGE_DEPTH_15BIT, blend & BYTE_MASK, 832, 256);

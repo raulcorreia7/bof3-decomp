@@ -175,7 +175,7 @@ MATCH static void Battle_OpenLevelUpPanel(void) {
     g_UIPanelTasks[1].state           = 0;
     g_UIPanelTasks[1].v.result.height = height + 4;
     /* FAKE: retail writes the three fields above before loading the two below. */
-    FAKE_KEEP_ORDER();
+    FAKE_BARRIER();
     step                              = g_Battle.ui_mode;
     g_UIPanelTasks[1].v.result.column = g_Battle.cursor.gene.column;
     g_UIPanelTasks[1].v.result.level  = g_Battle.level;

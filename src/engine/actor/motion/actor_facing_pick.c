@@ -98,9 +98,9 @@ MATCH u8 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
     u8  i;
     u8  route;
     /* FAKE: retail keeps the x coordinate in a0. */
-    FAKE_PIN_REG(s32, wx, "a0");
+    FAKE_REG(s32, wx, "a0");
     /* FAKE: retail keeps the y coordinate in v0. */
-    FAKE_PIN_REG(s32, wy, "v0");
+    FAKE_REG(s32, wy, "v0");
     const s32* px;
     s32*       py;
     s32        dx;

@@ -80,7 +80,7 @@ void                   Area_BlockShiftX(Coord x, Coord y);
                 if (SELF(Actor)->pos.x.fixed == TO_COORD_HALF(133)) {        \
                     g_ScriptState->cursor += 3;                              \
                     /* FAKE: keeps the step store after the cursor store. */ \
-                    FAKE_KEEP_ORDER();                                       \
+                    FAKE_BARRIER();                                          \
                     g_SceneEventState.step = 45;                             \
                 }                                                            \
             }                                                                \

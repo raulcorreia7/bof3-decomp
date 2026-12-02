@@ -1101,7 +1101,7 @@ MATCH static void Fairy_DrawTypeMenu(s16 x, s16 y, u8 mode) {
 /* func_801D42DC */
 MATCH static void Fairy_DrawMenuFrame(s16 x, s16 y, u8 height) {
     /* FAKE: retail frame reserves 8 bytes no statement uses. */
-    FAKE_STACK_PAD(u8, 8);
+    FAKE_STACK_PADS(u8, 8);
     s32 i;
     s32 offset;
     u8  count;

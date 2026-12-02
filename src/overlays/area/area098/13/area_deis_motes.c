@@ -132,7 +132,7 @@ MATCH void Area_DeisDrawWall(u8 shade) {
         packet->x0 = screen0.vx;
         i++;
         /* FAKE: holds the counter step in the first corner load delay as retail; best pure C 2 rows. */
-        FAKE_NEW_BLOCK();
+        FAKE_ORDER_FENCE();
         packet->y0 = screen0.vy;
         packet->x1 = screen1.vx;
         packet->y1 = screen1.vy;

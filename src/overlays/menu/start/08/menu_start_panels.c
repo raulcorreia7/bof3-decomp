@@ -787,7 +787,7 @@ MATCH void Menu_DrawGenePanel(MenuPanelTask* task) {
     UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
     first  = UI_ScrollList(&task->v.rows.first, &scroll_y, &scroll_rows, &task->v.rows.scroll);
     /* FAKE: retail reads the scroll byte with lbu and sign-extends it by shifts; pure C best 6 hunks. */
-    dy     = (s8)FAKE_RELOAD(u8, scroll_y);
+    dy     = (s8)FAKE_VOLATILE(u8, scroll_y);
     base_y = (u16)task->pos.vy + 0x1A;
     y      = dy + base_y;
     for (i = first; i < first + (s16)(scroll_rows + 9); i++) {

@@ -59,8 +59,8 @@
  * battler, the effect's own record in a spell effect, FishingState while fishing), so `struct Self` is
  * incomplete. Read SELF(Type)->member; set SELF_SET(record); save through a typed local or SELF(void); a
  * record with no type reads its bytes through the byte view below. A unit that must re-read the cell after
- * every store defines FAKE_RELOAD_SELF before its first include. */
-#ifdef FAKE_RELOAD_SELF
+ * every store defines FAKE_DECL_SELF_VOLATILE before its first include. */
+#ifdef FAKE_DECL_SELF_VOLATILE
 /* D_1F800044 */
 extern struct Self* volatile g_Self;
 #else
