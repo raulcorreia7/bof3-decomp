@@ -126,6 +126,10 @@ MATCH static void Menu_BateFadeOutEnd(void) {
 
 /* Draws the equip menu's four stat rows, the six slot icons and the two equipped item names. */
 MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 category, u8 item_id) {
+    enum {
+        BATE_EQUIP_OUTLINE_INSET_X = 1
+    };
+
     Character* character;
     u8*        name;
     u16        base[EQUIP_PREVIEW_STAT_COUNT];
@@ -145,7 +149,7 @@ MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 categor
     top       = panel_y;
     UI_WindowDraw(left, top, 0x8B, 0x9F, UI_WINDOW_OPEN_ALL, g_WindowStyle);
     UI_TextDraw((s16)(panel_x + 5), (s16)(panel_y + 2), UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, character->name);
-    UI_WindowDrawOutline((s16)(panel_x + 1), (s16)(panel_y + 0x11), 0x88, 0x37, UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
+    UI_WindowDrawOutline((s16)(panel_x + BATE_EQUIP_OUTLINE_INSET_X), (s16)(panel_y + 0x11), 0x88, 0x37, UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     base[EQUIP_PREVIEW_POWER]           = character->base.power;
     base[EQUIP_PREVIEW_DEFENSE]         = character->base.defense;
     base[EQUIP_PREVIEW_INTELLIGENCE]    = character->base.intelligence;
@@ -173,7 +177,7 @@ MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 categor
             UI_TextDrawGlyphString((s16)(panel_x + 0x59), trial_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
         }
     }
-    UI_WindowDrawOutline((s16)(left + 1), (s16)(top + 0x49), 0x88, 0x52, UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
+    UI_WindowDrawOutline((s16)(left + BATE_EQUIP_OUTLINE_INSET_X), (s16)(top + 0x49), 0x88, 0x52, UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     sprintf(g_UITextFormatBuffer, D_801D0C14);
     for (i = 0, icon_y = top + 0x51; i < EQUIP_SLOT_COUNT; i++) {
         UI_IconDraw((u16)(left + 6), (u16)(icon_y + i * 13), D_801D8754[i], 0);
@@ -407,6 +411,19 @@ MATCH void Menu_BateStatsEnd(void) {
 
 /* Draws the stats panel: three rows of label, counter and record. */
 MATCH void func_801D2304(s32 x, s32 y) {
+    enum {
+        BATE_RESULTS_TITLE_X    = 81,
+        BATE_RESULTS_TITLE_Y    = 6,
+        BATE_RESULTS_COUNTER_X  = 6,
+        BATE_RESULTS_NUMBER_X   = 30,
+        BATE_RESULTS_UNIT_X     = 90,
+        BATE_RESULTS_GAIN_X     = 148,
+        BATE_RESULTS_LABEL_Y    = 30,
+        BATE_RESULTS_NUMBER_Y   = 43,
+        BATE_RESULTS_ROW_HEIGHT = 32,
+        BATE_RESULTS_ROW_COUNT  = 3
+    };
+
     u16 left;
     u16 top;
     u8  i;
@@ -420,26 +437,26 @@ MATCH void func_801D2304(s32 x, s32 y) {
     top  = y;
     UI_WindowDraw((u16)(x - 4), (u16)(y - 8), 0xDC, 0x8C, UI_WINDOW_OPEN_ALL, g_WindowStyle);
     Menu_DrawPanelFrame((s16)(x - 4), (s16)(y - 8), 26, 16);
-    UI_TextDraw((s16)(x + 0x51), (s16)(y + 6), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xE7));
+    UI_TextDraw((s16)(x + BATE_RESULTS_TITLE_X), (s16)(y + BATE_RESULTS_TITLE_Y), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_SYSTEM_TRAINING_RESULTS));
     i = 0;
     do {
         row_id  = i;
-        line    = i << 5;
-        label_y = line + 0x1E;
-        UI_TextDraw((s16)(left + 6), (s16)(top + label_y), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xE8 + row_id));
-        UI_TextDraw((s16)(left + 0x94), (s16)(top + label_y), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xEB + row_id));
+        line    = i * BATE_RESULTS_ROW_HEIGHT;
+        label_y = line + BATE_RESULTS_LABEL_Y;
+        UI_TextDraw((s16)(left + BATE_RESULTS_COUNTER_X), (s16)(top + label_y), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_SYSTEM_SUCCESSFUL_BLOCKS + row_id));
+        UI_TextDraw((s16)(left + BATE_RESULTS_GAIN_X), (s16)(top + label_y), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_SYSTEM_DEFENSE + row_id));
         sprintf(g_UITextFormatBuffer, D_801D0C18, D_801D8F00[i]);
-        value_offset = line + 0x2B;
+        value_offset = line + BATE_RESULTS_NUMBER_Y;
         value_y      = top + value_offset;
-        UI_TextDrawASCII((s16)(left + 0x1E), value_y, 0, g_UITextFormatBuffer);
-        sprintf(g_UITextFormatBuffer, D_801D0C1C, D_801D8F00[i + 3]);
-        UI_TextDrawASCII((s16)(left + 0x94), value_y, 0, g_UITextFormatBuffer);
-        Menu_BateDrawTick((s16)(left + 0x94), value_y);
+        UI_TextDrawASCII((s16)(left + BATE_RESULTS_NUMBER_X), value_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+        sprintf(g_UITextFormatBuffer, D_801D0C1C, D_801D8F00[i + BATE_RESULTS_ROW_COUNT]);
+        UI_TextDrawASCII((s16)(left + BATE_RESULTS_GAIN_X), value_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+        Menu_BateDrawTick((s16)(left + BATE_RESULTS_GAIN_X), value_y);
         i += 1;
-    } while (i < 3);
-    UI_TextDraw((s16)(left + 0x5A), (s16)(top + 0x2B), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xF0));
-    UI_TextDraw((s16)(left + 0x5A), (s16)(top + 0x4B), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xEF));
-    UI_TextDraw((s16)(left + 0x5A), (s16)(top + 0x6B), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xEF));
+    } while (i < BATE_RESULTS_ROW_COUNT);
+    UI_TextDraw((s16)(left + BATE_RESULTS_UNIT_X), (s16)(top + BATE_RESULTS_NUMBER_Y), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_SYSTEM_HITS));
+    UI_TextDraw((s16)(left + BATE_RESULTS_UNIT_X), (s16)(top + BATE_RESULTS_NUMBER_Y + BATE_RESULTS_ROW_HEIGHT), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_SYSTEM_POINTS));
+    UI_TextDraw((s16)(left + BATE_RESULTS_UNIT_X), (s16)(top + BATE_RESULTS_NUMBER_Y + 2 * BATE_RESULTS_ROW_HEIGHT), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_SYSTEM_POINTS));
 }
 
 MATCH static void Menu_BateStatsInit(void) {

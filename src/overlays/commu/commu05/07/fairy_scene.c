@@ -113,7 +113,7 @@ MATCH static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group) {
     UI_TextDraw(x + 0x18, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_DEATH));
     buffer = g_UITextFormatBuffer;
     TEXT_Format(buffer, D_801D0C0C, D_80145E44);
-    UI_TextDrawASCII(x + 0x6C, row_y, UI_TEXT_NORMAL, buffer);
+    UI_TextDrawASCII(x + FAIRY_POPULATION_COUNT_X, row_y, UI_TEXT_NORMAL, buffer);
     if (D_80145E44 == 1) {
         UI_TextDraw(x + 0x84, row_y, UI_TEXT_NORMAL, 7, D_801D1964);
     } else {

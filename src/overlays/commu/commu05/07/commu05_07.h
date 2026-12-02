@@ -8,7 +8,9 @@
 
 /* The overlay's step table: the handlers the entry stub dispatches, selected
  * by the commu step byte commu00 owns. */
-#define COMMU05_STEP_COUNT 3
+#define COMMU05_STEP_COUNT       3
+
+#define FAIRY_POPULATION_COUNT_X 108
 
 /* The page counts of the three lists. */
 typedef struct {

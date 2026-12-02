@@ -2368,6 +2368,11 @@ MATCH void func_801D5C8C(void) {
  * and draws the three letter rows plus the page counter. */
 /* func_801D5D88 */
 MATCH void Fishing_ScrollBanner(void) {
+    enum {
+        FISHING_BANNER_COUNTER_X = 172,
+        FISHING_BANNER_COUNTER_Y = 148
+    };
+
     s32           offset;
     s32           scroll;
     s32           previous;
@@ -2416,7 +2421,7 @@ MATCH void Fishing_ScrollBanner(void) {
     }
     Fishing_DrawGaugeFill(57, 151, SELF(FishingState)->pos_x, 1);
     TEXT_Format(g_UITextFormatBuffer, D_801D0C04, SELF(FishingState)->cue_index);
-    UI_TextDrawASCII(172, 148, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+    UI_TextDrawASCII(FISHING_BANNER_COUNTER_X, FISHING_BANNER_COUNTER_Y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     Area_AddActor();
 }
 

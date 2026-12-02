@@ -13,7 +13,7 @@ MATCH void Fairy_DrawBirthPage(s16 x, s16 y, u8 group) {
     buffer = g_UITextFormatBuffer;
     /* The row-count format and its two captions sit in the unit's data. */
     TEXT_Format(buffer, D_801D0C0C, g_FairyVillagePendingQueueCount);
-    UI_TextDrawASCII(x + 0x6C, row_y, UI_TEXT_NORMAL, buffer);
+    UI_TextDrawASCII(x + FAIRY_POPULATION_COUNT_X, row_y, UI_TEXT_NORMAL, buffer);
     if (g_FairyVillagePendingQueueCount == 1) {
         UI_TextDraw(x + 0x84, row_y, UI_TEXT_NORMAL, 7, D_801D1974);
     } else {
