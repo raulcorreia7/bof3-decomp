@@ -6054,14 +6054,12 @@ MATCH void Fishing_FishTurn(void) {
 
 /* The fish's reaction to the lure: faces the spawn point, rolls the swim sway,
  * and either hooks the fish or re-rolls the lure's swim. */
-#ifdef NON_MATCHING
-NON_MATCHING void func_801DECDC(void) {
+MATCH void func_801DECDC(void) {
     s16 height;
     s32 dx;
     s32 dy;
     s32 roll;
     s8  size;
-    s32 lure;
 
     if (SELF(FishingState)->timer == 0) {
         if (!(Fishing_LureInRange() & BYTE_MASK)) {
@@ -6088,7 +6086,12 @@ NON_MATCHING void func_801DECDC(void) {
                 SELF(FishingState)->counter_08 = 7;
             }
 
-            size = g_SpawnedActors[0].unk_07 - D_801E2ACC[SELF(FishingState)->cue_index][lure = g_FishingLureRow->unk_0E & 0xF];
+            {
+                s32 cue_offset = SELF(FishingState)->cue_index * sizeof(FishingSceneCue);
+                s32 kind       = g_FishingLureRow->unk_0E & 0xF;
+                u8* row        = (u8*)&D_801E2ACC + cue_offset;
+                size           = g_SpawnedActors[0].unk_07 - row[kind];
+            }
             size = (size < -1) ? -1 : (size < 4) ? size : 3;
 
             switch ((s8)(size + 1)) {
@@ -6149,27 +6152,32 @@ NON_MATCHING void func_801DECDC(void) {
             SELF(FishingState)->state_2A = D_801E2330[SELF(FishingState)->counter_08][1];
             Script_Request(D_801E2330[SELF(FishingState)->counter_08][0]);
 
-            if ((Fishing_CheckAnchorSettle() & BYTE_MASK) && (D_801E2AD4[SELF(FishingState)->cue_index][0] > (rand() & 0xF) || (g_FishingLureRow->unk_0E & 0x80)) &&
-                (s8)D_801E2ACC[SELF(FishingState)->cue_index][lure = g_FishingLureRow->unk_0E & 0xF] != 9) {
-                g_FishingHookedFish              = SELF(Actor)->work[2];
-                D_80145E92[0]                    = 4;
-                D_80145E93[0]                    = 0;
-                g_SpawnedActors[0].header.mode   = 5;
-                g_SpawnedActors[0].vx            = 0;
-                g_SpawnedActors[0].selection     = 0;
-                g_SpawnedActors[0].unk_14        = 0;
-                SELF(FishingState)->pos_x        = 0;
-                SELF(FishingState)->cursor_10    = 0;
-                SELF(FishingState)->bounce_speed = 0;
-                SELF(FishingState)->timer        = 0;
-                SELF(FishingState)->step_index   = 0;
-                SELF(FishingState)->saved_index  = 0;
-                SELF(FishingState)->handler_index++;
-                SELF(FishingState)->counter_08 = 1;
-                SELF(FishingState)->state_2A   = D_801E2330[SELF(FishingState)->counter_08][1];
-                Script_Request(D_801E2330[SELF(FishingState)->counter_08][0]);
-                Script_AnimStepLoop();
-                return;
+            if ((Fishing_CheckAnchorSettle() & BYTE_MASK) && (D_801E2AD4[SELF(FishingState)->cue_index][0] > (rand() & 0xF) || (g_FishingLureRow->unk_0E & 0x80))) {
+                s32 cue_offset = SELF(FishingState)->cue_index * sizeof(FishingSceneCue);
+                s32 kind       = g_FishingLureRow->unk_0E & 0xF;
+                u8* row        = (u8*)&D_801E2ACC + cue_offset;
+
+                if ((s8)row[kind] != 9) {
+                    g_FishingHookedFish              = SELF(Actor)->work[2];
+                    D_80145E92[0]                    = 4;
+                    D_80145E93[0]                    = 0;
+                    g_SpawnedActors[0].header.mode   = 5;
+                    g_SpawnedActors[0].vx            = 0;
+                    g_SpawnedActors[0].selection     = 0;
+                    g_SpawnedActors[0].unk_14        = 0;
+                    SELF(FishingState)->pos_x        = 0;
+                    SELF(FishingState)->cursor_10    = 0;
+                    SELF(FishingState)->bounce_speed = 0;
+                    SELF(FishingState)->timer        = 0;
+                    SELF(FishingState)->step_index   = 0;
+                    SELF(FishingState)->saved_index  = 0;
+                    SELF(FishingState)->handler_index++;
+                    SELF(FishingState)->counter_08 = 1;
+                    SELF(FishingState)->state_2A   = D_801E2330[SELF(FishingState)->counter_08][1];
+                    Script_Request(D_801E2330[SELF(FishingState)->counter_08][0]);
+                    Script_AnimStepLoop();
+                    return;
+                }
             }
 
             SELF(FishingState)->timer = 0x10;
@@ -6185,9 +6193,6 @@ NON_MATCHING void func_801DECDC(void) {
     Fishing_MoveFish();
     Script_AnimStepLoop();
 }
-#else
-INCLUDE_ASM(func_801DECDC);
-#endif
 
 /* The hooked fish's fight: reacts to the rod's reel window, rolls the fish's
  * next jerk and walks the depth-and-direction steps that raise or lower the

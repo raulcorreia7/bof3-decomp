@@ -87,8 +87,11 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    - a value's own local, or one shared local split in two: two registers rotate, the loser has fewer uses (7).
    - a cached local or alias deleted, the expression written in place: one extra `move`, or an address folded to `lui` where retail has `1(s0)` (6).
    - `if`/`else` with each arm assigning, not a default then an override: a value in `v1` where retail reuses `v0` (4).
+   - a table lookup split into the row byte offset, the column, then the row pointer: `sched1` loads the table base after both indices (`func_801DECDC`). Take the byte pointer from the whole table, not its first row.
    - a record reached through its real member, not a cast or alias pointer: `cse` merges stores retail keeps apart (4).
    - `FAKE_KEEP_ORDER()`, last: same registers, one load or store early or late (3). It orders memory accesses only.
+   - a sound ID loaded before panel setup: a plain local still lets GCC sink the load; the `a0` argument pin and `FAKE_KEEP_ORDER()` preserve its order relative to the panel number (`Menu_SkillInkChooseCommand`).
+   - a cached pad word with `FAKE_HIDE_VALUE()` before masking it keeps the mask in the call delay slot; hiding a pointer after loading it preserves the same base across a call (`Battle_ChooseAbility`).
    - a pointer local per block, not one shared across the function: it lands in `a2` where retail has `v0`.
    - `dx = (dx < dy) ? dy : dx`, not `if (dx < dy) dx = dy`: the next `abs()` allocates differently.
    - a flag computed through a local keeps `xori` where the inline ternary folds to `li`/`beq`.

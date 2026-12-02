@@ -24,14 +24,14 @@ MATCH void Menu_SkillInkOpen(void) {
 }
 
 /* func_801DF9EC */
-#ifdef NON_MATCHING
-NON_MATCHING void Menu_SkillInkChooseCommand(void) {
+MATCH void Menu_SkillInkChooseCommand(void) {
     s32  input;
     s8   selected;
     u8   has_item;
     u16  item_count;
     u16* pressed;
-    u8   v;
+    /* FAKE: reuse a1 for the panel number and member byte instead of a3. */
+    FAKE_PIN_REG(u8, panel_value, "a1");
 
     selected                               = D_801E6260;
     g_UIPanelTasks[1].v.selection.selected = 0xFF;
@@ -65,30 +65,36 @@ NON_MATCHING void Menu_SkillInkChooseCommand(void) {
                 D_80148651++;
                 D_8014865B = 1;
             } else {
+                /* FAKE: hold the confirm sound argument in a0 during panel setup. */
+                FAKE_PIN_REG(u32, confirm_sound, "a0");
+
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+                confirm_sound = EMI_SE_ID(SND_BANK_COMMON, 3);
+                /* FAKE: load the sound argument before the panel number. */
+                FAKE_KEEP_ORDER();
                 D_801E625C                        = 0;
                 g_UIPanelTasks[2].mode            = 13;
                 g_UIPanelTasks[2].state           = 2;
-                v                                 = 7;
+                panel_value                       = 7;
                 g_UIPanelTasks[2].active          = 1;
                 g_UIPanelTasks[2].pos.vx          = -150;
                 g_UIPanelTasks[3].state           = 2;
                 g_UIPanelTasks[2].pos.vy          = 116;
                 g_UIPanelTasks[3].active          = 1;
                 g_UIPanelTasks[3].v.skills.cursor = 0;
-                g_UIPanelTasks[2].panel           = v;
+                g_UIPanelTasks[2].panel           = panel_value;
                 g_UIPanelTasks[3].mode            = 12;
                 g_UIPanelTasks[3].v.skills.mark   = 0xFF;
-                g_UIPanelTasks[3].panel           = v;
-                v                                 = D_801E6264[0];
-                g_UIPanelTasks[2].v.skills.member = v;
+                g_UIPanelTasks[3].panel           = panel_value;
+                panel_value                       = D_801E6264[0];
+                g_UIPanelTasks[2].v.skills.member = panel_value;
                 g_UIPanelTasks[3].flags           = 0;
-                g_UIPanelTasks[3].v.skills.member = v;
+                g_UIPanelTasks[3].v.skills.member = panel_value;
                 g_UIPanelTasks[3].pos.vx          = 320;
                 g_UIPanelTasks[3].pos.vy          = 62;
                 D_80148652                        = 1;
                 g_MenuStep.sub_step++;
-                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+                SND_SEPlay(confirm_sound);
                 g_UIPanelTasks[1].v.selection.selected = D_801E6260;
                 D_80148654                             = 5;
                 return;
@@ -125,9 +131,6 @@ NON_MATCHING void Menu_SkillInkChooseCommand(void) {
         D_80148651 = 4;
     }
 }
-#else
-INCLUDE_ASM(Menu_SkillInkChooseCommand);
-#endif
 
 /* func_801DFDB8 */
 MATCH void Menu_RunSkillInkSub2(void) {
