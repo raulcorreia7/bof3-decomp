@@ -96,6 +96,7 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    - `dx = (dx < dy) ? dy : dx`, not `if (dx < dy) dx = dy`: the next `abs()` allocates differently.
    - a flag computed through a local keeps `xori` where the inline ternary folds to `li`/`beq`.
    - a `Coord` parameter by value, its half updated in place: the frame is 8-16 bytes over.
+   - a signed halfword copy of a byte loop counter used for message IDs keeps the retail frame; compute the shared baseline through a separate signed halfword offset to preserve the operand order (`func_801D2304`).
 
    **Compiler rules behind them** (the symptom after the colon):
    - `sched1` puts the instruction that sets a once-set value right before its first use and leaves a re-assigned one in place: an address or constant load that retail has late, or early (`record = &table[19] + i`).
