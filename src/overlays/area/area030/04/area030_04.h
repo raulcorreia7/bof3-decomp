@@ -59,6 +59,9 @@ typedef enum FishingMessageId {
 #define FISHING_CATCH_ROW_STEP    30
 #define g_AreaScrollTargetY       (*(u32*)&g_AreaScrollTargetY)
 
+#define FISHING_BANNER_COUNTER_X  172
+#define FISHING_BANNER_COUNTER_Y  148
+
 /* The motion word at 0x34 is loaded as a whole, and 0x36 is its upper half. */
 typedef union FishingMotion {
     s32 unk_34;

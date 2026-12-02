@@ -1,5 +1,10 @@
 ["emi/etc/bate/00"]
 g_EmiOverlayHeader = { addr = 0x801D0C00, source = "The overlay's payload prologue: the overlay id word the EMI loader compares with the archive's table of contents." }
+g_BateEquipStatFormat = { addr = 0x801D0C04, source = "Menu_BateDrawEquipPreview prints the current and trial stat values with this format." }
+g_BateEquipUnavailable = { addr = 0x801D0C0C, source = "Menu_BateDrawEquipPreview shows these dashes in the trial stat column if the equipment cannot be worn." }
+g_BateUnequipped = { addr = 0x801D0C14, source = "Menu_BateDrawEquipPreview shows these dashes in slots not listed by the training equipment menu." }
+g_BateTrainingTallyFormat = { addr = 0x801D0C18, source = "The Bate results panel prints successful blocks, damage received and damage dealt with this format." }
+g_BateTrainingGainFormat = { addr = 0x801D0C1C, source = "The Bate results panel prints the defense, max HP and power gains with this format." }
 g_MenuStatFormat = { addr = 0x801D0C20, source = "Format string of the four stat values of the Bate menu: Menu_DrawStatPanel prints power, defense, intelligence and agility through it, and Menu_DrawItemRow prints the HP and AP columns of a party row through it." }
 g_MenuExperienceFormat = { addr = 0x801D0C34, source = "Format of the experience panel value: the character's experience, or the experience of the next level." }
 g_MenuExperienceBlank = { addr = 0x801D0C38, source = "Dashes the experience panel prints in place of the value when it is -1." }
@@ -122,6 +127,8 @@ g_MenuClutStripPalettes = { addr = 0x801D8E20, source = "Start of the run in g_M
 g_MenuInventoryTitles = { addr = 0x801D8E4C, source = "the inventory panel's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 g_MenuAbilityListNames = { addr = 0x801D8E80, source = "the list names indexed by the ability type, drawn above the ability list" }
 g_MenuEquipTitles = { addr = 0x801D8EB8, source = "the equip list's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
+g_BateEquipPreviewStats = { addr = 0x801D8ECC, source = "Menu_BateCalcPreviewStats writes the four trial stats; Menu_BateDrawEquipPreview prints them for equippable items." }
+g_BateTrainingShown = { addr = 0x801D8F00, source = "The six displayed training tallies: the three fight results followed by the three stat gains. Menu_BateStatsCount advances them to their targets." }
 g_MenuFormationArrowTurned = { addr = 0x801D8F18, source = "The ground arrow corners turned by the preview angle, x at twice the scale of y." }
 g_MenuFormationSpots = { addr = 0x801D8F30, source = "Each party member's formation offset turned by the preview angle; Menu_DrawFormationPreview sorts them back to front with the member order." }
 g_MenuEquipChoiceIds = { addr = 0x801D8F48, source = "the item ids of the equip list: the inventory rows the party member can equip in the chosen slot, then zeros" }

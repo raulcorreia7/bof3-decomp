@@ -2368,11 +2368,6 @@ MATCH void func_801D5C8C(void) {
  * and draws the three letter rows plus the page counter. */
 /* func_801D5D88 */
 MATCH void Fishing_ScrollBanner(void) {
-    enum {
-        FISHING_BANNER_COUNTER_X = 172,
-        FISHING_BANNER_COUNTER_Y = 148
-    };
-
     s32           offset;
     s32           scroll;
     s32           previous;

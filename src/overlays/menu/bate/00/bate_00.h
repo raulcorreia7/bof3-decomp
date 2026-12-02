@@ -40,7 +40,7 @@ extern u8*           D_801D8744[4];
 extern u8            D_801D8754[];
 /* The item category of each equipment slot. */
 extern u8            D_801D875C[];
-extern u16           D_801D8ECC[];
+extern u16           g_BateEquipPreviewStats[];
 extern SpriteRunPart g_MenuCaptionRight[4];
 extern SpriteRunPart g_MenuClockCaption[6];
 extern SpriteRunPart g_MenuCommandFrame[8];
@@ -54,6 +54,19 @@ extern u8            g_SaveCardPortLabelSecond[];
 
 /* The eighth character record is the equipment menu's work record. */
 #define MENU_BATE_CHARACTER_RECORD 7
+
+#define BATE_EQUIP_OUTLINE_INSET_X 1
+
+#define BATE_RESULTS_TITLE_X       81
+#define BATE_RESULTS_TITLE_Y       6
+#define BATE_RESULTS_COUNTER_X     6
+#define BATE_RESULTS_NUMBER_X      30
+#define BATE_RESULTS_UNIT_X        90
+#define BATE_RESULTS_GAIN_X        148
+#define BATE_RESULTS_LABEL_Y       30
+#define BATE_RESULTS_NUMBER_Y      43
+#define BATE_RESULTS_ROW_HEIGHT    32
+#define BATE_RESULTS_ROW_COUNT     3
 
 /* Entries of the handler tables. */
 #define MENU_BATE_STEP_COUNT       4
@@ -130,7 +143,7 @@ extern u8        D_801D86F8[];
 extern BateState D_801D8ED4;
 /* The stat tally: the six targets it counts to and the six shown counters. */
 extern s32       D_801D8EE8[6];
-extern s32       D_801D8F00[6];
+extern s32       g_BateTrainingShown[6];
 
 void Menu_DrawPortrait(s32 sprite_x, s32 sprite_y, s32 atlas_index, s32 shade_mode);
 void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
@@ -148,11 +161,11 @@ void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
 void func_801D2304(s32 x, s32 y);
 
 /* The stat, empty and blank cell formats. */
-extern char D_801D0C04[];
-extern char D_801D0C0C[];
-extern char D_801D0C14[];
-extern char D_801D0C18[];
-extern char D_801D0C1C[];
+extern char g_BateEquipStatFormat[];
+extern char g_BateEquipUnavailable[];
+extern char g_BateUnequipped[];
+extern char g_BateTrainingTallyFormat[];
+extern char g_BateTrainingGainFormat[];
 extern char D_801D0C24[];
 extern char D_801D0C2C[];
 extern u8   D_801D8780[];
