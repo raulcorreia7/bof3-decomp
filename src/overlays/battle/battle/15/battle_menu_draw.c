@@ -143,11 +143,11 @@ MATCH static void Battle_DrawAPPanel(void) {
     UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 135u), (u16)(g_UIPanelCurrent->pos.vy + 10u), 48, 16, UI_WINDOW_STYLE_PLAIN, *style);
 
     panel_count = -(BATTLE_ACTIVE_MEMBER->chr.ap < D_801463B8[0]) & 0x7;
-    UI_TextDrawAscii((u16)(g_UIPanelCurrent->pos.vx + 136u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count, (const void*)(D_800B6D1C));
+    UI_TextDrawASCII((u16)(g_UIPanelCurrent->pos.vx + 136u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count, (const void*)(D_800B6D1C));
 
     TEXT_Format(g_UITextFormatBuffer, D_80096A04, D_801463B8[0]);
 
-    UI_TextDrawAscii((u16)(g_UIPanelCurrent->pos.vx + 160u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count, (const void*)(g_UITextFormatBuffer));
+    UI_TextDrawASCII((u16)(g_UIPanelCurrent->pos.vx + 160u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count, (const void*)(g_UITextFormatBuffer));
 
     if (SEL_MODE == 4) {
         sel_substate = SEL_SUBSTATE;
@@ -365,7 +365,7 @@ MATCH static void Battle_DrawGeneList(void) {
         }
         TEXT_Format(g_UITextFormatBuffer, D_80096A28, entry + 1);
         line_y = line << 5;
-        UI_TextDrawAscii((g_UIPanelCurrent->pos.vx + 4), (g_UIPanelCurrent->pos.vy + (line_y + 0x20)), clut, g_UITextFormatBuffer);
+        UI_TextDrawASCII((g_UIPanelCurrent->pos.vx + 4), (g_UIPanelCurrent->pos.vy + (line_y + 0x20)), clut, g_UITextFormatBuffer);
         slot_a = g_BattleTargetRows[g_UIPanelCurrent->u.battle.row_base + line].gate_03;
         if (slot_a != GAME_NONE) {
             Battle_DrawAbilityIcon((g_UIPanelCurrent->pos.vx + 0x10), (g_UIPanelCurrent->pos.vy + (line_y + 0x18)), slot_a & 0x1F);

@@ -263,7 +263,7 @@ MATCH static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u
         }
         TEXT_Format(g_UITextFormatBuffer, D_801D0CDC, value & HALF_MASK);
         g_UITextFormatBuffer[3] = 0x60;
-        UI_TextDrawAscii((xpos + 112), row_y, sel & BYTE_MASK, g_UITextFormatBuffer);
+        UI_TextDrawASCII((xpos + 112), row_y, sel & BYTE_MASK, g_UITextFormatBuffer);
         i++;
         row_y += 0xD;
     } while ((u8)i < 8);

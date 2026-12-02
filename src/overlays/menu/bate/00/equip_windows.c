@@ -179,7 +179,7 @@ MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 categor
         UI_IconDraw((u16)(left + 6), (u16)(icon_y + i * 13), D_801D8754[i], 0);
         if (i != EQUIP_SLOT_WEAPON && i != EQUIP_SLOT_ARMOR) {
             row = i * 13 + 0x4F;
-            UI_TextDrawAscii((s16)(left + 0x11), (s16)(top + row), UI_TEXT_NORMAL, g_UITextFormatBuffer);
+            UI_TextDrawASCII((s16)(left + 0x11), (s16)(top + row), UI_TEXT_NORMAL, g_UITextFormatBuffer);
         }
     }
     name = (u8*)&g_Weapons[character->equip.weapon];
@@ -431,9 +431,9 @@ MATCH void func_801D2304(s32 x, s32 y) {
         sprintf(g_UITextFormatBuffer, D_801D0C18, D_801D8F00[i]);
         value_offset = line + 0x2B;
         value_y      = top + value_offset;
-        UI_TextDrawAscii((s16)(left + 0x1E), value_y, 0, g_UITextFormatBuffer);
+        UI_TextDrawASCII((s16)(left + 0x1E), value_y, 0, g_UITextFormatBuffer);
         sprintf(g_UITextFormatBuffer, D_801D0C1C, D_801D8F00[i + 3]);
-        UI_TextDrawAscii((s16)(left + 0x94), value_y, 0, g_UITextFormatBuffer);
+        UI_TextDrawASCII((s16)(left + 0x94), value_y, 0, g_UITextFormatBuffer);
         Menu_BateDrawTick((s16)(left + 0x94), value_y);
         i += 1;
     } while (i < 3);

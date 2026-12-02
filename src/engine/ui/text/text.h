@@ -16,7 +16,7 @@ void        UI_TextAddDrawMode(s32 mode);
 /* func_8014FC90 */
 const u8*   UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, const u8* text);
 /* func_8014FF0C */
-void        UI_TextDrawAscii(s16 left, s16 top, s32 flags, u8* text);
+void        UI_TextDrawASCII(s16 left, s16 top, s32 flags, u8* text);
 /* func_80150098 */
 void        UI_TextDrawGlyphString(s16 x, s16 y, u32 clut, const u8* text);
 /* func_80150304 */

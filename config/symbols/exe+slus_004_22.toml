@@ -528,7 +528,7 @@ UI_TextDrawGlyphs = { addr = 0x8014F84C, type = "func", source = "Draws a text r
 UI_TextQueueGlyph = { addr = 0x8014FB80, type = "func", source = "Queues the sprite UI_TextDrawString prepared at the primitive cursor: neutral colour, clut, position (x, y + shade), semi-transparent, on the UI layer." }
 UI_TextAddDrawMode = { addr = 0x8014FC00, type = "func", source = "Adds the draw mode used by the text and glyph renderers." }
 UI_TextDrawString = { addr = 0x8014FC90, type = "func", source = "Draws a glyph string." }
-UI_TextDrawAscii = { addr = 0x8014FF0C, type = "func", source = "Draws an ASCII string." }
+UI_TextDrawASCII = { addr = 0x8014FF0C, type = "func", source = "Draws an ASCII string." }
 UI_TextDrawGlyphString = { addr = 0x80150098, type = "func", source = "Draws a glyph string." }
 SYS_CopyString = { addr = 0x801501E4, type = "func", source = "Bounded NUL-terminated copy - battle copies item and character names through it." }
 UI_MessageStartArea = { addr = 0x80150224, type = "func", source = "Resolves the area message bank index into the shared handle pair - Fairy_GrantGift/RollReward call it." }

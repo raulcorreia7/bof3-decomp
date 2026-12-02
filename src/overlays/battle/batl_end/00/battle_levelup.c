@@ -262,10 +262,10 @@ MATCH static void Battle_DrawResultText(void) {
             UI_TextDraw(0x19, y, UI_TEXT_NORMAL, 5, text);
             if (g_Game.members[i].chr.level != 0x63) {
                 sprintf((char*)buffer, D_801EEC44, Char_GetExpToNextLevel(i));
-                UI_TextDrawAscii(0x50, y, UI_TEXT_NORMAL, buffer);
+                UI_TextDrawASCII(0x50, y, UI_TEXT_NORMAL, buffer);
                 UI_TextDraw(0x85, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x15));
                 sprintf((char*)buffer, D_801EEC48, g_Game.members[i].chr.level + 1);
-                UI_TextDrawAscii(0x118, y, UI_TEXT_NORMAL, buffer);
+                UI_TextDrawASCII(0x118, y, UI_TEXT_NORMAL, buffer);
             } else {
                 UI_TextDraw(0x55, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x41));
             }
@@ -289,7 +289,7 @@ MATCH static void func_801F09D4(void) {
 MATCH static void Battle_DrawVictoryZenny(void) {
     func_801D8270(0x6E, 0x28);
     TEXT_Format(D_80149118, D_801EEC4C, g_Zenny);
-    UI_TextDrawAscii(126, 42, UI_TEXT_NORMAL, D_80149118);
+    UI_TextDrawASCII(126, 42, UI_TEXT_NORMAL, D_80149118);
     UI_TextDraw(182, 42, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_BattleZennyUnitText);
 }
 

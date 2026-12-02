@@ -105,7 +105,7 @@ MATCH static void Scene_BoostCounterDraw(void) {
     value = D_801FD288.bytes[0];
     fmt   = D_801F6C04;
     TEXT_Format(buffer, fmt, value);
-    UI_TextDrawAscii(0x95, 0x22, UI_TEXT_NORMAL, buffer);
+    UI_TextDrawASCII(0x95, 0x22, UI_TEXT_NORMAL, buffer);
 }
 
 #include "shared/Menu_DrawHeaderBar.h"

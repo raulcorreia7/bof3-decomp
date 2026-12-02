@@ -115,7 +115,7 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     } else {
         sprintf(g_UITextFormatBuffer, &g_MenuStatFormat[0x18]);
     }
-    UI_TextDrawAscii((s16)(x + 0x15), (s16)(y + 0x1A), UI_TEXT_NORMAL, g_UITextFormatBuffer);
+    UI_TextDrawASCII((s16)(x + 0x15), (s16)(y + 0x1A), UI_TEXT_NORMAL, g_UITextFormatBuffer);
     UI_SpriteDrawRun(x, y, g_MenuExperienceSprites, UI_SPRITE_ALT_PAGE);
 }
 
