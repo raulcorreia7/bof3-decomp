@@ -31,6 +31,8 @@ tools/setup.sh --dev                   # toolchain, .venv, disc extraction and `
 export PATH="$PWD/.venv/bin:$PATH"     # the pinned Meson, Ninja and clang-format
 meson compile -C build/meson           # every image to build/meson/<image>.bin
 meson compile -C build/meson check     # 428 images against the retail SHA-1; pre-push without a disc
+make format                            # format C, headers, Python, TOML and Markdown
+make format CHECK=1                    # check formatting without writing files
 ```
 
 Run `meson setup --reconfigure build/meson` again after a header or marker change.
