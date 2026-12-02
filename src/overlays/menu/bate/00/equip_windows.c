@@ -405,15 +405,16 @@ MATCH void Menu_BateStatsEnd(void) {
     func_801D2304(0x37, 0x37);
 }
 
-#ifdef NON_MATCHING
 /* Draws the stats panel: three rows of label, counter and record. */
-NON_MATCHING void func_801D2304(s32 x, s32 y) {
+MATCH void func_801D2304(s32 x, s32 y) {
     u16 left;
     u16 top;
     u8  i;
+    s16 row_id;
     s32 line;
     s32 label_y;
-    u16 value_y;
+    s16 value_y;
+    s16 value_offset;
 
     left = x;
     top  = y;
@@ -422,25 +423,24 @@ NON_MATCHING void func_801D2304(s32 x, s32 y) {
     UI_TextDraw((s16)(x + 0x51), (s16)(y + 6), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xE7));
     i = 0;
     do {
+        row_id  = i;
         line    = i << 5;
         label_y = line + 0x1E;
-        UI_TextDraw((s16)(left + 6), (s16)(top + label_y), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xE8 + i));
-        UI_TextDraw((s16)(left + 0x94), (s16)(top + label_y), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xEB + i));
+        UI_TextDraw((s16)(left + 6), (s16)(top + label_y), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xE8 + row_id));
+        UI_TextDraw((s16)(left + 0x94), (s16)(top + label_y), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xEB + row_id));
         sprintf(g_UITextFormatBuffer, D_801D0C18, D_801D8F00[i]);
-        UI_TextDrawAscii((s16)(left + 0x1E), (s16)(top + (line + 0x2B)), 0, g_UITextFormatBuffer);
+        value_offset = line + 0x2B;
+        value_y      = top + value_offset;
+        UI_TextDrawAscii((s16)(left + 0x1E), value_y, 0, g_UITextFormatBuffer);
         sprintf(g_UITextFormatBuffer, D_801D0C1C, D_801D8F00[i + 3]);
-        value_y = top + (line + 0x2B);
-        UI_TextDrawAscii((s16)(left + 0x94), (s16)value_y, 0, g_UITextFormatBuffer);
-        Menu_BateDrawTick((s16)(left + 0x94), (s16)value_y);
+        UI_TextDrawAscii((s16)(left + 0x94), value_y, 0, g_UITextFormatBuffer);
+        Menu_BateDrawTick((s16)(left + 0x94), value_y);
         i += 1;
     } while (i < 3);
     UI_TextDraw((s16)(left + 0x5A), (s16)(top + 0x2B), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xF0));
     UI_TextDraw((s16)(left + 0x5A), (s16)(top + 0x4B), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xEF));
     UI_TextDraw((s16)(left + 0x5A), (s16)(top + 0x6B), 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xEF));
 }
-#else
-INCLUDE_ASM(func_801D2304);
-#endif
 
 MATCH static void Menu_BateStatsInit(void) {
     Character* character;
