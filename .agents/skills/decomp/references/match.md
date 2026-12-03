@@ -9,6 +9,8 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    assembly fact and the `docs/matching.md#tactics-for-gcc-272` row it maps to.
 
 2. **Queue.** Build first (`meson compile -C build/meson`): the worklist reads the built images.
+   Fetch upstream first and start from current `origin/main`, without moving workspace pins.
+   Run `tools/worklist.py --order strategy --measure` to surface exact drafts before near misses.
    `tools/worklist.py -n 10` lists the open functions; each starts from its m2c draft.
    `bin/coddog match <target> <func>` lists the matched bodies close to it.
 
@@ -123,9 +125,11 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    reading any register. `tools/match_context.sh <target>@0x<ADDR>` prints the assembly, the
    recorded attempts and the C file together.
 
-   Script the forms: write the body once with its variable parts as a table, build each with
-   `tools/match.sh --diff`, accept only a line that begins `match:`, then `check-<image>`.
-   `tools/try_variants.py <target>@0x<ADDR> <file.c> variants.py` does it for full bodies.
+   Choose one hypothesis and write its alternatives as complete bodies. Run
+   `tools/try_variants.py <target>@<ADDR> <file.c> variants.py -j 4 --output work/winner.c`;
+   the trials do not write the source. Keep a clean candidate first in input order. For an
+   aid-dependent match, [test each aid independently](../../../../docs/matching.md#replacing-a-pin-or-other-matching-aid)
+   before promoting. Only `check-<image>` proves a match.
 
 7. **Accept.** Replace the draft with a plain `MATCH` definition, or `HAND_ASM` for authored
    assembly ([markers](../../../../docs/matching.md#markers-and-unmatched-bodies)), and name it

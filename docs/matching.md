@@ -262,6 +262,33 @@ retail's home order for more than four arguments, and write an index that is ini
 stepped in the back-edge delay slot as a `for` counter. Compare frame size and saved-register set.
 Use the permuter late; pin a register only with a FAKE note and byte proof.
 
+#### Replacing a pin or other matching aid
+
+1. Compare the candidate and retail before changing code. A frame or opcode mismatch comes
+   before register work. If the discrepancy appears only after cc1's `.s`, inspect the assembler.
+2. Read `.lreg` and `.greg` with `rtl_dump.sh`. For a saved-register swap, find both pseudos,
+   their first definitions, their uses across calls and their conflicts. Change a real source
+   lifetime: split a temporary by branch, narrow only at its actual use, or move an invariant's
+   definition to where it is needed. A `register` declaration is a probe, not proof.
+3. If a branch jumps to the wrong shared tail, use the jump dump (`-dj`). Give genuinely shared
+   stores or rejection paths one source block, then try the retail block order. For a memory
+   scheduling mismatch, test typed member access and the actual load/store dependency before
+   reaching for a barrier. Use `-dS` to check what the scheduler saw.
+4. Put the alternatives in an isolated `try_variants.py -j N --output PATH` run, shortest clean
+   form first. If a candidate matches with aids, remove one aid at a time and compile again.
+   Record the first instruction that changes. Land only the smallest reviewed exact form and run
+   `check-<image>`.
+
+The [GCC 2.7.2 sources](https://ftp.gnu.org/old-gnu/gcc/gcc-2.7.2.tar.gz) explain why this order
+works: `global.c:allocno_compare` ranks by weighted references, live length and allocation size,
+with an allocation-number tie-break; `local-alloc.c:combine_regs` coalesces compatible quantities;
+`jump.c` looks for identical tails; and `sched.c` builds instruction and memory dependencies.
+The [PSX build recipe](https://raw.githubusercontent.com/decompals/old-gcc/0.13/gcc-2.7.2-psx.Dockerfile)
+starts from that tarball. None of these rules promises a particular register: the pinned compiler
+and image check decide. The [current GNU manual](https://gcc.gnu.org/onlinedocs/gcc/Local-Register-Variables.html)
+also limits supported local hard-register variables to extended asm operands; it is not the
+contract of the historical compiler.
+
 ### `scheduling`
 
 Same instruction multiset, different order; this label wins over the others. Write commutative

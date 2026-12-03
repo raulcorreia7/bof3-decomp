@@ -67,10 +67,12 @@ Helpers for one function against the retail bytes; each prints its usage with `-
   `hunks N retail R cand C`.
 - `rtl_dump.sh` compiles one C file with `-DNON_MATCHING` and GCC's `-d` letters and prints the
   function's part of each dump. Its flags copy the image build's.
-- `alloc_priority.py` lists each value that lives across a call with its allocator priority
-  (`floor(log2(uses)) * uses * 10000 / live length`), its register or `STACK` and the insn that sets it.
-- `try_variants.py` builds each body of a `variants.py` (`NAME` and a dict `V` of tag to function
-  text) in place of the function, stops at the first `match:` and otherwise restores the file.
+- `alloc_priority.py` lists each value that lives across a call, its one-word estimate of the
+  global allocator score, its final register or `STACK`, and the instruction that sets it.
+- `try_variants.py` tests the complete bodies in a trusted `variants.py` (`NAME` and a dict `V`)
+  against private copies. Use `-j N` to compile in parallel without changing input order.
+  Only the first exact candidate is written: to the source by default, or to `--output FILE`.
+  Exit 1 means no candidate matches; neither the source nor the output is written.
 - `match_context.sh` prints the assembly, the last three rows of `config/attempts.jsonl` and the C
   file that holds the function's `INCLUDE_ASM`.
 

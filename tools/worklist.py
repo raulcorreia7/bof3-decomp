@@ -38,7 +38,7 @@ from bof3.adapters.attempts import read_lines
 from bof3.adapters.match import run_match
 from bof3.attempts import parse
 from bof3.core.paths import ROOT
-from bof3.match import side_by_side
+from bof3.match import Instruction, side_by_side
 from bof3.source.index import Func, load_index
 
 HINT_WIDTH = 150
@@ -138,8 +138,18 @@ def twin_groups(funcs: list[Func]) -> dict[str, str]:
     return {r: min(refs) for refs in groups.values() if len(refs) > 1 for r in refs}
 
 
-def classify(retail: list, cand: list) -> dict:
-    """Return the first-diff kind of a candidate against retail, from the two listings."""
+def frame_size(code: list[Instruction]) -> int:
+    """Read the entry stack allocation, which may follow argument setup."""
+    for _, op, operands in code[:12]:
+        if op == "addiu" and (match := re.fullmatch(r"sp,sp,(-\d+)", operands)):
+            return -int(match[1])
+        if op.startswith(("b", "j")):
+            break
+    return 0
+
+
+def classify(retail: list[Instruction], cand: list[Instruction]) -> dict:
+    """Classify a candidate by frame, opcode shape, or equal-shape operands."""
     ops = difflib.SequenceMatcher(
         None, [i[1] for i in retail], [i[1] for i in cand], autojunk=False
     )
@@ -151,12 +161,12 @@ def classify(retail: list, cand: list) -> dict:
             hunks += 1
     delta = len(cand) - len(retail)
     same = sorted(i[1] for i in retail) == sorted(i[1] for i in cand)
-    if not hunks:
+    if frame_size(retail) != frame_size(cand):
+        kind = "frame"
+    elif not hunks:
         kind = "regalloc"
     elif same and not delta:
         kind = "sched"
-    elif "addiu" == retail[0][1] and "sp" in retail[0][2]:
-        kind = "frame"
     else:
         kind = "shape"
     far = abs(delta) > 0.25 * len(retail) or hunks > 20
@@ -178,7 +188,7 @@ def measure_draft(f: Func) -> dict:
 def measured(f: Func, refresh: bool) -> dict | None:
     """Return the cached measurement of a draft, measuring it when ``refresh``."""
     digest = hashlib.sha1((ROOT / f.src).read_bytes()).hexdigest()[:12]
-    stem = f"{f.image.replace('/', '+')}@0x{f.addr:08X}.{digest}"
+    stem = f"v2.{f.image.replace('/', '+')}@0x{f.addr:08X}.{digest}"
     old = sorted(CACHE.glob(stem + ".*.json"))
     if old and not refresh:
         return json.loads(old[-1].read_text(encoding="utf-8"))

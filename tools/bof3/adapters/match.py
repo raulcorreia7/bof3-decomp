@@ -10,10 +10,20 @@ from bof3.match import MatchResult
 
 
 def run_match(
-    root: Path, *args: str, cand_out: Path | None = None, merged: bool = False
+    root: Path,
+    *args: str,
+    cand_out: Path | None = None,
+    merged: bool = False,
+    source: Path | None = None,
 ) -> MatchResult:
-    """Run ``match.sh`` with ``args``; ``cand_out`` also receives the candidate's bytes."""
-    env = {**os.environ, "MATCH_CAND_OUT": str(cand_out)} if cand_out else None
+    """Run ``match.sh`` on its tracked source or an isolated replacement."""
+    env = None
+    if cand_out is not None or source is not None:
+        env = os.environ.copy()
+        if cand_out is not None:
+            env["MATCH_CAND_OUT"] = str(cand_out)
+        if source is not None:
+            env["MATCH_SRC"] = str(source.resolve())
     result = subprocess.run(
         ["sh", "tools/match.sh", *args],
         cwd=root,

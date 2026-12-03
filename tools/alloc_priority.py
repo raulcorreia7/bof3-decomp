@@ -3,19 +3,16 @@
 
     tools/alloc_priority.py SOURCE.c FUNCTION
 
-Compiles the file with `tools/rtl_dump.sh` (`-dl -dg`) and prints one row per pseudo-register
-that crosses a call, in the order GCC 2.7.2 places them: local allocation first (`b<N>`, a value
-that lives in one basic block, block by block), then global allocation (`all`). Within each, the
-priority `floor(log2(uses)) * uses * 10000 / live length` decides, highest first, and a tie goes to
-the lower pseudo number. Uses are already weighted by loop depth (a use inside one loop counts 2).
-A row shows the priority, scope, uses, live length, the register it got (`s0`..`s8`, or STACK) and
-the instruction that first sets it. Each value takes the lowest saved register free over its life.
+Compiles the file with `tools/rtl_dump.sh` (`-dl -dg`) and prints pseudos live across a call.
+Rows are grouped by allocation scope (`b<N>` or `all`). The displayed score is the one-word
+global heuristic `floor(log2(uses)) * uses * 10000 / live length`, not a replay of local
+allocation, multiword priority, register preferences or conflicts. Uses are already weighted.
+The final location comes from `.greg`; the last column shows the first setter in `.lreg`.
 
     tools/alloc_priority.py src/engine/area/map/Area_CellDrawRing.c Area_CellDrawRing
 """
 
 import argparse
-import math
 import os
 import re
 import subprocess
@@ -40,12 +37,12 @@ BLOCK = re.compile(r"^ in block (\d+)")
 
 
 def priority(uses, length):
-    """Return GCC 2.7.2's allocno priority, computed in double as global.c does."""
-    return int(float(int(math.log2(uses)) * uses) / length * 10000)
+    """Return the one-word approximation to GCC 2.7.2's global score."""
+    return int((max(0, uses.bit_length() - 1) * uses) / max(1, length) * 10000)
 
 
 def allocation_order(rows):
-    """Sort (pseudo, uses, length, block) rows into the order the allocators take them."""
+    """Group rows by scope, then sort by the displayed score and pseudo number."""
     return sorted(
         rows,
         key=lambda row: (

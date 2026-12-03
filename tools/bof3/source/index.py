@@ -16,7 +16,7 @@ from pathlib import Path
 from bof3.errors import MissingInputError, UnknownFunctionError
 from bof3.source.ctext import read
 
-CACHE = "build/func_index.json.gz"
+CACHE = "build/func_index.v2.json.gz"
 OBJDUMP = "bin/internal/binutils/objdump"
 _SECTION = re.compile(
     r"^ (\.text\S*)\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+\.o)\s*$", re.M
@@ -49,13 +49,31 @@ def _objdump(root: Path, *args: str) -> list[str]:
     return result.stdout.splitlines()
 
 
+def function_symbols(lines: list[str]) -> list[tuple[str, int, int]]:
+    """Include absolute function symbols only when a section-backed fallback proves their span."""
+    functions, fallback_spans, absolute = [], set(), []
+    for line in lines:
+        fields = line.split()
+        if len(fields) < 5:
+            continue
+        section, size, name = fields[-3:]
+        if "F" in fields[1:-3]:
+            row = (name, int(fields[0], 16), int(size, 16))
+            if section.startswith("."):
+                functions.append(row)
+            elif section == "*ABS*":
+                absolute.append(row)
+        elif section.startswith(".") and name.endswith(".NON_MATCHING"):
+            fallback_spans.add(
+                (name.removesuffix(".NON_MATCHING"), int(fields[0], 16), int(size, 16))
+            )
+    functions.extend(row for row in absolute if row in fallback_spans)
+    return functions
+
+
 def _one_image(root: Path, elf: Path) -> list[dict]:
     image = elf.stem.replace("+", "/")
-    funcs = []
-    for line in _objdump(root, "-t", str(elf)):
-        p = line.split()
-        if len(p) >= 5 and "F" in p[1:3] and p[-3].startswith("."):
-            funcs.append((p[-1], int(p[0], 16), int(p[-2], 16)))
+    funcs = function_symbols(_objdump(root, "-t", str(elf)))
     if not funcs:
         return []
     words = {}
