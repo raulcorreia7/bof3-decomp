@@ -426,8 +426,8 @@ MATCH void Area_GlowDraw(s32 brightness, s32 unused) {
                     half = abs(3 - ((g_FrameCount / 3 + sum) & 7)) + 24;
                     SetPolyFT4(prim);
                     SetShadeTex(prim, 0);
-                    setXY4(prim, D_1F800034_U16[0] - half, D_1F800034_U16[1] - half, D_1F800034_U16[0] + half, D_1F800034_U16[1] - half, D_1F800034_U16[0] - half,
-                           D_1F800034_U16[1] + half, D_1F800034_U16[0] + half, D_1F800034_U16[1] + half);
+                    setXY4(prim, D_1F800034_U16[0] - half, D_1F800034_U16[1] - half, D_1F800034_U16[0] + half, D_1F800034_U16[1] - half, D_1F800034_U16[0] - half, D_1F800034_U16[1] + half,
+                           D_1F800034_U16[0] + half, D_1F800034_U16[1] + half);
                     SetSemiTrans(prim, 1);
                     setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
                     {
