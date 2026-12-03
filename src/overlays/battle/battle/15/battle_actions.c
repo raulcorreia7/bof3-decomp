@@ -101,16 +101,19 @@ MATCH void Battle_QueueActionEffect(s16 target_index, u8 battler_index) {
     }
 }
 
-#ifdef NON_MATCHING
 /* Commits a party battler's queued command: retargets when the battler cannot act on it, then
  * fills g_Battle.action_type and g_Battle.target_selector for the action handler. */
 /* func_800AB0B8 */
-NON_MATCHING void Battle_CommitCommand(s32 battler) {
+MATCH void Battle_CommitCommand(s32 battler) {
     BattleTurn* turn;
-    u8          target;
+    u8*         battle_flags;
+    s32         target;
 
-    turn                 = &g_Game.members[(u8)battler].u.turn;
-    g_Battle.action_type = turn->command.type;
+    turn = &g_Game.members[(u8)battler].u.turn;
+    /* FAKE: the loop weights keep the turn pointer live in the retail register. */
+    do {
+        g_Battle.action_type = turn->command.type;
+    } while (0);
     if ((g_Game.members[(u8)battler].chr.status & STATUS_CONFUSED) || (g_Game.members[(u8)battler].u.turn.action_flags.value & (BATTLER_ACTION_CHARGING | BATTLER_ACTION_DRAGON_FORM_BERSERK)) ||
         (g_Game.members[(u8)battler].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED)) {
         if (func_800A9304((u8)battler) != 0) {
@@ -123,7 +126,9 @@ NON_MATCHING void Battle_CommitCommand(s32 battler) {
                 g_Battle.target_selector = Battle_TargetNext((rand() & 7) + 3);
             }
         }
-        turn->command.type   = BATTLE_COMMAND_ATTACK;
+        do {
+            turn->command.type = BATTLE_COMMAND_ATTACK;
+        } while (0);
         g_Battle.action_type = BATTLE_COMMAND_ATTACK;
         return;
     }
@@ -132,7 +137,8 @@ after_retarget:
         func_800AB570((u8)battler);
         return;
     }
-    if (g_Battle.flags & BATTLE_STATE_COMMAND_ARMED) {
+    battle_flags = (u8*)&g_Battle.flags;
+    if (*(u16*)battle_flags & BATTLE_STATE_COMMAND_ARMED) {
         func_801DD978();
         return;
     }
@@ -142,15 +148,15 @@ after_retarget:
         return;
     }
     switch (turn->command.type) {
-        case 0:
+        case BATTLE_COMMAND_EXAMINE:
         case BATTLE_COMMAND_ATTACK:
             battler = target;
+            /* FAKE: keep the target in the saved battler register before passing it. */
+            FAKE_OPAQUE(battler);
             if (Battle_SlotIsBlocked(battler) == 0) {
-                g_Battle.target_selector = battler;
-                return;
+                goto select_battler;
             }
-            func_801DD978();
-            return;
+            goto reject_target;
         case BATTLE_COMMAND_ABILITY:
             if (Battle_SlotIsBlocked(target) == 0) {
                 break;
@@ -158,19 +164,28 @@ after_retarget:
             if ((u8)func_800AB470((u8)battler) != 0) {
                 break;
             }
-            if (turn->command.target < BATTLE_PARTY_CHARACTERS_COUNT) {
-                if (g_Abilities[turn->command.id].targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
-                    func_801DD978();
-                    return;
-                }
-                if (g_Battle.living_party_count == 1) {
-                    g_Battle.target_selector = battler;
-                    return;
-                }
-                g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
-            } else {
-                g_Battle.target_selector = Battle_TargetNext(turn->command.target);
+            if (turn->command.target >= BATTLE_PARTY_CHARACTERS_COUNT) {
+                goto select_enemy;
             }
+            if (g_Abilities[turn->command.id].targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
+                goto reject_target;
+            }
+            if (g_Battle.living_party_count == 1) {
+                goto select_battler;
+            }
+            g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
+            return;
+
+        select_battler:
+            g_Battle.target_selector = battler;
+            return;
+
+        select_enemy:
+            g_Battle.target_selector = Battle_TargetNext(turn->command.target);
+            return;
+
+        reject_target:
+            func_801DD978();
             return;
         case BATTLE_COMMAND_ITEM:
             if (Battle_SlotIsBlocked(target) == 0) {
@@ -186,9 +201,13 @@ after_retarget:
                 }
                 if (turn->command.target < BATTLE_PARTY_CHARACTERS_COUNT) {
                     if (g_Battle.living_party_count != 1) {
-                        g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
+                        /* FAKE: keep the random call before the single-party selector store. */
+                        do {
+                            g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
+                        } while (0);
                     } else {
-                        g_Battle.target_selector = battler;
+                        battle_flags += DECOMP_OFFSETOF(BattleState, target_selector) - DECOMP_OFFSETOF(BattleState, flags);
+                        *battle_flags = battler;
                     }
                 } else if (g_Battle.living_enemy_count != 1) {
                     g_Battle.target_selector = func_800AB760(turn->command.target);
@@ -202,11 +221,13 @@ after_retarget:
         default:
             return;
     }
-    g_Battle.target_selector = turn->command.target;
+    /* FAKE: the loop weight keeps the original target load on the shared store path. */
+    do {
+        do {
+            g_Battle.target_selector = turn->command.target;
+        } while (0);
+    } while (0);
 }
-#else
-INCLUDE_ASM(Battle_CommitCommand);
-#endif
 
 MATCH static bool func_800AB470(u8 battler_index) {
     u16 command_id;
