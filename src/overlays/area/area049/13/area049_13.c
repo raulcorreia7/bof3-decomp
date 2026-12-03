@@ -394,53 +394,61 @@ MATCH void Area_GlowFadeOut(void) {
 }
 
 /* func_80117E78 */
-#ifdef NON_MATCHING
-NON_MATCHING void Area_GlowDraw(s32 brightness, s32 unused) {
+MATCH void Area_GlowDraw(s32 brightness, s32 unused) {
+    Actor*    actor;
     POLY_FT4* prim;
     SVECTOR*  corner;
     s32       row;
     s32       col;
     s32       half;
     s32       sum;
-    long      depth;
-    long      flag;
-    /* FAKE: retail frame is 0x50; no statement explains the last 8 bytes. */
-    FAKE_STACK_PADS(u8, 8);
+    /* FAKE: only the first two words of the 24-byte projection frame area are used. */
+    long      projection[6];
+
+    actor = SELF(Actor);
+    row   = D_801181D4[COORD_INT(actor->pos.x)][1];
+    if (row >= D_801181D4[COORD_INT(actor->pos.x)][3]) {
+        return;
+    }
 
     corner = g_ScratchPadVectors;
-    for (row = D_801181D4[COORD_INT(SELF(Actor)->pos.x)][1]; row < D_801181D4[COORD_INT(SELF(Actor)->pos.x)][3]; row++) {
-        for (col = D_801181D4[COORD_INT(SELF(Actor)->pos.x)][0]; col < D_801181D4[COORD_INT(SELF(Actor)->pos.x)][2]; col++) {
-            sum = row + col;
-            if (sum & 1) {
-                setVector(corner, ((col - 0x80) << 7) + 0x40, ((row - 0x80) << 7) + 0x40, -0x340);
-                corner = g_ScratchPadVectors;
-                RotTransPers(corner, (long*)D_1F800034_U16, &depth, &flag);
-                half = 3 - ((g_FrameCount / 3 + sum) & 7);
-                if (half < 0) {
-                    half = -half;
+    do {
+        col = D_801181D4[COORD_INT(actor->pos.x)][0];
+        if (col < D_801181D4[COORD_INT(actor->pos.x)][2]) {
+            do {
+                /* FAKE: compute projection Y from the current row on each selected tile. */
+                FAKE_OPAQUE(row);
+                sum = row + col;
+                if (sum & 1) {
+                    setVector(corner, (col - 0x80) * 128 + 0x40, (row - 0x80) * 128 + 0x40, -0x340);
+                    RotTransPers(corner, (long*)D_1F800034_U16, &projection[0], &projection[1]);
+                    prim = GFX_CURSOR(POLY_FT4);
+                    half = abs(3 - ((g_FrameCount / 3 + sum) & 7)) + 24;
+                    SetPolyFT4(prim);
+                    SetShadeTex(prim, 0);
+                    setXY4(prim, D_1F800034_U16[0] - half, D_1F800034_U16[1] - half, D_1F800034_U16[0] + half, D_1F800034_U16[1] - half, D_1F800034_U16[0] - half,
+                           D_1F800034_U16[1] + half, D_1F800034_U16[0] + half, D_1F800034_U16[1] + half);
+                    SetSemiTrans(prim, 1);
+                    setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
+                    {
+                        s32 tile_y;
+                        /* FAKE: without the pin the two coordinate shifts are reversed. */
+                        FAKE_REG(s32, tile_x, "s0");
+
+                        tile_x = TO_COORD(col);
+                        tile_y = TO_COORD(row);
+
+                        prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
+                        prim->clut  = getClut(80, STAGE_PALETTE_Y + 3);
+                        setRGB0(prim, brightness / 2, brightness, brightness / 2);
+                        Area_CellAddPrim(tile_x, tile_y, 1, sizeof(POLY_FT4));
+                    }
                 }
-                half += 24;
-                prim = (POLY_FT4*)g_GfxPrimCursor;
-                SetPolyFT4(prim);
-                SetShadeTex(prim, 0);
-                setXY4(prim, D_1F800034_U16[0] - half, D_1F800034_U16[1] - half, D_1F800034_U16[0] + half, D_1F800034_U16[1] - half, D_1F800034_U16[0] - half, D_1F800034_U16[1] + half,
-                       D_1F800034_U16[0] + half, D_1F800034_U16[1] + half);
-                SetSemiTrans(prim, 1);
-                setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
-                prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
-                prim->clut  = getClut(80, STAGE_PALETTE_Y + 3);
-                setRGB0(prim, brightness / 2, brightness, brightness / 2);
-                {
-                    Coord tile_x = {TO_COORD(col)};
-                    Area_CellAddPrim(tile_x.fixed, TO_COORD(row), 1, sizeof(POLY_FT4));
-                }
-            }
+            } while (++col < D_801181D4[COORD_INT(SELF(Actor)->pos.x)][2]);
         }
-    }
+        actor = SELF(Actor);
+    } while (++row < D_801181D4[COORD_INT(actor->pos.x)][3]);
 }
-#else
-INCLUDE_ASM(Area_GlowDraw);
-#endif
 
 Callback D_8011818C[2] = {Area_SparkStart, Area_SparkRun};
 Callback D_80118194[2] = {Area_SparkFly, Area_SparkDrift};
