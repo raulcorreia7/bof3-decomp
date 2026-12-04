@@ -29,8 +29,9 @@ Work only in that worktree. A new branch from `public/main` for each pull reques
 3. Check the body: is the draft this function? Compare size, callees, globals and constants with
    the assembly (`tools/seed.py`, `work/.../asm.s`). A stub or another function's body is written
    again from the assembly.
-4. Match: `tools/match.sh <target>@0x<ADDR> --diff`, the tactics table, `tools/opcode_diff.py`.
-   Three structurally different tries, then keep the closest draft under `NON_MATCHING` and record
+4. Match: `tools/match.sh --diff <target>@0x<ADDR>`, the tactics table, `tools/opcode_diff.py`.
+   Use `try_variants.py --group-code` for isolated trials and `--combine` for edits the diff links.
+   After three structurally different tries with no improvement, keep the closest draft and record
    it: `tools/attempts.py add --function <ref> --tried "<what>" --first-diff "<cause>"`.
    A permuter run is 10 minutes at most (`tools/near_miss.sh <ref> <src> 600`).
 5. Prove: `BOF3_CC_CACHE=0 meson compile -C build/meson check-<image>` must pass before a function
@@ -39,11 +40,9 @@ Work only in that worktree. A new branch from `public/main` for each pull reques
    typed pointers for offsets and scalar runs, SDK macros and types, names that say what the thing
    is, `FAKE_` helpers retried with plain typed forms, a one-line comment. Battle and battle-magic
    code reads the task as `SELF(PartyMember)->member`.
-7. Batch 3 to 6 matches: `git merge public/main`, `meson compile -C build/meson format`, commit,
-   then the gate: `meson compile -C build/meson pre-push >| build/gate.log 2>&1`, which must end
-   `pre-push: all checks passed`. Push, open the pull request with the repository template (What,
-   Why, Checks) and `gh pr merge --squash --auto --delete-branch`. If it turns DIRTY, merge
-   `public/main`, gate again, push.
+7. Batch only full matches in a `match` commit. Merge `public/main`, format, commit and run
+   `meson compile -C build/meson pre-push` on that head. Push a passing match PR for owner review
+   without auto-merge. Keep partial improvements as `NON_MATCHING`, never as match commits.
 
 A new tactics row in `docs/matching.md` stays within the table's current column widths, so `format`
 does not re-pad the table and conflict with every other lane.

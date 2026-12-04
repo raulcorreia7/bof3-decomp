@@ -41,12 +41,14 @@ def test_parallel_trials_leave_source_alone_and_choose_first_exact(
     )
     output = tmp_path / "winner.c"
 
-    def run(_root, *_args, source, merged):
+    def run(_root, *_args, source, merged, cand_out):
         trial = source.read_text()
         assert (tmp_path / "source.c").read_text() == DRAFT
         if "miss();" in trial:
             return try_variants.MatchResult(1, "! different\n")
-        return try_variants.MatchResult(0, "match: exact\n")
+        return try_variants.MatchResult(
+            0, "match: psx@0x80100000 func_80100000, 4 bytes\n"
+        )
 
     monkeypatch.setattr(try_variants, "run_match", run)
     assert (
@@ -87,3 +89,25 @@ def test_failed_trials_write_neither_source_nor_output(tmp_path, monkeypatch) ->
     )
     assert source.read_text() == DRAFT
     assert not output.exists()
+
+
+def test_combinations_keep_each_hypothesis_whole_and_skip_conflicts():
+    base = "start\nold type\nread\nuse\nend"
+    retype = "start\nnew type\nread\nnew use\nend"
+    alter = "start\nold type\nother read\nuse\nend"
+    conflict = "start\nold type\nread\nother use\nend"
+    trials = dict(
+        try_variants.combined_trials(
+            base, {"retype": retype, "alter": alter, "conflict": conflict}
+        )
+    )
+    assert trials["retype+alter"] == "start\nnew type\nother read\nnew use\nend"
+    assert trials["alter+conflict"] == "start\nold type\nother read\nother use\nend"
+    assert not any("retype" in tag and "conflict" in tag for tag in trials)
+
+
+def test_competing_insertions_do_not_acquire_an_arbitrary_order():
+    trials = dict(
+        try_variants.combined_trials("a\nb", {"x": "a\nx\nb", "y": "a\ny\nb"})
+    )
+    assert list(trials) == ["x", "y"]

@@ -71,6 +71,10 @@ Helpers for one function against the retail bytes; each prints its usage with `-
   global allocator score, its final register or `STACK`, and the instruction that sets it.
 - `try_variants.py` tests the complete bodies in a trusted `variants.py` (`NAME` and a dict `V`)
   against private copies. Use `-j N` to compile in parallel without changing input order.
+  `--group-code` names the first trial with identical function bytes, not just an equal score.
+  `--combine` also tests compatible subsets of up to six distinct source hypotheses. Write each
+  body against the same source. The tool keeps each hypothesis's edits together, skips overlapping
+  edits and tries the original bodies before combinations. A worse single can still have an exact partner.
   Only the first exact candidate is written: to the source by default, or to `--output FILE`.
   Exit 1 means no candidate matches; neither the source nor the output is written.
 - `match_context.sh` prints the assembly, the last three rows of `config/attempts.jsonl` and the C

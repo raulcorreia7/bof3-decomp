@@ -126,9 +126,11 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    recorded attempts and the C file together.
 
    Choose one hypothesis and write its alternatives as complete bodies. Run
-   `tools/try_variants.py <target>@<ADDR> <file.c> variants.py -j 4 --output work/winner.c`;
-   the trials do not write the source. Keep a clean candidate first in input order. For an
-   aid-dependent match, [test each aid independently](../../../../docs/matching.md#replacing-a-pin-or-other-matching-aid)
+   `tools/try_variants.py --group-code <target>@<ADDR> <file.c> variants.py -j 4 --output work/winner.c`.
+   Count identical `.text` once. When the diff points to interacting edits at separate sites, use
+   `--combine` with one complete body per hypothesis against the same source. The tool compiles
+   combinations even if each edit alone scores worse. Keep a clean candidate first in input order.
+   For an aid-dependent match, [test each aid independently](../../../../docs/matching.md#replacing-a-pin-or-other-matching-aid)
    before promoting. Only `check-<image>` proves a match.
 
 7. **Accept.** Replace the draft with a plain `MATCH` definition, or `HAND_ASM` for authored

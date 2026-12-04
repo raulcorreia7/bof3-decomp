@@ -14,7 +14,7 @@ goal:
     - no lane merged a MATCH in its last 3 rounds (report to the owner, do not spin)
 
 spend:  # every rule here came from a measured round; decomp/.agents/bin/yield.py is the table
-  agents: at most 4 at once, counting every kind (match, polish, tool, design, lanes on another harness); a new owner request joins the queue or replaces the lane with the lowest yield, it never raises the count; the coordinator lands PRs with scripts, not agents
+  agents: at most two Herdr workers for a local matching round, within the overall limit of four across all harnesses; queue new assignments or replace a lane
   round: a fresh agent per round (a resumed one pays for its history); a stopped lane is resumed only to land work it left local; budget about 200 tool calls
   study: a lane that studies one cause (a table of what the compiler does) gets one round; its output is a tactics row in docs/matching.md
   conveyor: per folder family the order is fold into original units, then name, then trim comments - one lane per stage and never two lanes in one family at once (naming before folding renamed files the fold then merged away)
@@ -114,7 +114,8 @@ commands:
   worktree: decomp/tools/worktree.sh --from decomp --dir .worktrees/<lane> match/<lane>-<mmdd>
   queue: decomp/tools/worklist.py --image <glob>... --order strategy --measure   # open functions with their cause
   claim: decomp/.agents/bin/claim.sh <lane> <target>@0x<ADDR>   # exit 1: another lane holds it
-  measure: decomp/tools/match.sh <target>@0x<ADDR> --diff   # passes a wrong jump table: not a proof
+  measure: decomp/tools/match.sh --diff <target>@0x<ADDR>   # passes a wrong jump table: not a proof
+  trials: decomp/tools/try_variants.py --group-code <target>@0x<ADDR> <src.c> <variants.py> -j 4 --output <scratch.c>
   image_check: BOF3_CC_CACHE=0 meson compile -C build/meson check-<image>   # the only proof of a match
   near_miss: decomp/tools/near_miss.sh <target>@0x<ADDR> <src.c> 300   # opcode diff, then a permuter run; 600 at most
   attempt: decomp/tools/attempts.py add --function <ref> --tried TEXT   # writes config/attempts/<branch>.jsonl
@@ -154,7 +155,7 @@ steps:
   repair: { run: rebuild the draft on the current headers, next: classify }
   size-first-draft: { run: match the earliest wrong-sized draft in the same object first, next: classify }
   lift: { run: [seed.py, read asm.s and hints.md, write the body from the asm with quality.rules], next: classify }
-  near-miss: { run: [name the compiler pass (rtl_dump.sh, alloc_priority.py), tactics], next: { better: classify, stuck: park } }
+  near-miss: { run: [name the compiler pass with rtl_dump.sh or alloc_priority.py, trials, tactics], next: { better: classify, stuck: park } }
   shape: { run: [opcode_diff.py top-down, tactics by hunk label], next: { better: classify, stuck: park } }
   verify:
     run: [image_check, a jump-table function in its own unit with its .rodata row, coddog match for twins]
@@ -171,20 +172,21 @@ steps:
     next: batch
   park:
     run: keep the closest NON_MATCHING draft and add one attempts row with the cause
-    when: 3 structurally different tries leave it no closer
+    when: three structurally different trials leave it no closer; count identical function bytes once and try --combine when the diff links edits at separate sites
     next: { twin or within 10% of retail: handoff, else: pick }
   handoff: { to: t1, next: pick }
   batch:
-    when: 3 to 6 matches, or one batch of drafts
-    run: [merge main, format, commit, gate, push, PR with auto-merge, new tactics into docs/matching.md]
-    next: { merged: pick, failed: fix }
+    when: one or more full matches pass the uncached image check
+    run: [merge main, format, match commit, gate, push, open PR for owner review without auto-merge]
+    next: { submitted: pick, failed: fix }
   fix: { run: read build/pre-push/<check>.log, fix, gate again, next: batch }
   idle: { by: coordinator, run: improve.after_each_round, next: [refresh] }
   drain:  # one verified PR at a time; VERIFY_WT (default .worktrees/verify) is the decomp worktree every script uses
     by: coordinator
     run:
+      - Leave match PRs for the owner. Never pass an unapproved match PR to a script that merges it.
       - verify-pr.sh: fetch the PR head, merge main, then header probes, the uncached image check, markers, matches, quality and the gate; squash-merge only when all pass and the head has not moved
-      - fix-conflicts.sh: re-merge main into an own PR (rename: main's files, then the PR's `Renamed: old -> new` lines through rename-map.py; theirs: main's side), verify, push
+      - fix-conflicts.sh: merge main into the PR with its rename map or main's files, verify, then push
       - verify-push.sh: the same verification for a hand-resolved merge, then push
     next: [refresh]
   consolidate:  # after the drain
