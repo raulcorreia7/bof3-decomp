@@ -254,7 +254,8 @@ def tag_baseline() -> set[str]:
 def check_tags() -> bool:
     """Print each new tag mismatch and each stale entry; True when any was found."""
     base = tag_baseline()
-    new, gone = fold_moves(tag_entries() - base, base - tag_entries())
+    entries = tag_entries()
+    new, gone = fold_moves(entries - base, base - entries)
     for entry in sorted(new):
         path, name = entry.split("\t", 1)
         print(
