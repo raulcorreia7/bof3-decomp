@@ -325,7 +325,7 @@ take "$tmp/text.bin" $((coff)) "$csize" >"$tmp/cand.bin"
 [ -z "${MATCH_CAND_OUT:-}" ] || cp "$tmp/cand.bin" "$MATCH_CAND_OUT"
 
 dis() { # <file> <address of byte 0>: one line per instruction
-	"$BIN/objdump" -D -b binary -m mips:3000 -EL --adjust-vma="$2" "$1" |
+	"$BIN/objdump" -D -z -b binary -m mips:3000 -EL --adjust-vma="$2" "$1" |
 		awk -F'\t' '/^ *[0-9a-f]+:\t/ { sub(/^ +/, "", $1); printf "%s  %s  %s %s\n", toupper($1), $2, $3, $4 }'
 }
 

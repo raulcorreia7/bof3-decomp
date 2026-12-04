@@ -179,6 +179,8 @@ def measure_draft(f: Func) -> dict:
     if result.exact:
         return {"kind": "match", "cand": len(f.words)}
     text = result.output
+    if "code before it in the unit has another size" in text:
+        return {"kind": "unit-order", "cand": len(f.words)}
     if "differs:" not in text:
         unit = any(m in text for m in UNIT_ORDER)
         return {"kind": "unit-order" if unit else "nocompile", "cand": len(f.words)}
@@ -188,7 +190,7 @@ def measure_draft(f: Func) -> dict:
 def measured(f: Func, refresh: bool) -> dict | None:
     """Return the cached measurement of a draft, measuring it when ``refresh``."""
     digest = hashlib.sha1((ROOT / f.src).read_bytes()).hexdigest()[:12]
-    stem = f"v2.{f.image.replace('/', '+')}@0x{f.addr:08X}.{digest}"
+    stem = f"v3.{f.image.replace('/', '+')}@0x{f.addr:08X}.{digest}"
     old = sorted(CACHE.glob(stem + ".*.json"))
     if old and not refresh:
         return json.loads(old[-1].read_text(encoding="utf-8"))
@@ -205,7 +207,7 @@ def measured(f: Func, refresh: bool) -> dict | None:
 def place(f: Func, m: dict | None, draft: bool, tries: int, twin: bool):
     """Return (tier, kind, sort key) of one function."""
     w = len(f.words)
-    if twin and (m is None or m["kind"] not in ("match", "nocompile")):
+    if twin and (m is None or m["kind"] not in ("match", "nocompile", "unit-order")):
         return (
             "twin",
             m["kind"] if m else ("unmeasured" if draft else "undrafted"),
