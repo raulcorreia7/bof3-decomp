@@ -23,19 +23,15 @@ git_as() {
 }
 
 # verify_tree: header probes, the uncached image check and the gate on the current tree.
-# Sets CHECK and GATE to their last lines; returns 0 when both passed.
+# Sets CHECK and GATE for the caller even when a command fails.
 verify_tree() {
-	BOF3_CC_CACHE=0 meson compile -C build/meson check-headers >/dev/null 2>&1 || echo "header probes FAIL"
-	BOF3_CC_CACHE=0 meson compile -C build/meson check >|build/pr-check.log 2>&1
-	CHECK=$(grep -E '^check:' build/pr-check.log | tail -1)
-	meson compile -C build/meson pre-push >|build/gate.log 2>&1
-	GATE=$(grep -E '^pre-push' build/gate.log | tail -1)
-	grep -E '^FAIL' build/gate.log | cut -c1-170
-	case $CHECK in "check: "*" images match") ;; *) return 1 ;; esac
-	case $GATE in *"all checks passed"*) ;; *) return 1 ;; esac
-}
-
-# scorecard: open drafts and helper lines in the tree.
-scorecard() {
-	echo "drafts $(git grep -c '^NON_MATCHING ' -- src | awk -F: '{s+=$NF} END{print s+0}') | helper lines $(git grep -c 'FAKE_' -- src include | awk -F: '{s+=$NF} END{print s+0}')"
+	CHECK="no verified images"
+	GATE="pre-push failed: build/gate.log"
+	BOF3_CC_CACHE=0 tools/pre_push.sh "$REMOTE/main" >|build/gate.log 2>&1 || return 1
+	# Pre-push permits disc-free builds. The coordinator must see both checks in this run.
+	for check in check check-headers; do
+		grep -qx "ok    $check" build/gate.log || { echo "missing $check" >&2; return 1; }
+	done
+	CHECK=$(grep -E '^check: [1-9][0-9]* images match$' build/pre-push/check.log) || return 1
+	GATE=$(grep -E '^pre-push: all checks passed against ' build/gate.log) || return 1
 }

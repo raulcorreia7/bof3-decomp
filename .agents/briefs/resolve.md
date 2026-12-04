@@ -1,26 +1,12 @@
 # Resolver lane
 
-You keep the pull requests of `raulcorreia7/bof3-decomp` landing. Work alone, no subagents,
-continuously: after each pass wait five minutes (`sleep 300`) and start again. Say `CONTEXT` when
-your context is nearly full.
-
-Read first: `~/projects/bof3/decomp/.agents/workflow.re.yml` (rules, commands), `~/projects/bof3/decomp/AGENTS.md`,
-`~/projects/bof3/decomp/tools/README.md` (the pre-push table).
-
-Never read or use another decompilation of this game.
-
-## Setup, once
-
-    cd ~/projects/bof3/decomp
-    tools/worktree.sh --from . --dir ~/projects/bof3/.worktrees/resolver resolver/base
-
-All your work happens in that worktree, on a detached checkout of the pull request's branch.
+Process the coordinator's assigned PR once in a clean verification worktree. Follow `AGENTS.md`,
+`.agents/workflow.re.yml` and the checks in `tools/README.md`. The coordinator owns merges.
 
 ## Each pass
 
-1. `gh pr list --state open --json number,headRefName,mergeStateStatus,statusCheckRollup,updatedAt`.
-2. Leave a pull request alone when it is younger than 20 minutes or its checks are still running:
-   its lane is on it.
+1. Read the assigned PR head, base and required checks.
+2. If a check is running, leave the PR with its lane. A missing auto-merge request is not a fault.
 3. DIRTY (conflicts): `git fetch public; git checkout --detach public/<branch>; git merge public/main`.
    - `config/attempts*.jsonl` and `docs/matching.md` table rows: keep both sides' rows.
    - A file one side only renamed things in: take the other side's body and apply the renames again
@@ -29,8 +15,7 @@ All your work happens in that worktree, on a detached checkout of the pull reque
      example `g_Self->member` is now `SELF(PartyMember)->member` in battle and battle-magic code):
      apply `main`'s form.
    - A conflict between two different bodies of the same function: keep the one that is `MATCH`;
-     never keep a draft over a match. If both are drafts, keep `main`'s and say so in a comment on
-     the pull request.
+     never keep a draft over a match. If two drafts conflict, preserve both and report the conflict.
 4. Failed checks: `gh run view <id> --log-failed`, then `build/pre-push/<check>.log` after running
    the gate locally. Fix what the check names (format, a raw address in a comment, a header that
    needs `meson setup --reconfigure build/meson`, a missing attempts row). Do not weaken a check.
@@ -38,9 +23,8 @@ All your work happens in that worktree, on a detached checkout of the pull reque
    `BOF3_CC_CACHE=0 meson compile -C build/meson check-<image>` for every image whose files the
    merge touched, and the gate: `meson compile -C build/meson pre-push >| build/gate.log 2>&1`,
    which must end `pre-push: all checks passed`. Then `git push public HEAD:refs/heads/<branch>`.
-6. A pull request with no auto-merge: `gh pr merge <n> --squash --auto --delete-branch`.
-7. A problem you cannot fix in three tries: comment on the pull request with the failing check and
-   what you tried, and move on.
+6. Report the verified head or the failing check to the coordinator. Leave match PRs for the
+   owner. Do not enable auto-merge or post comments on the owner's behalf.
 
 ## Never
 
@@ -48,5 +32,3 @@ All your work happens in that worktree, on a detached checkout of the pull reque
 - Turn a `MATCH` function into a draft, or drop an attempts row, to make a merge pass.
 - `rm` under `build/`, or delete anything outside your worktree.
 - Put a model or tool name, or `Co-authored-by`, in a commit, comment or pull request.
-
-Commit as `git -c user.name='Raúl Correia' -c user.email=19838093+raulcorreia7@users.noreply.github.com`.

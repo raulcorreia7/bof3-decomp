@@ -1,35 +1,28 @@
 #!/bin/sh
-# verify-pr.sh <number> [worktree]: verify a decomp PR on its exact head merged with main; squash-merge it when all pass.
-set -u
+# verify-pr.sh [--merge] <number> [worktree]: verify a PR against main; only --merge lands it.
+set -eu
 # shellcheck source=lib.sh
 . "$(dirname "$0")/lib.sh"
-n=${1:?usage: verify-pr.sh <number> [worktree]}
+merge=false
+if [ "${1:-}" = --merge ]; then merge=true; shift; fi
+n=${1:?usage: verify-pr.sh [--merge] <number> [worktree]}
 enter_worktree "${2:-}"
-git fetch -q "$REMOTE" && git fetch -q "$REMOTE" "pull/$n/head:pr-$n" -f || exit 1
-head=$(git rev-parse "pr-$n")
-git checkout -q --detach "pr-$n"
-git merge -q --no-edit "$REMOTE/main" >/dev/null 2>&1
-conflicts=$(git diff --name-only --diff-filter=U)
-if [ -n "$conflicts" ]; then
-	echo "#$n: conflicts with main"
-	echo "$conflicts" | head -8
-	git merge --abort
-	exit 0
+[ -z "$(git status --porcelain)" ] || die "verification worktree is dirty"
+git fetch -q "$REMOTE"
+base=$(git rev-parse "$REMOTE/main")
+git fetch -q "$REMOTE" "pull/$n/head"
+head=$(git rev-parse FETCH_HEAD)
+git checkout -q --detach "$head"
+if ! git merge -q --no-edit "$base"; then
+	git rev-parse -q --verify MERGE_HEAD >/dev/null && git merge --abort
+	die "#$n could not merge with main"
 fi
-verified=0
-verify_tree && verified=1
-python3 tools/check_markers.py >/dev/null 2>&1
-m=$?
-python3 tools/check_matches.py "$REMOTE/main" >/dev/null 2>&1
-mm=$?
-python3 tools/quality.py --diff "$REMOTE/main" >/dev/null 2>&1
-q=$?
-echo "#$n | $CHECK | markers=$m matches=$mm quality=$q | $GATE | $(scorecard)"
-[ "$verified" = 1 ] || exit 0
-[ "$(gh pr view "$n" -R "$REPO" --json headRefOid -q .headRefOid)" = "$head" ] || {
-	echo "#$n: head moved since verification; not merged"
-	exit 0
-}
-gh pr merge "$n" -R "$REPO" --squash 2>&1 | grep -v -e '^hint' -e '^  -' -e 'gh event' | tail -1
-sleep 4
-echo "#$n: $(gh pr view "$n" -R "$REPO" --json state -q .state)"
+verify_tree || die "#$n: $CHECK | $GATE"
+python3 tools/check_markers.py || die "#$n: marker check failed"
+expected=$(gh pr view "$n" -R "$REPO" --json headRefOid,baseRefName,baseRefOid --jq '[.headRefOid,.baseRefName,.baseRefOid] | join(" ")')
+[ "$expected" = "$head main $base" ] || die "#$n: head or target changed"
+echo "#$n verified $head | $CHECK | $GATE"
+if "$merge"; then
+	gh pr checks "$n" -R "$REPO" --required
+	gh pr merge "$n" -R "$REPO" --squash --match-head-commit "$head"
+fi
