@@ -65,10 +65,11 @@ Helpers for one function against the retail bytes; each prints its usage with `-
 
 - `opcode_diff.py` aligns the two sides of `match.sh --diff` on opcodes only; the last line is
   `hunks N retail R cand C`.
-- `rtl_dump.sh` compiles one C file with `-DNON_MATCHING` and GCC's `-d` letters and prints the
-  function's part of each dump. Its flags copy the image build's.
-- `alloc_priority.py` lists each value that lives across a call, its one-word estimate of the
-  global allocator score, its final register or `STACK`, and the instruction that sets it.
+- `rtl_dump.sh` leaves the raw GCC passes and compiler log in the printed directory. Use an empty
+  `OUT` for each trial; a failed compile is not a dump.
+- `alloc_priority.py` lists each value that lives across a call, its estimated allocator score,
+  final register or `STACK`, and first setter. Pass `--dumps DIR` to read the same `lg` snapshot
+  without compiling again. The rows describe that snapshot, not later source edits.
 - `try_variants.py` tests the complete bodies in a trusted `variants.py` (`NAME` and a dict `V`)
   against private copies. Use `-j N` to compile in parallel without changing input order.
   `--group-code` names the first trial with identical function bytes, not just an equal score.
@@ -82,7 +83,7 @@ Helpers for one function against the retail bytes; each prints its usage with `-
 
 ```sh
 tools/opcode_diff.py exe/slus_004_22@0x801530D0 2
-tools/alloc_priority.py src/engine/area/map/Area_CellDrawRing.c Area_CellDrawRing
+tools/alloc_priority.py src/engine/area/map/area_cell_draw_ring.c Area_CellDrawRing
 ```
 
 ## Seed

@@ -8,8 +8,6 @@ Rows are grouped by allocation scope (`b<N>` or `all`). The displayed score is t
 global heuristic `floor(log2(uses)) * uses * 10000 / live length`, not a replay of local
 allocation, multiword priority, register preferences or conflicts. Uses are already weighted.
 The final location comes from `.greg`; the last column shows the first setter in `.lreg`.
-
-    tools/alloc_priority.py src/engine/area/map/Area_CellDrawRing.c Area_CellDrawRing
 """
 
 import argparse
@@ -21,17 +19,8 @@ from pathlib import Path
 
 from bof3.core.paths import ROOT
 
-SAVED_REGISTERS = {
-    16: "s0",
-    17: "s1",
-    18: "s2",
-    19: "s3",
-    20: "s4",
-    21: "s5",
-    22: "s6",
-    23: "s7",
-    30: "s8",
-}
+SAVED_REGISTERS = {reg: f"s{i}" for i, reg in enumerate((*range(16, 24), 30))}
+SETTER = re.compile(r"\(set \(reg(?:/\w)*:\w+ (\d+)\) ")
 USAGE = re.compile(r"Register (\d+) used (\d+) times across (\d+) insns(.*?)\.\n", re.S)
 BLOCK = re.compile(r"^ in block (\d+)")
 
@@ -57,48 +46,51 @@ def allocation_order(rows):
 def dump_part(path, function):
     """Return one function's part of a dump."""
     text = Path(path).read_text()
-    part = text[text.index(f";; Function {function}\n") :]
-    end = part.find("\n;; Function ", 1)
-    return part if end < 0 else part[:end]
+    start = text.find(f";; Function {function}\n")
+    if start < 0:
+        raise SystemExit(f"{path}: no dump for {function}")
+    end = text.find("\n;; Function ", start + 1)
+    return text[start:] if end < 0 else text[start:end]
 
 
-def first_setter(insns, register):
-    """Return the start of the first insn that sets the pseudo-register."""
-    pattern = re.compile(r"\(set \(reg(/\w)*:\w+ " + register + r"\) (.*)")
-    for insn in insns:
-        found = pattern.search(" ".join(insn.split()))
-        if found:
-            return found[2][:60]
-    return ""
+def first_setters(local_alloc):
+    """Index the first instruction setting each pseudo in one pass."""
+    setters = {}
+    for insn in local_alloc.split("\n\n"):
+        line = " ".join(insn.split())
+        for match in SETTER.finditer(line):
+            if match[1] not in setters:
+                setters[match[1]] = line[match.end() : match.end() + 60]
+    return setters
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("source", help="C file, relative to the repository root")
     parser.add_argument("function")
+    parser.add_argument(
+        "--dumps", type=Path, help="read an existing -dlg snapshot instead of compiling"
+    )
     args = parser.parse_args()
+    if args.dumps is not None:
+        report(args, args.dumps)
+        return
     with tempfile.TemporaryDirectory(prefix="pri-") as out:
+        subprocess.run(
+            ["sh", str(ROOT / "tools/rtl_dump.sh"), args.source, "lg"],
+            cwd=ROOT,
+            env={**os.environ, "OUT": out},
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
         report(args, out)
 
 
 def report(args, out):
-    """Compile with the dumps on and print the rows."""
-    subprocess.run(
-        ["sh", str(ROOT / "tools/rtl_dump.sh"), args.source, "lg"],
-        check=False,
-        cwd=ROOT,
-        env={**os.environ, "OUT": out},
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+    """Print cross-call values from a paired local and global allocation dump."""
     name = os.path.basename(args.source)
     global_alloc = dump_part(f"{out}/{name}.greg", args.function)
     local_alloc = dump_part(f"{out}/{name}.lreg", args.function)
-    hard = {}
-    dispositions = re.search(r"Register dispositions:(.*?)\n\n", global_alloc, re.S)
-    for pseudo, register in re.findall(r"(\d+) in (\d+)", dispositions.group(1)):
-        hard[pseudo] = register
-    insns = local_alloc.split("\n\n")
     rows = []
     for found in USAGE.finditer(local_alloc):
         pseudo, uses, length, rest = found.groups()
@@ -108,13 +100,20 @@ def report(args, out):
         rows.append(
             (int(pseudo), int(uses), int(length), int(block[1]) if block else None)
         )
+    if not rows:
+        return
+    dispositions = re.search(r"Register dispositions:(.*?)\n\n", global_alloc, re.S)
+    if not dispositions:
+        raise SystemExit(f"{name}.greg: no register dispositions for {args.function}")
+    hard = dict(re.findall(r"(\d+) in (\d+)", dispositions[1]))
+    setters = first_setters(local_alloc)
     for pseudo, uses, length, block in allocation_order(rows):
         register = hard.get(str(pseudo))
         place = SAVED_REGISTERS.get(int(register), register) if register else "STACK"
         scope = f"b{block}" if block is not None else "all"
         print(
             f"{priority(uses, length):5d} {scope:<4} r{pseudo:<4} uses {uses:3d} len {length:4d}"
-            f" -> {place:<5} {first_setter(insns, str(pseudo))}"
+            f" -> {place:<5} {setters.get(str(pseudo), '')}"
         )
 
 
