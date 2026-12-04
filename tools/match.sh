@@ -105,6 +105,7 @@ rel=$((0x$addr - 0x$base))
 
 src=$(printf %s "$obj" | sed 's/\.o$//; s/+/\//g')
 [ -f "$src" ] || die "no source $src for $obj"
+unit_stem=${src%.c}  # the compiled unit's repo path without the suffix, the form splat rows name
 srcdir=$(dirname "$src")
 cand=$obj
 if [ -n "${MATCH_SRC:-}" ]; then
@@ -209,16 +210,39 @@ sec_align() { # <section>: the SUBALIGN of the link script section that places t
 	awk -v o="$obj($1);" '/SUBALIGN\(/ { a = $0; sub(/.*SUBALIGN\(/, "", a); sub(/\).*/, "", a) } $1 == o { print a; exit }' "$ldscript"
 }
 sec_row() { # <section>: the retail address of the unit's <section> row in splat.yaml, segment vram plus the row's offset; "dup" for several rows
-	awk -v u="$unit" -v s="$1" '
-		function hex(s,  n, i) { n = 0; s = tolower(s); sub(/^0x/, "", s); for (i = 1; i <= length(s); i++) n = n * 16 + index("0123456789abcdef", substr(s, i, 1)) - 1; return n }
-		/^  - name:/ { start = vram = 0 }
-		/^    start:/ { start = hex($2) }
-		/^    vram:/ { vram = hex($2) }
-		/^      - \[0x/ {
-			l = $0; gsub(/[][,]/, " ", l); split(l, a, " ")
-			if (a[3] == s && a[4] == u) { n++; v = vram + hex(a[2]) - start }
-		}
-		END { if (n == 1) printf "%08X\n", v; else if (n > 1) print "dup" }' "config/$target/splat.yaml"
+	# A row names its source as layout.source_stem resolves it: a path from src/ when the name
+	# has a folder, else the image folder. The unit is the compiled object's own path, so two
+	# owners sharing a basename in different folders stay distinct.
+	.venv/bin/python - "$target" "$unit_stem" "$1" <<'PY'
+import re
+import sys
+
+sys.path.insert(0, "tools")
+from bof3.resolve.ids import source_folder
+from bof3.resolve.layout import source_stem
+
+target, unit, sec = sys.argv[1:4]
+src_dir = "src/" + source_folder(target)
+row = re.compile(r"^      - \[0x([0-9a-fA-F]+), (\.[a-z]+), (.+)\]$")
+n = v = start = vram = 0
+with open(f"config/{target}/splat.yaml") as splat:
+    for line in splat:
+        if line.startswith("  - name:"):
+            start = vram = 0
+        elif line.startswith("    start:"):
+            start = int(line.split()[1], 16)
+        elif line.startswith("    vram:"):
+            vram = int(line.split()[1], 16)
+        else:
+            m = row.match(line.rstrip("\n"))
+            if m and m.group(2) == sec and source_stem(src_dir, m.group(3)) == unit:
+                n += 1
+                v = vram + int(m.group(1), 16) - start
+if n == 1:
+    print(f"{v:08X}")
+elif n > 1:
+    print("dup")
+PY
 }
 
 # The unit's retail .rodata address and the SUBALIGN of the link script section that places it.

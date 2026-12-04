@@ -4,7 +4,8 @@ import subprocess
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "match.sh"
-TARGET = "emi/test/00"
+TARGET = "emi/test/test/00"
+LD_NAME = f"{TARGET.replace('/', '+')}.ld"
 ADDRESS = "80000000"
 
 ASM = """\
@@ -62,6 +63,10 @@ def make_repo(tmp_path: Path) -> Path:
     repo = tmp_path / "repo"
     (repo / "tools").mkdir(parents=True)
     shutil.copy(SCRIPT, repo / "tools" / "match.sh")
+    # sec_row resolves row owners with the repo's own source_stem rule.
+    (repo / "tools" / "bof3").symlink_to(
+        SCRIPT.parent / "bof3", target_is_directory=True
+    )
     (repo / "config" / TARGET).mkdir(parents=True)
     payload = repo / "build" / "bin" / f"{TARGET}.bin"
     payload.parent.mkdir(parents=True)
@@ -69,13 +74,13 @@ def make_repo(tmp_path: Path) -> Path:
     (repo / "build" / "meson").mkdir()
     (repo / "build" / "meson" / "build.ninja").write_text("")
     (repo / "build" / "ld").mkdir()
-    (repo / "build" / "ld" / "emi+test+00.ld").write_text(
-        "  src+overlays+test+00+C.c.o(.text);\n"
+    (repo / "build" / "ld" / LD_NAME).write_text(
+        "  src+overlays+test+test+00+C.c.o(.text);\n"
     )
     (repo / "build/asm" / TARGET).mkdir(parents=True)
     (repo / "build/asm" / TARGET / "C.s").write_text(ASM)
-    (repo / "src" / "overlays" / "test" / "00").mkdir(parents=True)
-    (repo / "src" / "overlays" / "test" / "00" / "C.c").write_text(SOURCE)
+    (repo / "src" / "overlays" / "test" / "test" / "00").mkdir(parents=True)
+    (repo / "src" / "overlays" / "test" / "test" / "00" / "C.c").write_text(SOURCE)
     binutils = repo / "bin" / "internal" / "binutils"
     binutils.mkdir(parents=True)
     write_exe(binutils / "nm", NM)
@@ -123,8 +128,8 @@ segments:
 
 LINK_SCRIPT = """\
     .main 0x80000000 : AT(0) SUBALIGN(4)
-        src+overlays+test+00+C.c.o(.text);
-        src+overlays+test+00+C.c.o(.rodata);
+        src+overlays+test+test+00+C.c.o(.text);
+        src+overlays+test+test+00+C.c.o(.rodata);
 """
 
 OBJDUMP = """\
@@ -138,14 +143,16 @@ esac
 LD = '#!/bin/sh\nwhile [ $# -gt 0 ]; do [ "$1" != -T ] || cp "$2" linkscript.ld; shift; done\n'
 OBJCOPY = "#!/bin/sh\nfor a; do out=$a; done\nprintf '\\0\\0\\0\\0' >\"$out\"\n"
 PYTHON = (
-    '#!/bin/sh\nwhile [ $# -gt 0 ]; do [ "$1" != --output ] || : >"$2"; shift; done\n'
+    '#!/bin/sh\nif [ "$1" = tools/link_symbols.py ]; then\n'
+    '\twhile [ $# -gt 0 ]; do [ "$1" != --output ] || : >"$2"; shift; done\n'
+    '\texit 0\nfi\nexec python3 "$@"\n'
 )
 
 
 def rodata_repo(tmp_path: Path) -> Path:
     repo = make_repo(tmp_path)
     (repo / "config" / TARGET / "splat.yaml").write_text(SPLAT)
-    (repo / "build" / "ld" / "emi+test+00.ld").write_text(LINK_SCRIPT)
+    (repo / "build" / "ld" / LD_NAME).write_text(LINK_SCRIPT)
     binutils = repo / "bin" / "internal" / "binutils"
     write_exe(
         binutils / "nm", "#!/bin/sh\nprintf '00000000 00000004 T func_80000000\\n'\n"
@@ -193,8 +200,8 @@ def test_the_units_own_data_links_at_its_row_or_is_not_covered(tmp_path: Path) -
     (repo / "config" / TARGET / "splat.yaml").write_text(
         SPLAT + "      - [0xC0, .data, C]\n"
     )
-    (repo / "build" / "ld" / "emi+test+00.ld").write_text(
-        LINK_SCRIPT + "        src+overlays+test+00+C.c.o(.data);\n"
+    (repo / "build" / "ld" / LD_NAME).write_text(
+        LINK_SCRIPT + "        src+overlays+test+test+00+C.c.o(.data);\n"
     )
     result = run_with(repo, ".data")
     assert result.returncode == 0, result.stderr
@@ -202,3 +209,54 @@ def test_the_units_own_data_links_at_its_row_or_is_not_covered(tmp_path: Path) -
         ".data 0x800000C0 (NOLOAD) : SUBALIGN(4)"
         in (repo / "linkscript.ld").read_text()
     )
+
+
+QUALIFIED_LD = """\
+    .main 0x80000000 : AT(0) SUBALIGN(4)
+        src+engine+area+map+C.c.o(.text);
+        src+engine+area+map+C.c.o(.rodata);
+"""
+
+
+def qualified_repo(tmp_path: Path) -> Path:
+    """A repo whose unit lives outside the image folder, in engine/area/map."""
+    repo = rodata_repo(tmp_path)
+    (repo / "src" / "engine" / "area" / "map").mkdir(parents=True)
+    (repo / "src" / "engine" / "area" / "map" / "C.c").write_text(SOURCE)
+    (repo / "build" / "ld" / LD_NAME).write_text(QUALIFIED_LD)
+    return repo
+
+
+def test_a_qualified_row_matches_its_unit(tmp_path: Path) -> None:
+    repo = qualified_repo(tmp_path)
+    (repo / "config" / TARGET / "splat.yaml").write_text(
+        SPLAT.replace(".rodata, C]", ".rodata, engine/area/map/C]")
+    )
+    result = run_with(repo, ".rodata")
+    assert result.returncode == 0, result.stderr
+    assert (
+        ".rodata 0x80000040 (NOLOAD) : SUBALIGN(4)"
+        in (repo / "linkscript.ld").read_text()
+    )
+
+
+def test_a_bare_row_does_not_match_a_same_basename_in_another_folder(
+    tmp_path: Path,
+) -> None:
+    repo = qualified_repo(tmp_path)
+    result = run_with(repo, ".rodata")
+    assert result.returncode == 0, result.stderr
+    text = (repo / "linkscript.ld").read_text()
+    assert ".rodata 0x10 (NOLOAD)" in text
+    assert "0x80000040" not in text
+
+
+def test_duplicate_qualified_rows_are_rejected(tmp_path: Path) -> None:
+    repo = qualified_repo(tmp_path)
+    (repo / "config" / TARGET / "splat.yaml").write_text(
+        SPLAT.replace(".rodata, C]", ".rodata, engine/area/map/C]")
+        + "      - [0x80, .rodata, engine/area/map/C]\n"
+    )
+    result = run_with(repo, ".rodata")
+    assert result.returncode == 2
+    assert "several .rodata rows" in result.stderr
