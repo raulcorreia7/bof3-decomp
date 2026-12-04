@@ -173,32 +173,55 @@ MATCH static void func_801F3228(void) {
     func_801F2ED4(300, 0xFF);
 }
 
-#ifdef NON_MATCHING
-NON_MATCHING void func_801F3318(void) {
+/* Keeps the store's palette address terms materialising in retail's order. */
+static inline u32 Area_PaletteAddr(u32 base, u32 offset) {
+    return base + offset;
+}
+
+MATCH void func_801F3318(void) {
     u16* colors;
+    u16* entry;
     u16  color_a;
     u16  color_b;
     u8   index;
-    u32  arena;
     u32  work;
+    int  mirror;
+    u8   cell;
+    u32  row;
+    u32  col;
+    u32  palette;
+    u32  srow;
+    u32  faded;
+    u32  rowbase;
+    u32  coloff;
 
     SELF(Actor)->counter--;
     if (SELF(Actor)->counter != 0) {
-        arena   = AREA_PALETTE_ARENA;
-        colors  = MEM_PTR(u16, arena + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT);
+        cell    = SELF(Actor)->clut_select;
+        row     = (cell >> 3) * AREA_PALETTE_ROW;
+        palette = AREA_PALETTE_ARENA + row;
+        col     = (cell & 7) * AREA_PALETTE_UNIT;
+        colors  = MEM_PTR(u16, col + palette);
         index   = SELF(Actor)->param.value;
         color_a = (colors[index] & 0x7BDE) >> 1;
         color_b = (colors[31 - index] & 0x7BDE) >> 1;
     } else {
-        arena   = AREA_PALETTE_ARENA;
-        colors  = MEM_PTR(u16, arena + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT);
+        rowbase = AREA_PALETTE_ARENA + ((SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW);
+        coloff  = (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT;
+        faded   = coloff + rowbase;
         index   = SELF(Actor)->param.value;
-        color_a = colors[index];
-        color_b = colors[31 - index];
+        color_a = MEM_PTR(u16, faded)[index];
+        mirror  = 31 - index;
+        color_b = MEM_PTR(u16, faded)[mirror];
     }
-    work                                                                                                                                                        = AREA_PALETTE_WORK;
-    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[SELF(Actor)->param.value]      = color_a;
-    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[31 - SELF(Actor)->param.value] = color_b;
+    work                            = AREA_PALETTE_WORK;
+    srow                            = Area_PaletteAddr(work, (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW);
+    entry                           = MEM_PTR(u16, Area_PaletteAddr((SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT, srow));
+    entry[SELF(Actor)->param.value] = color_a;
+
+    palette                              = Area_PaletteAddr(work, (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW);
+    entry                                = MEM_PTR(u16, Area_PaletteAddr((SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT, palette));
+    entry[31 - SELF(Actor)->param.value] = color_b;
     if (SELF(Actor)->counter == 0) {
         SELF(Actor)->counter = 2;
         SELF(Actor)->param.value++;
@@ -210,9 +233,6 @@ NON_MATCHING void func_801F3318(void) {
     g_GfxPalettePending++;
     func_801F2ED4(300, 0xFF);
 }
-#else
-INCLUDE_ASM(func_801F3318);
-#endif
 
 MATCH static void func_801F3504(void) {
     SELF(Actor)->counter -= 1;
