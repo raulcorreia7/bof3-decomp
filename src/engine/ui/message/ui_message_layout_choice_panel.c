@@ -2,8 +2,7 @@
 
 /* Counts the row bytes of the D_801490B0 stream into the D_801490CF table and lays out the panel box from that count and D_801490C6. */
 /* func_8015A554 */
-#ifdef NON_MATCHING
-NON_MATCHING void UI_MessageLayoutChoicePanel(void) {
+MATCH void UI_MessageLayoutChoicePanel(void) {
     u8* cursor;
     u8  flag;
     u8  count;
@@ -63,6 +62,3 @@ NON_MATCHING void UI_MessageLayoutChoicePanel(void) {
         D_801490CF[i] = count + D_801490CF[i] * 13 + i * 2;
     }
 }
-#else
-INCLUDE_ASM(UI_MessageLayoutChoicePanel);
-#endif

@@ -25,8 +25,8 @@ segments:
       - [0xB3A00, .rodata, engine/ui/message/ui_message_draw_script]
       - [0xB3A5C, .rodata, ui_window_line_data_2]
       - [0xB3B78, .rodata, engine/ui/text/ui_window_line]
-      # Keep split: 20-entry compiler jump table; type the adjacent VECTOR in C.
-      - {start: 0xB3BA0, type: data, name: D_80149BA0, linker_section_order: .rodata}
+      # Own .rodata: UI_MessageLayoutChoicePanel's 20-entry switch table (retail D_80149BA0).
+      - [0xB3BA0, .rodata, engine/ui/message/ui_message_layout_choice_panel]
       - [0xB3BF0, .rodata, Script_ReadValue_data]
       - [0xB3C00, .rodata, engine/actor/script/script_read_value]
       - [0xB3C3C, .rodata, char_apply_master_data]
