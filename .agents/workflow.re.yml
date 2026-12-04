@@ -203,7 +203,7 @@ order:  # by measured matches per token (yield.py); 38 matches on 26 and 27 Nove
   - a body check on every open draft: size, callees in order, switch cases; another function's body or a short draft is lifted from the assembly
   - a cause shared by many rows, found by a scripted scan and closed with one rule (base register or absolute address: 10 matches in 5 rounds)
   - medium rows, shape before frame, read against the assembly for content: a constant, a compare's sense or width, store order, a missing statement or argument, the return structure
-  - parked: rows that differ only by register allocation, scheduling or a delay slot (0 of about 40 tried); one 10-minute permuter run at most
+  - regalloc, sched or delay-slot rows: run a bounded, cause-specific trial on the named pass; park when it finds no new evidence; no blanket permuter sweep
   - drafts whose twin already matches
   - wrong-body and stub drafts, written from the asm
   - twin groups (one match frees every copy)

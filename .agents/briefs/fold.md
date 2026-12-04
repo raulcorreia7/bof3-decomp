@@ -29,7 +29,7 @@ list it in the pull request under `needs:` and leave the code as it is.
 3. One pull request per group or family, under about 2000 lines, net lines not up: `git merge
    public/main`, `meson compile -C build/meson format`, commit, the gate (`meson compile -C
    build/meson pre-push >| build/gate.log 2>&1` must end `pre-push: all checks passed`), push, the
-   repository template (What, Why, Checks), `gh pr merge --squash --auto --delete-branch`.
+   repository template (What, Why, Checks); the coordinator or the owner merges the PR.
 
 ## Never
 
