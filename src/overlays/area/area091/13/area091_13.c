@@ -173,32 +173,39 @@ MATCH static void func_801F3228(void) {
     func_801F2ED4(300, 0xFF);
 }
 
+/* Forces the palette address terms to materialise in retail's order; the parenthesised
+ * sum lets GCC reorder the arena constant against the clut loads (best pure-C: 36 rows). */
+static inline u32 Area_PaletteAddr(u32 base, u32 offset) {
+    return base + offset;
+}
+
 #ifdef NON_MATCHING
 NON_MATCHING void func_801F3318(void) {
     u16* colors;
     u16  color_a;
     u16  color_b;
     u8   index;
-    u32  arena;
     u32  work;
+    int  mirror;
 
     SELF(Actor)->counter--;
     if (SELF(Actor)->counter != 0) {
-        arena   = AREA_PALETTE_ARENA;
-        colors  = MEM_PTR(u16, arena + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT);
+        colors  = MEM_PTR(u16, Area_PaletteAddr(Area_PaletteAddr(AREA_PALETTE_ARENA, (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW), (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT));
         index   = SELF(Actor)->param.value;
         color_a = (colors[index] & 0x7BDE) >> 1;
         color_b = (colors[31 - index] & 0x7BDE) >> 1;
     } else {
-        arena   = AREA_PALETTE_ARENA;
-        colors  = MEM_PTR(u16, arena + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT);
+        work    = Area_PaletteAddr(Area_PaletteAddr(AREA_PALETTE_ARENA, (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW), (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT);
+        colors  = MEM_PTR(u16, work);
         index   = SELF(Actor)->param.value;
         color_a = colors[index];
-        color_b = colors[31 - index];
+        mirror  = 31 - index;
+        color_b = colors[mirror];
     }
-    work                                                                                                                                                        = AREA_PALETTE_WORK;
-    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[SELF(Actor)->param.value]      = color_a;
-    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[31 - SELF(Actor)->param.value] = color_b;
+    work = AREA_PALETTE_WORK;
+    MEM_PTR(u16, Area_PaletteAddr(Area_PaletteAddr(work, (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW), (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT))[SELF(Actor)->param.value] = color_a;
+    MEM_PTR(u16, Area_PaletteAddr(Area_PaletteAddr(work, (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW), (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT))
+    [31 - SELF(Actor)->param.value] = color_b;
     if (SELF(Actor)->counter == 0) {
         SELF(Actor)->counter = 2;
         SELF(Actor)->param.value++;
