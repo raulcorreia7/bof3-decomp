@@ -86,7 +86,7 @@ def is_hand_asm(src: str) -> bool:
 
 
 def asm_functions(root: Path = ROOT) -> list[Func]:
-    return [f for f in load_index(root) if f.status == "ASM"]
+    return load_index(root, statuses={"ASM"})
 
 
 def rank(images: list[str] | None = None) -> list[Row]:

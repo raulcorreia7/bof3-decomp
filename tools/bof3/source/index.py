@@ -5,6 +5,7 @@ from __future__ import annotations
 import bisect
 import gzip
 import hashlib
+import io
 import json
 import re
 import struct
@@ -13,10 +14,11 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
+from bof3.core.io import write_atomic
 from bof3.errors import MissingInputError, UnknownFunctionError
 from bof3.source.ctext import read
 
-CACHE = "build/func_index.v2.json.gz"
+CACHE = "build/func_index.v3.json.gz"
 OBJDUMP = "bin/internal/binutils/objdump"
 _SECTION = re.compile(
     r"^ (\.text\S*)\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+\.o)\s*$", re.M
@@ -77,7 +79,8 @@ def _one_image(root: Path, elf: Path) -> list[dict]:
     if not funcs:
         return []
     words = {}
-    for line in _objdump(root, "-d", str(elf)):
+    # -z disassembles the zero blocks objdump skips; inside a function they are NOP padding.
+    for line in _objdump(root, "-z", "-d", str(elf)):
         m = re.match(r"^\s*([0-9a-f]+):\t([0-9a-f]{8}) ", line)
         if m:
             words[int(m.group(1), 16)] = int(m.group(2), 16)
@@ -134,31 +137,56 @@ def _decode(row: dict) -> Func:
     )
 
 
-def load_index(root: Path, rebuild: bool = False) -> list[Func]:
-    """Return every function of every built image, rebuilding a stale cache."""
+def _read_cache(cache: Path) -> dict | None:
+    """Return the cached manifest and rows, or ``None`` when the cache is unreadable."""
+    try:
+        with gzip.open(cache, "rt", encoding="utf-8") as stream:
+            payload = json.load(stream)
+    except (OSError, ValueError, EOFError):
+        return None
+    if not isinstance(payload, dict) or "elfs" not in payload or "rows" not in payload:
+        return None
+    return payload
+
+
+def _write_cache(cache: Path, payload: dict) -> None:
+    """Write the cache atomically; a reader never sees a partial one."""
+    buffer = io.BytesIO()
+    with io.TextIOWrapper(
+        gzip.GzipFile(fileobj=buffer, mode="wb"), encoding="utf-8"
+    ) as out:
+        json.dump(payload, out, separators=(",", ":"))
+    write_atomic(cache, buffer.getvalue())
+
+
+def load_index(
+    root: Path, rebuild: bool = False, statuses: set[str] | None = None
+) -> list[Func]:
+    """Return every function of every built image, rebuilding a stale cache.
+
+    ``statuses`` keeps only those statuses, decoding just those rows.
+    """
     cache = root / CACHE
     elfs = sorted((root / "build/meson").glob("*.elf"))
     if not elfs:
         raise MissingInputError(
             "index: no built images. Run: meson compile -C build/meson"
         )
-    if (
-        rebuild
-        or not cache.is_file()
-        or cache.stat().st_mtime < max(e.stat().st_mtime for e in elfs)
-    ):
+    stamps = {e.name: e.stat().st_mtime_ns for e in elfs}
+    payload = None if rebuild else _read_cache(cache)
+    if payload is None or payload["elfs"] != stamps:
         with ThreadPoolExecutor() as pool:
             rows = [
                 row
                 for part in pool.map(lambda e: _one_image(root, e), elfs)
                 for row in part
             ]
-        with gzip.open(cache, "wt", encoding="utf-8") as out:
-            json.dump(rows, out, separators=(",", ":"))
-    else:
-        with gzip.open(cache, "rt", encoding="utf-8") as stream:
-            rows = json.load(stream)
-    return [_decode(row) for row in rows]
+        payload = {"elfs": stamps, "rows": rows}
+        _write_cache(cache, payload)
+    rows = payload["rows"]
+    if statuses is None:
+        return [_decode(row) for row in rows]
+    return [_decode(row) for row in rows if row["status"] in statuses]
 
 
 def find(funcs: list[Func], spec: str) -> Func:
