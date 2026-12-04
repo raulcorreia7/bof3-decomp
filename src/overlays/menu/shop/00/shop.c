@@ -322,20 +322,23 @@ NON_MATCHING void Shop_BuyChooseCount(void) {
     panel         = &g_UIPanelTasks[9];
     prev          = &g_UIPanelTasks[8];
     panel->active = 1;
-    D_80148475    = 7;
-    D_80148476    = 8;
-    D_80148478    = prev->pos.vx;
-    D_8014845A    = 1;
-    D_8014847F    = g_ShopStockIndex;
-    D_80148480    = g_ShopItemCount;
-    D_80148494    = D_8018E7CC;
-    D_8014847A    = prev->pos.vy + 0x2D;
-    D_8014847E    = g_ShopPricePercent;
-    D_80148628    = prev->pos.vx + 4;
-    D_8014862A    = prev->pos.vy + 0x33;
-    D_80148340    = g_ShopItemCount != 0 ? 0x48 : 0x4E;
-    buttons       = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
-    cursor        = g_ShopItemCount;
+    /* FAKE: block boundary keeps the panel rereads relative to the held base; pure C best 40 rows. */
+    FAKE_ORDER_FENCE();
+    D_80148475 = 7;
+    D_80148476 = 8;
+    D_80148478 = prev->pos.vx;
+    D_8014845A = 1;
+    D_8014847F = g_ShopStockIndex;
+    D_80148480 = g_ShopItemCount;
+    D_80148494 = D_8018E7CC;
+    D_8014847A = prev->pos.vy + 0x2D;
+    D_8014847E = g_ShopPricePercent;
+    D_80148628 = prev->pos.vx + 4;
+    D_8014862A = prev->pos.vy + 0x33;
+
+    D_80148340 = g_ShopItemCount != 0 ? 0x48 : 0x4E;
+    buttons    = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
+    cursor     = g_ShopItemCount;
     if (buttons & PADLleft) {
         g_ShopItemCount = cursor - 1;
     } else if (buttons & PADLright) {
@@ -377,6 +380,7 @@ NON_MATCHING void Shop_BuyChooseCount(void) {
         g_MenuStep.state -= 1;
     }
 }
+
 #else
 INCLUDE_ASM(Shop_BuyChooseCount);
 #endif
