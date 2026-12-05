@@ -225,7 +225,7 @@ MATCH static void func_801F77B4(Scena08Billboard* sprite) {
 
 /* func_801F7928 */
 MATCH static void Scene_RunActorMode_801F7928(void) {
-    SYS_DISPATCH_TASK(D_801FE8D0, 1, g_Self);
+    SYS_DISPATCH_TASK(D_801FE8D0, mode, g_Self);
 }
 
 /* func_801F796C */
@@ -264,7 +264,7 @@ MATCH static void Scene_SparkEmitterRun(void) {
 #include "overlays/scenario/shared/Scene_SparkEmitterEnd.h"
 
 MATCH static void func_801F7AD0(void) {
-    SYS_DISPATCH_TASK(D_801FE8E4, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FE8E4, step, g_Self);
     Trail_Update(SCENA08_TRAIL);
     Trail_Draw(SCENA08_TRAIL);
 }
@@ -738,7 +738,7 @@ MATCH static void Scene_SparkStepFly(FallingSpark* spark) {
 
 /* func_801F95D4 */
 MATCH static void Scene_RunActorMode_801F95D4(void) {
-    SYS_DISPATCH_TASK(D_801FE908, 1, g_Self);
+    SYS_DISPATCH_TASK(D_801FE908, mode, g_Self);
 }
 
 MATCH static void func_801F9618(void) {
@@ -794,7 +794,7 @@ MATCH static void func_801F9688(void) {
 
 /* func_801F986C */
 MATCH static void Scene_RunActorMode_801F986C(void) {
-    SYS_DISPATCH_TASK(D_801FE910, 1, g_Self);
+    SYS_DISPATCH_TASK(D_801FE910, mode, g_Self);
 }
 
 /* Stores 60 in timer and increments mode of the current task. */
@@ -914,7 +914,7 @@ MATCH static void func_801F9D30(void) {
 
 /* func_801F9DBC */
 MATCH static void Scene_RunActorMode_801F9DBC(void) {
-    SYS_DISPATCH_TASK(D_801FE938, 1, g_Self);
+    SYS_DISPATCH_TASK(D_801FE938, mode, g_Self);
 }
 
 MATCH static void func_801F9E00(void) {

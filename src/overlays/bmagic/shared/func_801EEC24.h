@@ -4,5 +4,5 @@ MATCH static void func_801EEC24(void) {
     StepHandlers4 table;
 
     table = D_801EEC04;
-    SYS_DISPATCH_TASK(table.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }

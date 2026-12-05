@@ -15,7 +15,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 
 /* func_800C18FC */
 MATCH void func_800C18FC(void) {
-    SYS_DISPATCH_TASK(D_800C2770, 2, g_Self);
+    SYS_DISPATCH_TASK(D_800C2770, step, g_Self);
 }
 
 MATCH static void Boss_EndDefeat(void) {

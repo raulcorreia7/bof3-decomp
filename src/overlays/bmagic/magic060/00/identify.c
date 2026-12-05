@@ -12,7 +12,7 @@ MATCH void BMagic_IdentifyTask(void) {
     StepHandlers5 handlers;
 
     handlers = g_BMagicIdentifyStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EECA4 */

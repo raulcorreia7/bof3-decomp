@@ -50,7 +50,7 @@ MATCH static void Scene_SparkEmitterRun(void) {
 
 /* func_801F6F48 */
 MATCH void func_801F6F48(void) {
-    SYS_DISPATCH_TASK(D_801FDD48, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDD48, step, g_Self);
 }
 
 MATCH static void func_801F6F8C(void) {
@@ -71,7 +71,7 @@ MATCH static void func_801F6FB0(void) {
 
 /* func_801F700C */
 MATCH static void Scene_RunActorStep_801F700C(void) {
-    SYS_DISPATCH_TASK(D_801FDD50, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDD50, step, g_Self);
 }
 
 MATCH static void func_801F7050(void) {
@@ -147,7 +147,7 @@ MATCH static void Scene_ClearActor(void) {
 
 /* func_801F73C4 */
 MATCH static void Scene_RunActorStep_801F73C4(void) {
-    SYS_DISPATCH_TASK(D_801FDD70, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDD70, step, g_Self);
 }
 
 /* func_801F7408 */
@@ -197,7 +197,7 @@ MATCH static void Scene_EffectEmitterEnd(void) {
 
 /* func_801F75F4 */
 MATCH static void Scene_RunActorStep_801F75F4(void) {
-    SYS_DISPATCH_TASK(D_801FDD8C, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDD8C, step, g_Self);
 }
 
 /* func_801F7638 */
@@ -256,7 +256,7 @@ MATCH static void Scene_BurstColumnLift(void) {
 
 /* func_801F786C */
 MATCH static void Scene_RunActorStep_801F786C(void) {
-    SYS_DISPATCH_TASK(D_801FDDAC, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDDAC, step, g_Self);
 }
 
 /* func_801F78B0 */
@@ -285,7 +285,7 @@ MATCH static void Scene_TurnBurstRight(void) {
 
 /* func_801F79EC */
 MATCH static void Scene_RunActorStep_801F79EC(void) {
-    SYS_DISPATCH_TASK(D_801FDDB4, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDDB4, step, g_Self);
 }
 
 MATCH static void func_801F7A30(void) {
@@ -326,7 +326,7 @@ MATCH static void Scene_RunSparksThenClear(void) {
 
 /* func_801F7B9C */
 MATCH static void Scene_RunActorStep_801F7B9C(void) {
-    SYS_DISPATCH_TASK(D_801FDDC0, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDDC0, step, g_Self);
 }
 
 /* func_801F7BE0 */
@@ -359,7 +359,7 @@ MATCH static void Scene_TurnBurstLeft(void) {
 
 /* func_801F7D28 */
 MATCH static void Scene_RunActorStep_801F7D28(void) {
-    SYS_DISPATCH_TASK(D_801FDDC8, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDDC8, step, g_Self);
 }
 
 MATCH static void func_801F7D6C(void) {
@@ -379,7 +379,7 @@ MATCH static void func_801F7DDC(void) {
 
 /* func_801F7E24 */
 MATCH static void Scene_RunActorStep_801F7E24(void) {
-    SYS_DISPATCH_TASK(D_801FDDD0, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDDD0, step, g_Self);
 }
 
 /* func_801F7E68 */

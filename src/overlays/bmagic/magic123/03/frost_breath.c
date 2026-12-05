@@ -90,7 +90,7 @@ MATCH static void BMagic_FrostBreathStart(void) {
 
 /* func_801EF108 */
 MATCH void func_801EF108(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 2), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 2), step, g_Self);
 }
 
 /* func_801EF14C */

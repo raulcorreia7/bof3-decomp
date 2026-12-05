@@ -8,7 +8,7 @@
 
 /* func_801D0108 */
 MATCH void PlChar_RunNinaAdultRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharNinaAdultRouteModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharNinaAdultRouteModeHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnNinaAdult.h"

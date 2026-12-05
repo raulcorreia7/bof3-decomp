@@ -290,7 +290,7 @@ MATCH static void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
 
 /* func_801EFE48 */
 MATCH static void BMagic_DispatchEffectModeAt5(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 5, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 5, mode, g_Self);
 }
 
 /* func_801EFE8C */

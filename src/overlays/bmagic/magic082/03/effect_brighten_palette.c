@@ -205,7 +205,7 @@ MATCH static void BMagic_SteroidsRingDrawBand(void) {
 
 /* func_801EFD30 */
 MATCH static void BMagic_DispatchEffectStepAt5(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), step, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_CountDownAndStep.h"

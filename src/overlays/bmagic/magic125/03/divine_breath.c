@@ -49,7 +49,7 @@ MATCH static void BMagic_DivineBreathStart(void) {
 
 /* func_801EEF04 */
 MATCH void BMagic_DivineBreathBeamRun(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 2), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 2), step, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x1) == 0) {
             SELF(PartyMember)->unk_5D = (RANDOM_MASK(3)) + 4;
@@ -258,7 +258,7 @@ MATCH void func_801EFAB0(void) {
 
 /* func_801EFB48 */
 MATCH static void BMagic_DispatchEffectModeAt8(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 8), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 8), mode, g_Self);
 }
 
 /* func_801EFB8C */

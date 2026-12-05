@@ -34,7 +34,7 @@ MATCH void Boss_DoNothing_800C18F4(void) {
 
 /* func_800C18FC */
 MATCH void func_800C18FC(void) {
-    SYS_DISPATCH_TASK(D_800C1B6C, 1, g_Self);
+    SYS_DISPATCH_TASK(D_800C1B6C, mode, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_InitEnemy3.h"

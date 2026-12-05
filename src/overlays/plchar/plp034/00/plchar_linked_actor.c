@@ -22,7 +22,7 @@ MATCH s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y) {
 
 /* func_801CFC38 */
 MATCH void PlChar_RunFacingTurnSubMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharFacingTurnSubModeHandlers, 3, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharFacingTurnSubModeHandlers, sub_step, g_Self);
 }
 
 MATCH void func_801CFC7C(void) {

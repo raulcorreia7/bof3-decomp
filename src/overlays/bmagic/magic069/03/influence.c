@@ -227,7 +227,7 @@ MATCH static void BMagic_InfluenceLeftRingApproach(void) {
 /* Runs the mark step that header.step selects from g_BMagicInfluenceMarkStepHandlers. */
 /* func_801EF520 */
 MATCH static void BMagic_InfluenceMarkUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicInfluenceMarkStepHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicInfluenceMarkStepHandlers, step, g_Self);
 }
 
 /* Mark step 0: starts a palette fade on the mark's battler and places the mark's quad at its upper left. */

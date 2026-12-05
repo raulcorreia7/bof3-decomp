@@ -32,7 +32,7 @@ MATCH void Boss_DoNothing_800C18E8(void) {
 
 /* func_800C18F0 */
 MATCH void func_800C18F0(void) {
-    SYS_DISPATCH_TASK(D_800C1B18, 1, g_Self);
+    SYS_DISPATCH_TASK(D_800C1B18, mode, g_Self);
 }
 
 MATCH static void func_800C1934(void) {

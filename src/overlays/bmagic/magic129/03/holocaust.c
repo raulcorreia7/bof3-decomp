@@ -287,7 +287,7 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
 
 /* func_801EFF40 */
 MATCH static void BMagic_DispatchEffectModeAt5(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), mode, g_Self);
 }
 
 /* func_801EFF84 */

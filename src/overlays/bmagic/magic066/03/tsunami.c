@@ -238,7 +238,7 @@ static void BMagic_TsunamiRingDrawQuads(void);
 
 /* func_801EF834 */
 MATCH static void BMagic_DispatchEffectStepAt7(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), step, g_Self);
 }
 
 /* func_801EF878 */

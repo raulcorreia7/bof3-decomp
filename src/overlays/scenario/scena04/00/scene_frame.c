@@ -301,7 +301,7 @@ MATCH void Scene_ClearActor_801F7A64(void) {
 
 /* func_801F7A84 */
 MATCH static void Scene_RunActorMode_801F7A84(void) {
-    SYS_DISPATCH_TASK(D_801FA1E4, 1, g_Self);
+    SYS_DISPATCH_TASK(D_801FA1E4, mode, g_Self);
 }
 
 MATCH void func_801F7AC8(void) {

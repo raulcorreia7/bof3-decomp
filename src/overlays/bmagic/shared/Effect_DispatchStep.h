@@ -4,5 +4,5 @@ MATCH void Effect_DispatchStep(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC10;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }

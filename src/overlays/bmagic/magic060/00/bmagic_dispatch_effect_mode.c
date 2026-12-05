@@ -135,7 +135,7 @@ MATCH static void BMagic_IdentifySquareDraw(void) {
 
 /* func_801F07E8 */
 MATCH static void BMagic_DispatchEffectStepAt11(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 11, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 11, step, g_Self);
 }
 
 /* func_801F082C */

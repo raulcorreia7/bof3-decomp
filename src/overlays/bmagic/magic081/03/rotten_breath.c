@@ -102,7 +102,7 @@ MATCH static void BMagic_RottenBreathCloudRun(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC14;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
 /* func_801EF0B8 */
@@ -168,7 +168,7 @@ MATCH void BMagic_RottenBreathMoteRun(void) {
     StepHandlers4 handlers;
 
     handlers = g_BMagicRottenBreathMoteStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
 /* func_801EF39C */

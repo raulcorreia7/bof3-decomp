@@ -175,7 +175,7 @@ MATCH void BMagic_SuperComboEnd(void) {
 MATCH static void BMagic_SuperComboRunEffect(void) {
     Callback handlers[2] = {BMagic_SuperComboStrikeUpdate, BMagic_SuperComboAfterimageUpdate};
 
-    SYS_DISPATCH_TASK(handlers, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
 /* func_801EF324 */

@@ -49,7 +49,7 @@ MATCH void BMagic_RestTaskB(void) {
     StepHandlers4 handlers;
 
     handlers = g_BMagicRestTaskBStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_StartPaletteFade.h"

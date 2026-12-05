@@ -10,12 +10,12 @@ MATCH void PlChar_RunAnimation(void) {
 
 /* func_801CEC2C */
 MATCH void PlChar_RunPersonalActionMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPersonalActionModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPersonalActionModeHandlers, step, g_Self);
 }
 
 /* func_801CEC70 */
 MATCH void PlChar_RunPersonalActionSubMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPersonalActionSubModeHandlers, 3, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPersonalActionSubModeHandlers, sub_step, g_Self);
 }
 
 MATCH void PlChar_FaceFreeDirection(void) {
