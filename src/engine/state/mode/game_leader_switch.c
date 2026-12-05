@@ -178,8 +178,7 @@ MATCH void Game_LeaderSwitchSpinDarken(void) {
 }
 
 /* func_801B21E8 */
-#ifdef NON_MATCHING
-NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
+MATCH void Game_LeaderSwitchPlaceMembers(void) {
     PartyMember* member;
     s32          i;
     s32          ok;
@@ -187,10 +186,8 @@ NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
     s32          index;
     s32          dx;
     s32          dy;
-    s32          leader_x;
-    s32          leader_y;
     s16          rise;
-    s32          divisor;
+    u8           divisor;
     u8           saved;
     Character*   src;
 
@@ -213,9 +210,12 @@ NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
             if (g_GameState->status.field.flags.unsigned_value & 1) {
                 SELF(PartyMember)->unk_29 = 4;
             }
-            src = g_Characters;
-            src += g_CharSlot[g_GameState->chr.character_id];
-            g_GameState->chr             = *src;
+            /* FAKE: the loop weight on the record copy puts g_GameState in v0 ahead of the character id. */
+            do {
+                src = g_Characters;
+                src += g_CharSlot[g_GameState->chr.character_id];
+                g_GameState->chr = *src;
+            } while (0);
             g_GameState->character_index = g_CharSlot[g_GameState->chr.character_id];
             g_PartyFieldOrder[i]         = g_GameState->chr.character_id;
             if (i != 0) {
@@ -250,18 +250,16 @@ NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
     SELF_SET(g_Game.members);
     g_GameState                    = g_Game.members;
     g_AreaCameraSpeed              = 0x20;
-    leader_x                       = g_Game.members[0].pos.x.fixed;
-    leader_y                       = g_Game.members[0].pos.y.fixed;
-    dx                             = abs(g_AreaScrollTargetCoordX.fixed - leader_x);
-    dy                             = g_AreaScrollTargetCoordY.fixed - leader_y;
-    dy                             = abs(dy);
-    g_AreaScrollTargetCoordX.fixed = leader_x;
-    g_AreaScrollTargetCoordY.fixed = leader_y;
+    dx                             = abs(g_AreaScrollTargetCoordX.fixed - g_Game.members[0].pos.x.fixed);
+    dy                             = abs(g_AreaScrollTargetCoordY.fixed - g_Game.members[0].pos.y.fixed);
+    g_AreaScrollTargetCoordX.fixed = g_Game.members[0].pos.x.fixed;
+    g_AreaScrollTargetCoordY.fixed = g_Game.members[0].pos.y.fixed;
     if (dx < dy) {
         dx = dy;
     }
-    divisor = ((u32)dx >> 13) & BYTE_MASK;
-    rise    = g_Game.members[0].pos.z.part.integer - g_AreaCameraHeight;
+    rise = g_Game.members[0].pos.z.part.integer;
+    rise -= g_AreaCameraHeight;
+    divisor = dx >> 13;
     if (divisor != 0) {
         g_AreaCameraHeightDelta = rise / divisor;
     } else {
@@ -270,9 +268,6 @@ NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
     SELF(PartyMember)->arg.count = 4;
     SELF(PartyMember)->header.step++;
 }
-#else
-INCLUDE_ASM(Game_LeaderSwitchPlaceMembers);
-#endif
 
 /* func_801B26E0 */
 /* Step 3: turns the leader one facing per frame while the timer falls and restores the mode 3 members; advances when arg.count is 0. */
