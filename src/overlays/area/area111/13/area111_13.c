@@ -313,8 +313,8 @@ MATCH static void Area_RelayPlatformAttachAhead(void) {
     u8  party;
     u16 cursor;
 
-    y      = (COORD_INT(g_PartyActors[LOBU(SELF(Actor)->vars[0])].pos.y) - 177) / 2;
-    x      = (COORD_INT(g_PartyActors[LOBU(SELF(Actor)->vars[0])].pos.x) - 11) / 2;
+    y      = (COORD_INT(g_PartyActors[LOBU(SELF(Actor)->args[0])].pos.y) - 177) / 2;
+    x      = (COORD_INT(g_PartyActors[LOBU(SELF(Actor)->args[0])].pos.x) - 11) / 2;
     facing = SELF(Actor)->direction & 7;
     x += D_80181B00[facing][0];
     y += D_80181B00[facing][1];
@@ -395,8 +395,8 @@ MATCH static void func_801F3D3C(void) {
     s32   frames;
     u8    facing;
 
-    target_x.fixed = g_PartyActors[SELF(Actor)->vars[0]].pos.x.fixed;
-    target_y.fixed = g_PartyActors[SELF(Actor)->vars[0]].pos.y.fixed;
+    target_x.fixed = g_PartyActors[SELF(Actor)->args[0]].pos.x.fixed;
+    target_y.fixed = g_PartyActors[SELF(Actor)->args[0]].pos.y.fixed;
     facing         = SELF(Actor)->direction & 7;
     /* The facing step bytes count half cells. */
     COORD_INT(target_x) += D_80181B00[facing][0] << 1;

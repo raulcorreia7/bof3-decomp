@@ -32,26 +32,26 @@ MATCH static void Area_LineEffectAlongZ(void) {
 
     SELF(Actor)->work[3]          = 0;
     SELF(Actor)->vel.x            = TO_COORD(92);
-    SELF(Actor)->vars[0]          = TO_COORD(92);
+    SELF(Actor)->args[0]          = TO_COORD(92);
     SELF(Actor)->vel.y            = TO_COORD_HALF(9);
-    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->vel.x, (SELF(Actor)->vars[1] + SELF(Actor)->vel.y) / 2);
+    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->vel.x, (SELF(Actor)->args[1] + SELF(Actor)->vel.y) / 2);
     Area_LineEffectPushParty(0);
 
     for (i = 0; i < 2; i++) {
-        SELF(Actor)->vars[1]     = SELF(Actor)->vel.y + TO_COORD(2);
+        SELF(Actor)->args[1]     = SELF(Actor)->vel.y + TO_COORD(2);
         SELF(Actor)->pos.x.fixed = SELF(Actor)->vel.x;
         SELF(Actor)->gravity     = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 256);
         SELF(Actor)->vel.z       = SELF(Actor)->gravity;
-        SELF(Actor)->pos.y.fixed = (SELF(Actor)->vel.y + SELF(Actor)->vars[1]) / 2;
-        Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
+        SELF(Actor)->pos.y.fixed = (SELF(Actor)->vel.y + SELF(Actor)->args[1]) / 2;
+        Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
 
         SELF(Actor)->gravity = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 512);
         SELF(Actor)->vel.z   = SELF(Actor)->gravity;
-        Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
-        func_801F3A7C(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
+        Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
+        func_801F3A7C(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
 
-        SELF(Actor)->vel.y = SELF(Actor)->vars[1];
-        SELF(Actor)->vars[1] += TO_COORD(2);
+        SELF(Actor)->vel.y = SELF(Actor)->args[1];
+        SELF(Actor)->args[1] += TO_COORD(2);
     }
 
     if (SYS_TestFlag(g_SceneEventFlags, 0x5C) != 0) {
@@ -67,26 +67,26 @@ MATCH static void Area_LineEffectAlongX(void) {
 
     SELF(Actor)->work[3]          = 0;
     SELF(Actor)->vel.x            = TO_COORD_HALF(61);
-    SELF(Actor)->vars[1]          = TO_COORD(68);
+    SELF(Actor)->args[1]          = TO_COORD(68);
     SELF(Actor)->vel.y            = TO_COORD(68);
-    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample((SELF(Actor)->vel.x + SELF(Actor)->vars[0]) / 2, SELF(Actor)->vel.y);
+    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample((SELF(Actor)->vel.x + SELF(Actor)->args[0]) / 2, SELF(Actor)->vel.y);
     Area_LineEffectPushParty(1);
 
     for (i = 0; i < 2; i++) {
-        SELF(Actor)->vars[0]     = SELF(Actor)->vel.x + TO_COORD(2);
-        SELF(Actor)->pos.x.fixed = (SELF(Actor)->vel.x + SELF(Actor)->vars[0]) / 2;
+        SELF(Actor)->args[0]     = SELF(Actor)->vel.x + TO_COORD(2);
+        SELF(Actor)->pos.x.fixed = (SELF(Actor)->vel.x + SELF(Actor)->args[0]) / 2;
         SELF(Actor)->pos.y.fixed = SELF(Actor)->vel.y;
         SELF(Actor)->gravity     = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 256);
         SELF(Actor)->vel.z       = SELF(Actor)->gravity;
-        Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
+        Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
 
         SELF(Actor)->gravity = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 512);
         SELF(Actor)->vel.z   = SELF(Actor)->gravity;
-        Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
-        func_801F3A7C(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
+        Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
+        func_801F3A7C(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
 
-        SELF(Actor)->vel.x = SELF(Actor)->vars[0];
-        SELF(Actor)->vars[0] += TO_COORD(2);
+        SELF(Actor)->vel.x = SELF(Actor)->args[0];
+        SELF(Actor)->args[0] += TO_COORD(2);
     }
 
     if (SYS_TestFlag(g_SceneEventFlags, 0x5D) == 0) {

@@ -39,10 +39,10 @@ MATCH void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index) {
     } else {
         SELF(Actor)->work[3]                    = 5;
         g_Actors[task_index & BYTE_MASK].unk_7C = 0xC008;
-        SELF(Actor)->vars[0]                    = 0;
+        SELF(Actor)->args[0]                    = 0;
         key_term                                = (VILLAGE_ROOM_SUBTYPE(record_type_index) << 1);
         field_term                              = (RECORD_TYPE_FIELD_2(record_type_index) + 0x11);
-        SELF(Actor)->vars[1]                    = key_term + field_term;
+        SELF(Actor)->args[1]                    = key_term + field_term;
     }
 }
 
@@ -50,8 +50,8 @@ MATCH void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index) {
 MATCH void Fairy_SetLabelRoomType6(u8 task_index, u8 record_type_index) {
     if (D_801F2928[record_type_index] == 0) {
         SELF(Actor)->work[3]                    = 5;
-        SELF(Actor)->vars[0]                    = 1;
-        SELF(Actor)->vars[1]                    = 1;
+        SELF(Actor)->args[0]                    = 1;
+        SELF(Actor)->args[1]                    = 1;
         g_Actors[task_index & BYTE_MASK].unk_7C = 0xCA;
     } else {
         SELF(Actor)->work[3]                    = 1;
@@ -104,8 +104,8 @@ MATCH void Fairy_SetLabelRoomType10(u8 task_index, u8 record_type_index) {
         g_Actors[task_index & BYTE_MASK].unk_7C = (D_801F2928[record_type_index] + 0xCF);
     } else {
         SELF(Actor)->work[3]                    = 5;
-        SELF(Actor)->vars[0]                    = 6;
-        SELF(Actor)->vars[1]                    = 0;
+        SELF(Actor)->args[0]                    = 6;
+        SELF(Actor)->args[1]                    = 0;
         g_Actors[task_index & BYTE_MASK].unk_7C = 0xCB;
     }
 }
@@ -154,7 +154,7 @@ MATCH static s32 Fairy_StartCommu01Scene(u8* active_ui) {
  * the table base (D_801457AB-8) and loses the retail addiu/sll pair. */
 /* func_801F12C8 */
 MATCH static s32 Fairy_StockShopFromJob(volatile Actor* slot) {
-    g_GameShopStock[slot->vars[1]].item_count = D_801457AB[(g_FairyJobs[slot->work[2]].type - 1) << 3];
+    g_GameShopStock[slot->args[1]].item_count = D_801457AB[(g_FairyJobs[slot->work[2]].type - 1) << 3];
     return 0;
 }
 

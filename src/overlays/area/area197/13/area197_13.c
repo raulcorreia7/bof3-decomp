@@ -187,7 +187,7 @@ MATCH static void Area_ChimeraDrawDot(Actor* actor) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
     {
         Coord cell_x = {actor->vel.z};
-        Coord cell_y = {actor->vars[0]};
+        Coord cell_y = {actor->args[0]};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, -2, sizeof(DR_MODE));
     }
@@ -199,7 +199,7 @@ MATCH static void Area_ChimeraDrawDot(Actor* actor) {
     setRGB0(tile, 0, actor->work[0], actor->work[0]);
     {
         Coord cell_x = {actor->vel.z};
-        Coord cell_y = {actor->vars[0]};
+        Coord cell_y = {actor->args[0]};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, -2, sizeof(TILE_1));
     }

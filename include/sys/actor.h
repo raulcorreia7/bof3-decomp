@@ -220,8 +220,8 @@ typedef struct Actor {
     u8              counter;      /* 0x0A */
     ActorRole       param;        /* 0x0B */
     Vec3S32         vel;          /* 0x0C added to x, y and z each step; z is the signed vertical speed */
-    /* The two free variables of the routine that owns the actor, beside the byte cells work[4]; each routine uses them for its own purpose (commu00 calls them variant_arg_0 and variant_arg_1: the attach step's party actor to sit on and offset row). */
-    s32             vars[2];           /* 0x18 */
+    /* The two arguments the spawner gives the routine that owns the actor, beside the scratch cells work[4] (commu00: the party actor to sit on and the offset row). */
+    s32             args[2];           /* 0x18 */
     s32             gravity;           /* 0x20 added to vz each step */
     u8              active_flags;      /* 0x24 - ActorActiveFlags; bit 0x40 marks a usable row */
     u8              sheet_page;        /* 0x25 - sprite: texture page of the sheet (Party_MemberLoadSprite) */
@@ -284,7 +284,7 @@ ASSERT_OFFSET(Actor, header, 0x00);
 ASSERT_OFFSET(Actor, direction, 0x08);
 ASSERT_OFFSET(Actor, param, 0x0B);
 ASSERT_OFFSET(Actor, vel, 0x0C);
-ASSERT_OFFSET(Actor, vars, 0x18);
+ASSERT_OFFSET(Actor, args, 0x18);
 ASSERT_OFFSET(Actor, gravity, 0x20);
 ASSERT_OFFSET(Actor, active_flags, 0x24);
 ASSERT_OFFSET(Actor, pos, 0x34);

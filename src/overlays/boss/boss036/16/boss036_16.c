@@ -58,7 +58,7 @@ MATCH void func_800C1A98(void) {
     Actor* work = SELF(Actor);
 
     work->pos.x.fixed -= work->vel.x;
-    if (work->pos.x.fixed == work->vars[0]) {
+    if (work->pos.x.fixed == work->args[0]) {
         work->header.step++;
     }
     func_801E30F8();

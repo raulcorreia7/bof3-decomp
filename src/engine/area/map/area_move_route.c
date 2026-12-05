@@ -128,7 +128,7 @@ MATCH static void func_801AC0A0(s8 tuning_delta) {
 
     arg  = tuning_delta;
     step = arg;
-    Area_GetActorSelectorPos((VECTOR*)buf, LOBU(SELF(Actor)->vars[0]), LOBU(SELF(Actor)->vars[1]));
+    Area_GetActorSelectorPos((VECTOR*)buf, LOBU(SELF(Actor)->args[0]), LOBU(SELF(Actor)->args[1]));
     next = step;
     if (arg == 0) {
         next = 1;
@@ -193,17 +193,17 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     reached_y                     = 0;
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     reached_x                     = 0;
-    if ((SELF(Actor)->vars[0] + SELF(Actor)->vars[1]) == 0) {
+    if ((SELF(Actor)->args[0] + SELF(Actor)->args[1]) == 0) {
         g_CurrentActor->walk_dest_x = SELF(Actor)->pos.x.fixed + (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x << 1) * (distance & BYTE_MASK);
         g_CurrentActor->walk_dest_y = SELF(Actor)->pos.y.fixed + (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y << 1) * (distance & BYTE_MASK);
         if ((ease_in & BYTE_MASK) != 0) {
-            SELF(Actor)->vars[0] = step_x >> (distance & BYTE_MASK);
-            SELF(Actor)->vars[1] = step_y >> (distance & BYTE_MASK);
+            SELF(Actor)->args[0] = step_x >> (distance & BYTE_MASK);
+            SELF(Actor)->args[1] = step_y >> (distance & BYTE_MASK);
             SELF(Actor)->vel.x   = 0;
             SELF(Actor)->vel.y   = 0;
         } else {
-            SELF(Actor)->vars[0] = -(step_x >> (distance & BYTE_MASK));
-            SELF(Actor)->vars[1] = -(step_y >> (distance & BYTE_MASK));
+            SELF(Actor)->args[0] = -(step_x >> (distance & BYTE_MASK));
+            SELF(Actor)->args[1] = -(step_y >> (distance & BYTE_MASK));
             SELF(Actor)->vel.x   = step_x;
             SELF(Actor)->vel.y   = step_y;
         }
@@ -211,8 +211,8 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     }
     SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
     SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
-    SELF(Actor)->vel.x += SELF(Actor)->vars[0];
-    SELF(Actor)->vel.y += SELF(Actor)->vars[1];
+    SELF(Actor)->vel.x += SELF(Actor)->args[0];
+    SELF(Actor)->vel.y += SELF(Actor)->args[1];
     delta = SELF(Actor)->vel.y;
     if (SELF(Actor)->work[3] == 0x0A) {
         pos_x = SELF(Actor)->pos.x.fixed;
@@ -256,8 +256,8 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
         SELF(Actor)->pos.y.fixed = g_CurrentActor->walk_dest_y;
         SELF(Actor)->vel.x       = step_x;
         SELF(Actor)->vel.y       = step_y;
-        SELF(Actor)->vars[1]     = 0;
-        SELF(Actor)->vars[0]     = 0;
+        SELF(Actor)->args[1]     = 0;
+        SELF(Actor)->args[0]     = 0;
         return 0;
     }
     return 1;
@@ -276,8 +276,8 @@ MATCH void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value
         SELF(Actor)->header.mode = mode_byte;
         slot                     = SELF(Actor);
         if (slot->header.mode == ACTOR_MODE_ATTACH) {
-            slot->vars[0] = value_18 & BYTE_MASK;
-            slot->vars[1] = value_1C & BYTE_MASK;
+            slot->args[0] = value_18 & BYTE_MASK;
+            slot->args[1] = value_1C & BYTE_MASK;
             if (cursor_state->move_mode != 0) {
                 func_801AC0A0(extra_value);
             }
@@ -290,8 +290,8 @@ MATCH void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value
         if ((mode_byte & BYTE_MASK) == 7) {
             SELF(Actor)->header.step = 1;
             slot                     = SELF(Actor);
-            slot->vars[0]            = value_18 & BYTE_MASK;
-            slot->vars[1]            = value_1C & BYTE_MASK;
+            slot->args[0]            = value_18 & BYTE_MASK;
+            slot->args[1]            = value_1C & BYTE_MASK;
             if (cursor_state->move_mode != 0) {
                 func_801AC0A0(extra_value);
                 cursor_state->steps = 1;

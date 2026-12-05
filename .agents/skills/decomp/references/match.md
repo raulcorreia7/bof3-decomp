@@ -95,6 +95,7 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    - a sound ID loaded before panel setup: a plain local still lets GCC sink the load; the `a0` argument pin and `FAKE_BARRIER()` preserve its order relative to the panel number (`Menu_SkillInkChooseCommand`).
    - a cached pad word with `FAKE_OPAQUE()` before masking it keeps the mask in the call delay slot; hiding a pointer after loading it preserves the same base across a call (`Battle_ChooseAbility`).
    - a pointer local per block, not one shared across the function: it lands in `a2` where retail has `v0`.
+   - `row = (entry = table.rows[index]);` with `entry` never read again: the extra pseudo moves the row base after the argument setup, a scheduling tie that no statement order, fence, width or pin moved (`Menu_DrawButtonConfigRow`, found by the permuter).
    - `dx = (dx < dy) ? dy : dx`, not `if (dx < dy) dx = dy`: the next `abs()` allocates differently.
    - a flag computed through a local keeps `xori` where the inline ternary folds to `li`/`beq`.
    - a `Coord` parameter by value, its half updated in place: the frame is 8-16 bytes over.

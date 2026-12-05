@@ -163,11 +163,12 @@ NON_MATCHING void Area_DrawGridActors(void) {
             Area_CellDrawLayer(scene);
         }
         if (g_AreaDrawFlags & AREA_DRAW_APPEND_AREA_PRIMITIVES) {
-            word = (u32)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].head;
-            if (word != 0) {
+            word   = (u32)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].head;
+            merged = word;
+            if (merged != 0) {
                 u32** slot = &g_GfxOTHeads[g_AreaDrawMode];
                 u32*  head = *slot;
-                setaddr(head, word);
+                setaddr(head, merged);
                 *slot = (u32*)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].tail;
             }
         }

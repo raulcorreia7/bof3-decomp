@@ -21,8 +21,8 @@ MATCH void Party_FollowerStart(void) {
     actor               = SELF(Actor);
     actor->work[3]      = actor->work[2] - 1;
     work2               = SELF(Actor);
-    actor->vars[0]      = 0;
-    actor->vars[1]      = 0;
+    actor->args[0]      = 0;
+    actor->args[1]      = 0;
     actor->gravity      = 0;
     work2->option_flags = 0;
 
