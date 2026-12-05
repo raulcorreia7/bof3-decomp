@@ -5834,9 +5834,9 @@ NON_MATCHING void Fishing_SpawnFish(void) {
             }
             fish->roll_90 = value;
             /* FAKE: the type offset goes through walk; the permuter found it brings the frame to retail 0x30. */
-            ROW_VALUE  = FISH_TYPES[SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE] * (ROW_ROLL * 10 / LIMIT_TABLE[walk = SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE]) / 10;
-            ROW_VALUE2 = ROW_VALUE;
-            type       = SELF(Actor)->vars[3];
+            ROW_VALUE     = FISH_TYPES[SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE] * (ROW_ROLL * 10 / LIMIT_TABLE[walk = SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE]) / 10;
+            ROW_VALUE2    = ROW_VALUE;
+            type          = SELF(Actor)->vars[3];
             if (type != 0x15 && ROW_ROLL == LIMIT_TABLE[type * FISHING_TYPE_STRIDE]) {
                 table = &LIMIT_TABLE[type * FISHING_TYPE_STRIDE];
                 limit = *table;
