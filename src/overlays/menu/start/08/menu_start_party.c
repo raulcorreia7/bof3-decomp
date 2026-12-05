@@ -606,7 +606,7 @@ MATCH static void Menu_OpenFormation(void) {
                     panel->v.formation.index = group_base + panel_index;
                     panel->active            = 1;
                     panel->pos.vy            = row * 0x36 + 0x3E;
-                    panel->v.work[3]         = panel_index;
+                    panel->v.vars[3]         = panel_index;
                     panel->v.formation.blink = 0;
                     panel->u.addr.unk_10     = 0xE00;
                 } else {

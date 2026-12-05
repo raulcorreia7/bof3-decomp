@@ -123,7 +123,7 @@ MATCH static void Area_BlackShipLaunchRise(void) {
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if ((timer & BYTE_MASK) == 0) {
         SELF(Actor)->timer   = 0x20;
-        SELF(Actor)->work[3] = 0;
+        SELF(Actor)->vars[3] = 0;
         SELF(Actor)->header.mode += 1;
         Area_ClearWorkColumn();
         SELF(Actor)->pos.x.fixed = SELF(Actor)->angle.x;
@@ -155,8 +155,8 @@ MATCH static void Area_BlackShipLaunchFly(void) {
     u8     frame;
     u8     remaining;
 
-    frame                = SELF(Actor)->work[3];
-    SELF(Actor)->work[3] = frame + 1;
+    frame                = SELF(Actor)->vars[3];
+    SELF(Actor)->vars[3] = frame + 1;
     if (!(frame & 3)) {
         Area_ClaimSpawnSlot();
     }
@@ -167,7 +167,7 @@ MATCH static void Area_BlackShipLaunchFly(void) {
     task->vel.x -= 0x800;
     task->vel.y -= 0x200;
     task->args[0] += task->vel.x;
-    task->work[0] -= 4;
+    task->vars[0] -= 4;
     task->args[1] += task->vel.y;
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
@@ -181,8 +181,8 @@ MATCH static void Area_BlackShipLaunchFlyWait(void) {
     u8 mode;
     u8 count;
 
-    count                = SELF(Actor)->work[3];
-    SELF(Actor)->work[3] = count + 1;
+    count                = SELF(Actor)->vars[3];
+    SELF(Actor)->vars[3] = count + 1;
     if (!(count & 0x3)) {
         Area_ClaimSpawnSlot();
     }
@@ -195,7 +195,7 @@ MATCH static void Area_BlackShipLaunchFlyWait(void) {
         }
         ACTOR_COUNT_DOWN(SELF(Actor), mode, timer);
         if (!(mode & BYTE_MASK)) {
-            SELF(Actor)->work[0] = 0x80;
+            SELF(Actor)->vars[0] = 0x80;
             SELF(Actor)->header.mode += 1;
         }
     }

@@ -196,7 +196,7 @@ static inline void BMagic_ResetLocalWork(void) {
     SELF(PartyMember)->header.mode  = 0;
     SELF(PartyMember)->header.step  = 0;
     SELF(PartyMember)->sub.step     = 0;
-    SELF(PartyMember)->pick.work    = 0;
+    SELF(PartyMember)->pick.vars    = 0;
 }
 
 /* Free every row of the image's effect slot table, counting with `i`. */

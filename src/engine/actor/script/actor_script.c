@@ -12,7 +12,7 @@ MATCH void Script_CopyRecord(u32 record_index, u8* staging, u32 size) {
 
     Actor_SelectSprite(record_index & BYTE_MASK);
     count     = size & HALF_MASK;
-    copy_size = count * SELF(Actor)->work[2];
+    copy_size = count * SELF(Actor)->vars[2];
     dest      = staging + copy_size;
     i         = 0;
     if (count != 0) {

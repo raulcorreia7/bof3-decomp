@@ -272,7 +272,7 @@ MATCH void func_801D3320(MenuPanelTask* task) {
             shade = 7;
             flag  = 1;
         }
-        if (i != task->v.work[2]) {
+        if (i != task->v.vars[2]) {
             UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 0x1A)), shade, 0, D_801D9798[i], MEM_PTR(u8, task->item_table)[i], flag);
         } else {
             if (MEM_PTR(u8, task->item_table)[i] != 0) {

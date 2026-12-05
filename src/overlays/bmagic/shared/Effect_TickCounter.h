@@ -11,6 +11,6 @@ MATCH void Effect_TickCounter(void) {
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
         SELF(PartyMember)->sub.step     = 0;
-        SELF(PartyMember)->pick.work    = 0;
+        SELF(PartyMember)->pick.vars    = 0;
     }
 }

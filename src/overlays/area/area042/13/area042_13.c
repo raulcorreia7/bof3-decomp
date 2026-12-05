@@ -86,7 +86,7 @@ MATCH static void Area_BeamBarrierDrawLine(s32* first, s32* second) {
     SetSemiTrans(line, 0);
     Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
     Camera_ProjectPoint(second, (DVECTOR*)&line->x1);
-    setRGB0(line, D_801F52C4[SELF(Actor)->work[3] * 3], D_801F52C5[SELF(Actor)->work[3] * 3], D_801F52C6[SELF(Actor)->work[3] * 3]);
+    setRGB0(line, D_801F52C4[SELF(Actor)->vars[3] * 3], D_801F52C5[SELF(Actor)->vars[3] * 3], D_801F52C6[SELF(Actor)->vars[3] * 3]);
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(LINE_F2));
     angle   = ratan2(line->y1 - line->y0, line->x1 - line->x0);
     size[0] = 64;
@@ -120,8 +120,8 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
     PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
            y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
-    setRGB0(prim, D_801F52C4[3 * SELF(Actor)->work[3]], D_801F52C5[3 * SELF(Actor)->work[3]], D_801F52C6[3 * SELF(Actor)->work[3]]);
-    setRGB1(prim, D_801F52C4[(s16)(3 * SELF(Actor)->work[3])], D_801F52C5[(s16)(3 * SELF(Actor)->work[3])], D_801F52C6[(s16)(3 * SELF(Actor)->work[3])]);
+    setRGB0(prim, D_801F52C4[3 * SELF(Actor)->vars[3]], D_801F52C5[3 * SELF(Actor)->vars[3]], D_801F52C6[3 * SELF(Actor)->vars[3]]);
+    setRGB1(prim, D_801F52C4[(s16)(3 * SELF(Actor)->vars[3])], D_801F52C5[(s16)(3 * SELF(Actor)->vars[3])], D_801F52C6[(s16)(3 * SELF(Actor)->vars[3])]);
     setRGB2(prim, 0, 0, 0);
     setRGB3(prim, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));
@@ -373,7 +373,7 @@ MATCH static s32 Scene_EventBegin(void) {
             D_801F56F8 = 0;
         }
         for (i = 0; i < ACTOR_COUNT; i++) {
-            if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && g_Actors[i].work[3] == 9 && (u8)(g_Actors[i].work[2] - 0x5C) < 3 && SYS_TestFlag(D_80144FC4, D_801F56F8 + 0x5C)) {
+            if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && g_Actors[i].vars[3] == 9 && (u8)(g_Actors[i].vars[2] - 0x5C) < 3 && SYS_TestFlag(D_80144FC4, D_801F56F8 + 0x5C)) {
                 g_Self = &g_Actors[i];
                 Script_Select(1);
                 g_Self = g_CurrentActor;

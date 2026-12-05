@@ -16,7 +16,7 @@ MATCH static void Area_DragnierStart(void) {
     Actor* actor;
 
     actor           = SELF(Actor);
-    actor->work[3]  = g_AreaDrawFlags;
+    actor->vars[3]  = g_AreaDrawFlags;
     g_AreaDrawFlags = AREA_DRAW_SORTED_RECORDS | 0x2 | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES;
     func_801F2E18();
     D_801F4960 = 0;
@@ -44,7 +44,7 @@ MATCH static void Area_DragnierRestoreDrawFlags(void) {
     Actor* actor;
 
     actor           = SELF(Actor);
-    g_AreaDrawFlags = actor->work[3];
+    g_AreaDrawFlags = actor->vars[3];
     actor->header.mode += 1;
 }
 

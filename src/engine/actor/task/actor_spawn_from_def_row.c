@@ -46,7 +46,7 @@ MATCH void Actor_SpawnFromDefRow(u8* script) {
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(work->pos.x.fixed, y);
     SELF(Actor)->header.mode      = script[5];
     SELF(Actor)->header.step      = script[7];
-    SELF(Actor)->work[3]          = script[0] >> 4;
+    SELF(Actor)->vars[3]          = script[0] >> 4;
     SELF(Actor)->gravity          = 0;
     SELF(Actor)->args[1]          = 0;
     SELF(Actor)->args[0]          = 0;

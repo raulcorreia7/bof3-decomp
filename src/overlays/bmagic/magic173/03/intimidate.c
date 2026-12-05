@@ -77,40 +77,40 @@ MATCH static void BMagic_IntimidateStreakPlace(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     battler_index             = g_Battle.active_battler;
     if (battler_index < BATTLE_PARTY_CHARACTERS_COUNT) {
-        SELF(PartyMember)->work[0] = 0x4000;
-        SELF(PartyMember)->work[1] = 0;
-        SELF(PartyMember)->work[2] = 0xC00000;
+        SELF(PartyMember)->vars[0] = 0x4000;
+        SELF(PartyMember)->vars[1] = 0;
+        SELF(PartyMember)->vars[2] = 0xC00000;
     } else {
         type = g_BattleEnemyBattlers[battler_index - BATTLE_PARTY_CHARACTERS_COUNT].enemy_id.byte.type;
         switch (type) {
             case 0x61:
-                SELF(PartyMember)->work[0] = 0x38000;
-                SELF(PartyMember)->work[1] = 0;
-                SELF(PartyMember)->work[2] = 0;
+                SELF(PartyMember)->vars[0] = 0x38000;
+                SELF(PartyMember)->vars[1] = 0;
+                SELF(PartyMember)->vars[2] = 0;
                 break;
             case 0x6C:
                 member = SELF(PartyMember);
                 if (member->facing & 2) {
-                    member->work[0] = 0x20000;
+                    member->vars[0] = 0x20000;
                 } else {
-                    member->work[0] = 0x30000;
+                    member->vars[0] = 0x30000;
                 }
-                member->work[1] = 0;
-                member->work[2] = 0x800000;
+                member->vars[1] = 0;
+                member->vars[2] = 0x800000;
                 break;
             default:
-                SELF(PartyMember)->work[0] = 0x10000;
-                SELF(PartyMember)->work[1] = 0;
-                SELF(PartyMember)->work[2] = 0x800000;
+                SELF(PartyMember)->vars[0] = 0x10000;
+                SELF(PartyMember)->vars[1] = 0;
+                SELF(PartyMember)->vars[2] = 0x800000;
                 break;
         }
     }
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->work[2];
-    SELF(PartyMember)->work[0]     = ratan2(target->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, target->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
-    SELF(PartyMember)->work[1]     = 0;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->vars[2];
+    SELF(PartyMember)->vars[0]     = ratan2(target->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, target->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->vars[1]     = 0;
     Battle_ProjectRange();
     BMagic_Trail[SELF(PartyMember)->pick.variant][0].vx = SELF(PartyMember)->screen_x.value;
     BMagic_Trail[SELF(PartyMember)->pick.variant][0].vy = SELF(PartyMember)->screen_y.value;
@@ -138,19 +138,19 @@ MATCH static void BMagic_IntimidateStreakFly(void) {
     target = g_Battle.selected_actor;
     setVector(&pos, (target->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (target->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (target->pos.z.fixed + 0x800000) >> 17);
     Battle_StepRangeToward(pos, 0xC0);
-    SELF(PartyMember)->work[1] = SELF(PartyMember)->work[0];
-    SELF(PartyMember)->work[0] = ratan2(target->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, target->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->vars[0] = ratan2(target->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, target->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
     if (func_800AF66C((BattleRange*)target, 0x8000) != 0) {
         SELF(PartyMember)->pos.x.fixed = target->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = target->pos.y.fixed;
         SELF(PartyMember)->header.step++;
     } else {
-        diff                       = (SELF(PartyMember)->work[1] & ANGLE_MASK) - (SELF(PartyMember)->work[0] & ANGLE_MASK);
-        SELF(PartyMember)->work[1] = diff;
+        diff                       = (SELF(PartyMember)->vars[1] & ANGLE_MASK) - (SELF(PartyMember)->vars[0] & ANGLE_MASK);
+        SELF(PartyMember)->vars[1] = diff;
         if (diff < 0) {
-            SELF(PartyMember)->work[1] = ~diff + 1;
+            SELF(PartyMember)->vars[1] = ~diff + 1;
         }
-        if ((u32)(SELF(PartyMember)->work[1] - 0x601) < 0x3FF) {
+        if ((u32)(SELF(PartyMember)->vars[1] - 0x601) < 0x3FF) {
             SELF(PartyMember)->pos.x.fixed = target->pos.x.fixed;
             SELF(PartyMember)->pos.y.fixed = target->pos.y.fixed;
             SELF(PartyMember)->header.step++;

@@ -3,24 +3,24 @@
 
 /* func_801B32D0 */
 MATCH void Area_ClimbMount(void) {
-    g_AreaClimbMountStepHandlers[SELF(Actor)->work[0]]();
+    g_AreaClimbMountStepHandlers[SELF(Actor)->vars[0]]();
 }
 
 /* func_801B3314 */
 /* Mount phase 0: begins the approach, scrolls the area for the leader and moves to phase 1. */
 MATCH void Area_ClimbMountApproachBeginStep(void) {
     Area_ClimbMountApproachBegin();
-    if ((SELF(Actor)->work[2] == 0) && ((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0) {
+    if ((SELF(Actor)->vars[2] == 0) && ((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0) {
         Area_ScrollUpdateWalk();
     }
-    SELF(Actor)->work[0] = 1;
+    SELF(Actor)->vars[0] = 1;
 }
 
 /* func_801B3388 */
 /* Mount phase 1: runs the approach and moves to phase 2 when it ends. */
 MATCH void Area_ClimbMountApproachStep(void) {
     if (Area_ClimbMountApproach() & BYTE_MASK) {
-        SELF(Actor)->work[0] = 2;
+        SELF(Actor)->vars[0] = 2;
     }
 }
 
@@ -28,7 +28,7 @@ MATCH void Area_ClimbMountApproachStep(void) {
 /* Mount phase 2: runs the turn and moves to phase 3 when it ends. */
 MATCH void Area_ClimbMountTurnStep(void) {
     if (Area_ClimbMountTurn() & BYTE_MASK) {
-        SELF(Actor)->work[0] = 3;
+        SELF(Actor)->vars[0] = 3;
     }
 }
 
@@ -36,7 +36,7 @@ MATCH void Area_ClimbMountTurnStep(void) {
 /* Mount phase 3: waits out the turn animation and moves to phase 4. */
 MATCH void Area_ClimbMountTurnWaitStep(void) {
     if (Area_ClimbMountTurnWait() & BYTE_MASK) {
-        SELF(Actor)->work[0] = 4;
+        SELF(Actor)->vars[0] = 4;
     }
 }
 
@@ -45,7 +45,7 @@ MATCH void Area_ClimbMountTurnWaitStep(void) {
 MATCH void Area_ClimbMountLowerStep(void) {
     if (Area_ClimbMountLower() & BYTE_MASK) {
         SELF(Actor)->header.step = 2;
-        SELF(Actor)->work[0]     = 0;
+        SELF(Actor)->vars[0]     = 0;
     }
 }
 
@@ -67,7 +67,7 @@ MATCH void Area_ClimbLadder(void) {
 
 /* func_801B3540 */
 MATCH void Area_ClimbDismount(void) {
-    Callback handler = g_AreaClimbDismountStepHandlers[SELF(Actor)->work[0]];
+    Callback handler = g_AreaClimbDismountStepHandlers[SELF(Actor)->vars[0]];
     handler();
 }
 
@@ -75,14 +75,14 @@ MATCH void Area_ClimbDismount(void) {
 /* Dismount phase 0: begins the dismount and moves to phase 1. */
 MATCH void Area_ClimbDismountBeginStep(void) {
     Area_ClimbDismountBegin();
-    SELF(Actor)->work[0] = 1;
+    SELF(Actor)->vars[0] = 1;
 }
 
 /* func_801B35B0 */
 /* Dismount phase 1: runs the rise and moves to phase 2 when it ends. */
 MATCH void Area_ClimbDismountRiseStep(void) {
     if (Area_ClimbDismountRise() & BYTE_MASK) {
-        SELF(Actor)->work[0] = 2;
+        SELF(Actor)->vars[0] = 2;
     }
 }
 
@@ -90,10 +90,10 @@ MATCH void Area_ClimbDismountRiseStep(void) {
 /* Dismount phase 2: begins the exit, scrolls the area for the leader and moves to phase 3. */
 MATCH void Area_ClimbDismountExitBeginStep(void) {
     if (Area_ClimbDismountExitBegin() & BYTE_MASK) {
-        if ((SELF(Actor)->work[2] == 0) && ((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0) {
+        if ((SELF(Actor)->vars[2] == 0) && ((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0) {
             Area_ScrollUpdateWalk();
         }
-        SELF(Actor)->work[0] = 3;
+        SELF(Actor)->vars[0] = 3;
     }
 }
 
@@ -141,7 +141,7 @@ MATCH void Area_SearchGive(void) {
     u8     actor_slot;
     u32*   spawn_count;
 
-    if (SYS_TestFlag(D_80144FC4, g_Actors[g_Game.current->status.field.slot].work[2]) != 0) {
+    if (SYS_TestFlag(D_80144FC4, g_Actors[g_Game.current->status.field.slot].vars[2]) != 0) {
         UI_MessageRequest(MSG_SYSTEM_NOTHING_FOUND);
     } else {
         packed   = g_Actors[g_Game.current->status.field.slot].args[0];
@@ -150,7 +150,7 @@ MATCH void Area_SearchGive(void) {
         low      = selector;
         if (low == GAME_NONE) {
             Game_RewardZenny((high & BYTE_MASK) * 0x28);
-            current_type = g_Actors[g_Game.current->status.field.slot].work[2];
+            current_type = g_Actors[g_Game.current->status.field.slot].vars[2];
             if (current_type != low) {
                 SYS_SetFlag(D_80144FC4, current_type);
             }
@@ -165,7 +165,7 @@ MATCH void Area_SearchGive(void) {
             } while ((index & BYTE_MASK) < 0xCU);
             D_801490E4[0] = 0;
             if (Item_Add(selector, high & BYTE_MASK, 1, 0) & BYTE_MASK) {
-                type = g_Actors[g_Game.current->status.field.slot].work[2];
+                type = g_Actors[g_Game.current->status.field.slot].vars[2];
                 if (type != GAME_NONE) {
                     SYS_SetFlag(D_80144FC4, type);
                 }

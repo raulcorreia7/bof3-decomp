@@ -36,7 +36,7 @@ MATCH void Actor_SpawnFromRecord(u8* script) {
     SELF(Actor)->header.mode      = script[0xA];
     SELF(Actor)->header.step      = script[0xC];
     SELF(Actor)->direction        = script[0] & 0xF;
-    SELF(Actor)->work[3]          = script[0] >> 4;
+    SELF(Actor)->vars[3]          = script[0] >> 4;
 
     FIELD(u16, &D_80146914, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[4];
     FIELD(s16, &D_80146916, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[5];
@@ -95,7 +95,7 @@ MATCH void Actor_SpawnNoRoute(u8* script) {
     SELF(Actor)->header.mode      = script[0xA];
     SELF(Actor)->header.step      = script[0xC];
     SELF(Actor)->direction        = script[0] & 0xF;
-    SELF(Actor)->work[3]          = script[0] >> 4;
+    SELF(Actor)->vars[3]          = script[0] >> 4;
 
     FIELD(u16, &D_80146914, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[4];
     FIELD(s16, &D_80146916, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[5];
@@ -157,7 +157,7 @@ MATCH void Actor_SpawnBlocker(u8* script) {
         dist_record->header.mode                                                       = data[0x8];
         SELF(Actor)->header.step                                                       = data[0xA];
         SELF(Actor)->direction                                                         = data[0] & 0xF;
-        SELF(Actor)->work[3]                                                           = data[0] >> 4;
+        SELF(Actor)->vars[3]                                                           = data[0] >> 4;
         g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                                  = 0xFFFF;
         g_Actors[g_ScratchPad.cells.halves[0]].unk_78                                  = data[0x9];
         g_Actors[g_ScratchPad.cells.halves[0]].action_index                            = 0x7F;
@@ -231,7 +231,7 @@ MATCH void Actor_SpawnAttached(u8* script) {
     SELF(Actor)->args[0]          = script[0x11];
     SELF(Actor)->args[1]          = script[0x12];
     SELF(Actor)->direction        = script[0] & 0xF;
-    SELF(Actor)->work[3]          = script[0] >> 4;
+    SELF(Actor)->vars[3]          = script[0] >> 4;
 
     FIELD(u16, &D_80146914, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[4];
     FIELD(s16, &D_80146916, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[5];
@@ -288,7 +288,7 @@ MATCH void Actor_SpawnVoiced(u8* script) {
     g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
 
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
-    SELF(Actor)->work[3]          = script[0] >> 4;
+    SELF(Actor)->vars[3]          = script[0] >> 4;
     SELF(Actor)->direction        = script[0] & 0xF;
     SELF(Actor)->header.mode      = script[0xA];
     SELF(Actor)->header.step      = script[0xC];
@@ -352,7 +352,7 @@ MATCH void Actor_SpawnWithAction(u8* script) {
     SELF(Actor)->header.mode      = script[0xA];
     SELF(Actor)->header.step      = script[0xC];
     SELF(Actor)->direction        = script[0] & 0xF;
-    SELF(Actor)->work[3]          = script[0] >> 4;
+    SELF(Actor)->vars[3]          = script[0] >> 4;
 
     /* The headers declare the per-slot columns D_80146914 and D_80146916 as scalars. */
     FIELD(u16, &D_80146914, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[4];
@@ -409,7 +409,7 @@ MATCH void Actor_SpawnBattleEntry(u8* script) {
     SELF(Actor)->header.mode      = script[9];
     SELF(Actor)->header.step      = script[0xB];
     SELF(Actor)->direction        = script[0] & 0xF;
-    SELF(Actor)->work[3]          = script[0] >> 4;
+    SELF(Actor)->vars[3]          = script[0] >> 4;
 
     FIELD(u16, &D_80146914, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[3];
     FIELD(s16, &D_80146916, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[4];
@@ -471,7 +471,7 @@ MATCH void Actor_SpawnPartyFromRecord(u8* script) {
 
         SELF(Actor)->header.step                       = script[0xA];
         SELF(Actor)->direction                         = script[0] & 0xF;
-        SELF(Actor)->work[3]                           = script[0] >> 4;
+        SELF(Actor)->vars[3]                           = script[0] >> 4;
         FIELD(u16, &D_80146914, *counter * ACTOR_SIZE) = script[2];
         FIELD(s16, &D_80146916, *counter * ACTOR_SIZE) = script[3];
         FIELD(u16, D_80146904, *counter * ACTOR_SIZE)  = (u16)(script[0xD] | (script[0xC] << 8));

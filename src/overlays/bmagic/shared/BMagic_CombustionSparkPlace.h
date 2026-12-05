@@ -7,10 +7,10 @@ MATCH void BMagic_CombustionSparkPlace(void) {
 
     r                              = rand();
     direction                      = SELF(PartyMember)->param.tick;
-    SELF(PartyMember)->work[0]     = (r & 0x7) + 8;
+    SELF(PartyMember)->vars[0]     = (r & 0x7) + 8;
     *angle                         = direction << 9;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(*angle) * SELF(PartyMember)->work[0]);
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(*angle) * SELF(PartyMember)->work[0]);
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(*angle) * SELF(PartyMember)->vars[0]);
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(*angle) * SELF(PartyMember)->vars[0]);
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     SELF(PartyMember)->arg.count   = 8;
     SELF(PartyMember)->timer       = 16;

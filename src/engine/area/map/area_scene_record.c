@@ -56,7 +56,7 @@ MATCH s8 Area_FindOverlappingActor(void) {
         if (!(g_Actors[i].active_flags & ACTOR_ACTIVE_READY)) {
             continue;
         }
-        if (g_Actors[i].work[3] != 0xA) {
+        if (g_Actors[i].vars[3] != 0xA) {
             continue;
         }
         if (&g_Actors[i] == (Actor*)self) {

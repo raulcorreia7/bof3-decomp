@@ -12,11 +12,11 @@ MATCH void func_801EFF24(void) {
     task       = SELF(PartyMember);
     angle_cell = &D_1F800004;
     direction  = task->param.tick;
-    task->work[0] += 2;
+    task->vars[0] += 2;
     *angle_cell                    = direction << 9;
-    velocity                       = rsin((s16)(direction << 9)) * SELF(PartyMember)->work[0];
+    velocity                       = rsin((s16)(direction << 9)) * SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + velocity;
-    velocity                       = rcos(*angle_cell) * SELF(PartyMember)->work[0];
+    velocity                       = rcos(*angle_cell) * SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + velocity;
     if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->header.step += 1;
@@ -30,14 +30,14 @@ MATCH void func_801F0018(void) {
 
     angle_cell = &D_1F800004;
     phase      = SELF(PartyMember)->param.tick;
-    SELF(PartyMember)->work[0] += 1;
+    SELF(PartyMember)->vars[0] += 1;
     *angle_cell                    = phase << 9;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 9)) * SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->work[0];
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 9)) * SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->vars[0];
     count                          = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer       = count;
     if (count == 0) {
-        g_BattleEffectBattler->pick.work -= 1;
+        g_BattleEffectBattler->pick.vars -= 1;
         Actor_Clear();
     }
 }

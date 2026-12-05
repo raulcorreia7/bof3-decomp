@@ -22,7 +22,7 @@ MATCH void Scene_PartsWindowsStart(void) {
     SELF(Actor)->timer        = 0;
     SELF(Actor)->counter      = 0x1E;
     SELF(Actor)->draw_layer   = 1;
-    Script_Select((u8)(SELF(Actor)->work[3] - 0x4E));
+    Script_Select((u8)(SELF(Actor)->vars[3] - 0x4E));
     SELF(Actor)->header.mode = 1;
 }
 
@@ -78,9 +78,9 @@ MATCH void Scene_PartsWindowsShow(void) {
         Area_AddActor();
     }
     if (((SELF(Actor)->option_flags >> 1) & 1) == 0) {
-        sprintf((char*)g_UITextFormatBuffer, g_FormatString, Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->work[3]));
+        sprintf((char*)g_UITextFormatBuffer, g_FormatString, Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3]));
         UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 4), (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 8, g_UITextFormatBuffer);
-        sprintf((char*)g_UITextFormatBuffer, D_801F6C08, (u16)Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->work[3], 0));
+        sprintf((char*)g_UITextFormatBuffer, D_801F6C08, (u16)Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3], 0));
         UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 0x48), (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 2, g_UITextFormatBuffer);
     }
     Scene_PartsBoardDrawFrame((u16)g_ItemWindowBoxes[2].signed_box.x + 1, (u16)g_ItemWindowBoxes[2].signed_box.y + 1, 0x80, 0x68);
@@ -130,7 +130,7 @@ MATCH void Scene_ClearActor(void) {
 #include "overlays/scenario/shared/Scene_RunActorMode.h"
 
 MATCH void Scene_PartsBoardStart(void) {
-    SELF(Actor)->work[3] = 0x4E;
+    SELF(Actor)->vars[3] = 0x4E;
     Scene_PartsWindowsStart();
     SELF(Actor)->header.step = 0;
 }
@@ -146,8 +146,8 @@ MATCH void Scene_PartsBoardSelect(void) {
         }
         SELF(Actor)->header.step &= 7;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
-        SELF(Actor)->work[3] = (SELF(Actor)->header.step & 7) + 0x4E;
-        Script_Select(SELF(Actor)->work[3] - 0x4E);
+        SELF(Actor)->vars[3] = (SELF(Actor)->header.step & 7) + 0x4E;
+        Script_Select(SELF(Actor)->vars[3] - 0x4E);
     }
     if (g_PadStates[0].pressed & PADRleft) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
@@ -157,11 +157,11 @@ MATCH void Scene_PartsBoardSelect(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
         SELF(Actor)->header.mode = 3;
     } else if (g_PadStates[0].pressed & PADRdown) {
-        if (Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->work[3], 0) & HALF_MASK) {
+        if (Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3], 0) & HALF_MASK) {
             if (D_80144908[SELF(Actor)->header.step] < 100) {
                 D_80144908[SELF(Actor)->header.step]++;
             }
-            Item_Remove(ITEM_CATEGORY_ITEM, SELF(Actor)->work[3], 1, 0);
+            Item_Remove(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3], 1, 0);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 13));
@@ -358,7 +358,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_AreaCameraOffsetZ  = 0x5DC;
             func_801C601C(0);
         }
-        g_Game.members[0].param.work = 0;
+        g_Game.members[0].param.vars = 0;
     }
     if ((g_GameAreaId == AREA_ID_MACHINE_GUILD_DOCK) && (g_GameCellType == 3) && (SYS_TestFlag(g_SceneFlags, 0x12) == 0) && (SYS_TestFlag(g_SceneFlags, 0xB) != 0)) {
         SYS_SetFlag(g_SceneFlags, 0xC);

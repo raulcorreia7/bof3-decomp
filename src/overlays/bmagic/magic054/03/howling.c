@@ -117,21 +117,21 @@ MATCH static void BMagic_HowlingChildStart(void) {
     SELF(PartyMember)->scale.x = COORD_ONE;
     SELF(PartyMember)->scale.y = COORD_ONE;
     SELF(PartyMember)->unk_48  = 2;
-    SELF(PartyMember)->work[0] = -0xC60;
-    SELF(PartyMember)->work[1] = 0x1080;
-    SELF(PartyMember)->work[3] = 0x60;
-    SELF(PartyMember)->work[4] = -0x80;
+    SELF(PartyMember)->vars[0] = -0xC60;
+    SELF(PartyMember)->vars[1] = 0x1080;
+    SELF(PartyMember)->vars[3] = 0x60;
+    SELF(PartyMember)->vars[4] = -0x80;
     SELF(PartyMember)->header.step++;
 }
 
 /* func_801EF3A4 */
 MATCH static void BMagic_HowlingChildOut(void) {
     Script_AnimStepLoop();
-    SELF(PartyMember)->work[0] += SELF(PartyMember)->work[3];
-    SELF(PartyMember)->work[1] += SELF(PartyMember)->work[4];
-    SELF(PartyMember)->scale.x += SELF(PartyMember)->work[0];
-    SELF(PartyMember)->scale.y += SELF(PartyMember)->work[1];
-    if (SELF(PartyMember)->work[0] == 0) {
+    SELF(PartyMember)->vars[0] += SELF(PartyMember)->vars[3];
+    SELF(PartyMember)->vars[1] += SELF(PartyMember)->vars[4];
+    SELF(PartyMember)->scale.x += SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->scale.y += SELF(PartyMember)->vars[1];
+    if (SELF(PartyMember)->vars[0] == 0) {
         SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
     }
@@ -145,8 +145,8 @@ MATCH static void BMagic_HowlingChildHold(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
-        SELF(PartyMember)->work[3] = 0x60;
-        SELF(PartyMember)->work[4] = -0x80;
+        SELF(PartyMember)->vars[3] = 0x60;
+        SELF(PartyMember)->vars[4] = -0x80;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -157,11 +157,11 @@ MATCH static void BMagic_HowlingChildBack(void) {
 
     Script_AnimStepLoop();
     member = SELF(PartyMember);
-    member->work[0] += member->work[3];
-    member->work[1] += member->work[4];
-    member->scale.x += member->work[0];
-    member->scale.y += member->work[1];
-    if (member->work[0] == 0xC00) {
+    member->vars[0] += member->vars[3];
+    member->vars[1] += member->vars[4];
+    member->scale.x += member->vars[0];
+    member->scale.y += member->vars[1];
+    if (member->vars[0] == 0xC00) {
         member->header.step++;
     }
 }

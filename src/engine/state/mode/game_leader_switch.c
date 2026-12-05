@@ -302,7 +302,7 @@ MATCH void Game_LeaderSwitchSpinRestore(void) {
         for (i = 1; i < g_PartySize; i++) {
             SELF_SET(&g_Game.members[i]);
             if (SELF(Actor)->header.mode == 3) {
-                GFX_PaletteLoad(GAME_PALETTE_STAGE + (SELF(Actor)->work[2] << 6), 0);
+                GFX_PaletteLoad(GAME_PALETTE_STAGE + (SELF(Actor)->vars[2] << 6), 0);
                 SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
                 ACTOR_CLEAR_TINT();
                 SELF(Actor)->tint.bytes.flags = 0;

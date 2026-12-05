@@ -32,7 +32,7 @@ MATCH void func_801F2C48(void) {
         actor->header.flags = ACTOR_FLAG_IN_USE;
         actor->header.mode  = 2;
         actor->header.step  = 0;
-        actor->work[2]      = ACTOR_TYPE_FACING_PROBE;
+        actor->vars[2]      = ACTOR_TYPE_FACING_PROBE;
         actor->pos.x.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.x.fixed;
         actor->pos.y.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.y.fixed;
         actor->pos.z.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.z.fixed;
@@ -130,7 +130,7 @@ MATCH void Area_DeisDissolveShuffle(void) {
         dot->active = order[j++];
         dot->dx     = RANDOM_MASK(0x1F) - 16;
         dot->dy     = RANDOM_MASK(0x1F) - 16;
-        if (SELF(Actor)->work[3] == 0) {
+        if (SELF(Actor)->vars[3] == 0) {
             dot->life = (RANDOM_MASK(0x1E)) + 10;
             dot->x -= dot->dx * dot->life;
             dot->y -= dot->dy * dot->life;
@@ -155,7 +155,7 @@ MATCH void Area_DeisDissolveTwinkle(void) {
     dot = AREA_TRAIL_DOTS;
     for (i = 0; i < D_801F651C; dot++, i++) {
         if (dot->active != 0) {
-            if (SELF(Actor)->work[3] == 0) {
+            if (SELF(Actor)->vars[3] == 0) {
                 if (dot->life != 0) {
                     dot->x += dot->dx;
                     dot->y += dot->dy;
@@ -192,7 +192,7 @@ MATCH void Area_DeisRayStart(void) {
     Area_DeisClearRays();
     SELF(Actor)->timer   = 255;
     SELF(Actor)->counter = 0;
-    SELF(Actor)->work[3] = 16;
+    SELF(Actor)->vars[3] = 16;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
@@ -202,10 +202,10 @@ MATCH void func_801F35B0(void) {
     s32    count;
 
     count = SELF(Actor)->counter;
-    if (count == SELF(Actor)->work[3]) {
+    if (count == SELF(Actor)->vars[3]) {
         Area_DeisSpawnRay(count);
-        if (SELF(Actor)->work[3] != 0) {
-            SELF(Actor)->work[3] -= 2;
+        if (SELF(Actor)->vars[3] != 0) {
+            SELF(Actor)->vars[3] -= 2;
         }
         SELF(Actor)->counter = 0;
     } else {
@@ -315,7 +315,7 @@ MATCH void Area_DeisBurstRise(void) {
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if ((timer & BYTE_MASK) == 0) {
         SELF(Actor)->timer   = 0x20;
-        SELF(Actor)->work[3] = 0;
+        SELF(Actor)->vars[3] = 0;
         SELF(Actor)->header.mode += 1;
         Area_ClearWorkColumn();
         SELF(Actor)->pos.x.fixed = SELF(Actor)->angle.x;
@@ -347,8 +347,8 @@ MATCH void Area_DeisBurstFly(void) {
     u8     frame;
     u8     remaining;
 
-    frame                = SELF(Actor)->work[3];
-    SELF(Actor)->work[3] = frame + 1;
+    frame                = SELF(Actor)->vars[3];
+    SELF(Actor)->vars[3] = frame + 1;
     if (!(frame & 3)) {
         Area_ClaimSpawnSlot();
     }
@@ -359,7 +359,7 @@ MATCH void Area_DeisBurstFly(void) {
     task->vel.x -= 0x800;
     task->vel.y -= 0x200;
     task->args[0] += task->vel.x;
-    task->work[0] -= 4;
+    task->vars[0] -= 4;
     task->args[1] += task->vel.y;
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
@@ -372,8 +372,8 @@ MATCH void Area_DeisBurstFly(void) {
 MATCH void Area_DeisBurstFlyWait(void) {
     u8 tick;
 
-    tick                 = SELF(Actor)->work[3];
-    SELF(Actor)->work[3] = tick + 1;
+    tick                 = SELF(Actor)->vars[3];
+    SELF(Actor)->vars[3] = tick + 1;
     if (!(tick & 0x3)) {
         Area_ClaimSpawnSlot();
     }
@@ -381,7 +381,7 @@ MATCH void Area_DeisBurstFlyWait(void) {
     Area_DeisBurstDrawShards();
     Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, 0x40);
     if (*g_ScriptVars == 0x18) {
-        SELF(Actor)->work[0] = 0x80;
+        SELF(Actor)->vars[0] = 0x80;
         SELF(Actor)->timer   = 8;
         SELF(Actor)->header.mode += 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -393,9 +393,9 @@ MATCH void Area_DeisBurstFade(void) {
     u8 remaining;
 
     SELF(Actor)->screen_x -= 0x10;
-    SELF(Actor)->work[0] -= 8;
+    SELF(Actor)->vars[0] -= 8;
     Area_UpdateSpawnSlots();
-    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, SELF(Actor)->work[0]);
+    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, SELF(Actor)->vars[0]);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         Actor_Clear();

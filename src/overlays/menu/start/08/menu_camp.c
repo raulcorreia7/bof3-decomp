@@ -31,7 +31,7 @@ MATCH void Menu_CampInit(void) {
     SELF_BYTES[0x24]                 = 0x81;
     SELF_BYTES[6]                    = 4;
     SELF_BYTES[9]                    = 0;
-    Script_Select((SELF(Actor)->work[3] + 8) & BYTE_MASK);
+    Script_Select((SELF(Actor)->vars[3] + 8) & BYTE_MASK);
     D_801ED7EC     = 1;
     *hint          = 0xFF;
     D_801ED864     = 0x80;

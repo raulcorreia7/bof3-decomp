@@ -628,7 +628,7 @@ MATCH void Area_QuadEmitterInit(void) {
     SELF(Actor)->timer   = 128;
     count                = D_801F5818 + 1;
     D_801F5818           = count;
-    SELF(Actor)->work[3] = count;
+    SELF(Actor)->vars[3] = count;
     SELF(Actor)->header.mode += 1;
 }
 
@@ -800,7 +800,7 @@ MATCH static void Area_QuadSpriteStart(void) {
     if (record == NULL) {
         return;
     }
-    record->unk_00[0] = SELF(Actor)->work[3];
+    record->unk_00[0] = SELF(Actor)->vars[3];
     record->unk_00[1] = 0;
     record->unk_00[2] = 0;
     record->shade     = 0x80;
@@ -843,7 +843,7 @@ MATCH static s32 Area_QuadSpritesRun(void) {
     work  = AREA_QUAD_SPRITES;
     i     = 0;
     do {
-        if (work->unk_00[0] != SELF(Actor)->work[3]) {
+        if (work->unk_00[0] != SELF(Actor)->vars[3]) {
             goto next;
         }
         found = 1;

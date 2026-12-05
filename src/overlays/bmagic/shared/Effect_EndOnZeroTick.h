@@ -2,7 +2,7 @@
 /* func_801EF2E4 (magic063), func_801EF2A0 (magic146) */
 MATCH static void Effect_EndOnZeroTick(void) {
     if (SELF(PartyMember)->param.tick == 0) {
-        Battle_MarkDamaged(SELF(PartyMember)->pick.work);
+        Battle_MarkDamaged(SELF(PartyMember)->pick.vars);
         BATTLE_ACTIVE_WORK->param.tick -= 1;
         Effect_Reset();
     }

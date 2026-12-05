@@ -90,7 +90,7 @@ MATCH void func_801DE698(void) {
             return;
         }
     }
-    g_UIPanelTasks[4].v.work[2] = g_ScratchPad.cells.bytes[0];
+    g_UIPanelTasks[4].v.vars[2] = g_ScratchPad.cells.bytes[0];
 }
 
 MATCH void func_801DE754(void) {

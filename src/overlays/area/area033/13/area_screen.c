@@ -63,11 +63,11 @@ MATCH void Area_HUDBoxSlideIn(void) {
     actor = SELF(Actor);
     actor->screen_y -= 0xA;
     if (actor->screen_y < 0xC9) {
-        actor->work[0]++;
+        actor->vars[0]++;
     }
 
     if ((D_801454F2 != 0 && SELF(Actor)->param.value != 0) || g_GameStateIndex == GAME_REQUEST_MESSAGE || (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) != 0) {
-        SELF(Actor)->work[0] = 3;
+        SELF(Actor)->vars[0] = 3;
     }
     Area_WorldMapDrawHUD(0x5C, SELF(Actor)->screen_y);
 }
@@ -95,7 +95,7 @@ MATCH void Area_HUDBoxHold(void) {
         goto done;
     }
 bump:
-    SELF(Actor)->work[0]++;
+    SELF(Actor)->vars[0]++;
 done:
     Area_WorldMapDrawHUD(0x5C, SELF(Actor)->screen_y);
 }
@@ -108,11 +108,11 @@ MATCH void Area_HUDBoxSlideOut(void) {
     actor = SELF(Actor);
     actor->screen_y += 0xA;
     if (actor->screen_y >= 0xF0) {
-        actor->work[0] = 0;
+        actor->vars[0] = 0;
     }
     if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) == 0) {
         armed                = 1;
-        SELF(Actor)->work[0] = armed;
+        SELF(Actor)->vars[0] = armed;
     }
     Area_WorldMapDrawHUD(0x5C, SELF(Actor)->screen_y);
 }

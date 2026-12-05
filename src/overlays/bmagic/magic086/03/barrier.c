@@ -309,8 +309,8 @@ MATCH void BMagic_BarrierSparkWait(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->work[2] = 0x20;
-        SELF(PartyMember)->work[5] = -1;
+        SELF(PartyMember)->vars[2] = 0x20;
+        SELF(PartyMember)->vars[5] = -1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -319,10 +319,10 @@ MATCH void BMagic_BarrierSparkWait(void) {
 MATCH void BMagic_BarrierSparkFall(void) {
     s32 dz;
 
-    dz                                  = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
-    SELF(PartyMember)->work[2]          = dz;
+    dz                                  = SELF(PartyMember)->vars[2] + SELF(PartyMember)->vars[5];
+    SELF(PartyMember)->vars[2]          = dz;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + dz;
-    if (SELF(PartyMember)->work[2] < -0x10) {
+    if (SELF(PartyMember)->vars[2] < -0x10) {
         Effect_Reset();
     }
 }

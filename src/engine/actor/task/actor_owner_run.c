@@ -23,8 +23,8 @@ MATCH static void Actor_StartMemberAttach(s32 slot, u8 field_1c, u8 field_18) {
 
     index                             = slot & BYTE_MASK;
     flags                             = g_AreaWalkFlags;
-    g_Game.members[index].work[3]     = field_18;
-    g_Game.members[index].work[4]     = field_1c;
+    g_Game.members[index].vars[3]     = field_18;
+    g_Game.members[index].vars[4]     = field_1c;
     g_Game.walk_flags                 = flags | AREA_WALK_MAP_LOADING;
     g_Game.members[index].header.mode = 2;
     g_Game.members[index].header.step = PARTY_MOVE_STEP_ATTACH;
@@ -39,7 +39,7 @@ MATCH void Actor_StartMemberFloorDamage(s32 slot, u8 value) {
     g_Game.members[index].header.mode = 2;
     g_Game.members[index].header.step = PARTY_MOVE_STEP_FLOOR_DAMAGE;
     g_Game.members[index].sub.step    = 0;
-    g_Game.members[index].param.work  = value;
+    g_Game.members[index].param.vars  = value;
 }
 
 /* Dispatch ABI of the reviewed dispatch table this unit owns (0x801821D0, 16 bytes): four handler entries taking the caller's seven arguments and returning a byte result code. */
@@ -54,5 +54,5 @@ static ActorMovementCallback const s_dispatch[] = {
 
 /* Forwards the caller's seven arguments to the handler the work area's dispatch byte at +0x04 selects and returns the handler's byte result. */
 MATCH s8 Actor_Run(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 landing_flags) {
-    return ((ActorMovementCallback*)(void*)&g_ActorMovementHandlers)[SELF(Actor)->work[1]](entry, dir_x, dir_y, vz_start, vz_delta, landing_script, landing_flags);
+    return ((ActorMovementCallback*)(void*)&g_ActorMovementHandlers)[SELF(Actor)->vars[1]](entry, dir_x, dir_y, vz_start, vz_delta, landing_script, landing_flags);
 }

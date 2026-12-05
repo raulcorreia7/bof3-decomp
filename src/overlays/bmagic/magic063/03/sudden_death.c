@@ -45,7 +45,7 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 104);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
-            g_BattleEffects[slot].pick.work    = battler;
+            g_BattleEffects[slot].pick.vars    = battler;
             SELF(PartyMember)->param.tick += 1;
         }
     }
@@ -55,7 +55,7 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 104);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
-            g_BattleEffects[slot].pick.work    = i;
+            g_BattleEffects[slot].pick.vars    = i;
             SELF(PartyMember)->param.tick += 1;
         }
     }
@@ -85,7 +85,7 @@ MATCH static void func_801EEFE4(void) {
     s32          offset;
     u32          random;
 
-    index = SELF(PartyMember)->pick.work;
+    index = SELF(PartyMember)->pick.vars;
     if (index < BATTLE_PARTY_CHARACTERS_COUNT) {
         record = &g_Game.members[index];
     } else {

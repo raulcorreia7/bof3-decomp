@@ -239,16 +239,16 @@ MATCH static void BMagic_BenedictionMoteLaunch(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        SELF(PartyMember)->work[0]     = 8;
+        SELF(PartyMember)->vars[0]     = 8;
         angle_cell                     = &D_1F800004;
         phase                          = SELF(PartyMember)->param.tick & 0xF;
         *angle_cell                    = phase << 8;
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->work[0];
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x800000;
         speed                          = ((RANDOM_MASK(3)) << 20) + 0x200000;
-        SELF(PartyMember)->work[2]     = speed;
-        SELF(PartyMember)->work[5]     = speed / 16;
+        SELF(PartyMember)->vars[2]     = speed;
+        SELF(PartyMember)->vars[5]     = speed / 16;
         SELF(PartyMember)->unk_5D      = (RANDOM_MASK(7)) + 6;
         SELF(PartyMember)->unk_5E      = (RANDOM_MASK(7)) + 6;
         SELF(PartyMember)->unk_5F      = (RANDOM_MASK(7)) + 6;

@@ -31,7 +31,7 @@ MATCH static void Area_BeamBarrierStart(void) {
 MATCH static void Area_BeamBarrierOneBeam(void) {
     s32 beam_z;
 
-    SELF(Actor)->work[3] = 1;
+    SELF(Actor)->vars[3] = 1;
     SELF(Actor)->vel.x   = 6324224;
     SELF(Actor)->args[0] = 0x6B8000;
     SELF(Actor)->args[1] = 0x118000;
@@ -50,7 +50,7 @@ MATCH static void Area_BeamBarrierOneBeam(void) {
 MATCH static void Area_BeamBarrierTwoBeams(void) {
     s32 top;
 
-    SELF(Actor)->work[3] = 0;
+    SELF(Actor)->vars[3] = 0;
     SELF(Actor)->vel.x   = TO_COORD_HALF(96);
     SELF(Actor)->args[0] = TO_COORD_HALF(107);
     SELF(Actor)->args[1] = TO_COORD_HALF(13);
@@ -61,7 +61,7 @@ MATCH static void Area_BeamBarrierTwoBeams(void) {
     Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->args[0], SELF(Actor));
     Area_BeamBarrierHurtParty();
 
-    SELF(Actor)->work[3] = 2;
+    SELF(Actor)->vars[3] = 2;
     SELF(Actor)->vel.x   = TO_COORD_HALF(96);
     SELF(Actor)->args[0] = TO_COORD_HALF(107);
     SELF(Actor)->args[1] = TO_COORD_HALF(21);
@@ -90,7 +90,7 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
 
     for (i = 0; i < 10u; i++) {
         SELF(Actor)->pos.x.fixed = TO_COORD(i + 97) | COORD_HALF;
-        SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4D78[SELF(Actor)->work[3] * 2]);
+        SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4D78[SELF(Actor)->vars[3] * 2]);
         index                    = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
         if (index == GAME_NONE) {
             continue;
@@ -107,7 +107,7 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
             g_Game.members[index].facing = FACING_DOWN;
         }
         if (g_Game.members[index].header.mode == 1) {
-            Actor_StartMemberFloorDamage(index, D_801F4D79[SELF(Actor)->work[3] * 2]);
+            Actor_StartMemberFloorDamage(index, D_801F4D79[SELF(Actor)->vars[3] * 2]);
         }
     }
 }
@@ -131,7 +131,7 @@ MATCH static void Area_BeamBarrierDrawBeam(s32* first, s32* second, Actor* task)
     SetSemiTrans(line, 0);
     Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
     Camera_ProjectPoint(second, (DVECTOR*)&line->x1);
-    setRGB0(line, D_801F4D5C[SELF(Actor)->work[3] * 3], D_801F4D5D[SELF(Actor)->work[3] * 3], D_801F4D5E[SELF(Actor)->work[3] * 3]);
+    setRGB0(line, D_801F4D5C[SELF(Actor)->vars[3] * 3], D_801F4D5D[SELF(Actor)->vars[3] * 3], D_801F4D5E[SELF(Actor)->vars[3] * 3]);
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(LINE_F2));
     angle   = ratan2(line->y1 - line->y0, line->x1 - line->x0);
     size[0] = 64;
@@ -165,8 +165,8 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
     PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
            y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
-    setRGB0(prim, D_801F4D5C[SELF(Actor)->work[3] * 3], D_801F4D5D[SELF(Actor)->work[3] * 3], D_801F4D5E[SELF(Actor)->work[3] * 3]);
-    setRGB1(prim, D_801F4D5C[(s16)(SELF(Actor)->work[3] * 3)], D_801F4D5D[(s16)(SELF(Actor)->work[3] * 3)], D_801F4D5E[(s16)(SELF(Actor)->work[3] * 3)]);
+    setRGB0(prim, D_801F4D5C[SELF(Actor)->vars[3] * 3], D_801F4D5D[SELF(Actor)->vars[3] * 3], D_801F4D5E[SELF(Actor)->vars[3] * 3]);
+    setRGB1(prim, D_801F4D5C[(s16)(SELF(Actor)->vars[3] * 3)], D_801F4D5D[(s16)(SELF(Actor)->vars[3] * 3)], D_801F4D5E[(s16)(SELF(Actor)->vars[3] * 3)]);
     setRGB2(prim, 0, 0, 0);
     setRGB3(prim, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));

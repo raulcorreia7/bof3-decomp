@@ -4,7 +4,7 @@ MATCH static void Effect_CountUpAndEndAt136(void) {
     u8 counter;
 
     SELF(PartyMember)->param.tick += 1;
-    SELF(PartyMember)->pick.work -= 1;
+    SELF(PartyMember)->pick.vars -= 1;
     counter                      = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == 0x88) {

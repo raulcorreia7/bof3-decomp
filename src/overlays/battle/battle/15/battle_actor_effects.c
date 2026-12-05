@@ -45,7 +45,7 @@ MATCH static void Battle_EffectActivateMember(void) {
     step                                         = 4u;
     g_Game.members[*selection_index].header.step = step;
     g_Game.members[*selection_index].sub.step    = step;
-    g_Game.members[*selection_index].pick.work   = 0u;
+    g_Game.members[*selection_index].pick.vars   = 0u;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -70,7 +70,7 @@ MATCH void Battle_JumpAttackTakeOff(void) {
     PartyMember* member;
 
     member          = SELF(PartyMember);
-    member->work[5] = member->pos.z.fixed + 0x04000000;
+    member->vars[5] = member->pos.z.fixed + 0x04000000;
     Script_Select((member->facing + 0x38) & BYTE_MASK);
     SELF(PartyMember)->param.tick = 0x10;
     SELF(PartyMember)->header.mode++;
@@ -91,7 +91,7 @@ MATCH void Battle_JumpAttackAscend(void) {
     u32          value;
 
     member = SELF(PartyMember);
-    if (member->pos.z.fixed < member->work[5]) {
+    if (member->pos.z.fixed < member->vars[5]) {
         member->pos.z.fixed = member->pos.z.fixed + 0x01000000;
     } else {
         if (g_Battle.target_selector >= 3u) {
@@ -129,7 +129,7 @@ MATCH void Battle_JumpAttackStrike(void) {
         g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
         g_BattleEffects[index & BYTE_MASK].sub.step     = 0;
-        g_BattleEffects[index & BYTE_MASK].pick.work    = 0;
+        g_BattleEffects[index & BYTE_MASK].pick.vars    = 0;
         g_BattleEffects[index & BYTE_MASK].header.flags = g_BattleEffects[index & BYTE_MASK].header.flags & 0xBF;
         work                                            = SELF_BYTES;
         g_BattleEffects[index & BYTE_MASK].target.bytes = work;
@@ -175,19 +175,19 @@ MATCH void Battle_JumpAttackReturnStart(void) {
         if (delta_x < 0) {
             delta_x += 0xF;
         }
-        member->work[0] = delta_x >> 4;
+        member->vars[0] = delta_x >> 4;
         delta_y         = g_Game.members[*battler].pos.y.fixed - member->pos.y.fixed;
         if (delta_y < 0) {
             delta_y += 0xF;
         }
-        member->work[1] = delta_y >> 4;
-        member->work[2] = 0x40;
-        member->work[5] = -8;
+        member->vars[1] = delta_y >> 4;
+        member->vars[2] = 0x40;
+        member->vars[5] = -8;
         delta_z         = g_Game.members[*battler].pos.z.fixed - member->pos.z.fixed;
         if (delta_z < 0) {
             delta_z += 0xF;
         }
-        member->work[3] = delta_z >> 4;
+        member->vars[3] = delta_z >> 4;
         member->header.mode++;
         func_801DEE4C();
     }
@@ -198,12 +198,12 @@ MATCH void Battle_JumpAttackReturnArc(void) {
     PartyMember* member;
 
     member = SELF(PartyMember);
-    member->pos.x.fixed += member->work[0];
-    member->pos.y.fixed += member->work[1];
-    COORD_INT(member->pos.z) += member->work[2];
-    member->pos.z.fixed += member->work[3];
-    member->work[2] += member->work[5];
-    if (member->work[2] == -0x40) {
+    member->pos.x.fixed += member->vars[0];
+    member->pos.y.fixed += member->vars[1];
+    COORD_INT(member->pos.z) += member->vars[2];
+    member->pos.z.fixed += member->vars[3];
+    member->vars[2] += member->vars[5];
+    if (member->vars[2] == -0x40) {
         member->header.mode++;
     }
     func_801DEE4C();

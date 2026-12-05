@@ -43,7 +43,7 @@ MATCH void BMagic_LavaburstStart(void) {
         owner                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].target.party = owner;
-        g_BattleEffects[slot].pick.work    = D_801F0548[i] >> 4;
+        g_BattleEffects[slot].pick.vars    = D_801F0548[i] >> 4;
         g_BattleEffects[slot].param.tick   = i;
         g_BattleEffects[slot].arg.count    = D_801F0548[i] + 1;
         SELF(PartyMember)->param.tick += 1;
@@ -102,16 +102,16 @@ MATCH void BMagic_LavaburstChildLaunch(void) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle) * g_ScratchPad.cells.halves[0];
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * g_ScratchPad.cells.halves[0];
         SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->work[0]     = 0x20000;
-        SELF(PartyMember)->work[1]     = 0;
-        SELF(PartyMember)->work[2]     = TO_COORD(1536);
+        SELF(PartyMember)->vars[0]     = 0x20000;
+        SELF(PartyMember)->vars[1]     = 0;
+        SELF(PartyMember)->vars[2]     = TO_COORD(1536);
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->work[2];
-        SELF(PartyMember)->work[0]     = -0x2000;
-        SELF(PartyMember)->work[1]     = 0;
-        SELF(PartyMember)->work[5]     = 0x600000;
+        SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
+        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->vars[2];
+        SELF(PartyMember)->vars[0]     = -0x2000;
+        SELF(PartyMember)->vars[1]     = 0;
+        SELF(PartyMember)->vars[5]     = 0x600000;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->unk_25 = 0x1D;
         SELF(PartyMember)->unk_26 = 0;
@@ -148,20 +148,20 @@ MATCH void BMagic_LavaburstChildRise(void) {
     u8           slot;
 
     member = SELF(PartyMember);
-    member->pos.x.fixed += member->work[0];
-    member->pos.y.fixed += member->work[1];
-    member->work[2] -= member->work[5];
-    member->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + member->work[2];
+    member->pos.x.fixed += member->vars[0];
+    member->pos.y.fixed += member->vars[1];
+    member->vars[2] -= member->vars[5];
+    member->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + member->vars[2];
     member->param.tick += 8;
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        if (SELF(PartyMember)->pick.work & 1) {
+        if (SELF(PartyMember)->pick.vars & 1) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x01));
         } else {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
         }
-        SELF(PartyMember)->pick.work = 0;
+        SELF(PartyMember)->pick.vars = 0;
         for (i = 0; i < 8; i++) {
             slot = BMagic_AllocEffect();
             if (slot != GAME_NONE) {
@@ -169,7 +169,7 @@ MATCH void BMagic_LavaburstChildRise(void) {
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
                 BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
-                SELF(PartyMember)->pick.work++;
+                SELF(PartyMember)->pick.vars++;
             }
         }
         Script_Select(1);
@@ -219,7 +219,7 @@ MATCH void BMagic_LavaburstChildSettle(void) {
 MATCH void BMagic_LavaburstChildEnd(void) {
     PartyMember* work;
 
-    if (SELF(PartyMember)->pick.work == 0) {
+    if (SELF(PartyMember)->pick.vars == 0) {
         work             = (PartyMember*)g_BattleEffectBattler;
         work->param.tick = work->param.tick - 1;
         Effect_Reset();

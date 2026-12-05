@@ -99,12 +99,12 @@ MATCH static void BMagic_PollenMoteStart(void) {
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         next          = SELF(PartyMember);
-        next->work[0] = D_801EFAA0[next->param.tick].x;
-        next->work[1] = D_801EFAA0[next->param.tick].y;
+        next->vars[0] = D_801EFAA0[next->param.tick].x;
+        next->vars[1] = D_801EFAA0[next->param.tick].y;
         Effect_RotatePosition(next);
         member              = SELF(PartyMember);
-        member->pos.x.fixed = g_AreaScrollTargetX + member->work[0];
-        member->pos.y.fixed = g_AreaScrollTargetY + member->work[1];
+        member->pos.x.fixed = g_AreaScrollTargetX + member->vars[0];
+        member->pos.y.fixed = g_AreaScrollTargetY + member->vars[1];
         if (member->param.tick == 0) {
             Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         }

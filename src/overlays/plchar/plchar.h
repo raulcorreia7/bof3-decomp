@@ -20,7 +20,7 @@
 
 /* The same step with the two switch cases written in the given order: a member whose retail switch tests the 0x41 facing first passes the 0x41 case first. */
 #define CHAR_RUN_STEP_CASES(FIRST_FACING, FIRST_SCRIPT, SECOND_FACING, SECOND_SCRIPT)        \
-    if (SELF(Actor)->direction == SELF(Actor)->work[0]) {                                    \
+    if (SELF(Actor)->direction == SELF(Actor)->vars[0]) {                                    \
         switch (SELF(Actor)->direction) {                                                    \
             case FIRST_FACING:                                                               \
                 Script_Request(FIRST_SCRIPT);                                                \
@@ -44,10 +44,10 @@
 #define CHAR_START_TURN(FACING_BACK, FACING_AWAY)                                                \
     if (abs(SELF(Actor)->direction - FACING_BACK) > abs(SELF(Actor)->direction - FACING_AWAY)) { \
         SELF(Actor)->param.turn_delta = Actor_GetTurnStep(FACING_AWAY);                          \
-        SELF(Actor)->work[0]          = FACING_AWAY;                                             \
+        SELF(Actor)->vars[0]          = FACING_AWAY;                                             \
     } else {                                                                                     \
         SELF(Actor)->param.turn_delta = Actor_GetTurnStep(FACING_BACK);                          \
-        SELF(Actor)->work[0]          = FACING_BACK;                                             \
+        SELF(Actor)->vars[0]          = FACING_BACK;                                             \
     }                                                                                            \
     SELF(Actor)->timer = 2;                                                                      \
     SELF(Actor)->header.step++
@@ -57,7 +57,7 @@
     PREPARE();                                               \
     Script_Request((SELF(Actor)->direction - 1) / 2 + 0x42); \
     SELF(Actor)->counter = 0xB;                              \
-    SELF(Actor)->work[0] = 1
+    SELF(Actor)->vars[0] = 1
 
 /* Chooses a direction and requests its script. */
 /* PlChar_FaceFreeDirection (plp016 0x801CF7B4, plp026 0x801CFBD8, plp056 0x801CF9DC, plp267 0x801CEEB0, plp467
@@ -79,7 +79,7 @@
     Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & BYTE_MASK); \
     SELF(Actor)->param.value = 0;                                                 \
     SELF(Actor)->counter     = 0xB;                                               \
-    SELF(Actor)->work[0]     = 1
+    SELF(Actor)->vars[0]     = 1
 
 /* Probes facing clearance for the character's free-direction choice; sets SELF(Actor)->rotation to 0 when blocked. */
 #define CHAR_PROBE_FACING_CLEARANCE(dist, x, y)                                                                        \

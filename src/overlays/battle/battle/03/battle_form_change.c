@@ -144,7 +144,7 @@ MATCH void Battle_RebuildFormBattler(void) {
     g_Game.members[SELF(PartyMember)->slot].header.mode = 6;
     g_Game.members[SELF(PartyMember)->slot].header.step = 4;
     g_Game.members[SELF(PartyMember)->slot].sub.step    = 4;
-    g_Game.members[SELF(PartyMember)->slot].pick.work   = 1;
+    g_Game.members[SELF(PartyMember)->slot].pick.vars   = 1;
     g_Game.members[SELF(PartyMember)->slot].facing      = facing;
     g_Game.members[SELF(PartyMember)->slot].unk_48      = 2;
     g_Game.members[SELF(PartyMember)->slot].scale.x     = 0;
@@ -230,7 +230,7 @@ MATCH static void Battle_StartFormRestore(void) {
     g_Game.members[SELF(PartyMember)->slot].header.mode = 6;
     g_Game.members[SELF(PartyMember)->slot].header.step = 4;
     g_Game.members[SELF(PartyMember)->slot].sub.step    = 4;
-    g_Game.members[SELF(PartyMember)->slot].pick.work   = 1;
+    g_Game.members[SELF(PartyMember)->slot].pick.vars   = 1;
     g_Game.members[SELF(PartyMember)->slot].unk_48      = 2;
     g_Game.members[SELF(PartyMember)->slot].scale.x     = 0;
     g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;

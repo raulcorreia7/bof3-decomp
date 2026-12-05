@@ -60,7 +60,7 @@ MATCH void BMagic_SnapBuff(void) {
     if (!(Battle_SlotIsBlocked(*selector) & BYTE_MASK) && (Battle_CanTarget(1, *selector) & BYTE_MASK)) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
         work                               = SELF(PartyMember);
-        g_BattleEffects[slot].pick.work    = 4;
+        g_BattleEffects[slot].pick.vars    = 4;
         g_BattleEffects[slot].arg.count    = 0x18;
         g_BattleEffects[slot].timer        = 4;
         g_BattleEffects[slot].target.party = work;
@@ -91,16 +91,16 @@ MATCH void BMagic_SnapWaveRun(void) {
 /* func_801EF0A4 */
 MATCH void BMagic_SnapWaveStart(void) {
     SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->work[0] = 0x20000;
-    SELF(PartyMember)->work[1] = 0;
+    SELF(PartyMember)->vars[0] = 0x20000;
+    SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + TO_COORD(256);
-    SELF(PartyMember)->work[0]     = -0x6000;
-    SELF(PartyMember)->work[1]     = 0;
+    SELF(PartyMember)->vars[0]     = -0x6000;
+    SELF(PartyMember)->vars[1]     = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pick.work  = 0;
+    SELF(PartyMember)->pick.vars  = 0;
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 16;
     SELF(PartyMember)->timer      = 4;
@@ -115,8 +115,8 @@ MATCH void BMagic_SnapWaveBurst(void) {
     u8  slot;
     u8  timer;
 
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
     timer                        = SELF(PartyMember)->arg.count - 4;
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
@@ -133,8 +133,8 @@ MATCH void BMagic_SnapWaveBurst(void) {
         if (SELF(PartyMember)->timer == 4) {
             Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         }
-        SELF(PartyMember)->work[0] = 0x3000;
-        SELF(PartyMember)->work[1] = 0;
+        SELF(PartyMember)->vars[0] = 0x3000;
+        SELF(PartyMember)->vars[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         SELF(PartyMember)->header.step += 1;
@@ -146,8 +146,8 @@ MATCH void BMagic_SnapWaveSwing(void) {
     s32 limit;
     u8  count;
 
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
     limit                        = SELF(PartyMember)->timer == 1 ? 12 : 16;
     count                        = SELF(PartyMember)->arg.count + 2;
     SELF(PartyMember)->arg.count = count;
@@ -158,8 +158,8 @@ MATCH void BMagic_SnapWaveSwing(void) {
             g_BattleEffectBattler->param.tick -= 1;
             SELF(PartyMember)->header.step += 1;
         } else {
-            SELF(PartyMember)->work[0] = -0x6000;
-            SELF(PartyMember)->work[1] = 0;
+            SELF(PartyMember)->vars[0] = -0x6000;
+            SELF(PartyMember)->vars[1] = 0;
             Effect_RotatePosition(SELF(PartyMember));
             SELF(PartyMember)->header.step -= 1;
         }
@@ -172,8 +172,8 @@ MATCH void func_801EF484(void) {
 
     work = SELF(PartyMember);
     if (work->param.tick == 0) {
-        work->pick.work = work->pick.work - 1;
-        if (work->pick.work == 0) {
+        work->pick.vars = work->pick.vars - 1;
+        if (work->pick.vars == 0) {
             active             = BATTLE_ACTIVE_WORK;
             active->param.tick = active->param.tick - 1;
             Effect_Reset();
@@ -294,8 +294,8 @@ MATCH void BMagic_SnapSparkLaunch(void) {
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + ((rsin(*angle_cell) * 0x100) >> 9);
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + ((rcos(*angle_cell) * 0x100) >> 9);
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
-        SELF(PartyMember)->work[2]     = RANDOM_MASK(7) + 0x80;
-        SELF(PartyMember)->work[5]     = -0xC;
+        SELF(PartyMember)->vars[2]     = RANDOM_MASK(7) + 0x80;
+        SELF(PartyMember)->vars[5]     = -0xC;
         SELF(PartyMember)->arg.count   = 16;
         SELF(PartyMember)->header.step++;
     }
@@ -308,15 +308,15 @@ MATCH void func_801EFF88(void) {
     *angle_cell = SELF(PartyMember)->param.tick << 7;
     SELF(PartyMember)->pos.x.fixed += (rsin(*angle_cell) * 0x400) >> 9;
     SELF(PartyMember)->pos.y.fixed += (rcos(*angle_cell) * 0x400) >> 9;
-    SELF(PartyMember)->work[2] += SELF(PartyMember)->work[5];
-    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->work[2];
+    SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
+    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     if (--SELF(PartyMember)->arg.count == 0) {
         g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
         SELF(PartyMember)->sub.step     = 0;
-        SELF(PartyMember)->pick.work    = 0;
+        SELF(PartyMember)->pick.vars    = 0;
     }
 }
 

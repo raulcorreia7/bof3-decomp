@@ -48,15 +48,15 @@ MATCH static void BMagic_HypnotizeChildInit(void) {
     PartyMember* battler;
     u32          slot;
 
-    SELF(PartyMember)->work[0] = 0x20000;
-    SELF(PartyMember)->work[1] = 0;
+    SELF(PartyMember)->vars[0] = 0x20000;
+    SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + 0xC0;
-    SELF(PartyMember)->work[3]          = SELF(PartyMember)->pos.x.fixed;
-    SELF(PartyMember)->work[4]          = SELF(PartyMember)->pos.y.fixed;
-    SELF(PartyMember)->work[5]          = SELF(PartyMember)->pos.z.fixed;
+    SELF(PartyMember)->vars[3]          = SELF(PartyMember)->pos.x.fixed;
+    SELF(PartyMember)->vars[4]          = SELF(PartyMember)->pos.y.fixed;
+    SELF(PartyMember)->vars[5]          = SELF(PartyMember)->pos.z.fixed;
     slot                                = g_Battle.active_battler;
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
         battler = &g_Game.members[slot];
@@ -78,12 +78,12 @@ MATCH static void BMagic_HypnotizeChildFly(void) {
     s32 vec[4];
 
     SELF(PartyMember)->timer += 1;
-    vec[0] = (SELF(PartyMember)->work[3] >> 9) - AREA_CELL_ORIGIN;
-    vec[1] = (SELF(PartyMember)->work[4] >> 9) - AREA_CELL_ORIGIN;
-    vec[2] = SELF(PartyMember)->work[5] >> 0x11;
+    vec[0] = (SELF(PartyMember)->vars[3] >> 9) - AREA_CELL_ORIGIN;
+    vec[1] = (SELF(PartyMember)->vars[4] >> 9) - AREA_CELL_ORIGIN;
+    vec[2] = SELF(PartyMember)->vars[5] >> 0x11;
     /* The retail build passes the never-written slot after the vector. */
     Battle_StepRangeToward(vec[0], vec[1], vec[2], vec[3], 0x20);
-    if (func_800AF6B8(SELF(PartyMember)->work[3], SELF(PartyMember)->work[4], SELF(PartyMember)->work[5], 0x8000) != 0) {
+    if (func_800AF6B8(SELF(PartyMember)->vars[3], SELF(PartyMember)->vars[4], SELF(PartyMember)->vars[5], 0x8000) != 0) {
         SELF(PartyMember)->header.mode += 1;
     }
 }

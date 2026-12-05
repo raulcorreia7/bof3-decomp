@@ -173,7 +173,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
             if (Area_StepTintUp(8) & BYTE_MASK) {
                 actor = SELF(Actor);
                 for (j = 0; j < 32; j++) {
-                    clut_offset    = actor->work[2] << 6;
+                    clut_offset    = actor->vars[2] << 6;
                     dest           = (u16*)(GAME_PALETTE_MIRROR + clut_offset);
                     src            = (u16*)(GAME_PALETTE_STAGE + clut_offset);
                     palette_offset = j << 1;
@@ -193,7 +193,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
     }
 
     for (i = 0; i < g_Game.party_size; i++) {
-        if (g_Game.members[i].param.work != 2) {
+        if (g_Game.members[i].param.vars != 2) {
             return 0;
         }
     }
@@ -297,7 +297,7 @@ MATCH bool Game_BattleIsPartyInPlace(void) {
         }
     }
     for (i = 0; i < g_Game.party_size; i++) {
-        if (g_Game.members[i].param.work != 1) {
+        if (g_Game.members[i].param.vars != 1) {
             return 0;
         }
     }
@@ -464,7 +464,7 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
             SELF(Actor)->direction    = s_BattleScrollFacings[g_Battle.scroll_dir];
             SELF(PartyMember)->unk_29 = 6;
             if (i != 0) {
-                SELF(PartyMember)->fade.work = 0;
+                SELF(PartyMember)->fade.vars = 0;
                 SELF(PartyMember)->pad_06    = SELF(PartyMember)->slot - 1;
             }
             Party_SetFieldFlagsByStatus();
@@ -630,8 +630,8 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
                         Party_MemberLoadSprite(*order, i & BYTE_MASK);
                         order++;
                         GFX_PaletteFreeFadeTarget(SELF(void));
-                        SELF(Actor)->clut_select = (SELF(Actor)->work[2] + 0x78);
-                        GFX_PaletteLoad((SELF(Actor)->work[2] << 6) + GAME_PALETTE_STAGE, 0);
+                        SELF(Actor)->clut_select = (SELF(Actor)->vars[2] + 0x78);
+                        GFX_PaletteLoad((SELF(Actor)->vars[2] << 6) + GAME_PALETTE_STAGE, 0);
                     }
                     mask += BATTLE_PARTY_STRIDE;
                     work += BATTLE_PARTY_STRIDE;
@@ -815,7 +815,7 @@ MATCH void func_801C0AB4(void) {
                         g_Game.members[index].header.mode = 2;
                         g_Game.members[index].header.step = 2;
                         g_Game.members[index].sub.step    = 0;
-                        g_Game.members[index].pick.work   = 0;
+                        g_Game.members[index].pick.vars   = 0;
                         g_Game.members[index].status.field.flags.unsigned_value &= 0xFD;
                         g_AreaWalkFlags &= ~(BIT(*count));
                     }
@@ -864,7 +864,7 @@ MATCH void func_801C0D54(void) {
         SELF(Actor)->gravity     = -8;
         SELF(Actor)->header.mode = 2;
         SELF(Actor)->header.step = 3;
-        SELF(Actor)->work[0]     = 3;
+        SELF(Actor)->vars[0]     = 3;
         g_Game.current->status.field.flags.unsigned_value &= 0xFD;
     }
 }
@@ -971,7 +971,7 @@ scan_slot:
             g_Game.members[*cursor].header.mode = D_801CD4AC[source_row].unk_00;
             g_Game.members[*cursor].header.step = D_801CD4AC[source_row].unk_01;
             g_Game.members[*cursor].sub.step    = D_801CD4AC[source_row].unk_02;
-            g_Game.members[*cursor].pick.work   = D_801CD4AC[source_row].unk_03;
+            g_Game.members[*cursor].pick.vars   = D_801CD4AC[source_row].unk_03;
             g_Game.members[*cursor].status.field.flags.unsigned_value &= 0xFD;
         }
         (*cursor)++;

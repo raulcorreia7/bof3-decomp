@@ -154,8 +154,8 @@ MATCH void BMagic_BoneDanceBoneStart(void) {
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + offset;
     }
     member                          = SELF(PartyMember);
-    member->work[2]                 = -0x20;
-    member->work[5]                 = -1;
+    member->vars[2]                 = -0x20;
+    member->vars[5]                 = -1;
     member->unk_25                  = 0x1D;
     COORD_INT(member->pos.z)        = (u16)COORD_INT(member->pos.z) + 0x600;
     SELF(PartyMember)->unk_26       = 0;
@@ -182,15 +182,15 @@ MATCH void BMagic_BoneDanceBoneBounce(void) {
     s32 offset_y;
     u8  count;
 
-    COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + SELF(PartyMember)->work[2];
-    SELF(PartyMember)->work[2]          = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
+    COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + SELF(PartyMember)->vars[2];
+    SELF(PartyMember)->vars[2]          = SELF(PartyMember)->vars[2] + SELF(PartyMember)->vars[5];
     Script_AnimStepLoop();
     if (COORD_INT(SELF(PartyMember)->pos.z) < Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed)) {
         offset_x                            = TO_COORD(RANDOM_MOD(6)) + 0x20000;
         SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + offset_x;
         offset_y                            = TO_COORD(RANDOM_MOD(6)) - 0x30000;
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + offset_y;
-        SELF(PartyMember)->work[2]          = -0x20;
+        SELF(PartyMember)->vars[2]          = -0x20;
         COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + 0x600;
         count                               = SELF(PartyMember)->arg.count - 1;
         SELF(PartyMember)->arg.count        = count;
@@ -225,7 +225,7 @@ MATCH void BMagic_BoneDanceShakeStart(void) {
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = g_BMagicBoneDanceShakeFrames[SELF(PartyMember)->arg.count];
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->work[1] = 0;
+    SELF(PartyMember)->vars[1] = 0;
     SELF(PartyMember)->header.step++;
 }
 
@@ -256,11 +256,11 @@ MATCH void BMagic_BoneDanceShakeRun(void) {
     if ((g_BattleEffectBattler->header.flags & 1) == 0) {
         tail_record = SELF(PartyMember);
         tail_record->header.step += 1;
-        tail_record->work[1]   = 0;
+        tail_record->vars[1]   = 0;
         phase_record           = SELF(PartyMember);
         phase_record->sub.step = 0;
     }
-    ramp                     = SELF(PartyMember)->work[1];
+    ramp                     = SELF(PartyMember)->vars[1];
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = ramp << 1;
 }
@@ -270,8 +270,8 @@ MATCH static void BMagic_BoneDanceShakeDown(void) {
     PartyMember* member;
 
     member = SELF(PartyMember);
-    if (member->work[1] >= -2) {
-        member->work[1]--;
+    if (member->vars[1] >= -2) {
+        member->vars[1]--;
     } else {
         member->sub.step++;
     }
@@ -283,8 +283,8 @@ MATCH static void BMagic_BoneDanceShakeUp(void) {
     PartyMember* member;
 
     member = SELF(PartyMember);
-    if (member->work[1] < 0) {
-        member->work[1]++;
+    if (member->vars[1] < 0) {
+        member->vars[1]++;
     } else {
         member->sub.step--;
     }

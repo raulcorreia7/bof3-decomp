@@ -30,7 +30,7 @@ MATCH void Area_LineEffectStart(void) {
 MATCH static void Area_LineEffectAlongZ(void) {
     u8 i;
 
-    SELF(Actor)->work[3]          = 0;
+    SELF(Actor)->vars[3]          = 0;
     SELF(Actor)->vel.x            = TO_COORD(92);
     SELF(Actor)->args[0]          = TO_COORD(92);
     SELF(Actor)->vel.y            = TO_COORD_HALF(9);
@@ -65,7 +65,7 @@ MATCH static void Area_LineEffectAlongZ(void) {
 MATCH static void Area_LineEffectAlongX(void) {
     u8 i;
 
-    SELF(Actor)->work[3]          = 0;
+    SELF(Actor)->vars[3]          = 0;
     SELF(Actor)->vel.x            = TO_COORD_HALF(61);
     SELF(Actor)->args[1]          = TO_COORD(68);
     SELF(Actor)->vel.y            = TO_COORD(68);
@@ -169,7 +169,7 @@ MATCH void Area_LineEffectDrawSegment(s32* first, s32* second) {
     SetSemiTrans(line, 0);
     Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
     Camera_ProjectPoint(second, (DVECTOR*)&line->x1);
-    setRGB0(line, D_801F442C[SELF(Actor)->work[3] * 3], D_801F442D[SELF(Actor)->work[3] * 3], D_801F442E[SELF(Actor)->work[3] * 3]);
+    setRGB0(line, D_801F442C[SELF(Actor)->vars[3] * 3], D_801F442D[SELF(Actor)->vars[3] * 3], D_801F442E[SELF(Actor)->vars[3] * 3]);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(LINE_F2));
     angle   = ratan2(line->y1 - line->y0, line->x1 - line->x0);
     size[0] = 64;
@@ -195,7 +195,7 @@ MATCH static void func_801F3504(s32 x, s32 y, s16 radius, u16 angle) {
         prim->x2 = x + FIXED_MUL(radius, rcos(angle));
         i += 1;
         prim->y2 = y + FIXED_MUL(radius, rsin(angle));
-        setRGB0(prim, D_801F442C[SELF(Actor)->work[3] * 3], D_801F442D[SELF(Actor)->work[3] * 3], D_801F442E[SELF(Actor)->work[3] * 3]);
+        setRGB0(prim, D_801F442C[SELF(Actor)->vars[3] * 3], D_801F442D[SELF(Actor)->vars[3] * 3], D_801F442E[SELF(Actor)->vars[3] * 3]);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_G3));
@@ -212,8 +212,8 @@ MATCH static void Area_LineEffectDrawRibbon(s16 x1, s16 y1, s16 radius1, u16 ang
     PSX_SET_SEMI_TRANSPARENT(poly);
     setXY4(poly, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
            y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
-    setRGB0(poly, D_801F442C[SELF(Actor)->work[3] * 3], D_801F442D[SELF(Actor)->work[3] * 3], D_801F442E[SELF(Actor)->work[3] * 3]);
-    setRGB1(poly, D_801F442C[(s16)(SELF(Actor)->work[3] * 3)], D_801F442D[(s16)(SELF(Actor)->work[3] * 3)], D_801F442E[(s16)(SELF(Actor)->work[3] * 3)]);
+    setRGB0(poly, D_801F442C[SELF(Actor)->vars[3] * 3], D_801F442D[SELF(Actor)->vars[3] * 3], D_801F442E[SELF(Actor)->vars[3] * 3]);
+    setRGB1(poly, D_801F442C[(s16)(SELF(Actor)->vars[3] * 3)], D_801F442D[(s16)(SELF(Actor)->vars[3] * 3)], D_801F442E[(s16)(SELF(Actor)->vars[3] * 3)]);
     setRGB2(poly, 0, 0, 0);
     setRGB3(poly, 0, 0, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_G4));

@@ -35,13 +35,13 @@ MATCH s8 Actor_MovementInit(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_
             SELF(Actor)->vel.y = 0;
             SELF(Actor)->vel.x = 0;
         }
-        SELF(Actor)->work[1] = 1;
+        SELF(Actor)->vars[1] = 1;
     } else {
         g_AreaCameraSpeed           = size * 8;
         g_AreaCameraHeightDelta     = 0;
         g_AreaCamera.scroll_x.fixed = g_PartyPos.x.fixed + (dir_x << 15);
         g_AreaCamera.scroll_y.fixed = g_PartyPos.y.fixed + (dir_y << 15);
-        SELF(Actor)->work[1]        = 2;
+        SELF(Actor)->vars[1]        = 2;
     }
     return 1;
 }
@@ -67,12 +67,12 @@ MATCH s8 Actor_MovementStep(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_
     if (SELF(Actor)->vel.z < 0 && height > COORD_INT(SELF(Actor)->pos.z)) {
         COORD_INT(SELF(Actor)->pos.z) = height;
         if (flags & 0x2) {
-            SELF(Actor)->work[1] = 0;
+            SELF(Actor)->vars[1] = 0;
             return 0;
         }
     }
     if (SELF(Actor)->vel.z <= 0 && speed >= 0 && landing_script != GAME_NONE) {
-        if (SELF(Actor)->work[3] != 6) {
+        if (SELF(Actor)->vars[3] != 6) {
             SELF(Actor)->mirror = flags & 0x1;
         }
         Script_Request(landing_script);
@@ -83,7 +83,7 @@ MATCH s8 Actor_MovementStep(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_
             SELF(Actor)->param.value -= 1;
         } else {
             Actor_ApplyVelocity();
-            SELF(Actor)->work[1] = 3;
+            SELF(Actor)->vars[1] = 3;
         }
     }
     Actor_TurnRampStep((void*)entry);

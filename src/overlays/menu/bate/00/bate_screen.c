@@ -91,7 +91,7 @@ MATCH void func_801D1044(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x01));
         g_UIPanelTasks[1].v.selection.cursor ^= 3;
     }
-    g_UIPanelTasks[0].v.work[1] = g_UIPanelTasks[1].v.selection.cursor;
+    g_UIPanelTasks[0].v.vars[1] = g_UIPanelTasks[1].v.selection.cursor;
     if (g_UIPanelTasks[1].v.selection.cursor == 0 || g_UIPanelTasks[1].v.selection.cursor != 3) {
         item     = &g_Characters[7].equip.weapon;
         category = 1;
@@ -104,7 +104,7 @@ MATCH void func_801D1044(void) {
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x03));
         step                                   = &g_MenuStep.state;
-        g_UIPanelTasks[0].v.work[3]            = D_8014833A->type;
+        g_UIPanelTasks[0].v.vars[3]            = D_8014833A->type;
         g_UIPanelTasks[1].v.selection.selected = g_UIPanelTasks[1].v.selection.cursor;
         (*step)++;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {

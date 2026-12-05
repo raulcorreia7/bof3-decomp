@@ -46,7 +46,7 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
     FAKE_BARRIER();
 
     SELF(Actor)->direction = data[0] & 0xF;
-    SELF(Actor)->work[3]   = data[0] >> 4;
+    SELF(Actor)->vars[3]   = data[0] >> 4;
 
     g_Actors[g_ScratchPad.cells.halves[0]].unk_78       = 0;
     g_Actors[g_ScratchPad.cells.halves[0]].action_index = 0x7F;
@@ -69,11 +69,11 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
     do {
         rec->args[0] = (data[9] << 8) | ((const u8*)data)[0xA];
     } while (0);
-    SELF(Actor)->work[2]     = data[8];
+    SELF(Actor)->vars[2]     = data[8];
     SELF(Actor)->param.value = data[0xC];
     SELF(Actor)->mirror      = (SELF(Actor)->option_flags >> ACTOR_OPT_NO_SCRIPT_START) & 0x1;
 
-    mode = SELF(Actor)->work[2];
+    mode = SELF(Actor)->vars[2];
     if ((D_80144FC4[mode >> 3] >> (mode & 0x7)) & 0x1) {
         if (data[0xC] & 0x1) {
             SELF(Actor)->header.flags = 0;

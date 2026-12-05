@@ -106,7 +106,7 @@ MATCH static void func_801F7D80(void) {
     script_pc       = work->script_pc - 8;
     work->script_pc = script_pc;
     if (script_pc < 0) {
-        SELF(Actor)->work[3] = 1;
+        SELF(Actor)->vars[3] = 1;
         Actor_Clear();
     }
 }

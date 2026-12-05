@@ -5,7 +5,7 @@ MATCH void Effect_ReplaceSlotPaletteFade(void) {
     u8    slot;
     u8    count;
 
-    slot = SELF(PartyMember)->pick.work;
+    slot = SELF(PartyMember)->pick.vars;
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
         battler = &g_Game.members[slot];
     } else {

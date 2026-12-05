@@ -738,7 +738,7 @@ MATCH void Area_FadeActorInit(void) {
     tint->tint.steps.delta.b      = -0x80;
     tint->tint.steps.delta.g      = -0x80;
     tint->tint.steps.delta.r      = -0x80;
-    SELF(Actor)->work[1]          = 1;
+    SELF(Actor)->vars[1]          = 1;
     g_CurrentActor->unk_7E        = (g_CurrentActor->unk_7E - 2);
 }
 
@@ -775,7 +775,7 @@ MATCH s32 func_801F4C28(void) {
         spad4->tint.bytes.rgb.b       = 0;
         spad4->tint.bytes.rgb.g       = 0;
         spad4->tint.bytes.rgb.r       = 0;
-        SELF(Actor)->work[1]          = 0;
+        SELF(Actor)->vars[1]          = 0;
         return;
     }
     g_CurrentActor->unk_7E = (g_CurrentActor->unk_7E - 2);

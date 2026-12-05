@@ -175,11 +175,11 @@ MATCH void Area_RunStepAndSubStep_801F34D4(void) {
 MATCH void Area_RaiseHUDBanner(void) {
     SELF(Actor)->screen_y -= 0xA;
     if (SELF(Actor)->screen_y < 0xC9) {
-        SELF(Actor)->work[0]++;
+        SELF(Actor)->vars[0]++;
     }
 
     if ((D_801454F2 != 0 && SELF(Actor)->param.value != 0) || g_GameStateIndex == GAME_REQUEST_MESSAGE || GAME_SCRIPT_ACTIVE() != 0) {
-        SELF(Actor)->work[0] = 3;
+        SELF(Actor)->vars[0] = 3;
     }
     Area_DrawHUDBanner(92, SELF(Actor)->screen_y);
 }

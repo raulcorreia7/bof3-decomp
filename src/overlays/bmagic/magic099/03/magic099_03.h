@@ -52,8 +52,8 @@ static inline void BMagic_OrbitProjectionStep(s32 depth) {
     SELF(PartyMember)->param.tick++;
 
     member                      = SELF(PartyMember);
-    counter                     = member->work[0] + 1;
-    member->work[0]             = counter;
+    counter                     = member->vars[0] + 1;
+    member->vars[0]             = counter;
     angle                       = (counter & 0x7F) << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;

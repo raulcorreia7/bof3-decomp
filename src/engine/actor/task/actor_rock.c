@@ -104,7 +104,7 @@ MATCH void Actor_RockRoll(void) {
     s16    temp;
     Actor* self;
 
-    SELF(Actor)->work[3]      = 0;
+    SELF(Actor)->vars[3]      = 0;
     SELF(Actor)->option_flags = 0;
     if (SELF(Actor)->vel.x != 0) {
         s32 sum;
@@ -142,7 +142,7 @@ MATCH void Actor_RockRoll(void) {
         gap               = abs(sum - g_Game.members[0].pos.y.fixed);
     }
     if ((SELF(Actor)->args[0] == 0) && (SELF(Actor)->args[1] == 0)) {
-        SELF(Actor)->work[3]      = 1;
+        SELF(Actor)->vars[3]      = 1;
         SELF(Actor)->option_flags = 0;
     }
     SELF(Actor)->vel.z += SELF(Actor)->gravity;
@@ -175,13 +175,13 @@ MATCH void Actor_RockRoll(void) {
     }
     if ((Actor_RockHit() & BYTE_MASK) == 0) {
         if ((Actor_RockIsPointBlocked(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) & BYTE_MASK) != 0) {
-            SELF(Actor)->work[3]      = 1;
+            SELF(Actor)->vars[3]      = 1;
             SELF(Actor)->option_flags = 2;
         } else if ((Actor_RockIsBlockedAhead() & BYTE_MASK) != 0) {
-            SELF(Actor)->work[3]      = 1;
+            SELF(Actor)->vars[3]      = 1;
             SELF(Actor)->option_flags = 1;
         }
-        if (SELF(Actor)->work[3] != 0) {
+        if (SELF(Actor)->vars[3] != 0) {
             switch (SELF(Actor)->option_flags) {
                 case 0:
                     if ((COORD_FRAC(SELF(Actor)->pos.x) == 0) && (COORD_FRAC(SELF(Actor)->pos.y) == 0)) {

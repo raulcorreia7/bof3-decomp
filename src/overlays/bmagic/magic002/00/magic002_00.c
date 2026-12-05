@@ -8,13 +8,13 @@ MATCH static void func_801EEC78(void) {
 
     index                                            = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 1) & BYTE_MASK;
     g_BattleEffects[index].header.mode               = 0;
-    g_BattleEffects[index].work[0]                   = TO_COORD(g_Game.members[0].screen_x.signed_value);
-    g_BattleEffects[index].work[1]                   = TO_COORD(g_Game.members[0].screen_y.signed_value);
-    g_BattleEffects[index].work[2]                   = 0;
-    g_BattleEffects[index].work[3]                   = 40;
+    g_BattleEffects[index].vars[0]                   = TO_COORD(g_Game.members[0].screen_x.signed_value);
+    g_BattleEffects[index].vars[1]                   = TO_COORD(g_Game.members[0].screen_y.signed_value);
+    g_BattleEffects[index].vars[2]                   = 0;
+    g_BattleEffects[index].vars[3]                   = 40;
     g_BattleEffects[index].arg.count                 = 0;
-    g_BattleEffects[index].work[4]                   = ((g_Battle.selected_actor->screen_x.signed_value - g_Game.members[0].screen_x.signed_value) << 16) / 10;
-    g_BattleEffects[index].work[5]                   = ((g_Battle.selected_actor->screen_y.signed_value - g_Game.members[0].screen_y.signed_value) << 16) / 10;
+    g_BattleEffects[index].vars[4]                   = ((g_Battle.selected_actor->screen_x.signed_value - g_Game.members[0].screen_x.signed_value) << 16) / 10;
+    g_BattleEffects[index].vars[5]                   = ((g_Battle.selected_actor->screen_y.signed_value - g_Game.members[0].screen_y.signed_value) << 16) / 10;
     g_BattleEffects[index].target_index.target_index = 0x100;
     g_BattleEffects[index].unk_58                    = 0x100;
     D_801EC2E0->target.effect                        = &g_BattleEffects[index];
@@ -40,13 +40,13 @@ MATCH void func_801EEEBC(void) {
     PartyMember* draw;
 
     member = SELF(PartyMember);
-    member->work[2] += 0x100;
-    member->work[3] += 4;
-    member->work[0] += member->work[4];
+    member->vars[2] += 0x100;
+    member->vars[3] += 4;
+    member->vars[0] += member->vars[4];
     member->arg.count++;
-    member->work[1] += member->work[5];
+    member->vars[1] += member->vars[5];
     draw = SELF(PartyMember);
-    func_801EF1FC(draw->work[0] >> 16, draw->work[1] >> 16, (draw->work[3] << 15) >> 16, draw->work[2], draw->unk_60, draw->unk_58);
+    func_801EF1FC(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2], draw->unk_60, draw->unk_58);
     if (SELF(PartyMember)->arg.count >= 0xB) {
         SELF(PartyMember)->header.mode++;
     }
@@ -60,9 +60,9 @@ MATCH void func_801EEF84(void) {
     member->unk_60 += 4;
     member->arg.count++;
     member->unk_58 -= 8;
-    member->work[2] += 0x20;
+    member->vars[2] += 0x20;
     draw = SELF(PartyMember);
-    func_801EF1FC(draw->work[0] >> 16, draw->work[1] >> 16, (draw->work[3] << 15) >> 16, draw->work[2], draw->unk_60, draw->unk_58);
+    func_801EF1FC(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2], draw->unk_60, draw->unk_58);
     if (SELF(PartyMember)->arg.count >= 0x29) {
         Effect_Reset();
     }

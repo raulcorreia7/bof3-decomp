@@ -237,7 +237,7 @@ MATCH static void Area_FairyVillageDolphinShakeDuringMessage(void) {
     } else {
         SELF(Actor)->pos.x.fixed = TO_COORD(44);
         SELF(Actor)->pos.y.fixed = TO_COORD(92);
-        SELF(Actor)->work[1]     = 0;
+        SELF(Actor)->vars[1]     = 0;
     }
 }
 
@@ -259,7 +259,7 @@ MATCH void func_801F40AC(void) {
 
 /* func_801F4204 */
 MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F45EC + 0xD84, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(D_801F45EC + 0xD84, SELF(Actor)->vars[1]);
 }
 
 MATCH static void func_801F4248(void) {
@@ -270,7 +270,7 @@ MATCH static void func_801F4248(void) {
     work          = scratchpad[0x44u / sizeof(void*)];
     work->counter = 0x20;
     work          = g_Self;
-    work->work[1] = 1;
+    work->vars[1] = 1;
 }
 
 MATCH static void func_801F426C(void) {
@@ -285,7 +285,7 @@ MATCH static void func_801F426C(void) {
         check->pos.y.fixed -= D_801F5378[check->counter & 0xF] << 11;
         g_CurrentActor->unk_7E -= 2;
     } else {
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
     }
 }
 

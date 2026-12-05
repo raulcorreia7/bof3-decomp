@@ -248,13 +248,13 @@ MATCH void BMagic_RagnarokRingInit(void) {
     PartyMember* member;
 
     member              = SELF(PartyMember);
-    member->work[0]     = 0x60000;
-    member->work[1]     = 0x60000;
-    member->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + member->work[0];
-    member->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + member->work[1];
+    member->vars[0]     = 0x60000;
+    member->vars[1]     = 0x60000;
+    member->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + member->vars[0];
+    member->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + member->vars[1];
     member->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     member->arg.count   = 0x10;
-    member->work[2]     = 0x100;
+    member->vars[2]     = 0x100;
     SELF(PartyMember)->header.step++;
 }
 
@@ -263,7 +263,7 @@ MATCH void BMagic_RagnarokRingGrow(void) {
     PartyMember* member;
 
     member = SELF(PartyMember);
-    if ((member->work[2] += 0x40) == 0xC00) {
+    if ((member->vars[2] += 0x40) == 0xC00) {
         member->header.step++;
     }
 }
@@ -284,7 +284,7 @@ MATCH static void BMagic_RagnarokDrawDisc(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[2];
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count << 2;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
@@ -306,8 +306,8 @@ MATCH static void BMagic_RagnarokDrawDisc(void) {
 /* func_801EFC98 */
 MATCH void BMagic_DrawDarkRing(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[2] + 0x80;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[2];
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->vars[2] + 0x80;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count * 4;
     BMAGIC_DRAW_DARK_RING_QUADS(BMAGIC_LAYER_FOREGROUND, 2);
 }

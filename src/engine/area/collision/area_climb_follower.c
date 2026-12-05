@@ -19,7 +19,7 @@ MATCH void Area_ClimbFollowerLadder(void) {
     s32 member;
     s32 value;
 
-    member   = SELF(Actor)->work[3];
+    member   = SELF(Actor)->vars[3];
     mode     = g_Game.members[member].u.field.mode.unsigned_value;
     screen_y = COORD_INT(g_Game.members[member].pos.z);
     if (mode == 3) {
@@ -71,7 +71,7 @@ MATCH bool func_801BD938(void) {
     if (g_Game.members[0].u.field.mode.unsigned_value == 9) {
         return 0;
     }
-    slot = SELF(Actor)->work[2];
+    slot = SELF(Actor)->vars[2];
     if (g_Game.members[slot ^ 0x3].u.field.mode.unsigned_value == 9) {
         return 0;
     }

@@ -64,11 +64,11 @@ MATCH static void BMagic_BoneDartShaftRun(void) {
 MATCH static void BMagic_BoneDartShaftStart(void) {
     PartyMember* work;
     SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->work[0] = 0x10000;
-    SELF(PartyMember)->work[1] = 0;
+    SELF(PartyMember)->vars[0] = 0x10000;
+    SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
     SELF(PartyMember)->unk_25           = 0x1D;
     SELF(PartyMember)->unk_26           = 0;
@@ -112,11 +112,11 @@ MATCH static void BMagic_BoneDartShaftFly(void) {
         SELF(PartyMember)->unk_5D  = 0;
         SELF(PartyMember)->unk_5E  = 0;
         SELF(PartyMember)->unk_5F  = 0;
-        SELF(PartyMember)->work[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+        SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         member                     = SELF(PartyMember);
-        member->work[2]            = 0x40;
+        member->vars[2]            = 0x40;
         member->arg.count          = 16;
-        member->work[5]            = -8;
+        member->vars[5]            = -8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -134,14 +134,14 @@ MATCH static void BMagic_BoneDartShaftBounce(void) {
     SELF(PartyMember)->unk_5D -= 6;
     SELF(PartyMember)->unk_5E -= 6;
     SELF(PartyMember)->unk_5F -= 6;
-    SELF(PartyMember)->pos.x.fixed += (rsin(SELF(PartyMember)->work[0]) << 13) >> 12;
-    angle = (rcos(SELF(PartyMember)->work[0]) << 13) >> 12;
+    SELF(PartyMember)->pos.x.fixed += (rsin(SELF(PartyMember)->vars[0]) << 13) >> 12;
+    angle = (rcos(SELF(PartyMember)->vars[0]) << 13) >> 12;
     task  = SELF(PartyMember);
     task->pos.y.fixed += angle;
     count           = task->arg.count - 1;
     task->arg.count = count;
-    dz              = task->work[2] + task->work[5];
-    task->work[2]   = dz;
+    dz              = task->vars[2] + task->vars[5];
+    task->vars[2]   = dz;
     COORD_INT(task->pos.z) += dz;
     if (count == 0) {
         SELF(PartyMember)->header.step++;

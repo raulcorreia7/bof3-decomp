@@ -65,7 +65,7 @@ MATCH void Area_RaiseHUDBanner(void) {
     actor = SELF(Actor);
     actor->screen_y -= 0xA;
     if (actor->screen_y < 0xC9) {
-        actor->work[0]++;
+        actor->vars[0]++;
     }
 
     if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
@@ -78,7 +78,7 @@ MATCH void Area_RaiseHUDBanner(void) {
         goto done;
     }
 force:
-    SELF(Actor)->work[0] = 3;
+    SELF(Actor)->vars[0] = 3;
 done:
     Area_DrawHUDBanner(92, (SELF(Actor))->screen_y);
 }
@@ -94,11 +94,11 @@ MATCH void Area_StepHUDBannerDown(void) {
     actor = SELF(Actor);
     actor->screen_y += 0xA;
     if (actor->screen_y >= 0xF0) {
-        actor->work[0] = 0;
+        actor->vars[0] = 0;
     }
     if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
         armed                = 1;
-        SELF(Actor)->work[0] = armed;
+        SELF(Actor)->vars[0] = armed;
     }
     Area_DrawHUDBanner(92, SELF(Actor)->screen_y);
 }

@@ -196,7 +196,7 @@ MATCH static void Area_ChimeraDrawDot(Actor* actor) {
     SetTile1(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
     Camera_ProjectPoint(&actor->vel.z, (DVECTOR*)&tile->x0);
-    setRGB0(tile, 0, actor->work[0], actor->work[0]);
+    setRGB0(tile, 0, actor->vars[0], actor->vars[0]);
     {
         Coord cell_x = {actor->vel.z};
         Coord cell_y = {actor->args[0]};
@@ -389,7 +389,7 @@ MATCH static void Area_ShowPartyMessage6(void) {
 
 MATCH void func_801F3F80(void) {
     SELF(Actor)->counter = 4;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
     g_CurrentActor->unk_7E -= 2;
 }
 
@@ -400,7 +400,7 @@ MATCH void func_801F3FC0(void) {
         SELF(Actor)->counter -= 1;
         g_CurrentActor->unk_7E -= 2;
     } else {
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
     }
 }
 

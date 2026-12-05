@@ -29,7 +29,7 @@
         prim->x2 = x + FIXED_MUL(radius, rcos(angle));                                                                 \
         prim->y2 = y + FIXED_MUL(radius, rsin(angle));                                                                 \
         /* The row's unk_06 selects one colour triplet of the table. */                                                \
-        setRGB0(prim, red[SELF(Actor)->work[3] * 3], green[SELF(Actor)->work[3] * 3], blue[SELF(Actor)->work[3] * 3]); \
+        setRGB0(prim, red[SELF(Actor)->vars[3] * 3], green[SELF(Actor)->vars[3] * 3], blue[SELF(Actor)->vars[3] * 3]); \
         setRGB1(prim, 0, 0, 0);                                                                                        \
         setRGB2(prim, 0, 0, 0);                                                                                        \
         i += 1;                                                                                                        \

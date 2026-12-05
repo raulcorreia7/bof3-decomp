@@ -25,11 +25,11 @@ MATCH void func_800C18FC(void) {
     u8 type;
 
     type                        = g_BattleCurrentEnemy->type;
-    SELF(PartyMember)->arg.work = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
+    SELF(PartyMember)->arg.vars = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
     Battle_RequestEnemyScript(2);
     func_801E30F8();
-    SELF(PartyMember)->work[0] = 0x4000;
-    SELF(PartyMember)->work[3] = SELF(PartyMember)->pos.x.fixed + 0x30000;
+    SELF(PartyMember)->vars[0] = 0x4000;
+    SELF(PartyMember)->vars[3] = SELF(PartyMember)->pos.x.fixed + 0x30000;
     SELF(PartyMember)->header.step++;
 }
 
@@ -39,13 +39,13 @@ MATCH void func_800C1980(void) {
     if (--SELF(PartyMember)->arg.count == 0) {
         Battle_PlayEnemySE(*g_BattleCurrentEnemy->sound_ids);
     }
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
-    if (SELF(PartyMember)->pos.x.fixed == SELF(PartyMember)->work[3]) {
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
+    if (SELF(PartyMember)->pos.x.fixed == SELF(PartyMember)->vars[3]) {
         Battle_MarkDamaged(g_Battle.target_selector);
         Battle_TriggerCritical();
         member = SELF(PartyMember);
         member->header.mode++;
-        member->work[3] -= 0x30000;
+        member->vars[3] -= 0x30000;
         SELF(PartyMember)->header.step = 0;
     }
     Battle_IsEnemyBlocked();

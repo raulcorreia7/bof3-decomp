@@ -120,7 +120,7 @@ MATCH static void func_801F3130(void) {
 
 /* func_801F31A0 */
 MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F41D0 + 0xC, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(D_801F41D0 + 0xC, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F31E4(void) {
@@ -132,7 +132,7 @@ MATCH void func_801F31E4(void) {
     SELF(Actor)->tint.bytes.rgb.r = 0x50;
     SELF(Actor)->tint.bytes.rgb.g = 0x3C;
     SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->work[1]          = 1;
+    SELF(Actor)->vars[1]          = 1;
     g_ScriptState->cursor -= 2;
 }
 
@@ -159,7 +159,7 @@ MATCH static void func_801F3278(void) {
     scratch->scale.y     = spin + 0x2000;
 
     if ((check->counter & 0x3) == 0) {
-        check->work[1] = 2;
+        check->vars[1] = 2;
     }
 
     /* FAKE: retail splits the last re-read across the copy so the row stays
@@ -167,7 +167,7 @@ MATCH static void func_801F3278(void) {
     actor   = SELF(Actor);
     scratch = actor;
     if (scratch->counter == 0) {
-        actor->work[1] = 0;
+        actor->vars[1] = 0;
     } else {
         g_ScriptState->cursor -= 2;
     }
@@ -196,7 +196,7 @@ MATCH static void func_801F3320(void) {
     scratch->scale.y     = spin - 0x2000;
 
     if ((check->counter & 0x3) == 0) {
-        check->work[1] = 1;
+        check->vars[1] = 1;
     }
 
     /* FAKE: retail splits the last re-read across the copy so the row stays
@@ -204,7 +204,7 @@ MATCH static void func_801F3320(void) {
     actor   = SELF(Actor);
     scratch = actor;
     if (scratch->counter == 0) {
-        actor->work[1] = 0;
+        actor->vars[1] = 0;
     } else {
         g_ScriptState->cursor -= 2;
     }

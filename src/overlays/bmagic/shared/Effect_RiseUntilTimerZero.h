@@ -3,7 +3,7 @@ MATCH void Effect_RiseUntilTimerZero(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer;
 
-    member->work[2] += 0x20;
+    member->vars[2] += 0x20;
 
     timer             = member->arg.count - 1;
     member->arg.count = timer;

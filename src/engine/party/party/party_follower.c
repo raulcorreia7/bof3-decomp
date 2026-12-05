@@ -19,7 +19,7 @@ MATCH void Party_FollowerStart(void) {
     Actor_ClearVelocity();
 
     actor               = SELF(Actor);
-    actor->work[3]      = actor->work[2] - 1;
+    actor->vars[3]      = actor->vars[2] - 1;
     work2               = SELF(Actor);
     actor->args[0]      = 0;
     actor->args[1]      = 0;

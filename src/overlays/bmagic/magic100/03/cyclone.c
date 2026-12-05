@@ -79,23 +79,23 @@ MATCH static s32 BMagic_CycloneFunnelWait(void) {
 
     if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->work[0] = 0x60000;
-        SELF(PartyMember)->work[1] = 0;
+        SELF(PartyMember)->vars[0] = 0x60000;
+        SELF(PartyMember)->vars[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
         SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
         battler                        = g_BattleEffectBattler;
         work                           = SELF(PartyMember);
         WorldPos_Copy(&work->pos, &battler->pos);
-        SELF(PartyMember)->work[5] = (ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed) + ANGLE_180) & ANGLE_MASK;
+        SELF(PartyMember)->vars[5] = (ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed) + ANGLE_180) & ANGLE_MASK;
         if (SELF(PartyMember)->param.tick & 1) {
-            SELF(PartyMember)->work[3] = -(RANDOM_MASK(3) + 4);
+            SELF(PartyMember)->vars[3] = -(RANDOM_MASK(3) + 4);
         } else {
-            SELF(PartyMember)->work[3] = RANDOM_MASK(3) + 4;
+            SELF(PartyMember)->vars[3] = RANDOM_MASK(3) + 4;
         }
-        SELF(PartyMember)->work[4] = (RANDOM_MASK(0x30)) + 0x50;
+        SELF(PartyMember)->vars[4] = (RANDOM_MASK(0x30)) + 0x50;
         SELF(PartyMember)->timer   = 0;
         SELF(PartyMember)->header.step++;
     }
@@ -114,11 +114,11 @@ MATCH static void BMagic_CycloneFunnelApproach(void) {
         battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
     }
     if (SELF(PartyMember)->param.tick & 0x1) {
-        SELF(PartyMember)->work[5] = (SELF(PartyMember)->work[5] + ANGLE_45) & ANGLE_MASK;
+        SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] + ANGLE_45) & ANGLE_MASK;
     } else {
-        SELF(PartyMember)->work[5] = (SELF(PartyMember)->work[5] - ANGLE_45) & ANGLE_MASK;
+        SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] - ANGLE_45) & ANGLE_MASK;
     }
-    SELF(PartyMember)->work[2] = func_800AF4A0(battler, 0xC000, SELF(PartyMember)->work[3] << 6);
+    SELF(PartyMember)->vars[2] = func_800AF4A0(battler, 0xC000, SELF(PartyMember)->vars[3] << 6);
     timer                      = SELF(PartyMember)->timer + 4;
     SELF(PartyMember)->timer   = timer;
     if (timer == 16) {
@@ -138,18 +138,18 @@ MATCH static void BMagic_CycloneFunnelOrbit(void) {
         battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
     }
     if (SELF(PartyMember)->param.tick & 0x1) {
-        SELF(PartyMember)->work[5] = (SELF(PartyMember)->work[5] + ANGLE_45) & ANGLE_MASK;
+        SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] + ANGLE_45) & ANGLE_MASK;
     } else {
-        SELF(PartyMember)->work[5] = (SELF(PartyMember)->work[5] - ANGLE_45) & ANGLE_MASK;
+        SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] - ANGLE_45) & ANGLE_MASK;
     }
-    SELF(PartyMember)->work[1] = SELF(PartyMember)->work[2];
-    SELF(PartyMember)->work[2] = func_800AF4A0(battler, 0xC000, SELF(PartyMember)->work[3] << 6);
+    SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[2];
+    SELF(PartyMember)->vars[2] = func_800AF4A0(battler, 0xC000, SELF(PartyMember)->vars[3] << 6);
     if (func_800AF66C((BattleRange*)battler, 0xC000) == 0) {
-        SELF(PartyMember)->work[1] = (SELF(PartyMember)->work[1] & ANGLE_MASK) - (SELF(PartyMember)->work[2] & ANGLE_MASK);
-        if (SELF(PartyMember)->work[1] < 0) {
-            SELF(PartyMember)->work[1] = ~SELF(PartyMember)->work[1] + 1;
+        SELF(PartyMember)->vars[1] = (SELF(PartyMember)->vars[1] & ANGLE_MASK) - (SELF(PartyMember)->vars[2] & ANGLE_MASK);
+        if (SELF(PartyMember)->vars[1] < 0) {
+            SELF(PartyMember)->vars[1] = ~SELF(PartyMember)->vars[1] + 1;
         }
-        if (SELF(PartyMember)->work[1] <= 0x400 || SELF(PartyMember)->work[1] >= 0xC00) {
+        if (SELF(PartyMember)->vars[1] <= 0x400 || SELF(PartyMember)->vars[1] >= 0xC00) {
             return;
         }
     }
@@ -167,19 +167,19 @@ MATCH static void BMagic_CycloneFunnelRise(void) {
     u8           timer;
 
     setup_task          = SELF(PartyMember);
-    setup_task->work[0] = 0x1000;
-    setup_task->work[1] = 0;
+    setup_task->vars[0] = 0x1000;
+    setup_task->vars[1] = 0;
     Effect_RotatePosition(setup_task);
     position_task              = SELF(PartyMember);
-    position_task->pos.x.fixed = position_task->pos.x.fixed + position_task->work[0];
-    position_task->pos.y.fixed = position_task->pos.y.fixed + position_task->work[1];
+    position_task->pos.x.fixed = position_task->pos.x.fixed + position_task->vars[0];
+    position_task->pos.y.fixed = position_task->pos.y.fixed + position_task->vars[1];
     COORD_INT(position_task->pos.z) += 0x40;
     if (position_task->param.tick & 1) {
-        angle = position_task->work[5] + ANGLE_45;
+        angle = position_task->vars[5] + ANGLE_45;
     } else {
-        angle = position_task->work[5] - ANGLE_45;
+        angle = position_task->vars[5] - ANGLE_45;
     }
-    position_task->work[5] = angle & ANGLE_MASK;
+    position_task->vars[5] = angle & ANGLE_MASK;
     FAKE_BARRIER(); /* FAKE: keeps the timer load after the angle store. */
     timer_task        = SELF(PartyMember);
     timer             = timer_task->timer - 1;
@@ -217,9 +217,9 @@ MATCH static void BMagic_CycloneFunnelDraw(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[4] + FIXED_MUL(rsin(0), SELF(PartyMember)->work[4] / 2);
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[4];
-    phase                        = (SELF(PartyMember)->work[5] / 64) & 0x3F;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[4] + FIXED_MUL(rsin(0), SELF(PartyMember)->vars[4] / 2);
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->vars[4];
+    phase                        = (SELF(PartyMember)->vars[5] / 64) & 0x3F;
     g_ScratchPad.cells.halves[4] = phase;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 12;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer;
@@ -230,7 +230,7 @@ MATCH static void BMagic_CycloneFunnelDraw(void) {
     g_ScratchPadVectors[3].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]);
     for (i = 1; i < 32; i++) {
         g_ScratchPad.cells.halves[5] = ((i + g_ScratchPad.cells.halves[4]) & 0x3F) * 64;
-        g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[4] + FIXED_MUL(rsin(i << 6), SELF(PartyMember)->work[4] / 2);
+        g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[4] + FIXED_MUL(rsin(i << 6), SELF(PartyMember)->vars[4] / 2);
         g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[0].vz    = 0;
@@ -280,9 +280,9 @@ MATCH static void BMagic_CycloneFunnelDrawGround(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[4] - 0x20;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->vars[4] - 0x20;
     g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1] / 2);
-    phase                        = (SELF(PartyMember)->work[5] / 64) & 0x3F;
+    phase                        = (SELF(PartyMember)->vars[5] / 64) & 0x3F;
     g_ScratchPad.cells.halves[4] = phase;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 2;
     g_ScratchPad.cells.halves[5] = phase << 6;

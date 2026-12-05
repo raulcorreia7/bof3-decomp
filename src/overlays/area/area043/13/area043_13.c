@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH static s32 Area_RunActorStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaActorStepHandlers, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(g_AreaActorStepHandlers, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F2C48(void) {
@@ -19,7 +19,7 @@ MATCH void func_801F2C48(void) {
     tint->tint.steps.delta.r      = -0x40;
     SELF(Actor)->tint.bytes.flags = 1;
     SELF(Actor)->scale_flag       = 2;
-    SELF(Actor)->work[1]          = 1;
+    SELF(Actor)->vars[1]          = 1;
     g_CurrentActor->unk_7E        = g_CurrentActor->unk_7E - 2;
 }
 
@@ -50,7 +50,7 @@ MATCH void func_801F2D0C(void) {
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0x80808000) {
         GFX_PaletteFreeFade(g_CurrentActor->fade_slot);
         SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
     } else {
         g_CurrentActor->unk_7E -= 2;
     }

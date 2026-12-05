@@ -44,7 +44,7 @@ MATCH u32 Actor_RunInteractions(void) {
             } else {
                 g_ActorModeHandlers[SELF(Actor)->header.mode](&g_Actors[i]);
             }
-            if (SELF(Actor)->work[3] == 0xA) {
+            if (SELF(Actor)->vars[3] == 0xA) {
                 continue;
             }
             flags = g_Actors[i].interaction_flags;

@@ -266,7 +266,7 @@ MATCH void Scene_Scenario15DissolveSpawnCopy(void) {
         actor->header.flags = ACTOR_FLAG_IN_USE;
         actor->header.mode  = 2;
         actor->header.step  = 0;
-        actor->work[2]      = 0x3A;
+        actor->vars[2]      = 0x3A;
         actor->screen_x     = D_801D393C[D_801D40AC].x;
         actor->screen_y     = D_801D393C[D_801D40AC].y;
         if (actor->active_flags & 1) {
@@ -359,7 +359,7 @@ MATCH void Scene_Scenario15DissolveScatterDots(void) {
             }
             dot->dy = -dot->dy;
         }
-        if (SELF(Actor)->work[3] == 0) {
+        if (SELF(Actor)->vars[3] == 0) {
             dot->life = (RANDOM_MASK(0x1E)) + 10;
             dot->x -= dot->dx * dot->life;
             dot->y -= dot->dy * dot->life;
@@ -387,7 +387,7 @@ MATCH void Scene_Scenario15DissolveStepDots(void) {
     dot = SCENE_DOT_TRAIL;
     for (i = 0; i < D_801D40A8; dot++, i++) {
         if (dot->active != 0) {
-            if (SELF(Actor)->work[3] == 0) {
+            if (SELF(Actor)->vars[3] == 0) {
                 if (dot->life != 0) {
                     dot->x += dot->dx;
                     dot->y += dot->dy;
@@ -532,7 +532,7 @@ MATCH void Scene_Scenario15ReformSpawnCopy(void) {
             actor->header.flags = ACTOR_FLAG_IN_USE;
             actor->header.mode  = 2;
             actor->header.step  = 0;
-            actor->work[2]      = 0x3A;
+            actor->vars[2]      = 0x3A;
             actor->screen_x     = D_801D393C[D_801D40AC].x;
             actor->screen_y     = D_801D393C[D_801D40AC].y;
             actor->sheet_page   = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x340, 0x100);

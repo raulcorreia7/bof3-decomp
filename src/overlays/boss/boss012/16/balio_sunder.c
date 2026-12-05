@@ -35,7 +35,7 @@ MATCH static void Boss_BalioSunderRunDeathStep(void) {
 /* Boss_AmmoniteRunStep */
 MATCH void Boss_BalioSunderDeathWait(void) {
     if (Script_AnimStepLoop() != 0) {
-        SELF(Actor)->work[0] = 1;
+        SELF(Actor)->vars[0] = 1;
     }
 }
 
@@ -52,7 +52,7 @@ MATCH static void Boss_BalioSunderDeathStart(s32 mode) {
     SELF(Actor)->gravity  = 0;
     SELF(Actor)->active_flags |= 0x88;
     Boss_BalioSunderDeathDrawStrip(LOHU(SELF(Actor)->gravity));
-    SELF(Actor)->work[0] = 2;
+    SELF(Actor)->vars[0] = 2;
 }
 
 /* Boss_BalioSunderDeathWipe */
@@ -61,7 +61,7 @@ MATCH static void Boss_BalioSunderDeathWipe(void) {
     Boss_BalioSunderDeathDrawFade((u16)SELF(Actor)->gravity);
     SELF(Actor)->gravity += 2;
     if (SELF(Actor)->gravity == 0x56) {
-        SELF(Actor)->work[0] = 3;
+        SELF(Actor)->vars[0] = 3;
     }
 }
 
@@ -76,7 +76,7 @@ MATCH static void Boss_BalioSunderDeathEnd(void) {
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     ACTOR_SET_MODE(3);
     SELF(Actor)->header.step = 0;
-    SELF(Actor)->work[0]     = 0;
+    SELF(Actor)->vars[0]     = 0;
 }
 
 /* func_800C1B18 */

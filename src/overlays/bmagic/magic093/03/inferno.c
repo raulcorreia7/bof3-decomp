@@ -48,7 +48,7 @@ MATCH static void BMagic_InfernoStart(void) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
         owner                                  = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-        BMAGIC_EFFECT_SLOTS[slot].pick.work    = i;
+        BMAGIC_EFFECT_SLOTS[slot].pick.vars    = i;
         BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
         SELF(PartyMember)->param.tick++;
     }
@@ -161,7 +161,7 @@ MATCH static void BMagic_InfernoFlameColumnStart(void) {
     SELF(PartyMember)->timer            = RANDOM_MASK(3) << 4;
     angle                               = 0xC0 - SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[0]        = angle;
-    mask                                = SELF(PartyMember)->pick.work & 7;
+    mask                                = SELF(PartyMember)->pick.vars & 7;
     D_1F80000A                          = mask << 9;
     LOW(SELF(PartyMember)->pos.x.fixed) = g_BattleEffectBattler->pos.x.fixed + ((rsin(mask << 9) * g_ScratchPad.cells.halves[0]) >> 3);
     phase                               = D_1F80000A;
@@ -181,7 +181,7 @@ MATCH static void BMagic_InfernoFlameColumnPlace(void) {
 
     angle                               = SELF(PartyMember)->arg.count * 8 - (SELF(PartyMember)->timer - 0xC0);
     g_ScratchPad.cells.halves[0]        = angle;
-    mask                                = SELF(PartyMember)->pick.work & 7;
+    mask                                = SELF(PartyMember)->pick.vars & 7;
     D_1F80000A                          = mask << 9;
     LOW(SELF(PartyMember)->pos.x.fixed) = g_BattleEffectBattler->pos.x.fixed + ((rsin(mask << 9) * g_ScratchPad.cells.halves[0]) >> 3);
     phase                               = D_1F80000A;

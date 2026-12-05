@@ -16,7 +16,7 @@ MATCH s8 Actor_StepScroll(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
         /* FAKE: the single-pass block homes flags in s1 and entry in s2. */
         do {
             if (flags & 0x2) {
-                SELF(Actor)->work[1] = 0;
+                SELF(Actor)->vars[1] = 0;
             }
         } while (0);
     }
@@ -31,7 +31,7 @@ MATCH s8 Actor_StepScroll(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
                 COORD_INT(SELF(Actor)->pos.z) = limit;
                 SELF(Actor)->pos.y.fixed      = g_AreaScrollTargetY;
                 Area_ScrollAdvance(limit);
-                SELF(Actor)->work[1] = 0;
+                SELF(Actor)->vars[1] = 0;
                 return 0;
             }
             SELF(Actor)->counter = 1;
@@ -49,7 +49,7 @@ MATCH s32 Actor_RiseToGround(s32 entry, s32 dir_x, s32 dir_y, s32 vz_start, s16 
     distance           = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     if (COORD_INT(SELF(Actor)->pos.z) < distance) {
         COORD_INT(SELF(Actor)->pos.z) = (u16)distance;
-        SELF(Actor)->work[1]          = 0;
+        SELF(Actor)->vars[1]          = 0;
         return 0;
     }
     return 1;

@@ -31,11 +31,11 @@ MATCH static void BMagic_SiroccoStart(void) {
         g_BattleEffects[slot].param.tick   = i;
         g_BattleEffects[slot].arg.count    = 0;
         g_BattleEffects[slot].timer        = i * 2;
-        SELF(PartyMember)->work[0]         = D_801F08A8[i].x;
-        SELF(PartyMember)->work[1]         = D_801F08A8[i].y;
+        SELF(PartyMember)->vars[0]         = D_801F08A8[i].x;
+        SELF(PartyMember)->vars[1]         = D_801F08A8[i].y;
         Effect_RotatePosition(SELF(PartyMember));
-        g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->work[0];
-        g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->work[1];
+        g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->vars[0];
+        g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->vars[1];
         g_BattleEffects[slot].pos.z.fixed = SELF(PartyMember)->pos.z.fixed;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
@@ -67,11 +67,11 @@ MATCH static void BMagic_SiroccoSecondRing(void) {
             g_BattleEffects[slot].param.tick   = i;
             g_BattleEffects[slot].arg.count    = 0;
             g_BattleEffects[slot].timer        = i * 16 + 1;
-            SELF(PartyMember)->work[0]         = D_801F08A8[i].x;
-            SELF(PartyMember)->work[1]         = D_801F08A8[i].y;
+            SELF(PartyMember)->vars[0]         = D_801F08A8[i].x;
+            SELF(PartyMember)->vars[1]         = D_801F08A8[i].y;
             Effect_RotatePosition(SELF(PartyMember));
-            g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->work[0];
-            g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->work[1];
+            g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->vars[0];
+            g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->vars[1];
             g_BattleEffects[slot].pos.z.fixed = SELF(PartyMember)->pos.z.fixed;
         }
     }

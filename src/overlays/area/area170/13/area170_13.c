@@ -17,7 +17,7 @@ MATCH static void Area_HeShellsDialRun(void) {
 MATCH static void Area_HeShellsDialStart(void) {
     SELF(Actor)->header.mode++;
     SELF(Actor)->screen_x = 5;
-    SELF(Actor)->unk_4C   = (s32)&D_801F5990[SELF(Actor)->work[3]];
+    SELF(Actor)->unk_4C   = (s32)&D_801F5990[SELF(Actor)->vars[3]];
 }
 
 /* func_801F2D80 */
@@ -45,7 +45,7 @@ MATCH static void Area_HeShellsDialInput(void) {
     if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
         actor                      = SELF(Actor);
-        D_801F5990[actor->work[3]] = MEM_PTR(u8, actor->unk_4C)[0];
+        D_801F5990[actor->vars[3]] = MEM_PTR(u8, actor->unk_4C)[0];
         D_801448EE                 = 1;
         SELF(Actor)->header.mode += 1;
     } else if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
@@ -102,7 +102,7 @@ MATCH static void Area_HeShellsDrawDial(s16 x, s16 y, s8* glyphs, u8 phase) {
 }
 
 /* Draws the three glyph panels, the arrow between them and, every other frame, the row bars of
- * the panel SELF(Actor)->work[3] selects. */
+ * the panel SELF(Actor)->vars[3] selects. */
 MATCH static void func_801F31DC(s32 x, s32 y) {
     s32 panel_x;
     s32 offset;
@@ -127,11 +127,11 @@ MATCH static void func_801F31DC(s32 x, s32 y) {
     top    = (s16)(y + 0x29);
     middle = (s16)(y + 0x2D);
     bottom = (s16)(y + 0x31);
-    Area_HeShellsFillTriangle((s16)(panel_x + SELF(Actor)->work[3] * 100 + 7), top, (s16)(panel_x + SELF(Actor)->work[3] * 100 + 3), middle, (s16)(panel_x + SELF(Actor)->work[3] * 100 + 7), bottom,
+    Area_HeShellsFillTriangle((s16)(panel_x + SELF(Actor)->vars[3] * 100 + 7), top, (s16)(panel_x + SELF(Actor)->vars[3] * 100 + 3), middle, (s16)(panel_x + SELF(Actor)->vars[3] * 100 + 7), bottom,
                               0xC8, 0xC8, 0xC8, 0);
-    Area_HeShellsFillTriangle((s16)(panel_x + (s16)(SELF(Actor)->work[3] * 100 + 100) + 4), top, (s16)(panel_x + (s16)(SELF(Actor)->work[3] * 100 + 100) + 8), middle,
-                              (s16)(panel_x + (s16)(SELF(Actor)->work[3] * 100 + 100) + 4), bottom, 0xC8, 0xC8, 0xC8, 0);
-    offset = SELF(Actor)->work[3] * 100 + 0xA;
+    Area_HeShellsFillTriangle((s16)(panel_x + (s16)(SELF(Actor)->vars[3] * 100 + 100) + 4), top, (s16)(panel_x + (s16)(SELF(Actor)->vars[3] * 100 + 100) + 8), middle,
+                              (s16)(panel_x + (s16)(SELF(Actor)->vars[3] * 100 + 100) + 4), bottom, 0xC8, 0xC8, 0xC8, 0);
+    offset = SELF(Actor)->vars[3] * 100 + 0xA;
     left   = (s16)(panel_x + offset);
     right  = (s16)(panel_x + offset + 0x5A);
     top    = (s16)(y + 0xA);

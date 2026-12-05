@@ -219,10 +219,10 @@ MATCH static void BMagic_ChargeLeadStrike(void) {
         record            = SELF(PartyMember);
         heading           = ratan2(g_BattleEffectBattler->pos.x.fixed - record->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - record->pos.y.fixed);
         member            = SELF(PartyMember);
-        member->work[0]   = heading;
-        member->work[2]   = 0x40;
+        member->vars[0]   = heading;
+        member->vars[2]   = 0x40;
         member->arg.count = 0x10;
-        member->work[5]   = -8;
+        member->vars[5]   = -8;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -233,13 +233,13 @@ MATCH static void BMagic_ChargeLeadReturn(void) {
     s32          dz;
     u8           timer;
 
-    SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(SELF(PartyMember)->work[0]), 0x2000);
-    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->work[0]), 0x2000);
+    SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(SELF(PartyMember)->vars[0]), 0x2000);
+    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->vars[0]), 0x2000);
     member                   = SELF(PartyMember);
-    dz                       = member->work[2] + member->work[5];
+    dz                       = member->vars[2] + member->vars[5];
     timer                    = member->arg.count - 1;
     member->arg.count        = timer;
-    member->work[2]          = dz;
+    member->vars[2]          = dz;
     COORD_INT(member->pos.z) = (u16)COORD_INT(member->pos.z) + dz;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
@@ -346,11 +346,11 @@ MATCH static void BMagic_ChargeTrailApproach(void) {
     selected = &g_Battle.selected_actor;
     func_800AF2B4((BattleRange*)*selected, 0x60);
     if (func_800AF66C((BattleRange*)*selected, 0xC000) != 0) {
-        SELF(PartyMember)->work[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+        SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         member                     = SELF(PartyMember);
-        member->work[2]            = 0x40;
+        member->vars[2]            = 0x40;
         member->arg.count          = 0x10;
-        member->work[5]            = -8;
+        member->vars[5]            = -8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -359,10 +359,10 @@ MATCH static void BMagic_ChargeTrailApproach(void) {
 MATCH static void BMagic_ChargeTrailReturn(void) {
     u8 timer;
 
-    SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(SELF(PartyMember)->work[0]), 0x2000);
-    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->work[0]), 0x2000);
-    SELF(PartyMember)->work[2] += SELF(PartyMember)->work[5];
-    COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + SELF(PartyMember)->work[2];
+    SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(SELF(PartyMember)->vars[0]), 0x2000);
+    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->vars[0]), 0x2000);
+    SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
+    COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + SELF(PartyMember)->vars[2];
     timer                               = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count        = timer;
     if (timer == 0) {
@@ -417,8 +417,8 @@ MATCH static void BMagic_ChargeImageStart(void) {
             task->unk_5D              = tint;
         }
         task                         = SELF(PartyMember);
-        task->work[2]                = 0x80;
-        task->work[5]                = -2;
+        task->vars[2]                = 0x80;
+        task->vars[5]                = -2;
         task->scale.x                = 0x10000;
         task->scale.y                = 0x10000;
         task->unk_48                 = 2;
@@ -438,8 +438,8 @@ MATCH static void BMagic_ChargeImageRise(void) {
     func_800AF4A0((BattleRange*)*selected, 0x1800, 0);
     member                   = SELF(PartyMember);
     timer                    = member->arg.count - 1;
-    dz                       = member->work[2] + member->work[5];
-    member->work[2]          = dz;
+    dz                       = member->vars[2] + member->vars[5];
+    member->vars[2]          = dz;
     COORD_INT(member->pos.z) = (u16)COORD_INT(member->pos.z) + dz;
     member->scale.x          = member->scale.x - 0x800;
     member->scale.y          = member->scale.y + 0x1000;
@@ -497,8 +497,8 @@ MATCH static void BMagic_ChargeImageFall(void) {
         member          = SELF(PartyMember);
         member->unk_48  = 0;
         flag            = SELF(PartyMember);
-        member->work[2] = 0x48;
-        member->work[5] = -8;
+        member->vars[2] = 0x48;
+        member->vars[5] = -8;
         member->scale.x = COORD_ONE;
         member->scale.y = COORD_ONE;
         if (flag->param.tick == 0) {
@@ -534,10 +534,10 @@ MATCH static void BMagic_ChargeImageRejoin(void) {
     }
     Script_AnimStepOnce();
     func_800AF4A0(g_BattleActiveActor, 0x2000, 0);
-    speed                               = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
-    SELF(PartyMember)->work[2]          = speed;
+    speed                               = SELF(PartyMember)->vars[2] + SELF(PartyMember)->vars[5];
+    SELF(PartyMember)->vars[2]          = speed;
     COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + speed;
-    if ((SELF(PartyMember)->work[2] < 0) && (SELF(PartyMember)->pos.z.fixed < g_Battle.selected_actor->pos.z.fixed)) {
+    if ((SELF(PartyMember)->vars[2] < 0) && (SELF(PartyMember)->pos.z.fixed < g_Battle.selected_actor->pos.z.fixed)) {
         if (SELF(PartyMember)->param.tick != 0) {
             g_BattleEffectBattler->param.tick--;
             Effect_Reset();
@@ -587,8 +587,8 @@ MATCH static void BMagic_FlyingKickImageUpdate(void) {
 
 /* func_801F0D48 */
 MATCH static void BMagic_FlyingKickImageStart(void) {
-    SELF(PartyMember)->work[2]   = 0x80;
-    SELF(PartyMember)->work[5]   = -0x10;
+    SELF(PartyMember)->vars[2]   = 0x80;
+    SELF(PartyMember)->vars[5]   = -0x10;
     SELF(PartyMember)->unk_27    = BATTLE_ACTIVE_WORK->unk_27;
     SELF(PartyMember)->arg.count = 0x14;
     SELF(PartyMember)->timer     = 7;
@@ -602,9 +602,9 @@ MATCH static void BMagic_FlyingKickImageRise(void) {
     u8           timer;
     func_800AF4A0((BattleRange*)g_BattleSelectedActor, 0x3800, 0);
     member = SELF(PartyMember);
-    dz     = member->work[2] + member->work[5];
+    dz     = member->vars[2] + member->vars[5];
     member->arg.count -= 1;
-    member->work[2]          = dz;
+    member->vars[2]          = dz;
     COORD_INT(member->pos.z) = (u16)COORD_INT(member->pos.z) + dz;
     timer                    = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer;
@@ -625,8 +625,8 @@ MATCH static void BMagic_FlyingKickImageStrike(void) {
         SELF(PartyMember)->arg.count = count + 1;
     }
     if (func_800AF5FC((BattleRange*)*selected, 0xC000) != 0) {
-        SELF(PartyMember)->work[2] = 0x48;
-        SELF(PartyMember)->work[5] = -8;
+        SELF(PartyMember)->vars[2] = 0x48;
+        SELF(PartyMember)->vars[5] = -8;
         func_800A9820(g_Battle.target_selector);
         if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
             Battle_PlayActiveBattlerSE(2, 0);
@@ -643,10 +643,10 @@ MATCH static void BMagic_FlyingKickImageFall(void) {
 
     Script_AnimStepOnce();
     func_800AF4A0(g_BattleActiveActor, 0x2000, 0);
-    speed                               = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
-    SELF(PartyMember)->work[2]          = speed;
+    speed                               = SELF(PartyMember)->vars[2] + SELF(PartyMember)->vars[5];
+    SELF(PartyMember)->vars[2]          = speed;
     COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + speed;
-    if (SELF(PartyMember)->work[2] < 0) {
+    if (SELF(PartyMember)->vars[2] < 0) {
         timer = SELF(PartyMember)->arg.count;
         if (timer < 20) {
             SELF(PartyMember)->arg.count = timer + 1;
@@ -654,7 +654,7 @@ MATCH static void BMagic_FlyingKickImageFall(void) {
     } else if (g_FrameCount & 0x1) {
         SELF(PartyMember)->arg.count -= 1;
     }
-    if ((SELF(PartyMember)->work[2] < 0) && (SELF(PartyMember)->pos.z.fixed < g_Battle.selected_actor->pos.z.fixed)) {
+    if ((SELF(PartyMember)->vars[2] < 0) && (SELF(PartyMember)->pos.z.fixed < g_Battle.selected_actor->pos.z.fixed)) {
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(PartyMember)->unk_5C      = 1;
         SELF(PartyMember)->unk_5D      = 0;

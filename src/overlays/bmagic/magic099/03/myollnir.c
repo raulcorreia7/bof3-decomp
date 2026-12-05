@@ -23,7 +23,7 @@ MATCH static void BMagic_MyollnirStart(void) {
     for (i = 0; i < 4; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 12) & BYTE_MASK;
         work                               = SELF(PartyMember);
-        g_BattleEffects[slot].sub.work     = i;
+        g_BattleEffects[slot].sub.vars     = i;
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].param.tick   = i * 4;
         g_BattleEffects[slot].target.party = work;
@@ -31,7 +31,7 @@ MATCH static void BMagic_MyollnirStart(void) {
     for (i = 0; i < 4; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 12) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
-        g_BattleEffects[slot].sub.work     = i;
+        g_BattleEffects[slot].sub.vars     = i;
         g_BattleEffects[slot].header.mode  = 2;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -157,10 +157,10 @@ MATCH static void BMagic_MyollnirOrbStart(void) {
     SELF(PartyMember)->timer     = 0;
 
     member                      = SELF(PartyMember);
-    temp                        = member->sub.work << 5;
+    temp                        = member->sub.vars << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     angle                       = (temp & 0x7F) << 5;
-    member->work[0]             = temp;
+    member->vars[0]             = temp;
     *angle_cell                 = angle;
     g_ScratchPad.cells.words[0] = 0x28;
 
@@ -195,8 +195,8 @@ MATCH static void func_801EF7D8(void) {
     SELF(PartyMember)->param.tick++;
 
     member                      = SELF(PartyMember);
-    counter                     = member->work[0] + 1;
-    member->work[0]             = counter;
+    counter                     = member->vars[0] + 1;
+    member->vars[0]             = counter;
     angle                       = (counter & 0x7F) << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;
@@ -354,9 +354,9 @@ MATCH static void BMagic_MyollnirRingStart(void) {
     SELF(PartyMember)->timer      = 0;
 
     member                      = SELF(PartyMember);
-    counter                     = (member->sub.work << 5) + 0x10;
+    counter                     = (member->sub.vars << 5) + 0x10;
     angle                       = (counter & 0x7F) << 5;
-    member->work[0]             = counter;
+    member->vars[0]             = counter;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;
     g_ScratchPad.cells.words[0] = 0x18;
@@ -401,8 +401,8 @@ MATCH static void func_801F0314(void) {
     SELF(PartyMember)->param.tick++;
 
     work                        = SELF(PartyMember);
-    counter                     = work->work[0] + 1;
-    work->work[0]               = counter;
+    counter                     = work->vars[0] + 1;
+    work->vars[0]               = counter;
     angle                       = (counter & 0x7F) << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;

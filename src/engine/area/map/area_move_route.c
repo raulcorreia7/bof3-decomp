@@ -95,7 +95,7 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
         i     = 0;
         count = 0;
         for (; i < ENTITY_MAX; i++) {
-            if (g_Actors[i].work[3] == 0x0A) {
+            if (g_Actors[i].vars[3] == 0x0A) {
                 if (count == key) {
                     break;
                 }
@@ -214,7 +214,7 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     SELF(Actor)->vel.x += SELF(Actor)->args[0];
     SELF(Actor)->vel.y += SELF(Actor)->args[1];
     delta = SELF(Actor)->vel.y;
-    if (SELF(Actor)->work[3] == 0x0A) {
+    if (SELF(Actor)->vars[3] == 0x0A) {
         pos_x = SELF(Actor)->pos.x.fixed;
         slot  = (-(((s32)g_CurrentActor - (s32)g_PartyActors) * 0xD79435E5)) >> 3;
         if ((((pos_x ^ (pos_x + SELF(Actor)->vel.x)) & 0x8000) != 0) || ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {

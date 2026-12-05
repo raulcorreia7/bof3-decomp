@@ -17,7 +17,7 @@ MATCH static void Area_GaistSparksStart(void) {
 
     Area_GaistInitSparks();
     actor           = SELF(Actor);
-    actor->work[3]  = 0;
+    actor->vars[3]  = 0;
     actor->sort_key = 0x78;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
@@ -35,7 +35,7 @@ MATCH static void Area_GaistSparksGather(void) {
     timer                 = SELF(Actor)->sort_key - 1;
     SELF(Actor)->sort_key = timer;
     if (timer == 0) {
-        SELF(Actor)->work[3]  = 1;
+        SELF(Actor)->vars[3]  = 1;
         SELF(Actor)->sort_key = 0x3C;
         SELF(Actor)->header.mode++;
     }
@@ -47,7 +47,7 @@ MATCH static void Area_GaistSparksWait(void) {
     if (g_ScriptVars[0] == 0x11) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x03));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
-        SELF(Actor)->work[3] = 2;
+        SELF(Actor)->vars[3] = 2;
         SELF(Actor)->header.mode++;
     }
 }
@@ -309,7 +309,7 @@ MATCH static u8 Area_GaistRunSparks(void) {
                     effect->y += effect->speed;
                     if (--effect->timer == 0) {
                         effect->angle = RANDOM_MASK(0x1F) | (effect->side != 0 ? ANGLE_90 : -ANGLE_90);
-                        effect->state += SELF(Actor)->work[3] + 1;
+                        effect->state += SELF(Actor)->vars[3] + 1;
                         effect->timer = 0x20;
                     }
                     break;
@@ -325,7 +325,7 @@ MATCH static u8 Area_GaistRunSparks(void) {
                     effect->x     = (rcos(effect->angle) << 4) + SELF(Actor)->pos.x.fixed - TO_COORD_HALF(5);
                     effect->z     = (rsin(effect->angle) << 4) + SELF(Actor)->pos.y.fixed;
                     effect->angle = (effect->angle + (effect->side != 0 ? 128 : -128)) & ANGLE_MASK;
-                    if (SELF(Actor)->work[3] == 2) {
+                    if (SELF(Actor)->vars[3] == 2) {
                         effect->speed = RANDOM_MASK(0x7F) + 128;
                         effect->timer = 16;
                         effect->state += 1;

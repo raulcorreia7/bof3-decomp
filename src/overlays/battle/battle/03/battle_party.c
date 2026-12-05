@@ -104,12 +104,12 @@ MATCH void Battle_PartyModeInit(void) {
     member                              = SELF(PartyMember);
     member->unk_29                      = 4;
     out                                 = SELF(PartyMember);
-    member->work[0]                     = 0;
-    member->work[1]                     = 0;
-    member->work[2]                     = 0;
-    member->work[3]                     = 0;
-    member->work[4]                     = 0;
-    member->work[5]                     = 0;
+    member->vars[0]                     = 0;
+    member->vars[1]                     = 0;
+    member->vars[2]                     = 0;
+    member->vars[3]                     = 0;
+    member->vars[4]                     = 0;
+    member->vars[5]                     = 0;
     out->facing                         = g_Battle.scroll_dir;
     SELF(PartyMember)->unk_48           = 0;
     tail                                = SELF(PartyMember);
@@ -390,10 +390,10 @@ MATCH void Battle_PartyStartCharacterAnim(void) {
     current = g_Game.current;
     if ((current->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM) != 0) {
         selector                    = &g_Battle.dragon_form;
-        SELF(PartyMember)->arg.work = *(u8*)((u8*)&D_801EB198 + *selector);
+        SELF(PartyMember)->arg.vars = *(u8*)((u8*)&D_801EB198 + *selector);
         SELF(PartyMember)->timer    = *(u8*)((u8*)&D_801EB198 + *selector);
     } else {
-        SELF(PartyMember)->arg.work = *(u8*)((u8*)&s_BattleCharacterSprites + current->chr.character_id);
+        SELF(PartyMember)->arg.vars = *(u8*)((u8*)&s_BattleCharacterSprites + current->chr.character_id);
         SELF(PartyMember)->timer    = *(u8*)((u8*)&s_BattleCharacterSprites + g_Game.current->chr.character_id);
     }
     Script_Request((SELF(PartyMember)->facing + 0xC) & BYTE_MASK);
@@ -674,8 +674,8 @@ MATCH void Battle_PartyRecoilStart(void) {
     }
     member                              = SELF(PartyMember);
     *(u16*)(((u32)enemy_work + 0x11Cu)) = 0;
-    member->work[0]                     = 0;
-    member->work[1]                     = -0x2000;
+    member->vars[0]                     = 0;
+    member->vars[1]                     = -0x2000;
     Effect_RotatePosition(member);
     SELF(PartyMember)->timer = 4;
     Battle_IsPartyMemberBlocked();
@@ -726,9 +726,9 @@ MATCH void Battle_PartyRecoilApply(void) {
          * test load. */
         countdown           = FAKE_VOLATILE(u8, member->timer);
         position_x          = member->pos.x.fixed;
-        delta_x             = member->work[0];
+        delta_x             = member->vars[0];
         position_y          = member->pos.y.fixed;
-        delta_y             = member->work[1];
+        delta_y             = member->vars[1];
         countdown           = countdown - 1;
         position_x          = position_x - delta_x;
         position_y          = position_y - delta_y;
@@ -1159,7 +1159,7 @@ MATCH void Battle_PartyStartCast(void) {
         if (state == 4) {
             if (!(work->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
                 if (!(Battle_PlayVoiceLine(work->chr.character_id, g_Battle.last_action) & BYTE_MASK)) {
-                    SELF(PartyMember)->arg.work = 0x1E;
+                    SELF(PartyMember)->arg.vars = 0x1E;
                 } else {
                     goto block_8;
                 }
@@ -1168,14 +1168,14 @@ MATCH void Battle_PartyStartCast(void) {
             }
         } else {
         block_8:
-            SELF(PartyMember)->arg.work = 0;
+            SELF(PartyMember)->arg.vars = 0;
         }
         if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {
             work = g_Game.current;
             if (work->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM) {
-                SELF(PartyMember)->arg.work = D_801EB23C[g_Battle.dragon_form];
+                SELF(PartyMember)->arg.vars = D_801EB23C[g_Battle.dragon_form];
             } else {
-                SELF(PartyMember)->arg.work = g_BattleCharacterStepIds[work->chr.character_id];
+                SELF(PartyMember)->arg.vars = g_BattleCharacterStepIds[work->chr.character_id];
             }
             Script_Request((SELF(PartyMember)->facing + 0x2C) & BYTE_MASK);
             SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;

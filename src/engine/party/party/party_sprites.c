@@ -74,7 +74,7 @@ MATCH void Party_BattlersBuild(u32 order) {
         SELF_SET(battler);
         battler->header.flags = PARTY_MEMBER_FLAG_OCCUPIED;
         entry_table           = g_PartyFieldOrder;
-        SELF(Actor)->work[2]  = i;
+        SELF(Actor)->vars[2]  = i;
         ((void (*)(u8, u8))Party_MemberLoadSprite)(*((entry_table + ((order & BYTE_MASK) * 3)) + i), i);
         SELF(Actor)->scale_flag           = 0;
         SELF(Actor)->scale.x              = 65536;

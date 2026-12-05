@@ -44,8 +44,8 @@ MATCH void BMagic_TornadoStart(void) {
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = i << 3;
         BMAGIC_EFFECT_SLOTS[slot].param.tick   = 3;
-        BMAGIC_EFFECT_SLOTS[slot].work[0]      = 0x80;
-        BMAGIC_EFFECT_SLOTS[slot].work[2]      = 0x800000;
+        BMAGIC_EFFECT_SLOTS[slot].vars[0]      = 0x80;
+        BMAGIC_EFFECT_SLOTS[slot].vars[2]      = 0x800000;
         SELF(PartyMember)->param.tick++;
     }
     for (i = 0; i < 8; i++) {
@@ -54,8 +54,8 @@ MATCH void BMagic_TornadoStart(void) {
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 2;
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].param.tick   = 2;
-        BMAGIC_EFFECT_SLOTS[slot].work[0]      = 0xC0;
-        BMAGIC_EFFECT_SLOTS[slot].work[2]      = 0x400000;
+        BMAGIC_EFFECT_SLOTS[slot].vars[0]      = 0xC0;
+        BMAGIC_EFFECT_SLOTS[slot].vars[2]      = 0x400000;
         SELF(PartyMember)->param.tick++;
     }
     for (i = 0; i < 8; i++) {
@@ -64,8 +64,8 @@ MATCH void BMagic_TornadoStart(void) {
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 4;
         BMAGIC_EFFECT_SLOTS[slot].param.tick   = 1;
-        BMAGIC_EFFECT_SLOTS[slot].work[0]      = 0x100;
-        BMAGIC_EFFECT_SLOTS[slot].work[2]      = 0;
+        BMAGIC_EFFECT_SLOTS[slot].vars[0]      = 0x100;
+        BMAGIC_EFFECT_SLOTS[slot].vars[2]      = 0;
         SELF(PartyMember)->param.tick++;
     }
 
@@ -80,17 +80,17 @@ MATCH void BMagic_TornadoStart(void) {
     g_GfxPalettePending = 1;
 
     SELF(PartyMember)->facing  = g_Battle.active_actor->facing;
-    SELF(PartyMember)->work[0] = 0x40000;
-    SELF(PartyMember)->work[1] = 0;
+    SELF(PartyMember)->vars[0] = 0x40000;
+    SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
     /* The Coord reads keep the y load behind the x store. */
-    SELF(PartyMember)->work[3]     = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->work[0];
-    SELF(PartyMember)->work[4]     = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->work[1];
-    SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->work[3] + (rsin(0) << 6);
-    SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->work[4] + (rcos(0) << 6);
+    SELF(PartyMember)->vars[3]     = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->vars[4]     = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->vars[1];
+    SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->vars[3] + (rsin(0) << 6);
+    SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->vars[4] + (rcos(0) << 6);
     func_801F0544();
     SND_SEQueueSelection(0x100);
-    SELF(PartyMember)->arg.work = D_801F065C[SELF(PartyMember)->facing];
+    SELF(PartyMember)->arg.vars = D_801F065C[SELF(PartyMember)->facing];
     SELF(PartyMember)->header.mode++;
 }
 
@@ -105,8 +105,8 @@ MATCH static void func_801EF118(void) {
     angle                          = work->arg.count + 1;
     work->arg.count                = angle;
     *cell                          = angle << 4;
-    SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->work[3] + (rsin((s16)(angle << 4)) << 6);
-    SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->work[4] + (rcos(*cell) << 6);
+    SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->vars[3] + (rsin((s16)(angle << 4)) << 6);
+    SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->vars[4] + (rcos(*cell) << 6);
     if (SELF(PartyMember)->param.tick == 0) {
         func_800A9820(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -301,7 +301,7 @@ MATCH static void BMagic_TornadoMoteTask(void) {
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         angle                          = &g_ScratchPad.cells.halves[7];
         *angle                         = ((SELF(PartyMember)->arg.count * 3) & 0x3F) << 6;
-        g_ScratchPad.cells.halves[0]   = SELF(PartyMember)->work[0] + FIXED_MUL(rsin((g_FrameCount & 0xF) << 6), 16);
+        g_ScratchPad.cells.halves[0]   = SELF(PartyMember)->vars[0] + FIXED_MUL(rsin((g_FrameCount & 0xF) << 6), 16);
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rcos(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + ((rsin(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
         SELF(PartyMember)->pos.y.fixed += (rcos((g_FrameCount & 0x3F) << 6) * 128) >> 3;
@@ -313,7 +313,7 @@ MATCH static void BMagic_TornadoMoteTask(void) {
 MATCH void func_801F0018(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->work[2];
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->vars[2];
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.step++;
 }

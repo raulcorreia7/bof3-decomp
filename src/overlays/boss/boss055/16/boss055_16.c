@@ -68,7 +68,7 @@ MATCH static void func_800C1A8C(void) {
 
     Boss_StartEffectAction(4, 2, 2);
     type                        = g_BattleCurrentEnemy->type;
-    SELF(PartyMember)->arg.work = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
+    SELF(PartyMember)->arg.vars = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -136,14 +136,14 @@ MATCH static u8 func_800C1DD0(void) {
             if (Battle_PlayVoiceLine((g_BattleCurrentEnemy->unk_F0 + 0x20) & BYTE_MASK, D_801463CD) != 0) {
                 g_Battle.work = 0;
             } else {
-                SELF(PartyMember)->arg.work = 0x1E;
+                SELF(PartyMember)->arg.vars = 0x1E;
             }
         }
     } else {
-        SELF(PartyMember)->arg.work = 0;
+        SELF(PartyMember)->arg.vars = 0;
     }
     if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {
-        SELF(PartyMember)->arg.work = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[3];
+        SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[3];
         switch (g_Battle.action_id) {
             case ABILITY_SANCTUARY:
                 Boss_StartEffectAction(5, 4, 7);

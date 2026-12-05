@@ -122,7 +122,7 @@ MATCH static void func_800AE574(void) {
     Battle_ProjectRange();
 
     third          = SELF(PartyMember);
-    third->work[1] = -0xE;
+    third->vars[1] = -0xE;
     /* FAKE: holds the work store ahead of the field reloads. */
     FAKE_BARRIER();
     height = third->screen_x.value;
@@ -158,15 +158,15 @@ MATCH static void func_800AE640(void) {
         work = SELF_BYTES;
     }
     step                                 = ((PartyMember*)work)->arg.count + 1;
-    counter                              = ((PartyMember*)work)->work[1] + 2;
+    counter                              = ((PartyMember*)work)->vars[1] + 2;
     sum                                  = ((PartyMember*)work)->screen_y.value + counter;
     ((PartyMember*)work)->arg.count      = step;
-    ((PartyMember*)work)->work[1]        = counter;
+    ((PartyMember*)work)->vars[1]        = counter;
     ((PartyMember*)work)->screen_y.value = sum;
     if (step == 12) {
         tail                              = SELF_BYTES;
         count                             = ((PartyMember*)tail)->header.mode;
-        ((PartyMember*)tail)->work[1]     = -6;
+        ((PartyMember*)tail)->vars[1]     = -6;
         ((PartyMember*)tail)->header.mode = count + 1;
     }
 }
@@ -234,7 +234,7 @@ MATCH static void func_800AE82C(void) {
         member->pos.z.fixed = value;
         Battle_ProjectRange();
         task            = SELF(PartyMember);
-        task->work[1]   = -0xE;
+        task->vars[1]   = -0xE;
         task->arg.count = 0;
         task->screen_x.value -= 0x18;
         task->screen_y.value -= task->timer;

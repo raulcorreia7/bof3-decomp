@@ -32,13 +32,13 @@ MATCH void Area_StartTurnScript(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2D68 */
 MATCH static void Area_RiseRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaRiseHandlers, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(g_AreaRiseHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F2DAC */
 MATCH void Area_RiseStart(void) {
     SELF(Actor)->counter = 0x48;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
     g_CurrentActor->unk_7E -= 2;
 }
 
@@ -52,12 +52,12 @@ MATCH void Area_RiseStep(void) {
         actor->counter--;
         g_CurrentActor->unk_7E -= 2;
     } else {
-        actor->work[1] = 0;
+        actor->vars[1] = 0;
     }
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2E58 */
 MATCH static void Area_HopRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaHopHandlers, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(g_AreaHopHandlers, SELF(Actor)->vars[1]);
 }

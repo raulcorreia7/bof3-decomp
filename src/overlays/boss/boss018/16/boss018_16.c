@@ -142,7 +142,7 @@ MATCH void Boss_DoNothing_800C1CD0(void) {
 }
 
 MATCH void func_800C1CD8(void) {
-    if (SELF(Actor)->work[2] == 4) {
+    if (SELF(Actor)->vars[2] == 4) {
         if (SYS_TestFlag(g_SceneFlags, 52)) {
             g_BattleCurrentEnemy->script = D_800C2C68;
         } else {

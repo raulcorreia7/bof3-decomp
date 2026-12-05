@@ -138,7 +138,7 @@ MATCH static void BMagic_VenomRingStart(void) {
     task                     = SELF(PartyMember);
     task->screen_x.value     = task->param.tick * 26 + 0x98;
     value                    = D_801EFA6C[task->param.tick];
-    task->work[2]            = 0x20;
+    task->vars[2]            = 0x20;
     task->arg.count          = 0x3C;
     task->screen_y.value     = value + 0x50;
     SELF(PartyMember)->timer = 0;
@@ -163,7 +163,7 @@ MATCH static void BMagic_VenomRingDrawFan(void) {
     POLY_G3* prim;
     s32      i;
 
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[2];
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 8;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 8;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 4;
@@ -189,8 +189,8 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
     POLY_G4* prim;
     s32      i;
 
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[2] * 2 + RANDOM_MASK(7);
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[2];
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->vars[2] * 2 + RANDOM_MASK(7);
     g_ScratchPadVectors[0].vx    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);
     g_ScratchPadVectors[0].vy    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]);
     g_ScratchPadVectors[1].vx    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);

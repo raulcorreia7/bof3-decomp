@@ -179,7 +179,7 @@ MATCH void BMagic_RottenBreathMoteStart(void) {
     SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 256;
     effect_slot                         = g_BattleEffectBattler->timer;
-    SELF(PartyMember)->work[2]          = ratan2(g_BattleEffects[effect_slot].pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffects[effect_slot].pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->vars[2]          = ratan2(g_BattleEffects[effect_slot].pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffects[effect_slot].pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
     SELF(PartyMember)->arg.count        = 0;
     SELF(PartyMember)->header.step += 1;
 }
@@ -192,10 +192,10 @@ MATCH void BMagic_RottenBreathMoteSwirl(void) {
 
     phase                        = (SELF(PartyMember)->arg.count + SELF(PartyMember)->param.tick) & 0x3F;
     g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
-    angle                        = SELF(PartyMember)->work[2] + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
-    SELF(PartyMember)->work[0]   = angle;
+    angle                        = SELF(PartyMember)->vars[2] + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
+    SELF(PartyMember)->vars[0]   = angle;
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(angle), 0x7000);
-    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->work[0]), 0x7000);
+    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->vars[0]), 0x7000);
     Battle_ProjectRange();
     BMagic_RottenBreathMoteDraw();
     count                        = SELF(PartyMember)->arg.count + 1;
@@ -228,7 +228,7 @@ MATCH void BMagic_RottenBreathMoteEnd(void) {
     SELF(PartyMember)->header.mode  = 0;
     SELF(PartyMember)->header.step  = 0;
     SELF(PartyMember)->sub.step     = 0;
-    SELF(PartyMember)->pick.work    = 0;
+    SELF(PartyMember)->pick.vars    = 0;
 }
 
 /* Draws the effect glow as one textured quad around its screen point; the radius grows with the timer up to 0x40. */

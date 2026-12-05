@@ -75,7 +75,7 @@ NON_MATCHING void Battle_StartDamageNumber(void) {
     FAKE_VOLATILE(s16, COORD_INT(slot->pos.y)) = source->screen_y.value + (s8)offset;
     /* The running slot can change hands, so re-read it before each phase. */
     check                                      = D_801EC2E0;
-    if (check->param.work == 1) {
+    if (check->param.vars == 1) {
         COORD_INT(check->pos.y) -= 9;
     }
     divisor = 0x64;
@@ -125,10 +125,10 @@ MATCH void Battle_RiseDamageNumber(void) {
     if (count == 0) {
         D_801EC2E0->header.mode += 1;
         slot          = D_801EC2E0;
-        slot->work[0] = 0x8000;
-        slot->work[1] = 0xFFFA0000;
-        slot->work[4] = COORD_INT(slot->pos.y);
-        slot->work[3] = COORD_INT(slot->pos.x);
+        slot->vars[0] = 0x8000;
+        slot->vars[1] = 0xFFFA0000;
+        slot->vars[4] = COORD_INT(slot->pos.y);
+        slot->vars[3] = COORD_INT(slot->pos.x);
     }
 }
 
@@ -138,14 +138,14 @@ MATCH void Battle_BounceDamageNumber(void) {
     BattleEffect* new_var;
 
     work = D_801EC2E0;
-    if ((COORD_INT(work->pos.y) >= work->work[4]) && (work->work[3] != COORD_INT(work->pos.x))) {
+    if ((COORD_INT(work->pos.y) >= work->vars[4]) && (work->vars[3] != COORD_INT(work->pos.x))) {
         work->arg.count = 10;
         D_801EC2E0->header.mode++;
     } else {
         work = new_var = D_801EC2E0;
-        work->pos.x.fixed += work->work[0];
-        new_var->pos.y.fixed += new_var->work[1];
-        new_var->work[1] += 0x14000;
+        work->pos.x.fixed += work->vars[0];
+        new_var->pos.y.fixed += new_var->vars[1];
+        new_var->vars[1] += 0x14000;
     }
 }
 

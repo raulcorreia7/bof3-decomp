@@ -31,7 +31,7 @@ MATCH void Party_LeaderStart(void) {
     work->gravity  = 0;
     work2->counter = 0;
 
-    SELF(Actor)->work[3]      = 0;
+    SELF(Actor)->vars[3]      = 0;
     SELF(Actor)->option_flags = 0;
     SELF(Actor)->param.value  = 0;
 
@@ -165,8 +165,8 @@ MATCH void func_801B0568(void) {
                     temp1          = temp5->timer;
                     temp2          = temp5->pos.x.fixed + (temp5->vel.x * temp1);
                     temp10         = temp5->pos.y.fixed + (temp5->vel.y * temp1);
-                    temp5->work[3] = (temp5->work[3] - 1);
-                    if ((SELF(Actor)->work[3] == 0) || (Area_CellGetCode((temp2 >> 0x10), (temp10 >> 0x10)) & BYTE_MASK)) {
+                    temp5->vars[3] = (temp5->vars[3] - 1);
+                    if ((SELF(Actor)->vars[3] == 0) || (Area_CellGetCode((temp2 >> 0x10), (temp10 >> 0x10)) & BYTE_MASK)) {
                         g_EncounterSteps = 0;
                         g_AreaWalkFlags &= ~(AREA_WALK_TRANSITION | 0x2000);
                         Area_EncounterRollThreshold(0U);
@@ -176,7 +176,7 @@ MATCH void func_801B0568(void) {
                     g_GameEntryPosX      = TO_COORD(25);
                     g_GameEntryPosY      = TO_COORD(25);
                     g_GameEntryFacing    = 4;
-                    SELF(Actor)->work[3] = 4U;
+                    SELF(Actor)->vars[3] = 4U;
                     g_Game.walk_flags |= AREA_WALK_TRANSITION;
                 }
             }
@@ -208,9 +208,9 @@ MATCH void func_801B0568(void) {
             temp7                    = SELF(Actor);
             temp2                    = temp7->direction;
             if ((temp2 == FACING_UP) || (temp2 == FACING_LEFT)) {
-                temp7->work[0] = PARTY_LADDER_TRANSIT_UP;
+                temp7->vars[0] = PARTY_LADDER_TRANSIT_UP;
             } else {
-                temp7->work[0] = PARTY_LADDER_TRANSIT_DOWN;
+                temp7->vars[0] = PARTY_LADDER_TRANSIT_DOWN;
             }
             g_Game.current->u.field.mode.value                = 3;
             g_Game.current->status.field.flags.unsigned_value = (g_Game.current->status.field.flags.unsigned_value | 0x2);

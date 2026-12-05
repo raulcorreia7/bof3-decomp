@@ -294,7 +294,7 @@ MATCH static void func_801F7A30(void) {
     Scene_PlaceAtLead();
     Scene_RunActorEvent();
     actor          = SELF(Actor);
-    actor->work[3] = 1;
+    actor->vars[3] = 1;
     actor->vel.x   = 40;
     SELF(Actor)->header.step += 1;
 }
@@ -390,7 +390,7 @@ MATCH static void Scene_TrailPrime(void) {
     for (i = 0; i < 32; i++) {
         Trail_Update(SCENA07_TRAIL);
     }
-    if (SELF(Actor)->work[3] != 0) {
+    if (SELF(Actor)->vars[3] != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     }
     SELF(Actor)->header.step++;
@@ -413,7 +413,7 @@ MATCH static void func_801F7FA4(void) {
     Trail_Update(SCENA07_TRAIL);
     Trail_Draw(SCENA07_TRAIL);
     if (--SELF(Actor)->timer == 0) {
-        if (SELF(Actor)->work[3] == 0) {
+        if (SELF(Actor)->vars[3] == 0) {
             Actor_Clear();
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
@@ -552,7 +552,7 @@ MATCH static void func_801F8764(FallingSpark* spark) {
     s32 speed;
 
     if (D_801FDFC8 == 0) {
-        if (SELF(Actor)->work[3] == 0) {
+        if (SELF(Actor)->vars[3] == 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         }
         D_801FDFC8 = 1;

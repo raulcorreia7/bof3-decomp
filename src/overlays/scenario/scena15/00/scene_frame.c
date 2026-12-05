@@ -300,7 +300,7 @@ MATCH void func_801F7AEC(void) {
     SetDrawArea(GFX_CURSOR(DR_AREA), (RECT*)cursor);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_AREA));
 
-    if (SELF(Actor)->work[3] == 0) {
+    if (SELF(Actor)->vars[3] == 0) {
         Scene_GlowFollow();
         SELF(Actor)->header.mode = 1;
     } else {
@@ -339,7 +339,7 @@ MATCH void Scene_GlowFadeIn(void) {
         SELF(Actor)->header.mode = 0;
     }
     if ((SELF(Actor)->tint.raw & 0xFFFF00) == 0x307000) {
-        SELF(Actor)->work[3]     = 0;
+        SELF(Actor)->vars[3]     = 0;
         SELF(Actor)->header.mode = 1;
     }
 }
@@ -570,7 +570,7 @@ MATCH void Scene_BandStart(void) {
     SELF(Actor)->vel.x = 0;
     SELF(Actor)->vel.y = 0;
     SELF(Actor)->vel.z = 0;
-    if (!(SELF(Actor)->work[3] & 0x1)) {
+    if (!(SELF(Actor)->vars[3] & 0x1)) {
         SELF(Actor)->args[0] = 0x3000;
         SELF(Actor)->args[1] = 0;
     } else {
@@ -578,7 +578,7 @@ MATCH void Scene_BandStart(void) {
         SELF(Actor)->args[1] = 0x3000;
     }
     SELF(Actor)->gravity = 0x200000;
-    if (SELF(Actor)->work[3] & 0x8) {
+    if (SELF(Actor)->vars[3] & 0x8) {
         SELF(Actor)->vel.x += SELF(Actor)->args[0] << 3;
         SELF(Actor)->vel.y += SELF(Actor)->args[1] << 3;
         SELF(Actor)->vel.z += SELF(Actor)->gravity << 3;
@@ -589,7 +589,7 @@ MATCH void Scene_BandStart(void) {
     }
     if (!(SELF(Actor)->param.value & 0x1)) {
         cue = 0x202;
-        if (!(SELF(Actor)->work[3] & 0x4)) {
+        if (!(SELF(Actor)->vars[3] & 0x4)) {
             cue = 0x207;
         }
         SND_SEPlay(cue);
@@ -630,13 +630,13 @@ MATCH void func_801F8D30(void) {
     Camera_SetMatrix(&camera);
     if (g_FrameCount & 1) {
         func_801F9A20(&SELF(Actor)->pos, &SELF(Actor)->vel.x);
-        if (!(SELF(Actor)->work[3] & 1)) {
+        if (!(SELF(Actor)->vars[3] & 1)) {
             SELF(Actor)->pos.x.fixed += 0x4000;
         } else {
             SELF(Actor)->pos.y.fixed += 0x4000;
         }
         func_801F9500(&SELF(Actor)->pos, &SELF(Actor)->vel.x);
-        if (!(SELF(Actor)->work[3] & 1)) {
+        if (!(SELF(Actor)->vars[3] & 1)) {
             SELF(Actor)->pos.x.fixed -= 0x4000;
         } else {
             SELF(Actor)->pos.y.fixed -= 0x4000;
@@ -661,7 +661,7 @@ MATCH void func_801F8EA8(void) {
     SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
     if (!(SELF(Actor)->param.value & 0x2)) {
         cue = 0x203;
-        if (!(SELF(Actor)->work[3] & 0x4)) {
+        if (!(SELF(Actor)->vars[3] & 0x4)) {
             cue = 0x208;
         }
         SND_SEPlay(cue);
@@ -688,7 +688,7 @@ MATCH static void Scene_BandDrawLines(Coord* position, s32* step) {
     point[2] = position[2].fixed + step[2];
     Camera_ProjectPoint(point, &screen[0]);
 
-    if (!(SELF(Actor)->work[3] & 1)) {
+    if (!(SELF(Actor)->vars[3] & 1)) {
         point[0] = position[0].fixed - step[0];
         point[1] = position[1].fixed + step[1];
         point[2] = position[2].fixed + step[2];
@@ -699,7 +699,7 @@ MATCH static void Scene_BandDrawLines(Coord* position, s32* step) {
     }
     Camera_ProjectPoint(point, &screen[1]);
 
-    if (!(SELF(Actor)->work[3] & 1)) {
+    if (!(SELF(Actor)->vars[3] & 1)) {
         point[0] = position[0].fixed + step[0];
         point[1] = position[1].fixed - step[1];
         point[2] = position[2].fixed - step[2];
@@ -756,7 +756,7 @@ MATCH static void Scene_BandDrawFlash(Coord* position, s32* step) {
     point[1] = origin[1].fixed + delta[1];
     point[2] = origin[2].fixed + delta[2];
     Camera_ProjectPoint(point, (DVECTOR*)&poly->x0);
-    if (!(SELF(Actor)->work[3] & 1)) {
+    if (!(SELF(Actor)->vars[3] & 1)) {
         point[0] = origin[0].fixed - delta[0];
         point[1] = origin[1].fixed + delta[1];
         point[2] = origin[2].fixed + delta[2];
@@ -766,7 +766,7 @@ MATCH static void Scene_BandDrawFlash(Coord* position, s32* step) {
         point[2] = origin[2].fixed + delta[2];
     }
     Camera_ProjectPoint(point, (DVECTOR*)&poly->x1);
-    if (!(SELF(Actor)->work[3] & 1)) {
+    if (!(SELF(Actor)->vars[3] & 1)) {
         point[0] = origin[0].fixed + delta[0];
         point[1] = origin[1].fixed - delta[1];
         point[2] = origin[2].fixed - delta[2];
@@ -796,14 +796,14 @@ MATCH static void func_801F9500(WorldPos* pos, s32* vx) {
     s32                point[3];
 
     cell = D_801FE5E8;
-    if (SELF(Actor)->work[3] & 0x4) {
+    if (SELF(Actor)->vars[3] & 0x4) {
         cell++;
     }
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
 
-    if (!(SELF(Actor)->work[3] & 1)) {
+    if (!(SELF(Actor)->vars[3] & 1)) {
         point[0] = pos->x.fixed - vx[0];
         point[1] = pos->y.fixed + vx[1];
         point[2] = pos->z.fixed + vx[2];
@@ -824,7 +824,7 @@ MATCH static void func_801F9500(WorldPos* pos, s32* vx) {
     point[2] = pos->z.fixed - vx[2];
     Camera_ProjectPoint(point, (DVECTOR*)&prim->x2);
 
-    if (!(SELF(Actor)->work[3] & 1)) {
+    if (!(SELF(Actor)->vars[3] & 1)) {
         point[0] = pos->x.fixed + vx[0];
         point[1] = pos->y.fixed - vx[1];
         point[2] = pos->z.fixed - vx[2];
@@ -858,7 +858,7 @@ MATCH static void Scene_BandDrawWall(WorldPos* pos, s32* arg) {
     point[1] = pos->y.fixed + arg[1];
     point[2] = pos->z.fixed + arg[2];
     Camera_ProjectPoint(point, (DVECTOR*)(&poly->x0));
-    if (!(((Actor*)g_Self)->work[3] & 1)) {
+    if (!(((Actor*)g_Self)->vars[3] & 1)) {
         point[0] = pos->x.fixed - arg[0];
         point[1] = pos->y.fixed + arg[1];
     } else {
@@ -873,7 +873,7 @@ MATCH static void Scene_BandDrawWall(WorldPos* pos, s32* arg) {
     lift     = 0x100000;
     point[2] = (pos->z.fixed + arg[2]) + lift;
     Camera_ProjectPoint(point, (DVECTOR*)(&poly->x2));
-    if (!(((Actor*)g_Self)->work[3] & 1)) {
+    if (!(((Actor*)g_Self)->vars[3] & 1)) {
         point[0] = pos->x.fixed - arg[0];
         point[1] = pos->y.fixed + arg[1];
     } else {
@@ -883,7 +883,7 @@ MATCH static void Scene_BandDrawWall(WorldPos* pos, s32* arg) {
     point[2] = (pos->z.fixed + arg[2]) + lift;
     FAKE_BARRIER(); /* FAKE: keep the point stores before the call setup. */
     Camera_ProjectPoint(point, (DVECTOR*)(&poly->x3));
-    setRGB0(poly, (SELF(Actor)->work[3] & 2) != 0 ? 0x80 : 0, (SELF(Actor)->work[3] & 2) == 0 ? 0x80 : 0, 0);
+    setRGB0(poly, (SELF(Actor)->vars[3] & 2) != 0 ? 0x80 : 0, (SELF(Actor)->vars[3] & 2) == 0 ? 0x80 : 0, 0);
     {
         Coord x = {pos->x.fixed};
         Coord y = {pos->y.fixed};
@@ -912,7 +912,7 @@ MATCH static void func_801F9A20(WorldPos* pos, s32* vx) {
     point[2] = pos->z.fixed + vx[2];
     Camera_ProjectPoint(point, (DVECTOR*)&poly->x0);
 
-    if (!(SELF(Actor)->work[3] & 1)) {
+    if (!(SELF(Actor)->vars[3] & 1)) {
         point[0] = pos->x.fixed - vx[0];
         point[1] = pos->y.fixed + vx[1];
         point[2] = pos->z.fixed + vx[2];
@@ -923,7 +923,7 @@ MATCH static void func_801F9A20(WorldPos* pos, s32* vx) {
     }
     Camera_ProjectPoint(point, (DVECTOR*)&poly->x1);
 
-    if (!(SELF(Actor)->work[3] & 1)) {
+    if (!(SELF(Actor)->vars[3] & 1)) {
         point[0] = pos->x.fixed + vx[0];
         point[1] = pos->y.fixed - vx[1];
         point[2] = pos->z.fixed - vx[2];
@@ -939,7 +939,7 @@ MATCH static void func_801F9A20(WorldPos* pos, s32* vx) {
     point[2] = pos->z.fixed - vx[2];
     Camera_ProjectPoint(point, (DVECTOR*)&poly->x3);
 
-    setRGB0(poly, (SELF(Actor)->work[3] & 2) != 0 ? 0x80 : 0, (SELF(Actor)->work[3] & 2) == 0 ? 0x80 : 0, 0);
+    setRGB0(poly, (SELF(Actor)->vars[3] & 2) != 0 ? 0x80 : 0, (SELF(Actor)->vars[3] & 2) == 0 ? 0x80 : 0, 0);
     {
         Coord cell_x = {pos->x.fixed};
         Coord cell_y = {pos->y.fixed};

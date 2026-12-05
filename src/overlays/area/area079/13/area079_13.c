@@ -93,7 +93,7 @@ MATCH static void Area_AnswerPickScript_801F2DE4(void) {
 
 MATCH static void func_801F2E68(void) {
     SELF(Actor)->counter = 0x40;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
 
@@ -107,6 +107,6 @@ MATCH static void func_801F2EA8(void) {
         work->counter -= 1;
         g_GameState->u.field.unk_122 -= 2;
     } else {
-        work->work[1] = 0;
+        work->vars[1] = 0;
     }
 }
