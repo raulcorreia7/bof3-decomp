@@ -139,7 +139,7 @@ MATCH static void BMagic_RevivePillarDraw(void) {
 
 /* func_801EF8A8 */
 MATCH void BMagic_DispatchEffectModeAt6(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_DrawRings.h"

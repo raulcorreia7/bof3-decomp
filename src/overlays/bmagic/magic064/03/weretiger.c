@@ -275,7 +275,7 @@ MATCH void BMagic_WeretigerChildTask(void) {
     StepHandlers4 table;
 
     table = g_BMagicWeretigerChildStepHandlers;
-    SYS_DISPATCH_TASK(table.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }
 
 /* func_801EF7F8 */
@@ -596,7 +596,7 @@ MATCH void BMagic_WeretigerImageEnd(void) {
 
 /* func_801F0D64 */
 MATCH void BMagic_DispatchEffectStep(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers, step, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"

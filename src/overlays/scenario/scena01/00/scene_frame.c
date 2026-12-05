@@ -41,7 +41,7 @@ MATCH void func_801F729C(void) {
 
 /* func_801F73B8 */
 MATCH static void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneModeTasks, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneModeTasks, mode, g_Self);
 }
 
 MATCH static void func_801F73FC(void) {

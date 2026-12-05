@@ -48,7 +48,7 @@ MATCH void Boss_DoNothing_800C1934(void) {
 /* Boss_AmmoniteRunStep */
 /* func_800C193C */
 MATCH void Boss_AmmoniteRunStep(void) {
-    SYS_DISPATCH_TASK(g_BossAmmoniteStepHandlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossAmmoniteStepHandlers, mode, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"

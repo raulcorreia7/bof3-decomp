@@ -84,7 +84,7 @@ MATCH void BMagic_MainCannonShellRun(void) {
 
     handlers  = g_BMagicMainCannonShellStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
     if (SELF(PartyMember)->header.flags & 0x1) {
         Area_AddActor();
     }

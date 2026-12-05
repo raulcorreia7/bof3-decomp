@@ -747,7 +747,7 @@ MATCH static void BMagic_KaiserBreathDrawBeam(void) {
 
 /* func_801F10F4 */
 MATCH static void BMagic_KaiserBreathRunParticle(void) {
-    SYS_DISPATCH_TASK(g_BMagicKaiserBreathParticleModeHandlers, 1, g_BMagicKaiserBreathParticle);
+    SYS_DISPATCH_TASK(g_BMagicKaiserBreathParticleModeHandlers, mode, g_BMagicKaiserBreathParticle);
 }
 
 /* func_801F1138 */

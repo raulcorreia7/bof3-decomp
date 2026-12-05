@@ -33,7 +33,7 @@ MATCH static void BMagic_AccessionInit(void) {
 MATCH static void BMagic_AccessionTransformUpdate(void) {
     Callback handlers[2] = {BMagic_AccessionSoloUpdate, BMagic_AccessionMergeUpdate};
 
-    SYS_DISPATCH_TASK(handlers, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers, step, g_Self);
 }
 
 /* func_801EEE38 */
@@ -41,7 +41,7 @@ MATCH void BMagic_AccessionSoloUpdate(void) {
     StepHandlers5 handlers;
 
     handlers = g_BMagicAccessionSoloStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 3, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, sub_step, g_Self);
 }
 
 /* func_801EEEA8 */
@@ -150,7 +150,7 @@ MATCH void BMagic_AccessionMergeUpdate(void) {
     StepHandlers5 handlers;
 
     handlers = g_BMagicAccessionMergeStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 3, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, sub_step, g_Self);
 }
 
 /* Once the sequence has marked the task ready (byte 0x0B is 1), marks every party member's handler busy and loads the dragon-form archive the battler's facing selects. */

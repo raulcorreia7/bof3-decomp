@@ -5,7 +5,7 @@
 MATCH void BMagic_ChargeUpdate(void) {
     StepHandlers4 table = g_BMagicChargeTaskModeHandlers;
 
-    SYS_DISPATCH_TASK(table.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
@@ -67,7 +67,7 @@ MATCH static void BMagic_ChargeEnd(void) {
 MATCH void BMagic_RestTaskB(void) {
     StepHandlers4 table = g_BMagicRestTaskBStepHandlers;
 
-    SYS_DISPATCH_TASK(table.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }
 
 /* func_801EF2B4 */
@@ -118,7 +118,7 @@ MATCH static void Effect_StartPlaying_801EF610(void) {
 MATCH void BMagic_FlyingKickUpdate(void) {
     StepHandlers4 table = g_BMagicFlyingKickTaskModeHandlers;
 
-    SYS_DISPATCH_TASK(table.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }
 
 /* func_801EF6B0 */

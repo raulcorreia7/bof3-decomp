@@ -5,7 +5,7 @@
 
 /* func_801CF70C */
 MATCH void PlChar_RunGarrFieldTaskMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskModeHandlers, step, g_Self);
 }
 
 /* func_801CF750 */

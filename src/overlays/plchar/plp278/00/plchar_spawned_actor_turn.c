@@ -5,7 +5,7 @@
 
 /* func_801CFA64 */
 MATCH void PlChar_RunSpawnedActorTurnMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_ClaimSpawnedSlotStep.h"

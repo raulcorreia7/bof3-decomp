@@ -10,7 +10,7 @@ static void BMagic_HypnotizeDrawRays(void);
 /* func_801EEC04 */
 MATCH static void BMagic_HypnotizeTask(void) {
     Callback handlers[2] = {func_801EEC5C, func_801EED1C};
-    SYS_DISPATCH_TASK(handlers, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
 MATCH static void func_801EEC5C(void) {

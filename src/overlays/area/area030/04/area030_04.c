@@ -5791,72 +5791,70 @@ NON_MATCHING void Fishing_SpawnFish(void) {
     s32    count;
     s32    row_offset;
     s32    walk;
+    s32    offset;
     u32    roll;
     u32    masked;
+    u32    value;
+    u32    half;
     Actor* fish;
     Actor* task;
     u8     limit;
     u8     type;
-    u8*    counts;
+    u8*    table;
 
     column    = 0;
     row_index = 0;
-next_column:
-    counts = COUNT_TABLE;
-    count  = (counts + g_GameEntryFacing * FISHING_SPAWN_COLUMNS)[column];
-    if (count > 0) {
-        row_offset = row_index * FISHING_ROW_STRIDE;
-    next_fish:
-        SELF_SET((u8*)g_Actors + row_offset);
-        g_CurrentActor       = (Actor*)((u8*)g_Actors + row_offset);
-        *(u8*)g_CurrentActor = 0x21;
-        SELF(Actor)->vars[2] = row_index;
-        SELF(Actor)->vars[3] = column;
-        FISHING_ROW->roll_90 = RANDOM_MASK(BYTE_MASK);
-        fish                 = FISHING_ROW;
-        task                 = SELF(Actor);
-    retry:
-        roll   = fish->roll_90;
-        limit  = LIMIT_TABLE[task->vars[3] * FISHING_TYPE_STRIDE];
-        masked = roll & 0xFFFF;
-        if (limit < masked) {
-            fish->roll_90 = roll - (limit >> 1);
-            goto retry;
-        }
-        if (masked < (limit >> 1)) {
-            roll          = limit >> 1;
-            fish->roll_90 = roll;
-        } else {
-            fish->roll_90 = roll;
-        }
-        /* FAKE: the type offset goes through walk; the permuter found it brings the frame to retail 0x30. */
-        ROW_VALUE  = FISH_TYPES[SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE] * (ROW_ROLL * 10 / LIMIT_TABLE[walk = SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE]) / 10;
-        ROW_VALUE2 = ROW_VALUE;
-        type       = SELF(Actor)->vars[3];
-        if (type != 0x15 && ROW_ROLL == LIMIT_TABLE[type * FISHING_TYPE_STRIDE]) {
-            limit = LIMIT_TABLE[type * FISHING_TYPE_STRIDE];
-            for (walk = 0; walk <= (u8)(limit / 10); walk++) {
-                if (!RANDOM_MASK(1)) {
-                    break;
-                }
-                ROW_ROLL++;
+    for (; column < FISHING_SPAWN_COLUMNS; column++) {
+        table = COUNT_TABLE;
+        count = (table + g_GameEntryFacing * FISHING_SPAWN_COLUMNS)[column];
+        while (count > 0) {
+            row_offset = row_index * FISHING_ROW_STRIDE;
+            SELF_SET((u8*)g_Actors + row_offset);
+            g_CurrentActor       = (Actor*)((u8*)g_Actors + row_offset);
+            *(u8*)g_CurrentActor = 0x21;
+            SELF(Actor)->vars[2] = row_index;
+            SELF(Actor)->vars[3] = column;
+            FISHING_ROW->roll_90 = RANDOM_MASK(BYTE_MASK);
+            fish                 = FISHING_ROW;
+            task                 = SELF(Actor);
+        retry:
+            roll   = fish->roll_90;
+            offset = task->vars[3] * FISHING_TYPE_STRIDE;
+            limit  = LIMIT_TABLE[offset];
+            masked = roll & 0xFFFF;
+            if (limit < masked) {
+                fish->roll_90 = roll - (limit >> 1);
+                goto retry;
             }
+            half = limit >> 1;
+            if (masked >= half) {
+                value = roll;
+            } else {
+                value = half;
+            }
+            fish->roll_90 = value;
+            /* FAKE: the type offset goes through walk; the permuter found it brings the frame to retail 0x30. */
+            ROW_VALUE     = FISH_TYPES[SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE] * (ROW_ROLL * 10 / LIMIT_TABLE[walk = SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE]) / 10;
+            ROW_VALUE2    = ROW_VALUE;
+            type          = SELF(Actor)->vars[3];
+            if (type != 0x15 && ROW_ROLL == LIMIT_TABLE[type * FISHING_TYPE_STRIDE]) {
+                table = &LIMIT_TABLE[type * FISHING_TYPE_STRIDE];
+                limit = *table;
+                for (walk = 0; walk <= (u8)(limit / 10); walk++) {
+                    if (!RANDOM_MASK(1)) {
+                        break;
+                    }
+                    ROW_ROLL++;
+                }
+            }
+            SELF(Actor)->header.mode = 0;
+            ACTOR_CLEAR_STEP();
+            SELF(Actor)->vars[0] = 0;
+            row_index++;
+            SELF(Actor)->vars[1] = 0;
+            count--;
+            SELF(Actor)->tint.bytes.flags = 0;
         }
-        SELF(Actor)->header.mode = 0;
-        ACTOR_CLEAR_STEP();
-        row_offset += FISHING_ROW_STRIDE;
-        SELF(Actor)->vars[0] = 0;
-        row_index++;
-        SELF(Actor)->vars[1] = 0;
-        count--;
-        SELF(Actor)->tint.bytes.flags = 0;
-        if (count > 0) {
-            goto next_fish;
-        }
-    }
-    column++;
-    if (column < FISHING_SPAWN_COLUMNS) {
-        goto next_column;
     }
 }
 #else

@@ -265,7 +265,7 @@ MATCH static void BMagic_SnapWaveDrawRingB(void) {
 
 /* func_801EFDB4 */
 MATCH static void BMagic_DispatchEffectModeAt7(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), mode, g_Self);
 }
 
 MATCH static void func_801EFDF8(void) {

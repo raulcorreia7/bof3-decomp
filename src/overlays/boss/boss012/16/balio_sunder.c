@@ -29,7 +29,7 @@ MATCH static void Boss_BalioSunderInitEnemyScript(void) {
 
 /* Boss_BalioSunderRunDeathStep */
 MATCH static void Boss_BalioSunderRunDeathStep(void) {
-    SYS_DISPATCH_TASK(g_BossBalioSunderDeathStepHandlers, 3, g_Self);
+    SYS_DISPATCH_TASK(g_BossBalioSunderDeathStepHandlers, sub_step, g_Self);
 }
 
 /* Boss_AmmoniteRunStep */

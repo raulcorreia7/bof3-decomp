@@ -178,7 +178,7 @@ MATCH static void BMagic_CelerityAuraDrawRing(void) {
 
 /* func_801EFBBC */
 MATCH void BMagic_DispatchEffectStepAt5(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), step, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_CountDownAndStep.h"

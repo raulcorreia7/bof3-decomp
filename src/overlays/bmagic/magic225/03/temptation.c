@@ -284,7 +284,7 @@ MATCH static void BMagic_TemptationDrawFlash(void) {
 
 /* func_801EFE0C */
 MATCH static void BMagic_TemptationSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicTemptationActorStepHandlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicTemptationActorStepHandlers, mode, g_Self);
 }
 
 /* func_801EFE50 */

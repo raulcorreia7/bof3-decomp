@@ -256,7 +256,7 @@ MATCH void BMagic_DrawDarkRing(void) {
 
 /* func_801EFF60 */
 MATCH static void BMagic_GeoBreathRecordTask(void) {
-    SYS_DISPATCH_TASK(g_BMagicGeoBreathRecordModeHandlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicGeoBreathRecordModeHandlers, mode, g_Self);
 }
 
 /* BMagic_GeoBreathRecordRun */

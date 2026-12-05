@@ -12,7 +12,7 @@ static void BMagic_MeteorStrikeDrawRing(void);
 
 /* func_801EFD84 */
 MATCH void BMagic_MeteorStrikeSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicMeteorStrikeSlotModeHandlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicMeteorStrikeSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EFDC8 */

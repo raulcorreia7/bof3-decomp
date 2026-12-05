@@ -9,7 +9,7 @@
 
 /* func_801CF338 */
 MATCH void PlChar_RunLinkSlotMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharLinkSlotModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharLinkSlotModeHandlers, step, g_Self);
 }
 
 /* func_801CF37C */
@@ -23,7 +23,7 @@ MATCH void PlChar_StartFreeFacing(void) {
 
 /* func_801CF728 */
 MATCH void PlChar_RunPecoRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPecoRouteModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPecoRouteModeHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnPeco.h"

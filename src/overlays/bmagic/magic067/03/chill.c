@@ -6,7 +6,7 @@ MATCH void BMagic_ChillTask(void) {
     StepHandlers5 handlers;
 
     handlers = g_BMagicChillStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* Starts the spell's effects and prepares the palette. */
@@ -309,7 +309,7 @@ MATCH static void BMagic_ChillFlashDraw(void) {
 
 /* func_801F02A0 */
 MATCH void BMagic_DispatchEffectStepAt12(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 12, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 12, step, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_QueueEntry.h"
@@ -321,7 +321,7 @@ MATCH void BMagic_ChillEnemyRun(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC18;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
 /* func_801F03EC */

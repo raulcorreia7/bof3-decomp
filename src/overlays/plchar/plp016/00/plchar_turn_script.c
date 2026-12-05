@@ -13,7 +13,7 @@ MATCH void PlChar_RunRyuRouteMode(void) {
 
 /* func_801CE72C */
 MATCH void PlChar_RunWalkInteractMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharWalkInteractModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharWalkInteractModeHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartFacingInteract.h"

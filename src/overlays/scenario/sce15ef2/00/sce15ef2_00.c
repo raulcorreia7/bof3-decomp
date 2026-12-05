@@ -99,7 +99,7 @@ MATCH void Scene_Scenario15ScanDrain(void) {
 
 /* func_801D0EF8 */
 MATCH static void Scene_Scenario15EllipseRun(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15EllipseHandlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneScenario15EllipseHandlers, mode, g_Self);
     if (SELF(Actor)->header.mode != 0) {
         Scene_Scenario15EllipseDraw((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, 0x80);
     }

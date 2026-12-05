@@ -404,7 +404,7 @@ MATCH void Battle_PartyStartCharacterAnim(void) {
 
 /* func_801DFA1C */
 MATCH void Battle_PartyRunTaskStep(void) {
-    SYS_DISPATCH_TASK(g_BattleTaskStepHandlers, 2, SELF(void));
+    SYS_DISPATCH_TASK(g_BattleTaskStepHandlers, step, SELF(void));
 }
 
 /* func_801DFA60 */

@@ -9,7 +9,7 @@ static void Scene_DrawBeamLine(s32* pos_a, s32* pos_b, u8 shade);
 
 /* func_801F71B8 */
 MATCH void Scene_RunActorStep(void) {
-    SYS_DISPATCH_TASK(g_SceneActorStepHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorStepHandlers, step, g_Self);
 }
 
 MATCH void func_801F71FC(void) {
@@ -73,7 +73,7 @@ MATCH void Scene_StartScript(void) {
 
 /* func_801F73CC */
 MATCH void Scene_RunActorStep_801F73CC(void) {
-    SYS_DISPATCH_TASK(D_801FD190, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FD190, step, g_Self);
 }
 
 /* func_801F7410 */

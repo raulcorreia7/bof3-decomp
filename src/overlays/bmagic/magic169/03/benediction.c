@@ -224,7 +224,7 @@ MATCH static void BMagic_BenedictionMemberEnd(void) {
 
 /* func_801EF860 */
 MATCH static void BMagic_BenedictionMemberRun(void) {
-    SYS_DISPATCH_TASK(g_BMagicBenedictionMemberModeHandlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicBenedictionMemberModeHandlers, mode, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_DrawRings.h"

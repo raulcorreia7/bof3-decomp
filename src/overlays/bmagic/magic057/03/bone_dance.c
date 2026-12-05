@@ -25,7 +25,7 @@ MATCH void BMagic_BoneDanceTaskUpdate(void) {
     StepHandlers4 table;
 
     table = g_BMagicBoneDanceTaskStepHandlers;
-    SYS_DISPATCH_TASK(table.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(table.steps, step, g_Self);
 }
 
 /* Task step 0: queues the two sounds, selects script 3 for the actor of the effect the task runs on and spawns the shake effect. */
@@ -113,7 +113,7 @@ MATCH void BMagic_BoneDanceEffectUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicBoneDanceEffectModeHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* Runs the bone step that header.step selects with the battle script table set, and draws the bone while its effect is in use. */
@@ -123,7 +123,7 @@ MATCH void BMagic_BoneDanceBoneUpdate(void) {
 
     handlers  = g_BMagicBoneDanceBoneStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
     if (SELF(PartyMember)->header.flags & 0x1) {
         Area_AddGridActor();
     }
@@ -216,7 +216,7 @@ MATCH void BMagic_BoneDanceShakeUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicBoneDanceShakeStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
 /* Shake step 0: loads the length of the first shake and queues its sound. */
@@ -303,7 +303,7 @@ MATCH void BMagic_BoneDanceGroundUpdate(void) {
 
     handlers  = g_BMagicBoneDanceGroundStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
     if ((SELF(PartyMember)->header.flags & 0x1) && (g_BattleEffectBattler->timer == 0)) {
         Area_AddGridActor();
     }
