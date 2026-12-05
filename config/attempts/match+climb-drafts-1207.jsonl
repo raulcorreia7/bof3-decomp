@@ -1,2 +1,0 @@
-{"function": "emi/etc/commu00/00@0x801EF784", "tried": "scripted climb: the fairy job store written at the end of each arm instead of after the if/else (score 17 -> 9)", "first_diff": "register allocation and order in the job loop", "score": null}
-{"function": "exe/slus_004_22@0x8014D290", "tried": "scripted climb: the sort key as s16, the width of the unk_32 member it fills (score 48 -> 36); merging the two sum locals scored 34 but changes what col means", "first_diff": "the sort key's shifts and the sum store", "score": null}
