@@ -40,12 +40,12 @@
 
 /* Glyph bytes outside the ASCII letters and digits, and the string form that
  * concatenates them. STRING_SPACE is the message font's space glyph; the plain
- * ASCII space belongs to the interface font. The two fullwidth slots draw the
- * same shapes as their plain counterparts, one glyph apart. */
-#define STRING_COLON           0x3A
-#define T_COLON                "\x3A"
-#define STRING_SEMICOLON       0x3B
-#define T_SEMI                 "\x3B"
+ * ASCII space belongs to the interface font. The cells of 0x3A and 0x3B draw
+ * parentheses, the cell of 0x8F a colon; the cell of 0x8D is not a comma. */
+#define STRING_LPAREN          0x3A
+#define T_LPAREN               "\x3A"
+#define STRING_RPAREN          0x3B
+#define T_RPAREN               "\x3B"
 #define STRING_COMMA           0x3C
 #define T_COMMA                "\x3C"
 #define STRING_HYPHEN          0x3D
