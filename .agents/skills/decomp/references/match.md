@@ -100,6 +100,8 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    - a flag computed through a local keeps `xori` where the inline ternary folds to `li`/`beq`.
    - a `Coord` parameter by value, its half updated in place: the frame is 8-16 bytes over.
    - a signed halfword copy of a byte loop counter used for message IDs keeps the retail frame; compute the shared baseline through a separate signed halfword offset to preserve the operand order (`func_801D2304`).
+   - a bare `do { } while (0)` around a block: two block-local values swap `v0`/`v1` and no form of the block moves them; each loop level adds one to every reference's weight, which reorders local allocation's `floor_log2(refs) * refs / life` (`Game_LeaderSwitchPlaceMembers`).
+   - a statement moved ahead of a value's last use: a value takes the register of the value it is computed from where retail copies it out (`move t0,v1` before `abs`); a local born in that register while the value still lives drops that preference (`Game_LeaderSwitchPlaceMembers`).
 
    **Compiler rules behind them** (the symptom after the colon):
    - `sched1` puts the instruction that sets a once-set value right before its first use and leaves a re-assigned one in place: an address or constant load that retail has late, or early (`record = &table[19] + i`).
