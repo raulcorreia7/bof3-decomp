@@ -21,7 +21,7 @@ MATCH static void func_801F6D44(void) {
     box->far.pos.vz   = TO_COORD(256);
     work->vel.x       = 5668864;
     work->vel.y       = 1212416;
-    work->vars[1]     = 0;
+    work->args[1]     = 0;
     work->gravity     = TO_COORD(544);
     box->far.pos.vx   = 5668864;
     box->far.pos.vy   = 1212416;
@@ -76,7 +76,7 @@ MATCH static void func_801F6F2C(void) {
     u8     level;
 
     work              = SELF(Actor);
-    work->vars[1]     = work->vars[1] + 0x4000;
+    work->args[1]     = work->args[1] + 0x4000;
     work->pos.x.fixed = work->pos.x.fixed + TO_COORD(1);
     Scene_BoxFillVertices(&work->vel.x);
     level = SELF(Actor)->timer;

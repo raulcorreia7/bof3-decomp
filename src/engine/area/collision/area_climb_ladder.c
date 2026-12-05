@@ -144,7 +144,7 @@ MATCH void Area_SearchGive(void) {
     if (SYS_TestFlag(D_80144FC4, g_Actors[g_Game.current->status.field.slot].work[2]) != 0) {
         UI_MessageRequest(MSG_SYSTEM_NOTHING_FOUND);
     } else {
-        packed   = g_Actors[g_Game.current->status.field.slot].vars[0];
+        packed   = g_Actors[g_Game.current->status.field.slot].args[0];
         high     = packed >> 8;
         selector = packed;
         low      = selector;

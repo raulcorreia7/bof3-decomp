@@ -228,8 +228,8 @@ MATCH void Actor_SpawnAttached(u8* script) {
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
     SELF(Actor)->header.mode      = script[0xA];
     SELF(Actor)->header.step      = script[0xC];
-    SELF(Actor)->vars[0]          = script[0x11];
-    SELF(Actor)->vars[1]          = script[0x12];
+    SELF(Actor)->args[0]          = script[0x11];
+    SELF(Actor)->args[1]          = script[0x12];
     SELF(Actor)->direction        = script[0] & 0xF;
     SELF(Actor)->work[3]          = script[0] >> 4;
 

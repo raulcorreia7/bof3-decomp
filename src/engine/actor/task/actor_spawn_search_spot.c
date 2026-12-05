@@ -67,7 +67,7 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
     g_Actors[g_ScratchPad.cells.halves[0]].unk_7C = 0;
     /* FAKE: the block keeps the packed store ahead of the record stores. */
     do {
-        rec->vars[0] = (data[9] << 8) | ((const u8*)data)[0xA];
+        rec->args[0] = (data[9] << 8) | ((const u8*)data)[0xA];
     } while (0);
     SELF(Actor)->work[2]     = data[8];
     SELF(Actor)->param.value = data[0xC];

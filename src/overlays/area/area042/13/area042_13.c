@@ -40,7 +40,7 @@ MATCH static void Area_BeamBarrierWaitFlag(void) {
 
 /* func_801F2D48 */
 MATCH static void Area_BeamBarrierRun(void) {
-    Area_BeamBarrierDrawLine(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
+    Area_BeamBarrierDrawLine(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
     Area_BeamBarrierHurtParty();
     if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
         SELF(Actor)->header.mode = 0;

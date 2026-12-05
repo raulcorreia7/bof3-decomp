@@ -26,7 +26,7 @@ MATCH void func_801F2CD0(void) {
     s32    value;
 
     actor                    = SELF(Actor);
-    value                    = g_PartyActors[actor->vars[0]].range_54.raw;
+    value                    = g_PartyActors[actor->args[0]].range_54.raw;
     actor->timer             = 0;
     actor->range_54.raw      = value;
     SELF(Actor)->header.mode = 1;
@@ -46,7 +46,7 @@ MATCH void func_801F2D20(void) {
     s16       shade;
 
     work    = SELF(Actor);
-    adopted = &g_PartyActors[work->vars[0]];
+    adopted = &g_PartyActors[work->args[0]];
 
     work->pos.x       = adopted->pos.x.fixed;
     work->pos.y       = adopted->pos.y.fixed;
@@ -64,7 +64,7 @@ MATCH void func_801F2D20(void) {
     poly = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(poly);
 
-    Area_GetRoutePointOffset(origin, work->vars[1]);
+    Area_GetRoutePointOffset(origin, work->args[1]);
 
     setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
@@ -1074,9 +1074,9 @@ MATCH void func_801F529C(void) {
                 if (*selection != GAME_NONE) {
                     /* FAKE: each actor write reloads the selection byte; plain C measures 474 of 490 instructions. */
                     g_Actors[*selection].header.mode = 7;
-                    g_Actors[*selection].vars[0]     = 0;
+                    g_Actors[*selection].args[0]     = 0;
                     FAKE_BARRIER();
-                    g_Actors[*selection].vars[1] = 5;
+                    g_Actors[*selection].args[1] = 5;
                     FAKE_BARRIER();
                     g_Actors[*selection].unk_7E += 3;
                     g_SceneEventState.step = 28;

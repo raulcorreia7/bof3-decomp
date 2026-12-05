@@ -18,8 +18,8 @@ MATCH void Area_UpdateSpawn(void) {
         work          = SELF(Actor);
         work->vel.x   = -0x1000;
         work->vel.y   = -0x400;
-        work->vars[0] = work->angle.x;
-        work->vars[1] = work->angle.y;
+        work->args[0] = work->angle.x;
+        work->args[1] = work->angle.y;
         work->gravity = work->angle.z;
         work->header.mode++;
     }

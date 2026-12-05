@@ -26,17 +26,17 @@ MATCH static void Area_MainHallBeamDraw(void) {
 
     SELF(Actor)->work[3] = 0;
     actor                = SELF(Actor);
-    actor->vars[0]       = TO_COORD(16);
+    actor->args[0]       = TO_COORD(16);
     actor->vel.x         = TO_COORD(16);
     actor->pos.z.fixed   = 0;
     for (i = 0; i < 3; i++) {
         Actor* work   = SELF(Actor);
         work->vel.y   = D_801F4B44[i].from;
-        work->vars[1] = D_801F4B44[i].to;
+        work->args[1] = D_801F4B44[i].to;
         z             = TO_COORD(COORD_INT(work->pos.z) + 128);
         work->gravity = z;
         work->vel.z   = z;
-        Area_MainHallDrawBeamSegment(&work->vel.x, &work->vars[0]);
+        Area_MainHallDrawBeamSegment(&work->vel.x, &work->args[0]);
     }
     if (SYS_TestFlag(g_SceneEventFlags, 145) != 0) {
         SELF(Actor)->header.mode = 2;

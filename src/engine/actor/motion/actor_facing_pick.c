@@ -215,7 +215,7 @@ MATCH void Actor_RunAttach(void* work_index) {
     s32    delta[3];
     u8     index;
 
-    index = Script_FindSlot(LOBU(SELF(Actor)->vars[0]));
+    index = Script_FindSlot(LOBU(SELF(Actor)->args[0]));
     actor = SELF(Actor);
     if (actor->timer == 0) {
         actor->active_flags |= 0x20;
@@ -228,7 +228,7 @@ MATCH void Actor_RunAttach(void* work_index) {
             actor->angle.y = g_Actors[index].angle.y;
             actor->angle.z = g_Actors[index].angle.z;
         }
-        Area_GetRoutePointOffset(delta, LOBU(SELF(Actor)->vars[1]));
+        Area_GetRoutePointOffset(delta, LOBU(SELF(Actor)->args[1]));
         actor = SELF(Actor);
         actor->pos.x.fixed += delta[0];
         actor->pos.y.fixed += delta[1];
