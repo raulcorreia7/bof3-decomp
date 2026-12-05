@@ -17,15 +17,15 @@ MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
     setVector(&g_ScratchPadVectors[1], SELF(PartyMember)->vars[0] >> 9, SELF(PartyMember)->vars[1] >> 9, 0);
     g_ScratchPadVectors[2].vx = 0;
     g_ScratchPadVectors[2].vy = 0;
-    if (SELF(PartyMember)->param.tick < 4) {
+    if (SELF(PartyMember)->param.timer < 4) {
         g_ScratchPadVectors[2].vz = SELF(PartyMember)->timer * 3;
     } else {
         g_ScratchPadVectors[2].vz = -(SELF(PartyMember)->timer * 6) / 2;
     }
 
-    values[SELF(PartyMember)->param.tick] = RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &flag);
+    values[SELF(PartyMember)->param.timer] = RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &flag);
 
-    switch (SELF(PartyMember)->param.tick) {
+    switch (SELF(PartyMember)->param.timer) {
         case 0:
         case 2:
             setRGB0(prim, 0x36, 0x36, 0xB0);
@@ -54,9 +54,9 @@ MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
 
     if (SELF(PartyMember)->header.mode == 2) {
         frame = g_FrameCount;
-        if ((frame & 0x18) == 0 && SELF(PartyMember)->param.tick >= 4) {
+        if ((frame & 0x18) == 0 && SELF(PartyMember)->param.timer >= 4) {
             phase = frame & 6;
-            if ((SELF(PartyMember)->param.tick & 3) == phase >> 1) {
+            if ((SELF(PartyMember)->param.timer & 3) == phase >> 1) {
                 setRGB0(prim, 0x80, 0x80, 0xC0);
                 setRGB1(prim, 0x80, 0x80, 0xC0);
                 setRGB2(prim, 0x80, 0x80, 0xC0);
@@ -65,7 +65,7 @@ MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
     }
 
     if (SELF(PartyMember)->header.mode == 3 || SELF(PartyMember)->header.mode == 4) {
-        switch (SELF(PartyMember)->param.tick) {
+        switch (SELF(PartyMember)->param.timer) {
             case 1:
                 prim->r1 = SELF(PartyMember)->arg.count * 5 + 0x40;
                 prim->g1 = SELF(PartyMember)->arg.count * 4 + 0x40;
@@ -158,7 +158,7 @@ MATCH static void BMagic_FireWhipTrailSpawn(void) {
         g_BattleEffects[slot].vars[1]          = SELF(PartyMember)->vars[1];
         COORD_INT(g_BattleEffects[slot].pos.z) = SELF(PartyMember)->vars[2];
         g_BattleEffects[slot].arg.count        = 0x10;
-        g_BattleEffects[slot].param.tick       = 0;
+        g_BattleEffects[slot].param.timer      = 0;
     }
     count                        = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = count;
@@ -219,7 +219,7 @@ MATCH static void BMagic_FireWhipBeamTask(void) {
     SYS_DISPATCH_BYTE(D_801F1230, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_FireWhipDrawBeamGlow();
-        BMagic_FireWhipDrawBeamBehind(SELF(PartyMember)->param.tick);
+        BMagic_FireWhipDrawBeamBehind(SELF(PartyMember)->param.timer);
         BMagic_FireWhipDrawBeamOver();
     }
 }
@@ -245,7 +245,7 @@ MATCH static void func_801EFE70(void) {
         position_task->pos.x.fixed   = x + x_offset;
         y                            = g_AreaScrollTargetCoordY.fixed;
         y_offset                     = position_task->vars[1];
-        position_task->param.tick    = 0;
+        position_task->param.timer   = 0;
         position_task->pos.y.fixed   = y + y_offset;
         SELF(PartyMember)->arg.count = 16;
         clear_task                   = SELF(PartyMember);
@@ -266,7 +266,7 @@ MATCH static void BMagic_ApplyDamageFlags(void) {
     phase                      = SELF(PartyMember)->vars[2] + 2;
     SELF(PartyMember)->vars[2] = phase;
     if (phase == 0xC0) {
-        SELF(PartyMember)->param.tick = 1;
+        SELF(PartyMember)->param.timer = 1;
         SELF(PartyMember)->header.step += 1;
     }
 }

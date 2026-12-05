@@ -15,11 +15,11 @@ MATCH static void Boss_ChooseBattleEndingSet3(void) {
         g_Game.battle_order = 7;
         g_Battle.outcome.options |= 0x80;
         Battle_EndToArea();
-        g_ScenarioState.step = 0x32;
+        g_ScenarioState.sub_step = 0x32;
     } else {
         u8* step;
 
-        step = &g_ScenarioState.step;
+        step = &g_ScenarioState.sub_step;
         (*step)++;
         Battle_EndToArea();
     }

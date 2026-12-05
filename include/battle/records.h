@@ -134,7 +134,7 @@ ASSERT_SIZE(BattleTargetIndex, 0x4);
 
 /* The byte at +0x03 of a battle task (a party member or an effect slot): the sub-step it counts through, or the battler it acts on. */
 typedef union BattleTaskSub {
-    u8 step;
+    u8 sub_step;
     u8 battler;
     u8 vars; /* neither: the routine's own use */
 } BattleTaskSub;
@@ -151,8 +151,8 @@ typedef union BattleTaskPick {
 ASSERT_SIZE(BattleTaskPick, 1);
 
 typedef union BattlerParam {
-    u8 vars; /* the byte of a task that is not an effect counter; each routine uses it for its own purpose */
-    u8 tick; /* an effect's counter: the effect routines count it up or down and test it against a limit, zero or a flag bit */
+    u8 vars;  /* the byte of a task that is not an effect counter; each routine uses it for its own purpose */
+    u8 timer; /* an effect's counter: the effect routines count it up or down and test it against a limit, zero or a flag bit */
 } BattlerParam;
 
 ASSERT_SIZE(BattlerParam, 1);

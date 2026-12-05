@@ -4,7 +4,7 @@ MATCH void Effect_NextStepOnWorkLastTick(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (work->param.tick == 1) {
+    if (work->param.timer == 1) {
         work->header.mode = work->header.mode + 1;
     }
 }

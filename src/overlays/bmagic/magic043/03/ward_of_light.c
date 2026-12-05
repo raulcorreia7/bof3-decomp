@@ -31,17 +31,17 @@ MATCH void func_801EED30(void) {
     SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
-    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 9;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
         slot = BMagic_AllocEffect();
         if (slot != 0xFF) {
             work                                   = SELF(PartyMember);
-            BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
+            BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;
             BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 1;
             BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-            SELF(PartyMember)->param.tick += 1;
+            SELF(PartyMember)->param.timer += 1;
         }
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
@@ -98,7 +98,7 @@ MATCH void BMagic_WardOfLightFade(void) {
     if (count != 0) {
         return;
     }
-    if (SELF(PartyMember)->param.tick < 2) {
+    if (SELF(PartyMember)->param.timer < 2) {
         GFX_PaletteFreeFade(SELF(PartyMember)->timer);
         selector = (u8*)&g_Battle.target_selector;
         Battle_FadePoisonedBattler(*selector);
@@ -110,7 +110,7 @@ MATCH void BMagic_WardOfLightFade(void) {
                 g_BattleEffects[slot].arg.count    = 1;
                 g_BattleEffects[slot].timer        = 0;
                 g_BattleEffects[slot].target.party = work;
-                SELF(PartyMember)->param.tick += 1;
+                SELF(PartyMember)->param.timer += 1;
             } else {
                 slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72);
                 work                               = SELF(PartyMember);
@@ -118,7 +118,7 @@ MATCH void BMagic_WardOfLightFade(void) {
                 g_BattleEffects[slot].arg.count    = 1;
                 g_BattleEffects[slot].timer        = 0;
                 g_BattleEffects[slot].target.party = work;
-                SELF(PartyMember)->param.tick += 1;
+                SELF(PartyMember)->param.timer += 1;
             }
         }
         SELF(PartyMember)->header.mode += 1;

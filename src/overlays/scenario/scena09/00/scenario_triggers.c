@@ -2,11 +2,11 @@
 #include "scena09_00.h"
 
 MATCH static void func_801FBD6C(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             Scene_SetupParty(2);
-            g_ScriptVars[0]      = 0x20;
-            g_ScenarioState.step = 1;
+            g_ScriptVars[0]          = 0x20;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (g_ScriptVars[0] != 0x25) {
@@ -20,7 +20,7 @@ MATCH static void func_801FBD6C(void) {
                 g_SpawnedActors[D_801FE554].camera_angle.y = g_AreaCameraAngle.vy;
                 g_SpawnedActors[D_801FE554].camera_angle.z = 0xF8;
                 g_SpawnedActors[D_801FE554].layer          = 0x30;
-                g_ScenarioState.step                       = 2;
+                g_ScenarioState.sub_step                   = 2;
             }
             break;
         case 2:
@@ -35,14 +35,14 @@ MATCH static void func_801FBD6C(void) {
                 g_SpawnedActors[D_801FE554].pos.y.fixed  = TO_COORD_HALF(31);
                 g_SpawnedActors[D_801FE554].pos.z.fixed  = TO_COORD(Area_HeightSample(g_SpawnedActors[D_801FE554].pos.x.fixed, TO_COORD_HALF(31)));
             }
-            g_ScenarioState.timer_06 = 0x5F;
-            g_ScenarioState.step     = 3;
+            g_ScenarioState.timer    = 0x5F;
+            g_ScenarioState.sub_step = 3;
             break;
         case 3:
-            if (!TIMER_EXPIRED(g_ScenarioState.timer_06)) {
+            if (!TIMER_EXPIRED(g_ScenarioState.timer)) {
                 break;
             }
-            g_ScenarioState.step = 4;
+            g_ScenarioState.sub_step = 4;
             g_ScriptVars[0]++;
             break;
         case 4:
@@ -57,18 +57,18 @@ MATCH static void func_801FBD6C(void) {
                 g_SpawnedActors[D_801FE554].camera_angle.y = g_AreaCameraAngle.vy;
                 g_SpawnedActors[D_801FE554].camera_angle.z = -0x144;
                 g_SpawnedActors[D_801FE554].layer          = 0x28;
-                g_ScenarioState.step                       = 5;
+                g_ScenarioState.sub_step                   = 5;
             }
             break;
         case 5:
             if (g_ScriptVars[0] != 0x29) {
                 break;
             }
-            g_ScenarioState.timer_06 = 0x78;
-            g_ScenarioState.step     = 6;
+            g_ScenarioState.timer    = 0x78;
+            g_ScenarioState.sub_step = 6;
             break;
         case 6:
-            if (!TIMER_EXPIRED(g_ScenarioState.timer_06)) {
+            if (!TIMER_EXPIRED(g_ScenarioState.timer)) {
                 break;
             }
             D_801FE554 = Actor_FindFreeSpawned();
@@ -79,7 +79,7 @@ MATCH static void func_801FBD6C(void) {
                 g_SpawnedActors[D_801FE554].camera_angle.y = g_AreaCameraAngle.vy;
                 g_SpawnedActors[D_801FE554].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[D_801FE554].layer          = 0x20;
-                g_ScenarioState.step                       = 7;
+                g_ScenarioState.sub_step                   = 7;
             }
             break;
         case 7:
@@ -94,7 +94,7 @@ MATCH static void func_801FBD6C(void) {
                 g_SpawnedActors[D_801FE554].camera_angle.y = g_AreaCameraAngle.vy;
                 g_SpawnedActors[D_801FE554].camera_angle.z = g_AreaCameraAngle.vz;
                 g_SpawnedActors[D_801FE554].layer          = 0x7C;
-                g_ScenarioState.step                       = 8;
+                g_ScenarioState.sub_step                   = 8;
                 g_ScriptVars[0]++;
             }
             break;
@@ -102,35 +102,35 @@ MATCH static void func_801FBD6C(void) {
             if (g_ScriptVars[0] != 0x32) {
                 break;
             }
-            g_ScenarioState.timer_06 = 0x5A;
-            g_ScenarioState.step     = 9;
+            g_ScenarioState.timer    = 0x5A;
+            g_ScenarioState.sub_step = 9;
             break;
         case 9:
-            if (!TIMER_EXPIRED(g_ScenarioState.timer_06)) {
+            if (!TIMER_EXPIRED(g_ScenarioState.timer)) {
                 break;
             }
-            g_ScenarioState.step = 10;
+            g_ScenarioState.sub_step = 10;
             g_ScriptVars[0]++;
             break;
         case 10:
             if (g_ScriptVars[0] != 0x35) {
                 break;
             }
-            g_ScenarioState.timer_06 = 0x1E;
-            g_ScenarioState.step     = 11;
+            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.sub_step = 11;
             break;
         case 11:
-            if (!TIMER_EXPIRED(g_ScenarioState.timer_06)) {
+            if (!TIMER_EXPIRED(g_ScenarioState.timer)) {
                 break;
             }
-            g_ScenarioState.step = 12;
+            g_ScenarioState.sub_step = 12;
             g_ScriptVars[0]++;
             break;
         case 12:
             if (g_ScriptVars[0] != 0x37) {
                 break;
             }
-            g_ScenarioState.step = 13;
+            g_ScenarioState.sub_step = 13;
             break;
         case 13:
             if (g_ScriptVars[0] != 0x3B) {
@@ -139,7 +139,7 @@ MATCH static void func_801FBD6C(void) {
             g_AreaScrollTargetX = g_Game.members[0].pos.x.fixed;
             g_AreaScrollTargetY = g_Game.members[0].pos.y.fixed;
             Area_InitMapRenderer();
-            g_ScenarioState.step = 14;
+            g_ScenarioState.sub_step = 14;
             break;
         case 14:
             if (g_ScriptVars[0] != 0) {
@@ -147,23 +147,23 @@ MATCH static void func_801FBD6C(void) {
             }
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x20);
-            g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
+            g_ScenarioState.sub_step = 0;
             break;
         case 30:
             Game_ClearScriptActive();
             Scene_SetupParty(3);
             g_ScriptVars[0] = 0x20;
             Scene_RequestChapterAdvance();
-            g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
+            g_ScenarioState.sub_step = 0;
             break;
         case 35:
             Game_ClearScriptActive();
             Scene_SetupParty(4);
             g_ScriptVars[0]          = 0x20;
-            g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
+            g_ScenarioState.sub_step = 0;
             break;
     }
 }
@@ -173,7 +173,7 @@ MATCH static void Scene_ModeIdle_801FC588(void) {
 }
 
 MATCH static void func_801FC590(void) {
-    u8 cam                   = D_801FE430[g_ScenarioState.timer_06 & 3];
+    u8 cam                   = D_801FE430[g_ScenarioState.timer & 3];
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY + ((cam << 24) >> 22);
 }
@@ -192,44 +192,44 @@ MATCH static void Scene_ModeIdle_801FC624(void) {
 MATCH static void Scene_YggdrasilMasterPart4Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
-    g_ScenarioState.step     = 0;
-    g_ScenarioState.state_04 = 5;
+    g_ScenarioState.sub_step = 0;
+    g_ScenarioState.step     = 5;
 }
 
 /* func_801FC668 */
 MATCH static void Scene_YggdrasilMasterPart4BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
+    g_ScenarioState.sub_step = 5;
     g_ScenarioState.step     = 5;
-    g_ScenarioState.state_04 = 5;
 }
 
 /* func_801FC6A4 */
 MATCH static void Scene_YggdrasilMasterPart3BeginAtStep5(void) {
     Game_SetScriptActive();
-    g_ScenarioState.step     = 5;
-    g_ScenarioState.state_04 = 4;
+    g_ScenarioState.sub_step = 5;
+    g_ScenarioState.step     = 4;
 }
 
 /* func_801FC6DC */
 MATCH static void Scene_WyndiaCastleBasementPart1Begin(void) {
     Game_SetScriptActive();
-    g_ScenarioState.state_04 = 0xA;
-    g_ScenarioState.step     = 0;
+    g_ScenarioState.step     = 0xA;
+    g_ScenarioState.sub_step = 0;
 }
 
 /* func_801FC710 */
 MATCH static void Scene_WyndiaCastleBasementPart1BeginAtStep1(void) {
     Game_SetScriptActive();
-    g_ScenarioState.state_04 = 0xA;
-    g_ScenarioState.step     = 1;
+    g_ScenarioState.step     = 0xA;
+    g_ScenarioState.sub_step = 1;
 }
 
 MATCH static void func_801FC748(void) {
     *SELF(s8) = 0;
     Game_SetScriptActive();
-    g_ScenarioState.state_04 = 0xD;
-    g_ScenarioState.step     = 5;
+    g_ScenarioState.step     = 0xD;
+    g_ScenarioState.sub_step = 5;
 }
 
 /* func_801FC788 */
@@ -240,8 +240,8 @@ MATCH static void Scene_SetFlag14(void) {
 /* func_801FC7B0 */
 MATCH static void Scene_HiddenFactoryPart1BeginAtStep100(void) {
     Game_SetScriptActive();
-    g_ScenarioState.state_04 = 6;
-    g_ScenarioState.step     = 0x64;
+    g_ScenarioState.step     = 6;
+    g_ScenarioState.sub_step = 0x64;
 }
 
 /* func_801FC7E8 */
@@ -257,8 +257,8 @@ MATCH static void Scene_SetFlag20(void) {
 /* func_801FC838 */
 MATCH static void Scene_HiddenFactoryPart3BeginAtStep15(void) {
     Game_SetScriptActive();
-    g_ScenarioState.state_04 = 8;
-    g_ScenarioState.step     = 0xF;
+    g_ScenarioState.step     = 8;
+    g_ScenarioState.sub_step = 0xF;
 }
 
 /* func_801FC870 */
@@ -268,22 +268,22 @@ MATCH static void Scene_ModeIdle_801FC870(void) {
 /* func_801FC878 */
 MATCH static void Scene_WyndiaCastleBasementPart2Begin(void) {
     Game_SetScriptActive();
-    g_ScenarioState.state_04 = 0xF;
-    g_ScenarioState.step     = 0;
+    g_ScenarioState.step     = 0xF;
+    g_ScenarioState.sub_step = 0;
 }
 
 /* func_801FC8AC */
 MATCH static void Scene_WyndiaCastleBasementPart2BeginAtStep20(void) {
     Game_SetScriptActive();
-    g_ScenarioState.state_04 = 0xF;
-    g_ScenarioState.step     = 0x14;
+    g_ScenarioState.step     = 0xF;
+    g_ScenarioState.sub_step = 0x14;
 }
 
 /* func_801FC8E4 */
 MATCH static void Scene_WyndiaCastleBasementPart2BeginAtStep40(void) {
     Game_SetScriptActive();
-    g_ScenarioState.state_04 = 0xF;
-    g_ScenarioState.step     = 0x28;
+    g_ScenarioState.step     = 0xF;
+    g_ScenarioState.sub_step = 0x28;
 }
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
@@ -296,17 +296,17 @@ MATCH static s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             g_ScriptVars[1]          = 0;
             g_ScriptVars[2]          = 0;
             g_ScriptVars[3]          = 0;
+            g_ScenarioState.sub_step = 0xF;
             g_ScenarioState.step     = 0xF;
-            g_ScenarioState.state_04 = 0xF;
             return 1;
         }
     }
     if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE) {
         if ((x == TO_COORD(49) || x == TO_COORD_HALF(49)) && (u32)(y - TO_COORD(39)) <= TO_COORD_HALF(2)) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x1E;
+            g_ScenarioState.sub_step = 0x1E;
             g_ScriptVars[0]          = 0;
-            g_ScenarioState.state_04 = 0xF;
+            g_ScenarioState.step     = 0xF;
             return 1;
         }
     }
@@ -314,23 +314,23 @@ MATCH static s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
         if (SYS_TestFlag(g_SceneFlags, 0x38) && !SYS_TestFlag(g_SceneFlags, 0x23)) {
             if ((x == TO_COORD(64) || x <= TO_COORD_HALF(64)) && (u32)(y - TO_COORD(39)) <= TO_COORD_HALF(1)) {
                 Game_SetScriptActive();
-                g_ScenarioState.step     = 0x64;
+                g_ScenarioState.sub_step = 0x64;
                 g_ScriptVars[0]          = 0;
-                g_ScenarioState.state_04 = 0xF;
+                g_ScenarioState.step     = 0xF;
                 return 1;
             }
             if ((u32)(x - TO_COORD(72)) <= TO_COORD_HALF(3) && (y == TO_COORD(37) || y == TO_COORD_HALF(37))) {
                 Game_SetScriptActive();
-                g_ScenarioState.step     = 0x64;
+                g_ScenarioState.sub_step = 0x64;
                 g_ScriptVars[0]          = 0;
-                g_ScenarioState.state_04 = 0xF;
+                g_ScenarioState.step     = 0xF;
                 return 1;
             }
             if ((x == TO_COORD(4) || x == TO_COORD_HALF(3)) && (u32)(y - TO_COORD(2)) <= TO_COORD_HALF(1)) {
                 Game_SetScriptActive();
-                g_ScenarioState.step     = 0x64;
+                g_ScenarioState.sub_step = 0x64;
                 g_ScriptVars[0]          = 0;
-                g_ScenarioState.state_04 = 0xF;
+                g_ScenarioState.step     = 0xF;
                 return 1;
             }
         }
@@ -342,8 +342,8 @@ MATCH static s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             g_ScriptVars[1]          = 0;
             g_ScriptVars[2]          = 0;
             g_ScriptVars[3]          = 0;
-            g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0x10;
+            g_ScenarioState.sub_step = 0;
+            g_ScenarioState.step     = 0x10;
             return 1;
         }
     }
@@ -356,26 +356,26 @@ MATCH static s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
                 g_ScriptVars[1]          = 0;
                 g_ScriptVars[2]          = 0;
                 g_ScriptVars[3]          = 0;
-                g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 2;
+                g_ScenarioState.sub_step = 0;
+                g_ScenarioState.step     = 2;
                 return 1;
             }
         } else if (!SYS_TestFlag(g_SceneFlags, 4) && (u32)(x - TO_COORD(41)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(92)) <= COORD_HALF) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0xA;
+            g_ScenarioState.sub_step = 0xA;
             g_ScriptVars[0]          = 0;
             g_ScriptVars[1]          = 0;
             g_ScriptVars[2]          = 0;
             g_ScriptVars[3]          = 0;
-            g_ScenarioState.state_04 = 2;
+            g_ScenarioState.step     = 2;
             return 1;
         }
         if (SYS_TestFlag(g_SceneFlags, 0x1E) && !SYS_TestFlag(g_SceneFlags, 0x2E) && (u32)(x - TO_COORD(78)) <= COORD_HALF && (u32)(y - TO_COORD(34)) <= TO_COORD_HALF(3)) {
             g_GameFlags |= 0xE;
             Game_SetScriptActive();
             g_ScriptVars[0]          = 0;
-            g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0xE;
+            g_ScenarioState.sub_step = 0;
+            g_ScenarioState.step     = 0xE;
             return 1;
         }
     }
@@ -384,22 +384,22 @@ MATCH static s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             if (!SYS_TestFlag(g_SceneFlags, 0x22)) {
                 if ((u32)(x - TO_COORD(71)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(9)) <= TO_COORD_HALF(1)) {
                     Game_SetScriptActive();
-                    g_ScenarioState.step     = 0x82;
+                    g_ScenarioState.sub_step = 0x82;
                     g_ScriptVars[0]          = 0;
                     g_ScriptVars[1]          = 0;
                     g_ScriptVars[2]          = 0;
                     g_ScriptVars[3]          = 0;
-                    g_ScenarioState.state_04 = 0xF;
+                    g_ScenarioState.step     = 0xF;
                     return 1;
                 }
             } else if (!SYS_TestFlag(g_SceneFlags, 0x23) && (u32)(x - TO_COORD(41)) <= COORD_HALF && (u32)(y - TO_COORD(17)) <= TO_COORD_HALF(7)) {
                 Game_SetScriptActive();
-                g_ScenarioState.step     = 0x8C;
+                g_ScenarioState.sub_step = 0x8C;
                 g_ScriptVars[0]          = 0;
                 g_ScriptVars[1]          = 0;
                 g_ScriptVars[2]          = 0;
                 g_ScriptVars[3]          = 0;
-                g_ScenarioState.state_04 = 0xF;
+                g_ScenarioState.step     = 0xF;
                 return 1;
             }
         }
@@ -408,37 +408,37 @@ MATCH static s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
         if (SYS_TestFlag(g_SceneFlags, 0x3D) && !SYS_TestFlag(g_SceneFlags, 0x15) && (u32)(x - TO_COORD(66)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(60)) <= TO_COORD_HALF(2)) {
             SYS_SetFlag(g_SceneFlags, 0x15);
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x14;
+            g_ScenarioState.sub_step = 0x14;
             g_ScriptVars[0]          = 0;
             g_ScriptVars[1]          = 0;
             g_ScriptVars[2]          = 0;
             g_ScriptVars[3]          = 0;
-            g_ScenarioState.state_04 = 8;
+            g_ScenarioState.step     = 8;
             return 1;
         }
         if (SYS_TestFlag(g_SceneFlags, 0x3D) && !SYS_TestFlag(g_SceneFlags, 0x16) && (u32)(x - TO_COORD(66)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(65)) <= TO_COORD_HALF(2)) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x19;
+            g_ScenarioState.sub_step = 0x19;
             g_ScriptVars[0]          = 0;
             g_ScriptVars[1]          = 0;
             g_ScriptVars[2]          = 0;
             g_ScriptVars[3]          = 0;
-            g_ScenarioState.state_04 = 8;
+            g_ScenarioState.step     = 8;
             return 1;
         }
         if (!SYS_TestFlag(g_SceneFlags, 0x1E)) {
             if ((u32)(x - TO_COORD(10)) <= COORD_HALF && (u32)(y - TO_COORD(2)) <= TO_COORD(1)) {
                 Game_SetScriptActive();
                 g_ScriptVars[0]          = 0;
-                g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 9;
+                g_ScenarioState.sub_step = 0;
+                g_ScenarioState.step     = 9;
                 return 1;
             }
         } else if (!SYS_TestFlag(g_SceneFlags, 0x2C) && (u32)(x - TO_COORD(6)) <= COORD_HALF && (u32)(y - TO_COORD(2)) <= TO_COORD(1)) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x1E;
+            g_ScenarioState.sub_step = 0x1E;
             g_ScriptVars[0]          = 0;
-            g_ScenarioState.state_04 = 9;
+            g_ScenarioState.step     = 9;
             return 1;
         }
     }
@@ -446,8 +446,8 @@ MATCH static s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
         if (SYS_TestFlag(g_SceneFlags, 0x20) && !SYS_TestFlag(g_SceneFlags, 0x21) && (u32)(FIX_INT(y) - 0x40) < 5 && (u32)(FIX_INT(x) - 0x22) < 4) {
             SYS_SetFlag(g_SceneFlags, 0x21);
             Game_SetScriptActive();
-            g_ScenarioState.state_04 = 0xB;
-            g_ScenarioState.step     = 0x1E;
+            g_ScenarioState.step     = 0xB;
+            g_ScenarioState.sub_step = 0x1E;
             return 1;
         }
         if ((u32)(FIX_INT(y) - 0x3C) < 5 && (u32)(FIX_INT(x) - 0x22) < 4) {
@@ -461,8 +461,8 @@ MATCH static s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
                     }
                 } else if (!SYS_TestFlag(g_SceneFlags, 0x20)) {
                     Game_SetScriptActive();
-                    g_ScenarioState.state_04 = 0xB;
-                    g_ScenarioState.step     = 0;
+                    g_ScenarioState.step     = 0xB;
+                    g_ScenarioState.sub_step = 0;
                     return 1;
                 }
             }
@@ -485,19 +485,19 @@ MATCH static s32 func_801FD2E8(void) {
     if (D_80145F09 == 5) {
         if (SYS_TestFlag(g_SceneFlags, 0xC) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x14;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 0x14;
+            g_ScenarioState.step     = 6;
             return 1;
         } else {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 5;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 5;
+            g_ScenarioState.step     = 6;
             return 1;
         }
     }
     Game_SetScriptActive();
-    g_ScenarioState.step     = 0;
-    g_ScenarioState.state_04 = 6;
+    g_ScenarioState.sub_step = 0;
+    g_ScenarioState.step     = 6;
     return 1;
 }
 
@@ -505,29 +505,29 @@ MATCH static s32 func_801FD388(void) {
     if (D_80145F09 == 5) {
         if (SYS_TestFlag(g_SceneFlags, 0xC) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 2;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 2;
+            g_ScenarioState.step     = 6;
             return 1;
         } else if (SYS_TestFlag(g_SceneFlags, 0xE) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 3;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 3;
+            g_ScenarioState.step     = 6;
             return 1;
         } else if (SYS_TestFlag(g_SceneFlags, 0xD) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x1E;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 0x1E;
+            g_ScenarioState.step     = 6;
             return 1;
         } else {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 5;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 5;
+            g_ScenarioState.step     = 6;
             return 1;
         }
     } else {
         Game_SetScriptActive();
-        g_ScenarioState.step     = 0;
-        g_ScenarioState.state_04 = 6;
+        g_ScenarioState.sub_step = 0;
+        g_ScenarioState.step     = 6;
         return 1;
     }
 }
@@ -536,29 +536,29 @@ MATCH static s32 func_801FD498(void) {
     if (D_80145F09 == 5) {
         if (SYS_TestFlag(g_SceneFlags, 0xE) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 2;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 2;
+            g_ScenarioState.step     = 6;
             return 1;
         } else if (SYS_TestFlag(g_SceneFlags, 0x10) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 3;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 3;
+            g_ScenarioState.step     = 6;
             return 1;
         } else if (SYS_TestFlag(g_SceneFlags, 0xF) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x28;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 0x28;
+            g_ScenarioState.step     = 6;
             return 1;
         } else {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 5;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 5;
+            g_ScenarioState.step     = 6;
             return 1;
         }
     } else {
         Game_SetScriptActive();
-        g_ScenarioState.step     = 0;
-        g_ScenarioState.state_04 = 6;
+        g_ScenarioState.sub_step = 0;
+        g_ScenarioState.step     = 6;
         return 1;
     }
 }
@@ -567,35 +567,35 @@ MATCH static s32 func_801FD5A8(void) {
     if (D_80145F09 == 5) {
         if (SYS_TestFlag(g_SceneFlags, 0x10) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 2;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 2;
+            g_ScenarioState.step     = 6;
             return 1;
         } else if (SYS_TestFlag(g_SceneFlags, 0x12) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 3;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 3;
+            g_ScenarioState.step     = 6;
             return 1;
         } else if (SYS_TestFlag(g_SceneFlags, 0x1D) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 50;
+            g_ScenarioState.sub_step = 50;
             *g_ScriptVars            = 0;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.step     = 6;
             return 1;
         } else if (SYS_TestFlag(g_SceneFlags, 0x11) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 7;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 7;
+            g_ScenarioState.step     = 6;
             return 1;
         } else {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 5;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 5;
+            g_ScenarioState.step     = 6;
             return 1;
         }
     } else {
         Game_SetScriptActive();
-        g_ScenarioState.step     = 0;
-        g_ScenarioState.state_04 = 6;
+        g_ScenarioState.sub_step = 0;
+        g_ScenarioState.step     = 6;
         return 1;
     }
 }
@@ -604,28 +604,28 @@ MATCH static s32 func_801FD6F8(void) {
     if (D_80145F09 == 5) {
         if (SYS_TestFlag(g_SceneFlags, 0xC) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 2;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 2;
+            g_ScenarioState.step     = 6;
             return 1;
         }
         if (SYS_TestFlag(g_SceneFlags, 0xE) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 3;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 3;
+            g_ScenarioState.step     = 6;
             return 1;
         }
         if (SYS_TestFlag(g_SceneFlags, 0xD) == 0) {
             Game_SetScriptActive();
+            g_ScenarioState.sub_step = 6;
             g_ScenarioState.step     = 6;
-            g_ScenarioState.state_04 = 6;
             return 1;
         }
         g_AreaSceneMode = 2;
         return 1;
     }
     Game_SetScriptActive();
-    g_ScenarioState.step     = 0;
-    g_ScenarioState.state_04 = 6;
+    g_ScenarioState.sub_step = 0;
+    g_ScenarioState.step     = 6;
     return 1;
 }
 
@@ -633,41 +633,41 @@ MATCH static s32 func_801FD7F4(void) {
     if (D_80145F09 == 5) {
         if (SYS_TestFlag(g_SceneFlags, 0xD) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 2;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 2;
+            g_ScenarioState.step     = 6;
             return 1;
         }
         if (SYS_TestFlag(g_SceneFlags, 0x10) == 0) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 3;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 3;
+            g_ScenarioState.step     = 6;
             return 1;
         }
         if (SYS_TestFlag(g_SceneFlags, 0xF) == 0) {
             Game_SetScriptActive();
+            g_ScenarioState.sub_step = 6;
             g_ScenarioState.step     = 6;
-            g_ScenarioState.state_04 = 6;
             return 1;
         }
         g_AreaSceneMode = 3;
         return 1;
     }
     Game_SetScriptActive();
-    g_ScenarioState.step     = 0;
-    g_ScenarioState.state_04 = 6;
+    g_ScenarioState.sub_step = 0;
+    g_ScenarioState.step     = 6;
     return 1;
 }
 
 MATCH static s32 func_801FD8F0(void) {
     if (SYS_TestFlag(g_SceneFlags, 0x3D) == 0) {
         Game_SetScriptActive();
-        g_ScenarioState.step     = 5;
-        g_ScenarioState.state_04 = 8;
+        g_ScenarioState.sub_step = 5;
+        g_ScenarioState.step     = 8;
         return 1;
     }
     Game_SetScriptActive();
-    g_ScenarioState.step     = 0;
-    g_ScenarioState.state_04 = 8;
+    g_ScenarioState.sub_step = 0;
+    g_ScenarioState.step     = 8;
     SYS_SetFlag(g_SceneFlags, 0x18);
     return 1;
 }
@@ -675,13 +675,13 @@ MATCH static s32 func_801FD8F0(void) {
 MATCH static s32 func_801FD978(void) {
     if (SYS_TestFlag(g_SceneFlags, 0x3D) == 0) {
         Game_SetScriptActive();
-        g_ScenarioState.step     = 5;
-        g_ScenarioState.state_04 = 8;
+        g_ScenarioState.sub_step = 5;
+        g_ScenarioState.step     = 8;
         return 1;
     }
     Game_SetScriptActive();
-    g_ScenarioState.step     = 1;
-    g_ScenarioState.state_04 = 8;
+    g_ScenarioState.sub_step = 1;
+    g_ScenarioState.step     = 8;
     SYS_SetFlag(g_SceneFlags, 0x19);
     return 1;
 }
@@ -689,13 +689,13 @@ MATCH static s32 func_801FD978(void) {
 MATCH static s32 func_801FDA04(void) {
     if (SYS_TestFlag(g_SceneFlags, 0x3D) == 0) {
         Game_SetScriptActive();
-        g_ScenarioState.step     = 5;
-        g_ScenarioState.state_04 = 8;
+        g_ScenarioState.sub_step = 5;
+        g_ScenarioState.step     = 8;
         return 1;
     }
     Game_SetScriptActive();
-    g_ScenarioState.step     = 2;
-    g_ScenarioState.state_04 = 8;
+    g_ScenarioState.sub_step = 2;
+    g_ScenarioState.step     = 8;
     SYS_SetFlag(g_SceneFlags, 0x1A);
     return 1;
 }
@@ -703,13 +703,13 @@ MATCH static s32 func_801FDA04(void) {
 MATCH static s32 func_801FDA90(void) {
     if (SYS_TestFlag(g_SceneFlags, 0x3D) == 0) {
         Game_SetScriptActive();
-        g_ScenarioState.step     = 5;
-        g_ScenarioState.state_04 = 8;
+        g_ScenarioState.sub_step = 5;
+        g_ScenarioState.step     = 8;
         return 1;
     }
     Game_SetScriptActive();
-    g_ScenarioState.step     = 3;
-    g_ScenarioState.state_04 = 8;
+    g_ScenarioState.sub_step = 3;
+    g_ScenarioState.step     = 8;
     SYS_SetFlag(g_SceneFlags, 0x1B);
     return 1;
 }
@@ -717,13 +717,13 @@ MATCH static s32 func_801FDA90(void) {
 MATCH static s32 func_801FDB1C(void) {
     if (SYS_TestFlag(g_SceneFlags, 0x3D) == 0) {
         Game_SetScriptActive();
-        g_ScenarioState.step     = 5;
-        g_ScenarioState.state_04 = 8;
+        g_ScenarioState.sub_step = 5;
+        g_ScenarioState.step     = 8;
         return 1;
     }
     Game_SetScriptActive();
-    g_ScenarioState.step     = 4;
-    g_ScenarioState.state_04 = 8;
+    g_ScenarioState.sub_step = 4;
+    g_ScenarioState.step     = 8;
     SYS_SetFlag(g_SceneFlags, 0x1C);
     return 1;
 }
@@ -737,8 +737,8 @@ MATCH static s32 Scene_HiddenFactoryPart3BeginAtStep6(void) {
     }
 
     Game_SetScriptActive();
-    g_ScenarioState.step     = 6;
-    g_ScenarioState.state_04 = 8;
+    g_ScenarioState.sub_step = 6;
+    g_ScenarioState.step     = 8;
     return 1;
 }
 
@@ -746,8 +746,8 @@ MATCH static s32 Scene_HiddenFactoryPart3BeginAtStep6(void) {
 MATCH static s32 Scene_MomoTowerPart1BeginAtStep20(void) {
     if (SYS_TestFlag(g_SceneFlags, 0x2C) == 0) {
         Game_SetScriptActive();
-        g_ScenarioState.step     = 0x14;
-        g_ScenarioState.state_04 = 9;
+        g_ScenarioState.sub_step = 0x14;
+        g_ScenarioState.step     = 9;
         return 1;
     }
     return -1;
@@ -759,14 +759,14 @@ MATCH static s32 func_801FDC70(void) {
     }
     if (g_Game.members[0].chr.character_id != CHAR_ID_REI) {
         Game_SetScriptActive();
-        g_ScenarioState.step     = 0x34;
-        g_ScenarioState.state_04 = 0x0F;
+        g_ScenarioState.sub_step = 0x34;
+        g_ScenarioState.step     = 0x0F;
         return 1;
     }
     *g_ScriptVars = 0;
     Game_SetScriptActive();
-    g_ScenarioState.step     = 0x32;
-    g_ScenarioState.state_04 = 0x0F;
+    g_ScenarioState.sub_step = 0x32;
+    g_ScenarioState.step     = 0x0F;
     return 1;
 }
 

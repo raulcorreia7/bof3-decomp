@@ -195,10 +195,10 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 /* func_800C1FF8 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
-        g_ScenarioState.state_04 = 6;
-        g_ScenarioState.step     = 0x32;
+        g_ScenarioState.step     = 6;
+        g_ScenarioState.sub_step = 0x32;
     } else {
-        g_ScenarioState.step++;
+        g_ScenarioState.sub_step++;
     }
     Battle_EndToArea();
 }

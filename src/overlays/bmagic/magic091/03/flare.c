@@ -19,13 +19,13 @@ MATCH static void BMagic_RingStart(void) {
     SELF(PartyMember)->facing = actor->facing;
     task                      = SELF(PartyMember);
     WorldPos_Copy(&task->pos, &actor->pos);
-    task->param.tick = 0;
+    task->param.timer = 0;
     for (i = 0, delay = BMAGIC_RING_FIRST_DELAY; i < BMAGIC_RING_COUNT; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_FLARE);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].arg.count    = delay;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
         delay += BMAGIC_RING_STAGGER;
     }
     i    = 1;

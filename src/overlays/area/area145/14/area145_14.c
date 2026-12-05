@@ -270,8 +270,8 @@ MATCH static void func_801F3C90(void) {
         g_ScriptVars[0] = 8;
     } else {
         g_ScriptVars[0]          = 0xA;
-        g_ScenarioState.state_04 = 3;
-        g_ScenarioState.step     = 0xA;
+        g_ScenarioState.step     = 3;
+        g_ScenarioState.sub_step = 0xA;
     }
 }
 
@@ -520,11 +520,11 @@ MATCH void Area_RunOpeningScene(void) {
             g_SceneEventState.step = 0;
             break;
         case 25:
-            g_Game.members[0].header.mode = 2;
-            g_Game.members[0].header.step = 3;
-            g_SaveData.scene_event_timer  = 0x17;
-            g_Game.members[0].sub.step    = 0;
-            g_SceneEventState.step        = 0x1A;
+            g_Game.members[0].header.mode  = 2;
+            g_Game.members[0].header.step  = 3;
+            g_SaveData.scene_event_timer   = 0x17;
+            g_Game.members[0].sub.sub_step = 0;
+            g_SceneEventState.step         = 0x1A;
             break;
         case 26:
             if (g_SaveData.scene_event_timer == 0) {

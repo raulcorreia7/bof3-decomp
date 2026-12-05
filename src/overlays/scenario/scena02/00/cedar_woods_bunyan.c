@@ -4,12 +4,12 @@
 
 /* func_801FB0F0 */
 MATCH static void Scene_CedarWoodsBunyanPart1Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             SND_BGMPlay(15, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             Area_ScrollStartRoute(0);
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (g_AreaCameraMoving != 0 || g_ScriptVars[0] != 3) {
@@ -28,14 +28,14 @@ MATCH static void Scene_CedarWoodsBunyanPart1Run(void) {
         case 5:
             if (g_ScriptVars[0] == 1) {
                 UI_ModeSet(UI_MODE_SLOW_FADE_IN);
-                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-                g_ScenarioState.step = 6;
+                g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+                g_ScenarioState.sub_step = 6;
             }
             break;
         case 6:
             if (!WINDOW_EFFECT_BUSY()) {
-                g_ScriptVars[0]      = 2;
-                g_ScenarioState.step = 7;
+                g_ScriptVars[0]          = 2;
+                g_ScenarioState.sub_step = 7;
             }
             break;
         case 7:
@@ -62,15 +62,15 @@ MATCH static void Scene_ModeIdle_801FB2F8(void) {
 
 /* func_801FB300 */
 MATCH static void Scene_CedarWoodsBunyanPart2Run(void) {
-    u8* step = &g_ScenarioState.step;
+    u8* step = &g_ScenarioState.sub_step;
 
     if (*step == 0) {
         Party_AddZenny(0x32, 0);
         SYS_SetFlag(g_SceneFlags, 0x23);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         Game_ClearScriptActive();
-        *step                    = 0;
-        g_ScenarioState.state_04 = 0;
+        *step                = 0;
+        g_ScenarioState.step = 0;
     }
 }
 
@@ -78,7 +78,7 @@ MATCH static void Scene_CedarWoodsBunyanPart2Run(void) {
 
 /* func_801FB36C */
 MATCH static void Scene_CedarWoodsBunyanPart3Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_101, 1);
             break;
@@ -98,7 +98,7 @@ MATCH static void Scene_CedarWoodsBunyanPart3Run(void) {
                     Scene_SetupParty(0x1B);
                     break;
             }
-            g_ScenarioState.step = 2;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2: {
             u8* vars;
@@ -125,8 +125,8 @@ MATCH static void Scene_CedarWoodsBunyanPart3Run(void) {
             break;
         }
         case 10:
-            g_ScriptVars[0]      = 1;
-            g_ScenarioState.step = 0xC;
+            g_ScriptVars[0]          = 1;
+            g_ScenarioState.sub_step = 0xC;
             break;
         case 12: {
             u8* vars;
@@ -189,14 +189,14 @@ MATCH static void Scene_CedarWoodsBunyanPart3Run(void) {
                         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                     } else {
                         UI_MessageStartArea(MSG_SCENA02_109);
-                        *state               = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 0xD;
+                        *state                   = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 0xD;
                     }
                     break;
                 case 0xF:
                     UI_MessageStartArea(MSG_SCENA02_108);
-                    *state               = GAME_REQUEST_MESSAGE;
-                    g_ScenarioState.step = 4;
+                    *state                   = GAME_REQUEST_MESSAGE;
+                    g_ScenarioState.sub_step = 4;
                     break;
             }
             break;

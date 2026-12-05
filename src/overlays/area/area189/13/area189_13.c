@@ -739,7 +739,7 @@ MATCH void Area_DesertMapLeaderProject(void) {
         SELF(Actor)->header.step = 3;
         SELF(Actor)->vel.y       = -0x2000;
         SELF(Actor)->timer       = 0x78;
-        g_ScenarioState.timer_06 = 0x3C;
+        g_ScenarioState.timer    = 0x3C;
     } else {
         SELF(Actor)->header.step = 2;
     }

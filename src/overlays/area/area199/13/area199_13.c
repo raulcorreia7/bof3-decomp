@@ -369,9 +369,9 @@ MATCH static void Area_DrawLightPillar(void) {
 MATCH static void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
-        g_ScenarioState.step = 0;
+        g_ScenarioState.sub_step = 0;
     } else {
-        g_ScenarioState.step = 1;
+        g_ScenarioState.sub_step = 1;
     }
 }
 

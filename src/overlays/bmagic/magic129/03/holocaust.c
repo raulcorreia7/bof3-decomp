@@ -25,8 +25,8 @@ MATCH void BMagic_HolocaustStart(void) {
 
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 56;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 56;
     SELF(PartyMember)->header.mode += 1;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         SELF(PartyMember)->header.mode = 2;
@@ -37,12 +37,12 @@ MATCH void BMagic_HolocaustStart(void) {
         if (g_Game.members[member].header.flags & PARTY_MEMBER_FLAG_OCCUPIED) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 106);
             work                               = SELF(PartyMember);
-            g_BattleEffects[slot].param.tick   = member << 4;
+            g_BattleEffects[slot].param.timer  = member << 4;
             g_BattleEffects[slot].header.mode  = 0;
             g_BattleEffects[slot].pick.battler = i;
             g_BattleEffects[slot].arg.count    = 60;
             g_BattleEffects[slot].target.party = work;
-            SELF(PartyMember)->param.tick += 1;
+            SELF(PartyMember)->param.timer += 1;
         }
     }
 }
@@ -58,7 +58,7 @@ MATCH void BMagic_HolocaustStart(void) {
 /* func_801EEFC4 */
 MATCH void BMagic_HolocaustBeamRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicHolocaustBeamStepHandlers, SELF(PartyMember)->header.step);
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_HolocaustBeamDraw();
     }
@@ -116,9 +116,9 @@ MATCH void BMagic_HolocaustBeamSpawnSparks(void) {
         battler                                = g_BattleEffectBattler;
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
-        BMAGIC_EFFECT_SLOTS[slot].param.tick   = RANDOM_MASK(0x1F);
+        BMAGIC_EFFECT_SLOTS[slot].param.timer  = RANDOM_MASK(0x1F);
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = 1;
-        g_BattleEffectBattler->param.tick += 1;
+        g_BattleEffectBattler->param.timer += 1;
     }
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
@@ -136,8 +136,8 @@ MATCH void BMagic_HolocaustBeamEnd(void) {
     timer        = work->unk_5D - 1;
     work->unk_5D = timer;
     if (timer == 0) {
-        work             = g_BattleEffectBattler;
-        work->param.tick = work->param.tick - 1;
+        work              = g_BattleEffectBattler;
+        work->param.timer = work->param.timer - 1;
         Effect_Reset();
     }
 }
@@ -176,7 +176,7 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value + SELF(PartyMember)->vars[1] * i;
         angle                        = (SELF(PartyMember)->vars[2] + ANGLE_90) & ANGLE_MASK;
         sway                         = FIXED_MUL(rsin(i << 7), 48);
-        sway                         = FIXED_MUL(rsin(((i + SELF(PartyMember)->param.tick) & 0x3F) << 6), sway);
+        sway                         = FIXED_MUL(rsin(((i + SELF(PartyMember)->param.timer) & 0x3F) << 6), sway);
         g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(angle), sway);
         g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(angle), sway);
         g_ScratchPad.cells.halves[2] = g_ScratchPad.cells.halves[3];
@@ -319,7 +319,7 @@ MATCH void BMagic_HolocaustSparkPlace(void) {
         SELF(PartyMember)->vars[2]     = 0x40000;
         SELF(PartyMember)->vars[5]     = 0x20000;
         value2                         = RANDOM_MASK(0xF) + 0x1C;
-        value                          = (SELF(PartyMember)->param.tick & 0x1F) << 7;
+        value                          = (SELF(PartyMember)->param.timer & 0x1F) << 7;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(value) * value2);
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(value) * value2);
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
@@ -354,7 +354,7 @@ MATCH void BMagic_HolocaustSparkEnd(void) {
     member->vars[2]     = rise;
     member->pos.z.fixed += rise;
     if (timer == 0) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Actor_Clear();
     }
 }

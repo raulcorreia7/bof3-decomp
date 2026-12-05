@@ -94,8 +94,8 @@ extern u8 D_80146871;
     g_ScriptVars[1]          = 0;    \
     g_ScriptVars[2]          = 0;    \
     g_ScriptVars[3]          = 0;    \
-    g_ScenarioState.step     = 0;    \
-    g_ScenarioState.state_04 = 0x1A
+    g_ScenarioState.sub_step = 0;    \
+    g_ScenarioState.step     = 0x1A
 
 void func_801FBF24(void);
 void func_801FD6FC(u8 character);

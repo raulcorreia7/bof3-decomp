@@ -54,7 +54,7 @@ MATCH static void Area_LiftCameraPull(void) {
 MATCH static void func_801F2DAC(void) {
     u8* state;
 
-    state  = &g_ScenarioState.step;
+    state  = &g_ScenarioState.sub_step;
     *state = (*state + 1);
     Actor_Clear();
 }

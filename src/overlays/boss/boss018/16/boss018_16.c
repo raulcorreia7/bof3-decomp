@@ -195,8 +195,8 @@ MATCH static void func_800C1F28(void) {
     COORD_INT(g_Game.members[0].pos.z) = Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     ACTOR_SET_MODE(3);
-    SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->sub.step    = 0;
+    SELF(PartyMember)->header.step  = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
 }
 
 /* func_800C1FF8 */
@@ -253,9 +253,9 @@ MATCH static void Boss_ChooseBattleEnding(void) {
         goto block_4;
     }
     if (g_Battle.boss_flags & 0x2) {
-        g_ScenarioState.step = 0x1A;
+        g_ScenarioState.sub_step = 0x1A;
     } else {
-        g_ScenarioState.step = 0x1B;
+        g_ScenarioState.sub_step = 0x1B;
     }
     Battle_EndVictory();
     goto block_11;
@@ -280,7 +280,7 @@ block_9:
     Boss_SetCharacterId();
     next_step = 0x1C;
 block_10:
-    g_ScenarioState.step = next_step;
+    g_ScenarioState.sub_step = next_step;
     Battle_EndToArea();
 block_11:
     D_801FD702 = D_801EB7DC;
@@ -317,9 +317,9 @@ MATCH static void Boss_ChooseBattleEndingSet2(void) {
         goto block_4;
     }
     if (g_Battle.boss_flags & 0x2) {
-        g_ScenarioState.step = 0x1A;
+        g_ScenarioState.sub_step = 0x1A;
     } else {
-        g_ScenarioState.step = 0x23;
+        g_ScenarioState.sub_step = 0x23;
     }
     Battle_EndVictory();
     goto block_11;
@@ -344,7 +344,7 @@ block_9:
     Boss_SetCharacterId();
     next_step = 0x1C;
 block_10:
-    g_ScenarioState.step = next_step;
+    g_ScenarioState.sub_step = next_step;
     Battle_EndToArea();
 block_11:
     D_801FD702 = D_801EB7DC;
@@ -381,9 +381,9 @@ MATCH static void Boss_ChooseBattleEndingSet3(void) {
         goto block_4;
     }
     if (g_Battle.boss_flags & 0x2) {
-        g_ScenarioState.step = 0x1A;
+        g_ScenarioState.sub_step = 0x1A;
     } else {
-        g_ScenarioState.step = 0x29;
+        g_ScenarioState.sub_step = 0x29;
     }
     Battle_EndVictory();
     goto block_11;
@@ -406,7 +406,7 @@ block_8:
 block_9:
     step = 0x1C;
 block_10:
-    g_ScenarioState.step = step;
+    g_ScenarioState.sub_step = step;
     Boss_SetCharacterId();
     Battle_EndToArea();
 block_11:

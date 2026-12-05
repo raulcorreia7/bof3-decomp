@@ -352,7 +352,7 @@ MATCH void Actor_Clear(void) {
     SELF(PartyMember)->header.flags = 0;
     SELF(PartyMember)->header.mode  = 0;
     SELF(PartyMember)->header.step  = 0;
-    SELF(PartyMember)->sub.step     = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
     SELF(PartyMember)->pick.vars    = 0;
 }
 

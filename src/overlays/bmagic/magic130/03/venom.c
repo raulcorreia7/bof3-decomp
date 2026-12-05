@@ -12,22 +12,22 @@ MATCH static void BMagic_VenomStart(void) {
     u16*         src;
 
     Battle_CenterCamera();
-    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 30;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 30;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 102) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = work;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     for (i = 0; i < 6; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 102) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
-        g_BattleEffects[slot].param.tick   = i;
+        g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
@@ -115,7 +115,7 @@ MATCH void func_801EF1E0(void) {
     SELF(PartyMember)->unk_5E -= 8;
     SELF(PartyMember)->unk_5F -= 8;
     if ((s8)SELF(PartyMember)->unk_5D == -0x80) {
-        BATTLE_ACTIVE_WORK->param.tick -= 1;
+        BATTLE_ACTIVE_WORK->param.timer -= 1;
         Effect_Reset();
     }
 }
@@ -136,8 +136,8 @@ MATCH static void BMagic_VenomRingStart(void) {
     u16          value;
 
     task                     = SELF(PartyMember);
-    task->screen_x.value     = task->param.tick * 26 + 0x98;
-    value                    = D_801EFA6C[task->param.tick];
+    task->screen_x.value     = task->param.timer * 26 + 0x98;
+    value                    = D_801EFA6C[task->param.timer];
     task->vars[2]            = 0x20;
     task->arg.count          = 0x3C;
     task->screen_y.value     = value + 0x50;

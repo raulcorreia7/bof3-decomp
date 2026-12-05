@@ -21,7 +21,7 @@ MATCH static void BMagic_WhelpBreathInit(void) {
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
     battler                            = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
-    g_BattleEffects[slot].param.tick   = BMAGIC_WHELP_BREATH_ACTOR_PLAY;
+    g_BattleEffects[slot].param.timer  = BMAGIC_WHELP_BREATH_ACTOR_PLAY;
     g_BattleEffects[slot].target.party = battler;
     if (!(SELF(PartyMember)->facing & 2)) {
         PartyMember* owner;
@@ -29,7 +29,7 @@ MATCH static void BMagic_WhelpBreathInit(void) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
         owner                              = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
-        g_BattleEffects[slot].param.tick   = BMAGIC_WHELP_BREATH_ACTOR_LOOP;
+        g_BattleEffects[slot].param.timer  = BMAGIC_WHELP_BREATH_ACTOR_LOOP;
         g_BattleEffects[slot].target.party = owner;
     }
     {
@@ -64,7 +64,7 @@ MATCH static void BMagic_WhelpBreathInit(void) {
     g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][16] = 0;
     g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][32] = 0;
     g_GfxPalettePending                              = 1;
-    SELF(PartyMember)->param.tick                    = 0;
+    SELF(PartyMember)->param.timer                   = 0;
     SELF(PartyMember)->arg.count                     = 0;
     SELF(PartyMember)->header.mode += 1;
 }
@@ -76,16 +76,16 @@ MATCH static void BMagic_WhelpBreathWaitGrown(void) {
     PartyMember* task;
     PartyMember* task2;
 
-    if (SELF(PartyMember)->param.tick == BMAGIC_WHELP_BREATH_GROWN) {
+    if (SELF(PartyMember)->param.timer == BMAGIC_WHELP_BREATH_GROWN) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
         task                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
-        g_BattleEffects[slot].param.tick   = BMAGIC_WHELP_BREATH_ACTOR_PUFFS;
+        g_BattleEffects[slot].param.timer  = BMAGIC_WHELP_BREATH_ACTOR_PUFFS;
         g_BattleEffects[slot].target.party = task;
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
         task2                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
-        g_BattleEffects[slot].param.tick   = BMAGIC_WHELP_BREATH_ACTOR_SHADE;
+        g_BattleEffects[slot].param.timer  = BMAGIC_WHELP_BREATH_ACTOR_SHADE;
         g_BattleEffects[slot].target.party = task2;
         SELF(PartyMember)->header.mode += 1;
     }
@@ -107,7 +107,7 @@ static void BMagic_WhelpBreathDrawShadeWedge(void);
 /* func_801EF054 */
 MATCH static void BMagic_WhelpBreathStreamUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicWhelpBreathStreamStepHandlers, SELF(PartyMember)->header.step);
-    if (g_BattleEffectBattler->param.tick != 0xFF) {
+    if (g_BattleEffectBattler->param.timer != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {
             BMagic_WhelpBreathDrawStream();
         }
@@ -138,7 +138,7 @@ MATCH static void BMagic_WhelpBreathStreamStart(void) {
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
         angle                        = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
         member                       = SELF(PartyMember);
-        member->param.tick           = 17;
+        member->param.timer          = 17;
         member->vars[2]              = angle;
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 1;
@@ -156,7 +156,7 @@ MATCH static void BMagic_WhelpBreathStreamGrow(void) {
     counter                      = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == 8) {
-        g_BattleEffectBattler->param.tick = BMAGIC_WHELP_BREATH_GROWN;
+        g_BattleEffectBattler->param.timer = BMAGIC_WHELP_BREATH_GROWN;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -199,13 +199,13 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
         swing                        = rsin(inner) * 2;
         swing                        = FIXED_MUL(swing, prev) + 4;
         g_ScratchPad.cells.halves[0] = prev * 4 + swing;
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.tick + 1;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.timer + 1;
         prim->x1                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y1                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         swing                        = rsin(outer) * 2;
         swing                        = FIXED_MUL(swing, i) + 4;
         g_ScratchPad.cells.halves[0] = i * 4 + swing;
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.tick + 1;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.timer + 1;
         prim->x3                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y3                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         setXY0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
@@ -229,13 +229,13 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
         swing                        = rsin(inner) * 2;
         swing                        = FIXED_MUL(swing, prev) + 4;
         g_ScratchPad.cells.halves[0] = prev * 4 + swing;
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.tick + 1;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.timer + 1;
         setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
                g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         swing                        = rsin(outer) * 2;
         swing                        = FIXED_MUL(swing, i) + 4;
         g_ScratchPad.cells.halves[0] = i * 4 + swing;
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.tick + 1;
+        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.timer + 1;
         prim->x2                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y2                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->x1                     = g_ScratchPad.cells.halves[6];
@@ -278,7 +278,7 @@ MATCH static void BMagic_WhelpBreathActorStart(void) {
     work                      = SELF(PartyMember);
     work->unk_2B              = 0;
     work->unk_2C.value        = 0;
-    switch (SELF(PartyMember)->param.tick) {
+    switch (SELF(PartyMember)->param.timer) {
         case BMAGIC_WHELP_BREATH_ACTOR_PLAY:
             SELF(PartyMember)->header.step += 1;
             if (SELF(PartyMember)->facing & 2) {
@@ -414,11 +414,11 @@ MATCH static void BMagic_WhelpBreathDrawPuffRows(void) {
             if (Battle_SlotIsBlocked((i + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK) != 0) {
                 continue;
             }
-            SELF(PartyMember)->param.tick = j;
-            SELF(PartyMember)->timer      = enemy;
-            member                        = SELF(PartyMember);
-            member->vars[0]               = g_BMagicWhelpBreathPuffOffsets[j].x;
-            member->vars[1]               = g_BMagicWhelpBreathPuffOffsets[j].y;
+            SELF(PartyMember)->param.timer = j;
+            SELF(PartyMember)->timer       = enemy;
+            member                         = SELF(PartyMember);
+            member->vars[0]                = g_BMagicWhelpBreathPuffOffsets[j].x;
+            member->vars[1]                = g_BMagicWhelpBreathPuffOffsets[j].y;
             Effect_RotatePosition(member);
             SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[i].pos.x.fixed + SELF(PartyMember)->vars[0];
             SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[i].pos.y.fixed + SELF(PartyMember)->vars[1];

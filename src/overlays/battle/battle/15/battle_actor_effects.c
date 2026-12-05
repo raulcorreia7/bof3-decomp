@@ -40,12 +40,12 @@ MATCH static void Battle_EffectActivateMember(void) {
     volatile u8* selection_index;
     u8           step;
 
-    selection_index                              = &g_Battle.active_battler;
-    g_Game.members[*selection_index].header.mode = 6u;
-    step                                         = 4u;
-    g_Game.members[*selection_index].header.step = step;
-    g_Game.members[*selection_index].sub.step    = step;
-    g_Game.members[*selection_index].pick.vars   = 0u;
+    selection_index                               = &g_Battle.active_battler;
+    g_Game.members[*selection_index].header.mode  = 6u;
+    step                                          = 4u;
+    g_Game.members[*selection_index].header.step  = step;
+    g_Game.members[*selection_index].sub.sub_step = step;
+    g_Game.members[*selection_index].pick.vars    = 0u;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -72,7 +72,7 @@ MATCH void Battle_JumpAttackTakeOff(void) {
     member          = SELF(PartyMember);
     member->vars[5] = member->pos.z.fixed + 0x04000000;
     Script_Select((member->facing + 0x38) & BYTE_MASK);
-    SELF(PartyMember)->param.tick = 0x10;
+    SELF(PartyMember)->param.timer = 0x10;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -128,15 +128,15 @@ MATCH void Battle_JumpAttackStrike(void) {
         g_BattleEffects[index & BYTE_MASK].effect_type  = 0x12;
         g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
-        g_BattleEffects[index & BYTE_MASK].sub.step     = 0;
+        g_BattleEffects[index & BYTE_MASK].sub.sub_step = 0;
         g_BattleEffects[index & BYTE_MASK].pick.vars    = 0;
         g_BattleEffects[index & BYTE_MASK].header.flags = g_BattleEffects[index & BYTE_MASK].header.flags & 0xBF;
         work                                            = SELF_BYTES;
         g_BattleEffects[index & BYTE_MASK].target.bytes = work;
-        g_BattleEffects[index & BYTE_MASK].param.tick   = ((PartyMember*)work)->param.tick;
+        g_BattleEffects[index & BYTE_MASK].param.timer  = ((PartyMember*)work)->param.timer;
         work                                            = SELF_BYTES;
-        if (((PartyMember*)work)->param.tick != 0) {
-            ((PartyMember*)work)->param.tick--;
+        if (((PartyMember*)work)->param.timer != 0) {
+            ((PartyMember*)work)->param.timer--;
         }
     }
     type = &g_Battle.target_selector;
@@ -265,11 +265,11 @@ MATCH static void Battle_AfterimageStart(void) {
     work            = SELF(PartyMember);
     work->unk_5C    = 3u;
     work            = SELF(PartyMember);
-    work->unk_5D    = -(work->param.tick * 16);
+    work->unk_5D    = -(work->param.timer * 16);
     work            = SELF(PartyMember);
-    work->unk_5F    = -(work->param.tick * 16);
+    work->unk_5F    = -(work->param.timer * 16);
     work            = SELF(PartyMember);
-    work->unk_5E    = -(work->param.tick * 16);
+    work->unk_5E    = -(work->param.timer * 16);
     work            = SELF(PartyMember);
     work->arg.count = 8u;
     work            = SELF(PartyMember);

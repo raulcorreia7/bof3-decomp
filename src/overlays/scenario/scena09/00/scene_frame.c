@@ -136,9 +136,9 @@ MATCH void Scene_ModeEnterArea(void) {
             SYS_SetFlag(g_Scenario2Flags + 0x20, 0x3E);
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             SYS_SetFlag(g_SceneFlags, 0x2F);
-            g_ScenarioState.state_04 = 0xF;
+            g_ScenarioState.step     = 0xF;
             g_AreaDrawFlags          = 0;
-            g_ScenarioState.step     = 0xA;
+            g_ScenarioState.sub_step = 0xA;
             g_ScriptVars[0]          = 0;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
@@ -194,10 +194,10 @@ MATCH void Scene_ModeEnterArea(void) {
         }
         if (SYS_TestFlag(g_SceneFlags, 0x36) && SYS_TestFlag(g_SceneFlags, 0x31) && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x34)) {
             Game_SetScriptActive();
-            g_ScenarioState.step = 0x46;
+            g_ScenarioState.sub_step = 0x46;
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-            g_ScriptVars[0]          = 0;
-            g_ScenarioState.state_04 = 0xF;
+            g_ScriptVars[0]      = 0;
+            g_ScenarioState.step = 0xF;
         }
     }
     if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE_BASEMENT) {
@@ -205,17 +205,17 @@ MATCH void Scene_ModeEnterArea(void) {
             SYS_SetFlag(g_SceneFlags, 0x32);
             g_AreaDrawFlags = 0;
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x3C;
+            g_ScenarioState.sub_step = 0x3C;
             g_ScriptVars[0]          = 0;
-            g_ScenarioState.state_04 = 0xF;
+            g_ScenarioState.step     = 0xF;
         }
         if (g_ScriptVars[2] == 1 && SYS_TestFlag(g_SceneFlags, 0x38) && g_GameCellType == 0) {
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             g_AreaDrawFlags = 0;
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x6E;
+            g_ScenarioState.sub_step = 0x6E;
             g_ScriptVars[0]          = 0;
-            g_ScenarioState.state_04 = 0xF;
+            g_ScenarioState.step     = 0xF;
         }
     }
     if (g_GameAreaId == AREA_ID_CAMP_BEFORE_ANGEL_TOWER) {
@@ -227,9 +227,9 @@ MATCH void Scene_ModeEnterArea(void) {
         if (SYS_TestFlag(g_SceneFlags, 4) && !SYS_TestFlag(g_SceneFlags, 5)) {
             Game_SetScriptActive();
             g_AreaCameraRefreshCount = 2;
-            g_ScenarioState.state_04 = 3;
+            g_ScenarioState.step     = 3;
             g_AreaDrawFlags          = 0;
-            g_ScenarioState.step     = 0;
+            g_ScenarioState.sub_step = 0;
             g_ScriptVars[0]          = 0;
             g_AreaCameraOffsetZ += 0xA80;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
@@ -268,8 +268,8 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_EYGNOCK_ROAD) {
         if (!SYS_TestFlag(g_SceneFlags, 0)) {
             g_AreaDrawFlags          = 0;
-            g_ScenarioState.state_04 = 1;
-            g_ScenarioState.step     = 0;
+            g_ScenarioState.step     = 1;
+            g_ScenarioState.sub_step = 0;
             g_ScriptVars[0]          = 0;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
@@ -305,8 +305,8 @@ MATCH void Scene_ModeEnterArea(void) {
         }
         if (SYS_TestFlag(g_SceneFlags, 6) && !SYS_TestFlag(g_SceneFlags, 7)) {
             g_AreaDrawFlags          = 0;
-            g_ScenarioState.state_04 = 4;
-            g_ScenarioState.step     = 0;
+            g_ScenarioState.step     = 4;
+            g_ScenarioState.sub_step = 0;
             g_ScriptVars[0]          = 0;
             g_ScriptVars[1]          = 0;
             g_ScriptVars[2]          = 0;
@@ -332,9 +332,9 @@ MATCH void Scene_ModeEnterArea(void) {
                 if (SYS_TestFlag(g_SceneFlags, 0x38) && g_GameCellType == 2) {
                     g_AreaDrawFlags = 0;
                     Game_SetScriptActive();
-                    g_ScenarioState.step     = 0x78;
+                    g_ScenarioState.sub_step = 0x78;
                     g_ScriptVars[0]          = 0;
-                    g_ScenarioState.state_04 = 0xF;
+                    g_ScenarioState.step     = 0xF;
                 }
                 break;
         }
@@ -342,8 +342,8 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_HIDDEN_FACTORY_ROOMS && g_GameCellType == 4) {
         if (!SYS_TestFlag(g_SceneFlags, 0x13)) {
             Game_SetScriptActive();
-            g_ScenarioState.state_04    = 7;
-            g_ScenarioState.step        = 0;
+            g_ScenarioState.step        = 7;
+            g_ScenarioState.sub_step    = 0;
             g_ScriptVars[0]             = 0;
             g_ScriptVars[1]             = 0;
             g_ScriptVars[2]             = 0;
@@ -379,8 +379,8 @@ MATCH void Scene_ModeEnterArea(void) {
         g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
         g_AreaDrawFlags = 0;
         Game_SetScriptActive();
-        g_ScenarioState.state_04 = 8;
-        g_ScenarioState.step     = 0x1E;
+        g_ScenarioState.step     = 8;
+        g_ScenarioState.sub_step = 0x1E;
         g_ScriptVars[0]          = 0;
         g_ScriptVars[1]          = 0;
         g_ScriptVars[2]          = 0;
@@ -394,12 +394,12 @@ MATCH void Scene_ModeEnterArea(void) {
         g_ScriptVars[2] = 0;
         g_ScriptVars[3] = 0;
     }
-    g_ScenarioState.mode_02 = 2;
+    g_ScenarioState.mode = 2;
 }
 
 /* func_801F83D8 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F8414 */
@@ -407,7 +407,7 @@ MATCH static void Scene_ModeIdle(void) {
 }
 
 MATCH static void func_801F841C(void) {
-    u8* step = &g_ScenarioState.step;
+    u8* step = &g_ScenarioState.sub_step;
 
     switch (*step) {
         case 0:
@@ -423,8 +423,8 @@ MATCH static void func_801F841C(void) {
             if (*g_ScriptVars == 0x11) {
                 SYS_SetFlag(g_SceneFlags, 1);
                 Game_ClearScriptActive();
-                *step                    = 0;
-                g_ScenarioState.state_04 = 0;
+                *step                = 0;
+                g_ScenarioState.step = 0;
             }
             break;
     }

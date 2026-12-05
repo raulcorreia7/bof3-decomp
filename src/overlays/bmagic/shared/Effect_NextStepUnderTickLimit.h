@@ -4,7 +4,7 @@ MATCH void Effect_NextStepUnderTickLimit(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (work->param.tick < 5) {
+    if (work->param.timer < 5) {
         work->arg.count   = 8;
         work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;

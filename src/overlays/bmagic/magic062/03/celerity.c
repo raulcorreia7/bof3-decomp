@@ -19,7 +19,7 @@ MATCH static void BMagic_CelerityStart(void) {
     SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
-    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 16;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 74);
@@ -30,17 +30,17 @@ MATCH static void BMagic_CelerityStart(void) {
     g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     for (i = 0; i < 4; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 74);
         spawner                            = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
-        g_BattleEffects[slot].param.tick   = i * 8;
+        g_BattleEffects[slot].param.timer  = i * 8;
         g_BattleEffects[slot].pick.vars    = i;
         g_BattleEffects[slot].arg.count    = i * 8 + 1;
         g_BattleEffects[slot].target.party = spawner;
         g_BattleEffects[slot].timer        = SELF(PartyMember)->arg.count;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 16; i++) {

@@ -70,7 +70,7 @@ MATCH static void Area_AdvanceMode_801F2DD0(void) {
 
 MATCH static void func_801F2DF0(void) {
     Actor_Clear();
-    g_ScenarioState.timer_06 = 0;
+    g_ScenarioState.timer = 0;
 }
 
 /* Seeds the six light rows, points each at its five projected points and averages the corners of the eight-point star into its six midpoints. */
@@ -452,8 +452,8 @@ MATCH static void Area_AnswerDropIn(void) {
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 5;
         Scene_SetupParty(6);
-        g_ScenarioState.state_04 = 7;
-        g_ScenarioState.step     = 0x14;
+        g_ScenarioState.step     = 7;
+        g_ScenarioState.sub_step = 0x14;
     } else {
         Scene_SetupParty(5);
     }

@@ -86,7 +86,7 @@ extern BMagicEffect* g_BMagicKaiserBreathParticle;
     timer                                  = g_BMagicKaiserBreathParticle->timer_05 - 2; \
     g_BMagicKaiserBreathParticle->timer_05 = timer;                                      \
     if (timer == 0) {                                                                    \
-        g_BattleEffectBattler->param.tick -= 1;                                          \
+        g_BattleEffectBattler->param.timer -= 1;                                         \
         BMagic_KaiserBreathFreeParticle();                                               \
     }
 

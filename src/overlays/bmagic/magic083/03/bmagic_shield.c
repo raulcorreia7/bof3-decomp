@@ -143,7 +143,7 @@ MATCH static void BMagic_ShieldGemFall(void) {
     task->vars[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
-        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.tick;
+        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.timer;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -203,8 +203,8 @@ MATCH static void BMagic_ShieldGemOrbit(void) {
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ShieldDrawGem);
     SELF(PartyMember)->vars[1] += 4;
     SELF(PartyMember)->arg.count += SELF(PartyMember)->vars[0];
-    phase                         = SELF(PartyMember)->param.tick + 2;
-    SELF(PartyMember)->param.tick = phase;
+    phase                          = SELF(PartyMember)->param.timer + 2;
+    SELF(PartyMember)->param.timer = phase;
     phase &= 0x1F;
     angle                          = &D_1F800004;
     *angle                         = phase << 7;
@@ -214,7 +214,7 @@ MATCH static void BMagic_ShieldGemOrbit(void) {
     count                          = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer       = count;
     if (count == 0x10) {
-        g_BattleEffectBattler->param.tick--;
+        g_BattleEffectBattler->param.timer--;
         Actor_Clear();
     }
 }

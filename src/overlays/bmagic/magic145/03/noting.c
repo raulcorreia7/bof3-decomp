@@ -11,16 +11,16 @@ MATCH static void BMagic_NotingStart(void) {
     u16*         dest;
     u16*         src;
 
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 3; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 108);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
-        g_BattleEffects[slot].param.tick   = i;
+        g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].arg.count    = i * 4 + 1;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     /* Copies colours 1 to 15 of CLUT 1 of arena palette row 26 into the work copy with STP set, then clears colour 0. */
     i    = 1;
@@ -63,12 +63,12 @@ MATCH static void BMagic_NotingQuadPlace(void) {
         actor                     = g_Battle.selected_actor;
         SELF(PartyMember)->facing = actor->facing;
         member                    = SELF(PartyMember);
-        member->vars[0]           = D_801EF424[member->param.tick].x;
-        member->vars[1]           = D_801EF424[member->param.tick].y;
+        member->vars[0]           = D_801EF424[member->param.timer].x;
+        member->vars[1]           = D_801EF424[member->param.timer].y;
         Effect_RotatePosition(member);
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->vars[1];
-        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF424[SELF(PartyMember)->param.tick].z;
+        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF424[SELF(PartyMember)->param.timer].z;
         Battle_ProjectRange();
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 0;

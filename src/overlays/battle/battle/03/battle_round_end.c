@@ -549,7 +549,7 @@ MATCH static bool Battle_EndRound(void) {
                 g_Game.members[slot].u.turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
                 g_Game.members[slot].charge_counter      = 0;
                 g_Game.members[slot].pick.vars           = 0;
-                g_Game.members[slot].sub.step            = 0;
+                g_Game.members[slot].sub.sub_step        = 0;
                 g_Game.members[slot].u.turn.action_flags.value &= ~BATTLER_ACTION_CHARGING;
                 g_Game.members[slot].u.turn.hp_change = g_Game.members[slot].chr.hp;
                 Battle_SetSlotPending(slot);
@@ -791,7 +791,7 @@ MATCH static u8 Battle_ApplyPartyPoison(void) {
             g_Game.members[index].header.mode         = 6u;
             g_Game.members[index].header.step         = 5u;
             g_Game.members[index].pick.vars           = 0u;
-            g_Game.members[index].sub.step            = 0u;
+            g_Game.members[index].sub.sub_step        = 0u;
             g_Game.members[index].u.turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
             Battle_SetSlotPending(index);
         }
@@ -878,7 +878,7 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
                 g_Game.members[slot].header.mode         = 6;
                 g_Game.members[slot].header.step         = 5;
                 g_Game.members[slot].pick.vars           = 0;
-                g_Game.members[slot].sub.step            = 0;
+                g_Game.members[slot].sub.sub_step        = 0;
                 g_Game.members[slot].u.turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
                 Battle_SetSlotPending(slot);
             }
@@ -924,9 +924,9 @@ MATCH static s32 Battle_StepBattlers(void) {
                 }
                 countdown = g_Game.members[index].chr.ap;
                 if ((s32)countdown < ((s32)(*D_801463B8 + 1) >> 1)) {
-                    g_Game.members[index].header.mode = 6;
-                    g_Game.members[index].header.step = 4;
-                    g_Game.members[index].sub.step    = 4;
+                    g_Game.members[index].header.mode  = 6;
+                    g_Game.members[index].header.step  = 4;
+                    g_Game.members[index].sub.sub_step = 4;
                     Battle_SetSlotPending(index);
                     count += 1;
                 } else {
@@ -939,7 +939,7 @@ MATCH static s32 Battle_StepBattlers(void) {
                         g_Game.members[index].header.step         = 5;
                         g_Game.members[index].header.mode         = 6;
                         g_Game.members[index].pick.vars           = 0;
-                        g_Game.members[index].sub.step            = 0;
+                        g_Game.members[index].sub.sub_step        = 0;
                         g_Game.members[index].u.turn.target_flags = BATTLE_HIT_AP;
                         Battle_SetSlotPending(index);
                         count += 1;

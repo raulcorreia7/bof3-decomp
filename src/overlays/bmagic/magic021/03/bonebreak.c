@@ -25,7 +25,7 @@ MATCH static void BMagic_BonebreakStart(void) {
     u32           i;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     index  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 9) & BYTE_MASK;
@@ -51,7 +51,7 @@ MATCH static void BMagic_BonebreakStart(void) {
     g_BattleEffects[index].header.step  = 0;
     g_BattleEffects[index].effect_type  = 9;
     g_BattleEffects[index].target.party = work;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 
@@ -90,14 +90,14 @@ MATCH static void BMagic_BonebreakSpawn(void) {
         return;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->arg.count  = 0;
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->arg.count   = 0;
+    SELF(PartyMember)->param.timer = 0;
     for (i = 0; i < 12; i++) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
         work                                   = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = (i >> 1) * 3 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     SELF(PartyMember)->header.step += 1;
 }
@@ -122,8 +122,8 @@ MATCH static void BMagic_BonebreakFade(void) {
 
 /* func_801EF2CC */
 MATCH void BMagic_BonebreakWaitTick(void) {
-    if (SELF(PartyMember)->param.tick == 0) {
-        g_BattleEffectBattler->param.tick -= 1;
+    if (SELF(PartyMember)->param.timer == 0) {
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -188,8 +188,8 @@ MATCH static void BMagic_BonebreakEffectEnd(void) {
     work        = SELF(PartyMember);
     work->timer = work->timer - 2;
     if (work->timer == 0) {
-        work             = (PartyMember*)g_BattleEffectBattler;
-        work->param.tick = work->param.tick - 1;
+        work              = (PartyMember*)g_BattleEffectBattler;
+        work->param.timer = work->param.timer - 1;
         Actor_Clear();
     }
 }

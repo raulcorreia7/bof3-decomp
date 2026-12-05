@@ -37,8 +37,8 @@ MATCH static void Area_AnswerRunByFlags22And26(void) {
                 SYS_SetFlag(g_SceneFlags, 22);
                 Game_SetScriptActive();
                 SCRIPT_VARS_CLEAR_ALL();
-                g_ScenarioState.step = 0;
-                value                = 7;
+                g_ScenarioState.sub_step = 0;
+                value                    = 7;
                 goto value_store;
             }
             if (!SYS_TestFlag(g_SceneFlags, 26)) {
@@ -48,11 +48,11 @@ MATCH static void Area_AnswerRunByFlags22And26(void) {
                 Game_SetScriptActive();
                 value = 0x32;
             }
-            g_ScenarioState.step = value;
-            value                = 7;
+            g_ScenarioState.sub_step = value;
+            value                    = 7;
             SCRIPT_VARS_CLEAR_ALL();
         value_store:
-            g_ScenarioState.state_04 = value;
+            g_ScenarioState.step = value;
             break;
     }
 }
@@ -69,26 +69,26 @@ MATCH static void Area_AnswerRunByFlag32(void) {
 
         case 1:
             Game_SetScriptActive();
-            g_ScenarioState.step = 0x32;
-            state                = 7;
+            g_ScenarioState.sub_step = 0x32;
+            state                    = 7;
             break;
 
         case 2:
             if (SYS_TestFlag(g_SceneFlags, 32)) {
                 Game_SetScriptActive();
-                g_ScenarioState.step = 2;
-                state                = 9;
+                g_ScenarioState.sub_step = 2;
+                state                    = 9;
                 break;
             }
             Game_SetScriptActive();
             SCRIPT_VARS_CLEAR_ALL();
-            g_ScenarioState.step = 0;
-            state                = 9;
+            g_ScenarioState.sub_step = 0;
+            state                    = 9;
             goto state_store;
     }
     SCRIPT_VARS_CLEAR_ALL();
 state_store:
-    g_ScenarioState.state_04 = state;
+    g_ScenarioState.step = state;
 }
 
 /* Area_ClaimPartySlot0Type2 */

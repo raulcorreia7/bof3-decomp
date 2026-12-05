@@ -6,41 +6,41 @@
 
 /* func_801F8564 */
 MATCH void Scene_ContestOuterPart1Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScriptVars[2]      = 2;
-            g_ScenarioState.step = 1;
+            g_ScriptVars[2]          = 2;
+            g_ScenarioState.sub_step = 1;
             Game_RequestAreaChange(AREA_ID_DUMP, TO_COORD(0x3E), TO_COORD(0x27), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             g_GamePrevSelection = GAME_NONE;
             break;
         case 1:
             if (g_ScriptVars[0] == 3) {
                 Area_ScrollStartRoute(0);
-                g_ScenarioState.step = 2;
+                g_ScenarioState.sub_step = 2;
             }
             break;
         case 2:
             if (g_ScriptVars[0] == 0xD) {
                 Game_BattleStartEncounter(TO_COORD(0x3E), TO_COORD(0x20), 0x11);
-                g_ScenarioState.step = 3;
+                g_ScenarioState.sub_step = 3;
             }
             break;
         case 3:
             if (g_ScriptVars[0] == 0xF) {
                 Game_BattleStartScripted(0x11);
-                g_ScenarioState.step = 7;
+                g_ScenarioState.sub_step = 7;
             }
             break;
         case 7:
             if (g_ScriptVars[0] == 0x14) {
                 Scene_SetupParty(0);
-                g_ScenarioState.step = 8;
+                g_ScenarioState.sub_step = 8;
             }
             break;
         case 8:
             if (g_ScriptVars[0] == 0x16) {
-                g_ScriptVars[2]      = 3;
-                g_ScenarioState.step = 9;
+                g_ScriptVars[2]          = 3;
+                g_ScenarioState.sub_step = 9;
                 SYS_SetFlag(g_SceneFlags, 5);
                 Game_RequestAreaChange(AREA_ID_DUMP, TO_COORD(0x85), TO_COORD(0xF), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 g_GamePrevSelection = 0x3B;
@@ -53,21 +53,21 @@ MATCH void Scene_ContestOuterPart1Run(void) {
                 Game_ClearScriptActive();
                 g_ScriptVars[1]          = 0;
                 g_ScriptVars[2]          = 0;
-                g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 5;
+                g_ScenarioState.sub_step = 0;
+                g_ScenarioState.step     = 5;
             }
             break;
         case 20:
             MESSAGE_START_WAIT(MSG_SCENA05_011);
-            g_ScenarioState.step = 0x15;
+            g_ScenarioState.sub_step = 0x15;
             break;
         case 21:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScriptVars[0]          = 0;
                 g_ScriptVars[2]          = 0;
-                g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 5;
+                g_ScenarioState.sub_step = 0;
+                g_ScenarioState.step     = 5;
             }
             break;
     }
@@ -77,30 +77,30 @@ MATCH void Scene_ContestOuterPart1Run(void) {
 
 /* func_801F87C4 */
 MATCH void Scene_ContestOuterPart2Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             break;
         case 1:
-            g_ScenarioState.step = 2;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA05_013, 3);
             break;
         case 3:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 0x1E;
-                g_ScenarioState.step = 4;
+                g_ScriptVars[0]          = 0x1E;
+                g_ScenarioState.sub_step = 4;
             }
             break;
         case 4:
-            g_ScenarioState.step = 5;
+            g_ScenarioState.sub_step = 5;
             Scene_SetupParty(6);
             break;
         case 5:
             if (g_ScriptVars[0] == 0x23) {
-                g_ScriptVars[2]      = 4;
-                g_ScriptVars[1]      = 1;
-                g_ScenarioState.step = 6;
+                g_ScriptVars[2]          = 4;
+                g_ScriptVars[1]          = 1;
+                g_ScenarioState.sub_step = 6;
                 Game_RequestAreaChange(AREA_ID_DUMP, TO_COORD(133), TO_COORD(16), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
                 g_GamePrevSelection = 0x3B;
             }
@@ -109,8 +109,8 @@ MATCH void Scene_ContestOuterPart2Run(void) {
             Game_ClearScriptActive();
             g_ScriptVars[0]          = 0;
             g_ScriptVars[2]          = 0;
-            g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 5;
+            g_ScenarioState.sub_step = 0;
+            g_ScenarioState.step     = 5;
             break;
         case 7:
             break;
@@ -155,19 +155,19 @@ MATCH void Scene_ContestOuterPart2Run(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0x28;
                 Area_ScrollStartRoute(1);
-                g_ScenarioState.step = 0x1B;
+                g_ScenarioState.sub_step = 0x1B;
             }
             break;
         case 27:
             Scene_SetupParty(8);
-            g_ScenarioState.step = 0x1C;
+            g_ScenarioState.sub_step = 0x1C;
             break;
         case 28: {
             u8* progress = &g_ScriptVars[0];
 
             if (*progress == 0x2C) {
-                g_ScenarioState.step = 0x1D;
-                *progress            = 0x2D;
+                g_ScenarioState.sub_step = 0x1D;
+                *progress                = 0x2D;
                 SND_SeqStop(0, 2);
             }
             break;
@@ -175,7 +175,7 @@ MATCH void Scene_ContestOuterPart2Run(void) {
         case 29:
             if (g_ScriptVars[0] == 0x32) {
                 SND_BGMPlay(0x39, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-                g_ScenarioState.step = 0x1F;
+                g_ScenarioState.sub_step = 0x1F;
             }
             break;
         case 30:
@@ -184,7 +184,7 @@ MATCH void Scene_ContestOuterPart2Run(void) {
             if (g_ScriptVars[0] == 0x50) {
                 SND_SeqStop(0, 1);
                 UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                g_ScenarioState.step = 0x20;
+                g_ScenarioState.sub_step = 0x20;
             }
             break;
         case 32:
@@ -199,14 +199,14 @@ MATCH void Scene_ContestOuterPart2Run(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 8);
                 Scene_RunScenario(0);
-                g_ScenarioState.step = 0x22;
-                g_ScriptVars[0]      = 0x51;
+                g_ScenarioState.sub_step = 0x22;
+                g_ScriptVars[0]          = 0x51;
             }
             break;
         case 34:
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
-                g_ScriptVars[2]      = 5;
-                g_ScenarioState.step = 0x23;
+                g_ScriptVars[2]          = 5;
+                g_ScenarioState.sub_step = 0x23;
                 Game_RequestAreaChange(AREA_ID_DUMP, TO_COORD(133), TO_COORD(21), 0x89);
                 g_GamePrevSelection = 0x38;
             }
@@ -225,7 +225,7 @@ MATCH void Scene_ContestOuterPart2Run(void) {
 
 /* func_801F8B94 */
 MATCH void Scene_ContestOuterPart3Run(void) {
-    if (g_ScenarioState.step == 0) {
+    if (g_ScenarioState.sub_step == 0) {
         if (g_ScriptVars[0] == 0x18) {
             SYS_SetFlag(g_SceneFlags, 10);
             Game_ClearScriptActive();
@@ -239,7 +239,7 @@ MATCH void Scene_ContestOuterPart3Run(void) {
 MATCH void Scene_ContestOuterPart4Run(void) {
     u8* state;
 
-    state = &g_ScenarioState.step;
+    state = &g_ScenarioState.sub_step;
     switch (*state) {
         case 0:
             MESSAGE_START_WAIT(MSG_SCENA05_038);
@@ -248,8 +248,8 @@ MATCH void Scene_ContestOuterPart4Run(void) {
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                *state                   = 0;
-                g_ScenarioState.state_04 = 0;
+                *state               = 0;
+                g_ScenarioState.step = 0;
             }
             return;
     }
@@ -259,9 +259,9 @@ MATCH void Scene_ContestOuterPart4Run(void) {
 
 /* func_801F8CAC */
 MATCH void Scene_ContestOuterPart5Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             SYS_SetFlag(g_SceneFlags, 0xB);
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             UI_ModeSet(UI_MODE_LONG_FADE_OUT);
@@ -270,31 +270,31 @@ MATCH void Scene_ContestOuterPart5Run(void) {
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = 0;
                 Char_RebuildPartyStats();
-                g_ScenarioState.step = 2;
+                g_ScenarioState.sub_step = 2;
                 SND_SeqFadeOut(0, 0, 4, 0x1E);
             }
             break;
         case 2:
             SND_XAStartStream(0, 1);
-            g_ScenarioState.step = 3;
+            g_ScenarioState.sub_step = 3;
             break;
         case 3:
             if (SND_XAIsIdle()) {
-                g_ScenarioState.step = 4;
+                g_ScenarioState.sub_step = 4;
             }
             break;
         case 4:
-            g_ScenarioState.step = 5;
+            g_ScenarioState.sub_step = 5;
             Game_RequestAreaChange(AREA_ID_PLANT, TO_COORD(0x44), TO_COORD(0x21), AREA_ENTRY_MAP_LOADING);
             SND_BGMPlay(0x10, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             break;
         case 5:
-            g_ScenarioState.step = 6;
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 6;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
             break;
         case 6:
             if (g_ScriptVars[0] == 0x28) {
-                g_ScenarioState.step = 7;
+                g_ScenarioState.sub_step = 7;
                 SYS_SetFlag(g_SceneFlags, 0xC);
                 SYS_SetFlag(g_SceneFlags, 0xE);
                 SYS_SetFlag(g_SceneFlags, 0xF);
@@ -313,20 +313,20 @@ MATCH void Scene_ContestOuterPart5Run(void) {
 
 /* func_801F8EB0 */
 MATCH void Scene_ContestOuterPart6Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             SND_BGMPlay(1, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (g_ScriptVars[0] == 0x5) {
-                g_ScriptVars[0]      = 0x6;
-                g_ScenarioState.step = 2;
+                g_ScriptVars[0]          = 0x6;
+                g_ScenarioState.sub_step = 2;
             }
             /* fallthrough */
         case 2:
             if (g_ScriptVars[0] == 0x8) {
-                g_ScenarioState.step = 3;
+                g_ScenarioState.sub_step = 3;
                 SYS_SetFlag(g_SceneFlags, 0x10);
                 Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(60), TO_COORD(46), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 g_GamePrevSelection = 1;
@@ -334,12 +334,12 @@ MATCH void Scene_ContestOuterPart6Run(void) {
             break;
         case 3:
             Area_ScrollStartRoute(3);
-            g_ScenarioState.step = 10;
+            g_ScenarioState.sub_step = 10;
             break;
         case 10:
             if (g_ScriptVars[0] == 0xC) {
-                g_ScenarioState.step = 11;
-                g_ScriptVars[0]      = 0x14;
+                g_ScenarioState.sub_step = 11;
+                g_ScriptVars[0]          = 0x14;
                 SYS_SetFlag(g_SceneFlags, 0x11);
                 g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
                 Game_RequestAreaChange(AREA_ID_GENMEL, TO_COORD(8), TO_COORD(38), AREA_ENTRY_MAP_LOADING | FACING_UP_LEFT);
@@ -348,7 +348,7 @@ MATCH void Scene_ContestOuterPart6Run(void) {
         case 11:
             if (g_ScriptVars[0] == 0x1C) {
                 Area_ScrollStartRoute(0);
-                g_ScenarioState.step = 12;
+                g_ScenarioState.sub_step = 12;
             }
             break;
         case 12:
@@ -386,7 +386,7 @@ MATCH void Scene_ContestOuterPart6Run(void) {
 
 /* func_801F9148 */
 MATCH void Scene_ContestOuterPart7Run(void) {
-    u8* step = &g_ScenarioState.step;
+    u8* step = &g_ScenarioState.sub_step;
 
     switch (*step) {
         case 0:
@@ -419,8 +419,8 @@ MATCH void Scene_ContestOuterPart7Run(void) {
                 g_ScriptVars[2] = 0;
                 g_ScriptVars[3] = 0;
                 Game_ClearScriptActive();
-                *step                    = 0;
-                g_ScenarioState.state_04 = 0;
+                *step                = 0;
+                g_ScenarioState.step = 0;
             }
             break;
     }
@@ -430,7 +430,7 @@ MATCH void Scene_ContestOuterPart7Run(void) {
 MATCH void Scene_ContestOuterPart8Run(void) {
     u8* state;
 
-    state = &g_ScenarioState.step;
+    state = &g_ScenarioState.sub_step;
     switch (*state) {
         case 0:
             MESSAGE_START_WAIT(MSG_SCENA05_000);
@@ -439,8 +439,8 @@ MATCH void Scene_ContestOuterPart8Run(void) {
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                *state                   = 0;
-                g_ScenarioState.state_04 = 0;
+                *state               = 0;
+                g_ScenarioState.step = 0;
             }
             return;
     }

@@ -207,7 +207,7 @@ MATCH static void Area_TeepoRingFade(void) {
 /* func_801F3374 */
 MATCH static void Area_TeepoRingEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
-        g_ScenarioState.step = 0x14;
+        g_ScenarioState.sub_step = 0x14;
         Actor_Clear();
     }
 }
@@ -674,8 +674,8 @@ MATCH static void func_801F4B3C(void) {
             g_SceneEventState.mode = 0x23;
             g_SceneEventState.step = 5;
         } else {
-            g_ScenarioState.state_04 = 6;
-            g_ScenarioState.step     = 0;
+            g_ScenarioState.step     = 6;
+            g_ScenarioState.sub_step = 0;
         }
     }
 }
@@ -756,7 +756,7 @@ MATCH static void Area_TeepoPanelGrow(void) {
     screen_x       = work->screen_x + 0xA;
     work->screen_x = screen_x;
     if ((s16)screen_x >= 0x191) {
-        counter = &g_ScenarioState.step;
+        counter = &g_ScenarioState.sub_step;
         *counter += 1;
         work->header.mode = 2;
     }

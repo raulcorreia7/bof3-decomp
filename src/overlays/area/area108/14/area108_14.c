@@ -69,7 +69,7 @@ MATCH static void Area_ZombieDragonDrawShard(void* sprite) {
     setUV4(prim, 224u, 48u, 255u, 48u, 224u, 79u, 255u, 79u);
     setClut(prim, 160, STAGE_PALETTE_Y + 3);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 704, 256);
-    setRGB0(prim, work->tick, work->tick, work->tick);
+    setRGB0(prim, work->timer, work->timer, work->timer);
 
     Area_CellAddPrim(work->origin.x, work->origin.y, 2, sizeof(POLY_FT4));
 }
@@ -85,7 +85,7 @@ MATCH static void Area_ZombieDragonShardInit(AreaSprite* work) {
     setVector(&work->normal, RANDOM_MASK(0xFF) - 0x80, RANDOM_MASK(0xFF) - 0x80, RANDOM_MASK(0x7F));
     VectorNormal(&work->normal, &work->normal);
     work->flags     = 1u;
-    work->tick      = 0x40u;
+    work->timer     = 0x40u;
     work->stage     = 0u;
     work->half_size = 0u;
     work->count     = 4u;
@@ -968,8 +968,8 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
             if (--g_SaveData.scene_event_timer == 0) {
                 g_SceneEventStep         = 0;
                 g_SceneEventState.mode   = SCENE_EVENT_NONE;
-                g_ScenarioState.state_04 = 3;
-                g_ScenarioState.step     = 0;
+                g_ScenarioState.step     = 3;
+                g_ScenarioState.sub_step = 0;
             }
             break;
     }

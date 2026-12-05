@@ -18,9 +18,9 @@ MATCH static void BMagic_SparkleInitQueueSound(void) {
     SELF(PartyMember)->pos.y        = battler->pos.y;
     SELF(PartyMember)->pos.z        = battler->pos.z;
     Battle_ProjectRange();
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 8;
-    SELF(PartyMember)->timer      = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 8;
+    SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode++;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 
@@ -35,7 +35,7 @@ MATCH static void BMagic_SparkleInitQueueSound(void) {
             g_BMagicSparkles[sparkle_index].unk_04      = SELF(PartyMember)->pick.variant;
             g_BMagicSparkles[sparkle_index].unk_07      = i;
             g_BMagicSparkles[sparkle_index].timer_05    = g_BMagicSparkleDelays[SELF(PartyMember)->pick.variant] * (i >> 2) + 1;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
         }
     }
 }

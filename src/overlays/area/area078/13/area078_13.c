@@ -61,9 +61,9 @@ MATCH void func_801F2D78(void) {
             g_ScriptVars[1]          = 0;
             g_ScriptVars[2]          = 0;
             g_ScriptVars[3]          = 0;
-            g_ScenarioState.step     = 0;
-            g_ScenarioState.timer_06 = 0;
-            g_ScenarioState.state_04 = 14;
+            g_ScenarioState.sub_step = 0;
+            g_ScenarioState.timer    = 0;
+            g_ScenarioState.step     = 14;
             break;
         case 1:
             g_ScriptVars[0] = 0;

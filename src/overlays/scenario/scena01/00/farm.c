@@ -5,9 +5,9 @@
 
 /* func_801FC488 */
 MATCH static void Scene_FarmPart1Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScenarioState.step = 3;
+            g_ScenarioState.sub_step = 3;
             SND_SeqStop(0, 0);
             SND_BGMPlay(0x11, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_AreaDrawFlags = 0;
@@ -16,8 +16,8 @@ MATCH static void Scene_FarmPart1Run(void) {
             break;
         case 3:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[2]      = 1;
-                g_ScenarioState.step = 4;
+                g_ScriptVars[2]          = 1;
+                g_ScenarioState.sub_step = 4;
                 SYS_SetFlag(g_SceneFlags, 0x3E);
                 Game_RequestAreaChange(AREA_ID_FARM, TO_COORD(8), TO_COORD(83), AREA_ENTRY_MAP_LOADING | FACING_UP);
             }
@@ -25,14 +25,14 @@ MATCH static void Scene_FarmPart1Run(void) {
         case 4:
             if (g_ScriptVars[0] == 7) {
                 UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                g_ScenarioState.step = 5;
+                g_ScenarioState.sub_step = 5;
             }
             break;
         case 5:
             if (WINDOW_EFFECT_IDLE()) {
                 D_80146871 |= 1;
-                g_AreaDrawFlags      = 0;
-                g_ScenarioState.step = 7;
+                g_AreaDrawFlags          = 0;
+                g_ScenarioState.sub_step = 7;
                 Area_InitMapRenderer();
                 g_ScriptVars[0] = 8;
                 MESSAGE_START_WAIT(MSG_SCENA01_028);
@@ -41,14 +41,14 @@ MATCH static void Scene_FarmPart1Run(void) {
         case 7:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(UI_MODE_LONG_FADE_IN);
-                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-                g_ScenarioState.step = 8;
+                g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+                g_ScenarioState.sub_step = 8;
             }
             break;
         case 8:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScriptVars[0]      = 9;
-                g_ScenarioState.step = 9;
+                g_ScriptVars[0]          = 9;
+                g_ScenarioState.sub_step = 9;
             }
             break;
         case 9:
@@ -64,12 +64,12 @@ MATCH static void Scene_FarmPart1Run(void) {
 
 /* func_801FC6B4 */
 MATCH static void Scene_FarmPart2Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0x64) {
-                    g_ScriptVars[0]      = 0;
-                    g_ScenarioState.step = 1;
+                    g_ScriptVars[0]          = 0;
+                    g_ScenarioState.sub_step = 1;
                     UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                     Char_RebuildPartyStats();
                     SND_SeqFadeOut(0, 0, 4, 0x1E);
@@ -84,20 +84,20 @@ MATCH static void Scene_FarmPart2Run(void) {
             break;
         case 1:
             SND_XAStartStream(0, 1);
-            g_ScenarioState.step = 2;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             if (!WINDOW_EFFECT_BUSY()) {
                 g_AreaDrawFlags = 0;
                 if (SND_XAIsIdle() & BYTE_MASK) {
-                    g_ScenarioState.step = 3;
+                    g_ScenarioState.sub_step = 3;
                 }
             }
             break;
         case 3:
             UI_ModeSet(UI_MODE_LONG_FADE_IN);
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.step = 4;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 4;
             break;
         case 4:
             if (!WINDOW_EFFECT_BUSY()) {
@@ -127,7 +127,7 @@ MATCH static void Scene_ModeIdle_801FC890(void) {
 
 /* func_801FC898 */
 MATCH static void Scene_FarmPart4Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0: {
             u8* vars;
 
@@ -136,7 +136,7 @@ MATCH static void Scene_FarmPart4Run(void) {
                 vars[0]         = 0;
                 g_ScriptVars[2] = 5;
                 UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                g_ScenarioState.step = 0x14;
+                g_ScenarioState.sub_step = 0x14;
             }
             if (vars[0] == 0x65) {
                 vars[0]         = 0;
@@ -153,24 +153,24 @@ MATCH static void Scene_FarmPart4Run(void) {
             }
             g_AreaDrawFlags = 0;
             Char_RebuildPartyStats();
-            g_ScenarioState.step = 0x15;
+            g_ScenarioState.sub_step = 0x15;
             SND_SeqFadeOut(0, 0, 4, 0x1E);
             break;
         case 0x15:
             SND_XAStartStream(0, 1);
-            g_ScenarioState.step = 0x16;
+            g_ScenarioState.sub_step = 0x16;
             break;
         case 0x16:
             if ((SND_XAIsIdle() & BYTE_MASK) == 0) {
                 break;
             }
-            g_ScenarioState.step = 0x17;
+            g_ScenarioState.sub_step = 0x17;
             break;
         case 0x17:
             if (g_Game.party_size != 3) {
                 break;
             }
-            g_ScenarioState.step = 0x18;
+            g_ScenarioState.sub_step = 0x18;
             Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x51), TO_COORD(8), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             SND_BGMPlay(7, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             break;
@@ -187,12 +187,12 @@ MATCH static void Scene_FarmPart4Run(void) {
                 break;
             }
             if (g_ScriptVars[0] == 0xC8) {
-                D_8014865C           = -2;
-                D_80148698           = 1;
-                g_GameEntryState     = GAME_MODE_SHOP;
-                g_MenuStep.step      = 0;
-                D_80148699           = 0;
-                g_ScenarioState.step = 3;
+                D_8014865C               = -2;
+                D_80148698               = 1;
+                g_GameEntryState         = GAME_MODE_SHOP;
+                g_MenuStep.step          = 0;
+                D_80148699               = 0;
+                g_ScenarioState.sub_step = 3;
             } else if (g_ScriptVars[0] == 0xC9) {
                 g_ScriptVars[0] = 0;
                 g_ScriptVars[1] = 0;
@@ -203,9 +203,9 @@ MATCH static void Scene_FarmPart4Run(void) {
             break;
         case 5:
             if (g_ScriptVars[0] == 0x64) {
-                g_ScenarioState.step = 6;
-                g_ScriptVars[0]      = 0;
-                g_ScriptVars[2]      = 5;
+                g_ScenarioState.sub_step = 6;
+                g_ScriptVars[0]          = 0;
+                g_ScriptVars[2]          = 5;
                 Char_RebuildPartyStats();
                 SND_XAStartStream(0, 1);
                 if (g_Game.party_size == 3) {
@@ -224,12 +224,12 @@ MATCH static void Scene_FarmPart4Run(void) {
             break;
         case 6:
             if (g_ScriptVars[0] == 1) {
-                D_8014865C           = -2;
-                D_80148698           = 1;
-                g_GameEntryState     = GAME_MODE_SHOP;
-                g_MenuStep.step      = 0;
-                D_80148699           = 0;
-                g_ScenarioState.step = 7;
+                D_8014865C               = -2;
+                D_80148698               = 1;
+                g_GameEntryState         = GAME_MODE_SHOP;
+                g_MenuStep.step          = 0;
+                D_80148699               = 0;
+                g_ScenarioState.sub_step = 7;
             }
             break;
         case 3:
@@ -248,13 +248,13 @@ MATCH static void Scene_FarmPart4Run(void) {
 
 /* func_801FCC24 */
 MATCH static void Scene_FarmPart5Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             SND_SeqStop(0, 0);
             SND_BGMPlay(26, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_GameFlags |= 0x80;
             Scene_SetupParty(0xB);
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (g_ScriptVars[0] != 2) {
@@ -263,8 +263,8 @@ MATCH static void Scene_FarmPart5Run(void) {
             Game_ClearScriptActive();
             g_ScriptVars[1]          = 0;
             g_ScriptVars[2]          = 0;
-            g_ScenarioState.step     = 0x2D;
-            g_ScenarioState.state_04 = 9;
+            g_ScenarioState.sub_step = 0x2D;
+            g_ScenarioState.step     = 9;
             break;
     }
 }
@@ -277,7 +277,7 @@ MATCH static void Scene_ModeIdle_801FCCF4(void) {
 MATCH static void Scene_FarmPart7Run(void) {
     u8* state;
 
-    state = &g_ScenarioState.step;
+    state = &g_ScenarioState.sub_step;
     switch (*state) {
         case 0:
             MESSAGE_START_WAIT(MSG_SCENA01_024);
@@ -286,10 +286,10 @@ MATCH static void Scene_FarmPart7Run(void) {
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_ScriptVars[1]          = 0;
-                g_ScriptVars[2]          = 0;
-                *state                   = 0;
-                g_ScenarioState.state_04 = 0;
+                g_ScriptVars[1]      = 0;
+                g_ScriptVars[2]      = 0;
+                *state               = 0;
+                g_ScenarioState.step = 0;
             }
             return;
     }
@@ -299,7 +299,7 @@ MATCH static void Scene_FarmPart7Run(void) {
 MATCH static void Scene_FarmPart8Run(void) {
     u8* state;
 
-    state = &g_ScenarioState.step;
+    state = &g_ScenarioState.sub_step;
     switch (*state) {
         case 0:
             MESSAGE_START_WAIT(MSG_SCENA01_052);
@@ -308,8 +308,8 @@ MATCH static void Scene_FarmPart8Run(void) {
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                *state                   = 0;
-                g_ScenarioState.state_04 = 0x6;
+                *state               = 0;
+                g_ScenarioState.step = 0x6;
             }
             return;
     }
@@ -319,7 +319,7 @@ MATCH static void Scene_FarmPart8Run(void) {
 MATCH static void Scene_FarmPart9Run(void) {
     u8* state;
 
-    state = &g_ScenarioState.step;
+    state = &g_ScenarioState.sub_step;
     switch (*state) {
         case 0:
             MESSAGE_START_WAIT(MSG_SCENA01_052);
@@ -328,8 +328,8 @@ MATCH static void Scene_FarmPart9Run(void) {
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                *state                   = 0;
-                g_ScenarioState.state_04 = 0;
+                *state               = 0;
+                g_ScenarioState.step = 0;
             }
             return;
     }

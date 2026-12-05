@@ -8,18 +8,18 @@ MATCH static void Scene_OgreRoadRun(void) {
     SpawnedActor* actor;
     u8            slot;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
-            g_ScenarioState.timer_06 = 0x20;
-            g_ScenarioState.step     = 1;
+            g_ScenarioState.timer    = 0x20;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
-            if (g_ScenarioState.timer_06-- == 0) {
+            if (g_ScenarioState.timer-- == 0) {
                 SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScriptVars[0] = 0;
                 Scene_SetupParty(0);
-                g_ScenarioState.step = 2;
+                g_ScenarioState.sub_step = 2;
             }
             break;
         case 2:
@@ -34,7 +34,7 @@ MATCH static void Scene_OgreRoadRun(void) {
                     g_SpawnedActors[D_801FEA6C].camera_angle.z = g_AreaCameraAngle.vz;
                     g_SpawnedActors[D_801FEA6C].layer          = 0x1E;
                 }
-                g_ScenarioState.step = 3;
+                g_ScenarioState.sub_step = 3;
             }
             break;
         case 3:
@@ -57,7 +57,7 @@ MATCH static void Scene_OgreRoadRun(void) {
                     g_SpawnedActors[D_801FEA6C].camera_angle.z = 0x1C;
                     g_SpawnedActors[D_801FEA6C].layer          = 0xB4;
                 }
-                g_ScenarioState.step = 4;
+                g_ScenarioState.sub_step = 4;
                 g_ScriptVars[0]++;
             }
             break;
@@ -76,27 +76,27 @@ MATCH static void Scene_OgreRoadRun(void) {
                 g_ScriptVars[0]++;
                 Game_BattleStartEncounter(TO_COORD(0x43), TO_COORD(0x38), 0x21);
                 Scene_SetupParty(1);
-                g_ScenarioState.step = 5;
+                g_ScenarioState.sub_step = 5;
             }
             break;
         case 5:
             if (!(g_SpawnedActors[D_801FEA6C].header.flags & 1)) {
-                g_ScenarioState.step = 6;
+                g_ScenarioState.sub_step = 6;
                 g_ScriptVars[0]++;
             }
             break;
         case 6:
             if (g_ScriptVars[0] == 5) {
                 Game_BattleStartScripted(0x21);
-                g_ScenarioState.step = 7;
+                g_ScenarioState.sub_step = 7;
             }
             break;
         case 8:
             g_ScriptVars[0] = 0;
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 8);
-            g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
+            g_ScenarioState.sub_step = 0;
             g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
             break;
     }

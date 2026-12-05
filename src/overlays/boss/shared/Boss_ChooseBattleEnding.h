@@ -3,7 +3,7 @@
    (boss042) */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
-        g_ScenarioState.step = 5;
+        g_ScenarioState.sub_step = 5;
         Battle_EndVictory();
     } else {
         Battle_EndDefeat();

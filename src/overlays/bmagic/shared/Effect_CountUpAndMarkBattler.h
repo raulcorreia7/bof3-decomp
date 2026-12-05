@@ -4,7 +4,7 @@ MATCH void Effect_CountUpAndMarkBattler(void) {
     SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer += 1;
     if (SELF(PartyMember)->arg.count == 0x19) {
-        BATTLE_ACTIVE_WORK->param.tick |= 0x80;
+        BATTLE_ACTIVE_WORK->param.timer |= 0x80;
         SELF(PartyMember)->header.step += 1;
     }
 }

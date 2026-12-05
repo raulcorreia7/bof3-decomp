@@ -101,7 +101,7 @@ MATCH void func_800C1B48(void) {
         SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         SELF(PartyMember)->header.mode = 6;
         SELF(PartyMember)->header.step = 4;
-        SELF(PartyMember)->sub.step += 1;
+        SELF(PartyMember)->sub.sub_step += 1;
         SELF(PartyMember)->pick.vars = 0;
         return;
     }

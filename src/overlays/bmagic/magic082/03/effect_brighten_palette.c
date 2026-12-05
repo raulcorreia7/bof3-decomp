@@ -27,14 +27,14 @@ MATCH static void BMagic_SteroidsFade(void) {
             g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
             g_BattleEffects[slot].arg.count    = 1;
             g_BattleEffects[slot].timer        = 0;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
         } else {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].pick.variant = 8;
             g_BattleEffects[slot].arg.count    = 1;
             g_BattleEffects[slot].timer        = 0;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
         }
         SELF(PartyMember)->header.mode++;
     }
@@ -257,7 +257,7 @@ MATCH static void func_801EFFE8(void) {
     task->vars[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
-        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.tick;
+        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.timer;
         SELF(PartyMember)->header.step += 1;
     }
 }

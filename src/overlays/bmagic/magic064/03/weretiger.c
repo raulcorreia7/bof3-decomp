@@ -40,7 +40,7 @@ MATCH void BMagic_WeretigerPose(void) {
     Script_Request((battler->facing + 0x38) & BYTE_MASK);
     g_Self = saved;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -109,7 +109,7 @@ MATCH void BMagic_WeretigerBurst(void) {
     task                                      = SELF(PartyMember);
     g_BattleEffects[effect_slot].header.mode  = 1;
     g_BattleEffects[effect_slot].target.party = task;
-    SELF(PartyMember)->param.tick &= 0xFE;
+    SELF(PartyMember)->param.timer &= 0xFE;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     SELF(PartyMember)->header.step++;
 }
@@ -139,7 +139,7 @@ MATCH void BMagic_WeretigerCopyAlloc(void) {
     g_BattleEffects[effect_slot & BYTE_MASK].target.party = SELF(PartyMember);
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].header.step  = 0;
-    g_BattleEffects[effect_slot & BYTE_MASK].sub.step     = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].sub.sub_step = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].slot_mode    = 1;
     g_BattleEffects[effect_slot & BYTE_MASK].effect_type  = 58;
     SELF(PartyMember)->arg.count                          = 1;
@@ -236,7 +236,7 @@ MATCH void BMagic_WeretigerReturn(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (!(work->param.tick & 0x1)) {
+    if (!(work->param.timer & 0x1)) {
         g_AreaScrollTargetCoordX.fixed = work->pos.x.fixed;
         g_AreaScrollTargetCoordY.fixed = work->pos.y.fixed;
         g_AreaCameraHeight             = COORD_INT(work->pos.z);
@@ -298,7 +298,7 @@ MATCH void BMagic_WeretigerNextStep(void) {
 MATCH void BMagic_WeretigerCopyDispatch(void) {
     Callback table[2] = {BMagic_WeretigerCopySpawn, BMagic_WeretigerCopyAdvance};
 
-    table[SELF(PartyMember)->sub.step]();
+    table[SELF(PartyMember)->sub.sub_step]();
 }
 
 /* Stages the effect's four sprite rows over the active battler's work image. */
@@ -330,9 +330,9 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     g_BattleEffects[slot].header.step  = 0;
     g_BattleEffects[slot].effect_type  = 0x3A;
     g_BattleEffects[slot].header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_BattleEffects[slot].param.tick = SELF(PartyMember)->facing + 0x38;
-    g_BattleEffects[slot].screen_x   = 0x20;
-    g_BattleEffects[slot].screen_y   = 0x40;
+    g_BattleEffects[slot].param.timer = SELF(PartyMember)->facing + 0x38;
+    g_BattleEffects[slot].screen_x    = 0x20;
+    g_BattleEffects[slot].screen_y    = 0x40;
     g_BattleEffects[slot].active_flags |= 0x88;
     g_BattleEffects[slot].palette = 0x7B;
     saved                         = SELF(PartyMember);
@@ -351,9 +351,9 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     g_BattleEffects[slot].header.step  = 0;
     g_BattleEffects[slot].effect_type  = 0x3A;
     g_BattleEffects[slot].header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_BattleEffects[slot].param.tick = SELF(PartyMember)->facing + 0x38;
-    g_BattleEffects[slot].screen_x   = 0x20;
-    g_BattleEffects[slot].screen_y   = 0x90;
+    g_BattleEffects[slot].param.timer = SELF(PartyMember)->facing + 0x38;
+    g_BattleEffects[slot].screen_x    = 0x20;
+    g_BattleEffects[slot].screen_y    = 0x90;
     g_BattleEffects[slot].active_flags |= 0x88;
     g_BattleEffects[slot].palette = 0x7D;
 
@@ -366,9 +366,9 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     g_BattleEffects[slot].header.step  = 0;
     g_BattleEffects[slot].effect_type  = 0x3A;
     g_BattleEffects[slot].header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_BattleEffects[slot].param.tick = SELF(PartyMember)->facing + 0x3C;
-    g_BattleEffects[slot].screen_x   = 0x80;
-    g_BattleEffects[slot].screen_y   = 0x40;
+    g_BattleEffects[slot].param.timer = SELF(PartyMember)->facing + 0x3C;
+    g_BattleEffects[slot].screen_x    = 0x80;
+    g_BattleEffects[slot].screen_y    = 0x40;
     g_BattleEffects[slot].active_flags |= 0x88;
     g_BattleEffects[slot].palette = 0x7C;
     saved                         = SELF(PartyMember);
@@ -387,12 +387,12 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     g_BattleEffects[slot].header.step  = 0;
     g_BattleEffects[slot].effect_type  = 0x3A;
     g_BattleEffects[slot].header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_BattleEffects[slot].param.tick = SELF(PartyMember)->facing + 0x3C;
-    g_BattleEffects[slot].screen_x   = 0x80;
-    g_BattleEffects[slot].screen_y   = 0x90;
+    g_BattleEffects[slot].param.timer = SELF(PartyMember)->facing + 0x3C;
+    g_BattleEffects[slot].screen_x    = 0x80;
+    g_BattleEffects[slot].screen_y    = 0x90;
     g_BattleEffects[slot].active_flags |= 0x88;
     g_BattleEffects[slot].palette = 0x7D;
-    SELF(PartyMember)->sub.step += 1;
+    SELF(PartyMember)->sub.sub_step += 1;
 }
 
 /* func_801F001C */
@@ -400,7 +400,7 @@ MATCH static void BMagic_WeretigerCopyAdvance(void) {
     Script_AnimStepOnce();
     g_BattleEffectBattler->header.step += 1;
     SELF(PartyMember)->header.step += 1;
-    SELF(PartyMember)->sub.step = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
 }
 
 /* func_801F007C */
@@ -429,8 +429,8 @@ MATCH void BMagic_WeretigerBurstRun(void) {
 
 /* func_801F01C4 */
 MATCH void BMagic_WeretigerBurstStart(void) {
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 64;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 64;
     BMagic_WeretigerStreakAlloc();
     SELF(PartyMember)->header.step++;
 }
@@ -453,13 +453,13 @@ MATCH void BMagic_WeretigerBurstGrow(void) {
 
     BMagic_WeretigerStreakAlloc();
     if (!(g_FrameCount & 0x1)) {
-        ticks = SELF(PartyMember)->param.tick;
+        ticks = SELF(PartyMember)->param.timer;
         if (ticks >= 0x18U) {
             g_BattleEffectBattler->header.step += 1;
             SELF(PartyMember)->header.step += 1;
             return;
         }
-        SELF(PartyMember)->param.tick = ticks + 1;
+        SELF(PartyMember)->param.timer = ticks + 1;
     }
 }
 
@@ -482,7 +482,7 @@ MATCH void BMagic_WeretigerBurstEnd(void) {
         }
         i++;
     } while (i < MAGIC064_RING_COUNT);
-    g_BattleEffectBattler->param.tick &= 0xFE;
+    g_BattleEffectBattler->param.timer &= 0xFE;
     Effect_Reset();
 }
 
@@ -516,8 +516,8 @@ MATCH static void BMagic_WeretigerStreakRun(void) {
 /* func_801F04A0 */
 MATCH static void BMagic_WeretigerStreakStart(void) {
     D_801F28B4->angle       = RANDOM_MASK(0xFFF);
-    D_801F28B4->inner.fixed = TO_COORD(SELF(PartyMember)->param.tick);
-    D_801F28B4->outer.fixed = TO_COORD(SELF(PartyMember)->param.tick);
+    D_801F28B4->inner.fixed = TO_COORD(SELF(PartyMember)->param.timer);
+    D_801F28B4->outer.fixed = TO_COORD(SELF(PartyMember)->param.timer);
     D_801F28B4->inner_speed = 0x32000;
     D_801F28B4->outer_speed = 0x19800;
     D_801F28B4->x           = BATTLE_ACTIVE_PARTY.screen_x.signed_value + D_801F138C[BATTLE_ACTIVE_PARTY.facing][0];
@@ -577,7 +577,7 @@ MATCH void BMagic_WeretigerImageRun(void) {
 
 /* func_801F0CBC */
 MATCH void BMagic_WeretigerImagePlay(void) {
-    Script_Request(SELF(PartyMember)->param.tick);
+    Script_Request(SELF(PartyMember)->param.timer);
     do {
     } while (!(Script_AnimStepOnce() & BYTE_MASK));
     SELF(PartyMember)->header.step += 1;

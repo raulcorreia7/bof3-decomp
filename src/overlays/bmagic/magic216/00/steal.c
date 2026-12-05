@@ -14,7 +14,7 @@ MATCH static void func_801EEC70(void) {
     work->pos.x.fixed         = actor->pos.x.fixed;
     work->pos.y.fixed         = actor->pos.y.fixed;
     z                         = actor->pos.z.fixed;
-    work->param.tick          = 0;
+    work->param.timer         = 0;
     work->pos.z.fixed         = z;
     SELF(PartyMember)->header.mode += 1;
 }

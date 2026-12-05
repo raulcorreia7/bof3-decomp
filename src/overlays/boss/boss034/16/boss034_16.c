@@ -28,9 +28,9 @@ MATCH void func_800C18FC(void) {
 
 MATCH void func_800C1940(void) {
     if (Script_AnimStepLoop() != 0) {
-        SELF(PartyMember)->arg.count = 64;
-        SELF(PartyMember)->timer     = 32;
-        SELF(PartyMember)->sub.step  = 1;
+        SELF(PartyMember)->arg.count    = 64;
+        SELF(PartyMember)->timer        = 32;
+        SELF(PartyMember)->sub.sub_step = 1;
     }
 }
 
@@ -51,7 +51,7 @@ MATCH void func_800C199C(void) {
         SELF(PartyMember)->arg.count = timer - 1;
     }
     if (SELF(PartyMember)->arg.count == 0) {
-        SELF(PartyMember)->sub.step += 1;
+        SELF(PartyMember)->sub.sub_step += 1;
     }
 }
 
@@ -69,7 +69,7 @@ MATCH void func_800C1A78(void) {
     SELF(PartyMember)->unk_24 |= 0x88;
     SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
     func_800C23D4(SELF(PartyMember)->arg.count);
-    SELF(PartyMember)->sub.step++;
+    SELF(PartyMember)->sub.sub_step++;
 }
 
 MATCH void func_800C1B40(void) {
@@ -88,7 +88,7 @@ MATCH void func_800C1B40(void) {
         SELF(PartyMember)->timer++;
     }
     if (SELF(PartyMember)->timer >= 64) {
-        SELF(PartyMember)->sub.step++;
+        SELF(PartyMember)->sub.sub_step++;
     }
 }
 
@@ -99,7 +99,7 @@ MATCH void func_800C1C44(void) {
     SELF(PartyMember)->unk_24 &= 0x77;
     Script_AnimStepLoop();
     EMI_ArchiveLoad(EMI_SLOT_BATL_RET);
-    SELF(PartyMember)->sub.step += 1;
+    SELF(PartyMember)->sub.sub_step += 1;
 }
 
 MATCH void func_800C1CBC(void) {
@@ -107,9 +107,9 @@ MATCH void func_800C1CBC(void) {
     if (EMI_IsReady() != 0) {
         Battle_DefeatEnemy();
         SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-        SELF(PartyMember)->header.mode = 6;
-        SELF(PartyMember)->header.step = 4;
-        SELF(PartyMember)->sub.step    = 6;
+        SELF(PartyMember)->header.mode  = 6;
+        SELF(PartyMember)->header.step  = 4;
+        SELF(PartyMember)->sub.sub_step = 6;
     }
 }
 
@@ -212,7 +212,7 @@ MATCH static void func_800C20A8(void) {
         }
         g_BattleResult |= BATTLE_RESULT_NO_BGM;
         Battle_EndVictory();
-        ending = &g_ScenarioState.step;
+        ending = &g_ScenarioState.sub_step;
         *ending += 1;
         return;
     }

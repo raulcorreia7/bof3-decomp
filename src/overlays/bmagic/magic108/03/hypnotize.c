@@ -24,7 +24,7 @@ MATCH static void func_801EEC5C(void) {
     g_BattleEffects[slot].pos.x.fixed  = src->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed  = src->pos.y.fixed;
     g_BattleEffects[slot].pos.z        = src->pos.z;
-    SELF(PartyMember)->param.tick      = 0;
+    SELF(PartyMember)->param.timer     = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -66,7 +66,7 @@ MATCH static void BMagic_HypnotizeChildInit(void) {
     SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed + TO_COORD(192);
-    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
@@ -121,7 +121,7 @@ MATCH static void BMagic_HypnotizeChildEnd(void) {
     timer_next               = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer = timer_next;
     if ((timer_next & BYTE_MASK) == 0x80) {
-        g_BattleEffectBattler->param.tick = 0xFF;
+        g_BattleEffectBattler->param.timer = 0xFF;
         Effect_Reset();
     }
 }

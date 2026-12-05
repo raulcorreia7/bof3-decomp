@@ -457,8 +457,8 @@ MATCH static void func_801F4790(void) {
     } else {
         g_ScriptVars[0] = 1;
         Game_ClearScriptActive();
-        g_ScenarioState.state_04 = 0;
         g_ScenarioState.step     = 0;
+        g_ScenarioState.sub_step = 0;
     }
 }
 

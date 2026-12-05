@@ -24,7 +24,7 @@ MATCH static void BMagic_RecallStart(void) {
     y                                     = channel[1];
     work->pos.y.fixed                     = y;
     SELF(PartyMember)->pos.z.part.integer = Area_HeightSample(work->pos.x.fixed, y);
-    SELF(PartyMember)->param.tick         = RANDOM_MASK(0x3F);
+    SELF(PartyMember)->param.timer        = RANDOM_MASK(0x3F);
     SELF(PartyMember)->arg.count          = 0x30;
     SELF(PartyMember)->header.mode += 1;
 }
@@ -36,7 +36,7 @@ MATCH static void BMagic_RecallRun(void) {
     u8 count;
 
     Battle_ProjectRange();
-    ticks = SELF(PartyMember)->param.tick;
+    ticks = SELF(PartyMember)->param.timer;
     SELF(PartyMember)->screen_x.value -= 0x24;
     if (ticks != 0) {
         BMagic_RecallDrawGlyphs();

@@ -6,7 +6,7 @@ MATCH static void Effect_SpreadAlongAngleAndStep(void) {
     u8   count;
 
     angle_cell = &D_1F800004;
-    phase      = SELF(PartyMember)->param.tick & 0xF;
+    phase      = SELF(PartyMember)->param.timer & 0xF;
     SELF(PartyMember)->vars[0] += 2;
     *angle_cell                    = phase << 8;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * SELF(PartyMember)->vars[0];

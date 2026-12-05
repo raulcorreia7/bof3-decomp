@@ -30,11 +30,11 @@ MATCH static void BMagic_QuakeStart(void) {
             D_801F0CBC = g_BattleActiveActor->facing ^ 2;
         }
     }
-    offset                        = D_801F0CBC * 2;
-    D_801F0CC4                    = g_AreaTargetCellX + D_801F0C94[offset];
-    D_801F0CC8                    = g_AreaTargetCellY + D_801F0C94[offset + 1];
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    offset                         = D_801F0CBC * 2;
+    D_801F0CC4                     = g_AreaTargetCellX + D_801F0C94[offset];
+    D_801F0CC8                     = g_AreaTargetCellY + D_801F0C94[offset + 1];
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         if (g_Game.members[i].header.flags) {
             D_801F0ECC[i] = COORD_INT(g_Game.members[i].pos.z) - Area_HeightSample(g_BattleEffects[i].pos.x.fixed, g_BattleEffects[i].pos.y.fixed);

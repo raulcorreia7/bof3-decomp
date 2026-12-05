@@ -22,7 +22,7 @@ MATCH static void BMagic_EvilEyeStart(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     task                      = SELF(PartyMember);
     WorldPos_Copy(&task->pos, &g_BattleEffectBattler->pos);
-    task->param.tick = 0;
+    task->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 2; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 6) & BYTE_MASK;
@@ -30,7 +30,7 @@ MATCH static void BMagic_EvilEyeStart(void) {
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].pick.variant = i;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     i    = 1;
     src  = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW];
@@ -111,7 +111,7 @@ MATCH void BMagic_EvilEyeBeamAim(void) {
     BMagic_Trail[SELF(PartyMember)->pick.variant][0].vy = SELF(PartyMember)->screen_y.value;
     BMagic_Trail[SELF(PartyMember)->pick.variant][1].vx = SELF(PartyMember)->screen_x.value;
     BMagic_Trail[SELF(PartyMember)->pick.variant][1].vy = SELF(PartyMember)->screen_y.value;
-    SELF(PartyMember)->param.tick                       = 0;
+    SELF(PartyMember)->param.timer                      = 0;
     SELF(PartyMember)->arg.count                        = 0x10;
     SELF(PartyMember)->timer                            = 1;
     SELF(PartyMember)->header.step++;
@@ -162,7 +162,7 @@ MATCH void BMagic_EvilEyeBeamTrail(void) {
     u8           count;
 
     if (SELF(PartyMember)->timer < 0x10) {
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
         SELF(PartyMember)->timer += 1;
         Battle_ProjectRange();
         Effect_RecordTrail();
@@ -176,7 +176,7 @@ MATCH void BMagic_EvilEyeBeamTrail(void) {
             g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
             g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
             g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
-            g_BattleEffectBattler->param.tick += 1;
+            g_BattleEffectBattler->param.timer += 1;
         }
     }
     count = SELF(PartyMember)->timer;
@@ -198,7 +198,7 @@ MATCH static void BMagic_EvilEyeBeamDrawThin(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
-    k = SELF(PartyMember)->param.tick;
+    k = SELF(PartyMember)->param.timer;
     while (BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx == -1) {
         k++;
     }
@@ -254,7 +254,7 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     g_ScratchPad.cells.halves[0] = 12;
-    k                            = SELF(PartyMember)->param.tick;
+    k                            = SELF(PartyMember)->param.timer;
     while (BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx == -1) {
         k++;
     }
@@ -292,7 +292,7 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
         setRGB3(prim, g_ScratchPad.cells.halves[3], 1, g_ScratchPad.cells.halves[3]);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
     }
-    k = SELF(PartyMember)->param.tick;
+    k = SELF(PartyMember)->param.timer;
     while (BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx == -1) {
         k++;
     }

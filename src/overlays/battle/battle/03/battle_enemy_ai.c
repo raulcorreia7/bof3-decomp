@@ -445,7 +445,7 @@ MATCH void Battle_EnemyRunEntrance(void) {
 
 /* func_801E32F0 */
 MATCH void Battle_EnemyRunAppear(void) {
-    g_BattleEnemyAppearStepHandlers[SELF(PartyMember)->sub.step]();
+    g_BattleEnemyAppearStepHandlers[SELF(PartyMember)->sub.sub_step]();
 }
 
 /* clears local work flag 0x40, selects enemy mode 0, then resets the
@@ -457,14 +457,14 @@ MATCH void Battle_EnemyStartAppear(void) {
 
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     Battle_RequestEnemyScript(0);
-    member           = SELF(PartyMember);
-    member->unk_48   = 2u;
-    member           = SELF(PartyMember);
-    member->vars[3]  = 0x666u;
-    member->scale.y  = 0u;
-    member->scale.x  = 0u;
-    member->vars[0]  = 0u;
-    member->sub.step = 1u;
+    member               = SELF(PartyMember);
+    member->unk_48       = 2u;
+    member               = SELF(PartyMember);
+    member->vars[3]      = 0x666u;
+    member->scale.y      = 0u;
+    member->scale.x      = 0u;
+    member->vars[0]      = 0u;
+    member->sub.sub_step = 1u;
 }
 
 /* integrates the local work velocity into its position fields, or
@@ -481,17 +481,17 @@ MATCH void Battle_EnemyGrowIn(void) {
         member->scale.y += member->vars[0];
         member->vars[0] += member->vars[3];
     } else {
-        member->unk_48                 = 0;
-        SELF(PartyMember)->header.mode = 3;
-        SELF(PartyMember)->header.step = 0;
-        SELF(PartyMember)->sub.step    = 0;
+        member->unk_48                  = 0;
+        SELF(PartyMember)->header.mode  = 3;
+        SELF(PartyMember)->header.step  = 0;
+        SELF(PartyMember)->sub.sub_step = 0;
     }
     Battle_IsEnemyBlocked();
 }
 
 /* func_801E3438 */
 MATCH void Battle_EnemyRunEntryStep(void) {
-    g_BattleEnemyEntryMoveStepHandlers[SELF(PartyMember)->sub.step]();
+    g_BattleEnemyEntryMoveStepHandlers[SELF(PartyMember)->sub.sub_step]();
 }
 
 /* func_801E347C */
@@ -549,9 +549,9 @@ MATCH void Battle_EnemyRunEntryMove(void) {
     COORD_INT(work2->pos.z) = value;
     if (work2->pos.x.fixed == work2->vars[3]) {
         if (work2->pos.y.fixed == work2->vars[4]) {
-            work2->header.mode             = 3;
-            SELF(PartyMember)->header.step = 0;
-            SELF(PartyMember)->sub.step    = 0;
+            work2->header.mode              = 3;
+            SELF(PartyMember)->header.step  = 0;
+            SELF(PartyMember)->sub.sub_step = 0;
         }
     }
 }
@@ -694,7 +694,7 @@ MATCH void Battle_EnemyEnterStep1(void) {
 
 /* func_801E3BD0 */
 MATCH void Battle_EnemyRunDamage(void) {
-    g_BattleEnemyDamagePhaseHandlers[SELF(PartyMember)->sub.step]();
+    g_BattleEnemyDamagePhaseHandlers[SELF(PartyMember)->sub.sub_step]();
 }
 
 /* FAKE: a second symbol forces the separate %hi/%lo load retail has. */
@@ -798,13 +798,13 @@ MATCH void Battle_EnemyDamageStart(void) {
     flags = &g_Battle.flags;
     *flags &= ~0x80;
     Battle_IsEnemyBlocked();
-    SELF(PartyMember)->sub.step += 1;
+    SELF(PartyMember)->sub.sub_step += 1;
 }
 
 /* func_801E4104 */
 MATCH void Battle_EnemyNextSubStepAfterAnim(void) {
     if ((Battle_IsEnemyBlockedOnce() & BYTE_MASK) != 0u) {
-        SELF(PartyMember)->sub.step += 1u;
+        SELF(PartyMember)->sub.sub_step += 1u;
     }
 }
 
@@ -846,7 +846,7 @@ MATCH void Battle_EnemyDamageEnd(void) {
         SELF(PartyMember)->header.mode = 2;
         SELF(PartyMember)->header.step = 0;
     }
-    SELF(PartyMember)->sub.step = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
 }
 
 MATCH static u8 Battle_CanEnemyReprisal(void) {
@@ -875,7 +875,7 @@ MATCH static u8 Battle_CanEnemyReprisal(void) {
 
 /* func_801E4490 */
 MATCH void Battle_EnemyRunRecoil(void) {
-    g_BattleEnemyRecoilPhaseHandlers[SELF(PartyMember)->sub.step]();
+    g_BattleEnemyRecoilPhaseHandlers[SELF(PartyMember)->sub.sub_step]();
 }
 
 /* clears the current enemy's deferred halfword, resets the local work point pair, runs the mirror helper,
@@ -892,7 +892,7 @@ MATCH void Battle_EnemyRecoilStart(void) {
     SELF(PartyMember)->timer = 4;
     Battle_IsEnemyBlocked();
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
-    SELF(PartyMember)->sub.step += 1;
+    SELF(PartyMember)->sub.sub_step += 1;
 }
 
 MATCH void Battle_EnemyRecoilSlide(void) {
@@ -916,7 +916,7 @@ MATCH void Battle_EnemyRecoilApply(void) {
             g_BattleEffects[slot].detail.label = 3;
             g_BattleEffects[slot].palette      = 0;
         }
-        SELF(PartyMember)->sub.step = SELF(PartyMember)->sub.step + 1;
+        SELF(PartyMember)->sub.sub_step = SELF(PartyMember)->sub.sub_step + 1;
     }
     SELF(PartyMember)->pos.x.fixed -= SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed -= SELF(PartyMember)->vars[1];
@@ -925,7 +925,7 @@ MATCH void Battle_EnemyRecoilApply(void) {
 
 MATCH void Battle_EnemyRecoilWaitAnim(void) {
     if (Battle_IsEnemyBlockedOnce() != 0u) {
-        SELF(PartyMember)->sub.step += 1;
+        SELF(PartyMember)->sub.sub_step += 1;
         if ((g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_DEFENDING) != 0u) {
             Battle_RequestEnemyScript(8);
         } else {
@@ -936,7 +936,7 @@ MATCH void Battle_EnemyRecoilWaitAnim(void) {
 
 /* func_801E4760 */
 MATCH void Battle_EnemyRunDefeat(void) {
-    g_BattleEnemyDefeatStepHandlers[SELF(PartyMember)->sub.step]();
+    g_BattleEnemyDefeatStepHandlers[SELF(PartyMember)->sub.sub_step]();
 }
 
 /* func_801E47A4 */
@@ -944,15 +944,15 @@ MATCH void Battle_EnemyStartDefeatEffect(void) {
     PartyMember** scratch_slots;
     PartyMember*  work;
 
-    scratch_slots  = SP_PTR(PartyMember*, 0u);
-    work           = scratch_slots[0x11];
-    work->unk_48   = 2;
-    work           = scratch_slots[0x11];
-    work->scale.y  = 0x10000u;
-    work->scale.x  = 0x10000u;
-    work->vars[3]  = 0x666u;
-    work->vars[0]  = 0;
-    work->sub.step = 1;
+    scratch_slots      = SP_PTR(PartyMember*, 0u);
+    work               = scratch_slots[0x11];
+    work->unk_48       = 2;
+    work               = scratch_slots[0x11];
+    work->scale.y      = 0x10000u;
+    work->scale.x      = 0x10000u;
+    work->vars[3]      = 0x666u;
+    work->vars[0]      = 0;
+    work->sub.sub_step = 1;
 }
 
 /* Advances local-work fields +0x40/+0x44 by +0x0C and then +0x0C by
@@ -968,7 +968,7 @@ MATCH void Battle_EnemyGrowDefeat(void) {
         member->scale.y += member->vars[0];
         member->vars[0] += member->vars[3];
     } else {
-        member->sub.step = 2;
+        member->sub.sub_step = 2;
     }
 }
 
@@ -984,10 +984,10 @@ MATCH void Battle_EnemyFlashDefeat(void) {
     }
     GFX_PaletteFreeFadeTarget(SELF(void));
     GFX_PaletteAllocFade(SELF(void), 255, 255, 255, 0);
-    work                           = SELF(PartyMember);
-    work->vars[4]                  = -0x2000;
-    work->vars[1]                  = 0;
-    ((PartyMember*)work)->sub.step = 3;
+    work                               = SELF(PartyMember);
+    work->vars[4]                      = -0x2000;
+    work->vars[1]                      = 0;
+    ((PartyMember*)work)->sub.sub_step = 3;
 }
 
 /* advances the active local-work timers by adding +0x10 into +0x44
@@ -1009,7 +1009,7 @@ MATCH void Battle_EnemyShrinkDefeat(void) {
 
 /* func_801E4928 */
 MATCH void Battle_EnemyRunHPChange(void) {
-    g_BattleEnemyHPChangeStepHandlers[SELF(PartyMember)->sub.step]();
+    g_BattleEnemyHPChangeStepHandlers[SELF(PartyMember)->sub.sub_step]();
 }
 
 /* func_801E496C */
@@ -1036,7 +1036,7 @@ MATCH void Battle_EnemyApplyHPChange(void) {
         Battle_QueueAction(g_BattleCurrentEnemy->turn.hp_change, SELF(PartyMember)->slot);
     }
     Battle_IsEnemyBlocked();
-    SELF(PartyMember)->sub.step = SELF(PartyMember)->sub.step + 1;
+    SELF(PartyMember)->sub.sub_step = SELF(PartyMember)->sub.sub_step + 1;
 }
 
 /* func_801E4A50 */
@@ -1049,7 +1049,7 @@ MATCH void Battle_EnemyEndHPChange(void) {
         SELF(PartyMember)->header.mode = 2;
         SELF(PartyMember)->header.step = 0;
     }
-    SELF(PartyMember)->sub.step = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
 }
 
 /* func_801E4AE8 */

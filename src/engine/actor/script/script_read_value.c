@@ -20,8 +20,8 @@ MATCH s32 Script_ReadValue(u32 type) {
         case SCRIPT_TEST_VAR_3:
             return g_ScriptVars[3];
         case SCRIPT_TEST_SCENARIO_STATE:
-            /* FAKE: retail reads g_ScenarioState.state_04 as RecordKey. */
-            return (*(RecordKey*)&g_ScenarioState.state_04).sbyte;
+            /* FAKE: retail reads g_ScenarioState.step as RecordKey. */
+            return (*(RecordKey*)&g_ScenarioState.step).sbyte;
         case SCRIPT_TEST_CELL_TYPE:
             return g_GameCellType;
         case SCRIPT_TEST_SCENARIO_FLAG:

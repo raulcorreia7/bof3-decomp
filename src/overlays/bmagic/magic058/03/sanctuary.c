@@ -35,19 +35,19 @@ MATCH static void func_801EED30(void) {
     work->pos.x.fixed         = actor->pos.x.fixed;
     work->pos.y.fixed         = actor->pos.y.fixed;
     z                         = actor->pos.z.fixed;
-    work->param.tick          = 0;
+    work->param.timer         = 0;
     work->pos.z.fixed         = z;
     SELF(PartyMember)->header.mode += 1;
     slot                                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 63);
     g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
     g_BattleEffects[slot & BYTE_MASK].header.mode  = 0;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 /* func_801EEE78 */
 MATCH static void BMagic_SanctuaryMessage(void) {
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         func_801DE8C0(1, 0x3C, UI_MessageGetText(0x14U));
         SELF(PartyMember)->header.mode += 1;
     }
@@ -106,9 +106,9 @@ MATCH void func_801EF080(void) {
                 slot                                   = BMagic_AllocEffect();
                 BMAGIC_EFFECT_SLOTS[slot].target.party = g_BattleEffectBattler;
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i + 3;
+                BMAGIC_EFFECT_SLOTS[slot].param.timer  = i + 3;
                 BMAGIC_EFFECT_SLOTS[slot].arg.count    = j * 12 + 1;
-                g_BattleEffectBattler->param.tick += 1;
+                g_BattleEffectBattler->param.timer += 1;
             }
         }
     }
@@ -119,9 +119,9 @@ MATCH void func_801EF080(void) {
                 slot                                   = BMagic_AllocEffect();
                 BMAGIC_EFFECT_SLOTS[slot].target.party = g_BattleEffectBattler;
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
+                BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;
                 BMAGIC_EFFECT_SLOTS[slot].arg.count    = j * 12 + 1;
-                g_BattleEffectBattler->param.tick += 1;
+                g_BattleEffectBattler->param.timer += 1;
             }
         }
     }
@@ -153,14 +153,14 @@ MATCH static void BMagic_SanctuaryMoteWait(void) {
     if (count == 0) {
         work = SELF(PartyMember);
         /* kept: retail reloads the battler row at each access; a PartyMember* local changes the bytes. */
-        if (BATTLER_IS_PLAYER(work->param.tick)) {
-            work->pos.x.fixed = g_Game.members[work->param.tick].pos.x.fixed;
-            work->pos.y.fixed = g_Game.members[work->param.tick].pos.y.fixed;
-            work->pos.z.fixed = g_Game.members[work->param.tick].pos.z.fixed;
+        if (BATTLER_IS_PLAYER(work->param.timer)) {
+            work->pos.x.fixed = g_Game.members[work->param.timer].pos.x.fixed;
+            work->pos.y.fixed = g_Game.members[work->param.timer].pos.y.fixed;
+            work->pos.z.fixed = g_Game.members[work->param.timer].pos.z.fixed;
         } else {
-            work->pos.x.fixed = ENEMY_COMBATANT(work->param.tick).pos.x.fixed;
-            work->pos.y.fixed = ENEMY_COMBATANT(work->param.tick).pos.y.fixed;
-            work->pos.z.fixed = ENEMY_COMBATANT(work->param.tick).pos.z.fixed;
+            work->pos.x.fixed = ENEMY_COMBATANT(work->param.timer).pos.x.fixed;
+            work->pos.y.fixed = ENEMY_COMBATANT(work->param.timer).pos.y.fixed;
+            work->pos.z.fixed = ENEMY_COMBATANT(work->param.timer).pos.z.fixed;
         }
         SELF(PartyMember)->vars[0] = 16;
         SELF(PartyMember)->vars[3] = 16;
@@ -191,7 +191,7 @@ MATCH static void func_801EF61C(void) {
         timer         = member->timer - 1;
         member->timer = timer;
         if (timer == 0) {
-            g_BattleEffectBattler->param.tick -= 1;
+            g_BattleEffectBattler->param.timer -= 1;
             Actor_Clear();
         }
     }

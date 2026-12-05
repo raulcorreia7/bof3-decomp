@@ -6,7 +6,7 @@
 
 /* func_801F82F4 */
 MATCH static void Scene_ManorAreaPart1Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             Game_SetScriptActive();
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_048, 1);
@@ -14,16 +14,16 @@ MATCH static void Scene_ManorAreaPart1Run(void) {
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0xBE) {
-                    g_ScenarioState.step = 2;
+                    g_ScenarioState.sub_step = 2;
                 }
                 if (g_ScriptVars[0] == 0xBF) {
-                    g_ScenarioState.step = 5;
+                    g_ScenarioState.sub_step = 5;
                 }
             }
             break;
         case 2:
-            g_ScriptVars[0]      = 0;
-            g_ScenarioState.step = 3;
+            g_ScriptVars[0]          = 0;
+            g_ScenarioState.sub_step = 3;
             Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_AREA, 0x110000, 0x3E0000, 0x88);
             g_GamePrevSelection = 0x11;
             g_GameFlags |= 0x80;
@@ -60,16 +60,16 @@ MATCH static void Scene_ManorAreaPart1Run(void) {
 
 /* func_801F8538 */
 MATCH static void Scene_ManorAreaPart2Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[2] = 5;
             Scene_SetupParty(6);
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (g_ScriptVars[0] == 0x21) {
                 UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                g_ScenarioState.step = 2;
+                g_ScenarioState.sub_step = 2;
             }
             break;
         case 2:
@@ -80,9 +80,9 @@ MATCH static void Scene_ManorAreaPart2Run(void) {
             break;
         case 3:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[2]      = 0;
-                g_ScriptVars[0]      = 0;
-                g_ScenarioState.step = 4;
+                g_ScriptVars[2]          = 0;
+                g_ScriptVars[0]          = 0;
+                g_ScenarioState.sub_step = 4;
                 Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_AREA, TO_COORD(38), TO_COORD(25), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                 g_GamePrevSelection = 0x11;
                 g_GameFlags |= 0x80;

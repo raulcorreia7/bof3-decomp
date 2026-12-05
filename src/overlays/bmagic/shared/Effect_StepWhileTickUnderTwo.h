@@ -5,7 +5,7 @@ MATCH void Effect_StepWhileTickUnderTwo(void) {
     PartyMember* work;
 
     work = (PartyMember*)g_BattleEffectBattler;
-    if (work->param.tick < 2) {
+    if (work->param.timer < 2) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }

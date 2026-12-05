@@ -4,9 +4,9 @@
 MATCH void Effect_TickOnZeroTick(void) {
     PartyMember* work;
 
-    if (SELF(PartyMember)->param.tick == 0) {
-        work             = (PartyMember*)g_BattleEffectBattler;
-        work->param.tick = work->param.tick - 1;
+    if (SELF(PartyMember)->param.timer == 0) {
+        work              = (PartyMember*)g_BattleEffectBattler;
+        work->param.timer = work->param.timer - 1;
         Effect_Reset();
     }
 }

@@ -4,10 +4,10 @@
 /* Step script: camera-actor cuts, area changes and scene flags 0x11 to 0x16. */
 /* func_801F9F18 */
 MATCH void Scene_DragnierSurfaceRun(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x3A8000, 0x1F8000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (g_ScriptVars[0] == 7) {
@@ -19,13 +19,13 @@ MATCH void Scene_DragnierSurfaceRun(void) {
                     g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
                     g_SpawnedActors[D_801FBFEC].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[D_801FBFEC].layer          = 0x20;
-                    g_ScenarioState.step                       = 2;
+                    g_ScenarioState.sub_step                   = 2;
                 }
             }
             break;
         case 2:
             if (!(g_SpawnedActors[D_801FBFEC].header.flags & 1)) {
-                g_ScenarioState.step = 3;
+                g_ScenarioState.sub_step = 3;
                 g_ScriptVars[0]++;
             }
             break;
@@ -33,7 +33,7 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             if (g_ScriptVars[0] == 0xE) {
                 SYS_SetFlag(g_SceneFlags, 0x20);
                 Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x98000, 0x518000, 0x28);
-                g_ScenarioState.step = 4;
+                g_ScenarioState.sub_step = 4;
             }
             break;
         case 4:
@@ -41,20 +41,20 @@ MATCH void Scene_DragnierSurfaceRun(void) {
                 SYS_SetFlag(g_SceneFlags, 0x11);
                 SYS_SetFlag(g_SceneFlags, 0x21);
                 Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x350000, 0x330000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
-                g_GameRequestType    = GAME_NONE;
-                g_GamePrevSelection  = GAME_NONE;
-                g_ScenarioState.step = 5;
+                g_GameRequestType        = GAME_NONE;
+                g_GamePrevSelection      = GAME_NONE;
+                g_ScenarioState.sub_step = 5;
             }
             break;
         case 5:
             if (WINDOW_EFFECT_IDLE()) {
                 SYS_ClearFlag(g_SceneFlags, 0x20);
-                g_ScenarioState.timer_06 = 0x3C;
-                g_ScenarioState.step     = 6;
+                g_ScenarioState.timer    = 0x3C;
+                g_ScenarioState.sub_step = 6;
             }
             break;
         case 6:
-            if (--g_ScenarioState.timer_06 == 0) {
+            if (--g_ScenarioState.timer == 0) {
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_AreaCameraAngle.vx = -0x1CE;
@@ -69,12 +69,12 @@ MATCH void Scene_DragnierSurfaceRun(void) {
                     g_SpawnedActors[D_801FBFEC].vx             = 0;
                     g_SpawnedActors[D_801FBFEC].layer          = 0x3C;
                 }
-                g_ScenarioState.step = 7;
+                g_ScenarioState.sub_step = 7;
             }
             break;
         case 7:
             if (!(g_SpawnedActors[D_801FBFEC].header.flags & 1)) {
-                g_ScenarioState.step = 8;
+                g_ScenarioState.sub_step = 8;
                 g_ScriptVars[0]++;
             }
             break;
@@ -85,24 +85,24 @@ MATCH void Scene_DragnierSurfaceRun(void) {
                     g_SpawnedActors[D_801FBFEC].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[D_801FBFEC].type         = 0x81;
                 }
-                g_ScenarioState.step = 9;
+                g_ScenarioState.sub_step = 9;
             }
             break;
         case 9:
             if (g_ScriptVars[0] == 0xC) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                g_ScenarioState.step = 10;
+                g_ScenarioState.sub_step = 10;
             }
             break;
         case 10:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.timer_06 = 0x3C;
+                g_ScenarioState.timer    = 0x3C;
                 g_AreaDrawFlags          = 0;
-                g_ScenarioState.step     = 11;
+                g_ScenarioState.sub_step = 11;
             }
             break;
         case 11:
-            if (--g_ScenarioState.timer_06 == 0) {
+            if (--g_ScenarioState.timer == 0) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA13_020, 12);
             }
@@ -112,21 +112,21 @@ MATCH void Scene_DragnierSurfaceRun(void) {
                 SYS_SetFlag(g_SceneFlags, 0x22);
                 SYS_ClearFlag(g_SceneFlags, 0x21);
                 Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x90000, 0x4C0000, AREA_ENTRY_MAP_LOADING | FACING_DOWN);
-                g_GameEntryMode      = GAME_NONE;
-                g_GameRequestType    = GAME_NONE;
-                g_ScenarioState.step = 13;
+                g_GameEntryMode          = GAME_NONE;
+                g_GameRequestType        = GAME_NONE;
+                g_ScenarioState.sub_step = 13;
             }
             break;
         case 13:
             if (WINDOW_EFFECT_IDLE()) {
                 UI_ModeSet(UI_MODE_FADE_IN);
-                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-                g_ScenarioState.step = 14;
+                g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+                g_ScenarioState.sub_step = 14;
             }
             break;
         case 14:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.step = 15;
+                g_ScenarioState.sub_step = 15;
                 g_ScriptVars[0]++;
             }
             break;
@@ -134,8 +134,8 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             if (g_ScriptVars[0] == 0) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SceneFlags, 0x12);
-                g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
+                g_ScenarioState.sub_step = 0;
                 g_GameFlags |= 0x10;
             }
             break;
@@ -145,8 +145,8 @@ MATCH void Scene_DragnierSurfaceRun(void) {
         case 21:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
+                g_ScenarioState.sub_step = 0;
             }
             break;
         case 25:
@@ -157,7 +157,7 @@ MATCH void Scene_DragnierSurfaceRun(void) {
                 g_Game.members[2].pos.y.fixed      = g_ScriptWorkRecord->pos.y.fixed;
                 COORD_INT(g_Game.members[2].pos.z) = Area_HeightSample(g_Game.members[2].pos.x.fixed, g_Game.members[2].pos.y.fixed);
                 g_ScriptWorkRecord->header.flags   = 0;
-                g_ScenarioState.step               = 26;
+                g_ScenarioState.sub_step           = 26;
             }
             break;
         case 26:
@@ -165,10 +165,10 @@ MATCH void Scene_DragnierSurfaceRun(void) {
                 SYS_SetFlag(g_SceneFlags, 0x14);
                 SYS_ClearFlag(g_SceneFlags, 0x22);
                 Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x78000, 0x508000, 0x88);
-                g_GameEntryMode      = GAME_NONE;
-                g_GameRequestType    = GAME_NONE;
-                g_AreaDrawFlags      = 0;
-                g_ScenarioState.step = 27;
+                g_GameEntryMode          = GAME_NONE;
+                g_GameRequestType        = GAME_NONE;
+                g_AreaDrawFlags          = 0;
+                g_ScenarioState.sub_step = 27;
             }
             break;
         case 27:
@@ -181,12 +181,12 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 0x15);
                 Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0xC8000, 0x218000, 0x89);
-                g_ScenarioState.step = 29;
+                g_ScenarioState.sub_step = 29;
             }
             break;
         case 29:
             if (g_ScriptVars[0] == 0xA) {
-                g_ScenarioState.step = 30;
+                g_ScenarioState.sub_step = 30;
             }
             break;
         case 30:
@@ -194,8 +194,8 @@ MATCH void Scene_DragnierSurfaceRun(void) {
                 Game_ClearScriptActive();
                 g_GameFlags &= ~0x10;
                 SYS_SetFlag(g_SceneFlags, 0x16);
-                g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
+                g_ScenarioState.sub_step = 0;
             }
             break;
     }
