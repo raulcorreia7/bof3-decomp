@@ -1,1 +1,0 @@
-{"function": "exe/slus_004_22@0x80167428", "tried": "Aligned (difflib) distance of the 232-to-227-row form (ternary max with the run flag in a local): 190 to 222, so it is not kept in the source.", "first_diff": "0x80167438 beqz target: start block one instruction long", "score": "227 rows, aligned 222 (draft 190)"}
