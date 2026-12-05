@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 import attempts
 
 
@@ -50,3 +52,14 @@ def test_readers_take_the_main_table_and_the_branch_files(tmp_path) -> None:
         "a@0x00000001",
         "b@0x00000002",
     ]
+
+
+def test_a_row_already_recorded_is_refused(tmp_path) -> None:
+    main = file(tmp_path, row("a@0x00000001", "one", "pc", 3))
+    lane = tmp_path / "attempts" / "lane.jsonl"
+    with pytest.raises(ValueError, match="already recorded"):
+        attempts.add(lane, "a@0x00000001", "one", "pc", 3, attempts.read_lines(main))
+    attempts.add(lane, "a@0x00000001", "two", "pc", 3, attempts.read_lines(main))
+    with pytest.raises(ValueError, match="already recorded"):
+        attempts.add(lane, "a@0x00000001", "two", "pc", 3)
+    assert len(lane.read_text(encoding="utf-8").splitlines()) == 1

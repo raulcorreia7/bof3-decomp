@@ -7,17 +7,19 @@
 A row carries `function`, `tried`, `first_diff`, `score` in that order, in the spelling of the last
 row. A file per branch keeps two pull requests from appending to one file; the readers take
 `config/attempts.jsonl` and every file of `config/attempts/` together. `--score` writes a JSON number for a number, `null` for `null`, and the text otherwise.
+A row equal to one already recorded is refused: one row per distinct try.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-from bof3.adapters.attempts import DIR, read_lines, write_lines
+from bof3.adapters.attempts import DIR, PATH, read_lines, write_lines
 from bof3.attempts import Attempt, score, spelling
 from bof3.core.paths import ROOT
 
@@ -36,9 +38,24 @@ def branch_path() -> Path:
 REF = re.compile(r"^[^@\s]+@0x[0-9A-F]{8}$")
 
 
-def add(path: Path, function: str, tried: str, first_diff: str, value: object) -> int:
-    """Append one row and return its 1-based line."""
+def add(
+    path: Path,
+    function: str,
+    tried: str,
+    first_diff: str,
+    value: object,
+    seen: list[str] | None = None,
+) -> int:
+    """Append one row and return its 1-based line; raise ValueError when `seen` or `path` holds it."""
     lines = read_lines(path)
+    row = {
+        "function": function,
+        "tried": tried,
+        "first_diff": first_diff,
+        "score": value,
+    }
+    if any(json.loads(line) == row for line in [*(seen or []), *lines]):
+        raise ValueError(f"{function}: this row is already recorded")
     lines.append(
         spelling(
             Attempt(function, tried, first_diff, value), lines[-1] if lines else None
@@ -80,7 +97,18 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
     args.path = args.path or branch_path()
-    line = add(args.path, args.function, args.tried, args.first_diff, score(args.score))
+    try:
+        line = add(
+            args.path,
+            args.function,
+            args.tried,
+            args.first_diff,
+            score(args.score),
+            read_lines(ROOT / PATH),
+        )
+    except ValueError as error:
+        print(f"attempts: {error}", file=sys.stderr)
+        return 1
     print(f"{shown(args.path)}:{line}: {args.function}")
     return 0
 
