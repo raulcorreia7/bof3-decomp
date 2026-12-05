@@ -40,7 +40,7 @@ MATCH void BMagic_BurstFlareUpdate(void) {
     StepHandlers5 handlers;
 
     handlers = g_BMagicBurstFlareStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
     if (SELF(PartyMember)->header.flags & 0x1 && SELF(PartyMember)->header.step != 0) {
         BMagic_BurstDrawGlow();
         BMagic_BurstDrawRays(0, SELF(PartyMember)->arg.count);

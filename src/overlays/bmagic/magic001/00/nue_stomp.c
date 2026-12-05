@@ -223,7 +223,7 @@ MATCH void BMagic_NueStompJumpTask(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicNueStompJumpStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* Copy the active battler into a new effect as BMagic_NueStompStart does. */

@@ -6,7 +6,7 @@ MATCH void BMagic_SkillStrikeGrowUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC04;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EED5C */
@@ -51,7 +51,7 @@ MATCH void BMagic_SkillStrikeGlowUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC14;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EF0B8 */
@@ -99,7 +99,7 @@ MATCH void BMagic_SkillStrikeDashUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC20;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EF3F0 */
@@ -153,7 +153,7 @@ MATCH void BMagic_SkillStrikeGrowUpdate_801EF75C(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC30;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EF7C8 */
@@ -195,7 +195,7 @@ MATCH void BMagic_SkillStrikeThreeBlowsUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicSkillStrikeThreeBlowsStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
@@ -239,7 +239,7 @@ MATCH void BMagic_SkillStrikeUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicSkillStrikeModeHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EFD90 */
@@ -503,7 +503,7 @@ MATCH void BMagic_SkillStrikeEffectUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = g_BMagicSkillStrikeStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
 /* func_801F09D0 */

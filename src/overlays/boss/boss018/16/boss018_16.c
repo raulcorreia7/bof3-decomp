@@ -57,7 +57,7 @@ MATCH void Boss_DoNothing_800C19E0(void) {
 
 /* func_800C19E8 */
 MATCH void func_800C19E8(void) {
-    SYS_DISPATCH_TASK(D_800C2CE8, 1, g_Self);
+    SYS_DISPATCH_TASK(D_800C2CE8, mode, g_Self);
 }
 
 MATCH static void func_800C1A2C(void) {
@@ -105,7 +105,7 @@ MATCH void Boss_DoNothing_800C1B7C(void) {
 
 /* func_800C1B84 */
 MATCH static void Boss_RunMode2(void) {
-    SYS_DISPATCH_TASK(D_800C2D24, 1, g_Self);
+    SYS_DISPATCH_TASK(D_800C2D24, mode, g_Self);
 }
 
 MATCH static void func_800C1BC8(void) {
@@ -180,7 +180,7 @@ MATCH void func_800C1DC4(void) {
 
 /* func_800C1EE4 */
 MATCH static void Boss_RunStep_800C1EE4(void) {
-    SYS_DISPATCH_TASK(D_800C2D94, 2, g_Self);
+    SYS_DISPATCH_TASK(D_800C2D94, step, g_Self);
 }
 
 MATCH static void func_800C1F28(void) {

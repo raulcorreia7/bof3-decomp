@@ -59,7 +59,7 @@ MATCH static void BMagic_NotingStart(void) {
 
 /* func_801EF004 */
 MATCH void BMagic_NotingTargetRun(void) {
-    SYS_DISPATCH_TASK(g_BMagicNotingTargetStepHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicNotingTargetStepHandlers, step, g_Self);
 }
 
 /* func_801EF048 */
@@ -128,7 +128,7 @@ MATCH void BMagic_NotingTargetFadeDown(void) {
 
 /* func_801EF4E0 */
 MATCH void BMagic_NotingSparkleRun(void) {
-    SYS_DISPATCH_TASK(D_801EF8B4, 1, g_Self);
+    SYS_DISPATCH_TASK(D_801EF8B4, mode, g_Self);
 }
 
 /* func_801EF524 */

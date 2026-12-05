@@ -198,7 +198,7 @@ MATCH static void Boss_BeydPickEnemyScript(void) {
 
 /* func_800C1EC8 */
 MATCH static void Boss_RunStepEnemy3(void) {
-    SYS_DISPATCH_TASK(g_BossEnemy3StepHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossEnemy3StepHandlers, step, g_Self);
 }
 
 /* func_800C1F0C */
@@ -230,7 +230,7 @@ MATCH void Boss_BeydApplyHit(void) {
 
 /* func_800C2030 */
 MATCH static void Boss_RunStep4(void) {
-    SYS_DISPATCH_TASK(g_BossBeydStepHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossBeydStepHandlers, step, g_Self);
 }
 
 /* func_800C2074 */

@@ -8,7 +8,7 @@ static bool func_801EF70C(EnemyBattler* enemy);
 MATCH static void BMagic_AuraBreathTask(void) {
     Callback handlers[2] = {func_801EEC5C, func_801EEDB8};
 
-    SYS_DISPATCH_TASK(handlers, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
 MATCH static void func_801EEC5C(void) {

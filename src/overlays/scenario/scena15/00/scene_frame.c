@@ -239,7 +239,7 @@ MATCH static void Scene_DrawDarkenLayer(void) {
 
 /* func_801F7AA8 */
 MATCH static void Scene_RunActorMode_801F7AA8(void) {
-    SYS_DISPATCH_TASK(D_801FE5A0, 1, g_Self);
+    SYS_DISPATCH_TASK(D_801FE5A0, mode, g_Self);
 }
 
 void Scene_GlowFollow(void);
@@ -413,7 +413,7 @@ MATCH static void Scene_GlowProject(Vec2U16* out) {
 
 /* func_801F8488 */
 MATCH static void Scene_RunActorMode_801F8488(void) {
-    SYS_DISPATCH_TASK(D_801FE5B0, 1, g_Self);
+    SYS_DISPATCH_TASK(D_801FE5B0, mode, g_Self);
 }
 
 /* The statements of Scene_PartySetup and func_801F87F8, byte-identical twins: set +0x29 of every party battler row to 3, clear the three tint bytes of the current work and move it to step 1. */
@@ -500,7 +500,7 @@ MATCH static void Scene_TintPartyExceptRyu(void) {
 
 /* func_801F87B4 */
 MATCH static void Scene_RunActorMode_801F87B4(void) {
-    SYS_DISPATCH_TASK(D_801FE5C0, 1, g_Self);
+    SYS_DISPATCH_TASK(D_801FE5C0, mode, g_Self);
 }
 
 MATCH void func_801F87F8(void) {
@@ -561,7 +561,7 @@ MATCH static void func_801F8958(void) {
 
 /* func_801F8A5C */
 MATCH static void Scene_RunActorMode_801F8A5C(void) {
-    SYS_DISPATCH_TASK(D_801FE5CC, 1, g_Self);
+    SYS_DISPATCH_TASK(D_801FE5CC, mode, g_Self);
 }
 
 MATCH void Scene_BandStart(void) {

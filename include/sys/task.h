@@ -14,4 +14,16 @@ typedef struct TaskHeader {
 
 ASSERT_SIZE(TaskHeader, 0x03);
 
+/* The bytes of a task record a dispatch indexes by: mode and step in the header, then the third
+ * state byte, then the variant a battle task's spawner picked. */
+typedef struct TaskBytes {
+    u8 flags;
+    u8 mode;
+    u8 step;
+    u8 sub_step;
+    u8 variant;
+} TaskBytes;
+
+ASSERT_SIZE(TaskBytes, 0x05);
+
 #endif

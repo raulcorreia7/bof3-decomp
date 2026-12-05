@@ -5,7 +5,7 @@
 
 /* func_801CE82C */
 MATCH void PlChar_RunLinkSlotMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharLinkSlotModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharLinkSlotModeHandlers, step, g_Self);
 }
 
 /* func_801CE870 */
@@ -19,7 +19,7 @@ MATCH void PlChar_StartFreeFacing(void) {
 
 /* func_801CEC1C */
 MATCH void PlChar_RunRyuAdultRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteModeHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartNearestFacingTurn.h"

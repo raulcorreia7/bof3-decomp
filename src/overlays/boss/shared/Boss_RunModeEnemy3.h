@@ -1,4 +1,4 @@
 /* Shared by 4 units; verify every image after a change. */
 MATCH static void Boss_RunModeEnemy3(void) {
-    SYS_DISPATCH_TASK(g_BossEnemy3ModeHandlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossEnemy3ModeHandlers, mode, g_Self);
 }

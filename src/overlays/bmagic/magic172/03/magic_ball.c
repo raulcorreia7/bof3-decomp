@@ -14,7 +14,7 @@ static void BMagic_MagicBallDrawTrail(void);
 MATCH static void BMagic_MagicBallUpdate(void) {
     Callback handlers[2] = {BMagic_MagicBallInit, Effect_MarkDamagedOnZeroTick};
 
-    SYS_DISPATCH_TASK(handlers, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
 /* func_801EEC5C */

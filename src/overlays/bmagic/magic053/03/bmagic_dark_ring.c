@@ -9,7 +9,7 @@
 
 /* func_801EFD50 */
 MATCH void BMagic_DispatchEffectModeAt6(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
 }
 
 /* BMagic_LavaburstRecordRun */

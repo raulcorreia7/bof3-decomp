@@ -35,7 +35,7 @@ static void Effect_SparkleDrawWedges(u16 angle, u16 radius);
 
 /* func_801EF724 */
 MATCH void BMagic_DispatchEffectModeAt1(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 1, D_801F21F0);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), mode, D_801F21F0);
 }
 
 /* func_801EF768 */

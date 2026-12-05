@@ -45,7 +45,7 @@ MATCH void BMagic_FireblastDrawShadow(void) {
 
 /* func_801EF7FC */
 MATCH void BMagic_FireblastSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicFireblastSlotModeHandlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicFireblastSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EF840 */

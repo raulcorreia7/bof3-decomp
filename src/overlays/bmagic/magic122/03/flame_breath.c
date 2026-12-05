@@ -7,7 +7,7 @@ void BMagic_FlameBreathStart(void);
 /* func_801EEC04 */
 MATCH static void BMagic_FlameBreathTask(void) {
     Callback handlers[2] = {BMagic_FlameBreathStart, func_801EEDFC};
-    SYS_DISPATCH_TASK(handlers, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
 /* func_801EEC5C */

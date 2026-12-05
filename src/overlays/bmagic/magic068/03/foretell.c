@@ -282,7 +282,7 @@ MATCH static void BMagic_ForetellDrawTiles(void) {
 
 /* func_801EF780 */
 MATCH static void BMagic_DispatchEffectStepAt1(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, step, g_Self);
 }
 
 /* func_801EF7C4 */

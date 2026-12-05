@@ -432,7 +432,7 @@ MATCH static void BMagic_ShadowBreathDrawOrb(void) {
 
 /* func_801F091C */
 MATCH static void BMagic_ShadowBreathMoteDispatch(void) {
-    SYS_DISPATCH_TASK(g_BMagicShadowBreathMoteModeHandlers, 1, g_BMagicShadowBreathMote);
+    SYS_DISPATCH_TASK(g_BMagicShadowBreathMoteModeHandlers, mode, g_BMagicShadowBreathMote);
 }
 
 /* func_801F0960 */

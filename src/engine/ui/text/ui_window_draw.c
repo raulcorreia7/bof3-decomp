@@ -221,10 +221,7 @@ NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 
     bottom = y + height;
     GFX_DrawLine(left, y + corner[0], left, bottom - (corner[2] + 1), r, g, b, mode_a);
     if ((s16)corner[0] != 0) {
-        /* FAKE: the block doubles this call's x reference so x (8 refs) ranks above the widened first mode (5 refs) for a saved register; pure C best 104 rows. */
-        do {
-            GFX_DrawLine(left, bottom - (corner[2] + 1), x + corner[2], bottom, r, g, b, mode_b);
-        } while (0);
+        GFX_DrawLine(left, bottom - (corner[2] + 1), x + corner[2], bottom, r, g, b, mode_b);
     }
     right = x + width;
     GFX_DrawLine(x + corner[2], bottom, right - (corner[3] + 1), bottom, r, g, b, mode_b);
@@ -237,7 +234,10 @@ NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 
     }
     GFX_DrawLine(right - corner[1], y, x + (corner[0] + 1), y, r, g, b, mode_a);
     if ((s16)corner[3] != 0) {
-        GFX_DrawLine(x + (corner[0] + 1), y, left, y + corner[0], r, g, b, mode_a);
+        /* FAKE: the block doubles this call's y reference so y (9 refs) takes a saved register before x (8), as retail; pure C best 104 rows. */
+        do {
+            GFX_DrawLine(x + (corner[0] + 1), y, left, y + corner[0], r, g, b, mode_a);
+        } while (0);
     }
 }
 #else

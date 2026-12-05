@@ -65,7 +65,7 @@ MATCH void Boss_DoNothing_800C1A4C(void) {
 
 /* func_800C1A54 */
 MATCH static void Boss_RunModeEnemy3(void) {
-    SYS_DISPATCH_TASK(g_BossModeEnemy3Handlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeEnemy3Handlers, mode, g_Self);
 }
 
 /* func_800C1A98 */

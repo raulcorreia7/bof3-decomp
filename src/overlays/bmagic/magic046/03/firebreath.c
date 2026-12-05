@@ -62,7 +62,7 @@ MATCH static void BMagic_FirebreathBreathRun(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC00.steps;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
 /* func_801EF014 */

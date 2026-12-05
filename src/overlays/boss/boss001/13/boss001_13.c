@@ -24,7 +24,7 @@ MATCH static void Boss_EndDefeat2(void) {
 
 /* func_800C1980 */
 MATCH static void Boss_RunStep_800C1980(void) {
-    SYS_DISPATCH_TASK(D_800C2204, 2, g_Self);
+    SYS_DISPATCH_TASK(D_800C2204, step, g_Self);
 }
 
 MATCH void func_800C19C4(void) {
@@ -76,7 +76,7 @@ MATCH void Boss_DoNothing_800C1B38(void) {
 
 /* func_800C1B40 */
 MATCH void func_800C1B40(void) {
-    SYS_DISPATCH_TASK(D_800C221C, 1, g_Self);
+    SYS_DISPATCH_TASK(D_800C221C, mode, g_Self);
 }
 
 /* func_800C1B84 */
@@ -93,7 +93,7 @@ MATCH static void Boss_EndDefeat(void) {
 
 /* func_800C1CA0 */
 MATCH static void Boss_RunStep3(void) {
-    SYS_DISPATCH_TASK(g_BossStep3Handlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossStep3Handlers, step, g_Self);
 }
 
 MATCH void func_800C1CE4(void) {

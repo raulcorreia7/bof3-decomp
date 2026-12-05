@@ -13,7 +13,7 @@ MATCH static void Area_SparkRunMode(void) {
     /* Retail reads the handler record from the entry $v0; the uninitialised local reads it. */
     u8* entity;
 
-    SYS_DISPATCH_TASK(D_8011818C, 1, entity);
+    SYS_DISPATCH_TASK(D_8011818C, mode, entity);
 }
 
 /* func_80117048 */
@@ -168,7 +168,7 @@ MATCH void Area_SparkDrift(void) {
 
 /* func_80117610 */
 MATCH static void Area_ShardsRun(void) {
-    SYS_DISPATCH_TASK(D_8011819C, 1, g_Self);
+    SYS_DISPATCH_TASK(D_8011819C, mode, g_Self);
     Area_ShardsDraw();
 }
 

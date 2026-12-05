@@ -164,7 +164,7 @@ MATCH void Shisu_TurnToppingRight(void) {
 
 /* func_801D2F9C */
 MATCH void Menu_RunShisuTask(void) {
-    SYS_DISPATCH_TASK(g_ShisuTaskStepHandlers, 2, g_UIPanelCurrent);
+    SYS_DISPATCH_TASK(g_ShisuTaskStepHandlers, step, g_UIPanelCurrent);
 }
 
 /* func_801D2FE0 */

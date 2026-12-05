@@ -6,7 +6,7 @@ MATCH void BMagic_HowlingTask(void) {
     StepHandlers4 table;
 
     table = g_BMagicHowlingStepHandlers;
-    SYS_DISPATCH_TASK(table.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }
 
 /* Spawns one effect slot per living battler on the selected side, marks each slot busy, and otherwise applies the encounter 0x37 damage flags and advances the local work. */

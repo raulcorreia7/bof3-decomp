@@ -45,7 +45,7 @@ MATCH void BMagic_WallOfFireDrawShadow(void) {
 
 /* func_801EF510 */
 MATCH void BMagic_WallOfFireSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicWallOfFireSlotModeHandlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicWallOfFireSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EF554 */

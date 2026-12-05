@@ -23,7 +23,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 #include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH void func_800C18FC(void) {
-    SYS_DISPATCH_TASK(D_800C2714, 3, g_Self);
+    SYS_DISPATCH_TASK(D_800C2714, sub_step, g_Self);
 }
 
 MATCH void func_800C1940(void) {

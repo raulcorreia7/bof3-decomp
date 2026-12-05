@@ -13,7 +13,7 @@ static void BMagic_IntimidateDrawImpactBurst(void);
 MATCH static void BMagic_IntimidateUpdate(void) {
     Callback handlers[2] = {BMagic_IntimidateInit, Effect_MarkDamagedOnZeroTick};
 
-    SYS_DISPATCH_TASK(handlers, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
 /* func_801EEC5C */

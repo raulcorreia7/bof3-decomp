@@ -31,11 +31,11 @@ MATCH static void Boss_InitEnemyScript(void) {
 #include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void func_800C18E4(void) {
-    SYS_DISPATCH_TASK(D_800C26A8, 3, g_Self);
+    SYS_DISPATCH_TASK(D_800C26A8, sub_step, g_Self);
 }
 
 MATCH void func_800C1928(void) {
-    SYS_DISPATCH_TASK(D_800C26B0, 4, g_Self);
+    SYS_DISPATCH_TASK(D_800C26B0, variant, g_Self);
 }
 
 MATCH void func_800C196C(void) {

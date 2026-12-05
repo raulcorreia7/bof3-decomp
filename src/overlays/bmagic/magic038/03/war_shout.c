@@ -219,7 +219,7 @@ MATCH static void BMagic_WarShoutMoteFade(void) {
 
 /* func_801EF8B8 */
 MATCH static void BMagic_DispatchEffectStepAt11(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), step, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_QueueEntry.h"

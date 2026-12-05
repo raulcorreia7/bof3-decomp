@@ -9,7 +9,7 @@ static void BMagic_DrawDragonBreath(void);
 /* func_801EEC04 */
 MATCH static void BMagic_DragonBreathTask(void) {
     Callback handlers[2] = {BMagic_DragonBreathStart, func_801EEE08};
-    SYS_DISPATCH_TASK(handlers, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
 /* func_801EEC5C */
@@ -64,7 +64,7 @@ MATCH static void BMagic_DragonBreathStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH static void BMagic_UpdateDragonBreath(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x7) == 0) {
             SELF(PartyMember)->unk_5D = RANDOM_MASK(1);

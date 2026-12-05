@@ -111,13 +111,14 @@ NON_MATCHING void Area_DrawGridActors(void) {
     s32  merged;
     s32  limit;
     s32  panel;
-    s32  key;
+    s16  key;
     u8*  a2;
     u8*  a3;
     u8*  obj;
     u32  word;
     s32  first;
     u32  packet;
+    u32  cell;
     s8   rows;
     s8   row;
     s8   other;
@@ -177,21 +178,21 @@ NON_MATCHING void Area_DrawGridActors(void) {
             word = g_AreaCellPackets[packet_index];
             if ((((word >> 0x18) == layer) && (packet_index < g_AreaCellPacketCount) && (OBJ_KEY(actor) >= (word >> 0x10))) || (actor == g_AreaGridActorCount)) {
                 if (g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) {
-                    packet = packet_index;
-                    CatPrim(g_GfxOTHeads[g_AreaDrawMode], &g_AreaCellPrims[g_AreaCellPackets[packet] & 0xFFF][g_GfxBufferIndex]);
-                    g_GfxOTHeads[g_AreaDrawMode] = (u32*)&g_AreaCellPrims[g_AreaCellPackets[packet] & 0xFFF][g_GfxBufferIndex];
+                    cell = packet_index;
+                    CatPrim(g_GfxOTHeads[g_AreaDrawMode], &g_AreaCellPrims[g_AreaCellPackets[cell] & 0xFFF][g_GfxBufferIndex]);
+                    g_GfxOTHeads[g_AreaDrawMode] = (u32*)&g_AreaCellPrims[g_AreaCellPackets[cell] & 0xFFF][g_GfxBufferIndex];
                 }
                 packet_index += 1;
             }
+            actor_key   = OBJ_KEY(actor);
             packet      = packet_index;
             packet_slot = &g_AreaCellPackets[packet];
-            actor_key   = OBJ_KEY(actor);
             rows        = 0;
             merged      = actor_key < *(u16*)((u8*)packet_slot + 2);
             while (merged || (packet == g_AreaCellPacketCount)) {
                 obj = OBJ(actor);
                 key = *(u16*)(obj + 0x32);
-                if ((((u32)(key << 0x10)) >> 0x18) != layer) {
+                if ((u8)(key >> 8) != layer) {
                     break;
                 }
                 if (!(actor < g_AreaGridActorCount)) {
@@ -201,7 +202,7 @@ NON_MATCHING void Area_DrawGridActors(void) {
                     if (g_AreaDrawMode != GFX_LAYER_BATTLE_SCENE) {
                         break;
                     }
-                    if ((s16)actor_key != (s16)key) {
+                    if ((s16)actor_key != key) {
                         break;
                     }
                 }

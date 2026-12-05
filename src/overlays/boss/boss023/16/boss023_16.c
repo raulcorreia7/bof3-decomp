@@ -7,7 +7,7 @@ static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
 MATCH void func_800C1804(void) {
-    SYS_DISPATCH_TASK((Callback*)&D_800C1A70, 1, g_Self);
+    SYS_DISPATCH_TASK((Callback*)&D_800C1A70, mode, g_Self);
 }
 
 MATCH static void func_800C1848(void) {
