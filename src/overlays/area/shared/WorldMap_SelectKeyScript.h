@@ -11,7 +11,7 @@
                 full_scale          = 0x10000;        \
                 scratch             = SELF(Actor);    \
                 next_step           = 2;              \
-                scratch->vars[0]    = key;            \
+                scratch->args[0]    = key;            \
                 scratch->scale.x    = 0;              \
                 scratch->scale.y    = full_scale;     \
                 scratch->scale_flag = next_step;      \

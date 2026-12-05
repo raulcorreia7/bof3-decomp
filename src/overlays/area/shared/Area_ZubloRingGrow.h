@@ -6,10 +6,10 @@ MATCH void Area_ZubloRingGrow(void) {
     u8     timer;
 
     work = SELF(Actor);
-    work->vars[1] += 0x1000000;
+    work->args[1] += 0x1000000;
     limit = work->vel.z + 0x8000000;
-    if (limit < work->vars[1]) {
-        work->vars[1] = limit;
+    if (limit < work->args[1]) {
+        work->args[1] = limit;
     }
     LOHU(SELF(Actor)->gravity) -= 0x200;
     Area_ZubloRingDrawColumn();

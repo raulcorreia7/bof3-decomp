@@ -103,8 +103,8 @@ MATCH static void Scene_Scenario15OrbSparkle(void) {
         SELF(Actor)->vel.x       = 0;
         SELF(Actor)->vel.y       = 0;
         SELF(Actor)->vel.z       = 0;
-        SELF(Actor)->vars[0]     = origin_x;
-        SELF(Actor)->vars[1]     = origin_y;
+        SELF(Actor)->args[0]     = origin_x;
+        SELF(Actor)->args[1]     = origin_y;
         SELF(Actor)->gravity     = origin_z;
         SELF(Actor)->angle.x     = (0x2F8000 - SELF(Actor)->angle.x) >> 7;
         SELF(Actor)->angle.y     = (0x278000 - SELF(Actor)->angle.y) >> 7;
@@ -137,18 +137,18 @@ MATCH static void Scene_Scenario15OrbFly(void) {
     }
     Scene_Scenario15OrbDrawSparks();
     Scene_Scenario15OrbDrawShards();
-    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->vars[0], &SELF(Actor)->pos.x, 0x40);
+    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, 0x40);
 
     work = SELF(Actor);
     work->vel.x += work->angle.x;
     work->vel.y += work->angle.y;
     work->vel.z += work->angle.z;
-    work->vars[0] += work->vel.x;
-    work->vars[1] += work->vel.y;
+    work->args[0] += work->vel.x;
+    work->args[1] += work->vel.y;
     work->gravity += work->vel.z;
-    if (work->vars[0] <= 0x2F7FFF) {
-        work->vars[0] = 0x2F8000;
-        work->vars[1] = 0x278000;
+    if (work->args[0] <= 0x2F7FFF) {
+        work->args[0] = 0x2F8000;
+        work->args[1] = 0x278000;
         work->gravity = TO_COORD(3840);
     }
 
@@ -156,8 +156,8 @@ MATCH static void Scene_Scenario15OrbFly(void) {
     timer              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = timer;
     if (timer == 0) {
-        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vars[0]);
-        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->vars[1]);
+        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->args[0]);
+        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->args[1]);
         Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
         spin = &g_WorldSpins[16];
         i    = 16;
@@ -166,8 +166,8 @@ MATCH static void Scene_Scenario15OrbFly(void) {
             i++;
             spin++;
         } while (i < 32);
-        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vars[0]);
-        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->vars[1]);
+        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->args[0]);
+        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->args[1]);
         Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
         SELF(Actor)->timer = 0x80;
         SELF(Actor)->header.mode++;
@@ -178,17 +178,17 @@ MATCH static void Scene_Scenario15OrbFly(void) {
 MATCH static void Scene_Scenario15OrbFlyWait(void) {
     if ((SELF(Actor)->work[3]++ & 0x3) == 0) {
         Scene_Scenario15OrbSpawnSpark();
-        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vars[0]);
-        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->vars[1]);
+        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->args[0]);
+        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->args[1]);
         Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
         Scene_Scenario15OrbSpawnSpark();
-        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vars[0]);
-        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->vars[1]);
+        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->args[0]);
+        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->args[1]);
         Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
     }
     Scene_Scenario15OrbDrawSparks();
     Scene_Scenario15OrbDrawShards();
-    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->vars[0], &SELF(Actor)->pos.x, 0x40);
+    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, 0x40);
     if (g_ScriptVars[0] == 0x17) {
         SELF(Actor)->work[0] = 0x80;
         SELF(Actor)->timer   = 8;
@@ -204,7 +204,7 @@ MATCH static void Scene_Scenario15OrbFade(void) {
     SELF(Actor)->screen_x -= 0x10;
     SELF(Actor)->work[0] -= 8;
     Scene_Scenario15OrbDrawSparks();
-    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->vars[0], &SELF(Actor)->pos.x, SELF(Actor)->work[0]);
+    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, SELF(Actor)->work[0]);
     remaining          = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = remaining;
     if (!(remaining & BYTE_MASK)) {

@@ -281,7 +281,7 @@ MATCH void func_801F36E8(void) {
     SELF(Actor)->pos.x.fixed      = TO_COORD(36);
     SELF(Actor)->pos.y.fixed      = TO_COORD(65) + COORD_HALF;
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(65) + COORD_HALF);
-    SELF(Actor)->vars[0]          = 0;
+    SELF(Actor)->args[0]          = 0;
     SELF(Actor)->tint.bytes.flags = 0x3D;
     SELF(Actor)->header.mode      = 1;
     work                          = SELF(Actor);
@@ -301,11 +301,11 @@ MATCH void Area_ZombieDragonDiscGrow(void) {
     SELF(Actor)->screen_x = screen[0];
     screen_y              = screen[1];
     SELF(Actor)->screen_y = screen_y;
-    GFX_DrawShadedDisc(SELF(Actor)->screen_x, (s16)screen_y, SELF(Actor)->vars[0], 0xFF, SELF(Actor)->tint.bytes.flags);
+    GFX_DrawShadedDisc(SELF(Actor)->screen_x, (s16)screen_y, SELF(Actor)->args[0], 0xFF, SELF(Actor)->tint.bytes.flags);
     task = SELF(Actor);
     task->tint.bytes.flags += 2;
-    task->vars[0] += 5;
-    if (SELF(Actor)->vars[0] >= 0x191) {
+    task->args[0] += 5;
+    if (SELF(Actor)->args[0] >= 0x191) {
         SELF(Actor)->timer = 0xF;
         SELF(Actor)->header.mode += 1;
     }
@@ -320,7 +320,7 @@ MATCH void Area_ZombieDragonDiscHold(void) {
     SELF(Actor)->screen_x = D_1F800034[0];
     y                     = D_1F800034[1];
     SELF(Actor)->screen_y = y;
-    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->vars[0], 0xFF, 0xFF);
+    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->args[0], 0xFF, 0xFF);
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if ((timer & BYTE_MASK) == 0) {
         Actor* task;
@@ -342,13 +342,13 @@ MATCH void Area_ZombieDragonDiscShrink(void) {
     SELF(Actor)->screen_x = D_1F800034[0];
     y                     = D_1F800034[1];
     SELF(Actor)->screen_y = y;
-    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->vars[0], 0xFF, SELF(Actor)->tint.bytes.flags);
+    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->args[0], 0xFF, SELF(Actor)->tint.bytes.flags);
     Area_DrawScreenTint();
     Area_ZombieDragonRefreshSprites();
     task = SELF(Actor);
     task->tint.bytes.flags -= 2;
-    task->vars[0] -= 0xA;
-    if (SELF(Actor)->vars[0] <= 0) {
+    task->args[0] -= 0xA;
+    if (SELF(Actor)->args[0] <= 0) {
         g_ScriptVars[0]++;
         SELF(Actor)->header.mode++;
     }

@@ -217,8 +217,8 @@ MATCH void func_801F35B0(void) {
         task->timer   = 0;
         task->vel.x   = 40960;
         task->vel.y   = 45056;
-        task->vars[0] = 0;
-        task->vars[1] = 0;
+        task->args[0] = 0;
+        task->args[1] = 0;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -235,10 +235,10 @@ MATCH void Area_DeisRayBlast(void) {
     }
     Area_DeisDrawRing(&SELF(Actor)->pos, SELF(Actor)->vel.x, SELF(Actor)->vel.y);
     work = SELF(Actor);
-    work->vars[0] += 128;
-    work->vars[1] += 140;
-    work->vel.x -= work->vars[0];
-    work->vel.y -= work->vars[1];
+    work->args[0] += 128;
+    work->args[1] += 140;
+    work->vel.x -= work->args[0];
+    work->vel.y -= work->args[1];
     if (work->vel.x < 0) {
         work->vel.x = 0;
     }
@@ -354,13 +354,13 @@ MATCH void Area_DeisBurstFly(void) {
     }
     Area_UpdateSpawnSlots();
     Area_DeisBurstDrawShards();
-    Area_DrawYellowLine(&SELF(Actor)->vars[0], &SELF(Actor)->pos.x, 0x40);
+    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, 0x40);
     task = SELF(Actor);
     task->vel.x -= 0x800;
     task->vel.y -= 0x200;
-    task->vars[0] += task->vel.x;
+    task->args[0] += task->vel.x;
     task->work[0] -= 4;
-    task->vars[1] += task->vel.y;
+    task->args[1] += task->vel.y;
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         SELF(Actor)->timer = 128;
@@ -379,7 +379,7 @@ MATCH void Area_DeisBurstFlyWait(void) {
     }
     Area_UpdateSpawnSlots();
     Area_DeisBurstDrawShards();
-    Area_DrawYellowLine(&SELF(Actor)->vars[0], &SELF(Actor)->pos.x, 0x40);
+    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, 0x40);
     if (*g_ScriptVars == 0x18) {
         SELF(Actor)->work[0] = 0x80;
         SELF(Actor)->timer   = 8;
@@ -395,7 +395,7 @@ MATCH void Area_DeisBurstFade(void) {
     SELF(Actor)->screen_x -= 0x10;
     SELF(Actor)->work[0] -= 8;
     Area_UpdateSpawnSlots();
-    Area_DrawYellowLine(&SELF(Actor)->vars[0], &SELF(Actor)->pos.x, SELF(Actor)->work[0]);
+    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, SELF(Actor)->work[0]);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         Actor_Clear();

@@ -26,8 +26,8 @@ MATCH void Party_LeaderStart(void) {
     work           = SELF(Actor);
     work->timer    = 0;
     work2          = SELF(Actor);
-    work->vars[0]  = 0;
-    work->vars[1]  = 0;
+    work->args[0]  = 0;
+    work->args[1]  = 0;
     work->gravity  = 0;
     work2->counter = 0;
 

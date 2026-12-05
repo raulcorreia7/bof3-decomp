@@ -5829,7 +5829,8 @@ next_column:
         } else {
             fish->roll_90 = roll;
         }
-        ROW_VALUE  = FISH_TYPES[SELF(Actor)->work[3] * FISHING_TYPE_STRIDE] * (ROW_ROLL * 10 / LIMIT_TABLE[SELF(Actor)->work[3] * FISHING_TYPE_STRIDE]) / 10;
+        /* FAKE: the type offset goes through walk; the permuter found it brings the frame to retail 0x30. */
+        ROW_VALUE  = FISH_TYPES[SELF(Actor)->work[3] * FISHING_TYPE_STRIDE] * (ROW_ROLL * 10 / LIMIT_TABLE[walk = SELF(Actor)->work[3] * FISHING_TYPE_STRIDE]) / 10;
         ROW_VALUE2 = ROW_VALUE;
         type       = SELF(Actor)->work[3];
         if (type != 0x15 && ROW_ROLL == LIMIT_TABLE[type * FISHING_TYPE_STRIDE]) {
