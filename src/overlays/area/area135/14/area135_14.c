@@ -26,7 +26,7 @@ MATCH void func_801F2CD0(void) {
     s32    value;
 
     actor                    = SELF(Actor);
-    value                    = g_PartyActors[actor->vars[0]].range_54.raw;
+    value                    = g_PartyActors[actor->args[0]].range_54.raw;
     actor->timer             = 0;
     actor->range_54.raw      = value;
     SELF(Actor)->header.mode = 1;
@@ -46,7 +46,7 @@ MATCH void func_801F2D20(void) {
     s16       shade;
 
     work    = SELF(Actor);
-    adopted = &g_PartyActors[work->vars[0]];
+    adopted = &g_PartyActors[work->args[0]];
 
     work->pos.x       = adopted->pos.x.fixed;
     work->pos.y       = adopted->pos.y.fixed;
@@ -64,7 +64,7 @@ MATCH void func_801F2D20(void) {
     poly = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(poly);
 
-    Area_GetRoutePointOffset(origin, work->vars[1]);
+    Area_GetRoutePointOffset(origin, work->args[1]);
 
     setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
@@ -255,7 +255,7 @@ MATCH void Area_BlackShipPanelOpen(void) {
     u8  step;
 
     SELF(Actor)->timer++;
-    if (SELF(Actor)->work[3] != 0) {
+    if (SELF(Actor)->vars[3] != 0) {
         step     = SELF(Actor)->timer;
         sample_w = step * 0x19;
         x        = D_801F6210 + ((0xC8 - sample_w) / 2);
@@ -270,7 +270,7 @@ MATCH void Area_BlackShipPanelOpen(void) {
 
 /* func_801F358C */
 MATCH void Area_DrawBlackShipPanel(void) {
-    if (SELF(Actor)->work[3] != 0) {
+    if (SELF(Actor)->vars[3] != 0) {
         UI_WindowDrawPanelBox(D_801F6210, D_801F6212, D_801F6214, D_801F6216);
         Area_BlackShipPanelMessage();
     }
@@ -280,7 +280,7 @@ MATCH void Area_DrawBlackShipPanel(void) {
 
 /* func_801F3604 */
 MATCH void Area_DrawBlackShipPanel_801F3604(void) {
-    if (SELF(Actor)->work[3] != 0) {
+    if (SELF(Actor)->vars[3] != 0) {
         UI_WindowDrawPanelBox(D_801F6210, D_801F6212, D_801F6214, D_801F6216);
         Area_BlackShipPanelMessage();
     }
@@ -290,7 +290,7 @@ MATCH void Area_DrawBlackShipPanel_801F3604(void) {
 
 /* func_801F367C */
 MATCH void Area_BlackShipPanelDraw(void) {
-    if (SELF(Actor)->work[3] != 0) {
+    if (SELF(Actor)->vars[3] != 0) {
         UI_WindowDrawPanelBox(D_801F6210, D_801F6212, D_801F6214, D_801F6216);
         Area_BlackShipPanelMessage();
     }
@@ -310,7 +310,7 @@ MATCH void Area_BlackShipPanelClose(void) {
     u8  step;
     u8  next;
 
-    if (SELF(Actor)->work[3] != 0) {
+    if (SELF(Actor)->vars[3] != 0) {
         step     = SELF(Actor)->timer;
         sample_w = step * 0x19;
         x        = D_801F6210 + ((0xC8 - sample_w) / 2);
@@ -737,7 +737,7 @@ MATCH static void Area_BlackShipBranchOnOccupied(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F49A8 */
 MATCH static void Area_BlackShipQueueRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipQueueHandlers, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipQueueHandlers, SELF(Actor)->vars[1]);
 }
 
 /* Steps the actor up or down toward the row from Area_BlackShipFindFreeRow and repeats the script step until it arrives. */
@@ -766,7 +766,7 @@ MATCH void Area_BlackShipQueueMoveY(void) {
         SELF(Actor)->vel.z = 0;
     }
     actor = SELF(Actor);
-    actor->work[1] += 1;
+    actor->vars[1] += 1;
     g_ScriptState->cursor -= 2;
 }
 
@@ -782,14 +782,14 @@ MATCH void Area_BlackShipQueueMoveX(void) {
             Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
             SELF(Actor)->vel.z = 0;
         }
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
     }
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4BD4 */
 MATCH static void Area_BlackShipWalkRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipWalkHandlers, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipWalkHandlers, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F4C18(void) {
@@ -803,7 +803,7 @@ MATCH void func_801F4C18(void) {
     }
     Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
     actor = SELF(Actor);
-    actor->work[1] += 1;
+    actor->vars[1] += 1;
     actor->vel.z = 0;
     g_ScriptState->cursor -= 2;
 }
@@ -813,20 +813,20 @@ MATCH void func_801F4D0C(void) {
     g_ScriptState->steps   = (TO_COORD(20) + COORD_HALF - SELF(Actor)->pos.y.fixed) >> 0xF;
     Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
     SELF(Actor)->vel.z   = 0;
-    SELF(Actor)->work[1] = 0;
+    SELF(Actor)->vars[1] = 0;
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4D88 */
 MATCH static void Area_BlackShipLiftRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipLiftHandlers, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipLiftHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F4DCC */
 MATCH void Area_BlackShipLiftRise(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraHeight += 4;
-    SELF(Actor)->work[1]++;
+    SELF(Actor)->vars[1]++;
     g_ScriptState->cursor = (g_ScriptState->cursor - 2);
 }
 
@@ -834,7 +834,7 @@ MATCH void Area_BlackShipLiftRise(void) {
 MATCH void Area_BlackShipCameraLowerStep(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraHeight -= 4;
-    SELF(Actor)->work[1]++;
+    SELF(Actor)->vars[1]++;
     g_ScriptState->cursor = (g_ScriptState->cursor - 2);
 }
 
@@ -845,13 +845,13 @@ MATCH void func_801F4E7C(void) {
     if (work->pos.x.fixed == TO_COORD(22) + COORD_HALF && work->pos.y.fixed == TO_COORD(18) + COORD_HALF) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 1);
     }
-    SELF(Actor)->work[1] = 0;
+    SELF(Actor)->vars[1] = 0;
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4ED4 */
 MATCH static void Area_BlackShipSpawnRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipSpawnHandlers, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipSpawnHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F4F18 */
@@ -877,7 +877,7 @@ MATCH void Area_BlackShipSpawnSearchSpot(void) {
     Actor_ShatterStart();
     SELF(Actor)->counter = SELF(Actor)->timer;
     SELF(Actor)->timer   = 0;
-    SELF(Actor)->work[1]++;
+    SELF(Actor)->vars[1]++;
 }
 
 MATCH void func_801F5020(void) {
@@ -890,7 +890,7 @@ MATCH void func_801F5020(void) {
     work->counter = count + 0xFF;
     if (count == 0) {
         SELF(Actor)->header.flags = 0;
-        SELF(Actor)->work[1]      = 0;
+        SELF(Actor)->vars[1]      = 0;
     } else {
         SELF(Actor)->timer = SELF(Actor)->counter;
         Actor_ShatterRun(work);
@@ -1074,9 +1074,9 @@ MATCH void func_801F529C(void) {
                 if (*selection != GAME_NONE) {
                     /* FAKE: each actor write reloads the selection byte; plain C measures 474 of 490 instructions. */
                     g_Actors[*selection].header.mode = 7;
-                    g_Actors[*selection].vars[0]     = 0;
+                    g_Actors[*selection].args[0]     = 0;
                     FAKE_BARRIER();
-                    g_Actors[*selection].vars[1] = 5;
+                    g_Actors[*selection].args[1] = 5;
                     FAKE_BARRIER();
                     g_Actors[*selection].unk_7E += 3;
                     g_SceneEventState.step = 28;
@@ -1174,7 +1174,7 @@ MATCH static u8 Area_BlackShipFindActorAtCell(s32 x, s32 y) {
     u8 i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && &g_Actors[i] != g_Self && g_Actors[i].work[3] == 0xA && g_Actors[i].pos.x.fixed == x && g_Actors[i].pos.y.fixed == y) {
+        if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && &g_Actors[i] != g_Self && g_Actors[i].vars[3] == 0xA && g_Actors[i].pos.x.fixed == x && g_Actors[i].pos.y.fixed == y) {
             return i;
         }
     }

@@ -28,7 +28,7 @@ MATCH void func_801CEF54(void) {
     ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
     Script_Request(((SELF(Actor)->direction - 1) / 2) + 0x42);
     SELF(Actor)->counter = 8;
-    SELF(Actor)->work[0] = 1;
+    SELF(Actor)->vars[0] = 1;
 }
 
 #include "overlays/plchar/shared/PlChar_UpdateLinkedFacing.h"

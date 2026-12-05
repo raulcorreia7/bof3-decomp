@@ -66,9 +66,9 @@ MATCH void BMagic_LeechPowerShellTask(void) {
 
     if (SELF(PartyMember)->header.step < 3) {
         if ((g_FrameCount & BYTE_MASK) == 0x40) {
-            SELF(PartyMember)->work[0] = 0x1000;
+            SELF(PartyMember)->vars[0] = 0x1000;
         } else {
-            SELF(PartyMember)->work[0] = (g_FrameCount & 0x3F) << 6;
+            SELF(PartyMember)->vars[0] = (g_FrameCount & 0x3F) << 6;
         }
     }
 
@@ -106,7 +106,7 @@ MATCH void BMagic_LeechPowerShellAim(void) {
     s32 dir;
 
     angle = ratan2(g_Battle.selected_actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed, g_Battle.selected_actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed);
-    dir   = SELF(PartyMember)->work[0];
+    dir   = SELF(PartyMember)->vars[0];
     if (dir < 0) {
         dir += 0x3F;
     }
@@ -295,7 +295,7 @@ MATCH static void func_801EFEB8(void) {
     member = SELF(PartyMember);
     setVector(&rot, 0, 0, 0);
     if (member->slot == 13) {
-        rot.vz = member->work[0];
+        rot.vz = member->vars[0];
     }
     setVector(&pos, (member->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (member->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(member->pos.z) / 2);
     RotTransMatrix(&pos, matrix, &flags);

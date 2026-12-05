@@ -38,12 +38,12 @@ MATCH static void BMagic_BerserkTint(void) {
     u8            timer;
     PartyMember** selected;
 
-    timer                       = SELF(PartyMember)->arg.work - 1;
-    SELF(PartyMember)->arg.work = timer;
+    timer                       = SELF(PartyMember)->arg.vars - 1;
+    SELF(PartyMember)->arg.vars = timer;
     if (!(timer & BYTE_MASK)) {
         selected = &g_Battle.selected_actor;
         GFX_PaletteFreeFadeTarget(*selected);
-        SELF(PartyMember)->arg.work = GFX_PaletteAllocFade(*selected, 0, 0, 0, 1);
+        SELF(PartyMember)->arg.vars = GFX_PaletteAllocFade(*selected, 0, 0, 0, 1);
         SELF(PartyMember)->header.mode += 1;
     }
 }

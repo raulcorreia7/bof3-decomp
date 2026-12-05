@@ -42,7 +42,7 @@ MATCH void func_800C196C(void) {
     SELF(PartyMember)->arg.count = 0x40;
     SELF(PartyMember)->timer     = 64;
     SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 1));
-    SELF(PartyMember)->pick.work++;
+    SELF(PartyMember)->pick.vars++;
 }
 
 MATCH void func_800C19C0(void) {
@@ -64,7 +64,7 @@ MATCH void func_800C19C0(void) {
         SELF(PartyMember)->arg.count -= 1;
     }
     if (SELF(PartyMember)->arg.count == 0) {
-        SELF(PartyMember)->pick.work += 1;
+        SELF(PartyMember)->pick.vars += 1;
     }
 }
 
@@ -80,7 +80,7 @@ MATCH void func_800C1AB4(void) {
         spad->scale.x = COORD_ONE;
         spad->scale.y = COORD_ONE;
         SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
-        SELF(PartyMember)->pick.work++;
+        SELF(PartyMember)->pick.vars++;
     } else {
         work->arg.count += 4;
     }
@@ -102,7 +102,7 @@ MATCH void func_800C1B48(void) {
         SELF(PartyMember)->header.mode = 6;
         SELF(PartyMember)->header.step = 4;
         SELF(PartyMember)->sub.step += 1;
-        SELF(PartyMember)->pick.work = 0;
+        SELF(PartyMember)->pick.vars = 0;
         return;
     }
     SELF(PartyMember)->arg.count = value3 - 4;

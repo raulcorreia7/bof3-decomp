@@ -33,7 +33,7 @@
                 spad->tint.bytes.rgb.g = 0;                            \
                 spad->tint.bytes.rgb.r = 0;                            \
             }                                                          \
-            SELF(Actor)->work[1] = 0;                                  \
+            SELF(Actor)->vars[1] = 0;                                  \
         } else {                                                       \
             g_CurrentActor->unk_7E -= 2;                               \
         }                                                              \

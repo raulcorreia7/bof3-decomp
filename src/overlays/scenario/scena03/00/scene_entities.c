@@ -12,21 +12,21 @@ MATCH static void func_801F6EB4(void) {
     u32    cell3;
     s16*   scratch;
 
-    SELF(Actor)->work[0] = Actor_FindFreeField();
-    if (SELF(Actor)->work[0] == GAME_NONE) {
+    SELF(Actor)->vars[0] = Actor_FindFreeField();
+    if (SELF(Actor)->vars[0] == GAME_NONE) {
         return;
     }
 
-    g_Actors[SELF(Actor)->work[0]].header.flags = ACTOR_FLAG_IN_USE;
-    SELF(Actor)->work[1]                        = Actor_FindFreeField();
-    if (SELF(Actor)->work[1] == GAME_NONE) {
-        g_Actors[SELF(Actor)->work[0]].header.flags = 0;
+    g_Actors[SELF(Actor)->vars[0]].header.flags = ACTOR_FLAG_IN_USE;
+    SELF(Actor)->vars[1]                        = Actor_FindFreeField();
+    if (SELF(Actor)->vars[1] == GAME_NONE) {
+        g_Actors[SELF(Actor)->vars[0]].header.flags = 0;
         return;
     }
 
     scratch                                     = (s16*)g_ScratchPad.cells.bytes;
     data                                        = (u8*)D_801FCF30;
-    g_Actors[SELF(Actor)->work[1]].header.flags = ACTOR_FLAG_IN_USE;
+    g_Actors[SELF(Actor)->vars[1]].header.flags = ACTOR_FLAG_IN_USE;
     work                                        = SELF(u8);
     *scratch                                    = work[3];
     Actor_SpawnPartyFromRecord(data);
@@ -41,10 +41,10 @@ MATCH static void func_801F6EB4(void) {
     g_Actors[work[4]].pos.x.fixed -= ONE;
     g_Actors[work[4]].pos.y.fixed += ONE;
     g_Actors[work[3]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    g_Actors[SELF(Actor)->work[1]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    g_Actors[SELF(Actor)->vars[1]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     cell                           = SELF(Actor);
-    cell4                          = cell->work[1];
-    cell3                          = cell->work[0];
+    cell4                          = cell->vars[1];
+    cell3                          = cell->vars[0];
     D_801468E4[cell4 * ACTOR_SIZE] = 0;
     D_801468E4[cell3 * ACTOR_SIZE] = 0;
     GFX_PaletteAllocFade(&g_Actors[work[3]], 15, 0, 0, 1);
@@ -60,8 +60,8 @@ MATCH static void func_801F7260(void) {
         return;
     }
     g_Game.members->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_Actors[SELF(Actor)->work[0]].header.flags = 0;
-    g_Actors[SELF(Actor)->work[1]].header.flags = 0;
+    g_Actors[SELF(Actor)->vars[0]].header.flags = 0;
+    g_Actors[SELF(Actor)->vars[1]].header.flags = 0;
     SELF(Actor)->header.mode                    = 2;
 }
 

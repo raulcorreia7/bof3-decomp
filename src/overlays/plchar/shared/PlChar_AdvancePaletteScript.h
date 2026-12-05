@@ -5,7 +5,7 @@ MATCH void PlChar_AdvancePaletteScript(void) {
 
     done = 0;
     if (SELF(Actor)->param.value == 1) {
-        GFX_PaletteLoad((SELF(Actor)->work[2] << 6) + GAME_PALETTE_STAGE, 0);
+        GFX_PaletteLoad((SELF(Actor)->vars[2] << 6) + GAME_PALETTE_STAGE, 0);
         SELF(Actor)->param.value = 2;
     }
     state = SELF(Actor)->param.value;

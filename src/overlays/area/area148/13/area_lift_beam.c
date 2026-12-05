@@ -275,7 +275,7 @@ MATCH void Area_LiftBeamStart(void) {
     Area_HeightSampleForward();
     SELF(Actor)->direction = (SELF(Actor)->direction + 3) & 0x7;
     func_801F45C8();
-    SELF(Actor)->work[3]     = 2;
+    SELF(Actor)->vars[3]     = 2;
     SELF(Actor)->timer       = 80;
     SELF(Actor)->header.mode = 1;
 }
@@ -285,14 +285,14 @@ MATCH void Area_LiftBeamSweep(void) {
     Actor* actor;
 
     if (g_GameStateIndex != GAME_REQUEST_IDLE) {
-        Area_LiftDrawBeam(&SELF(Actor)->pos, &SELF(Actor)->vars[0]);
+        Area_LiftDrawBeam(&SELF(Actor)->pos, &SELF(Actor)->args[0]);
         return;
     }
     actor = SELF(Actor);
-    actor->vars[0] += actor->vel.x;
+    actor->args[0] += actor->vel.x;
     actor->timer -= 1;
-    actor->vars[1] += actor->vel.y;
-    Area_LiftDrawBeam(&SELF(Actor)->pos, &SELF(Actor)->vars[0]);
+    actor->args[1] += actor->vel.y;
+    Area_LiftDrawBeam(&SELF(Actor)->pos, &SELF(Actor)->args[0]);
     Area_LiftBeamTurnMembers();
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->direction = (SELF(Actor)->direction + 2) & 0x7;
@@ -308,7 +308,7 @@ MATCH void Area_LiftBeamSweep(void) {
 
 /* func_801F44B8 */
 MATCH void Area_LiftBeamPause(void) {
-    Area_LiftDrawBeam(&SELF(Actor)->pos.x, &SELF(Actor)->vars[0]);
+    Area_LiftDrawBeam(&SELF(Actor)->pos.x, &SELF(Actor)->args[0]);
     Area_LiftBeamTurnMembers();
     SELF(Actor)->counter -= 1;
     if (SELF(Actor)->counter == 0) {
@@ -321,10 +321,10 @@ MATCH void Area_LiftBeamPause(void) {
 MATCH static void Area_HeightSampleForward(void) {
     s32 y;
 
-    SELF(Actor)->vars[0] = SELF(Actor)->pos.x.fixed + (g_FacingStepOffsets[SELF(Actor)->direction].x * 5);
+    SELF(Actor)->args[0] = SELF(Actor)->pos.x.fixed + (g_FacingStepOffsets[SELF(Actor)->direction].x * 5);
     y                    = SELF(Actor)->pos.y.fixed + (g_FacingStepY[SELF(Actor)->direction * 2] * 5);
-    SELF(Actor)->vars[1] = y;
-    SELF(Actor)->gravity = Area_HeightSample(SELF(Actor)->vars[0], y) << 0x10;
+    SELF(Actor)->args[1] = y;
+    SELF(Actor)->gravity = Area_HeightSample(SELF(Actor)->args[0], y) << 0x10;
 }
 
 MATCH static void func_801F45C8(void) {
@@ -377,8 +377,8 @@ MATCH static void Area_LiftDrawBeam(void* first, void* second) {
     if (g_AreaDrawFlags != 0 && SYS_TestFlag(g_SceneEventFlags, 0x6A) != 0) {
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
         {
-            Coord cell_x = {SELF(Actor)->vars[0]};
-            Coord cell_y = {SELF(Actor)->vars[1]};
+            Coord cell_x = {SELF(Actor)->args[0]};
+            Coord cell_y = {SELF(Actor)->args[1]};
 
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(DR_MODE));
         }
@@ -388,10 +388,10 @@ MATCH static void Area_LiftDrawBeam(void* first, void* second) {
         SetSemiTrans(line, 0);
         Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
         Camera_ProjectPoint(second, (DVECTOR*)&line->x1);
-        setRGB0(line, D_801F6138[SELF(Actor)->work[3]][0], D_801F6138[SELF(Actor)->work[3]][1], D_801F6138[SELF(Actor)->work[3]][2]);
+        setRGB0(line, D_801F6138[SELF(Actor)->vars[3]][0], D_801F6138[SELF(Actor)->vars[3]][1], D_801F6138[SELF(Actor)->vars[3]][2]);
         {
-            Coord cell_x = {SELF(Actor)->vars[0]};
-            Coord cell_y = {SELF(Actor)->vars[1]};
+            Coord cell_x = {SELF(Actor)->args[0]};
+            Coord cell_y = {SELF(Actor)->args[1]};
 
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(LINE_F2));
         }
@@ -406,8 +406,8 @@ MATCH static void Area_LiftDrawBeam(void* first, void* second) {
         Area_LiftDrawBeamBand(line->x0, line->y0, radius1, angle + ANGLE_90, line->x1, line->y1, radius2, angle + ANGLE_270);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
         {
-            Coord cell_x = {SELF(Actor)->vars[0]};
-            Coord cell_y = {SELF(Actor)->vars[1]};
+            Coord cell_x = {SELF(Actor)->args[0]};
+            Coord cell_y = {SELF(Actor)->args[1]};
 
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(DR_MODE));
         }
@@ -423,13 +423,13 @@ MATCH static void Area_LiftDrawBeamBand(s16 x1, s16 y1, s16 radius1, u16 angle1,
     PSX_SET_SEMI_TRANSPARENT(poly);
     setXY4(poly, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
            y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
-    setRGB0(poly, D_801F6138[SELF(Actor)->work[3]][0], D_801F6138[SELF(Actor)->work[3]][1], D_801F6138[SELF(Actor)->work[3]][2]);
-    setRGB1(poly, D_801F6138[SELF(Actor)->work[3]][0], D_801F6138[SELF(Actor)->work[3]][1], D_801F6138[SELF(Actor)->work[3]][2]);
+    setRGB0(poly, D_801F6138[SELF(Actor)->vars[3]][0], D_801F6138[SELF(Actor)->vars[3]][1], D_801F6138[SELF(Actor)->vars[3]][2]);
+    setRGB1(poly, D_801F6138[SELF(Actor)->vars[3]][0], D_801F6138[SELF(Actor)->vars[3]][1], D_801F6138[SELF(Actor)->vars[3]][2]);
     setRGB2(poly, 0, 0, 0);
     setRGB3(poly, 0, 0, 0);
     {
-        Coord cell_x = {SELF(Actor)->vars[0]};
-        Coord cell_y = {SELF(Actor)->vars[1]};
+        Coord cell_x = {SELF(Actor)->args[0]};
+        Coord cell_y = {SELF(Actor)->args[1]};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(POLY_G4));
     }
@@ -441,8 +441,8 @@ MATCH static void Area_LiftDrawBeamBand(s16 x1, s16 y1, s16 radius1, u16 angle1,
     poly->x3 = x2 + FIXED_MUL(radius2, rcos(angle2));
     poly->y3 = y2 + FIXED_MUL(radius2, rsin(angle2));
     {
-        Coord cell_x = {SELF(Actor)->vars[0]};
-        Coord cell_y = {SELF(Actor)->vars[1]};
+        Coord cell_x = {SELF(Actor)->args[0]};
+        Coord cell_y = {SELF(Actor)->args[1]};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(POLY_G4));
     }
@@ -461,12 +461,12 @@ MATCH static void Area_LiftBeamDrawFan(s32 x, s32 y, s16 radius, u16 angle) {
         angle += ANGLE_45 / 2;
         prim->x2 = x + FIXED_MUL(radius, rcos(angle));
         prim->y2 = y + FIXED_MUL(radius, rsin(angle));
-        setRGB0(prim, D_801F6138[SELF(Actor)->work[3]][0], D_801F6138[SELF(Actor)->work[3]][1], D_801F6138[SELF(Actor)->work[3]][2]);
+        setRGB0(prim, D_801F6138[SELF(Actor)->vars[3]][0], D_801F6138[SELF(Actor)->vars[3]][1], D_801F6138[SELF(Actor)->vars[3]][2]);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);
         {
-            Coord cell_x = {SELF(Actor)->vars[0]};
-            Coord cell_y = {SELF(Actor)->vars[1]};
+            Coord cell_x = {SELF(Actor)->args[0]};
+            Coord cell_y = {SELF(Actor)->args[1]};
 
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(POLY_G3));
         }

@@ -156,16 +156,16 @@ MATCH static void func_801EFA60(void) {
         if (SELF(PartyMember)->param.tick == 0) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x01));
         }
-        SELF(PartyMember)->work[0]     = 8;
+        SELF(PartyMember)->vars[0]     = 8;
         angle                          = &g_ScratchPad.cells.halves[2];
         phase                          = SELF(PartyMember)->param.tick & 0xF;
         *angle                         = phase << 8;
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(phase << 8) * SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * SELF(PartyMember)->work[0];
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(phase << 8) * SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x800000;
         speed                          = (RANDOM_MASK(3) << 20) + 0x200000;
-        SELF(PartyMember)->work[2]     = speed;
-        SELF(PartyMember)->work[5]     = speed / 16;
+        SELF(PartyMember)->vars[2]     = speed;
+        SELF(PartyMember)->vars[5]     = speed / 16;
         SELF(PartyMember)->unk_5D      = (RANDOM_MASK(7)) + 6;
         SELF(PartyMember)->unk_5E      = (RANDOM_MASK(7)) + 6;
         SELF(PartyMember)->unk_5F      = (RANDOM_MASK(7)) + 6;

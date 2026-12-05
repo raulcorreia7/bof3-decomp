@@ -155,29 +155,29 @@ MATCH void BMagic_FirebreathBreathMoteStart(void) {
         /* FAKE: retail compare tree needs a third case above 0x72 on the default body; the bytes keep no value for it. */
         case 0x73:
         default:
-            SELF(PartyMember)->work[0] = 0x6000;
-            SELF(PartyMember)->work[1] = 0;
-            SELF(PartyMember)->work[2] = TO_COORD(64);
+            SELF(PartyMember)->vars[0] = 0x6000;
+            SELF(PartyMember)->vars[1] = 0;
+            SELF(PartyMember)->vars[2] = TO_COORD(64);
             break;
         case 0x10:
-            SELF(PartyMember)->work[0] = 0x10000;
-            SELF(PartyMember)->work[1] = 0;
-            SELF(PartyMember)->work[2] = TO_COORD(128);
+            SELF(PartyMember)->vars[0] = 0x10000;
+            SELF(PartyMember)->vars[1] = 0;
+            SELF(PartyMember)->vars[2] = TO_COORD(128);
             break;
         case 0x72:
-            SELF(PartyMember)->work[0] = 0x1C000;
-            SELF(PartyMember)->work[1] = 0;
-            SELF(PartyMember)->work[2] = TO_COORD(256);
+            SELF(PartyMember)->vars[0] = 0x1C000;
+            SELF(PartyMember)->vars[1] = 0;
+            SELF(PartyMember)->vars[2] = TO_COORD(256);
             break;
     }
     Effect_RotatePosition(SELF(PartyMember));
     member              = SELF(PartyMember);
     actor               = g_BattleEffectBattler;
-    member->pos.x.fixed = actor->pos.x.fixed + member->work[0];
-    member->pos.y.fixed = actor->pos.y.fixed + member->work[1];
-    member->pos.z.fixed = actor->pos.z.fixed + member->work[2];
+    member->pos.x.fixed = actor->pos.x.fixed + member->vars[0];
+    member->pos.y.fixed = actor->pos.y.fixed + member->vars[1];
+    member->pos.z.fixed = actor->pos.z.fixed + member->vars[2];
     member->arg.count   = 0;
-    member->work[2]     = angle & ANGLE_MASK;
+    member->vars[2]     = angle & ANGLE_MASK;
     SELF(PartyMember)->header.step++;
 }
 
@@ -189,10 +189,10 @@ MATCH void BMagic_FirebreathBreathMoteFlow(void) {
 
     phase                        = (SELF(PartyMember)->arg.count + SELF(PartyMember)->param.tick) & 0x3F;
     g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
-    angle                        = SELF(PartyMember)->work[2] + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
-    SELF(PartyMember)->work[0]   = angle;
+    angle                        = SELF(PartyMember)->vars[2] + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
+    SELF(PartyMember)->vars[0]   = angle;
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(angle), 0x7000);
-    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->work[0]), 0x7000);
+    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->vars[0]), 0x7000);
     Battle_ProjectRange();
     BMagic_FirebreathBreathMoteDraw();
     count                        = SELF(PartyMember)->arg.count + 1;
@@ -210,10 +210,10 @@ MATCH void BMagic_FirebreathBreathMoteFade(void) {
 
     phase                        = (SELF(PartyMember)->arg.count + SELF(PartyMember)->param.tick) & 0x3F;
     g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
-    angle                        = SELF(PartyMember)->work[2] + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
-    SELF(PartyMember)->work[0]   = angle;
+    angle                        = SELF(PartyMember)->vars[2] + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
+    SELF(PartyMember)->vars[0]   = angle;
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(angle), 0x7000);
-    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->work[0]), 0x7000);
+    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->vars[0]), 0x7000);
     Battle_ProjectRange();
     BMagic_FirebreathBreathMoteDraw();
     SELF(PartyMember)->arg.count += 1;
@@ -225,7 +225,7 @@ MATCH void BMagic_FirebreathBreathMoteFade(void) {
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
         SELF(PartyMember)->sub.step     = 0;
-        SELF(PartyMember)->pick.work    = 0;
+        SELF(PartyMember)->pick.vars    = 0;
     }
 }
 

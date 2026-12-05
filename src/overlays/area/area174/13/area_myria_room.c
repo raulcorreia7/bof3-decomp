@@ -194,7 +194,7 @@ MATCH static void Area_MyriaRoomSetPose(u8* pairs, s32 facing) {
 MATCH static void Area_MyriaRoomRunFade(void) {
     Callback table[2] = {Area_MyriaRoomFadeTintUp, func_801F4C68};
 
-    table[SELF(Actor)->work[1]]();
+    table[SELF(Actor)->vars[1]]();
 }
 
 /* func_801F4B0C */
@@ -211,7 +211,7 @@ MATCH static void Area_MyriaRoomFadeTintUp(void) {
         SELF(Actor)->tint.bytes.flags = 1;
         work                          = SELF(Actor);
         work->tint.steps.delta.r = work->tint.steps.delta.g = work->tint.steps.delta.b = -0x40;
-        SELF(Actor)->work[1]                                                           = 1;
+        SELF(Actor)->vars[1]                                                           = 1;
     }
     g_ScriptState->cursor -= 2;
 }
@@ -230,7 +230,7 @@ MATCH static void func_801F4C68(void) {
         g_ScriptState->cursor -= 2;
     } else {
         work->header.flags |= ACTOR_FLAG_HIDDEN;
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
     }
 }
 
@@ -242,7 +242,7 @@ MATCH static void Area_PaletteFreeOnAreaChange(void) {
 }
 
 MATCH static void func_801F4D54(void) {
-    GFX_PaletteLoad((SELF(Actor)->work[2] << 6) + GAME_PALETTE_STAGE, 1);
+    GFX_PaletteLoad((SELF(Actor)->vars[2] << 6) + GAME_PALETTE_STAGE, 1);
 }
 
 /* func_801F4D90 */

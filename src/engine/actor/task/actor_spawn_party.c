@@ -62,12 +62,12 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     work                     = SELF(Actor);
     work->header.mode        = data->mode;
     SELF(Actor)->header.step = data->step;
-    SELF(Actor)->work[3]     = (data->unk_00 >> 4) - 1;
+    SELF(Actor)->vars[3]     = (data->unk_00 >> 4) - 1;
     tail                     = SELF(Actor);
     shared                   = tail->range_54.table;
     tail->gravity            = 0;
-    tail->vars[1]            = 0;
-    tail->vars[0]            = 0;
+    tail->args[1]            = 0;
+    tail->args[0]            = 0;
     tail->voice_flags.raw    = *(u8*)((u8*)shared + 2);
 
     index                                   = data->index;
@@ -119,9 +119,9 @@ MATCH void Actor_SpawnAttachedFixedFlags(u8* script) {
     SELF(Actor)->header.mode      = script[9];
     SELF(Actor)->header.step      = script[0xB];
     SELF(Actor)->direction        = script[0] & 0xF;
-    SELF(Actor)->work[3]          = script[0] >> 4;
-    SELF(Actor)->vars[0]          = script[0x10];
-    SELF(Actor)->vars[1]          = script[0x11];
+    SELF(Actor)->vars[3]          = script[0] >> 4;
+    SELF(Actor)->args[0]          = script[0x10];
+    SELF(Actor)->args[1]          = script[0x11];
 
     FIELD(u16, &D_80146914, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[3];
     FIELD(s16, &D_80146916, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[4];

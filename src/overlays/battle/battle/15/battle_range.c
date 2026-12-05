@@ -60,7 +60,7 @@ MATCH static void Battle_QueueModeEffect(s32 effect_mode, u8 target_slot) {
     }
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x48);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
-    g_BattleEffects[slot].pick.work    = mode;
+    g_BattleEffects[slot].pick.vars    = mode;
     g_BattleEffects[slot].arg.count    = 1;
     g_BattleEffects[slot].timer        = 0;
 }

@@ -17,12 +17,12 @@ MATCH void Effect_LaunchFromRing(void) {
         member                         = SELF(PartyMember);
         member->pos.y.fixed            = battler->pos.y.fixed + dy;
         member->pos.z.fixed            = battler->pos.z.fixed;
-        member->work[2]                = 0x40;
-        member->work[5]                = -4;
+        member->vars[2]                = 0x40;
+        member->vars[5]                = -4;
         member->arg.count              = 0;
         SELF(PartyMember)->timer       = 0xC;
-        SELF(PartyMember)->work[0]     = 1;
-        SELF(PartyMember)->work[1]     = 0;
+        SELF(PartyMember)->vars[0]     = 1;
+        SELF(PartyMember)->vars[1]     = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }

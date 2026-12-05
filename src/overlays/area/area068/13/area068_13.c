@@ -32,7 +32,7 @@ MATCH void func_801F2C6C(void) {
         g_Game.members[0].u.turn.command.target |= 0x40;
         Script_Select(0x6FU);
         g_Self = task;
-        g_Game.members[0].fade.work &= 0x11;
+        g_Game.members[0].fade.vars &= 0x11;
         task->header.mode = 2;
     }
 }
@@ -49,7 +49,7 @@ MATCH void func_801F2CF8(void) {
     if (D_80145EE8 == 0xC && D_80145EDA == 1) {
         Script_Select(0x6E);
         g_Self = actor;
-        g_Game.members[0].fade.work &= 0x11;
+        g_Game.members[0].fade.vars &= 0x11;
         actor->header.mode = 3;
     }
 }
@@ -446,12 +446,12 @@ MATCH static void Area_ClaimPartySlot2Type4(void) {
 
 /* func_801F3B18 */
 MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4DCC, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(D_801F4DCC, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F3B5C(void) {
     SELF(Actor)->counter = 0x10;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
 
@@ -463,12 +463,12 @@ MATCH static void func_801F3B9C(void) {
 
 /* func_801F3C2C */
 MATCH static void Area_RunSubStep_801F3C2C(void) {
-    SYS_DISPATCH_BYTE(D_801F4DE4, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(D_801F4DE4, SELF(Actor)->vars[1]);
 }
 
 MATCH static void func_801F3C70(void) {
     SELF(Actor)->counter = 0x10;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
 

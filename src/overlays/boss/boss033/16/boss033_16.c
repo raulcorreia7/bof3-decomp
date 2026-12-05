@@ -41,8 +41,8 @@ MATCH static void func_800C18E4(void) {
     g_BattleEffects[slot & BYTE_MASK].effect_type  = 6;
     g_BattleEffects[slot & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[slot & BYTE_MASK].header.step  = 0;
-    g_BattleEffects[slot & BYTE_MASK].sub.work     = 0;
-    g_BattleEffects[slot & BYTE_MASK].pick.work    = 0;
+    g_BattleEffects[slot & BYTE_MASK].sub.vars     = 0;
+    g_BattleEffects[slot & BYTE_MASK].pick.vars    = 0;
     g_BattleEffects[slot & BYTE_MASK].param.tick   = slot;
     g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
     SELF(PartyMember)->arg.count                   = slot;
@@ -94,7 +94,7 @@ MATCH static void func_800C1BD4(void) {
     index  = (u8)Battle_FindActorByEntry(0);
     record = &g_Actors[index].interaction_flags;
     if (!Actor_Run(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
-        Battle_ClearSlotPending(SELF(Actor)->work[2]);
+        Battle_ClearSlotPending(SELF(Actor)->vars[2]);
         flags = &g_Battle.outcome.result;
         *flags |= BATTLE_RESULT_VICTORY;
         g_Battle.outcome.reward_exp += g_BattleCurrentEnemy->exp;
@@ -108,7 +108,7 @@ MATCH static void func_800C1BD4(void) {
 MATCH static void func_800C1CDC(void) {
     if (g_BattleCurrentEnemy->hp == 65535) {
         g_Battle.action_type = 3;
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
     }
 }
 
@@ -219,8 +219,8 @@ MATCH static void func_800C20CC(void) {
         g_BattleEffects[index & BYTE_MASK].effect_type  = 6;
         g_BattleEffects[index & BYTE_MASK].header.mode  = 1;
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
-        g_BattleEffects[index & BYTE_MASK].sub.work     = 0;
-        g_BattleEffects[index & BYTE_MASK].pick.work    = 0;
+        g_BattleEffects[index & BYTE_MASK].sub.vars     = 0;
+        g_BattleEffects[index & BYTE_MASK].pick.vars    = 0;
         g_BattleEffects[index & BYTE_MASK].header.flags = g_BattleEffects[index & BYTE_MASK].header.flags & 0xBF;
         work                                            = SELF_BYTES;
         g_BattleEffects[index & BYTE_MASK].target.bytes = work;
@@ -265,19 +265,19 @@ MATCH static void func_800C2310(void) {
         if (delta_x < 0) {
             delta_x += 0xF;
         }
-        member->work[0] = delta_x >> 4;
+        member->vars[0] = delta_x >> 4;
         delta_y         = g_BattleEnemyBattlers[*battler - 3].pos.y.fixed - member->pos.y.fixed;
         if (delta_y < 0) {
             delta_y += 0xF;
         }
-        member->work[1] = delta_y >> 4;
-        member->work[2] = 0x40;
-        member->work[5] = -8;
+        member->vars[1] = delta_y >> 4;
+        member->vars[2] = 0x40;
+        member->vars[5] = -8;
         delta_z         = g_BattleEnemyBattlers[*battler - 3].pos.z.fixed - member->pos.z.fixed;
         if (delta_z < 0) {
             delta_z += 0xF;
         }
-        member->work[3] = delta_z >> 4;
+        member->vars[3] = delta_z >> 4;
         member->header.step++;
         Script_AnimStepOnce();
     }
@@ -287,12 +287,12 @@ MATCH static void func_800C244C(void) {
     PartyMember* member;
 
     member = SELF(PartyMember);
-    member->pos.x.fixed += member->work[0];
-    member->pos.y.fixed += member->work[1];
-    COORD_INT(member->pos.z) += member->work[2];
-    member->pos.z.fixed += member->work[3];
-    member->work[2] += member->work[5];
-    if (member->work[2] == -0x40) {
+    member->pos.x.fixed += member->vars[0];
+    member->pos.y.fixed += member->vars[1];
+    COORD_INT(member->pos.z) += member->vars[2];
+    member->pos.z.fixed += member->vars[3];
+    member->vars[2] += member->vars[5];
+    if (member->vars[2] == -0x40) {
         member->header.step++;
     }
     Script_AnimStepOnce();

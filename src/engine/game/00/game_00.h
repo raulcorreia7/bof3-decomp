@@ -94,8 +94,8 @@
         if ((Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, code, 0) & BYTE_MASK) != 0) { \
             SELF(Actor)->header.mode = 2;                                                                                                             \
             SELF(Actor)->header.step = new_step;                                                                                                      \
-            SELF(Actor)->work[0]     = 0;                                                                                                             \
-            SELF(Actor)->work[1]     = 0;                                                                                                             \
+            SELF(Actor)->vars[0]     = 0;                                                                                                             \
+            SELF(Actor)->vars[1]     = 0;                                                                                                             \
             return 1;                                                                                                                                 \
         }                                                                                                                                             \
     }                                                                                                                                                 \
@@ -1204,7 +1204,7 @@ static inline void AreaAction_Roll(s32 actor_slot) {
             case 2:
             case 3:
                 Actor_SpawnSceneActor(1);
-                SELF(Actor)->work[1] = 3;
+                SELF(Actor)->vars[1] = 3;
                 break;
             case 4:
             case 5:
@@ -1212,17 +1212,17 @@ static inline void AreaAction_Roll(s32 actor_slot) {
                 Actor_SpawnSceneActor(1);
                 Party_AddZenny(2, 0);
                 Actor_SpawnToss((u8)((s32)(-(((s32)GAME_WORK_AREA_PTR - (s32)g_Actors) * 0xD79435E5)) >> 3));
-                SELF(Actor)->work[1] = 1;
+                SELF(Actor)->vars[1] = 1;
                 break;
             case 7:
                 Actor_SpawnSceneActor(1);
                 Party_AddZenny(5, 0);
                 Actor_SpawnToss((u8)((s32)(-(((s32)GAME_WORK_AREA_PTR - (s32)g_Actors) * 0xD79435E5)) >> 3));
-                SELF(Actor)->work[1] = 2;
+                SELF(Actor)->vars[1] = 2;
                 break;
             default:
                 Actor_SpawnSceneActor(actor_slot);
-                SELF(Actor)->work[1] = 3;
+                SELF(Actor)->vars[1] = 3;
                 break;
         }
     } else {
@@ -1231,7 +1231,7 @@ static inline void AreaAction_Roll(s32 actor_slot) {
         } else {
             Actor_SpawnSceneActor(actor_slot);
         }
-        SELF(Actor)->work[1] = 3;
+        SELF(Actor)->vars[1] = 3;
     }
 }
 

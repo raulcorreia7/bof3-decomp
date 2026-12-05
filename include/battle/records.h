@@ -136,7 +136,7 @@ ASSERT_SIZE(BattleTargetIndex, 0x4);
 typedef union BattleTaskSub {
     u8 step;
     u8 battler;
-    u8 work; /* neither: the routine's own use */
+    u8 vars; /* neither: the routine's own use */
 } BattleTaskSub;
 
 ASSERT_SIZE(BattleTaskSub, 1);
@@ -145,13 +145,13 @@ ASSERT_SIZE(BattleTaskSub, 1);
 typedef union BattleTaskPick {
     u8 variant;
     u8 battler;
-    u8 work; /* neither: the routine's own use */
+    u8 vars; /* neither: the routine's own use */
 } BattleTaskPick;
 
 ASSERT_SIZE(BattleTaskPick, 1);
 
 typedef union BattlerParam {
-    u8 work; /* the byte of a task that is not an effect counter; each routine uses it for its own purpose */
+    u8 vars; /* the byte of a task that is not an effect counter; each routine uses it for its own purpose */
     u8 tick; /* an effect's counter: the effect routines count it up or down and test it against a limit, zero or a flag bit */
 } BattlerParam;
 
@@ -197,7 +197,7 @@ typedef struct BattleEffect {
     BattleEffectArg     arg;
     u8                  timer;        /* +0x0A */
     BattlerParam        param;        /* +0x0B */
-    s32                 work[6];      /* +0x0C the cells of the routine that owns the effect; each routine uses them for its own purpose */
+    s32                 vars[6];      /* +0x0C the cells of the routine that owns the effect; each routine uses them for its own purpose */
     u8                  active_flags; /* +0x24 the task's ActorActiveFlags byte; magic064 sets 0x88 on the effects it queues */
     u8                  pad_25[2];
     u8                  palette; /* +0x27 the palette row a damage number draws with */
@@ -227,7 +227,7 @@ typedef struct BattleEffect {
 
 ASSERT_OFFSET(BattleEffect, detail, 0x07);
 ASSERT_OFFSET(BattleEffect, facing, 0x08);
-ASSERT_OFFSET(BattleEffect, work, 0x0C);
+ASSERT_OFFSET(BattleEffect, vars, 0x0C);
 ASSERT_OFFSET(BattleEffect, active_flags, 0x24);
 ASSERT_OFFSET(BattleEffect, screen_x, 0x2E);
 ASSERT_OFFSET(BattleEffect, screen_y, 0x30);
@@ -521,7 +521,7 @@ ASSERT_SIZE(FieldEntry, 0x08);
 /* The byte at +0x07: the palette fade slot the task allocated, or the routine's own use. */
 typedef union PartyMemberFade {
     u8 slot;
-    u8 work; /* neither: the routine's own use */
+    u8 vars; /* neither: the routine's own use */
 } PartyMemberFade;
 
 ASSERT_SIZE(PartyMemberFade, 1);
@@ -529,7 +529,7 @@ ASSERT_SIZE(PartyMemberFade, 1);
 /* The byte at +0x09: the effect's count, counted up or down and scaled into colors; a few routines keep a row, a sprite or a tint in it. */
 typedef union PartyMemberArg {
     u8 count;
-    u8 work;
+    u8 vars;
 } PartyMemberArg;
 
 ASSERT_SIZE(PartyMemberArg, 1);
@@ -546,7 +546,7 @@ typedef struct PartyMember {
     PartyMemberArg      arg;    /* +0x09 */
     u8                  timer;  /* +0x0A frame counter */
     BattlerParam        param;
-    s32                 work[6]; /* +0x0C the cells of the routine that owns the task; each routine uses them for its own purpose */
+    s32                 vars[6]; /* +0x0C the cells of the routine that owns the task; each routine uses them for its own purpose */
     u8                  unk_24;
     u8                  unk_25;
     u8                  unk_26;
@@ -615,7 +615,7 @@ ASSERT_OFFSET(PartyMember, facing, 0x08);
 ASSERT_OFFSET(PartyMember, arg, 0x09);
 ASSERT_OFFSET(PartyMember, timer, 0x0A);
 ASSERT_OFFSET(PartyMember, param, 0x0B);
-ASSERT_OFFSET(PartyMember, work, 0x0C);
+ASSERT_OFFSET(PartyMember, vars, 0x0C);
 ASSERT_OFFSET(PartyMember, unk_29, 0x29);
 ASSERT_OFFSET(PartyMember, unk_2C, 0x2C);
 ASSERT_OFFSET(PartyMember, depth, 0x32);

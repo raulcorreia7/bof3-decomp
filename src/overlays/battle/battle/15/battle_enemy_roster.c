@@ -137,7 +137,7 @@ MATCH static PartyMember* Battle_FindActorEntry(u8 entry_id) {
 
     for (index = 0; (u32)(index & BYTE_MASK) < BATTLE_ENTRY_COUNT; index++) {
         offset = (index & BYTE_MASK) * BATTLE_ENTRY_STRIDE;
-        if (g_Actors[index & BYTE_MASK].work[3] == BATTLE_ENTRY_TYPE && g_Actors[index & BYTE_MASK].fish_row == entry_id) {
+        if (g_Actors[index & BYTE_MASK].vars[3] == BATTLE_ENTRY_TYPE && g_Actors[index & BYTE_MASK].fish_row == entry_id) {
             /* FAKE: retail reads g_Actors as volatile u8[]. */
             return (PartyMember*)(((volatile u8*)g_Actors) + offset);
         }
@@ -153,7 +153,7 @@ MATCH s32 Battle_FindActorByEntry(s32 entry_id) {
     index = 0;
     while ((u32)(index & BYTE_MASK) < BATTLE_ENTRY_COUNT) {
         offset = (index & BYTE_MASK) * BATTLE_ENTRY_STRIDE;
-        if (g_Actors[index & BYTE_MASK].work[3] == BATTLE_ENTRY_TYPE && g_Actors[index & BYTE_MASK].fish_row == (entry_id & BYTE_MASK)) {
+        if (g_Actors[index & BYTE_MASK].vars[3] == BATTLE_ENTRY_TYPE && g_Actors[index & BYTE_MASK].fish_row == (entry_id & BYTE_MASK)) {
             return index & BYTE_MASK;
         }
         index++;
@@ -179,7 +179,7 @@ MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 m
             dest->unk_54 = source_record->unk_54;
             dest->unk_58 = source_record->unk_58;
             dest->unk_5A = source_record->unk_5A;
-            dest->fade.work |= 0x20;
+            dest->fade.vars |= 0x20;
             break;
         case 1:
             WorldPos_Copy(&dest->pos, &source_record->pos);
@@ -353,7 +353,7 @@ MATCH void Actor_Clear(void) {
     SELF(PartyMember)->header.mode  = 0;
     SELF(PartyMember)->header.step  = 0;
     SELF(PartyMember)->sub.step     = 0;
-    SELF(PartyMember)->pick.work    = 0;
+    SELF(PartyMember)->pick.vars    = 0;
 }
 
 /* @tests a specific bit in the bitmask array at D_80144F60.

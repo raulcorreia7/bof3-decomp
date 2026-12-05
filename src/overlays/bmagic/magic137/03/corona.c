@@ -88,16 +88,16 @@ MATCH void func_801EF018(void) {
 MATCH void BMagic_CoronaRayStart(void) {
     PartyMember* member;
 
-    SELF(PartyMember)->work[0] = -TO_COORD_HALF(2);
-    SELF(PartyMember)->work[1] = 0;
+    SELF(PartyMember)->vars[0] = -TO_COORD_HALF(2);
+    SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed      = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed      = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed      = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed      = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->vars[1];
     COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed) + 0x200;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     member                       = SELF(PartyMember);
     member->param.tick           = 0x34;
-    member->work[2]              = 0x2FFF;
+    member->vars[2]              = 0x2FFF;
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0x10;
     SELF(PartyMember)->header.step += 1;

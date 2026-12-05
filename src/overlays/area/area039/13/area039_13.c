@@ -3,12 +3,12 @@
 
 /* func_801F2C04 */
 MATCH static s32 Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4C10, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(D_801F4C10, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F2C48(void) {
     SELF(Actor)->counter = 0x40;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
     g_CurrentActor->unk_7E -= 2;
 }
 
@@ -22,7 +22,7 @@ MATCH void func_801F2C88(void) {
         actor->counter -= 1;
         g_CurrentActor->unk_7E -= 2;
     } else {
-        actor->work[1] = 0;
+        actor->vars[1] = 0;
     }
 }
 

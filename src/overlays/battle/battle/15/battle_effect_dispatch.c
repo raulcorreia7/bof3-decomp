@@ -53,7 +53,7 @@ MATCH void Battle_GeneIconStart(void) {
     first                                                = record[0xB];
     remainder                                            = (u8)first % 6;
     *(volatile s32*)&((PartyMember*)record)->pos.z.fixed = 0;
-    second                                               = ((PartyMember*)record)->param.work;
+    second                                               = ((PartyMember*)record)->param.vars;
     ((PartyMember*)record)->screen_x.value               = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
     count                                                = ((PartyMember*)record)->header.mode;
     label                                                = g_UIPanelTasks[21].pos.vy;

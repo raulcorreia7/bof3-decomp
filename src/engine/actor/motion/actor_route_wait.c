@@ -8,7 +8,7 @@ MATCH void Actor_RunRouteWait(void* record) {
 
     timer = FIELD(u8, record, 0x75u);
     if (timer == 0) {
-        SELF(Actor)->header.mode = SELF(Actor)->work[0];
+        SELF(Actor)->header.mode = SELF(Actor)->vars[0];
         return;
     }
     FIELD(u8, record, 0x75u) = timer - 1;
@@ -18,7 +18,7 @@ MATCH void Actor_RunRouteWait(void* record) {
 /* func_801A275C */
 /* Saves the current mode in unk_03 and switches the actor to the route wait mode. */
 MATCH void Actor_StartRouteWait(void* unused) {
-    SELF(Actor)->work[0]     = SELF(Actor)->header.mode;
+    SELF(Actor)->vars[0]     = SELF(Actor)->header.mode;
     SELF(Actor)->header.mode = ACTOR_MODE_ROUTE_WAIT;
 }
 
@@ -38,7 +38,7 @@ MATCH void func_801A27C4(Actor* entity) {
 
     mode            = entity->unk_78;
     entity->roll_90 = 0;
-    if (mode != 0 && SELF(Actor)->header.mode != 6 && SELF(Actor)->header.mode != 4 && SELF(Actor)->work[0] != 4) {
+    if (mode != 0 && SELF(Actor)->header.mode != 6 && SELF(Actor)->header.mode != 4 && SELF(Actor)->vars[0] != 4) {
         Actor_PaceFree(entity, g_RouteSpeedScale[mode], 2);
         saved = SELF(Actor)->direction;
         for (i = 0; i < 4; i++) {
@@ -46,19 +46,19 @@ MATCH void func_801A27C4(Actor* entity) {
             if ((Actor_IsAheadBlocked(entity) & BYTE_MASK) != 0) {
                 continue;
             }
-            if ((SELF(Actor)->header.mode == 3 || SELF(Actor)->work[0] == 3) && (Actor_IsAheadInHomeBox(entity) & BYTE_MASK) == 0) {
+            if ((SELF(Actor)->header.mode == 3 || SELF(Actor)->vars[0] == 3) && (Actor_IsAheadInHomeBox(entity) & BYTE_MASK) == 0) {
                 continue;
             }
             break;
         }
         if (i < 4 && SELF(Actor)->timer != 0) {
             if (entity->timer_75 != 0) {
-                if (SELF(Actor)->work[0] == 4) {
+                if (SELF(Actor)->vars[0] == 4) {
                     SELF(Actor)->direction = saved;
                     return;
                 }
                 entity->timer_75         = 0;
-                SELF(Actor)->header.mode = SELF(Actor)->work[0];
+                SELF(Actor)->header.mode = SELF(Actor)->vars[0];
             }
             Area_MoveActorRoute((ScriptState*)&entity->interaction_flags, SELF(Actor)->direction);
             SELF(Actor)->direction |= 8;
@@ -102,7 +102,7 @@ MATCH u8 Actor_FindFreeFacing(Actor* entity) {
 MATCH void func_801A2AE4(Actor* entity, u8 route_flag) {
     u8* flag;
 
-    if (SELF(Actor)->work[3] == 0x0A) {
+    if (SELF(Actor)->vars[3] == 0x0A) {
         if (SELF(Actor)->timer != 0 && (GAME_WORK_AREA_PTR->interaction_flags & ACTOR_INTERACTION_MOVING) != 0) {
             func_801A3080(entity, SELF(Actor)->direction & 0x7);
             entity->interaction_flags &= ~ACTOR_INTERACTION_MOVING;

@@ -5,8 +5,8 @@ MATCH void Area_UpdateSpawn(void) {
     u8     timer;
     u8     frame;
 
-    frame                = SELF(Actor)->work[3];
-    SELF(Actor)->work[3] = frame + 1;
+    frame                = SELF(Actor)->vars[3];
+    SELF(Actor)->vars[3] = frame + 1;
     if (!(frame & 3)) {
         Area_ClaimSpawnSlot();
     }
@@ -18,8 +18,8 @@ MATCH void Area_UpdateSpawn(void) {
         work          = SELF(Actor);
         work->vel.x   = -0x1000;
         work->vel.y   = -0x400;
-        work->vars[0] = work->angle.x;
-        work->vars[1] = work->angle.y;
+        work->args[0] = work->angle.x;
+        work->args[1] = work->angle.y;
         work->gravity = work->angle.z;
         work->header.mode++;
     }

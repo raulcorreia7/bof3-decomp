@@ -66,7 +66,7 @@ MATCH static void func_801F3728(void) {
     SELF(Actor)->tint.bytes.flags = flag;
     work                          = SELF(Actor);
     value                         = work->pos.x.fixed;
-    work->work[1]                 = flag;
+    work->vars[1]                 = flag;
     counter                       = &g_Game.current->u.field.unk_122;
     value += work->vel.x;
     work->pos.x.fixed = value;
@@ -84,12 +84,12 @@ MATCH static void func_801F378C(void) {
         slot->pos.x.fixed += slot->vel.x;
         return;
     }
-    SELF(Actor)->work[1] = 0;
+    SELF(Actor)->vars[1] = 0;
 }
 
 /* func_801F3800 */
 MATCH static void Area_RunSubStep_801F3800(void) {
-    SYS_DISPATCH_BYTE(D_801F4908, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(D_801F4908, SELF(Actor)->vars[1]);
 }
 
 MATCH static void func_801F3844(void) {
@@ -113,7 +113,7 @@ MATCH static void func_801F3844(void) {
     value                         = 0x2000;
     work->vel.x                   = value;
     value                         = work->pos.x.fixed;
-    work->work[1]                 = 1;
+    work->vars[1]                 = 1;
     base                          = g_CurrentActor;
     work->pos.x.fixed             = value + 0x2000;
     base->unk_7E -= 2;
@@ -141,7 +141,7 @@ MATCH static void func_801F3920(void) {
         slot->tint.steps.delta.b      = 0;
         slot->tint.steps.delta.g      = 0;
         slot->tint.steps.delta.r      = 0;
-        SELF(Actor)->work[1]          = 0;
+        SELF(Actor)->vars[1]          = 0;
         g_CurrentActor->unk_78        = 2;
     } else {
         work->pos.x.fixed += work->vel.x;

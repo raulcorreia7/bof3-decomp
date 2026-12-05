@@ -13,7 +13,7 @@ MATCH void Area_SceneDispatch(void) {
 MATCH void Area_SceneInit(void) {
     Actor* work;
 
-    SELF(Actor)->work[2]                   = 0;
+    SELF(Actor)->vars[2]                   = 0;
     SELF(Actor)->param.value               = g_Game.members[0].status.field.flags.unsigned_value;
     LOBU(g_Game.current->u.turn.hp_change) = 3; /* FAKE: retail stores the byte. */
     work                                   = SELF(Actor);

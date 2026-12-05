@@ -1,6 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* Routes a prompt selector byte: for work->work[3] modes below 8 except 6 it latches D_801C839D[selector * 2] into work->mirror, then by the context byte g_CurrentActor[0x95] sends the table byte through Script_Request (0xFF) or runs Script_Begin (table byte 5 or 6) or Script_Select while work[0x4B] differs. */
+/* Routes a prompt selector byte: for work->vars[3] modes below 8 except 6 it latches D_801C839D[selector * 2] into work->mirror, then by the context byte g_CurrentActor[0x95] sends the table byte through Script_Request (0xFF) or runs Script_Begin (table byte 5 or 6) or Script_Select while work[0x4B] differs. */
 /* func_8015BAC4 */
 MATCH void Script_DispatchSelector(u8 selector) {
     Actor* actor;
@@ -11,8 +11,8 @@ MATCH void Script_DispatchSelector(u8 selector) {
     s32    index;
 
     actor = SELF(Actor);
-    if (actor->work[3] < 8U) {
-        if (actor->work[3] != 6) {
+    if (actor->vars[3] < 8U) {
+        if (actor->vars[3] != 6) {
             actor->mirror = D_801C839D[selector * 2];
             context       = g_CurrentActor[0x95];
             index         = selector * 2;

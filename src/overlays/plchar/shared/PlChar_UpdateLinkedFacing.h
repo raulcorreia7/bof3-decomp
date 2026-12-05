@@ -4,7 +4,7 @@ MATCH void PlChar_UpdateLinkedFacing(void) {
 
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Script_Request(SELF(Actor)->direction);
-        SELF(Actor)->work[0] = 2;
+        SELF(Actor)->vars[0] = 2;
         return;
     }
     timer = SELF(Actor)->counter;

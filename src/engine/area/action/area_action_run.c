@@ -28,5 +28,5 @@ MATCH void AreaAction_RunSteps(void) {
 
     actor = SELF(Actor);
     table = g_AreaActionStepHandlers;
-    table.steps[actor->work[1]]();
+    table.steps[actor->vars[1]]();
 }

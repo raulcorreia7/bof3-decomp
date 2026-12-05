@@ -14,13 +14,13 @@ MATCH void Actor_SetSemiTransparent(void) {
     base  = GAME_PALETTE_MIRROR;
     actor = SELF(Actor);
     do {
-        entry = (u16*)(i * 2 + ((actor->work[2] << 6) + base));
+        entry = (u16*)(i * 2 + ((actor->vars[2] << 6) + base));
         color = *entry;
         i += 1;
         *entry = (color | 0x8000);
     } while (i < 31);
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    field                                                            = SELF(Actor)->work[2];
+    field                                                            = SELF(Actor)->vars[2];
     g_GfxPalettePending                                              = 1;
     *(u16*)(MEM_PTR(u8, GAME_PALETTE_MIRROR) + (field << 6) + 0x3Eu) = 0;
 }

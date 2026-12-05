@@ -273,31 +273,31 @@ MATCH void BMagic_KaiserBreathDragonStart(void) {
     if (g_Battle.scroll_dir == 0 || g_Battle.scroll_dir == 3) {
         SELF(PartyMember)->screen_x.value = 0x3D;
         SELF(PartyMember)->screen_y.value = 0x46;
-        SELF(PartyMember)->work[0]        = -4;
-        SELF(PartyMember)->work[1]        = -4;
-        SELF(PartyMember)->work[3]        = -1;
-        SELF(PartyMember)->work[4]        = -1;
+        SELF(PartyMember)->vars[0]        = -4;
+        SELF(PartyMember)->vars[1]        = -4;
+        SELF(PartyMember)->vars[3]        = -1;
+        SELF(PartyMember)->vars[4]        = -1;
         SELF(PartyMember)->unk_2A         = 1;
     } else {
         SELF(PartyMember)->screen_x.value = 0x103;
         SELF(PartyMember)->screen_y.value = 0x46;
-        SELF(PartyMember)->work[0]        = 4;
-        SELF(PartyMember)->work[1]        = -4;
-        SELF(PartyMember)->work[3]        = 1;
-        SELF(PartyMember)->work[4]        = -1;
+        SELF(PartyMember)->vars[0]        = 4;
+        SELF(PartyMember)->vars[1]        = -4;
+        SELF(PartyMember)->vars[3]        = 1;
+        SELF(PartyMember)->vars[4]        = -1;
         SELF(PartyMember)->unk_2A         = 0;
     }
     member = SELF(PartyMember);
     for (i = 0; i < 16; i++) {
-        member->work[0] += member->work[3];
-        member->work[1] += member->work[4];
-        member->screen_x.value += member->work[0];
-        member->screen_y.value += member->work[1];
+        member->vars[0] += member->vars[3];
+        member->vars[1] += member->vars[4];
+        member->screen_x.value += member->vars[0];
+        member->screen_y.value += member->vars[1];
     }
     task                      = SELF(PartyMember);
-    task->work[0]             = ~task->work[0] + 1;
+    task->vars[0]             = ~task->vars[0] + 1;
     task->unk_25              = 5;
-    task->work[1]             = ~task->work[1] + 1;
+    task->vars[1]             = ~task->vars[1] + 1;
     SELF(PartyMember)->unk_26 = 0;
     SELF(PartyMember)->unk_27 = 2;
     SELF(PartyMember)->unk_28 = 1;
@@ -324,25 +324,25 @@ MATCH void BMagic_KaiserBreathDragonStart(void) {
 MATCH void BMagic_KaiserBreathDragonFlyIn(void) {
     u8 count;
 
-    SELF(PartyMember)->screen_x.value += SELF(PartyMember)->work[0];
-    SELF(PartyMember)->screen_y.value += SELF(PartyMember)->work[1];
-    SELF(PartyMember)->work[0] += SELF(PartyMember)->work[3];
-    SELF(PartyMember)->work[1] += SELF(PartyMember)->work[4];
+    SELF(PartyMember)->screen_x.value += SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->screen_y.value += SELF(PartyMember)->vars[1];
+    SELF(PartyMember)->vars[0] += SELF(PartyMember)->vars[3];
+    SELF(PartyMember)->vars[1] += SELF(PartyMember)->vars[4];
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count & BYTE_MASK) {
         return;
     }
     if (g_Battle.scroll_dir == 0 || g_Battle.scroll_dir == 3) {
-        SELF(PartyMember)->work[0] = 4;
-        SELF(PartyMember)->work[1] = 4;
-        SELF(PartyMember)->work[3] = -1;
-        SELF(PartyMember)->work[4] = -1;
+        SELF(PartyMember)->vars[0] = 4;
+        SELF(PartyMember)->vars[1] = 4;
+        SELF(PartyMember)->vars[3] = -1;
+        SELF(PartyMember)->vars[4] = -1;
     } else {
-        SELF(PartyMember)->work[0] = -4;
-        SELF(PartyMember)->work[1] = 4;
-        SELF(PartyMember)->work[3] = 1;
-        SELF(PartyMember)->work[4] = -1;
+        SELF(PartyMember)->vars[0] = -4;
+        SELF(PartyMember)->vars[1] = 4;
+        SELF(PartyMember)->vars[3] = 1;
+        SELF(PartyMember)->vars[4] = -1;
     }
     SELF(PartyMember)->arg.count = 6;
     SELF(PartyMember)->header.step++;
@@ -352,11 +352,11 @@ MATCH void BMagic_KaiserBreathDragonFlyIn(void) {
 MATCH void BMagic_KaiserBreathDragonSettle(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->arg.count - 1;
-    member->work[0] += member->work[3];
+    member->vars[0] += member->vars[3];
     member->arg.count = timer;
-    member->work[1] += member->work[4];
-    member->screen_x.value += member->work[0];
-    member->screen_y.value += member->work[1];
+    member->vars[1] += member->vars[4];
+    member->screen_x.value += member->vars[0];
+    member->screen_y.value += member->vars[1];
     if (timer == 0) {
         SELF(PartyMember)->arg.count = 0x24;
         SELF(PartyMember)->header.step += 1;
@@ -451,15 +451,15 @@ MATCH void BMagic_KaiserBreathDragonLeave(void) {
         Battle_MarkDamaged(g_Battle.target_selector);
         direction = LOBU(g_Battle.scroll_dir);
         if (direction == 0 || direction == 3) {
-            SELF(PartyMember)->work[0] = 8;
-            SELF(PartyMember)->work[1] = -1;
-            SELF(PartyMember)->work[3] = 1;
-            SELF(PartyMember)->work[4] = -1;
+            SELF(PartyMember)->vars[0] = 8;
+            SELF(PartyMember)->vars[1] = -1;
+            SELF(PartyMember)->vars[3] = 1;
+            SELF(PartyMember)->vars[4] = -1;
         } else {
-            SELF(PartyMember)->work[0] = -8;
-            SELF(PartyMember)->work[1] = -1;
-            SELF(PartyMember)->work[3] = -1;
-            SELF(PartyMember)->work[4] = -1;
+            SELF(PartyMember)->vars[0] = -8;
+            SELF(PartyMember)->vars[1] = -1;
+            SELF(PartyMember)->vars[3] = -1;
+            SELF(PartyMember)->vars[4] = -1;
         }
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 30;
@@ -477,14 +477,14 @@ MATCH void BMagic_KaiserBreathDragonEnd(void) {
         count = SELF(PartyMember)->arg.count;
         if (count < 8U) {
             SELF(PartyMember)->arg.count = count + 1;
-            SELF(PartyMember)->work[1] += SELF(PartyMember)->work[4];
+            SELF(PartyMember)->vars[1] += SELF(PartyMember)->vars[4];
         }
     }
     member        = SELF(PartyMember);
     timer         = member->timer - 1;
     member->timer = timer;
-    member->screen_x.value += member->work[0];
-    member->screen_y.value += member->work[1];
+    member->screen_x.value += member->vars[0];
+    member->screen_y.value += member->vars[1];
     if (!(timer & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
@@ -652,7 +652,7 @@ MATCH void BMagic_KaiserBreathBeamStart(void) {
     member->pos.x.fixed          = g_AreaScrollTargetCoordX.fixed;
     member->pos.y.fixed          = g_AreaScrollTargetCoordY.fixed;
     member->pos.z.fixed          = source->pos.z.fixed;
-    member->work[2]              = 0x40;
+    member->vars[2]              = 0x40;
     member->param.tick           = 0;
     SELF(PartyMember)->arg.count = 0x10;
     SELF(PartyMember)->timer     = 1;
@@ -663,8 +663,8 @@ MATCH void BMagic_KaiserBreathBeamStart(void) {
 MATCH void BMagic_KaiserBreathBeamGrow(void) {
     s32 radius;
 
-    radius                     = SELF(PartyMember)->work[2] + 0x20;
-    SELF(PartyMember)->work[2] = radius;
+    radius                     = SELF(PartyMember)->vars[2] + 0x20;
+    SELF(PartyMember)->vars[2] = radius;
     if (radius == 0x200) {
         SELF(PartyMember)->param.tick = 1;
         SELF(PartyMember)->header.step += 1;
@@ -680,7 +680,7 @@ MATCH void BMagic_KaiserBreathBeamEnd(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer;
 
-    member->work[2] += 0x10;
+    member->vars[2] += 0x10;
 
     timer             = member->arg.count - 2;
     member->arg.count = timer;
@@ -710,7 +710,7 @@ MATCH static void BMagic_KaiserBreathDrawBeam(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, SELF(PartyMember)->param.tick, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[2];
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->arg.count << 3;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->arg.count << 3;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->arg.count << 3;

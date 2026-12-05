@@ -14,7 +14,7 @@ MATCH s32 func_801F2CE4(void) {
     D_801F58CE[SELF(Actor)->param.value] = SELF(SpawnedActor) - g_SpawnedActors;
     SELF(Actor)->counter                 = 0x80;
     SELF(Actor)->vel.x                   = 0;
-    SELF(Actor)->work[3]                 = 0x1E;
+    SELF(Actor)->vars[3]                 = 0x1E;
     SELF(Actor)->tint.steps.delta.r      = -0x80;
     SELF(Actor)->header.mode += 1;
 }
@@ -22,7 +22,7 @@ MATCH s32 func_801F2CE4(void) {
 MATCH static void func_801F2D88(void) {
     SELF(Actor)->counter = SELF(Actor)->counter + SELF(Actor)->vel.x;
     SELF(Actor)->vel.x   = 0;
-    func_801F2E64(SELF(Actor)->work[3], 0);
+    func_801F2E64(SELF(Actor)->vars[3], 0);
 }
 
 MATCH static void func_801F2DD8(void) {
@@ -35,9 +35,9 @@ MATCH static void func_801F2DD8(void) {
         Actor_Clear();
     }
     if (!(SELF(Actor)->tint.bytes.rgb.r & 0x1F)) {
-        SELF(Actor)->work[3] += 1;
+        SELF(Actor)->vars[3] += 1;
     }
-    func_801F2E64(SELF(Actor)->work[3], 1);
+    func_801F2E64(SELF(Actor)->vars[3], 1);
 }
 
 /* The target cell's projected quad and the texture window it is cut from. */
@@ -168,7 +168,7 @@ MATCH static void Area_SpawnFiveActors(void) {
 MATCH static void func_801F3414(void) {
     SELF(Actor)->vel.z    = D_801F5810[SELF(Actor)->param.value];
     SELF(Actor)->rotation = 3;
-    SELF(Actor)->work[1]  = 1;
+    SELF(Actor)->vars[1]  = 1;
     g_ScriptState->cursor -= 2;
 }
 
@@ -201,13 +201,13 @@ MATCH static void func_801F3530(void) {
 
 /* func_801F35F4 */
 MATCH static void Area_RunSubStep_801F35F4(void) {
-    SYS_DISPATCH_BYTE(D_801F5818, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(D_801F5818, SELF(Actor)->vars[1]);
 }
 
 MATCH static void func_801F3638(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0));
     g_ScriptState->cursor -= 2;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
 }
 
 MATCH static void func_801F3680(void) {
@@ -215,7 +215,7 @@ MATCH static void func_801F3680(void) {
         SELF(Actor)->pos.y.fixed = g_AreaScrollTargetY;
         g_ScriptState->cursor -= 2;
     } else {
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
     }
 }
 

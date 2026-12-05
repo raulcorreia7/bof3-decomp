@@ -92,9 +92,9 @@ MATCH void BMagic_HolocaustBeamAim(void) {
         Battle_ProjectRange();
         D_1F800008[0]                = SELF(PartyMember)->screen_x.value;
         D_1F800008[1]                = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->work[0]   = (D_1F800008[2] - D_1F800008[0]) / 16;
-        SELF(PartyMember)->work[1]   = (D_1F800008[3] - D_1F800008[1]) / 16;
-        SELF(PartyMember)->work[2]   = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]) & ANGLE_MASK;
+        SELF(PartyMember)->vars[0]   = (D_1F800008[2] - D_1F800008[0]) / 16;
+        SELF(PartyMember)->vars[1]   = (D_1F800008[3] - D_1F800008[1]) / 16;
+        SELF(PartyMember)->vars[2]   = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]) & ANGLE_MASK;
         SELF(PartyMember)->unk_5D    = 0x10;
         SELF(PartyMember)->arg.count = 0x96;
         SELF(PartyMember)->timer     = 0;
@@ -161,7 +161,7 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
     power                        = (s8)SELF(PartyMember)->unk_5D;
     g_ScratchPad.cells.halves[1] = 8;
     grey                         = power * 15;
-    g_ScratchPad.cells.halves[3] = (SELF(PartyMember)->work[2] + ANGLE_180) & ANGLE_MASK;
+    g_ScratchPad.cells.halves[3] = (SELF(PartyMember)->vars[2] + ANGLE_180) & ANGLE_MASK;
     red                          = power * 12;
     green                        = power * 6;
     blue                         = grey;
@@ -172,9 +172,9 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
         g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(i << 7), 32) + 8;
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
-        g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value + SELF(PartyMember)->work[0] * i;
-        g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value + SELF(PartyMember)->work[1] * i;
-        angle                        = (SELF(PartyMember)->work[2] + ANGLE_90) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value + SELF(PartyMember)->vars[0] * i;
+        g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value + SELF(PartyMember)->vars[1] * i;
+        angle                        = (SELF(PartyMember)->vars[2] + ANGLE_90) & ANGLE_MASK;
         sway                         = FIXED_MUL(rsin(i << 7), 48);
         sway                         = FIXED_MUL(rsin(((i + SELF(PartyMember)->param.tick) & 0x3F) << 6), sway);
         g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(angle), sway);
@@ -316,8 +316,8 @@ MATCH void BMagic_HolocaustSparkPlace(void) {
     value3                       = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = value3;
     if (!(value3 & BYTE_MASK)) {
-        SELF(PartyMember)->work[2]     = 0x40000;
-        SELF(PartyMember)->work[5]     = 0x20000;
+        SELF(PartyMember)->vars[2]     = 0x40000;
+        SELF(PartyMember)->vars[5]     = 0x20000;
         value2                         = RANDOM_MASK(0xF) + 0x1C;
         value                          = (SELF(PartyMember)->param.tick & 0x1F) << 7;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(value) * value2);
@@ -336,9 +336,9 @@ MATCH void BMagic_HolocaustSparkPlace(void) {
 MATCH void BMagic_HolocaustSparkRise(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->arg.count - 1;
-    s32          rise   = member->work[2] + member->work[5];
+    s32          rise   = member->vars[2] + member->vars[5];
     member->arg.count   = timer;
-    member->work[2]     = rise;
+    member->vars[2]     = rise;
     member->pos.z.fixed += rise;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
@@ -349,9 +349,9 @@ MATCH void BMagic_HolocaustSparkRise(void) {
 MATCH void BMagic_HolocaustSparkEnd(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->timer - 1;
-    s32          rise   = member->work[2] + member->work[5];
+    s32          rise   = member->vars[2] + member->vars[5];
     member->timer       = timer;
-    member->work[2]     = rise;
+    member->vars[2]     = rise;
     member->pos.z.fixed += rise;
     if (timer == 0) {
         g_BattleEffectBattler->param.tick -= 1;

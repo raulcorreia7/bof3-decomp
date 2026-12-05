@@ -257,8 +257,8 @@ MATCH void Menu_DrawNameEntryScreen(void) {
     SELF(Actor)->timer = SELF(Actor)->timer + 1;
     if (SELF(Actor)->timer >= 10) {
         SELF(Actor)->timer   = 0;
-        SELF(Actor)->work[3] = (SELF(Actor)->work[3] + 1) & 0x7;
-        Script_Select((SELF(Actor)->work[3] + 8) & BYTE_MASK);
+        SELF(Actor)->vars[3] = (SELF(Actor)->vars[3] + 1) & 0x7;
+        Script_Select((SELF(Actor)->vars[3] + 8) & BYTE_MASK);
     }
     Area_AddActor();
     Script_AnimStepLoop();

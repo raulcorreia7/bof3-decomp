@@ -319,8 +319,8 @@ MATCH static s32 Area_BlockRoomMemberNear(s32 x, s32 y) {
 
     for (i = 0; i < g_PartySize; i++) {
         if (g_Game.members[i].header.flags != 0) {
-            sx    = g_Game.members[i].work[0] * g_Game.members[i].arg.count;
-            sy    = g_Game.members[i].work[1] * g_Game.members[i].arg.count;
+            sx    = g_Game.members[i].vars[0] * g_Game.members[i].arg.count;
+            sy    = g_Game.members[i].vars[1] * g_Game.members[i].arg.count;
             px    = g_Game.members[i].pos.x.fixed + sx;
             py    = g_Game.members[i].pos.y.fixed + sy;
             reach = (g_Game.members[i].speed + 3) << 15;
@@ -513,8 +513,8 @@ MATCH u8 Area_BlockRoomCellHook(s32 x, s32 y) {
     }
     if (D_801F4A84[i].type != 0) {
         for (j = 0; j < g_PartySize; j++) {
-            ahead_x = g_Game.members[j].pos.x.fixed + g_Game.members[j].work[0] * g_Game.members[j].arg.count;
-            ahead_y = g_Game.members[j].pos.y.fixed + g_Game.members[j].work[1] * g_Game.members[j].arg.count;
+            ahead_x = g_Game.members[j].pos.x.fixed + g_Game.members[j].vars[0] * g_Game.members[j].arg.count;
+            ahead_y = g_Game.members[j].pos.y.fixed + g_Game.members[j].vars[1] * g_Game.members[j].arg.count;
             if ((u16)(FIX_INT(ahead_y) - D_801F4AB4[D_801F4A84[i].type].y) < 2 && (u16)(FIX_INT(ahead_x) - D_801F4AB4[D_801F4A84[i].type].x) < 2) {
                 Game_SetScriptActive();
                 g_SceneEventMode = 0x29;

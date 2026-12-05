@@ -10,7 +10,7 @@ static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s32 prob
 MATCH void Party_CellWalkRun(void) {
     /* INFERRED: g_Game.current is an untyped work record in this TU. Offset 0x12B is a u8 flag (also written by Area_ClimbDismountExit). Promotion to a named field needs a proven struct owner/layout from callers, strides, and field accesses. */
     g_Game.current->u.field.mode.unsigned_value = 5;
-    g_PartyCellWalkStepHandlers[SELF(Actor)->work[0]]();
+    g_PartyCellWalkStepHandlers[SELF(Actor)->vars[0]]();
     Script_AnimStepLoop();
 }
 
@@ -20,7 +20,7 @@ MATCH void Party_CellWalkStart(void) {
     SELF(Actor)->timer                             = 0;
     SELF(Actor)->param.value                       = SELF(Actor)->direction;
     g_Game.current->u.field.counter.unsigned_value = 4;
-    SELF(Actor)->work[0]                           = 1;
+    SELF(Actor)->vars[0]                           = 1;
 }
 
 /* func_801B87B8 */
@@ -37,7 +37,7 @@ MATCH void Party_CellWalkMove(void) {
         if (func_801B8D18() & BYTE_MASK) {
             Script_Request(SELF(Actor)->direction);
             SELF(Actor)->header.step = PARTY_MOVE_STEP_JUMP;
-            SELF(Actor)->work[0]     = 0;
+            SELF(Actor)->vars[0]     = 0;
             return;
         }
         if ((Party_GetWalkType() & BYTE_MASK) == 0) {
@@ -91,7 +91,7 @@ MATCH void Party_CellWalkEnd(void) {
     g_Game.current->u.field.mode.value = 0;
     SELF(Actor)->header.mode           = 1;
     SELF(Actor)->header.step           = 0;
-    SELF(Actor)->work[0]               = 0;
+    SELF(Actor)->vars[0]               = 0;
 }
 
 MATCH static void func_801B8A9C(void) {
@@ -264,7 +264,7 @@ MATCH static bool func_801B8D18(void) {
 /* Runs the fall sub-step the actor's unk_03 selects. */
 MATCH void Party_FallThroughRun(void) {
     g_Game.current->u.field.mode.unsigned_value = 6;
-    g_PartyFallThroughStepHandlers[SELF(Actor)->work[0]]();
+    g_PartyFallThroughStepHandlers[SELF(Actor)->vars[0]]();
 }
 
 /* func_801B90A0 */
@@ -274,7 +274,7 @@ MATCH void Party_FallThroughStart(void) {
     Area_RequestLinkAtCell(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
     SELF(Actor)->vel.z = 0;
     Script_Request(SELF(Actor)->direction);
-    SELF(Actor)->work[0] = 1;
+    SELF(Actor)->vars[0] = 1;
 }
 
 /* func_801B9100 */

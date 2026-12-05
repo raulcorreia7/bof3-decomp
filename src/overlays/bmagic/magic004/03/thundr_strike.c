@@ -272,7 +272,7 @@ MATCH static void BMagic_ThundrStrikePlaceAtActor(void) {
     SELF(PartyMember)->unk_2C.value = 0;
     SELF(PartyMember)->unk_2B       = 1;
     Script_Select(0);
-    SELF(PartyMember)->arg.work = D_801EFE34[SELF(PartyMember)->pick.variant];
+    SELF(PartyMember)->arg.vars = D_801EFE34[SELF(PartyMember)->pick.variant];
     SELF(PartyMember)->header.step += 1;
 }
 

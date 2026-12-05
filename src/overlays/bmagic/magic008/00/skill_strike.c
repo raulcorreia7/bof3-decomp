@@ -352,12 +352,12 @@ MATCH static void BMagic_SkillStrikeGrowScaleUp(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
 
-    timer          = work->arg.work - 1;
-    work->arg.work = timer;
+    timer          = work->arg.vars - 1;
+    work->arg.vars = timer;
     work->scale.x += 0x400;
     work->scale.y += 0x800;
     if (timer == 0) {
-        SELF(PartyMember)->arg.work = func_800AFF98();
+        SELF(PartyMember)->arg.vars = func_800AFF98();
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -451,10 +451,10 @@ MATCH static void BMagic_SkillStrikeGlowBrighten(void) {
     SELF(PartyMember)->unk_5D += 3;
     SELF(PartyMember)->unk_5E += 3;
     SELF(PartyMember)->unk_5F += 3;
-    count                       = SELF(PartyMember)->arg.work - 1;
-    SELF(PartyMember)->arg.work = count;
+    count                       = SELF(PartyMember)->arg.vars - 1;
+    SELF(PartyMember)->arg.vars = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->arg.work = func_800AFF98();
+        SELF(PartyMember)->arg.vars = func_800AFF98();
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -508,7 +508,7 @@ MATCH void BMagic_SkillStrikeEffectUpdate(void) {
 
 /* func_801F09D0 */
 MATCH static void BMagic_SkillStrikeEffectStart(void) {
-    SELF(PartyMember)->arg.work    = func_800AFF98();
+    SELF(PartyMember)->arg.vars    = func_800AFF98();
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     Area_AddGridActor();
 }
@@ -582,10 +582,10 @@ MATCH static void BMagic_SkillStrikeDashStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->work[0]     = D_801F1C04[SELF(PartyMember)->param.tick].x;
-    SELF(PartyMember)->work[1]     = D_801F1C04[SELF(PartyMember)->param.tick].y;
+    SELF(PartyMember)->vars[0]     = D_801F1C04[SELF(PartyMember)->param.tick].x;
+    SELF(PartyMember)->vars[1]     = D_801F1C04[SELF(PartyMember)->param.tick].y;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->arg.work = func_800AFF98();
+    SELF(PartyMember)->arg.vars = func_800AFF98();
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -604,8 +604,8 @@ MATCH static void BMagic_SkillStrikeDashFlicker(void) {
             SELF(PartyMember)->header.step += 1;
         }
     } else {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
     }
 }
 
@@ -626,8 +626,8 @@ MATCH static void BMagic_SkillStrikeDashStrike(void) {
             SELF(PartyMember)->header.step += 1;
         }
     } else {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
     }
 }
 

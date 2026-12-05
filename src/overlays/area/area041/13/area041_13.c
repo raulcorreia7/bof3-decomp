@@ -424,7 +424,7 @@ MATCH void Area_TintStart(void) {
     SELF(Actor)->vel.x = 16384;
     Area_TintUp();
     SELF(Actor)->counter = 7;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
 
@@ -436,7 +436,7 @@ MATCH void Area_TintRise(void) {
     SELF(Actor)->counter -= 1;
     if (SELF(Actor)->counter == 0) {
         SELF(Actor)->counter = 8;
-        SELF(Actor)->work[1] = 2;
+        SELF(Actor)->vars[1] = 2;
     }
     g_Game.current->u.field.unk_122 -= 2;
 }
@@ -451,7 +451,7 @@ MATCH s32 func_801F3F68(void) {
     actor->pos.x.fixed += speed;
     if (SELF(Actor)->counter == 0) {
         SELF(Actor)->counter = 8;
-        SELF(Actor)->work[1] = 3;
+        SELF(Actor)->vars[1] = 3;
     }
     g_Game.current->u.field.unk_122 -= 2;
 }
@@ -469,7 +469,7 @@ MATCH void Area_TintDown(void) {
     g_PaletteFades[g_Game.current->palette_fade].offset.b -= 2;
     SELF(Actor)->counter--;
     if (SELF(Actor)->counter == 0) {
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
     } else {
         g_Game.current->u.field.unk_122 -= 2;
     }

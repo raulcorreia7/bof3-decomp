@@ -9,7 +9,7 @@ MATCH void Party_BattlersClearState(s32 character_index) {
     g_Game.members[index].header.mode = 0;
     g_Game.members[index].header.step = 0;
     g_Game.members[index].sub.step    = 0;
-    g_Game.members[index].pick.work   = 0;
+    g_Game.members[index].pick.vars   = 0;
 }
 
 /* Clears the mode flag and record fields of the three 0x140-stride slots. */

@@ -9,5 +9,5 @@
         work->counter -= 1;                                                   \
         g_GameState->u.field.unk_122 -= 2;                                    \
     } else {                                                                  \
-        work->work[1] = 0;                                                    \
+        work->vars[1] = 0;                                                    \
     }

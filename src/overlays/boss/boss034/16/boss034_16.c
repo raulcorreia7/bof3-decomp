@@ -58,12 +58,12 @@ MATCH void func_800C199C(void) {
 MATCH void func_800C1A78(void) {
     Script_AnimStepOnce();
     GFX_ClearRect(832, 256, 192, 256);
-    SELF(PartyMember)->work[3]               = SELF(PartyMember)->screen_x.signed_value;
-    SELF(PartyMember)->work[4]               = SELF(PartyMember)->screen_y.signed_value;
-    SELF(PartyMember)->work[0]               = 190;
-    SELF(PartyMember)->work[1]               = 104;
+    SELF(PartyMember)->vars[3]               = SELF(PartyMember)->screen_x.signed_value;
+    SELF(PartyMember)->vars[4]               = SELF(PartyMember)->screen_y.signed_value;
+    SELF(PartyMember)->vars[0]               = 190;
+    SELF(PartyMember)->vars[1]               = 104;
     SELF(PartyMember)->screen_x.signed_value = 100;
-    SELF(PartyMember)->work[5]               = 0;
+    SELF(PartyMember)->vars[5]               = 0;
     SELF(PartyMember)->screen_y.signed_value = 80;
     SELF(PartyMember)->timer                 = 1;
     SELF(PartyMember)->unk_24 |= 0x88;
@@ -73,17 +73,17 @@ MATCH void func_800C1A78(void) {
 }
 
 MATCH void func_800C1B40(void) {
-    SELF(PartyMember)->work[5] += SELF(PartyMember)->timer;
-    if (SELF(PartyMember)->work[0] > 40) {
-        SELF(PartyMember)->work[0]--;
+    SELF(PartyMember)->vars[5] += SELF(PartyMember)->timer;
+    if (SELF(PartyMember)->vars[0] > 40) {
+        SELF(PartyMember)->vars[0]--;
         if (g_FrameCount & 1) {
-            SELF(PartyMember)->work[4]++;
+            SELF(PartyMember)->vars[4]++;
         }
     }
-    if (SELF(PartyMember)->work[1] > 40) {
-        SELF(PartyMember)->work[1] -= 1;
+    if (SELF(PartyMember)->vars[1] > 40) {
+        SELF(PartyMember)->vars[1] -= 1;
     }
-    func_800C23D4((u16)SELF(PartyMember)->work[5]);
+    func_800C23D4((u16)SELF(PartyMember)->vars[5]);
     if (g_FrameCount & 7) {
         SELF(PartyMember)->timer++;
     }
@@ -266,28 +266,28 @@ MATCH static void func_800C23D4(s32 angle) {
     poly->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 832, 256);
     setRGB0(poly, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
 
-    vec.vx = -(SELF(PartyMember)->work[0] / 2);
-    vec.vy = -(SELF(PartyMember)->work[1] / 2);
+    vec.vx = -(SELF(PartyMember)->vars[0] / 2);
+    vec.vy = -(SELF(PartyMember)->vars[1] / 2);
     RotTrans(&vec, &out, &flag);
-    setXY0(poly, SELF(PartyMember)->work[3] + out.vx, SELF(PartyMember)->work[4] + (out.vy - lift));
+    setXY0(poly, SELF(PartyMember)->vars[3] + out.vx, SELF(PartyMember)->vars[4] + (out.vy - lift));
 
-    vec.vx = SELF(PartyMember)->work[0] / 2;
-    vec.vy = -(SELF(PartyMember)->work[1] / 2);
+    vec.vx = SELF(PartyMember)->vars[0] / 2;
+    vec.vy = -(SELF(PartyMember)->vars[1] / 2);
     RotTrans(&vec, &out, &flag);
-    poly->x1 = SELF(PartyMember)->work[3] + out.vx;
-    poly->y1 = SELF(PartyMember)->work[4] + (out.vy - lift);
+    poly->x1 = SELF(PartyMember)->vars[3] + out.vx;
+    poly->y1 = SELF(PartyMember)->vars[4] + (out.vy - lift);
 
-    vec.vx = -(SELF(PartyMember)->work[0] / 2);
-    vec.vy = SELF(PartyMember)->work[1] / 2;
+    vec.vx = -(SELF(PartyMember)->vars[0] / 2);
+    vec.vy = SELF(PartyMember)->vars[1] / 2;
     RotTrans(&vec, &out, &flag);
-    poly->x2 = SELF(PartyMember)->work[3] + out.vx;
-    poly->y2 = SELF(PartyMember)->work[4] + (out.vy - lift);
+    poly->x2 = SELF(PartyMember)->vars[3] + out.vx;
+    poly->y2 = SELF(PartyMember)->vars[4] + (out.vy - lift);
 
-    vec.vx = SELF(PartyMember)->work[0] / 2;
-    vec.vy = SELF(PartyMember)->work[1] / 2;
+    vec.vx = SELF(PartyMember)->vars[0] / 2;
+    vec.vy = SELF(PartyMember)->vars[1] / 2;
     RotTrans(&vec, &out, &flag);
-    poly->x3 = SELF(PartyMember)->work[3] + out.vx;
-    poly->y3 = SELF(PartyMember)->work[4] + (out.vy - lift);
+    poly->x3 = SELF(PartyMember)->vars[3] + out.vx;
+    poly->y3 = SELF(PartyMember)->vars[4] + (out.vy - lift);
 
     setUV4(poly, 0, 0, 191, 0, 0, 104, 191, 104);
     SetPolyFT4(poly);

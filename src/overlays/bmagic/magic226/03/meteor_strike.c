@@ -76,16 +76,16 @@ MATCH void BMagic_MeteorStrikeStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->work[0]     = 0x20000;
-    SELF(PartyMember)->work[1]     = 0;
-    SELF(PartyMember)->work[2]     = TO_COORD(2304);
+    SELF(PartyMember)->vars[0]     = 0x20000;
+    SELF(PartyMember)->vars[1]     = 0;
+    SELF(PartyMember)->vars[2]     = TO_COORD(2304);
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->work[2];
-    SELF(PartyMember)->work[0]     = -0x1000;
-    SELF(PartyMember)->work[1]     = 0;
-    SELF(PartyMember)->work[5]     = 0x300000;
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->vars[2];
+    SELF(PartyMember)->vars[0]     = -0x1000;
+    SELF(PartyMember)->vars[1]     = 0;
+    SELF(PartyMember)->vars[5]     = 0x300000;
     Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->unk_25       = 0x1D;
     SELF(PartyMember)->unk_26       = 0;
@@ -104,7 +104,7 @@ MATCH void BMagic_MeteorStrikeStart(void) {
     SELF(PartyMember)->unk_2B       = 0;
     SELF(PartyMember)->unk_24       = 0;
     Script_Select(0);
-    SELF(PartyMember)->pick.work  = 0;
+    SELF(PartyMember)->pick.vars  = 0;
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->arg.count  = 32;
     SELF(PartyMember)->timer      = 16;
@@ -123,10 +123,10 @@ MATCH void BMagic_MeteorStrikeFall(void) {
     u8           slot;
 
     member = SELF(PartyMember);
-    member->pos.x.fixed += member->work[0];
-    member->pos.y.fixed += member->work[1];
-    member->work[2] -= member->work[5];
-    member->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + member->work[2];
+    member->pos.x.fixed += member->vars[0];
+    member->pos.y.fixed += member->vars[1];
+    member->vars[2] -= member->vars[5];
+    member->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + member->vars[2];
     member->param.tick += 6;
     if ((g_FrameCount & 3) == 0) {
         slot = BMagic_AllocEffect();
@@ -135,7 +135,7 @@ MATCH void BMagic_MeteorStrikeFall(void) {
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = BMAGIC_METEOR_STRIKE_SLOT_RING;
             BMAGIC_EFFECT_SLOTS[slot].arg.count    = 1;
             BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
-            SELF(PartyMember)->pick.work += 1;
+            SELF(PartyMember)->pick.vars += 1;
         }
     }
     count                        = SELF(PartyMember)->arg.count - 1;

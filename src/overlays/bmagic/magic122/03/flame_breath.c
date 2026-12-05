@@ -101,29 +101,29 @@ MATCH static void BMagic_FlameBreathBeamAim(void) {
         } else {
             switch (SELF(PartyMember)->facing) {
                 case 0:
-                    SELF(PartyMember)->work[0] = 41;
-                    SELF(PartyMember)->work[1] = -13;
+                    SELF(PartyMember)->vars[0] = 41;
+                    SELF(PartyMember)->vars[1] = -13;
                     break;
                 case 1:
-                    SELF(PartyMember)->work[0] = -41;
-                    SELF(PartyMember)->work[1] = -13;
+                    SELF(PartyMember)->vars[0] = -41;
+                    SELF(PartyMember)->vars[1] = -13;
                     break;
                 case 2:
-                    SELF(PartyMember)->work[0] = -38;
-                    SELF(PartyMember)->work[1] = -38;
+                    SELF(PartyMember)->vars[0] = -38;
+                    SELF(PartyMember)->vars[1] = -38;
                     break;
                 default:
-                    SELF(PartyMember)->work[0] = 38;
-                    SELF(PartyMember)->work[1] = -38;
+                    SELF(PartyMember)->vars[0] = 38;
+                    SELF(PartyMember)->vars[1] = -38;
                     break;
             }
         }
-        SELF(PartyMember)->screen_x.value += SELF(PartyMember)->work[0];
-        SELF(PartyMember)->screen_y.value += SELF(PartyMember)->work[1];
+        SELF(PartyMember)->screen_x.value += SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->screen_y.value += SELF(PartyMember)->vars[1];
         g_ScratchPad.cells.halves[4]  = SELF(PartyMember)->screen_x.value;
         g_ScratchPad.cells.halves[5]  = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->work[2]    = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
-        SELF(PartyMember)->pick.work  = 16;
+        SELF(PartyMember)->vars[2]    = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
+        SELF(PartyMember)->pick.vars  = 16;
         SELF(PartyMember)->param.tick = 17;
         SELF(PartyMember)->arg.count  = 0;
         SELF(PartyMember)->timer      = 1;
@@ -165,7 +165,7 @@ MATCH static void BMagic_FlameBreathBeamDrawTextured(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[2];
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->vars[2];
     for (i = 1; i < SELF(PartyMember)->timer + 1; i++) {
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
@@ -195,10 +195,10 @@ MATCH static void BMagic_FlameBreathBeamDrawTextured(void) {
         prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100);
         setUV4(prim, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16, 0x80, i * 8 - SELF(PartyMember)->arg.count * 16, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16 + 8, 0x80,
                i * 8 - SELF(PartyMember)->arg.count * 16 + 8);
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work * 8;
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.vars * 8;
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work;
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.vars;
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_GT4));
@@ -224,10 +224,10 @@ MATCH static void BMagic_FlameBreathBeamDrawTextured(void) {
         prim->tpage                  = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100);
         setUV4(prim, 0, i * 8 - SELF(PartyMember)->arg.count * 16, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16, 0, i * 8 - SELF(PartyMember)->arg.count * 16 + 8, 0x40,
                i * 8 - SELF(PartyMember)->arg.count * 16 + 8);
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work * 8;
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.vars * 8;
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work;
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.vars;
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_GT4));
@@ -249,7 +249,7 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[2];
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->vars[2];
     iteration                    = 1;
     if (iteration < SELF(PartyMember)->timer + 1) {
         do {
@@ -280,10 +280,10 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
             setXY0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
             prim->x2                     = g_ScratchPad.cells.halves[4];
             prim->y2                     = g_ScratchPad.cells.halves[5];
-            g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work * 4;
-            setRGB0(prim, SELF(PartyMember)->pick.work * 8, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
+            g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.vars * 4;
+            setRGB0(prim, SELF(PartyMember)->pick.vars * 8, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
             setRGB1(prim, 1, 1, 1);
-            setRGB2(prim, SELF(PartyMember)->pick.work * 8, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
+            setRGB2(prim, SELF(PartyMember)->pick.vars * 8, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
             setRGB3(prim, 1, 1, 1);
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
             prim = GFX_CURSOR(POLY_G4);
@@ -307,11 +307,11 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
             prim->y1                     = g_ScratchPad.cells.halves[7];
             prim->x3                     = g_ScratchPad.cells.halves[4];
             prim->y3                     = g_ScratchPad.cells.halves[5];
-            g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work * 4;
+            g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.vars * 4;
             setRGB0(prim, 1, 1, 1);
-            setRGB1(prim, SELF(PartyMember)->pick.work * 8, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
+            setRGB1(prim, SELF(PartyMember)->pick.vars * 8, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
             setRGB2(prim, 1, 1, 1);
-            setRGB3(prim, SELF(PartyMember)->pick.work * 8, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
+            setRGB3(prim, SELF(PartyMember)->pick.vars * 8, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
         } while (iteration < SELF(PartyMember)->timer + 1);
     }

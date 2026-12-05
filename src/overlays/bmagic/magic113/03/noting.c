@@ -114,7 +114,7 @@ MATCH void BMagic_NotingSpawnActors(void) {
             slot                                   = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_NOTING) & BYTE_MASK;
             work                                   = SELF(PartyMember);
             g_BattleEffects[slot].header.mode      = BMAGIC_NOTING_EFFECT_ACTOR;
-            g_BattleEffects[slot].pick.work        = i & 1;
+            g_BattleEffects[slot].pick.vars        = i & 1;
             g_BattleEffects[slot].target.party     = work;
             facing                                 = g_BattleEffectBattler->facing;
             g_BattleEffects[slot].arg.count        = (i >> 1) * 8 + 1;
@@ -456,7 +456,7 @@ MATCH void BMagic_NotingActorPlace(void) {
     if (SELF(PartyMember)->param.tick == 2) {
         SELF(PartyMember)->pos.z.fixed += 0x01800000;
     }
-    if (SELF(PartyMember)->pick.work != 0) {
+    if (SELF(PartyMember)->pick.vars != 0) {
         SELF(PartyMember)->pos.z.fixed += 0x02000000;
     }
     SELF(PartyMember)->unk_25 = 0x1D;
@@ -469,7 +469,7 @@ MATCH void BMagic_NotingActorPlace(void) {
     SELF(PartyMember)->unk_5E    = tint;
     SELF(PartyMember)->unk_5F    = tint;
     SELF(PartyMember)->unk_5C    = 1;
-    SELF(PartyMember)->unk_2A    = SELF(PartyMember)->pick.work;
+    SELF(PartyMember)->unk_2A    = SELF(PartyMember)->pick.vars;
     SELF(PartyMember)->unk_29    = 4;
     SELF(PartyMember)->unk_24    = 4;
     task                         = SELF(PartyMember);

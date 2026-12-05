@@ -423,7 +423,7 @@ MATCH static s32 Scene_SpawnStandInAtMember(s32 member_index) {
     COORD_INT(task2->pos.z)       = height;
     SELF(Actor)->header.step      = 0;
     SELF(Actor)->direction        = 0;
-    SELF(Actor)->work[3]          = 0;
+    SELF(Actor)->vars[3]          = 0;
     actor->ext.bounds.half_height = 0;
     g_Actors[actor_index].unk_77  = 2;
     g_Actors[actor_index].unk_78  = 2;

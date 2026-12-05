@@ -57,7 +57,7 @@ MATCH static void Area_RunStep(void) {
 
 /* func_801F3550 */
 MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4C48 + 0x13C, SELF(Actor)->work[0]);
+    SYS_DISPATCH_BYTE(D_801F4C48 + 0x13C, SELF(Actor)->vars[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
@@ -69,7 +69,7 @@ MATCH void Area_RaiseHUDBanner(void) {
     actor = SELF(Actor);
     actor->screen_y -= 0xA;
     if (actor->screen_y < 0xC9) {
-        actor->work[0]++;
+        actor->vars[0]++;
     }
 
     if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
@@ -82,7 +82,7 @@ MATCH void Area_RaiseHUDBanner(void) {
         goto done;
     }
 force:
-    SELF(Actor)->work[0] = 3;
+    SELF(Actor)->vars[0] = 3;
 done:
     Area_DrawHUDBanner(92, SELF(Actor)->screen_y);
 }

@@ -548,7 +548,7 @@ MATCH static bool Battle_EndRound(void) {
                 g_Game.members[slot].header.step         = 5;
                 g_Game.members[slot].u.turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
                 g_Game.members[slot].charge_counter      = 0;
-                g_Game.members[slot].pick.work           = 0;
+                g_Game.members[slot].pick.vars           = 0;
                 g_Game.members[slot].sub.step            = 0;
                 g_Game.members[slot].u.turn.action_flags.value &= ~BATTLER_ACTION_CHARGING;
                 g_Game.members[slot].u.turn.hp_change = g_Game.members[slot].chr.hp;
@@ -790,7 +790,7 @@ MATCH static u8 Battle_ApplyPartyPoison(void) {
             count += 1u;
             g_Game.members[index].header.mode         = 6u;
             g_Game.members[index].header.step         = 5u;
-            g_Game.members[index].pick.work           = 0u;
+            g_Game.members[index].pick.vars           = 0u;
             g_Game.members[index].sub.step            = 0u;
             g_Game.members[index].u.turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
             Battle_SetSlotPending(index);
@@ -877,7 +877,7 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
             if ((s16)g_Game.members[slot].u.turn.hp_change != 0) {
                 g_Game.members[slot].header.mode         = 6;
                 g_Game.members[slot].header.step         = 5;
-                g_Game.members[slot].pick.work           = 0;
+                g_Game.members[slot].pick.vars           = 0;
                 g_Game.members[slot].sub.step            = 0;
                 g_Game.members[slot].u.turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
                 Battle_SetSlotPending(slot);
@@ -938,7 +938,7 @@ MATCH static s32 Battle_StepBattlers(void) {
                     if (step != 0) {
                         g_Game.members[index].header.step         = 5;
                         g_Game.members[index].header.mode         = 6;
-                        g_Game.members[index].pick.work           = 0;
+                        g_Game.members[index].pick.vars           = 0;
                         g_Game.members[index].sub.step            = 0;
                         g_Game.members[index].u.turn.target_flags = BATTLE_HIT_AP;
                         Battle_SetSlotPending(index);

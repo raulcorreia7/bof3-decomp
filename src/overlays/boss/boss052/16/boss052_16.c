@@ -26,7 +26,7 @@ MATCH void Boss_StartDeath(void) {
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     ACTOR_SET_MODE(3);
     SELF(Actor)->header.step = 0;
-    SELF(Actor)->work[0]     = 0;
+    SELF(Actor)->vars[0]     = 0;
 }
 
 /* func_800C1984 */

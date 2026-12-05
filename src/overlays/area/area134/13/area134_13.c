@@ -628,7 +628,7 @@ MATCH void Area_QuadEmitterInit(void) {
     SELF(Actor)->timer   = 128;
     count                = D_801F5818 + 1;
     D_801F5818           = count;
-    SELF(Actor)->work[3] = count;
+    SELF(Actor)->vars[3] = count;
     SELF(Actor)->header.mode += 1;
 }
 
@@ -680,7 +680,7 @@ MATCH void Area_ZubloRingStart(void) {
     work->vel.x            = x;
     work->vel.y            = y;
     work->vel.z            = z;
-    work->vars[1]          = z;
+    work->args[1]          = z;
     work2->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
 }
@@ -725,7 +725,7 @@ MATCH void Area_BlackShipAmmoniteSeedVelocity(void) {
 
         work->vel.z = Area_HeightSample(x.fixed, y.fixed) << 0x10;
     }
-    work->vars[1]      = 0;
+    work->args[1]      = 0;
     SELF(Actor)->timer = 10;
     SELF(Actor)->header.mode += 1;
 }
@@ -738,9 +738,9 @@ MATCH void Area_TurnSpinEffect(void) {
     u8     count;
 
     work = SELF(Actor);
-    Area_ZubloRingDraw(&work->vel.x, work->vars[1]);
+    Area_ZubloRingDraw(&work->vel.x, work->args[1]);
     work2 = SELF(Actor);
-    work->vars[1] += 0x1199;
+    work->args[1] += 0x1199;
     count        = (work2->timer - 1);
     work2->timer = count;
     if (count == 0) {
@@ -800,7 +800,7 @@ MATCH static void Area_QuadSpriteStart(void) {
     if (record == NULL) {
         return;
     }
-    record->unk_00[0] = SELF(Actor)->work[3];
+    record->unk_00[0] = SELF(Actor)->vars[3];
     record->unk_00[1] = 0;
     record->unk_00[2] = 0;
     record->shade     = 0x80;
@@ -843,7 +843,7 @@ MATCH static s32 Area_QuadSpritesRun(void) {
     work  = AREA_QUAD_SPRITES;
     i     = 0;
     do {
-        if (work->unk_00[0] != SELF(Actor)->work[3]) {
+        if (work->unk_00[0] != SELF(Actor)->vars[3]) {
             goto next;
         }
         found = 1;

@@ -99,8 +99,8 @@ MATCH void BMagic_ChillSpawnMarks(void) {
                     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x13);
                     g_BattleEffects[slot].target.party = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 2;
-                    g_BattleEffects[slot].sub.work     = i;
-                    g_BattleEffects[slot].pick.work    = 5;
+                    g_BattleEffects[slot].sub.vars     = i;
+                    g_BattleEffects[slot].pick.vars    = 5;
                     g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
                     g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
                     g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed;
@@ -113,8 +113,8 @@ MATCH void BMagic_ChillSpawnMarks(void) {
                     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x13);
                     g_BattleEffects[slot].target.party = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 2;
-                    g_BattleEffects[slot].pick.work    = 5;
-                    g_BattleEffects[slot].sub.work     = i;
+                    g_BattleEffects[slot].pick.vars    = 5;
+                    g_BattleEffects[slot].sub.vars     = i;
                     g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
                     g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;
                     g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed;
@@ -151,15 +151,15 @@ MATCH void BMagic_ChillRayStart(void) {
     PartyMember* member;
 
     func_800AFD9C();
-    SELF(PartyMember)->work[0] = -0x40000;
-    SELF(PartyMember)->work[1] = 0;
+    SELF(PartyMember)->vars[0] = -0x40000;
+    SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->vars[1];
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     member                       = SELF(PartyMember);
     member->param.tick           = 0x34;
-    member->work[2]              = 0x2FFF;
+    member->vars[2]              = 0x2FFF;
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0x10;
     SELF(PartyMember)->header.step += 1;

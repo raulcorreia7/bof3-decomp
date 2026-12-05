@@ -246,12 +246,12 @@ MATCH static void Fairy_SetupCopyItemPanel(void) {
     g_UIPanelTasks[0].active    = 1;
     g_UIPanelTasks[0].pos.vx    = -0xAA;
     g_UIPanelTasks[0].pos.vy    = 0x3E;
-    g_UIPanelTasks[0].v.work[2] = 0;
-    g_UIPanelTasks[0].v.work[3] = 0;
-    g_UIPanelTasks[0].v.work[4] = 0;
+    g_UIPanelTasks[0].v.vars[2] = 0;
+    g_UIPanelTasks[0].v.vars[3] = 0;
+    g_UIPanelTasks[0].v.vars[4] = 0;
     g_UIPanelTasks[0].flags     = 0xFF;
-    g_UIPanelTasks[0].v.work[0] = 0;
-    g_UIPanelTasks[0].v.work[1] = 0;
+    g_UIPanelTasks[0].v.vars[0] = 0;
+    g_UIPanelTasks[0].v.vars[1] = 0;
     g_UIPanelTasks[0].u.grow.w  = 0;
     g_UIPanelTasks[0].u.grow.h  = 0;
 

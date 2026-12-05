@@ -4,8 +4,8 @@
 MATCH void PlChar_ClearSlotRefIfUnused(void) {
     Actor* actor = SELF(Actor);
 
-    if ((g_SpawnedActors[actor->work[3]].header.flags == 0 || g_SpawnedActors[actor->work[3]].header.mode == 1) && g_AreaCameraMoving == 0) {
-        actor->work[3] = 0;
-        SELF(Actor)->work[0] -= 2;
+    if ((g_SpawnedActors[actor->vars[3]].header.flags == 0 || g_SpawnedActors[actor->vars[3]].header.mode == 1) && g_AreaCameraMoving == 0) {
+        actor->vars[3] = 0;
+        SELF(Actor)->vars[0] -= 2;
     }
 }

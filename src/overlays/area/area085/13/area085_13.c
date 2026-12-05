@@ -118,19 +118,19 @@ MATCH static void Area_GarrFightBlinkStart(void) {
     u8     index;
     s16*   scratch;
 
-    SELF(Actor)->work[0] = Actor_FindFreeField();
-    if (SELF(Actor)->work[0] == GAME_NONE) {
+    SELF(Actor)->vars[0] = Actor_FindFreeField();
+    if (SELF(Actor)->vars[0] == GAME_NONE) {
         return;
     }
 
-    g_Actors[SELF(Actor)->work[0]].header.flags = ACTOR_FLAG_IN_USE;
-    SELF(Actor)->work[1]                        = Actor_FindFreeField();
-    if (SELF(Actor)->work[1] == GAME_NONE) {
-        g_Actors[SELF(Actor)->work[0]].header.flags = 0;
+    g_Actors[SELF(Actor)->vars[0]].header.flags = ACTOR_FLAG_IN_USE;
+    SELF(Actor)->vars[1]                        = Actor_FindFreeField();
+    if (SELF(Actor)->vars[1] == GAME_NONE) {
+        g_Actors[SELF(Actor)->vars[0]].header.flags = 0;
         return;
     }
 
-    g_Actors[SELF(Actor)->work[1]].header.flags = ACTOR_FLAG_IN_USE;
+    g_Actors[SELF(Actor)->vars[1]].header.flags = ACTOR_FLAG_IN_USE;
     work                                        = g_Self;
     if (work->param.value != 0) {
         selector = g_Game.members[0].unk_4B;
@@ -144,24 +144,24 @@ MATCH static void Area_GarrFightBlinkStart(void) {
     }
 
     scratch  = (s16*)&g_ScratchPad;
-    *scratch = work->work[0];
+    *scratch = work->vars[0];
     Actor_SpawnFromRecord(D_801F3D4C + work->param.value * 17);
     Script_Begin(D_801F3D70[index].script_index, D_801F3D70[index].position);
-    *scratch = work->work[1];
+    *scratch = work->vars[1];
     Actor_SpawnFromRecord(D_801F3D4C + work->param.value * 17);
     Script_Begin(D_801F3D70[index].script_index, D_801F3D70[index].position);
     SELF_SET(work);
 
-    g_Actors[work->work[0]].pos.x.fixed -= ONE;
-    g_Actors[work->work[0]].pos.y.fixed += ONE;
-    g_Actors[work->work[1]].pos.x.fixed += ONE;
-    g_Actors[work->work[1]].pos.y.fixed -= ONE;
-    g_Actors[work->work[0]].pos.z.fixed = g_Actors[work->work[1]].pos.z.fixed = g_Game.members[0].pos.z.fixed;
-    g_Actors[work->work[0]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    g_Actors[SELF(Actor)->work[1]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    g_Actors[SELF(Actor)->work[0]].tint.bytes.flags = g_Actors[SELF(Actor)->work[1]].tint.bytes.flags = 0;
-    GFX_PaletteAllocFade(&g_Actors[work->work[0]], 15, 0, 0, 1);
-    GFX_PaletteAllocFade(&g_Actors[work->work[1]], 0, 0, 15, 1);
+    g_Actors[work->vars[0]].pos.x.fixed -= ONE;
+    g_Actors[work->vars[0]].pos.y.fixed += ONE;
+    g_Actors[work->vars[1]].pos.x.fixed += ONE;
+    g_Actors[work->vars[1]].pos.y.fixed -= ONE;
+    g_Actors[work->vars[0]].pos.z.fixed = g_Actors[work->vars[1]].pos.z.fixed = g_Game.members[0].pos.z.fixed;
+    g_Actors[work->vars[0]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    g_Actors[SELF(Actor)->vars[1]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    g_Actors[SELF(Actor)->vars[0]].tint.bytes.flags = g_Actors[SELF(Actor)->vars[1]].tint.bytes.flags = 0;
+    GFX_PaletteAllocFade(&g_Actors[work->vars[0]], 15, 0, 0, 1);
+    GFX_PaletteAllocFade(&g_Actors[work->vars[1]], 0, 0, 15, 1);
     SELF(Actor)->timer       = 4;
     SELF(Actor)->header.mode = 1;
 }
@@ -185,8 +185,8 @@ MATCH static void Area_GarrFightBlinkStep(void) {
         battler2 = g_Game.members;
     }
     battler2->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_Actors[SELF(Actor)->work[0]].header.flags = 0;
-    g_Actors[SELF(Actor)->work[1]].header.flags = 0;
+    g_Actors[SELF(Actor)->vars[0]].header.flags = 0;
+    g_Actors[SELF(Actor)->vars[1]].header.flags = 0;
     SELF(Actor)->header.mode                    = 2;
 }
 
@@ -224,7 +224,7 @@ MATCH static void func_801F37C0(void) {
 }
 
 MATCH static void func_801F38D0(void) {
-    SELF(Actor)->work[3]               = 7;
+    SELF(Actor)->vars[3]               = 7;
     ((Actor*)g_CurrentActor)->fish_row = 0;
 }
 

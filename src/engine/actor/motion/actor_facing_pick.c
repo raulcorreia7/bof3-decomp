@@ -107,8 +107,8 @@ MATCH u8 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
     s32        dy;
     u32        dist;
 
-    target_x = g_Game.members[0].pos.x.fixed + g_Game.members[0].work[0] * g_Game.members[0].arg.count;
-    target_y = g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].arg.count;
+    target_x = g_Game.members[0].pos.x.fixed + g_Game.members[0].vars[0] * g_Game.members[0].arg.count;
+    target_y = g_Game.members[0].pos.y.fixed + g_Game.members[0].vars[1] * g_Game.members[0].arg.count;
     if ((SELF(Actor)->direction & 0x1) == 0) {
         SELF(Actor)->direction++;
     }
@@ -215,7 +215,7 @@ MATCH void Actor_RunAttach(void* work_index) {
     s32    delta[3];
     u8     index;
 
-    index = Script_FindSlot(LOBU(SELF(Actor)->vars[0]));
+    index = Script_FindSlot(LOBU(SELF(Actor)->args[0]));
     actor = SELF(Actor);
     if (actor->timer == 0) {
         actor->active_flags |= 0x20;
@@ -223,12 +223,12 @@ MATCH void Actor_RunAttach(void* work_index) {
         actor->pos.x.fixed = g_Actors[index].pos.x.fixed;
         actor->pos.y.fixed = g_Actors[index].pos.y.fixed;
         actor->pos.z.fixed = g_Actors[index].pos.z.fixed;
-        if (actor->work[3] != 0xA) {
+        if (actor->vars[3] != 0xA) {
             actor->angle.x = g_Actors[index].angle.x;
             actor->angle.y = g_Actors[index].angle.y;
             actor->angle.z = g_Actors[index].angle.z;
         }
-        Area_GetRoutePointOffset(delta, LOBU(SELF(Actor)->vars[1]));
+        Area_GetRoutePointOffset(delta, LOBU(SELF(Actor)->args[1]));
         actor = SELF(Actor);
         actor->pos.x.fixed += delta[0];
         actor->pos.y.fixed += delta[1];

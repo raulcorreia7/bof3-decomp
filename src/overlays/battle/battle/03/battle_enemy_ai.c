@@ -460,10 +460,10 @@ MATCH void Battle_EnemyStartAppear(void) {
     member           = SELF(PartyMember);
     member->unk_48   = 2u;
     member           = SELF(PartyMember);
-    member->work[3]  = 0x666u;
+    member->vars[3]  = 0x666u;
     member->scale.y  = 0u;
     member->scale.x  = 0u;
-    member->work[0]  = 0u;
+    member->vars[0]  = 0u;
     member->sub.step = 1u;
 }
 
@@ -477,9 +477,9 @@ MATCH void Battle_EnemyGrowIn(void) {
 
     member = SELF(PartyMember);
     if ((s32)member->scale.x <= 0xFFFF) {
-        member->scale.x += member->work[0];
-        member->scale.y += member->work[0];
-        member->work[0] += member->work[3];
+        member->scale.x += member->vars[0];
+        member->scale.y += member->vars[0];
+        member->vars[0] += member->vars[3];
     } else {
         member->unk_48                 = 0;
         SELF(PartyMember)->header.mode = 3;
@@ -505,11 +505,11 @@ MATCH void Battle_EnemyStartEntryMove(void) {
     Battle_RequestEnemyScript(0);
     old34                      = SELF(PartyMember)->pos.x.fixed;
     old38                      = SELF(PartyMember)->pos.y.fixed;
-    SELF(PartyMember)->work[0] = 0x80000;
-    SELF(PartyMember)->work[1] = 0;
-    SELF(PartyMember)->work[3] = old34;
+    SELF(PartyMember)->vars[0] = 0x80000;
+    SELF(PartyMember)->vars[1] = 0;
+    SELF(PartyMember)->vars[3] = old34;
     work                       = SELF(PartyMember);
-    work->work[4]              = old38;
+    work->vars[4]              = old38;
     Effect_RotatePosition(work);
     {
         s32 dx;
@@ -517,10 +517,10 @@ MATCH void Battle_EnemyStartEntryMove(void) {
         s32 depth;
 
         depth                      = SELF(PartyMember)->pos.x.fixed;
-        dx                         = SELF(PartyMember)->work[0];
-        dy                         = SELF(PartyMember)->work[1];
-        SELF(PartyMember)->work[0] = 0x8000;
-        SELF(PartyMember)->work[1] = 0;
+        dx                         = SELF(PartyMember)->vars[0];
+        dy                         = SELF(PartyMember)->vars[1];
+        SELF(PartyMember)->vars[0] = 0x8000;
+        SELF(PartyMember)->vars[1] = 0;
         depth -= dx;
         SELF(volatile PartyMember)->pos.x.fixed = depth;
         depth -= dy;
@@ -541,14 +541,14 @@ MATCH void Battle_EnemyRunEntryMove(void) {
 
     Battle_IsEnemyBlocked();
     member = SELF(PartyMember);
-    member->pos.x.fixed += member->work[0];
-    y                       = member->pos.y.fixed + member->work[1];
+    member->pos.x.fixed += member->vars[0];
+    y                       = member->pos.y.fixed + member->vars[1];
     member->pos.y.fixed     = y;
     value                   = Area_HeightSample(member->pos.x.fixed, y);
     work2                   = SELF(PartyMember);
     COORD_INT(work2->pos.z) = value;
-    if (work2->pos.x.fixed == work2->work[3]) {
-        if (work2->pos.y.fixed == work2->work[4]) {
+    if (work2->pos.x.fixed == work2->vars[3]) {
+        if (work2->pos.y.fixed == work2->vars[4]) {
             work2->header.mode             = 3;
             SELF(PartyMember)->header.step = 0;
             SELF(PartyMember)->sub.step    = 0;
@@ -642,7 +642,7 @@ MATCH void Battle_EnemyModeStartAction(void) {
 
     Battle_RequestEnemyScript(2);
     type                        = *(u8*)(((u32)g_BattleCurrentEnemy + 0xE0u));
-    SELF(PartyMember)->arg.work = *(u8*)(MEM_PTR(u8, 0x800E40CEu) + type * 0x88u);
+    SELF(PartyMember)->arg.vars = *(u8*)(MEM_PTR(u8, 0x800E40CEu) + type * 0x88u);
     SELF(PartyMember)->header.mode += 1;
     SELF(PartyMember)->header.step = 0;
 }
@@ -688,7 +688,7 @@ MATCH void Battle_EnemyRunHit(void) {
 
 /* func_801E3BAC */
 MATCH void Battle_EnemyEnterStep1(void) {
-    SELF(PartyMember)->pick.work   = 0u;
+    SELF(PartyMember)->pick.vars   = 0u;
     SELF(PartyMember)->header.step = 1u;
 }
 
@@ -886,8 +886,8 @@ MATCH void Battle_EnemyRecoilStart(void) {
 
     member                                   = SELF(PartyMember);
     BATTLE_CURRENT_ENEMY_PTR->turn.hp_change = 0;
-    member->work[0]                          = -0x2000;
-    member->work[1]                          = 0;
+    member->vars[0]                          = -0x2000;
+    member->vars[1]                          = 0;
     Effect_RotatePosition(member);
     SELF(PartyMember)->timer = 4;
     Battle_IsEnemyBlocked();
@@ -918,8 +918,8 @@ MATCH void Battle_EnemyRecoilApply(void) {
         }
         SELF(PartyMember)->sub.step = SELF(PartyMember)->sub.step + 1;
     }
-    SELF(PartyMember)->pos.x.fixed -= SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed -= SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed -= SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed -= SELF(PartyMember)->vars[1];
     Battle_IsEnemyBlocked();
 }
 
@@ -950,8 +950,8 @@ MATCH void Battle_EnemyStartDefeatEffect(void) {
     work           = scratch_slots[0x11];
     work->scale.y  = 0x10000u;
     work->scale.x  = 0x10000u;
-    work->work[3]  = 0x666u;
-    work->work[0]  = 0;
+    work->vars[3]  = 0x666u;
+    work->vars[0]  = 0;
     work->sub.step = 1;
 }
 
@@ -964,9 +964,9 @@ MATCH void Battle_EnemyGrowDefeat(void) {
 
     member = SELF(PartyMember);
     if ((s32)member->scale.x <= 0x13FFF) {
-        member->scale.x += member->work[0];
-        member->scale.y += member->work[0];
-        member->work[0] += member->work[3];
+        member->scale.x += member->vars[0];
+        member->scale.y += member->vars[0];
+        member->vars[0] += member->vars[3];
     } else {
         member->sub.step = 2;
     }
@@ -985,8 +985,8 @@ MATCH void Battle_EnemyFlashDefeat(void) {
     GFX_PaletteFreeFadeTarget(SELF(void));
     GFX_PaletteAllocFade(SELF(void), 255, 255, 255, 0);
     work                           = SELF(PartyMember);
-    work->work[4]                  = -0x2000;
-    work->work[1]                  = 0;
+    work->vars[4]                  = -0x2000;
+    work->vars[1]                  = 0;
     ((PartyMember*)work)->sub.step = 3;
 }
 
@@ -999,8 +999,8 @@ MATCH void Battle_EnemyShrinkDefeat(void) {
     s32          timer;
 
     member = SELF(PartyMember);
-    member->scale.y += member->work[1];
-    member->work[1] += member->work[4];
+    member->scale.y += member->vars[1];
+    member->vars[1] += member->vars[4];
     timer = member->scale.y;
     if (timer < 0) {
         Battle_DefeatEnemy();
@@ -1065,7 +1065,7 @@ MATCH void Battle_EnemyStartCast(void) {
         if (((EnemyBattler*)g_BattleCurrentEnemy)->turn.command.type == BATTLE_COMMAND_ABILITY) {
             if (BATTLE_IS_SCRIPTED()) {
                 if (!(Battle_PlayVoiceLine((((EnemyBattler*)g_BattleCurrentEnemy)->unk_F0 + 0x20) & BYTE_MASK, g_Battle.last_action) & BYTE_MASK)) {
-                    SELF(PartyMember)->arg.work = 0x1EU;
+                    SELF(PartyMember)->arg.vars = 0x1EU;
                 } else {
                     /* Shared zero store: blocked ability or non-4 state. */
                     goto block_5;
@@ -1073,10 +1073,10 @@ MATCH void Battle_EnemyStartCast(void) {
             }
         } else {
         block_5:
-            SELF(PartyMember)->arg.work = 0U;
+            SELF(PartyMember)->arg.vars = 0U;
         }
         if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {
-            SELF(PartyMember)->arg.work = MEM_PTR(u8, 0x800E40CFu)[((EnemyBattler*)g_BattleCurrentEnemy)->type * 0x88u];
+            SELF(PartyMember)->arg.vars = MEM_PTR(u8, 0x800E40CFu)[((EnemyBattler*)g_BattleCurrentEnemy)->type * 0x88u];
             Battle_RequestEnemyScript(6U);
             work              = SELF(PartyMember);
             work->header.step = (work->header.step + 1);
@@ -1180,14 +1180,14 @@ MATCH void Battle_EnemyRunEscapeStep(void) {
 MATCH void Battle_EnemyStartEscape(void) {
     PartyMember* work;
 
-    SELF(PartyMember)->work[3] = -ONE;
-    SELF(PartyMember)->work[4] = 0;
+    SELF(PartyMember)->vars[3] = -ONE;
+    SELF(PartyMember)->vars[4] = 0;
     func_801DD3CC(SELF(PartyMember));
     work                     = SELF(PartyMember);
     work->facing             = work->facing ^ 0x2;
     work                     = SELF(PartyMember);
-    work->work[0]            = 0;
-    work->work[1]            = 0;
+    work->vars[0]            = 0;
+    work->vars[1]            = 0;
     work->arg.count          = 0x10;
     SELF(PartyMember)->timer = 8;
     Battle_RequestEnemyScript(0);
@@ -1226,10 +1226,10 @@ MATCH void func_801E50C0(void) {
                     PartyMember* motion_work;
 
                     motion_work = SELF(PartyMember);
-                    motion_work->work[0] += motion_work->work[3];
-                    motion_work->work[1] += motion_work->work[4];
-                    motion_work->pos.x.fixed += motion_work->work[0];
-                    motion_work->pos.y.fixed += motion_work->work[1];
+                    motion_work->vars[0] += motion_work->vars[3];
+                    motion_work->vars[1] += motion_work->vars[4];
+                    motion_work->pos.x.fixed += motion_work->vars[0];
+                    motion_work->pos.y.fixed += motion_work->vars[1];
                 }
                 Battle_IsEnemyBlocked();
             } else {

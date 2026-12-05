@@ -79,7 +79,7 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
         case ACTOR_SCRIPT_CONTROL_END_SCRIPT:
             spad_work_e5 = SELF(Actor);
             g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
-            spad_work_e5->header.mode = spad_work_e5->work[0];
+            spad_work_e5->header.mode = spad_work_e5->vars[0];
             goto block_29;
         case ACTOR_SCRIPT_CONTROL_SELECT_ROUTE:
             next_cursor_e7 = state->cursor + 1;
@@ -137,7 +137,7 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             goto block_29;
         case ACTOR_SCRIPT_CONTROL_SET_TINT:
             spad_work_ea = SELF(Actor);
-            if (spad_work_ea->work[3] != 0xA) {
+            if (spad_work_ea->vars[3] != 0xA) {
                 target_entry_ea = target_bytes + state->cursor;
                 GFX_PaletteAllocFade((u8*)spad_work_ea, target_entry_ea[1], target_entry_ea[2], target_entry_ea[3], target_entry_ea[4]);
             } else {

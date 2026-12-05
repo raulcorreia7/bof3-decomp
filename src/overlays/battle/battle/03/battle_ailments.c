@@ -78,8 +78,8 @@ MATCH void Battle_StartAilmentActor(void) {
         member                        = SELF(PartyMember);
         member->scale.y               = 0x10000;
         member->scale.x               = 0x10000;
-        member->work[3]               = 0x666;
-        member->work[0]               = 0;
+        member->vars[3]               = 0x666;
+        member->vars[0]               = 0;
         member->timer                 = 60;
         Battle_PlaceAilmentActor();
         Script_Select(s_BattleBattlerStepIds[index]);

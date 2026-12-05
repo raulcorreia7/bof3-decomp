@@ -18,7 +18,7 @@
                 set_value(0x40, 0);                                        \
                 flag  = 1;                                                 \
                 value = 0x40;                                              \
-                value -= g_Game.members[0].param.work;                     \
+                value -= g_Game.members[0].param.vars;                     \
                 value &= 0xFF;                                             \
             } else {                                                       \
                 if (g_FrameCount & 2) {                                    \

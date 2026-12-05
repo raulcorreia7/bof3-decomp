@@ -29,9 +29,9 @@ MATCH void func_801F2E20(void) {
     s32 scaled;
     u8* scratch;
 
-    scaled = g_Game.members[0].work[0] * g_Game.members[0].arg.count;
+    scaled = g_Game.members[0].vars[0] * g_Game.members[0].arg.count;
     x      = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);
-    y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].arg.count);
+    y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].vars[1] * g_Game.members[0].arg.count);
 
     scratch                 = SELF(u8);
     *(s32*)(scratch + 0x0C) = x;

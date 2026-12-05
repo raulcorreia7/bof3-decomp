@@ -62,7 +62,7 @@ MATCH void Battle_APPanelOpen(void) {
             if (D_800B7070[j][i] != 0) {
                 slot                             = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 9) & BYTE_MASK;
                 g_BattleEffects[slot].cell_index = i + j * 6;
-                g_BattleEffects[slot].param.work = i + j * 6;
+                g_BattleEffects[slot].param.vars = i + j * 6;
             }
         }
     }

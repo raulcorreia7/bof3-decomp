@@ -10,7 +10,7 @@ MATCH void Actor_TurnRampStep(void* unused) {
     s8     old_a;
     s8     old_b;
 
-    if (SELF(Actor)->work[3] == 0x0A) {
+    if (SELF(Actor)->vars[3] == 0x0A) {
         slot = (s32)(-(((s32)g_CurrentActor - (s32)g_PartyActors) * 0xD79435E5)) >> 3;
         n    = slot;
         if (n < 0) {

@@ -137,11 +137,11 @@ MATCH static void BMagic_NotingQuadPlace(void) {
         battler                   = g_BattleEffectBattler;
         member                    = SELF(PartyMember);
         WorldPos_Copy(&member->pos, &battler->pos);
-        member->work[0] = D_801EF9D0[member->param.tick].x;
-        member->work[1] = D_801EF9D0[member->param.tick].y;
+        member->vars[0] = D_801EF9D0[member->param.tick].x;
+        member->vars[1] = D_801EF9D0[member->param.tick].y;
         Effect_RotatePosition(member);
-        SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
+        SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
         SELF(PartyMember)->pos.z.fixed += D_801EF9D0[SELF(PartyMember)->param.tick].z;
         Battle_ProjectRange();
         SELF(PartyMember)->arg.count = 0;

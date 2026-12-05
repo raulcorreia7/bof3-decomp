@@ -65,11 +65,11 @@ MATCH s32 Area_DeisStepMotes(void) {
 MATCH void func_801F4F60(Actor* actor) {
     u8 state;
 
-    actor->work[0] += 0x10;
+    actor->vars[0] += 0x10;
     state              = actor->header.step - 1;
     actor->header.step = state;
     if (state == 0) {
-        actor->header.step = actor->work[1];
+        actor->header.step = actor->vars[1];
         actor->header.mode++;
         if (D_801F6510 == 0) {
             D_801F6510 = 1;

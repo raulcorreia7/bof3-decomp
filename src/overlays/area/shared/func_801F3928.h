@@ -7,11 +7,11 @@ MATCH void func_801F3928(void) {
     actor = SELF(Actor);
     actor->screen_y += 0xA;
     if (actor->screen_y >= 0xF0) {
-        actor->work[0] = 0;
+        actor->vars[0] = 0;
     }
     if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
         armed                = 1;
-        SELF(Actor)->work[0] = armed;
+        SELF(Actor)->vars[0] = armed;
     }
     func_801F40C4(0x5C, SELF(Actor)->screen_y);
 }

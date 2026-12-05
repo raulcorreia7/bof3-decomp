@@ -5,7 +5,7 @@
 /* Runs the walk transit sub-step the actor's unk_03 selects. */
 MATCH void Party_WalkTransitRun(void) {
     g_Game.current->u.field.mode.unsigned_value = 2;
-    g_PartyWalkTransitStepHandlers[SELF(Actor)->work[0]]();
+    g_PartyWalkTransitStepHandlers[SELF(Actor)->vars[0]]();
 }
 
 /* func_801B828C */
@@ -15,7 +15,7 @@ MATCH void Party_WalkExitBegin(void) {
     Script_Request((SELF(Actor)->direction + 8));
     SELF(Actor)->timer   = 0;
     SELF(Actor)->counter = 0;
-    SELF(Actor)->work[0] = (SELF(Actor)->work[0] + 1);
+    SELF(Actor)->vars[0] = (SELF(Actor)->vars[0] + 1);
 }
 
 /* func_801B830C */
@@ -52,16 +52,16 @@ MATCH void Party_WalkEnterBegin(void) {
     COORD_INT(SELF(Actor)->pos.z)                  = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     g_Game.current->u.field.counter.unsigned_value = 2;
     Script_Request(SELF(Actor)->direction + 8);
-    if (SELF(Actor)->work[2] != 0) {
+    if (SELF(Actor)->vars[2] != 0) {
         Actor_SetSemiTransparent();
         SELF(Actor)->tint.steps.delta.r = -0x80;
         SELF(Actor)->tint.steps.delta.g = -0x80;
         SELF(Actor)->tint.steps.delta.b = -0x80;
         SELF(Actor)->tint.bytes.flags   = 1;
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-        SELF(Actor)->work[0] = 3;
+        SELF(Actor)->vars[0] = 3;
     } else {
-        SELF(Actor)->work[0] = 4;
+        SELF(Actor)->vars[0] = 4;
     }
 }
 
@@ -69,7 +69,7 @@ MATCH void Party_WalkEnterBegin(void) {
 /* Waits for the fade-in to end, then advances the sub-step. */
 MATCH void Party_WalkEnterFadeWait(void) {
     if (Area_StepFadeIn(8) & BYTE_MASK) {
-        SELF(Actor)->work[0] = (SELF(Actor)->work[0] + 1);
+        SELF(Actor)->vars[0] = (SELF(Actor)->vars[0] + 1);
     }
 }
 
@@ -83,7 +83,7 @@ MATCH void Party_WalkEnter(void) {
         delay                = SELF(Actor)->counter - 1;
         SELF(Actor)->counter = delay;
         if ((delay & BYTE_MASK) == 0) {
-            if (SELF(Actor)->work[2] == 0) {
+            if (SELF(Actor)->vars[2] == 0) {
                 g_AreaWalkFlags &= ~AREA_WALK_ENTRY_ACTIVE;
             }
             g_Game.current->u.field.counter.value = 3;
@@ -93,7 +93,7 @@ MATCH void Party_WalkEnter(void) {
             record[0x12B]                         = 0;
             SELF(Actor)->header.mode              = 1;
             ACTOR_CLEAR_STEP();
-            SELF(Actor)->work[0] = 0;
+            SELF(Actor)->vars[0] = 0;
             SELF(Actor)->timer   = 0;
             SELF(Actor)->counter = 0;
             Script_Request(SELF(Actor)->direction);

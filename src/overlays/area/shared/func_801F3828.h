@@ -22,7 +22,7 @@ MATCH void func_801F3828(void) {
         goto done; /* skips the advance: panel `0x5C` draws next */
     }
 bump:
-    SELF(Actor)->work[0]++;
+    SELF(Actor)->vars[0]++;
 done:
     func_801F40C4(0x5C, SELF(Actor)->screen_y);
 }

@@ -10,7 +10,7 @@ MATCH void AreaAction_FindSmall(void) {
         TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, 2);
         UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
         g_SysThreads[0].tail.game_entry.request = ui_mode;
-        SELF(Actor)->work[1]                    = AREA_ACTION_STEP_MESSAGE;
+        SELF(Actor)->vars[1]                    = AREA_ACTION_STEP_MESSAGE;
     }
 }
 
@@ -20,7 +20,7 @@ MATCH void AreaAction_FindLarge(void) {
         TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, 5);
         UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
         g_SysThreads[0].tail.game_entry.request = GAME_REQUEST_MESSAGE;
-        SELF(Actor)->work[1]                    = AREA_ACTION_STEP_MESSAGE;
+        SELF(Actor)->vars[1]                    = AREA_ACTION_STEP_MESSAGE;
     }
 }
 
@@ -40,7 +40,7 @@ MATCH void AreaAction_End(void) {
     area->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
     area          = SELF(Actor);
-    area->work[1] = 0;
+    area->vars[1] = 0;
 }
 
 /* func_801AD2CC */
@@ -54,7 +54,7 @@ MATCH void AreaAction_WaitMessage(void) {
         }
         g_CurrentActor->interaction_flags = (g_CurrentActor->interaction_flags & ~ACTOR_INTERACTION_PENDING);
         g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
     }
 }
 
@@ -63,7 +63,7 @@ MATCH void AreaAction_RunReact(void) {
     Actor*   actor       = SELF(Actor);
     Callback handlers[2] = {AreaAction_React, AreaAction_End};
 
-    handlers[actor->work[1]]();
+    handlers[actor->vars[1]]();
 }
 
 /* func_801AD3B4 */
@@ -76,7 +76,7 @@ MATCH void AreaAction_React(void) {
     }
     Actor_SpawnSceneActor(choice >= 7 ? 2 : 3);
     g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
 }
 
 /* func_801AD44C */
@@ -94,5 +94,5 @@ MATCH void AreaAction_RunAltSteps(void) {
 
     actor = SELF(Actor);
     table = g_AreaActionAltStepHandlers;
-    table.steps[actor->work[1]]();
+    table.steps[actor->vars[1]]();
 }

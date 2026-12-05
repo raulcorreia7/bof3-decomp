@@ -1088,8 +1088,8 @@ static inline void Battle_AdvanceCoords(u8 (*tail_update)(void)) {
         SELF(PartyMember)->sub.step += 1;
     }
     member = SELF(PartyMember);
-    member->pos.x.fixed += member->work[0];
-    member->pos.y.fixed += member->work[1];
+    member->pos.x.fixed += member->vars[0];
+    member->pos.y.fixed += member->vars[1];
     tail_update();
 }
 

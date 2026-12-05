@@ -270,7 +270,7 @@ MATCH void Battle_TurnEffectPlay(void) {
             g_Game.members[i].header.mode = 6;
             g_Game.members[i].header.step = 0;
             g_Game.members[i].sub.step    = 0;
-            g_Game.members[i].pick.work   = 0;
+            g_Game.members[i].pick.vars   = 0;
             Battle_SetSlotPending(i);
         }
     }

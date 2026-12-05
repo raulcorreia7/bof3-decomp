@@ -218,7 +218,7 @@ MATCH static s32 Area_FindInteractTargetAt(s32 x, s32 y, s32 dir) {
 
     slot = Actor_FindInRange(x, y, SELF(Actor)->voice_flags.scene_flag);
     if (slot != -1) {
-        if ((g_Actors[slot].work[3] != 8) && (g_Actors[slot].unk_7C != 0xFFFF)) {
+        if ((g_Actors[slot].vars[3] != 8) && (g_Actors[slot].unk_7C != 0xFFFF)) {
             diff = COORD_INT(g_Actors[slot].pos.z);
             diff -= COORD_INT(SELF(Actor)->pos.z);
             diff = ABS(diff);

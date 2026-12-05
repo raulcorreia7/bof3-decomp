@@ -97,7 +97,7 @@ MATCH static void BMagic_InfluenceRightRingStart(void) {
     if (--SELF(PartyMember)->arg.count == 0) {
         dest                     = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dest->work[0]            = 0xB;
+        dest->vars[0]            = 0xB;
         dest->screen_x.value     = src->screen_x.value + 0x37;
         dest->screen_y.value     = src->screen_y.value - 0x10;
         dest->arg.count          = 0;
@@ -111,10 +111,10 @@ MATCH static void BMagic_InfluenceRightRingStart(void) {
 MATCH static void BMagic_InfluenceRightRingApproach(void) {
     s32 step_next;
 
-    step_next                  = SELF(PartyMember)->work[0] - 1;
-    SELF(PartyMember)->work[0] = step_next;
+    step_next                  = SELF(PartyMember)->vars[0] - 1;
+    SELF(PartyMember)->vars[0] = step_next;
     SELF(PartyMember)->screen_x.value -= step_next;
-    if (SELF(PartyMember)->work[0] == 0) {
+    if (SELF(PartyMember)->vars[0] == 0) {
         if (SELF(PartyMember)->param.tick == 0) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 3));
             SELF(PartyMember)->header.step += 1;
@@ -201,7 +201,7 @@ MATCH static void BMagic_InfluenceLeftRingStart(void) {
     if (--SELF(PartyMember)->arg.count == 0) {
         dest                     = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dest->work[0]            = 0xB;
+        dest->vars[0]            = 0xB;
         dest->screen_x.value     = src->screen_x.value - 0x37;
         dest->screen_y.value     = src->screen_y.value - 0x10;
         dest->arg.count          = 0;
@@ -215,10 +215,10 @@ MATCH static void BMagic_InfluenceLeftRingStart(void) {
 MATCH static void BMagic_InfluenceLeftRingApproach(void) {
     s32 count;
 
-    count                      = SELF(PartyMember)->work[0] - 1;
-    SELF(PartyMember)->work[0] = count;
+    count                      = SELF(PartyMember)->vars[0] - 1;
+    SELF(PartyMember)->vars[0] = count;
     SELF(PartyMember)->screen_x.value += count;
-    if (SELF(PartyMember)->work[0] == 0) {
+    if (SELF(PartyMember)->vars[0] == 0) {
         BATTLE_ACTIVE_WORK->param.tick -= 1;
         Effect_Reset();
     }
@@ -279,7 +279,7 @@ MATCH static void BMagic_InfluenceMarkFadeOut(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.g -= 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b -= 1;
     if (g_PaletteFades[SELF(PartyMember)->timer].offset.r == 0) {
-        if (SELF(PartyMember)->pick.work == 0) {
+        if (SELF(PartyMember)->pick.vars == 0) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
         }
         GFX_PaletteFreeFade(SELF(PartyMember)->timer);
@@ -444,7 +444,7 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
                 slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE) & BYTE_MASK;
                 work                               = g_BattleEffectBattler;
                 g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_MARK;
-                g_BattleEffects[slot].pick.work    = count;
+                g_BattleEffects[slot].pick.vars    = count;
                 g_BattleEffects[slot].param.tick   = i + BATTLE_PARTY_CHARACTERS_COUNT;
                 g_BattleEffects[slot].target.party = work;
                 g_BattleEffectBattler->param.tick += 1;
@@ -459,7 +459,7 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
                 slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE) & BYTE_MASK;
                 work                               = g_BattleEffectBattler;
                 g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_MARK;
-                g_BattleEffects[slot].pick.work    = count;
+                g_BattleEffects[slot].pick.vars    = count;
                 g_BattleEffects[slot].param.tick   = i;
                 g_BattleEffects[slot].target.party = work;
                 g_BattleEffectBattler->param.tick += 1;

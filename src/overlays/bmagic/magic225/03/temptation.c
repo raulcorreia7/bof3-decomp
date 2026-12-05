@@ -93,7 +93,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                             slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                                g_BattleEffects[slot].pick.work    = j + 4;
+                                g_BattleEffects[slot].pick.vars    = j + 4;
                                 g_BattleEffects[slot].arg.count    = (j & BYTE_MASK) * 5 + 1;
                                 g_BattleEffects[slot].param.tick   = battler;
                                 g_BattleEffects[slot].timer        = (j & BYTE_MASK) * 12;
@@ -103,7 +103,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                             slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                                g_BattleEffects[slot].pick.work    = 8;
+                                g_BattleEffects[slot].pick.vars    = 8;
                                 g_BattleEffects[slot].arg.count    = (j & BYTE_MASK) * 5 + 1;
                                 g_BattleEffects[slot].param.tick   = battler;
                                 g_BattleEffects[slot].timer        = (j & BYTE_MASK) * 12;
@@ -125,7 +125,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                             slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                                g_BattleEffects[slot].pick.work    = j + 4;
+                                g_BattleEffects[slot].pick.vars    = j + 4;
                                 g_BattleEffects[slot].arg.count    = (j & BYTE_MASK) * 5 + 1;
                                 g_BattleEffects[slot].param.tick   = i;
                                 g_BattleEffects[slot].timer        = (j & BYTE_MASK) * 12;
@@ -135,7 +135,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                             slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                                g_BattleEffects[slot].pick.work    = 8;
+                                g_BattleEffects[slot].pick.vars    = 8;
                                 g_BattleEffects[slot].arg.count    = (j & BYTE_MASK) * 5 + 1;
                                 g_BattleEffects[slot].param.tick   = i;
                                 g_BattleEffects[slot].timer        = (j & BYTE_MASK) * 12;
@@ -310,19 +310,19 @@ MATCH static void BMagic_TemptationActorPlace(void) {
     if (!(timer & BYTE_MASK)) {
         caster                     = g_BattleActiveActor;
         SELF(PartyMember)->facing  = caster->facing;
-        SELF(PartyMember)->work[0] = 0x10000;
-        SELF(PartyMember)->work[1] = 0;
+        SELF(PartyMember)->vars[0] = 0x10000;
+        SELF(PartyMember)->vars[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
         member                     = SELF(PartyMember);
         battler                    = g_BattleEffectBattler;
-        member->pos.x.fixed        = caster->pos.x.fixed + member->work[0];
-        member->pos.y.fixed        = caster->pos.y.fixed + member->work[1];
+        member->pos.x.fixed        = caster->pos.x.fixed + member->vars[0];
+        member->pos.y.fixed        = caster->pos.y.fixed + member->vars[1];
         member->pos.z.fixed        = caster->pos.z.fixed + TO_COORD(256);
-        SELF(PartyMember)->work[2] = ratan2(battler->pos.x.fixed - member->pos.x.fixed, battler->pos.y.fixed - member->pos.y.fixed);
+        SELF(PartyMember)->vars[2] = ratan2(battler->pos.x.fixed - member->pos.x.fixed, battler->pos.y.fixed - member->pos.y.fixed);
         if (SELF(PartyMember)->param.tick & 1) {
-            SELF(PartyMember)->work[2] += RANDOM_MASK(0xFF);
+            SELF(PartyMember)->vars[2] += RANDOM_MASK(0xFF);
         } else {
-            SELF(PartyMember)->work[2] -= RANDOM_MASK(0xFF);
+            SELF(PartyMember)->vars[2] -= RANDOM_MASK(0xFF);
         }
         SELF(PartyMember)->unk_25       = 0x1D;
         SELF(PartyMember)->unk_26       = 0x80;
@@ -343,7 +343,7 @@ MATCH static void BMagic_TemptationActorPlace(void) {
         Script_Select(0);
         task            = SELF(PartyMember);
         task->arg.count = 16;
-        task->work[0]   = 12;
+        task->vars[0]   = 12;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -355,15 +355,15 @@ MATCH static void BMagic_TemptationActorFly(void) {
     Script_AnimStepLoop();
     SELF(PartyMember)->scale.x += 0x800;
     SELF(PartyMember)->scale.y += 0x800;
-    SELF(PartyMember)->pos.x.fixed += rsin(SELF(PartyMember)->work[2]) * SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed += rcos(SELF(PartyMember)->work[2]) * SELF(PartyMember)->work[0];
+    SELF(PartyMember)->pos.x.fixed += rsin(SELF(PartyMember)->vars[2]) * SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed += rcos(SELF(PartyMember)->vars[2]) * SELF(PartyMember)->vars[0];
     if (g_FrameCount & 0x1) {
-        value = SELF(PartyMember)->work[0];
+        value = SELF(PartyMember)->vars[0];
         if (value == 4) {
             SELF(PartyMember)->header.step += 1;
             return;
         }
-        SELF(PartyMember)->work[0] = value - 1;
+        SELF(PartyMember)->vars[0] = value - 1;
     }
 }
 
@@ -372,8 +372,8 @@ MATCH static void BMagic_TemptationActorEnd(void) {
     Script_AnimStepLoop();
     SELF(PartyMember)->scale.x += 0x800;
     SELF(PartyMember)->scale.y += 0x800;
-    SELF(PartyMember)->pos.x.fixed += rsin(SELF(PartyMember)->work[2]) << 2;
-    SELF(PartyMember)->pos.y.fixed += rcos(SELF(PartyMember)->work[2]) << 2;
+    SELF(PartyMember)->pos.x.fixed += rsin(SELF(PartyMember)->vars[2]) << 2;
+    SELF(PartyMember)->pos.y.fixed += rcos(SELF(PartyMember)->vars[2]) << 2;
     if (--SELF(PartyMember)->arg.count == 0) {
         g_BattleEffectBattler->param.tick--;
         Actor_Clear();

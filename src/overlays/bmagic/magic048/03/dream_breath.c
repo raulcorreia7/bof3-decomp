@@ -59,20 +59,20 @@ MATCH s32 func_801EEF3C(void) {
     SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0) {
         BMagic_DreamBreathTargetMeanZ();
-        SELF(PartyMember)->work[0] = 0x10000;
-        SELF(PartyMember)->work[1] = 0;
+        SELF(PartyMember)->vars[0] = 0x10000;
+        SELF(PartyMember)->vars[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
-        SELF(PartyMember)->work[0]     = 0x80000;
-        SELF(PartyMember)->work[1]     = 0;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
+        SELF(PartyMember)->vars[0]     = 0x80000;
+        SELF(PartyMember)->vars[1]     = 0;
         Effect_RotatePosition(SELF(PartyMember));
         member = SELF(PartyMember);
-        member->work[0] += g_AreaScrollTargetX;
+        member->vars[0] += g_AreaScrollTargetX;
         FAKE_BARRIER(); /* FAKE: keeps the height read below the velocity store. */
-        member->work[2] = COORD_INT(member->pos.z) + 0x100;
+        member->vars[2] = COORD_INT(member->pos.z) + 0x100;
         scroll          = g_AreaScrollTargetY;
-        member->work[1] += scroll;
+        member->vars[1] += scroll;
         COORD_INT(member->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
         member->arg.count        = 0;
         SELF(PartyMember)->timer = 0;
@@ -84,12 +84,12 @@ MATCH void func_801EF05C(void) {
     VECTOR pos;
 
     SELF(PartyMember)->arg.count += 1;
-    setVector(&pos, (SELF(PartyMember)->work[0] >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->work[1] >> 9) - AREA_CELL_ORIGIN, SELF(PartyMember)->work[2] >> 1);
+    setVector(&pos, (SELF(PartyMember)->vars[0] >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->vars[1] >> 9) - AREA_CELL_ORIGIN, SELF(PartyMember)->vars[2] >> 1);
     Battle_StepRangeToward(pos, 0x10);
     if (SELF(PartyMember)->timer != 16) {
         SELF(PartyMember)->timer += 1;
     }
-    if (func_800AF6B8(SELF(PartyMember)->work[0], SELF(PartyMember)->work[1], SELF(PartyMember)->pos.z.fixed, 0x60000) != 0) {
+    if (func_800AF6B8(SELF(PartyMember)->vars[0], SELF(PartyMember)->vars[1], SELF(PartyMember)->pos.z.fixed, 0x60000) != 0) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -98,7 +98,7 @@ MATCH void func_801EF158(void) {
     VECTOR pos;
     u8     count;
 
-    setVector(&pos, (SELF(PartyMember)->work[0] >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->work[1] >> 9) - AREA_CELL_ORIGIN, SELF(PartyMember)->work[2] >> 1);
+    setVector(&pos, (SELF(PartyMember)->vars[0] >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->vars[1] >> 9) - AREA_CELL_ORIGIN, SELF(PartyMember)->vars[2] >> 1);
     Battle_StepRangeToward(pos, 0x10);
     SELF(PartyMember)->arg.count = SELF(PartyMember)->arg.count + 1;
     count                        = SELF(PartyMember)->timer - 1;
@@ -163,7 +163,7 @@ MATCH static void BMagic_DreamBreathMotePushMatrix(void) {
     long    flags;
 
     PushMatrix();
-    setVector(&rot, 0, 0, ratan2(SELF(PartyMember)->work[1] - SELF(PartyMember)->pos.y.fixed, SELF(PartyMember)->work[0] - SELF(PartyMember)->pos.x.fixed) & ANGLE_MASK);
+    setVector(&rot, 0, 0, ratan2(SELF(PartyMember)->vars[1] - SELF(PartyMember)->pos.y.fixed, SELF(PartyMember)->vars[0] - SELF(PartyMember)->pos.x.fixed) & ANGLE_MASK);
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 

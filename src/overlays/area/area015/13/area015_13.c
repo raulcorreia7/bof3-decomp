@@ -40,16 +40,16 @@ MATCH static void func_801F2DBC(void) {
     index                = index * 2;
     Script_Request(D_801F40F8[index]);
     SELF(Actor)->mirror  = D_801F40F9[index];
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
     g_ScriptState->cursor -= 2;
 }
 
 MATCH static void func_801F2E60(void) {
     if (SELF(Actor)->counter-- == 0) {
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
     }
     if (g_ScenarioState.timer_06 == 0) {
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
         SELF(Actor)->counter = 0;
     } else {
         g_ScriptState->cursor -= 2;
@@ -58,7 +58,7 @@ MATCH static void func_801F2E60(void) {
 
 /* func_801F2EE8 */
 MATCH static void Area_RunSubStep_801F2EE8(void) {
-    SYS_DISPATCH_BYTE(D_801F40FC, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(D_801F40FC, SELF(Actor)->vars[1]);
 }
 
 #include "common/util.h"
@@ -72,6 +72,6 @@ MATCH static void func_801F2F2C(void) {
     index                = index * 2;
     Script_Request(D_801F40F8[index + 12]);
     SELF(Actor)->mirror  = D_801F40F9[index + 12];
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
     g_ScriptState->cursor -= 2;
 }

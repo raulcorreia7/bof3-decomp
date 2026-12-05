@@ -39,7 +39,7 @@ MATCH void func_800C191C(void) {
     index  = (u8)Battle_FindActorByEntry(0);
     record = &g_Actors[index].interaction_flags;
     if (!Actor_RunWord(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
-        Battle_ClearSlotPending(SELF(Actor)->work[2]);
+        Battle_ClearSlotPending(SELF(Actor)->vars[2]);
         flags = &g_Battle.outcome.result;
         *flags |= BATTLE_RESULT_VICTORY;
         func_800ACFF4();
@@ -55,7 +55,7 @@ MATCH void func_800C1A00(void) {
     work = g_BattleCurrentEnemy;
     if (work->hp == 65535) {
         g_Battle.action_type = 3;
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_ENEMY, 2));
     }
 }

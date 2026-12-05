@@ -32,9 +32,9 @@ MATCH void func_801F2D44(void) {
     for (i = 0; i < 4; i++) {
         SELF(Actor)->vel.x   = (D_801F543C[i].x0 << 16) | 0x8000;
         SELF(Actor)->vel.y   = (D_801F543C[i].y0 << 16) | 0x8000;
-        SELF(Actor)->vars[0] = (D_801F543C[i].x1 << 16) | 0x8000;
-        SELF(Actor)->vars[1] = (D_801F543C[i].y1 << 16) | 0x8000;
-        func_801F2F30(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0]);
+        SELF(Actor)->args[0] = (D_801F543C[i].x1 << 16) | 0x8000;
+        SELF(Actor)->args[1] = (D_801F543C[i].y1 << 16) | 0x8000;
+        func_801F2F30(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
     }
     D_801F544C[SELF(Actor)->header.step]();
 }
@@ -304,7 +304,7 @@ MATCH void Area_ColonyDropStart(void) {
     SELF(Actor)->vel.x            = 0;
     SELF(Actor)->vel.y            = 0;
     SELF(Actor)->vel.z            = 0;
-    SELF(Actor)->work[1]          = 1;
+    SELF(Actor)->vars[1]          = 1;
     Script_Select(0x3B);
     g_ScriptState->flags |= 0x40;
     g_ScriptState->wait_timer = (g_GameState - g_Game.members) * 20;
@@ -322,7 +322,7 @@ MATCH void Area_ColonyDropFall(void) {
         COORD_INT(SELF(Actor)->pos.z) = result;
         SELF(Actor)->vel.z            = 0;
         SELF(Actor)->gravity          = 0;
-        SELF(Actor)->work[1]          = 2;
+        SELF(Actor)->vars[1]          = 2;
         Script_Select(0x39U);
         g_ScriptState->wait_timer = 4;
         return;

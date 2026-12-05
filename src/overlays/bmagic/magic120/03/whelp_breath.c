@@ -132,17 +132,17 @@ MATCH static void BMagic_WhelpBreathStreamStart(void) {
         func_800B0118();
         WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
         Battle_ProjectRange();
-        SELF(PartyMember)->screen_x.value += SELF(PartyMember)->work[0];
-        SELF(PartyMember)->screen_y.value += SELF(PartyMember)->work[1];
+        SELF(PartyMember)->screen_x.value += SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->screen_y.value += SELF(PartyMember)->vars[1];
         g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
         angle                        = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
         member                       = SELF(PartyMember);
         member->param.tick           = 17;
-        member->work[2]              = angle;
+        member->vars[2]              = angle;
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 1;
-        SELF(PartyMember)->pick.work = 16;
+        SELF(PartyMember)->pick.vars = 16;
         SELF(PartyMember)->header.step += 1;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
@@ -182,7 +182,7 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[2];
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->vars[2];
     for (i = 1; i < SELF(PartyMember)->timer + 1; i++) {
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
@@ -215,10 +215,10 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
         prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100);
         setUV4(prim, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16, 0x80, i * 8 - SELF(PartyMember)->arg.count * 16, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16 + 8, 0x80,
                i * 8 - SELF(PartyMember)->arg.count * 16 + 8);
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work * 12;
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.vars * 12;
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work;
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.vars;
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_GT4));
@@ -246,10 +246,10 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
         prim->tpage                  = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100);
         setUV4(prim, 0, i * 8 - SELF(PartyMember)->arg.count * 16, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16, 0, i * 8 - SELF(PartyMember)->arg.count * 16 + 8, 0x40,
                i * 8 - SELF(PartyMember)->arg.count * 16 + 8);
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work * 12;
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.vars * 12;
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work;
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.vars;
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_GT4));
@@ -417,11 +417,11 @@ MATCH static void BMagic_WhelpBreathDrawPuffRows(void) {
             SELF(PartyMember)->param.tick = j;
             SELF(PartyMember)->timer      = enemy;
             member                        = SELF(PartyMember);
-            member->work[0]               = g_BMagicWhelpBreathPuffOffsets[j].x;
-            member->work[1]               = g_BMagicWhelpBreathPuffOffsets[j].y;
+            member->vars[0]               = g_BMagicWhelpBreathPuffOffsets[j].x;
+            member->vars[1]               = g_BMagicWhelpBreathPuffOffsets[j].y;
             Effect_RotatePosition(member);
-            SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[i].pos.x.fixed + SELF(PartyMember)->work[0];
-            SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[i].pos.y.fixed + SELF(PartyMember)->work[1];
+            SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[i].pos.x.fixed + SELF(PartyMember)->vars[0];
+            SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[i].pos.y.fixed + SELF(PartyMember)->vars[1];
             SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[i].pos.z.fixed + g_BMagicWhelpBreathPuffOffsets[j].z;
             SELF(PartyMember)->facing      = g_BattleEnemyBattlers[i].unk_08;
             BMagic_WhelpBreathSetEnemyMatrix();

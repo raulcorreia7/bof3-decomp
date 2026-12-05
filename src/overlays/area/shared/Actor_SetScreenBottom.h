@@ -9,7 +9,7 @@ MATCH void Actor_SetScreenBottom(void) {
         if (g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
             actor           = SELF(Actor);
             actor->screen_y = 240;
-            actor->work[0]++;
+            actor->vars[0]++;
         }
     }
 }

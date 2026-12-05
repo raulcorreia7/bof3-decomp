@@ -27,7 +27,7 @@ MATCH void Actor_ValuePopupHold(void) {
 
     SELF(Actor)->timer -= 1;
     offset = SELF(Actor)->param.party_index * BATTLE_PARTY_STRIDE;
-    Actor_DrawValueDigits(*(s16*)(((u8*)&g_Game.members[0].screen_x) + offset), (s16)(*(u16*)(((u8*)&g_Game.members[0].screen_y) + offset) + (u16)COORD_INT(SELF(Actor)->pos.y)), SELF(Actor)->work[3],
+    Actor_DrawValueDigits(*(s16*)(((u8*)&g_Game.members[0].screen_x) + offset), (s16)(*(u16*)(((u8*)&g_Game.members[0].screen_y) + offset) + (u16)COORD_INT(SELF(Actor)->pos.y)), SELF(Actor)->vars[3],
                           SELF(Actor)->clut_select);
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->header.mode += 1;
@@ -54,7 +54,7 @@ MATCH void Actor_ValuePopupFall(void) {
     slot          = SELF(Actor);
     height_offset = slot->param.party_index * BATTLE_PARTY_STRIDE;
     Actor_DrawValueDigits(*(s16*)((u8*)((u8*)&g_Game.members[0].screen_x) + height_offset), (s16)(*(u16*)((u8*)((u8*)&g_Game.members[0].screen_y) + height_offset) + (u16)COORD_INT(slot->pos.y)),
-                          slot->work[3], slot->clut_select);
+                          slot->vars[3], slot->clut_select);
 }
 
 MATCH void Actor_ValuePopupBounce(void) {
@@ -74,7 +74,7 @@ MATCH void Actor_ValuePopupBounce(void) {
         if (active != 0) {
             route_offset = (s32)SELF(Actor)->param.party_index * BATTLE_PARTY_STRIDE;
             Actor_DrawValueDigits(*(s16*)(((u8*)&g_Game.members[0].screen_x) + route_offset), (s16)(*(u16*)(((u8*)&g_Game.members[0].screen_y) + route_offset) + (u16)COORD_INT(SELF(Actor)->pos.y)),
-                                  SELF(Actor)->work[3], SELF(Actor)->clut_select);
+                                  SELF(Actor)->vars[3], SELF(Actor)->clut_select);
         }
     } else {
         Actor_Clear();
@@ -90,7 +90,7 @@ MATCH void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
     u8    ch;
 
     index = 0;
-    TEXT_Format(g_UITextFormatBuffer, g_ActorValueDigitsFormat, SELF(Actor)->work[3]);
+    TEXT_Format(g_UITextFormatBuffer, g_ActorValueDigitsFormat, SELF(Actor)->vars[3]);
     GFX_ADD_LAYER_DRAW_MODE(SELF(Actor)->draw_layer, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     do {
         ch = g_UITextFormatBuffer[index & BYTE_MASK];
@@ -193,7 +193,7 @@ MATCH void Actor_RunTaskMode(void) {
 MATCH void Actor_SelectModeFromParam(void) {
     SELF(Actor)->header.mode = SELF(Actor)->param.value;
     ACTOR_CLEAR_STEP();
-    SELF(Actor)->work[0] = 0;
-    SELF(Actor)->work[1] = 0;
+    SELF(Actor)->vars[0] = 0;
+    SELF(Actor)->vars[1] = 0;
     SELF(Actor)->timer   = 0;
 }

@@ -266,7 +266,7 @@ MATCH void Scene_Scenario15DissolveSpawnCopy(void) {
         actor->header.flags = ACTOR_FLAG_IN_USE;
         actor->header.mode  = 2;
         actor->header.step  = 0;
-        actor->work[2]      = 0x3A;
+        actor->vars[2]      = 0x3A;
         actor->screen_x     = D_801D393C[D_801D40AC].x;
         actor->screen_y     = D_801D393C[D_801D40AC].y;
         if (actor->active_flags & 1) {
@@ -359,7 +359,7 @@ MATCH void Scene_Scenario15DissolveScatterDots(void) {
             }
             dot->dy = -dot->dy;
         }
-        if (SELF(Actor)->work[3] == 0) {
+        if (SELF(Actor)->vars[3] == 0) {
             dot->life = (RANDOM_MASK(0x1E)) + 10;
             dot->x -= dot->dx * dot->life;
             dot->y -= dot->dy * dot->life;
@@ -387,7 +387,7 @@ MATCH void Scene_Scenario15DissolveStepDots(void) {
     dot = SCENE_DOT_TRAIL;
     for (i = 0; i < D_801D40A8; dot++, i++) {
         if (dot->active != 0) {
-            if (SELF(Actor)->work[3] == 0) {
+            if (SELF(Actor)->vars[3] == 0) {
                 if (dot->life != 0) {
                     dot->x += dot->dx;
                     dot->y += dot->dy;
@@ -432,8 +432,8 @@ MATCH void Scene_Scenario15RingStart(void) {
     work->timer   = 20;
     work->vel.x   = 0;
     work->vel.y   = 0;
-    work->vars[0] = 0;
-    work->vars[1] = 0;
+    work->args[0] = 0;
+    work->args[1] = 0;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
 }
@@ -444,10 +444,10 @@ MATCH void Scene_Scenario15RingGrow(void) {
     u8     timer;
 
     work = SELF(Actor);
-    work->vars[0] += 0x200;
-    work->vars[1] += 0x100;
-    work->vel.x += work->vars[0];
-    work->vel.y += work->vars[1];
+    work->args[0] += 0x200;
+    work->args[1] += 0x100;
+    work->vel.x += work->args[0];
+    work->vel.y += work->args[1];
     Scene_Scenario15RingDrawRing(&work->pos.x.fixed, work->vel.x, work->vel.y);
     timer              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = timer;
@@ -469,14 +469,14 @@ MATCH void Scene_Scenario15RingRewind(void) {
     work          = SELF(Actor);
     work->vel.x   = 0;
     work->vel.y   = 0;
-    work->vars[0] = 0;
-    work->vars[1] = 0;
+    work->args[0] = 0;
+    work->args[1] = 0;
     actor         = work;
     for (i = 0; i < 20; i++) {
-        actor->vars[0] += 0x100;
-        actor->vars[1] += 0x200;
-        actor->vel.x += actor->vars[0];
-        actor->vel.y += actor->vars[1];
+        actor->args[0] += 0x100;
+        actor->args[1] += 0x200;
+        actor->vel.x += actor->args[0];
+        actor->vel.y += actor->args[1];
     }
     arm        = SELF(Actor);
     arm->timer = 20;
@@ -499,10 +499,10 @@ MATCH void Scene_Scenario15RingShrink(void) {
     work2        = SELF(Actor);
     timer        = work2->timer - 1;
     work2->timer = timer;
-    work2->vel.x += work2->vars[0];
-    work2->vel.y += work2->vars[1];
-    work2->vars[0] -= 0x100;
-    work2->vars[1] -= 0x200;
+    work2->vel.x += work2->args[0];
+    work2->vel.y += work2->args[1];
+    work2->args[0] -= 0x100;
+    work2->args[1] -= 0x200;
     if (timer == 0) {
         Actor_Clear();
     }
@@ -532,7 +532,7 @@ MATCH void Scene_Scenario15ReformSpawnCopy(void) {
             actor->header.flags = ACTOR_FLAG_IN_USE;
             actor->header.mode  = 2;
             actor->header.step  = 0;
-            actor->work[2]      = 0x3A;
+            actor->vars[2]      = 0x3A;
             actor->screen_x     = D_801D393C[D_801D40AC].x;
             actor->screen_y     = D_801D393C[D_801D40AC].y;
             actor->sheet_page   = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x340, 0x100);

@@ -5,32 +5,32 @@ MATCH void PlChar_StartTurnRyu(void) {
 
     if (SYS_TestFlag(g_SceneFlagRows[1], 0x16)) {
         if (Party_CountOrder(PARTY_ORDER_FIELD) == 1 && !(g_GameRequestFlags & AREA_LOAD_FLAG_SHOP)) {
-            SELF(Actor)->work[1] = 0x50;
+            SELF(Actor)->vars[1] = 0x50;
         } else {
-            SELF(Actor)->work[1] = 0x40;
+            SELF(Actor)->vars[1] = 0x40;
         }
     } else {
-        SELF(Actor)->work[1] = 0x41;
+        SELF(Actor)->vars[1] = 0x41;
     }
-    switch (SELF(Actor)->work[1]) {
+    switch (SELF(Actor)->vars[1]) {
         case 0x50:
             direction = SELF(Actor)->direction;
             if (abs(direction - FACING_DOWN) > abs(direction - FACING_RIGHT)) {
                 SELF(Actor)->param.turn_delta = Actor_GetTurnStep(FACING_RIGHT);
-                SELF(Actor)->work[0]          = FACING_RIGHT;
+                SELF(Actor)->vars[0]          = FACING_RIGHT;
             } else {
                 SELF(Actor)->param.turn_delta = Actor_GetTurnStep(FACING_DOWN);
-                SELF(Actor)->work[0]          = FACING_DOWN;
-                SELF(Actor)->work[1]          = 0x52;
+                SELF(Actor)->vars[0]          = FACING_DOWN;
+                SELF(Actor)->vars[1]          = 0x52;
             }
             break;
         case 0x40:
             SELF(Actor)->param.turn_delta = Actor_GetTurnStep(FACING_RIGHT);
-            SELF(Actor)->work[0]          = FACING_RIGHT;
+            SELF(Actor)->vars[0]          = FACING_RIGHT;
             break;
         case 0x41:
             SELF(Actor)->param.turn_delta = Actor_GetTurnStep(FACING_DOWN);
-            SELF(Actor)->work[0]          = FACING_DOWN;
+            SELF(Actor)->vars[0]          = FACING_DOWN;
             break;
     }
     SELF(Actor)->timer = 2;

@@ -104,17 +104,17 @@ MATCH static void BMagic_DragonBreathBeamAim(void) {
         task->pos.y.fixed = battler->pos.y.fixed;
         task->pos.z.fixed = battler->pos.z.fixed;
         Battle_ProjectRange();
-        SELF(PartyMember)->screen_x.value += SELF(PartyMember)->work[0];
-        SELF(PartyMember)->screen_y.value += SELF(PartyMember)->work[1];
+        SELF(PartyMember)->screen_x.value += SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->screen_y.value += SELF(PartyMember)->vars[1];
         D_1F800008[0]                 = SELF(PartyMember)->screen_x.value;
         D_1F800008[1]                 = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->work[2]    = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]);
+        SELF(PartyMember)->vars[2]    = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]);
         SELF(PartyMember)->unk_5D     = RANDOM_MASK(1);
         SELF(PartyMember)->unk_5E     = RANDOM_MASK(3);
         SELF(PartyMember)->unk_5F     = RANDOM_MASK(3);
         effect                        = SELF(PartyMember);
-        effect->pick.work             = 0;
-        effect->work[0]               = 0;
+        effect->pick.vars             = 0;
+        effect->vars[0]               = 0;
         SELF(PartyMember)->param.tick = 0;
         SELF(PartyMember)->arg.count  = 16;
         SELF(PartyMember)->timer      = 0;
@@ -148,7 +148,7 @@ MATCH static void BMagic_DragonBreathBeamHold(void) {
     PartyMember* member;
 
     member = SELF(PartyMember);
-    if (++member->work[0] == 0x2E) {
+    if (++member->vars[0] == 0x2E) {
         member->header.step++;
     }
 }
@@ -157,8 +157,8 @@ MATCH static void BMagic_DragonBreathBeamHold(void) {
 MATCH static void BMagic_DragonBreathBeamWait(void) {
     u8 timer;
 
-    timer                        = SELF(PartyMember)->pick.work - 2;
-    SELF(PartyMember)->pick.work = timer;
+    timer                        = SELF(PartyMember)->pick.vars - 2;
+    SELF(PartyMember)->pick.vars = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
@@ -197,8 +197,8 @@ MATCH static void BMagic_DrawDragonBreath(void) {
     for (i = 1; i < SELF(PartyMember)->timer + 1; i++) {
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
-        g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(SELF(PartyMember)->work[2]), 12);
-        g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(SELF(PartyMember)->work[2]), 12);
+        g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(SELF(PartyMember)->vars[2]), 12);
+        g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(SELF(PartyMember)->vars[2]), 12);
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.tick * 4;
         if (i - 1 < 4) {
             g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.tick * (i - 1);
@@ -215,7 +215,7 @@ MATCH static void BMagic_DrawDragonBreath(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         /* Lit lip: the near side swings off both spine points at heading + 0x400. */
-        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->work[2] + ANGLE_90) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->vars[2] + ANGLE_90) & ANGLE_MASK;
         prim->x1                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y1                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->x3                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
@@ -233,7 +233,7 @@ MATCH static void BMagic_DrawDragonBreath(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->work[2] - ANGLE_90) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->vars[2] - ANGLE_90) & ANGLE_MASK;
         prim->x0                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y0                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->x2                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
@@ -251,7 +251,7 @@ MATCH static void BMagic_DrawDragonBreath(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->work[2] + ANGLE_90) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->vars[2] + ANGLE_90) & ANGLE_MASK;
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.tick + 4) * 4;
         if (i - 1 < 4) {
             g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->param.tick + 4) * (i - 1);
@@ -287,7 +287,7 @@ MATCH static void BMagic_DrawDragonBreath(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->work[2] - ANGLE_90) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->vars[2] - ANGLE_90) & ANGLE_MASK;
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.tick + 4) * 4;
         if (i - 1 < 4) {
             g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->param.tick + 4) * (i - 1);

@@ -35,7 +35,7 @@ MATCH static void Boss_BalioSunderRunDeathStep(void) {
 /* Boss_AmmoniteRunStep */
 MATCH void Boss_BalioSunderDeathWait(void) {
     if (Script_AnimStepLoop() != 0) {
-        SELF(Actor)->work[0] = 1;
+        SELF(Actor)->vars[0] = 1;
     }
 }
 
@@ -45,14 +45,14 @@ MATCH static void Boss_BalioSunderDeathStart(s32 mode) {
     Script_AnimStepOnce();
     GFX_ClearRect(832, 256, 128, 256);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_ENEMY, 1));
-    SELF(Actor)->vars[0]  = (s16)SELF(Actor)->screen_x;
-    SELF(Actor)->vars[1]  = SELF(Actor)->screen_y;
+    SELF(Actor)->args[0]  = (s16)SELF(Actor)->screen_x;
+    SELF(Actor)->args[1]  = SELF(Actor)->screen_y;
     SELF(Actor)->screen_x = 50;
     SELF(Actor)->screen_y = 65;
     SELF(Actor)->gravity  = 0;
     SELF(Actor)->active_flags |= 0x88;
     Boss_BalioSunderDeathDrawStrip(LOHU(SELF(Actor)->gravity));
-    SELF(Actor)->work[0] = 2;
+    SELF(Actor)->vars[0] = 2;
 }
 
 /* Boss_BalioSunderDeathWipe */
@@ -61,7 +61,7 @@ MATCH static void Boss_BalioSunderDeathWipe(void) {
     Boss_BalioSunderDeathDrawFade((u16)SELF(Actor)->gravity);
     SELF(Actor)->gravity += 2;
     if (SELF(Actor)->gravity == 0x56) {
-        SELF(Actor)->work[0] = 3;
+        SELF(Actor)->vars[0] = 3;
     }
 }
 
@@ -76,7 +76,7 @@ MATCH static void Boss_BalioSunderDeathEnd(void) {
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     ACTOR_SET_MODE(3);
     SELF(Actor)->header.step = 0;
-    SELF(Actor)->work[0]     = 0;
+    SELF(Actor)->vars[0]     = 0;
 }
 
 /* func_800C1B18 */
@@ -132,8 +132,8 @@ MATCH static void Boss_BalioSunderDeathDrawStrip(s32 mode) {
     sprt = GFX_CURSOR(SPRT);
     setRGB0(sprt, 0x80, 0x80, 0x80);
     task     = SELF(PartyMember);
-    sprt->x0 = task->vars[0] - 0x28;
-    y1       = task->vars[1];
+    sprt->x0 = task->args[0] - 0x28;
+    y1       = task->args[1];
     y2       = task->gravity - 0x3C;
     sprt->w  = 0x68;
     setUV0(sprt, 0, mode);
@@ -155,12 +155,12 @@ MATCH void Boss_BalioSunderDeathDrawFade(s32 shade) {
     poly->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
     setRGB0(poly, 0x80, 0x80, 0x80);
     task = SELF(PartyMember);
-    setXY2(poly, task->vars[0] - 0x28, 0, task->vars[0] + 0x40, 0);
-    poly->x2 = task->vars[0] - 0x28;
+    setXY2(poly, task->args[0] - 0x28, 0, task->args[0] + 0x40, 0);
+    poly->x2 = task->args[0] - 0x28;
     bottom   = task->gravity - 0x3C;
-    poly->y2 = task->vars[1] + bottom;
-    poly->x3 = task->vars[0] + 0x40;
-    poly->y3 = (task->vars[1] - 0x3C) + task->gravity;
+    poly->y2 = task->args[1] + bottom;
+    poly->x3 = task->args[0] + 0x40;
+    poly->y3 = (task->args[1] - 0x3C) + task->gravity;
     setUV4(poly, 0, shade, 0x68, shade, 0, shade, 0x68, shade);
     SetPolyFT4(poly);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
