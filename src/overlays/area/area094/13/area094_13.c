@@ -1,6 +1,9 @@
 /* area094: one source file; the bytes show no boundary inside this image. */
 #include "area094_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(94);
+
 /* area094's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
