@@ -199,4 +199,8 @@
 #define NON_MATCHING
 #endif
 
+/* The menu cue bytes of func_80151C00 as scalars (slus.h holds their array form): retail addresses the scalar form differently. */
+extern s8 D_801490BA_byte __asm__("D_801490BA");
+extern u8 D_801490BB_byte __asm__("D_801490BB");
+
 #endif /* BASE_MATCH_H */
