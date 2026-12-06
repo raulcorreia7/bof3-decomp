@@ -440,4 +440,8 @@ MATCH static void BMagic_ThundrBreathThunderSparkDrawRing(void) {
 /* func_801F088C */
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
-StepHandlers4 g_BMagicThundrBreathStepHandlers = {{BMagic_ThundrBreathStart, Effect_RequestTargetOnTimerZero, BMagic_ThundrBreathWaitBolts, Effect_MarkDamagedOnZeroTick}};
+const StepHandlers4 g_BMagicThundrBreathStepHandlers = {{BMagic_ThundrBreathStart, Effect_RequestTargetOnTimerZero, BMagic_ThundrBreathWaitBolts, Effect_MarkDamagedOnZeroTick}};
+
+Callback g_BMagicEffectModeHandlers[6]                   = {BMagic_ThundrBreathThunderBoltTask, BMagic_ThundrBreathThunderSparkUpdate, BMagic_ThundrBreathThunderBoltAim,
+                                                            BMagic_ThundrBreathThunderBoltGrow, BMagic_ThundrBreathThunderBoltHold,    BMagic_ThundrBreathThunderBoltEnd};
+Callback g_BMagicThundrBreathThunderSparkStepHandlers[3] = {BMagic_ThundrBreathThunderSparkStart, BMagic_ThundrBreathThunderSparkGrow, func_801F0368};
