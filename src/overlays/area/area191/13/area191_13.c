@@ -248,12 +248,12 @@ MATCH void Area_BreakCampEvent(void) {
                 D_80144F54 = 0;
                 D_80146880 = 0;
                 {
-                    s32 store_value;
+                    s32 write_value;
 
-                    store_value = 0;
-                    D_80146881  = store_value;
-                    store_value = *flag;
-                    flag_value  = store_value;
+                    write_value = 0;
+                    D_80146881  = write_value;
+                    write_value = *flag;
+                    flag_value  = write_value;
                 }
                 counter++;
                 flag_value |= 1;
