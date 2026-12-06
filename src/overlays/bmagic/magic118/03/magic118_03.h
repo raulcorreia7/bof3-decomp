@@ -6,9 +6,9 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EEC04 */
-extern StepHandlers5 g_BMagicBurnStepHandlers;
+extern const StepHandlers5 g_BMagicBurnStepHandlers;
 /* D_801EFCD4 */
-extern Callback      g_BMagicUpdateBurnSpritesModeHandlers[];
+extern Callback            g_BMagicUpdateBurnSpritesModeHandlers[];
 
 void BMagic_BurnFlameStart(void);
 void func_801EF0A4(void);

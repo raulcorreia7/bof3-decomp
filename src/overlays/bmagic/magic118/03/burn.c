@@ -264,4 +264,6 @@ MATCH static void BMagic_DrawBurnFlameTris(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-StepHandlers5 g_BMagicBurnStepHandlers = {{BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep, Effect_MarkDamagedOnZeroTick}};
+const StepHandlers5 g_BMagicBurnStepHandlers = {{BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep, Effect_MarkDamagedOnZeroTick}};
+
+Callback g_BMagicUpdateBurnSpritesModeHandlers[3] = {BMagic_BurnFlameStart, func_801EF0A4, func_801EF108};
