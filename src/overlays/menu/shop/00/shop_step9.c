@@ -6,11 +6,11 @@ static void func_801E2724(void);
 
 /* func_801E200C */
 MATCH void Shop_UpdateStep9(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep9StepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_ShopStep9SubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801E2048 */
-MATCH void Shop_RunStep9Sub0(void) {
+MATCH void Shop_UpdateStep9Sub0(void) {
     SYS_DISPATCH_BYTE(g_ShopStep9Sub0StepHandlers, g_MenuStep.state);
 }
 
@@ -42,7 +42,7 @@ MATCH void Shop_Step9Sub0Step1(void) {
 }
 
 /* func_801E2114 */
-MATCH void Shop_RunStep9Sub1(void) {
+MATCH void Shop_UpdateStep9Sub1(void) {
     SYS_DISPATCH_BYTE(g_ShopStep9Sub1StepHandlers, g_MenuStep.state);
 }
 
@@ -163,7 +163,7 @@ MATCH void Shop_Step9Sub1Step2(void) {
 }
 
 /* func_801E2590 */
-MATCH void Shop_RunStep9Sub2(void) {
+MATCH void Shop_UpdateStep9Sub2(void) {
     SYS_DISPATCH_BYTE(g_ShopStep9Sub2StepHandlers, g_MenuStep.state);
 }
 

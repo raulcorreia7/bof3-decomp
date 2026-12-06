@@ -392,7 +392,7 @@ Party_LeaderStart = { addr = 0x801B016C, type = "func", source = "clears the vel
 Party_LeaderRun = { addr = 0x801B0320, type = "func", source = "runs the step handler then the animation of the leader" }
 Actor_MovementUpdate = { addr = 0x801B0DFC, type = "func", source = "moves and animates the current actor rows, called by every area and scene timer" }
 func_801B0E44 = { addr = 0x801B0E44, type = "func", source = "Steps the current actor along its facing, tests the cell it reaches and returns the walk result: 0 to 6, or 0xFF when blocked." }
-Game_LeaderSwitchRun = { addr = 0x801B1AE8, type = "func", source = "Field task mode FIELD_TASK_MODE_LEADER_SWITCH (slot 3 of g_PartyLeaderModeHandlers): runs the leader-switch step table g_GameLeaderSwitchStepHandlers, which Game_LeaderSwitchRequest starts" }
+Game_LeaderSwitchUpdate = { addr = 0x801B1AE8, type = "func", source = "Field task mode FIELD_TASK_MODE_LEADER_SWITCH (slot 3 of g_PartyLeaderModeHandlers): runs the leader-switch step table g_GameLeaderSwitchStepHandlers, which Game_LeaderSwitchRequest starts" }
 Game_LeaderSwitchGather = { addr = 0x801B1E24, type = "func", source = "Step 0 of g_GameLeaderSwitchStepHandlers: gives each member its formation spot or the leader's, puts the placed members in mode 3 and advances while one is moving." }
 Game_LeaderSwitchSpinDarken = { addr = 0x801B207C, type = "func", source = "Step 1 of g_GameLeaderSwitchStepHandlers: turns the leader one facing per frame while the timer rises and darkens the mode 3 members; advances when unk_09 reaches 4." }
 Game_LeaderSwitchPlaceMembers = { addr = 0x801B21E8, type = "func", source = "places each member around the new leader" }
@@ -401,7 +401,7 @@ Game_LeaderSwitchEnd = { addr = 0x801B2950, type = "func", source = "Finishes th
 Game_MenuRun = { addr = 0x801B29BC, type = "func", source = "leader mode 4 runs the menu step handler" }
 Game_MenuRequest = { addr = 0x801B2A00, type = "func", source = "asks the game state for the menu and advances the step" }
 Game_MenuWaitClose = { addr = 0x801B2A20, type = "func", source = "when the menu request ends, clears the menu-active walk flag and resumes the actor" }
-Game_BattleGatherRun = { addr = 0x801B2A70, type = "func", source = "leader mode 5 runs the battle gather step handler" }
+Game_BattleGatherUpdate = { addr = 0x801B2A70, type = "func", source = "leader mode 5 runs the battle gather step handler" }
 Game_BattleGatherStart = { addr = 0x801B2AB4, type = "func", source = "sets the followers to mode 5 or swaps for a random battle" }
 Game_BattleGatherWait = { addr = 0x801B2B6C, type = "func", source = "waits for the followers then requests the battle" }
 Actor_GetTurnStep = { addr = 0x801B2D00, type = "func", source = "Returns -1 when the target facing lies 1 to 4 steps past the current selector, else 1; the caller adds it to direction each step." }
@@ -722,8 +722,8 @@ D_801CD08D = { addr = 0x801CD08D, size = 0x1, alias = true, source = "The first 
 g_PartyLeaderModeHandlers = { addr = 0x801CD0AC, source = "The 15 field task mode handlers of the leader; Party_UpdateLeader runs the one header.mode selects." }
 g_PartyLeaderStepHandlers = { addr = 0x801CD0E8, size = 0xC, source = "wait, walk by pad, walk end steps of the leader" }
 D_801CD0F4 = { addr = 0x801CD0F4, size = 0x8, source = "The four sound SE func_801B0E44 plays by the route byte: 0x103, 0x109, 0x10A and the silent 0." }
-g_GameLeaderSwitchStepHandlers = { addr = 0x801CD0FC, source = "The five steps of the leader switch; Game_LeaderSwitchRun runs the one header.step selects." }
-g_GameMenuRunHandlers = { addr = 0x801CD110, size = 0x8, source = "Game_MenuRun calls the entry of the actor's header.step" }
+g_GameLeaderSwitchStepHandlers = { addr = 0x801CD0FC, source = "The five steps of the leader switch; Game_LeaderSwitchUpdate runs the one header.step selects." }
+g_GameMenuRunStepHandlers = { addr = 0x801CD110, size = 0x8, source = "Game_MenuRun calls the entry of the actor's header.step" }
 g_GameBattleGatherStepHandlers = { addr = 0x801CD118, size = 0x8, source = "start, wait steps" }
 g_ActorLeaderExamineStepHandlers = { addr = 0x801CD120, size = 0x10, source = "start, chest, end, record steps" }
 g_AreaClimbStepHandlers = { addr = 0x801CD130, size = 0x10, source = "the four step handlers of field task mode 8 (Area_Climb) indexed by header.step: grab, mount (Area_ClimbMount), climb with up, down and Interact, dismount (Area_ClimbDismount)" }
@@ -794,9 +794,9 @@ s_PartySlotOrder = { addr = 0x801CD950, size = 0x4, source = "Order Area_Encount
 D_801CD954 = { addr = 0x801CD954, size = 0x4, source = "The average height Camera_SetEncounter computes for the encounter camera." }
 Shop_DispatchStep = { addr = 0x801D0EA0, type = "func", source = "Runs the shop step handler selected by the menu step byte g_MenuStep.step from D_801E5144." }
 Menu_DispatchStep = { addr = 0x801D1740, type = "func", source = "Runs the menu step handler selected by the menu step byte g_MenuStep.step from D_801EC35C." }
-Fishing_ActorRun = { addr = 0x801D2978, type = "func", source = "Runs the fishing actor's init and update states." }
+Fishing_ActorUpdate = { addr = 0x801D2978, type = "func", source = "Runs the fishing actor's init and update states." }
 Fishing_RunFrame = { addr = 0x801E0BD0, type = "func", source = "Defined in world00/area030/04; runs the pond scene per-frame update chain (fish, camera, actors, scene draw); called by the fishing mode steps", alias = true }
-Fishing_RunShopStep = { addr = 0x801E0C20, type = "func", source = "Defined in world00/area030/04; calls Fishing_ShopRun as step 3 of g_GameFishingStepHandlers", alias = true }
+Fishing_RunShopStep = { addr = 0x801E0C20, type = "func", source = "Defined in world00/area030/04; calls Fishing_ShopUpdate as step 3 of g_GameFishingStepHandlers", alias = true }
 Fishing_RunSceneFrame = { addr = 0x801E0C40, type = "func", source = "Defined in world00/area030/04; runs the pond scene update and draw without the fish update; called while the engine waits for an archive or a window effect", alias = true }
 Fairy_RunCommu01Scene = { addr = 0x801F16BC, type = "func", source = "Runs the commu01 scene's steps: g_FairyCommu01StepHandlers indexed by g_SceneEventStep. Entry 14 of the game's own scene event table g_SceneEvents; the definition is in emi/etc/commu00/00." }
 Fairy_RunGiftScene = { addr = 0x801F18BC, type = "func", source = "Runs the fairy gift event's steps: g_FairyGiftStepHandlers indexed by g_SceneEventStep. Entry 21 of g_SceneEvents; the definition is in emi/etc/commu00/00." }

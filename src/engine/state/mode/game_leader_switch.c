@@ -2,7 +2,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801B1AE8 */
-MATCH void Game_LeaderSwitchRun(void) {
+MATCH void Game_LeaderSwitchUpdate(void) {
     g_GameLeaderSwitchStepHandlers[SELF(Actor)->header.step]();
 }
 
@@ -325,7 +325,7 @@ MATCH void Game_LeaderSwitchEnd(void) {
 
 /* func_801B29BC */
 MATCH void Game_MenuRun(void) {
-    g_GameMenuRunHandlers[SELF(Actor)->header.step]();
+    g_GameMenuRunStepHandlers[SELF(Actor)->header.step]();
 }
 
 /* func_801B2A00 */
@@ -344,7 +344,7 @@ MATCH void Game_MenuWaitClose(void) {
 }
 
 /* func_801B2A70 */
-MATCH void Game_BattleGatherRun(void) {
+MATCH void Game_BattleGatherUpdate(void) {
     g_GameBattleGatherStepHandlers[SELF(Actor)->header.step]();
 }
 

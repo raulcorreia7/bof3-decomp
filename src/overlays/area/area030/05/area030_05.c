@@ -59,7 +59,7 @@ static u8 s_Step       = 0;
 static u8 pad_800F724E = 0, pad_800F724F = 0;
 
 /* func_800F500C */
-MATCH void Fishing_ShopRun(void) {
+MATCH void Fishing_ShopUpdate(void) {
     s_ShopStepHandlers[s_ShopMode]();
 }
 

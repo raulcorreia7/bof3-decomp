@@ -654,7 +654,7 @@ void  Game_LeaderSwitchPlaceMembers(void);
 /* func_801B29BC */
 void  Game_MenuRun(void);
 /* func_801B2A70 */
-void  Game_BattleGatherRun(void);
+void  Game_BattleGatherUpdate(void);
 /* func_801B2AB4 */
 void  Game_BattleGatherStart(void);
 /* func_801B2B6C */
@@ -836,7 +836,7 @@ void  func_801D20C8(void);
 void  func_801D2170(void);
 s32   func_801D25D8();
 /* func_801D2978 */
-void  Fishing_ActorRun(void);
+void  Fishing_ActorUpdate(void);
 void  func_801D2BF0(void);
 void  func_801D2DEC(void);
 void  func_801D3358(void);

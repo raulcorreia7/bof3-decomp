@@ -94,7 +94,7 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               func_801F70F0,
                               func_801F7440,
                               func_801F7A18,
-                              Fishing_ActorRun,
+                              Fishing_ActorUpdate,
                               func_801F8748,
                               func_801D2BF0,
                               func_801D3358,
@@ -1768,8 +1768,8 @@ s8 s_EntityPlacementOffsets[32] = {
     0x00, 0x03, 0x03, 0x00, 0xFE, 0x02, 0x01, 0x04, 0xFD, 0x00, 0x00, 0x03, 0xFE, 0xFE, 0xFC, 0x01, 0x00, 0xFD, 0xFD, 0x00, 0x02, 0xFE, 0xFF, 0xFC, 0x03, 0x00, 0x00, 0xFD, 0x02, 0x02, 0x04, 0xFF,
 };
 
-Callback g_PartyLeaderModeHandlers[15] = {Party_LeaderStart,      Party_LeaderRun, Party_UpdateMoveStep,      Game_LeaderSwitchRun, Game_MenuRun,
-                                          Game_BattleGatherRun,   func_801B2C38,   Actor_LeaderExamineRun, Area_Climb,           func_801D9B14,
+Callback g_PartyLeaderModeHandlers[15] = {Party_LeaderStart,      Party_LeaderRun, Party_UpdateMoveStep,      Game_LeaderSwitchUpdate, Game_MenuRun,
+                                          Game_BattleGatherUpdate,   func_801B2C38,   Actor_LeaderExamineRun, Area_Climb,           func_801D9B14,
                                           Area_PersonalActionUpdate, Area_SearchRun,  Area_RunLadderStep,     func_801F4D9C,        func_801C22D8};
 
 Callback g_PartyLeaderStepHandlers[3] = {func_801B036C, func_801B0568, func_801B0DA0};
@@ -1778,7 +1778,7 @@ u16 D_801CD0F4[4] = {0x0103, 0x0109, 0x010A, 0x0000};
 
 Callback g_GameLeaderSwitchStepHandlers[5] = {Game_LeaderSwitchGather, Game_LeaderSwitchSpinDarken, Game_LeaderSwitchPlaceMembers, Game_LeaderSwitchSpinRestore, Game_LeaderSwitchEnd};
 
-Callback g_GameMenuRunHandlers[2] = {Game_MenuRequest, Game_MenuWaitClose};
+Callback g_GameMenuRunStepHandlers[2] = {Game_MenuRequest, Game_MenuWaitClose};
 
 Callback g_GameBattleGatherStepHandlers[2] = {Game_BattleGatherStart, Game_BattleGatherWait};
 

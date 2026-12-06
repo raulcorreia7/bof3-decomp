@@ -44,7 +44,7 @@ MATCH void Area_DoNothing(void) {
 /* Dispatches the AREA030 scratchpad work byte 0x01 through the
  * overlay's handler table. */
 /* func_801D0C98 */
-MATCH void Fishing_RunHUDStep(void) {
+MATCH void Fishing_UpdateHUDStep(void) {
     g_FishingHUDStepHandlers[SELF(FishingState)->handler_index]();
 }
 
@@ -100,7 +100,7 @@ MATCH void Fishing_HUDSlideIn(void) {
 /* Dispatches the per-slot handler selected by scratchpad work byte
  * 0x02, then opens dialog 0xC at the work area's halfword 0x10. */
 /* func_801D0E40 */
-MATCH void Fishing_HUDRunMode(void) {
+MATCH void Fishing_HUDUpdateMode(void) {
     g_FishingHUDModeHandlers[SELF(FishingState)->mode_index]();
     Fishing_DrawHUD(12, SELF(FishingState)->cursor_10);
 }
@@ -130,7 +130,7 @@ MATCH void Fishing_HUDSlideOut(void) {
 /* Dispatches the AREA030 scratchpad work byte 0x03 through the
  * overlay's handler table. */
 /* func_801D0F18 */
-MATCH void Fishing_RunSubStep(void) {
+MATCH void Fishing_UpdateSubStep(void) {
     g_FishingSubStepHandlers[SELF(FishingState)->sub_index]();
 }
 
@@ -233,7 +233,7 @@ MATCH void Fishing_CopyPlayerAnim(void) {
 /* Dispatches the AREA030 scratchpad mode byte through the overlay's
  * jump table. */
 /* func_801D12C8 */
-MATCH void Fishing_RunHUDInitStep(void) {
+MATCH void Fishing_UpdateHUDInitStep(void) {
     g_FishingHUDInitStepHandlers[SELF(FishingState)->sub_index]();
 }
 
@@ -466,7 +466,7 @@ MATCH static void Fishing_DrawDepthGauge(s16 panel_x, s16 panel_y) {
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
  * jump table. */
 /* func_801D1B10 */
-MATCH static void Fishing_CastGaugeRun(void) {
+MATCH static void Fishing_CastGaugeUpdate(void) {
     g_FishingCastGaugeStepHandlers[SELF(FishingState)->handler_index]();
 }
 
@@ -640,7 +640,7 @@ MATCH static void Fishing_DrawIconStrip(s16 strip_x, s16 strip_y, u8 icon_mode, 
 /* Dispatches the AREA030 battle-intro scratchpad state byte through
  * the overlay's jump table. */
 /* func_801D20C8 */
-MATCH static void Fishing_LureRun(void) {
+MATCH static void Fishing_LureUpdate(void) {
     g_FishingLureStepHandlers[SELF(FishingState)->handler_index]();
 }
 
@@ -875,7 +875,7 @@ MATCH void Fishing_LureHooked(void) {
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
  * jump table. */
 /* func_801D2978 */
-MATCH void Fishing_ActorRun(void) {
+MATCH void Fishing_ActorUpdate(void) {
     g_FishingActorRunHandlers[SELF(FishingState)->handler_index]();
 }
 
@@ -1158,8 +1158,8 @@ MATCH static void Fishing_DrawReelCursor(s16 panel_x, s16 panel_y, u8 panel_widt
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
  * jump table. */
 /* func_801D3358 */
-MATCH static void Fishing_RunMode(void) {
-    g_FishingPopupStepHandlers[SELF(Actor)->header.mode]();
+MATCH static void Fishing_UpdateMode(void) {
+    g_FishingPopupModeHandlers[SELF(Actor)->header.mode]();
 }
 
 /* Declared file-locally: this module's shared header omits the callee. */
@@ -1267,7 +1267,7 @@ MATCH void Fishing_PopupSlideOut(void) {
  * byte is below 4, resets the work area; otherwise dispatches the scratch
  * record byte at +1 through the overlay's jump table. */
 /* func_801D35CC */
-MATCH static void Fishing_PromptRun(void) {
+MATCH static void Fishing_PromptUpdate(void) {
     FishingState* record;
 
     record = SELF(FishingState);
@@ -1629,7 +1629,7 @@ MATCH void Fishing_PromptShrinkGlyphs(void) {
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
  * jump table. */
 /* func_801D42A0 */
-MATCH static void Fishing_CatchPageRun(void) {
+MATCH static void Fishing_CatchPageUpdate(void) {
     g_FishingStepHandlers[SELF(FishingState)->handler_index]();
 }
 
@@ -2135,7 +2135,7 @@ MATCH void func_801D5574(void) {
 /* When the gate pair is clear, dispatches the scratch record byte
  * at +2 through the overlay's jump table; otherwise resets the work area. */
 /* func_801D56F4 */
-MATCH void Fishing_RunSubStepByMode(void) {
+MATCH void Fishing_UpdateSubStepByMode(void) {
     FishingState* record;
 
     if ((g_SpawnedActors[6].unk_08 != 0) || (g_SpawnedActors[6].header.mode != 0xE)) {
@@ -2143,13 +2143,13 @@ MATCH void Fishing_RunSubStepByMode(void) {
         return;
     }
     record = SELF(FishingState);
-    g_FishingModeStepHandlers[record->mode_index]();
+    g_FishingModeModeHandlers[record->mode_index]();
 }
 
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
  * jump table. */
 /* func_801D576C */
-MATCH void Fishing_RunSubStep_801D576C(void) {
+MATCH void Fishing_UpdateSubStep_801D576C(void) {
     D_801E1FD4[SELF(FishingState)->sub_index]();
 }
 
@@ -5088,7 +5088,7 @@ MATCH void Fishing_MenuTabSelect(void) {
 /* Dispatches through the AREA030 state handler table selected by
  * slot 6's state index byte. */
 /* func_801DCC74 */
-MATCH void Fishing_MenuTabRun(void) {
+MATCH void Fishing_MenuTabUpdate(void) {
     g_FishingMenuTabHandlers[g_SpawnedActors[6].unk_06]();
 }
 
@@ -6962,7 +6962,7 @@ MATCH void Fishing_RunFrame(void) {
 /* Invokes the AREA030 companion dispatch entry. */
 /* func_801E0C20 */
 MATCH void Fishing_RunShopStep(void) {
-    Fishing_ShopRun();
+    Fishing_ShopUpdate();
 }
 
 /* Runs the AREA030 event step sequence: scene update, effect

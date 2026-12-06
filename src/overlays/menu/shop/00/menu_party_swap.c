@@ -10,12 +10,12 @@ static s32  Menu_PartySwapApply(void);
 static void Menu_PartySwapClearScreen(void);
 
 /* func_801DE188 */
-MATCH void Menu_RunPartySwap(void) {
-    SYS_DISPATCH_BYTE(g_PartySwapStepHandlers, g_MenuStep.sub_step);
+MATCH void Menu_UpdatePartySwap(void) {
+    SYS_DISPATCH_BYTE(g_PartySwapSubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801DE1C4 */
-MATCH void Menu_RunPartySwapOpen(void) {
+MATCH void Menu_UpdatePartySwapOpen(void) {
     SYS_DISPATCH_BYTE(g_PartySwapOpenStepHandlers, g_MenuStep.state);
 }
 
@@ -253,7 +253,7 @@ MATCH void Menu_PickPartyMember(void) {
 }
 
 /* func_801DE850 */
-MATCH void Menu_RunPartySwapReplace(void) {
+MATCH void Menu_UpdatePartySwapReplace(void) {
     SYS_DISPATCH_BYTE(g_PartySwapReplaceStepHandlers, g_MenuStep.state);
 }
 
@@ -612,7 +612,7 @@ u8 D_801E5BC8[0x24] = {
     0x9D, 0x00, 0x75, 0x00, 0x01, 0x00, 0x11, 0x00, 0xAA, 0x00, 0x00, 0x00, 0x9D, 0x00, 0xA9, 0x00, 0x01, 0x00,
 };
 
-Callback g_PartySwapStepHandlers[PARTY_SWAP_STEP_COUNT] = {Menu_RunPartySwapOpen, Menu_PartySwapSlideIn, Menu_PickPartyMember, Menu_RunPartySwapReplace};
+Callback g_PartySwapSubStepHandlers[PARTY_SWAP_STEP_COUNT] = {Menu_UpdatePartySwapOpen, Menu_PartySwapSlideIn, Menu_PickPartyMember, Menu_UpdatePartySwapReplace};
 
 Callback g_PartySwapOpenStepHandlers[PARTY_SWAP_SUB0_COUNT] = {Menu_PartySwapOpenInit, Menu_StartFadeIn, Menu_PartySwapOpenWait};
 
@@ -696,7 +696,7 @@ SpriteRunPart g_ShopSkillInkCaptionRight[4] = {
 };
 static u8 s_gap_801E5CE4[4] = {0x12, 0x11, 0x07, 0x00};
 
-Callback g_SkillInkStepHandlers[SKILL_INK_STEP_COUNT] = {Menu_SkillInkOpen, Menu_SkillInkChooseCommand, Menu_RunSkillInkSub2, Menu_RunSkillInkSub3, Menu_SkillInkWaitClose};
+Callback g_SkillInkSubStepHandlers[SKILL_INK_STEP_COUNT] = {Menu_SkillInkOpen, Menu_SkillInkChooseCommand, Menu_UpdateSkillInkSub2, Menu_UpdateSkillInkSub3, Menu_SkillInkWaitClose};
 
 Callback g_SkillInkSub2StepHandlers[SKILL_INK_SUB2_COUNT] = {Menu_SkillInkSub2Step0, Menu_SkillInkSub2Step1, Menu_SkillInkSub2Step2, Menu_SkillInkSub2Step3, Menu_SkillInkSub2Step4};
 
@@ -709,7 +709,7 @@ Callback g_AbilityStockCommands[3] = {Menu_PackAbilityStock, Menu_SortAbilitySto
 
 u8 D_801E5D38[] = "Ink";
 
-Callback g_ShopStep9StepHandlers[SHOP_STEP9_COUNT] = {Shop_RunStep9Sub0, Shop_RunStep9Sub1, Shop_RunStep9Sub2};
+Callback g_ShopStep9SubStepHandlers[SHOP_STEP9_COUNT] = {Shop_UpdateStep9Sub0, Shop_UpdateStep9Sub1, Shop_UpdateStep9Sub2};
 
 Callback g_ShopStep9Sub0StepHandlers[SHOP_STEP9_SUB0_COUNT] = {Shop_Step9Sub0Step0, Shop_Step9Sub0Step1};
 

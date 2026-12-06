@@ -157,14 +157,14 @@ Menu_DrawPanelFrame = { addr = 0x801DD350, type = "func", source = "Draws the 8-
 Menu_DrawEquipChoiceWindow = { addr = 0x801DD578, type = "func", source = "Draws the equip list: gathers the inventory rows of the equipment slot's category (unk_09) that the party member can equip, armor only of the slot's type, into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts, then draws them with the category title, the choice count and the scroll bar." }
 SAVE_DrawSlot = { addr = 0x801DDCB0, type = "func", source = "Draws one row of the stock list: its window, icons, name and the values formatted through g_MenuZennyFormat." }
 SAVE_DrawPortTabs = { addr = 0x801DDFB0, type = "func", source = "Draws the memory card port panel: the title, the two port tabs and the cursor at the selected port." }
-Menu_RunPartySwap = { addr = 0x801DE188, type = "func", source = "Party swap screen: runs g_PartySwapStepHandlers by sub step." }
-Menu_RunPartySwapOpen = { addr = 0x801DE1C4, type = "func", source = "step 0 of g_PartySwapStepHandlers: runs the g_PartySwapOpenStepHandlers step the sub-step byte selects" }
+Menu_UpdatePartySwap = { addr = 0x801DE188, type = "func", source = "Party swap screen: runs g_PartySwapSubStepHandlers by sub step." }
+Menu_UpdatePartySwapOpen = { addr = 0x801DE1C4, type = "func", source = "step 0 of g_PartySwapSubStepHandlers: runs the g_PartySwapOpenStepHandlers step the sub-step byte selects" }
 Menu_PartySwapOpenInit = { addr = 0x801DE200, type = "func", source = "Step 0 of g_PartySwapOpenStepHandlers, referenced nowhere else; its role is the index" }
 Menu_StartFadeIn = { addr = 0x801DE3C8, type = "func", source = "Starts the fast UI fade in once the window effect is idle and advances the shop step state; Menu_StartFadeIn does the same in the Bate menu." }
 Menu_PartySwapOpenWait = { addr = 0x801DE40C, type = "func", source = "Step 2 of g_PartySwapOpenStepHandlers, referenced nowhere else; its role is the index" }
-Menu_PartySwapSlideIn = { addr = 0x801DE45C, type = "func", source = "Step 1 of g_PartySwapStepHandlers, referenced nowhere else; its role is the index" }
+Menu_PartySwapSlideIn = { addr = 0x801DE45C, type = "func", source = "Step 1 of g_PartySwapSubStepHandlers, referenced nowhere else; its role is the index" }
 Menu_PickPartyMember = { addr = 0x801DE4C8, type = "func", source = "Cursor step of the party member swap: draws the pick prompt, moves the two-list cursor and records the chosen member." }
-Menu_RunPartySwapReplace = { addr = 0x801DE850, type = "func", source = "step 3 of g_PartySwapStepHandlers: runs the g_PartySwapReplaceStepHandlers step the sub-step byte selects" }
+Menu_UpdatePartySwapReplace = { addr = 0x801DE850, type = "func", source = "step 3 of g_PartySwapSubStepHandlers: runs the g_PartySwapReplaceStepHandlers step the sub-step byte selects" }
 Menu_PartySwapReplaceOpen = { addr = 0x801DE88C, type = "func", source = "Step 0 of g_PartySwapReplaceStepHandlers, referenced nowhere else; its role is the index" }
 Menu_PartySwapReplaceWait = { addr = 0x801DE8E8, type = "func", source = "Step 1 of g_PartySwapReplaceStepHandlers, referenced nowhere else; its role is the index" }
 Menu_PartySwapReplaceChoose = { addr = 0x801DE944, type = "func", source = "Step 2 of g_PartySwapReplaceStepHandlers, referenced nowhere else; its role is the index" }
@@ -174,20 +174,20 @@ Menu_SwapBytes_801DF464 = { addr = 0x801DF464, type = "func", source = "Swaps th
 Menu_PartySwapApply = { addr = 0x801DF478, type = "func", source = "swaps the picked members in the field order" }
 Menu_PartySwapDrawRows = { addr = 0x801DF6A8, type = "func", source = "draws the party rows at the slot positions" }
 Menu_PartySwapClearScreen = { addr = 0x801DF90C, type = "func", source = "clears the screen tile for the party swap" }
-Menu_UpdateSkillInk = { addr = 0x801DF978, type = "func", source = "Skill ink screen: runs g_SkillInkStepHandlers by sub step; spends a Skill Ink item to teach a character an ability." }
-Menu_SkillInkOpen = { addr = 0x801DF9B4, type = "func", source = "Step 0 of g_SkillInkStepHandlers, referenced nowhere else; its role is the index" }
-Menu_SkillInkChooseCommand = { addr = 0x801DF9EC, type = "func", source = "Step 1 of g_SkillInkStepHandlers, referenced nowhere else; its role is the index" }
-Menu_RunSkillInkSub2 = { addr = 0x801DFDB8, type = "func", source = "step 2 of g_SkillInkStepHandlers: runs the g_SkillInkSub2StepHandlers step the sub-step byte selects" }
+Menu_UpdateSkillInk = { addr = 0x801DF978, type = "func", source = "Skill ink screen: runs g_SkillInkSubStepHandlers by sub step; spends a Skill Ink item to teach a character an ability." }
+Menu_SkillInkOpen = { addr = 0x801DF9B4, type = "func", source = "Step 0 of g_SkillInkSubStepHandlers, referenced nowhere else; its role is the index" }
+Menu_SkillInkChooseCommand = { addr = 0x801DF9EC, type = "func", source = "Step 1 of g_SkillInkSubStepHandlers, referenced nowhere else; its role is the index" }
+Menu_UpdateSkillInkSub2 = { addr = 0x801DFDB8, type = "func", source = "step 2 of g_SkillInkSubStepHandlers: runs the g_SkillInkSub2StepHandlers step the sub-step byte selects" }
 Menu_SkillInkSub2Step0 = { addr = 0x801DFDF4, type = "func", source = "Step 0 of g_SkillInkSub2StepHandlers, referenced nowhere else; its role is the index" }
 Menu_SkillInkSub2Step1 = { addr = 0x801E0028, type = "func", source = "Step 1 of g_SkillInkSub2StepHandlers, referenced nowhere else; its role is the index" }
 Menu_SkillInkSub2Step2 = { addr = 0x801E006C, type = "func", source = "Step 2 of g_SkillInkSub2StepHandlers, referenced nowhere else; its role is the index" }
 Menu_SkillInkSub2Step3 = { addr = 0x801E032C, type = "func", source = "Step 3 of g_SkillInkSub2StepHandlers, referenced nowhere else; its role is the index" }
 Menu_SkillInkSub2Step4 = { addr = 0x801E05E0, type = "func", source = "Step 4 of g_SkillInkSub2StepHandlers, referenced nowhere else; its role is the index" }
-Menu_RunSkillInkSub3 = { addr = 0x801E092C, type = "func", source = "step 3 of g_SkillInkStepHandlers: runs the g_SkillInkSub3StepHandlers step the sub-step byte selects" }
+Menu_UpdateSkillInkSub3 = { addr = 0x801E092C, type = "func", source = "step 3 of g_SkillInkSubStepHandlers: runs the g_SkillInkSub3StepHandlers step the sub-step byte selects" }
 Menu_SkillInkSub3Step0 = { addr = 0x801E0968, type = "func", source = "Step 0 of g_SkillInkSub3StepHandlers, referenced nowhere else; its role is the index" }
 Menu_SkillInkSub3Step1 = { addr = 0x801E09F4, type = "func", source = "Step 1 of g_SkillInkSub3StepHandlers, referenced nowhere else; its role is the index" }
 Menu_SkillInkSub3Step2 = { addr = 0x801E0BAC, type = "func", source = "Step 2 of g_SkillInkSub3StepHandlers, referenced nowhere else; its role is the index" }
-Menu_SkillInkWaitClose = { addr = 0x801E0F28, type = "func", source = "Step 4 of g_SkillInkStepHandlers, referenced nowhere else; its role is the index" }
+Menu_SkillInkWaitClose = { addr = 0x801E0F28, type = "func", source = "Step 4 of g_SkillInkSubStepHandlers, referenced nowhere else; its role is the index" }
 Shop_DrawAbilityStock = { addr = 0x801E112C, type = "func", source = "panel mode 11 draw; lists the character's ability slots" }
 Shop_DrawSkillList = { addr = 0x801E1710, type = "func", source = "panel mode 12 draw; lists abilities.skill with the cursor rows" }
 Menu_UpdateAbilityStockSort = { addr = 0x801E1B80, type = "func", source = "runs the stock command the cursor row selects through g_AbilityStockCommands" }
@@ -196,15 +196,15 @@ Menu_PackAbilityStock = { addr = 0x801E1BCC, type = "func", source = "moves the 
 Menu_SortAbilityStockByCostDescending = { addr = 0x801E1C88, type = "func", source = "packs the ability stock, then orders it by the ability cost, highest first" }
 Menu_SortAbilityStockByCostAscending = { addr = 0x801E1D84, type = "func", source = "packs the ability stock, then orders it by the ability cost, lowest first" }
 Shop_DrawSkillInkCount = { addr = 0x801E1E80, type = "func", source = "panel mode 18 draw; window with the Skill Ink item count" }
-Shop_UpdateStep9 = { addr = 0x801E200C, type = "func", source = "step 9 of g_MenuScreenStepHandlers: runs the g_ShopStep9StepHandlers step the sub-step byte selects" }
-Shop_RunStep9Sub0 = { addr = 0x801E2048, type = "func", source = "step 0 of g_ShopStep9StepHandlers: runs the g_ShopStep9Sub0StepHandlers step the sub-step byte selects" }
+Shop_UpdateStep9 = { addr = 0x801E200C, type = "func", source = "step 9 of g_MenuScreenStepHandlers: runs the g_ShopStep9SubStepHandlers step the sub-step byte selects" }
+Shop_UpdateStep9Sub0 = { addr = 0x801E2048, type = "func", source = "step 0 of g_ShopStep9SubStepHandlers: runs the g_ShopStep9Sub0StepHandlers step the sub-step byte selects" }
 Shop_Step9Sub0Step0 = { addr = 0x801E2084, type = "func", source = "Step 0 of g_ShopStep9Sub0StepHandlers, referenced nowhere else; its role is the index" }
 Shop_Step9Sub0Step1 = { addr = 0x801E20CC, type = "func", source = "Step 1 of g_ShopStep9Sub0StepHandlers, referenced nowhere else; its role is the index" }
-Shop_RunStep9Sub1 = { addr = 0x801E2114, type = "func", source = "step 1 of g_ShopStep9StepHandlers: runs the g_ShopStep9Sub1StepHandlers step the sub-step byte selects" }
+Shop_UpdateStep9Sub1 = { addr = 0x801E2114, type = "func", source = "step 1 of g_ShopStep9SubStepHandlers: runs the g_ShopStep9Sub1StepHandlers step the sub-step byte selects" }
 Shop_Step9Sub1Step0 = { addr = 0x801E2150, type = "func", source = "Step 0 of g_ShopStep9Sub1StepHandlers, referenced nowhere else; its role is the index" }
 Shop_Step9Sub1Step1 = { addr = 0x801E2474, type = "func", source = "Step 1 of g_ShopStep9Sub1StepHandlers, referenced nowhere else; its role is the index" }
 Shop_Step9Sub1Step2 = { addr = 0x801E254C, type = "func", source = "Step 2 of g_ShopStep9Sub1StepHandlers, referenced nowhere else; its role is the index" }
-Shop_RunStep9Sub2 = { addr = 0x801E2590, type = "func", source = "step 2 of g_ShopStep9StepHandlers: runs the g_ShopStep9Sub2StepHandlers step the sub-step byte selects" }
+Shop_UpdateStep9Sub2 = { addr = 0x801E2590, type = "func", source = "step 2 of g_ShopStep9SubStepHandlers: runs the g_ShopStep9Sub2StepHandlers step the sub-step byte selects" }
 Shop_Step9Sub2Step0 = { addr = 0x801E25CC, type = "func", source = "Step 0 of g_ShopStep9Sub2StepHandlers, referenced nowhere else; its role is the index" }
 Shop_Step9Sub2Step1 = { addr = 0x801E2610, type = "func", source = "Step 1 of g_ShopStep9Sub2StepHandlers, referenced nowhere else; its role is the index" }
 Shop_Step9Sub2Step2 = { addr = 0x801E262C, type = "func", source = "Step 2 of g_ShopStep9Sub2StepHandlers, referenced nowhere else; its role is the index" }
@@ -333,7 +333,7 @@ g_MenuClutStripPalettes = { addr = 0x801E5B1C, source = "Start of the run in g_M
 g_MenuInventoryTitles = { addr = 0x801E5B48, source = "the inventory panel's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 g_MenuAbilityListNames = { addr = 0x801E5B7C, source = "the list names indexed by the ability type, drawn above the ability list" }
 g_MenuEquipTitles = { addr = 0x801E5BB4, source = "the equip list's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
-g_PartySwapStepHandlers = { addr = 0x801E5BEC, source = "4 sub-step handlers of step 6 of the shop, called by func_801DE188 (the step 6 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_PartySwapSubStepHandlers = { addr = 0x801E5BEC, source = "4 sub-step handlers of step 6 of the shop, called by func_801DE188 (the step 6 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_PartySwapOpenStepHandlers = { addr = 0x801E5BFC, source = "3 handlers of sub-step 0 of step 6 of the shop, called by func_801DE1C4 (the sub-step 0 handler of step 6) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_PartySwapReplaceStepHandlers = { addr = 0x801E5C08, source = "4 handlers of sub-step 3 of step 6 of the shop, called by func_801DE850 (the sub-step 3 handler of step 6) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_ShopBoatPartyPositions = { addr = 0x801E5C18, size = 0x30, source = "Where each of the three party members stands on the boat after the Black Ship: x, y and height, read by the field party setup func_801DE944." }
@@ -347,11 +347,11 @@ g_ShopLine3FlagRun = { addr = 0x801E5CB4, source = "Sprite run of the third line
 g_ShopSkillInkCaptionLeft = { addr = 0x801E5CC0, source = "Sprite run of the left end of the skill ink count caption, drawn by Shop_DrawSkillInkCount." }
 g_ShopSkillInkCaptionMiddle = { addr = 0x801E5CCC, source = "Sprite run repeated along the skill ink count caption." }
 g_ShopSkillInkCaptionRight = { addr = 0x801E5CD8, source = "Sprite run of the right end of the skill ink count caption." }
-g_SkillInkStepHandlers = { addr = 0x801E5CE8, source = "5 sub-step handlers of step 7 of the shop, called by func_801DF978 (the step 7 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_SkillInkSubStepHandlers = { addr = 0x801E5CE8, source = "5 sub-step handlers of step 7 of the shop, called by func_801DF978 (the step 7 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_SkillInkSub2StepHandlers = { addr = 0x801E5CFC, source = "5 handlers of sub-step 2 of step 7 of the shop, called by func_801DFDB8 (the sub-step 2 handler of step 7) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_SkillInkSub3StepHandlers = { addr = 0x801E5D10, source = "3 handlers of sub-step 3 of step 7 of the shop, called by func_801E092C (the sub-step 3 handler of step 7) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_AbilityStockCommands = { addr = 0x801E5D2C, source = "the stock commands of the ability menu, indexed by its cursor row: pack, sort by cost highest first, sort by cost lowest first" }
-g_ShopStep9StepHandlers = { addr = 0x801E5D3C, source = "3 sub-step handlers of step 9 of the shop, called by func_801E200C (the step 9 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_ShopStep9SubStepHandlers = { addr = 0x801E5D3C, source = "3 sub-step handlers of step 9 of the shop, called by func_801E200C (the step 9 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_ShopStep9Sub0StepHandlers = { addr = 0x801E5D48, source = "2 handlers of sub-step 0 of step 9 of the shop, called by func_801E2048 (the sub-step 0 handler of step 9) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_ShopStep9Sub1StepHandlers = { addr = 0x801E5D50, source = "3 handlers of sub-step 1 of step 9 of the shop, called by func_801E2114 (the sub-step 1 handler of step 9) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_ShopStep9Sub2StepHandlers = { addr = 0x801E5D5C, source = "3 handlers of sub-step 2 of step 9 of the shop, called by func_801E2590 (the sub-step 2 handler of step 9) and indexed by the menu sub-sub-step byte g_MenuStep.state" }

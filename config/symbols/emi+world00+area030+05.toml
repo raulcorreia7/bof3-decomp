@@ -1,5 +1,5 @@
 ["emi/world00/area030/05"]
-Fishing_ShopRun = { addr = 0x800F500C, type = "func", source = "Runs the shop's current state." }
+Fishing_ShopUpdate = { addr = 0x800F500C, type = "func", source = "Runs the shop's current state." }
 Fishing_ShopOpen = { addr = 0x800F5048, type = "func", source = "Runs the shop's open steps and draws the window." }
 Fishing_ShopInit = { addr = 0x800F50B4, type = "func", source = "Resets the trade cursor and counts the stock." }
 Fishing_ShopWaitOpen = { addr = 0x800F510C, type = "func", source = "Waits for the window effect before the trade list opens." }

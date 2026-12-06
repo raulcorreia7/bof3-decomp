@@ -104,7 +104,7 @@ void Game_FadeStartBlack(void);
 /* func_801A8CB4 */
 s8   Game_CallArea(s32 handler_x, s32 handler_y);
 /* func_801B1AE8 */
-void Game_LeaderSwitchRun(void);
+void Game_LeaderSwitchUpdate(void);
 /* func_801B2950 */
 void Game_LeaderSwitchEnd(void);
 /* func_801B2A00 */
