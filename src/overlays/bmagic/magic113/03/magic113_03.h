@@ -56,14 +56,8 @@ static inline void Effect_CountUpTimer(void) {
     COORD_INT(g_BattleEffects[slot].pos.z) = COORD_INT(SELF(PartyMember)->pos.z);                     \
     SELF(PartyMember)->header.mode += 1
 
-/* D_801EEC04 */
-
-/* D_801F0BA4 */
 /* D_801F0BAC */
 /* D_801F0BB8: the corner angles of the star, in steps of 273 (a fifteenth of a turn). */
-/* D_801F0BC0 */
-/* D_801F0BCC */
-/* D_801F0BD8 */
 
 /* Advance the effect's step when the effect battler's stage (byte 0x0B) is `param_value`. */
 #define BMAGIC_NOTING_ADVANCE_AT_STAGE(param_value) \

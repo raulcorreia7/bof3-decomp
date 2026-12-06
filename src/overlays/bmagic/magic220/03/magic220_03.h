@@ -7,10 +7,6 @@
 
 extern s16 D_1F800004;
 
-/* D_801F06E0 */
-/* s_BMagicGeoBreathRecordModeHandlers */
-/* D_801F0700 */
-
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801F0710[];
 #define BMAGIC_EFFECT_SLOTS     D_801F0710

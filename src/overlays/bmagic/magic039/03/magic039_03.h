@@ -5,9 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC10 */
-/* D_801EEC28 */
-
 /* The red, green and blue of each colour row, indexed by the effect byte 0x04: the disc rows, the box rows and the flame rows. */
 /* D_801F0404 */
 extern u8 g_BMagicFocusAuraDiscColors[][3];

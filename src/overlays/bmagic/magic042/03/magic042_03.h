@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC04 */
 /* D_801EFB74 */
 extern Pos2 g_BMagicBurstCharacterOffsets[][2];
 /* D_801EFBCC */

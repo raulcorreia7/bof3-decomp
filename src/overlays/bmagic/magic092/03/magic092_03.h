@@ -11,8 +11,6 @@ void BMagic_FireblastSlotUpdate(void);
 /* D_801F07C0 */
 extern Callback g_BMagicFireblastTargetStepHandlers[];
 
-/* D_801F07D0 */
-
 /* The effects of the record table: header.mode picks the handler of s_BMagicFireblastSlotModeHandlers. */
 typedef enum BMagicFireblastSlotMode {
     BMAGIC_FIREBLAST_SLOT_FLAME = 0,
@@ -27,7 +25,6 @@ extern BattleEffect g_BMagicFireblastEffects[];
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
 /* func_801EF580 */
 void BMagic_FireblastDrawShadow(void);
-/* D_801F07E8 */
 
 /* The pixels BMagic_FireblastGlowUpdate moves a glow each frame: toward the side param.timer picks, and up. */
 #define BMAGIC_FIREBLAST_GLOW_DRIFT_X 16

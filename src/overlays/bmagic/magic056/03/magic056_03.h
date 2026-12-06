@@ -12,12 +12,8 @@ typedef enum BMagicSacrificeEffectMode {
     BMAGIC_SACRIFICE_EFFECT_CLONE  = 3
 } BMagicSacrificeEffectMode;
 
-/* D_801EEC10 */
-/* D_801F0754 */
 /* func_800AFB48 */
 u8 Battle_CopyCellPalette(PartyMember* battler);
-
-/* D_801F0760 */
 
 void Effect_PrimeTintOnScriptReady(void);
 void Effect_CopyBattlerCoords(void);

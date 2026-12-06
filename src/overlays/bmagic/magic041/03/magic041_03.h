@@ -7,12 +7,10 @@
 
 extern StepHandlers6 D_801EEC04;
 
-/* D_801EEC1C */
-
-/* D_801EEC28 */
-
 void Effect_CountUpByTwoAndStep(void);
 void Effect_NextStepOnLastTick(void);
 void Effect_TickOnTimerZero(void);
 
 #endif
+
+void func_801EF27C(void);

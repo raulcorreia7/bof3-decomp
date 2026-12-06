@@ -5,9 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC04 */
-/* D_801EFCD4 */
-
 void Effect_CountDownTimerNextStep(void);
 void Effect_NextStepOnWorkLastTick(void);
 

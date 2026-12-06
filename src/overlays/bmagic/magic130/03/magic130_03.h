@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EFA4C */
 /* D_801EFA5C */
 extern u16 D_801EFA6C[];
 

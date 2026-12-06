@@ -99,7 +99,7 @@ MATCH static void BMagic_BerserkRingUpdate(void) {
     }
 }
 
-MATCH static void func_801EF27C(void) {
+MATCH void func_801EF27C(void) {
     PartyMember* src;
     PartyMember* dest;
 

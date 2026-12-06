@@ -17,8 +17,6 @@ extern BattleEffect D_801EFA14[];
 #define BMAGIC_EFFECT_COUNT 32
 u32 func_800AF720(s32 start, s32 end, s32 value);
 
-/* D_801EEC04 */
-
 void Battle_StepRangeToward();
 
 #endif

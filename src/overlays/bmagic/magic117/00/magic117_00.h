@@ -8,8 +8,6 @@
 /* Battle flag and the request hand-off these overlays toggle. */
 extern StepHandlers4 D_801EEC04;
 
-/* D_801EEC14 */
-
 void Effect_PlayOnce_801EF344(void);
 void Effect_StartPaletteFade(void);
 

@@ -11,8 +11,6 @@ u32  Battle_CopyCellPalette(void* record);
 /* func_800AFAB8 */
 void Battle_ClearCellPaletteEntry(void* record);
 
-/* D_801EEC3C */
-
 static inline void BMagic_ClearWorkFlagsAndStep(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         func_800AFC54();

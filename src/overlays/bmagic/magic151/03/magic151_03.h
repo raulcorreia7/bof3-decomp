@@ -32,10 +32,6 @@ extern s32         D_801EC364;
 extern s32         D_801EC368;
 extern s32         D_801EC36C;
 
-/* D_801EEC10 */
-/* D_801EEC24 */
-
-/* D_801EEC38 */
 void func_800A68A4(void);
 void func_801DE190(u8 slot);
 void func_801DE1B0(u8 slot);

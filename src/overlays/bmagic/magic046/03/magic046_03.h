@@ -12,8 +12,4 @@ extern BattleEffect D_801EFF3C[];
 #define BMAGIC_EFFECT_SLOTS D_801EFF3C
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
 
-/* func_801EF7E8 */
-
-/* func_801EFC48 */
-
 #endif

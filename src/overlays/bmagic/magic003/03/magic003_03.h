@@ -22,23 +22,8 @@ typedef enum BMagicSuperComboMode {
 /* The most prompts the combo gives. */
 #define BMAGIC_SUPER_COMBO_HIT_MAX 32
 
-/* D_801EEC04 */
-
-/* func_801EF324 */
-
-/* func_801EF708 */
-
-/* func_801EFB8C */
-
-/* func_801EFCF8 */
-
-/* func_801EFD4C */
-
-/* func_801EFEC8 */
-
 /* The target column of g_BattleEffects: each store forms its own slot base. */
 extern BattleEffectTargetColumn D_801EC3A4[];
-/* D_801EEC18 */
 /* D_801F0A84 */
 extern u8                       g_BMagicSuperComboPressTimes[];
 /* D_801F0A98 */
@@ -46,7 +31,6 @@ extern u8                       g_BMagicSuperComboButtonMasks[];
 /* D_801F0AD8 */
 extern Callback                 g_BMagicSuperComboModeHandlers[];
 extern u8                       D_801F0B04[];
-/* func_801F03F0 */
 
 /* A palette fade colour per row: the signed red, green and blue steps. */
 /* D_801F0A78 */
@@ -68,12 +52,6 @@ extern RectU16 g_BMagicSuperComboBoxes[];
 extern BattleEffect D_801F0B38[];
 #define BMAGIC_EFFECT_SLOTS D_801F0B38
 #define BMAGIC_EFFECT_COUNT 32
-
-/* func_801F0078 */
-
-/* func_801F0164 */
-/* func_801F0550 */
-/* func_801F07B0 */
 
 void BMagic_SuperComboEnd(void);
 void BMagic_SuperComboEndAttack(void);

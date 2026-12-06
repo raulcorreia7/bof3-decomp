@@ -13,10 +13,8 @@ static inline BattleWorkImage* BMagic_MemberImage(PartyMember* member) {
     return (BattleWorkImage*)member;
 }
 
-/* D_801EEC40 */
 /* D_801EEC50 */
 /* The five step handlers of BMagic_WeretigerBurstUpdate, copied to the stack and run by header.step. */
-/* D_801EEC70 */
 
 /* The screen offset of the ring centre from a battler, by facing. */
 extern s8 D_801F138C[][2];

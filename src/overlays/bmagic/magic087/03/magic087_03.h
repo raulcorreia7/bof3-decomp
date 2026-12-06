@@ -5,8 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801F0530 */
-
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801F054C[];
 #define BMAGIC_EFFECT_SLOTS         D_801F054C
@@ -15,9 +13,5 @@ extern BattleEffect D_801F054C[];
 #define BMAGIC_EFFECT_START_HANDLER Effect_MarkDamagedOnZeroTick
 #define BMAGIC_EFFECT_SLOT_STEP     BMagic_DispatchEffectModeAt6
 /* The shade step of the square's outline for each value of the frame counter (unk_04). */
-
-/* func_801EF580 */
-
-/* func_801F0014 */
 
 #endif

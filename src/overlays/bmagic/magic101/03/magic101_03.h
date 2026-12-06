@@ -5,8 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC04 */
-
 void func_801EF700(void);
 
 void Effect_CountDownTimerNextStep(void);

@@ -7,8 +7,6 @@
 
 extern s16 D_1F800008;
 
-/* D_801EEC04 */
-/* D_801EEC1C */
 /* D_801EEC28 */
 /* The outer radius of each blade BMagic_MindSwordBladeDrawLead draws, indexed by half its angle step. */
 extern s16 D_801F0A30[];

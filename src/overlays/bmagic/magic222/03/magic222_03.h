@@ -7,10 +7,7 @@
 
 extern s16 D_1F800004;
 extern u16 D_1F80000A;
-/* D_801F0D64 */
-/* D_801F0D7C */
 
-/* D_801F0D8C */
 /* func_801F0168 */
 void Effect_SetActorMatrix_801F0168(void);
 /* func_801F0218 */

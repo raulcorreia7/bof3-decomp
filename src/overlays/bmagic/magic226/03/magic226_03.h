@@ -15,14 +15,8 @@ extern Callback g_BMagicMeteorStrikeStepHandlers[];
 /* D_801F0C58 */
 extern u8 g_BMagicMeteorStrikeFragmentTints[];
 extern u8 D_801F0C5C[];
-/* D_801F0C60 */
 
 /* The four rise speeds (z velocity) the meteor's arc picks by param.timer & 3. */
-/* D_801F0C68 */
-
-/* D_801F0C78 */
-
-/* D_801F0C84 */
 
 /* The effects the slot table holds: header.mode picks the handler of s_BMagicMeteorStrikeSlotModeHandlers. */
 typedef enum BMagicMeteorStrikeSlotMode {
@@ -36,7 +30,6 @@ extern BattleEffect D_801F0C90[];
 #define BMAGIC_EFFECT_COUNT     BATTLE_EFFECT_COUNT
 #define BMAGIC_EFFECT_SLOT_STEP BMagic_MeteorStrikeSlotUpdate
 extern StepHandlers3 D_801EEC04;
-/* func_801EFD84 */
 
 void BMagic_MeteorStrikeEnd(void);
 void BMagic_MeteorStrikeFall(void);

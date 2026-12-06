@@ -7,8 +7,6 @@
 
 extern StepHandlers4 D_801EEC04;
 
-/* D_801EEC14 */
-
 void Effect_SetDuration(void);
 
 #endif

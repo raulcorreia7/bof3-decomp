@@ -8,11 +8,6 @@
 extern StepHandlers6 D_801EEC04;
 /* The first scratchpad word: the ring radius BMagic_BarrierDiscDraw stages. */
 extern s32           D_1F800000_WORD[];
-/* s_BMagicBarrierDiscStepHandlers */
-/* D_801F0360 */
-
-/* s_BMagicBarrierRingStepHandlers */
-/* D_801F036C */
 
 void Effect_CountDownTickerAndStep(void);
 void Effect_CountUpAndStep(void);

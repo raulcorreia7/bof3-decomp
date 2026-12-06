@@ -5,6 +5,4 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EF424 */
-
 #endif

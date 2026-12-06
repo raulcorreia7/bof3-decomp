@@ -19,7 +19,6 @@ typedef enum BMagicInfluenceEffectMode {
 /* The rings the task spawns on each side. */
 #define BMAGIC_INFLUENCE_RING_COUNT 3
 
-/* D_801F0504 */
 /* D_801F0518 */
 /* The mark steps follow the left ring's two steps. */
 

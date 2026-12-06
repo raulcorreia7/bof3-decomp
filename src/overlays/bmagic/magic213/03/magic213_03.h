@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* g_BMagicNotingTargetStepHandlers */
 /* D_801EF8A4 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801EF8C0[];

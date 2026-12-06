@@ -7,10 +7,6 @@
 
 extern u16 g_BattleEffectPalette[256];
 
-/* D_801EEC10 */
-
-/* D_801EEC1C */
-
 void Effect_TickDownAndClear(void);
 
 #endif

@@ -8,6 +8,4 @@
 /* The first scratchpad word: the ring radius func_801EF710 stages. */
 extern s32 D_1F800000_WORD[];
 
-/* D_801EF988 */
-
 #endif

@@ -11,10 +11,6 @@ extern StepHandlers6 D_801EEC04;
 extern s16 g_ScratchPadHalves;
 extern s16 D_1F800004;
 
-/* s_BMagicCelerityAuraStepHandlers */
-/* D_801F0C18 */
-/* func_801EF2F0 */
-
 /* func_801F026C */
 void      BMagic_SteroidsSpikeDraw(void);
 /* The modifier byte of each action record (0x14-byte stride). */

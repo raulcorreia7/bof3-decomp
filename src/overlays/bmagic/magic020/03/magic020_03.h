@@ -7,7 +7,6 @@
 
 extern StepHandlers6 D_801EEC04;
 
-/* D_801EEC1C */
 /* D_801EEC3C */
 extern u8 D_801EFEC4[];
 

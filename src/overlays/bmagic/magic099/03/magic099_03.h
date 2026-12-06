@@ -18,9 +18,6 @@ extern s32           D_1F800004;
 extern s32           D_1F800008;
 extern s32           D_1F80000C;
 extern StepHandlers5 D_801EEC04;
-/* D_801F09A0 */
-/* D_801F09B0 */
-/* D_801F09C0 */
 
 /* Advance the effect timer: one step of the counter, reloading the work cell on every store. */
 static inline void BMagic_EffectTimerStep(void) {
@@ -67,8 +64,5 @@ static inline void BMagic_OrbitProjectionStep(s32 depth) {
         SELF(PartyMember)->header.step++;
     }
 }
-
-/* func_801EF8F0 */
-/* func_801F043C */
 
 #endif

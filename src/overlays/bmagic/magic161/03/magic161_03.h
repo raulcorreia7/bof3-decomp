@@ -5,8 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC10 */
-
 void Effect_LowerTickerStepOnReady(void);
 void Effect_SetDuration(void);
 

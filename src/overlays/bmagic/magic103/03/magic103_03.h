@@ -12,7 +12,6 @@ typedef enum BMagicSimoonEffectMode {
     BMAGIC_SIMOON_EFFECT_SHADOW = 2
 } BMagicSimoonEffectMode;
 
-/* D_801F07A0 */
 /* D_801F07AC */
 extern Vec3S32 g_BMagicSimoonGlowOffsets[];
 

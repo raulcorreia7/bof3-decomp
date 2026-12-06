@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* g_BMagicVigorRunStepHandlers */
 /* D_801EEC04 */
 extern const StepHandlers6 g_BMagicVigorRunStepHandlers;
 extern BMagicEffect*       D_801F20DC;

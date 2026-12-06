@@ -19,12 +19,6 @@ typedef enum BMagicBoneDanceEffectMode {
 #define BMAGIC_BONE_DANCE_BONE_BOUNCES 3
 #define BMAGIC_BONE_DANCE_SHAKE_COUNT  3
 
-/* D_801EEC10 */
-/* D_801EEC20 */
-/* D_801EEC2C */
-/* D_801EEC38 */
-/* D_801EEC44 */
-
 /* D_801EFADC */
 extern u8 g_BMagicBoneDanceShakeFrames[];
 

@@ -11,6 +11,5 @@ extern StepHandlers4 D_801EEC04;
 extern Offset2 D_801F08A8[];
 /* D_801F08F0 */
 /* The step handlers the draw step dispatches. */
-/* D_801F0900 */
 
 #endif

@@ -48,12 +48,6 @@ ASSERT_SIZE(ShadowBreathMote, 0x20);
 #define BMAGIC_EFFECT_SLOTS g_BMagicShadowBreathMotes
 #define BMAGIC_EFFECT_COUNT 128
 
-/* D_801F1268 */
-/* D_801F1278 */
-/* D_801F1288 */
-/* D_801F1298 */
-/* D_801F12A8 */
-/* D_801F12AC */
 /* D_801F12BC */
 extern ShadowBreathMote g_BMagicShadowBreathMotes[];
 /* D_801F22BC */

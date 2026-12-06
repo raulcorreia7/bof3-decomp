@@ -28,14 +28,10 @@ typedef enum BMagicKaiserBreathParticleMode {
 /* Pointers to character-indexed archive ids, one row of two per g_Battle.dragon_form. */
 extern u16* g_BattleDragonArchives[26][2];
 
-/* D_801EEC04 */
-
-/* D_801F1BD4 */
 /* D_801F1BF4 */
 /* The ring UV rows held in the table's first words, read by the ring draw. */
 /* D_801F1C08 */
 extern u8            g_BMagicRingUvRows[];
-/* D_801F1C08 */
 /* D_801F1C24 */
 extern Callback      g_BMagicKaiserBreathBeamStepHandlers[];
 /* D_801F1C30 */
