@@ -137,6 +137,10 @@ instruction: retail on the left, candidate on the right, `!` in the first column
 differ. Rows pair by position, so one inserted instruction marks every row after it; read the first
 `!` rows, then use `objdiff` for alignment.
 
+`--report` prints the verdict, then one report from `bof3.report`: stack frame and instruction counts, the first
+divergence, differences by kind (opcode, register, immediate, branch target, missing or extra, swapped
+neighbours), the retail-to-candidate register map, the `FAKE_*` helpers in the body and the last attempts rows.
+
 It compares `.text` only. A function that reads its unit's own `.rodata` (jump table, string,
 constant) or `.data` (a variable the unit defines, `static` or not) is measured: the partial link
 places that section at the address of the unit's `.rodata` or `.data` row in

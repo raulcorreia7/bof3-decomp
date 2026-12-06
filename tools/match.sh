@@ -5,6 +5,9 @@
 #   tools/match.sh <target>@<address>       tools/match.sh exe/slus_004_22@0x8015C9CC
 #   tools/match.sh --diff <target>@<address>   also print the whole function side by side
 #                                              (retail | candidate, "!" marks a differing line)
+#   tools/match.sh --report <target>@<address>   the verdict plus one report: frame and instruction
+#                                              counts, first divergence, differences by kind, the
+#                                              register map, helpers in the body, last attempts
 #
 # <function> is a symbol name, an address (8015C9CC, 0x8015C9CC) or func_<ADDR>.
 #
@@ -20,7 +23,7 @@
 # covered. `check-<image>` stays the acceptance gate. Method and limits: docs/toolchain.md#matchsh.
 set -eu
 case "${1:-}" in
--h | --help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+-h | --help) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
 esac
 cd "$(dirname "$0")/.."
 
@@ -32,11 +35,11 @@ die() {
 	exit 2
 }
 
-show=
-if [ "${1:-}" = --diff ]; then
-	show=1
-	shift
-fi
+show='' report=''
+case "${1:-}" in
+--diff) show=1; shift ;;
+--report) report=1; shift ;;
+esac
 case $# in
 1) case $1 in
 	*@*) target=${1%@*} func=${1#*@} ;;
@@ -367,17 +370,24 @@ side_by_side() { # whole function, one row per instruction; "!" marks rows whose
 		}' "$tmp/r.txt" "$tmp/c.txt"
 }
 
+finish() { # <exit code> <status>: with --report, the report after the verdict
+	if [ -n "$report" ]; then
+		side_by_side >/dev/null
+		PYTHONPATH=tools .venv/bin/python -m bof3.report "$2" "$tmp/r.txt" "$tmp/c.txt" "$src" "$fname" "$target@0x$addr" || :
+	fi
+	exit "$1"
+}
 want=$(printf '%s' "$target@0x$addr $fname")
 scope=".text only, relocations resolved against the symbol maps; check-$flat is the gate"
 if [ "$coff" -ne "$rel" ]; then
 	[ -z "$show" ] || side_by_side
 	printf 'differs: %s starts at +0x%X in the candidate, retail +0x%X: code before it in the unit has another size\n' "$fname" "$coff" "$rel"
-	exit 1
+	finish 1 "offset differs"
 fi
 if cmp -s "$tmp/retail.bin" "$tmp/cand.bin"; then
 	printf 'match: %s, %d bytes (%s)\n' "$want" "$size" "$scope"
 	[ -z "$show" ] || side_by_side
-	exit 0
+	finish 0 match
 fi
 [ -z "$show" ] || side_by_side
 n=$(cmp "$tmp/retail.bin" "$tmp/cand.bin" 2>/dev/null | awk '/differ: /{ sub(/,.*/, "", $5); print $5 }' || :)
@@ -394,4 +404,4 @@ else
 fi
 [ "$csize" -eq "$size" ] || printf '  size: candidate 0x%X, retail 0x%X\n' "$csize" "$size"
 printf '  (%s)\n' "$scope"
-exit 1
+finish 1 differs
