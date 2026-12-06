@@ -20,7 +20,7 @@ MATCH static void BMagic_FireWhipTask(void) {
 }
 
 /* func_801EEDA0 */
-MATCH void BMagic_FireWhipStart(void) {
+MATCH static void BMagic_FireWhipStart(void) {
     PartyMember* work;
     PartyMember* battler;
     u16*         dest;
