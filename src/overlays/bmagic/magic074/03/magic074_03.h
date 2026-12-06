@@ -7,8 +7,8 @@
 
 /* g_BMagicVigorRunStepHandlers */
 /* D_801EEC04 */
-extern StepHandlers6 g_BMagicVigorRunStepHandlers;
-extern BMagicEffect* D_801F20DC;
+extern const StepHandlers6 g_BMagicVigorRunStepHandlers;
+extern BMagicEffect*       D_801F20DC;
 
 /* func_801EF710 */
 void BMagic_DispatchEffectModeAt1(void);
