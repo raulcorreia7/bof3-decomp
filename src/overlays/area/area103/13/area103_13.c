@@ -1,6 +1,9 @@
 /* area103: one source file; the bytes show no boundary inside this image. */
 #include "area103_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(103);
+
 static void Area_ZubloDrawRing(void);
 
 static void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
