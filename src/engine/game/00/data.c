@@ -90,7 +90,7 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               func_801D1B10,
                               Scene_StepToggleLock,
                               func_801D20C8,
-                              Actor_ScreenSpriteRun,
+                              Actor_ScreenSpriteUpdate,
                               func_801F70F0,
                               func_801F7440,
                               func_801F7A18,
@@ -109,9 +109,9 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               WorldMap_StepFlock,
                               Actor_RockRun,
                               Actor_RunTaskMode,
-                              Actor_ScreenSpriteDriftRun,
+                              Actor_ScreenSpriteDriftUpdate,
                               func_801D42A0,
-                              Actor_ProjectileRun,
+                              Actor_ProjectileUpdate,
                               func_801F73B8,
                               func_801F6F38,
                               func_801F2C14,
@@ -136,10 +136,10 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               Camera_PanZoomRun,
                               Actor_TossRun,
                               (Callback)func_801F2C04,
-                              Actor_DebrisRun,
+                              Actor_DebrisUpdate,
                               func_801F2C44,
                               func_801F73BC,
-                              Actor_AnimOnceRun,
+                              Actor_AnimOnceUpdate,
                               func_801F31E4,
                               func_801F352C,
                               Actor_FacingCheckRun,
@@ -286,13 +286,13 @@ WorldMapRegion g_WorldMapRegions[WORLD_MAP_REGION_COUNT] = {
     {func_801F2DB0, func_801F448C, func_801F4038, func_801F32E0, func_801F4628, &D_801F4C48, AREA_ID_DRAGNIER_WORLD_MAP, {0, 0, 0}},
 };
 
-Callback g_ActorScreenSpriteModeHandlers[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteTypeRun, Actor_ScreenSpriteEnd};
+Callback g_ActorScreenSpriteModeHandlers[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteTypeUpdate, Actor_ScreenSpriteEnd};
 
 u8 s_ActorScreenSpriteScripts[8] = {0x00, 0x00, 0x02, 0x01, 0x03, 0x04, 0x00, 0x00};
 
 Callback g_ActorScreenSpriteTypeHandlers[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteFade, Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
 
-Callback g_ActorScreenSpriteDriftModeHandlers[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteDriftTypeRun, Actor_ScreenSpriteEnd};
+Callback g_ActorScreenSpriteDriftModeHandlers[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteDriftTypeUpdate, Actor_ScreenSpriteEnd};
 
 Callback g_ActorScreenSpriteDriftTypeHandlers[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink,
                                                     Actor_ScreenSpriteFade,  Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
@@ -330,7 +330,7 @@ Callback g_ActorBlockModeHandlers[ACTOR_BLOCK_MODE_COUNT] = {
     /* ACTOR_BLOCK_MODE_SHATTER */ Actor_BlockShatter,
 };
 
-Callback g_ActorDebrisModeHandlers[6] = {Actor_DebrisBurstRun, Actor_DebrisHopRun, Actor_DebrisRainRun, Actor_DebrisFallRun, Actor_DebrisDriftRun, Actor_DebrisEnd};
+Callback g_ActorDebrisModeHandlers[6] = {Actor_DebrisBurstUpdate, Actor_DebrisHopUpdate, Actor_DebrisRainUpdate, Actor_DebrisFallUpdate, Actor_DebrisDriftRun, Actor_DebrisEnd};
 
 Callback g_ActorDebrisBurstStepHandlers[4] = {Actor_DebrisBurstStart, Actor_DebrisBurstEnd, Actor_DebrisPieceStart, Actor_DebrisPieceFly};
 
@@ -483,10 +483,10 @@ ActorStepCallback g_ActorPaceStepHandlers[ACTOR_PACE_COUNT] = {
 
 /* Field actor mode handlers by ActorMode, run by Actor_RunInteractions with header.mode; 11 rows. */
 ActorModeCallback g_ActorModeHandlers[ACTOR_MODE_COUNT] = {
-    /* ACTOR_MODE_WANDER */ (ActorModeCallback)Actor_RunWander,
+    /* ACTOR_MODE_WANDER */ (ActorModeCallback)Actor_UpdateWander,
     /* ACTOR_MODE_FLEE */ (ActorModeCallback)Actor_RunFlee,
-    /* ACTOR_MODE_CHASE */ (ActorModeCallback)Actor_RunChase,
-    /* ACTOR_MODE_WANDER_HOME */ (ActorModeCallback)Actor_RunWanderHome,
+    /* ACTOR_MODE_CHASE */ (ActorModeCallback)Actor_UpdateChase,
+    /* ACTOR_MODE_WANDER_HOME */ (ActorModeCallback)Actor_UpdateWanderHome,
     /* ACTOR_MODE_ROUTE */ (ActorModeCallback)Actor_RunRoute,
     /* ACTOR_MODE_ROUTE_WAIT */ (ActorModeCallback)Actor_RunRouteWait,
     /* ACTOR_MODE_REQUEST_SCRIPT */ (ActorModeCallback)Actor_RunRequestScript,
@@ -580,10 +580,10 @@ Callback g_ScriptTintLightenStepHandlers[2] = {Script_TintLightenStart, Script_T
 
 Callback g_ScriptTintDarkenStepHandlers[2] = {Script_TintDarkenStart, Script_TintDarkenStep};
 
-AreaActionCallback g_AreaActions[11] = {(AreaActionCallback)AreaAction_RunSteps,    (AreaActionCallback)AreaAction_RunReact,      (AreaActionCallback)AreaAction_None,
-                                        (AreaActionCallback)AreaAction_RunAltSteps, (AreaActionCallback)AreaAction_None_801AD69C, (AreaActionCallback)AreaAction_RunFadeSteps,
-                                        (AreaActionCallback)AreaAction_RunAltSteps, (AreaActionCallback)AreaAction_RunSteps,      (AreaActionCallback)AreaAction_RunReact,
-                                        (AreaActionCallback)AreaAction_RunSteps,    (AreaActionCallback)AreaAction_None_801AD69C};
+AreaActionCallback g_AreaActions[11] = {(AreaActionCallback)AreaAction_UpdateSteps,    (AreaActionCallback)AreaAction_UpdateReact,      (AreaActionCallback)AreaAction_None,
+                                        (AreaActionCallback)AreaAction_UpdateAltSteps, (AreaActionCallback)AreaAction_None_801AD69C, (AreaActionCallback)AreaAction_UpdateFadeSteps,
+                                        (AreaActionCallback)AreaAction_UpdateAltSteps, (AreaActionCallback)AreaAction_UpdateSteps,      (AreaActionCallback)AreaAction_UpdateReact,
+                                        (AreaActionCallback)AreaAction_UpdateSteps,    (AreaActionCallback)AreaAction_None_801AD69C};
 
 u8 g_FindZenny[4] = {0x00, 0x00, 0x01, 0x0A};
 
@@ -1925,7 +1925,7 @@ Callback* D_801CD510[20] = {(Callback*)0,           (Callback*)&D_801FE370, (Cal
 
 u8 s_AreaProbeCellCodes[8] = {0x30, 0x40, 0x50, 0x80, 0x90, 0xE0, 0xF0, 0xFF};
 
-Callback g_AreaScrollModeHandlers[2] = {Actor_ScrollModeIdle, Actor_RunScrollStep};
+Callback g_AreaScrollModeHandlers[2] = {Actor_ScrollModeIdle, Actor_UpdateScrollStep};
 
 Callback g_AreaScrollStepHandlers[5] = {Actor_ScrollScriptStep, Actor_ScrollStepPan, Actor_ScrollStepWaitMessage, Actor_ScrollStepRamp, Actor_ScrollStepCount};
 

@@ -1,22 +1,22 @@
 ["emi/world03/area118/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_FactoryClockRun = { addr = 0x801F2C04, type = "func", source = "Dispatches the clock effect's mode routines; port routine at the same address as evidence" }
+Area_FactoryClockUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the clock effect's mode routines; port routine at the same address as evidence" }
 Area_FactoryClockTick = { addr = 0x801F2C6C, type = "func", source = "Counts the frames of the clock while the game state is held; port routine as evidence" }
 Area_FactoryClockStop = { addr = 0x801F2D78, type = "func", source = "Sets the scenario flag and ends the clock when the message is done; port routine as evidence" }
-Area_FactoryPulseRun = { addr = 0x801F2E20, type = "func", source = "Dispatches the pulse effect's mode routines; port routine as evidence" }
+Area_FactoryPulseUpdate = { addr = 0x801F2E20, type = "func", source = "Dispatches the pulse effect's mode routines; port routine as evidence" }
 Area_FactoryPulseStart = { addr = 0x801F2E64, type = "func", source = "Clears the timer, sets the shade level and takes the next mode; port routine as evidence" }
 Area_FactoryPulsePulse = { addr = 0x801F2EA0, type = "func", source = "Steps the shade level every 16 frames and draws the quad; port routine as evidence" }
-Area_FactoryGateRun = { addr = 0x801F3014, type = "func", source = "Dispatches the gate effect's steps; port routine as evidence" }
+Area_FactoryGateUpdate = { addr = 0x801F3014, type = "func", source = "Dispatches the gate effect's steps; port routine as evidence" }
 Area_FactoryGateStart = { addr = 0x801F3058, type = "func", source = "Sets the gate's cell and flag from the actor's variant; port routine as evidence" }
 Area_FactoryGateWait = { addr = 0x801F33A4, type = "func", source = "Waits for the scene mode and the leader, then plays a sound; port routine as evidence" }
 Area_FactoryGateLower = { addr = 0x801F3534, type = "func", source = "Lowers the gate until it is off screen, then takes the next step" }
 Area_FactoryGateRaise = { addr = 0x801F36B4, type = "func", source = "Raises the gate; port routine as evidence" }
 Area_FactoryGateClosed = { addr = 0x801F3748, type = "func", source = "Closes the cells while the gate's flag is set; port routine as evidence" }
 Area_FactoryDrawGate = { addr = 0x801F381C, type = "func", source = "Draws the gate as a textured quad" }
-Area_FactoryMirrorGateRun = { addr = 0x801F3C10, type = "func", source = "Dispatches the mirrored gate effect's steps; port routine as evidence" }
+Area_FactoryMirrorGateUpdate = { addr = 0x801F3C10, type = "func", source = "Dispatches the mirrored gate effect's steps; port routine as evidence" }
 Area_FactoryMirrorGateStart = { addr = 0x801F3C54, type = "func", source = "Starts the gate like Area_FactoryGateStart with the mirrored variant; port routine as evidence" }
 Area_FactoryMirrorGateWait = { addr = 0x801F3EEC, type = "func", source = "Waits for the scene mode and plays a sound; port routine as evidence" }
-Area_FactoryWallRun = { addr = 0x801F410C, type = "func", source = "Dispatches the wall effect's steps; port routine as evidence" }
+Area_FactoryWallUpdate = { addr = 0x801F410C, type = "func", source = "Dispatches the wall effect's steps; port routine as evidence" }
 Area_FactoryWallStart = { addr = 0x801F4150, type = "func", source = "Takes the wall's variant from the actor's tile; port routine as evidence" }
 Area_FactoryWallShine = { addr = 0x801F4278, type = "func", source = "Lights the wall while its scene flag is clear; port routine as evidence" }
 Area_FactoryWallSink = { addr = 0x801F4340, type = "func", source = "Counts the timer down while drawing the wall; port routine as evidence" }

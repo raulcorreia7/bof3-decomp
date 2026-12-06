@@ -2,11 +2,11 @@
 g_GameEntryStateWord = { addr = 0x80143B90, alias = true, source = "The game entry state word (0x80143B90); func_801F3B28 tests it against 0x50005." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of func_801F36B0: 5 jump targets of its jr dispatch." }
-Area_GaistSparksRun = { addr = 0x801F2C18, type = "func", source = "Dispatches the spark effect's mode routines; port routine at the same address as evidence" }
+Area_GaistSparksUpdate = { addr = 0x801F2C18, type = "func", source = "Dispatches the spark effect's mode routines; port routine at the same address as evidence" }
 Area_GaistSparksStart = { addr = 0x801F2C5C, type = "func", source = "Places the effect and clears the spark records; port routine as evidence" }
 Area_GaistSparksGather = { addr = 0x801F2CB4, type = "func", source = "Adds four sparks per frame while the effect gathers; port routine as evidence" }
 Area_GaistSparksWait = { addr = 0x801F2D40, type = "func", source = "Runs the sparks until its script cue; port routine as evidence" }
-Area_GaistTilesRun = { addr = 0x801F2DE4, type = "func", source = "Dispatches the rising-tiles effect's mode routines; port routine as evidence" }
+Area_GaistTilesUpdate = { addr = 0x801F2DE4, type = "func", source = "Dispatches the rising-tiles effect's mode routines; port routine as evidence" }
 Area_GaistTilesCapture = { addr = 0x801F2E28, type = "func", source = "Captures the screen pixels into tile records; port routine as evidence" }
 Area_GaistTilesScatter = { addr = 0x801F3010, type = "func", source = "Clears the tile heights and scatters the tiles; port routine as evidence" }
 Area_GaistTilesFall = { addr = 0x801F3298, type = "func", source = "Lets the tiles fall back; port routine as evidence" }
@@ -14,7 +14,7 @@ Area_GaistDrawSpark = { addr = 0x801F3468, type = "func", source = "Draws one sp
 Area_GaistInitSparks = { addr = 0x801F35B8, type = "func", source = "Sets the effect's point and clears its records" }
 Area_GaistAddSpark = { addr = 0x801F3630, type = "func", source = "Fills the first free spark record" }
 Area_GaistRunSparks = { addr = 0x801F36B0, type = "func", source = "Steps and draws every active spark; port routine as evidence" }
-Area_GaistPulseRun = { addr = 0x801F3A38, type = "func", source = "Dispatches the pulse effect's steps; port routine as evidence" }
+Area_GaistPulseUpdate = { addr = 0x801F3A38, type = "func", source = "Dispatches the pulse effect's steps; port routine as evidence" }
 Area_GaistPulsePlace = { addr = 0x801F3A7C, type = "func", source = "Places the pulse at the cell its variant names; port routine as evidence" }
 Area_GaistPulseWaitBattle = { addr = 0x801F3B28, type = "func", source = "Waits for the battle state; port routine as evidence" }
 Area_GaistPulseStep = { addr = 0x801F3DF0, type = "func", source = "Steps the pulse level up and down; port routine as evidence" }

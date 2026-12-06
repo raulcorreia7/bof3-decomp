@@ -22,7 +22,7 @@ MATCH u16 func_801ACE9C(s32 index) {
 }
 
 /* func_801ACEBC */
-MATCH void AreaAction_RunSteps(void) {
+MATCH void AreaAction_UpdateSteps(void) {
     Actor*        actor;
     StepHandlers5 table;
 

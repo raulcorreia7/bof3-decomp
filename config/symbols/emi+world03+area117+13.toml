@@ -1,7 +1,7 @@
 ["emi/world03/area117/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x18, source = "The switch table of func_801F4048: 6 jump targets of its jr dispatch." }
-Area_FactoryEntranceGateRun = { addr = 0x801F2C1C, type = "func", source = "Dispatches the gate effect's steps; port routine at the same address as evidence" }
+Area_FactoryEntranceGateUpdate = { addr = 0x801F2C1C, type = "func", source = "Dispatches the gate effect's steps; port routine at the same address as evidence" }
 Area_FactoryEntranceGateStart = { addr = 0x801F2C60, type = "func", source = "Sets the gate's cells from scene flag 12; port routine as evidence" }
 Area_FactoryEntranceGateWait = { addr = 0x801F2E08, type = "func", source = "Waits for the scene mode and plays a sound; port routine as evidence" }
 Area_FactoryEntranceGateSlideOut = { addr = 0x801F2F00, type = "func", source = "Slides the screen panel up" }
@@ -9,7 +9,7 @@ Area_FactoryEntranceGateOpen = { addr = 0x801F2F5C, type = "func", source = "Ope
 Area_FactoryEntranceGateRaise = { addr = 0x801F3024, type = "func", source = "Raises the gate; port routine as evidence" }
 Area_FactoryEntranceGateClosed = { addr = 0x801F30AC, type = "func", source = "Closes the cells while scene flag 12 is set; port routine as evidence" }
 Area_FactoryEntranceDrawGate = { addr = 0x801F314C, type = "func", source = "Draws the gate as a textured quad" }
-Area_FactoryEntrancePanelRun = { addr = 0x801F33B4, type = "func", source = "Dispatches the panel effect's steps; port routine as evidence" }
+Area_FactoryEntrancePanelUpdate = { addr = 0x801F33B4, type = "func", source = "Dispatches the panel effect's steps; port routine as evidence" }
 Area_FactoryEntrancePanelStart = { addr = 0x801F33F8, type = "func", source = "Sets the panel's cell from the actor's variant; port routine as evidence" }
 Area_FactoryEntrancePanelShown = { addr = 0x801F34C8, type = "func", source = "Draws the panel while its scene flag is clear; port routine as evidence" }
 Area_FactoryEntrancePanelFall = { addr = 0x801F3590, type = "func", source = "Lowers the panel over the timer; port routine as evidence" }

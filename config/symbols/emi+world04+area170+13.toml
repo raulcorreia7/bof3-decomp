@@ -1,7 +1,7 @@
 ["emi/world04/area170/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0xF4, source = "The switch table of func_801F4B58: 61 jump targets of its jr dispatch." }
-Area_HeShellsDialRun = { addr = 0x801F2CF8, type = "func", source = "Dispatches the dial effect's mode routines; port routine at the same address as evidence" }
+Area_HeShellsDialUpdate = { addr = 0x801F2CF8, type = "func", source = "Dispatches the dial effect's mode routines; port routine at the same address as evidence" }
 Area_HeShellsDialStart = { addr = 0x801F2D3C, type = "func", source = "Sets the dial's cursor and map pointer; port routine as evidence" }
 Area_HeShellsDialInput = { addr = 0x801F2D80, type = "func", source = "Turns the dial from the pad and redraws it; port routine as evidence" }
 Area_ClearActor = { addr = 0x801F2F80, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
@@ -12,14 +12,14 @@ Area_HeShellsDrawLine = { addr = 0x801F3774, type = "func", source = "Draws a li
 Area_HeShellsDrawMode = { addr = 0x801F3838, type = "func", source = "Sets the draw mode for the next primitives from a blend value; port routine as evidence" }
 Area_HeShellsDrawMark = { addr = 0x801F388C, type = "func", source = "draws the dial mark by type" }
 Area_HeShellsSetMap = { addr = 0x801F3994, type = "func", source = "Builds the 7 by 9 dial map from the map cells; port routine as evidence" }
-Area_HeShellsLiftRun = { addr = 0x801F3BE8, type = "func", source = "Dispatches the lift effect's steps; port routine as evidence" }
+Area_HeShellsLiftUpdate = { addr = 0x801F3BE8, type = "func", source = "Dispatches the lift effect's steps; port routine as evidence" }
 Area_HeShellsLiftStart = { addr = 0x801F3C2C, type = "func", source = "Places the lift at the cell its placement names; port routine as evidence" }
 Actor_AdvanceWhenPartyNear = { addr = 0x801F3DE8, type = "func", source = "Runs Area_Update after WorldMap_AdvanceWhenPartyNear, which adds 1 to header.step (byte 0x02) and plays SE EMI_SE_ID(2, 0) when g_GameStateIndex is 0, once the party is within half a cell of the work cell along one axis and within a cell of it along the other (axes by direction)." }
 Actor_SlideScreenX = { addr = 0x801F3F28, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
 Actor_AdvanceOutsidePartyCell = { addr = 0x801F3F84, type = "func", source = "Adds 1 to header.step (byte 0x02) when the party position (D_80145EC4, D_80145EC8) is more than two cells from the work cell along one axis, or from both of its halves along the other (axes by direction)." }
 Actor_SlideScreenDown16 = { addr = 0x801F4080, type = "func", source = "Subtracts 0x10 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE EMI_SE_ID(2, 1) when g_GameStateIndex is GAME_REQUEST_IDLE; then runs Area_Update." }
 Area_Update = { addr = 0x801F40F0, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
-Area_HeShellsGateRun = { addr = 0x801F44F8, type = "func", source = "Dispatches the gate effect's steps; port routine as evidence" }
+Area_HeShellsGateUpdate = { addr = 0x801F44F8, type = "func", source = "Dispatches the gate effect's steps; port routine as evidence" }
 Area_HeShellsGateStart = { addr = 0x801F453C, type = "func", source = "Clears the gate's height, takes the next step and draws it" }
 Area_HeShellsGateWaitFlag = { addr = 0x801F4574, type = "func", source = "Waits for story flag 0x67, then plays a sound; port routine as evidence" }
 Area_HeShellsGateRise = { addr = 0x801F45E4, type = "func", source = "Raises the gate until its limit; port routine as evidence" }

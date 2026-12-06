@@ -5,7 +5,7 @@ static s32 func_801A1BC0(Actor* record);
 static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused);
 
 /* func_801A0AE4 */
-MATCH void Actor_RunWander(Actor* record) {
+MATCH void Actor_UpdateWander(Actor* record) {
     u8     result;
     u8     mode;
     u8     param;
@@ -124,7 +124,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
 
 /* func_801A0F24 */
 /* Mode 2: walks toward the leader once the leader is inside the actor's box. */
-MATCH void Actor_RunChase(Actor* record) {
+MATCH void Actor_UpdateChase(Actor* record) {
     u8     result;
     u8     mode;
     u8     param;
@@ -189,7 +189,7 @@ MATCH void Actor_RunChase(Actor* record) {
 
 /* func_801A114C */
 /* Mode 3: walks as mode 0 but turns only to facings that stay inside its box around the spawn position. */
-MATCH void Actor_RunWanderHome(Actor* record) {
+MATCH void Actor_UpdateWanderHome(Actor* record) {
     u8     result;
     u8     mode;
     u8     param;

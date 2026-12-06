@@ -4,13 +4,13 @@ jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x38, source = "T
 Area_BlackShipDrawShadeSub = { addr = 0x801F2C3C, type = "func", source = "Draws a full-screen gradient quad with the subtractive blend; port routine at the same address as evidence" }
 Area_BlackShipDrawShadeSubUntilCue = { addr = 0x801F2D18, type = "func", source = "Draws the same quad, then releases the effect when script variable 0 is 1; port routine as evidence" }
 Area_BlackShipDrawShadeHalf = { addr = 0x801F2E10, type = "func", source = "Draws the same quad with the half-and-half blend; port routine as evidence" }
-Area_BlackShipPulseRun = { addr = 0x801F2EEC, type = "func", source = "Dispatches the pulse effect's mode routines; port routine as evidence" }
+Area_BlackShipPulseUpdate = { addr = 0x801F2EEC, type = "func", source = "Dispatches the pulse effect's mode routines; port routine as evidence" }
 Area_BlackShipPulseStart = { addr = 0x801F2F30, type = "func", source = "Resets the pulse state; port routine as evidence" }
 Area_BlackShipPulseStep = { addr = 0x801F2F6C, type = "func", source = "Steps the pulse timer and draws the fan; port routine as evidence" }
-Area_BlackShipPulseReleaseRun = { addr = 0x801F30C8, type = "func", source = "Dispatches the releasing pulse effect's mode routines; port routine as evidence" }
+Area_BlackShipPulseReleaseUpdate = { addr = 0x801F30C8, type = "func", source = "Dispatches the releasing pulse effect's mode routines; port routine as evidence" }
 Area_BlackShipPulseReleaseStart = { addr = 0x801F310C, type = "func", source = "Resets the pulse state like Area_BlackShipPulseStart; port routine as evidence" }
 Area_BlackShipPulseReleaseStep = { addr = 0x801F3148, type = "func", source = "Steps the pulse, then releases the effect when script variable 0 is 4; port routine as evidence" }
-Area_BlackShipLaunchRun = { addr = 0x801F32C0, type = "func", source = "Dispatches the launch effect's mode routines; port routine as evidence" }
+Area_BlackShipLaunchUpdate = { addr = 0x801F32C0, type = "func", source = "Dispatches the launch effect's mode routines; port routine as evidence" }
 Area_BlackShipLaunchStart = { addr = 0x801F3304, type = "func", source = "Takes the leader's point and sets the effect's timer" }
 Area_BlackShipLaunchGrow = { addr = 0x801F3368, type = "func", source = "Widens the glow fan each frame; port routine as evidence" }
 Area_BlackShipLaunchHold = { addr = 0x801F3400, type = "func", source = "Draws the glow until its timer ends; port routine as evidence" }
@@ -42,6 +42,6 @@ Area_SetCellCodes_801F49FC = { addr = 0x801F49FC, type = "func", source = "a run
 Area_SetCellCodes_801F4A54 = { addr = 0x801F4A54, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_ClearCellCodes = { addr = 0x801F4AAC, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_BlackShipSpawnLaunch = { addr = 0x801F4B24, type = "func", source = "Claims a spawned actor and sets it to the launch effect; port routine as evidence" }
-g_AreaBlackShipPulseModeHandlers = { addr = 0x801F4DF4, source = "table Area_BlackShipPulseRun dispatches by its mode, step or sub-step index" }
-g_AreaBlackShipPulseReleaseModeHandlers = { addr = 0x801F4DFC, source = "table Area_BlackShipPulseReleaseRun dispatches by its mode, step or sub-step index" }
-g_AreaBlackShipLaunchHandlers = { addr = 0x801F4E04, source = "table Area_BlackShipLaunchRun dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipPulseModeHandlers = { addr = 0x801F4DF4, source = "table Area_BlackShipPulseUpdate dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipPulseReleaseModeHandlers = { addr = 0x801F4DFC, source = "table Area_BlackShipPulseReleaseUpdate dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipLaunchHandlers = { addr = 0x801F4E04, source = "table Area_BlackShipLaunchUpdate dispatches by its mode, step or sub-step index" }

@@ -5,7 +5,7 @@
 #include "shared/Area_InitSpin.h"
 
 /* func_801F31E4 */
-MATCH static void Area_DolphinFadeRun(void) {
+MATCH static void Area_DolphinFadeUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F45EC + 0xC, SELF(Actor)->header.mode);
 }
 

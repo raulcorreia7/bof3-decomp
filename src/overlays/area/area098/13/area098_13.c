@@ -7,7 +7,7 @@ static u8   Area_DeisDrawRays(void);
 static void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_radius);
 
 /* func_801F2C04 */
-MATCH static s32 Area_DeisDissolveRun(void) {
+MATCH static s32 Area_DeisDissolveUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaDeisDissolveModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -183,7 +183,7 @@ MATCH void Area_DeisDissolveTwinkle(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F34FC */
-MATCH static void Area_DeisRayRun(void) {
+MATCH static void Area_DeisRayUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaDeisRayModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -254,7 +254,7 @@ MATCH void Area_DeisRayBlast(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F37D0 */
-MATCH static void Area_DeisBurstRun(void) {
+MATCH static void Area_DeisBurstUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaDeisBurstModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -404,7 +404,7 @@ MATCH void Area_DeisBurstFade(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3E20 */
-MATCH static void Area_DeisMoteRun(void) {
+MATCH static void Area_DeisMoteUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaDeisMoteModeHandlers, SELF(Actor)->header.mode);
 }
 

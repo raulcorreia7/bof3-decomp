@@ -524,17 +524,17 @@ void    WorldMap_StepFlock(void);
 void    WorldMap_StepScript(void);
 void    func_8019A330(void);
 void    WorldMap_DrawClouds(void);
-void    Actor_ScreenSpriteRun(void);
+void    Actor_ScreenSpriteUpdate(void);
 void    Actor_ScreenSpriteStart(void);
-void    Actor_ScreenSpriteTypeRun(void);
+void    Actor_ScreenSpriteTypeUpdate(void);
 void    Actor_ScreenSpriteBlink(void);
 void    Actor_ScreenSpritePlayOnce(void);
 void    Actor_ScreenSpriteFade(void);
 void    Actor_ScreenSpriteEnd(void);
-void    Actor_ScreenSpriteDriftRun(void);
-void    Actor_ScreenSpriteDriftTypeRun(void);
+void    Actor_ScreenSpriteDriftUpdate(void);
+void    Actor_ScreenSpriteDriftTypeUpdate(void);
 /* func_8019B10C */
-void    Actor_AnimOnceRun(void);
+void    Actor_AnimOnceUpdate(void);
 /* func_8019B150 */
 void    Actor_AnimOnceStart(void);
 /* func_8019B1E8 */
@@ -542,7 +542,7 @@ void    Actor_AnimOncePlay(void);
 /* func_8019B704 */
 void    Actor_RockRoll(void);
 /* func_8019C620 */
-void    Actor_ProjectileRun(void);
+void    Actor_ProjectileUpdate(void);
 /* func_8019C664 */
 void    Actor_ProjectileStart(void);
 /* func_8019C794 */
@@ -553,21 +553,21 @@ void    Actor_ProjectileEnd(void);
 void    Actor_ProjectileTrailStart(void);
 /* func_8019CAB4 */
 u8      Actor_ProjectileTestHit(void);
-void    Actor_DebrisRun(void);
-void    Actor_DebrisBurstRun(void);
+void    Actor_DebrisUpdate(void);
+void    Actor_DebrisBurstUpdate(void);
 void    Actor_DebrisBurstStart(void);
 void    Actor_DebrisBurstEnd(void);
 void    Actor_DebrisPieceStart(void);
 void    Actor_DebrisPieceFly(void);
-void    Actor_DebrisHopRun(void);
+void    Actor_DebrisHopUpdate(void);
 void    Actor_DebrisHopStart(void);
 void    Actor_DebrisHopFall(void);
-void    Actor_DebrisRainRun(void);
+void    Actor_DebrisRainUpdate(void);
 void    Actor_DebrisRainStart(void);
 void    Actor_DebrisRainSpawn(void);
 void    Actor_DebrisRainPieceStart(void);
 void    Actor_DebrisRainPieceFall(void);
-void    Actor_DebrisFallRun(void);
+void    Actor_DebrisFallUpdate(void);
 void    Actor_DebrisFallStart(void);
 void    Actor_DebrisFallDrop(void);
 void    Actor_DebrisDriftRun(void);
@@ -757,11 +757,11 @@ bool  Party_TestFloorDamageMedium(s32 mode_byte);
 /* func_801C3828 */
 void  Party_RegenHPByEquipment(void);
 /* func_801C57F4 */
-void  Actor_RunScrollMode(void);
+void  Actor_UpdateScrollMode(void);
 /* func_801C5830 */
 void  Actor_ScrollModeIdle(void);
 /* func_801C5838 */
-void  Actor_RunScrollStep(void);
+void  Actor_UpdateScrollStep(void);
 /* func_801C5874 */
 void  Actor_ScrollScriptStep(void);
 /* func_801C5BB8 */

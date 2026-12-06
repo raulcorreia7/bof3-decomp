@@ -6,7 +6,7 @@ Area_MainHallBeamDraw = { addr = 0x801F2CE0, type = "func", source = "Draws the 
 Area_MainHallBeamUnblock = { addr = 0x801F2DB4, type = "func", source = "Clears the six beam cells and ends the effect; port routine as evidence" }
 Area_MainHallDrawBeamSegment = { addr = 0x801F2E10, type = "func", source = "Draws one beam segment as a line; port routine as evidence" }
 Area_MainHallDrawBeamRibbon = { addr = 0x801F3040, type = "func", source = "Draws one beam segment as a gradient ribbon; port routine as evidence" }
-Area_MainHallCellLiftRun = { addr = 0x801F33E0, type = "func", source = "Dispatches the cell lift's steps; port routine as evidence" }
+Area_MainHallCellLiftUpdate = { addr = 0x801F33E0, type = "func", source = "Dispatches the cell lift's steps; port routine as evidence" }
 Area_MainHallCellLiftPlace = { addr = 0x801F3424, type = "func", source = "Places the cell lift at the cell its variant names; port routine as evidence" }
 Actor_AdvanceWhenPartyNear = { addr = 0x801F35F8, type = "func", source = "Runs Area_Update after WorldMap_AdvanceWhenPartyNear, which adds 1 to header.step (byte 0x02) and plays SE EMI_SE_ID(2, 0) when g_GameStateIndex is 0, once the party is within half a cell of the work cell along one axis and within a cell of it along the other (axes by direction)." }
 Actor_SlideScreenX = { addr = 0x801F3738, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
@@ -20,7 +20,7 @@ Area_MainHallPanelOpen = { addr = 0x801F3F54, type = "func", source = "Raises th
 Area_MainHallPanelWaitClear = { addr = 0x801F3FBC, type = "func", source = "Waits until no party member is near the panel; port routine as evidence" }
 Area_MainHallPanelClose = { addr = 0x801F40D8, type = "func", source = "Lowers the panel and plays a sound; port routine as evidence" }
 func_801F4158_area168 = { addr = 0x801F4158, type = "func", source = "mechanical disambiguation of the cross-image address-name collision with the area.h func_801F4158 edge_cross declaration (coordinator instruction)" }
-Area_MainHallCondLiftRun = { addr = 0x801F44B0, type = "func", source = "Dispatches the conditional cell lift's steps; port routine as evidence" }
+Area_MainHallCondLiftUpdate = { addr = 0x801F44B0, type = "func", source = "Dispatches the conditional cell lift's steps; port routine as evidence" }
 Area_MainHallCondLiftPlace = { addr = 0x801F44F4, type = "func", source = "Places the lift like Area_MainHallCellLiftPlace; port routine as evidence" }
 Area_MainHallCondLiftWait = { addr = 0x801F4634, type = "func", source = "Waits for a scene mode bit, then changes the cells; port routine as evidence" }
 Area_AnswerTestKeyCard = { addr = 0x801F46F8, type = "func", source = "AREA168_TEST_KEY_CARD" }

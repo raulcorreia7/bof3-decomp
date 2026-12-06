@@ -8,7 +8,7 @@ static void Area_AngelTowerShadePalette(s32 scale);
 static void Area_DrawGradient(s32 colors);
 
 /* func_801F2C04 */
-MATCH static s32 Area_AngelTowerRingRun(void) {
+MATCH static s32 Area_AngelTowerRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaAngelTowerRingModeHandlers, SELF(Actor)->header.mode);
     if (SELF(Actor)->header.mode != 0) {
         Area_AngelTowerRingDraw();
@@ -186,7 +186,7 @@ MATCH static void Area_AngelTowerRingDraw(void) {
 }
 
 /* func_801F3304 */
-MATCH static void Area_AngelTowerSparkRun(void) {
+MATCH static void Area_AngelTowerSparkUpdate(void) {
     D_801F5750[SELF(Actor)->header.mode]();
     if (SELF(Actor)->header.mode != 0) {
         Area_AngelTowerSparkDraw();
@@ -322,7 +322,7 @@ MATCH static void Area_AngelTowerSparkDraw(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3B5C */
-MATCH static void Area_AngelTowerSpinRun(void) {
+MATCH static void Area_AngelTowerSpinUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaAngelTowerSpinStepHandlers, SELF(Actor)->header.step);
 }
 
@@ -668,7 +668,7 @@ MATCH static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 h
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F49D4 */
-MATCH static void Area_AngelTowerSkyRun(void) {
+MATCH static void Area_AngelTowerSkyUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaAngelTowerSkyStepHandlers, SELF(Actor)->header.step);
 }
 

@@ -18,7 +18,7 @@ static void Actor_InitSlot(s32 type);
 void Area_LighthouseDrawPanel(s16 x, s16 y);
 
 /* func_801F2C04 */
-MATCH static s32 Area_LighthouseTraceRun(void) {
+MATCH static s32 Area_LighthouseTraceUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F6250, SELF(Actor)->header.mode);
 }
 
@@ -366,7 +366,7 @@ MATCH static void Area_LighthouseFillRect(s16 x, s16 y, s16 w, s16 h) {
 }
 
 /* func_801F3C74 */
-MATCH static void Area_LighthouseTrailRun(void) {
+MATCH static void Area_LighthouseTrailUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F6250 + 0x10, SELF(Actor)->header.mode);
 }
 
@@ -402,7 +402,7 @@ MATCH static void Area_LighthouseTrailFollow(void) {
 }
 
 /* func_801F3E04 */
-MATCH static void Area_LighthouseScatterRun(void) {
+MATCH static void Area_LighthouseScatterUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F6250 + 0x18, SELF(Actor)->header.mode);
 }
 
@@ -685,7 +685,7 @@ MATCH static void Area_LighthouseDrawSpark(void) {
 }
 
 /* func_801F4CDC */
-MATCH static void Area_LighthousePaletteRun(void) {
+MATCH static void Area_LighthousePaletteUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F6250 + 0x34, SELF(Actor)->header.step);
 }
 
@@ -812,7 +812,7 @@ MATCH static void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest
 }
 
 /* func_801F52F8 */
-MATCH static void Area_LighthouseSlideRun(void) {
+MATCH static void Area_LighthouseSlideUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F6250 + 0x58, SELF(Actor)->header.step);
 }
 
@@ -892,7 +892,7 @@ MATCH static void Area_LighthouseSlideDraw(void) {
 }
 
 /* func_801F5608 */
-MATCH static void Area_LighthouseGlowRun(void) {
+MATCH static void Area_LighthouseGlowUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F6250 + 0x6C, SELF(Actor)->header.step);
 }
 

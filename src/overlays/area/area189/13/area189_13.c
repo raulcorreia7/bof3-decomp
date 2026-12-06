@@ -201,7 +201,7 @@ MATCH static void Area_CellSetTexture(s32 texture, POLY_FT4* prim) {
 }
 
 /* func_801F343C */
-MATCH static void Area_DesertMapSkyRun(void) {
+MATCH static void Area_DesertMapSkyUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaDesertMapSkyStepHandlers, SELF(Actor)->header.step);
 }
 
@@ -655,7 +655,7 @@ MATCH void func_801F4D14(void) {
 }
 
 /* func_801F4D9C */
-MATCH static void Area_DesertMapLeaderRun(void) {
+MATCH static void Area_DesertMapLeaderUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaDesertMapLeaderStepHandlers, SELF(Actor)->header.step);
 }
 

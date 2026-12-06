@@ -1,7 +1,7 @@
 ["emi/world03/area119/13"]
 D_80146920 = { addr = 0x80146920, source = "func_801F2C88 and func_801F2D6C use this four-row field-work base" }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_HugeSlugShakeRun = { addr = 0x801F2C04, type = "func", source = "Dispatches the shake effect's mode routines; port routine at the same address as evidence" }
+Area_HugeSlugShakeUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the shake effect's mode routines; port routine at the same address as evidence" }
 Area_PickRandomMode = { addr = 0x801F2C48, type = "func", source = "Clears the timer and sets the actor mode to a random entry of a table of 8; the port's area 119 starts the effect." }
 Area_HugeSlugShakeNudgeY = { addr = 0x801F2C88, type = "func", source = "Moves sprite record 1 along y by four steps; port routine as evidence" }
 Area_HugeSlugShakeHoldY = { addr = 0x801F2CE0, type = "func", source = "Counts the timer down, then takes mode 3; port routine as evidence" }
@@ -10,7 +10,7 @@ Area_HugeSlugShakeNudgeX = { addr = 0x801F2D6C, type = "func", source = "Moves s
 Area_HugeSlugShakeHoldX = { addr = 0x801F2DC4, type = "func", source = "Counts the timer down, then takes mode 6; port routine as evidence" }
 Area_HugeSlugShakeBackX = { addr = 0x801F2DFC, type = "func", source = "Moves sprite record 1 back along x; port routine as evidence" }
 Area_HugeSlugShakeRepeat = { addr = 0x801F2E50, type = "func", source = "Clears the actor at script variable 0x28, else starts the shake again; port routine as evidence" }
-Area_HugeSlugSlideRun = { addr = 0x801F2E98, type = "func", source = "Dispatches the slide effect's steps; port routine as evidence" }
+Area_HugeSlugSlideUpdate = { addr = 0x801F2E98, type = "func", source = "Dispatches the slide effect's steps; port routine as evidence" }
 Area_HugeSlugSlideStart = { addr = 0x801F2EDC, type = "func", source = "Sets the slide's start position from the scene flag; port routine as evidence" }
 Area_HugeSlugSlideWait = { addr = 0x801F301C, type = "func", source = "Waits for the scene mode, then the leader near the slide; port routine as evidence" }
 Area_HugeSlugSlideOut = { addr = 0x801F3114, type = "func", source = "Slides the screen panel up" }
@@ -18,14 +18,14 @@ Area_HugeSlugSlideHold = { addr = 0x801F3170, type = "func", source = "Holds the
 Area_HugeSlugSlideIn = { addr = 0x801F3210, type = "func", source = "Slides the screen panel down; port routine as evidence" }
 Area_HugeSlugSlideWaitFlag = { addr = 0x801F3298, type = "func", source = "Waits for scene flag 15, then sets the two cells' codes; port routine as evidence" }
 Area_HugeSlugDrawSlide = { addr = 0x801F3324, type = "func", source = "Draws the slide panel as a textured quad" }
-Area_HugeSlugRaysRun = { addr = 0x801F358C, type = "func", source = "Dispatches the rays effect's steps" }
+Area_HugeSlugRaysUpdate = { addr = 0x801F358C, type = "func", source = "Dispatches the rays effect's steps" }
 Area_HugeSlugRaysWait = { addr = 0x801F35D0, type = "func", source = "Waits for the scene mode, then takes the next step" }
 Area_HugeSlugRaysStep = { addr = 0x801F3608, type = "func", source = "Sets the ray level from the timer and draws the rays; clears the actor at frame 0x78" }
 Area_HugeSlugDrawRays = { addr = 0x801F369C, type = "func", source = "Draws three fans of eight textured rays; port routine as evidence" }
-Area_HugeSlugSpawnRun = { addr = 0x801F3AFC, type = "func", source = "Dispatches the spawn effect's steps" }
+Area_HugeSlugSpawnUpdate = { addr = 0x801F3AFC, type = "func", source = "Dispatches the spawn effect's steps" }
 Area_HugeSlugSpawnStart = { addr = 0x801F3B40, type = "func", source = "Starts the spawn timer when the scene mode is set" }
 Area_HugeSlugSpawnStep = { addr = 0x801F3B98, type = "func", source = "Clears the actor when the scene mode is 0, else spawns on a timer; port routine as evidence" }
-Area_HugeSlugColumnRun = { addr = 0x801F3D08, type = "func", source = "Dispatches the column effect's steps; port routine as evidence" }
+Area_HugeSlugColumnUpdate = { addr = 0x801F3D08, type = "func", source = "Dispatches the column effect's steps; port routine as evidence" }
 Area_HugeSlugColumnStart = { addr = 0x801F3D4C, type = "func", source = "Clears the timer and plays a sound; port routine as evidence" }
 Area_DrawTimedStep = { addr = 0x801F3D90, type = "func", source = "AREA_TIMED_DRAW_STEP macro" }
 Area_HugeSlugColumnHold = { addr = 0x801F3E18, type = "func", source = "Draws the full column for 30 frames; port routine as evidence" }

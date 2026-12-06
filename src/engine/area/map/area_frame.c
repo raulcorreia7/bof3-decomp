@@ -2,7 +2,7 @@
 #include "engine/game/00/game_00.h"
 
 MATCH void Area_RunFrame(void) {
-    Actor_RunScrollMode();
+    Actor_UpdateScrollMode();
     func_8015A7E8();
     Party_RunFrame();
     Actor_RunInteractions();
@@ -20,7 +20,7 @@ MATCH void Area_RunFrame(void) {
 MATCH void Area_RunScenarioFrame(void) {
     Game_ScenarioUpdate();
     UI_PanelUpdateTasks();
-    Actor_RunScrollMode();
+    Actor_UpdateScrollMode();
     func_8015A7E8();
     Party_RunFrame();
     Actor_RunInteractions();

@@ -117,15 +117,15 @@ UI_PanelSlideInTaskLow = { addr = 0x801999B8, type = "func", source = "Moves the
 Actor_DispatchAll = { addr = 0x8019A0E4, type = "func", source = "Runs g_ActorTypes[type] for each of the g_SpawnedActors entries whose header.flags is set." }
 WorldMap_FindRegion = { addr = 0x8019A194, type = "func", source = "Returns the index of the WorldMapRegion whose area id equals g_GameAreaId, or WORLD_MAP_REGION_COUNT (11) when none matches." }
 WorldMap_GetPoints = { addr = 0x8019A1D4, type = "func", source = "Returns map_points of the current world map region (g_WorldMapRegions indexed by WorldMap_FindRegion); Game_SetEntryFromWorldMapPoint searches those rows by actor cell." }
-Actor_ScreenSpriteRun = { addr = 0x8019A3B8, type = "func", source = "Runs the screen sprite by its mode." }
+Actor_ScreenSpriteUpdate = { addr = 0x8019A3B8, type = "func", source = "Runs the screen sprite by its mode." }
 Actor_ScreenSpriteStart = { addr = 0x8019A3FC, type = "func", source = "Sets the screen sprite's position, tint, timer and animation by its type." }
-Actor_ScreenSpriteTypeRun = { addr = 0x8019A53C, type = "func", source = "Runs the screen sprite's mode handler by its type." }
+Actor_ScreenSpriteTypeUpdate = { addr = 0x8019A53C, type = "func", source = "Runs the screen sprite's mode handler by its type." }
 Actor_ScreenSpriteBlink = { addr = 0x8019A580, type = "func", source = "Animates the sprite in a loop and draws it on alternate frames until its timer runs out." }
 Actor_ScreenSpritePlayOnce = { addr = 0x8019A630, type = "func", source = "Plays the sprite's animation once and draws it." }
 Actor_ScreenSpriteFade = { addr = 0x8019A6AC, type = "func", source = "Darkens and raises the sprite until its timer runs out." }
 Actor_ScreenSpriteEnd = { addr = 0x8019A7D4, type = "func", source = "Resets the tint and clears the actor." }
-Actor_ScreenSpriteDriftRun = { addr = 0x8019A804, type = "func", source = "Runs the drifting screen sprite by its mode." }
-Actor_ScreenSpriteDriftTypeRun = { addr = 0x8019A848, type = "func", source = "Runs the drifting sprite's handler by its type, then moves it by its velocity." }
+Actor_ScreenSpriteDriftUpdate = { addr = 0x8019A804, type = "func", source = "Runs the drifting screen sprite by its mode." }
+Actor_ScreenSpriteDriftTypeUpdate = { addr = 0x8019A848, type = "func", source = "Runs the drifting sprite's handler by its type, then moves it by its velocity." }
 Camera_PanAngleRun = { addr = 0x8019A8B4, type = "func", source = "Actor type 0x13 step: runs g_CameraAnglePanModeHandlers[mode] and asks for two camera refreshes." }
 Camera_PanAngleStart = { addr = 0x8019A904, type = "func", source = "Mode 0 of g_CameraAnglePanModeHandlers: sets the per-frame step from the camera angle to the actor's angle over its timer." }
 Camera_PanAngleStep = { addr = 0x8019AA44, type = "func", source = "Mode 1 of g_CameraAnglePanModeHandlers: adds the step to the camera angle each frame until the timer runs out." }
@@ -141,7 +141,7 @@ Actor_TossStart = { addr = 0x8019ADE8, type = "func", source = "Mode 0 of the to
 Actor_TossLaunch = { addr = 0x8019AF1C, type = "func", source = "Mode 1 of the toss modes: when on the ground, offscreen or in mode 0, loads the rise speed and gravity of s_ActorTossArcs[step] and advances; then moves by its speeds under gravity." }
 Actor_TossFall = { addr = 0x8019B024, type = "func", source = "Mode 2 of the toss modes: moves up by vz under gravity; past 0x80 above the ground or below it, plays a sound and advances." }
 Actor_ClearSelf = { addr = 0x8019B0EC, type = "func", source = "Frees the current actor: the last mode of the toss and prop tables." }
-Actor_AnimOnceRun = { addr = 0x8019B10C, type = "func", source = "runs the mode handler of the type that plays one animation script then frees itself" }
+Actor_AnimOnceUpdate = { addr = 0x8019B10C, type = "func", source = "runs the mode handler of the type that plays one animation script then frees itself" }
 Actor_AnimOnceStart = { addr = 0x8019B150, type = "func", source = "selects the scene record and the script in unk_06, mirrors it by bit 7" }
 Actor_AnimOncePlay = { addr = 0x8019B1E8, type = "func", source = "steps the script, ends when it finishes or the timer runs out" }
 Actor_LinkedOffsetRun = { addr = 0x8019B284, type = "func", source = "actor type 0x92 handler; it adds its own screen x, y and draw layer to the actor slot param.unk_0B and clears itself when that slot is free" }
@@ -160,7 +160,7 @@ Actor_RockIsBlockedAhead = { addr = 0x8019C1E4, type = "func", source = "Calls A
 Actor_RockIsBlockedAtEdge = { addr = 0x8019C244, type = "func", source = "Calls Actor_RockIsPointBlocked at the rock position moved to the cell edge it faces." }
 Actor_RockIsPointBlocked = { addr = 0x8019C344, type = "func", source = "the body returns g_Self->vx" }
 Actor_RockIsCellBlocked = { addr = 0x8019C4F0, type = "func", source = "Nonzero for an empty map grid cell, a cell code 0xF0 within 0x100 of the rock height, or at equal height a code 0x10, 0x2x or 0xAx, or a rock below the ground." }
-Actor_ProjectileRun = { addr = 0x8019C620, type = "func", source = "runs the mode handler of the type spawned in the leader's facing" }
+Actor_ProjectileUpdate = { addr = 0x8019C620, type = "func", source = "runs the mode handler of the type spawned in the leader's facing" }
 Actor_ProjectileStart = { addr = 0x8019C664, type = "func", source = "starts at the leader moving 16 units a frame in his facing" }
 Actor_ProjectileFly = { addr = 0x8019C794, type = "func", source = "moves, stops on a wall or hit with scripts 0x4E/0x4F, drops a trail every second frame" }
 Actor_ProjectileEnd = { addr = 0x8019C910, type = "func", source = "plays the end script then frees the actor" }
@@ -181,21 +181,21 @@ Actor_ShatterWriteShard = { addr = 0x8019D8C0, type = "func", source = "Sets a r
 Actor_ShatterStartDust = { addr = 0x8019D9C0, type = "func", source = "Places eight puffs at the actor, each with a random velocity, and sets the shared puff brightness 0x40 and size 0." }
 Actor_ShatterDrawPuff = { addr = 0x8019DAA0, type = "func", source = "Draws a semi-transparent 32 by 32 texel quad centred on the projected puff." }
 Actor_ShatterRunDust = { addr = 0x8019DC6C, type = "func", source = "Draws each of the eight puffs and moves it by twice its velocity while the timer is 12 or more and the quad grows, then by its velocity while the brightness falls by 5 a frame." }
-Actor_DebrisRun = { addr = 0x8019DDCC, type = "func", source = "Runs the debris actor by its mode." }
-Actor_DebrisBurstRun = { addr = 0x8019DE10, type = "func", source = "Runs the debris burst mode by its step." }
+Actor_DebrisUpdate = { addr = 0x8019DDCC, type = "func", source = "Runs the debris actor by its mode." }
+Actor_DebrisBurstUpdate = { addr = 0x8019DE10, type = "func", source = "Runs the debris burst mode by its step." }
 Actor_DebrisBurstStart = { addr = 0x8019DE54, type = "func", source = "Spawns ten debris pieces at the actor, plays the sound and pushes the camera back." }
 Actor_DebrisBurstEnd = { addr = 0x8019DF8C, type = "func", source = "Resets the camera offset and clears the burst actor." }
 Actor_DebrisPieceStart = { addr = 0x8019DFB4, type = "func", source = "Sets one burst piece's random position, velocity and animation, or clears it when its scene record is set." }
 Actor_DebrisPieceFly = { addr = 0x8019E1A0, type = "func", source = "Moves a burst piece by its velocity, then blinks and clears it." }
-Actor_DebrisHopRun = { addr = 0x8019E264, type = "func", source = "Runs the debris hop mode by its step." }
+Actor_DebrisHopUpdate = { addr = 0x8019E264, type = "func", source = "Runs the debris hop mode by its step." }
 Actor_DebrisHopStart = { addr = 0x8019E2A8, type = "func", source = "Gives the piece an upward velocity and gravity." }
 Actor_DebrisHopFall = { addr = 0x8019E36C, type = "func", source = "Moves the piece under gravity and clears it when it reaches the ground." }
-Actor_DebrisRainRun = { addr = 0x8019E424, type = "func", source = "Runs the debris rain mode by its step." }
+Actor_DebrisRainUpdate = { addr = 0x8019E424, type = "func", source = "Runs the debris rain mode by its step." }
 Actor_DebrisRainStart = { addr = 0x8019E468, type = "func", source = "Sets the count of pieces the rain drops." }
 Actor_DebrisRainSpawn = { addr = 0x8019E4A8, type = "func", source = "Spawns one rain piece every four frames and clears the actor after the last." }
 Actor_DebrisRainPieceStart = { addr = 0x8019E5D4, type = "func", source = "Sets a rain piece's random position and one of three animations." }
 Actor_DebrisRainPieceFall = { addr = 0x8019E6F8, type = "func", source = "Drops a rain piece under gravity until it reaches the ground." }
-Actor_DebrisFallRun = { addr = 0x8019E780, type = "func", source = "Runs the debris fall mode by its step." }
+Actor_DebrisFallUpdate = { addr = 0x8019E780, type = "func", source = "Runs the debris fall mode by its step." }
 Actor_DebrisFallStart = { addr = 0x8019E7C4, type = "func", source = "Sets the falling piece's gravity and animation." }
 Actor_DebrisFallDrop = { addr = 0x8019E884, type = "func", source = "Drops the piece under gravity until it reaches the ground." }
 Actor_DebrisDriftRun = { addr = 0x8019E918, type = "func", source = "Runs the debris drift mode by its step." }
@@ -227,10 +227,10 @@ Area_EncounterFindZoneOf = { addr = 0x801A0490, type = "func", source = "Returns
 Area_QueueActors = { addr = 0x801A0514, type = "func", source = "Adds every used actor to the draw queue by its type." }
 Area_QueueBattleActors = { addr = 0x801A061C, type = "func", source = "Adds the battle scene actors to the draw queue." }
 Actor_RunInteractions = { addr = 0x801A06D8, type = "func", source = "Runs every actor's pending interaction: turns it to face the leader, dispatches its selector script and records the facing it came from." }
-Actor_RunWander = { addr = 0x801A0AE4, type = "func", source = "Mode 0 of g_ActorModeHandlers: counts the leg length in the move counter, picks a random facing at its end and turns to the first free one." }
-Actor_RunFlee = { addr = 0x801A0CFC, type = "func", source = "Mode 1 of g_ActorModeHandlers: walks as Actor_RunWander, but picks the facing farthest from the leader (Actor_PickFleeFacing) while the leader is inside the half extents of its box." }
-Actor_RunChase = { addr = 0x801A0F24, type = "func", source = "Mode 2 of g_ActorModeHandlers: walks as Actor_RunWander, but picks the facing nearest to the leader (Actor_PickChaseFacing) while the leader is inside the half extents of its box." }
-Actor_RunWanderHome = { addr = 0x801A114C, type = "func", source = "Mode 3 of g_ActorModeHandlers: walks as Actor_RunWander, but changes facing only where Actor_IsAheadInHomeBox holds for the cell ahead, else stands." }
+Actor_UpdateWander = { addr = 0x801A0AE4, type = "func", source = "Mode 0 of g_ActorModeHandlers: counts the leg length in the move counter, picks a random facing at its end and turns to the first free one." }
+Actor_RunFlee = { addr = 0x801A0CFC, type = "func", source = "Mode 1 of g_ActorModeHandlers: walks as Actor_UpdateWander, but picks the facing farthest from the leader (Actor_PickFleeFacing) while the leader is inside the half extents of its box." }
+Actor_UpdateChase = { addr = 0x801A0F24, type = "func", source = "Mode 2 of g_ActorModeHandlers: walks as Actor_UpdateWander, but picks the facing nearest to the leader (Actor_PickChaseFacing) while the leader is inside the half extents of its box." }
+Actor_UpdateWanderHome = { addr = 0x801A114C, type = "func", source = "Mode 3 of g_ActorModeHandlers: walks as Actor_UpdateWander, but changes facing only where Actor_IsAheadInHomeBox holds for the cell ahead, else stands." }
 Actor_RunRoute = { addr = 0x801A1384, type = "func", source = "Mode 4 of g_ActorModeHandlers: runs Script_Run on row unk_77 of the area's route table; a script wait switches to mode 5, the fade flags to modes 8 and 9." }
 Actor_StartMessage = { addr = 0x801A17A0, type = "func", source = "Starts the message or area setup records that the message_id of an actor's script record names, and clears the script request bit; the actor script control opcodes 0xE0 to 0xE3 and the interaction scan call it." }
 Actor_RunRequestScript = { addr = 0x801A1A24, type = "func", source = "Mode 6 of g_ActorModeHandlers: sets ACTOR_INTERACTION_SCRIPT_REQUEST each frame while unk_06 is not 8; Actor_SpawnSearchSpot sets this mode." }
@@ -249,7 +249,7 @@ Actor_RunMode = { addr = 0x801A2788, type = "func", source = "Runs the g_ActorMo
 Actor_FindFreeFacing = { addr = 0x801A2A04, type = "func", source = "Rotates the actor's facing by 2 up to four times until Actor_IsAheadBlocked is clear; returns the facing, or 0xFF when all four are blocked." }
 Actor_TurnRandom = { addr = 0x801A2C10, type = "func", source = "Turns the current actor to a random diagonal or odd facing and flags the record." }
 Actor_PickFleeFacing = { addr = 0x801A2C94, type = "func", source = "Flee facing of Actor_RunFlee: inside the box takes Actor_PickFacingByLeaderDistance farthest, else Actor_TurnRandom and Actor_FindFreeFacing." }
-Actor_PickChaseFacing = { addr = 0x801A2DB4, type = "func", source = "Chase facing of Actor_RunChase: inside the box takes Actor_PickFacingByLeaderDistance nearest, else Actor_TurnRandom and Actor_FindFreeFacing." }
+Actor_PickChaseFacing = { addr = 0x801A2DB4, type = "func", source = "Chase facing of Actor_UpdateChase: inside the box takes Actor_PickFacingByLeaderDistance nearest, else Actor_TurnRandom and Actor_FindFreeFacing." }
 Actor_PickFacingByLeaderDistance = { addr = 0x801A2ED4, type = "func", source = "Scores the four facings of one parity by the distance from the cell ahead to the leader's position plus its velocity; takes the smallest when route_step is 0, else the largest." }
 Actor_RunAttach = { addr = 0x801A3410, type = "func", source = "Mode 7 of g_ActorModeHandlers: copies position and angles of the actor slot Script_FindSlot(unk_18) and adds the offset row unk_1C, then runs Actor_RunRoute; script op 0xF8 writes unk_18 and unk_1C." }
 Game_FadeDispatchWhite = { addr = 0x801A3594, type = "func", source = "calls the fade-to-white step selected by the step byte" }
@@ -344,19 +344,19 @@ Script_TintDarkenDispatch = { addr = 0x801ACBC4, type = "func", source = "Runs t
 Script_TintDarkenStart = { addr = 0x801ACC08, type = "func", source = "Starts the stage 0x87 palette fade: allocates the fade and sets the tint deltas to -0x80." }
 Script_TintDarkenStep = { addr = 0x801ACCD8, type = "func", source = "Steps the stage 0x87 fade deltas up by 4 to -0x40." }
 AreaAction_Run = { addr = 0x801ACE10, type = "func", source = "The party leader's field action: runs the area's action table entry, or the leader's own." }
-AreaAction_RunSteps = { addr = 0x801ACEBC, type = "func", source = "Runs the field action step table by the actor's step." }
+AreaAction_UpdateSteps = { addr = 0x801ACEBC, type = "func", source = "Runs the field action step table by the actor's step." }
 AreaAction_RollStep = { addr = 0x801ACF2C, type = "func", source = "Step 0 of the field action: rolls for a find, a miss ends the action." }
 AreaAction_FindSmall = { addr = 0x801AD0EC, type = "func", source = "Pays the small zenny find and shows its message." }
 AreaAction_FindLarge = { addr = 0x801AD184, type = "func", source = "Pays the large zenny find and shows its message." }
 AreaAction_End = { addr = 0x801AD218, type = "func", source = "Ends the field action: restores the actor's facing script and clears the pending flag." }
 AreaAction_WaitMessage = { addr = 0x801AD2CC, type = "func", source = "Waits for the find message to close, then ends the field action." }
-AreaAction_RunReact = { addr = 0x801AD35C, type = "func", source = "Runs the reaction step of a field action by the actor's step." }
+AreaAction_UpdateReact = { addr = 0x801AD35C, type = "func", source = "Runs the reaction step of a field action by the actor's step." }
 AreaAction_React = { addr = 0x801AD3B4, type = "func", source = "The actor reacts to the field action, then the action ends." }
 AreaAction_None = { addr = 0x801AD44C, type = "func", source = "A field action that only clears the pending flag." }
-AreaAction_RunAltSteps = { addr = 0x801AD46C, type = "func", source = "Runs the alternate field action step table by the actor's step." }
+AreaAction_UpdateAltSteps = { addr = 0x801AD46C, type = "func", source = "Runs the alternate field action step table by the actor's step." }
 AreaAction_RollAltStep = { addr = 0x801AD4DC, type = "func", source = "Step 0 of the alternate field action: rolls for a find." }
 AreaAction_None_801AD69C = { addr = 0x801AD69C, type = "func", source = "A field action that only clears the pending flag; a second copy of AreaAction_None." }
-AreaAction_RunFadeSteps = { addr = 0x801AD6BC, type = "func", source = "Runs the fading field action step table by the actor's step." }
+AreaAction_UpdateFadeSteps = { addr = 0x801AD6BC, type = "func", source = "Runs the fading field action step table by the actor's step." }
 AreaAction_RollFade = { addr = 0x801AD734, type = "func", source = "Step 0 of the fading field action: rolls for a find and darkens the actor's tint." }
 AreaAction_ShowFind = { addr = 0x801AD90C, type = "func", source = "Shows the zenny find message of the fading field action." }
 AreaAction_WaitMessageFade = { addr = 0x801AD9C4, type = "func", source = "Waits for the find message to close, then starts the fade." }
@@ -596,9 +596,9 @@ Area_ClimbDown = { addr = 0x801C5620, type = "func", source = "Lowers the actor 
 Area_ClimbJumpOff = { addr = 0x801C56E4, type = "func", source = "Jumps off the ladder: flips the facing, requests the jump animation, clears the velocity, sets gravity -8 and enters mode 2 at the dismount exit." }
 Actor_ClearVelocity = { addr = 0x801C5798, type = "func", source = "Zeroes the velocity members of the current g_Self (+0x0C, +0x10 and vz) that Actor_ApplyVelocity integrates into x and y." }
 Actor_Move = { addr = 0x801C57B4, type = "func", source = "Adds the running task's velocity (vx, vy, vz) to its position; the field actor step bodies call it every frame." }
-Actor_RunScrollMode = { addr = 0x801C57F4, type = "func", source = "dispatches the scroll script mode byte through its two handlers" }
+Actor_UpdateScrollMode = { addr = 0x801C57F4, type = "func", source = "dispatches the scroll script mode byte through its two handlers" }
 Actor_ScrollModeIdle = { addr = 0x801C5830, type = "func", source = "empty first entry of the scroll mode table" }
-Actor_RunScrollStep = { addr = 0x801C5838, type = "func", source = "dispatches the scroll script step byte through its five handlers" }
+Actor_UpdateScrollStep = { addr = 0x801C5838, type = "func", source = "dispatches the scroll script step byte through its five handlers" }
 Actor_ScrollScriptStep = { addr = 0x801C5874, type = "func", source = "runs the area's scroll script and picks the next scroll step from its result" }
 Actor_ScrollStepPan = { addr = 0x801C5BB8, type = "func", source = "pans the camera height by the delta until the camera stops, then reruns the script" }
 Actor_ScrollStepWaitMessage = { addr = 0x801C5C7C, type = "func", source = "returns to step 0 and clears flag 0x20 once the message request ends" }
@@ -653,11 +653,11 @@ D_801C7C5C = { addr = 0x801C7C5C, size = 0x14, source = "Pointers to the five me
 g_ActorTypes = { addr = 0x801C7C70, size = 0x2EC, source = "187 actor handlers, indexed by the type of each active g_SpawnedActors entry by Actor_DispatchAll; they live in the resident image and in the shared, area and scenario windows." }
 g_WorldMapRegions = { addr = 0x801C7F5C, type = "WorldMapRegion", size = 0x134, source = "world map region steps and map points selected by WorldMap_FindRegion" }
 D_801C7F74 = { addr = 0x801C7F74, size = 0x1, alias = true, source = "The first byte of g_WorldMapRegions, the area id WorldMap_FindRegion compares as it scans the region rows." }
-g_ActorScreenSpriteModeHandlers = { addr = 0x801C8090, size = 0xC, source = "The three screen sprite mode handlers Actor_ScreenSpriteRun runs by header.mode." }
+g_ActorScreenSpriteModeHandlers = { addr = 0x801C8090, size = 0xC, source = "The three screen sprite mode handlers Actor_ScreenSpriteUpdate runs by header.mode." }
 s_ActorScreenSpriteScripts = { addr = 0x801C809C, size = 0x8, source = "Scene handler id by entry; Actor_ScreenSpriteStart passes the entry for g_Self->unk_06 to the scene handler dispatcher." }
-g_ActorScreenSpriteTypeHandlers = { addr = 0x801C80A4, size = 0x18, source = "The six type handlers Actor_ScreenSpriteTypeRun runs by the sprite type." }
-g_ActorScreenSpriteDriftModeHandlers = { addr = 0x801C80BC, size = 0xC, source = "The three drifting screen sprite mode handlers Actor_ScreenSpriteDriftRun runs by header.mode." }
-g_ActorScreenSpriteDriftTypeHandlers = { addr = 0x801C80C8, size = 0x18, source = "The six type handlers Actor_ScreenSpriteDriftTypeRun runs by the sprite type." }
+g_ActorScreenSpriteTypeHandlers = { addr = 0x801C80A4, size = 0x18, source = "The six type handlers Actor_ScreenSpriteTypeUpdate runs by the sprite type." }
+g_ActorScreenSpriteDriftModeHandlers = { addr = 0x801C80BC, size = 0xC, source = "The three drifting screen sprite mode handlers Actor_ScreenSpriteDriftUpdate runs by header.mode." }
+g_ActorScreenSpriteDriftTypeHandlers = { addr = 0x801C80C8, size = 0x18, source = "The six type handlers Actor_ScreenSpriteDriftTypeUpdate runs by the sprite type." }
 g_CameraAnglePanModeHandlers = { addr = 0x801C80E0, source = "Indexed by header.mode in Camera_PanAngleRun: start, step, end." }
 g_CameraZoomPanModeHandlers = { addr = 0x801C80EC, source = "Indexed by header.mode in Camera_PanZoomRun: start, step, end." }
 g_ActorTossModeHandlers = { addr = 0x801C80F8, source = "Indexed by header.mode in Actor_TossRun: start, launch, fall, clear." }
@@ -667,12 +667,12 @@ g_ActorAnimOnceModeHandlers = { addr = 0x801C8120, size = 0xC, source = "start, 
 g_ActorRockModeHandlers = { addr = 0x801C812C, source = "The six rock mode handlers (start, wait, roll, settle, end, rest) that Actor_RockRun runs by header.mode." }
 g_ActorProjectileModeHandlers = { addr = 0x801C8144, size = 0x10, source = "start, fly, end, trail modes" }
 g_ActorBlockModeHandlers = { addr = 0x801C8154, source = "The four block mode handlers (start, wait, slide, shatter) that Actor_BlockRun runs by header.mode." }
-g_ActorDebrisModeHandlers = { addr = 0x801C8164, size = 0x18, source = "The six debris mode handlers Actor_DebrisRun runs by header.mode." }
-g_ActorDebrisBurstStepHandlers = { addr = 0x801C817C, size = 0x10, source = "The four burst step handlers Actor_DebrisBurstRun runs by header.step." }
+g_ActorDebrisModeHandlers = { addr = 0x801C8164, size = 0x18, source = "The six debris mode handlers Actor_DebrisUpdate runs by header.mode." }
+g_ActorDebrisBurstStepHandlers = { addr = 0x801C817C, size = 0x10, source = "The four burst step handlers Actor_DebrisBurstUpdate runs by header.step." }
 s_AreaSEIds = { addr = 0x801C818C, size = 0xC, source = "Sound SE id per world id; Actor_DebrisPieceStart scans it from index 8 for the current world id." }
-g_ActorDebrisHopStepHandlers = { addr = 0x801C8198, size = 0x8, source = "The two hop step handlers Actor_DebrisHopRun runs by header.step." }
-g_ActorDebrisRainStepHandlers = { addr = 0x801C81A0, size = 0x10, source = "The four rain step handlers Actor_DebrisRainRun runs by header.step." }
-g_ActorDebrisFallStepHandlers = { addr = 0x801C81B0, size = 0x8, source = "The two fall step handlers Actor_DebrisFallRun runs by header.step." }
+g_ActorDebrisHopStepHandlers = { addr = 0x801C8198, size = 0x8, source = "The two hop step handlers Actor_DebrisHopUpdate runs by header.step." }
+g_ActorDebrisRainStepHandlers = { addr = 0x801C81A0, size = 0x10, source = "The four rain step handlers Actor_DebrisRainUpdate runs by header.step." }
+g_ActorDebrisFallStepHandlers = { addr = 0x801C81B0, size = 0x8, source = "The two fall step handlers Actor_DebrisFallUpdate runs by header.step." }
 g_ActorDebrisDriftStepHandlers = { addr = 0x801C81B8, size = 0x8, source = "The two drift step handlers Actor_DebrisDriftRun runs by header.step." }
 g_ActorFacingCheckModeHandlers = { addr = 0x801C81C0, size = 0xC, source = "The three mode handlers Actor_FacingCheckStart, Actor_FacingCheckMove and Actor_FacingCheckHitRun that Actor_FacingCheckRun runs by g_Self->header.mode." }
 g_ActorValuePopupModeHandlers = { addr = 0x801C81CC, size = 0x10, source = "The four mode handlers Actor_ValuePopupStart, Actor_ValuePopupHold, Actor_ValuePopupFall and Actor_ValuePopupBounce that Actor_ValuePopupRun runs by g_Self->header.mode." }
@@ -770,8 +770,8 @@ D_801CD4AC = { addr = 0x801CD4AC, size = 0x14, source = "The five slot source ro
 D_801CD4C0 = { addr = 0x801CD4C0, size = 0x50, source = "The 20 scene handler pointers per scenario id that Scene_RunScenario runs by handler index." }
 D_801CD510 = { addr = 0x801CD510, size = 0x50, source = "The 20 scene handler pointers per scenario id that func_801C1E3C runs by handler index." }
 s_AreaProbeCellCodes = { addr = 0x801CD560, size = 0x8, source = "0xFF-terminated list of map cell codes probed around a point by Area_CellTestCorners, func_801C476C and func_801C48FC." }
-g_AreaScrollModeHandlers = { addr = 0x801CD568, size = 0x8, source = "the two handlers Actor_RunScrollMode dispatches by the scroll mode byte" }
-g_AreaScrollStepHandlers = { addr = 0x801CD570, size = 0x14, source = "the five handlers Actor_RunScrollStep dispatches by the scroll step byte" }
+g_AreaScrollModeHandlers = { addr = 0x801CD568, size = 0x8, source = "the two handlers Actor_UpdateScrollMode dispatches by the scroll mode byte" }
+g_AreaScrollStepHandlers = { addr = 0x801CD570, size = 0x14, source = "the five handlers Actor_UpdateScrollStep dispatches by the scroll step byte" }
 D_801CD584 = { addr = 0x801CD584, size = 0x38, source = "The 56-byte route step table at 0x801CD584; no matched code reads it." }
 s_EncounterSpawnOffsets = { addr = 0x801CD5BC, size = 0x64, source = "49 s8 x, y pairs around the party that Area_EncounterPlaceEnemies searches for a spawn position." }
 D_801CD5BD = { addr = 0x801CD5BD, alias = true, source = "s_EncounterSpawnOffsets +0x1, the y half of the first GameDelta pair (#379)" }

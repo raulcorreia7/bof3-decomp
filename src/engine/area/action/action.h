@@ -12,7 +12,7 @@
 /* func_801ACE10 */
 void AreaAction_Run(s32 step_index);
 /* func_801ACEBC */
-void AreaAction_RunSteps(void);
+void AreaAction_UpdateSteps(void);
 /* func_801ACF2C */
 void AreaAction_RollStep(void);
 /* func_801AD0EC */
@@ -24,19 +24,19 @@ void AreaAction_End(void);
 /* func_801AD2CC */
 void AreaAction_WaitMessage(void);
 /* func_801AD35C */
-void AreaAction_RunReact(void);
+void AreaAction_UpdateReact(void);
 /* func_801AD3B4 */
 void AreaAction_React(void);
 /* func_801AD44C */
 void AreaAction_None(void);
 /* func_801AD46C */
-void AreaAction_RunAltSteps(void);
+void AreaAction_UpdateAltSteps(void);
 /* func_801AD4DC */
 void AreaAction_RollAltStep(void);
 /* func_801AD69C */
 void AreaAction_None_801AD69C(void);
 /* func_801AD6BC */
-void AreaAction_RunFadeSteps(void);
+void AreaAction_UpdateFadeSteps(void);
 /* func_801AD734 */
 void AreaAction_RollFade(void);
 /* func_801AD90C */

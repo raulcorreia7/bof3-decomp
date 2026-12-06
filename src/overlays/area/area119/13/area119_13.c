@@ -5,7 +5,7 @@ static void Area_HugeSlugDrawSlide(void);
 static void Area_HugeSlugDrawColumn(s32 steps);
 
 /* func_801F2C04 */
-MATCH static s32 Area_HugeSlugShakeRun(void) {
+MATCH static s32 Area_HugeSlugShakeUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F45C4 + 0x8, SELF(Actor)->header.mode);
 }
 
@@ -127,7 +127,7 @@ MATCH static void Area_HugeSlugShakeRepeat(void) {
 }
 
 /* func_801F2E98 */
-MATCH static void Area_HugeSlugSlideRun(void) {
+MATCH static void Area_HugeSlugSlideUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F45C4 + 0x28, SELF(Actor)->header.step);
 }
 
@@ -256,7 +256,7 @@ MATCH static void Area_HugeSlugDrawSlide(void) {
 }
 
 /* func_801F358C */
-MATCH static void Area_HugeSlugRaysRun(void) {
+MATCH static void Area_HugeSlugRaysUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F45C4 + 0x40, SELF(Actor)->header.step);
 }
 
@@ -374,7 +374,7 @@ MATCH void Area_HugeSlugDrawRays(s32 level) {
 }
 
 /* func_801F3AFC */
-MATCH static void Area_HugeSlugSpawnRun(void) {
+MATCH static void Area_HugeSlugSpawnUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F45C4 + 0x48, SELF(Actor)->header.step);
 }
 
@@ -413,7 +413,7 @@ MATCH static void Area_HugeSlugSpawnStep(void) {
 }
 
 /* func_801F3D08 */
-MATCH static void Area_HugeSlugColumnRun(void) {
+MATCH static void Area_HugeSlugColumnUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F45C4 + 0x70, SELF(Actor)->header.step);
 }
 

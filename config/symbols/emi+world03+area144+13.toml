@@ -1,6 +1,6 @@
 ["emi/world03/area144/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_DragnierPanesRun = { addr = 0x801F2C04, type = "func", source = "Dispatches the pane effect's mode routines; port routine at the same address as evidence" }
+Area_DragnierPanesUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the pane effect's mode routines; port routine at the same address as evidence" }
 Area_DragnierStart = { addr = 0x801F2C48, type = "func", source = "saves the draw flags, sets the pane draw flags and starts the panes" }
 Area_DragnierFadeWhenSettled = { addr = 0x801F2CA4, type = "func", source = "when the panes stop stepping fades them and plays the sound" }
 Area_DragnierWaitPanes = { addr = 0x801F2CFC, type = "func", source = "waits for the panes to stop stepping" }
@@ -17,4 +17,4 @@ Area_PickSceneScript = { addr = 0x801F3818, type = "func", source = "picks the s
 Area_AnswerPickScript = { addr = 0x801F3CE4, type = "func", source = "armed selection picks the script variable value" }
 Area_AnswerDropIn = { addr = 0x801F3D14, type = "func", source = "answer starts the drop-in party setup and the scenario step" }
 D_801F3E60 = { addr = 0x801F3E60, type = "u16", alias = true, source = "Sound effect ids func_801F34FC plays in turn; inside the D_801F3D80 table." }
-g_AreaDragnierPanesModeHandlers = { addr = 0x801F3E68, source = "table Area_DragnierPanesRun dispatches by its mode, step or sub-step index" }
+g_AreaDragnierPanesModeHandlers = { addr = 0x801F3E68, source = "table Area_DragnierPanesUpdate dispatches by its mode, step or sub-step index" }
