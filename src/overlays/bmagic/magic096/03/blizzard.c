@@ -1,6 +1,8 @@
 /* magic096: one source file; the bytes show no boundary inside this image. */
 #include "magic096_03.h"
 
+static const StepHandlers5 D_801EEC10;
+
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 static void BMagic_BlizzardTargetCenter(void);
@@ -55,7 +57,7 @@ MATCH static void BMagic_BlizzardHit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEEE4 */
-MATCH void BMagic_BlizzardShardUpdate(void) {
+MATCH static void BMagic_BlizzardShardUpdate(void) {
     StepHandlers5 handlers = D_801EEC10;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -71,7 +73,7 @@ MATCH void BMagic_BlizzardShardUpdate(void) {
 }
 
 /* func_801EEFB8 */
-MATCH void BMagic_BlizzardShardStart(void) {
+MATCH static void BMagic_BlizzardShardStart(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -138,7 +140,7 @@ MATCH void BMagic_BlizzardShardStart(void) {
 }
 
 /* func_801EF2CC */
-MATCH void BMagic_BlizzardShardGrow(void) {
+MATCH static void BMagic_BlizzardShardGrow(void) {
     SELF(PartyMember)->arg.count += 2;
     SELF(PartyMember)->timer += 2;
     if (SELF(PartyMember)->arg.count == g_BMagicBlizzardShardGrowLimits[SELF(PartyMember)->pick.variant]) {
@@ -336,4 +338,4 @@ MATCH static void BMagic_BlizzardTargetCenter(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = MAGIC096_SUM_Z / MAGIC096_SUM_COUNT;
 }
 
-const StepHandlers5 D_801EEC10 = {{BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep, Effect_CountDownAndEnd}};
+static const StepHandlers5 D_801EEC10 = {{BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep, Effect_CountDownAndEnd}};

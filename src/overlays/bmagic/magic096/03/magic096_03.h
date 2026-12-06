@@ -11,8 +11,6 @@
 #define MAGIC096_SUM_Z     g_ScratchPad.cells.words[2]
 #define MAGIC096_SUM_COUNT g_ScratchPad.cells.words[3]
 
-extern const StepHandlers5 D_801EEC10;
-
 /* The x and y offset from the battler each spawned effect starts at, one row per effect index (byte 0x04). */
 extern Offset2 D_801F0408[];
 /* D_801F0488 */
@@ -20,8 +18,6 @@ extern u8      g_BMagicBlizzardShardGrowLimits[];
 /* One byte per spawned effect. */
 extern u8      D_801F0498[];
 
-void BMagic_BlizzardShardGrow(void);
-void BMagic_BlizzardShardStart(void);
 void Effect_CountDownAndEnd(void);
 void Effect_CountDownTickerAndStep(void);
 void Effect_CountDownTimerStep(void);
