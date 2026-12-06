@@ -213,6 +213,10 @@ Known compiler residuals:
 | `exe/slus_004_22@0x80162B08`                                                             | The zero-slot arm loads `v0 = 1`, and GCC's delay-slot reorganization moves the common return into the jump delay slot. The pinned GCC's raw assembly contains the `li`, so maspsx and ASPSX do not cause it. |
 | SLUS stream decoder: `func_80164028`, `func_80164064`, `func_801642CC`, `LZ77_CopyBytes` | No exact C match under GCC 2.8.0, 2.8.1 or 2.95.2 profiles. The `.c` files link the split assembly and keep the C89 model behind `HAND_ASM`.                                                                  |
 
+### maspsx patch
+
+`tools/patches/maspsx-delay-nop.patch` changes `third_party/maspsx` (upstream mkst/maspsx at `2ef6e9c`, which has nothing newer). When `div` is followed by a branch on the quotient and then `multu`, upstream drops the branch's delay-slot `nop`, so `multu` fills the slot. Retail ASPSX 2.56 emits `mflo, nop, bgtz, nop, multu`: see `emi/battle/battle/03@0x801E5E2C` (`Battle_StartDamageNumber`). `tools/setup.sh` applies it through `tools/maspsx_patch.sh` (safe to run again), and `tools/cc.py` stops with a pointer to that script when it is missing. `tools/tests/test_maspsx_patch.py` covers it. It should go upstream; the submodule URL and pin stay unchanged.
+
 ### Compiler wrapper
 
 `tools/cc.py` is the one compiler driver. It runs GCC 2.7.2 PSX, translates the assembly through

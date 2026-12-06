@@ -53,6 +53,8 @@ GCC = os.environ.get("PSX_GCC") or f"{ROOT}/toolchains/gcc-2.7.2-psx/gcc"
 GCC_DIR = os.path.dirname(os.path.realpath(GCC))
 AS = f"{ROOT}/bin/internal/binutils/as"
 MASPSX = f"{ROOT}/third_party/maspsx/maspsx.py"
+#: Text tools/patches/maspsx-delay-nop.patch adds; its absence means setup has not applied the patches.
+MASPSX_PATCHED = "DEBUG: branch/jump"
 #: INCLUDE_ASM pulls split assembly in through the assembler, which `gcc -MM` cannot see.
 ASM_INCLUDE = re.compile(r'^\s*\.include "([^"]+/[^"]+\.s)"', re.M)
 #: An assembler include statement in the preprocessed C text; its path may be split across
@@ -171,6 +173,13 @@ def maspsx(args, text):
     import importlib.util
     import io
 
+    with open(
+        os.path.join(os.path.dirname(MASPSX), "maspsx", "__init__.py"), encoding="utf-8"
+    ) as src:
+        if MASPSX_PATCHED not in src.read():
+            sys.exit(
+                "cc: third_party/maspsx lacks tools/patches; run tools/setup.sh (or tools/maspsx_patch.sh)"
+            )
     sys.path.insert(0, os.path.dirname(MASPSX))
     spec = importlib.util.spec_from_file_location("maspsx_cli", MASPSX)
     module = importlib.util.module_from_spec(spec)

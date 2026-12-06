@@ -1,0 +1,11 @@
+--- a/maspsx/__init__.py
++++ b/maspsx/__init__.py
+@@ -901,6 +901,8 @@
+                                         expand_move(inst),
+                                     ]
+                                 )
++                                if op in branch_mnemonics or op in jump_mnemonics:
++                                    res.append("nop  # DEBUG: branch/jump")
+                             else:
+                                 if op in branch_mnemonics or op in jump_mnemonics:
+                                     res.extend(
