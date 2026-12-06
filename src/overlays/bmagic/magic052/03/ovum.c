@@ -1,9 +1,9 @@
 /* magic052: one source file; the bytes show no boundary inside this image. */
 #include "magic052_03.h"
 
-void BMagic_OvumChildRun(void);
+void BMagic_OvumChildUpdate(void);
 
-void BMagic_OvumChildRun(void);
+void BMagic_OvumChildUpdate(void);
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
@@ -58,12 +58,12 @@ MATCH static void BMagic_OvumEnd(void) {
 MATCH void func_801EEE94(void) {
     Callback handlers[2];
 
-    handlers[0] = BMagic_OvumChildRun;
+    handlers[0] = BMagic_OvumChildUpdate;
     handlers[SELF(PartyMember)->header.mode]();
 }
 
 /* func_801EEEE0 */
-MATCH void BMagic_OvumChildRun(void) {
+MATCH void BMagic_OvumChildUpdate(void) {
     StepHandlers3 handlers = g_BMagicOvumChildStepHandlers;
 
     g_Scripts = BATTLE_SCRIPT_TABLE;

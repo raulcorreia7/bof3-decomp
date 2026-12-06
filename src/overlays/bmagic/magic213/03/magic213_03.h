@@ -15,7 +15,7 @@ extern BattleEffect D_801EF8C0[];
 #define BMAGIC_EFFECT_COUNT         64
 #define BMAGIC_EFFECT_SETUP_HANDLER BMagic_NotingStart
 #define BMAGIC_EFFECT_START_HANDLER Effect_StartOnZeroTick
-#define BMAGIC_EFFECT_SLOT_STEP     BMagic_NotingSparkleRun
+#define BMAGIC_EFFECT_SLOT_STEP     BMagic_NotingSparkleUpdate
 
 void BMagic_NotingSparkleDraw(void);
 void BMagic_NotingSparkleEnd(void);

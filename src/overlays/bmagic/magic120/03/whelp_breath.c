@@ -258,7 +258,7 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-#include "overlays/bmagic/shared/BMagic_RunStep.h"
+#include "overlays/bmagic/shared/BMagic_UpdateStep.h"
 
 /* Actor step 0: sets the actor up and, by its role, picks its script and its next step. */
 /* func_801EFDD4 */

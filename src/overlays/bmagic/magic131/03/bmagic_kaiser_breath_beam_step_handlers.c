@@ -2,7 +2,7 @@
 
 Callback g_BMagicKaiserBreathBeamStepHandlers[3] = {BMagic_KaiserBreathBeamStart, BMagic_KaiserBreathBeamGrow, BMagic_KaiserBreathBeamEnd};
 
-Callback g_BMagicKaiserBreathParticleModeHandlers[2] = {BMagic_KaiserBreathRunOrb, BMagic_KaiserBreathRunSpark};
+Callback g_BMagicKaiserBreathParticleModeHandlers[2] = {BMagic_KaiserBreathUpdateOrb, BMagic_KaiserBreathUpdateSpark};
 
 u8 g_BMagicKaiserBreathOrbPhases[16] = {0x1E, 0x00, 0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x07, 0x08, 0x09, 0x0A, 0x00, 0x00, 0x00, 0x00};
 

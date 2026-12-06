@@ -12,7 +12,7 @@ BMagic_KyrieTask = { addr = 0x801EEC14, type = "func", source = "Kyrie effect ro
 BMagic_KyrieStart = { addr = 0x801EED1C, type = "func", source = "Kyrie effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEF18, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic105 (Kyrie)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF78, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic105." }
-BMagic_KyrieOrbRun = { addr = 0x801EEFBC, type = "func", source = "Runs the orb's step handler, then sets the matrix and draws the orb in magic105 (Kyrie)." }
+BMagic_KyrieOrbUpdate = { addr = 0x801EEFBC, type = "func", source = "Runs the orb's step handler, then sets the matrix and draws the orb in magic105 (Kyrie)." }
 BMagic_KyrieOrbPlace = { addr = 0x801EF06C, type = "func", source = "Puts the orb at the active battler's position in magic105 (Kyrie)." }
 BMagic_KyrieOrbEmit = { addr = 0x801EF124, type = "func", source = "Kyrie effect routine: orb emit. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_KyrieOrbHold = { addr = 0x801EF250, type = "func", source = "Kyrie effect routine: orb hold. Role read from the body, with the port's routine at the same address as evidence." }
@@ -20,10 +20,10 @@ Effect_TickOnZeroTick = { addr = 0x801EF2A0, type = "func", source = "When the e
 BMagic_KyrieOrbSetMatrix = { addr = 0x801EF2F0, type = "func", source = "Pushes the orb's rotation and position as the GTE matrix in magic105 (Kyrie)." }
 BMagic_KyrieDrawOrb = { addr = 0x801EF3A0, type = "func", source = "Kyrie effect routine: draw orb. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectModeAt11 = { addr = 0x801EF880, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 11." }
-BMagic_KyrieMoteRun = { addr = 0x801EF8C4, type = "func", source = "Kyrie effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_KyrieMoteUpdate = { addr = 0x801EF8C4, type = "func", source = "Kyrie effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_KyrieMoteStart = { addr = 0x801EF930, type = "func", source = "Kyrie effect routine: mote start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_KyrieMoteDrift = { addr = 0x801EFB68, type = "func", source = "Kyrie effect routine: mote drift. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801EFC8C, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic105 (Kyrie)." }
 BMagic_KyrieMoteDraw = { addr = 0x801EFCF0, type = "func", source = "Draws the mote as a shaded sprite primitive in magic105 (Kyrie)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0048, source = "Handlers of magic105 (Kyrie), run by header.mode (byte 0x01)." }
-g_BMagicKyrieMoteStepHandlers = { addr = 0x801F0078, source = "table BMagic_KyrieMoteRun dispatches by its mode, step or sub-step index" }
+g_BMagicKyrieMoteStepHandlers = { addr = 0x801F0078, source = "table BMagic_KyrieMoteUpdate dispatches by its mode, step or sub-step index" }

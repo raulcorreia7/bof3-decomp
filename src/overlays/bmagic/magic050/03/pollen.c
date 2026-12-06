@@ -79,7 +79,7 @@ MATCH static void BMagic_PollenSounds(void) {
 static void BMagic_PollenMoteDrawSparks(void);
 
 /* func_801EEF4C */
-MATCH static void BMagic_PollenMoteRun(void) {
+MATCH static void BMagic_PollenMoteUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicPollenMoteStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Battle_ProjectRange();

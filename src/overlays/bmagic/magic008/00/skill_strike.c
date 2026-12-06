@@ -655,7 +655,7 @@ MATCH static void Effect_End_801F1274(void) {
 }
 
 /* func_801F1294 */
-MATCH void BMagic_SkillStrikeTwoBlowsRun(void) {
+MATCH void BMagic_SkillStrikeTwoBlowsUpdate(void) {
     StepHandlers7 handlers;
 
     handlers = g_BMagicSkillStrikeTwoBlowsStepHandlers;

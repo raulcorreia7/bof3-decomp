@@ -83,7 +83,7 @@ MATCH static void BMagic_MyollnirEnd(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
 
 /* func_801EF264 */
-MATCH static void BMagic_MyollnirBoltRun(void) {
+MATCH static void BMagic_MyollnirBoltUpdate(void) {
     g_BMagicMyollnirBoltStepHandlers[SELF(PartyMember)->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0) {
@@ -131,7 +131,7 @@ MATCH static void func_801EF44C(void) {
 }
 
 /* func_801EF4C4 */
-MATCH static void BMagic_MyollnirOrbRun(void) {
+MATCH static void BMagic_MyollnirOrbUpdate(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -330,7 +330,7 @@ MATCH void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask)
 }
 
 /* func_801F0008 */
-MATCH static void BMagic_MyollnirRingRun(void) {
+MATCH static void BMagic_MyollnirRingUpdate(void) {
     g_BMagicMyollnirRingStepHandlers[SELF(PartyMember)->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0) {

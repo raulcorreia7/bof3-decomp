@@ -10,7 +10,7 @@ MATCH static void BMagic_NotingRun(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801EF9F4, BMagic_NotingQuadRun);
+    BMAGIC_RUN_EFFECT_SLOTS(D_801EF9F4, BMagic_NotingQuadUpdate);
 }
 
 /* func_801EED18 */
@@ -73,7 +73,7 @@ MATCH static void BMagic_NotingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF090 */
-MATCH static void BMagic_NotingTargetRun(void) {
+MATCH static void BMagic_NotingTargetUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicNotingTargetStepHandlers, step, g_Self);
 }
 
@@ -115,7 +115,7 @@ MATCH static void BMagic_NotingTargetStart(void) {
 #include "overlays/bmagic/shared/Effect_EndOnZeroTick.h"
 
 /* func_801EF2FC */
-MATCH static void BMagic_NotingQuadRun(void) {
+MATCH static void BMagic_NotingQuadUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicNotingQuadModeHandlers, mode, g_Self);
 }
 

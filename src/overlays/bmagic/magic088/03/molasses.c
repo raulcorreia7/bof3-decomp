@@ -166,7 +166,7 @@ MATCH static s32 BMagic_MolassesActionIndex(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF524 */
-MATCH void BMagic_MolassesFanRun(void) {
+MATCH void BMagic_MolassesFanUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicMolassesFanStepHandlers, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_MolassesDrawFan);
 }
@@ -213,7 +213,7 @@ MATCH static void BMagic_MolassesDrawFan(void) {
 }
 
 /* func_801EF900 */
-MATCH void BMagic_MolassesWaveRun(void) {
+MATCH void BMagic_MolassesWaveUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicMolassesWaveStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();

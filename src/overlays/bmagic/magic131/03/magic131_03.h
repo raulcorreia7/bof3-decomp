@@ -115,8 +115,8 @@ void BMagic_KaiserBreathRingsStart(void);
 void BMagic_KaiserBreathBeamEnd(void);
 void BMagic_KaiserBreathBeamGrow(void);
 void BMagic_KaiserBreathBeamStart(void);
-void BMagic_KaiserBreathRunOrb(void);
-void BMagic_KaiserBreathRunSpark(void);
+void BMagic_KaiserBreathUpdateOrb(void);
+void BMagic_KaiserBreathUpdateSpark(void);
 void BMagic_KaiserBreathOrbEnd(void);
 void BMagic_KaiserBreathOrbGrow(void);
 void BMagic_KaiserBreathOrbStart(void);
@@ -125,8 +125,8 @@ void BMagic_KaiserBreathSparkGrow(void);
 void BMagic_KaiserBreathSparkStart(void);
 
 void BMagic_KaiserBreathRunBeam(void);
-void BMagic_KaiserBreathRunDragon(void);
-void BMagic_KaiserBreathRunFlash(void);
+void BMagic_KaiserBreathUpdateDragon(void);
+void BMagic_KaiserBreathUpdateFlash(void);
 void BMagic_KaiserBreathRunRings(void);
 
 #endif
