@@ -49,17 +49,11 @@ ASSERT_SIZE(ShadowBreathMote, 0x20);
 #define BMAGIC_EFFECT_COUNT 128
 
 /* D_801F1268 */
-extern Callback         g_BMagicShadowBreathGlowStepHandlers[];
 /* D_801F1278 */
-extern Callback         g_BMagicShadowBreathPillarStepHandlers[];
 /* D_801F1288 */
-extern Callback         g_BMagicShadowBreathOrbStepHandlers[];
 /* D_801F1298 */
-extern BMagicTint       g_BMagicShadowBreathOrbTints[];
 /* D_801F12A8 */
-extern Callback         g_BMagicShadowBreathMoteModeHandlers[];
 /* D_801F12AC */
-extern Callback         g_BMagicShadowBreathMoteStepHandlers[];
 /* D_801F12BC */
 extern ShadowBreathMote g_BMagicShadowBreathMotes[];
 /* D_801F22BC */
@@ -67,21 +61,10 @@ extern PartyMember*     g_BMagicShadowBreathMote;
 /* The current record as a mote: g_BMagicShadowBreathMote points into g_BMagicShadowBreathMotes. */
 #define MAGIC126_MOTE ((ShadowBreathMote*)g_BMagicShadowBreathMote)
 
-void BMagic_ShadowBreathGlowGrow(void);
 void Effect_CopyBattlerCoords(void);
 void Effect_StepWhileTickUnderTwo(void);
 void Effect_TickOnTimerZero(void);
-void BMagic_ShadowBreathPillarEnd(void);
-void BMagic_ShadowBreathPillarRise(void);
-void BMagic_ShadowBreathPillarStart(void);
 void Effect_CountUpTimersAndStep(void);
-void BMagic_ShadowBreathOrbBurst(void);
-void BMagic_ShadowBreathOrbSeek(void);
-void BMagic_ShadowBreathOrbStart(void);
 void Effect_TickOnTimerNegative(void);
-void BMagic_ShadowBreathMoteAccelerate(void);
-void BMagic_ShadowBreathMoteEnd(void);
-void BMagic_ShadowBreathMoteRise(void);
-void BMagic_ShadowBreathMoteStart(void);
 
 #endif
