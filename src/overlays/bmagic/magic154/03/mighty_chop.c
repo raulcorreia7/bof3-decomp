@@ -207,4 +207,7 @@ MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
-StepHandlers4 g_BMagicMightyChopCopyStepHandlers = {{Effect_SetDuration, BMagic_MightyChopCopyPlay, Effect_LowerTickerStepOnReady, Effect_End}};
+const StepHandlers4 g_BMagicMightyChopCopyStepHandlers = {{Effect_SetDuration, BMagic_MightyChopCopyPlay, Effect_LowerTickerStepOnReady, Effect_End}};
+
+Callback g_BMagicEffectModeHandlers[6] = {BMagic_MightyChopBladeUpdate, BMagic_MightyChopCopyUpdate,  BMagic_MightyChopBladeStart,
+                                          BMagic_MightyChopBladeGrow,   BMagic_MightyChopBladeShrink, func_801EF454};

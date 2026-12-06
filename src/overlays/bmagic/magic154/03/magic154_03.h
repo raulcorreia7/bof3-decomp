@@ -8,7 +8,7 @@
 extern StepHandlers4 D_801EEC04;
 
 /* D_801EEC14 */
-extern StepHandlers4 g_BMagicMightyChopCopyStepHandlers;
+extern const StepHandlers4 g_BMagicMightyChopCopyStepHandlers;
 
 void BMagic_MightyChopBladeGrow(void);
 void BMagic_MightyChopBladeUpdate(void);
