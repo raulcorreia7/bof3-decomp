@@ -631,7 +631,7 @@ MATCH void func_8015642C(u8* obj, s32 x, s32 y) {
     } else {
         order = g_AreaDrawMode;
     }
-    index                             = (FIELD(u8, obj, 3u) & 0xF) - 1;
+    index                             = (obj[3] & 0xF) - 1;
     *(s32*)(g_ScratchPad.cells.bytes) = (x - 0x81) << 7;
     g_ScratchPad.cells.words[1]       = (y - 0x80) << 7;
     sampled_z                         = -((s16)Area_HeightSample((x - 1) << 0x10, y << 0x10) / 2);
