@@ -223,10 +223,10 @@ MATCH void Fishing_CopyPlayerAnim(void) {
     SELF(Actor)->unk_49         = g_Game.members[0].unk_49;
     SELF(Actor)->unk_4A         = g_Game.members[0].unk_4A;
     SELF(Actor)->script_record  = g_Game.members[0].unk_4B;
-    *(s32*)&SELF(Actor)->script = g_Game.members[0].unk_50;
-    *(s32*)(SELF(u8) + 0x54)    = g_Game.members[0].unk_54;
-    *(u16*)(SELF(u8) + 0x58)    = g_Game.members[0].unk_58;
-    *(u16*)(SELF(u8) + 0x5A)    = g_Game.members[0].unk_5A;
+    SELF(Actor)->script         = (u8*)g_Game.members[0].unk_50;
+    SELF(Actor)->range_54.raw  = g_Game.members[0].unk_54;
+    SELF(Actor)->script_pc   = g_Game.members[0].unk_58;
+    SELF(Actor)->frame_cells  = g_Game.members[0].unk_5A;
     Area_AddActor();
 }
 
@@ -2780,9 +2780,9 @@ MATCH static void Fishing_ClampHUDMarkers(s8 panel_type) {
     }
 
     if ((panel_type & BYTE_MASK) == 0) {
-        Fishing_DrawFishArrow(*(s16*)(SELF_BYTES + 0x10u), 0xB3, 0, 1u);
+        Fishing_DrawFishArrow(SELF(FishingState)->cursor_10, 0xB3, 0, 1u);
     } else {
-        Fishing_DrawFishArrow(*(s16*)(SELF_BYTES + 0x10u), 0xB3, 1, 1u);
+        Fishing_DrawFishArrow(SELF(FishingState)->cursor_10, 0xB3, 1, 1u);
     }
 }
 
@@ -3766,13 +3766,12 @@ MATCH void Fishing_ReadyBegin(void) {
     Fishing_SelectGear();
 
     g_FishingHookedFish      = GAME_NONE;
-    /* FAKE: typed word stores let the scheduler hoist the later byte store; retail keeps them in order. */
-    *(u32*)(SELF(u8) + 0x0C) = 0;
-    *(u32*)(SELF(u8) + 0x10) = 0;
-    *(u32*)(SELF(u8) + 0x14) = 0;
-    *(u32*)(SELF(u8) + 0x18) = 0;
-    *(u32*)(SELF(u8) + 0x1C) = 0;
-    *(u32*)(SELF(u8) + 0x20) = 0;
+    SELF(Actor)->vel.x       = 0;
+    SELF(Actor)->vel.y       = 0;
+    SELF(Actor)->vel.z       = 0;
+    SELF(Actor)->args[0]     = 0;
+    SELF(Actor)->args[1]     = 0;
+    SELF(Actor)->gravity     = 0;
     SELF(Actor)->timer       = 0;
 
     mode = (g_FishingEquipment.lure_id && g_FishingEquipment.rod_id) ? 0 : 6;
