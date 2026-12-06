@@ -5,7 +5,7 @@ MATCH static void Effect_SpreadAlongAngleAndClear(void) {
     s16* angle_cell;
     u8   count;
 
-    angle_cell = &D_1F800004;
+    angle_cell = &g_ScratchPad.cells.words[1];
     phase      = SELF(PartyMember)->param.timer & 0xF;
     SELF(PartyMember)->vars[0] += 1;
     *angle_cell                    = phase << 8;

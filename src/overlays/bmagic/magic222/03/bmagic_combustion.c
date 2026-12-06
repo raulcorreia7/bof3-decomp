@@ -11,7 +11,7 @@ MATCH void BMagic_CombustionSparkFly(void) {
     s32          velocity;
 
     task       = SELF(PartyMember);
-    angle_cell = &D_1F800004;
+    angle_cell = &g_ScratchPad.cells.halves[2];
     direction  = task->param.timer;
     task->vars[0] += 1;
     *angle_cell                    = direction << 9;
@@ -30,7 +30,7 @@ MATCH void BMagic_CombustionSparkEnd(void) {
     s32  phase;
     u8   count;
 
-    angle_cell = &D_1F800004;
+    angle_cell = &g_ScratchPad.cells.halves[2];
     phase      = SELF(PartyMember)->param.timer;
     SELF(PartyMember)->vars[0] += 1;
     *angle_cell                    = phase << 9;

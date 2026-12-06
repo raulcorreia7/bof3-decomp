@@ -322,7 +322,7 @@ MATCH void BMagic_MindSwordSparkStart(void) {
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         phase                                   = SELF(PartyMember)->param.timer;
-        angle_cell                              = &D_1F800008;
+        angle_cell                              = &g_ScratchPad.cells.halves[4];
         *angle_cell                             = phase << 9;
         actor                                   = g_Battle.selected_actor;
         SELF(PartyMember)->pos.x.fixed          = actor->pos.x.fixed + FIXED_MUL(rcos((s16)(phase << 9)), 0xC000);

@@ -275,7 +275,7 @@ MATCH static void BMagic_TemptationDrawFlash(void) {
     prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
     SetSemiTrans(prim, SELF(PartyMember)->param.timer);
-    shade  = &D_1F80000C;
+    shade  = &g_ScratchPad.cells.words[3];
     *shade = SELF(PartyMember)->timer * 15 + 15;
     setXYWH(prim, 0, 0, 319, 239);
     setRGB0(prim, *shade, *shade, *shade);

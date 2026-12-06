@@ -71,13 +71,13 @@ MATCH void Scene_DrawBandLines(void) {
     vec                       = (s16*)g_ScratchPadVectors;
     d[0]                      = 0x40;
     D_1F800004                = ((SELF(SceneBandEffect)->ticker + 2) & 0xF) << 8;
-    D_1F80000C                = SELF(SceneBandEffect)->band;
+    g_ScratchPad.cells.words[3]                = SELF(SceneBandEffect)->band;
     i                         = 1;
-    D_1F800008                = RANDOM_MASK(0x3F);
+    g_ScratchPad.cells.words[2]                = RANDOM_MASK(0x3F);
     vec[0]                    = 0;
     g_ScratchPadVectors[0].vy = FIXED_MUL(rsin(D_1F800004), d[0]);
     g_ScratchPadVectors[0].vz = 0;
-    if (i < D_1F80000C) {
+    if (i < g_ScratchPad.cells.words[3]) {
         cell = d + 1;
         do {
             GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));

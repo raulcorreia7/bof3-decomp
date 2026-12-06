@@ -1,9 +1,9 @@
 /* The scene party setup. */
 #include "engine/game/00/game_00.h"
 
-#define SP_VALUES ((u8*)&D_1F800004 - 4)
-#define SP_SLOTS  ((u8*)&D_1F800004)
-#define SP_TAKEN  ((u8*)&D_1F800008)
+#define SP_VALUES ((u8*)&g_ScratchPad.cells.bytes[4] - 4)
+#define SP_SLOTS  ((u8*)&g_ScratchPad.cells.bytes[4])
+#define SP_TAKEN  ((u8*)&g_ScratchPad.cells.halves[4])
 
 MATCH s32 Scene_SetupParty(u32 scene) {
     u8** lists;

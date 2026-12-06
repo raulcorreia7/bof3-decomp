@@ -766,7 +766,7 @@ MATCH void BMagic_KaiserBreathOrbStart(void) {
     u8   phase;
 
     phase                                     = g_BMagicKaiserBreathOrbPhases[g_BMagicKaiserBreathParticle->unk_07];
-    angle_cell                                = &D_1F800006;
+    angle_cell                                = &g_ScratchPad.cells.halves[3];
     *angle_cell                               = phase << 7;
     g_BMagicKaiserBreathParticle->pos.x.fixed = g_AreaScrollTargetX + ((rsin(phase << 7) << 6) >> 3);
     g_BMagicKaiserBreathParticle->pos.y.fixed = g_AreaScrollTargetY + ((rcos(*angle_cell) << 6) >> 3);
@@ -817,7 +817,7 @@ MATCH void BMagic_KaiserBreathSparkStart(void) {
     u8   phase;
 
     phase                                     = g_BMagicKaiserBreathSparkPhases[g_BMagicKaiserBreathParticle->unk_07];
-    angle_cell                                = &D_1F800006;
+    angle_cell                                = &g_ScratchPad.cells.halves[3];
     *angle_cell                               = phase << 6;
     g_BMagicKaiserBreathParticle->pos.x.fixed = g_AreaScrollTargetX + ((rsin(phase << 6) << 6) >> 3);
     g_BMagicKaiserBreathParticle->pos.y.fixed = g_AreaScrollTargetY + ((rcos(*angle_cell) << 6) >> 3);

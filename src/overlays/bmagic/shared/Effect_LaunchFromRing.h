@@ -8,7 +8,7 @@ MATCH void Effect_LaunchFromRing(void) {
     s32          dy;
 
     if (--SELF(PartyMember)->arg.count == 0) {
-        angle_cell                     = &D_1F800004;
+        angle_cell                     = &g_ScratchPad.cells.words[1];
         angle                          = SELF(PartyMember)->param.timer & 0x1F;
         *angle_cell                    = angle << 7;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rsin(angle << 7) * 0xB0) >> 3);

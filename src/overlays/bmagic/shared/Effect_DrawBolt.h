@@ -17,13 +17,13 @@ MATCH void Effect_DrawBolt(void) {
     vec                       = g_ScratchPadVectorHalves;
     d[0]                      = BOLT_RADIUS;
     D_1F800004                = ((SELF(PartyMember)->param.timer + 2) & 0xF) << 8;
-    D_1F80000C                = SELF(PartyMember)->timer;
+    g_ScratchPad.cells.words[3]                = SELF(PartyMember)->timer;
     i                         = 1;
     D_1F800008                = RANDOM_MASK(0x3F);
     vec[0]                    = 0;
     g_ScratchPadVectors[0].vy = FIXED_MUL(rsin(D_1F800004), d[0]);
     g_ScratchPadVectors[0].vz = 0;
-    if (i < D_1F80000C) {
+    if (i < g_ScratchPad.cells.words[3]) {
         point = vec;
         cell  = d + 1;
         do {

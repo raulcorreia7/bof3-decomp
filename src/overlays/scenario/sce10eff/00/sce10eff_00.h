@@ -65,8 +65,6 @@ ASSERT_SIZE(SceneBandEffect, 0x40);
 
 /* Data, in address order. */
 extern s32              D_1F800004;
-extern s32              D_1F800008;
-extern s32              D_1F80000C;
 /* D_801D2708 */
 extern Callback         g_SceneBandEffectStates[SCN_EFFECT_STATE_STEP_COUNT];
 /* D_801D2714 */
