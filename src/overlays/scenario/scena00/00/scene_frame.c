@@ -864,13 +864,13 @@ MATCH static void func_801F89F0(void) {
     SceneEffect* update_work;
     SceneEffect* setup_work;
 
-    setup_work          = SELF(SceneEffect);
-    setup_work->pos.x   = g_PartyActors[0].pos.x.fixed;
-    setup_work->pos.y   = g_AreaFocus.y.fixed;
-    setup_work->pos.z   = g_PartyActors[0].pos.z.fixed;
-    setup_work->angle.x = g_PartyActors[0].angle.x;
-    setup_work->angle.y = g_PartyActors[0].angle.y;
-    setup_work->angle.z = g_PartyActors[0].angle.z;
+    setup_work              = SELF(SceneEffect);
+    setup_work->pos.x       = g_PartyActors[0].pos.x.fixed;
+    setup_work->pos.y       = g_AreaFocus.y.fixed;
+    setup_work->pos.z.fixed = g_PartyActors[0].pos.z.fixed;
+    setup_work->angle.x     = g_PartyActors[0].angle.x;
+    setup_work->angle.y     = g_PartyActors[0].angle.y;
+    setup_work->angle.z     = g_PartyActors[0].angle.z;
     Area_GetRoutePointOffset(deltas, FIELD(u8, setup_work, 0x1Cu));
     update_work                   = SELF(SceneEffect);
     update_work->pos.x            = (update_work->pos.x + deltas[0]);

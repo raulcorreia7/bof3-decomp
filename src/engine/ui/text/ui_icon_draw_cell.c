@@ -2,7 +2,7 @@
 
 /* HAND_ASM: a sprite-quad emitter whose prologue, saved registers and frame the compiler profiles do not reproduce. */
 #if HAND_ASM_MODEL
-/* The 16x16 icon cell at index in the sprite sheet, drawn as a textured quad at (x, y) with the given width, height and shade. */
+/* In: `$a0` cell index, `$a1`/`$a2` position, `$a3` width, stack height and shade. Out: a draw mode and one textured quad (the cell's texture rows and CLUT) queued in the UI layer. */
 HAND_ASM void UI_IconDrawCell(s32 index, s32 x, s32 y, s32 width, s32 height, s32 shade) {
     POLY_FT4* prim;
     u8        slot = index;
