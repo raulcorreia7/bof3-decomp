@@ -196,4 +196,9 @@ MATCH static void func_801EF970(void) {
     EFFECT_DRAW_FULL_SCREEN_QUAD(BMAGIC_LAYER_OVER_BATTLERS);
 }
 
-StepHandlers3 D_801EEC10 = {{func_801EF0C0, func_801EF0F0, Effect_End}};
+const StepHandlers3 D_801EEC10 = {{func_801EF0C0, func_801EF0F0, Effect_End}};
+
+Callback g_BMagicEffectModeHandlers[3] = {func_801EF03C, func_801EF158, func_801EF7F8};
+
+Callback D_801EFAA8[4] = {func_801EF1D4, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+Callback D_801EFAB8[3] = {func_801EF870, Effect_CountUpByTwoAndStep, Effect_TickOnTimerZero_801EF914};
