@@ -320,16 +320,6 @@ typedef s8 (*ActorMovementCallback)(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start,
 extern u8  D_1F800004;
 extern u32 D_1F80000C;
 
-/* One list of the cell ordering table: its first and its last packet. */
-typedef struct AreaCellPacketList {
-    P_TAG* head;
-    P_TAG* tail;
-} AreaCellPacketList;
-
-ASSERT_SIZE(AreaCellPacketList, 0x8);
-
-/* D_80142CC0 as lists: six per grid row. */
-extern AreaCellPacketList g_AreaCellPacketLists[][6];
 /* Retail data below D_80145000 (one declaration each). */
 extern s32                D_80010004;
 extern EMIDecodeContext   D_800327A0[];

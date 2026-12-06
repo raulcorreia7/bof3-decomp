@@ -136,7 +136,6 @@ MATCH void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 c
     u8*    next;
     P_TAG* packet;
     u8*    address;
-    u32    offset;
     u32    limit;
     u32    addend;
     u32    adjust;
@@ -187,10 +186,9 @@ MATCH void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 c
                 if (values[best] != 0) {
                     values[best] = 0;
                     address      = base + best * (size & BYTE_MASK);
-                    offset       = (buffer + 4) * 8 + total * 0x30;
-                    packet       = *(P_TAG**)(D_80142CC4 + offset);
+                    packet       = g_AreaCellPacketLists[total][buffer + 4].tail;
                     setaddr(packet, address);
-                    *(P_TAG**)(D_80142CC4 + offset) = (P_TAG*)address;
+                    g_AreaCellPacketLists[total][buffer + 4].tail = (P_TAG*)address;
                 }
             }
         } else {

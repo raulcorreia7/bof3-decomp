@@ -317,7 +317,6 @@ MATCH void Area_CellAddPrim(s32 x, s32 y, s32 depth, s32 size) {
     u8* cursor;
     u8* next;
     u8* packet;
-    u32 offset;
     u32 limit;
     s32 index;
     s32 value;
@@ -348,11 +347,10 @@ MATCH void Area_CellAddPrim(s32 x, s32 y, s32 depth, s32 size) {
         limit  = g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE;
         next   = cursor + (size & BYTE_MASK);
         if (next < limit) {
-            offset = (g_GfxBufferIndex + 4) * 8 + count * 0x30;
-            packet = *(u8**)(D_80142CC4 + offset);
+            packet = (u8*)g_AreaCellPacketLists[count][g_GfxBufferIndex + 4].tail;
             setaddr(packet, cursor);
-            g_GfxPrimCursor              = next;
-            *(u32*)(D_80142CC4 + offset) = cursor;
+            g_GfxPrimCursor = next;
+            g_AreaCellPacketLists[count][g_GfxBufferIndex + 4].tail = (u32)cursor;
         }
     }
 }
@@ -378,7 +376,6 @@ MATCH void Area_CellDrawLayer(s32 layer) {
     u8*  base;
     u8*  record;
     u8*  end;
-    s32  offset;
     s32  next;
     s32  row;
     s32  index;
@@ -387,12 +384,11 @@ MATCH void Area_CellDrawLayer(s32 layer) {
     s32  cell_y;
     u32  header;
 
-    offset = g_GfxBufferIndex * 8 + layer * 0x30;
-    entry  = *(u32*)(D_80142CC0 + offset);
+    entry = g_AreaCellPacketLists[layer][g_GfxBufferIndex].head;
     if (entry != 0) {
         packet = (u32*)D_801459E8;
         setaddr(packet, entry);
-        D_801459E8 = *(u32*)(D_80142CC4 + offset);
+        D_801459E8 = g_AreaCellPacketLists[layer][g_GfxBufferIndex].tail;
     }
 
     next = layer + 1;
@@ -438,17 +434,15 @@ MATCH void Area_SceneAddPrim(s32 scene) {
     u32* packet;
     u32  entry;
     s32  mode;
-    s32  offset;
 
     mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, mode);
-    offset = (g_GfxBufferIndex + 2) * 8 + scene * 0x30;
-    entry  = *(u32*)(D_80142CC0 + offset);
+    entry = g_AreaCellPacketLists[scene][g_GfxBufferIndex + 2].head;
     if (entry != 0) {
         slot   = (u32*)&g_GfxOTHeads[g_AreaDrawMode];
         packet = (u32*)*slot;
         setaddr(packet, entry);
-        *slot = *(u32*)(D_80142CC4 + offset);
+        *slot = g_AreaCellPacketLists[scene][g_GfxBufferIndex + 2].tail;
     }
 }
 

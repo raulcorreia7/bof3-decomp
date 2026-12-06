@@ -53,6 +53,17 @@ typedef enum XAState {
 extern u16          D_80010008;
 /* 0x80143xxx: shared area and UI state. */
 extern u8           D_80142CC4[];
+
+/* One list of the cell ordering table: its first and its last packet. */
+typedef struct AreaCellPacketList {
+    P_TAG* head;
+    P_TAG* tail;
+} AreaCellPacketList;
+
+ASSERT_SIZE(AreaCellPacketList, 0x8);
+
+/* D_80142CC0 as lists: six per grid row. */
+extern AreaCellPacketList g_AreaCellPacketLists[][6];
 /* D_80143B92 */
 extern u16          g_GameEntrySubstate;
 /* D_80143C10 */
