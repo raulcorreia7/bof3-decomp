@@ -1,6 +1,6 @@
 ["emi/world04/area198/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_MyriaFightFadeRun = { addr = 0x801F2C04, type = "func", source = "Dispatches the fade effect's steps; port routine at the same address as evidence" }
+Area_MyriaFightFadeUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the fade effect's steps; port routine at the same address as evidence" }
 Area_MyriaFightFadeStart = { addr = 0x801F2C48, type = "func", source = "builds the first faded palette and advances the step" }
 Area_MyriaFightFadeWait = { addr = 0x801F2C80, type = "func", source = "Waits for the battle byte to reach 0xD, then takes the next step; port routine as evidence" }
 Area_MyriaFightFadeIn = { addr = 0x801F2CB8, type = "func", source = "Fades the palette in each frame, then ends the effect; port routine as evidence" }
@@ -14,5 +14,5 @@ Area_StartPaletteAnimation_801F39B4 = { addr = 0x801F39B4, type = "func", source
 Area_RunMode = { addr = 0x801F3A24, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RoundSpriteCoordinate = { addr = 0x801F3DCC, type = "func", source = "Returns pair >> 16, rounded up by 1 when step is not negative and the low halfword of pair is nonzero." }
 Area_RoundSpriteCoordinate_801F3DCC = { addr = 0x801F3DCC, source = "Link-only name for the area198 copy of Area_RoundSpriteCoordinate; the same body at 0x8014CE48 is visible to the area198 link.", alias = true }
-g_AreaMyriaFightFadeStepHandlers = { addr = 0x801F3DFC, source = "routine table dispatched by Area_MyriaFightFadeRun (Step byte)" }
+g_AreaMyriaFightFadeStepHandlers = { addr = 0x801F3DFC, source = "routine table dispatched by Area_MyriaFightFadeUpdate (Step byte)" }
 g_AreaModeHandlers = { addr = 0x801F43EC, source = "table of Area_RunMode" }

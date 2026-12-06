@@ -4,7 +4,7 @@
 #include "shared/Area_InitSpin.h"
 
 /* func_801F31E8 */
-MATCH static void Area_RunMode_801F31E8(void) {
+MATCH static void Area_UpdateMode_801F31E8(void) {
     SYS_DISPATCH_BYTE(D_801F3ED8 + 0xC, SELF(Actor)->header.mode);
 }
 

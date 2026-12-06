@@ -14,7 +14,7 @@ Area_DolphinFadeWaitMessage = { addr = 0x801F3324, type = "func", source = "Wait
 Area_FadeOutScreenTint = { addr = 0x801F3374, type = "func", source = "Counts the task timer down, lowering the three tint bytes by 6 each tick, sets mode 4 when the timer reaches 0 and draws the screen tint through Area_DrawScreenTint." }
 Area_ClearActor_801F3418 = { addr = 0x801F3418, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_DrawScreenTint = { addr = 0x801F3438, type = "func", source = "Draws a semi-transparent tile over the whole screen in the colour of the task tint." }
-Area_RunMode_801F352C = { addr = 0x801F352C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_UpdateMode_801F352C = { addr = 0x801F352C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_DolphinDiscStart = { addr = 0x801F3570, type = "func", source = "Clears the timer, takes the next mode and plays a sound; port routine as evidence" }
 Area_DolphinDiscGrow = { addr = 0x801F35B4, type = "func", source = "draws the disc with the timer rising to 30 then mode up" }
 Area_DolphinDiscShrink = { addr = 0x801F3644, type = "func", source = "draws the disc while the timer counts down then mode up" }

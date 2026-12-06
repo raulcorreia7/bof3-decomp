@@ -11,7 +11,7 @@ Area_MyriaStationTilesStep = { addr = 0x801F2D28, type = "func", source = "Sets 
 Area_MyriaStationTilesSet = { addr = 0x801F2DAC, type = "func", source = "Sets story flag 0x80, the tile codes and the screen copy; port routine as evidence" }
 Area_MyriaStationSetTileCodes = { addr = 0x801F3060, type = "func", source = "Writes a row of tile codes into the map; port routine as evidence" }
 Area_MyriaStationCopyRect = { addr = 0x801F3324, type = "func", source = "Copies a screen rectangle with a draw move; port routine as evidence" }
-Area_MyriaStationDoorRun = { addr = 0x801F3380, type = "func", source = "Dispatches the door effect's steps; port routine as evidence" }
+Area_MyriaStationDoorUpdate = { addr = 0x801F3380, type = "func", source = "Dispatches the door effect's steps; port routine as evidence" }
 Area_MyriaStationDoorStart = { addr = 0x801F33C4, type = "func", source = "Skips to step 6 when story flag 0x81 is set; port routine as evidence" }
 Area_MyriaStationDoorWait = { addr = 0x801F3424, type = "func", source = "Waits for scene mode 2, then draws the closed door; port routine as evidence" }
 Area_MyriaStationDoorSlideOut = { addr = 0x801F3498, type = "func", source = "Slides the two side parts apart; port routine as evidence" }
@@ -21,13 +21,13 @@ Area_MyriaStationDoorLift = { addr = 0x801F3714, type = "func", source = "Lifts 
 Area_MyriaStationDoorReopen = { addr = 0x801F37EC, type = "func", source = "Clears story flag 0x81 and plays a sound at scene mode 2; port routine as evidence" }
 Area_MyriaStationDoorClose = { addr = 0x801F38AC, type = "func", source = "Slides the parts together again; port routine as evidence" }
 Area_MyriaStationDoorDrawPart = { addr = 0x801F3954, type = "func", source = "Draws one part of the door from its piece table; port routine as evidence" }
-Area_MyriaStationPanelRun = { addr = 0x801F3B94, type = "func", source = "Dispatches the panel effect's steps; port routine as evidence" }
+Area_MyriaStationPanelUpdate = { addr = 0x801F3B94, type = "func", source = "Dispatches the panel effect's steps; port routine as evidence" }
 Area_MyriaStationPanelPlace = { addr = 0x801F3BD8, type = "func", source = "Places the panel at the cell its variant selects; port routine as evidence" }
 Area_MyriaStationPanelWaitNear = { addr = 0x801F3C9C, type = "func", source = "Waits for the scene trigger or the leader near the panel; port routine as evidence" }
 Area_MyriaStationPanelOpen = { addr = 0x801F3DC0, type = "func", source = "Raises the panel until it is open; port routine as evidence" }
 Area_MyriaStationPanelClose = { addr = 0x801F3F08, type = "func", source = "Lowers the panel, then sets a story flag and plays a sound; port routine as evidence" }
 Area_MyriaStationPanelDraw = { addr = 0x801F3FBC, type = "func", source = "Draws the panel's two sides as textured quads; port routine as evidence" }
-Area_MyriaStationGateRun = { addr = 0x801F4254, type = "func", source = "Dispatches the gate effect's steps; port routine as evidence" }
+Area_MyriaStationGateUpdate = { addr = 0x801F4254, type = "func", source = "Dispatches the gate effect's steps; port routine as evidence" }
 Area_MyriaStationGateWaitNear = { addr = 0x801F4374, type = "func", source = "Waits for the leader near the gate and plays a sound; port routine as evidence" }
 Actor_SlideScreenX = { addr = 0x801F4458, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
 Actor_SlideScreenDown16 = { addr = 0x801F4570, type = "func", source = "Subtracts 0x10 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE EMI_SE_ID(2, 1) when g_GameStateIndex is GAME_REQUEST_IDLE; then runs Area_Update." }

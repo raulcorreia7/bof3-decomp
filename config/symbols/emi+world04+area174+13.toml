@@ -1,6 +1,6 @@
 ["emi/world04/area174/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_MyriaRoomParticlesRun = { addr = 0x801F2C04, type = "func", source = "Dispatches the particle effect's mode routines; port routine at the same address as evidence" }
+Area_MyriaRoomParticlesUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the particle effect's mode routines; port routine at the same address as evidence" }
 Area_MyriaRoomParticlesStop = { addr = 0x801F2C48, type = "func", source = "clears the particles and advances the mode when work 3 is set" }
 Area_MyriaRoomParticlesEmit = { addr = 0x801F2CA8, type = "func", source = "Adds a free particle every eighth count; port routine as evidence" }
 Area_MyriaRoomParticlesEmitOn = { addr = 0x801F2D68, type = "func", source = "Adds particles as Area_MyriaRoomParticlesEmit until its limit; port routine as evidence" }
@@ -11,7 +11,7 @@ Area_UpdateShots = { addr = 0x801F2EC4, type = "func", source = "Updates the act
 Area_MyriaRoomDrawBurst = { addr = 0x801F2FEC, type = "func", source = "Draws a burst as a projected, sized quad; port routine as evidence" }
 Area_MyriaRoomScreenAngle = { addr = 0x801F3320, type = "func", source = "Returns the angle between two projected points; port routine as evidence" }
 Area_MyriaRoomInitParticle = { addr = 0x801F3378, type = "func", source = "Starts a particle at the actor's point with its velocity; port routine as evidence" }
-Area_MyriaRoomCellLiftRun = { addr = 0x801F344C, type = "func", source = "Dispatches the cell lift's steps; port routine as evidence" }
+Area_MyriaRoomCellLiftUpdate = { addr = 0x801F344C, type = "func", source = "Dispatches the cell lift's steps; port routine as evidence" }
 Area_MyriaRoomCellLiftPlace = { addr = 0x801F3490, type = "func", source = "Places the lift at the cell its variant names; port routine as evidence" }
 Actor_AdvanceWhenPartyNear = { addr = 0x801F363C, type = "func", source = "Runs Area_Update after WorldMap_AdvanceWhenPartyNear, which adds 1 to header.step (byte 0x02) and plays SE EMI_SE_ID(2, 0) when g_GameStateIndex is 0, once the party is within half a cell of the work cell along one axis and within a cell of it along the other (axes by direction)." }
 Actor_SlideScreenX = { addr = 0x801F377C, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
@@ -34,7 +34,7 @@ Area_MyriaRoomTurnRightStep = { addr = 0x801F4810, type = "func", source = "area
 Area_MyriaRoomTurnLeftStep = { addr = 0x801F48EC, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomFaceAwayFromLeader = { addr = 0x801F49C8, type = "func", source = "turns the actor away from the leader by the sound table row" }
 Area_MyriaRoomSetPose = { addr = 0x801F4A5C, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
-Area_MyriaRoomRunFade = { addr = 0x801F4AB4, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_MyriaRoomUpdateFade = { addr = 0x801F4AB4, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomFadeTintUp = { addr = 0x801F4B0C, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_PaletteFreeOnAreaChange = { addr = 0x801F4D1C, type = "func", source = "Frees the palette slots of the task through GFX_PaletteFreeSlotOwner when g_GameStateIndex is GAME_REQUEST_AREA_CHANGE; no C caller, it is reached through the area174 tables." }
 Area_MyriaRoomSpawnLinkedActorA3 = { addr = 0x801F4D90, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }

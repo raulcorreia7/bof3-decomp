@@ -671,7 +671,7 @@ void  Actor_LeaderExamineEnd(void);
 /* func_801B31F0 */
 void  Actor_LeaderExamineRecord(void);
 /* func_801B3690 */
-void  Area_PersonalActionRun(void);
+void  Area_PersonalActionUpdate(void);
 /* func_801B371C */
 void  Area_SearchRun(void);
 /* func_801B3768 */

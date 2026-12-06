@@ -4,10 +4,10 @@ Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table inde
 Area_EffectStart = { addr = 0x801F2C48, type = "func", source = "timer 0, mode 1" }
 Area_SpawnPeriodicEffect = { addr = 0x801F2C6C, type = "func", source = "byte clone of the named routine" }
 Area_DoNothing = { addr = 0x801F2DA8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_RunMode_801F2DB0 = { addr = 0x801F2DB0, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_UpdateMode_801F2DB0 = { addr = 0x801F2DB0, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RunStep = { addr = 0x801F2DF4, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_RunStep_801F2F54 = { addr = 0x801F2F54, type = "func", source = "dispatch table indexed by the actor header.step" }
-Area_RunMode_801F307C = { addr = 0x801F307C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_UpdateMode_801F307C = { addr = 0x801F307C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ZubloRingStart = { addr = 0x801F30C0, type = "func", source = "ring effect start" }
 Area_ZubloRingGrow = { addr = 0x801F312C, type = "func", source = "ring radius grows" }
 Area_ZubloRingFade = { addr = 0x801F31EC, type = "func", source = "counts down, then clears or draws the ring" }

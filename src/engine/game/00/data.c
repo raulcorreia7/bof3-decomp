@@ -1770,7 +1770,7 @@ s8 s_EntityPlacementOffsets[32] = {
 
 Callback g_PartyLeaderModeHandlers[15] = {Party_LeaderStart,      Party_LeaderRun, Party_RunMoveStep,      Game_LeaderSwitchRun, Game_MenuRun,
                                           Game_BattleGatherRun,   func_801B2C38,   Actor_LeaderExamineRun, Area_Climb,           func_801D9B14,
-                                          Area_PersonalActionRun, Area_SearchRun,  Area_RunLadderStep,     func_801F4D9C,        func_801C22D8};
+                                          Area_PersonalActionUpdate, Area_SearchRun,  Area_RunLadderStep,     func_801F4D9C,        func_801C22D8};
 
 Callback g_PartyLeaderStepHandlers[3] = {func_801B036C, func_801B0568, func_801B0DA0};
 

@@ -2,7 +2,7 @@
 g_MenuMasterStep = { addr = 0x801D4285, source = "Current step of the master menu (retail text Master), indexing the step handlers." }
 g_MenuMasterSubStep = { addr = 0x801D4286, source = "Current sub-step of the master menu that the step handlers advance." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_RunMode_801F2C04 = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_UpdateMode_801F2C04 = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RunMode = { addr = 0x801F2DA4, type = "func", source = "body runs the table the task mode or step selects" }
 Well_Begin = { addr = 0x801F2DE8, type = "func", source = "starts the well minigame: picks a lowering and raising time limit from g_WellTimeLimits, clears the press counters and sets task mode WELL_MODE_LOWER_READY" }
 Well_LowerReady = { addr = 0x801F2E68, type = "func", source = "lowering phase, mode WELL_MODE_LOWER_READY: ticks g_WellLowerTimer; a Triangle press counts and sets WELL_MODE_LOWER_COUNT, running out plays WELL_CUE_LOWER_END_READY, stores the count in g_WellLowerCount and sets WELL_MODE_LOWER_DONE" }

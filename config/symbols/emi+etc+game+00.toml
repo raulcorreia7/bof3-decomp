@@ -425,7 +425,7 @@ Area_ClimbDismountBeginStep = { addr = 0x801B3584, type = "func", source = "Dism
 Area_ClimbDismountRiseStep = { addr = 0x801B35B0, type = "func", source = "Dismount phase 1: Area_ClimbDismountRise; phase 2 once it ends." }
 Area_ClimbDismountExitBeginStep = { addr = 0x801B35EC, type = "func", source = "Dismount phase 2: Area_ClimbDismountExitBegin, scrolls the area for the leader, then phase 3." }
 Area_ClimbDismountExitStep = { addr = 0x801B3670, type = "func", source = "Dismount phase 3: Area_ClimbDismountExit." }
-Area_PersonalActionRun = { addr = 0x801B3690, type = "func", source = "leader mode 10 runs the personal action of the character" }
+Area_PersonalActionUpdate = { addr = 0x801B3690, type = "func", source = "leader mode 10 runs the personal action of the character" }
 Area_SearchRun = { addr = 0x801B371C, type = "func", source = "leader mode 11 runs the step handler then the script" }
 Area_SearchGive = { addr = 0x801B3768, type = "func", source = "nothing found message, or gives the actor's zenny or item with message found or no room" }
 Area_SearchEnd = { addr = 0x801B3A3C, type = "func", source = "after the message plays or clears the actor's script, returns to mode 1" }

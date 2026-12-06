@@ -2,7 +2,7 @@
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 Area_ResetCameraOffsetZ = { addr = 0x801F2C24, type = "func", source = "Zeroes g_AreaCameraOffsetZ, the Z shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_StartTurnScript = { addr = 0x801F2C40, type = "func", source = "turns by direction with a sound effect" }
-Area_RiseRun = { addr = 0x801F2D68, type = "func", source = "Runs the rise state table of the actor through its state byte." }
+Area_RiseUpdate = { addr = 0x801F2D68, type = "func", source = "Runs the rise state table of the actor through its state byte." }
 Area_RiseStart = { addr = 0x801F2DAC, type = "func", source = "Starts a 72 frame rise of the actor and moves it to state 1." }
 Area_RiseStep = { addr = 0x801F2DEC, type = "func", source = "Lifts the actor by the table entry for its remaining frames and returns to state 0 when it ends." }
 Area_HopUpdate = { addr = 0x801F2E58, type = "func", source = "Runs the hop state table of the actor through its state byte." }
@@ -10,5 +10,5 @@ Area_HopStart = { addr = 0x801F2E9C, type = "func", source = "Starts the hop arc
 Area_HopStep = { addr = 0x801F2FD4, type = "func", source = "Moves the actor along the hop arc under gravity, requests the landing script at the apex and returns to state 0 at the end." }
 Area_BoumoreToggleSceneFlag31 = { addr = 0x801F30A8, type = "func", source = "area099 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SetCellCodeFromFlags = { addr = 0x801F30D0, type = "func", source = "sets the cell code at one cell to one of two values from two scene flags" }
-g_AreaRiseHandlers = { addr = 0x801F4988, source = "table Area_RiseRun dispatches by its mode, step or sub-step index" }
+g_AreaRiseHandlers = { addr = 0x801F4988, source = "table Area_RiseUpdate dispatches by its mode, step or sub-step index" }
 g_AreaHopHandlers = { addr = 0x801F49A0, source = "table Area_HopUpdate dispatches by its mode, step or sub-step index" }

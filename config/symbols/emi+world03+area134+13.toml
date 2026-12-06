@@ -22,7 +22,7 @@ Area_Row0CountSteps = { addr = 0x801F3370, type = "func", source = "counts steps
 Area_DoNothing = { addr = 0x801F33B8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ChaserRetry = { addr = 0x801F33C0, type = "func", source = "mode 23 on a fail, else clears the variable and restarts" }
 Area_ClearActor = { addr = 0x801F3420, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Area_RunMode_801F3560 = { addr = 0x801F3560, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_UpdateMode_801F3560 = { addr = 0x801F3560, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BlackShipAmmoniteRow1EnterMode1 = { addr = 0x801F35A4, type = "func", source = "Calls Area_EnterMode1 for row 1 in area134." }
 Area_StepSceneModes_801F35D4 = { addr = 0x801F35D4, type = "func", source = "AREA_STEP_SCENE_MODES macro" }
 Area_Row1AdvanceMode3 = { addr = 0x801F36F0, type = "func", source = "moves chaser row 1 on and sets mode 3" }

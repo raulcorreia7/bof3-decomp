@@ -13,7 +13,7 @@ Actor_SlideScreenX = { addr = 0x801F3738, type = "func", source = "Adds ACTOR_SC
 Actor_AdvanceWhenPartyAway = { addr = 0x801F3794, type = "func", source = "Adds 1 to header.step (byte 0x02) when the party position (D_80145EC4, D_80145EC8) is more than two cells from the work cell along one axis, or from both of its halves along the other (axes by direction); then runs Area_Update." }
 Actor_SlideScreenDown16 = { addr = 0x801F38A4, type = "func", source = "Subtracts 0x10 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE EMI_SE_ID(2, 1) when g_GameStateIndex is GAME_REQUEST_IDLE; then runs Area_Update." }
 Area_Update = { addr = 0x801F3914, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
-Area_MainHallPanelRun = { addr = 0x801F3D6C, type = "func", source = "Dispatches the panel effect's steps; port routine as evidence" }
+Area_MainHallPanelUpdate = { addr = 0x801F3D6C, type = "func", source = "Dispatches the panel effect's steps; port routine as evidence" }
 Area_MainHallPanelStart = { addr = 0x801F3DB0, type = "func", source = "Sets the panel's start state and draws it; port routine as evidence" }
 Area_MainHallPanelWaitParty = { addr = 0x801F3E18, type = "func", source = "Waits for a party member at the cell's edge; port routine as evidence" }
 Area_MainHallPanelOpen = { addr = 0x801F3F54, type = "func", source = "Raises the panel until it is open; port routine as evidence" }

@@ -111,7 +111,7 @@ static const u8        D_801F445C[1084] = {
 static const u8* const D_801F4898[1] = {D_801F445C};
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunMarker(void) {
+MATCH static s32 Area_UpdateMarker(void) {
     SYS_DISPATCH_BYTE(s_MarkerModeHandlers, SELF(Actor)->header.mode);
 }
 

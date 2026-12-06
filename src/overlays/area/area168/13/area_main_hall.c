@@ -4,7 +4,7 @@
 static void func_801F4158_area168(s32 index, s32 row);
 
 /* func_801F3D6C */
-MATCH static void Area_MainHallPanelRun(void) {
+MATCH static void Area_MainHallPanelUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4B2C + 0x74, SELF(Actor)->header.step);
 }
 

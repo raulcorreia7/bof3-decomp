@@ -1,17 +1,17 @@
 ["emi/world04/area167/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x84, source = "The switch table of func_801F4494: 33 jump targets of its jr dispatch." }
-Area_MyriaWorkersLiftRun = { addr = 0x801F2C88, type = "func", source = "Dispatches the lift effect's steps; port routine at the same address as evidence" }
+Area_MyriaWorkersLiftUpdate = { addr = 0x801F2C88, type = "func", source = "Dispatches the lift effect's steps; port routine at the same address as evidence" }
 Area_MyriaWorkersLiftStart = { addr = 0x801F2CCC, type = "func", source = "Places the lift at the cell its placement names; port routine as evidence" }
 Actor_AdvanceWhenPartyNear = { addr = 0x801F2EA0, type = "func", source = "Runs Area_Update after WorldMap_AdvanceWhenPartyNear, which adds 1 to header.step (byte 0x02) and plays SE EMI_SE_ID(2, 0) when g_GameStateIndex is 0, once the party is within half a cell of the work cell along one axis and within a cell of it along the other (axes by direction)." }
 Actor_SlideScreenX = { addr = 0x801F2FE0, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
 Actor_AdvanceWhenPartyAway = { addr = 0x801F303C, type = "func", source = "Adds 1 to header.step (byte 0x02) when the party position (D_80145EC4, D_80145EC8) is more than two cells from the work cell along one axis, or from both of its halves along the other (axes by direction); then runs Area_Update." }
 Actor_SlideScreenDown16 = { addr = 0x801F314C, type = "func", source = "Subtracts 0x10 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE EMI_SE_ID(2, 1) when g_GameStateIndex is GAME_REQUEST_IDLE; then runs Area_Update." }
 Area_Update = { addr = 0x801F31BC, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
-Area_MyriaWorkersCueLiftRun = { addr = 0x801F35E0, type = "func", source = "Dispatches the cued lift effect's steps; port routine as evidence" }
+Area_MyriaWorkersCueLiftUpdate = { addr = 0x801F35E0, type = "func", source = "Dispatches the cued lift effect's steps; port routine as evidence" }
 Area_MyriaWorkersCueLiftStart = { addr = 0x801F3624, type = "func", source = "Places the cued lift without testing the leader; port routine as evidence" }
 Area_MyriaWorkersCueLiftWaitCue = { addr = 0x801F36FC, type = "func", source = "Waits for scene mode bit 0x10, then plays a sound; port routine as evidence" }
-Area_MyriaWorkersCueFlagRun = { addr = 0x801F3764, type = "func", source = "Dispatches the cued flag effect's steps; port routine as evidence" }
+Area_MyriaWorkersCueFlagUpdate = { addr = 0x801F3764, type = "func", source = "Dispatches the cued flag effect's steps; port routine as evidence" }
 Area_MyriaWorkersCueFlagWaitCue = { addr = 0x801F37A8, type = "func", source = "Waits for scene mode bit 0x20, then plays a sound and sets a flag; port routine as evidence" }
 Area_MyriaStationWorkersFallEffectDraw = { addr = 0x801F39BC, type = "func", source = "Draws the falling effect as three widening quads in area167 (MYRIA_STATION_WORKERS, ident certain)." }
 Area_AnswerStartScript = { addr = 0x801F3E54, type = "func", source = "AREA167_START_SCRIPT_ON_IDLE" }

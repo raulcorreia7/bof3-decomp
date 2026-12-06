@@ -36,7 +36,7 @@ MATCH void Area_DoNothing(void) {
 }
 
 /* func_801F2DB0 */
-MATCH static void Area_RunMode_801F2DB0(void) {
+MATCH static void Area_UpdateMode_801F2DB0(void) {
     SYS_DISPATCH_BYTE(D_801F3DE4, SELF(Actor)->header.mode);
 }
 
@@ -108,7 +108,7 @@ MATCH void func_801F3048(void) {
 }
 
 /* func_801F307C */
-MATCH static void Area_RunMode_801F307C(void) {
+MATCH static void Area_UpdateMode_801F307C(void) {
     SYS_DISPATCH_BYTE(D_801F3E00, SELF(Actor)->header.mode);
 }
 
