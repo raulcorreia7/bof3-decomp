@@ -46,10 +46,10 @@ is `exe+slus_004_22`). This walkthrough needs a built checkout ([check](README.m
    --first-diff ...` ([match](.agents/skills/decomp/references/match.md)).
 
 6. **Accept.** Replace the draft with a `MATCH` definition and run
-   `meson compile -C build/meson check-emi+etc+commu01+07`. `: OK` is the acceptance
+   `make check-emi+etc+commu01+07`. `: OK` is the acceptance
    ([markers](docs/matching.md#markers-and-unmatched-bodies)).
 
-7. **Gate and commit.** `meson compile -C build/meson format pre-push` must pass. The commit form is
+7. **Gate and commit.** `make format gate` must pass. The commit form is
    in [AGENTS: standing rules](AGENTS.md#standing-rules); fill the
    [pull request template](.github/PULL_REQUEST_TEMPLATE.md).
 
@@ -61,7 +61,7 @@ with what fails each and whether it needs the disc or the compiler, is
 it. A docs-only change runs the format checks only.
 
 ```sh
-meson compile -C build/meson format pre-push    # or tools/pre_push.sh [BASE_REF]
+make format gate    # or tools/pre_push.sh [BASE_REF]
 ```
 
 ## Pull requests

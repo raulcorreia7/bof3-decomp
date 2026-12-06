@@ -60,7 +60,7 @@ A new header, `hand/` file or `NON_MATCHING` marker changes the build graph
 | ----------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | One image's bytes | `check-<image>`                                         | `sha1sum -c` accepts the linked payload                                                                                                                                          |
 | Every image       | `check`                                                 | every image matches                                                                                                                                                              |
-| Hygiene           | `format-check`, `check-asm`, `markers`, `addrs`, `kept` | format passes; `INCLUDE_ASM` not above merge base; every definition marked; no recorded address lost; no named helper, define, global, type, member or function lost or degraded |
+| Hygiene           | `check-format`, `check-asm`, `markers`, `addrs`, `kept` | format passes; `INCLUDE_ASM` not above merge base; every definition marked; no recorded address lost; no named helper, define, global, type, member or function lost or degraded |
 
 A failed build or an unsupported flag is a failure, never a match. A percentage only ranks work.
 The full push list, with what fails each check: [tools: pre-push](../tools/README.md#pre-push).
