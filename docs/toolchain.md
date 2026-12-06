@@ -8,21 +8,19 @@ image id such as `emi/battle/battle/03`; equal addresses in different targets ar
 `pyproject.toml` and `uv.lock` pin the Python packages, each `third_party/` gitlink pins its
 checkout, and `tools/setup.sh` checks the SHA-256 of every compiler download.
 
-| Tool                                                         | Purpose                                                | Install                                                          | Needed by              |
-| ------------------------------------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------- | ---------------------- |
-| `git`, `curl`, `tar`, `sha256sum`, `unzip`, `7z`             | Fetch and unpack the toolchain and the SDK             | system package                                                   | `tools/setup.sh`       |
-| [`uv`](https://docs.astral.sh/uv/)                           | Creates the `.venv` Python environment                 | its installer or a system package                                | `tools/setup.sh`       |
-| `cargo` 1.99 or later, a C compiler                          | Build the disc extractor                               | [rustup](https://rustup.rs/), system package                     | extracting the disc    |
-| Meson, Ninja                                                 | Build and check the images; pinned by `pyproject.toml` | `tools/setup.sh --dev`, then `.venv/bin` on `PATH`               | every build            |
-| Python 3.12 or later                                         | Runs the tools                                         | system package                                                   | `tools/setup.sh`       |
-| `clang-format`                                               | Formats C; pinned 23.1.5 by `pyproject.toml`           | `tools/setup.sh --dev`                                           | `format`               |
-| [`dprint`](https://github.com/dprint/dprint/releases/latest) | Formats Markdown, JSON and TOML                        | release binary on `PATH`; it needs no Node runtime               | `format`               |
-| `shellcheck`                                                 | Lints the shell scripts; pinned by `pyproject.toml`    | `tools/setup.sh --dev`                                           | CI shell lint          |
-| Ruff, pytest                                                 | Lint Python; run the tool tests                        | `tools/setup.sh --dev`                                           | `format`, `meson test` |
-| `splat64[mips]`, `spimdisasm`                                | Split and disassembly                                  | `tools/setup.sh`                                                 | game build             |
-| `maspsx`                                                     | ASPSX emulation                                        | `third_party/` submodule, set up by `tools/setup.sh`             | game build             |
-| `decomp-permuter`, `asm-differ`, `m2c`                       | Permuter, differ, decompiler                           | `third_party/` submodules, set up by `tools/setup.sh --matching` | matching               |
-| `coddog`, `objdiff-cli`, `rizin`                             | Twin search, function diff and report, disassembly     | [matching tools](#matching-tools)                                | matching, analysis     |
+- `git`, `curl`, `tar`, `sha256sum`, `unzip`, `7z` → Fetch and unpack the toolchain and the SDK; install: system package; needed by: `tools/setup.sh`
+- [`uv`](https://docs.astral.sh/uv/) → Creates the `.venv` Python environment; install: its installer or a system package; needed by: `tools/setup.sh`
+- `cargo` 1.99 or later, a C compiler → Build the disc extractor; install: [rustup](https://rustup.rs/), system package; needed by: extracting the disc
+- Meson, Ninja → Build and check the images; pinned by `pyproject.toml`; install: `tools/setup.sh --dev`, then `.venv/bin` on `PATH`; needed by: every build
+- Python 3.12 or later → Runs the tools; install: system package; needed by: `tools/setup.sh`
+- `clang-format` → Formats C; pinned 23.1.5 by `pyproject.toml`; install: `tools/setup.sh --dev`; needed by: `format`
+- [`dprint`](https://github.com/dprint/dprint/releases/latest) → Formats Markdown, JSON and TOML; install: release binary on `PATH`; it needs no Node runtime; needed by: `format`
+- `shellcheck` → Lints the shell scripts; pinned by `pyproject.toml`; install: `tools/setup.sh --dev`; needed by: CI shell lint
+- Ruff, pytest → Lint Python; run the tool tests; install: `tools/setup.sh --dev`; needed by: `format`, `meson test`
+- `splat64[mips]`, `spimdisasm` → Split and disassembly; install: `tools/setup.sh`; needed by: game build
+- `maspsx` → ASPSX emulation; install: `third_party/` submodule, set up by `tools/setup.sh`; needed by: game build
+- `decomp-permuter`, `asm-differ`, `m2c` → Permuter, differ, decompiler; install: `third_party/` submodules, set up by `tools/setup.sh --matching`; needed by: matching
+- `coddog`, `objdiff-cli`, `rizin` → Twin search, function diff and report, disassembly; install: [matching tools](#matching-tools); needed by: matching, analysis
 
 ## Setup
 
@@ -103,16 +101,14 @@ Each is `make <verb>` ([README: Commands](../README.md#commands)) or `meson comp
 image. `<image>` is a target id with `/` written as `+`. The checks that `pre-push` runs are named in its [table](../tools/README.md#pre-push); run `pre-push`, not them one by one. The first five rows are the build stages in
 order ([units: build stages](units.md#build-stages)); a change rebuilds its stage and the ones after it.
 
-| Name       | Does                                                                                                                                                                                                                                                         |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `engine`   | Compile and link the two executable images.                                                                                                                                                                                                                  |
-| `overlays` | Compile and link every overlay image against the executable.                                                                                                                                                                                                 |
-| `archives` | Pack every EMI archive of the disc to `build/meson/archive+<path>`: its extracted entries, with the built image in each slot it fills. Needs the disc and the `bof3` command.                                                                                |
-| `disc`     | Patch a copy of your disc with the packed archives and the executables into `build/disc-rebuild/`, and compare every file, both tracks and the cue with `config/disc.toml`. Needs the disc; CI has none.                                                     |
-| `check`    | Build every image, then compare each with its retail SHA-1. `check-<image>` does one image, for example `check-exe+slus_004_22`.                                                                                                                             |
-| `report`   | Write `build/report.json`, the input of the status site, and compare its MATCH count with the markers in the source. Needs `objdiff-cli`.                                                                                                                    |
-| `format`   | Format C, Python, TOML and Markdown. `check-format` runs the same steps without changing a file.                                                                                                                                                             |
-| `pre-push` | Run every check a push needs ([pre-push](../tools/README.md#pre-push)): the byte `check` when there is a disc, then the rest. A check that compares with a base ref uses the newest of `public/main`, `origin/main` and `main`, at its merge base with HEAD. |
+- `engine` → Compile and link the two executable images.
+- `overlays` → Compile and link every overlay image against the executable.
+- `archives` → Pack every EMI archive of the disc to `build/meson/archive+<path>`: its extracted entries, with the built image in each slot it fills. Needs the disc and the `bof3` command.
+- `disc` → Patch a copy of your disc with the packed archives and the executables into `build/disc-rebuild/`, and compare every file, both tracks and the cue with `config/disc.toml`. Needs the disc; CI has none.
+- `check` → Build every image, then compare each with its retail SHA-1. `check-<image>` does one image, for example `check-exe+slus_004_22`.
+- `report` → Write `build/report.json`, the input of the status site, and compare its MATCH count with the markers in the source. Needs `objdiff-cli`.
+- `format` → Format C, Python, TOML and Markdown. `check-format` runs the same steps without changing a file.
+- `pre-push` → Run every check a push needs ([pre-push](../tools/README.md#pre-push)): the byte `check` when there is a disc, then the rest. A check that compares with a base ref uses the newest of `public/main`, `origin/main` and `main`, at its merge base with HEAD.
 
 CI has no disc and runs no byte check: the local `check` on every touched image is the proof.
 
@@ -226,10 +222,8 @@ assembler expansion.
 
 Known compiler residuals:
 
-| Unit                                                                                     | State                                                                                                                                                                                                         |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `exe/slus_004_22@0x80162B08`                                                             | The zero-slot arm loads `v0 = 1`, and GCC's delay-slot reorganization moves the common return into the jump delay slot. The pinned GCC's raw assembly contains the `li`, so maspsx and ASPSX do not cause it. |
-| SLUS stream decoder: `func_80164028`, `func_80164064`, `func_801642CC`, `LZ77_CopyBytes` | No exact C match under GCC 2.8.0, 2.8.1 or 2.95.2 profiles. The `.c` files link the split assembly and keep the C89 model behind `HAND_ASM`.                                                                  |
+- `exe/slus_004_22@0x80162B08` → The zero-slot arm loads `v0 = 1`, and GCC's delay-slot reorganization moves the common return into the jump delay slot. The pinned GCC's raw assembly contains the `li`, so maspsx and ASPSX do not cause it.
+- SLUS stream decoder: `func_80164028`, `func_80164064`, `func_801642CC`, `LZ77_CopyBytes` → No exact C match under GCC 2.8.0, 2.8.1 or 2.95.2 profiles. The `.c` files link the split assembly and keep the C89 model behind `HAND_ASM`.
 
 ### maspsx patch
 
@@ -249,17 +243,15 @@ Only `check` accepts. Objects are cached in `~/.cache/bof3-cc` (`BOF3_CC_CACHE=0
 GCC 2.7.2 integrates an inline function's saved RTL, not its text: each argument is evaluated once
 and copied into a new pseudo register. Measured with GCC 2.7.2-psx `-O2`:
 
-| Shape                                                              | Result                                              |
-| ------------------------------------------------------------------ | --------------------------------------------------- |
-| Constant, scalar or local arguments; ignored result; nested inline | Same bytes as the code in place                     |
-| A global pointer passed in and used after a call                   | Kept in a saved register (`$s0`); the frame grows   |
-| The same inline reading the global itself                          | Same bytes as the code in place                     |
-| A volatile argument the code in place reads twice                  | Read once: different accesses                       |
-| A parameter the body assigns                                       | Writes the local copy, not the caller's object      |
-| The same statements in a `do { } while (0)` macro                  | Different scheduling (an extra block note)          |
-| A value argument used after a branch, loop or join                 | Kept in a register; a literal store or offset moves |
-| A non-volatile pointer local `p = &GLOBAL` in the body             | Folded into each access; the shared base is lost    |
-| The same body in a function-defining macro                         | Same bytes as the code in place                     |
+- Constant, scalar or local arguments; ignored result; nested inline → Same bytes as the code in place
+- A global pointer passed in and used after a call → Kept in a saved register (`$s0`); the frame grows
+- The same inline reading the global itself → Same bytes as the code in place
+- A volatile argument the code in place reads twice → Read once: different accesses
+- A parameter the body assigns → Writes the local copy, not the caller's object
+- The same statements in a `do { } while (0)` macro → Different scheduling (an extra block note)
+- A value argument used after a branch, loop or join → Kept in a register; a literal store or offset moves
+- A non-volatile pointer local `p = &GLOBAL` in the body → Folded into each access; the shared base is lost
+- The same body in a function-defining macro → Same bytes as the code in place
 
 So an inline reads the globals it uses itself and takes values, not pointers it keeps across a call;
 it keeps the original's volatile accesses and writes. Shape is no proof: check every member image.
@@ -334,10 +326,8 @@ is a Splat `bin` row over the retail payload, so the link compares that window's
 `report` first writes `build/meson/objdiff.json`: one unit per compiled C source, with each target
 object assembled from the split asm. It needs `objdiff-cli` ([matching tools](#matching-tools)).
 
-| Need              | Command                                                                                           |
-| ----------------- | ------------------------------------------------------------------------------------------------- |
-| One function diff | `objdiff-cli diff -p build/meson -u <target>/<unit> <symbol> -o - --format json` (after `report`) |
-| Progress report   | `meson compile -C build/meson report` writes `build/report.json`, stamped with its provenance.    |
+- One function diff → `objdiff-cli diff -p build/meson -u <target>/<unit> <symbol> -o - --format json` (after `report`)
+- Progress report → `meson compile -C build/meson report` writes `build/report.json`, stamped with its provenance.
 
 The report measures lifted C. An `INCLUDE_ASM` function links the split assembly its target comes
 from, so objdiff would compare those bytes with themselves. The compiled object marks each such
@@ -346,12 +336,10 @@ body with a `<name>.NON_MATCHING` alias, and `report` compares a copy of the obj
 and its unit is never complete, even when the unit holds `MATCH` functions. The images link the
 compiled objects, so `check` and the image bytes do not change.
 
-| Figure                 | Counts                                                                             |
-| ---------------------- | ---------------------------------------------------------------------------------- |
-| `matched_functions`    | Functions at 100%: lifted C equal to the target, SDK members, proven hand assembly |
-| `matched_code_percent` | The same functions by code bytes                                                   |
-| `complete_units`       | Units whose every function is 100% and that hold no `INCLUDE_ASM` function         |
-| `categories`           | The same figures per category; `game` is the game's own code only                  |
+- `matched_functions` → Functions at 100%: lifted C equal to the target, SDK members, proven hand assembly
+- `matched_code_percent` → The same functions by code bytes
+- `complete_units` → Units whose every function is 100% and that hold no `INCLUDE_ASM` function
+- `categories` → The same figures per category; `game` is the game's own code only
 
 Authored assembly is assembly in the original. A unit under `asm/<target>/hand/` has the
 `hand-asm` category and no C comparison: it counts complete only with a `HAND_ASM`
@@ -425,14 +413,12 @@ is not proof of byte identity; only `check-<image>` is.
 coddog compares instruction sequences and ignores relocations. Use `bin/coddog`, never bare `coddog`
 (the wrapper cannot block on a prompt). It reads the built images: run `meson compile -C build/meson` first.
 
-| Question                               | Command                                                |
-| -------------------------------------- | ------------------------------------------------------ |
-| Duplicate groups in one image          | `bin/coddog cluster <target>`                          |
-| Functions like one function            | `bin/coddog match <target> <func> -t 0.95`             |
-| Shared chunks inside a longer function | `bin/coddog submatch <target> <func> 12`               |
-| One image against all                  | `bin/coddog twins <target>`                            |
-| Every image against all, one file each | `bin/coddog twins all [dir]` (default `build/coddog/`) |
-| Two images                             | `bin/coddog compare <target> <other>`                  |
+- Duplicate groups in one image → `bin/coddog cluster <target>`
+- Functions like one function → `bin/coddog match <target> <func> -t 0.95`
+- Shared chunks inside a longer function → `bin/coddog submatch <target> <func> 12`
+- One image against all → `bin/coddog twins <target>`
+- Every image against all, one file each → `bin/coddog twins all [dir]` (default `build/coddog/`)
+- Two images → `bin/coddog compare <target> <other>`
 
 `-t` is the similarity threshold (default 0.985), `-m` the minimum length in instructions (default 5;
 `-m 3` for tiny stubs). `submatch` takes a window in instructions.
@@ -501,13 +487,11 @@ fails the setup. Program families: [runtime](https://raulcorreia7.github.io/bof3
 
 Environment variables the tools read:
 
-| Variable                                                   | Effect                                                     |
-| ---------------------------------------------------------- | ---------------------------------------------------------- |
-| `PSX_GCC`                                                  | Compiler binary for `tools/cc.py`.                         |
-| `PSX_AS`, `PSX_LD`, `PSX_NM`, `PSX_OBJCOPY`, `PSX_OBJDUMP` | Binutils program behind `bin/internal/binutils/<tool>`.    |
-| `BOF3_CLI`                                                 | A `bof3` extractor to use instead of building one.         |
-| `CARGO_TARGET_DIR`                                         | Rust build cache for the extractor (default `build/rust`). |
-| `CLANG_FORMAT`, `RUFF`, `DPRINT`                           | Formatter binaries for `format` when not on `PATH`.        |
+- `PSX_GCC` → Compiler binary for `tools/cc.py`.
+- `PSX_AS`, `PSX_LD`, `PSX_NM`, `PSX_OBJCOPY`, `PSX_OBJDUMP` → Binutils program behind `bin/internal/binutils/<tool>`.
+- `BOF3_CLI` → A `bof3` extractor to use instead of building one.
+- `CARGO_TARGET_DIR` → Rust build cache for the extractor (default `build/rust`).
+- `CLANG_FORMAT`, `RUFF`, `DPRINT` → Formatter binaries for `format` when not on `PATH`.
 
 ## Python code
 

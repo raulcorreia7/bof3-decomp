@@ -39,15 +39,13 @@ byte-identical image, so a path answers which binary and which function a source
 
 ### Tree
 
-| Path                                       | Holds                                                                                                                    |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `src/engine/<system>/`                     | code every overlay calls, one folder per system, from the executable (`slus`) and `game/00`                              |
-| `src/engine/slus/`, `src/engine/game/00/`  | what has no system yet: unnamed `func_` files, data files and the image header                                           |
-| `src/logo/`                                | the logo player, a separate executable with its own address space                                                        |
-| `src/overlays/<group>/<archive>/<slot>/`   | one overlay image: its disc archive and slot, in the group that loads it                                                 |
-| `src/overlays/<group>/<group>.h`           | the group header                                                                                                         |
-| `src/overlays/<group>/shared/<Name>.inc.c` | shared code of one group's images: guard-less C included into each unit; `area/worlds/world0N.h` holds the world headers |
-| `src/shared/<Name>.inc.c`                  | shared code of several groups' images                                                                                    |
+- `src/engine/<system>/` → code every overlay calls, one folder per system, from the executable (`slus`) and `game/00`
+- `src/engine/slus/`, `src/engine/game/00/` → what has no system yet: unnamed `func_` files, data files and the image header
+- `src/logo/` → the logo player, a separate executable with its own address space
+- `src/overlays/<group>/<archive>/<slot>/` → one overlay image: its disc archive and slot, in the group that loads it
+- `src/overlays/<group>/<group>.h` → the group header
+- `src/overlays/<group>/shared/<Name>.inc.c` → shared code of one group's images: guard-less C included into each unit; `area/worlds/world0N.h` holds the world headers
+- `src/shared/<Name>.inc.c` → shared code of several groups' images
 
 A shared body sits at the lowest folder that holds every image that includes it: the image folder, then
 `overlays/<group>/shared/Name.inc.c`, then `shared/Name.inc.c`.
@@ -165,11 +163,9 @@ order are one file; bodies whose neighbours differ stay separate. A header holds
 Each variable is defined exactly once, with its initializer, never in a header. A file lists
 `.rodata`, `.data`, `.bss` in address order, then functions.
 
-| Users                 | Name                   | Declaration                      |
-| --------------------- | ---------------------- | -------------------------------- |
-| this file only        | `static s_<Tag><Name>` | none                             |
-| other files or images | `g_<Tag><Name>`        | one `extern` at the lowest scope |
-| no evidence yet       | `D_<ADDR>`             | as above, by its users           |
+- this file only → `static s_<Tag><Name>`; declaration: none
+- other files or images → `g_<Tag><Name>`; declaration: one `extern` at the lowest scope
+- no evidence yet → `D_<ADDR>`; declaration: as above, by its users
 
 A table the code never writes and retail stores before its image's first text is `const`: it joins
 its unit's `.rodata`, so one segment holds the image and no separate segment is needed to resume `.data`.
@@ -182,12 +178,10 @@ does not match stays in retail assembly with a one-line reason.
 One header per scope: image, group, `include/` topic. A name is defined once, at the lowest scope
 that covers all its users:
 
-| Users                       | Declaration                              |
-| --------------------------- | ---------------------------------------- |
-| one file                    | `static`, or at the top of that `.c`     |
-| several files of one image  | the image header (`<archive>_<entry>.h`) |
-| several images of one group | the group header (`<group>.h`)           |
-| several images              | `include/<subsystem>/*.h`                |
+- one file → `static`, or at the top of that `.c`
+- several files of one image → the image header (`<archive>_<entry>.h`)
+- several images of one group → the group header (`<group>.h`)
+- several images → `include/<subsystem>/*.h`
 
 No `extern` in a `.c` file. An image header owns the rest of its image's declarations; a group
 header owns what two or more images of that group share; a shared header owns one subsystem domain.
@@ -218,11 +212,9 @@ their asserts, magic values, sizes and flags, and nothing else. It includes only
 holds no globals and no functions, so a tool or a test includes it alone; the system that
 reads the format includes it. The names match the wiki's format page and the Rust parser.
 
-| Format                                                                                                                                                | Header                   |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| EMI archives, the disc file list, the LZ77 stream, SEP and BGM banks, the BGM selection table, SE tables, overlay headers, script tables              | ours, one per format     |
-| STR and XA sector geometry and the XA subheader (`str.h`)                                                                                             | ours: PsyQ leaves it out |
-| VAB (`VabHdr`, `ProgAtr`, `VagAtr`), TIM (`TIM_IMAGE`), CD positions and files (`CdlLOC`, `CdlFILTER`, `CdlFILE`), the STR sector header (`StHEADER`) | PsyQ's own type          |
+- EMI archives, the disc file list, the LZ77 stream, SEP and BGM banks, the BGM selection table, SE tables, overlay headers, script tables → ours, one per format
+- STR and XA sector geometry and the XA subheader (`str.h`) → ours: PsyQ leaves it out
+- VAB (`VabHdr`, `ProgAtr`, `VagAtr`), TIM (`TIM_IMAGE`), CD positions and files (`CdlLOC`, `CdlFILTER`, `CdlFILE`), the STR sector header (`StHEADER`) → PsyQ's own type
 
 **Do**
 
@@ -254,24 +246,22 @@ void      EMI_Init(void);   /* code in a format header */
 
 ### Domains
 
-| Domain                  | Headers                                                                                             | Owns                                                                           |
-| ----------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| System: kernel          | `include/sys/{intr,math,sched,scene}.h`                                                             | interrupt callbacks, scheduling, system math routines                          |
-| System: tasks           | `include/sys/{actor,task}.h`                                                                        | task state shared across images                                                |
-| System: memory          | `include/sys/scratchpad.h`, `include/psx/mem.h`                                                     | RAM-backed system records, scratchpad views, memory-map access                 |
-| System: CD and files    | `include/sys/cd.h`                                                                                  | CD command, file and stream state                                              |
-| Graphics                | `include/gfx/*.h`                                                                                   | drawing primitives, VRAM records, graphics state                               |
-| Audio                   | `include/audio/*.h`                                                                                 | audio SEs, VAB data, audio state                                               |
-| Disc and file formats   | `include/sys/{cd_format,emi,lz77,str}.h`, `include/audio/{bank,bgm,se,sep,vab}.h`                   | one self-contained header per format ([format headers](#format-headers))       |
-| Text                    | `include/game/{encoding,text}.h`                                                                    | text encodings, control codes, text records                                    |
-| Game records            | `include/game/*.h`                                                                                  | shared database records: items, abilities, characters, enemies, genes, fairies |
-| Menu                    | `include/menu/*.h`                                                                                  | menu panels, inventory, saves, shops                                           |
-| Area                    | `include/area/*.h`                                                                                  | area tasks, maps, area data                                                    |
-| Battle                  | `include/battle/*.h`                                                                                | battle handlers, actors, work records, battle state                            |
-| Scene                   | `include/scenario/*.h`                                                                              | scene steps, effects and the party formation shared across images              |
-| Overlay loading         | `include/sys/{emi,exe,loader_tail}.h`, `include/etc/overlay.h`                                      | EMI and executable loading, overlay tables                                     |
-| Main executable exports | `include/slus/*.h`                                                                                  | `SLUS_004.22` symbols the overlays read or call                                |
-| Platform and matching   | `include/types.h`, `include/common/*.h`, `include/psx/*.h`, `include/psyq/*.h`, `include/match/*.h` | C widths, shared helpers, PSX and PsyQ interfaces, match-only helpers          |
+- System: kernel → `include/sys/{intr,math,sched,scene}.h`; owns: interrupt callbacks, scheduling, system math routines
+- System: tasks → `include/sys/{actor,task}.h`; owns: task state shared across images
+- System: memory → `include/sys/scratchpad.h`, `include/psx/mem.h`; owns: RAM-backed system records, scratchpad views, memory-map access
+- System: CD and files → `include/sys/cd.h`; owns: CD command, file and stream state
+- Graphics → `include/gfx/*.h`; owns: drawing primitives, VRAM records, graphics state
+- Audio → `include/audio/*.h`; owns: audio SEs, VAB data, audio state
+- Disc and file formats → `include/sys/{cd_format,emi,lz77,str}.h`, `include/audio/{bank,bgm,se,sep,vab}.h`; owns: one self-contained header per format ([format headers](#format-headers))
+- Text → `include/game/{encoding,text}.h`; owns: text encodings, control codes, text records
+- Game records → `include/game/*.h`; owns: shared database records: items, abilities, characters, enemies, genes, fairies
+- Menu → `include/menu/*.h`; owns: menu panels, inventory, saves, shops
+- Area → `include/area/*.h`; owns: area tasks, maps, area data
+- Battle → `include/battle/*.h`; owns: battle handlers, actors, work records, battle state
+- Scene → `include/scenario/*.h`; owns: scene steps, effects and the party formation shared across images
+- Overlay loading → `include/sys/{emi,exe,loader_tail}.h`, `include/etc/overlay.h`; owns: EMI and executable loading, overlay tables
+- Main executable exports → `include/slus/*.h`; owns: `SLUS_004.22` symbols the overlays read or call
+- Platform and matching → `include/types.h`, `include/common/*.h`, `include/psx/*.h`, `include/psyq/*.h`, `include/match/*.h`; owns: C widths, shared helpers, PSX and PsyQ interfaces, match-only helpers
 
 ### Include layers
 
@@ -279,19 +269,17 @@ A header in `include/` includes only its own folder and lower layers, so the inc
 cycle at file or folder level. A name a higher layer owns is reached through that layer's header
 or moves down to the lowest layer that covers its users ([lowest scope wins](#lowest-scope-wins)).
 
-| Layer | Folders and headers                |
-| ----- | ---------------------------------- |
-| L0    | `psyq`                             |
-| L1    | `types.h`                          |
-| L2    | `common/`, `audio`, `psx`, `match` |
-| L3    | `gfx`, `sys`                       |
-| L4    | `common.h`, `area`, `etc`          |
-| L5    | `game`                             |
-| L6    | `battle`                           |
-| L7    | `scenario`                         |
-| L8    | `menu`                             |
-| L9    | `slus`                             |
-| L10   | `game.h`                           |
+- L0 → `psyq`
+- L1 → `types.h`
+- L2 → `common/`, `audio`, `psx`, `match`
+- L3 → `gfx`, `sys`
+- L4 → `common.h`, `area`, `etc`
+- L5 → `game`
+- L6 → `battle`
+- L7 → `scenario`
+- L8 → `menu`
+- L9 → `slus`
+- L10 → `game.h`
 
 `game.h` stays small: the base and the headers every group needs. A group header
 (`src/overlays/<group>/<group>.h`, `src/shared/etc.h`, `src/engine/slus/slus.h`) includes `game.h`
@@ -340,12 +328,10 @@ header reads the macro when it is first included; a later `#define` changes noth
 declarations has one name and gives a different qualifier or width, so a pair is not a duplicate to
 merge, and the macro is not a setting to move into a header.
 
-| Macro                                         | Header                  | Selects                                              |
-| --------------------------------------------- | ----------------------- | ---------------------------------------------------- |
-| `FAKE_DECL_SELF_VOLATILE`                     | `include/psx/mem.h`     | `volatile` view of `g_Self`                          |
-| `SCRIPT_VARS_VOLATILE`                        | `include/game/script.h` | `volatile u8 g_ScriptVars`                           |
-| `FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE` | `include/slus/data.h`   | `volatile u8 g_GfxPalettePending`                    |
-| `ENGINE_LOCAL_DECLS`                          | engine module headers   | the prototypes only the executable and `game/00` see |
+- `FAKE_DECL_SELF_VOLATILE` → `include/psx/mem.h`; selects: `volatile` view of `g_Self`
+- `SCRIPT_VARS_VOLATILE` → `include/game/script.h`; selects: `volatile u8 g_ScriptVars`
+- `FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE` → `include/slus/data.h`; selects: `volatile u8 g_GfxPalettePending`
+- `ENGINE_LOCAL_DECLS` → engine module headers; selects: the prototypes only the executable and `game/00` see
 
 ## Code-side data and asset data
 
@@ -353,10 +339,8 @@ Retail bytes that no C file needs as text stay on the disc. A programmer's table
 typed and named; a designer's or tool's data is extracted into `build/` from the owner's disc and
 linked back byte for byte, never committed.
 
-| Kind      | What it is                                                                                                              | Where it lives                                                                                   |
-| --------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| code-side | a table the code indexes with a visible record or element type, a small table, a string, a handler table                | a typed, named C definition, one initialiser row per element, text where it is text              |
-| asset     | images, sound, map and cell data, script and event streams, animation and model data, a large table no C type describes | a `bin` row of the image's `splat.yaml`; the build extracts it into `build/assets/` and links it |
+- code-side → a table the code indexes with a visible record or element type, a small table, a string, a handler table; where it lives: a typed, named C definition, one initialiser row per element, text where it is text
+- asset → images, sound, map and cell data, script and event streams, animation and model data, a large table no C type describes; where it lives: a `bin` row of the image's `splat.yaml`; the build extracts it into `build/assets/` and links it
 
 Decide in this order, and stop at the first answer:
 
@@ -416,12 +400,10 @@ image, and the failure names the row, the address it says, and the address the i
 
 A name that cannot be resolved for certain fails the link and names the fix:
 
-| Failure                                                    | Fix                                                                                            |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `NAME ... has no address`                                  | add `NAME = { addr = 0x... }` to the failing image's table, or the resident image that owns it |
-| `NAME ... has N addresses visible to <target>`             | rename one row so each name has one address in that image                                      |
-| `the name spells 0x... but ... gives 0x...`                | fix the row's address or rename it                                                             |
-| `NAME: the row says 0x... but the image links it at 0x...` | fix the row's address, or the source that moved the symbol                                     |
+- `NAME ... has no address` → add `NAME = { addr = 0x... }` to the failing image's table, or the resident image that owns it
+- `NAME ... has N addresses visible to <target>` → rename one row so each name has one address in that image
+- `the name spells 0x... but ... gives 0x...` → fix the row's address or rename it
+- `NAME: the row says 0x... but the image links it at 0x...` → fix the row's address, or the source that moved the symbol
 
 - Boss and `battle/15` images read `["emi/battle/battle/03"]` through `symbol_owners` in their
   `splat.yaml`, so battle/03's readable names resolve there.

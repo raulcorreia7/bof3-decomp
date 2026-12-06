@@ -11,26 +11,24 @@ The exe reads `g_AreaLoads[area]` (200 absolute addresses, `src/engine/slus/acto
 areas with code point into the area's own tail. Every field of the record is an absolute address into that tail, so the
 sections can sit in any order and a split of the tail must keep every byte in place.
 
-| Offset | Member           | Section                                                        | Reader                                                        |       Tails |
-| -----: | ---------------- | -------------------------------------------------------------- | ------------------------------------------------------------- | ----------: |
-|   0x00 | `setup_stream`   | setup stream                                                   | `Area_RunSetupStream`                                         |         179 |
-|   0x04 | `setup_lists`    | `u32[]` of setup chains, indexed by `message_id & 0xFFF`       | `actor_turn_step.c`, `actor_wander.c`                         |         103 |
-|   0x08 | `def_rows`       | actor definition rows, 8 bytes each                            | `actor_spawn_from_def_row.c`, `actor_spawn_party.c`           |         179 |
-|   0x0C | `route_points`   | route points, three `u16` (x, y, z) each                       | `area_move_route.c`                                           |          28 |
-|   0x10 | `scripts`        | `u32[]` of actor scripts, by `ScriptState.script_index`        | `actor_wander.c`                                              |         179 |
-|   0x14 | `scripts_14`     | `u32[]` of actor scripts; the 0x18 list is a later slice of it | none found                                                    |         127 |
-|   0x18 | `actor_indices`  | `u32[]` by the `SET_RECORD_INDEX` operand and by party slot    | `script_ops_stage.c`, `scene_setup_party.c`                   |         127 |
-|   0x1C | `camera_scripts` | `u32[]` of scripts, by `D_80143FBF`                            | `actor_move.c`                                                |         101 |
-|   0x20 | `exits`          | 12-byte exit records, `last_exit + 1` of them                  | `Area_RequestLinkAtCell`                                      |         171 |
-|   0x24 | `exit_lists`     | 10-byte rows of conditional exits                              | same                                                          |          10 |
-|   0x28 | `exit_counts`    | one count per exit list                                        | same                                                          |          10 |
-|   0x2C | `unk_2C`         | 8-byte rows, in front of the setup stream                      | none found                                                    |          91 |
-|   0x30 | `last_exit`      | index of the last exit                                         | `Game_EnterArea`, `Area_RequestLinkAtCell`                    | 162 nonzero |
-|   0x32 | `flags`          | `AreaLoadFlags`                                                | `Game_EnterArea`                                              |         179 |
-|   0x34 | `steps`          | `Callback[]` by answer step id below 0x80                      | `ui_message_dispatch_answer_step.c`                           |         104 |
-|   0x38 | `matrix`         | 32-byte GTE colour matrix                                      | `game_area_change.c`                                          | 1 (area 77) |
-|   0x3C | `area_scripts`   | `Callback[]` of op `CALL_AREA_SCRIPT`                          | `script_ops_flow.c`, `script_ops_wait.c`, `area_action_run.c` |         119 |
-|   0x40 | `callback`       | the overlay's own setup function                               | `Game_EnterArea`                                              |          67 |
+- 0x00 → `setup_stream`; section: setup stream; reader: `Area_RunSetupStream`; tails: 179
+- 0x04 → `setup_lists`; section: `u32[]` of setup chains, indexed by `message_id & 0xFFF`; reader: `actor_turn_step.c`, `actor_wander.c`; tails: 103
+- 0x08 → `def_rows`; section: actor definition rows, 8 bytes each; reader: `actor_spawn_from_def_row.c`, `actor_spawn_party.c`; tails: 179
+- 0x0C → `route_points`; section: route points, three `u16` (x, y, z) each; reader: `area_move_route.c`; tails: 28
+- 0x10 → `scripts`; section: `u32[]` of actor scripts, by `ScriptState.script_index`; reader: `actor_wander.c`; tails: 179
+- 0x14 → `scripts_14`; section: `u32[]` of actor scripts; the 0x18 list is a later slice of it; reader: none found; tails: 127
+- 0x18 → `actor_indices`; section: `u32[]` by the `SET_RECORD_INDEX` operand and by party slot; reader: `script_ops_stage.c`, `scene_setup_party.c`; tails: 127
+- 0x1C → `camera_scripts`; section: `u32[]` of scripts, by `D_80143FBF`; reader: `actor_move.c`; tails: 101
+- 0x20 → `exits`; section: 12-byte exit records, `last_exit + 1` of them; reader: `Area_RequestLinkAtCell`; tails: 171
+- 0x24 → `exit_lists`; section: 10-byte rows of conditional exits; reader: same; tails: 10
+- 0x28 → `exit_counts`; section: one count per exit list; reader: same; tails: 10
+- 0x2C → `unk_2C`; section: 8-byte rows, in front of the setup stream; reader: none found; tails: 91
+- 0x30 → `last_exit`; section: index of the last exit; reader: `Game_EnterArea`, `Area_RequestLinkAtCell`; tails: 162 nonzero
+- 0x32 → `flags`; section: `AreaLoadFlags`; reader: `Game_EnterArea`; tails: 179
+- 0x34 → `steps`; section: `Callback[]` by answer step id below 0x80; reader: `ui_message_dispatch_answer_step.c`; tails: 104
+- 0x38 → `matrix`; section: 32-byte GTE colour matrix; reader: `game_area_change.c`; tails: 1 (area 77)
+- 0x3C → `area_scripts`; section: `Callback[]` of op `CALL_AREA_SCRIPT`; reader: `script_ops_flow.c`, `script_ops_wait.c`, `area_action_run.c`; tails: 119
+- 0x40 → `callback`; section: the overlay's own setup function; reader: `Game_EnterArea`; tails: 67
 
 The record is the last object in 80 tails; in the other 99 something follows it. Areas with conditional exits (0x24 and
 0x28): 0, 3, 23, 87, 98, 102, 131, 135, 170 and 188. `flags` values seen: 0 (142), 0x10 fairy village (11), 0x01 world map
@@ -56,13 +54,11 @@ types 0 to E. Control records: `F0`/`F1` (test block), `F4` (if chain with `F6 a
 With the rules below, 3,482 of the 3,497 script, index and camera entries tile (99.6%): the walk ends inside the entry with only
 zero padding left. A zero table entry (`00`, `67`..`7F`, `8D`..`8F`, `96`, `97`, `9E`, `B6`, `B7`, `BF`, `CF`) is not an opcode.
 
-| Opcode                                 | Bytes      | Rule                                                                                                                             |
-| -------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `0E`, `0F` run script, run talk script | 4, or 5    | 5 when operand 3 has `ACTOR_SCRIPT_RUN_BEGIN`: one more operand, the route row                                                   |
-| `F8` set actor mode                    | 2, or 5    | 5 when operand 1 is `ACTOR_MODE_ATTACH` (`Area_SetActorMode` moves the cursor 3 more)                                            |
-| `03`, `DE` call area script            | 2 and more | the area script may move `g_ScriptState->cursor` itself, so the length depends on the area and the script index                  |
-| `C1` add palette fade                  | 4          | the handler advances 4; the table says 5, so the label search steps one byte too far over a `C1`                                 |
-| `A0`..`AF` variable ops                | 2, 2, 1, 1 | by `opcode & 3`: set, is-equal, inc, never (`Game_ScriptVarSet`, `Game_ScriptVarIsEqual`, `Game_ScriptVarInc`, `Game_TestNever`) |
+- `0E`, `0F` run script, run talk script → 4, or 5; rule: 5 when operand 3 has `ACTOR_SCRIPT_RUN_BEGIN`: one more operand, the route row
+- `F8` set actor mode → 2, or 5; rule: 5 when operand 1 is `ACTOR_MODE_ATTACH` (`Area_SetActorMode` moves the cursor 3 more)
+- `03`, `DE` call area script → 2 and more; rule: the area script may move `g_ScriptState->cursor` itself, so the length depends on the area and the script index
+- `C1` add palette fade → 4; rule: the handler advances 4; the table says 5, so the label search steps one byte too far over a `C1`
+- `A0`..`AF` variable ops → 2, 2, 1, 1; rule: by `opcode & 3`: set, is-equal, inc, never (`Game_ScriptVarSet`, `Game_ScriptVarIsEqual`, `Game_ScriptVarInc`, `Game_TestNever`)
 
 Every other opcode takes its table total; `04`..`09` are 7 bytes, `01` and `02` 3, `C7` 11, `FE` 3. Of the 15 entries that do not
 tile, 12 follow a `03` or `DE`.

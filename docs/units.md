@@ -10,50 +10,44 @@ data only those functions use. The retail bytes show where an object ends ([evid
 where they show nothing, the image or engine module is one unit, the smallest grouping that needs no
 invented history.
 
-| Item                               | Rule                                                                                                                                                                                                                                                                                                                                                        |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| unit file                          | the bodies in address order, after the image or module header include and the unit's own data; one `c` row of the image's `splat.yaml` at its first function                                                                                                                                                                                                |
-| unit name                          | an image with one unit: the place, spell or boss it is when the wiki identifies it, else `<archive>_<slot>.c` ([file names](#file-names)); several units: `<role>.c` in lower snake case for what the unit does (`battle_hooks.c`); a role read from the bodies when the functions are unnamed; no unit file or `c` row is named by an address or an offset |
-| header                             | one per image (`<archive>_<slot>.h`) and one per engine module (`<module>.h`), as [layout](layout.md#lowest-scope-wins) says; a unit has no header of its own                                                                                                                                                                                               |
-| shared source                      | a body or run of bodies that several images link: one `.inc.c` under `src/overlays/<group>/shared/` or `src/shared/`, included where it sits in each unit; the unit is the only includer in its image, so no thin wrapper file exists                                                                                                                       |
-| same source, other table           | each image keeps its unit and includes the shared body; the value that differs is a setting in the image header ([shared bodies](conventions.md#shared-bodies))                                                                                                                                                                                             |
-| `.rodata`                          | compiler-made: jump tables and literals stay inside the unit; the zero fill before the next unit's tables is a row of its own (a one-word data file today)                                                                                                                                                                                                  |
-| `.data`, `.bss`                    | a table only one unit uses is defined in that unit, `static` once no other unit reads it; a table several units read stays in the image's data file with one `extern` in the image header                                                                                                                                                                   |
-| draft (`NON_MATCHING`)             | stays inside its unit with its `#else INCLUDE_ASM`; the split writes one assembly file per function of a `c` row, each with the unit's header                                                                                                                                                                                                               |
-| hand assembly (`asm/<image>/hand`) | its own row and object, as in the original link                                                                                                                                                                                                                                                                                                             |
-| PsyQ member                        | the SDK object itself (`config/sdk/library-units.jsonl`); it bounds the game objects around it                                                                                                                                                                                                                                                              |
+- unit file → the bodies in address order, after the image or module header include and the unit's own data; one `c` row of the image's `splat.yaml` at its first function
+- unit name → an image with one unit: the place, spell or boss it is when the wiki identifies it, else `<archive>_<slot>.c` ([file names](#file-names)); several units: `<role>.c` in lower snake case for what the unit does (`battle_hooks.c`); a role read from the bodies when the functions are unnamed; no unit file or `c` row is named by an address or an offset
+- header → one per image (`<archive>_<slot>.h`) and one per engine module (`<module>.h`), as [layout](layout.md#lowest-scope-wins) says; a unit has no header of its own
+- shared source → a body or run of bodies that several images link: one `.inc.c` under `src/overlays/<group>/shared/` or `src/shared/`, included where it sits in each unit; the unit is the only includer in its image, so no thin wrapper file exists
+- same source, other table → each image keeps its unit and includes the shared body; the value that differs is a setting in the image header ([shared bodies](conventions.md#shared-bodies))
+- `.rodata` → compiler-made: jump tables and literals stay inside the unit; the zero fill before the next unit's tables is a row of its own (a one-word data file today)
+- `.data`, `.bss` → a table only one unit uses is defined in that unit, `static` once no other unit reads it; a table several units read stays in the image's data file with one `extern` in the image header
+- draft (`NON_MATCHING`) → stays inside its unit with its `#else INCLUDE_ASM`; the split writes one assembly file per function of a `c` row, each with the unit's header
+- hand assembly (`asm/<image>/hand`) → its own row and object, as in the original link
+- PsyQ member → the SDK object itself (`config/sdk/library-units.jsonl`); it bounds the game objects around it
 
 ## Evidence
 
 Measured over all 428 images (12,529 functions). The scripts and per-boundary rows are outside the
-repository (`~/.cache/bof3-swarm/tu/`); this table is the rule they found.
+repository (`~/.cache/bof3-swarm/tu/`); the list below is the rule they found.
 
-| Signal                  | What the bytes show                                                                                                              | Grade      |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| `.rodata` start         | each object's `.rodata` starts at an 8-byte offset from the image's rodata run; a zero word fills the gap (119 of 127 fills fit) | proven     |
-| a literal pooled twice  | GCC keeps one copy of a string per object, so two copies lie in two objects (`"%d"` in `game/00`)                                | proven     |
-| PsyQ member             | the 732 SDK units of `config/sdk/library-units.jsonl`                                                                            | proven     |
-| recurrence              | a run of bodies, equal after relocations, whose neighbour differs from image to image                                            | recurrence |
-| shared next to own code | a body that three or more images link next to code only one image has                                                            | probable   |
-| data runs               | data after `.text` used by disjoint function runs, in address order                                                              | probable   |
-| `.text`                 | objects are packed at 4 bytes: 5 nop pads in 12,529 gaps, so code alone shows no boundary                                        | none       |
+- `.rodata` start → each object's `.rodata` starts at an 8-byte offset from the image's rodata run; a zero word fills the gap (119 of 127 fills fit); grade: proven
+- a literal pooled twice → GCC keeps one copy of a string per object, so two copies lie in two objects (`"%d"` in `game/00`); grade: proven
+- PsyQ member → the 732 SDK units of `config/sdk/library-units.jsonl`; grade: proven
+- recurrence → a run of bodies, equal after relocations, whose neighbour differs from image to image; grade: recurrence
+- shared next to own code → a body that three or more images link next to code only one image has; grade: probable
+- data runs → data after `.text` used by disjoint function runs, in address order; grade: probable
+- `.text` → objects are packed at 4 bytes: 5 nop pads in 12,529 gaps, so code alone shows no boundary; grade: none
 
 A proven boundary is an interval: after the last function that uses one object's tables and before
 the first that uses the next. A boundary inside an interval of several functions goes before the
 first function of the next repeated block, else before the first table user; the unit's
 `splat.yaml` row records that choice.
 
-| Family          | Images | Functions | Units (proven + recurrence) | With probable | `c` rows today | `.c` files today |
-| --------------- | -----: | --------: | --------------------------: | ------------: | -------------: | ---------------: |
-| executable      |      1 |       647 |              147 (139 PsyQ) |           153 |            311 |   engine folders |
-| `game/00`, `01` |      2 |       701 |                           5 |            26 |            685 |              269 |
-| menu and commu  |     13 |     1,104 |                          34 |            80 |            727 |              803 |
-| area            |    203 |     3,748 |                         278 |           504 |          3,116 |            4,011 |
-| battle          |      5 |       959 |                           8 |            13 |            966 |              977 |
-| bmagic          |    124 |     2,470 |                         184 |           254 |            154 |              154 |
-| boss            |     35 |       797 |                          37 |            86 |            382 |              771 |
-| plchar          |     19 |       576 |                         143 |           143 |             99 |              121 |
-| scenario        |     25 |     1,401 |                          96 |           136 |            230 |              329 |
+- executable → 1; functions: 647; units (proven + recurrence): 147 (139 PsyQ); with probable: 153
+- `game/00`, `01` → 2; functions: 701; units (proven + recurrence): 5; with probable: 26
+- menu and commu → 13; functions: 1,104; units (proven + recurrence): 34; with probable: 80
+- area → 203; functions: 3,748; units (proven + recurrence): 278; with probable: 504
+- battle → 5; functions: 959; units (proven + recurrence): 8; with probable: 13
+- bmagic → 124; functions: 2,470; units (proven + recurrence): 184; with probable: 254
+- boss → 35; functions: 797; units (proven + recurrence): 37; with probable: 86
+- plchar → 19; functions: 576; units (proven + recurrence): 143; with probable: 143
+- scenario → 25; functions: 1,401; units (proven + recurrence): 96; with probable: 136
 
 204 images show no boundary and stay one unit each. In `scenario` 22 fills contradict the function
 order, so its boundaries count as probable. 159 runs of 48 words or more recur in two or more images
@@ -71,16 +65,14 @@ each.
 
 The studio's pipeline, as the disc records it, and the target that runs each step here.
 
-| Step                                                              | Here                                                                              | State                                                                                    |
-| ----------------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| compile each unit (GCC 2.7.2, ASPSX, `-O2 -G0`)                   | `tools/cc.py`, one Ninja edge per `c` row                                         | exists                                                                                   |
-| link the executable with PsyQ 3.7                                 | `exe+slus_004_22` with the SDK member objects                                     | exists                                                                                   |
-| link each overlay at its window, against the executable's symbols | one image per target; `tools/link_symbols.py` provides the executable's addresses | exists                                                                                   |
-| write the PS-X EXE and the raw overlay payloads                   | `build/meson/<image>.bin`                                                         | exists                                                                                   |
-| pack each EMI from code and assets                                | `archives`: `tools/disc.py pack` runs `bof3 emi pack`, one Ninja edge per archive | exists; assets are the extracted retail entries                                          |
-| master the disc                                                   | `bof3 assets import disc` patches a copy of the retail image                      | partial: system area, directories, Form 2 streams and track 2 come from the retail image |
-| one assembly file per function of a multi-function `c` row        | `tools/split.py`                                                                  | exists: `build/asm/<image>/<function>.s`, so a draft or `INCLUDE_ASM` sits inside a unit |
-| a `c` row named by its path from `src/` (`engine/sound/sound`)    | `tools/split.py`, `tools/bof3/resolve/`                                           | exists: the 758 engine rows use it; `check-tree` rejects a `../` row                     |
+- compile each unit (GCC 2.7.2, ASPSX, `-O2 -G0`) → `tools/cc.py`, one Ninja edge per `c` row
+- link the executable with PsyQ 3.7 → `exe+slus_004_22` with the SDK member objects
+- link each overlay at its window, against the executable's symbols → one image per target; `tools/link_symbols.py` provides the executable's addresses
+- write the PS-X EXE and the raw overlay payloads → `build/meson/<image>.bin`
+- pack each EMI from code and assets → `archives`: `tools/disc.py pack` runs `bof3 emi pack`, one Ninja edge per archive; assets are the extracted retail entries
+- master the disc → `bof3 assets import disc` patches a copy of the retail image; state: partial: system area, directories, Form 2 streams and track 2 come from the retail image
+- one assembly file per function of a multi-function `c` row → `tools/split.py`: `build/asm/<image>/<function>.s`, so a draft or `INCLUDE_ASM` sits inside a unit
+- a `c` row named by its path from `src/` (`engine/sound/sound`) → `tools/split.py`, `tools/bof3/resolve/`: the engine rows use it; `check-tree` rejects a `../` row
 
 The ISO volume (`BREATH_OF_FIRE3`, preparer `CAPCOM CO.,LTD.`) was mastered on 1998-03-26. Every
 archive that holds code has that date, and the data-only archives keep older ones (BENEMY
@@ -95,13 +87,11 @@ file table.
 The studio built in stages; each is one target, so a change that touches one stage rebuilds that
 stage and the ones after it.
 
-| Stage      | Target                                  | Builds                                                              | Size                                       | State                        |
-| ---------- | --------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------ | ---------------------------- |
-| `engine`   | `meson compile -C build/meson engine`   | the two executable images (`exe+logo`, `exe+slus_004_22`)           | 2 images, 1,224 `.c` files in `src/engine` | exists                       |
-| `overlays` | `meson compile -C build/meson overlays` | every overlay image (`emi/...`), each linked against the executable | 426 images, about 6,300 `.c` files         | exists                       |
-| `archives` | `meson compile -C build/meson archives` | one EMI archive per file of the disc, from its code and the assets  | 880 archives, 446 of them with code        | exists; needs the game files |
-| `disc`     | `meson compile -C build/meson disc`     | the disc image, compared with `config/disc.toml`                    | 1 image                                    | exists; needs the game files |
-| `check`    | `meson compile -C build/meson check`    | every image's checksum against retail                               | 428 images                                 | exists; needs the game files |
+- `engine` → `meson compile -C build/meson engine`; builds: the two executable images (`exe+logo`, `exe+slus_004_22`)
+- `overlays` → `meson compile -C build/meson overlays`; builds: every overlay image (`emi/...`), each linked against the executable
+- `archives` → `meson compile -C build/meson archives`; builds: one EMI archive per file of the disc, from its code and the assets; needs the game files
+- `disc` → `meson compile -C build/meson disc`; builds: the disc image, compared with `config/disc.toml`; needs the game files
+- `check` → `meson compile -C build/meson check`; builds: every image's checksum against retail; needs the game files
 
 ## Disc round trip
 
@@ -128,16 +118,14 @@ A file is named for what it holds, in lower snake case, two or three words, with
 or image id except where nothing better is known. The image folder (`area047/13`) keeps the id, so
 the file need not repeat it.
 
-| File                                                               | Name                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| an overlay's main unit                                             | what the overlay is, where the wiki identifies it with certainty: a place (`mcneil.c`), a spell by the ability name in the wiki's ability-to-module table (`inferno.c`, `thundr_strike.c`) when every ability of the module carries that one name; a module several abilities share, the placeholder `Noting` and a module the table lacks stay `<archive>_<slot>.c`; the data rows take the unit's name (`inferno_data`) |
-| the overlay's header block                                         | `overlay_header.c`: the module id word at the image's first byte, its own row and object, in every family                                                                                                                                                                                                                                                                                                                 |
-| data after the last function                                       | in the unit that owns it, as a file-scope table after the bodies, with a `.data` row of the unit's name after the `c` row (`area030_05`); a file of its own only where the retail layout forbids it                                                                                                                                                                                                                       |
-| a data table or tail with no function in its file                  | its subject when a reader names it (`fishing_anchors.c`, `fairy_village_rewards.c`), else the area tail is an asset row (`<archive>_<slot>_payload`, [data](layout.md#code-side-data-and-asset-data)) with no file; a file never carries its address                                                                                                                                                                      |
-| `<unit>_data.c`                                                    | only where the unit's data sits in two or more chunks of the image, or the unit also owns a row of that kind: the linker places one object's section at its first row, so folding would move the second chunk                                                                                                                                                                                                             |
-| a generic suffix (`_steps`, `_modes`, `_tasks`) or a number (`_2`) | the subject: `shop.c`, `master.c`, `scene_frame.c` (every scenario image), `actor_wander.c`, `game_personal_requests.c`; a PsyQ routine keeps its SDK name (`stup2.c`)                                                                                                                                                                                                                                                    |
-| a one-function unit                                                | the function's name in lower snake case, with a leading `Get` and the `Run` of `Ops` dropped: `item_record.c`, `script_ops_flow.c`; its data files take `<unit>_data[_n]`                                                                                                                                                                                                                                                 |
-| a function file a unit includes                                    | inlined into the unit where its tag is the module's (`sound.c` holds the `SND_` bodies, `emi.c` the `EMI_` ones); a body with another module's tag keeps a file of its own in that module's folder (`cd_update.c`)                                                                                                                                                                                                        |
+- an overlay's main unit → what the overlay is, where the wiki identifies it with certainty: a place (`mcneil.c`), a spell by the ability name in the wiki's ability-to-module table (`inferno.c`, `thundr_strike.c`) when every ability of the module carries that one name; a module several abilities share, the placeholder `Noting` and a module the table lacks stay `<archive>_<slot>.c`; the data rows take the unit's name (`inferno_data`)
+- the overlay's header block → `overlay_header.c`: the module id word at the image's first byte, its own row and object, in every family
+- data after the last function → in the unit that owns it, as a file-scope table after the bodies, with a `.data` row of the unit's name after the `c` row (`area030_05`); a file of its own only where the retail layout forbids it
+- a data table or tail with no function in its file → its subject when a reader names it (`fishing_anchors.c`, `fairy_village_rewards.c`), else the area tail is an asset row (`<archive>_<slot>_payload`, [data](layout.md#code-side-data-and-asset-data)) with no file; a file never carries its address
+- `<unit>_data.c` → only where the unit's data sits in two or more chunks of the image, or the unit also owns a row of that kind: the linker places one object's section at its first row, so folding would move the second chunk
+- a generic suffix (`_steps`, `_modes`, `_tasks`) or a number (`_2`) → the subject: `shop.c`, `master.c`, `scene_frame.c` (every scenario image), `actor_wander.c`, `game_personal_requests.c`; a PsyQ routine keeps its SDK name (`stup2.c`)
+- a one-function unit → the function's name in lower snake case, with a leading `Get` and the `Run` of `Ops` dropped: `item_record.c`, `script_ops_flow.c`; its data files take `<unit>_data[_n]`
+- a function file a unit includes → inlined into the unit where its tag is the module's (`sound.c` holds the `SND_` bodies, `emi.c` the `EMI_` ones); a body with another module's tag keeps a file of its own in that module's folder (`cd_update.c`)
 
 ### Handler tables beside their unit
 
@@ -151,8 +139,7 @@ run until the rows between them are tables.
 ## Splat rows
 
 A `c` row names a unit, never a function. A unit's tables are one `.rodata` row at their first
-address, its fill a row of its own. An image's rows shrink from one per function to one per unit (6,676 `c`
-rows to about 1,000 to 1,400). A draft or `INCLUDE_ASM` function stays inside its unit: the split
+address, its fill a row of its own. An image's rows shrink from one per function to one per unit. A draft or `INCLUDE_ASM` function stays inside its unit: the split
 writes `<function>.s` for each function of a row, and `tools/match.sh` compiles only the measured draft as C.
 
 ## Matched state
@@ -162,39 +149,16 @@ writes `<function>.s` for each function of a row, and `tools/match.sh` compiles 
 passes; `tools/check_markers.py` checks each definition; `report.json` counts functions from the
 symbols of each image, not files. A unit PR changes no address, no marker and no byte.
 
-## Rules and checks the migration changes
+## Unit rules by image family
 
-| Place                                                                | Today                                                                                          | After                                                                                                       |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| [layout: files](layout.md#files)                                     | one function per file is the default; a `.c` file claims no original source                    | one unit per evidenced object; this page holds the evidence                                                 |
-| [layout: translation units](layout.md#translation-units-of-an-image) | the unit file includes the function files                                                      | the unit file holds the bodies                                                                              |
-| [layout: engine modules](layout.md#engine-modules)                   | designed modules; `INCLUDE_ASM` stays out of a unit                                            | module units at proven edges, drafts inside                                                                 |
-| [matching](matching.md#a-function-in-a-file-with-other-functions)    | split a unit to place a jump table                                                             | the unit's `.rodata` row holds every table                                                                  |
-| `.agents/workflow.re.yml`                                            | `at_match`: keep the function in its file; `at_100`: module units; a naming lane moves no file | units are written before matching ends; a rename edits no row                                               |
-| match brief, Never list                                              | no `splat.yaml` edit                                                                           | unit rows change only in a unit PR                                                                          |
-| `tools/check_sources.py`, `check-tree`                               | count rows and wrappers                                                                        | unchanged: bodies in a unit are named sources                                                               |
-| `tools/quality.py`                                                   | sums metrics over touched files                                                                | unchanged: a moved body nets to zero                                                                        |
-| `tools/check_kept.py`, `order_check.py`                              | by name; functions in address order per file                                                   | unchanged                                                                                                   |
-| `tools/symbol.py rename`                                             | moves the unit file and edits the row that carry the symbol's name                             | a unit that holds other functions keeps its file and row; only the definition, uses and symbol table change |
+A change that merges functions into units converts whole images: `git mv` the first function file to
+the unit name, append the other bodies in address order, delete the thin wrappers and the merged
+files, replace the rows. The proof is `BOF3_CC_CACHE=0` `check-<image>` for every touched image,
+`tools/check_markers.py`, `tools/check_matches.py public/main` and the full gate; no `Match-Removed`,
+`Kept-Removed` or `Quality-Allowed` line.
 
-## Migration
-
-Each PR converts whole images: `git mv` the first function file to the unit name, append the other
-bodies in address order, delete the thin wrappers and the merged files, replace the rows. The proof is
-`BOF3_CC_CACHE=0` `check-<image>` for every touched image, `tools/check_markers.py`,
-`tools/check_matches.py public/main` and the full `pre-push`; no `Match-Removed`, `Kept-Removed` or
-`Quality-Allowed` line.
-
-| Order | Images                                                            | Today (files)              | After (about) |
-| ----- | ----------------------------------------------------------------- | -------------------------- | ------------- |
-| 1     | boss (35, no draft)                                               | 771                        | 120           |
-| 2     | scenario without drafts (19), `batl_end`, `batl_ovr`              | 300                        | 130           |
-| 3     | area without drafts (177), 30 images per PR                       | 3,500                      | 900           |
-| 4     | images with drafts: area (26), menu (13), battle (2), bmagic (10) | 1,800                      | 500           |
-| 5     | `game/00`, then the executable, one engine module per PR          | 269 and the engine folders | 160           |
-
-Boss is done: 34 of its 35 images show no proven boundary (only data-cluster edges, which no rule
-cuts at), so each is one `<archive>_<slot>.c`; `boss004/13` has three units at proven fill words.
+34 of the 35 boss images show no proven boundary (only data-cluster edges, which no rule
+cuts at) and each is one `<archive>_<slot>.c`; `boss004/13` has three units at proven fill words.
 A one-unit image's file takes that name everywhere.
 
 Scenario and `plchar` follow the same rule. Scenario folds at proven fill words and leaves probable
@@ -255,13 +219,11 @@ unit:
 A table takes the storage form the compiled bytes show, decided per case and proven by the image
 bytes. Text is written as text (string literals, `\xNN` only for glyph codes) in every form.
 
-| Retail shows                                                      | Source form                                                                   |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| a constant object copied to the stack, then only the copy is read | a local array or struct with an initialiser in its one reader                 |
-| bytes read in place from read-only data                           | a string literal at the use, or a `const` table (`static const` for one unit) |
-| bytes read in place from writable data                            | a file-scope initialised array or global (`static` for one unit)              |
-| bytes written before they are read, in zero-filled memory         | an uninitialised global or `static`                                           |
-| several units read the same bytes                                 | one global declared in the owning header                                      |
+- a constant object copied to the stack, then only the copy is read → a local array or struct with an initialiser in its one reader
+- bytes read in place from read-only data → a string literal at the use, or a `const` table (`static const` for one unit)
+- bytes read in place from writable data → a file-scope initialised array or global (`static` for one unit)
+- bytes written before they are read, in zero-filled memory → an uninitialised global or `static`
+- several units read the same bytes → one global declared in the owning header
 
 `Menu_DrawButtonCaption` (`menu_config_window.c`) is the first form: its `captions[8][3]` is
 copied to the stack and read only there.
@@ -298,51 +260,7 @@ and a relative include of a moved file is rewritten from `src/`.
 Files counted include data files and headers. bmagic and plchar already hold one or a few units
 per image.
 
-## Contributor path
-
-After the migration a function lives in the unit of its image: `rg -n 'Area_RunMode|Name' src`
-finds it, or the image folder's `splat.yaml` row whose offset precedes it. The tree keeps its depth:
-
-```text
-src/engine/<system>/<module>.c, <module>.h     the executable and game/00, one unit per module
-src/overlays/<group>/<archive>/<slot>/          one image: <archive>_<slot>.h, its units, its data file
-src/overlays/<group>/shared/<name>.h            a body or run several images of one group link
-src/shared/<name>.h                             a body several groups link
-```
-
-What goes: 1,050 thin wrapper files, about 5,500 per-function `c` rows, and
-about 5,000 one-function files. What stays: one header per image and per module, the 494 shared
-shared `.inc.c` bodies (fewer, as a recurring run becomes one file).
-
-From clone to a matching build today, with the manual or slow steps:
-
-| Step                                                        | Cost                                                                                         |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `git clone` the workspace, `make init-game`                 | quick                                                                                        |
-| install the host tools `make doctor` lists                  | manual: 13 tools, `clang-format` 23.1.5 and `dprint` 0.64.3 pinned                           |
-| put the CUE and two BIN tracks in `decomp/inputs/external/` | manual                                                                                       |
-| `tools/setup.sh --dev`                                      | slow: downloads the compiler, binutils and PsyQ, builds `bof3` with Cargo, extracts the disc |
-| `meson setup build/meson`                                   | slow: splits 428 images at configure time                                                    |
-| `meson compile -C build/meson check`                        | the build                                                                                    |
-
-Removals that shorten it: the per-function rows (the configure split writes one row per unit), the
-thin wrappers, and the `BOF3_CLI` export in a worktree (`tools/disc.py` can find the `bof3` of the
-checkout the worktree links to).
-
 ## Port seams
-
-Where the game touches the PlayStation today, counted over `src/` (calls by name for PsyQ, tokens
-for the rest):
-
-| Family                    | PsyQ calls (libgpu, libgte, libapi, libcd, libsnd, libspu, libetc, libcard, libc) | GTE macros | scratchpad and task cell | primitives and OT | address literals |
-| ------------------------- | --------------------------------------------------------------------------------- | ---------: | -----------------------: | ----------------: | ---------------: |
-| engine                    | 121, 88, 47, 40, 77, 8, 16, 3, 11                                                 |         44 |                    3,352 |               266 |              231 |
-| area                      | 681, 606, 1, 0, 0, 0, 0, 0, 91                                                    |          9 |                    6,633 |             1,343 |               97 |
-| bmagic                    | 756, 2,099, 0, 1, 0, 0, 0, 0, 150                                                 |          6 |                   14,392 |             1,800 |                2 |
-| scenario                  | 212, 232, 0, 0, 6, 4, 0, 0, 50                                                    |          0 |                    2,339 |               388 |               12 |
-| battle                    | 84, 9, 0, 0, 1, 0, 0, 0, 47                                                       |          0 |                      779 |               124 |              191 |
-| menu                      | 92, 20, 29, 0, 10, 0, 1, 4, 38                                                    |          0 |                       51 |               149 |               27 |
-| boss, plchar, commu, logo | small                                                                             |          0 |                    1,257 |               185 |               39 |
 
 Overlays call libgpu and libgte directly and never the CD, SPU or pad: those sit behind the engine
 modules (`cd`, `sound`, `input/pad`, `emi/loader`). So the seams are the PsyQ headers in
