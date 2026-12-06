@@ -12,26 +12,12 @@
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801EFA04 */
-extern Callback     g_BMagicMagmaBreathRecordStepHandlers[];
 extern BattleEffect D_801EFA14[];
 #define BMAGIC_EFFECT_SLOTS D_801EFA14
 #define BMAGIC_EFFECT_COUNT 32
 u32 func_800AF720(s32 start, s32 end, s32 value);
 
 /* D_801EEC04 */
-extern const StepHandlers4 g_BMagicMagmaBreathStepHandlers;
-extern u8                  D_801EF9E8[];
-
-void BMagic_MagmaBreathRecordFly(void);
-void BMagic_MagmaBreathRecordLand(void);
-void BMagic_MagmaBreathRecordLaunch(void);
-void func_801EF5DC(void);
-
-void BMagic_MagmaBreathSpawn(void);
-void func_801EED28(void);
-void func_801EEF54(void);
-
-void BMagic_MagmaBreathRecordRun(void);
 
 void Battle_StepRangeToward();
 
