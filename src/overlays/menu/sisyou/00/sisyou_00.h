@@ -145,13 +145,13 @@ void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
 /* func_801D2614 */
 void Master_Start(void);
 /* func_801D2688 */
-void Master_RunGreeting(void);
+void Master_UpdateGreeting(void);
 /* func_801D26C4 */
 void Master_GreetingStart(void);
 /* func_801D2738 */
 void Master_GreetingEnd(void);
 /* func_801D278C */
-void Master_RunOffer(void);
+void Master_UpdateOffer(void);
 void Master_StartOffer(void);
 /* func_801D282C */
 void Master_WaitOfferReply(void);
@@ -163,7 +163,7 @@ void Master_WaitAllEnrolledReply(void);
 void Master_TestPupils(void);
 void Master_StartFarewell(void);
 /* func_801D2BE8 */
-void Master_RunEnroll(void);
+void Master_UpdateEnroll(void);
 /* func_801D2C24 */
 void Master_PickApprentice(void);
 /* func_801D2C64 */
@@ -177,7 +177,7 @@ void Master_NextEnroll(void);
 /* func_801D3258 */
 void Master_WaitEnrollMessage(void);
 /* func_801D32D4 */
-void Master_RunQuit(void);
+void Master_UpdateQuit(void);
 /* func_801D3350 */
 void Master_ConfirmQuit(void);
 /* func_801D3390 */
@@ -189,7 +189,7 @@ void Master_NextQuit(void);
 /* func_801D38A8 */
 void Master_WaitQuitMessage(void);
 /* func_801D3924 */
-void Master_RunLesson(void);
+void Master_UpdateLesson(void);
 /* func_801D3960 */
 void Master_LessonStart(void);
 /* func_801D3A24 */

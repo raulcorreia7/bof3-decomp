@@ -5,12 +5,12 @@
 const StepHandlers8 g_UIMessageStateStepHandlers = {{
     UI_MessageRunScript,
     UI_MessageTickChoiceTimer,
-    UI_MessageRunEnd,
-    UI_MessageRunPage,
+    UI_MessageUpdateEnd,
+    UI_MessageUpdatePage,
     UI_MessageRunChoice,
-    UI_MessageRunScrollChoice,
+    UI_MessageUpdateScrollChoice,
     UI_MessageResumeScript,
-    UI_MessageRunBoxEnd,
+    UI_MessageUpdateBoxEnd,
 }};
 
 const StepHandlers8 g_UIMessageChoiceStateStepHandlers = {{
@@ -28,7 +28,7 @@ const StepHandlers6 g_UIMessageScrollStateStepHandlers = {{
     UI_MessageClosePanel,
     UI_MessageWaitChoiceOpen,
     UI_MessageScrollChoice,
-    UI_MessageRunStepCloseChoice,
+    UI_MessageUpdateStepCloseChoice,
     UI_MessageWaitChoiceClosed,
     func_8015102C,
 }};
@@ -38,10 +38,10 @@ const StepHandlers6 g_UIMessageScrollStateStepHandlers = {{
 const StepHandlers6 g_UIMessageChoiceModeHandlers = {{
     UI_MessageChoiceIdle,
     UI_MessageUpdateChoice,
-    UI_MessageChoiceRampRun,
-    UI_MessageChoiceRampRun,
+    UI_MessageChoiceRampUpdate,
+    UI_MessageChoiceRampUpdate,
     (Callback)0x80151C00u,
-    UI_MessageChoiceShiftRun,
+    UI_MessageChoiceShiftUpdate,
 }};
 
 #include "slus.h"

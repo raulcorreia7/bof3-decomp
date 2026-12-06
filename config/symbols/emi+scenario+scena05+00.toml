@@ -36,7 +36,7 @@ jtbl_801F73DC = { addr = 0x801F73DC, type = "Callback", source = "The switch tab
 Scene_DispatchEntity = { addr = 0x801F73F8, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F7400 = { addr = 0x801F7400, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_ClearActor = { addr = 0x801F74CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_RunActorMode = { addr = 0x801F74EC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode = { addr = 0x801F74EC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor_801F7640 = { addr = 0x801F7640, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunFrame = { addr = 0x801F7A78, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_SelectFrameHandler1 = { addr = 0x801F7AB4, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
@@ -87,7 +87,7 @@ Scene_RemoveMomo = { addr = 0x801FD530, type = "func", source = "Removes charact
 Scene_RemovePeco = { addr = 0x801FD558, type = "func", source = "Removes character 6 (CHAR_ID_PECO) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemoveRyuYoung = { addr = 0x801FD580, type = "func", source = "removes young Ryu from the party and restages party palettes" }
 g_SceneEntityDispatch = { addr = 0x801FD5A8, source = "scenario entity dispatch table" }
-g_SceneActorModeHandlers = { addr = 0x801FD5B4, source = "table of Scene_RunActorMode" }
+g_SceneActorModeHandlers = { addr = 0x801FD5B4, source = "table of Scene_UpdateActorMode" }
 g_SceneFrameHandlers = { addr = 0x801FD5DC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FD5E8, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FD644, source = "scenario actor dispatch table" }

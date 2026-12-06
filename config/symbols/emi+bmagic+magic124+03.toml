@@ -21,7 +21,7 @@ BMagic_ThundrBreathThunderBoltGrow = { addr = 0x801EF588, type = "func", source 
 BMagic_ThundrBreathThunderBoltHold = { addr = 0x801EF5D8, type = "func", source = "Swings the timer on a sine and advances after 16 frames in magic124 (Thundr Breath)." }
 BMagic_ThundrBreathThunderBoltEnd = { addr = 0x801EF654, type = "func", source = "Swings the timer on a sine, counts down by two, then lowers the effect battler's ticker and clears the actor in magic124 (Thundr Breath)." }
 BMagic_ThundrBreathThunderBoltDraw = { addr = 0x801EF6E8, type = "func", source = "ThundrBreath effect routine: thunder bolt draw. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_ThundrBreathThunderSparkRun = { addr = 0x801F020C, type = "func", source = "Runs the spark's step handler and draws its fan and ring in magic124 (Thundr Breath)." }
+BMagic_ThundrBreathThunderSparkUpdate = { addr = 0x801F020C, type = "func", source = "Runs the spark's step handler and draws its fan and ring in magic124 (Thundr Breath)." }
 BMagic_ThundrBreathThunderSparkStart = { addr = 0x801F028C, type = "func", source = "ThundrBreath effect routine: thunder spark start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ThundrBreathThunderSparkGrow = { addr = 0x801F02FC, type = "func", source = "ThundrBreath effect routine: thunder spark grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ThundrBreathThunderSparkDrawFan = { addr = 0x801F03E0, type = "func", source = "ThundrBreath effect routine: thunder spark draw fan. Role read from the body, with the port's routine at the same address as evidence." }
@@ -29,4 +29,4 @@ BMagic_ThundrBreathThunderSparkDrawRing = { addr = 0x801F05B4, type = "func", so
 BMagic_AllocEffect = { addr = 0x801F0828, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic124 (ThundrBreath)." }
 Actor_Clear = { addr = 0x801F088C, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801F08DC, source = "Handlers of magic124 (ThundrBreath), run by header.mode (byte 0x01)." }
-g_BMagicThundrBreathThunderSparkStepHandlers = { addr = 0x801F08F4, source = "Handlers that BMagic_ThundrBreathThunderSparkRun runs by the step byte (header.step) in magic124" }
+g_BMagicThundrBreathThunderSparkStepHandlers = { addr = 0x801F08F4, source = "Handlers that BMagic_ThundrBreathThunderSparkUpdate runs by the step byte (header.step) in magic124" }

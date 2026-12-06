@@ -21,13 +21,13 @@ g_SaveSlotTimeFormat = { addr = 0x801D0D84, source = "Format of the play time on
 g_SaveSlotTimeColon = { addr = 0x801D0D90, source = "Colon glyphs between the hours and minutes of a save slot row." }
 g_SaveCardPortLabelFirst = { addr = 0x801D0D94, source = "Label of memory card port 1 in the port tabs." }
 g_SaveCardPortLabelSecond = { addr = 0x801D0D98, source = "Label of memory card port 2 in the port tabs." }
-Menu_RunBateStep = { addr = 0x801D0D9C, type = "func", source = "dispatches g_MenuBateStepHandlers" }
+Menu_UpdateBateStep = { addr = 0x801D0D9C, type = "func", source = "dispatches g_MenuBateStepHandlers" }
 Menu_BateStep0 = { addr = 0x801D0DD8, type = "func", source = "Step 0 of g_MenuBateStepHandlers, referenced nowhere else; its role is the index" }
 Menu_ResetPanels = { addr = 0x801D0E04, type = "func", source = "resets menu panel tasks and advances the game entry substate" }
-Menu_RunBateStep2 = { addr = 0x801D0E38, type = "func", source = "step 2 of g_MenuBateStepHandlers: runs the g_MenuBateStep2SubStepHandlers step the sub-step byte selects" }
-Menu_RunBateStep2Sub0 = { addr = 0x801D0E74, type = "func", source = "dispatches g_MenuBateStep2Sub0StepHandlers" }
+Menu_UpdateBateStep2 = { addr = 0x801D0E38, type = "func", source = "step 2 of g_MenuBateStepHandlers: runs the g_MenuBateStep2SubStepHandlers step the sub-step byte selects" }
+Menu_UpdateBateStep2Sub0 = { addr = 0x801D0E74, type = "func", source = "dispatches g_MenuBateStep2Sub0StepHandlers" }
 Menu_StartFadeIn = { addr = 0x801D0EB0, type = "func", source = "sets fast fade-in mode and advances the menu step state" }
-Menu_RunBateStep2Sub1 = { addr = 0x801D0FF8, type = "func", source = "dispatches g_MenuBateStep2Sub1StepHandlers" }
+Menu_UpdateBateStep2Sub1 = { addr = 0x801D0FF8, type = "func", source = "dispatches g_MenuBateStep2Sub1StepHandlers" }
 Menu_BateEquipChooseItem = { addr = 0x801D1244, type = "func", source = "moves the item cursor and applies the picked equipment" }
 Menu_RunBateStep2Sub2 = { addr = 0x801D153C, type = "func", source = "dispatches g_MenuBateStep2Sub2StepHandlers" }
 Menu_BateFadeOutCountdown = { addr = 0x801D1578, type = "func", source = "counts the timer down then starts the fast fade out" }

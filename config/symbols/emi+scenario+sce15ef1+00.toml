@@ -21,19 +21,19 @@ Scene_Scenario15OrbDrawShard = { addr = 0x801D1CD4, type = "func", source = "Sce
 Area_InitSpin = { addr = 0x801D1F68, type = "func", source = "Starts one spin-effect record: copies the actor position to the origin, rotates two opposite unit vertices by a random rotation and picks the scale; the retail sprite pass reads these fields." }
 Scene_Scenario15OrbDrawShards = { addr = 0x801D2088, type = "func", source = "Scenario 15 orb effect routine: DrawShards. Role read from the body, with the port's routine at the same address as evidence." }
 Scene_SwapWords = { addr = 0x801D2138, type = "func", source = "Swaps two words in place with three XORs." }
-Scene_Scenario15DissolveRun = { addr = 0x801D2170, type = "func", source = "Runs the mode table of the dissolve actor (D_801D3954)." }
+Scene_Scenario15DissolveUpdate = { addr = 0x801D2170, type = "func", source = "Runs the mode table of the dissolve actor (D_801D3954)." }
 Scene_Scenario15DissolveSpawnCopy = { addr = 0x801D21B4, type = "func", source = "Spawns a copy of the recorded actor with its own script in the capture rectangle and advances the mode." }
 Scene_Scenario15DissolveCapture = { addr = 0x801D23A0, type = "func", source = "After the timer, stores the capture rectangle into the work area and resets the dot count." }
 Scene_Scenario15DissolveSampleDots = { addr = 0x801D2474, type = "func", source = "Appends one dot for each non-transparent pixel of the captured image." }
 Scene_Scenario15DissolveScatterDots = { addr = 0x801D26BC, type = "func", source = "Shuffles the dot draw order, gives each dot a random velocity and life, and sets an 80 frame timer." }
 Scene_Scenario15DissolveStepDots = { addr = 0x801D2934, type = "func", source = "Hides the source actor, moves and draws every live dot outward, and advances the mode when the timer ends." }
 Scene_ClearActor = { addr = 0x801D2B44, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_Scenario15RingRun = { addr = 0x801D2B64, type = "func", source = "Runs the mode table of the ring actor (D_801D396C)." }
+Scene_Scenario15RingUpdate = { addr = 0x801D2B64, type = "func", source = "Runs the mode table of the ring actor (D_801D396C)." }
 Scene_Scenario15RingStart = { addr = 0x801D2BA8, type = "func", source = "Scenario 15 ring effect routine: Start. Role read from the body, with the port's routine at the same address as evidence." }
 Scene_Scenario15RingGrow = { addr = 0x801D2C00, type = "func", source = "Scenario 15 ring effect routine: Grow. Role read from the body, with the port's routine at the same address as evidence." }
 Scene_Scenario15RingRewind = { addr = 0x801D2C94, type = "func", source = "Scenario 15 ring effect routine: Rewind. Role read from the body, with the port's routine at the same address as evidence." }
 Scene_Scenario15RingShrink = { addr = 0x801D2D5C, type = "func", source = "Scenario 15 ring effect routine: Shrink. Role read from the body, with the port's routine at the same address as evidence." }
-Scene_Scenario15ReformRun = { addr = 0x801D2DEC, type = "func", source = "Runs the mode table of the reform actor (D_801D397C)." }
+Scene_Scenario15ReformUpdate = { addr = 0x801D2DEC, type = "func", source = "Runs the mode table of the reform actor (D_801D397C)." }
 Scene_Scenario15ReformSpawnCopy = { addr = 0x801D2E30, type = "func", source = "At script value 0x29 spawns a copy of the recorded actor with script 7 in the capture rectangle and advances the mode." }
 Scene_Scenario15ReformCapture = { addr = 0x801D2FD8, type = "func", source = "After the timer, stores the capture rectangle into the work area and resets the dot count." }
 Scene_Scenario15ReformSampleDots = { addr = 0x801D30AC, type = "func", source = "Appends one dot for each non-transparent pixel of the captured image." }

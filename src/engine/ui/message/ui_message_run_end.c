@@ -1,7 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Runs the message end step that g_UIMessageStep selects: wait for input, then confirm. */
-MATCH void UI_MessageRunEnd(void) {
+MATCH void UI_MessageUpdateEnd(void) {
     void (*table[2])(void) = {UI_MessageWaitEndInput, UI_MessageConfirmWhenClosed};
 
     table[g_UIMessageStep]();

@@ -3,7 +3,7 @@
 
 /* func_801B78B4 */
 /* Runs the ladder transit for the actor's climb direction. */
-MATCH void Party_LadderTransitRun(void) {
+MATCH void Party_LadderTransitUpdate(void) {
     g_Game.current->u.field.mode.unsigned_value = 3;
     g_PartyLadderTransits[SELF(Actor)->vars[0]]();
 }
@@ -103,7 +103,7 @@ MATCH void Party_LadderUpExit(void) {
 
 /* func_801B7D00 */
 /* Runs the down-ladder sub-step the actor's unk_04 selects. */
-MATCH void Party_LadderDownRun(void) {
+MATCH void Party_LadderDownUpdate(void) {
     g_PartyLadderDownStepHandlers[SELF(Actor)->vars[1]]();
 }
 

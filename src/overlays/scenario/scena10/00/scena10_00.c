@@ -127,7 +127,7 @@ MATCH void Scene_ClearActor(void) {
 }
 
 /* func_801F7518 */
-#include "overlays/scenario/shared/Scene_RunActorMode.h"
+#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
 MATCH void Scene_PartsBoardStart(void) {
     SELF(Actor)->vars[3] = 0x4E;

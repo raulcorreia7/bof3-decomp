@@ -51,7 +51,7 @@ MATCH static void Shisu_UpdateToppingScale(void) {
 }
 
 /* func_801D2C0C */
-MATCH void Shisu_RunBase(void) {
+MATCH void Shisu_UpdateBase(void) {
     SYS_DISPATCH_BYTE(g_ShisuBaseModeHandlers, D_801DA048.header.mode);
 }
 
@@ -102,7 +102,7 @@ MATCH void Shisu_BaseHold(void) {
 }
 
 /* func_801D2DA8 */
-MATCH void Shisu_RunTopping(void) {
+MATCH void Shisu_UpdateTopping(void) {
     SYS_DISPATCH_BYTE(g_ShisuToppingModeHandlers, D_801DA0C0.header.mode);
 }
 
@@ -163,7 +163,7 @@ MATCH void Shisu_TurnToppingRight(void) {
 }
 
 /* func_801D2F9C */
-MATCH void Menu_RunShisuTask(void) {
+MATCH void Menu_UpdateShisuTask(void) {
     SYS_DISPATCH_TASK(g_ShisuTaskStepHandlers, step, g_UIPanelCurrent);
 }
 
@@ -176,7 +176,7 @@ MATCH void UI_CursorDrawPanel(void) {
 }
 
 /* func_801D3018 */
-MATCH void Menu_RunShisuTask1(void) {
+MATCH void Menu_UpdateShisuTask1(void) {
     s16 id;
 
     g_ShisuTask1StepHandlers[g_UIPanelCurrent->state]();
@@ -228,7 +228,7 @@ MATCH void Menu_AdvancePanelY(void) {
 }
 
 /* func_801D324C */
-MATCH void Menu_RunShisuTask3(void) {
+MATCH void Menu_UpdateShisuTask3(void) {
     g_ShisuTask3StepHandlers[g_UIPanelCurrent->state]();
     func_801D3320(g_UIPanelCurrent);
 }

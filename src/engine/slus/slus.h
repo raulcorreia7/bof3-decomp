@@ -1001,13 +1001,13 @@ s8                                Area_FindOverlappingActor(void);
 /* func_8014FB80 */
 extern void                       UI_TextQueueGlyph(s16 x, s16 y, u16 clut, u8 shade);
 /* func_80150E48 */
-void                              UI_MessageRunEnd(void);
+void                              UI_MessageUpdateEnd(void);
 /* func_80150E98 */
 void                              UI_MessageWaitEndInput(void);
 /* func_80150F08 */
 void                              UI_MessageConfirmWhenClosed(void);
 /* func_80150F3C */
-void                              UI_MessageRunPage(void);
+void                              UI_MessageUpdatePage(void);
 /* func_80150F8C */
 void                              UI_MessageWaitInput(void);
 void                              func_8015102C(void);
@@ -1022,29 +1022,29 @@ void                              UI_MessageToggleChoiceWindow(void);
 /* func_80151480 */
 void                              UI_MessageEndAfterChoice(void);
 /* func_80151538 */
-void                              UI_MessageRunScrollChoice(void);
+void                              UI_MessageUpdateScrollChoice(void);
 /* func_801515F4 */
 void                              UI_MessageWaitChoiceOpen(void);
 /* func_80151710 */
-void                              UI_MessageRunStepCloseChoice(void);
+void                              UI_MessageUpdateStepCloseChoice(void);
 /* func_801517AC */
 void                              UI_MessageWaitChoiceClosed(void);
 /* func_80151820 */
 void                              UI_MessageResumeScript(void);
 /* func_80151844 */
-void                              UI_MessageRunBoxEnd(void);
+void                              UI_MessageUpdateBoxEnd(void);
 /* func_80151894 */
 void                              UI_MessageTickBoxEnd(void);
 /* func_80151964 */
 void                              UI_MessageChoiceIdle(void);
 /* func_80151A98 */
-void                              UI_MessageChoiceRampRun(void);
+void                              UI_MessageChoiceRampUpdate(void);
 /* func_80151B08 */
 extern void                       UI_MessageChoiceRampBegin(void);
 /* func_80151B50 */
 extern void                       UI_MessageChoiceRampStep(void);
 /* func_80151D3C */
-void                              UI_MessageChoiceShiftRun(void);
+void                              UI_MessageChoiceShiftUpdate(void);
 /* func_80151D8C */
 void                              UI_MessageChoiceShiftBegin(void);
 /* func_80151DCC */

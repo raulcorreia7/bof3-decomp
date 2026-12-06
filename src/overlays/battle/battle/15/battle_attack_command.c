@@ -2,7 +2,7 @@
 #include "battle_15.h"
 
 /* func_80096A74 */
-MATCH void Battle_RunAttackCommand(void) {
+MATCH void Battle_UpdateAttackCommand(void) {
     g_BattleAttackCommandStepHandlers[g_Battle.ui_step]();
 }
 
@@ -13,7 +13,7 @@ MATCH static void Battle_ShowAttackName(void) {
 }
 
 /* func_80096AE8 */
-MATCH void Battle_RunAttackCommandMode(void) {
+MATCH void Battle_UpdateAttackCommandMode(void) {
     g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode - 5]();
 }
 
@@ -121,5 +121,5 @@ MATCH static void Battle_CancelAttack(void) {
     g_Battle.ui_mode        = 0u;
 }
 
-Callback g_BattleAttackCommandStepHandlers[7] = {Battle_ShowAttackName,          Battle_RunAttackCommandMode, Battle_StartAttackTarget, Battle_SelectAttackEnemyTarget,
-                                                 Battle_SelectAttackPartyTarget, Battle_ConfirmAttack,        Battle_CancelAttack};
+Callback g_BattleAttackCommandStepHandlers[7] = {Battle_ShowAttackName,          Battle_UpdateAttackCommandMode, Battle_StartAttackTarget, Battle_SelectAttackEnemyTarget,
+                                                 Battle_SelectAttackPartyTarget, Battle_ConfirmAttack,           Battle_CancelAttack};

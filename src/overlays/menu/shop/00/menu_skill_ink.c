@@ -5,8 +5,8 @@
 static void func_801E0F78(void);
 
 /* func_801DF978 */
-MATCH void Menu_RunSkillInk(void) {
-    SYS_DISPATCH_BYTE(g_SkillInkStepHandlers, g_MenuStep.sub_step);
+MATCH void Menu_UpdateSkillInk(void) {
+    SYS_DISPATCH_BYTE(g_SkillInkSubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* File-local declarations: D_801E6260 and func_801E0F78 are not shared with other targets yet, so they stay owned by this translation unit. */
@@ -133,7 +133,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
 }
 
 /* func_801DFDB8 */
-MATCH void Menu_RunSkillInkSub2(void) {
+MATCH void Menu_UpdateSkillInkSub2(void) {
     SYS_DISPATCH_BYTE(g_SkillInkSub2StepHandlers, g_MenuStep.state);
 }
 
@@ -450,7 +450,7 @@ MATCH void Menu_SkillInkSub2Step4(void) {
 }
 
 /* func_801E092C */
-MATCH void Menu_RunSkillInkSub3(void) {
+MATCH void Menu_UpdateSkillInkSub3(void) {
     SYS_DISPATCH_BYTE(g_SkillInkSub3StepHandlers, g_MenuStep.state);
 }
 
@@ -517,7 +517,7 @@ MATCH void Menu_SkillInkSub3Step1(void) {
             *flag                                  = count + 1;
             return;
         }
-        Menu_RunAbilityStockSort(raw);
+        Menu_UpdateAbilityStockSort(raw);
         return;
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {

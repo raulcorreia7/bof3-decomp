@@ -4,7 +4,7 @@
 #include "overlays/plchar/shared/PlChar_RunStepScriptMomo.h"
 
 /* func_801CE82C */
-MATCH void PlChar_RunLinkSlotMode(void) {
+MATCH void PlChar_UpdateLinkSlotMode(void) {
     SYS_DISPATCH_TASK(g_PlCharLinkSlotStepHandlers, step, g_Self);
 }
 

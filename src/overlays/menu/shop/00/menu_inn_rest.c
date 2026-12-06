@@ -75,7 +75,7 @@ MATCH void Menu_InnClose(void) {
 }
 
 /* func_801D6184 */
-MATCH void Shop_RunCampRest(void) {
+MATCH void Shop_UpdateCampRest(void) {
     SYS_DISPATCH_BYTE(g_ShopCampRestSubStepHandlers, g_MenuStep.sub_step);
 }
 

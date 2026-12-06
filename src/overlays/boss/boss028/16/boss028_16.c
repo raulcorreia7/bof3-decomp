@@ -46,7 +46,7 @@ MATCH static void Boss_DoNothing_800C1A08(void) {
 }
 
 /* func_800C1A10 */
-#include "overlays/boss/shared/Boss_RunStep2.h"
+#include "overlays/boss/shared/Boss_UpdateStep2.h"
 
 MATCH void func_800C1A54(void) {
     u8* selector = (u8*)&g_Battle.target_selector;
@@ -94,7 +94,7 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C1BEC */
-#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
+#include "overlays/boss/shared/Boss_UpdateModeEnemy2.h"
 
 MATCH static void func_800C1C30(void) {
     D_800C21AC[SELF(Actor)->header.step]();

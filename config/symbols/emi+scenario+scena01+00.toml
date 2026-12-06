@@ -18,7 +18,7 @@ jtbl_801F70B4 = { addr = 0x801F70B4, type = "Callback", source = "The switch tab
 jtbl_801F70DC = { addr = 0x801F70DC, type = "Callback", source = "The switch table of func_801FC6B4: the jump targets of its jr dispatch." }
 jtbl_801F70F4 = { addr = 0x801F70F4, type = "Callback", source = "The switch table of func_801FC898: the jump targets of its jr dispatch." }
 jtbl_801F715C = { addr = 0x801F715C, type = "Callback", source = "The switch table of func_801FCEC0: the jump targets of its jr dispatch." }
-Scene_RunActorMode = { addr = 0x801F73B8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode = { addr = 0x801F73B8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Area_DrawSparkCell = { addr = 0x801F7A24, type = "func", source = "Draws one spark as a shaded 1x1 cell at its screen position and adds it to the area cell list at its world position." }
 Area_ClearWorkColumn = { addr = 0x801F7AB8, type = "func", source = "Clears one byte of each row in the actor window." }
 Area_AddSpark = { addr = 0x801F7AE4, type = "func", source = "Adds one falling spark to the first free row of the 128-spark work table: marks it active, sets its fall speed and places it around the work position at a random angle and radius." }

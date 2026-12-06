@@ -17,7 +17,7 @@ void PlChar_WalkStep(void);
 void PlChar_ClearFieldMode(void);
 void PlChar_ClearModeIfSlotFree(void);
 void PlChar_RunNinaAdultRouteMode(void);
-void PlChar_RunReiRouteMode(void);
+void PlChar_UpdateReiRouteMode(void);
 void PlChar_RunRyuAdultRouteMode(void);
 void PlChar_RunSpawnedActorTurnMode(void);
 void PlChar_RunWalkInteractMode(void);

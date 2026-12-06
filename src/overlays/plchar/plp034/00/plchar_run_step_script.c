@@ -12,10 +12,10 @@ MATCH void PlChar_ClearFieldMode(void) {
 }
 
 /* func_801D026C */
-#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
 
 /* func_801D02B0 */
-#include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharRyuRouteModeStepHandlers[3] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu, Actor_EndRoute};
 
@@ -29,5 +29,5 @@ Callback g_PlCharFacingTurnSubStepHandlers[3]     = {func_801CFC7C, PlChar_Updat
 
 Callback g_PlCharReiRouteStepHandlers[3] = {PlChar_StartTurnRei, PlChar_RunStepScript, Actor_EndRoute};
 
-Callback g_PlCharRouteModeHandlers[3]     = {PlChar_RunRyuRouteMode, PlChar_RunTeepoRouteMode, PlChar_RunReiRouteMode};
+Callback g_PlCharRouteModeHandlers[3]     = {PlChar_UpdateRyuRouteMode, PlChar_UpdateTeepoRouteMode, PlChar_UpdateReiRouteMode};
 Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunWalkInteractMode, PlChar_RunPersonalActionMode, PlChar_ClearFieldMode};

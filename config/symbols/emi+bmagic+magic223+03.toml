@@ -11,13 +11,13 @@ BMagic_TempestStart = { addr = 0x801EED18, type = "func", source = "Tempest effe
 Effect_RequestTargetOnTimerZero = { addr = 0x801EEF4C, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x10) and advances header.mode (byte 0x01) in magic223 (Tempest, Hurricane)." }
 BMagic_TempestEnd = { addr = 0x801EEFB4, type = "func", source = "When the ticker is zero raises the damage-applied and effect-playing states, marks the target and clears the effect in magic223 (Tempest)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF00C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic223." }
-BMagic_TempestFlashRun = { addr = 0x801EF050, type = "func", source = "Runs the flash's step handler and draws the flash once it has a flag in magic223 (Tempest)." }
+BMagic_TempestFlashUpdate = { addr = 0x801EF050, type = "func", source = "Runs the flash's step handler and draws the flash once it has a flag in magic223 (Tempest)." }
 Effect_ArmCounterNextStep = { addr = 0x801EF0B8, type = "func", source = "Clears the effect timer (byte 0x09), loads the effect counter (byte 0x0A) with 0x88 and advances header.step (byte 0x02) in magic223 (Tempest, Hurricane)." }
 Effect_CountUpAndStep = { addr = 0x801EF0F8, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic223 (Tempest, Hurricane)." }
 Effect_StepWhileTickUnderTwo = { addr = 0x801EF148, type = "func", source = "Advances header.step (byte 0x02) while the ticker (byte 0x0B) of battler g_BattleEffectBattler is under 2 in magic223 (Tempest, Hurricane)." }
 Effect_TickOnTimerZero = { addr = 0x801EF18C, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of battler g_BattleEffectBattler and clears the effect in magic223 (Tempest, Hurricane)." }
 BMagic_TempestFlashDraw = { addr = 0x801EF1E8, type = "func", source = "Tempest effect routine: flash draw. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_TempestGustRun = { addr = 0x801EF3C0, type = "func", source = "Runs the gust's mode handler in magic223 (Tempest)." }
+BMagic_TempestGustUpdate = { addr = 0x801EF3C0, type = "func", source = "Runs the gust's mode handler in magic223 (Tempest)." }
 BMagic_TempestGustStep = { addr = 0x801EF404, type = "func", source = "Runs the gust's step handler and draws it once it has a flag and a step in magic223 (Tempest)." }
 BMagic_TempestGustLaunch = { addr = 0x801EF47C, type = "func", source = "Tempest effect routine: gust launch. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TempestGustDrift = { addr = 0x801EF628, type = "func", source = "Moves the gust 8 units along its heading a frame and raises the counter in magic223 (Tempest)." }
@@ -26,5 +26,5 @@ BMagic_TempestGustDraw = { addr = 0x801EF7A8, type = "func", source = "Tempest e
 BMagic_AllocEffect = { addr = 0x801EFB78, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic223 (Tempest, Hurricane)." }
 Actor_Clear = { addr = 0x801EFBDC, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFC2C, source = "Handlers of magic223 (Tempest, Hurricane), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-g_BMagicTempestGustModeHandlers = { addr = 0x801EFC40, source = "Handlers that BMagic_TempestGustRun runs by the mode byte (header.mode) in magic223." }
+g_BMagicTempestGustModeHandlers = { addr = 0x801EFC40, source = "Handlers that BMagic_TempestGustUpdate runs by the mode byte (header.mode) in magic223." }
 g_BMagicTempestGustStepHandlers = { addr = 0x801EFC44, source = "Handlers that BMagic_TempestGustStep runs by the step byte (header.step) in magic223." }

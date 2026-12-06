@@ -19,11 +19,11 @@ void PlChar_RunGarrFieldTask(void);
 void PlChar_TickPauseTimer(void);
 void PlChar_ClaimLinkSlot(void);
 void PlChar_PollScriptRequest(void);
-void PlChar_RunGarrFieldTaskMode(void);
-void PlChar_RunGarrRouteMode(void);
-void PlChar_RunLinkSlotMode(void);
-void PlChar_RunMomoRouteMode(void);
-void PlChar_RunRyuRouteMode(void);
+void PlChar_UpdateGarrFieldTaskMode(void);
+void PlChar_UpdateGarrRouteMode(void);
+void PlChar_UpdateLinkSlotMode(void);
+void PlChar_UpdateMomoRouteMode(void);
+void PlChar_UpdateRyuRouteMode(void);
 void PlChar_RunWalkInteractMode(void);
 void PlChar_StartFreeFacing(void);
 

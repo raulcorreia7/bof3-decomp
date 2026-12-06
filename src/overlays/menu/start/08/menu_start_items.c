@@ -4,7 +4,7 @@
 
 static void Menu_ItemsOpenPanels(void);
 static void Menu_ItemsClosePanels(void);
-static void Menu_RunStartSortStep(s32 step_index);
+static void Menu_UpdateStartSortStep(s32 step_index);
 static void Menu_SwapBytes(u8* first, u8* second);
 static void Menu_EquipOpenPanels(void);
 static void Menu_PreviewStrongestEquipment(u8 character);
@@ -27,7 +27,7 @@ MATCH void Menu_StatsClosePanels(void) {
 }
 
 /* func_801D2DAC */
-MATCH void Menu_RunItems(void) {
+MATCH void Menu_UpdateItems(void) {
     SYS_DISPATCH_BYTE(g_MenuItemsSubStepHandlers, g_MenuStep.sub_step);
 }
 
@@ -328,7 +328,7 @@ MATCH void Menu_ItemsClose(void) {
 }
 
 /* func_801D3848 */
-MATCH void Menu_RunItemsSort(void) {
+MATCH void Menu_UpdateItemsSort(void) {
     SYS_DISPATCH_BYTE(g_MenuItemsSortStepHandlers, g_MenuStep.state);
 }
 
@@ -425,7 +425,7 @@ MATCH void func_801D3A98(void) {
         rows  = D_801EC3E0;
         entry = (rows + task->v.equip.first * 6 + task->v.equip.cursor)[1];
         if (entry != 0) {
-            Menu_RunStartSortStep(entry);
+            Menu_UpdateStartSortStep(entry);
             return;
         }
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags          = 0xFF;
@@ -784,7 +784,7 @@ MATCH static void Menu_ItemsOpenPanels(void) {
 }
 
 /* func_801D49F8 */
-MATCH void Menu_RunStartSortStep(s32 step_index) {
+MATCH void Menu_UpdateStartSortStep(s32 step_index) {
     g_MenuItemSortStepHandlers[step_index & BYTE_MASK]();
 }
 
@@ -1024,7 +1024,7 @@ MATCH static void Menu_ItemsClosePanels(void) {
 }
 
 /* func_801D52AC */
-MATCH void Menu_RunEquip(void) {
+MATCH void Menu_UpdateEquip(void) {
     SYS_DISPATCH_BYTE(g_MenuEquipSubStepHandlers, g_MenuStep.sub_step);
 }
 
@@ -1758,6 +1758,6 @@ MATCH static void Menu_EquipClosePanels(void) {
 }
 
 /* func_801D7204 */
-MATCH void Menu_RunSkills(void) {
+MATCH void Menu_UpdateSkills(void) {
     SYS_DISPATCH_BYTE(g_MenuSkillsStepHandlers, g_MenuStep.sub_step);
 }

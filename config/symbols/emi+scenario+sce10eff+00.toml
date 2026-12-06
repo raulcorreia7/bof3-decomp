@@ -5,18 +5,18 @@ Scene_EffectBegin = { addr = 0x801D0C70, type = "func", source = "Entry 0 of the
 Scene_EffectEnd = { addr = 0x801D0E64, type = "func", source = "Entry 1 of the sce10eff scene effect (D_801D0C04): resets the work area when the ticker reaches 9." }
 Scene_UpdateEffectState = { addr = 0x801D0E9C, type = "func", source = "Entry 2 of the sce10eff scene effect (D_801D0C04): runs the D_801D2708 handler selected by the work state byte." }
 Scene_EffectSetMatrix = { addr = 0x801D0EE0, type = "func", source = "Builds the rotated and translated matrix for the scratchpad projected vertex of the sce10eff effect." }
-Scene_BandPart0Run = { addr = 0x801D0FAC, type = "func", source = "Runs the part 0 step handler, projects the effect origin and draws the plain gradient bands (state table slot 0)." }
+Scene_BandPart0Update = { addr = 0x801D0FAC, type = "func", source = "Runs the part 0 step handler, projects the effect origin and draws the plain gradient bands (state table slot 0)." }
 Scene_BandPart0Place = { addr = 0x801D1034, type = "func", source = "First step of part 0: resets the counters and places the band at the height sampled under the parent origin." }
 Scene_BandPart0Grow = { addr = 0x801D10C8, type = "func", source = "Grows the part 0 band by 18 each frame through Scene_AdvanceBand." }
 Scene_BandPart0Wait = { addr = 0x801D1138, type = "func", source = "Counts the part 0 timer down and moves to the fade step when it reaches zero." }
 Scene_BandPart0Fade = { addr = 0x801D11A0, type = "func", source = "Shrinks the part 0 band by one per frame and, at zero, notifies the parent effect and clears the actor." }
-Scene_BandPart1Run = { addr = 0x801D1218, type = "func", source = "Runs the part 1 step handler, projects the origin and draws the bands and the glow (state table slot 1)." }
+Scene_BandPart1Update = { addr = 0x801D1218, type = "func", source = "Runs the part 1 step handler, projects the origin and draws the bands and the glow (state table slot 1)." }
 Scene_BandPart1Place = { addr = 0x801D12A8, type = "func", source = "First step of part 1: resets the counters and places the band on the orbit around the parent origin." }
 Scene_BandPart1Grow = { addr = 0x801D13C0, type = "func", source = "Grows the part 1 band by 16 each frame through Scene_AdvanceBand." }
 Scene_BandPart1Orbit = { addr = 0x801D1430, type = "func", source = "Advances the part 1 band along its orbit of radius 32 around the parent origin." }
 Scene_BandPart1OrbitFade = { addr = 0x801D1544, type = "func", source = "Advances the part 1 band along its orbit of radius 32 until its timer expires, then notifies the parent and clears the actor." }
 Scene_DrawBands = { addr = 0x801D165C, type = "func", source = "Draws 17 depth slices of semi-transparent gradient strips from the scratchpad vertices of the sce10eff effect; the y of each follows a sine of a nibble-stepped angle scaled by a radius plus a masked random jitter. Called after Scene_EffectSetMatrix." }
-Scene_BandPart2Run = { addr = 0x801D1D58, type = "func", source = "Runs the part 2 step handler, projects the origin and draws the line fan and the glow (state table slot 2)." }
+Scene_BandPart2Update = { addr = 0x801D1D58, type = "func", source = "Runs the part 2 step handler, projects the origin and draws the line fan and the glow (state table slot 2)." }
 Scene_BandPart2Place = { addr = 0x801D1DE0, type = "func", source = "First step of part 2: resets the counters and places the band on the orbit of radius 24 around the parent origin." }
 Scene_BandPart2Grow = { addr = 0x801D1EFC, type = "func", source = "Grows the part 2 band by 2 up to 16, then sets a 60 frame timer and moves to the next step." }
 Scene_BandPart2Orbit = { addr = 0x801D1F50, type = "func", source = "Advances the part 2 band along its orbit of radius 16 around the parent origin." }

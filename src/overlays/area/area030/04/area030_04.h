@@ -394,7 +394,7 @@ extern Callback              g_FishingActorRunHandlers[];
 /* D_801E1D80 */
 extern Callback              g_FishingReelGaugeStepHandlers[];
 /* D_801E1D8C */
-extern Callback              g_FishingPopupStepHandlers[];
+extern Callback              g_FishingPopupModeHandlers[];
 extern u16                   D_801E1DA0[];
 extern u8                    D_801E1E78[];
 extern u32                   D_801E1E7C[];
@@ -408,7 +408,7 @@ extern Callback              g_FishingPromptStepHandlers[];
 /* D_801E1F78 */
 extern Callback              g_FishingStepHandlers[];
 /* D_801E1FBC */
-extern Callback              g_FishingModeStepHandlers[];
+extern Callback              g_FishingModeModeHandlers[];
 extern Callback              D_801E1FD4[];
 extern u8                    D_801E1FE8[];
 extern u8                    D_801E1FE9[];
@@ -527,11 +527,11 @@ void Fishing_HUDInit(void);
 /* func_801D0DDC */
 void Fishing_HUDSlideIn(void);
 /* func_801D0E40 */
-void Fishing_HUDRunMode(void);
+void Fishing_HUDUpdateMode(void);
 /* func_801D0E9C */
 void Fishing_HUDSlideOut(void);
 /* func_801D0F18 */
-void Fishing_RunSubStep(void);
+void Fishing_UpdateSubStep(void);
 /* func_801D0F5C */
 void Fishing_LoadAreaClut(void);
 /* func_801D10AC */
@@ -539,7 +539,7 @@ void Fishing_HUDTintBrighten(void);
 /* func_801D11C0 */
 void Fishing_CopyPlayerAnim(void);
 /* func_801D12C8 */
-void Fishing_RunHUDInitStep(void);
+void Fishing_UpdateHUDInitStep(void);
 /* func_801D130C */
 void Fishing_InitHUDClut(void);
 /* func_801D1434 */
@@ -631,9 +631,9 @@ void func_801D5398(void);
 void Fishing_RecordShow(void);
 void func_801D5574(void);
 /* func_801D56F4 */
-void Fishing_RunSubStepByMode(void);
+void Fishing_UpdateSubStepByMode(void);
 /* func_801D576C */
-void Fishing_RunSubStep_801D576C(void);
+void Fishing_UpdateSubStep_801D576C(void);
 void func_801D57B0(void);
 void func_801D5958(void);
 void func_801D5A48(void);
@@ -808,7 +808,7 @@ void Fishing_MenuWaitOpen(void);
 /* func_801DC93C */
 void Fishing_MenuTabSelect(void);
 /* func_801DCC74 */
-void Fishing_MenuTabRun(void);
+void Fishing_MenuTabUpdate(void);
 /* Fishing_MenuEquipRun */
 /* Fishing_MenuEquipRun */
 /* func_801DCCB0 */

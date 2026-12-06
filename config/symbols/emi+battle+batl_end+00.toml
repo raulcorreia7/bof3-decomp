@@ -24,12 +24,12 @@ Battle_VictoryRewardsWait = { addr = 0x801EF77C, type = "func", source = "slot 1
 Battle_PayRewardZenny = { addr = 0x801EF7B4, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_GrantQueuedItems = { addr = 0x801EF870, type = "func", source = "Gives the items queued in the battle." }
 Battle_GetLevelUpGain = { addr = 0x801EF928, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_RunLevelUpPanelMode = { addr = 0x801EFD98, type = "func", source = "runs the level up routine of the panel mode" }
-Battle_RunLevelUpRowsState = { addr = 0x801EFE10, type = "func", source = "runs the level up rows routine of the panel state" }
+Battle_UpdateLevelUpPanelMode = { addr = 0x801EFD98, type = "func", source = "runs the level up routine of the panel mode" }
+Battle_UpdateLevelUpRowsState = { addr = 0x801EFE10, type = "func", source = "runs the level up rows routine of the panel state" }
 Battle_DrawLevelUpRows = { addr = 0x801EFE5C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawResultWindow = { addr = 0x801F039C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawResultDrops = { addr = 0x801F0650, type = "func", source = "draws the dropped items in the result window" }
-Battle_RunResultPanelState = { addr = 0x801F0768, type = "func", source = "runs the routine of the result panel state" }
+Battle_UpdateResultPanelState = { addr = 0x801F0768, type = "func", source = "runs the routine of the result panel state" }
 Battle_ResultPanelAdvance = { addr = 0x801F07C0, type = "func", source = "moves the result panel to its next state" }
 Battle_DrawResultText = { addr = 0x801F07E0, type = "func", source = "draws the result window with its text rows" }
 Battle_DrawVictoryZenny = { addr = 0x801F09F4, type = "func", source = "Draws the zenny reward of the battle victory screen: formats g_Zenny with TEXT_Format and draws the amount and its caption; the second entry of the table in func_801F097C." }

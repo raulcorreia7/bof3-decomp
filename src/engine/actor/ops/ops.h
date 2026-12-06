@@ -171,7 +171,7 @@ typedef enum ActorScriptMotion {
 #define OVERLAY_ACTOR_OPS_H_LOCAL
 
 /* func_801A8F94 */
-u8   Script_OpsRunFlow(ScriptState* state, ScriptStream base, s32 seed);
+u8   Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed);
 /* func_801A96E4 */
 void Script_OpsRunSound(ScriptState* state, ScriptStream base);
 /* func_801A9944 */

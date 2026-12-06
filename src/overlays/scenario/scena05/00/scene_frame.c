@@ -34,7 +34,7 @@ MATCH static void Scene_ClearActor(void) {
 }
 
 /* func_801F74EC */
-#include "overlays/scenario/shared/Scene_RunActorMode.h"
+#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
 MATCH static void func_801F7530(void) {
     Actor* actor;

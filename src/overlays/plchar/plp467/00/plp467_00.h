@@ -43,7 +43,7 @@ void PlChar_ClearFieldMode(void);
 void PlChar_RunFacingInteract(void);
 void PlChar_RunPecoRouteMode(void);
 void PlChar_RunPersonalActionMode(void);
-void PlChar_RunReiRouteMode(void);
+void PlChar_UpdateReiRouteMode(void);
 void PlChar_RunRyuAdultRouteMode(void);
 void PlChar_RunWalkInteractMode(void);
 void PlChar_WalkStep(void);

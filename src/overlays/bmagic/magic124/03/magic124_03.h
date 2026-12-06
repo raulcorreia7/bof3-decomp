@@ -26,7 +26,7 @@ void BMagic_ThundrBreathThunderBoltGrow(void);
 void BMagic_ThundrBreathThunderBoltHold(void);
 void BMagic_ThundrBreathThunderBoltTask(void);
 void BMagic_ThundrBreathThunderSparkGrow(void);
-void BMagic_ThundrBreathThunderSparkRun(void);
+void BMagic_ThundrBreathThunderSparkUpdate(void);
 void BMagic_ThundrBreathThunderSparkStart(void);
 void func_801F0368(void);
 

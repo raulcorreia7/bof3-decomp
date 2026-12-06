@@ -275,12 +275,12 @@ extern u8             s_CampMenuPanelIds[8];
 typedef enum MenuStartStep {
     MENU_START_STEP_INIT   = 0, /* Menu_StartInit */
     MENU_START_STEP_MAIN   = 1, /* Menu_RunStartMain */
-    MENU_START_STEP_ITEMS  = 2, /* Menu_RunItems */
-    MENU_START_STEP_SKILLS = 3, /* Menu_RunSkills */
-    MENU_START_STEP_EQUIP  = 4, /* Menu_RunEquip */
-    MENU_START_STEP_PARTY  = 5, /* Menu_RunPartyScreen */
+    MENU_START_STEP_ITEMS  = 2, /* Menu_UpdateItems */
+    MENU_START_STEP_SKILLS = 3, /* Menu_UpdateSkills */
+    MENU_START_STEP_EQUIP  = 4, /* Menu_UpdateEquip */
+    MENU_START_STEP_PARTY  = 5, /* Menu_UpdatePartyScreen */
     MENU_START_STEP_STATS  = 6, /* Menu_RunStats */
-    MENU_START_STEP_CONFIG = 7, /* Menu_RunConfig */
+    MENU_START_STEP_CONFIG = 7, /* Menu_UpdateConfig */
     MENU_START_STEP_8      = 8, /* Menu_StartStep8 */
 } MenuStartStep;
 
@@ -519,7 +519,7 @@ void        Menu_StatsShowMember(void);
 /* func_801D28C8 */
 void        Menu_StatsClose(void);
 /* func_801D2DAC */
-void        Menu_RunItems(void);
+void        Menu_UpdateItems(void);
 /* func_801D2DE8 */
 void        Menu_ItemsOpen(void);
 /* func_801D2E48 */
@@ -531,7 +531,7 @@ void        Menu_ItemsChooseItem(void);
 /* func_801D3768 */
 void        Menu_ItemsClose(void);
 /* func_801D3848 */
-void        Menu_RunItemsSort(void);
+void        Menu_UpdateItemsSort(void);
 /* func_801D40D8 */
 void        Menu_ItemsConfirmDiscard(void);
 /* func_801D42F0 */
@@ -557,9 +557,9 @@ void        Menu_ItemSortAccessoriesByIcon(void);
 /* Menu_ItemSortEquippableFirst */
 void        Menu_ItemSortEquippableFirst(void);
 /* func_801D52AC */
-void        Menu_RunEquip(void);
+void        Menu_UpdateEquip(void);
 /* func_801D7204 */
-void        Menu_RunSkills(void);
+void        Menu_UpdateSkills(void);
 /* Menu_SkillsListOpen */
 void        Menu_SkillsListOpen(void);
 /* Menu_SkillsListSlideIn */
@@ -571,7 +571,7 @@ void        Menu_SkillsListSlideOut(void);
 /* Menu_SkillsListClose */
 void        Menu_SkillsListClose(void);
 /* func_801D970C */
-void        Menu_RunPartyScreen(void);
+void        Menu_UpdatePartyScreen(void);
 /* func_801D9748 */
 void        Menu_OpenPartyScreen(void);
 /* func_801D98BC */
@@ -593,7 +593,7 @@ void        Menu_OpenFormationScreen(void);
 /* func_801DB550 */
 void        Menu_StartStep8(void);
 /* func_801DB5AC */
-void        Menu_RunConfig(void);
+void        Menu_UpdateConfig(void);
 /* func_801DBF04 */
 extern void Menu_DrawEquipmentPanel(s16 x, s16 y, u8 record_index);
 /* func_801DC150 */
@@ -631,7 +631,7 @@ u8*         Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_left, 
 /* func_801E3EC4 */
 void        Menu_CampInit(void);
 /* func_801E4024 */
-void        Menu_RunCampChoice(void);
+void        Menu_UpdateCampChoice(void);
 /* Menu_CampChoiceBegin */
 void        Menu_CampChoiceBegin(void);
 /* Menu_CampChoiceDelay */
@@ -657,7 +657,7 @@ void        Menu_NameEntryPick(void);
 /* Menu_NameEntryEnd */
 void        Menu_NameEntryEnd(void);
 /* func_801E4ED4 */
-void        Menu_RunLoadGame(void);
+void        Menu_UpdateLoadGame(void);
 void        Menu_ExitCamp(void);
 /* Menu_DrawCampMember */
 extern void func_801E7210(u32 panel_index);
@@ -998,7 +998,7 @@ void func_801E7720(s16 tile_x, s8 tile_type);
 
 /* The handler tables of the data file call these functions. */
 void Menu_SkillOrderPickMember(void);
-void Menu_RunStartSkillsListStep(void);
+void Menu_UpdateStartSkillsListStep(void);
 s32  Item_AddAgility(s32 character_index, s32 record_index);
 s32  Item_AddDefense(s32 character_index, s32 record_index);
 s32  Item_AddIntelligence(s32 character_index, s32 record_index);
@@ -1066,7 +1066,7 @@ void Menu_LoadGameSlotsIn(void);
 void Menu_LoadGameSlotsOut(void);
 void Menu_PackSkills(void);
 void Menu_ReorderSkills(void);
-void Menu_RunSkillsSubStep(void);
+void Menu_UpdateSkillsSubStep(void);
 void Menu_SkillsChooseCommand(void);
 void Menu_SkillsOpenWait(void);
 void Menu_SortSkillsAscending(void);

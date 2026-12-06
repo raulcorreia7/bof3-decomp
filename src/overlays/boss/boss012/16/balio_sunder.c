@@ -27,12 +27,12 @@ MATCH static void Boss_BalioSunderInitEnemyScript(void) {
 /* func_800C18B4 */
 #include "overlays/boss/shared/Boss_RunStep.h"
 
-/* Boss_BalioSunderRunDeathStep */
-MATCH static void Boss_BalioSunderRunDeathStep(void) {
+/* Boss_BalioSunderUpdateDeathStep */
+MATCH static void Boss_BalioSunderUpdateDeathStep(void) {
     SYS_DISPATCH_TASK(g_BossBalioSunderDeathStepHandlers, sub_step, g_Self);
 }
 
-/* Boss_AmmoniteRunStep */
+/* Boss_AmmoniteUpdateStep */
 MATCH void Boss_BalioSunderDeathWait(void) {
     if (Script_AnimStepLoop() != 0) {
         SELF(Actor)->vars[0] = 1;

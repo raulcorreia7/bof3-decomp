@@ -14,12 +14,12 @@ static s32  Battle_AppendComboIds(u8 combination, u8 count);
 static bool Battle_HasGene(u8 selection_id);
 
 /* func_800A4688 */
-MATCH void Battle_RunGeneStep(void) {
+MATCH void Battle_UpdateGeneStep(void) {
     g_BattleGeneStepHandlers[g_Battle.ui_step]();
 }
 
 /* func_800A46C4 */
-MATCH void Battle_RunGeneLoad(void) {
+MATCH void Battle_UpdateGeneLoad(void) {
     g_BattleGeneLoadModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -90,7 +90,7 @@ MATCH void Battle_OpenMenu(void) {
 }
 
 /* func_800A4900 */
-MATCH void Battle_RunGeneChoice(void) {
+MATCH void Battle_UpdateGeneChoice(void) {
     g_BattleGeneChoiceModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -191,7 +191,7 @@ MATCH void Battle_EndRe2Load(void) {
 }
 
 /* func_800A4C08 */
-MATCH void Battle_RunGeneLeftList(void) {
+MATCH void Battle_UpdateGeneLeftList(void) {
     g_BattleGeneLeftListModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -421,7 +421,7 @@ MATCH void Battle_GeneLeftListQuit(void) {
 }
 
 /* func_800A52C4 */
-MATCH void Battle_RunGeneGrid(void) {
+MATCH void Battle_UpdateGeneGrid(void) {
     g_BattleGeneGridModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -606,7 +606,7 @@ MATCH void Battle_GeneGridEnd(void) {
 }
 
 /* func_800A59AC */
-MATCH void Battle_RunGeneRightList(void) {
+MATCH void Battle_UpdateGeneRightList(void) {
     g_BattleGeneRightListModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -844,7 +844,7 @@ MATCH void Battle_GeneRightListQuit(void) {
 }
 
 /* func_800A5FF0 */
-MATCH void Battle_RunGeneStep6(void) {
+MATCH void Battle_UpdateGeneStep6(void) {
     g_BattleGeneStep6ModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -1838,7 +1838,8 @@ u16 g_BattleDragonArchiveRowsC[6][20] = {
 u8        g_GeneAPCosts[GENE_ID_COUNT + 2]     = {0x05, 0x05, 0x05, 0x05, 0x05, 0x08, 0x08, 0x08, 0x10, 0x08, 0x08, 0x03, 0x03, 0x08, 0x08, 0x01, 0x10, 0x28, 0x00, 0x00};
 u8        g_DragonFormMessageIds[28]           = {0x67, 0x6D, 0x6E, 0x6F, 0x64, 0x65, 0x66, 0x64, 0x64, 0x67, 0x6C, 0x68, 0x69, 0x6A,
                                                   0x6B, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x00, 0x00, 0x00};
-Callback  g_BattleGeneStepHandlers[7]          = {Battle_RunGeneLoad, Battle_OpenMenu, Battle_RunGeneChoice, Battle_RunGeneLeftList, Battle_RunGeneGrid, Battle_RunGeneRightList, Battle_RunGeneStep6};
+Callback  g_BattleGeneStepHandlers[7]          = {Battle_UpdateGeneLoad,      Battle_OpenMenu,       Battle_UpdateGeneChoice, Battle_UpdateGeneLeftList, Battle_UpdateGeneGrid,
+                                                  Battle_UpdateGeneRightList, Battle_UpdateGeneStep6};
 Callback  g_BattleGeneLoadModeHandlers[2]      = {Battle_LoadDraArchive, Battle_EndDraLoad};
 Callback  g_BattleGeneChoiceModeHandlers[5]    = {Battle_GeneChoicePick, Battle_GeneChoiceEnter, Battle_GeneChoiceClose, Battle_LoadRe2Archive, Battle_EndRe2Load};
 Callback  g_BattleGeneLeftListModeHandlers[7]  = {Battle_GeneLeftListBegin,  Battle_GeneLeftListOpen,  Battle_GeneLeftListPick, Battle_GeneLeftListOpenConfirm,

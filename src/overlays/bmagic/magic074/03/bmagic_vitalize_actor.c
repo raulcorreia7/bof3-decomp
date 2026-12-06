@@ -39,7 +39,7 @@ MATCH void BMagic_DispatchEffectModeAt1(void) {
 }
 
 /* func_801EF754 */
-MATCH static void BMagic_VigorSparkleRun(void) {
+MATCH static void BMagic_VigorSparkleUpdate(void) {
     StepHandlers3 handlers;
     u8            radius;
 

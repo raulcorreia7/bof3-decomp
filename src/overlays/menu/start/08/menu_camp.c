@@ -2,7 +2,7 @@
 #include "start_08.h"
 
 /* func_801E3E88 */
-MATCH void Menu_RunCampStep(void) {
+MATCH void Menu_UpdateCampStep(void) {
     g_MenuCampStepHandlers[g_GameEntrySubstate]();
 }
 
@@ -43,7 +43,7 @@ MATCH void Menu_CampInit(void) {
 }
 
 /* func_801E4024 */
-MATCH void Menu_RunCampChoice(void) {
+MATCH void Menu_UpdateCampChoice(void) {
     SYS_DISPATCH_BYTE(g_MenuCampChoiceStepHandlers, g_MenuCampStep);
 }
 

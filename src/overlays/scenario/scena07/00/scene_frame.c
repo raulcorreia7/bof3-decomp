@@ -3,7 +3,7 @@
 
 static void          Scene_InitSpark(FallingSpark* spark);
 static FallingSpark* Scene_SparkFindFree(void);
-static u8            Scene_SparksRun(void);
+static u8            Scene_SparksUpdate(void);
 static void          Scene_EffectRowsClear(void);
 static u8*           Scene_EffectRowFindFree(void);
 static u8            Scene_EffectRowsRun(void);
@@ -39,7 +39,7 @@ MATCH static void Scene_SparkEmitterRun(void) {
             Scene_InitSpark(spark);
         }
     }
-    Scene_SparksRun();
+    Scene_SparksUpdate();
     if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.step++;
     }
@@ -70,7 +70,7 @@ MATCH static void func_801F6FB0(void) {
 }
 
 /* func_801F700C */
-MATCH static void Scene_RunActorStep_801F700C(void) {
+MATCH static void Scene_UpdateActorStep_801F700C(void) {
     SYS_DISPATCH_TASK(D_801FDD50, step, g_Self);
 }
 
@@ -146,7 +146,7 @@ MATCH static void Scene_ClearActor(void) {
 }
 
 /* func_801F73C4 */
-MATCH static void Scene_RunActorStep_801F73C4(void) {
+MATCH static void Scene_UpdateActorStep_801F73C4(void) {
     SYS_DISPATCH_TASK(D_801FDD70, step, g_Self);
 }
 
@@ -196,7 +196,7 @@ MATCH static void Scene_EffectEmitterEnd(void) {
 }
 
 /* func_801F75F4 */
-MATCH static void Scene_RunActorStep_801F75F4(void) {
+MATCH static void Scene_UpdateActorStep_801F75F4(void) {
     SYS_DISPATCH_TASK(D_801FDD8C, step, g_Self);
 }
 
@@ -255,7 +255,7 @@ MATCH static void Scene_BurstColumnLift(void) {
 }
 
 /* func_801F786C */
-MATCH static void Scene_RunActorStep_801F786C(void) {
+MATCH static void Scene_UpdateActorStep_801F786C(void) {
     SYS_DISPATCH_TASK(D_801FDDAC, step, g_Self);
 }
 
@@ -284,7 +284,7 @@ MATCH static void Scene_TurnBurstRight(void) {
 }
 
 /* func_801F79EC */
-MATCH static void Scene_RunActorStep_801F79EC(void) {
+MATCH static void Scene_UpdateActorStep_801F79EC(void) {
     SYS_DISPATCH_TASK(D_801FDDB4, step, g_Self);
 }
 
@@ -310,7 +310,7 @@ MATCH static void Scene_BurstRingsRun(void) {
             Scene_SparkStart(spark);
         }
     }
-    Scene_SparksRun();
+    Scene_SparksUpdate();
     if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.step++;
     }
@@ -319,13 +319,13 @@ MATCH static void Scene_BurstRingsRun(void) {
 /* Scene_RunSparksThenClear */
 /* func_801F7B68 */
 MATCH static void Scene_RunSparksThenClear(void) {
-    if (!(Scene_SparksRun() & BYTE_MASK)) {
+    if (!(Scene_SparksUpdate() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
 /* func_801F7B9C */
-MATCH static void Scene_RunActorStep_801F7B9C(void) {
+MATCH static void Scene_UpdateActorStep_801F7B9C(void) {
     SYS_DISPATCH_TASK(D_801FDDC0, step, g_Self);
 }
 
@@ -358,7 +358,7 @@ MATCH static void Scene_TurnBurstLeft(void) {
 }
 
 /* func_801F7D28 */
-MATCH static void Scene_RunActorStep_801F7D28(void) {
+MATCH static void Scene_UpdateActorStep_801F7D28(void) {
     SYS_DISPATCH_TASK(D_801FDDC8, step, g_Self);
 }
 
@@ -378,7 +378,7 @@ MATCH static void func_801F7DDC(void) {
 }
 
 /* func_801F7E24 */
-MATCH static void Scene_RunActorStep_801F7E24(void) {
+MATCH static void Scene_UpdateActorStep_801F7E24(void) {
     SYS_DISPATCH_TASK(D_801FDDD0, step, g_Self);
 }
 
@@ -506,7 +506,7 @@ MATCH static void Scene_SparkStart(FallingSpark* spark) {
 }
 
 /* func_801F85D8 */
-MATCH static u8 Scene_SparksRun(void) {
+MATCH static u8 Scene_SparksUpdate(void) {
     u8            active;
     FallingSpark* spark;
     s32           i;

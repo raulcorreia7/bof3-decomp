@@ -202,7 +202,7 @@ MATCH static void func_801EF490(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF910 */
-MATCH void BMagic_ThundrStrikeCopyRun(void) {
+MATCH void BMagic_ThundrStrikeCopyUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = g_BMagicThundrStrikeCopyStepHandlers;

@@ -5,7 +5,7 @@
 
 /* The high nibble of an actor script opcode selects its handler group. */
 typedef enum ActorScriptGroup {
-    ACTOR_SCRIPT_GROUP_FLOW            = 0x00, /* jumps, branches, calls: Script_OpsRunFlow */
+    ACTOR_SCRIPT_GROUP_FLOW            = 0x00, /* jumps, branches, calls: Script_OpsUpdateFlow */
     ACTOR_SCRIPT_GROUP_WALK_FACING_0_1 = 0x10, /* 0x10 to 0x4F: step toward a facing (bits 3-5) for a count (bits 0-2) */
     ACTOR_SCRIPT_GROUP_WALK_FACING_2_3 = 0x20,
     ACTOR_SCRIPT_GROUP_WALK_FACING_4_5 = 0x30,
@@ -14,8 +14,8 @@ typedef enum ActorScriptGroup {
     ACTOR_SCRIPT_GROUP_FACE            = 0x60, /* Script_OpsRunFace */
     ACTOR_SCRIPT_GROUP_STAGE           = 0x80, /* Script_OpsRunStage */
     ACTOR_SCRIPT_GROUP_SPAWN           = 0x90, /* Script_OpsRunSpawn */
-    ACTOR_SCRIPT_GROUP_VAR             = 0xA0, /* script variable ops, run by Script_OpsRunFlow; a failed one holds the cursor here */
-    ACTOR_SCRIPT_GROUP_SOUND           = 0xB0, /* Script_OpsRunSound, run by Script_OpsRunFlow */
+    ACTOR_SCRIPT_GROUP_VAR             = 0xA0, /* script variable ops, run by Script_OpsUpdateFlow; a failed one holds the cursor here */
+    ACTOR_SCRIPT_GROUP_SOUND           = 0xB0, /* Script_OpsRunSound, run by Script_OpsUpdateFlow */
     ACTOR_SCRIPT_GROUP_APPEARANCE      = 0xC0, /* Script_OpsRunAppearance */
     ACTOR_SCRIPT_GROUP_WAIT            = 0xD0, /* Script_OpsRunWait */
     ACTOR_SCRIPT_GROUP_CONTROL         = 0xE0, /* Script_OpsRunControl */
