@@ -269,11 +269,11 @@ MATCH void Area_AddGridActor(void) {
     s32 next;
     FAKE_REG(const s8*, base, "v0");
 
-    if (SP_REF(Actor*, 0x44)->active_flags & 0x80) {
+    if (((Actor*)SPAD(0u)->self)->active_flags & 0x80) {
         Area_AddActor();
         return;
     }
-    work     = SP_REF(Actor*, 0x44);
+    work     = ((Actor*)SPAD(0u)->self);
     cell_x   = COORD_INT(work->pos.x);
     origin_x = g_AreaTileOriginX;
     FAKE_CLOBBER("a1");
