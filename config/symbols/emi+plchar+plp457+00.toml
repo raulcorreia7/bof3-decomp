@@ -25,7 +25,7 @@ PlChar_CheckFacingCell = { addr = 0x801CF744, type = "func", source = "Returns 1
 PlChar_RunCharacterRouteMode = { addr = 0x801CF878, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunReiRouteMode, PlChar_RunMomoRouteMode, PlChar_RunRyuAdultRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801CF8BC, type = "func", source = "indexed by the actor unk_2C over: func_801CE610, PlChar_RunLinkSlotMode, PlChar_RunWalkInteractMode" }
 g_PlCharReiRouteModeHandlers = { addr = 0x801CF900, source = "table PlChar_RunReiRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharLinkSlotModeHandlers = { addr = 0x801CF918, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
+g_PlCharLinkSlotStepHandlers = { addr = 0x801CF918, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
 g_PlCharRyuAdultRouteModeHandlers = { addr = 0x801CF924, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharWalkInteractModeHandlers = { addr = 0x801CF930, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CF93C, source = "table of PlChar_RunCharacterRouteMode" }

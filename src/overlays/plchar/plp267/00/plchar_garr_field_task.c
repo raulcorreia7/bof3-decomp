@@ -27,7 +27,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 /* func_801CEBFC */
 MATCH void PlChar_RunPecoRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPecoRouteModeHandlers, step, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPecoRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

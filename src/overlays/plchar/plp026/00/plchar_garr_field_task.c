@@ -29,7 +29,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 /* func_801CF924 */
 MATCH void PlChar_RunPecoRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPecoRouteModeHandlers, step, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPecoRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnPeco.h"

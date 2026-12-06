@@ -9,7 +9,7 @@
 
 /* func_801CFB30 */
 MATCH void PlChar_RunLinkSlotMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharLinkSlotModeHandlers, step, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharLinkSlotStepHandlers, step, g_Self);
 }
 
 /* func_801CFB74 */
@@ -35,8 +35,8 @@ Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScr
 
 Callback g_PlCharGarrFieldTaskStepHandlers[2] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
 
-Callback g_PlCharMomoRouteModeHandlers[3] = {PlChar_StartTurnMomo, PlChar_AdvanceFacingTurn, Actor_EndRoute};
+Callback g_PlCharMomoRouteStepHandlers[3] = {PlChar_StartTurnMomo, PlChar_AdvanceFacingTurn, Actor_EndRoute};
 
-Callback g_PlCharLinkSlotModeHandlers[3]  = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot, PlChar_PollScriptRequest};
+Callback g_PlCharLinkSlotStepHandlers[3]  = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot, PlChar_PollScriptRequest};
 Callback g_PlCharRouteModeHandlers[3]     = {PlChar_RunRyuRouteMode, PlChar_RunGarrRouteMode, PlChar_RunMomoRouteMode};
 Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunWalkInteractMode, PlChar_RunGarrFieldTaskMode, PlChar_RunLinkSlotMode};

@@ -193,21 +193,21 @@ s32 PlChar_PickUpCell(s16 x, s16 y);
 
 extern Callback g_PlCharRyuRouteModeStepHandlers[];
 extern Callback g_PlCharWalkInteractModeHandlers[];
-extern Callback g_PlCharNinaRouteModeHandlers[];
+extern Callback g_PlCharNinaRouteStepHandlers[];
 extern Callback g_PlCharSpawnedActorTurnModeHandlers[];
 extern Callback g_PlCharGarrRouteStepHandlers[];
 extern Callback g_PlCharGarrFieldTaskStepHandlers[];
 extern Callback g_PlCharRouteModeHandlers[];
 extern Callback g_PlCharCharacterModeHandlers[];
-extern Callback g_PlCharMomoRouteModeHandlers[];
-extern Callback g_PlCharLinkSlotModeHandlers[];
-extern Callback g_PlCharPecoRouteModeHandlers[];
+extern Callback g_PlCharMomoRouteStepHandlers[];
+extern Callback g_PlCharLinkSlotStepHandlers[];
+extern Callback g_PlCharPecoRouteStepHandlers[];
 extern Callback g_PlCharPersonalActionModeHandlers[];
 extern Callback g_PlCharPersonalActionSubModeHandlers[];
 extern Callback g_PlCharFacingTurnSubStepHandlers[];
 extern Callback g_PlCharReiRouteModeHandlers[];
 extern Callback g_PlCharRyuAdultRouteModeHandlers[];
-extern Callback g_PlCharNinaAdultRouteModeHandlers[];
+extern Callback g_PlCharNinaAdultRouteStepHandlers[];
 
 /* The retail caller passes the cue word unmasked (the delay slot holds the add, not a zero-extend), so this unit sees the resident dispatcher's argument as a full word. */
 

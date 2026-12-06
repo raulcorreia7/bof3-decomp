@@ -41,7 +41,7 @@ PlChar_RunCharacterRouteMode = { addr = 0x801D0900, type = "func", source = "ind
 PlChar_RunCharacterMode = { addr = 0x801D0944, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrFieldTaskMode, PlChar_RunPersonalActionMode, PlChar_RunWalkInteractMode" }
 g_PlCharGarrRouteStepHandlers = { addr = 0x801D0988, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharGarrFieldTaskStepHandlers = { addr = 0x801D0994, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
-g_PlCharPecoRouteModeHandlers = { addr = 0x801D099C, source = "table PlChar_RunPecoRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharPecoRouteStepHandlers = { addr = 0x801D099C, source = "table PlChar_RunPecoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionModeHandlers = { addr = 0x801D09A8, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionSubModeHandlers = { addr = 0x801D09B0, source = "table of PlChar_RunPersonalActionSubMode" }
 g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D09C4, source = "table of PlChar_RunFacingTurnSubMode" }

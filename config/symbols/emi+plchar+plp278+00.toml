@@ -32,7 +32,7 @@ g_PlCharGarrRouteStepHandlers = { addr = 0x801CFCB4, source = "table PlChar_RunG
 g_PlCharGarrFieldTaskStepHandlers = { addr = 0x801CFCC0, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
 g_PlCharRyuAdultRouteModeHandlers = { addr = 0x801CFCC8, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharWalkInteractModeHandlers = { addr = 0x801CFCD4, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
-g_PlCharNinaAdultRouteModeHandlers = { addr = 0x801CFCE0, source = "table PlChar_RunNinaAdultRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharNinaAdultRouteStepHandlers = { addr = 0x801CFCE0, source = "table PlChar_RunNinaAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharSpawnedActorTurnModeHandlers = { addr = 0x801CFCEC, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CFCF4, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CFD00, source = "table of PlChar_RunCharacterMode" }

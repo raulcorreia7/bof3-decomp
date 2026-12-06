@@ -26,7 +26,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 /* func_801CEBFC */
 MATCH void PlChar_RunMomoRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharMomoRouteModeHandlers, step, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharMomoRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

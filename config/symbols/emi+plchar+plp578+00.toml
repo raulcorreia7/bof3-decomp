@@ -26,11 +26,11 @@ PlChar_StartSpawnedActorTurn = { addr = 0x801CF8AC, type = "func", source = "Tur
 PlChar_ClearModeIfSlotFree = { addr = 0x801CF9C4, type = "func", source = "Clears the panel mode byte of g_Game.current when the actor slot in param.actor_slot has header.flags 0; always runs Script_AnimStepLoop." }
 PlChar_RunCharacterRouteMode = { addr = 0x801CFA30, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunMomoRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801CFA74, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunLinkSlotMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode" }
-g_PlCharMomoRouteModeHandlers = { addr = 0x801CFAB8, source = "table PlChar_RunMomoRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharLinkSlotModeHandlers = { addr = 0x801CFAC4, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
+g_PlCharMomoRouteStepHandlers = { addr = 0x801CFAB8, source = "table PlChar_RunMomoRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharLinkSlotStepHandlers = { addr = 0x801CFAC4, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
 g_PlCharRyuAdultRouteModeHandlers = { addr = 0x801CFAD0, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharWalkInteractModeHandlers = { addr = 0x801CFADC, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
-g_PlCharNinaAdultRouteModeHandlers = { addr = 0x801CFAE8, source = "table PlChar_RunNinaAdultRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharNinaAdultRouteStepHandlers = { addr = 0x801CFAE8, source = "table PlChar_RunNinaAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharSpawnedActorTurnModeHandlers = { addr = 0x801CFAF4, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CFAFC, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CFB08, source = "table of PlChar_RunCharacterMode" }

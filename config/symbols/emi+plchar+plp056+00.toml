@@ -40,9 +40,9 @@ PlChar_RunCharacterRouteMode = { addr = 0x801D07D0, type = "func", source = "ind
 PlChar_RunCharacterMode = { addr = 0x801D0814, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkInteractMode, PlChar_RunLinkSlotMode, PlChar_RunPersonalActionMode" }
 g_PlCharRyuRouteModeStepHandlers = { addr = 0x801D0858, source = "table of PlChar_RunRyuRouteMode: the routine its step byte selects" }
 g_PlCharWalkInteractModeHandlers = { addr = 0x801D0864, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
-g_PlCharMomoRouteModeHandlers = { addr = 0x801D0870, source = "table PlChar_RunMomoRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharLinkSlotModeHandlers = { addr = 0x801D087C, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
-g_PlCharPecoRouteModeHandlers = { addr = 0x801D0888, source = "table PlChar_RunPecoRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharMomoRouteStepHandlers = { addr = 0x801D0870, source = "table PlChar_RunMomoRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharLinkSlotStepHandlers = { addr = 0x801D087C, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
+g_PlCharPecoRouteStepHandlers = { addr = 0x801D0888, source = "table PlChar_RunPecoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionModeHandlers = { addr = 0x801D0894, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionSubModeHandlers = { addr = 0x801D089C, source = "table of PlChar_RunPersonalActionSubMode" }
 g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D08B0, source = "table of PlChar_RunFacingTurnSubMode" }

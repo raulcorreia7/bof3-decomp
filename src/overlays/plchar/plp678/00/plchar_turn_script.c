@@ -4,7 +4,7 @@
 
 /* func_801CE404 */
 MATCH void PlChar_RunPecoRouteMode(void) {
-    g_PlCharPecoRouteModeHandlers[SELF(Actor)->header.step]();
+    g_PlCharPecoRouteStepHandlers[SELF(Actor)->header.step]();
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

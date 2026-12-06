@@ -9,7 +9,7 @@
 
 /* func_801CF12C */
 MATCH void PlChar_RunNinaRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharNinaRouteModeHandlers, step, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharNinaRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

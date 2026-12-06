@@ -33,7 +33,7 @@ g_PlCharRyuRouteModeStepHandlers = { addr = 0x801CFFA8, source = "table of PlCha
 g_PlCharWalkInteractModeHandlers = { addr = 0x801CFFB4, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharGarrRouteStepHandlers = { addr = 0x801CFFC0, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharGarrFieldTaskStepHandlers = { addr = 0x801CFFCC, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
-g_PlCharMomoRouteModeHandlers = { addr = 0x801CFFD4, source = "table PlChar_RunMomoRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharLinkSlotModeHandlers = { addr = 0x801CFFE0, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
+g_PlCharMomoRouteStepHandlers = { addr = 0x801CFFD4, source = "table PlChar_RunMomoRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharLinkSlotStepHandlers = { addr = 0x801CFFE0, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CFFEC, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CFFF8, source = "table of PlChar_RunCharacterMode" }

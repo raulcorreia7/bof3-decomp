@@ -13,7 +13,7 @@
 
 Callback g_PlCharReiRouteModeHandlers[6] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute, PlChar_StartTurnMomo, PlChar_RunStepScriptMomo, Actor_EndRoute};
 
-Callback g_PlCharLinkSlotModeHandlers[3] = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot, PlChar_PollScriptRequest};
+Callback g_PlCharLinkSlotStepHandlers[3] = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot, PlChar_PollScriptRequest};
 
 Callback g_PlCharRyuAdultRouteModeHandlers[3] = {PlChar_StartNearestFacingTurn, PlChar_RunStepScriptRyuAdult, Actor_EndRoute};
 
