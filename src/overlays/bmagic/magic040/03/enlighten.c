@@ -1,6 +1,8 @@
 /* magic040: one source file; the bytes show no boundary inside this image. */
 #include "magic040_03.h"
 
+static const StepHandlers4 D_801EEC10;
+
 void BMagic_EnlightenRaysDrawDisc(void);
 void BMagic_EnlightenRingStart(void);
 
@@ -94,7 +96,7 @@ MATCH static void BMagic_EnlightenRaysUpdate(void) {
 }
 
 /* func_801EF074 */
-MATCH void BMagic_EnlightenRaysPlace(void) {
+MATCH static void BMagic_EnlightenRaysPlace(void) {
     SELF(PartyMember)->facing      = BATTLE_ACTIVE_WORK->facing;
     SELF(PartyMember)->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed;
@@ -111,7 +113,7 @@ MATCH void BMagic_EnlightenRaysPlace(void) {
 #include "overlays/bmagic/shared/Effect_CountUpAndStepAt32.inc.c"
 
 /* func_801EF1D0 */
-MATCH void Effect_CountDownTimer(void) {
+MATCH static void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
@@ -231,4 +233,4 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-const StepHandlers4 D_801EEC10 = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_CountUpAndStepAt32, Effect_CountDownTimer}};
+static const StepHandlers4 D_801EEC10 = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_CountUpAndStepAt32, Effect_CountDownTimer}};
