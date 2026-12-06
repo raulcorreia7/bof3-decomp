@@ -9,7 +9,7 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
 /* func_801CF12C */
-MATCH void PlChar_RunMomoRouteMode(void) {
+MATCH void PlChar_UpdateMomoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharMomoRouteStepHandlers, step, g_Self);
 }
 

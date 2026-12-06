@@ -1,10 +1,10 @@
 ["emi/plchar/plp578/00"]
 Actor_EndRoute = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
 g_PlCharModuleId = { addr = 0x801CE400, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
-PlChar_RunMomoRouteMode = { addr = 0x801CE404, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Momo along its route: the turn toward the route facing, then the route script." }
+PlChar_UpdateMomoRouteMode = { addr = 0x801CE404, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Momo along its route: the turn toward the route facing, then the route script." }
 PlChar_StartTurnMomo = { addr = 0x801CE448, type = "func", source = "Starts the character turn: picks the farther of this image's two turn facings from direction, stores it in byte 0x03 and its Actor_GetTurnStep sign in param.turn_step, sets timer to 2 and advances header.step. It is the step-table copy of Momo, route 0 of this image's party row (the task's byte 0x2C selects the route)." }
 PlChar_RunStepScriptMomo = { addr = 0x801CE514, type = "func", source = "Runs one step of the character route script with this image's turn facings: selects the turn script of direction, or counts the step timer down and runs the next script. It is the step-table copy of Momo, route 0 of this image's party row (the task's byte 0x2C selects the route)." }
-PlChar_RunLinkSlotMode = { addr = 0x801CE610, type = "func", source = "Runs the step table, selected by header.step, of the mode that turns to a free facing and claims a link slot for a facing-probe actor." }
+PlChar_UpdateLinkSlotMode = { addr = 0x801CE610, type = "func", source = "Runs the step table, selected by header.step, of the mode that turns to a free facing and claims a link slot for a facing-probe actor." }
 PlChar_StartFreeFacing = { addr = 0x801CE654, type = "func", source = "body is the named plchar.h macro for this routine" }
 PlChar_ClaimLinkSlot = { addr = 0x801CE820, type = "func", source = "When script_pc reaches CHAR_LAUNCH_SCRIPT_PC (10): claims a free actor slot as an ACTOR_TYPE_FACING_PROBE into param.actor_slot, plays the SE of byte 0x2C, clears option_flags and advances header.step." }
 PlChar_PollScriptRequest = { addr = 0x801CE92C, type = "func", source = "With option_flags set, requests the script of direction once Script_AnimStepOnce reports ready and clears the flags; otherwise, when ready and the actor slot in param.actor_slot is free, clears the marker at byte 0x2B and the panel mode byte." }
@@ -24,10 +24,10 @@ PlChar_RunStepScriptNinaAdult = { addr = 0x801CF76C, type = "func", source = "Ru
 PlChar_RunSpawnedActorTurnMode = { addr = 0x801CF868, type = "func", source = "Runs the step table, selected by header.step, of the mode that turns a spawned actor toward its facing." }
 PlChar_StartSpawnedActorTurn = { addr = 0x801CF8AC, type = "func", source = "Turns an even direction one step back, claims a spawned actor slot of type 0x1B into param.actor_slot, requests the script of the direction, plays the character SE and advances the step." }
 PlChar_ClearModeIfSlotFree = { addr = 0x801CF9C4, type = "func", source = "Clears the panel mode byte of g_Game.current when the actor slot in param.actor_slot has header.flags 0; always runs Script_AnimStepLoop." }
-PlChar_UpdateCharacterRouteMode = { addr = 0x801CFA30, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunMomoRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode" }
-PlChar_UpdateCharacterMode = { addr = 0x801CFA74, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunLinkSlotMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode" }
-g_PlCharMomoRouteStepHandlers = { addr = 0x801CFAB8, source = "table PlChar_RunMomoRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharLinkSlotStepHandlers = { addr = 0x801CFAC4, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
+PlChar_UpdateCharacterRouteMode = { addr = 0x801CFA30, type = "func", source = "indexed by the actor unk_2C over: PlChar_UpdateMomoRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode" }
+PlChar_UpdateCharacterMode = { addr = 0x801CFA74, type = "func", source = "indexed by the actor unk_2C over: PlChar_UpdateLinkSlotMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode" }
+g_PlCharMomoRouteStepHandlers = { addr = 0x801CFAB8, source = "table PlChar_UpdateMomoRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharLinkSlotStepHandlers = { addr = 0x801CFAC4, source = "table PlChar_UpdateLinkSlotMode dispatches by its mode, step or sub-step index" }
 g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801CFAD0, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharWalkInteractStepHandlers = { addr = 0x801CFADC, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharNinaAdultRouteStepHandlers = { addr = 0x801CFAE8, source = "table PlChar_RunNinaAdultRouteMode dispatches by its mode, step or sub-step index" }

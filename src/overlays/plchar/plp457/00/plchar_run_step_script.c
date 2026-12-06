@@ -9,7 +9,7 @@ MATCH void PlChar_ClearFieldMode(void) {
 }
 
 /* func_801CE620 */
-MATCH void PlChar_RunMomoRouteMode(void) {
+MATCH void PlChar_UpdateMomoRouteMode(void) {
     SYS_DISPATCH_TASK(D_801CF90C, step, g_Self);
 }
 

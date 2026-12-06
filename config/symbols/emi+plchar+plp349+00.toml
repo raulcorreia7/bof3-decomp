@@ -15,16 +15,16 @@ PlChar_SpawnLinkedActor = { addr = 0x801CEE24, type = "func", source = "Claims a
 PlChar_RunFacingTurnSubMode = { addr = 0x801CEF10, type = "func", source = "dispatches unk_03 over: func_801CEF54, PlChar_UpdateLinkedFacing, PlChar_ClearPanelModeIfUnused, PlChar_StartTurn" }
 PlChar_UpdateLinkedFacing = { addr = 0x801CEFCC, type = "func", source = "Requests the script of direction and sets byte 0x03 to 2 once Script_AnimStepOnce reports ready; otherwise counts byte 0x0A down and at 0 copies direction and option_flags into the linked actor slot and plays SE 0x10B." }
 PlChar_ClearPanelModeIfUnused = { addr = 0x801CF0EC, type = "func", source = "Clears the panel mode byte when the actor slot is unused and the camera is not moving, then runs Script_AnimStepLoop." }
-PlChar_RunReiRouteMode = { addr = 0x801CF328, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Rei along its route: the turn toward the route facing, then the route script." }
+PlChar_UpdateReiRouteMode = { addr = 0x801CF328, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Rei along its route: the turn toward the route facing, then the route script." }
 PlChar_StartTurn = { addr = 0x801CF36C, type = "func", source = "Starts the character turn: picks the farther of this image's two turn facings from direction, stores it in byte 0x03 and its Actor_GetTurnStep sign in param.turn_step, sets timer to 2 and advances header.step." }
 PlChar_RunStepScript = { addr = 0x801CF438, type = "func", source = "Runs one step of the character route script with this image's turn facings: selects the turn script of direction, or counts the step timer down and runs the next script." }
 PlChar_ClearFieldMode = { addr = 0x801CF534, type = "func", source = "Clears the field mode value of the current character." }
-PlChar_UpdateCharacterRouteMode = { addr = 0x801CF564, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunTeepoRouteMode, PlChar_RunReiRouteMode, func_801CF544" }
+PlChar_UpdateCharacterRouteMode = { addr = 0x801CF564, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunTeepoRouteMode, PlChar_UpdateReiRouteMode, func_801CF544" }
 PlChar_UpdateCharacterMode = { addr = 0x801CF5A8, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunPersonalActionMode, func_801CF534, func_801CF554" }
 g_PlCharTeepoRouteStepHandlers = { addr = 0x801CF5EC, source = "table PlChar_RunTeepoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionStepHandlers = { addr = 0x801CF5F8, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionSubStepHandlers = { addr = 0x801CF600, source = "table of PlChar_RunPersonalActionSubMode" }
 g_PlCharFacingTurnSubStepHandlers = { addr = 0x801CF614, source = "table of PlChar_RunFacingTurnSubMode" }
-g_PlCharReiRouteStepHandlers = { addr = 0x801CF620, source = "table PlChar_RunReiRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharReiRouteStepHandlers = { addr = 0x801CF620, source = "table PlChar_UpdateReiRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CF62C, source = "table of PlChar_UpdateCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CF638, source = "table of PlChar_UpdateCharacterMode" }

@@ -29,5 +29,5 @@ Callback g_PlCharFacingTurnSubStepHandlers[3]     = {func_801CFC7C, PlChar_Updat
 
 Callback g_PlCharReiRouteStepHandlers[3] = {PlChar_StartTurnRei, PlChar_RunStepScript, Actor_EndRoute};
 
-Callback g_PlCharRouteModeHandlers[3]     = {PlChar_RunRyuRouteMode, PlChar_RunTeepoRouteMode, PlChar_RunReiRouteMode};
+Callback g_PlCharRouteModeHandlers[3]     = {PlChar_RunRyuRouteMode, PlChar_RunTeepoRouteMode, PlChar_UpdateReiRouteMode};
 Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunWalkInteractMode, PlChar_RunPersonalActionMode, PlChar_ClearFieldMode};

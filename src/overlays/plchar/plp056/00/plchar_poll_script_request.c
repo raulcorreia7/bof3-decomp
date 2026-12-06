@@ -8,7 +8,7 @@
 #include "overlays/plchar/shared/PlChar_AdvanceFacingTurn.h"
 
 /* func_801CF338 */
-MATCH void PlChar_RunLinkSlotMode(void) {
+MATCH void PlChar_UpdateLinkSlotMode(void) {
     SYS_DISPATCH_TASK(g_PlCharLinkSlotStepHandlers, step, g_Self);
 }
 

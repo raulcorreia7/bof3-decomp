@@ -5,7 +5,7 @@
 #include "overlays/plchar/shared/PlChar_AdvanceFacingTurn.h"
 
 /* func_801CF70C */
-MATCH void PlChar_RunLinkSlotMode(void) {
+MATCH void PlChar_UpdateLinkSlotMode(void) {
     SYS_DISPATCH_TASK(g_PlCharLinkSlotStepHandlers, step, g_Self);
 }
 
@@ -35,5 +35,5 @@ Callback g_PlCharSpawnedActorTurnStepHandlers[2] = {PlChar_StartSpawnedActorTurn
 Callback g_PlCharMomoRouteStepHandlers[3] = {PlChar_StartTurnMomo, PlChar_AdvanceFacingTurn, Actor_EndRoute};
 
 Callback g_PlCharLinkSlotStepHandlers[3]  = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot, PlChar_PollScriptRequest};
-Callback g_PlCharRouteModeHandlers[3]     = {PlChar_RunRyuRouteMode, PlChar_RunNinaRouteMode, PlChar_RunMomoRouteMode};
-Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode, PlChar_RunLinkSlotMode};
+Callback g_PlCharRouteModeHandlers[3]     = {PlChar_RunRyuRouteMode, PlChar_UpdateNinaRouteMode, PlChar_UpdateMomoRouteMode};
+Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode, PlChar_UpdateLinkSlotMode};

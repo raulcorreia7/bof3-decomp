@@ -30,7 +30,7 @@ void func_801CE698(void);
 void func_801CEF54(void);
 void PlChar_ClearFieldMode(void);
 void PlChar_RunPersonalActionMode(void);
-void PlChar_RunReiRouteMode(void);
+void PlChar_UpdateReiRouteMode(void);
 void PlChar_RunTeepoRouteMode(void);
 void func_801CF544(void);
 void func_801CF554(void);

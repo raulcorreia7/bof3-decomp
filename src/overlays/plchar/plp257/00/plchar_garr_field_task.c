@@ -25,7 +25,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 #include "overlays/plchar/shared/PlChar_CheckFacingFollower.h"
 
 /* func_801CEBFC */
-MATCH void PlChar_RunMomoRouteMode(void) {
+MATCH void PlChar_UpdateMomoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharMomoRouteStepHandlers, step, g_Self);
 }
 

@@ -24,7 +24,7 @@ void PlChar_StartSpawnedActorTurn(void);
 void PlChar_RunGarrFieldTask(void);
 void PlChar_UpdateGarrFieldTaskMode(void);
 void PlChar_UpdateGarrRouteMode(void);
-void PlChar_RunNinaRouteMode(void);
+void PlChar_UpdateNinaRouteMode(void);
 void PlChar_RunRyuRouteMode(void);
 void PlChar_RunSpawnedActorTurnMode(void);
 void PlChar_RunWalkInteractMode(void);

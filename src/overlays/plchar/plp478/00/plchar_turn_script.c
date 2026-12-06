@@ -2,7 +2,7 @@
 #include "plp478_00.h"
 
 /* func_801CE404 */
-MATCH void PlChar_RunReiRouteMode(void) {
+MATCH void PlChar_UpdateReiRouteMode(void) {
     g_PlCharReiRouteStepHandlers[SELF(Actor)->header.step]();
 }
 

@@ -8,7 +8,7 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
 /* func_801CF12C */
-MATCH void PlChar_RunNinaRouteMode(void) {
+MATCH void PlChar_UpdateNinaRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharNinaRouteStepHandlers, step, g_Self);
 }
 
