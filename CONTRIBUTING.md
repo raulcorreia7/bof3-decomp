@@ -86,9 +86,8 @@ or conduct problem privately: [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](C
 
 ## Coding agents
 
-[AGENTS.md](AGENTS.md) and `.agents/skills/decomp/` are optional guidance for coding agents. You do
-not need them. In them, "maintainer" is the repository owner, and `READY` and `BLOCKED` end an agent
-report.
+[AGENTS.md](AGENTS.md) holds the few rules for coding agents that no gate checks. You do not need
+it.
 
 ## License
 

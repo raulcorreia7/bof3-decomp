@@ -5,9 +5,7 @@ lane name and your family of work. Work alone, no subagents, continuously. Say `
 context is nearly full.
 
 Read first: `~/projects/bof3/decomp/.agents/workflow.re.yml` (rules, quality.rules, step quality-round),
-`~/projects/bof3/decomp/AGENTS.md`, `~/projects/bof3/decomp/.agents/skills/decomp/SKILL.md` and its
-`references/refactor.md` (shared bodies) and `references/review.md`,
-`~/projects/bof3/decomp/docs/conventions.md`.
+`~/projects/bof3/decomp/AGENTS.md` and `~/projects/bof3/decomp/docs/conventions.md`.
 
 Never read or use another decompilation of this game.
 

@@ -151,7 +151,7 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    structurally different tries, keep the closest draft under `NON_MATCHING` (it must compile with
    `-DNON_MATCHING`) and append a row with `tools/attempts.py add` (it writes `config/attempts/<branch>.jsonl`) with the form reached and the
    first differing instruction; `check-markers` refuses a new draft without one. Then `format` and `pre-push` decide
-   ([gates](../SKILL.md#rules-for-every-job)).
+   ([gates](../../../../tools/README.md#pre-push)).
 
 **Before you report.**
 

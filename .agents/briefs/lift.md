@@ -2,7 +2,7 @@
 
 Use the lift step in `.agents/workflow.re.yml` for an undrafted function, a stub or a draft whose
 size, constants and callees show that it belongs to another function. Work in a claimed lane
-worktree under `AGENTS.md` and the `decomp` skill. The workflow's source and write restrictions
+worktree under `AGENTS.md`. The workflow's source and write restrictions
 apply to every lift.
 
 Find work with `tools/worklist.py --order strategy --jsonl` on the current build. Filter to the
