@@ -35,8 +35,8 @@ from pathlib import Path
 
 import check_sources
 from bof3.core.io import repo_layout
-from bof3.resolve.layout import read_splat
 from bof3.link import symbols
+from bof3.resolve.layout import read_splat
 
 COMPILER = Path("toolchains/gcc-2.7.2-psx")
 BASE_INCLUDES = ("-Isrc", "-Iinclude", "-Iinclude/psyq")
@@ -97,7 +97,9 @@ def unit_names(
     args = [*flags, *includes, source]
     key = None
     if cache is not None:
-        pre = subprocess.run([*cc, "-E", *args], capture_output=True, cwd=root)
+        pre = subprocess.run(
+            [*cc, "-E", *args], check=False, capture_output=True, cwd=root
+        )
         key = hashlib.sha1(
             tool.encode() + b"\0" + " ".join(flags).encode() + b"\0" + pre.stdout
         ).hexdigest()
@@ -107,7 +109,11 @@ def unit_names(
             hit.touch()
             return set(stored["needed"]), set(stored["defined"])
     made = subprocess.run(
-        [*cc, "-S", "-o", "-", *args], capture_output=True, text=True, cwd=root
+        [*cc, "-S", "-o", "-", *args],
+        check=False,
+        capture_output=True,
+        text=True,
+        cwd=root,
     )
     if made.returncode != 0:
         raise SystemExit(f"check-symbol-rows: {source} does not compile\n{made.stderr}")
@@ -195,7 +201,8 @@ def main(argv: list[str]) -> int:
             pool.map(lambda u: unit_names(root, tool, flags, cache, u[1], u[2]), built)
         )
     units = {
-        (image, source): names for (image, source, _), names in zip(built, results)
+        (image, source): names
+        for (image, source, _), names in zip(built, results, strict=True)
     }
     sources = {source for _, source in units}
     problems = missing_rows(root, units)
