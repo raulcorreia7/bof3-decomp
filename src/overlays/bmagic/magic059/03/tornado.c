@@ -1,6 +1,9 @@
 /* magic059: one source file; the bytes show no boundary inside this image. */
 #include "magic059_03.h"
 
+static void     BMagic_TornadoStart(void);
+static Callback s_BMagicTornadoMoteTaskStepHandlers[];
+
 static void func_801EF118(void);
 static void BMagic_DispatchEffectModeAt5(void);
 static void func_801EF638(void);
@@ -21,7 +24,7 @@ MATCH static void BMagic_TornadoTask(void) {
 }
 
 /* func_801EED0C */
-MATCH void BMagic_TornadoStart(void) {
+MATCH static void BMagic_TornadoStart(void) {
     u16* palette_src;
     u16* palette_dest;
     u32  i;
@@ -297,7 +300,7 @@ MATCH static void BMagic_DispatchEffectModeAt5(void) {
 MATCH static void BMagic_TornadoMoteTask(void) {
     s16* angle;
 
-    SYS_DISPATCH_BYTE(g_BMagicTornadoMoteTaskStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicTornadoMoteTaskStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         angle                          = &g_ScratchPad.cells.halves[7];
         *angle                         = ((SELF(PartyMember)->arg.count * 3) & 0x3F) << 6;
@@ -409,4 +412,4 @@ MATCH static void func_801F0544(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = sum / count;
 }
 
-Callback g_BMagicTornadoMoteTaskStepHandlers[4] = {func_801F0018, BMagic_TornadoMoteRise, BMagic_TornadoHold, func_801F012C};
+static Callback s_BMagicTornadoMoteTaskStepHandlers[4] = {func_801F0018, BMagic_TornadoMoteRise, BMagic_TornadoHold, func_801F012C};

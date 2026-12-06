@@ -14,15 +14,12 @@ extern u16 g_BattleEffectPalette[256];
 extern u32      D_801F065C[4];
 extern Callback D_801F0670[];
 /* D_801F0684 */
-extern Callback g_BMagicTornadoMoteTaskStepHandlers[];
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801F0694[];
 #define BMAGIC_EFFECT_SLOTS D_801F0694
 #define BMAGIC_EFFECT_COUNT 24
 /* func_801EED0C */
-
-void BMagic_TornadoStart(void);
 
 /* func_801EF70C */
 
