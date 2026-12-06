@@ -1,6 +1,8 @@
 /* magic048: one source file; the bytes show no boundary inside this image. */
 #include "magic048_03.h"
 
+static Callback s_BMagicDreamBreathMoteStepHandlers[];
+
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
@@ -42,7 +44,7 @@ static void BMagic_DreamBreathTargetMeanZ(void);
 
 /* func_801EEEB4 */
 MATCH static void BMagic_DreamBreathMoteUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicDreamBreathMoteStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicDreamBreathMoteStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         BMagic_DreamBreathMotePushMatrix();
         BMagic_DreamBreathMoteDraw();
@@ -80,7 +82,7 @@ MATCH s32 func_801EEF3C(void) {
     }
 }
 
-MATCH void func_801EF05C(void) {
+MATCH static void func_801EF05C(void) {
     VECTOR pos;
 
     SELF(PartyMember)->arg.count += 1;
@@ -200,4 +202,4 @@ MATCH static void BMagic_DreamBreathTargetMeanZ(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = g_ScratchPad.cells.words[0] / g_ScratchPad.cells.words[1];
 }
 
-Callback g_BMagicDreamBreathMoteStepHandlers[3] = {func_801EEF3C, func_801EF05C, func_801EF158};
+static Callback s_BMagicDreamBreathMoteStepHandlers[3] = {func_801EEF3C, func_801EF05C, func_801EF158};
