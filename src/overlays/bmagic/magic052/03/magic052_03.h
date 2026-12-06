@@ -6,10 +6,5 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EEC10 */
-extern const StepHandlers3 g_BMagicOvumChildStepHandlers;
-
-void BMagic_OvumChildStart(void);
-void Effect_End(void);
-void func_801EF070(void);
 
 #endif
