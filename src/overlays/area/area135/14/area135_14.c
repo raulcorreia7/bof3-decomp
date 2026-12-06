@@ -48,8 +48,8 @@ MATCH void func_801F2D20(void) {
     work    = SELF(Actor);
     adopted = &g_PartyActors[work->args[0]];
 
-    work->pos.x       = adopted->pos.x.fixed;
-    work->pos.y       = adopted->pos.y.fixed;
+    work->pos.x.fixed = adopted->pos.x.fixed;
+    work->pos.y.fixed = adopted->pos.y.fixed;
     work->pos.z.fixed = adopted->pos.z.fixed;
     SELF_SET(adopted);
     if (adopted->timer != 0) {

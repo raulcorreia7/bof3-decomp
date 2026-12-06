@@ -361,7 +361,8 @@ MATCH void Battle_CastChlorine(void) {
 
 /* @calls Battle_ApplyStatChange with argument 0
  */
-MATCH void func_8009E1E0(void) {
+/* func_8009E1E0 */
+MATCH void Battle_ChangePower(void) {
     Battle_ApplyStatChange(0);
 }
 
@@ -452,13 +453,15 @@ MATCH void Battle_DrainAP(void) {
 
 /* @calls Battle_ApplyStatChange with argument 1
  */
-MATCH void func_8009E7C4(void) {
+/* func_8009E7C4 */
+MATCH void Battle_ChangeDefense(void) {
     Battle_ApplyStatChange(1);
 }
 
 /* @calls Battle_ApplyStatChange with argument 2
  */
-MATCH void func_8009E7E4(void) {
+/* func_8009E7E4 */
+MATCH void Battle_ChangeAgility(void) {
     Battle_ApplyStatChange(2);
 }
 
@@ -563,13 +566,13 @@ Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             Battle_CureAilments,
                                             Battle_ReviveOneHP,
                                             Battle_CastChlorine,
-                                            func_8009E1E0,
+                                            Battle_ChangePower,
                                             Battle_Heal20AP,
                                             Battle_Heal100AP,
                                             Battle_DrainHP,
                                             Battle_DrainAP,
-                                            func_8009E7C4,
-                                            func_8009E7E4,
+                                            Battle_ChangeDefense,
+                                            Battle_ChangeAgility,
                                             Battle_InflictSleep,
                                             Battle_InflictConfusion,
                                             Battle_ReviveQuarterHP,
@@ -581,7 +584,7 @@ Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             func_8009EC48,
                                             Battle_CastCharge,
                                             Battle_CastChill,
-                                            func_8009EF08,
+                                            Battle_ChangeIntelligence,
                                             func_8009EF28,
                                             Battle_DealActionElementDamage,
                                             Battle_CastMindSword,

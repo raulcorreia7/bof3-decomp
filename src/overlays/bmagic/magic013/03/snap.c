@@ -57,7 +57,7 @@ MATCH void BMagic_SnapBuff(void) {
     PartyMember* work;
 
     selector = (u8*)&g_Battle.target_selector;
-    if (!(Battle_SlotIsBlocked(*selector) & BYTE_MASK) && (Battle_CanTarget(1, *selector) & BYTE_MASK)) {
+    if (!(Battle_SlotIsBlocked(*selector) & BYTE_MASK) && (Battle_TryStatChange(1, *selector) & BYTE_MASK)) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].pick.vars    = 4;

@@ -53,7 +53,7 @@ MATCH static void BMagic_EnlightenApply(void) {
     if (SELF(PartyMember)->param.timer != 0) {
         return;
     }
-    if ((Battle_CanTarget(3, g_Battle.target_selector) & BYTE_MASK) != 0) {
+    if ((Battle_TryStatChange(3, g_Battle.target_selector) & BYTE_MASK) != 0) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].pick.vars    = 3;

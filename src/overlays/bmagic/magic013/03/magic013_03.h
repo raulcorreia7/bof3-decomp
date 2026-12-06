@@ -19,7 +19,7 @@ extern BattleEffect D_801F03E4[];
 #define BMAGIC_EFFECT_SLOTS D_801F03E4
 #define BMAGIC_EFFECT_COUNT 64
 /* func_800AED5C */
-u8 Battle_CanTarget(s32 selector, u32 battler_index);
+u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
 
 /* The wave band scratch: the wave height, the facing angle and the band shade, then the quad corners (g_ScratchPadVectors). */
 #define WAVE_HEIGHT g_ScratchPad.cells.words[0]
