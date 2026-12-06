@@ -58,7 +58,7 @@ MATCH static void BMagic_LeechPowerStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF28 */
-MATCH void BMagic_LeechPowerShellTask(void) {
+MATCH static void BMagic_LeechPowerShellTask(void) {
     s32 tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -85,7 +85,7 @@ MATCH void BMagic_LeechPowerShellTask(void) {
 }
 
 /* func_801EF08C */
-MATCH void BMagic_LeechPowerShellGrow(void) {
+MATCH static void BMagic_LeechPowerShellGrow(void) {
     u8 count;
 
     count = SELF(PartyMember)->arg.count;
@@ -101,7 +101,7 @@ MATCH void BMagic_LeechPowerShellGrow(void) {
 #include "overlays/bmagic/shared/Effect_CountDownAndStep.inc.c"
 
 /* func_801EF12C */
-MATCH void BMagic_LeechPowerShellAim(void) {
+MATCH static void BMagic_LeechPowerShellAim(void) {
     s32 angle;
     s32 target;
     s32 dir;
@@ -123,7 +123,7 @@ MATCH void BMagic_LeechPowerShellAim(void) {
 }
 
 /* func_801EF1CC */
-MATCH void BMagic_LeechPowerSignal(void) {
+MATCH static void BMagic_LeechPowerSignal(void) {
     u8 count;
 
     count                    = SELF(PartyMember)->timer - 1;
@@ -135,7 +135,7 @@ MATCH void BMagic_LeechPowerSignal(void) {
 }
 
 /* func_801EF228 */
-MATCH void BMagic_LeechPowerShellWaitOrb(void) {
+MATCH static void BMagic_LeechPowerShellWaitOrb(void) {
     if (g_BattleEffectBattler->param.timer == 2) {
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
@@ -143,7 +143,7 @@ MATCH void BMagic_LeechPowerShellWaitOrb(void) {
 }
 
 /* func_801EF278 */
-MATCH void BMagic_LeechPowerRamp(void) {
+MATCH static void BMagic_LeechPowerRamp(void) {
     SELF(PartyMember)->timer += 8;
     if (SELF(PartyMember)->timer >= 129U) {
         SELF(PartyMember)->header.step += 1;
@@ -151,7 +151,7 @@ MATCH void BMagic_LeechPowerRamp(void) {
 }
 
 /* func_801EF2CC */
-MATCH void BMagic_LeechPowerShellEnd(void) {
+MATCH static void BMagic_LeechPowerShellEnd(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -304,7 +304,7 @@ MATCH static void func_801EFEB8(void) {
 }
 
 /* func_801EFF84 */
-MATCH void BMagic_LeechPowerOrbTask(void) {
+MATCH static void BMagic_LeechPowerOrbTask(void) {
     s32 tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
