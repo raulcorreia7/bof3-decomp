@@ -15,9 +15,9 @@ extern BattleEffect D_801F05D8[];
 #define BMAGIC_EFFECT_COUNT 64
 
 /* The two staged screen points: the target (+0x04) and the start (+0x00). */
-extern s16           D_1F800008[];
+extern s16                 D_1F800008[];
 /* D_801EEC04 */
-extern StepHandlers3 g_BMagicHolocaustStepHandlers;
+extern const StepHandlers3 g_BMagicHolocaustStepHandlers;
 
 void BMagic_HolocaustStart(void);
 void Effect_RequestTargetOnTimerZero(void);
