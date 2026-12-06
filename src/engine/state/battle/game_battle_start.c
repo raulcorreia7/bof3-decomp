@@ -229,8 +229,8 @@ MATCH void Game_BattlePlaceMembers(void) {
                 if ((i & BYTE_MASK) >= 3U)
                     break;
             }
-            SELF(Actor)->pos.x.fixed = *(s32*)((u8*)g_AreaEncounterPlacement.party + tab);
-            val                      = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + tab));
+            SELF(Actor)->pos.x.fixed = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + tab))->x.fixed;
+            val                      = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + tab))->y.fixed);
             work                     = SELF(Actor);
             work->param.value        = 0;
             COORD_INT(work->pos.z)   = val;
@@ -332,10 +332,10 @@ MATCH void Game_BattleScrollToLeader(void) {
         dest  = 0;
         do {
             index++;
-            temp                                                  = *(s32*)((u8*)g_AreaEncounterPlacement.party + src);
-            *((s32*)((u8*)&g_Game.members[0].pos.x.fixed + dest)) = temp;
-            temp                                                  = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + src);
-            *((s32*)((u8*)&g_Game.members[0].pos.y.fixed + dest)) = temp;
+            temp                                                      = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + src))->x.fixed;
+            ((PartyMember*)((u8*)g_Game.members + dest))->pos.x.fixed = temp;
+            temp                                                      = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + src))->y.fixed;
+            ((PartyMember*)((u8*)g_Game.members + dest))->pos.y.fixed = temp;
             src += 2 * sizeof(s32);
             dest += BATTLE_PARTY_STRIDE;
         } while (index < count);
@@ -508,10 +508,10 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
             type &= BYTE_MASK;
             Game_BattleSetEncounterSpot(g_EncounterOriginX, g_EncounterOriginY, type);
             type <<= 3;
-            *(s32*)((u8*)g_AreaEncounterPlacement.party + type)       = SELF(Actor)->pos.x.fixed;
-            *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + type) = SELF(Actor)->pos.y.fixed;
-            SELF(Actor)->scale_flag                                   = 0;
-            SELF(Actor)->direction                                    = s_BattleScrollFacings[g_Battle.scroll_dir];
+            ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + type))->x.fixed = SELF(Actor)->pos.x.fixed;
+            ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + type))->y.fixed = SELF(Actor)->pos.y.fixed;
+            SELF(Actor)->scale_flag                                                = 0;
+            SELF(Actor)->direction                                                 = s_BattleScrollFacings[g_Battle.scroll_dir];
             Script_Request(SELF(Actor)->direction);
             offset += BATTLE_PARTY_STRIDE;
             count += 1;
