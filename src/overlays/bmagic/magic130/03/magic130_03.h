@@ -6,9 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EFA4C */
-extern Callback g_BMagicVenomSpriteStepHandlers[];
 /* D_801EFA5C */
-extern Callback g_BMagicVenomRingStepHandlers[];
-extern u16      D_801EFA6C[];
+extern u16 D_801EFA6C[];
 
 #endif
