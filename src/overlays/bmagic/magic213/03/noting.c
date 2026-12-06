@@ -1,6 +1,9 @@
 /* magic213: one source file; the bytes show no boundary inside this image. */
 #include "magic213_03.h"
 
+static Callback g_BMagicNotingTargetStepHandlers[];
+static Callback D_801EF8B4[];
+
 static void BMagic_NotingStart(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
@@ -58,12 +61,12 @@ MATCH static void BMagic_NotingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF004 */
-MATCH void BMagic_NotingTargetUpdate(void) {
+MATCH static void BMagic_NotingTargetUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicNotingTargetStepHandlers, step, g_Self);
 }
 
 /* func_801EF048 */
-MATCH void BMagic_NotingTargetStart(void) {
+MATCH static void BMagic_NotingTargetStart(void) {
     PartyMember* battler;
     PartyMember* work;
     u8           count;
@@ -103,7 +106,7 @@ MATCH void BMagic_NotingTargetStart(void) {
 }
 
 /* func_801EF23C */
-MATCH void BMagic_NotingTargetFadeUp(void) {
+MATCH static void BMagic_NotingTargetFadeUp(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r += 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g += 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b += 1;
@@ -113,7 +116,7 @@ MATCH void BMagic_NotingTargetFadeUp(void) {
 }
 
 /* func_801EF348 */
-MATCH void BMagic_NotingTargetFadeDown(void) {
+MATCH static void BMagic_NotingTargetFadeDown(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r -= 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g -= 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b -= 1;
@@ -128,12 +131,12 @@ MATCH void BMagic_NotingTargetFadeDown(void) {
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.inc.c"
 
 /* func_801EF4E0 */
-MATCH void BMagic_NotingSparkleUpdate(void) {
+MATCH static void BMagic_NotingSparkleUpdate(void) {
     SYS_DISPATCH_TASK(D_801EF8B4, mode, g_Self);
 }
 
 /* func_801EF524 */
-MATCH void BMagic_NotingSparkleDraw(void) {
+MATCH static void BMagic_NotingSparkleDraw(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801EF8B4 + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -143,7 +146,7 @@ MATCH void BMagic_NotingSparkleDraw(void) {
 }
 
 /* func_801EF5BC */
-MATCH void BMagic_NotingSparklePlace(void) {
+MATCH static void BMagic_NotingSparklePlace(void) {
     s32          angle;
     u8           count;
     PartyMember* work;
@@ -176,7 +179,7 @@ MATCH void BMagic_NotingSparklePlace(void) {
 }
 
 /* func_801EF7A0 */
-MATCH void BMagic_NotingSparkleEnd(void) {
+MATCH static void BMagic_NotingSparkleEnd(void) {
     PartyMember* work;
 
     if (Script_AnimStepOnce() != 0u) {
@@ -193,5 +196,5 @@ MATCH void BMagic_NotingSparkleEnd(void) {
 /* func_801EF850 */
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
-Callback g_BMagicNotingTargetStepHandlers[4] = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp, BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
-Callback D_801EF8B4[3]                       = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace, BMagic_NotingSparkleEnd};
+static Callback g_BMagicNotingTargetStepHandlers[4] = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp, BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
+static Callback D_801EF8B4[3]                       = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace, BMagic_NotingSparkleEnd};
