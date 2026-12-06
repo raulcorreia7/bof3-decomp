@@ -10,11 +10,11 @@
 /* D_801D1B1C */
 extern Callback g_SceneEntityDispatch[];
 /* D_801D1B2C */
-extern Callback g_SceneScenario15ScanHandlers[];
+extern Callback g_SceneScenario15ScanModeHandlers[];
 /* D_801D1B38 */
-extern Callback g_SceneScenario15EllipseHandlers[];
+extern Callback g_SceneScenario15EllipseModeHandlers[];
 /* D_801D1B48 */
-extern Callback g_SceneScenario15RedGradientHandlers[];
+extern Callback g_SceneScenario15RedGradientModeHandlers[];
 
 void Scene_EndScan(void);
 void Scene_Scenario15EllipseGrow(void);

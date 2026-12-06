@@ -75,7 +75,7 @@ MATCH void Scene_Scenario15RedGradientFadeOut(void) {
 
 /* func_801D0EAC */
 MATCH static void Scene_Scenario15PillarRun(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15PillarHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneScenario15PillarModeHandlers, mode, g_Self);
 }
 
 /* func_801D0EF0 */
@@ -120,7 +120,7 @@ MATCH void Scene_ClearActor_801D1048(void) {
 
 /* func_801D1068 */
 MATCH static void Scene_Scenario15BeamRun(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15BeamHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneScenario15BeamModeHandlers, mode, g_Self);
 }
 
 /* func_801D10AC */
@@ -207,7 +207,7 @@ MATCH void Scene_Scenario15BeamShrink(void) {
 
 /* func_801D13DC */
 MATCH static void Scene_Scenario15RedFadeRun(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15RedFadeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneScenario15RedFadeModeHandlers, mode, g_Self);
 }
 
 /* func_801D1420 */
@@ -521,8 +521,8 @@ MATCH static void Scene_DrawRedFade(u8 red) {
 
 #include "overlays/scenario/shared/Scene_UpdateScanBars.h"
 
-Callback g_SceneScenario15RedGradientHandlers[3] = {Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};
-Callback g_SceneScenario15PillarHandlers[5]      = {Scene_Scenario15PillarStart, Scene_Scenario15PillarRise, Scene_StepAdvanceActorMode, func_801D1028, Scene_ClearActor_801D1048};
-Callback g_SceneScenario15BeamHandlers[5]        = {Scene_Scenario15BeamStart, Scene_Scenario15BeamDrop, Scene_Scenario15BeamOpen, Scene_Scenario15BeamClose, Scene_Scenario15BeamShrink};
-Callback g_SceneScenario15RedFadeHandlers[3]     = {Scene_Scenario15RedFadeStart, Scene_Scenario15RedFadeIn, Scene_Scenario15RedFadeOut};
-Callback g_SceneScenario15ScanHandlers[3]        = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_ClearActor_801D16BC};
+Callback g_SceneScenario15RedGradientModeHandlers[3] = {Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};
+Callback g_SceneScenario15PillarModeHandlers[5]      = {Scene_Scenario15PillarStart, Scene_Scenario15PillarRise, Scene_StepAdvanceActorMode, func_801D1028, Scene_ClearActor_801D1048};
+Callback g_SceneScenario15BeamModeHandlers[5]        = {Scene_Scenario15BeamStart, Scene_Scenario15BeamDrop, Scene_Scenario15BeamOpen, Scene_Scenario15BeamClose, Scene_Scenario15BeamShrink};
+Callback g_SceneScenario15RedFadeModeHandlers[3]     = {Scene_Scenario15RedFadeStart, Scene_Scenario15RedFadeIn, Scene_Scenario15RedFadeOut};
+Callback g_SceneScenario15ScanModeHandlers[3]        = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_ClearActor_801D16BC};

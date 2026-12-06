@@ -13,13 +13,13 @@ extern Callback g_SceneEndingStartHandlers[];
 /* D_801F9748 */
 extern Callback g_SceneEndingStageHandlers[];
 /* D_801F9758 */
-extern Callback g_SceneEndingPartOneHandlers[];
+extern Callback g_SceneEndingPartOneStepHandlers[];
 /* D_801F9798 */
-extern Callback g_SceneEndingPartTwoHandlers[];
+extern Callback g_SceneEndingPartTwoStepHandlers[];
 
 /* D_801F97D8 */
 /* D_801F9DBC */
-extern Callback g_SceneSaveMenuHandlers[];
+extern Callback g_SceneSaveMenuStepHandlers[];
 
 /* D_801F97DC */
 extern u8  g_EndingGlyphWidth[];

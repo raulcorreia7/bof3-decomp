@@ -27,6 +27,6 @@ Scene_UpdateScanBars = { addr = 0x801D1624, type = "func", source = "Steps and d
 Scene_Scenario15EllipseDraw = { addr = 0x801D17A0, type = "func", source = "Draws the shaded ellipse of triangles around the screen point 0xA0,0xF0." }
 Scene_DrawRedGradient = { addr = 0x801D19A8, type = "func", source = "Draws two red shaded polygons across the screen, with red at the center and black at the edges." }
 g_SceneEntityDispatch = { addr = 0x801D1B1C, source = "Mode table of the sce15ef2 scene effect: the entity handler calls the callback at the actor mode." }
-g_SceneScenario15ScanHandlers = { addr = 0x801D1B2C, source = "table Scene_Scenario15ScanRun dispatches by its mode, step or sub-step index" }
-g_SceneScenario15EllipseHandlers = { addr = 0x801D1B38, source = "table Scene_Scenario15EllipseRun dispatches by its mode, step or sub-step index" }
-g_SceneScenario15RedGradientHandlers = { addr = 0x801D1B48, source = "table Scene_Scenario15RedGradientRun dispatches by its mode, step or sub-step index" }
+g_SceneScenario15ScanModeHandlers = { addr = 0x801D1B2C, source = "table Scene_Scenario15ScanRun dispatches by its mode, step or sub-step index" }
+g_SceneScenario15EllipseModeHandlers = { addr = 0x801D1B38, source = "table Scene_Scenario15EllipseRun dispatches by its mode, step or sub-step index" }
+g_SceneScenario15RedGradientModeHandlers = { addr = 0x801D1B48, source = "table Scene_Scenario15RedGradientRun dispatches by its mode, step or sub-step index" }
