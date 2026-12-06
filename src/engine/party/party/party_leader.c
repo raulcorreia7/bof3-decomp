@@ -5,7 +5,7 @@ static void func_801B0C88(void);
 
 /* func_801B00F8 */
 /* Runs the leader's frame: the per-frame helper, the countdown byte, then the mode handler. */
-MATCH void Party_RunLeader(void) {
+MATCH void Party_UpdateLeader(void) {
     u8 countdown;
 
     func_801C3154();

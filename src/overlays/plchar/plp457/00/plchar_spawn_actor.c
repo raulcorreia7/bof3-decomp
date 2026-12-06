@@ -9,7 +9,7 @@
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801CF8BC */
-#include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharReiRouteStepHandlers[6] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute, PlChar_StartTurnMomo, PlChar_RunStepScriptMomo, Actor_EndRoute};
 

@@ -3,7 +3,7 @@
 
 /* func_801B8234 */
 /* Runs the walk transit sub-step the actor's unk_03 selects. */
-MATCH void Party_WalkTransitRun(void) {
+MATCH void Party_WalkTransitUpdate(void) {
     g_Game.current->u.field.mode.unsigned_value = 2;
     g_PartyWalkTransitStepHandlers[SELF(Actor)->vars[0]]();
 }

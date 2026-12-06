@@ -58,9 +58,9 @@ GFX_PaletteUpdateAnimations = { addr = 0x80196C8C, type = "func", source = "Step
 GFX_PaletteStartAnimation = { addr = 0x80196CF0, type = "func", source = "Claims a free palette animation slot of g_PaletteAnimations for an owner and its source colour table." }
 GFX_PaletteStepAnimation = { addr = 0x80196D84, type = "func", source = "Advances the animation entry of one g_PaletteAnimations palette slot and copies its colours through GFX_PaletteCopyAnimationColors." }
 GFX_PaletteCopyAnimationColors = { addr = 0x80196E74, type = "func", source = "Copies the colours of one palette animation entry into g_GraphicsPaletteDest, with the divisor and stride read from s_PaletteSlotDivisors and s_PaletteSlotStrides, and sets g_GfxPalettePending." }
-Game_RunCampMenu = { addr = 0x80196F78, type = "func", source = "Thread body that never returns: waits a frame, runs the g_GameCampMenuLoad handler of the current step, then UI_PanelUpdateTasks." }
+Game_UpdateCampMenu = { addr = 0x80196F78, type = "func", source = "Thread body that never returns: waits a frame, runs the g_GameCampMenuLoad handler of the current step, then UI_PanelUpdateTasks." }
 Game_LoadCampMenu = { addr = 0x80196FFC, type = "func", source = "Camp menu step 0: loads the menu overlay slot 0x268, resets the palette and advances the camp menu step." }
-Game_RunMain = { addr = 0x80197068, type = "func", source = "Thread body that never returns: runs the g_GameModeHandlers handler the game state index selects, updates the clock and waits a frame." }
+Game_UpdateMain = { addr = 0x80197068, type = "func", source = "Thread body that never returns: runs the g_GameModeHandlers handler the game state index selects, updates the clock and waits a frame." }
 Game_NewGame = { addr = 0x801970EC, type = "func", source = "Game state loop step 0: clears the new-game flags, resets g_GameAreaId and builds the party battlers for a new game." }
 Game_UpdateAreaLoad = { addr = 0x801971E8, type = "func", source = "Game state 1: loads the requested area, then sets g_GameEntryState to 8 when g_GameRequestFlags bit 3 is set, else to 2." }
 Game_UpdateField = { addr = 0x80197378, type = "func", source = "Game state 2: runs Game_ScenarioUpdate and Area_RunFrame, then maps g_GameStateIndex to the next g_GameEntryState." }
@@ -387,7 +387,7 @@ Camera_ProjectPoint = { addr = 0x801AFF04, type = "func", source = "Projects the
 MATH_SetIdentity = { addr = 0x801AFF64, type = "func", source = "Writes 4096 to the three diagonal cells of a 3x3 s16 matrix and 0 to the other six." }
 MATH_TriangleWinding = { addr = 0x801AFF90, type = "func", source = "Cross product of (first - origin) and (second - first) in screen space: its sign says which side of the line origin-first the point second is on; callers use it to cull polygons by winding." }
 Game_ProjectWorldPoint = { addr = 0x801AFFD8, type = "func", source = "projects a world position through RotTrans and stores the screen pair; existing bottom-up proposal" }
-Party_RunLeader = { addr = 0x801B00F8, type = "func", source = "Runs the leader's frame: the per-frame helper, the countdown byte, then the mode handler g_PartyLeaderModeHandlers[header.mode]." }
+Party_UpdateLeader = { addr = 0x801B00F8, type = "func", source = "Runs the leader's frame: the per-frame helper, the countdown byte, then the mode handler g_PartyLeaderModeHandlers[header.mode]." }
 Party_LeaderStart = { addr = 0x801B016C, type = "func", source = "clears the velocity and timer and sets the leader's first step" }
 Party_LeaderRun = { addr = 0x801B0320, type = "func", source = "runs the step handler then the animation of the leader" }
 Actor_MovementUpdate = { addr = 0x801B0DFC, type = "func", source = "moves and animates the current actor rows, called by every area and scene timer" }
@@ -455,8 +455,8 @@ Game_StartInteract = { addr = 0x801B60DC, type = "func", source = "starts the in
 Game_RequestInteract = { addr = 0x801B6258, type = "func", source = "on the interact button probes the facing and starts the talk" }
 Game_SetBattlefieldEntry = { addr = 0x801B6418, type = "func", source = "looks the world map area up in the battlefield table and sets the entry area" }
 Game_SetEntryFromWorldMapPoint = { addr = 0x801B690C, type = "func", source = "on cell code 0xA0, finds the world map point at the leader's cell and stages its area, facing and entry position" }
-Party_RunMoveStep = { addr = 0x801B69C0, type = "func", source = "Runs the g_PartyMoveStepHandlers handler the actor's step selects: mode 2 of the leader and follower tables." }
-Party_ScriptWalkRun = { addr = 0x801B6A04, type = "func", source = "Step 0 of g_PartyMoveStepHandlers: runs the g_PartyScriptWalkStepHandlers sub-step the actor's unk_03 selects, then advances its animation." }
+Party_UpdateMoveStep = { addr = 0x801B69C0, type = "func", source = "Runs the g_PartyMoveStepHandlers handler the actor's step selects: mode 2 of the leader and follower tables." }
+Party_ScriptWalkUpdate = { addr = 0x801B6A04, type = "func", source = "Step 0 of g_PartyMoveStepHandlers: runs the g_PartyScriptWalkStepHandlers sub-step the actor's unk_03 selects, then advances its animation." }
 Party_ScriptWalkAlign = { addr = 0x801B6AB0, type = "func", source = "Script walk sub-step 0: snaps the actor onto the half-cell grid, then starts reading its script." }
 Party_ScriptWalkRead = { addr = 0x801B6BC8, type = "func", source = "Script walk sub-step 1: waits out the record's delay, runs the next script record and picks the sub-step it asks for (move, message, fade, end)." }
 Party_ScriptWalkMove = { addr = 0x801B6F1C, type = "func", source = "Script walk sub-step 2: moves the actor for its remaining step frames, then reads the next script record." }
@@ -464,16 +464,16 @@ Party_ScriptWalkWaitMessage = { addr = 0x801B6FDC, type = "func", source = "Scri
 Party_ScriptWalkFadeOut = { addr = 0x801B7024, type = "func", source = "Script walk sub-step 4: steps the actor's tint to the faded-out value, then clears the fade-out flag." }
 Party_ScriptWalkFadeIn = { addr = 0x801B707C, type = "func", source = "Script walk sub-step 5: fades the actor back in and restores its palette, then clears the fade-in flag." }
 Party_AttachRun = { addr = 0x801B70D4, type = "func", source = "Step 1 of g_PartyMoveStepHandlers: on the first frame places the actor on the party actor unk_18 plus the offset row unk_1C, then runs the script walk." }
-Party_FadeInRun = { addr = 0x801B726C, type = "func", source = "Step 2 of g_PartyMoveStepHandlers: runs the g_PartyFadeInStepHandlers sub-step the actor's unk_03 selects." }
+Party_FadeInUpdate = { addr = 0x801B726C, type = "func", source = "Step 2 of g_PartyMoveStepHandlers: runs the g_PartyFadeInStepHandlers sub-step the actor's unk_03 selects." }
 Party_FadeInStart = { addr = 0x801B72B0, type = "func", source = "Fade-in sub-step 0: unhides the actor at the faded-out tint and starts the fade in." }
 Party_FadeInWait = { addr = 0x801B7344, type = "func", source = "Fade-in sub-step 1: waits for the fade in to end, then returns the actor to mode 1." }
-Party_JumpRun = { addr = 0x801B73B0, type = "func", source = "Step 3 of g_PartyMoveStepHandlers: runs the g_PartyJumpStepHandlers sub-step the actor's unk_03 selects." }
+Party_JumpUpdate = { addr = 0x801B73B0, type = "func", source = "Step 3 of g_PartyMoveStepHandlers: runs the g_PartyJumpStepHandlers sub-step the actor's unk_03 selects." }
 Party_JumpStart = { addr = 0x801B73F4, type = "func", source = "Jump sub-step 0: requests the take-off animation for the actor's facing and sets the walk speed index." }
 Party_JumpLaunch = { addr = 0x801B744C, type = "func", source = "Jump sub-step 1: when the take-off animation ends, sets the jump velocity and gravity from the walk speed and plays the jump sound." }
 Party_JumpTravel = { addr = 0x801B7658, type = "func", source = "Jump sub-step 2: moves the actor with gravity for its remaining travel frames, then stops the horizontal motion." }
 Party_JumpFall = { addr = 0x801B76F4, type = "func", source = "Jump sub-step 3: applies gravity until the actor reaches the ground height, then starts the landing animation." }
 Party_JumpLand = { addr = 0x801B781C, type = "func", source = "Jump sub-step 4: waits for the landing animation to end and for the cell walk not to start, then returns the actor to mode 1." }
-Party_LadderTransitRun = { addr = 0x801B78B4, type = "func", source = "Step 4 of g_PartyMoveStepHandlers: runs the g_PartyLadderTransits entry the actor's unk_03 selects (up or down)." }
+Party_LadderTransitUpdate = { addr = 0x801B78B4, type = "func", source = "Step 4 of g_PartyMoveStepHandlers: runs the g_PartyLadderTransits entry the actor's unk_03 selects (up or down)." }
 Party_LadderUpRun = { addr = 0x801B790C, type = "func", source = "Ladder up entry: runs the g_PartyLadderUpStepHandlers sub-step the actor's unk_04 selects." }
 Party_LadderUpGrab = { addr = 0x801B7950, type = "func", source = "Ladder up sub-step 0: starts grabbing the ladder and advances to the climb out." }
 Party_LadderUpLeave = { addr = 0x801B7988, type = "func", source = "Ladder up sub-step 1: raises the actor until it is 0x200 above the ground, then requests the area change." }
@@ -482,7 +482,7 @@ Party_LadderUpClimb = { addr = 0x801B7B54, type = "func", source = "Ladder up su
 Party_LadderUpDismount = { addr = 0x801B7C10, type = "func", source = "Ladder up sub-step 5: runs the dismount rise until it finishes." }
 Party_LadderUpExitBegin = { addr = 0x801B7C58, type = "func", source = "Ladder up sub-step 6: begins stepping off the ladder until it finishes." }
 Party_LadderUpExit = { addr = 0x801B7CA0, type = "func", source = "Ladder up sub-step 7: steps off the ladder, then clears the area entry flag." }
-Party_LadderDownRun = { addr = 0x801B7D00, type = "func", source = "Ladder down entry: runs the g_PartyLadderDownStepHandlers sub-step the actor's unk_04 selects." }
+Party_LadderDownUpdate = { addr = 0x801B7D00, type = "func", source = "Ladder down entry: runs the g_PartyLadderDownStepHandlers sub-step the actor's unk_04 selects." }
 Party_LadderDownApproachBegin = { addr = 0x801B7D44, type = "func", source = "Ladder down sub-step 0: starts the approach to the ladder top and marks the area entry active." }
 Party_LadderDownApproach = { addr = 0x801B7D84, type = "func", source = "Ladder down sub-step 1: walks the actor to the ladder top until the approach ends." }
 Party_LadderDownTurn = { addr = 0x801B7DC0, type = "func", source = "Ladder down sub-step 2: turns the actor to face the ladder until the turn ends." }
@@ -493,18 +493,18 @@ Party_LadderDownEnter = { addr = 0x801B7EF0, type = "func", source = "Ladder dow
 Party_LadderDownDescend = { addr = 0x801B7FE0, type = "func", source = "Ladder down sub-step 8: lowers the actor until it reaches the ground, then starts the dismount frames." }
 Party_LadderDownDismount = { addr = 0x801B80B4, type = "func", source = "Ladder down sub-step 9: steps the four dismount frames, then clears the entry flag and returns the actor to mode 1." }
 Party_LadderWaitFadeIn = { addr = 0x801B81EC, type = "func", source = "Ladder sub-step shared by both directions: waits for the fade in to end, then advances the sub-step." }
-Party_WalkTransitRun = { addr = 0x801B8234, type = "func", source = "Step 5 of g_PartyMoveStepHandlers: runs the g_PartyWalkTransitStepHandlers sub-step the actor's unk_03 selects." }
+Party_WalkTransitUpdate = { addr = 0x801B8234, type = "func", source = "Step 5 of g_PartyMoveStepHandlers: runs the g_PartyWalkTransitStepHandlers sub-step the actor's unk_03 selects." }
 Party_WalkExitBegin = { addr = 0x801B828C, type = "func", source = "Walk transit sub-step 0: marks the area entry active and starts the walking animation." }
 Party_WalkExit = { addr = 0x801B830C, type = "func", source = "Walk transit sub-step 1: walks the actor forward and requests the area change on the third step." }
 Party_WalkEnterBegin = { addr = 0x801B8394, type = "func", source = "Walk transit sub-step 2: places the actor back from its spot along its facing and starts the walking animation." }
 Party_WalkEnterFadeWait = { addr = 0x801B8578, type = "func", source = "Walk transit sub-step 3: waits for the fade in to end, then advances the sub-step." }
 Party_WalkEnter = { addr = 0x801B85C0, type = "func", source = "Walk transit sub-step 4: walks the actor in to its spot, then clears the entry flag and returns it to mode 1." }
-Party_CellWalkRun = { addr = 0x801B870C, type = "func", source = "Step 6 of g_PartyMoveStepHandlers: runs the g_PartyCellWalkStepHandlers sub-step the actor's unk_03 selects, then advances the animation." }
+Party_CellWalkUpdate = { addr = 0x801B870C, type = "func", source = "Step 6 of g_PartyMoveStepHandlers: runs the g_PartyCellWalkStepHandlers sub-step the actor's unk_03 selects, then advances the animation." }
 Party_CellWalkStart = { addr = 0x801B876C, type = "func", source = "Cell walk sub-step 0: stores the actor's facing as its walk direction and sets the run speed index." }
 Party_CellWalkMove = { addr = 0x801B87B8, type = "func", source = "Cell walk sub-step 1: walks the actor by the pad direction until its footprint is clear of the arming cell code, or hands over to the jump step." }
 Party_CellWalkEnd = { addr = 0x801B8A0C, type = "func", source = "Ends the cell walk: faces the actor along its stored walk direction and returns it to mode 1." }
 Party_CanClimbStep = { addr = 0x801B8C64, type = "func", source = "reads the step height at a cell and returns 0 when it is too high to climb" }
-Party_FallThroughRun = { addr = 0x801B9048, type = "func", source = "Step 7 of g_PartyMoveStepHandlers: runs the g_PartyFallThroughStepHandlers sub-step the actor's unk_03 selects." }
+Party_FallThroughUpdate = { addr = 0x801B9048, type = "func", source = "Step 7 of g_PartyMoveStepHandlers: runs the g_PartyFallThroughStepHandlers sub-step the actor's unk_03 selects." }
 Party_FallThroughStart = { addr = 0x801B90A0, type = "func", source = "Fall sub-step 0: plays the fall sound and requests the area link of the cell the actor stands on." }
 Party_FallThroughSpin = { addr = 0x801B9100, type = "func", source = "Fall sub-step 1: turns the actor each frame while it sinks, then requests the area change 257 units below the ground." }
 Party_FloorDamageRun = { addr = 0x801B91CC, type = "func", source = "Step 8 of g_PartyMoveStepHandlers: runs the g_PartyFloorDamageStepHandlers sub-step the actor's unk_03 selects." }
@@ -520,7 +520,7 @@ Actor_SnapFacingByCells = { addr = 0x801BB934, type = "func", source = "returns 
 Area_WalkTurnFromHighStep = { addr = 0x801BB9B4, type = "func", source = "Probes the step height along the walking actor's tile on each axis with Area_IsStepTooHigh and turns the facing away from a step that is too high." }
 Area_CheckWalkCells = { addr = 0x801BBBC8, type = "func", source = "Probes the five neighbouring cells of the walking actor's tile and stores each result byte in scratchpad cells 1 to 5." }
 Area_FillWideWalkCells = { addr = 0x801BBCCC, type = "func", source = "stores the walk class of eight cells around the actor" }
-Party_RunFollower = { addr = 0x801BBE48, type = "func", source = "Runs a follower's frame: the per-frame helper, then the mode handler g_PartyFollowerModeHandlers[header.mode]." }
+Party_UpdateFollower = { addr = 0x801BBE48, type = "func", source = "Runs a follower's frame: the per-frame helper, then the mode handler g_PartyFollowerModeHandlers[header.mode]." }
 Party_FollowerStart = { addr = 0x801BBE98, type = "func", source = "clears the velocity and starts the follower" }
 Party_FollowerRun = { addr = 0x801BBFB4, type = "func", source = "runs the step handler then the animation of the follower" }
 Party_FollowerWalk = { addr = 0x801BC000, type = "func", source = "follows the leader's trail by one step" }
@@ -628,8 +628,8 @@ s_PaletteFadeRowDivisors = { addr = 0x801C7AE0, size = 0x8, source = "Divisor pe
 s_PaletteFadeStrides = { addr = 0x801C7AE8, size = 0x10, source = "Stride per palette row that GFX_PaletteUploadRows steps the colour row by." }
 s_PaletteSlotDivisors = { addr = 0x801C7AF8, size = 0x8, source = "Divisor per palette slot that GFX_PaletteCopyAnimationColors applies to the colour value." }
 s_PaletteSlotStrides = { addr = 0x801C7B00, size = 0x8, source = "Stride per palette slot that GFX_PaletteCopyAnimationColors steps the colour row by." }
-g_GameCampMenuLoad = { addr = 0x801C7B08, size = 0xC, source = "3 handlers of the camp menu load, called by Game_RunCampMenu in order." }
-g_GameModeHandlers = { addr = 0x801C7B14, size = 0x30, source = "12 game state handlers, called by Game_RunMain and indexed by the game state." }
+g_GameCampMenuLoad = { addr = 0x801C7B08, size = 0xC, source = "3 handlers of the camp menu load, called by Game_UpdateCampMenu in order." }
+g_GameModeHandlers = { addr = 0x801C7B14, size = 0x30, source = "12 game state handlers, called by Game_UpdateMain and indexed by the game state." }
 g_GameMenuStepHandlers = { addr = 0x801C7B44, size = 0xC, source = "3 handlers of game state 3 (menu), indexed by g_GameEntrySubstate by Game_MenuUpdate." }
 s_DirectionJitters = { addr = 0x801C7B50, size = 0x4, source = "Random offsets Game_MenuReturn adds to the palette index when it picks a direction." }
 g_GameBattleStepHandlers = { addr = 0x801C7B54, size = 0x20, source = "8 handlers of game state 5 (battle), indexed by g_GameEntrySubstate by Game_UpdateBattle." }
@@ -719,7 +719,7 @@ s_ItemIconIds = { addr = 0x801CD060, size = 0xC, source = "Icon id by icon index
 s_RouteStepScratch = { addr = 0x801CD06C, size = 0x20, source = "Actor_RequestRoute splits each two-byte entry into a route step and the scratch byte at unk_2A" }
 s_EntityPlacementOffsets = { addr = 0x801CD08C, size = 0x20, source = "s8 x, y pairs that Game_LeaderSwitchGather and Game_LeaderSwitchPlaceMembers search for an entity position." }
 D_801CD08D = { addr = 0x801CD08D, size = 0x1, alias = true, source = "The first byte of s_EntityPlacementOffsets, which Game_LeaderSwitchGather and Game_LeaderSwitchPlaceMembers read as an array by entity index." }
-g_PartyLeaderModeHandlers = { addr = 0x801CD0AC, source = "The 15 field task mode handlers of the leader; Party_RunLeader runs the one header.mode selects." }
+g_PartyLeaderModeHandlers = { addr = 0x801CD0AC, source = "The 15 field task mode handlers of the leader; Party_UpdateLeader runs the one header.mode selects." }
 g_PartyLeaderStepHandlers = { addr = 0x801CD0E8, size = 0xC, source = "wait, walk by pad, walk end steps of the leader" }
 D_801CD0F4 = { addr = 0x801CD0F4, size = 0x8, source = "The four sound SE func_801B0E44 plays by the route byte: 0x103, 0x109, 0x10A and the silent 0." }
 g_GameLeaderSwitchStepHandlers = { addr = 0x801CD0FC, source = "The five steps of the leader switch; Game_LeaderSwitchRun runs the one header.step selects." }
@@ -743,19 +743,19 @@ s_AreaScenePositions = { addr = 0x801CD29C, size = 0x8, source = "Map id and x, 
 D_801CD29D = { addr = 0x801CD29D, size = 0x1, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
 D_801CD29E = { addr = 0x801CD29E, size = 0x1, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
 s_AreaCellTypes = { addr = 0x801CD2A4, size = 0xC, source = "0xFF-terminated list of map types that func_801B6610 compares with the type from Area_CellGetCode." }
-g_PartyMoveStepHandlers = { addr = 0x801CD2B0, source = "Step handlers of mode 2 of the leader and follower, indexed by PartyMoveStep by Party_RunMoveStep." }
-g_PartyScriptWalkStepHandlers = { addr = 0x801CD2D4, source = "Sub-steps of the script walk step, indexed by the actor's unk_03 by Party_ScriptWalkRun." }
-g_PartyFadeInStepHandlers = { addr = 0x801CD2EC, source = "Sub-steps of the fade-in step, indexed by the actor's unk_03 by Party_FadeInRun." }
-g_PartyJumpStepHandlers = { addr = 0x801CD2F4, source = "Sub-steps of the jump step, indexed by the actor's unk_03 by Party_JumpRun." }
-g_PartyLadderTransits = { addr = 0x801CD308, source = "Up and down ladder transit of the ladder step, indexed by the actor's unk_03 by Party_LadderTransitRun." }
+g_PartyMoveStepHandlers = { addr = 0x801CD2B0, source = "Step handlers of mode 2 of the leader and follower, indexed by PartyMoveStep by Party_UpdateMoveStep." }
+g_PartyScriptWalkStepHandlers = { addr = 0x801CD2D4, source = "Sub-steps of the script walk step, indexed by the actor's unk_03 by Party_ScriptWalkUpdate." }
+g_PartyFadeInStepHandlers = { addr = 0x801CD2EC, source = "Sub-steps of the fade-in step, indexed by the actor's unk_03 by Party_FadeInUpdate." }
+g_PartyJumpStepHandlers = { addr = 0x801CD2F4, source = "Sub-steps of the jump step, indexed by the actor's unk_03 by Party_JumpUpdate." }
+g_PartyLadderTransits = { addr = 0x801CD308, source = "Up and down ladder transit of the ladder step, indexed by the actor's unk_03 by Party_LadderTransitUpdate." }
 g_PartyLadderUpStepHandlers = { addr = 0x801CD310, source = "Sub-steps of the up ladder transit, indexed by the actor's unk_04 by Party_LadderUpRun." }
-g_PartyLadderDownStepHandlers = { addr = 0x801CD330, source = "Sub-steps of the down ladder transit, indexed by the actor's unk_04 by Party_LadderDownRun." }
-g_PartyWalkTransitStepHandlers = { addr = 0x801CD358, source = "Sub-steps of the walk transit step, indexed by the actor's unk_03 by Party_WalkTransitRun." }
-g_PartyCellWalkStepHandlers = { addr = 0x801CD36C, source = "Sub-steps of the cell walk step, indexed by the actor's unk_03 by Party_CellWalkRun." }
-g_PartyFallThroughStepHandlers = { addr = 0x801CD374, source = "Sub-steps of the fall step, indexed by the actor's unk_03 by Party_FallThroughRun." }
+g_PartyLadderDownStepHandlers = { addr = 0x801CD330, source = "Sub-steps of the down ladder transit, indexed by the actor's unk_04 by Party_LadderDownUpdate." }
+g_PartyWalkTransitStepHandlers = { addr = 0x801CD358, source = "Sub-steps of the walk transit step, indexed by the actor's unk_03 by Party_WalkTransitUpdate." }
+g_PartyCellWalkStepHandlers = { addr = 0x801CD36C, source = "Sub-steps of the cell walk step, indexed by the actor's unk_03 by Party_CellWalkUpdate." }
+g_PartyFallThroughStepHandlers = { addr = 0x801CD374, source = "Sub-steps of the fall step, indexed by the actor's unk_03 by Party_FallThroughUpdate." }
 g_PartyFloorDamageStepHandlers = { addr = 0x801CD37C, source = "Sub-steps of the floor damage step, indexed by the actor's unk_03 by Party_FloorDamageRun." }
 D_801CD384 = { addr = 0x801CD384, size = 0x80, source = "The 128-byte route step table at 0x801CD384; no matched code reads it." }
-g_PartyFollowerModeHandlers = { addr = 0x801CD404, source = "The 15 field task mode handlers of a follower; Party_RunFollower runs the one header.mode selects." }
+g_PartyFollowerModeHandlers = { addr = 0x801CD404, source = "The 15 field task mode handlers of a follower; Party_UpdateFollower runs the one header.mode selects." }
 g_PartyFollowerStepHandlers = { addr = 0x801CD440, size = 0x8, source = "steps of the follower" }
 g_AreaClimbFollowerStepHandlers = { addr = 0x801CD448, source = "The four ladder step handlers of a follower (grab, mount, follow the ladder, dismount): Area_ClimbFollower runs the one header.step selects." }
 s_CameraScrollDeltas = { addr = 0x801CD458, size = 0x8, source = "x, y pair per g_BattleScrollDir added to the camera work record by func_801BF11C and func_801BF5A8." }

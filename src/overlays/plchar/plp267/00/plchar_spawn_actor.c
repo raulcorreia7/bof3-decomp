@@ -10,7 +10,7 @@
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801D0944 */
-#include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurnGarr, PlChar_RunStepScriptGarr, Actor_EndRoute};
 

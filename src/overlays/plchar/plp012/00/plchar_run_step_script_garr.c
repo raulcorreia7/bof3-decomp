@@ -30,7 +30,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801CFD3C */
-#include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharRyuRouteModeStepHandlers[3] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu, Actor_EndRoute};
 

@@ -30,7 +30,7 @@ PlChar_StartTurnRei = { addr = 0x801D0094, type = "func", source = "Starts the c
 PlChar_RunStepScript = { addr = 0x801D0160, type = "func", source = "Runs one step of the character route script with this image's turn facings: selects the turn script of direction, or counts the step timer down and runs the next script." }
 PlChar_ClearFieldMode = { addr = 0x801D025C, type = "func", source = "Clears the field mode value of the current character." }
 PlChar_RunCharacterRouteMode = { addr = 0x801D026C, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunTeepoRouteMode, PlChar_RunReiRouteMode" }
-PlChar_RunCharacterMode = { addr = 0x801D02B0, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkInteractMode, PlChar_RunPersonalActionMode, func_801D025C" }
+PlChar_UpdateCharacterMode = { addr = 0x801D02B0, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkInteractMode, PlChar_RunPersonalActionMode, func_801D025C" }
 g_PlCharRyuRouteModeStepHandlers = { addr = 0x801D02F4, source = "table of PlChar_RunRyuRouteMode: the routine its step byte selects" }
 g_PlCharWalkInteractStepHandlers = { addr = 0x801D0300, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharTeepoRouteStepHandlers = { addr = 0x801D030C, source = "table PlChar_RunTeepoRouteMode dispatches by its mode, step or sub-step index" }
@@ -39,4 +39,4 @@ g_PlCharPersonalActionSubStepHandlers = { addr = 0x801D0320, source = "table of 
 g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D0334, source = "table of PlChar_RunFacingTurnSubMode" }
 g_PlCharReiRouteStepHandlers = { addr = 0x801D0340, source = "table PlChar_RunReiRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801D034C, source = "table of PlChar_RunCharacterRouteMode" }
-g_PlCharCharacterModeHandlers = { addr = 0x801D0358, source = "table of PlChar_RunCharacterMode" }
+g_PlCharCharacterModeHandlers = { addr = 0x801D0358, source = "table of PlChar_UpdateCharacterMode" }

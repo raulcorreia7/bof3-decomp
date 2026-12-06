@@ -15,7 +15,7 @@ MATCH void Menu_ExitCamp(void) {
             g_GameEntrySubstate = 0;
             (*count)++;
         } else {
-            SYS_ThreadReplace(Game_RunMain);
+            SYS_ThreadReplace(Game_UpdateMain);
         }
         g_MenuStep.state = 0;
         D_80148653       = 0;

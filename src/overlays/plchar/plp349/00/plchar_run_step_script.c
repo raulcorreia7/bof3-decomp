@@ -21,7 +21,7 @@ MATCH void func_801CF554(void) {
 #include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
 
 /* func_801CF5A8 */
-#include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharTeepoRouteStepHandlers[3] = {PlChar_StartTurnTeepo, PlChar_RunStepScriptTeepo, Actor_EndRoute};
 

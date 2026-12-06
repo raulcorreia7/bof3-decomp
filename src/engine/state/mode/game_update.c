@@ -2,7 +2,7 @@
 #include "engine/game/00/game_00.h"
 #include "menu/save_data.h"
 
-MATCH void Game_RunCampMenu(void) {
+MATCH void Game_UpdateCampMenu(void) {
     const Callback* callbacks;
 
     g_GameEntryState    = GAME_MODE_NEW_GAME;
@@ -49,7 +49,7 @@ struct GameSelState {
 
 #define GAME_SEL_STATE ((volatile struct GameSelState*)&D_80140000)
 
-MATCH void Game_RunMain(void) {
+MATCH void Game_UpdateMain(void) {
     const Callback* callbacks;
 
     GAME_SEL_STATE->state    = 0u;

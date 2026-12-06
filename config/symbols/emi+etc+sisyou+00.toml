@@ -15,31 +15,31 @@ Menu_DrawPortrait = { addr = 0x801D23A0, type = "func", source = "Draws a 40x48 
 Menu_DrawPanelIcon = { addr = 0x801D2520, type = "func", source = "Draws one menu icon cell at x, y from atlas position u, v with clut and the grey level color, through UI_DrawPanelIcon." }
 Menu_UpdateMaster = { addr = 0x801D25D8, type = "func", source = "Runs the g_MasterMenuStepHandlers handler selected by the panel step byte g_MenuMasterStep; the game overlay runs it each frame." }
 Master_Start = { addr = 0x801D2614, type = "func", source = "Step 0 of g_MasterMenuStepHandlers, referenced nowhere else; its role is the index" }
-Master_RunGreeting = { addr = 0x801D2688, type = "func", source = "step 1 of g_MasterMenuStepHandlers: runs the g_MasterGreetingStepHandlers step the sub-step byte selects" }
+Master_UpdateGreeting = { addr = 0x801D2688, type = "func", source = "step 1 of g_MasterMenuStepHandlers: runs the g_MasterGreetingStepHandlers step the sub-step byte selects" }
 Master_GreetingStart = { addr = 0x801D26C4, type = "func", source = "Step 0 of g_MasterGreetingStepHandlers, referenced nowhere else; its role is the index" }
 Master_GreetingEnd = { addr = 0x801D2738, type = "func", source = "Step 1 of g_MasterGreetingStepHandlers, referenced nowhere else; its role is the index" }
-Master_RunOffer = { addr = 0x801D278C, type = "func", source = "step 2 of g_MasterMenuStepHandlers: runs the g_MasterOfferSubStepHandlers step the sub-step byte selects" }
+Master_UpdateOffer = { addr = 0x801D278C, type = "func", source = "step 2 of g_MasterMenuStepHandlers: runs the g_MasterOfferSubStepHandlers step the sub-step byte selects" }
 Master_StartOffer = { addr = 0x801D27C8, type = "func", source = "starts the master skill offer message in the sisyou menu" }
 Master_WaitOfferReply = { addr = 0x801D282C, type = "func", source = "Step 1 of g_MasterOfferSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_TestAllEnrolled = { addr = 0x801D28B0, type = "func", source = "Step 2 of g_MasterOfferSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_WaitAllEnrolledReply = { addr = 0x801D29C8, type = "func", source = "Step 3 of g_MasterOfferSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_TestPupils = { addr = 0x801D2A4C, type = "func", source = "Step 4 of g_MasterOfferSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_StartFarewell = { addr = 0x801D2B64, type = "func", source = "Starts the master's farewell message (g_MenuMasterMessageIds + MASTER_MESSAGE_FAREWELL) once and moves the master menu to step 6; the last entry of g_MasterOfferSubStepHandlers, which starts with Master_StartOffer." }
-Master_RunEnroll = { addr = 0x801D2BE8, type = "func", source = "step 3 of g_MasterMenuStepHandlers: runs the g_MasterEnrollSubStepHandlers step the sub-step byte selects" }
+Master_UpdateEnroll = { addr = 0x801D2BE8, type = "func", source = "step 3 of g_MasterMenuStepHandlers: runs the g_MasterEnrollSubStepHandlers step the sub-step byte selects" }
 Master_PickApprentice = { addr = 0x801D2C24, type = "func", source = "Step 2 of g_MasterEnrollSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_ConfirmEnroll = { addr = 0x801D2C64, type = "func", source = "Step 3 of g_MasterEnrollSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_Enroll = { addr = 0x801D2CA4, type = "func", source = "Step 5 of g_MasterEnrollSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_WaitEnrollReply = { addr = 0x801D30C4, type = "func", source = "Step 6 of g_MasterEnrollSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_NextEnroll = { addr = 0x801D3148, type = "func", source = "Step 7 of g_MasterEnrollSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_WaitEnrollMessage = { addr = 0x801D3258, type = "func", source = "Step 8 of g_MasterEnrollSubStepHandlers, referenced nowhere else; its role is the index" }
-Master_RunQuit = { addr = 0x801D32D4, type = "func", source = "step 4 of g_MasterMenuStepHandlers: runs the g_MasterQuitSubStepHandlers step the sub-step byte selects" }
+Master_UpdateQuit = { addr = 0x801D32D4, type = "func", source = "step 4 of g_MasterMenuStepHandlers: runs the g_MasterQuitSubStepHandlers step the sub-step byte selects" }
 Master_PickQuitter = { addr = 0x801D3310, type = "func", source = "calls the pick routine with MASTER_MESSAGE_PICK_QUITTER plus the message id of the selection" }
 Master_ConfirmQuit = { addr = 0x801D3350, type = "func", source = "Step 3 of g_MasterQuitSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_Quit = { addr = 0x801D3390, type = "func", source = "Step 5 of g_MasterQuitSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_WaitQuitReply = { addr = 0x801D3714, type = "func", source = "Step 6 of g_MasterQuitSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_NextQuit = { addr = 0x801D3798, type = "func", source = "Step 7 of g_MasterQuitSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_WaitQuitMessage = { addr = 0x801D38A8, type = "func", source = "Step 8 of g_MasterQuitSubStepHandlers, referenced nowhere else; its role is the index" }
-Master_RunLesson = { addr = 0x801D3924, type = "func", source = "step 5 of g_MasterMenuStepHandlers: runs the g_MasterLessonSubStepHandlers step the sub-step byte selects" }
+Master_UpdateLesson = { addr = 0x801D3924, type = "func", source = "step 5 of g_MasterMenuStepHandlers: runs the g_MasterLessonSubStepHandlers step the sub-step byte selects" }
 Master_LessonStart = { addr = 0x801D3960, type = "func", source = "Step 0 of g_MasterLessonSubStepHandlers, referenced nowhere else; its role is the index" }
 Master_SetNameVariable = { addr = 0x801D39CC, type = "func", source = "copies the 5 name bytes of a character into text variable 0 and terminates it; caller Master_LessonGrant" }
 Master_LessonGrant = { addr = 0x801D3A24, type = "func", source = "Step 1 of g_MasterLessonSubStepHandlers, referenced nowhere else; its role is the index" }

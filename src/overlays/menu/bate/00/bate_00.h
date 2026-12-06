@@ -172,8 +172,8 @@ extern u8   D_801D8780[];
 extern u8   D_801D8EE0[];
 
 void Menu_BateEquipChooseItem(void);
-void Menu_RunBateStep2Sub0(void);
-void Menu_RunBateStep2Sub1(void);
+void Menu_UpdateBateStep2Sub0(void);
+void Menu_UpdateBateStep2Sub1(void);
 void Menu_RunBateStep2Sub2(void);
 void Menu_StartFadeIn(void);
 void func_801D0EE4(void);

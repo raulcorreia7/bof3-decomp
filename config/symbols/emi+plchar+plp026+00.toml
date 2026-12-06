@@ -38,7 +38,7 @@ PlChar_ReleaseSpawnedActor = { addr = 0x801D04F0, type = "func", source = "Once 
 PlChar_ClearModeIfUnused = { addr = 0x801D0628, type = "func", source = "When the actor slot in param.actor_slot is free or has header.mode (byte 0x01) 1 and g_AreaCameraMoving is 0, clears the marker at byte 0x2B and the panel mode byte; always runs Script_AnimStepLoop." }
 PlChar_CheckFacingClearance = { addr = 0x801D0868, type = "func", source = "Probes facing clearance for the free-direction choice: sets byte 0x2B to 0 when the cell to the right or below is a high step above the character." }
 PlChar_RunCharacterRouteMode = { addr = 0x801D09CC, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunGarrRouteMode, PlChar_RunPecoRouteMode" }
-PlChar_RunCharacterMode = { addr = 0x801D0A10, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkInteractMode, PlChar_RunGarrFieldTaskMode, PlChar_RunPersonalActionMode" }
+PlChar_UpdateCharacterMode = { addr = 0x801D0A10, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkInteractMode, PlChar_RunGarrFieldTaskMode, PlChar_RunPersonalActionMode" }
 g_PlCharRyuRouteModeStepHandlers = { addr = 0x801D0A54, source = "table of PlChar_RunRyuRouteMode: the routine its step byte selects" }
 g_PlCharWalkInteractStepHandlers = { addr = 0x801D0A60, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharGarrRouteStepHandlers = { addr = 0x801D0A6C, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
@@ -48,4 +48,4 @@ g_PlCharPersonalActionStepHandlers = { addr = 0x801D0A8C, source = "table PlChar
 g_PlCharPersonalActionSubStepHandlers = { addr = 0x801D0A94, source = "table of PlChar_RunPersonalActionSubMode" }
 g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D0AA8, source = "table of PlChar_RunFacingTurnSubMode" }
 g_PlCharRouteModeHandlers = { addr = 0x801D0AB4, source = "table of PlChar_RunCharacterRouteMode" }
-g_PlCharCharacterModeHandlers = { addr = 0x801D0AC0, source = "table of PlChar_RunCharacterMode" }
+g_PlCharCharacterModeHandlers = { addr = 0x801D0AC0, source = "table of PlChar_UpdateCharacterMode" }

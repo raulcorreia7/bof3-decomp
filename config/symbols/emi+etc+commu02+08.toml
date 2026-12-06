@@ -64,11 +64,11 @@ FairyCasino_DrawRecordFrame = { addr = 0x801D4910, type = "func", source = "Draw
 FairyCasino_DrawGuessRecord = { addr = 0x801D4AE0, type = "func", source = "Draws the eight record rows: filled rows up to the current one, dimmed blanks after it." }
 FairyCasino_DrawGuessTiles = { addr = 0x801D4EA4, type = "func", source = "Draws the three digit tiles of one guess row, the picked one raised." }
 FairyCasino_DrawAnswerTiles = { addr = 0x801D4F88, type = "func", source = "Draws the three answer tiles, face up or face down." }
-Fairy_RunWordPhraseEvent = { addr = 0x801D5034, type = "func", source = "Overlay entry of commu02 scene event 2: dispatches g_Commu02Event2StepHandlers on the step byte D_801F294C." }
-Fairy_RunWordPhraseStart = { addr = 0x801D5070, type = "func", source = "Step 0 of event 2: dispatches the fade-out and BGM start sub-steps." }
+Fairy_UpdateWordPhraseEvent = { addr = 0x801D5034, type = "func", source = "Overlay entry of commu02 scene event 2: dispatches g_Commu02Event2StepHandlers on the step byte D_801F294C." }
+Fairy_UpdateWordPhraseStart = { addr = 0x801D5070, type = "func", source = "Step 0 of event 2: dispatches the fade-out and BGM start sub-steps." }
 Fairy_FadeOutForWordPhrase = { addr = 0x801D50AC, type = "func", source = "Event 2 sub-step: fades the screen out." }
 Fairy_StartWordPhraseBGM = { addr = 0x801D50E4, type = "func", source = "Event 2 sub-step: saves the BGM, switches to BGM 0x67 and plays it." }
-Fairy_RunWordPhraseShow = { addr = 0x801D5194, type = "func", source = "Step 1 of event 2: dispatches the roll, reveal, wait, restore and message sub-steps." }
+Fairy_UpdateWordPhraseShow = { addr = 0x801D5194, type = "func", source = "Step 1 of event 2: dispatches the roll, reveal, wait, restore and message sub-steps." }
 Fairy_RollWordPhrase = { addr = 0x801D51D0, type = "func", source = "Event 2 sub-step: rolls message words per row and picks the two words of the phrase g_WordPhraseFirst and g_WordPhraseSecond." }
 Fairy_RevealWordPhrase = { addr = 0x801D5788, type = "func", source = "Event 2 sub-step: wipes the phrase in over the screen; a held button speeds it up." }
 Fairy_WaitWordPhraseKey = { addr = 0x801D5924, type = "func", source = "Event 2 sub-step: shows the phrase until any button is pressed." }

@@ -5,7 +5,7 @@
 static void func_801E0F78(void);
 
 /* func_801DF978 */
-MATCH void Menu_RunSkillInk(void) {
+MATCH void Menu_UpdateSkillInk(void) {
     SYS_DISPATCH_BYTE(g_SkillInkStepHandlers, g_MenuStep.sub_step);
 }
 
@@ -517,7 +517,7 @@ MATCH void Menu_SkillInkSub3Step1(void) {
             *flag                                  = count + 1;
             return;
         }
-        Menu_RunAbilityStockSort(raw);
+        Menu_UpdateAbilityStockSort(raw);
         return;
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {

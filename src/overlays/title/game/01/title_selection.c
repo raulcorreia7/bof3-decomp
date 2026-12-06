@@ -57,7 +57,7 @@ MATCH void Title_StartSelectedGame(void) { /* func_801D0E54 */
         g_PlayClock.hours      = 0u;
         g_AreaDrawFlags        = 0u;
         Scene_Start(SCENARIO_TITLE);
-        SYS_ThreadRegister(0, Game_RunMain);
+        SYS_ThreadRegister(0, Game_UpdateMain);
         g_SysThreads[1].tail.title_screen.state = g_SysThreads[1].tail.title_screen.state + 1u;
     }
 }
@@ -110,6 +110,6 @@ MATCH void Title_Leave(void) { /* func_801D1000 */
 
     Title_StopSelectionEffect();
     SND_SetBankLayout(0u);
-    SYS_ThreadRegister(0, Game_RunCampMenu);
+    SYS_ThreadRegister(0, Game_UpdateCampMenu);
     SYS_ThreadExit();
 }

@@ -16,16 +16,16 @@ g_SaveSlotTimeFormat = { addr = 0x801D0D68, source = "Format of the play time on
 g_SaveSlotTimeColon = { addr = 0x801D0D74, source = "Colon glyphs between the hours and minutes of a save slot row." }
 g_SaveCardPortLabelFirst = { addr = 0x801D0D78, source = "Label of memory card port 1 in the port tabs." }
 g_SaveCardPortLabelSecond = { addr = 0x801D0D7C, source = "Label of memory card port 2 in the port tabs." }
-Menu_RunShisuStep = { addr = 0x801D0D80, type = "func", source = "dispatches g_ShisuStepHandlers by g_MenuStep.step" }
+Menu_UpdateShisuStep = { addr = 0x801D0D80, type = "func", source = "dispatches g_ShisuStepHandlers by g_MenuStep.step" }
 Shisu_Begin = { addr = 0x801D0DBC, type = "func", source = "counts the ingredients and clears the dish state" }
-Menu_RunShisuStep1 = { addr = 0x801D0E4C, type = "func", source = "dispatches g_ShisuStep1SubStepHandlers" }
+Menu_UpdateShisuStep1 = { addr = 0x801D0E4C, type = "func", source = "dispatches g_ShisuStep1SubStepHandlers" }
 Shisu_FadeInStart = { addr = 0x801D0E88, type = "func", source = "sets fast fade in and opens the panels" }
 Shisu_FadeInWait = { addr = 0x801D0EC4, type = "func", source = "draws the window clut until the fade thread ends" }
-Menu_RunShisuStep3 = { addr = 0x801D0F24, type = "func", source = "dispatches g_ShisuStep3SubStepHandlers" }
+Menu_UpdateShisuStep3 = { addr = 0x801D0F24, type = "func", source = "dispatches g_ShisuStep3SubStepHandlers" }
 Shisu_FadeOutStart = { addr = 0x801D0F60, type = "func", source = "sets fast fade out and closes the panels" }
 Shisu_FadeOutWait = { addr = 0x801D0FAC, type = "func", source = "clears the panels when the fade thread ends" }
 Shisu_End = { addr = 0x801D1018, type = "func", source = "removes the used ingredients and scores the dish" }
-Menu_RunShisuStep2 = { addr = 0x801D11A4, type = "func", source = "dispatches g_ShisuStep2SubStepHandlers" }
+Menu_UpdateShisuStep2 = { addr = 0x801D11A4, type = "func", source = "dispatches g_ShisuStep2SubStepHandlers" }
 Shisu_RunCommandMenu = { addr = 0x801D11F4, type = "func", source = "toggles the command with left or right and confirms" }
 Shisu_RunIngredientMenu = { addr = 0x801D14C0, type = "func", source = "moves the ingredient cursor with up and down" }
 Menu_RunShisuStep2Sub2 = { addr = 0x801D1898, type = "func", source = "dispatches g_ShisuStep2Sub2StepHandlers" }
@@ -53,16 +53,16 @@ Shisu_TurnToppingStep = { addr = 0x801D2E20, type = "func", source = "turns the 
 Shisu_ToppingFall = { addr = 0x801D2E80, type = "func", source = "lowers the topping toward its height target" }
 Shisu_ToppingHold = { addr = 0x801D2F48, type = "func", source = "keeps the topping scale in step" }
 Shisu_TurnToppingRight = { addr = 0x801D2F68, type = "func", source = "adds 0x20 to g_ShisuToppingAngle and redraws" }
-Menu_RunShisuTask = { addr = 0x801D2F9C, type = "func", source = "dispatches g_ShisuTaskStepHandlers" }
+Menu_UpdateShisuTask = { addr = 0x801D2F9C, type = "func", source = "dispatches g_ShisuTaskStepHandlers" }
 Menu_DoNothing_801D2FE0 = { addr = 0x801D2FE0, type = "func", source = "empty body" }
 UI_CursorDrawPanel = { addr = 0x801D2FE8, type = "func", source = "Draws the menu panel cursor at the x and y of the current task root through UI_CursorDraw." }
-Menu_RunShisuTask1 = { addr = 0x801D3018, type = "func", source = "dispatches g_ShisuTask1StepHandlers by the panel state" }
+Menu_UpdateShisuTask1 = { addr = 0x801D3018, type = "func", source = "dispatches g_ShisuTask1StepHandlers by the panel state" }
 UI_PanelSlideOutTask_801D30E4 = { addr = 0x801D30E4, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
 UI_PanelSlideInTaskTop_801D3124 = { addr = 0x801D3124, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
 Shisu_UpdateCommandPanel = { addr = 0x801D3164, type = "func", source = "Entry at 0x801D9754 of the shisu step table: runs the g_ShisuTask2StepHandlers handler of the panel state and draws the command row, like Menu_CommandsPanel in the start menu." }
 UI_PanelSlideOutTask_801D31CC = { addr = 0x801D31CC, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
 Menu_AdvancePanelY = { addr = 0x801D320C, type = "func", source = "the body stores into g_UIPanelCurrent->pos.y" }
-Menu_RunShisuTask3 = { addr = 0x801D324C, type = "func", source = "dispatches g_ShisuTask3StepHandlers by the panel state" }
+Menu_UpdateShisuTask3 = { addr = 0x801D324C, type = "func", source = "dispatches g_ShisuTask3StepHandlers by the panel state" }
 UI_PanelSetPosX_801D32E0 = { addr = 0x801D32E0, type = "func", source = "the body stores into g_UIPanelCurrent->pos.x. Same body as emi/etc/game/00@0x8019982C UI_PanelSetPosX." }
 Menu_DrawCharacterWindow = { addr = 0x801D376C, type = "func", source = "Draws the window of one party member of the Bate menu from g_Characters: portrait, name, level, poison and confusion labels, HP and AP values and the experience bar." }
 Menu_DrawStatPanel = { addr = 0x801D3BD4, type = "func", source = "Draws the stat panel of party member palette_index at panel_x, panel_y: the power, defense, intelligence and agility labels with their u16 values from the character record, the status text when the status byte is not GAME_NONE, and the panel border sprite runs." }

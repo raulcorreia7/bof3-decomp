@@ -49,11 +49,11 @@ bool Party_CanSwitchLeader(void);
 void Party_MemberSwap(u32 slot_a, u32 slot_b, u32 skip_state);
 void Party_BattlersSwapRows(s32 slot_a, s32 slot_b, s32 skip_state);
 /* func_801B00F8 */
-void Party_RunLeader(void);
+void Party_UpdateLeader(void);
 /* func_801B69C0 */
-void Party_RunMoveStep(void);
+void Party_UpdateMoveStep(void);
 /* func_801B6A04 */
-void Party_ScriptWalkRun(void);
+void Party_ScriptWalkUpdate(void);
 /* func_801B6AB0 */
 void Party_ScriptWalkAlign(void);
 /* func_801B6BC8 */
@@ -69,13 +69,13 @@ void Party_ScriptWalkFadeIn(void);
 /* func_801B70D4 */
 void Party_AttachRun(void);
 /* func_801B726C */
-void Party_FadeInRun(void);
+void Party_FadeInUpdate(void);
 /* func_801B72B0 */
 void Party_FadeInStart(void);
 /* func_801B7344 */
 void Party_FadeInWait(void);
 /* func_801B73B0 */
-void Party_JumpRun(void);
+void Party_JumpUpdate(void);
 /* func_801B73F4 */
 void Party_JumpStart(void);
 /* func_801B744C */
@@ -87,7 +87,7 @@ void Party_JumpFall(void);
 /* func_801B781C */
 void Party_JumpLand(void);
 /* func_801B78B4 */
-void Party_LadderTransitRun(void);
+void Party_LadderTransitUpdate(void);
 /* func_801B790C */
 void Party_LadderUpRun(void);
 /* func_801B7950 */
@@ -105,7 +105,7 @@ void Party_LadderUpExitBegin(void);
 /* func_801B7CA0 */
 void Party_LadderUpExit(void);
 /* func_801B7D00 */
-void Party_LadderDownRun(void);
+void Party_LadderDownUpdate(void);
 /* func_801B7D44 */
 void Party_LadderDownApproachBegin(void);
 /* func_801B7D84 */
@@ -127,7 +127,7 @@ void Party_LadderDownDismount(void);
 /* func_801B81EC */
 void Party_LadderWaitFadeIn(void);
 /* func_801B8234 */
-void Party_WalkTransitRun(void);
+void Party_WalkTransitUpdate(void);
 /* func_801B828C */
 void Party_WalkExitBegin(void);
 /* func_801B830C */
@@ -139,7 +139,7 @@ void Party_WalkEnterFadeWait(void);
 /* func_801B85C0 */
 void Party_WalkEnter(void);
 /* func_801B870C */
-void Party_CellWalkRun(void);
+void Party_CellWalkUpdate(void);
 /* func_801B876C */
 void Party_CellWalkStart(void);
 /* func_801B87B8 */
@@ -147,7 +147,7 @@ void Party_CellWalkMove(void);
 /* func_801B8A0C */
 void Party_CellWalkEnd(void);
 /* func_801B9048 */
-void Party_FallThroughRun(void);
+void Party_FallThroughUpdate(void);
 /* func_801B90A0 */
 void Party_FallThroughStart(void);
 /* func_801B9100 */
@@ -159,7 +159,7 @@ void Party_FloorDamageStart(void);
 /* func_801B9478 */
 void Party_FloorDamageBlink(void);
 /* func_801BBE48 */
-void Party_RunFollower(void);
+void Party_UpdateFollower(void);
 /* func_801C2AAC */
 s32  Party_StartCellWalk(void);
 /* func_801C2B4C */

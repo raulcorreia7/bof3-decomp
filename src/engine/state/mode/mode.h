@@ -7,11 +7,11 @@
 void Game_ClearScriptActive(void);
 
 /* func_80196F78 */
-void       Game_RunCampMenu(void);
+void       Game_UpdateCampMenu(void);
 /* func_80196FFC */
 void       Game_LoadCampMenu(void);
 /* func_80197068 */
-void       Game_RunMain(void);
+void       Game_UpdateMain(void);
 /* func_801970EC */
 void       Game_NewGame(void);
 /* func_8019FA28 */

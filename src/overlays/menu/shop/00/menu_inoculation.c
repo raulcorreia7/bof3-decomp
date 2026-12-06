@@ -7,7 +7,7 @@ static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 curs
 static u8   Menu_InoculationDrawCursor(u8* cursor_byte, s32 palette_index);
 
 /* func_801D7344 */
-MATCH void Menu_RunInoculation(void) {
+MATCH void Menu_UpdateInoculation(void) {
     SYS_DISPATCH_BYTE(g_InoculationSubStepHandlers, g_MenuStep.sub_step);
 }
 

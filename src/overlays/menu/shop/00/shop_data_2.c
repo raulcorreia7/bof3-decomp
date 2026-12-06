@@ -1,7 +1,8 @@
 #include "shop_00.h"
 
 Callback g_MenuScreenStepHandlers[MENU_SCREEN_COUNT] = {
-    Menu_SelectScreen, Menu_ScreenStep1, Shop_RunScreen, Menu_RunInn, Menu_ScreenStep1, Menu_RunInoculation, Menu_RunPartySwap, Menu_RunSkillInk, Master_PickQuitter, Shop_RunStep9, Shop_RunCampRest,
+    Menu_SelectScreen, Menu_ScreenStep1,    Shop_RunScreen,     Menu_UpdateInn, Menu_ScreenStep1, Menu_UpdateInoculation,
+    Menu_RunPartySwap, Menu_UpdateSkillInk, Master_PickQuitter, Shop_RunStep9,  Shop_RunCampRest,
 };
 
 Callback g_ShopScreenStepHandlers[SHOP_STEP2_COUNT] = {

@@ -1297,12 +1297,12 @@ MATCH static void FairyCasino_DrawAnswerTiles(s32 x, s32 y, s32 show_values) {
 }
 
 /* func_801D5034 */
-MATCH static void Fairy_RunWordPhraseEvent(void) {
+MATCH static void Fairy_UpdateWordPhraseEvent(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event2StepHandlers, D_801F294C);
 }
 
 /* func_801D5070 */
-MATCH static void Fairy_RunWordPhraseStart(void) {
+MATCH static void Fairy_UpdateWordPhraseStart(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event2Step0StepHandlers, D_801F294D);
 }
 
@@ -1337,7 +1337,7 @@ MATCH static void Fairy_StartWordPhraseBGM(void) {
 }
 
 /* func_801D5194 */
-MATCH static void Fairy_RunWordPhraseShow(void) {
+MATCH static void Fairy_UpdateWordPhraseShow(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event2Step1StepHandlers, D_801F294D);
 }
 

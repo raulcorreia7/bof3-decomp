@@ -7,7 +7,7 @@ static void Menu_DrawSortPanel(MenuPanelTask* task);
 static void Menu_DrawPartyListPanel(MenuPanelTask* task);
 
 /* func_801E8D14 */
-MATCH void Menu_RunStartPanel(void) {
+MATCH void Menu_UpdateStartPanel(void) {
     g_MenuStartPanelModeHandlers[g_UIPanelCurrent->mode]();
 }
 
