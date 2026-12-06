@@ -1,6 +1,9 @@
 /* magic087: one source file; the bytes show no boundary inside this image. */
 #include "magic087_03.h"
 
+static Callback s_BMagicSilenceOrbitStepHandlers[];
+static Callback D_801F0540[];
+
 static void BMagic_SilenceStart(void);
 static void BMagic_SilenceDrawColumn(s32 phase);
 static void func_801EFF50(void);
@@ -229,7 +232,7 @@ MATCH static void BMagic_DispatchEffectModeAt6(void) {
 
 /* func_801EF99C */
 MATCH static void BMagic_SilenceOrbitUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSilenceOrbitStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicSilenceOrbitStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.step != 3) {
             func_801EFF50();
@@ -422,5 +425,5 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
-Callback g_BMagicSilenceOrbitStepHandlers[4] = {BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin, BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
-Callback D_801F0540[2]                       = {BMagic_SilenceRiseStart, func_801EFE90};
+static Callback s_BMagicSilenceOrbitStepHandlers[4] = {BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin, BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
+static Callback D_801F0540[2]                       = {BMagic_SilenceRiseStart, func_801EFE90};
