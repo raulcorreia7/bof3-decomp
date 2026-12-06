@@ -16,7 +16,7 @@ static void          func_801F8108(s32 x, s32 y);
 static void          Scene_SparkPoolClear(void);
 static FallingSpark* Scene_SparkFindFree(void);
 static void          Scene_InitSpark(FallingSpark* spark);
-static u8            Scene_SparksRun(void);
+static u8            Scene_SparksUpdate(void);
 static void          func_801F9688(void);
 static void          func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer);
 static void          func_801FA19C(WorldPos* pos, s32* vx);
@@ -224,7 +224,7 @@ MATCH static void func_801F77B4(Scena08Billboard* sprite) {
 }
 
 /* func_801F7928 */
-MATCH static void Scene_RunActorMode_801F7928(void) {
+MATCH static void Scene_UpdateActorMode_801F7928(void) {
     SYS_DISPATCH_TASK(D_801FE8D0, mode, g_Self);
 }
 
@@ -254,7 +254,7 @@ MATCH static void Scene_SparkEmitterRun(void) {
             Scene_InitSpark(spark);
         }
     }
-    Scene_SparksRun();
+    Scene_SparksUpdate();
     if (--SELF(Actor)->frame_cells == 0) {
         SELF(Actor)->header.step += 1;
     }
@@ -677,7 +677,7 @@ MATCH static FallingSpark* Scene_SparkFindFree(void) {
 #include "overlays/scenario/shared/Scene_InitSpark.h"
 
 /* func_801F8BF8 */
-MATCH static u8 Scene_SparksRun(void) {
+MATCH static u8 Scene_SparksUpdate(void) {
     u8            i;
     s32           live;
     FallingSpark* spark;
@@ -737,7 +737,7 @@ MATCH static void Scene_SparkStepFly(FallingSpark* spark) {
 #include "shared/GFX_DrawFan.h"
 
 /* func_801F95D4 */
-MATCH static void Scene_RunActorMode_801F95D4(void) {
+MATCH static void Scene_UpdateActorMode_801F95D4(void) {
     SYS_DISPATCH_TASK(D_801FE908, mode, g_Self);
 }
 
@@ -793,7 +793,7 @@ MATCH static void func_801F9688(void) {
 }
 
 /* func_801F986C */
-MATCH static void Scene_RunActorMode_801F986C(void) {
+MATCH static void Scene_UpdateActorMode_801F986C(void) {
     SYS_DISPATCH_TASK(D_801FE910, mode, g_Self);
 }
 
@@ -913,7 +913,7 @@ MATCH static void func_801F9D30(void) {
 }
 
 /* func_801F9DBC */
-MATCH static void Scene_RunActorMode_801F9DBC(void) {
+MATCH static void Scene_UpdateActorMode_801F9DBC(void) {
     SYS_DISPATCH_TASK(D_801FE938, mode, g_Self);
 }
 

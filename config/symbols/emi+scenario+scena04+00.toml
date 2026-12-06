@@ -11,7 +11,7 @@ Scene_BoxDrawLines = { addr = 0x801F75BC, type = "func", source = "Draws LINE_G2
 Scene_UpdateActorMode = { addr = 0x801F77A8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_PathSpawnParticles = { addr = 0x801F78F4, type = "func", source = "Every 16 ticks spawns a particle from the path origin toward each path point." }
 Scene_ClearActor_801F7A64 = { addr = 0x801F7A64, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_RunActorMode_801F7A84 = { addr = 0x801F7A84, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F7A84 = { addr = 0x801F7A84, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ParticleDraw = { addr = 0x801F7CF0, type = "func", source = "Draws one particle as a semi-transparent billboard quad shaded by its brightness." }
 Scene_ParticlesDrawAll = { addr = 0x801F7EC0, type = "func", source = "Sets the camera matrix and walks the particle array." }
 Scene_ParticlesClear = { addr = 0x801F7FCC, type = "func", source = "Clears the life of every particle." }

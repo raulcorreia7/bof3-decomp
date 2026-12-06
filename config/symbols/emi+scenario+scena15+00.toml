@@ -23,20 +23,20 @@ Scene_DarkenRun = { addr = 0x801F7900, type = "func", source = "draws the darken
 Scene_TintFadeOutStep = { addr = 0x801F7920, type = "func", source = "lowers the tint by 2 per frame and advances the step at zero" }
 Scene_ModeIdle_801F79BC = { addr = 0x801F79BC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_DrawDarkenLayer = { addr = 0x801F79C4, type = "func", source = "screen tint layer 3 with a subtractive tpage" }
-Scene_RunActorMode_801F7AA8 = { addr = 0x801F7AA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F7AA8 = { addr = 0x801F7AA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_GlowFollow = { addr = 0x801F7D1C, type = "func", source = "follows the actor until the request leaves" }
 Scene_GlowFadeIn = { addr = 0x801F7E2C, type = "func", source = "raises the glow channels while drawing" }
 Scene_GlowFadeOut = { addr = 0x801F7F5C, type = "func", source = "lowers the glow channels while drawing" }
 Scene_GlowDrawBright = { addr = 0x801F7FFC, type = "func", source = "draws the glow quad lightened by 0x20" }
 Scene_GlowDraw = { addr = 0x801F81D8, type = "func", source = "draws the glow POLY_GT4 with the tint corners" }
 Scene_GlowProject = { addr = 0x801F83AC, type = "func", source = "projects the glow actor to the screen" }
-Scene_RunActorMode_801F8488 = { addr = 0x801F8488, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F8488 = { addr = 0x801F8488, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_PartySetup = { addr = 0x801F84CC, type = "func", source = "runs the scenario party setup macro" }
 Scene_TintFadeInStep = { addr = 0x801F8548, type = "func", source = "raises the tint by 4 per frame up to 0x7C and advances the script variable" }
 Scene_DarkenPartyRun = { addr = 0x801F85F0, type = "func", source = "draws the darken layer and tints the party except Ryu" }
 Scene_TintPartyExceptRyu = { addr = 0x801F8704, type = "func", source = "shades every party member that is not the adult Ryu by the actor tint" }
-Scene_RunActorMode_801F87B4 = { addr = 0x801F87B4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
-Scene_RunActorMode_801F8A5C = { addr = 0x801F8A5C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F87B4 = { addr = 0x801F87B4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F8A5C = { addr = 0x801F8A5C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_BandStart = { addr = 0x801F8AA0, type = "func", source = "clears the speeds and sets the half extent" }
 Scene_BandGrow = { addr = 0x801F8BC4, type = "func", source = "raises the extent by its speed and draws the lines" }
 Scene_BandFlash = { addr = 0x801F8C78, type = "func", source = "draws the lines and the white flash quad" }

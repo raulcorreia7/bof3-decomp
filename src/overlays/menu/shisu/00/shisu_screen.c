@@ -192,8 +192,8 @@ MATCH void Shisu_RunCommandMenu(void) {
     if (g_ShisuIngredients.rounds != 0) {
         D_801DA0FC = D_801DA084 + g_ShisuBaseScale * 0xA00;
     }
-    Shisu_RunBase();
-    Shisu_RunTopping();
+    Shisu_UpdateBase();
+    Shisu_UpdateTopping();
 }
 
 MATCH void Shisu_RunIngredientMenu(void) {
@@ -304,8 +304,8 @@ MATCH void Shisu_RunIngredientMenu(void) {
     if (g_ShisuIngredients.rounds != 0) {
         D_801DA0FC = D_801DA084 + g_ShisuBaseScale * 0xA00;
     }
-    Shisu_RunBase();
-    Shisu_RunTopping();
+    Shisu_UpdateBase();
+    Shisu_UpdateTopping();
 }
 
 /* func_801D1898 */
@@ -314,8 +314,8 @@ MATCH void Menu_RunShisuStep2Sub2(void) {
 
     handler = g_ShisuStep2Sub2StepHandlers[g_MenuStep.state];
     handler();
-    Shisu_RunBase();
-    Shisu_RunTopping();
+    Shisu_UpdateBase();
+    Shisu_UpdateTopping();
 }
 
 /* func_801D18E4 */

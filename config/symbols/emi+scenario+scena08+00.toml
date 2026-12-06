@@ -25,7 +25,7 @@ Scene_SmallSparkleGrow = { addr = 0x801F74E0, type = "func", source = "as the sp
 Scene_SmallSparkleWait = { addr = 0x801F757C, type = "func", source = "same body as the sparkle wait" }
 Scene_SmallSparkleRingTighten = { addr = 0x801F75E4, type = "func", source = "ring draw step of the small sparkle" }
 Scene_SparkleRingShrink = { addr = 0x801F774C, type = "func", source = "ring radius -0x10 per frame" }
-Scene_RunActorMode_801F7928 = { addr = 0x801F7928, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F7928 = { addr = 0x801F7928, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorStep = { addr = 0x801F796C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_SparkEmitterInit = { addr = 0x801F79B0, type = "func", source = "clears the pool and starts the 64 frame countdown" }
 Scene_SparkEmitterRun = { addr = 0x801F79EC, type = "func", source = "every 8th frame takes a free spark and starts it" }
@@ -38,7 +38,7 @@ Scene_SparkDraw = { addr = 0x801F8964, type = "func", source = "draws one spark 
 Scene_SparkPoolClear = { addr = 0x801F8AE8, type = "func", source = "zeroes the active flag of every FallingSpark in AREA_WORK" }
 Scene_SparkFindFree = { addr = 0x801F8B14, type = "func", source = "returns the first inactive FallingSpark or NULL" }
 Scene_InitSpark = { addr = 0x801F8B50, type = "func", source = "Starts one spark at a random point near the actor position, falling from rest; one body shared by scena07, scena08 and area088." }
-Scene_SparksRun = { addr = 0x801F8BF8, type = "func", source = "runs the step of every active spark by its type and reports whether any is alive" }
+Scene_SparksUpdate = { addr = 0x801F8BF8, type = "func", source = "runs the step of every active spark by its type and reports whether any is alive" }
 Scene_SparkStepGlow = { addr = 0x801F8CDC, type = "func", source = "brightens the shade for life frames, then advances the spark type" }
 Actor_Wait = { addr = 0x801F8D18, type = "func", source = "Counts the actor wait byte down reloads it at zero and advances the handler index." }
 Scene_SparkStepFly = { addr = 0x801F8D4C, type = "func", source = "speeds the spark along z while brightening, deactivates it at life 0" }
@@ -46,10 +46,10 @@ Trail_Update = { addr = 0x801F8D98, type = "func", source = "Pushes the task pos
 Trail_Draw = { addr = 0x801F90C8, type = "func", source = "Draws the trail as a ribbon: a fan at each end and two shaded POLY_G4 quads between each pair of points that differ on screen; one body shared by scena07, scena08 and area088." }
 MATH_AverageAngle = { addr = 0x801F9420, type = "func", source = "Averages two 12-bit angles along the shorter arc." }
 GFX_DrawFan = { addr = 0x801F9470, type = "func", source = "Draws a fan of eight semi-transparent POLY_G3 triangles from a screen point, the centre corner shaded by the colour byte; one body shared by scena07, scena08 and area088" }
-Scene_RunActorMode_801F95D4 = { addr = 0x801F95D4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F95D4 = { addr = 0x801F95D4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor = { addr = 0x801F9668, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_RunActorMode_801F986C = { addr = 0x801F986C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
-Scene_RunActorMode_801F9DBC = { addr = 0x801F9DBC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F986C = { addr = 0x801F986C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F9DBC = { addr = 0x801F9DBC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_StepAdvanceActorMode = { addr = 0x801F9F2C, type = "func", source = "Calls Scene_AdvanceActorMode." }
 Scene_ClearActor_801F9F6C = { addr = 0x801F9F6C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunFrame = { addr = 0x801FA294, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }

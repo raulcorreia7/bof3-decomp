@@ -540,10 +540,10 @@ UI_MessageDrawScript = { addr = 0x80150470, type = "func", source = "Draws a mes
 UI_MessageDispatchState = { addr = 0x801507BC, type = "func", source = "Runs the handler of the message window state." }
 UI_MessageRunScript = { addr = 0x8015083C, type = "func", source = "Runs the message script at the cursor until an opcode ends the step, and sets the next message state." }
 UI_MessageTickChoiceTimer = { addr = 0x80150E14, type = "func", source = "Counts the message state timer down and clears the state at zero." }
-UI_MessageRunEnd = { addr = 0x80150E48, type = "func", source = "State 2 of g_UIMessageStateStepHandlers, entered by the end opcode: runs the end step g_UIMessageStep selects, UI_MessageWaitEndInput then UI_MessageConfirmWhenClosed." }
+UI_MessageUpdateEnd = { addr = 0x80150E48, type = "func", source = "State 2 of g_UIMessageStateStepHandlers, entered by the end opcode: runs the end step g_UIMessageStep selects, UI_MessageWaitEndInput then UI_MessageConfirmWhenClosed." }
 UI_MessageWaitEndInput = { addr = 0x80150E98, type = "func", source = "Step 0 of the message end state: on a pad press or an advance or latch request, moves the message panel on to closing and sets FRONTEND_FLAG_SELECTION." }
 UI_MessageConfirmWhenClosed = { addr = 0x80150F08, type = "func", source = "Last step of the message end and box end states: once the message panel is closed (state 4), sets FRONTEND_FLAG_CONFIRM." }
-UI_MessageRunPage = { addr = 0x80150F3C, type = "func", source = "State 3 of g_UIMessageStateStepHandlers, entered by the page opcode: runs UI_MessageWaitInput, then the phase ticker." }
+UI_MessageUpdatePage = { addr = 0x80150F3C, type = "func", source = "State 3 of g_UIMessageStateStepHandlers, entered by the page opcode: runs UI_MessageWaitInput, then the phase ticker." }
 UI_MessageWaitInput = { addr = 0x80150F8C, type = "func", source = "Step 0 of the page state and of the choice state: draws the wait marker and steps on at a pad press or an advance request." }
 UI_MessageRunChoice = { addr = 0x801510DC, type = "func", source = "State 4 of g_UIMessageStateStepHandlers: runs the step of g_UIMessageChoiceStateStepHandlers that g_UIMessageStep selects, from the wait marker through the pick to the close." }
 UI_MessageOpenChoice = { addr = 0x8015115C, type = "func", source = "Step 1 of the choice state: opens the choice panel task, starts the message panel closing and steps on." }
@@ -554,24 +554,24 @@ UI_MessageDispatchAnswerStep = { addr = 0x8015136C, type = "func", source = "Run
 UI_MessageRestartRequest = { addr = 0x8015142C, type = "func", source = "Entry 6 of the message state table g_UIMessageChoiceStateStepHandlers, after UI_MessageDispatchAnswerStep: when the first menu panel task is in state 2, sets g_UIMessageStateTimer to 0x10, restarts the request with UI_MessageStartRequest and toggles FRONTEND_FLAG_SELECTION in g_UIWindowChannel." }
 UI_MessageEndAfterChoice = { addr = 0x80151480, type = "func", source = "Last step of the choice state: once the choice panel is closed (state 4), closes the message panel, sets the end state at its confirm step and sets FRONTEND_FLAG_MODE_LATCH." }
 UI_MessageStartRequest = { addr = 0x801514D0, type = "func", source = "Starts the requested message." }
-UI_MessageRunScrollChoice = { addr = 0x80151538, type = "func", source = "State 5 of g_UIMessageStateStepHandlers: runs the step of g_UIMessageScrollStateStepHandlers that g_UIMessageStep selects, around UI_MessageScrollChoice." }
+UI_MessageUpdateScrollChoice = { addr = 0x80151538, type = "func", source = "State 5 of g_UIMessageStateStepHandlers: runs the step of g_UIMessageScrollStateStepHandlers that g_UIMessageStep selects, around UI_MessageScrollChoice." }
 UI_MessageClosePanel = { addr = 0x801515A8, type = "func", source = "Clears the panel index - arms panel 1 mode 0 and advances the front-end step." }
 UI_MessageWaitChoiceOpen = { addr = 0x801515F4, type = "func", source = "Step 1 of the scrolling choice state: steps on once the choice panel is open (state 2)." }
 UI_MessageScrollChoice = { addr = 0x80151628, type = "func", source = "Moves the choice cursor." }
-UI_MessageRunStepCloseChoice = { addr = 0x80151710, type = "func", source = "Step 3 of the scrolling choice state: runs the step handler of g_UIMessageWindow.step_id (the area table below 0x80, else UI_MessageDispatchStep) and starts the choice panel closing." }
+UI_MessageUpdateStepCloseChoice = { addr = 0x80151710, type = "func", source = "Step 3 of the scrolling choice state: runs the step handler of g_UIMessageWindow.step_id (the area table below 0x80, else UI_MessageDispatchStep) and starts the choice panel closing." }
 UI_MessageWaitChoiceClosed = { addr = 0x801517AC, type = "func", source = "Step 4 of the scrolling choice state: once the choice panel is closed (state 4), ends the message when no request is pending, else steps on." }
 UI_MessageResumeScript = { addr = 0x80151820, type = "func", source = "State 6 of g_UIMessageStateStepHandlers: returns the message state to script running once the message panel is open (state 2)." }
-UI_MessageRunBoxEnd = { addr = 0x80151844, type = "func", source = "State 7 of g_UIMessageStateStepHandlers, entered by the box end opcode: runs UI_MessageTickBoxEnd, then UI_MessageConfirmWhenClosed." }
+UI_MessageUpdateBoxEnd = { addr = 0x80151844, type = "func", source = "State 7 of g_UIMessageStateStepHandlers, entered by the box end opcode: runs UI_MessageTickBoxEnd, then UI_MessageConfirmWhenClosed." }
 UI_MessageTickBoxEnd = { addr = 0x80151894, type = "func", source = "Step 0 of the box end state: counts g_UIMessageStateTimer down, then moves the message panel on to closing and sets FRONTEND_FLAG_SELECTION." }
 UI_MessageDispatchChoiceMode = { addr = 0x801518F4, type = "func", source = "Runs the handler of the message choice mode." }
 UI_MessageChoiceIdle = { addr = 0x80151964, type = "func", source = "Entry 0 of g_UIMessageChoiceModeHandlers: the empty body of the mode with no choice effect." }
 UI_MessageUpdateChoice = { addr = 0x8015196C, type = "func", source = "Runs the current message choice step." }
 UI_MessageNextChoice = { addr = 0x801519F8, type = "func", source = "Moves the message choice list one entry on: advances g_UIMessageChoiceStep when the scroll countdown reaches -2, else steps the countdown by -2. Called by UI_MessageUpdateChoice." }
 UI_MessagePrevChoice = { addr = 0x80151A48, type = "func", source = "Moves the message choice list one entry back: lowers g_UIMessageChoiceStep when the scroll countdown reaches 2, else steps the countdown by 2. Called by UI_MessageUpdateChoice." }
-UI_MessageChoiceRampRun = { addr = 0x80151A98, type = "func", source = "Slots 2 and 3 of g_UIMessageChoiceModeHandlers: runs the begin or step handler that g_UIMessageChoiceStep selects, then counts g_UIMessageChoiceTimer down." }
+UI_MessageChoiceRampUpdate = { addr = 0x80151A98, type = "func", source = "Slots 2 and 3 of g_UIMessageChoiceModeHandlers: runs the begin or step handler that g_UIMessageChoiceStep selects, then counts g_UIMessageChoiceTimer down." }
 UI_MessageChoiceRampBegin = { addr = 0x80151B08, type = "func", source = "Raises FRONTEND_FLAG_REQUEST_PENDING of g_UIWindowChannel and, with no request pending, arms g_UIMessageChoiceTimer and moves to the step handler." }
 UI_MessageChoiceRampStep = { addr = 0x80151B50, type = "func", source = "Moves the cue counter D_801490C8 by -2 in choice mode 2 and +2 otherwise; when it crosses zero it clamps it, clears the mode and the pending flag." }
-UI_MessageChoiceShiftRun = { addr = 0x80151D3C, type = "func", source = "Slot 5 of g_UIMessageChoiceModeHandlers: runs the begin or step handler that g_UIMessageChoiceStep selects." }
+UI_MessageChoiceShiftUpdate = { addr = 0x80151D3C, type = "func", source = "Slot 5 of g_UIMessageChoiceModeHandlers: runs the begin or step handler that g_UIMessageChoiceStep selects." }
 UI_MessageChoiceShiftBegin = { addr = 0x80151D8C, type = "func", source = "Shifts the cue counter D_801490C8 left by four, copies g_UIMessageChoiceTimer into D_801490CA and moves to the step handler." }
 UI_MessageChoiceShiftStep = { addr = 0x80151DCC, type = "func", source = "Adds the counter D_801490C8 to D_801490CA and the carry byte to D_801490BB; once that byte is non-negative it clears it and the choice mode." }
 UI_TextDrawGlyph = { addr = 0x80151E24, type = "func", source = "Draws one text glyph." }

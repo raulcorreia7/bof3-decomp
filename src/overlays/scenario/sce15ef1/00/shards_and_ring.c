@@ -244,7 +244,7 @@ MATCH void Scene_SwapWords(s32* first, s32* second) {
 }
 
 /* func_801D2170 */
-MATCH static void Scene_Scenario15DissolveRun(void) {
+MATCH static void Scene_Scenario15DissolveUpdate(void) {
     SYS_DISPATCH_TASK(g_Scenario15DissolveModes, mode, g_Self);
 }
 
@@ -420,7 +420,7 @@ MATCH void Scene_ClearActor(void) {
 }
 
 /* func_801D2B64 */
-MATCH static void Scene_Scenario15RingRun(void) {
+MATCH static void Scene_Scenario15RingUpdate(void) {
     SYS_DISPATCH_TASK(g_Scenario15RingModes, mode, g_Self);
 }
 
@@ -509,7 +509,7 @@ MATCH void Scene_Scenario15RingShrink(void) {
 }
 
 /* func_801D2DEC */
-MATCH static void Scene_Scenario15ReformRun(void) {
+MATCH static void Scene_Scenario15ReformUpdate(void) {
     SYS_DISPATCH_TASK(g_Scenario15ReformModes, mode, g_Self);
 }
 

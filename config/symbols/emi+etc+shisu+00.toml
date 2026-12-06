@@ -40,13 +40,13 @@ Shisu_ScoreDish = { addr = 0x801D1EE8, type = "func", source = "computes the sco
 Shisu_InitModels = { addr = 0x801D27BC, type = "func", source = "seeds the dish model records" }
 Shisu_UpdateBaseScale = { addr = 0x801D2978, type = "func", source = "picks the base scale from the shaly seed count" }
 Shisu_UpdateToppingScale = { addr = 0x801D2ADC, type = "func", source = "picks the topping scale and darkens the color by horseradish" }
-Shisu_RunBase = { addr = 0x801D2C0C, type = "func", source = "runs the base object by its header mode" }
+Shisu_UpdateBase = { addr = 0x801D2C0C, type = "func", source = "runs the base object by its header mode" }
 Menu_DoNothing = { addr = 0x801D2C48, type = "func", source = "empty body" }
 Shisu_TurnBaseRight = { addr = 0x801D2C50, type = "func", source = "adds 0x20 to g_ShisuBaseAngle and redraws" }
 Shisu_TurnBaseStep = { addr = 0x801D2C84, type = "func", source = "turns the base angle by 0x40 until it is a full turn" }
 Shisu_DropBase = { addr = 0x801D2CE4, type = "func", source = "adds 0x200000 to the base height until it reaches the ground sample" }
 Shisu_BaseHold = { addr = 0x801D2D88, type = "func", source = "keeps the base scale in step" }
-Shisu_RunTopping = { addr = 0x801D2DA8, type = "func", source = "runs the topping object by its header mode" }
+Shisu_UpdateTopping = { addr = 0x801D2DA8, type = "func", source = "runs the topping object by its header mode" }
 Menu_DoNothing_801D2DE4 = { addr = 0x801D2DE4, type = "func", source = "empty body" }
 Shisu_TurnToppingLeft = { addr = 0x801D2DEC, type = "func", source = "subtracts 0x20 from g_ShisuToppingAngle and redraws" }
 Shisu_TurnToppingStep = { addr = 0x801D2E20, type = "func", source = "turns the topping angle by 0x40 until it is a full turn" }
@@ -103,8 +103,8 @@ g_ShisuStep1SubStepHandlers = { addr = 0x801D96F0, source = "2 sub-step handlers
 g_ShisuStep3SubStepHandlers = { addr = 0x801D96F8, source = "2 sub-step handlers of step 3 of the shisu screen, called by func_801D0F24 (the step 3 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_ShisuStep2SubStepHandlers = { addr = 0x801D9700, source = "3 sub-step handlers of step 2 of the shisu screen, called by func_801D11A4 (the step 2 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_ShisuStep2Sub2StepHandlers = { addr = 0x801D970C, source = "5 handlers of sub-step 2 of step 2 of the shisu screen, called by func_801D1898 (the sub-step 2 handler of step 2) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
-g_ShisuBaseModeHandlers = { addr = 0x801D9720, source = "dispatched by D_801DA048 header mode in Shisu_RunBase" }
-g_ShisuToppingModeHandlers = { addr = 0x801D9734, source = "dispatched by D_801DA0C0 header mode in Shisu_RunTopping" }
+g_ShisuBaseModeHandlers = { addr = 0x801D9720, source = "dispatched by D_801DA048 header mode in Shisu_UpdateBase" }
+g_ShisuToppingModeHandlers = { addr = 0x801D9734, source = "dispatched by D_801DA0C0 header mode in Shisu_UpdateTopping" }
 g_ShisuTaskStepHandlers = { addr = 0x801D974C, source = "Task state handlers of the shisu screen, dispatched by SYS_DISPATCH_TASK." }
 g_ShisuTask1StepHandlers = { addr = 0x801D975C, source = "the state handlers of panel task mode 1, indexed by the panel task state" }
 g_ShisuTask2StepHandlers = { addr = 0x801D9768, source = "the state handlers of panel task mode 2, indexed by the panel task state" }

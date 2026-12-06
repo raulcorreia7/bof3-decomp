@@ -51,7 +51,7 @@ MATCH static void Shisu_UpdateToppingScale(void) {
 }
 
 /* func_801D2C0C */
-MATCH void Shisu_RunBase(void) {
+MATCH void Shisu_UpdateBase(void) {
     SYS_DISPATCH_BYTE(g_ShisuBaseModeHandlers, D_801DA048.header.mode);
 }
 
@@ -102,7 +102,7 @@ MATCH void Shisu_BaseHold(void) {
 }
 
 /* func_801D2DA8 */
-MATCH void Shisu_RunTopping(void) {
+MATCH void Shisu_UpdateTopping(void) {
     SYS_DISPATCH_BYTE(g_ShisuToppingModeHandlers, D_801DA0C0.header.mode);
 }
 

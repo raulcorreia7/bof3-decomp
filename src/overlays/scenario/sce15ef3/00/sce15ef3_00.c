@@ -45,7 +45,7 @@ MATCH static void Scene_ClearActor(void) {
 }
 
 /* func_801D0D38 */
-#include "overlays/scenario/shared/Scene_Scenario15RedGradientRun.h"
+#include "overlays/scenario/shared/Scene_Scenario15RedGradientUpdate.h"
 
 /* func_801D0D7C */
 MATCH void Scene_Scenario15RedGradientStart(void) {
@@ -74,7 +74,7 @@ MATCH void Scene_Scenario15RedGradientFadeOut(void) {
 }
 
 /* func_801D0EAC */
-MATCH static void Scene_Scenario15PillarRun(void) {
+MATCH static void Scene_Scenario15PillarUpdate(void) {
     SYS_DISPATCH_TASK(g_SceneScenario15PillarModeHandlers, mode, g_Self);
 }
 
@@ -119,7 +119,7 @@ MATCH void Scene_ClearActor_801D1048(void) {
 }
 
 /* func_801D1068 */
-MATCH static void Scene_Scenario15BeamRun(void) {
+MATCH static void Scene_Scenario15BeamUpdate(void) {
     SYS_DISPATCH_TASK(g_SceneScenario15BeamModeHandlers, mode, g_Self);
 }
 
@@ -206,7 +206,7 @@ MATCH void Scene_Scenario15BeamShrink(void) {
 }
 
 /* func_801D13DC */
-MATCH static void Scene_Scenario15RedFadeRun(void) {
+MATCH static void Scene_Scenario15RedFadeUpdate(void) {
     SYS_DISPATCH_TASK(g_SceneScenario15RedFadeModeHandlers, mode, g_Self);
 }
 
@@ -244,7 +244,7 @@ MATCH void Scene_Scenario15RedFadeOut(void) {
 }
 
 /* func_801D1588 */
-#include "overlays/scenario/shared/Scene_Scenario15ScanRun.h"
+#include "overlays/scenario/shared/Scene_Scenario15ScanUpdate.h"
 
 #include "overlays/scenario/shared/Scene_EndScan.h"
 

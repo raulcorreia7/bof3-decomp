@@ -238,7 +238,7 @@ MATCH static void Scene_DrawDarkenLayer(void) {
 }
 
 /* func_801F7AA8 */
-MATCH static void Scene_RunActorMode_801F7AA8(void) {
+MATCH static void Scene_UpdateActorMode_801F7AA8(void) {
     SYS_DISPATCH_TASK(D_801FE5A0, mode, g_Self);
 }
 
@@ -412,7 +412,7 @@ MATCH static void Scene_GlowProject(Vec2U16* out) {
 }
 
 /* func_801F8488 */
-MATCH static void Scene_RunActorMode_801F8488(void) {
+MATCH static void Scene_UpdateActorMode_801F8488(void) {
     SYS_DISPATCH_TASK(D_801FE5B0, mode, g_Self);
 }
 
@@ -499,7 +499,7 @@ MATCH static void Scene_TintPartyExceptRyu(void) {
 }
 
 /* func_801F87B4 */
-MATCH static void Scene_RunActorMode_801F87B4(void) {
+MATCH static void Scene_UpdateActorMode_801F87B4(void) {
     SYS_DISPATCH_TASK(D_801FE5C0, mode, g_Self);
 }
 
@@ -560,7 +560,7 @@ MATCH static void func_801F8958(void) {
 }
 
 /* func_801F8A5C */
-MATCH static void Scene_RunActorMode_801F8A5C(void) {
+MATCH static void Scene_UpdateActorMode_801F8A5C(void) {
     SYS_DISPATCH_TASK(D_801FE5CC, mode, g_Self);
 }
 

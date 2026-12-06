@@ -3,7 +3,7 @@
 
 /* func_801996A8 */
 /* Runs the option panel step of its state, then draws it. */
-MATCH void UI_PanelRunOption(void) {
+MATCH void UI_PanelUpdateOption(void) {
     g_MenuOptionStepHandlers[g_UIPanelCurrent->state]();
     func_801D7AD0(g_UIPanelCurrent);
 }
@@ -22,7 +22,7 @@ MATCH void UI_PanelSlideLeft(void) {
 
 /* func_8019977C */
 /* Runs the action panel step of its state, then draws its item table. */
-MATCH void UI_PanelRunAction(void) {
+MATCH void UI_PanelUpdateAction(void) {
     MenuPanelTask* task;
 
     g_MenuActionStepHandlers[((MenuPanelTask*)g_UIPanelCurrent)->state]();
@@ -44,7 +44,7 @@ MATCH void UI_PanelSetPosX(void) {
 
 /* func_8019986C */
 /* Runs the task panel step of its state, then draws its window and message text. */
-MATCH void UI_PanelRunTask(void) {
+MATCH void UI_PanelUpdateTask(void) {
     s16 message_id;
     u8* color;
 

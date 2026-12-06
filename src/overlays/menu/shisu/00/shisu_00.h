@@ -122,9 +122,9 @@ void        Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angl
 void        UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 extern void Shisu_UpdateBaseScale(void);
 /* func_801D2C0C */
-extern void Shisu_RunBase(void);
+extern void Shisu_UpdateBase(void);
 /* func_801D2DA8 */
-extern void Shisu_RunTopping(void);
+extern void Shisu_UpdateTopping(void);
 extern void Menu_DrawIcon(u16 sprite_x, u16 sprite_y, u8 icon_column, u8 shade_mode);
 extern void Menu_DrawCommandRow(s16 x, s16 y, u8 row, u8 selected, s32 unused);
 void        Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);

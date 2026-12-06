@@ -13,7 +13,7 @@ func_801F6EAC = { addr = 0x801F6EAC, alias = true, source = "Scene_DispatchEntit
 Area_DrawScreenTint = { addr = 0x801F6FF8, type = "func", source = "Draws a semi-transparent tile over the whole screen in the colour of the task tint." }
 Scene_UpdateActorMode = { addr = 0x801F7198, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_DrawScreenTint = { addr = 0x801F7484, type = "func", source = "draws the scene screen tint layer through Screen_DrawTintLayer" }
-Scene_RunActorMode_801F75F8 = { addr = 0x801F75F8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F75F8 = { addr = 0x801F75F8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ReleaseActors = { addr = 0x801F7C24, type = "func", source = "clears two task-linked actor slots, frees their palette fade targets and clears the actor" }
 Scene_RunFrame = { addr = 0x801F7D14, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeStart = { addr = 0x801F7D50, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }

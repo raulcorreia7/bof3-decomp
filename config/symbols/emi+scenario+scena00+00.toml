@@ -13,12 +13,12 @@ Scene_ChapterFadeStart = { addr = 0x801F7264, type = "func", source = "clears th
 Scene_ChapterFadeIn = { addr = 0x801F72A0, type = "func", source = "raises the tint by 2 a frame while drawing" }
 Scene_ChapterFadeHold = { addr = 0x801F7350, type = "func", source = "draws and counts the hold timer down" }
 Scene_ChapterFadeOut = { addr = 0x801F73A8, type = "func", source = "lowers the tint by 2 a frame while drawing" }
-Scene_RunActorStep_801F7440 = { addr = 0x801F7440, type = "func", source = "dispatches a table by the actor step" }
+Scene_UpdateActorStep_801F7440 = { addr = 0x801F7440, type = "func", source = "dispatches a table by the actor step" }
 Scene_TraceGreyLineDraw = { addr = 0x801F74EC, type = "func", source = "draws the grey ground line from the record's point to the actor" }
 Scene_TraceLinesDraw = { addr = 0x801F7670, type = "func", source = "draws the grey and the dark ground lines" }
 Scene_ClearActor = { addr = 0x801F78CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_DrawLine = { addr = 0x801F78EC, type = "func", source = "draws one LINE_F2 between two projected points in a color" }
-Scene_RunActorStep_801F7A18 = { addr = 0x801F7A18, type = "func", source = "dispatches a table by the actor step" }
+Scene_UpdateActorStep_801F7A18 = { addr = 0x801F7A18, type = "func", source = "dispatches a table by the actor step" }
 Scene_BladesGrowFans1 = { addr = 0x801F7B0C, type = "func", source = "draws fan 1 and raises its angle by 8" }
 Scene_BladesGrowFans2 = { addr = 0x801F7B80, type = "func", source = "draws fans 1 and 2, raising fan 2 by 0x10" }
 Scene_BladesGrowFans3 = { addr = 0x801F7C34, type = "func", source = "draws fans 1 to 3" }
@@ -30,7 +30,7 @@ Scene_BladesGrowFans8 = { addr = 0x801F8140, type = "func", source = "draws fans
 Scene_BladesSpin = { addr = 0x801F82B4, type = "func", source = "releases at timer 0 else draws the blades and raises the counters" }
 Scene_BladesDraw = { addr = 0x801F8360, type = "func", source = "draws the 24 blade quads rotated by the timer angle" }
 Scene_DrawTriangle = { addr = 0x801F85A8, type = "func", source = "draws one grey triangle at the scene origin: size sets the first vertex, angle_x, angle_y and angle_z rotate it, and the apex is 0x4F rotated from it" }
-Scene_RunActorMode_801F8748 = { addr = 0x801F8748, type = "func", source = "dispatches a table by the actor header.mode" }
+Scene_UpdateActorMode_801F8748 = { addr = 0x801F8748, type = "func", source = "dispatches a table by the actor header.mode" }
 Scene_RunFrame = { addr = 0x801F913C, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeStart = { addr = 0x801F9178, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }
 Scene_ModeEnterArea = { addr = 0x801F92DC, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }

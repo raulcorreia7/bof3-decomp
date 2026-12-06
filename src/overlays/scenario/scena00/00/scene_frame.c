@@ -299,7 +299,7 @@ MATCH static void Scene_ChapterFadeOut(void) {
 }
 
 /* func_801F7440 */
-MATCH static void Scene_RunActorStep_801F7440(void) {
+MATCH static void Scene_UpdateActorStep_801F7440(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
@@ -457,7 +457,7 @@ MATCH static void Scene_DrawLine(volatile SceneLinePoint to, volatile SceneLineP
 }
 
 /* func_801F7A18 */
-MATCH static void Scene_RunActorStep_801F7A18(void) {
+MATCH static void Scene_UpdateActorStep_801F7A18(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
@@ -783,7 +783,7 @@ MATCH static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 ang
 }
 
 /* func_801F8748 */
-MATCH static void Scene_RunActorMode_801F8748(void) {
+MATCH static void Scene_UpdateActorMode_801F8748(void) {
     D_801FC9D4[SELF(Actor)->header.mode]();
 }
 

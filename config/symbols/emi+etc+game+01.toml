@@ -1,6 +1,6 @@
 ["emi/etc/game/01"]
 func_80196F78 = { addr = 0x80196F78, type = "func", source = "The title-select callback at 0x80196F78 that Title_Leave passes to its task; the function stays unmatched in game/01." }
-Title_Run = { addr = 0x801D0C04, type = "func", source = "GAME.EMI entry, clears the window state and runs the eight-handler loop" }
+Title_Update = { addr = 0x801D0C04, type = "func", source = "GAME.EMI entry, clears the window state and runs the eight-handler loop" }
 Title_Begin = { addr = 0x801D0C90, type = "func", source = "Title state 0: selects layout bank 2, requests DEMO.EMI, waits for the loader and arms the title fade." }
 Title_WaitFade = { addr = 0x801D0D5C, type = "func", source = "Title state: waits for fade phase 2, then arms the 360-tick title timer." }
 Title_AdvanceFade = { addr = 0x801D0D94, type = "func", source = "Title state: counts the title timer to zero, then selects fade phase 3 and rearms the timer at 900 ticks." }

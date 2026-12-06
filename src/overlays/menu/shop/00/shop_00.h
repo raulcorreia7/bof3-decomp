@@ -547,7 +547,7 @@ void Menu_SaveWaitAnswer(void);
 /* func_801D60B0 */
 void Menu_InnClose(void);
 /* func_801D6184 */
-void Shop_RunCampRest(void);
+void Shop_UpdateCampRest(void);
 /* func_801D61C0 */
 void Shop_CampRestPauseMusic(void);
 /* func_801D62DC */
@@ -673,7 +673,7 @@ void Menu_SortAbilityStockByCostAscending(void);
 /* func_801E1E80 */
 void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y);
 /* func_801E200C */
-void Shop_RunStep9(void);
+void Shop_UpdateStep9(void);
 /* func_801E2048 */
 void Shop_RunStep9Sub0(void);
 /* func_801E2084 */

@@ -6,7 +6,7 @@ typedef struct TalkMessageRow {
 } TalkMessageRow;
 
 /* func_801A8F94 */
-MATCH u8 Script_OpsRunFlow(ScriptState* state, ScriptStream base, s32 seed) {
+MATCH u8 Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed) {
     s32       left;
     s32       sel;
     s8        operand_length;

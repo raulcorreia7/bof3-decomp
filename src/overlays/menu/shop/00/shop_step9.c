@@ -5,7 +5,7 @@ static void func_801E2650(void);
 static void func_801E2724(void);
 
 /* func_801E200C */
-MATCH void Shop_RunStep9(void) {
+MATCH void Shop_UpdateStep9(void) {
     SYS_DISPATCH_BYTE(g_ShopStep9StepHandlers, g_MenuStep.sub_step);
 }
 
@@ -243,6 +243,6 @@ MATCH static void func_801E2724(void) {
 
 /* File-local declaration: the panel dispatch table selected by panel-task byte 2 is owned by this translation unit. */
 
-MATCH static void Shop_RunPanelMode(void) {
+MATCH static void Shop_UpdatePanelMode(void) {
     g_ShopPanelModeHandlers[g_UIPanelCurrent->mode]();
 }

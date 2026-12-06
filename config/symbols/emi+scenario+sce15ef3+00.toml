@@ -5,26 +5,26 @@ func_801D0C0C = { addr = 0x801D0C0C, alias = true, source = "Scene_DispatchEntit
 Scene_Scenario15SparksStart = { addr = 0x801D0C48, type = "func", source = "Stores party member 0 position, clears and seeds the spark rows, sets a 0x78 frame timer." }
 Scene_Scenario15SparksRun = { addr = 0x801D0CC4, type = "func", source = "Steps the spark emitters and sparks until the area draw flags clear, then leaves the mode." }
 Scene_ClearActor = { addr = 0x801D0D18, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_Scenario15RedGradientRun = { addr = 0x801D0D38, type = "func", source = "Runs the red gradient fade by mode." }
+Scene_Scenario15RedGradientUpdate = { addr = 0x801D0D38, type = "func", source = "Runs the red gradient fade by mode." }
 Scene_Scenario15RedGradientStart = { addr = 0x801D0D7C, type = "func", source = "Starts the red gradient fade with an 8 frame timer." }
 Scene_Scenario15RedGradientFadeIn = { addr = 0x801D0DAC, type = "func", source = "Draws the red gradient with a rising level for 8 frames." }
 Scene_Scenario15RedGradientFadeOut = { addr = 0x801D0E38, type = "func", source = "Draws the red gradient at full level, then lower for 8 frames, and ends the effect." }
-Scene_Scenario15PillarRun = { addr = 0x801D0EAC, type = "func", source = "Runs the light pillar by mode." }
+Scene_Scenario15PillarUpdate = { addr = 0x801D0EAC, type = "func", source = "Runs the light pillar by mode." }
 Scene_Scenario15PillarStart = { addr = 0x801D0EF0, type = "func", source = "Starts the light pillar at party member 2 position on the ground." }
 Scene_Scenario15PillarRise = { addr = 0x801D0F94, type = "func", source = "Raises the pillar top by 0x80 per frame and draws it until script var 0 reaches 0xB." }
 Scene_StepAdvanceActorMode = { addr = 0x801D1008, type = "func", source = "Calls Scene_AdvanceActorMode." }
 Scene_ClearActor_801D1048 = { addr = 0x801D1048, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_Scenario15BeamRun = { addr = 0x801D1068, type = "func", source = "Runs the light beam by mode." }
+Scene_Scenario15BeamUpdate = { addr = 0x801D1068, type = "func", source = "Runs the light beam by mode." }
 Scene_Scenario15BeamStart = { addr = 0x801D10AC, type = "func", source = "Places the beam at the fixed cell 24,18, projects its angle and plays sound effect 0x202." }
 Scene_Scenario15BeamDrop = { addr = 0x801D11C8, type = "func", source = "Lowers the beam by 0x100 per frame and draws its ring for 8 frames." }
 Scene_Scenario15BeamOpen = { addr = 0x801D1250, type = "func", source = "Widens the beam ring by 64 per frame and draws it for 4 frames." }
 Scene_Scenario15BeamClose = { addr = 0x801D12E0, type = "func", source = "Narrows the beam ring by 64 per frame and draws it for 2 frames." }
 Scene_Scenario15BeamShrink = { addr = 0x801D1370, type = "func", source = "Narrows the beam ring by 16 per frame and clears the actor at the end." }
-Scene_Scenario15RedFadeRun = { addr = 0x801D13DC, type = "func", source = "Runs the red screen fade by mode." }
+Scene_Scenario15RedFadeUpdate = { addr = 0x801D13DC, type = "func", source = "Runs the red screen fade by mode." }
 Scene_Scenario15RedFadeStart = { addr = 0x801D1420, type = "func", source = "Starts the red screen fade with the level at 0." }
 Scene_Scenario15RedFadeIn = { addr = 0x801D1460, type = "func", source = "Raises the red screen fade by 16 per frame to full." }
 Scene_Scenario15RedFadeOut = { addr = 0x801D14DC, type = "func", source = "Lowers the red screen fade by 16 per frame and ends the effect." }
-Scene_Scenario15ScanRun = { addr = 0x801D1588, type = "func", source = "Runs the scan-bar effect by mode." }
+Scene_Scenario15ScanUpdate = { addr = 0x801D1588, type = "func", source = "Runs the scan-bar effect by mode." }
 Scene_EndScan = { addr = 0x801D15CC, type = "func", source = "Sets the scan effect actor screen_x to 300, clears its timer, clears the scan bars and advances header.mode (byte 0x01)." }
 Scene_Scenario15ScanSpawn = { addr = 0x801D1614, type = "func", source = "Claims a scan bar every 24 to 39 frames and updates the bars until the area draw flags clear." }
 Scene_ClearActor_801D16BC = { addr = 0x801D16BC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
@@ -45,8 +45,8 @@ Scene_ClaimScanBar = { addr = 0x801D25EC, type = "func", source = "Marks the fir
 Scene_UpdateScanBars = { addr = 0x801D2634, type = "func", source = "Steps and draws the 16 scan bars: state 0 sets half height 4 and y to the argument, state 1 waits, state 2 lowers y by 8 per call and frees the bar once y is negative; returns 1 when a bar is live." }
 g_SceneSparkEmitterOffsets = { addr = 0x801D27B0, source = "Start of the sce15ef3 data blob: the signed byte pairs that place the spark emitters; the entity dispatch table follows." }
 g_SceneEntityDispatch = { addr = 0x801D27C0, source = "scenario entity dispatch table" }
-g_SceneScenario15RedGradientModeHandlers = { addr = 0x801D27CC, source = "table Scene_Scenario15RedGradientRun dispatches by its mode, step or sub-step index" }
-g_SceneScenario15PillarModeHandlers = { addr = 0x801D27D8, source = "table Scene_Scenario15PillarRun dispatches by its mode, step or sub-step index" }
-g_SceneScenario15BeamModeHandlers = { addr = 0x801D27EC, source = "table Scene_Scenario15BeamRun dispatches by its mode, step or sub-step index" }
-g_SceneScenario15RedFadeModeHandlers = { addr = 0x801D2800, source = "table Scene_Scenario15RedFadeRun dispatches by its mode, step or sub-step index" }
-g_SceneScenario15ScanModeHandlers = { addr = 0x801D280C, source = "table Scene_Scenario15ScanRun dispatches by its mode, step or sub-step index" }
+g_SceneScenario15RedGradientModeHandlers = { addr = 0x801D27CC, source = "table Scene_Scenario15RedGradientUpdate dispatches by its mode, step or sub-step index" }
+g_SceneScenario15PillarModeHandlers = { addr = 0x801D27D8, source = "table Scene_Scenario15PillarUpdate dispatches by its mode, step or sub-step index" }
+g_SceneScenario15BeamModeHandlers = { addr = 0x801D27EC, source = "table Scene_Scenario15BeamUpdate dispatches by its mode, step or sub-step index" }
+g_SceneScenario15RedFadeModeHandlers = { addr = 0x801D2800, source = "table Scene_Scenario15RedFadeUpdate dispatches by its mode, step or sub-step index" }
+g_SceneScenario15ScanModeHandlers = { addr = 0x801D280C, source = "table Scene_Scenario15ScanUpdate dispatches by its mode, step or sub-step index" }

@@ -9,7 +9,7 @@ MATCH u8 Script_Run(ScriptState* sub, ScriptStream target) {
 
     sel           = SELF(Actor)->direction;
     g_ScriptState = sub;
-    sel           = Script_OpsRunFlow(sub, target, sel);
+    sel           = Script_OpsUpdateFlow(sub, target, sel);
     script        = target[sub->cursor];
     switch (script & ACTOR_SCRIPT_GROUP_MASK) {
         case ACTOR_SCRIPT_GROUP_WALK_FACING_0_1:

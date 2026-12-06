@@ -14,21 +14,21 @@ Scene_UpdateActorMode = { addr = 0x801F7508, type = "func", source = "dispatches
 Scene_FadePairStart = { addr = 0x801F754C, type = "func", source = "starts the fade pair of the actor" }
 Actor_Reveal = { addr = 0x801F78E0, type = "func", source = "Keeps the actor slot at the work byte 0x0B hidden until the timer at byte 0x09 reaches zero, then shows it, clears the two actor slots at the work bytes 0x03 and 0x04 and sets the handler index at byte 0x01 to 2." }
 Scene_FreePaletteFades = { addr = 0x801F7A14, type = "func", source = "Frees the two palette fade targets of the actor slot and resets the area work; same bytes as Actor_FreePaletteFades at 0x801F7334." }
-Scene_RunActorMode_801F7A9C = { addr = 0x801F7A9C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
-Scene_RunActorMode_801F7DF0 = { addr = 0x801F7DF0, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F7A9C = { addr = 0x801F7A9C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F7DF0 = { addr = 0x801F7DF0, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_BurstStart = { addr = 0x801F7E34, type = "func", source = "plays area sound 9 then the next mode" }
 Scene_BurstSpawn = { addr = 0x801F7E6C, type = "func", source = "spawns five effect records around the actor" }
 Scene_BurstWait = { addr = 0x801F7F84, type = "func", source = "waits until all five spawned records finish" }
 Scene_ArmBuildQuad = { addr = 0x801F7FFC, type = "func", source = "builds the arm quad from its center, rotated by the matrix" }
 Scene_ArmDraw = { addr = 0x801F8170, type = "func", source = "draws the arm as two additive G3 triangles with the camera matrix" }
 Scene_ArmDrawTriangle = { addr = 0x801F8200, type = "func", source = "draws one semi-transparent POLY_G3 of the arm points" }
-Scene_RunActorMode_801F82E4 = { addr = 0x801F82E4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F82E4 = { addr = 0x801F82E4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor = { addr = 0x801F842C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_RunActorMode_801F844C = { addr = 0x801F844C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F844C = { addr = 0x801F844C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RayStart = { addr = 0x801F8490, type = "func", source = "sets the ray's radius, scales and a random yaw" }
 Scene_RayDraw = { addr = 0x801F853C, type = "func", source = "draws the ray and shrinks its start scale" }
 Scene_ClearActor_801F85DC = { addr = 0x801F85DC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_RunActorMode_801F85FC = { addr = 0x801F85FC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode_801F85FC = { addr = 0x801F85FC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Actor_TrackFocus = { addr = 0x801F8640, type = "func", source = "Projects the party focus with RotTransPers into the ordering-table screen buffer, stores the result in the work record and advances the handler index." }
 Scene_DiscGrow = { addr = 0x801F8710, type = "func", source = "draws the shaded disc growing 15 units a frame until 61" }
 Scene_DiscPulse = { addr = 0x801F87A4, type = "func", source = "draws the shaded disc flickering and plays sound 8 at timer 215" }

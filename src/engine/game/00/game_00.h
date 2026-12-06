@@ -51,7 +51,7 @@
 #define ENTITY_MAX             30
 #define GAME_WORK_AREA_PTR     (*(volatile Actor**)&g_CurrentActor)
 
-/* NOTE: retail reads the window style byte at 0x80144952 signed (`lb`) in UI_PanelRunTask and UI_WindowDrawFrame and unsigned (`lbu`) in func_801999F8 and UI_WindowDrawOutline, so exports.h keeps u8 and only the signed readers view it as s8. */
+/* NOTE: retail reads the window style byte at 0x80144952 signed (`lb`) in UI_PanelUpdateTask and UI_WindowDrawFrame and unsigned (`lbu`) in func_801999F8 and UI_WindowDrawOutline, so exports.h keeps u8 and only the signed readers view it as s8. */
 #define GAME_WINDOW_STYLE      ((s8)g_WindowStyle)
 
 /* FAKE: the game images call Area_CellGetCode as s32(s16, s16) and truncate at the call; the area images pass s32 coordinates untruncated, so one prototype cannot serve both (an s16 prototype changes 11 area images). */
