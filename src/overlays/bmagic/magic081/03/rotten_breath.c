@@ -9,7 +9,7 @@ MATCH void BMagic_UpdateRottenBreath(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_RottenBreathMoteRun);
+    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_RottenBreathMoteUpdate);
 }
 
 /* func_801EED44 */
@@ -98,7 +98,7 @@ MATCH void BMagic_RottenBreathEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF058 */
-MATCH static void BMagic_RottenBreathCloudRun(void) {
+MATCH static void BMagic_RottenBreathCloudUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC14;
@@ -164,7 +164,7 @@ MATCH static void BMagic_RottenBreathAimRun(void) {
 }
 
 /* func_801EF330 */
-MATCH void BMagic_RottenBreathMoteRun(void) {
+MATCH void BMagic_RottenBreathMoteUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = g_BMagicRottenBreathMoteStepHandlers;

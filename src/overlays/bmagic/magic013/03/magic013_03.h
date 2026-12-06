@@ -76,6 +76,6 @@ void func_801EF484(void);
 void BMagic_SnapSparkLaunch(void);
 void func_801EFF88(void);
 
-void BMagic_SnapWaveRun(void);
+void BMagic_SnapWaveUpdate(void);
 
 #endif

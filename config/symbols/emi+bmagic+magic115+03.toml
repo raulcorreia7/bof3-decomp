@@ -9,15 +9,15 @@ BMagic_RemedyStart = { addr = 0x801EEC80, type = "func", source = "Remedy effect
 BMagic_RemedyTintUp = { addr = 0x801EEDDC, type = "func", source = "Remedy effect routine: tint up. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEFF4, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic115 (Remedy)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF054, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic115." }
-BMagic_RemedyOrbitRun = { addr = 0x801EF098, type = "func", source = "Remedy effect routine: orbit run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_RemedyOrbitUpdate = { addr = 0x801EF098, type = "func", source = "Remedy effect routine: orbit run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RemedyOrbitStart = { addr = 0x801EF130, type = "func", source = "Remedy effect routine: orbit start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RemedyOrbit = { addr = 0x801EF27C, type = "func", source = "Remedy effect routine: orbit. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RemedyOrbitFade = { addr = 0x801EF49C, type = "func", source = "Remedy effect routine: orbit fade. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_TickDownAndClear = { addr = 0x801EF5C4, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic115 (Remedy)." }
-BMagic_RemedyMoteRun = { addr = 0x801EF5F8, type = "func", source = "Remedy effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_RemedyMoteUpdate = { addr = 0x801EF5F8, type = "func", source = "Remedy effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RemedyMoteStart = { addr = 0x801EF690, type = "func", source = "Remedy effect routine: mote start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RemedyMoteTick = { addr = 0x801EF7A4, type = "func", source = "Remedy effect routine: mote tick. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_TickDownAndClear_801EF888 = { addr = 0x801EF888, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic115 (Remedy)." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF8BC, source = "Handlers of magic115 (Remedy), run by header.mode (byte 0x01)." }
-g_BMagicRemedyOrbitHandlers = { addr = 0x801EF8C0, source = "table BMagic_RemedyOrbitRun dispatches by its mode, step or sub-step index" }
-g_BMagicRemedyMoteHandlers = { addr = 0x801EF8D0, source = "table BMagic_RemedyMoteRun dispatches by its mode, step or sub-step index" }
+g_BMagicRemedyOrbitHandlers = { addr = 0x801EF8C0, source = "table BMagic_RemedyOrbitUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicRemedyMoteHandlers = { addr = 0x801EF8D0, source = "table BMagic_RemedyMoteUpdate dispatches by its mode, step or sub-step index" }

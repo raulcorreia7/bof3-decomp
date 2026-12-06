@@ -8,14 +8,14 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicMindSwordBladeStepHandlers = { addr = 0x801EEC04, source = "table of BMagic_MindSwordBladeRun: the routine its step byte selects" }
-g_BMagicMindSwordSparkStepHandlers = { addr = 0x801EEC1C, source = "table of BMagic_MindSwordSparkRun: the routine its step byte selects" }
-g_BMagicMindSwordFlashStepHandlers = { addr = 0x801EEC28, source = "table of BMagic_MindSwordFlashRun: the routine its step byte selects" }
+g_BMagicMindSwordBladeStepHandlers = { addr = 0x801EEC04, source = "table of BMagic_MindSwordBladeUpdate: the routine its step byte selects" }
+g_BMagicMindSwordSparkStepHandlers = { addr = 0x801EEC1C, source = "table of BMagic_MindSwordSparkUpdate: the routine its step byte selects" }
+g_BMagicMindSwordFlashStepHandlers = { addr = 0x801EEC28, source = "table of BMagic_MindSwordFlashUpdate: the routine its step byte selects" }
 BMagic_MindSwordTask = { addr = 0x801EEC38, type = "func", source = "MindSword effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MindSwordStart = { addr = 0x801EEC90, type = "func", source = "MindSword effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEDA4, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic006 (Mind Sword)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEE04, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic006." }
-BMagic_MindSwordBladeRun = { addr = 0x801EEE48, type = "func", source = "MindSword effect routine: blade run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_MindSwordBladeUpdate = { addr = 0x801EEE48, type = "func", source = "MindSword effect routine: blade run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MindSwordBladeAppear = { addr = 0x801EEF28, type = "func", source = "MindSword effect routine: blade appear. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MindSwordBladeSpin = { addr = 0x801EF04C, type = "func", source = "MindSword effect routine: blade spin. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MindSwordBladeFly = { addr = 0x801EF118, type = "func", source = "MindSword effect routine: blade fly. Role read from the body, with the port's routine at the same address as evidence." }
@@ -23,12 +23,12 @@ BMagic_MindSwordBladeBurst = { addr = 0x801EF298, type = "func", source = "MindS
 Effect_TickOnTimerZero = { addr = 0x801EF41C, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic006 (Mind Sword)." }
 BMagic_MindSwordBladeDrawLead = { addr = 0x801EF478, type = "func", source = "MindSword effect routine: blade draw lead. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MindSwordBladeDraw = { addr = 0x801EFB6C, type = "func", source = "MindSword effect routine: blade draw. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_MindSwordSparkRun = { addr = 0x801F0064, type = "func", source = "MindSword effect routine: spark run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_MindSwordSparkUpdate = { addr = 0x801F0064, type = "func", source = "MindSword effect routine: spark run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MindSwordSparkStart = { addr = 0x801F0100, type = "func", source = "MindSword effect routine: spark start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MindSwordSparkGrow = { addr = 0x801F020C, type = "func", source = "MindSword effect routine: spark grow. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownTimer = { addr = 0x801F0290, type = "func", source = "Raises the effect timer (byte 0x09) by 8, counts the effect counter (byte 0x0A) down and at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic006 (Mind Sword)." }
 BMagic_MindSwordSparkDraw = { addr = 0x801F0308, type = "func", source = "MindSword effect routine: spark draw. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_MindSwordFlashRun = { addr = 0x801F04F4, type = "func", source = "MindSword effect routine: flash run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_MindSwordFlashUpdate = { addr = 0x801F04F4, type = "func", source = "MindSword effect routine: flash run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MindSwordFlashGrow = { addr = 0x801F05F4, type = "func", source = "MindSword effect routine: flash grow. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_NextStepOnLastTick = { addr = 0x801F0644, type = "func", source = "Advances header.step (byte 0x02) when the active battler's ticker (byte 0x0B) is 1 in magic006 (Mind Sword)." }
 Effect_TickOnTimerZero_801F0684 = { addr = 0x801F0684, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic006 (Mind Sword)." }

@@ -44,7 +44,7 @@ MATCH static void BMagic_NotingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEE70 */
-MATCH void BMagic_NotingQuadRun(void) {
+MATCH void BMagic_NotingQuadUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicNotingQuadStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_DrawTexturedQuad();

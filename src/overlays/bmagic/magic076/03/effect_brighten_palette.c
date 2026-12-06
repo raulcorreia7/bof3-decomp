@@ -46,7 +46,7 @@ static void BMagic_DrawRingQuads(void);
 static void BMagic_DrawRingTriangles(void);
 
 /* func_801EF374 */
-MATCH static void BMagic_RevivePillarRun(void) {
+MATCH static void BMagic_RevivePillarUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F048C, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -187,7 +187,7 @@ MATCH static void func_801EFA60(void) {
 
 #include "overlays/bmagic/shared/BMagic_DrawRingQuads.h"
 
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_RevivePillarRun};
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_RevivePillarUpdate};
 
 Callback D_801F048C[4] = {BMagic_RevivePillarPlace, BMagic_RevivePillarSpawnSparks, Effect_CountDownAndStep, Effect_TickOnTimerZero};
 

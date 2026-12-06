@@ -14,11 +14,11 @@ BMagic_PollenStart = { addr = 0x801EEC70, type = "func", source = "Pollen effect
 BMagic_PollenSounds = { addr = 0x801EEDF8, type = "func", source = "Pollen effect routine: sounds. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEEA8, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic050 (Pollen, Venom Breath)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF08, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic050." }
-BMagic_PollenMoteRun = { addr = 0x801EEF4C, type = "func", source = "Pollen effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_PollenMoteUpdate = { addr = 0x801EEF4C, type = "func", source = "Pollen effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_PollenMoteStart = { addr = 0x801EEFDC, type = "func", source = "Pollen effect routine: mote start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountUpTimerByTwoAndStep = { addr = 0x801EF0E8, type = "func", source = "Counts the effect counter (byte 0x0A) up by two and advances header.step (byte 0x02) at 16 in magic050 (Pollen, Venom Breath)." }
 BMagic_PollenMoteDrawFan = { addr = 0x801EF1B0, type = "func", source = "Pollen effect routine: mote draw fan. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_PollenMoteDrawRing = { addr = 0x801EF4C4, type = "func", source = "Pollen effect routine: mote draw ring. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_PollenMoteDrawSparks = { addr = 0x801EF898, type = "func", source = "Pollen effect routine: mote draw sparks. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFA9C, source = "Handlers of magic050 (Pollen, Venom Breath), run by header.mode (byte 0x01)." }
-g_BMagicPollenMoteStepHandlers = { addr = 0x801EFAF0, source = "table BMagic_PollenMoteRun dispatches by its mode, step or sub-step index" }
+g_BMagicPollenMoteStepHandlers = { addr = 0x801EFAF0, source = "table BMagic_PollenMoteUpdate dispatches by its mode, step or sub-step index" }

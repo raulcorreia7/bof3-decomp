@@ -37,7 +37,7 @@ MATCH static void BMagic_MindSwordStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEE48 */
-MATCH void BMagic_MindSwordBladeRun(void) {
+MATCH void BMagic_MindSwordBladeUpdate(void) {
     StepHandlers6 handlers;
 
     handlers = g_BMagicMindSwordBladeStepHandlers;
@@ -299,7 +299,7 @@ MATCH static void BMagic_MindSwordBladeDraw(void) {
 }
 
 /* func_801F0064 */
-MATCH void BMagic_MindSwordSparkRun(void) {
+MATCH void BMagic_MindSwordSparkUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicMindSwordSparkStepHandlers;
@@ -379,7 +379,7 @@ MATCH static void BMagic_MindSwordSparkDraw(void) {
 }
 
 /* func_801F04F4 */
-MATCH void BMagic_MindSwordFlashRun(void) {
+MATCH void BMagic_MindSwordFlashUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = g_BMagicMindSwordFlashStepHandlers;

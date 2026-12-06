@@ -63,7 +63,7 @@ MATCH static void func_801EEEB0(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF098 */
-MATCH static void BMagic_RemedyOrbitRun(void) {
+MATCH static void BMagic_RemedyOrbitUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicRemedyOrbitHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -161,7 +161,7 @@ MATCH static void BMagic_RemedyOrbitFade(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
 /* func_801EF5F8 */
-MATCH static void BMagic_RemedyMoteRun(void) {
+MATCH static void BMagic_RemedyMoteUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicRemedyMoteHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -214,5 +214,5 @@ MATCH static void Effect_TickDownAndClear_801EF888(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }
 
-Callback g_BMagicRemedyOrbitHandlers[4] = {BMagic_RemedyMoteRun, BMagic_RemedyOrbitStart, BMagic_RemedyOrbit, BMagic_RemedyOrbitFade};
+Callback g_BMagicRemedyOrbitHandlers[4] = {BMagic_RemedyMoteUpdate, BMagic_RemedyOrbitStart, BMagic_RemedyOrbit, BMagic_RemedyOrbitFade};
 Callback g_BMagicRemedyMoteHandlers[5]  = {Effect_TickDownAndClear, BMagic_RemedyMoteStart, BMagic_RemedyMoteTick, func_801EF7F4, Effect_TickDownAndClear_801EF888};

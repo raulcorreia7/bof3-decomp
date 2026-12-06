@@ -26,7 +26,7 @@ void BMagic_MolassesWaveWait(void);
 void Effect_CountDownTimerStep(void);
 void Effect_CountUpAndStepAt32(void);
 
-void BMagic_MolassesFanRun(void);
-void BMagic_MolassesWaveRun(void);
+void BMagic_MolassesFanUpdate(void);
+void BMagic_MolassesWaveUpdate(void);
 
 #endif

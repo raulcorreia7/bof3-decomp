@@ -228,7 +228,7 @@ MATCH static void BMagic_DispatchEffectModeAt6(void) {
 }
 
 /* func_801EF99C */
-MATCH static void BMagic_SilenceOrbitRun(void) {
+MATCH static void BMagic_SilenceOrbitUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicSilenceOrbitStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.step != 3) {

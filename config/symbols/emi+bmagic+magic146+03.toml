@@ -16,10 +16,10 @@ BMagic_NotingStart = { addr = 0x801EED18, type = "func", source = "Mode 0 start 
 Effect_NextStepOnZeroTick = { addr = 0x801EEFD0, type = "func", source = "Advances header.mode (byte 0x01) when the effect ticker (byte 0x0B) is zero in magic146 (Noting)." }
 Effect_PlayOnce = { addr = 0x801EF004, type = "func", source = "Plays the effect the target selector chose, raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic146 (Noting)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF04C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic146." }
-BMagic_NotingTargetRun = { addr = 0x801EF090, type = "func", source = "Runs the target effect's step handler in magic146 (Noting)." }
+BMagic_NotingTargetUpdate = { addr = 0x801EF090, type = "func", source = "Runs the target effect's step handler in magic146 (Noting)." }
 BMagic_NotingTargetStart = { addr = 0x801EF0D4, type = "func", source = "After its delay copies the target's pose, plays the sound and spawns three quad effects in magic146 (Noting)." }
 Effect_EndOnZeroTick = { addr = 0x801EF2A0, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the targets of the side mask in byte 0x04, lowers the active battler's ticker and clears the effect in magic146 (Noting)." }
-BMagic_NotingQuadRun = { addr = 0x801EF2FC, type = "func", source = "Runs the quad effect's mode handler in magic146 (Noting)." }
+BMagic_NotingQuadUpdate = { addr = 0x801EF2FC, type = "func", source = "Runs the quad effect's mode handler in magic146 (Noting)." }
 BMagic_NotingQuadDraw = { addr = 0x801EF340, type = "func", source = "Runs the quad effect's step handler and draws its textured quad in magic146 (Noting)." }
 BMagic_NotingQuadPlace = { addr = 0x801EF3B8, type = "func", source = "Places the quad at its offset from the target after its delay in magic146 (Noting)." }
 Effect_CountUpTimersByTwoNextStep = { addr = 0x801EF520, type = "func", source = "Counts the effect timer (byte 0x09) and counter (byte 0x0A) up by two and advances header.step (byte 0x02) when the timer reaches 16 in magic146 (Noting)." }
@@ -28,6 +28,6 @@ Effect_DrawTexturedQuad = { addr = 0x801EF604, type = "func", source = "Draws th
 BMagic_AllocEffect = { addr = 0x801EF900, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic146 (Noting)." }
 Actor_Clear = { addr = 0x801EF964, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF9B4, source = "Handlers of magic146 (Noting), run by header.mode (byte 0x01)." }
-g_BMagicNotingTargetStepHandlers = { addr = 0x801EF9B8, source = "Handlers that BMagic_NotingTargetRun runs by the step byte (header.step) in magic146." }
-g_BMagicNotingQuadModeHandlers = { addr = 0x801EF9C0, source = "Handlers that BMagic_NotingQuadRun runs by the mode byte (header.mode) in magic146." }
+g_BMagicNotingTargetStepHandlers = { addr = 0x801EF9B8, source = "Handlers that BMagic_NotingTargetUpdate runs by the step byte (header.step) in magic146." }
+g_BMagicNotingQuadModeHandlers = { addr = 0x801EF9C0, source = "Handlers that BMagic_NotingQuadUpdate runs by the mode byte (header.mode) in magic146." }
 g_BMagicNotingQuadStepHandlers = { addr = 0x801EF9C4, source = "Handlers that BMagic_NotingQuadDraw runs by the step byte (header.step) in magic146." }
