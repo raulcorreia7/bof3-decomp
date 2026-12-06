@@ -2,6 +2,8 @@
 #include "scena04_00.h"
 #include "area/map.h"
 
+static void func_801F9CFC(void);
+
 /* Spawns one actor of type 0x13 at the camera angle (angle_x, angle_y, angle_z) on layer_id. */
 #define SCENE_SPAWN_AT(angle_x, angle_y, angle_z, layer_id)                       \
     g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();                        \

@@ -9,6 +9,9 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
+static void Scene_BillboardSpawn(void);
+static void func_801F8534(void);
+
 static void          Scene_BillboardsClear(void);
 static s32           Scene_BillboardsRun(void);
 static void          func_801F85F0(s16 x, s16 y, s16 radius);

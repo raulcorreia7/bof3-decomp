@@ -72,6 +72,10 @@ MATCH static void func_801F70DC(void) {
 /* func_801F7198 */
 #include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
+static void Scene_DrawScreenTint(void);
+static void func_801F8C1C(void);
+static void func_801F8D0C(void);
+
 MATCH void func_801F71DC(void) {
     Actor* work;
 
