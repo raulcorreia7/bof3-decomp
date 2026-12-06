@@ -1,7 +1,9 @@
 /* magic161: one source file; the bytes show no boundary inside this image. */
 #include "magic161_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+static const StepHandlers5 s_BMagicTimedBlowCopyStepHandlers;
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC84 */
 MATCH static void BMagic_TimedBlowStart(void) {
@@ -51,29 +53,31 @@ MATCH static void BMagic_TimedBlowWait(void) {
     }
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
 MATCH s32 func_801EEF3C(void) {
     SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers, SELF(PartyMember)->header.mode);
 }
 
 /* func_801EEF80 */
-MATCH void BMagic_TimedBlowCopyUpdate(void) {
+MATCH static void BMagic_TimedBlowCopyUpdate(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicTimedBlowCopyStepHandlers;
+    handlers = s_BMagicTimedBlowCopyStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetDuration.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 static void BMagic_TimedBlowDrawFlash(void);
 
 /* func_801EF06C */
-MATCH void BMagic_TimedBlowCopyStrike(void) {
+MATCH static void BMagic_TimedBlowCopyStrike(void) {
     u8 count;
 
     Script_AnimStepOnce();
@@ -87,7 +91,7 @@ MATCH void BMagic_TimedBlowCopyStrike(void) {
 }
 
 /* func_801EF0E8 */
-MATCH void BMagic_TimedBlowCopyFlash(void) {
+MATCH static void BMagic_TimedBlowCopyFlash(void) {
     u8 count;
 
     count = SELF(PartyMember)->arg.count;
@@ -101,10 +105,11 @@ MATCH void BMagic_TimedBlowCopyFlash(void) {
     Script_AnimStepOnce();
 }
 
-#include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.inc.c"
 
 /* func_801EF1BC */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -141,4 +146,4 @@ MATCH static void BMagic_TimedBlowDrawFlash(void) {
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, tpage);
 }
 
-StepHandlers5 g_BMagicTimedBlowCopyStepHandlers = {{Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady, Effect_End}};
+static const StepHandlers5 s_BMagicTimedBlowCopyStepHandlers = {{Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady, Effect_End}};

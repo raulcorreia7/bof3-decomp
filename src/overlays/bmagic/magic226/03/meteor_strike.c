@@ -2,7 +2,7 @@
 #include "magic226_03.h"
 #include "sys/scene.h"
 
-#include "overlays/bmagic/shared/Effect_RunSlots.h"
+#include "overlays/bmagic/shared/Effect_RunSlots.inc.c"
 
 /* func_801EED18 */
 MATCH static void BMagic_MeteorStrikeInit(void) {
@@ -48,12 +48,12 @@ MATCH static void BMagic_MeteorStrikeInit(void) {
     g_GfxPalettePending                             = 1;
 }
 
-#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EF004 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF048 */
@@ -171,7 +171,8 @@ MATCH void Effect_SwingCameraAngle(void) {
     BMAGIC_SWING_CAMERA(60);
 }
 
-#include "overlays/bmagic/shared/Effect_StartTint.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartTint.inc.c"
 
 /* func_801EF698 */
 MATCH void BMagic_MeteorStrikeEnd(void) {
@@ -190,4 +191,4 @@ MATCH void BMagic_MeteorStrikeEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.inc.c"

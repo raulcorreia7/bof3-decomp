@@ -1,7 +1,7 @@
 /* magic223: one source file; the bytes show no boundary inside this image. */
 #include "magic223_03.h"
 
-#include "overlays/bmagic/shared/Effect_RunSlots.h"
+#include "overlays/bmagic/shared/Effect_RunSlots.inc.c"
 
 /* Starts the effect at the caster: clears the slots, spawns the driver and 48 particles and builds the two effect palette rows. */
 /* func_801EED18 */
@@ -63,7 +63,8 @@ MATCH static void BMagic_TempestStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.inc.c"
 
 /* When the effect ticker is zero, marks the hit applied and the effect playing, tells the battle UI and runs the effect player's follow-up. */
 /* func_801EEFB4 */
@@ -85,7 +86,7 @@ static void BMagic_TempestFlashDraw(void);
 static void BMagic_TempestGustDraw(void);
 
 /* func_801EF050 */
-MATCH void BMagic_TempestFlashUpdate(void) {
+MATCH static void BMagic_TempestFlashUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, step, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_TempestFlashDraw();
@@ -97,9 +98,8 @@ MATCH void BMagic_TempestFlashUpdate(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
+#include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.inc.c"
 
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EF1E8 */
@@ -234,11 +234,10 @@ MATCH static void BMagic_TempestGustDraw(void) {
 }
 
 /* func_801EFB78 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801EFBDC */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 Callback g_BMagicEffectModeHandlers[5] = {BMagic_TempestFlashUpdate, Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};

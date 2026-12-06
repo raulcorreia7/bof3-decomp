@@ -1,6 +1,8 @@
 /* magic095: one source file; the bytes show no boundary inside this image. */
 #include "magic095_03.h"
 
+static Callback D_801F0654[];
+
 static void BMagic_IceblastDrawDisc(void);
 static void BMagic_IceblastDrawSpires(void);
 static void BMagic_IceblastDrawSpiresInner(void);
@@ -126,7 +128,8 @@ MATCH static void BMagic_IceblastEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* Draws a six-row ring of semi-transparent gouraud line quads around the effect, eight steps per turn. */
 /* func_801EF1FC */
@@ -416,4 +419,4 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
     }
 }
 
-Callback D_801F0654[2] = {func_801F0070, BMagic_IceblastIceShardRun};
+static Callback D_801F0654[2] = {func_801F0070, BMagic_IceblastIceShardRun};

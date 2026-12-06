@@ -51,5 +51,4 @@ MATCH void BMagic_ReviveStart(void) {
 }
 
 /* func_801EEF5C */
-
-#include "overlays/bmagic/shared/Effect_PreparePalette.h"
+#include "overlays/bmagic/shared/Effect_PreparePalette.inc.c"

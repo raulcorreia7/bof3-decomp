@@ -1,7 +1,9 @@
 /* magic216: one source file; the bytes show no boundary inside this image. */
 #include "magic216_00.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+static void BMagic_SetTextItemName(s32 index, s32 category);
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 MATCH static void func_801EEC70(void) {
     PartyMember* work;
@@ -92,7 +94,7 @@ MATCH static void BMagic_PilferEndWhenIdle(void) {
 }
 
 /* func_801EEF98 */
-MATCH void BMagic_SetTextItemName(s32 index, s32 category) {
+MATCH static void BMagic_SetTextItemName(s32 index, s32 category) {
     switch (category & BYTE_MASK) {
         case ITEM_CATEGORY_ITEM:
         default:

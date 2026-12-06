@@ -20,7 +20,7 @@ MATCH static void BMagic_FireWhipTask(void) {
 }
 
 /* func_801EEDA0 */
-MATCH void BMagic_FireWhipStart(void) {
+MATCH static void BMagic_FireWhipStart(void) {
     PartyMember* work;
     PartyMember* battler;
     u16*         dest;
@@ -119,7 +119,8 @@ MATCH static void BMagic_FireWhipCountdown(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.inc.c"
 
 /* func_801EF128 */
 MATCH static void BMagic_FireWhipDrawRing(void) {

@@ -7,14 +7,14 @@ segments:
     align: 4
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x10, .data, accession]
   - name: main
     type: code
-    start: 0x50
-    vram: 0x801EEC50
+    start: 0x10
+    vram: 0x801EEC10
     align: 4
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x10, .rodata, accession]
       - [0x50, c, accession]
       - [0x2808, c, bmagic_accession]
       - [0x38A4, .data, bmagic_accession]

@@ -10,10 +10,8 @@ extern StepHandlers6 D_801EEC04;
 extern s16 g_ScratchPadHalves;
 extern s16 D_1F800004;
 
-/* D_801F0D1C */
-extern Callback g_BMagicSteroidsRingStepHandlers[];
 /* func_801EF3A0 */
-s32             BMagic_SteroidsPickVariant(void);
+s32 BMagic_SteroidsPickVariant(void);
 
 /* func_801F03E0 */
 void BMagic_SteroidsSpikeDraw(void);

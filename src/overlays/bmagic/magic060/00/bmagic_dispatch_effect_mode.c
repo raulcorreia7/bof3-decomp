@@ -1,5 +1,8 @@
 #include "magic060_00.h"
 
+static Callback s_BMagicIdentifyDimStepHandlers[];
+static Callback s_BMagicIdentifySquareStepHandlers[];
+
 /* func_801EFF44 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
@@ -8,13 +11,14 @@ static void BMagic_IdentifySquareDraw(void);
 
 /* func_801EFF88 */
 MATCH static void BMagic_IdentifyDimUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicIdentifyDimStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicIdentifyDimStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_IdentifyDimDraw();
     }
 }
 
-#include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_ClearTimerNextStep.inc.c"
 
 /* func_801F0030 */
 MATCH static void BMagic_IdentifyDimIn(void) {
@@ -61,7 +65,7 @@ MATCH static void BMagic_IdentifyDimDraw(void) {
 
 /* func_801F0254 */
 MATCH static void BMagic_IdentifySquareUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicIdentifySquareStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicIdentifySquareStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_IdentifySquareDraw();
     }
@@ -180,6 +184,6 @@ MATCH static void BMagic_IdentifyFadeDown(void) {
     }
 }
 
-Callback g_BMagicEffectModeHandlers[3]         = {BMagic_IdentifyDimUpdate, BMagic_IdentifySquareUpdate, BMagic_DispatchEffectStepAt11};
-Callback g_BMagicIdentifyDimStepHandlers[4]    = {Effect_ClearTimerNextStep, BMagic_IdentifyDimIn, BMagic_IdentifyDimHold, Effect_TickOnTimerZero};
-Callback g_BMagicIdentifySquareStepHandlers[4] = {BMagic_IdentifySquareWait, BMagic_IdentifySquareSpin, BMagic_IdentifySquareHold, BMagic_IdentifyEffectEnd};
+Callback        g_BMagicEffectModeHandlers[3]         = {BMagic_IdentifyDimUpdate, BMagic_IdentifySquareUpdate, BMagic_DispatchEffectStepAt11};
+static Callback s_BMagicIdentifyDimStepHandlers[4]    = {Effect_ClearTimerNextStep, BMagic_IdentifyDimIn, BMagic_IdentifyDimHold, Effect_TickOnTimerZero};
+static Callback s_BMagicIdentifySquareStepHandlers[4] = {BMagic_IdentifySquareWait, BMagic_IdentifySquareSpin, BMagic_IdentifySquareHold, BMagic_IdentifyEffectEnd};

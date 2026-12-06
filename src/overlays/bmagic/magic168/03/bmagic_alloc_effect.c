@@ -2,7 +2,6 @@
 #include "magic168_03.h"
 
 /* func_801EFFFC */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-#include "overlays/bmagic/shared/Effect_SparkleClear.h"
+#include "overlays/bmagic/shared/Effect_SparkleClear.inc.c"

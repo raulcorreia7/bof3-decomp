@@ -2,10 +2,7 @@
 #include "magic053_03.h"
 
 /* func_801EF7E0 */
-
-#include "overlays/bmagic/shared/Effect_DrawShadedDisc.h"
-
-#include "overlays/bmagic/shared/BMagic_DrawDarkRing.h"
+#include "overlays/bmagic/shared/BMagic_DrawDiscs.inc.c"
 
 /* func_801EFD50 */
 MATCH void BMagic_DispatchEffectModeAt6(void) {

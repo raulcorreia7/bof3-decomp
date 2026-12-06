@@ -1,6 +1,8 @@
 /* magic046: one source file; the bytes show no boundary inside this image. */
 #include "magic046_03.h"
 
+static const StepHandlers3 D_801EEC1C;
+
 static void BMagic_FirebreathBreathStart(void);
 static void BMagic_FirebreathBreathMoteUpdate(void);
 static void BMagic_FirebreathBreathMoteSetMatrix();
@@ -50,10 +52,10 @@ MATCH static void BMagic_FirebreathBreathStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEF70 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFB4 */
@@ -66,7 +68,7 @@ MATCH static void BMagic_FirebreathBreathUpdate(void) {
 }
 
 /* func_801EF014 */
-MATCH void BMagic_FirebreathBreathPlace(void) {
+MATCH static void BMagic_FirebreathBreathPlace(void) {
     PartyMember* work;
     PartyMember* actor;
     s32          z;
@@ -110,7 +112,7 @@ MATCH static void BMagic_FirebreathBreathSpawnMotes(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.inc.c"
 
-#include "overlays/bmagic/shared/Effect_DispatchStep.h"
+#include "overlays/bmagic/shared/Effect_DispatchStep.inc.c"
 
 /* func_801EF250 */
 MATCH static void BMagic_FirebreathBreathEnemyStart(void) {
@@ -145,7 +147,7 @@ MATCH static void BMagic_FirebreathBreathMoteUpdate(void) {
 }
 
 /* func_801EF3B8 */
-MATCH void BMagic_FirebreathBreathMoteStart(void) {
+MATCH static void BMagic_FirebreathBreathMoteStart(void) {
     PartyMember* member;
     PartyMember* actor;
     s32          angle;
@@ -184,7 +186,7 @@ MATCH void BMagic_FirebreathBreathMoteStart(void) {
 }
 
 /* func_801EF540 */
-MATCH void BMagic_FirebreathBreathMoteFlow(void) {
+MATCH static void BMagic_FirebreathBreathMoteFlow(void) {
     s32 angle;
     s32 phase;
     u8  count;
@@ -205,7 +207,7 @@ MATCH void BMagic_FirebreathBreathMoteFlow(void) {
 }
 
 /* func_801EF660 */
-MATCH void BMagic_FirebreathBreathMoteFade(void) {
+MATCH static void BMagic_FirebreathBreathMoteFade(void) {
     s32 angle;
     s32 phase;
     u8  timer_next;
@@ -312,7 +314,7 @@ MATCH static void BMagic_FirebreathBreathMoteDrawFlare(void) {
 }
 
 /* func_801EFED0 */
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-StepHandlers3 D_801EEC1C = {{BMagic_FirebreathBreathMoteStart, BMagic_FirebreathBreathMoteFlow, BMagic_FirebreathBreathMoteFade}};
+static const StepHandlers3 D_801EEC1C = {{BMagic_FirebreathBreathMoteStart, BMagic_FirebreathBreathMoteFlow, BMagic_FirebreathBreathMoteFade}};

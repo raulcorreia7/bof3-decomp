@@ -1,9 +1,9 @@
 /* magic073: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic073_03.h"
 
-#include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.h"
+#include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SpawnTargetFades.h"
+#include "overlays/bmagic/shared/Effect_SpawnTargetFades.inc.c"
 
 static void BMagic_VitalizeSpawn(void);
 static void BMagic_VitalizeEnd(void);
@@ -51,7 +51,7 @@ MATCH static void BMagic_VitalizeEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFF4 */
-MATCH void BMagic_VitalizeRunStep(void) {
+MATCH static void BMagic_VitalizeRunStep(void) {
     StepHandlers6 handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicVitalizeRunStepHandlers, header.step);

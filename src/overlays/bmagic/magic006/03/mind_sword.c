@@ -1,6 +1,10 @@
 /* magic006: one source file; the bytes show no boundary inside this image. */
 #include "magic006_03.h"
 
+static const StepHandlers6 s_BMagicMindSwordBladeStepHandlers;
+static const StepHandlers3 s_BMagicMindSwordSparkStepHandlers;
+static const StepHandlers4 s_BMagicMindSwordFlashStepHandlers;
+
 static void BMagic_MindSwordStart(void);
 static void BMagic_MindSwordSparkDraw(void);
 static void BMagic_MindSwordFlashDraw(void);
@@ -30,17 +34,17 @@ MATCH static void BMagic_MindSwordStart(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEE04 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE48 */
-MATCH void BMagic_MindSwordBladeUpdate(void) {
+MATCH static void BMagic_MindSwordBladeUpdate(void) {
     StepHandlers6 handlers;
 
-    handlers = g_BMagicMindSwordBladeStepHandlers;
+    handlers = s_BMagicMindSwordBladeStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -53,7 +57,7 @@ MATCH void BMagic_MindSwordBladeUpdate(void) {
 }
 
 /* func_801EEF28 */
-MATCH void BMagic_MindSwordBladeAppear(void) {
+MATCH static void BMagic_MindSwordBladeAppear(void) {
     PartyMember* battler;
     u8           value;
 
@@ -76,7 +80,7 @@ MATCH void BMagic_MindSwordBladeAppear(void) {
 }
 
 /* func_801EF04C */
-MATCH void BMagic_MindSwordBladeSpin(void) {
+MATCH static void BMagic_MindSwordBladeSpin(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer;
 
@@ -90,7 +94,7 @@ MATCH void BMagic_MindSwordBladeSpin(void) {
     }
 }
 
-MATCH void func_801EF0B8(void) {
+MATCH static void func_801EF0B8(void) {
     PartyMember* work;
 
     work            = SELF(PartyMember);
@@ -102,7 +106,7 @@ MATCH void func_801EF0B8(void) {
 }
 
 /* func_801EF118 */
-MATCH void BMagic_MindSwordBladeFly(void) {
+MATCH static void BMagic_MindSwordBladeFly(void) {
     PartyMember* actor;
     VECTOR       pos;
     s32          diff;
@@ -133,7 +137,7 @@ MATCH void BMagic_MindSwordBladeFly(void) {
 }
 
 /* func_801EF298 */
-MATCH void BMagic_MindSwordBladeBurst(void) {
+MATCH static void BMagic_MindSwordBladeBurst(void) {
     u8 slot;
     u8 i;
 
@@ -300,10 +304,10 @@ MATCH static void BMagic_MindSwordBladeDraw(void) {
 }
 
 /* func_801F0064 */
-MATCH void BMagic_MindSwordSparkUpdate(void) {
+MATCH static void BMagic_MindSwordSparkUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicMindSwordSparkStepHandlers;
+    handlers = s_BMagicMindSwordSparkStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -312,7 +316,7 @@ MATCH void BMagic_MindSwordSparkUpdate(void) {
 }
 
 /* func_801F0100 */
-MATCH void BMagic_MindSwordSparkStart(void) {
+MATCH static void BMagic_MindSwordSparkStart(void) {
     PartyMember* actor;
     PartyMember* work;
     s16*         angle_cell;
@@ -336,7 +340,7 @@ MATCH void BMagic_MindSwordSparkStart(void) {
 }
 
 /* func_801F020C */
-MATCH void BMagic_MindSwordSparkGrow(void) {
+MATCH static void BMagic_MindSwordSparkGrow(void) {
     u8 counter;
 
     if (g_FrameCount & 0x1) {
@@ -350,7 +354,7 @@ MATCH void BMagic_MindSwordSparkGrow(void) {
 }
 
 /* func_801F0290 */
-MATCH void Effect_CountDownTimer(void) {
+MATCH static void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(8);
 }
 
@@ -380,15 +384,15 @@ MATCH static void BMagic_MindSwordSparkDraw(void) {
 }
 
 /* func_801F04F4 */
-MATCH void BMagic_MindSwordFlashUpdate(void) {
+MATCH static void BMagic_MindSwordFlashUpdate(void) {
     StepHandlers4 handlers;
 
-    handlers = g_BMagicMindSwordFlashStepHandlers;
+    handlers = s_BMagicMindSwordFlashStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_RUNNING(BMagic_MindSwordFlashDraw);
 }
 
-MATCH void func_801F05A4(void) {
+MATCH static void func_801F05A4(void) {
     PartyMember* src;
 
     src                            = g_Battle.selected_actor;
@@ -400,21 +404,23 @@ MATCH void func_801F05A4(void) {
 }
 
 /* func_801F05F4 */
-MATCH void BMagic_MindSwordFlashGrow(void) {
+MATCH static void BMagic_MindSwordFlashGrow(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(arg.count, 4, 16);
 }
 
-#include "overlays/bmagic/shared/Effect_NextStepOnLastTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_NextStepOnLastTick.inc.c"
 
-MATCH void Effect_TickOnTimerZero_801F0684(void) {
+MATCH static void Effect_TickOnTimerZero_801F0684(void) {
     PartyMember* work;
 
     BMAGIC_TICK_ON_TIMER_ZERO(EFFECT_TIMER_TICK);
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801F0790 */
 MATCH static void BMagic_MindSwordFlashDraw(void) {
@@ -448,7 +454,7 @@ MATCH static void BMagic_MindSwordFlashDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-StepHandlers6 g_BMagicMindSwordBladeStepHandlers = {
+static const StepHandlers6 s_BMagicMindSwordBladeStepHandlers = {
     {BMagic_MindSwordBladeAppear, BMagic_MindSwordBladeSpin, func_801EF0B8, BMagic_MindSwordBladeFly, BMagic_MindSwordBladeBurst, Effect_TickOnTimerZero}};
-StepHandlers3 g_BMagicMindSwordSparkStepHandlers = {{BMagic_MindSwordSparkStart, BMagic_MindSwordSparkGrow, Effect_CountDownTimer}};
-StepHandlers4 g_BMagicMindSwordFlashStepHandlers = {{func_801F05A4, BMagic_MindSwordFlashGrow, Effect_NextStepOnLastTick, Effect_TickOnTimerZero_801F0684}};
+static const StepHandlers3 s_BMagicMindSwordSparkStepHandlers = {{BMagic_MindSwordSparkStart, BMagic_MindSwordSparkGrow, Effect_CountDownTimer}};
+static const StepHandlers4 s_BMagicMindSwordFlashStepHandlers = {{func_801F05A4, BMagic_MindSwordFlashGrow, Effect_NextStepOnLastTick, Effect_TickOnTimerZero_801F0684}};

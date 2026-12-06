@@ -64,12 +64,12 @@ MATCH static void BMagic_NotingStart(void) {
     g_GfxPalettePending                              = 1;
 }
 
-#include "overlays/bmagic/shared/Effect_NextStepOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_NextStepOnZeroTick.inc.c"
 
-#include "shared/Effect_PlayOnce.h"
+#include "shared/Effect_PlayOnce.inc.c"
 
 /* func_801EF04C */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF090 */
@@ -112,7 +112,8 @@ MATCH static void BMagic_NotingTargetStart(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_EndOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_EndOnZeroTick.inc.c"
 
 /* func_801EF2FC */
 MATCH static void BMagic_NotingQuadUpdate(void) {
@@ -150,7 +151,8 @@ MATCH static void BMagic_NotingQuadPlace(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.inc.c"
 
 /* func_801EF58C */
 MATCH static void BMagic_NotingQuadEnd(void) {

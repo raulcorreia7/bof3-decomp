@@ -8,10 +8,6 @@
 /* Effect_TickOnTimerZero lowers the counter (byte 0x09) by 2 per frame. */
 #define EFFECT_TIMER_TICK 2
 
-/* D_801F0B7C */
-extern Callback   g_BMagicMagicBallCoreStepHandlers[];
-/* D_801F0B90 */
-extern Callback   g_BMagicMagicBallTrailStepHandlers[];
 /* D_801F0B9C */
 extern BMagicTint g_BMagicMagicBallTrailTints[];
 

@@ -1,7 +1,7 @@
 /* magic038: one source file; the bytes show no boundary inside this image. */
 #include "magic038_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
 MATCH static void BMagic_WarShoutStart(void) {
@@ -215,7 +215,8 @@ MATCH static void BMagic_WarShoutMoteFade(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 /* func_801EF8B8 */
 MATCH static void BMagic_DispatchEffectStepAt11(void) {

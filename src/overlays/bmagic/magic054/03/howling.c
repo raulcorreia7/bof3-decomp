@@ -2,7 +2,7 @@
 #include "magic054_03.h"
 
 /* func_801EEC2C */
-MATCH void BMagic_HowlingTask(void) {
+MATCH static void BMagic_HowlingTask(void) {
     StepHandlers4 table;
 
     table = g_BMagicHowlingStepHandlers;
@@ -82,18 +82,18 @@ MATCH static void BMagic_HowlingStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_Hit.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_Hit.inc.c"
 
-#include "shared/Effect_StartPlaying.h"
+#include "shared/Effect_StartPlaying.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.h"
+#include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.inc.c"
 
 /* func_801EF158 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF19C */
-MATCH void BMagic_HowlingChildUpdate(void) {
+MATCH static void BMagic_HowlingChildUpdate(void) {
     StepHandlers6 handlers;
 
     handlers = g_BMagicHowlingChildStepHandlers;
@@ -183,4 +183,4 @@ MATCH static void BMagic_HowlingChildEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+#include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"

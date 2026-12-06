@@ -35,5 +35,5 @@ BMagic_BarrierSparkWait = { addr = 0x801F0100, type = "func", source = "Counts d
 BMagic_BarrierSparkFall = { addr = 0x801F0154, type = "func", source = "Moves the spark along z by its speed, clears the effect when it has gone far enough in magic086 (Barrier)." }
 BMagic_BarrierSparkDraw = { addr = 0x801F01A8, type = "func", source = "Draws the spark as one additive Gouraud line in magic086 (Barrier)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0354, source = "Handlers of magic086 (Barrier), run by header.mode (byte 0x01)." }
-g_BMagicBarrierDiscStepHandlers = { addr = 0x801F0360, source = "Handlers that BMagic_BarrierDiscUpdate runs by the step byte (header.step) in magic086." }
-g_BMagicBarrierRingStepHandlers = { addr = 0x801F036C, source = "Handlers that BMagic_BarrierRingUpdate runs by the step byte (header.step) in magic086." }
+s_BMagicBarrierDiscStepHandlers = { addr = 0x801F0360, source = "Handlers that BMagic_BarrierDiscUpdate runs by the step byte (header.step) in magic086." }
+s_BMagicBarrierRingStepHandlers = { addr = 0x801F036C, source = "Handlers that BMagic_BarrierRingUpdate runs by the step byte (header.step) in magic086." }

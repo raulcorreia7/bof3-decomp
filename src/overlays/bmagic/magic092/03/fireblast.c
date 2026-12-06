@@ -126,7 +126,8 @@ MATCH void BMagic_FireblastTargetHit(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StepOnOwnTickFlag.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StepOnOwnTickFlag.inc.c"
 
 /* func_801EF388 */
 MATCH void BMagic_FireblastTargetEnd(void) {
@@ -151,4 +152,4 @@ MATCH void BMagic_FireblastTargetEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"

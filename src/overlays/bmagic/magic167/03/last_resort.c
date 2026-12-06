@@ -1,7 +1,7 @@
 /* magic167: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic167_03.h"
 
-#include "overlays/bmagic/shared/Effect_DispatchMode.h"
+#include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
 /* Copies the selected battler's pose into the effect. */
 /* func_801EEC94 */
@@ -46,5 +46,4 @@ MATCH static void BMagic_LastResortStart(void) {
 }
 
 /* func_801EEE88 */
-
-#include "overlays/bmagic/shared/Effect_PreparePalette.h"
+#include "overlays/bmagic/shared/Effect_PreparePalette.inc.c"

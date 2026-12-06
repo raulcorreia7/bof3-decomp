@@ -32,19 +32,16 @@ extern s32         D_801EC364;
 extern s32         D_801EC368;
 extern s32         D_801EC36C;
 
-/* D_801EEC10 */
-extern StepHandlers5 g_BMagicAccessionSoloStepHandlers;
-/* D_801EEC24 */
-extern StepHandlers5 g_BMagicAccessionMergeStepHandlers;
-
-/* D_801EEC38 */
-extern StepHandlers6 g_BMagicAccessionSequenceStepHandlers;
 /* func_800A68A4 */
-void                 Battle_EnterDragonForm(void);
-void                 func_801DE190(u8 slot);
-void                 func_801DE1B0(u8 slot);
+void Battle_EnterDragonForm(void);
+
+/* func_801DE190 */
+void func_801DE190(u8 slot);
+
+/* func_801DE1B0 */
+void func_801DE1B0(u8 slot);
 /* func_801F14D0 */
-void                 BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
+void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
 
 /* D_801F24B8 */
 extern Callback g_BMagicAccessionDomeStepHandlers[];
@@ -58,19 +55,6 @@ extern Callback g_BMagicAccessionBandStepHandlers[];
 /* D_801F250C */
 extern Callback g_BMagicAccessionGlowStepHandlers[];
 
-void BMagic_AccessionCastStart(void);
-void BMagic_AccessionCastWait(void);
-void BMagic_AccessionSoloLoad(void);
-void BMagic_AccessionSoloShow(void);
-void BMagic_AccessionTransformEnd(void);
-void BMagic_AccessionMerge(void);
-void BMagic_AccessionMergeLoad(void);
-void BMagic_AccessionSequenceEnd(void);
-void BMagic_AccessionSequenceSpawnBand(void);
-void BMagic_AccessionSequenceSpawnDome(void);
-void BMagic_AccessionSequenceSpawnGlow(void);
-void BMagic_AccessionSequenceWait(void);
-void func_801EFD80(void);
 void BMagic_AccessionDomeDim(void);
 void BMagic_AccessionDomeEnd(void);
 void BMagic_AccessionDomeGrow(void);

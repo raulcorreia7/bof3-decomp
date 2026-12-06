@@ -1,7 +1,10 @@
 /* magic130: one source file; the bytes show no boundary inside this image. */
 #include "magic130_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+static Callback s_BMagicVenomSpriteStepHandlers[];
+static Callback s_BMagicVenomRingStepHandlers[];
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
 MATCH static void BMagic_VenomStart(void) {
@@ -39,18 +42,18 @@ MATCH static void BMagic_VenomStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
 }
 
-#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEED4 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF18 */
 MATCH static void BMagic_VenomSpriteUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    g_BMagicVenomSpriteStepHandlers[SELF(PartyMember)->header.step]();
+    s_BMagicVenomSpriteStepHandlers[SELF(PartyMember)->header.step]();
     if ((SELF(PartyMember)->header.flags & ACTOR_FLAG_IN_USE) && (SELF(PartyMember)->header.step != 0)) {
         Area_AddGridActor();
     }
@@ -108,7 +111,8 @@ MATCH static void BMagic_VenomSpriteShadeUp(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTimerStep.inc.c"
 
 MATCH void func_801EF1E0(void) {
     SELF(PartyMember)->unk_5D -= 8;
@@ -122,7 +126,7 @@ MATCH void func_801EF1E0(void) {
 
 /* func_801EF284 */
 MATCH static void BMagic_VenomRingUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicVenomRingStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicVenomRingStepHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_VenomRingDrawFan();
@@ -156,7 +160,8 @@ MATCH static void Effect_CountDownTimerStep_801EF42C(void) {
     BMAGIC_COUNT_DOWN_TIMER_STEP();
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownAndEnd.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownAndEnd.inc.c"
 
 /* func_801EF4D4 */
 MATCH static void BMagic_VenomRingDrawFan(void) {
@@ -214,5 +219,5 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
     }
 }
 
-Callback g_BMagicVenomSpriteStepHandlers[4] = {BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp, Effect_CountDownTimerStep, func_801EF1E0};
-Callback g_BMagicVenomRingStepHandlers[4]   = {BMagic_VenomRingStart, BMagic_VenomRingGrow, Effect_CountDownTimerStep_801EF42C, Effect_CountDownAndEnd};
+static Callback s_BMagicVenomSpriteStepHandlers[4] = {BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp, Effect_CountDownTimerStep, func_801EF1E0};
+static Callback s_BMagicVenomRingStepHandlers[4]   = {BMagic_VenomRingStart, BMagic_VenomRingGrow, Effect_CountDownTimerStep_801EF42C, Effect_CountDownAndEnd};

@@ -95,7 +95,8 @@ MATCH void BMagic_WallOfFireTargetHit(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StepOnOwnTickFlag.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StepOnOwnTickFlag.inc.c"
 
 /* func_801EF154 */
 MATCH void BMagic_WallOfFireTargetEnd(void) {
@@ -113,4 +114,4 @@ MATCH void BMagic_WallOfFireTargetEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"

@@ -19,13 +19,9 @@ void BMagic_DispatchEffectModeAt6(void);
 /* func_801F01C0 */
 void BMagic_LavaburstRecordDraw(void);
 
-/* D_801EEC04 */
-extern StepHandlers3 g_BMagicLavaburstStepHandlers;
-
 /* D_801F0554 */
 extern Callback g_BMagicLavaburstChildStepHandlers[];
 
-void BMagic_LavaburstStart(void);
 void Effect_RequestTargetOnTimerZero(void);
 void BMagic_LavaburstChildEnd(void);
 void BMagic_LavaburstChildLaunch(void);

@@ -2,7 +2,7 @@
 #include "magic102_03.h"
 #include <inline_c.h>
 
-#include "overlays/bmagic/shared/func_801EEC14.h"
+#include "overlays/bmagic/shared/func_801EEC14.inc.c"
 
 static s32 func_801F0ADC(s32 x, s32 y);
 

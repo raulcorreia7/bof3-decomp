@@ -2,8 +2,7 @@
 #include "magic073_03.h"
 
 /* func_801F03E8 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F0454 */
 MATCH void BMagic_VitalizeEffectClear(void) {

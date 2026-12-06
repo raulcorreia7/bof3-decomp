@@ -1,10 +1,12 @@
 /* magic062: code that recurs in other battle magic overlays. */
 #include "magic062_03.h"
+
+static void     BMagic_CelerityAddStat(s32 stat_index);
+static Callback s_BMagicCelerityAuraStepHandlers[];
 #include "menu/clock.h"
 
 /* func_801EEF68 */
-
-#include "overlays/bmagic/shared/Effect_BrightenPalette.h"
+#include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
 /* func_801EF078 */
 MATCH static void Effect_NextStep(void) {
@@ -50,7 +52,7 @@ MATCH static void BMagic_CelerityEnd(void) {
 }
 
 /* func_801EF2F0 */
-MATCH void BMagic_CelerityAddStat(s32 stat) {
+MATCH static void BMagic_CelerityAddStat(s32 stat) {
     s16 change;
     s32 delta;
 
@@ -74,18 +76,18 @@ MATCH void BMagic_CelerityAddStat(s32 stat) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF4C4 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_CelerityAuraDrawSpokes();
 static void BMagic_CelerityAuraDrawRing(void);
 
 /* func_801EF508 */
-MATCH void BMagic_CelerityAuraUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicCelerityAuraStepHandlers, SELF(PartyMember)->header.step);
+MATCH static void BMagic_CelerityAuraUpdate(void) {
+    SYS_DISPATCH_BYTE(s_BMagicCelerityAuraStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
         BMagic_CelerityAuraDrawSpokes();
@@ -97,9 +99,8 @@ MATCH void BMagic_CelerityAuraUpdate(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.h"
+#include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.inc.c"
 
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EF678 */
@@ -179,16 +180,16 @@ MATCH static void BMagic_CelerityAuraDrawRing(void) {
 }
 
 /* func_801EFBBC */
-MATCH void BMagic_DispatchEffectStepAt5(void) {
+MATCH static void BMagic_DispatchEffectStepAt5(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), step, g_Self);
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountDownAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_LaunchFromRing.h"
+#include "overlays/bmagic/shared/Effect_LaunchFromRing.inc.c"
 
-MATCH void func_801EFD80(void) {
+MATCH static void func_801EFD80(void) {
     s32          timer;
     s32          vel;
     PartyMember* task;
@@ -215,7 +216,7 @@ MATCH void func_801EFD80(void) {
     }
 }
 
-MATCH void func_801EFE74(void) {
+MATCH static void func_801EFE74(void) {
     s32          timer;
     s32          vel;
     PartyMember* task;
@@ -238,6 +239,6 @@ MATCH void func_801EFE74(void) {
     }
 }
 
-Callback g_BMagicEffectModeHandlers[2]       = {BMagic_CelerityAuraUpdate, BMagic_DispatchEffectStepAt5};
-Callback g_BMagicCelerityAuraStepHandlers[9] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero,   Effect_CountDownAndStep, Effect_LaunchFromRing, func_801EFD80,
-                                                func_801EFE74,         BMagic_SteroidsSpikeSpin,       BMagic_SteroidsSpikeOrbit};
+Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_CelerityAuraUpdate, BMagic_DispatchEffectStepAt5};
+static Callback s_BMagicCelerityAuraStepHandlers[9] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero,   Effect_CountDownAndStep, Effect_LaunchFromRing, func_801EFD80,
+                                                       func_801EFE74,         BMagic_SteroidsSpikeSpin,       BMagic_SteroidsSpikeOrbit};
