@@ -22,8 +22,8 @@ pages.
    only through `tools/setup.sh`. Never commit `inputs/` media.
 4. Header, target-map, layout and compiler-config changes need the owner's instruction or a task
    `writes` list that names the path.
-5. Commit headers are `type(scope): subject`, imperative, lowercase start, no final period. Never
-   amend, force-push or rewrite shared history.
+5. Never amend, force-push, rebase or rewrite shared history. CI rejects a pull request title or body
+   that breaks the [template](.github/PULL_REQUEST_TEMPLATE.md) or names a tool.
 6. Names come from facts ([evidence](docs/conventions.md#evidence)). With no fact keep the address
    name (`func_<ADDR>`, `unk_<OFF>`); never derive a name from an offset, a width, a count or a tool.
 7. Keep tests to a minimum: byte-identity gates and risky pure transforms. Run the checks the task
@@ -35,7 +35,7 @@ pages.
 
 ## Before a push
 
-- One worktree per task ([worktrees](tools/README.md#worktrees)); rebase on `main` before each push.
+- One worktree per task ([worktrees](tools/README.md#worktrees)).
 - Merge `main` right before opening the pull request, so the gate and the diff run on the current base.
 - `meson compile -C build/meson format`, then `pre-push` ([checks](tools/README.md#pre-push)).
 - `config/symbols/<image>.toml` holds one image's table; `tools/setup.sh` installs the merge driver that unions rows in address order.

@@ -36,6 +36,5 @@ list it in the pull request under `needs:` and leave the code as it is.
 - Touch `src/overlays/scenario`, `src/overlays/boss`, a `NON_MATCHING` draft, or a function a match
   lane claims (`~/.cache/bof3-swarm/claims`).
 - Amend, force-push, rebase, or close a pull request. `rm` under `build/`. Delete outside your worktree.
-- Put a model or tool name, or `Co-authored-by`, in a commit or pull request.
 
 Commit as `git -c user.name='Raúl Correia' -c user.email=19838093+raulcorreia7@users.noreply.github.com`.

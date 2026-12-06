@@ -13,7 +13,6 @@ Rules (each one exists because breaking it cost the project before):
 - Never edit existing `config/attempts*` rows; append, and take main's version on a conflict.
 - Stop a process only by its exact PID. The shell is zsh with noclobber: write logs with `>|`.
 - Commit as `git -c user.name='Raúl Correia' -c user.email='19838093+raulcorreia7@users.noreply.github.com'`.
-  No model or tool names and no Co-authored-by trailers in commits or PRs.
 - Code rules: ~/projects/bof3/decomp/AGENTS.md, .agents/skills/decomp/SKILL.md,
   references/refactor.md and docs/conventions.md. A comment is one line, what not how; keep the
   game's own comments.
