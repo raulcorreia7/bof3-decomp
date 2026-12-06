@@ -1,6 +1,8 @@
 /* magic132: one source file; the bytes show no boundary inside this image. */
 #include "magic132_03.h"
 
+static Callback s_BMagicDoomBreathOrbStepHandlers[];
+
 #include "overlays/bmagic/shared/func_801EEC18.inc.c"
 
 /* func_801EEC88 */
@@ -79,7 +81,7 @@ static void BMagic_DoomBreathOrbDrawGlow(void);
 
 /* func_801EF158 */
 MATCH static void BMagic_DoomBreathOrbUpdate(void) {
-    g_BMagicDoomBreathOrbStepHandlers[SELF(PartyMember)->header.step]();
+    s_BMagicDoomBreathOrbStepHandlers[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if (SELF(PartyMember)->header.step >= 2) {
             SELF(PartyMember)->timer += 1;
@@ -296,4 +298,4 @@ MATCH static void BMagic_DoomBreathOrbDrawGlow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
-Callback g_BMagicDoomBreathOrbStepHandlers[5] = {BMagic_DoomBreathOrbLaunch, func_801EF324, BMagic_DoomBreathOrbGrow, BMagic_DoomBreathOrbShrink, BMagic_DoomBreathOrbEnd};
+static Callback s_BMagicDoomBreathOrbStepHandlers[5] = {BMagic_DoomBreathOrbLaunch, func_801EF324, BMagic_DoomBreathOrbGrow, BMagic_DoomBreathOrbShrink, BMagic_DoomBreathOrbEnd};
