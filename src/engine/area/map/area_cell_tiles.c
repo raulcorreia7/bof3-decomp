@@ -585,12 +585,13 @@ MATCH void Area_DrawQuad(ScenePart* parts, s32 origin_x, s32 origin_y) {
 /* Draws the shadowed sprite pairs of the field object at obj, positioned from the (x, y) map cell. */
 #ifdef NON_MATCHING
 NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
-    s32       depth;
-    s32       flag;
-    s32       order;
-    s32       index;
-    s32       tpage;
-    u8        shade;
+    s32 depth;
+    s32 flag;
+    s32 order;
+    s32 index;
+    s32 tpage;
+    /* FAKE: the reused colour byte goes to global allocation after this block-local byte takes v0; 73 rows without the pin, 57 with. */
+    FAKE_REG(u8, shade, "v1");
     u8        value;
     s32       part;
     s32       j;
@@ -600,6 +601,11 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
     POLY_FT4* p;
     u8*       top;
     u8*       bottom;
+    u8*       tops;
+    s32       base;
+    u16*      row_x;
+    u16*      row_y;
+    u16       vy;
 
     if ((*(u32*)obj >> 28) != 0) {
         order = 6;
@@ -612,11 +618,10 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
     z                                 = (s16) - ((s16)Area_HeightSample((x - 1) << 0x10, y << 0x10) / 2);
     screen                            = D_1F800034;
     g_ScratchPad.cells.words[2]       = z;
-    /* FAKE: keeps the scratchpad stores in source order ahead of the vz pairs; pure C best 140 rows, 125 with the three barriers. */
-    FAKE_BARRIER();
+    vy                                = g_ScratchPad.cells.words[1];
     g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = *(s32*)(g_ScratchPad.cells.bytes);
-    FAKE_BARRIER();
-    g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = g_ScratchPad.cells.words[1];
+    g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = vy;
+    /* FAKE: keeps the vz pairs behind the vx and vy stores; pure C lifts them to the top of the block. */
     FAKE_BARRIER();
     g_ScratchPadVectors[1].vz = g_ScratchPadVectors[3].vz = z;
     g_ScratchPadVectors[0].vz = g_ScratchPadVectors[2].vz = z - D_8017F880[index];
@@ -624,9 +629,11 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
     if (((u16)(screen[0] + 0x50) < 0x1E1U) && (D_1F800034[3] >= -0x14) && (D_1F800034[1] < 0x105)) {
         for (part = 0; part < g_SpriteCellPartCounts[index]; part++) {
             j      = 0;
-            bottom = &((u8*)g_SpriteCellBottomV)[index * 2];
+            tops   = (u8*)g_SpriteCellTopV;
+            base   = index * 2;
+            bottom = &((u8*)g_SpriteCellBottomV)[base];
             prim   = (POLY_FT4*)g_GfxPrimCursor;
-            top    = &((u8*)g_SpriteCellTopV)[index * 2];
+            top    = (u8*)(base + tops);
             for (; j < 2; j++) {
                 p = &prim[j];
                 SetPolyFT4(p);
@@ -643,7 +650,7 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
                 p->v0 = p->v1 = value;
                 shade         = *bottom;
                 value         = GFX_COLOR_NEUTRAL;
-                setRGB0(p, value, value, value);
+                p->r0 = p->g0 = p->b0 = value;
                 p->v2 = p->v3 = shade;
                 p->clut       = (((u8*)g_SpriteCellCluts)[index] >> 4) | 0x78C0;
                 tpage         = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
@@ -652,12 +659,15 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
                 bottom++;
                 top++;
             }
+            row_x = (u16*)D_8017F7A8 + (base + index) * 2;
+            row_y = (u16*)D_8017F814 + (base + index) * 2;
+            j     = base;
             for (j = 0; j < 4; j++) {
-                g_ScratchPadVectors[j].vx = ((u16(*)[6])D_8017F7A8)[index][part * 2 + (j >> 1)] + *(s32*)(g_ScratchPad.cells.bytes);
-                g_ScratchPadVectors[j].vy = ((u16(*)[6])D_8017F814)[index][part * 2 + (j >> 1)] + g_ScratchPad.cells.words[1];
+                g_ScratchPadVectors[j].vx = row_x[part * 2 + (j >> 1)] + *(s32*)(g_ScratchPad.cells.bytes);
+                g_ScratchPadVectors[j].vy = row_y[part * 2 + (j >> 1)] + g_ScratchPad.cells.words[1];
             }
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (s32*)&prim[0].x0, (s32*)&prim[0].x1, (s32*)&p->x0, (s32*)&p->x1, &depth,
-                          &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (s32*)&prim[0].x0, (s32*)&prim[0].x1, (s32*)&prim[1].x0,
+                          (s32*)&prim[1].x1, &depth, &flag);
         }
     }
 }
