@@ -93,7 +93,7 @@ procedure; [matching](../../../../docs/matching.md) holds the markers, tactics t
 
 7. **Accept.** Replace the draft with a plain `MATCH` definition, or `HAND_ASM` for authored
    assembly, and name it from evidence or keep `func_<ADDR>`
-   ([natural names](name.md#natural-names)). After three structurally different tries keep the
+   ([names](../../../../docs/naming.md#names)). After three structurally different tries keep the
    closest draft under `NON_MATCHING` and append a row with `tools/attempts.py add` (the form
    reached, the first differing instruction). Then `format` and `pre-push` decide
    ([gates](../../../../tools/README.md#pre-push)).
@@ -103,10 +103,9 @@ procedure; [matching](../../../../docs/matching.md) holds the markers, tactics t
 - The gate ran on this exact head, after the last commit, on the current base.
 - The attempts files keep every row they had.
 - No `config/**/splat.yaml`, header, target-map or compiler-config edit unless the task's `writes`
-  list names it; otherwise a `needs: config` line ([rule 4](../../../../AGENTS.md#standing-rules)).
+  list names it; otherwise a `needs: config` line.
 - The report names a function only when it matched; a miss is an escalation.
-- The diff against the base holds only the granted paths and no body that already landed on `main`
-  ([rule 1](../../../../AGENTS.md#standing-rules)).
+- The diff against the base holds only the granted paths and no body that already landed on `main`.
 - A type or prototype lives in its owner header, once ([layout](../../../../docs/layout.md)).
 
 ## Forms that broke ties

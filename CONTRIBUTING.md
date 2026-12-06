@@ -49,26 +49,15 @@ is `exe+slus_004_22`). This walkthrough needs a built checkout ([check](README.m
    `meson compile -C build/meson check-emi+etc+commu01+07`. `: OK` is the acceptance
    ([markers](docs/matching.md#markers-and-unmatched-bodies)).
 
-7. **Gate and commit.** `meson compile -C build/meson format pre-push` must pass. The commit form is
-   in [AGENTS: standing rules](AGENTS.md#standing-rules); fill the
+7. **Gate and commit.** `meson compile -C build/meson format pre-push` must pass
+   ([checks](tools/README.md#pre-push); without a disc Meson has no `check` and `pre-push` skips it).
+   Commit as `type(scope): subject`, without trailers, and fill the
    [pull request template](.github/PULL_REQUEST_TEMPLATE.md).
-
-## Before you open a pull request
-
-`pre-push` runs every check, one line each, with a log per check in `build/pre-push/`. The full list,
-with what fails each and whether it needs the disc or the compiler, is
-[tools: pre-push](tools/README.md#pre-push). Without a disc Meson has no `check`, so `pre-push` skips
-it. A docs-only change runs the format checks only.
-
-```sh
-meson compile -C build/meson format pre-push    # or tools/pre_push.sh [BASE_REF]
-```
 
 ## Pull requests
 
 1. Branch from the current `main` and push the branch.
-2. Commit once per function or shared body; the commit form is in
-   [AGENTS: standing rules](AGENTS.md#standing-rules). No trailers.
+2. Commit once per function or shared body as `type(scope): subject`. No trailers.
 3. Keep one topic per pull request. Polish the C first: readable, formatted, typed, twins shared.
 4. Fill the [template](.github/PULL_REQUEST_TEMPLATE.md): the targets and addresses, the evidence for
    each new name or type, and the checks you ran.
@@ -83,11 +72,6 @@ output; change generated files through their generator.
 Ask in [Discussions](https://github.com/raulcorreia7/bof3-decomp/discussions). Report a bug or a wrong
 match as an [issue](https://github.com/raulcorreia7/bof3-decomp/issues/new/choose). Report a security
 or conduct problem privately: [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-
-## Coding agents
-
-[AGENTS.md](AGENTS.md) holds the few rules for coding agents that no gate checks. You do not need
-it.
 
 ## License
 
