@@ -16,17 +16,17 @@
 extern u8            g_BMagicSkillStrikeSpawnFollowUpStepHandlers[];
 extern StepHandlers4 D_801EEC04;
 
-extern StepHandlers3 D_801EEC14;
-extern StepHandlers4 D_801EEC20;
-extern StepHandlers4 D_801EEC30;
+extern const StepHandlers3 D_801EEC14;
+extern StepHandlers4       D_801EEC20;
+extern StepHandlers4       D_801EEC30;
 /* D_801EEC40 */
-extern StepHandlers3 g_BMagicSkillStrikeThreeBlowsStepHandlers;
+extern StepHandlers3       g_BMagicSkillStrikeThreeBlowsStepHandlers;
 /* D_801EEC4C */
-extern StepHandlers3 g_BMagicSkillStrikeModeHandlers;
-extern StepHandlers6 D_801EEC58;
-extern StepHandlers5 D_801EEC70;
+extern StepHandlers3       g_BMagicSkillStrikeModeHandlers;
+extern StepHandlers6       D_801EEC58;
+extern StepHandlers5       D_801EEC70;
 /* D_801EEC84 */
-extern StepHandlers4 g_BMagicSkillStrikeStepHandlers;
+extern StepHandlers4       g_BMagicSkillStrikeStepHandlers;
 
 extern StepHandlers6  D_801EEC94;
 /* D_801EECAC */
