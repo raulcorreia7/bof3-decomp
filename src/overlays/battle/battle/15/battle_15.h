@@ -152,7 +152,7 @@ ASSERT_SIZE(BattleStatDisplayTemplate, 0x18);
  * are the g_Self stores in Battle_CommandGridIconStart (retail asm byte/half/word
  * widths, matching its exact twin func_800ADA4C). +0x120/+0x124/+0x128 alias
  * D_80145FB0 (u8), D_80145FB4[i].flags (u32) and D_80145FB8[i].flags
- * (u32); 0x9F..0xA3 is the element-slot byte run Battle_GetFireResistance reads. */
+ * (u32); 0x9F..0xA3 is the element-slot byte run Battle_SumElementDamage reads. */
 typedef struct BattlePlayerDamageStatus {
     volatile u32 flags;
     volatile u32 flags_04;
@@ -187,6 +187,20 @@ typedef struct BattleTargetSelection {
 
 ASSERT_SIZE(BattleTargetSelection, 0x10);
 
+/* What a triggered event packet changes in the enemy (BattleEventPacket.effect_type). Battle_ApplyEnemyEvent
+ * applies it, then always copies the packet's choice_ai and eight skills into the enemy, rescales its stats and
+ * queues the packet's panel. */
+typedef enum BattleEventEffect {
+    BATTLE_EVENT_EFFECT_AI_ONLY     = 0, /* nothing more than choice_ai and the skills */
+    BATTLE_EVENT_EFFECT_ACTIONS     = 1, /* event_flags (EnemyEventFlags) = selector */
+    BATTLE_EVENT_EFFECT_STATUS      = 2, /* Battle_CureStatus with every bit, then the selector's status bits added */
+    BATTLE_EVENT_EFFECT_STATS       = 3, /* each selected stat scaled by value (Battle_ScaleEnemyStat) */
+    BATTLE_EVENT_EFFECT_RESISTANCES = 4, /* each selected resistance set to value (Battle_SetEnemyResistance) */
+    BATTLE_EVENT_EFFECT_ITEM_RATES  = 5, /* selector 0x2: drops[0] (the row Steal takes), 0x1: drops[1]; rate = value */
+    BATTLE_EVENT_EFFECT_REWARDS     = 6, /* selector 0x2: exp, 0x1: zenny; scaled by value / 10, capped at 0xFFFF */
+    BATTLE_EVENT_EFFECT_BATTLE_FLAG = 7, /* g_Battle.unk_F4[3] = selector; event type 39 tests it for 1 */
+} BattleEventEffect;
+
 /* One battle event packet (0x10 bytes) of the event table at 0x800E407C: the
  * table holds four packets per enemy type record, at the type record's +0x34.
  *
@@ -196,7 +210,7 @@ ASSERT_SIZE(BattleTargetSelection, 0x10);
  * and its +0x08..+0x0F with `lbu` (Battle_ApplyEnemyEvent). */
 typedef struct BattleEventPacket {
     u8  type;        /* +0x00 the type Battle_TriggerEnemyEvents switches on to pick the trigger test */
-    u8  effect_type; /* +0x01 the type Battle_ApplyEnemyEvent switches on to pick the record update */
+    u8  effect_type; /* +0x01 the BattleEventEffect Battle_ApplyEnemyEvent switches on */
     u8  selector;    /* +0x02 the bits that select the cells the packet updates */
     u8  value;       /* +0x03 the value the selected cells take */
     u8  choice_ai;   /* +0x04 the byte copied to the work record's +0x7E */
@@ -214,8 +228,11 @@ ASSERT_OFFSET(BattleEventPacket, panel_id, 0x06);
 ASSERT_OFFSET(BattleEventPacket, unk_08, 0x08);
 ASSERT_SIZE(BattleEventPacket, 0x10);
 
-/* What makes an event packet trigger (BattleEventPacket.type). The once-only types trigger at most once per
- * battle; the REPEAT types trigger at every hit. */
+/* What makes an event packet trigger (BattleEventPacket.type). Battle_TriggerEnemyEvents tests the hit
+ * types after a hit: the once-only ones trigger at most once per battle and the REPEAT ones at every hit.
+ * Battle_RunEnemyEvents tests the state types (11 to 39) for every enemy slot: a packet triggers when its
+ * condition turns true and is re-armed when it turns false. Neither tests BATTLE_EVENT_NONE, the type of an
+ * unused packet. */
 typedef enum BattleEventTrigger {
     BATTLE_EVENT_HIT_FIRE             = 0,
     BATTLE_EVENT_HIT_FROST            = 1,
@@ -228,14 +245,35 @@ typedef enum BattleEventTrigger {
     BATTLE_EVENT_HIT_STATUS           = 8,
     BATTLE_EVENT_HIT_BY_ABILITY       = 9,
     BATTLE_EVENT_HIT_BY_ATTACK        = 10,
+    BATTLE_EVENT_HP_QUARTER           = 11, /* hp <= max_hp / 4 */
+    BATTLE_EVENT_HP_HALF              = 12, /* hp <= max_hp / 2 */
+    BATTLE_EVENT_AP_FIFTH             = 13, /* ap <= max_ap / 5 */
+    BATTLE_EVENT_ENEMY_LOW_HP         = 14, /* a living enemy, itself included, has STATUS_LOW_HP */
+    BATTLE_EVENT_ENEMY_DOWN           = 15, /* fewer enemies alive than at the start */
+    BATTLE_EVENT_LAST_ENEMY           = 16, /* one enemy alive */
+    BATTLE_EVENT_HP_OVER_HALF         = 17, /* hp > max_hp / 2 */
+    BATTLE_EVENT_AP_OVER_HALF         = 18, /* ap > max_ap / 2 */
+    BATTLE_EVENT_ROUND_2              = 19,
+    BATTLE_EVENT_ROUND_10             = 20,
+    BATTLE_EVENT_OUTLEVELED           = 21, /* the first party member is 6 or more levels above the enemy */
     BATTLE_EVENT_BLINDED              = 22,
     BATTLE_EVENT_POISONED             = 23,
-    BATTLE_EVENT_NO_DROP              = 24,
+    BATTLE_EVENT_NOTHING_TO_STEAL     = 24, /* drops[0], the row Steal takes, has no chance left */
+    BATTLE_EVENT_EVEN_ROUND           = 25,
+    BATTLE_EVENT_ODD_ROUND            = 26,
+    BATTLE_EVENT_THIRD_ROUND          = 27, /* round % 3 == 0 */
+    BATTLE_EVENT_NOT_THIRD_ROUND      = 28, /* round % 3 != 0 */
+    BATTLE_EVENT_ONE_MEMBER_LEFT      = 29, /* one party member alive */
+    BATTLE_EVENT_NOT_ONE_MEMBER_LEFT  = 30,
+    BATTLE_EVENT_NO_ENEMY_DOWN        = 31, /* every enemy of the start alive */
+    BATTLE_EVENT_NOT_LAST_ENEMY       = 32,
     BATTLE_EVENT_REPEAT_HIT_FIRE      = 33,
     BATTLE_EVENT_REPEAT_HIT_FROST     = 34,
     BATTLE_EVENT_REPEAT_HIT_ELECTRIC  = 35,
     BATTLE_EVENT_REPEAT_HIT_BY_ATTACK = 36,
     BATTLE_EVENT_LETHAL_HIT           = 37,
+    BATTLE_EVENT_OTHERS_TRIGGERED     = 38, /* every other packet of the enemy in use and triggered */
+    BATTLE_EVENT_NONE                 = 99,
 } BattleEventTrigger;
 
 /* The enemy record of the encounter block from its event packets (+0x34) on: ENEMY_AI_COUNT packets, then the rest of
@@ -328,10 +366,14 @@ extern u8              g_BattleAbilityEffectIds[];
 extern s8              D_800B4924[];
 extern u16             D_800B492C[16];
 /* Overlay data and routines the sources use; names are the retail addresses. */
-extern s16             D_800B494C[8];
-extern s16             D_800B495C[8];
-extern s16             D_800B496C[8];
-extern s16             D_800B497C[8];
+/* D_800B494C */
+extern s16             g_BattleElementHitRates[8];
+/* D_800B495C */
+extern s16             g_BattleElementDamageRates[8];
+/* D_800B496C */
+extern s16             g_BattleHolyHitRates[8];
+/* D_800B497C */
+extern s16             g_BattleHealRates[8];
 extern s16             g_BattleDamageVariance[8];
 extern u16*            g_BattleDragonArchives[26][2];
 extern u16             g_BattleDragonArchiveRowsA[6][20];
@@ -373,8 +415,10 @@ extern Callback    g_BattleJumpAttackModeHandlers[7];
 extern Callback    D_800B50CC[2];
 /* D_800B50D4 */
 extern Callback    g_BattleUpdateAfterimageModeHandlers[2];
-extern u8          D_800B50DC[];
-extern u8          D_800B50E4[];
+/* D_800B50DC */
+extern u8          g_BattleLearnOdds[];
+/* D_800B50E4 */
+extern u8          g_BattleLearnOddsPeco[];
 extern u16         D_800B50EC[][7];
 /* D_800B5108 */
 extern Callback    g_BattleLoadScriptedEncounterHandlers[];

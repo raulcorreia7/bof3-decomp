@@ -17,7 +17,7 @@ static void BMagic_AccessionDrawRay(u8 azimuth, u8 polar);
 MATCH static void BMagic_AccessionInit(void) {
     u8* text;
 
-    func_800A68A4();
+    Battle_EnterDragonForm();
     g_BattleMessageState = 1;
     text                 = UI_MessageGetText(g_DragonFormMessageIds[g_Battle.dragon_form]);
     SYS_CopyString(D_80149298, text, 8);
@@ -116,9 +116,9 @@ MATCH static void BMagic_AccessionSoloShow(void) {
     PartyMember* saved;
 
     if (EMI_IsReady()) {
-        if (g_Battle.flags & BATTLE_STATE_OVER) {
-            if (g_Battle.last_battler == g_Battle.active_battler) {
-                g_Battle.flags &= ~BATTLE_STATE_OVER;
+        if (g_Battle.flags & BATTLE_STATE_INFLUENCE) {
+            if (g_Battle.influence_battler == g_Battle.active_battler) {
+                g_Battle.flags &= ~BATTLE_STATE_INFLUENCE;
             }
         }
         saved  = SELF(PartyMember);
@@ -234,7 +234,7 @@ MATCH static void BMagic_AccessionMerge(void) {
     }
     D_80148332[1].x_02    = 0x70;
     D_80148332[1].battler = g_Battle.party_count;
-    g_Battle.flags &= ~BATTLE_STATE_OVER;
+    g_Battle.flags &= ~BATTLE_STATE_INFLUENCE;
     task = SELF(PartyMember);
     SELF_SET(&g_Game.members[g_Battle.active_battler]);
     func_801DE190(SELF(PartyMember)->slot);

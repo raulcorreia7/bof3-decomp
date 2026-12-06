@@ -116,7 +116,7 @@ MATCH void Battle_CommitCommand(s32 battler) {
     } while (0);
     if ((g_Game.members[(u8)battler].chr.status & STATUS_CONFUSED) || (g_Game.members[(u8)battler].u.turn.action_flags.value & (BATTLER_ACTION_CHARGING | BATTLER_ACTION_DRAGON_FORM_BERSERK)) ||
         (g_Game.members[(u8)battler].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED)) {
-        if (func_800A9304((u8)battler) != 0) {
+        if (Battle_CheckInfluenceTarget((u8)battler) != 0) {
             if (g_Game.members[(u8)battler].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED) {
                 goto after_retarget;
             }

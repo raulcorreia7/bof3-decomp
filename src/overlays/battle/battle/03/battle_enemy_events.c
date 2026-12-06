@@ -64,8 +64,8 @@ MATCH void Battle_DefeatEnemy(void) {
     if (new_var) {
         g_Battle.outcome.result |= BATTLE_RESULT_VICTORY;
     }
-    if (((g_Battle.flags & BATTLE_STATE_OVER) != 0) && (g_Battle.last_battler == SELF(PartyMember)->slot)) {
-        g_Battle.flags &= ~BATTLE_STATE_OVER;
+    if (((g_Battle.flags & BATTLE_STATE_INFLUENCE) != 0) && (g_Battle.influence_battler == SELF(PartyMember)->slot)) {
+        g_Battle.flags &= ~BATTLE_STATE_INFLUENCE;
     }
     func_800AD074(g_BattleCurrentEnemy->enemy_id.byte.type);
     GFX_PaletteFreeFadeTarget(SELF(void));

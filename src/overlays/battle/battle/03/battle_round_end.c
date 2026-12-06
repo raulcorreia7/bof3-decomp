@@ -40,7 +40,7 @@ MATCH void Battle_TurnLearnTest(void) {
 
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) != 0) {
         if (D_801463C2 == 0) {
-            if ((func_800AA8FC() & BYTE_MASK) != 0) {
+            if ((Battle_LearnSkill() & BYTE_MASK) != 0) {
                 g_Battle.selection = 0;
                 next               = g_Battle.phase.sub_step + 1;
             } else {
@@ -80,7 +80,7 @@ MATCH void Battle_TurnLearnMessage(void) {
             action_ref = g_Battle.action;
             mask       = D_801CA71C[action_ref->unk_02].mask;
             if (mask & 0x200) {
-                if (!(g_Game.members[*selection - 1].u.turn.damage_flags.value & BATTLER_DAMAGE_UNK_3)) {
+                if (!(g_Game.members[*selection - 1].u.turn.damage_flags.value & BATTLER_DAMAGE_LEARNING)) {
                     continue;
                 }
                 g_Game.members[*selection - 1].u.turn.damage_flags.value &= clear_flag;
@@ -94,7 +94,7 @@ MATCH void Battle_TurnLearnMessage(void) {
                 Battle_AddMessage(1, 0, UI_MessageGetText(BATTLE_TEXT_LEARNED));
                 return;
             }
-            if (g_Game.members[*selection - 1].u.turn.damage_flags.value & BATTLER_DAMAGE_UNK_3) {
+            if (g_Game.members[*selection - 1].u.turn.damage_flags.value & BATTLER_DAMAGE_LEARNING) {
                 g_Game.members[*selection - 1].u.turn.damage_flags.value &= clear_flag;
                 Battle_AddMessage(1, 0, UI_MessageGetText(BATTLE_TEXT_CANT_LEARN));
                 return;

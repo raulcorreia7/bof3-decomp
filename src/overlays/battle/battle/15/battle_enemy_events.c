@@ -2,7 +2,7 @@
 #include "battle_15.h"
 
 static u8 Battle_ActionHasElement(u16 required_mask);
-static u8 func_8009C794(s32 skip_slot, s32 enemy_slot);
+static u8 Battle_OtherEventsTriggered(s32 skip_index, s32 enemy_slot);
 static u8 Battle_EnemyEventTriggered(volatile EnemyBattler* enemy, s32 bit_index);
 
 /* Applies the event packet and, for a once-only trigger, marks it triggered. */
@@ -70,7 +70,7 @@ MATCH void Battle_TriggerEnemyEvents(void) {
             case BATTLE_EVENT_POISONED:
                 BATTLE_TRIGGER_ENEMY_EVENT_ONCE((g_BattleCurrentEnemy->status & STATUS_POISONED) != 0);
                 break;
-            case BATTLE_EVENT_NO_DROP:
+            case BATTLE_EVENT_NOTHING_TO_STEAL:
                 BATTLE_TRIGGER_ENEMY_EVENT_ONCE(g_BattleCurrentEnemy->drops[0].rate == 0);
                 break;
             case BATTLE_EVENT_REPEAT_HIT_FIRE:
@@ -123,16 +123,16 @@ MATCH void Battle_RunEnemyEvents(void) {
         for (i = 0; i < ENEMY_AI_COUNT; i++) {
             packet = &BATTLE_ENEMY_EVENTS[g_BattleEnemyBattlers[enemy_slot].type].packets[i];
             switch (packet->type) {
-                case 11:
+                case BATTLE_EVENT_HP_QUARTER:
                     BATTLE_UPDATE_ENEMY_EVENT(enemy->hp <= enemy->stats.max_hp / 4);
                     break;
-                case 12:
+                case BATTLE_EVENT_HP_HALF:
                     BATTLE_UPDATE_ENEMY_EVENT(enemy->hp <= enemy->stats.max_hp / 2);
                     break;
-                case 13:
+                case BATTLE_EVENT_AP_FIFTH:
                     BATTLE_UPDATE_ENEMY_EVENT(enemy->ap <= enemy->stats.max_ap / 5);
                     break;
-                case 14:
+                case BATTLE_EVENT_ENEMY_LOW_HP:
                     count = 0;
                     for (other_enemy = 0; other_enemy < 8; other_enemy++) {
                         if (Battle_SlotIsBlocked((u8)(other_enemy + 3)) == 0 && (g_BattleEnemyBattlers[other_enemy].status & STATUS_LOW_HP) != 0) {
@@ -141,53 +141,53 @@ MATCH void Battle_RunEnemyEvents(void) {
                     }
                     BATTLE_UPDATE_ENEMY_EVENT(count != 0);
                     break;
-                case 15:
+                case BATTLE_EVENT_ENEMY_DOWN:
                     BATTLE_UPDATE_ENEMY_EVENT(g_Battle.enemy_count > g_Battle.living_enemy_count);
                     break;
-                case 16:
+                case BATTLE_EVENT_LAST_ENEMY:
                     BATTLE_UPDATE_ENEMY_EVENT(g_Battle.living_enemy_count == 1);
                     break;
-                case 17:
+                case BATTLE_EVENT_HP_OVER_HALF:
                     BATTLE_UPDATE_ENEMY_EVENT(enemy->hp > enemy->stats.max_hp / 2);
                     break;
-                case 18:
+                case BATTLE_EVENT_AP_OVER_HALF:
                     BATTLE_UPDATE_ENEMY_EVENT(enemy->ap > enemy->stats.max_ap / 2);
                     break;
-                case 19:
+                case BATTLE_EVENT_ROUND_2:
                     BATTLE_UPDATE_ENEMY_EVENT(g_Battle.round == 2);
                     break;
-                case 20:
+                case BATTLE_EVENT_ROUND_10:
                     BATTLE_UPDATE_ENEMY_EVENT(g_Battle.round == 10);
                     break;
-                case 21:
+                case BATTLE_EVENT_OUTLEVELED:
                     BATTLE_UPDATE_ENEMY_EVENT((s32)g_Game.members[0].chr.level - enemy->level >= 6);
                     break;
-                case 25:
+                case BATTLE_EVENT_EVEN_ROUND:
                     BATTLE_UPDATE_ENEMY_EVENT((g_Battle.round & 1) == 0);
                     break;
-                case 26:
+                case BATTLE_EVENT_ODD_ROUND:
                     BATTLE_UPDATE_ENEMY_EVENT((g_Battle.round & 1) != 0);
                     break;
-                case 27:
+                case BATTLE_EVENT_THIRD_ROUND:
                     BATTLE_UPDATE_ENEMY_EVENT(g_Battle.round % 3 == 0);
                     break;
-                case 28:
+                case BATTLE_EVENT_NOT_THIRD_ROUND:
                     BATTLE_UPDATE_ENEMY_EVENT(g_Battle.round % 3 != 0);
                     break;
-                case 29:
+                case BATTLE_EVENT_ONE_MEMBER_LEFT:
                     BATTLE_UPDATE_ENEMY_EVENT(g_Battle.living_party_count == 1);
                     break;
-                case 30:
+                case BATTLE_EVENT_NOT_ONE_MEMBER_LEFT:
                     BATTLE_UPDATE_ENEMY_EVENT(g_Battle.living_party_count != 1);
                     break;
-                case 31:
+                case BATTLE_EVENT_NO_ENEMY_DOWN:
                     BATTLE_UPDATE_ENEMY_EVENT(g_Battle.living_enemy_count == g_Battle.enemy_count);
                     break;
-                case 32:
+                case BATTLE_EVENT_NOT_LAST_ENEMY:
                     BATTLE_UPDATE_ENEMY_EVENT(g_Battle.living_enemy_count != 1);
                     break;
-                case 38:
-                    BATTLE_UPDATE_ENEMY_EVENT(func_8009C794(i, enemy_slot));
+                case BATTLE_EVENT_OTHERS_TRIGGERED:
+                    BATTLE_UPDATE_ENEMY_EVENT(Battle_OtherEventsTriggered(i, enemy_slot));
                     break;
                 case 39:
                     BATTLE_UPDATE_ENEMY_EVENT(g_Battle.unk_F4[3] == 1);
@@ -200,7 +200,8 @@ MATCH void Battle_RunEnemyEvents(void) {
 
 #undef BATTLE_UPDATE_ENEMY_EVENT
 
-MATCH static u8 func_8009C794(s32 skip_slot, s32 enemy_slot) {
+/* func_8009C794 */
+MATCH static u8 Battle_OtherEventsTriggered(s32 skip_index, s32 enemy_slot) {
     u8* slot;
     u8* battler;
     s32 enemy;
@@ -211,10 +212,10 @@ MATCH static u8 func_8009C794(s32 skip_slot, s32 enemy_slot) {
     enemy = enemy_slot & BYTE_MASK;
     do {
         index = (count & BYTE_MASK);
-        if (index != (skip_slot & BYTE_MASK)) {
+        if (index != (skip_index & BYTE_MASK)) {
             slot    = MEM_PTR(u8, 0x800E4048u) + g_BattleEnemyBattlers[enemy].type * 0x88u;
             battler = slot + index * 0x10u;
-            if (battler[0x34] == 0x63) {
+            if (battler[0x34] == BATTLE_EVENT_NONE) {
                 return 0;
             }
             if (Battle_EnemyEventTriggered(&g_BattleEnemyBattlers[enemy], index) == 0) {

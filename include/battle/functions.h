@@ -19,7 +19,8 @@ u8          Battle_ReturnTrue(void);
 void        Battle_ResetPartyStats(void);
 /* func_800A581C */
 void        Battle_StartAbilityPose(void);
-u8          func_800A9304(u8 slot);
+/* func_800A9304 */
+u8          Battle_CheckInfluenceTarget(u8 slot);
 /* func_800A9610 */
 void        Battle_ApplyDamageFlags(u8 target_mask, u16 damage_flags);
 /* Stages the selection cell for the next battle step. */

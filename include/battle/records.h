@@ -397,7 +397,7 @@ typedef struct EnemyBattler {
     u16                 exp;                       /* +0x86 added to the battle reward by Battle_DefeatEnemy */
     u16                 level;                     /* +0x88 the turn-order ranking and the base damage read it */
     u16                 unk_8A;                    /* +0x8A set from the area scene record when the slot is armed */
-    u8                  skills[ENEMY_SKILL_COUNT]; /* +0x8C the bytes func_8009C994 copies the event packet's tail into */
+    u8                  skills[ENEMY_SKILL_COUNT]; /* +0x8C the bytes Battle_ApplyEnemyEvent copies the event packet's tail into */
     u16                 hp;
     u16                 ap; /* +0x96 battle/battle/03's cell; battle/battle/15 leaves it padded */
     EnemyDrop           drops[2];
@@ -637,7 +637,7 @@ typedef enum BattlerDamageFlags {
     BATTLER_DAMAGE_COMMAND_ENTERED     = 1 << 0,
     BATTLER_DAMAGE_DEFENDING           = 1 << 1,
     BATTLER_DAMAGE_WILLPOWER_SURVIVED  = 1 << 2,
-    BATTLER_DAMAGE_UNK_3               = 1 << 3,
+    BATTLER_DAMAGE_LEARNING            = 1 << 3, /* picked to learn the ability the active battler used */
     BATTLER_DAMAGE_UNK_4               = 1 << 4,
     BATTLER_DAMAGE_UNK_5               = 1 << 5,
     BATTLER_DAMAGE_TAKEN               = 1 << 6,
@@ -918,7 +918,7 @@ typedef enum BattleStateFlags {
     BATTLE_STATE_AP_PAID          = 1 << 11,
     BATTLE_STATE_REPRISAL_DONE    = 1 << 12,
     BATTLE_STATE_DAMAGE_APPLIED   = 1 << 13,
-    BATTLE_STATE_OVER             = 1 << 14,
+    BATTLE_STATE_INFLUENCE        = 1 << 14,
     BATTLE_STATE_RELOAD_PARTY     = 1 << 15,
 } BattleStateFlags;
 
@@ -1025,8 +1025,8 @@ typedef struct BattleState {
     /* 0xE7 */ u8                gene_count;
     /* 0xE8 */ u8                ap_cost;
     /* 0xE9 */ u8                dragon_form;
-    /* 0xEA */ u8                last_battler;
-    /* 0xEB */ u8                last_target;
+    /* 0xEA */ u8                influence_battler;
+    /* 0xEB */ u8                influence_target;
     /* 0xEC */ u8                unk_EC;
     /* 0xED */ u8                last_action;
     /* 0xEE */ u8                action_lock;

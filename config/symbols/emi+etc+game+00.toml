@@ -551,6 +551,8 @@ Game_BattleScrollToLeader = { addr = 0x801BF8E0, type = "func", source = "After 
 Game_BattleRunPartyAnims = { addr = 0x801BFAC4, type = "func", source = "Runs each party member's walk anim loop for one frame." }
 Game_BattlePlaceFieldMembers = { addr = 0x801BFB34, type = "func", source = "Puts the rebuilt field members back on their encounter spots in field order and selects their scripts; Game_ReturnFromBattle runs it after Party_BattlersBuild." }
 Game_BattleStartEncounter = { addr = 0x801BFE34, type = "func", source = "Starts the encounter: records the formation origin the camera scrolls from, saves each member's position into g_AreaEncounterPlacement.party, sets the scroll direction from the mode row and faces every member along the route. Twenty-one encounter triggers call it." }
+Game_SpawnParty = { addr = 0x801BFF9C, type = "func", source = "Builds the field party for an area entry, Ryu alone where the scene needs it, and places it at the entry point." }
+Game_PlaceParty = { addr = 0x801C0758, type = "func", source = "Places the party members at an entry point, or one facing offset from it, turned to the facing and set on the ground." }
 Party_MemberLoadSprite = { addr = 0x801C1254, type = "func", source = "Loads a party member's field sprite: finds the section of the character sprites at 0x8003B800 whose entry in the 3-byte row of the loaded character index equals the character id, points the work record's bank pointer (+0x4C) at it, sets its sprite page, sheet row, CLUT selector and palette type (+0x25..+0x28) from the party slot, and loads the slot's palette at GAME_PALETTE_STAGE. Called by Party_MemberJoin, Party_BattlersBuild, the shop and Script_Begin." }
 Party_BattlersBuild = { addr = 0x801C1400, type = "func", source = "Fills the g_Game.members rows from the order bytes at D_80144F5A + mode * 3." }
 Party_LoadPalettes = { addr = 0x801C1630, type = "func", source = "Frees the fade target and stages the palette block of each of the g_Game.party_size party battlers; runs after every party join or removal." }
@@ -763,8 +765,8 @@ D_801CD459 = { addr = 0x801CD459, alias = true, source = "s_CameraScrollDeltas +
 s_BattleStartOffsets = { addr = 0x801CD460, size = 0x18, source = "x, y pair per battle record row id, stored by func_801BEBB0." }
 D_801CD461 = { addr = 0x801CD461, size = 0x1, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
 s_BattleScrollFacings = { addr = 0x801CD478, size = 0x4, source = "Battler route step per g_BattleScrollDir, read by func_801BFE34." }
-D_801CD47C = { addr = 0x801CD47C, size = 0x20, source = "The eight x offsets func_801C0758 and func_801C090C add to the party position, one per walk anchor; two are -0x8000." }
-D_801CD480 = { addr = 0x801CD480, size = 0x1, alias = true, source = "The eight y offsets func_801C0758 and func_801C090C add to the party position; func_801C090C reaches them through a s32 base with FIELD." }
+D_801CD47C = { addr = 0x801CD47C, size = 0x20, source = "The eight x offsets Game_PlaceParty and func_801C090C add to the party position, one per walk anchor; two are -0x8000." }
+D_801CD480 = { addr = 0x801CD480, size = 0x1, alias = true, source = "The eight y offsets Game_PlaceParty and func_801C090C add to the party position; func_801C090C reaches them through a s32 base with FIELD." }
 D_801CD49C = { addr = 0x801CD49C, size = 0x10, source = "The four handlers func_801C0A68 runs by D_80146261." }
 D_801CD4AC = { addr = 0x801CD4AC, size = 0x14, source = "The five slot source rows func_801C0F9C copies into a party member's header." }
 D_801CD4C0 = { addr = 0x801CD4C0, size = 0x50, source = "The 20 scene handler pointers per scenario id that Scene_RunScenario runs by handler index." }

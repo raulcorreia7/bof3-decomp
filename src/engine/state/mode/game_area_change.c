@@ -51,7 +51,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
         g_GfxPalettePending = 1u;
     }
 
-    func_801BFF9C(entry_x, entry_y, (u32)entry_facing);
+    Game_SpawnParty(entry_x, entry_y, (u32)entry_facing);
     g_GameCellType = func_801A0348(COORD_INT(g_AreaScrollTargetCoordX), COORD_INT(g_AreaScrollTargetCoordY));
     Area_InitMapRenderer();
 

@@ -65,7 +65,7 @@ MATCH void Battle_SelectAbility(void) {
         return;
     }
     g_Battle.selection = 0;
-    if (!(func_800AA368() & BYTE_MASK)) {
+    if (!(Battle_PickLearner() & BYTE_MASK)) {
         g_Battle.flags |= 0x20;
     }
     g_Battle.ui_step += 1;

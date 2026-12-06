@@ -18,19 +18,19 @@ MATCH void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* eve
 
     work = (EnemyBattler*)(void*)work_arg;
     switch (event->effect_type) {
-        case 0:
+        case BATTLE_EVENT_EFFECT_AI_ONLY:
             break;
-        case 1:
+        case BATTLE_EVENT_EFFECT_ACTIONS:
             work->event_flags = event->selector;
             break;
-        case 2:
+        case BATTLE_EVENT_EFFECT_STATUS:
             saved = SELF(void);
             SELF_SET(work);
             Battle_CureStatus(work->slot, 0xFFFF);
             Battle_AddStatus(SELF(EnemyBattler)->slot, *(u8*)&((EnemyBattler*)(void*)work)->status | event->selector);
             SELF_SET(saved);
             break;
-        case 3:
+        case BATTLE_EVENT_EFFECT_STATS:
             mask = event->selector;
             for (i = 0; i < 8; i++) {
                 if (mask & 0x80) {
@@ -39,7 +39,7 @@ MATCH void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* eve
                 mask <<= 1;
             }
             break;
-        case 4:
+        case BATTLE_EVENT_EFFECT_RESISTANCES:
             mask = event->selector;
             for (i = 0; i < 8; i++) {
                 if (mask & 0x80) {
@@ -48,7 +48,7 @@ MATCH void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* eve
                 mask <<= 1;
             }
             break;
-        case 5:
+        case BATTLE_EVENT_EFFECT_ITEM_RATES:
             if (event->selector & 0x2) {
                 work->drops[0].rate = event->value;
             }
@@ -56,7 +56,7 @@ MATCH void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* eve
                 work->drops[1].rate = event->value;
             }
             break;
-        case 6:
+        case BATTLE_EVENT_EFFECT_REWARDS:
             if (event->selector & 0x2) {
                 factor    = event->value * 100;
                 scaled    = work->exp * factor / 1000;
@@ -68,7 +68,7 @@ MATCH void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* eve
                 work->zenny = (u32)scaled > 0xFFFF ? 0xFFFF : scaled;
             }
             break;
-        case 7:
+        case BATTLE_EVENT_EFFECT_BATTLE_FLAG:
             g_Battle.unk_F4[3] = event->selector;
             break;
     }

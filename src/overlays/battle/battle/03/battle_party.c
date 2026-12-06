@@ -772,7 +772,7 @@ MATCH void Battle_PartyKnockoutStart(void) {
         SELF(PartyMember)->pick.variant = 0;
     } else if (w->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM) {
         half = &g_Battle.flags;
-        if ((*half & 0x4000) && (g_Battle.last_battler == SELF(PartyMember)->slot)) {
+        if ((*half & BATTLE_STATE_INFLUENCE) && (g_Battle.influence_battler == SELF(PartyMember)->slot)) {
             *half &= 0xBFFF;
         }
         SELF(PartyMember)->sub.sub_step = 4;
@@ -806,7 +806,7 @@ MATCH void Battle_PartyKnockoutStart(void) {
             g_Battle.outcome.result |= BATTLE_RESULT_DEFEAT;
         }
         half2 = &g_Battle.flags;
-        if ((*half2 & 0x4000) && (g_Battle.last_battler == SELF(PartyMember)->slot)) {
+        if ((*half2 & BATTLE_STATE_INFLUENCE) && (g_Battle.influence_battler == SELF(PartyMember)->slot)) {
             *half2 &= 0xBFFF;
         }
         if (g_Game.current->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED) {

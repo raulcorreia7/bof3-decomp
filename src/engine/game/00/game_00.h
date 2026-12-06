@@ -731,7 +731,8 @@ void  Scene_PlacePartyMembers(s32 count, u8* ids);
 /* func_801BE710 */
 void  Scene_ClearMemberState(GameReset* record);
 void  func_801BEBB0(void);
-void  func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode);
+/* func_801BFF9C */
+void  Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing);
 void  func_801C05AC(void);
 void  func_801C0A68(void);
 void  func_801C0AB4(void);

@@ -1,8 +1,8 @@
 /* The damage rules: action damage, resistances, heals, and the status add and cure. */
 #include "battle_15.h"
 
-static s16  func_800A2EF0(u8 battler_index, u16 element_mask);
-static s16  Battle_GetFireResistance(u8 battler_index, u16 element_mask);
+static s16  Battle_GetElementDamage(u8 battler_index, u16 element_mask);
+static s16  Battle_SumElementDamage(u8 battler_index, u16 element_mask);
 static bool func_800A3638(s32 battler_index, s32 compare_value);
 static u8   func_800A36BC(s32 battler_index, s32 compare_value);
 
@@ -34,9 +34,9 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
     rule_mask = D_801CA71C[g_Battle.action_id].mask & ELEM_ALL;
     if (rule_mask != 0) {
         if (element_flag != 0) {
-            element_mod = func_800A2EF0(battler_index, rule_mask);
+            element_mod = Battle_GetElementDamage(battler_index, rule_mask);
         } else {
-            element_mod = Battle_GetFireResistance(battler_index, rule_mask);
+            element_mod = Battle_SumElementDamage(battler_index, rule_mask);
         }
         damage = (damage * element_mod) / PERCENT_FULL;
     }
@@ -68,7 +68,7 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
 }
 
 /* func_800A2AE0 */
-MATCH static s16 Battle_GetFireResistance(u8 battler_index, u16 element_mask) {
+MATCH static s16 Battle_SumElementDamage(u8 battler_index, u16 element_mask) {
     s32 result = 0;
     u8  element_index;
 
@@ -138,23 +138,23 @@ MATCH static s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask)
 
     if (BATTLER_IS_PLAYER(battler_index)) {
         if (element_mask & ELEM_PSIONIC) {
-            value = D_800B494C[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_PSIONIC]];
+            value = g_BattleElementHitRates[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_PSIONIC]];
         }
         if (element_mask & ELEM_STATUS) {
-            value = D_800B494C[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_PSIONIC + 1]];
+            value = g_BattleElementHitRates[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_STATUS]];
         }
         if (element_mask & ELEM_DEATH) {
-            value = D_800B494C[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_PSIONIC + 2]];
+            value = g_BattleElementHitRates[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_DEATH]];
         }
     } else {
         if (element_mask & ELEM_PSIONIC) {
-            value = D_800B494C[ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_PSIONIC]];
+            value = g_BattleElementHitRates[ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_PSIONIC]];
         }
         if (element_mask & ELEM_STATUS) {
-            value = D_800B494C[ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_PSIONIC + 1]];
+            value = g_BattleElementHitRates[ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_STATUS]];
         }
         if (element_mask & ELEM_DEATH) {
-            value = D_800B494C[ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_PSIONIC + 2]];
+            value = g_BattleElementHitRates[ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_DEATH]];
         }
     }
 
@@ -167,28 +167,29 @@ MATCH static s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask)
 /* Battler element rows: the resistance byte at +0x00 (Battle_CalcHeal) is
  * followed by the element-slot bytes the 0x1C0 element mask selects. */
 
-MATCH static s16 func_800A2EF0(u8 battler_index, u16 element_mask) {
+/* func_800A2EF0 */
+MATCH static s16 Battle_GetElementDamage(u8 battler_index, u16 element_mask) {
     s32 value = 0;
 
     if (BATTLER_IS_PLAYER(battler_index)) {
         if (element_mask & ELEM_PSIONIC) {
-            value = D_800B495C[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_PSIONIC]];
+            value = g_BattleElementDamageRates[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_PSIONIC]];
         }
         if (element_mask & ELEM_STATUS) {
-            value = D_800B495C[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_PSIONIC + 1]];
+            value = g_BattleElementDamageRates[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_STATUS]];
         }
         if (element_mask & ELEM_DEATH) {
-            value = D_800B495C[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_PSIONIC + 2]];
+            value = g_BattleElementDamageRates[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_DEATH]];
         }
     } else {
         if (element_mask & ELEM_PSIONIC) {
-            value = D_800B495C[ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_PSIONIC]];
+            value = g_BattleElementDamageRates[ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_PSIONIC]];
         }
         if (element_mask & ELEM_STATUS) {
-            value = D_800B495C[ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_PSIONIC + 1]];
+            value = g_BattleElementDamageRates[ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_STATUS]];
         }
         if (element_mask & ELEM_DEATH) {
-            value = D_800B495C[ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_PSIONIC + 2]];
+            value = g_BattleElementDamageRates[ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_DEATH]];
         }
     }
     return value;
@@ -205,11 +206,11 @@ MATCH static s16 Battle_GetRuleResistance(u8 battler_index, u16 rule_mask) {
     if (BATTLER_IS_PLAYER(battler_index)) {
         if (rule_mask & 0x20u) {
             index = g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_HOLY];
-            value = D_800B496C[index];
+            value = g_BattleHolyHitRates[index];
         }
     } else if (rule_mask & 0x20u) {
         index = ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_HOLY];
-        value = D_800B496C[index];
+        value = g_BattleHolyHitRates[index];
     }
     return value;
 }
@@ -238,7 +239,7 @@ MATCH s32 Battle_CalcHeal(u8 unused, u8 battler_index) {
         resistance = ENEMY_COMBATANT(battler_index).stats.resistances[RES_INDEX_HOLY];
     }
 
-    damage = (damage * D_800B497C[resistance]) / 10000;
+    damage = (damage * g_BattleHealRates[resistance]) / 10000;
     return (s16)-damage;
 }
 
@@ -638,7 +639,7 @@ MATCH s16 Battle_RollHPDamage(s32 divisor) {
     mod          = 100;
     element_mask = type_mask & ELEM_ALL;
     if ((type_mask & (ELEM_FIRE | ELEM_FROST | ELEM_ELECTRIC | ELEM_EARTH | ELEM_WIND)) != 0u) {
-        mod = Battle_GetFireResistance(g_Battle.target, element_mask);
+        mod = Battle_SumElementDamage(g_Battle.target, element_mask);
     }
     mod     = (((base / divisor) * g_BattleDamageVariance[RANDOM_MASK(7)]) * mod) / 10000;
     battler = g_Battle.target;
@@ -729,9 +730,13 @@ MATCH void Battle_ResetPartyStats(void) {
     } while (BATTLER_IS_PLAYER(slot));
 }
 
-u16 D_800B492C[16]            = {0x0055, 0x005A, 0x005F, 0x0064, 0x0069, 0x006E, 0x0073, 0x0078, 0x012C, 0x00C8, 0x0064, 0x004B, 0x0032, 0x0019, 0x0000, 0xFF9C};
-s16 D_800B494C[8]             = {0xFFFF, 0x0096, 0x0064, 0x004B, 0x0032, 0x0019, 0x0000, 0x0000};
-s16 D_800B495C[8]             = {0x012C, 0x00C8, 0x0064, 0x004B, 0x0032, 0x0019, 0x0000, 0xFF9C};
-s16 D_800B496C[8]             = {0xFFFF, 0x00C8, 0x0064, 0x0032, 0x0019, 0x0000, 0x0000, 0x0000};
-s16 D_800B497C[8]             = {0xFED4, 0xFF38, 0xFF9C, 0x0000, 0x0032, 0x0064, 0x00C8, 0x0190};
-s16 g_BattleDamageVariance[8] = {0x0055, 0x005A, 0x005F, 0x0064, 0x0069, 0x006E, 0x0073, 0x0078};
+u16 D_800B492C[16]                = {0x0055, 0x005A, 0x005F, 0x0064, 0x0069, 0x006E, 0x0073, 0x0078, 0x012C, 0x00C8, 0x0064, 0x004B, 0x0032, 0x0019, 0x0000, 0xFF9C};
+/* D_800B494C */
+s16 g_BattleElementHitRates[8]    = {0xFFFF, 0x0096, 0x0064, 0x004B, 0x0032, 0x0019, 0x0000, 0x0000};
+/* D_800B495C */
+s16 g_BattleElementDamageRates[8] = {0x012C, 0x00C8, 0x0064, 0x004B, 0x0032, 0x0019, 0x0000, 0xFF9C};
+/* D_800B496C */
+s16 g_BattleHolyHitRates[8]       = {0xFFFF, 0x00C8, 0x0064, 0x0032, 0x0019, 0x0000, 0x0000, 0x0000};
+/* D_800B497C */
+s16 g_BattleHealRates[8]          = {0xFED4, 0xFF38, 0xFF9C, 0x0000, 0x0032, 0x0064, 0x00C8, 0x0190};
+s16 g_BattleDamageVariance[8]     = {0x0055, 0x005A, 0x005F, 0x0064, 0x0069, 0x006E, 0x0073, 0x0078};

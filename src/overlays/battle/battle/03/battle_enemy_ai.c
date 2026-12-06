@@ -132,7 +132,7 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
     EnemyBattler* enemy;
 
     g_Battle.action_type = (g_BattleAIActionSlots[g_BattleEnemyBattlers[battler].choice_ai] >> (RANDOM_MASK(3) * 2)) & 3;
-    if ((g_Battle.flags & BATTLE_STATE_OVER) && g_BattleEnemyBattlers[battler].stats.intelligence < 2) {
+    if ((g_Battle.flags & BATTLE_STATE_INFLUENCE) && g_BattleEnemyBattlers[battler].stats.intelligence < 2) {
         g_Battle.action_type = 0;
     }
     switch (g_Battle.action_type) {
@@ -165,11 +165,11 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
     }
     if ((g_BattleEnemyBattlers[battler].status & 0x20) || (g_BattleEnemyBattlers[battler].turn.action_flags.value & BATTLER_ACTION_CHARGING)) {
         g_Battle.action_type = 1;
-        if (func_800A9304(battler + 3)) {
+        if (Battle_CheckInfluenceTarget(battler + 3)) {
             /* FAKE: retail passes the masked slot, which the s8 prototype would sign-extend. */
             ((void (*)(u8))Battle_ChooseEnemyTarget)(battler);
         }
-    } else if (func_800A9304(battler + 3)) {
+    } else if (Battle_CheckInfluenceTarget(battler + 3)) {
         g_Battle.target_selector = Battle_PickEnemyTarget(battler);
     }
     if (BATTLE_IS_SCRIPTED()) {

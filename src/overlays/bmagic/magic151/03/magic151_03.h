@@ -32,7 +32,8 @@ extern s32         D_801EC364;
 extern s32         D_801EC368;
 extern s32         D_801EC36C;
 
-void func_800A68A4(void);
+/* func_800A68A4 */
+void Battle_EnterDragonForm(void);
 
 void func_801DE190(u8 slot);
 

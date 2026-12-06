@@ -85,23 +85,26 @@ MATCH s32 Battle_RollDeathTouch(void) {
 
 /* Enemy row view anchored at the status halfword (+0x82) of the 0x118-byte rows. */
 
-/* answers whether the battler slot may act: with the battle 0x4000
- *           flag set, the slot unblocked and not the current selection, an
- *           enemy slot is checked through its action row and action id. The
- *           result byte g_Battle.target_selector receives the slot, the current selection, or
- *           the side mask of an all-target ability.
+/* Influence: while BATTLE_STATE_INFLUENCE is set and g_Battle.influence_target
+ * is neither blocked nor the battler itself, a party member, or an enemy that is
+ * confused, charging or below 2 intelligence, takes the Influence target: the
+ * selector gets it and the function returns false. An enemy's all-target ability
+ * takes its side mask and an ability without a target choice takes the enemy
+ * itself; those, and every other case, return true and the caller picks the
+ * target.
  */
-MATCH u8 func_800A9304(u8 slot) {
+/* func_800A9304 */
+MATCH u8 Battle_CheckInfluenceTarget(u8 slot) {
     s32 index;
     u8  action;
 
-    if (!(g_Battle.flags & BATTLE_STATE_OVER)) {
+    if (!(g_Battle.flags & BATTLE_STATE_INFLUENCE)) {
         return true;
     }
-    if (Battle_SlotIsBlocked(g_Battle.last_target)) {
+    if (Battle_SlotIsBlocked(g_Battle.influence_target)) {
         return true;
     }
-    if (g_Battle.last_target == slot) {
+    if (g_Battle.influence_target == slot) {
         return true;
     }
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
@@ -115,7 +118,7 @@ MATCH u8 func_800A9304(u8 slot) {
             action = g_Abilities[ENEMY_COMBATANT(slot).turn.command.id].targeting_flags;
             if (action & ABILITY_TARGET_FLAG_ALL) {
                 if (!(action & ABILITY_TARGET_FLAG_BOTH_SIDES)) {
-                    if (g_Battle.last_target >= BATTLE_PARTY_CHARACTERS_COUNT) {
+                    if (g_Battle.influence_target >= BATTLE_PARTY_CHARACTERS_COUNT) {
                         g_Battle.target_selector = BATTLE_TARGET_PARTY_SIDE;
                     } else {
                         g_Battle.target_selector = BATTLE_TARGET_ENEMY_SIDE;
@@ -136,7 +139,7 @@ MATCH u8 func_800A9304(u8 slot) {
     return true;
 
 copy_selection:
-    g_Battle.target_selector = g_Battle.last_target;
+    g_Battle.target_selector = g_Battle.influence_target;
     return false;
 }
 

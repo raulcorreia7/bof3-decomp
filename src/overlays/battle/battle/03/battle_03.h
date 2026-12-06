@@ -467,7 +467,8 @@ void               Battle_CureStatus(u32 battler_index, u32 status_mask);
 u8                 func_800A3DF8(u32 battler_index, u32 selection_type);
 /* func_800A8F58 */
 s32                Battle_RollDeathTouch(void);
-s32                func_800AA368(void);
+/* func_800AA368 */
+s32                Battle_PickLearner(void);
 void               func_800AB910(void);
 s32                func_800ABBA4(void);
 /* func_800AC964 */

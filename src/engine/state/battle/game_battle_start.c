@@ -1,7 +1,7 @@
 /* The battle start from the field: encounter turns, party scripts, placement and walk in. */
 #include "engine/game/00/game_00.h"
 
-static void func_801C0758(s32 x, s32 y, u8 type);
+static void Game_PlaceParty(s32 x, s32 y, u8 type);
 static s32  func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index);
 static s32  func_801C0F9C(u8 source_row);
 static s32  func_801C0E48(void);
@@ -519,7 +519,8 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
     }
 }
 
-MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
+/* func_801BFF9C */
+MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
     Character* rec;
     u8         count;
     s32        i;
@@ -541,9 +542,9 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
     s32 x;
     s32 y;
 
-    x = work_type;
-    y = work_index;
-    z = work_mode;
+    x = entry_x;
+    y = entry_y;
+    z = entry_facing;
     g_GameFlags &= 0xEFFF;
     if (!(g_Game.walk_flags & AREA_WALK_MAP_LOADING) && (((LOBU(g_GameRequestFlags) & 0x9) != 0) || (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP) || (LOHU(g_GameAreaId) == AREA_ID_ADULT_CAMP) ||
                                                          (((LOBU(g_GameRequestFlags) & 0x40) != 0) && (SYS_TestFlag(g_SceneEventFlags, 119U) == 0)))) {
@@ -648,7 +649,7 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
             return;
         }
         if (!(g_Game.flags & 0x800)) {
-            func_801C0758(x, y, z & BYTE_MASK);
+            Game_PlaceParty(x, y, z & BYTE_MASK);
         } else {
             func_801C090C(x, y, z & BYTE_MASK);
         }
@@ -696,7 +697,8 @@ MATCH void func_801C05AC(void) {
     g_AreaWalkFlags &= 0xBFFF;
 }
 
-MATCH static void func_801C0758(s32 x, s32 y, u8 type) {
+/* func_801C0758 */
+MATCH static void Game_PlaceParty(s32 x, s32 y, u8 type) {
     s32  count;
     s32  index;
     s32  tab;
