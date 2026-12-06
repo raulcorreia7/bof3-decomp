@@ -12,11 +12,9 @@ extern s16           D_801F004C[];
 extern u8            D_801F005C[][3];
 
 /* func_801EF2F0 */
-void                BMagic_KyrieOrbSetMatrix(void);
 extern s16          D_801F004E[];
 /* The step handlers the bank-swap runner dispatches. */
 /* D_801F0078 */
-extern Callback     g_BMagicKyrieMoteStepHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801F00A0[];
 #define BMAGIC_EFFECT_SLOTS D_801F00A0

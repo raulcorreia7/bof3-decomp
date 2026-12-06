@@ -1,6 +1,9 @@
 /* magic105: one source file; the bytes show no boundary inside this image. */
 #include "magic105_03.h"
 
+static void     BMagic_KyrieOrbSetMatrix(void);
+static Callback s_BMagicKyrieMoteStepHandlers[];
+
 static void BMagic_DispatchEffectModeAt11(void);
 static void BMagic_KyrieMoteDraw(void);
 static void BMagic_KyrieDrawOrb(void);
@@ -139,7 +142,7 @@ MATCH static void BMagic_KyrieOrbHold(void) {
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.inc.c"
 
 /* func_801EF2F0 */
-MATCH void BMagic_KyrieOrbSetMatrix(void) {
+MATCH static void BMagic_KyrieOrbSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -213,7 +216,7 @@ MATCH static void BMagic_DispatchEffectModeAt11(void) {
 /* func_801EF8C4 */
 MATCH static void BMagic_KyrieMoteUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicKyrieMoteStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicKyrieMoteStepHandlers, SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     g_Scripts = AREA_SCRIPT_TABLE;
 }
@@ -327,4 +330,4 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
     }
 }
 
-Callback g_BMagicKyrieMoteStepHandlers[2] = {BMagic_KyrieMoteStart, BMagic_KyrieMoteDrift};
+static Callback s_BMagicKyrieMoteStepHandlers[2] = {BMagic_KyrieMoteStart, BMagic_KyrieMoteDrift};
