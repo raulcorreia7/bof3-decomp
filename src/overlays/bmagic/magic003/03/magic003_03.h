@@ -24,6 +24,9 @@ typedef enum BMagicSuperComboMode {
 
 /* The target column of g_BattleEffects: each store forms its own slot base. */
 extern BattleEffectTargetColumn D_801EC3A4[];
+/* A palette fade colour per row: the signed red, green and blue steps. */
+/* D_801F0A78 */
+extern RGBS8                    g_BMagicSuperComboAfterimageTints[];
 /* D_801F0A84 */
 extern u8                       g_BMagicSuperComboPressTimes[];
 /* D_801F0A98 */
@@ -31,10 +34,6 @@ extern u8                       g_BMagicSuperComboButtonMasks[];
 /* D_801F0AD8 */
 extern Callback                 g_BMagicSuperComboModeHandlers[];
 extern u8                       D_801F0B04[];
-
-/* A palette fade colour per row: the signed red, green and blue steps. */
-/* D_801F0A78 */
-extern RGBS8 g_BMagicSuperComboAfterimageTints[];
 
 /* The letter count of each label, which centres it, and its glyph codes, 0 at the end and 0xFF for a space. */
 /* D_801F0A9C */
