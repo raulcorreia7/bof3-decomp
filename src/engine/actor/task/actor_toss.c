@@ -7,20 +7,13 @@ MATCH void Actor_TossRun(void) {
     g_ActorTossModeHandlers[SELF(Actor)->header.mode]();
 }
 
-typedef struct GameRouteRequest {
-    u8 flags;
-    u8 pad_01[3];
-    u8 rate;
-    u8 pad_05[0x0B];
-} GameRouteRequest;
-
 /* func_8019ADE8 */
 /* Puts the actor on the position of its source actor, faces it like the leader, starts its route move and launches it. */
 MATCH void Actor_TossStart(void) {
     Actor*           actor;
     Actor*           work2;
     s32              z;
-    GameRouteRequest request;
+    ScriptState      request;
 
     SELF(Actor)->direction = g_Game.members[0].facing & 0x7;
     Area_SceneSelectRecord(0x18);
@@ -38,9 +31,9 @@ MATCH void Actor_TossStart(void) {
     work2->tint.bytes.rgb.b = 0;
     work2->tint.bytes.rgb.g = 0;
     work2->tint.bytes.rgb.r = 0;
-    request.rate            = 3;
+    request.move_mode       = 3;
     request.flags           = 0;
-    Area_MoveActorRoute((ScriptState*)&request, SELF(Actor)->direction);
+    Area_MoveActorRoute(&request, SELF(Actor)->direction);
     Actor_TossLaunch();
 }
 
