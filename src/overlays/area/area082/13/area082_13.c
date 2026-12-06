@@ -646,7 +646,7 @@ MATCH static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 h
             prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (long*)&prim->x0, (long*)&prim->x1, (long*)D_1F800034, &depth, &flag);
+            RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (long*)&prim->x0, (long*)&prim->x1, (long*)g_ScratchPad.unk_34, &depth, &flag);
             setRGB0(prim, 0xC8, 0xB4, 0x0A);
             setRGB1(prim, 0xC8, 0xB4, 0x0A);
             setRGB2(prim, 0, 0, 0);

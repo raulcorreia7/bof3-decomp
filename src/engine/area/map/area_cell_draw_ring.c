@@ -102,7 +102,7 @@ MATCH s32 Area_CellDrawRing(void) {
         }
         grid_col = wrapped_col;
         for (draw_col = 0; draw_col < (0x1C - (SCRATCH(s32, 0xC) * 2)); draw_col++) {
-            screen_xy         = D_1F800034;
+            screen_xy         = g_ScratchPad.unk_34;
             remaining_corners = SCRATCH_AT(SVECTOR, 0x1C);
             next_col          = 0;
             if (grid_col != 27) {

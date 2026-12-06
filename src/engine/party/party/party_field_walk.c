@@ -444,7 +444,7 @@ loop:
 done:
 
     for (index = 0; index < (count & BYTE_MASK); index++)
-        cells[index] = ((u8*)&g_ScratchPad)[cells[index]];
+        cells[index] = g_ScratchPad.cells.bytes[cells[index]];
 
     if ((count & BYTE_MASK) == 2 && cells[0] == 0x70 && cells[1] == cells[0])
         return 0x70;
@@ -970,7 +970,7 @@ MATCH s32 Party_IsStepTooHighRead(s32 x, s32 y) {
 MATCH static s32 func_801BB7B0(s32 selector) {
     s32 cell_code;
 
-    cell_code = ((u8*)&g_ScratchPad)[selector & BYTE_MASK] & 0xF;
+    cell_code = g_ScratchPad.cells.bytes[selector & BYTE_MASK] & 0xF;
     switch (cell_code) {
         case 0x0F:
             return 2;
@@ -990,10 +990,10 @@ MATCH static s32 func_801BB81C(s32 first_slot, s32 second_slot) {
     u8  value_b;
     s32 class_a;
 
-    value_a = ((u8*)&g_ScratchPad)[first_slot & BYTE_MASK];
+    value_a = g_ScratchPad.cells.bytes[first_slot & BYTE_MASK];
     class_a = value_a & 0xF0;
     if (class_a == 0x20) {
-        value_b = ((u8*)&g_ScratchPad)[second_slot & BYTE_MASK];
+        value_b = g_ScratchPad.cells.bytes[second_slot & BYTE_MASK];
         if ((value_b & 0xF0) == class_a && value_a != value_b) {
             return 1;
         }

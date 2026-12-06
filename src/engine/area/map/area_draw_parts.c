@@ -200,12 +200,12 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     }
     setVector(g_ScratchPadVectors, ((origin_x - 0x80) << 0x7) + FIELD(s8, record, 7) * 2, ((origin_y - 0x80) << 7) + FIELD(s8, record, 0x6) * 2, FIELD(s32, record, 0x4));
     /* FAKE: retail reads D_1F800034 as u16[]. */
-    z = RotTransPers(g_ScratchPadVectors, (long*)((u16*)D_1F800034), &depth, &flag);
-    if (((u32)(((u16*)D_1F800034)[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
+    z = RotTransPers(g_ScratchPadVectors, (long*)((u16*)g_ScratchPad.unk_34), &depth, &flag);
+    if (((u32)(((u16*)g_ScratchPad.unk_34)[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
         return;
     }
     /* FAKE: retail reads D_1F800034 as u16[]. */
-    if (((u32)(((u16*)D_1F800034)[1] + 0x96) & HALF_MASK) >= 0x1C3) {
+    if (((u32)(((u16*)g_ScratchPad.unk_34)[1] + 0x96) & HALF_MASK) >= 0x1C3) {
         return;
     }
     i = 0;
@@ -226,12 +226,12 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     /* FAKE: integer address arithmetic keeps the retail add order and reuses the index register. */
     frame    = (u8*)((i << 3) + ((n << 2) + (s32)record));
     /* FAKE: retail reads D_1F800034 as u16[]. */
-    x        = ((u16*)D_1F800034)[0] - FIELD(s8, frame, 0x8) * 1125 / z;
+    x        = ((u16*)g_ScratchPad.unk_34)[0] - FIELD(s8, frame, 0x8) * 1125 / z;
     prim->x0 = prim->x2 = x;
     x += (s8)(FIELD(u32, frame, 0x8) >> 8) * 1125 / z;
     prim->x1 = prim->x3 = x;
     /* FAKE: retail reads D_1F800034 as u16[]. */
-    y                   = ((u16*)D_1F800034)[1] - FIELD(s8, frame, 0xA) * 1125 / z;
+    y                   = ((u16*)g_ScratchPad.unk_34)[1] - FIELD(s8, frame, 0xA) * 1125 / z;
     prim->y0 = prim->y1 = y;
     y += FIELD(s8, frame, 0xB) * 1125 / z;
     prim->y2 = prim->y3 = y;

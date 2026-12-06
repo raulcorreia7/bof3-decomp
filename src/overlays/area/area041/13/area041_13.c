@@ -218,7 +218,7 @@ MATCH void Area_ToppleCrash(void) {
     }
 
     quad = g_ScratchPadVectors;
-    sxy  = (u16*)D_1F800034;
+    sxy  = (u16*)g_ScratchPad.unk_34;
     for (i = 0; i < 0xE; i += 2) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);

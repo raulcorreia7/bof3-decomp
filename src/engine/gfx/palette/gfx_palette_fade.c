@@ -75,8 +75,8 @@ MATCH u8 GFX_PaletteMarkCells(u8 mode, u8 value, u8 search) {
         value  = 0xFF;
     }
 
-    row    = ((u8*)&g_ScratchPad)[0];
-    column = ((u8*)&g_ScratchPad)[1];
+    row    = g_ScratchPad.cells.bytes[0];
+    column = g_ScratchPad.cells.bytes[1];
     switch (mode) {
         case PALETTE_TYPE_ROW:
             g_PaletteCells[row][column + 15] = value;

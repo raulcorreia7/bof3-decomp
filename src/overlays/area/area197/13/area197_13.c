@@ -326,12 +326,12 @@ MATCH static void Area_ChimeraDrawFloor(s32 shade, s32 rise) {
             SPAD(0u)->vectors[0].vx = (col - 0x80) << 7;
             SPAD(0u)->vectors[0].vy = ((row - 0x80) << 7) - rise * 2;
             SPAD(0u)->vectors[0].vz = ((row - 0x80) << 4) + 0x90;
-            RotTransPers(g_ScratchPadVectors, (long*)D_1F800034, &depth, &flag);
+            RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.unk_34, &depth, &flag);
             prim = GFX_CURSOR(POLY_FT4);
             size = abs(3 - ((g_FrameCount / 3 + (row + col)) & 7)) + 0x18;
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
-            setXYWH(prim, D_1F800034[0] - size, D_1F800034[1] - size, size * 2, size * 2);
+            setXYWH(prim, g_ScratchPad.unk_34[0] - size, g_ScratchPad.unk_34[1] - size, size * 2, size * 2);
             PSX_SET_SEMI_TRANSPARENT(prim);
             u = 0xE0;
             setUVWH(prim, u, 0x30, 0x1F, 0x1F);

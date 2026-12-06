@@ -225,7 +225,7 @@ MATCH static s32 func_801C4040(s32 pos_x, s32 pos_y, s16 probe_range) {
     return 1;
 }
 
-#define BLOCKED(px, py, dir) (Area_HeightReadStep((px), (py), (dir)) >= 0x41 && ((u8*)&g_ScratchPad)[0])
+#define BLOCKED(px, py, dir) (Area_HeightReadStep((px), (py), (dir)) >= 0x41 && g_ScratchPad.cells.bytes[0])
 
 MATCH static s32 func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range) {
     Coord a;

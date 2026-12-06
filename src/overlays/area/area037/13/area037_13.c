@@ -110,8 +110,8 @@ MATCH void func_801F31B0(void) {
     s32     value;
 
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) && abs(COORD_INT(g_AreaCamera.scroll_x) - 0x2D) < 0xB && abs(COORD_INT(g_AreaCamera.scroll_y) - 0x23) < 0xB) {
-        D_1F800034[0] = -0x2980;
-        D_1F800034[1] = -0x2E80;
+        g_ScratchPad.unk_34[0] = -0x2980;
+        g_ScratchPad.unk_34[1] = -0x2E80;
         for (j = 0; j < 8; j++) {
             if ((j & 3) == 0) {
                 SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
@@ -123,8 +123,8 @@ MATCH void func_801F31B0(void) {
                 PSX_SET_SEMI_TRANSPARENT(tile);
                 value = (0x17F - ((i << 3) + (g_FrameCount & 0x7))) >> 1;
                 setRGB0(tile, value / 4, value / 4, value);
-                g_ScratchPadVectors[0].vx = D_1F800034[0] + ((u32)(rsin(j * 0x200 - 0x100) * ((i << 4) + (g_FrameCount & 0xF)) * 5) >> 16);
-                g_ScratchPadVectors[0].vy = D_1F800034[1] + ((u32)(rcos(j * 0x200 - 0x100) * ((i << 4) + (g_FrameCount & 0xF)) * 5) >> 16);
+                g_ScratchPadVectors[0].vx = g_ScratchPad.unk_34[0] + ((u32)(rsin(j * 0x200 - 0x100) * ((i << 4) + (g_FrameCount & 0xF)) * 5) >> 16);
+                g_ScratchPadVectors[0].vy = g_ScratchPad.unk_34[1] + ((u32)(rcos(j * 0x200 - 0x100) * ((i << 4) + (g_FrameCount & 0xF)) * 5) >> 16);
                 g_ScratchPadVectors[0].vz = -0x140 - (rsin(((i << 4) + (g_FrameCount & 0xF)) * 5) >> 5);
                 gte_ldv0(g_ScratchPadVectors);
                 gte_rtps();

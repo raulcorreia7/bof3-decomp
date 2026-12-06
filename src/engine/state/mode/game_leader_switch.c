@@ -229,7 +229,7 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
                     index  = (i - 1) * 2 + SELF(PartyMember)->facing * 4;
                     ok     = func_801B1B2C(g_Game.members[0].pos.x.fixed + (s_EntityPlacementOffsets[index] << 15), g_Game.members[0].pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15),
                                            SELF(PartyMember)->facing, SELF(PartyMember)->speed);
-                    placed = (ok & BYTE_MASK) ? func_801B1C18(((s32*)&g_ScratchPad.cells.halves[4])[0], ((s32*)&g_ScratchPad.cells.halves[4])[1], SELF(PartyMember)->speed) : 0;
+                    placed = (ok & BYTE_MASK) ? func_801B1C18(g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[3], SELF(PartyMember)->speed) : 0;
                     if ((ok & BYTE_MASK) && (placed & BYTE_MASK)) {
                         goto found;
                     }
@@ -241,8 +241,8 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
                 func_801B1B2C(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, SELF(PartyMember)->facing, SELF(PartyMember)->speed);
             }
         found:
-            SELF(PartyMember)->pos.x.fixed        = ((s32*)&g_ScratchPad.cells.halves[4])[0];
-            SELF(PartyMember)->pos.y.fixed        = ((s32*)&g_ScratchPad.cells.halves[4])[1];
+            SELF(PartyMember)->pos.x.fixed        = g_ScratchPad.cells.words[2];
+            SELF(PartyMember)->pos.y.fixed        = g_ScratchPad.cells.words[3];
             SELF(PartyMember)->pos.z.part.integer = Area_HeightRead(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed);
             Script_Select(SELF(PartyMember)->facing);
         }
