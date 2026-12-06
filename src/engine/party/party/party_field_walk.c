@@ -818,57 +818,50 @@ MATCH static bool func_801BB1B8(void) {
     return 0;
 }
 
-/* A coordinate word whose high half is written alone; retail masks the uninitialized low half. */
-typedef union {
-    s32 w;
+MATCH s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
+    s32    hx0;
+    s32    hy0;
+    Coord  to_x;
+    Coord  to_y;
+    s32    code1;
+    s32    code2;
+    s32    key;
+    s32    bit;
+    Actor* actor;
+    FAKE_REG(s32, mask, "v0"); /* FAKE: keeps the high-half mask in v0. */
 
-    struct {
-        u16 lo;
-        u16 hi;
-    } h;
-} GameCoordPack;
+    hx0 = TO_COORD((u32)x0);
+    hy0 = TO_COORD((u32)y0);
+    /* The retail pack preserves each old fraction until the high-half mask clears it. */
+#ifndef MATCHING
+    COORD_FRAC(to_x) = 0;
+    COORD_FRAC(to_y) = 0;
+#endif
+    COORD_INT(to_x) = 0;
+    to_x.fixed |= TO_COORD((u32)x1);
+    COORD_INT(to_y) = 0;
+    to_y.fixed |= TO_COORD((u32)y1);
+    mask  = -COORD_ONE;
+    actor = (Actor*)SPAD(0u)->self;
+    to_x.fixed &= mask;
+    to_y.fixed &= mask;
 
-#ifdef NON_MATCHING
-NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
-    s32           hx0;
-    s32           hy0;
-    GameCoordPack to_x;
-    GameCoordPack to_y;
-    s32           code1;
-    s32           code2;
-    s32           key;
-    s32           bit;
-    FAKE_REG(s32, mask, "v0"); /* FAKE: retail keeps the high-half mask in v0; 61 rows without it. */
-
-    hx0       = x0 << 16;
-    hy0       = y0 << 16;
-    to_x.h.hi = x1;
-    to_y.h.hi = y1;
-    FAKE_OPAQUE(to_x.w); /* FAKE: keeps the pack and mask apart, as retail has them; combine folds both into x1 << 16 otherwise. */
-    FAKE_OPAQUE(to_y.w);
-    mask = ~0xFFFF;
-    to_x.w &= mask;
-    to_y.w &= mask;
-
-    if ((COORD_FRAC(SELF(Actor)->pos.x) == 0 && SELF(Actor)->voice_flags.scene_flag == 0) || (COORD_FRAC(SELF(Actor)->pos.x) != 0 && SELF(Actor)->voice_flags.scene_flag != 0)) {
-        hx0 = (hx0 + to_x.w) / 2;
+    if ((COORD_FRAC(actor->pos.x) == 0 && actor->voice_flags.scene_flag == 0) || (COORD_FRAC(actor->pos.x) != 0 && actor->voice_flags.scene_flag != 0)) {
+        hx0 = (hx0 + to_x.fixed) / 2;
     }
     if ((COORD_FRAC(SELF(Actor)->pos.y) == 0 && SELF(Actor)->voice_flags.scene_flag == 0) || (COORD_FRAC(SELF(Actor)->pos.y) != 0 && SELF(Actor)->voice_flags.scene_flag != 0)) {
-        hy0 = (hy0 + to_y.w) / 2;
+        hy0 = (hy0 + to_y.fixed) / 2;
     }
 
     code1 = AREA_CELL_CODE_S16(x0, y0);
     code2 = AREA_CELL_CODE_S16(x1, y1);
     key   = code1 & 0xF0;
-    /* FAKE: seven uses lift hx0 over code1 and hy0 over code2, the saved-register order retail has (109 rows without). */
-    FAKE_USE(hx0);
-    FAKE_USE(hx0);
-    /* FAKE: seven uses lift hx0 over code1 and hy0 over code2, the saved-register order retail has (109 rows without). */
-    FAKE_USE(hx0);
-    FAKE_USE(hx0);
-    /* FAKE: seven uses lift hx0 over code1 and hy0 over code2, the saved-register order retail has (109 rows without). */
-    FAKE_USE(hx0);
-    FAKE_USE(hx0);
+    /* FAKE: weight the X and Y coordinates above the cell codes in the saved-register allocation. */
+    do {
+        FAKE_USE(hx0);
+        FAKE_USE(hx0);
+        FAKE_USE(hx0);
+    } while (0);
     FAKE_USE(hy0);
 
     switch (key) {
@@ -932,15 +925,15 @@ NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
             }
             if ((code1 & 0xFF) == 0xA2)
                 return 0xFF;
-            if ((code1 & 0xFF) == 0xA3)
+            if ((code1 & 0xFF) == 0xA3) {
+                /* FAKE: keeps this branch pointed at the shared 0xFF return. */
+                FAKE_ORDER_FENCE();
                 return 0xFF;
+            }
             break;
     }
     return (u8)Party_IsStepTooHighRead(hx0, hy0) ? 0xFF : 0;
 }
-#else
-INCLUDE_ASM(func_801BB2B8);
-#endif
 
 MATCH static bool func_801BB6F0(s32 command) {
     u32 facing_code;
