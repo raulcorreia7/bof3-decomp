@@ -1,6 +1,8 @@
 /* magic159: one source file; the bytes show no boundary inside this image. */
 #include "magic159_03.h"
 
+static Callback s_BMagicGloomFlareStepHandlers[];
+
 static void BMagic_GloomInit(void);
 
 /* func_801EEC04 */
@@ -45,7 +47,7 @@ MATCH static void BMagic_GloomInit(void) {
 
 /* func_801EEE28 */
 MATCH static void BMagic_GloomFlareUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicGloomFlareStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicGloomFlareStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         SELF(PartyMember)->screen_x.value += 8;
@@ -142,4 +144,4 @@ MATCH static void BMagic_GloomDrawFlare(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_GT4));
 }
 
-Callback g_BMagicGloomFlareStepHandlers[4] = {BMagic_GloomFlareWait, BMagic_GloomFlareGrow, BMagic_GloomFlareHold, BMagic_GloomFlareEnd};
+static Callback s_BMagicGloomFlareStepHandlers[4] = {BMagic_GloomFlareWait, BMagic_GloomFlareGrow, BMagic_GloomFlareHold, BMagic_GloomFlareEnd};
