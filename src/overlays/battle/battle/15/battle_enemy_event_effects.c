@@ -43,7 +43,7 @@ MATCH void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* eve
             mask = event->selector;
             for (i = 0; i < 8; i++) {
                 if (mask & 0x80) {
-                    func_8009CF80((u8*)work, i, event->value);
+                    Battle_SetEnemyResistance((u8*)work, i, event->value);
                 }
                 mask <<= 1;
             }

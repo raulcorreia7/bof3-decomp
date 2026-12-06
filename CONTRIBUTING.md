@@ -46,10 +46,10 @@ is `exe+slus_004_22`). This walkthrough needs a built checkout ([check](README.m
    --first-diff ...` ([match](.agents/skills/decomp/references/match.md)).
 
 6. **Accept.** Replace the draft with a `MATCH` definition and run
-   `meson compile -C build/meson check-emi+etc+commu01+07`. `: OK` is the acceptance
+   `make check-emi+etc+commu01+07`. `: OK` is the acceptance
    ([markers](docs/matching.md#markers-and-unmatched-bodies)).
 
-7. **Gate and commit.** `meson compile -C build/meson format pre-push` must pass
+7. **Gate and commit.** `make format gate` must pass
    ([checks](tools/README.md#pre-push); without a disc Meson has no `check` and `pre-push` skips it).
    Commit as `type(scope): subject`, without trailers, and fill the
    [pull request template](.github/PULL_REQUEST_TEMPLATE.md).

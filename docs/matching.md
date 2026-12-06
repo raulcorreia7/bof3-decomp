@@ -39,7 +39,7 @@ build graph ([reconfigure](toolchain.md#reconfigure)).
 ## Gates
 
 `check-<image>` proves one image (`sha1sum -c` accepts the linked payload), `check` every image.
-Hygiene gates (`format-check`, `check-asm`, `markers`, `addrs`, `kept`) are listed in
+Hygiene gates (`check-format`, `check-asm`, `markers`, `addrs`, `kept`) are listed in
 [tools: pre-push](../tools/README.md#pre-push). A failed build or an unsupported flag is a failure,
 never a match; a percentage only ranks work.
 
@@ -688,8 +688,8 @@ across images. A union is only for one offset that holds different proven types.
 
 ## Traps
 
-- a split failure with `Duplicate symbol detected` (two names for one address in a target's table) → search `config/symbols/<image>.toml` for `0xADDR`; keep one name, or mark the other `alias = true` (the link still reads it); then `meson compile -C build/meson`
-- a clean diff against stale names (`asm/` split before a symbol edit) → `meson compile -C build/meson`; the `.splat.stamp` records the config
+- a split failure with `Duplicate symbol detected` (two names for one address in a target's table) → search `config/symbols/<image>.toml` for `0xADDR`; keep one name, or mark the other `alias = true` (the link still reads it); then `make`
+- a clean diff against stale names (`asm/` split before a symbol edit) → `make`; the `.splat.stamp` records the config
 - a target looks complete but a function is unlifted (code inside a `T_*`/`bin` subsegment) → split the subsegment at the function offset, re-splat, lift
 - a function in a multi-function unit never matches (the byte gate compares the whole subsegment) → split at each `glabel`/`jr $ra` boundary
 - a `.rodata` placement fails after declaration (jump-table entries are code addresses) → fix code size first, then declare the placement

@@ -666,7 +666,8 @@ void        Battle_ScrollEscapeBack(void);
 /* func_8009B828 */
 void        Battle_FailEscape(void);
 void        func_8009B964(void);
-void        func_8009CF80(u8* record, s32 index, s32 new_value);
+/* func_8009CF80 */
+void        Battle_SetEnemyResistance(u8* record, s32 index, s32 new_value);
 /* func_8009CFEC */
 void        Battle_MergeEnemyPanels(void);
 /* func_8009DA94 */

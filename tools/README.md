@@ -128,7 +128,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `check-tree`    | an added line has a register pin, decompiler local, stack name, task offset, m2c macro, raw address (a 7- or 8-digit hex literal inside the RAM, scratchpad or hardware ranges), duplicate prototype, wrong header guard or shared body; a prototype differs from its definition without a `sig-kept:` note; a tracked file is game data or over 1 MiB, a relative include or import, a `../` splat row, an old-style (K&R) definition, or an enum member | none |
 | `externs`       | a `.c` file gains an `extern` line                                                      | none       |
 | `check-asm`   | there are more `INCLUDE_ASM` lines than at the base ref, in total or in one image       | none       |
-| `format-check`  | C, Python, TOML or Markdown differs from the formatter                                  | none       |
+| `check-format`  | C, Python, TOML or Markdown differs from the formatter                                  | none       |
 | `shell`         | a script of `tools/` or `bin/` has a syntax error, or a `tools/` script a ShellCheck warning | none |
 | `test`          | a tool test fails                                                                       | none       |
 | `typeloss`      | a rename, move or retype weakens a type                                                 | none       |

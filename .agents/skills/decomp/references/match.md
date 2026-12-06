@@ -8,7 +8,7 @@ procedure; [matching](../../../../docs/matching.md) holds the markers, tactics t
    callees and callers. Read `hints.md` first: it names each detected assembly fact and the
    [tactics](../../../../docs/matching.md#tactics-for-gcc-272) row it maps to.
 
-2. **Queue.** Build first (`meson compile -C build/meson`; the worklist reads the built images),
+2. **Queue.** Build first (`make`; the worklist reads the built images),
    fetch, and start from current `origin/main` without moving workspace pins.
    `tools/worklist.py --order strategy --measure` surfaces exact drafts before near misses;
    `-n 10` lists the open functions. `bin/coddog match <target> <func>` lists matched bodies close
@@ -36,7 +36,7 @@ procedure; [matching](../../../../docs/matching.md) holds the markers, tactics t
    `meson setup --reconfigure build/meson` once ([reconfigure](../../../../docs/toolchain.md#reconfigure)).
    A function that reads its unit's `.rodata` (jump table or string) is measured too, but
    `match.sh` does not compare a jump table's contents and passes a switch whose table has no
-   `splat.yaml` row: only `BOF3_CC_CACHE=0 meson compile -C build/meson check-<image>` proves it, and
+   `splat.yaml` row: only `BOF3_CC_CACHE=0 make check-<image>` proves it, and
    each jump-table function needs its own unit and `.rodata` row. One that reads the unit's `.data`
    is measured through its `.data` row; its own `.bss`, or the gp, needs the `cc` wrapper
    ([compiler wrapper](../../../../docs/toolchain.md#compiler-wrapper)).

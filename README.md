@@ -26,16 +26,33 @@ and run the disc-free checks ([without a disc](docs/toolchain.md#without-a-disc)
 
 ## Commands
 
-```sh
-tools/setup.sh --dev                   # toolchain, .venv, disc extraction and `meson setup build/meson`; --matching adds the matching tools
-export PATH="$PWD/.venv/bin:$PATH"     # the pinned Meson, Ninja and clang-format
-meson compile -C build/meson           # every image to build/meson/<image>.bin
-meson compile -C build/meson check     # 428 images against the retail SHA-1; pre-push without a disc
-make format                            # format C, headers, Python, TOML and Markdown
-make format CHECK=1                    # check formatting without writing files
-```
+`make help` lists them. Each wraps a Meson target or a script; Meson stays the build graph
+(`meson compile -C build/meson <name>` does the same without make).
 
-Run `meson setup --reconfigure build/meson` again after a header or marker change.
+| Command              | Does                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| `make help`          | List the targets (default).                                                                |
+| `make setup`         | Install the toolchain, extract the disc, configure Meson (`SETUP_ARGS`, default `--dev`).  |
+| `make doctor`        | List the host tools setup needs and which are missing.                                     |
+| `make build`         | Build every image.                                                                         |
+| `make check`         | Build every image and compare each with its retail SHA-1.                                  |
+| `make check-<image>` | Check one image or one Meson check, for example `check-exe+slus_004_22`.                   |
+| `make archives`      | Repack every EMI archive with the built images in place.                                   |
+| `make disc`          | Rebuild the disc in `build/disc-rebuild` and compare every file and both tracks.           |
+| `make verify-disc`   | Check your disc dump and its extracted files against the manifest.                         |
+| `make report`        | Write `build/report.json`, the status site input (needs `objdiff-cli`).                    |
+| `make match`         | Compare one function with retail: `make match FUNC=exe/slus_004_22@0x8015C9CC`.            |
+| `make test`          | Run the tool tests (pytest, from `setup --dev`).                                           |
+| `make format`        | Format C, Python, TOML and Markdown; `CHECK=1` only verifies.                              |
+| `make gate`          | The full gate: every check a push needs (commit first).                                    |
+| `make pre-push`      | Same as `gate`.                                                                            |
+| `make clean`         | Remove built objects, images, the report and scratch; keep the disc, venv and Meson setup. |
+| `make distclean`     | Also remove the Meson folder and `.venv`; keep the disc and toolchains.                    |
+
+From a disc to a matching disc: `make setup`, `make check` (428 images match), `make archives`,
+`make disc` (all 887 files and both tracks match). `make archives` and `make disc` need the `bof3`
+command (`make -C tools/bof3-tools build`, or set `BOF3_CLI`). Run `meson setup --reconfigure build/meson`
+again after a header or marker change.
 
 The repository holds no disc image, executable, audio or other game media and no SDK object. Setup
 keeps everything under `build/`, `inputs/` and `toolchains/`, which Git ignores; never commit or

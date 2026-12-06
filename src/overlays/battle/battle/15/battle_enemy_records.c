@@ -1,7 +1,8 @@
 /* The fields of an enemy record and the merge of enemy panels. */
 #include "battle_15.h"
 
-MATCH void func_8009CF80(u8* record, s32 index, s32 new_value) {
+/* func_8009CF80 */
+MATCH void Battle_SetEnemyResistance(u8* record, s32 index, s32 new_value) {
     switch (index & BYTE_MASK) {
         case 0:
             record[0xCF] = new_value;

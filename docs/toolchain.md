@@ -99,7 +99,7 @@ curl -fL https://github.com/rizinorg/rizin/releases/download/v0.9.1/rizin-v0.9.1
 
 ## Commands
 
-Run each as `meson compile -C build/meson <name>`; `meson compile -C build/meson` alone builds every
+Each is `make <verb>` ([README: Commands](../README.md#commands)) or `meson compile -C build/meson <name>`; `make build` builds every
 image. `<image>` is a target id with `/` written as `+`. The checks that `pre-push` runs are named in its [table](../tools/README.md#pre-push); run `pre-push`, not them one by one. The first five rows are the build stages in
 order ([units: build stages](units.md#build-stages)); a change rebuilds its stage and the ones after it.
 
@@ -111,7 +111,7 @@ order ([units: build stages](units.md#build-stages)); a change rebuilds its stag
 | `disc`     | Patch a copy of your disc with the packed archives and the executables into `build/disc-rebuild/`, and compare every file, both tracks and the cue with `config/disc.toml`. Needs the disc; CI has none.                                                     |
 | `check`    | Build every image, then compare each with its retail SHA-1. `check-<image>` does one image, for example `check-exe+slus_004_22`.                                                                                                                             |
 | `report`   | Write `build/report.json`, the input of the status site, and compare its MATCH count with the markers in the source. Needs `objdiff-cli`.                                                                                                                    |
-| `format`   | Format C, Python, TOML and Markdown. `format-check` runs the same steps without changing a file.                                                                                                                                                             |
+| `format`   | Format C, Python, TOML and Markdown. `check-format` runs the same steps without changing a file.                                                                                                                                                             |
 | `pre-push` | Run every check a push needs ([pre-push](../tools/README.md#pre-push)): the byte `check` when there is a disc, then the rest. A check that compares with a base ref uses the newest of `public/main`, `origin/main` and `main`, at its merge base with HEAD. |
 
 CI has no disc and runs no byte check: the local `check` on every touched image is the proof.

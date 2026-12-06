@@ -4,7 +4,7 @@ jtbl_80096804 = { addr = 0x80096804, type = "Callback", source = "The switch tab
 jtbl_8009689C = { addr = 0x8009689C, type = "Callback", source = "The switch table of Battle_RunEnemyEvents: the jump targets of its jr dispatch." }
 jtbl_80096914 = { addr = 0x80096914, type = "Callback", source = "The switch table of Battle_ApplyEnemyEvent: the jump targets of its jr dispatch." }
 jtbl_80096934 = { addr = 0x80096934, type = "Callback", source = "The switch table of Battle_ScaleEnemyStat: the jump targets of its jr dispatch." }
-jtbl_80096954 = { addr = 0x80096954, type = "Callback", source = "The switch table of func_8009CF80: the jump targets of its jr dispatch." }
+jtbl_80096954 = { addr = 0x80096954, type = "Callback", source = "The switch table of Battle_SetEnemyResistance: the jump targets of its jr dispatch." }
 jtbl_80096974 = { addr = 0x80096974, type = "Callback", source = "The switch table of func_800A805C: the jump targets of its jr dispatch." }
 g_BattleGeneIconStepHandlers = { addr = 0x80096994, source = "steps of the gene icon effect: Battle_GeneIconStart, Battle_GeneIconRun, Battle_EndEffect" }
 g_BattleCommandGridIconStepHandlers = { addr = 0x800969B8, source = "steps of the type 14 icon effect" }
@@ -101,6 +101,7 @@ Battle_SetEnemyEventTriggered = { addr = 0x8009C87C, type = "func", source = "Se
 Battle_ActionHasElement = { addr = 0x8009C8AC, type = "func", source = "Tells whether the running ability or the attacker's weapon carries any element of the mask and the current enemy took a nonzero hp change." }
 Battle_ApplyEnemyEvent = { addr = 0x8009C994, type = "func", source = "Applies one enemy event packet to the enemy battler: sets its event flags, status, record cells, panel or skills by the packet's effect type." }
 Battle_ScaleEnemyStat = { addr = 0x8009CCBC, type = "func", source = "Scales one of an enemy's seven stat fields by a percentage (the enemy event of type 3): hit points and magic points stay within their maximums, the other fields cap at 999." }
+Battle_SetEnemyResistance = { addr = 0x8009CF80, type = "func", source = "Sets one of an enemy's base resistance levels (the enemy event of type 4): indexes 0 to 6 are fire to psionic and index 7 is death; the status resistance has no index." }
 Battle_MergeEnemyPanels = { addr = 0x8009CFEC, type = "func", source = "Removes the entries of the enemy panel list D_801ED9B0 that repeat an enemy type and panel id, keeping the first; called after the enemy events trigger." }
 Battle_ApplyQueuedHit = { addr = 0x8009D198, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DealNoDamage = { addr = 0x8009DA94, type = "func", source = "Marks the damage applied and changes nothing else." }
