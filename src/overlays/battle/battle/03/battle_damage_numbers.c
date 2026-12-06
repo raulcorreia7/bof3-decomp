@@ -40,8 +40,7 @@ MATCH void Battle_UpdateDamageNumber(void) {
 }
 
 /* func_801E5E2C */
-#ifdef NON_MATCHING
-NON_MATCHING void Battle_StartDamageNumber(void) {
+MATCH void Battle_StartDamageNumber(void) {
     BattleEffect* slot;
     BattleEffect* work;
     BattleEffect* check;
@@ -108,9 +107,6 @@ NON_MATCHING void Battle_StartDamageNumber(void) {
     work->depth           = 0;
     work->header.mode += 1;
 }
-#else
-INCLUDE_ASM(Battle_StartDamageNumber);
-#endif
 
 /* func_801E6088 */
 MATCH void Battle_HoldDamageNumber(void) {
