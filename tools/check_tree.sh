@@ -27,6 +27,14 @@ if [ -n "$relative" ]; then
 	echo "check-tree: include from the source root (\"overlays/area/X.h\") and import as bof3.<module>"
 	exit 1
 fi
+# One object has one C name: an asm label binds a second identifier to a symbol (`extern u8 x_byte __asm__("x");`). include/match/match.h holds the helpers.
+labelled=$(git grep -nE '(__asm__|\basm)[[:space:]]*\([[:space:]]*"[A-Za-z_]' -- src include ':!include/psyq' ':!include/match/match.h') || true
+if [ -n "$labelled" ]; then
+	echo "check-tree: asm labels on declarations:"
+	echo "$labelled"
+	echo "check-tree: declare the object once under its own name; where the bytes need another view, write it at the use site"
+	exit 1
+fi
 # A splat row names a source outside its image folder by its path from src/ (engine/sound/SND_Init), never with ../.
 dotted=$(git grep -nE '^[[:space:]]+- \[0x[0-9A-Fa-f]+, (c|\.rodata), \.\./' -- ':(glob)config/**/splat.yaml') || true
 if [ -n "$dotted" ]; then

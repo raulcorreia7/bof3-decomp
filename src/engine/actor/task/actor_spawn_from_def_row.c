@@ -1,4 +1,5 @@
 /* FAKE: the area id read stays below the actor address; a plain read moves above it. */
+#define FAKE_DECL_GAME_AREA_ID_VOLATILE
 #include "engine/game/00/game_00.h"
 
 /* func_801A68C0 */
@@ -18,7 +19,7 @@ MATCH void Actor_SpawnFromDefRow(u8* script) {
         return;
     }
 
-    tile   = g_GameAreaIdVolatile;
+    tile   = g_GameAreaId;
     offset = script[9] * 8;
     SELF_SET(&g_Actors[slot]);
     GAME_WORK_AREA_PTR = &g_Actors[slot];

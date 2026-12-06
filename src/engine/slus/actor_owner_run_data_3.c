@@ -12,8 +12,7 @@ const s8 D_80181B00[8][2] = {
     {-1, -1}, {0, -1}, {1, -1}, {1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0},
 };
 
-/* The readers declare g_CharSlot writable, which keeps their bytes; the table is defined const under a second name. */
-const u8 g_CharSlots[12] __asm__("g_CharSlot") = {
+const u8 g_CharSlot[12] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x00, 0x01, 0x00, 0x07, 0x00,
 };
 
