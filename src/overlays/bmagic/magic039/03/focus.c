@@ -337,5 +337,5 @@ MATCH static void BMagic_FocusAuraDrawDisc(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-StepHandlers6 g_BMagicFocusAuraStepHandlers = {{func_801EF070, BMagic_FocusAuraGrow, BMagic_FocusAuraSwell, BMagic_FocusAuraBrighten, func_801EF320, BMagic_FocusAuraEnd}};
-StepHandlers3 g_BMagicFocusMoteStepHandlers = {{BMagic_FocusMoteStart, BMagic_FocusMoteGrow, Effect_CountDownTimer}};
+const StepHandlers6 g_BMagicFocusAuraStepHandlers = {{func_801EF070, BMagic_FocusAuraGrow, BMagic_FocusAuraSwell, BMagic_FocusAuraBrighten, func_801EF320, BMagic_FocusAuraEnd}};
+const StepHandlers3 g_BMagicFocusMoteStepHandlers = {{BMagic_FocusMoteStart, BMagic_FocusMoteGrow, Effect_CountDownTimer}};
