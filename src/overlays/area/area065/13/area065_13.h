@@ -25,7 +25,7 @@ extern Callback       g_AreaFlockModeHandlers[3];
 /* D_801F532C */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F533C */
-extern Callback g_AreaMode2Handlers[2];
+extern Callback g_AreaMode2ModeHandlers[2];
 #define AREA_HUD_MASK_TABLE D_801F5308
 
 extern WorldMapPoint      D_801F4DE0[];

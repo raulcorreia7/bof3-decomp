@@ -100,7 +100,7 @@ Vec2U16 g_FlockVelocity[4] = {
 
 u8 g_FlockScript[4][2] = {{0x00, 0x00}, {0x00, 0x01}, {0x01, 0x00}, {0x01, 0x01}};
 
-Callback g_AreaMode2Handlers[2] = {
+Callback g_AreaMode2ModeHandlers[2] = {
     func_801F4610,
     Area_StepStreamSetDrawMode,
 };

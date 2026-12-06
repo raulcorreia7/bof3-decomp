@@ -12,7 +12,7 @@ extern PartyMember D_801469B8;
 /* D_801F3D2C */
 extern u8          g_AreaGarrFightFlashModeHandlers[];
 /* D_801F3D40 */
-extern Callback    g_AreaGarrFightBlinkHandlers[];
+extern Callback    g_AreaGarrFightBlinkModeHandlers[];
 extern u8          D_801F3D4C[0x24];
 
 /* One row of D_801F3D70: an actor script selector, its script id and start position. */

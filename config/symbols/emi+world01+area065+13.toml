@@ -36,5 +36,5 @@ g_AreaSubStepHandlers = { addr = 0x801F52A0, source = "table Area_RunSubStep dis
 g_AreaFlockModeHandlers = { addr = 0x801F5320, source = "table Area_RunMode_801F41B0 dispatches by the header mode" }
 g_FlockVelocity = { addr = 0x801F532C, source = "Velocity per facing of the world map flock (x, y), read by Actor_StartFlying." }
 g_FlockScript = { addr = 0x801F533C, source = "Script and script slot per facing of the world map flock, two bytes each; read by Actor_StartFlying." }
-g_AreaMode2Handlers = { addr = 0x801F5344, source = "table Area_RunMode2 dispatches by the header mode" }
+g_AreaMode2ModeHandlers = { addr = 0x801F5344, source = "table Area_RunMode2 dispatches by the header mode" }
 g_WorldMapCloudTexture = { addr = 0x801F534C, source = "Texture window of the cloud layer per layer width: u origins, v origins, then cell sizes, 4 bytes each; read by WorldMap_UpdateClouds." }

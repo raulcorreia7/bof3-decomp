@@ -21,9 +21,9 @@ Area_BlockRoomCountdownRun = { addr = 0x801F46A0, type = "func", source = "Dispa
 Area_BlockRoomCountdownStart = { addr = 0x801F46E4, type = "func", source = "Sets the timer to 210 and takes the next mode; port routine as evidence" }
 Area_BlockRoomCountdownTick = { addr = 0x801F4708, type = "func", source = "Counts the timer down, then takes the next mode; port routine as evidence" }
 Area_BlockRoomCountdownEnd = { addr = 0x801F476C, type = "func", source = "Clears the story flag and ends the effect; port routine as evidence" }
-g_AreaBlockRoomLiftHandlers = { addr = 0x801F47DC, source = "table Area_BlockRoomLiftRun dispatches by its mode, step or sub-step index" }
+g_AreaBlockRoomLiftStepHandlers = { addr = 0x801F47DC, source = "table Area_BlockRoomLiftRun dispatches by its mode, step or sub-step index" }
 D_801F4800 = { addr = 0x801F4800, type = "s8", alias = true, source = "The corner offsets of each quad shape func_801F3950 reads; inside D_801F47C4." }
 D_801F4824 = { addr = 0x801F4824, type = "u8", alias = true, source = "The six quads of each facing func_801F3950 draws; inside D_801F47C4." }
 D_801F4854 = { addr = 0x801F4854, type = "u16", alias = true, source = "The base height of each facing's quads in func_801F3950; inside D_801F47C4." }
 D_801F4858 = { addr = 0x801F4858, type = "u8", alias = true, source = "The tile row of each quad shape in func_801F3950; inside D_801F47C4." }
-g_AreaBlockRoomCountdownHandlers = { addr = 0x801F4AC4, source = "table Area_BlockRoomCountdownRun dispatches by its mode, step or sub-step index" }
+g_AreaBlockRoomCountdownModeHandlers = { addr = 0x801F4AC4, source = "table Area_BlockRoomCountdownRun dispatches by its mode, step or sub-step index" }

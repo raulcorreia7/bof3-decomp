@@ -142,7 +142,7 @@ MATCH static void Area_BlockRoomDrawGate(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F32DC */
 MATCH static void Area_BlockRoomLiftRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlockRoomLiftHandlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaBlockRoomLiftStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3320 */
@@ -547,7 +547,7 @@ MATCH void func_801F4674(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F46A0 */
 MATCH static void Area_BlockRoomCountdownRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlockRoomCountdownHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaBlockRoomCountdownModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F46E4 */

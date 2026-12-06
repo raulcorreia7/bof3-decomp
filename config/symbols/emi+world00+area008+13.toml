@@ -43,5 +43,5 @@ Area_ResetCameraOffsetY = { addr = 0x801F45C8, type = "func", source = "Zeroes g
 Area_Actor6StepRight = { addr = 0x801F45E4, type = "func", source = "actor 6 x + 0x800" }
 Area_Actor6StepLeft = { addr = 0x801F4600, type = "func", source = "actor 6 x - 0x800" }
 Area_ClearCellCodes = { addr = 0x801F461C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-g_AreaMode2Handlers = { addr = 0x801F46EC, source = "table Area_RunMode2 dispatches by header.mode" }
+g_AreaMode2ModeHandlers = { addr = 0x801F46EC, source = "table Area_RunMode2 dispatches by header.mode" }
 g_AreaAnswerScriptMessages = { addr = 0x801F53F0, source = "message id chosen by state in Area_AnswerPickMessageScript" }

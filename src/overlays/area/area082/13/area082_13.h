@@ -18,7 +18,7 @@ extern Callback g_AreaAngelTowerRingModeHandlers[];
 /* One ring point: the x and y byte offsets from the effect origin. */
 extern Vec2S8   D_801F5764[];
 /* D_801F576C */
-extern Callback g_AreaAngelTowerSpinHandlers[];
+extern Callback g_AreaAngelTowerSpinStepHandlers[];
 /* The same ring table's byte base: the spark effect reads its rows as s8 pairs. */
 extern s8       D_801F578A[];
 
@@ -30,7 +30,7 @@ extern u8 D_80145EED[3];
 extern u8 D_8014933A;
 
 /* D_801F57D0 */
-extern Callback g_AreaAngelTowerSkyHandlers[];
+extern Callback g_AreaAngelTowerSkyStepHandlers[];
 
 /* func_801F393C */
 void Area_AddSpark(void);

@@ -36,7 +36,7 @@ extern char D_801F2C04[];
 /* The state handler tables the dispatchers index. */
 extern Callback D_801F61F8[];
 /* D_801F6200 */
-extern Callback g_AreaBlackShipMarkersHandlers[];
+extern Callback g_AreaBlackShipMarkersModeHandlers[];
 
 /* The panel box words UI_WindowDrawPanelBox draws: x, y, width and height. */
 extern u16 D_801F6210;
@@ -49,12 +49,12 @@ extern u16 D_801F6216;
 /* Whether a party member stands at the cell. */
 
 /* D_801F6218 */
-extern Callback g_AreaBlackShipPanelHandlers[];
+extern Callback g_AreaBlackShipPanelModeHandlers[];
 extern RECT     D_801F6230[];
 extern u8       D_801F6248[][4];
 
 /* D_801F6258 */
-extern Callback g_AreaBlackShipGateHandlers[];
+extern Callback g_AreaBlackShipGateStepHandlers[];
 extern u8       D_801F626C[];
 extern u8       D_801F69AF;
 /* D_801F6BC0 */

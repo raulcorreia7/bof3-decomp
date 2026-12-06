@@ -16,7 +16,7 @@ MATCH static void Area_RunMode_801F4178(void) {
 
 /* func_801F45CC */
 MATCH static void Area_RunMode_801F45CC(void) {
-    SYS_DISPATCH_BYTE(g_AreaMode2Handlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode2ModeHandlers, SELF(Actor)->header.mode);
 }
 
 MATCH static void func_801F4610(void) {
@@ -54,7 +54,7 @@ static u8 s_gap_801F5000[24] = {
     0x00, 0x00, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x01, 0x01,
 };
 
-Callback g_AreaMode2Handlers[2] = {func_801F4610, Area_StepStreamSetDrawMode};
+Callback g_AreaMode2ModeHandlers[2] = {func_801F4610, Area_StepStreamSetDrawMode};
 
 static u8 s_gap_801F5020[10] = {
     0x00, 0x50, 0x00, 0x00, 0xA0, 0xC0, 0x00, 0x00, 0x0A, 0x0C,

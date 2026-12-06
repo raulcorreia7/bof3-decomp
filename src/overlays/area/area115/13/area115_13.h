@@ -26,7 +26,7 @@ extern u8                 D_801F4F84[112]; /* one four-byte sprite cell per id: 
 extern WorldMapMarker D_801F4FDC[6];
 #define AREA_HUD_MASK_TABLE D_801F4FDC
 extern Callback g_AreaFlockModeHandlers[3];
-extern Callback g_AreaMode2Handlers[2];
+extern Callback g_AreaMode2ModeHandlers[2];
 
 /* func_801F35BC */
 void Area_Update(void);

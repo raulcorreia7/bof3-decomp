@@ -460,7 +460,7 @@ Callback D_801F46B0[15] = {
     Area_TargetStart, Area_TargetArm,          Area_TargetCue,    Area_TargetStrike, Area_TargetWaitPose2, Area_TargetRearm,        Area_DoNothing, Area_TargetWaitPose8,
     func_801F36DC,    Area_DoNothing_801F37B4, Area_TargetRecoil, func_801F385C,     func_801F38DC,        Area_DoNothing_801F39B4, Area_TargetEnd,
 };
-Callback g_AreaMode2Handlers[3] = {
+Callback g_AreaMode2ModeHandlers[3] = {
     Area_TimerStart,
     Area_TimerTick,
     func_801F3BB4,

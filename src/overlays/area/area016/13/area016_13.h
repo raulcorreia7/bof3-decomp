@@ -42,7 +42,7 @@ extern Callback g_AreaFlockModeHandlers[3];
 /* D_801F51B8 */
 /* D_801F51C8 */
 /* D_801F51D0 */
-extern Callback g_AreaMode2Handlers[2];
+extern Callback g_AreaMode2ModeHandlers[2];
 extern u8       D_801F51D8[4];
 extern u8       D_801F51DC[4];
 extern u8       D_801F51E0[2];

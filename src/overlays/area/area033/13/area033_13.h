@@ -33,7 +33,7 @@ extern void (*D_801F5010[])(void);
 /* D_801F501C */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F502C */
-extern void (*g_AreaMode2Handlers[])(void);
+extern void (*g_AreaMode2ModeHandlers[])(void);
 #define AREA_HUD_MASK_TABLE D_801F4FF8
 
 /* func_801F34EC */
