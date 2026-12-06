@@ -32,7 +32,7 @@ MATCH void Boss_DoNothing_800C1904(void) {
 }
 
 /* func_800C190C */
-#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
+#include "overlays/boss/shared/Boss_UpdateModeEnemy2.h"
 
 MATCH void func_800C1950(void) {
     EnemyBattler* work;
@@ -153,12 +153,12 @@ u16 g_BossEnemyActions[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 u16 D_800C1D98[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
-                                   Battle_EnemyRunHit,   Battle_EnemyRunCast,   Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18FC, Boss_DoNothing_800C1904};
 
-Callback g_BossModeEnemy2Handlers[12] = {func_800C1950,      Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
-                                         Battle_EnemyRunHit, Battle_EnemyRunCast,   Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeEnemy2Handlers[12] = {func_800C1950,         Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                         Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {Boss_DoNothing_800C19EC, func_800C19F4, Boss_DoNothing_800C1A04};

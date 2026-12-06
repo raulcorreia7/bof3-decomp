@@ -8,7 +8,7 @@ Boss_DoNothing = { addr = 0x800C1A2C, type = "func", source = "empty body" }
 Boss_RunMode_800C1A34 = { addr = 0x800C1A34, type = "func", source = "dispatches a table by header.mode or header.step" }
 Boss_EnemyScriptMode = { addr = 0x800C1B14, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C1CBC = { addr = 0x800C1CBC, type = "func", source = "empty body" }
-Boss_RunModeEnemy2 = { addr = 0x800C1CC4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
+Boss_UpdateModeEnemy2 = { addr = 0x800C1CC4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_RunStepEnemy2 = { addr = 0x800C1D58, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_EnemyScriptModeEnemy2 = { addr = 0x800C1E58, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C2004 = { addr = 0x800C2004, type = "func", source = "empty body" }
@@ -18,17 +18,17 @@ Boss_ChooseBattleEnding = { addr = 0x800C204C, type = "func", source = "Chooses 
 Boss_EndBattle = { addr = 0x800C20B0, type = "func", source = "Ends the boss battle of boss013: the battle-end hook (g_BattleEndHook) of this set, which runs Battle_ShowActorEntry(0) and Battle_ShowActorEntry(1)." }
 g_BossModeHandlers = { addr = 0x800C2620, source = "table Boss_RunMode dispatches by its mode, step or sub-step index" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C268C, source = "table of Boss_EnemyScriptMode" }
-g_BossModeEnemy2Handlers = { addr = 0x800C2698, source = "table Boss_RunModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossModeEnemy2Handlers = { addr = 0x800C2698, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
 g_BossEnemy2StepHandlers = { addr = 0x800C26C8, source = "table of Boss_RunStepEnemy2: the routine its step byte selects" }
 g_BossEnemyScriptEnemy2ModeHandlers = { addr = 0x800C26D4, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script.", alias = true }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }
-Battle_EnemyRunIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
+Battle_EnemyUpdateIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
 Battle_EnemyModeStartAction = { addr = 0x801E3980, type = "func", source = "requests script 2, loads the timer from the enemy type, mode + 1" }
-Battle_EnemyRunStrike = { addr = 0x801E3A00, type = "func", source = "dispatches the mode 5 table by header.step" }
-Battle_EnemyRunHit = { addr = 0x801E3B68, type = "func", source = "dispatches the mode 6 table by header.step" }
-Battle_EnemyRunCast = { addr = 0x801E4AE8, type = "func", source = "dispatches the mode 7 table by header.step" }
+Battle_EnemyUpdateStrike = { addr = 0x801E3A00, type = "func", source = "dispatches the mode 5 table by header.step" }
+Battle_EnemyUpdateHit = { addr = 0x801E3B68, type = "func", source = "dispatches the mode 6 table by header.step" }
+Battle_EnemyUpdateCast = { addr = 0x801E4AE8, type = "func", source = "dispatches the mode 7 table by header.step" }
 Battle_EnemyUpdateAction = { addr = 0x801E4D8C, type = "func", source = "dispatches the mode 8 table by header.step, then resets on effect" }
 Battle_EnemyRunEscapeStep = { addr = 0x801E4F64, type = "func", source = "dispatches the mode 9 table by header.step" }
 Battle_EnemyEndEscape = { addr = 0x801E51DC, type = "func", source = "cancels the turn, one enemy fewer, victory at zero" }

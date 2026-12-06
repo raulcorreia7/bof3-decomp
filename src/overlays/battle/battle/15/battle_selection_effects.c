@@ -43,7 +43,7 @@ MATCH void func_800AE2D4(u32 selection) {
 }
 
 /* func_800AE34C */
-MATCH void Battle_RunEffectMode(void) {
+MATCH void Battle_UpdateEffectMode(void) {
     g_BattleEffectActorModeHandlers[SELF(PartyMember)->header.mode]();
 }
 

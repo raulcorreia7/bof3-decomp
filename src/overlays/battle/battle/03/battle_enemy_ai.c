@@ -574,7 +574,7 @@ MATCH void Battle_EnemyRequestStance(void) {
  * steps the active queued slot's signed level (flipping at 12 and -12) and sets the area's unk_34 or unk_38 from the
  * slot word plus level << 9; calls Battle_IsEnemyBlocked unless bit 0x1000 of unk_100 is set.
  */
-MATCH void Battle_EnemyRunIdle(void) {
+MATCH void Battle_EnemyUpdateIdle(void) {
     PartyMember* work;
 
     g_BattleEnemyMode3StepHandlers[SELF(PartyMember)->header.step]();
@@ -648,7 +648,7 @@ MATCH void Battle_EnemyModeStartAction(void) {
 }
 
 /* func_801E3A00 */
-MATCH void Battle_EnemyRunStrike(void) {
+MATCH void Battle_EnemyUpdateStrike(void) {
     g_BattleEnemyStrikeStepHandlers[SELF(PartyMember)->header.step]();
 }
 
@@ -682,7 +682,7 @@ MATCH void Battle_EnemyEndStrike(void) {
 }
 
 /* func_801E3B68 */
-MATCH void Battle_EnemyRunHit(void) {
+MATCH void Battle_EnemyUpdateHit(void) {
     g_BattleEnemyHitStepHandlers[SELF(PartyMember)->header.step]();
 }
 
@@ -693,7 +693,7 @@ MATCH void Battle_EnemyEnterStep1(void) {
 }
 
 /* func_801E3BD0 */
-MATCH void Battle_EnemyRunDamage(void) {
+MATCH void Battle_EnemyUpdateDamage(void) {
     g_BattleEnemyDamageStepHandlers[SELF(PartyMember)->sub.sub_step]();
 }
 
@@ -874,7 +874,7 @@ MATCH static u8 Battle_CanEnemyReprisal(void) {
 }
 
 /* func_801E4490 */
-MATCH void Battle_EnemyRunRecoil(void) {
+MATCH void Battle_EnemyUpdateRecoil(void) {
     g_BattleEnemyRecoilStepHandlers[SELF(PartyMember)->sub.sub_step]();
 }
 
@@ -1053,7 +1053,7 @@ MATCH void Battle_EnemyEndHPChange(void) {
 }
 
 /* func_801E4AE8 */
-MATCH void Battle_EnemyRunCast(void) {
+MATCH void Battle_EnemyUpdateCast(void) {
     g_BattleEnemyCastStepHandlers[SELF(PartyMember)->header.step]();
 }
 

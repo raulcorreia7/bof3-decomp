@@ -324,7 +324,7 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C26D4 */
-MATCH static void Boss_RunEffectMode(void) {
+MATCH static void Boss_UpdateEffectMode(void) {
     g_BattleCurrentEnemy = g_BattleEnemyBattlers;
     g_BossEffectModeHandlers[SELF(PartyMember)->header.mode]();
 }

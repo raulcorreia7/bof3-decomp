@@ -1,9 +1,9 @@
 ["emi/battle/battle/03"]
-Battle_RunAttackCommand = { addr = 0x80096A74, type = "func", source = "Defined in battle/battle/15; Runs the Attack command: calls the step its ui_step selects. Entry 0 of the battle command sub-steps.", alias = true }
-Battle_RunAbilityCommand = { addr = 0x80096F00, type = "func", source = "Defined in battle/battle/15; Runs the Ability command: calls the step its ui_step selects. Entry 1 of the battle command sub-steps.", alias = true }
+Battle_UpdateAttackCommand = { addr = 0x80096A74, type = "func", source = "Defined in battle/battle/15; Runs the Attack command: calls the step its ui_step selects. Entry 0 of the battle command sub-steps.", alias = true }
+Battle_UpdateAbilityCommand = { addr = 0x80096F00, type = "func", source = "Defined in battle/battle/15; Runs the Ability command: calls the step its ui_step selects. Entry 1 of the battle command sub-steps.", alias = true }
 Battle_ReturnTrue_80097EB8 = { addr = 0x80097EB8, type = "func", source = "Defined in a sibling battle image; called from here." }
-Battle_RunExamineCommand = { addr = 0x800980A8, type = "func", source = "Defined in battle/battle/15; Runs the Examine command: calls the step its ui_step selects. Entry 3 of the battle command sub-steps.", alias = true }
-Battle_RunItemCommand = { addr = 0x8009834C, type = "func", source = "Defined in battle/battle/15; Runs the Item command: calls the step its ui_step selects. Entry 2 of the battle command sub-steps.", alias = true }
+Battle_UpdateExamineCommand = { addr = 0x800980A8, type = "func", source = "Defined in battle/battle/15; Runs the Examine command: calls the step its ui_step selects. Entry 3 of the battle command sub-steps.", alias = true }
+Battle_UpdateItemCommand = { addr = 0x8009834C, type = "func", source = "Defined in battle/battle/15; Runs the Item command: calls the step its ui_step selects. Entry 2 of the battle command sub-steps.", alias = true }
 Battle_ReturnTrue = { addr = 0x8009AF7C, type = "func", source = "Defined in a sibling battle image; called from here." }
 Battle_RunEscapeCommand = { addr = 0x8009B274, type = "func", source = "Defined in battle/battle/15; Runs the Escape command: calls the step its ui_step selects. Entry 6 of the battle command sub-steps.", alias = true }
 Battle_TriggerEnemyEvents = { addr = 0x8009BBE8, type = "func", source = "Walks the four event packets of the current enemy and triggers each one whose condition holds, once per battle unless it is a repeating trigger." }
@@ -336,21 +336,21 @@ Battle_EnemyRunEntryStep = { addr = 0x801E3438, type = "func", source = "dispatc
 Battle_EnemyStartEntryMove = { addr = 0x801E347C, type = "func", source = "unhides, requests script 0, sets the entry velocity" }
 Battle_EnemyRunEntryMove = { addr = 0x801E352C, type = "func", source = "moves by the velocity over Area_HeightSample" }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }
-Battle_EnemyRunIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
+Battle_EnemyUpdateIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
 Battle_EnemyStartTargetFlash = { addr = 0x801E383C, type = "func", source = "selection latch on the enemy: GFX_PaletteAllocFade, step 1" }
 Battle_EnemyRunTargetFlash = { addr = 0x801E38C0, type = "func", source = "pulses the palette fade while the enemy is targeted, frees it after" }
 Battle_EnemyModeStartAction = { addr = 0x801E3980, type = "func", source = "requests script 2, loads the timer from the enemy type, mode + 1" }
-Battle_EnemyRunStrike = { addr = 0x801E3A00, type = "func", source = "dispatches the mode 5 table by header.step" }
+Battle_EnemyUpdateStrike = { addr = 0x801E3A00, type = "func", source = "dispatches the mode 5 table by header.step" }
 Battle_EnemyPlayStrikeSEAfterAnim = { addr = 0x801E3A44, type = "func", source = "waits for the animation, counts down, plays the strike sound" }
 Battle_EnemyEndStrike = { addr = 0x801E3B04, type = "func", source = "after the animation marks the target damaged and triggers the critical" }
-Battle_EnemyRunHit = { addr = 0x801E3B68, type = "func", source = "dispatches the mode 6 table by header.step" }
+Battle_EnemyUpdateHit = { addr = 0x801E3B68, type = "func", source = "dispatches the mode 6 table by header.step" }
 Battle_EnemyEnterStep1 = { addr = 0x801E3BAC, type = "func", source = "unk_04 0, step 1" }
-Battle_EnemyRunDamage = { addr = 0x801E3BD0, type = "func", source = "dispatches by unk_03 the table of mode 6 step 1" }
+Battle_EnemyUpdateDamage = { addr = 0x801E3BD0, type = "func", source = "dispatches by unk_03 the table of mode 6 step 1" }
 Battle_EnemyDamageStart = { addr = 0x801E3C14, type = "func", source = "Hit reaction start." }
 Battle_EnemyNextSubStepAfterAnim = { addr = 0x801E4104, type = "func", source = "after the animation unk_03 + 1" }
 Battle_EnemyDamageEnd = { addr = 0x801E414C, type = "func", source = "KO check, reprisal and return to idle." }
 Battle_CanEnemyReprisal = { addr = 0x801E4368, type = "func", source = "The enemy answers a party attack." }
-Battle_EnemyRunRecoil = { addr = 0x801E4490, type = "func", source = "dispatches by unk_03 the table of mode 6 step 3" }
+Battle_EnemyUpdateRecoil = { addr = 0x801E4490, type = "func", source = "dispatches by unk_03 the table of mode 6 step 3" }
 Battle_EnemyRecoilStart = { addr = 0x801E44D4, type = "func", source = "Knock back start." }
 Battle_EnemyRecoilSlide = { addr = 0x801E4544, type = "func", source = "Slides the actor along the knock back." }
 Battle_EnemyRecoilApply = { addr = 0x801E45DC, type = "func", source = "Queues the hp change or a miss effect when the timer ends." }
@@ -363,7 +363,7 @@ Battle_EnemyShrinkDefeat = { addr = 0x801E48D4, type = "func", source = "scale s
 Battle_EnemyRunHPChange = { addr = 0x801E4928, type = "func", source = "dispatches by unk_03 the table of mode 6 step 5" }
 Battle_EnemyApplyHPChange = { addr = 0x801E496C, type = "func", source = "subtracts hp_change or sets KO" }
 Battle_EnemyEndHPChange = { addr = 0x801E4A50, type = "func", source = "KO goes to mode 6 step 4, else clears pending and mode 2" }
-Battle_EnemyRunCast = { addr = 0x801E4AE8, type = "func", source = "dispatches the mode 7 table by header.step" }
+Battle_EnemyUpdateCast = { addr = 0x801E4AE8, type = "func", source = "dispatches the mode 7 table by header.step" }
 Battle_EnemyStartCast = { addr = 0x801E4B2C, type = "func", source = "EMI ready, ability command: voice line and cast setup" }
 Battle_EnemyPlayCastSE = { addr = 0x801E4C7C, type = "func", source = "countdown then the enemy sound effect" }
 Battle_EnemyAdvanceMode = { addr = 0x801E4D34, type = "func", source = "after the animation mode + 1 step 0" }
@@ -532,13 +532,13 @@ g_BattleEnemyEntranceStepHandlers = { addr = 0x801EB3E4, source = "step table in
 g_BattleEnemyAppearStepHandlers = { addr = 0x801EB3EC, source = "phase table indexed by unk_03 in Battle_EnemyRunAppear" }
 g_BattleEnemyEntryMoveStepHandlers = { addr = 0x801EB3F4, source = "phase table indexed by unk_03 in Battle_EnemyRunEntryStep" }
 g_BattleEnemyMode3StepHandlers = { addr = 0x801EB3FC, source = "step table indexed by header.step in mode 3 of g_BattleEnemyModeHandlers" }
-g_BattleEnemyStrikeStepHandlers = { addr = 0x801EB404, source = "step table indexed by header.step in Battle_EnemyRunStrike" }
-g_BattleEnemyHitStepHandlers = { addr = 0x801EB40C, source = "step table indexed by header.step in Battle_EnemyRunHit" }
-g_BattleEnemyDamageStepHandlers = { addr = 0x801EB424, source = "phase table indexed by unk_03 in Battle_EnemyRunDamage" }
-g_BattleEnemyRecoilStepHandlers = { addr = 0x801EB430, source = "phase table indexed by unk_03 in Battle_EnemyRunRecoil" }
+g_BattleEnemyStrikeStepHandlers = { addr = 0x801EB404, source = "step table indexed by header.step in Battle_EnemyUpdateStrike" }
+g_BattleEnemyHitStepHandlers = { addr = 0x801EB40C, source = "step table indexed by header.step in Battle_EnemyUpdateHit" }
+g_BattleEnemyDamageStepHandlers = { addr = 0x801EB424, source = "phase table indexed by unk_03 in Battle_EnemyUpdateDamage" }
+g_BattleEnemyRecoilStepHandlers = { addr = 0x801EB430, source = "phase table indexed by unk_03 in Battle_EnemyUpdateRecoil" }
 g_BattleEnemyDefeatStepHandlers = { addr = 0x801EB444, source = "phase table indexed by unk_03 in Battle_EnemyRunDefeat" }
 g_BattleEnemyHPChangeStepHandlers = { addr = 0x801EB454, source = "phase table indexed by unk_03 in Battle_EnemyRunHPChange" }
-g_BattleEnemyCastStepHandlers = { addr = 0x801EB460, source = "step table indexed by header.step in Battle_EnemyRunCast" }
+g_BattleEnemyCastStepHandlers = { addr = 0x801EB460, source = "step table indexed by header.step in Battle_EnemyUpdateCast" }
 g_BattleEnemyActionStepHandlers = { addr = 0x801EB46C, source = "step table indexed by header.step in Battle_EnemyUpdateAction" }
 g_BattleEnemyEscapeStepHandlers = { addr = 0x801EB478, source = "step table indexed by header.step in Battle_EnemyRunEscapeStep" }
 s_BattleBattlerStepIds = { addr = 0x801EB494, source = "Step ids of the battlers." }

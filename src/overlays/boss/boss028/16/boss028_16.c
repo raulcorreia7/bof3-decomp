@@ -94,7 +94,7 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C1BEC */
-#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
+#include "overlays/boss/shared/Boss_UpdateModeEnemy2.h"
 
 MATCH static void func_800C1C30(void) {
     D_800C21AC[SELF(Actor)->header.step]();

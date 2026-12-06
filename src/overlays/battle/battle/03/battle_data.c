@@ -31,8 +31,8 @@ Callback g_BattleCommandPanelSubStepHandlers[3] = {
 
 /* 0x801EABE4 */
 Callback g_BattleRunCommandSubStepHandlers[8] = {
-    (Callback)Battle_RunAttackCommand, (Callback)Battle_RunAbilityCommand, (Callback)Battle_RunItemCommand,   (Callback)Battle_RunExamineCommand,
-    (Callback)Battle_StartDefend,      (Callback)Battle_ArmCommands,       (Callback)Battle_RunEscapeCommand, (Callback)func_800A4688,
+    (Callback)Battle_UpdateAttackCommand, (Callback)Battle_UpdateAbilityCommand, (Callback)Battle_UpdateItemCommand, (Callback)Battle_UpdateExamineCommand,
+    (Callback)Battle_StartDefend,         (Callback)Battle_ArmCommands,          (Callback)Battle_RunEscapeCommand,  (Callback)func_800A4688,
 };
 
 /* 0x801EAC04 */
@@ -441,8 +441,8 @@ u8 s_BattleFullPartyTargetWeights[6][3] = {
 
 /* 0x801EB3B0 */
 Callback g_BattleEnemyModeHandlers[12] = {
-    (Callback)Battle_EnemyModeInit,        (Callback)Battle_EnemyRunEntrance,   (Callback)Battle_EnemyRequestStance, (Callback)Battle_EnemyRunIdle,
-    (Callback)Battle_EnemyModeStartAction, (Callback)Battle_EnemyRunStrike,     (Callback)Battle_EnemyRunHit,        (Callback)Battle_EnemyRunCast,
+    (Callback)Battle_EnemyModeInit,        (Callback)Battle_EnemyRunEntrance,   (Callback)Battle_EnemyRequestStance, (Callback)Battle_EnemyUpdateIdle,
+    (Callback)Battle_EnemyModeStartAction, (Callback)Battle_EnemyUpdateStrike,  (Callback)Battle_EnemyUpdateHit,     (Callback)Battle_EnemyUpdateCast,
     (Callback)Battle_EnemyUpdateAction,    (Callback)Battle_EnemyRunEscapeStep, (Callback)Battle_EnemyDoNothing,     (Callback)func_801E5288,
 };
 
@@ -481,8 +481,8 @@ Callback g_BattleEnemyStrikeStepHandlers[2] = {
 
 /* 0x801EB40C */
 Callback g_BattleEnemyHitStepHandlers[6] = {
-    (Callback)Battle_EnemyEnterStep1, (Callback)Battle_EnemyRunDamage, (Callback)Battle_EnemyEnterStep1,
-    (Callback)Battle_EnemyRunRecoil,  (Callback)Battle_EnemyRunDefeat, (Callback)Battle_EnemyRunHPChange,
+    (Callback)Battle_EnemyEnterStep1,   (Callback)Battle_EnemyUpdateDamage, (Callback)Battle_EnemyEnterStep1,
+    (Callback)Battle_EnemyUpdateRecoil, (Callback)Battle_EnemyRunDefeat,    (Callback)Battle_EnemyRunHPChange,
 };
 
 /* 0x801EB424 */

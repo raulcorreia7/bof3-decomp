@@ -6,7 +6,7 @@
 
 #include "game/enemy.h"
 
-static void Boss_AmmoniteRunEnemyScriptMode(u8 index);
+static void Boss_AmmoniteUpdateEnemyScriptMode(u8 index);
 static void Boss_EnemyScriptMode(s32 mode);
 static void Boss_AmmoniteChooseBattleEnding(void);
 static void Boss_DoNothing_800C1B74(void);
@@ -18,7 +18,7 @@ static void Boss_EndBattle(void);
 /* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
     g_BattleCurrentEnemy->script         = g_BossEnemyScript;
-    g_BattleCurrentEnemy->script_handler = Boss_AmmoniteRunEnemyScriptMode;
+    g_BattleCurrentEnemy->script_handler = Boss_AmmoniteUpdateEnemyScriptMode;
     g_BattleCurrentEnemy->sound_ids      = g_BossEnemyActions;
     g_BattleCurrentEnemy->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
     SELF(PartyMember)->header.mode = 2;
@@ -29,7 +29,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 }
 
 /* func_800C18EC */
-MATCH static void Boss_AmmoniteRunEnemyScriptMode(u8 index) {
+MATCH static void Boss_AmmoniteUpdateEnemyScriptMode(u8 index) {
     g_BossAmmoniteEnemyScriptModeHandlers[index]();
 }
 
@@ -45,9 +45,9 @@ MATCH void Boss_DoNothing_800C192C(void) {
 MATCH void Boss_DoNothing_800C1934(void) {
 }
 
-/* Boss_AmmoniteRunStep */
+/* Boss_AmmoniteUpdateStep */
 /* func_800C193C */
-MATCH void Boss_AmmoniteRunStep(void) {
+MATCH void Boss_AmmoniteUpdateStep(void) {
     SYS_DISPATCH_TASK(g_BossAmmoniteModeHandlers, mode, g_Self);
 }
 
@@ -119,12 +119,12 @@ u8 g_BossEnemyScript[12] = {0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x03, 0x03, 0x00
 
 u16 g_BossEnemyActions[4] = {0x0600, 0x0602, 0x0601, 0xFFFF};
 
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
-                                   Battle_EnemyRunHit,   Battle_EnemyRunCast,   Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 Callback g_BossAmmoniteEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C192C, Boss_DoNothing_800C1934};
 
-Callback g_BossAmmoniteModeHandlers[12] = {Boss_SetEnemyScript, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
-                                           Battle_EnemyRunHit,  Battle_EnemyRunCast,   Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossAmmoniteModeHandlers[12] = {Boss_SetEnemyScript,   Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                           Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C1A1C, Boss_DoNothing_800C1A24, Boss_DoNothing_800C1A2C};

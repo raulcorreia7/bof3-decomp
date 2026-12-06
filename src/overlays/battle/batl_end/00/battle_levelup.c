@@ -9,9 +9,9 @@ static void Battle_DrawResultText(void);
 static u32  Char_GetExpToNextLevel(s32 slot);
 static void Battle_DrawVictoryZenny(void);
 static void func_801F09D4(void);
-static void Battle_RunLevelUpRowsState(void);
+static void Battle_UpdateLevelUpRowsState(void);
 static void Battle_DrawResultDrops(void);
-static void Battle_RunResultPanelState(void);
+static void Battle_UpdateResultPanelState(void);
 static void func_801F097C(void);
 
 /* The level-ups the party member gains: the stat rows the flag selects, or the level count
@@ -97,13 +97,13 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
     return delta;
 }
 
-MATCH static void Battle_RunLevelUpPanelMode(void) {
-    ModeHandlers6 handlers = {{Battle_RunLevelUpRowsState, Battle_DrawResultDrops, NULL, NULL, Battle_RunResultPanelState, func_801F097C}};
+MATCH static void Battle_UpdateLevelUpPanelMode(void) {
+    ModeHandlers6 handlers = {{Battle_UpdateLevelUpRowsState, Battle_DrawResultDrops, NULL, NULL, Battle_UpdateResultPanelState, func_801F097C}};
 
     handlers.modes[g_UIPanelCurrent->mode]();
 }
 
-MATCH static void Battle_RunLevelUpRowsState(void) {
+MATCH static void Battle_UpdateLevelUpRowsState(void) {
     Callback handlers[2];
 
     handlers[0] = Battle_DrawLevelUpRows;
@@ -233,7 +233,7 @@ MATCH static void Battle_DrawResultDrops(void) {
     }
 }
 
-MATCH static void Battle_RunResultPanelState(void) {
+MATCH static void Battle_UpdateResultPanelState(void) {
     Callback table[2] = {Battle_ResultPanelAdvance, Battle_DrawResultText};
 
     table[BATTLE_PANEL_TASK->state]();

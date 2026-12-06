@@ -98,7 +98,7 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C1D54 */
-#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
+#include "overlays/boss/shared/Boss_UpdateModeEnemy2.h"
 
 #include "overlays/boss/shared/Boss_RunSubStep.h"
 

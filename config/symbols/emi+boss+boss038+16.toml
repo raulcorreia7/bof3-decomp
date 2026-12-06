@@ -5,11 +5,11 @@ Battle_CenterCamera = { addr = 0x800AFD9C, alias = true }
 g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "points the enemy at its script, mode routine and sound table, then mode 2" }
-Boss_AmmoniteRunEnemyScriptMode = { addr = 0x800C18EC, type = "func", source = "Runs the enemy script mode handler by index in boss038 (Ammonite, ident bosses.tsv)." }
+Boss_AmmoniteUpdateEnemyScriptMode = { addr = 0x800C18EC, type = "func", source = "Runs the enemy script mode handler by index in boss038 (Ammonite, ident bosses.tsv)." }
 Boss_DoNothing = { addr = 0x800C1924, type = "func", source = "empty body" }
 Boss_DoNothing_800C192C = { addr = 0x800C192C, type = "func", source = "empty body" }
 Boss_DoNothing_800C1934 = { addr = 0x800C1934, type = "func", source = "empty" }
-Boss_AmmoniteRunStep = { addr = 0x800C193C, type = "func", source = "Runs the step table in boss038." }
+Boss_AmmoniteUpdateStep = { addr = 0x800C193C, type = "func", source = "Runs the step table in boss038." }
 Boss_SetEnemyScript = { addr = 0x800C1980, type = "func", source = "sets boss038 enemy script, mode handler and action table and starts task mode 2" }
 Boss_EnemyScriptMode = { addr = 0x800C19E4, type = "func", source = "boss038 enemy script mode handler" }
 Boss_DoNothing_800C1A1C = { addr = 0x800C1A1C, type = "func", source = "empty body" }
@@ -26,17 +26,17 @@ Boss_EndBattle = { addr = 0x800C1C08, type = "func", source = "Ends the boss bat
 g_BossEnemyScript = { addr = 0x800C1C10, source = "boss038 enemy script data" }
 g_BossEnemyActions = { addr = 0x800C1C1C, source = "boss038 enemy action table" }
 g_BossModeHandlers = { addr = 0x800C1C24, source = "table of Boss_RunMode" }
-g_BossAmmoniteEnemyScriptModeHandlers = { addr = 0x800C1C54, source = "Handlers that Boss_AmmoniteRunEnemyScriptMode runs by index in boss038." }
-g_BossAmmoniteModeHandlers = { addr = 0x800C1C60, source = "Handlers that Boss_AmmoniteRunStep runs by the step in boss038." }
+g_BossAmmoniteEnemyScriptModeHandlers = { addr = 0x800C1C54, source = "Handlers that Boss_AmmoniteUpdateEnemyScriptMode runs by index in boss038." }
+g_BossAmmoniteModeHandlers = { addr = 0x800C1C60, source = "Handlers that Boss_AmmoniteUpdateStep runs by the step in boss038." }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1C90, source = "table of Boss_EnemyScriptMode" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }
-Battle_EnemyRunIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
+Battle_EnemyUpdateIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
 Battle_EnemyModeStartAction = { addr = 0x801E3980, type = "func", source = "requests script 2, loads the timer from the enemy type, mode + 1" }
-Battle_EnemyRunStrike = { addr = 0x801E3A00, type = "func", source = "dispatches the mode 5 table by header.step" }
-Battle_EnemyRunHit = { addr = 0x801E3B68, type = "func", source = "dispatches the mode 6 table by header.step" }
-Battle_EnemyRunCast = { addr = 0x801E4AE8, type = "func", source = "dispatches the mode 7 table by header.step" }
+Battle_EnemyUpdateStrike = { addr = 0x801E3A00, type = "func", source = "dispatches the mode 5 table by header.step" }
+Battle_EnemyUpdateHit = { addr = 0x801E3B68, type = "func", source = "dispatches the mode 6 table by header.step" }
+Battle_EnemyUpdateCast = { addr = 0x801E4AE8, type = "func", source = "dispatches the mode 7 table by header.step" }
 Battle_EnemyUpdateAction = { addr = 0x801E4D8C, type = "func", source = "dispatches the mode 8 table by header.step, then resets on effect" }
 Battle_EnemyRunEscapeStep = { addr = 0x801E4F64, type = "func", source = "dispatches the mode 9 table by header.step" }
 Battle_EnemyDoNothing = { addr = 0x801E52E8, type = "func", source = "empty; slot 10 of the enemy mode table" }
