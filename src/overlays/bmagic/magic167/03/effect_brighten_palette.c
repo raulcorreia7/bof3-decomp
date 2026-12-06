@@ -23,8 +23,8 @@ MATCH void BMagic_LastResortFadeDown(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* func_801EF2D8 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF31C */
 MATCH static void BMagic_LastResortRingUpdate(void) {
@@ -38,11 +38,13 @@ MATCH static void BMagic_LastResortRingUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EF4B0 */
 MATCH static void BMagic_LastResortRingDrawDisc(void) {

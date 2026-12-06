@@ -48,10 +48,11 @@ MATCH static void func_801F363C(void) {
     }
 }
 
-#include "overlays/area/shared/UI_MessageClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageClear.inc.c"
 
 /* func_801F36E4 */
-#include "overlays/area/shared/Area_RunSubStep.h"
+#include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 MATCH static void func_801F3728(void) {
     u16* counter;

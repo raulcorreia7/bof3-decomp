@@ -156,7 +156,8 @@ MATCH static void func_801F304C(AreaTrail* trail) {
 }
 
 /* func_801F3120 */
-#include "overlays/area/shared/Area_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 /* func_801F3164 */
 MATCH static void Area_WallTrailArm(void) {

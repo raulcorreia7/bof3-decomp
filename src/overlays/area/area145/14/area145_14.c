@@ -294,7 +294,8 @@ MATCH static void func_801F3CE4(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3DCC */
-#include "overlays/area/shared/Area_RunSubStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 /* func_801F3E10 */
 MATCH void Area_ColonyDropStart(void) {

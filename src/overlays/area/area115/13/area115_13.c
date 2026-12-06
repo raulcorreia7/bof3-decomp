@@ -153,7 +153,8 @@ MATCH static void Area_RunStepAndSubStep_801F34A4(void) {
 }
 
 /* func_801F34CC */
-#include "overlays/area/shared/Area_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
 

@@ -62,11 +62,11 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801EEF30 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 MATCH void func_801EEF74(void) {
     StepHandlers5 handlers;

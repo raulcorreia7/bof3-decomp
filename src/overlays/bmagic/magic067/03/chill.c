@@ -1,17 +1,21 @@
-/* magic067: one source file; the bytes show no boundary inside this image. */
-#include "magic067_03.h"
+#include "overlays/bmagic/bmagic.h"
+
+static const StepHandlers5 s_BMagicChillStepHandlers;
+static const StepHandlers3 D_801EEC18;
+static Callback            s_BMagicChillRayStepHandlers[];
+static Callback            s_BMagicChillFlashStepHandlers[];
 
 /* func_801EEC24 */
-MATCH void BMagic_ChillTask(void) {
+MATCH static void BMagic_ChillTask(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicChillStepHandlers;
+    handlers = s_BMagicChillStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* Starts the spell's effects and prepares the palette. */
 /* func_801EEC94 */
-MATCH void BMagic_ChillStart(void) {
+MATCH static void BMagic_ChillStart(void) {
     BattleWorkImage* image;
     u32              effect_offset;
     void*            effect_slots;
@@ -71,10 +75,11 @@ MATCH void BMagic_ChillStart(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerCallSelector.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTimerCallSelector.inc.c"
 
 /* func_801EEFA4 */
-MATCH void BMagic_ChillWaitChildren(void) {
+MATCH static void BMagic_ChillWaitChildren(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->arg.count = 0x1E;
@@ -83,7 +88,7 @@ MATCH void BMagic_ChillWaitChildren(void) {
 }
 
 /* func_801EF010 */
-MATCH void BMagic_ChillSpawnMarks(void) {
+MATCH static void BMagic_ChillSpawnMarks(void) {
     u8 slot;
     u8 count;
     u8 battler;
@@ -126,19 +131,19 @@ MATCH void BMagic_ChillSpawnMarks(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801EF2D0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void Effect_SetFacingMatrix(void);
 static void BMagic_ChillRayDraw(void);
 static void BMagic_ChillFlashDraw(void);
 
 /* func_801EF314 */
-MATCH void BMagic_ChillRayRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicChillRayStepHandlers, SELF(PartyMember)->header.step);
+MATCH static void BMagic_ChillRayRun(void) {
+    SYS_DISPATCH_BYTE(s_BMagicChillRayStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetFacingMatrix();
         BMagic_ChillRayDraw();
@@ -147,7 +152,7 @@ MATCH void BMagic_ChillRayRun(void) {
 }
 
 /* func_801EF38C */
-MATCH void BMagic_ChillRayStart(void) {
+MATCH static void BMagic_ChillRayStart(void) {
     PartyMember* member;
 
     func_800AFD9C();
@@ -166,7 +171,7 @@ MATCH void BMagic_ChillRayStart(void) {
 }
 
 /* func_801EF44C */
-MATCH void BMagic_ChillRayGrow(void) {
+MATCH static void BMagic_ChillRayGrow(void) {
     s32 count;
     u8  count_next;
 
@@ -183,7 +188,7 @@ MATCH void BMagic_ChillRayGrow(void) {
     }
 }
 
-MATCH void func_801EF4F4(void) {
+MATCH static void func_801EF4F4(void) {
     s32 count;
     u8  count_next;
 
@@ -200,9 +205,8 @@ MATCH void func_801EF4F4(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_Drift.h"
-
-#include "overlays/bmagic/shared/Effect_SetFacingMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DriftFacing.inc.c"
 
 /* func_801EF79C */
 MATCH static void BMagic_ChillRayDraw(void) {
@@ -271,20 +275,21 @@ MATCH static void BMagic_ChillRayDraw(void) {
 }
 
 /* func_801EFF24 */
-MATCH void BMagic_ChillFlashRun(void) {
-    g_BMagicChillFlashStepHandlers[SELF(PartyMember)->header.step]();
+MATCH static void BMagic_ChillFlashRun(void) {
+    s_BMagicChillFlashStepHandlers[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_ChillFlashDraw();
     }
 }
 
-#include "overlays/bmagic/shared/Effect_ArmCounterNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_ArmCounterNextStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
+#include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
+#include "overlays/bmagic/shared/Effect_CountDownAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801F00C4 */
 MATCH static void BMagic_ChillFlashDraw(void) {
@@ -308,16 +313,17 @@ MATCH static void BMagic_ChillFlashDraw(void) {
 }
 
 /* func_801F02A0 */
-MATCH void BMagic_DispatchEffectStepAt12(void) {
+MATCH static void BMagic_DispatchEffectStepAt12(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 12, step, g_Self);
 }
 
-#include "overlays/bmagic/shared/Effect_QueueEntry.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_QueueEntry.inc.c"
 
-#include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_TickOnZeroTick.inc.c"
 
 /* func_801F038C */
-MATCH void BMagic_ChillEnemyRun(void) {
+MATCH static void BMagic_ChillEnemyRun(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC18;
@@ -325,19 +331,24 @@ MATCH void BMagic_ChillEnemyRun(void) {
 }
 
 /* func_801F03EC */
-MATCH void BMagic_ChillEnemyStart(void) {
+MATCH static void BMagic_ChillEnemyStart(void) {
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;
     Script_Select(3);
     SELF(PartyMember)->header.step++;
 }
 
-#include "overlays/bmagic/shared/Effect_AddActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_AddActor.inc.c"
 
 /* func_801F0498 */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
-StepHandlers5 g_BMagicChillStepHandlers = {{BMagic_ChillStart, Effect_CountDownTimerCallSelector, BMagic_ChillWaitChildren, BMagic_ChillSpawnMarks, Effect_StartOnZeroTick}};
-StepHandlers3 D_801EEC18                = {{BMagic_ChillEnemyStart, Effect_AddActor, Effect_End}};
+static const StepHandlers5 s_BMagicChillStepHandlers = {{BMagic_ChillStart, Effect_CountDownTimerCallSelector, BMagic_ChillWaitChildren, BMagic_ChillSpawnMarks, Effect_StartOnZeroTick}};
+static const StepHandlers3 D_801EEC18                = {{BMagic_ChillEnemyStart, Effect_AddActor, Effect_End}};
+
+Callback        g_BMagicEffectModeHandlers[4]     = {BMagic_ChillRayRun, BMagic_ChillFlashRun, BMagic_DispatchEffectStepAt12, BMagic_ChillEnemyRun};
+static Callback s_BMagicChillRayStepHandlers[4]   = {BMagic_ChillRayStart, BMagic_ChillRayGrow, func_801EF4F4, Effect_Drift};
+static Callback s_BMagicChillFlashStepHandlers[6] = {Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero, Effect_QueueEntry, Effect_TickOnZeroTick};

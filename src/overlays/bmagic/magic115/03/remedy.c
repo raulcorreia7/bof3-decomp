@@ -59,8 +59,8 @@ MATCH static void func_801EEEB0(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EF054 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF098 */
 MATCH static void BMagic_RemedyOrbitUpdate(void) {

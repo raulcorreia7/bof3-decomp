@@ -18,11 +18,11 @@ MATCH static void func_801EEC5C(void) {
     BMAGIC_SPAWN_AT_TARGETS(14);
 }
 
-#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801EEF84 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFC8 */
 MATCH void BMagic_LightningBoltUpdate(void) {

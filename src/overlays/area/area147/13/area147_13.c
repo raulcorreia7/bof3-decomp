@@ -3,7 +3,7 @@
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunStep.h"
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 #include "overlays/area/shared/func_801F2C48.h"
 

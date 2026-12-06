@@ -82,8 +82,8 @@ MATCH static void BMagic_BarrierFade(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* func_801EF278 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_BarrierDiscDraw(void);
 static void BMagic_BarrierRingDraw(void);
@@ -167,7 +167,8 @@ MATCH static void BMagic_BarrierRingUpdate(void) {
     BMAGIC_DRAW_IF_ALIVE(BMagic_BarrierRingDraw);
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
 /* func_801EF7D4 */
 MATCH void BMagic_BarrierRingGrow(void) {

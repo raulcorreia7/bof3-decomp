@@ -161,7 +161,8 @@ MATCH void func_801F3118(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3414 */
-#include "overlays/area/shared/Area_RunSubStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 MATCH void func_801F3458(void) {
     if (g_ScriptVars[0] != 1) {

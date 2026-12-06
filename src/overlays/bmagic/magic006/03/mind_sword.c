@@ -33,8 +33,8 @@ MATCH static void BMagic_MindSwordStart(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEE04 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE48 */
 MATCH void BMagic_MindSwordBladeUpdate(void) {
@@ -161,7 +161,8 @@ MATCH void BMagic_MindSwordBladeBurst(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EF478 */
 MATCH static void BMagic_MindSwordBladeDrawLead(void) {

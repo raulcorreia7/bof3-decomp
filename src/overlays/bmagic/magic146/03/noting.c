@@ -69,8 +69,8 @@ MATCH static void BMagic_NotingStart(void) {
 #include "shared/Effect_PlayOnce.h"
 
 /* func_801EF04C */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF090 */
 MATCH static void BMagic_NotingTargetUpdate(void) {

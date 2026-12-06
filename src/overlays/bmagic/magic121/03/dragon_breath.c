@@ -60,8 +60,8 @@ MATCH static void BMagic_DragonBreathStart(void) {
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
 /* func_801EEE68 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 MATCH static void BMagic_UpdateDragonBreath(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);

@@ -35,11 +35,11 @@ MATCH static void BMagic_VigorSpawn(void) {
     EFFECT_SPAWN_TARGET_FADES(0x24, 1);
 }
 
-#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801EEF9C */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFE0 */
 MATCH static void BMagic_VigorRunStep(void) {

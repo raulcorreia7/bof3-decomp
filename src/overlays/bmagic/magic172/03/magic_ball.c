@@ -54,8 +54,8 @@ MATCH static void BMagic_MagicBallInit(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEE38 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE7C */
 MATCH static void BMagic_MagicBallCoreUpdate(void) {
@@ -191,7 +191,8 @@ MATCH static void BMagic_MagicBallCoreFade(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EF518 */
 MATCH static void BMagic_MagicBallTrailUpdate(void) {

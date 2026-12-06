@@ -123,8 +123,8 @@ MATCH static void BMagic_PilferEndWhenIdle(void) {
 }
 
 /* func_801EF20C */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF250 */
 MATCH void BMagic_PilferCloneTask(void) {

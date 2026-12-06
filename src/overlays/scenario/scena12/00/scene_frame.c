@@ -108,7 +108,8 @@ MATCH static void Scene_BoostCounterDraw(void) {
     UI_TextDrawASCII(0x95, 0x22, UI_TEXT_NORMAL, buffer);
 }
 
-#include "shared/Menu_DrawHeaderBar.h"
+/* Shared code, placed here for link order. */
+#include "shared/Menu_DrawHeaderBar.inc.c"
 
 /* func_801F7BA8 */
 #include "overlays/scenario/shared/Scene_UpdateActorMode.h"

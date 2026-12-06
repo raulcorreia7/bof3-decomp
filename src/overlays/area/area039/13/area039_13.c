@@ -26,8 +26,10 @@ MATCH void func_801F2C88(void) {
     }
 }
 
-#include "overlays/area/shared/Area_SetCameraZOffset.h"
-#include "overlays/area/shared/Area_ResetCameraOffsetZ.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SetCameraZOffset.inc.c"
+
+#include "overlays/area/shared/Area_ResetCameraOffsetZ.inc.c"
 
 MATCH static void func_801F2D54(void) {
     s32 slot = Actor_FindFreeSpawned() & BYTE_MASK;

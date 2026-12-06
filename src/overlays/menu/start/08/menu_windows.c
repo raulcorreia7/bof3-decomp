@@ -83,56 +83,37 @@ MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shad
     py = 0;
 }
 
-#include "overlays/menu/shared/Menu_DrawStatPanel.h"
-
-#include "overlays/menu/shared/Menu_DrawEquipmentPanel.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/Menu_DrawStatPanels.inc.c"
 
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.h"
 
 /* func_801DC150 */
 MATCH void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(g_MenuLabelEquip + 8, g_MenuLabelEquip + 12, g_MenuExperienceSprites)}
-#include "overlays/menu/shared/Menu_DrawCursorFrame.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/Menu_DrawCursorFrame.inc.c"
 
 /* Start-panel sprite atlas records: u, v, clut x, clut y (4-byte stride). */
+#include "shared/Menu_DrawPortrait.inc.c"
 
-#include "shared/Menu_DrawPortrait.h"
-
-#include "overlays/menu/shared/Menu_DrawCharacterPortrait.h"
-
-#include "overlays/menu/shared/Menu_DrawTintedLine.h"
-
-#include "overlays/menu/shared/Menu_DrawItemRow.h"
-
-#include "overlays/menu/shared/Menu_DrawEquipment.h"
+#include "overlays/menu/shared/Menu_DrawPortraitLine.inc.c"
 
 /* func_801DCDB8 */
-#include "overlays/menu/shared/Menu_DrawFormationPreview.h"
+#include "overlays/menu/shared/Menu_DrawEquipmentRows.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawIcon.h"
+/* func_801DCDB8 */
 
 /* func_801DD618 */
 MATCH void Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u16 icon_clut, u8 icon_shade) {
     UI_DrawPanelIcon(icon_x, icon_y, icon_u, icon_v, icon_clut, icon_shade);
 }
 
-#include "overlays/menu/shared/Menu_DrawExperienceLine.h"
+#include "overlays/menu/shared/Menu_DrawCommandWindows.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawZennyWindow.h"
+#include "overlays/menu/shared/Char_GetExpForLevel.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawPlayTimeWindow.h"
+#include "overlays/menu/shared/Char_GetExpProgress.inc.c"
 
-#include "overlays/menu/shared/Menu_ChooseYesNo.h"
+#include "shared/Menu_DrawHeaderBar.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawCommandRow.h"
-
-#include "overlays/menu/shared/Item_GetPrice.h"
-
-#include "overlays/menu/shared/Char_GetExpForLevel.h"
-
-#include "overlays/menu/shared/Char_GetExpProgress.h"
-
-#include "shared/Menu_DrawHeaderBar.h"
-
-#include "overlays/menu/shared/Menu_DrawEquipCompareWindow.h"
-
-#include "overlays/menu/shared/Menu_DrawRowIcons.h"
+#include "overlays/menu/shared/Menu_DrawEquipCompare.inc.c"

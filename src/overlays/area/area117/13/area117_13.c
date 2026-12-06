@@ -291,7 +291,8 @@ MATCH static void Area_HiddenFactoryStartEvent2CSelection5(void) {
     g_SceneEventState.selection = 5;
 }
 
-#include "overlays/area/shared/UI_MessageClearRequest.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
 /* func_801F3FF0 */
 MATCH static void Area_AnswerPickMessageScript(void) {
@@ -327,7 +328,8 @@ MATCH static void func_801F4048(void) {
     }
 }
 
-#include "overlays/area/shared/UI_MessageClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageClear.inc.c"
 
 #include "overlays/area/shared/Area_FindTriggerBox.h"
 

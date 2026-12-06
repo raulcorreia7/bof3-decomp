@@ -40,8 +40,8 @@ MATCH static void BMagic_NotingStart(void) {
 #include "shared/Effect_PlayOnce.h"
 
 /* func_801EEE2C */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE70 */
 MATCH void BMagic_NotingQuadUpdate(void) {

@@ -47,8 +47,8 @@ MATCH static void BMagic_VitalizeEnd(void) {
 }
 
 /* func_801EEFB0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFF4 */
 MATCH void BMagic_VitalizeRunStep(void) {

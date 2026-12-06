@@ -5,7 +5,7 @@ static void Area_PillarDraw(s32 steps);
 static void Area_LeaningPillarDraw(s32 steps);
 
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunStep.h"
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 /* func_801F2C48 */
 MATCH void Area_PillarStart(void) {

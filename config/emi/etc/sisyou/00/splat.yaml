@@ -1,21 +1,14 @@
 sha1: 4b2966f7fb129ed097fad383f3930175afa7260c
 segments:
-  - name: data
+  - name: main
     type: code
     start: 0x0
     vram: 0x801D0C00
-    align: 4
-    subsegments:
-      - [0x0, .data, master_stock]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: main
-    type: code
-    start: 0x18
-    vram: 0x801D0C18
     align: 1
     subalign: 1
-    section_order: [.text, .data, .rodata, .bss]
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x0, .rodata, master_stock]
       - [0x18, c, master_stock]
       - [0x844, c, master_windows]
       - [0x19D8, c, master]

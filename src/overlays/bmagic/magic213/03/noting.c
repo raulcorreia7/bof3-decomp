@@ -51,11 +51,11 @@ MATCH static void BMagic_NotingStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
 
-#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801EEFC0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF004 */
 MATCH void BMagic_NotingTargetUpdate(void) {
@@ -124,7 +124,8 @@ MATCH void BMagic_NotingTargetFadeDown(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnZeroTick.inc.c"
 
 /* func_801EF4E0 */
 MATCH void BMagic_NotingSparkleUpdate(void) {

@@ -2,7 +2,7 @@
 #include "shop_00.h"
 #include "area/map.h"
 
-#include "overlays/menu/shared/SAVE_DrawPortTabs.h"
+#include "overlays/menu/shared/SAVE_DrawPortTabs.inc.c"
 
 static void Menu_PartySwapDrawRows(void);
 static void Menu_PartySwapSlideRows(void);

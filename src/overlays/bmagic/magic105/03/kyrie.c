@@ -68,8 +68,8 @@ MATCH static void BMagic_KyrieStart(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEF78 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFBC */
 MATCH static void BMagic_KyrieOrbUpdate(void) {
@@ -135,7 +135,8 @@ MATCH static void BMagic_KyrieOrbHold(void) {
     BMAGIC_STEP_TIMER(timer, 1, 64);
 }
 
-#include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnZeroTick.inc.c"
 
 /* func_801EF2F0 */
 MATCH void BMagic_KyrieOrbSetMatrix(void) {

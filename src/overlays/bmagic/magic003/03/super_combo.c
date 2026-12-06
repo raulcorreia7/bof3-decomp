@@ -366,8 +366,8 @@ MATCH void BMagic_SuperComboAfterimageEnd(void) {
 }
 
 /* func_801EFA9C */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 #include "overlays/bmagic/shared/BMagic_RunEffectStep.h"
 

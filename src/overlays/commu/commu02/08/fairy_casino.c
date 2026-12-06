@@ -2488,4 +2488,4 @@ MATCH static void Fairy_GenerateName(void) {
     }
 }
 
-#include "shared/Menu_DrawHeaderBar.h"
+#include "shared/Menu_DrawHeaderBar.inc.c"

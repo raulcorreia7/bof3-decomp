@@ -22,8 +22,8 @@ MATCH static void BMagic_MonopolizeTask(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEEF0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF34 */
 MATCH static void BMagic_MonopolizeStarRun(void) {

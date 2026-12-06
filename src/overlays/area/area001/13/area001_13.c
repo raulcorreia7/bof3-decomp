@@ -1,8 +1,9 @@
 /* area001: one source file; the bytes show no boundary inside this image. */
 #include "area001_13.h"
 
-#include "overlays/area/shared/UI_MessageClear.h"
-#include "overlays/area/shared/UI_MessageClearRequest.h"
+#include "overlays/area/shared/UI_MessageClear.inc.c"
+
+#include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
 /* func_801F2C88 */
 MATCH static void Area_SetScriptActorSlot(void) {

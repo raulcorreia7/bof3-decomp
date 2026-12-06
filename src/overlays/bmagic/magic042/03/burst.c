@@ -32,8 +32,8 @@ MATCH static void BMagic_BurstInit(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEDA4 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEDE8 */
 MATCH void BMagic_BurstFlareUpdate(void) {

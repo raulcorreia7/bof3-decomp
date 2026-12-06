@@ -62,9 +62,9 @@ statements. A workaround stays only when the retail bytes need it, and its comme
 
 | Rule                                                                               | Where                        |
 | ---------------------------------------------------------------------------------- | ---------------------------- |
-| One body in a header included by a thin `MATCH` `.c` per image                     | `src/shared`, `src/overlays` |
+| One body in an `.inc.c` included by each image's unit                              | `src/shared`, `src/overlays` |
 | A value that differs is a statement macro; a structural difference stays per image | the group header             |
-| Never `#include` a `.c` file                                                       | `src`                        |
+| Never `#include` a `.c` file, except a shared `.inc.c` body                        | `src`                        |
 
 ## Write it as the original programmer did
 

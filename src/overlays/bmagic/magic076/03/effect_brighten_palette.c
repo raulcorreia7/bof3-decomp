@@ -38,8 +38,8 @@ MATCH u8 BMagic_ActionIsNotRaiseDead(void) {
 }
 
 /* func_801EF330 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_RevivePillarDraw(void);
 static void BMagic_DrawRingQuads(void);
@@ -98,9 +98,10 @@ MATCH void BMagic_RevivePillarSpawnSparks(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EF698 */
 MATCH static void BMagic_RevivePillarDraw(void) {

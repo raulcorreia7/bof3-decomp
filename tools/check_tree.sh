@@ -202,11 +202,11 @@ if [ -n "$base" ]; then
 		bad=1
 	fi
 	# A body added to a header must not duplicate one that another header already defines.
-	shared=$(git diff --diff-filter=A --name-only "$base...HEAD" -- 'src/*.h' | while IFS= read -r h; do
+	shared=$(git diff --diff-filter=A --name-only "$base...HEAD" -- 'src/*.h' 'src/*.inc.c' | while IFS= read -r h; do
 		grep -oE '^MATCH [^(]* \**([A-Za-z_][A-Za-z0-9_]*)\(' "$h" |
 			sed -E 's/.*[ *]([A-Za-z_0-9]+)\($/\1/' |
 			while IFS= read -r fn; do
-				git grep -lE "^MATCH .*[ *]$fn\(" HEAD -- 'src/*.h' | sed 's/^HEAD://' | grep -vx "$h" |
+				git grep -lE "^MATCH .*[ *]$fn\(" HEAD -- 'src/*.h' 'src/*.inc.c' | sed 's/^HEAD://' | grep -vx "$h" |
 					while IFS= read -r o; do echo "check-tree: shared-body: $h defines $fn, already defined in $o"; done
 			done
 	done)

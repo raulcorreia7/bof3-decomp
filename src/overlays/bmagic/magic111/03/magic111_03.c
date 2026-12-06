@@ -51,8 +51,8 @@ MATCH static void func_801EEF44(void) {
 #include "shared/Effect_StartPlaying.h"
 
 /* func_801EEFF8 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 MATCH void func_801EF03C(void) {
     StepHandlers3 handlers;
@@ -110,11 +110,12 @@ MATCH void func_801EF1D4(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
+#include "overlays/bmagic/shared/Effect_CountDownAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 static void func_801EF970(void);
 

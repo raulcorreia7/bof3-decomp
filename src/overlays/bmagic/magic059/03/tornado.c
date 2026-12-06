@@ -115,8 +115,8 @@ MATCH static void func_801EF118(void) {
 }
 
 /* func_801EF1E0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 MATCH static void func_801EF224(void) {
     SYS_DISPATCH_BYTE(D_801F0670, SELF(PartyMember)->header.step);

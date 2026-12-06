@@ -84,9 +84,8 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
     py = 0;
 }
 
-#include "overlays/menu/shared/Menu_DrawStatPanel.h"
-
-#include "overlays/menu/shared/Menu_DrawEquipmentPanel.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/Menu_DrawStatPanels.inc.c"
 
 s32         Char_GetExpForLevel(s32 character, s32 level);
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
@@ -119,61 +118,40 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     UI_SpriteDrawRun(x, y, g_MenuExperienceSprites, UI_SPRITE_ALT_PAGE);
 }
 
-#include "overlays/menu/shared/Menu_DrawCursorFrame.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/Menu_DrawCursorFrame.inc.c"
 
-#include "shared/Menu_DrawPortrait.h"
+#include "shared/Menu_DrawPortrait.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawCharacterPortrait.h"
+#include "overlays/menu/shared/Menu_DrawPortraitLine.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawTintedLine.h"
-
-#include "overlays/menu/shared/Menu_DrawItemRow.h"
-
-#include "overlays/menu/shared/Menu_DrawEquipment.h"
-
-#include "overlays/menu/shared/Menu_DrawFormationPreview.h"
-
-#include "overlays/menu/shared/Menu_DrawIcon.h"
+#include "overlays/menu/shared/Menu_DrawEquipmentRows.inc.c"
 
 /* func_801D5620 */
 MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
     UI_DrawPanelIcon(x, y, u, v, clut, color);
 }
 
-#include "overlays/menu/shared/Menu_DrawExperienceLine.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/Menu_DrawCommandWindows.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawZennyWindow.h"
+#include "overlays/menu/shared/Char_GetExpForLevel.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawPlayTimeWindow.h"
+#include "overlays/menu/shared/Char_GetExpProgress.inc.c"
 
-#include "overlays/menu/shared/Menu_ChooseYesNo.h"
+#include "shared/Menu_DrawHeaderBar.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawCommandRow.h"
+#include "overlays/menu/shared/Menu_DrawEquipCompare.inc.c"
 
-#include "overlays/menu/shared/Item_GetPrice.h"
-
-#include "overlays/menu/shared/Char_GetExpForLevel.h"
-
-#include "overlays/menu/shared/Char_GetExpProgress.h"
-
-#include "shared/Menu_DrawHeaderBar.h"
-
-#include "overlays/menu/shared/Menu_DrawEquipCompareWindow.h"
-
-#include "overlays/menu/shared/Menu_DrawRowIcons.h"
-
-#include "overlays/menu/shared/Menu_DrawEquipStatWindow.h"
+#include "overlays/menu/shared/Menu_DrawEquipStatWindow.inc.c"
 
 const char g_MenuInventoryCountFormat[] = "%3d/%3d";
 const u8   D_801D0D48[4]                = {0, 0, 0, 0};
 
-#include "overlays/menu/shared/Menu_DrawClutStrip.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/Menu_DrawWindowFrames.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawFilledPanel.h"
-
-#include "overlays/menu/shared/Menu_DrawWindowFrame.h"
-
-#include "overlays/menu/shared/Menu_DrawInventoryWindow.h"
+#include "overlays/menu/shared/Menu_DrawInventoryWindow.inc.c"
 
 MATCH static void func_801D835C(MenuChoicePanel* panel) {
     Ability* ability;
@@ -245,11 +223,11 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
     }
 }
 
-#include "overlays/menu/shared/Menu_DrawPanelFrame.h"
+#include "overlays/menu/shared/Menu_DrawPanelFrame.inc.c"
 
 /* func_801D8A78 */
-#include "overlays/menu/shared/Menu_DrawEquipChoiceWindow.h"
+#include "overlays/menu/shared/Menu_DrawEquipChoiceWindow.inc.c"
 
-#include "overlays/menu/shared/SAVE_DrawSlotRow.h"
+#include "overlays/menu/shared/SAVE_DrawSlotRow.inc.c"
 
-#include "overlays/menu/shared/SAVE_DrawPortTabs.h"
+#include "overlays/menu/shared/SAVE_DrawPortTabs.inc.c"

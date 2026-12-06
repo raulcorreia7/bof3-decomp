@@ -234,7 +234,8 @@ MATCH static void func_801F3A7C(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3A8C */
-#include "overlays/area/shared/Area_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 #include "overlays/area/shared/func_801F2C48.h"
 

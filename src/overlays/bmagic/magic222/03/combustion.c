@@ -48,8 +48,8 @@ MATCH static void BMagic_CombustionInit(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEEE0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF24 */
 MATCH static void BMagic_CombustionActorUpdate(void) {
@@ -199,9 +199,10 @@ MATCH void BMagic_CombustionShadowGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 

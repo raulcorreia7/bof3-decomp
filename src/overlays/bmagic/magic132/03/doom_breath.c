@@ -69,8 +69,8 @@ MATCH static void BMagic_DoomBreathEnd(void) {
 }
 
 /* func_801EF114 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void func_801EF4A4(void);
 static void BMagic_DoomBreathOrbDrawStream(void);

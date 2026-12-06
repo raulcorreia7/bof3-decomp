@@ -104,8 +104,8 @@ MATCH static void BMagic_DoNothing(void) {
 }
 
 /* func_801EF270 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF2B4 */
 MATCH void BMagic_ThundrBreathThunderBoltTask(void) {

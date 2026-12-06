@@ -61,8 +61,8 @@ MATCH static s32 BMagic_FocusPickVariant(void) {
 }
 
 /* func_801EEF64 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_FocusMoteDraw(void);
 

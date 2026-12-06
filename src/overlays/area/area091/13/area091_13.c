@@ -37,7 +37,8 @@ MATCH static void Area_AnswerMasterFarewell_801F2D28(void) {
 }
 
 /* func_801F2D6C */
-#include "overlays/area/shared/Area_RunSubStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 MATCH void func_801F2DB0(void) {
     if (*g_PartyFieldOrder != CHAR_ID_PECO && *g_PartyFieldOrder != CHAR_ID_TEEPO) {

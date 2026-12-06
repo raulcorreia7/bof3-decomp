@@ -27,7 +27,8 @@ MATCH static void Area_EnableAllDrawFlags(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
 /* func_801F2D78 */
-#include "overlays/area/shared/Area_RunSubStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 #include "common/util.h"
 #include "menu/gameui.h"

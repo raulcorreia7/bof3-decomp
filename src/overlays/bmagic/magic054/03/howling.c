@@ -89,8 +89,8 @@ MATCH static void BMagic_HowlingStart(void) {
 #include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.h"
 
 /* func_801EF158 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF19C */
 MATCH void BMagic_HowlingChildUpdate(void) {

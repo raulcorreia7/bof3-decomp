@@ -193,7 +193,8 @@ MATCH static void func_801F3200(void) {
 }
 
 /* func_801F3284 */
-#include "overlays/area/shared/Area_RunSubStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 MATCH static void func_801F32C8(void) {
     Actor* actor;

@@ -137,9 +137,10 @@ MATCH static void Area_AnswerStartPuzzle(void) {
     }
 }
 
-#include "overlays/area/shared/UI_MessageClearRequest.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
-#include "overlays/area/shared/UI_MessageClear.h"
+#include "overlays/area/shared/UI_MessageClear.inc.c"
 
 MATCH static s32 Area_PuzzleTileLit(s32 x, s32 y) {
     s16  dx;

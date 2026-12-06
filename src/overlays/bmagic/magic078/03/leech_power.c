@@ -54,8 +54,8 @@ MATCH static void BMagic_LeechPowerStart(void) {
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
 /* func_801EEEE4 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF28 */
 MATCH void BMagic_LeechPowerShellTask(void) {
@@ -97,7 +97,8 @@ MATCH void BMagic_LeechPowerShellGrow(void) {
     SELF(PartyMember)->arg.count = count + 1;
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownAndStep.inc.c"
 
 /* func_801EF12C */
 MATCH void BMagic_LeechPowerShellAim(void) {

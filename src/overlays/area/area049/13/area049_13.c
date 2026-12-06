@@ -301,7 +301,8 @@ MATCH static u8 Area_ShardsDraw(void) {
 }
 
 /* func_80117A30 */
-#include "overlays/area/shared/Area_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 /* func_80117A74 */
 MATCH void Area_DimPaletteStart(void) {

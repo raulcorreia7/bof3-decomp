@@ -75,8 +75,8 @@ MATCH static void BMagic_MainCannonEnd(void) {
 }
 
 /* func_801EEF60 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFA4 */
 MATCH void BMagic_MainCannonShellUpdate(void) {

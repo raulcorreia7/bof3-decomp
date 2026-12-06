@@ -94,8 +94,8 @@ MATCH void BMagic_RottenBreathEnd(void) {
 }
 
 /* func_801EF014 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF058 */
 MATCH static void BMagic_RottenBreathCloudUpdate(void) {
@@ -150,7 +150,8 @@ MATCH void BMagic_RottenBreathCloudSpawnMotes(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnZeroTick.inc.c"
 
 static void BMagic_RottenBreathMoteDraw(void);
 

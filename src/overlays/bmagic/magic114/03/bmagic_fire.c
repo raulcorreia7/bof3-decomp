@@ -105,8 +105,8 @@ MATCH void BMagic_FireWhipSetModelMatrix(void) {
 }
 
 /* func_801EF774 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_FireWhipDrawTrail(void);
 static void BMagic_FireWhipDrawBeamGlow(void);

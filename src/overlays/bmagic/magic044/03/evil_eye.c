@@ -47,8 +47,8 @@ MATCH static void BMagic_EvilEyeStart(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEE00 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE44 */
 MATCH static void BMagic_EvilEyeBeamUpdate(void) {

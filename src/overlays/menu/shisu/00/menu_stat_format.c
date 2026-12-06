@@ -9,4 +9,5 @@ static char s_gap_801D0C18[] = "%8d";
 static char s_gap_801D0C1C[12] = "--------";
 char g_MenuZennyFormat[] = "%7d";
 char g_MenuNextExpBlank[] = "-------";
-#include "overlays/menu/shared/Menu_FormationData.h"
+
+#include "overlays/menu/shared/Menu_FormationData.inc.c"

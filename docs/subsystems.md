@@ -4,7 +4,7 @@ Which part of `src/` does which job, which records and headers it owns, and how 
 
 ## Map
 
-Every `src/` directory belongs to one row (the engine rows follow `src/engine/<module>`), except `overlays/area/area175` to `area185`: the Area row and the Fairy Village row both name them. A `Name.h` shared body sits at the folder named in its row. `tools/tests/test_subsystems_doc.py` fails when a row names a directory, header or record that does not exist.
+Every `src/` directory belongs to one row (the engine rows follow `src/engine/<module>`), except `overlays/area/area175` to `area185`: the Area row and the Fairy Village row both name them. A `Name.inc.c` shared body sits at the folder named in its row. `tools/tests/test_subsystems_doc.py` fails when a row names a directory, header or record that does not exist.
 
 | Subsystem        | `src/` directories                                                                  | Main records                                                                                               | Headers that declare them                                                                          | Shared helpers                                                                       |
 | ---------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |

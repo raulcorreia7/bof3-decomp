@@ -62,8 +62,8 @@ MATCH static void BMagic_InfluenceInit(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEE90 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* Runs the right ring step that header.step selects and draws its ring and fans, and from step 3 a cross. */
 /* func_801EEED4 */

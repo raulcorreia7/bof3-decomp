@@ -255,8 +255,8 @@ MATCH static void BMagic_AccessionEnd(void) {
 }
 
 /* func_801EF9F0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EFA34 */
 MATCH void BMagic_AccessionSequenceUpdate(void) {

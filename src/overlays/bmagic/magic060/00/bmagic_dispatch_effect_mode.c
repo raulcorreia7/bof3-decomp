@@ -1,7 +1,7 @@
 #include "magic060_00.h"
 
 /* func_801EFF44 */
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_IdentifyDimDraw(void);
 static void BMagic_IdentifySquareDraw(void);
@@ -35,7 +35,8 @@ MATCH static void BMagic_IdentifyDimHold(void) {
     MAGIC060_ADVANCE_AT_EFFECT_PARAM(0x83);
 }
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* The shade the screen tile fades to. */
 #define SCREEN_SHADE g_ScratchPad.cells.words[1]

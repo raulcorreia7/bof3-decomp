@@ -78,8 +78,8 @@ MATCH static void BMagic_MightyChopEnd(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EF0C0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF104 */
 MATCH void BMagic_MightyChopBladeUpdate(void) {

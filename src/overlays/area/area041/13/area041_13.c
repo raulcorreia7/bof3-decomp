@@ -1,5 +1,7 @@
-/* area041: one source file; the bytes show no boundary inside this image. */
 #include "area041_13.h"
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(41);
 
 void        Area_SlideDraw(void);
 static void Area_SlideDrawTop(void);
@@ -124,7 +126,8 @@ MATCH static void Area_SlideDrawTop(void) {
 }
 
 /* func_801F31AC */
-#include "overlays/area/shared/Area_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 /* Area_ToppleStart */
 /* Area_ToppleStart */
@@ -348,7 +351,8 @@ MATCH static void Area_AnswerSetupParty_801F3AA0(void) {
     }
 }
 
-#include "overlays/area/shared/UI_MessageClearRequest.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
 MATCH static void func_801F3B48(void) {
     s32 choice;
@@ -408,14 +412,15 @@ MATCH static s32 Area_AnswerComeAgain_801F3D78(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA041_COME_AGAIN);
 }
 
-#include "overlays/area/shared/UI_MessageClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageClear.inc.c"
 
-#include "overlays/area/shared/Area_SetCameraZOffset.h"
+#include "overlays/area/shared/Area_SetCameraZOffset.inc.c"
 
-#include "overlays/area/shared/Area_ResetCameraOffsetZ.h"
+#include "overlays/area/shared/Area_ResetCameraOffsetZ.inc.c"
 
 /* func_801F3E3C */
-#include "overlays/area/shared/Area_RunSubStep.h"
+#include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 /* Area_TintStart */
 /* Area_TintStart */

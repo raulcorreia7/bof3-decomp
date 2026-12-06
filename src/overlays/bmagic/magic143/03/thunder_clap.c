@@ -29,11 +29,11 @@ MATCH static void BMagic_ThunderClapStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801EED70 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitter_mask);
 static void BMagic_ThunderClapBoltDrawFlash(void);

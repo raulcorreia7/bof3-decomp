@@ -87,8 +87,8 @@ MATCH static void BMagic_SiroccoEnd(void) {
 }
 
 /* func_801EF09C */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void func_801EFA54(void);
 static void BMagic_SiroccoDrawRing(void);

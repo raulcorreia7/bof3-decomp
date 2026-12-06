@@ -94,8 +94,8 @@ MATCH static void BMagic_WhelpBreathWaitGrown(void) {
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
 /* func_801EF010 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_WhelpBreathDrawStream(void);
 static void BMagic_WhelpBreathDrawPuffRows(void);

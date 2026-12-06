@@ -706,7 +706,8 @@ MATCH void Area_ZubloSceneCopyFrame(s32 frame) {
 }
 
 /* func_801F4F00 */
-#include "overlays/area/shared/Area_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 /* Area_ColumnGrow */
 /* Area_ColumnGrow */

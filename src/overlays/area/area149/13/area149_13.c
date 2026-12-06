@@ -71,7 +71,8 @@ static void Area_LiftDustSpawn(s8 span);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2EFC */
-#include "overlays/area/shared/Area_RunSubStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 MATCH void func_801F2F40(void) {
     if (g_AreaCameraOffsetZ < 0x880) {

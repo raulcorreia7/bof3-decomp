@@ -198,8 +198,8 @@ MATCH static void func_801EF490(void) {
 #include "overlays/bmagic/shared/Effect_DrawScreenFade.h"
 
 /* func_801EF8CC */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF910 */
 MATCH void BMagic_ThundrStrikeCopyUpdate(void) {

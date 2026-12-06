@@ -223,11 +223,11 @@ MATCH void BMagic_KaiserBreathShowParty(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801EF668 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* Runs the effect step with g_Scripts on the character sprites, then cycles nine colours of the battle magic palette row every fourth frame. */
 /* func_801EF6AC */
@@ -511,9 +511,10 @@ MATCH void BMagic_KaiserBreathFlashHold(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 #include "overlays/bmagic/shared/Effect_DrawFullScreenQuad.h"
 

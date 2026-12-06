@@ -24,7 +24,7 @@ MATCH static void Area_UpdateMode_801F341C(void) {
 #include "overlays/area/shared/func_801F34A0.h"
 
 /* func_801F34C8 */
-#include "overlays/area/shared/Area_RunStep.h"
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
 

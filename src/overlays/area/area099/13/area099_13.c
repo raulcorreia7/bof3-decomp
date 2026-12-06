@@ -8,7 +8,8 @@ MATCH static void func_801F2C08(void) {
     g_AreaCameraRefreshCount = 2;
 }
 
-#include "overlays/area/shared/Area_ResetCameraOffsetZ.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ResetCameraOffsetZ.inc.c"
 
 /* func_801F2C40 */
 MATCH void Area_StartTurnScript(void) {

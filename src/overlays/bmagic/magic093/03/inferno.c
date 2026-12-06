@@ -81,8 +81,8 @@ MATCH void BMagic_InfernoEnd(void) {
 }
 
 /* func_801EF080 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* BMagic_InfernoScorchUpdate */
 /* func_801EF0C4 */

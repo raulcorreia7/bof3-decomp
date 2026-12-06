@@ -78,8 +78,8 @@ MATCH static void BMagic_TempestEnd(void) {
 }
 
 /* func_801EF00C */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_TempestFlashDraw(void);
 static void BMagic_TempestGustDraw(void);
@@ -92,13 +92,15 @@ MATCH void BMagic_TempestFlashUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_ArmCounterNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_ArmCounterNextStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
+#include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EF1E8 */
 MATCH static void BMagic_TempestFlashDraw(void) {

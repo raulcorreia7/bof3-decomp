@@ -1,13 +1,9 @@
 /* The equipment stat, clut strip, filled panel and window frame drawing shared by the menu overlays. */
 #include "shop_00.h"
 
-#include "overlays/menu/shared/Menu_DrawEquipStatWindow.h"
+#include "overlays/menu/shared/Menu_DrawEquipStatWindow.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawClutStrip.h"
-
-#include "overlays/menu/shared/Menu_DrawFilledPanel.h"
-
-#include "overlays/menu/shared/Menu_DrawWindowFrame.h"
+#include "overlays/menu/shared/Menu_DrawWindowFrames.inc.c"
 
 char D_801D0C94[4] = "*";
 
@@ -27,4 +23,4 @@ char g_MenuExperienceBlank[12]  = "--------";
 char g_MenuZennyFormat[]        = "%7d";
 char g_MenuNextExpBlank[]       = "-------";
 
-#include "overlays/menu/shared/Menu_FormationData.h"
+#include "overlays/menu/shared/Menu_FormationData.inc.c"

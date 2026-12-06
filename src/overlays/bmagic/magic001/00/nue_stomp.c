@@ -53,8 +53,8 @@ MATCH static void BMagic_NueStompEndWhenChildDone(void) {
 #include "shared/Effect_StartPlaying.h"
 
 /* func_801EEFD8 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF01C */
 MATCH void BMagic_NueStompChildRun(void) {

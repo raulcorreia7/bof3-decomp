@@ -61,8 +61,8 @@ MATCH static void BMagic_TsunamiRings(void) {
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
 /* func_801EEEBC */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF00 */
 MATCH static void BMagic_TsunamiWaveUpdate(void) {

@@ -219,7 +219,8 @@ MATCH void func_801F4764(void) {
     record->args[1] = D_801F4F95[g_UIMessageChoice * 2];
 }
 
-#include "overlays/area/shared/UI_MessageClearRequest.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
 /* func_801F4848 */
 MATCH static void Area_AnswerTestKeyCard_801F4848(void) {

@@ -4,9 +4,8 @@
 static void Area_FloorTilesDraw(s32 depth, s32 height);
 
 /* area095's code in link order: one translation unit for the whole .text run. */
-
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunStep.h"
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 /* func_801F2C48 */
 MATCH void Area_FloorTilesStart(void) {

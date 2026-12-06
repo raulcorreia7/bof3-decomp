@@ -216,4 +216,4 @@ MATCH void func_801D12FC(void) {
     }
 }
 
-MasterMenuOverlayHeader g_MasterMenuOverlayHeader = {{0x1F}, "%3d", "%3d/   ", "   /%3d"};
+static const MasterMenuOverlayHeader s_MasterMenuOverlayHeader = {{0x1F}, "%3d", "%3d/   ", "   /%3d"};

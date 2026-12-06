@@ -4,7 +4,7 @@
 static void func_801F2D9C(s32);
 
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunStep.h"
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 MATCH void func_801F2C48(void) {
     if (SCENARIO_PROGRESS == 0x20C) {

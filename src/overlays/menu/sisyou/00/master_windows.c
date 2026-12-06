@@ -144,7 +144,8 @@ MATCH void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp) 
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
-#include "overlays/menu/shared/Char_GetExpForLevel.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/Char_GetExpForLevel.inc.c"
 
 MATCH void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, u8 mask) {
     LINE_F3* line3;
@@ -194,7 +195,8 @@ MATCH void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, 
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F4));
 }
 
-#include "shared/Menu_DrawHeaderBar.h"
+/* Shared code, placed here for link order. */
+#include "shared/Menu_DrawHeaderBar.inc.c"
 
 /* g_EmiLoadedCharacterIndex, the front-end mode byte owned by the main executable: the low 7 bits select the current mode. */
 

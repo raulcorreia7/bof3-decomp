@@ -60,8 +60,8 @@ MATCH static void BMagic_BonebreakStart(void) {
 #include "shared/Effect_StartPlaying.h"
 
 /* func_801EEFDC */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF020 */
 MATCH static void BMagic_BonebreakUpdateStep(void) {

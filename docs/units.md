@@ -15,7 +15,7 @@ invented history.
 | unit file                          | the bodies in address order, after the image or module header include and the unit's own data; one `c` row of the image's `splat.yaml` at its first function                                                                                                                                                                                                |
 | unit name                          | an image with one unit: the place, spell or boss it is when the wiki identifies it, else `<archive>_<slot>.c` ([file names](#file-names)); several units: `<role>.c` in lower snake case for what the unit does (`battle_hooks.c`); a role read from the bodies when the functions are unnamed; no unit file or `c` row is named by an address or an offset |
 | header                             | one per image (`<archive>_<slot>.h`) and one per engine module (`<module>.h`), as [layout](layout.md#lowest-scope-wins) says; a unit has no header of its own                                                                                                                                                                                               |
-| shared source                      | a body or run of bodies that several images link: one body header under `src/overlays/<group>/shared/` or `src/shared/`, included where it sits in each unit; the unit is the only includer in its image, so no thin wrapper file exists                                                                                                                    |
+| shared source                      | a body or run of bodies that several images link: one `.inc.c` under `src/overlays/<group>/shared/` or `src/shared/`, included where it sits in each unit; the unit is the only includer in its image, so no thin wrapper file exists                                                                                                                       |
 | same source, other table           | each image keeps its unit and includes the shared body; the value that differs is a setting in the image header ([shared bodies](conventions.md#shared-bodies))                                                                                                                                                                                             |
 | `.rodata`                          | compiler-made: jump tables and literals stay inside the unit; the zero fill before the next unit's tables is a row of its own (a one-word data file today)                                                                                                                                                                                                  |
 | `.data`, `.bss`                    | a table only one unit uses is defined in that unit, `static` once no other unit reads it; a table several units read stays in the image's data file with one `extern` in the image header                                                                                                                                                                   |
@@ -285,7 +285,7 @@ A unit splits where the retail layout shows an object boundary, never where the 
   or where the callers change owner.
 - A jump-table `.rodata` row takes the name of the unit whose function uses it; a `.data` row follows
   the unit that reads it, and a table of the other half is its own row (`menu_load_game_data`).
-- A body header (`SAVE_DrawSlots.h`) keeps its include position, so it sits in the unit that
+- A shared `.inc.c` (`SAVE_DrawSlots.inc.c`) keeps its include position, so it sits in the unit that
   holds the functions around it.
 - A `bin` row that holds several tables is one row per table, cut at each data symbol at a 4-byte
   address; a row with only an address name takes `<archive>_<slot>_data[_n]`, never an address.
@@ -312,7 +312,7 @@ src/shared/<name>.h                             a body several groups link
 
 What goes: 1,050 thin wrapper files, about 5,500 per-function `c` rows, and
 about 5,000 one-function files. What stays: one header per image and per module, the 494 shared
-body headers (fewer, as a recurring run becomes one header).
+shared `.inc.c` bodies (fewer, as a recurring run becomes one file).
 
 From clone to a matching build today, with the manual or slow steps:
 

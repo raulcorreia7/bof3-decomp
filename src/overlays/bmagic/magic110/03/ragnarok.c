@@ -145,8 +145,8 @@ MATCH static void BMagic_RagnarokDrawScreenTint(void) {
 }
 
 /* func_801EF3F8 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF43C */
 MATCH static void BMagic_RagnarokSpriteChild(void) {
@@ -270,7 +270,8 @@ MATCH void BMagic_RagnarokRingGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.h"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 

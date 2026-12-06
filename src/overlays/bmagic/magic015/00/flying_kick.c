@@ -167,8 +167,8 @@ MATCH static void Effect_StartPlaying_801EF9B0(void) {
 }
 
 /* func_801EF9E4 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EFA28 */
 MATCH void BMagic_ChargeLeadUpdate(void) {

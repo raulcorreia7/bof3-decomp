@@ -105,8 +105,8 @@ MATCH static void BMagic_DisembowelEnd(void) {
 #include "shared/Effect_PlayOnce.h"
 
 /* func_801EF398 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF3DC */
 MATCH void BMagic_DisembowelLeadUpdate(void) {

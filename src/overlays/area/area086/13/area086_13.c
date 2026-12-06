@@ -5,7 +5,7 @@ static void func_801F2DE8(void);
 static s8   Area_FindMemberAt(s32 x, s32 y);
 
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunStep.h"
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 MATCH void func_801F2C48(void) {
     COORD_FRAC(SELF(Actor)->pos.x) = D_801F3664[COORD_INT(SELF(Actor)->pos.x)];

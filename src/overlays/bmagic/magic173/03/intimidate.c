@@ -49,8 +49,8 @@ MATCH static void BMagic_IntimidateInit(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEDF0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE34 */
 MATCH static void BMagic_IntimidateStreakUpdate(void) {
@@ -403,7 +403,8 @@ MATCH static void BMagic_IntimidateImpactPlay(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801F075C */
 MATCH static void BMagic_IntimidateDrawImpactBurst(void) {

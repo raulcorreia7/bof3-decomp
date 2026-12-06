@@ -53,8 +53,8 @@ MATCH static void BMagic_FirebreathBreathStart(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEF70 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFB4 */
 MATCH static void BMagic_FirebreathBreathUpdate(void) {
@@ -107,7 +107,8 @@ MATCH static void BMagic_FirebreathBreathSpawnMotes(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnZeroTick.inc.c"
 
 #include "overlays/bmagic/shared/Effect_DispatchStep.h"
 
@@ -121,7 +122,8 @@ MATCH static void BMagic_FirebreathBreathEnemyStart(void) {
     SELF(PartyMember)->header.step = 1;
 }
 
-#include "overlays/bmagic/shared/Effect_AddActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_AddActor.inc.c"
 
 /* func_801EF304 */
 MATCH static void Effect_End(void) {

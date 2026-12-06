@@ -331,7 +331,12 @@ def _file_row(
         row["harmful"] += len(HARMFUL.findall(body))
         row["literal_args"] += literal_args(body, roles)
         row["blocks"] += len(ORDER_LOCK.findall(body)) + sum(block_depths(body))
-        if path.endswith(".c") and body.count(";") >= 2 and not macro_body(body):
+        if (
+            path.endswith(".c")
+            and not path.endswith(".inc.c")
+            and body.count(";") >= 2
+            and not macro_body(body)
+        ):
             seen[shape(name, body)].append((path, name))
     return row
 

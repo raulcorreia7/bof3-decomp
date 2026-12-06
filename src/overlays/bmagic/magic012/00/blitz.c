@@ -80,8 +80,8 @@ MATCH static void func_801EEEAC(void) {
 }
 
 /* func_801EEFF8 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF03C */
 MATCH static void BMagic_BlitzBoltUpdate(void) {

@@ -131,7 +131,7 @@ def analyze(
                 and not ({"inline", "INLINE"} & marks(texts, d))
             ):
                 BODIES.add(d.file)
-    units = sorted(n for n in texts if n.endswith(".c"))
+    units = sorted(n for n in texts if n.endswith(".c") and not n.endswith(".inc.c"))
     closure = {u: tree.closure(u) for u in units}
     image = lambda path, _keys=None: images.get(path, "")  # noqa: E731
     keys = None

@@ -40,7 +40,8 @@ MATCH static void BMagic_SteroidsFade(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801EF3A0 */
 MATCH s32 BMagic_SteroidsPickVariant(void) {
@@ -92,8 +93,8 @@ MATCH s32 BMagic_SteroidsPickVariant(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* func_801EF56C */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_SteroidsRingDrawBand(void);
 static void BMagic_SteroidsRingDrawDisc(void);
@@ -109,11 +110,13 @@ MATCH static void BMagic_SteroidsRingUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.h"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* Draw the magic082 disc as a fan of sixteen shaded triangles, grey at the centre and tinted at the rim by the colour row the effect picks, both scaled by the effect timer byte. */
 /* func_801EF720 */
@@ -208,7 +211,8 @@ MATCH static void BMagic_DispatchEffectStepAt5(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), step, g_Self);
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownAndStep.inc.c"
 
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.h"
 

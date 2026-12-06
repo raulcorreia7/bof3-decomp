@@ -67,8 +67,8 @@ MATCH static void BMagic_FlameBreathStart(void) {
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
 /* func_801EEE5C */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEEA0 */
 MATCH static void BMagic_FlameBreathBeamUpdate(void) {

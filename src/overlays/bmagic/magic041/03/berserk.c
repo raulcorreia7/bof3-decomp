@@ -79,8 +79,8 @@ MATCH static void BMagic_BerserkFade(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EF190 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_BerserkRingDraw(void);
 
@@ -161,7 +161,8 @@ MATCH void func_801EF484(void) {
 
 #include "overlays/bmagic/shared/Effect_NextStepOnLastTick.h"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 

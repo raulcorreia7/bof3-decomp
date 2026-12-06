@@ -56,7 +56,8 @@ MATCH static void BMagic_CoronaStart(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerCallSelector.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTimerCallSelector.inc.c"
 
 /* func_801EEF64 */
 MATCH static void BMagic_CoronaEnd(void) {
@@ -69,8 +70,8 @@ MATCH static void BMagic_CoronaEnd(void) {
 }
 
 /* func_801EEFD4 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void Effect_SetFacingMatrix(void);
 static void BMagic_CoronaFlashDraw(void);
@@ -140,9 +141,8 @@ MATCH void func_801EF21C(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_Drift.h"
-
-#include "overlays/bmagic/shared/Effect_SetFacingMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DriftFacing.inc.c"
 
 /* func_801EF4C4 */
 MATCH static void BMagic_CoronaRayDraw(void) {
@@ -220,13 +220,14 @@ MATCH void func_801EFC58(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_ArmCounterNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_ArmCounterNextStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
+#include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
+#include "overlays/bmagic/shared/Effect_CountDownAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EFDF8 */
 MATCH static void BMagic_CoronaFlashDraw(void) {
@@ -263,7 +264,8 @@ MATCH static void BMagic_CoronaEnemyStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-#include "overlays/bmagic/shared/Effect_AddActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_AddActor.inc.c"
 
 /* func_801F00D8 */
 MATCH static void Effect_End(void) {

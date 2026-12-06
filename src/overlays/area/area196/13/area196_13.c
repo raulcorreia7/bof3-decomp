@@ -5,7 +5,7 @@ static void Area_DrawRingCone(s32 tint);
 static void func_801F3850(void);
 
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunStep.h"
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 MATCH void func_801F2C48(void) {
     SELF(Actor)->timer   = 0;

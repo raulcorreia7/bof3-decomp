@@ -129,7 +129,11 @@ def orphans(
 
 
 def tracked_sources() -> list[str]:
-    return [name for name in ls_files("src") if name.endswith(".c")]
+    return [
+        name
+        for name in ls_files("src")
+        if name.endswith(".c") and not name.endswith(".inc.c")
+    ]
 
 
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)

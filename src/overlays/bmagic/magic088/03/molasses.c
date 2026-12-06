@@ -124,7 +124,8 @@ MATCH static void BMagic_MolassesApply(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801EF34C */
 MATCH static s32 BMagic_MolassesActionIndex(void) {
@@ -162,8 +163,8 @@ MATCH static s32 BMagic_MolassesActionIndex(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* func_801EF4E0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF524 */
 MATCH void BMagic_MolassesFanUpdate(void) {
@@ -171,11 +172,13 @@ MATCH void BMagic_MolassesFanUpdate(void) {
     BMAGIC_DRAW_IF_ALIVE(BMagic_MolassesDrawFan);
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EF68C */
 MATCH static void BMagic_MolassesDrawFan(void) {

@@ -1,12 +1,22 @@
 /* The master menu steps: the offer, the farewell and the skill lessons. */
 #include "sisyou_00.h"
 
+static MasterSkill s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT];
+static MasterStats s_MenuMasterStats[MASTER_COUNT];
+static s16         s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
+static Callback    s_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
+static Callback    s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
+static Callback    s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
+static Callback    s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
+static Callback    s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT];
+static u8          s_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
+
 /* Request the active master's panel message once, then latch the UI state. */
 static inline void Master_RunActivePanelMessage(u8* state) {
     if (*state == GAME_REQUEST_MESSAGE) {
         return;
     }
-    UI_MessageStartArea((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
+    UI_MessageStartArea((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
     *state           = GAME_REQUEST_MESSAGE;
     g_MenuMasterStep = MASTER_STEP_APPLY_MODE;
 }
@@ -16,14 +26,14 @@ static inline void Master_RequestMasterMessage(u8* state, s32 offset) {
     if (*state == GAME_REQUEST_MESSAGE) {
         return;
     }
-    UI_MessageStartArea((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + offset));
+    UI_MessageStartArea((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + offset));
     *state = GAME_REQUEST_MESSAGE;
     g_MenuMasterSubStep++;
 }
 
 /* Sisyou step table: the seven step handlers Master_Start, Master_UpdateGreeting, Master_UpdateOffer, Master_UpdateEnroll, Master_UpdateQuit, Master_UpdateLesson and Menu_ApplyMasterMode, indexed by the step byte g_MenuMasterStep. */
 
-MATCH void Menu_UpdateMaster(void) {
+MATCH static void Menu_UpdateMaster(void) {
     SYS_DISPATCH_BYTE(g_MasterMenuStepHandlers, g_MenuMasterStep);
 }
 
@@ -49,7 +59,7 @@ MATCH void Master_Start(void) {
 
 /* func_801D2688 */
 MATCH void Master_UpdateGreeting(void) {
-    SYS_DISPATCH_BYTE(g_MasterGreetingStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(s_MasterGreetingStepHandlers, g_MenuMasterSubStep);
 }
 
 /* Bit-array base owned by the main executable; only its address is taken. */
@@ -58,16 +68,16 @@ MATCH void Master_UpdateGreeting(void) {
 
 /* FAKE: retail materializes the byte address at each read; the record member reuses one. */
 /* func_801D26C4 */
-MATCH void Master_GreetingStart(void) {
+MATCH static void Master_GreetingStart(void) {
     SYS_SetFlag(D_8014554C, g_SceneEventSelection);
-    MESSAGE_START_WAIT(g_MenuMasterMessageIds[g_SceneEventSelection]);
+    MESSAGE_START_WAIT(s_MenuMasterMessageIds[g_SceneEventSelection]);
     g_MenuMasterSubStep++;
 }
 
 /* Panel-lock flag owned by the main executable. */
 
 /* func_801D2738 */
-MATCH void Master_GreetingEnd(void) {
+MATCH static void Master_GreetingEnd(void) {
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
         return;
     }
@@ -80,18 +90,18 @@ MATCH void Master_GreetingEnd(void) {
 
 /* func_801D278C */
 MATCH void Master_UpdateOffer(void) {
-    SYS_DISPATCH_BYTE(g_MasterOfferSubStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(s_MasterOfferSubStepHandlers, g_MenuMasterSubStep);
 }
 
 /* Panel-lock flag owned by the main executable. */
 
-MATCH void Master_StartOffer(void) {
-    MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_OFFER));
+MATCH static void Master_StartOffer(void) {
+    MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_OFFER));
     g_MenuMasterSubStep++;
 }
 
 /* func_801D282C */
-MATCH void Master_WaitOfferReply(void) {
+MATCH static void Master_WaitOfferReply(void) {
     u8* state = &g_GameStateIndex;
 
     Master_RequestMasterMessage(state, MASTER_MESSAGE_OFFER_REPLY);
@@ -102,7 +112,7 @@ MATCH void Master_WaitOfferReply(void) {
 /* Work-entry count and the two strided per-entry tables (0x140-byte work records, 0xA4-byte stock records); the 2-D form keeps the original's symbol+index addressing. */
 
 /* func_801D28B0 */
-MATCH void Master_TestAllEnrolled(void) {
+MATCH static void Master_TestAllEnrolled(void) {
     s32 i;
 
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -118,12 +128,12 @@ MATCH void Master_TestAllEnrolled(void) {
         g_MenuMasterSubStep = 0;
         return;
     }
-    MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_ALL_ENROLLED));
+    MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_ALL_ENROLLED));
     g_MenuMasterSubStep++;
 }
 
 /* func_801D29C8 */
-MATCH void Master_WaitAllEnrolledReply(void) {
+MATCH static void Master_WaitAllEnrolledReply(void) {
     u8* state = &g_GameStateIndex;
 
     Master_RequestMasterMessage(state, MASTER_MESSAGE_ALL_ENROLLED_QUERY);
@@ -132,7 +142,7 @@ MATCH void Master_WaitAllEnrolledReply(void) {
 /* Work-entry count and the two strided per-entry tables (0x140-byte work records, 0xA4-byte stock records); the 2-D form keeps the original's symbol+index addressing. */
 
 /* func_801D2A4C */
-MATCH void Master_TestPupils(void) {
+MATCH static void Master_TestPupils(void) {
     s32 i;
 
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -148,18 +158,18 @@ MATCH void Master_TestPupils(void) {
         g_MenuMasterSubStep = 0;
         return;
     }
-    MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_NO_PUPILS));
+    MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_NO_PUPILS));
     g_MenuMasterSubStep++;
 }
 
 /* func_801D2B64 */
-MATCH void Master_StartFarewell(void) {
+MATCH static void Master_StartFarewell(void) {
     u8* state = &g_GameStateIndex;
 
     if (*state == GAME_REQUEST_MESSAGE) {
         return;
     }
-    UI_MessageStartArea((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
+    UI_MessageStartArea((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
     *state              = GAME_REQUEST_MESSAGE;
     g_MenuMasterStep    = MASTER_STEP_APPLY_MODE;
     g_MenuMasterSubStep = 0;
@@ -169,17 +179,17 @@ MATCH void Master_StartFarewell(void) {
 
 /* func_801D2BE8 */
 MATCH void Master_UpdateEnroll(void) {
-    SYS_DISPATCH_BYTE(g_MasterEnrollSubStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(s_MasterEnrollSubStepHandlers, g_MenuMasterSubStep);
 }
 
 /* func_801D2C24 */
-MATCH void Master_PickApprentice(void) {
-    func_801D0DD4((u16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_PICK_APPRENTICE), 0);
+MATCH static void Master_PickApprentice(void) {
+    func_801D0DD4((u16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_PICK_APPRENTICE), 0);
 }
 
 /* func_801D2C64 */
-MATCH void Master_ConfirmEnroll(void) {
-    func_801D10AC((u16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_CONFIRM));
+MATCH static void Master_ConfirmEnroll(void) {
+    func_801D10AC((u16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_CONFIRM));
 }
 
 /* Main-RAM shop state, lookup tables, and working buffers. */
@@ -187,12 +197,12 @@ MATCH void Master_ConfirmEnroll(void) {
 /* Overlay-local master stats: 6 signed stat-bonus bytes per master id. */
 
 /* func_801D2CA4 */
-MATCH void Master_Enroll(void) {
+MATCH static void Master_Enroll(void) {
     s32 i;
     u8* edp;
 
     if (g_MenuMasterBannerLock != 0) {
-        MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
+        MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
         g_MenuMasterStep    = MASTER_STEP_APPLY_MODE;
         g_MenuMasterSubStep = 0;
     } else {
@@ -206,19 +216,19 @@ MATCH void Master_Enroll(void) {
         edp                                                                                    = &g_SceneEventState.selection;
         g_Characters[g_Game.members[g_MenuMasterCursor].character_index].master_id             = *edp;
         g_Characters[g_Game.members[g_MenuMasterCursor].character_index].master_level          = g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[0] = g_MenuMasterStats[*edp].hp_bonus;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[1] = g_MenuMasterStats[*edp].ap_bonus;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[2] = g_MenuMasterStats[*edp].power_bonus;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[3] = g_MenuMasterStats[*edp].defense_bonus;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[4] = g_MenuMasterStats[*edp].agility_bonus;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[5] = g_MenuMasterStats[*edp].intelligence_bonus;
-        MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[*edp] + MASTER_MESSAGE_ENROLLED));
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[0] = s_MenuMasterStats[*edp].hp_bonus;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[1] = s_MenuMasterStats[*edp].ap_bonus;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[2] = s_MenuMasterStats[*edp].power_bonus;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[3] = s_MenuMasterStats[*edp].defense_bonus;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[4] = s_MenuMasterStats[*edp].agility_bonus;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[5] = s_MenuMasterStats[*edp].intelligence_bonus;
+        MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[*edp] + MASTER_MESSAGE_ENROLLED));
         g_MenuMasterSubStep += 1;
     }
 }
 
 /* func_801D30C4 */
-MATCH void Master_WaitEnrollReply(void) {
+MATCH static void Master_WaitEnrollReply(void) {
     u8* state = &g_GameStateIndex;
 
     Master_RequestMasterMessage(state, MASTER_MESSAGE_ENROLLED_MORE_QUERY);
@@ -229,7 +239,7 @@ MATCH void Master_WaitEnrollReply(void) {
 /* Stock count and the two strided per-entry tables (0x140-byte stock records, 0xA4-byte item records); the 2-D form keeps the original's symbol+index addressing. */
 
 /* func_801D3148 */
-MATCH void Master_NextEnroll(void) {
+MATCH static void Master_NextEnroll(void) {
     s32 i;
 
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -244,12 +254,12 @@ MATCH void Master_NextEnroll(void) {
         g_MenuMasterSubStep = 0;
         return;
     }
-    MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_ALL_ENROLLED));
+    MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_ALL_ENROLLED));
     g_MenuMasterSubStep++;
 }
 
 /* func_801D3258 */
-MATCH void Master_WaitEnrollMessage(void) {
+MATCH static void Master_WaitEnrollMessage(void) {
     u8* state = &g_GameStateIndex;
 
     Master_RunActivePanelMessage(state);
@@ -259,17 +269,17 @@ MATCH void Master_WaitEnrollMessage(void) {
 
 /* func_801D32D4 */
 MATCH void Master_UpdateQuit(void) {
-    SYS_DISPATCH_BYTE(g_MasterQuitSubStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(s_MasterQuitSubStepHandlers, g_MenuMasterSubStep);
 }
 
 /* func_801D3310 */
 MATCH void Master_PickQuitter(void) {
-    func_801D0DD4((u16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_PICK_QUITTER), 1);
+    func_801D0DD4((u16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_PICK_QUITTER), 1);
 }
 
 /* func_801D3350 */
-MATCH void Master_ConfirmQuit(void) {
-    func_801D10AC((u16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_CONFIRM));
+MATCH static void Master_ConfirmQuit(void) {
+    func_801D10AC((u16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_CONFIRM));
 }
 
 /* Stock list (stride 0x140 per entry) and the character records' master id byte at +0x1B (stride 0xA4). */
@@ -277,11 +287,11 @@ MATCH void Master_ConfirmQuit(void) {
 /* Front-end phase byte owned by the main executable. */
 
 /* func_801D3390 */
-MATCH void Master_Quit(void) {
+MATCH static void Master_Quit(void) {
     s32 i;
 
     if (g_MenuMasterBannerLock != 0) {
-        MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
+        MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
         g_MenuMasterStep    = MASTER_STEP_APPLY_MODE;
         g_MenuMasterSubStep = 0;
     } else {
@@ -298,13 +308,13 @@ MATCH void Master_Quit(void) {
         g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[3] = 0;
         g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[4] = 0;
         g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[5] = 0;
-        MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_DISMISSED));
+        MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_DISMISSED));
         g_MenuMasterSubStep += 1;
     }
 }
 
 /* func_801D3714 */
-MATCH void Master_WaitQuitReply(void) {
+MATCH static void Master_WaitQuitReply(void) {
     u8* state = &g_GameStateIndex;
 
     Master_RequestMasterMessage(state, MASTER_MESSAGE_DISMISSED_MORE_QUERY);
@@ -315,7 +325,7 @@ MATCH void Master_WaitQuitReply(void) {
 /* Stock count and the two strided per-entry tables (0x140-byte stock records, 0xA4-byte item records); the 2-D form keeps the original's symbol+index addressing. */
 
 /* func_801D3798 */
-MATCH void Master_NextQuit(void) {
+MATCH static void Master_NextQuit(void) {
     s32 i;
 
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -330,12 +340,12 @@ MATCH void Master_NextQuit(void) {
         g_MenuMasterSubStep = 0;
         return;
     }
-    MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_NO_PUPILS));
+    MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_NO_PUPILS));
     g_MenuMasterSubStep++;
 }
 
 /* func_801D38A8 */
-MATCH void Master_WaitQuitMessage(void) {
+MATCH static void Master_WaitQuitMessage(void) {
     u8* state = &g_GameStateIndex;
 
     Master_RunActivePanelMessage(state);
@@ -345,14 +355,14 @@ MATCH void Master_WaitQuitMessage(void) {
 
 /* func_801D3924 */
 MATCH void Master_UpdateLesson(void) {
-    SYS_DISPATCH_BYTE(g_MasterLessonSubStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(s_MasterLessonSubStepHandlers, g_MenuMasterSubStep);
 }
 
 /* Panel-lock flag owned by the main executable. */
 
 /* func_801D3960 */
-MATCH void Master_LessonStart(void) {
-    MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_OFFER));
+MATCH static void Master_LessonStart(void) {
+    MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_OFFER));
     g_MenuMasterCursor = 0;
     g_MenuMasterSubStep++;
 }
@@ -385,7 +395,7 @@ MATCH static void Master_SetNameVariable(u32 entry) {
 
 /* func_801D3A24 */
 /* The learned-ability bits (g_LearnedAbilities) are read as g_SaveData bytes 0x6A8.. so their base relates to the selection's address. */
-MATCH void Master_LessonGrant(void) {
+MATCH static void Master_LessonGrant(void) {
     s32 rec;
     u8  chr_master;
     u8  diff;
@@ -437,10 +447,10 @@ MATCH void Master_LessonGrant(void) {
                 break;
             default:
                 for (i = 0; i < MASTER_SKILL_COUNT; i++) {
-                    if (diff < g_MenuMasterSkills[g_SaveData.scene_event.selection][i].level) {
+                    if (diff < s_MenuMasterSkills[g_SaveData.scene_event.selection][i].level) {
                         continue;
                     }
-                    skill = g_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability;
+                    skill = s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability;
                     if (BIT_ARRAY_TEST((u32*)&g_SaveData.unk_688[0x20], skill)) {
                         continue;
                     }
@@ -449,18 +459,18 @@ MATCH void Master_LessonGrant(void) {
                     }
                     Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                     for (k = 0; k < ABILITY_NAME_LENGTH; k++) {
-                        D_801490F8[k] = g_Abilities[g_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability].name[k];
+                        D_801490F8[k] = g_Abilities[s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability].name[k];
                     }
                     done       = 1;
                     D_80149104 = 0;
-                    BIT_ARRAY_SET((u32*)&g_SaveData.unk_688[0x20], g_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability);
+                    BIT_ARRAY_SET((u32*)&g_SaveData.unk_688[0x20], s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability);
                     break;
                 }
                 break;
         }
     }
     if (done) {
-        MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SaveData.scene_event.selection] + MASTER_MESSAGE_SKILL_LEARNED));
+        MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SaveData.scene_event.selection] + MASTER_MESSAGE_SKILL_LEARNED));
     }
     g_MenuMasterSubStep += 1;
 }
@@ -468,7 +478,7 @@ MATCH void Master_LessonGrant(void) {
 /* Panel-lock flag owned by the main executable. */
 
 /* func_801D3E70 */
-MATCH void Master_LessonNext(void) {
+MATCH static void Master_LessonNext(void) {
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
         return;
     }
@@ -491,7 +501,7 @@ MATCH void Menu_ApplyMasterMode(void) {
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
         return;
     }
-    value = g_MenuMasterActorModes[g_SceneEventState.selection];
+    value = s_MenuMasterActorModes[g_SceneEventState.selection];
     if (value != GAME_NONE) {
         g_Actors[g_ScriptVars[3]].header.mode = value;
     }
@@ -593,7 +603,7 @@ MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT] = {
 /* clang-format on */
 
 /* Master skill grants: {level threshold, ability id}; MASTER_SKILL_NONE marks an empty slot. */
-MasterSkill g_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT] = {
+static MasterSkill s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT] = {
     /* MASTER_BUNYAN */ {{2, ABILITY_RISKY_BLOW}, {5, ABILITY_FOCUS}, {8, ABILITY_SUPER_COMBO}, {10, ABILITY_DISEMBOWEL}, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
     /* MASTER_MYGAS */ {{1, ABILITY_FROST_SKILL}, {4, ABILITY_MEDITATION}, {6, ABILITY_MAGIC_BALL}, {8, ABILITY_TYPHOON_SKILL}, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
     /* MASTER_YGGDRASIL */ {{2, ABILITY_SANCTUARY}, {5, ABILITY_RECALL}, {8, ABILITY_SHIELD_SKILL}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
@@ -615,7 +625,7 @@ MasterSkill g_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT] = {
 
 /* Master stat bonuses: hp, ap, power, defense, agility, intelligence. */
 /* clang-format off */
-MasterStats g_MenuMasterStats[MASTER_COUNT] = {
+static MasterStats s_MenuMasterStats[MASTER_COUNT] = {
     /* MASTER_BUNYAN */ {2, -2, 2, 1, 0, -3},
     /* MASTER_MYGAS */ {0, 1, -1, -1, 0, 2},
     /* MASTER_YGGDRASIL */ {-1, 1, -2, 1, 0, 2},
@@ -636,11 +646,11 @@ MasterStats g_MenuMasterStats[MASTER_COUNT] = {
 };
 /* clang-format on */
 
-u8 D_801D41BA = 0x00;
-u8 D_801D41BB = 0x00;
+static u8 D_801D41BA = 0x00;
+static u8 D_801D41BB = 0x00;
 
 /* Message ids the panels queue. */
-s16 g_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT] = {
+static s16 s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT] = {
     64, 0, 32, 128, 128, 0, 0, 144, 0, 43, 96, 92, 112, 132, 152, 80, 3, 0,
 };
 
@@ -649,30 +659,30 @@ Callback g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT] = {
     Master_Start, Master_UpdateGreeting, Master_UpdateOffer, Master_UpdateEnroll, Master_UpdateQuit, Master_UpdateLesson, Menu_ApplyMasterMode,
 };
 
-Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
+static Callback s_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
     Master_GreetingStart,
     Master_GreetingEnd,
 };
 
-Callback g_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT] = {
+static Callback s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT] = {
     Master_StartOffer, Master_WaitOfferReply, Master_TestAllEnrolled, Master_WaitAllEnrolledReply, Master_TestPupils, Master_StartFarewell,
 };
 
-Callback g_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT] = {
+static Callback s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT] = {
     Master_PartyListOpen, Master_PartyListSlideIn, Master_PickApprentice, Master_ConfirmEnroll, func_801D12FC, Master_Enroll, Master_WaitEnrollReply, Master_NextEnroll, Master_WaitEnrollMessage,
 };
 
-Callback g_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT] = {
+static Callback s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT] = {
     Master_PartyListOpen, Master_PartyListSlideIn, Master_PickQuitter, Master_ConfirmQuit, func_801D12FC, Master_Quit, Master_WaitQuitReply, Master_NextQuit, Master_WaitQuitMessage,
 };
 
-Callback g_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT] = {
+static Callback s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT] = {
     Master_LessonStart,
     Master_LessonGrant,
     Master_LessonNext,
 };
 
-u8 g_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT] = {
+static u8 s_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT] = {
     GAME_NONE, GAME_NONE, GAME_NONE, 3, GAME_NONE, 3, GAME_NONE, GAME_NONE, GAME_NONE, 6, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, 0, 0, 0,
 };
 

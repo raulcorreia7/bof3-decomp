@@ -66,8 +66,8 @@ MATCH static void BMagic_ShadowBreathInit(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEED0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF14 */
 MATCH static void BMagic_ShadowBreathGlowUpdate(void) {
@@ -94,7 +94,8 @@ MATCH void BMagic_ShadowBreathGlowGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 

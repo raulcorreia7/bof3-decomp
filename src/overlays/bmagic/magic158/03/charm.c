@@ -11,8 +11,7 @@ static void BMagic_CharmMoteDraw(void);
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEEF0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* BMagic_CharmMoteRun */
 /* BMagic_CharmMoteRun */

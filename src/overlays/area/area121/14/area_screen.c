@@ -39,7 +39,7 @@ MATCH static void Area_RunStepAndSubStep_801F34B8(void) {
 }
 
 /* func_801F34E0 */
-#include "overlays/area/shared/Area_RunStep.h"
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
 

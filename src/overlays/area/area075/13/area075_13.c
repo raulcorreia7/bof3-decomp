@@ -163,7 +163,8 @@ MATCH static void Area_SpawnFiveActors(void) {
 }
 
 /* func_801F33D0 */
-#include "overlays/area/shared/Area_RunSubStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 MATCH static void func_801F3414(void) {
     SELF(Actor)->vel.z    = D_801F5810[SELF(Actor)->param.value];

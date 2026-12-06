@@ -231,7 +231,7 @@ class Tree:
             seen, stack, found = {name}, [name], set()
             while stack:
                 current = stack.pop()
-                if current.endswith(".c"):
+                if current.endswith(".c") and not current.endswith(".inc.c"):
                     found.add(current)
                 for parent in included_by.get(current, ()):
                     if parent not in seen:

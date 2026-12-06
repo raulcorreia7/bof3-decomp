@@ -59,7 +59,8 @@ MATCH static void func_801F35B8(void) {
     Area_Update();
 }
 
-#include "overlays/area/shared/UI_MessageClearRequest.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
 MATCH static void func_801F3674(void) {
     Actor* record;

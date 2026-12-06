@@ -445,7 +445,8 @@ MATCH static void Area_CellPaletteFlash(void) {
 }
 
 /* func_801F3FF8 */
-#include "overlays/area/shared/Area_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 /* func_801F403C */
 MATCH static void Area_AdvanceActorStepOp(void) {
@@ -537,11 +538,12 @@ block_5:
     g_SceneEventState.mode = SCENE_EVENT_MINE_ENTRY;
 }
 
-#include "overlays/area/shared/UI_MessageClearRequest.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
 /* Clear the area request slot and, when the selection byte is clear, reset the
  * game-overlay state bytes to this image's cancel values. */
-#include "overlays/area/shared/UI_MessageClear.h"
+#include "overlays/area/shared/UI_MessageClear.inc.c"
 
 /* func_801F43A4 */
 MATCH static void Area_ClearScriptVar1Pair0(void) {
@@ -720,7 +722,8 @@ MATCH static void Area_SetFlagForSlot5Leader(void) {
 }
 
 /* func_801F4B14 */
-#include "overlays/area/shared/Area_RunSubStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 /* func_801F4B58 */
 MATCH void Area_FadeActorInit(void) {

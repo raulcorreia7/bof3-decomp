@@ -3,7 +3,7 @@
 #include "menu/inventory.h"
 
 /* func_801DFBF4 */
-#include "overlays/menu/shared/Menu_DrawInventoryWindow.h"
+#include "overlays/menu/shared/Menu_DrawInventoryWindow.inc.c"
 
 extern u8 D_80148656; /* local: u8 read; a sibling copy is s8 */
 
@@ -75,12 +75,14 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
     }
 }
 
-#include "overlays/menu/shared/Menu_DrawPanelFrame.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/Menu_DrawPanelFrame.inc.c"
 
 #include "menu/inventory.h"
 
 /* func_801E0A70 */
-#include "overlays/menu/shared/Menu_DrawEquipChoiceWindow.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/Menu_DrawEquipChoiceWindow.inc.c"
 
 #include "overlays/menu/shared/SAVE_DrawSlot.h"
 

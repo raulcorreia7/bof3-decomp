@@ -450,7 +450,8 @@ MATCH static void Area_TimerDrawCount(void) {
     UI_TextDrawASCII(0xD1, 0xA3, UI_TEXT_NORMAL, buffer);
 }
 
-#include "shared/Menu_DrawHeaderBar.h"
+/* Shared code, placed here for link order. */
+#include "shared/Menu_DrawHeaderBar.inc.c"
 
 Callback g_AreaModeHandlers[10] = {
     Area_TrialStart,    Area_TrialBegin, Area_TrialWaitPose4, Area_TrialCountdown,          Area_DrawSelectMode,

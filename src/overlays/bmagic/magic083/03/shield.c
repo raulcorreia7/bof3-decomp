@@ -69,7 +69,8 @@ MATCH static void func_801EED04(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801EF0CC */
 MATCH static s32 BMagic_ShieldVariant(void) {
@@ -80,8 +81,8 @@ MATCH static s32 BMagic_ShieldVariant(void) {
 }
 
 /* func_801EF108 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF14C */
 MATCH static void BMagic_ShieldBattlerUpdate(void) {
@@ -176,7 +177,8 @@ MATCH static void BMagic_ShieldBattlerRestore(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnZeroTick.inc.c"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 

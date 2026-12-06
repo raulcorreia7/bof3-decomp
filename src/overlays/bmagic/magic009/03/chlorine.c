@@ -97,8 +97,8 @@ MATCH void func_801EF09C(void) {
 }
 
 /* func_801EF0DC */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_ChlorineCloudDraw(void);
 

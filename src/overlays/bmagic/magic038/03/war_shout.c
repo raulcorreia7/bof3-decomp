@@ -89,11 +89,11 @@ MATCH static void BMagic_WarShoutRally(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801EF0D0 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF114 */
 MATCH static void BMagic_WarShoutMoteUpdate(void) {
@@ -222,6 +222,6 @@ MATCH static void BMagic_DispatchEffectStepAt11(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), step, g_Self);
 }
 
-#include "overlays/bmagic/shared/Effect_QueueEntry.h"
+#include "overlays/bmagic/shared/Effect_QueueEntry.inc.c"
 
-#include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_TickOnZeroTick.inc.c"

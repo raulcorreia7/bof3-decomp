@@ -316,7 +316,8 @@ MATCH static void BMagic_SkillStrikeSpawnFollowUp(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-#include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801F0230 */
 MATCH static u32 BMagic_SkillStrikeFollowUp(void) {
@@ -324,8 +325,8 @@ MATCH static u32 BMagic_SkillStrikeFollowUp(void) {
 }
 
 /* func_801F0250 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801F0294 */
 MATCH void BMagic_SkillStrikeGrowRun(void) {

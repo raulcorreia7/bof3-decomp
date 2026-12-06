@@ -5,7 +5,7 @@ static void func_801F2F38(s32 index, s32 height);
 static void func_801F31DC(s32 depth, s32 height);
 
 /* func_801F2C48 */
-#include "overlays/area/shared/Area_RunStep.h"
+#include "overlays/area/shared/Area_RunStep.inc.c"
 
 /* func_801F2C8C */
 MATCH static void Area_TidalCavesInnerRingStart(void) {

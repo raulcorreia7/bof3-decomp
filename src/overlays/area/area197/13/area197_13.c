@@ -385,7 +385,8 @@ MATCH static void Area_ShowPartyMessage6(void) {
 }
 
 /* func_801F3F3C */
-#include "overlays/area/shared/Area_RunSubStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 MATCH void func_801F3F80(void) {
     SELF(Actor)->counter = 4;

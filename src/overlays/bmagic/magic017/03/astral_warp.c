@@ -50,8 +50,8 @@ MATCH static void BMagic_AstralWarpEnd(void) {
 }
 
 /* func_801EF014 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF058 */
 MATCH void BMagic_AstralWarpImageRun(void) {

@@ -41,7 +41,7 @@ trap 'rm -f "$log" "$compiled"' EXIT
 
 # $1 flags, $2 cache dir, $3 tool hash, $4 compiled list; the source follows as $5.
 # Both flag and path lists split deliberately.
-git ls-files 'src/*.c' | xargs -P "$jobs" -n 1 sh -c '
+git ls-files 'src/*.c' ':!:src/*.inc.c' | xargs -P "$jobs" -n 1 sh -c '
 	src=$5
 	dir=$(dirname "$src")
 	key=
@@ -62,4 +62,4 @@ if [ -s "$log" ]; then
 	grep -v "warning" "$log" >&2
 	exit 1
 fi
-echo "check-plain: $(git ls-files 'src/*.c' | wc -l) sources compile without MATCHING ($(wc -l <"$compiled") compiled)"
+echo "check-plain: $(git ls-files 'src/*.c' ':!:src/*.inc.c' | wc -l) sources compile without MATCHING ($(wc -l <"$compiled") compiled)"

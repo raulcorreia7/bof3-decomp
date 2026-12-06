@@ -51,8 +51,8 @@ MATCH static void BMagic_CycloneWait(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEE58 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void func_801EF434(void);
 static void BMagic_CycloneFunnelDraw(void);

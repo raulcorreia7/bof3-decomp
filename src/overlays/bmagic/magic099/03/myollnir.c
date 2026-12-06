@@ -77,8 +77,8 @@ MATCH static void BMagic_MyollnirEnd(void) {
 }
 
 /* func_801EF16C */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
 

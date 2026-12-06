@@ -12,7 +12,7 @@ follow their struct: `ASSERT_OFFSET` in offset order, then `ASSERT_SIZE`.
 Every header that carries a guard names it from its target: `include/common/util.h` is
 `COMMON_UTIL_H`, a group-wide header starts with `SHARED_`, so `src/overlays/plchar/shared/Char_Foo.h` is `SHARED_CHAR_FOO_H`, and an image
 header is `OVERLAY_<GROUP>_<ARCHIVE>_<SLOT>_H` from its target id, so `emi/world02/area104/14` is
-`OVERLAY_WORLD02_AREA104_14_H`. A shared body header has no guard.
+`OVERLAY_WORLD02_AREA104_14_H`.
 
 ```c
 #define WEAPON_STRIDE 0x1C
@@ -39,18 +39,18 @@ byte-identical image, so a path answers which binary and which function a source
 
 ### Tree
 
-| Path                                      | Holds                                                                                           |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `src/engine/<system>/`                    | code every overlay calls, one folder per system, from the executable (`slus`) and `game/00`     |
-| `src/engine/slus/`, `src/engine/game/00/` | what has no system yet: unnamed `func_` files, data files and the image header                  |
-| `src/logo/`                               | the logo player, a separate executable with its own address space                               |
-| `src/overlays/<group>/<archive>/<slot>/`  | one overlay image: its disc archive and slot, in the group that loads it                        |
-| `src/overlays/<group>/<group>.h`          | the group header                                                                                |
-| `src/overlays/<group>/shared/<Name>.h`    | a body or header shared by images of one group; `area/worlds/world0N.h` holds the world headers |
-| `src/shared/<Name>.h`                     | a body or header shared by images of several groups                                             |
+| Path                                       | Holds                                                                                                                    |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `src/engine/<system>/`                     | code every overlay calls, one folder per system, from the executable (`slus`) and `game/00`                              |
+| `src/engine/slus/`, `src/engine/game/00/`  | what has no system yet: unnamed `func_` files, data files and the image header                                           |
+| `src/logo/`                                | the logo player, a separate executable with its own address space                                                        |
+| `src/overlays/<group>/<archive>/<slot>/`   | one overlay image: its disc archive and slot, in the group that loads it                                                 |
+| `src/overlays/<group>/<group>.h`           | the group header                                                                                                         |
+| `src/overlays/<group>/shared/<Name>.inc.c` | shared code of one group's images: guard-less C included into each unit; `area/worlds/world0N.h` holds the world headers |
+| `src/shared/<Name>.inc.c`                  | shared code of several groups' images                                                                                    |
 
 A shared body sits at the lowest folder that holds every image that includes it: the image folder, then
-`overlays/<group>/shared/Name.h`, then `shared/Name.h`.
+`overlays/<group>/shared/Name.inc.c`, then `shared/Name.inc.c`.
 
 Groups: `area`, `battle`, `bmagic`, `boss`, `commu`, `menu`, `plchar`, `scenario`, `title`.
 Disc words in folders: `COMMU00` to `COMMU05` are `overlays/commu/commu00` to `commu05`; `BATE` and
@@ -107,8 +107,8 @@ for each of them, so a draft or an `INCLUDE_ASM` line inside the unit falls back
 
 An image's text run is one translation unit: `<archive>_<slot>.c` in the image folder (for example
 `src/overlays/area/area157/13/area157_13.c`) holds the image header include and one
-`#include "Name.c"` per function file, in link order. A shared body is included by its own path
-(`#include "shared/Area_RoundSpriteCoordinate.h"`), so the image keeps no thin wrapper: an edit to
+`#include "Name.c"` per function file, in link order. Shared code is included by its own path
+(`#include "shared/Area_RoundSpriteCoordinate.inc.c"`), so the image keeps no thin wrapper: an edit to
 the body reaches the executable and every overlay that includes it. The function files stay as they
 are, so matching and review work per function, and the image's `splat.yaml` holds one `c` row for
 the run (`[0x4, c, area157_13]`). `tools/check_sources.py` counts a source that a row's unit includes
@@ -118,7 +118,7 @@ To convert an image:
 
 1. Check that the `c` rows of one segment are contiguous and every function is matched (no
    `NON_MATCHING`, no `INCLUDE_ASM`, no file-scope `static`).
-2. Write `<archive>_<slot>.c` from the rows in order, include each shared body in place of its thin
+2. Write `<archive>_<slot>.c` from the rows in order, include each shared `.inc.c` in place of its thin
    wrapper and delete the wrapper, then replace those rows by the one row at the first offset. A
    per-unit switch (`FAKE_DECL_SELF_VOLATILE`) applies to the whole unit, so every function of the
    run must take it or none.
@@ -151,6 +151,15 @@ file, or joins its neighbour where the bytes need it (`emi/loader/emi.c` holds t
 their jump-table `.rodata` alternates with `.data` rows of other objects, which one unit cannot hold. `game/00` is never one unit: `"%d"` is pooled twice in its
 `.rodata`, so `Actor_DrawValueDigits` and `AreaAction_FindSmall` lie in different objects.
 
+### Shared code
+
+Code that several images compile is an `.inc.c` file: C source with no guard, no header role and no
+`check-plain` unit of its own, named for the function or the topic it holds. It is included at the place
+retail's link order puts that code, so the include stays between the unit's own functions where the
+bytes need it, and a mid-file include carries one comment line above it (`/* Shared code, placed here for link
+order. */`; one line for a run of includes). Adjacent bodies that every includer takes together in the same
+order are one file; bodies whose neighbours differ stay separate. A header holds declarations only.
+
 ### Definitions
 
 Each variable is defined exactly once, with its initializer, never in a header. A file lists
@@ -162,6 +171,9 @@ Each variable is defined exactly once, with its initializer, never in a header. 
 | other files or images | `g_<Tag><Name>`        | one `extern` at the lowest scope |
 | no evidence yet       | `D_<ADDR>`             | as above, by its users           |
 
+A table the code never writes and retail stores before its image's first text is `const`: it joins
+its unit's `.rodata`, so one segment holds the image and no separate segment is needed to resume `.data`.
+Only a `bin` row with its own alignment, or a word before the text that a `bin` row owns, keeps a segment of its own.
 The compiler's own jump tables and literals stay compiler-made. A variable whose section placement
 does not match stays in retail assembly with a one-line reason.
 

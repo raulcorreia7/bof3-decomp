@@ -131,8 +131,8 @@ MATCH void BMagic_WardOfLightFade(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EF360 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF3A4 */
 MATCH void BMagic_WardOfLightMoteRun(void) {

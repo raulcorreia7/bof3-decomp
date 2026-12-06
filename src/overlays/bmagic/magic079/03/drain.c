@@ -31,8 +31,8 @@ MATCH static void BMagic_DrainStart(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EED98 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_DrainOrbDraw(void);
 static void BMagic_DrainOrbDrawDisc(void);
@@ -328,7 +328,8 @@ MATCH void BMagic_DrainOrbCPlace(void) {
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
 /* func_801EFD2C */
 MATCH void BMagic_DrainOrbCWait(void) {
