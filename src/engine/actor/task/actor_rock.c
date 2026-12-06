@@ -580,7 +580,7 @@ MATCH s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y, s32 stale_a2, s32 stale_
 }
 
 /* func_8019C620 */
-MATCH void Actor_ProjectileRun(void) {
+MATCH void Actor_ProjectileUpdate(void) {
     g_ActorProjectileModeHandlers[SELF(Actor)->header.mode]();
 }
 

@@ -108,7 +108,7 @@ MATCH static void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 a
 }
 
 /* func_801F33E0 */
-MATCH static void Area_MainHallCellLiftRun(void) {
+MATCH static void Area_MainHallCellLiftUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4B2C + 0x5C, SELF(Actor)->header.step);
 }
 

@@ -2,15 +2,15 @@
 g_MenuMasterStep = { addr = 0x801D4285, source = "Current step of the master menu (retail text Master), indexing the step handlers." }
 g_MenuMasterSubStep = { addr = 0x801D4286, source = "Current sub-step of the master menu that the step handlers advance." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_DeisDissolveRun = { addr = 0x801F2C04, type = "func", source = "Dispatches the dissolve effect's mode routines; port routine at the same address as evidence" }
+Area_DeisDissolveUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the dissolve effect's mode routines; port routine at the same address as evidence" }
 Area_DeisDissolveCopyImage = { addr = 0x801F2E98, type = "func", source = "Waits out its timer, then stores the captured rectangle" }
 Area_DeisDissolveScatter = { addr = 0x801F2F38, type = "func", source = "Sets each trail dot from a read-back pixel; port routine as evidence" }
 Area_DeisDissolveShuffle = { addr = 0x801F3124, type = "func", source = "Reshuffles the 0/1 pattern per dot group; port routine as evidence" }
 Area_DeisDissolveTwinkle = { addr = 0x801F331C, type = "func", source = "Moves and draws the flagged dots; port routine as evidence" }
-Area_DeisRayRun = { addr = 0x801F34FC, type = "func", source = "Dispatches the ray effect's mode routines; port routine as evidence" }
+Area_DeisRayUpdate = { addr = 0x801F34FC, type = "func", source = "Dispatches the ray effect's mode routines; port routine as evidence" }
 Area_DeisRayStart = { addr = 0x801F3540, type = "func", source = "Clears the rays and starts the effect with a sound; port routine as evidence" }
 Area_DeisRayBlast = { addr = 0x801F36A0, type = "func", source = "Plays the blast sound and draws the ring; port routine as evidence" }
-Area_DeisBurstRun = { addr = 0x801F37D0, type = "func", source = "Dispatches the burst effect's mode routines; port routine as evidence" }
+Area_DeisBurstUpdate = { addr = 0x801F37D0, type = "func", source = "Dispatches the burst effect's mode routines; port routine as evidence" }
 Area_DeisBurstStart = { addr = 0x801F3814, type = "func", source = "Takes the leader's point as the burst centre; port routine as evidence" }
 Area_DeisBurstGrow = { addr = 0x801F3878, type = "func", source = "Grows the glow fan each frame; port routine as evidence" }
 Area_DeisGlowHold = { addr = 0x801F3910, type = "func", source = "draws the colour fan and counts down" }
@@ -20,7 +20,7 @@ Area_DeisBurstLaunch = { addr = 0x801F3B5C, type = "func", source = "Runs the sp
 Area_DeisBurstFly = { addr = 0x801F3BD4, type = "func", source = "Flies the burst, claiming a spawn slot every fourth frame; port routine as evidence" }
 Area_DeisBurstFlyWait = { addr = 0x801F3CDC, type = "func", source = "Flies until the script variable reaches 0x18; port routine as evidence" }
 Area_DeisBurstFade = { addr = 0x801F3D98, type = "func", source = "Fades the yellow line until the timer ends, then clears the actor" }
-Area_DeisMoteRun = { addr = 0x801F3E20, type = "func", source = "Dispatches the mote effect's mode routines; port routine as evidence" }
+Area_DeisMoteUpdate = { addr = 0x801F3E20, type = "func", source = "Dispatches the mote effect's mode routines; port routine as evidence" }
 Area_DeisMoteStart = { addr = 0x801F3E64, type = "func", source = "Clears the motes and starts the effect with a sound; port routine as evidence" }
 Area_DeisMoteRise = { addr = 0x801F3EB0, type = "func", source = "Adds a mote every fourth frame while the effect rises; port routine as evidence" }
 Area_DeisMoteWall = { addr = 0x801F3F50, type = "func", source = "Draws the fading wall and steps the motes; port routine as evidence" }
@@ -55,7 +55,7 @@ Area_StartEvent2D = { addr = 0x801F5B50, type = "func", source = "Clears the mes
 Area_DeisSpawnType37 = { addr = 0x801F5BA0, type = "func", source = "Claims a spawn slot and sets it to actor type 0x37; port routine as evidence" }
 Area_DeisInitCells = { addr = 0x801F5DD0, type = "func", source = "Sets the four cells of row 5 to code 0x50; port routine as evidence" }
 Area_ChangeAreaEvent = { addr = 0x801F5E1C, type = "func", source = "event tail that saves the return point and changes the area" }
-g_AreaDeisDissolveModeHandlers = { addr = 0x801F5F68, source = "table Area_DeisDissolveRun dispatches by its mode, step or sub-step index" }
-g_AreaDeisRayModeHandlers = { addr = 0x801F5F7C, source = "table Area_DeisRayRun dispatches by its mode, step or sub-step index" }
-g_AreaDeisBurstModeHandlers = { addr = 0x801F5F88, source = "table Area_DeisBurstRun dispatches by its mode, step or sub-step index" }
-g_AreaDeisMoteModeHandlers = { addr = 0x801F5FAC, source = "table Area_DeisMoteRun dispatches by its mode, step or sub-step index" }
+g_AreaDeisDissolveModeHandlers = { addr = 0x801F5F68, source = "table Area_DeisDissolveUpdate dispatches by its mode, step or sub-step index" }
+g_AreaDeisRayModeHandlers = { addr = 0x801F5F7C, source = "table Area_DeisRayUpdate dispatches by its mode, step or sub-step index" }
+g_AreaDeisBurstModeHandlers = { addr = 0x801F5F88, source = "table Area_DeisBurstUpdate dispatches by its mode, step or sub-step index" }
+g_AreaDeisMoteModeHandlers = { addr = 0x801F5FAC, source = "table Area_DeisMoteUpdate dispatches by its mode, step or sub-step index" }

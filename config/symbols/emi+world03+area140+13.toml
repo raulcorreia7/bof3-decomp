@@ -1,13 +1,13 @@
 ["emi/world03/area140/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x30, source = "The switch table of func_801F40C0: 12 jump targets of its jr dispatch." }
-Area_BlockRoomGateRun = { addr = 0x801F2C34, type = "func", source = "Dispatches the gate effect's steps; port routine at the same address as evidence" }
+Area_BlockRoomGateUpdate = { addr = 0x801F2C34, type = "func", source = "Dispatches the gate effect's steps; port routine at the same address as evidence" }
 Area_BlockRoomGateStart = { addr = 0x801F2C78, type = "func", source = "Sets the gate's start state from story flag 0x54; port routine as evidence" }
 Area_BlockRoomGateWaitNear = { addr = 0x801F2D80, type = "func", source = "Waits for the leader near the gate, then plays a sound; port routine as evidence" }
 Area_BlockRoomGateClose = { addr = 0x801F2F7C, type = "func", source = "Moves the gate back and plays a sound at its limit; port routine as evidence" }
 Area_BlockRoomGateWaitFlag = { addr = 0x801F2FEC, type = "func", source = "Waits for story flag 0x54, then plays a sound; port routine as evidence" }
 Area_BlockRoomDrawGate = { addr = 0x801F3050, type = "func", source = "Draws the gate as a textured quad" }
-Area_BlockRoomLiftRun = { addr = 0x801F32DC, type = "func", source = "Dispatches the lift effect's steps; port routine as evidence" }
+Area_BlockRoomLiftUpdate = { addr = 0x801F32DC, type = "func", source = "Dispatches the lift effect's steps; port routine as evidence" }
 Area_BlockRoomLiftStart = { addr = 0x801F3320, type = "func", source = "Places the lift at the cell its placement names; port routine as evidence" }
 Area_BlockRoomLiftWaitFlag = { addr = 0x801F33FC, type = "func", source = "Waits for the lift's story flag and a party member near; port routine as evidence" }
 Area_BlockRoomLiftRaise = { addr = 0x801F34F4, type = "func", source = "Raises the lift until its limit; port routine as evidence" }
@@ -17,13 +17,13 @@ Area_BlockRoomDrawLift = { addr = 0x801F3950, type = "func", source = "Draws the
 Area_BlockRoomMemberNear = { addr = 0x801F3C44, type = "func", source = "Tells whether a party member is within reach of the lift" }
 Area_BlockRoomStepHook = { addr = 0x801F42F4, type = "func", source = "starts the scene step 5 when stepping on the marked cell with flag 102 set" }
 Area_BlockRoomCellHook = { addr = 0x801F4380, type = "func", source = "matches the position against the cell entries" }
-Area_BlockRoomCountdownRun = { addr = 0x801F46A0, type = "func", source = "Dispatches the countdown effect's mode routines; port routine as evidence" }
+Area_BlockRoomCountdownUpdate = { addr = 0x801F46A0, type = "func", source = "Dispatches the countdown effect's mode routines; port routine as evidence" }
 Area_BlockRoomCountdownStart = { addr = 0x801F46E4, type = "func", source = "Sets the timer to 210 and takes the next mode; port routine as evidence" }
 Area_BlockRoomCountdownTick = { addr = 0x801F4708, type = "func", source = "Counts the timer down, then takes the next mode; port routine as evidence" }
 Area_BlockRoomCountdownEnd = { addr = 0x801F476C, type = "func", source = "Clears the story flag and ends the effect; port routine as evidence" }
-g_AreaBlockRoomLiftStepHandlers = { addr = 0x801F47DC, source = "table Area_BlockRoomLiftRun dispatches by its mode, step or sub-step index" }
+g_AreaBlockRoomLiftStepHandlers = { addr = 0x801F47DC, source = "table Area_BlockRoomLiftUpdate dispatches by its mode, step or sub-step index" }
 D_801F4800 = { addr = 0x801F4800, type = "s8", alias = true, source = "The corner offsets of each quad shape func_801F3950 reads; inside D_801F47C4." }
 D_801F4824 = { addr = 0x801F4824, type = "u8", alias = true, source = "The six quads of each facing func_801F3950 draws; inside D_801F47C4." }
 D_801F4854 = { addr = 0x801F4854, type = "u16", alias = true, source = "The base height of each facing's quads in func_801F3950; inside D_801F47C4." }
 D_801F4858 = { addr = 0x801F4858, type = "u8", alias = true, source = "The tile row of each quad shape in func_801F3950; inside D_801F47C4." }
-g_AreaBlockRoomCountdownModeHandlers = { addr = 0x801F4AC4, source = "table Area_BlockRoomCountdownRun dispatches by its mode, step or sub-step index" }
+g_AreaBlockRoomCountdownModeHandlers = { addr = 0x801F4AC4, source = "table Area_BlockRoomCountdownUpdate dispatches by its mode, step or sub-step index" }

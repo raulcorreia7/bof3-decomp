@@ -264,7 +264,7 @@ MATCH static void Area_DoNothing(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F427C */
-MATCH static void Area_LiftBeamRun(void) {
+MATCH static void Area_LiftBeamUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaLiftBeamModeHandlers, SELF(Actor)->header.mode);
 }
 

@@ -551,7 +551,7 @@ definition and its header declaration, so a search for the address name from ass
 old notes still finds it. The rename that names the address writes the line.
 
 ```c
-/* Area_DeisDissolveRun */
+/* Area_DeisDissolveUpdate */
 MATCH void UI_MessageAnswerOpen(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(2, 4);
 }

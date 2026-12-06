@@ -69,8 +69,8 @@ g_AreaEncounterPlacement = { addr = 0x80143F24, size = 0x20, source = "The field
 g_EncounterOriginY = { addr = 0x80143F28, type = "s32", alias = true, source = "The formation origin y; a unit that keeps its own absolute address per access reads this view of g_AreaEncounterPlacement.origin.y." }
 g_EncounterParty = { addr = 0x80143F2C, type = "FormationPos", size = 0x18, alias = true, source = "g_AreaEncounterPlacement.party: one field-battle start position per party order slot." }
 g_SysResetHoldFrames = { addr = 0x80143F44, source = "SYS_Main counts held reset-key frames until EMI_IsReady" }
-g_AreaScrollMode = { addr = 0x80143F49, source = "Actor_RunScrollMode dispatches g_AreaScrollModeHandlers by it" }
-g_AreaScrollStep = { addr = 0x80143F4A, source = "Actor_RunScrollStep dispatches g_AreaScrollStepHandlers by it" }
+g_AreaScrollMode = { addr = 0x80143F49, source = "Actor_UpdateScrollMode dispatches g_AreaScrollModeHandlers by it" }
+g_AreaScrollStep = { addr = 0x80143F4A, source = "Actor_UpdateScrollStep dispatches g_AreaScrollStepHandlers by it" }
 g_PartyX = { addr = 0x80143F7C, type = "s32", source = "X position of the party." }
 g_PartyPos = { addr = 0x80143F7C, size = 0xC, alias = true, source = "The party's field position in 16.16; the area scroll code reads x, y and z and g_ScrollHeight is the integer half of z." }
 g_PartyY = { addr = 0x80143F80, type = "s32", source = "Y position of the party." }

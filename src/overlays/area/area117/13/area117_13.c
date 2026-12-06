@@ -2,7 +2,7 @@
 #include "area117_13.h"
 
 /* func_801F2C1C */
-MATCH static void Area_FactoryEntranceGateRun(void) {
+MATCH static void Area_FactoryEntranceGateUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4624, SELF(Actor)->header.step);
 }
 
@@ -136,7 +136,7 @@ MATCH static void Area_FactoryEntranceDrawGate(void) {
 }
 
 /* func_801F33B4 */
-MATCH static void Area_FactoryEntrancePanelRun(void) {
+MATCH static void Area_FactoryEntrancePanelUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4624 + 0x20, SELF(Actor)->header.step);
 }
 

@@ -57,7 +57,7 @@ MATCH void WorldMap_DrawClouds(void) {
     g_WorldMapRegions[WorldMap_FindRegion() & BYTE_MASK].clouds();
 }
 
-MATCH void Actor_ScreenSpriteRun(void) {
+MATCH void Actor_ScreenSpriteUpdate(void) {
     g_ActorScreenSpriteModeHandlers[SELF(Actor)->header.mode]();
 }
 
@@ -115,7 +115,7 @@ MATCH void Actor_ScreenSpriteStart(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void Actor_ScreenSpriteTypeRun(void) {
+MATCH void Actor_ScreenSpriteTypeUpdate(void) {
     g_ActorScreenSpriteTypeHandlers[SELF(Actor)->vars[3]]();
 }
 
@@ -194,11 +194,11 @@ MATCH void Actor_ScreenSpriteEnd(void) {
     Actor_Clear();
 }
 
-MATCH void Actor_ScreenSpriteDriftRun(void) {
+MATCH void Actor_ScreenSpriteDriftUpdate(void) {
     g_ActorScreenSpriteDriftModeHandlers[SELF(Actor)->header.mode]();
 }
 
-MATCH void Actor_ScreenSpriteDriftTypeRun(void) {
+MATCH void Actor_ScreenSpriteDriftTypeUpdate(void) {
     Actor* work;
 
     g_ActorScreenSpriteDriftTypeHandlers[SELF(Actor)->vars[3]]();

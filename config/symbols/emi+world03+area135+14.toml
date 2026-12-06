@@ -5,14 +5,14 @@ UI_WindowDrawBoxOutline = { addr = 0x80159FA0, type = "func", source = "Draws th
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C0C = { addr = 0x801F2C0C, type = "Callback", size = 0x80, source = "The switch table of func_801F529C: 32 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C8C, type = "func", source = "dispatch table indexed by the actor header.mode" }
-Area_BlackShipMarkersRun = { addr = 0x801F3064, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipMarkersUpdate = { addr = 0x801F3064, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipMarkersPlaceFirst = { addr = 0x801F30A8, type = "func", source = "Places the markers at index 0, clears the timer and steps the mode in area135." }
 Area_BlackShipMarkersWait = { addr = 0x801F30E4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipMarkersStart = { addr = 0x801F3110, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipMarkersDraw = { addr = 0x801F3124, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipMarkersPlace = { addr = 0x801F32A0, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipMarkersDrawCross = { addr = 0x801F3308, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
-Area_BlackShipPanelRun = { addr = 0x801F344C, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipPanelUpdate = { addr = 0x801F344C, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipPanelStart = { addr = 0x801F3490, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipPanelOpen = { addr = 0x801F34BC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_DrawBlackShipPanel = { addr = 0x801F358C, type = "func", source = "panel box, message and two Area_BlackShipPanelDrawPiece calls" }
@@ -21,7 +21,7 @@ Area_BlackShipPanelDraw = { addr = 0x801F367C, type = "func", source = "Draws th
 Area_BlackShipPanelClose = { addr = 0x801F3700, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipPanelMessage = { addr = 0x801F37C4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipPanelDrawPiece = { addr = 0x801F3830, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
-Area_BlackShipGateRun = { addr = 0x801F3A78, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipGateUpdate = { addr = 0x801F3A78, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipGateStart = { addr = 0x801F3ABC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipGateWaitOpen = { addr = 0x801F3B28, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipGateLower = { addr = 0x801F3B88, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
@@ -47,14 +47,14 @@ Area_BlackShipBlockCellsOp = { addr = 0x801F4848, type = "func", source = "black
 Area_BlackShipFreeCellsOp = { addr = 0x801F4868, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipFreeCellsOnLeave = { addr = 0x801F4888, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipBranchOnOccupied = { addr = 0x801F48DC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
-Area_BlackShipQueueRun = { addr = 0x801F49A8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipQueueUpdate = { addr = 0x801F49A8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipQueueMoveY = { addr = 0x801F49EC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipQueueMoveX = { addr = 0x801F4B0C, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
-Area_BlackShipWalkRun = { addr = 0x801F4BD4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
-Area_BlackShipLiftRun = { addr = 0x801F4D88, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipWalkUpdate = { addr = 0x801F4BD4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipLiftUpdate = { addr = 0x801F4D88, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipLiftRise = { addr = 0x801F4DCC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipCameraLowerStep = { addr = 0x801F4E24, type = "func", source = "Lowers the camera height by 4 and rewinds the script cursor in area135." }
-Area_BlackShipSpawnRun = { addr = 0x801F4ED4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipSpawnUpdate = { addr = 0x801F4ED4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipSpawnSearchSpot = { addr = 0x801F4F18, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipSpawnAtLeader = { addr = 0x801F50B0, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipCellTrigger = { addr = 0x801F5130, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
@@ -68,12 +68,12 @@ Area_BlackShipIsInRange = { addr = 0x801F603C, type = "func", source = "Actor_Is
 Area_BlackShipTestPartyInZone = { addr = 0x801F60E0, type = "func", source = "true when a party member stands in the zone cells" }
 Area_BlackShipSetCameraTarget = { addr = 0x801F6168, type = "func", source = "Sets the camera speed from the low half of value and the scroll target to the party in area135." }
 Area_BlackShipOpenMessage = { addr = 0x801F61A8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
-g_AreaBlackShipMarkersModeHandlers = { addr = 0x801F6200, source = "table Area_BlackShipMarkersRun dispatches by its mode, step or sub-step index" }
-g_AreaBlackShipPanelModeHandlers = { addr = 0x801F6218, source = "table Area_BlackShipPanelRun dispatches by its mode, step or sub-step index" }
-g_AreaBlackShipGateStepHandlers = { addr = 0x801F6258, source = "table Area_BlackShipGateRun dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipMarkersModeHandlers = { addr = 0x801F6200, source = "table Area_BlackShipMarkersUpdate dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipPanelModeHandlers = { addr = 0x801F6218, source = "table Area_BlackShipPanelUpdate dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipGateStepHandlers = { addr = 0x801F6258, source = "table Area_BlackShipGateUpdate dispatches by its mode, step or sub-step index" }
 D_801F69AF = { addr = 0x801F69AF, type = "u8", size = 0x1, source = "The flag byte the scene event sets during the selection animation." }
-g_AreaBlackShipQueueHandlers = { addr = 0x801F6B34, source = "table Area_BlackShipQueueRun dispatches by its mode, step or sub-step index" }
-g_AreaBlackShipWalkHandlers = { addr = 0x801F6B40, source = "table Area_BlackShipWalkRun dispatches by its mode, step or sub-step index" }
-g_AreaBlackShipLiftHandlers = { addr = 0x801F6B48, source = "table Area_BlackShipLiftRun dispatches by its mode, step or sub-step index" }
-g_AreaBlackShipSpawnHandlers = { addr = 0x801F6B6C, source = "table Area_BlackShipSpawnRun dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipQueueHandlers = { addr = 0x801F6B34, source = "table Area_BlackShipQueueUpdate dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipWalkHandlers = { addr = 0x801F6B40, source = "table Area_BlackShipWalkUpdate dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipLiftHandlers = { addr = 0x801F6B48, source = "table Area_BlackShipLiftUpdate dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipSpawnHandlers = { addr = 0x801F6B6C, source = "table Area_BlackShipSpawnUpdate dispatches by its mode, step or sub-step index" }
 g_SceneActorSlot = { addr = 0x801F6BC0, source = "The spawned actor slot the scene event fills and steps." }

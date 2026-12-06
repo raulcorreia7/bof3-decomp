@@ -7,7 +7,7 @@ static u8   Area_GaistRunSparks(void);
 static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 offset);
 
 /* func_801F2C18 */
-MATCH static void Area_GaistSparksRun(void) {
+MATCH static void Area_GaistSparksUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F43B8 + 0x8, SELF(Actor)->header.mode);
 }
 
@@ -59,7 +59,7 @@ MATCH void func_801F2DB0(void) {
 }
 
 /* func_801F2DE4 */
-MATCH static void Area_GaistTilesRun(void) {
+MATCH static void Area_GaistTilesUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F43B8 + 0x18, SELF(Actor)->header.mode);
 }
 
@@ -349,7 +349,7 @@ MATCH static u8 Area_GaistRunSparks(void) {
 }
 
 /* func_801F3A38 */
-MATCH static void Area_GaistPulseRun(void) {
+MATCH static void Area_GaistPulseUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F43B8 + 0x30, SELF(Actor)->header.step);
 }
 

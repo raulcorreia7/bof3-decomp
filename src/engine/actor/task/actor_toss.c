@@ -94,7 +94,7 @@ MATCH void Actor_ClearSelf(void) {
 }
 
 /* func_8019B10C */
-MATCH void Actor_AnimOnceRun(void) {
+MATCH void Actor_AnimOnceUpdate(void) {
     g_ActorAnimOnceModeHandlers[SELF(Actor)->header.mode]();
 }
 
