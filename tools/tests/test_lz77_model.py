@@ -152,7 +152,9 @@ def harness(tmp_path_factory: pytest.TempPathFactory) -> Path:
     probe.write_text("int main(void) { return sizeof(void*) != 4; }\n")
     if (
         subprocess.run(
-            [gcc, "-m32", str(probe), "-o", str(work / "probe")], capture_output=True
+            [gcc, "-m32", str(probe), "-o", str(work / "probe")],
+            capture_output=True,
+            check=False,
         ).returncode
         != 0
     ):
@@ -182,6 +184,7 @@ def harness(tmp_path_factory: pytest.TempPathFactory) -> Path:
             capture_output=True,
             text=True,
             cwd=ROOT,
+            check=False,
         )
         assert built.returncode == 0, built.stderr
         objs.append(str(obj))
@@ -189,6 +192,7 @@ def harness(tmp_path_factory: pytest.TempPathFactory) -> Path:
         [gcc, "-m32", "-std=gnu89", "-w", str(main), *objs, "-o", str(exe)],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert built.returncode == 0, built.stderr
     return exe
@@ -201,6 +205,7 @@ def run(harness: Path, tmp: Path, packed: bytes, want: bytes) -> list[int]:
         [str(harness), str(tmp / "packed"), str(tmp / "want")],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert done.returncode == 0, done.stdout + done.stderr
     return [int(n) for n in done.stdout.split()]
@@ -221,7 +226,10 @@ def test_the_models_decode_random_entries_across_window_edges(
     ]:
         packed, plain = random_entry(rng, size)
         assert reference_decode(packed) == plain
-        states = [a + b for a, b in zip(states, run(harness, tmp_path, packed, plain))]
+        states = [
+            a + b
+            for a, b in zip(states, run(harness, tmp_path, packed, plain), strict=True)
+        ]
     assert all(states), f"a resume state was never reached: {states}"
 
 
@@ -230,7 +238,7 @@ def test_the_models_decode_retail_entries(harness: Path, tmp_path: Path) -> None
     cue = os.environ.get("BOF3_CUE")
     if not binary or not cue or not Path(cue).exists():
         pytest.skip("needs BOF3_BIN and BOF3_CUE (the disc)")
-    for mode, suffix in (("raw", "lz77"), ("modern", "bin")):
+    for mode in ("raw", "modern"):
         subprocess.run(
             [
                 binary,
