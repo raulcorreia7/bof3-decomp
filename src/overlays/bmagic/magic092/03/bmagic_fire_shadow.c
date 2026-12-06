@@ -1,6 +1,10 @@
 /* magic092: code that recurs in other battle magic overlays. */
 #include "magic092_03.h"
 
+static Callback s_BMagicFireblastSlotModeHandlers[];
+static Callback s_BMagicFireblastFlameStepHandlers[];
+static Callback s_BMagicFireblastGlowStepHandlers[];
+
 static void Effect_DrawFlameColumn(void);
 static void BMagic_FireblastDrawGlow(void);
 
@@ -45,12 +49,12 @@ MATCH void BMagic_FireblastDrawShadow(void) {
 
 /* func_801EF7FC */
 MATCH void BMagic_FireblastSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicFireblastSlotModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK(s_BMagicFireblastSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EF840 */
-MATCH void BMagic_FireblastFlameUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicFireblastFlameStepHandlers, SELF(PartyMember)->header.step);
+MATCH static void BMagic_FireblastFlameUpdate(void) {
+    SYS_DISPATCH_BYTE(s_BMagicFireblastFlameStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         Effect_DrawFlameColumn();
@@ -61,7 +65,7 @@ MATCH void BMagic_FireblastFlameUpdate(void) {
 #include "overlays/bmagic/shared/Effect_StartAtTarget.inc.c"
 
 /* func_801EF940 */
-MATCH void BMagic_FireblastFlameGrow(void) {
+MATCH static void BMagic_FireblastFlameGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(4, 0x11);
 }
 
@@ -72,12 +76,12 @@ MATCH void BMagic_FireblastFlameGrow(void) {
 /* func_801EFB04 */
 
 /* func_801F0260 */
-MATCH void BMagic_FireblastGlowUpdate(void) {
+MATCH static void BMagic_FireblastGlowUpdate(void) {
     PartyMember* work;
     u16          x;
     u16          y;
 
-    SYS_DISPATCH_BYTE(g_BMagicFireblastGlowStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicFireblastGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         work = SELF(PartyMember);
@@ -99,7 +103,7 @@ MATCH void BMagic_FireblastGlowUpdate(void) {
 #include "overlays/bmagic/shared/Effect_AppearAtTarget.inc.c"
 
 /* func_801F038C */
-MATCH void BMagic_FireblastGlowGrow(void) {
+MATCH static void BMagic_FireblastGlowGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(2, 0x10);
 }
 
@@ -139,8 +143,8 @@ MATCH static void BMagic_FireblastDrawGlow(void) {
 
 Callback g_BMagicFireblastTargetStepHandlers[4] = {BMagic_FireblastTargetSpawn, BMagic_FireblastTargetHit, Effect_StepOnOwnTickFlag, BMagic_FireblastTargetEnd};
 
-Callback g_BMagicFireblastSlotModeHandlers[2] = {BMagic_FireblastFlameUpdate, BMagic_FireblastGlowUpdate};
+static Callback s_BMagicFireblastSlotModeHandlers[2] = {BMagic_FireblastFlameUpdate, BMagic_FireblastGlowUpdate};
 
-Callback g_BMagicFireblastFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_FireblastFlameGrow, Effect_CountUpAndMarkBattler, Effect_CountDownByTwoEndAtOne};
+static Callback s_BMagicFireblastFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_FireblastFlameGrow, Effect_CountUpAndMarkBattler, Effect_CountDownByTwoEndAtOne};
 
-Callback g_BMagicFireblastGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_FireblastGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};
+static Callback s_BMagicFireblastGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_FireblastGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};
