@@ -296,4 +296,4 @@ MATCH static void func_801EFD84(void) {
     Area_AddGridActor();
 }
 
-StepHandlers4 g_BMagicThundrStrikeCopyStepHandlers = {{Effect_SetDuration, BMagic_ThundrStrikeCopyPlay, Effect_LowerTickerStepOnReady, Effect_End_801EFAD4}};
+const StepHandlers4 g_BMagicThundrStrikeCopyStepHandlers = {{Effect_SetDuration, BMagic_ThundrStrikeCopyPlay, Effect_LowerTickerStepOnReady, Effect_End_801EFAD4}};

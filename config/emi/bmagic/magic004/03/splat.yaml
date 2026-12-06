@@ -1,22 +1,21 @@
 sha1: a138df56d01dd6bd0cb126775445a031e1ba9508
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x18, .data, thundr_strike]
-      - [0x28, c, thundr_strike]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x1210
-    vram: 0x801EFE10
+    start: 0x18
+    vram: 0x801EEC18
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x18, .rodata, thundr_strike]
+      - [0x28, c, thundr_strike]
       - [0x1210, bin, D_801EFE10]
       - [0x1234, bin, g_BMagicThundrStrikePlaceAtActorStepHandlers]
       - [0x1240, bin, g_BMagicThundrStrikeHitCues]
