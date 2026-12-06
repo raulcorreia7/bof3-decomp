@@ -110,13 +110,13 @@ extern u8                 D_801D41BB;
 /* D_801D41BC */
 extern s16                g_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
 /* D_801D4204 */
-extern Callback           g_MasterOfferStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
+extern Callback           g_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
 /* D_801D421C */
-extern Callback           g_MasterEnrollStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
+extern Callback           g_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
 /* D_801D4240 */
-extern Callback           g_MasterQuitStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
+extern Callback           g_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
 /* D_801D4264 */
-extern Callback           g_MasterLessonStepHandlers[SISYOU_SUB5_HANDLER_COUNT];
+extern Callback           g_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT];
 /* D_801D4270 */
 extern u8                 g_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
 extern u8                 g_MenuMasterBannerLock;

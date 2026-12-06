@@ -44,6 +44,6 @@ g_PlCharSpawnedActorTurnModeHandlers = { addr = 0x801D0654, source = "table PlCh
 g_PlCharPecoRouteModeHandlers = { addr = 0x801D065C, source = "table PlChar_RunPecoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionModeHandlers = { addr = 0x801D0668, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionSubModeHandlers = { addr = 0x801D0670, source = "table of PlChar_RunPersonalActionSubMode" }
-g_PlCharFacingTurnSubModeHandlers = { addr = 0x801D0684, source = "table of PlChar_RunFacingTurnSubMode" }
+g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D0684, source = "table of PlChar_RunFacingTurnSubMode" }
 g_PlCharRouteModeHandlers = { addr = 0x801D0690, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801D069C, source = "table of PlChar_RunCharacterMode" }

@@ -33,7 +33,7 @@ Callback g_PlCharWalkInteractModeHandlers[3] = {PlChar_StartFacingInteract, PlCh
 
 Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
 
-Callback g_PlCharGarrFieldTaskModeHandlers[2] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
+Callback g_PlCharGarrFieldTaskStepHandlers[2] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
 
 Callback g_PlCharMomoRouteModeHandlers[3] = {PlChar_StartTurnMomo, PlChar_AdvanceFacingTurn, Actor_EndRoute};
 

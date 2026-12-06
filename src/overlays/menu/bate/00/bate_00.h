@@ -92,7 +92,7 @@ extern u8            D_801D8B48[];
 extern u8            D_801D8B4C[];
 extern u8            g_MenuPortraitAtlas[];
 /* D_801D8700 */
-extern Callback      g_MenuBateStep2StepHandlers[MENU_BATE_STEP2_COUNT];
+extern Callback      g_MenuBateStep2SubStepHandlers[MENU_BATE_STEP2_COUNT];
 extern u8            g_MenuCaptionIcon[];
 extern u8            g_MenuClockColon[];
 extern u8*           g_MenuCommandLabels[];

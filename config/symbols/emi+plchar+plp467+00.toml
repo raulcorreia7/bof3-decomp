@@ -38,7 +38,7 @@ g_PlCharReiRouteModeHandlers = { addr = 0x801D03AC, source = "table PlChar_RunRe
 g_PlCharPecoRouteModeHandlers = { addr = 0x801D03B8, source = "table PlChar_RunPecoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionModeHandlers = { addr = 0x801D03C4, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionSubModeHandlers = { addr = 0x801D03CC, source = "table of PlChar_RunPersonalActionSubMode" }
-g_PlCharFacingTurnSubModeHandlers = { addr = 0x801D03E0, source = "table of PlChar_RunFacingTurnSubMode" }
+g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D03E0, source = "table of PlChar_RunFacingTurnSubMode" }
 g_PlCharRyuAdultRouteModeHandlers = { addr = 0x801D03EC, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharWalkInteractModeHandlers = { addr = 0x801D03F8, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801D0404, source = "table of PlChar_RunCharacterRouteMode" }

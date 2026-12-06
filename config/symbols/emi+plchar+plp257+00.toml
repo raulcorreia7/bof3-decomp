@@ -29,7 +29,7 @@ PlChar_CheckFacingCell = { addr = 0x801CFD20, type = "func", source = "Returns 1
 PlChar_RunCharacterRouteMode = { addr = 0x801CFE54, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrRouteMode, PlChar_RunMomoRouteMode, PlChar_RunRyuAdultRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801CFE98, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrFieldTaskMode, PlChar_RunLinkSlotMode, PlChar_RunWalkInteractMode" }
 g_PlCharGarrRouteStepHandlers = { addr = 0x801CFEDC, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharGarrFieldTaskModeHandlers = { addr = 0x801CFEE8, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
+g_PlCharGarrFieldTaskStepHandlers = { addr = 0x801CFEE8, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
 g_PlCharMomoRouteModeHandlers = { addr = 0x801CFEF0, source = "table PlChar_RunMomoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharLinkSlotModeHandlers = { addr = 0x801CFEFC, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
 g_PlCharRyuAdultRouteModeHandlers = { addr = 0x801CFF08, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
