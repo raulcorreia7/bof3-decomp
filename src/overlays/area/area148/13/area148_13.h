@@ -36,7 +36,7 @@ extern u8                  D_801F6138[][3];
 /* D_801F6144 */
 extern PartyMemberMessages g_PartyMemberMessages[2];
 /* D_801F6160 */
-extern Callback            g_AreaLiftBeamHandlers[];
+extern Callback            g_AreaLiftBeamModeHandlers[];
 /* The trail step of each follower per walk phase, and the cell offset of a
  * trail step by facing block: one winding around the walking leader. */
 extern s8                  g_PartyTrailStep[10][2];

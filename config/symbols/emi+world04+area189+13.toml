@@ -28,5 +28,5 @@ Actor_ClearVelocity = { addr = 0x801F5F20, type = "func", source = "Zeroes the v
 Actor_ClearVelocity_801F5F20 = { addr = 0x801F5F20, type = "func", source = "Link-only name for the area189 copy of Actor_ClearVelocity; the engine copy at 0x801C5798 is visible to the area189 link too, so a draft cannot resolve the bare name.", alias = true }
 Area_DesertMapReadDirection = { addr = 0x801F5F3C, type = "func", source = "Returns the held direction and sets the script record; port routine as evidence" }
 Char_AddFatigue = { addr = 0x801F6024, type = "func", source = "Adds 1 to the fatigue of each of the seven g_Characters while it is below 9 and rebuilds that character's stats with Char_RebuildStats." }
-g_AreaDesertMapSkyHandlers = { addr = 0x801F6238, source = "table Area_DesertMapSkyRun dispatches by its mode, step or sub-step index" }
-g_AreaDesertMapLeaderHandlers = { addr = 0x801F62F4, source = "table Area_DesertMapLeaderRun dispatches by its mode, step or sub-step index" }
+g_AreaDesertMapSkyStepHandlers = { addr = 0x801F6238, source = "table Area_DesertMapSkyRun dispatches by its mode, step or sub-step index" }
+g_AreaDesertMapLeaderStepHandlers = { addr = 0x801F62F4, source = "table Area_DesertMapLeaderRun dispatches by its mode, step or sub-step index" }

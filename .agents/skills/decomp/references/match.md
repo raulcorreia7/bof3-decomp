@@ -91,6 +91,8 @@ match itself; [matching](../../../../docs/matching.md) is the full reference.
    - `if`/`else` with each arm assigning, not a default then an override: a value in `v1` where retail reuses `v0` (4).
    - a table lookup split into the row byte offset, the column, then the row pointer: `sched1` loads the table base after both indices (`func_801DECDC`). Take the byte pointer from the whole table, not its first row.
    - a record reached through its real member, not a cast or alias pointer: `cse` merges stores retail keeps apart (4).
+   - `lui t1; addiu t1,%lo(sym); addu a0,a1,t1` where the draft has the address in `a0`/`v0`: retail's symbol is a loop-hoisted pseudo that spilled and reload rematerialises it; index both arguments off one array (`&list[i]`, `&list[i - 1]`), not two aliases, so the loop pass sees two uses and hoists it (`Area_DrawGridActors`).
+   - a saved-register tie a plain pin cannot fix (a pinned set stays behind a call's argument moves): `FAKE_USE(x)` in the inner loop adds weighted uses and lifts x's priority (`Area_DrawGridActors`).
    - `FAKE_BARRIER()`, last: same registers, one load or store early or late (3). It orders memory accesses only.
    - a sound ID loaded before panel setup: a plain local still lets GCC sink the load; the `a0` argument pin and `FAKE_BARRIER()` preserve its order relative to the panel number (`Menu_SkillInkChooseCommand`).
    - a cached pad word with `FAKE_OPAQUE()` before masking it keeps the mask in the call delay slot; hiding a pointer after loading it preserves the same base across a call (`Battle_ChooseAbility`).

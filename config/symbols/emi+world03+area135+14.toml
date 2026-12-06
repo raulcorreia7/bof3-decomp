@@ -68,9 +68,9 @@ Area_BlackShipIsInRange = { addr = 0x801F603C, type = "func", source = "Actor_Is
 Area_BlackShipTestPartyInZone = { addr = 0x801F60E0, type = "func", source = "true when a party member stands in the zone cells" }
 Area_BlackShipSetCameraTarget = { addr = 0x801F6168, type = "func", source = "Sets the camera speed from the low half of value and the scroll target to the party in area135." }
 Area_BlackShipOpenMessage = { addr = 0x801F61A8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
-g_AreaBlackShipMarkersHandlers = { addr = 0x801F6200, source = "table Area_BlackShipMarkersRun dispatches by its mode, step or sub-step index" }
-g_AreaBlackShipPanelHandlers = { addr = 0x801F6218, source = "table Area_BlackShipPanelRun dispatches by its mode, step or sub-step index" }
-g_AreaBlackShipGateHandlers = { addr = 0x801F6258, source = "table Area_BlackShipGateRun dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipMarkersModeHandlers = { addr = 0x801F6200, source = "table Area_BlackShipMarkersRun dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipPanelModeHandlers = { addr = 0x801F6218, source = "table Area_BlackShipPanelRun dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipGateStepHandlers = { addr = 0x801F6258, source = "table Area_BlackShipGateRun dispatches by its mode, step or sub-step index" }
 D_801F69AF = { addr = 0x801F69AF, type = "u8", size = 0x1, source = "The flag byte the scene event sets during the selection animation." }
 g_AreaBlackShipQueueHandlers = { addr = 0x801F6B34, source = "table Area_BlackShipQueueRun dispatches by its mode, step or sub-step index" }
 g_AreaBlackShipWalkHandlers = { addr = 0x801F6B40, source = "table Area_BlackShipWalkRun dispatches by its mode, step or sub-step index" }

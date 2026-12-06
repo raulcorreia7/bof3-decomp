@@ -17,4 +17,4 @@ Area_PickSceneScript = { addr = 0x801F3818, type = "func", source = "picks the s
 Area_AnswerPickScript = { addr = 0x801F3CE4, type = "func", source = "armed selection picks the script variable value" }
 Area_AnswerDropIn = { addr = 0x801F3D14, type = "func", source = "answer starts the drop-in party setup and the scenario step" }
 D_801F3E60 = { addr = 0x801F3E60, type = "u16", alias = true, source = "Sound effect ids func_801F34FC plays in turn; inside the D_801F3D80 table." }
-g_AreaDragnierPanesHandlers = { addr = 0x801F3E68, source = "table Area_DragnierPanesRun dispatches by its mode, step or sub-step index" }
+g_AreaDragnierPanesModeHandlers = { addr = 0x801F3E68, source = "table Area_DragnierPanesRun dispatches by its mode, step or sub-step index" }

@@ -30,7 +30,7 @@ MATCH static void Area_BlackShipDrawShadeHalf(void) {
 
 /* func_801F2EEC */
 MATCH static void Area_BlackShipPulseRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipPulseHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipPulseModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2F30 */
@@ -45,7 +45,7 @@ MATCH void Area_BlackShipPulseStep(void) {
 
 /* func_801F30C8 */
 MATCH static void Area_BlackShipPulseReleaseRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipPulseReleaseHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipPulseReleaseModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F310C */
@@ -214,5 +214,5 @@ MATCH void GFX_DrawColorFan(void* position, s32 radius, s32 colors) {
     Area_DrawRadialLight(position, radius, colors, 5);
 }
 
-Callback g_AreaBlackShipPulseHandlers[2]        = {Area_BlackShipPulseStart, Area_BlackShipPulseStep};
-Callback g_AreaBlackShipPulseReleaseHandlers[2] = {Area_BlackShipPulseReleaseStart, Area_BlackShipPulseReleaseStep};
+Callback g_AreaBlackShipPulseModeHandlers[2]        = {Area_BlackShipPulseStart, Area_BlackShipPulseStep};
+Callback g_AreaBlackShipPulseReleaseModeHandlers[2] = {Area_BlackShipPulseReleaseStart, Area_BlackShipPulseReleaseStep};

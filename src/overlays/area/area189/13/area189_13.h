@@ -40,7 +40,7 @@ extern u8       D_801F6138[];
 /* The key-state word and its mask partner (gameui.h names it g_PadStates[0].pressed). */
 /* The state handler banks the step dispatchers index. */
 /* D_801F6238 */
-extern Callback g_AreaDesertMapSkyHandlers[];
+extern Callback g_AreaDesertMapSkyStepHandlers[];
 /* The x of the five edges between the four marker quads, and the bottom y at each edge. */
 extern u16      D_801F6240[];
 extern u8       D_801F624C[];
@@ -51,7 +51,7 @@ extern s8       D_801F6285[];
 extern u8       D_801F62F0[];
 
 /* D_801F62F4 */
-extern Callback g_AreaDesertMapLeaderHandlers[];
+extern Callback g_AreaDesertMapLeaderStepHandlers[];
 /* The eight-direction unit step table: the x and y words of the entry, 1/16 of a tile per unit. */
 extern Offset2  D_801F6308[];
 

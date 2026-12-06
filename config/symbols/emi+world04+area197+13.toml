@@ -27,6 +27,6 @@ Area_SkipScriptIfAdultRyu = { addr = 0x801F4124, type = "func", source = "Entry 
 Area_ChimeraEvent = { addr = 0x801F4164, type = "func", source = "event tail with the Chimera steps" }
 Area_MyriaChimeraStepHook = { addr = 0x801F41F4, type = "func", source = "starts the event when stepping on the marked cells of cell type 4" }
 g_AreaChimeraShardsModeHandlers = { addr = 0x801F431C, source = "routine table dispatched by Area_ChimeraShardsRun (Mode byte)" }
-g_AreaChimeraFloorHandlers = { addr = 0x801F4368, source = "table Area_ChimeraFloorRun dispatches by its mode, step or sub-step index" }
+g_AreaChimeraFloorStepHandlers = { addr = 0x801F4368, source = "table Area_ChimeraFloorRun dispatches by its mode, step or sub-step index" }
 g_PartyMemberMessages = { addr = 0x801F4A2C, size = 0x54, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }
 g_AreaSubStepHandlers = { addr = 0x801F4A80, source = "table of Area_RunSubStep" }

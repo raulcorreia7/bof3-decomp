@@ -19,6 +19,6 @@ Area_AngelTowerGarrFightPlaySound = { addr = 0x801F3BEC, type = "func", source =
 Area_AngelTowerGarrFightFadePaletteDown = { addr = 0x801F3C1C, type = "func", source = "Calls Area_AngelTowerGarrFightFadePalette with -8 in area085." }
 Area_AngelTowerGarrFightFadePalette = { addr = 0x801F3C3C, type = "func", source = "Copies the 0x80034400 palette to 0x80038400 with delta added to each colour in area085." }
 g_AreaGarrFightFlashModeHandlers = { addr = 0x801F3D2C, source = "routine table dispatched by Area_GarrFightFlashRun (Mode byte)" }
-g_AreaGarrFightBlinkHandlers = { addr = 0x801F3D40, source = "table Area_GarrFightBlinkRun dispatches by its mode, step or sub-step index" }
+g_AreaGarrFightBlinkModeHandlers = { addr = 0x801F3D40, source = "table Area_GarrFightBlinkRun dispatches by its mode, step or sub-step index" }
 D_801F3D4C = { addr = 0x801F3D4C, type = "u8", size = 0x24, source = "Holds the area actor scripts at D_801F3D2C+0x20.", alias = true }
 D_801F3D70 = { addr = 0x801F3D70, type = "Area085ScriptPick", size = 0xF, source = "Maps an actor script selector to its script id and start position at D_801F3D2C+0x44.", alias = true }

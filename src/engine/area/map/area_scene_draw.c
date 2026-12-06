@@ -98,8 +98,7 @@ MATCH void Area_DrawActors(void) {
 /* Draws every queued grid actor per scene layer. */
 /* FAKE: retail reserves four stack words no local explains; the pad restores its 0x58 frame. */
 /* func_8014BC70 */
-#ifdef NON_MATCHING
-NON_MATCHING void Area_DrawGridActors(void) {
+MATCH void Area_DrawGridActors(void) {
     s32  layer;
     u8   scene;
     u8   actor;
@@ -109,6 +108,7 @@ NON_MATCHING void Area_DrawGridActors(void) {
     s32  sum_a;
     s32  sum_b;
     s32  merged;
+    s32  before;
     s32  limit;
     s32  panel;
     s16  key;
@@ -122,7 +122,6 @@ NON_MATCHING void Area_DrawGridActors(void) {
     s8   rows;
     s8   row;
     s8   other;
-    s8   last;
     s32  lowest;
     s32  tpage;
     u32* packet_slot;
@@ -164,8 +163,7 @@ NON_MATCHING void Area_DrawGridActors(void) {
             Area_CellDrawLayer(scene);
         }
         if (g_AreaDrawFlags & AREA_DRAW_APPEND_AREA_PRIMITIVES) {
-            word   = (u32)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].head;
-            merged = word;
+            merged = (s32)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].head;
             if (merged != 0) {
                 u32** slot = &g_GfxOTHeads[g_AreaDrawMode];
                 u32*  head = *slot;
@@ -188,8 +186,8 @@ NON_MATCHING void Area_DrawGridActors(void) {
             packet      = packet_index;
             packet_slot = &g_AreaCellPackets[packet];
             rows        = 0;
-            merged      = actor_key < *(u16*)((u8*)packet_slot + 2);
-            while (merged || (packet == g_AreaCellPacketCount)) {
+            before      = actor_key < *(u16*)((u8*)packet_slot + 2);
+            while (before || (packet == g_AreaCellPacketCount)) {
                 obj = OBJ(actor);
                 key = *(u16*)(obj + 0x32);
                 if ((u8)(key >> 8) != layer) {
@@ -216,19 +214,15 @@ NON_MATCHING void Area_DrawGridActors(void) {
                     D_80147D0C[panel].depth     = *(s32*)(obj + 0x60) | WORD_SIGN_BIT;
                 }
                 actor += 1;
-                merged = OBJ_KEY(actor) < *(u16*)((u8*)packet_slot + 2);
+                FAKE_USE(actor); /* FAKE: raises actor over the row-sort bound so actor keeps s4; 17 rows without it. */
+                before = *(u16*)((u8*)packet_slot + 2) > OBJ_KEY(actor);
             }
-            row = 0;
-            if ((rows - 1) > 0) {
-                last = rows - 1;
-                do {
-                    for (other = last; other >= (row + 1); other--) {
-                        if ((s16)D_80147D08[other - 1].z < (s16)D_80147D08[other].z) {
-                            MATH_SwapVectors((Vec3S32*)&D_80147D08[other], (Vec3S32*)&D_80147CFC[other]);
-                        }
+            for (row = 0; row < (rows - 1); row++) {
+                for (other = rows - 1; other >= (row + 1); other--) {
+                    if ((s16)D_80147D08[other].z > (s16)D_80147D08[other - 1].z) {
+                        MATH_SwapVectors((Vec3S32*)&D_80147D08[other], (Vec3S32*)&D_80147D08[other - 1]);
                     }
-                    row++;
-                } while (row < (rows - 1));
+                }
             }
             row = 0;
             if (rows > 0) {
@@ -254,6 +248,3 @@ NON_MATCHING void Area_DrawGridActors(void) {
         scene += 1;
     } while (scene < 0x37U);
 }
-#else
-INCLUDE_ASM(Area_DrawGridActors);
-#endif
