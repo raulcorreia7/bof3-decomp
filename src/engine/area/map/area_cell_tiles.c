@@ -583,8 +583,7 @@ MATCH void Area_DrawQuad(ScenePart* parts, s32 origin_x, s32 origin_y) {
 }
 
 /* Draws the shadowed sprite pairs of the field object at obj, positioned from the (x, y) map cell. */
-#ifdef NON_MATCHING
-NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
+MATCH void func_8015642C(u8* obj, s32 x, s32 y) {
     s32 depth;
     s32 flag;
     s32 order;
@@ -592,22 +591,40 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
     s32 tpage;
     /* FAKE: the reused colour byte goes to global allocation after this block-local byte takes v0. */
     FAKE_REG(u8, shade, "v1");
-    u8  value;
-    s32 part;
-    s32 j;
-    s32 z;
-    /* FAKE: keeps the projection output base in s1 through RotTransPers3. */
-    FAKE_REG(s16*, screen, "s1");
+    s32       packet_size;
+    u8        value;
+    s32       part;
+    s32       j;
+    s32       z;
+    s16*      screen;
     POLY_FT4* prim;
     /* FAKE: puts the packet step before the V steps and the top step in the branch slot. */
     FAKE_REG(POLY_FT4*, p, "s0");
-    u8*  top;
-    u8*  bottom;
-    u8*  tops;
-    s32  base;
-    u16* row_x;
-    u16* row_y;
-    u16  vy;
+    u8* top;
+    u8* bottom;
+    u8* tops;
+    s32 base;
+    /* FAKE: keeps the halved corner index in v1 for the column calculation. */
+    FAKE_REG(s32, corner_pair, "v1");
+    s32 column_base;
+    /* FAKE: keeps the first table row in t1 so the scratchpad base takes t0. */
+    FAKE_REG(const u16*, row_x, "t1");
+    const u16* row_y;
+    /* FAKE: keeps the scratchpad Y sample in t0 before the vector stores. */
+    FAKE_REG(u16, vy, "t0");
+    u16      vx;
+    s32      sampled_z;
+    SVECTOR* corners;
+    s16*     scr;
+    /* FAKE: keeps the row byte offset in v1 for both table rows. */
+    FAKE_REG(s32, row_offset, "v1");
+    const u8* table;
+    s32*      cell;
+    u16       depth_delta;
+    s32       depth_offset;
+    SVECTOR*  vector_2;
+    SVECTOR*  vector_3;
+    SVECTOR*  vector_0;
 
     if ((*(u32*)obj >> 28) != 0) {
         order = 6;
@@ -617,64 +634,90 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
     index                             = (FIELD(u8, obj, 3u) & 0xF) - 1;
     *(s32*)(g_ScratchPad.cells.bytes) = (x - 0x81) << 7;
     g_ScratchPad.cells.words[1]       = (y - 0x80) << 7;
-    z                                 = (s16) - ((s16)Area_HeightSample((x - 1) << 0x10, y << 0x10) / 2);
-    screen                            = D_1F800034;
-    g_ScratchPad.cells.words[2]       = z;
-    vy                                = g_ScratchPad.cells.words[1];
-    g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = *(s32*)(g_ScratchPad.cells.bytes);
+    sampled_z                         = -((s16)Area_HeightSample((x - 1) << 0x10, y << 0x10) / 2);
+    vector_2                          = &g_ScratchPadVectors[2];
+    vector_3                          = vector_2 + 1;
+    vector_0                          = vector_2 - 2;
+    /* FAKE: finishes the three argument addresses before narrowing the sampled Z. */
+    FAKE_ORDER_FENCE();
+    screen                      = D_1F800034;
+    vx                          = g_ScratchPad.cells.halves[0];
+    vy                          = g_ScratchPad.cells.words[1];
+    depth_offset                = index * 2;
+    z                           = (s16)sampled_z;
+    g_ScratchPad.cells.words[2] = z;
+    g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = vx;
     g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = vy;
+    depth_delta                                           = *(u16*)((u8*)D_8017F880 + depth_offset);
     /* FAKE: keeps the vz pairs behind the vx and vy stores; pure C lifts them to the top of the block. */
     FAKE_BARRIER();
     g_ScratchPadVectors[1].vz = g_ScratchPadVectors[3].vz = z;
-    g_ScratchPadVectors[0].vz = g_ScratchPadVectors[2].vz = z - D_8017F880[index];
-    RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (s32*)screen, (s32*)(screen + 2), (s32*)(screen + 4), &depth, &flag);
+    g_ScratchPadVectors[0].vz = g_ScratchPadVectors[2].vz = z - depth_delta;
+    RotTransPers3(vector_2, vector_3, vector_0, (s32*)screen, (s32*)(screen + 2), (s32*)(screen + 4), &depth, &flag);
+    /* FAKE: keeps the cell index in s4 and the primitive base in s5. */
+    FAKE_USE(index);
     if (((u16)(screen[0] + 0x50) < 0x1E1U) && (D_1F800034[3] >= -0x14) && (D_1F800034[1] < 0x105)) {
-        for (part = 0; part < g_SpriteCellPartCounts[index]; part++) {
-            j      = 0;
-            tops   = (u8*)g_SpriteCellTopV;
-            base   = index * 2;
-            bottom = &((u8*)g_SpriteCellBottomV)[base];
-            prim   = (POLY_FT4*)g_GfxPrimCursor;
-            top    = (u8*)(base + tops);
-            for (p = prim; j < 2; p++, bottom++, top++, j++) {
-                SetPolyFT4(p);
-                SetShadeTex(p, 0);
-                p->x2 = D_1F800034[0];
-                p->y2 = D_1F800034[1];
-                p->x3 = D_1F800034[2];
-                p->y3 = D_1F800034[3];
-                value = ((u8*)g_SpriteCellLeftU)[index];
-                p->u0 = p->u2 = value;
-                value         = ((u8*)g_SpriteCellRightU)[index];
-                p->u1 = p->u3 = value;
-                value         = *top;
-                p->v0 = p->v1 = value;
-                shade         = *bottom;
-                value         = GFX_COLOR_NEUTRAL;
-                p->r0 = p->g0 = p->b0 = value;
-                p->v2 = p->v3 = shade;
-                p->clut       = (((u8*)g_SpriteCellCluts)[index] >> 4) | 0x78C0;
-                tpage         = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
-                p->tpage      = tpage;
-                GFX_AddPrim((u8)order, sizeof(POLY_FT4));
-            }
-            j     = 0;
-            row_x = (u16*)D_8017F7A8 + (base + index) * 2;
-            row_y = (u16*)D_8017F814 + (base + index) * 2;
-            /* FAKE: keeps base live through loop optimization so the row offsets stay in the part loop. */
-            z     = base;
-            for (; j < 4; j++) {
-                g_ScratchPadVectors[j].vx = row_x[part * 2 + (j >> 1)] + *(s32*)(g_ScratchPad.cells.bytes);
-                g_ScratchPadVectors[j].vy = row_y[part * 2 + (j >> 1)] + g_ScratchPad.cells.words[1];
-            }
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (s32*)&prim[0].x0, (s32*)&prim[0].x1, (s32*)&prim[1].x0,
-                          (s32*)&prim[1].x1, &depth, &flag);
+        part = 0;
+        if (part < g_SpriteCellPartCounts[index]) {
+            scr = D_1F800034;
+            do {
+                /* FAKE: a second set keeps the corner vector base out of the loop pass. */
+                corners = &g_ScratchPadVectors[0];
+                j       = 0;
+                tops    = (u8*)g_SpriteCellTopV;
+                base    = index * 2;
+                bottom  = &((u8*)g_SpriteCellBottomV)[base];
+                prim    = (POLY_FT4*)g_GfxPrimCursor;
+                top     = (u8*)(base + tops);
+                for (p = prim; j < 2; p++, bottom++, top++, j++) {
+                    /* FAKE: set in the pair loop, the size moves out twice and raises the loop pass's bar for the values after it. */
+                    packet_size = sizeof(POLY_FT4);
+                    SetPolyFT4(p);
+                    SetShadeTex(p, 0);
+                    p->x2 = scr[0];
+                    p->y2 = scr[1];
+                    p->x3 = scr[2];
+                    p->y3 = scr[3];
+                    value = ((u8*)g_SpriteCellLeftU)[index];
+                    p->u0 = p->u2 = value;
+                    value         = ((u8*)g_SpriteCellRightU)[index];
+                    p->u1 = p->u3 = value;
+                    value         = *top;
+                    p->v0 = p->v1 = value;
+                    shade         = *bottom;
+                    value         = GFX_COLOR_NEUTRAL;
+                    p->r0 = p->g0 = p->b0 = value;
+                    p->v2 = p->v3 = shade;
+                    p->clut       = (((u8*)g_SpriteCellCluts)[index] >> 4) | 0x78C0;
+                    tpage         = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
+                    p->tpage      = tpage;
+                    GFX_AddPrim((u8)order, packet_size);
+                }
+                j    = 0;
+                cell = g_ScratchPad.cells.words;
+                /* FAKE: the two barriers keep the scratchpad base, the first row and the column base in source order. */
+                FAKE_BARRIER();
+                table      = (const u8*)D_8017F7A8;
+                row_offset = (base + index) * 4;
+                row_x      = (const u16*)(row_offset + table);
+                FAKE_BARRIER();
+                column_base = part * 2;
+                table       = (const u8*)D_8017F814;
+                row_y       = (const u16*)(row_offset + table);
+                /* FAKE: a later use of base keeps the row offset in the part loop. */
+                z           = base;
+                for (; j < 4; j++) {
+                    corner_pair               = j >> 1;
+                    g_ScratchPadVectors[j].vx = row_x[column_base + corner_pair] + cell[0];
+                    g_ScratchPadVectors[j].vy = row_y[column_base + corner_pair] + cell[1];
+                }
+                corners = &g_ScratchPadVectors[0];
+                RotTransPers4(corners, corners + 1, corners + 2, corners + 3, (s32*)&prim[0].x0, (s32*)&prim[0].x1, (s32*)&prim[1].x0, (s32*)&prim[1].x1, &depth, &flag);
+                part++;
+            } while (part < g_SpriteCellPartCounts[index]);
         }
     }
 }
-#else
-INCLUDE_ASM(func_8015642C);
-#endif
 
 /* Builds the projected quad for one map cell's texture entry, stages the primitive, and appends it to the ordering table. */
 MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
