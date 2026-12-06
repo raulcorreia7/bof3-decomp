@@ -9,14 +9,14 @@ MATCH void UI_MessageUpdateChoiceInput(void) {
 
         g_UIPanelTasks[1].state = 3;
         g_UIPanelTasks[0].state = 1;
-        step                    = &g_UIMessageStep;
+        step                    = &g_UIMessageState.step;
         *step                   = *step + 1;
         return;
     }
     if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
         u8* step;
 
-        step  = &g_UIMessageStep;
+        step  = &g_UIMessageState.step;
         *step = *step + 2;
         return;
     }

@@ -12,7 +12,7 @@ MATCH void Area_DrawHUD(s16 x, s16 y) {
     GFX_AddDrawMode(tpage);
     Area_DrawHUDSprite((s16)x, (s16)y, 0);
 
-    type = Area_CellGetCode(g_AreaTargetCellX, g_AreaTargetCellY);
+    type = Area_CellGetCode(COORD_INT(g_AreaScrollTargetCoordX), COORD_INT(g_AreaScrollTargetCoordY));
     if ((u8)(type + 0x60) >= 2 && (u8)type != 0xAE && (g_Game.walk_flags & AREA_WALK_TRANSITION) == 0) {
         Area_DrawHUDSprite((s16)(x + 0x30), (s16)y, 1);
         for (i = 0; i < 6; i++) {
@@ -47,8 +47,8 @@ MATCH void Area_DrawHUD(s16 x, s16 y) {
         }
     }
 
-    if ((func_801B6610(g_AreaTargetCellX, g_AreaTargetCellY) & BYTE_MASK) || (g_Game.walk_flags & AREA_WALK_TRANSITION) || (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) == 0xC ||
-        (g_Game.flags & 0x4000)) {
+    if ((func_801B6610(COORD_INT(g_AreaScrollTargetCoordX), COORD_INT(g_AreaScrollTargetCoordY)) & BYTE_MASK) || (g_Game.walk_flags & AREA_WALK_TRANSITION) ||
+        (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) == 0xC || (g_Game.flags & 0x4000)) {
         Area_DrawHUDSprite((s16)(x + 0x30), (s16)(y + 0x18), 3);
     }
     Area_DrawGradientDiamond(x + 0x18, y + 0x18);

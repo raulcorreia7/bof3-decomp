@@ -10,7 +10,7 @@ MATCH void UI_MessageScrollChoice(void) {
     if ((*pad & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
         u8* step;
 
-        step  = &g_UIMessageStep;
+        step  = &g_UIMessageState.step;
         *step = *step + 1;
     }
     action = INPUT_REPEATED(*pad, (PADLup | PADLdown));

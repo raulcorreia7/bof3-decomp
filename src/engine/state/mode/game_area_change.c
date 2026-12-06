@@ -52,7 +52,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     }
 
     func_801BFF9C(entry_x, entry_y, (u32)entry_facing);
-    g_GameCellType = func_801A0348(g_AreaTargetCellX, g_AreaTargetCellY);
+    g_GameCellType = func_801A0348(COORD_INT(g_AreaScrollTargetCoordX), COORD_INT(g_AreaScrollTargetCoordY));
     Area_InitMapRenderer();
 
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];
@@ -98,7 +98,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
                     goto end;
                 Game_SetAreaEntry(0, entry_x, entry_y);
                 if (!(g_GameFlags & 0x800u) && !(g_AreaWalkFlags & AREA_WALK_MAP_LOADING))
-                    Area_CellSetPalette(g_AreaTargetCellX, g_AreaTargetCellY);
+                    Area_CellSetPalette(COORD_INT(g_AreaScrollTargetCoordX), COORD_INT(g_AreaScrollTargetCoordY));
             }
             size = g_PartySize;
             if (size >= 2u) {

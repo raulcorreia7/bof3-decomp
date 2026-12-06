@@ -12,8 +12,8 @@ MATCH static void Scene_Mode3Run(void) {
         case 0:
             *(u32*)g_ScriptVars = 0;
             Scene_SetupParty(6);
-            g_AreaScrollTargetX      = D_80145EC4;
-            g_AreaScrollTargetY      = D_80145EC8;
+            g_AreaScrollTargetX      = g_Game.members[0].pos.x.fixed;
+            g_AreaScrollTargetY      = g_Game.members[0].pos.y.fixed;
             g_AreaCameraSpeed        = g_RouteSpeedScale[4] << 3;
             g_ScenarioState.sub_step = 1;
             break;

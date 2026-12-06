@@ -31,7 +31,7 @@ MATCH void Game_BattleLoadPartySprites(void) {
         SND_SetBankLayout(1);
         flags = &g_Battle.outcome.options;
         if ((*flags & 0x1) == 0) {
-            coord_a  = (volatile u16*)&g_AreaTargetCellX;
+            coord_a  = (volatile u16*)&COORD_INT(g_AreaScrollTargetCoordX);
             index    = g_Battle.scroll_dir;
             *coord_a = *coord_a + s_BattleScrollCellSteps[index].x;
             dy       = s_BattleScrollCellSteps[index].y;
@@ -40,7 +40,7 @@ MATCH void Game_BattleLoadPartySprites(void) {
             g_AreaCameraSpeed       = 0x40;
             span                    = span - g_AreaCameraHeight;
             g_AreaCameraHeightDelta = span >> 4;
-            coord_b                 = (volatile u16*)&g_AreaTargetCellY;
+            coord_b                 = (volatile u16*)&COORD_INT(g_AreaScrollTargetCoordY);
             sum                     = *coord_b + dy;
             *coord_b                = sum;
         }

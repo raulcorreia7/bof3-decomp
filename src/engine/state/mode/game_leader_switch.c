@@ -119,7 +119,7 @@ MATCH void Game_LeaderSwitchGather(void) {
                 if ((ok & BYTE_MASK) && (placed & BYTE_MASK)) {
                     goto found;
                 }
-                if (!(func_801B1B2C(D_80145EC4, D_80145EC8, facing, SELF(PartyMember)->speed) & BYTE_MASK)) {
+                if (!(func_801B1B2C(g_Game.members[0].pos.x.fixed, D_80145EC8, facing, SELF(PartyMember)->speed) & BYTE_MASK)) {
                     goto next;
                 }
             } else if (!(func_801B1B2C(leader->pos.x.fixed, leader->pos.y.fixed, facing, member->speed) & BYTE_MASK)) {
@@ -233,7 +233,7 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
                     if ((ok & BYTE_MASK) && (placed & BYTE_MASK)) {
                         goto found;
                     }
-                    func_801B1B2C(D_80145EC4, D_80145EC8, SELF(PartyMember)->facing, SELF(PartyMember)->speed);
+                    func_801B1B2C(g_Game.members[0].pos.x.fixed, D_80145EC8, SELF(PartyMember)->facing, SELF(PartyMember)->speed);
                 } else {
                     func_801B1B2C(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, SELF(PartyMember)->facing, SELF(PartyMember)->speed);
                 }

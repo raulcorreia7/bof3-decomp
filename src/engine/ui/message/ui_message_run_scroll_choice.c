@@ -5,5 +5,5 @@ MATCH void UI_MessageUpdateScrollChoice(void) {
     StepHandlers6 handlers;
 
     handlers = g_UIMessageScrollStateStepHandlers;
-    handlers.steps[g_UIMessageStep]();
+    handlers.steps[g_UIMessageState.step]();
 }

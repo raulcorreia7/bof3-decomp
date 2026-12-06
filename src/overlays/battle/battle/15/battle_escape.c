@@ -86,9 +86,9 @@ MATCH void Battle_StartEscapeScroll(void) {
     g_BattleMessageState = 1;
     speed_offset         = g_Battle.scroll_dir * index;
     g_AreaCameraSpeed    = 0x20;
-    LOHU(g_AreaTargetCellX) += (s8)((u8*)g_BattleScrollDeltas)[speed_offset];
+    LOHU(COORD_INT(g_AreaScrollTargetCoordX)) += (s8)((u8*)g_BattleScrollDeltas)[speed_offset];
     value = ((u8*)g_BattleScrollDeltas)[speed_offset + 1];
-    LOHU(g_AreaTargetCellY) += (s8)value;
+    LOHU(COORD_INT(g_AreaScrollTargetCoordY)) += (s8)value;
     if (g_Battle.ui_step == 2) {
         g_AreaCameraHeightDelta = (TO_COORD((((s32 (*)(s32, s32))Area_HeightSample)(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed) - g_AreaCameraHeight)) >> 21);
     } else {
@@ -136,12 +136,12 @@ MATCH void Battle_ScrollEscapeOut(void) {
     if (g_AreaCameraMoving == 0) {
         index             = g_Battle.scroll_dir;
         g_AreaCameraSpeed = 0x80;
-        scroll_a          = &g_AreaTargetCellX;
+        scroll_a          = &COORD_INT(g_AreaScrollTargetCoordX);
         *scroll_a -= g_BattleScrollDeltas[index].x;
         ui_mode          = g_Battle.ui_mode;
         delta            = g_BattleScrollDeltas[index].y;
         g_Battle.ui_mode = ui_mode + 2;
-        scroll_b         = &g_AreaTargetCellY;
+        scroll_b         = &COORD_INT(g_AreaScrollTargetCoordY);
         *scroll_b -= delta;
     }
 }
@@ -157,12 +157,12 @@ MATCH void Battle_ScrollEscapeBack(void) {
     if (g_AreaCameraMoving == 0) {
         index             = g_Battle.scroll_dir;
         g_AreaCameraSpeed = 0x40;
-        scroll_a          = &g_AreaTargetCellX;
+        scroll_a          = &COORD_INT(g_AreaScrollTargetCoordX);
         *scroll_a += g_BattleScrollDeltas[index].x;
         counter          = g_Battle.ui_mode;
         delta            = g_BattleScrollDeltas[index].y;
         g_Battle.ui_mode = counter + 1;
-        scroll_b         = &g_AreaTargetCellY;
+        scroll_b         = &COORD_INT(g_AreaScrollTargetCoordY);
         *scroll_b += delta;
     }
 }

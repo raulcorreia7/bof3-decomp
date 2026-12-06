@@ -4,5 +4,5 @@
 MATCH void UI_MessageUpdateEnd(void) {
     void (*table[2])(void) = {UI_MessageWaitEndInput, UI_MessageConfirmWhenClosed};
 
-    table[g_UIMessageStep]();
+    table[g_UIMessageState.step]();
 }

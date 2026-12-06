@@ -385,10 +385,7 @@ extern s8                    g_CDState;
 extern s8                    D_8014648B;
 /* D_8014648C */
 extern s32                   g_CDSyncStatus;
-extern u16                   g_EmiStreamIdleFrames;
 /* D_80146492 */
-extern u16                   g_EmiSeekRetries;
-extern u8                    g_EmiStreamState;
 /* D_80146498 */
 extern u8                    g_EmiSyncResult[];
 extern volatile u8           g_EmiRingStates[];

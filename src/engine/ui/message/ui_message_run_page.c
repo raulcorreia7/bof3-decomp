@@ -4,5 +4,5 @@
 MATCH void UI_MessageUpdatePage(void) {
     void (*table[2])(void) = {UI_MessageWaitInput, func_8015102C};
 
-    table[g_UIMessageStep]();
+    table[g_UIMessageState.step]();
 }

@@ -410,9 +410,9 @@ MATCH static void Area_DesertMapSkyDraw(void) {
         }
     }
 
-    tx    = &g_AreaTargetCellX;
+    tx    = &COORD_INT(g_AreaScrollTargetCoordX);
     dist  = abs(*tx - 0x1780);
-    ty    = &g_AreaTargetCellY;
+    ty    = &COORD_INT(g_AreaScrollTargetCoordY);
     shade = 0xC0 - (dist + abs(*ty - 0x1380)) / 3;
     shade = MIN(0x80, shade);
     shade = MAX(0, shade);
@@ -490,7 +490,7 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
     Area_ReservePrimBytes(sizeof(TILE_1));
     Area_DesertMapSkyDrawTwinkle(tile);
 
-    cell_y   = g_AreaTargetCellY;
+    cell_y   = COORD_INT(g_AreaScrollTargetCoordY);
     tile     = GFX_CURSOR(TILE_1);
     y        = cell_y / 85 - 1;
     tile->y0 = y;
@@ -506,12 +506,12 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
     }
 
     dy = 0x1400;
-    dy -= g_AreaTargetCellY;
+    dy -= COORD_INT(g_AreaScrollTargetCoordY);
     dy   = abs(dy);
     tile = GFX_CURSOR(TILE_1);
     y    = dy * dy / 98304;
-    if ((g_AreaTargetCellX >> 8) >= 0xF) {
-        y = (g_AreaTargetCellX - 0xF00) / 25 + (s16)(y + 8);
+    if ((COORD_INT(g_AreaScrollTargetCoordX) >> 8) >= 0xF) {
+        y = (COORD_INT(g_AreaScrollTargetCoordX) - 0xF00) / 25 + (s16)(y + 8);
     } else {
         y = y + 8;
     }
@@ -519,7 +519,7 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
     if ((u16)y < 0x5A) {
         SetTile1(tile);
         PSX_SET_SEMI_TRANSPARENT(tile);
-        tile->x0 = (((g_AreaCameraAngle.vz - ANGLE_45) * 5) >> 4) + (g_AreaTargetCellY - 0x1480) / 17;
+        tile->x0 = (((g_AreaCameraAngle.vz - ANGLE_45) * 5) >> 4) + (COORD_INT(g_AreaScrollTargetCoordY) - 0x1480) / 17;
         tile->r0 = ((rand() + 0x80) & BYTE_MASK) * scale / 128;
         tile->g0 = ((rand() + 0x80) & BYTE_MASK) * scale / 128;
         tile->b0 = ((rand() + 0x80) & BYTE_MASK) * scale / 128;
@@ -527,16 +527,16 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
         Area_DesertMapSkyDrawTwinkle(tile);
     }
 
-    dx = abs(g_AreaTargetCellX - 0x1480);
-    dy = abs(g_AreaTargetCellY - 0x1380);
+    dx = abs(COORD_INT(g_AreaScrollTargetCoordX) - 0x1480);
+    dy = abs(COORD_INT(g_AreaScrollTargetCoordY) - 0x1380);
     dx = dx > 0x900 ? 0x900 : dx;
     dy = dy > 0x400 ? 0x400 : dy;
     dx = (0xD00 - (dx + dy)) / 43 + 0x14;
     dx = dx < 0x28 ? 0x28 : dx;
-    x  = g_AreaTargetCellX;
+    x  = COORD_INT(g_AreaScrollTargetCoordX);
     CLAMP_MIN(x, 0xB00);
     x  = x > 0x1E00 ? 0x1E00 : x;
-    cy = g_AreaTargetCellY;
+    cy = COORD_INT(g_AreaScrollTargetCoordY);
     CLAMP_MIN(cy, 0xF00);
     cy = cy > 0x1800 ? 0x1800 : cy;
     for (i = 0, step = 0, tile_y = dx; i < 3; i++) {

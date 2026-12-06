@@ -1,26 +1,26 @@
 #include "engine/slus/slus.h"
 
 /* One band: the marked_id fires when the work record's x and y both lie within `radius` of the target point (g_AreaTargetCellX, g_AreaTargetCellY). */
-#define SND_PROXIMITY_BAND(radius, table)              \
-    work   = g_Self;                                   \
-    x      = COORD_INT(work->pos.x);                   \
-    target = g_AreaTargetCellX;                        \
-    edge   = x + (radius);                             \
-    if (edge >= target) {                              \
-        edge = x - (radius);                           \
-        if (target >= edge) {                          \
-            y      = COORD_INT(work->pos.y);           \
-            target = g_AreaTargetCellY;                \
-            edge   = y + (radius);                     \
-            if (edge >= target) {                      \
-                edge = y - (radius);                   \
-                if (target >= edge) {                  \
-                    g_SndSEVolumeL = (table);          \
-                    g_SndSEVolumeR = (table);          \
-                    SND_SEPlay(marked_id & HALF_MASK); \
-                }                                      \
-            }                                          \
-        }                                              \
+#define SND_PROXIMITY_BAND(radius, table)                 \
+    work   = g_Self;                                      \
+    x      = COORD_INT(work->pos.x);                      \
+    target = COORD_INT(g_AreaScrollTargetCoordX);         \
+    edge   = x + (radius);                                \
+    if (edge >= target) {                                 \
+        edge = x - (radius);                              \
+        if (target >= edge) {                             \
+            y      = COORD_INT(work->pos.y);              \
+            target = COORD_INT(g_AreaScrollTargetCoordY); \
+            edge   = y + (radius);                        \
+            if (edge >= target) {                         \
+                edge = y - (radius);                      \
+                if (target >= edge) {                     \
+                    g_SndSEVolumeL = (table);             \
+                    g_SndSEVolumeR = (table);             \
+                    SND_SEPlay(marked_id & HALF_MASK);    \
+                }                                         \
+            }                                             \
+        }                                                 \
     }
 
 /* Raises the proximity marked_id selected by the active work area's distance from the target point. */
