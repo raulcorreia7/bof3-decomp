@@ -69,9 +69,7 @@ MATCH void BMagic_WallOfFireFlameGrow(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_FlameColumn.inc.c"
 
-
 /* func_801EF818 */
-
 
 /* func_801EFF74 */
 MATCH void BMagic_WallOfFireGlowUpdate(void) {
@@ -107,7 +105,6 @@ MATCH void BMagic_WallOfFireGlowGrow(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TickSteps.inc.c"
-
 
 /* func_801F01D0 */
 MATCH static void BMagic_WallOfFireDrawGlow(void) {

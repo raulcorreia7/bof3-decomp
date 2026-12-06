@@ -26,7 +26,6 @@ MATCH void BMagic_VigorActorStart(void) {
 
 /* func_801EF6A4 */
 
-
 static void Effect_SparkleDrawDisc(void);
 static void Effect_SparkleDrawRays(u16 angle, u16 radius);
 static void Effect_SparkleDrawWedges(u16 angle, u16 radius);
@@ -75,8 +74,6 @@ MATCH void BMagic_VigorSparkleSwayEnd(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SparkleDraw.inc.c"
-
-
 
 StepHandlers6 g_BMagicVigorRunStepHandlers = {
     {BMagic_VigorActorStart, Effect_ReplaceSlotPaletteFade, Effect_FadePaletteIn, Effect_NextStepUnderTickLimit, Effect_FadePoisonedBattlerPalette, Effect_EndRecovery}};

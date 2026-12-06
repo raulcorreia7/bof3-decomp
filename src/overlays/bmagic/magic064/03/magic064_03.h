@@ -8,7 +8,7 @@
 
 /* The twelve step callbacks at D_801EEC10, copied to the stack and indexed by the work state byte. */
 
-extern StepHandlers12 D_801EEC10;
+extern const StepHandlers12 D_801EEC10;
 
 /* The battle work image a party member's record begins with. */
 static inline BattleWorkImage* BMagic_MemberImage(PartyMember* member) {

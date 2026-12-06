@@ -357,7 +357,6 @@ MATCH void BMagic_SimoonShadowGrow(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TimerSteps.inc.c"
 
-
 /* func_801F04E0 */
 MATCH static void BMagic_SimoonDrawShadow(void) {
     POLY_G3* prim;

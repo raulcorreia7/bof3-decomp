@@ -16,5 +16,3 @@ static void Effect_SparkleDrawWedges(u16 angle, u16 radius);
 #include "overlays/bmagic/shared/Effect_SparkleSteps.inc.c"
 
 #include "overlays/bmagic/shared/Effect_SparkleDraw.inc.c"
-
-

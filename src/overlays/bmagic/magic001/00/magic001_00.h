@@ -11,10 +11,10 @@ u32  Battle_CopyCellPalette(void* record);
 /* func_800AFAB8 */
 void Battle_ClearCellPaletteEntry(void* record);
 
-extern StepHandlers11 D_801EEC10;
+extern const StepHandlers11 D_801EEC10;
 /* D_801EEC3C */
-extern StepHandlers3  g_BMagicNueStompJumpStepHandlers;
-extern Callback       D_801EEC48[];
+extern const StepHandlers3  g_BMagicNueStompJumpStepHandlers;
+extern const Callback       D_801EEC48[];
 
 static inline void BMagic_ClearWorkFlagsAndStep(void) {
     if (SELF(PartyMember)->param.timer == 0) {

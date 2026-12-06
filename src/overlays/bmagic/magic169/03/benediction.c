@@ -266,6 +266,3 @@ MATCH static void BMagic_BenedictionMoteLaunch(void) {
 #include "overlays/bmagic/shared/BMagic_RingSpread.inc.c"
 
 /* func_801EFCF4 */
-
-
-

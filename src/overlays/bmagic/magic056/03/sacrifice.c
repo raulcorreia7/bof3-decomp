@@ -224,7 +224,6 @@ MATCH void BMagic_SacrificeShadowGrow(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TimerSteps.inc.c"
 
-
 /* Draws the shadow disc of sixteen subtractive triangles behind the battlers round the effect point. */
 /* func_801EFC74 */
 MATCH static void BMagic_SacrificeDrawShadow(void) {

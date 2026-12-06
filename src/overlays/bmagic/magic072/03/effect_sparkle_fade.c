@@ -5,4 +5,3 @@
 
 /* func_801EF15C */
 #include "overlays/bmagic/shared/Effect_SparkleWaitFade.inc.c"
-

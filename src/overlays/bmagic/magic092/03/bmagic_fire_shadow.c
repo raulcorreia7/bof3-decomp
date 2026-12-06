@@ -69,9 +69,7 @@ MATCH void BMagic_FireblastFlameGrow(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_FlameColumn.inc.c"
 
-
 /* func_801EFB04 */
-
 
 /* func_801F0260 */
 MATCH void BMagic_FireblastGlowUpdate(void) {
@@ -107,7 +105,6 @@ MATCH void BMagic_FireblastGlowGrow(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TickSteps.inc.c"
-
 
 /* Draws the glow fan at the effect point. */
 /* func_801F04BC */

@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 #include "sys/exe.h"
 
-extern StepHandlers3 D_801EEC10;
+extern const StepHandlers3 D_801EEC10;
 
 extern Callback D_801F0104[];
 

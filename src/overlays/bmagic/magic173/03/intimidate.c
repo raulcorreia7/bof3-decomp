@@ -348,7 +348,6 @@ MATCH static void BMagic_IntimidateDrawStreakWide(void) {
 
 /* func_801F03A0 */
 
-
 /* func_801F0488 */
 MATCH static void BMagic_IntimidateImpactUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;

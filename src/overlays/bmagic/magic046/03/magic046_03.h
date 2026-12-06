@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepHandlers3 D_801EEC10;
+extern const StepHandlers3 D_801EEC10;
 
 extern StepHandlers3 D_801EEC1C;
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

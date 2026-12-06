@@ -8,11 +8,6 @@ static void BMagic_RingBandDraw(void);
 
 /* func_801EEFFC */
 
-
-
-
-
-
 /* func_801EF240 */
 MATCH static void BMagic_RingBandDraw(void) {
     POLY_GT4* prim;

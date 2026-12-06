@@ -4,7 +4,6 @@
 /* func_801EF814 */
 #include "overlays/bmagic/shared/BMagic_DrawDiscs.inc.c"
 
-
 static void BMagic_MeteorStrikeDrawFragment(void);
 static void BMagic_MeteorStrikeDrawRing(void);
 

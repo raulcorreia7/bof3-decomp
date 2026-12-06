@@ -44,4 +44,3 @@ MATCH static void BMagic_RingStart(void) {
 }
 
 #include "overlays/bmagic/shared/BMagic_RingLife.inc.c"
-

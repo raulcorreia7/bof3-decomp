@@ -149,8 +149,6 @@ MATCH static void BMagic_FlameBreathBeamWiden(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountUpSteps.inc.c"
 
-
-
 /* func_801EF324 */
 MATCH static void BMagic_FlameBreathBeamDrawTextured(void) {
     POLY_GT4* prim;
