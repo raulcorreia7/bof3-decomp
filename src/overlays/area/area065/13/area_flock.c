@@ -3,7 +3,7 @@
 #include "overlays/area/shared/Area_DrawHUDValue.h"
 
 /* func_801F41B0 */
-MATCH static void Area_RunMode_801F41B0(void) {
+MATCH static void Area_UpdateMode_801F41B0(void) {
     SYS_DISPATCH_BYTE(g_AreaFlockModeHandlers, SELF(Actor)->header.mode);
 }
 

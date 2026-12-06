@@ -36,7 +36,7 @@ Area_AnswerMasterFarewell_801F39D4 = { addr = 0x801F39D4, type = "func", source 
 Area_ClaimPartySlot1Type4 = { addr = 0x801F3A18, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot2Type4 = { addr = 0x801F3A98, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_RunSubStep = { addr = 0x801F3B18, type = "func", source = "dispatch table indexed by the actor unk_04" }
-Area_RunSubStep_801F3C2C = { addr = 0x801F3C2C, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_UpdateSubStep_801F3C2C = { addr = 0x801F3C2C, type = "func", source = "dispatch table indexed by the actor unk_04" }
 func_801F3CB0 = { addr = 0x801F3CB0, type = "func", source = "AREA_SLIDE_ACTOR_STEP macro" }
 Area_ClaimPartySlot1Type1 = { addr = 0x801F3D40, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot2Type1 = { addr = 0x801F3DC0, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }

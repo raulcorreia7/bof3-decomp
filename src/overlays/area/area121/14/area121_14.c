@@ -4,7 +4,7 @@
 #include "overlays/area/shared/UI_MessageClearOnCancel.h"
 
 /* func_801F2C3C */
-MATCH static void Area_SteelBeachRunCamera(void) {
+MATCH static void Area_SteelBeachUpdateCamera(void) {
     SYS_DISPATCH_BYTE(D_801F64E8 + 0x2CC, SELF(Actor)->vars[1]);
 }
 

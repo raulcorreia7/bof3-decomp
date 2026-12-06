@@ -8,7 +8,7 @@ static void Area_SteelBeachWalkLeaderStep(void);
 static u8   Area_StartTurn(s32 direction, s32 previous);
 
 /* func_801F4B00 */
-MATCH static void Area_RunStepGauge(void) {
+MATCH static void Area_UpdateStepGauge(void) {
     (*g_AreaStepGaugeStepHandlers[SELF(Actor)->header.step])();
     Area_UpdateRunGauge();
 }
@@ -99,7 +99,7 @@ MATCH static bool Area_TestViewInput_801F55EC(void) {
 #include "overlays/area/shared/Area_UpdateRunGauge.h"
 
 /* func_801F5918 */
-MATCH static void Area_RunMode_801F5918(void) {
+MATCH static void Area_UpdateMode_801F5918(void) {
     SYS_DISPATCH_BYTE(D_801F64E8 + 0x3BC, SELF(Actor)->header.mode);
 }
 

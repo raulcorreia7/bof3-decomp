@@ -75,7 +75,7 @@ MATCH void func_801F4238(void) {
 }
 
 /* func_801F45BC */
-MATCH static void Area_RunStepGauge(void) {
+MATCH static void Area_UpdateStepGauge(void) {
     u8* work = SELF(u8);
 
     ((Callback*)D_801F6B10)[FIELD(u8, work, 0x2u)]();
@@ -167,7 +167,7 @@ MATCH static bool Area_TestViewInput(void) {
 #include "overlays/area/shared/Area_UpdateRunGauge.h"
 
 /* func_801F53D4 */
-MATCH static void Area_RunMode_801F53D4(void) {
+MATCH static void Area_UpdateMode_801F53D4(void) {
     SYS_DISPATCH_BYTE(D_801F6B18, SELF(Actor)->header.mode);
 }
 

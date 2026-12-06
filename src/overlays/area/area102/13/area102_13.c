@@ -127,7 +127,7 @@ MATCH s32 func_801F3194(void) {
 }
 
 /* func_801F3264 */
-MATCH static void Area_RunStep_801F3264(void) {
+MATCH static void Area_UpdateStep_801F3264(void) {
     SYS_DISPATCH_BYTE(D_801F3948, SELF(Actor)->header.step);
 }
 
