@@ -1,6 +1,11 @@
 /* magic226: code that recurs in other battle magic overlays. */
 #include "magic226_03.h"
 
+static Callback s_BMagicMeteorStrikeSlotModeHandlers[];
+static s32      s_BMagicMeteorStrikeFragmentRiseSpeeds[];
+static Callback s_BMagicMeteorStrikeFragmentStepHandlers[];
+static Callback s_BMagicMeteorStrikeRingStepHandlers[];
+
 /* func_801EF814 */
 #include "overlays/bmagic/shared/BMagic_DrawDiscs.inc.c"
 
@@ -8,13 +13,13 @@ static void BMagic_MeteorStrikeDrawFragment(void);
 static void BMagic_MeteorStrikeDrawRing(void);
 
 /* func_801EFD84 */
-MATCH void BMagic_MeteorStrikeSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicMeteorStrikeSlotModeHandlers, mode, g_Self);
+MATCH static void BMagic_MeteorStrikeSlotUpdate(void) {
+    SYS_DISPATCH_TASK(s_BMagicMeteorStrikeSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EFDC8 */
-MATCH void BMagic_MeteorStrikeFragmentUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeFragmentStepHandlers, SELF(PartyMember)->header.step);
+MATCH static void BMagic_MeteorStrikeFragmentUpdate(void) {
+    SYS_DISPATCH_BYTE(s_BMagicMeteorStrikeFragmentStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         BMagic_MeteorStrikeDrawFragment();
@@ -23,7 +28,7 @@ MATCH void BMagic_MeteorStrikeFragmentUpdate(void) {
 
 /* Starts the meteor's arc. */
 /* func_801EFE48 */
-MATCH void BMagic_MeteorStrikeFragmentLaunch(void) {
+MATCH static void BMagic_MeteorStrikeFragmentLaunch(void) {
     s16* angle_cell;
     s32  phase;
 
@@ -34,7 +39,7 @@ MATCH void BMagic_MeteorStrikeFragmentLaunch(void) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 8)) * 24;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * 24;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-        SELF(PartyMember)->vars[2]     = g_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.timer & 0x3];
+        SELF(PartyMember)->vars[2]     = s_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.timer & 0x3];
         SELF(PartyMember)->vars[5]     = -(SELF(PartyMember)->vars[2] / 16);
         SELF(PartyMember)->unk_5E      = 16;
         SELF(PartyMember)->arg.count   = 32;
@@ -44,7 +49,7 @@ MATCH void BMagic_MeteorStrikeFragmentLaunch(void) {
 
 /* Moves the effect in a circle of radius 2 around its origin by the angle byte 0x0B, arcs it in z with its velocity, and relaunches the arc every 16 frames from the rise speed the ticker picks. */
 /* func_801EFF88 */
-MATCH void BMagic_MeteorStrikeFragmentRise(void) {
+MATCH static void BMagic_MeteorStrikeFragmentRise(void) {
     s16* angle_cell;
     s32  phase;
     u8   count;
@@ -60,7 +65,7 @@ MATCH void BMagic_MeteorStrikeFragmentRise(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        SELF(PartyMember)->vars[2]   = g_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.timer & 0x3];
+        SELF(PartyMember)->vars[2]   = s_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.timer & 0x3];
         SELF(PartyMember)->vars[5]   = -(SELF(PartyMember)->vars[2] / 8);
         SELF(PartyMember)->arg.count = 16;
         SELF(PartyMember)->header.step += 1;
@@ -69,7 +74,7 @@ MATCH void BMagic_MeteorStrikeFragmentRise(void) {
 
 /* Rocks the effect by the angle its ticker selects, drifts it along z by its velocity, and clears it when its counter runs out. */
 /* func_801F00B0 */
-MATCH void BMagic_MeteorStrikeFragmentFall(void) {
+MATCH static void BMagic_MeteorStrikeFragmentFall(void) {
     s16* angle_cell;
     s32  angle;
     s8   timer;
@@ -114,12 +119,12 @@ MATCH static void BMagic_MeteorStrikeDrawFragment(void) {
 }
 
 /* func_801F04D4 */
-MATCH void BMagic_MeteorStrikeRingUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicMeteorStrikeRingStepHandlers, BMagic_MeteorStrikeDrawRing);
+MATCH static void BMagic_MeteorStrikeRingUpdate(void) {
+    BMAGIC_DISPATCH_AND_DRAW(s_BMagicMeteorStrikeRingStepHandlers, BMagic_MeteorStrikeDrawRing);
 }
 
 /* func_801F055C */
-MATCH void BMagic_MeteorStrikeRingPlace(void) {
+MATCH static void BMagic_MeteorStrikeRingPlace(void) {
     PartyMember* src;
     PartyMember* dest;
     s32          z;
@@ -140,7 +145,7 @@ MATCH void BMagic_MeteorStrikeRingPlace(void) {
 }
 
 /* func_801F061C */
-MATCH void BMagic_MeteorStrikeRingRise(void) {
+MATCH static void BMagic_MeteorStrikeRingRise(void) {
     PartyMember* src;
     PartyMember* member;
     u8           count;
@@ -158,7 +163,7 @@ MATCH void BMagic_MeteorStrikeRingRise(void) {
 }
 
 /* func_801F068C */
-MATCH void BMagic_MeteorStrikeRingFade(void) {
+MATCH static void BMagic_MeteorStrikeRingFade(void) {
     PartyMember* battler;
     PartyMember* task;
 
@@ -244,10 +249,10 @@ u8 g_BMagicMeteorStrikeFragmentTints[4] = {0x60, 0x40, 0x20, 0x10};
 
 u8 D_801F0C5C[4] = {0x20, 0x24, 0x28, 0x2C};
 
-Callback g_BMagicMeteorStrikeSlotModeHandlers[2] = {BMagic_MeteorStrikeFragmentUpdate, BMagic_MeteorStrikeRingUpdate};
+static Callback s_BMagicMeteorStrikeSlotModeHandlers[2] = {BMagic_MeteorStrikeFragmentUpdate, BMagic_MeteorStrikeRingUpdate};
 
-s32 g_BMagicMeteorStrikeFragmentRiseSpeeds[4] = {3145728, 4194304, 2097152, 5242880};
+static s32 s_BMagicMeteorStrikeFragmentRiseSpeeds[4] = {3145728, 4194304, 2097152, 5242880};
 
-Callback g_BMagicMeteorStrikeFragmentStepHandlers[3] = {BMagic_MeteorStrikeFragmentLaunch, BMagic_MeteorStrikeFragmentRise, BMagic_MeteorStrikeFragmentFall};
+static Callback s_BMagicMeteorStrikeFragmentStepHandlers[3] = {BMagic_MeteorStrikeFragmentLaunch, BMagic_MeteorStrikeFragmentRise, BMagic_MeteorStrikeFragmentFall};
 
-Callback g_BMagicMeteorStrikeRingStepHandlers[3] = {BMagic_MeteorStrikeRingPlace, BMagic_MeteorStrikeRingRise, BMagic_MeteorStrikeRingFade};
+static Callback s_BMagicMeteorStrikeRingStepHandlers[3] = {BMagic_MeteorStrikeRingPlace, BMagic_MeteorStrikeRingRise, BMagic_MeteorStrikeRingFade};
