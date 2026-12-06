@@ -76,7 +76,7 @@ MATCH static void BMagic_EyeBeamFire(void) {
 }
 
 /* func_801EEF80 */
-MATCH void BMagic_EyeBeamShrink(void) {
+MATCH static void BMagic_EyeBeamShrink(void) {
     s16* radius;
     u8   timer;
 
@@ -186,7 +186,7 @@ MATCH static void BMagic_EyeBeamDrawSpiralSegment(Magic150SpanPair* pair) {
 
 /* Draws the beam along its path. */
 /* func_801EF4E0 */
-MATCH void BMagic_EyeBeamDrawPath(void) {
+MATCH static void BMagic_EyeBeamDrawPath(void) {
     s32 x;
     s32 step;
     u16 angle;
