@@ -12,7 +12,7 @@ g_BattleEffects = { addr = 0x801EC330, source = "Battle effect work records (str
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_BlitzTask = { addr = 0x801EEC04, type = "func", source = "Blitz effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EEFF8, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic012." }
-BMagic_BlitzBoltRun = { addr = 0x801EF03C, type = "func", source = "Blitz effect routine: bolt run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BlitzBoltUpdate = { addr = 0x801EF03C, type = "func", source = "Blitz effect routine: bolt run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BlitzBoltStart = { addr = 0x801EF080, type = "func", source = "Blitz effect routine: bolt start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BlitzBoltSeek = { addr = 0x801EF188, type = "func", source = "Blitz effect routine: bolt seek. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BlitzBoltBounce = { addr = 0x801EF3C4, type = "func", source = "Blitz effect routine: bolt bounce. Role read from the body, with the port's routine at the same address as evidence." }

@@ -11,7 +11,7 @@ BMagic_DivineBreathTask = { addr = 0x801EEC04, type = "func", source = "DivineBr
 BMagic_DivineBreathStart = { addr = 0x801EED04, type = "func", source = "DivineBreath effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEE60, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic125 (DivineBreath)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEEC0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic125." }
-BMagic_DivineBreathBeamRun = { addr = 0x801EEF04, type = "func", source = "Runs the beam's step handler and flickers its tint on even frames in magic125 (Divine Breath)." }
+BMagic_DivineBreathBeamUpdate = { addr = 0x801EEF04, type = "func", source = "Runs the beam's step handler and flickers its tint on even frames in magic125 (Divine Breath)." }
 BMagic_DivineBreathBeamPlace = { addr = 0x801EEFF8, type = "func", source = "After its delay puts the beam at the effect battler in magic125 (Divine Breath)." }
 Effect_RiseUntilTimerZero = { addr = 0x801EF148, type = "func", source = "Raises the effect by 0x20 per frame and counts byte 0x09 down; at zero decrements the battler's byte 0x0B and clears the actor." }
 Effect_SetActorMatrix = { addr = 0x801EF1A8, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic125 (DivineBreath)." }
@@ -21,7 +21,7 @@ BMagic_DivineBreathBeamWallRun = { addr = 0x801EF808, type = "func", source = "d
 BMagic_DivineBreathBurstWait = { addr = 0x801EF890, type = "func", source = "DivineBreath effect routine: burst wait. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathBurstShrink = { addr = 0x801EF960, type = "func", source = "DivineBreath effect routine: burst shrink. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectModeAt8 = { addr = 0x801EFB48, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 8." }
-BMagic_DivineBreathMoteRun = { addr = 0x801EFB8C, type = "func", source = "DivineBreath effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DivineBreathMoteUpdate = { addr = 0x801EFB8C, type = "func", source = "DivineBreath effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathMoteLaunch = { addr = 0x801EFCE4, type = "func", source = "DivineBreath effect routine: mote launch. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathMoteOrbit = { addr = 0x801EFE8C, type = "func", source = "Orbits the mote around its battler with a shrinking radius and releases the battler at the end in magic125 (Divine Breath)." }
 BMagic_DivineBreathMoteDrawStar = { addr = 0x801EFFC8, type = "func", source = "DivineBreath effect routine: mote draw star. Role read from the body, with the port's routine at the same address as evidence." }

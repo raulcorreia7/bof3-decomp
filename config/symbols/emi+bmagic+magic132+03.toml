@@ -17,7 +17,7 @@ BMagic_DoomBreathFade = { addr = 0x801EEEF4, type = "func", source = "DoomBreath
 Effect_RequestTargetOnTimerZero = { addr = 0x801EF03C, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x10) and advances header.mode (byte 0x01) in magic132 (Doom Breath)." }
 BMagic_DoomBreathEnd = { addr = 0x801EF0A4, type = "func", source = "DoomBreath effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EF114, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic132." }
-BMagic_DoomBreathOrbRun = { addr = 0x801EF158, type = "func", source = "DoomBreath effect routine: orb run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DoomBreathOrbUpdate = { addr = 0x801EF158, type = "func", source = "DoomBreath effect routine: orb run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DoomBreathOrbLaunch = { addr = 0x801EF200, type = "func", source = "DoomBreath effect routine: orb launch. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DoomBreathOrbGrow = { addr = 0x801EF388, type = "func", source = "DoomBreath effect routine: orb grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DoomBreathOrbShrink = { addr = 0x801EF3E0, type = "func", source = "DoomBreath effect routine: orb shrink. Role read from the body, with the port's routine at the same address as evidence." }
@@ -25,4 +25,4 @@ BMagic_DoomBreathOrbEnd = { addr = 0x801EF44C, type = "func", source = "DoomBrea
 BMagic_DoomBreathOrbDrawStream = { addr = 0x801EF5B0, type = "func", source = "DoomBreath effect routine: orb draw stream. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DoomBreathOrbDrawGlow = { addr = 0x801EF914, type = "func", source = "DoomBreath effect routine: orb draw glow. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFD58, source = "Handlers of magic132 (Doom Breath), run by header.mode (byte 0x01)." }
-g_BMagicDoomBreathOrbStepHandlers = { addr = 0x801EFD5C, source = "table BMagic_DoomBreathOrbRun dispatches by its mode, step or sub-step index" }
+g_BMagicDoomBreathOrbStepHandlers = { addr = 0x801EFD5C, source = "table BMagic_DoomBreathOrbUpdate dispatches by its mode, step or sub-step index" }

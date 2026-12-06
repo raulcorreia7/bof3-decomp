@@ -84,7 +84,7 @@ static void BMagic_CelerityAuraDrawSpokes();
 static void BMagic_CelerityAuraDrawRing(void);
 
 /* func_801EF508 */
-MATCH void BMagic_CelerityAuraRun(void) {
+MATCH void BMagic_CelerityAuraUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicCelerityAuraStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
@@ -235,6 +235,6 @@ MATCH void func_801EFE74(void) {
     }
 }
 
-Callback g_BMagicEffectModeHandlers[2]       = {BMagic_CelerityAuraRun, BMagic_DispatchEffectStepAt5};
+Callback g_BMagicEffectModeHandlers[2]       = {BMagic_CelerityAuraUpdate, BMagic_DispatchEffectStepAt5};
 Callback g_BMagicCelerityAuraStepHandlers[9] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero,   Effect_CountDownAndStep, Effect_LaunchFromRing, func_801EFD80,
                                                 func_801EFE74,         BMagic_SteroidsSpikeSpin,       BMagic_SteroidsSpikeOrbit};

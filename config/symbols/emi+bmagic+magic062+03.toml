@@ -23,7 +23,7 @@ BMagic_CelerityEnd = { addr = 0x801EF2A0, type = "func", source = "Celerity effe
 BMagic_CelerityAddStat = { addr = 0x801EF2F0, type = "func", source = "Adds the ability's power to one stat byte of the target's record, clamped to the range, in magic062 (Celerity)." }
 Effect_SetActorMatrix = { addr = 0x801EF414, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic062 (Celerity)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF4C4, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic062." }
-BMagic_CelerityAuraRun = { addr = 0x801EF508, type = "func", source = "Runs the aura's step handler and draws its spokes and ring in the actor matrix in magic062 (Celerity)." }
+BMagic_CelerityAuraUpdate = { addr = 0x801EF508, type = "func", source = "Runs the aura's step handler and draws its spokes and ring in the actor matrix in magic062 (Celerity)." }
 Effect_CountUpAndStep = { addr = 0x801EF588, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic062 (Celerity)." }
 Effect_StepWhileTickUnderThree = { addr = 0x801EF5D8, type = "func", source = "Advances header.step (byte 0x02) while the ticker (byte 0x0B) of g_BattleEffectBattler is under 3 in magic062 (Celerity)." }
 Effect_TickOnTimerZero = { addr = 0x801EF61C, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic062 (Celerity)." }
@@ -37,4 +37,4 @@ BMagic_SteroidsSpikeOrbit = { addr = 0x801F00EC, type = "func", source = "Draws 
 BMagic_SteroidsSpikeDraw = { addr = 0x801F026C, type = "func", source = "Draws the spike star as Gouraud triangles with 16 depths in magic062 (Celerity)." }
 BMagic_SteroidsSpikeDrawGlow = { addr = 0x801F0910, type = "func", source = "Draws eight additive glow triangles shaded by the argument and the variant's colour in magic062 (Celerity)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0C10, source = "Handlers of magic062 (Celerity), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-g_BMagicCelerityAuraStepHandlers = { addr = 0x801F0C18, source = "Handlers that BMagic_CelerityAuraRun runs by the step byte (header.step) in magic062." }
+g_BMagicCelerityAuraStepHandlers = { addr = 0x801F0C18, source = "Handlers that BMagic_CelerityAuraUpdate runs by the step byte (header.step) in magic062." }

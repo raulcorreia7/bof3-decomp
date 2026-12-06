@@ -16,19 +16,19 @@ BMagic_EvilEyeTask = { addr = 0x801EEC04, type = "func", source = "EvilEye effec
 BMagic_EvilEyeStart = { addr = 0x801EEC5C, type = "func", source = "Mode 0 start of magic044 (Evil Eye): takes the effect battler's facing, copies the palette and spawns the beam." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEDA0, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic044 (Evil Eye)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEE00, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic044." }
-BMagic_EvilEyeBeamRun = { addr = 0x801EEE44, type = "func", source = "Runs the beam's step handler and draws the thin or wide beam by its variant in magic044 (Evil Eye)." }
+BMagic_EvilEyeBeamUpdate = { addr = 0x801EEE44, type = "func", source = "Runs the beam's step handler and draws the thin or wide beam by its variant in magic044 (Evil Eye)." }
 BMagic_EvilEyeBeamAim = { addr = 0x801EEEFC, type = "func", source = "Takes the facing and heading from the source and the target battler for the beam in magic044 (Evil Eye)." }
 BMagic_EvilEyeBeamTrail = { addr = 0x801EF320, type = "func", source = "EvilEye effect routine: beam trail. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_EndTrail = { addr = 0x801EF478, type = "func", source = "Clears the trail, counts the timer down, and finishes the effect at zero." }
 BMagic_EvilEyeBeamDrawThin = { addr = 0x801EF4E0, type = "func", source = "EvilEye effect routine: beam draw thin. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EvilEyeBeamDrawWide = { addr = 0x801EFA4C, type = "func", source = "EvilEye effect routine: beam draw wide. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_RecordTrail = { addr = 0x801F02A0, type = "func", source = "Records the current battle magic trail position." }
-BMagic_EvilEyeSparkRun = { addr = 0x801F0478, type = "func", source = "Runs the spark's step handler and draws it once it has a flag and a step in magic044 (Evil Eye)." }
+BMagic_EvilEyeSparkUpdate = { addr = 0x801F0478, type = "func", source = "Runs the spark's step handler and draws it once it has a flag and a step in magic044 (Evil Eye)." }
 BMagic_EvilEyeSparkStart = { addr = 0x801F04F0, type = "func", source = "EvilEye effect routine: spark start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EvilEyeSparkGrow = { addr = 0x801F05AC, type = "func", source = "EvilEye effect routine: spark grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EvilEyeSparkFade = { addr = 0x801F0638, type = "func", source = "EvilEye effect routine: spark fade. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EvilEyeSparkDraw = { addr = 0x801F06D8, type = "func", source = "EvilEye effect routine: spark draw. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0A14, source = "Handlers of magic044 (Evil Eye), run by header.mode (byte 0x01)." }
-g_BMagicEvilEyeBeamStepHandlers = { addr = 0x801F0A1C, source = "Handlers that BMagic_EvilEyeBeamRun runs by the step byte (header.step) in magic044." }
-g_BMagicEvilEyeSparkStepHandlers = { addr = 0x801F0A2C, source = "Handlers that BMagic_EvilEyeSparkRun runs by the step byte (header.step) in magic044." }
+g_BMagicEvilEyeBeamStepHandlers = { addr = 0x801F0A1C, source = "Handlers that BMagic_EvilEyeBeamUpdate runs by the step byte (header.step) in magic044." }
+g_BMagicEvilEyeSparkStepHandlers = { addr = 0x801F0A2C, source = "Handlers that BMagic_EvilEyeSparkUpdate runs by the step byte (header.step) in magic044." }
 BMagic_Trail = { addr = 0x801F0A38, source = "Trail points of the magic044 effect, one x and y per trail slot and step, shifted each frame by BMAGIC_SHIFT_TRAIL." }

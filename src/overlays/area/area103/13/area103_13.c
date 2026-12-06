@@ -8,7 +8,7 @@ static void Area_ColumnDrawRing(s32 radius);
 static u8   Area_FindTaggedPartySlot(void);
 
 /* func_801F2C04 */
-MATCH static s32 Area_ZubloSpiralRun(void) {
+MATCH static s32 Area_ZubloSpiralUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F5934, SELF(Actor)->header.mode);
 }
 
@@ -225,7 +225,7 @@ MATCH static void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 r
 }
 
 /* func_801F36D4 */
-MATCH static void Area_ZubloRingRun(void) {
+MATCH static void Area_ZubloRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaZubloRingModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -339,7 +339,7 @@ MATCH static void Area_ZubloDrawRing(void) {
 }
 
 /* func_801F3BD0 */
-MATCH static void Area_ZubloSceneRun(void) {
+MATCH static void Area_ZubloSceneUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaZubloSceneStepHandlers, SELF(Actor)->header.step);
 }
 

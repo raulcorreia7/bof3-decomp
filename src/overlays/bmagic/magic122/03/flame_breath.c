@@ -71,7 +71,7 @@ MATCH static void BMagic_FlameBreathStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEEA0 */
-MATCH static void BMagic_FlameBreathBeamRun(void) {
+MATCH static void BMagic_FlameBreathBeamUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicFlameBreathBeamStepHandlers, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {

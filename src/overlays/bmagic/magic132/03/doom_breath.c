@@ -77,7 +77,7 @@ static void BMagic_DoomBreathOrbDrawStream(void);
 static void BMagic_DoomBreathOrbDrawGlow(void);
 
 /* func_801EF158 */
-MATCH static void BMagic_DoomBreathOrbRun(void) {
+MATCH static void BMagic_DoomBreathOrbUpdate(void) {
     g_BMagicDoomBreathOrbStepHandlers[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if (SELF(PartyMember)->header.step >= 2) {

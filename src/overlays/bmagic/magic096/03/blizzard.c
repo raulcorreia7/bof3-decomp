@@ -55,7 +55,7 @@ MATCH static void BMagic_BlizzardHit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEEE4 */
-MATCH void BMagic_BlizzardShardRun(void) {
+MATCH void BMagic_BlizzardShardUpdate(void) {
     StepHandlers5 handlers = D_801EEC10;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

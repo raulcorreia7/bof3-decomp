@@ -56,7 +56,7 @@ MATCH void BMagic_HolocaustStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEFC4 */
-MATCH void BMagic_HolocaustBeamRun(void) {
+MATCH void BMagic_HolocaustBeamUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicHolocaustBeamStepHandlers, SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.timer += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -291,7 +291,7 @@ MATCH static void BMagic_DispatchEffectModeAt5(void) {
 }
 
 /* func_801EFF84 */
-MATCH void BMagic_HolocaustSparkRun(void) {
+MATCH void BMagic_HolocaustSparkUpdate(void) {
     s32 tpage;
 
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);

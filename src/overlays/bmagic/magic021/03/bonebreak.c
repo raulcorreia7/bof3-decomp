@@ -64,7 +64,7 @@ MATCH static void BMagic_BonebreakStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF020 */
-MATCH static void BMagic_BonebreakRunStep(void) {
+MATCH static void BMagic_BonebreakUpdateStep(void) {
     StepHandlers6 handlers;
 
     handlers = D_801EEC10;
@@ -139,7 +139,7 @@ MATCH static void Effect_End(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.h"
 
 /* func_801EF578 */
-MATCH static void BMagic_BonebreakMoteRun(void) {
+MATCH static void BMagic_BonebreakMoteUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicBonebreakMoteHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();

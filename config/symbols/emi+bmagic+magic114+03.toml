@@ -35,7 +35,7 @@ BMagic_FireWhipBeamFade = { addr = 0x801EFFB0, type = "func", source = "FireWhip
 BMagic_FireWhipDrawBeamOver = { addr = 0x801F0004, type = "func", source = "beam quads on the over-battlers layer" }
 BMagic_FireWhipDrawBeamBehind = { addr = 0x801F04D4, type = "func", source = "beam quads on the behind-battlers layer" }
 BMagic_FireWhipDrawBeamGlow = { addr = 0x801F093C, type = "func", source = "FireWhip effect routine: draw beam glow. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_FireWhipRunScript = { addr = 0x801F0D08, type = "func", source = "runs the script step with the battle script table" }
+BMagic_FireWhipUpdateScript = { addr = 0x801F0D08, type = "func", source = "runs the script step with the battle script table" }
 BMagic_FireWhipInitActor = { addr = 0x801F0D6C, type = "func", source = "Fills the actor's sprite fields (sheet 0x1D, palette 0x1A, facing flip) for the whip in magic114 (Fire Whip)." }
 BMagic_FireWhipAnimStep = { addr = 0x801F0E4C, type = "func", source = "steps the script animation, resets the effect at its end" }
 BMagic_FireWhipSetRaysMatrix = { addr = 0x801F0E90, type = "func", source = "Pushes the rays' rotation and position as the GTE matrix in magic114 (Fire Whip)." }

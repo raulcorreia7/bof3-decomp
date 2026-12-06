@@ -48,7 +48,7 @@ MATCH static void BMagic_DivineBreathStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEF04 */
-MATCH void BMagic_DivineBreathBeamRun(void) {
+MATCH void BMagic_DivineBreathBeamUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 2), step, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x1) == 0) {
@@ -262,7 +262,7 @@ MATCH static void BMagic_DispatchEffectModeAt8(void) {
 }
 
 /* func_801EFB8C */
-MATCH void BMagic_DivineBreathMoteRun(void) {
+MATCH void BMagic_DivineBreathMoteUpdate(void) {
     s32 tpage;
 
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 9), SELF(PartyMember)->header.step);
@@ -392,5 +392,5 @@ MATCH static void BMagic_DivineBreathMoteDrawRing(void) {
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
 
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_DivineBreathBeamRun, BMagic_DivineBreathBeamWallRun, BMagic_DivineBreathBeamPlace, Effect_Rise, Effect_RiseUntilTimerZero};
-Callback D_801F05EC[6] = {BMagic_DivineBreathBurstWait, BMagic_DivineBreathBurstShrink, func_801EFAB0, BMagic_DivineBreathMoteRun, BMagic_DivineBreathMoteLaunch, BMagic_DivineBreathMoteOrbit};
+Callback g_BMagicEffectModeHandlers[5] = {BMagic_DivineBreathBeamUpdate, BMagic_DivineBreathBeamWallRun, BMagic_DivineBreathBeamPlace, Effect_Rise, Effect_RiseUntilTimerZero};
+Callback D_801F05EC[6] = {BMagic_DivineBreathBurstWait, BMagic_DivineBreathBurstShrink, func_801EFAB0, BMagic_DivineBreathMoteUpdate, BMagic_DivineBreathMoteLaunch, BMagic_DivineBreathMoteOrbit};
