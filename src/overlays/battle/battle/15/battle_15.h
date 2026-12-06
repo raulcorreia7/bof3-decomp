@@ -415,8 +415,10 @@ extern Callback    g_BattleJumpAttackModeHandlers[7];
 extern Callback    D_800B50CC[2];
 /* D_800B50D4 */
 extern Callback    g_BattleUpdateAfterimageModeHandlers[2];
-extern u8          D_800B50DC[];
-extern u8          D_800B50E4[];
+/* D_800B50DC */
+extern u8          g_BattleLearnOdds[];
+/* D_800B50E4 */
+extern u8          g_BattleLearnOddsPeco[];
 extern u16         D_800B50EC[][7];
 /* D_800B5108 */
 extern Callback    g_BattleLoadScriptedEncounterHandlers[];

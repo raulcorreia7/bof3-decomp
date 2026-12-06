@@ -637,7 +637,7 @@ typedef enum BattlerDamageFlags {
     BATTLER_DAMAGE_COMMAND_ENTERED     = 1 << 0,
     BATTLER_DAMAGE_DEFENDING           = 1 << 1,
     BATTLER_DAMAGE_WILLPOWER_SURVIVED  = 1 << 2,
-    BATTLER_DAMAGE_UNK_3               = 1 << 3,
+    BATTLER_DAMAGE_LEARNING            = 1 << 3, /* picked to learn the ability the active battler used */
     BATTLER_DAMAGE_UNK_4               = 1 << 4,
     BATTLER_DAMAGE_UNK_5               = 1 << 5,
     BATTLER_DAMAGE_TAKEN               = 1 << 6,

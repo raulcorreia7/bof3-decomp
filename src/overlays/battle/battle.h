@@ -219,7 +219,8 @@ u8                Battle_PickRandomEnemySlot(void);
 s32               func_800A99AC(void);
 s32               func_800A9A84(void);
 s32               func_800A9B44(void);
-s32               func_800AA8FC(void);
+/* func_800AA8FC */
+s32               Battle_LearnSkill(void);
 void              Battle_PlayActionSound(void);
 void              func_800AD69C(void);
 void              func_800AD9CC(void);

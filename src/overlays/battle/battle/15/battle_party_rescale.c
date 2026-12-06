@@ -2,8 +2,8 @@
 #include "battle_15.h"
 
 static void Battle_RescalePanel(Character* rec, s32 slot);
-static bool Battle_SlotTargetsActive(s32 slot);
-static bool func_800AA7A0(u8 slot);
+static bool Battle_RollLearn(s32 slot);
+static bool Battle_RollCantLearn(u8 slot);
 static u32  Battle_HasLearnedAbility(u32 bit_index);
 static bool Battle_SkillListFull(s32 battler_index);
 
@@ -131,7 +131,8 @@ MATCH static void Battle_RescalePanel(Character* rec, s32 slot) {
 /* The header mode byte the picked slot's work record carries. */
 #define BATTLE_PICKED_SLOT_MODE 0xA
 
-MATCH s32 func_800AA368(void) {
+/* func_800AA368 */
+MATCH s32 Battle_PickLearner(void) {
     u8            candidates[BATTLE_PARTY_CHARACTERS_COUNT];
     u8            count;
     u8            slot;
@@ -149,12 +150,12 @@ MATCH s32 func_800AA368(void) {
     if (active & 0xC0) {
         for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
             if (mask != 0) {
-                if ((u8)Battle_SlotTargetsActive(slot) != 0) {
+                if ((u8)Battle_RollLearn(slot) != 0) {
                     goto accept_multi_candidate;
                 }
                 goto next_multi_candidate;
             } else {
-                if ((u8)func_800AA7A0(slot) == 0) {
+                if ((u8)Battle_RollCantLearn(slot) == 0) {
                     goto next_multi_candidate;
                 }
             }
@@ -166,28 +167,28 @@ MATCH s32 func_800AA368(void) {
     } else {
         if (active < BATTLE_PARTY_CHARACTERS_COUNT) {
             if (mask != 0) {
-                if ((u8)Battle_SlotTargetsActive(active) != 0) {
+                if ((u8)Battle_RollLearn(active) != 0) {
                     goto direct_selected;
                 }
                 goto collect_fallback;
             }
-            if ((u8)func_800AA7A0(active) == 0) {
+            if ((u8)Battle_RollCantLearn(active) == 0) {
                 goto collect_fallback;
             }
         direct_selected:
-            g_Game.members[g_Battle.target_selector].u.turn.damage_flags.volatile_value |= BATTLER_DAMAGE_UNK_3;
+            g_Game.members[g_Battle.target_selector].u.turn.damage_flags.volatile_value |= BATTLER_DAMAGE_LEARNING;
             g_Game.members[g_Battle.target_selector].header.mode = BATTLE_PICKED_SLOT_MODE;
             return 1;
         }
     collect_fallback:
         for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
             if (mask != 0) {
-                if ((u8)Battle_SlotTargetsActive(slot) != 0) {
+                if ((u8)Battle_RollLearn(slot) != 0) {
                     goto accept_fallback_candidate;
                 }
                 goto next_fallback_candidate;
             } else {
-                if ((u8)func_800AA7A0(slot) == 0) {
+                if ((u8)Battle_RollCantLearn(slot) == 0) {
                     goto next_fallback_candidate;
                 }
             }
@@ -202,11 +203,11 @@ MATCH s32 func_800AA368(void) {
     }
     pick                             = candidates[RANDOM_MOD(count)];
     g_Game.members[pick].header.mode = BATTLE_PICKED_SLOT_MODE;
-    g_Game.members[pick].u.turn.damage_flags.volatile_value |= BATTLER_DAMAGE_UNK_3;
+    g_Game.members[pick].u.turn.damage_flags.volatile_value |= BATTLER_DAMAGE_LEARNING;
     return 1;
 }
 
-MATCH static bool Battle_SlotTargetsActive(s32 slot) {
+MATCH static bool Battle_RollLearn(s32 slot) {
     slot &= BYTE_MASK;
     if (Battle_SlotIsBlocked(slot) & BYTE_MASK) {
         return 0;
@@ -223,19 +224,20 @@ MATCH static bool Battle_SlotTargetsActive(s32 slot) {
     if (Battle_SkillListFull(slot) & BYTE_MASK) {
         return 0;
     }
-    if (g_CharSlot[g_Game.members[slot].chr.character_id] != 6) {
-        slot = D_800B50DC[g_Abilities[g_Battle.action->unk_02].type >> 4];
+    if (g_CharSlot[g_Game.members[slot].chr.character_id] != CHAR_INDEX_PECO) {
+        slot = g_BattleLearnOdds[g_Abilities[g_Battle.action->unk_02].type >> 4];
     } else {
-        slot = D_800B50E4[g_Abilities[g_Battle.action->unk_02].type >> 4];
+        slot = g_BattleLearnOddsPeco[g_Abilities[g_Battle.action->unk_02].type >> 4];
     }
     return ((RANDOM_MOD(slot)) & BYTE_MASK) == 0;
 }
 
-/* reports whether the selection confirm step may play a random cue:
- * the slot must be free, its panel flag bit 0 set, its id equal to the active
- * selection, and the sub-check must report 0.
+/* For an ability that cannot be learned: the slot must be free, examining the
+ * active battler (BATTLER_DAMAGE_COMMAND_ENTERED, which only the Examine confirm
+ * sets) and have a free skill row; then a one-in-two roll.
  */
-MATCH static bool func_800AA7A0(u8 slot) {
+/* func_800AA7A0 */
+MATCH static bool Battle_RollCantLearn(u8 slot) {
     s32 random_range;
     u8  sub;
 
@@ -284,10 +286,12 @@ MATCH static bool Battle_SkillListFull(s32 battler_index) {
     return true;
 }
 
-/* scans the three local battle records: live slots with the pending
- * flag either arm the selection action bit or clear the flag, and the routine
- * reports whether it armed one. */
-MATCH s32 func_800AA8FC(void) {
+/* The turn-end learn step: each free party slot marked BATTLER_DAMAGE_LEARNING
+ * gets the active battler's ability when the party does not know it and its
+ * ability flag 0x200 allows learning; the result tells Battle_TurnLearnTest
+ * whether to show the learned or cannot-learn message. */
+/* func_800AA8FC */
+MATCH s32 Battle_LearnSkill(void) {
     s32 i;
     s32 off;
     s32 result;

@@ -321,9 +321,12 @@ Battle_CanUseAbilityOnTarget = { addr = 0x800A9A84, type = "func", source = "che
 Battle_CanUseItemOnTarget = { addr = 0x800A9B44, type = "func", source = "checks the item flags against the selected slot" }
 Battle_RescaleStats = { addr = 0x800A9BD8, type = "func", source = "Rescales one battler's stats." }
 Battle_RescalePanel = { addr = 0x800A9FC4, type = "func", source = "Rescales the local battler panel." }
-Battle_SlotTargetsActive = { addr = 0x800AA5F4, type = "func", source = "true when the slot is unblocked with a command aimed at the active battler" }
+Battle_PickLearner = { addr = 0x800AA368, type = "func", source = "Picks the party member who learns the ability the active battler just used, or who tries to when it cannot be learned, and marks it." }
+Battle_RollLearn = { addr = 0x800AA5F4, type = "func", source = "Rolls whether a party member examining the active battler learns its ability, by the ability's learn odds." }
+Battle_RollCantLearn = { addr = 0x800AA7A0, type = "func", source = "Rolls one in two whether a party member examining the active battler tries an ability that cannot be learned." }
 Battle_HasLearnedAbility = { addr = 0x800AA874, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_SkillListFull = { addr = 0x800AA8A4, type = "func", source = "true when all ten skill slots hold a skill" }
+Battle_LearnSkill = { addr = 0x800AA8FC, type = "func", source = "Teaches the active battler's ability, when it can be learned, to each marked party member and records it as learned; true when a member is marked for an ability the party does not know." }
 Battle_ApplyFormationStats = { addr = 0x800AAA74, type = "func", source = "Applies the formation's stat changes to the party." }
 Battle_QueueAction = { addr = 0x800AAC88, type = "func", source = "Queues one battler action." }
 Battle_QueueActionEffect = { addr = 0x800AAEBC, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -500,7 +503,8 @@ g_BattleFormAbilityIds = { addr = 0x800B5008, size = 0xA8, source = "ability ids
 g_BattleJumpAttackModeHandlers = { addr = 0x800B50B0, size = 0x1C, source = "modes of the type 15 jump attack" }
 D_800B50CC = { addr = 0x800B50CC, size = 0x8, source = "Mode handlers of queued battle effect handler 0x10: select the facing script, then run the active effect until its mode 5 releases it." }
 g_BattleUpdateAfterimageModeHandlers = { addr = 0x800B50D4, source = "table Battle_UpdateAfterimage dispatches by its mode, step or sub-step index" }
-D_800B50DC = { addr = 0x800B50DC, size = 0x8, source = "func_800AA5F4 rolls rand() % entry == 0 with the entry the ability high nibble selects (D_800B50E4 for char 6); needs: what the roll decides" }
+g_BattleLearnOdds = { addr = 0x800B50DC, size = 0x8, source = "The one-in-n odds of learning an ability by its learn difficulty, the high nibble of Ability.type." }
+g_BattleLearnOddsPeco = { addr = 0x800B50E4, size = 0x8, source = "Peco's one-in-n odds of learning an ability by its learn difficulty." }
 g_BattleLoadScriptedEncounterHandlers = { addr = 0x800B5108, source = "table Battle_LoadScriptedEncounter dispatches by its mode, step or sub-step index" }
 g_BattleEnemyPanelOrigins = { addr = 0x800B51E8, size = 0x10, source = "x and y of the enemy panels per scroll direction in Battle_PlaceEnemyPanels" }
 g_BattleAIActionSlots = { addr = 0x800B51F8, source = "per enemy choice_ai, four 2-bit action types packed in a byte; the enemy AI picks one with a random 2-bit shift." }
