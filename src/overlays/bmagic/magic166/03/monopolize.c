@@ -1,6 +1,8 @@
 /* magic166: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic166_03.h"
 
+static Callback D_801EF71C[];
+
 static void func_801EED04(void);
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_MonopolizeStarSetMatrix(void);
@@ -137,4 +139,4 @@ MATCH static void BMagic_MonopolizeStarDraw(void) {
 
 /* func_801EF69C */
 
-Callback D_801EF71C[2] = {BMagic_MonopolizeStarPlace, func_801EF138};
+static Callback D_801EF71C[2] = {BMagic_MonopolizeStarPlace, func_801EF138};
