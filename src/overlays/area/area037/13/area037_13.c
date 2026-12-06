@@ -1,6 +1,8 @@
 /* area037: one source file; the bytes show no boundary inside this image. */
 #include "area037_13.h"
 
+static void func_801F2D44(void);
+
 MATCH void func_801F2C04(void) {
     Actor* work;
     s32    dx;

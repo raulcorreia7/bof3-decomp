@@ -1,6 +1,10 @@
 #include "commu01_07.h"
 #include "overlays/commu/shared/Commu_CursorTriangle.h"
 
+static s32  Fairy_GetTypeMenuTop(void);
+static void Fairy_DrawOverviewGrid(s16 x, s16 y);
+static void Fairy_DrawMenuFrame(s16 x, s16 y, u8 height);
+
 static u8   Fairy_CountActiveJobs(u8 job_type);
 static void Fairy_ShowTypeMessage(void);
 static void Fairy_MoveCursor(u8* cell);

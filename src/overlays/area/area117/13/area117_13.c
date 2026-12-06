@@ -1,6 +1,8 @@
 /* area117: one source file; the bytes show no boundary inside this image. */
 #include "area117_13.h"
 
+static void Area_FactoryEntranceDrawGate(void);
+
 /* func_801F2C1C */
 MATCH static void Area_FactoryEntranceGateUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4624, SELF(Actor)->header.step);

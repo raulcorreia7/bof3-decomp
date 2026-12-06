@@ -1,6 +1,9 @@
 /* area135: one source file; the bytes show no boundary inside this image. */
 #include "area135_14.h"
 
+static void Area_BlackShipSetCameraTarget(s32 value);
+static void Area_BlackShipOpenMessage(s32 message);
+
 static void func_801F3004(s32 x, s32 y, s32 width, s32 height);
 static void Area_BlackShipMarkersPlace(s32 value);
 static void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans);

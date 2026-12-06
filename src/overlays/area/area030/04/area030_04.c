@@ -1,6 +1,8 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_04.h"
 
+static s32 Fishing_CheckAnchorSettle(void);
+
 static void Fishing_DrawHUD(s16 panel_x, s16 panel_y);
 static void Fishing_DrawDepthGauge(s16 panel_x, s16 panel_y);
 static void Fishing_DrawIconStrip(s16 strip_x, s16 strip_y, u8 icon_mode, s32 icon_count);

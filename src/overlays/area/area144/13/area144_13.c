@@ -1,6 +1,8 @@
 /* area144: one source file; the bytes show no boundary inside this image. */
 #include "area144_13.h"
 
+static void Area_DragnierMidpoint(u8 from, u8 to, u8 dest);
+
 static void func_801F2E18(void);
 static u8   Area_DragnierStepPanes(void);
 static void Area_DragnierFadePanes(void);

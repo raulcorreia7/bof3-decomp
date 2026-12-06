@@ -1,6 +1,8 @@
 /* area172: one source file; the bytes show no boundary inside this image. */
 #include "area172_13.h"
 
+static void Area_TeepoRedrawSprites(void);
+
 static void Area_TeepoDrawScreenTint(s32 blend_mode);
 static void Area_TeepoDrawRing(void* position, s32 radius, s32 colors);
 static void Area_TeepoDrawDebris(void);

@@ -1,6 +1,8 @@
 /* area103: one source file; the bytes show no boundary inside this image. */
 #include "area103_13.h"
 
+static void Area_ZubloDrawRing(void);
+
 static void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
 static void Area_ZubloDrawSpiral(AreaSpinEffect* effect);
 static void Area_ColumnDraw(s32 steps, s32 radius);

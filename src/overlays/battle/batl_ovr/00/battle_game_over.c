@@ -1,6 +1,8 @@
 /* The game over screen: the party falls, the screen fades to black and the title returns. */
 #include "batl_ovr_00.h"
 
+static void func_801EF3B4(s32 shade);
+
 static void Battle_DrawBlackScreen(void);
 static void func_801EF3B4(s32 shade);
 

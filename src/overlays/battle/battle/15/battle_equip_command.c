@@ -54,7 +54,7 @@ MATCH void Battle_ChooseEquipAction(void) {
     }
 }
 
-bool Battle_Unequip(void);
+static bool Battle_Unequip(void);
 
 /* func_80099568 */
 MATCH void Battle_SelectEquipSlot(void) {

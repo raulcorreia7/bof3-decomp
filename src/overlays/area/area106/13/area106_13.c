@@ -7,6 +7,9 @@ static void func_801F31DC(s32 depth, s32 height);
 /* func_801F2C48 */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
+static void func_801F33D4(s32 size);
+static void Area_TidalCavesInnerStartEvent(s32 state);
+
 /* func_801F2C8C */
 MATCH static void Area_TidalCavesInnerRingStart(void) {
     Actor* actor;

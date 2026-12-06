@@ -12,6 +12,8 @@ static void Area_DrawLightPillar(s32* pos);
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
+static void Area_SparksInit(void);
+
 /* func_801F2C48 */
 MATCH void Area_SparksStart(void) {
     Actor* work;

@@ -166,6 +166,10 @@ MATCH static void Area_SpawnFiveActors(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
+static void Area_ContestPartnerPress(void);
+static void Area_ContestPlayerPress(void);
+static void func_801F47BC(void);
+
 MATCH static void func_801F3414(void) {
     SELF(Actor)->vel.z    = D_801F5810[SELF(Actor)->param.value];
     SELF(Actor)->rotation = 3;
