@@ -48,6 +48,8 @@ MATCH static void Scene_SparkEmitterRun(void) {
 /* func_801F6F14 */
 #include "overlays/scenario/shared/Scene_SparkEmitterEnd.h"
 
+static void Scene_EffectRowStart(u8* effect);
+
 /* func_801F6F48 */
 MATCH void func_801F6F48(void) {
     SYS_DISPATCH_TASK(D_801FDD48, step, g_Self);
