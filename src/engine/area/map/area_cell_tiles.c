@@ -590,22 +590,24 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
     s32 order;
     s32 index;
     s32 tpage;
-    /* FAKE: the reused colour byte goes to global allocation after this block-local byte takes v0; 73 rows without the pin, 57 with. */
+    /* FAKE: the reused colour byte goes to global allocation after this block-local byte takes v0. */
     FAKE_REG(u8, shade, "v1");
-    u8        value;
-    s32       part;
-    s32       j;
-    s32       z;
-    s16*      screen;
+    u8  value;
+    s32 part;
+    s32 j;
+    s32 z;
+    /* FAKE: keeps the projection output base in s1 through RotTransPers3. */
+    FAKE_REG(s16*, screen, "s1");
     POLY_FT4* prim;
-    POLY_FT4* p;
-    u8*       top;
-    u8*       bottom;
-    u8*       tops;
-    s32       base;
-    u16*      row_x;
-    u16*      row_y;
-    u16       vy;
+    /* FAKE: puts the packet step before the V steps and the top step in the branch slot. */
+    FAKE_REG(POLY_FT4*, p, "s0");
+    u8*  top;
+    u8*  bottom;
+    u8*  tops;
+    s32  base;
+    u16* row_x;
+    u16* row_y;
+    u16  vy;
 
     if ((*(u32*)obj >> 28) != 0) {
         order = 6;
@@ -634,8 +636,7 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
             bottom = &((u8*)g_SpriteCellBottomV)[base];
             prim   = (POLY_FT4*)g_GfxPrimCursor;
             top    = (u8*)(base + tops);
-            for (; j < 2; top++, bottom++, j++) {
-                p = &prim[j];
+            for (p = prim; j < 2; p++, bottom++, top++, j++) {
                 SetPolyFT4(p);
                 SetShadeTex(p, 0);
                 p->x2 = D_1F800034[0];
@@ -657,10 +658,12 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
                 p->tpage      = tpage;
                 GFX_AddPrim((u8)order, sizeof(POLY_FT4));
             }
+            j     = 0;
             row_x = (u16*)D_8017F7A8 + (base + index) * 2;
             row_y = (u16*)D_8017F814 + (base + index) * 2;
-            j     = base;
-            for (j = 0; j < 4; j++) {
+            /* FAKE: keeps base live through loop optimization so the row offsets stay in the part loop. */
+            z     = base;
+            for (; j < 4; j++) {
                 g_ScratchPadVectors[j].vx = row_x[part * 2 + (j >> 1)] + *(s32*)(g_ScratchPad.cells.bytes);
                 g_ScratchPadVectors[j].vy = row_y[part * 2 + (j >> 1)] + g_ScratchPad.cells.words[1];
             }
