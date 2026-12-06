@@ -242,52 +242,72 @@ MATCH void Area_SetDrawMode(void) {
 
 /* Advances the scratchpad work record's sort key from its grid position, retires the record when the key leaves the ordering table, and otherwise writes the packed key, projects its 16.16 position through the GTE and publishes the resulting screen pair. */
 /* FAKE: the key readers load unk_32 unsigned; the s16 member takes a (u16) cast at the two reads. */
+/* FAKE: pins hold the two cell terms, their sum, the x-whole flag and both pointers in retail's registers; the clobbers keep the origin and fraction loads out of a1 and t0; the fences keep the row offset after the flag copy; the dead count = 0 keeps the flag copy apart from the flag. Best without them: 25 rows. */
 /* func_8014D290 */
-#ifdef NON_MATCHING
-NON_MATCHING void Area_AddGridActor(void) {
+MATCH void Area_AddGridActor(void) {
     SVECTOR vec;
     DVECTOR sxy;
     s32     p;
     s32     flag;
-    s32     zero;
-
-    s32       col;
-    s32       key;
+    FAKE_REG(s32, whole_x, "t0");
+    FAKE_REG(s32, row, "v0");
+    FAKE_REG(s32, col, "a1");
     const s8* table;
     s16       sort;
     s32       rot;
     Actor*    work;
-    const s8* ptr;
-    Actor*    task;
-    s32       sum;
+    FAKE_REG(const s8*, cell, "v1");
+    Actor* task;
+    s32    sum;
+    s32    frac_x;
+    s32    origin_x;
+    s32    cell_x;
+    s32    rotation;
+    s32    count;
+    FAKE_REG(s32, key, "a2");
+    s32 offset;
+    s32 next;
+    FAKE_REG(const s8*, base, "v0");
 
-    if (SP_REF(Actor*, 0x44)->active_flags & 0x80) {
+    if (((Actor*)SPAD(0u)->self)->active_flags & 0x80) {
         Area_AddActor();
         return;
     }
-    work = SP_REF(Actor*, 0x44);
-    key  = COORD_INT(work->pos.x) - g_AreaTileOriginX;
-    col  = COORD_INT(work->pos.y) - g_AreaTileOriginY;
+    work     = ((Actor*)SPAD(0u)->self);
+    cell_x   = COORD_INT(work->pos.x);
+    origin_x = g_AreaTileOriginX;
+    FAKE_CLOBBER("a1");
+    col = cell_x - origin_x;
+    row = COORD_INT(work->pos.y) - g_AreaTileOriginY;
     if (COORD_FRAC(work->pos.x) != 0) {
-        sum = col + 1;
-    } else {
-        sum = col;
+        row++;
     }
-    key += sum;
-
-    zero  = (COORD_FRAC(SELF(Actor)->pos.x) == 0);
-    table = &g_SpriteCellRotations[SELF(Actor)->rotation * 3];
+    key    = col + row;
+    table  = g_SpriteCellRotations;
+    frac_x = COORD_FRAC(SELF(Actor)->pos.x);
+    FAKE_CLOBBER("t0");
+    whole_x  = (frac_x == 0);
+    rotation = SELF(Actor)->rotation;
+    count    = whole_x;
+    FAKE_ORDER_FENCE();
+    table = rotation * 3 + table;
+    FAKE_ORDER_FENCE();
+    cell = table;
     if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
-        ptr = table + 1 + zero;
+        base = table + 1;
+        cell = base + whole_x;
     } else {
-        ptr = table + zero;
+        cell += count;
     }
+    offset = *cell;
     if (COORD_FRAC(SELF(Actor)->pos.y) != 0) {
-        sum = key + (*ptr + 1);
+        next = offset + 1;
+        sum  = key + next;
     } else {
-        sum = key + *ptr;
+        sum = key + offset;
     }
     work->sort_key = sum;
+    count          = 0;
     task           = SELF(Actor);
     if ((u16)task->sort_key >= 0x37) {
         task->header.flags |= ACTOR_FLAG_OFFSCREEN;
@@ -321,9 +341,6 @@ NON_MATCHING void Area_AddGridActor(void) {
         }
     }
 }
-#else
-INCLUDE_ASM(Area_AddGridActor);
-#endif
 
 MATCH void Area_AddActor(void) {
     u8     byte;
