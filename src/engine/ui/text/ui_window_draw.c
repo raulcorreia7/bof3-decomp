@@ -1,6 +1,9 @@
 /* The window, icon, frame and outline drawing. */
 #include "engine/game/00/game_00.h"
 
+/* The window colours (D_80033A08) by address: retail adds the style offset to the literal. */
+#define UI_WINDOW_COLORS MEM_PTR(u8, 0x80033A08u)
+
 MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u8 palette) {
     RECT*     texture_window;
     POLY_FT4* prim;
@@ -163,7 +166,7 @@ MATCH void UI_WindowDrawFrame(s16 frame_x, s16 frame_y, s16 frame_width, s16 fra
     x     = frame_x;
     far_x = frame_y + frame_height;
 
-    color = *(u16*)(MEM_PTR(u8, 0x80033A08u) + ((GAME_WINDOW_STYLE << 6) | 0x20));
+    color = *(u16*)(UI_WINDOW_COLORS + ((GAME_WINDOW_STYLE << 6) | 0x20));
     r     = PSX_COLOR_R(color) << 3;
     g     = PSX_COLOR_G(color) << 3;
     b     = PSX_COLOR_B(color) << 3;
@@ -175,10 +178,11 @@ MATCH void UI_WindowDrawFrame(s16 frame_x, s16 frame_y, s16 frame_width, s16 fra
 }
 
 /* Draws the four edges and the cut corners of the rectangle at (x, y) in the colour row of the window style; the high nibble of the flag byte cuts the corners. */
-#ifdef NON_MATCHING
-NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 flags) {
+/* func_801AED54 */
+MATCH void UI_WindowDrawOutline(s32 frame_x, s32 frame_y, s32 frame_width, s32 height, s32 flags) {
     u16 corner[4];
     s16 left;
+    s16 top;
     u16 color;
     s32 bottom;
     s32 right;
@@ -191,10 +195,18 @@ NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 
     s32 bit;
     s32 frame_height;
     u8  bits;
+    s32 color_offset;
+    s32 x;
+    s32 y;
+    s32 width;
 
-    frame_height = height;
+    x            = frame_x;
+    y            = frame_y;
+    width        = frame_width;
     mode_a       = 2;
-    color        = *(u16*)((u8*)D_80033A08 + ((GAME_WINDOW_STYLE << 6) | 0x20));
+    color_offset = (GAME_WINDOW_STYLE << 6) | 0x20;
+    color        = *(u16*)(UI_WINDOW_COLORS + color_offset);
+    frame_height = height;
     r            = PSX_COLOR_R(color) << 3;
     g            = PSX_COLOR_G(color) << 3;
     b            = PSX_COLOR_B(color) << 3;
@@ -217,9 +229,6 @@ NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 
         i++;
         bit *= 2;
     } while ((i & BYTE_MASK) < 4U);
-    /* FAKE: gives x the last saved register and keeps y ahead of x without raising the colour channels' priority. */
-    FAKE_USE(x);
-    FAKE_USE(y);
     left   = x;
     bottom = y + frame_height;
     {
@@ -229,7 +238,7 @@ NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 
         GFX_DrawLine(left, start_y, left, bottom - (corner[2] + 1), r, g, b, mode_a);
     }
     if ((s16)corner[0] != 0) {
-        GFX_DrawLine(left, bottom - (corner[2] + 1), x + corner[2], bottom, r, g, b, mode_b);
+        GFX_DrawLine(left, bottom - (corner[2] + 1), left + corner[2], bottom, r, g, b, mode_b);
     }
     right = x + width;
     {
@@ -245,11 +254,9 @@ NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 
     if ((s16)corner[2] != 0) {
         GFX_DrawLine(right, y + (corner[1] + 1), right - corner[1], y, r, g, b, mode_a);
     }
-    GFX_DrawLine(right - corner[1], y, x + (corner[0] + 1), y, r, g, b, mode_a);
+    top = y;
+    GFX_DrawLine(right - corner[1], top, x + (corner[0] + 1), top, r, g, b, mode_a);
     if ((s16)corner[3] != 0) {
-        GFX_DrawLine(x + (corner[0] + 1), y, left, y + corner[0], r, g, b, mode_a);
+        GFX_DrawLine(x + (corner[0] + 1), top, left, top + corner[0], r, g, b, mode_a);
     }
 }
-#else
-INCLUDE_ASM(UI_WindowDrawOutline);
-#endif
