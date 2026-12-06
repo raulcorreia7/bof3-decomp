@@ -1,6 +1,9 @@
 /* magic020: one source file; the bytes show no boundary inside this image. */
 #include "magic020_03.h"
 
+static const StepHandlers8 s_BMagicDisembowelLeadStepHandlers;
+static const StepHandlers3 s_BMagicDisembowelShadowStepHandlers;
+
 #include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
@@ -109,8 +112,8 @@ MATCH static void BMagic_DisembowelEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF3DC */
-MATCH void BMagic_DisembowelLeadUpdate(void) {
-    StepHandlers8 handlers = g_BMagicDisembowelLeadStepHandlers;
+MATCH static void BMagic_DisembowelLeadUpdate(void) {
+    StepHandlers8 handlers = s_BMagicDisembowelLeadStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -119,7 +122,7 @@ MATCH void BMagic_DisembowelLeadUpdate(void) {
 }
 
 /* func_801EF498 */
-MATCH void BMagic_DisembowelLeadStart(void) {
+MATCH static void BMagic_DisembowelLeadStart(void) {
     PartyMember* work;
     s32          z;
 
@@ -135,7 +138,7 @@ MATCH void BMagic_DisembowelLeadStart(void) {
 }
 
 /* func_801EF518 */
-MATCH void BMagic_DisembowelLeadApproach(void) {
+MATCH static void BMagic_DisembowelLeadApproach(void) {
     PartyMember** selected;
 
     selected = &g_Battle.selected_actor;
@@ -147,7 +150,7 @@ MATCH void BMagic_DisembowelLeadApproach(void) {
     }
 }
 
-MATCH void func_801EF5A4(void) {
+MATCH static void func_801EF5A4(void) {
     u8 timer;
 
     Script_AnimStepOnce();
@@ -159,14 +162,14 @@ MATCH void func_801EF5A4(void) {
 }
 
 /* func_801EF608 */
-MATCH void BMagic_DisembowelLeadWaitSlashes(void) {
+MATCH static void BMagic_DisembowelLeadWaitSlashes(void) {
     if ((BATTLE_ACTIVE_WORK->param.timer == 0) && (Script_AnimStepOnce() & BYTE_MASK)) {
         SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
     }
 }
 
-MATCH void func_801EF678(void) {
+MATCH static void func_801EF678(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -184,7 +187,7 @@ MATCH void func_801EF678(void) {
     }
 }
 
-MATCH void func_801EF720(void) {
+MATCH static void func_801EF720(void) {
     PartyMember* work;
     PartyMember* source;
 
@@ -200,7 +203,7 @@ MATCH void func_801EF720(void) {
 }
 
 /* func_801EF7D0 */
-MATCH void BMagic_DisembowelLeadBrighten(void) {
+MATCH static void BMagic_DisembowelLeadBrighten(void) {
     SELF(PartyMember)->unk_5D += 0x10;
     SELF(PartyMember)->unk_5E += 0x10;
     SELF(PartyMember)->unk_5F += 0x10;
@@ -211,15 +214,15 @@ MATCH void BMagic_DisembowelLeadBrighten(void) {
 }
 
 /* func_801EF874 */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
 /* func_801EF894 */
-MATCH void BMagic_DisembowelShadowUpdate(void) {
+MATCH static void BMagic_DisembowelShadowUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicDisembowelShadowStepHandlers;
+    handlers = s_BMagicDisembowelShadowStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
@@ -227,7 +230,7 @@ MATCH void BMagic_DisembowelShadowUpdate(void) {
 }
 
 /* func_801EF928 */
-MATCH void BMagic_DisembowelShadowStart(void) {
+MATCH static void BMagic_DisembowelShadowStart(void) {
     PartyMember* work;
     PartyMember* source;
     u8           count;
@@ -250,7 +253,7 @@ MATCH void BMagic_DisembowelShadowStart(void) {
 }
 
 /* func_801EFA70 */
-MATCH void BMagic_DisembowelShadowApproach(void) {
+MATCH static void BMagic_DisembowelShadowApproach(void) {
     PartyMember** selected;
 
     selected = &g_Battle.selected_actor;
@@ -261,7 +264,7 @@ MATCH void BMagic_DisembowelShadowApproach(void) {
 }
 
 /* func_801EFAD4 */
-MATCH void Effect_End_801EFAD4(void) {
+MATCH static void Effect_End_801EFAD4(void) {
     Effect_Reset();
 }
 
@@ -337,6 +340,6 @@ MATCH static void func_801EFD88(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-const StepHandlers8 g_BMagicDisembowelLeadStepHandlers = {
+static const StepHandlers8 s_BMagicDisembowelLeadStepHandlers = {
     {BMagic_DisembowelLeadStart, BMagic_DisembowelLeadApproach, func_801EF5A4, BMagic_DisembowelLeadWaitSlashes, func_801EF678, func_801EF720, BMagic_DisembowelLeadBrighten, Effect_End}};
-const StepHandlers3 g_BMagicDisembowelShadowStepHandlers = {{BMagic_DisembowelShadowStart, BMagic_DisembowelShadowApproach, Effect_End_801EFAD4}};
+static const StepHandlers3 s_BMagicDisembowelShadowStepHandlers = {{BMagic_DisembowelShadowStart, BMagic_DisembowelShadowApproach, Effect_End_801EFAD4}};
