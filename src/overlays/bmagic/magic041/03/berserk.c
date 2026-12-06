@@ -1,7 +1,10 @@
 /* magic041: one source file; the bytes show no boundary inside this image. */
 #include "magic041_03.h"
 
-#include "overlays/bmagic/shared/Effect_DispatchMode.h"
+static const StepHandlers3 s_BMagicBerserkRingStepHandlers;
+static const StepHandlers4 s_BMagicBerserkGlowStepHandlers;
+
+#include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
 /* Places the effect on its battler and spawns its eight numbered parts and one mode-1 part, counting each. */
 /* func_801EECB0 */
@@ -62,7 +65,8 @@ MATCH static void BMagic_BerserkBrighten(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_NextStepOnWorkLastTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_NextStepOnWorkLastTick.inc.c"
 
 /* func_801EEFF8 */
 MATCH static void BMagic_BerserkFade(void) {
@@ -76,10 +80,10 @@ MATCH static void BMagic_BerserkFade(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EF190 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_BerserkGlowDraw(void);
@@ -87,10 +91,10 @@ static void BMagic_BerserkGlowDraw(void);
 static void BMagic_BerserkRingDraw(void);
 
 /* func_801EF1D4 */
-MATCH void BMagic_BerserkRingUpdate(void) {
+MATCH static void BMagic_BerserkRingUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicBerserkRingStepHandlers;
+    handlers = s_BMagicBerserkRingStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BerserkRingDraw);
@@ -114,13 +118,13 @@ MATCH void func_801EF27C(void) {
 }
 
 /* func_801EF308 */
-MATCH void BMagic_BerserkRingGrow(void) {
+MATCH static void BMagic_BerserkRingGrow(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 4, 32);
 }
 
-MATCH void func_801EF358(void) {
+MATCH static void func_801EF358(void) {
     PartyMember* work;
     PartyMember* active;
     u8           count;
@@ -138,17 +142,17 @@ MATCH void func_801EF358(void) {
 }
 
 /* func_801EF3D0 */
-MATCH void BMagic_BerserkGlowUpdate(void) {
+MATCH static void BMagic_BerserkGlowUpdate(void) {
     StepHandlers4 handlers;
 
-    handlers = g_BMagicBerserkGlowStepHandlers;
+    handlers = s_BMagicBerserkGlowStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BerserkGlowDraw);
     }
 }
 
-MATCH void func_801EF484(void) {
+MATCH static void func_801EF484(void) {
     PartyMember* src;
 
     src                            = (PartyMember*)g_BattleEffectBattler;
@@ -159,14 +163,14 @@ MATCH void func_801EF484(void) {
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
-
-#include "overlays/bmagic/shared/Effect_NextStepOnLastTick.h"
-
 /* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.inc.c"
+
+#include "overlays/bmagic/shared/Effect_NextStepOnLastTick.inc.c"
+
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* Draws the effect's ring of 64 red quads, each joining the inner ring of jittered radius and height to the outer ring of radius 0x80. */
 /* func_801EF670 */
@@ -253,5 +257,5 @@ MATCH static void BMagic_BerserkGlowDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-StepHandlers3 g_BMagicBerserkRingStepHandlers = {{func_801EF27C, BMagic_BerserkRingGrow, func_801EF358}};
-StepHandlers4 g_BMagicBerserkGlowStepHandlers = {{func_801EF484, Effect_CountUpByTwoAndStep, Effect_NextStepOnLastTick, Effect_TickOnTimerZero}};
+static const StepHandlers3 s_BMagicBerserkRingStepHandlers = {{func_801EF27C, BMagic_BerserkRingGrow, func_801EF358}};
+static const StepHandlers4 s_BMagicBerserkGlowStepHandlers = {{func_801EF484, Effect_CountUpByTwoAndStep, Effect_NextStepOnLastTick, Effect_TickOnTimerZero}};

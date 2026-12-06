@@ -1,9 +1,7 @@
 /* magic094: one source file; the bytes show no boundary inside this image. */
 #include "magic094_03.h"
 
-static void BMagic_FrostRingSetMatrix(void);
-static void BMagic_FrostRingDraw(void);
-static void func_801EF710(void);
+static Callback s_BMagicFrostRingTaskModeHandlers[];
 
 static void BMagic_FrostWait(void);
 static void BMagic_FrostStart(void);
@@ -51,7 +49,7 @@ MATCH static void BMagic_FrostWait(void) {
 
 /* func_801EEE4C */
 MATCH static void BMagic_FrostRingTask(void) {
-    SYS_DISPATCH_BYTE(g_BMagicFrostRingTaskModeHandlers, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(s_BMagicFrostRingTaskModeHandlers, SELF(PartyMember)->header.mode);
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         BMagic_FrostRingSetMatrix();
         BMagic_FrostRingDraw();
@@ -256,4 +254,4 @@ MATCH static void func_801EF710(void) {
     } while (i < 32);
 }
 
-Callback g_BMagicFrostRingTaskModeHandlers[4] = {BMagic_FrostRingHit, BMagic_FrostRingGrow, BMagic_FrostRingSpin, BMagic_FrostRingFade};
+static Callback s_BMagicFrostRingTaskModeHandlers[4] = {BMagic_FrostRingHit, BMagic_FrostRingGrow, BMagic_FrostRingSpin, BMagic_FrostRingFade};

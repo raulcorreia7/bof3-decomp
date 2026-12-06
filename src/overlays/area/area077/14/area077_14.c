@@ -3,6 +3,12 @@
 #define Area_LighthouseDrawPanel Area_SharedVoidProto
 #include "area077_14.h"
 
+static void Area_LighthouseDrawTrace(s32 x, s32 y);
+static void Area_LighthouseTrailPush(void);
+static void Area_LighthouseDrawTrail(void);
+static void Area_DrawSpinTriangle(const SpinEffect* spin);
+static void Area_LighthouseDrawSpark(void);
+
 static void Area_LighthouseDrawPanel();
 static s16  Area_LighthouseTraceShift(s32 origin_x, s32 origin_y, s16 scroll_x, s16 scroll_y, s16 radius, s16 focus_x);
 static void Area_LighthouseFillRect(s16 x, s16 y, s16 w, s16 h);
@@ -15,7 +21,7 @@ static void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest_y);
 static void Area_LighthouseSlideDraw(void);
 static void Actor_InitSlot(s32 type);
 #undef Area_LighthouseDrawPanel
-void Area_LighthouseDrawPanel(s16 x, s16 y);
+static void Area_LighthouseDrawPanel(s16 x, s16 y);
 
 /* func_801F2C04 */
 MATCH static s32 Area_LighthouseTraceUpdate(void) {

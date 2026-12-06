@@ -1,21 +1,20 @@
 sha1: 7c36da24924485be0845883a1ddd8a1383bd30a8
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x4, .data, burn]
-      - [0x18, c, burn]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x10D4
-    vram: 0x801EFCD4
+    start: 0x4
+    vram: 0x801EEC04
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x10D4, .data, bmagic_update_burn_sprites_handlers]
+      - [0x4, .rodata, burn]
+      - [0x18, c, burn]
+      - [0x10D4, .data, burn]
   - [0x10E0]

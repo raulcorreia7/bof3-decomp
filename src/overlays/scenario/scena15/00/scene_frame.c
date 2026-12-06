@@ -951,6 +951,8 @@ MATCH static void func_801F9A20(WorldPos* pos, s32* vx) {
 /* func_801F9CAC */
 #include "overlays/scenario/shared/Scene_RunFrame.h"
 
+static void func_801FA6BC(u8 point);
+
 /* func_801F9CE8 */
 MATCH void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;

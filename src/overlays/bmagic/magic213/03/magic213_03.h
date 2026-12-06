@@ -5,10 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* g_BMagicNotingTargetStepHandlers */
 /* D_801EF8A4 */
-extern Callback     g_BMagicNotingTargetStepHandlers[];
-extern Callback     D_801EF8B4[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801EF8C0[];
 #define BMAGIC_EFFECT_SLOTS         D_801EF8C0
@@ -17,12 +14,6 @@ extern BattleEffect D_801EF8C0[];
 #define BMAGIC_EFFECT_START_HANDLER Effect_StartOnZeroTick
 #define BMAGIC_EFFECT_SLOT_STEP     BMagic_NotingSparkleUpdate
 
-void BMagic_NotingSparkleDraw(void);
-void BMagic_NotingSparkleEnd(void);
-void BMagic_NotingSparklePlace(void);
-void BMagic_NotingTargetFadeDown(void);
-void BMagic_NotingTargetFadeUp(void);
-void BMagic_NotingTargetStart(void);
 void Effect_TickOnZeroTick(void);
 
 #endif

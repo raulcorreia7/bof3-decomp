@@ -1,7 +1,9 @@
 /* magic096: one source file; the bytes show no boundary inside this image. */
 #include "magic096_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+static const StepHandlers5 D_801EEC10;
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 static void BMagic_BlizzardTargetCenter(void);
 static void BMagic_DrawGlowRing(void);
@@ -48,10 +50,10 @@ MATCH static void BMagic_BlizzardHit(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEEA0 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_BlizzardShardSetMatrix(void);
@@ -59,7 +61,7 @@ static void BMagic_BlizzardShardDrawCrystal(void);
 static void BMagic_BlizzardShardDrawFan(void);
 
 /* func_801EEEE4 */
-MATCH void BMagic_BlizzardShardUpdate(void) {
+MATCH static void BMagic_BlizzardShardUpdate(void) {
     StepHandlers5 handlers = D_801EEC10;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -75,7 +77,7 @@ MATCH void BMagic_BlizzardShardUpdate(void) {
 }
 
 /* func_801EEFB8 */
-MATCH void BMagic_BlizzardShardStart(void) {
+MATCH static void BMagic_BlizzardShardStart(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -142,7 +144,7 @@ MATCH void BMagic_BlizzardShardStart(void) {
 }
 
 /* func_801EF2CC */
-MATCH void BMagic_BlizzardShardGrow(void) {
+MATCH static void BMagic_BlizzardShardGrow(void) {
     SELF(PartyMember)->arg.count += 2;
     SELF(PartyMember)->timer += 2;
     if (SELF(PartyMember)->arg.count == g_BMagicBlizzardShardGrowLimits[SELF(PartyMember)->pick.variant]) {
@@ -150,11 +152,12 @@ MATCH void BMagic_BlizzardShardGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTickerAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTickerAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerStep.h"
+#include "overlays/bmagic/shared/Effect_CountDownTimerStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownAndEnd.h"
+#include "overlays/bmagic/shared/Effect_CountDownAndEnd.inc.c"
 
 /* func_801EF43C */
 MATCH static void BMagic_BlizzardShardSetMatrix(void) {
@@ -231,7 +234,8 @@ MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EFB3C */
 MATCH static void BMagic_BlizzardShardDrawFan(void) {
@@ -338,4 +342,4 @@ MATCH static void BMagic_BlizzardTargetCenter(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = MAGIC096_SUM_Z / MAGIC096_SUM_COUNT;
 }
 
-StepHandlers5 D_801EEC10 = {{BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep, Effect_CountDownAndEnd}};
+static const StepHandlers5 D_801EEC10 = {{BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep, Effect_CountDownAndEnd}};

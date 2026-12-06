@@ -1,6 +1,8 @@
 /* area082: one source file; the bytes show no boundary inside this image. */
 #include "area082_13.h"
 
+static void Area_AngelTowerRingDraw(void);
+
 static void Area_AngelTowerSparkDraw(void);
 static void Area_AngelTowerSpinDrawImage(void);
 static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 height);

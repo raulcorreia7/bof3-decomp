@@ -1,9 +1,9 @@
 /* magic010: one source file; the bytes show no boundary inside this image. */
 #include "magic010_00.h"
 
-#include "overlays/bmagic/shared/func_801EEC14.h"
+#include "overlays/bmagic/shared/func_801EEC14.inc.c"
 
-#include "overlays/bmagic/shared/Effect_StartPaletteFade.h"
+#include "overlays/bmagic/shared/Effect_StartPaletteFade.inc.c"
 
 /* Raises the red, green and blue offsets of the palette fade row the byte at +0x0B names by one per frame and advances header.mode (byte 0x01) at sixteen. */
 /* func_801EED0C */
@@ -28,4 +28,4 @@ MATCH static void Effect_FadePaletteOut(void) {
     }
 }
 
-#include "shared/Effect_PlayOnce.h"
+#include "shared/Effect_PlayOnce.inc.c"

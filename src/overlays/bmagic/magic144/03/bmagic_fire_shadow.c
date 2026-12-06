@@ -1,6 +1,10 @@
 /* magic144: code that recurs in other battle magic overlays. */
 #include "magic144_03.h"
 
+static Callback s_BMagicWallOfFireSlotModeHandlers[];
+static Callback s_BMagicWallOfFireFlameStepHandlers[];
+static Callback s_BMagicWallOfFireGlowStepHandlers[];
+
 static void Effect_DrawFlameColumn(void);
 static void BMagic_WallOfFireDrawGlow(void);
 
@@ -45,40 +49,39 @@ MATCH void BMagic_WallOfFireDrawShadow(void) {
 
 /* func_801EF510 */
 MATCH void BMagic_WallOfFireSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicWallOfFireSlotModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK(s_BMagicWallOfFireSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EF554 */
-MATCH void BMagic_WallOfFireFlameUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicWallOfFireFlameStepHandlers, SELF(PartyMember)->header.step);
+MATCH static void BMagic_WallOfFireFlameUpdate(void) {
+    SYS_DISPATCH_BYTE(s_BMagicWallOfFireFlameStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         Effect_DrawFlameColumn();
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StartAtTarget.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartAtTarget.inc.c"
 
 /* func_801EF654 */
-MATCH void BMagic_WallOfFireFlameGrow(void) {
+MATCH static void BMagic_WallOfFireFlameGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(4, 0x11);
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpAndMarkBattler.h"
-
-#include "overlays/bmagic/shared/Effect_CountDownByTwoEndAtOne.h"
+/* func_801EF818 */
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_FlameColumn.inc.c"
 
 /* func_801EF818 */
 
-#include "overlays/bmagic/shared/Effect_DrawFlameColumn.h"
-
 /* func_801EFF74 */
-MATCH void BMagic_WallOfFireGlowUpdate(void) {
+MATCH static void BMagic_WallOfFireGlowUpdate(void) {
     PartyMember* work;
     u16          x;
     u16          y;
 
-    SYS_DISPATCH_BYTE(g_BMagicWallOfFireGlowStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicWallOfFireGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         work = SELF(PartyMember);
@@ -96,16 +99,16 @@ MATCH void BMagic_WallOfFireGlowUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_AppearAtTarget.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_AppearAtTarget.inc.c"
 
 /* func_801F00A0 */
-MATCH void BMagic_WallOfFireGlowGrow(void) {
+MATCH static void BMagic_WallOfFireGlowGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(2, 0x10);
 }
 
-#include "overlays/bmagic/shared/Effect_StepOnTickFlag.h"
-
-#include "overlays/bmagic/shared/Effect_TickCounter.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickSteps.inc.c"
 
 /* func_801F01D0 */
 MATCH static void BMagic_WallOfFireDrawGlow(void) {
@@ -137,8 +140,8 @@ MATCH static void BMagic_WallOfFireDrawGlow(void) {
 
 Callback g_BMagicWallOfFireTargetStepHandlers[4] = {BMagic_WallOfFireTargetSpawn, BMagic_WallOfFireTargetHit, Effect_StepOnOwnTickFlag, BMagic_WallOfFireTargetEnd};
 
-Callback g_BMagicWallOfFireSlotModeHandlers[2] = {BMagic_WallOfFireFlameUpdate, BMagic_WallOfFireGlowUpdate};
+static Callback s_BMagicWallOfFireSlotModeHandlers[2] = {BMagic_WallOfFireFlameUpdate, BMagic_WallOfFireGlowUpdate};
 
-Callback g_BMagicWallOfFireFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_WallOfFireFlameGrow, Effect_CountUpAndMarkBattler, Effect_CountDownByTwoEndAtOne};
+static Callback s_BMagicWallOfFireFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_WallOfFireFlameGrow, Effect_CountUpAndMarkBattler, Effect_CountDownByTwoEndAtOne};
 
-Callback g_BMagicWallOfFireGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_WallOfFireGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};
+static Callback s_BMagicWallOfFireGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_WallOfFireGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};

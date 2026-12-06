@@ -1,13 +1,15 @@
 /* magic167: code that recurs in other battle magic overlays. */
 #include "magic167_03.h"
 
-#include "overlays/bmagic/shared/Effect_BrightenPalette.h"
+static Callback s_BMagicLastResortRingStepHandlers[];
 
-#include "overlays/bmagic/shared/Effect_Pause.h"
+#include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
+
+#include "overlays/bmagic/shared/Effect_Pause.inc.c"
 
 /* Darkens the palette fade row the effect timer indexes and, when its red reaches zero, releases the selected battler's fades and advances the mode. */
 /* func_801EF080 */
-MATCH void BMagic_LastResortFadeDown(void) {
+MATCH static void BMagic_LastResortFadeDown(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
@@ -18,12 +20,12 @@ MATCH void BMagic_LastResortFadeDown(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF2D8 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_LastResortRingDrawDisc(void);
@@ -33,7 +35,7 @@ static void BMagic_LastResortBeamDrawSparks(s32 step);
 
 /* func_801EF31C */
 MATCH static void BMagic_LastResortRingUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicLastResortRingStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicLastResortRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
         g_ScratchPad.cells.words[1] = SELF(PartyMember)->arg.count * 5;
@@ -46,9 +48,8 @@ MATCH static void BMagic_LastResortRingUpdate(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
+#include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.inc.c"
 
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EF4B0 */
@@ -413,5 +414,5 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
     }
 }
 
-Callback g_BMagicLastResortRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
-Callback D_801F08C4[4]                         = {BMagic_LastResortBeamWait, BMagic_LastResortBeamRise, BMagic_LastResortBeamShrink, func_801EFBE4};
+static Callback s_BMagicLastResortRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
+Callback        D_801F08C4[4]                         = {BMagic_LastResortBeamWait, BMagic_LastResortBeamRise, BMagic_LastResortBeamShrink, func_801EFBE4};

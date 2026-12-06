@@ -1,6 +1,8 @@
 /* magic114: a second object, set off by its own .rodata. */
 #include "magic114_03.h"
 
+static Callback D_801F1230[];
+
 /* One segment of the fan. */
 /* func_801EF280 */
 MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
@@ -630,5 +632,5 @@ MATCH void BMagic_FireWhipDrawRays(void) {
     }
 }
 
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_DispatchEffectStepAt3, BMagic_FireWhipBeamTask, BMagic_FireWhipUpdateScript, BMagic_FireWhipTrailStart, BMagic_FireWhipTrailSpawn};
-Callback D_801F1230[5]                 = {func_801EFE70, BMagic_ApplyDamageFlags, BMagic_FireWhipBeamFade, BMagic_FireWhipInitActor, BMagic_FireWhipAnimStep};
+Callback        g_BMagicEffectModeHandlers[5] = {BMagic_DispatchEffectStepAt3, BMagic_FireWhipBeamTask, BMagic_FireWhipUpdateScript, BMagic_FireWhipTrailStart, BMagic_FireWhipTrailSpawn};
+static Callback D_801F1230[5]                 = {func_801EFE70, BMagic_ApplyDamageFlags, BMagic_FireWhipBeamFade, BMagic_FireWhipInitActor, BMagic_FireWhipAnimStep};

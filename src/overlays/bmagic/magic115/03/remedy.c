@@ -1,7 +1,10 @@
 /* magic115: one source file; the bytes show no boundary inside this image. */
 #include "magic115_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC14.h"
+static Callback s_BMagicRemedyOrbitHandlers[];
+static Callback s_BMagicRemedyMoteHandlers[];
+
+#include "overlays/bmagic/shared/func_801EEC14.inc.c"
 
 /* func_801EEC80 */
 MATCH static void BMagic_RemedyStart(void) {
@@ -56,16 +59,16 @@ MATCH static void func_801EEEB0(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EF054 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF098 */
 MATCH static void BMagic_RemedyOrbitUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicRemedyOrbitHandlers + 1, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicRemedyOrbitHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }
@@ -158,12 +161,13 @@ MATCH static void BMagic_RemedyOrbitFade(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 /* func_801EF5F8 */
 MATCH static void BMagic_RemedyMoteUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicRemedyMoteHandlers + 1, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicRemedyMoteHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }
@@ -214,5 +218,5 @@ MATCH static void Effect_TickDownAndClear_801EF888(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }
 
-Callback g_BMagicRemedyOrbitHandlers[4] = {BMagic_RemedyMoteUpdate, BMagic_RemedyOrbitStart, BMagic_RemedyOrbit, BMagic_RemedyOrbitFade};
-Callback g_BMagicRemedyMoteHandlers[5]  = {Effect_TickDownAndClear, BMagic_RemedyMoteStart, BMagic_RemedyMoteTick, func_801EF7F4, Effect_TickDownAndClear_801EF888};
+static Callback s_BMagicRemedyOrbitHandlers[4] = {BMagic_RemedyMoteUpdate, BMagic_RemedyOrbitStart, BMagic_RemedyOrbit, BMagic_RemedyOrbitFade};
+static Callback s_BMagicRemedyMoteHandlers[5]  = {Effect_TickDownAndClear, BMagic_RemedyMoteStart, BMagic_RemedyMoteTick, func_801EF7F4, Effect_TickDownAndClear_801EF888};

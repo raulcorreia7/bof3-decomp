@@ -1,7 +1,15 @@
 /* magic079: one source file; the bytes show no boundary inside this image. */
 #include "magic079_03.h"
 
-static void BMagic_DrainStart(void);
+static Callback D_801F02B4[];
+static Callback D_801F02C8[];
+static s32      D_801F02DC[];
+static s32      D_801F031C[];
+static Callback D_801F035C[];
+static Callback D_801F036C[];
+static s32      D_801F037C[];
+
+void BMagic_DrainStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_DrainTask(void) {
@@ -28,10 +36,10 @@ MATCH static void BMagic_DrainStart(void) {
     SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EED98 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_DrainOrbDraw(void);
@@ -43,7 +51,7 @@ MATCH static void BMagic_DrainOrbATask(void) {
 }
 
 /* func_801EEE64 */
-MATCH void BMagic_DrainOrbAPlace(void) {
+MATCH static void BMagic_DrainOrbAPlace(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleSelectedActor->pos.x.fixed - 0x4000;
     SELF(PartyMember)->pos.y.fixed = g_BattleSelectedActor->pos.y.fixed - 0x4000;
     SELF(PartyMember)->pos.z.fixed = g_BattleSelectedActor->pos.z.fixed + 0x04000000;
@@ -54,7 +62,7 @@ MATCH void BMagic_DrainOrbAPlace(void) {
 }
 
 /* func_801EEEE4 */
-MATCH void BMagic_DrainOrbASink(void) {
+MATCH static void BMagic_DrainOrbASink(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
 
@@ -68,7 +76,7 @@ MATCH void BMagic_DrainOrbASink(void) {
 }
 
 /* func_801EEF34 */
-MATCH void BMagic_DrainOrbARun(void) {
+MATCH static void BMagic_DrainOrbARun(void) {
     u8 count;
     u8 timer;
 
@@ -85,7 +93,7 @@ MATCH void BMagic_DrainOrbARun(void) {
 }
 
 /* func_801EEFB8 */
-MATCH void BMagic_DrainOrbASignal(void) {
+MATCH static void BMagic_DrainOrbASignal(void) {
     u8 count;
     u8 timer_next;
 
@@ -102,7 +110,7 @@ MATCH void BMagic_DrainOrbASignal(void) {
 }
 
 /* func_801EF048 */
-MATCH void BMagic_DrainOrbAEnd(void) {
+MATCH static void BMagic_DrainOrbAEnd(void) {
     PartyMember* work;
 
     work              = SELF(PartyMember);
@@ -120,7 +128,7 @@ MATCH static void BMagic_DrainOrbRun(void) {
 }
 
 /* func_801EF130 */
-MATCH void BMagic_DrainOrbBPlace(void) {
+MATCH static void BMagic_DrainOrbBPlace(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -137,7 +145,7 @@ MATCH void BMagic_DrainOrbBPlace(void) {
 }
 
 /* func_801EF1DC */
-MATCH void BMagic_DrainOrbBDrop(void) {
+MATCH static void BMagic_DrainOrbBDrop(void) {
     PartyMember* work;
     u8           timer;
 
@@ -152,7 +160,7 @@ MATCH void BMagic_DrainOrbBDrop(void) {
 }
 
 /* func_801EF23C */
-MATCH void BMagic_DrainOrbBRun(void) {
+MATCH static void BMagic_DrainOrbBRun(void) {
     u8 count;
     u8 timer;
 
@@ -169,7 +177,7 @@ MATCH void BMagic_DrainOrbBRun(void) {
 }
 
 /* func_801EF2BC */
-MATCH void BMagic_DrainOrbBWait(void) {
+MATCH static void BMagic_DrainOrbBWait(void) {
     u8 count;
     u8 timer_next;
 
@@ -186,7 +194,7 @@ MATCH void BMagic_DrainOrbBWait(void) {
 }
 
 /* func_801EF348 */
-MATCH void BMagic_DrainOrbBEnd(void) {
+MATCH static void BMagic_DrainOrbBEnd(void) {
     PartyMember* work;
 
     work              = SELF(PartyMember);
@@ -198,7 +206,8 @@ MATCH void BMagic_DrainOrbBEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* Draws the effect's spiral. */
 /* func_801EF458 */
@@ -316,7 +325,7 @@ MATCH static void BMagic_DrainOrbDiscRun(void) {
 }
 
 /* func_801EFC74 */
-MATCH void BMagic_DrainOrbCPlace(void) {
+MATCH static void BMagic_DrainOrbCPlace(void) {
     PartyMember* src;
 
     src                            = g_Battle.selected_actor;
@@ -332,7 +341,7 @@ MATCH void BMagic_DrainOrbCPlace(void) {
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
 /* func_801EFD2C */
-MATCH void BMagic_DrainOrbCWait(void) {
+MATCH static void BMagic_DrainOrbCWait(void) {
     SELF(PartyMember)->timer -= 1;
     if (g_BattleEffectBattler->param.timer == SELF(PartyMember)->header.mode) {
         SELF(PartyMember)->header.step += 1;
@@ -340,7 +349,7 @@ MATCH void BMagic_DrainOrbCWait(void) {
 }
 
 /* func_801EFD84 */
-MATCH void BMagic_DrainOrbCEnd(void) {
+MATCH static void BMagic_DrainOrbCEnd(void) {
     PartyMember* work;
     PartyMember* active;
 
@@ -363,7 +372,7 @@ MATCH static void BMagic_DrainOrbDiscRun_801EFE00(void) {
 }
 
 /* func_801EFE88 */
-MATCH void BMagic_DrainOrbDiscPlace(void) {
+MATCH static void BMagic_DrainOrbDiscPlace(void) {
     PartyMember* src;
     u8           timer;
 
@@ -384,7 +393,7 @@ MATCH void Effect_CountUpAndStep_801EFF08(void) {
 }
 
 /* func_801EFF58 */
-MATCH void BMagic_DrainOrbDiscWait(void) {
+MATCH static void BMagic_DrainOrbDiscWait(void) {
     SELF(PartyMember)->timer += 1;
     if (g_BattleEffectBattler->param.timer == SELF(PartyMember)->header.mode) {
         SELF(PartyMember)->header.step += 1;
@@ -392,7 +401,7 @@ MATCH void BMagic_DrainOrbDiscWait(void) {
 }
 
 /* func_801EFFB0 */
-MATCH void BMagic_DrainOrbDiscEnd(void) {
+MATCH static void BMagic_DrainOrbDiscEnd(void) {
     PartyMember* work;
     PartyMember* active;
 
@@ -446,16 +455,16 @@ MATCH static void BMagic_DrainOrbDrawDisc(void) {
 
 Callback g_BMagicEffectModeHandlers[4] = {BMagic_DrainOrbATask, BMagic_DrainOrbRun, BMagic_DrainOrbDiscRun, BMagic_DrainOrbDiscRun_801EFE00};
 
-Callback D_801F02B4[5] = {BMagic_DrainOrbAPlace, BMagic_DrainOrbASink, BMagic_DrainOrbARun, BMagic_DrainOrbASignal, BMagic_DrainOrbAEnd};
+static Callback D_801F02B4[5] = {BMagic_DrainOrbAPlace, BMagic_DrainOrbASink, BMagic_DrainOrbARun, BMagic_DrainOrbASignal, BMagic_DrainOrbAEnd};
 
-Callback D_801F02C8[5] = {BMagic_DrainOrbBPlace, BMagic_DrainOrbBDrop, BMagic_DrainOrbBRun, BMagic_DrainOrbBWait, BMagic_DrainOrbBEnd};
+static Callback D_801F02C8[5] = {BMagic_DrainOrbBPlace, BMagic_DrainOrbBDrop, BMagic_DrainOrbBRun, BMagic_DrainOrbBWait, BMagic_DrainOrbBEnd};
 
-s32 D_801F02DC[16] = {96, 128, 160, 192, 192, 160, 128, 96, 64, 32, 16, 8, 8, 16, 32, 64};
+static s32 D_801F02DC[16] = {96, 128, 160, 192, 192, 160, 128, 96, 64, 32, 16, 8, 8, 16, 32, 64};
 
-s32 D_801F031C[16] = {64, 32, 16, 8, 8, 16, 32, 64, 64, 32, 16, 8, 8, 16, 32, 64};
+static s32 D_801F031C[16] = {64, 32, 16, 8, 8, 16, 32, 64, 64, 32, 16, 8, 8, 16, 32, 64};
 
-Callback D_801F035C[4] = {BMagic_DrainOrbCPlace, Effect_CountUpAndStep, BMagic_DrainOrbCWait, BMagic_DrainOrbCEnd};
+static Callback D_801F035C[4] = {BMagic_DrainOrbCPlace, Effect_CountUpAndStep, BMagic_DrainOrbCWait, BMagic_DrainOrbCEnd};
 
-Callback D_801F036C[4] = {BMagic_DrainOrbDiscPlace, Effect_CountUpAndStep_801EFF08, BMagic_DrainOrbDiscWait, BMagic_DrainOrbDiscEnd};
+static Callback D_801F036C[4] = {BMagic_DrainOrbDiscPlace, Effect_CountUpAndStep_801EFF08, BMagic_DrainOrbDiscWait, BMagic_DrainOrbDiscEnd};
 
-s32 D_801F037C[16] = {96, 64, 32, 16, 16, 32, 64, 96, 128, 160, 192, 224, 224, 192, 160, 128};
+static s32 D_801F037C[16] = {96, 64, 32, 16, 16, 32, 64, 96, 128, 160, 192, 224, 224, 192, 160, 128};

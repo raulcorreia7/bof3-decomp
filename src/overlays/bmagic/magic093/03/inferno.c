@@ -4,7 +4,7 @@
 static void BMagic_InfernoStart(void);
 static void BMagic_InfernoFlameSparkDraw(void);
 
-#include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
+#include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
 static void BMagic_InfernoTargetCenter(void);
 static void BMagic_InfernoFlameColumnDrawDisc(void);
@@ -222,7 +222,8 @@ MATCH static void BMagic_InfernoFlameColumnEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF85C */
 MATCH static void BMagic_InfernoFlameColumnDrawDisc(void) {
@@ -437,12 +438,11 @@ MATCH static void BMagic_InfernoFlameSparkDraw(void) {
 }
 
 /* func_801F05BC */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F0620 */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* func_801F0670 */
 MATCH static void BMagic_InfernoTargetCenter(void) {

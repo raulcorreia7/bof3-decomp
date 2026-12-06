@@ -1,7 +1,10 @@
 /* magic039: one source file; the bytes show no boundary inside this image. */
 #include "magic039_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+static const StepHandlers6 s_BMagicFocusAuraStepHandlers;
+static const StepHandlers3 s_BMagicFocusMoteStepHandlers;
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 static s32  BMagic_FocusPickVariant(void);
 static void BMagic_FocusAuraDrawRing(void);
@@ -49,9 +52,10 @@ MATCH static void BMagic_FocusStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_NextStepOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_NextStepOnZeroTick.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEF3C */
 MATCH static s32 BMagic_FocusPickVariant(void) {
@@ -71,10 +75,10 @@ MATCH static s32 BMagic_FocusPickVariant(void) {
 static void BMagic_FocusMoteDraw(void);
 
 /* func_801EEFA8 */
-MATCH void BMagic_FocusAuraUpdate(void) {
+MATCH static void BMagic_FocusAuraUpdate(void) {
     StepHandlers6 handlers;
 
-    handlers = g_BMagicFocusAuraStepHandlers;
+    handlers = s_BMagicFocusAuraStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
@@ -84,7 +88,7 @@ MATCH void BMagic_FocusAuraUpdate(void) {
     }
 }
 
-MATCH void func_801EF070(void) {
+MATCH static void func_801EF070(void) {
     PartyMember* src;
 
     src                            = (PartyMember*)g_BattleEffectBattler;
@@ -97,7 +101,7 @@ MATCH void func_801EF070(void) {
 }
 
 /* func_801EF0D4 */
-MATCH void BMagic_FocusAuraGrow(void) {
+MATCH static void BMagic_FocusAuraGrow(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count + 2;
@@ -109,7 +113,7 @@ MATCH void BMagic_FocusAuraGrow(void) {
 }
 
 /* func_801EF134 */
-MATCH void BMagic_FocusAuraSwell(void) {
+MATCH static void BMagic_FocusAuraSwell(void) {
     u8            timer_next;
     PartyMember** selected;
 
@@ -125,7 +129,7 @@ MATCH void BMagic_FocusAuraSwell(void) {
 }
 
 /* func_801EF1F4 */
-MATCH void BMagic_FocusAuraBrighten(void) {
+MATCH static void BMagic_FocusAuraBrighten(void) {
     SELF(PartyMember)->arg.count += 1;
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.r += 2;
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.g += 2;
@@ -136,7 +140,7 @@ MATCH void BMagic_FocusAuraBrighten(void) {
 }
 
 /* Counts the effect counter up and fades the palette row the effect claimed down to zero, then steps. */
-MATCH void func_801EF320(void) {
+MATCH static void func_801EF320(void) {
     SELF(PartyMember)->arg.count += 1;
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.r -= 2;
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.g -= 2;
@@ -147,7 +151,7 @@ MATCH void func_801EF320(void) {
 }
 
 /* func_801EF44C */
-MATCH void BMagic_FocusAuraEnd(void) {
+MATCH static void BMagic_FocusAuraEnd(void) {
     u8 timer_next;
 
     SELF(PartyMember)->arg.count += 1;
@@ -162,10 +166,10 @@ MATCH void BMagic_FocusAuraEnd(void) {
 }
 
 /* func_801EF4E4 */
-MATCH void BMagic_FocusMoteUpdate(void) {
+MATCH static void BMagic_FocusMoteUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicFocusMoteStepHandlers;
+    handlers = s_BMagicFocusMoteStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -174,7 +178,7 @@ MATCH void BMagic_FocusMoteUpdate(void) {
 }
 
 /* func_801EF584 */
-MATCH void BMagic_FocusMoteStart(void) {
+MATCH static void BMagic_FocusMoteStart(void) {
     PartyMember* work;
     s16*         angle_cell;
     u8           count;
@@ -196,13 +200,13 @@ MATCH void BMagic_FocusMoteStart(void) {
 }
 
 /* func_801EF690 */
-MATCH void BMagic_FocusMoteGrow(void) {
+MATCH static void BMagic_FocusMoteGrow(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(arg.count, 16, 128);
 }
 
-MATCH void Effect_CountDownTimer(void) {
+MATCH static void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(8);
 }
 
@@ -235,7 +239,8 @@ MATCH static void BMagic_FocusMoteDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(POLY_G4));
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* Draw the magic039 flame as 64 shaded quads round the effect. */
 /* func_801EFAA4 */
@@ -339,5 +344,5 @@ MATCH static void BMagic_FocusAuraDrawDisc(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-StepHandlers6 g_BMagicFocusAuraStepHandlers = {{func_801EF070, BMagic_FocusAuraGrow, BMagic_FocusAuraSwell, BMagic_FocusAuraBrighten, func_801EF320, BMagic_FocusAuraEnd}};
-StepHandlers3 g_BMagicFocusMoteStepHandlers = {{BMagic_FocusMoteStart, BMagic_FocusMoteGrow, Effect_CountDownTimer}};
+static const StepHandlers6 s_BMagicFocusAuraStepHandlers = {{func_801EF070, BMagic_FocusAuraGrow, BMagic_FocusAuraSwell, BMagic_FocusAuraBrighten, func_801EF320, BMagic_FocusAuraEnd}};
+static const StepHandlers3 s_BMagicFocusMoteStepHandlers = {{BMagic_FocusMoteStart, BMagic_FocusMoteGrow, Effect_CountDownTimer}};

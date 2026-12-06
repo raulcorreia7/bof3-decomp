@@ -1,8 +1,10 @@
 /* magic122: one source file; the bytes show no boundary inside this image. */
 #include "magic122_03.h"
 
-static void BMagic_FlameBreathBeamDrawTextured(void);
-static void BMagic_FlameBreathStart(void);
+static Callback s_BMagicFlameBreathBeamStepHandlers[];
+
+void BMagic_FlameBreathBeamDrawTextured(void);
+void BMagic_FlameBreathStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_FlameBreathTask(void) {
@@ -64,17 +66,17 @@ MATCH static void BMagic_FlameBreathStart(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.inc.c"
 
 /* func_801EEE5C */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_FlameBreathBeamDrawGlow(void);
 
 /* func_801EEEA0 */
 MATCH static void BMagic_FlameBreathBeamUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicFlameBreathBeamStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicFlameBreathBeamStepHandlers, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {
             BMagic_FlameBreathBeamDrawGlow();
@@ -148,11 +150,8 @@ MATCH static void BMagic_FlameBreathBeamWiden(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpTimerCallSelector.h"
-
-#include "overlays/bmagic/shared/Effect_CountUpAndStepAt120.h"
-
-#include "overlays/bmagic/shared/Effect_CountUpAndEndAt136.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpSteps.inc.c"
 
 /* func_801EF324 */
 MATCH static void BMagic_FlameBreathBeamDrawTextured(void) {
@@ -320,4 +319,5 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-Callback g_BMagicFlameBreathBeamStepHandlers[5] = {BMagic_FlameBreathBeamAim, BMagic_FlameBreathBeamWiden, Effect_CountUpTimerCallSelector, Effect_CountUpAndStepAt120, Effect_CountUpAndEndAt136};
+static Callback s_BMagicFlameBreathBeamStepHandlers[5] = {BMagic_FlameBreathBeamAim, BMagic_FlameBreathBeamWiden, Effect_CountUpTimerCallSelector, Effect_CountUpAndStepAt120,
+                                                          Effect_CountUpAndEndAt136};

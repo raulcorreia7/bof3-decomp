@@ -2,6 +2,8 @@
 #include "scena06_00.h"
 #include "sys/exe.h"
 
+static void func_801FBC88(void);
+
 /* Step script: party lines, a field actor for Ryu in the party, then scripted battle 0x1C. */
 /* func_801FB30C */
 MATCH void Scene_Battle28Part1Run(void) {

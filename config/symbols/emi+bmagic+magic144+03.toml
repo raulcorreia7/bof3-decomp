@@ -34,7 +34,7 @@ BMagic_WallOfFireDrawGlow = { addr = 0x801F01D0, type = "func", source = "Draws 
 BMagic_AllocEffect = { addr = 0x801F046C, type = "func", source = "Claims the first free slot of the 48-entry effect table (bit 0 of header.flags) and returns its index, or 0xFF when every slot is in use in magic144 (Wall of Fire)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F04D0, source = "Handlers of magic144 (Wall of Fire), run by header.mode (byte 0x01)." }
 g_BMagicWallOfFireTargetStepHandlers = { addr = 0x801F04D4, source = "The steps of the target effect: spawn, hit, wait for the 0x80 mark, end." }
-g_BMagicWallOfFireSlotModeHandlers = { addr = 0x801F04E4, source = "The handlers of the effect records, run by header.mode: flame and glow." }
-g_BMagicWallOfFireFlameStepHandlers = { addr = 0x801F04EC, source = "The steps of the flame: place, grow, hold, fade." }
-g_BMagicWallOfFireGlowStepHandlers = { addr = 0x801F04FC, source = "The steps of a glow: place, grow, wait for the 0x80 mark, count down." }
+s_BMagicWallOfFireSlotModeHandlers = { addr = 0x801F04E4, source = "The handlers of the effect records, run by header.mode: flame and glow." }
+s_BMagicWallOfFireFlameStepHandlers = { addr = 0x801F04EC, source = "The steps of the flame: place, grow, hold, fade." }
+s_BMagicWallOfFireGlowStepHandlers = { addr = 0x801F04FC, source = "The steps of a glow: place, grow, wait for the 0x80 mark, count down." }
 g_BMagicWallOfFireEffects = { addr = 0x801F050C, source = "The effect records of the overlay (BATTLE_EFFECT_COUNT rows) that BMagic_AllocEffect claims and the module entry runs while in use." }

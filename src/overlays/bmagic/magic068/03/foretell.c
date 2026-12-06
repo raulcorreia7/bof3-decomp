@@ -1,7 +1,7 @@
 /* magic068: one source file; the bytes show no boundary inside this image. */
 #include "magic068_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC18.h"
+#include "overlays/bmagic/shared/func_801EEC18.inc.c"
 
 static void BMagic_ForetellDrawTiles(void);
 
@@ -360,4 +360,4 @@ MATCH static void BMagic_ForetellOrbDraw(void) {
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"

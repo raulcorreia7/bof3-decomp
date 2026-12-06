@@ -78,6 +78,7 @@ MATCH static void func_800C1A84(void) {
     SELF_SET(saved);
 }
 
-#include "shared/Effect_PlayOnce.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_PlayOnce.inc.c"
 
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C18F0, Boss_DoNothing, Boss_DoNothing_800C1900};

@@ -1,7 +1,10 @@
 /* magic110: one source file; the bytes show no boundary inside this image. */
 #include "magic110_03.h"
 
-#include "overlays/bmagic/shared/Effect_DispatchMode.h"
+static Callback s_BMagicRagnarokSpriteChildStepHandlers[];
+static Callback D_801F049C[];
+
+#include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
 static void BMagic_RagnarokDrawScreenTint(void);
 static void BMagic_RagnarokDrawSpark(void);
@@ -117,7 +120,8 @@ MATCH static void BMagic_RagnarokFadeOut(void) {
     }
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
 /* Covers the screen with two semi-transparent quads in one flat shade of timer times 15; the shade from byte 0x09 is stored first and overwritten. */
 /* func_801EF148 */
@@ -151,19 +155,20 @@ MATCH static void BMagic_RagnarokDrawScreenTint(void) {
 /* func_801EF43C */
 MATCH static void BMagic_RagnarokSpriteChild(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicRagnarokSpriteChildStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicRagnarokSpriteChildStepHandlers, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step >= 2) {
         Area_AddGridActor();
     }
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTimerStep.inc.c"
 
 static void BMagic_RagnarokDrawDisc(void);
 
 /* func_801EF528 */
-MATCH void BMagic_RagnarokSpriteInit(void) {
+MATCH static void BMagic_RagnarokSpriteInit(void) {
     PartyMember* work;
     PartyMember* next;
 
@@ -197,7 +202,7 @@ MATCH void BMagic_RagnarokSpriteInit(void) {
 }
 
 /* func_801EF648 */
-MATCH void BMagic_RagnarokSpriteRise(void) {
+MATCH static void BMagic_RagnarokSpriteRise(void) {
     PartyMember* work;
 
     SELF(PartyMember)->screen_x.value = (RANDOM_MASK(3)) + 0x9F;
@@ -210,7 +215,7 @@ MATCH void BMagic_RagnarokSpriteRise(void) {
 }
 
 /* func_801EF6B4 */
-MATCH void BMagic_RagnarokSpriteClimb(void) {
+MATCH static void BMagic_RagnarokSpriteClimb(void) {
     u16 position;
 
     SELF(PartyMember)->screen_x.value = RANDOM_MASK(3) + 0x9F;
@@ -223,7 +228,7 @@ MATCH void BMagic_RagnarokSpriteClimb(void) {
 }
 
 /* func_801EF740 */
-MATCH void BMagic_RagnarokSpriteLeave(void) {
+MATCH static void BMagic_RagnarokSpriteLeave(void) {
     u16 position;
 
     SELF(PartyMember)->screen_x.value = RANDOM_MASK(3) + 0x9F;
@@ -246,7 +251,7 @@ MATCH static void func_801EF7B4(void) {
 }
 
 /* func_801EF844 */
-MATCH void BMagic_RagnarokRingInit(void) {
+MATCH static void BMagic_RagnarokRingInit(void) {
     PartyMember* member;
 
     member              = SELF(PartyMember);
@@ -261,7 +266,7 @@ MATCH void BMagic_RagnarokRingInit(void) {
 }
 
 /* func_801EF8C0 */
-MATCH void BMagic_RagnarokRingGrow(void) {
+MATCH static void BMagic_RagnarokRingGrow(void) {
     PartyMember* member;
 
     member = SELF(PartyMember);
@@ -270,12 +275,12 @@ MATCH void BMagic_RagnarokRingGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.h"
-
 /* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.inc.c"
+
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EFA48 */
 MATCH static void BMagic_RagnarokDrawDisc(void) {
@@ -304,7 +309,8 @@ MATCH static void BMagic_RagnarokDrawDisc(void) {
     }
 }
 
-#include "overlays/bmagic/shared/BMagic_DarkRingQuads.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DarkRingQuads.inc.c"
 
 /* func_801EFC98 */
 MATCH void BMagic_DrawDarkRing(void) {
@@ -323,7 +329,7 @@ MATCH static void BMagic_RagnarokSparkRun(void) {
 }
 
 /* func_801F0040 */
-MATCH void BMagic_RagnarokSparkInit(void) {
+MATCH static void BMagic_RagnarokSparkInit(void) {
     PartyMember* work;
     s32*         channel;
 
@@ -337,7 +343,7 @@ MATCH void BMagic_RagnarokSparkInit(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801F00D8(void) {
+MATCH static void func_801F00D8(void) {
     PartyMember* work;
 
     work            = SELF(PartyMember);
@@ -382,6 +388,6 @@ MATCH static void BMagic_RagnarokDrawSpark(void) {
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
 }
 
-Callback g_BMagicRagnarokSpriteChildStepHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit, BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb, BMagic_RagnarokSpriteLeave};
-Callback D_801F048C[4]                              = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
-Callback D_801F049C[2]                              = {BMagic_RagnarokSparkInit, func_801F00D8};
+static Callback s_BMagicRagnarokSpriteChildStepHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit, BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb, BMagic_RagnarokSpriteLeave};
+Callback        D_801F048C[4]                              = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
+static Callback D_801F049C[2]                              = {BMagic_RagnarokSparkInit, func_801F00D8};

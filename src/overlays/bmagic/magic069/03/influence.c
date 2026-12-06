@@ -1,6 +1,10 @@
 /* magic069: one source file; the bytes show no boundary inside this image. */
 #include "magic069_03.h"
 
+static Callback s_BMagicInfluenceRightRingStepHandlers[];
+static Callback s_BMagicInfluenceLeftRingStepHandlers[];
+static Callback s_BMagicInfluenceMarkStepHandlers[];
+
 static void BMagic_InfluenceInit(void);
 static void BMagic_InfluenceDrawRing(void);
 static void BMagic_InfluenceDrawFans(void);
@@ -59,10 +63,10 @@ MATCH static void BMagic_InfluenceInit(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEE90 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_InfluenceDrawCross(void);
@@ -72,7 +76,7 @@ static void BMagic_InfluenceDrawCross(void);
 MATCH static void BMagic_InfluenceRightRingUpdate(void) {
     s32 tpage;
 
-    SYS_DISPATCH_BYTE(g_BMagicInfluenceRightRingStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicInfluenceRightRingStepHandlers, SELF(PartyMember)->header.step);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     if (SELF(PartyMember)->header.flags & 0x1) {
@@ -185,7 +189,7 @@ MATCH static void BMagic_InfluenceRightRingEnd(void) {
 /* Runs the left ring step that header.step selects and draws its ring and fans. */
 /* func_801EF30C */
 MATCH static void BMagic_InfluenceLeftRingUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicInfluenceLeftRingStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicInfluenceLeftRingStepHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     if (SELF(PartyMember)->header.flags & 0x1 && SELF(PartyMember)->header.step != 0) {
         BMagic_InfluenceDrawRing();
@@ -226,10 +230,10 @@ MATCH static void BMagic_InfluenceLeftRingApproach(void) {
     }
 }
 
-/* Runs the mark step that header.step selects from g_BMagicInfluenceMarkStepHandlers. */
+/* Runs the mark step that header.step selects from s_BMagicInfluenceMarkStepHandlers. */
 /* func_801EF520 */
 MATCH static void BMagic_InfluenceMarkUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicInfluenceMarkStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK(s_BMagicInfluenceMarkStepHandlers, step, g_Self);
 }
 
 /* Mark step 0: starts a palette fade on the mark's battler and places the mark's quad at its upper left. */
@@ -310,7 +314,8 @@ MATCH static void BMagic_InfluenceMarkGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 /* Draws the mark: a 48 wide textured quad as tall as the effect's timer. */
 /* func_801EFA84 */
@@ -471,7 +476,7 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
     }
 }
 
-Callback g_BMagicInfluenceRightRingStepHandlers[5] = {BMagic_InfluenceRightRingStart, BMagic_InfluenceRightRingApproach, BMagic_InfluenceRightRingSpawnMarks, BMagic_InfluenceRightRingPulse,
-                                                      BMagic_InfluenceRightRingEnd};
-Callback g_BMagicInfluenceLeftRingStepHandlers[2]  = {BMagic_InfluenceLeftRingStart, BMagic_InfluenceLeftRingApproach};
-Callback g_BMagicInfluenceMarkStepHandlers[5]      = {BMagic_InfluenceMarkStart, BMagic_InfluenceMarkFadeIn, BMagic_InfluenceMarkFadeOut, BMagic_InfluenceMarkGrow, Effect_TickDownAndClear};
+static Callback s_BMagicInfluenceRightRingStepHandlers[5] = {BMagic_InfluenceRightRingStart, BMagic_InfluenceRightRingApproach, BMagic_InfluenceRightRingSpawnMarks, BMagic_InfluenceRightRingPulse,
+                                                             BMagic_InfluenceRightRingEnd};
+static Callback s_BMagicInfluenceLeftRingStepHandlers[2]  = {BMagic_InfluenceLeftRingStart, BMagic_InfluenceLeftRingApproach};
+static Callback s_BMagicInfluenceMarkStepHandlers[5]      = {BMagic_InfluenceMarkStart, BMagic_InfluenceMarkFadeIn, BMagic_InfluenceMarkFadeOut, BMagic_InfluenceMarkGrow, Effect_TickDownAndClear};

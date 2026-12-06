@@ -1,6 +1,9 @@
 /* magic013: one source file; the bytes show no boundary inside this image. */
 #include "magic013_03.h"
 
+static const StepHandlers4 s_BMagicSnapStepHandlers;
+static Callback            s_BMagicSnapWaveStepHandlers[];
+
 static void BMagic_DispatchEffectModeAt7(void);
 static void func_801EF4F0(void);
 static void BMagic_SnapWaveDrawRingA(void);
@@ -10,8 +13,8 @@ static void func_801F00A8();
 static void BMagic_SnapSparkDraw(void);
 
 /* func_801EEC14 */
-MATCH void BMagic_SnapTask(void) {
-    StepHandlers4 handlers = g_BMagicSnapStepHandlers;
+MATCH static void BMagic_SnapTask(void) {
+    StepHandlers4 handlers = s_BMagicSnapStepHandlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -22,7 +25,7 @@ MATCH void BMagic_SnapTask(void) {
 }
 
 /* func_801EED28 */
-MATCH void BMagic_SnapStart(void) {
+MATCH static void BMagic_SnapStart(void) {
     PartyMember* actor;
     PartyMember* task;
     u16*         dest;
@@ -48,10 +51,11 @@ MATCH void BMagic_SnapStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_Pause.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_Pause.inc.c"
 
 /* func_801EEEA0 */
-MATCH void BMagic_SnapBuff(void) {
+MATCH static void BMagic_SnapBuff(void) {
     u8*          selector;
     u32          slot;
     PartyMember* work;
@@ -76,8 +80,8 @@ MATCH void BMagic_SnapBuff(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF014 */
-MATCH void BMagic_SnapWaveUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSnapWaveStepHandlers, SELF(PartyMember)->header.step);
+MATCH static void BMagic_SnapWaveUpdate(void) {
+    SYS_DISPATCH_BYTE(s_BMagicSnapWaveStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EF4F0();
         BMagic_SnapWaveDrawRingA();
@@ -89,7 +93,7 @@ MATCH void BMagic_SnapWaveUpdate(void) {
 }
 
 /* func_801EF0A4 */
-MATCH void BMagic_SnapWaveStart(void) {
+MATCH static void BMagic_SnapWaveStart(void) {
     SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
     SELF(PartyMember)->vars[0] = 0x20000;
     SELF(PartyMember)->vars[1] = 0;
@@ -107,10 +111,11 @@ MATCH void BMagic_SnapWaveStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpWorkByteAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpWorkByteAndStep.inc.c"
 
 /* func_801EF1F0 */
-MATCH void BMagic_SnapWaveBurst(void) {
+MATCH static void BMagic_SnapWaveBurst(void) {
     s32 i;
     u8  slot;
     u8  timer;
@@ -142,7 +147,7 @@ MATCH void BMagic_SnapWaveBurst(void) {
 }
 
 /* func_801EF36C */
-MATCH void BMagic_SnapWaveSwing(void) {
+MATCH static void BMagic_SnapWaveSwing(void) {
     s32 limit;
     u8  count;
 
@@ -166,7 +171,7 @@ MATCH void BMagic_SnapWaveSwing(void) {
     }
 }
 
-MATCH void func_801EF484(void) {
+MATCH static void func_801EF484(void) {
     PartyMember* work;
     PartyMember* active;
 
@@ -351,7 +356,11 @@ MATCH static void BMagic_SnapSparkDraw(void) {
 }
 
 /* func_801F0358 */
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+static const StepHandlers4 s_BMagicSnapStepHandlers = {{BMagic_SnapStart, Effect_Pause, BMagic_SnapBuff, Effect_StartOnZeroTick}};
 
-StepHandlers4 g_BMagicSnapStepHandlers = {{BMagic_SnapStart, Effect_Pause, BMagic_SnapBuff, Effect_StartOnZeroTick}};
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_SnapWaveUpdate};
+
+static Callback s_BMagicSnapWaveStepHandlers[5] = {BMagic_SnapWaveStart, Effect_CountUpWorkByteAndStep, BMagic_SnapWaveBurst, BMagic_SnapWaveSwing, func_801EF484};

@@ -9,10 +9,8 @@ extern s32 D_1F800004;
 
 extern s32      D_1F800008;
 extern s32      D_1F80000C;
-/* g_BMagicTempestGustModeHandlers */
 /* D_801EFC40 */
 extern Callback g_BMagicTempestGustModeHandlers[];
-/* g_BMagicTempestGustStepHandlers */
 /* D_801EFC44 */
 extern Callback g_BMagicTempestGustStepHandlers[];
 
@@ -25,7 +23,6 @@ extern BattleEffect D_801EFC60[];
 #define BMAGIC_EFFECT_SLOT_STEP BMagic_TempestGustUpdate
 extern StepHandlers3 D_801EEC04;
 
-void BMagic_TempestFlashUpdate(void);
 void Effect_ArmCounterNextStep(void);
 void Effect_CountUpAndStep(void);
 void Effect_StepWhileTickUnderTwo(void);

@@ -2,14 +2,20 @@ sha1: f6d79941730f33d3fc3cf62fa5be1facbaea73e9
 symbol_owners:
   - exe/slus_004_22
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x14, .data, rest]
+  - name: main
+    type: code
+    start: 0x14
+    vram: 0x801EEC14
+    align: 4
+    section_order: [.rodata, .text, .data, .bss]
+    subsegments:
+      - [0x14, .rodata, rest]
       - [0x24, c, rest]
   - [0x78C]

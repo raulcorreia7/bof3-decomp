@@ -1,7 +1,10 @@
 /* magic045: one source file; the bytes show no boundary inside this image. */
 #include "magic045_00.h"
 
-static void BMagic_BoneDartStart(void);
+static Callback s_BMagicBoneDartShaftHandlers[];
+static Callback s_BMagicBoneDartShadowHandlers[];
+
+void BMagic_BoneDartStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_BoneDartTask(void) {
@@ -53,7 +56,7 @@ MATCH static void BMagic_BoneDartStart(void) {
 /* func_801EEEE8 */
 MATCH static void BMagic_BoneDartShaftUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicBoneDartShaftHandlers + 1, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicBoneDartShaftHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }
@@ -148,12 +151,13 @@ MATCH static void BMagic_BoneDartShaftBounce(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 /* func_801EF40C */
 MATCH static void BMagic_BoneDartShadowUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicBoneDartShadowHandlers + 1, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicBoneDartShadowHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }
@@ -231,5 +235,5 @@ MATCH static void Effect_TickDownAndClear_801EF8A4(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }
 
-Callback g_BMagicBoneDartShaftHandlers[4]  = {BMagic_BoneDartShadowUpdate, BMagic_BoneDartShaftStart, BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce};
-Callback g_BMagicBoneDartShadowHandlers[5] = {Effect_TickDownAndClear, BMagic_BoneDartShadowStart, BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade, Effect_TickDownAndClear_801EF8A4};
+static Callback s_BMagicBoneDartShaftHandlers[4]  = {BMagic_BoneDartShadowUpdate, BMagic_BoneDartShaftStart, BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce};
+static Callback s_BMagicBoneDartShadowHandlers[5] = {Effect_TickDownAndClear, BMagic_BoneDartShadowStart, BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade, Effect_TickDownAndClear_801EF8A4};

@@ -1,6 +1,9 @@
 /* magic173: one source file; the bytes show no boundary inside this image. */
 #include "magic173_03.h"
 
+static Callback s_BMagicIntimidateStreakStepHandlers[];
+static Callback s_BMagicIntimidateImpactStepHandlers[];
+
 static void BMagic_IntimidateInit(void);
 static void BMagic_IntimidateDrawStreakNarrow(void);
 static void BMagic_IntimidateDrawStreakWide(void);
@@ -46,15 +49,15 @@ MATCH static void BMagic_IntimidateInit(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEDF0 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE34 */
 MATCH static void BMagic_IntimidateStreakUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicIntimidateStreakStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicIntimidateStreakStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->pick.variant != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
             BMagic_IntimidateDrawStreakNarrow();
@@ -191,8 +194,8 @@ MATCH static void BMagic_IntimidateStreakSlide(void) {
 }
 
 /* func_801EF484 */
-
-#include "overlays/bmagic/shared/Effect_EndTrail.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_EndTrail.inc.c"
 
 /* func_801EF4EC */
 MATCH static void BMagic_IntimidateDrawStreakNarrow(void) {
@@ -342,17 +345,16 @@ MATCH static void BMagic_IntimidateDrawStreakWide(void) {
 }
 
 /* func_801F02B0 */
-
-#include "overlays/bmagic/shared/Effect_RecordTrail.h"
+/* func_801F03A0 */
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_Trail.inc.c"
 
 /* func_801F03A0 */
-
-#include "overlays/bmagic/shared/Effect_ClearTrail.h"
 
 /* func_801F0488 */
 MATCH static void BMagic_IntimidateImpactUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicIntimidateImpactStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicIntimidateImpactStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Battle_ProjectRange();
         BMagic_IntimidateDrawImpactBurst();
@@ -431,5 +433,5 @@ MATCH static void BMagic_IntimidateDrawImpactBurst(void) {
     }
 }
 
-Callback g_BMagicIntimidateStreakStepHandlers[4] = {BMagic_IntimidateStreakPlace, BMagic_IntimidateStreakFly, BMagic_IntimidateStreakSlide, Effect_EndTrail};
-Callback g_BMagicIntimidateImpactStepHandlers[4] = {BMagic_IntimidateImpactPlace, BMagic_IntimidateImpactRise, BMagic_IntimidateImpactPlay, Effect_TickOnTimerZero};
+static Callback s_BMagicIntimidateStreakStepHandlers[4] = {BMagic_IntimidateStreakPlace, BMagic_IntimidateStreakFly, BMagic_IntimidateStreakSlide, Effect_EndTrail};
+static Callback s_BMagicIntimidateImpactStepHandlers[4] = {BMagic_IntimidateImpactPlace, BMagic_IntimidateImpactRise, BMagic_IntimidateImpactPlay, Effect_TickOnTimerZero};

@@ -1,7 +1,35 @@
 /* magic001: one source file; the bytes show no boundary inside this image. */
 #include "magic001_00.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+static void BMagic_NueStompChildBegin(void);
+static void BMagic_NueStompChildBounce(void);
+static void BMagic_NueStompChildCrouch(void);
+static void BMagic_NueStompChildDim(void);
+static void BMagic_NueStompChildDrop(void);
+static void BMagic_NueStompChildFade(void);
+static void BMagic_NueStompChildLand(void);
+static void BMagic_NueStompChildLeap(void);
+static void BMagic_NueStompChildRise(void);
+static void BMagic_NueStompChildStomp(void);
+static void func_801EF408(void);
+
+static const StepHandlers11 D_801EEC10 = {{BMagic_NueStompChildBegin, BMagic_NueStompChildLeap, BMagic_NueStompChildRise, BMagic_NueStompChildDrop, BMagic_NueStompChildCrouch,
+                                           BMagic_NueStompChildBounce, func_801EF408, BMagic_NueStompChildStomp, BMagic_NueStompChildLand, BMagic_NueStompChildDim, BMagic_NueStompChildFade}};
+static void                 BMagic_NueStompEndWhenChildDone_801EFA14(void);
+static void                 BMagic_NueStompJumpStart(void);
+
+static const StepHandlers3 s_BMagicNueStompJumpStepHandlers = {{BMagic_NueStompJumpStart, BMagic_NueStompEndWhenChildDone_801EFA14, Effect_StartPlaying_801EFA84}};
+static void                BMagic_NueStompJumpChildBegin(void);
+static void                BMagic_NueStompJumpChildDim(void);
+static void                BMagic_NueStompJumpChildFade(void);
+static void                BMagic_NueStompJumpChildHover(void);
+static void                BMagic_NueStompJumpChildReturn(void);
+static void                BMagic_NueStompJumpChildRise(void);
+
+static const Callback D_801EEC48[7] = {BMagic_NueStompJumpChildBegin, BMagic_NueStompJumpChildRise, BMagic_NueStompJumpChildHover, BMagic_NueStompJumpChildReturn,
+                                       Effect_PrimeTintOnScriptReady, BMagic_NueStompJumpChildDim,  BMagic_NueStompJumpChildFade};
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EECC4 */
 MATCH static void BMagic_NueStompStart(void) {
@@ -50,14 +78,14 @@ MATCH static void BMagic_NueStompEndWhenChildDone(void) {
     BMagic_ClearWorkFlagsAndStep();
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
 /* func_801EEFD8 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF01C */
-MATCH void BMagic_NueStompChildRun(void) {
+MATCH static void BMagic_NueStompChildRun(void) {
     StepHandlers11 handlers;
 
     handlers = D_801EEC10;
@@ -68,7 +96,7 @@ MATCH void BMagic_NueStompChildRun(void) {
 }
 
 /* func_801EF0E8 */
-MATCH void BMagic_NueStompChildBegin(void) {
+MATCH static void BMagic_NueStompChildBegin(void) {
     func_801E257C(g_Battle.active_battler, 10U);
     SELF(PartyMember)->unk_27    = g_BattleEffectBattler->unk_27;
     SELF(PartyMember)->arg.count = 0;
@@ -77,7 +105,7 @@ MATCH void BMagic_NueStompChildBegin(void) {
 }
 
 /* func_801EF164 */
-MATCH void BMagic_NueStompChildLeap(void) {
+MATCH static void BMagic_NueStompChildLeap(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_PlayActiveBattlerSE(2, 0);
         func_801E257C(g_Battle.active_battler, 11U);
@@ -88,7 +116,7 @@ MATCH void BMagic_NueStompChildLeap(void) {
 }
 
 /* func_801EF1CC */
-MATCH void BMagic_NueStompChildRise(void) {
+MATCH static void BMagic_NueStompChildRise(void) {
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     if (SELF(PartyMember)->vars[2] == 0) {
@@ -101,7 +129,7 @@ MATCH void BMagic_NueStompChildRise(void) {
 }
 
 /* func_801EF280 */
-MATCH void BMagic_NueStompChildDrop(void) {
+MATCH static void BMagic_NueStompChildDrop(void) {
     PartyMember* member;
     u8           timer;
 
@@ -120,7 +148,7 @@ MATCH void BMagic_NueStompChildDrop(void) {
 }
 
 /* func_801EF324 */
-MATCH void BMagic_NueStompChildCrouch(void) {
+MATCH static void BMagic_NueStompChildCrouch(void) {
     if (Script_AnimStepOnce() != 0u) {
         func_801E257C(g_Battle.active_battler, 10);
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
@@ -128,7 +156,7 @@ MATCH void BMagic_NueStompChildCrouch(void) {
 }
 
 /* func_801EF37C */
-MATCH void BMagic_NueStompChildBounce(void) {
+MATCH static void BMagic_NueStompChildBounce(void) {
     PartyMember* member;
 
     Script_AnimStepOnce();
@@ -144,7 +172,7 @@ MATCH void BMagic_NueStompChildBounce(void) {
     }
 }
 
-MATCH void func_801EF408(void) {
+MATCH static void func_801EF408(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->timer - 1;
     s32          value  = member->vars[2] + member->vars[5];
@@ -157,7 +185,7 @@ MATCH void func_801EF408(void) {
 }
 
 /* func_801EF468 */
-MATCH void BMagic_NueStompChildStomp(void) {
+MATCH static void BMagic_NueStompChildStomp(void) {
     u8 timer;
 
     Script_AnimStepOnce();
@@ -176,7 +204,7 @@ MATCH void BMagic_NueStompChildStomp(void) {
 }
 
 /* func_801EF518 */
-MATCH void BMagic_NueStompChildLand(void) {
+MATCH static void BMagic_NueStompChildLand(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
@@ -189,7 +217,7 @@ MATCH void BMagic_NueStompChildLand(void) {
 }
 
 /* func_801EF5CC */
-MATCH void BMagic_NueStompChildDim(void) {
+MATCH static void BMagic_NueStompChildDim(void) {
     PartyMember* work;
     PartyMember* source;
     s8           count;
@@ -208,27 +236,28 @@ MATCH void BMagic_NueStompChildDim(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_RampTintAndFinish.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RampTintAndFinish.inc.c"
 
 static void func_801F014C();
 static void BMagic_NueStompJumpChildDrawShadow(void);
 
 /* func_801EF688 */
-MATCH void BMagic_NueStompChildFade(void) {
+MATCH static void BMagic_NueStompChildFade(void) {
     EFFECT_RAMP_TINT_AND_END();
 }
 
 /* func_801EF72C */
-MATCH void BMagic_NueStompJumpTask(void) {
+MATCH static void BMagic_NueStompJumpTask(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicNueStompJumpStepHandlers;
+    handlers = s_BMagicNueStompJumpStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* Copy the active battler into a new effect as BMagic_NueStompStart does. */
 /* func_801EF78C */
-MATCH void BMagic_NueStompJumpStart(void) {
+MATCH static void BMagic_NueStompJumpStart(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -272,7 +301,7 @@ MATCH void BMagic_NueStompJumpStart(void) {
 }
 
 /* func_801EFA14 */
-MATCH void BMagic_NueStompEndWhenChildDone_801EFA14(void) {
+MATCH static void BMagic_NueStompEndWhenChildDone_801EFA14(void) {
     BMagic_ClearWorkFlagsAndStep();
 }
 
@@ -283,10 +312,11 @@ MATCH void Effect_StartPlaying_801EFA84(void) {
 }
 
 /* func_801EFAB8 */
-#include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.inc.c"
 
 /* func_801EFAFC */
-MATCH void BMagic_NueStompJumpChildRun(void) {
+MATCH static void BMagic_NueStompJumpChildRun(void) {
     Callback handlers[7];
 
     memcpy(handlers, D_801EEC48, sizeof(handlers));
@@ -302,7 +332,7 @@ MATCH void BMagic_NueStompJumpChildRun(void) {
 }
 
 /* func_801EFBEC */
-MATCH void BMagic_NueStompJumpChildBegin(void) {
+MATCH static void BMagic_NueStompJumpChildBegin(void) {
     SELF(PartyMember)->unk_27    = g_BattleEffectBattler->unk_27;
     SELF(PartyMember)->vars[2]   = 0x100;
     SELF(PartyMember)->vars[5]   = -0x10;
@@ -312,7 +342,7 @@ MATCH void BMagic_NueStompJumpChildBegin(void) {
 }
 
 /* func_801EFC54 */
-MATCH void BMagic_NueStompJumpChildRise(void) {
+MATCH static void BMagic_NueStompJumpChildRise(void) {
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     if (SELF(PartyMember)->timer != 0) {
@@ -328,7 +358,7 @@ MATCH void BMagic_NueStompJumpChildRise(void) {
 }
 
 /* func_801EFD28 */
-MATCH void BMagic_NueStompJumpChildHover(void) {
+MATCH static void BMagic_NueStompJumpChildHover(void) {
     s32 value;
     u8  timer;
     u8  next;
@@ -355,7 +385,7 @@ MATCH void BMagic_NueStompJumpChildHover(void) {
 }
 
 /* func_801EFE38 */
-MATCH void BMagic_NueStompJumpChildReturn(void) {
+MATCH static void BMagic_NueStompJumpChildReturn(void) {
     s32 value;
     u8  value2;
     u8  value3;
@@ -378,10 +408,11 @@ MATCH void BMagic_NueStompJumpChildReturn(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_PrimeTintOnScriptReady.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PrimeTintOnScriptReady.inc.c"
 
 /* func_801EFFCC */
-MATCH void BMagic_NueStompJumpChildDim(void) {
+MATCH static void BMagic_NueStompJumpChildDim(void) {
     PartyMember* work;
     PartyMember* source;
     s8           count;
@@ -406,7 +437,7 @@ MATCH void BMagic_NueStompJumpChildDim(void) {
 }
 
 /* func_801F00A8 */
-MATCH void BMagic_NueStompJumpChildFade(void) {
+MATCH static void BMagic_NueStompJumpChildFade(void) {
     EFFECT_RAMP_TINT_AND_END();
 }
 
@@ -469,9 +500,4 @@ MATCH static void BMagic_NueStompJumpChildDrawShadow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-StepHandlers11 D_801EEC10 = {{BMagic_NueStompChildBegin, BMagic_NueStompChildLeap, BMagic_NueStompChildRise, BMagic_NueStompChildDrop, BMagic_NueStompChildCrouch, BMagic_NueStompChildBounce,
-                              func_801EF408, BMagic_NueStompChildStomp, BMagic_NueStompChildLand, BMagic_NueStompChildDim, BMagic_NueStompChildFade}};
-
-StepHandlers3 g_BMagicNueStompJumpStepHandlers = {{BMagic_NueStompJumpStart, BMagic_NueStompEndWhenChildDone_801EFA14, Effect_StartPlaying_801EFA84}};
-Callback      D_801EEC48[7]                    = {BMagic_NueStompJumpChildBegin, BMagic_NueStompJumpChildRise, BMagic_NueStompJumpChildHover, BMagic_NueStompJumpChildReturn,
-                                                  Effect_PrimeTintOnScriptReady, BMagic_NueStompJumpChildDim,  BMagic_NueStompJumpChildFade};
+Callback g_BMagicEffectModeHandlers[2] = {BMagic_NueStompChildRun, BMagic_NueStompJumpChildRun};

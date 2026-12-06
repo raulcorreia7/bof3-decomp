@@ -14,7 +14,7 @@ typedef enum BMagicWallOfFireEffectMode {
     BMAGIC_WALL_OF_FIRE_EFFECT_TARGET = 0
 } BMagicWallOfFireEffectMode;
 
-/* The effects of the record table: header.mode picks the handler of g_BMagicWallOfFireSlotModeHandlers. */
+/* The effects of the record table: header.mode picks the handler of s_BMagicWallOfFireSlotModeHandlers. */
 typedef enum BMagicWallOfFireSlotMode {
     BMAGIC_WALL_OF_FIRE_SLOT_FLAME = 0,
     BMAGIC_WALL_OF_FIRE_SLOT_GLOW  = 1
@@ -22,14 +22,8 @@ typedef enum BMagicWallOfFireSlotMode {
 
 /* D_801F04D4 */
 extern Callback g_BMagicWallOfFireTargetStepHandlers[];
-/* D_801F04E4 */
-extern Callback g_BMagicWallOfFireSlotModeHandlers[];
-
-/* D_801F04EC */
-extern Callback g_BMagicWallOfFireFlameStepHandlers[];
 
 /* D_801F04FC */
-extern Callback     g_BMagicWallOfFireGlowStepHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801F050C */
 extern BattleEffect g_BMagicWallOfFireEffects[];
@@ -44,13 +38,9 @@ void BMagic_WallOfFireTargetEnd(void);
 void BMagic_WallOfFireTargetHit(void);
 void BMagic_WallOfFireTargetSpawn(void);
 void Effect_StepOnOwnTickFlag(void);
-void BMagic_WallOfFireFlameUpdate(void);
-void BMagic_WallOfFireGlowUpdate(void);
-void BMagic_WallOfFireFlameGrow(void);
 void Effect_CountDownByTwoEndAtOne(void);
 void Effect_CountUpAndMarkBattler(void);
 void Effect_StartAtTarget(void);
-void BMagic_WallOfFireGlowGrow(void);
 void Effect_AppearAtTarget(void);
 void Effect_StepOnTickFlag(void);
 void Effect_TickCounter(void);

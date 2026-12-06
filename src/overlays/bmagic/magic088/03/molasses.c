@@ -1,7 +1,7 @@
 /* magic088: one source file; the bytes show no boundary inside this image. */
 #include "magic088_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC20.h"
+#include "overlays/bmagic/shared/func_801EEC20.inc.c"
 
 static s32  BMagic_MolassesActionIndex(void);
 static void BMagic_MolassesDrawFan(void);
@@ -81,7 +81,8 @@ MATCH static void BMagic_MolassesDarken(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_Pause.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_Pause.inc.c"
 
 /* func_801EF0A8 */
 MATCH static void BMagic_MolassesLighten(void) {
@@ -160,10 +161,10 @@ MATCH static s32 BMagic_MolassesActionIndex(void) {
     return result;
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF4E0 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF524 */
@@ -175,9 +176,8 @@ MATCH void BMagic_MolassesFanUpdate(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
+#include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.inc.c"
 
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EF68C */
@@ -226,9 +226,10 @@ MATCH void BMagic_MolassesWaveUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTimerStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStepAt32.h"
+#include "overlays/bmagic/shared/Effect_CountUpAndStepAt32.inc.c"
 
 /* func_801EFA2C */
 MATCH void BMagic_MolassesWaveWait(void) {

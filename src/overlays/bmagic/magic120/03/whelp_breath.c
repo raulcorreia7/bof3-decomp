@@ -1,7 +1,9 @@
 /* magic120: one source file; the bytes show no boundary inside this image. */
 #include "magic120_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+static Callback s_BMagicWhelpBreathStreamStepHandlers[];
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* Spawns the stream and the actors, copies the battle palette row and advances the task mode. */
 /* func_801EEC70 */
@@ -91,10 +93,10 @@ MATCH static void BMagic_WhelpBreathWaitGrown(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.inc.c"
 
 /* func_801EF010 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_WhelpBreathDrawStream(void);
@@ -106,7 +108,7 @@ static void BMagic_WhelpBreathDrawShadeWedge(void);
 /* Runs the stream step that header.step selects and draws the stream once it has started, until the task's byte 0x0B is 0xFF. */
 /* func_801EF054 */
 MATCH static void BMagic_WhelpBreathStreamUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicWhelpBreathStreamStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicWhelpBreathStreamStepHandlers, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {
             BMagic_WhelpBreathDrawStream();
@@ -161,11 +163,8 @@ MATCH static void BMagic_WhelpBreathStreamGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpTimerCallSelector.h"
-
-#include "overlays/bmagic/shared/Effect_CountUpAndStepAt120.h"
-
-#include "overlays/bmagic/shared/Effect_CountUpAndEndAt136.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpSteps.inc.c"
 
 /* Draws the stream as two bands of textured quads that sway along the stream's angle. */
 /* func_801EF44C */
@@ -258,7 +257,8 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-#include "overlays/bmagic/shared/BMagic_UpdateStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_UpdateStep.inc.c"
 
 static void BMagic_WhelpBreathDrawPuffs(void);
 
@@ -548,7 +548,8 @@ MATCH static void BMagic_WhelpBreathDrawShadeWedge(void) {
     GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G3));
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
-Callback g_BMagicWhelpBreathStreamStepHandlers[5] = {BMagic_WhelpBreathStreamStart, BMagic_WhelpBreathStreamGrow, Effect_CountUpTimerCallSelector, Effect_CountUpAndStepAt120,
-                                                     Effect_CountUpAndEndAt136};
+static Callback s_BMagicWhelpBreathStreamStepHandlers[5] = {BMagic_WhelpBreathStreamStart, BMagic_WhelpBreathStreamGrow, Effect_CountUpTimerCallSelector, Effect_CountUpAndStepAt120,
+                                                            Effect_CountUpAndEndAt136};

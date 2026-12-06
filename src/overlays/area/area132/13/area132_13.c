@@ -8,6 +8,8 @@ static void Area_ZubloRingDrawColumn(void);
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
+static void Area_ClearEffectRows(void);
+
 /* func_801F2C48 */
 MATCH void Area_EffectStart(void) {
     SELF(Actor)->timer       = 0;

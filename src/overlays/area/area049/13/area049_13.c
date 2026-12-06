@@ -3,6 +3,8 @@
 
 #include "shared/AreaSprite.h"
 
+static void Area_ShardInit(void* shard);
+
 static void Area_SparkScatter(void);
 static u8   Area_SparksDraw(void);
 static u8   Area_ShardsDraw(void);

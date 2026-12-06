@@ -5,7 +5,7 @@ static void BMagic_TemptationSlotUpdate(void);
 static void BMagic_TemptationDrawFlash(void);
 
 /* func_801EEC14 */
-MATCH void BMagic_TemptationUpdate(void) {
+MATCH static void BMagic_TemptationUpdate(void) {
     ModeHandlers4 handlers = g_BMagicTemptationModeHandlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -155,10 +155,10 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EF2D8 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color);
@@ -385,9 +385,7 @@ MATCH static void BMagic_TemptationActorEnd(void) {
 }
 
 /* func_801F02D4 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F0338 */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"

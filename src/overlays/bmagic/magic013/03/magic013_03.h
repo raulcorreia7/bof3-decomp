@@ -7,11 +7,7 @@
 
 extern s32 D_1F800004;
 
-/* D_801EEC04 */
-extern StepHandlers4 g_BMagicSnapStepHandlers;
-
 /* D_801F03C0 */
-extern Callback     g_BMagicSnapWaveStepHandlers[];
 extern u8           D_801F03D4[];
 extern Callback     D_801F03DC[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
@@ -64,18 +60,10 @@ u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));                                                                                     \
     }
 
-void BMagic_SnapBuff(void);
-void BMagic_SnapStart(void);
 void Effect_Pause(void);
 
-void BMagic_SnapWaveBurst(void);
-void BMagic_SnapWaveStart(void);
-void BMagic_SnapWaveSwing(void);
 void Effect_CountUpWorkByteAndStep(void);
-void func_801EF484(void);
 void BMagic_SnapSparkLaunch(void);
 void func_801EFF88(void);
-
-void BMagic_SnapWaveUpdate(void);
 
 #endif

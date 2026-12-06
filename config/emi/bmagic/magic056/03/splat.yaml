@@ -1,21 +1,20 @@
 sha1: 558a24b74da66b3d7087c9a815d73faf928e34da
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x10, .data, sacrifice]
-      - [0x34, c, sacrifice]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x1B44
-    vram: 0x801F0744
+    start: 0x10
+    vram: 0x801EEC10
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x1B44, .data, bmagic_sacrifice_dome_step_handlers]
+      - [0x10, .rodata, sacrifice]
+      - [0x34, c, sacrifice]
+      - [0x1B44, .data, sacrifice]
   - [0x1B70]

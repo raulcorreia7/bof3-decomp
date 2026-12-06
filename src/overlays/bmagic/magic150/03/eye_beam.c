@@ -1,7 +1,7 @@
 /* magic150: one source file; the bytes show no boundary inside this image. */
 #include "magic150_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC20.h"
+#include "overlays/bmagic/shared/func_801EEC20.inc.c"
 
 static void BMagic_EyeBeamSparksClear(void);
 
@@ -78,7 +78,7 @@ MATCH static void BMagic_EyeBeamFire(void) {
 }
 
 /* func_801EEF80 */
-MATCH void BMagic_EyeBeamShrink(void) {
+MATCH static void BMagic_EyeBeamShrink(void) {
     s16* radius;
     u8   timer;
 
@@ -93,7 +93,8 @@ MATCH void BMagic_EyeBeamShrink(void) {
     }
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
 /* func_801EF040 */
 MATCH static void BMagic_EyeBeamDrawRing(void) {
@@ -187,7 +188,7 @@ MATCH static void BMagic_EyeBeamDrawSpiralSegment(Magic150SpanPair* pair) {
 
 /* Draws the beam along its path. */
 /* func_801EF4E0 */
-MATCH void BMagic_EyeBeamDrawPath(void) {
+MATCH static void BMagic_EyeBeamDrawPath(void) {
     s32 x;
     s32 step;
     u16 angle;

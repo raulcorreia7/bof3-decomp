@@ -1,7 +1,7 @@
 /* magic075: one source file; the bytes show no boundary inside this image. */
 #include "magic075_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
 MATCH static void BMagic_PurifyStart(void) {

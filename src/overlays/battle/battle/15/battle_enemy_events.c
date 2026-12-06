@@ -1,6 +1,8 @@
 /* The enemy events: which ones trigger and how they run. */
 #include "battle_15.h"
 
+static void Battle_SetEnemyEventTriggered(EnemyBattler* enemy, s32 bit, u8 set);
+
 static u8 Battle_ActionHasElement(u16 required_mask);
 static u8 Battle_OtherEventsTriggered(s32 skip_index, s32 enemy_slot);
 static u8 Battle_EnemyEventTriggered(volatile EnemyBattler* enemy, s32 bit_index);

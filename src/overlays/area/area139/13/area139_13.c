@@ -7,6 +7,9 @@ static void Area_LineEffectDrawRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
+static void Area_LineEffectPushParty(s32 mode);
+static void func_801F3A7C(); /* the callers pass two pointers the body never reads */
+
 /* func_801F2C48 */
 MATCH void Area_LineEffectStart(void) {
     Actor* work;

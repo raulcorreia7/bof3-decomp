@@ -1,22 +1,21 @@
 sha1: 4799c291d907bb8d7d7ee7b8cd3af3cbec0d7541
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x10, .data, blizzard]
-      - [0x24, c, blizzard]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x1808
-    vram: 0x801F0408
+    start: 0x10
+    vram: 0x801EEC10
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x10, .rodata, blizzard]
+      - [0x24, c, blizzard]
       - [0x1808, bin, blizzard_data_3]
       - [0x1888, bin, g_BMagicBlizzardShardGrowLimits]
       - [0x1898, bin, blizzard_data_2]

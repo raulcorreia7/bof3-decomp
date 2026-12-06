@@ -101,9 +101,10 @@ MATCH static void BMagic_ThunderClapBoltFade(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.inc.c"
 
 /* Draws twenty-three steps of four quads: the ring sways with the effect counter and its radius jitters by jitter_mask. */
 /* func_801EF23C */
@@ -216,7 +217,8 @@ MATCH static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s1
     }
 }
 
-#include "overlays/bmagic/shared/Effect_DrawBolt.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DrawBolt.inc.c"
 
 /* func_801EFC74 */
 MATCH static void BMagic_ThunderClapBoltDrawFlash(void) {

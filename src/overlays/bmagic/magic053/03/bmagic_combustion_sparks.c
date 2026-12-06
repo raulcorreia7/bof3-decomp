@@ -1,7 +1,7 @@
 /* magic053: code that recurs in other battle magic overlays. */
 #include "magic053_03.h"
 
-#include "overlays/bmagic/shared/BMagic_CombustionSparkPlace.h"
+#include "overlays/bmagic/shared/BMagic_CombustionSparkPlace.inc.c"
 
 MATCH void func_801EFF24(void) {
     PartyMember* task;
@@ -42,7 +42,8 @@ MATCH void func_801F0018(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801F01C0 */
 MATCH void BMagic_LavaburstRecordDraw(void) {
@@ -74,9 +75,7 @@ MATCH void BMagic_LavaburstRecordDraw(void) {
 }
 
 /* func_801F0494 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F04F8 */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"

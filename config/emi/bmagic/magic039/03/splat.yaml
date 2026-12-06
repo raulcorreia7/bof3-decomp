@@ -1,22 +1,21 @@
 sha1: e65b75a330534150b04df886ceb44fe24df68548
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x10, .data, focus]
-      - [0x34, c, focus]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x1804
-    vram: 0x801F0404
+    start: 0x10
+    vram: 0x801EEC10
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x10, .rodata, focus]
+      - [0x34, c, focus]
       - [0x1804, bin, g_BMagicFocusAuraDiscColors]
       - [0x180C, bin, g_BMagicFocusMoteColors]
       - [0x1814, bin, g_BMagicFocusAuraRingColors]

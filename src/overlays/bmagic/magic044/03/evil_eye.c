@@ -1,6 +1,8 @@
 /* magic044: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic044_03.h"
 
+static Callback s_BMagicEvilEyeBeamStepHandlers[];
+
 static void BMagic_EvilEyeStart(void);
 static void Effect_RecordTrail();
 static void Effect_ClearTrail();
@@ -44,10 +46,10 @@ MATCH static void BMagic_EvilEyeStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEE00 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_EvilEyeBeamDrawThin(void);
@@ -55,7 +57,7 @@ static void BMagic_EvilEyeBeamDrawWide(void);
 
 /* func_801EEE44 */
 MATCH static void BMagic_EvilEyeBeamUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicEvilEyeBeamStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicEvilEyeBeamStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->pick.variant != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
             BMagic_EvilEyeBeamDrawThin();
@@ -68,7 +70,7 @@ MATCH static void BMagic_EvilEyeBeamUpdate(void) {
 }
 
 /* func_801EEEFC */
-MATCH void BMagic_EvilEyeBeamAim(void) {
+MATCH static void BMagic_EvilEyeBeamAim(void) {
     PartyMember* source;
     PartyMember* record;
     PartyMember* member;
@@ -120,7 +122,7 @@ MATCH void BMagic_EvilEyeBeamAim(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_801EF138(void) {
+MATCH static void func_801EF138(void) {
     VECTOR       pos;
     PartyMember* actor;
     s32          diff;
@@ -159,7 +161,7 @@ MATCH void func_801EF138(void) {
 }
 
 /* func_801EF320 */
-MATCH void BMagic_EvilEyeBeamTrail(void) {
+MATCH static void BMagic_EvilEyeBeamTrail(void) {
     PartyMember* work;
     u32          slot;
     u8           count;
@@ -190,8 +192,8 @@ MATCH void BMagic_EvilEyeBeamTrail(void) {
 }
 
 /* func_801EF478 */
-
-#include "overlays/bmagic/shared/Effect_EndTrail.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_EndTrail.inc.c"
 
 /* func_801EF4E0 */
 MATCH static void BMagic_EvilEyeBeamDrawThin(void) {
@@ -338,13 +340,12 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
 }
 
 /* func_801F02A0 */
-
-#include "overlays/bmagic/shared/Effect_RecordTrail.h"
+/* func_801F0390 */
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_Trail.inc.c"
 
 /* func_801F0390 */
 
-#include "overlays/bmagic/shared/Effect_ClearTrail.h"
-
-Callback g_BMagicEvilEyeBeamStepHandlers[4] = {BMagic_EvilEyeBeamAim, func_801EF138, BMagic_EvilEyeBeamTrail, Effect_EndTrail};
+static Callback s_BMagicEvilEyeBeamStepHandlers[4] = {BMagic_EvilEyeBeamAim, func_801EF138, BMagic_EvilEyeBeamTrail, Effect_EndTrail};
 
 Callback g_BMagicEvilEyeSparkStepHandlers[3] = {BMagic_EvilEyeSparkStart, BMagic_EvilEyeSparkGrow, BMagic_EvilEyeSparkFade};

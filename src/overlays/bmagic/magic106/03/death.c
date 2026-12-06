@@ -61,7 +61,8 @@ MATCH static void BMagic_DeathStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEEE0 */
 MATCH static void BMagic_DeathUpdateMode(void) {

@@ -1,14 +1,17 @@
 /* magic158: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic158_03.h"
 
+static void     BMagic_MonopolizeStarSetMatrix(void);
+static Callback D_801EF788[];
+
 static void func_801EED04(void);
 static void BMagic_CharmMoteDraw(void);
 
-#include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
+#include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
-#include "overlays/bmagic/shared/func_801EED04.h"
+#include "overlays/bmagic/shared/func_801EED04.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEEF0 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
@@ -92,7 +95,7 @@ MATCH static void func_801EF1C8(void) {
 #include "overlays/bmagic/shared/BMagic_SetupEffectMatrix.h"
 
 /* func_801EF2F0 */
-MATCH void BMagic_MonopolizeStarSetMatrix(void) {
+MATCH static void BMagic_MonopolizeStarSetMatrix(void) {
     BMAGIC_SETUP_EFFECT_MATRIX();
 }
 
@@ -140,4 +143,4 @@ MATCH static void BMagic_CharmMoteDraw(void) {
 
 /* func_801EF708 */
 
-Callback D_801EF788[3] = {func_801EEFBC, BMagic_CharmMoteToOwner, func_801EF1C8};
+static Callback D_801EF788[3] = {func_801EEFBC, BMagic_CharmMoteToOwner, func_801EF1C8};

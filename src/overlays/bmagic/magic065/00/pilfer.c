@@ -1,7 +1,10 @@
 /* magic065: one source file; the bytes show no boundary inside this image. */
 #include "magic065_00.h"
 
-#include "overlays/bmagic/shared/func_801EEC24.h"
+static void                BMagic_SetTextItemName(u8 item_id, u8 category);
+static const StepHandlers4 s_BMagicPilferCloneStepHandlers;
+
+#include "overlays/bmagic/shared/func_801EEC24.inc.c"
 
 /* Sets the steal task up from the effect battler, queues the stolen-item effect, then rolls the steal. */
 /* func_801EEC90 */
@@ -127,20 +130,21 @@ MATCH static void BMagic_PilferEndWhenIdle(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF250 */
-MATCH void BMagic_PilferCloneTask(void) {
+MATCH static void BMagic_PilferCloneTask(void) {
     StepHandlers4 handlers;
 
-    handlers = g_BMagicPilferCloneStepHandlers;
+    handlers = s_BMagicPilferCloneStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetDuration.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 /* func_801EF328 */
-MATCH void BMagic_PilferCloneRun(void) {
+MATCH static void BMagic_PilferCloneRun(void) {
     u8 timer;
 
     Script_AnimStepOnce();
@@ -153,7 +157,7 @@ MATCH void BMagic_PilferCloneRun(void) {
 }
 
 /* func_801EF394 */
-MATCH void BMagic_PilferCloneMarkDamaged(void) {
+MATCH static void BMagic_PilferCloneMarkDamaged(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
         BATTLE_ACTIVE_WORK->param.timer -= 1;
@@ -162,12 +166,12 @@ MATCH void BMagic_PilferCloneMarkDamaged(void) {
 }
 
 /* func_801EF408 */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
 /* func_801EF428 */
-MATCH void BMagic_SetTextItemName(u8 item_id, u8 category) {
+MATCH static void BMagic_SetTextItemName(u8 item_id, u8 category) {
     switch (category) {
         case ITEM_CATEGORY_ITEM:
         default:
@@ -185,4 +189,4 @@ MATCH void BMagic_SetTextItemName(u8 item_id, u8 category) {
     }
 }
 
-StepHandlers4 g_BMagicPilferCloneStepHandlers = {{Effect_SetDuration, BMagic_PilferCloneRun, BMagic_PilferCloneMarkDamaged, Effect_End}};
+static const StepHandlers4 s_BMagicPilferCloneStepHandlers = {{Effect_SetDuration, BMagic_PilferCloneRun, BMagic_PilferCloneMarkDamaged, Effect_End}};

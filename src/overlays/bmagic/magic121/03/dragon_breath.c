@@ -57,10 +57,10 @@ MATCH static void BMagic_DragonBreathStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.inc.c"
 
 /* func_801EEE68 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 MATCH static void BMagic_UpdateDragonBreath(void) {
@@ -141,7 +141,8 @@ MATCH static void BMagic_DragonBreathBeamHit(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpWorkByteAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpWorkByteAndStep.inc.c"
 
 /* func_801EF324 */
 MATCH static void BMagic_DragonBreathBeamHold(void) {

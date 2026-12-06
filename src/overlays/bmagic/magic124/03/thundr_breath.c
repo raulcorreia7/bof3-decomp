@@ -1,6 +1,9 @@
 /* magic124: one source file; the bytes show no boundary inside this image. */
 #include "magic124_03.h"
 
+static const StepHandlers4 s_BMagicThundrBreathStepHandlers;
+static Callback            s_BMagicThundrBreathThunderSparkStepHandlers[];
+
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_ThundrBreathDrawOrb(void);
 static void BMagic_ThundrBreathThunderBoltDraw(void);
@@ -8,14 +11,14 @@ static void BMagic_ThundrBreathThunderSparkDrawFan(void);
 static void BMagic_ThundrBreathThunderSparkDrawRing(void);
 
 /* func_801EEC14 */
-MATCH void BMagic_ThundrBreathTask(void) {
+MATCH static void BMagic_ThundrBreathTask(void) {
     StepHandlers4 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     s32           tpage;
     u8            i;
 
-    handlers = g_BMagicThundrBreathStepHandlers;
+    handlers = s_BMagicThundrBreathStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
@@ -26,7 +29,7 @@ MATCH void BMagic_ThundrBreathTask(void) {
 }
 
 /* func_801EEDD8 */
-MATCH void BMagic_ThundrBreathStart(void) {
+MATCH static void BMagic_ThundrBreathStart(void) {
     PartyMember* task;
     u32          slot;
     u32          i;
@@ -55,10 +58,11 @@ MATCH void BMagic_ThundrBreathStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.inc.c"
 
 /* func_801EEFF0 */
-MATCH void BMagic_ThundrBreathWaitBolts(void) {
+MATCH static void BMagic_ThundrBreathWaitBolts(void) {
     u8 timer_next;
 
     if (SELF(PartyMember)->param.timer < 3U) {
@@ -70,7 +74,8 @@ MATCH void BMagic_ThundrBreathWaitBolts(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EF0B0 */
 MATCH static void BMagic_ThundrBreathDrawOrb(void) {
@@ -108,7 +113,7 @@ MATCH static void BMagic_DoNothing(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF2B4 */
-MATCH void BMagic_ThundrBreathThunderBoltTask(void) {
+MATCH static void BMagic_ThundrBreathThunderBoltTask(void) {
     u8           slot;
     PartyMember* battler;
 
@@ -135,7 +140,7 @@ MATCH void BMagic_ThundrBreathThunderBoltTask(void) {
 }
 
 /* func_801EF3FC */
-MATCH void BMagic_ThundrBreathThunderBoltAim(void) {
+MATCH static void BMagic_ThundrBreathThunderBoltAim(void) {
     PartyMember* battler;
 
     if (--SELF(PartyMember)->arg.count == 0) {
@@ -161,14 +166,14 @@ MATCH void BMagic_ThundrBreathThunderBoltAim(void) {
 }
 
 /* func_801EF588 */
-MATCH void BMagic_ThundrBreathThunderBoltGrow(void) {
+MATCH static void BMagic_ThundrBreathThunderBoltGrow(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 4, 16);
 }
 
 /* func_801EF5D8 */
-MATCH void BMagic_ThundrBreathThunderBoltHold(void) {
+MATCH static void BMagic_ThundrBreathThunderBoltHold(void) {
     SELF(PartyMember)->timer = 16 + FIXED_MUL(rsin((SELF(PartyMember)->param.timer & 0x3F) << 6), 4);
     SELF(PartyMember)->vars[0]++;
     if (SELF(PartyMember)->vars[0] == 0x10) {
@@ -177,7 +182,7 @@ MATCH void BMagic_ThundrBreathThunderBoltHold(void) {
 }
 
 /* func_801EF654 */
-MATCH void BMagic_ThundrBreathThunderBoltEnd(void) {
+MATCH static void BMagic_ThundrBreathThunderBoltEnd(void) {
     u8 timer;
 
     SELF(PartyMember)->timer     = FIXED_MUL(rsin((SELF(PartyMember)->param.timer & 0x3F) << 6), 4) + 16;
@@ -320,8 +325,8 @@ MATCH static void BMagic_ThundrBreathThunderBoltDraw(void) {
 }
 
 /* func_801F020C */
-MATCH void BMagic_ThundrBreathThunderSparkUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicThundrBreathThunderSparkStepHandlers, SELF(PartyMember)->header.step);
+MATCH static void BMagic_ThundrBreathThunderSparkUpdate(void) {
+    SYS_DISPATCH_BYTE(s_BMagicThundrBreathThunderSparkStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_ThundrBreathThunderSparkDrawFan();
         BMagic_ThundrBreathThunderSparkDrawRing();
@@ -329,7 +334,7 @@ MATCH void BMagic_ThundrBreathThunderSparkUpdate(void) {
 }
 
 /* func_801F028C */
-MATCH void BMagic_ThundrBreathThunderSparkStart(void) {
+MATCH static void BMagic_ThundrBreathThunderSparkStart(void) {
     SELF(PartyMember)->unk_5D    = 8;
     SELF(PartyMember)->unk_5E    = 6;
     SELF(PartyMember)->unk_5F    = 15;
@@ -339,7 +344,7 @@ MATCH void BMagic_ThundrBreathThunderSparkStart(void) {
 }
 
 /* func_801F02FC */
-MATCH void BMagic_ThundrBreathThunderSparkGrow(void) {
+MATCH static void BMagic_ThundrBreathThunderSparkGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -352,7 +357,7 @@ MATCH void BMagic_ThundrBreathThunderSparkGrow(void) {
     }
 }
 
-MATCH void func_801F0368(void) {
+MATCH static void func_801F0368(void) {
     PartyMember* work;
     u8           count;
 
@@ -432,11 +437,14 @@ MATCH static void BMagic_ThundrBreathThunderSparkDrawRing(void) {
 }
 
 /* func_801F0828 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F088C */
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
-#include "overlays/bmagic/shared/Actor_Clear.h"
+static const StepHandlers4 s_BMagicThundrBreathStepHandlers = {{BMagic_ThundrBreathStart, Effect_RequestTargetOnTimerZero, BMagic_ThundrBreathWaitBolts, Effect_MarkDamagedOnZeroTick}};
 
-StepHandlers4 g_BMagicThundrBreathStepHandlers = {{BMagic_ThundrBreathStart, Effect_RequestTargetOnTimerZero, BMagic_ThundrBreathWaitBolts, Effect_MarkDamagedOnZeroTick}};
+Callback        g_BMagicEffectModeHandlers[6]                   = {BMagic_ThundrBreathThunderBoltTask, BMagic_ThundrBreathThunderSparkUpdate, BMagic_ThundrBreathThunderBoltAim,
+                                                                   BMagic_ThundrBreathThunderBoltGrow, BMagic_ThundrBreathThunderBoltHold,    BMagic_ThundrBreathThunderBoltEnd};
+static Callback s_BMagicThundrBreathThunderSparkStepHandlers[3] = {BMagic_ThundrBreathThunderSparkStart, BMagic_ThundrBreathThunderSparkGrow, func_801F0368};

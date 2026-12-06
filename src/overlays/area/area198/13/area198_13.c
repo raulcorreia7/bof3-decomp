@@ -208,6 +208,9 @@ MATCH static void func_801F3528(void) {
 
 #include "overlays/area/shared/Area_PaletteFreeOnChange.h"
 
+static void func_801F36B4(void);
+static void func_801F3B98(void);
+
 MATCH static void func_801F3600(void) {
     /* FAKE: the best unpinned form differs in two instructions; retail reserves eight more frame bytes. */
     FAKE_STACK_PADS(u8, 8);

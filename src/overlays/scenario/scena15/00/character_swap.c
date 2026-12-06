@@ -1,6 +1,8 @@
 /* scena15: character swap. */
 #include "scena15_00.h"
 
+static void func_801FC100(void);
+
 /* Step script: the cutscene that swaps the party's loaded character, then the area changes that follow it. */
 /* func_801FB788 */
 MATCH void Scene_CharacterSwapRun(void) {

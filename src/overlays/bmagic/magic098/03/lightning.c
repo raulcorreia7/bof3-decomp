@@ -25,7 +25,7 @@ MATCH static void func_801EEC5C(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFC8 */
-MATCH void BMagic_LightningBoltUpdate(void) {
+MATCH static void BMagic_LightningBoltUpdate(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
     func_800AF764();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
@@ -46,11 +46,12 @@ MATCH void BMagic_LightningBoltUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownAndPickRandom.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownAndPickRandom.inc.c"
 
 /* Counts up and, at sixteen, swaps the target battler's palette fade for a black one. */
 /* func_801EF1B4 */
-MATCH void BMagic_LightningBoltRise(void) {
+MATCH static void BMagic_LightningBoltRise(void) {
     PartyMember* battler;
 
     SELF(PartyMember)->timer = SELF(PartyMember)->timer + 4;
@@ -73,7 +74,7 @@ MATCH void BMagic_LightningBoltRise(void) {
 }
 
 /* func_801EF334 */
-
-#include "overlays/bmagic/shared/Effect_ReleaseTarget.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_ReleaseTarget.inc.c"
 
 Callback g_BMagicEffectModeHandlers[5] = {BMagic_LightningBoltUpdate, Effect_CountDownAndPickRandom, BMagic_LightningBoltRise, Effect_ReleaseTarget, Effect_CountDownByTwoAndEnd};

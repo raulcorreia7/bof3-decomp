@@ -5,7 +5,7 @@ static void BMagic_DispatchEffectModeAt1(void);
 static void Effect_DrawScreenFade(void);
 
 /* func_801EEC28 */
-MATCH void BMagic_BonebreakTask(void) {
+MATCH static void BMagic_BonebreakTask(void) {
     StepHandlers3 handlers = g_BMagicBonebreakStepHandlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -55,12 +55,12 @@ MATCH static void BMagic_BonebreakStart(void) {
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 
-#include "overlays/bmagic/shared/Effect_ReleaseActiveBattlerOnTickerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_ReleaseActiveBattlerOnTickerZero.inc.c"
 
-#include "shared/Effect_StartPlaying.h"
+#include "shared/Effect_StartPlaying.inc.c"
 
 /* func_801EEFDC */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF020 */
@@ -74,7 +74,8 @@ MATCH static void BMagic_BonebreakUpdateStep(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetDuration.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 /* func_801EF104 */
 MATCH static void BMagic_BonebreakSpawn(void) {
@@ -121,7 +122,7 @@ MATCH static void BMagic_BonebreakFade(void) {
 }
 
 /* func_801EF2CC */
-MATCH void BMagic_BonebreakWaitTick(void) {
+MATCH static void BMagic_BonebreakWaitTick(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
@@ -133,10 +134,11 @@ MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
-#include "overlays/bmagic/shared/Effect_DrawScreenFade.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DrawScreenFade.inc.c"
 
 /* func_801EF534 */
-#include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.h"
+#include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.inc.c"
 
 static void BMagic_BonebreakMoteDrawFan(void);
 static void BMagic_BonebreakMoteDrawRing(void);
@@ -181,7 +183,8 @@ MATCH static void BMagic_BonebreakMoteLaunch(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.inc.c"
 
 /* func_801EF7A0 */
 MATCH static void BMagic_BonebreakEffectEnd(void) {
@@ -280,9 +283,7 @@ MATCH static void BMagic_BonebreakMoteDrawRing(void) {
 }
 
 /* func_801EFD4C */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801EFDB0 */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
