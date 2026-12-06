@@ -18,7 +18,7 @@ MATCH static void func_800C1900(void) {
     u8           slot;
     PartyMember* work;
 
-    SELF(PartyMember)->arg.work        = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
+    SELF(PartyMember)->arg.vars        = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 7);
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].target.party = work;
@@ -61,7 +61,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 
 MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
-        g_ScenarioState.step = 15;
+        g_ScenarioState.sub_step = 15;
         Battle_EndVictory();
     } else {
         Battle_EndDefeat();
@@ -86,7 +86,7 @@ MATCH static void func_800C1B14(void) {
 
     SELF(PartyMember)->header.mode += 1;
     type                        = g_BattleEnemyBattlers[0].type;
-    SELF(PartyMember)->arg.work = ENCOUNTER_ENEMIES[type].unk_84[2];
+    SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[type].unk_84[2];
     SELF(PartyMember)->timer    = 45;
 
     battler = g_BattleEffectBattler;

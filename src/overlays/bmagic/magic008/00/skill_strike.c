@@ -6,7 +6,7 @@ MATCH void BMagic_SkillStrikeGrowUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC04;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EED5C */
@@ -18,8 +18,8 @@ MATCH static void BMagic_SkillStrikeGrowInit(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     BMAGIC_ALLOC_BATTLER_EFFECT();
@@ -35,7 +35,7 @@ MATCH static void BMagic_SkillStrikeGrowInit(void) {
 
 /* func_801EEF6C */
 MATCH void func_801EEF6C(void) {
-    if (SELF(PartyMember)->param.tick == 0xFF) {
+    if (SELF(PartyMember)->param.timer == 0xFF) {
         Battle_SelectActiveBattlerScript(4, 0);
         BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         SELF(PartyMember)->header.mode += 1;
@@ -51,7 +51,7 @@ MATCH void BMagic_SkillStrikeGlowUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC14;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EF0B8 */
@@ -63,8 +63,8 @@ MATCH static void BMagic_SkillStrikeGlowInit(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     BMAGIC_ALLOC_BATTLER_EFFECT();
@@ -85,7 +85,7 @@ MATCH static void BMagic_SkillStrikeGlowInit(void) {
 MATCH static void BMagic_SkillStrikeGlowEnd(void) {
     u16* battle_flags;
 
-    if (SELF(PartyMember)->param.tick == 0xFF) {
+    if (SELF(PartyMember)->param.timer == 0xFF) {
         func_800AFC54();
         Battle_SelectActiveBattlerScript(4, 0);
         battle_flags = &g_Battle.flags;
@@ -99,7 +99,7 @@ MATCH void BMagic_SkillStrikeDashUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC20;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EF3F0 */
@@ -112,8 +112,8 @@ MATCH static void BMagic_SkillStrikeDashInit(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     for (i = 0; i < 3; i++) {
@@ -123,9 +123,9 @@ MATCH static void BMagic_SkillStrikeDashInit(void) {
         g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
         g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_SKILL_STRIKE;
-        g_BattleEffects[index & BYTE_MASK].param.tick   = i;
+        g_BattleEffects[index & BYTE_MASK].param.timer  = i;
         g_BattleEffects[index & BYTE_MASK].target.party = work;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
     }
     SELF(PartyMember)->unk_27 = Battle_CopyCellPalette(g_BattleEffectBattler);
     SELF(PartyMember)->unk_28 = g_BattleEffectBattler->unk_28;
@@ -153,7 +153,7 @@ MATCH void BMagic_SkillStrikeGrowUpdate_801EF75C(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC30;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EF7C8 */
@@ -165,8 +165,8 @@ MATCH static void BMagic_SkillStrikeTwoBlowsInit(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     BMAGIC_ALLOC_BATTLER_EFFECT();
@@ -195,7 +195,7 @@ MATCH void BMagic_SkillStrikeThreeBlowsUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicSkillStrikeThreeBlowsStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
@@ -210,7 +210,7 @@ MATCH static void BMagic_SkillStrikeThreeBlowsInit(void) {
     u32           index;
     u8            active;
 
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     BMAGIC_ALLOC_BATTLER_EFFECT();
@@ -239,7 +239,7 @@ MATCH void BMagic_SkillStrikeUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicSkillStrikeModeHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EFD90 */
@@ -260,7 +260,7 @@ MATCH static void BMagic_SkillStrikeInit(void) {
     work->pos.y.fixed               = actor->pos.y.fixed;
     work->pos.z.fixed               = actor->pos.z.fixed;
     SELF(PartyMember)->pick.variant = BMagic_SkillStrikeFollowUp();
-    SELF(PartyMember)->param.tick   = 0;
+    SELF(PartyMember)->param.timer  = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     BMAGIC_ALLOC_BATTLER_EFFECT();
@@ -270,7 +270,7 @@ MATCH static void BMagic_SkillStrikeInit(void) {
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_SKILL_STRIKE;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 16; i++) {
@@ -286,7 +286,7 @@ MATCH static void BMagic_SkillStrikeSpawnFollowUp(void) {
     PartyMember* work;
     u8           slot;
 
-    if (SELF(PartyMember)->param.tick != 0) {
+    if (SELF(PartyMember)->param.timer != 0) {
         return;
     }
     if (SELF(PartyMember)->pick.variant != BMAGIC_SKILL_STRIKE_FOLLOW_UP_NONE) {
@@ -300,7 +300,7 @@ MATCH static void BMagic_SkillStrikeSpawnFollowUp(void) {
             g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
             g_BattleEffects[slot].arg.count    = 21;
             g_BattleEffects[slot].timer        = 8;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
         } else {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
             work                               = SELF(PartyMember);
@@ -308,7 +308,7 @@ MATCH static void BMagic_SkillStrikeSpawnFollowUp(void) {
             g_BattleEffects[slot].arg.count    = 21;
             g_BattleEffects[slot].timer        = 8;
             g_BattleEffects[slot].target.party = work;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
         }
     }
     Battle_SelectActiveBattlerScript(4, 0);
@@ -352,12 +352,12 @@ MATCH static void BMagic_SkillStrikeGrowScaleUp(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
 
-    timer          = work->arg.work - 1;
-    work->arg.work = timer;
+    timer          = work->arg.vars - 1;
+    work->arg.vars = timer;
     work->scale.x += 0x400;
     work->scale.y += 0x800;
     if (timer == 0) {
-        SELF(PartyMember)->arg.work = func_800AFF98();
+        SELF(PartyMember)->arg.vars = func_800AFF98();
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -396,7 +396,7 @@ MATCH static void BMagic_SkillStrikeGrowScaleDown(void) {
     work->scale.x = work->scale.x - 0x800;
     work->scale.y = work->scale.y - 0x1000;
     if (timer == 0) {
-        g_BattleEffectBattler->param.tick = 0xFF;
+        g_BattleEffectBattler->param.timer = 0xFF;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -451,10 +451,10 @@ MATCH static void BMagic_SkillStrikeGlowBrighten(void) {
     SELF(PartyMember)->unk_5D += 3;
     SELF(PartyMember)->unk_5E += 3;
     SELF(PartyMember)->unk_5F += 3;
-    count                       = SELF(PartyMember)->arg.work - 1;
-    SELF(PartyMember)->arg.work = count;
+    count                       = SELF(PartyMember)->arg.vars - 1;
+    SELF(PartyMember)->arg.vars = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->arg.work = func_800AFF98();
+        SELF(PartyMember)->arg.vars = func_800AFF98();
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -493,7 +493,7 @@ MATCH static void BMagic_SkillStrikeGlowDim(void) {
     counter                      = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = counter;
     if (!(counter & BYTE_MASK)) {
-        BATTLE_ACTIVE_WORK->param.tick = 0xFF;
+        BATTLE_ACTIVE_WORK->param.timer = 0xFF;
         Effect_Reset();
     }
 }
@@ -503,12 +503,12 @@ MATCH void BMagic_SkillStrikeEffectUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = g_BMagicSkillStrikeStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
 /* func_801F09D0 */
 MATCH static void BMagic_SkillStrikeEffectStart(void) {
-    SELF(PartyMember)->arg.work    = func_800AFF98();
+    SELF(PartyMember)->arg.vars    = func_800AFF98();
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     Area_AddGridActor();
 }
@@ -535,7 +535,7 @@ MATCH static void BMagic_SkillStrikeEffectSwing(void) {
 MATCH static void BMagic_SkillStrikeEffectHit(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
-        BATTLE_ACTIVE_WORK->param.tick -= 1;
+        BATTLE_ACTIVE_WORK->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
     }
     Area_AddGridActor();
@@ -582,10 +582,10 @@ MATCH static void BMagic_SkillStrikeDashStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->work[0]     = D_801F1C04[SELF(PartyMember)->param.tick].x;
-    SELF(PartyMember)->work[1]     = D_801F1C04[SELF(PartyMember)->param.tick].y;
+    SELF(PartyMember)->vars[0]     = D_801F1C04[SELF(PartyMember)->param.timer].x;
+    SELF(PartyMember)->vars[1]     = D_801F1C04[SELF(PartyMember)->param.timer].y;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->arg.work = func_800AFF98();
+    SELF(PartyMember)->arg.vars = func_800AFF98();
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -600,12 +600,12 @@ MATCH static void BMagic_SkillStrikeDashFlicker(void) {
         frames_left                  = SELF(PartyMember)->arg.count - 1;
         SELF(PartyMember)->arg.count = frames_left;
         if (!(frames_left & BYTE_MASK)) {
-            SELF(PartyMember)->arg.count = SELF(PartyMember)->param.tick + 4;
+            SELF(PartyMember)->arg.count = SELF(PartyMember)->param.timer + 4;
             SELF(PartyMember)->header.step += 1;
         }
     } else {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
     }
 }
 
@@ -619,15 +619,15 @@ MATCH static void BMagic_SkillStrikeDashStrike(void) {
         frames_left                    = SELF(PartyMember)->arg.count - 1;
         SELF(PartyMember)->arg.count   = frames_left;
         if (!(frames_left & BYTE_MASK)) {
-            if (SELF(PartyMember)->param.tick == 0) {
+            if (SELF(PartyMember)->param.timer == 0) {
                 Battle_PlayActiveBattlerSE(2, 4);
                 Battle_MarkDamaged(g_BattleTargetSelector);
             }
             SELF(PartyMember)->header.step += 1;
         }
     } else {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
     }
 }
 
@@ -644,7 +644,7 @@ MATCH static void BMagic_SkillStrikeDashFade(void) {
     SELF(PartyMember)->unk_5E -= 3;
     SELF(PartyMember)->unk_5F -= 3;
     if ((s8)SELF(PartyMember)->unk_5D == -0x80) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -678,7 +678,7 @@ MATCH static void BMagic_SkillStrikeTwoBlowsStrike(void) {
 MATCH static void BMagic_SkillStrikeTwoBlowsWait(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         if (SELF(PartyMember)->header.step == 5) {
-            g_BattleEffectBattler->param.tick = 0xFF;
+            g_BattleEffectBattler->param.timer = 0xFF;
         }
         SELF(PartyMember)->header.step += 1;
     }
@@ -724,7 +724,7 @@ MATCH static void BMagic_SkillStrikeThreeBlowsStrike(void) {
 MATCH static void BMagic_SkillStrikeThreeBlowsWait(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         if (SELF(PartyMember)->header.step == 8) {
-            g_BattleEffectBattler->param.tick = 0xFF;
+            g_BattleEffectBattler->param.timer = 0xFF;
         }
         SELF(PartyMember)->header.step += 1;
     }
@@ -738,8 +738,8 @@ MATCH static void BMagic_SkillStrikeThreeBlowsHit(void) {
 
     MAGIC008_HIT_OR_ABORT(9);
     if (SELF(PartyMember)->header.step != 9 && g_Battle.action_id == ABILITY_MULTISTRIKE && RANDOM_MASK(7) == 0) {
-        g_BattleEffectBattler->param.tick = 0xFF;
-        SELF(PartyMember)->header.step    = 9;
+        g_BattleEffectBattler->param.timer = 0xFF;
+        SELF(PartyMember)->header.step     = 9;
     }
 }
 

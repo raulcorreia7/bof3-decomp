@@ -65,7 +65,7 @@ MATCH void Boss_DoNothing_800C1A4C(void) {
 
 /* func_800C1A54 */
 MATCH static void Boss_RunModeEnemy3(void) {
-    SYS_DISPATCH_TASK(g_BossModeEnemy3Handlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeEnemy3Handlers, mode, g_Self);
 }
 
 /* func_800C1A98 */
@@ -115,7 +115,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 
 MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
-        g_ScenarioState.step = 21;
+        g_ScenarioState.sub_step = 21;
         Battle_EndVictory();
     } else {
         Battle_EndDefeat();

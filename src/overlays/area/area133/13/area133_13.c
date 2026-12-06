@@ -6,9 +6,9 @@ MATCH void func_801F2C1C(void) {
 
     work               = g_ScriptWorkRecord;
     g_UIMessageRequest = MESSAGE_NONE;
-    work->vars[0]      = D_801F3DF0[g_UIMessageChoice].unk_0;
+    work->args[0]      = D_801F3DF0[g_UIMessageChoice].unk_0;
     FAKE_BARRIER(); /* FAKE: re-reads the choice for the second byte. */
-    work->vars[1] = D_801F3DF0[g_UIMessageChoice].unk_1;
+    work->args[1] = D_801F3DF0[g_UIMessageChoice].unk_1;
     FAKE_BARRIER(); /* FAKE: re-reads the choice for the dispatch. */
     switch (g_UIMessageChoice) {
         case 0:
@@ -17,9 +17,9 @@ MATCH void func_801F2C1C(void) {
         case 2:
             D_8014865F = 0;
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x1E;
+            g_ScenarioState.sub_step = 0x1E;
             g_AreaDrawFlags          = 0;
-            g_ScenarioState.state_04 = 4;
+            g_ScenarioState.step     = 4;
             break;
         case 3:
         case 4:

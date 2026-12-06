@@ -4,7 +4,7 @@ MATCH void Effect_StepOnTickFlag(void) {
     PartyMember* work;
 
     work = (PartyMember*)g_BattleEffectBattler;
-    if ((work->param.tick & 0x80) != 0) {
+    if ((work->param.timer & 0x80) != 0) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }

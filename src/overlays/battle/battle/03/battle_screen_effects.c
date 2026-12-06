@@ -20,8 +20,8 @@ MATCH void Battle_StartScreenFlash(void) {
     slot                 = D_801EC2E0;
     g_BattleMessageState = 1;
     slot->arg.count      = 2;
-    slot->work[0]        = 0x100;
-    slot->work[1]        = 0;
+    slot->vars[0]        = 0x100;
+    slot->vars[1]        = 0;
     D_801EC2E0->header.mode++;
 }
 
@@ -30,17 +30,17 @@ MATCH void Battle_RaiseScreenFlash(void) {
     BattleEffect* slot;
     s32           shade;
 
-    g_AreaCameraOffsetZ -= D_801EC2E0->work[0];
+    g_AreaCameraOffsetZ -= D_801EC2E0->vars[0];
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
-        shade = D_801EC2E0->work[1];
+        shade = D_801EC2E0->vars[1];
         Battle_DrawTile(0, 0, 11, ((shade << 10) + (shade << 5) + shade) & HALF_MASK, 1);
     } else {
-        Battle_DrawTile(0, 0, 11, (D_801EC2E0->work[1] << 10) & 0xFC00, 1);
+        Battle_DrawTile(0, 0, 11, (D_801EC2E0->vars[1] << 10) & 0xFC00, 1);
     }
     slot                     = D_801EC2E0;
     g_AreaCameraRefreshCount = 2;
-    slot->work[1] += 8;
+    slot->vars[1] += 8;
     if (slot->arg.count != 0) {
         slot->arg.count -= 1;
         return;
@@ -55,19 +55,19 @@ MATCH void Battle_LowerScreenFlash(void) {
     s32           shade;
     u8            count;
 
-    g_AreaCameraOffsetZ += D_801EC2E0->work[0];
+    g_AreaCameraOffsetZ += D_801EC2E0->vars[0];
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
         /* Replicates the slot's +0x10 cell into all three 5-bit color channels. */
-        shade = D_801EC2E0->work[1];
+        shade = D_801EC2E0->vars[1];
         Battle_DrawTile(0, 0, 11, ((shade << 0xA) + (shade << 5) + shade) & HALF_MASK, 1);
     } else {
         /* Only the red channel of the scaled color is kept. */
-        Battle_DrawTile(0, 0, 11, (D_801EC2E0->work[1] << 0xA) & 0xFC00, 1);
+        Battle_DrawTile(0, 0, 11, (D_801EC2E0->vars[1] << 0xA) & 0xFC00, 1);
     }
     slot                     = D_801EC2E0;
     g_AreaCameraRefreshCount = 2;
-    slot->work[1] -= 8;
+    slot->vars[1] -= 8;
     count = slot->arg.count;
     if (count != 0) {
         slot->arg.count = count - 1;
@@ -94,12 +94,12 @@ MATCH static void Battle_StartPoseActor(void) {
     SELF(PartyMember)->unk_25 = 0x1D;
     SELF(PartyMember)->unk_26 = 0;
     SELF(PartyMember)->unk_24 = 0x84;
-    SELF(PartyMember)->unk_27 = D_801EB4A4[SELF(PartyMember)->fade.work] + 0xB0;
+    SELF(PartyMember)->unk_27 = D_801EB4A4[SELF(PartyMember)->fade.vars] + 0xB0;
     SELF(PartyMember)->unk_28 = 0;
     work                      = SELF(PartyMember);
     work->unk_2B              = 0;
     work->unk_2C.value        = 0;
-    if (SELF(PartyMember)->fade.work != 6) {
+    if (SELF(PartyMember)->fade.vars != 6) {
         if ((u32)(SELF(PartyMember)->facing - 1) < 2) {
             SELF(PartyMember)->unk_2A = 1;
         } else {
@@ -111,7 +111,7 @@ MATCH static void Battle_StartPoseActor(void) {
         SELF(PartyMember)->unk_2A = 0;
     }
     SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
-    table                          = D_801EB4B0 + (SELF(PartyMember)->fade.work << 1);
+    table                          = D_801EB4B0 + (SELF(PartyMember)->fade.vars << 1);
     Script_Select(table[SELF(PartyMember)->facing >> 1]);
     Area_AddActor();
 }

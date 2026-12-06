@@ -1,4 +1,4 @@
 /* Shared by 8 units; verify every image after a change. */
 MATCH static void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorModeHandlers, mode, g_Self);
 }

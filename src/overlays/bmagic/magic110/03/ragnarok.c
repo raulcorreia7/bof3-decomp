@@ -15,21 +15,21 @@ MATCH static void BMagic_RagnarokStart(void) {
     u16*         dest;
 
     Battle_CenterCamera();
-    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0x58;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0x58;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 16) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 16) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 0x28;
     g_BattleEffects[slot].target.party = work;
-    SELF(PartyMember)->param.tick += 1;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
+    SELF(PartyMember)->param.timer += 1;
     /* Copies arena palette rows 26 and 2 into the work copy with STP set, then restores the color 0 of each. */
     dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW];
     src  = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW];
@@ -49,7 +49,7 @@ MATCH static void BMagic_RagnarokStart(void) {
 
 /* func_801EEE68 */
 MATCH static void BMagic_RagnarokWaitChildren(void) {
-    if (SELF(PartyMember)->param.tick == 2) {
+    if (SELF(PartyMember)->param.timer == 2) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 0;
@@ -83,15 +83,15 @@ MATCH static void BMagic_RagnarokBurst(void) {
     PartyMember* work;
 
     BMagic_RagnarokDrawScreenTint();
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         func_800A9610(g_Battle.target_selector, 16);
         for (i = 0; i < 6; i++) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 16) & BYTE_MASK;
             work                               = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 2;
-            g_BattleEffects[slot].param.tick   = i;
+            g_BattleEffects[slot].param.timer  = i;
             g_BattleEffects[slot].target.party = work;
-            SELF(PartyMember)->param.tick += 1;
+            SELF(PartyMember)->param.timer += 1;
         }
         SELF(PartyMember)->header.mode += 1;
     }
@@ -215,7 +215,7 @@ MATCH void BMagic_RagnarokSpriteClimb(void) {
     position                          = SELF(PartyMember)->screen_y.value - 4;
     SELF(PartyMember)->screen_y.value = position;
     if ((s16)position < 178) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -228,7 +228,7 @@ MATCH void BMagic_RagnarokSpriteLeave(void) {
     position                          = SELF(PartyMember)->screen_y.value - 2;
     SELF(PartyMember)->screen_y.value = position;
     if ((s16)position < 128) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }
@@ -248,13 +248,13 @@ MATCH void BMagic_RagnarokRingInit(void) {
     PartyMember* member;
 
     member              = SELF(PartyMember);
-    member->work[0]     = 0x60000;
-    member->work[1]     = 0x60000;
-    member->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + member->work[0];
-    member->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + member->work[1];
+    member->vars[0]     = 0x60000;
+    member->vars[1]     = 0x60000;
+    member->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + member->vars[0];
+    member->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + member->vars[1];
     member->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     member->arg.count   = 0x10;
-    member->work[2]     = 0x100;
+    member->vars[2]     = 0x100;
     SELF(PartyMember)->header.step++;
 }
 
@@ -263,7 +263,7 @@ MATCH void BMagic_RagnarokRingGrow(void) {
     PartyMember* member;
 
     member = SELF(PartyMember);
-    if ((member->work[2] += 0x40) == 0xC00) {
+    if ((member->vars[2] += 0x40) == 0xC00) {
         member->header.step++;
     }
 }
@@ -284,7 +284,7 @@ MATCH static void BMagic_RagnarokDrawDisc(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[2];
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count << 2;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
@@ -306,8 +306,8 @@ MATCH static void BMagic_RagnarokDrawDisc(void) {
 /* func_801EFC98 */
 MATCH void BMagic_DrawDarkRing(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[2] + 0x80;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[2];
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->vars[2] + 0x80;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count * 4;
     BMAGIC_DRAW_DARK_RING_QUADS(BMAGIC_LAYER_FOREGROUND, 2);
 }
@@ -326,8 +326,8 @@ MATCH void BMagic_RagnarokSparkInit(void) {
 
     work                     = SELF(PartyMember);
     channel                  = &g_AreaScrollTargetX;
-    work->pos.x.fixed        = channel[0] + D_801F04A4[work->param.tick].x;
-    work->pos.y.fixed        = channel[1] + D_801F04A4[work->param.tick].y;
+    work->pos.x.fixed        = channel[0] + D_801F04A4[work->param.timer].x;
+    work->pos.y.fixed        = channel[1] + D_801F04A4[work->param.timer].y;
     work->pos.z.fixed        = g_BattleEffectBattler->pos.z.fixed;
     work->arg.count          = 0x60;
     SELF(PartyMember)->timer = 0x40;

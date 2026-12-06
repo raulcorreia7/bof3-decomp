@@ -295,8 +295,8 @@ MATCH bool Area_IsMemberNearBoxes(void) {
     s32 delta_y;
 
     for (i = 0; i < g_Game.party_size; i++) {
-        x = FIX_INT(g_Game.members[i].pos.x.fixed + g_Game.members[i].work[0] * g_Game.members[i].arg.count);
-        y = FIX_INT(g_Game.members[i].pos.y.fixed + g_Game.members[i].work[1] * g_Game.members[i].arg.count);
+        x = FIX_INT(g_Game.members[i].pos.x.fixed + g_Game.members[i].vars[0] * g_Game.members[i].arg.count);
+        y = FIX_INT(g_Game.members[i].pos.y.fixed + g_Game.members[i].vars[1] * g_Game.members[i].arg.count);
         for (j = 0; j < 4; j++) {
             delta_x = abs(x - D_801F492C[j].x);
             delta_y = abs(y - D_801F492C[j].y);

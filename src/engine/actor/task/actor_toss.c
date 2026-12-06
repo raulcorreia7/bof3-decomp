@@ -29,9 +29,9 @@ MATCH void Actor_TossStart(void) {
     SELF(Actor)->mirror       = 0;
     Script_Select(8);
     actor                   = SELF(Actor);
-    actor->pos.x.fixed      = g_Actors[actor->work[3]].pos.x.fixed;
-    actor->pos.y.fixed      = g_Actors[actor->work[3]].pos.y.fixed;
-    z                       = g_Actors[actor->work[3]].pos.z.fixed;
+    actor->pos.x.fixed      = g_Actors[actor->vars[3]].pos.x.fixed;
+    actor->pos.y.fixed      = g_Actors[actor->vars[3]].pos.y.fixed;
+    z                       = g_Actors[actor->vars[3]].pos.z.fixed;
     actor->tint.bytes.flags = 0;
     work2                   = SELF(Actor);
     actor->pos.z.fixed      = z;
@@ -111,9 +111,9 @@ MATCH void Actor_AnimOnceStart(void) {
     SELF(Actor)->active_flags = 0;
 
     actor         = SELF(Actor);
-    actor->mirror = (actor->work[3] >> 7);
+    actor->mirror = (actor->vars[3] >> 7);
 
-    Script_Select((SELF(Actor)->work[3] & 0x7F));
+    Script_Select((SELF(Actor)->vars[3] & 0x7F));
     SELF(Actor)->header.mode = flag;
 }
 

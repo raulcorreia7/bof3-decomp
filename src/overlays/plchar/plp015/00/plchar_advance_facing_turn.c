@@ -6,7 +6,7 @@
 
 /* func_801CF70C */
 MATCH void PlChar_RunLinkSlotMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharLinkSlotModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharLinkSlotModeHandlers, step, g_Self);
 }
 
 /* func_801CF750 */

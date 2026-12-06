@@ -70,11 +70,11 @@ MATCH void UI_PanelResetTasks(void) {
         g_UIPanelTasks[i].layer         = 0;
         g_UIPanelTasks[i].pos.vx        = 0;
         g_UIPanelTasks[i].pos.vy        = 0;
-        g_UIPanelTasks[i].v.work[0]     = 0;
-        g_UIPanelTasks[i].v.work[1]     = 0;
-        g_UIPanelTasks[i].v.work[2]     = 0;
-        g_UIPanelTasks[i].v.work[3]     = 0;
-        g_UIPanelTasks[i].v.work[4]     = 0;
+        g_UIPanelTasks[i].v.vars[0]     = 0;
+        g_UIPanelTasks[i].v.vars[1]     = 0;
+        g_UIPanelTasks[i].v.vars[2]     = 0;
+        g_UIPanelTasks[i].v.vars[3]     = 0;
+        g_UIPanelTasks[i].v.vars[4]     = 0;
         g_UIPanelTasks[i].flags         = 0;
         g_UIPanelTasks[i].ap_extra_bar  = 0;
         g_UIPanelTasks[i].u.addr.unk_10 = 0;

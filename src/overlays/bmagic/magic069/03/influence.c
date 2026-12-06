@@ -24,7 +24,7 @@ MATCH static void BMagic_InfluenceInit(void) {
     actor                             = g_Battle.selected_actor;
     SELF(PartyMember)->screen_x.value = actor->screen_x.value;
     SELF(PartyMember)->screen_y.value = actor->screen_y.value;
-    SELF(PartyMember)->param.tick     = 0;
+    SELF(PartyMember)->param.timer    = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < BMAGIC_INFLUENCE_RING_COUNT; i++) {
         PartyMember* work;
@@ -32,10 +32,10 @@ MATCH static void BMagic_InfluenceInit(void) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_RIGHT_RING;
-        g_BattleEffects[slot].param.tick   = i;
+        g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].arg.count    = i + 1;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     for (i = 0; i < BMAGIC_INFLUENCE_RING_COUNT; i++) {
         PartyMember* work;
@@ -43,10 +43,10 @@ MATCH static void BMagic_InfluenceInit(void) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_LEFT_RING;
-        g_BattleEffects[slot].param.tick   = i;
+        g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].arg.count    = i + 1;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     /* Copies the first three CLUTs of arena palette row 26 into the work copy. */
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
@@ -97,7 +97,7 @@ MATCH static void BMagic_InfluenceRightRingStart(void) {
     if (--SELF(PartyMember)->arg.count == 0) {
         dest                     = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dest->work[0]            = 0xB;
+        dest->vars[0]            = 0xB;
         dest->screen_x.value     = src->screen_x.value + 0x37;
         dest->screen_y.value     = src->screen_y.value - 0x10;
         dest->arg.count          = 0;
@@ -111,16 +111,16 @@ MATCH static void BMagic_InfluenceRightRingStart(void) {
 MATCH static void BMagic_InfluenceRightRingApproach(void) {
     s32 step_next;
 
-    step_next                  = SELF(PartyMember)->work[0] - 1;
-    SELF(PartyMember)->work[0] = step_next;
+    step_next                  = SELF(PartyMember)->vars[0] - 1;
+    SELF(PartyMember)->vars[0] = step_next;
     SELF(PartyMember)->screen_x.value -= step_next;
-    if (SELF(PartyMember)->work[0] == 0) {
-        if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->vars[0] == 0) {
+        if (SELF(PartyMember)->param.timer == 0) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 3));
             SELF(PartyMember)->header.step += 1;
             return;
         }
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }
@@ -134,7 +134,7 @@ MATCH static void BMagic_InfluenceRightRingSpawnMarks(void) {
     SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x10) {
         BMagic_InfluenceSpawnMarks();
-        SELF(PartyMember)->param.tick = 0;
+        SELF(PartyMember)->param.timer = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -145,20 +145,20 @@ MATCH static void BMagic_InfluenceRightRingPulse(void) {
     u8 count;
     u8 value2;
 
-    if (SELF(PartyMember)->param.tick != 0) {
+    if (SELF(PartyMember)->param.timer != 0) {
         count                        = SELF(PartyMember)->arg.count + 4;
         SELF(PartyMember)->arg.count = count;
         if ((count & BYTE_MASK) == 0x10) {
-            SELF(PartyMember)->param.tick = 0;
+            SELF(PartyMember)->param.timer = 0;
         }
     } else {
         value2                       = SELF(PartyMember)->arg.count - 2;
         SELF(PartyMember)->arg.count = value2;
         if (!(value2 & BYTE_MASK)) {
-            SELF(PartyMember)->param.tick = 1;
+            SELF(PartyMember)->param.timer = 1;
         }
     }
-    if (g_BattleEffectBattler->param.tick == 1) {
+    if (g_BattleEffectBattler->param.timer == 1) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
@@ -175,7 +175,7 @@ MATCH static void BMagic_InfluenceRightRingEnd(void) {
     next        = work->timer - 2;
     work->timer = next;
     if (next == 8) {
-        BATTLE_ACTIVE_WORK->param.tick--;
+        BATTLE_ACTIVE_WORK->param.timer--;
         Effect_Reset();
     }
 }
@@ -201,7 +201,7 @@ MATCH static void BMagic_InfluenceLeftRingStart(void) {
     if (--SELF(PartyMember)->arg.count == 0) {
         dest                     = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dest->work[0]            = 0xB;
+        dest->vars[0]            = 0xB;
         dest->screen_x.value     = src->screen_x.value - 0x37;
         dest->screen_y.value     = src->screen_y.value - 0x10;
         dest->arg.count          = 0;
@@ -215,11 +215,11 @@ MATCH static void BMagic_InfluenceLeftRingStart(void) {
 MATCH static void BMagic_InfluenceLeftRingApproach(void) {
     s32 count;
 
-    count                      = SELF(PartyMember)->work[0] - 1;
-    SELF(PartyMember)->work[0] = count;
+    count                      = SELF(PartyMember)->vars[0] - 1;
+    SELF(PartyMember)->vars[0] = count;
     SELF(PartyMember)->screen_x.value += count;
-    if (SELF(PartyMember)->work[0] == 0) {
-        BATTLE_ACTIVE_WORK->param.tick -= 1;
+    if (SELF(PartyMember)->vars[0] == 0) {
+        BATTLE_ACTIVE_WORK->param.timer -= 1;
         Effect_Reset();
     }
 }
@@ -227,7 +227,7 @@ MATCH static void BMagic_InfluenceLeftRingApproach(void) {
 /* Runs the mark step that header.step selects from g_BMagicInfluenceMarkStepHandlers. */
 /* func_801EF520 */
 MATCH static void BMagic_InfluenceMarkUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicInfluenceMarkStepHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicInfluenceMarkStepHandlers, step, g_Self);
 }
 
 /* Mark step 0: starts a palette fade on the mark's battler and places the mark's quad at its upper left. */
@@ -237,17 +237,17 @@ MATCH static void BMagic_InfluenceMarkStart(void) {
     u8           slot;
     u16          y;
 
-    if (SELF(PartyMember)->param.tick < BATTLE_PARTY_CHARACTERS_COUNT) {
-        battler = &g_Game.members[SELF(PartyMember)->param.tick];
+    if (SELF(PartyMember)->param.timer < BATTLE_PARTY_CHARACTERS_COUNT) {
+        battler = &g_Game.members[SELF(PartyMember)->param.timer];
     } else {
-        battler = (PartyMember*)(g_BattleEnemies + SELF(PartyMember)->param.tick * BATTLE_ENEMY_STRIDE);
+        battler = (PartyMember*)(g_BattleEnemies + SELF(PartyMember)->param.timer * BATTLE_ENEMY_STRIDE);
     }
     GFX_PaletteFreeFadeTarget(battler);
     SELF(PartyMember)->timer          = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
     SELF(PartyMember)->screen_x.value = battler->screen_x.value - 32;
     y                                 = battler->screen_y.value - 12;
     SELF(PartyMember)->screen_y.value = y;
-    slot                              = SELF(PartyMember)->param.tick;
+    slot                              = SELF(PartyMember)->param.timer;
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
         if (g_Game.members[slot].facing < 2) {
             SELF(PartyMember)->screen_y.value = y - s_BattlePanelYOffsets[g_Game.members[slot].chr.character_id * 2];
@@ -279,11 +279,11 @@ MATCH static void BMagic_InfluenceMarkFadeOut(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.g -= 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b -= 1;
     if (g_PaletteFades[SELF(PartyMember)->timer].offset.r == 0) {
-        if (SELF(PartyMember)->pick.work == 0) {
+        if (SELF(PartyMember)->pick.vars == 0) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
         }
         GFX_PaletteFreeFade(SELF(PartyMember)->timer);
-        Battle_FadePoisonedBattler(SELF(PartyMember)->param.tick);
+        Battle_FadePoisonedBattler(SELF(PartyMember)->param.timer);
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 4;
         SELF(PartyMember)->header.step += 1;
@@ -339,8 +339,8 @@ MATCH static void BMagic_InfluenceDrawFans(void) {
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->timer >> 2) + 1;
     if (SELF(PartyMember)->header.step < 2) {
-        g_ScratchPad.cells.halves[3] = 0x80 - SELF(PartyMember)->param.tick * 48;
-        g_ScratchPad.cells.halves[4] = 0x80 - SELF(PartyMember)->param.tick * 48;
+        g_ScratchPad.cells.halves[3] = 0x80 - SELF(PartyMember)->param.timer * 48;
+        g_ScratchPad.cells.halves[4] = 0x80 - SELF(PartyMember)->param.timer * 48;
     } else {
         g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * 6 + 0x80;
         g_ScratchPad.cells.halves[4] = 0x80 - SELF(PartyMember)->arg.count * 6;
@@ -378,7 +378,7 @@ MATCH static void BMagic_InfluenceDrawRing(void) {
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
     if (SELF(PartyMember)->header.step < 2) {
-        g_ScratchPad.cells.halves[3] = 0x80 - SELF(PartyMember)->param.tick * 48;
+        g_ScratchPad.cells.halves[3] = 0x80 - SELF(PartyMember)->param.timer * 48;
     } else {
         g_ScratchPad.cells.halves[3] = 0x80;
     }
@@ -444,10 +444,10 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
                 slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE) & BYTE_MASK;
                 work                               = g_BattleEffectBattler;
                 g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_MARK;
-                g_BattleEffects[slot].pick.work    = count;
-                g_BattleEffects[slot].param.tick   = i + BATTLE_PARTY_CHARACTERS_COUNT;
+                g_BattleEffects[slot].pick.vars    = count;
+                g_BattleEffects[slot].param.timer  = i + BATTLE_PARTY_CHARACTERS_COUNT;
                 g_BattleEffects[slot].target.party = work;
-                g_BattleEffectBattler->param.tick += 1;
+                g_BattleEffectBattler->param.timer += 1;
                 count++;
             }
         }
@@ -459,10 +459,10 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
                 slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE) & BYTE_MASK;
                 work                               = g_BattleEffectBattler;
                 g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_MARK;
-                g_BattleEffects[slot].pick.work    = count;
-                g_BattleEffects[slot].param.tick   = i;
+                g_BattleEffects[slot].pick.vars    = count;
+                g_BattleEffects[slot].param.timer  = i;
                 g_BattleEffects[slot].target.party = work;
-                g_BattleEffectBattler->param.tick += 1;
+                g_BattleEffectBattler->param.timer += 1;
                 count++;
             }
         }

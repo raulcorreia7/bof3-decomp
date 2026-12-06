@@ -48,7 +48,7 @@ MATCH void Boss_DoNothing_800C1934(void) {
 /* Boss_AmmoniteRunStep */
 /* func_800C193C */
 MATCH void Boss_AmmoniteRunStep(void) {
-    SYS_DISPATCH_TASK(g_BossAmmoniteStepHandlers, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossAmmoniteStepHandlers, mode, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"
@@ -91,9 +91,9 @@ MATCH static u8 Boss_AmmoniteRunBattleEvent(u32 mode) {
 /* func_800C1B10 */
 MATCH static void Boss_AmmoniteChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
-        g_ScriptVars[0]      = 5;
-        g_ScenarioState.step = 0x20;
-        g_SndBGMId           = 0x77;
+        g_ScriptVars[0]          = 5;
+        g_ScenarioState.sub_step = 0x20;
+        g_SndBGMId               = 0x77;
         Battle_EndVictory();
         return;
     }

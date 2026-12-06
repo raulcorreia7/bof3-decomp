@@ -319,8 +319,8 @@ MATCH void Menu_PartySwapReplaceChoose(void) {
                 if (g_SaveData.return_point.pending != 0) {
                     ACTOR_SET_MODE(0);
                     SELF(Actor)->header.step = 0;
-                    SELF(Actor)->work[0]     = 0;
-                    SELF(Actor)->work[1]     = 0;
+                    SELF(Actor)->vars[0]     = 0;
+                    SELF(Actor)->vars[1]     = 0;
                 }
                 row += BATTLE_PARTY_STRIDE;
                 i++;
@@ -345,8 +345,8 @@ MATCH void Menu_PartySwapReplaceChoose(void) {
         Script_Select(SELF(Actor)->direction);
         ACTOR_SET_MODE(0);
         SELF(Actor)->header.step = 0;
-        SELF(Actor)->work[0]     = 0;
-        SELF(Actor)->work[1]     = 0;
+        SELF(Actor)->vars[0]     = 0;
+        SELF(Actor)->vars[1]     = 0;
     }
     if (g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
         i = 0;

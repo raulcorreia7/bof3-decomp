@@ -23,11 +23,11 @@ extern BattleEffect D_801F0710[];
 /* Alternates the effect between both sides of the battler by unk_0C. */
 #define MAGIC220_SWAY_AND_SPAWN()                                                                         \
     if (g_FrameCount & 0x1) {                                                                             \
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0]; \
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->work[0]; \
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0]; \
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->vars[0]; \
     } else {                                                                                              \
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->work[0]; \
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[0]; \
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->vars[0]; \
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[0]; \
     }                                                                                                     \
     if ((g_FrameCount & 0x7) == 0) {                                                                      \
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));                                              \
@@ -36,9 +36,9 @@ extern BattleEffect D_801F0710[];
             if (slot != GAME_NONE) {                                                                      \
                 battler                                = g_BattleEffectBattler;                           \
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;                                               \
-                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;                                               \
+                BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;                                               \
                 BMAGIC_EFFECT_SLOTS[slot].target.party = battler;                                         \
-                g_BattleEffectBattler->param.tick++;                                                      \
+                g_BattleEffectBattler->param.timer++;                                                     \
             }                                                                                             \
         }                                                                                                 \
     }

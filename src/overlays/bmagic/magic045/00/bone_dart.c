@@ -30,7 +30,7 @@ MATCH static void BMagic_BoneDartStart(void) {
         g_BattleEffects[first & BYTE_MASK].header.mode  = 0;
         slot                                            = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 49) & BYTE_MASK;
         g_BattleEffects[slot].target.party              = SELF(PartyMember);
-        g_BattleEffects[slot].param.tick                = first;
+        g_BattleEffects[slot].param.timer               = first;
         g_BattleEffects[slot].header.mode               = 1;
         g_GfxPalettePending                             = 1;
         BMAGIC_POINT_AT_PALETTE_ROW(dest, src, first);
@@ -38,8 +38,8 @@ MATCH static void BMagic_BoneDartStart(void) {
             dest[first] = src[first] | PSX_COLOR_STP_BIT;
             first++;
         } while (first < 16);
-        g_AreaPaletteCopy[26][0]      = g_AreaPaletteArena[26][0];
-        SELF(PartyMember)->param.tick = 2;
+        g_AreaPaletteCopy[26][0]       = g_AreaPaletteArena[26][0];
+        SELF(PartyMember)->param.timer = 2;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -64,11 +64,11 @@ MATCH static void BMagic_BoneDartShaftRun(void) {
 MATCH static void BMagic_BoneDartShaftStart(void) {
     PartyMember* work;
     SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->work[0] = 0x10000;
-    SELF(PartyMember)->work[1] = 0;
+    SELF(PartyMember)->vars[0] = 0x10000;
+    SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
     SELF(PartyMember)->unk_25           = 0x1D;
     SELF(PartyMember)->unk_26           = 0;
@@ -112,11 +112,11 @@ MATCH static void BMagic_BoneDartShaftFly(void) {
         SELF(PartyMember)->unk_5D  = 0;
         SELF(PartyMember)->unk_5E  = 0;
         SELF(PartyMember)->unk_5F  = 0;
-        SELF(PartyMember)->work[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+        SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         member                     = SELF(PartyMember);
-        member->work[2]            = 0x40;
+        member->vars[2]            = 0x40;
         member->arg.count          = 16;
-        member->work[5]            = -8;
+        member->vars[5]            = -8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -134,14 +134,14 @@ MATCH static void BMagic_BoneDartShaftBounce(void) {
     SELF(PartyMember)->unk_5D -= 6;
     SELF(PartyMember)->unk_5E -= 6;
     SELF(PartyMember)->unk_5F -= 6;
-    SELF(PartyMember)->pos.x.fixed += (rsin(SELF(PartyMember)->work[0]) << 13) >> 12;
-    angle = (rcos(SELF(PartyMember)->work[0]) << 13) >> 12;
+    SELF(PartyMember)->pos.x.fixed += (rsin(SELF(PartyMember)->vars[0]) << 13) >> 12;
+    angle = (rcos(SELF(PartyMember)->vars[0]) << 13) >> 12;
     task  = SELF(PartyMember);
     task->pos.y.fixed += angle;
     count           = task->arg.count - 1;
     task->arg.count = count;
-    dz              = task->work[2] + task->work[5];
-    task->work[2]   = dz;
+    dz              = task->vars[2] + task->vars[5];
+    task->vars[2]   = dz;
     COORD_INT(task->pos.z) += dz;
     if (count == 0) {
         SELF(PartyMember)->header.step++;
@@ -193,14 +193,14 @@ MATCH static void BMagic_BoneDartShadowFollow(void) {
     s32 y;
 
     Script_AnimStepLoop();
-    SELF(PartyMember)->pos.x.fixed        = g_BattleEffects[SELF(PartyMember)->param.tick].pos.x.fixed;
-    y                                     = g_BattleEffects[SELF(PartyMember)->param.tick].pos.y.fixed;
+    SELF(PartyMember)->pos.x.fixed        = g_BattleEffects[SELF(PartyMember)->param.timer].pos.x.fixed;
+    y                                     = g_BattleEffects[SELF(PartyMember)->param.timer].pos.y.fixed;
     SELF(PartyMember)->pos.y.fixed        = y;
     SELF(PartyMember)->pos.z.part.integer = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
-    if (g_BattleEffects[SELF(PartyMember)->param.tick].pos.z.part.integer < SELF(PartyMember)->pos.z.part.integer) {
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffects[SELF(PartyMember)->param.tick].pos.z.fixed;
+    if (g_BattleEffects[SELF(PartyMember)->param.timer].pos.z.part.integer < SELF(PartyMember)->pos.z.part.integer) {
+        SELF(PartyMember)->pos.z.fixed = g_BattleEffects[SELF(PartyMember)->param.timer].pos.z.fixed;
     }
-    if (g_BattleEffects[SELF(PartyMember)->param.tick].header.step == 2) {
+    if (g_BattleEffects[SELF(PartyMember)->param.timer].header.step == 2) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -216,13 +216,13 @@ MATCH static void BMagic_BoneDartShadowFade(void) {
     SELF(PartyMember)->unk_5E -= 3;
     SELF(PartyMember)->unk_5F -= 3;
     work                                = SELF(PartyMember);
-    work->pos.x.fixed                   = g_BattleEffects[work->param.tick].pos.x.fixed;
-    work->pos.y.fixed                   = g_BattleEffects[work->param.tick].pos.y.fixed;
+    work->pos.x.fixed                   = g_BattleEffects[work->param.timer].pos.x.fixed;
+    work->pos.y.fixed                   = g_BattleEffects[work->param.timer].pos.y.fixed;
     COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
-    if (g_BattleEffects[SELF(PartyMember)->param.tick].pos.z.part.integer < COORD_INT(SELF(PartyMember)->pos.z)) {
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffects[SELF(PartyMember)->param.tick].pos.z.fixed;
+    if (g_BattleEffects[SELF(PartyMember)->param.timer].pos.z.part.integer < COORD_INT(SELF(PartyMember)->pos.z)) {
+        SELF(PartyMember)->pos.z.fixed = g_BattleEffects[SELF(PartyMember)->param.timer].pos.z.fixed;
     }
-    if (g_BattleEffects[SELF(PartyMember)->param.tick].header.step == 3) {
+    if (g_BattleEffects[SELF(PartyMember)->param.timer].header.step == 3) {
         SELF(PartyMember)->header.step += 1;
     }
 }

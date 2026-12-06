@@ -88,10 +88,10 @@ MATCH void BMagic_RevivePillarSpawnSparks(void) {
             if (slot != GAME_NONE) {
                 battler                                = g_BattleEffectBattler;
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
+                BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
                 BMAGIC_EFFECT_SLOTS[slot].arg.count    = RANDOM_MASK(0xF) + 16;
-                g_BattleEffectBattler->param.tick += 1;
+                g_BattleEffectBattler->param.timer += 1;
             }
         }
         SELF(PartyMember)->header.step += 1;
@@ -139,7 +139,7 @@ MATCH static void BMagic_RevivePillarDraw(void) {
 
 /* func_801EF8A8 */
 MATCH void BMagic_DispatchEffectModeAt6(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_DrawRings.h"
@@ -153,19 +153,19 @@ MATCH static void func_801EFA60(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        if (SELF(PartyMember)->param.tick == 0) {
+        if (SELF(PartyMember)->param.timer == 0) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x01));
         }
-        SELF(PartyMember)->work[0]     = 8;
+        SELF(PartyMember)->vars[0]     = 8;
         angle                          = &g_ScratchPad.cells.halves[2];
-        phase                          = SELF(PartyMember)->param.tick & 0xF;
+        phase                          = SELF(PartyMember)->param.timer & 0xF;
         *angle                         = phase << 8;
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(phase << 8) * SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * SELF(PartyMember)->work[0];
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(phase << 8) * SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x800000;
         speed                          = (RANDOM_MASK(3) << 20) + 0x200000;
-        SELF(PartyMember)->work[2]     = speed;
-        SELF(PartyMember)->work[5]     = speed / 16;
+        SELF(PartyMember)->vars[2]     = speed;
+        SELF(PartyMember)->vars[5]     = speed / 16;
         SELF(PartyMember)->unk_5D      = (RANDOM_MASK(7)) + 6;
         SELF(PartyMember)->unk_5E      = (RANDOM_MASK(7)) + 6;
         SELF(PartyMember)->unk_5F      = (RANDOM_MASK(7)) + 6;

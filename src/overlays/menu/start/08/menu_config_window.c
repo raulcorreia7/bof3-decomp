@@ -177,11 +177,11 @@ typedef struct MenuPanelTail {
 } MenuPanelTail;
 
 /* func_801E2E90 */
-#ifdef NON_MATCHING
-NON_MATCHING void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
+MATCH void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     MenuPanelRows table;
     MenuPanelTail tail;
     u8*           row;
+    u8*           entry;
     LINE_F2*      line;
     s32           index;
     u8            icon;
@@ -191,14 +191,15 @@ NON_MATCHING void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     /* Retail copies the unused attribute tail and sizes its frame with it. */
     tail  = *(MenuPanelTail*)&D_801D0EA8;
     index = row_index & BYTE_MASK;
-    row   = table.rows[index];
+    /* FAKE: a second name for the row pointer reorders the allocator's pseudo numbers. */
+    row   = (entry = table.rows[index]);
     /* The window style and auto run read as bytes 2 and 6 of the option block the message speed heads. */
     UI_WindowDraw(x, y, 84, 16, 0, ((u8*)&g_MessageSpeed)[2]);
     icon = *row;
     row++;
     text_left = x + 32;
     UI_TextDraw(text_left - icon * 4, y + 1, 0, 6, row);
-    /* FAKE: block boundary keeps the auto-run read relative to the window-style base; pure C best 139 rows. */
+    /* FAKE: block boundary keeps the auto-run read relative to the window-style base. */
     FAKE_ORDER_FENCE();
     if (index != 1) {
         UI_MessageGetText((u8)row_index + 0xCA);
@@ -216,9 +217,6 @@ NON_MATCHING void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     setRGB0(line, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
-#else
-INCLUDE_ASM(Menu_DrawButtonConfigRow);
-#endif
 
 /* func_801E30FC */
 MATCH static void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {

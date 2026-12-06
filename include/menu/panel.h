@@ -440,7 +440,7 @@ typedef union MenuPanelCells {
     MenuPanelBuy       buy;        /* the shop's price panel */
     MenuPanelFormation formation;  /* the formation preview */
     MenuPanelSort      sort;       /* the sort choice window */
-    u8                 work[5];    /* the cells of a panel type with no view */
+    u8                 vars[5];    /* the cells of a panel type with no view */
 } MenuPanelCells;
 
 ASSERT_SIZE(MenuPanelCells, 0x05);

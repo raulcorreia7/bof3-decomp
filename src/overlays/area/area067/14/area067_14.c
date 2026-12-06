@@ -635,8 +635,8 @@ MATCH static void func_801F451C(void) {
         g_ScriptVars[1]          = 0;
         g_ScriptVars[2]          = 0;
         g_ScriptVars[3]          = 0;
-        g_ScenarioState.state_04 = 4;
-        g_ScenarioState.step     = 0;
+        g_ScenarioState.step     = 4;
+        g_ScenarioState.sub_step = 0;
     } else {
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     }

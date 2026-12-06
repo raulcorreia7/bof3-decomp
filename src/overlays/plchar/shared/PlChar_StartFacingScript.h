@@ -2,6 +2,6 @@
 MATCH void PlChar_StartFacingScript(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Script_Select(SELF(Actor)->direction);
-        SELF(Actor)->work[0]++;
+        SELF(Actor)->vars[0]++;
     }
 }

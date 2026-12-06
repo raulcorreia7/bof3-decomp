@@ -73,7 +73,7 @@ MATCH void Boss_DoNothing(void) {
 
 /* func_800C1A34 */
 MATCH static void Boss_RunMode_800C1A34(void) {
-    SYS_DISPATCH_TASK(D_800C265C, 1, g_Self);
+    SYS_DISPATCH_TASK(D_800C265C, mode, g_Self);
 }
 
 MATCH static void func_800C1A78(void) {

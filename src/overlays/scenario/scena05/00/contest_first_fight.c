@@ -10,7 +10,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
     s32 lineup;
     s16 message;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             if ((g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) == 0) {
                 break;
@@ -28,33 +28,33 @@ MATCH void Scene_ContestFirstFightRun(void) {
             mode = &g_GameStateIndex;
             if (*mode != GAME_REQUEST_MESSAGE) {
                 UI_MessageStartArea(MSG_SCENA05_032);
-                *mode                = GAME_REQUEST_MESSAGE;
-                g_ScenarioState.step = 2;
+                *mode                    = GAME_REQUEST_MESSAGE;
+                g_ScenarioState.sub_step = 2;
             }
             break;
 
         case 2:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0x14) {
-                    g_ScenarioState.step = 3;
+                    g_ScenarioState.sub_step = 3;
                 } else {
-                    g_ScenarioState.step = 4;
+                    g_ScenarioState.sub_step = 4;
                 }
             }
             break;
 
         case 3:
             Game_ClearScriptActive();
-            Scene_ClearScriptState(&g_ScenarioState.step);
+            Scene_ClearScriptState(&g_ScenarioState.sub_step);
             break;
 
         case 4:
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    g_ScenarioState.step = 5;
+                    g_ScenarioState.sub_step = 5;
                     break;
                 case 2:
-                    g_ScenarioState.step = 6;
+                    g_ScenarioState.sub_step = 6;
                     break;
             }
             break;
@@ -100,7 +100,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 default:
                     return;
             }
-            g_ScenarioState.step = 15;
+            g_ScenarioState.sub_step = 15;
             break;
         case 6:
             switch (g_PartyBattleOrder[0]) {
@@ -131,8 +131,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 case CHAR_ID_PECO:
                     switch (g_PartyBattleOrder[1]) {
                         case CHAR_ID_RYU_YOUNG:
-                            g_ScriptVars[3]      = 15;
-                            g_ScenarioState.step = 15;
+                            g_ScriptVars[3]          = 15;
+                            g_ScenarioState.sub_step = 15;
                             return;
                         case CHAR_ID_NINA_YOUNG:
                             g_ScriptVars[3] = 16;
@@ -144,7 +144,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 default:
                     return;
             }
-            g_ScenarioState.step = 15;
+            g_ScenarioState.sub_step = 15;
             break;
         case 15:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA05_050, 16);
@@ -152,8 +152,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
 
         case 16:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 10;
-                g_ScenarioState.step = 17;
+                g_ScriptVars[0]          = 10;
+                g_ScenarioState.sub_step = 17;
             }
             break;
 
@@ -161,7 +161,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             if (g_ScriptVars[0] != 11) {
                 break;
             }
-            g_ScenarioState.step = 18;
+            g_ScenarioState.sub_step = 18;
             SYS_SetFlag(g_SceneFlags, 0x1D);
             SND_SeqStop(0, 0);
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
@@ -217,8 +217,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_051);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 19;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 19;
                     }
                     break;
                 case 3:
@@ -228,8 +228,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_052);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 19;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 19;
                     }
                     break;
                 case 5:
@@ -237,8 +237,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_053);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 19;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 19;
                     }
                     break;
                 case 15:
@@ -246,8 +246,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_054);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 19;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 19;
                     }
                     break;
                 default:
@@ -257,14 +257,14 @@ MATCH void Scene_ContestFirstFightRun(void) {
 
         case 19:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 1;
-                g_ScenarioState.step = 20;
+                g_ScriptVars[0]          = 1;
+                g_ScenarioState.sub_step = 20;
             }
             break;
 
         case 20:
             if (g_ScriptVars[0] == 10) {
-                g_ScenarioState.step = 21;
+                g_ScenarioState.sub_step = 21;
                 Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(92), TO_COORD(6), 0x8E);
             }
             break;
@@ -273,7 +273,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             if (g_ScriptVars[0] != 0x14) {
                 break;
             }
-            g_ScenarioState.step = 22;
+            g_ScenarioState.sub_step = 22;
             switch (g_ScriptVars[3]) {
                 case 1:
                 case 2:
@@ -345,8 +345,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
 
         case 23:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 0x17;
-                g_ScenarioState.step = 24;
+                g_ScriptVars[0]          = 0x17;
+                g_ScenarioState.sub_step = 24;
             }
             break;
 
@@ -357,37 +357,37 @@ MATCH void Scene_ContestFirstFightRun(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
             Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x12);
             Game_BattleStartScripted(0x12);
-            g_ScenarioState.step = 25;
+            g_ScenarioState.sub_step = 25;
             break;
 
         case 26:
             Scene_SetupParty(0x30);
             Area_ScrollStartRoute(2);
-            g_ScenarioState.step = 90;
+            g_ScenarioState.sub_step = 90;
             break;
 
         case 27:
             Scene_SetupParty(0x30);
-            g_ScriptVars[0]      = 11;
-            g_ScenarioState.step = 30;
+            g_ScriptVars[0]          = 11;
+            g_ScenarioState.sub_step = 30;
             SYS_SetFlag(g_SceneFlags, 0x1E);
             Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(90), TO_COORD(2) + COORD_HALF, 0x8E);
             break;
 
         case 28:
             UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
-            g_ScenarioState.step = 70;
+            g_ScenarioState.sub_step = 70;
             break;
 
         case 70:
             if (g_UIWindowEffectBusy == 0) {
-                g_AreaDrawFlags      = 0;
-                g_ScenarioState.step = 71;
+                g_AreaDrawFlags          = 0;
+                g_ScenarioState.sub_step = 71;
             }
             break;
 
         case 71:
-            g_ScenarioState.step = 72;
+            g_ScenarioState.sub_step = 72;
             SYS_SetFlag(g_SceneFlags, 0x23);
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             switch (g_ScriptVars[3]) {
@@ -457,15 +457,15 @@ MATCH void Scene_ContestFirstFightRun(void) {
             break;
 
         case 72:
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.step = 50;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 50;
             break;
 
         case 30:
             if (g_ScriptVars[0] != 0x14) {
                 break;
             }
-            g_ScenarioState.step = 31;
+            g_ScenarioState.sub_step = 31;
             switch (g_PartyFieldOrder[0]) {
                 case CHAR_ID_RYU_YOUNG:
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
@@ -515,8 +515,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
 
         case 32:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 0x17;
-                g_ScenarioState.step = 33;
+                g_ScriptVars[0]          = 0x17;
+                g_ScenarioState.sub_step = 33;
             }
             break;
 
@@ -526,13 +526,13 @@ MATCH void Scene_ContestFirstFightRun(void) {
             }
             Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x13);
             Game_BattleStartScripted(0x13);
-            g_ScenarioState.step = 34;
+            g_ScenarioState.sub_step = 34;
             break;
 
         case 35:
             Scene_SetupParty(0x30);
-            g_ScriptVars[0]      = 12;
-            g_ScenarioState.step = 36;
+            g_ScriptVars[0]          = 12;
+            g_ScenarioState.sub_step = 36;
             SYS_SetFlag(g_SceneFlags, 0x1F);
             Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(90), TO_COORD(8), 0x8E);
             break;
@@ -541,7 +541,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             if (g_ScriptVars[0] != 0x14) {
                 break;
             }
-            g_ScenarioState.step = 37;
+            g_ScenarioState.sub_step = 37;
             switch (g_PartyFieldOrder[0]) {
                 case CHAR_ID_RYU_YOUNG:
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
@@ -591,8 +591,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
 
         case 38:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 0x17;
-                g_ScenarioState.step = 39;
+                g_ScriptVars[0]          = 0x17;
+                g_ScenarioState.sub_step = 39;
             }
             break;
 
@@ -602,13 +602,13 @@ MATCH void Scene_ContestFirstFightRun(void) {
             }
             Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x14);
             Game_BattleStartScripted(0x14);
-            g_ScenarioState.step = 40;
+            g_ScenarioState.sub_step = 40;
             break;
 
         case 41:
             SYS_SetFlag(g_SceneFlags, 0x20);
             SYS_SetFlag(g_SceneFlags, 0x22);
-            g_ScenarioState.step = 26;
+            g_ScenarioState.sub_step = 26;
             break;
 
         case 50:
@@ -620,8 +620,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_052);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 51;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 51;
                     }
                     break;
                 case 2:
@@ -629,8 +629,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_053);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 51;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 51;
                     }
                     break;
                 case 3:
@@ -640,8 +640,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_051);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 51;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 51;
                     }
                     break;
                 case 12:
@@ -649,8 +649,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_054);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 51;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 51;
                     }
                     break;
                 default:
@@ -660,8 +660,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
 
         case 51:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 1;
-                g_ScenarioState.step = 52;
+                g_ScriptVars[0]          = 1;
+                g_ScenarioState.sub_step = 52;
             }
             break;
 
@@ -669,7 +669,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             if (g_ScriptVars[0] != 10) {
                 break;
             }
-            g_ScenarioState.step = 53;
+            g_ScenarioState.sub_step = 53;
             switch (g_ScriptVars[3]) {
                 case 1:
                     g_AreaDrawFlags = 0;
@@ -761,9 +761,9 @@ MATCH void Scene_ContestFirstFightRun(void) {
             break;
 
         case 53:
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.step = 54;
-            g_ScriptVars[0]      = 0x14;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 54;
+            g_ScriptVars[0]          = 0x14;
             break;
 
         case 54:
@@ -829,12 +829,12 @@ MATCH void Scene_ContestFirstFightRun(void) {
                         break;
                 }
             }
-            g_ScenarioState.step = 55;
+            g_ScenarioState.sub_step = 55;
             break;
         case 55:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 0x17;
-                g_ScenarioState.step = 56;
+                g_ScriptVars[0]          = 0x17;
+                g_ScenarioState.sub_step = 56;
             }
             break;
 
@@ -854,22 +854,22 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x12);
                 Game_BattleStartScripted(0x12);
             }
-            g_ScenarioState.step = 57;
+            g_ScenarioState.sub_step = 57;
             break;
         case 58:
             UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
-            g_ScenarioState.step = 100;
+            g_ScenarioState.sub_step = 100;
             break;
 
         case 100:
             if (g_UIWindowEffectBusy == 0) {
-                g_AreaDrawFlags      = 0;
-                g_ScenarioState.step = 101;
+                g_AreaDrawFlags          = 0;
+                g_ScenarioState.sub_step = 101;
             }
             break;
 
         case 101:
-            g_ScenarioState.step = 102;
+            g_ScenarioState.sub_step = 102;
             SYS_SetFlag(g_SceneFlags, 0x24);
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             switch (g_ScriptVars[3]) {
@@ -939,8 +939,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
             break;
 
         case 102:
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.step = 60;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 60;
             break;
 
         case 60:
@@ -950,8 +950,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_053);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 61;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 61;
                     }
                     break;
                 case 2:
@@ -959,8 +959,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_052);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 61;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 61;
                     }
                     break;
                 case 11:
@@ -968,8 +968,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_054);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 61;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 61;
                     }
                     break;
                 case 12:
@@ -977,8 +977,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_052);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 61;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 61;
                     }
                     break;
                 case 4:
@@ -988,8 +988,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     mode = &g_GameStateIndex;
                     if (*mode != GAME_REQUEST_MESSAGE) {
                         UI_MessageStartArea(MSG_SCENA05_051);
-                        *mode                = GAME_REQUEST_MESSAGE;
-                        g_ScenarioState.step = 61;
+                        *mode                    = GAME_REQUEST_MESSAGE;
+                        g_ScenarioState.sub_step = 61;
                     }
                     break;
                 default:
@@ -999,8 +999,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
 
         case 61:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 1;
-                g_ScenarioState.step = 62;
+                g_ScriptVars[0]          = 1;
+                g_ScenarioState.sub_step = 62;
             }
             break;
 
@@ -1008,7 +1008,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             if (g_ScriptVars[0] != 10) {
                 break;
             }
-            g_ScenarioState.step = 63;
+            g_ScenarioState.sub_step = 63;
             switch (g_ScriptVars[3]) {
                 case 1:
                     g_AreaDrawFlags = 0;
@@ -1100,9 +1100,9 @@ MATCH void Scene_ContestFirstFightRun(void) {
             break;
 
         case 63:
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.step = 64;
-            g_ScriptVars[0]      = 0x14;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 64;
+            g_ScriptVars[0]          = 0x14;
             break;
 
         case 64:
@@ -1168,12 +1168,12 @@ MATCH void Scene_ContestFirstFightRun(void) {
                         break;
                 }
             }
-            g_ScenarioState.step = 65;
+            g_ScenarioState.sub_step = 65;
             break;
         case 65:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 0x17;
-                g_ScenarioState.step = 66;
+                g_ScriptVars[0]          = 0x17;
+                g_ScenarioState.sub_step = 66;
             }
             break;
 
@@ -1193,7 +1193,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x12);
                 Game_BattleStartScripted(0x12);
             }
-            g_ScenarioState.step = 67;
+            g_ScenarioState.sub_step = 67;
             break;
         case 68:
             SYS_SetFlag(g_SceneFlags, 0x25);
@@ -1201,28 +1201,28 @@ MATCH void Scene_ContestFirstFightRun(void) {
 
         case 90:
             if (g_ScriptVars[0] == 0x1C) {
-                g_ScriptVars[0]      = 0;
-                g_ScenarioState.step = 91;
+                g_ScriptVars[0]          = 0;
+                g_ScenarioState.sub_step = 91;
             }
             break;
 
         case 91:
-            g_ScenarioState.step = 92;
+            g_ScenarioState.sub_step = 92;
             SYS_SetFlag(g_SceneFlags, 0x21);
             UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             break;
 
         case 92:
             if (g_UIWindowEffectBusy == 0) {
-                g_AreaDrawFlags      = 0;
-                g_ScenarioState.step = 93;
+                g_AreaDrawFlags          = 0;
+                g_ScenarioState.sub_step = 93;
             }
             break;
 
         case 93:
-            lineup               = g_ScriptVars[3];
-            g_ScenarioState.step = 94;
-            g_PartySize          = 0;
+            lineup                   = g_ScriptVars[3];
+            g_ScenarioState.sub_step = 94;
+            g_PartySize              = 0;
             if (lineup == 0) {
                 return;
             }
@@ -1242,14 +1242,14 @@ MATCH void Scene_ContestFirstFightRun(void) {
             break;
 
         case 94:
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.step = 95;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 95;
             break;
 
         case 95:
             if (g_ScriptVars[0] == 9) {
                 Game_ClearScriptActive();
-                Scene_ClearScriptState(&g_ScenarioState.step);
+                Scene_ClearScriptState(&g_ScenarioState.sub_step);
                 SYS_SetFlag(g_SceneFlags, 0x1E);
                 SYS_SetFlag(g_SceneFlags, 0x1F);
                 SYS_SetFlag(g_SceneFlags, 0x20);

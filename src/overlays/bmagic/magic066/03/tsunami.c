@@ -35,8 +35,8 @@ MATCH static void BMagic_TsunamiStart(void) {
     g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][0] = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW][0];
     g_GfxPalettePending                           = 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 24;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 24;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -67,7 +67,7 @@ MATCH static void BMagic_TsunamiRings(void) {
 /* func_801EEF00 */
 MATCH static void BMagic_TsunamiWaveRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicTsunamiWaveHandlers, SELF(PartyMember)->header.step);
-    if (BATTLE_ACTIVE_WORK->param.tick != 0xFF) {
+    if (BATTLE_ACTIVE_WORK->param.timer != 0xFF) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TsunamiWaveDraw);
     }
 }
@@ -77,10 +77,10 @@ MATCH static void BMagic_TsunamiWaveStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetX + 0xFFEE0000;
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetY + 0x880000;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->param.tick  = 0x1A;
+    SELF(PartyMember)->param.timer = 0x1A;
     SELF(PartyMember)->arg.count   = 0x10;
-    SELF(PartyMember)->work[1]     = 0;
-    SELF(PartyMember)->work[2]     = 0xF0;
+    SELF(PartyMember)->vars[1]     = 0;
+    SELF(PartyMember)->vars[2]     = 0xF0;
     SELF(PartyMember)->header.step++;
 }
 
@@ -102,9 +102,9 @@ MATCH void BMagic_TsunamiWaveRise(void) {
 MATCH static void BMagic_TsunamiWaveGrow(void) {
     s32 phase;
 
-    SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x1F;
-    phase                         = SELF(PartyMember)->work[1] + 2;
-    SELF(PartyMember)->work[1]    = phase;
+    SELF(PartyMember)->param.timer = (SELF(PartyMember)->param.timer - 1) & 0x1F;
+    phase                          = SELF(PartyMember)->vars[1] + 2;
+    SELF(PartyMember)->vars[1]     = phase;
     if (phase == 0x80) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -112,10 +112,10 @@ MATCH static void BMagic_TsunamiWaveGrow(void) {
 
 /* func_801EF0A4 */
 MATCH static void BMagic_TsunamiWaveShrink(void) {
-    SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x1F;
-    SELF(PartyMember)->work[2] -= 2;
-    SELF(PartyMember)->work[1] -= 2;
-    if (SELF(PartyMember)->work[1] == 0x20) {
+    SELF(PartyMember)->param.timer = (SELF(PartyMember)->param.timer - 1) & 0x1F;
+    SELF(PartyMember)->vars[2] -= 2;
+    SELF(PartyMember)->vars[1] -= 2;
+    if (SELF(PartyMember)->vars[1] == 0x20) {
         SELF(PartyMember)->header.step++;
     }
 }
@@ -124,11 +124,11 @@ MATCH static void BMagic_TsunamiWaveShrink(void) {
 MATCH static void BMagic_TsunamiWaveEnd(void) {
     s32 count;
 
-    count = SELF(PartyMember)->work[1] - 1;
-    SELF(PartyMember)->work[2] -= 2;
-    SELF(PartyMember)->work[1] = count;
+    count = SELF(PartyMember)->vars[1] - 1;
+    SELF(PartyMember)->vars[2] -= 2;
+    SELF(PartyMember)->vars[1] = count;
     if (count == 0) {
-        g_BattleEffectBattler->param.tick = 0xFF;
+        g_BattleEffectBattler->param.timer = 0xFF;
         Effect_Reset();
     }
 }
@@ -145,8 +145,8 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, tpage);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
-    angle                        = SELF(PartyMember)->param.tick;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[2];
+    angle                        = SELF(PartyMember)->param.timer;
     g_ScratchPadVectors[0].vx    = 0;
     g_ScratchPadVectors[0].vy    = 0;
     angle &= 0x1F;
@@ -162,33 +162,33 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
         g_ScratchPadVectors[3].vx    = 0x1000;
         g_ScratchPadVectors[3].vy    = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[3].vz    = g_ScratchPadVectors[0].vz;
-        angle                        = (SELF(PartyMember)->param.tick + i) & 0x1F;
+        angle                        = (SELF(PartyMember)->param.timer + i) & 0x1F;
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPad.cells.halves[3] = angle << 7;
-        g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->work[1] >> 1) * i);
+        g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->vars[1] >> 1) * i);
         g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vx    = 0x1000;
         g_ScratchPadVectors[1].vy    = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[1].vz    = g_ScratchPadVectors[0].vz;
         if (SELF(PartyMember)->header.step == 4) {
-            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->work[1] / 2) * 8;
+            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->vars[1] / 2) * 8;
         } else {
             g_ScratchPad.cells.halves[1] = 0x80;
         }
         setRGB0(poly, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
         poly->tpage                  = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 0x340, 0x100);
         poly->clut                   = GetClut(0, 0x1FA);
-        g_ScratchPad.cells.halves[4] = 0xE0 - (((SELF(PartyMember)->param.tick + i) & 7) << 4);
+        g_ScratchPad.cells.halves[4] = 0xE0 - (((SELF(PartyMember)->param.timer + i) & 7) << 4);
         setUV4(poly, 0, g_ScratchPad.cells.halves[4], 0xF8, g_ScratchPad.cells.halves[4], 0, g_ScratchPad.cells.halves[4] + 0x10, 0xF8, g_ScratchPad.cells.halves[4] + 0x10);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
     }
     i -= 2;
-    angle                        = (SELF(PartyMember)->param.tick + i) & 0x1F;
+    angle                        = (SELF(PartyMember)->param.timer + i) & 0x1F;
     g_ScratchPadVectors[0].vx    = 0;
     g_ScratchPad.cells.halves[3] = angle << 7;
-    g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->work[1] >> 1) * i);
+    g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->vars[1] >> 1) * i);
     g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
     for (i++; i < 129; i++) {
         prim                         = GFX_BeginPolyG4(1);
@@ -198,16 +198,16 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
         g_ScratchPadVectors[3].vx    = 0x1000;
         g_ScratchPadVectors[3].vy    = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[3].vz    = g_ScratchPadVectors[0].vz;
-        angle                        = (SELF(PartyMember)->param.tick + i) & 0x1F;
+        angle                        = (SELF(PartyMember)->param.timer + i) & 0x1F;
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPad.cells.halves[3] = angle << 7;
-        g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->work[1] >> 1) * i);
+        g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->vars[1] >> 1) * i);
         g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vx    = 0x1000;
         g_ScratchPadVectors[1].vy    = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[1].vz    = g_ScratchPadVectors[0].vz;
         if (SELF(PartyMember)->header.step == 4) {
-            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->work[1] / 2) * 12;
+            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->vars[1] / 2) * 12;
         } else {
             g_ScratchPad.cells.halves[1] = 0xC0;
         }
@@ -238,7 +238,7 @@ static void BMagic_TsunamiRingDrawQuads(void);
 
 /* func_801EF834 */
 MATCH static void BMagic_DispatchEffectStepAt7(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), step, g_Self);
 }
 
 /* func_801EF878 */
@@ -293,12 +293,12 @@ MATCH static void BMagic_TsunamiRingsDraw(void) {
             if (Battle_SlotIsBlocked((i + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK) != 0) {
                 continue;
             }
-            SELF(PartyMember)->param.tick = j;
-            SELF(PartyMember)->timer      = slot;
-            work                          = SELF(PartyMember);
-            work->pos.x.fixed             = g_BattleEnemyBattlers[i].pos.x.fixed + D_801F008C[j].x;
-            work->pos.y.fixed             = g_BattleEnemyBattlers[i].pos.y.fixed + D_801F008C[j].y;
-            work->pos.z.fixed             = g_BattleEnemyBattlers[i].pos.z.fixed + D_801F008C[j].z;
+            SELF(PartyMember)->param.timer = j;
+            SELF(PartyMember)->timer       = slot;
+            work                           = SELF(PartyMember);
+            work->pos.x.fixed              = g_BattleEnemyBattlers[i].pos.x.fixed + D_801F008C[j].x;
+            work->pos.y.fixed              = g_BattleEnemyBattlers[i].pos.y.fixed + D_801F008C[j].y;
+            work->pos.z.fixed              = g_BattleEnemyBattlers[i].pos.z.fixed + D_801F008C[j].z;
             BMagic_TsunamiRingSetMatrix();
             BMagic_TsunamiRingDrawQuads();
             PopMatrix();
@@ -309,12 +309,12 @@ MATCH static void BMagic_TsunamiRingsDraw(void) {
             if (Battle_SlotIsBlocked(i & BYTE_MASK) != 0) {
                 continue;
             }
-            SELF(PartyMember)->param.tick = j;
-            SELF(PartyMember)->timer      = i;
-            work                          = SELF(PartyMember);
-            work->pos.x.fixed             = g_Game.members[i].pos.x.fixed + D_801F008C[j].x;
-            work->pos.y.fixed             = g_Game.members[i].pos.y.fixed + D_801F008C[j].y;
-            work->pos.z.fixed             = g_Game.members[i].pos.z.fixed + D_801F008C[j].z;
+            SELF(PartyMember)->param.timer = j;
+            SELF(PartyMember)->timer       = i;
+            work                           = SELF(PartyMember);
+            work->pos.x.fixed              = g_Game.members[i].pos.x.fixed + D_801F008C[j].x;
+            work->pos.y.fixed              = g_Game.members[i].pos.y.fixed + D_801F008C[j].y;
+            work->pos.z.fixed              = g_Game.members[i].pos.z.fixed + D_801F008C[j].z;
             BMagic_TsunamiRingSetMatrix();
             BMagic_TsunamiRingDrawQuads();
             PopMatrix();

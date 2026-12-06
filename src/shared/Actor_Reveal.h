@@ -9,8 +9,8 @@ MATCH void Actor_Reveal(void) {
         SELF(Actor)->timer -= 1;
     } else {
         g_Actors[work[11]].header.flags &= ~ACTOR_FLAG_HIDDEN;
-        g_Actors[SELF(Actor)->work[0]].header.flags = 0;
-        g_Actors[SELF(Actor)->work[1]].header.flags = 0;
+        g_Actors[SELF(Actor)->vars[0]].header.flags = 0;
+        g_Actors[SELF(Actor)->vars[1]].header.flags = 0;
         SELF(Actor)->header.mode                    = 2;
     }
 }

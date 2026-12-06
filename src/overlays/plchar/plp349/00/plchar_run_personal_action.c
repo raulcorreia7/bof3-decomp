@@ -6,12 +6,12 @@
 
 /* func_801CE610 */
 MATCH void PlChar_RunPersonalActionMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPersonalActionModeHandlers, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPersonalActionModeHandlers, step, g_Self);
 }
 
 /* func_801CE654 */
 MATCH void PlChar_RunPersonalActionSubMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPersonalActionSubModeHandlers, 3, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPersonalActionSubModeHandlers, sub_step, g_Self);
 }
 
 MATCH void func_801CE698(void) {
@@ -31,9 +31,9 @@ MATCH void func_801CE698(void) {
     ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
     Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & BYTE_MASK);
     SELF(Actor)->param.value = 0;
-    SELF(Actor)->work[3]     = 0;
+    SELF(Actor)->vars[3]     = 0;
     SELF(Actor)->counter     = 8;
-    SELF(Actor)->work[0]     = 1;
+    SELF(Actor)->vars[0]     = 1;
 }
 
 #include "overlays/plchar/shared/PlChar_RunPersonalAction.h"

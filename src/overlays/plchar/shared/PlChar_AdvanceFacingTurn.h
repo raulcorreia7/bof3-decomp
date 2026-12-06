@@ -1,7 +1,7 @@
 /* Requests the facing-completion script (0x41 when the requested facing is back, 0x40 when it is away) once the work direction byte matches the target at byte 0x03, and advances the handler index. */
 /* func_801CFA34 (plp025), func_801CED0C (plp257), func_801CF23C (plp056), func_801CF610 (plp015) */
 MATCH void PlChar_AdvanceFacingTurn(void) {
-    if (SELF(Actor)->direction == SELF(Actor)->work[0]) {
+    if (SELF(Actor)->direction == SELF(Actor)->vars[0]) {
         switch (SELF(Actor)->direction) {
             case FACING_DOWN:
                 Script_Request(0x41);

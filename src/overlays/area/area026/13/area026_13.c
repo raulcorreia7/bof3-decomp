@@ -32,7 +32,7 @@ MATCH static void Area_StartSpinEffect(void) {
     v2            = work->pos.z.fixed;
     work->timer   = 10;
     work2         = SELF(Actor);
-    work->vars[1] = 0;
+    work->args[1] = 0;
     work->vel.x   = v0;
     work->vel.y   = v1;
     work->vel.z   = v2;
@@ -49,9 +49,9 @@ MATCH static void Area_TurnSpinEffect(void) {
     u8     count;
 
     work = SELF(Actor);
-    func_801F2D5C(&work->vel.x, work->vars[1]);
+    func_801F2D5C(&work->vel.x, work->args[1]);
     work2 = SELF(Actor);
-    work->vars[1] += 0x1199;
+    work->args[1] += 0x1199;
     count        = (work2->timer - 1);
     work2->timer = count;
     if (count == 0) {

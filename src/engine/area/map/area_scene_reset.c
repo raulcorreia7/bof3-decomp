@@ -136,7 +136,7 @@ MATCH void Area_AssignDrawLayers(void) {
         if (!(SELF(Actor)->header.flags & ACTOR_FLAG_IN_USE)) {
             continue;
         }
-        if (SELF(Actor)->work[3] != 9) {
+        if (SELF(Actor)->vars[3] != 9) {
             if (SELF(Actor)->active_flags & 0x10) {
                 SELF(Actor)->draw_layer = 4;
             } else {
@@ -145,7 +145,7 @@ MATCH void Area_AssignDrawLayers(void) {
         } else if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
             continue;
         }
-        if (SELF(Actor)->work[3] == 10) {
+        if (SELF(Actor)->vars[3] == 10) {
             Actor_ProjectForDraw();
             continue;
         }

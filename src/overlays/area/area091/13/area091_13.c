@@ -51,7 +51,7 @@ MATCH void func_801F2DB0(void) {
         return;
     }
     Game_SetScriptActive();
-    SELF(Actor)->work[1] += 1;
+    SELF(Actor)->vars[1] += 1;
 }
 
 MATCH static void func_801F2E6C(void) {
@@ -59,7 +59,7 @@ MATCH static void func_801F2E6C(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
         SELF(Actor)->counter     = 0;
         SELF(Actor)->param.value = 0;
-        SELF(Actor)->work[1] += 1;
+        SELF(Actor)->vars[1] += 1;
     }
 }
 
@@ -134,7 +134,7 @@ MATCH static void func_801F312C(void) {
         g_AreaCamera.scroll_y.fixed = TO_COORD(26);
         g_Self                      = actor;
         g_AreaCameraSpeed           = 0x20;
-        actor->work[1] += 1;
+        actor->vars[1] += 1;
     }
     func_801F2ED4(SELF(Actor)->counter * 0xA, 0xFF);
 }
@@ -155,7 +155,7 @@ MATCH static void func_801F3228(void) {
         task->pos.y.fixed      = TO_COORD(26);
         COORD_INT(task->pos.z) = -0x100;
         task->header.flags &= ~ACTOR_FLAG_HIDDEN;
-        SELF(Actor)->work[1]++;
+        SELF(Actor)->vars[1]++;
         i = 0;
         do {
             cell      = SELF(Actor)->clut_select;
@@ -227,7 +227,7 @@ MATCH void func_801F3318(void) {
         SELF(Actor)->param.value++;
         if (SELF(Actor)->param.value == 0x10) {
             SELF(Actor)->counter = 0x1E;
-            SELF(Actor)->work[1]++;
+            SELF(Actor)->vars[1]++;
         }
     }
     g_GfxPalettePending++;
@@ -238,7 +238,7 @@ MATCH static void func_801F3504(void) {
     SELF(Actor)->counter -= 1;
     if (SELF(Actor)->counter == 0) {
         g_ScriptVars[3]      = 1;
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
         g_CurrentActor->unk_7E += 1;
         Game_ClearScriptActive();

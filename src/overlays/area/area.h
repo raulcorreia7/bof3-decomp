@@ -238,7 +238,7 @@ static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {
     result    = Actor_ClaimSlot(type, 0, selection, x, y);
     if ((u8)result != GAME_NONE) {
         battler             = SELF(PartyMember);
-        battler->param.work = (u8)result;
+        battler->param.vars = (u8)result;
     }
 }
 
@@ -306,9 +306,9 @@ static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
         s32    scaled;                                                                                             \
         Actor* scratch;                                                                                            \
                                                                                                                    \
-        scaled = g_Game.members[0].work[0] * g_Game.members[0].arg.count;                                          \
+        scaled = g_Game.members[0].vars[0] * g_Game.members[0].arg.count;                                          \
         x      = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);                                                  \
-        y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].arg.count); \
+        y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].vars[1] * g_Game.members[0].arg.count); \
                                                                                                                    \
         scratch        = g_Self;                                                                                   \
         scratch->vel.x = x;                                                                                        \

@@ -30,8 +30,8 @@ MATCH void PlChar_RunPersonalAction(void) {
                 if (!CHAR_PERSONAL_ACTION_HAS_CUE) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 11));
                 }
-                SELF(Actor)->work[3] = slot;
-                SELF(Actor)->work[0]++;
+                SELF(Actor)->vars[3] = slot;
+                SELF(Actor)->vars[0]++;
             } else {
                 x   = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[SELF(Actor)->direction].x * 2;
                 y   = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[SELF(Actor)->direction].y * 2;
@@ -54,7 +54,7 @@ MATCH void PlChar_RunPersonalAction(void) {
                     }
                 }
             }
-            SELF(Actor)->work[0]++;
+            SELF(Actor)->vars[0]++;
         }
     }
     Script_AnimStepOnce();

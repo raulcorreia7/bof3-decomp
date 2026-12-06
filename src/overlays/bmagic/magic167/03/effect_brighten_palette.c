@@ -151,7 +151,7 @@ MATCH static void BMagic_LastResortBeamWait(void) {
 MATCH static void BMagic_LastResortBeamRise(void) {
     u8 timer;
 
-    SELF(PartyMember)->param.tick += 2;
+    SELF(PartyMember)->param.timer += 2;
     SELF(PartyMember)->arg.count += 1;
     timer = SELF(PartyMember)->timer;
     if (timer < 16U) {
@@ -164,7 +164,7 @@ MATCH static void BMagic_LastResortBeamRise(void) {
 
 /* func_801EFB5C */
 MATCH static void BMagic_LastResortBeamShrink(void) {
-    SELF(PartyMember)->param.tick += 2;
+    SELF(PartyMember)->param.timer += 2;
     SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer -= 1;
     if (SELF(PartyMember)->arg.count == 0x28) {
@@ -180,7 +180,7 @@ MATCH static void func_801EFBE4(void) {
     next        = work->timer + 1;
     work->timer = next;
     if (next == 0x18) {
-        g_BattleEffectBattler->param.tick--;
+        g_BattleEffectBattler->param.timer--;
         Effect_Reset();
     }
 }
@@ -200,7 +200,7 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
     s32      x;
     s32      y;
 
-    g_ScratchPad.cells.words[3] = (SELF(PartyMember)->param.tick & 0x1F) << 7;
+    g_ScratchPad.cells.words[3] = (SELF(PartyMember)->param.timer & 0x1F) << 7;
     g_ScratchPad.cells.words[0] = 0xC0 - SELF(PartyMember)->arg.count * 2;
     g_ScratchPad.cells.words[2] = -(SELF(PartyMember)->arg.count * 12);
     span                        = SELF(PartyMember)->timer * 2;
@@ -209,7 +209,7 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
     rim.vz                      = g_ScratchPad.cells.words[2];
     join                        = span;
     for (i = 1; i < SELF(PartyMember)->timer; i++) {
-        g_ScratchPad.cells.words[3] = ((SELF(PartyMember)->param.tick - i) & 0x1F) << 7;
+        g_ScratchPad.cells.words[3] = ((SELF(PartyMember)->param.timer - i) & 0x1F) << 7;
         g_ScratchPad.cells.words[0] = 0xC0 - (SELF(PartyMember)->arg.count - i) * 2;
         g_ScratchPad.cells.words[2] = -((SELF(PartyMember)->arg.count - i) * 12);
         span                        = SELF(PartyMember)->timer * 3 - i / 2;
@@ -380,7 +380,7 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
             height     = rise + (jitter & 3);
         }
         work                      = SELF(PartyMember);
-        turn                      = ((work->param.tick - i) & 0x1F) << 7;
+        turn                      = ((work->param.timer - i) & 0x1F) << 7;
         angle[0]                  = turn;
         angle[-3]                 = 0xC0 - (work->arg.count - i) * 2;
         angle[-1]                 = -((work->arg.count - i) * 12);

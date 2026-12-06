@@ -17,7 +17,7 @@ extern u8             D_801FE430[4];
 
 #define SCENE_SPARK_COUNT 32
 
-/* One pool of sparks; the work memory at AREA_WORK + 0x800 holds two, picked by the actor's work[3]. */
+/* One pool of sparks; the work memory at AREA_WORK + 0x800 holds two, picked by the actor's vars[3]. */
 typedef SparkParticle SceneSparkPool[SCENE_SPARK_COUNT];
 
 #define SCENE_SPARK_POOLS MEM_PTR(SceneSparkPool, AREA_WORK + 0x800)

@@ -743,9 +743,9 @@ MATCH static void Battle_InitEquipChangePanel(void) {
     panel->v.selection.member        = 0;
     panel->v.selection.cursor        = 0;
     panel->v.selection.selected      = 0;
-    panel->v.work[0]                 = 0;
+    panel->v.vars[0]                 = 0;
     panel->flags                     = 0;
-    panel->v.work[1]                 = 0;
+    panel->v.vars[1]                 = 0;
     g_BattleChoicePanel.items.active = 0;
     g_BattleChoicePanel.items.pos.vx = SCREEN_WIDTH;
     panel->pos.vx                    = saved_x;

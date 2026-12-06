@@ -50,7 +50,7 @@ MATCH static void Scene_SparkEmitterRun(void) {
 
 /* func_801F6F48 */
 MATCH void func_801F6F48(void) {
-    SYS_DISPATCH_TASK(D_801FDD48, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDD48, step, g_Self);
 }
 
 MATCH static void func_801F6F8C(void) {
@@ -71,7 +71,7 @@ MATCH static void func_801F6FB0(void) {
 
 /* func_801F700C */
 MATCH static void Scene_RunActorStep_801F700C(void) {
-    SYS_DISPATCH_TASK(D_801FDD50, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDD50, step, g_Self);
 }
 
 MATCH static void func_801F7050(void) {
@@ -147,7 +147,7 @@ MATCH static void Scene_ClearActor(void) {
 
 /* func_801F73C4 */
 MATCH static void Scene_RunActorStep_801F73C4(void) {
-    SYS_DISPATCH_TASK(D_801FDD70, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDD70, step, g_Self);
 }
 
 /* func_801F7408 */
@@ -197,7 +197,7 @@ MATCH static void Scene_EffectEmitterEnd(void) {
 
 /* func_801F75F4 */
 MATCH static void Scene_RunActorStep_801F75F4(void) {
-    SYS_DISPATCH_TASK(D_801FDD8C, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDD8C, step, g_Self);
 }
 
 /* func_801F7638 */
@@ -256,7 +256,7 @@ MATCH static void Scene_BurstColumnLift(void) {
 
 /* func_801F786C */
 MATCH static void Scene_RunActorStep_801F786C(void) {
-    SYS_DISPATCH_TASK(D_801FDDAC, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDDAC, step, g_Self);
 }
 
 /* func_801F78B0 */
@@ -285,7 +285,7 @@ MATCH static void Scene_TurnBurstRight(void) {
 
 /* func_801F79EC */
 MATCH static void Scene_RunActorStep_801F79EC(void) {
-    SYS_DISPATCH_TASK(D_801FDDB4, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDDB4, step, g_Self);
 }
 
 MATCH static void func_801F7A30(void) {
@@ -294,7 +294,7 @@ MATCH static void func_801F7A30(void) {
     Scene_PlaceAtLead();
     Scene_RunActorEvent();
     actor          = SELF(Actor);
-    actor->work[3] = 1;
+    actor->vars[3] = 1;
     actor->vel.x   = 40;
     SELF(Actor)->header.step += 1;
 }
@@ -326,7 +326,7 @@ MATCH static void Scene_RunSparksThenClear(void) {
 
 /* func_801F7B9C */
 MATCH static void Scene_RunActorStep_801F7B9C(void) {
-    SYS_DISPATCH_TASK(D_801FDDC0, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDDC0, step, g_Self);
 }
 
 /* func_801F7BE0 */
@@ -359,7 +359,7 @@ MATCH static void Scene_TurnBurstLeft(void) {
 
 /* func_801F7D28 */
 MATCH static void Scene_RunActorStep_801F7D28(void) {
-    SYS_DISPATCH_TASK(D_801FDDC8, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDDC8, step, g_Self);
 }
 
 MATCH static void func_801F7D6C(void) {
@@ -379,7 +379,7 @@ MATCH static void func_801F7DDC(void) {
 
 /* func_801F7E24 */
 MATCH static void Scene_RunActorStep_801F7E24(void) {
-    SYS_DISPATCH_TASK(D_801FDDD0, 2, g_Self);
+    SYS_DISPATCH_TASK(D_801FDDD0, step, g_Self);
 }
 
 /* func_801F7E68 */
@@ -390,7 +390,7 @@ MATCH static void Scene_TrailPrime(void) {
     for (i = 0; i < 32; i++) {
         Trail_Update(SCENA07_TRAIL);
     }
-    if (SELF(Actor)->work[3] != 0) {
+    if (SELF(Actor)->vars[3] != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     }
     SELF(Actor)->header.step++;
@@ -403,7 +403,7 @@ MATCH static void Scene_TrailGlideStep(void) {
     SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
     SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
-    if (SELF(Actor)->pos.x.fixed == SELF(Actor)->vars[0] && SELF(Actor)->pos.y.fixed == SELF(Actor)->vars[1]) {
+    if (SELF(Actor)->pos.x.fixed == SELF(Actor)->args[0] && SELF(Actor)->pos.y.fixed == SELF(Actor)->args[1]) {
         SELF(Actor)->timer = 47;
         SELF(Actor)->header.step++;
     }
@@ -413,7 +413,7 @@ MATCH static void func_801F7FA4(void) {
     Trail_Update(SCENA07_TRAIL);
     Trail_Draw(SCENA07_TRAIL);
     if (--SELF(Actor)->timer == 0) {
-        if (SELF(Actor)->work[3] == 0) {
+        if (SELF(Actor)->vars[3] == 0) {
             Actor_Clear();
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
@@ -552,7 +552,7 @@ MATCH static void func_801F8764(FallingSpark* spark) {
     s32 speed;
 
     if (D_801FDFC8 == 0) {
-        if (SELF(Actor)->work[3] == 0) {
+        if (SELF(Actor)->vars[3] == 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         }
         D_801FDFC8 = 1;
@@ -1089,8 +1089,8 @@ MATCH void Scene_ModeEnterArea(void) {
             Game_SetScriptActive();
             g_ScriptVars[0] = 0;
             func_801BE1B0(0);
-            g_ScenarioState.state_04 = 6;
-            g_ScenarioState.step     = 0;
+            g_ScenarioState.step     = 6;
+            g_ScenarioState.sub_step = 0;
         }
         if (!SYS_TestFlag(g_SceneFlags, 9)) {
             func_801A4BC0(0x25, 0x3D, 0x51);
@@ -1114,16 +1114,16 @@ MATCH void Scene_ModeEnterArea(void) {
             func_801C1DF0(0);
             func_801BE1B0(0);
             g_AreaDrawFlags          = 0;
-            g_ScenarioState.state_04 = 1;
-            g_ScenarioState.step     = 0;
+            g_ScenarioState.step     = 1;
+            g_ScenarioState.sub_step = 0;
         } else if (!SYS_TestFlag(g_SceneFlags, 2) && SYS_TestFlag(g_SceneFlags, 1)) {
             Game_SetScriptActive();
             g_AreaScrollTargetX = 0x2D8000;
             g_AreaScrollTargetY = 0x5D0000;
             Area_InitMapRenderer();
             func_801BE1B0(2);
-            g_ScenarioState.state_04 = 3;
-            g_ScenarioState.step     = 0;
+            g_ScenarioState.step     = 3;
+            g_ScenarioState.sub_step = 0;
             D_80146258 |= 8;
         }
     }
@@ -1132,7 +1132,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801FAA2C */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801FAA68 */
@@ -1141,7 +1141,7 @@ MATCH static void Scene_ModeIdle(void) {
 
 /* func_801FAA70 */
 MATCH static void Scene_Mode1Run(void) {
-    u8* step = &g_ScenarioState.step;
+    u8* step = &g_ScenarioState.sub_step;
 
     switch (*step) {
         case 0:
@@ -1170,9 +1170,9 @@ MATCH static void Scene_Mode1Run(void) {
             if (*g_ScriptVars == 0x15) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SceneFlags, 0);
-                *g_ScriptVars            = 0;
-                g_ScenarioState.state_04 = 0;
-                *step                    = 0;
+                *g_ScriptVars        = 0;
+                g_ScenarioState.step = 0;
+                *step                = 0;
             }
             break;
     }
@@ -1182,17 +1182,17 @@ MATCH static void Scene_Mode1Run(void) {
 MATCH static void Scene_Mode2Run(void) {
     u16 flags;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             UI_MessageStartArea(MSG_SCENA07_017);
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 1;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 1;
             break;
         case 2:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
+                g_ScenarioState.sub_step = 0;
             }
             break;
         case 3:
@@ -1201,43 +1201,43 @@ MATCH static void Scene_Mode2Run(void) {
                 if (g_SndBGMId != BGM_NONE) {
                     SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 }
-                g_ScenarioState.step = 4;
+                g_ScenarioState.sub_step = 4;
             }
             break;
         case 4:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.timer_06 = 0x1E;
+                g_ScenarioState.timer    = 0x1E;
                 g_AreaDrawFlags          = 0;
-                g_ScenarioState.step     = 5;
+                g_ScenarioState.sub_step = 5;
             }
             break;
         case 5:
-            if (--g_ScenarioState.timer_06 == 0) {
+            if (--g_ScenarioState.timer == 0) {
                 g_ScenarioState.flags_01 |= 1;
                 func_801C1DF0(0);
                 func_8019FA28(AREA_ID_FAIRY_VILLAGE_DOLPHIN, 0x240000, 0x1E0000, AREA_ENTRY_MAP_LOADING | FACING_UP);
-                g_GameArea.entry_mode   = GAME_NONE;
-                g_GameArea.request_type = GAME_NONE;
-                g_ScenarioState.step    = 6;
+                g_GameArea.entry_mode    = GAME_NONE;
+                g_GameArea.request_type  = GAME_NONE;
+                g_ScenarioState.sub_step = 6;
             }
             break;
         case 6:
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
-                g_ScenarioState.step = 7;
+                g_ScenarioState.sub_step = 7;
             }
             break;
         case 7:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.timer_06 = 0x1E;
-                g_ScenarioState.step     = 8;
+                g_ScenarioState.timer    = 0x1E;
+                g_ScenarioState.sub_step = 8;
             }
             break;
         case 8:
-            if (--g_ScenarioState.timer_06 == 0) {
-                g_ScriptVars[0]      = 1;
-                g_ScenarioState.step = 9;
+            if (--g_ScenarioState.timer == 0) {
+                g_ScriptVars[0]          = 1;
+                g_ScenarioState.sub_step = 9;
             }
             break;
         case 9:
@@ -1250,14 +1250,14 @@ MATCH static void Scene_Mode2Run(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x31E;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0xE0;
-                    g_ScenarioState.step                                        = 0xA;
+                    g_ScenarioState.sub_step                                    = 0xA;
                 }
             }
             break;
         case 10:
             if (g_ScriptVars[0] == 4 && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 SND_BGMPlay(0x60, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-                g_ScenarioState.step = 0xB;
+                g_ScenarioState.sub_step = 0xB;
             }
             break;
         case 11:
@@ -1270,7 +1270,7 @@ MATCH static void Scene_Mode2Run(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x70;
-                    g_ScenarioState.step                                        = 0xC;
+                    g_ScenarioState.sub_step                                    = 0xC;
                 }
             }
             break;
@@ -1278,7 +1278,7 @@ MATCH static void Scene_Mode2Run(void) {
             if (g_ScriptVars[0] == 0xA) {
                 SND_BGMFadeOut(0x60, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 SND_BGMPlay(0x63, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-                g_ScenarioState.step = 0xD;
+                g_ScenarioState.sub_step = 0xD;
             }
             break;
         case 13:
@@ -1291,8 +1291,8 @@ MATCH static void Scene_Mode2Run(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x48;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x30;
-                    g_ScenarioState.timer_06                                    = 0x30;
-                    g_ScenarioState.step                                        = 0xE;
+                    g_ScenarioState.timer                                       = 0x30;
+                    g_ScenarioState.sub_step                                    = 0xE;
                 }
             }
             break;
@@ -1307,21 +1307,21 @@ MATCH static void Scene_Mode2Run(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = g_AreaCameraAngle.vz;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].vx             = -0x380;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x40;
-                    g_ScenarioState.step                                        = 0xF;
+                    g_ScenarioState.sub_step                                    = 0xF;
                 }
             }
             break;
         case 15:
             if (g_ScriptVars[0] == 0xD) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                g_ScenarioState.step = 0x10;
+                g_ScenarioState.sub_step = 0x10;
             }
             break;
         case 16:
             if (WINDOW_EFFECT_IDLE()) {
                 SND_BGMFadeOut(0x63, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-                g_AreaDrawFlags      = 0;
-                g_ScenarioState.step = 0x11;
+                g_AreaDrawFlags          = 0;
+                g_ScenarioState.sub_step = 0x11;
             }
             break;
         case 17:
@@ -1333,12 +1333,12 @@ MATCH static void Scene_Mode2Run(void) {
                 g_AreaCameraRefreshCount = 2;
                 g_AreaCameraAngle.vy     = 0;
                 g_AreaCameraOffsetZ      = 0;
-                g_ScenarioState.step     = 0x12;
+                g_ScenarioState.sub_step = 0x12;
             }
             break;
         case 18:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.step = 0x13;
+                g_ScenarioState.sub_step = 0x13;
                 g_ScriptVars[0]++;
             }
             break;
@@ -1348,41 +1348,41 @@ MATCH static void Scene_Mode2Run(void) {
                 if (g_ScratchPad.cells.bytes[0] != GAME_NONE) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type         = 0x38;
-                    g_ScenarioState.step                                      = 0x14;
+                    g_ScenarioState.sub_step                                  = 0x14;
                 }
             }
             break;
         case 21:
             UI_ModeSet(UI_MODE_FADE_OUT);
-            g_ScenarioState.step = 0x16;
+            g_ScenarioState.sub_step = 0x16;
             break;
         case 22:
             if (WINDOW_EFFECT_IDLE()) {
                 g_ScriptVars[0]++;
                 UI_ModeSet(UI_MODE_FADE_IN);
-                g_ScenarioState.step = 0x19;
+                g_ScenarioState.sub_step = 0x19;
             }
             break;
         case 25:
             if (g_ScriptVars[0] == 0x45) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
                 func_801BFE34(0x240000, 0x1C8000, 0x1D);
-                g_ScenarioState.step = 0x1A;
+                g_ScenarioState.sub_step = 0x1A;
             }
             break;
         case 26:
             if (g_ScriptVars[0] == 0x46) {
                 func_801C7A54(0x1D);
                 SYS_SetFlag(g_SceneFlags, 1);
-                g_ScenarioState.step = 0x1B;
+                g_ScenarioState.sub_step = 0x1B;
             }
             break;
         case 28:
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             Game_ClearScriptActive();
             g_ScriptVars[0]          = 0;
-            g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
+            g_ScenarioState.sub_step = 0;
             g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
             break;
     }

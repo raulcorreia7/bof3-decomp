@@ -49,8 +49,8 @@ MATCH void Scene_EndingSaveSnapshot(void) {
     }
     g_AreaDrawFlags = 0;
     SND_SetBankLayout(2);
-    g_ScenarioState.mode_02 = 2;
-    g_ScenarioState.unk_03  = 1;
+    g_ScenarioState.mode   = 2;
+    g_ScenarioState.unk_03 = 1;
 }
 
 /* func_801F789C */
@@ -64,7 +64,7 @@ MATCH void Scene_ModeIdle_801F78D8(void) {
 
 /* func_801F78E0 */
 MATCH void Scene_EndingRunPartOne(void) {
-    SYS_DISPATCH_BYTE(g_SceneEndingPartOneHandlers, (s8)g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneEndingPartOneHandlers, (s8)g_ScenarioState.step);
     Scene_EndingDrawTopBar();
 }
 
@@ -79,15 +79,15 @@ MATCH void func_801F7924(void) {
         SND_BGMRequest(0x96);
         UI_ModeSet(UI_MODE_FADE_IN);
         Scene_EndingDrawSnapshot(0, 0x80);
-        step = &g_ScenarioState.state_04;
+        step = &g_ScenarioState.step;
         *step += 1;
     }
 }
 
 MATCH void func_801F79AC(void) {
     if ((WINDOW_EFFECT_IDLE()) && (EMI_IsReady() != 0)) {
-        g_ScenarioState.step = 0x5A;
-        g_ScenarioState.state_04 += 1;
+        g_ScenarioState.sub_step = 0x5A;
+        g_ScenarioState.step += 1;
     }
     Scene_EndingDrawSnapshot(0, 0x80);
 }
@@ -96,12 +96,12 @@ MATCH void func_801F79AC(void) {
 MATCH void Scene_EndingWaitThenPlayBGM(void) {
     u8* timer;
 
-    timer = &g_ScenarioState.step;
+    timer = &g_ScenarioState.sub_step;
     *timer -= 1;
     if (*timer == 0) {
         SND_BGMPlay(0x96, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         *timer = 30;
-        g_ScenarioState.state_04 += 1;
+        g_ScenarioState.step += 1;
     }
     Scene_EndingDrawSnapshot(0, 0x80);
 }
@@ -110,17 +110,17 @@ MATCH void func_801F7A84(void) {
     u8* timer;
     u8  count;
 
-    timer  = &g_ScenarioState.step;
+    timer  = &g_ScenarioState.sub_step;
     count  = *timer - 1;
     *timer = count;
     if (count == 0) {
-        g_AreaScrollTargetX      = TO_COORD(148);
-        g_AreaCameraSpeed        = 0x20;
-        *timer                   = 128;
-        g_AreaCameraAngle.vx     = -0x16A;
-        g_AreaCameraAngle.vz     = 512;
-        g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
-        g_ScenarioState.state_04 = g_ScenarioState.state_04 + 1;
+        g_AreaScrollTargetX  = TO_COORD(148);
+        g_AreaCameraSpeed    = 0x20;
+        *timer               = 128;
+        g_AreaCameraAngle.vx = -0x16A;
+        g_AreaCameraAngle.vz = 512;
+        g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
+        g_ScenarioState.step = g_ScenarioState.step + 1;
     }
     Scene_EndingDrawSnapshot(0, 0x80);
 }
@@ -128,11 +128,11 @@ MATCH void func_801F7A84(void) {
 MATCH void func_801F7B20(void) {
     u8* timer;
 
-    timer = &g_ScenarioState.step;
+    timer = &g_ScenarioState.sub_step;
     *timer -= 1;
     Scene_EndingDrawSnapshot(1, *timer);
     if (*timer == 0) {
-        g_ScenarioState.state_04 += 1;
+        g_ScenarioState.step += 1;
     }
 }
 
@@ -140,7 +140,7 @@ MATCH void func_801F7B88(void) {
     s8* step;
 
     if (!g_AreaCameraMoving) {
-        step                = &g_ScenarioState.state_04;
+        step                = &g_ScenarioState.step;
         g_AreaScrollTargetX = TO_COORD(140);
         *step += 1;
     }
@@ -151,7 +151,7 @@ MATCH void func_801F7BC0(void) {
 
     g_AreaCameraAngle.vx -= 5;
     if (g_AreaCameraMoving == 0) {
-        step                = &g_ScenarioState.state_04;
+        step                = &g_ScenarioState.step;
         g_AreaScrollTargetX = TO_COORD(84);
         g_ScriptVars[3]     = 0xA;
         *step += 1;
@@ -162,7 +162,7 @@ MATCH void func_801F7C14(void) {
     s8* step;
 
     if (g_AreaCameraMoving == 0 && g_ScriptVars[3] == 0x14) {
-        step                = &g_ScenarioState.state_04;
+        step                = &g_ScenarioState.step;
         g_AreaCameraSpeed   = 0x10;
         g_AreaScrollTargetX = TO_COORD(60);
         *step += 1;
@@ -174,7 +174,7 @@ MATCH void func_801F7C6C(void) {
 
     if (g_AreaCameraMoving == 0) {
         Area_ScrollAdvance(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY));
-        step                = &g_ScenarioState.state_04;
+        step                = &g_ScenarioState.step;
         g_AreaScrollTargetX = TO_COORD(46);
         *step += 1;
     } else if (g_FrameCount & 0x1) {
@@ -182,7 +182,7 @@ MATCH void func_801F7C6C(void) {
     }
 }
 
-/* The script counter is read and written through one materialized address (a0), so the increment store lands in the jump's delay slot; a direct g_ScenarioState.state_04 += 1 reloads the address per access. */
+/* The script counter is read and written through one materialized address (a0), so the increment store lands in the jump's delay slot; a direct g_ScenarioState.step += 1 reloads the address per access. */
 MATCH void func_801F7D08(void) {
     s32 height;
     s8* step;
@@ -191,7 +191,7 @@ MATCH void func_801F7D08(void) {
         Area_ScrollAdvance(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY));
         g_AreaScrollTargetX     = TO_COORD(38);
         g_AreaCameraHeightDelta = ((Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY) - g_AreaCameraHeight) / 128);
-        step                    = &g_ScenarioState.state_04;
+        step                    = &g_ScenarioState.step;
         g_AreaSceneMode         = 1;
         *step                   = *step + 1;
         return;
@@ -208,7 +208,7 @@ MATCH void func_801F7DF4(void) {
 
     if (g_AreaCameraMoving == 0) {
         Area_ScrollAdvance(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY));
-        state                   = &g_ScenarioState.state_04;
+        state                   = &g_ScenarioState.step;
         g_AreaCameraSpeed       = 0x10;
         g_AreaScrollTargetX     = TO_COORD(25);
         g_AreaCameraHeightDelta = 0;
@@ -223,7 +223,7 @@ MATCH void func_801F7E9C(void) {
     s8* step;
 
     if (g_AreaCameraMoving == 0) {
-        step            = &g_ScenarioState.state_04;
+        step            = &g_ScenarioState.step;
         g_AreaSceneMode = 2;
         *step           = *step + 1;
     } else {
@@ -238,7 +238,7 @@ MATCH void func_801F7F04(void) {
     s8* step;
 
     if (g_ScriptVars[3] == 0x64) {
-        step            = &g_ScenarioState.state_04;
+        step            = &g_ScenarioState.step;
         g_AreaSceneMode = 3;
         *step += 1;
     }
@@ -250,8 +250,8 @@ MATCH void func_801F7F3C(void) {
     height             = g_AreaCameraHeight + 0x10;
     g_AreaCameraHeight = height;
     if (height >= 3265U) {
-        g_ScenarioState.step = 0xF;
-        g_ScenarioState.state_04 += 1;
+        g_ScenarioState.sub_step = 0xF;
+        g_ScenarioState.step += 1;
     }
     g_AreaCameraRefreshCount = 2;
 }
@@ -260,12 +260,12 @@ MATCH void func_801F7F94(void) {
     u8* timer;
     u8  count;
 
-    timer  = &g_ScenarioState.step;
+    timer  = &g_ScenarioState.sub_step;
     count  = *timer - 1;
     *timer = count;
     if (count == 0) {
         UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-        g_ScenarioState.state_04 = g_ScenarioState.state_04 + 1;
+        g_ScenarioState.step = g_ScenarioState.step + 1;
     }
 }
 
@@ -278,18 +278,18 @@ MATCH void func_801F7FF0(void) {
         bgm = &g_SndBGMId;
         row = *bgm * 4;
         SND_SeqStop(g_SelectionSepSlots[row], g_SelectionSequences[row]);
-        stage                    = &D_80146873;
-        *bgm                     = 0xFF;
-        g_AreaDrawFlags          = 0;
-        g_AreaSceneMode          = 6;
-        g_ScenarioState.state_04 = 0;
-        *stage                   = *stage + 1;
+        stage                = &D_80146873;
+        *bgm                 = 0xFF;
+        g_AreaDrawFlags      = 0;
+        g_AreaSceneMode      = 6;
+        g_ScenarioState.step = 0;
+        *stage               = *stage + 1;
     }
 }
 
 /* func_801F8088 */
 MATCH void Scene_EndingRunPartTwo(void) {
-    SYS_DISPATCH_BYTE(g_SceneEndingPartTwoHandlers, (s8)g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneEndingPartTwoHandlers, (s8)g_ScenarioState.step);
     Scene_EndingDrawTopBar();
 }
 
@@ -298,7 +298,7 @@ MATCH void Scene_StartEndingXA(void) {
     s8* step;
 
     SND_XAStartStream(8, 1);
-    step               = &g_ScenarioState.state_04;
+    step               = &g_ScenarioState.step;
     g_EndingRollLine   = 0;
     g_EndingRollScroll = 0;
     *step += 1;
@@ -312,7 +312,7 @@ MATCH void Scene_WaitEndingXA(void) {
     ready = Scene_UpdateEndingRoll();
     if ((u8)SND_XAIsIdle() && ready) {
         UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-        step  = &g_ScenarioState.state_04;
+        step  = &g_ScenarioState.step;
         *step = *step + 1;
     }
 }
@@ -322,9 +322,9 @@ MATCH void Scene_EndingRollRun(void) {
     s8* stage;
 
     if (WINDOW_EFFECT_IDLE()) {
-        stage                    = &D_80146873;
-        g_ScenarioState.state_04 = 0;
-        *stage                   = *stage + 1;
+        stage                = &D_80146873;
+        g_ScenarioState.step = 0;
+        *stage               = *stage + 1;
     } else {
         Scene_UpdateEndingRoll();
     }
@@ -332,7 +332,7 @@ MATCH void Scene_EndingRollRun(void) {
 
 /* func_801F81BC */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 MATCH void func_801F81F8(void) {
@@ -347,14 +347,14 @@ MATCH void func_801F81F8(void) {
     SYS_ThreadWait(1);
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     SND_BGMPlay(0xA0, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-    step = &g_ScenarioState.state_04;
+    step = &g_ScenarioState.step;
     *step += 1;
 }
 
 MATCH void func_801F8274(void) {
     if (WINDOW_EFFECT_IDLE()) {
-        g_ScenarioState.step = 0;
-        g_ScenarioState.state_04 += 1;
+        g_ScenarioState.sub_step = 0;
+        g_ScenarioState.step += 1;
     }
     func_801F8B10(0, 0xFF);
 }
@@ -363,12 +363,12 @@ MATCH void func_801F82C0(void) {
     u8* timer;
     u8  value;
 
-    timer  = &g_ScenarioState.step;
+    timer  = &g_ScenarioState.sub_step;
     value  = *timer + 1;
     *timer = value;
     if (value == 50) {
         *timer = 150;
-        g_ScenarioState.state_04 += 1;
+        g_ScenarioState.step += 1;
         func_801F8B10(0x1F4, 0xFF);
     } else {
         func_801F8B10(value * 10, 0xFF);
@@ -378,11 +378,11 @@ MATCH void func_801F82C0(void) {
 MATCH void func_801F833C(void) {
     u8* timer;
 
-    timer = &g_ScenarioState.step;
+    timer = &g_ScenarioState.sub_step;
     *timer -= 1;
     if (*timer == 0) {
         g_ScriptVars[3] = 0x6E;
-        g_ScenarioState.state_04 += 1;
+        g_ScenarioState.step += 1;
         *timer = 70;
     }
     func_801F8B10(0x1F4, 0xFF);
@@ -392,11 +392,11 @@ MATCH void func_801F83A8(void) {
     u8* timer;
     u8  count;
 
-    timer  = &g_ScenarioState.step;
+    timer  = &g_ScenarioState.sub_step;
     count  = *timer - 1;
     *timer = count;
     if (count == 0) {
-        g_ScenarioState.state_04 = g_ScenarioState.state_04 + 1;
+        g_ScenarioState.step = g_ScenarioState.step + 1;
     }
     func_801F8B10(0x1F4, 0xFF);
 }
@@ -405,12 +405,12 @@ MATCH void func_801F8404(void) {
     u8* timer;
     u8  value;
 
-    timer  = &g_ScenarioState.step;
+    timer  = &g_ScenarioState.sub_step;
     value  = *timer + 2;
     *timer = value;
     if (value >= 0x46) {
         *timer = 0;
-        g_ScenarioState.state_04 += 1;
+        g_ScenarioState.step += 1;
         func_801F8B10(0x4B0, 0xFF);
     } else {
         func_801F8B10(value * 10 + 0x1F4, 0xFF);
@@ -421,12 +421,12 @@ MATCH void func_801F8480(void) {
     u8* timer;
     u32 value;
 
-    timer  = &g_ScenarioState.step;
+    timer  = &g_ScenarioState.sub_step;
     value  = *timer + 2;
     *timer = value;
     if ((u8)value >= 127) {
         *timer = 0;
-        g_ScenarioState.state_04 += 1;
+        g_ScenarioState.step += 1;
         func_801F8B10(0x4B0, 0x80);
     } else {
         func_801F8B10(0x4B0, (u8)~value);
@@ -437,14 +437,14 @@ MATCH void func_801F84F4(void) {
     u8* timer;
     u8  value;
 
-    timer  = &g_ScenarioState.step;
+    timer  = &g_ScenarioState.sub_step;
     value  = *timer + 1;
     *timer = value;
     if (value >= 128) {
         g_ScriptVars[3] = 0x3C;
         *timer          = 30;
         D_801F9DD8      = 0;
-        g_ScenarioState.state_04 += 1;
+        g_ScenarioState.step += 1;
         EMI_ArchiveLoad(EMI_SLOT_ENDKANJI);
         func_801F8FAC(0xE0, 0xBE, 0x80, 1);
     } else {
@@ -461,13 +461,13 @@ MATCH void func_801F8594(void) {
         D_801F9DD8 = 1;
     }
     if (EMI_IsReady() != 0) {
-        timer = &g_ScenarioState.step;
+        timer = &g_ScenarioState.sub_step;
         *timer -= 1;
         if (*timer == 0) {
             count = &g_ScriptVars[3];
             *count -= 1;
             if (*count == 0) {
-                g_ScenarioState.state_04 += 1;
+                g_ScenarioState.step += 1;
             } else {
                 *timer = 30;
             }
@@ -483,7 +483,7 @@ MATCH void func_801F8664(void) {
     if ((g_PadStates[0].pressed & PADRdown) || D_801F9DD8 != 0) {
         SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, BGM_CUE_LEVEL_DEFAULT, 16);
         UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-        state = &g_ScenarioState.state_04;
+        state = &g_ScenarioState.step;
         (*state)++;
     }
     func_801F8B10(0x4B0, 0x80);
@@ -502,7 +502,7 @@ MATCH void Scene_EndingStopBGM(void) {
         SND_SetBankLayout(0);
         g_AreaDrawFlags = 0;
         MESSAGE_START_WAIT(MSG_SCENA17_001);
-        state = &g_ScenarioState.state_04;
+        state = &g_ScenarioState.step;
         (*state)++;
     }
     func_801F8B10(0x4B0, 0x80);
@@ -512,8 +512,8 @@ MATCH void Scene_EndingStopBGM(void) {
 /* func_801F87D0 */
 MATCH void Scene_EndingStartFrontend(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-        if (g_ScenarioState.step == 0) {
-            g_ScenarioState.state_04 += 1;
+        if (g_ScenarioState.sub_step == 0) {
+            g_ScenarioState.step += 1;
             return;
         }
         SND_Exit();
@@ -523,8 +523,8 @@ MATCH void Scene_EndingStartFrontend(void) {
 
 /* func_801F8844 */
 MATCH void Scene_EndingOpenSaveMenu(void) {
-    D_80146873               = 0;
-    g_ScenarioState.state_04 = 0;
+    D_80146873           = 0;
+    g_ScenarioState.step = 0;
     SYS_ThreadReplace(Scene_RunSaveMenu);
 }
 
@@ -816,8 +816,8 @@ MATCH void Scene_EnterSaveMenu(void) {
     D_8014865C                    = -2;
     g_Game.members[0].pos.y.fixed = TO_COORD_HALF(33);
     D_80146873                    = 0;
-    g_ScenarioState.state_04      = 0;
     g_ScenarioState.step          = 0;
+    g_ScenarioState.sub_step      = 0;
     g_MenuStep.step               = 0;
     D_80148698                    = 1;
     D_80148699                    = 0;

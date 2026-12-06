@@ -8,16 +8,16 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
     u8  slot;
     u8  i;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             Game_ClearScriptActive();
             Scene_SetupParty(0xF);
-            g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
+            g_ScenarioState.sub_step = 0;
             break;
         case 5:
             Scene_SetupParty(0x10);
-            g_ScenarioState.step = 6;
+            g_ScenarioState.sub_step = 6;
             break;
         case 6:
             if (g_ScriptVars[0] != 1) {
@@ -29,17 +29,17 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             }
             g_SpawnedActors[D_801FE748].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[D_801FE748].type         = 0xA4;
-            g_ScenarioState.step                     = 7;
+            g_ScenarioState.sub_step                 = 7;
             break;
         case 8:
-            g_ScenarioState.step = 9;
-            g_AreaDrawFlags      = g_AreaDrawFlags & ~AREA_DRAW_CELL_LAYERS;
-            g_ScriptVars[0]      = g_ScriptVars[0] + 1;
+            g_ScenarioState.sub_step = 9;
+            g_AreaDrawFlags          = g_AreaDrawFlags & ~AREA_DRAW_CELL_LAYERS;
+            g_ScriptVars[0]          = g_ScriptVars[0] + 1;
             break;
         case 10:
             SND_BGMRequest(0x82);
             Scene_SetupParty(0x11);
-            g_ScenarioState.step = 0xB;
+            g_ScenarioState.sub_step = 0xB;
             break;
         case 11:
             if (g_ScriptVars[0] != 0x15) {
@@ -57,31 +57,31 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 g_SpawnedActors[slot].pos.z.fixed  = TO_COORD(Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, 0x278000));
             }
             SND_BGMPlay(0x82, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-            g_ScenarioState.timer_06 = 0x3C;
-            g_ScenarioState.step     = 0xC;
+            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.sub_step = 0xC;
             break;
         case 12:
-            if (--g_ScenarioState.timer_06 != 0) {
+            if (--g_ScenarioState.timer != 0) {
                 break;
             }
-            g_ScenarioState.step = 0xD;
+            g_ScenarioState.sub_step = 0xD;
             g_ScriptVars[0]++;
             break;
         case 13:
             if (g_ScriptVars[0] != 0x1F) {
                 break;
             }
-            g_ScenarioState.timer_06 = 0x3C;
-            g_ScenarioState.step     = 0xE;
+            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.sub_step = 0xE;
             break;
         case 14:
-            if (--g_ScenarioState.timer_06 != 0) {
+            if (--g_ScenarioState.timer != 0) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x12);
             Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD(23) + COORD_HALF, TO_COORD(33), 0x8C);
-            g_GameRequestType    = GAME_NONE;
-            g_ScenarioState.step = 0xF;
+            g_GameRequestType        = GAME_NONE;
+            g_ScenarioState.sub_step = 0xF;
             break;
         case 15:
             if (WINDOW_EFFECT_BUSY()) {
@@ -95,22 +95,22 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(UI_MODE_FADE_IN);
-            g_ScenarioState.step = 0x11;
+            g_ScenarioState.sub_step = 0x11;
             g_ScriptVars[0]++;
             break;
         case 17:
             if (g_ScriptVars[0] != 3) {
                 break;
             }
-            if (g_ScenarioState.timer_06 < 0x20) {
+            if (g_ScenarioState.timer < 0x20) {
                 func_801FCA3C(0);
-                g_ScenarioState.timer_06++;
+                g_ScenarioState.timer++;
                 break;
             }
             func_801FCA3C(1);
             SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 8);
-            g_ScenarioState.timer_06 = 0;
-            g_ScenarioState.step     = 0x12;
+            g_ScenarioState.timer    = 0;
+            g_ScenarioState.sub_step = 0x12;
             break;
         case 18:
             if (g_ScriptVars[0] != 4) {
@@ -118,18 +118,18 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             }
             SND_SeqStop(0, 0);
             UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-            g_ScenarioState.step = 0x13;
+            g_ScenarioState.sub_step = 0x13;
             break;
         case 19:
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_ScenarioState.timer_06 = 0x3C;
+            g_ScenarioState.timer    = 0x3C;
             g_AreaDrawFlags          = 0;
-            g_ScenarioState.step     = 0x14;
+            g_ScenarioState.sub_step = 0x14;
             break;
         case 20:
-            if (--g_ScenarioState.timer_06 != 0) {
+            if (--g_ScenarioState.timer != 0) {
                 break;
             }
             SCENARIO_MESSAGE_WAIT(MSG_SCENA15_045, 0x15);
@@ -138,11 +138,11 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            g_ScenarioState.timer_06 = 0x3C;
-            g_ScenarioState.step     = 0x16;
+            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.sub_step = 0x16;
             break;
         case 22:
-            if (--g_ScenarioState.timer_06 != 0) {
+            if (--g_ScenarioState.timer != 0) {
                 break;
             }
             D_801FE748 = Actor_FindFreeSpawned();
@@ -150,14 +150,14 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 g_SpawnedActors[D_801FE748].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[D_801FE748].type         = 0xA5;
             }
-            g_ScenarioState.step = 0x17;
+            g_ScenarioState.sub_step = 0x17;
             break;
         case 24:
             if (!(g_PadStates[0].held & PADstart)) {
                 break;
             }
             UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-            g_ScenarioState.step = 0x19;
+            g_ScenarioState.sub_step = 0x19;
             break;
         case 25:
             if (WINDOW_EFFECT_BUSY()) {
@@ -169,7 +169,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
         case 30:
             Scene_SetupParty(0x12);
             SND_BGMRequest(0xA2);
-            g_ScenarioState.step = 0x1F;
+            g_ScenarioState.sub_step = 0x1F;
             break;
         case 31:
             if (g_ScriptVars[0] != 0x2A) {
@@ -183,14 +183,14 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 }
             }
             SYS_SetFlag(g_SceneFlags, 0x11);
-            g_ScenarioState.step = 0x20;
+            g_ScenarioState.sub_step = 0x20;
             break;
         case 32:
             if (g_ScriptVars[0] != 0x31) {
                 break;
             }
             UI_ModeSet(UI_MODE_FADE_OUT);
-            g_ScenarioState.step = 0x21;
+            g_ScenarioState.sub_step = 0x21;
             break;
         case 33:
             if (WINDOW_EFFECT_BUSY()) {
@@ -205,17 +205,17 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 break;
             }
             Scene_RunScenario(1);
-            *state               = GAME_REQUEST_SHOP;
-            g_ScenarioState.step = 0x23;
+            *state                   = GAME_REQUEST_SHOP;
+            g_ScenarioState.sub_step = 0x23;
             break;
         case 35:
             mode = &g_GameStateIndex;
             if (*mode != GAME_REQUEST_IDLE) {
                 break;
             }
-            *mode                = GAME_REQUEST_MENU;
-            D_80148660           = 1;
-            g_ScenarioState.step = 0x24;
+            *mode                    = GAME_REQUEST_MENU;
+            D_80148660               = 1;
+            g_ScenarioState.sub_step = 0x24;
             break;
         case 36:
             if (g_GameStateIndex != GAME_REQUEST_IDLE) {
@@ -226,8 +226,8 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             g_GameRequestType        = GAME_NONE;
             g_GamePrevSelection      = GAME_NONE;
             D_801FE750               = 0;
-            g_ScenarioState.state_04 = 6;
-            g_ScenarioState.step     = 0;
+            g_ScenarioState.step     = 6;
+            g_ScenarioState.sub_step = 0;
             break;
     }
 }

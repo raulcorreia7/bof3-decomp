@@ -264,7 +264,7 @@ MATCH static void Area_DesertMapSkyFollow(void) {
     RotTransPers(vertex, (long*)screen, &depth, &flag);
 
     SELF(Actor)->screen_x = 0xA0;
-    if (g_Game.members[0].work[2] != 0) {
+    if (g_Game.members[0].vars[2] != 0) {
         SELF(Actor)->screen_y                   = D_1F800034[1];
         g_Game.members[0].screen_y.signed_value = D_1F800034[1];
     } else {
@@ -739,7 +739,7 @@ MATCH void Area_DesertMapLeaderProject(void) {
         SELF(Actor)->header.step = 3;
         SELF(Actor)->vel.y       = -0x2000;
         SELF(Actor)->timer       = 0x78;
-        g_ScenarioState.timer_06 = 0x3C;
+        g_ScenarioState.timer    = 0x3C;
     } else {
         SELF(Actor)->header.step = 2;
     }

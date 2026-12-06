@@ -245,7 +245,7 @@ MATCH static void Area_ZubloRingStart(void) {
     work->vel.x            = x;
     work->vel.y            = y;
     work->vel.z            = z;
-    work->vars[1]          = z;
+    work->args[1]          = z;
     work2->header.mode++;
     SND_SEPlay(D_801F5934[16] == 0 ? 0x208 : 0x209);
 }
@@ -254,10 +254,10 @@ MATCH static void Area_ZubloRingStart(void) {
 MATCH static void Area_ZubloRingGrow(void) {
     s32 limit;
 
-    SELF(Actor)->vars[1] += 0x1000000;
+    SELF(Actor)->args[1] += 0x1000000;
     limit = SELF(Actor)->vel.z + 0x8000000;
-    if (limit < SELF(Actor)->vars[1]) {
-        SELF(Actor)->vars[1] = limit;
+    if (limit < SELF(Actor)->args[1]) {
+        SELF(Actor)->args[1] = limit;
     }
     /* FAKE: gravity is s32 but asm accesses offset 0x20 as u16 */
     LOHU(SELF(Actor)->gravity) -= 0x200;
@@ -303,11 +303,11 @@ MATCH static void Area_ZubloDrawRing(void) {
     }
     Camera_ProjectPoint(pt, &a);
     pt[2] = org.vz;
-    if (SELF(Actor)->vars[1] < pt[2]) {
-        pt[2] = SELF(Actor)->vars[1];
+    if (SELF(Actor)->args[1] < pt[2]) {
+        pt[2] = SELF(Actor)->args[1];
     }
     Camera_ProjectPoint(pt, &b);
-    while (org.vz < SELF(Actor)->vars[1] + TO_COORD(256)) {
+    while (org.vz < SELF(Actor)->args[1] + TO_COORD(256)) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetSemiTrans(prim, 0);
@@ -322,8 +322,8 @@ MATCH static void Area_ZubloDrawRing(void) {
         }
         Camera_ProjectPoint(pt, &a);
         pt[2] = org.vz;
-        if (SELF(Actor)->vars[1] < pt[2]) {
-            pt[2] = SELF(Actor)->vars[1];
+        if (SELF(Actor)->args[1] < pt[2]) {
+            pt[2] = SELF(Actor)->args[1];
         }
         Camera_ProjectPoint(pt, &b);
         prim->x2 = a.vx;

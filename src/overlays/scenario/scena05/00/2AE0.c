@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 MATCH void func_801F96E0(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             if (!(g_UIWindowChannel & FRONTEND_FLAG_CONFIRM)) {
                 break;
@@ -18,18 +18,18 @@ MATCH void func_801F96E0(void) {
                 default:
                     return;
             }
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 1;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (g_ScriptVars[0] == 2) {
                 if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                    g_ScenarioState.step = 2;
+                    g_ScenarioState.sub_step = 2;
                 }
                 break;
             }
             if (g_ScriptVars[0] == 0x0A) {
-                g_ScenarioState.step = 4;
+                g_ScenarioState.sub_step = 4;
             }
             break;
         case 2:

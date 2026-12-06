@@ -9,7 +9,7 @@
         BMAGIC_EFFECT_SLOTS[i].header.step  = 0;                                                   \
     }                                                                                              \
     SELF(PartyMember)->pick.battler = (task_04);                                                   \
-    SELF(PartyMember)->param.tick   = 0;                                                           \
+    SELF(PartyMember)->param.timer  = 0;                                                           \
     SELF(PartyMember)->header.mode += 1;                                                           \
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {                                     \
         for (i = 0; i < 8; i++) {                                                                  \
@@ -21,7 +21,7 @@
                 g_BattleEffects[slot].pick.battler = battler;                                      \
                 g_BattleEffects[slot].arg.count    = count * 28 + 1;                               \
                 count++;                                                                           \
-                SELF(PartyMember)->param.tick += 1;                                                \
+                SELF(PartyMember)->param.timer += 1;                                               \
             }                                                                                      \
         }                                                                                          \
     } else {                                                                                       \
@@ -33,7 +33,7 @@
                 g_BattleEffects[slot].pick.battler = i;                                            \
                 g_BattleEffects[slot].arg.count    = count * 28 + 1;                               \
                 count++;                                                                           \
-                SELF(PartyMember)->param.tick += 1;                                                \
+                SELF(PartyMember)->param.timer += 1;                                               \
             }                                                                                      \
         }                                                                                          \
     }                                                                                              \

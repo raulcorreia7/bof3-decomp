@@ -27,11 +27,11 @@ MATCH static void BMagic_CelerityApply(void) {
             BMagic_CelerityAddStat(D_800B6BF0[i]);
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72);
             owner                              = SELF(PartyMember);
-            g_BattleEffects[slot].pick.work    = i;
+            g_BattleEffects[slot].pick.vars    = i;
             g_BattleEffects[slot].arg.count    = i * 5 + 1;
             g_BattleEffects[slot].timer        = i * 12 + 1;
             g_BattleEffects[slot].target.party = owner;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
         }
         SELF(PartyMember)->header.mode++;
     }
@@ -41,7 +41,7 @@ MATCH static void BMagic_CelerityApply(void) {
 MATCH static void BMagic_CelerityEnd(void) {
     u16* flags;
 
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         flags                     = &g_Battle.flags;
         g_GameCelerityTimer.hours = 5;
         *flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -178,7 +178,7 @@ MATCH static void BMagic_CelerityAuraDrawRing(void) {
 
 /* func_801EFBBC */
 MATCH void BMagic_DispatchEffectStepAt5(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), step, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
@@ -199,15 +199,15 @@ MATCH void func_801EFD80(void) {
     }
     task          = SELF(PartyMember);
     timer         = task->timer - 1;
-    vel           = task->work[2] + task->work[5];
+    vel           = task->vars[2] + task->vars[5];
     task->timer   = timer;
-    task->work[2] = vel;
+    task->vars[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
         reset          = SELF(PartyMember);
-        reset->work[2] = -0x10;
+        reset->vars[2] = -0x10;
         reset->timer   = 8;
-        reset->work[5] = 4;
+        reset->vars[5] = 4;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -225,12 +225,12 @@ MATCH void func_801EFE74(void) {
     }
     task          = SELF(PartyMember);
     timer         = task->timer - 1;
-    vel           = task->work[2] + task->work[5];
+    vel           = task->vars[2] + task->vars[5];
     task->timer   = timer;
-    task->work[2] = vel;
+    task->vars[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
-        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.tick;
+        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.timer;
         SELF(PartyMember)->header.step += 1;
     }
 }

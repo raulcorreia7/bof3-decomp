@@ -14,7 +14,7 @@ MATCH static void BMagic_DrainStart(void) {
     u32          slot;
     PartyMember* work;
 
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     for (i = 0; i < 4; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 43) & BYTE_MASK;
         work                               = SELF(PartyMember);
@@ -22,7 +22,7 @@ MATCH static void BMagic_DrainStart(void) {
         g_BattleEffects[slot].header.step  = 0;
         g_BattleEffects[slot].arg.count    = 0x10;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.tick      = SELF(PartyMember)->param.tick + 1;
+        SELF(PartyMember)->param.timer     = SELF(PartyMember)->param.timer + 1;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
@@ -47,7 +47,7 @@ MATCH void BMagic_DrainOrbAPlace(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleSelectedActor->pos.x.fixed - 0x4000;
     SELF(PartyMember)->pos.y.fixed = g_BattleSelectedActor->pos.y.fixed - 0x4000;
     SELF(PartyMember)->pos.z.fixed = g_BattleSelectedActor->pos.z.fixed + 0x04000000;
-    SELF(PartyMember)->param.tick  = 0x10;
+    SELF(PartyMember)->param.timer = 0x10;
     SELF(PartyMember)->arg.count   = 0x10;
     SELF(PartyMember)->timer       = 176;
     SELF(PartyMember)->header.step++;
@@ -96,7 +96,7 @@ MATCH void BMagic_DrainOrbASignal(void) {
     timer_next               = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer_next;
     if ((timer_next & BYTE_MASK) == 16) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -105,11 +105,11 @@ MATCH void BMagic_DrainOrbASignal(void) {
 MATCH void BMagic_DrainOrbAEnd(void) {
     PartyMember* work;
 
-    work             = SELF(PartyMember);
-    work->timer      = work->timer - 1;
-    work             = SELF(PartyMember);
-    work->param.tick = work->param.tick - 1;
-    if (work->param.tick == 0) {
+    work              = SELF(PartyMember);
+    work->timer       = work->timer - 1;
+    work              = SELF(PartyMember);
+    work->param.timer = work->param.timer - 1;
+    if (work->param.timer == 0) {
         Effect_Reset();
     }
 }
@@ -129,7 +129,7 @@ MATCH void BMagic_DrainOrbBPlace(void) {
         SELF(PartyMember)->pos.x.fixed = g_BattleActiveActor->pos.x.fixed - 0x4000;
         SELF(PartyMember)->pos.y.fixed = g_BattleActiveActor->pos.y.fixed - 0x4000;
         SELF(PartyMember)->pos.z.fixed = g_BattleActiveActor->pos.z.fixed + 0x04000000;
-        SELF(PartyMember)->param.tick  = 0x10;
+        SELF(PartyMember)->param.timer = 0x10;
         SELF(PartyMember)->arg.count   = 0x10;
         SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
@@ -180,7 +180,7 @@ MATCH void BMagic_DrainOrbBWait(void) {
     timer_next               = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer = timer_next;
     if ((timer_next & BYTE_MASK) == 160) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -189,11 +189,11 @@ MATCH void BMagic_DrainOrbBWait(void) {
 MATCH void BMagic_DrainOrbBEnd(void) {
     PartyMember* work;
 
-    work             = SELF(PartyMember);
-    work->timer      = work->timer + 1;
-    work             = SELF(PartyMember);
-    work->param.tick = work->param.tick - 1;
-    if (work->param.tick == 0) {
+    work              = SELF(PartyMember);
+    work->timer       = work->timer + 1;
+    work              = SELF(PartyMember);
+    work->param.timer = work->param.timer - 1;
+    if (work->param.timer == 0) {
         Effect_Reset();
     }
 }
@@ -218,7 +218,7 @@ MATCH static void BMagic_DrainOrbDraw(void) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
     angle                        = &g_ScratchPad.cells.halves[7];
-    tick                         = SELF(PartyMember)->param.tick << 1;
+    tick                         = SELF(PartyMember)->param.timer << 1;
     g_ScratchPad.cells.halves[2] = 0;
     *angle                       = tick;
     sway.vx                      = FIXED_MUL(3, rsin((g_FrameCount & 0x3F) << 6));
@@ -333,7 +333,7 @@ MATCH void BMagic_DrainOrbCPlace(void) {
 /* func_801EFD2C */
 MATCH void BMagic_DrainOrbCWait(void) {
     SELF(PartyMember)->timer -= 1;
-    if (g_BattleEffectBattler->param.tick == SELF(PartyMember)->header.mode) {
+    if (g_BattleEffectBattler->param.timer == SELF(PartyMember)->header.mode) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -348,8 +348,8 @@ MATCH void BMagic_DrainOrbCEnd(void) {
     work            = SELF(PartyMember);
     work->arg.count = work->arg.count - 1;
     if (work->arg.count == 4) {
-        active             = BATTLE_ACTIVE_WORK;
-        active->param.tick = active->param.tick - 1;
+        active              = BATTLE_ACTIVE_WORK;
+        active->param.timer = active->param.timer - 1;
         Effect_Reset();
     }
 }
@@ -385,7 +385,7 @@ MATCH void Effect_CountUpAndStep_801EFF08(void) {
 /* func_801EFF58 */
 MATCH void BMagic_DrainOrbDiscWait(void) {
     SELF(PartyMember)->timer += 1;
-    if (g_BattleEffectBattler->param.tick == SELF(PartyMember)->header.mode) {
+    if (g_BattleEffectBattler->param.timer == SELF(PartyMember)->header.mode) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -400,8 +400,8 @@ MATCH void BMagic_DrainOrbDiscEnd(void) {
     work            = SELF(PartyMember);
     work->arg.count = work->arg.count - 1;
     if (work->arg.count == 4) {
-        active             = BATTLE_ACTIVE_WORK;
-        active->param.tick = active->param.tick - 1;
+        active              = BATTLE_ACTIVE_WORK;
+        active->param.timer = active->param.timer - 1;
         Effect_Reset();
     }
 }

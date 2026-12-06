@@ -187,7 +187,7 @@ MATCH static void Area_ChimeraDrawDot(Actor* actor) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
     {
         Coord cell_x = {actor->vel.z};
-        Coord cell_y = {actor->vars[0]};
+        Coord cell_y = {actor->args[0]};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, -2, sizeof(DR_MODE));
     }
@@ -196,10 +196,10 @@ MATCH static void Area_ChimeraDrawDot(Actor* actor) {
     SetTile1(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
     Camera_ProjectPoint(&actor->vel.z, (DVECTOR*)&tile->x0);
-    setRGB0(tile, 0, actor->work[0], actor->work[0]);
+    setRGB0(tile, 0, actor->vars[0], actor->vars[0]);
     {
         Coord cell_x = {actor->vel.z};
-        Coord cell_y = {actor->vars[0]};
+        Coord cell_y = {actor->args[0]};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, -2, sizeof(TILE_1));
     }
@@ -389,7 +389,7 @@ MATCH static void Area_ShowPartyMessage6(void) {
 
 MATCH void func_801F3F80(void) {
     SELF(Actor)->counter = 4;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
     g_CurrentActor->unk_7E -= 2;
 }
 
@@ -400,7 +400,7 @@ MATCH void func_801F3FC0(void) {
         SELF(Actor)->counter -= 1;
         g_CurrentActor->unk_7E -= 2;
     } else {
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
     }
 }
 
@@ -453,8 +453,8 @@ MATCH s32 Area_MyriaChimeraStepHook(s32 entry_x, s32 entry_y) {
             return 0;
         }
         Game_SetScriptActive();
-        g_ScenarioState.state_04 = 5;
-        g_ScenarioState.step     = 0x14;
+        g_ScenarioState.step     = 5;
+        g_ScenarioState.sub_step = 0x14;
         return 1;
     }
     return 0;

@@ -42,7 +42,7 @@ MATCH static void BMagic_MonopolizeStarPlace(void) {
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         angle_cell                     = &D_1F800004;
-        phase                          = SELF(PartyMember)->param.tick & 0xF;
+        phase                          = SELF(PartyMember)->param.timer & 0xF;
         *angle_cell                    = phase << 8;
         /* kept: (s16) types the rsin angle; without it GCC folds the two shifts. */
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin((s16)(phase << 8)), 0x8000);
@@ -52,8 +52,8 @@ MATCH static void BMagic_MonopolizeStarPlace(void) {
         SELF(PartyMember)->unk_5D      = D_801EF700[entry];
         SELF(PartyMember)->unk_5E      = D_801EF700[entry + 1];
         SELF(PartyMember)->unk_5F      = D_801EF700[entry + 2];
-        SELF(PartyMember)->work[2]     = 0x80;
-        SELF(PartyMember)->work[5]     = -8;
+        SELF(PartyMember)->vars[2]     = 0x80;
+        SELF(PartyMember)->vars[5]     = -8;
         SELF(PartyMember)->arg.count   = 1;
         SELF(PartyMember)->timer       = 16;
         SELF(PartyMember)->header.step += 1;
@@ -66,22 +66,22 @@ MATCH static void func_801EF138(void) {
     u8   count;
 
     angle_cell  = &D_1F800004;
-    phase       = SELF(PartyMember)->param.tick & 0x1F;
+    phase       = SELF(PartyMember)->param.timer & 0x1F;
     *angle_cell = phase << 7;
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(phase << 7), 0x1000);
     SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(*angle_cell), 0x1000);
-    SELF(PartyMember)->work[2] += SELF(PartyMember)->work[5];
-    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->work[2];
+    SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
+    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     count = SELF(PartyMember)->arg.count;
     if ((count & BYTE_MASK) != 0x10) {
         SELF(PartyMember)->arg.count = count + 1;
     } else if (--SELF(PartyMember)->timer == 0) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
-        SELF(PartyMember)->sub.step     = 0;
-        SELF(PartyMember)->pick.work    = 0;
+        SELF(PartyMember)->sub.sub_step = 0;
+        SELF(PartyMember)->pick.vars    = 0;
     }
 }
 

@@ -7,18 +7,18 @@ static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
 MATCH void func_800C1804(void) {
-    SYS_DISPATCH_TASK((Callback*)&D_800C1A70, 1, g_Self);
+    SYS_DISPATCH_TASK((Callback*)&D_800C1A70, mode, g_Self);
 }
 
 MATCH static void func_800C1848(void) {
-    if (SELF(Actor)->work[2] == 3) {
+    if (SELF(Actor)->vars[2] == 3) {
         g_BattleCurrentEnemy->script = D_800C1A4C;
     } else {
         g_BattleCurrentEnemy->script = D_800C1A40;
     }
-    if (SELF(Actor)->work[2] == 3) {
+    if (SELF(Actor)->vars[2] == 3) {
         g_BattleCurrentEnemy->sound_ids = D_800C1A58;
-    } else if (SELF(Actor)->work[2] == 4) {
+    } else if (SELF(Actor)->vars[2] == 4) {
         g_BattleCurrentEnemy->sound_ids = D_800C1A60;
     } else {
         g_BattleCurrentEnemy->sound_ids = D_800C1A68;

@@ -13,19 +13,19 @@ MATCH static void BMagic_SimoonInit(void) {
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SIMOON) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_SIMOON_EFFECT_SHADOW;
-    SELF(PartyMember)->param.tick      = 1;
+    SELF(PartyMember)->param.timer     = 1;
     for (i = 0; i < 2; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SIMOON) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_SIMOON_EFFECT_GLOW;
-        g_BattleEffects[slot].param.tick   = i;
+        g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].arg.count    = i + 1;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SIMOON) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_SIMOON_EFFECT_DOME;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     /* Copies the first two colour rows of arena palette 26 into the work copy with STP set, then clears colour 0 of each. */
     dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW];
     src  = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW];
@@ -94,7 +94,7 @@ MATCH void BMagic_SimoonDomeEnd(void) {
     count                        = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x28) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }
@@ -228,9 +228,9 @@ MATCH void BMagic_SimoonGlowPlace(void) {
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         work                     = SELF(PartyMember);
-        work->pos.x.fixed        = g_BattleSelectedActor->pos.x.fixed + g_BMagicSimoonGlowOffsets[work->param.tick].x;
-        work->pos.y.fixed        = g_BattleSelectedActor->pos.y.fixed + g_BMagicSimoonGlowOffsets[work->param.tick].y;
-        work->pos.z.fixed        = g_BattleSelectedActor->pos.z.fixed + g_BMagicSimoonGlowOffsets[work->param.tick].z;
+        work->pos.x.fixed        = g_BattleSelectedActor->pos.x.fixed + g_BMagicSimoonGlowOffsets[work->param.timer].x;
+        work->pos.y.fixed        = g_BattleSelectedActor->pos.y.fixed + g_BMagicSimoonGlowOffsets[work->param.timer].y;
+        work->pos.z.fixed        = g_BattleSelectedActor->pos.z.fixed + g_BMagicSimoonGlowOffsets[work->param.timer].z;
         work->arg.count          = 0;
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
@@ -279,7 +279,7 @@ MATCH void BMagic_SimoonGlowEnd(void) {
     counter                  = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = counter;
     if (!(counter & BYTE_MASK)) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

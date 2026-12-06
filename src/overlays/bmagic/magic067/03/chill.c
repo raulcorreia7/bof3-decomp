@@ -6,7 +6,7 @@ MATCH void BMagic_ChillTask(void) {
     StepHandlers5 handlers;
 
     handlers = g_BMagicChillStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* Starts the spell's effects and prepares the palette. */
@@ -24,19 +24,19 @@ MATCH void BMagic_ChillStart(void) {
     u16*             dest;
     u32              i;
 
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0x18;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0x18;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x13) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].facing       = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x13) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = work;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
 
     i    = 0;
     dest = g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW];
@@ -75,7 +75,7 @@ MATCH void BMagic_ChillStart(void) {
 
 /* func_801EEFA4 */
 MATCH void BMagic_ChillWaitChildren(void) {
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->arg.count = 0x1E;
         SELF(PartyMember)->header.mode += 1;
@@ -99,12 +99,12 @@ MATCH void BMagic_ChillSpawnMarks(void) {
                     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x13);
                     g_BattleEffects[slot].target.party = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 2;
-                    g_BattleEffects[slot].sub.work     = i;
-                    g_BattleEffects[slot].pick.work    = 5;
+                    g_BattleEffects[slot].sub.vars     = i;
+                    g_BattleEffects[slot].pick.vars    = 5;
                     g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
                     g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
                     g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed;
-                    SELF(PartyMember)->param.tick += 1;
+                    SELF(PartyMember)->param.timer += 1;
                 }
             }
         } else {
@@ -113,12 +113,12 @@ MATCH void BMagic_ChillSpawnMarks(void) {
                     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x13);
                     g_BattleEffects[slot].target.party = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 2;
-                    g_BattleEffects[slot].pick.work    = 5;
-                    g_BattleEffects[slot].sub.work     = i;
+                    g_BattleEffects[slot].pick.vars    = 5;
+                    g_BattleEffects[slot].sub.vars     = i;
                     g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
                     g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;
                     g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed;
-                    SELF(PartyMember)->param.tick += 1;
+                    SELF(PartyMember)->param.timer += 1;
                 }
             }
         }
@@ -151,15 +151,15 @@ MATCH void BMagic_ChillRayStart(void) {
     PartyMember* member;
 
     func_800AFD9C();
-    SELF(PartyMember)->work[0] = -0x40000;
-    SELF(PartyMember)->work[1] = 0;
+    SELF(PartyMember)->vars[0] = -0x40000;
+    SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->vars[1];
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     member                       = SELF(PartyMember);
-    member->param.tick           = 0x34;
-    member->work[2]              = 0x2FFF;
+    member->param.timer          = 0x34;
+    member->vars[2]              = 0x2FFF;
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0x10;
     SELF(PartyMember)->header.step += 1;
@@ -170,9 +170,9 @@ MATCH void BMagic_ChillRayGrow(void) {
     s32 count;
     u8  count_next;
 
-    count = SELF(PartyMember)->param.tick + 1;
+    count = SELF(PartyMember)->param.timer + 1;
     count += SELF(PartyMember)->arg.count >> 6;
-    SELF(PartyMember)->param.tick = count;
+    SELF(PartyMember)->param.timer = count;
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->timer += 1;
     }
@@ -187,9 +187,9 @@ MATCH void func_801EF4F4(void) {
     s32 count;
     u8  count_next;
 
-    count = SELF(PartyMember)->param.tick + 1;
+    count = SELF(PartyMember)->param.timer + 1;
     count += SELF(PartyMember)->arg.count >> 6;
-    SELF(PartyMember)->param.tick = count;
+    SELF(PartyMember)->param.timer = count;
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->timer -= 1;
     }
@@ -218,7 +218,7 @@ MATCH static void BMagic_ChillRayDraw(void) {
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count;
     g_ScratchPad.cells.halves[2] = 512;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer;
-    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.tick & 0x3F) << 6;
+    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.timer & 0x3F) << 6;
     setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0x580), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x580), g_ScratchPad.cells.halves[2]),
               FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
@@ -228,7 +228,7 @@ MATCH static void BMagic_ChillRayDraw(void) {
         SetPolyGT4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (i << 5) + 512;
-        g_ScratchPad.cells.halves[4] = ((SELF(PartyMember)->param.tick + i) & 0x3F) << 6;
+        g_ScratchPad.cells.halves[4] = ((SELF(PartyMember)->param.timer + i) & 0x3F) << 6;
         g_ScratchPadVectors[2].vx    = g_ScratchPadVectors[0].vx;
         g_ScratchPadVectors[2].vy    = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[2].vz    = g_ScratchPadVectors[0].vz;
@@ -309,7 +309,7 @@ MATCH static void BMagic_ChillFlashDraw(void) {
 
 /* func_801F02A0 */
 MATCH void BMagic_DispatchEffectStepAt12(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 12, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 12, step, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_QueueEntry.h"
@@ -321,13 +321,13 @@ MATCH void BMagic_ChillEnemyRun(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC18;
-    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
 /* func_801F03EC */
 MATCH void BMagic_ChillEnemyStart(void) {
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     Script_Select(3);
     SELF(PartyMember)->header.step++;
 }

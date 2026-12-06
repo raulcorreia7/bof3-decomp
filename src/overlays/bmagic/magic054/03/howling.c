@@ -6,7 +6,7 @@ MATCH void BMagic_HowlingTask(void) {
     StepHandlers4 table;
 
     table = g_BMagicHowlingStepHandlers;
-    SYS_DISPATCH_TASK(table.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }
 
 /* Spawns one effect slot per living battler on the selected side, marks each slot busy, and otherwise applies the encounter 0x37 damage flags and advances the local work. */
@@ -23,7 +23,7 @@ MATCH static void BMagic_HowlingStart(void) {
         SELF(PartyMember)->arg.count   = 0x1E;
         return;
     }
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -44,9 +44,9 @@ MATCH static void BMagic_HowlingStart(void) {
             D_801EC330[index & BYTE_MASK].header.mode  = 0;
             D_801EC330[index & BYTE_MASK].header.step  = 0;
             D_801EC330[index & BYTE_MASK].effect_type  = 0x2C;
-            D_801EC330[index & BYTE_MASK].param.tick   = i;
+            D_801EC330[index & BYTE_MASK].param.timer  = i;
             D_801EC330[index & BYTE_MASK].target.party = work;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
             g_BattleEnemyBattlers[i].header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
         }
     } else {
@@ -73,9 +73,9 @@ MATCH static void BMagic_HowlingStart(void) {
             D_801EC330[index & BYTE_MASK].header.mode  = 0;
             D_801EC330[index & BYTE_MASK].header.step  = 0;
             D_801EC330[index & BYTE_MASK].effect_type  = 0x2C;
-            D_801EC330[index & BYTE_MASK].param.tick   = i;
+            D_801EC330[index & BYTE_MASK].param.timer  = i;
             D_801EC330[index & BYTE_MASK].target.party = work;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
             g_Game.members[i].header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
         }
     }
@@ -106,32 +106,32 @@ MATCH void BMagic_HowlingChildRun(void) {
 /* func_801EF238 */
 MATCH static void BMagic_HowlingChildStart(void) {
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->param.tick].pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->param.tick].pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->param.tick].pos.z.fixed;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->param.timer].pos.x.fixed;
+        SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->param.timer].pos.y.fixed;
+        SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->param.timer].pos.z.fixed;
     } else {
-        SELF(PartyMember)->pos.x.fixed = g_Game.members[SELF(PartyMember)->param.tick].pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_Game.members[SELF(PartyMember)->param.tick].pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_Game.members[SELF(PartyMember)->param.tick].pos.z.fixed;
+        SELF(PartyMember)->pos.x.fixed = g_Game.members[SELF(PartyMember)->param.timer].pos.x.fixed;
+        SELF(PartyMember)->pos.y.fixed = g_Game.members[SELF(PartyMember)->param.timer].pos.y.fixed;
+        SELF(PartyMember)->pos.z.fixed = g_Game.members[SELF(PartyMember)->param.timer].pos.z.fixed;
     }
     SELF(PartyMember)->scale.x = COORD_ONE;
     SELF(PartyMember)->scale.y = COORD_ONE;
     SELF(PartyMember)->unk_48  = 2;
-    SELF(PartyMember)->work[0] = -0xC60;
-    SELF(PartyMember)->work[1] = 0x1080;
-    SELF(PartyMember)->work[3] = 0x60;
-    SELF(PartyMember)->work[4] = -0x80;
+    SELF(PartyMember)->vars[0] = -0xC60;
+    SELF(PartyMember)->vars[1] = 0x1080;
+    SELF(PartyMember)->vars[3] = 0x60;
+    SELF(PartyMember)->vars[4] = -0x80;
     SELF(PartyMember)->header.step++;
 }
 
 /* func_801EF3A4 */
 MATCH static void BMagic_HowlingChildOut(void) {
     Script_AnimStepLoop();
-    SELF(PartyMember)->work[0] += SELF(PartyMember)->work[3];
-    SELF(PartyMember)->work[1] += SELF(PartyMember)->work[4];
-    SELF(PartyMember)->scale.x += SELF(PartyMember)->work[0];
-    SELF(PartyMember)->scale.y += SELF(PartyMember)->work[1];
-    if (SELF(PartyMember)->work[0] == 0) {
+    SELF(PartyMember)->vars[0] += SELF(PartyMember)->vars[3];
+    SELF(PartyMember)->vars[1] += SELF(PartyMember)->vars[4];
+    SELF(PartyMember)->scale.x += SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->scale.y += SELF(PartyMember)->vars[1];
+    if (SELF(PartyMember)->vars[0] == 0) {
         SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
     }
@@ -145,8 +145,8 @@ MATCH static void BMagic_HowlingChildHold(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
-        SELF(PartyMember)->work[3] = 0x60;
-        SELF(PartyMember)->work[4] = -0x80;
+        SELF(PartyMember)->vars[3] = 0x60;
+        SELF(PartyMember)->vars[4] = -0x80;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -157,11 +157,11 @@ MATCH static void BMagic_HowlingChildBack(void) {
 
     Script_AnimStepLoop();
     member = SELF(PartyMember);
-    member->work[0] += member->work[3];
-    member->work[1] += member->work[4];
-    member->scale.x += member->work[0];
-    member->scale.y += member->work[1];
-    if (member->work[0] == 0xC00) {
+    member->vars[0] += member->vars[3];
+    member->vars[1] += member->vars[4];
+    member->scale.x += member->vars[0];
+    member->scale.y += member->vars[1];
+    if (member->vars[0] == 0xC00) {
         member->header.step++;
     }
 }
@@ -173,10 +173,10 @@ MATCH static void BMagic_HowlingChildEnd(void) {
 
     if (Script_AnimStepOnce() & BYTE_MASK) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-            value2                                     = SELF(PartyMember)->param.tick;
+            value2                                     = SELF(PartyMember)->param.timer;
             g_BattleEnemyBattlers[value2].header.flags = g_BattleEnemyBattlers[value2].header.flags & 0xBF;
         } else {
-            value                              = SELF(PartyMember)->param.tick;
+            value                              = SELF(PartyMember)->param.timer;
             g_Game.members[value].header.flags = g_Game.members[value].header.flags & ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         }
         SELF(PartyMember)->header.step += 1;

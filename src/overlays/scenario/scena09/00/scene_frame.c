@@ -26,23 +26,23 @@ MATCH static void func_801F7424(Actor* actor) {
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
     {
-        Coord cell_x = {actor->vars[0]};
-        Coord cell_y = {actor->vars[1]};
+        Coord cell_x = {actor->args[0]};
+        Coord cell_y = {actor->args[1]};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(DR_MODE));
     }
     poly = GFX_CURSOR(POLY_F3);
     SetPolyF3(poly);
     PSX_SET_SEMI_TRANSPARENT(poly);
-    Camera_ProjectPoint(&actor->vars[0], POLY_XY(poly, 0));
-    poly->x1 = poly->x0 + D_801FE38C[actor->work[1]].dx1;
-    poly->y1 = poly->y0 + D_801FE38C[actor->work[1]].dy1;
-    poly->x2 = poly->x0 + D_801FE38C[actor->work[1]].dx2;
-    poly->y2 = poly->y0 + D_801FE38C[actor->work[1]].dy2;
-    setRGB0(poly, 0, actor->work[0], actor->work[0]);
+    Camera_ProjectPoint(&actor->args[0], POLY_XY(poly, 0));
+    poly->x1 = poly->x0 + D_801FE38C[actor->vars[1]].dx1;
+    poly->y1 = poly->y0 + D_801FE38C[actor->vars[1]].dy1;
+    poly->x2 = poly->x0 + D_801FE38C[actor->vars[1]].dx2;
+    poly->y2 = poly->y0 + D_801FE38C[actor->vars[1]].dy2;
+    setRGB0(poly, 0, actor->vars[0], actor->vars[0]);
     {
-        Coord cell_x = {actor->vars[0]};
-        Coord cell_y = {actor->vars[1]};
+        Coord cell_x = {actor->args[0]};
+        Coord cell_y = {actor->args[1]};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, -2, sizeof(POLY_F3));
     }
@@ -53,7 +53,7 @@ MATCH static void Scene_ClearWorkRows(void) {
     SparkParticle* particle;
     u8             i;
 
-    particle = SCENE_SPARK_POOLS[SELF(Actor)->work[3]];
+    particle = SCENE_SPARK_POOLS[SELF(Actor)->vars[3]];
     for (i = 0; i < SCENE_SPARK_COUNT; i++, particle++) {
         particle->header.active = 0;
     }
@@ -68,7 +68,7 @@ MATCH s32 func_801F75BC(void) {
 
     Camera_SetMatrix(&camera);
     alive    = 0;
-    particle = SCENE_SPARK_POOLS[SELF(Actor)->work[3]];
+    particle = SCENE_SPARK_POOLS[SELF(Actor)->vars[3]];
     for (i = 0; i < SCENE_SPARK_COUNT; particle++, i++) {
         if (particle->header.active == 0) {
             continue;
@@ -96,11 +96,11 @@ MATCH static void func_801F76D0(void) {
     u8             i;
 
     FAKE_STACK_PADS(u8, 0x20); /* FAKE: retail reserves 32 unused stack bytes. */
-    mode  = SELF(Actor)->work[3];
+    mode  = SELF(Actor)->vars[3];
     spark = SCENE_SPARK_POOLS[mode];
     i     = 0;
     do {
-        if (SELF(Actor)->work[3] == 0) {
+        if (SELF(Actor)->vars[3] == 0) {
             setVector(&spark->pos, (RANDOM_MASK(0x1FF) << 8) + 0x120000, (RANDOM_MASK(0x1FF) << 8) + 0x2E8000, TO_COORD(2112) - ((spark->pos.vx - 0x120000) << 7));
             setVector(&spark->velocity, (spark->pos.vx - 0x130000) >> 4, (spark->pos.vy - 0x2F8000) >> 4, (-RANDOM_MASK(0xFF)) << 5);
             spark->velocity.vx -= 0x800;
@@ -136,9 +136,9 @@ MATCH void Scene_ModeEnterArea(void) {
             SYS_SetFlag(g_Scenario2Flags + 0x20, 0x3E);
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             SYS_SetFlag(g_SceneFlags, 0x2F);
-            g_ScenarioState.state_04 = 0xF;
+            g_ScenarioState.step     = 0xF;
             g_AreaDrawFlags          = 0;
-            g_ScenarioState.step     = 0xA;
+            g_ScenarioState.sub_step = 0xA;
             g_ScriptVars[0]          = 0;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
@@ -194,10 +194,10 @@ MATCH void Scene_ModeEnterArea(void) {
         }
         if (SYS_TestFlag(g_SceneFlags, 0x36) && SYS_TestFlag(g_SceneFlags, 0x31) && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x34)) {
             Game_SetScriptActive();
-            g_ScenarioState.step = 0x46;
+            g_ScenarioState.sub_step = 0x46;
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-            g_ScriptVars[0]          = 0;
-            g_ScenarioState.state_04 = 0xF;
+            g_ScriptVars[0]      = 0;
+            g_ScenarioState.step = 0xF;
         }
     }
     if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE_BASEMENT) {
@@ -205,17 +205,17 @@ MATCH void Scene_ModeEnterArea(void) {
             SYS_SetFlag(g_SceneFlags, 0x32);
             g_AreaDrawFlags = 0;
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x3C;
+            g_ScenarioState.sub_step = 0x3C;
             g_ScriptVars[0]          = 0;
-            g_ScenarioState.state_04 = 0xF;
+            g_ScenarioState.step     = 0xF;
         }
         if (g_ScriptVars[2] == 1 && SYS_TestFlag(g_SceneFlags, 0x38) && g_GameCellType == 0) {
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             g_AreaDrawFlags = 0;
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x6E;
+            g_ScenarioState.sub_step = 0x6E;
             g_ScriptVars[0]          = 0;
-            g_ScenarioState.state_04 = 0xF;
+            g_ScenarioState.step     = 0xF;
         }
     }
     if (g_GameAreaId == AREA_ID_CAMP_BEFORE_ANGEL_TOWER) {
@@ -227,9 +227,9 @@ MATCH void Scene_ModeEnterArea(void) {
         if (SYS_TestFlag(g_SceneFlags, 4) && !SYS_TestFlag(g_SceneFlags, 5)) {
             Game_SetScriptActive();
             g_AreaCameraRefreshCount = 2;
-            g_ScenarioState.state_04 = 3;
+            g_ScenarioState.step     = 3;
             g_AreaDrawFlags          = 0;
-            g_ScenarioState.step     = 0;
+            g_ScenarioState.sub_step = 0;
             g_ScriptVars[0]          = 0;
             g_AreaCameraOffsetZ += 0xA80;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
@@ -268,8 +268,8 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_EYGNOCK_ROAD) {
         if (!SYS_TestFlag(g_SceneFlags, 0)) {
             g_AreaDrawFlags          = 0;
-            g_ScenarioState.state_04 = 1;
-            g_ScenarioState.step     = 0;
+            g_ScenarioState.step     = 1;
+            g_ScenarioState.sub_step = 0;
             g_ScriptVars[0]          = 0;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
@@ -305,8 +305,8 @@ MATCH void Scene_ModeEnterArea(void) {
         }
         if (SYS_TestFlag(g_SceneFlags, 6) && !SYS_TestFlag(g_SceneFlags, 7)) {
             g_AreaDrawFlags          = 0;
-            g_ScenarioState.state_04 = 4;
-            g_ScenarioState.step     = 0;
+            g_ScenarioState.step     = 4;
+            g_ScenarioState.sub_step = 0;
             g_ScriptVars[0]          = 0;
             g_ScriptVars[1]          = 0;
             g_ScriptVars[2]          = 0;
@@ -332,9 +332,9 @@ MATCH void Scene_ModeEnterArea(void) {
                 if (SYS_TestFlag(g_SceneFlags, 0x38) && g_GameCellType == 2) {
                     g_AreaDrawFlags = 0;
                     Game_SetScriptActive();
-                    g_ScenarioState.step     = 0x78;
+                    g_ScenarioState.sub_step = 0x78;
                     g_ScriptVars[0]          = 0;
-                    g_ScenarioState.state_04 = 0xF;
+                    g_ScenarioState.step     = 0xF;
                 }
                 break;
         }
@@ -342,8 +342,8 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_HIDDEN_FACTORY_ROOMS && g_GameCellType == 4) {
         if (!SYS_TestFlag(g_SceneFlags, 0x13)) {
             Game_SetScriptActive();
-            g_ScenarioState.state_04    = 7;
-            g_ScenarioState.step        = 0;
+            g_ScenarioState.step        = 7;
+            g_ScenarioState.sub_step    = 0;
             g_ScriptVars[0]             = 0;
             g_ScriptVars[1]             = 0;
             g_ScriptVars[2]             = 0;
@@ -379,8 +379,8 @@ MATCH void Scene_ModeEnterArea(void) {
         g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
         g_AreaDrawFlags = 0;
         Game_SetScriptActive();
-        g_ScenarioState.state_04 = 8;
-        g_ScenarioState.step     = 0x1E;
+        g_ScenarioState.step     = 8;
+        g_ScenarioState.sub_step = 0x1E;
         g_ScriptVars[0]          = 0;
         g_ScriptVars[1]          = 0;
         g_ScriptVars[2]          = 0;
@@ -394,12 +394,12 @@ MATCH void Scene_ModeEnterArea(void) {
         g_ScriptVars[2] = 0;
         g_ScriptVars[3] = 0;
     }
-    g_ScenarioState.mode_02 = 2;
+    g_ScenarioState.mode = 2;
 }
 
 /* func_801F83D8 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F8414 */
@@ -407,7 +407,7 @@ MATCH static void Scene_ModeIdle(void) {
 }
 
 MATCH static void func_801F841C(void) {
-    u8* step = &g_ScenarioState.step;
+    u8* step = &g_ScenarioState.sub_step;
 
     switch (*step) {
         case 0:
@@ -423,8 +423,8 @@ MATCH static void func_801F841C(void) {
             if (*g_ScriptVars == 0x11) {
                 SYS_SetFlag(g_SceneFlags, 1);
                 Game_ClearScriptActive();
-                *step                    = 0;
-                g_ScenarioState.state_04 = 0;
+                *step                = 0;
+                g_ScenarioState.step = 0;
             }
             break;
     }

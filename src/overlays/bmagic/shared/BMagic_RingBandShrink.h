@@ -3,7 +3,7 @@
 MATCH static void BMagic_RingBandShrink(void) {
     u8 counter;
 
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     SELF(PartyMember)->timer += 2;
     counter                      = SELF(PartyMember)->arg.count - 2;
     SELF(PartyMember)->arg.count = counter;

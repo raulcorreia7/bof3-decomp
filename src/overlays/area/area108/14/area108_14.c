@@ -69,7 +69,7 @@ MATCH static void Area_ZombieDragonDrawShard(void* sprite) {
     setUV4(prim, 224u, 48u, 255u, 48u, 224u, 79u, 255u, 79u);
     setClut(prim, 160, STAGE_PALETTE_Y + 3);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 704, 256);
-    setRGB0(prim, work->tick, work->tick, work->tick);
+    setRGB0(prim, work->timer, work->timer, work->timer);
 
     Area_CellAddPrim(work->origin.x, work->origin.y, 2, sizeof(POLY_FT4));
 }
@@ -85,7 +85,7 @@ MATCH static void Area_ZombieDragonShardInit(AreaSprite* work) {
     setVector(&work->normal, RANDOM_MASK(0xFF) - 0x80, RANDOM_MASK(0xFF) - 0x80, RANDOM_MASK(0x7F));
     VectorNormal(&work->normal, &work->normal);
     work->flags     = 1u;
-    work->tick      = 0x40u;
+    work->timer     = 0x40u;
     work->stage     = 0u;
     work->half_size = 0u;
     work->count     = 4u;
@@ -281,7 +281,7 @@ MATCH void func_801F36E8(void) {
     SELF(Actor)->pos.x.fixed      = TO_COORD(36);
     SELF(Actor)->pos.y.fixed      = TO_COORD(65) + COORD_HALF;
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(65) + COORD_HALF);
-    SELF(Actor)->vars[0]          = 0;
+    SELF(Actor)->args[0]          = 0;
     SELF(Actor)->tint.bytes.flags = 0x3D;
     SELF(Actor)->header.mode      = 1;
     work                          = SELF(Actor);
@@ -301,11 +301,11 @@ MATCH void Area_ZombieDragonDiscGrow(void) {
     SELF(Actor)->screen_x = screen[0];
     screen_y              = screen[1];
     SELF(Actor)->screen_y = screen_y;
-    GFX_DrawShadedDisc(SELF(Actor)->screen_x, (s16)screen_y, SELF(Actor)->vars[0], 0xFF, SELF(Actor)->tint.bytes.flags);
+    GFX_DrawShadedDisc(SELF(Actor)->screen_x, (s16)screen_y, SELF(Actor)->args[0], 0xFF, SELF(Actor)->tint.bytes.flags);
     task = SELF(Actor);
     task->tint.bytes.flags += 2;
-    task->vars[0] += 5;
-    if (SELF(Actor)->vars[0] >= 0x191) {
+    task->args[0] += 5;
+    if (SELF(Actor)->args[0] >= 0x191) {
         SELF(Actor)->timer = 0xF;
         SELF(Actor)->header.mode += 1;
     }
@@ -320,7 +320,7 @@ MATCH void Area_ZombieDragonDiscHold(void) {
     SELF(Actor)->screen_x = D_1F800034[0];
     y                     = D_1F800034[1];
     SELF(Actor)->screen_y = y;
-    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->vars[0], 0xFF, 0xFF);
+    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->args[0], 0xFF, 0xFF);
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if ((timer & BYTE_MASK) == 0) {
         Actor* task;
@@ -342,13 +342,13 @@ MATCH void Area_ZombieDragonDiscShrink(void) {
     SELF(Actor)->screen_x = D_1F800034[0];
     y                     = D_1F800034[1];
     SELF(Actor)->screen_y = y;
-    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->vars[0], 0xFF, SELF(Actor)->tint.bytes.flags);
+    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->args[0], 0xFF, SELF(Actor)->tint.bytes.flags);
     Area_DrawScreenTint();
     Area_ZombieDragonRefreshSprites();
     task = SELF(Actor);
     task->tint.bytes.flags -= 2;
-    task->vars[0] -= 0xA;
-    if (SELF(Actor)->vars[0] <= 0) {
+    task->args[0] -= 0xA;
+    if (SELF(Actor)->args[0] <= 0) {
         g_ScriptVars[0]++;
         SELF(Actor)->header.mode++;
     }
@@ -738,7 +738,7 @@ MATCH void Area_FadeActorInit(void) {
     tint->tint.steps.delta.b      = -0x80;
     tint->tint.steps.delta.g      = -0x80;
     tint->tint.steps.delta.r      = -0x80;
-    SELF(Actor)->work[1]          = 1;
+    SELF(Actor)->vars[1]          = 1;
     g_CurrentActor->unk_7E        = (g_CurrentActor->unk_7E - 2);
 }
 
@@ -775,7 +775,7 @@ MATCH s32 func_801F4C28(void) {
         spad4->tint.bytes.rgb.b       = 0;
         spad4->tint.bytes.rgb.g       = 0;
         spad4->tint.bytes.rgb.r       = 0;
-        SELF(Actor)->work[1]          = 0;
+        SELF(Actor)->vars[1]          = 0;
         return;
     }
     g_CurrentActor->unk_7E = (g_CurrentActor->unk_7E - 2);
@@ -968,8 +968,8 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
             if (--g_SaveData.scene_event_timer == 0) {
                 g_SceneEventStep         = 0;
                 g_SceneEventState.mode   = SCENE_EVENT_NONE;
-                g_ScenarioState.state_04 = 3;
-                g_ScenarioState.step     = 0;
+                g_ScenarioState.step     = 3;
+                g_ScenarioState.sub_step = 0;
             }
             break;
     }

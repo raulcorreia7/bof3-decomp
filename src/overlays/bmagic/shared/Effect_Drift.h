@@ -5,21 +5,21 @@ MATCH void Effect_Drift(void) {
     u8           timer;
     u8           ticks;
 
-    ticks                         = SELF(PartyMember)->param.tick + 1;
-    SELF(PartyMember)->param.tick = ticks + (SELF(PartyMember)->arg.count >> 6);
+    ticks                          = SELF(PartyMember)->param.timer + 1;
+    SELF(PartyMember)->param.timer = ticks + (SELF(PartyMember)->arg.count >> 6);
     if (g_FrameCount & 1) {
         SELF(PartyMember)->timer -= 1;
     }
-    SELF(PartyMember)->work[0] = 0x2000;
-    SELF(PartyMember)->work[1] = 0;
+    SELF(PartyMember)->vars[0] = 0x2000;
+    SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
     member            = SELF(PartyMember);
     timer             = member->arg.count - 2;
     member->arg.count = timer;
-    member->pos.x.fixed += member->work[0];
-    member->pos.y.fixed += member->work[1];
+    member->pos.x.fixed += member->vars[0];
+    member->pos.y.fixed += member->vars[1];
     if (timer == 48) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

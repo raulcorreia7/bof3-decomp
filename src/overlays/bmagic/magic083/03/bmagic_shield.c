@@ -83,12 +83,12 @@ MATCH void BMagic_ShieldDrawRing(void) {
 
 /* func_801EFE54 */
 MATCH void BMagic_ShieldGemDispatch(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
 }
 
 /* func_801EFE98 */
 MATCH static void BMagic_ShieldGemUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), step, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.h"
@@ -111,15 +111,15 @@ MATCH static void BMagic_ShieldGemRise(void) {
     }
     task          = SELF(PartyMember);
     timer         = task->timer - 1;
-    vel           = task->work[2] + task->work[5];
+    vel           = task->vars[2] + task->vars[5];
     task->timer   = timer;
-    task->work[2] = vel;
+    task->vars[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
         reset          = SELF(PartyMember);
-        reset->work[2] = -0x10;
+        reset->vars[2] = -0x10;
         reset->timer   = 8;
-        reset->work[5] = 4;
+        reset->vars[5] = 4;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -138,12 +138,12 @@ MATCH static void BMagic_ShieldGemFall(void) {
     }
     task          = SELF(PartyMember);
     timer         = task->timer - 1;
-    vel           = task->work[2] + task->work[5];
+    vel           = task->vars[2] + task->vars[5];
     task->timer   = timer;
-    task->work[2] = vel;
+    task->vars[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
-        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.tick;
+        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.timer;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -157,22 +157,22 @@ MATCH static void BMagic_ShieldGemSpinUp(void) {
     u8  battler_index;
 
     Battle_ProjectRange();
-    if ((SELF(PartyMember)->work[0] == 4) && (SELF(PartyMember)->timer < 5U)) {
+    if ((SELF(PartyMember)->vars[0] == 4) && (SELF(PartyMember)->timer < 5U)) {
         radius = (RANDOM_MASK(3)) | 0x40;
     } else {
         radius = (RANDOM_MASK(3)) | 0x18;
     }
     BMagic_SetXFixed(radius);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ShieldDrawGem);
-    if (SELF(PartyMember)->work[0] < 4) {
-        spin_ticks                 = SELF(PartyMember)->work[1] + 1;
-        SELF(PartyMember)->work[1] = spin_ticks;
+    if (SELF(PartyMember)->vars[0] < 4) {
+        spin_ticks                 = SELF(PartyMember)->vars[1] + 1;
+        SELF(PartyMember)->vars[1] = spin_ticks;
         if (!(spin_ticks & 0x7)) {
-            SELF(PartyMember)->work[0] += 1;
+            SELF(PartyMember)->vars[0] += 1;
         }
     }
-    SELF(PartyMember)->arg.count += SELF(PartyMember)->work[0];
-    if (SELF(PartyMember)->work[0] == 4) {
+    SELF(PartyMember)->arg.count += SELF(PartyMember)->vars[0];
+    if (SELF(PartyMember)->vars[0] == 4) {
         remaining                = SELF(PartyMember)->timer - 1;
         SELF(PartyMember)->timer = remaining;
         if (!(remaining & BYTE_MASK)) {
@@ -184,9 +184,9 @@ MATCH static void BMagic_ShieldGemSpinUp(void) {
                 }
                 SND_SEQueueSelection(sound);
             }
-            SELF(PartyMember)->work[1] = 8;
-            SELF(PartyMember)->work[2] = 8;
-            SELF(PartyMember)->work[5] = 8;
+            SELF(PartyMember)->vars[1] = 8;
+            SELF(PartyMember)->vars[2] = 8;
+            SELF(PartyMember)->vars[5] = 8;
             SELF(PartyMember)->header.step += 1;
         }
     }
@@ -201,20 +201,20 @@ MATCH static void BMagic_ShieldGemOrbit(void) {
     Battle_ProjectRange();
     BMagic_SetXFixed(RANDOM_MASK(3) | 0x20);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ShieldDrawGem);
-    SELF(PartyMember)->work[1] += 4;
-    SELF(PartyMember)->arg.count += SELF(PartyMember)->work[0];
-    phase                         = SELF(PartyMember)->param.tick + 2;
-    SELF(PartyMember)->param.tick = phase;
+    SELF(PartyMember)->vars[1] += 4;
+    SELF(PartyMember)->arg.count += SELF(PartyMember)->vars[0];
+    phase                          = SELF(PartyMember)->param.timer + 2;
+    SELF(PartyMember)->param.timer = phase;
     phase &= 0x1F;
     angle                          = &D_1F800004;
     *angle                         = phase << 7;
-    g_ScratchPadHalves             = SELF(PartyMember)->timer * SELF(PartyMember)->work[1] + 0xB0;
+    g_ScratchPadHalves             = SELF(PartyMember)->timer * SELF(PartyMember)->vars[1] + 0xB0;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rsin(phase << 7) * g_ScratchPadHalves) >> 3);
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + ((rcos(*angle) * g_ScratchPadHalves) >> 3);
     count                          = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer       = count;
     if (count == 0x10) {
-        g_BattleEffectBattler->param.tick--;
+        g_BattleEffectBattler->param.timer--;
         Actor_Clear();
     }
 }

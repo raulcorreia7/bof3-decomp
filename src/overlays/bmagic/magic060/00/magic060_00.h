@@ -29,7 +29,7 @@ extern Callback g_BMagicIdentifySquareStepHandlers[];
 /* Advance the effect mode when the effect battler's parameter is `param_value`. */
 #define MAGIC060_ADVANCE_AT_EFFECT_PARAM(param_value) \
     work = (PartyMember*)g_BattleEffectBattler;       \
-    if (work->param.tick == (param_value)) {          \
+    if (work->param.timer == (param_value)) {         \
         SELF(PartyMember)->header.step++;             \
     }
 

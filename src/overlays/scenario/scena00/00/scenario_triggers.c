@@ -31,16 +31,16 @@ MATCH void func_801FB924(void) {
         Area_CellRefreshGrid();
     }
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            counter = &g_ScenarioState.timer_06;
+            counter = &g_ScenarioState.timer;
             if (TIMER_EXPIRED(*counter)) {
                 g_ScriptVars[2] = 0x10;
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
-                *counter             = 60;
-                g_ScenarioState.step = 3;
+                *counter                 = 60;
+                g_ScenarioState.sub_step = 3;
             }
             break;
 
@@ -51,13 +51,13 @@ MATCH void func_801FB924(void) {
         case 3: {
             u16* counter;
 
-            counter = &g_ScenarioState.timer_06;
+            counter = &g_ScenarioState.timer;
             if (*counter != 0) {
                 (*counter)--;
             } else {
-                g_ScriptVars[2]      = 0x11;
-                g_ScenarioState.step = 4;
-                *counter             = 900;
+                g_ScriptVars[2]          = 0x11;
+                g_ScenarioState.sub_step = 4;
+                *counter                 = 900;
             }
             break;
         }
@@ -65,7 +65,7 @@ MATCH void func_801FB924(void) {
         case 4: {
             u16 buttons;
 
-            counter = &g_ScenarioState.timer_06;
+            counter = &g_ScenarioState.timer;
             buttons = g_PadStates[0].pressed;
             (*counter)--;
             if ((buttons & INPUT_DIRECTIONAL) != 0 || *counter == 0) {
@@ -73,8 +73,8 @@ MATCH void func_801FB924(void) {
                 g_ScriptVarsReq.byte = 0;
                 g_ScriptVars[2]      = 0x12;
                 func_801FBE88();
-                *counter             = 900;
-                g_ScenarioState.step = 5;
+                *counter                 = 900;
+                g_ScenarioState.sub_step = 5;
             }
             break;
         }
@@ -108,13 +108,13 @@ MATCH void func_801FB924(void) {
             }
             if (g_ScriptVars[1] >= 31) {
                 g_ScriptVars[2]          = 0x13;
-                g_ScenarioState.step     = 6;
-                g_ScenarioState.timer_06 = 0;
+                g_ScenarioState.sub_step = 6;
+                g_ScenarioState.timer    = 0;
             }
-            timer = &g_ScenarioState.timer_06;
+            timer = &g_ScenarioState.timer;
             if (TIMER_EXPIRED(*timer)) {
-                g_ScriptVars[2]      = 0x13;
-                g_ScenarioState.step = 6;
+                g_ScriptVars[2]          = 0x13;
+                g_ScenarioState.sub_step = 6;
             }
             break;
         }
@@ -140,22 +140,22 @@ MATCH void func_801FB924(void) {
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             if (g_ScriptVars[2] == 0x15) {
-                counter[0]           = 0;
-                counter[1]           = 0;
-                g_ScenarioState.step = 7;
+                counter[0]               = 0;
+                counter[1]               = 0;
+                g_ScenarioState.sub_step = 7;
             }
             break;
         }
 
         case 7:
             if (g_ScriptVars[2] == 0x17) {
-                g_ScenarioState.step = 8;
+                g_ScenarioState.sub_step = 8;
             }
             break;
 
         case 8:
             UI_ModeSet(UI_MODE_FADE_OUT);
-            g_ScenarioState.step = 9;
+            g_ScenarioState.sub_step = 9;
             break;
 
         case 9:
@@ -342,8 +342,8 @@ MATCH static void Scene_ModeIdle_801FC810(void) {
 /* Step trigger: entry_08 of the scenario, called by Area_IsStepBlocked with its handler_x (x >> 16 is compared with the column). */
 MATCH s32 Scene_TestStepTrigger(s32 x) { /* func_801FC818 */
     if ((g_GameAreaId == AREA_ID_DAUNA_MINE_WORKER) && (FIX_INT(x) == 43) && (SYS_TestFlag(g_SceneFlags, 6) != 0)) {
-        g_ScenarioState.state_04 = 7;
-        g_ScenarioState.step     = 0;
+        g_ScenarioState.step     = 7;
+        g_ScenarioState.sub_step = 0;
     }
     if (g_GameAreaId == AREA_ID_DAUNA_MINE_WHELP) {
         if (g_GameCellType == 0) {
@@ -352,8 +352,8 @@ MATCH s32 Scene_TestStepTrigger(s32 x) { /* func_801FC818 */
                     return 0;
                 }
                 Game_SetScriptActive();
-                g_ScenarioState.state_04 = 6;
-                g_ScenarioState.step     = 0;
+                g_ScenarioState.step     = 6;
+                g_ScenarioState.sub_step = 0;
                 return 1;
             }
         }

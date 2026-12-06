@@ -7,12 +7,12 @@ MATCH void Scene_CafeRun(void) {
     u8           index;
     PartyMember* work;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 1;
                 Scene_SetupParty(1);
-                g_ScenarioState.step = 1;
+                g_ScenarioState.sub_step = 1;
             }
             break;
         case 1: {
@@ -24,7 +24,7 @@ MATCH void Scene_CafeRun(void) {
             *progress = 0;
             SND_SeqFadeOut(0, 0, 4, 0x1E);
             SYS_SetFlag(g_SceneFlags, 7);
-            g_ScenarioState.step = 2;
+            g_ScenarioState.sub_step = 2;
             Game_RequestAreaChange(AREA_ID_CAFE, 0x300000, 0x198000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GamePrevSelection = 0x7D;
             break;
@@ -33,27 +33,27 @@ MATCH void Scene_CafeRun(void) {
             if (g_ScriptVars[0] != 5) {
                 break;
             }
-            g_ScenarioState.step = 3;
+            g_ScenarioState.sub_step = 3;
             break;
         case 3:
             if (g_ScriptVars[0] != 9) {
                 break;
             }
-            g_ScenarioState.step = 4;
+            g_ScenarioState.sub_step = 4;
             break;
         case 4:
             if (g_ScriptVars[0] == 3) {
                 Scene_SetupParty(3);
-                g_ScenarioState.step = 2;
+                g_ScenarioState.sub_step = 2;
             } else if (g_ScriptVars[0] == 0x14) {
-                g_ScenarioState.step = 5;
+                g_ScenarioState.sub_step = 5;
             }
             break;
         case 5:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            g_ScenarioState.step = 6;
+            g_ScenarioState.sub_step = 6;
             break;
         case 6: {
             index                       = Actor_FindFreeSpawned();
@@ -70,7 +70,7 @@ MATCH void Scene_CafeRun(void) {
             }
             g_GameState = &g_Game.members[0];
             SELF_SET(&g_Game.members[0]);
-            g_ScenarioState.step = 7;
+            g_ScenarioState.sub_step = 7;
             D_80145FA8 |= 0x40;
             break;
         }
@@ -80,7 +80,7 @@ MATCH void Scene_CafeRun(void) {
             D_80145FA8 &= 0xBF;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             SND_SeqFadeOut(0, 1, 4, 0x1E);
-            g_ScenarioState.step = 9;
+            g_ScenarioState.sub_step = 9;
             break;
         case 9:
             SELF_SET(&g_Game.members[0]);
@@ -94,26 +94,26 @@ MATCH void Scene_CafeRun(void) {
                 work                                                        = SELF(PartyMember);
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x     = work->screen_x.value;
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = work->screen_y.value;
-                g_ScenarioState.step                                        = 0xA;
+                g_ScenarioState.sub_step                                    = 0xA;
             }
             break;
         case 10:
             SND_XAStartStream(6, 1);
-            g_ScenarioState.step = 0xB;
+            g_ScenarioState.sub_step = 0xB;
             break;
         case 11:
             if ((SND_XAIsIdle() & BYTE_MASK) == 0) {
                 break;
             }
             UI_MessageStartArea(MSG_SCENA11_040);
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 0xC;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 0xC;
             break;
         case 12:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            g_ScenarioState.step = 0xD;
+            g_ScenarioState.sub_step = 0xD;
             Game_RequestAreaChange(AREA_ID_CAFE, 0x2E8000, 0x178000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             g_GamePrevSelection = 0x7C;
             break;
@@ -122,8 +122,8 @@ MATCH void Scene_CafeRun(void) {
                 break;
             }
             Game_ClearScriptActive();
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
         case 0xF:
             g_GameState = &g_Game.members[0];
@@ -131,18 +131,18 @@ MATCH void Scene_CafeRun(void) {
             D_80145FA8 &= 0xBF;
             SND_SeqFadeOut(0, 1, 4, 0x1E);
             Scene_SetupParty(5);
-            g_ScenarioState.step = 0x10;
+            g_ScenarioState.sub_step = 0x10;
             break;
         case 0x10:
             SND_XAStartStream(5, 1);
-            g_ScenarioState.step = 0x11;
+            g_ScenarioState.sub_step = 0x11;
             break;
         case 0x11:
             if ((SND_XAIsIdle() & BYTE_MASK) == 0) {
                 break;
             }
-            g_ScriptVars[0]      = 2;
-            g_ScenarioState.step = 0x12;
+            g_ScriptVars[0]          = 2;
+            g_ScenarioState.sub_step = 0x12;
             break;
         case 0x12: {
             u8* progress = &g_ScriptVars[0];
@@ -150,8 +150,8 @@ MATCH void Scene_CafeRun(void) {
             if (*progress != 5) {
                 break;
             }
-            *progress            = 0;
-            g_ScenarioState.step = 0x13;
+            *progress                = 0;
+            g_ScenarioState.sub_step = 0x13;
             SYS_SetFlag(g_SceneFlags, 8);
             Game_RequestAreaChange(AREA_ID_CAFE, 0x2E8000, 0x178000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
             g_GamePrevSelection = 0x7C;
@@ -165,29 +165,29 @@ MATCH void Scene_CafeRun(void) {
                 strncpy((char*)g_TextVariables[0], (char*)Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_VINEGAR), 12);
                 D_801490E4[0] = 0;
                 UI_MessageStartArea(MSG_SCENA11_051);
-                g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-                g_ScenarioState.step = 0x14;
+                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_ScenarioState.sub_step = 0x14;
             } else {
                 UI_MessageStartArea(MSG_SCENA11_050);
                 g_GameStateIndex = GAME_REQUEST_MESSAGE;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-                g_ScenarioState.step = 0x14;
+                g_ScenarioState.sub_step = 0x14;
             }
             break;
         case 0x14:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            g_ScriptVars[0]      = 2;
-            g_ScenarioState.step = 0x16;
+            g_ScriptVars[0]          = 2;
+            g_ScenarioState.sub_step = 0x16;
             break;
         case 0x16:
             if (g_ScriptVars[0] != 3) {
                 break;
             }
             Game_ClearScriptActive();
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
         case 0x28: {
             u8* progress;
@@ -199,12 +199,12 @@ MATCH void Scene_CafeRun(void) {
             if (*progress == 0xFF) {
                 Game_ClearScriptActive();
                 *progress                = 0;
+                g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 0;
             } else {
                 *progress = 0;
                 Scene_SetupParty(9);
-                g_ScenarioState.step = 0x29;
+                g_ScenarioState.sub_step = 0x29;
             }
             break;
         }
@@ -214,8 +214,8 @@ MATCH void Scene_CafeRun(void) {
             if (*progress != 1) {
                 break;
             }
-            *progress            = 0;
-            g_ScenarioState.step = 0x2A;
+            *progress                = 0;
+            g_ScenarioState.sub_step = 0x2A;
             SND_SeqFadeOut(0, 0, 4, 0x1E);
             Game_RequestAreaChange(AREA_ID_CAFE, 0x300000, 0x198000, 0x88);
             g_GamePrevSelection = 0x7D;
@@ -224,9 +224,9 @@ MATCH void Scene_CafeRun(void) {
         case 0x2A:
             if (g_ScriptVars[0] == 3) {
                 Scene_SetupParty(3);
-                g_ScenarioState.step = 2;
+                g_ScenarioState.sub_step = 2;
             } else if (g_ScriptVars[0] == 0x14) {
-                g_ScenarioState.step = 5;
+                g_ScenarioState.sub_step = 5;
             }
             break;
     }

@@ -534,7 +534,7 @@ MATCH void func_801D8680(void) {
     FAKE_USE(flag_value);
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 1;
     task                                           = (MenuPanelTask*)&panel[0x76];
-    g_UIPanelTasks[18].v.work[4]                   = flag_value;
+    g_UIPanelTasks[18].v.vars[4]                   = flag_value;
     g_UIPanelTasks[16].v.abilities.cursor          = flag_value;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx = g_UIPanelTasks[18].pos.vx + 5;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy = (u16)(g_UIPanelTasks[18].pos.vy + (g_UIPanelTasks[18].v.commands.selected * 16 + 26));
@@ -557,7 +557,7 @@ MATCH void func_801D8680(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         row_index = (u8)at_end;
         rows      = D_801EC4A4;
-        entry     = (rows + row_index * 6 + task->v.work[3])[1];
+        entry     = (rows + row_index * 6 + task->v.vars[3])[1];
         if (entry != 0) {
             func_801D9304(entry);
             return;
@@ -592,7 +592,7 @@ MATCH void Menu_ReorderSkills(void) {
     u8*         flag;
 
     Menu_DrawClutStrip(g_WindowClut);
-    flag                                                      = &g_UIPanelTasks[18].v.work[4];
+    flag                                                      = &g_UIPanelTasks[18].v.vars[4];
     *flag                                                     = 0;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active            = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx            = g_UIPanelTasks[16].pos.vx + 7;

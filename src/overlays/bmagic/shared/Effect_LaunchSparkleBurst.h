@@ -16,9 +16,9 @@
         SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;                                                                     \
         SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed;                                                                     \
         Battle_ProjectRange();                                                                                                     \
-        SELF(PartyMember)->param.tick = 0;                                                                                         \
-        SELF(PartyMember)->arg.count  = 8;                                                                                         \
-        SELF(PartyMember)->timer      = 0;                                                                                         \
+        SELF(PartyMember)->param.timer = 0;                                                                                        \
+        SELF(PartyMember)->arg.count   = 8;                                                                                        \
+        SELF(PartyMember)->timer       = 0;                                                                                        \
         SELF(PartyMember)->header.step += 1;                                                                                       \
         for (i = 0; i < EFFECT_SPARKLE_COUNTS[g_BattleEffectBattler->pick.variant]; i++) {                                         \
             slot = BMagic_AllocEffect();                                                                                           \
@@ -30,7 +30,7 @@
                 BMAGIC_EFFECT_SLOTS[slot].unk_04      = g_BattleEffectBattler->pick.variant;                                       \
                 BMAGIC_EFFECT_SLOTS[slot].unk_07      = i;                                                                         \
                 BMAGIC_EFFECT_SLOTS[slot].timer_05    = EFFECT_SPARKLE_DELAYS[g_BattleEffectBattler->pick.variant] * (i >> 2) + 1; \
-                SELF(PartyMember)->param.tick += 1;                                                                                \
+                SELF(PartyMember)->param.timer += 1;                                                                               \
             }                                                                                                                      \
         }                                                                                                                          \
     }

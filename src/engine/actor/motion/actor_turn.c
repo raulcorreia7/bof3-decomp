@@ -42,7 +42,7 @@ MATCH void Actor_RunTurn(Actor* entity) {
     target  = entity->unk_79;
     current = SELF(Actor)->direction;
     if (target == current) {
-        SELF(Actor)->header.mode = SELF(Actor)->work[0];
+        SELF(Actor)->header.mode = SELF(Actor)->vars[0];
         if (!(SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET)) {
             if ((Actor_IsAheadBlocked(entity) & BYTE_MASK) != 0u) {
                 SELF(Actor)->direction &= 7u;

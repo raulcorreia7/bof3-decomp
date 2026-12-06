@@ -128,7 +128,7 @@ MATCH static void Area_ZubloRingStart(void) {
     work->vel.x            = x;
     work->vel.y            = y;
     work->vel.z            = z;
-    work->vars[1]          = z;
+    work->args[1]          = z;
     work2->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
 }

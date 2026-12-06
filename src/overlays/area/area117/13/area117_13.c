@@ -356,19 +356,19 @@ MATCH void func_801F41D8(void) {
             g_GameState = record;
             SELF_SET(record);
             if ((bounds = func_801F4110((u8)index)) == 0xFF) {
-                if (((saved->param.work >> index) & 1) != 0) {
-                    saved->param.work &= ~BIT(index);
+                if (((saved->param.vars >> index) & 1) != 0) {
+                    saved->param.vars &= ~BIT(index);
                     g_AreaWalkFlags &= ~BIT(index);
                 }
                 goto next_record;
             }
-            if (((saved->param.work >> index) & 1) == 0) {
+            if (((saved->param.vars >> index) & 1) == 0) {
                 if ((((g_GameFlags | g_AreaWalkFlags) >> index) & 1) != 0) {
                     goto next_record;
                 }
                 g_GameState->u.field.counter.unsigned_value = 2;
                 SELF(PartyMember)->arg.count                = 0;
-                saved->param.work |= BIT(index);
+                saved->param.vars |= BIT(index);
                 g_AreaWalkFlags |= BIT(index);
                 SELF(PartyMember)->facing = D_801F5590[bounds * 6];
                 if (SYS_TestFlag(g_SceneEventFlags, D_801F5591[bounds * 6]) != 0) {
@@ -389,9 +389,9 @@ MATCH void func_801F41D8(void) {
                 }
                 if (SELF(PartyMember)->facing != type) {
                     SELF(PartyMember)->facing    = type;
-                    SELF(PartyMember)->work[0]   = -SELF(PartyMember)->work[0];
-                    SELF(PartyMember)->work[1]   = -SELF(PartyMember)->work[1];
-                    SELF(PartyMember)->work[2]   = -SELF(PartyMember)->work[2];
+                    SELF(PartyMember)->vars[0]   = -SELF(PartyMember)->vars[0];
+                    SELF(PartyMember)->vars[1]   = -SELF(PartyMember)->vars[1];
+                    SELF(PartyMember)->vars[2]   = -SELF(PartyMember)->vars[2];
                     SELF(PartyMember)->arg.count = 8 - SELF(PartyMember)->arg.count;
                 }
             }

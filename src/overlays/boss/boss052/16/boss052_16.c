@@ -26,7 +26,7 @@ MATCH void Boss_StartDeath(void) {
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     ACTOR_SET_MODE(3);
     SELF(Actor)->header.step = 0;
-    SELF(Actor)->work[0]     = 0;
+    SELF(Actor)->vars[0]     = 0;
 }
 
 /* func_800C1984 */
@@ -80,7 +80,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
         BOSS_SEND_PARTY_TO_ENDING_POSE(0)
         BOSS_SEND_PARTY_TO_ENDING_POSE(1)
         BOSS_SEND_PARTY_TO_ENDING_POSE(2)
-        g_ScenarioState.step = 0x1A;
+        g_ScenarioState.sub_step = 0x1A;
         Battle_EndVictory();
         return;
     }

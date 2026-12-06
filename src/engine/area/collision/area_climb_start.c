@@ -53,7 +53,7 @@ MATCH s32 Area_ClimbMountApproach(void) {
         Actor_Move();
         actor_b = SELF(Actor);
         if (actor_b->timer == actor_b->counter) {
-            slot                                            = actor_b->work[2];
+            slot                                            = actor_b->vars[2];
             g_GfxPalettePending                             = 1;
             *(u16*)(MEM_PTR(u8, 0x8003963Eu) + (slot << 6)) = 0;
         }
@@ -134,7 +134,7 @@ MATCH s32 Area_ClimbMountLower(void) {
         landed = 1;
     }
 
-    if (SELF(Actor)->work[2] == 0 && !((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE))) {
+    if (SELF(Actor)->vars[2] == 0 && !((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE))) {
         Area_ScrollAdvance((s16)COORD_INT(SELF(Actor)->pos.z));
     }
     if (!(g_FrameCount & 0x3)) {
@@ -152,7 +152,7 @@ MATCH void Area_ClimbDismountBegin(void) {
     s32    animation;
 
     actor                                           = SELF(Actor);
-    slot                                            = actor->work[2];
+    slot                                            = actor->vars[2];
     g_GfxPalettePending                             = 1;
     *(u16*)(MEM_PTR(u8, 0x8003963Eu) + (slot << 6)) = 0;
     facing                                          = actor->direction;
@@ -195,7 +195,7 @@ MATCH s32 Area_ClimbDismountRise(void) {
         done = 1;
         Script_Request(animation);
     }
-    if ((SELF(Actor)->work[2] == 0) && !((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE))) {
+    if ((SELF(Actor)->vars[2] == 0) && !((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE))) {
         Area_ScrollAdvance(COORD_INT(SELF(Actor)->pos.z));
     }
     if (!(g_FrameCount & 0x3)) {
@@ -244,15 +244,15 @@ MATCH s32 Area_ClimbDismountExit(void) {
         g_Game.current->u.field.mode.unsigned_value = 0;
         SELF(Actor)->header.mode                    = 1;
         ACTOR_CLEAR_STEP();
-        SELF(Actor)->work[0] = 0;
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[0] = 0;
+        SELF(Actor)->vars[1] = 0;
         return 1;
     }
     actor->timer = (frames - 1);
     Actor_Move();
     actor_b = SELF(Actor);
     if (actor_b->timer == actor_b->counter) {
-        GFX_PaletteLoad(((actor_b->work[2] << 6) + GAME_PALETTE_STAGE), 0);
+        GFX_PaletteLoad(((actor_b->vars[2] << 6) + GAME_PALETTE_STAGE), 0);
     }
     Script_AnimStepLoop();
     return 0;
@@ -309,7 +309,7 @@ MATCH void Area_ClimbDown(void) {
     if ((s16)COORD_INT(SELF(Actor)->pos.z) < ground) {
         COORD_INT(SELF(Actor)->pos.z) = (u16)ground;
         Script_Select(SELF(Actor)->direction);
-        GFX_PaletteLoad(GAME_PALETTE_STAGE + SELF(Actor)->work[2] * 0x40u, 0);
+        GFX_PaletteLoad(GAME_PALETTE_STAGE + SELF(Actor)->vars[2] * 0x40u, 0);
         g_Game.current->u.field.mode.unsigned_value = 0;
         SELF(Actor)->header.mode                    = 1;
         ACTOR_CLEAR_STEP();
@@ -332,11 +332,11 @@ MATCH void Area_ClimbJumpOff(void) {
         animation = 58;
     }
     Script_Request(animation);
-    GFX_PaletteLoad((SELF(Actor)->work[2] << 6) + GAME_PALETTE_STAGE, 0);
+    GFX_PaletteLoad((SELF(Actor)->vars[2] << 6) + GAME_PALETTE_STAGE, 0);
     Actor_ClearVelocity();
     actor_b                  = SELF(Actor);
     actor_b->gravity         = -8;
     actor_b->header.mode     = 2;
     SELF(Actor)->header.step = PARTY_MOVE_STEP_JUMP;
-    SELF(Actor)->work[0]     = PARTY_JUMP_STEP_FALL;
+    SELF(Actor)->vars[0]     = PARTY_JUMP_STEP_FALL;
 }

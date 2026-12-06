@@ -10,8 +10,8 @@
     u8     timer;                                \
                                                  \
     work        = g_Self;                        \
-    work->vel.x = work->vel.x ADD work->vars[0]; \
-    work->vel.y = work->vel.y ADD work->vars[1]; \
+    work->vel.x = work->vel.x ADD work->args[0]; \
+    work->vel.y = work->vel.y ADD work->args[1]; \
     work->vel.z = work->vel.z ADD work->gravity; \
                                                  \
     Camera_SetMatrix(&matrix);                   \

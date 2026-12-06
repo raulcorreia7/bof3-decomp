@@ -3,12 +3,12 @@ MATCH void Effect_RiseUntilTimerZero(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer;
 
-    member->work[2] += 0x20;
+    member->vars[2] += 0x20;
 
     timer             = member->arg.count - 1;
     member->arg.count = timer;
     if (timer == 0) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

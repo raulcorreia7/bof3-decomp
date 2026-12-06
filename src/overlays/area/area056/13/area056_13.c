@@ -203,7 +203,7 @@ MATCH static void func_801F32C8(void) {
     height                  = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     actor                   = SELF(Actor);
     COORD_INT(actor->pos.z) = height + 0x7D0;
-    actor->work[1]          = 1;
+    actor->vars[1]          = 1;
     actor->vel.x            = 0;
     actor->vel.y            = 0;
     actor->vel.z            = 0;
@@ -224,9 +224,9 @@ MATCH static void func_801F3354(void) {
         COORD_INT(SELF(Actor)->pos.z) = landing_height;
         SELF(Actor)->vel.z            = 0;
         SELF(Actor)->gravity          = 0;
-        SELF(Actor)->work[1]          = 2;
+        SELF(Actor)->vars[1]          = 2;
     }
-    if ((SELF(Actor)->work[2] == 0) && (((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0)) {
+    if ((SELF(Actor)->vars[2] == 0) && (((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0)) {
         Area_ScrollAdvance(COORD_INT(SELF(Actor)->pos.z));
     }
     g_Game.current->u.field.unk_122 -= 2;
@@ -234,7 +234,7 @@ MATCH static void func_801F3354(void) {
 
 MATCH void func_801F3440(void) {
     g_AreaWalkFlags &= 0xFDFF;
-    SELF(Actor)->work[1] = 0;
+    SELF(Actor)->vars[1] = 0;
 }
 
 /* func_801F3464 */

@@ -10,7 +10,7 @@ static void BMagic_HypnotizeDrawRays(void);
 /* func_801EEC04 */
 MATCH static void BMagic_HypnotizeTask(void) {
     Callback handlers[2] = {func_801EEC5C, func_801EED1C};
-    SYS_DISPATCH_TASK(handlers, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
 MATCH static void func_801EEC5C(void) {
@@ -24,7 +24,7 @@ MATCH static void func_801EEC5C(void) {
     g_BattleEffects[slot].pos.x.fixed  = src->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed  = src->pos.y.fixed;
     g_BattleEffects[slot].pos.z        = src->pos.z;
-    SELF(PartyMember)->param.tick      = 0;
+    SELF(PartyMember)->param.timer     = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -48,15 +48,15 @@ MATCH static void BMagic_HypnotizeChildInit(void) {
     PartyMember* battler;
     u32          slot;
 
-    SELF(PartyMember)->work[0] = 0x20000;
-    SELF(PartyMember)->work[1] = 0;
+    SELF(PartyMember)->vars[0] = 0x20000;
+    SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + 0xC0;
-    SELF(PartyMember)->work[3]          = SELF(PartyMember)->pos.x.fixed;
-    SELF(PartyMember)->work[4]          = SELF(PartyMember)->pos.y.fixed;
-    SELF(PartyMember)->work[5]          = SELF(PartyMember)->pos.z.fixed;
+    SELF(PartyMember)->vars[3]          = SELF(PartyMember)->pos.x.fixed;
+    SELF(PartyMember)->vars[4]          = SELF(PartyMember)->pos.y.fixed;
+    SELF(PartyMember)->vars[5]          = SELF(PartyMember)->pos.z.fixed;
     slot                                = g_Battle.active_battler;
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
         battler = &g_Game.members[slot];
@@ -66,7 +66,7 @@ MATCH static void BMagic_HypnotizeChildInit(void) {
     SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed + TO_COORD(192);
-    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
@@ -78,12 +78,12 @@ MATCH static void BMagic_HypnotizeChildFly(void) {
     s32 vec[4];
 
     SELF(PartyMember)->timer += 1;
-    vec[0] = (SELF(PartyMember)->work[3] >> 9) - AREA_CELL_ORIGIN;
-    vec[1] = (SELF(PartyMember)->work[4] >> 9) - AREA_CELL_ORIGIN;
-    vec[2] = SELF(PartyMember)->work[5] >> 0x11;
+    vec[0] = (SELF(PartyMember)->vars[3] >> 9) - AREA_CELL_ORIGIN;
+    vec[1] = (SELF(PartyMember)->vars[4] >> 9) - AREA_CELL_ORIGIN;
+    vec[2] = SELF(PartyMember)->vars[5] >> 0x11;
     /* The retail build passes the never-written slot after the vector. */
     Battle_StepRangeToward(vec[0], vec[1], vec[2], vec[3], 0x20);
-    if (func_800AF6B8(SELF(PartyMember)->work[3], SELF(PartyMember)->work[4], SELF(PartyMember)->work[5], 0x8000) != 0) {
+    if (func_800AF6B8(SELF(PartyMember)->vars[3], SELF(PartyMember)->vars[4], SELF(PartyMember)->vars[5], 0x8000) != 0) {
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -121,7 +121,7 @@ MATCH static void BMagic_HypnotizeChildEnd(void) {
     timer_next               = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer = timer_next;
     if ((timer_next & BYTE_MASK) == 0x80) {
-        g_BattleEffectBattler->param.tick = 0xFF;
+        g_BattleEffectBattler->param.timer = 0xFF;
         Effect_Reset();
     }
 }

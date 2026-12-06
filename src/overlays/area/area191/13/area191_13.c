@@ -40,7 +40,7 @@ MATCH static void Area_DesertCampTintWaitMessage(void) {
     u8* state;
 
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-        state                    = &g_ScenarioState.step;
+        state                    = &g_ScenarioState.sub_step;
         *state                   = *state + 1;
         SELF(Actor)->header.mode = 3;
     }
@@ -69,11 +69,11 @@ MATCH static void Area_AnswerPickRecordPair(void) {
 
     record = g_ScriptWorkRecord;
     MESSAGE_REQUEST_CLEAR();
-    record->vars[0] = D_801F41D0[g_UIMessageChoice * 2];
+    record->args[0] = D_801F41D0[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection byte after the 0x18 store; the
      * compiler keeps the first load without a barrier (pure-C best 0x48/0x58). */
     FAKE_BARRIER();
-    record->vars[1] = D_801F41D1[g_UIMessageChoice * 2];
+    record->args[1] = D_801F41D1[g_UIMessageChoice * 2];
 }
 
 /* func_801F2FEC */
@@ -95,8 +95,8 @@ MATCH static void Area_AnswerBreakCamp(void) {
         Scene_StartEvent(0x35, 0x1E);
     } else if (g_UIMessageChoice == 2) {
         Game_SetScriptActive();
-        g_ScenarioState.state_04 = 1;
-        g_ScenarioState.step     = 0x14;
+        g_ScenarioState.step     = 1;
+        g_ScenarioState.sub_step = 0x14;
     }
 }
 
@@ -114,13 +114,13 @@ MATCH static void func_801F3130(void) {
     work->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     work = g_CurrentActor;
     work->unk_7E++;
-    g_ScenarioState.state_04 = 2;
-    g_ScenarioState.step     = 0x19;
+    g_ScenarioState.step     = 2;
+    g_ScenarioState.sub_step = 0x19;
 }
 
 /* func_801F31A0 */
 MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F41D0 + 0xC, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(D_801F41D0 + 0xC, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F31E4(void) {
@@ -132,7 +132,7 @@ MATCH void func_801F31E4(void) {
     SELF(Actor)->tint.bytes.rgb.r = 0x50;
     SELF(Actor)->tint.bytes.rgb.g = 0x3C;
     SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->work[1]          = 1;
+    SELF(Actor)->vars[1]          = 1;
     g_ScriptState->cursor -= 2;
 }
 
@@ -159,7 +159,7 @@ MATCH static void func_801F3278(void) {
     scratch->scale.y     = spin + 0x2000;
 
     if ((check->counter & 0x3) == 0) {
-        check->work[1] = 2;
+        check->vars[1] = 2;
     }
 
     /* FAKE: retail splits the last re-read across the copy so the row stays
@@ -167,7 +167,7 @@ MATCH static void func_801F3278(void) {
     actor   = SELF(Actor);
     scratch = actor;
     if (scratch->counter == 0) {
-        actor->work[1] = 0;
+        actor->vars[1] = 0;
     } else {
         g_ScriptState->cursor -= 2;
     }
@@ -196,7 +196,7 @@ MATCH static void func_801F3320(void) {
     scratch->scale.y     = spin - 0x2000;
 
     if ((check->counter & 0x3) == 0) {
-        check->work[1] = 1;
+        check->vars[1] = 1;
     }
 
     /* FAKE: retail splits the last re-read across the copy so the row stays
@@ -204,7 +204,7 @@ MATCH static void func_801F3320(void) {
     actor   = SELF(Actor);
     scratch = actor;
     if (scratch->counter == 0) {
-        actor->work[1] = 0;
+        actor->vars[1] = 0;
     } else {
         g_ScriptState->cursor -= 2;
     }

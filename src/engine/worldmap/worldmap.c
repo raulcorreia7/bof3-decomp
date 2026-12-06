@@ -90,7 +90,7 @@ MATCH void Actor_ScreenSpriteStart(void) {
     work             = SELF(Actor);
     work->draw_layer = 2;
 
-    if (SELF(Actor)->work[3] == 3) {
+    if (SELF(Actor)->vars[3] == 3) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
         work                     = SELF(Actor);
         work->tint.bytes.flags   = 1;
@@ -110,13 +110,13 @@ MATCH void Actor_ScreenSpriteStart(void) {
         work->timer                   = 16;
     }
 
-    ((void (*)(u8, Actor*))Script_Select)(s_ActorScreenSpriteScripts[SELF(Actor)->work[3]], other);
+    ((void (*)(u8, Actor*))Script_Select)(s_ActorScreenSpriteScripts[SELF(Actor)->vars[3]], other);
 
     SELF(Actor)->header.mode = 1;
 }
 
 MATCH void Actor_ScreenSpriteTypeRun(void) {
-    g_ActorScreenSpriteTypeHandlers[SELF(Actor)->work[3]]();
+    g_ActorScreenSpriteTypeHandlers[SELF(Actor)->vars[3]]();
 }
 
 MATCH void Actor_ScreenSpriteBlink(void) {
@@ -133,7 +133,7 @@ MATCH void Actor_ScreenSpriteBlink(void) {
     Script_AnimStepLoop();
     next = SELF(Actor);
     if ((next->timer & 0x4) != 0) {
-        if (next->work[2] == 6) {
+        if (next->vars[2] == 6) {
             Area_AddActor();
             return;
         }
@@ -151,7 +151,7 @@ MATCH void Actor_ScreenSpritePlayOnce(void) {
     }
 
     next = SELF(Actor);
-    if (next->work[2] == 6) {
+    if (next->vars[2] == 6) {
         Area_AddActor();
         return;
     }
@@ -171,7 +171,7 @@ MATCH void Actor_ScreenSpriteFade(void) {
     SELF(Actor)->tint.bytes.rgb.b -= 6;
     Script_AnimStepLoop();
     actor = SELF(Actor);
-    if (actor->work[2] == 6) {
+    if (actor->vars[2] == 6) {
         if ((actor->timer & 0x1) != 0) {
             actor->screen_y++;
         }
@@ -201,7 +201,7 @@ MATCH void Actor_ScreenSpriteDriftRun(void) {
 MATCH void Actor_ScreenSpriteDriftTypeRun(void) {
     Actor* work;
 
-    g_ActorScreenSpriteDriftTypeHandlers[SELF(Actor)->work[3]]();
+    g_ActorScreenSpriteDriftTypeHandlers[SELF(Actor)->vars[3]]();
 
     work = SELF(Actor);
     work->screen_x += work->vel.x;

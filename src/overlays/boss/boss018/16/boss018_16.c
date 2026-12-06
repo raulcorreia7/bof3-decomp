@@ -57,7 +57,7 @@ MATCH void Boss_DoNothing_800C19E0(void) {
 
 /* func_800C19E8 */
 MATCH void func_800C19E8(void) {
-    SYS_DISPATCH_TASK(D_800C2CE8, 1, g_Self);
+    SYS_DISPATCH_TASK(D_800C2CE8, mode, g_Self);
 }
 
 MATCH static void func_800C1A2C(void) {
@@ -105,7 +105,7 @@ MATCH void Boss_DoNothing_800C1B7C(void) {
 
 /* func_800C1B84 */
 MATCH static void Boss_RunMode2(void) {
-    SYS_DISPATCH_TASK(D_800C2D24, 1, g_Self);
+    SYS_DISPATCH_TASK(D_800C2D24, mode, g_Self);
 }
 
 MATCH static void func_800C1BC8(void) {
@@ -142,7 +142,7 @@ MATCH void Boss_DoNothing_800C1CD0(void) {
 }
 
 MATCH void func_800C1CD8(void) {
-    if (SELF(Actor)->work[2] == 4) {
+    if (SELF(Actor)->vars[2] == 4) {
         if (SYS_TestFlag(g_SceneFlags, 52)) {
             g_BattleCurrentEnemy->script = D_800C2C68;
         } else {
@@ -180,7 +180,7 @@ MATCH void func_800C1DC4(void) {
 
 /* func_800C1EE4 */
 MATCH static void Boss_RunStep_800C1EE4(void) {
-    SYS_DISPATCH_TASK(D_800C2D94, 2, g_Self);
+    SYS_DISPATCH_TASK(D_800C2D94, step, g_Self);
 }
 
 MATCH static void func_800C1F28(void) {
@@ -195,8 +195,8 @@ MATCH static void func_800C1F28(void) {
     COORD_INT(g_Game.members[0].pos.z) = Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     ACTOR_SET_MODE(3);
-    SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->sub.step    = 0;
+    SELF(PartyMember)->header.step  = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
 }
 
 /* func_800C1FF8 */
@@ -253,9 +253,9 @@ MATCH static void Boss_ChooseBattleEnding(void) {
         goto block_4;
     }
     if (g_Battle.boss_flags & 0x2) {
-        g_ScenarioState.step = 0x1A;
+        g_ScenarioState.sub_step = 0x1A;
     } else {
-        g_ScenarioState.step = 0x1B;
+        g_ScenarioState.sub_step = 0x1B;
     }
     Battle_EndVictory();
     goto block_11;
@@ -280,7 +280,7 @@ block_9:
     Boss_SetCharacterId();
     next_step = 0x1C;
 block_10:
-    g_ScenarioState.step = next_step;
+    g_ScenarioState.sub_step = next_step;
     Battle_EndToArea();
 block_11:
     D_801FD702 = D_801EB7DC;
@@ -317,9 +317,9 @@ MATCH static void Boss_ChooseBattleEndingSet2(void) {
         goto block_4;
     }
     if (g_Battle.boss_flags & 0x2) {
-        g_ScenarioState.step = 0x1A;
+        g_ScenarioState.sub_step = 0x1A;
     } else {
-        g_ScenarioState.step = 0x23;
+        g_ScenarioState.sub_step = 0x23;
     }
     Battle_EndVictory();
     goto block_11;
@@ -344,7 +344,7 @@ block_9:
     Boss_SetCharacterId();
     next_step = 0x1C;
 block_10:
-    g_ScenarioState.step = next_step;
+    g_ScenarioState.sub_step = next_step;
     Battle_EndToArea();
 block_11:
     D_801FD702 = D_801EB7DC;
@@ -381,9 +381,9 @@ MATCH static void Boss_ChooseBattleEndingSet3(void) {
         goto block_4;
     }
     if (g_Battle.boss_flags & 0x2) {
-        g_ScenarioState.step = 0x1A;
+        g_ScenarioState.sub_step = 0x1A;
     } else {
-        g_ScenarioState.step = 0x29;
+        g_ScenarioState.sub_step = 0x29;
     }
     Battle_EndVictory();
     goto block_11;
@@ -406,7 +406,7 @@ block_8:
 block_9:
     step = 0x1C;
 block_10:
-    g_ScenarioState.step = step;
+    g_ScenarioState.sub_step = step;
     Boss_SetCharacterId();
     Battle_EndToArea();
 block_11:

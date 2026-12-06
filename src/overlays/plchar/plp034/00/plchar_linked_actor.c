@@ -22,7 +22,7 @@ MATCH s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y) {
 
 /* func_801CFC38 */
 MATCH void PlChar_RunFacingTurnSubMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharFacingTurnSubModeHandlers, 3, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharFacingTurnSubModeHandlers, sub_step, g_Self);
 }
 
 MATCH void func_801CFC7C(void) {
@@ -30,7 +30,7 @@ MATCH void func_801CFC7C(void) {
     ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
     Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & BYTE_MASK);
     SELF(Actor)->counter = 8;
-    SELF(Actor)->work[0] = 1;
+    SELF(Actor)->vars[0] = 1;
 }
 
 #include "overlays/plchar/shared/PlChar_UpdateLinkedFacing.h"

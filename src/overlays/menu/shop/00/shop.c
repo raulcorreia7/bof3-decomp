@@ -312,29 +312,33 @@ MATCH void Shop_BuyChooseItem(void) {
 }
 
 /* func_801D1A90 */
-#ifdef NON_MATCHING
-NON_MATCHING void Shop_BuyChooseCount(void) {
-    s32                     buttons;
-    u8                      cursor;
-    volatile MenuPanelTask* panel;
-    MenuPanelTask*          prev;
+MATCH void Shop_BuyChooseCount(void) {
+    s32            buttons;
+    u8             cursor;
+    MenuPanelTask* panel;
+    /* FAKE: retail holds the copied x and the price percent in a0; one pinned local keeps the percent store behind the y store. */
+    FAKE_REG(u16, value, "a0");
+    /* FAKE: retail holds the copied y in v0; the pin keeps its read ahead of the percent read. */
+    FAKE_REG(u16, y, "v0");
 
     panel         = &g_UIPanelTasks[9];
-    prev          = &g_UIPanelTasks[8];
     panel->active = 1;
-    /* FAKE: block boundary keeps the panel rereads relative to the held base; pure C best 40 rows. */
-    FAKE_ORDER_FENCE();
-    D_80148475 = 7;
-    D_80148476 = 8;
-    D_80148478 = prev->pos.vx;
-    D_8014845A = 1;
-    D_8014847F = g_ShopStockIndex;
-    D_80148480 = g_ShopItemCount;
-    D_80148494 = D_8018E7CC;
-    D_8014847A = prev->pos.vy + 0x2D;
-    D_8014847E = g_ShopPricePercent;
-    D_80148628 = prev->pos.vx + 4;
-    D_8014862A = prev->pos.vy + 0x33;
+    D_80148475    = 7;
+    /* FAKE: hides the base from cse so the slot-8 reads stay relative to it, as retail. */
+    FAKE_OPAQUE(panel);
+    D_8014847F                       = g_ShopStockIndex;
+    value                            = panel[-1].pos.vx;
+    g_UIPanelTasks[9].pos.vx         = value;
+    D_80148480                       = g_ShopItemCount;
+    D_80148494                       = D_8018E7CC;
+    g_UIPanelTasks[9].mode           = 8;
+    g_UIPanelTasks[8].v.stock.dimmed = 1;
+    y                                = panel[-1].pos.vy;
+    g_UIPanelTasks[9].pos.vy         = y + 0x2D;
+    value                            = g_ShopPricePercent;
+    g_UIPanelTasks[9].v.buy.percent  = value;
+    D_80148628                       = panel[-1].pos.vx + 4;
+    D_8014862A                       = panel[-1].pos.vy + 0x33;
 
     D_80148340 = g_ShopItemCount != 0 ? 0x48 : 0x4E;
     buttons    = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
@@ -380,10 +384,6 @@ NON_MATCHING void Shop_BuyChooseCount(void) {
         g_MenuStep.state -= 1;
     }
 }
-
-#else
-INCLUDE_ASM(Shop_BuyChooseCount);
-#endif
 
 /* func_801D1D60 */
 MATCH void Shop_BuyConfirm(void) {

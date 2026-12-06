@@ -168,7 +168,7 @@ MATCH void Area_RunStep(void) {
 
 /* func_801F36C4 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[0]);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->vars[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
@@ -180,7 +180,7 @@ MATCH static void Area_HUDBoxSlideIn(void) {
     actor = SELF(Actor);
     actor->screen_y -= 0xA;
     if (actor->screen_y < 0xC9) {
-        actor->work[0]++;
+        actor->vars[0]++;
     }
 
     if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
@@ -193,7 +193,7 @@ MATCH static void Area_HUDBoxSlideIn(void) {
         goto done; /* skips the forced write: panel `0x5C` draws next */
     }
 force:
-    SELF(Actor)->work[0] = 3;
+    SELF(Actor)->vars[0] = 3;
 done:
     func_801F40FC(92, SELF(Actor)->screen_y);
 }
@@ -221,7 +221,7 @@ MATCH static void Area_HUDBoxHold(void) {
         goto done; /* skips the advance: panel `0x5C` draws next */
     }
 bump:
-    SELF(Actor)->work[0]++;
+    SELF(Actor)->vars[0]++;
 done:
     func_801F40FC(92, SELF(Actor)->screen_y);
 }
@@ -234,11 +234,11 @@ MATCH static void Area_HUDBoxSlideOut(void) {
     actor = SELF(Actor);
     actor->screen_y += 0xA;
     if (actor->screen_y >= 0xF0) {
-        actor->work[0] = 0;
+        actor->vars[0] = 0;
     }
     if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
         armed                = 1;
-        SELF(Actor)->work[0] = armed;
+        SELF(Actor)->vars[0] = armed;
     }
     func_801F40FC(92, SELF(Actor)->screen_y);
 }

@@ -4,8 +4,8 @@
 MATCH static void Fairy_AnswerWaitForNightfall(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
-        g_ScenarioState.step = 2;
+        g_ScenarioState.sub_step = 2;
     } else {
-        g_ScenarioState.step = 3;
+        g_ScenarioState.sub_step = 3;
     }
 }

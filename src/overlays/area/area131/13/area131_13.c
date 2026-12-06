@@ -13,8 +13,8 @@ MATCH static s32 Area_DoNothing(void) {
 MATCH void func_801F2C40(void) {
     if (g_UIMessageChoice == 0) {
         Game_SetScriptActive();
-        g_ScenarioState.state_04                = 7;
-        g_ScenarioState.step                    = 10;
+        g_ScenarioState.step                    = 7;
+        g_ScenarioState.sub_step                = 10;
         g_ScriptVars[0]                         = 0;
         ((u8*)g_ScriptWorkRecord)[1]            = 4;
         ((u8*)g_ScriptWorkRecord)[0x78]         = 2;
@@ -30,9 +30,9 @@ MATCH static void func_801F2CE0(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         Game_SetScriptActive();
-        g_ScenarioState.state_04        = 7;
+        g_ScenarioState.step            = 7;
         g_ScriptVars[0]                 = 0;
-        g_ScenarioState.step            = 0;
+        g_ScenarioState.sub_step        = 0;
         g_ScriptWorkRecord->header.mode = 4;
         g_ScriptWorkRecord->unk_78      = 2;
         g_ScriptWorkRecord->unk_77      = 2;

@@ -5,13 +5,13 @@
 #define EFFECT_TIMER_TICK 1
 #endif
 /* The statements of Effect_TickOnTimerZero; each member declares work and passes the amount the effect timer drops per tick. */
-#define BMAGIC_TICK_ON_TIMER_ZERO(step)                         \
-    work            = g_Self;                                   \
-    work->arg.count = work->arg.count - (step);                 \
-    if (work->arg.count == 0) {                                 \
-        work             = (PartyMember*)g_BattleEffectBattler; \
-        work->param.tick = work->param.tick - 1;                \
-        Effect_Reset();                                         \
+#define BMAGIC_TICK_ON_TIMER_ZERO(step)                          \
+    work            = g_Self;                                    \
+    work->arg.count = work->arg.count - (step);                  \
+    if (work->arg.count == 0) {                                  \
+        work              = (PartyMember*)g_BattleEffectBattler; \
+        work->param.timer = work->param.timer - 1;               \
+        Effect_Reset();                                          \
     }
 
 MATCH void Effect_TickOnTimerZero(void) {

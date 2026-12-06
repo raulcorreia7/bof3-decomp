@@ -77,8 +77,8 @@ MATCH void Battle_ClearEffectSlots(void) {
         g_BattleEffects[n].slot_mode    = 0u;
         g_BattleEffects[n].header.mode  = 0u;
         g_BattleEffects[n].header.step  = 0u;
-        g_BattleEffects[n].sub.work     = 0u;
-        g_BattleEffects[n].pick.work    = 0u;
+        g_BattleEffects[n].sub.vars     = 0u;
+        g_BattleEffects[n].pick.vars    = 0u;
         g_BattleEffects[n].unk_48       = 0u;
         g_BattleEffects[n].unk_5D       = 0u;
         g_BattleEffects[n].unk_5E       = 0u;

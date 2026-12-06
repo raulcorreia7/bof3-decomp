@@ -5,13 +5,13 @@
 /* Runs the ladder transit for the actor's climb direction. */
 MATCH void Party_LadderTransitRun(void) {
     g_Game.current->u.field.mode.unsigned_value = 3;
-    g_PartyLadderTransits[SELF(Actor)->work[0]]();
+    g_PartyLadderTransits[SELF(Actor)->vars[0]]();
 }
 
 /* func_801B790C */
 /* Runs the up-ladder sub-step the actor's unk_04 selects. */
 MATCH void Party_LadderUpRun(void) {
-    Callback handler = g_PartyLadderUpStepHandlers[SELF(Actor)->work[1]];
+    Callback handler = g_PartyLadderUpStepHandlers[SELF(Actor)->vars[1]];
     handler();
 }
 
@@ -22,7 +22,7 @@ MATCH void Party_LadderUpGrab(void) {
 
     Area_ClimbStartGrab();
     actor = SELF(Actor);
-    actor->work[1]++;
+    actor->vars[1]++;
 }
 
 /* func_801B7988 */
@@ -49,16 +49,16 @@ MATCH void Party_LadderUpEnter(void) {
     } else {
         Script_Request(0x3D);
     }
-    if (SELF(Actor)->work[2] != 0) {
+    if (SELF(Actor)->vars[2] != 0) {
         Actor_SetSemiTransparent();
         SELF(Actor)->tint.steps.delta.r = -0x80;
         SELF(Actor)->tint.steps.delta.g = -0x80;
         SELF(Actor)->tint.steps.delta.b = -0x80;
         SELF(Actor)->tint.bytes.flags   = 1;
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-        SELF(Actor)->work[1] = 3;
+        SELF(Actor)->vars[1] = 3;
     } else {
-        SELF(Actor)->work[1] = 4;
+        SELF(Actor)->vars[1] = 4;
     }
 }
 
@@ -72,7 +72,7 @@ MATCH void Party_LadderUpClimb(void) {
     FIELD(u16, g_Self, 0x3Eu) = next;
     if ((s16)next >= Area_HeightRead(D_80146264, D_80146268) - g_AreaClimbHeightOffsets[g_Game.current->chr.character_id]) {
         Area_ClimbDismountBegin();
-        SELF(Actor)->work[1]++;
+        SELF(Actor)->vars[1]++;
     } else {
         Script_AnimStepLoop();
     }
@@ -81,7 +81,7 @@ MATCH void Party_LadderUpClimb(void) {
 /* func_801B7C10 */
 MATCH void Party_LadderUpDismount(void) {
     if (Area_ClimbDismountRise() & BYTE_MASK) {
-        SELF(Actor)->work[1]++;
+        SELF(Actor)->vars[1]++;
     }
 }
 
@@ -89,14 +89,14 @@ MATCH void Party_LadderUpDismount(void) {
 /* Begins stepping off the ladder. */
 MATCH void Party_LadderUpExitBegin(void) {
     if (Area_ClimbDismountExitBegin() & BYTE_MASK) {
-        SELF(Actor)->work[1]++;
+        SELF(Actor)->vars[1]++;
     }
 }
 
 /* func_801B7CA0 */
 /* Steps off the ladder, then clears the entry flag. */
 MATCH void Party_LadderUpExit(void) {
-    if ((Area_ClimbDismountExit() & BYTE_MASK) && (SELF(Actor)->work[2] == 0)) {
+    if ((Area_ClimbDismountExit() & BYTE_MASK) && (SELF(Actor)->vars[2] == 0)) {
         g_AreaWalkFlags &= ~AREA_WALK_ENTRY_ACTIVE;
     }
 }
@@ -104,7 +104,7 @@ MATCH void Party_LadderUpExit(void) {
 /* func_801B7D00 */
 /* Runs the down-ladder sub-step the actor's unk_04 selects. */
 MATCH void Party_LadderDownRun(void) {
-    g_PartyLadderDownStepHandlers[SELF(Actor)->work[1]]();
+    g_PartyLadderDownStepHandlers[SELF(Actor)->vars[1]]();
 }
 
 /* func_801B7D44 */
@@ -112,35 +112,35 @@ MATCH void Party_LadderDownRun(void) {
 MATCH void Party_LadderDownApproachBegin(void) {
     Area_ClimbMountApproachBegin();
     g_AreaWalkFlags |= AREA_WALK_ENTRY_ACTIVE;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
 }
 
 /* func_801B7D84 */
 /* Walks the actor to the ladder top. */
 MATCH void Party_LadderDownApproach(void) {
     if (Area_ClimbMountApproach() & BYTE_MASK) {
-        SELF(Actor)->work[1] = 2;
+        SELF(Actor)->vars[1] = 2;
     }
 }
 
 /* func_801B7DC0 */
 MATCH void Party_LadderDownTurn(void) {
     if (Area_ClimbMountTurn() & BYTE_MASK) {
-        SELF(Actor)->work[1] = 3;
+        SELF(Actor)->vars[1] = 3;
     }
 }
 
 /* func_801B7DFC */
 MATCH void Party_LadderDownTurnWait(void) {
     if (Area_ClimbMountTurnWait() & BYTE_MASK) {
-        SELF(Actor)->work[1] = 4;
+        SELF(Actor)->vars[1] = 4;
     }
 }
 
 /* func_801B7E38 */
 MATCH void Party_LadderDownLower(void) {
     if (Area_ClimbMountLower() & BYTE_MASK) {
-        SELF(Actor)->work[1] = 5;
+        SELF(Actor)->vars[1] = 5;
     }
 }
 
@@ -168,16 +168,16 @@ MATCH void Party_LadderDownEnter(void) {
         script_id = 0x3C;
     }
     Script_Request(script_id);
-    if (SELF(Actor)->work[2] != 0) {
+    if (SELF(Actor)->vars[2] != 0) {
         Actor_SetSemiTransparent();
         SELF(Actor)->tint.steps.delta.r = -0x80;
         SELF(Actor)->tint.steps.delta.g = -0x80;
         SELF(Actor)->tint.steps.delta.b = -0x80;
         SELF(Actor)->tint.bytes.flags   = 1;
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-        SELF(Actor)->work[1] = 7;
+        SELF(Actor)->vars[1] = 7;
     } else {
-        SELF(Actor)->work[1] = 8;
+        SELF(Actor)->vars[1] = 8;
     }
 }
 
@@ -198,7 +198,7 @@ MATCH void Party_LadderDownDescend(void) {
         COORD_INT(store->pos.z) = floor_z;
         SELF(Actor)->counter    = 0;
         Script_Request((SELF(Actor)->direction == FACING_RIGHT) ? 7 : 1);
-        SELF(Actor)->work[1] = 9;
+        SELF(Actor)->vars[1] = 9;
     }
     Script_AnimStepLoop();
 }
@@ -222,15 +222,15 @@ MATCH void Party_LadderDownDismount(void) {
     }
     Script_Request(next_step);
     if (SELF(Actor)->counter == 4) {
-        if (SELF(Actor)->work[2] == 0) {
+        if (SELF(Actor)->vars[2] == 0) {
             g_AreaWalkFlags &= ~AREA_WALK_ENTRY_ACTIVE;
         }
         SELF(Actor)->timer       = 0;
         SELF(Actor)->counter     = 0;
         SELF(Actor)->header.mode = 1;
         ACTOR_CLEAR_STEP();
-        SELF(Actor)->work[0] = 0;
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[0] = 0;
+        SELF(Actor)->vars[1] = 0;
     } else {
         SELF(Actor)->timer = 2;
     }
@@ -240,6 +240,6 @@ MATCH void Party_LadderDownDismount(void) {
 /* Waits for the fade-in to end, then advances the ladder sub-step. */
 MATCH void Party_LadderWaitFadeIn(void) {
     if (Area_StepFadeIn(8) & BYTE_MASK) {
-        SELF(Actor)->work[1]++;
+        SELF(Actor)->vars[1]++;
     }
 }

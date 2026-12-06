@@ -8,9 +8,9 @@
     s32    y;                                                                                                       \
     s32    scaled;                                                                                                  \
     Actor* work;                                                                                                    \
-    scaled      = g_Game.members[0].work[0] * g_Game.members[0].arg.count;                                          \
+    scaled      = g_Game.members[0].vars[0] * g_Game.members[0].arg.count;                                          \
     x           = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);                                                  \
-    y           = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].arg.count); \
+    y           = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].vars[1] * g_Game.members[0].arg.count); \
     work        = g_Self;                                                                                           \
     work->vel.x = x;                                                                                                \
     work->vel.y = y;                                                                                                \

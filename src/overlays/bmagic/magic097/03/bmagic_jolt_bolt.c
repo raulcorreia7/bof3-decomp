@@ -14,7 +14,7 @@ MATCH void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask)
     s32      i;
 
     g_ScratchPad.cells.halves[0] = radius;
-    g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.tick & 0xF) * 256;
+    g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.timer & 0xF) * 256;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 15;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 2;
     g_ScratchPad.cells.halves[6] = band_height - RANDOM_MASK(3);
@@ -24,7 +24,7 @@ MATCH void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask)
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     for (i = 1; i < 18; i++) {
-        g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.tick + i) & 0xF) << 8;
+        g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.timer + i) & 0xF) << 8;
         if RANDOM_MASK (1) {
             g_ScratchPad.cells.halves[0] = radius + (jitter_mask & rand());
         } else {
@@ -123,7 +123,7 @@ MATCH static void func_801EFE04(s16 band_height, s16 radius, u16 jitter_mask) {
     s32      i;
 
     g_ScratchPad.cells.halves[0] = radius / 2;
-    g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.tick & 0xF) * 256;
+    g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.timer & 0xF) * 256;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 15;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 13;
     g_ScratchPadVectors[0].vy    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]);
@@ -132,7 +132,7 @@ MATCH static void func_801EFE04(s16 band_height, s16 radius, u16 jitter_mask) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     for (i = 1; i < 18; i++) {
-        g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.tick + i) & 0xF) << 8;
+        g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.timer + i) & 0xF) << 8;
         if RANDOM_MASK (1) {
             g_ScratchPad.cells.halves[0] = radius + (jitter_mask & rand());
         } else {
@@ -239,7 +239,7 @@ MATCH void Effect_DrawBolt(void) {
     d                         = g_ScratchPadHalves;
     vec                       = g_ScratchPadVectorHalves;
     d[0]                      = 0x40;
-    D_1F800002                = ((SELF(PartyMember)->param.tick + 2) & 0xF) << 8;
+    D_1F800002                = ((SELF(PartyMember)->param.timer + 2) & 0xF) << 8;
     D_1F800008                = SELF(PartyMember)->timer;
     i                         = 1;
     D_1F800004                = RANDOM_MASK(0x3F);
@@ -263,7 +263,7 @@ MATCH void Effect_DrawBolt(void) {
             } else {
                 g_ScratchPadHalves[0] = 0x40 - RANDOM_MASK(0x1F);
             }
-            page     = (SELF(PartyMember)->param.tick + i + 2) & 0xF;
+            page     = (SELF(PartyMember)->param.timer + i + 2) & 0xF;
             point[0] = 0;
             cell[0]  = page << 8;
             point[1] = FIXED_MUL(rsin(page << 8), cell[-1]);

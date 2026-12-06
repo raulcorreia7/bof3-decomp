@@ -5,5 +5,5 @@ MATCH static void func_801EEC14(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC04;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }

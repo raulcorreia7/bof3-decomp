@@ -34,7 +34,7 @@ MATCH void Boss_DoNothing_800C18F4(void) {
 
 /* func_800C18FC */
 MATCH void func_800C18FC(void) {
-    SYS_DISPATCH_TASK(D_800C1B6C, 1, g_Self);
+    SYS_DISPATCH_TASK(D_800C1B6C, mode, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_InitEnemy3.h"
@@ -76,7 +76,7 @@ MATCH static u8 Boss_RunBattleEventSet2(u32 mode) {
 
 MATCH static void Boss_ChooseBattleEndingSet2(void) {
     if BATTLE_IS_VICTORY () {
-        g_ScenarioState.step = 38;
+        g_ScenarioState.sub_step = 38;
         Battle_EndVictory();
     } else {
         Battle_EndDefeat();

@@ -13,11 +13,11 @@ MATCH static void Area_AnswerPickRecordPair_801F2CFC(void) {
 
     record = g_ScriptWorkRecord;
     MESSAGE_REQUEST_CLEAR();
-    record->vars[0] = D_801F380C[g_UIMessageChoice * 2];
+    record->args[0] = D_801F380C[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection byte after the 0x18 store; the
      * compiler keeps the first load without a barrier (pure-C best 0x48/0x58). */
     FAKE_BARRIER();
-    record->vars[1] = D_801F380D[g_UIMessageChoice * 2];
+    record->args[1] = D_801F380D[g_UIMessageChoice * 2];
 }
 
 /* func_801F2D54 */
@@ -38,8 +38,8 @@ MATCH static void func_801F2DBC(void) {
         Scene_StartEvent(0x36, 0x1E);
     } else if (g_UIMessageChoice == 2) {
         Game_SetScriptActive();
-        g_ScenarioState.state_04 = 1;
-        g_ScenarioState.step     = 0x14;
+        g_ScenarioState.step     = 1;
+        g_ScenarioState.sub_step = 0x14;
     }
 }
 

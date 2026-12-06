@@ -4,7 +4,7 @@
 /* func_801B73B0 */
 /* Runs the jump sub-step the actor's unk_03 selects. */
 MATCH void Party_JumpRun(void) {
-    g_PartyJumpStepHandlers[SELF(Actor)->work[0]]();
+    g_PartyJumpStepHandlers[SELF(Actor)->vars[0]]();
 }
 
 /* func_801B73F4 */
@@ -19,7 +19,7 @@ MATCH void Party_JumpStart(void) {
         Script_Request(0x39);
     }
     g_Game.current->u.field.counter.unsigned_value = 3;
-    SELF(Actor)->work[0]                           = PARTY_JUMP_STEP_LAUNCH;
+    SELF(Actor)->vars[0]                           = PARTY_JUMP_STEP_LAUNCH;
 }
 
 /* func_801B744C */
@@ -34,7 +34,7 @@ MATCH void Party_JumpLaunch(void) {
         SELF(Actor)->vel.y   = g_FacingOffsets[SELF(Actor)->direction].y * rate * (SELF(Actor)->voice_flags.scene_flag + 1);
         SELF(Actor)->vel.z   = (SELF(Actor)->voice_flags.scene_flag + 1) << 6;
         SELF(Actor)->gravity = -((SELF(Actor)->voice_flags.scene_flag + 1) * 8);
-        if (SELF(Actor)->work[2] == 0) {
+        if (SELF(Actor)->vars[2] == 0) {
             s32 dx;
             s32 dy;
 
@@ -49,7 +49,7 @@ MATCH void Party_JumpLaunch(void) {
         SELF(Actor)->timer -= 1;
         SELF(Actor)->vel.z += SELF(Actor)->gravity;
         Actor_MovementUpdate();
-        SELF(Actor)->work[0] = PARTY_JUMP_STEP_TRAVEL;
+        SELF(Actor)->vars[0] = PARTY_JUMP_STEP_TRAVEL;
     }
 }
 
@@ -62,13 +62,13 @@ MATCH void Party_JumpTravel(void) {
     if (count == 0) {
         SELF(Actor)->vel.x   = 0;
         SELF(Actor)->vel.y   = 0;
-        SELF(Actor)->work[0] = PARTY_JUMP_STEP_FALL;
+        SELF(Actor)->vars[0] = PARTY_JUMP_STEP_FALL;
     } else {
         SELF(Actor)->timer = (count - 1);
     }
     SELF(Actor)->vel.z += SELF(Actor)->gravity;
     Actor_MovementUpdate();
-    if (SELF(Actor)->work[2] == 0) {
+    if (SELF(Actor)->vars[2] == 0) {
         Area_ScrollAdvance(COORD_INT(SELF(Actor)->pos.z));
     }
     Script_AnimStepLoop();
@@ -93,9 +93,9 @@ MATCH void Party_JumpFall(void) {
         }
         SELF(Actor)->vel.z   = 0;
         SELF(Actor)->gravity = 0;
-        SELF(Actor)->work[0] = PARTY_JUMP_STEP_LAND;
+        SELF(Actor)->vars[0] = PARTY_JUMP_STEP_LAND;
     }
-    if ((SELF(Actor)->work[2] == 0) && (((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0)) {
+    if ((SELF(Actor)->vars[2] == 0) && (((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0)) {
         Area_ScrollAdvance((s16)COORD_INT(SELF(Actor)->pos.z));
     }
     Script_AnimStepLoop();
@@ -109,6 +109,6 @@ MATCH void Party_JumpLand(void) {
         g_Game.current->u.field.mode.unsigned_value = 0;
         SELF(Actor)->header.mode                    = 1;
         ACTOR_CLEAR_STEP();
-        SELF(Actor)->work[0] = 0;
+        SELF(Actor)->vars[0] = 0;
     }
 }

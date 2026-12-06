@@ -12,7 +12,7 @@ MATCH void BMagic_WardOfLightTask(void) {
     u8            i;
 
     handlers = g_BMagicWardOfLightStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectMode);
 }
@@ -31,17 +31,17 @@ MATCH void func_801EED30(void) {
     SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
-    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 9;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
         slot = BMagic_AllocEffect();
         if (slot != 0xFF) {
             work                                   = SELF(PartyMember);
-            BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
+            BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;
             BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 1;
             BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-            SELF(PartyMember)->param.tick += 1;
+            SELF(PartyMember)->param.timer += 1;
         }
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
@@ -98,7 +98,7 @@ MATCH void BMagic_WardOfLightFade(void) {
     if (count != 0) {
         return;
     }
-    if (SELF(PartyMember)->param.tick < 2) {
+    if (SELF(PartyMember)->param.timer < 2) {
         GFX_PaletteFreeFade(SELF(PartyMember)->timer);
         selector = (u8*)&g_Battle.target_selector;
         Battle_FadePoisonedBattler(*selector);
@@ -106,19 +106,19 @@ MATCH void BMagic_WardOfLightFade(void) {
             if (Battle_CanTarget(1, *selector) & BYTE_MASK) {
                 slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72);
                 work                               = SELF(PartyMember);
-                g_BattleEffects[slot].pick.work    = 0;
+                g_BattleEffects[slot].pick.vars    = 0;
                 g_BattleEffects[slot].arg.count    = 1;
                 g_BattleEffects[slot].timer        = 0;
                 g_BattleEffects[slot].target.party = work;
-                SELF(PartyMember)->param.tick += 1;
+                SELF(PartyMember)->param.timer += 1;
             } else {
                 slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72);
                 work                               = SELF(PartyMember);
-                g_BattleEffects[slot].pick.work    = 8;
+                g_BattleEffects[slot].pick.vars    = 8;
                 g_BattleEffects[slot].arg.count    = 1;
                 g_BattleEffects[slot].timer        = 0;
                 g_BattleEffects[slot].target.party = work;
-                SELF(PartyMember)->param.tick += 1;
+                SELF(PartyMember)->param.timer += 1;
             }
         }
         SELF(PartyMember)->header.mode += 1;
@@ -147,16 +147,16 @@ MATCH void BMagic_WardOfLightMoteLaunch(void) {
     SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0) {
         SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->work[0] = 0x20000;
-        SELF(PartyMember)->work[1] = 0;
+        SELF(PartyMember)->vars[0] = 0x20000;
+        SELF(PartyMember)->vars[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + TO_COORD(256);
-        SELF(PartyMember)->work[0]     = -0x1000;
-        SELF(PartyMember)->work[1]     = 0;
+        SELF(PartyMember)->vars[0]     = -0x1000;
+        SELF(PartyMember)->vars[1]     = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->work[2]   = ratan2(g_BattleEffectBattler->pos.x.fixed - g_AreaScrollTargetX, g_BattleEffectBattler->pos.y.fixed - g_AreaScrollTargetY);
+        SELF(PartyMember)->vars[2]   = ratan2(g_BattleEffectBattler->pos.x.fixed - g_AreaScrollTargetX, g_BattleEffectBattler->pos.y.fixed - g_AreaScrollTargetY);
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 0;
         SELF(PartyMember)->header.step += 1;
@@ -165,8 +165,8 @@ MATCH void BMagic_WardOfLightMoteLaunch(void) {
 
 /* func_801EF55C */
 MATCH void BMagic_WardOfLightMoteGrow(void) {
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
     SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer += 2;
     if (SELF(PartyMember)->timer == 16) {
@@ -182,16 +182,16 @@ MATCH void BMagic_WardOfLightMoteFly(void) {
     member            = SELF(PartyMember);
     count             = member->arg.count + 1;
     member->arg.count = count;
-    member->pos.x.fixed += member->work[0];
-    member->pos.y.fixed += member->work[1];
+    member->pos.x.fixed += member->vars[0];
+    member->pos.y.fixed += member->vars[1];
     if (count == 24) {
         SELF(PartyMember)->header.step++;
     }
 }
 
 MATCH void func_801EF64C(void) {
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
     SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer -= 2;
     if (SELF(PartyMember)->timer == 0) {

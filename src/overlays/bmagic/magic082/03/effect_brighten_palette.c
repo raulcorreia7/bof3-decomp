@@ -27,14 +27,14 @@ MATCH static void BMagic_SteroidsFade(void) {
             g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
             g_BattleEffects[slot].arg.count    = 1;
             g_BattleEffects[slot].timer        = 0;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
         } else {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].pick.variant = 8;
             g_BattleEffects[slot].arg.count    = 1;
             g_BattleEffects[slot].timer        = 0;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
         }
         SELF(PartyMember)->header.mode++;
     }
@@ -205,7 +205,7 @@ MATCH static void BMagic_SteroidsRingDrawBand(void) {
 
 /* func_801EFD30 */
 MATCH static void BMagic_DispatchEffectStepAt5(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), step, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
@@ -226,15 +226,15 @@ MATCH static void func_801EFEF4(void) {
     }
     task          = SELF(PartyMember);
     timer         = task->timer - 1;
-    vel           = task->work[2] + task->work[5];
+    vel           = task->vars[2] + task->vars[5];
     task->timer   = timer;
-    task->work[2] = vel;
+    task->vars[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
         reset          = SELF(PartyMember);
-        reset->work[2] = -0x10;
+        reset->vars[2] = -0x10;
         reset->timer   = 8;
-        reset->work[5] = 4;
+        reset->vars[5] = 4;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -252,12 +252,12 @@ MATCH static void func_801EFFE8(void) {
     }
     task          = SELF(PartyMember);
     timer         = task->timer - 1;
-    vel           = task->work[2] + task->work[5];
+    vel           = task->vars[2] + task->vars[5];
     task->timer   = timer;
-    task->work[2] = vel;
+    task->vars[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
-        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.tick;
+        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.timer;
         SELF(PartyMember)->header.step += 1;
     }
 }

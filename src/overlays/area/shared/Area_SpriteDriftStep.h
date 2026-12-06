@@ -5,10 +5,10 @@
     u8          count;                                                  \
     u8          tick;                                                   \
     work = (AreaSprite*)SPRITE;                                         \
-    tick = (work->tick - 1u);                                           \
+    tick = (work->timer - 1u);                                          \
     work->origin.x += work->normal.vx;                                  \
     work->origin.y += work->normal.vy;                                  \
-    work->tick = tick;                                                  \
+    work->timer = tick;                                                 \
     work->origin.z += work->normal.vz;                                  \
     count                        = (((AreaSprite*)SPRITE)->count - 1u); \
     ((AreaSprite*)SPRITE)->count = count;                               \

@@ -15,17 +15,17 @@ MATCH static void BMagic_BlizzardStart(void) {
 
     BMagic_BlizzardTargetCenter();
     func_800AF764();
-    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 8;
-    SELF(PartyMember)->timer      = 0;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 8;
+    SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 16; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 76) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].arg.count    = D_801F0498[i] + 1;
         g_BattleEffects[slot].pick.variant = i;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     do {
@@ -78,61 +78,61 @@ MATCH void BMagic_BlizzardShardStart(void) {
     SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->work[0] = D_801F0408[SELF(PartyMember)->pick.variant].x;
-        SELF(PartyMember)->work[1] = D_801F0408[SELF(PartyMember)->pick.variant].y;
+        SELF(PartyMember)->vars[0] = D_801F0408[SELF(PartyMember)->pick.variant].x;
+        SELF(PartyMember)->vars[1] = D_801F0408[SELF(PartyMember)->pick.variant].y;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
         switch (SELF(PartyMember)->facing) {
             case 0:
                 if (!(SELF(PartyMember)->pick.variant & 1)) {
-                    SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) + 0xE80;
+                    SELF(PartyMember)->vars[3] = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
-                    SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) + 0x80;
+                    SELF(PartyMember)->vars[3] = RANDOM_MASK(0xFF) + 0x80;
                 }
-                SELF(PartyMember)->work[4] = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
+                SELF(PartyMember)->vars[4] = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
                 if (!RANDOM_MASK(0xF)) {
-                    SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) - 0x80;
+                    SELF(PartyMember)->vars[3] = RANDOM_MASK(0xFF) - 0x80;
                 }
                 break;
             case 1:
                 if (!(SELF(PartyMember)->pick.variant & 1)) {
-                    SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) + 0xE80;
+                    SELF(PartyMember)->vars[4] = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
-                    SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) + 0x80;
+                    SELF(PartyMember)->vars[4] = RANDOM_MASK(0xFF) + 0x80;
                 }
-                SELF(PartyMember)->work[3] = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
+                SELF(PartyMember)->vars[3] = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
                 if (!RANDOM_MASK(0xF)) {
-                    SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) - 0x80;
+                    SELF(PartyMember)->vars[4] = RANDOM_MASK(0xFF) - 0x80;
                 }
                 break;
             case 2:
                 if (SELF(PartyMember)->pick.variant & 1) {
-                    SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) + 0xE80;
+                    SELF(PartyMember)->vars[3] = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
-                    SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) + 0x80;
+                    SELF(PartyMember)->vars[3] = RANDOM_MASK(0xFF) + 0x80;
                 }
-                SELF(PartyMember)->work[4] = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
+                SELF(PartyMember)->vars[4] = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
                 if (!RANDOM_MASK(0xF)) {
-                    SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) - 0x80;
+                    SELF(PartyMember)->vars[3] = RANDOM_MASK(0xFF) - 0x80;
                 }
                 break;
             case 3:
                 if (SELF(PartyMember)->pick.variant & 1) {
-                    SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) + 0xE80;
+                    SELF(PartyMember)->vars[4] = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
-                    SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) + 0x80;
+                    SELF(PartyMember)->vars[4] = RANDOM_MASK(0xFF) + 0x80;
                 }
-                SELF(PartyMember)->work[3] = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
+                SELF(PartyMember)->vars[3] = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
                 if (!RANDOM_MASK(0xF)) {
-                    SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) - 0x80;
+                    SELF(PartyMember)->vars[4] = RANDOM_MASK(0xFF) - 0x80;
                 }
                 break;
         }
-        SELF(PartyMember)->param.tick = 30 - D_801F0498[SELF(PartyMember)->pick.variant];
-        SELF(PartyMember)->arg.count  = 0;
-        SELF(PartyMember)->timer      = 0;
+        SELF(PartyMember)->param.timer = 30 - D_801F0498[SELF(PartyMember)->pick.variant];
+        SELF(PartyMember)->arg.count   = 0;
+        SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -160,7 +160,7 @@ MATCH static void BMagic_BlizzardShardSetMatrix(void) {
     long    flags;
 
     PushMatrix();
-    setVector(&rot, SELF(PartyMember)->work[3], SELF(PartyMember)->work[4], 0);
+    setVector(&rot, SELF(PartyMember)->vars[3], SELF(PartyMember)->vars[4], 0);
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 

@@ -38,7 +38,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 
 MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
-        g_ScenarioState.step = 0x10;
+        g_ScenarioState.sub_step = 0x10;
         Battle_EndVictory();
         g_SndBGMId = 0x8C;
     } else {

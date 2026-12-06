@@ -5,12 +5,12 @@
 
 /* func_801F2C3C */
 MATCH static void Area_SteelBeachRunCamera(void) {
-    SYS_DISPATCH_BYTE(D_801F64E8 + 0x2CC, SELF(Actor)->work[1]);
+    SYS_DISPATCH_BYTE(D_801F64E8 + 0x2CC, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F2C80(void) {
     g_AreaCameraOffsetZ  = -0x424;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vars[1] = 1;
     g_ScriptState->cursor -= 2;
 }
 
@@ -21,7 +21,7 @@ MATCH static void Area_SteelBeachCameraApproach(void) {
         g_ScriptState->cursor -= 2;
     } else {
         g_AreaCameraOffsetZ  = 0x5DC;
-        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->vars[1] = 0;
     }
     g_AreaCameraRefreshCount = 2;
 }
@@ -36,8 +36,8 @@ MATCH static void func_801F2D30(void) {
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
     g_ScriptVars[3]          = 0;
-    g_ScenarioState.step     = 0;
-    g_ScenarioState.state_04 = 4;
+    g_ScenarioState.sub_step = 0;
+    g_ScenarioState.step     = 4;
 }
 
 /* func_801F2DC0 */

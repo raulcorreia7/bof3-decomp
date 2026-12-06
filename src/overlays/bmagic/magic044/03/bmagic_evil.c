@@ -60,7 +60,7 @@ MATCH void BMagic_EvilEyeSparkFade(void) {
     timer        = state->timer - 1;
     state->timer = timer;
     if (timer == 0) {
-        BATTLE_ACTIVE_WORK->param.tick -= 1;
+        BATTLE_ACTIVE_WORK->param.timer -= 1;
         Effect_Reset();
     }
 }

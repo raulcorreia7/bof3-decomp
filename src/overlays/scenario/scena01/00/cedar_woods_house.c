@@ -8,20 +8,20 @@
 
 /* func_801FA844 */
 MATCH static void Scene_CedarWoodsHousePart1Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
             break;
         case 1:
             UI_MessageStartArea(1);
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 2;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 0;
                 g_ScriptVars[0]          = 0;
                 g_GameFlags ^= GAME_FLAG_SCRIPT_ACTIVE;
             }
@@ -29,27 +29,27 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
         case 3:
             if (COORD_INT(g_Game.members[0].pos.y) == 0xD) {
                 if (COORD_INT(g_Game.members[0].pos.x) == 0x5B) {
-                    g_ScenarioState.step = 4;
+                    g_ScenarioState.sub_step = 4;
                     g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
                 }
                 if (COORD_INT(g_Game.members[0].pos.x) == 0x5C) {
-                    g_ScenarioState.step = 4;
+                    g_ScenarioState.sub_step = 4;
                     g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
                 }
                 if (COORD_INT(g_Game.members[0].pos.x) == 0x5D) {
-                    g_ScenarioState.step = 4;
+                    g_ScenarioState.sub_step = 4;
                     g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
                 }
                 if (COORD_INT(g_Game.members[0].pos.x) == 0x5E) {
-                    g_ScenarioState.step = 4;
+                    g_ScenarioState.sub_step = 4;
                     g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
                 }
             }
             break;
         case 4:
             UI_MessageStartArea(2);
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 5;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 5;
             break;
         case 5:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -57,7 +57,7 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
                 Area_CellSetCode(0x52, 0x1F, 0);
                 Area_CellSetCode(0x51, 0x20, 0);
                 Area_CellSetCode(0x52, 0x20, 0);
-                g_ScenarioState.step = 6;
+                g_ScenarioState.sub_step = 6;
                 g_GameFlags ^= GAME_FLAG_SCRIPT_ACTIVE;
                 SYS_SetFlag(g_SceneFlags, 0xC);
             }
@@ -72,12 +72,12 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
                 Area_CellSetCode(0x51, 0x20, 0xA1);
                 Area_CellSetCode(0x52, 0x20, 0xA1);
                 Game_ClearScriptActive();
-                g_ScenarioState.step = 9;
+                g_ScenarioState.sub_step = 9;
             }
             break;
         case 9:
             if (COORD_INT(g_Game.members[0].pos.x) == 0x41 && COORD_INT(g_Game.members[0].pos.y) == 9) {
-                g_ScenarioState.step = 0xB;
+                g_ScenarioState.sub_step = 0xB;
             }
             break;
         case 10:
@@ -85,12 +85,12 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
         case 11:
             if (g_ScriptVars[0] == 0x1E) {
                 Scene_SetupParty(2);
-                g_ScenarioState.step = 0xC;
+                g_ScenarioState.sub_step = 0xC;
                 SYS_SetFlag(g_SceneFlags, 0xF);
             }
             if (g_ScriptVars[0] == 0x32) {
                 Scene_SetupParty(4);
-                g_ScenarioState.step = 0xE;
+                g_ScenarioState.sub_step = 0xE;
                 SYS_SetFlag(g_SceneFlags, 0xF);
             }
             break;
@@ -98,13 +98,13 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
             if (g_ScriptVars[0] == 0x21) {
                 Scene_SetupParty(3);
                 Area_ScrollStartRoute(1);
-                g_ScenarioState.step = 0xD;
+                g_ScenarioState.sub_step = 0xD;
             }
             break;
         case 13:
             if (g_AreaCameraMoving == 0) {
                 if (g_ScriptVars[0] == 0x22) {
-                    g_ScenarioState.step = 0xF;
+                    g_ScenarioState.sub_step = 0xF;
                     Area_CellSetCode(4, 7, 0xC0);
                     Area_CellSetCode(4, 8, 0xC0);
                     Area_CellSetCode(3, 7, 0xA1);
@@ -115,7 +115,7 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
             break;
         case 14:
             if (g_ScriptVars[0] == 0x35) {
-                g_ScenarioState.step = 0x11;
+                g_ScenarioState.sub_step = 0x11;
                 Area_CellSetCode(4, 7, 0xC0);
                 Area_CellSetCode(4, 8, 0xC0);
                 Area_CellSetCode(3, 7, 0xA1);
@@ -128,51 +128,51 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
             break;
         case 17:
             if (SYS_TestFlag(g_SceneFlags, 0x12)) {
+                g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 0;
             }
             break;
         case 18:
             UI_MessageStartArea(0xC);
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 0x13;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 0x13;
             break;
         case 19:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScenarioState.step = 0x14;
+                g_ScenarioState.sub_step = 0x14;
             }
             break;
         case 20:
             if (g_ScriptVars[0] == 0x3C) {
                 SYS_SetFlag(g_SceneFlags, 0x10);
                 Scene_SetupParty(5);
-                g_ScenarioState.step = 0x15;
+                g_ScenarioState.sub_step = 0x15;
             }
             if (g_ScriptVars[0] == 0x46) {
                 Game_ClearScriptActive();
-                g_ScenarioState.step = 0x11;
+                g_ScenarioState.sub_step = 0x11;
             }
             break;
         case 21:
-            g_ScenarioState.step = 0x16;
+            g_ScenarioState.sub_step = 0x16;
             break;
         case 22:
-            g_ScenarioState.step = 0x17;
+            g_ScenarioState.sub_step = 0x17;
             break;
         case 23:
             if (g_ScriptVars[0] == 0x45) {
-                g_ScenarioState.step = 0x18;
+                g_ScenarioState.sub_step = 0x18;
                 Game_RequestAreaChange(AREA_ID_NUE_CAVE, 0x540000, 0x70000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
             }
             break;
         case 24:
             if (g_ScriptVars[0] == 4) {
                 if (SYS_TestFlag(g_SceneFlags, 0x1D) == 0) {
-                    g_ScenarioState.step = 0x19;
+                    g_ScenarioState.sub_step = 0x19;
                     SYS_SetFlag(g_SceneFlags, 0x1D);
                     Game_RequestAreaChange(AREA_ID_NUE_CAVE, 0x3D0000, 0x470000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
                 } else {
-                    g_ScenarioState.step = 0x19;
+                    g_ScenarioState.sub_step = 0x19;
                     Game_RequestAreaChange(AREA_ID_NUE_CAVE, 0x3D0000, 0x470000, 0x8E);
                 }
             }
@@ -180,38 +180,38 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
         case 25:
             if (g_ScriptVars[0] == 9) {
                 Game_ClearScriptActive();
-                g_ScenarioState.step = 0x1A;
+                g_ScenarioState.sub_step = 0x1A;
                 g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
             }
             break;
         case 26:
             if (COORD_INT(g_Game.members[0].pos.y) < 0x2B) {
                 if (COORD_INT(g_Game.members[0].pos.x) == 0x3D) {
-                    g_ScenarioState.step = 0x1E;
+                    g_ScenarioState.sub_step = 0x1E;
                     SND_SEQueueVolume(0x1206, 0x50, 0x50);
                     Game_SetScriptActive();
                 }
                 if (COORD_INT(g_Game.members[0].pos.x) == 0x3E) {
-                    g_ScenarioState.step = 0x1E;
+                    g_ScenarioState.sub_step = 0x1E;
                     SND_SEQueueVolume(0x1206, 0x50, 0x50);
                     Game_SetScriptActive();
                 }
                 if (COORD_INT(g_Game.members[0].pos.x) == 0x3F) {
-                    g_ScenarioState.step = 0x1E;
+                    g_ScenarioState.sub_step = 0x1E;
                     SND_SEQueueVolume(0x1206, 0x50, 0x50);
                     Game_SetScriptActive();
                 }
             }
             if ((g_Game.members[0].pos.y.fixed == TO_COORD(72) || g_Game.members[0].pos.y.fixed == TO_COORD_HALF(72)) && (u32)(g_Game.members[0].pos.x.fixed - TO_COORD(62)) <= TO_COORD_HALF(1)) {
-                g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 0xA;
+                g_ScenarioState.sub_step = 0;
+                g_ScenarioState.step     = 0xA;
                 Game_SetScriptActive();
                 Game_RequestAreaChange(AREA_ID_NUE_CAVE, 0x540000, 0xA0000, 0x8C);
             }
             break;
         case 27:
             if (g_GameCellType == 4) {
-                g_ScenarioState.step = 0x1A;
+                g_ScenarioState.sub_step = 0x1A;
             }
             break;
         case 28:
@@ -223,34 +223,34 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
             g_ScriptVars[0] = 0x65;
             Scene_SetupParty(9);
             Area_ScrollStartRoute(0);
-            g_ScenarioState.step = 0x1F;
+            g_ScenarioState.sub_step = 0x1F;
             break;
         case 31:
             if (g_ScriptVars[0] == 0x66) {
                 SND_SeqStop(0, 0);
                 SND_BGMPlay(0x19, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-                g_ScenarioState.step = 0x20;
+                g_ScenarioState.sub_step = 0x20;
             }
             break;
         case 32:
-            g_ScenarioState.step = 0x21;
+            g_ScenarioState.sub_step = 0x21;
             break;
         case 33:
-            g_ScenarioState.step = 0x22;
+            g_ScenarioState.sub_step = 0x22;
             break;
         case 34:
-            g_ScenarioState.step = 0x23;
+            g_ScenarioState.sub_step = 0x23;
             break;
         case 35:
             if (g_ScriptVars[0] == 0x68) {
                 Game_BattleStartEncounter(0x3F0000, 0x320000, 3);
-                g_ScenarioState.step = 0x24;
+                g_ScenarioState.sub_step = 0x24;
             }
             break;
         case 36:
             if (g_ScriptVars[0] == 0x6C) {
                 Game_BattleStartScripted(3);
-                g_ScenarioState.step = 0x25;
+                g_ScenarioState.sub_step = 0x25;
             }
             break;
         case 37:
@@ -258,31 +258,31 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
                 SYS_SetFlag(g_SceneFlags, 0x12);
                 SYS_ClearFlag(g_SceneFlags, 0x3F);
                 Scene_SetupParty(0xA);
-                g_ScenarioState.step = 0x26;
+                g_ScenarioState.sub_step = 0x26;
             }
             break;
         case 38:
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
-            g_ScriptVars[0]      = 0x6E;
-            g_ScenarioState.step = 0x27;
+            g_ScriptVars[0]          = 0x6E;
+            g_ScenarioState.sub_step = 0x27;
             break;
         case 39:
             if (g_ScriptVars[0] == 0x78) {
                 g_GameFlags |= 0x20;
                 Game_ClearScriptActive();
-                g_ScenarioState.step     = 0x2D;
+                g_ScenarioState.sub_step = 0x2D;
                 g_ScriptVars[1]          = 0;
-                g_ScenarioState.state_04 = 9;
+                g_ScenarioState.step     = 9;
             }
             break;
         case 40:
-            g_ScenarioState.step = 0x29;
+            g_ScenarioState.sub_step = 0x29;
             Game_RequestAreaChange(AREA_ID_NUE_CAVE, 0x2A0000, 0x490000, 0x8D);
             break;
         case 41:
             Game_ClearScriptActive();
-            g_ScenarioState.step     = 0x2D;
-            g_ScenarioState.state_04 = 9;
+            g_ScenarioState.sub_step = 0x2D;
+            g_ScenarioState.step     = 9;
             break;
         case 42:
         case 43:
@@ -291,8 +291,8 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
         case 45:
             if (g_Game.members[0].pos.y.fixed == TO_COORD(72) || g_Game.members[0].pos.y.fixed == TO_COORD_HALF(72)) {
                 if ((u32)(g_Game.members[0].pos.x.fixed - TO_COORD(62)) <= TO_COORD_HALF(1)) {
-                    g_ScenarioState.step     = 0;
-                    g_ScenarioState.state_04 = 0xA;
+                    g_ScenarioState.sub_step = 0;
+                    g_ScenarioState.step     = 0xA;
                     Game_SetScriptActive();
                     Game_RequestAreaChange(AREA_ID_NUE_CAVE, 0x540000, 0xA0000, 0x8C);
                 }
@@ -306,7 +306,7 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
 
 /* func_801FB218 */
 MATCH static void Scene_CedarWoodsHousePart2Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[0] = 0xA;
             SCENARIO_MESSAGE_WAIT(MSG_SCENA01_024, 1);
@@ -315,7 +315,7 @@ MATCH static void Scene_CedarWoodsHousePart2Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            g_ScenarioState.step = 2;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2: {
             u8* vars;
@@ -323,12 +323,12 @@ MATCH static void Scene_CedarWoodsHousePart2Run(void) {
             vars = g_ScriptVars;
             if (vars[0] == 0x14) {
                 Game_ClearScriptActive();
-                g_ScenarioState.step     = 0x1B;
+                g_ScenarioState.sub_step = 0x1B;
                 g_ScriptVars[1]          = 0;
                 g_ScriptVars[2]          = 0;
-                g_ScenarioState.state_04 = 9;
+                g_ScenarioState.step     = 9;
             } else {
-                g_ScenarioState.step = 3;
+                g_ScenarioState.sub_step = 3;
                 SYS_ClearFlag(g_SceneFlags, 0x10);
                 vars[0] = 0xB;
             }
@@ -336,35 +336,35 @@ MATCH static void Scene_CedarWoodsHousePart2Run(void) {
         }
         case 3:
             Scene_SetupParty(8);
-            g_ScenarioState.step = 4;
+            g_ScenarioState.sub_step = 4;
             break;
         case 4:
-            g_ScenarioState.step = 0xB;
+            g_ScenarioState.sub_step = 0xB;
             break;
         case 11:
             if (g_ScriptVars[0] == 0x14) {
-                g_ScenarioState.step = 0xC;
+                g_ScenarioState.sub_step = 0xC;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
                 g_ScriptVars[2] = 5;
                 if (SYS_TestFlag(g_SceneFlags, 0x12) == 0) {
-                    g_ScenarioState.step = 0xC;
-                    g_ScriptVars[2]      = 6;
+                    g_ScenarioState.sub_step = 0xC;
+                    g_ScriptVars[2]          = 6;
                     Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0xF), TO_COORD(0x28), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                 } else if (SYS_TestFlag(g_SceneFlags, 0x14) == 0) {
-                    g_ScriptVars[2]      = 6;
-                    g_ScenarioState.step = 0x1E;
+                    g_ScriptVars[2]          = 6;
+                    g_ScenarioState.sub_step = 0x1E;
                     Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0xF), TO_COORD(0x28), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                 } else {
-                    g_ScriptVars[2]      = 6;
-                    g_ScenarioState.step = 0x14;
+                    g_ScriptVars[2]          = 6;
+                    g_ScenarioState.sub_step = 0x14;
                     Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0xF), TO_COORD(0x28), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 }
             }
             break;
         case 12:
             Area_ScrollStartRoute(3);
-            g_ScenarioState.step = 0xD;
+            g_ScenarioState.sub_step = 0xD;
             break;
         case 13:
             if (g_ScriptVars[0] == 0xA) {
@@ -376,12 +376,12 @@ MATCH static void Scene_CedarWoodsHousePart2Run(void) {
             break;
         case 20:
             Area_ScrollStartRoute(6);
-            g_ScenarioState.step = 0x15;
+            g_ScenarioState.sub_step = 0x15;
             break;
         case 21:
             if (g_ScriptVars[0] == 8) {
                 Area_ScrollStartRoute(4);
-                g_ScenarioState.step = 0x19;
+                g_ScenarioState.sub_step = 0x19;
             }
             break;
         case 25:
@@ -396,7 +396,7 @@ MATCH static void Scene_CedarWoodsHousePart2Run(void) {
             break;
         case 30:
             Area_ScrollStartRoute(3);
-            g_ScenarioState.step = 0x1F;
+            g_ScenarioState.sub_step = 0x1F;
             break;
         case 31:
             if (g_ScriptVars[0] == 0xA) {
@@ -419,15 +419,15 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
     u8  v;
     u8* step;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             SYS_SetFlag(g_SceneFlags, 0x19);
             Game_RequestAreaChange(AREA_ID_MCNEIL_BEFORE_NUE, TO_COORD(2), TO_COORD(0x14), AREA_ENTRY_MAP_LOADING);
             break;
         case 1:
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.step = 2;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             if (g_ScriptVars[0] != 1) {
@@ -444,7 +444,7 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x31E;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x14;
-            g_ScenarioState.step                                        = 3;
+            g_ScenarioState.sub_step                                    = 3;
             break;
         case 3:
             if (g_ScriptVars[0] != 3) {
@@ -461,7 +461,7 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x14;
-            g_ScenarioState.step                                        = 4;
+            g_ScenarioState.sub_step                                    = 4;
             break;
         case 4:
             if (g_ScriptVars[0] != 0x12) {
@@ -484,18 +484,18 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
         case 15:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Scene_SetupParty(1);
-                g_ScenarioState.step = 0x10;
+                g_ScenarioState.sub_step = 0x10;
             }
             break;
         case 16:
             if (g_ScriptVars[0] == 0x19) {
                 UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                g_ScenarioState.step = 0x11;
+                g_ScenarioState.sub_step = 0x11;
             }
             break;
         case 17:
-            g_ScriptVars[2]      = 0;
-            g_ScenarioState.step = 0x12;
+            g_ScriptVars[2]          = 0;
+            g_ScenarioState.sub_step = 0x12;
             SYS_SetFlag(g_SceneFlags, 0x1B);
             Game_RequestAreaChange(AREA_ID_FARM_BEFORE_NUE, TO_COORD(0xF), TO_COORD(0x1F), AREA_ENTRY_MAP_LOADING);
             break;
@@ -512,8 +512,8 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
             g_AreaCameraRefreshCount = 2;
             *step                    = 0;
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-            g_ScriptVars[0]      = 2;
-            g_ScenarioState.step = 0x13;
+            g_ScriptVars[0]          = 2;
+            g_ScenarioState.sub_step = 0x13;
             break;
         case 19:
             if (g_ScriptVars[0] != 0x19) {
@@ -540,10 +540,10 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
 MATCH static void Scene_CedarWoodsHousePart4Run(void) {
     u8 slot;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScriptVars[2]      = 1;
-            g_ScenarioState.step = 1;
+            g_ScriptVars[2]          = 1;
+            g_ScenarioState.sub_step = 1;
             g_GameFlags ^= 0x20;
             Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x30), TO_COORD(1), FACING_UP_LEFT);
             g_GamePrevSelection = GAME_NONE;
@@ -551,13 +551,13 @@ MATCH static void Scene_CedarWoodsHousePart4Run(void) {
         case 1:
             g_ScriptVars[0] = 1;
             Area_ScrollStartRoute(0);
-            g_ScenarioState.step = 2;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             if (g_ScriptVars[0] == 2) {
                 UI_ModeSet(UI_MODE_LONG_FADE_IN);
-                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-                g_ScenarioState.step = 3;
+                g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+                g_ScenarioState.sub_step = 3;
             }
             break;
         case 3:
@@ -565,7 +565,7 @@ MATCH static void Scene_CedarWoodsHousePart4Run(void) {
                 break;
             }
             SND_BGMPlay(8, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-            g_ScenarioState.step = 4;
+            g_ScenarioState.sub_step = 4;
             break;
         case 4:
             if (g_ScriptVars[0] == 5) {
@@ -578,21 +578,21 @@ MATCH static void Scene_CedarWoodsHousePart4Run(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0xE3;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x40;
-                    g_ScenarioState.step                                        = 5;
+                    g_ScenarioState.sub_step                                    = 5;
                 }
             }
             break;
         case 5:
             if (g_ScriptVars[0] == 6) {
                 if (Camera_TurnX(-0x50, -2) == 0) {
-                    g_ScenarioState.step = 6;
+                    g_ScenarioState.sub_step = 6;
                 }
             }
             break;
         case 6:
             if (g_ScriptVars[0] == 8) {
                 UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                g_ScenarioState.step = 7;
+                g_ScenarioState.sub_step = 7;
             }
             break;
         case 7:
@@ -607,15 +607,15 @@ MATCH static void Scene_CedarWoodsHousePart4Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            g_ScriptVars[2]      = 2;
-            g_ScenarioState.step = 9;
+            g_ScriptVars[2]          = 2;
+            g_ScenarioState.sub_step = 9;
             SYS_SetFlag(g_SceneFlags, 0x15);
             Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x54), TO_COORD(0x25), AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
         case 9:
             if (g_ScriptVars[0] == 0x14) {
-                g_ScriptVars[2]      = 3;
-                g_ScenarioState.step = 0xA;
+                g_ScriptVars[2]          = 3;
+                g_ScenarioState.sub_step = 0xA;
                 SYS_SetFlag(g_SceneFlags, 0x16);
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x10), TO_COORD(0xD), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             }

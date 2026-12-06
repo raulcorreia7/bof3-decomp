@@ -14,7 +14,7 @@ MATCH s8 Script_FindSlot(s32 code) {
         index = 0;
         count = 0;
         while ((index & BYTE_MASK) < 30U) {
-            if (g_Actors[index & BYTE_MASK].work[3] == 10) {
+            if (g_Actors[index & BYTE_MASK].vars[3] == 10) {
                 if ((count & BYTE_MASK) == (u8)result) {
                     result = count;
                     break;

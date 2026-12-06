@@ -8,15 +8,15 @@ MATCH void AreaAction_ShowFind(void) {
 
     spad = SELF(Actor);
     if (!ACTOR_IN_USE(g_SpawnedActors[spad->param.actor_slot])) {
-        message_id = g_FindZenny[spad->work[1]];
+        message_id = g_FindZenny[spad->vars[1]];
         if (message_id != 0) {
             TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, message_id);
             UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
             g_SysThreads[0].tail.game_entry.request = GAME_REQUEST_MESSAGE;
-            SELF(Actor)->work[1]                    = AREA_ACTION_FADE_STEP_MESSAGE;
+            SELF(Actor)->vars[1]                    = AREA_ACTION_FADE_STEP_MESSAGE;
             return;
         }
-        spad->work[1] = AREA_ACTION_FADE_STEP_FADE;
+        spad->vars[1] = AREA_ACTION_FADE_STEP_FADE;
     }
 }
 
@@ -26,7 +26,7 @@ MATCH void AreaAction_WaitMessageFade(void) {
         return;
     }
 
-    SELF(Actor)->work[1] = AREA_ACTION_FADE_STEP_FADE;
+    SELF(Actor)->vars[1] = AREA_ACTION_FADE_STEP_FADE;
 }
 
 /* func_801AD9F0 */
@@ -45,7 +45,7 @@ MATCH void AreaAction_Fade(void) {
         area->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
         g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
         area          = SELF(Actor);
-        area->work[1] = AREA_ACTION_FADE_STEP_ROLL;
+        area->vars[1] = AREA_ACTION_FADE_STEP_ROLL;
     } else {
         work->tint.steps.delta.r = (count + 0x10);
         work                     = SELF(Actor);

@@ -30,7 +30,7 @@ MATCH static void Boss_StartDeath(void) {
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     ACTOR_SET_MODE(3);
     SELF(Actor)->header.step = 0;
-    SELF(Actor)->work[0]     = 0;
+    SELF(Actor)->vars[0]     = 0;
 }
 
 /* func_800C1978 */
@@ -56,7 +56,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 
 MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
-        g_ScenarioState.step = 0x14;
+        g_ScenarioState.sub_step = 0x14;
         Battle_EndVictory();
     } else {
         g_Battle.outcome.options &= 0xBF;

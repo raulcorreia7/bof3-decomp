@@ -18,7 +18,7 @@ static void Boss_EndBattle(void);
 #include "game/enemy.h"
 
 MATCH static void func_800C18E4(void) {
-    SELF(PartyMember)->arg.work = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
+    SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
     Battle_RequestEnemyScript(2);
     SELF(PartyMember)->header.step++;
 }
@@ -120,8 +120,8 @@ MATCH static void func_800C1C9C(void) {
     COORD_INT(party->pos.x)            = COORD_INT(battler->pos.x) + 7;
     party->pos.y.fixed                 = battler->pos.y.fixed;
     COORD_INT(party->pos.z)            = COORD_INT(battler->pos.z) + 0x1000;
-    party->work[5]                     = -0x20;
-    party->work[2]                     = 0;
+    party->vars[5]                     = -0x20;
+    party->vars[2]                     = 0;
     party->arg.count                   = 6;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 2) & BYTE_MASK;
     g_BattleEffects[slot].header.mode  = 1;
@@ -130,13 +130,13 @@ MATCH static void func_800C1C9C(void) {
 }
 
 MATCH static void func_800C1D90(void) {
-    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->work[2];
-    SELF(PartyMember)->work[2] += SELF(PartyMember)->work[5];
+    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
+    SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x200 to the raw register. */
     if (COORD_INT(SELF(PartyMember)->pos.z) < ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200) {
         COORD_INT(SELF(PartyMember)->pos.z) = ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200;
-        SELF(PartyMember)->work[2]          = 0;
-        SELF(PartyMember)->work[5]          = 0x40;
+        SELF(PartyMember)->vars[2]          = 0;
+        SELF(PartyMember)->vars[5]          = 0x40;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_ENEMY, 0));
         if (SELF(PartyMember)->arg.count != 0) {
             SELF(PartyMember)->arg.count--;
@@ -148,13 +148,13 @@ MATCH static void func_800C1D90(void) {
 }
 
 MATCH static void func_800C1E80(void) {
-    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->work[2];
-    SELF(PartyMember)->work[2] += SELF(PartyMember)->work[5];
+    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
+    SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x400 to the raw register. */
     if (COORD_INT(SELF(PartyMember)->pos.z) > ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400) {
         COORD_INT(SELF(PartyMember)->pos.z) = ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400;
-        SELF(PartyMember)->work[2]          = 0;
-        SELF(PartyMember)->work[5]          = -0x40;
+        SELF(PartyMember)->vars[2]          = 0;
+        SELF(PartyMember)->vars[5]          = -0x40;
         SELF(PartyMember)->header.step--;
     }
 }
@@ -163,8 +163,8 @@ MATCH static void func_800C1F2C(void) {
     PartyMember* task;
 
     task = SELF(PartyMember);
-    COORD_INT(task->pos.z) += task->work[2];
-    task->work[2] += task->work[5];
+    COORD_INT(task->pos.z) += task->vars[2];
+    task->vars[2] += task->vars[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x1000 to the raw register. */
     if (COORD_INT(task->pos.z) > ((s32 (*)(s32, s32))Area_HeightSample)(task->pos.x.fixed, task->pos.y.fixed) + 0x1000) {
         g_BattleEffectBattler->header.mode = 5;

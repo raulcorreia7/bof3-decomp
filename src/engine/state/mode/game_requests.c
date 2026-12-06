@@ -8,7 +8,7 @@ MATCH bool Game_LeaderSwitchRequest(void) {
             if (Party_CanSwitchLeader() & BYTE_MASK) {
                 SELF(Actor)->header.mode = FIELD_TASK_MODE_LEADER_SWITCH;
                 SELF(Actor)->header.step = 0;
-                SELF(Actor)->work[0]     = 0;
+                SELF(Actor)->vars[0]     = 0;
                 g_Game.walk_flags |= AREA_WALK_LEADER_SWITCH_ACTIVE;
                 return 1;
             }

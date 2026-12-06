@@ -6,8 +6,8 @@ MATCH void Actor_ResetMotion(void) {
     Actor* motion;
     Actor* animation;
 
-    SELF(Actor)->work[1]           = 0;
-    SELF(Actor)->work[0]           = 0;
+    SELF(Actor)->vars[1]           = 0;
+    SELF(Actor)->vars[0]           = 0;
     SELF(Actor)->active_flags      = 0;
     actor                          = SELF(Actor);
     actor->counter                 = 0;

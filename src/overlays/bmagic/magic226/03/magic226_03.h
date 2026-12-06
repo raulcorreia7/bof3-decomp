@@ -18,7 +18,7 @@ extern u8       D_801F0C5C[];
 /* D_801F0C60 */
 extern Callback g_BMagicMeteorStrikeSlotModeHandlers[];
 
-/* The four rise speeds (z velocity) the meteor's arc picks by param.tick & 3. */
+/* The four rise speeds (z velocity) the meteor's arc picks by param.timer & 3. */
 /* D_801F0C68 */
 extern s32 g_BMagicMeteorStrikeFragmentRiseSpeeds[];
 
