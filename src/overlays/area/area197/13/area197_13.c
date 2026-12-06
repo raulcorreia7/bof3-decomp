@@ -2,6 +2,8 @@
 #include "area197_13.h"
 #include "area/map.h"
 
+static void Area_ChimeraInitDots(u16 start, u16 end, Vec3S32* from, Vec3S32* to);
+
 static void Area_ChimeraClearChips(void);
 static void Area_ChimeraClearDots(void);
 static void Area_ChimeraInitChips(u16 start, u16 end, Vec3S32* from, Vec3S32* to);

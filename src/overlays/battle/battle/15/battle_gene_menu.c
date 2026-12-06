@@ -1237,9 +1237,9 @@ MATCH static u8 Battle_PickFusionFormation(void) {
     return 0;
 }
 
-s8   Battle_GetAffinityBonus(s8 index);
-void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 affinity_3, s8 affinity_4);
-void Battle_BuildGeneActionList(void);
+static s8   Battle_GetAffinityBonus(s8 index);
+static void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 affinity_3, s8 affinity_4);
+static void Battle_BuildGeneActionList(void);
 
 /* Rebuilds the dragon-form affinities from the queued genes and rescales the active member's stats. */
 /* func_800A6E14 */

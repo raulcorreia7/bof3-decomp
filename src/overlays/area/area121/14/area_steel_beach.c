@@ -15,6 +15,8 @@ MATCH static void Area_UpdateStepGauge(void) {
 
 #include "overlays/area/shared/Area_WalkByPad.h"
 
+static bool Area_TestViewInput_801F55EC(void);
+
 /* func_801F4B4C */
 MATCH static void Area_SteelBeachWalkLeaderByPad(s32 input) {
     AREA_WALK_BY_PAD(Area_TryFreeFacingStep, Area_TestViewInput_801F55EC, Area_InteractStep);

@@ -1,5 +1,8 @@
 #include "bate_00.h"
 
+static void Menu_BateSetEquipability(void);
+static void Menu_ApplyEquipment(void);
+
 static void Menu_BateCalcPreviewStats(u16* base, u16* current, u16* trial, u8* change, u8* equipped, u8 swap, u8 slot);
 static void Menu_BateStatsInit(void);
 static void Menu_BateDrawTick(s16 x, s16 y);

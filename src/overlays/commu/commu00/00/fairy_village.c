@@ -1,5 +1,7 @@
 #include "commu00_00.h"
 
+static void Fairy_RaiseType4BaseLevel(void);
+
 static void Fairy_JoinVillage(void);
 static void Fairy_AddRooms(void);
 static void Fairy_UpdateFoodStock(s32 battle_count);

@@ -11,6 +11,8 @@ static void Area_RippleDrawDisc(AreaRippleQuad* quad);
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.h"
 
+static void Area_ClearEffectRows(void);
+
 /* Anchor the message banner between the first two actor rows and start message 0x14. */
 /* func_801F2C48 */
 MATCH static void Area_RippleStart(void) {
