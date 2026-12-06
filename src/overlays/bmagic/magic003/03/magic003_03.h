@@ -31,17 +31,16 @@ extern RGBS8                    g_BMagicSuperComboAfterimageTints[];
 extern u8                       g_BMagicSuperComboPressTimes[];
 /* D_801F0A98 */
 extern u8                       g_BMagicSuperComboButtonMasks[];
+/* The letter count of each label, which centres it, and its glyph codes, 0 at the end and 0xFF for a space. */
+/* D_801F0A9C */
+extern u8                       g_BMagicSuperComboLabelLengths[];
+/* D_801F0AA0 */
+extern u8                       g_BMagicSuperComboLabels[][13];
+/* D_801F0AD4 */
+extern u8                       g_BMagicSuperComboButtonCluts[];
 /* D_801F0AD8 */
 extern Callback                 g_BMagicSuperComboModeHandlers[];
 extern u8                       D_801F0B04[];
-
-/* The letter count of each label, which centres it, and its glyph codes, 0 at the end and 0xFF for a space. */
-/* D_801F0A9C */
-extern u8 g_BMagicSuperComboLabelLengths[];
-/* D_801F0AA0 */
-extern u8 g_BMagicSuperComboLabels[][13];
-/* D_801F0AD4 */
-extern u8 g_BMagicSuperComboButtonCluts[];
 
 /* The boxes by index: the four label backdrops, then the button glyph's; each the corner and the size. */
 /* D_801F0B10 */
