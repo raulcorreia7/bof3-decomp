@@ -15,9 +15,12 @@ Battle_ResetPartyStats = { addr = 0x800A4458, type = "func", source = "Defined i
 Battle_UpdateJumpAttack = { addr = 0x800A8540, type = "func", source = "Defined in battle/battle/15; type 15 battler effect; runs g_BattleJumpAttackModeHandlers", alias = true }
 Battle_UpdateAfterimage = { addr = 0x800A8D80, type = "func", source = "Defined in battle/battle/15; type 18 battler effect; runs the afterimage step table", alias = true }
 Battle_RollDeathTouch = { addr = 0x800A8F58, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_CheckInfluenceTarget = { addr = 0x800A9304, type = "func", source = "Defined in battle/battle/15; called from here." }
 Battle_PickRandomEnemySlot = { addr = 0x800A955C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_RescaleStats = { addr = 0x800A9BD8, type = "func", source = "Rescales one battler's stats." }
+Battle_PickLearner = { addr = 0x800AA368, type = "func", source = "Defined in battle/battle/15; called from here." }
+Battle_LearnSkill = { addr = 0x800AA8FC, type = "func", source = "Defined in battle/battle/15; called from here." }
 Battle_ApplyFormationStats = { addr = 0x800AAA74, type = "func", source = "Applies the formation's stat changes to the party." }
 Battle_QueueAction = { addr = 0x800AAC88, type = "func", source = "Queues one battler action." }
 Battle_QueueActionEffect = { addr = 0x800AAEBC, type = "func", source = "Defined in a sibling battle image; called from here." }
