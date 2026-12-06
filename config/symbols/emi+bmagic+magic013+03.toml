@@ -28,4 +28,4 @@ BMagic_SnapSparkLaunch = { addr = 0x801EFE80, type = "func", source = "Snap effe
 BMagic_SnapSparkDraw = { addr = 0x801F0164, type = "func", source = "Snap effect routine: spark draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801F0358, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic013 (Snap)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F03BC, source = "Handlers of magic013 (Snap), run by header.mode (byte 0x01)." }
-g_BMagicSnapWaveHandlers = { addr = 0x801F03C0, source = "table BMagic_SnapWaveRun dispatches by its mode, step or sub-step index" }
+g_BMagicSnapWaveStepHandlers = { addr = 0x801F03C0, source = "table BMagic_SnapWaveRun dispatches by its mode, step or sub-step index" }

@@ -297,7 +297,7 @@ MATCH static void BMagic_DispatchEffectModeAt5(void) {
 MATCH static void BMagic_TornadoMoteTask(void) {
     s16* angle;
 
-    SYS_DISPATCH_BYTE(g_BMagicTornadoMoteTaskHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicTornadoMoteTaskStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         angle                          = &g_ScratchPad.cells.halves[7];
         *angle                         = ((SELF(PartyMember)->arg.count * 3) & 0x3F) << 6;
@@ -410,4 +410,4 @@ MATCH static void func_801F0544(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = sum / count;
 }
 
-Callback g_BMagicTornadoMoteTaskHandlers[4] = {func_801F0018, BMagic_TornadoMoteRise, BMagic_TornadoHold, func_801F012C};
+Callback g_BMagicTornadoMoteTaskStepHandlers[4] = {func_801F0018, BMagic_TornadoMoteRise, BMagic_TornadoHold, func_801F012C};

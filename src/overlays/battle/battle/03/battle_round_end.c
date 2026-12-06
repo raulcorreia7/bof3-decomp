@@ -28,7 +28,7 @@ MATCH void Battle_EndEffectLoad(void) {
 
 /* func_801D3FEC */
 MATCH void Battle_RunTurnLearn(void) {
-    g_BattleTurnLearnStepHandlers[g_Battle.phase.sub_step]();
+    g_BattleTurnLearnSubStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* with the setup flag set and no pending slot, asks the selection helper for a state and advances the
@@ -253,7 +253,7 @@ MATCH void Battle_UpdateRoundEnd(void) {
 
 /* func_801D4AFC */
 MATCH void Battle_RunRoundEndBegin(void) {
-    g_BattleRoundEndBeginStepHandlers[g_Battle.phase.sub_step]();
+    g_BattleRoundEndBeginSubStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* Advances battle state, clears the suppression flag on the battler and enemy rows, and updates the scene counter. */

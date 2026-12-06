@@ -472,7 +472,7 @@ MATCH void func_801DFC20(void) {
 
 /* func_801DFC70 */
 MATCH void Battle_PartyRunDamage(void) {
-    g_BattlePartyDamagePhaseHandlers[SELF(PartyMember)->sub.sub_step]();
+    g_BattlePartyDamageStepHandlers[SELF(PartyMember)->sub.sub_step]();
 }
 
 /* FAKE: a second symbol forces the separate %hi/%lo load retail has. */
@@ -659,7 +659,7 @@ MATCH void Battle_PartyDamageEnd(void) {
 
 /* func_801E046C */
 MATCH void Battle_PartyRunRecoil(void) {
-    (*g_BattlePartyRecoilPhaseHandlers[SELF(PartyMember)->sub.sub_step])();
+    (*g_BattlePartyRecoilStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
 MATCH void Battle_PartyRecoilStart(void) {

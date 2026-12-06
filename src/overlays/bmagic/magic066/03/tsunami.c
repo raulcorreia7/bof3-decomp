@@ -66,7 +66,7 @@ MATCH static void BMagic_TsunamiRings(void) {
 
 /* func_801EEF00 */
 MATCH static void BMagic_TsunamiWaveRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicTsunamiWaveHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicTsunamiWaveStepHandlers, SELF(PartyMember)->header.step);
     if (BATTLE_ACTIVE_WORK->param.timer != 0xFF) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TsunamiWaveDraw);
     }
@@ -376,5 +376,5 @@ MATCH static void BMagic_TsunamiRingSetMatrix(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-Callback g_BMagicEffectModeHandlers[2]  = {BMagic_TsunamiWaveRun, BMagic_DispatchEffectStepAt7};
-Callback g_BMagicTsunamiWaveHandlers[5] = {BMagic_TsunamiWaveStart, BMagic_TsunamiWaveRise, BMagic_TsunamiWaveGrow, BMagic_TsunamiWaveShrink, BMagic_TsunamiWaveEnd};
+Callback g_BMagicEffectModeHandlers[2]      = {BMagic_TsunamiWaveRun, BMagic_DispatchEffectStepAt7};
+Callback g_BMagicTsunamiWaveStepHandlers[5] = {BMagic_TsunamiWaveStart, BMagic_TsunamiWaveRise, BMagic_TsunamiWaveGrow, BMagic_TsunamiWaveShrink, BMagic_TsunamiWaveEnd};

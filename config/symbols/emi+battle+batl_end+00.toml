@@ -8,11 +8,11 @@ jtbl_801EEC0C = { addr = 0x801EEC0C, type = "Callback", size = 0x1C, source = "T
 D_801EEC40 = { addr = 0x801EEC40, size = 0x4, source = "The decimal number format." }
 Battle_DispatchVictoryStep = { addr = 0x801EEC60, type = "func", source = "dispatches g_BattleVictoryStepHandlers" }
 Battle_DispatchVictoryExp = { addr = 0x801EEC94, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_VictoryExpSplit = { addr = 0x801EECD0, type = "func", source = "slot 0 of g_BattleVictoryExpStepHandlers" }
+Battle_VictoryExpSplit = { addr = 0x801EECD0, type = "func", source = "slot 0 of g_BattleVictoryExpModeHandlers" }
 Battle_CountExpShareMembers = { addr = 0x801EEDA8, type = "func", source = "counts the party members that are not blocked and not excluded from the selection" }
-Battle_VictoryExpPanel = { addr = 0x801EEE4C, type = "func", source = "slot 1 of g_BattleVictoryExpStepHandlers" }
+Battle_VictoryExpPanel = { addr = 0x801EEE4C, type = "func", source = "slot 1 of g_BattleVictoryExpModeHandlers" }
 Battle_AdvanceUIModeOnPress = { addr = 0x801EEEE0, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_VictoryExpGive = { addr = 0x801EEF14, type = "func", source = "slot 3 of g_BattleVictoryExpStepHandlers" }
+Battle_VictoryExpGive = { addr = 0x801EEF14, type = "func", source = "slot 3 of g_BattleVictoryExpModeHandlers" }
 Battle_WaitVictoryLoad = { addr = 0x801EEFCC, type = "func", source = "Last substate of ui_step 0 of the battle victory overlay (D_801F0CA4): waits for EMI_IsReady after func_801EECD0 requested the member archive, then resets the row cursor and ui_state and advances ui_step." }
 Battle_DispatchVictoryLevelUp = { addr = 0x801EF018, type = "func", source = "dispatches g_BattleVictoryLevelUpStepHandlers; slot 1 of the step table" }
 Battle_NextLevelUpMember = { addr = 0x801EF054, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -36,7 +36,7 @@ Battle_DrawVictoryZenny = { addr = 0x801F09F4, type = "func", source = "Draws th
 Battle_DrawResultDropRow = { addr = 0x801F0A74, type = "func", source = "draws one result drop row: item icon, item name and, for two or more, the amount" }
 Char_GetExpToNextLevel = { addr = 0x801F0BB0, type = "func", source = "Returns the experience a party member still needs for its next level; 0 once its exp already covers it." }
 g_BattleVictoryStepHandlers = { addr = 0x801F0C98, source = "dispatch table of the three victory steps; its slots 0 to 2 are Battle_DispatchVictoryExp, func_801EF018, func_801EF30C" }
-g_BattleVictoryExpStepHandlers = { addr = 0x801F0CA4, source = "five-slot table dispatched by g_Battle.ui_mode in Battle_DispatchVictoryExp (slot 0 of the step table)" }
+g_BattleVictoryExpModeHandlers = { addr = 0x801F0CA4, source = "five-slot table dispatched by g_Battle.ui_mode in Battle_DispatchVictoryExp (slot 0 of the step table)" }
 g_BattleVictoryLevelUpStepHandlers = { addr = 0x801F0CB8, source = "two-slot table dispatched by ui_mode in victory step 1" }
 g_BattleVictoryRewardsStepHandlers = { addr = 0x801F0CC0, source = "four-slot table dispatched by ui_mode in victory step 2" }
 g_BattleZennyUnitText = { addr = 0x801F0CD0, source = "one glyph drawn after the zenny amount in Battle_DrawVictoryZenny" }

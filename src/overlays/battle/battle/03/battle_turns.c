@@ -101,7 +101,7 @@ MATCH void Battle_UpdateTurns(void) {
 
 /* func_801D2B1C */
 MATCH void Battle_RunTurnNext(void) {
-    g_BattleTurnNextStepHandlers[g_Battle.phase.sub_step]();
+    g_BattleTurnNextSubStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* The panel row of the acting battler (at g_Battle.active_battler) and of its target (at
@@ -215,7 +215,7 @@ MATCH void Battle_TurnNextStart(void) {
 
 /* func_801D3014 */
 MATCH void Battle_RunTurnAction(void) {
-    g_BattleTurnActionStepHandlers[g_Battle.phase.sub_step]();
+    g_BattleTurnActionSubStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* func_801D3050 */

@@ -75,7 +75,7 @@ MATCH void BMagic_ApplyBurnDamage(void) {
 
 /* func_801EEF6C */
 MATCH static void BMagic_UpdateBurnSprites(void) {
-    SYS_DISPATCH_BYTE(g_BMagicUpdateBurnSpritesHandlers, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(g_BMagicUpdateBurnSpritesModeHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_DrawBurnSprites);
     }

@@ -229,7 +229,7 @@ MATCH static void BMagic_DispatchEffectModeAt6(void) {
 
 /* func_801EF99C */
 MATCH static void BMagic_SilenceOrbitRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSilenceOrbitHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSilenceOrbitStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.step != 3) {
             func_801EFF50();
@@ -422,5 +422,5 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
 
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
-Callback g_BMagicSilenceOrbitHandlers[4] = {BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin, BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
-Callback D_801F0540[2]                   = {BMagic_SilenceRiseStart, func_801EFE90};
+Callback g_BMagicSilenceOrbitStepHandlers[4] = {BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin, BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
+Callback D_801F0540[2]                       = {BMagic_SilenceRiseStart, func_801EFE90};

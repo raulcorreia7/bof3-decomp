@@ -9,7 +9,7 @@ extern StepHandlers5 D_801EEC04;
 extern Callback      D_801F040C[];
 
 /* D_801F0440 */
-extern Callback g_BMagicSuddenDeathOrbitHandlers[];
+extern Callback g_BMagicSuddenDeathOrbitStepHandlers[];
 extern u8       D_801F0454[];
 extern u8       D_801F0470[];
 

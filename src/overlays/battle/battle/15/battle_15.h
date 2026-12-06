@@ -343,17 +343,17 @@ extern u8              g_DragonFormMessageIds[28];
 /* D_800B4CAC */
 extern Callback        g_BattleGeneStepHandlers[7];
 /* D_800B4CC8 */
-extern Callback        g_BattleGeneLoadStepHandlers[2];
+extern Callback        g_BattleGeneLoadModeHandlers[2];
 /* D_800B4CD0 */
-extern Callback        g_BattleGeneChoiceStepHandlers[5];
+extern Callback        g_BattleGeneChoiceModeHandlers[5];
 /* D_800B4CE4 */
-extern Callback        g_BattleGeneLeftListStepHandlers[7];
+extern Callback        g_BattleGeneLeftListModeHandlers[7];
 /* D_800B4D00 */
-extern Callback        g_BattleGeneGridStepHandlers[5];
+extern Callback        g_BattleGeneGridModeHandlers[5];
 /* D_800B4D14 */
-extern Callback        g_BattleGeneRightListStepHandlers[7];
+extern Callback        g_BattleGeneRightListModeHandlers[7];
 /* D_800B4D30 */
-extern Callback        g_BattleGeneStep6Handlers[7];
+extern Callback        g_BattleGeneStep6ModeHandlers[7];
 extern u8              D_800B4D7C[18][14];
 extern u8              D_800B4E78[5][5];
 /* D_800B4E94 */
@@ -369,10 +369,10 @@ extern u16             g_BattleEnemyPanelOrigins[4][2];
 extern u8          D_800B70AC[];
 extern PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 /* D_800B50B0 */
-extern Callback    g_BattleJumpAttackStepHandlers[7];
+extern Callback    g_BattleJumpAttackModeHandlers[7];
 extern Callback    D_800B50CC[2];
 /* D_800B50D4 */
-extern Callback    g_BattleUpdateAfterimageHandlers[2];
+extern Callback    g_BattleUpdateAfterimageModeHandlers[2];
 extern u8          D_800B50DC[];
 extern u8          D_800B50E4[];
 extern u16         D_800B50EC[][7];
@@ -438,7 +438,7 @@ extern Callback              g_BattleAbilityListPanelStepHandlers[3];
 /* D_800B6E40 */
 extern Callback              g_BattleEquipComparePanelStepHandlers[4];
 /* D_800B6E50 */
-extern Callback              g_BattleEquipChoicePanelHandlers[4];
+extern Callback              g_BattleEquipChoicePanelStepHandlers[4];
 extern char*                 D_800B6EC4[];
 extern char*                 D_800B6ED4;
 

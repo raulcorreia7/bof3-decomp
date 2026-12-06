@@ -157,7 +157,7 @@ MATCH void Battle_ReadCommandMenu(void) {
 
 /* func_801D22AC */
 MATCH void Battle_UpdateCommandPanel(void) {
-    g_BattleCommandPanelStepHandlers[g_Battle.phase.sub_step]();
+    g_BattleCommandPanelSubStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* func_801D22E8 */
@@ -218,7 +218,7 @@ MATCH void Battle_GrowCommandPanel(void) {
 /* func_801D24D4 */
 MATCH void Battle_RunCommand(void) {
     Battle_UpdateBlink();
-    g_BattleRunCommandStepHandlers[g_Battle.phase.sub_step]();
+    g_BattleRunCommandSubStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* func_801D251C */

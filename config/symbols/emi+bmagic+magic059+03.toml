@@ -27,4 +27,4 @@ BMagic_AllocEffect = { addr = 0x801F0490, type = "func", source = "Claims the fi
 Actor_Clear = { addr = 0x801F04F4, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 D_801F065C = { addr = 0x801F065C, type = "u32", size = 0x10, source = "The four-entry facing lookup that seeds the actor timer in magic059 (Tornado)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F066C, source = "Handlers of magic059 (Tornado), run by header.mode (byte 0x01)." }
-g_BMagicTornadoMoteTaskHandlers = { addr = 0x801F0684, source = "table BMagic_TornadoMoteTask dispatches by its mode, step or sub-step index" }
+g_BMagicTornadoMoteTaskStepHandlers = { addr = 0x801F0684, source = "table BMagic_TornadoMoteTask dispatches by its mode, step or sub-step index" }

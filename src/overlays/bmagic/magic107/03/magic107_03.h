@@ -15,7 +15,7 @@ extern u8       D_801EC364[];
 extern u8       D_801EC368[];
 extern u8       D_801EC36C[];
 extern u8       D_801EC3A4[];
-extern Callback g_BMagicSleepChildHandlers[];
+extern Callback g_BMagicSleepChildModeHandlers[];
 
 void func_801EED40(void);
 
