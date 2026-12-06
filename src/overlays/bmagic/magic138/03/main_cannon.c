@@ -79,7 +79,7 @@ MATCH static void BMagic_MainCannonEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEFA4 */
-MATCH void BMagic_MainCannonShellRun(void) {
+MATCH void BMagic_MainCannonShellUpdate(void) {
     StepHandlers3 handlers;
 
     handlers  = g_BMagicMainCannonShellStepHandlers;
@@ -177,7 +177,7 @@ MATCH void Effect_End(void) {
 }
 
 /* func_801EF52C */
-MATCH void BMagic_MainCannonBlastRun(void) {
+MATCH void BMagic_MainCannonBlastUpdate(void) {
     StepHandlers3 handlers;
 
     handlers  = g_BMagicMainCannonBlastStepHandlers;

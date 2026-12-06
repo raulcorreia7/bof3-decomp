@@ -16,7 +16,7 @@ Effect_Pause = { addr = 0x801EEE68, type = "func", source = "Advances header.mod
 BMagic_SnapBuff = { addr = 0x801EEEA0, type = "func", source = "Snap effect routine: buff. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EEF84, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic013 (Snap)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEFD0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic013." }
-BMagic_SnapWaveRun = { addr = 0x801EF014, type = "func", source = "Snap effect routine: wave run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_SnapWaveUpdate = { addr = 0x801EF014, type = "func", source = "Snap effect routine: wave run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SnapWaveStart = { addr = 0x801EF0A4, type = "func", source = "Snap effect routine: wave start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountUpWorkByteAndStep = { addr = 0x801EF1A0, type = "func", source = "Counts work byte 0x04 up by two and advances header.step (byte 0x02) at 16 in magic013 (Snap)." }
 BMagic_SnapWaveBurst = { addr = 0x801EF1F0, type = "func", source = "Snap effect routine: wave burst. Role read from the body, with the port's routine at the same address as evidence." }
@@ -28,4 +28,4 @@ BMagic_SnapSparkLaunch = { addr = 0x801EFE80, type = "func", source = "Snap effe
 BMagic_SnapSparkDraw = { addr = 0x801F0164, type = "func", source = "Snap effect routine: spark draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801F0358, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic013 (Snap)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F03BC, source = "Handlers of magic013 (Snap), run by header.mode (byte 0x01)." }
-g_BMagicSnapWaveStepHandlers = { addr = 0x801F03C0, source = "table BMagic_SnapWaveRun dispatches by its mode, step or sub-step index" }
+g_BMagicSnapWaveStepHandlers = { addr = 0x801F03C0, source = "table BMagic_SnapWaveUpdate dispatches by its mode, step or sub-step index" }

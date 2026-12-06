@@ -25,7 +25,7 @@ MATCH static void func_801EEC5C(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEFC8 */
-MATCH void BMagic_LightningBoltRun(void) {
+MATCH void BMagic_LightningBoltUpdate(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
     func_800AF764();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
@@ -76,4 +76,4 @@ MATCH void BMagic_LightningBoltRise(void) {
 
 #include "overlays/bmagic/shared/Effect_ReleaseTarget.h"
 
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_LightningBoltRun, Effect_CountDownAndPickRandom, BMagic_LightningBoltRise, Effect_ReleaseTarget, Effect_CountDownByTwoAndEnd};
+Callback g_BMagicEffectModeHandlers[5] = {BMagic_LightningBoltUpdate, Effect_CountDownAndPickRandom, BMagic_LightningBoltRise, Effect_ReleaseTarget, Effect_CountDownByTwoAndEnd};

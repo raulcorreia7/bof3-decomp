@@ -4,11 +4,11 @@ Battle_AllocEffect = { addr = 0x801E590C, source = "Claims a free queued effect 
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffects = { addr = 0x801EC330, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags.", alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicOvumChildStepHandlers = { addr = 0x801EEC10, type = "Magic052StepHandlers", source = "table of BMagic_OvumChildRun: the routine its step byte selects" }
+g_BMagicOvumChildStepHandlers = { addr = 0x801EEC10, type = "Magic052StepHandlers", source = "table of BMagic_OvumChildUpdate: the routine its step byte selects" }
 BMagic_DispatchMode = { addr = 0x801EEC1C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic052 (Ovum)." }
 BMagic_OvumStart = { addr = 0x801EEC7C, type = "func", source = "Ovum effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_OvumSpawn = { addr = 0x801EECBC, type = "func", source = "Ovum effect routine: spawn. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_OvumEnd = { addr = 0x801EEE30, type = "func", source = "Ovum effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_OvumChildRun = { addr = 0x801EEEE0, type = "func", source = "Ovum effect routine: child run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_OvumChildUpdate = { addr = 0x801EEEE0, type = "func", source = "Ovum effect routine: child run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_OvumChildStart = { addr = 0x801EEF84, type = "func", source = "Ovum effect routine: child start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_End = { addr = 0x801EF0C4, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }

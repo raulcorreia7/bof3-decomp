@@ -82,7 +82,7 @@ MATCH static void BMagic_MightyChopEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF104 */
-MATCH void BMagic_MightyChopBladeRun(void) {
+MATCH void BMagic_MightyChopBladeUpdate(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers + 2, SELF(PartyMember)->header.step);
@@ -163,7 +163,7 @@ MATCH void func_801EF454(void) {
 }
 
 /* func_801EF4B4 */
-MATCH void BMagic_MightyChopCopyRun(void) {
+MATCH void BMagic_MightyChopCopyUpdate(void) {
     StepHandlers4 handlers = g_BMagicMightyChopCopyStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

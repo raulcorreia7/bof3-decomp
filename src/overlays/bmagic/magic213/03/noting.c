@@ -58,7 +58,7 @@ MATCH static void BMagic_NotingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF004 */
-MATCH void BMagic_NotingTargetRun(void) {
+MATCH void BMagic_NotingTargetUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicNotingTargetStepHandlers, step, g_Self);
 }
 
@@ -127,7 +127,7 @@ MATCH void BMagic_NotingTargetFadeDown(void) {
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
 
 /* func_801EF4E0 */
-MATCH void BMagic_NotingSparkleRun(void) {
+MATCH void BMagic_NotingSparkleUpdate(void) {
     SYS_DISPATCH_TASK(D_801EF8B4, mode, g_Self);
 }
 

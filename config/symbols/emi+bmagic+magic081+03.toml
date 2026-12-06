@@ -12,19 +12,19 @@ D_801EC2E0 = { addr = 0x801EC2E0, source = "Pointer to the battle effect the mag
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 g_BMagicRottenBreathStepHandlers = { addr = 0x801EEC04, source = "table of BMagic_UpdateRottenBreath: the routine its step byte selects" }
-g_BMagicRottenBreathMoteStepHandlers = { addr = 0x801EEC20, source = "table of BMagic_RottenBreathMoteRun: the routine its step byte selects" }
+g_BMagicRottenBreathMoteStepHandlers = { addr = 0x801EEC20, source = "table of BMagic_RottenBreathMoteUpdate: the routine its step byte selects" }
 BMagic_UpdateRottenBreath = { addr = 0x801EEC30, type = "func", source = "Per-frame update of the magic081 effect (RottenBreath): runs the handler that header.mode (byte 0x01) selects, then runs func_801EF330 for each active slot of the effect table." }
 BMagic_RottenBreathStart = { addr = 0x801EED44, type = "func", source = "RottenBreath effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RottenBreathWaitScript = { addr = 0x801EEE74, type = "func", source = "Steps the effect owner's script and advances the mode when it finishes in magic081 (Rotten Breath)." }
 BMagic_RottenBreathCloudSpawn = { addr = 0x801EEEDC, type = "func", source = "Allocates the cloud effect 66 owned by this task in magic081 (Rotten Breath)." }
 BMagic_RottenBreathEnd = { addr = 0x801EEF88, type = "func", source = "RottenBreath effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EF014, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic081." }
-BMagic_RottenBreathCloudRun = { addr = 0x801EF058, type = "func", source = "Runs the cloud's step handler from a stack copy of the three handlers in magic081 (Rotten Breath)." }
+BMagic_RottenBreathCloudUpdate = { addr = 0x801EF058, type = "func", source = "Runs the cloud's step handler from a stack copy of the three handlers in magic081 (Rotten Breath)." }
 BMagic_RottenBreathCloudStart = { addr = 0x801EF0B8, type = "func", source = "RottenBreath effect routine: cloud start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RottenBreathCloudSpawnMotes = { addr = 0x801EF18C, type = "func", source = "On every fourth frame allocates a mote effect owned by the cloud in magic081 (Rotten Breath)." }
 Effect_TickOnZeroTick = { addr = 0x801EF2A0, type = "func", source = "When the effect ticker (byte 0x0B) is zero lowers the ticker of g_BattleEffectBattler and clears the effect in magic081 (RottenBreath)." }
 BMagic_RottenBreathAimRun = { addr = 0x801EF2F0, type = "func", source = "RottenBreath effect routine: aim run. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_RottenBreathMoteRun = { addr = 0x801EF330, type = "func", source = "RottenBreath effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_RottenBreathMoteUpdate = { addr = 0x801EF330, type = "func", source = "RottenBreath effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RottenBreathMoteStart = { addr = 0x801EF39C, type = "func", source = "RottenBreath effect routine: mote start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RottenBreathMoteSwirl = { addr = 0x801EF44C, type = "func", source = "RottenBreath effect routine: mote swirl. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RottenBreathMoteFly = { addr = 0x801EF57C, type = "func", source = "RottenBreath effect routine: mote fly. Role read from the body, with the port's routine at the same address as evidence." }

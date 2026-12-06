@@ -2,7 +2,7 @@
 #include "magic076_03.h"
 
 /* func_801EEC28 */
-MATCH static void BMagic_ReviveRun(void) {
+MATCH static void BMagic_ReviveUpdate(void) {
     StepHandlers6 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;

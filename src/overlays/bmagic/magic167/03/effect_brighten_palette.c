@@ -27,7 +27,7 @@ MATCH void BMagic_LastResortFadeDown(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF31C */
-MATCH static void BMagic_LastResortRingRun(void) {
+MATCH static void BMagic_LastResortRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicLastResortRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
@@ -122,7 +122,7 @@ MATCH static void BMagic_LastResortRingDrawBand(void) {
 }
 
 /* func_801EF9B8 */
-MATCH static void BMagic_LastResortBeamRun(void) {
+MATCH static void BMagic_LastResortBeamUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F08C4, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();

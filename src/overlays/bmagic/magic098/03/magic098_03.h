@@ -20,7 +20,7 @@ void BMagic_LightningBoltDrawArcs(void);
 void BMagic_LightningBoltDrawFlash(void);
 
 void BMagic_LightningBoltRise(void);
-void BMagic_LightningBoltRun(void);
+void BMagic_LightningBoltUpdate(void);
 void Effect_CountDownAndPickRandom(void);
 void Effect_CountDownByTwoAndEnd(void);
 void Effect_ReleaseTarget(void);

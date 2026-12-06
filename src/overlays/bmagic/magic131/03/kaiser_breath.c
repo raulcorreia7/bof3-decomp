@@ -2,7 +2,7 @@
 #include "magic131_03.h"
 #include "sys/scratchpad.h"
 
-static void BMagic_KaiserBreathRunParticle(void);
+static void BMagic_KaiserBreathUpdateParticle(void);
 static u8   BMagic_KaiserBreathAllocParticle(void);
 static void BMagic_KaiserBreathDrawFlash(void);
 static void BMagic_KaiserBreathDrawRings(void);
@@ -27,7 +27,7 @@ MATCH static void BMagic_KaiserBreathUpdate(void) {
             saved_battler                = g_BattleEffectBattler;
             g_BMagicKaiserBreathParticle = &g_BMagicKaiserBreathParticles[i];
             g_BattleEffectBattler        = g_BMagicKaiserBreathParticles[i].battler;
-            BMagic_KaiserBreathRunParticle();
+            BMagic_KaiserBreathUpdateParticle();
             g_BattleEffectBattler = saved_battler;
         }
     }
@@ -231,7 +231,7 @@ MATCH void BMagic_KaiserBreathShowParty(void) {
 
 /* Runs the effect step with g_Scripts on the character sprites, then cycles nine colours of the battle magic palette row every fourth frame. */
 /* func_801EF6AC */
-MATCH void BMagic_KaiserBreathRunDragon(void) {
+MATCH void BMagic_KaiserBreathUpdateDragon(void) {
     u16* dest;
     u16* src;
     u8   i;
@@ -492,7 +492,7 @@ MATCH void BMagic_KaiserBreathDragonEnd(void) {
 }
 
 /* func_801F0100 */
-MATCH void BMagic_KaiserBreathRunFlash(void) {
+MATCH void BMagic_KaiserBreathUpdateFlash(void) {
     SYS_DISPATCH_BYTE(g_BMagicKaiserBreathFlashStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_KaiserBreathDrawFlash();
@@ -746,12 +746,12 @@ MATCH static void BMagic_KaiserBreathDrawBeam(void) {
 }
 
 /* func_801F10F4 */
-MATCH static void BMagic_KaiserBreathRunParticle(void) {
+MATCH static void BMagic_KaiserBreathUpdateParticle(void) {
     SYS_DISPATCH_TASK(g_BMagicKaiserBreathParticleModeHandlers, mode, g_BMagicKaiserBreathParticle);
 }
 
 /* func_801F1138 */
-MATCH void BMagic_KaiserBreathRunOrb(void) {
+MATCH void BMagic_KaiserBreathUpdateOrb(void) {
     SYS_DISPATCH_BYTE(g_BMagicKaiserBreathOrbStepHandlers, g_BMagicKaiserBreathParticle->header.step);
     if (g_BMagicKaiserBreathParticle->header.flags != 0 && g_BMagicKaiserBreathParticle->header.step != 0) {
         BMagic_KaiserBreathProjectParticle();
@@ -796,7 +796,7 @@ MATCH void BMagic_KaiserBreathOrbEnd(void) {
 }
 
 /* func_801F14A0 */
-MATCH void BMagic_KaiserBreathRunSpark(void) {
+MATCH void BMagic_KaiserBreathUpdateSpark(void) {
     s16 timer;
 
     SYS_DISPATCH_BYTE(g_BMagicKaiserBreathSparkStepHandlers, g_BMagicKaiserBreathParticle->header.step);

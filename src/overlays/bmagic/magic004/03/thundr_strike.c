@@ -240,7 +240,7 @@ MATCH void Effect_End_801EFAD4(void) {
 
 /* func_801EFAF4 */
 
-#include "overlays/bmagic/shared/BMagic_RunStep.h"
+#include "overlays/bmagic/shared/BMagic_UpdateStep.h"
 
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
 
